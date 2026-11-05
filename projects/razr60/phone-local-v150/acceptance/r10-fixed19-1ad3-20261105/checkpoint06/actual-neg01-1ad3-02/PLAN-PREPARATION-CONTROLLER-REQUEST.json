@@ -1,0 +1,17 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "/redacted/local-path-1",
+    "--inputs-desc",
+    "{\"bytes\":2356,\"path\":\"/redacted/local-path-2\",\"sha256\":\"3410240dc71f14f048272f0048f4988ef7f67e49840ef6bae116631b6a215bdf\"}",
+    "--failed-prelaunch-admission-desc",
+    "{\"bytes\":66905,\"path\":\"/redacted/local-path-3\",\"sha256\":\"e85b3bfed5e4720fdcebca8783c6735a9601d73d903066c6de61917e001bf130\"}",
+    "--execute-host-plan"
+  ],
+  "cwd": "/redacted/local-path-4",
+  "executable": "/usr/bin/python3",
+  "host": "mac",
+  "idempotency_key": "root-1ad3-neg01-plan-preparation02-20261105",
+  "timeout_seconds": 120
+}

@@ -1,0 +1,38 @@
+{
+  "base_plan": {
+    "bytes": 4735,
+    "path": "/redacted/local-path-1",
+    "sha256": "7bdbfbcdf676e186a7669925f6c1de5fb384e27bf10087bd92b6ce164a12ed82"
+  },
+  "case_id": "NEG-01",
+  "failed_prelaunch_evidence": {
+    "bytes": 66905,
+    "path": "/redacted/local-path-2",
+    "sha256": "e85b3bfed5e4720fdcebca8783c6735a9601d73d903066c6de61917e001bf130"
+  },
+  "freeze_result": {
+    "bytes": 22392,
+    "path": "/redacted/local-path-3",
+    "sha256": "f1e9f063468d1bfdbed0f1e877afb70acafcddf78bbc872dc4078d472afddc67"
+  },
+  "host_out": "/redacted/local-path-4",
+  "label": "root-r10-neg01-1ad3-02",
+  "nonce": "bc0573ad459cecae9884d6a46568621b",
+  "qualified_neg01_result": null,
+  "request": {
+    "bytes": 317,
+    "path": "/redacted/local-path-5",
+    "sha256": "7316f7d813cd3ae20a5acb8922c85e4f26a629a046110aa3a7e8f9d372a20261"
+  },
+  "root_capture_increment": {
+    "bytes": 12350,
+    "path": "/redacted/local-path-6",
+    "sha256": "bb3d8fbb1133b4b46e5d389508577727414cfb7556791602d4f503fde6b15860"
+  },
+  "runtime_source_increment_result": {
+    "bytes": 6132,
+    "path": "/redacted/local-path-7",
+    "sha256": "b13be5219320c82c9a440d2adfa83758d0ba06ee6d3e50468f7c28bb5658e171"
+  },
+  "schema": "hepta.native-guard.runtime-successor-root-plan-preparation-inputs.v1"
+}
