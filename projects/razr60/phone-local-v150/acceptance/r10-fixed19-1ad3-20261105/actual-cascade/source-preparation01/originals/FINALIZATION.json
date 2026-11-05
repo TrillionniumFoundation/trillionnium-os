@@ -1,0 +1,37 @@
+{
+  "actual_policy": {
+    "bytes": 2667740,
+    "sha256": "f8219f9c3ad2e1d16a95fda8d5f0bc7612a31e00c0a661e53bf9a6e921c49d70"
+  },
+  "component_combination": {
+    "bytes": 4702,
+    "path": "/redacted/local-path-1",
+    "sha256": "54b1d9aef4c16ebc0989b3e13345238bfbd4e400e5bfc9a97e27648a2385057e"
+  },
+  "full_rule": {
+    "bytes": 17284,
+    "path": "/redacted/local-path-2",
+    "sha256": "424e1c680d37583f039c8cc5e2727200b3f9ad8fd29d35616173a5102b0218d1"
+  },
+  "policy_adoption": {
+    "bytes": 208226,
+    "path": "/redacted/local-path-3",
+    "sha256": "527374778e62717d837d546cfa56bd144c8415b52006a9be4a33935c8592d08a"
+  },
+  "policy_verifier": {
+    "bytes": 126796,
+    "path": "/redacted/local-path-4",
+    "sha256": "74f4c89b32b36b074971b247de1951962b45384ef821330b94656d144e512152"
+  },
+  "runtime_manifest": {
+    "bytes": 16808,
+    "path": "/redacted/local-path-5",
+    "sha256": "67dc40470b8ecb1e10cb57f8953a3d0b6db309b45079216eb24cd65f0760107c"
+  },
+  "schema": "hepta.property-policy.final-pin-freeze.v1",
+  "scope_decision": {
+    "bytes": 24830,
+    "path": "/redacted/local-path-6",
+    "sha256": "5a08041da77eeec9168c869ae76adae0a117a5e34872aa07a1a096bc06a36132"
+  }
+}

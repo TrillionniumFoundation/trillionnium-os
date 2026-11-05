@@ -1,0 +1,17 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "/redacted/local-path-1",
+    "--runtime-freeze-result-desc",
+    "{\"bytes\":22392,\"path\":\"/redacted/local-path-2\",\"sha256\":\"f1e9f063468d1bfdbed0f1e877afb70acafcddf78bbc872dc4078d472afddc67\"}",
+    "--out",
+    "/redacted/local-path-3",
+    "--execute-host-preparation"
+  ],
+  "cwd": "/redacted/local-path-4",
+  "executable": "/usr/bin/python3",
+  "host": "mac",
+  "idempotency_key": "root-1ad3-lossless-compact-cascade-preparation01-20261105",
+  "timeout_seconds": 150
+}

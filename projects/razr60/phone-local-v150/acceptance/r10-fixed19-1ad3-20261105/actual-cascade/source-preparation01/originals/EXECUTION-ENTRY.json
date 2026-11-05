@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "-I",
+    "-B",
+    "/redacted/local-path-1",
+    "--execute-host-cascade-once"
+  ],
+  "executable": "/usr/bin/python3",
+  "phone_calls": 0,
+  "policy_writes": 0
+}
