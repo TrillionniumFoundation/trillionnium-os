@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/redacted/local-path-1", line 98, in main
+    summary = verifier.verify_live_capture(live, read_pinned=originals.read)
+  File "/redacted/local-path-2", line 887, in verify_live_capture
+    binding,report=verify_apply_originals(files,binding_sha)
+  File "/redacted/local-path-2", line 457, in verify_apply_originals
+    exact(state,{'schema':'hepta.runtime-properties-r10.pre-policy-boundary-verification.v1',
+  File "/redacted/local-path-2", line 99, in exact
+    need(isinstance(value,dict) and all(k in value and type(value[k]) is type(v) and value[k]==v
+  File "/redacted/local-path-2", line 82, in need
+    if not ok: raise ValueError(message)
+ValueError: exact expected fields differ

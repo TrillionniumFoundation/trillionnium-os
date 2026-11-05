@@ -1,0 +1,26 @@
+{
+  "collector_source": {
+    "bytes": 22408,
+    "path": "/redacted/local-path-1",
+    "sha256": "d960f6ba80c9e171b1b6212ac7f626a8187e6f715668f3d8c69596394009b030"
+  },
+  "independent_verifier_source": {
+    "bytes": 126796,
+    "path": "/redacted/local-path-2",
+    "sha256": "74f4c89b32b36b074971b247de1951962b45384ef821330b94656d144e512152"
+  },
+  "live_provenance_inputs": {
+    "bytes": 22659,
+    "path": "/redacted/local-path-3",
+    "sha256": "01be4b34e7bcbb5a32aa47a249e36afbba94e30a6275b444f5143f2c8396e7f1"
+  },
+  "out": "/redacted/local-path-4",
+  "p4_out": "/redacted/local-path-5",
+  "root_output": "/redacted/local-path-6",
+  "schema": "hepta.runtime-properties-r10.post-live-retention-request.v2",
+  "verifier_source": {
+    "bytes": 124306,
+    "path": "/redacted/local-path-7",
+    "sha256": "5cd18af19e1cd4cbe98542996fa41960bc36f697c6687ce201312b8ceda91c00"
+  }
+}

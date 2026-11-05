@@ -1,0 +1,55 @@
+{
+  "active_policy_writes": 0,
+  "all_originals_rechecked": true,
+  "automatic_retry": false,
+  "build": {
+    "bytes": 3954,
+    "path": "/redacted/local-path-1",
+    "sha256": "86b2042d49c971cb9fd6dc507cd0482a4319151cccca34ecd06554ee08b4dde7"
+  },
+  "business_qualified": false,
+  "candidate": {
+    "bytes": 2667740,
+    "path": "/redacted/local-path-2",
+    "sha256": "f8219f9c3ad2e1d16a95fda8d5f0bc7612a31e00c0a661e53bf9a6e921c49d70"
+  },
+  "captured_streams_complete": true,
+  "check_count": 16,
+  "comparison_process": {
+    "bytes": 12629,
+    "path": "/redacted/local-path-3",
+    "sha256": "676cd83e42f3fc402b3e474c0e4f4296886be2ed5c801e924a3dd638aa5799b7"
+  },
+  "live_policy_adoption_authorized": false,
+  "parent": {
+    "bytes": 2667608,
+    "path": "/redacted/local-path-4",
+    "sha256": "50f07eccca1a1afd59fac1c31f4d40a26e5396635c6516e695694a8923fd3ea7"
+  },
+  "passed_count": 16,
+  "phone_operations": 0,
+  "plan": {
+    "bytes": 119744,
+    "path": "/redacted/local-path-5",
+    "sha256": "9fc9f5a3b222b5c757bac59f596206703e4689de2d8106e4cfa65a8d1db18518"
+  },
+  "report": {
+    "bytes": 551562,
+    "path": "/redacted/local-path-6",
+    "sha256": "84e47675990554ddb71fc639b45a04a6349cee4e5b524213bbcdcc0d8263368d"
+  },
+  "returncode": 0,
+  "root_scope_decision": {
+    "bytes": 24830,
+    "path": "/redacted/local-path-7",
+    "sha256": "5a08041da77eeec9168c869ae76adae0a117a5e34872aa07a1a096bc06a36132"
+  },
+  "schema": "hepta.runtime-properties.actual-host-execution.v1",
+  "source": {
+    "bytes": 9767,
+    "path": "/redacted/local-path-8",
+    "sha256": "0793b960f8aed79421097cc8be5ab465ce49a080af1231fbcd9b51e6a4209d6e"
+  },
+  "state": "ACTUAL_HOST_POST_LIVE_COMPLETE_COMPARISON_FINISHED",
+  "timed_out": false
+}
