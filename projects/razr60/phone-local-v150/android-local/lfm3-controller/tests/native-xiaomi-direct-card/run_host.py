@@ -28,7 +28,10 @@ def main():
     originals={}
     history_helper=a.source/"tests/native-xiaomi-search-history/protected_history_prefix.py"
     history_meta=info(history_helper)
-    need(history_meta["sha256"]=="90c3fbb3550ee110dd9f939aecf65ebad210694fa128e9371f7076c6d2ad08d5","exact reviewed history inverse helper")
+    stagea_helper=a.source/"tests/native-xiaomi-home-observation/protected_stagea.py"
+    for path in (stagea_helper,stagea_helper.with_name("production-stagea-delta.json")):originals[str(path)]=info(path)
+    history_proof=runpy.run_path(str(stagea_helper))["history_helper_predecessor"](history_helper.read_bytes())
+    need(sha(history_proof)=="90c3fbb3550ee110dd9f939aecf65ebad210694fa128e9371f7076c6d2ad08d5","exact reviewed history inverse helper")
     originals[str(history_helper)]=history_meta
     history_predecessor=runpy.run_path(str(history_helper))["predecessor"]
     detail_helper=a.source/"tests/native-xiaomi-detail-mirror/protected_detail_mirror.py"
@@ -52,6 +55,8 @@ def main():
         if rel==PKG+"NativeXiaomiProductPage.java":proof_raw=detail_predecessor((a.source/rel).read_bytes())
         if rel==PKG+"NativeAppGoal.java":proof_raw=owner_predecessor((a.source/rel).read_bytes())
         if rel==PKG+"NativeActionSnapshotCheck.java":proof_raw=partial_banner_predecessor((a.source/rel).read_bytes())
+        if rel==PKG+"NativeCtripFormObservation.java":
+            proof_raw=runpy.run_path(str(a.source/'tests/native-ctrip-home-observation/protected_home.py'))['form_predecessor']((a.source/rel).read_bytes())
         need((len(proof_raw)==pin["bytes"] and sha(proof_raw)==pin["sha256"]) if proof_raw is not None
              else (meta["bytes"]==pin["bytes"] and meta["sha256"]==pin["sha256"]),"exact source/fixture predecessor pin: "+rel)
         originals[str(a.source/rel)]=meta

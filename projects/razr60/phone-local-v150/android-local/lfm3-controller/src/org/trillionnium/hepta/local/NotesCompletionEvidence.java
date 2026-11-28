@@ -33,9 +33,19 @@ public final class NotesCompletionEvidence {
         public final int windowId,displayId,windowType;
         public final boolean metadataObserved,nodesTruncated;
         public final List<Node> nodes;
+        public final org.trillionnium.hepta.background.ProfileTarget profileTarget;
+        public final org.trillionnium.hepta.background.WindowOwnership profileWindow;
+        public final long capturedElapsedMs;
         public Frame(String observationId,String packageName,int windowId,int displayId,
                      String backgroundGeneration,int windowType,boolean metadataObserved,
                      boolean nodesTruncated,List<Node> nodes){
+            this(observationId,packageName,windowId,displayId,backgroundGeneration,windowType,metadataObserved,nodesTruncated,nodes,null,null,-1);
+        }
+        public Frame(String observationId,String packageName,int windowId,int displayId,String backgroundGeneration,
+                int windowType,boolean metadataObserved,boolean nodesTruncated,List<Node> nodes,
+                org.trillionnium.hepta.background.ProfileTarget profileTarget,
+                org.trillionnium.hepta.background.WindowOwnership profileWindow,long capturedElapsedMs){
+            this.profileTarget=profileTarget;this.profileWindow=profileWindow;this.capturedElapsedMs=capturedElapsedMs;
             this.observationId=observationId;this.packageName=packageName;this.windowId=windowId;
             this.displayId=displayId;this.backgroundGeneration=backgroundGeneration;
             this.windowType=windowType;this.metadataObserved=metadataObserved;this.nodesTruncated=nodesTruncated;
@@ -82,10 +92,34 @@ public final class NotesCompletionEvidence {
         public final int uid;
         /** Actual sourceDir hash under "base", and actual split hashes under "split:" + split name. */
         public final Map<String,String> apkHashes;
+        public final org.trillionnium.hepta.background.ProfileTarget profileTarget;
         public Installed(String packageName,int uid,Map<String,String> apkHashes){
-            this.packageName=packageName;this.uid=uid;
+            profileTarget=null;this.packageName=packageName;this.uid=uid;
             this.apkHashes=apkHashes==null?null:Collections.unmodifiableMap(new LinkedHashMap<String,String>(apkHashes));
         }
+        public Installed(org.trillionnium.hepta.background.ProfileTarget target){
+            org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(target);profileTarget=target;
+            packageName=target.packageName;uid=target.fullUid;apkHashes=target.apkHashes;
+        }
+    }
+    /** Historical same-frame identity only. Live dispatch still requires the original Service/broker proof. */
+    public static boolean domain(Frame frame,Installed installed){
+        if(frame==null||installed==null)return false;
+        if(installed.profileTarget==null)return frame.profileTarget==null&&frame.profileWindow==null;
+        try{
+            org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(installed.profileTarget);
+            if(frame.profileTarget==null||!installed.profileTarget.same(frame.profileTarget)||frame.profileWindow==null
+                    ||!NOTES.equals(frame.packageName)||frame.displayId<=1)return false;
+            frame.profileWindow.requireMatches(installed.profileTarget,frame.backgroundGeneration,frame.displayId,
+                    frame.windowId,frame.profileWindow.taskId,frame.capturedElapsedMs);return true;
+        }catch(RuntimeException invalid){return false;}
+    }
+    public static boolean sameProfileOwner(org.trillionnium.hepta.background.WindowOwnership before,
+            org.trillionnium.hepta.background.WindowOwnership after){
+        return before!=null&&after!=null&&before.generation.equals(after.generation)
+                &&before.targetSha256.equals(after.targetSha256)&&before.displayId==after.displayId
+                &&before.taskId==after.taskId&&before.parentTaskId==after.parentTaskId&&before.taskTokenId.equals(after.taskTokenId)
+                &&before.userId==after.userId&&before.userSerial==after.userSerial&&before.fullUid==after.fullUid;
     }
     public static final class BodyEvidence {
         public final boolean matched,rawExact,persistentBytesVerified;
@@ -134,7 +168,7 @@ public final class NotesCompletionEvidence {
         String error=frameError(frame);
         if(error!=null)return absentBody(error,body);
         if(!validBody(body))return absentBody("nonempty_valid_owner_body_required",body);
-        if(!installedValid(installed))return absentBody("actual_installed_notes_identity_required",body);
+        if(!installedValid(installed)||!domain(frame,installed))return absentBody("actual_installed_notes_identity_required",body);
         Node context=null,editor=null;int contexts=0,editors=0;
         for(Node node:frame.nodes){
             if(!NOTES.equals(node.packageName)||!node.enabled||node.password)continue;
@@ -221,7 +255,7 @@ public final class NotesCompletionEvidence {
     /** The known installed editor is open, but the WebView has published no text child.
      * This is presentation evidence only. It never proves the requested text. */
     static boolean opaqueEditor(Frame frame,Installed installed){
-        if(!installedValid(installed)||!observedSingleBase(installed)||frameError(frame)!=null||frame.displayId<=0)return false;
+        if(!installedValid(installed)||!domain(frame,installed)||!observedSingleBase(installed)||frameError(frame)!=null||frame.displayId<=0)return false;
         Node context=null,title=null;
         for(Node n:frame.nodes){
             if(!NOTES.equals(n.packageName)||n.editable||n.password||!nativePath(n.nativeTreePath))return false;
@@ -334,7 +368,8 @@ public final class NotesCompletionEvidence {
         return null;
     }
     private static boolean installedValid(Installed installed){
-        if(installed==null||!NOTES.equals(installed.packageName)||installed.uid<10000||installed.uid>=90000
+        if(installed==null||!NOTES.equals(installed.packageName)||(installed.profileTarget==null?(installed.uid<10000||installed.uid>=90000)
+                :(installed.uid!=installed.profileTarget.fullUid||!NOTES.equals(installed.profileTarget.packageName)))
                 ||installed.apkHashes==null||installed.apkHashes.isEmpty()||installed.apkHashes.size()>128
                 ||!isSha(installed.apkHashes.get("base")))return false;
         for(Map.Entry<String,String> entry:installed.apkHashes.entrySet()){

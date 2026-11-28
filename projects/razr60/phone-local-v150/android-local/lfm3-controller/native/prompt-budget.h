@@ -55,7 +55,7 @@ static void hepta_write_prompt_budget(FILE *file) {
     if(hepta_prompt_budget.exact){
         fprintf(file,"\"prompt_budget\":{\"method\":\"llama_tokenize_exact_same_input_ids\","
             "\"is_exact_token_count\":true,\"model_contract_sha256\":\"%s\","
-            "\"tokenizer_source_commit\":\"19cce6919992fdffd92e0ac152caaf1e2b8f254e\","
+            "\"tokenizer_source_commit\":\"93cf736a8d1d46aa922e27eb64aa712bcd5ebc30\","
             "\"checked\":%s,\"admitted\":%s,\"formatted_utf8_bytes\":%zu,"
             "\"add_special\":true,\"parse_special\":true,\"input_ids_passed_directly\":%s,"
             "\"prompt_tokens_exact\":%" PRId32 ",\"input_ids_count\":%" PRId32 ",\"input_ids_sha256\":\"%s\","

@@ -44,12 +44,14 @@ def main():
         actual = source/"src/org/trillionnium/hepta/local/LocalTaskController.java"
         port = next(p for p in paths if p.name=="LocalTaskController.java")
         body = query.java_block(actual.read_bytes(),"static final class OutcomeExplanation")
+        selection_guard = query.java_block(actual.read_bytes(),"static void requireLfm3VlToolsSelection(")
+
         presentation = out/"presentation/LocalTaskController.java"
         presentation.parent.mkdir()
         original = port.read_text().rstrip()
         if not original.endswith("}") or original.count("final class LocalTaskController")!=1:
             raise RuntimeError("unrecognized legacy controller port")
-        presentation.write_text(original[:-1].replace("final class LocalTaskController","import org.json.JSONObject;\nfinal class LocalTaskController")+"\n"+body+"\n}\n")
+        presentation.write_text(original[:-1].replace("final class LocalTaskController","import org.json.JSONObject;\nfinal class LocalTaskController")+"\n"+body+"\n"+selection_guard+"\n}\n")
         paths=[presentation if p==port else p for p in paths]
         fixtures=source/"tests/native-xiaomi-product/fixtures"
         original_files=json.loads((fixtures/"PROVENANCE.json").read_bytes())["files"]
@@ -70,7 +72,7 @@ def main():
             (out/(name+".stdout")).write_bytes(process.stdout);(out/(name+".stderr")).write_bytes(process.stderr)
             if process.returncode:raise RuntimeError(name+" failed")
         cases=json.loads((out/"CASES.json").read_bytes())
-        if not cases["all_pass"] or cases["cases"]!=11 or not all(digest(Path(p))==v for p,v in pins.items()):
+        if not cases["all_pass"] or cases["cases"]!=14 or not all(digest(Path(p))==v for p,v in pins.items()):
             raise RuntimeError("case count, judgment or source binding differs")
         result.update(all_pass=True,cases=cases["cases"],assertions=cases["assertions"],source_sha256=pins)
     except Exception as e:

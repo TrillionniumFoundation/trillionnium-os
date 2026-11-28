@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.managed-notes.exact-predecessor.v1",
+  "proof_only_not_compiled": true,
+  "files": {
+    "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java": {
+      "previous_bytes": 174227,
+      "previous_sha256": "f1c618f20ef8fd55ac893b4b000a883d9836004f7cdffd31ac9eafecc93021ba",
+      "current_bytes": 178835,
+      "current_sha256": "9798ab0ef5f3b5cfd061118b0cbe5ba065bed2c8fe11e4b2bf5182d1abddd1af",
+      "inverse_edits": [
+        {
+          "start": 143,
+          "end": 145,
+          "current": [
+            "    private volatile String profileNotesRequest;\n",
+            "    private volatile ProfileNotesTarget profileNotesComponent;\n"
+          ],
+          "previous": []
+        },
+        {
+          "start": 524,
+          "end": 531,
+          "current": [
+            "            } else if(config.profileTarget!=null&&\"profile_notes_target\".equals(r.operation)) {\n",
+            "                guard(r,true);ProfileNotesTarget.requireTarget(config.profileTarget);\n",
+            "                if(profileOwnedTask==null||!profileOwnedTask.observe())throw new BrokerProtocol.Refusal(\"PROFILE_NOTES_TASK_NOT_ACTIVE\");\n",
+            "                profileNotesComponent=profilePackages.notesTarget(config.profileTarget,Math.min(r.deadline,expires));\n",
+            "                profileNotesRequest=r.requestId;guard(r,true);refreshProfileTaskEvidence();\n",
+            "            } else if(config.profileTarget!=null&&\"profile_notes_create\".equals(r.operation)) {\n",
+            "                dispatched=dispatchProfileNotes(r);\n"
+          ],
+          "previous": []
+        },
+        {
+          "start": 808,
+          "end": 851,
+          "current": [
+            "        return true;\n",
+            "    }\n",
+            "    /** Compiled SEND within one already owned managed Notes leaf; no main-display route. */\n",
+            "    private boolean dispatchProfileNotes(BrokerProtocol.Request r)throws Exception{\n",
+            "        guard(r,true);ProfileNotesTarget.requireTarget(config.profileTarget);\n",
+            "        if(config.publicOwnGroupScope==null||profileOwnedTask==null||profilePreparing)\n",
+            "            throw new BrokerProtocol.Refusal(\"PROFILE_NOTES_ACTIVE_SCOPE_REQUIRED\");\n",
+            "        final long deadline=Math.min(r.deadline,expires);\n",
+            "        ProfileNotesTarget metadata=profilePackages.notesTarget(config.profileTarget,deadline);\n",
+            "        if(!metadata.sha256.equals(r.notesComponentSha256)||metadata.target.fullUid!=r.targetUid)\n",
+            "            throw new BrokerProtocol.Refusal(\"PROFILE_NOTES_COMPONENT_CHANGED\");\n",
+            "        WindowOwnership before=profileOwnedTask.window(r.windowId,r.observedTaskId,deadline);\n",
+            "        ProfileOwnedTask.NotesLaunch plan=profileOwnedTask.prepareNotes(metadata,before,r.attemptId,deadline);\n",
+            "        FixedIntentTools.forAction(\"notes.create\").validatePayload(r.payload);\n",
+            "        Intent intent=new Intent(Intent.ACTION_SEND).setType(\"text/plain\")\n",
+            "                .setComponent(new ComponentName(ProfileNotesTarget.PACKAGE,ProfileNotesTarget.CLASS))\n",
+            "                .putExtra(Intent.EXTRA_TEXT,r.payload).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n",
+            "        synchronized(dispatchGate){\n",
+            "            guard(r,true);ProfileNotesTarget fresh=profilePackages.notesTarget(config.profileTarget,deadline);\n",
+            "            final ActivityOptions options=ActivityOptions.makeBasic().setLaunchDisplayId(displayId);\n",
+            "            profileOwnedTask.claimNotes(plan,fresh,(root,cookie,leafId)->profilePlatform.bindNotesLeaf(options,root,cookie,leafId));\n",
+            "            guard(r,true);if(!fixedToolsConsumed.add(\"profile_notes_create\"))throw new BrokerProtocol.Refusal(\"PROFILE_NOTES_ALREADY_CONSUMED\");\n",
+            "            profileRequestDispatched=true;effectInFlight=true;\n",
+            "            try{\n",
+            "                Object result=startActivityAsUser.invoke(activityTasks,null,\"com.android.shell\",null,intent,\"text/plain\",null,null,0,0,null,\n",
+            "                        options.toBundle(),config.profileTarget.profile.userId);\n",
+            "                if(!(result instanceof Integer))throw new BrokerProtocol.Refusal(\"PROFILE_NOTES_START_RESULT_UNAVAILABLE\");\n",
+            "                profileOwnedTask.notesReturned(plan,((Integer)result).intValue());\n",
+            "            }finally{effectInFlight=false;}\n",
+            "        }\n",
+            "        boolean observed=false;\n",
+            "        while(SystemClock.elapsedRealtime()<deadline-100){\n",
+            "            guard(r,true);if(profileOwnedTask.confirmNotes(plan)){observed=true;break;}Thread.sleep(40);\n",
+            "        }\n",
+            "        if(!observed)throw new BrokerProtocol.Refusal(\"PROFILE_NOTES_EDITOR_NOT_OBSERVED_IN_ORIGINAL_LEAF\");\n",
+            "        if(!metadata.same(profilePackages.notesTarget(config.profileTarget,deadline)))throw new BrokerProtocol.Refusal(\"PROFILE_NOTES_COMPONENT_CHANGED\");\n",
+            "        guard(r,true);refreshProfileTaskEvidence();\n",
+            "        fixedIntentProofs.put(r.requestId,new JSONObject().put(\"schema\",\"hepta.profile-notes-fixed-intent.v1\")\n",
+            "                .put(\"request_id\",r.requestId).put(\"generation\",config.generation).put(\"display_id\",displayId)\n",
+            "                .put(\"action\",\"notes.create\").put(\"attempt_id\",r.attemptId).put(\"payload_sha256\",FixedIntentTarget.payloadSha256(r.payload))\n",
+            "                .put(\"target\",new JSONObject(FixedIntentTarget.managedNotes(metadata).evidence()))\n",
+            "                .put(\"owned_window_before_wire\",before.wire()).put(\"same_leaf\",new JSONObject(plan.evidence()))\n",
+            "                .put(\"attempt_consumed\",true).put(\"resolved_type\",\"text/plain\").put(\"saved_note_verified\",false));\n"
+          ],
+          "previous": []
+        },
+        {
+          "start": 2125,
+          "end": 2127,
+          "current": [
+            "        if(r!=null&&r.requestId.equals(profileNotesRequest)&&profileNotesComponent!=null)\n",
+            "            value.put(\"profile_notes_component_wire\",profileNotesComponent.wire());\n"
+          ],
+          "previous": []
+        }
+      ]
+    },
+    "src/org/trillionnium/hepta/background/BackgroundTaskOrganizer.java": {
+      "previous_bytes": 30367,
+      "previous_sha256": "13f80b470d55bfb9be55ed47202f645d0605c4a01b2bb06ce978a5b96a0ffd7a",
+      "current_bytes": 31985,
+      "current_sha256": "d1c8eb1a9e898a80218839d0f29d26462b053c0e8538036c69c852e8f03bf8eb",
+      "inverse_edits": [
+        {
+          "start": 127,
+          "end": 148,
+          "current": [
+            "    }\n",
+            "\n",
+            "    /** Standard Notes editor within the retained profile root and original leaf only.\n",
+            "     * Android may fall through when a launchTaskId disappears; retaining the real\n",
+            "     * root token keeps root selection bound as well. The owner rechecks the leaf\n",
+            "     * after this options-only operation and after the framework launch returns. */\n",
+            "    void bindProfileNotesLeaf(ActivityOptions destination,Object root,Object cookie,int leafId)throws Exception{\n",
+            "        activeCheck.check();\n",
+            "        if(destination==null||root==null||cookie==null||leafId<=0||destination.getLaunchDisplayId()!=display)\n",
+            "            throw new IOException(\"PROFILE_NOTES_LAUNCH_OPTIONS_CHANGED\");\n",
+            "        setRoot.invoke(destination,wrapper(root));setCookie.invoke(destination,(IBinder)cookie);\n",
+            "        ActivityOptions.class.getMethod(\"setLaunchTaskId\",int.class).invoke(destination,leafId);\n",
+            "        ActivityOptions copy=(ActivityOptions)ActivityOptions.class.getMethod(\"fromBundle\",android.os.Bundle.class)\n",
+            "                .invoke(null,destination.toBundle());\n",
+            "        Object actualRoot=ActivityOptions.class.getMethod(\"getLaunchRootTask\").invoke(copy);\n",
+            "        Object actualCookie=ActivityOptions.class.getMethod(\"getLaunchCookie\").invoke(copy);\n",
+            "        Object actualTask=ActivityOptions.class.getMethod(\"getLaunchTaskId\").invoke(copy);\n",
+            "        if(actualRoot==null||!root.equals(tokenBinder.invoke(actualRoot))||!cookie.equals(actualCookie)\n",
+            "                ||!Integer.valueOf(leafId).equals(actualTask)||copy.getLaunchDisplayId()!=display)\n",
+            "            throw new IOException(\"PROFILE_NOTES_LAUNCH_OPTIONS_CHANGED\");\n",
+            "        activeCheck.check();\n"
+          ],
+          "previous": []
+        }
+      ]
+    }
+  }
+}

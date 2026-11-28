@@ -27,8 +27,11 @@ public final class DecisionGrammar {
     public final boolean successAllowed;
     /** The exact immutable terminal domain shared by sampling and post-parse checks. */
     public final Set<String> doneStatuses;
+    /** Exact observed field tuples; these grant reporting only, never input. */
+    public final Map<String,Map<String,String>> pageFacts;
 
     private DecisionGrammar(ObservedTargetLabels targets,String text,List<String> actions,Map<String,List<String>> scrollDirections,ObservedAppLabels appLabels,TaskAuthorization.Frame authorization,Set<String> submits,boolean imeProtocol,Map<String,org.trillionnium.hepta.background.FixedIntentTarget> fixedTargets,Set<String> doneStatuses){
+        this.pageFacts=Collections.emptyMap();
         this.doneStatuses=Collections.unmodifiableSet(new TreeSet<String>(doneStatuses));
         this.successAllowed=this.doneStatuses.contains("success");
         this.submitNodes=Collections.unmodifiableSet(new TreeSet<String>(submits));
@@ -48,6 +51,7 @@ public final class DecisionGrammar {
 
     /** A separate planning-only protocol has no legacy node or terminal domain. */
     private DecisionGrammar(NativeSearchSession.Offer offer,TaskAuthorization.Frame authorization,String text){
+        this.pageFacts=Collections.emptyMap();
         this.schema=NativeSearchDecision.SCHEMA;this.authorization=authorization;this.appLabels=null;
         this.observationId=offer.planning.id;this.currentPackage=offer.planning.packageName;
         this.targets=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,observationId,currentPackage,
@@ -85,6 +89,7 @@ public final class DecisionGrammar {
     /** Independent calendar proposal schema. No old target, terminal or coordinate
      * capability is inserted into the generic ActionDecision grammar. */
     private DecisionGrammar(NativeAppSession.CalendarOffer offer,TaskAuthorization.Frame authorization){
+        this.pageFacts=Collections.emptyMap();
         schema=NativeCalendarDateIntent.SCHEMA;this.authorization=authorization;appLabels=null;
         observationId=offer.source.facts.observationId;currentPackage=offer.source.facts.packageName;
         targets=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,observationId,currentPackage,
@@ -120,12 +125,20 @@ public final class DecisionGrammar {
     }
 
     private DecisionGrammar(DecisionGrammar original,String text){
+        this(original,text,original.schema,original.pageFacts);
+    }
+    private DecisionGrammar(DecisionGrammar original,String text,String resultSchema,Map<String,Map<String,String>> facts){
         this.observationId=original.observationId;this.currentPackage=original.currentPackage;
-        this.schema=original.schema;this.targets=original.targets;this.appLabels=original.appLabels;
-        this.authorization=original.authorization;this.actions=original.actions;
-        this.scrollDirections=original.scrollDirections;this.submitNodes=original.submitNodes;
-        this.fixedIntentTargets=original.fixedIntentTargets;
-        this.successAllowed=original.successAllowed;this.doneStatuses=original.doneStatuses;
+        this.schema=resultSchema;this.targets=original.targets;this.appLabels=original.appLabels;
+        this.authorization=original.authorization;this.pageFacts=facts;
+        boolean resultOnly=ActionDecision.OBSERVED_FACT_ACTION_SCHEMA.equals(resultSchema);
+        this.actions=resultOnly?Collections.unmodifiableList(original.actions.contains("wait")
+                ?java.util.Arrays.asList("wait","done"):Collections.singletonList("done")):original.actions;
+        this.scrollDirections=resultOnly?Collections.<String,List<String>>emptyMap():original.scrollDirections;
+        this.submitNodes=resultOnly?Collections.<String>emptySet():original.submitNodes;
+        this.fixedIntentTargets=resultOnly?Collections.<String,org.trillionnium.hepta.background.FixedIntentTarget>emptyMap():original.fixedIntentTargets;
+        this.successAllowed=resultOnly?false:original.successAllowed;
+        this.doneStatuses=resultOnly?completionStatuses(original.authorization,false,original.doneStatuses):original.doneStatuses;
         this.text=text;
         byte[] bytes=text.getBytes(StandardCharsets.UTF_8);
         if(bytes.length>65536)throw new IllegalArgumentException("observed action grammar exceeds bound");
@@ -134,6 +147,52 @@ public final class DecisionGrammar {
             for(byte value:MessageDigest.getInstance("SHA-256").digest(bytes))hash.append(String.format(Locale.ROOT,"%02x",value&255));
             this.sha256=hash.toString();
         }catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
+    }
+
+    /** Narrow an existing OWNER-bound domain to wait/terminal reporting. Source
+     * provenance is retained by the controller's same-frame Offer, not this map. */
+    DecisionGrammar forObservedPageFacts(Map<String,Map<String,String>> actual){
+        if(authorization==null||appLabels==null||actual==null||actual.isEmpty()||actual.size()>16
+                ||!actions.contains("done")||!doneStatuses.contains("partial")||successAllowed
+                ||!new java.util.HashSet<String>(java.util.Arrays.asList("open","find_app","wait","done"))
+                    .containsAll(authorization.authorization.allowedTools))
+            throw new IllegalArgumentException("page facts require an already read-only, incomplete OWNER domain");
+        Map<String,Map<String,String>> copy=new TreeMap<String,Map<String,String>>();
+        List<String> pairs=new ArrayList<String>();
+        for(Map.Entry<String,Map<String,String>> entry:actual.entrySet()){
+            Map<String,String> row=entry.getValue();
+            if(row==null||!row.keySet().equals(new java.util.HashSet<String>(java.util.Arrays.asList(
+                    "node_label","node_id","observed_field","observed_value"))))
+                throw new IllegalArgumentException("complete observed field tuple required");
+            String node=row.get("node_id"),fieldName=row.get("observed_field"),value=row.get("observed_value");
+            if(!entry.getKey().equals(node+":"+fieldName)||!targets.matches(observationId,currentPackage,node,row.get("node_label"))
+                    ||!("text".equals(fieldName)||"description".equals(fieldName))||value==null||value.isEmpty()
+                    ||value.length()>96||value.indexOf('\0')>=0)
+                throw new IllegalArgumentException("observed field differs from the current projection");
+            Map<String,String> frozen=Collections.unmodifiableMap(new TreeMap<String,String>(row));copy.put(entry.getKey(),frozen);
+            pairs.add("("+field("node_label",jsonValue(row.get("node_label")))+comma()+field("node_id",jsonValue(node))
+                    +comma()+field("observed_field",jsonValue(fieldName))+comma()+field("observed_value",jsonValue(value))+")");
+        }
+        StringBuilder rules=new StringBuilder();List<String> branches=new ArrayList<String>();
+        if(actions.contains("wait")){
+            branches.add("wait");rule(rules,"wait",prefix("wait",observationId)+field("package",jsonValue(currentPackage))
+                    +comma()+field("duration_ms","duration")+ending());
+            rule(rules,"duration","[1-9] [0-9]{2} | "+literal("1")+" [0-9]{3} | "+literal("2000"));
+        }
+        branches.add("done-plain");branches.add("done-observed");
+        rule(rules,"done-plain",prefix("done",observationId)+field("package",jsonValue(currentPackage))
+                +comma()+field("status","status")+comma()+field("summary","summary-string")+ending());
+        rule(rules,"done-observed",prefix("done",observationId)+field("package",jsonValue(currentPackage))
+                +comma()+field("status",jsonValue("partial"))+comma()+field("summary",jsonValue(ActionDecision.OBSERVED_FACT_SUMMARY))
+                +comma()+"observed-field"+ending());
+        rule(rules,"observed-field",join(pairs," | "));
+        rule(rules,"status",alternatives(completionStatuses(authorization,false,doneStatuses)));
+        rule(rules,"reason-string",literal("\"")+" json-char{1,96} "+literal("\""));
+        rule(rules,"summary-string",literal("\"")+" json-char{1,1024} "+literal("\""));
+        rules.append("json-char ::= [^\"\\\\\\x00-\\x1F] | "+literal("\\")+" [\"\\\\/bfnrt]\n");
+        rule(rules,"ws","[ \\t\\n\\r]{0,8}");
+        return new DecisionGrammar(this,"root ::= ws ("+join(branches," | ")+") ws\n"+rules,
+                ActionDecision.OBSERVED_FACT_ACTION_SCHEMA,Collections.unmodifiableMap(copy));
     }
 
     public static DecisionGrammar create(String observationId,String currentPackage,Set<String> shownApps,
@@ -422,6 +481,16 @@ public final class DecisionGrammar {
     public void requireCompletionStatus(ActionDecision action)throws ActionDecision.InvalidActionException{
         if("done".equals(action.action)&&!doneStatuses.contains(action.status))
             throw new ActionDecision.InvalidActionException("当前观察允许的 done 状态为 "+doneStatuses);
+        if(ActionDecision.OBSERVED_FACT_ACTION_SCHEMA.equals(schema)){
+            if(!schema.equals(action.actionSchema)||!("done".equals(action.action)||"wait".equals(action.action)))
+                throw new ActionDecision.InvalidActionException("Page-fact domain cannot grant other actions");
+            if(action.observedField!=null){
+                Map<String,String> row=pageFacts.get(action.nodeId+":"+action.observedField);
+                if(row==null||!row.get("node_label").equals(action.nodeLabel)||!row.get("observed_value").equals(action.observedValue)
+                        ||!"partial".equals(action.status)||!ActionDecision.OBSERVED_FACT_SUMMARY.equals(action.summary))
+                    throw new ActionDecision.InvalidActionException("Observed result is not the exact supplied node/field/value tuple");
+            }
+        }else if(action.observedField!=null)throw new ActionDecision.InvalidActionException("Page-fact result schema was not supplied");
     }
 
     /** Domain restrictions intersect, rather than replace, OWNER and completion evidence. */

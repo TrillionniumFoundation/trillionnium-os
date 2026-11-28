@@ -163,7 +163,7 @@ def main():
     deps=[source/PKG/n for n in snap.JAVA]+[source/PKG/n for n in
           ('NativeXiaomiSearchInputObservation.java','NativeCtripFormObservation.java','NativeActionSnapshotCheck.java','ObservedTargetLabels.java')]
     deps+=h.png_sources(source)
-    profiles=[source/'src/org/trillionnium/hepta/background'/(n+'.java') for n in ('ProfileIdentity','ProfileTarget','WindowOwnership')]
+    profiles=[source/'src/org/trillionnium/hepta/background'/(n+'.java') for n in ('ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership')]
     rect=source/'tests/qualification-scope/fixtures/android/graphics/Rect.java'
     fixtures=[BUNDLE/'tests/native-observation-snapshot'/n for n in ('SnapshotChecks.java','ObservationEvidenceHost.java')]
     fixtures+=[BUNDLE/'tests/native-ax-observation/ActualAxPhoneChecks.java']

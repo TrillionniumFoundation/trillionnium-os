@@ -40,6 +40,8 @@ final class PublicPersonalNotesRetirementAdapter implements PublicPersonalNotesR
     private final Class<?> transactionType,tokenType;
     private final Map<Object,Object> wrappers=new LinkedHashMap<Object,Object>();
     private boolean releasedRead;
+    // Diagnostic-only memory copy; never an admission or task-mutation grant.
+    private Physical lastPhysicalObservation;
 
     PublicPersonalNotesRetirementAdapter(Context context,Object activities,Object windows,DisplayManager displays,
             PublicPersonalNotesReader reader,PublicOwnGroupFramework framework,int display,String name,int uid,
@@ -244,11 +246,20 @@ final class PublicPersonalNotesRetirementAdapter implements PublicPersonalNotesR
         apply.invoke(windowOrganizer,transaction);effect.returned();time();
     }
     private static final class Physical {
-        final String recents;final Map<Integer,String> hashes;
-        Physical(String recents,Map<Integer,String> hashes){this.recents=recents;this.hashes=hashes;}
+        final String recents;final Map<Integer,String> hashes,beforeObservedFacts,afterObservedFacts;
+        Physical(String recents,Map<Integer,String> hashes,Map<Integer,String> before,Map<Integer,String> after){
+            this.recents=recents;this.hashes=hashes;
+            beforeObservedFacts=Collections.unmodifiableMap(new LinkedHashMap<Integer,String>(before));
+            afterObservedFacts=Collections.unmodifiableMap(new LinkedHashMap<Integer,String>(after));
+        }
+    }
+    private static String physicalDeviceIdentity(PublicOwnGroupPhysicalFence.DisplayFacts value,int id)throws IOException{
+        need(value!=null&&value.id==id&&value.type==1,"NOTES_RETIREMENT_PHYSICAL_CHANGED_DURING_READ");
+        return id+"|"+value.uniqueId+"|"+value.type;
     }
     @SuppressWarnings("unchecked")
     private Physical physical()throws Exception{
+        lastPhysicalObservation=null;
         LongSupplier limit=()->deadline;
         Method factsMethod=PublicOwnGroupPhysicalReader.class.getDeclaredMethod("displayFacts",DisplayManager.class);factsMethod.setAccessible(true);
         Method dump=PublicOwnGroupPhysicalReader.class.getDeclaredMethod("dump",Object.class,String[].class,LongSupplier.class);dump.setAccessible(true);
@@ -256,15 +267,18 @@ final class PublicPersonalNotesRetirementAdapter implements PublicPersonalNotesR
         Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
         String recents=(String)dump.invoke(null,am,new String[]{"-a","recents"},limit);
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=(Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts>)factsMethod.invoke(null,displays);
-        Map<Integer,String> result=new LinkedHashMap<Integer,String>();
-        // This port has no input or focus effect. Keep physical display identity
-        // separate from the user's independently changing foreground task/IME.
+        Map<Integer,String> result=new LinkedHashMap<Integer,String>(),beforeFacts=new LinkedHashMap<Integer,String>(),afterFacts=new LinkedHashMap<Integer,String>();
+        // Retain both complete observations, but fence only the immutable physical
+        // device tuple. User rotation, geometry and ON/OFF do not move an owned task.
         for(int id:new int[]{0,1}){
-            need(before.get(id)!=null&&after.get(id)!=null&&before.get(id).data().equals(after.get(id).data()),
-                    "NOTES_RETIREMENT_PHYSICAL_CHANGED_DURING_READ");
-            result.put(id,ProfileIdentity.sha(("hepta.notes-retirement.physical-identity.v2|"+after.get(id).data()).getBytes(StandardCharsets.UTF_8)));
+            String first=physicalDeviceIdentity(before.get(id),id),last=physicalDeviceIdentity(after.get(id),id);
+            need(first.equals(last),"NOTES_RETIREMENT_PHYSICAL_CHANGED_DURING_READ");
+            beforeFacts.put(id,before.get(id).data());afterFacts.put(id,after.get(id).data());
+            result.put(id,ProfileIdentity.sha(("hepta.notes-retirement.physical-device-identity.v3|"+last).getBytes(StandardCharsets.UTF_8)));
         }
-        time();return new Physical(recents,Collections.unmodifiableMap(result));
+        time();
+        Physical value=new Physical(recents,Collections.unmodifiableMap(result),beforeFacts,afterFacts);
+        lastPhysicalObservation=value;return value;
     }
     static boolean displayAbsent(int display,String name)throws Exception{
         need(display>1&&name!=null,"NOTES_RETIREMENT_DISPLAY_BINDING");

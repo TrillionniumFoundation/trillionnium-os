@@ -1,3 +1,4 @@
+// Exercise the explicit OpenCL initialization stage through the actual diagnostic clock.
 #include "stage-clock.h"
 #include <cassert>
 #include <stdexcept>
@@ -14,12 +15,12 @@ int main() {
     FILE *file=std::tmpfile();assert(file);
     {
         hepta_vlm::StageClock clock(now,"generation-1","request-1",file);
-        clock.enter("runtime_hash");tick=500;clock.enter("model_hash");tick=900;
+        clock.enter("vision_backend_init");tick=500;clock.enter("vision_model_load");tick=900;
     }
     auto text=contents(file);
-    assert(text.find("generation=generation-1 request=request-1 stage=runtime_hash phase=begin monotonic_ns=100")!=std::string::npos);
-    assert(text.find("stage=runtime_hash phase=end monotonic_ns=500 elapsed_ns=400 clock_valid=true closed_by=next_stage")!=std::string::npos);
-    assert(text.find("stage=model_hash phase=end monotonic_ns=900 elapsed_ns=400 clock_valid=true closed_by=scope_exit")!=std::string::npos);
+    assert(text.find("generation=generation-1 request=request-1 stage=vision_backend_init phase=begin monotonic_ns=100")!=std::string::npos);
+    assert(text.find("stage=vision_backend_init phase=end monotonic_ns=500 elapsed_ns=400 clock_valid=true closed_by=next_stage")!=std::string::npos);
+    assert(text.find("stage=vision_model_load phase=end monotonic_ns=900 elapsed_ns=400 clock_valid=true closed_by=scope_exit")!=std::string::npos);
     std::fclose(file);file=std::tmpfile();assert(file);
     try {
         hepta_vlm::StageClock clock(now,"generation-2","request-2",file);

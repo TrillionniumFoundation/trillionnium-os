@@ -11,7 +11,7 @@ import time
 
 PROFILE_INPUTS = (
     "src/org/trillionnium/hepta/background/ProfileIdentity.java",
-    "src/org/trillionnium/hepta/background/ProfileTarget.java",
+    "src/org/trillionnium/hepta/background/ProfileTarget.java", "src/org/trillionnium/hepta/background/ProfileNotesTarget.java",
     "src/org/trillionnium/hepta/background/ProfileTaskPolicy.java",
     "src/org/trillionnium/hepta/background/PublicOwnGroupTaskFence.java",
 )

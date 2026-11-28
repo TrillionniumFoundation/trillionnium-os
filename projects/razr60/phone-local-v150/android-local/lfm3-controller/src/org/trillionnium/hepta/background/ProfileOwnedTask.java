@@ -13,7 +13,8 @@ import java.util.UUID;
 
 /**
  * One new organizer root and one new profile app leaf. The root is only a container;
- * no launchTaskId/inTask bypass, existing-task reparent, global organizer or user switch is used.
+ * initial launch has no launchTaskId/inTask bypass, existing-task reparent, global organizer or user switch.
+ * Managed Notes may open its compiled standard editor only in this already retained original leaf.
  */
 public final class ProfileOwnedTask {
     public interface Platform {
@@ -321,6 +322,72 @@ public final class ProfileOwnedTask {
                 permissionPending=true;platform.pause();
             }
         }
+    }
+    /** Private live capability, distinct from serialized WindowOwnership facts. */
+    public static final class NotesLaunch {
+        private final ProfileOwnedTask owner;
+        private final ProfileNotesTarget component;
+        private final WindowOwnership before;
+        private final String attemptId;
+        private final long deadline;
+        private boolean claimed,optionsBound,returned,confirmed;
+        private int result=-1;
+        private NotesLaunch(ProfileOwnedTask owner,ProfileNotesTarget component,WindowOwnership before,String attempt,long deadline){
+            this.owner=owner;this.component=component;this.before=before;attemptId=attempt;this.deadline=deadline;
+        }
+        public Map<String,Object> evidence(){
+            Map<String,Object> v=new LinkedHashMap<String,Object>();v.put("schema","hepta.profile-notes-same-leaf.v1");
+            v.put("generation",owner.generation);v.put("target_identity_sha256",owner.target.sha256);
+            v.put("component_sha256",component.sha256);v.put("attempt_id",attemptId);
+            v.put("display_id",owner.display);v.put("task_id",before.taskId);v.put("parent_task_id",before.parentTaskId);
+            v.put("task_token_id",before.taskTokenId);v.put("target_uid",owner.target.fullUid);
+            v.put("user_id",owner.target.profile.userId);v.put("user_serial",owner.target.profile.serial);
+            v.put("original_deadline_elapsed_ms",deadline);v.put("claimed",claimed);v.put("api_returned",returned);
+            v.put("framework_result",result);v.put("same_original_leaf_confirmed",confirmed);
+            v.put("retained_root_and_cookie_options_bound",optionsBound);
+            v.put("serialized_task_id_is_authority",false);v.put("new_leaf_allowed",false);v.put("saved_note_verified",false);
+            return Collections.unmodifiableMap(v);
+        }
+    }
+    private NotesLaunch notesLaunch;
+    public synchronized NotesLaunch prepareNotes(ProfileNotesTarget component,WindowOwnership before,String attempt,long deadline)throws Exception{
+        ProfileNotesTarget.requireTarget(target);
+        need(notesLaunch==null&&startAccepted&&!retiring&&!identityUnknown&&component!=null&&target.same(component.target)
+                &&before!=null&&attempt!=null&&attempt.matches("[0-9a-f]{64}"),"PROFILE_NOTES_LAUNCH_UNAVAILABLE");
+        platform.guard();actual(true);BackgroundOwnedSingleTask.Task current=observeTree(true);
+        requireNotesWindow(before,current,deadline);
+        notesLaunch=new NotesLaunch(this,component,before,attempt,deadline);return notesLaunch;
+    }
+    private void requireNotesWindow(WindowOwnership before,BackgroundOwnedSingleTask.Task current,long deadline)throws Exception{
+        long now=platform.now();need(!retiring&&!identityUnknown&&now<deadline&&current!=null&&root!=null&&leaf!=null
+                &&sameTask(leaf,current)&&root.id==before.parentTaskId&&current.id==before.taskId
+                &&leafTokenId.equals(before.taskTokenId),"PROFILE_NOTES_ORIGINAL_LEAF_CHANGED");
+        before.requireMatches(target,generation,display,before.windowId,current.id,now);platform.guard();
+    }
+    /** Binds only retained live tokens to a fresh Android options object. No wire constructor. */
+    public interface NotesOptionsBinding {void bind(Object rootToken,Object launchCookie,int leafId)throws Exception;}
+    /** Consumes once before the Android call. Numeric task lookup alone is not a missing-task fence. */
+    public synchronized int claimNotes(NotesLaunch plan,ProfileNotesTarget fresh,NotesOptionsBinding binding)throws Exception{
+        need(plan!=null&&plan==notesLaunch&&plan.owner==this&&!plan.claimed&&!plan.returned
+                &&plan.component.same(fresh)&&binding!=null,"PROFILE_NOTES_ATTEMPT_RETIRED_OR_CHANGED");
+        platform.guard();actual(true);requireNotesWindow(plan.before,observeTree(true),plan.deadline);
+        plan.claimed=true;
+        binding.bind(root.token,launchCookie,leaf.id);
+        platform.guard();actual(true);requireNotesWindow(plan.before,observeTree(true),plan.deadline);
+        plan.optionsBound=true;return leaf.id;
+    }
+    public synchronized void notesReturned(NotesLaunch plan,int result)throws Exception{
+        need(plan!=null&&plan==notesLaunch&&plan.owner==this&&plan.claimed&&plan.optionsBound&&!plan.returned,
+                "PROFILE_NOTES_RETURN_WITHOUT_ORIGINAL_ATTEMPT");
+        plan.returned=true;plan.result=result;need(result==0,"PROFILE_NOTES_START_NOT_FRESH_SUCCESS");
+    }
+    public synchronized boolean confirmNotes(NotesLaunch plan)throws Exception{
+        need(plan!=null&&plan==notesLaunch&&plan.owner==this&&plan.claimed&&plan.optionsBound&&plan.returned&&plan.result==0,
+                "PROFILE_NOTES_CONFIRM_WITHOUT_ORIGINAL_RETURN");
+        platform.guard();actual(true);BackgroundOwnedSingleTask.Task current=observeTree(true);
+        requireNotesWindow(plan.before,current,plan.deadline);
+        if(!(ProfileNotesTarget.PACKAGE+"/"+ProfileNotesTarget.CLASS).equals(current.top))return false;
+        plan.confirmed=true;return true;
     }
     public synchronized WindowOwnership window(int windowId,int observedTaskId,long deadline)throws Exception{
         need(startAccepted&&!retiring&&windowId>=0&&observedTaskId>0,"PROFILE_WINDOW_REQUEST_INVALID");

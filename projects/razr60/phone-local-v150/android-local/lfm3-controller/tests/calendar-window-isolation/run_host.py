@@ -136,7 +136,7 @@ def main():
             complete_listen_function_executed=False, complete_socket_loop_executed=False,
             response_bytes_and_retirement_state_are_explicit_host_inputs=True))
         production_names = ['InputChannelIsolation', 'WindowInfosCapture', 'AccessibilityWindowTokens', 'BrokerProtocol',
-                            'ProfileIdentity', 'ProfileTarget', 'PublicOwnGroupPolicy', 'PublicPermissionControllerUi',
+                            'ProfileIdentity', 'ProfileTarget', 'ProfileNotesTarget', 'PublicOwnGroupPolicy', 'PublicPermissionControllerUi',
                             'FixedIntentTools', 'WindowOwnership']
         production = [source / 'src/org/trillionnium/hepta/background' / (x + '.java') for x in production_names]
         heads = [source / 'compile-only/window-infos/android/view/InputWindowHandle.java',

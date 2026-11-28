@@ -32,7 +32,7 @@ def module(path, name):
 def calendar_legacy_closure(source, service_port):
     """Actual pure calendar dependencies; opaque lifecycle/model types always refuse."""
     actual_names = (
-        "NativeCalendarDateEnvelope", "NativeCalendarDateIntent", "NativeCalendarDateProtocol",
+        "NativeCalendarDateEnvelope", "NativeCalendarDateIntent", "NativeCalendarDateProtocol", "NativeCalendarDateProjection",
         "LocalInference", "LocalRuntimeConfig", "ModelProfile", "MobiMindContract", "MobiMindPins",
         "MobiMindPrivateFiles", "UiVenusInputContract", "UiVenusPins")
     source_paths = [source / ("src/org/trillionnium/hepta/local/" + name + ".java") for name in actual_names]

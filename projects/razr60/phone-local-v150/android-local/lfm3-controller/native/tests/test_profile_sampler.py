@@ -33,12 +33,12 @@ def float32(value):
 
 
 def expected_sampler(profile):
-    old = dict(temperature=0, top_p=1, top_k=1, repetition_penalty=1, seed=42)
+    old = dict(temperature=0, top_p=1, top_k=1, repetition_penalty=1, seed=42, set_fields=255)
     if profile != ORVENA:
         return old
     return dict(temperature=float32(.7), top_p=float32(.8), top_k=40,
                 repetition_penalty=1, seed=42, min_p=float32(.05),
-                presence_penalty=0, frequency_penalty=0)
+                presence_penalty=0, frequency_penalty=0, set_fields=255)
 
 
 def change_once(text, old, new):
@@ -71,7 +71,7 @@ def harness(existing):
     assert(s->temperature==(orvena?0.7f:0.0f));assert(s->top_p==(orvena?0.8f:1.0f));
     assert(s->top_k==(orvena?40:1));assert(s->min_p==(orvena?0.05f:0.0f));
     assert(s->repetition_penalty==1.0f&&s->presence_penalty==0.0f&&s->frequency_penalty==0.0f&&s->seed==42);
-    assert(!s->grammar_path&&!s->ignore_eos&&!in->config->sliding_window);
+    assert(!s->grammar_path&&!s->ignore_eos&&!in->config->sliding_window&&s->set_fields==255u);
     if(getenv("HEPTA_TEST_NO_EXPLICIT_GRAMMAR")){
         assert(!s->grammar_string&&s->chat_template_grammar.grammar_type==GENIEX_GRAMMAR_TYPE_USER);
         assert(s->chat_template_grammar.grammar&&!strcmp(s->chat_template_grammar.grammar,"root ::= \\\"x\\\"\\n"));
@@ -79,8 +79,8 @@ def harness(existing):
         assert(s->grammar_string&&!strcmp(s->grammar_string,"root ::= \\\"x\\\"\\n"));
         assert(s->chat_template_grammar.grammar_type==GENIEX_GRAMMAR_TYPE_NONE&&!s->chat_template_grammar.grammar);
     }
-    fprintf(stderr,"HOST_SAMPLER_CONFIG {\"temperature\":%.17g,\"top_p\":%.17g,\"top_k\":%d,\"min_p\":%.17g,\"repetition_penalty\":%.17g,\"presence_penalty\":%.17g,\"frequency_penalty\":%.17g,\"seed\":%d}\n",
-        (double)s->temperature,(double)s->top_p,s->top_k,(double)s->min_p,(double)s->repetition_penalty,(double)s->presence_penalty,(double)s->frequency_penalty,s->seed);
+    fprintf(stderr,"HOST_SAMPLER_CONFIG {\"temperature\":%.17g,\"top_p\":%.17g,\"top_k\":%d,\"min_p\":%.17g,\"repetition_penalty\":%.17g,\"presence_penalty\":%.17g,\"frequency_penalty\":%.17g,\"seed\":%d,\"set_fields\":%" PRIu32 "}\n",
+        (double)s->temperature,(double)s->top_p,s->top_k,(double)s->min_p,(double)s->repetition_penalty,(double)s->presence_penalty,(double)s->frequency_penalty,s->seed,s->set_fields);
     fputs("HOST_INPUT_IDS [",stderr);
     for(int32_t i=0;i<in->input_ids_count;i++){if(i)fputc(',',stderr);fprintf(stderr,"%" PRId32,in->input_ids[i]);}
     fputs("]\n",stderr);
@@ -163,13 +163,13 @@ def exercise(binary, root, profile, mode, existing, axis='npu', explicit_grammar
         assert len(input_captures) == expected_count, 'actual SDK input IDs capture count differs'
         wanted = expected_sampler(profile)
         for capture in captures:
-            assert capture == dict(wanted, min_p=wanted.get('min_p', 0), presence_penalty=0, frequency_penalty=0)
+            assert capture == dict(wanted, min_p=wanted.get('min_p', 0), presence_penalty=0, frequency_penalty=0, set_fields=255)
         for index, request in enumerate((A, B) if warm else (A,)):
             raw = (root / 'runs' / request / 'native-result.json').read_bytes()
             receipt = json.loads(raw)
             assert receipt['sampler_requested'] == wanted, 'receipt differs from actual submitted numeric policy'
             if profile != ORVENA:
-                assert b'"sampler_requested":{"temperature":0,"top_p":1,"top_k":1,"repetition_penalty":1,"seed":42},"image_token_bounds_exposed_by_abi":false,' in raw
+                assert b'"sampler_requested":{"temperature":0,"top_p":1,"top_k":1,"repetition_penalty":1,"seed":42,"set_fields":255},"image_token_bounds_exposed_by_abi":false,' in raw
             if mode in ('overflow', 'warm_overflow') and request == (B if warm else A):
                 assert receipt['generation_complete'] is False and receipt['generate_attempt_count'] == 0
                 assert receipt['prompt_budget']['admitted'] is False

@@ -83,15 +83,15 @@ const Profile profiles[] = {
      {"mmproj-LFM3-VL-2B-F16.gguf",378996032ULL,"1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e"}}
 };
 const Pin runtime_pins[] = {
-    {"libllama.so",5642424,"4bb7bd0f4fe0bd24ac32a80f920838fd2f525430ad58c5d5742cc745f7d0b835"},
-    {"libmtmd.so",1643536,"ccf32e264cdccc6378d5e4e005f4aedae39eb3e9a198550c5f7f3a4583bcaa4d"},
-    {"libllama-common.so",6242864,"8b05589a739339dd38ad524e9733d89650ef40b0a83fe3a95ff83716c98c6122"},
-    {"libggml.so",41088,"5dff1d15e528d1accb1704a1049a6556784cbfc32131fb64cef5c8847c171149"},
-    {"libggml-base.so",3534496,"bdd15d0ea024fd34a64d2eba32de79f615d35b79253e25b27b1440944fa6df40"},
-    {"libggml-cpu.so",936328,"b603d578bb3beb0c3727be748f327c002619827df701bf0b894632272670943b"},
-    {"libggml-hexagon.so",3874328,"67b886eb9bcdd298268a8463d74f07da4213024fe7ed89911c2e76c9e0d1491f"},
-    {"libggml-htp-v79.so",858848,"110d9e6ff7cff02fa73b0a3c03d8259222758934bdbcae5c819dae6729f362d5"},
-    {"libggml-opencl.so",7886880,"e395cf83e695aa9d21dd90a89460f936742c7c8c706cfbbdfa647dd316dd0875"},
+    {"libllama.so",5904288,"31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"},
+    {"libmtmd.so",1871104,"8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"},
+    {"libllama-common.so",6403792,"13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"},
+    {"libggml.so",41120,"fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"},
+    {"libggml-base.so",3578280,"cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"},
+    {"libggml-cpu.so",954144,"d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"},
+    {"libggml-hexagon.so",5106816,"2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"},
+    {"libggml-htp-v79.so",985960,"885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"},
+    {"libggml-opencl.so",8582528,"aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"},
     {"libomp.so",1234864,"b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"}
 };
 
@@ -223,11 +223,14 @@ bool abort_compute(void *data) noexcept { return !Request::progress(data); }
 struct Resources {
     llama_model *model=nullptr;llama_context *context=nullptr;mtmd_context *vision=nullptr;
     mtmd_bitmap *bitmap=nullptr;mtmd_input_chunks *chunks=nullptr;llama_sampler *sampler=nullptr;
+    ggml_backend_t vision_backend=nullptr;
     ~Resources() {
         if(sampler)llama_sampler_free(sampler);
         if(chunks)mtmd_input_chunks_free(chunks);
         if(bitmap)mtmd_bitmap_free(bitmap);
         if(vision)mtmd_free(vision);
+        // Keep the explicit OpenCL reference alive through all mtmd teardown.
+        if(vision_backend)ggml_backend_free(vision_backend);
         if(context)llama_free(context);
         if(model)llama_model_free(model);
     }
@@ -314,6 +317,13 @@ void infer(Request &r,common_json &receipt,std::string &raw) {
     stages.enter("language_context_init");
     res.context=llama_init_from_model(res.model,cp);need(res.context,"HTP0 context load failed");
     need(llama_n_ctx(res.context)==kContext,"actual context differs");r.check();
+    // The pinned mtmd loader allocates model buffers before constructing its
+    // scheduler backends. OpenCL buffer alignment requires an initialized
+    // backend context, so hold this exact selected GPU until after mtmd_free.
+    stages.enter("vision_backend_init");r.check();
+    res.vision_backend=ggml_backend_dev_init(gpu,nullptr);
+    need(res.vision_backend && ggml_backend_get_device(res.vision_backend)==gpu,
+        "explicit GPUOpenCL backend initialization failed; fallback forbidden");r.check();
     auto vp=mtmd_context_params_default();vp.use_gpu=true;vp.device=gpu;vp.n_threads=4;
     vp.warmup=false;vp.image_max_tokens=1024;vp.flash_attn_type=cp.flash_attn_type;
     vp.progress_callback=load_progress;vp.progress_callback_user_data=&r;
@@ -338,7 +348,7 @@ void infer(Request &r,common_json &receipt,std::string &raw) {
     common_chat_msg user;user.role="user";const auto user_text=r.prompt->str();
     const std::string marker=mtmd_default_marker();
     need(system.content.find(marker)==std::string::npos&&user_text.find(marker)==std::string::npos,"input contains reserved media marker");
-    user.content_parts={{"media_marker",marker},{"text",user_text}};
+    user.content_parts={{"media_marker",marker,""},{"text",user_text,""}};
     chat.messages={std::move(system),std::move(user)};
     const auto rendered=common_chat_templates_apply(templates.get(),chat);
     const auto formatted=rendered.prompt.str();need(!formatted.empty()&&formatted.size()<=1048576,"formatted prompt bound exceeded");

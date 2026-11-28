@@ -1,0 +1,25 @@
+{
+  "candidate_changes_considered": 533,
+  "candidate_changes_excluded": 112,
+  "candidate_changes_included": 421,
+  "excluded_categories": [
+    "Private phone captures, screenshots, request/owner records and tokenizer replay output",
+    "Machine-specific native compiler and execution receipts",
+    "Machine-bound helper scripts and current Mobi packaging pins",
+    "Historical execution result files not needed as public test source",
+    "Binary test dependencies; model weights and private keys are not source inputs"
+  ],
+  "exclusion_reasons": {
+    "actual_device_capture": 7,
+    "data_fixture_or_capture_not_explicitly_public_synthetic": 11,
+    "historical_build_or_execution_evidence_not_public_source": 59,
+    "historical_execution_receipt_not_required_public_source": 3,
+    "private_machine_data_or_binary_or_machine_bound_helper": 32
+  },
+  "full_canonical_suite_available_from_public_inputs": false,
+  "full_signed_apk_available_from_public_inputs": false,
+  "original_verifiers_unchanged": true,
+  "public_base": "b041f447e6cbe46510c49dbdbd4a1e567b8e5b6b",
+  "public_baseline_evidence_requalified": false,
+  "schema": "hepta.public-source-exclusions.v1"
+}

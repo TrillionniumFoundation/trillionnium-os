@@ -14,12 +14,13 @@ from verify_runtime import verify_runtime_archive
 from verify_mobimind_runtime import verify_mobimind_runtime,verify_worker_linker_policy
 from verify_ui_venus_runtime import verify_ui_venus_runtime,verify_worker_dynamic
 from verify_vlm_runtime import verify_vlm_runtime,verify_vlm_worker_dynamic
+from verify_mobi047_runtime import verify_mobi047_runtime,verify_mobi047_dynamic
 VARIANT=selected_variant(os.environ)
 CONFIGURATION=build_configuration(ROOT,VARIANT)
 OUT,OUTPUT_MARKER=claim_build_output(ROOT,VARIANT,os.environ)
 KEYS=ROOT/'keys'
 sdk_directory=os.environ.get('GENIEX_ANDROID_LIB_DIR')
-if not sdk_directory: raise RuntimeError('Set GENIEX_ANDROID_LIB_DIR to the pinned GenieX 0.10.0 Android arm64 lib directory')
+if not sdk_directory: raise RuntimeError('Set GENIEX_ANDROID_LIB_DIR to the pinned GenieX 0.12.0 Android arm64 lib directory')
 SDK=Path(sdk_directory).expanduser().resolve(strict=True)
 
 def tool(name, environment_name):
@@ -56,9 +57,9 @@ def run(args):
     return p.stdout
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
-if sha(SDK/'libgeniex.so') != '99e2dbc8d95b08f8bb31b61b3c84219f4b70d6effeb38d224d54eeb621f28a56':
+if sha(SDK/'libgeniex.so') != '1652df8156ed62d3a53925a95011d396f43fba73f1be1af1e037798d680e3c78':
     raise RuntimeError('Pinned GenieX Android library identity mismatch')
-if sha(ROOT/'native/vendor/geniex.h') != 'c5d441ee290c5ec83f01ec1af9a7c16cdd8c740b522b78c23ed667062fc21e40':
+if sha(ROOT/'native/vendor/geniex.h') != '0e773cf1e8318e68b8de6c8af75dc6a72a529397d61514617d91c796ba4dd9af':
     raise RuntimeError('Pinned GenieX header identity mismatch')
 libraries={'libhepta_local_runner.so':OUT/'libhepta_local_runner.so','libgeniex.so':SDK/'libgeniex.so'}
 for f in sorted((SDK/'llama_cpp').glob('*.so')):
@@ -70,7 +71,7 @@ missing=required-set(libraries)
 if missing: raise RuntimeError('Incomplete pinned llama_cpp runtime: '+str(sorted(missing)))
 if any('qairt' in name.lower() or 'qnn' in name.lower() for name in libraries):
     raise RuntimeError('QAIRT binaries cannot substitute for this GGUF runtime')
-runtime_archive=Path(os.environ.get('GENIEX_ANDROID_ARCHIVE',str(SDK.parent/'geniex-android-v0.10.0.tar.gz'))).expanduser().resolve()
+runtime_archive=Path(os.environ.get('GENIEX_ANDROID_ARCHIVE',str(SDK.parent/'geniex-android-v0.12.0.tar.gz'))).expanduser().resolve()
 runtime_relative={name:str(path.relative_to(SDK)) for name,path in libraries.items() if name!='libhepta_local_runner.so'}
 runtime_expected=verify_runtime_archive(runtime_archive,SDK,runtime_relative.values())
 mobi_directory=os.environ.get('MOBIMIND_ANDROID_RUNTIME_DIR')
@@ -94,6 +95,13 @@ vlm_expected=verify_vlm_runtime(ROOT,Path(vlm_directory).expanduser().resolve(st
 if set(vlm_expected)&set(libraries):
     raise RuntimeError('Current-frame VLM worker must not replace any existing runtime member')
 libraries.update({name:item['path'] for name,item in vlm_expected.items()})
+mobi047_directory=os.environ.get('MOBI047_ANDROID_RUNTIME_DIR')
+if not mobi047_directory:
+    raise RuntimeError('Set MOBI047_ANDROID_RUNTIME_DIR to the independently built Mobi047 output with lib/logs/generated proof')
+mobi047_expected=verify_mobi047_runtime(ROOT,Path(mobi047_directory).expanduser().resolve(strict=True))
+if set(mobi047_expected)&set(libraries):
+    raise RuntimeError('Mobi047 private ABI must not replace any existing GenieX/MNN/VLM runtime member')
+libraries.update({name:item['path'] for name,item in mobi047_expected.items()})
 build=json.loads((OUT/'mac-build-receipt.json').read_text())
 verify_source_inputs(ROOT,build)
 if build['build_configuration']!=CONFIGURATION or build.get('build_output_marker')!=OUTPUT_MARKER:
@@ -119,12 +127,19 @@ dependencies={}
 mobimind_linker_policy=None
 ui_venus_linker_policy=None
 vlm_linker_policy=None
+mobi047_linker_policy={}
 for name,path in libraries.items():
-    with path.open('rb') as binary: header=binary.read(20)
+    with path.open('rb') as binary: header=binary.read(52)
     if header[:4]!=b'\x7fELF' or len(header)<20 or header[5]!=1: raise RuntimeError('Not a little-endian ELF library: '+name)
     machine=struct.unpack_from('<H',header,18)[0]
     if name=='libggml-htp-v79.so':
         if machine!=164: raise RuntimeError('HTP v79 library is not Hexagon ELF')
+        continue
+    if name=='libm047-htp-v79.so':
+        if header[4]!=1 or machine!=164 or struct.unpack_from('<I',header,36)[0]!=0x79:
+            raise RuntimeError('Mobi047 DSP member is not exact v79 Hexagon ELF32')
+        dynamic=subprocess.run([READELF,'-d',str(path)],check=True,capture_output=True,text=True,timeout=30).stdout
+        mobi047_linker_policy[name]=verify_mobi047_dynamic(name,dynamic,mobi047_expected[name])
         continue
     if machine!=183 or header[4]!=2: raise RuntimeError('Android host library is not ELF64 AArch64: '+name)
     dynamic=subprocess.run([READELF,'-d',str(path)],check=True,capture_output=True,text=True,timeout=30).stdout
@@ -137,6 +152,8 @@ for name,path in libraries.items():
         ui_venus_linker_policy=verify_worker_dynamic(dynamic,ui_venus_expected[name])
     if name in vlm_expected:
         vlm_linker_policy=verify_vlm_worker_dynamic(dynamic,vlm_expected[name])
+    if name in mobi047_expected:
+        mobi047_linker_policy[name]=verify_mobi047_dynamic(name,dynamic,mobi047_expected[name])
     unresolved=set(needed)-set(libraries)-platform_libraries
     if unresolved: raise RuntimeError('Unresolved Android library dependencies for '+name+': '+str(sorted(unresolved)))
     dependencies[name]=needed
@@ -146,6 +163,8 @@ if ui_venus_linker_policy is None:
     raise RuntimeError('Independent UI-Venus App worker linker policy was not verified')
 if vlm_linker_policy is None:
     raise RuntimeError('Independent current-frame VLM worker linker policy was not verified')
+if set(mobi047_linker_policy)!=set(mobi047_expected):
+    raise RuntimeError('Every independent Mobi047 runtime member must pass its private linker policy')
 
 with zipfile.ZipFile(OUT/'base.apk') as base, zipfile.ZipFile(UNSIGNED,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     if actual_build_asset_name in base.namelist(): raise RuntimeError('Unexpected preexisting build identity asset')
@@ -236,6 +255,10 @@ vlm_elf=run([READELF,'-h','-l','-d',libraries['libhepta_local_vlm_runner.so']])
 if 'DYN (Position-Independent Executable file)' not in vlm_elf or '/system/bin/linker64' not in vlm_elf:
     raise RuntimeError('Current-frame VLM runner must be its independently pinned Android PIE')
 (REPORT/'vlm-runner-elf.txt').write_text(vlm_elf)
+mobi047_elf=run([READELF,'-h','-l','-d',libraries['libhepta_mobi047_runner.so']])
+if 'DYN (Position-Independent Executable file)' not in mobi047_elf or '/system/bin/linker64' not in mobi047_elf:
+    raise RuntimeError('Mobi047 App UID runner must be the installed Android PIE executable')
+(REPORT/'mobi047-runner-elf.txt').write_text(mobi047_elf)
 with zipfile.ZipFile(APK) as z:
     if len(z.namelist())!=len(set(z.namelist())): raise RuntimeError('Duplicate APK member')
     if z.read(actual_build_asset_name)!=actual_build_asset: raise RuntimeError('Packaged build identity differs from verified compiler inputs')
@@ -263,6 +286,9 @@ with zipfile.ZipFile(APK) as z:
         elif name in vlm_expected:
             expected=vlm_expected[name]['sha256'];provenance=vlm_expected[name]['provenance']
             if len(payload)!=vlm_expected[name]['bytes']: raise RuntimeError('VLM packaged member size differs: '+name)
+        elif name in mobi047_expected:
+            expected=mobi047_expected[name]['sha256'];provenance=mobi047_expected[name]['provenance']
+            if len(payload)!=mobi047_expected[name]['bytes']: raise RuntimeError('Mobi047 packaged member size differs: '+name)
         else:
             expected=runtime_expected[runtime_relative[name]]['sha256']; provenance='pinned_geniex_release_archive'
         if hashlib.sha256(payload).hexdigest()!=expected: raise RuntimeError('library hash mismatch: '+name)
@@ -286,21 +312,31 @@ receipt={'schema':'hepta.local-model.static-acceptance.v3','apk':str(APK),'apk_b
         'installed_runner_is_pie':True,'shared_model_slot':True,'private_one_use_request':True,
         'ordinary_app_runtime_qualified':False,'phone_action_dispatch_connected':False,'model_in_apk':False},
     'ui_venus_runtime':{'libraries':[{k:v for k,v in item.items() if k!='path'} for item in ui_venus_expected.values()],
-        'original_geniex_mnn_members_unchanged':True,'linker_policy':ui_venus_linker_policy,'installed_runner_is_pie':True,
+        'geniex_abi_migrated_consistently':True,'original_mnn_members_unchanged':True,'linker_policy':ui_venus_linker_policy,'installed_runner_is_pie':True,
         'shared_model_slot':True,'aggregate_three_session_recovery':True,'private_one_use_request':True,
         'ordinary_app_runtime_qualified':False,'phone_action_dispatch_connected':False,'model_in_apk':False,
         'full_multimodal_input_qualified':False,'no_context_shift_proven':False},
     'current_frame_vlm_runtime':{'libraries':[{k:v for k,v in item.items() if k!='path'} for item in vlm_expected.values()],
-        'original_geniex_mnn_ui_venus_members_unchanged':True,'linker_policy':vlm_linker_policy,
+        'geniex_ui_venus_abi_migrated_consistently':True,'original_mnn_members_unchanged':True,'linker_policy':vlm_linker_policy,
         'installed_runner_is_pie':True,'native_dispatch_available':False,'model_in_apk':False,
         'sdk_cpp_symbol_closure_verified':True,'vendor_opencl_namespace_verified':False,
         'ordinary_app_runtime_qualified':False,'full_multimodal_input_qualified':False},
+    'mobi047_runtime':{'version':'0.4.7','source_commit':'61b9a2c37a702eec985703434e7e4a440a413b41',
+        'libraries':[{k:v for k,v in item.items() if k!='path'} for item in mobi047_expected.values()],
+        'linker_policy':mobi047_linker_policy,'private_abi_closure_verified':True,
+        'existing_geniex_mnn_vlm_members_unchanged':True,'installed_runner_is_pie':True,
+        'tls_scratch_raii_patch_compiled':True,'native_tool_dispatch_available':False,
+        'java_controller_adapter_present':True,'shared_task_external_lease':True,
+        'context_tokens':8192,'trained_top_k':8,'expert_bank':64,'cache_slots':8,
+        'minimum_available_admission_bytes':5368709120,'minimum_available_runtime_bytes':1610612736,
+        'full_prompt_5k_qualified':False,'ordinary_app_runtime_qualified':False,
+        'tool_loop_qualified':False,'model_in_apk':False,'external_model_used':False},
     'fallback_allowed':False,'dsp_arch':'v79','host_library_dependencies':dependencies,
     'installed_on_phone':False,'ordinary_app_uid_accelerator_qualified':False,'phone_actions_supported':control,
     'accessibility_service_guarded_by_bind_permission':control,'task_trigger_private_nonce':control,
     'application_shared_engine_and_session':True,'process_wide_single_request':True,
     'native_runner_is_installed_pie':True,'model_in_apk':False,'libraries':lib_receipts,
     'resources_arsc_uncompressed':True,'resources_arsc_data_offset':resource_data_offset,'resources_arsc_alignment':4,
-    'artifacts':{'badging':'apk-badging.txt','permissions':'apk-permissions.txt','manifest':'apk-manifest.txt','signature':'apk-signature.txt','runner_elf':'runner-elf.txt','mobimind_runner_elf':'mobimind-runner-elf.txt','ui_venus_runner_elf':'ui-venus-runner-elf.txt','vlm_runner_elf':'vlm-runner-elf.txt'}}
+    'artifacts':{'badging':'apk-badging.txt','permissions':'apk-permissions.txt','manifest':'apk-manifest.txt','signature':'apk-signature.txt','runner_elf':'runner-elf.txt','mobimind_runner_elf':'mobimind-runner-elf.txt','ui_venus_runner_elf':'ui-venus-runner-elf.txt','vlm_runner_elf':'vlm-runner-elf.txt','mobi047_runner_elf':'mobi047-runner-elf.txt'}}
 (REPORT/'STATIC-ACCEPTANCE.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print(json.dumps({k:v for k,v in receipt.items() if k!='libraries'},indent=2),flush=True)

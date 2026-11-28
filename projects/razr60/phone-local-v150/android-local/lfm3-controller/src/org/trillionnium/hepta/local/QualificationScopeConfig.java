@@ -206,9 +206,36 @@ final class QualificationScopeConfig {
                     &&goal.packageName.equals(target.packageName),"explicit profile native target differs");
             return new CompletionInstalledIdentity(target,background);
         }
+        static CompletionInstalledIdentity captureManagedNotes(BackgroundSession background)throws Exception{
+            QualificationScope.require(background!=null&&background.selection.independentProfileDisplay,"explicit managed Notes scope required");
+            org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(background.profileTarget());
+            background.verifyProfileInstallation();background.inspectProfileNotes();
+            return new CompletionInstalledIdentity(background.profileTarget(),background);
+        }
         static CompletionInstalledIdentity captureNotes(Context context)throws Exception{
             Installed value=Installed.capture(context,"com.motorola.stylus");
             QualificationScope.require(value.uid>=10000&&value.uid<90000,"completion target must be an ordinary installed app");
+            return new CompletionInstalledIdentity(value);
+        }
+        /** Identity capture for an explicit read-only observation result. This
+         * adds no package, launch, input permission or business result provider. */
+        static CompletionInstalledIdentity captureObservedPage(Context context,TaskAuthorization.Gate authorization,
+                BackgroundSession background)throws Exception{
+            QualificationScope.require(authorization!=null&&background!=null&&background.selection!=null,
+                    "page observation requires the actual background selection");
+            authorization.ready();background.selection.requireTaskTarget(authorization.authorization.immutableOwner(),authorization.authorization);
+            BackgroundTaskTarget target=background.selection.taskTarget;
+            QualificationScope.require(target!=null&&target.explicitSelection&&!target.webHelper()&&target.nativeGoal==null
+                    &&new java.util.HashSet<String>(java.util.Arrays.asList("open","find_app","wait","done"))
+                        .containsAll(authorization.authorization.allowedTools),"page observation has no business or input authority");
+            if(background.profileTarget()!=null){
+                background.verifyProfileInstallation();
+                QualificationScope.require(target.profileTarget!=null&&target.profileTarget.same(background.profileTarget()),
+                        "page observation profile selection changed");
+                return new CompletionInstalledIdentity(background.profileTarget(),background);
+            }
+            Installed value=Installed.capture(context,target.packageName);
+            QualificationScope.require(value.uid>=10000&&value.uid<90000,"page observation requires an ordinary selected app UID");
             return new CompletionInstalledIdentity(value);
         }
         static CompletionInstalledIdentity captureCalculator(Context context)throws Exception{

@@ -73,7 +73,7 @@ def main():
     deps=[src/PACKAGE/n for n in ('ObservationCaptureEvidence.java', 'NativeAppGoal.java','NativeAppEvidence.java','NativeXiaomiProductPage.java')]
     deps += [src/PACKAGE/n for n in ('NativeCtripFormObservation.java','NativeActionSnapshotCheck.java',
              'ObservedChildText.java','ObservedScrollActions.java','ObservedImeEnter.java','ObservedTargetLabels.java')]
-    deps += [src/'src/org/trillionnium/hepta/background'/(n+'.java') for n in ('ProfileIdentity','ProfileTarget','WindowOwnership')]
+    deps += [src/'src/org/trillionnium/hepta/background'/(n+'.java') for n in ('ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership')]
 
     tests=[test/n for n in ('ActualXiaomiImageModalFixture.java','NativeXiaomiImageModalHostTest.java')]
     inputs=deps+tests+[Path(__file__).resolve()]+sorted((test/'fixtures').iterdir())

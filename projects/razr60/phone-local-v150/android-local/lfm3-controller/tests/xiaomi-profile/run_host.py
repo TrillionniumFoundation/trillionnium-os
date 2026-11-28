@@ -89,7 +89,7 @@ def main():
         "import android.content.*;import android.content.pm.*;import java.io.IOException;import java.util.List;\n"
         "final class BackgroundTaskOrganizer {\n" + "\n".join(methods) + "\n}\n")
     files.append(organizer_port)
-    names = ("ProfileIdentity", "ProfileTarget", "WindowOwnership", "BrokerProtocol", "PublicPermissionControllerUi",
+    names = ("ProfileIdentity", "ProfileTarget", 'ProfileNotesTarget', "WindowOwnership", "BrokerProtocol", "PublicPermissionControllerUi",
         "PublicOwnGroupPolicy", "FixedIntentTools", "BackgroundOwnedTaskPolicy", "BackgroundOwnedSingleTask",
         "ProfileTaskPolicy", "ProfileOwnedTask", "ProfilePermissionTransient", "ProfileDisplayCustody", "ProfilePackages")
     files += [bg / (name + ".java") for name in names]

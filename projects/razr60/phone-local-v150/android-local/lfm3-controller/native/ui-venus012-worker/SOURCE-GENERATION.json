@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.ui-venus.app-native-source.v1",
+  "upstream_worker_sha256": "07cd434bea9d1214acef499a69ed204ecef879a6ac05c82f24d062160e2efb3e",
+  "worker_source_sha256": "767fd5c1f4ae3beba8ea22cc86d3de4923cefede6b29eab5993ebe4d001b8229",
+  "wrapper_source_sha256": "d175b07f001ebc006f50041b0c6eab3aeae31400a7ab21ec78174d880a125941",
+  "files": [
+    {
+      "path": "native/app-entry-guard.h",
+      "bytes": 12192,
+      "sha256": "f9d8d6d4cc29257990c9a1d85dda5550157a473511f199683d63b7aa45f24bf5"
+    },
+    {
+      "path": "native/official-mobile.h",
+      "bytes": 3630,
+      "sha256": "9fa089893f13a1ed809227b38d79bc6600f518a1521aa0cefb30cafff6075c0b"
+    },
+    {
+      "path": "native/parent-death-guard.h",
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "path": "native/phase-timing.h",
+      "bytes": 2899,
+      "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
+    },
+    {
+      "path": "native/probe-worker.c",
+      "bytes": 3880,
+      "sha256": "d175b07f001ebc006f50041b0c6eab3aeae31400a7ab21ec78174d880a125941"
+    },
+    {
+      "path": "native/publish-appuid.inc",
+      "bytes": 1006,
+      "sha256": "d8113d5b3242a5a9a4f8eb54c7e6ebaee03dedb9d770948145ef18c845cf5fe3"
+    },
+    {
+      "path": "native/sha256-dispatch.h",
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    {
+      "path": "native/vendor/geniex.h",
+      "bytes": 47851,
+      "sha256": "0e773cf1e8318e68b8de6c8af75dc6a72a529397d61514617d91c796ba4dd9af"
+    },
+    {
+      "path": "native/vendor/llama/LICENSE",
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "path": "native/vendor/llama/PIN.json",
+      "bytes": 1406,
+      "sha256": "757c9e30334606eb117b91d14e166ccf9ac3d46ef5fc95d6bfe860e5820af71f"
+    },
+    {
+      "path": "native/vendor/llama/ggml-alloc.h",
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "path": "native/vendor/llama/ggml-backend.h",
+      "bytes": 29047,
+      "sha256": "34464da4b46314c710cd634626578c6f2a6811431d41eddaf5e8aa77082fea2a"
+    },
+    {
+      "path": "native/vendor/llama/ggml-cpu.h",
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "path": "native/vendor/llama/ggml-opt.h",
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "path": "native/vendor/llama/ggml.h",
+      "bytes": 119446,
+      "sha256": "c9400b4ea60067c690fa08fcdf365e0b2b747bd815db84d26c562eda8e99ba25"
+    },
+    {
+      "path": "native/vendor/llama/gguf.h",
+      "bytes": 11355,
+      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
+    },
+    {
+      "path": "native/vendor/llama/llama.h",
+      "bytes": 91177,
+      "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
+    },
+    {
+      "path": "native/venus-runtime.inc",
+      "bytes": 14609,
+      "sha256": "dded2523de145685c171fd3dfe56c9a2e101c00beff6e6c8d7560eb6977a46a9"
+    },
+    {
+      "path": "native/worker-venus.c",
+      "bytes": 31676,
+      "sha256": "767fd5c1f4ae3beba8ea22cc86d3de4923cefede6b29eab5993ebe4d001b8229"
+    }
+  ],
+  "model": {
+    "name": "UI-Venus-2-9B-Q4_0.gguf",
+    "bytes": 5482832672,
+    "sha256": "2e881d6e74899b47b1f0c9052abeeb0a7ff55913dfb18d942a3de3cadb3d1adb"
+  },
+  "mmproj": {
+    "name": "mmproj-UI-Venus-2-9B-f16.gguf",
+    "bytes": 918165664,
+    "sha256": "6ef77c3bf87391664be7cd71c595352e7281dabe52f24e961e2deace550f3af2"
+  },
+  "sdk_commit": "071f609995470bdb0e0769ab964754adfaab7e47",
+  "llama_commit": "19cce6919992fdffd92e0ac152caaf1e2b8f254e",
+  "same_directory_bootstrap_bytes_unchanged": true,
+  "parent_guard_bytes_unchanged": true,
+  "no_sdk_binary_changes": true,
+  "original_app_source_changed": false,
+  "mode": "vlm",
+  "context_tokens": 8192,
+  "max_tokens": 1024,
+  "deadline_ms": 300000,
+  "enable_thinking": true,
+  "full_multimodal_token_admission_proven": false,
+  "no_context_shift_proven": false,
+  "actions_dispatched": false,
+  "phone_contacted": false,
+  "compiled": false,
+  "ordinary_app_qualified": false,
+  "entry_guard_sha256": "f9d8d6d4cc29257990c9a1d85dda5550157a473511f199683d63b7aa45f24bf5",
+  "sdk_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+  "llama_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "shell_source_generation_sha256": "ffee82c294c5859019ab0229d6df768d4ac17cd9549f8ea97228c51e6301f65f",
+  "original_core_byte_unchanged": false,
+  "original_shell_candidate_modified": false,
+  "app_argv_prefix": [
+    "--expected-parent-pid",
+    "--expected-app-uid",
+    "--app-files-dir"
+  ],
+  "expected_uid_minimum": 10000,
+  "baseline_app_manifest_sha256": "55471953c426515755ef11cff29e0df2b4bb41e306046f9d71c80a77ae491d52",
+  "execution_identity_policy": "actual UID/EUID equals explicit expected App UID >=10000; direct named App parent; no shell fallback",
+  "profile": "ui-venus2-9b-q4_0-f16-mmproj",
+  "variant": "q4_0-model-contract-only",
+  "only_model_identity_literals_changed": true,
+  "runtime_core_source_sha256": "28c7209d50b4a13e03b22d65afad92defbb0761aaac6e93c39170ea7d13ac396",
+  "baseline_native_source_manifest_sha256": "62dc3be1929d7c99314ad596711966e12504463490eb080d1bb2675acadbedbc",
+  "baseline_app_source_generation_sha256": "c84fd4e7d97f2657aaf3e16f1307ba032ca9dc6c03f0f5d5a4fa3659960a91d5",
+  "baseline_native_members_verified": 38,
+  "baseline_q4_0_source_generation_sha256": "4bd089e0d061ce1832fda00e764b28e282eb2a991c6037fa50d6f585f3543000",
+  "only_declared_abi_migration": true
+}

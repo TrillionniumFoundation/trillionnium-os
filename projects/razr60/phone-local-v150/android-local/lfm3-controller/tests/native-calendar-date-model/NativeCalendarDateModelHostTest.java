@@ -113,19 +113,26 @@ public final class NativeCalendarDateModelHostTest {
         final NativeCalendarDateSessionHostTest.Env nativeEnv;
         final File files;final Context context;final ManualExecutor executor=new ManualExecutor();
         final LocalModelEngine engine;final VlmInferenceAdapter adapter;final Guard guard=new Guard();
-        final NativeAppSession.CalendarOffer offer;final LocalInference.CurrentFrame frame;final DecisionGrammar grammar;
+        final NativeAppSession.CalendarOffer offer;final LocalInference.CurrentFrame frame,originalFrame;final NativeCalendarDateEnvelope source;final DecisionGrammar grammar;
         byte[] raw;Object lastRound;Callback lastCallback;
-        Environment()throws Exception{
+        Environment()throws Exception{this(null,NativeCalendarDateSessionHostTest.gui());}
+        Environment(NativeCalendarDateProjection.Codec codec,LocalRuntimeConfig config)throws Exception{
             LocalModelEngine.fixtureReset();OwnedGenerationScope.reset();android.system.Os.failFsyncPath=null;
-            nativeEnv=new NativeCalendarDateSessionHostTest.Env();files=nativeEnv.directory.toFile();context=new Context(files);
-            engine=new LocalModelEngine(context,NativeCalendarDateSessionHostTest.gui(),executor);adapter=new VlmInferenceAdapter(context,engine);
+            nativeEnv=new NativeCalendarDateSessionHostTest.Env(NativeCalendarDateSessionHostTest.OWNER,codec!=null);files=nativeEnv.directory.toFile();context=new Context(files);
+            engine=new LocalModelEngine(context,config,executor);adapter=new VlmInferenceAdapter(context,engine);
             NativeAppEvidence.Frame f=nativeEnv.calendarFrame;
-            frame=new LocalInference.CurrentFrame(nativeEnv.image.toFile(),TASK,nativeEnv.goal.ownerSha256,f.observationId,f.generation,
+            originalFrame=new LocalInference.CurrentFrame(nativeEnv.image.toFile(),TASK,nativeEnv.goal.ownerSha256,f.observationId,f.generation,
                 f.packageName,f.screenshotSha,f.width,f.height,f.displayId,f.windowId,f.rotation,f.capturedElapsedMs,
                 nativeEnv.owner.getBytes(StandardCharsets.UTF_8),guard);
-            NativeCalendarDateEnvelope source=NativeCalendarDateEnvelope.capture(nativeEnv.goal,f,frame,nativeEnv.profile,adapter.configuration(),nativeEnv.clock);
+            NativeCalendarDateEnvelope captured=NativeCalendarDateEnvelope.capture(nativeEnv.goal,f,originalFrame,nativeEnv.profile,adapter.configuration(),nativeEnv.clock);
+            source=codec==null?captured:captured.projectForModel(codec,nativeEnv.clock);frame=source.modelImage();
             offer=nativeEnv.session.offerCalendarDate(source,adapter,nativeEnv.clock,NativeCalendarDateSessionHostTest.START+30000);grammar=offer.grammar();
             raw=("\n"+NativeCalendarDateSessionHostTest.raw(source)+" \n").getBytes(StandardCharsets.UTF_8);
+            if(codec!=null){
+                JSONObject selected=new JSONObject(NativeCalendarDateSessionHostTest.raw(source));selected.put("reason","选择日期");
+                selected.put("left",200);selected.put("top",130);selected.put("right",230);selected.put("bottom",160);
+                raw=selected.toString().getBytes(StandardCharsets.UTF_8);
+            }
             adapter.beginTask(TASK);
         }
         Object request()throws Exception{return request(new Callback(engine));}

@@ -104,6 +104,9 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
     }
     @Override public void createRoot(Object cookie)throws Exception{organizer.createRoot(cookie);}
     @Override public void bindRoot(Object token,Object cookie)throws Exception{organizer.bindProfileRoot(token,cookie);}
+    void bindNotesLeaf(ActivityOptions options,Object root,Object cookie,int leafId)throws Exception{
+        organizer.bindProfileNotesLeaf(options,root,cookie,leafId);
+    }
     @Override public void removeLeaf(Object token)throws Exception{organizer.removeOwnedLeaf(token);}
     @Override public boolean deleteRoot(Object token)throws Exception{return organizer.deleteOwnedContainer(token);}
     @Override public void removeLeaf(Object token,ProfileOwnedTask.CleanupEffectCheck check)throws Exception{

@@ -141,6 +141,8 @@ public final class BackgroundDisplayBroker {
     private volatile BrokerProtocol.Request activeProfileRequest;
     private volatile WindowOwnership profileWindow;
     private volatile String profileWindowRequest;
+    private volatile String profileNotesRequest;
+    private volatile ProfileNotesTarget profileNotesComponent;
     private volatile boolean profileRequestDispatched;
     private volatile java.util.Map<String,Object> profileCleanupReadback;
     private volatile java.util.Map<String,Object> profilePersonalAudit;
@@ -520,6 +522,13 @@ public final class BackgroundDisplayBroker {
                 profileWindow=profileOwnedTask.window(r.windowId,r.observedTaskId,Math.min(r.deadline,expires));
                 profileWindowRequest=r.requestId;
                 refreshProfileTaskEvidence();
+            } else if(config.profileTarget!=null&&"profile_notes_target".equals(r.operation)) {
+                guard(r,true);ProfileNotesTarget.requireTarget(config.profileTarget);
+                if(profileOwnedTask==null||!profileOwnedTask.observe())throw new BrokerProtocol.Refusal("PROFILE_NOTES_TASK_NOT_ACTIVE");
+                profileNotesComponent=profilePackages.notesTarget(config.profileTarget,Math.min(r.deadline,expires));
+                profileNotesRequest=r.requestId;guard(r,true);refreshProfileTaskEvidence();
+            } else if(config.profileTarget!=null&&"profile_notes_create".equals(r.operation)) {
+                dispatched=dispatchProfileNotes(r);
             } else if(config.profileTarget!=null&&"calendar_probe".equals(r.operation)) {
                 probeCalendarWindow(r);
             } else if(config.profileTarget!=null&&"calendar_date".equals(r.operation)) {
@@ -797,6 +806,49 @@ public final class BackgroundDisplayBroker {
         if(!observed)throw new BrokerProtocol.Refusal("PROFILE_LAUNCH_NOT_OBSERVED");
         if(initialization)requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));
         refreshProfileTaskEvidence();
+        return true;
+    }
+    /** Compiled SEND within one already owned managed Notes leaf; no main-display route. */
+    private boolean dispatchProfileNotes(BrokerProtocol.Request r)throws Exception{
+        guard(r,true);ProfileNotesTarget.requireTarget(config.profileTarget);
+        if(config.publicOwnGroupScope==null||profileOwnedTask==null||profilePreparing)
+            throw new BrokerProtocol.Refusal("PROFILE_NOTES_ACTIVE_SCOPE_REQUIRED");
+        final long deadline=Math.min(r.deadline,expires);
+        ProfileNotesTarget metadata=profilePackages.notesTarget(config.profileTarget,deadline);
+        if(!metadata.sha256.equals(r.notesComponentSha256)||metadata.target.fullUid!=r.targetUid)
+            throw new BrokerProtocol.Refusal("PROFILE_NOTES_COMPONENT_CHANGED");
+        WindowOwnership before=profileOwnedTask.window(r.windowId,r.observedTaskId,deadline);
+        ProfileOwnedTask.NotesLaunch plan=profileOwnedTask.prepareNotes(metadata,before,r.attemptId,deadline);
+        FixedIntentTools.forAction("notes.create").validatePayload(r.payload);
+        Intent intent=new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .setComponent(new ComponentName(ProfileNotesTarget.PACKAGE,ProfileNotesTarget.CLASS))
+                .putExtra(Intent.EXTRA_TEXT,r.payload).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        synchronized(dispatchGate){
+            guard(r,true);ProfileNotesTarget fresh=profilePackages.notesTarget(config.profileTarget,deadline);
+            final ActivityOptions options=ActivityOptions.makeBasic().setLaunchDisplayId(displayId);
+            profileOwnedTask.claimNotes(plan,fresh,(root,cookie,leafId)->profilePlatform.bindNotesLeaf(options,root,cookie,leafId));
+            guard(r,true);if(!fixedToolsConsumed.add("profile_notes_create"))throw new BrokerProtocol.Refusal("PROFILE_NOTES_ALREADY_CONSUMED");
+            profileRequestDispatched=true;effectInFlight=true;
+            try{
+                Object result=startActivityAsUser.invoke(activityTasks,null,"com.android.shell",null,intent,"text/plain",null,null,0,0,null,
+                        options.toBundle(),config.profileTarget.profile.userId);
+                if(!(result instanceof Integer))throw new BrokerProtocol.Refusal("PROFILE_NOTES_START_RESULT_UNAVAILABLE");
+                profileOwnedTask.notesReturned(plan,((Integer)result).intValue());
+            }finally{effectInFlight=false;}
+        }
+        boolean observed=false;
+        while(SystemClock.elapsedRealtime()<deadline-100){
+            guard(r,true);if(profileOwnedTask.confirmNotes(plan)){observed=true;break;}Thread.sleep(40);
+        }
+        if(!observed)throw new BrokerProtocol.Refusal("PROFILE_NOTES_EDITOR_NOT_OBSERVED_IN_ORIGINAL_LEAF");
+        if(!metadata.same(profilePackages.notesTarget(config.profileTarget,deadline)))throw new BrokerProtocol.Refusal("PROFILE_NOTES_COMPONENT_CHANGED");
+        guard(r,true);refreshProfileTaskEvidence();
+        fixedIntentProofs.put(r.requestId,new JSONObject().put("schema","hepta.profile-notes-fixed-intent.v1")
+                .put("request_id",r.requestId).put("generation",config.generation).put("display_id",displayId)
+                .put("action","notes.create").put("attempt_id",r.attemptId).put("payload_sha256",FixedIntentTarget.payloadSha256(r.payload))
+                .put("target",new JSONObject(FixedIntentTarget.managedNotes(metadata).evidence()))
+                .put("owned_window_before_wire",before.wire()).put("same_leaf",new JSONObject(plan.evidence()))
+                .put("attempt_consumed",true).put("resolved_type","text/plain").put("saved_note_verified",false));
         return true;
     }
     /** Read-only ROM qualification. It cannot consume a calendar model intent or inject input. */
@@ -1104,21 +1156,60 @@ public final class BackgroundDisplayBroker {
                 KeyCharacterMap.VIRTUAL_KEYBOARD,0,KeyEvent.FLAG_FROM_SYSTEM,InputDevice.SOURCE_KEYBOARD);
         keyDisplayId.invoke(down,displayId);keyDisplayId.invoke(up,displayId);
         boolean downOk,upOk;
-        synchronized(dispatchGate){
-            guard(r,true);
-            if(!profileOwnedTask.observe())throw new BrokerProtocol.Refusal("PROFILE_BACK_TARGET_CHANGED");
-            int actualUid=profileReadback.target.fullUid;
-            profileRequestDispatched=true;effectInFlight=true;
-            try{
-                downOk=Boolean.TRUE.equals(injectInput.invoke(inputManager,down,1,actualUid));
-                upOk=Boolean.TRUE.equals(injectInput.invoke(inputManager,up,1,actualUid));
-            }finally{effectInFlight=false;}
+        boolean downAttempted=false,downReturned=false,upAttempted=false,upReturned=false;
+        Object downReturn=null,upReturn=null;
+        int diagnosticUid=-1,diagnosticDisplay=-1;
+        String injectionPhase="before_down";Throwable injectionFailure=null;
+        try{
+            synchronized(dispatchGate){
+                guard(r,true);
+                if(!profileOwnedTask.observe())throw new BrokerProtocol.Refusal("PROFILE_BACK_TARGET_CHANGED");
+                int actualUid=profileReadback.target.fullUid;
+                diagnosticUid=actualUid;diagnosticDisplay=displayId;
+                profileRequestDispatched=true;effectInFlight=true;
+                try{
+                    injectionPhase="down";downAttempted=true;
+                    downReturn=injectInput.invoke(inputManager,down,1,actualUid);downReturned=true;
+                    downOk=Boolean.TRUE.equals(downReturn);
+                    injectionPhase="up";upAttempted=true;
+                    upReturn=injectInput.invoke(inputManager,up,1,actualUid);upReturned=true;
+                    upOk=Boolean.TRUE.equals(upReturn);injectionPhase="returned";
+                }finally{effectInFlight=false;}
+            }
+        }catch(Exception|Error failure){injectionFailure=failure;throw failure;}
+        finally{
+            // After releasing dispatchGate. Diagnostic I/O never holds input authority.
+            if(diagnosticUid>=0)profileBackInjectionDiagnostic(r,diagnosticDisplay,diagnosticUid,now,
+                    downAttempted,downReturned,downReturn,upAttempted,upReturned,upReturn,injectionPhase,injectionFailure);
         }
         if(!downOk||!upOk)throw new BrokerProtocol.Refusal("PROFILE_BACK_INJECTION_NOT_CONFIRMED");
         guard(r,true);
         if(!profileOwnedTask.observe())throw new BrokerProtocol.Refusal("PROFILE_BACK_RESULT_NOT_OBSERVED");
         refreshProfileTaskEvidence();
         return true;
+    }
+
+    /** Owned merged-stream diagnostics only; neither an action receipt nor cleanup authority. */
+    private void profileBackInjectionDiagnostic(BrokerProtocol.Request r,int id,int uid,long when,
+            boolean downAttempted,boolean downReturned,Object downReturn,
+            boolean upAttempted,boolean upReturned,Object upReturn,String phase,Throwable failure){
+        try{
+            Throwable cause=failure instanceof InvocationTargetException?((InvocationTargetException)failure).getTargetException():null;
+            JSONObject record=new JSONObject().put("schema","hepta.profile-back-injection-diagnostic.v1")
+                    .put("generation",config.generation).put("request_id",r.requestId).put("request_sha256",ProfileIdentity.sha(r.bytes))
+                    .put("display_id",id).put("target_uid",uid).put("inject_mode",1)
+                    .put("down_time_uptime_ms",when).put("down_event_uptime_ms",when).put("up_event_uptime_ms",when+1)
+                    .put("down_attempted",downAttempted).put("down_returned",downReturned)
+                    .put("down_boolean",downReturn instanceof Boolean?downReturn:JSONObject.NULL)
+                    .put("down_return_class",!downReturned?JSONObject.NULL:downReturn==null?"null":downReturn.getClass().getName())
+                    .put("up_attempted",upAttempted).put("up_returned",upReturned)
+                    .put("up_boolean",upReturn instanceof Boolean?upReturn:JSONObject.NULL)
+                    .put("up_return_class",!upReturned?JSONObject.NULL:upReturn==null?"null":upReturn.getClass().getName())
+                    .put("phase",phase).put("exception_class",failure==null?JSONObject.NULL:failure.getClass().getName())
+                    .put("exception_cause_class",cause==null?JSONObject.NULL:cause.getClass().getName())
+                    .put("model_input",false).put("action_authority",false);
+            System.err.println(record.toString());
+        }catch(Throwable ignored){/* A diagnostic failure cannot change the original input result or exception. */}
     }
 
     private void requireUnlocked() throws BrokerProtocol.Refusal {
@@ -2032,6 +2123,8 @@ public final class BackgroundDisplayBroker {
                 .put("public_profile_recent_history",publicProfileHistory==null?JSONObject.NULL:new JSONObject(publicProfileHistory.evidence()))
                 .put("public_policy_diagnostics",new JSONObject(publicPolicyFailures.evidence()));
         }
+        if(r!=null&&r.requestId.equals(profileNotesRequest)&&profileNotesComponent!=null)
+            value.put("profile_notes_component_wire",profileNotesComponent.wire());
         if(r!=null&&r.requestId.equals(calendarProbeRequest)&&calendarProbeEvidence!=null)
             value.put("calendar_window_probe",new JSONObject(calendarProbeEvidence.toString()));
         if(r!=null&&r.requestId.equals(calendarDateRequest)&&calendarDateEvidence!=null)

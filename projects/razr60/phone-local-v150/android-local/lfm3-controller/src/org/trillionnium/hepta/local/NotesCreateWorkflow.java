@@ -91,6 +91,13 @@ public final class NotesCreateWorkflow {
                     &&NotesCompletionEvidence.insertedAtHead(previousRows,row.after.frame,body))
                 insertedListObservation=row.after.frame.observationId;
         }
+        private org.trillionnium.hepta.background.WindowOwnership managedAnchor;
+        synchronized void bindManagedAnchor(org.trillionnium.hepta.background.WindowOwnership anchor){
+            if(installed.profileTarget==null){require(anchor==null,"personal child cannot receive profile evidence");return;}
+            require(!consumed&&managedAnchor==null&&anchor!=null&&installed.profileTarget.sha256.equals(anchor.targetSha256)
+                    &&installed.uid==anchor.fullUid&&displayId==anchor.displayId&&generation.equals(anchor.generation),
+                    "managed Notes original completion anchor required");managedAnchor=anchor;
+        }
         private int issued;
         private ChildCall current;
         Grant(String task,int step,String run,String beforeId,String afterId,String attempt,
@@ -139,7 +146,9 @@ public final class NotesCreateWorkflow {
         }
         boolean domain(Observation o){
             NotesCompletionEvidence.Frame f=o==null?null:o.frame;
-            return f!=null&&f.metadataObserved&&f.windowType==1&&f.windowId>=0&&!f.nodesTruncated
+            return f!=null&&NotesCompletionEvidence.domain(f,installed)
+                    &&(installed.profileTarget==null||NotesCompletionEvidence.sameProfileOwner(managedAnchor,f.profileWindow))
+                    &&f.metadataObserved&&f.windowType==1&&f.windowId>=0&&!f.nodesTruncated
                     &&NotesCompletionEvidence.NOTES.equals(f.packageName)&&f.displayId==displayId
                     &&Objects.equals(generation,f.backgroundGeneration)
                     &&(displayId==0?generation==null:displayId>0&&generation!=null&&generation.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"));

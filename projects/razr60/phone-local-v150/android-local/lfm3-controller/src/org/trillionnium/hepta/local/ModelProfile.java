@@ -2,7 +2,7 @@ package org.trillionnium.hepta.local;
 
 /** Closed artifact allowlist. Names never select an arbitrary path or model family. */
 public final class ModelProfile {
-    public static final String LLAMA_COMMIT="19cce6919992fdffd92e0ac152caaf1e2b8f254e";
+    public static final String LLAMA_COMMIT="93cf736a8d1d46aa922e27eb64aa712bcd5ebc30";
     public static final ModelProfile LFM3=new ModelProfile("lfm3-1.7b-qad-q4_0","LFM3-1.7B",
             "LiquidAI/LFM3-1.7B-GGUF","", "LFM3-1.7B-QAD-Q4_0.gguf",1049615680L,
             "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452","lfm3",true,3L<<30);
@@ -67,6 +67,12 @@ public final class ModelProfile {
     public static final ModelProfile NANBEIGE42_3B=new ModelProfile("nanbeige4.2-3b-q4_k_m","Nanbeige4.2 3B（实验）",
             "bartowski/Nanbeige_Nanbeige4.2-3B-GGUF","210b0d6d6c1046044c7ea9d16c9ce3b5716ec2d2","Nanbeige_Nanbeige4.2-3B-Q4_K_M.gguf",2684023968L,
             "b92d2e35c9876b0c4bc671996360204f4149d0546c23d5954d5eb3b106c81f24","nanbeige",true,6L<<30);
+    // Flash-streamed text-only candidate. Full trained top-k is retained; 5 GiB
+    // is launch headroom and does not represent total RAM or a measured peak.
+    public static final ModelProfile MOBI047_35B=new ModelProfile("minicpm47-35b-a3b-mobi047","MiniCPM-V 4.7 35B-A3B（专家流式实验）",
+            "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon","f125f5a71552e70ccc2d5b0061f77f311bee70c5",
+            "minicpm47-les-hexagon.gguf",1662732800L,
+            "a1e700ae07b0d46ccf06b3fc65da503ef3adaeaa149b741a3da04fb48d8f2f83","qwen35moe",true,5L<<30);
     public final String id,displayName,repository,revision,fileName,sha256,architecture;
     public final long bytes,minimumAvailableBytes;
     public final boolean exactTokenizationRequired;
@@ -78,6 +84,7 @@ public final class ModelProfile {
     }
     public static ModelProfile named(String id){
         if(LFM3.id.equals(id))return LFM3;
+        if(MOBI047_35B.id.equals(id))return MOBI047_35B;
         if(LFM25_8B_A1B.id.equals(id))return LFM25_8B_A1B;
         if(GUI_OWL_4B.id.equals(id))return GUI_OWL_4B;
         if(LFM3_VL_2B.id.equals(id))return LFM3_VL_2B;
@@ -93,6 +100,7 @@ public final class ModelProfile {
         if(NANBEIGE42_3B.id.equals(id))return NANBEIGE42_3B;
         throw new IllegalArgumentException("unknown pinned model_profile");
     }
+    public boolean mobi047(){return this==MOBI047_35B;}
     public boolean visual(){return this==GUI_OWL_4B||this==LFM3_VL_2B;}
     /** Closed private directories; a profile ID never becomes a filesystem path. */
     public String visualDirectory(){

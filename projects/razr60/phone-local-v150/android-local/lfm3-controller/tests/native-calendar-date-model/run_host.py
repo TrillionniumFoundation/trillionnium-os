@@ -16,7 +16,7 @@ def prepare(S,O):
  session_path=S/'tests/native-search-planning/host_closure.py'
  adapter_path=S/'tests/vlm-adapter/run_host.py'
  session=module(session_path,'calendar_model_session_closure');adapter=module(adapter_path,'calendar_model_adapter_closure')
- tests=[S/'tests/native-calendar-date-session/NativeCalendarDateSessionHostTest.java',S/'tests/native-calendar-date-model/NativeCalendarDateModelHostTest.java']
+ tests=[S/'tests/native-calendar-date-session/NativeCalendarDateSessionHostTest.java',S/'tests/native-calendar-date-model/NativeCalendarDateModelHostTest.java',S/'tests/native-calendar-projection/NativeCalendarProjectionAdapterHostTest.java']
  paths,session_provenance=session.prepare(S,O/'session',tests)
  va=O/'adapter';va.mkdir();vpaths=adapter.prepare(S,va)
  extras=[S/('src/org/trillionnium/hepta/local/'+n+'.java') for n in ['NativeCalendarDateEnvelope','NativeCalendarDateIntent','NativeCalendarDateProtocol','UiVenusInputContract']]
@@ -59,6 +59,8 @@ public final class Context {
  code=code.replace('r.st_uid=((Number)a.get("uid")).intValue();','r.st_uid=s.equals(foreignOwnerPath)?10482:android.os.Process.myUid();')
  generated('android/system/Os.java',code)
  selected['android.system.OsConstants']=(nativeports/'android/system/OsConstants.java').resolve()
+ # Keep the complete existing session clock port, including original test-controlled time and sleep.
+ selected['android.os.SystemClock']=(nativeports/'android/os/SystemClock.java').resolve()
  expected=S/'src/org/trillionnium/hepta/local/DecisionGrammar.java'
  if selected.get('org.trillionnium.hepta.local.DecisionGrammar')!=expected:raise RuntimeError('actual calendar grammar required')
  originals=[Path(r['path']) for r in session_provenance['production_inputs']]
@@ -84,13 +86,16 @@ def main():
   C=O/'classes';C.mkdir();env={**os.environ,'PATH':str(J/'bin')+':/usr/bin:/bin','PYTHONDONTWRITEBYTECODE':'1'}
   for key in ('JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','CLASSPATH'):env.pop(key,None)
   for name,argv in [('compile',[J/'bin/javac','--release','8','-encoding','UTF-8','-proc:none','-Xlint:all,-options','-Werror','-cp',jar,'-d',C,*paths]),
-    ('adapter',[J/'bin/java','-Djava.awt.headless=true','-cp',str(C)+os.pathsep+str(jar),'org.trillionnium.hepta.local.NativeCalendarDateModelHostTest',O,O/'work',S/'tests/vlm-contract/fixtures/gui-owl-chat-template.jinja'])]:
+    ('adapter',[J/'bin/java','-Djava.awt.headless=true','-cp',str(C)+os.pathsep+str(jar),'org.trillionnium.hepta.local.NativeCalendarDateModelHostTest',O,O/'work',S/'tests/vlm-contract/fixtures/gui-owl-chat-template.jinja']),
+    ('projection-adapter',[J/'bin/java','-Djava.awt.headless=true','-cp',str(C)+os.pathsep+str(jar),'org.trillionnium.hepta.local.NativeCalendarProjectionAdapterHostTest',O,O/'projection-work',S/'tests/vlm-contract/fixtures/gui-owl-chat-template.jinja',S/'tests/vlm-contract/fixtures/lfm3-vl-chat-template.jinja'])]:
    start=time.monotonic();p=subprocess.run(list(map(str,argv)),cwd=O,env=env,capture_output=True,timeout=120)
    (O/(name+'.stdout')).write_bytes(p.stdout);(O/(name+'.stderr')).write_bytes(p.stderr)
    report['stages'].append({'name':name,'argv':list(map(str,argv)),'cwd':str(O),'exit_code':p.returncode,'elapsed_seconds':time.monotonic()-start,'stdout':ref(O/(name+'.stdout')),'stderr':ref(O/(name+'.stderr'))})
    if p.returncode:raise RuntimeError('actual stage failed: '+name)
   report['cases']=json.loads((O/'CASES.json').read_text())
   if not report['cases']['all_pass'] or report['cases']['cases']!=14:raise RuntimeError('exact necessary cases')
+  report['projection_adapter_cases']=json.loads((O/'PROJECTION-ADAPTER-CASES.json').read_text())
+  if not report['projection_adapter_cases']['all_pass'] or report['projection_adapter_cases']['cases']!=5:raise RuntimeError('complete actual projection adapter cases required')
   report['all_pass']=True
  except Exception as e:report['error']=type(e).__name__+': '+str(e)
  finally:

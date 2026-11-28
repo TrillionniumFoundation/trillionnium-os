@@ -239,14 +239,14 @@ public final class BrokerProtocol {
         public final String operation;
         public final String packageName;
         public final long deadline;
-        public final String payload,attemptId;
+        public final String payload,attemptId,notesComponentSha256;
         public final int targetUid;
         public final int version,windowId,observedTaskId;
         public final String profileTargetSha256,displayScopeSha256;
         public final PublicPermissionControllerUi.Locator controllerUi;
         public final CalendarDate calendarDate;
-        private Request(byte[] bytes, String id, String gen, String op, String pkg, long deadline,String payload,String attemptId,int targetUid,int version,String profileTargetSha256,String displayScopeSha256,int windowId,int observedTaskId,PublicPermissionControllerUi.Locator controllerUi,CalendarDate calendarDate) {
-            this.controllerUi=controllerUi;this.calendarDate=calendarDate;
+        private Request(byte[] bytes, String id, String gen, String op, String pkg, long deadline,String payload,String attemptId,int targetUid,int version,String profileTargetSha256,String displayScopeSha256,int windowId,int observedTaskId,PublicPermissionControllerUi.Locator controllerUi,CalendarDate calendarDate,String notesComponentSha256) {
+            this.controllerUi=controllerUi;this.calendarDate=calendarDate;this.notesComponentSha256=notesComponentSha256;
             this.payload=payload;this.attemptId=attemptId;this.targetUid=targetUid;
             this.version=version;this.profileTargetSha256=profileTargetSha256;this.displayScopeSha256=displayScopeSha256;this.windowId=windowId;this.observedTaskId=observedTaskId;
             this.bytes = bytes.clone(); requestId = id; generation = gen; operation = op;
@@ -261,7 +261,7 @@ public final class BrokerProtocol {
             } catch (CharacterCodingException error) { throw new Refusal("INVALID_UTF8"); }
             Map<String,Object> map = new FlatJson(text).parse();
             // Only the exact dedicated date vocabulary exceeds the legacy ten-field bound.
-            if(map.size()>10&&!"calendar_date".equals(map.get("op")))throw new Refusal("REQUEST_FIELDS");
+            if(map.size()>10&&!"calendar_date".equals(map.get("op"))&&!"profile_notes_create".equals(map.get("op")))throw new Refusal("REQUEST_FIELDS");
             Set<String> expected = new LinkedHashSet<String>(Arrays.asList("version", "request_id",
                 "generation", "deadline_elapsed_ms", "op"));
             String op = string(map, "op");
@@ -269,7 +269,9 @@ public final class BrokerProtocol {
             if(rawVersion!=VERSION&&rawVersion!=PROFILE_VERSION&&rawVersion!=PUBLIC_OWN_GROUP_VERSION&&rawVersion!=PUBLIC_OWN_GROUP_PROFILE_VERSION)
                 throw new Refusal("PROTOCOL_VERSION");
             int version=(int)rawVersion;boolean profile=isProfileVersion(version),publicScope=isPublicOwnGroupVersion(version),
-                    window="window".equals(op)||"permission_window".equals(op)||"calendar_probe".equals(op)||"calendar_date".equals(op);
+                    window="window".equals(op)||"permission_window".equals(op)||"calendar_probe".equals(op)||"calendar_date".equals(op)||"profile_notes_create".equals(op);
+            boolean notesTarget="profile_notes_target".equals(op),notesCreate="profile_notes_create".equals(op);
+            if((notesTarget||notesCreate)&&version!=PUBLIC_OWN_GROUP_PROFILE_VERSION)throw new Refusal("PROFILE_NOTES_SCOPE_REQUIRED");
             boolean calendarProbe="calendar_probe".equals(op),calendarDate="calendar_date".equals(op);
             if(calendarDate&&version!=PUBLIC_OWN_GROUP_PROFILE_VERSION)throw new Refusal("CALENDAR_DATE_SCOPE_REQUIRED");
             if(calendarProbe&&version!=PUBLIC_OWN_GROUP_PROFILE_VERSION)throw new Refusal("CALENDAR_PROBE_SCOPE_REQUIRED");
@@ -282,8 +284,9 @@ public final class BrokerProtocol {
             if(profile)expected.add("target_sha256");
             if(window){if(!profile)throw new Refusal("OPERATION_NOT_ALLOWED");expected.addAll(Arrays.asList("package","window_id","task_id"));}
             if(profile&&fixed)throw new Refusal("PROFILE_FIXED_INTENT_NOT_ALLOWED");
-            if ("launch".equals(op) || "prepare".equals(op) || "back".equals(op)||fixed) expected.add("package");
-            if(fixed)expected.addAll(Arrays.asList("payload","attempt_id","target_uid"));
+            if ("launch".equals(op) || "prepare".equals(op) || "back".equals(op)||fixed||notesTarget) expected.add("package");
+            if(fixed||notesCreate)expected.addAll(Arrays.asList("payload","attempt_id","target_uid"));
+            if(notesCreate)expected.add("notes_component_sha256");
             if(calendarDate)expected.addAll(Arrays.asList("owner_task_id","goal_sha256","date","observation_id","screen_sha256",
                     "permit_sha256","attempt_record_sha256","display_width","display_height","display_rotation","left","top","right","bottom"));
             boolean controllerUi=map.containsKey("controller_ui_locator");
@@ -303,16 +306,28 @@ public final class BrokerProtocol {
             }
             String id = string(map, "request_id"), gen = string(map, "generation");
             if (!uuid(id) || !uuid(gen)) throw new Refusal("INVALID_REQUEST_IDENTITY");
-            if (!fixed&&!preparation&&!policyRead&&!calendarProbe&&!calendarDate&&!Arrays.asList("create", "state", "launch", "back", "close", "window").contains(op))
+            if (!fixed&&!notesTarget&&!notesCreate&&!preparation&&!policyRead&&!calendarProbe&&!calendarDate&&!Arrays.asList("create", "state", "launch", "back", "close", "window").contains(op))
                 throw new Refusal("OPERATION_NOT_ALLOWED");
-            String pkg = ("launch".equals(op) || "prepare".equals(op) || "back".equals(op)||fixed||window) ? string(map, "package") : null;
+            String pkg = ("launch".equals(op) || "prepare".equals(op) || "back".equals(op)||fixed||window||notesTarget) ? string(map, "package") : null;
             if (pkg != null && !packageName(pkg)) throw new Refusal("INVALID_PACKAGE");
             if(calendarProbe&&!ProfileTarget.CTRIP.equals(pkg))throw new Refusal("CALENDAR_PROBE_PACKAGE_REQUIRED");
             if(calendarDate&&!ProfileTarget.CTRIP.equals(pkg))throw new Refusal("CALENDAR_DATE_PACKAGE_REQUIRED");
             CalendarDate calendar=calendarDate?new CalendarDate(map):null;
             long deadline = number(map, "deadline_elapsed_ms");
             if (deadline <= 0) throw new Refusal("INVALID_DEADLINE");
-            String payload=null,attempt=null;int targetUid=-1;
+            String payload=null,attempt=null,notesComponentSha=null;int targetUid=-1;
+            if(notesTarget||notesCreate){
+                if(!ProfileTarget.NOTES.equals(pkg))throw new Refusal("PROFILE_NOTES_PACKAGE_REQUIRED");
+            }
+            if(notesCreate){
+                payload=string(map,"payload");attempt=string(map,"attempt_id");long uid=number(map,"target_uid");
+                notesComponentSha=string(map,"notes_component_sha256");
+                if(uid<1010000||uid>=1090000||!attempt.matches("[0-9a-f]{64}")||!ProfileIdentity.hash(notesComponentSha))
+                    throw new Refusal("PROFILE_NOTES_REQUEST_IDENTITY_INVALID");
+                try{FixedIntentTools.forAction("notes.create").validatePayload(payload);}
+                catch(IllegalArgumentException invalid){throw new Refusal("PROFILE_NOTES_PAYLOAD_INVALID");}
+                targetUid=(int)uid;
+            }
             if(fixed){
                 FixedIntentTools.Profile fixedProfile=FixedIntentTools.forAction(op);
                 if(!fixedProfile.packageName.equals(pkg))throw new Refusal("FIXED_TARGET_PACKAGE_MISMATCH");
@@ -324,7 +339,7 @@ public final class BrokerProtocol {
             PublicPermissionControllerUi.Locator controller=null;
             if(controllerUi){try{controller=PublicPermissionControllerUi.Locator.fromWire(string(map,"controller_ui_locator"));}
                 catch(IllegalArgumentException invalid){throw new Refusal("CONTROLLER_UI_LOCATOR_INVALID");}}
-            return new Request(input, id, gen, op, pkg, deadline,payload,attempt,targetUid,version,targetSha,scopeSha,windowId,taskId,controller,calendar);
+            return new Request(input, id, gen, op, pkg, deadline,payload,attempt,targetUid,version,targetSha,scopeSha,windowId,taskId,controller,calendar,notesComponentSha);
         }
         public void authenticate(Config config, int peerUid) throws Refusal {
             if (peerUid != config.ownerUid) throw new Refusal("CALLER_UID_MISMATCH");
@@ -334,6 +349,12 @@ public final class BrokerProtocol {
             else if(!config.profileTarget.sha256.equals(profileTargetSha256))throw new Refusal("PROFILE_SCOPE_MISMATCH");
             if(config.publicOwnGroupScope==null){if(displayScopeSha256!=null)throw new Refusal("PUBLIC_SCOPE_MISMATCH");}
             else if(!config.publicOwnGroupScope.sha256.equals(displayScopeSha256))throw new Refusal("PUBLIC_SCOPE_MISMATCH");
+            if("profile_notes_target".equals(operation)||"profile_notes_create".equals(operation)){
+                try{ProfileNotesTarget.requireTarget(config.profileTarget);}
+                catch(IllegalArgumentException invalid){throw new Refusal("PROFILE_NOTES_SCOPE_REQUIRED");}
+                if(config.publicOwnGroupScope==null||("profile_notes_create".equals(operation)&&targetUid!=config.profileTarget.fullUid))
+                    throw new Refusal("PROFILE_NOTES_TARGET_UID_CHANGED");
+            }
             if (packageName != null && !config.packages.contains(packageName))
                 throw new Refusal("PACKAGE_NOT_ALLOWED");
         }

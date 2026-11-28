@@ -27,6 +27,10 @@ final class NativeCtripFormObservation {
             Map<String,Object> binding,String installedSet){
         return compare(axSnapshot(first,binding,installedSet),axSnapshot(second,binding,installedSet));
     }
+    static Map<String,Object> compareHomeAxCensuses(Map<String,Object> first,Map<String,Object> second,
+            Map<String,Object> binding,String installedSet){
+        return compareHome(axSnapshot(first,binding,installedSet),axSnapshot(second,binding,installedSet));
+    }
     private static Snapshot axSnapshot(Map<String,Object> census,Map<String,Object> binding,String installedSet){
         Map<String,Object> id=axMap(census,"identity"),window=axMap(census,"window"),profile=axMap(census,"profile_owner");
         need(CTRIP.equals(id.get("package"))&&installedSet!=null&&installedSet.matches("[0-9a-f]{64}"),"actual Ctrip installed AX form");
@@ -116,6 +120,137 @@ final class NativeCtripFormObservation {
         out.put("fresh_action_validation_required",true);out.put("grants_action_authority",false);
         out.put("query_history_proved",false);out.put("business_completion_verified",false);
         return freeze(out);
+    }
+
+    /** Historical HOME read, separate from the form predicate and from action authority.
+     * Every actual node is compared. Only the two passive hint leaves of one
+     * unchanged, disjoint search control may rotate; the whole flight pager,
+     * ancestors, role census, other controls and complete window identity stay exact.
+     * The original OPEN action comparator and live target chain remain mandatory. */
+    static Map<String,Object> compareHome(Snapshot before,Snapshot after){
+        need(before!=null&&after!=null&&before.env.keySet().equals(NativeActionSnapshotCheck.PROFILE_ENVELOPE)
+                &&after.env.keySet().equals(NativeActionSnapshotCheck.PROFILE_ENVELOPE),"two complete managed HOME censuses");
+        need(CTRIP.equals(s(before.env,"package"))&&CTRIP.equals(s(after.env,"package")),"Ctrip HOME only");
+        long first=time(before.env,"captured_elapsed_ms"),last=time(after.env,"captured_elapsed_ms");
+        need(last>=first&&last-first<=12000,"ordered original HOME observation pair");
+        Map<String,Object> a=new TreeMap<String,Object>(before.env),z=new TreeMap<String,Object>(after.env);
+        a.remove("captured_elapsed_ms");z.remove("captured_elapsed_ms");
+        need(a.equals(z),"HOME window/owner/installation/profile/census differs");
+        Scope left=home(before),right=home(after);
+        need(left.roots.equals(right.roots)&&left.facts.equals(right.facts),"complete HOME flight semantics differ");
+        need(roleFacts(before).equals(roleFacts(after)),"global flight/form/calendar/result roles changed");
+        need(before.nodes.keySet().equals(after.nodes.keySet()),"HOME complete topology changed");
+        for(String p:left.ancestors)need(before.node(p).v.equals(after.node(p).v),"HOME ancestor changed: "+p);
+        for(String p:before.nodes.keySet())if(protectedPath(p,left.roots))
+            need(before.node(p).v.equals(after.node(p).v),"whole flight pager changed: "+p);
+        Map<String,Object> hint=homeHint(before,after,left);
+        @SuppressWarnings("unchecked") Set<String> leaves=new TreeSet<String>((List<String>)hint.get("passive_leaf_paths"));
+        List<String> changed=new ArrayList<String>();
+        for(String p:before.nodes.keySet())if(!before.node(p).v.equals(after.node(p).v)){
+            need(leaves.contains(p),"unclassified HOME census change: "+p);changed.add(p);
+        }
+        Map<String,Object> out=new TreeMap<String,Object>();out.put("schema","hepta.ctrip-native-home-observation-pair.v1");
+        out.put("before_snapshot_sha256",before.sha);out.put("after_snapshot_sha256",after.sha);
+        out.put("before_visited_nodes",before.nodes.size());out.put("after_visited_nodes",after.nodes.size());
+        out.put("protected_subtrees",new ArrayList<String>(left.roots));out.put("checked_ancestors",new ArrayList<String>(left.ancestors));
+        out.put("home_flight_target_path",oneId(before,CP+"home_grid_flight_widget").path);
+        out.put("historical_phase","ctrip_home");out.put("allowed_native_purpose",NativeActionSnapshotCheck.OPEN);
+        out.put("search_hint_region",hint);out.put("changed_paths",changed);out.put("changed_paths_truncated",false);
+        out.put("full_census_compared",true);out.put("whole_graph_equal",changed.isEmpty());
+        out.put("same_instant_pixels_and_ax_claimed",false);out.put("published_pair_is_current_tree_claimed",false);
+        out.put("fully_unoccluded_claimed",false);out.put("fresh_action_validation_required",true);
+        out.put("grants_action_authority",false);out.put("query_history_proved",false);out.put("business_completion_verified",false);
+        return freeze(out);
+    }
+    private static Scope home(Snapshot s){
+        Scope out=new Scope();noOverlay(s);
+        for(Node n:s.nodes.values())need(!FORM_IDS.contains(n.view.startsWith(CP)?n.view.substring(CP.length()):"")
+                &&!"calendar_month_title_left_tv".equals(n.view.startsWith(CP)?n.view.substring(CP.length()):"")
+                &&!ROLES.contains(n.desc)&&!ROLES.contains(n.view),"HOME-only page, no form/calendar/result role");
+        Node tile=oneId(s,CP+"home_grid_flight_widget"),pager=s.node(parent(tile.path));
+        need("androidx.viewpager.widget.ViewPager".equals(pager.cls)&&"android.widget.FrameLayout".equals(pager.parent)
+                &&pager.usable()&&b(pager.v,"scrollable")&&!b(pager.v,"editable"),"actual HOME tile pager");
+        Node previous=null;
+        for(int i=0;i<TILE_IDS.length;i++){
+            Node n=oneId(s,CP+TILE_IDS[i]);
+            need(n.path.equals(pager.path+"/"+i)&&n.within(pager)&&"android.view.ViewGroup".equals(n.cls)
+                    &&n.click()&&!b(n.v,"scrollable")&&!b(n.v,"selected")&&!b(n.v,"checkable")&&!b(n.v,"checked"),
+                    "same actual five tile siblings");
+            if(previous!=null)need(previous.bounds.get(2)<=n.bounds.get(0)&&previous.bounds.get(1).equals(n.bounds.get(1))
+                    &&previous.bounds.get(3).equals(n.bounds.get(3)),"ordered nonoverlapping HOME tiles");
+            previous=n;out.facts.put(TILE_IDS[i],n.v);
+        }
+        if(tile.label!=null&&!tile.label.isEmpty()){
+            int count=0;for(Node n:s.nodes.values())if(n.usable()&&"机票".equals(n.text)&&n.within(tile))count++;
+            need(count==1,"one same-tile flight label");
+        }else need(tile.text.isEmpty()&&tile.desc.isEmpty()&&"".equals(tile.label),"observed empty resource label, never inferred");
+        out.protect(s,pager.path);return out;
+    }
+    private static Map<String,Object> homeHint(Snapshot before,Snapshot after,Scope scope){
+        List<Node> controls=new ArrayList<Node>();
+        for(Node n:before.nodes.values())if("android.widget.FrameLayout".equals(n.cls)&&"搜索".equals(n.desc)
+                &&n.text.isEmpty()&&n.view.isEmpty()&&n.click()&&n.children==3)controls.add(n);
+        need(controls.size()==1,"one actual HOME search control");
+        Node anchor=controls.get(0),fresh=after.node(anchor.path);
+        need(anchor.v.equals(fresh.v)&&neutralFlags(anchor)&&!b(anchor.v,"scrollable"),"unchanged search control");
+        for(String p:scope.roots)need(!protectedPath(anchor.path,scope.roots)&&!under(p,anchor.path)
+                &&!intersects(anchor.bounds,before.node(p).bounds),"search control disjoint from entire flight pager");
+        for(String p=parent(anchor.path);;p=parent(p)){
+            Node x=before.node(p),y=after.node(p);
+            need(x.v.equals(y.v)&&x.usable()&&contains(x.bounds,anchor.bounds),"unchanged real search ancestry");
+            if("0".equals(p))break;
+        }
+        List<String> leaves=new ArrayList<String>();Node button=null;int visibleBefore=0,visibleAfter=0;
+        for(int i=0;i<anchor.children;i++){
+            Node x=before.node(anchor.path+"/"+i),y=after.node(x.path);
+            if(x.click()&&"android.widget.TextView".equals(x.cls)&&"搜索".equals(x.text)&&x.desc.isEmpty()){
+                need(button==null&&x.v.equals(y.v)&&x.children==0&&x.within(anchor)&&neutralFlags(x)
+                        &&!b(x.v,"scrollable"),"one unchanged actual search button");button=x;
+            }else{
+                homeHintLeaf(x,anchor);homeHintLeaf(y,fresh);
+                Map<String,Object> l=new TreeMap<String,Object>(x.v),r=new TreeMap<String,Object>(y.v);
+                for(String k:Arrays.asList("text","label","ref_signature_sha256","visible","bounds")){l.remove(k);r.remove(k);}
+                need(l.equals(r),"hint leaf capabilities or identity changed");
+                if(x.visible())visibleBefore++;if(y.visible())visibleAfter++;leaves.add(x.path);
+            }
+        }
+        need(button!=null&&leaves.size()==2&&visibleBefore==1&&visibleAfter==1,"complete two-leaf hint rotation");
+        for(String p:leaves)for(Node n:Arrays.asList(before.node(p),after.node(p)))if(n.visible())
+            need(!intersects(n.bounds,button.bounds),"hint cannot overlap search button");
+        Map<String,Object> proof=new TreeMap<String,Object>();proof.put("schema","hepta.ctrip-home-passive-search-hints.v1");
+        proof.put("control_path",anchor.path);proof.put("button_path",button.path);proof.put("passive_leaf_paths",leaves);
+        proof.put("control_and_button_all_fields_equal",true);proof.put("all_capabilities_equal",true);
+        proof.put("search_action_permitted",false);proof.put("grants_action_authority",false);return freeze(proof);
+    }
+    private static void homeHintLeaf(Node n,Node anchor){
+        need("android.widget.TextView".equals(n.cls)&&"android.widget.FrameLayout".equals(n.parent)
+                &&n.view.isEmpty()&&n.desc.isEmpty()&&n.children==0&&neutralFlags(n)&&b(n.v,"enabled")
+                &&!b(n.v,"clickable")&&!b(n.v,"action_click")&&!b(n.v,"scrollable")
+                &&n.v.get("input_sha256")==null&&"hepta.observed-scroll-actions.v1|observed".equals(s(n.v,"scroll_actions"))
+                &&"hepta.observed-ime-enter.v1|true|false|null".equals(s(n.v,"ime_enter")),"passive hint leaf only");
+        need(!ROLES.contains(n.text)&&!"机票".equals(n.text)&&!"搜索".equals(n.text),"hint cannot add a semantic control role");
+        if(n.visible()){
+            need(n.within(anchor)&&!n.text.trim().isEmpty()&&n.text.equals(n.label),"visible bounded literal hint");
+            String rect="Rect("+n.bounds.get(0)+", "+n.bounds.get(1)+" - "+n.bounds.get(2)+", "+n.bounds.get(3)+")";
+            String base=NativeActionSnapshotCheck.hash(n.pkg+"\u0001"+time(n.v,"window_id")+"\u0001"+n.cls+"\u0001"+n.view+"\u0001"
+                    +rect+"\u0001"+n.text+"\u0001"+n.desc+"\u0001true|false|false|false");
+            String ref=NativeActionSnapshotCheck.hash(ObservedChildText.notApplicable().bind(base)+"\nscroll_actions="+s(n.v,"scroll_actions")
+                    +"\nime_enter="+s(n.v,"ime_enter")+"|focused=false|full_input=null");
+            need(ref.equals(n.v.get("ref_signature_sha256")),"actual passive hint reference explained by its exact values");
+        }else need(n.label==null&&n.v.get("ref_signature_sha256")==null
+                &&(n.bounds.get(2)<=n.bounds.get(0)||n.bounds.get(3)<=n.bounds.get(1)||!intersects(n.bounds,anchor.bounds)),
+                "hidden hint keeps its actual clipped bounds and no reference");
+    }
+    static Map<String,Object> homeCaptureSummary(Map<String,Object> proof,String artifact,int bytes,String digest,String part){
+        need(proof!=null&&"hepta.ctrip-native-home-observation-pair.v1".equals(proof.get("schema"))
+                &&Boolean.FALSE.equals(proof.get("grants_action_authority")),"complete readonly HOME proof");
+        need(artifact!=null&&artifact.matches("[0-9a-f]{32}-home-history\\.json")&&bytes>0&&bytes<=786432
+                &&digest!=null&&digest.matches("[0-9a-f]{64}")&&Arrays.asList("pre_encoding","post_encoding").contains(part),
+                "complete HOME proof artifact binding");
+        Map<String,Object> out=new TreeMap<String,Object>(proof);out.put("schema","hepta.ctrip-native-home-capture-summary.v1");
+        out.put("complete_comparison_sha256",axFingerprint(proof));Map<String,Object> ref=new TreeMap<String,Object>();
+        ref.put("file",artifact);ref.put("bytes",bytes);ref.put("sha256",digest);ref.put("part",part);
+        out.put("complete_comparison_artifact",ref);return freeze(out);
     }
 
     /** Compact transport only. The complete proof is preserved in a new immutable

@@ -22,6 +22,7 @@ final class LocalModelImportFile {
     static final String PENDING="local-model-import.pending.json";
     private static final String SCHEMA="hepta.local-model-import-pending.v1";
     interface Pins {Pin named(String id);}
+    private static final String MOBI_MEMBER_ID="mobi047-bundle/";
     static final class Pin {
         final String id,directory,filename,sha256;final long bytes;
         Pin(String id,String directory,String filename,long bytes,String sha256){
@@ -32,15 +33,58 @@ final class LocalModelImportFile {
                 throw new IllegalArgumentException("固定模型文件参数无效");
             this.id=id;this.directory=directory;this.filename=filename;this.bytes=bytes;this.sha256=sha256;
         }
+        private Pin(Mobi047Pins.FilePin member){
+            int split=member.path.lastIndexOf('/');
+            String parent=split<0?"":member.path.substring(0,split);
+            if(!("".equals(parent)||"experts-htp-tiled".equals(parent)))
+                throw new IllegalArgumentException("固定模型包目录无效");
+            id=MOBI_MEMBER_ID+member.path;
+            directory=Mobi047Pins.MODEL_DIRECTORY+(parent.isEmpty()?"":"/"+parent);
+            filename=member.path.substring(split+1);bytes=member.bytes;sha256=member.sha256;
+        }
+    }
+    /** No URI, archive name, size or digest can supply a destination pin. */
+    static Pin mobi047Member(String path){
+        for(Mobi047Pins.FilePin member:Mobi047Pins.modelFiles())
+            if(member.path.equals(path))return new Pin(member);
+        throw new IllegalArgumentException("模型包成员不在固定清单中");
+    }
+    static Pin recoveryPin(String id){
+        if(id!=null&&id.startsWith(MOBI_MEMBER_ID))return mobi047Member(id.substring(MOBI_MEMBER_ID.length()));
+        LocalModelImportAsset asset=LocalModelImportAsset.named(id);
+        if(asset.pin==null)throw new IllegalArgumentException("模型包记录必须绑定具体成员");
+        return asset.pin;
     }
     private LocalModelImportFile(){}
     static boolean pending(File files)throws Exception{return MobiMindPrivateFiles.exists(new File(files,PENDING));}
     private static File directory(File files,Pin pin)throws Exception{
         if(!files.getAbsoluteFile().equals(files.getCanonicalFile()))throw new IOException("模型目录不可用");
+        if(pin.directory.equals(Mobi047Pins.MODEL_DIRECTORY)
+                ||pin.directory.equals(Mobi047Pins.MODEL_DIRECTORY+"/experts-htp-tiled")){
+            // Match the framework Context root contract; only model subdirectories require 0700.
+            StructStat contextRoot=Os.lstat(files.getPath());
+            if(!OsConstants.S_ISDIR(contextRoot.st_mode)||contextRoot.st_uid!=android.os.Process.myUid())
+                throw new IOException("应用文件根目录归属不符");
+            File root=new File(files,Mobi047Pins.MODEL_DIRECTORY);privateDirectory(root,true);
+            if(!root.getCanonicalFile().getParentFile().equals(files))throw new IOException("模型包目录已变化");
+            if(pin.directory.equals(Mobi047Pins.MODEL_DIRECTORY))return root;
+            File nested=new File(root,"experts-htp-tiled");privateDirectory(nested,true);
+            if(!nested.getCanonicalFile().getParentFile().equals(root))throw new IOException("专家文件目录已变化");
+            return nested;
+        }
         File directory=new File(files,pin.directory);
         MobiMindPrivateFiles.directory(directory,false);
         if(!directory.getCanonicalFile().getParentFile().equals(files))throw new IOException("模型目录已变化");
         return directory;
+    }
+    private static void privateDirectory(File path,boolean create)throws Exception{
+        if(!path.getAbsoluteFile().equals(path.getCanonicalFile()))throw new IOException("模型包目录不能是链接");
+        if(create&&!MobiMindPrivateFiles.exists(path)){
+            Os.mkdir(path.getPath(),0700);MobiMindPrivateFiles.syncDirectory(path.getParentFile());
+        }
+        StructStat value=Os.lstat(path.getPath());
+        if(!OsConstants.S_ISDIR(value.st_mode)||value.st_uid!=android.os.Process.myUid()
+                ||(value.st_mode&07777)!=0700)throw new IOException("模型包目录必须私有且归本应用所有");
     }
     private static StructStat regular(File file,long maximum)throws Exception{
         if(!file.getAbsoluteFile().equals(file.getCanonicalFile()))throw new IOException("模型文件不能是链接");

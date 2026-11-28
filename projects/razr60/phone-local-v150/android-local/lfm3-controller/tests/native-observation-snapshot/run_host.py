@@ -113,7 +113,7 @@ def main():
     own=[HERE/n for n in ('run_host.py','SnapshotChecks.java','SnapshotPipelineCases.fragment','ObservationEvidenceHost.java')]
     rect=source/'tests/qualification-scope/fixtures/android/graphics/Rect.java'
     inputs=[source/PKG/n for n in JAVA]+own+[rect,BUNDLE/'tests/observation-pipeline/ObserverPipelineHost.template',BUNDLE/'tests/observation-diagnostics/run_host.py']
-    inputs += [BUNDLE/'src/org/trillionnium/hepta/background'/(name+'.java') for name in ('ProfileIdentity','ProfileTarget','WindowOwnership')]
+    inputs += [BUNDLE/'src/org/trillionnium/hepta/background'/(name+'.java') for name in ('ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership')]
     if source!=BUNDLE:inputs.append(BUNDLE/PKG/JAVA[0])
     inputs += h.png_sources(source)
     before=[h.meta(p) for p in inputs];tool_before=[h.meta(p) for p in tools]
@@ -127,7 +127,7 @@ def main():
         classes=output/'classes';classes.mkdir()
         sources=[source/PKG/n for n in JAVA if n not in ('HeptaAccessibilityService.java','LocalTaskController.java','NativeAppEvidence.java')]
         # Full current PhoneObservation carries real immutable profile types; the scheduling carrier above remains fail-only for profile.
-        sources += [BUNDLE/'src/org/trillionnium/hepta/background'/(name+'.java') for name in ('ProfileIdentity','ProfileTarget','WindowOwnership')]
+        sources += [BUNDLE/'src/org/trillionnium/hepta/background'/(name+'.java') for name in ('ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership')]
         sources += [HERE/'SnapshotChecks.java',HERE/'ObservationEvidenceHost.java',rect,generated/'ObserverPipelineHost.java']
         sources += h.png_sources(source)
         result['stages'].append(h.stage('compile',[str(javac),'--release','8','-encoding','UTF-8','-Xlint:all','-Werror','-cp',str(jar),'-d',str(classes)]+list(map(str,sources)),output))

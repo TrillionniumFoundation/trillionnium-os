@@ -131,7 +131,7 @@
                 check(pair.getLong("original_attempt_deadline_elapsed_ms")-pair.getLong("first_final_event_check_elapsed_ms")==15763,"original second attempt was not timed out");
             });
             for(int kind=0;kind<4;kind++){final int k=kind;
-                one("first_post_D_second_"+new String[]{"unknown","boundary","untyped","content"}[kind]+"_event_refused",()->{
+                one(k==3?"first_post_D_second_content_requires_actual_E":"first_post_D_second_"+new String[]{"unknown","boundary","untyped","content"}[kind]+"_event_refused",()->{
                     HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
                         firstPostDRecordedFixture(s,f,pair,4);NativeSearchSession.Attempt a=afterTargetIntent(f);
                         final int[] delivered={0};final Graph[] lastEventGraph={null};
@@ -141,9 +141,25 @@
                                     &&inMethod("org.trillionnium.hepta.local.HeptaAccessibilityService$SearchActionWork","requireFirstFinalEvents")){
                                 lastEventGraph[0]=w.latestGraph;successorEvent(s,delivered[0]++==0?3:k);
                             }};
-                        SearchActionWork w=firstPostDRun(s,f,a);firstPostDNoEffect(f,w,"second event cannot claim or resample again");
-                        check(delivered[0]==2&&w.finalCensusResamples==1&&w.currentReadAttempts.size()==2&&f.graphReads==6
-                                &&!w.hasNoEffectReplanFence(),"same allowance is spent, no third pair or new model fallback");
+                        SearchActionWork w=firstPostDRun(s,f,a);
+                        if(k==3){
+                            firstPostDTrace(f,w,"second_content_requires_actual_complete_E",true);
+                            check(f.outcome!=null&&f.outcome.accepted&&f.outcome.dispatched&&f.effects==1,
+                                    "a second typed content event needs a real complete E before any effect");
+                            JSONObject e=finalCensusEvidence(f),proof=e.getJSONObject("final_target_census");
+                            check(proof.getBoolean("dispatch_reference_claimed")&&proof.getBoolean("original_C_D_graphs_closed")
+                                    &&proof.getBoolean("E_graph_closed")&&!proof.getBoolean("event_exemption"),
+                                    "new E SDK input and old reference drain are reported honestly");
+                            check(e.getJSONObject("D_completed_watermark").getLong("content")==45
+                                    &&e.getJSONObject("before_effect_watermark").getLong("content")==46
+                                    &&!proof.getBoolean("D_watermark_rewritten"),"the rejected D watermark is not moved to E");
+                            check(delivered[0]==2&&w.finalCensusResamples==1&&w.currentReadAttempts.size()==2&&f.graphReads==7
+                                    &&sameReferenceDrained(f)&&!w.hasNoEffectReplanFence(),"one explicit E read, no additional pair or model");
+                        }else{
+                            firstPostDNoEffect(f,w,"unknown, boundary or untyped second event cannot create E authority");
+                            check(delivered[0]==2&&w.finalCensusResamples==1&&w.currentReadAttempts.size()==2&&f.graphReads==6
+                                    &&!w.hasNoEffectReplanFence(),"forbidden event has no new read or model fallback");
+                        }
                     }
                 });
             }

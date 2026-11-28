@@ -25,7 +25,8 @@ public final class RuntimeInferenceAdapter implements LocalInference {
     }
     private static Factory factory(final Context context,final LocalModelEngine engine){
         if(context==null||engine==null)throw new IllegalArgumentException("context and shared engine required");
-        return config->config.profile.visual()?new VlmInferenceAdapter(context,engine):new EngineInferenceAdapter(engine);
+        return config->config.profile.mobi047()?new Mobi047InferenceAdapter(context,engine):
+                config.profile.visual()?new VlmInferenceAdapter(context,engine):new EngineInferenceAdapter(engine);
     }
     RuntimeInferenceAdapter(LocalModelEngine engine,Factory factory){
         if(engine==null||factory==null)throw new IllegalArgumentException("shared engine and adapter factory required");
@@ -36,6 +37,7 @@ public final class RuntimeInferenceAdapter implements LocalInference {
         return value==null?engine.configuration():value.runtime.configuration();
     }
     @Override public boolean acceptsObservedImage(){return configuration().profile.visual();}
+    @Override public boolean requiresObservedBinding(){return configuration().profile.mobi047();}
     @Override public boolean modelOutputDispatchAllowed(){return !configuration().visualObservationOnly;}
     @Override public long requestCompletionGraceMillis(){
         Binding value=binding;
@@ -49,6 +51,7 @@ public final class RuntimeInferenceAdapter implements LocalInference {
         LocalRuntimeConfig config=runtime.configuration();
         LocalInference delegate=factory.create(config);
         if(delegate==null||delegate.configuration()!=config||delegate.acceptsObservedImage()!=config.profile.visual()
+                ||delegate.requiresObservedBinding()!=config.profile.mobi047()
                 ||delegate.modelOutputDispatchAllowed()==config.visualObservationOnly
                 ||engine.runtimeGeneration()!=runtime)
             throw new IllegalStateException("inference adapter differs from the captured runtime generation");
@@ -128,5 +131,12 @@ public final class RuntimeInferenceAdapter implements LocalInference {
         if(frame!=null&&!value.taskId.equals(frame.taskId))
             throw new IllegalArgumentException("current frame belongs to a different task");
         return value.delegate.generateObserved(prompt,system,frame,grammar,maximum,timeout,callback);
+    }
+    @Override public Handle generateBound(String prompt,String system,CurrentObservation observation,DecisionGrammar grammar,
+            int maximum,long timeout,Callback callback){
+        Binding value=current();
+        if(observation==null||!value.taskId.equals(observation.taskId))
+            throw new IllegalArgumentException("bound observation belongs to a different task");
+        return value.delegate.generateBound(prompt,system,observation,grammar,maximum,timeout,callback);
     }
 }

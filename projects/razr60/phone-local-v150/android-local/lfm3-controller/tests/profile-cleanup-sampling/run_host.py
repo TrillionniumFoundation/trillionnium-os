@@ -15,7 +15,7 @@ ACTUAL = {
     "result.json": "0184be6c6de1643edfc74097d1d68cedc821d61267dffb50a79af73a401251b9",
     RAW: "78b5a35c726b0cd22ee31cb5ea1a67b4e242c3c15a35362f82d2c210aaf7b67c",
 }
-NAMES = ["ProfileIdentity", "ProfileTarget", "WindowOwnership", "BrokerProtocol",
+NAMES = ["ProfileIdentity", "ProfileTarget", 'ProfileNotesTarget', "WindowOwnership", "BrokerProtocol",
          "PublicPermissionControllerUi", "PublicOwnGroupPolicy", "FixedIntentTools",
          "BackgroundOwnedTaskPolicy", "BackgroundOwnedSingleTask", "ProfileTaskPolicy",
          "ProfileOwnedTask", "ProfilePermissionTransient", "ProfileDisplayCustody",

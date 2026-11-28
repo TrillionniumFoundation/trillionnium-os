@@ -100,6 +100,8 @@ final class NativeAppEvidence {
         final String taskId,ownerSha,targetSha,authorizationSha,selectionSha,observationId,packageName,generation;
         final String treeSha,stateSha,screenshotSha,sourceRecordSha,completionFrameSha,captureKind;
         final ObservationCaptureEvidence capture;
+        // Optional original pixel companion. It remains PIXELS, never synthetic native_ax.
+        final PixelNativeCensusEvidence pixelNativeCensus;
         final int displayId,windowId,rotation,width,height,left,top,right,bottom,windowType;
         final long capturedElapsedMs;
         final boolean nodesTruncated,collectionComplete,metadataObserved;
@@ -133,6 +135,15 @@ final class NativeAppEvidence {
                 int width,int height,int left,int top,int right,int bottom,long captured,boolean truncated,
                 boolean countersComplete,List<Node> nodes,int windowType,boolean metadataObserved,WindowOwnership actualProfileWindow,
                 ObservationCaptureEvidence actualCapture){
+            this(task,owner,target,auth,selection,observation,pkg,generation,tree,state,screen,source,completion,
+                    display,window,rotation,width,height,left,top,right,bottom,captured,truncated,countersComplete,nodes,
+                    windowType,metadataObserved,actualProfileWindow,actualCapture,null);
+        }
+        Frame(String task,String owner,String target,String auth,String selection,String observation,String pkg,String generation,
+                String tree,String state,String screen,String source,String completion,int display,int window,int rotation,
+                int width,int height,int left,int top,int right,int bottom,long captured,boolean truncated,
+                boolean countersComplete,List<Node> nodes,int windowType,boolean metadataObserved,WindowOwnership actualProfileWindow,
+                ObservationCaptureEvidence actualCapture,PixelNativeCensusEvidence originalPixelCensus){
             if(actualProfileWindow!=null)need(actualProfileWindow.generation.equals(generation)
                     &&actualProfileWindow.displayId==display&&actualProfileWindow.windowId==window
                     &&actualProfileWindow.observedElapsedMs<=captured&&captured<actualProfileWindow.expiresElapsedMs,
@@ -168,6 +179,32 @@ final class NativeAppEvidence {
             capturedElapsedMs=captured;nodesTruncated=truncated;collectionComplete=countersComplete&&!truncated;
             this.windowType=windowType;this.metadataObserved=metadataObserved;
             this.nodes=Collections.unmodifiableList(new ArrayList<Node>(nodes));byId=Collections.unmodifiableMap(ids);
+            pixelNativeCensus=originalPixelCensus;
+            if(pixelNativeCensus!=null)requirePixelCensusBinding();
+        }
+        /** The original PhoneObservation already checked PNG/census/publication and the
+         * retained projection. Copying it cannot rebind the evidence to another frame. */
+        private void requirePixelCensusBinding(){
+            need(capture==null&&ObservationCaptureEvidence.PIXELS.equals(captureKind)
+                    &&profileWindow!=null&&metadataObserved&&windowType==1&&collectionComplete&&!nodesTruncated,
+                    "original complete managed pixel frame required for companion");
+            pixelNativeCensus.summary(); // Requires the create-only persisted original receipt.
+            Object value=pixelNativeCensus.completeReceipt().get("binding");
+            need(value instanceof Map,"original pixel census binding required");
+            Map<?,?> actual=(Map<?,?>)value;Map<String,Object> expected=map();
+            expected.put("task_id",taskId);expected.put("owner_sha256",ownerSha);expected.put("execution_target_sha256",targetSha);
+            expected.put("task_authorization_sha256",authorizationSha);expected.put("actual_selection_sha256",selectionSha);
+            expected.put("observation_id",observationId);expected.put("package",packageName);expected.put("background_generation",generation);
+            expected.put("app_tree_sha256",treeSha);expected.put("observation_state_sha256",stateSha);
+            expected.put("display_id",displayId);expected.put("window_id",windowId);expected.put("rotation",rotation);
+            expected.put("width",width);expected.put("height",height);expected.put("left",left);expected.put("top",top);
+            expected.put("right",right);expected.put("bottom",bottom);expected.put("captured_elapsed_ms",capturedElapsedMs);
+            expected.put("profile_window",profileWindow.evidence());expected.put("screen_sha256",screenshotSha);
+            for(Map.Entry<String,Object> entry:expected.entrySet())
+                need(Objects.equals(actual.get(entry.getKey()),entry.getValue()),"pixel census copied to a different frame: "+entry.getKey());
+            Map<?,?> census=(Map<?,?>)pixelNativeCensus.completeReceipt().get("census");
+            need(census.get("retained") instanceof Number&&((Number)census.get("retained")).intValue()==nodes.size(),
+                    "pixel census retained count differs from native frame");
         }
         boolean usable(Node n){return n!=null&&n.direct()&&packageName.equals(n.packageName)&&n.left>=left&&n.top>=top&&n.right<=right&&n.bottom<=bottom;}
         /** Same typed source only. Two absent screenshots never prove a source. */
@@ -182,7 +219,9 @@ final class NativeAppEvidence {
                 &&packageName.equals(f.packageName)&&generation.equals(f.generation)&&displayId==f.displayId&&windowId==f.windowId
                 &&rotation==f.rotation&&treeSha.equals(f.treeSha)&&stateSha.equals(f.stateSha)&&sourceRecordSha.equals(f.sourceRecordSha)
                 &&windowType==f.windowType&&metadataObserved==f.metadataObserved&&sameProfileWindow(profileWindow,f.profileWindow)
-                &&completionFrameSha.equals(f.completionFrameSha)&&sameCapture(f.capture,f.screenshotSha);}
+                &&completionFrameSha.equals(f.completionFrameSha)&&sameCapture(f.capture,f.screenshotSha)
+                &&(pixelNativeCensus==null?f.pixelNativeCensus==null:f.pixelNativeCensus!=null
+                    &&pixelNativeCensus.receiptSha256.equals(f.pixelNativeCensus.receiptSha256));}
         Map<String,Object> evidence(){
             Map<String,Object> o=map();o.put("schema",SCHEMA);o.put("task_id",taskId);o.put("owner_sha256",ownerSha);o.put("execution_target_sha256",targetSha);
             o.put("task_authorization_sha256",authorizationSha);o.put("actual_selection_sha256",selectionSha);o.put("observation_id",observationId);
@@ -191,6 +230,7 @@ final class NativeAppEvidence {
             o.put("app_tree_sha256",treeSha);o.put("observation_state_sha256",stateSha);o.put("screen_sha256",screenshotSha);
             o.put("capture_kind",captureKind);o.put("screenshot_observed",capture==null);
             if(capture!=null)o.put("capture",capture.evidence());
+            if(pixelNativeCensus!=null)o.put("pixels_native_census",pixelNativeCensus.summary());
             o.put("phone_observation_record_sha256",sourceRecordSha);o.put("completion_frame_sha256",completionFrameSha);o.put("captured_elapsed_ms",capturedElapsedMs);
             o.put("retained_nodes",nodes.size());o.put("nodes_truncated",nodesTruncated);o.put("actual_collection_complete",collectionComplete);
             if(profileWindow!=null)o.put("actual_profile_window",profileWindow.evidence());

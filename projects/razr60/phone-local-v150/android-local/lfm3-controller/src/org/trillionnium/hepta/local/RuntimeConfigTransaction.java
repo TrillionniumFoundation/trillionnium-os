@@ -123,9 +123,9 @@ final class RuntimeConfigTransaction {
     }
     static void requireText(LocalRuntimeConfig config)throws IOException{
         if(config==null||(config.profile!=ModelProfile.LFM3&&config.profile!=ModelProfile.LFM25_8B_A1B
-                &&config.profile!=ModelProfile.QWEN35_4B)
+                &&config.profile!=ModelProfile.QWEN35_4B&&config.profile!=ModelProfile.MOBI047_35B)
                 ||config.visualObservationOnly||(!"npu".equals(config.compute)&&!"gpu".equals(config.compute)))
-            throw new IOException("settings admit only the three pinned text models and explicit NPU/GPU");
+            throw new IOException("settings require one pinned text model and its explicit admitted compute");
     }
     static byte[] selected(String profile,String compute)throws Exception{
         ModelProfile model=ModelProfile.named(profile);

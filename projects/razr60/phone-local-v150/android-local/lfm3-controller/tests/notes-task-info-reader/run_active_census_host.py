@@ -55,7 +55,7 @@ def main():
  spec=importlib.util.spec_from_file_location('notes_active_read_fixture',fixture);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  stubs=module.prepare(out/'android-host-ports')
  bg=s/'src/org/trillionnium/hepta/background'
- production=['BrokerProtocol','PublicPermissionControllerUi','FixedIntentTools','FixedIntentTarget','ProfileIdentity','ProfileTarget','BackgroundOwnedTaskPolicy','BackgroundOwnedSingleTask','ProfileTaskPolicy','PublicOwnGroupTaskFence','PublicOwnGroupPolicy','PublicOwnGroupPhysicalFence','PublicPersonalNotesCustody','BackgroundTaskOrganizer','PublicPersonalNotesReader']
+ production=['BrokerProtocol','PublicPermissionControllerUi','FixedIntentTools','FixedIntentTarget','ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','BackgroundOwnedTaskPolicy','BackgroundOwnedSingleTask','ProfileTaskPolicy','PublicOwnGroupTaskFence','PublicOwnGroupPolicy','PublicOwnGroupPhysicalFence','PublicPersonalNotesCustody','BackgroundTaskOrganizer','PublicPersonalNotesReader']
  files=[bg/(n+'.java')for n in production]+[s/'tests/public-own-group-policy/PublicPhysicalAuditHostTest.java',own/'NotesTaskInfoReaderHostTest.java',own/'NotesActiveCensusHostTest.java']+stubs
  tracked=list(dict.fromkeys(files+[fixture,Path(__file__).resolve(),projection,capture,jar,jdk/'bin/java',jdk/'bin/javac',jdk/'lib/ct.sym']))
  if actual is not None:tracked.append(Path(actual['original']['path']))

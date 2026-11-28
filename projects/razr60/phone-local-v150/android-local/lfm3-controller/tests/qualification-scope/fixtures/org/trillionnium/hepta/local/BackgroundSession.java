@@ -5,6 +5,15 @@ import org.trillionnium.hepta.background.ProfileTarget;
 import org.trillionnium.hepta.background.WindowOwnership;
 /** Explicit IO boundary fake. Controlled display metadata is not an Android VirtualDisplay test. */
 final class BackgroundSession {
+// The legacy scope fixture has no managed Notes transport or target-user PM authority.
+org.trillionnium.hepta.background.ProfileNotesTarget inspectProfileNotes()throws Exception{
+ throw new IllegalStateException("managed Notes PM unavailable in legacy scope IO fake");
+}
+JSONObject managedNotesIntent(org.trillionnium.hepta.background.FixedIntentTarget target,String payload,String attemptId,
+ org.trillionnium.hepta.background.WindowOwnership window,HeptaAccessibilityService.Cancellation cancel,long deadline)throws Exception{
+ throw new IllegalStateException("managed Notes transport unavailable in legacy scope IO fake");
+}
+
     static final class Selection {
         final String initialPackage;final java.util.List<String> allowedPackages;
         Selection(String initial,java.util.Set<String> packages){initialPackage=initial;allowedPackages=new java.util.ArrayList<String>(packages);}

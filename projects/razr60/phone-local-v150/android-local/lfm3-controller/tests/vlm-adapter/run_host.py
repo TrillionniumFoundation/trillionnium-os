@@ -6,6 +6,7 @@ ownership members are production source. Android services, model launch and the
 generation-cleanup helper are fixtures. No phone, model or accelerator is run.
 """
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -46,6 +47,8 @@ def prepare(source, output):
             code = code.replace('r.st_uid=((Number)a.get("uid")).intValue();',
                                 'r.st_uid=s.equals(foreignOwnerPath)?10482:android.os.Process.myUid();')
         write("android/system/" + name, code)
+    write("android/os/Debug.java", "package android.os;\npublic final class Debug {public static long threadCpuTimeNanos(){throw new UnsupportedOperationException(\"CPU diagnostic unavailable in legacy host port\");}public static final class MemoryInfo {\n public int getTotalPss(){throw new UnsupportedOperationException(\"PSS unavailable in host fixture\");}}}\n")
+    write("android/os/SystemClock.java", "package android.os;\npublic final class SystemClock {public static long elapsedRealtime(){return System.nanoTime()/1000000L;}public static long elapsedRealtimeNanos(){return System.nanoTime();}}\n")
     write("android/os/Process.java", """package android.os;
 public final class Process {
  public static int myUid(){return 10481;}
@@ -235,6 +238,37 @@ def main():
     if sha(args.template.read_bytes()) != "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4":
         raise ValueError("original pinned GUI-Owl template differs")
     sources = prepare(source, output)
+    # Standalone lifecycle artifact checks must not depend on the host's live
+    # memory pressure. Reuse the already-tested kernel-text IO port literally;
+    # the complete original bounded reader/parser/admission predicates remain.
+    memory_source=source / "src/org/trillionnium/hepta/local/MemoryAvailability.java"
+    memory_original=memory_source.read_bytes()
+    if len(memory_original)!=4417 or sha(memory_original)!="bce1c5e23aba1febec3fab53794cf80c16d713df4bedf4a4d404d05e3c833003":
+        raise ValueError("exact original production memory reader required")
+    memory_io_source=source / "tests/local-model-settings-visual/run_host.py"
+    memory_io_original=memory_io_source.read_bytes()
+    if sha(memory_io_original)!="1db2919de0649c1bbf4ae473003b8c262004edbacf09e55cd8d9475d317b3c44":
+        raise ValueError("original tested memory text IO port differs")
+    io_literals=[n.value for n in ast.walk(ast.parse(memory_io_original))
+                 if isinstance(n,ast.Assign) and len(n.targets)==1 and
+                 isinstance(n.targets[0],ast.Name) and n.targets[0].id=="memory_io_ports"]
+    if len(io_literals)!=1:raise ValueError("one original complete memory IO literal required")
+    memory_io_text=ast.literal_eval(io_literals[0])
+    if type(memory_io_text) is not str:raise ValueError("literal memory IO source required")
+    endpoint_before=b'try(FileInputStream input=new FileInputStream("/proc/meminfo");ByteArrayOutputStream out=new ByteArrayOutputStream()){'
+    endpoint_after=b'try(java.io.InputStream input=VisualSettingsMemoryInput.open(amAvailable,amTotal,low);ByteArrayOutputStream out=new ByteArrayOutputStream()){'
+    if memory_original.count(endpoint_before)!=1:raise ValueError("one actual kernel read endpoint required")
+    memory_copy=memory_original.replace(endpoint_before,endpoint_after,1)
+    if memory_copy.count(endpoint_after)!=1 or memory_copy.replace(endpoint_after,endpoint_before,1)!=memory_original:
+        raise ValueError("complete production memory reader inverse differs")
+    memory_port=output / "fixture/org/trillionnium/hepta/local/MemoryAvailability.java"
+    memory_io_port=output / "fixture/org/trillionnium/hepta/local/VisualSettingsMemoryInput.java"
+    if memory_port.exists() or memory_io_port.exists():raise ValueError("new standalone memory port paths required")
+    memory_port.write_bytes(memory_copy);memory_io_port.write_text(memory_io_text)
+    if sources.count(memory_source)!=1:raise ValueError("one original production memory compiler input required")
+    sources=[p for p in sources if p!=memory_source]+[memory_port,memory_io_port]
+    if memory_source.read_bytes()!=memory_original or memory_io_source.read_bytes()!=memory_io_original:
+        raise ValueError("memory IO dependency changed while preparing standalone fixture")
     # This standalone legacy gate never requests a calendar proof. Keep prepare()
     # byte-identical for the separate actual-calendar consumers which import it.
     grammar_port = output / "fixture/org/trillionnium/hepta/local/DecisionGrammar.java"
@@ -255,7 +289,7 @@ def main():
     intent_source = source / "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java"
     constants = [line for line in intent_source.read_text().splitlines()
                  if line.startswith("    static final String SCHEMA=")]
-    expected = '    static final String SCHEMA="hepta.native-calendar-select-date.v1",ACTION="calendar.select_date";'
+    expected = '    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
     if constants != [expected]:
         raise ValueError("actual calendar intent constants differ")
     intent_port = output / "fixture/org/trillionnium/hepta/local/NativeCalendarDateIntent.java"
@@ -278,7 +312,17 @@ def main():
         "calendar_receipt_or_dispatch_authority_produced": False,
         "shared_prepare_function_changed": False,
     }
-    for path in (grammar_port, intent_port):
+    extraction["standalone_kernel_memory_io_boundary"]={
+        "actual_source":str(memory_source),"actual_source_sha256":sha(memory_original),
+        "host_kernel_read":False,"synthetic_kernel_text":True,
+        "original_tested_io_source":str(memory_io_source),"original_tested_io_sha256":sha(memory_io_original),
+        "whole_class_inverse_equal":True,"only_kernel_text_io_endpoint_replaced":True,
+        "parser_bounds_admits_low_memory_and_thresholds_unchanged":True,
+        "io_literal_copied_verbatim":True,"invalid_synthetic_tuple_stays_invalid":True,
+        "nonnegative_byte_values_round_down_to_kib":True,
+        "shared_prepare_function_changed":False,"original_lifecycle_cases_and_assertions_changed":False,
+        "phone_memory_or_kernel_admission_qualified":False}
+    for path in (grammar_port, intent_port, memory_port, memory_io_port):
         extraction["generated_files"][str(path.relative_to(output))] = sha(path.read_bytes())
     extraction_path.write_text(json.dumps(extraction, indent=2) + "\n")
     before = {str(p): sha(p.read_bytes()) for p in sources}
@@ -287,7 +331,7 @@ def main():
                    source / "src/org/trillionnium/hepta/local/LocalTaskController.java"]
     input_paths += sorted((source / "tests/vlm-adapter").glob("*.java.inc"))
     input_paths += sorted((source / "tests/qualification-scope/fixtures/android/system").glob("*.java"))
-    input_paths.append(intent_source)
+    input_paths.extend((intent_source,memory_source,memory_io_source))
     before.update({str(path): sha(path.read_bytes()) for path in input_paths})
     classes = output / "classes"
     classes.mkdir()

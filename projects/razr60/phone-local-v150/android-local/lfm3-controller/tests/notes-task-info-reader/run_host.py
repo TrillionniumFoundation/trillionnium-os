@@ -12,14 +12,20 @@ SYNTHETIC_BYTES=18714
 def _cleanup_phase_inputs():
     source = Path(__file__).resolve().parents[2]
     return [source / "tests/profile-cleanup-settle/protected_cleanup_phase.py",
-            source / "tests/profile-cleanup-settle/production-predecessor.json"]
+            source / "tests/profile-cleanup-settle/production-predecessor.json",
+            source / "tests/managed-profile-notes/production_predecessor.py",
+            source / "tests/managed-profile-notes/production-predecessor.json"]
 
 def _cleanup_phase_proof(relative, raw):
     from runpy import run_path
     helper = _cleanup_phase_inputs()[0]
     if hashlib.sha256(helper.read_bytes()).hexdigest() != "a48c11798f672654823b2cf6dd9f19d31d7ea1a20f1d69b488eb1a4e4019a8d2":
         raise RuntimeError("fixed cleanup proof helper differs")
-    return run_path(str(helper))["predecessor"](relative, raw)
+    notes_helper = _cleanup_phase_inputs()[2]
+    if hashlib.sha256(notes_helper.read_bytes()).hexdigest() != "648dd4401c53385ca80ac33e79434ef255028e5d3207eaa128d64733a78ca767":
+        raise RuntimeError("fixed managed Notes proof helper differs")
+    notes_prior = run_path(str(notes_helper))["predecessor"](relative, raw)
+    return run_path(str(helper))["predecessor"](relative, notes_prior)
 
 def need(v,m):
     if not v:raise RuntimeError(m)
@@ -48,9 +54,9 @@ def main():
     spec=importlib.util.spec_from_file_location('notes_actual_reflection_fixture',own/'prepare_fixture.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     stubs=module.prepare(out/'android-host-ports')
     bg=s/'src/org/trillionnium/hepta/background'
-    production=['BrokerProtocol','PublicPermissionControllerUi','FixedIntentTools','FixedIntentTarget','ProfileIdentity','ProfileTarget','BackgroundOwnedTaskPolicy','BackgroundOwnedSingleTask','ProfileTaskPolicy','PublicOwnGroupTaskFence','PublicOwnGroupPolicy','PublicOwnGroupPhysicalFence','PublicPersonalNotesCustody','BackgroundTaskOrganizer','PublicPersonalNotesReader']
+    production=['BrokerProtocol','PublicPermissionControllerUi','FixedIntentTools','FixedIntentTarget','ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','BackgroundOwnedTaskPolicy','BackgroundOwnedSingleTask','ProfileTaskPolicy','PublicOwnGroupTaskFence','PublicOwnGroupPolicy','PublicOwnGroupPhysicalFence','PublicPersonalNotesCustody','BackgroundTaskOrganizer','PublicPersonalNotesReader']
     files=[bg/(n+'.java') for n in production]+[s/'tests/public-own-group-policy/PublicPhysicalAuditHostTest.java',own/'NotesTaskInfoReaderHostTest.java']+stubs
-    private_names=['ProfileIdentity','ProfileTarget','WindowOwnership','BrokerProtocol','PublicPermissionControllerUi','PublicOwnGroupPolicy','FixedIntentTools','BackgroundOwnedTaskPolicy','BackgroundOwnedSingleTask','ProfileTaskPolicy','ProfileOwnedTask','ProfilePermissionTransient','ProfileDisplayCustody','PublicOwnGroupPhysicalFence','PublicProfileRecentHistory']
+    private_names=['ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership','BrokerProtocol','PublicPermissionControllerUi','PublicOwnGroupPolicy','FixedIntentTools','BackgroundOwnedTaskPolicy','BackgroundOwnedSingleTask','ProfileTaskPolicy','ProfileOwnedTask','ProfilePermissionTransient','ProfileDisplayCustody','PublicOwnGroupPhysicalFence','PublicProfileRecentHistory']
     private_files=[bg/(n+'.java') for n in private_names]+[s/'tests/profile-broker/ProfileBrokerHostTest.java']
     failure_case=own/'8a2c-first-failure.json'
     retained=json.loads(failure_case.read_text())

@@ -15,7 +15,7 @@ import sys
 import time
 
 ROOT=Path(__file__).resolve().parents[1]
-PURE_CLASSES=['NativeCtripFormObservation', 'NativeSearchDecision', 'ObservationCaptureEvidence','PixelNativeCensusEvidence', 'NativeXiaomiSearchInputObservation', 'NativeActionSnapshotCheck', 'NativeAppEvidence', 'NativeAppDomain', 'NativeCtripFlightPage', 'NativeXiaomiProductPage', 'BackgroundTaskTarget', 'NativeAppGoal', 'NotesCreateWorkflow', 'NotesOwnerIntent', 'CalculatorTaskInputGuard', 'CalculatorGoalContract', 'CalculatorCompletionEvidence', 'NotesTaskPhaseGuard', 'TaskCompletionGate', 'NotesCompletionEvidence', 'FixedIntentAttemptGuard', 'LastModelDecisionProjection', 'BackgroundPermissionPreparation', 'TaskAuthorization', 'QualificationScope', 'ActionDecision', 'ActionPolicy', 'ObservedTargetLabels', 'ObservedAppLabels', 'ObservedScrollActions', 'ObservedImeEnter', 'SubmitAttemptGuard', 'ObservationStabilityGate', 'RecentActionProjection', 'PersistentActionPolicy', 'ImeVisibility', 'ObservationState', 'ObservedWindowMetadata', 'ObservedChildText', 'RepeatActionGuard', 'SameStateNoEffectGuard', 'DecisionGrammar', 'ModelProfile', 'NativeBudgetVerifier', 'LocalRuntimeConfig', 'ModelFileVerifier', 'ConservativeTokenBudget', 'MemoryAvailability', 'AppCatalogueRanker', 'SessionRecovery', 'MobiMindPins', 'MobiMindContract', 'MobiMindSessionContract', 'UiVenusPins', 'UiVenusInputContract', 'UiVenusRequestContract', 'UiVenusContract', 'UiVenusProcessContract', 'UiVenusSessionContract', 'DiagnosticStartupGate', 'ObservedTextProjection', 'ObservedTransitionProjection', 'CompactTaskHistory', 'PromptActionDomain', 'RecoveryQuiescence', 'RecoveryDispatch', 'RecoveryJournalTransaction', 'RecoverySlotHandoff', 'WarmProcessSession', 'OwnedWorkerCancellation']
+PURE_CLASSES=['NativeCtripFormObservation', 'NativeSearchDecision', 'ObservationCaptureEvidence','PixelNativeCensusEvidence', 'NativeXiaomiSearchInputObservation', 'NativeActionSnapshotCheck', 'NativeAppEvidence', 'NativeAppDomain', 'NativeXiaomiDetailScroll', 'NativeCtripFlightPage', 'NativeXiaomiProductPage', 'BackgroundTaskTarget', 'NativeAppGoal', 'NotesCreateWorkflow', 'NotesOwnerIntent', 'CalculatorTaskInputGuard', 'CalculatorGoalContract', 'CalculatorCompletionEvidence', 'NotesTaskPhaseGuard', 'TaskCompletionGate', 'NotesCompletionEvidence', 'FixedIntentAttemptGuard', 'LastModelDecisionProjection', 'BackgroundPermissionPreparation', 'TaskAuthorization', 'QualificationScope', 'ActionDecision', 'ActionPolicy', 'ObservedTargetLabels', 'ObservedAppLabels', 'ObservedScrollActions', 'ObservedImeEnter', 'SubmitAttemptGuard', 'ObservationStabilityGate', 'RecentActionProjection', 'PersistentActionPolicy', 'ImeVisibility', 'ObservationState', 'ObservedWindowMetadata', 'ObservedChildText', 'RepeatActionGuard', 'SameStateNoEffectGuard', 'DecisionGrammar', 'ModelProfile', 'NativeBudgetVerifier', 'LocalRuntimeConfig', 'ModelFileVerifier', 'ConservativeTokenBudget', 'MemoryAvailability', 'AppCatalogueRanker', 'SessionRecovery', 'MobiMindPins', 'MobiMindContract', 'MobiMindSessionContract', 'UiVenusPins', 'UiVenusInputContract', 'UiVenusRequestContract', 'UiVenusContract', 'UiVenusProcessContract', 'UiVenusSessionContract', 'DiagnosticStartupGate', 'ObservedTextProjection', 'ObservedTransitionProjection', 'CompactTaskHistory', 'PromptActionDomain', 'RecoveryQuiescence', 'RecoveryDispatch', 'RecoveryJournalTransaction', 'RecoverySlotHandoff', 'WarmProcessSession', 'OwnedWorkerCancellation', 'Mobi047Pins', 'Mobi047Contract', 'Mobi047ProcessSession']
 
 
 def main():
@@ -34,6 +34,7 @@ def main():
             "external_model_used":False,"started_host_wall_ms":int(time.time()*1000),"checks":[]}
     source_dir=ROOT/"src/org/trillionnium/hepta/local"
     sources=[source_dir/(name+".java") for name in PURE_CLASSES]
+    sources.append(ROOT/"tests/mobi047/Mobi047ProcessHostAssertions.java")
     sources += [source_dir/"web/WebFlightGoal.java",source_dir/"web/WebShoppingGoal.java",
                 ROOT/"tests/web-flight/legacy-boundary/WebFlightDomain.java",
                 ROOT/"tests/web-flight/legacy-boundary/WebShoppingQuote.java",
@@ -42,7 +43,7 @@ def main():
                 ROOT/"tests/native-app/legacy-boundary/NativeSearchSession.java"]
     report["web_fixture_boundary"]="Legacy non-Web tests use a type-only WebTaskDomain whose methods throw; actual Web classes have an independent gate"
     report["native_fixture_boundary"]="Legacy non-native tests compile the real pure NativeAppEvidence/Domain and an unconstructible all-throw NativeAppSession; native session execution has an independent mandatory gate"
-    sources += [ROOT/"src/org/trillionnium/hepta/background"/(name+".java") for name in ("FixedIntentTools","FixedIntentTarget","BrokerProtocol","PublicPermissionControllerUi","PublicOwnGroupPolicy","BackgroundOwnedTaskPolicy","ProfileIdentity","ProfileTarget","WindowOwnership")]
+    sources += [ROOT/"src/org/trillionnium/hepta/background"/(name+".java") for name in ("FixedIntentTools","FixedIntentTarget","BrokerProtocol","PublicPermissionControllerUi","PublicOwnGroupPolicy","BackgroundOwnedTaskPolicy","ProfileIdentity","ProfileTarget", 'ProfileNotesTarget',"WindowOwnership")]
     automatic_helper=ROOT/"tests/native-app/legacy-boundary/prepare_search_pure.py"
     automatic_spec=importlib.util.spec_from_file_location("old_pure_automatic_boundary",automatic_helper)
     automatic_boundary=importlib.util.module_from_spec(automatic_spec);automatic_spec.loader.exec_module(automatic_boundary)
@@ -59,13 +60,40 @@ def main():
         paths=set(ROOT.glob("*.py"))
         paths.add(ROOT/"tests/vlm-contract/requirements.txt")
         paths.add(ROOT/"native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json")
+        paths.add(ROOT/"native/local-mobi047-runtime-pins.json")
+        paths.add(ROOT/"tests/mobi047-installed-assets/actual-native-metadata.json")
+        paths.add(ROOT/"tests/private-write-timing/ax-service-changes.json")
+        for extra_root in ("tests/mobi047-control-pipe","tests/notes-physical-concurrency",
+                           "tests/native-calendar-compact","tests/xiaomi-vl-auto",
+                           "tests/native-ctrip-home-observation","tests/native-search-final-target-census",
+                           "tests/ui-memory-feedback","tests/native-calendar-projection","tests/native-xiaomi-home-observation",
+                           "tests/native-ctrip-form-history-evidence","tests/mobi047-bundle-import","tests/offline-model-import","tests/native-xiaomi-detail-scroll"):
+            paths.update(p for p in (ROOT/extra_root).rglob("*") if p.is_file()
+                         and "__pycache__" not in p.parts and p.suffix!=".pyc")
+        paths.add(ROOT/"tests/mobi047-prefill-profile/upstream-qwen35moe.cpp.inc")
+        paths.add(ROOT/"native/local-vlm-runtime-pins.json")
+        paths.add(ROOT/"native/vlm-worker/SOURCE.json")
+        paths.update((ROOT/"native/vlm-worker/provenance").glob("*.json"))
+        mobi_source=ROOT/"native/runtime-candidates/mobi047"
+        paths.update(mobi_source/name for name in ("HOST-VENDOR.json","runtime-dependencies.json","pins.json",
+            "IPC-V1.md","provenance/ANDROID-BUILD-R3.json"))
+        paths.update(p for p in mobi_source.rglob("*") if p.is_file()
+            and "__pycache__" not in p.parts and p.suffix!=".pyc")
         paths.update(ROOT/"tests/local-model-settings"/name for name in ("CASE-CONTRACT.json","PRODUCTION-SOURCES.json","README.md"))
         paths.update(ROOT/"tests/local-model-settings-visual"/name for name in ("CASE-CONTRACT.json","OBSERVE-CASE-CONTRACT.json","TOOLS-CASE-CONTRACT.json","README.md"))
+        paths.add(ROOT/"tests/native-search-post-d-getter/PostDGetterCases.fragment")
+        paths.update(ROOT/"tests/native-search-producer"/name for name in (
+            "92dc-retired-without-input.json","AfterTargetExpectedCases.json","CapturedLabelExpectedCases.json",
+            "InitialClientCacheExpectedCases.json","MODAL-HANDOFF-VALIDATION.json",
+            "PostBackClientCacheExpectedCases.json","dcc738-planning-censuses.json"))
         paths.add(ROOT/"tests/notes-task-info-reader/synthetic-notes-census.json")
+        paths.add(ROOT/"tests/notes-token-retirement/actual-c672-taskinfo-fields.json")
         paths.add(ROOT/"tests/profile-cleanup-sampling/fixtures-synthetic/before-recents.txt")
         paths.add(ROOT/"tests/background-broker/535-close-reply.json")
+        paths.add(ROOT/"tests/private-write-timing/managed-notes-service-delta.json")
+        paths.add(ROOT/"tests/managed-profile-notes/production-predecessor.json")
         for directory, extensions in (("src",("*.java",)),("tests",("*.java","*.py","*.template","*.inc")),
-                                      ("native",("*.c","*.cpp","*.h","*.inc","*.py")),("tools",("*.py",))):
+                                      ("native",("*.c","*.cpp","*.h","*.hpp","*.inc","*.py")),("tools",("*.py",))):
             for extension in extensions: paths.update((ROOT/directory).rglob(extension))
         paths.update(p for p in (ROOT/"tests/completion/fixtures").rglob("*") if p.is_file())
         paths.update(p for p in (ROOT/"tests/text-only-click/fixtures").rglob("*") if p.is_file())
@@ -92,6 +120,7 @@ def main():
         paths.add(ROOT/"tests/native-search-producer/SearchIconCases.fragment")
         paths.update((ROOT/"tests/native-search-producer").glob("*.fragment"))
         paths.add(ROOT/"tests/native-ctrip-login-form-terminal/40c65-calendar-fare.json")
+        paths.update((ROOT/"tests/native-calendar-sibling/fixtures").glob("*"))
         paths.add(ROOT/"tests/native-auto-target/fixtures/legacy-ctrip-gui.json")
         for fixture_root in ("tests/sdk-exception-failure-audit/fixtures",
                              "tests/owned-generation-cleanup/fixtures",
@@ -123,6 +152,62 @@ def main():
         if len(json_bytes)!=78332 or json_digest!="3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed":
             raise RuntimeError("Pinned org.json 20240303 host dependency differs")
         java_home=Path(java).resolve().parent.parent
+        run("mobi047-native-packaging",[sys.executable,"-B",ROOT/"tools/test_mobi047_native_packaging.py",
+            "--out",out/"mobi047-native-packaging"])
+        mobi_raw=(out/"mobi047-native-packaging/RESULT.json").read_bytes()
+        mobi_gate=json.loads(mobi_raw)
+        if (mobi_gate.get("schema")!="hepta.mobi047.native-host.v1" or mobi_gate.get("all_pass") is not True
+                or mobi_gate.get("sources_unchanged") is not True or mobi_gate.get("phone_operations")!=0
+                or mobi_gate.get("model_inference_performed") is not False or mobi_gate.get("android_execution_qualified") is not False
+                or mobi_gate.get("case_count")!=46 or mobi_gate.get("protocol_cases")!=62 or mobi_gate.get("runtime_members")!=11
+                or mobi_gate.get("tls_allocations")!=272 or mobi_gate.get("tls_frees")!=272 or mobi_gate.get("tls_thread_exits")!=136):
+            raise RuntimeError("Mobi047 native gate must prove the fixed host cases without claiming phone inference")
+        mobi_commands=mobi_gate.get("commands")
+        if type(mobi_commands) is not list or len(mobi_commands)!=6 or any(row.get("returncode")!=0 for row in mobi_commands):
+            raise RuntimeError("Mobi047 native gate did not execute all six actual host commands")
+        before_by_path={row["path"]:row for row in report["source_inputs"]}
+        for row in mobi_gate.get("source_inputs",[]):
+            member=ROOT/row["path"]
+            raw=member.read_bytes()
+            if (member.is_symlink() or not member.is_file() or len(raw)!=row["bytes"]
+                    or hashlib.sha256(raw).hexdigest()!=row["sha256"]
+                    or before_by_path.get(row["path"],{}).get("sha256")!=row["sha256"]):
+                raise RuntimeError("Mobi047 native input lacks identical complete outer-gate provenance")
+        if not mobi_gate.get("source_inputs"):
+            raise RuntimeError("Mobi047 native complete inputs are missing")
+        report["mobi047_native_gate"]={"path":"mobi047-native-packaging/RESULT.json","bytes":len(mobi_raw),
+            "sha256":hashlib.sha256(mobi_raw).hexdigest(),"cases":46,"protocol_cases":62,
+            "tls_allocations":272,"tls_frees":272,"tls_thread_exits":136,
+            "phone_operations":0,"native_model_executed":False}
+        from native_lifecycle_checks import run_checks as run_native_lifecycle_checks
+        run_native_lifecycle_checks(ROOT,out,run,report)
+        from mobi047_startup_checks import run_checks as run_mobi047_startup_checks
+        run_mobi047_startup_checks(ROOT,out,run,report,java_home,json_jar)
+        from mobi047_prefill_checks import run_checks as run_mobi047_prefill_checks
+        run_mobi047_prefill_checks(ROOT,out,run,report,java_home,json_jar)
+        from phone076_checks import run_checks as run_phone076_checks
+        run_phone076_checks(ROOT,out,run,report,java_home,json_jar)
+        from private_write_timing_checks import run_checks as run_private_write_timing_checks
+        run_private_write_timing_checks(ROOT,out,run,report,java_home)
+        run("managed-profile-notes",[sys.executable,"-B",ROOT/"tests/managed-profile-notes/run_notes_ownership.py",
+            "--source",ROOT,"--output",out/"managed-profile-notes","--java-home",java_home])
+        managed_notes=json.loads((out/"managed-profile-notes/RESULT.json").read_text())
+        if (managed_notes.get("all_pass") is not True or managed_notes.get("inputs_unchanged") is not True
+                or managed_notes.get("phone_contacted") is not False
+                or managed_notes.get("model_inference_performed") is not False
+                or [(row.get("test"),row.get("cases"),row.get("assertions")) for row in managed_notes.get("summaries",[])]
+                    != [("ProfileBrokerHostTest",47,449),("ProfileRootRefusalHostTest",57,591),("ProfileNotesOwnershipHostTest",24,355)]):
+            raise RuntimeError("Managed Notes original-leaf/root-cookie host gate differs")
+        run("managed-notes-owner",[sys.executable,"-B",ROOT/"tests/managed-profile-notes/run_notes_owner.py",
+            "--source",ROOT,"--output",out/"managed-notes-owner","--java-home",java_home,"--json-jar",json_jar])
+        managed_owner=json.loads((out/"managed-notes-owner/RESULT.json").read_text())
+        if (managed_owner.get("all_pass") is not True or managed_owner.get("source_unchanged") is not True
+                or managed_owner.get("phone_operations")!=0 or managed_owner.get("android_runtime") is not False
+                or managed_owner.get("model_inference") is not False or managed_owner.get("business_verified") is not False
+                or managed_owner.get("case_count")!=13 or managed_owner.get("assertions")!=101):
+            raise RuntimeError("Managed Notes explicit owner/selection/settings host gate differs")
+
+
         run("profile-cleanup-sampling",[sys.executable,"-B",ROOT/"tests/profile-cleanup-sampling/run_candidate.py",
             "--source",ROOT,"--output",out/"profile-cleanup-sampling","--java-home",java_home,"--json-jar",json_jar])
         cleanup_sampling_raw=(out/"profile-cleanup-sampling/RESULT.json").read_bytes()
@@ -176,8 +261,9 @@ def main():
         # calendar producers and capabilities are exercised by separate gates.
         native_fixture_source=ROOT/"tests/native-app/legacy-boundary/NativeAppSession.java"
         native_fixture_raw=native_fixture_source.read_bytes()
+        native_fixture_qualified=automatic_boundary.detail_scroll_session_predecessor(ROOT,native_fixture_raw)
         if (compile_sources.count(native_fixture_source)!=1
-                or hashlib.sha256(native_fixture_raw).hexdigest()!="3fff6e7e892adca8a9e895a852447f55237124e6545c1fb3aa2c9b047a0e3ddd"
+                or hashlib.sha256(native_fixture_qualified).hexdigest()!="3fff6e7e892adca8a9e895a852447f55237124e6545c1fb3aa2c9b047a0e3ddd"
                 or b"class CalendarOffer" in native_fixture_raw):
             raise RuntimeError("Exact original refusing NativeAppSession boundary required")
         calendar_offer_port=b"""
@@ -203,7 +289,7 @@ def main():
             raise RuntimeError("Calendar shape must preserve the original session byte-for-byte")
         intent_source=source_dir/"NativeCalendarDateIntent.java"
         intent_original=intent_source.read_bytes()
-        intent_constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v1",ACTION="calendar.select_date";'
+        intent_constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
         if intent_original.splitlines().count(intent_constants)!=1:
             raise RuntimeError("Actual calendar schema/action constants differ")
         calendar_ports=out/"calendar-legacy-types";calendar_ports.mkdir()
@@ -604,12 +690,44 @@ final class NativeCalendarDateIntent {
             "policy":notes_absence["policy"],"display-census":census,"client":notes_absence["client"],"post-model":notes_absence["post-model"]}
         run("native-auto-target",[sys.executable,"-B",ROOT/"tests/native-auto-target/run_host.py",
             "--source",ROOT,"--output",out/"native-auto-target","--java-home",java_home,"--json-jar",json_jar])
+        run("ui-memory-feedback",[sys.executable,"-B",ROOT/"tests/ui-memory-feedback/run_host.py",
+            "--source",ROOT,"--output",out/"ui-memory-feedback","--java-home",java_home,"--json-jar",json_jar])
         run("native-xiaomi-budget-preview",[sys.executable,"-B",ROOT/"tests/native-xiaomi-budget-preview/run_host.py",
             "--source",ROOT,"--output",out/"native-xiaomi-budget-preview","--java-home",java_home,"--json-jar",json_jar])
         run("native-search-login-handoff",[sys.executable,"-B",ROOT/"tests/native-search-session/run_host.py",
             "--source",ROOT,"--output",out/"native-search-login-handoff","--java-home",java_home,"--json-jar",json_jar])
         run("native-search-producer",[sys.executable,"-B",ROOT/"tests/native-search-producer/run_producer.py",
             "--source",ROOT,"--output",out/"native-search-producer","--java-home",java_home,"--json-jar",json_jar])
+        run("native-search-post-d-getter",[sys.executable,"-B",ROOT/"tests/native-search-post-d-getter/run_focused.py",
+            "--source",ROOT,"--output",out/"native-search-post-d-getter","--java-home",java_home,"--json-jar",json_jar])
+        getter_raw=(out/"native-search-post-d-getter/RESULT.json").read_bytes()
+        getter=json.loads(getter_raw)
+        if (getter.get("schema")!="hepta.native-search-post-D-getter-host.v1" or getter.get("all_pass") is not True
+                or getter.get("strict_release8") is not True or getter.get("actual_producer_executed") is not True
+                or getter.get("all_inputs_unchanged") is not True or getter.get("generated_whole_inverse") is not True
+                or getter.get("case_count")!=27 or getter.get("phone_operations")!=0 or getter.get("actual_model_calls")!=0
+                or getter.get("business_verified") is not False or getter.get("original_replay") is not False
+                or getter.get("original_device_run_remains_failed") is not True):
+            raise RuntimeError("post-D getter gate must exercise actual producer without claiming device/model success")
+        getter_suites=getter.get("suites")
+        if (type(getter_suites) is not list or len(getter_suites)!=2
+                or [(x.get("case_count"),x.get("case_names_sha256")) for x in getter_suites]!=[
+                    (12,"4c91284c9bc4f562ebfb006e8cccce32d9e73c5b3b809ba812f1ce54d508aa0a"),
+                    (15,"c3fec4ea7459c33021aa56058f033d26d682cf20d9128fa682885720e89eeb24")]):
+            raise RuntimeError("complete fixed getter/release and actual-controller case sets required")
+        getter_outer={row["path"]:row for row in report["source_inputs"]}
+        if not getter.get("source_inputs"):
+            raise RuntimeError("getter gate source bindings missing")
+        for row in getter["source_inputs"]:
+            relative=str(Path(row["path"]).resolve().relative_to(ROOT))
+            outer=getter_outer.get(relative)
+            member_bytes=(ROOT/relative).read_bytes()
+            if (outer is None or outer["sha256"]!=row["sha256"] or len(member_bytes)!=row["bytes"]
+                    or hashlib.sha256(member_bytes).hexdigest()!=row["sha256"]):
+                raise RuntimeError("getter gate source lacks matching complete outer provenance: "+relative)
+        report["native_search_post_d_getter"]={"path":"native-search-post-d-getter/RESULT.json","bytes":len(getter_raw),
+            "sha256":hashlib.sha256(getter_raw).hexdigest(),"cases":27,"phone_operations":0,"actual_model_calls":0}
+
         census_source=ROOT/"src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java"
         run("profile-recovery-census",[sys.executable,"-B",ROOT/"tests/profile-recovery-census/run_host.py",
             "--source-root",ROOT,"--expected-processes",hashlib.sha256(census_source.read_bytes()).hexdigest(),
@@ -648,12 +766,22 @@ final class NativeCalendarDateIntent {
             "sha256":hashlib.sha256(concurrency_raw).hexdigest(),"cases":concurrency["cases"]}
         run("ctrip-form-observation",[sys.executable,"-B",ROOT/"tests/native-ctrip-form-observation/run_host.py",
             "--source",ROOT,"--output",out/"ctrip-form-observation","--java-home",java_home,"--json-jar",json_jar])
+        run("native-search-final-target-census",[sys.executable,"-B",ROOT/"tests/native-search-final-target-census/run_host.py",
+            "--source",ROOT,"--output",out/"native-search-final-target-census","--java-home",java_home,"--json-jar",json_jar])
+        run("ctrip-home-observation",[sys.executable,"-B",ROOT/"tests/native-ctrip-home-observation/run_all_host.py",
+            "--source",ROOT,"--output",out/"ctrip-home-observation","--java-home",java_home,"--json-jar",json_jar])
+        run("xiaomi-home-observation",[sys.executable,"-B",ROOT/"tests/native-xiaomi-home-observation/run_all_host.py",
+            "--source",ROOT,"--output",out/"xiaomi-home-observation","--java-home",java_home,"--json-jar",json_jar])
         run("native-form-history-actions",[sys.executable,"-B",ROOT/"tests/native-form-history-actions/run_host.py",
             "--source",ROOT,"--output",out/"native-form-history-actions","--java-home",java_home])
         run("ctrip-startup-promotion",[sys.executable,"-B",ROOT/"tests/native-ctrip-promotion/run_host.py",
             "--out",out/"ctrip-startup-promotion","--java-home",java_home,"--json-jar",json_jar])
         run("ctrip-login-return-calendar-minimum",[sys.executable,"-B",ROOT/"tests/native-ctrip-login-form-terminal/run_host.py",
             "--source",ROOT,"--output",out/"ctrip-login-return-calendar-minimum","--java-home",java_home,"--json-jar",json_jar])
+        run("native-calendar-projection",[sys.executable,"-B",ROOT/"tests/native-calendar-projection/run_host.py",
+            "--source",ROOT,"--output",out/"native-calendar-projection","--java-home",java_home,"--json-jar",json_jar])
+        run("ctrip-sibling-calendar",[sys.executable,"-B",ROOT/"tests/native-calendar-sibling/run_host.py",
+            "--source",ROOT,"--output",out/"ctrip-sibling-calendar","--java-home",java_home,"--json-jar",json_jar])
         run("public-profile-terminal-bridge",[sys.executable,"-B",ROOT/"tests/public-profile-terminal-bridge/run_host.py",
             "--source",ROOT,"--output",out/"public-profile-terminal-bridge","--java-home",java_home,"--json-jar",json_jar])
         bridge_raw=(out/"public-profile-terminal-bridge/RESULT.json").read_bytes()
@@ -667,7 +795,7 @@ final class NativeCalendarDateIntent {
                 or bridge.get("actual_native_session_terminal") is not True or bridge.get("framework_model_installed_and_worker_io_synthetic") is not True
                 or type(bridge.get("phone_operations")) is not int or bridge["phone_operations"]!=0):
             raise RuntimeError("Public profile terminal bridge receipt differs")
-        bridge_contracts={'legacy': (1, 28, 'ad7777f8f55f49c6fdf31b255460e7526ce4449eaec94a2378ce3e7f6ebdf864', 0, 1), 'candidate': (33, 412, '5f2b560320c45a07a342a67ef1e8e703b2cf390494ca1406ebe549814322312d', 11, 17)}
+        bridge_contracts={'legacy': (1, 28, 'ad7777f8f55f49c6fdf31b255460e7526ce4449eaec94a2378ce3e7f6ebdf864', 0, 1), 'candidate': (33, 412, '5f2b560320c45a07a342a67ef1e8e703b2cf390494ca1406ebe549814322312d', 11, 17), 'normal_phase': (15, 166, 'ac8d0bc5fccbf7cd7b9a7d39cb6c565d54e8942dd2e15943a72c265fd8a83465', 1, 4)}
         if set(bridge.get("cases",{}))!=set(bridge_contracts):
             raise RuntimeError("Public profile terminal bridge case groups differ")
         bridge_summary={}
@@ -692,7 +820,7 @@ final class NativeCalendarDateIntent {
                 raise RuntimeError("Public profile terminal bridge cases differ from actual Java output: "+name)
             bridge_summary[name]={key:cases[key] for key in ("cases","assertions","case_names_sha256",
                 "real_nested_consumer_refusals","full_native_terminal_calls","old_bridge_full_terminal_reproduced")}
-        if ([row.get("name") for row in bridge.get("stages",[])]!=["compile","legacy","candidate"]
+        if ([row.get("name") for row in bridge.get("stages",[])]!=["compile","legacy","candidate","normal_phase"]
                 or any(type(row.get("exit_code")) is not int or row["exit_code"]!=0 for row in bridge["stages"])
                 or bridge.get("controller_bridge",{}).get("verbatim_method_and_helpers") is not True
                 or bridge["controller_bridge"].get("source",{}).get("sha256")!=hashlib.sha256((ROOT/"src/org/trillionnium/hepta/local/LocalTaskController.java").read_bytes()).hexdigest()):
@@ -709,7 +837,7 @@ final class NativeCalendarDateIntent {
         run("owned-generation-cleanup",[sys.executable,"-B",ROOT/"tests/owned-generation-cleanup/run_host.py",
             "--source",ROOT,"--output",out/"owned-generation-cleanup","--java-home",java_home,
             "--json-jar",json_jar,"--python",Path(sys.executable).resolve(),"--cc",Path(cc).resolve()])
-        additional_contracts={"owned-generation-cleanup":{"schema":"hepta.owned-generation-cleanup-gate.v1","case_schema":"hepta.owned-generation-cleanup-host.v1","cases":87,"metric":"checks","count":267,"case_names_sha256":"2f63e71ea898341d5818b437c2977d8eb9023c207484a0a6587f73b23239180f"},"sdk-exception-failure-audit":{"schema":"hepta.sdk-exception-failure-audit-gate.v1","case_schema":"hepta.sdk-exception-failure-audit-host.v1","cases":43,"metric":"assertions","count":99,"case_names_sha256":"317c235ce467904c60ad8fe000f412adf3a96d5253a29581f92dff025da84188"}}
+        additional_contracts={"owned-generation-cleanup":{"schema":"hepta.owned-generation-cleanup-gate.v1","case_schema":"hepta.owned-generation-cleanup-host.v1","cases":87,"metric":"checks","count":267,"case_names_sha256":"2f63e71ea898341d5818b437c2977d8eb9023c207484a0a6587f73b23239180f"},"sdk-exception-failure-audit":{"schema":"hepta.sdk-exception-failure-audit-gate.v1","case_schema":"hepta.sdk-exception-failure-audit-host.v1","cases":47,"metric":"assertions","count":116,"case_names_sha256":"a3120f7619f8358d591dad3dc7a6a71f80c0946a1567a02ceac39b724ab341b5"}}
         report["mandatory_additional_gate_receipts"]={}
         for name in ("sdk-exception-failure-audit","owned-generation-cleanup"):
             contract=additional_contracts[name]
@@ -824,6 +952,114 @@ final class NativeCalendarDateIntent {
         run("vlm-adapter-lifecycle",[sys.executable,"-B",ROOT/"tests/vlm-adapter/run_host.py",
             "--source",ROOT,"--output",out/"vlm-adapter-lifecycle","--java-home",java_home,
             "--json-jar",json_jar,"--template",ROOT/"tests/vlm-contract/fixtures/gui-owl-chat-template.jinja"])
+        run("mobi047-adapter-lifecycle",[sys.executable,"-B",ROOT/"tests/mobi047/run_adapter_host.py",
+            "--source",ROOT,"--output",out/"mobi047-adapter-lifecycle","--java-home",java_home,"--json-jar",json_jar])
+        mobi_adapter_raw=(out/"mobi047-adapter-lifecycle/RESULT.json").read_bytes()
+        mobi_adapter=json.loads(mobi_adapter_raw)
+        if (mobi_adapter.get("schema")!="hepta.mobi047.adapter-host.v1" or mobi_adapter.get("all_pass") is not True
+                or mobi_adapter.get("strict_release8") is not True or mobi_adapter.get("lint")!="-Xlint:all"
+                or mobi_adapter.get("supplemental_serial_lint_boundary") is not False
+                or mobi_adapter.get("actual_adapter_executed") is not True or mobi_adapter.get("exact_engine_lease_members") is not True
+                or mobi_adapter.get("source_inputs_unchanged") is not True or mobi_adapter.get("case_count")!=12
+                or mobi_adapter.get("assertions")!=44
+                or mobi_adapter.get("case_names_sha256")!="cbba54a6fb9cf4db31eab93321c1532fea76c562ca95121a513bb8c0673b8508"
+                or mobi_adapter.get("phone_operations")!=0 or mobi_adapter.get("native_model_executed") is not False
+                or mobi_adapter.get("native_process_launched") is not False or mobi_adapter.get("android_runtime") is not False
+                or mobi_adapter.get("kernel_generation_absence_proven") is not False):
+            raise RuntimeError("Mobi047 lifecycle gate must execute exact original lease cases with honest host-only boundaries")
+        report["mobi047_adapter_gate"]={"path":"mobi047-adapter-lifecycle/RESULT.json","bytes":len(mobi_adapter_raw),
+            "sha256":hashlib.sha256(mobi_adapter_raw).hexdigest(),"cases":12,"assertions":44,"strict_release8":True,
+            "phone_operations":0,"native_model_executed":False,"native_process_launched":False}
+        run("mobi047-installed-assets",[sys.executable,"-B",ROOT/"tests/mobi047-installed-assets/run_host.py",
+            "--source",ROOT,"--output",out/"mobi047-installed-assets","--java-home",java_home])
+        installed_raw=(out/"mobi047-installed-assets/RESULT.json").read_bytes()
+        installed=json.loads(installed_raw)
+        if (installed.get("schema")!="hepta.mobi047.installed-assets-host.v1" or installed.get("passed") is not True
+                or installed.get("baseline_reconstructed_sha256")!="ac9f4ebe24331bd415aa7becebecc9deb144177751aa039c234eb4451333373e"
+                or installed.get("baseline_external_source_required") is not False
+                or installed.get("recorded_actual_metadata_vectors")!=11 or installed.get("metadata_cases")!=29
+                or installed.get("synthetic_metadata_cases")!=18 or installed.get("old_java_checks")!=40
+                or installed.get("new_java_checks")!=40 or installed.get("native_checks")!=29
+                or installed.get("unchanged_hash_reader_and_identity_verifier") is not True
+                or installed.get("sources_unchanged") is not True
+                or installed.get("native_and_java_metadata_exactly_agree") is not True
+                or installed.get("actual_metadata_tested") is not True
+                or installed.get("actual_io")!="recorded metadata via explicit synthetic Os.lstat ports"
+                or installed.get("actual_original_capture_replayed") is not None
+                or installed.get("phone_operations")!=0 or installed.get("model_inference_tested") is not False):
+            raise RuntimeError("Installed runtime metadata gate must preserve private model, SHA and identity checks")
+        installed_expected={str(ROOT/p) for p in (
+            "src/org/trillionnium/hepta/local/Mobi047InferenceAdapter.java",
+            "src/org/trillionnium/hepta/local/Mobi047Pins.java",
+            "native/vlm-worker/native/generation-bridge.c",
+            "tests/mobi047-installed-assets/run_host.py",
+            "tests/mobi047-installed-assets/actual-native-metadata.json",
+            "tests/mobi047-control-pipe/DERIVATION.json")}
+        installed_inputs=installed.get("source_inputs",[])
+        if len(installed_inputs)!=6 or {row.get("path") for row in installed_inputs}!=installed_expected:
+            raise RuntimeError("Installed runtime metadata gate source closure differs")
+        outer_inputs={row["path"]:row["sha256"] for row in report["source_inputs"]}
+        for row in installed_inputs:
+            p=Path(row["path"])
+            if p.is_symlink() or p.resolve()!=p:raise RuntimeError("Installed runtime metadata gate input is aliased")
+            raw=p.read_bytes();relative=str(p.relative_to(ROOT))
+            if len(raw)!=row["bytes"] or hashlib.sha256(raw).hexdigest()!=row["sha256"] or outer_inputs.get(relative)!=row["sha256"]:
+                raise RuntimeError("Installed runtime metadata gate input differs from outer source closure")
+        installed_commands=installed.get("commands",[])
+        if [row.get("name") for row in installed_commands]!=["javac","baseline","candidate","native-compile","native-oracle"]:
+            raise RuntimeError("Installed runtime metadata gate command set differs")
+        for row in installed_commands:
+            if row.get("returncode")!=0:raise RuntimeError("Installed runtime metadata gate command failed")
+            for stream in ("stdout","stderr"):
+                item=row[stream];p=Path(item["path"]);raw=p.read_bytes()
+                if out/"mobi047-installed-assets" not in p.parents or p.is_symlink() or p.resolve()!=p or len(raw)!=item["bytes"] or hashlib.sha256(raw).hexdigest()!=item["sha256"]:
+                    raise RuntimeError("Installed runtime metadata gate command log differs")
+        report["mobi047_installed_assets_gate"]={"path":"mobi047-installed-assets/RESULT.json","bytes":len(installed_raw),
+            "sha256":hashlib.sha256(installed_raw).hexdigest(),"metadata_cases":29,"recorded_actual_vectors":11,
+            "old_java_checks":40,"new_java_checks":40,"native_checks":29,"phone_operations":0,"model_inference_tested":False}
+        run("native-ctrip-form-history-evidence",[sys.executable,"-B",ROOT/"tests/native-ctrip-form-history-evidence/run_host.py",
+            "--source",ROOT,"--output",out/"native-ctrip-form-history-evidence","--java-home",java_home,"--json-jar",json_jar])
+        form_path=out/"native-ctrip-form-history-evidence/RESULT.json"
+        form_raw=form_path.read_bytes();form=json.loads(form_raw)
+        if (form.get("schema")!="hepta.ctrip-ordinary-form-evidence-host.v1" or form.get("all_pass") is not True
+                or form.get("inputs_unchanged") is not True or form.get("tools_unchanged") is not True
+                or form.get("cases")!=13 or form.get("assertions")!=51
+                or form.get("phone_operations")!=0 or form.get("model_executed") is not False
+                or len(form.get("stages",[]))!=2 or any(row.get("exit_code")!=0 for row in form["stages"])):
+            raise RuntimeError("Complete ordinary Ctrip FORM producer gate differs")
+        report["ordinary_form_history_evidence_gate"]={"path":"native-ctrip-form-history-evidence/RESULT.json",
+            "bytes":len(form_raw),"sha256":hashlib.sha256(form_raw).hexdigest(),"cases":13,"assertions":51,
+            "phone_operations":0,"business_verified":False}
+        run("mobi047-bundle-import",[sys.executable,"-B",ROOT/"tests/mobi047-bundle-import/run_host.py",
+            "--source",ROOT,"--output",out/"mobi047-bundle-import","--java-home",java_home,"--json-jar",json_jar])
+        bundle_path=out/"mobi047-bundle-import/RESULT.json"
+        bundle_raw=bundle_path.read_bytes();bundle=json.loads(bundle_raw)
+        if (bundle.get("schema")!="hepta.mobi047-bundle-import-host-gate.v1" or bundle.get("all_pass") is not True
+                or bundle.get("inputs_unchanged") is not True or bundle.get("phone_operations")!=0
+                or bundle.get("native_model_executed") is not False
+                or bundle.get("cases",{}).get("cases")!=31 or bundle.get("cases",{}).get("assertions")!=171
+                or bundle.get("bundle_cases",{}).get("cases")!=37 or bundle.get("bundle_cases",{}).get("assertions")!=549
+                or len(bundle.get("steps",[]))!=3 or any(row.get("exit_code")!=0 for row in bundle["steps"])):
+            raise RuntimeError("Fixed Mobi047 ZIP import gate differs")
+        report["mobi047_bundle_import_gate"]={"path":"mobi047-bundle-import/RESULT.json",
+            "bytes":len(bundle_raw),"sha256":hashlib.sha256(bundle_raw).hexdigest(),
+            "original_cases":31,"bundle_cases":37,"phone_operations":0,"real_full_model_import_tested":False}
+        run("native-xiaomi-detail-scroll",[sys.executable,"-B",ROOT/"tests/native-xiaomi-detail-scroll/run_host.py",
+            "--source",ROOT,"--output",out/"native-xiaomi-detail-scroll","--java-home",java_home,"--json-jar",json_jar])
+        detail_raw=(out/"native-xiaomi-detail-scroll/RESULT.json").read_bytes();detail=json.loads(detail_raw)
+        detail_cases=detail.get("cases",{})
+        if (detail.get("schema")!="hepta.native-xiaomi-detail-scroll-host-gate.v1" or detail.get("all_pass") is not True
+                or detail.get("inputs_unchanged") is not True or detail.get("phone_operations")!=0
+                or detail.get("model_inference") is not False or detail.get("business_verified") is not False
+                or detail.get("synthetic_pixel_capture") is not True or detail.get("synthetic_lifecycle_authority") is not True
+                or detail.get("actual_original_ax_replay_performed") is not False
+                or detail_cases.get("all_pass") is not True or detail_cases.get("cases")!=34
+                or len(set(detail_cases.get("case_names",[])))!=34
+                or len(detail.get("commands",[]))!=2 or any(row.get("exit_code")!=0 for row in detail["commands"])):
+            raise RuntimeError("Xiaomi one-shot detail-scroll host fixture gate differs")
+        report["native_xiaomi_detail_scroll_gate"]={"path":"native-xiaomi-detail-scroll/RESULT.json",
+            "bytes":len(detail_raw),"sha256":hashlib.sha256(detail_raw).hexdigest(),"cases":34,
+            "phone_operations":0,"synthetic_pixel_capture":True,"synthetic_lifecycle_authority":True,"business_verified":False}
         if json_jar.read_bytes()!=json_bytes: raise RuntimeError("Host JSON dependency changed during checks")
         if all_inputs()!=report["source_inputs"]: raise RuntimeError("Source changed during host checks")
         report["all_pass"]=True

@@ -67,7 +67,7 @@ def prepare(source,output):
  if any(text.count(v)!=1 for v in parts.values()):raise RuntimeError("every complete production member occurs once")
  generated=output/"PixelCensusHostTest.java";put(generated,text)
  paths=[source/PKG/(n+".java") for n in NAMES]
- paths += [source/"src/org/trillionnium/hepta/background"/(n+".java") for n in ("ProfileIdentity","ProfileTarget","WindowOwnership")]
+ paths += [source/"src/org/trillionnium/hepta/background"/(n+".java") for n in ("ProfileIdentity","ProfileTarget", 'ProfileNotesTarget',"WindowOwnership")]
  paths += [source/"tests/qualification-scope/fixtures/android/graphics/Rect.java",
            source/"tests/native-observation-snapshot/SnapshotChecks.java",
            source/"tests/native-observation-snapshot/ObservationEvidenceHost.java",

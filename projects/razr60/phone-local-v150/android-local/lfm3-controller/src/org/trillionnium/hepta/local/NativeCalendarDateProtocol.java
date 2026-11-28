@@ -47,9 +47,9 @@ final class NativeCalendarDateProtocol implements AutoCloseable {
     synchronized Consumption consumeFresh(NativeCalendarDateEnvelope fresh,Clock clock)throws Exception{
         need(!closed&&intent!=null&&modelConsumed&&!claimConsumed,"one unconsumed original proposal required");claimConsumed=true;
         try{
-            requireDeadline(clock);source.requireUnchangedOriginal();source.requireFreshReplacement(fresh,modelCompleted,clock);
+            requireDeadline(clock);source.requireUnchangedOriginal();Map<String,Object> pixels=source.requireFreshReplacement(fresh,modelCompleted,clock);
             need(fresh.monthRegion.contains(intent.cell),"cell no longer belongs to the same target month");long finalNow=requireDeadline(clock);
-            consumption=new Consumption(this,fresh,finalNow);return consumption;
+            consumption=new Consumption(this,fresh,finalNow,pixels);return consumption;
         }catch(Exception failure){closed=true;throw failure;}
     }
     private long requireDeadline(Clock clock){need(clock!=null,"actual elapsed-realtime clock required");long now=clock.elapsedRealtime();
@@ -90,10 +90,13 @@ final class NativeCalendarDateProtocol implements AutoCloseable {
         private final NativeCalendarDateProtocol protocol;
         final NativeCalendarDateEnvelope fresh;
         final long consumedElapsed;
-        private Consumption(NativeCalendarDateProtocol p,NativeCalendarDateEnvelope f,long at){protocol=p;fresh=f;consumedElapsed=at;}
+        private final Map<String,Object> protectedPixels;
+        private Consumption(NativeCalendarDateProtocol p,NativeCalendarDateEnvelope f,long at,Map<String,Object> pixels){
+            protocol=p;fresh=f;consumedElapsed=at;protectedPixels=NativeAppEvidence.immutableMap(pixels);}
         Map<String,Object> evidence(){Map<String,Object> e=new LinkedHashMap<String,Object>();e.put("schema","hepta.native-calendar-protocol-consumption.v1");
             e.put("model_run_id",protocol.runId);e.put("raw_sha256",protocol.rawSha256);e.put("grammar_sha256",protocol.grammarSha256);
             e.put("source",protocol.source.evidence());e.put("fresh_capture",fresh.evidence());e.put("intent",protocol.intent.evidence());
+            e.put("protected_pixel_comparison",protectedPixels);
             e.put("model_completed_elapsed_ms",protocol.modelCompleted);e.put("original_action_deadline_elapsed_ms",protocol.deadline);
             e.put("protocol_consumed_elapsed_ms",consumedElapsed);e.put("replay_allowed",false);
             e.put("actual_input_started",false);e.put("grants_broker_or_service_authority",false);return NativeAppEvidence.immutableMap(e);}
@@ -104,8 +107,8 @@ final class NativeCalendarDateProtocol implements AutoCloseable {
                 +comma()+field("goal_sha256",value(e.goal.contractSha256))+comma()+field("date",value(e.goal.departureDate.toString()))
                 +comma()+field("screen_sha256",value(e.pngSha256))+comma()+field("left","pixel-int")+comma()+field("top","pixel-int")
                 +comma()+field("right","pixel-int")+comma()+field("bottom","pixel-int")+" ws "+literal("}");
-        return "root ::= ws select-date ws\nselect-date ::= "+rule+"\nreason-string ::= "+literal("\"")+" json-char{1,96} "+literal("\"")
-                +"\njson-char ::= [^\"\\\\\\x00-\\x1F] | "+literal("\\")+" [\"\\\\/bfnrt]\npixel-int ::= \"0\" | [1-9] [0-9]{0,3}\nws ::= [ \\t\\n\\r]{0,8}\n";
+        return "root ::= ws select-date ws\nselect-date ::= "+rule+"\nreason-string ::= "+value("选择日期")
+                +"\npixel-int ::= \"0\" | [1-9] [0-9]{0,3}\nws ::= \"\"\n";
     }
     private static String field(String key,String expression){return value(key)+" ws "+literal(":")+" ws "+expression;}
     private static String comma(){return " ws "+literal(",")+" ws ";}

@@ -111,14 +111,20 @@ def source_inputs(root):
     paths = {root / "AndroidManifest.xml", root / "build_mac.py", root / "assemble_pocket4.py",
              root / "tools/build_identity.py", root / "tools/verify_runtime.py", root / "tools/fetch_pinned_runtime.py",root / "tools/model_profiles.py",
              root / "tools/verify_mobimind_runtime.py", root / "tools/verify_ui_venus_runtime.py",
+             root / "tools/verify_mobi047_runtime.py",
              root / "tools/verify_vlm_runtime.py", root / "tools/build_vlm_worker.py", root / "provenance/mobimind-worker-r4-build.json",
              root / "provenance/mobimind-worker-r4/SOURCE-MANIFEST.json"}
     paths.update(root / "compile-only/window-infos" / name for name in (
         "android/view/InputWindowHandle.java", "android/window/WindowInfosListener.java"))
     paths.update((root / "src").rglob("*.java"))
     paths.update((root / "res").rglob("*.xml"))
-    for extension in ("*.c", "*.cpp", "*.h", "*.inc", "*.py", "*.json"):
+    for extension in ("*.c", "*.cpp", "*.h", "*.hpp", "*.inc", "*.py", "*.json"):
         paths.update((root / "native").rglob(extension))
+    # The independent Mobi binary also consumes a reviewed patch and a model
+    # inventory without a conventional source-file extension. Bind the closed
+    # source/provenance subtree, including those bytes, to this APK identity.
+    paths.update(p for p in (root / "native/runtime-candidates/mobi047").rglob("*")
+                 if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc")
     for extension in ("*.c", "*.h", "*.inc", "*.py", "*.json", "*.txt", "*.jinja"):
         paths.update((root / "provenance/ui-venus-app-r1").rglob(extension))
     if any(p.is_symlink() or not p.is_file() for p in paths):

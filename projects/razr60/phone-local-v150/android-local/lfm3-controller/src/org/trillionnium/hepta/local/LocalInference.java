@@ -7,12 +7,56 @@ public interface LocalInference {
     LocalRuntimeConfig configuration();
     /** A visual adapter receives only the controller's immutable current frame. */
     default boolean acceptsObservedImage() { return false; }
+    /** A text worker may additionally require the actual original planning evidence. */
+    default boolean requiresObservedBinding() { return false; }
     /** An explicit observation probe always ends before action parsing/dispatch. */
     default boolean modelOutputDispatchAllowed() { return true; }
     /** Includes native exit and generation cleanup after the original request deadline. */
     default long requestCompletionGraceMillis() { return 17000L; }
     /** A live, read-only controller/service ownership check; a copied frame cannot supply it. */
     interface Currentness { void requireCurrent() throws Exception; }
+    /** Original text/AX planning evidence. This does not claim a new screenshot or freshness. */
+    final class CurrentObservation {
+        public final String taskId,ownerSha256,observationId,backgroundGeneration,packageName,
+                observationSha256,displayLeaseSha256;
+        public final int displayId;
+        public final long taskDeadlineElapsedMillis;
+        private final byte[] observation,ownerEvidence,leaseEvidence;
+        private final Currentness currentness;
+        public CurrentObservation(String taskId,String ownerSha256,String observationId,String backgroundGeneration,
+                String packageName,int displayId,long deadline,byte[] observation,byte[] owner,Currentness currentness){
+            if(taskId==null||!taskId.matches("[0-9a-f]{32}")||ownerSha256==null||!ownerSha256.matches("[0-9a-f]{64}")
+                    ||observationId==null||observationId.isEmpty()||observationId.length()>128
+                    ||backgroundGeneration==null||backgroundGeneration.isEmpty()||backgroundGeneration.length()>128
+                    ||packageName==null||packageName.isEmpty()||packageName.length()>256||displayId<=1||deadline<=0
+                    ||observation==null||observation.length==0||observation.length>1048576
+                    ||owner==null||owner.length==0||owner.length>1600||currentness==null
+                    ||!ownerSha256.equals(hash(owner)))
+                throw new IllegalArgumentException("actual owned virtual-display planning evidence required");
+            this.taskId=taskId;this.ownerSha256=ownerSha256;this.observationId=observationId;
+            this.backgroundGeneration=backgroundGeneration;this.packageName=packageName;this.displayId=displayId;
+            taskDeadlineElapsedMillis=deadline;this.observation=observation.clone();ownerEvidence=owner.clone();
+            this.currentness=currentness;observationSha256=hash(this.observation);
+            // Length-delimited fields prevent ambiguities. The live callback supplies authority;
+            // this stable digest only binds the same task/display lease across native rounds.
+            StringBuilder lease=new StringBuilder("hepta.mobi047.display-binding.v1\n");
+            for(String field:new String[]{taskId,ownerSha256,backgroundGeneration,Integer.toString(displayId)})
+                lease.append(field.length()).append(':').append(field).append('\n');
+            leaseEvidence=lease.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            displayLeaseSha256=hash(leaseEvidence);
+        }
+        public byte[] observationEvidence(){return observation.clone();}
+        public byte[] taskOwnerEvidence(){return ownerEvidence.clone();}
+        public byte[] displayLeaseEvidence(){return leaseEvidence.clone();}
+        public void requireCurrent()throws Exception{currentness.requireCurrent();}
+        private static String hash(byte[] raw){
+            try{StringBuilder out=new StringBuilder(64);
+                for(byte b:java.security.MessageDigest.getInstance("SHA-256").digest(raw))
+                    out.append(String.format(java.util.Locale.ROOT,"%02x",b&255));
+                return out.toString();
+            }catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
+        }
+    }
     final class CurrentFrame {
         public final File image;
         public final String taskId, ownerSha256, observationId, backgroundGeneration,
@@ -110,5 +154,9 @@ public interface LocalInference {
                     DecisionGrammar controllerGrammar,int maximumTokens,long timeoutMillis,Callback callback) {
         if(frame!=null)throw new IllegalArgumentException("this inference adapter does not accept images");
         return generate(originalPrompt,systemPrompt,null,controllerGrammar,maximumTokens,timeoutMillis,callback);
+    }
+    default Handle generateBound(String originalPrompt,String systemPrompt,CurrentObservation observation,
+                    DecisionGrammar controllerGrammar,int maximumTokens,long timeoutMillis,Callback callback){
+        throw new IllegalArgumentException("this adapter does not consume a bound text observation");
     }
 }

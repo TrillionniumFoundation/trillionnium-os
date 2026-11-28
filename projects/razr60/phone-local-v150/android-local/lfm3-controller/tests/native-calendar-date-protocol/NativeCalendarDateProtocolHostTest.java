@@ -110,10 +110,11 @@ public final class NativeCalendarDateProtocolHostTest {
         one("strict_intent_and_independent_grammar_are_not_legacy_actions",()->{Spec s=new Spec();NativeCalendarDateEnvelope e=s.envelope();String raw=json(fields(e));
             NativeCalendarDateIntent v=NativeCalendarDateIntent.parse(raw,e);check(v.date.equals("2026-11-25")&&v.cell.left==300,"fixed date and rectangle");reject(()->ActionDecision.parse(raw));
             NativeCalendarDateProtocol p=new NativeCalendarDateProtocol(e);Files.write(output.resolve("calendar.gbnf"),p.grammar.getBytes(StandardCharsets.UTF_8));
-            Files.write(output.resolve("envelope.json"),new JSONObject(e.evidence()).toString(2).getBytes(StandardCharsets.UTF_8));vector("one_valid_fixed_intent",raw,true);
+            Files.write(output.resolve("envelope.json"),new JSONObject(e.evidence()).toString(2).getBytes(StandardCharsets.UTF_8));String fixedRaw=raw.replace("选择目标日期格","选择日期");vector("one_valid_fixed_intent",fixedRaw,true);
+            vector("structural_whitespace_refused"," "+fixedRaw,false);vector("free_reason_refused",raw,false);
             Map<String,Object> f=fields(e);f.put("action","tap");vector("arbitrary_tap",json(f),false);f=fields(e);f.put("date","2026-11-24");vector("different_fixed_date",json(f),false);
-            f=fields(e);f.put("reason",repeat("😀",96));vector("96_astral_reason",json(f),true);f=fields(e);f.put("reason",repeat("😀",97));vector("97_astral_reason",json(f),false);
-            f=fields(e);f.put("reason","引号\" 反斜线\\ 换行\n制表\t");vector("json_escapes",json(f),true);f=fields(e);f.put("x",350);vector("extra_coordinate",json(f),false);
+            f=fields(e);f.put("reason",repeat("😀",96));vector("96_astral_reason",json(f),false);f=fields(e);f.put("reason",repeat("😀",97));vector("97_astral_reason",json(f),false);
+            f=fields(e);f.put("reason","引号\" 反斜线\\ 换行\n制表\t");vector("json_escapes",json(f),false);f=fields(e);f.put("x",350);vector("extra_coordinate",json(f),false);
             vector("duplicate_reason",raw.substring(0,raw.length()-1)+",\"reason\":\"x\"}",false);vector("float_coordinate",raw.replace("\"left\":300","\"left\":300.0"),false);
             vector("negative_coordinate",raw.replace("\"left\":300","\"left\":-1"),false);vector("overflow_coordinate",raw.replace("\"left\":300","\"left\":2147483648"),false);
             f=fields(e);f.put("reason","");vector("empty_reason",json(f),false);

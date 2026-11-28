@@ -17,11 +17,11 @@ import java.util.TreeSet;
 
 /** Target installation captured for an explicit profile; never a model-selected user. */
 public final class ProfileTarget {
-    public static final String SCHEMA="hepta.profile-target.v1",CTRIP="ctrip.android.view",XIAOMI="com.xiaomi.shop";
+    public static final String SCHEMA="hepta.profile-target.v1",CTRIP="ctrip.android.view",XIAOMI="com.xiaomi.shop",NOTES="com.motorola.stylus";
     /** Compiled providers only. Model text and screen text cannot add an installation. */
-    public static final java.util.List<String> PACKAGES=java.util.Collections.unmodifiableList(java.util.Arrays.asList(CTRIP,XIAOMI));
-    public static boolean supportsPackage(String value){return CTRIP.equals(value)||XIAOMI.equals(value);}
-    public String appLabel(){return CTRIP.equals(packageName)?"携程":"小米商城";}
+    public static final java.util.List<String> PACKAGES=java.util.Collections.unmodifiableList(java.util.Arrays.asList(CTRIP,XIAOMI,NOTES));
+    public static boolean supportsPackage(String value){return CTRIP.equals(value)||XIAOMI.equals(value)||NOTES.equals(value);}
+    public String appLabel(){return CTRIP.equals(packageName)?"携程":NOTES.equals(packageName)?"Moto笔记":"小米商城";}
     public static final int MAX_WIRE=16384;
     public final ProfileIdentity profile;
     public final int fullUid;
@@ -48,6 +48,7 @@ public final class ProfileTarget {
         for(String signer:signerSha256){ProfileIdentity.need(ProfileIdentity.hash(signer),"PROFILE_TARGET_SIGNER_INVALID");signers.add(signer);}
         this.profile=profile;this.fullUid=fullUid;this.packageName=packageName;this.component=component;this.versionCode=versionCode;
         this.apkHashes=Collections.unmodifiableSortedMap(apks);this.signerSha256=Collections.unmodifiableSortedSet(signers);
+        if(NOTES.equals(packageName))ProfileNotesTarget.requireTarget(this);
         StringBuilder rows=new StringBuilder();for(Map.Entry<String,String> row:apks.entrySet())rows.append(row.getKey()).append('\t').append(row.getValue()).append('\n');
         apkSetSha256=ProfileIdentity.sha(rows.toString());canonical=encode();sha256=ProfileIdentity.sha(canonical);
     }

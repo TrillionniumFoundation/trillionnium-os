@@ -170,6 +170,7 @@ public final class PromptAdmissionHostTest {
         int exactProfiles=0,upperProfiles=0;
         int visualProfiles=0;
         int observationProfiles=0;
+        int mobiProfiles=0;
         for(Field field:ModelProfile.class.getFields()){
             if(field.getType()!=ModelProfile.class)continue;
             ModelProfile profile=(ModelProfile)field.get(null);
@@ -192,6 +193,23 @@ public final class PromptAdmissionHostTest {
                 check(profile==ModelProfile.GUI_OWL_4B,"only the explicit GUI profile leaves the original text matrix");
                 visualProfiles++;continue;
             }
+            // The separate Mobi process has its own exact 8192-token contract.
+            // Keep every original 4096 text case below unchanged.
+            if(profile.mobi047()){
+                final ModelProfile streamed=profile;
+                LocalRuntimeConfig configured=new LocalRuntimeConfig(streamed,"npu",8192,4);
+                check(streamed==ModelProfile.MOBI047_35B&&!streamed.visual()
+                        &&streamed.exactTokenizationRequired&&configured.contextTokens==8192
+                        &&configured.threads==4&&!configured.visualObservationOnly,
+                        "Mobi uses its independent exact text admission contract");
+                rejects(new Throwing(){public void run(){new LocalRuntimeConfig(streamed,"npu",4096,4);}},
+                        IllegalArgumentException.class,"Mobi refuses the original 4096 text matrix");
+                rejects(new Throwing(){public void run(){new LocalRuntimeConfig(streamed,"gpu",8192,4);}},
+                        IllegalArgumentException.class,"Mobi refuses the GenieX GPU route");
+                rejects(new Throwing(){public void run(){new LocalRuntimeConfig(streamed,"npu",8192,2);}},
+                        IllegalArgumentException.class,"Mobi refuses a different worker thread contract");
+                mobiProfiles++;continue;
+            }
             LocalRuntimeConfig config=new LocalRuntimeConfig(profile,"npu",4096,4);
             ConservativeTokenBudget budget=ConservativeTokenBudget.estimate(PromptAdmissionFixture.system(),frame.text,config);
             check(!budget.admitted,"large frame exceeds heuristic for "+profile.id);
@@ -204,6 +222,7 @@ public final class PromptAdmissionHostTest {
         check(exactProfiles==12&&upperProfiles==0,"all declared profiles require native exact admission");
         check(visualProfiles==1,"exactly one GUI visual profile requires its separate 8192 admission matrix");
         check(observationProfiles==1,"exactly one closed LFM observation profile has its separate admission gate");
+        check(mobiProfiles==1,"exactly one streamed Mobi profile has its separate exact admission gate");
         cases++;
 
         final LocalRuntimeConfig lfm3=new LocalRuntimeConfig(ModelProfile.LFM3,"npu",4096,4);

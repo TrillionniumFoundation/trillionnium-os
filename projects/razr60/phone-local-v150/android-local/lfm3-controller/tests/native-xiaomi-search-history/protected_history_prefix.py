@@ -4,6 +4,8 @@ Only known parent/current bytes are accepted. Actual javac continues using the
 current production source; no runtime node or permission is transformed.
 """
 import hashlib
+import runpy
+from pathlib import Path
 CURRENT_SHA = "6802c799ab5308594b9f817a3f00439f95ec3a27d5be991e2c3ea6138638b074"
 PARENT_SHA = "ecf6a9ccf173dc78c6c167435dc745b4080aa85a4fb77b22c3d442b7674254c3"
 INVERSES = [
@@ -24,6 +26,8 @@ INVERSES = [
 def predecessor(raw):
     if not isinstance(raw, bytes):
         raise ValueError("exact source bytes required")
+    if hashlib.sha256(raw).hexdigest() != PARENT_SHA:
+        raw = runpy.run_path(str(Path(__file__).resolve().parents[1] / "native-xiaomi-home-observation/protected_stagea.py"))["pure_predecessor"](raw)
     digest = hashlib.sha256(raw).hexdigest()
     if digest == PARENT_SHA:
         return raw

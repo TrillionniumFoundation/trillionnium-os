@@ -106,7 +106,10 @@ def main():
     read(direct_inverse)
     direct_capture_predecessor=runpy.run_path(str(direct_inverse))["capture_predecessor"]
     history_helper=a.source/"tests/native-xiaomi-search-history/protected_history_prefix.py"
-    need(sha(read(history_helper))=="90c3fbb3550ee110dd9f939aecf65ebad210694fa128e9371f7076c6d2ad08d5","exact reviewed history inverse helper")
+    stagea_helper=a.source/"tests/native-xiaomi-home-observation/protected_stagea.py"
+    read(stagea_helper);read(stagea_helper.with_name("production-stagea-delta.json"))
+    history_proof=runpy.run_path(str(stagea_helper))["history_helper_predecessor"](read(history_helper))
+    need(sha(history_proof)=="90c3fbb3550ee110dd9f939aecf65ebad210694fa128e9371f7076c6d2ad08d5","exact reviewed history inverse helper")
     history_predecessor=runpy.run_path(str(history_helper))["predecessor"]
     owner_helper=a.source/"tests/native-ctrip-readonly-owner/protected_readonly_owner.py"
     need(sha(read(owner_helper))=="14a0378f13c0a0cfbb370b0230ec2b58a0ee475f4e88e4031f3a866e9333e353","exact reviewed read-only OWNER inverse helper")
@@ -114,11 +117,15 @@ def main():
     for rel in PATHS:
         raw=read(a.source/rel)
         partial_proof=partial_banner_predecessor(raw) if rel=="src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java" else raw
+        if rel=="src/org/trillionnium/hepta/local/NativeCtripFormObservation.java":
+            partial_proof=runpy.run_path(str(a.source/'tests/native-ctrip-home-observation/protected_home.py'))['form_predecessor'](raw)
         proof_raw=history_predecessor(raw) if rel==SEARCH_HISTORY_PATH else partial_proof
         if rel==SEARCH_HISTORY_PATH:need(sha(proof_raw)==PRE_SEARCH_HISTORY_SHARED[rel],"complete history input predecessor")
         if rel==READONLY_OWNER_PATH:
             proof_raw=owner_predecessor(raw)
             need(len(proof_raw)==21582 and sha(proof_raw)==PRE_READONLY_OWNER_SHARED[rel],"complete preceding OWNER source")
+        if rel==SEARCH_HISTORY_PATH:
+            partial_proof=runpy.run_path(str(a.source/"tests/native-xiaomi-home-observation/protected_stagea.py"))["pure_predecessor"](raw)
         if rel in SHARED:need(sha(partial_proof)==SHARED[rel],"reviewed shared DTO/goal pin or exact partial-edge predecessor")
         if rel==CAPTURE_REUSE_PATH:
             before_getter=direct_capture_predecessor(raw)

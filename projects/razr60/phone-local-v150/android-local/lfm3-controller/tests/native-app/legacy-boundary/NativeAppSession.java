@@ -7,6 +7,7 @@ import java.util.Map;
  * host suites. No instance can be created and every operation throws.
  * New native provider/session gates must compile the actual production class. */
 final class NativeAppSession {
+    static final long OBSERVED_TRANSITION_MS=15000;
     final String taskId=null;
     // Type-only lease fields for the actual mode binder; no Session can be constructed.
     final String generation=null;

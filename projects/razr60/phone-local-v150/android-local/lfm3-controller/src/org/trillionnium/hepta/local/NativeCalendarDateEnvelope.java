@@ -17,6 +17,7 @@ final class NativeCalendarDateEnvelope {
     final NativeAppGoal goal;
     final NativeAppEvidence.Frame facts;
     final LocalInference.CurrentFrame image;
+    final NativeCalendarDateProjection projection;
     final ProfileTarget profile;
     final NativeCalendarDateIntent.Rect monthRegion;
     final String pngSha256,ownerEvidenceSha256;
@@ -25,14 +26,14 @@ final class NativeCalendarDateEnvelope {
 
     private NativeCalendarDateEnvelope(NativeAppGoal goal,NativeAppEvidence.Frame facts,
             LocalInference.CurrentFrame image,ProfileTarget profile,NativeCalendarDateIntent.Rect region,
-            String pngSha,String ownerEvidenceSha,LocalDate month,File path){
+            String pngSha,String ownerEvidenceSha,LocalDate month,File path,NativeCalendarDateProjection projection){
         this.goal=goal;this.facts=facts;this.image=image;this.profile=profile;monthRegion=region;
-        pngSha256=pngSha;ownerEvidenceSha256=ownerEvidenceSha;observedMonth=month;originalPath=path;
+        pngSha256=pngSha;ownerEvidenceSha256=ownerEvidenceSha;observedMonth=month;originalPath=path;this.projection=projection;
     }
 
     /** Actual private readback, actual CurrentFrame callback and exact complete
      * pixel Frame are mandatory. A hash-only or caller-provided byte array is not accepted.
-     * This initial protocol module is deliberately not called by production yet.
+     * A projected model input retains this complete original frame unchanged.
      */
     static NativeCalendarDateEnvelope capture(NativeAppGoal goal,NativeAppEvidence.Frame facts,
             LocalInference.CurrentFrame image,ProfileTarget profile,LocalRuntimeConfig runtime,NativeCalendarDateProtocol.Clock clock)throws Exception{
@@ -70,17 +71,22 @@ final class NativeCalendarDateEnvelope {
                 &&list.enabled&&list.scrollable&&!list.editable&&!list.password,
                 "actual enabled calendar list is required");
         int monthTop=-1,monthBottom=list.bottom,seen=0;
+        NativeAppEvidence.Node siblingTitle=siblingMonthTitleLayout(facts,page,list);
         LocalDate month=goal.departureDate.withDayOfMonth(1);
         for(Map<String,Object> header:page.calendarMonths){
             NativeAppEvidence.Node headerNode=facts.byId.get(header.get("node_id"));
             need(headerNode!=null&&headerNode.path!=null&&list.path!=null
-                    &&headerNode.path.startsWith(list.path+"/")&&headerNode.within(list),
+                    &&(headerNode.path.startsWith(list.path+"/")&&headerNode.within(list)
+                        ||siblingTitle!=null&&headerNode.path.equals(siblingTitle.path+"/0")
+                            &&headerNode.within(siblingTitle)),
                     "actual month title must belong to the same calendar list");
             int year=integer(header.get("year")),number=integer(header.get("month"));
             int[] bounds=bounds(header.get("bounds"));
             LocalDate observed=LocalDate.of(year,number,1);
             if(observed.equals(month)){
                 seen++;monthTop=Math.max(list.top,bounds[3]);
+                if(siblingTitle!=null&&headerNode.path.equals(siblingTitle.path+"/0"))
+                    monthTop=Math.max(monthTop,siblingTitle.bottom);
                 Object sticky=header.get("sticky_header_pair");
                 if(sticky instanceof Map){
                     Object h=((Map<?,?>)sticky).get("sticky_header");
@@ -111,17 +117,31 @@ final class NativeCalendarDateEnvelope {
         need(geometry[0]==image.width&&geometry[1]==image.height,"original PNG geometry differs");
         read.unchangedPath();image.requireCurrent();requireFresh(facts,profile,clock.elapsedRealtime());
         return new NativeCalendarDateEnvelope(goal,facts,image,profile,region,actual,
-                MobiMindContract.sha(image.taskOwnerEvidence()),month,image.image.getCanonicalFile());
+                MobiMindContract.sha(image.taskOwnerEvidence()),month,image.image.getCanonicalFile(),null);
     }
 
+    NativeCalendarDateEnvelope projectForModel(NativeCalendarDateProjection.Codec codec,NativeCalendarDateProtocol.Clock clock)throws Exception{
+        need(projection==null&&clock!=null,"one original calendar projection and clock required");
+        requireFresh(facts,profile,clock.elapsedRealtime());
+        NativeCalendarDateProjection value=NativeCalendarDateProjection.create(this,codec);
+        requireFresh(facts,profile,clock.elapsedRealtime());
+        return new NativeCalendarDateEnvelope(goal,facts,image,profile,monthRegion,pngSha256,
+                ownerEvidenceSha256,observedMonth,originalPath,value);
+    }
+    LocalInference.CurrentFrame modelImage(){return projection==null?image:projection.modelFrame;}
+    Map<String,Object> modelPromptEvidence(){
+        need(projection!=null,"production calendar prompt requires its exact lossless model projection");
+        return projection.promptEvidence();
+    }
     void requireUnchangedOriginal()throws Exception{
         image.requireCurrent();
         need(originalPath.equals(image.image.getCanonicalFile()),"original screenshot path changed");
         MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(originalPath,8*1024*1024,true);
         need(pngSha256.equals(MobiMindContract.sha(read.bytes)),"sealed screenshot bytes changed");
         read.unchangedPath();image.requireCurrent();
+        if(projection!=null)projection.requireStoredModel();
     }
-    void requireFreshReplacement(NativeCalendarDateEnvelope current,long modelCompleted,NativeCalendarDateProtocol.Clock clock)throws Exception{
+    Map<String,Object> requireFreshReplacement(NativeCalendarDateEnvelope current,long modelCompleted,NativeCalendarDateProtocol.Clock clock)throws Exception{
         need(clock!=null,"actual elapsed-realtime clock required");
         need(current!=null&&current!=this&&current.goal==goal&&current.profile.same(profile),"same original goal/profile objects required");
         NativeAppEvidence.Frame a=facts,b=current.facts;
@@ -134,18 +154,28 @@ final class NativeCalendarDateEnvelope {
         need(!a.observationId.equals(b.observationId)&&!a.sourceRecordSha.equals(b.sourceRecordSha)
                 &&!originalPath.equals(current.originalPath)&&b.capturedElapsedMs>a.capturedElapsedMs
                 &&b.capturedElapsedMs>=modelCompleted,"fresh recapture after the model is mandatory; no old pixels relabelled");
-        need(pngSha256.equals(current.pngSha256)&&a.treeSha.equals(b.treeSha)&&a.stateSha.equals(b.stateSha)
+        need(a.treeSha.equals(b.treeSha)&&a.stateSha.equals(b.stateSha)
                 &&monthRegion.same(current.monthRegion)&&observedMonth.equals(current.observedMonth),
-                "strict first protocol requires identical newly captured pixels, complete tree and calendar geometry");
+                "fresh complete tree, state and observed calendar geometry must remain identical");
         requireFresh(b,current.profile,clock.elapsedRealtime());current.requireUnchangedOriginal();
-        requireFresh(b,current.profile,clock.elapsedRealtime());
+        Map<String,Object> compared;
+        if(projection!=null)compared=projection.requireFreshPixels(current);
+        else{
+            need(pngSha256.equals(current.pngSha256),"unprojected protocol still requires identical full PNG bytes");
+            Map<String,Object> strict=new LinkedHashMap<String,Object>();
+            strict.put("schema","hepta.native-calendar-full-pixel-comparison.v1");
+            strict.put("full_screenshot_bytes_identical",true);strict.put("grants_dispatch_authority",false);
+            compared=NativeAppEvidence.immutableMap(strict);
+        }
+        requireFresh(b,current.profile,clock.elapsedRealtime());return compared;
     }
     Map<String,Object> evidence(){
         Map<String,Object> e=new LinkedHashMap<String,Object>();e.put("schema","hepta.native-calendar-pixel-envelope.v1");
         e.put("goal_sha256",goal.contractSha256);e.put("date",goal.departureDate.toString());e.put("source_frame",facts.evidence());
         e.put("screen_sha256",pngSha256);e.put("task_owner_evidence_sha256",ownerEvidenceSha256);
         e.put("observed_calendar_month",observedMonth.toString());e.put("month_region",monthRegion.evidence());
-        e.put("png_header_and_hash_verified",true);e.put("png_decode_verified_by_this_protocol",false);
+        e.put("png_header_and_hash_verified",true);e.put("png_decode_verified_by_this_protocol",projection!=null);
+        if(projection!=null)e.put("model_input_projection",projection.evidence());
         e.put("model_cell_semantics_verified",false);e.put("grants_dispatch_authority",false);return NativeAppEvidence.immutableMap(e);
     }
     private static void requireFresh(NativeAppEvidence.Frame f,ProfileTarget profile,long now){
@@ -153,6 +183,61 @@ final class NativeCalendarDateEnvelope {
         NativeAppEvidence.requireProfileTarget(profile,f.profileWindow);WindowOwnership window=f.profileWindow;
         need(window!=null,"actual full-UID profile window missing");
         window.requireMatches(profile,f.generation,f.displayId,f.windowId,window.taskId,now);
+    }
+    /** v1779 also publishes the first visible month in the immediately following
+     * sibling title layout. Admit only that complete observed graph: the top
+     * layout and list have the same parent, the title is its first child, and
+     * every later month remains in this list in consecutive calendar order.
+     * This resolves geometry only; the original model/freshness/date proof is unchanged.
+     */
+    private static NativeAppEvidence.Node siblingMonthTitleLayout(NativeAppEvidence.Frame facts,
+            NativeCtripFlightPage.Page page,NativeAppEvidence.Node list){
+        NativeAppEvidence.Node detached=null;int count=0;
+        for(Map<String,Object> header:page.calendarMonths){
+            NativeAppEvidence.Node n=facts.byId.get(header.get("node_id"));
+            need(n!=null&&n.path!=null&&list.path!=null,"actual calendar title path required");
+            if(!n.path.startsWith(list.path+"/")){detached=n;count++;}
+        }
+        if(count==0)return null;
+        need(count==1&&page.calendarMonths.size()>=2&&page.calendarMonths.size()<=3
+                &&detached.id.equals(page.calendarMonths.get(0).get("node_id")),
+                "one first visible sibling month title and bounded later content months required");
+        int slash=list.path.lastIndexOf('/');
+        need(slash>0,"calendar list parent path required");
+        String slot=list.path.substring(slash+1);
+        need(slot.matches("0|[1-9][0-9]{0,3}"),"bounded original calendar list child slot required");
+        String layoutPath=list.path.substring(0,slash)+"/"+(Integer.parseInt(slot)+1);
+        need(detached.path.equals(layoutPath+"/0"),"month title must be the first child of the adjacent sibling layout");
+        NativeAppEvidence.Node layout=null;
+        for(NativeAppEvidence.Node n:facts.nodes)if(layoutPath.equals(n.path)){
+            need(layout==null,"one original sibling title layout required");layout=n;
+        }
+        need(layout!=null&&facts.usable(layout)&&"android.widget.FrameLayout".equals(layout.className)
+                &&"ctrip.android.view:id/calendar_month_title_layout".equals(layout.viewId)
+                &&layout.enabled&&layout.clickable&&!layout.editable&&!layout.password&&!layout.scrollable
+                &&layout.parentClass!=null&&layout.parentClass.equals(list.parentClass)
+                &&layout.left==list.left&&layout.right==list.right&&layout.top==list.top
+                &&layout.bottom<=list.bottom&&layout.bottom>layout.top,
+                "actual sibling month layout must cover only the same list top");
+        need(facts.usable(detached)&&"android.widget.TextView".equals(detached.className)
+                &&"android.widget.FrameLayout".equals(detached.parentClass)
+                &&"ctrip.android.view:id/calendar_month_title_left_tv".equals(detached.viewId)
+                &&detached.enabled&&!detached.clickable&&!detached.editable&&!detached.password&&!detached.scrollable
+                &&detached.within(layout),"actual noninteractive sibling month title required");
+        LocalDate previous=null;int previousBottom=layout.bottom;
+        for(int index=0;index<page.calendarMonths.size();index++){
+            Map<String,Object> header=page.calendarMonths.get(index);
+            NativeAppEvidence.Node n=facts.byId.get(header.get("node_id"));
+            LocalDate observed=LocalDate.of(integer(header.get("year")),integer(header.get("month")),1);
+            if(index>0){
+                need(previous.plusMonths(1).equals(observed)&&n.path.startsWith(list.path+"/")
+                        &&n.within(list)&&n.top>=previousBottom,
+                        "later visible month titles must be consecutive nonoverlapping children of the same list");
+                previousBottom=n.bottom;
+            }
+            previous=observed;
+        }
+        return layout;
     }
     private static int integer(Object v){need(v instanceof Integer,"canonical integer month fact required");return ((Integer)v).intValue();}
     private static int[] bounds(Object v){need(v instanceof List&&((List<?>)v).size()==4,"actual header bounds required");

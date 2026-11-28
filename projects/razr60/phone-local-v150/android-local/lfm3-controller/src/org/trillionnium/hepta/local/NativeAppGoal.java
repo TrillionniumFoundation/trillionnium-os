@@ -36,6 +36,8 @@ public final class NativeAppGoal {
             Arrays.asList("open", "click", "type", "scroll", "back", "wait", "done")));
     private static final Set<String> PREVIEW_READ_TOOLS = Collections.unmodifiableSet(new TreeSet<String>(
             Arrays.asList("open","click","type","back","wait","done")));
+    private static final Set<String> MANUAL_DETAIL_DISCLOSURE_TOOLS = Collections.unmodifiableSet(new TreeSet<String>(
+            Arrays.asList("open","click","type","scroll","back","wait","done")));
     private static final String PREFIX = "(?:请)?(?:帮我)?";
     private static final String APP = "(?:(?:在|用)(携程旅行|携程|中国南方航空|南航)"
             + "(?:APP|App|app|应用)?(?:里|中|上)?)?";
@@ -179,7 +181,9 @@ public final class NativeAppGoal {
     }
     private NativeAppGoal(String owner,String selectedPackage,Matcher match,String form,OrderPreview preview) {
         orderPreview=preview;kind = preview==null?PRODUCT_PRICE:PRODUCT_ORDER_PREVIEW; packageName = selectedPackage; immutableOwner = owner; ownerSha256 = hash(owner);
-        recognition = form; toolCeiling = preview==null?QUERY_TOOLS:PREVIEW_READ_TOOLS;
+        recognition = form; toolCeiling = preview==null?QUERY_TOOLS
+                : "complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(form)
+                    ?MANUAL_DETAIL_DISCLOSURE_TOOLS:PREVIEW_READ_TOOLS;
         departureDate = null; fromCity = toCity = null; productModel = PRODUCT_MODEL;
         adults = children = infants = -1;
         dateStartUtf16 = dateEndUtf16 = fromStartUtf16 = fromEndUtf16 = toStartUtf16 = toEndUtf16 = -1;

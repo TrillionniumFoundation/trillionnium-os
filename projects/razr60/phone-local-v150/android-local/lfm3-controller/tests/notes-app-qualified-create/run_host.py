@@ -36,13 +36,17 @@ def main():
         if not v.stdout.startswith(b"javac 17."):raise ValueError("actual JDK17 required")
         files,extraction=fixture.prepare(s,out/"fixture");report["extraction"]=extraction
         uid=out/"uid-io";uid.mkdir()
+        process_inputs=[x for x in files if x.name=="Process.java"]
+        if len(process_inputs)!=1 or digest(process_inputs[0])!="6f1ba31f969b73f92b907951cf9eb92560fb31d80c2bf8dedac81b8162ee919e":
+            raise ValueError("one exact shared Process compiler dependency required")
+        process_source=process_inputs[0]
         process=uid/"Process.java"
-        process.write_text("package android.os;public final class Process {private Process(){}public static int myUid(){return 10481;}public static int myPid(){return 123;}}\n")
+        process.write_text("package android.os;public final class Process {private Process(){}public static int myUid(){return 10481;}public static UserHandle myUserHandle(){return new UserHandle();}public static int myPid(){return 123;}}\n")
         orig=s/"tests/qualification-scope/fixtures/android/system/Os.java";text=orig.read_text()
         marker='r.st_uid=((Number)a.get("uid")).intValue();'
         if text.count(marker)!=1:raise ValueError("actual existing filesystem UID fake anchor differs")
         fake=uid/"Os.java";fake.write_text(text.replace(marker,marker+"if(r.st_uid=="+str(os.getuid())+")r.st_uid=10481;"))
-        files=[x for x in files if x not in (orig,s/"tests/qualification-scope/fixtures/android/os/Process.java")]
+        files=[x for x in files if x not in (orig,process_source)]
         files += [process,fake]
         for rel in ("tests/fixed-intent-tools/FixedIntentIntegrationHostTest.java",
                     "tests/completion/TaskCompletionGateHostTest.java",

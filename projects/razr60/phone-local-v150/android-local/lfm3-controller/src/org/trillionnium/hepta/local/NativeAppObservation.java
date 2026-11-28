@@ -60,7 +60,8 @@ final class NativeAppObservation {
                 observed.screenshotSha256,originalRecordSha,TaskCompletionGate.webFrameSha(completion),completion.displayId,
                 observed.windowId,observed.rotation,observed.width,observed.height,observed.windowBounds.left,observed.windowBounds.top,
                 observed.windowBounds.right,observed.windowBounds.bottom,observed.capturedElapsedMillis,observed.nodesTruncated,complete,nodes,
-                completion.windowType,completion.metadataObserved,observed.profileWindow,observed.capture);
+                completion.windowType,completion.metadataObserved,observed.profileWindow,observed.capture,
+                NativeXiaomiDetailScroll.ownerRequested(target.nativeGoal)?observed.pixelNativeCensus:null);
     }
     private static Object value(Object v)throws Exception{
         if(v==null||v==JSONObject.NULL)return null;

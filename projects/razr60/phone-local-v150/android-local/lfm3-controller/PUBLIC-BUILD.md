@@ -1,141 +1,108 @@
-# Build the independent local controller
+# Build and verify the v80 public source increment
 
-The source is an ordinary Android app candidate, versionCode **56**, versionName
-**0.56.0-natural-web-responsive-observation**. A successful build is not device
-acceptance or adoption into the protected owner-open implementation.
-Read CONTROL-INTEGRATION.md first.
+The Android manifest declares versionCode **80** and versionName
+**0.80.0-local-agent-fixes**. Read [PUBLIC-SOURCE-80.md](PUBLIC-SOURCE-80.md)
+for the included changes and [PUBLIC-SOURCE-EXCLUSIONS.json](PUBLIC-SOURCE-EXCLUSIONS.json)
+for the omitted input categories. This public tree does not contain every
+private native build receipt required by the unchanged packaging verifiers.
+It therefore does not claim a fully reproducible signed APK from public inputs.
 
-Version 56 retains the current business v54 natural Web, city/date/query,
-native calendar and public-product source paths, and integrates v55's observer,
-cleanup, configuration-error and background-launch repairs. Its required helper
-is code 5 / 0.5.0-web-evidence-v3; old helper v2 artifacts are incompatible.
-The native runtime/model inputs remain unchanged. See docs/INTEGRATED-V56.md
-and docs/RESPONSIVE-OBSERVATION.md for current limits. Historical receipts
-prove only their exact old source/build subjects.
+## Public source and selected host regressions
 
-## Source and host verification
-
-Run from this directory with an existing JDK 17, Python 3.10+ and a C compiler:
+Use Python 3.10+, a non-root POSIX account, JDK 17 and the original
+`org.json:json:20240303` JAR. Its complete identity is 78,332 bytes and SHA-256
+`3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed`.
+The output directory must be new and outside the controller source tree.
 
 ```sh
 python3 -B tools/verify_source.py
-python3 -B tools/run_host_checks.py --out /absolute/new/host-evidence
+python3 -B tools/run_public_source_checks.py \
+  --out /absolute/new/public-host-checks \
+  --java-home /absolute/path/to/jdk-17 \
+  --json-jar /absolute/path/to/json-20240303.jar
 ```
 
-The output directory must not exist. This tests the real pure-Java code, generated
-grammar, native publication/context/parent-death contracts and host test drivers.
-Synthetic phone fixtures remain explicitly separate from device tests.
+The three selected suites use their unchanged test runners and production
+classes. They cover Ctrip form-history serialization, Mobi offline bundle
+import and bounded Xiaomi detail scrolling. Android fixtures and the Xiaomi
+PNG are explicitly synthetic. No phone, model execution, network model
+endpoint or real shopping/flight/Notes task is involved.
 
-## Android compilation
+The canonical `tools/run_host_checks.py` is retained without bypasses. It
+requires additional exact historical captures, tokenizer outputs and native
+build provenance. Those private inputs are not supplied in this increment.
+A selected-suite success is not a full canonical result. Missing originals
+must not be replaced with invented or sanitized success receipts.
 
-`build_mac.py` supports macOS and Linux despite its retained legacy filename.
-It requires JDK 17, Android platform 34 and build-tools 34.0.0. The retained
-Mac toolchain is actually NDK **28.1.13356709 (r28b)** according to its
-`source.properties`; its local cache directory is misleadingly named
-`28.2.13676358`. A directory name is not proof of the installed revision.
-It uses dependencies already present on the build host:
+## Android compilation inputs
+
+The retained `build_mac.py` supports macOS and Linux. The current native ABI is
+GenieX **0.12.0**, not the older versions described in historical documentation.
+Its exact SDK commit, llama commit, public archive and library members are
+declared in `native/geniex-runtime-pins.json`. The build requires JDK 17,
+Android platform 34, build-tools 34.0.0 and the checked NDK r28b revision
+**28.1.13356709**. An SDK cache directory's name is not its installed revision.
+
+When all original build inputs are available, the retained invocation is:
 
 ```sh
 export JAVA_HOME=/absolute/path/to/jdk-17
 export ANDROID_SDK_ROOT=/absolute/path/to/android-sdk
 export ANDROID_NDK_ROOT=/absolute/path/to/verified-ndk-r28b
-export GENIEX_ANDROID_LIB_DIR=/absolute/path/to/geniex-v0.10.0/lib
+export GENIEX_ANDROID_LIB_DIR=/absolute/path/to/geniex-v0.12.0/lib
 export HEPTA_BUILD_OUT=/absolute/new/android-build
 python3 -B build_mac.py
 ```
 
-`ANDROID_NDK_ROOT` may point to the same installed NDK in another directory.
-Small unsigned outputs are `base.apk`, `dex/classes.dex`, the arm64 PIE runner,
-and `mac-build-receipt.json`. The receipt binds current Java, resources, native
-sources and generated-code inputs to artifact hashes. Source is checked before
-and after compilation. The native runner is linked for a 16 KiB maximum page
-size; that does not qualify every packaged/vendor library on a real 16 KiB device.
+The optional `tools/fetch_pinned_runtime.py --destination /absolute/new/geniex-runtime`
+fetches the fixed public SDK archive on the build host. It checks archive and
+member identities before bounded extraction. Preserve that complete archive
+for assembly, or set `GENIEX_ANDROID_ARCHIVE` to its original verified bytes.
+It does not fetch model weights and does not run on the phone.
 
-If the pinned GenieX library group is not cached, this separate optional command
-downloads the official release on the build host, checks its exact size and
-SHA256, and extracts only bounded regular `.so` members into a new directory:
+## Assembly inputs and excluded dependencies
+
+The assembler requires independently verified runtime groups, including:
+
+| Environment variable | Required group |
+| --- | --- |
+| `GENIEX_ANDROID_LIB_DIR` | The exact GenieX 0.12 library set |
+| `MOBIMIND_ANDROID_RUNTIME_DIR` | The separate pinned MNN worker/runtime |
+| `UI_VENUS_ANDROID_RUNTIME_DIR` | The compiled UI-Venus App worker and original receipt |
+| `LOCAL_VLM_ANDROID_RUNTIME_DIR` | The current-frame VLM worker and original receipt |
+| `MOBI047_ANDROID_RUNTIME_DIR` | The Mobi 0.4.7 worker, libraries and original receipt |
+
+The source contains workers, official headers, upstream identifiers and
+packaging verifier logic. It does not include their compiled binary payloads,
+signing keys, model weights or a public replacement for omitted machine-bound
+compiler evidence. Current Mobi packaging pins and some historical native
+receipts are intentionally omitted. The original verifiers will reject
+missing, stale or mismatched input; this public increment does not weaken them.
+Rebuilding a worker with different bytes requires a separately reviewed
+candidate with new pins and fresh qualification.
+
+For an authorized same-signer upgrade, the retained assembly command uses the
+original private signing key:
 
 ```sh
-python3 -B tools/fetch_pinned_runtime.py --destination /absolute/new/geniex-runtime
-```
-
-The resulting `lib` subdirectory is `GENIEX_ANDROID_LIB_DIR`. Keep the verified archive beside it: assembly rechecks every packaged library against that archive. For a pre-existing cache, set `GENIEX_ANDROID_ARCHIVE` to the complete original SHA-pinned release tarball. A matching core library alone is not enough. This downloader
-does not run on the phone and does not download model weights. The app itself has
-no INTERNET permission or download mechanism.
-
-## Assembly and signing
-
-Keep source and unsigned outputs together. Set `AAPT2`, `APKSIGNER`, `READELF`
-and `KEYTOOL` if those tools are not on PATH. Use GNU `readelf`. For an upgrade
-of an existing installation, retain its original private signing key:
-
-```sh
-export HEPTA_SIGNING_KEY_PATH=/private/path/to/original/hepta-local-debug.jks
+export HEPTA_SIGNING_KEY_PATH=/private/path/to/original/signing-key.jks
 export HEPTA_REQUIRE_EXISTING_KEY=1
-export MOBIMIND_ANDROID_RUNTIME_DIR=/absolute/path/to/verified-mobimind-r4-runtime
-export UI_VENUS_ANDROID_RUNTIME_DIR=/absolute/path/to/verified-ui-venus-app-native-build
 python3 -B assemble_pocket4.py
 ```
 
-The assembler refuses stale build inputs, changed artifacts, mismatched actual
-APK identity/version, missing runtime libraries and unexpected dependencies.
-It checks the manifest, service guard, ABI, signature, resource alignment and
-packaged library hashes. It outputs `hepta-local-0.56.0.apk` under the build output
-and `control-v56-static/STATIC-ACCEPTANCE.json` as its static packaging receipt.
+That command is conditional on all original build and runtime inputs above.
+It must not be interpreted as a complete public-build recipe. A newly generated
+development key cannot replace an installed app's signer. Build scripts do not
+install an APK, choose a model or start a phone task.
 
-The separate `MOBIMIND_ANDROID_RUNTIME_DIR` must contain the unchanged r4
-`hepta-mobimind-probe`, `libMNN.so`, `libc++_shared.so` and their original
-`BUILD-RECEIPT.json`. Their exact byte counts, hashes and dependencies are in
-`native/mobimind-runtime-pins.json`; the retained source and build provenance are
-under `provenance/mobimind-worker-r4/` and
-`provenance/mobimind-worker-r4-build.json`. These are not GenieX release members.
-The assembler checks each group independently and refuses a same-name
-replacement. It additionally verifies the MNN PIE's sole `$ORIGIN` RUNPATH and
-direct MNN/C++ dependencies, required for the child environment described in
-`docs/CODE15-MNN-LOADER.md`.
+## Separate device acceptance
 
-The exact three compiled MNN members currently come from the separately retained
-and verified Android r4 build. This source bundle contains their identities and
-rebuild sources, not their binary payloads or a public binary download endpoint.
-The worker's retained README describes the fixed MNN checkout and two-stage
-NDK build. A new build must be checked for byte identity; if it differs, its new
-pins require a new candidate and fresh qualification rather than an override.
-A CI job without these verified runtime inputs cannot claim full current APK
-assembly merely from a successful Java/native compilation stage.
-
-A fresh development checkout may omit both signing variables to create a local
-development key. CI uses that mode only for static packaging checks. Its key is
-not a replacement for an installed app's signer. Keys, model weights and phone
-evidence must stay outside source control. Nothing in these scripts installs an
-APK, enables Accessibility, changes a model, or starts a phone task.
-
-## Native runtime and subsequent device gates
-
-The text runtime is GenieX 0.10.0 `llama_cpp`, pinned to its Android arm64 release.
-The assembler includes its same-version llama/OpenCL/Hexagon dependency group
-and only the HTP v79 DSP library. It declares optional vendor FastRPC/OpenCL
-libraries and derives plugin/DSP lookup paths from the installed native library
-directory. NPU/GPU selection must fail if the requested device is unavailable;
-there is no automatic CPU fallback. Gemma E4B/E2B and experimental Bolt are explicit text profiles;
-weights and projectors are not bundled in the APK. The separate MNN endpoint
-remains a private model-only diagnostic: its raw output does not dispatch phone
-actions. It requires its own ordinary-App GPU and cleanup qualification.
-
-After a normal same-signer package update, preserve the app-private model and
-Accessibility configuration. Verify actual installed APK bytes and version,
-model SHA, ordinary UID accelerator execution, action effects, clean stop/restart,
-offline operation and sustained thermal behavior. `tools/phone_inventory.py`
-collects a bounded read-only inventory using an existing ADB server.
-`tools/PHONE-SUITE.md` describes the separately authorized task driver. The
-shipped navigation plan has no candidate APK hash and cannot run as-is.
-
-## Separate UI-Venus App worker
-
-`UI_VENUS_ANDROID_RUNTIME_DIR` contains `libhepta_ui_venus_runner.so` and its
-original `BUILD-RECEIPT.json`. The pinned App worker differs from the shell probe.
-`native/ui-venus-runtime-pins.json` binds its actual Android artifact, preserved
-build receipt and full independent native source manifest. Assembly adds exactly
-one native member and does not replace the original sixteen. Actual ELF machine,
-PIE interpreter, unique `$ORIGIN` RUNPATH and every DT_NEEDED entry are checked.
-No model weights are included. Read `UI-VENUS-APP-PROBE.md` before a separately
-authorized private model-only request; successful assembly never triggers one.
+Source checks and compilation cannot prove App UID GPU/NPU execution, vendor
+linker access, sustained memory or thermal behavior, virtual-display isolation,
+Stop, cleanup, reboot recovery or completed business operations. Those checks
+must bind the actual installed APK, signer, model and runtime to a fresh
+authorized device session. Historical public receipts apply only to their own
+original subjects. The controller has no INTERNET permission; target apps can
+still use their own networks, and the background broker requires its own
+Android privileges. See `ACTION-EXECUTION-CONTRACT.md` for the underlying
+ownership and completion boundaries.

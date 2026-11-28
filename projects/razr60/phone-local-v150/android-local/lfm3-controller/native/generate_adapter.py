@@ -4,6 +4,7 @@ import hashlib, json, difflib
 from prompt_evidence_adapter import adapt as add_prompt_evidence
 from warm_runtime_adapter import adapt as add_warm_runtime
 from sdk_exception_adapter import adapt as add_sdk_exception_boundary
+from geniex012_abi import adapt as migrate_geniex012, SDK_COMMIT, LLAMA_COMMIT
 
 def generate(root, out):
     source_path=root/'native/worker-upstream.c'
@@ -169,6 +170,7 @@ def generate(root, out):
     replace_once('    hepta_timing_begin(HEPTA_TIMED_GENERATE);',
                  '    hepta_first_token_begin(&hepta_first_token_state,hepta_warm_enabled,hepta_warm_generation,hepta_warm_task_id,o.id);\n'
                  '    hepta_timing_begin(HEPTA_TIMED_GENERATE);')
+    adapted=migrate_geniex012(adapted)
     (out/'worker-appuid.c').write_text(adapted)
     difference=''.join(difflib.unified_diff(source.splitlines(True),adapted.splitlines(True),fromfile='frozen/worker-upstream.c',tofile='generated/worker-appuid.c'))
     (out/'worker-adapter.diff').write_text(difference)
@@ -177,12 +179,12 @@ def generate(root, out):
         'errno_diagnostics':['write_all','file_fsync','renameat2_noreplace','directory_fsync'],
         'runtime':'llama_cpp','mode':'llm','compute_modes':['npu','gpu'],'context_sizes':[4096,8192],
         'prompt_guard':'all pinned profiles including LFM3: exact same input_ids + output + reserve256',
-        'llama_source_commit':'19cce6919992fdffd92e0ac152caaf1e2b8f254e',
+        'llama_source_commit':LLAMA_COMMIT, 'sdk_source_commit':SDK_COMMIT, 'sdk_version':'0.12.0',
         'model_verification':'native full SHA256, exact filename/size/architecture, held descriptor, unchanged metadata',
         'sha256_dispatch':'runtime HWCAP_SHA2; target(sha2) function; exact upstream portable compression fallback',
         'model_digest_cache':False,'full_model_read_every_one_shot_request':True,
         'sdk_exception_boundary':{'scope':'serialized_llm_generate_cpp_exceptions','production_cpp_link_required':True,
-            'vendor_sdk_or_abi_changed':False,'automatic_retry':False,'exception_failure_not_normalized_to_signal':True,
+            'vendor_sdk_or_abi_changed':True,'automatic_retry':False,'exception_failure_not_normalized_to_signal':True,
             'actual_sdk_exception_phone_tested':False},
         'warm_cancellation_policy':{'eligible_syscalls_restart':True,'sigpipe_ignored_only_in_warm_process':True,
             'control_epipe_does_not_skip_sdk_cleanup':True,'sdk_or_phone_healthy_cancellation_verified':False},

@@ -19,7 +19,8 @@ import time
 sys.dont_write_bytecode = True
 JSON_SHA = '3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed'
 LEGACY_SHA = '0451f19a8e4b55dfc2abefc1cbe59f4cde74f5899faca1f722a79608aa5acf47'
-CONTRACTS = {'legacy': (1, 28, 'ad7777f8f55f49c6fdf31b255460e7526ce4449eaec94a2378ce3e7f6ebdf864'), 'candidate': (33, 412, '5f2b560320c45a07a342a67ef1e8e703b2cf390494ca1406ebe549814322312d')}
+LEGACY78_SHA = 'cb95ae4d8885a435d1d6c2aab25e43026a0abd88a0cad40486cdd1b49df64c78'
+CONTRACTS = {'legacy': (1, 28, 'ad7777f8f55f49c6fdf31b255460e7526ce4449eaec94a2378ce3e7f6ebdf864'), 'candidate': (33, 412, '5f2b560320c45a07a342a67ef1e8e703b2cf390494ca1406ebe549814322312d'), 'normal_phase': (15, 166, 'ac8d0bc5fccbf7cd7b9a7d39cb6c565d54e8942dd2e15943a72c265fd8a83465')}
 
 EXTRA = ['NativeCtripFormObservation', 'ObservationCaptureEvidence', 'PromptActionDomain', 'NativeAppEvidence', 'NativeAppDomain', 'NativeAppSession',
          'NativeXiaomiSearchInputObservation', 'NativeActionSnapshotCheck', 'NativeAppObservation', 'NativeCtripFlightPage', 'NativeXiaomiProductPage',
@@ -100,16 +101,21 @@ def extract_bridge(source, output):
     old = source / 'tests/public-profile-terminal-bridge/legacy-r17-native-profile-cleanup.java.inc'
     legacy = old.read_bytes()
     need(sha(legacy) == LEGACY_SHA, 'exact immutable R17 bridge reproduction changed')
+    old78 = source / 'tests/public-profile-terminal-bridge/legacy78-native-profile-cleanup.java.inc'
+    legacy78 = old78.read_bytes()
+    need(sha(legacy78) == LEGACY78_SHA, 'exact immutable78 normal-phase refusal changed')
     text = ('package org.trillionnium.hepta.local;\nimport org.json.JSONObject;import org.json.JSONArray;\n'
             'final class ControllerProfileCleanupFixture {\n'
             ' static java.util.Map<String,Object> current(BackgroundSession.Cleanup c){return Current.nativeProfileCleanup(c);}\n'
             ' static java.util.Map<String,Object> legacy(BackgroundSession.Cleanup c){return Legacy.nativeProfileCleanup(c);}\n'
+            ' static java.util.Map<String,Object> beforeNormalPhase(BackgroundSession.Cleanup c){return BeforeNormalPhase.nativeProfileCleanup(c);}\n'
             ' private static final class Current {\n' + current + helpers + '}\n'
-            ' private static final class Legacy {\n' + legacy.decode() + helpers + '}\n}\n')
+            ' private static final class Legacy {\n' + legacy.decode() + helpers + '}\n'
+            ' private static final class BeforeNormalPhase {\n' + legacy78.decode() + helpers + '}\n}\n')
     path = output / 'ControllerProfileCleanupFixture.java'
     put(path, text.encode())
     evidence = {'source': ref(original), 'actual_method_sha256': sha(current.encode()),
-                'unchanged_copy_helpers_sha256': sha(helpers.encode()), 'legacy_exact_r17_method': ref(old),
+                'unchanged_copy_helpers_sha256': sha(helpers.encode()), 'legacy_exact_r17_method': ref(old), 'legacy_exact78_method': ref(old78),
                 'actual_terminal_callsite': callsite, 'actual_terminal_callsite_sha256': sha(callsite.encode()),
                 'generated': ref(path), 'verbatim_method_and_helpers': True,
                 'full_android_controller_compiled_or_executed': False,
@@ -234,7 +240,8 @@ def main():
             'tests/native-app-fixtures/NativeXmlFixture.java',
             'tests/native-app-provider/NativeAppProviderHostTest.java',
             'tests/public-profile-terminal-bridge/PublicProfileBridgeProducer.java',
-            'tests/public-profile-terminal-bridge/PublicProfileTerminalBridgeHostTest.java')]
+            'tests/public-profile-terminal-bridge/PublicProfileTerminalBridgeHostTest.java',
+            'tests/public-profile-terminal-bridge/NormalCleanupPhaseHostTest.java')]
         bridge, extraction = extract_bridge(source, out)
         files.append(bridge)
         actual_calendar_names={p.name for p in calendar_paths if source in p.parents}
@@ -252,7 +259,7 @@ def main():
         classes.mkdir()
         run('compile', [jdk / 'bin/javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none', '-Xlint:all,-options', '-Werror',
                         '-classpath', jar, '-d', classes, *files])
-        for mode in ('legacy', 'candidate'):
+        for mode in ('legacy', 'candidate', 'normal_phase'):
             cases = out / (mode + '-CASES.json')
             run(mode, [jdk / 'bin/java', '-cp', str(classes) + os.pathsep + str(jar),
                        'org.trillionnium.hepta.local.PublicProfileTerminalBridgeHostTest',
@@ -280,6 +287,8 @@ def main():
              and report['cases']['legacy'].get('full_native_terminal_calls') == 1, 'legacy counterexample did not reach full terminal')
         need(report['cases']['candidate'].get('real_nested_consumer_refusals') == 11
              and report['cases']['candidate'].get('full_native_terminal_calls') == 17, 'real consumer/full-terminal coverage missing')
+        need(report['cases']['normal_phase'].get('real_nested_consumer_refusals') == 1
+             and report['cases']['normal_phase'].get('full_native_terminal_calls') == 4, 'normal cleanup full-terminal coverage missing')
         report['source_inputs_unchanged'] = inventory(source) == before
         report['tools_after'] = [ref(Path(row['path'])) for row in report['tools_before']]
         report['tools_unchanged'] = report['tools_after'] == report['tools_before']

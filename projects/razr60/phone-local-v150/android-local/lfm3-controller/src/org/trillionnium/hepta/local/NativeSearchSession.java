@@ -169,6 +169,10 @@ final class NativeSearchSession {
                 &&goal.packageName.equals(grammar.currentPackage),"actual current search Offer grammar required");
         offered.requireForGrammar(grammar.authorization);nativeTask.requireSearchModelPlanning(this,offered);
     }
+    /** Actual immutable Offer evidence, never a fabricated PhoneObservation or a new action domain. */
+    synchronized Map<String,Object> modelObservationEvidence(DecisionGrammar grammar,long now){
+        requireModelPlanning(grammar,now);return offered.promptEvidence();
+    }
 
     synchronized void requireOffer(Offer offer){need(!retired&&offer!=null&&offer==offered&&offer.session==this,"actual current Offer required");}
     synchronized void retire(){retired=true;if(attempted!=null)attempted.close();}

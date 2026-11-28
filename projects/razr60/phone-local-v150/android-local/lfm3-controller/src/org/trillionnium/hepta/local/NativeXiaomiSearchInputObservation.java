@@ -18,6 +18,70 @@ final class NativeXiaomiSearchInputObservation {
     private static final Set<String> VARIABLE=new TreeSet<String>(Arrays.asList("bounds","text","label","ref_signature_sha256","visible"));
     private NativeXiaomiSearchInputObservation(){}
 
+    static final String HOME_PAIR_SCHEMA="hepta.xiaomi-native-home-observation-pair.v1";
+    static final List<String> HOME_PURPOSES=Collections.unmodifiableList(Arrays.asList(
+            NativeActionSnapshotCheck.SEARCH,NativeActionSnapshotCheck.SEARCH_ICON));
+    /** Initial visual planning only. Reuse the original complete role and blank
+     * banner predicates, without constructing an Intent, Frame, or action.
+     * Every non-banner node, including hint literals and references, stays exact.
+     * The caller retains the original deadline, pixel A/B/C chain and event fence. */
+    static Map<String,Object> compareHomeAxCensuses(Map<String,Object> first,Map<String,Object> second,
+            Map<String,Object> binding,String installedSet){
+        return compareHome(axSnapshot(first,binding,installedSet),axSnapshot(second,binding,installedSet));
+    }
+    static Map<String,Object> compareHome(Snapshot before,Snapshot after){
+        need(before!=null&&after!=null&&before.env.keySet().equals(NativeActionSnapshotCheck.PROFILE_ENVELOPE)
+                &&after.env.keySet().equals(NativeActionSnapshotCheck.PROFILE_ENVELOPE),"two complete managed Xiaomi HOME censuses");
+        need(PACKAGE.equals(s(before.env,"package"))&&PACKAGE.equals(s(after.env,"package")),"Xiaomi HOME only");
+        long first=time(before.env,"captured_elapsed_ms"),last=time(after.env,"captured_elapsed_ms");
+        need(last>=first&&last-first<=12000,"ordered original HOME observation pair");
+        Map<String,Object> a=new TreeMap<String,Object>(before.env),b=new TreeMap<String,Object>(after.env);
+        a.remove("captured_elapsed_ms");b.remove("captured_elapsed_ms");
+        need(a.equals(b),"HOME window/owner/installation/profile/census differs");
+        need(before.nodes.keySet().equals(after.nodes.keySet()),"HOME complete topology changed");
+        Map<String,Object> facts=NativeActionSnapshotCheck.searchPlanningRoleFacts(before);
+        need(facts.equals(NativeActionSnapshotCheck.searchPlanningRoleFacts(after)),"complete search/global navigation roles differ");
+        List<String> changed=new ArrayList<String>();
+        for(String path:before.nodes.keySet())if(!before.node(path).v.equals(after.node(path).v))changed.add(path);
+        // Empty validated-hint set deliberately disallows even the wider hint
+        // changes supported by the existing SEARCH action comparator.
+        String banner=changed.isEmpty()?null:NativeActionSnapshotCheck.fullPageSearchBannerSwap(
+                before,after,s(facts,"target_path"),Collections.<String>emptySet());
+        need(changed.isEmpty()||banner!=null,"unclassified HOME change outside complete blank banner coverage");
+        for(String path:changed)need(path.startsWith(banner+"/")&&path.lastIndexOf('/')==banner.length(),
+                "only complete direct blank banner leaves may vary");
+        Set<String> roots=new TreeSet<String>(Arrays.asList(s(facts,"target_path"),s(facts,"icon_path")));
+        for(Node n:before.nodes.values())if("com.xiaomi.shop.plugin.homepage:id/main_view_nav_bar_text".equals(n.view))roots.add(n.path);
+        Set<String> ancestors=new TreeSet<String>();
+        for(String root:roots){String p=root;while(p.contains("/")){p=p.substring(0,p.lastIndexOf('/'));
+            need(before.node(p).v.equals(after.node(p).v),"actual HOME ancestor changed: "+p);ancestors.add(p);}}
+        Map<String,Object> out=new TreeMap<String,Object>();out.put("schema",HOME_PAIR_SCHEMA);
+        out.put("before_snapshot_sha256",before.sha);out.put("after_snapshot_sha256",after.sha);
+        out.put("before_visited_nodes",before.nodes.size());out.put("after_visited_nodes",after.nodes.size());
+        out.put("protected_subtrees",new ArrayList<String>(roots));out.put("checked_ancestors",new ArrayList<String>(ancestors));
+        out.put("historical_phase","xiaomi_home");out.put("allowed_native_purposes",HOME_PURPOSES);
+        out.put("search_role_facts",facts);out.put("blank_banner_path",banner);out.put("changed_paths",changed);
+        out.put("changed_paths_truncated",false);out.put("full_census_compared",true);out.put("whole_graph_equal",changed.isEmpty());
+        out.put("all_other_nodes_exact",true);out.put("banner_click_authorized",false);
+        out.put("same_instant_pixels_and_ax_claimed",false);out.put("published_pair_is_current_tree_claimed",false);
+        out.put("fully_unoccluded_claimed",false);out.put("fresh_action_validation_required",true);
+        out.put("grants_action_authority",false);out.put("query_or_price_verified",false);out.put("business_completion_verified",false);
+        return ObservationCaptureEvidence.freezeMap(out);
+    }
+    static Map<String,Object> homeCaptureSummary(Map<String,Object> proof,String artifact,int bytes,String digest,String part){
+        need(proof!=null&&HOME_PAIR_SCHEMA.equals(proof.get("schema"))&&HOME_PURPOSES.equals(proof.get("allowed_native_purposes"))
+                &&Boolean.FALSE.equals(proof.get("grants_action_authority")),"complete readonly Xiaomi HOME proof");
+        need(artifact!=null&&artifact.matches("[0-9a-f]{32}-home-history\\.json")&&bytes>0&&bytes<=786432
+                &&digest!=null&&digest.matches("[0-9a-f]{64}")&&Arrays.asList("pre_encoding","post_encoding").contains(part),
+                "complete Xiaomi HOME proof artifact binding");
+        Map<String,Object> out=new TreeMap<String,Object>(proof);out.put("schema","hepta.xiaomi-native-home-capture-summary.v1");
+        Object facts=out.remove("search_role_facts");out.put("search_role_facts_sha256",axFingerprint(facts));
+        out.put("search_role_facts_in_complete_artifact",true);
+        out.put("complete_comparison_sha256",axFingerprint(proof));Map<String,Object> ref=new TreeMap<String,Object>();
+        ref.put("file",artifact);ref.put("bytes",bytes);ref.put("sha256",digest);ref.put("part",part);
+        out.put("complete_comparison_artifact",ref);return ObservationCaptureEvidence.freezeMap(out);
+    }
+
     /** Reconstruct the exact comparison envelope from two complete AX values.
      * This adapter grants nothing and does not discard or rewrite any node. */
     static Map<String,Object> compareAxCensuses(Map<String,Object> first,Map<String,Object> second,

@@ -91,13 +91,13 @@ def main():
         for row in original["source_inputs"]:take(Path(row["path"]))
         listing=json.loads(take(old/"PRODUCTION-SOURCES.json"))
         names=listing["sources"]
-        need(len(names)==39 and len(set(names))==39,"complete current engine dependency list")
+        need(len(names)==42 and len(set(names))==42,"complete current engine dependency list including managed Notes target")
         pkg=source/"src/org/trillionnium/hepta/local"
-        extra=["EngineInferenceAdapter.java","RuntimeInferenceAdapter.java","LocalModelSettings.java"]
+        extra=["EngineInferenceAdapter.java","RuntimeInferenceAdapter.java","LocalModelSettings.java","TaskDisplayText.java"]
         production=[source/n for n in names]+[pkg/n for n in extra]
         for path in production:take(path)
         fixture=[p for p in sorted((old/"fixtures").rglob("*.java")) if p.name!="LocalProbeApplication.java"]
-        need(len(fixture)==12,"original Android fixture boundary count")
+        need(len(fixture)==13,"original Android fixture boundaries plus diagnostic CPU clock")
         for path in fixture:take(path)
         service=take(pkg/"HeptaAccessibilityService.java").decode()
         app=take(pkg/"LocalProbeApplication.java").decode();ui=take(pkg/"MainActivity.java").decode()
@@ -116,6 +116,8 @@ def main():
           "ui_restore":method(ui,"private void restoreLocalModelFromOwnerButton()"),
         }
         raw_template=take(test/"VisualSettingsBoundary.template").decode();generated=raw_template
+        # This old visual gate cannot execute the new task process; its independent IPC gate is mandatory.
+        generated += '\nfinal class Mobi047InferenceAdapter implements LocalInference {\n    Mobi047InferenceAdapter(android.content.Context context,LocalModelEngine engine){throw new UnsupportedOperationException("Mobi process is outside original visual routing cases");}\n    public LocalRuntimeConfig configuration(){throw new UnsupportedOperationException("no Mobi runtime authority in visual boundary");}\n    public Handle generate(String p,String s,java.io.File f,DecisionGrammar g,int n,long ms,Callback c){throw new UnsupportedOperationException("no Mobi execution in visual boundary");}\n}\n'
         automatic_ports='    // This original manual-settings fixture cannot create automatic work.\n    private AutomaticStart automaticStartPending,automaticReadyStart;\n    private long automaticUiEpoch;\n    private static final class AutomaticStart {\n        boolean cancelled;\n        private AutomaticStart(){throw new UnsupportedOperationException("No automatic Start in original settings cases");}\n    }\n'
         need(generated.count("{{ui_choose}}")==1 and "automaticStartPending" not in generated,
              "one exact old manual owner-button boundary")
@@ -138,7 +140,7 @@ def main():
             body=block(generated,match.start())
             target=out/"generated/org/trillionnium/hepta/local"/(match.group(1)+".java")
             put(target,(imports+body+"\n").encode());generated_paths.append(target)
-        need(len(generated_paths)==13,"complete explicit host boundary classes")
+        need(len(generated_paths)==14,"original 13 boundaries plus one refusing Mobi type port")
         result["production_methods"]={name:{"bytes":len(body.encode()),"sha256":sha(body.encode())} for name,body in methods.items()}
         # Only a host type modifier changes so the explicitly declared positive-asset port can
         # override verification. Every Engine field/method body stays byte-identical. The original

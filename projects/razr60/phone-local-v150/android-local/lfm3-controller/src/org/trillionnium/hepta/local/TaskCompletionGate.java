@@ -108,6 +108,7 @@ public final class TaskCompletionGate {
     private final BackgroundTaskTarget.SelectionBinding executionSelection;
     private final BackgroundTaskTarget executionTarget;
     private NotesCompletionEvidence.Installed installed;
+    private org.trillionnium.hepta.background.WindowOwnership notesProfileAnchor;
     private boolean domainBound,identityInvalid,launchProved,editorObserved,listObserved,reopened,webDispatched,priorVisibleBodyCollision;
     private int displayId=-1,rejectedSuccess;private String generation,identityFailure,editorObservationId;
     private final List<Map<String,Object>> proofs=new ArrayList<Map<String,Object>>();
@@ -434,7 +435,12 @@ public final class TaskCompletionGate {
             }
         }
         if(!domainShape(frame))return;
-        if(!domainBound){displayId=frame.displayId;generation=frame.backgroundGeneration;domainBound=true;}
+        if(!domainBound){
+            if(NOTES.equals(contract.kind)&&installed!=null&&!NotesCompletionEvidence.domain(frame,installed)){
+                identityInvalid=true;identityFailure="notes_profile_frame_identity_missing";return;
+            }
+            displayId=frame.displayId;generation=frame.backgroundGeneration;notesProfileAnchor=frame.profileWindow;domainBound=true;
+        }
         if(!sameDomain(frame)){identityInvalid=true;identityFailure="observation_display_generation_changed";return;}
         if(!NOTES.equals(contract.kind)||!launchProved||identityInvalid||installed==null)return;
         if(!editorObserved&&body(frame).matched){
@@ -519,6 +525,7 @@ public final class TaskCompletionGate {
                 ||!body(created.frame).matched)return null;
         workflowGrant=new NotesCreateWorkflow.Grant(taskId,step,run,parentCreateBefore,parentCreateAfter,parentCreateAttempt,
                 contract,authorization,installed,displayId,generation);
+        workflowGrant.bindManagedAnchor(notesProfileAnchor);
         return workflowGrant;
     }
     /** A separately recorded bounded read sequence may become ready after the
@@ -547,6 +554,7 @@ public final class TaskCompletionGate {
         }
         workflowGrant=new NotesCreateWorkflow.Grant(taskId,step,run,parentCreateBefore,parentCreateAfter,ready.frame.observationId,parentCreateAttempt,
                 contract,authorization,installed,displayId,generation);
+        workflowGrant.bindManagedAnchor(notesProfileAnchor);
         Map<String,Object> p=proof("notes_created_editor_readiness",step,run,first.frame,ready.frame);
         p.put("original_create_after_observation_id",parentCreateAfter);p.put("original_create_after_unchanged",true);
         p.put("readonly_observations",frames);p.put("observation_count",reads.size());p.put("elapsed_ms",finished-started);
@@ -575,6 +583,7 @@ public final class TaskCompletionGate {
         }
         NotesCreateWorkflow.Grant grant=new NotesCreateWorkflow.Grant(taskId,step,run,parentCreateBefore,parentCreateAfter,
                 last.frame.observationId,parentCreateAttempt,contract,authorization,installed,displayId,generation);
+        grant.bindManagedAnchor(notesProfileAnchor);
         grant.bindOpaqueStart(last,preCreateRows,preCreateWindow,ids);workflowGrant=grant;
         Map<String,Object> ev=proof("created_opaque_editor_single_exit",step,run,first.frame,last.frame);
         ev.put("prior_list_window_id",preCreateWindow);ev.put("prior_visible_rows",preCreateRows.size());
@@ -781,7 +790,11 @@ public final class TaskCompletionGate {
         o.put("match_rule",value.matchRule);o.put("missing",value.missing);return o;
     }
     private NotesCompletionEvidence.BodyEvidence body(NotesCompletionEvidence.Frame frame){return NotesCompletionEvidence.editor(frame,contract.body,installed);}
-    private boolean sameDomain(NotesCompletionEvidence.Frame frame){return domainShape(frame)&&domainBound&&frame.displayId==displayId&&Objects.equals(frame.backgroundGeneration,generation);}
+    private boolean sameDomain(NotesCompletionEvidence.Frame frame){
+        return domainShape(frame)&&domainBound&&frame.displayId==displayId&&Objects.equals(frame.backgroundGeneration,generation)
+                &&(!NOTES.equals(contract.kind)||installed==null||(NotesCompletionEvidence.domain(frame,installed)
+                    &&(installed.profileTarget==null||NotesCompletionEvidence.sameProfileOwner(notesProfileAnchor,frame.profileWindow))));
+    }
     private static boolean domainShape(NotesCompletionEvidence.Frame frame){
         return frame!=null&&frame.metadataObserved&&frame.windowType==1&&frame.windowId>=0&&frame.displayId>=0
                 &&(frame.displayId==0?frame.backgroundGeneration==null:frame.backgroundGeneration!=null&&frame.backgroundGeneration.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"));
@@ -803,9 +816,43 @@ public final class TaskCompletionGate {
         if(profile==null||!profile.packageName.equals(action.packageName)||!profile.packageName.equals(target.get("package"))
                 ||!(profile.packageName+"/"+profile.className).equals(target.get("component"))||!action.action.equals(target.get("action"))||!(target.get("app_label") instanceof String)
                 ||!Objects.equals(ObservedAppLabels.project((String)target.get("app_label")),action.appLabel))return false;
+        if(note&&installed!=null&&installed.profileTarget!=null)return managedFixedMatches(target,fixed,before);
         for(String key:new String[]{"exported","activity_enabled","application_enabled","declared_intent_filter_matched","ordinary_caller_permission_checked"})if(!Boolean.TRUE.equals(target.get(key)))return false;
         Object uid=target.get("target_uid");if(!(uid instanceof Number)||((Number)uid).intValue()<10000||((Number)uid).intValue()>=90000)return false;
         return !note||(installed!=null&&!identityInvalid&&number(uid,installed.uid)&&contract.bodySha256.equals(fixed.get("payload_sha256")));
+    }
+    @SuppressWarnings("unchecked") private boolean managedFixedMatches(Map<String,Object> target,Map<String,Object> fixed,NotesCompletionEvidence.Frame before){
+        if(identityInvalid||!sameDomain(before)||!number(target.get("target_uid"),installed.uid)
+                ||!contract.bodySha256.equals(fixed.get("payload_sha256"))
+                ||!"installed_target_user_package_manager".equals(target.get("source"))
+                ||!Boolean.FALSE.equals(target.get("ordinary_caller_permission_checked"))
+                ||!Boolean.TRUE.equals(target.get("privileged_target_user_readback"))||target.get("required_permission")!=null)return false;
+        for(String key:new String[]{"exported","activity_enabled","application_enabled","declared_intent_filter_matched"})
+            if(!Boolean.TRUE.equals(target.get(key)))return false;
+        Object raw=target.get("profile_notes_component"),brokerRaw=fixed.get("broker_response");
+        if(!(raw instanceof Map)||!(brokerRaw instanceof Map))return false;
+        Map<String,Object> component=(Map<String,Object>)raw,broker=(Map<String,Object>)brokerRaw;
+        if(!"hepta.profile-notes-component.v1".equals(component.get("schema"))
+                ||!installed.profileTarget.sha256.equals(component.get("target_identity_sha256"))
+                ||!number(component.get("profile_user_id"),10)||!number(component.get("profile_user_serial"),10)
+                ||!number(component.get("target_uid"),installed.uid)||!Boolean.FALSE.equals(component.get("serialized_evidence_grants_authority"))
+                ||!number(broker.get("version"),4)||!"profile_notes_create".equals(broker.get("operation"))
+                ||!Boolean.TRUE.equals(broker.get("ok"))||!Boolean.TRUE.equals(broker.get("dispatched")))return false;
+        Object proofRaw=broker.get("fixed_intent");if(!(proofRaw instanceof Map))return false;
+        Map<String,Object> proof=(Map<String,Object>)proofRaw;Object sameRaw=proof.get("same_leaf");if(!(sameRaw instanceof Map))return false;
+        Map<String,Object> same=(Map<String,Object>)sameRaw;
+        return "hepta.profile-notes-fixed-intent.v1".equals(proof.get("schema"))&&"notes.create".equals(proof.get("action"))
+                &&Objects.equals(proof.get("attempt_id"),fixed.get("attempt_id"))&&Objects.equals(proof.get("payload_sha256"),fixed.get("payload_sha256"))
+                &&Objects.equals(proof.get("target"),target)&&Objects.equals(proof.get("generation"),generation)
+                &&number(proof.get("display_id"),displayId)&&Boolean.TRUE.equals(proof.get("attempt_consumed"))
+                &&Boolean.FALSE.equals(proof.get("saved_note_verified"))&&"text/plain".equals(proof.get("resolved_type"))
+                &&"hepta.profile-notes-same-leaf.v1".equals(same.get("schema"))&&Boolean.TRUE.equals(same.get("same_original_leaf_confirmed"))
+                &&Boolean.TRUE.equals(same.get("retained_root_and_cookie_options_bound"))
+                &&Objects.equals(same.get("target_identity_sha256"),installed.profileTarget.sha256)
+                &&Objects.equals(same.get("component_sha256"),component.get("component_sha256"))
+                &&Objects.equals(same.get("task_token_id"),notesProfileAnchor.taskTokenId)&&number(same.get("task_id"),notesProfileAnchor.taskId)
+                &&number(same.get("parent_task_id"),notesProfileAnchor.parentTaskId)&&number(same.get("target_uid"),installed.uid)
+                &&Boolean.FALSE.equals(same.get("new_leaf_allowed"))&&Boolean.FALSE.equals(same.get("serialized_task_id_is_authority"));
     }
     private static Map<String,Object> proof(String kind,int step,String run,NotesCompletionEvidence.Frame before,NotesCompletionEvidence.Frame after){
         Map<String,Object> o=new LinkedHashMap<String,Object>();o.put("kind",kind);o.put("step",step);o.put("model_run_id",run);

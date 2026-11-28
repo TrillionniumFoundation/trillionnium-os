@@ -1,7 +1,7 @@
 {
   "schema": "hepta.vlm.source.v1",
-  "llama_source_commit": "19cce6919992fdffd92e0ac152caaf1e2b8f254e",
-  "geniex_source_commit": "071f609995470bdb0e0769ab964754adfaab7e47",
+  "llama_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "geniex_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
   "files": [
     {
       "path": "native/admission.h",
@@ -55,8 +55,8 @@
     },
     {
       "path": "native/vlm-worker.cpp",
-      "bytes": 30909,
-      "sha256": "8f83e592ff9c78f6e70379d4074e6477552b8e4f05d4c653b58cd87888e68b82"
+      "bytes": 31612,
+      "sha256": "563aa12556d0696ae7e3163ccd1205c3dc01d367ba419b704dd964e0050c92e3"
     },
     {
       "path": "vendor/llama/LICENSE",
@@ -65,28 +65,28 @@
     },
     {
       "path": "vendor/llama/PIN.json",
-      "bytes": 1406,
-      "sha256": "c475b19715dcc77af1e444f6dbf190dc7b564f4e8487ae4cfe20e8be12307986"
+      "bytes": 9559,
+      "sha256": "6ad550edf6504fbac9bcee03b1f22f73e800b1d6e9368d7e4f14d3de1295e92f"
     },
     {
       "path": "vendor/llama/common/chat.h",
-      "bytes": 19831,
-      "sha256": "7e1a0a2dd930d748cadc3eb85b6544950b432da63da6651369f453dad4d36cd1"
+      "bytes": 20843,
+      "sha256": "9c6fe13f9cc3d60a940e9a4a97a0d62fa68cb01c4f55383ea841d4813fe2f896"
     },
     {
       "path": "vendor/llama/common/common.h",
-      "bytes": 57988,
-      "sha256": "0ec74cedd9815bb0fb31828455d612003ef53808f417cc029740735232ad0150"
+      "bytes": 59693,
+      "sha256": "f3e006ea692459002b60f405ca42fd73593dc87eb2827f9259012038d389314f"
     },
     {
       "path": "vendor/llama/common/jinja/caps.h",
-      "bytes": 1026,
-      "sha256": "50b2c243067d236480dbf7fcaafa30a7a5b70d770b0671d6b4168f122548b75a"
+      "bytes": 1186,
+      "sha256": "567c0d8798cd8cf2dfeb94ddbeb57a6bc81d9f1cde9aed62d61530c1eaf67315"
     },
     {
       "path": "vendor/llama/common/jinja/lexer.h",
-      "bytes": 5354,
-      "sha256": "93aecd72cc952fab08f657aa2a70e9f58421672b19d3179f8bdf555e683a1cc7"
+      "bytes": 5484,
+      "sha256": "ef6291369ee618c8bddd73cf5c8a72b8e9896701172628b3811427a07d76c763"
     },
     {
       "path": "vendor/llama/common/jinja/parser.h",
@@ -95,8 +95,8 @@
     },
     {
       "path": "vendor/llama/common/jinja/runtime.h",
-      "bytes": 25749,
-      "sha256": "f9ae41317610521432a97931f53d407f9746d33943516ea0b58499ea83d7bc85"
+      "bytes": 26648,
+      "sha256": "dfcb9773acaab4900b527488872d5be7106fb97113c8027b90dc855e9d04b36d"
     },
     {
       "path": "vendor/llama/common/jinja/string.h",
@@ -110,13 +110,13 @@
     },
     {
       "path": "vendor/llama/common/jinja/value.h",
-      "bytes": 29880,
-      "sha256": "efcf36b845c78c89836d487c7b196b94713ed64c345cd21ad63a433786900ce8"
+      "bytes": 30200,
+      "sha256": "6e06722e002fbe3cc70695eee51a0e9177208f8c183f7272a4da7509711b241e"
     },
     {
       "path": "vendor/llama/common/json-schema.h",
-      "bytes": 6095,
-      "sha256": "57933a181ec0e84cbba1abea7fd898dc03e452d7de1a35795b787cee679d02af"
+      "bytes": 6871,
+      "sha256": "89ad0af2c2ccb023633dd1f68630334e7d263159b887dacc01e73ead0ba3c279"
     },
     {
       "path": "vendor/llama/common/json.h",
@@ -125,8 +125,8 @@
     },
     {
       "path": "vendor/llama/common/peg-parser.h",
-      "bytes": 21675,
-      "sha256": "eb77d966fc34d3d84ee7ce0bc7a0354ed217e3b23f68dc806d8a5a9e0784dd66"
+      "bytes": 21803,
+      "sha256": "aee87f8536a32bb08273bd9f1eb5741f7036ac3a459d93a97cff0d2b2e5ae852"
     },
     {
       "path": "vendor/llama/common/sampling.h",
@@ -140,8 +140,8 @@
     },
     {
       "path": "vendor/llama/ggml-backend.h",
-      "bytes": 27570,
-      "sha256": "0e5e8e1f16d11ebbf501e38bc6705d79eee819b5f0b17476533f2100ed9674e2"
+      "bytes": 29047,
+      "sha256": "34464da4b46314c710cd634626578c6f2a6811431d41eddaf5e8aa77082fea2a"
     },
     {
       "path": "vendor/llama/ggml-cpu.h",
@@ -155,8 +155,8 @@
     },
     {
       "path": "vendor/llama/ggml.h",
-      "bytes": 118304,
-      "sha256": "2b4dd92fa992cb4ef484917a6c62fef5097698744160ccc09214fd0c459c92c7"
+      "bytes": 119446,
+      "sha256": "c9400b4ea60067c690fa08fcdf365e0b2b747bd815db84d26c562eda8e99ba25"
     },
     {
       "path": "vendor/llama/gguf.h",
@@ -170,33 +170,38 @@
     },
     {
       "path": "vendor/llama/llama.h",
-      "bytes": 90962,
-      "sha256": "c0854771d3760a41642c4e59429c5b3b9fc774887c59d37eeadc4527681732cd"
+      "bytes": 91177,
+      "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
     },
     {
       "path": "vendor/llama/mtmd-helper.h",
-      "bytes": 16152,
-      "sha256": "4c610053ef3383d99e341fb1a93f2ab66d01a24c117096c7a7721d6b9fc122da"
+      "bytes": 21494,
+      "sha256": "6a4a684577311451ea9644cf51991cfcc6bd463f7ecd8d5f067c27f568eef888"
     },
     {
       "path": "vendor/llama/mtmd.h",
-      "bytes": 26213,
-      "sha256": "8cca120b5095c19362aebff2d5b35a7247b364dc3fb28d8f0a3a99754c865813"
+      "bytes": 30254,
+      "sha256": "7f1a8436341f9f803dcd7ed9e9fdd0ad9e098cc4a5a70761f890d27b0234ad0c"
     },
     {
       "path": "tools/build_android.py",
-      "bytes": 11227,
-      "sha256": "20dda2af7f39a036e8240079b8fd352c2c1036c3850ebc44990e5da99f56811a"
+      "bytes": 11956,
+      "sha256": "a4276f8ac3b9a4631762340a28de633e0a794d709078d26f7df2980c27e97ec0"
     },
     {
       "path": "tools/freeze.py",
       "bytes": 1143,
-      "sha256": "602cc2d2a4ad4157ed8433fa0cff676cded9527ca947f2dc8f632837f57ddaba"
+      "sha256": "8dae00a98052576fd0f17ec47290a142ff270ce609636fa3d3091a173742ca1a"
     },
     {
       "path": "tools/test_linked_backends.py",
       "bytes": 4024,
       "sha256": "fccfc533438ce86175e67ca06839bf2d01fe760b723945d109a26397836727af"
+    },
+    {
+      "path": "tools/test_opencl_lifecycle.py",
+      "bytes": 5433,
+      "sha256": "1350cf6ad8ee0b273b70aaa454f361613a0e5b80cf681a03ab5fefa021ae665f"
     },
     {
       "path": "tools/test_runtime_pins.py",
@@ -229,6 +234,11 @@
       "sha256": "241dda670ef4ac5ffa1227a7af362440674dd8b4cd2b8473378b56c65a336eaa"
     },
     {
+      "path": "tests/opencl-lifecycle-fixture.cpp",
+      "bytes": 10274,
+      "sha256": "a8ba8c89d157f4f27e512b25fa64c9af5b3ea97702e4d0277fb96e2d355219a1"
+    },
+    {
       "path": "tests/runtime-pin-test.c",
       "bytes": 6376,
       "sha256": "1579fd248e900cbdd0acb2ec5aeb405192f6a50c9c1f99ff07f6ba7736e2a13b"
@@ -240,8 +250,8 @@
     },
     {
       "path": "tests/stage-clock-test.cpp",
-      "bytes": 1972,
-      "sha256": "512bf36b3564ef793ed9dadd9c1a931f5be1ede7aefaec80bee85c032feba5df"
+      "bytes": 2097,
+      "sha256": "bf1ace95b662bc9950120d0c6e8f7e3f1638f4fa89a77de5087d2ad180dca238"
     },
     {
       "path": "tests/vision-init-order-fixture.cpp",
@@ -252,48 +262,48 @@
   "runtime": [
     {
       "name": "libllama.so",
-      "bytes": 5642424,
-      "sha256": "4bb7bd0f4fe0bd24ac32a80f920838fd2f525430ad58c5d5742cc745f7d0b835"
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"
     },
     {
       "name": "libmtmd.so",
-      "bytes": 1643536,
-      "sha256": "ccf32e264cdccc6378d5e4e005f4aedae39eb3e9a198550c5f7f3a4583bcaa4d"
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"
     },
     {
       "name": "libllama-common.so",
-      "bytes": 6242864,
-      "sha256": "8b05589a739339dd38ad524e9733d89650ef40b0a83fe3a95ff83716c98c6122"
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"
     },
     {
       "name": "libggml.so",
-      "bytes": 41088,
-      "sha256": "5dff1d15e528d1accb1704a1049a6556784cbfc32131fb64cef5c8847c171149"
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"
     },
     {
       "name": "libggml-base.so",
-      "bytes": 3534496,
-      "sha256": "bdd15d0ea024fd34a64d2eba32de79f615d35b79253e25b27b1440944fa6df40"
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"
     },
     {
       "name": "libggml-cpu.so",
-      "bytes": 936328,
-      "sha256": "b603d578bb3beb0c3727be748f327c002619827df701bf0b894632272670943b"
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"
     },
     {
       "name": "libggml-hexagon.so",
-      "bytes": 3874328,
-      "sha256": "67b886eb9bcdd298268a8463d74f07da4213024fe7ed89911c2e76c9e0d1491f"
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"
     },
     {
       "name": "libggml-htp-v79.so",
-      "bytes": 858848,
-      "sha256": "110d9e6ff7cff02fa73b0a3c03d8259222758934bdbcae5c819dae6729f362d5"
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"
     },
     {
       "name": "libggml-opencl.so",
-      "bytes": 7886880,
-      "sha256": "e395cf83e695aa9d21dd90a89460f936742c7c8c706cfbbdfa647dd316dd0875"
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"
     },
     {
       "name": "libomp.so",

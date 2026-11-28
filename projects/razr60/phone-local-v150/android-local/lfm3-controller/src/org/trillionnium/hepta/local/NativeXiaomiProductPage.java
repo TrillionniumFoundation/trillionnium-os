@@ -419,7 +419,12 @@ final class NativeXiaomiProductPage {
         conditions.add(subsidyText.fact("text"));conditions.add(government.fact("text"));conditions.add(condition.fact("text"));
         Map<String,Object> membership=map();
         membership.put("shape","sealed_native_ax_scroll_detail_mirrored_price_v1");
-        membership.put("sealed_receipt_sha256",frame.capture.receiptSha256);
+        membership.put("sealed_receipt_sha256",sealedProductReceiptSha(frame));
+        if(frame.pixelNativeCensus!=null){
+            membership.put("shape","sealed_pixel_native_scroll_detail_mirrored_price_v1");
+            membership.put("capture_kind",ObservationCaptureEvidence.PIXELS);
+            membership.put("native_ax_capture_claimed",false);
+        }
         membership.put("original_capture_elapsed_ms",frame.capturedElapsedMs);
         membership.put("complete_raw_nodes",raw.size());membership.put("retained_nodes",frame.nodes.size());
         membership.put("native_common_product_block_path",block);membership.put("model_fact",model.fact("text"));
@@ -446,10 +451,19 @@ final class NativeXiaomiProductPage {
     private static boolean detailMoney(String value){
         return value.indexOf('¥')>=0||value.indexOf('￥')>=0||DETAIL_MONEY.matcher(value).find();
     }
+    @SuppressWarnings("unchecked")
+    private static Map<String,Object> sealedProductCensus(NativeAppEvidence.Frame frame){
+        if(frame.capture!=null&&ObservationCaptureEvidence.NATIVE_AX.equals(frame.captureKind)
+                &&ObservationCaptureEvidence.NATIVE_AX.equals(frame.capture.kind))return frame.capture.sealedNativeAxCensus();
+        if(frame.capture==null&&ObservationCaptureEvidence.PIXELS.equals(frame.captureKind)&&frame.pixelNativeCensus!=null)
+            return (Map<String,Object>)frame.pixelNativeCensus.completeReceipt().get("census");
+        return null;
+    }
+    private static String sealedProductReceiptSha(NativeAppEvidence.Frame frame){
+        return frame.capture!=null?frame.capture.receiptSha256:frame.pixelNativeCensus.receiptSha256;
+    }
     private static Map<String,Map<?,?>> sealedDetailCensus(NativeAppEvidence.Frame frame){
-        if(frame.capture==null||!ObservationCaptureEvidence.NATIVE_AX.equals(frame.captureKind)
-                ||!ObservationCaptureEvidence.NATIVE_AX.equals(frame.capture.kind))return null;
-        Map<String,Object> census=frame.capture.sealedNativeAxCensus();
+        Map<String,Object> census=sealedProductCensus(frame);if(census==null)return null;
         if(!"hidden".equals(census.get("ime_visibility"))||!(census.get("nodes") instanceof List))return null;
         Map<String,Map<?,?>> raw=new LinkedHashMap<String,Map<?,?>>();
         for(Object value:(List<?>)census.get("nodes")){
@@ -535,10 +549,8 @@ final class NativeXiaomiProductPage {
      * and all existing Session/fresh-action checks. */
     private static Map<String,Object> sealedDirectCardMembership(NativeAppEvidence.Frame frame,
             NativeAppEvidence.Node model,NativeAppEvidence.Node card){
-        if(frame.capture==null||!ObservationCaptureEvidence.NATIVE_AX.equals(frame.captureKind)
-                ||!ObservationCaptureEvidence.NATIVE_AX.equals(frame.capture.kind)
-                ||!"0/1".equals(parent(card.path))||!model.path.equals(card.path+"/0"))return null;
-        Map<String,Object> census=frame.capture.sealedNativeAxCensus();
+        if(!"0/1".equals(parent(card.path))||!model.path.equals(card.path+"/0"))return null;
+        Map<String,Object> census=sealedProductCensus(frame);if(census==null)return null;
         if(!"hidden".equals(census.get("ime_visibility")))return null;
         Object rowsValue=census.get("nodes");if(!(rowsValue instanceof List))return null;
         Map<String,Map<?,?>> raw=new LinkedHashMap<String,Map<?,?>>();
@@ -619,7 +631,12 @@ final class NativeXiaomiProductPage {
         for(String path:raw.keySet())if(under(path,card.path))descendants++;
         if(descendants!=12)return null;
         Map<String,Object> proof=map();proof.put("shape","sealed_native_ax_direct_text_card_v1");
-        proof.put("sealed_receipt_sha256",frame.capture.receiptSha256);
+        proof.put("sealed_receipt_sha256",sealedProductReceiptSha(frame));
+        if(frame.pixelNativeCensus!=null){
+            proof.put("shape","sealed_pixel_native_direct_text_card_v1");
+            proof.put("capture_kind",ObservationCaptureEvidence.PIXELS);
+            proof.put("native_ax_capture_claimed",false);
+        }
         proof.put("original_capture_elapsed_ms",frame.capturedElapsedMs);
         proof.put("complete_raw_nodes",raw.size());proof.put("retained_nodes",frame.nodes.size());
         proof.put("card_path",card.path);proof.put("complete_direct_child_paths",childPaths);

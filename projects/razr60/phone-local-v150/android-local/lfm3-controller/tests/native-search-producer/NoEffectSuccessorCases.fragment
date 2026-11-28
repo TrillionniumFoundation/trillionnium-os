@@ -663,10 +663,14 @@
                 check(!f.base.journalNames.contains("native-search-no-effect-retirement-01.json")&&!f.base.journalNames.contains("native-search-navigation-attempt-02.json"),"FIRST_POST_D never escapes into the model-successor branch");
             }
         });
-        one("first_post_D_actual_LTC_unstable_new_D_has_no_second_model",()->{
+        for(int finalEvent=0;finalEvent<2;finalEvent++){final boolean unstable=finalEvent==1;
+        one(unstable?"first_post_D_actual_LTC_unstable_final_E_has_no_second_model":"first_post_D_actual_LTC_quiet_final_E_uses_one_model",()->{
             HeptaAccessibilityService s=new HeptaAccessibilityService();NativeSearchNoEffectControllerHost controller=new NativeSearchNoEffectControllerHost(s);
             try(Fixture f=s.new Fixture(controller)){
                 controller.bind(f);final Graph[] eventGraph={null};final int[] events={0};
+                // The two original rejected D graphs remain real. A third event during
+                // the new E read exercises the original no-second-model terminal rule.
+                f.graphHook=()->{if(unstable&&f.graphReads==7){events[0]++;successorEvent(s,3);}};
                 controller.beforeModel=n->{if(n==1)SystemClock.beforeRead=()->{
                     SearchActionWork w=s.activeSearchAction;
                     if(w!=null&&w.latestGraph!=null&&w.latestGraph!=eventGraph[0]
@@ -676,12 +680,22 @@
                     }
                 };};
                 Throwable failure=pumpController(controller,f);
-                check(events[0]==2&&f.graphReads==6,"separate real Graph objects receive the original and replacement post-D events");
-                check(failure!=null&&controller.modelCalls==1&&f.effects==0&&s.taskObservationAdmissions==1&&controller.oldAxCalls==0,"unstable replacement is terminal without a second or third model and without an effect");
-                check(new File(f.directory,"step-01-action.json").isFile()&&!new File(f.directory,"step-02-action.json").exists(),"only the genuine failed same-intent receipt is recorded");
-                check(!f.base.journalNames.contains("native-search-no-effect-retirement-01.json")&&!f.base.journalNames.contains("native-search-navigation-attempt-02.json"),"permanent repair selection blocks the old successor even after drain");
+                check(events[0]==(unstable?3:2)&&f.graphReads==7,"two actual rejected D graphs and one separately counted E read");
+                check(controller.modelCalls==1&&s.taskObservationAdmissions==1,"E cannot acquire a second model or planning admission");
+                if(unstable)check(failure!=null&&f.effects==0&&controller.oldAxCalls==0,"an event during E remains terminal without effect or another model");
+                else check(failure==null&&f.effects==1&&controller.completedSteps==1&&controller.oldAxCalls==1,"quiet complete E permits the original one-step navigation and ordinary AX handoff");
+                JSONObject first=new JSONObject(new String(Files.readAllBytes(new File(f.directory,"step-01-action.json").toPath()),StandardCharsets.UTF_8));
+                check(first.getBoolean("accepted")==!unstable&&first.getBoolean("dispatched")==!unstable
+                        &&!new File(f.directory,"step-02-action.json").exists(),"only the genuine same-intent result is recorded");
+                JSONObject evidence=first.getJSONObject("action_execution").getJSONObject("native_search_execution");
+                check(evidence.getInt("complete_census_resamples")==1&&evidence.getInt("current_C_plus_final_target_reads")==3,
+                        "one original replacement and one explicit E share the old read allowance");
+                if(!unstable)check(evidence.getJSONObject("final_target_census").getBoolean("dispatch_reference_claimed")
+                        &&evidence.getJSONObject("final_target_census").getBoolean("original_C_D_graphs_closed"),"successful LTC consumes E only after recycling C/D");
+                check(!f.base.journalNames.contains("native-search-no-effect-retirement-01.json")&&!f.base.journalNames.contains("native-search-navigation-attempt-02.json"),"permanent repair selection still blocks the old model-successor path");
             }
-        });
+        });}
+
         one("post_refresh_typed_content_same_attempt_new_CD_effect_once",()->{
             HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
                 NativeSearchSession.Attempt attempt=f.intent();long chain=f.base.search.chainDeadlineElapsed,deadline=attempt.deadlineElapsed;

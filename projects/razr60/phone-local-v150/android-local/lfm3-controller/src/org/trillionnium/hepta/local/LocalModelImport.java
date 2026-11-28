@@ -104,10 +104,29 @@ final class LocalModelImport implements AutoCloseable {
         try{
             requireOwner(request);quiet(samples);
             File files=RuntimeConfigTransaction.contextFiles(app);
-            LocalModelImportFile.recover(files,id->LocalModelImportAsset.named(id).pin);
+            LocalModelImportFile.recover(files,LocalModelImportFile::recoveryPin);
             requireOwner(request);
             ModelImportStream.Cancellation cancelled=()->closed||request.cancelled.get();
-            if(LocalModelImportFile.ready(files,request.asset.pin,cancelled)){
+            if(request.asset.bundle){
+                final long[] lastUpdate={0};
+                // The provider is closed before the reservation can be released.
+                try(InputStream input=source.open(request.uri)){
+                    if(input==null)throw new IOException("无法读取所选模型包");
+                    LocalModelImportBundle.copy(files,input,cancelled,(copied,total)->{
+                        long now=SystemClock.elapsedRealtime();
+                        if(now-lastUpdate[0]<500&&copied!=total)return;
+                        lastUpdate[0]=now;
+                        final long percent=copied*100/total;
+                        main.post(()->{if(active==request&&!request.cancelled.get()){
+                            state="正在导入 "+request.asset.label+" · "+percent+"%";publish();
+                        }});
+                    },()->{
+                        requireOwner(request);quiet(samples);request.lease.previous.source.unchanged();
+                    });
+                }
+                requireOwner(request);quiet(samples);request.lease.previous.source.unchanged();
+                message=request.asset.label+" 已就绪。模型选择保持不变；可在“本地模型设置”中手动选择使用。";
+            }else if(LocalModelImportFile.ready(files,request.asset.pin,cancelled)){
                 message=request.asset.label+" 已就绪，保留已有文件。";
             }else{
                 stage=LocalModelImportFile.begin(files,request.asset.pin);

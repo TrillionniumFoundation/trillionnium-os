@@ -59,6 +59,10 @@ def build(source,ndk,libs,out):
     vision_receipt=json.loads((out/'vision-init-order-host/RESULT.json').read_text())
     if vision_receipt.get('passed') is not True or vision_receipt.get('result',{}).get('cases')!=5 or vision_receipt.get('result',{}).get('checks')!=23:
         raise ValueError('vision initialization lifecycle host regression did not pass')
+    run([sys.executable,'-B',source/'tools/test_opencl_lifecycle.py','--out',out/'opencl-lifecycle-host'],out,'opencl-lifecycle-host')
+    opencl_receipt=json.loads((out/'opencl-lifecycle-host/RESULT.json').read_text())
+    if opencl_receipt.get('passed') is not True or opencl_receipt.get('result',{}).get('cases')!=13 or opencl_receipt.get('result',{}).get('checks')!=169:
+        raise ValueError('explicit OpenCL backend initialization/teardown host regression did not pass')
     native=source/'native';obj=out/'generation-bridge.o';target=out/'libhepta_local_vlm_runner.so'
     flags=['-O2','-fPIE','-Wall','-Wextra','-Werror','-fvisibility=hidden',
         '-ffile-prefix-map='+str(source)+'=hepta-vlm-worker']
@@ -111,7 +115,8 @@ def build(source,ndk,libs,out):
     if sdk_unresolved:raise ValueError('undefined SDK/C++ ABI closure differs: '+json.dumps(sdk_unresolved))
     required=['mtmd_tokenize_from_parts','mtmd_helper_get_n_tokens','mtmd_helper_get_n_pos','mtmd_helper_eval_chunks',
         'llama_sampler_init_grammar','llama_model_load_from_file','mtmd_init_from_file',
-        'ggml_backend_reg_by_name','ggml_backend_reg_name','ggml_backend_dev_backend_reg']
+        'ggml_backend_reg_by_name','ggml_backend_reg_name','ggml_backend_dev_backend_reg',
+        'ggml_backend_dev_init','ggml_backend_get_device','ggml_backend_free']
     imports=inspected[target.name]['imports']
     if any(x not in imports for x in required):raise ValueError('required direct API import missing')
     forbidden={'ggml_backend_load','ggml_backend_load_all','ggml_backend_load_all_from_path',
@@ -139,6 +144,8 @@ def build(source,ndk,libs,out):
         'linked_backend_host_receipt_sha256':sha(out/'linked-backends-host/RESULT.json'),
         'vision_init_order_host_cases':5,'vision_init_order_host_checks':23,
         'vision_init_order_host_receipt_sha256':sha(out/'vision-init-order-host/RESULT.json'),
+        'opencl_lifecycle_host_cases':13,'opencl_lifecycle_host_checks':169,
+        'opencl_lifecycle_host_receipt_sha256':sha(out/'opencl-lifecycle-host/RESULT.json'),
         'worker':{'path':str(target),'bytes':target.stat().st_size,'sha256':sha(target)},
         'elapsed_seconds':time.monotonic()-began,'android_executed':False,'phone_contacted':False,
         'model_inference_performed':False,'ordinary_app_qualified':False,'dispatcher_connected':False}
