@@ -4,7 +4,7 @@
   "first_post_D_second_unknown_event_refused",
   "first_post_D_second_boundary_event_refused",
   "first_post_D_second_untyped_event_refused",
-  "first_post_D_second_content_event_refused",
+  "first_post_D_second_content_requires_actual_E",
   "first_post_D_initial_unknown_cannot_issue_proof",
   "first_post_D_initial_boundary_cannot_issue_proof",
   "first_post_D_initial_untyped_cannot_issue_proof",

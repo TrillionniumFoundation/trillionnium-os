@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.mobi047.control-pipe-derivation.v1",
+  "sources": {
+    "Mobi047ProcessSession.java": {
+      "original_sha256": "2cf6eead2d90b997c2a07f7e15f628be7e09ed7e95014f150ca1a3d6e7ac8801",
+      "new_sha256": "3ef8cb60173c41df90865835dad78eaaa9fe7c9df843175b509ebdbfc2deb8a4",
+      "bytes": 11123,
+      "complete_inverse": true,
+      "changes": [
+        [
+          "    private final OutputStream input,trace;",
+          "    private final OutputStream input,trace;\n    private final InputStream controlOutput;"
+        ],
+        [
+          "        Mobi047Contract.need(process!=null&&task!=null&&cancellation!=null&&trace!=null&&guard!=null,\"held original worker/control trace and live guard required\");",
+          "        this(process,task,cancellation,trace,guard,process==null?null:process.getInputStream());\n    }\n    Mobi047ProcessSession(Process process,Mobi047Contract.Task task,OwnedWorkerCancellation cancellation,\n            OutputStream trace,Guard guard,InputStream controlOutput){\n        Mobi047Contract.need(process!=null&&task!=null&&cancellation!=null&&trace!=null&&guard!=null&&controlOutput!=null,\"held original worker/control trace and live guard required\");"
+        ],
+        [
+          "this.trace=trace;this.guard=guard;",
+          "this.trace=trace;this.guard=guard;this.controlOutput=controlOutput;"
+        ],
+        [
+          "try(InputStream output=process.getInputStream();OutputStream audit=trace){",
+          "try(InputStream output=controlOutput;OutputStream audit=trace){"
+        ],
+        [
+          "throw new IOException(\"complete durable native control stream not observed\");",
+          "throw new IOException(\"complete durable native control stream not observed: \"+String.valueOf(readerFailure.get()));"
+        ]
+      ]
+    },
+    "Mobi047InferenceAdapter.java": {
+      "original_sha256": "6e82af10731e2e1c17dd5e4b9db58aba1df7ecda10fc00f4e01759a4f72c163c",
+      "new_sha256": "039320ee2b7276b2416019d09fd5637637385b75facf5fef4429e621ec394bf7",
+      "bytes": 43559,
+      "complete_inverse": true,
+      "changes": [
+        [
+          "import java.io.IOException;",
+          "import java.io.IOException;\nimport java.io.InputStream;"
+        ],
+        [
+          "        current(round);value.parent.verify();verifyAssets(value);\n        value.process=builder.start();value.cancellation.attach(value.process,value.generation,value.taskId);value.lease.attach(value.process,value.cancellation);\n        value.session=new Mobi047ProcessSession(value.process,value.protocol,value.cancellation,new FileOutputStream(stdout,false),",
+          "        try(Mobi047ControlPipe controlPipe=new Mobi047ControlPipe(value.protocol)){\n            controlPipe.redirect(builder);\n            current(round);value.parent.verify();verifyAssets(value);\n            value.process=builder.start();value.cancellation.attach(value.process,value.generation,value.taskId);value.lease.attach(value.process,value.cancellation);\n            InputStream controlInput=controlPipe.reader(builder,value.process,value.protocol);boolean transferred=false;\n            try{\n                value.session=new Mobi047ProcessSession(value.process,value.protocol,value.cancellation,new FileOutputStream(stdout,false),"
+        ],
+        [
+          "                }});\n        value.session.ready(round.deadline",
+          "                }},controlInput);transferred=true;\n            }finally{if(!transferred)controlInput.close();}\n        }\n        value.session.ready(round.deadline"
+        ]
+      ]
+    }
+  },
+  "owned_worker_cancellation_unchanged": "67671d017c7059121afafb2c1f986103f02c7fbece09ee6a1f3f8c6017639f2d",
+  "native_worker_unchanged": "77fa310df9dc7213b8707c1c1126f5824b29d2cca66d62533ed0300ca53acddd",
+  "phone_operations": 0
+}

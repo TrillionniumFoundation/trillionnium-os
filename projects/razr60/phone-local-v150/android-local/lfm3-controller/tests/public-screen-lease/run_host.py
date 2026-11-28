@@ -16,11 +16,29 @@ def main():
     failure_helper=source/'tests/profile-failure-snapshot/run_host.py'
     failure_base=failure_helper.with_name('before-failure-snapshot-broker.inc')
     failure_raw=failure_helper.read_bytes()
-    if (len(failure_raw),hashlib.sha256(failure_raw).hexdigest())!=(35625,'53118d3e2882ee9c73b2a7f295ea37baa6c6dcfa9e2dca372c787d4f01f79007'):
+    if (len(failure_raw),hashlib.sha256(failure_raw).hexdigest())!=(37345,'99b21e559a36d8ee740046b8c29f34e14e1cd4d561d9393c59562ff44b66fab8'):
         raise RuntimeError('fixed failure-snapshot predecessor helper required')
     failure_spec=importlib.util.spec_from_file_location('screen_failure_snapshot_predecessor',failure_helper)
     failure=importlib.util.module_from_spec(failure_spec);failure_spec.loader.exec_module(failure)
-    failure_proof=failure.failure_snapshot_predecessor((bg/'BackgroundDisplayBroker.java').read_bytes())
+    # Restore only the reviewed Back diagnostic for historical assertions.
+    # Actual compilation and all current lifecycle predicates still use current bytes.
+    back_helper=source/'tests/profile-back-diagnostics/broker_predecessor.py'
+    back_raw=back_helper.read_bytes()
+    if (len(back_raw),hashlib.sha256(back_raw).hexdigest())!=(7259, 'e06c5ffc4b13bd33f8ef6ffa2c81fa53587a264e2322b4cc59820b22b91ae646'):
+        raise RuntimeError('fixed Back-diagnostic predecessor helper required')
+    back_spec=importlib.util.spec_from_file_location('screen_back_diagnostic_predecessor',back_helper)
+    back=importlib.util.module_from_spec(back_spec);back_spec.loader.exec_module(back)
+    # Bind the Notes-only evolution before the unchanged historical proof chain.
+    # Every compiled fragment and lifecycle predicate still uses current source.
+    notes_helper=source/'tests/managed-profile-notes/production_predecessor.py'
+    notes_data=notes_helper.with_name('production-predecessor.json')
+    if hashlib.sha256(notes_helper.read_bytes()).hexdigest()!='648dd4401c53385ca80ac33e79434ef255028e5d3207eaa128d64733a78ca767':
+        raise RuntimeError('fixed managed Notes predecessor helper required')
+    notes_spec=importlib.util.spec_from_file_location('managed_notes_predecessor',notes_helper)
+    notes=importlib.util.module_from_spec(notes_spec);notes_spec.loader.exec_module(notes)
+    back_proof=back.predecessor(notes.predecessor(
+        'src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java',(bg/'BackgroundDisplayBroker.java').read_bytes()))
+    failure_proof=failure.failure_snapshot_predecessor(back_proof)
     phase_helper=source/'tests/profile-cleanup-settle/protected_cleanup_phase.py'
     phase_data=phase_helper.with_name('production-predecessor.json')
     if hashlib.sha256(phase_helper.read_bytes()).hexdigest()!='a48c11798f672654823b2cf6dd9f19d31d7ea1a20f1d69b488eb1a4e4019a8d2':
@@ -156,7 +174,7 @@ final class PublicScreenInitializationFixture {
     files=[bg/'PublicOwnGroupScreenLease.java',source/'tests/public-screen-lease/PublicOwnGroupScreenLeaseHostTest.java',
            source/'tests/public-screen-lease/PublicOwnGroupInitialScreenHostTest.java',initialization]
     files.append(fixture)
-    inputs=files+[bg/'BackgroundDisplayBroker.java',bg/'PublicOwnGroupFramework.java',pathlib.Path(__file__).resolve(),phase_helper,phase_data,failure_helper,failure_base]
+    inputs=files+[bg/'BackgroundDisplayBroker.java',bg/'PublicOwnGroupFramework.java',pathlib.Path(__file__).resolve(),phase_helper,phase_data,failure_helper,failure_base,back_helper,notes_helper,notes_data]
     def pin(p):
         data=p.read_bytes();return {'path':str(p),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
     before=[pin(p) for p in inputs]
@@ -183,6 +201,9 @@ final class PublicScreenInitializationFixture {
         'actual_verified_release_preserved_before_failure_decision':True,
         'cleanup_phase_runtime_covered_by_separate_gate':True,
         'failure_snapshot_whole_predecessor_sha256':hashlib.sha256(failure_proof).hexdigest(),
+        'back_diagnostic_whole_predecessor_sha256':hashlib.sha256(back_proof).hexdigest(),
+        'back_inverse_before_failure_snapshot_inverse':True,
+        'back_projection_compiled':False,
         'failure_snapshot_inverse_before_original_phase_inverse':True}
     for name,argv in commands:
         started=time.monotonic();result=subprocess.run(argv,capture_output=True,timeout=30)

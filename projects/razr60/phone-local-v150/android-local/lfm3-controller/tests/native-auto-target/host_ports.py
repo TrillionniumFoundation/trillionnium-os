@@ -128,7 +128,7 @@ final class MainActivity extends Activity implements LocalModelSettings.Listener
  final Port backgroundPermission=new Port(),modelImport=new Port();boolean profileCatalogueLoading,accessibilityUiStarted=true;
  Widget taskInput=new Widget(),taskState=new Widget(),backgroundMode=new Widget(),automaticTargetMode=new Widget(),startTask=new Widget(),pickAutomaticTargets=new Widget(),pickAutomaticInstance=new Widget(),backgroundChoiceState=new Widget(),backgroundInitialLabel=new Widget(),initialBackgroundApp=new Widget();
  BackgroundAutoTargetPreferences.Snapshot automaticTargets;BackgroundAutoTargetResolver.Resolution automaticResolution;
- String automaticTargetsError,automaticInstanceChoice,automaticStartFeedback,backgroundModePreferenceError;long automaticUiEpoch;AutomaticStart automaticStartPending,automaticReadyStart;
+ String automaticTargetsError,automaticInstanceChoice,automaticStartFeedback,automaticStartDiagnostics,backgroundModePreferenceError;long automaticUiEpoch;AutomaticStart automaticStartPending,automaticReadyStart;
  QualificationScope.Launch scopeLaunch=QualificationScope.Launch.normal();String scopeLaunchError;
  java.util.Set<String> backgroundPackages=new java.util.TreeSet<String>();BackgroundUiPreferences.Selection manual;boolean manualProfile,manualPersonal;
  HeptaAccessibilityService profilePermissionService;final Runnable accessibilityConnectionChanged=()->{};final Object profilePermissionChanged=new Object();

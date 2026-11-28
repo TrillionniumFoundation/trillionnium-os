@@ -1,3 +1,15 @@
+# Hepta v80: public source increment
+
+This tree contains the reviewed source increment through versionCode 80 /
+`0.80.0-local-agent-fixes`. Start with [PUBLIC-SOURCE-80.md](PUBLIC-SOURCE-80.md)
+for changes, selected synthetic regressions and the explicit missing-input
+boundary. [PUBLIC-BUILD.md](PUBLIC-BUILD.md) describes the current GenieX 0.12
+build dependencies. This source publication is not a full-suite, APK or phone
+qualification. Historical sections below retain their original versions and
+must not be read as the current capability or validation status.
+
+## Historical documentation retained from the public base
+
 # Hepta v58 candidate: flight stability and asynchronous background control
 
 This candidate preserves the installed flight-stability implementation while

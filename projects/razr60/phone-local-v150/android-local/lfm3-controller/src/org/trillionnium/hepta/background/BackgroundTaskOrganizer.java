@@ -127,6 +127,27 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
                 ||copy.getLaunchDisplayId()!=display)throw new IOException("PROFILE_LAUNCH_OPTIONS_MISMATCH");
     }
 
+    /** Standard Notes editor within the retained profile root and original leaf only.
+     * Android may fall through when a launchTaskId disappears; retaining the real
+     * root token keeps root selection bound as well. The owner rechecks the leaf
+     * after this options-only operation and after the framework launch returns. */
+    void bindProfileNotesLeaf(ActivityOptions destination,Object root,Object cookie,int leafId)throws Exception{
+        activeCheck.check();
+        if(destination==null||root==null||cookie==null||leafId<=0||destination.getLaunchDisplayId()!=display)
+            throw new IOException("PROFILE_NOTES_LAUNCH_OPTIONS_CHANGED");
+        setRoot.invoke(destination,wrapper(root));setCookie.invoke(destination,(IBinder)cookie);
+        ActivityOptions.class.getMethod("setLaunchTaskId",int.class).invoke(destination,leafId);
+        ActivityOptions copy=(ActivityOptions)ActivityOptions.class.getMethod("fromBundle",android.os.Bundle.class)
+                .invoke(null,destination.toBundle());
+        Object actualRoot=ActivityOptions.class.getMethod("getLaunchRootTask").invoke(copy);
+        Object actualCookie=ActivityOptions.class.getMethod("getLaunchCookie").invoke(copy);
+        Object actualTask=ActivityOptions.class.getMethod("getLaunchTaskId").invoke(copy);
+        if(actualRoot==null||!root.equals(tokenBinder.invoke(actualRoot))||!cookie.equals(actualCookie)
+                ||!Integer.valueOf(leafId).equals(actualTask)||copy.getLaunchDisplayId()!=display)
+            throw new IOException("PROFILE_NOTES_LAUNCH_OPTIONS_CHANGED");
+        activeCheck.check();
+    }
+
     /** Strict parallel arrays from RootTaskInfo, including every actual child user. */
     static ProfileTaskPolicy.Snapshot profileSnapshot(Object activityTasks)throws Exception{
         Object raw=Class.forName("android.app.IActivityTaskManager").getMethod("getAllRootTaskInfos").invoke(activityTasks);

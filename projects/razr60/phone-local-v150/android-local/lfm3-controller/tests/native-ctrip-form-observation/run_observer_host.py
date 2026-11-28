@@ -66,7 +66,7 @@ JAVA=['NativeXiaomiSearchInputObservation.java', 'ObservationCaptureEvidence.jav
       'NativeAppGoal.java','NativeCtripFormObservation.java']
 READ=['HeptaAccessibilityService.java','PhoneObservation.java','NativeAppEvidence.java','NativeCtripFlightPage.java']
 PROFILE=Path('src/org/trillionnium/hepta/background')
-PROFILE_NAMES=['ProfileIdentity.java','ProfileTarget.java','WindowOwnership.java']
+PROFILE_NAMES=['ProfileIdentity.java','ProfileTarget.java', 'ProfileNotesTarget.java','WindowOwnership.java']
 def module(path,name):
     spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 def once(text,old,new):
@@ -230,6 +230,12 @@ def pixel_guarded_member_predecessor(anchor, raw, h):
 
 def generate(source,output,h):
     service=(source/PKG/'HeptaAccessibilityService.java').read_text()
+    home_proof_path=source/'tests/native-ctrip-home-observation/protected_home.py'
+    home_proof=runpy.run_path(str(home_proof_path))
+    # Existing complete predecessor proofs still run on the exact pre-HOME copy.
+    # Every generated/compiled production section below continues to use service.
+    form_proof_service,form_evidence_proof=h.ordinary_form_evidence_predecessor(service)
+    proof_service=home_proof['source_predecessor'](form_proof_service)
     evidence=(source/PKG/'NativeAppEvidence.java').read_text()
     phone=(source/PKG/'PhoneObservation.java').read_text()
     page=(source/PKG/'NativeCtripFlightPage.java').read_text()
@@ -287,7 +293,11 @@ def generate(source,output,h):
       'cancellation_pending':h.section(service,'    boolean nativeCancellationWorkPending()','    boolean requestNativeCancellation('),
       'background_lock':h.section(service,'    private boolean locked(BackgroundSession background)','    private int rotation('),
       'observation':h.section(service,'    /** Each observation owns','    synchronized void bindQualificationScope('),
-      'form_pair':h.body(service,'    private Map<String,Object> nativeCtripFormPair(ObservationRequest request,CaptureIdentity identity,Graph after){'),
+      'form_pair':h.body(service,'    private Map<String,Object> nativeCtripFormPair(ObservationRequest request,CaptureIdentity identity,Graph after,ObservationProduct product,boolean publication){'),
+      'ordinary_form_retain':h.body(service,'    private void retainOrdinaryCtripFormCensuses('),
+      'ordinary_form_census':h.body(service,'    private static Map<String,Object> ordinaryCtripFormCensus('),
+      'ordinary_form_json':h.body(service,'    private static Object ordinaryCtripFormJson('),
+      'ordinary_form_history':h.body(service,'    private static Map<String,Object> ordinaryCtripFormHistory('),
       'form_snapshot':h.body(service,'    private NativeActionSnapshotCheck.Snapshot nativeCtripFormSnapshot(ObservationRequest request,Graph graph,ProfileTarget target){'),
       'ctrip_diagnostic_mark':h.body(service,'    private static List<Long> ctripDiagnosticMark('),
       'ctrip_saved_gate':h.body(service,'    private static Map<String,Object> ctripSavedGraphGate('),
@@ -326,7 +336,8 @@ def generate(source,output,h):
     protected={}
     for anchor,expected in BASELINE_BODY_SHA256.items():
         raw=h.body(service,anchor);actual=h.sha(raw.encode())
-        proof,form_sampling_inverse=form_sampling_body_predecessor(service,anchor,pixel_guarded_member_predecessor(anchor,raw,h),h)
+        proof_raw=h.body(proof_service,anchor)
+        proof,form_sampling_inverse=form_sampling_body_predecessor(proof_service,anchor,pixel_guarded_member_predecessor(anchor,proof_raw,h),h)
         if child_proof is not None and anchor=='    private void acceptScreenshot(ObservationRequest request,ObservationProduct product,boolean retry,String error){':
             proof=child_proof['accept_predecessor'](proof.encode()).decode()
         # Reverse only the reviewed Xiaomi original-literal type guard for the
@@ -402,10 +413,22 @@ def generate(source,output,h):
             if h.sha(prior)!=r32_provider_pins[name]:raise RuntimeError('calendar minimum reader must reverse to R32 provider')
             protected_files[name]=actual
             continue
-        if name=='NativeAppGoal.java' and actual=='fbdd7688e6cb0582001d6f1d5142437be0dd8c25a0d98102b8c0f7023baedd81':
+        goal_qualified=current
+        detail_scroll_goal_inverse=None
+        if name=='NativeAppGoal.java' and actual=='1b2210563630e870ac3e8a54cd55cba9db0ccd5baae1b56d5b3dbb14864aa7e0':
+            if len(current)!=24849:raise RuntimeError('exact detail-scroll OWNER source required')
+            goal_text=current.decode()
+            goal_text=once(goal_text,'    private static final Set<String> MANUAL_DETAIL_DISCLOSURE_TOOLS = Collections.unmodifiableSet(new TreeSet<String>(\n            Arrays.asList("open","click","type","scroll","back","wait","done")));\n','')
+            goal_text=once(goal_text,'        recognition = form; toolCeiling = preview==null?QUERY_TOOLS\n                : "complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(form)\n                    ?MANUAL_DETAIL_DISCLOSURE_TOOLS:PREVIEW_READ_TOOLS;\n','        recognition = form; toolCeiling = preview==null?QUERY_TOOLS:PREVIEW_READ_TOOLS;\n')
+            goal_qualified=goal_text.encode()
+            if len(goal_qualified)!=24497 or h.sha(goal_qualified)!='fbdd7688e6cb0582001d6f1d5142437be0dd8c25a0d98102b8c0f7023baedd81':
+                raise RuntimeError('complete original manual OWNER inverse required')
+            detail_scroll_goal_inverse={'current_sha256':actual,'predecessor_sha256':h.sha(goal_qualified),
+                'proof_copy_only':True,'actual_compilation_uses_current_source':True,'inverse_operations':2}
+        if name=='NativeAppGoal.java' and h.sha(goal_qualified)=='fbdd7688e6cb0582001d6f1d5142437be0dd8c25a0d98102b8c0f7023baedd81':
             # Proof-only removal of the two complete manual-owner additions.
             # The actual current Goal remains in JAVA and the strict compiler list.
-            proof=current.decode()
+            proof=goal_qualified.decode()
             for inserted in MANUAL_GOAL_INSERTIONS:proof=once(proof,inserted,'')
             if len(proof.encode())!=23763 or h.sha(proof.encode())!='65c87f6254ac109223ddb643f0ef7dd9763c5690414b7ccb8a50e4bc921c6447':
                 raise RuntimeError('manual OWNER must reverse to complete reviewed read-only OWNER')
@@ -415,7 +438,7 @@ def generate(source,output,h):
             prior=runpy.run_path(str(helper))['predecessor'](proof.encode())
             if len(prior)!=21582 or h.sha(prior)!='9f823e54fee2862e390df6b86d7a2fc9a02d463c073159dc6f38d6c3a31cb5c4':
                 raise RuntimeError('complete preceding OWNER source required')
-            manual_owner_inverse={'current_sha256':actual,'read_only_owner_sha256':h.sha(proof.encode()),
+            manual_owner_inverse={'current_sha256':actual,'detail_scroll_goal_inverse':detail_scroll_goal_inverse,'read_only_owner_sha256':h.sha(proof.encode()),
                 'predecessor_sha256':h.sha(prior),'helper':h.meta(helper),
                 'insertion_sha256':[h.sha(value.encode()) for value in MANUAL_GOAL_INSERTIONS],
                 'proof_copy_only':True,'actual_compilation_uses_current_source':True}
@@ -524,8 +547,17 @@ def generate(source,output,h):
     template=once(template,'        expect(!isMain(),"hash on main");if(hashHook!=null)hashHook.run();MessageDigest digest=MessageDigest.getInstance("SHA-256");\n        digest.update(Files.readAllBytes(file.toPath()));return Arrays.toString(digest.digest());',
                   '        expect(!isMain(),"hash on main");\n        if(file.getName().endsWith("-form-history.json")){if(formHistoryHashHook!=null)formHistoryHashHook.run();}\n        else if(hashHook!=null)hashHook.run();return sha(Files.readAllBytes(file.toPath()));')
 
-    template=once(template,'        JSONObject(String raw){throw new AssertionError("observer scheduling fixture cannot construct Selection provenance");}',
-                  '        JSONObject(){value=new org.json.JSONObject();}\n        JSONObject put(String key,Object object)throws JSONException{value.put(key,object);return this;}\n        JSONObject(String raw)throws JSONException{value=new org.json.JSONObject(raw);}')
+    old_json_type=h.body(template,'    static final class JSONObject {')
+    current_json_port='    // JSON type port delegates to the same strict JSON library, including nested objects/null.\n    static final class JSONObject extends org.json.JSONObject {\n        JSONObject(Map<?,?> map){super(map);}\n        JSONObject(){super();}\n        JSONObject(String raw)throws JSONException{super(raw);}\n        @Override public JSONObject put(String key,Object value)throws JSONException{\n            super.put(key,value);return this;\n        }\n        @Override public JSONObject put(String key,boolean value)throws JSONException{\n            super.put(key,value);return this;\n        }\n        @Override public JSONObject put(String key,int value)throws JSONException{\n            super.put(key,value);return this;\n        }\n        @Override public JSONObject put(String key,long value)throws JSONException{\n            super.put(key,value);return this;\n        }\n    }'
+    template=once(template,old_json_type,current_json_port)
+    # Read-only fields already supplied to the original PhoneObservation IO constructor.
+    # This adds no read identity, Graph, permit, clock sample or action authority.
+    template=once(template,'        final String id;final File path;final long capturedElapsedMillis;final Object collectionStats;',
+        '        final String id;final File path;final long capturedElapsedMillis;final Object collectionStats;\n'
+        '        final String screenshotSha256,treeSha256,packageName,backgroundGeneration;final int windowId;')
+    template=once(template,'            this.captureEvidence=captureEvidence;\n',
+        '            this.captureEvidence=captureEvidence;\n'
+        '            screenshotSha256=hash;treeSha256=digest;packageName=pkg;backgroundGeneration=generation;windowId=window;\n')
     template=once(template,'    Object taskScope,taskAuthorization,taskNotesPhase,taskCalculatorInput,taskSubmitAttempts,taskFixedIntentAttempts,appDiscovery;Runnable stopListener;',
                   '    Object taskScope,taskNotesPhase,taskCalculatorInput,taskSubmitAttempts,taskFixedIntentAttempts,appDiscovery;Runnable stopListener;\n    AuthorizationGate taskAuthorization;')
     template=once(template,'try{if(readHook!=null)readHook.read(graph,n);budget.check();graph.readCompletedElapsedMs=SystemClock.now;return graph;}',
@@ -533,7 +565,7 @@ def generate(source,output,h):
     if child_proof is None or 'DIAGNOSTIC_PORTS' not in child_proof:raise RuntimeError('exact coherent diagnostic template proof required')
     template=once(template,child_proof['DIAGNOSTIC_PORTS'],'')
     template=once(template,'    private Map<String,Object> nativeCtripFormPair(ObservationRequest request,CaptureIdentity identity,Graph after){return null;}',
-                  '\n'.join(parts[k] for k in ('form_pair','form_snapshot','ctrip_diagnostic_mark','ctrip_saved_gate','ctrip_form_gate')))
+                  '\n'.join(parts[k] for k in ('form_pair','form_snapshot','ctrip_diagnostic_mark','ctrip_saved_gate','ctrip_form_gate','ordinary_form_retain','ordinary_form_census','ordinary_form_json','ordinary_form_history')))
     template=once(template,'    private static FrozenObservationWindow frozenObservationWindow(Graph graph){return null;}',
                   parts['frozen_factory']+'\n'+parts['complete_native'])
     fake=h.body(template,'    private FrozenObservationWindow readFrozenObservationWindow(ObservationRequest request,CaptureIdentity identity){')
@@ -571,6 +603,13 @@ def generate(source,output,h):
             'original_observer_methods_and_hooks_verbatim':True,'calendar_legacy_boundary':calendar_boundary,
             'parts':{name:{'bytes':len(raw.encode()),'sha256':h.sha(raw.encode())} for name,raw in parts.items()},
             'protected_production_bodies':protected,'protected_files':protected_files,
+            'ordinary_form_evidence_proof_copy_inverse':form_evidence_proof,
+            'ordinary_form_abi':{'constructor_value_fields_only':True,
+                'json_port_before_sha256':h.sha(old_json_type.encode()),'json_port_after_sha256':h.sha(current_json_port.encode()),
+                'read_identity_or_permit_synthesized':False,'actual_four_retention_methods_compiled_verbatim':True},
+            'home_proof_copy_inverse':{'helper':h.meta(home_proof_path),
+                'delta':h.meta(home_proof_path.with_name('production-home-delta.json')),
+                'actual_current_source_compiled':True,'proof_copy_sha256':h.sha(proof_service.encode())},
             'child_identity_fixture_proof':h.meta(child_fixture) if child_proof is not None else None,
             'readonly_owner_inverse':readonly_owner_inverse,
             'manual_owner_inverse':manual_owner_inverse,
@@ -600,7 +639,9 @@ def main():
     inputs += [source/'tests/native-search-carousel-edge/protected_partial_edge.py']
     inputs += [source/'tests/native-ctrip-readonly-owner/protected_readonly_owner.py']
     inputs += [source/'tests/native-ctrip-child-identity/protected_fixture.py']
+    inputs += [source/'tests/native-ctrip-home-observation'/n for n in ('protected_home.py','production-home-delta.json')]
     inputs += h.png_sources(source)
+    inputs += h.ordinary_form_evidence_sources(source)
     before=[h.meta(p) for p in inputs];tools_before=[h.meta(p) for p in tools]
     report={'schema':'hepta.ctrip-form-observer-host.v1','all_pass':False,'stages':[],
             'source_root':str(source),'source_inputs':before,'tools_before':tools_before,

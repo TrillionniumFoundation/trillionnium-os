@@ -27,6 +27,7 @@ final class NativeSearchSession {
     void requireFreshPlanningAfterNoEffect(HeptaAccessibilityService.NativeSearchNoEffectReplanProof proof,long now){throw unavailable();}
     Offer offerAfterNoEffect(NativeSearchPlanning planning,HeptaAccessibilityService.NativeSearchNoEffectReplanProof proof,long now){throw unavailable();}
     void requireModelPlanning(DecisionGrammar grammar,long now){throw unavailable();}
+    Map<String,Object> modelObservationEvidence(DecisionGrammar grammar,long now){throw unavailable();}
     boolean freshOfferFor(Attempt original,Offer current){throw unavailable();}
     void retire(){throw unavailable();}
     boolean navigationEffectRecorded(){throw unavailable();}

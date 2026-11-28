@@ -154,7 +154,7 @@ def main():
     background = source / "src/org/trillionnium/hepta/background"
     fixture = original / "synthetic-notes-census.json"
     names = ["BrokerProtocol", "PublicPermissionControllerUi", "FixedIntentTools", "FixedIntentTarget",
-             "ProfileIdentity", "ProfileTarget", "BackgroundOwnedTaskPolicy", "BackgroundOwnedSingleTask",
+             "ProfileIdentity", "ProfileTarget", 'ProfileNotesTarget', "BackgroundOwnedTaskPolicy", "BackgroundOwnedSingleTask",
              "ProfileTaskPolicy", "PublicOwnGroupTaskFence", "PublicOwnGroupPolicy", "PublicOwnGroupPhysicalFence",
              "PublicPersonalNotesCustody", "BackgroundTaskOrganizer", "PublicPersonalNotesReader"]
     files = [background / (name + ".java") for name in names]

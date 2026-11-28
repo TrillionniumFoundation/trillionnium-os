@@ -60,7 +60,7 @@ public android.content.pm.ApplicationInfo getApplicationInfo(){return applicatio
     digest_fixture.write_text('package org.trillionnium.hepta.local;\nimport java.security.*;import java.util.*;\nfinal class HeptaAccessibilityService {\n'+digest_method+'\n}\n')
     files.append(digest_fixture)
     bg=source/'src/org/trillionnium/hepta/background'
-    names=['BrokerProtocol','FixedIntentTools','FixedIntentTarget','ProfileIdentity','ProfileTarget','BackgroundOwnedTaskPolicy',
+    names=['BrokerProtocol','FixedIntentTools','FixedIntentTarget','ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','BackgroundOwnedTaskPolicy',
            'BackgroundOwnedSingleTask','ProfileTaskPolicy','PublicOwnGroupTaskFence','PublicOwnGroupPolicy','PublicOwnGroupPhysicalFence',
            'BackgroundTaskOrganizer','PublicPermissionControllerUi']
     files += [bg/(name+'.java') for name in names]+[fixture,source/'tests/public-own-group-policy/PublicPhysicalAuditHostTest.java',

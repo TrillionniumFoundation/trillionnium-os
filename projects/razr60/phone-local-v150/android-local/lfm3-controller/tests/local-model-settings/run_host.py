@@ -14,7 +14,7 @@ def calendar_legacy_type_inputs(source, output, files, take, put):
     """Compile actual grammar with private refusing Calendar types in this old settings gate."""
     constant_source=source/"src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java"
     actual=take(constant_source)
-    constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v1",ACTION="calendar.select_date";'
+    constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
     need(actual.splitlines().count(constants)==1,"actual calendar schema/action constants required")
     owned={"NativeAppSession.java","NativeCalendarDateEnvelope.java","NativeCalendarDateIntent.java"}
     need(not owned.intersection({p.name for p in files}),"Calendar type-only copies must not shadow original compiler inputs")
@@ -118,7 +118,7 @@ def main():
         need(contracts["schema"]=="hepta.local-model-settings-case-contract.v1","case contract schema")
         need(production["schema"]=="hepta.local-model-settings-production-sources.v1","source list schema")
         names=production["sources"]
-        need(type(names)is list and len(names)==39 and len(set(names))==39,"complete 39 production inputs required")
+        need(type(names)is list and len(names)==42 and len(set(names))==42,"complete 42 production inputs including Mobi closed bundle metadata and managed Notes target required")
         actual=[]
         for name in names:
             need(type(name)is str and name.startswith("src/org/trillionnium/hepta/") and name.endswith(".java")
@@ -128,7 +128,7 @@ def main():
         fixture_paths=sorted(fixture_root.rglob("*"))
         need(not any(p.is_symlink() for p in fixture_paths),"fixture symlink")
         fixture=[p for p in fixture_paths if p.is_file()]
-        need(len(fixture)==13 and all(p.suffix==".java" for p in fixture),"exact 13 explicit boundary source files")
+        need(len(fixture)==14 and all(p.suffix==".java" for p in fixture),"exact 14 explicit boundary source files")
         tests=[test/"RuntimeConfigTransactionHostTest.java",test/"RuntimeGenerationHostTest.java",
                test/"RuntimeContextFilesHostTest.java"]
         for path in fixture+tests:take(path)

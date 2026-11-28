@@ -18,6 +18,8 @@ WORKSPACE = ROOT.parents[1]
 PACKAGE = "org.trillionnium.hepta.local"
 SOURCE = WORKSPACE / "src/org/trillionnium/hepta/local/NotesCompletionEvidence.java"
 LABELS = WORKSPACE / "src/org/trillionnium/hepta/local/ObservedTargetLabels.java"
+PROFILE_SOURCES = [WORKSPACE / "src/org/trillionnium/hepta/background" / (name + ".java")
+                   for name in ("ProfileIdentity", "ProfileTarget", "ProfileNotesTarget", "WindowOwnership")]
 CASE = ROOT / "fixtures"
 PINS = {
     "RESULT.json": "1fddf3c7cae42bf27acc36ef73e2425432deb037a25b44b5682faccac70d93a4",
@@ -235,7 +237,8 @@ def main():
         classes.mkdir()
         compile_argv = [args.java, "-m", "jdk.compiler/com.sun.tools.javac.Main", *(["--release", "8"] if args.release8 else ["-source", "8", "-target", "8"]),
                         "-Xlint:all,-options", "-Werror", "-encoding", "UTF-8", "-d", str(classes),
-                        str(SOURCE), str(LABELS), str(SOURCE.parent / "ObservedChildText.java"), str(harness)]
+                        str(SOURCE), str(LABELS), str(SOURCE.parent / "ObservedChildText.java"),
+                        *[str(path) for path in PROFILE_SOURCES], str(harness)]
         compile_result = subprocess.run(compile_argv, text=True, capture_output=True, check=True)
         run_argv = [args.java, "-cp", str(classes), PACKAGE + ".NotesCompletionEvidenceHostTest"]
         run_result = subprocess.run(run_argv, text=True, capture_output=True, check=True)
@@ -245,6 +248,8 @@ def main():
                   "java8_api_release": args.release8,
                   "java": (version.stdout + version.stderr).strip(),
                   "source": {"path": str(SOURCE), "bytes": SOURCE.stat().st_size, "sha256": sha(SOURCE.read_bytes())},
+                  "profile_dependencies": [{"path": str(path), "bytes": path.stat().st_size,
+                                            "sha256": sha(path.read_bytes())} for path in PROFILE_SOURCES],
                   "test": {"path": str(Path(__file__).resolve()), "sha256": sha(Path(__file__).read_bytes())},
                   "unchanged_dependency": {"path": str(LABELS), "sha256": sha(LABELS.read_bytes())},
                   "collector_dependency": {"path": str(SOURCE.parent / "ObservedChildText.java"),

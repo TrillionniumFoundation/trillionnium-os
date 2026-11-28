@@ -20,10 +20,21 @@ final class NativeAppDomain {
     final boolean backAllowed,resultReady,incompleteLoginReturn,incompleteOrderPreview;
     final List<String> missing;
     private final Map<String,Object> providerView,result;
+    final NativeXiaomiDetailScroll.Offer detailScroll;
 
     NativeAppDomain(NativeAppEvidence.Frame frame,String phase,Set<String> clicks,Map<String,String> edits,
             Map<String,String> purposes,boolean back,Map<String,Object> providerView,Map<String,Object> result,List<String> missing){
+        this(frame,phase,clicks,edits,purposes,back,providerView,result,missing,null);
+    }
+    NativeAppDomain(NativeAppEvidence.Frame frame,String phase,Set<String> clicks,Map<String,String> edits,
+            Map<String,String> purposes,boolean back,Map<String,Object> providerView,Map<String,Object> result,List<String> missing,
+            NativeXiaomiDetailScroll.Offer detailScroll){
         NativeAppEvidence.need(frame!=null&&phase!=null,"native action domain source required");
+        this.detailScroll=detailScroll;
+        if(detailScroll!=null)NativeAppEvidence.need(detailScroll.before==frame&&NativeXiaomiDetailScroll.PHASE.equals(phase)
+                &&clicks.isEmpty()&&edits.isEmpty()&&!back&&result==null&&purposes.size()==1
+                &&NativeXiaomiDetailScroll.PURPOSE.equals(purposes.get(detailScroll.scroll.id)),
+                "one original read-only detail-scroll domain required");
         this.frame=frame;this.phase=phase;clickIds=Collections.unmodifiableSet(new TreeSet<String>(clicks));
         editValues=Collections.unmodifiableMap(new TreeMap<String,String>(edits));this.purposes=Collections.unmodifiableMap(new TreeMap<String,String>(purposes));
         Set<String> resourceIds=new TreeSet<String>();
@@ -36,7 +47,8 @@ final class NativeAppDomain {
         resourceClickIds=Collections.unmodifiableSet(resourceIds);
         for(String id:clickIds)requireNode(id,true,false);
         for(Map.Entry<String,String> e:editValues.entrySet()){requireNode(e.getKey(),false,true);NativeAppEvidence.need(e.getValue()!=null,"native literal edit value");}
-        for(String id:this.purposes.keySet())NativeAppEvidence.need("back".equals(id)||clickIds.contains(id)||editValues.containsKey(id),"purpose without granted target");
+        for(String id:this.purposes.keySet())NativeAppEvidence.need("back".equals(id)||clickIds.contains(id)||editValues.containsKey(id)
+                ||detailScroll!=null&&id.equals(detailScroll.scroll.id),"purpose without granted target");
         if(frame.capture!=null&&frame.capture.formHistory()){
             NativeAppEvidence.need(NativeCtripFlightPage.FORM.equals(phase)&&NativeCtripFlightPage.PACKAGE.equals(frame.packageName)
                     &&result==null&&!back&&editValues.isEmpty()&&resourceIds.isEmpty(),
@@ -87,6 +99,13 @@ final class NativeAppDomain {
     Set<String> edits(Set<String> original){Set<String> out=new TreeSet<String>(original);out.retainAll(editValues.keySet());return out;}
     Set<String> openPackages(Set<String> original){return Collections.emptySet();}
     <T> Map<String,T> noNodeActions(Map<String,T> original){return Collections.emptyMap();}
+    Map<String,ObservedScrollActions> scrolls(Map<String,ObservedScrollActions> original){
+        if(detailScroll==null)return Collections.emptyMap();
+        ObservedScrollActions actual=original.get(detailScroll.scroll.id);
+        NativeAppEvidence.need(actual!=null&&new TreeSet<String>(actual.directions).equals(detailScroll.directions),
+                "actual current scroll directions must match the complete offered node");
+        return Collections.singletonMap(detailScroll.scroll.id,actual);
+    }
     /** The same phase restriction used by requireCurrent; this grants no action. */
     Set<String> doneStatuses(){
         if(NativeXiaomiProductPage.HOME_LOADING.equals(phase))return Collections.emptySet();
@@ -98,6 +117,7 @@ final class NativeAppDomain {
     }
     Set<String> toolMask(Set<String> original){Set<String> out=new TreeSet<String>(
             java.util.Arrays.asList("click","type","back","wait","done"));
+        if(detailScroll!=null){out.clear();out.add("scroll");out.add("done");}
         if(original!=null)out.retainAll(original);
         if(clickIds.isEmpty())out.remove("click");if(editValues.isEmpty())out.remove("type");if(!backAllowed)out.remove("back");
         if(NativeXiaomiProductPage.HOME_LOADING.equals(phase))out.retainAll(Collections.singleton("wait"));
@@ -118,6 +138,13 @@ final class NativeAppDomain {
         try{
             NativeAppEvidence.need(action!=null&&action.toolChildOrigin==null&&frame.observationId.equals(action.observationId)
                     &&frame.packageName.equals(action.packageName),"same native model/frame/package required");
+            if(detailScroll!=null){
+                if("done".equals(action.action)){
+                    NativeAppEvidence.need("partial".equals(action.status)||"failure".equals(action.status),
+                            "detail disclosure cannot complete an order");return;
+                }
+                detailScroll.requireDecision(frame,action);return;
+            }
             if(NativeCtripFlightPage.PROMOTION.equals(phase))
                 NativeAppEvidence.need("click".equals(action.action)||"done".equals(action.action)
                         &&doneStatuses().contains(action.status),"startup promotion admits its close control or incomplete termination");
@@ -159,6 +186,7 @@ final class NativeAppDomain {
         out.put("schema",SCHEMA);out.put("phase",phase);out.put("observation_id",frame.observationId);
         out.put("package",frame.packageName);out.put("background_generation",frame.generation);out.put("read_only_query_targets",purposes);
         out.put("literal_edit_values",editValues);out.put("back_allowed",backAllowed);out.put("provider",providerView);
+        if(detailScroll!=null)out.put("detail_disclosure_scroll",detailScroll.evidence());
         if(!resourceClickIds.isEmpty()){
             Map<String,Object> resources=new TreeMap<String,Object>();
             for(String id:resourceClickIds){Map<String,Object> r=frame.byId.get(id).fact("description");

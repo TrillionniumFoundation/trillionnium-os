@@ -441,8 +441,9 @@ typedef struct {
     int64_t prompt_time; /* Prefill time (us); includes media-token prefill, excludes encoder */
     int64_t decode_time; /* Token generation time (us) */
 
-    int64_t prompt_tokens;    /* Number of prompt tokens (text + media tokens) */
-    int64_t generated_tokens; /* Number of generated tokens */
+    int64_t prompt_tokens;       /* Prompt tokens evaluated in prefill (text + media tokens) */
+    int64_t total_prompt_tokens; /* Full requested prompt tokens, including those reused from the KV cache */
+    int64_t generated_tokens;    /* Number of generated tokens */
 
     double prefill_speed;  /* Prefill speed (tokens/sec) */
     double decoding_speed; /* Decoding speed (tokens/sec) */
@@ -503,7 +504,23 @@ typedef struct {
     int32_t                preserved_token_count;
 } geniex_ChatTemplateGrammar;
 
-/** Text generation sampling parameters */
+/** Bits for geniex_SamplerConfig.set_fields */
+typedef enum {
+    GENIEX_SAMPLER_FIELD_TEMPERATURE        = 1u << 0,
+    GENIEX_SAMPLER_FIELD_TOP_P              = 1u << 1,
+    GENIEX_SAMPLER_FIELD_TOP_K              = 1u << 2,
+    GENIEX_SAMPLER_FIELD_MIN_P              = 1u << 3,
+    GENIEX_SAMPLER_FIELD_REPETITION_PENALTY = 1u << 4,
+    GENIEX_SAMPLER_FIELD_PRESENCE_PENALTY   = 1u << 5,
+    GENIEX_SAMPLER_FIELD_FREQUENCY_PENALTY  = 1u << 6,
+    GENIEX_SAMPLER_FIELD_SEED               = 1u << 7,
+} geniex_SamplerField;
+
+/**
+ * Text generation sampling parameters.
+ * A numeric field is used as given when it is non-zero or its geniex_SamplerField bit is in set_fields;
+ * otherwise the plugin default applies. Set the bit to pass a literal 0 (temperature 0 = greedy).
+ */
 typedef struct {
     float                      temperature;        /* Sampling temperature (0.0-2.0) */
     float                      top_p;              /* Nucleus sampling parameter (0.0-1.0) */
@@ -517,6 +534,7 @@ typedef struct {
     const char*                grammar_string;     /* Optional grammar string (BNF-like format) */
     bool                       ignore_eos; /* Never sample EOS/EOG, so generation runs to max_tokens (llama_cpp only) */
     geniex_ChatTemplateGrammar chat_template_grammar; /* Optional auto-generated tool grammar */
+    uint32_t                   set_fields; /* geniex_SamplerField bits for fields set explicitly, 0 included */
 } geniex_SamplerConfig;
 
 /** LLM / VLM generation configuration (IMPROVED: support multiple images and audios) */
@@ -657,6 +675,8 @@ typedef struct {
     int32_t          tool_call_count; /* Number of elements in `tool_calls` */
     const char*      tool_call_id;    /* "tool": id of the call this responds to (may be NULL) */
     const char*      tool_name;       /* "tool": name of the function that ran (may be NULL) */
+
+    const char* reasoning_content; /* Optional assistant thinking, separate from content (llama_cpp). */
 } geniex_LlmChatMessage;
 
 /** Input structure for applying chat template */
@@ -894,6 +914,8 @@ typedef struct {
     int32_t          tool_call_count;  // number of elements in `tool_calls`
     const char*      tool_call_id;     // "tool": id of the call this responds to (may be NULL)
     const char*      tool_name;        // "tool": name of the function that ran (may be NULL)
+
+    const char* reasoning_content;  // Optional assistant thinking, separate from contents (llama_cpp).
 } geniex_VlmChatMessage;
 
 typedef struct geniex_VLM geniex_VLM; /* Opaque VLM handle */

@@ -27,7 +27,7 @@ ACTUAL = {
     "background-broker-0333ed0e-44d2-46ed-9e0c-3478745acf91.bin": "888839db16e9ea07b77c2ef2a853748b9d6c07c5e43ae3c92631d0c21ddca8db",
 }
 BG = "src/org/trillionnium/hepta/background"
-NAMES = ["ProfileIdentity", "ProfileTarget", "WindowOwnership", "BrokerProtocol",
+NAMES = ["ProfileIdentity", "ProfileTarget", 'ProfileNotesTarget', "WindowOwnership", "BrokerProtocol",
          "PublicPermissionControllerUi", "PublicOwnGroupPolicy", "FixedIntentTools",
          "BackgroundOwnedTaskPolicy", "BackgroundOwnedSingleTask", "ProfileTaskPolicy",
          "ProfileOwnedTask", "ProfilePermissionTransient", "ProfileDisplayCustody",

@@ -169,6 +169,7 @@ public final class LocalModelEngine implements AutoCloseable {
         if(!WarmProcessSession.validId(taskId)||closed.get())throw new IllegalStateException("invalid or closed task model session");
         synchronized(PROCESS_ADMISSION){
             RuntimeGeneration snapshot=runtime;snapshot.configuration();
+            if(snapshot.configuration().profile.mobi047())throw new IllegalStateException("Mobi047 requires its owned background task adapter");
             WarmTask task=new WarmTask(taskId,snapshot);
             claimProcess(task.owner,active);warmActive.set(task);
             if(task.owner.runtime!=snapshot)throw new IllegalStateException("warm configuration generation changed");
@@ -682,6 +683,7 @@ public final class LocalModelEngine implements AutoCloseable {
         LocalProbeApplication.requirePermissionPreparationIdle(context);
         if (request == null || listener == null) throw new IllegalArgumentException("request and listener required");
         if (closed.get()) throw new IllegalStateException("engine is closed");
+        if(configuration().profile.mobi047())throw new IllegalStateException("Mobi047 requires the real bound background controller task");
         final RunHandle handle = new RunHandle();
         claimProcess(handle,active);
         try {
@@ -717,7 +719,7 @@ public final class LocalModelEngine implements AutoCloseable {
     JSONObject cancellationEvidence(){TaskCancellationQueue.Ticket value=lastCancellation;return value==null?null:new JSONObject(value.evidence());}
     public File modelDirectory() { return modelDirectory(configuration()); }
     public File modelFile() { return modelFile(configuration()); }
-    private File modelDirectory(LocalRuntimeConfig config){return new File(files,config.profile.visual()?config.profile.visualDirectory():"model");}
+    private File modelDirectory(LocalRuntimeConfig config){return new File(files,config.profile.mobi047()?"mobi047-model":config.profile.visual()?config.profile.visualDirectory():"model");}
     private File modelFile(LocalRuntimeConfig config){return new File(modelDirectory(config),config.profile.fileName);}
     public LocalRuntimeConfig configuration() { return runtime.configuration(); }
     /** Read-only identity for a service-owned router; no runtime refresh or publication. */
@@ -784,7 +786,7 @@ public final class LocalModelEngine implements AutoCloseable {
         if(!memory.admits(selected.profile.minimumAvailableBytes))
             throw new IOException("available memory is below the selected profile admission threshold");
         File directory=modelDirectory(selected).getCanonicalFile(),model=modelFile(selected).getCanonicalFile();
-        String directoryName=selected.profile.visual()?selected.profile.visualDirectory():"model";
+        String directoryName=selected.profile.mobi047()?"mobi047-model":selected.profile.visual()?selected.profile.visualDirectory():"model";
         if(!directory.equals(new File(files.getCanonicalFile(),directoryName))||!directory.isDirectory()
                 ||!model.getParentFile().equals(directory)||!model.getName().equals(selected.profile.fileName))
             throw new IOException("selected model is not the pinned app-private GGUF");
@@ -796,6 +798,7 @@ public final class LocalModelEngine implements AutoCloseable {
         verifier.verify(model,selected.profile,()->closed.get());
         if(projector!=null)new ModelFileVerifier().verifyPinned(projector,selected.profile.id+"/projector",
                 visual.projectorFilename,visual.projectorBytes,visual.projectorSha256,()->closed.get());
+        if(selected.profile.mobi047())Mobi047Assets.requireBundleLayout(directory);
         settingsFileUnchanged(model,before);
         if(projector!=null)settingsFileUnchanged(projector,projectorBefore);
         requireSettingsOwner(lease);return verifier;
@@ -890,7 +893,8 @@ public final class LocalModelEngine implements AutoCloseable {
             put(receipt, "fallback_allowed", false);
             put(receipt, "image_sent_to_model", false);
             put(receipt, "hardware_execution_independently_verified", false);
-            put(receipt, "sdk_version_expected", "0.10.0");
+            put(receipt, "sdk_version_expected", LocalRuntimeConfig.SDK_VERSION);
+            put(receipt, "sdk_source_commit_expected", LocalRuntimeConfig.SDK_COMMIT);
             put(receipt, "production_agent_ready", false);
             put(receipt, "phone_actions_supported_by_engine", false);
             put(receipt, "automatic_retry", false);
@@ -1057,6 +1061,8 @@ public final class LocalModelEngine implements AutoCloseable {
                 && h.runId.equals(nativeResult.optString("request_id"))
                 && LocalRuntimeConfig.MODE.equals(nativeResult.optString("mode"))
                 && LocalRuntimeConfig.RUNTIME.equals(nativeResult.optString("runtime"))
+                && LocalRuntimeConfig.matchesSdkVersion(nativeResult.opt("sdk_version"))
+                && LocalRuntimeConfig.SDK_COMMIT.equals(nativeResult.opt("sdk_source_commit"))
                 && config.compute.equals(nativeResult.optString("compute_requested"))
                 && selectedModel.getPath().equals(nativeResult.optString("model_path"))
                 && config.profile.id.equals(nativeResult.optString("model_profile"))
@@ -1223,7 +1229,14 @@ public final class LocalModelEngine implements AutoCloseable {
         Map<String,Object> fields=new java.util.HashMap<>();
         Iterator<String> names=budget.keys();while(names.hasNext()){String key=names.next();fields.put(key,budget.opt(key));}
         JSONObject profile=nativeResult.optJSONObject("profile");
-        return NativeBudgetVerifier.valid(fields,config,generation,profile==null?-1:profile.optLong("prompt_tokens",-1));
+        if(profile==null)return false;
+        Map<String,Object> sdkProfile=new java.util.HashMap<>();
+        sdkProfile.put("total_prompt_tokens",profile.opt("total_prompt_tokens"));
+        sdkProfile.put("prompt_tokens",profile.opt("prompt_tokens"));
+        JSONObject sampler=nativeResult.optJSONObject("sampler_requested");
+        Object setFields=sampler==null?null:sampler.opt("set_fields");
+        return (setFields instanceof Integer||setFields instanceof Long)&&((Number)setFields).longValue()==255
+                &&NativeBudgetVerifier.validProfile(fields,config,generation,sdkProfile);
     }
 
     private static void recordMemory(JSONObject receipt,MemoryAvailability value,String phase){

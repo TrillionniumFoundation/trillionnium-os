@@ -1,4 +1,4 @@
-/* Fixed LFM3 app adapter. Upstream worker and exact GenieX 0.10.0 ABI stay vendored. */
+/* Fixed LFM3 app adapter. Upstream worker and exact GenieX 0.12.0 ABI stay vendored. */
 #define _GNU_SOURCE 1
 #define _POSIX_C_SOURCE 200809L
 #define _XOPEN_SOURCE 700
@@ -80,7 +80,7 @@ int main(int argc, char **argv) {
         fputs("HEPTA_OWNED_GENERATION early identity unavailable; SDK not entered\n",stderr);return 78;
     }
     const char *version = geniex_version();
-    if (!version || (strcmp(version,"v0.10.0") && strcmp(version,"0.10.0"))) {
+    if (!version || (strcmp(version,"v0.12.0") && strcmp(version,"0.12.0"))) {
         fputs("HEPTA_APPUID_BOOTSTRAP pinned SDK version mismatch\n",stderr); return 78;
     }
     if(!hepta_warm_prepare_control())return 78;

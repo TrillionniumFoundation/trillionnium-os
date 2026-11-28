@@ -41,11 +41,11 @@ def main():
     test = source / 'tests/public-profile-absence'
     bg = source / 'src/org/trillionnium/hepta/background'
     local = source / 'src/org/trillionnium/hepta/local'
-    pure_names = ['ProfileIdentity', 'ProfileTarget', 'WindowOwnership', 'BrokerProtocol','PublicPermissionControllerUi', 'FixedIntentTools',
+    pure_names = ['ProfileIdentity', 'ProfileTarget', 'ProfileNotesTarget', 'WindowOwnership', 'BrokerProtocol','PublicPermissionControllerUi', 'FixedIntentTools',
                   'BackgroundOwnedTaskPolicy', 'BackgroundOwnedSingleTask', 'ProfileTaskPolicy', 'ProfileOwnedTask',
                   'ProfilePermissionTransient', 'ProfileDisplayCustody', 'ProfilePrelaunchRecovery',
                   'ProfileRecoveryProcesses', 'PublicOwnGroupPolicy', 'PublicOwnGroupPhysicalFence',
-                  'PublicProfileRecentHistory', 'PublicProfileAbsenceRecovery']
+                  'PublicProfileRecentHistory', 'PublicProfileAbsenceRecovery', 'ProfileBackDiagnostics']
     pure_sources = [bg / (name + '.java') for name in pure_names] + [test / 'PublicProfileAbsenceHostTest.java',
                     source / 'tests/profile-recovery-census/ProfileRecoveryCensusHostTest.java',
                     source / 'tests/profile-recovery/ProfileRecoveryHostTest.java']

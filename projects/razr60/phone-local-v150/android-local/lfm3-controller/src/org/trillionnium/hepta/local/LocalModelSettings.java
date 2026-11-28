@@ -22,6 +22,7 @@ final class LocalModelSettings implements AutoCloseable {
     private WeakReference<Listener> listener=new WeakReference<Listener>(null);
     private volatile boolean active,closed,restoreAvailable;
     private volatile String lastFailure;
+    private volatile LocalModelEngine.SettingsMemoryCheck lastFailureMemory;
     private volatile String state="LFM3：QAD Q4_0，启动门槛 3 GiB 可用内存。8B MoE：Q4_0，启动门槛 7 GiB（实验）。GUI-Owl 4B：语言 NPU + 图像 GPU，启动门槛 6 GiB（实验）。LFM3-VL 2B：语言 NPU + 图像 GPU，启动门槛 4 GiB（仅观察）。均为 8192 上下文、4 线程；门槛不是实测峰值。";
     LocalModelSettings(LocalProbeApplication app,LocalModelEngine engine){
         this.app=app;this.engine=engine;refreshRestore();
@@ -33,6 +34,15 @@ final class LocalModelSettings implements AutoCloseable {
     boolean restoreAvailable(){return restoreAvailable;}
     String state(){return state;}
     String failure(){return lastFailure;}
+    String memoryFailure(String profile,String compute){
+        LocalModelEngine.SettingsMemoryCheck check=lastFailureMemory;
+        if(lastFailure==null||check==null||!check.configuration.profile.id.equals(profile)
+                ||!check.configuration.compute.equals(compute))return null;
+        long minimum=check.configuration.profile.minimumAvailableBytes;
+        if(check.memory.admits(minimum))return null;
+        return TaskDisplayText.forMemoryFailure(check.memory.availableBytes,minimum,
+                check.memory.measurementValid,check.memory.lowMemory);
+    }
     private void refreshRestore(){
         try{restoreAvailable=RuntimeConfigTransaction.restoreAvailable(RuntimeConfigTransaction.contextFiles(app));}
         catch(Exception unknown){restoreAvailable=true;}
@@ -59,7 +69,7 @@ final class LocalModelSettings implements AutoCloseable {
         final HeptaAccessibilityService service=HeptaAccessibilityService.connected();
         app.requireModelSettingsIdle(service);
         final LocalModelEngine.SettingsReservation lease=engine.reserveSettings(restore);
-        active=true;lastFailure=null;state=restore?"正在核验空闲状态并恢复上次模型配置……":"正在核验空闲状态、可用内存与完整模型文件……";publish();
+        active=true;lastFailure=null;lastFailureMemory=null;state=restore?"正在核验空闲状态并恢复上次模型配置……":"正在核验空闲状态、可用内存与完整模型文件……";publish();
         try{worker.execute(()->perform(lease,service,selected,restore));}
         catch(RuntimeException rejected){
             active=false;engine.finishSettings(lease,!engine.settingsBlocked());
@@ -91,6 +101,7 @@ final class LocalModelSettings implements AutoCloseable {
     }
     private void perform(LocalModelEngine.SettingsReservation lease,HeptaAccessibilityService service,byte[] selected,boolean restore){
         RuntimeConfigTransaction transaction=null;boolean committed=false;
+        LocalModelEngine.SettingsMemoryCheck checkedMemory=null;
         List<RecoveryQuiescence.Sample> samples=new ArrayList<RecoveryQuiescence.Sample>();
         String message,memoryEvidenceWarning=null;
         try{
@@ -104,6 +115,7 @@ final class LocalModelSettings implements AutoCloseable {
             finally{
                 try{
                     LocalModelEngine.SettingsMemoryCheck check=engine.settingsMemoryCheck(lease);
+                    checkedMemory=check;
                     if(check!=null)transaction.recordMemoryAdmission(check.configuration,check.memory,check.elapsedMs);
                 }catch(Exception evidence){
                     // Diagnostics cannot replace the original validation exception or admission result.
@@ -149,8 +161,9 @@ final class LocalModelSettings implements AutoCloseable {
                 }
             }catch(Exception rollback){message+="；原配置恢复尚未确认："+HeptaAccessibilityService.message(rollback);}
             final boolean exact=restored;
+            final LocalModelEngine.SettingsMemoryCheck failedMemory=checkedMemory;
             final String result=message+(exact?"。已保留或恢复原始配置，未启动任何推理。":"。新推理继续暂停；原始配置与待恢复记录保留。");
-            try{onMain(()->{engine.finishSettings(lease,exact);active=false;refreshRestore();state=result;lastFailure=result;publish();return null;});}
+            try{onMain(()->{engine.finishSettings(lease,exact);active=false;refreshRestore();state=result;lastFailure=result;lastFailureMemory=failedMemory;publish();return null;});}
             catch(Exception unknown){
                 // The shared slot remains occupied when ownership or callback completion cannot be established.
                 state=result+" 设置完成回调未确认。";

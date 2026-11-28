@@ -3,15 +3,15 @@
   "worker_build_qualified": true,
   "ordinary_app_runtime_qualified": false,
   "phone_contacted": false,
-  "source_manifest_sha256": "8fe01359cd000ee5d7d5a86b31825cead35454039d4e9851884e33cc3059dd39",
-  "reference_build_receipt_sha256": "85c53a6ca34034cd4c93a27bd66d94de9b11d06f18f92f4613fc3660e2fb931d",
-  "llama_source_commit": "19cce6919992fdffd92e0ac152caaf1e2b8f254e",
-  "geniex_source_commit": "071f609995470bdb0e0769ab964754adfaab7e47",
+  "source_manifest_sha256": "373b5319af831b9a5d9ed49113dd2628eb4829fc967ee020449baed8ec040496",
+  "reference_build_receipt_sha256": "c9ae008ebffe983c4a16adfea18f5b7acadb7c865c2f06b69580c53340fef49a",
+  "llama_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "geniex_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
   "worker": {
     "apk_name": "libhepta_local_vlm_runner.so",
     "source_name": "libhepta_local_vlm_runner.so",
-    "bytes": 151920,
-    "sha256": "32d7061a0c5f7bd63f6ba390aa1686c64fc4979120e56004b670bd1013db698a",
+    "bytes": 152776,
+    "sha256": "554b77faf6d41e5a9de1a8581c24013f89fb8f2591e17b465eab7e82de0befca",
     "needed": [
       "libllama-common.so",
       "libmtmd.so",
@@ -27,48 +27,48 @@
   "runtime": [
     {
       "name": "libllama.so",
-      "bytes": 5642424,
-      "sha256": "4bb7bd0f4fe0bd24ac32a80f920838fd2f525430ad58c5d5742cc745f7d0b835"
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"
     },
     {
       "name": "libmtmd.so",
-      "bytes": 1643536,
-      "sha256": "ccf32e264cdccc6378d5e4e005f4aedae39eb3e9a198550c5f7f3a4583bcaa4d"
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"
     },
     {
       "name": "libllama-common.so",
-      "bytes": 6242864,
-      "sha256": "8b05589a739339dd38ad524e9733d89650ef40b0a83fe3a95ff83716c98c6122"
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"
     },
     {
       "name": "libggml.so",
-      "bytes": 41088,
-      "sha256": "5dff1d15e528d1accb1704a1049a6556784cbfc32131fb64cef5c8847c171149"
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"
     },
     {
       "name": "libggml-base.so",
-      "bytes": 3534496,
-      "sha256": "bdd15d0ea024fd34a64d2eba32de79f615d35b79253e25b27b1440944fa6df40"
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"
     },
     {
       "name": "libggml-cpu.so",
-      "bytes": 936328,
-      "sha256": "b603d578bb3beb0c3727be748f327c002619827df701bf0b894632272670943b"
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"
     },
     {
       "name": "libggml-hexagon.so",
-      "bytes": 3874328,
-      "sha256": "67b886eb9bcdd298268a8463d74f07da4213024fe7ed89911c2e76c9e0d1491f"
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"
     },
     {
       "name": "libggml-htp-v79.so",
-      "bytes": 858848,
-      "sha256": "110d9e6ff7cff02fa73b0a3c03d8259222758934bdbcae5c819dae6729f362d5"
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"
     },
     {
       "name": "libggml-opencl.so",
-      "bytes": 7886880,
-      "sha256": "e395cf83e695aa9d21dd90a89460f936742c7c8c706cfbbdfa647dd316dd0875"
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"
     },
     {
       "name": "libomp.so",
@@ -179,5 +179,9 @@
       "application_mode": "observation_only",
       "ordinary_app_runtime_qualified": false
     }
-  ]
+  ],
+  "reference_build_receipt_name": "ANDROID-BUILD-OPENCL-INIT-R1.json",
+  "linked_backend_host_receipt_name": "LINKED-BACKENDS-HOST-OPENCL-INIT-R1.json",
+  "vision_init_order_host_receipt_name": "VISION-INIT-ORDER-HOST-OPENCL-INIT-R1.json",
+  "opencl_lifecycle_host_receipt_name": "OPENCL-LIFECYCLE-HOST-R1.json"
 }

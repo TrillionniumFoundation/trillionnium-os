@@ -391,7 +391,16 @@ public final class PublicProfileBusinessAbsenceRecovery {
             need(a.get("effect_entered") instanceof Boolean&&a.get("effect_returned") instanceof Boolean,"BUSINESS_LAST_ACTION_TYPE");
             if(Boolean.TRUE.equals(a.get("effect_entered")))yes(a,"effect_returned");return drained;
         }
+        /** This adapter validates only registered diagnostic prefixes. The returned
+         * terminal bytes are parsed below by each unchanged historical rule. */
+        private byte[] profileBackTerminalOutput(byte[] output)throws Exception{
+            byte[] terminal=ProfileBackDiagnostics.terminalSuffix(output,
+                    object(task("background-broker-"+generation+".json")),generation,displayId,target.fullUid);
+            need(terminal!=null,"BUSINESS_PROFILE_BACK_DIAGNOSTIC_PREFIX");
+            return terminal;
+        }
         private JSONObject retainedOrigin(JSONObject bootstrap,JSONObject cleanup,byte[] output)throws Exception{
+            output=profileBackTerminalOutput(output);
             int half=output.length/2;
             need(half>1&&output.length==2*half&&output[half-1]=='\n'&&output[output.length-1]=='\n'
                     &&Arrays.equals(Arrays.copyOf(output,half),Arrays.copyOfRange(output,half,output.length)),"RETAINED_BROKER_RECORDS");
@@ -535,6 +544,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             return new JSONObject().put("root_task_id",root).put("leaf_task_id",leaf).put("leaf_task_token",token);
         }
         private JSONObject retainedBusinessTerminal(byte[] output)throws Exception{
+            output=profileBackTerminalOutput(output);
             if(closingResponseHistory)return retainedClosingTerminals(output);
             int newline=-1;for(int i=0;i<output.length;i++)if(output[i]=='\n'){newline=i;break;}
             need(newline>0&&output.length%(newline+1)==0,"RETAINED_BUSINESS_TERMINAL_BOUNDARY");int records=output.length/(newline+1);
@@ -668,6 +678,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
          * the preceding ACTIVE display readback. This additional origin is history
          * only: exit/EOF, complete originals and fresh double absence remain required. */
         private JSONObject postBusinessOrigin(JSONObject bootstrap,JSONObject cleanup,byte[] output)throws Exception{
+            output=profileBackTerminalOutput(output);
             if("RELEASED".equals(string(cleanup.getJSONObject("last_broker_response"),"state")))
                 return releasedBusinessOrigin(bootstrap,cleanup,output);
             return businessOrigin(bootstrap,cleanup,output);

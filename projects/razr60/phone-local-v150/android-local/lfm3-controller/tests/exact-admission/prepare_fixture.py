@@ -19,7 +19,14 @@ def calendar_legacy_types(source, output, files):
     """Private, rejecting compiler shapes for this original non-calendar gate."""
     old=source/"tests/native-app/legacy-boundary/NativeAppSession.java"
     raw=old.read_bytes()
-    if files.count(old)!=1 or hashlib.sha256(raw).hexdigest()!="3fff6e7e892adca8a9e895a852447f55237124e6545c1fb3aa2c9b047a0e3ddd":
+    helper_path=source/"tests/native-app/legacy-boundary/prepare_search_pure.py"
+    helper_raw=helper_path.read_bytes()
+    spec=importlib.util.spec_from_file_location("actual_detail_scroll_legacy_clock",helper_path)
+    helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+    qualified=helper.detail_scroll_session_predecessor(source,raw)
+    if helper_path.read_bytes()!=helper_raw:
+        raise RuntimeError("Actual detail-scroll compiler helper changed")
+    if files.count(old)!=1 or hashlib.sha256(qualified).hexdigest()!="3fff6e7e892adca8a9e895a852447f55237124e6545c1fb3aa2c9b047a0e3ddd":
         raise RuntimeError("Exact original refusing Session compiler input required")
     inserted=b"""
     static final class CalendarOffer {
@@ -41,7 +48,7 @@ def calendar_legacy_types(source, output, files):
     if compiled.replace(inserted,b"",1)!=raw:raise RuntimeError("Session compiler copy is not reversible")
     constant_source=source/"src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java"
     constant_raw=constant_source.read_bytes()
-    constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v1",ACTION="calendar.select_date";'
+    constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
     if constant_raw.splitlines().count(constants)!=1:raise RuntimeError("Actual calendar schema/action constants changed")
     ports=output/"calendar-legacy-types";ports.mkdir()
     values=[
@@ -91,7 +98,7 @@ def prepare(source, output):
     # visual, and form-history guard bytes, including runtime configuration.
     full_await_guard=await_guard
     search_start='        final boolean searchProtocol=grammar!=null&&NativeSearchDecision.SCHEMA.equals(grammar.schema);'
-    system_selection='        final String system=searchProtocol?NATIVE_SEARCH_SYSTEM:systemPrompt(runtime,nativeApp);'
+    system_selection='        final String system=searchProtocol?NATIVE_SEARCH_SYSTEM:systemPrompt(runtime,nativeApp,grammar);'
     native_search_selection="            if(searchProtocol){\n                NativeSearchSession search=activeNativeSearch;\n                if(search==null||search.nativeTask!=nativeTask||search.background!=background||taskDeadline!=search.chainDeadlineElapsed)\n                    throw new IllegalStateException(\"搜索模型必须使用同一实际 Session 和首次固定的链期限\");\n                search.requireModelPlanning(grammar,SystemClock.elapsedRealtime());\n            }else nativeTask.requireModelPlanning();\n"
     legacy_native_selection='            nativeTask.requireModelPlanning();\n'
     search_only=section(await_guard,'\n        if(searchProtocol){\n','\n'+system_selection)[1:]+'\n'
@@ -146,6 +153,7 @@ public final class PromptAdmissionFixture {
         public final RecentActionProjection.ReadableEvents events;
         public final JSONObject budgetReceipt,visualPromptEvidence;
         Result(PromptFrame frame)throws Exception{
+            if(frame.pageFacts!=null)throw new AssertionError("Original prompt gate has no page-facts Offer");
             this.frame=frame;clickIds=frame.clickNodeIds;
             text=frame.text;grammar=frame.grammar;budget=frame.budget;ids=frame.nodeIds;
             nodes=frame.nodesShown;required=frame.requiredNodes;
@@ -193,6 +201,27 @@ public final class PromptAdmissionFixture {
         raise RuntimeError("one production pure-class list required")
     files += [package / (name + ".java") for name in values[0]] + [package / "PhoneObservation.java", package / "VisualPromptProjection.java"]
     files += [source / "tests/native-app/legacy-boundary/NativeAppSession.java"]
+    # This original prompt-only fixture supplies neither a page-facts capability
+    # nor a typed Offer. Compile the complete actual prompt builder with a private,
+    # always-rejecting shape; full observed-facts behavior belongs to its own gate.
+    fact_boundary = output / "ObservedPageFacts.java"
+    fact_boundary.write_text("""package org.trillionnium.hepta.local;
+final class ObservedPageFacts {
+    private static UnsupportedOperationException unavailable(){
+        return new UnsupportedOperationException("No page-facts authority in the original prompt gate");
+    }
+    private ObservedPageFacts(){throw unavailable();}
+    Offer offer(PhoneObservation observation,java.util.Set<String> ids,TaskAuthorization.Frame owner){throw unavailable();}
+    static final class Offer {
+        private Offer(){throw unavailable();}
+        java.util.Map<String,java.util.Map<String,String>> tuples(){throw unavailable();}
+        java.util.Map<String,Object> projection(){throw unavailable();}
+    }
+}
+""")
+    if any(Path(p).name=="ObservedPageFacts.java" for p in files):
+        raise RuntimeError("Original prompt gate cannot replace or duplicate a page-facts class")
+    files.append(fact_boundary)
     files += [source / "tests/native-app/legacy-boundary/NativeSearchSession.java",
               source / "tests/native-app/legacy-boundary/NativeSearchPlanning.java"]
     web_fixture_source=source/"tests/web-flight/legacy-boundary/WebFlightDomain.java"
@@ -203,12 +232,15 @@ public final class PromptAdmissionFixture {
         raise RuntimeError("Exact Web type-boundary compiler copy required")
     files += [package / "web/WebFlightGoal.java",package / "web/WebShoppingGoal.java",web_fixture_compile,
               source/"tests/web-flight/legacy-boundary/WebShoppingQuote.java"]
-    files += [source/"src/org/trillionnium/hepta/background"/(name+".java") for name in ("FixedIntentTools","FixedIntentTarget","BrokerProtocol","PublicPermissionControllerUi","PublicOwnGroupPolicy","ProfileIdentity","ProfileTarget","WindowOwnership")]
+    files += [source/"src/org/trillionnium/hepta/background"/(name+".java") for name in ("FixedIntentTools","FixedIntentTarget","BrokerProtocol","PublicPermissionControllerUi","PublicOwnGroupPolicy","ProfileIdentity","ProfileTarget", 'ProfileNotesTarget',"WindowOwnership")]
     # PURE_CLASSES is only the actual pure Java list. Reuse the exact old-domain
     # boundary which canonical adds separately; no automatic selection exists here.
     auto_helper=source/"tests/native-app/legacy-boundary/prepare_search_pure.py"
     auto_raw=auto_helper.read_bytes()
-    if hashlib.sha256(auto_raw).hexdigest()!="ffc48511fe5bee96cc27853570ab7cde1ddf54f9162de50991afff2501888889":
+    if (len(auto_raw),hashlib.sha256(auto_raw).hexdigest())!=(3525, 'af2cc4a9f385165e4b5924a06d239cd32c395b97c7d15f57492e321ecf59dae4'):
+        raise RuntimeError("Exact single-clock compiler helper successor required")
+    auto_qualified=auto_raw[:2067]
+    if hashlib.sha256(auto_qualified).hexdigest()!="3e0cb88cca90701a89b09d68d37ee6655993add75f94cb3ed68ac15bd87ce13d":
         raise RuntimeError("Exact reviewed old-domain automatic compiler helper required")
     spec=importlib.util.spec_from_file_location("exact_admission_auto_boundary",auto_helper)
     auto_boundary=importlib.util.module_from_spec(spec);spec.loader.exec_module(auto_boundary)
@@ -218,6 +250,16 @@ public final class PromptAdmissionFixture {
     digest = lambda value: hashlib.sha256(value).hexdigest()
     record = {
         "calendar_fixture_compiler_copy": calendar_copy,
+        "observed_facts_type_only_boundary": {
+            "source": {"path": str(package/"ObservedPageFacts.java"),
+                       "sha256": digest((package/"ObservedPageFacts.java").read_bytes())},
+            "compiler": {"path": str(fact_boundary), "bytes": fact_boundary.stat().st_size,
+                         "sha256": digest(fact_boundary.read_bytes())},
+            "private_constructors_and_all_operations_throw": True,
+            "original_prompt_offer_required_null": True,
+            "page_facts_authority_created": False,
+            "page_facts_behavior_tested_here": False,
+            "complete_current_prompt_builder_compiled": True},
         "automatic_fixture_compiler_boundary": {
             "helper":{"path":str(auto_helper),"bytes":len(auto_raw),"sha256":digest(auto_raw)},
             "source":{"path":str(auto_port),"bytes":auto_port.stat().st_size,"sha256":digest(auto_port.read_bytes())},
@@ -240,6 +282,8 @@ public final class PromptAdmissionFixture {
             "ordinary_runtime_configuration_retained_verbatim": True,
             "actual_system_selection_sha256": digest(system_selection.encode()),
             "ordinary_system_prompt_expression": "systemPrompt(runtime,nativeApp)",
+            "actual_system_prompt_expression": "systemPrompt(runtime,nativeApp,grammar)",
+            "typed_page_facts_admission_excluded_from_original_fixture": True,
             "projection_reverse_bytes_equal": True,
             "new_search_admission_tested_here": False,
             "new_search_types_unconstructible_and_all_operations_refuse": True},

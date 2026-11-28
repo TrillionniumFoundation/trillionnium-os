@@ -200,7 +200,7 @@ def main():
     original = source / "tests/profile-permission-transient"
     background = source / "src/org/trillionnium/hepta/background"
     fixture = original / "fixtures/synthetic-activities.txt"
-    names = ["ProfileIdentity", "ProfileTarget", "WindowOwnership", "BrokerProtocol",
+    names = ["ProfileIdentity", "ProfileTarget", 'ProfileNotesTarget', "WindowOwnership", "BrokerProtocol",
              "PublicPermissionControllerUi", "PublicOwnGroupPolicy", "FixedIntentTools",
              "BackgroundOwnedTaskPolicy", "BackgroundOwnedSingleTask", "ProfileTaskPolicy",
              "ProfileOwnedTask", "ProfilePermissionTransient", "ProfileDisplayCustody"]

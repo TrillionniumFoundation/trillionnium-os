@@ -23,7 +23,7 @@ def main():
  need(src.is_dir() and not out.exists() and src not in out.parents,'fresh output outside source required')
  need(jar.stat().st_size==78332 and sha(jar.read_bytes())==JSON_SHA,'pinned actual JSON jar required')
  paths=[src/PKG/(x+'.java') for x in ['NativeAppEvidence','NativeXiaomiSearchInputObservation','ObservedImeEnter', 'NativeActionSnapshotCheck','NativeCtripFormObservation','ObservedChildText','ObservedTargetLabels']]
- paths += [src/BG/(x+'.java') for x in ['ProfileIdentity','ProfileTarget','WindowOwnership']]
+ paths += [src/BG/(x+'.java') for x in ['ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership']]
  paths += [helper,src/TEST/'NativeAxConsumersHostTest.java']
  tools=[jdk/'bin/java',jdk/'bin/javac',jdk/'lib/modules',jdk/'lib/ct.sym',jar]
  need(all(p.is_file() for p in paths+tools),'actual source/full JDK inputs required')

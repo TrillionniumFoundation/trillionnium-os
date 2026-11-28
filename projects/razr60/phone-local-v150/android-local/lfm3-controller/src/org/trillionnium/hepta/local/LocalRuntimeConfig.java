@@ -8,8 +8,12 @@ public final class LocalRuntimeConfig {
     public static final long MODEL_BYTES = 1049615680L;
     public static final String RUNTIME = "llama_cpp";
     public static final String MODE = "llm";
-    public static final String SDK_VERSION = "0.10.0";
+    public static final String SDK_VERSION = "0.12.0";
+    public static final String SDK_COMMIT = "cbc93b313d6524b056d67975b8cc9f1f9977727b";
     public static final int GENERATION_TOKENS = 256;
+    public static boolean matchesSdkVersion(Object version) {
+        return SDK_VERSION.equals(version) || ("v"+SDK_VERSION).equals(version);
+    }
     public final String compute;
     public final ModelProfile profile;
     public final int contextTokens, threads;
@@ -34,6 +38,8 @@ public final class LocalRuntimeConfig {
             throw new IllegalArgumentException("threads must be 1..8");
         if(profile.visual()&&(!"npu".equals(compute)||contextTokens!=8192||threads!=4))
             throw new IllegalArgumentException("visual profile requires HTP0, context 8192 and four threads");
+        if(profile.mobi047()&&(!"npu".equals(compute)||contextTokens!=8192||threads!=4))
+            throw new IllegalArgumentException("Mobi047 requires explicit Hexagon, context 8192 and four threads");
         if(visualObservationOnly&&!profile.visual())throw new IllegalArgumentException("observation-only mode requires a visual profile");
         this.compute = compute;
         this.profile = profile;

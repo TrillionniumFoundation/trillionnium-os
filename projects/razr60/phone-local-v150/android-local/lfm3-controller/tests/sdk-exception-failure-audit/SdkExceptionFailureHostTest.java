@@ -8,7 +8,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import org.json.*;
 
-/** Archived fake-SDK originals plus focused counterexamples. No Android/SDK/phone success is asserted. */
+/** Archived 0.10 fake-SDK originals are rejected; explicit synthetic 0.12 successors exercise current policy. */
 public final class SdkExceptionFailureHostTest {
     private static int cases,assertions;
     private static final JSONArray names=new JSONArray();
@@ -44,6 +44,25 @@ public final class SdkExceptionFailureHostTest {
     private static void request(Data d,JsonEdit change)throws Exception{JSONObject j=json(d.request);change.run(j);d.request=bytes(j);}
     private static void session(Data d,JsonEdit change)throws Exception{JSONObject j=json(d.session);change.run(j);d.session=bytes(j);}
     private static void metadata(Data d,JsonEdit change)throws Exception{JSONObject j=json(d.evidence);change.run(j);d.evidence=bytes(j);}
+    /** Only in-memory synthetic receipt fields change. No archived file or token ID is rewritten. */
+    private static Data synthetic012(Data archived)throws Exception{
+        Data d=archived.copy();
+        request(d,j->{
+            j.put("sdk_version","v"+LocalRuntimeConfig.SDK_VERSION).put("sdk_source_commit",LocalRuntimeConfig.SDK_COMMIT);
+            j.getJSONObject("sampler_requested").put("set_fields",255);
+            j.getJSONObject("prompt_budget").put("tokenizer_source_commit",ModelProfile.LLAMA_COMMIT);
+            j.getJSONObject("profile").put("total_prompt_tokens",0);
+        });
+        metadata(d,j->j.put("sdk_source_commit",LocalRuntimeConfig.SDK_COMMIT).put("llama_source_commit",ModelProfile.LLAMA_COMMIT));
+        return d;
+    }
+    private static void archivedVersionRejected(SdkExceptionFailure.Expected e,Data d)throws Exception{
+        boolean rejected=false;
+        try{bind(e,d);}catch(IOException expectedFailure){
+            rejected=expectedFailure.getMessage().contains("model/runtime contract");
+        }
+        check(rejected,"archived 0.10 identity was not rejected at the current runtime contract");
+    }
     private static byte[] read(String name)throws Exception{return Files.readAllBytes(fixtures.resolve(name));}
     private static ModelProfile hostProfile()throws Exception{
         // Reflection is confined to this host fixture; production's closed model allowlist is unchanged.
@@ -80,15 +99,17 @@ public final class SdkExceptionFailureHostTest {
         original.evidence=read("prompt-evidence.json");original.formatted=read("formatted-prompt.txt");
         original.ids=read("formatted-input-ids.le32");original.raw=read("raw-text.txt");
         expected=expected(new LocalRuntimeConfig(hostProfile(),"npu",4096,4),1326034);
+        test("archived_sdk010_empty_receipt_rejected_by012_runtime",()->archivedVersionRejected(expected,original));
+        original=synthetic012(original);
         final SdkExceptionFailure verified=bind(original);
-        test("actual_host_sdk_exception_originals_empty_published_raw_file",()->{
+        test("synthetic_sdk012_exception_empty_published_raw_file",()->{
             JSONObject audit=verified.audit();
             check(original.raw.length==0&&!json(original.request).getBoolean("raw_text_present"),"actual raw semantics changed");
             check(audit.getBoolean("sdk_cleanup_bound")&&audit.getInt("parent_wait_exit_code")==70,"dedicated proof missing");
             check(!audit.getBoolean("inference_completed")&&!audit.getBoolean("request_committed")&&!audit.getBoolean("action_authorized"),"failure upgraded to success");
             check(verified.sequence==2&&verified.accepted==1&&verified.pid==1326034,"original sequence binding missing");
         });
-        test("actual_host_callback_prefix_hash_is_preserved_in_failure_audit",()->{
+        test("synthetic_sdk012_callback_prefix_hash_preserved_in_failure_audit",()->{
             Data d=new Data();d.request=read("prefix-native-request.json");d.session=read("prefix-native-session.json");
             d.evidence=read("prefix-prompt-evidence.json");d.formatted=read("prefix-formatted-prompt.txt");
             d.ids=read("prefix-formatted-input-ids.le32");d.raw=read("prefix-raw-text.txt");
@@ -97,6 +118,9 @@ public final class SdkExceptionFailureHostTest {
             SdkExceptionFailure.Expected e=new SdkExceptionFailure.Expected(expected.config,expected.generation,expected.taskId,expected.requestId,
                     nativeRequest.getLong("pid"),2,1,32,nativeRequest.getString("model_path"),run,
                     read("prefix-prompt.txt"),read("prefix-system.txt"),read("prefix-grammar.gbnf"));
+            final Data archived=d;
+            test("archived_sdk010_callback_prefix_rejected_by012_runtime",()->archivedVersionRejected(e,archived));
+            d=synthetic012(archived);
             SdkExceptionFailure proof=bind(e,d);
             RunHandleFixture.RunHandle h=RunHandleFixture.handle(e.requestId,null);RunHandleFixture.internalCleanup(h);
             JSONObject audit=RunHandleFixture.classify(h,proof);
@@ -131,6 +155,20 @@ public final class SdkExceptionFailureHostTest {
         reject("request_session_exception_differ",d->session(d,j->j.getJSONObject("sdk_exception_boundary").put("message_ascii","different")));
         reject("wrong_sdk_generate_rc",d->request(d,j->j.getJSONObject("sdk_rc").put("generate",0)));
         reject("wrong_sdk_source",d->request(d,j->j.put("sdk_source_commit","0000000000000000000000000000000000000000")));
+        test("sdk012_version_formats_are_exact",()->{
+            Data good=original.copy();request(good,j->j.put("sdk_version","0.12.0"));check(bind(good)!=null,"bare official SDK version refused");
+            for(Object version:new Object[]{"0.10.0","v0.10.0","0.11.0","v0.12.0-dev","v0.12.0 ",Integer.valueOf(12),JSONObject.NULL}){
+                Data d=original.copy();request(d,j->j.put("sdk_version",version));rejected(d,"SDK version "+version);
+            }
+        });
+        test("sdk012_sampler_requires_explicit_numeric_field_mask",()->{
+            for(Object mask:new Object[]{Integer.valueOf(0),Integer.valueOf(254),Integer.valueOf(256),"255",JSONObject.NULL}){
+                Data d=original.copy();request(d,j->j.getJSONObject("sampler_requested").put("set_fields",mask));rejected(d,"explicit field mask "+mask);
+            }
+            Data d=original.copy();request(d,j->j.getJSONObject("sampler_requested").remove("set_fields"));rejected(d,"missing explicit mask");
+            d=original.copy();d.request=new String(d.request,StandardCharsets.UTF_8).replace("\"set_fields\":255", "\"set_fields\":255.0").getBytes(StandardCharsets.UTF_8);
+            rejected(d,"fractional JSON mask is not coerced to integer");
+        });
         test("wrong_model_and_runtime_configuration",()->{
             String[] keys={"model_profile","model_architecture","model_sha256_verified","model_path","compute_requested","device_resolved","mode","runtime"};
             for(String key:keys){Data d=original.copy();request(d,j->j.put(key,"wrong"));rejected(d,key);}
@@ -204,7 +242,9 @@ public final class SdkExceptionFailureHostTest {
         });
         JSONObject result=new JSONObject().put("schema","hepta.sdk-exception-failure-audit-host.v1").put("all_pass",true)
                 .put("cases",cases).put("assertions",assertions).put("case_names",names)
-                .put("original_fake_sdk_receipts_replayed",true).put("real_host_parent_wait_70_and_143",true)
+                .put("original_fake_sdk_receipts_replayed",false).put("archived_sdk010_receipts_preserved_and_rejected",true)
+                .put("synthetic_sdk012_successor_receipts",true).put("synthetic_tokenizer_identity_is_not_retokenization",true)
+                .put("real_host_parent_wait_70_and_143",true)
                 .put("actual_run_handle_and_classification_blocks_executed",true).put("android_private_file_io_executed",false)
                 .put("real_proprietary_sdk_executed",false).put("phone_operations",0).put("business_verified",false);
         Files.write(output,(result.toString(2)+"\n").getBytes(StandardCharsets.UTF_8),StandardOpenOption.CREATE_NEW);

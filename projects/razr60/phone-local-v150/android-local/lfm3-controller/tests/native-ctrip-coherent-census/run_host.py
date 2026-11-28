@@ -161,6 +161,8 @@ def main():
     gate_proof=None;partial_banner_proof=None
     for relative,expected in PROTECTED.items():
         current=(source/relative).read_bytes();proof=current
+        if relative=='src/org/trillionnium/hepta/local/NativeCtripFormObservation.java':
+            proof=module(source/'tests/native-ctrip-home-observation/protected_home.py','coherent_home_proof').form_predecessor(current)
         if relative=='src/org/trillionnium/hepta/local/ObservationStabilityGate.java':
             proof=gate_predecessor(current)
             gate_proof={'current_sha256':sha(current),'predecessor_sha256':sha(proof),

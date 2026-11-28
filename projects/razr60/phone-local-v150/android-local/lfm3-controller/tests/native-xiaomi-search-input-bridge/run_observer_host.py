@@ -28,7 +28,7 @@ def main():
  if raw.stat().st_size!=703748 or h.sha(raw.read_bytes())!='a7680b4a53cc702c98da44439543984a933e67e0193e774df23ff07a8c569644':raise RuntimeError('complete d7 original receipt fixture pin')
  deps_png=h.png_sources(source)
  deps=[source/PKG/n for n in snap.JAVA]+[source/PKG/n for n in ['NativeXiaomiSearchInputObservation.java','NativeCtripFormObservation.java','NativeActionSnapshotCheck.java','ObservedTargetLabels.java']]+deps_png
- profiles=[source/'src/org/trillionnium/hepta/background'/(n+'.java') for n in ['ProfileIdentity','ProfileTarget','WindowOwnership']]
+ profiles=[source/'src/org/trillionnium/hepta/background'/(n+'.java') for n in ['ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership']]
  rect=source/'tests/qualification-scope/fixtures/android/graphics/Rect.java'
  fixtures=[source/'tests/native-observation-snapshot'/n for n in ['SnapshotChecks.java','ObservationEvidenceHost.java']]+[source/'tests/native-ax-observation/ActualAxPhoneChecks.java']
  inputs=deps+[source/PKG/'NativeCtripFlightPage.java',source/PKG/'NativeAppGoal.java']+profiles+[rect,*fixtures,HERE/'run_observer_host.py',HERE/'InputHistoryCases.fragment',source/'tests/native-form-history-observation/run_host.py',source/'tests/native-form-history-observation/HistoryPipelineCases.fragment',source/'tests/native-ax-observation/run_host.py',source/'tests/native-ax-observation/AxPipelineCases.fragment',source/'tests/native-observation-snapshot/run_host.py',source/'tests/native-observation-snapshot/SnapshotPipelineCases.fragment',source/'tests/observation-pipeline/ObserverPipelineHost.template',source/'tests/observation-diagnostics/run_host.py',raw]

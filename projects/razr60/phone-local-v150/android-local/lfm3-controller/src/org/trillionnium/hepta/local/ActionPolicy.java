@@ -51,7 +51,7 @@ public final class ActionPolicy {
                     ||!fixed.packageName.equals(action.packageName)||!ObservedAppLabels.project(fixed.appLabel).equals(action.appLabel))
                 throw new ActionDecision.InvalidActionException("fixed intent target was not supplied by this frame");
         }
-        if (!(ObservedAppLabels.ACTION_SCHEMA.equals(action.actionSchema)||ActionDecision.IME_ACTION_SCHEMA.equals(action.actionSchema)||ActionDecision.FIXED_INTENT_ACTION_SCHEMA.equals(action.actionSchema)) || apps == null
+        if (!(ObservedAppLabels.ACTION_SCHEMA.equals(action.actionSchema)||ActionDecision.IME_ACTION_SCHEMA.equals(action.actionSchema)||ActionDecision.FIXED_INTENT_ACTION_SCHEMA.equals(action.actionSchema)||ActionDecision.OBSERVED_FACT_ACTION_SCHEMA.equals(action.actionSchema)) || apps == null
                 || !apps.observationId.equals(action.observationId) || !apps.currentPackage.equals(currentPackage)
                 || shownApps == null || !apps.labels.keySet().equals(shownApps))
             throw new ActionDecision.InvalidActionException("app-label projection belongs to a different frame or schema");

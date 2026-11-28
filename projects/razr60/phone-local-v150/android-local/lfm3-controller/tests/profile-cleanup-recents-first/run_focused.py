@@ -4,7 +4,7 @@ import argparse,hashlib,importlib.util,json,os,stat,subprocess,sys,time,tracebac
 from pathlib import Path
 
 BG="src/org/trillionnium/hepta/background"
-NAMES=("ProfileIdentity","ProfileTarget","WindowOwnership","BrokerProtocol","PublicPermissionControllerUi",
+NAMES=("ProfileIdentity","ProfileTarget", 'ProfileNotesTarget',"WindowOwnership","BrokerProtocol","PublicPermissionControllerUi",
 "PublicOwnGroupPolicy","FixedIntentTools","BackgroundOwnedTaskPolicy","BackgroundOwnedSingleTask","ProfileTaskPolicy",
 "ProfileOwnedTask","ProfilePermissionTransient","ProfileDisplayCustody","PublicOwnGroupPhysicalFence","PublicProfileRecentHistory")
 PARENT="fd3e6f275c1082ce2197ad5629c4228d39780109"

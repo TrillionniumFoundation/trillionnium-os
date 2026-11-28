@@ -44,11 +44,18 @@ public final class PublicProfileBridgeProducer {
         if(finished||at<platform.io.now)throw new AssertionError("producer window clock/lifetime differs");
         platform.io.now=at;return owned.window(windowId,300,at+1000);
     }
-    public JSONObject retire(long at,boolean physicalChange)throws Exception{
+    public JSONObject retire(long at,boolean physicalChange)throws Exception{return retire(at,physicalChange,false);}
+    public JSONObject retire(long at,boolean physicalChange,boolean normalPhase)throws Exception{
         if(finished||at<platform.io.now)throw new AssertionError("producer retirement repeated or clock reversed");
         platform.io.now=at;if(physicalChange)platform.current=ForegroundConcurrencyHostTest.raw(1);
         if(!owned.observe())throw new AssertionError("actual producer lost its retained profile leaf");
-        owned.retire(at+1000);finished=true;
+        long deadline=at+1000;
+        if(normalPhase){
+            ProfileOwnedTask.CleanupPhase phase=owned.beginNormalCleanup(at,at+4000,()->true);
+            if(phase==null)throw new AssertionError("actual public normal phase not created");
+            deadline=phase.originalDeadline;
+        }
+        owned.retire(deadline);finished=true;
         if(!owned.cleanupKnown())throw new AssertionError("actual producer did not prove owned cleanup");
         return new JSONObject(owned.cleanupEvidence());
     }

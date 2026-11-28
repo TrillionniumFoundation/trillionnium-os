@@ -57,7 +57,7 @@ def main():
     report = {'schema': 'hepta.observation-display-scope.host-validation.v1', 'all_pass': False,
               'status': 'NOT_DEPLOYED', 'source_inputs': before, 'fixture': extraction,
               'actual_full_classes': ['BackgroundSession.Selection', 'BackgroundTaskTarget', 'PhoneObservation',
-                                      'ProfileTarget', 'ProfileIdentity', 'WindowOwnership'],
+                                      'ProfileTarget', 'ProfileNotesTarget', 'ProfileIdentity', 'WindowOwnership'],
               'boundary': 'Only synthetic JSON/Rect/clock/Android transport IO. No socket, frame capture, phone, root, model, or live authorization.',
               'compiler_contract': 'Java8 API release' if args.release8 else 'supplemental Java8 syntax/class target',
               'android_runtime': False, 'phone_actions': 0, 'stages': stages}

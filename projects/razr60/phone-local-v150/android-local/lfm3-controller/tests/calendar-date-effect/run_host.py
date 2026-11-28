@@ -163,7 +163,7 @@ def main():
             existing_android_owner_and_input_io_are_explicit_ports=True,whole_broker_compiled=False,no_method_logic_rewritten=True)
         result['extraction'] = put(out/'EXTRACTION.json',extraction)
         names=['InputChannelIsolation','WindowInfosCapture','AccessibilityWindowTokens','BrokerProtocol','ProfileIdentity',
-               'ProfileTarget','PublicOwnGroupPolicy','PublicPermissionControllerUi','FixedIntentTools','WindowOwnership']
+               'ProfileTarget', 'ProfileNotesTarget','PublicOwnGroupPolicy','PublicPermissionControllerUi','FixedIntentTools','WindowOwnership']
         production=[source/'src/org/trillionnium/hepta/background'/(x+'.java') for x in names]
         heads=[source/'compile-only/window-infos/android/view/InputWindowHandle.java',
                source/'compile-only/window-infos/android/window/WindowInfosListener.java']

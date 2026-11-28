@@ -492,14 +492,37 @@ final class VlmInferenceAdapter {
         '    static final class Preferences {Map<String,?> getAll(){return saved;}}\n'
         '    private static Preferences preferences(Context context){return new Preferences();}\n'
         +mode_parts['mode_key']+mode_parts['mode']+'}\n')
-    pure=['NativeXiaomiSearchInputObservation', 'NativeCtripFormObservation', 'ObservationCaptureEvidence', 'BackgroundTaskTarget','NativeAppGoal','NativeAppEvidence','NativeAppDomain','NativeCtripFlightPage','NativeXiaomiProductPage','NativeAppObservation','NotesCreateWorkflow','NotesOwnerIntent','CalculatorTaskInputGuard','CalculatorGoalContract','CalculatorCompletionEvidence','NotesTaskPhaseGuard','TaskCompletionGate','NotesCompletionEvidence','FixedIntentAttemptGuard','LastModelDecisionProjection','TaskAuthorization','ActionDecision','ActionPolicy','ObservedTargetLabels','ObservedScrollActions','ObservedImeEnter','SubmitAttemptGuard','ObservationStabilityGate','RecentActionProjection',
+    pure=['NativeXiaomiSearchInputObservation', 'NativeCtripFormObservation', 'ObservationCaptureEvidence', 'BackgroundTaskTarget','NativeAppGoal','NativeAppEvidence','NativeAppDomain','NativeXiaomiDetailScroll','NativeCtripFlightPage','NativeXiaomiProductPage','NativeAppObservation','NotesCreateWorkflow','NotesOwnerIntent','CalculatorTaskInputGuard','CalculatorGoalContract','CalculatorCompletionEvidence','NotesTaskPhaseGuard','TaskCompletionGate','NotesCompletionEvidence','FixedIntentAttemptGuard','LastModelDecisionProjection','TaskAuthorization','ActionDecision','ActionPolicy','ObservedTargetLabels','ObservedScrollActions','ObservedImeEnter','SubmitAttemptGuard','ObservationStabilityGate','RecentActionProjection',
           'PersistentActionPolicy','ImeVisibility','ObservationState','ObservedWindowMetadata','ObservedChildText',
           'RepeatActionGuard','SameStateNoEffectGuard','DecisionGrammar','ModelProfile','LocalRuntimeConfig','VlmPins','VlmResultContract',
           'ConservativeTokenBudget','AppCatalogueRanker','ObservedTextProjection','ObservedTransitionProjection',
           'CompactTaskHistory','PromptActionDomain','RecoveryQuiescence','RecoveryJournalTransaction',
           'QualificationScope','QualificationScopeConfig','MobiMindPrivateFiles','LocalTaskController','LocalInference','PhoneObservation','PixelNativeCensusEvidence','VisualPromptProjection','MobiMindContract','MobiMindPins',
           'ActionExecutionState','TaskCancellationQueue','SessionJournalQueue','SessionTerminalEvidence','ObservationDiagnostics','NativeActionSnapshotCheck']
-    pure += ['NativeCalendarDateEnvelope','NativeCalendarDateIntent','NativeCalendarDateProtocol','UiVenusInputContract','UiVenusPins']
+    pure += ['NativeCalendarDateEnvelope','NativeCalendarDateIntent','NativeCalendarDateProtocol','NativeCalendarDateProjection','NativeCalendarDateBitmap','UiVenusInputContract','UiVenusPins']
+    # The complete current Controller now references the real projection/codec.
+    # Reuse only the two already-executed explicit host graphics ports by literal
+    # AST extraction. No runner is executed and no Android or pixel claim is made.
+    graphics_source=source/'tests/native-calendar-projection/run_host.py'
+    graphics_raw=graphics_source.read_bytes()
+    if hashlib.sha256(graphics_raw).hexdigest()!='72413d7c1b1da3bc1cf59de30ac465d6d8daa8d92c801f89a8657a965d17a6f3':
+        raise RuntimeError('exact independently tested host graphics ports required')
+    graphics_literals={}
+    for node in ast.parse(graphics_raw).body:
+        if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name):
+            name=node.targets[0].id
+            if name in ('BITMAP','FACTORY'):
+                if name in graphics_literals:raise RuntimeError('unique host graphics literal required')
+                graphics_literals[name]=ast.literal_eval(node.value)
+    if set(graphics_literals)!={'BITMAP','FACTORY'} or any(type(v) is not str for v in graphics_literals.values()):
+        raise RuntimeError('two complete original host graphics port literals required')
+    graphics_provenance={}
+    for name,key in (('Bitmap','BITMAP'),('BitmapFactory','FACTORY')):
+        port=output/(name+'.java');raw=graphics_literals[key].encode()
+        if port.exists():raise RuntimeError('new host graphics compiler path required')
+        port.write_bytes(raw)
+        graphics_provenance[name]={'path':str(port),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+    if graphics_source.read_bytes()!=graphics_raw:raise RuntimeError('host graphics source changed')
     # Compile the real new value/file classes and their strict production JSON reader.
     pure += ['NativeOrderPreviewManual','NativeOrderPreviewManualFiles','WebEvidenceJson']
     if (pkg/'ObservedAppLabels.java').is_file():pure.append('ObservedAppLabels')
@@ -514,7 +537,7 @@ final class VlmInferenceAdapter {
     web_dom_canonical=source/'src/org/trillionnium/hepta/webprotocol/WebDomCanonical.java'
     files += [pkg/'web/WebFlightGoal.java',pkg/'web/WebShoppingGoal.java',web_protocol,web_dom_canonical,
               source/'tests/web-flight/legacy-boundary/WebShoppingQuote.java']
-    files += [source/'src/org/trillionnium/hepta/background'/(name+'.java') for name in ('FixedIntentTools','FixedIntentTarget','FixedIntentDispatch','BrokerProtocol','PublicPermissionControllerUi','PublicOwnGroupPolicy','ProfileIdentity','ProfileTarget','WindowOwnership')]
+    files += [source/'src/org/trillionnium/hepta/background'/(name+'.java') for name in ('FixedIntentTools','FixedIntentTarget','FixedIntentDispatch','BrokerProtocol','PublicPermissionControllerUi','PublicOwnGroupPolicy','ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership')]
     # The real immutable Selection is now part of ordinary authorization admission.
     # Replace only that former fixture class; broker/display transport stays explicit IO fake.
     background_raw=(pkg/'BackgroundSession.java').read_text()
@@ -524,6 +547,22 @@ final class VlmInferenceAdapter {
     legacy_selection=section(background_fixture, '    static final class Selection ', '    static final class Cleanup ')
     background_fixture=background_fixture.replace(legacy_selection,actual_selection+actual_package_check,1)
     background_fixture=background_fixture.replace('import org.json.JSONObject;', 'import org.json.JSONObject;\nimport org.json.JSONArray;\nimport java.util.*;',1)
+    # The new Controller reference must execute the same strict pure JSON view.
+    # Copy all three complete production methods verbatim; broker IO is still the
+    # original refusing fake and cannot create a profile receipt or effect.
+    cleanup_field_methods={signature:java_method(background_raw,signature) for signature in (
+        '    static JSONObject profileCleanupFieldView(JSONObject proof,boolean publicCleanup)throws Exception{',
+        '    private static long strictLong(JSONObject value,String key)throws Exception{',
+        '    private static void requireProfileFields(JSONObject value,String... names)throws Exception{')}
+    cleanup_field_body=''.join(cleanup_field_methods.values())
+    if any(signature in background_fixture for signature in cleanup_field_methods):
+        raise RuntimeError('no shadowed cleanup field-view method in original fixture')
+    if background_fixture.count('final class BackgroundSession {')!=1:
+        raise RuntimeError('one original BackgroundSession host fixture required')
+    background_fixture=background_fixture.replace('final class BackgroundSession {',
+        'final class BackgroundSession {\n'+cleanup_field_body,1)
+    background_fixture=background_fixture.replace('import org.json.JSONObject;',
+        'import org.json.JSONObject;\nimport java.io.IOException;',1)
     cleanup_marker='static final class Cleanup {'
     if background_fixture.count(cleanup_marker)!=1:raise RuntimeError('one legacy Cleanup type required')
     background_fixture=background_fixture.replace(cleanup_marker,cleanup_marker+'final PublicProfileBusinessRecoveryClient.Receipt businessRecovery=null;',1)
@@ -679,6 +718,20 @@ final class PublicProfileBusinessRecoveryClient {
         'native_action_bridge_excluded':{'bytes':len(section(s,'    private void requireNativeActionGuard(','    private String validate(').encode()),
             'sha256':hashlib.sha256(section(s,'    private void requireNativeActionGuard(','    private String validate(').encode()).hexdigest()},
         'phone_operations':False,'native_inference':False}
+    record['calendar_projection_compiler_dependencies']={
+        'actual_production_classes':['NativeCalendarDateProjection','NativeCalendarDateBitmap'],
+        'graphics_literal_source':{'path':str(graphics_source),'bytes':len(graphics_raw),
+            'sha256':hashlib.sha256(graphics_raw).hexdigest()},
+        'explicit_host_graphics_ports':graphics_provenance,
+        'pixel_or_android_qualification_claimed_here':False,
+        'complete_controller_unchanged':True,'original_cases_and_assertions_unchanged':True}
+    record['normal_cleanup_field_view_compiler_dependency']={
+        'production_source':{'path':str(pkg/'BackgroundSession.java'),'bytes':len(background_raw.encode()),
+            'sha256':hashlib.sha256(background_raw.encode()).hexdigest()},
+        'complete_verbatim_methods':{signature:{'bytes':len(body.encode()),
+            'sha256':hashlib.sha256(body.encode()).hexdigest()} for signature,body in cleanup_field_methods.items()},
+        'profile_receipt_or_effect_authority_added':False,
+        'original_scope_cases_and_assertions_unchanged':True}
     record['manual_preview_legacy_boundary']={
         'complete_controller_source_unchanged':True,'shared_native_session_fixture_unchanged':True,
         'actual_compiler_inputs':{
@@ -742,5 +795,20 @@ final class PublicProfileBusinessRecoveryClient {
     manual_record['generator'] = {'path':str(manual_path),'bytes':len(manual_raw),
         'sha256':hashlib.sha256(manual_raw).hexdigest()}
     record['automatic_manual_compiler_boundary'] = manual_record
+    # BEGIN OBSERVED_FACT_COMPILER_DEPENDENCIES
+    facts_path = source/'tests/qualification-scope/observed_fact_dependencies.py'
+    facts_raw = facts_path.read_bytes()
+    if hashlib.sha256(facts_raw).hexdigest() != '9be13aa4e057c92210dcb10542a277c1496e8064d262e9bd5c4e19c9f55cb456':
+        raise RuntimeError('exact observed-fact compiler dependency helper required')
+    facts = types.ModuleType('qualification_observed_fact_dependencies')
+    facts.__file__ = str(facts_path)
+    exec(compile(facts_raw,str(facts_path),'exec'),facts.__dict__)
+    files,facts_record = facts.prepare(source,output,files)
+    if facts_path.read_bytes() != facts_raw:
+        raise RuntimeError('observed-fact compiler dependencies changed during preparation')
+    facts_record['generator'] = {'path':str(facts_path),'bytes':len(facts_raw),
+        'sha256':hashlib.sha256(facts_raw).hexdigest()}
+    record['observed_page_facts_compiler_dependencies'] = facts_record
+    # END OBSERVED_FACT_COMPILER_DEPENDENCIES
     (output/'EXTRACTION.json').write_text(json.dumps(record,indent=2)+'\n')
     return files, record

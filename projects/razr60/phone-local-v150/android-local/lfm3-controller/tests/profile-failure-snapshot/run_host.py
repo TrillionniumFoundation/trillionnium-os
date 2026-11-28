@@ -12,7 +12,8 @@ import time
 
 JSON_SHA = "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
 BASE_BROKER_SHA = "1ba8ffb027d7ef8f84985853ab1482bc26bdd52989c3ef17fa07594515ec3fd4"
-ACK_METHOD_SHA = "533b218335afd212b136d9ebd3ab5c2812fe747e97df162d682a5fc10a12d805"
+ACK_METHOD_SHA = "2889eb8b091b8e2fcfc964284c0abe27f5b353b7b022ea142bd35c7fb38f1202"
+LEGACY_ACK_METHOD_SHA = "533b218335afd212b136d9ebd3ab5c2812fe747e97df162d682a5fc10a12d805"
 RAW_SHA = "41dc7715aa7e7516a56bac7737dbb6c9a4a2ef621bfc5414e00c57c311d14b9f"
 BG = "src/org/trillionnium/hepta/background"
 PKG = "org.trillionnium.hepta.background."
@@ -387,12 +388,26 @@ def generate(a, upstream, mode, broker, output, report):
         block, _, _ = upstream.extract(template, anchor)
         p = output / (name + ".java");p.write_text(header + block + "\n");generated.append(p)
     ack, start, _ = upstream.extract(a.session.read_text(), "        synchronized boolean retainedClosePair(int id,String scope)throws Exception{")
-    require(hashlib.sha256(ack.encode()).hexdigest()==ACK_METHOD_SHA, "original exact ACK parser changed")
+    require(hashlib.sha256(ack.encode()).hexdigest()==ACK_METHOD_SHA, "bound diagnostic ACK parser changed")
+    old_guard = '            int half=raw.length/2;\n            if(half<2||raw.length!=2*half||raw[half-1]!=\'\\n\'||raw[raw.length-1]!=\'\\n\'\n                    ||!HeptaAccessibilityService.sha(raw).equals(captured.getString("stored_sha256")))return false;'
+    new_guard = '            if(!HeptaAccessibilityService.sha(raw).equals(captured.getString("stored_sha256")))return false;\n            raw=org.trillionnium.hepta.background.ProfileBackDiagnostics.terminalSuffix(\n                    raw,captured,generation,id,profileBackTargetUid);if(raw==null)return false;\n            int half=raw.length/2;\n            if(half<2||raw.length!=2*half||raw[half-1]!=\'\\n\'||raw[raw.length-1]!=\'\\n\')return false;'
+    require(ack.count(new_guard)==1 and hashlib.sha256(ack.replace(new_guard,old_guard).encode()).hexdigest()==LEGACY_ACK_METHOD_SHA,
+            "original two-terminal predicate inverse changed")
+    session_source=a.session.read_text()
+    support_start=session_source.index("        private final Map<String,JSONObject> profileBackRequests=")
+    support_end=session_source.index("        synchronized boolean retainedClosePair(",support_start)
+    support=session_source[support_start:support_end]
+    strict_long,_,_=upstream.extract(session_source,"    private static long strictLong(")
+    strict_int,_,_=upstream.extract(session_source,"    private static int strictInt(")
     ack_source = '''package org.trillionnium.hepta.background;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.ByteBuffer;
+import java.nio.charset.CodingErrorAction;
+import java.io.IOException;
+import java.util.*;
 import org.json.JSONObject;
 final class RetainedPairHost {
     static final int LIMIT=65536;
@@ -413,9 +428,9 @@ final class RetainedPairHost {
         }
     }
     static final class HeptaAccessibilityService {static String sha(byte[] bytes){return ProfileIdentity.sha(bytes);}}
-''' + ack + "\n}\n"
+''' + strict_long + "\n" + strict_int + "\n" + support + ack + "\n}\n"
     ack_path = output / "RetainedPairHost.java";ack_path.write_text(ack_source);generated.append(ack_path)
-    extraction.append(dict(slot="ORIGINAL_ACK_PAIR_CONSUMER",source=ref(a.session),start_line=a.session.read_text()[:start].count("\n")+1,
+    extraction.append(dict(slot="BOUND_DIAGNOSTIC_ACK_PAIR_CONSUMER",source=ref(a.session),start_line=a.session.read_text()[:start].count("\n")+1,
         bytes=len(ack.encode()),sha256=hashlib.sha256(ack.encode()).hexdigest(),source_bytes_unchanged=True,
         kind="complete_production_method_with_explicit_private_file_io_port"))
     report[mode+"_extraction"] = extraction
@@ -458,7 +473,7 @@ def main():
     old_test = tests / "ProfileCleanupSettleHostTest.java"
     old_broker = a.source / "tests/profile-broker/ProfileBrokerHostTest.java"
     fixture = a.source / "tests/profile-cleanup-sampling/fixtures-synthetic/before-recents.txt"
-    pure = [a.source / BG / (n+".java") for n in upstream.NAMES]
+    pure = [a.source / BG / (n+".java") for n in upstream.NAMES]+[a.source / BG / "ProfileBackDiagnostics.java"]
     sources = set(pure + [a.source / BG / "ProfileTaskPlatform.java", a.source / BG / "BackgroundTaskOrganizer.java",
         common, old_test, old_broker, fixture, a.baseline_broker, a.candidate_broker, a.session,
         a.template, a.test, a.upstream_runner, Path(__file__).resolve(),

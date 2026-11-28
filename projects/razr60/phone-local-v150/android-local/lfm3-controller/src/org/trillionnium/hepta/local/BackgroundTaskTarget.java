@@ -43,6 +43,11 @@ final class BackgroundTaskTarget {
                                  BackgroundAutoTargetResolver.StartSelection automaticStart){
         if(profileTarget!=null&&(!explicitSelection||!profileTarget.packageName.equals(target)||selected.size()!=1
                 ||!selected.contains(target)||!target.equals(initial)))throw new IllegalArgumentException("隔离资料仅支持明确选择的单一应用实例");
+        NotesOwnerIntent.Result noteOwner=NotesOwnerIntent.parse(owner);
+        if(noteOwner.requiredManagedProfile10&&(!ProfileTarget.NOTES.equals(target)||!explicitSelection
+                ||profileTarget==null||profileTarget.profile.userId!=10||profileTarget.profile.serial!=10L
+                ||profileTarget.profile.parentUserId!=0))
+            throw new IllegalArgumentException("任务明确要求工作资料里的 Moto 笔记，请选择已保存的工作资料实例");
         this.profileTarget=profileTarget;this.automaticStart=automaticStart;
         if(automaticStart!=null){
             automaticStart.requireOwner(owner);

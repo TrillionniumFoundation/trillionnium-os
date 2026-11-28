@@ -52,7 +52,8 @@ public final class NativeCalendarDateSessionHostTest {
         NativeCalendarDateEnvelope envelope;NativeAppEvidence.Frame calendarFrame;boolean live=true,installation=true,failOfferJournal;
         int installationChecks;
         Env()throws Exception{this(OWNER);}
-        Env(String owner)throws Exception{
+        Env(String owner)throws Exception{this(owner,false);}
+        Env(String owner,boolean projectionRows)throws Exception{
             this.owner=owner;profile=NativeProfileIdentityHostTest.ctrip();selected=NativeProfileIdentityHostTest.selection(owner,profile);
             auth=TaskAuthorization.parse(owner).forExecutionSelection(selected);gate=auth.bind(TASK);goal=selected.taskTarget.nativeGoal;
             directory=Files.createTempDirectory(work,"session-");image=directory.resolve("calendar.png");privateWrite(image,png);
@@ -66,7 +67,10 @@ public final class NativeCalendarDateSessionHostTest {
             String run=id();session.beforeModelAction(1,action,run,START+50);
             // Explicit host Android/action receipt boundary; no platform dispatch was run.
             session.modelActionOutcome(action,run,true,true,false,hash("synthetic-year-action"),START+100);
-            calendarFrame=frame(calendarNodes(),START+200,id());session.observed(calendarFrame);
+            List<NativeAppEvidence.Node> calendar=calendarNodes();
+            if(projectionRows)for(int row=0;row<6;row++)calendar.add(node("n"+(20+row),"0/0/"+(2+row),
+                    "android.view.View","android.widget.ListView","","",50,300+row*250,1174,500+row*250,false));
+            calendarFrame=frame(calendar,START+200,id());session.observed(calendarFrame);
             check(NativeCtripFlightPage.CALENDAR.equals(session.domain().phase),"actual inspected CALENDAR transition");
             envelope=envelope(calendarFrame);
         }

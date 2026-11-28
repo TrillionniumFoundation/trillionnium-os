@@ -17,7 +17,7 @@ def main():
     source,out=a.source.resolve(),a.output.resolve()
     out.mkdir(parents=True,exist_ok=False)
     package=source/'src/org/trillionnium/hepta/background'
-    common=[package/(n+'.java') for n in ('ProfileIdentity','ProfileTarget','WindowOwnership','FixedIntentTools','PublicPermissionControllerUi','PublicOwnGroupPolicy')]
+    common=[package/(n+'.java') for n in ('ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership','FixedIntentTools','PublicPermissionControllerUi','PublicOwnGroupPolicy')]
     test=Path(__file__).with_name('ProfileQuotaHostTest.java')
     broker=package/'BackgroundDisplayBroker.java'
     text=broker.read_text()

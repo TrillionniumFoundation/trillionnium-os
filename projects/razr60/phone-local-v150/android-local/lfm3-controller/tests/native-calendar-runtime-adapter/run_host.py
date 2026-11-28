@@ -58,6 +58,7 @@ def prepare(S, O, report):
 }
 '''
     generated('org/trillionnium/hepta/local/LocalModelEngine.java', engine)
+    generated('org/trillionnium/hepta/local/Mobi047InferenceAdapter.java', 'package org.trillionnium.hepta.local;\nfinal class Mobi047InferenceAdapter implements LocalInference {\n    Mobi047InferenceAdapter(android.content.Context context,LocalModelEngine engine){throw new UnsupportedOperationException("Mobi process is outside original visual routing cases");}\n    public LocalRuntimeConfig configuration(){throw new UnsupportedOperationException("no Mobi runtime authority in visual boundary");}\n    public Handle generate(String p,String s,java.io.File f,DecisionGrammar g,int n,long ms,Callback c){throw new UnsupportedOperationException("no Mobi execution in visual boundary");}\n}\n')
     generated('org/trillionnium/hepta/local/EngineInferenceAdapter.java', '''package org.trillionnium.hepta.local;
 final class EngineInferenceAdapter implements LocalInference {
  EngineInferenceAdapter(LocalModelEngine unused){throw new UnsupportedOperationException("nonvisual model launch is outside this gate");}

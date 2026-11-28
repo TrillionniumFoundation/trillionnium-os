@@ -1,0 +1,9 @@
+{
+  "baseline_head": "bf50cc3ba4826f44a413e42cff960ab14908e169",
+  "files": {
+    "LocalModelEngine.java": "1a8ba7a8a693a1c57ac13acf67f55912c6064a73524de8647bbc2032e61bbf17",
+    "MemoryAvailability.java": "bce1c5e23aba1febec3fab53794cf80c16d713df4bedf4a4d404d05e3c833003",
+    "ModelProfile.java": "956ca4755e679669abaab7c57f10466934aea25680805f86662055787f685dd3",
+    "RuntimeConfigTransaction.java": "c3932b896aa3f95131126f16411b1200b076ec05b63f0f5809be9e5c0b307b02"
+  }
+}

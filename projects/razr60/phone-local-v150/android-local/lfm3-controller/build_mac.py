@@ -34,8 +34,8 @@ source_before=source_inputs(ROOT)
 # Adding Mobi's independently built libc++ changes global locale/exception symbol
 # resolution during plugin dlopen (observed bad_cast in its IOS constructors).
 # Reuse the existing SDK runtime; the assembler still verifies both full runtimes.
-SDK_CPP_PIN = {'source_name':'llama_cpp/libggml-base.so','bytes':3534496,
-    'sha256':'bdd15d0ea024fd34a64d2eba32de79f615d35b79253e25b27b1440944fa6df40'}
+SDK_CPP_PIN = {'source_name':'llama_cpp/libggml-base.so','bytes':3578280,
+    'sha256':'cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a'}
 SDK_CPP_PATH = GENIEX/SDK_CPP_PIN['source_name']
 SDK_CPP_ABI = {'__cxa_begin_catch','__cxa_end_catch','__gxx_personality_v0','_ZTISt9exception'}
 BOUNDARY_UNDEFINED = SDK_CPP_ABI | {'fflush','fprintf','geniex_llm_generate','memset','stderr'}
@@ -197,15 +197,15 @@ receipt={'schema':'hepta.local-model.mac-build.v2','compile_sdk':34,'target_sdk'
     'source_head_from_ci':os.environ.get('SOURCE_HEAD_SHA'),
     'source_inputs':source_before,
     'source_root':str(ROOT),'sdk':str(SDK),'ndk_compiler':str(NDK/'aarch64-linux-android30-clang'),
-    'geniex_version':'0.10.0','geniex_source_commit':'071f609995470bdb0e0769ab964754adfaab7e47',
+    'geniex_version':'0.12.0','geniex_source_commit':'cbc93b313d6524b056d67975b8cc9f1f9977727b',
     'runtime':'llama_cpp','model':'LiquidAI/LFM3-1.7B-GGUF','model_sha256':'43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452',
     'compute_default':'npu','context_default':8192,
     'model_profile_default':DEFAULT_PROFILE,'model_profiles':PROFILES,'llama_source_commit':LLAMA_COMMIT,
     'worker_adapter':adapter_receipt,'compile_only_framework_headers':compile_only_receipt,
     'sdk_exception_boundary':{'production_c_object_verified':True,'cpp_runtime_path':str(SDK_CPP_PATH),
         'cpp_runtime_bytes':SDK_CPP_PIN['bytes'],'cpp_runtime_sha256':SDK_CPP_PIN['sha256'],
-        'cpp_runtime_provenance':'existing_pinned_geniex_0_10_0_libggml_base_exports',
-        'geniex_archive_sha256':GENIEX_ARCHIVE_SHA256,'vendor_sdk_or_abi_changed':False,
+        'cpp_runtime_provenance':'existing_pinned_geniex_0_12_0_libggml_base_exports',
+        'geniex_archive_sha256':GENIEX_ARCHIVE_SHA256,'vendor_sdk_or_abi_changed':True,
         'boundary_undefined_symbols':sorted(boundary_symbols),'sdk_exception_abi_symbols':sorted(SDK_CPP_ABI),
         'sdk_exception_abi_exports_verified':True,'additional_cpp_runtime_linked':False,
         'actual_elf_needed':needed,

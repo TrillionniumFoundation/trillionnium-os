@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#define HEPTA_LLAMA_COMMIT "19cce6919992fdffd92e0ac152caaf1e2b8f254e"
+#define HEPTA_LLAMA_COMMIT "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30"
 typedef struct {
     const char *id,*filename,*sha256,*architecture;
     uint64_t bytes;

@@ -70,6 +70,10 @@ final class NativeAppSession {
     private CalendarOffer calendarDateOffer;
     private CalendarSelectionEvidence calendarSelection;
     private volatile ManualFixture manualFixture;
+    private boolean detailScrollReserved;
+    private NativeXiaomiDetailScroll.Offer detailScrollOffer;
+    private Map<String,Object> detailScrollQueryHistory,detailScrollOpenHistory,detailScrollObserved;
+    private NativeAppEvidence.Frame detailScrollAfter;
 
     /** Controller wake-up only. Implementations must hand control back to the
      * ordinary task worker; this interface has no observation or input method. */
@@ -106,7 +110,7 @@ final class NativeAppSession {
             synchronized(offer){
                 need(offer.modelRequest==this,"the actually registered original model request is required");
                 offer.session.requireCalendarModelOwner(offer);
-                arrival.accepted.requireBound(offer.requireModelProducer(),offer.source.image,offer.grammar);
+                arrival.accepted.requireBound(offer.requireModelProducer(),offer.source.modelImage(),offer.grammar);
                 offer.requireArrivalDeadline(arrival,registeredElapsed);
             }
         }
@@ -432,7 +436,7 @@ final class NativeAppSession {
             synchronized(read.model.offer){
                 requireSelectionOwner(actual,read.model.offer.requireArrivalDeadline(read.model.arrival,sealedElapsed));
                 read.model.offer.session.requireCalendarModelOwner(read.model.offer);
-                read.model.arrival.accepted.requireBound(read.model.offer.inference,read.model.offer.source.image,read.model.offer.grammar);
+                read.model.arrival.accepted.requireBound(read.model.offer.requireModelProducer(),read.model.offer.source.modelImage(),read.model.offer.grammar);
                 need(permitRecordSha.equals(readRecord("native-calendar-permit-attempt.json",attempt))
                         &&inputRecordSha.equals(readRecord("native-calendar-input-attempt.json",inputRecord)),
                         "calendar original journals changed after input");
@@ -484,7 +488,7 @@ final class NativeAppSession {
             need(selectionConsumed,"selection verification was not reserved");
             actual.requireSuccessfulOriginal(this,inputAttempt);
             read.model.offer.session.requireCalendarModelOwner(read.model.offer);
-            read.model.arrival.accepted.requireBound(read.model.offer.inference,read.model.offer.source.image,read.model.offer.grammar);
+            read.model.arrival.accepted.requireBound(read.model.offer.requireModelProducer(),read.model.offer.source.modelImage(),read.model.offer.grammar);
             need(permitRecordSha.equals(readRecord("native-calendar-permit-attempt.json",attempt))
                     &&inputRecordSha.equals(readRecord("native-calendar-input-attempt.json",inputRecord)),
                     "calendar originals changed during selection verification");
@@ -616,7 +620,7 @@ final class NativeAppSession {
             try{
                 CalendarModelArrival actual=modelArrival;
                 session.requireCalendarModelOwner(this);requireArrivalDeadline(actual,actual.receivedElapsed);
-                actual.accepted.requireBound(requireModelProducer(),source.image,grammar);
+                actual.accepted.requireBound(requireModelProducer(),source.modelImage(),grammar);
                 need(session.usedRuns.add(actual.accepted.requestId())&&++session.ordinal<=MAX_ACTIONS,
                         "same model run already consumed or native task action budget exhausted");
                 NativeCalendarDateIntent intent=protocol.propose(actual.accepted.rawText(),actual.accepted.requestId(),
@@ -636,7 +640,7 @@ final class NativeAppSession {
                 // Any failure leaves the offer/model slot consumed and closed.
                 session.journal.write("native-calendar-model-registration.json",NativeAppEvidence.immutableMap(record));
                 session.requireCalendarModelOwner(this);
-                actual.accepted.requireBound(requireModelProducer(),source.image,grammar);
+                actual.accepted.requireBound(requireModelProducer(),source.modelImage(),grammar);
                 long completed=requireArrivalDeadline(actual,requested);
                 CalendarModelRequest accepted=new CalendarModelRequest(this,actual,intent,record,completed);
                 modelRequest=accepted;return accepted;
@@ -752,9 +756,10 @@ final class NativeAppSession {
      * page can enter this separate, one-use fixture phase. */
     boolean manualFixtureDetailReady(String observationId){
         NativeOrderPreviewManual.Owner owner=NativeOrderPreviewManual.recognize(goal);if(owner==null)return false;live();
-        return "preview_open_sku".equals(owner.purpose)&&manualFixture==null
-                &&current!=null&&current.frame.observationId.equals(observationId)
-                &&inFlight==null&&pending==null&&product!=null&&product.quote!=null
+        if(!"preview_open_sku".equals(owner.purpose)||manualFixture!=null||current==null
+                ||!current.frame.observationId.equals(observationId)||inFlight!=null||pending!=null)return false;
+        if(detailScrollReserved)return detailScrollAfter==current.frame&&detailScrollObserved!=null;
+        return current.detailScroll==null&&product!=null&&product.quote!=null
                 &&"detail_display".equals(product.quote.kind)&&productQueryProof!=null&&productOpenProof!=null
                 &&productSemantic!=null&&productSemantic.equals(product.quote.semanticFingerprint);
     }
@@ -959,6 +964,12 @@ final class NativeAppSession {
             if(f.capture.inputHistory())need(goal.readsXiaomiProduct()&&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)
                     &&installed.profileTarget!=null,"historical empty input requires the supported installed Xiaomi profile");
         }
+        if(f.pixelNativeCensus!=null){
+            Map<?,?> receipt=f.pixelNativeCensus.completeReceipt(),bound=(Map<?,?>)receipt.get("binding");
+            need(NativeXiaomiDetailScroll.ownerRequested(goal)&&goal.contractSha256.equals(bound.get("native_goal_sha256"))
+                    &&installed.apkSetSha256.equals(receipt.get("installed_set_sha256")),
+                    "pixel product companion must retain this original goal and actual installation");
+        }
         NativeAppEvidence.requireProfileTarget(installed.profileTarget,f.profileWindow);
         if(f.profileWindow!=null)f.profileWindow.requireMatches(installed.profileTarget,generation,displayId,f.windowId,
                 f.profileWindow.taskId,f.capturedElapsedMs);
@@ -986,6 +997,8 @@ final class NativeAppSession {
         if(product!=null&&NativeXiaomiProductPage.HOME_LOADING.equals(product.phase)&&productHomeLoadingSince<0)
             productHomeLoadingSince=frame.capturedElapsedMs;
         if(pending!=null)advancePending(frame);
+        if(detailScrollReserved&&pending==null&&detailScrollAfter==null)
+            need(invalid,"spent detail-scroll attempt requires its original fresh-observation chain");
         current=buildDomain(frame);
         Map<String,Object> e=base();e.put("frame",frame.evidence());e.put("provider",flight!=null?flight.evidence():product.evidence());
         e.put("domain",current.evidence());e.put("progress",progress());
@@ -1170,6 +1183,18 @@ final class NativeAppSession {
                 if(productOpenProof!=null&&productSemantic!=null&&productSemantic.equals(product.quote.semanticFingerprint)){
                     if(goal.orderPreview==null)result=productResult(frame);
                     else{
+                        NativeXiaomiDetailScroll.Offer disclosure=detailScrollReserved?null:
+                                NativeXiaomiDetailScroll.offer(goal,installed,frame,product);
+                        if(disclosure!=null){
+                            Map<String,Object> detailView=NativeAppEvidence.map();
+                            detailView.put("actual_detail_quote",product.quote.modelView());
+                            detailView.put("next_goal","已通过本次真实查询和同一商品卡片进入详情。当前完整页面的“已选”区尚不可见。你可选择当前提供的 ScrollView 及其已观察方向滚动一次以取得新页面原件，也可结束为 partial/failure。不能点击加入购物车、立即购买或隐藏节点；滚动不证明已打开规格或已完成订单。");
+                            Map<String,String> scrollPurpose=new TreeMap<String,String>();
+                            scrollPurpose.put(disclosure.scroll.id,NativeXiaomiDetailScroll.PURPOSE);
+                            return new NativeAppDomain(frame,NativeXiaomiDetailScroll.PHASE,Collections.<String>emptySet(),
+                                    Collections.<String,String>emptyMap(),scrollPurpose,false,detailView,null,
+                                    Collections.singletonList("fresh_post_scroll_detail_capture_required"),disclosure);
+                        }
                         Map<String,Object> review=budgetReview(frame);
                         view.put("order_preview_price_review",review);
                         view.put("next_goal",review.get("message"));missing.add("selected_sku_quantity_and_checkout_total_unverified");
@@ -1733,6 +1758,7 @@ final class NativeAppSession {
         Map<String,Object> evidence(){Map<String,Object> e=NativeAppEvidence.map();e.put("ordinal",ordinal);e.put("step",step);e.put("model_run_id",run);
             e.put("action",action.action);e.put("purpose",purpose);e.put("node_id",action.nodeId);e.put("node_label",action.nodeLabel);
             e.put("literal_type_text",action.text);e.put("done_status",action.status);e.put("before",before.frame.evidence());
+            if(NativeXiaomiDetailScroll.PURPOSE.equals(purpose))e.put("scroll_direction",action.direction);
             e.put("dispatch_started_elapsed_ms",started);e.put("dispatch_finished_elapsed_ms",finished==0?null:Long.valueOf(finished));
             e.put("expected_date",date==null?null:date.toString());e.put("actual_action_receipt",receipt);
             if(guard!=null)e.put("native_action_guard",guard.evidence());return e;}
@@ -1748,6 +1774,15 @@ final class NativeAppSession {
             need("wait".equals(action.action)&&++productHomeLoadingWaits<=MAX_PRODUCT_HOME_LOADING_WAITS,"bounded model-issued home loading wait required");
         String purpose="back".equals(action.action)?current.purposes.get("back"):action.nodeId==null?action.action:current.purposes.get(action.nodeId);
         LocalDate date=null;
+        if(NativeXiaomiDetailScroll.PURPOSE.equals(purpose)){
+            need(!detailScrollReserved&&current.detailScroll!=null&&productQueryProof!=null&&productOpenProof!=null
+                    &&product!=null&&product.quote!=null&&productSemantic!=null
+                    &&productSemantic.equals(product.quote.semanticFingerprint),"one real query/card/detail disclosure attempt required");
+            current.detailScroll.requireDecision(current.frame,action);
+            detailScrollReserved=true;detailScrollOffer=current.detailScroll;
+            detailScrollQueryHistory=productQueryProof;detailScrollOpenHistory=productOpenProof;
+            // Reservation is not reset on journaling failure, stale rejection or unknown effect.
+        }
         if("query_observed_form".equals(purpose)){need(confirmedFormDate!=null&&flight!=null&&flight.form!=null&&flight.form.matches(confirmedFormDate)
                     &&calendarYearProof!=null&&queryAttempts.size()<2&&queryAttempts.add(confirmedFormDate),"one explicit query per proved date, maximum two");date=confirmedFormDate;}
         else if(purpose!=null&&purpose.startsWith("navigate_departure_date:")){date=LocalDate.parse(purpose.substring("navigate_departure_date:".length()));
@@ -1875,8 +1910,18 @@ final class NativeAppSession {
             proof.put("query_or_result_proof_created",false);proof.put("business_verified",false);
             outcome.put("product_query_reservation_release",proof);
         }
+        boolean detailReturned=NativeXiaomiDetailScroll.PURPOSE.equals(a.purpose)
+                &&accepted&&dispatched&&!stale&&provedReturnedDetailScroll(a,actionExecution,finished);
+        if(NativeXiaomiDetailScroll.PURPOSE.equals(a.purpose)){
+            outcome.put("detail_scroll_attempt_spent",true);outcome.put("detail_scroll_effect_and_drain_verified",detailReturned);
+            outcome.put("automatic_scroll_retry",false);outcome.put("sku_panel_opened",false);
+            if(actionExecution!=null)outcome.put("detail_scroll_execution_sha256",NativeAppEvidence.fingerprint(actionExecution));
+        }
         a.finished=finished;a.receipt=NativeAppEvidence.immutableMap(outcome);
         Map<String,Object> e=base();e.put("attempt",a.evidence());journal.write(String.format(java.util.Locale.ROOT,"native-app-outcome-%02d.json",a.ordinal),e);a.outcomeJournaled=true;inFlight=null;
+        if(NativeXiaomiDetailScroll.PURPOSE.equals(a.purpose)&&!detailReturned){
+            invalidate("detail_scroll_effect_or_drain_not_confirmed_no_retry");return;
+        }
         // Only the durable receipt above releases a reservation. The old frame
         // and old model run stay unusable; neither a result nor an action is made.
         if(release){queryAttempts.remove(a.date);requireReobservationAfterReleasedReservation(a,finished);}
@@ -1993,11 +2038,41 @@ final class NativeAppSession {
     private static long executionNumber(Map<?,?> value,String key){
         Object number=value.get(key);return number instanceof Long||number instanceof Integer?((Number)number).longValue():-1;
     }
+    private boolean provedReturnedDetailScroll(Attempt a,Map<String,Object> x,long finished){
+        if(!detailScrollReserved||detailScrollOffer==null||a.before.detailScroll!=detailScrollOffer
+                ||a.before!=current||a.guard!=null||pending!=null||x==null
+                ||detailScrollQueryHistory==null||detailScrollOpenHistory==null
+                ||!NativeXiaomiDetailScroll.PURPOSE.equals(a.purpose)||!"scroll".equals(a.action.action))return false;
+        detailScrollOffer.requireDecision(a.before.frame,a.action);
+        if(!"hepta.action-execution.v1".equals(x.get("schema"))||!"serial_action_worker".equals(x.get("execution_kind"))
+                ||!(x.get("operation_id") instanceof String)||!NativeAppEvidence.id((String)x.get("operation_id"))
+                ||!taskId.equals(x.get("task_id"))||!a.run.equals(x.get("model_run_id"))
+                ||!a.before.frame.observationId.equals(x.get("observation_id"))
+                ||!authorization.authorization.sha256.equals(x.get("authorization_sha256"))
+                ||executionNumber(x,"window_id")!=a.before.frame.windowId||executionNumber(x,"display_id")!=displayId
+                ||!generation.equals(x.get("background_generation"))||x.get("native_action_guard")!=null)return false;
+        for(String key:java.util.Arrays.asList("effect_entered","effect_returned","api_accepted","worker_drained",
+                "callback_published","callback_authority_current"))if(!Boolean.TRUE.equals(x.get(key)))return false;
+        if(!Boolean.FALSE.equals(x.get("retired"))||!x.containsKey("retirement_reason")||x.get("retirement_reason")!=null
+                ||!Boolean.FALSE.equals(x.get("automatic_redispatch")))return false;
+        long queued=executionNumber(x,"queued_elapsed_ms"),deadline=executionNumber(x,"deadline_elapsed_ms");
+        long drained=executionNumber(x,"worker_drained_elapsed_ms");
+        return queued>=a.started&&deadline>queued&&deadline-queued<=8000&&drained>=queued&&drained<=finished&&finished<deadline;
+    }
     private void advancePending(NativeAppEvidence.Frame frame){
         Attempt a=pending;need(a!=null&&a.receipt!=null&&frame.capturedElapsedMs>=a.finished,"post-action native frame precedes outcome");
         if(frame.capturedElapsedMs-a.finished>OBSERVED_TRANSITION_MS){invalidate("actual_native_transition_observation_deadline");return;}
         boolean complete=false;Map<String,Object> proof=NativeAppEvidence.map();proof.put("attempt",a.evidence());proof.put("after",frame.evidence());
-        if(flight!=null){
+        if(NativeXiaomiDetailScroll.PURPOSE.equals(a.purpose)){
+            need(detailScrollReserved&&detailScrollOffer==a.before.detailScroll
+                    &&Boolean.TRUE.equals(a.receipt.get("detail_scroll_effect_and_drain_verified")),
+                    "only the durable original detail-scroll outcome can advance");
+            Map<String,Object> observed=NativeXiaomiDetailScroll.capturedAfter(detailScrollOffer,frame,a.finished);
+            proof.put("historical_query",detailScrollQueryHistory);proof.put("historical_card_detail",detailScrollOpenHistory);
+            proof.put("detail_disclosure",observed);proof.put("business_transition_verified",false);
+            proof.put("query_or_result_proof_created",false);proof.put("sku_panel_opened",false);
+            detailScrollObserved=NativeAppEvidence.immutableMap(proof);detailScrollAfter=frame;complete=true;
+        }else if(flight!=null){
             String p=a.purpose;
             if("inspect_departure_year".equals(p)&&NativeCtripFlightPage.CALENDAR.equals(flight.phase)&&a.flight.form!=null){
                 LocalDate proposed=null;Map<String,Object> header=null;
@@ -2146,6 +2221,8 @@ final class NativeAppSession {
         e.put("flight_login_proposal_observation",flightLoginProposalObservation);
         e.put("product_home_loading_since_elapsed_ms",productHomeLoadingSince<0?null:Long.valueOf(productHomeLoadingSince));
         e.put("product_home_loading_wait_attempts",productHomeLoadingWaits);
+        if(detailScrollReserved){e.put("detail_scroll_attempt_spent",true);e.put("detail_scroll_observed",detailScrollObserved);
+            e.put("detail_scroll_has_order_completion_authority",false);}
         e.put("product_query_observed",productQueryProof!=null);e.put("product_detail_navigation_observed",productOpenProof!=null);e.put("pending",pending==null?null:pending.evidence());e.put("transitions",transitions);return e;}
     private Map<String,Object> base(){Map<String,Object> e=NativeAppEvidence.map();e.put("schema",SCHEMA);e.put("task_id",taskId);
         e.put("owner_sha256",goal.ownerSha256);e.put("execution_target_sha256",target.targetSha256);e.put("authorization_sha256",authorization.authorization.sha256);

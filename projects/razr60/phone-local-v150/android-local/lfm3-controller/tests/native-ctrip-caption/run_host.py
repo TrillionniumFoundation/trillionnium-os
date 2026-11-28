@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import time
@@ -189,6 +190,12 @@ def main():
         result["inputs_before"], result["tools_before"] = before, tool_before
         for path in production:
             fact = meta(path)
+            if path.name == 'NativeCtripFormObservation.java':
+                proof = runpy.run_path(str(source / 'tests/native-ctrip-home-observation/protected_home.py'))['form_predecessor'](path.read_bytes())
+                fact = dict(bytes=len(proof), sha256=hashlib.sha256(proof).hexdigest())
+            if path.name == 'NativeXiaomiSearchInputObservation.java':
+                proof = runpy.run_path(str(source / 'tests/native-xiaomi-home-observation/protected_stagea.py'))['pure_predecessor'](path.read_bytes())
+                fact = dict(bytes=len(proof), sha256=hashlib.sha256(proof).hexdigest())
             if [fact["bytes"], fact["sha256"]] != FIXED_PRODUCTION[path.name]:
                 raise RuntimeError("unchanged complete production required: " + path.name)
         if meta(jar)["sha256"] != JSON_SHA or jar.stat().st_size != 78332:

@@ -310,7 +310,8 @@ def native_budget_valid(native, expected_context, expected_model_profile="lfm3-1
             and budget.get("checked") is True and budget.get("admitted") is True and budget.get("is_exact_token_count") is True
             and budget.get("add_special") is True and budget.get("parse_special") is True and budget.get("input_ids_passed_directly") is True
             and type(tokens) is int and 0<tokens<=expected_context and type(budget.get("input_ids_count")) is int and budget["input_ids_count"]==tokens
-            and isinstance(sdk_profile,dict) and type(sdk_profile.get("prompt_tokens")) is int and sdk_profile["prompt_tokens"]==tokens
+            and isinstance(sdk_profile,dict) and type(sdk_profile.get("total_prompt_tokens")) is int and sdk_profile["total_prompt_tokens"]==tokens
+            and type(sdk_profile.get("prompt_tokens")) is int and 0<=sdk_profile["prompt_tokens"]<=tokens
             and isinstance(budget.get("input_ids_sha256"),str) and re.fullmatch(r"[a-f0-9]{64}",budget["input_ids_sha256"]) is not None
             and budget.get("context_tokens")==expected_context and budget.get("generation_tokens")==generation
             and budget.get("reserved_tokens")==256 and type(budget.get("total_context_tokens")) is int

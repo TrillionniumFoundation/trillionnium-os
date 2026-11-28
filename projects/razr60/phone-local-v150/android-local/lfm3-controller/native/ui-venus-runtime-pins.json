@@ -3,13 +3,13 @@
   "worker_build_qualified": true,
   "ordinary_app_runtime_qualified": false,
   "geniex_release_member": false,
-  "sdk_source_commit": "071f609995470bdb0e0769ab964754adfaab7e47",
-  "llama_source_commit": "19cce6919992fdffd92e0ac152caaf1e2b8f254e",
+  "sdk_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+  "llama_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
   "worker": {
     "source_name": "libhepta_ui_venus_runner.so",
     "apk_name": "libhepta_ui_venus_runner.so",
-    "bytes": 58144,
-    "sha256": "5fa2dcae05fb649157d96481c5890c157301c76dab3522fcabcbe01b9b0d8551",
+    "bytes": 58208,
+    "sha256": "240c10cd428e72cb7361c1d022734327748eacdbaf070951d7f7d688136dd95c",
     "needed": [
       "libgeniex.so",
       "libllama.so",
@@ -19,12 +19,12 @@
     ],
     "runpath": "$ORIGIN"
   },
-  "build_receipt_sha256": "3dac4c0e91bd9c088e7330394953f6df74596feff04c7e815672ee8d3392e705",
-  "native_source_manifest_sha256": "87842f36e1ff9577235c3855a3e04be139af4c942eb3e1b452f966a8db923776",
+  "build_receipt_sha256": "d7c8fd51d168cee4ecd238a86953f4d7d763b4f77297873d057fadc0a48006c3",
+  "native_source_manifest_sha256": "5781b694525aa263b831906a87023e4bbf323096233684376883593b9284b105",
   "build_receipt_schema": "hepta.ui-venus.app-native-android-build.v1",
-  "source_generation_sha256": "4bd089e0d061ce1832fda00e764b28e282eb2a991c6037fa50d6f585f3543000",
-  "core_source_sha256": "c029dc5b81f655f7f15eab158e4dc3f37ba70e9bd21b0abdd92ab0bd1cb4fa78",
-  "wrapper_source_sha256": "1dc01c74a612f3566a4f3190266bcc808dc55582da0aea4cce652a6f299b9f04",
+  "source_generation_sha256": "a032a49e0a05ef5d608bf2cb1ad28a2ef6335ef2b243fcf34b2bab34aed6ab04",
+  "core_source_sha256": "767fd5c1f4ae3beba8ea22cc86d3de4923cefede6b29eab5993ebe4d001b8229",
+  "wrapper_source_sha256": "d175b07f001ebc006f50041b0c6eab3aeae31400a7ab21ec78174d880a125941",
   "entry_guard_sha256": "f9d8d6d4cc29257990c9a1d85dda5550157a473511f199683d63b7aa45f24bf5",
   "actual_ndk_revision": "28.1.13356709",
   "source_manifest_name": "DRAFT-MANIFEST.json",
@@ -39,8 +39,10 @@
     "bytes": 918165664,
     "sha256": "6ef77c3bf87391664be7cd71c595352e7281dabe52f24e961e2deace550f3af2"
   },
-  "runtime_core_source_sha256": "28c7209d50b4a13e03b22d65afad92defbb0761aaac6e93c39170ea7d13ac396",
-  "build_helper_sha256": "8ffbf2f722cc7279d7495ef96c62fe1b60fe9463f2b29e7e9fa396f190ed112d",
-  "source_boundary_sha256": "d9eea89459fe8903157484548975c86009ec400a9430b63f43fdd74532c5a845",
-  "baseline_app_source_generation_sha256": "c84fd4e7d97f2657aaf3e16f1307ba032ca9dc6c03f0f5d5a4fa3659960a91d5"
+  "runtime_core_source_sha256": "dded2523de145685c171fd3dfe56c9a2e101c00beff6e6c8d7560eb6977a46a9",
+  "build_helper_sha256": "e8ab1cfb5514f19f2549513b972a47c9bcd0724869799e68565e5f8704ed26b5",
+  "source_boundary_sha256": "085691620279f28bc19bd61b2330bbf2a03a4ad491168e5b0bb1fbab67b4e45b",
+  "baseline_app_source_generation_sha256": "4bd089e0d061ce1832fda00e764b28e282eb2a991c6037fa50d6f585f3543000",
+  "abi_migration_verified": true,
+  "source_migration_receipt": "SOURCE-BOUNDARY.json"
 }

@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import time
 
@@ -66,6 +67,64 @@ def body(raw,start):
             if depth==0:return raw[first:i+1]
         i+=1
     raise RuntimeError('unterminated body')
+def ordinary_form_evidence_sources(source):
+    root=Path(source)/'tests/native-ctrip-form-history-evidence'
+    return [root/'legacy_form_evidence.py',root/'service-splices.json']
+
+
+def ordinary_form_evidence_predecessor(service):
+    """Whole Service proof copy only; real extraction keeps the supplied source."""
+    paths=ordinary_form_evidence_sources(Path(__file__).resolve().parents[2])
+    pins=('713e355df37f827ca63c8830598f7b9478f7dcc91481496308a5fb4b15940d94',
+          'a3be061fcd93361fe88c40f1421a1f90cd200ff1be00df0b21f02e4e21382029')
+    if any(sha(p.read_bytes())!=pin for p,pin in zip(paths,pins)):
+        raise RuntimeError('exact reviewed ordinary FORM source proof inputs required')
+    raw=service.encode()
+    prior=runpy.run_path(str(paths[0]))['predecessor'](raw)
+    return prior.decode(),{'inputs':[meta(p) for p in paths],
+        'current_sha256':sha(raw),'prior_sha256':sha(prior),
+        'whole_source_inverse_verified':True,'proof_copy_only':True,
+        'actual_current_observer_methods_compiled':True}
+
+
+def ordinary_form_evidence_legacy_parts(service,parts):
+    """Retain current observer bodies; old scheduling ports cannot create a census."""
+    prior,proof=ordinary_form_evidence_predecessor(service)
+    actual={
+        'form_pair':'    private Map<String,Object> nativeCtripFormPair(ObservationRequest request,CaptureIdentity identity,Graph after,ObservationProduct product,boolean publication){',
+        'ordinary_form_retain':'    private void retainOrdinaryCtripFormCensuses(',
+        'ordinary_form_census':'    private static Map<String,Object> ordinaryCtripFormCensus(',
+        'ordinary_form_json':'    private static Object ordinaryCtripFormJson(',
+        'ordinary_form_history':'    private static Map<String,Object> ordinaryCtripFormHistory('}
+    if 'form_pair' in parts:
+        for name,anchor in actual.items():
+            if parts.get(name)!=body(service,anchor):
+                raise RuntimeError('complete current ordinary FORM member required: '+name)
+        proof.update(actual_form_retention_members_compiled=True,legacy_form_authority_available=False)
+        return dict(parts),proof
+    port="""    // ABI-only legacy observer ports. A populated ordinary census is never accepted.
+    private Map<String,Object> nativeCtripFormPair(ObservationRequest request,CaptureIdentity identity,Graph after,ObservationProduct product,boolean publication){
+        if(product!=null&&(product.ordinaryFormReadScope!=null||product.ordinaryFormFirstCensus!=null
+                ||product.ordinaryFormSecondCensus!=null||product.ordinaryFormPublicationCensus!=null))
+            throw new AssertionError("legacy observer cannot retain ordinary FORM evidence");
+        return nativeCtripFormPair(request,identity,after);
+    }
+    private static Map<String,Object> ordinaryCtripFormHistory(ObservationProduct product){
+        throw new AssertionError("ordinary FORM history unavailable in legacy observer");
+    }
+    private static Object ordinaryCtripFormJson(Object value,int depth){
+        throw new AssertionError("ordinary FORM serialization unavailable in legacy observer");
+    }
+"""
+    compiled=dict(parts)
+    if any(anchor in compiled['observation'] for anchor in actual.values()):
+        raise RuntimeError('unexpected ordinary FORM helper within legacy observation section')
+    compiled['observation']+='\n'+port
+    proof.update(actual_form_retention_members_compiled=False,legacy_form_authority_available=False,
+                 explicit_refusing_port_sha256=sha(port.encode()))
+    return compiled,proof
+
+
 def pixel_native_census_legacy_parts(service, parts):
     """No optional companion authority in the old synthetic scheduling fixtures.
     The separate pixels-native-census gate executes both complete actual members.
@@ -74,9 +133,14 @@ def pixel_native_census_legacy_parts(service, parts):
     expected = {'    private boolean pixelNativeCensusEligible(': {'sha256': '5fad1f6a50491278fa723c68e5432efe95ce9e449b84e4d4379975a2ab8230bf', 'bytes': 738, 'port': '    private boolean pixelNativeCensusEligible(ObservationRequest request,ObservationProduct product){\n        if(product!=null&&(product.pixelNativeCensus!=null||product.pixelNativeCensusPath!=null))\n            throw new AssertionError("legacy observer cannot hold a pixel/native census companion");\n        return false;\n    }'}, '    private void persistPixelNativeCensus(': {'sha256': '4b602fa9a53cb86b0103452c5b08e6ba3295428a478014cd6e78b0028bdbc9b4', 'bytes': 4006, 'port': '    private void persistPixelNativeCensus(ObservationRequest request,ObservationProduct product)throws Exception{\n        if(product==null||product.pixelPng!=null||product.pixelNativeCensus!=null||product.pixelNativeCensusPath!=null)\n            throw new AssertionError("legacy observer cannot manufacture a pixel/native census companion");\n    }'}}
     compiled = dict(parts)
     rows = []
+    proof_service, ordinary_form_inverse = ordinary_form_evidence_predecessor(service)
+    if '    private Map<String,Object> nativeCtripHomePair(' in service:
+        proof_path = Path(__file__).resolve().parents[1] / 'native-ctrip-home-observation/protected_home.py'
+        proof_service = runpy.run_path(str(proof_path))['source_predecessor'](proof_service)
     for anchor, rule in expected.items():
         member = body(service, anchor)
-        if len(member.encode()) != rule["bytes"] or sha(member.encode()) != rule["sha256"]:
+        proof_member = body(proof_service, anchor)
+        if len(proof_member.encode()) != rule["bytes"] or sha(proof_member.encode()) != rule["sha256"]:
             raise RuntimeError("unknown optional pixel companion producer: " + anchor)
         if compiled["observation"].count(member) != 1:
             raise RuntimeError("complete optional companion member must occur once")
@@ -85,9 +149,11 @@ def pixel_native_census_legacy_parts(service, parts):
         if compiled["observation"].replace(rule["port"], member, 1) != before:
             raise RuntimeError("only the complete optional companion producer may be excluded")
         rows.append({"anchor": anchor, "bytes": rule["bytes"], "sha256": rule["sha256"],
+                     "current_member_bytes": len(member.encode()), "current_member_sha256": sha(member.encode()),
                      "explicit_no_companion_port_sha256": sha(rule["port"].encode())})
     return compiled, {"schema": "hepta.pixel-census-legacy-type-boundary.v1",
                       "excluded_complete_new_members": rows,
+                      "ordinary_form_proof_copy_inverse": ordinary_form_inverse,
                       "original_source_sha256": sha(parts["observation"].encode()),
                       "compiled_source_sha256": sha(compiled["observation"].encode()),
                       "pixel_census_producer_executed": False, "pixel_census_authority_available": False,
@@ -126,12 +192,40 @@ def native_ax_sampling_legacy_parts(service, parts):
         'port_sha256': sha(port.encode()), 'actual_callback_retained': True,
         'actual_producer_gate': 'tests/native-ax-sampling-pair/run_host.py'}
 
+def ctrip_home_legacy_parts(service, parts):
+    """The original non-HOME fixtures get an explicit incapable helper port.
+
+    All current observation scheduling, history IO and publication methods remain
+    unchanged. The dedicated HOME gate replaces this port with the actual helper.
+    """
+    helper = Path(__file__).resolve().parents[1] / 'native-ctrip-home-observation/protected_home.py'
+    anchor = '    private Map<String,Object> nativeCtripHomePair('
+    if anchor not in service:
+        return dict(parts), {'present': False, 'home_authority_available': False}
+    proof = runpy.run_path(str(helper))
+    actual = body(service, anchor)
+    proof['require_member'](anchor, actual)
+    if anchor in parts['observation']:
+        raise RuntimeError('HOME helper unexpectedly moved into legacy observation section')
+    compiled = dict(parts)
+    compiled['observation'] += '\n' + proof['PORT']
+    return compiled, {'present': True, 'actual_helper_sha256': sha(actual.encode()),
+        'actual_helper_bytes': len(actual.encode()), 'home_authority_available': False,
+        'compiled_helper_is_fail_only': True, 'current_observer_methods_retained': True,
+        'helper': meta(helper), 'exact_delta': meta(helper.with_name('production-home-delta.json')),
+        'actual_home_gate': 'tests/native-ctrip-home-observation/run_all_host.py'}
+
+
 def ctrip_sampling_legacy_parts(service, parts, retain_ctrip_sampling=False):
+    parts, form_evidence_boundary = ordinary_form_evidence_legacy_parts(service, parts)
+    parts, home_boundary = ctrip_home_legacy_parts(service, parts)
     parts, pixel_boundary = pixel_native_census_legacy_parts(service, parts)
     parts, ax_sampling_boundary = native_ax_sampling_legacy_parts(service, parts)
     compiled, boundary = _ctrip_sampling_legacy_parts(service, parts, retain_ctrip_sampling)
     boundary["pixel_native_census_boundary"] = pixel_boundary
     boundary["native_ax_sampling_boundary"] = ax_sampling_boundary
+    boundary["home_legacy_boundary"] = home_boundary
+    boundary["ordinary_form_evidence_boundary"] = form_evidence_boundary
     return compiled, boundary
 
 def _ctrip_sampling_legacy_parts(service, parts, retain_ctrip_sampling=False):
@@ -224,8 +318,47 @@ def _ctrip_sampling_legacy_parts(service, parts, retain_ctrip_sampling=False):
         "phone_operations": 0}
 
 
+def native_ax_publication_legacy_parts(service, parts):
+    """The old observer IO fixture has no optional publication timing source.
+    The private-write-timing gate executes this complete actual new helper and
+    the real private-file implementation. No legacy result claims its timings.
+    """
+    anchor = "    private static final class NativeAxPublicationDiagnostic {"
+    if anchor not in service:
+        return dict(parts), {"present": False, "actual_timing_helper_executed": False}
+    actual = body(service, anchor)
+    if len(actual.encode()) != 5040 or sha(actual.encode()) != "d3ab8d08907db777e431d71ac27afb43adb46b66a0bd9d62c6fe5b6213f62e81":
+        raise RuntimeError("exact complete optional AX publication diagnostic required")
+    port = """    private static final class NativeAxPublicationDiagnostic {
+        private static final class Timing {}
+        Timing begin(String id,int bytes){return null;}
+        Map<String,Object> snapshot(){return null;}
+        static void mark(Timing value,int stage,boolean begin){}
+        static void beginWrite(Timing value){}
+        static void finishWrite(Timing value){}
+        static void finish(Timing value,String error){}
+    }"""
+    matches = [key for key, value in parts.items() if value.count(actual)]
+    if len(matches) != 1 or parts[matches[0]].count(actual) != 1:
+        raise RuntimeError("one complete optional AX timing member in the fixture required")
+    key = matches[0]
+    compiled = dict(parts)
+    compiled[key] = parts[key].replace(actual, port, 1)
+    if compiled[key].replace(port, actual, 1) != parts[key]:
+        raise RuntimeError("optional timing host boundary must reverse completely")
+    return compiled, {
+        "schema": "hepta.ax-publication-legacy-no-timing-boundary.v1",
+        "present": True, "part": key, "actual_helper_bytes": len(actual.encode()),
+        "actual_helper_sha256": sha(actual.encode()), "no_timing_port_sha256": sha(port.encode()),
+        "original_part_sha256": sha(parts[key].encode()), "compiled_part_sha256": sha(compiled[key].encode()),
+        "actual_timing_helper_executed": False, "timing_values_available": False,
+        "original_file_io_and_worker_methods_unchanged": True, "new_authority_available": False,
+        "actual_timing_gate": "tests/private-write-timing/run_host.py"}
+
+
 def calendar_observer_legacy_parts(service, parts, retain_ctrip_sampling=False):
     original_observation = parts["observation"]
+    parts, ax_timing_boundary = native_ax_publication_legacy_parts(service, parts)
     parts, sampling_boundary = ctrip_sampling_legacy_parts(service, parts, retain_ctrip_sampling)
     """Preserve actual observer methods; calendar-only proof types always refuse."""
     start = "    /** One typed read, using the existing observation request/PNG publication."
@@ -235,6 +368,7 @@ def calendar_observer_legacy_parts(service, parts, retain_ctrip_sampling=False):
             raise RuntimeError("Unknown calendar producer cannot enter the legacy observer fixture")
         return dict(parts), {"schema": "hepta.observer-calendar-legacy-type-boundary.v1",
                              "calendar_producer_excluded": False, "calendar_producer_executed": False,
+                             "native_ax_publication_timing_boundary": ax_timing_boundary,
                              "ctrip_form_sampling_boundary": sampling_boundary}
     actual = section(service, start, end)
     actual_sha = sha(actual.encode())
@@ -264,6 +398,7 @@ def calendar_observer_legacy_parts(service, parts, retain_ctrip_sampling=False):
         "private_constructor_and_lifecycle_methods_throw": True,
         "calendar_callback_created": False, "calendar_producer_executed": False,
         "calendar_actual_gates": ["native-calendar-date-fresh", "native-calendar-date-actions"],
+        "native_ax_publication_timing_boundary": ax_timing_boundary,
         "ctrip_form_sampling_boundary": sampling_boundary}
 
 
@@ -476,6 +611,7 @@ def main():
     if jar.stat().st_size!=78332 or sha(jar.read_bytes())!='3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed':raise RuntimeError('pinned JSON jar required')
     paths=[source/PKG/x for x in JAVA]+[source/TEST/x for x in OWN]+[source/'tests/observation-pipeline/ObserverPipelineHost.template']+tools
     paths += png_sources(source)
+    paths += ordinary_form_evidence_sources(source)
     before=[meta(x) for x in paths];tools_before=[meta(x) for x in tools]
     report={'schema':'hepta.observation-diagnostics-host-gate.v1','all_pass':False,'stages':[],
         'input_before':before,'tools_before':tools_before,'android_execution':False,'phone_execution':False,'phone_operations':0,

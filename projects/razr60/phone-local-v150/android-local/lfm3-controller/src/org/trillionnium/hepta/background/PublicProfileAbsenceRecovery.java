@@ -204,6 +204,8 @@ public final class PublicProfileAbsenceRecovery {
             if(Boolean.TRUE.equals(early.get("persisted")))need(same(early,complete),"PUBLIC_POSTLAUNCH_PERSISTED_RECEIPT_CHANGED");
         }
         private JSONObject postlaunchOrigin(JSONObject bootstrap,JSONObject cleanup,byte[] output,boolean startupResponseOnly)throws Exception{
+            output=ProfileBackDiagnostics.terminalSuffix(output,object(originals.get("broker_receipt")),generation,displayId,target.fullUid);
+            need(output!=null,"PUBLIC_POSTLAUNCH_PROFILE_BACK_DIAGNOSTIC_PREFIX");
             JSONObject terminal=object(output),response=cleanup.getJSONObject("last_broker_response");
             need("hepta.background-broker-terminal.v1".equals(string(terminal,"schema"))
                     &&generation.equals(string(terminal,"generation"))&&number(terminal,"display_id")==displayId

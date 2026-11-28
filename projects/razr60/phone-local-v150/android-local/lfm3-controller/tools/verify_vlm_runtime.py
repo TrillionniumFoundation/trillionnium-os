@@ -31,6 +31,11 @@ def load_pins(root):
           and re.findall(r'\bWORKER_BYTES\s*=\s*(\d+)L',java)==[str(member['bytes'])],
           'VLM Java/native artifact pins differ')
     source=root/'native/vlm-worker'
+    for key,name in [('reference_build_receipt_name','ANDROID-BUILD-OPENCL-INIT-R1.json'),
+                     ('linked_backend_host_receipt_name','LINKED-BACKENDS-HOST-OPENCL-INIT-R1.json'),
+                     ('vision_init_order_host_receipt_name','VISION-INIT-ORDER-HOST-OPENCL-INIT-R1.json'),
+                     ('opencl_lifecycle_host_receipt_name','OPENCL-LIFECYCLE-HOST-R1.json')]:
+        _need(pins.get(key)==name,'current VLM migration receipt identity differs')
     raw=_read_regular(source/'SOURCE.json',131072)
     _need(_sha(raw)==pins['source_manifest_sha256'],'VLM frozen source manifest differs')
     recipe=json.loads(raw)
@@ -47,10 +52,10 @@ def load_pins(root):
         _need(len(data)==row['bytes'] and _sha(data)==row['sha256'],'VLM source differs: '+str(rel))
     _need(_read_regular(source/'native/owned-generation.inc',131072)==
           _read_regular(root/'native/owned-generation.inc',131072),'VLM must preserve the ordinary generation cleanup core')
-    reference=_read_regular(source/'provenance/ANDROID-BUILD-RUNTIME-HARDLINK-R1.json',131072)
+    reference=_read_regular(source/'provenance'/pins['reference_build_receipt_name'],131072)
     _need(_sha(reference)==pins['reference_build_receipt_sha256'],'VLM reference build receipt differs')
     reference_data=json.loads(reference)
-    host_raw=_read_regular(source/'provenance/LINKED-BACKENDS-HOST-RUNTIME-HARDLINK-R1.json',131072)
+    host_raw=_read_regular(source/'provenance'/pins['linked_backend_host_receipt_name'],131072)
     _need(_sha(host_raw)==reference_data.get('linked_backend_host_receipt_sha256'),
           'VLM reference linked backend regression receipt differs')
     host=json.loads(host_raw)
@@ -69,7 +74,7 @@ def load_pins(root):
     _need(all(_same_json({k:host['sources'][name].get(k) for k in ('bytes','sha256')},
                         {k:recipe_sources[name][k] for k in ('bytes','sha256')}) for name in host_sources),
           'VLM linked backend regression source identity differs')
-    order_raw=_read_regular(source/'provenance/VISION-INIT-ORDER-HOST-RUNTIME-HARDLINK-R1.json',131072)
+    order_raw=_read_regular(source/'provenance'/pins['vision_init_order_host_receipt_name'],131072)
     _need(_sha(order_raw)==reference_data.get('vision_init_order_host_receipt_sha256'),
           'VLM reference vision initialization regression receipt differs')
     order=json.loads(order_raw)
@@ -90,7 +95,29 @@ def load_pins(root):
               _same_json({k:order['sources'][name].get(k) for k in ('bytes','sha256')},
                          {k:recipe_sources[name][k] for k in ('bytes','sha256')}) for name in order_sources),
           'VLM vision initialization regression source identity differs')
-    sdk=json.loads(_read_regular(root/'provenance/ui-venus-app-r1/sdk-runtime-pins.json',65536))
+    lifecycle_raw=_read_regular(source/'provenance'/pins['opencl_lifecycle_host_receipt_name'],131072)
+    _need(_sha(lifecycle_raw)==reference_data.get('opencl_lifecycle_host_receipt_sha256'),
+          'VLM OpenCL lifecycle regression receipt differs')
+    lifecycle=json.loads(lifecycle_raw)
+    _need(lifecycle.get('schema')=='hepta.vlm.opencl-lifecycle-host-run.v1'
+          and lifecycle.get('passed') is True and lifecycle.get('sources_unchanged') is True
+          and lifecycle.get('phone_contacted') is False and lifecycle.get('model_inference_performed') is False
+          and lifecycle.get('opencl_backend_executed') is False
+          and _same_json(lifecycle.get('result'),{'schema':'hepta.vlm.opencl-lifecycle-host.v1',
+              'passed':True,'cases':13,'checks':169,'actual_resources_executed':True,
+              'actual_initialization_executed':True,'old_model_first_control_rejected':True,
+              'phone_contacted':False,'opencl_executed':False,'model_inference_performed':False}),
+          'VLM OpenCL lifecycle regression scope differs')
+    lifecycle_sources={'native/vlm-worker.cpp','tests/opencl-lifecycle-fixture.cpp','tools/test_opencl_lifecycle.py'}
+    lifecycle_sources.update(name for name in recipe_sources if name.startswith('vendor/llama/')
+                             and name.count('/')==2 and name.endswith('.h'))
+    _need(type(lifecycle.get('sources')) is dict and set(lifecycle['sources'])==lifecycle_sources,
+          'VLM OpenCL lifecycle input membership differs')
+    _need(all(type(lifecycle['sources'][name]) is dict and
+              _same_json({k:lifecycle['sources'][name].get(k) for k in ('bytes','sha256')},
+                         {k:recipe_sources[name][k] for k in ('bytes','sha256')}) for name in lifecycle_sources),
+          'VLM OpenCL lifecycle source identity differs')
+    sdk=json.loads(_read_regular(root/'native/geniex-runtime-pins.json',65536))
     expected={row['name']:row for row in sdk['files']}
     _need(all(expected.get(row['name'])==row for row in pins['runtime']),
           'VLM SDK pins differ from preserved GenieX closure')
@@ -120,9 +147,15 @@ def verify_vlm_runtime(root,runtime_dir):
             'libraries':{'libggml-cpu.so':'ggml_backend_cpu_reg',
                 'libggml-hexagon.so':'ggml_backend_hexagon_reg','libggml-opencl.so':'ggml_backend_opencl_reg'},
             'generic_plugin_entry_absent':True,'phone_registration_executed':False},
-        'linked_backend_host_checks':23,'vision_init_order_host_cases':5,'vision_init_order_host_checks':23}
+        'linked_backend_host_checks':23,'vision_init_order_host_cases':5,'vision_init_order_host_checks':23,
+        'opencl_lifecycle_host_cases':13,'opencl_lifecycle_host_checks':169}
     _need(all(_same_json(receipt.get(k),v) for k,v in expected.items()),
           'VLM build/source/ABI scope differs')
+    _need(_sha(raw)==pins['reference_build_receipt_sha256'],
+          'VLM runtime receipt differs from the exact source-bound compiler receipt')
+    lifecycle_proof=receipt.get('opencl_lifecycle_host_receipt_sha256')
+    _need(type(lifecycle_proof) is str and re.fullmatch('[0-9a-f]{64}',lifecycle_proof),
+          'VLM OpenCL lifecycle regression receipt pin missing')
     host_proof=receipt.get('linked_backend_host_receipt_sha256')
     _need(type(host_proof) is str and re.fullmatch('[0-9a-f]{64}',host_proof),
           'VLM linked backend host regression receipt pin missing')
@@ -141,3 +174,4 @@ def verify_vlm_runtime(root,runtime_dir):
     _need(len(data)==member['bytes'] and _sha(data)==member['sha256'],'VLM worker bytes differ')
     return {member['apk_name']:{**member,'path':path,'provenance':'independent_current_frame_vlm_android_build',
             'build_receipt_sha256':_sha(raw),'source_manifest_sha256':pins['source_manifest_sha256']}}
+

@@ -48,12 +48,13 @@ public final class ProfileCatalogueMain {
             ProfilePackages packages=new ProfilePackages(shell);
             List<String> targets=new ArrayList<String>();
             for(int user:packages.selectableUsers())for(String packageName:ProfileTarget.PACKAGES){
+                if(ProfileTarget.NOTES.equals(packageName)&&user!=10)continue;
                 try{targets.add(packages.read(user,packageName,true,deadline).target.wire());}
                 catch(PackageManager.NameNotFoundException missing){ /* Package not installed in this profile. */ }
                 catch(IOException unavailable){
                     String code=unavailable.getMessage();
                     if(!"PROFILE_NOT_RUNNING_UNLOCKED".equals(code)&&!"PROFILE_PACKAGE_UNAVAILABLE".equals(code)
-                            &&!"PROFILE_USER_NOT_ELIGIBLE".equals(code))throw unavailable;
+                            &&!"PROFILE_USER_NOT_ELIGIBLE".equals(code)&&!"PROFILE_NOTES_INSTALLATION_UNSUPPORTED".equals(code))throw unavailable;
                 }
             }
             if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("PROFILE_CATALOGUE_DEADLINE");

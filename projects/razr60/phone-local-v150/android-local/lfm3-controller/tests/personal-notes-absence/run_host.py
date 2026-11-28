@@ -85,12 +85,12 @@ def main():
         raise RuntimeError('pinned actual org.json differs')
     test = source / 'tests/personal-notes-absence'
     bg, local = (source / 'src/org/trillionnium/hepta' / leaf for leaf in ('background', 'local'))
-    pure_names = ['ProfileIdentity', 'ProfileTarget', 'WindowOwnership', 'BrokerProtocol','PublicPermissionControllerUi', 'FixedIntentTools',
+    pure_names = ['ProfileIdentity', 'ProfileTarget', 'ProfileNotesTarget', 'WindowOwnership', 'BrokerProtocol','PublicPermissionControllerUi', 'FixedIntentTools',
                   'BackgroundOwnedTaskPolicy', 'BackgroundOwnedSingleTask', 'ProfileTaskPolicy', 'ProfileOwnedTask',
                   'ProfilePermissionTransient', 'ProfileDisplayCustody', 'ProfilePrelaunchRecovery',
                   'ProfileRecoveryProcesses', 'PublicOwnGroupPolicy', 'PublicOwnGroupPhysicalFence',
                   'PublicProfileRecentHistory', 'PublicProfileAbsenceRecovery', 'PublicPersonalNotesHistory',
-                  'PublicPersonalNotesAbsenceRecovery']
+                  'PublicPersonalNotesAbsenceRecovery', 'ProfileBackDiagnostics']
     shared_test = source / 'tests/public-own-group-policy/PublicPhysicalAuditHostTest.java'
     pure = [bg / (name + '.java') for name in pure_names] + [shared_test, test / 'PersonalNotesAbsenceHostTest.java']
     display_files, display_census = display_census_fixture(source, output / 'display-fixture')

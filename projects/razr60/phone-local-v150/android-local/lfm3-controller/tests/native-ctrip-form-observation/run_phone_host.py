@@ -14,7 +14,7 @@ def main():
     j=a.java_home.resolve();jar=a.json_jar.resolve()
     names=["PhoneObservation",'PixelNativeCensusEvidence',"ObservationCaptureEvidence","ObservationState","ObservedWindowMetadata","ImeVisibility","ObservedChildText","ObservedTargetLabels","ObservedScrollActions","ObservedImeEnter","NativeActionSnapshotCheck","NativeCtripFormObservation","NativeXiaomiSearchInputObservation"]
     paths=[s/PKG/(n+".java") for n in names]
-    paths += [s/"src/org/trillionnium/hepta/background"/(n+".java") for n in ("ProfileIdentity","ProfileTarget","WindowOwnership")]
+    paths += [s/"src/org/trillionnium/hepta/background"/(n+".java") for n in ("ProfileIdentity","ProfileTarget", 'ProfileNotesTarget',"WindowOwnership")]
     paths += [s/"tests/qualification-scope/fixtures/android/graphics/Rect.java",HERE/"FormCapturePhoneHostTest.java"]
     inputs=paths+[Path(__file__).resolve(),a.evidence_cases.resolve(),s/"tests/observation-diagnostics/run_host.py"]
     tools=[j/"bin/javac",j/"bin/java",j/"lib/modules",j/"lib/ct.sym",jar]

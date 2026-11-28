@@ -11,7 +11,7 @@ import time
 
 JSON_SHA = "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
 FIXTURE_SHA = "b3a758e849b621bac4b21c508fa330dce03df38329b82ea260f01b635d44b0c9"
-NAMES = ["ProfileIdentity", "ProfileTarget", "WindowOwnership", "BrokerProtocol",
+NAMES = ["ProfileIdentity", "ProfileTarget", 'ProfileNotesTarget', "WindowOwnership", "BrokerProtocol",
          "PublicPermissionControllerUi", "PublicOwnGroupPolicy", "FixedIntentTools",
          "BackgroundOwnedTaskPolicy", "BackgroundOwnedSingleTask", "ProfileTaskPolicy",
          "ProfileOwnedTask", "ProfilePermissionTransient", "ProfileDisplayCustody",

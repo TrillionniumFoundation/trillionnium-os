@@ -26,7 +26,7 @@ def main():
     actual_pins = {'before-recents.txt': 'bb1335844af98cf8a2a435ab8b10a6bf9930ccd96bc162bff38150c9a7d1ee6a',
                    'after-recents.txt': '5755f3c99126d9f093272b7b73cce47a74049d5398110a1c8d97465e1952c4f3'}
     assert {n: sha(actual / n) for n in actual_pins} == actual_pins
-    names = ['ProfileIdentity', 'ProfileTarget', 'WindowOwnership', 'BrokerProtocol', 'PublicPermissionControllerUi',
+    names = ['ProfileIdentity', 'ProfileTarget', 'ProfileNotesTarget', 'WindowOwnership', 'BrokerProtocol', 'PublicPermissionControllerUi',
              'PublicOwnGroupPolicy', 'FixedIntentTools', 'BackgroundOwnedTaskPolicy', 'BackgroundOwnedSingleTask',
              'ProfileTaskPolicy', 'ProfileOwnedTask', 'ProfilePermissionTransient', 'ProfileDisplayCustody',
              'PublicOwnGroupPhysicalFence', 'PublicProfileRecentHistory', 'RetainedProfileCleanupAttempt']

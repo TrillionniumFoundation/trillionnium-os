@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.runtime-candidate.geniex012.v1",
+  "experimental": true,
+  "base_hepta_commit": "b041f447e6cbe46510c49dbdbd4a1e567b8e5b6b",
+  "sdk_version": "0.12.0",
+  "sdk_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+  "llama_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "archive": {
+    "url": "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-bench-android-arm64-v0.12.0.tar.gz",
+    "bytes": 101821110,
+    "sha256": "64ac3d757ff65d276fc1372139aff94ad29f6b87245d291159038bdd1f50c170",
+    "prefix": "geniex-bench-android-arm64-v0.12.0/lib/"
+  },
+  "sdk_header": {
+    "bytes": 47851,
+    "sha256": "0e773cf1e8318e68b8de6c8af75dc6a72a529397d61514617d91c796ba4dd9af"
+  },
+  "llama_headers": [
+    {
+      "path": "llama.h",
+      "upstream_path": "include/llama.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/include/llama.h",
+      "bytes": 91177,
+      "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
+    },
+    {
+      "path": "ggml.h",
+      "upstream_path": "ggml/include/ggml.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml.h",
+      "bytes": 119446,
+      "sha256": "c9400b4ea60067c690fa08fcdf365e0b2b747bd815db84d26c562eda8e99ba25"
+    },
+    {
+      "path": "ggml-alloc.h",
+      "upstream_path": "ggml/include/ggml-alloc.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml-alloc.h",
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "path": "ggml-backend.h",
+      "upstream_path": "ggml/include/ggml-backend.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml-backend.h",
+      "bytes": 29047,
+      "sha256": "34464da4b46314c710cd634626578c6f2a6811431d41eddaf5e8aa77082fea2a"
+    },
+    {
+      "path": "ggml-cpu.h",
+      "upstream_path": "ggml/include/ggml-cpu.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml-cpu.h",
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "path": "ggml-opt.h",
+      "upstream_path": "ggml/include/ggml-opt.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml-opt.h",
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "path": "gguf.h",
+      "upstream_path": "ggml/include/gguf.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/gguf.h",
+      "bytes": 11355,
+      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
+    },
+    {
+      "path": "LICENSE",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/LICENSE",
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    }
+  ],
+  "libraries": [
+    {
+      "path": "llama_cpp/libggml-htp-v73.so",
+      "bytes": 965384,
+      "sha256": "d644c7fd86e4aecca5497fd957aa1971b5b6c16d70f344e0476380246c2bffed"
+    },
+    {
+      "path": "llama_cpp/libggml-opencl.so",
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"
+    },
+    {
+      "path": "llama_cpp/libggml-hexagon.so",
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"
+    },
+    {
+      "path": "llama_cpp/libmtmd.so",
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"
+    },
+    {
+      "path": "llama_cpp/libggml-cpu.so",
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"
+    },
+    {
+      "path": "llama_cpp/libgeniex_plugin.so",
+      "bytes": 472368,
+      "sha256": "7d93516eea9527c6bc30951344d341b9da1159e8ea1cb39dd2c3818061bf3a29"
+    },
+    {
+      "path": "llama_cpp/libggml.so",
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"
+    },
+    {
+      "path": "llama_cpp/libggml-htp-v79.so",
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"
+    },
+    {
+      "path": "llama_cpp/libllama-common.so",
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"
+    },
+    {
+      "path": "llama_cpp/libggml-htp-v81.so",
+      "bytes": 1002376,
+      "sha256": "3683f4d6fb7c86a60f4e7f478e6cbce858c7f185843bb5605d71da5d8917160e"
+    },
+    {
+      "path": "llama_cpp/libggml-htp-v85.so",
+      "bytes": 1002376,
+      "sha256": "2db1e62486c936e97861cda059b838b6f3755024860042d86388b030cd5562ec"
+    },
+    {
+      "path": "llama_cpp/libllama.so",
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"
+    },
+    {
+      "path": "llama_cpp/libggml-htp-v75.so",
+      "bytes": 969480,
+      "sha256": "e7089abf5007b012ba95608ca231c010bd5f3d463187191a369392dac3b87aeb"
+    },
+    {
+      "path": "llama_cpp/libomp.so",
+      "bytes": 1234864,
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"
+    },
+    {
+      "path": "llama_cpp/libggml-base.so",
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"
+    },
+    {
+      "path": "libgeniex.so",
+      "bytes": 19681664,
+      "sha256": "1652df8156ed62d3a53925a95011d396f43fba73f1be1af1e037798d680e3c78"
+    }
+  ],
+  "phone_qualification": false,
+  "apk_integration": false
+}

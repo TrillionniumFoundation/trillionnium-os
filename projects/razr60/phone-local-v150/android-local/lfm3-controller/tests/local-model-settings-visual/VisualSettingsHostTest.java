@@ -81,7 +81,7 @@ public final class VisualSettingsHostTest {
         }
         void choose(int choice)throws Exception{
             AlertDialog.last=null;ui.choose();check(AlertDialog.last!=null,"actual ordinary selection button opened");
-            check(AlertDialog.last.labels.length==9,"six text choices, original visual choices and explicit restricted LFM3-VL tools");
+            check(AlertDialog.last.labels.length==10,"nine existing choices retained plus explicit isolated Mobi candidate");
             AlertDialog.last.choose(choice);AlertDialog.last.confirm();awaitSettings();
         }
         void restored()throws Exception{

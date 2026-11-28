@@ -61,9 +61,10 @@
             int reads=f.reads.get();new DiagnosticSnapshot(r.trace).call();DiagnosticChecks.check(f.reads.get()==reads,"snapshot performs no read");
             java.util.Map<String,Class<?>> fields=new java.util.LinkedHashMap<String,Class<?>>();
             for(java.lang.reflect.Field field:DiagnosticSnapshot.class.getDeclaredFields())fields.put(field.getName(),field.getType());
-            DiagnosticChecks.check(fields.size()==3&&fields.get("values")==ObservationDiagnostics.class
-                    &&fields.get("childIdentity")==PostEffectChildDiagnostic.class&&fields.get("ctripRead")==CtripReadDiagnostic.class,
-                    "only actual diagnostics and two exact copied-value carriers; no captured Service/request/graph");
+            DiagnosticChecks.check(fields.size()==4&&fields.get("values")==ObservationDiagnostics.class
+                    &&fields.get("childIdentity")==PostEffectChildDiagnostic.class&&fields.get("ctripRead")==CtripReadDiagnostic.class
+                    &&fields.get("nativeAxPublication")==NativeAxPublicationDiagnostic.class,
+                    "only actual diagnostics and three exact copied-value carriers; no captured Service/request/graph");
             java.util.Map<String,Class<?>> childFields=new java.util.LinkedHashMap<String,Class<?>>();
             for(java.lang.reflect.Field field:PostEffectChildDiagnostic.class.getDeclaredFields())childFields.put(field.getName(),field.getType());
             DiagnosticChecks.check(childFields.size()==3&&childFields.get("value")==java.util.Map.class

@@ -24,7 +24,7 @@ def main():
  for key in cleared:env.pop(key,None)
  env['PYTHONDONTWRITEBYTECODE']='1'
  bg=s/'src/org/trillionnium/hepta/background';old=s/'tests/profile-permission-transient';here=Path(__file__).resolve().parent
- names=['ProfileIdentity','ProfileTarget','WindowOwnership','BrokerProtocol','PublicPermissionControllerUi','PublicOwnGroupPolicy','FixedIntentTools','BackgroundOwnedTaskPolicy','BackgroundOwnedSingleTask','ProfileTaskPolicy','ProfileOwnedTask','ProfilePermissionTransient','ProfileDisplayCustody']
+ names=['ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership','BrokerProtocol','PublicPermissionControllerUi','PublicOwnGroupPolicy','FixedIntentTools','BackgroundOwnedTaskPolicy','BackgroundOwnedSingleTask','ProfileTaskPolicy','ProfileOwnedTask','ProfilePermissionTransient','ProfileDisplayCustody']
  files=[bg/(name+'.java') for name in names]+[s/'tests/profile-broker/ProfileBrokerHostTest.java',old/'ProfilePermissionTransientHostTest.java',here/'ProfilePermissionLaunchCookieExitHostTest.java']
  fixture=old/'fixtures/synthetic-activities.txt'
  tracked=files+[Path(__file__).resolve(),fixture,old/'run_host.py',bg/'ProfileTaskPlatform.java',

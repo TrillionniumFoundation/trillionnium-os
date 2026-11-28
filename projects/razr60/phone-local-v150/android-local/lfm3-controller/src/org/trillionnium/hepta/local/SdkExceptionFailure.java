@@ -9,7 +9,7 @@ import org.json.JSONObject;
 
 /** Immutable audit proof for one failed SDK call. It cannot qualify generation or an action. */
 final class SdkExceptionFailure {
-    private static final String SDK_COMMIT="071f609995470bdb0e0769ab964754adfaab7e47";
+    private static final String SDK_COMMIT=LocalRuntimeConfig.SDK_COMMIT;
     static final class Expected {
         final LocalRuntimeConfig config;
         final String generation,taskId,requestId,modelPath,runPath,promptHash,systemHash,grammarHash;
@@ -55,7 +55,7 @@ final class SdkExceptionFailure {
                 &&"task_generation".equals(r.opt("model_hash_scope"))
                 &&r.opt("model_hash_performed_this_request")==Boolean.valueOf(e.sequence==1),"specific SDK exception");
         nullValue(r,"worker_exit_status_planned");nullValue(r,"device_warning");nullValue(r,"vit_device_requested");
-        need(LocalRuntimeConfig.SDK_VERSION.equals(r.opt("sdk_version"))&&SDK_COMMIT.equals(r.opt("sdk_source_commit"))
+        need(LocalRuntimeConfig.matchesSdkVersion(r.opt("sdk_version"))&&SDK_COMMIT.equals(r.opt("sdk_source_commit"))
                 &&LocalRuntimeConfig.MODE.equals(r.opt("mode"))&&LocalRuntimeConfig.RUNTIME.equals(r.opt("runtime"))
                 &&e.config.compute.equals(r.opt("compute_requested"))&&e.config.expectedDevice().equals(r.opt("device_resolved"))
                 &&e.config.profile.id.equals(r.opt("model_profile"))&&e.config.profile.architecture.equals(r.opt("model_architecture"))
@@ -66,8 +66,8 @@ final class SdkExceptionFailure {
         need(layers>=Integer.MIN_VALUE&&layers<=Integer.MAX_VALUE
                 &&e.config.matchesResolvedDevice(r.optString("device_resolved"),false,(int)layers)
                 &&"sustained_high_performance".equals(r.opt("power_mode_name")),"resolved hardware configuration");
-        numbers(object(r,"sampler_requested"),new String[]{"temperature","top_p","top_k","repetition_penalty","seed"},
-                new long[]{0,1,1,1,42});
+        numbers(object(r,"sampler_requested"),new String[]{"temperature","top_p","top_k","repetition_penalty","seed","set_fields"},
+                new long[]{0,1,1,1,42,255});
         JSONObject sdk=object(r,"sdk_rc");
         need(number(sdk,"generate")==-200101,"caught SDK generation return code");
         String exception=exception(object(r,"sdk_exception_boundary"));

@@ -36,6 +36,17 @@ public final class NotesOwnerIntent {
             + "(?:正文|内容)(?:为|是)[：:]?" + SPACE;
     private static final String REOPEN_FROM_LIST = SPACE + "[，,]" + SPACE
             + "(?:然后|随后)?从(?:笔记)?列表(?:中)?重新打开(?:并)?核对正文" + END;
+    // A complete request may select the visibly saved work-profile copy.
+    // The qualifier is part of immutable OWNER and supplies no tool authority.
+    private static final String MANAGED_APP_QUALIFIER = "在" + SPACE + "工作资料" + SPACE
+            + "(?:10" + SPACE + "的|里的|中的)" + SPACE + "(?i:Moto)" + SPACE + "笔记(?:里|中)?" + SPACE;
+    // Broader classification only: an unsupported work profile must not fall
+    // through to a generic editor request in the personal copy.
+    private static final String MANAGED_CREATE_QUALIFIER = "在" + SPACE + "工作资料" + SPACE
+            + "(?:[0-9]{1,6}" + SPACE + "的|里的|中的)" + SPACE + "(?i:Moto)" + SPACE + "笔记(?:里|中)?" + SPACE;
+    private static final Pattern MANAGED_SAVE_REOPEN = full(SPACE + POLITE + MANAGED_APP_QUALIFIER
+            + "(?:新建|创建)并保存(?:一条|一个|一则)?(?:笔记|备忘录)[，,]" + SPACE
+            + "(?:正文|内容)(?:为|是)[：:]?" + SPACE + "“([^“”\\r\\n]+)”" + REOPEN_FROM_LIST);
     private static final String DESTINATION = "(?:记到|记在|写入|保存到)(?:备忘录|笔记)(?:里|中)?";
     // A colon is required here so the entire remaining source span is one body.
     private static final Pattern UNQUOTED_NEW_BODY = full(SPACE + POLITE
@@ -76,7 +87,7 @@ public final class NotesOwnerIntent {
     // This prefix only classifies an explicit new-note request for fail-closed
     // admission. It is not a body recognizer, a tool grant or a completion rule.
     private static final Pattern EXPLICIT_CREATE = Pattern.compile("\\A" + SPACE + POLITE
-            + "(?:" + APP_QUALIFIER + ")?(?:(?:新建|创建)(?:并保存)?|写)(?:一条|一个|一则)?(?:笔记|备忘录)"
+            + "(?:" + APP_QUALIFIER + "|" + MANAGED_CREATE_QUALIFIER + ")?(?:(?:新建|创建)(?:并保存)?|写)(?:一条|一个|一则)?(?:笔记|备忘录)"
             + "(?=[ \\t，,：:。.!！]|正文|内容|然后|随后|接着|再|并|$)");
     private static final String EMPTY_DRAFT = "(?:一条|一个)?(?:空白|空)?(?:笔记|备忘录)?草稿";
     private static final String NO_SAVE_TAIL = "(?:[，,]" + SPACE + "(?:不要|不)保存)?";
@@ -106,6 +117,7 @@ public final class NotesOwnerIntent {
         public final boolean saveAndReopenRequested;
         public final boolean draftOnly;
         public final boolean quotedBody;
+        public final boolean requiredManagedProfile10;
         public final String reason;
         public final boolean grantsToolAuthority = false;
         private final String immutableOwner;
@@ -121,6 +133,7 @@ public final class NotesOwnerIntent {
             saveAndReopenRequested = ok;
             draftOnly = draft;
             quotedBody = quoted;
+            requiredManagedProfile10 = ok && "quoted_managed_profile10_save_reopen_note.v1".equals(form);
             reason = why;
         }
 
@@ -133,7 +146,8 @@ public final class NotesOwnerIntent {
                     && !"natural_note_comma_prefix.v1".equals(recognition)
                     && !"natural_note_save_list_reopen.v2".equals(recognition)
                     && !"natural_app_note_prefix.v1".equals(recognition)
-                    && !"quoted_app_note_prefix.v1".equals(recognition);
+                    && !"quoted_app_note_prefix.v1".equals(recognition)
+                    && !"quoted_managed_profile10_save_reopen_note.v1".equals(recognition);
         }
 
         /** Return authority text only for this parser's exact immutable OWNER.
@@ -154,6 +168,8 @@ public final class NotesOwnerIntent {
     public static Result parse(String immutableOwner) {
         if (!validOwner(immutableOwner)) return refused(immutableOwner, false, "unsupported_owner_text");
         String owner = immutableOwner;
+        Matcher managed = MANAGED_SAVE_REOPEN.matcher(owner);
+        if (managed.matches()) return candidate(owner, managed, "quoted_managed_profile10_save_reopen_note.v1", true);
         for (char[] quote : QUOTES) {
             String body = Pattern.quote(String.valueOf(quote[0])) + "([^"
                     + classEscape(quote[0]) + classEscape(quote[1]) + "\\r\\n]+)"

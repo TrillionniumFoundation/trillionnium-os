@@ -19,7 +19,7 @@ def main():
     ports=module(ports_path,"choice_ports");extract=module(extract_path,"choice_extract")
     local=source/"src/org/trillionnium/hepta/local";background=source/"src/org/trillionnium/hepta/background"
     ui_path=local/"MainActivity.java";ui=ui_path.read_text()
-    actual=[local/"BackgroundUiPreferences.java",background/"ProfileIdentity.java",background/"ProfileTarget.java"]
+    actual=[local/"BackgroundUiPreferences.java",background/"ProfileIdentity.java",background/"ProfileTarget.java", background/"ProfileNotesTarget.java"]
     test=Path(__file__).resolve().with_name("BackgroundUiChoiceHostTest.java")
     tracked=actual+[ui_path,test,Path(__file__).resolve(),ports_path,extract_path]
     pins={str(p):sha(p) for p in tracked};files=[]

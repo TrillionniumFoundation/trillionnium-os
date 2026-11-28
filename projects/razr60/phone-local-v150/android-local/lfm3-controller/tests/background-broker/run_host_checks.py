@@ -32,11 +32,29 @@ def main():
     failure_helper=root/'tests/profile-failure-snapshot/run_host.py'
     failure_base=failure_helper.with_name('before-failure-snapshot-broker.inc')
     failure_raw=failure_helper.read_bytes()
-    if (len(failure_raw),hashlib.sha256(failure_raw).hexdigest())!=(35625,'53118d3e2882ee9c73b2a7f295ea37baa6c6dcfa9e2dca372c787d4f01f79007'):
+    if (len(failure_raw),hashlib.sha256(failure_raw).hexdigest())!=(37345,'99b21e559a36d8ee740046b8c29f34e14e1cd4d561d9393c59562ff44b66fab8'):
         raise RuntimeError('fixed failure-snapshot predecessor helper required')
     failure_spec=importlib.util.spec_from_file_location('broker_failure_snapshot_predecessor',failure_helper)
     failure=importlib.util.module_from_spec(failure_spec);failure_spec.loader.exec_module(failure)
-    failure_proof=failure.failure_snapshot_predecessor(broker.read_bytes())
+    # Restore only the reviewed Back diagnostic for historical assertions.
+    # Actual compilation and all current lifecycle predicates still use current bytes.
+    back_helper=root/'tests/profile-back-diagnostics/broker_predecessor.py'
+    back_raw=back_helper.read_bytes()
+    if (len(back_raw),hashlib.sha256(back_raw).hexdigest())!=(7259, 'e06c5ffc4b13bd33f8ef6ffa2c81fa53587a264e2322b4cc59820b22b91ae646'):
+        raise RuntimeError('fixed Back-diagnostic predecessor helper required')
+    back_spec=importlib.util.spec_from_file_location('broker_back_diagnostic_predecessor',back_helper)
+    back=importlib.util.module_from_spec(back_spec);back_spec.loader.exec_module(back)
+    # Bind the Notes-only evolution before the unchanged historical proof chain.
+    # Every compiled fragment and lifecycle predicate still uses current source.
+    notes_helper=root/'tests/managed-profile-notes/production_predecessor.py'
+    notes_data=notes_helper.with_name('production-predecessor.json')
+    if hashlib.sha256(notes_helper.read_bytes()).hexdigest()!='648dd4401c53385ca80ac33e79434ef255028e5d3207eaa128d64733a78ca767':
+        raise RuntimeError('fixed managed Notes predecessor helper required')
+    notes_spec=importlib.util.spec_from_file_location('managed_notes_predecessor',notes_helper)
+    notes=importlib.util.module_from_spec(notes_spec);notes_spec.loader.exec_module(notes)
+    back_proof=back.predecessor(notes.predecessor(
+        'src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java',broker.read_bytes()))
+    failure_proof=failure.failure_snapshot_predecessor(back_proof)
     phase_helper=root/'tests/profile-cleanup-settle/protected_cleanup_phase.py'
     phase_data=phase_helper.with_name('production-predecessor.json')
     if hashlib.sha256(phase_helper.read_bytes()).hexdigest()!='a48c11798f672654823b2cf6dd9f19d31d7ea1a20f1d69b488eb1a4e4019a8d2':
@@ -81,7 +99,7 @@ public final class ComponentName {
 ''')
     files += [fixture,component,root/'tests/background-broker/BrokerTaskSnapshotHostTest.java']
     files.append(root/'src/org/trillionnium/hepta/background/FixedIntentTools.java')
-    files += [root/'src/org/trillionnium/hepta/background'/(name+'.java') for name in ('ProfileIdentity','ProfileTarget')]
+    files += [root/'src/org/trillionnium/hepta/background'/(name+'.java') for name in ('ProfileIdentity','ProfileTarget', 'ProfileNotesTarget')]
     files += [root/'src/org/trillionnium/hepta/background/BackgroundOwnedSingleTask.java',
               root/'src/org/trillionnium/hepta/background/BackgroundOwnedTaskPolicy.java']
     geometry_start = '    static final class DisplayGeometry {'
@@ -250,8 +268,11 @@ public final class DisplayManager {
         'normal_profile_phase_scope':'absent in these legacy cases; exact active implementation exercised by profile-cleanup-settle',
         'inactive_phase_ports_sha256':hashlib.sha256(inactive_phase_ports.encode()).hexdigest(),
         'cleanup_phase_proof_inputs':{str(p):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in (phase_helper,phase_data)},
-        'failure_snapshot_proof_inputs':{str(p):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in (failure_helper,failure_base)},
+        'failure_snapshot_proof_inputs':{str(p):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in (failure_helper,failure_base,back_helper,notes_helper,notes_data)},
         'failure_snapshot_whole_predecessor_sha256':hashlib.sha256(failure_proof).hexdigest(),
+        'back_diagnostic_whole_predecessor_sha256':hashlib.sha256(back_proof).hexdigest(),
+        'back_inverse_before_failure_snapshot_inverse':True,
+        'back_projection_compiled':False,
         'template':{'path':str(notes_template),'bytes':notes_template.stat().st_size,'sha256':hashlib.sha256(notes_template.read_bytes()).hexdigest()},
         'actual_fragments':{key.strip():{'bytes':len(value.encode()),'sha256':hashlib.sha256(value.encode()).hexdigest()} for key,value in replacements.items()},
         'compiled_protocol':{'path':str(files[0]),'bytes':files[0].stat().st_size,'sha256':hashlib.sha256(files[0].read_bytes()).hexdigest()},
@@ -319,7 +340,7 @@ public final class DisplayManager {
         evidence['notes_close_reply_exit_code']=notes_result.returncode
         evidence['notes_close_source_extraction']=extraction
         evidence['notes_close_input_files']={str(p):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in
-            (Path(__file__).resolve(),notes_template,close_program,broker,close_fixture,phase_helper,phase_data,failure_helper,failure_base)}
+            (Path(__file__).resolve(),notes_template,close_program,broker,close_fixture,phase_helper,phase_data,failure_helper,failure_base,back_helper,notes_helper,notes_data)}
         evidence['tools']={str(p):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in
             ((args.java,args.javac) if args.javac else (args.java,))}
         evidence['expected_notes_close_cases']=['notes_authenticated_close_late_policy_keeps_complete_original_frame', 'parent_registration_same_notes_race_reproduces_eof', 'late_policy_wrong_current_peer_not_protected', 'late_policy_missing_notes_and_profile_custody_not_protected', 'late_policy_no_public_scope_not_protected', 'late_policy_at_original_request_deadline_not_protected', 'wrong_peer_uid_never_parses_or_registers', 'foreign_generation_never_registers', 'foreign_scope_never_registers', 'expired_request_never_registers', 'request_above_original_limit_never_registers', 'authenticated_nonclose_does_not_register_or_begin_cleanup', 'notes_cleanup_at_1499_may_flush', 'notes_cleanup_at_1500_halts_without_profile_extension', 'notes_cleanup_at_2249_still_halts', 'notes_unknown_cleanup_at_1500_is_not_success', 'profile_verified_release_at_1500_retains_original_exception', 'profile_verified_release_at_2249_may_flush', 'profile_verified_release_at_2250_halts', 'profile_exception_stops_at_original_request_deadline', 'shorter_close_request_keeps_original_wait_budget', 'session_expiry_bounds_pending_close_peer']

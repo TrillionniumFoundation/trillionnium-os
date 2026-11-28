@@ -42,7 +42,7 @@ public final class PublicProfileTerminalBridgeHostTest {
         final boolean publicMode;final List<Map<String,Object>> journal=new ArrayList<Map<String,Object>>();
         NativeAppEvidence.Frame frame;NotesCompletionEvidence.Frame completion;WindowOwnership window;
         int step;String run;JSONObject produced,wireResponse;BackgroundSession.Cleanup cleanup;
-        String actualConsumerRefusal;
+        String actualConsumerRefusal;boolean normalPhase;
         Env(String name,boolean publicMode)throws Exception{
             this.publicMode=publicMode;raw=new NativeAppProviderHostTest.Harness("bridge:"+name);
             directory=Files.createTempDirectory("hepta-native-profile-bridge-").toRealPath();context=new Context(directory.toFile());
@@ -117,7 +117,7 @@ public final class PublicProfileTerminalBridgeHostTest {
             PublicProfileCleanupHostTest.field(background,"state","ACTIVE");context.displays.displays.put(7,new Display(7,background.displayName));
             LocalSocket.responder=bytes->{
                 JSONObject request=PublicProfileCleanupHostTest.decode(bytes);need("close".equals(request.getString("op")),"actual client did not request close");
-                produced=producer.retire(raw.time+10,physicalChange);need(produced.length()==(publicMode?15:13),"actual producer shape differs");
+                produced=producer.retire(raw.time+10,physicalChange,normalPhase);need(produced.length()==(publicMode?15:13)+(normalPhase?1:0),"actual producer shape differs");
                 SystemClock.now=producer.now()+1;wireResponse=response(request,new JSONObject(produced.toString()));
                 if(change!=null){change.apply(wireResponse);
                     try{PublicProfileCleanupHostTest.checked(wireResponse,target,scope,background.generation,7,true);
@@ -163,7 +163,8 @@ public final class PublicProfileTerminalBridgeHostTest {
     public static void main(String[] args)throws Exception{
         NativeAppProviderHostTest.fixtures=Paths.get(args[0]);Path output=Paths.get(args[1]);
         boolean legacy=args.length>2&&"legacy".equals(args[2]);
-        if(legacy){
+        if(args.length>2&&"normal_phase".equals(args[2]))NormalCleanupPhaseHostTest.run();
+        else if(legacy){
             one("r17_old_bridge_loses_valid_public_cleanup_and_full_terminal_refuses",()->{try(Env e=new Env("old",true)){
                 readyAndClose(e,true);String untouched=e.cleanup.evidence.toString();
                 need(e.produced.length()==15&&e.cleanup.evidence.getJSONObject("profile_cleanup").length()==16,"real producer/consumer 15/16 shape required");
@@ -244,7 +245,7 @@ public final class PublicProfileTerminalBridgeHostTest {
             }});
         }
         JSONObject result=new JSONObject().put("schema","hepta.public-profile-terminal-bridge-cases.v1").put("all_pass",true)
-                .put("mode",legacy?"legacy_counterexample":"candidate").put("case_names",new JSONArray(names)).put("cases",names.size()).put("assertions",checks)
+                .put("mode",legacy?"legacy_counterexample":args.length>2&&"normal_phase".equals(args[2])?"normal_phase":"candidate").put("case_names",new JSONArray(names)).put("cases",names.size()).put("assertions",checks)
                 .put("real_nested_consumer_refusals",consumerRefusals).put("full_native_terminal_calls",fullTerminals)
                 .put("old_bridge_full_terminal_reproduced",legacy).put("terminal_samples",new JSONArray(samples))
                 .put("actual_profile_owned_task_producer",true).put("actual_background_session_consumer",true).put("actual_native_session_terminal",true)

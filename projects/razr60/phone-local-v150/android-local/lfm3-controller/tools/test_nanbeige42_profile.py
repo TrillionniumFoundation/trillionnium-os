@@ -28,7 +28,7 @@ class Nanbeige42ProfileTests(unittest.TestCase):
         tokens = context - 512
         value["prompt_budget"].update(model_contract_sha256=EXPECTED["sha256"], context_tokens=context,
                                      prompt_tokens_exact=tokens, input_ids_count=tokens, total_context_tokens=context)
-        value["profile"]["prompt_tokens"] = tokens
+        value["profile"]["total_prompt_tokens"] = tokens
         return value
 
     def plan(self, compute="npu", context=4096):
@@ -103,10 +103,10 @@ class Nanbeige42ProfileTests(unittest.TestCase):
                 count = context - 511
                 invalid["prompt_budget"].update(prompt_tokens_exact=count, input_ids_count=count,
                                                 total_context_tokens=context + 1)
-                invalid["profile"]["prompt_tokens"] = count
+                invalid["profile"]["total_prompt_tokens"] = count
                 self.assertFalse(acceptance.native_budget_valid(invalid, context, NAME))
                 invalid = copy.deepcopy(value)
-                invalid["profile"]["prompt_tokens"] -= 1
+                invalid["profile"]["total_prompt_tokens"] -= 1
                 self.assertFalse(acceptance.native_budget_valid(invalid, context, NAME))
 
     def test_real_cli_preserves_fixed_profile_and_does_not_accept_aliases(self):

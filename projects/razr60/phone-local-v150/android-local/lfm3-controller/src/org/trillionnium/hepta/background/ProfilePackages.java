@@ -106,6 +106,9 @@ final class ProfilePackages {
         ProfileIdentity finalIdentity=identity(userId);
         need(identity.same(finalIdentity)&&running==userState("isUserRunning",handle)&&unlocked==userState("isUserUnlocked",handle)
                 &&quiet==users.isQuietModeEnabled(handle),"PROFILE_STATE_CHANGED_DURING_READ");
+        if(ProfileTarget.NOTES.equals(packageName))need(identity.userId==10&&identity.serial==10
+                &&hashes.size()==1&&ProfileNotesTarget.BASE_APK_SHA256.equals(hashes.get("base")),
+                "PROFILE_NOTES_INSTALLATION_UNSUPPORTED");
         ProfileTarget actual=new ProfileTarget(identity,app.uid,packageName,
                 component.getPackageName()+"/"+component.getClassName(),before.getLongVersionCode(),hashes,signers);
         int forbidden=0;
@@ -132,6 +135,47 @@ final class ProfilePackages {
                 checked.exported,checked.targetActivity,checked.permission,checked.applicationInfo.sourceDir,checked.taskAffinity);
         need(facts.same(finalFacts),"PROFILE_ACTIVITY_CHANGED_DURING_READ");
         checkTime(deadline);return new Readback(actual,facts,running,unlocked,quiet,suspended);
+    }
+    /** Read-only, explicit target-user SEND component admission. No activity is started here. */
+    ProfileNotesTarget notesTarget(ProfileTarget expected,long deadline)throws Exception{
+        ProfileNotesTarget.requireTarget(expected);checkTime(deadline);
+        need(expected.same(read(expected.profile.userId,expected.packageName,true,deadline).target),
+                "PROFILE_NOTES_INSTALLATION_CHANGED");
+        Context context=(Context)Context.class.getMethod("createContextAsUser",UserHandle.class,int.class)
+                .invoke(shell,handle(expected.profile.userId),0);
+        need(Integer.valueOf(expected.profile.userId).equals(Context.class.getMethod("getUserId").invoke(context)),
+                "PROFILE_NOTES_CONTEXT_CHANGED");
+        PackageManager pm=context.getPackageManager();
+        ComponentName component=new ComponentName(ProfileNotesTarget.PACKAGE,ProfileNotesTarget.CLASS);
+        ProfileNotesTarget first=notesComponent(pm,component,expected,deadline);
+        need(expected.same(read(expected.profile.userId,expected.packageName,true,deadline).target),
+                "PROFILE_NOTES_INSTALLATION_CHANGED");
+        ProfileNotesTarget after=notesComponent(pm,component,expected,deadline);
+        need(first.same(after),"PROFILE_NOTES_COMPONENT_CHANGED_DURING_READ");checkTime(deadline);return after;
+    }
+    private static ProfileNotesTarget notesComponent(PackageManager pm,ComponentName component,
+            ProfileTarget expected,long deadline)throws Exception{
+        checkTime(deadline);ActivityInfo info=pm.getActivityInfo(component,0);
+        need(info!=null&&info.applicationInfo!=null&&ProfileNotesTarget.PACKAGE.equals(info.packageName)
+                &&ProfileNotesTarget.CLASS.equals(info.name)&&ProfileNotesTarget.PACKAGE.equals(info.applicationInfo.packageName)
+                &&info.applicationInfo.uid==expected.fullUid&&info.targetActivity==null,
+                "PROFILE_NOTES_COMPONENT_IDENTITY_INVALID");
+        for(String name:new String[]{"FLAG_ALLOW_TASK_REPARENTING","FLAG_RELINQUISH_TASK_IDENTITY","FLAG_SHOW_FOR_ALL_USERS","FLAG_NO_HISTORY"}){
+            int flag=ActivityInfo.class.getField(name).getInt(null);
+            need(flag>0&&(flag&(flag-1))==0&&(info.flags&flag)==0,"PROFILE_NOTES_COMPONENT_FLAGS_UNSUPPORTED");
+        }
+        Intent query=new Intent(Intent.ACTION_SEND).setPackage(expected.packageName).setType("text/plain");
+        int matched=0;
+        for(android.content.pm.ResolveInfo row:pm.queryIntentActivities(query,PackageManager.MATCH_DEFAULT_ONLY)){
+            ActivityInfo a=row==null?null:row.activityInfo;
+            if(a!=null&&ProfileNotesTarget.PACKAGE.equals(a.packageName)&&ProfileNotesTarget.CLASS.equals(a.name)){
+                need(a.applicationInfo!=null&&a.applicationInfo.uid==expected.fullUid&&a.enabled&&a.exported,
+                        "PROFILE_NOTES_FILTER_IDENTITY_INVALID");matched++;
+            }
+        }
+        checkTime(deadline);return new ProfileNotesTarget(expected,String.valueOf(pm.getApplicationLabel(info.applicationInfo)),
+                info.taskAffinity,info.launchMode,info.documentLaunchMode,info.flags,info.enabled,info.exported,
+                info.applicationInfo.enabled,matched==1,info.permission);
     }
     /** No caller-provided action/extras. The actual target-user PM read binds this component. */
     static Intent launchIntent(ProfileTarget target)throws Exception{

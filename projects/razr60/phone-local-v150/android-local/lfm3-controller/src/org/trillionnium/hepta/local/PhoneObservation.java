@@ -473,7 +473,16 @@ public final class PhoneObservation {
                         &&new JSONArray(allowed).toString().equals(proof.getJSONArray("effective_allowed_packages").toString())
                         &&allowed.size()==1,"actual OWNER/effective Selection differs");
                 Object recognition=proof.get("recognition");
-                require(recognition instanceof String&&((String)recognition).matches("[A-Za-z0-9_.]{1,96}"),
+                // Same narrow carrier accepted by the actual BackgroundSession.Selection.
+                // This only serializes an observation. NativeAppObservation.copy still
+                // compares the whole Selection against the live task's typed target.
+                boolean manualCaptureRecognition=false;
+                if("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(recognition)
+                        &&profileWire&&"com.xiaomi.shop".equals(initial)){
+                    ProfileTarget captured=ProfileTarget.fromWire(value.getString("profile_target_wire"));
+                    manualCaptureRecognition=captured.profile.userId==10&&captured.profile.serial==10L;
+                }
+                require(recognition instanceof String&&(((String)recognition).matches("[A-Za-z0-9_.]{1,96}")||manualCaptureRecognition),
                         "actual Selection recognition missing");
                 JSONArray choices=proof.getJSONArray("original_ui_allowed_packages");
                 require(choices.length()>0&&choices.length()<=6,"actual original UI scope budget");

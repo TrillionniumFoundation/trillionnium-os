@@ -50,7 +50,7 @@ int32_t geniex_llm_generate(geniex_LLM *handle,const geniex_LlmGenerateInput *in
     assert(in->on_token("",in->user_data));host_gate("empty_callback",sequence);
     assert(in->on_token("HOST_PRIVATE_TOKEN_MUST_NOT_APPEAR_IN_LOG",in->user_data));host_gate("first_nonempty_callback",sequence);
     assert(in->on_token("HOST_SECOND_PRIVATE_TOKEN",in->user_data));
-    dirty=1;calls_generate++;out->full_text=strdup("x");out->profile_data.prompt_tokens=in->input_ids_count;
+    dirty=1;calls_generate++;out->full_text=strdup("x");out->profile_data.total_prompt_tokens=in->input_ids_count;out->profile_data.prompt_tokens=in->input_ids_count;
     out->profile_data.generated_tokens=2;out->profile_data.stop_reason="eos";return 0;
 }
 ''' +code[last:]

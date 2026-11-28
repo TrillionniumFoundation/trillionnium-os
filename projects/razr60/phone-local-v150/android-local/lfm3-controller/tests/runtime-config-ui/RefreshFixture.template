@@ -16,6 +16,7 @@ public final class RuntimeConfigUiHostTest {
     private static final class Profile {
         String displayName="fixture model",fileName="model.bin",id=ModelProfile.GUI_OWL_4B.id;
         boolean visual;boolean visual(){return visual;}
+        boolean mobi047(){return ModelProfile.named(id).mobi047();}
         String visualDirectory(){return ModelProfile.named(id).visualDirectory();}
         void select(ModelProfile pinned){id=pinned.id;displayName=pinned.displayName;fileName=pinned.fileName;visual=pinned.visual();}
     }

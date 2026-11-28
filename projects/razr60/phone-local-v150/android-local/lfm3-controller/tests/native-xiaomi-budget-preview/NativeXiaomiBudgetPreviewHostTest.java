@@ -19,6 +19,26 @@ public final class NativeXiaomiBudgetPreviewHostTest {
     static Path fixtures;
     interface Work{void run()throws Exception;}
     static void check(boolean ok,String reason){assertions++;if(!ok)throw new AssertionError(reason);}
+    static String previewOwner(String purpose){
+        return "测试采集订单预览["+purpose+"]：在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。";
+    }
+    static org.trillionnium.hepta.background.ProfileTarget previewProfile(int user,long serial,int appId,long version,String apk,boolean split){
+        org.trillionnium.hepta.background.ProfileIdentity profile=new org.trillionnium.hepta.background.ProfileIdentity(
+                user,serial,0,org.trillionnium.hepta.background.ProfileIdentity.MANAGED);
+        Map<String,String> apks=new TreeMap<String,String>();apks.put("base",apk);if(split)apks.put("split:unexpected",apk);
+        return new org.trillionnium.hepta.background.ProfileTarget(profile,user*100000+appId,"com.xiaomi.shop",
+                "com.xiaomi.shop/SyntheticActivity",version,apks,Collections.singleton(apk));
+    }
+    static BackgroundSession.Selection previewSelection(String owner,org.trillionnium.hepta.background.ProfileTarget profile){
+        BackgroundTaskTarget target=BackgroundTaskTarget.resolveExplicitSelection(owner,profile.packageName,Collections.singleton(profile.packageName),profile);
+        return new BackgroundSession.Selection(target,true);
+    }
+    static void previewCheck(LocalRuntimeConfig runtime,String owner,BackgroundSession.Selection selection){
+        LocalTaskController.requireLfm3VlToolsSelection(runtime,owner,TaskAuthorization.parse(owner).forExecutionSelection(selection),selection,selection.taskTarget.nativeGoal);
+    }
+    static void refuse(Work action)throws Exception{boolean refused=false;try{action.run();}
+        catch(IllegalArgumentException|IllegalStateException|IOException expected){refused=true;}
+        check(refused,"new capture selection must reject the mismatched bound source");}
     static void one(String name,Work work){int start=assertions;SystemClock.now=1000000;LocalSocket.reset();Map<String,Object> r=new LinkedHashMap<String,Object>();
         try{work.run();r.put("passed",true);}catch(Throwable e){e.printStackTrace();r.put("passed",false);r.put("error",e.toString());}
         r.put("name",name);r.put("assertions",assertions-start);results.add(r);}
@@ -252,6 +272,77 @@ public final class NativeXiaomiBudgetPreviewHostTest {
             }
         });
 
+        one("lfm3vl_xiaomi_explicit_manual_detail_capture_has_no_navigation_or_business_grant",()->{
+            String owner=previewOwner("preview_open_sku");
+            org.trillionnium.hepta.background.ProfileTarget profile=previewProfile(10,10,10423,20261010L,
+                    "95883c057eb15bc6e50a82f2e22da13b77980871624f60a2fb9e50cfdf4a8373",false);
+            BackgroundSession.Selection selected=previewSelection(owner,profile);
+            LocalRuntimeConfig tools=new LocalRuntimeConfig(ModelProfile.LFM3_VL_2B,"npu",8192,4,false);
+            previewCheck(tools,owner,selected);
+            NativeOrderPreviewManual.Owner capture=NativeOrderPreviewManual.recognize(selected.taskTarget.nativeGoal);
+            check(capture!=null&&"preview_open_sku".equals(capture.purpose),"only original literal detail-capture owner admitted");
+            Map<String,Object> policy=capture.evidence();
+            for(String field:Arrays.asList("page_route_bound","quantity_modification_authorized","order_submission_authorized","payment_authorized"))
+                check(Boolean.FALSE.equals(policy.get(field)),"selection must not change the original manual capture ceiling: "+field);
+            check(selected.taskTarget.nativeGoal.toolCeiling.equals(new TreeSet<String>(Arrays.asList("open","click","type","scroll","back","wait","done"))),"finite query/detail tools plus the model-selectable one-shot disclosure; no submit");
+            String noVariant=owner.replace("（白色）","");previewCheck(tools,noVariant,previewSelection(noVariant,profile));
+            check(true,"complete literal capture owner may omit variant without inventing a selected SKU");
+            // A plain comma is an existing complete OWNER spelling. The
+            // ambiguous combined tool-denial spelling stays refused unchanged.
+            refuse(()->TaskAuthorization.parse(owner.replace("不提交订单，不支付。","不提交订单、不支付。")));
+            String ctripOwner="在携程查询2026-11-28北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。";
+            org.trillionnium.hepta.background.ProfileTarget ctripProfile=NativeProfileIdentityHostTest.ctrip();
+            BackgroundTaskTarget ctripTarget=BackgroundTaskTarget.resolveExplicitSelection(ctripOwner,ctripProfile.packageName,Collections.singleton(ctripProfile.packageName),ctripProfile);
+            BackgroundSession.Selection ctripSelection=new BackgroundSession.Selection(ctripTarget,true);
+            LocalTaskController.requireLfm3VlToolsSelection(tools,ctripOwner,TaskAuthorization.parse(ctripOwner).forExecutionSelection(ctripSelection),ctripSelection,ctripTarget.nativeGoal);
+            check(true,"original exact Ctrip read-only branch still accepts its original task contract");
+        });
+        one("lfm3vl_xiaomi_capture_rejects_foreign_owner_authority_profile_or_installation",()->{
+            String owner=previewOwner("preview_open_sku"),apk="95883c057eb15bc6e50a82f2e22da13b77980871624f60a2fb9e50cfdf4a8373";
+            LocalRuntimeConfig tools=new LocalRuntimeConfig(ModelProfile.LFM3_VL_2B,"npu",8192,4,false);
+            org.trillionnium.hepta.background.ProfileTarget profile=previewProfile(10,10,10423,20261010L,apk,false);
+            BackgroundSession.Selection selected=previewSelection(owner,profile);
+            TaskAuthorization auth=TaskAuthorization.parse(owner).forExecutionSelection(selected);
+            String recognition=selected.taskTarget.recognition;
+            refuse(()->new BackgroundSession.Selection(profile.packageName,Collections.singleton(profile.packageName),
+                    profile.packageName,Collections.singleton(profile.packageName),selected.taskTarget.ownerSha256,recognition));
+            refuse(()->new BackgroundSession.Selection(profile.packageName,Collections.singleton(profile.packageName),
+                    profile.packageName,Collections.singleton(profile.packageName),selected.taskTarget.ownerSha256,"unbound/arbitrary"));
+            refuse(()->LocalTaskController.requireLfm3VlToolsSelection(tools,owner,auth,null,selected.taskTarget.nativeGoal));
+            refuse(()->LocalTaskController.requireLfm3VlToolsSelection(tools,owner+" ",auth,selected,selected.taskTarget.nativeGoal));
+            refuse(()->LocalTaskController.requireLfm3VlToolsSelection(tools,owner,TaskAuthorization.parse(owner),selected,selected.taskTarget.nativeGoal));
+            refuse(()->LocalTaskController.requireLfm3VlToolsSelection(tools,owner,auth,selected,NativeAppGoal.parse(owner,profile.packageName)));
+            BackgroundSession.Selection regular=new BackgroundSession.Selection(selected.taskTarget,false);
+            refuse(()->previewCheck(tools,owner,regular));
+            BackgroundSession.Selection swappedUid=previewSelection(owner,previewProfile(10,10,10424,20261010L,apk,false));
+            refuse(()->LocalTaskController.requireLfm3VlToolsSelection(tools,owner,auth,swappedUid,swappedUid.taskTarget.nativeGoal));
+            for(org.trillionnium.hepta.background.ProfileTarget wrong:Arrays.asList(
+                    previewProfile(11,10,10423,20261010L,apk,false),previewProfile(10,11,10423,20261010L,apk,false),
+                    previewProfile(10,10,10423,20261011L,apk,false),previewProfile(10,10,10423,20261010L,apk,true),
+                    previewProfile(10,10,10423,20261010L,"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",false))){
+                refuse(()->previewCheck(tools,owner,previewSelection(owner,wrong)));
+            }
+            refuse(()->new org.trillionnium.hepta.background.ProfileTarget(profile.profile,10423,profile.packageName,
+                    profile.component,profile.versionCode,profile.apkHashes,profile.signerSha256));
+            refuse(()->previewCheck(tools,owner,new BackgroundSession.Selection(BackgroundTaskTarget.resolveExplicitSelection(owner,profile.packageName,
+                    new TreeSet<String>(Arrays.asList(profile.packageName,"ctrip.android.view")),profile),true)));
+        });
+        one("lfm3vl_xiaomi_capture_rejects_later_pages_plain_preview_price_and_wrong_runtime",()->{
+            String owner=previewOwner("preview_open_sku"),apk="95883c057eb15bc6e50a82f2e22da13b77980871624f60a2fb9e50cfdf4a8373";
+            org.trillionnium.hepta.background.ProfileTarget profile=previewProfile(10,10,10423,20261010L,apk,false);
+            LocalRuntimeConfig tools=new LocalRuntimeConfig(ModelProfile.LFM3_VL_2B,"npu",8192,4,false);
+            for(String later:Arrays.asList(previewOwner("preview_select_requested_variant"),previewOwner("preview_open_confirmation"),
+                    owner.substring(owner.indexOf('：')+1),"在小米商城查询AX3000T价格。")){
+                refuse(()->previewCheck(tools,later,previewSelection(later,profile)));
+            }
+            BackgroundSession.Selection selected=previewSelection(owner,profile);
+            refuse(()->previewCheck(new LocalRuntimeConfig(ModelProfile.LFM3_VL_2B,"cpu",8192,4,false),owner,selected));
+            refuse(()->previewCheck(new LocalRuntimeConfig(ModelProfile.LFM3_VL_2B,"npu",4096,4,false),owner,selected));
+            refuse(()->previewCheck(new LocalRuntimeConfig(ModelProfile.LFM3_VL_2B,"npu",8192,2,false),owner,selected));
+            refuse(()->previewCheck(tools,owner+"并提交订单。",selected));
+            check(Boolean.FALSE.equals(NativeOrderPreviewManual.recognize(selected.taskTarget.nativeGoal).evidence().get("page_route_bound")),
+                    "all rejected candidates leave the original capture policy unbound");
+        });
         boolean pass=true;for(Map<String,Object> r:results)pass&=Boolean.TRUE.equals(r.get("passed"));
         Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("all_pass",pass);out.put("cases",results.size());out.put("assertions",assertions);out.put("results",results);
         Files.write(Paths.get(args[2]),(new JSONObject(out).toString(2)+"\n").getBytes(StandardCharsets.UTF_8));

@@ -4,8 +4,8 @@ package org.trillionnium.hepta.local;
 public final class VlmPins {
     private VlmPins() {}
     public static final String WORKER="libhepta_local_vlm_runner.so";
-    public static final long WORKER_BYTES=151920L;
-    public static final String WORKER_SHA="32d7061a0c5f7bd63f6ba390aa1686c64fc4979120e56004b670bd1013db698a";
+    public static final long WORKER_BYTES=152776L;
+    public static final String WORKER_SHA="554b77faf6d41e5a9de1a8581c24013f89fb8f2591e17b465eab7e82de0befca";
     public static final String PROJECTOR="GUI-Owl-1.5-4B-Instruct.mmproj-f16.gguf";
     public static final long PROJECTOR_BYTES=836180288L;
     public static final String PROJECTOR_SHA="eabdc0291d460f2e68874f51044030a7da8fe956c2a6b86abd69fd701227c105";

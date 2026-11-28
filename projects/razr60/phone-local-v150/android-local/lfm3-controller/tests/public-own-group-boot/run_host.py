@@ -39,7 +39,7 @@ final class BrokerBootLifecycleFixture {
  void printTerminal(){terminalStates.add(state);}
  void watchdogKnown(){
 '''+known_branch+'\n }\n'+halt+cleanup+screen_retire[0]+'\n}\n')
-names=['BrokerProtocol','PublicPermissionControllerUi','FixedIntentTools','FixedIntentTarget','ProfileIdentity','ProfileTarget','PublicOwnGroupPolicy',
+names=['BrokerProtocol','PublicPermissionControllerUi','FixedIntentTools','FixedIntentTarget','ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','PublicOwnGroupPolicy',
        'ProfileRecoveryBootCount','PublicOwnGroupBootIdentity','PublicOwnGroupScreenLease']
 sources=[bg/(n+'.java') for n in names]+[fixture,Path(__file__).resolve().parent/'PublicOwnGroupBootIdentityHostTest.java']
 def ident(path):

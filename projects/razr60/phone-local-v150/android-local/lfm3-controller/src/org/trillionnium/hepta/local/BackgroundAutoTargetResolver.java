@@ -80,11 +80,14 @@ final class BackgroundAutoTargetResolver {
         // WEB nor UNKNOWN is a routing match. App names inside a note remain data.
         TaskCompletionGate.Contract contract=TaskCompletionGate.Contract.parse(owner,original);
         boolean note=TaskCompletionGate.NOTES.equals(contract.kind);
+        boolean managedNote=note&&NotesOwnerIntent.parse(owner).requiredManagedProfile10;
         List<BackgroundAutoTargetPreferences.Entry> matches=new ArrayList<BackgroundAutoTargetPreferences.Entry>();
         Map<String,NativeAppGoal> goals=new LinkedHashMap<String,NativeAppGoal>();
         for(BackgroundAutoTargetPreferences.Entry item:snapshot.targets){
             if(BackgroundAutoTargetPreferences.NOTES.equals(item.packageName())){
-                if(note)matches.add(item);
+                ProfileTarget profile=item.choice.profileTarget;
+                if(note&&(!managedNote||(profile!=null&&profile.profile.userId==10
+                        &&profile.profile.serial==10L&&profile.profile.parentUserId==0)))matches.add(item);
             }else if(ProfileTarget.CTRIP.equals(item.packageName())||ProfileTarget.XIAOMI.equals(item.packageName())){
                 NativeAppGoal goal=NativeAppGoal.parse(owner,item.packageName());
                 if(goal!=null){matches.add(item);goals.put(item.instanceKey,goal);}

@@ -1,6 +1,20 @@
 """Closed model artifact allowlist; no device access or model download."""
 DEFAULT_PROFILE = "lfm3-1.7b-qad-q4_0"
-LLAMA_COMMIT = "19cce6919992fdffd92e0ac152caaf1e2b8f254e"
+LLAMA_COMMIT = "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30"
+# Separate runtime contract. Legacy GenieX acceptance must not classify this
+# streamed expert bundle as a single GGUF or consume its receipts as warm SDK
+# requests. Mobi047 has its own collector and native worker namespace.
+MOBI047_PROFILE = {
+    "id": "minicpm47-35b-a3b-mobi047", "engine": "mobi047", "runtime_version": "0.4.7",
+    "source_commit": "61b9a2c37a702eec985703434e7e4a440a413b41", "architecture": "qwen35moe",
+    "file": "minicpm47-les-hexagon.gguf", "bytes": 1662732800,
+    "sha256": "a1e700ae07b0d46ccf06b3fc65da503ef3adaeaa149b741a3da04fb48d8f2f83",
+    "model_directory": "mobi047-model", "text_bundle_members": 43, "text_bundle_bytes": 17769032040,
+    "original_bundle_members": 45, "original_bundle_bytes": 19315173512,
+    "model_manifest_sha256": "83ccf0b0234649a692371f8d54155350e2b27b13bd8d4bbfa4d98ddb917de454",
+    "context_tokens": 8192, "trained_top_k": 8, "expert_bank": 64, "cache_slots": 8,
+    "compute": "npu", "threads": 4, "phone_execution_qualified": False,
+}
 PROFILES = {
     DEFAULT_PROFILE: {"file": "LFM3-1.7B-QAD-Q4_0.gguf", "bytes": 1049615680,
         "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452", "architecture": "lfm3", "exact": True},

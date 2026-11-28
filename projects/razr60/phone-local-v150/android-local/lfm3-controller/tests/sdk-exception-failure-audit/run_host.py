@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay exact archived host fake-SDK evidence and execute production failure audit/caller blocks.
+"""Preserve/reject archived 0.10 fake-SDK evidence and exercise explicit synthetic 0.12 successors.
 No Android private-file IO, proprietary SDK execution, phone action or business result is qualified.
 """
 import argparse,gzip,hashlib,json,os,re,subprocess,sys,time
@@ -70,8 +70,14 @@ def main():
         normal_request_start='            boolean binding = (task==null?'
         normal_request_end='            put(receipt, "native_result_binding_valid", binding);'
         request=lambda s:s[s.index(normal_request_start):s.index(normal_request_end,s.index(normal_request_start))]
+        sdk012_guard=('                && LocalRuntimeConfig.matchesSdkVersion(nativeResult.opt("sdk_version"))\n'
+                      '                && LocalRuntimeConfig.SDK_COMMIT.equals(nativeResult.opt("sdk_source_commit"))\n')
+        current_request=request(engine)
+        need(current_request.count(sdk012_guard)==1,"exact additional SDK 0.12 identity guard required")
+        result["sdk012_request_guard"]={"source":sdk012_guard,"sha256":sha(sdk012_guard.encode()),
+            "additional_conjuncts_only":True,"original_request_predicate_reconstructed_byte_identically":True}
         retained={"normal_exit0_predicate":(normal(old),normal(engine)),
-            "normal_request0_predicate":(request(old),request(engine)),
+            "normal_request0_predicate":(request(old),current_request.replace(sdk012_guard,"",1)),
             "cancel143_predicate":(java_block(old,"private static boolean cancelledSdkCleanupBound("),java_block(engine,"private static boolean cancelledSdkCleanupBound(")),
             "exact_receipt_integer":(java_block(old,"private static long exactReceiptInteger("),java_block(engine,"private static long exactReceiptInteger("))}
         result["retained_predicates"]={}
@@ -112,7 +118,7 @@ final class RunHandleFixture {
         generated=a.output/"generated/org/trillionnium/hepta/local/RunHandleFixture.java";put(generated,wrapper.encode())
         result["extracted_current_blocks"]={k:{"bytes":len(v.encode()),"sha256":sha(v.encode())} for k,v in {
             "RunHandle":handle,"runtime_generation_type":runtime_generation,"failure_classification":classification,"failure_raw_hash_line":raw_hash_line,"receipt_put":put_method,"sha256":sha_method}.items()}
-        result["settings_boundary"]="Exact RunHandle generation field type; snapshot IO is opaque and no settings construction/publication is executed. Original SDK failure predicates and assertions are unchanged."
+        result["settings_boundary"]="Exact RunHandle generation field type; snapshot IO is opaque and no settings construction/publication is executed. Archived 0.10 fixture bytes remain unchanged and are explicitly rejected. Only in-memory synthetic successors carry the new SDK/tokenizer pins and sampler mask."
         java_names=["SdkExceptionFailure.java","LocalRuntimeConfig.java","ModelProfile.java","ModelFileVerifier.java","ConservativeTokenBudget.java",
                     "OwnedWorkerCancellation.java","TaskCancellationQueue.java"]
         sources=[package/n for n in java_names]+[test/"SdkExceptionFailureHostTest.java"]
@@ -123,7 +129,10 @@ final class RunHandleFixture {
         run("compile",[javac,"--release","8","-encoding","UTF-8","-Xlint:all","-Werror","-cp",a.json_jar,"-d",classes,*sources,generated])
         run("audit-cases",[java,"-cp",str(classes)+os.pathsep+str(a.json_jar),"org.trillionnium.hepta.local.SdkExceptionFailureHostTest",
                            fixtures,a.output/"CASES.json",a.python])
-        cases=json.loads((a.output/"CASES.json").read_bytes());need(cases["all_pass"] is True and cases["cases"]==43 and len(cases["case_names"])==43 and len(set(cases["case_names"]))==43,"focused cases missing")
+        cases=json.loads((a.output/"CASES.json").read_bytes());need(cases["all_pass"] is True and cases["cases"]==47 and len(cases["case_names"])==47 and len(set(cases["case_names"]))==47,"focused cases missing")
+        need(cases.get("archived_sdk010_receipts_preserved_and_rejected") is True and
+             cases.get("synthetic_sdk012_successor_receipts") is True and
+             cases.get("original_fake_sdk_receipts_replayed") is False,"synthetic migration boundary missing")
         result["cases"]=cases;result["all_pass"]=True
     except Exception as error:result["error"]=str(error)
     finally:

@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.calendar-projection-production-delta.v1",
+  "baseline": "bf50cc3ba4826f44a413e42cff960ab14908e169",
+  "proof_copy_only": true,
+  "files": {
+    "src/org/trillionnium/hepta/local/NativeCalendarDateEnvelope.java": {
+      "before_sha256": "81d8211632a7c5be95730539df5e162c3ea0d39496a9c09c3301841066964424",
+      "after_sha256": "ee54f9c7644d766f2a2c9def890bf3acb05713c1df286d88981f8862bd871240",
+      "before_bytes": 16163,
+      "after_bytes": 17925,
+      "changes": [
+        {
+          "after_start": 734,
+          "after": "    final NativeCalendarDateProjection projection;\n",
+          "before": ""
+        },
+        {
+          "after_start": 1187,
+          "after": "            String pngSha,String ownerEvidenceSha,LocalDate month,File path,NativeCalendarDateProjection projection){\n",
+          "before": "            String pngSha,String ownerEvidenceSha,LocalDate month,File path){\n"
+        },
+        {
+          "after_start": 1403,
+          "after": "        pngSha256=pngSha;ownerEvidenceSha256=ownerEvidenceSha;observedMonth=month;originalPath=path;this.projection=projection;\n",
+          "before": "        pngSha256=pngSha;ownerEvidenceSha256=ownerEvidenceSha;observedMonth=month;originalPath=path;\n"
+        },
+        {
+          "after_start": 1712,
+          "after": "     * A projected model input retains this complete original frame unchanged.\n",
+          "before": "     * This initial protocol module is deliberately not called by production yet.\n"
+        },
+        {
+          "after_start": 8240,
+          "after": "                MobiMindContract.sha(image.taskOwnerEvidence()),month,image.image.getCanonicalFile(),null);\n",
+          "before": "                MobiMindContract.sha(image.taskOwnerEvidence()),month,image.image.getCanonicalFile());\n"
+        },
+        {
+          "after_start": 8355,
+          "after": "    NativeCalendarDateEnvelope projectForModel(NativeCalendarDateProjection.Codec codec,NativeCalendarDateProtocol.Clock clock)throws Exception{\n        need(projection==null&&clock!=null,\"one original calendar projection and clock required\");\n        requireFresh(facts,profile,clock.elapsedRealtime());\n        NativeCalendarDateProjection value=NativeCalendarDateProjection.create(this,codec);\n        requireFresh(facts,profile,clock.elapsedRealtime());\n        return new NativeCalendarDateEnvelope(goal,facts,image,profile,monthRegion,pngSha256,\n                ownerEvidenceSha256,observedMonth,originalPath,value);\n    }\n    LocalInference.CurrentFrame modelImage(){return projection==null?image:projection.modelFrame;}\n    Map<String,Object> modelPromptEvidence(){\n        need(projection!=null,\"production calendar prompt requires its exact lossless model projection\");\n        return projection.promptEvidence();\n    }\n",
+          "before": ""
+        },
+        {
+          "after_start": 9722,
+          "after": "        if(projection!=null)projection.requireStoredModel();\n",
+          "before": ""
+        },
+        {
+          "after_start": 9789,
+          "after": "    Map<String,Object> requireFreshReplacement(NativeCalendarDateEnvelope current,long modelCompleted,NativeCalendarDateProtocol.Clock clock)throws Exception{\n",
+          "before": "    void requireFreshReplacement(NativeCalendarDateEnvelope current,long modelCompleted,NativeCalendarDateProtocol.Clock clock)throws Exception{\n"
+        },
+        {
+          "after_start": 11173,
+          "after": "        need(a.treeSha.equals(b.treeSha)&&a.stateSha.equals(b.stateSha)\n",
+          "before": "        need(pngSha256.equals(current.pngSha256)&&a.treeSha.equals(b.treeSha)&&a.stateSha.equals(b.stateSha)\n"
+        },
+        {
+          "after_start": 11347,
+          "after": "                \"fresh complete tree, state and observed calendar geometry must remain identical\");\n",
+          "before": "                \"strict first protocol requires identical newly captured pixels, complete tree and calendar geometry\");\n"
+        },
+        {
+          "after_start": 11547,
+          "after": "        Map<String,Object> compared;\n        if(projection!=null)compared=projection.requireFreshPixels(current);\n        else{\n            need(pngSha256.equals(current.pngSha256),\"unprojected protocol still requires identical full PNG bytes\");\n            Map<String,Object> strict=new LinkedHashMap<String,Object>();\n            strict.put(\"schema\",\"hepta.native-calendar-full-pixel-comparison.v1\");\n            strict.put(\"full_screenshot_bytes_identical\",true);strict.put(\"grants_dispatch_authority\",false);\n            compared=NativeAppEvidence.immutableMap(strict);\n        }\n        requireFresh(b,current.profile,clock.elapsedRealtime());return compared;\n",
+          "before": "        requireFresh(b,current.profile,clock.elapsedRealtime());\n"
+        },
+        {
+          "after_start": 12719,
+          "after": "        e.put(\"png_header_and_hash_verified\",true);e.put(\"png_decode_verified_by_this_protocol\",projection!=null);\n        if(projection!=null)e.put(\"model_input_projection\",projection.evidence());\n",
+          "before": "        e.put(\"png_header_and_hash_verified\",true);e.put(\"png_decode_verified_by_this_protocol\",false);\n"
+        }
+      ]
+    },
+    "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java": {
+      "before_sha256": "81007892a189eeb5a4e514b2809fb150ba71fe04597ba49cf23d04a06f66d390",
+      "after_sha256": "6a5d63f40f89363ded79871fda40bbac82a520434d217174bff25f143aa2f715",
+      "before_bytes": 4318,
+      "after_bytes": 5070,
+      "changes": [
+        {
+          "after_start": 461,
+          "after": "    static final String SCHEMA=\"hepta.native-calendar-select-date.v2\",ACTION=\"calendar.select_date\";\n",
+          "before": "    static final String SCHEMA=\"hepta.native-calendar-select-date.v1\",ACTION=\"calendar.select_date\";\n"
+        },
+        {
+          "after_start": 872,
+          "after": "    final Rect cell,modelCell;\n    final String projectionSha256;\n    private NativeCalendarDateIntent(Map<String,Object> f,Rect cell,Rect modelCell,String projectionSha256){\n",
+          "before": "    final Rect cell;\n    private NativeCalendarDateIntent(Map<String,Object> f,Rect cell){\n"
+        },
+        {
+          "after_start": 1170,
+          "after": "        goalSha256=(String)f.get(\"goal_sha256\");date=(String)f.get(\"date\");pngSha256=(String)f.get(\"screen_sha256\");this.cell=cell;this.modelCell=modelCell;this.projectionSha256=projectionSha256;\n",
+          "before": "        goalSha256=(String)f.get(\"goal_sha256\");date=(String)f.get(\"date\");pngSha256=(String)f.get(\"screen_sha256\");this.cell=cell;\n"
+        },
+        {
+          "after_start": 2630,
+          "after": "        Rect modelCell,cell;\n        try{\n            modelCell=new Rect((Integer)f.get(\"left\"),(Integer)f.get(\"top\"),(Integer)f.get(\"right\"),(Integer)f.get(\"bottom\"));\n            cell=expected.projection==null?modelCell:expected.projection.toScreen(modelCell);\n        }catch(IllegalArgumentException invalid){throw new ActionDecision.InvalidActionException(invalid.getMessage());}\n",
+          "before": "        Rect cell;\n        try{cell=new Rect((Integer)f.get(\"left\"),(Integer)f.get(\"top\"),(Integer)f.get(\"right\"),(Integer)f.get(\"bottom\"));}\n        catch(IllegalArgumentException invalid){throw new ActionDecision.InvalidActionException(invalid.getMessage());}\n"
+        },
+        {
+          "after_start": 3152,
+          "after": "        need((long)(cell.right-cell.left)*7<=expected.monthRegion.right-expected.monthRegion.left,\n                \"whole-month and whole-row rectangles are not one date cell\");\n        return new NativeCalendarDateIntent(f,cell,modelCell,expected.projection==null?null:expected.projection.projectionSha256);\n",
+          "before": "        return new NativeCalendarDateIntent(f,cell);\n"
+        },
+        {
+          "after_start": 3826,
+          "after": "        e.put(\"model_cell\",modelCell.evidence());e.put(\"coordinate_space\",\"model_image_pixels\");\n        e.put(\"model_projection_sha256\",projectionSha256);e.put(\"observed_week_row_and_column_verified\",projectionSha256!=null);\n",
+          "before": ""
+        }
+      ]
+    },
+    "src/org/trillionnium/hepta/local/NativeCalendarDateProtocol.java": {
+      "before_sha256": "92495330f1e3a5774af4ef2a1fe416c11ca9bfa2675b14306d6fe983ef052026",
+      "after_sha256": "5a60cd3bc1960a4bfb60bc0d2556641b0c1e24a361dc47487f665ec04cbdfabc",
+      "before_bytes": 9276,
+      "after_bytes": 9526,
+      "changes": [
+        {
+          "after_start": 2885,
+          "after": "            requireDeadline(clock);source.requireUnchangedOriginal();Map<String,Object> pixels=source.requireFreshReplacement(fresh,modelCompleted,clock);\n",
+          "before": "            requireDeadline(clock);source.requireUnchangedOriginal();source.requireFreshReplacement(fresh,modelCompleted,clock);\n"
+        },
+        {
+          "after_start": 3186,
+          "after": "            consumption=new Consumption(this,fresh,finalNow,pixels);return consumption;\n",
+          "before": "            consumption=new Consumption(this,fresh,finalNow);return consumption;\n"
+        },
+        {
+          "after_start": 6787,
+          "after": "        private final Map<String,Object> protectedPixels;\n        private Consumption(NativeCalendarDateProtocol p,NativeCalendarDateEnvelope f,long at,Map<String,Object> pixels){\n            protocol=p;fresh=f;consumedElapsed=at;protectedPixels=NativeAppEvidence.immutableMap(pixels);}\n",
+          "before": "        private Consumption(NativeCalendarDateProtocol p,NativeCalendarDateEnvelope f,long at){protocol=p;fresh=f;consumedElapsed=at;}\n"
+        },
+        {
+          "after_start": 7508,
+          "after": "            e.put(\"protected_pixel_comparison\",protectedPixels);\n",
+          "before": ""
+        }
+      ]
+    },
+    "src/org/trillionnium/hepta/local/NativeAppSession.java": {
+      "before_sha256": "fa6f9ec0e97298269c16cd0c142d50a865eecbc9b2058404fcacf37d4bdd887b",
+      "after_sha256": "9aff7e9956429095a76389bf283bf4784a15f70647d307f580f2fb217eec637c",
+      "before_bytes": 195604,
+      "after_bytes": 195665,
+      "changes": [
+        {
+          "after_start": 5847,
+          "after": "                arrival.accepted.requireBound(offer.requireModelProducer(),offer.source.modelImage(),offer.grammar);\n",
+          "before": "                arrival.accepted.requireBound(offer.requireModelProducer(),offer.source.image,offer.grammar);\n"
+        },
+        {
+          "after_start": 30014,
+          "after": "                read.model.arrival.accepted.requireBound(read.model.offer.requireModelProducer(),read.model.offer.source.modelImage(),read.model.offer.grammar);\n",
+          "before": "                read.model.arrival.accepted.requireBound(read.model.offer.inference,read.model.offer.source.image,read.model.offer.grammar);\n"
+        },
+        {
+          "after_start": 35030,
+          "after": "            read.model.arrival.accepted.requireBound(read.model.offer.requireModelProducer(),read.model.offer.source.modelImage(),read.model.offer.grammar);\n",
+          "before": "            read.model.arrival.accepted.requireBound(read.model.offer.inference,read.model.offer.source.image,read.model.offer.grammar);\n"
+        },
+        {
+          "after_start": 43998,
+          "after": "                actual.accepted.requireBound(requireModelProducer(),source.modelImage(),grammar);\n",
+          "before": "                actual.accepted.requireBound(requireModelProducer(),source.image,grammar);\n"
+        },
+        {
+          "after_start": 45888,
+          "after": "                actual.accepted.requireBound(requireModelProducer(),source.modelImage(),grammar);\n",
+          "before": "                actual.accepted.requireBound(requireModelProducer(),source.image,grammar);\n"
+        }
+      ]
+    },
+    "src/org/trillionnium/hepta/local/LocalTaskController.java": {
+      "before_sha256": "a29c72bf62650407822371222018e19da814bbd12534cddb5d3bacbfa98deba5",
+      "after_sha256": "12a977045c993412011ce0872e9dd5b9a45b492019b1b2e5deb4a0245c255654",
+      "before_bytes": 331085,
+      "after_bytes": 331737,
+      "changes": [
+        {
+          "after_start": 205326,
+          "after": "            +\"输入图像是从原屏无缩放裁出的目标月份，左上角为(0,0)。只在这张局部图上读取目标日期数字，\"\n            +\"用局部图像像素给出紧贴该日期数字的单个矩形，不要加原屏偏移，不得输出整个月、整行或相邻日期。\"\n            +\"left/top是该日期数字左上角，right/bottom是右下角；矩形必须在同一个实际周行和同一个日期列内。\"\n            +\"screen_sha256仍是语法固定的原屏哈希。矩形仅是待核验的定位，不代表已选中日期。\"\n",
+          "before": "            +\"只给目标月份区域内一个正面积日期格矩形；矩形是待验证定位，不代表已选中日期。\"\n"
+        },
+        {
+          "after_start": 210786,
+          "after": "        envelope=envelope.projectForModel(new NativeCalendarDateBitmap(),new NativeCalendarDateProtocol.Clock(){\n            public long elapsedRealtime(){return SystemClock.elapsedRealtime();}});\n",
+          "before": ""
+        },
+        {
+          "after_start": 211619,
+          "after": "                    .put(\"calendar\",new JSONObject(envelope.modelPromptEvidence())).put(\"prior_form_date\",offer.priorObservedFormDate.toString())\n",
+          "before": "                    .put(\"calendar\",new JSONObject(envelope.evidence())).put(\"prior_form_date\",offer.priorObservedFormDate.toString())\n"
+        },
+        {
+          "after_start": 217215,
+          "after": "        LocalInference.Handle handle=inference.generateObserved(prompt,NATIVE_CALENDAR_SYSTEM,offer.source.modelImage(),grammar,\n",
+          "before": "        LocalInference.Handle handle=inference.generateObserved(prompt,NATIVE_CALENDAR_SYSTEM,offer.source.image,grammar,\n"
+        }
+      ]
+    }
+  }
+}

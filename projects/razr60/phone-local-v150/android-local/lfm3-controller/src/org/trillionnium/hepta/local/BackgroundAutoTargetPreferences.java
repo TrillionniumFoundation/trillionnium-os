@@ -42,10 +42,12 @@ final class BackgroundAutoTargetPreferences {
             }
             boolean textTarget=(p==null&&NOTES.equals(choice.initial))
                     ||(p!=null&&ProfileTarget.XIAOMI.equals(choice.initial));
-            boolean supported=ModelProfile.LFM3.id.equals(modelProfile)
+            boolean supported=ModelProfile.LFM3.id.equals(modelProfile)||ModelProfile.MOBI047_35B.id.equals(modelProfile)
                     ||(textTarget&&(ModelProfile.QWEN35_4B.id.equals(modelProfile)||ModelProfile.LFM25_8B_A1B.id.equals(modelProfile)))
                     ||(p!=null&&ProfileTarget.CTRIP.equals(choice.initial)
-                        &&(ModelProfile.GUI_OWL_4B.id.equals(modelProfile)||ModelProfile.LFM3_VL_2B.id.equals(modelProfile)));
+                        &&(ModelProfile.GUI_OWL_4B.id.equals(modelProfile)||ModelProfile.LFM3_VL_2B.id.equals(modelProfile)))
+                    ||(xiaomiVisualToolsPreference(p)&&ModelProfile.LFM3_VL_2B.id.equals(modelProfile));
+            if(p!=null&&ProfileTarget.NOTES.equals(p.packageName))supported=ModelProfile.LFM3.id.equals(modelProfile);
             need(supported&&"npu".equals(compute),"自动目标的首选模型组合不受支持");
             this.choice=choice;this.displayMode=displayMode;this.modelProfile=modelProfile;this.compute=compute;
             StringBuilder canonical=new StringBuilder();field(canonical,"hepta.auto-target-entry.v1");
@@ -58,10 +60,14 @@ final class BackgroundAutoTargetPreferences {
         String packageName(){return choice.initial;}
         boolean independentProfile(){return PROFILE.equals(displayMode);}
         boolean independentPersonal(){return PERSONAL.equals(displayMode);}
-        String label(){return choice.profileTarget==null?"备忘录 · 个人空间":choice.profileTarget.appLabel()+" · 工作资料 "+choice.profileTarget.profile.userId;}
+        String label(){return choice.profileTarget==null?"备忘录 · 个人空间":choice.profileTarget.appLabel()+" · 工作资料 "+choice.profileTarget.profile.userId
+                +(NOTES.equals(choice.initial)?"（独立数据副本）":"");}
         String modelLabel(){
             if(ModelProfile.GUI_OWL_4B.id.equals(modelProfile))return "GUI-Owl 4B · 语言 NPU + 图像 GPU";
-            if(ModelProfile.LFM3_VL_2B.id.equals(modelProfile))return "LFM3-VL 2B · 图像工具 · NPU + GPU（携程只读机票）";
+            if(ModelProfile.LFM3_VL_2B.id.equals(modelProfile))return xiaomiVisualToolsPreference(choice.profileTarget)
+                    ?"LFM3-VL 2B · 图像工具 · NPU + GPU（小米限定采集）"
+                    :"LFM3-VL 2B · 图像工具 · NPU + GPU（携程只读机票）";
+            if(ModelProfile.MOBI047_35B.id.equals(modelProfile))return "MiniCPM-V 4.7 35B-A3B · 专家流式 NPU（实验）";
             if(ModelProfile.QWEN35_4B.id.equals(modelProfile))return "Qwen3.5 4B · NPU（实验）";
             if(ModelProfile.LFM25_8B_A1B.id.equals(modelProfile))return "LFM2.5-8B-A1B · NPU（实验）";
             return "LFM3-1.7B · NPU";
@@ -115,6 +121,14 @@ final class BackgroundAutoTargetPreferences {
         Set<String> selected=Collections.singleton(NOTES);
         need(context.getPackageManager().getLaunchIntentForPackage(NOTES)!=null,"未找到个人空间的备忘录");
         return new Entry(BackgroundUiPreferences.capture(context,selected,NOTES,selected),PERSONAL,ModelProfile.LFM3.id,"npu");
+    }
+    /** A saved preference is not owner authorization. The Controller retains the
+     * separate exact preview_open_sku owner, target, purpose and tool checks. */
+    static boolean xiaomiVisualToolsPreference(ProfileTarget target){
+        return target!=null&&ProfileTarget.XIAOMI.equals(target.packageName)
+                &&target.profile.userId==10&&target.profile.serial==10L
+                &&target.versionCode==20261010L&&target.apkHashes.size()==1
+                &&"95883c057eb15bc6e50a82f2e22da13b77980871624f60a2fb9e50cfdf4a8373".equals(target.apkHashes.get("base"));
     }
     static Entry captureProfile(ProfileTarget actual){
         need(actual!=null,"工作资料目标缺失");

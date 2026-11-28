@@ -6,7 +6,7 @@ import argparse, hashlib, json, os, stat, subprocess, sys, time
 from pathlib import Path
 sys.dont_write_bytecode = True
 JSON_SHA = "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
-NAMES = ["ProfileIdentity","ProfileTarget","WindowOwnership","BrokerProtocol","PublicPermissionControllerUi",
+NAMES = ["ProfileIdentity","ProfileTarget", 'ProfileNotesTarget',"WindowOwnership","BrokerProtocol","PublicPermissionControllerUi",
          "PublicOwnGroupPolicy","FixedIntentTools","BackgroundOwnedTaskPolicy","BackgroundOwnedSingleTask",
          "ProfileTaskPolicy","ProfileOwnedTask","ProfilePermissionTransient","ProfileDisplayCustody",
          "PublicOwnGroupPhysicalFence","PublicProfileRecentHistory","ProfilePrelaunchRecovery","ProfileRecoveryProcesses",

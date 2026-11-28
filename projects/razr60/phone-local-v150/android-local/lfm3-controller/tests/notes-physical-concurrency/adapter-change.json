@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.notes-physical-adapter-exact-inverse.v1",
+  "before_sha256": "b444a879142a807a66757f3d0d658097dad0038a059558fb69a215e25bb109e8",
+  "after_sha256": "650a4f8a7fcf9f44c1aaf6439228185305687dbd5c5ecd47eee6652a4378fd0a",
+  "seams": [
+    {
+      "before": "    private boolean releasedRead;\n",
+      "after": "    private boolean releasedRead;\n    // Diagnostic-only memory copy; never an admission or task-mutation grant.\n    private Physical lastPhysicalObservation;\n"
+    },
+    {
+      "before": "    private static final class Physical {\n        final String recents;final Map<Integer,String> hashes;\n        Physical(String recents,Map<Integer,String> hashes){this.recents=recents;this.hashes=hashes;}\n    }\n",
+      "after": "    private static final class Physical {\n        final String recents;final Map<Integer,String> hashes,beforeObservedFacts,afterObservedFacts;\n        Physical(String recents,Map<Integer,String> hashes,Map<Integer,String> before,Map<Integer,String> after){\n            this.recents=recents;this.hashes=hashes;\n            beforeObservedFacts=Collections.unmodifiableMap(new LinkedHashMap<Integer,String>(before));\n            afterObservedFacts=Collections.unmodifiableMap(new LinkedHashMap<Integer,String>(after));\n        }\n    }\n    private static String physicalDeviceIdentity(PublicOwnGroupPhysicalFence.DisplayFacts value,int id)throws IOException{\n        need(value!=null&&value.id==id&&value.type==1,\"NOTES_RETIREMENT_PHYSICAL_CHANGED_DURING_READ\");\n        return id+\"|\"+value.uniqueId+\"|\"+value.type;\n    }\n"
+    },
+    {
+      "before": "    private Physical physical()throws Exception{\n        LongSupplier limit=()->deadline;\n",
+      "after": "    private Physical physical()throws Exception{\n        lastPhysicalObservation=null;\n        LongSupplier limit=()->deadline;\n"
+    },
+    {
+      "before": "        Map<Integer,String> result=new LinkedHashMap<Integer,String>();\n        // This port has no input or focus effect. Keep physical display identity\n        // separate from the user's independently changing foreground task/IME.\n        for(int id:new int[]{0,1}){\n            need(before.get(id)!=null&&after.get(id)!=null&&before.get(id).data().equals(after.get(id).data()),\n                    \"NOTES_RETIREMENT_PHYSICAL_CHANGED_DURING_READ\");\n            result.put(id,ProfileIdentity.sha((\"hepta.notes-retirement.physical-identity.v2|\"+after.get(id).data()).getBytes(StandardCharsets.UTF_8)));\n        }\n        time();return new Physical(recents,Collections.unmodifiableMap(result));\n",
+      "after": "        Map<Integer,String> result=new LinkedHashMap<Integer,String>(),beforeFacts=new LinkedHashMap<Integer,String>(),afterFacts=new LinkedHashMap<Integer,String>();\n        // Retain both complete observations, but fence only the immutable physical\n        // device tuple. User rotation, geometry and ON/OFF do not move an owned task.\n        for(int id:new int[]{0,1}){\n            String first=physicalDeviceIdentity(before.get(id),id),last=physicalDeviceIdentity(after.get(id),id);\n            need(first.equals(last),\"NOTES_RETIREMENT_PHYSICAL_CHANGED_DURING_READ\");\n            beforeFacts.put(id,before.get(id).data());afterFacts.put(id,after.get(id).data());\n            result.put(id,ProfileIdentity.sha((\"hepta.notes-retirement.physical-device-identity.v3|\"+last).getBytes(StandardCharsets.UTF_8)));\n        }\n        time();\n        Physical value=new Physical(recents,Collections.unmodifiableMap(result),beforeFacts,afterFacts);\n        lastPhysicalObservation=value;return value;\n"
+    }
+  ]
+}

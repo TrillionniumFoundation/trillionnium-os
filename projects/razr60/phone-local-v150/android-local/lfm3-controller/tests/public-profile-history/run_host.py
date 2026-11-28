@@ -25,7 +25,7 @@ def main():
     if bool(a.retained_original_task)!=bool(a.verified_retirement):
         ap.error('supply both capture directories for the retained display replay')
     bg=s/'src/org/trillionnium/hepta/background'
-    names=['ProfileIdentity','ProfileTarget','WindowOwnership','BrokerProtocol','PublicPermissionControllerUi','PublicOwnGroupPolicy','FixedIntentTools',
+    names=['ProfileIdentity','ProfileTarget', 'ProfileNotesTarget','WindowOwnership','BrokerProtocol','PublicPermissionControllerUi','PublicOwnGroupPolicy','FixedIntentTools',
            'BackgroundOwnedTaskPolicy','BackgroundOwnedSingleTask','ProfileTaskPolicy','ProfileOwnedTask',
            'ProfilePermissionTransient','ProfileDisplayCustody','PublicOwnGroupPhysicalFence','PublicProfileRecentHistory']
     files=[bg/(n+'.java') for n in names]+[s/'tests/profile-broker/ProfileBrokerHostTest.java',Path(__file__).with_name('PublicProfileHistoryHostTest.java')]

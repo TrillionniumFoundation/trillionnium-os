@@ -31,7 +31,7 @@ def module(path, name):
 def calendar_legacy_closure(source, service_port):
     """Actual pure calendar dependencies; opaque lifecycle/model types always refuse."""
     actual_names = (
-        "NativeCalendarDateEnvelope", "NativeCalendarDateIntent", "NativeCalendarDateProtocol",
+        "NativeCalendarDateEnvelope", "NativeCalendarDateIntent", "NativeCalendarDateProtocol", "NativeCalendarDateProjection",
         "LocalInference", "LocalRuntimeConfig", "ModelProfile", "MobiMindContract", "MobiMindPins",
         "MobiMindPrivateFiles", "UiVenusInputContract", "UiVenusPins")
     source_paths = [source / ("src/org/trillionnium/hepta/local/" + name + ".java") for name in actual_names]
@@ -229,7 +229,7 @@ def prepare(source, output, extra_tests=()):
     paths = [source / p for p in query.PURE_PATHS if p not in excluded] + bgfiles
     paths += [source / ("src/org/trillionnium/hepta/local/" + name + ".java") for name in (
         "NativeXiaomiSearchInputObservation", "ObservationCaptureEvidence", "PromptActionDomain", "NativeAppEvidence", "NativeAppDomain", "NativeAppSession",
-        "NativeOrderPreviewManual",
+        "NativeOrderPreviewManual", "PixelNativeCensusEvidence", "NativeXiaomiDetailScroll",
         "NativeActionSnapshotCheck", "NativeAppObservation", "NativeCtripFlightPage", "NativeXiaomiProductPage",
         "ActionExecutionState", "NativeSearchRole", "NativeSearchPlanning", "NativeSearchDecision", "NativeSearchSession")]
     paths += [source / "tests/xiaomi-profile/NativeProfileIdentityHostTest.java",
