@@ -83,15 +83,27 @@ public interface LocalInference {
                     ||backgroundGeneration==null||backgroundGeneration.isEmpty()||backgroundGeneration.length()>128
                     ||packageName==null||packageName.isEmpty()||packageName.length()>256
                     ||width<=0||height<=0||width>8192||height>8192||(long)width*height>24000000L
-                    ||displayId<=0||windowId<0||rotation<0||rotation>3||capturedElapsedMillis<=0
+                    ||displayId<=1||windowId<0||rotation<0||rotation>3||capturedElapsedMillis<=0
                     ||taskOwnerEvidence==null||taskOwnerEvidence.length==0||taskOwnerEvidence.length>1600)
                 throw new IllegalArgumentException("a complete original background frame is required");
+            // Hash the private copy that this frame will retain, not caller-owned mutable bytes.
+            byte[] capturedOwner=taskOwnerEvidence.clone();
+            if(!ownerSha256.equals(CurrentObservation.hash(capturedOwner)))
+                throw new IllegalArgumentException("frame owner bytes do not match the original instruction digest");
+            try{
+                java.nio.charset.StandardCharsets.UTF_8.newDecoder()
+                        .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+                        .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+                        .decode(java.nio.ByteBuffer.wrap(capturedOwner));
+            }catch(java.nio.charset.CharacterCodingException invalid){
+                throw new IllegalArgumentException("frame owner bytes are not valid UTF-8",invalid);
+            }
             this.image=image;this.taskId=taskId;this.ownerSha256=ownerSha256;
             this.observationId=observationId;this.backgroundGeneration=backgroundGeneration;
             this.packageName=packageName;this.imageSha256=imageSha256;this.width=width;this.height=height;
             this.displayId=displayId;this.windowId=windowId;this.rotation=rotation;
             this.capturedElapsedMillis=capturedElapsedMillis;
-            this.taskOwnerEvidence=taskOwnerEvidence.clone();
+            this.taskOwnerEvidence=capturedOwner;
             this.currentness=currentness;
         }
         public byte[] taskOwnerEvidence(){return taskOwnerEvidence.clone();}
