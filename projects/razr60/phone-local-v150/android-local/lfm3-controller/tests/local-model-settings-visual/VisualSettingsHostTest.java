@@ -289,9 +289,11 @@ public final class VisualSettingsHostTest {
         });
     }
     private static LocalInference.CurrentFrame frame(Path files,String task){
+        // Synthetic instruction bytes still obey the production frame admission contract.
+        byte[] owner="{}".getBytes(StandardCharsets.UTF_8);
         return new LocalInference.CurrentFrame(files.resolve("host-frame.png").toFile(),task,
-                repeat('a'),"host-observation","host-background","com.example.host",repeat('b'),10,10,222,7,0,1,
-                "{}".getBytes(StandardCharsets.UTF_8),()->{});
+                MobiMindContract.sha(owner),"host-observation","host-background","com.example.host",repeat('b'),10,10,222,7,0,1,
+                owner,()->{});
     }
     private static String repeat(char value){char[] chars=new char[64];Arrays.fill(chars,value);return new String(chars);}
     private static LocalModelEngine real(Path files){
