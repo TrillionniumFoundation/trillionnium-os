@@ -30,7 +30,21 @@ public final class ObserverPipelineHost {
     static final class Rect {int left=0,top=0,right=1080,bottom=2400;}
     // Old scheduling cases have no native goal. New diagnostic cases may supply
     // explicit synthetic selection values; this carrier does not parse/authorize a task.
-    static final class NativeAppGoal {String ownerSha256,packageName;}
+    /** Type declarations for the current diagnostic member; no native/profile capability. */
+    static final class ProfileTarget {
+        final String packageName=null;final long versionCode=0;
+        final Map<String,String> apkHashes=Collections.emptyMap();
+        private ProfileTarget(){throw new AssertionError("legacy observer cannot create a profile target");}
+    }
+    static final class NativeOrderPreview {
+        final int quantity=0;
+        private NativeOrderPreview(){throw new AssertionError("legacy observer cannot create an order preview");}
+    }
+    static final class NativeAppGoal {
+        static final String PRODUCT_ORDER_PREVIEW="native_product_order_preview",PRODUCT_MODEL="AX3000T";
+        String ownerSha256,packageName,kind,productModel,recognition;NativeOrderPreview orderPreview;
+        boolean readsXiaomiProduct(){throw new AssertionError("legacy observer has no Xiaomi goal capability");}
+    }
     static final class BackgroundTaskTarget {
         static final String NATIVE_APP="native_app";NativeAppGoal nativeGoal;
         boolean explicitSelection;String route,ownerSha256,packageName;
@@ -42,7 +56,7 @@ public final class ObserverPipelineHost {
         final Selection selection=new Selection();
         BackgroundSession(int display){this.display=display;fixtureOwner=live;taskId=fixtureOwner.lease;}
         int displayId(){return display;}boolean released(){return closed;}
-        Object profileTarget(){return null;} // Explicit scheduling fixture has no profile selection.
+        ProfileTarget profileTarget(){return null;} // Explicit scheduling fixture still has no profile selection.
         // Only the legacy scheduling branch is represented. No experimental scope is created.
         void requireAdmissionActive(){requireActive();}
         void requireActive(){

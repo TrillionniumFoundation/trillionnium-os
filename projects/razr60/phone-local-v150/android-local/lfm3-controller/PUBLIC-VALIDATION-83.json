@@ -1,0 +1,40 @@
+{
+  "current_phone084_results_reused": false,
+  "historical_public080": {
+    "head": "09d53ccf62fb398e25b39fadeb27882d2cf1a8ef",
+    "reused_as_083_qualification": false,
+    "selected_case_count": 115
+  },
+  "public_base": "09d53ccf62fb398e25b39fadeb27882d2cf1a8ef",
+  "public_subset": {
+    "android_qualified": false,
+    "canonical_176_input_closure_public": false,
+    "full_host_qualified": false,
+    "phone_qualified": false,
+    "tests_executed_for_this_publication": 0
+  },
+  "reference_tree": {
+    "actual_android_result": {
+      "bytes": 3438,
+      "sha256": "b35676c14c650a5f667de5176b91de54a1942e2a5d4e288377c32b24951f9f59"
+    },
+    "actual_canonical_result": {
+      "bytes": 446748,
+      "sha256": "c3b4d8d72f6f42a946b50999cfe2ec8d8bb41f7446affd4c08482d84367ed47a"
+    },
+    "canonical_host_checks": 176,
+    "canonical_host_passed": true,
+    "complete_source_files": 3201,
+    "host_gate": {
+      "bytes": 1609,
+      "sha256": "22d0768dfce340a786c66764f69f95a70d37d3581e0f04d8a51b51a94b683774"
+    },
+    "phone_acceptance_claimed_by_this_publication": false,
+    "production_inputs": 572,
+    "production_java_sources": 238,
+    "same_head_android_sdk_passed": true
+  },
+  "schema": "hepta.public083.source-publication-boundary.v1",
+  "source_reference_head": "936a1c585367dc6c35429fc74b4db03744144a5a",
+  "stable_production_reference_head": "1e9408ffa7399bd0e95f8209fda08030b85abdfd"
+}

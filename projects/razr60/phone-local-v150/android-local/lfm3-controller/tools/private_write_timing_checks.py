@@ -16,6 +16,14 @@ SOURCE_PATHS = {
     "tests/private-write-timing/managed-notes-service-delta.json",
     "tests/native-ctrip-form-history-evidence/legacy_form_evidence.py",
     "tests/native-ctrip-form-history-evidence/service-splices.json",
+    "tests/native-xiaomi-home-ordinary-read/legacy_ordinary_home.py",
+    "tests/native-xiaomi-home-ordinary-read/source-splices.json",
+    "tests/native-xiaomi-initial-census-diagnostics/legacy_initial_census.py",
+    "tests/native-xiaomi-initial-census-diagnostics/source-splices.json",
+    "tests/source082-qualification/predecessor.py",
+    "tests/source082-qualification/source-splices.json",
+    "tests/source083-qualification/predecessor.py",
+    "tests/source083-qualification/source-splices.json",
 }
 PORT_PATHS = {
     "LegacyPrivateFiles.java", "android/os/ClockState.java",

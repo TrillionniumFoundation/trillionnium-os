@@ -1,0 +1,26 @@
+{
+  "full_inverse_to_original_test_and_runner": true,
+  "original_failure_preserved_outside_repository": true,
+  "original_runner_sha256": "36770542b86c96d957290d1b52058d16e445f330897f46ad1582ee2fde5446dc",
+  "original_test_sha256": "500d1ce4e4daa9d98e2b489900faef3e06b2cf7ebd70595f8049d669a0d64e64",
+  "phone_operations": 0,
+  "production_source_changed_here": false,
+  "revised_runner_sha256": "9364af8a5f345ead043a0e84dca5f8f90e3bf3390bc438eec72e6bb0dd595f64",
+  "revised_test_sha256": "7aaf606061951e4d8b971af9a4583db401cbdaed7e37f901c84bc1120d907fdf",
+  "runner_change": {
+    "after": "sources.append(source / \"tests/mobi047-admission-diagnostics-082/Mobi047AdapterHostTest.java\")",
+    "before": "sources.append(source / \"tests/mobi047/Mobi047AdapterHostTest.java\")"
+  },
+  "schema": "hepta.mobi082.diagnostic-host-adaptation.v1",
+  "semantic_change": "An unexpired caller request is clamped by deadline82; the revised diagnostic case uses a genuinely expired absolute task deadline.",
+  "test_changes": [
+    {
+      "after": "    /** Explicit host fixture: original absolute task end already passed. */\n    private static LocalInference.CurrentObservation expiredObservation(){\n        byte[] owner=OWNER.getBytes(StandardCharsets.UTF_8);\n        return new LocalInference.CurrentObservation(TASK,Mobi047Contract.hash(owner),\"original-ax\",\"background-generation\",PACKAGE,789,\n                1L,\"{\\\"actual_host_fixture\\\":true}\".getBytes(StandardCharsets.UTF_8),owner,\n                new LocalInference.Currentness(){public void requireCurrent(){}});\n    }\n    private static DecisionGrammar grammar(){",
+      "before": "    private static DecisionGrammar grammar(){"
+    },
+    {
+      "after": "            test(\"admission_diagnostic_deadline_records_the_actual_exhausted_task_check\",()->{try(Environment e=new Environment(\"diag-deadline\")){\n                e.adapter.beginTask(TASK);LocalInference.CurrentObservation view=expiredObservation();\n                admissionRefused(()->e.adapter.generateBound(prompt(),\"system\",view,grammar(),256,240000,new Callback()));\n                JSONObject row=admission(e,\"original_task_deadline\",view);long checked=row.getLong(\"deadline_check_elapsed_ms\");\n                check(checked>0&&row.getLong(\"remaining_at_deadline_check_ms\")==view.taskDeadlineElapsedMillis-checked,\"exact one clock sample retained\");\n                check(row.getLong(\"request_timeout_ms\")==240000&&row.getLong(\"remaining_at_deadline_check_ms\")<=0,\"expired immutable task budget and original caller timeout retained\");\n                check(row.getJSONObject(\"exception\").getJSONArray(\"causes\").getJSONObject(0).getString(\"message\")\n                        .equals(\"original task budget exhausted before request admission\"),\"actual deadline cause retained\");\n                check(e.executor.size()==0,\"deadline refusal never submitted\");admissionTerminal(e,true);\n            }});\n",
+      "before": "            test(\"admission_diagnostic_deadline_records_the_actual_original_check\",()->{try(Environment e=new Environment(\"diag-deadline\")){\n                e.adapter.beginTask(TASK);LocalInference.CurrentObservation view=observation(true);\n                admissionRefused(()->e.adapter.generateBound(prompt(),\"system\",view,grammar(),256,240000,new Callback()));\n                JSONObject row=admission(e,\"original_task_deadline\",view);long checked=row.getLong(\"deadline_check_elapsed_ms\");\n                check(checked>0&&row.getLong(\"remaining_at_deadline_check_ms\")==view.taskDeadlineElapsedMillis-checked,\"exact one clock sample retained\");\n                check(row.getLong(\"request_timeout_ms\")==240000&&row.getLong(\"remaining_at_deadline_check_ms\")<240000,\"original failing timeout inequality preserved\");\n                check(row.getJSONObject(\"exception\").getJSONArray(\"causes\").getJSONObject(0).getString(\"message\")\n                        .equals(\"request exceeds original task deadline\"),\"actual deadline cause retained\");\n                check(e.executor.size()==0,\"deadline refusal never submitted\");admissionTerminal(e,true);\n            }});\n"
+    }
+  ]
+}

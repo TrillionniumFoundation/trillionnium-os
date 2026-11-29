@@ -47,7 +47,7 @@ def generate(code,tests,out,common):
       'cleanup_unknown':'    private static final class CleanupUnknown extends Exception {',
       'stop':'    public void stop(){',
       'record':'    private static void record(File directory,String name,JSONObject value)throws Exception{'}
-    await_methods={key:extractor.body(controller,anchor) for key,anchor in await_anchors.items()}
+    await_methods={key:(integration.legacy_notes_await_action(controller,extractor.body) if key=='await_action' else extractor.body(controller,anchor)) for key,anchor in await_anchors.items()}
     await_methods['projection']=projection;await_methods['outcome_call']=call
     record_call='                record(evidence,String.format(java.util.Locale.ROOT,"step-%02d-action.json",steps),actionReceipt);'
     need(controller.count(record_call)==1,'one actual action receipt write before Session outcome')
@@ -59,6 +59,7 @@ def generate(code,tests,out,common):
         marker='{{'+key+'}}';need(await_template.count(marker)==1,'unique actual await marker '+key)
         await_template=await_template.replace(marker,value,1)
     need('{{' not in await_template,'complete actual await closure extraction')
+    await_template=integration.legacy_notes_await_port(await_template)
     common.write(generated/'ControllerGuardClosureHost.java',await_template)
     paths,bg=integration.sources(code,out)
     paths += [tests/TEST/'NativeStaleRecoveryHostTest.java',tests/'tests/native-query-reservation/NativeQueryReservationHostTest.java']

@@ -1,0 +1,24 @@
+{
+  "after": {
+    "bytes": 5003,
+    "sha256": "26869ad8ed557fc9174254c6efe35801572e525a2779c11a8ec47b7a74d7f226"
+  },
+  "before": {
+    "bytes": 3525,
+    "sha256": "af2cc4a9f385165e4b5924a06d239cd32c395b97c7d15f57492e321ecf59dae4"
+  },
+  "path": "tests/native-app/legacy-boundary/prepare_search_pure.py",
+  "production_execution_replaced": false,
+  "schema": "hepta.phone081.legacy-search-helper-inverse.v1",
+  "splices": [
+    {
+      "after": "import hashlib,json\n",
+      "before": "import hashlib\n"
+    },
+    {
+      "after": "    # Only this historical qualification copy is reversed. The actual current\n    # production Session and all original refusing compiler methods remain intact.\n    qualification=complete\n    if (len(complete),hashlib.sha256(complete).hexdigest())==(203926,'93416a0689a0087a8c5f172e84e0751c7fe6ed991d040fe4c75c00d0a3478ae6'):\n        proof_path=source/'tests/native-calendar-source-admission/SOURCE-SPLICES.json'\n        proof_raw=proof_path.read_bytes()\n        if (len(proof_raw),hashlib.sha256(proof_raw).hexdigest())!=(3494,'37d17f160064e04e4e4f2ce7ee4a807bfdce9c01b53955fba42e08a9eff28f88'):\n            raise RuntimeError('Exact calendar source-admission inverse required')\n        proof=json.loads(proof_raw)\n        if (proof.get('schema')!='hepta.calendar081.source-admission-splices.v1'\n                or proof.get('path')!='src/org/trillionnium/hepta/local/NativeAppSession.java'\n                or len(proof.get('splices',[]))!=3):\n            raise RuntimeError('Complete three-splice calendar inverse required')\n        for splice in reversed(proof['splices']):\n            old=splice['before'].encode('utf-8');new=splice['after'].encode('utf-8')\n            if qualification.count(new)!=1:\n                raise RuntimeError('Unique complete calendar inverse span required')\n            qualification=qualification.replace(new,old,1)\n        if proof_path.read_bytes()!=proof_raw:\n            raise RuntimeError('Calendar inverse source changed')\n    if (len(qualification),hashlib.sha256(qualification).hexdigest())!=(202883,'7eb35e0ab00416db2c6f77b645e8d2634e9c56b2ca423ce83d3c0e7e7f1104b7'):\n        raise RuntimeError('Exact actual Session source for the clock ABI required')\n",
+      "before": "    if (len(complete),hashlib.sha256(complete).hexdigest())!=(202883,'7eb35e0ab00416db2c6f77b645e8d2634e9c56b2ca423ce83d3c0e7e7f1104b7'):\n        raise RuntimeError('Exact actual Session source for the clock ABI required')\n"
+    }
+  ],
+  "whole_inverse": true
+}

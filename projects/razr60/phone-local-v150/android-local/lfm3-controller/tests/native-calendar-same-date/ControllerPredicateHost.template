@@ -1,0 +1,15 @@
+package org.trillionnium.hepta.local;
+
+/** Only the original controller predicate is extracted below, without changing
+ * its bytes. Surrounding lifecycle-presence fields and observation ID are
+ * explicit host ports; no complete Controller, Phone or model is executed. */
+final class CalendarSameDateControllerProbe {
+    NativeAppSession activeNativeTask;
+    Object activeNativeBackground=new Object(),activeWebTask;
+    final LocalInference inference;
+    CalendarSameDateControllerProbe(NativeAppSession task,LocalInference model){activeNativeTask=task;inference=model;}
+    static final class PhoneObservation {final String id;PhoneObservation(String value){id=value;}}
+    boolean requested(String observation,LocalRuntimeConfig runtime){
+        return nativeCalendarRoundRequested(observation==null?null:new PhoneObservation(observation),runtime);
+    }
+@PREDICATE@}

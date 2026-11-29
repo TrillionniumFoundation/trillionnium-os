@@ -24,9 +24,23 @@ def main():
  migration=json.loads(delta.read_text())
  home=runpy.run_path(str(app/'tests/native-ctrip-home-observation/protected_home.py'))
  form_sources=[app/'tests/native-ctrip-form-history-evidence'/n for n in ('legacy_form_evidence.py','service-splices.json')]
+ ordinary_sources=[app/'tests/native-xiaomi-home-ordinary-read'/n for n in ('legacy_ordinary_home.py','source-splices.json')]
+ ordinary_pins=('548caed1aa525c60824143cdeb58512c1299ba77ac0a315b16ae76805276d660','f72f1fc27d942e0013a3c17017ba6837b744bea6362f8d9ddf3b12195bdc1b1c')
+ assert all(sha(p.read_bytes())==pin for p,pin in zip(ordinary_sources,ordinary_pins))
+ qualified=service.read_bytes()
+ source083_sources=[app/'tests/source083-qualification'/n for n in ('predecessor.py','source-splices.json')]
+ source083_pins=('5c7053b8e0d6c14f1e9f0f4411e2f28c9ea2678e49d8a731d1d21916cefe83da','921e727d016e2e1cf8da854ba837138d014efaf77d633ec2b91a35788a43c4bc')
+ assert all(sha(p.read_bytes())==pin for p,pin in zip(source083_sources,source083_pins))
+ qualified,source083_proof=runpy.run_path(str(source083_sources[0]))['predecessor'](qualified,'HeptaAccessibilityService')
+ source082_sources=[app/'tests/native-xiaomi-initial-census-diagnostics'/n for n in ('legacy_initial_census.py','source-splices.json')]+[app/'tests/source082-qualification'/n for n in ('predecessor.py','source-splices.json')]
+ source082_pins=('1aa4332e2e1fe99f97c3760161f5fe0a1ab6c45b1cf69feaa4a38f89f4420f63','a670eed6a5f4e818eff9b15d9bf76cf625af1bcf1e0e69cea477c4ab1249ff6e','1932fd1f2b7c04bfe3953329cc63de60be4d4066bdc7d577e522b2695f535a87','ed2c80ec9582a3a3821315dc878e40399f37710a8232b598a9849452c0cc7917')
+ assert all(sha(p.read_bytes())==pin for p,pin in zip(source082_sources,source082_pins))
+ qualified=runpy.run_path(str(source082_sources[0]))['predecessor'](qualified.decode(),filename='HeptaAccessibilityService.java',expected_source_sha256='6b49cc3109a4f38ee8eaa0d7214e79612de5cf6e12f4294f840d5cb350f6474c',expected_predecessor_sha256='d83a1d29a01b0e992b63980fe33bda818f9f4145794a620c08413d1fbcf830b2').encode()
+ qualified,source082_proof=runpy.run_path(str(source082_sources[2]))['predecessor'](qualified,'HeptaAccessibilityService')
+ ordinary_predecessor=runpy.run_path(str(ordinary_sources[0]))['predecessor'](qualified)
  form_pins=('713e355df37f827ca63c8830598f7b9478f7dcc91481496308a5fb4b15940d94','a3be061fcd93361fe88c40f1421a1f90cd200ff1be00df0b21f02e4e21382029')
  assert all(sha(p.read_bytes())==pin for p,pin in zip(form_sources,form_pins))
- form_predecessor=runpy.run_path(str(form_sources[0]))['predecessor'](service.read_bytes())
+ form_predecessor=runpy.run_path(str(form_sources[0]))['predecessor'](ordinary_predecessor)
  form_inverse=dict(inputs=[ref(p) for p in form_sources],current_sha256=sha(service.read_bytes()),prior_sha256=sha(form_predecessor),proof_copy_only=True,actual_current_helper_compiled=True)
  restored=home['source_predecessor'](form_predecessor.decode())
  e_helper=app/'tests/native-search-final-target-census/service_predecessor.py'
@@ -125,7 +139,7 @@ public final class Os {
  helper=text[start:end];assert template.count("// ACTUAL_NATIVE_AX_PUBLICATION_DIAGNOSTIC\n")==1
  ax_generated=generated/"AxPublicationTimingHostTest.java"
  ax_generated.write_text(template.replace("// ACTUAL_NATIVE_AX_PUBLICATION_DIAGNOSTIC\n",helper,1));generated_paths.append(ax_generated)
- inputs=[current,service,original,fixture,ax_fixture,ax_changes,delta,Path(__file__).resolve()]+form_sources
+ inputs=[current,service,original,fixture,ax_fixture,ax_changes,delta,Path(__file__).resolve()]+form_sources+ordinary_sources+source082_sources+source083_sources
  before=[ref(p) for p in inputs]
  classes=out/"classes";classes.mkdir()
  commands=[
@@ -148,6 +162,9 @@ public final class Os {
   source_inputs=before,sources_unchanged=before==after,generated_android_io_ports=[ref(p) for p in generated_paths],stages=rows,result=cases,ax_publication_result=ax_cases,
   whole_service_inverse_sha256=sha(restored.encode()),original_private_source_sha256=PARENT_PRIVATE_SHA,
   ordinary_form_proof_copy_inverse=form_inverse,
+  source083_proof_copy_inverse=dict(inputs=[ref(p) for p in source083_sources],proof=source083_proof,proof_copy_only=True,current_source_execution_required=True),
+  source082_proof_copy_inverse=dict(inputs=[ref(p) for p in source082_sources],proof=source082_proof,initial_diagnostics_whole_inverse_verified=True,proof_copy_only=True,actual_current_helper_compiled=True),
+  ordinary_home_proof_copy_inverse=dict(inputs=[ref(p) for p in ordinary_sources],current_sha256=sha(service.read_bytes()),prior_sha256=sha(ordinary_predecessor),whole_source_inverse_verified=True,proof_copy_only=True,actual_current_helper_compiled=True),
   android_runtime=False,phone_operations=0,filesystem_and_clock_ports_synthetic=True,
   timing_values_are_synthetic=True,real_phone_io_performance_proven=False,original_clock_budgets_changed=False)
  (out/"RESULT.json").write_text(json.dumps(result,indent=2)+"\n")

@@ -21,6 +21,7 @@ final class NativeAppDomain {
     final List<String> missing;
     private final Map<String,Object> providerView,result;
     final NativeXiaomiDetailScroll.Offer detailScroll;
+    final NativeXiaomiPreviewNavigation.Offer preview;
 
     NativeAppDomain(NativeAppEvidence.Frame frame,String phase,Set<String> clicks,Map<String,String> edits,
             Map<String,String> purposes,boolean back,Map<String,Object> providerView,Map<String,Object> result,List<String> missing){
@@ -29,8 +30,21 @@ final class NativeAppDomain {
     NativeAppDomain(NativeAppEvidence.Frame frame,String phase,Set<String> clicks,Map<String,String> edits,
             Map<String,String> purposes,boolean back,Map<String,Object> providerView,Map<String,Object> result,List<String> missing,
             NativeXiaomiDetailScroll.Offer detailScroll){
+        this(frame,phase,clicks,edits,purposes,back,providerView,result,missing,detailScroll,null);
+    }
+    NativeAppDomain(NativeAppEvidence.Frame frame,String phase,Set<String> clicks,Map<String,String> edits,
+            Map<String,String> purposes,boolean back,Map<String,Object> providerView,Map<String,Object> result,List<String> missing,
+            NativeXiaomiDetailScroll.Offer detailScroll,NativeXiaomiPreviewNavigation.Offer preview){
         NativeAppEvidence.need(frame!=null&&phase!=null,"native action domain source required");
-        this.detailScroll=detailScroll;
+        this.detailScroll=detailScroll;this.preview=preview;
+        if(preview!=null)NativeAppEvidence.need(detailScroll==null&&preview.before==frame
+                &&NativeXiaomiPreviewNavigation.PHASE.equals(phase)&&edits.isEmpty()&&!back&&result==null
+                &&purposes.size()==1&&preview.purpose.equals(purposes.get(preview.node.id))
+                &&(preview.scroll()?clicks.isEmpty():clicks.equals(Collections.singleton(preview.node.id))),
+                "one original model selector proposal domain required");
+        if(NativeXiaomiPreviewNavigation.CAPTURE_PHASE.equals(phase))
+            NativeAppEvidence.need(preview==null&&detailScroll==null&&clicks.isEmpty()&&edits.isEmpty()
+                    &&purposes.isEmpty()&&!back&&result==null,"unverified selector destination only permits incomplete capture");
         if(detailScroll!=null)NativeAppEvidence.need(detailScroll.before==frame&&NativeXiaomiDetailScroll.PHASE.equals(phase)
                 &&clicks.isEmpty()&&edits.isEmpty()&&!back&&result==null&&purposes.size()==1
                 &&NativeXiaomiDetailScroll.PURPOSE.equals(purposes.get(detailScroll.scroll.id)),
@@ -48,7 +62,8 @@ final class NativeAppDomain {
         for(String id:clickIds)requireNode(id,true,false);
         for(Map.Entry<String,String> e:editValues.entrySet()){requireNode(e.getKey(),false,true);NativeAppEvidence.need(e.getValue()!=null,"native literal edit value");}
         for(String id:this.purposes.keySet())NativeAppEvidence.need("back".equals(id)||clickIds.contains(id)||editValues.containsKey(id)
-                ||detailScroll!=null&&id.equals(detailScroll.scroll.id),"purpose without granted target");
+                ||detailScroll!=null&&id.equals(detailScroll.scroll.id)
+                ||preview!=null&&id.equals(preview.node.id),"purpose without granted target");
         if(frame.capture!=null&&frame.capture.formHistory()){
             NativeAppEvidence.need(NativeCtripFlightPage.FORM.equals(phase)&&NativeCtripFlightPage.PACKAGE.equals(frame.packageName)
                     &&result==null&&!back&&editValues.isEmpty()&&resourceIds.isEmpty(),
@@ -100,6 +115,13 @@ final class NativeAppDomain {
     Set<String> openPackages(Set<String> original){return Collections.emptySet();}
     <T> Map<String,T> noNodeActions(Map<String,T> original){return Collections.emptyMap();}
     Map<String,ObservedScrollActions> scrolls(Map<String,ObservedScrollActions> original){
+        if(preview!=null){
+            if(!preview.scroll())return Collections.emptyMap();
+            ObservedScrollActions actual=original.get(preview.node.id);
+            NativeAppEvidence.need(actual!=null&&new TreeSet<String>(actual.directions).equals(preview.directions),
+                    "same actual selector disclosure directions required");
+            return Collections.singletonMap(preview.node.id,actual);
+        }
         if(detailScroll==null)return Collections.emptyMap();
         ObservedScrollActions actual=original.get(detailScroll.scroll.id);
         NativeAppEvidence.need(actual!=null&&new TreeSet<String>(actual.directions).equals(detailScroll.directions),
@@ -118,6 +140,8 @@ final class NativeAppDomain {
     Set<String> toolMask(Set<String> original){Set<String> out=new TreeSet<String>(
             java.util.Arrays.asList("click","type","back","wait","done"));
         if(detailScroll!=null){out.clear();out.add("scroll");out.add("done");}
+        if(preview!=null){out.clear();out.add(preview.scroll()?"scroll":"click");out.add("done");}
+        if(NativeXiaomiPreviewNavigation.CAPTURE_PHASE.equals(phase))out.retainAll(Collections.singleton("done"));
         if(original!=null)out.retainAll(original);
         if(clickIds.isEmpty())out.remove("click");if(editValues.isEmpty())out.remove("type");if(!backAllowed)out.remove("back");
         if(NativeXiaomiProductPage.HOME_LOADING.equals(phase))out.retainAll(Collections.singleton("wait"));
@@ -138,6 +162,17 @@ final class NativeAppDomain {
         try{
             NativeAppEvidence.need(action!=null&&action.toolChildOrigin==null&&frame.observationId.equals(action.observationId)
                     &&frame.packageName.equals(action.packageName),"same native model/frame/package required");
+            if(preview!=null){
+                if("done".equals(action.action)){
+                    NativeAppEvidence.need("partial".equals(action.status)||"failure".equals(action.status),
+                            "selector navigation cannot complete an order");return;
+                }
+                preview.requireDecision(frame,action);return;
+            }
+            if(NativeXiaomiPreviewNavigation.CAPTURE_PHASE.equals(phase)){
+                NativeAppEvidence.need("done".equals(action.action)&&("partial".equals(action.status)||"failure".equals(action.status)),
+                        "the unverified destination confers no further input authority");return;
+            }
             if(detailScroll!=null){
                 if("done".equals(action.action)){
                     NativeAppEvidence.need("partial".equals(action.status)||"failure".equals(action.status),
@@ -187,6 +222,7 @@ final class NativeAppDomain {
         out.put("package",frame.packageName);out.put("background_generation",frame.generation);out.put("read_only_query_targets",purposes);
         out.put("literal_edit_values",editValues);out.put("back_allowed",backAllowed);out.put("provider",providerView);
         if(detailScroll!=null)out.put("detail_disclosure_scroll",detailScroll.evidence());
+        if(preview!=null)out.put("model_selector_navigation",preview.evidence());
         if(!resourceClickIds.isEmpty()){
             Map<String,Object> resources=new TreeMap<String,Object>();
             for(String id:resourceClickIds){Map<String,Object> r=frame.byId.get(id).fact("description");

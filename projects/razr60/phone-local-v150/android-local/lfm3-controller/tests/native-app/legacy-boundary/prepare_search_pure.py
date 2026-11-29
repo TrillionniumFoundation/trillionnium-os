@@ -1,6 +1,6 @@
 """Explicit refusing compiler boundaries for old pure grammars and manual client gates."""
 from pathlib import Path
-import hashlib
+import hashlib,json,importlib.util
 
 def add(source, files):
     source=Path(source)
@@ -46,7 +46,34 @@ def detail_scroll_session_predecessor(source, raw):
         raise RuntimeError('Exact detail-scroll Session compiler boundary required')
     current=source/'src/org/trillionnium/hepta/local/NativeAppSession.java'
     complete=current.read_bytes()
-    if (len(complete),hashlib.sha256(complete).hexdigest())!=(202883,'7eb35e0ab00416db2c6f77b645e8d2634e9c56b2ca423ce83d3c0e7e7f1104b7'):
+    # Only this historical qualification copy is reversed. The actual current
+    # production Session and all original refusing compiler methods remain intact.
+    qualification=complete
+    helper=source/'tests/source083-qualification/predecessor.py'
+    data=source/'tests/source083-qualification/source-splices.json'
+    if hashlib.sha256(helper.read_bytes()).hexdigest()!='5c7053b8e0d6c14f1e9f0f4411e2f28c9ea2678e49d8a731d1d21916cefe83da' or hashlib.sha256(data.read_bytes()).hexdigest()!='921e727d016e2e1cf8da854ba837138d014efaf77d633ec2b91a35788a43c4bc':
+        raise RuntimeError('Exact reviewed 083 whole Session qualification inputs required')
+    spec=importlib.util.spec_from_file_location('_source083_session_qualification',helper)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    qualification,_=module.predecessor(complete,'NativeAppSession')
+    if (len(qualification),hashlib.sha256(qualification).hexdigest())==(203926,'93416a0689a0087a8c5f172e84e0751c7fe6ed991d040fe4c75c00d0a3478ae6'):
+        proof_path=source/'tests/native-calendar-source-admission/SOURCE-SPLICES.json'
+        proof_raw=proof_path.read_bytes()
+        if (len(proof_raw),hashlib.sha256(proof_raw).hexdigest())!=(3494,'37d17f160064e04e4e4f2ce7ee4a807bfdce9c01b53955fba42e08a9eff28f88'):
+            raise RuntimeError('Exact calendar source-admission inverse required')
+        proof=json.loads(proof_raw)
+        if (proof.get('schema')!='hepta.calendar081.source-admission-splices.v1'
+                or proof.get('path')!='src/org/trillionnium/hepta/local/NativeAppSession.java'
+                or len(proof.get('splices',[]))!=3):
+            raise RuntimeError('Complete three-splice calendar inverse required')
+        for splice in reversed(proof['splices']):
+            old=splice['before'].encode('utf-8');new=splice['after'].encode('utf-8')
+            if qualification.count(new)!=1:
+                raise RuntimeError('Unique complete calendar inverse span required')
+            qualification=qualification.replace(new,old,1)
+        if proof_path.read_bytes()!=proof_raw:
+            raise RuntimeError('Calendar inverse source changed')
+    if (len(qualification),hashlib.sha256(qualification).hexdigest())!=(202883,'7eb35e0ab00416db2c6f77b645e8d2634e9c56b2ca423ce83d3c0e7e7f1104b7'):
         raise RuntimeError('Exact actual Session source for the clock ABI required')
     declaration=b'    static final long OBSERVED_TRANSITION_MS=15000;\n'
     if complete.splitlines(keepends=True).count(declaration)!=1 or raw.count(declaration)!=1:

@@ -1,3 +1,21 @@
+# Hepta 083: public source successor
+
+Reference source: `936a1c585367dc6c35429fc74b4db03744144a5a`.
+Its complete-tree 176-check host run and same-commit SDK build passed; the
+curated public subset is not separately qualified by those results.
+
+Start with [PUBLIC-SOURCE-83.md](PUBLIC-SOURCE-83.md) for the source changes,
+publication inventory and explicit build/test limits. Production implementation
+bytes come from the fixed reviewed composition; the public tree excludes
+private phone evidence, machine-bound qualification records and binary
+payloads. A private full-suite or SDK result is not a claim that this public
+subset contains all 176 canonical inputs or that a phone task passed.
+
+## Historical public documentation
+
+The retained 080 and earlier sections below apply to their original source and
+test subjects. Their results are not 083 qualification.
+
 # Hepta v80: public source increment
 
 This tree contains the reviewed source increment through versionCode 80 /

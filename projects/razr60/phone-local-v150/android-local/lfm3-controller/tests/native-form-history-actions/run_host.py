@@ -48,9 +48,11 @@ def main():
                  'click_branch':module.body(raw,'            if("click".equals(action.action)){')}
         constants=[line for line in snapshot.read_text(encoding='utf-8').splitlines() if line.startswith('    static final String OPEN=')]
         need(len(constants)==1 and 'SUBMIT_QUERY="submit_product_query"' in constants[0],'one actual purpose declaration required')
+        preview_constants=[line for line in snapshot.read_text(encoding='utf-8').splitlines() if line.startswith('    static final String PREVIEW_SKU=')]
+        need(len(preview_constants)==1 and preview_constants[0].strip()=='static final String PREVIEW_SKU="preview_open_sku";','one actual preview purpose declaration required')
         text=template.read_text(encoding='utf-8')
         need(text.count('{{purpose_constants}}')==1,'one actual purpose declaration marker')
-        text=text.replace('{{purpose_constants}}',constants[0],1)
+        text=text.replace('{{purpose_constants}}',constants[0]+'\n'+preview_constants[0],1)
         for key,value in methods.items():
             marker='{{'+key+'}}';need(text.count(marker)==1,'one method marker');text=text.replace(marker,value,1)
         need('{{' not in text,'no unresolved method markers')
@@ -60,6 +62,8 @@ def main():
           'bodies_verbatim':True,'generated':meta(generated),'production_methods_rewritten':False,
           'actual_goal_class':meta(goal),'purpose_constants_source':meta(snapshot),
           'purpose_constants':{'bytes':len(constants[0].encode('utf-8')),'sha256':sha(constants[0].encode('utf-8'))},
+          'preview_purpose_constant':{'bytes':len(preview_constants[0].encode('utf-8')),'sha256':sha(preview_constants[0].encode('utf-8'))},
+          'preview_sku_authority_unavailable':True,
           'query_helper_stubbed':False,'new_query_authority_qualified':False}
         tool_port=out/'generated/org/trillionnium/hepta/background/FixedIntentTools.java'
         write(tool_port,'package org.trillionnium.hepta.background; public final class FixedIntentTools { private FixedIntentTools(){} public static boolean isTool(String action){ if("click".equals(action)||"back".equals(action)||"wait".equals(action)||"done".equals(action))return false; throw new AssertionError("FixedIntentTools protocol outside this control-flow gate"); } }\n')

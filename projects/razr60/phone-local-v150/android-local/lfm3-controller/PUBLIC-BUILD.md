@@ -1,49 +1,56 @@
-# Build and verify the v80 public source increment
+# Build and verification boundary for the 083 public source
 
-The Android manifest declares versionCode **80** and versionName
-**0.80.0-local-agent-fixes**. Read [PUBLIC-SOURCE-80.md](PUBLIC-SOURCE-80.md)
-for the included changes and [PUBLIC-SOURCE-EXCLUSIONS.json](PUBLIC-SOURCE-EXCLUSIONS.json)
-for the omitted input categories. This public tree does not contain every
-private native build receipt required by the unchanged packaging verifiers.
-It therefore does not claim a fully reproducible signed APK from public inputs.
+The reference source commit is
+`936a1c585367dc6c35429fc74b4db03744144a5a`. Its original 176-check host run
+and separate Android SDK build passed. Those results qualify the complete
+reference tree and its actual inputs; no command below is a statement that it
+was executed for the curated public successor.
 
-## Public source and selected host regressions
+The production source declares Android version 83. See
+[PUBLIC-SOURCE-83.md](PUBLIC-SOURCE-83.md) for the changes and
+`PUBLIC-SOURCE-EXCLUSIONS.json` for the final omitted categories. The public
+tree omits private native build receipts and device evidence that remain
+required by their unchanged original consumers.
 
-Use Python 3.10+, a non-root POSIX account, JDK 17 and the original
-`org.json:json:20240303` JAR. Its complete identity is 78,332 bytes and SHA-256
-`3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed`.
-The output directory must be new and outside the controller source tree.
+## Source inventory and tests
+
+`SOURCE-MANIFEST.json` identifies the files included in the public subtree. The existing source verifier checks that inventory:
 
 ```sh
 python3 -B tools/verify_source.py
-python3 -B tools/run_public_source_checks.py \
-  --out /absolute/new/public-host-checks \
-  --java-home /absolute/path/to/jdk-17 \
-  --json-jar /absolute/path/to/json-20240303.jar
 ```
 
-The three selected suites use their unchanged test runners and production
-classes. They cover Ctrip form-history serialization, Mobi offline bundle
-import and bounded Xiaomi detail scrolling. Android fixtures and the Xiaomi
-PNG are explicitly synthetic. No phone, model execution, network model
-endpoint or real shopping/flight/Notes task is involved.
+The canonical host runners are retained for source review. They require exact
+historical inputs and build provenance that the public subset does not
+redistribute. A missing input is a real limitation, not permission to delete an
+assertion, relax a source pin or create a success receipt. Do not treat the
+private 176-check result as a promise that this public subset can reproduce all
+176 checks.
 
-The canonical `tools/run_host_checks.py` is retained without bypasses. It
-requires additional exact historical captures, tokenizer outputs and native
-build provenance. Those private inputs are not supplied in this increment.
-A selected-suite success is not a full canonical result. Missing originals
-must not be replaced with invented or sanitized success receipts.
+The historical `tools/run_public_source_checks.py` entry point and its v80
+result refer to the original three public synthetic regressions. Their old
+115-case result is not 083 qualification. Any new public subset result must
+name the actual source and the checks it ran; it cannot replace the canonical
+result. No 083 public-subset execution result is claimed by this publication.
 
-## Android compilation inputs
+Host Java checks use a non-root POSIX environment, Python 3.10+, JDK 17 and the
+exact `org.json:json:20240303` dependency. The JAR identity retained by the
+existing runners is 78,332 bytes and SHA-256
+`3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed`.
+Obtain dependencies from their normal upstream distributions; the JAR is not
+added to this public delivery.
 
-The retained `build_mac.py` supports macOS and Linux. The current native ABI is
-GenieX **0.12.0**, not the older versions described in historical documentation.
-Its exact SDK commit, llama commit, public archive and library members are
-declared in `native/geniex-runtime-pins.json`. The build requires JDK 17,
-Android platform 34, build-tools 34.0.0 and the checked NDK r28b revision
-**28.1.13356709**. An SDK cache directory's name is not its installed revision.
+## Android compilation
 
-When all original build inputs are available, the retained invocation is:
+The retained native ABI is GenieX 0.12.0. Its SDK commit, llama commit, archive
+and library members are declared by `native/geniex-runtime-pins.json`.
+`build_mac.py` retains the original platform, build-tools, JDK and NDK checks.
+The inherited build flow uses Android platform 34, build-tools 34.0.0, JDK 17
+and NDK r28b revision 28.1.13356709. A directory name does not establish the
+installed toolchain revision.
+
+When the original checked dependencies are available, the source build entry
+is:
 
 ```sh
 export JAVA_HOME=/absolute/path/to/jdk-17
@@ -54,55 +61,44 @@ export HEPTA_BUILD_OUT=/absolute/new/android-build
 python3 -B build_mac.py
 ```
 
-The optional `tools/fetch_pinned_runtime.py --destination /absolute/new/geniex-runtime`
-fetches the fixed public SDK archive on the build host. It checks archive and
-member identities before bounded extraction. Preserve that complete archive
-for assembly, or set `GENIEX_ANDROID_ARCHIVE` to its original verified bytes.
-It does not fetch model weights and does not run on the phone.
+The same-commit SDK result records 238 production Java sources, two compile-only
+headers and all 572 production inputs in the complete fixed reference tree. It
+is not a build receipt for the smaller public tree. Source curation does not
+sign or install an APK.
 
-## Assembly inputs and excluded dependencies
+## Native packaging and APK assembly
 
-The assembler requires independently verified runtime groups, including:
+The assembler retains the original independently verified worker groups:
 
-| Environment variable | Required group |
+| Variable | Required runtime group |
 | --- | --- |
-| `GENIEX_ANDROID_LIB_DIR` | The exact GenieX 0.12 library set |
-| `MOBIMIND_ANDROID_RUNTIME_DIR` | The separate pinned MNN worker/runtime |
-| `UI_VENUS_ANDROID_RUNTIME_DIR` | The compiled UI-Venus App worker and original receipt |
-| `LOCAL_VLM_ANDROID_RUNTIME_DIR` | The current-frame VLM worker and original receipt |
-| `MOBI047_ANDROID_RUNTIME_DIR` | The Mobi 0.4.7 worker, libraries and original receipt |
+| `GENIEX_ANDROID_LIB_DIR` | Exact pinned GenieX library set |
+| `MOBIMIND_ANDROID_RUNTIME_DIR` | Separate MNN worker and runtime |
+| `UI_VENUS_ANDROID_RUNTIME_DIR` | UI-Venus worker and original receipt |
+| `LOCAL_VLM_ANDROID_RUNTIME_DIR` | VLM worker and original receipt |
+| `MOBI047_ANDROID_RUNTIME_DIR` | Mobi worker, libraries and original receipt |
 
-The source contains workers, official headers, upstream identifiers and
-packaging verifier logic. It does not include their compiled binary payloads,
-signing keys, model weights or a public replacement for omitted machine-bound
-compiler evidence. Current Mobi packaging pins and some historical native
-receipts are intentionally omitted. The original verifiers will reject
-missing, stale or mismatched input; this public increment does not weaken them.
-Rebuilding a worker with different bytes requires a separately reviewed
-candidate with new pins and fresh qualification.
+The publication includes admitted native source and public upstream identities,
+not the runtime binaries, model weights, signing keys or substitutes for
+excluded machine-bound build receipts. Some current packaging pins are omitted
+under the same curation boundary as the 080 source. The unchanged verifiers
+remain able to reject missing or mismatched originals.
 
-For an authorized same-signer upgrade, the retained assembly command uses the
-original private signing key:
+Do not describe `assemble_pocket4.py` as a complete public signed-APK recipe.
+A same-signer upgrade requires the actual original signer and all required
+build/runtime inputs. A newly generated development key does not preserve an
+installed app's identity. This delivery does not distribute signing material
+or perform an upgrade.
 
-```sh
-export HEPTA_SIGNING_KEY_PATH=/private/path/to/original/signing-key.jks
-export HEPTA_REQUIRE_EXISTING_KEY=1
-python3 -B assemble_pocket4.py
-```
+## Phone acceptance
 
-That command is conditional on all original build and runtime inputs above.
-It must not be interpreted as a complete public-build recipe. A newly generated
-development key cannot replace an installed app's signer. Build scripts do not
-install an APK, choose a model or start a phone task.
+Actual GPU/NPU use, available memory, thermal behavior, virtual-display
+isolation, Stop, cleanup and completed business actions need separate device
+acceptance against the installed APK, model and runtime. A work-profile app
+has separate data from its personal-profile copy. Source support for a managed
+target does not establish that the current saved selection uses that target.
 
-## Separate device acceptance
-
-Source checks and compilation cannot prove App UID GPU/NPU execution, vendor
-linker access, sustained memory or thermal behavior, virtual-display isolation,
-Stop, cleanup, reboot recovery or completed business operations. Those checks
-must bind the actual installed APK, signer, model and runtime to a fresh
-authorized device session. Historical public receipts apply only to their own
-original subjects. The controller has no INTERNET permission; target apps can
-still use their own networks, and the background broker requires its own
-Android privileges. See `ACTION-EXECUTION-CONTRACT.md` for the underlying
-ownership and completion boundaries.
+The controller has no INTERNET permission and uses local model workers;
+external target apps may still need their own network connections. The broker
+requires its original Android privileges and lifecycle checks. Historical
+phone outcomes remain attached to their original versions and tasks.

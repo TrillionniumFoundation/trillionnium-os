@@ -134,6 +134,27 @@ final class NativeOrderPreviewManualFiles {
         fact.put("page_provider_acceptance_claimed",false);fact.put("business_success",false);
         write("after.json",NativeOrderPreviewManual.json(fact));requireMembership();
     }
+    /** A distinct read-only archive of a real prior model effect; never a manual Request or SKU proof. */
+    void finishModelObserved(long now)throws Exception{
+        need(!finished&&guard==null,"model destination archive cannot consume a manual request");
+        fixture.requireCurrent(now);
+        Map<String,Object> proof=fixture.session.previewSkuCaptureEvidence(fixture.before.observationId);
+        need(ready.taskId.equals(fixture.session.taskId)&&written.contains("before-census.json")
+                &&written.contains("before-frame.json")&&written.contains("before.png"),
+                "complete same-task original model destination files required");
+        Map<String,Object> value=NativeOrderPreviewManual.map();
+        value.put("schema","hepta.order-preview.model-selector-capture-terminal.v1");
+        value.put("task_id",ready.taskId);value.put("ready_sha256",ready.sha256);value.put("status","partial");
+        value.put("finished_elapsed_ms",Long.valueOf(now));value.put("model_navigation_history",proof);
+        value.put("manual_fixture",false);value.put("request_consumed",false);value.put("capture_performed_input",false);
+        value.put("preceding_navigation_model_issued",true);value.put("new_complete_observation_archived",true);
+        value.put("sku_panel_semantics_verified",false);value.put("selected_variant_verified",false);
+        value.put("quantity_verified",false);value.put("confirmation_page_verified",false);
+        value.put("automatic_continuation",false);value.put("business_success",false);
+        value.put("order_submitted",false);value.put("payment_attempted",false);
+        value.put("cleanup_result_supplied_by_original_controller_finally",true);value.put("cleanup_known",null);
+        finished=true;write("partial.json",NativeOrderPreviewManual.json(value));requireMembership();
+    }
     void finish(String reason,long now)throws Exception{
         need(!finished,"manual fixture terminal already written");finished=true;
         Map<String,Object> value=NativeOrderPreviewManual.map();value.put("schema","hepta.order-preview.manual-fixture-terminal.v1");

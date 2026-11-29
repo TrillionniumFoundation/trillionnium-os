@@ -171,7 +171,27 @@ public final class NativeCalendarDateFreshHostTest {
             waiter.start();service.hostRunAdmission();
             if(service.observationIo.size()>0){service.hostRunReadWorker();if(!service.inlinePublication)service.hostRunPublication();}
             waiter.join(5000);
-            check(!waiter.isAlive(),"actual raw waiter must finish");
+            boolean waiterFinished=!waiter.isAlive();
+            if(!waiterFinished)try{
+                Map<String,Object> diagnostic=new LinkedHashMap<String,Object>();
+                diagnostic.put("schema","hepta.host.calendar-fresh-waiter-timeout.v1");
+                diagnostic.put("diagnostics_only",true);diagnostic.put("timeout_verdict_retained",true);
+                diagnostic.put("host_join_timeout_ms",5000);diagnostic.put("phone_operations",0);
+                diagnostic.put("thread_state",waiter.getState().name());
+                List<String> stack=new ArrayList<String>();
+                for(StackTraceElement entry:waiter.getStackTrace())stack.add(entry.toString());
+                diagnostic.put("thread_stack",stack);
+                diagnostic.put("observation_io_busy",service.observationIoBusy.get());
+                diagnostic.put("read_work_counters",service.hostReadCounters());
+                diagnostic.put("graph_reads",service.graphReads);diagnostic.put("capture_calls",service.captureCalls);
+                diagnostic.put("worker_runnable_executing",service.workerRunnableExecuting);
+                diagnostic.put("callback_inside_worker",service.callbackInsideWorker);
+                diagnostic.put("result_present",result.get()!=null);diagnostic.put("error_present",error.get()!=null);
+                diagnostic.put("queue_monitors_not_acquired",true);diagnostic.put("snapshot_is_not_atomic",true);
+                Files.write(out.resolve("FRESH-WAITER-TIMEOUT-"+id()+".json"),
+                    bytes(new JSONObject(diagnostic).toString(2)),StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+            }catch(Exception diagnosticUnavailable){/* Preserve the original timeout verdict. */}
+            check(waiterFinished,"actual raw waiter must finish");
             if(success){if(error.get()!=null)throw new AssertionError("fresh chain failed",error.get());check(result.get()!=null,"private Permit missing");}
             else check(error.get()!=null&&result.get()==null,"expected actual fresh refusal");
             return result.get();

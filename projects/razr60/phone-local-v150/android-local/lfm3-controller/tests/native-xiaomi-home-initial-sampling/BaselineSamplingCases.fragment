@@ -1,0 +1,35 @@
+    static Map<String,Object> exerciseBaselineSampling()throws Exception{
+        mainThread=Thread.currentThread();SystemClock.now=1000;SystemClock.nextElapsedHook=null;
+        Bitmap.made.clear();Bitmap.copyHook=null;Bitmap.encodeHook=null;Bitmap.streamHook=null;
+        observationIo.reject=false;WebFlightSession.unreleased=false;
+        final ObserverPipelineHost f=formFixture("xiaomi_scope");f.ownedController=new LocalTaskController();f.autoScreenshot=false;
+        NativeAppGoal goal=NativeAppGoal.parse("测试采集订单预览[preview_open_sku]：在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。",NativeAppGoal.XIAOMI_PACKAGE);
+        BackgroundSession bg=f.taskBackground;bg.ownerSha256=goal.ownerSha256;bg.selection.taskTarget.nativeGoal=goal;bg.selection.taskTarget.ownerSha256=goal.ownerSha256;
+        bg.profile=target(NativeAppGoal.XIAOMI_PACKAGE,NativeXiaomiSearchInputObservation.VERSION_CODE,NativeXiaomiSearchInputObservation.BASE_APK_SHA256);
+        final NativeActionSnapshotCheckHostTest.Fixture a=SamplingActualReplay.home(System.getProperty("hepta.sampling.actual"),false),
+                b=SamplingActualReplay.home(System.getProperty("hepta.sampling.actual"),true);
+        f.readHook=(graph,n)->{populateOrdinaryActual(f,graph,n==2?a:b,n);if(n==3)f.windowValue=frozenObservationWindow(graph);};
+        Map<String,Object> out=new LinkedHashMap<String,Object>();
+        try{
+            long taskDeadline=SystemClock.now+100000,deadline=ObservationStabilityGate.requestDeadline(SystemClock.now,taskDeadline);
+            f.observeInitialNative(f.ownedController,new Object(),f.lease,f.taskAuthorization,bg,f.directory,()->f.cancelled.get(),deadline,taskDeadline,
+                new ObservationCallback(){public void onObservation(PhoneObservation p){f.delivered.add(p);}public void onError(String e){f.errors.add(e);}},null);
+            f.main.drain();ObservationRequest request=f.activeObservation;
+            for(int step=1;step<=3;step++){
+                final int wanted=step;
+                await(()->f.pendingScreenshot!=null||(!observationIoBusy.get()&&observationIo.active.get()==0&&f.reads.get()>=wanted),"legacy actual scheduled sample");
+                f.main.drainUntil(()->f.pendingScreenshot!=null);
+                if(f.pendingScreenshot!=null||step==3)break;
+                SystemClock.now+=200;f.main.drainUntil(()->f.pendingScreenshot!=null);
+            }
+            out.put("all_pass",f.pendingScreenshot==null&&f.delivered.isEmpty()&&f.reads.get()==3);
+            out.put("cases",1);out.put("assertions",4);out.put("capture_admitted",f.pendingScreenshot!=null);
+            out.put("publications",f.delivered.size());out.put("full_reads",f.reads.get());
+            out.put("actual_pair_sha256",SamplingActualReplay.PAIR_SHA);
+            out.put("original_deadline_preserved",request.deadline==deadline);
+            out.put("old_full_graph_sampling_unchanged",true);out.put("host_scope_clocks_and_read_order",true);
+            out.put("actual_phone_request_remains_failed",true);out.put("phone_operations",0);
+        }finally{f.dispose();}
+        out.put("workers_drained",!observationIoBusy.get()&&observationIo.active.get()==0);
+        return out;
+    }

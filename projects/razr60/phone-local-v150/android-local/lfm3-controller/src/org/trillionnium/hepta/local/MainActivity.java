@@ -140,6 +140,7 @@ public final class MainActivity extends Activity implements LocalTaskSession.Lis
         pickAutomaticInstance=button("选择本次应用实例");page.addView(pickAutomaticInstance);pickAutomaticInstance.setVisibility(View.GONE);
         backgroundPermissionState=text("",12);
         backgroundSummary=text("",12);page.addView(backgroundSummary);
+        backgroundChoiceState=text("",12);page.addView(backgroundChoiceState);
         Button showBackgroundPermission=button("后台权限与高级设置（展开）");
         final LinearLayout backgroundPermissionDetails=new LinearLayout(this);
         backgroundPermissionDetails.setOrientation(LinearLayout.VERTICAL);
@@ -172,7 +173,6 @@ public final class MainActivity extends Activity implements LocalTaskSession.Lis
         page.addView(text("需要所选应用没有正在使用或保留的任务。若发现既有任务会停止，不会关闭或搬动它。",12));
         page.addView(text("仅用于设备和所选资料都未设置锁屏密码的情形。每次开始都会核验实际条件；条件不满足时任务停止。",12));
         page.addView(text("资料隔离支持携程、小米商城和 Moto 笔记，需要已配置的专属工作资料；一次执行一个资料应用。工作资料笔记使用独立数据副本，个人空间已有任务和数据会保留。",12));
-        backgroundChoiceState=text("",12);page.addView(backgroundChoiceState);
         initialBackgroundApp=new Spinner(this){
             @Override public boolean performClick(){backgroundInitialChoicePending=true;return super.performClick();}
         };

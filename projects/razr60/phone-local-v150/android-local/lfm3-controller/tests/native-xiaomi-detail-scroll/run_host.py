@@ -54,7 +54,7 @@ def main():
         controller=a.output/"fixture/ports/org/trillionnium/hepta/local/LocalTaskController.java"
         original=controller.read_text().strip();need(original.endswith("}") and "requireLfm3VlToolsSelection" not in original,"original explicit controller IO port")
         production=(pkg/"LocalTaskController.java").read_bytes()
-        signatures=["static final class OutcomeExplanation {","static void requireLfm3VlToolsSelection("]
+        signatures=["static final class OutcomeExplanation {","private static void requirePublicPreviewToolsSelection(","static void requireLfm3VlToolsSelection("]
         bodies=[query["java_block"](production,s) for s in signatures]
         controller.write_text(original[:-1].replace("final class LocalTaskController","import org.json.JSONObject;\nfinal class LocalTaskController")+"\n"+"\n".join(bodies)+"\n}")
         result["actual_controller_members"]=[{"signature":s,"sha256":sha(b.encode())} for s,b in zip(signatures,bodies)]

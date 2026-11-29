@@ -1,3 +1,7 @@
+> Historical runtime record retained from the public 080 source. This successor declares 083.
+> Version and build outcomes below retain their original subjects and are not requalified.
+> See `PUBLIC-SOURCE-83.md` and `PUBLIC-BUILD.md` for this publication and its missing-input boundary.
+
 > Historical v70 migration record. The current public tree declares v80.
 > Later Mobi integration is described in
 > `native/runtime-candidates/mobi047/INTEGRATION.md`. Build outcomes below apply

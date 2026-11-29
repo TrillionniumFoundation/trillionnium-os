@@ -43,7 +43,7 @@ def main():
         # import gate gets only unreachable private/all-throw type shapes.
         constant_source=source/"src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java"
         constant_raw=take(constant_source)
-        constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
+        constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v3",ACTION="calendar.select_date";'
         need(constant_raw.splitlines().count(constants)==1,"actual calendar schema/action constants changed")
         names_in_compile={p.name for p in compile_sources}
         need(not names_in_compile.intersection({"NativeAppSession.java","NativeCalendarDateEnvelope.java","NativeCalendarDateIntent.java"}),

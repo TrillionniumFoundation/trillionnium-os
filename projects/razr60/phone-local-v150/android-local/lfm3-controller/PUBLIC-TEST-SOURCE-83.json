@@ -1,0 +1,523 @@
+{
+  "groups": [
+    {
+      "changed_sources": [
+        "tests/exact-admission/FINAL-SEARCH-HELPER-INVERSE.json",
+        "tests/exact-admission/prepare_fixture.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/exact-admission"
+    },
+    {
+      "changed_sources": [
+        "tests/final-public083-qualification/observer_compat.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/final-public083-qualification"
+    },
+    {
+      "changed_sources": [
+        "tests/integrated082-qualification/predecessor.py",
+        "tests/integrated082-qualification/source-splices.json"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/integrated082-qualification"
+    },
+    {
+      "changed_sources": [
+        "tests/local-model-settings/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/local-model-settings"
+    },
+    {
+      "changed_sources": [
+        "tests/mobi-notes-prompt/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/mobi-notes-prompt"
+    },
+    {
+      "changed_sources": [
+        "tests/mobi047-admission-diagnostics-082/Mobi047AdapterHostTest.java",
+        "tests/mobi047-admission-diagnostics-082/README.md",
+        "tests/mobi047-admission-diagnostics-082/SOURCE-DERIVATION.json",
+        "tests/mobi047-admission-diagnostics-082/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/mobi047-admission-diagnostics-082"
+    },
+    {
+      "changed_sources": [
+        "tests/mobi047-bundle-import/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/mobi047-bundle-import"
+    },
+    {
+      "changed_sources": [
+        "tests/native-action-integration/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-action-integration"
+    },
+    {
+      "changed_sources": [
+        "tests/native-app/legacy-boundary/prepare_search_pure.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-app"
+    },
+    {
+      "changed_sources": [
+        "tests/native-ax-observation/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-ax-observation"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-back-ax/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-back-ax"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-back-read/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-back-read"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-compact/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-compact"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-crop-candidates/CalendarCropCandidatesHost.java",
+        "tests/native-calendar-crop-candidates/gbnf_recognizer.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-crop-candidates"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-date-actions/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-date-actions"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-date-fresh/NativeCalendarDateFreshHostTest.java"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-date-fresh"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-date-model/NativeCalendarDateModelHostTest.java"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-date-model"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-date-session/NativeCalendarDateSessionHostTest.java"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-date-session"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-final-input/CalendarFinalInputHost.java",
+        "tests/native-calendar-final-input/CalendarVisibleDaysHost.java",
+        "tests/native-calendar-final-input/final-fence-splices.json",
+        "tests/native-calendar-final-input/production-splices.json"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-final-input"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-projection/NativeCalendarProjectionAdapterHostTest.java",
+        "tests/native-calendar-projection/NativeCalendarProjectionHostTest.java"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-projection"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-runtime-adapter/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-runtime-adapter"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-same-date/COMPOSITE-SOURCE-INVERSE.json",
+        "tests/native-calendar-same-date/CalendarSameDateHostTest.java",
+        "tests/native-calendar-same-date/ControllerPredicateHost.template",
+        "tests/native-calendar-same-date/README.md",
+        "tests/native-calendar-same-date/SOURCE-DELTA.json",
+        "tests/native-calendar-same-date/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-same-date"
+    },
+    {
+      "changed_sources": [
+        "tests/native-calendar-source-admission/LEGACY-SEARCH-HELPER-INVERSE.json",
+        "tests/native-calendar-source-admission/NativeCalendarSourceAdmissionHostTest.java",
+        "tests/native-calendar-source-admission/fixture_current.py",
+        "tests/native-calendar-source-admission/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-calendar-source-admission"
+    },
+    {
+      "changed_sources": [
+        "tests/native-ctrip-calendar/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-ctrip-calendar"
+    },
+    {
+      "changed_sources": [
+        "tests/native-ctrip-child-identity/protected_fixture.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-ctrip-child-identity"
+    },
+    {
+      "changed_sources": [
+        "tests/native-ctrip-form-history-evidence/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-ctrip-form-history-evidence"
+    },
+    {
+      "changed_sources": [
+        "tests/native-ctrip-form-observation/run_observer_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-ctrip-form-observation"
+    },
+    {
+      "changed_sources": [
+        "tests/native-form-history-actions/NativeFormHistoryActionHost.template",
+        "tests/native-form-history-actions/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-form-history-actions"
+    },
+    {
+      "changed_sources": [
+        "tests/native-form-history-consumers/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-form-history-consumers"
+    },
+    {
+      "changed_sources": [
+        "tests/native-mobi-task-deadline/MobiDeadlineHostTest.java",
+        "tests/native-mobi-task-deadline/admission-diagnostic-splices.json",
+        "tests/native-mobi-task-deadline/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-mobi-task-deadline"
+    },
+    {
+      "changed_sources": [
+        "tests/native-observation-events/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-observation-events"
+    },
+    {
+      "changed_sources": [
+        "tests/native-observation-read-retry/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-observation-read-retry"
+    },
+    {
+      "changed_sources": [
+        "tests/native-observation-screenshot-seed/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-observation-screenshot-seed"
+    },
+    {
+      "changed_sources": [
+        "tests/native-public-initial-diagnostics/PublicDiagnosticGraphFixtures.java",
+        "tests/native-public-initial-diagnostics/PublicDiagnosticServiceHost.template",
+        "tests/native-public-initial-diagnostics/PublicInitialDiagnosticHostTest.java"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-public-initial-diagnostics"
+    },
+    {
+      "changed_sources": [
+        "tests/native-public-preview-navigation/FINAL-PRODUCTION-SPLICES.json",
+        "tests/native-public-preview-navigation/PublicPreviewNavigationHostTest.java",
+        "tests/native-public-preview-navigation/PublicPreviewRouteProbe.java",
+        "tests/native-public-preview-navigation/README.md"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-public-preview-navigation"
+    },
+    {
+      "changed_sources": [
+        "tests/native-query-reservation/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-query-reservation"
+    },
+    {
+      "changed_sources": [
+        "tests/native-search-planning/host_closure.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-search-planning"
+    },
+    {
+      "changed_sources": [
+        "tests/native-stale-recovery/run_budget.py",
+        "tests/native-stale-recovery/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-stale-recovery"
+    },
+    {
+      "changed_sources": [
+        "tests/native-xiaomi-budget-preview/NativeXiaomiBudgetPreviewHostTest.java",
+        "tests/native-xiaomi-budget-preview/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-xiaomi-budget-preview"
+    },
+    {
+      "changed_sources": [
+        "tests/native-xiaomi-detail-scroll/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-xiaomi-detail-scroll"
+    },
+    {
+      "changed_sources": [
+        "tests/native-xiaomi-home-initial-sampling/BaselineSamplingCases.fragment",
+        "tests/native-xiaomi-home-initial-sampling/BaselineSamplingTest.java",
+        "tests/native-xiaomi-home-initial-sampling/InitialSamplingCases.fragment",
+        "tests/native-xiaomi-home-initial-sampling/InitialSamplingHostTest.java",
+        "tests/native-xiaomi-home-initial-sampling/SamplingActualReplay.java",
+        "tests/native-xiaomi-home-initial-sampling/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-xiaomi-home-initial-sampling"
+    },
+    {
+      "changed_sources": [
+        "tests/native-xiaomi-home-observation/protected_stagea.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-xiaomi-home-observation"
+    },
+    {
+      "changed_sources": [
+        "tests/native-xiaomi-home-ordinary-read/ActualHomeReplay.java",
+        "tests/native-xiaomi-home-ordinary-read/OrdinaryHomeCases.fragment",
+        "tests/native-xiaomi-home-ordinary-read/XiaomiOrdinaryHomeHostTest.java",
+        "tests/native-xiaomi-home-ordinary-read/integrated-scaffold-helper.json",
+        "tests/native-xiaomi-home-ordinary-read/legacy_ordinary_home.py",
+        "tests/native-xiaomi-home-ordinary-read/run_host.py",
+        "tests/native-xiaomi-home-ordinary-read/source-splices.json"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-xiaomi-home-ordinary-read"
+    },
+    {
+      "changed_sources": [
+        "tests/native-xiaomi-initial-census-diagnostics/InitialDiagnosticServiceHost.template",
+        "tests/native-xiaomi-initial-census-diagnostics/XiaomiInitialCensusHostTest.java",
+        "tests/native-xiaomi-initial-census-diagnostics/legacy_initial_census.py",
+        "tests/native-xiaomi-initial-census-diagnostics/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-xiaomi-initial-census-diagnostics"
+    },
+    {
+      "changed_sources": [
+        "tests/native-xiaomi-preview-navigation/PreviewNavigationHostTest.java",
+        "tests/native-xiaomi-preview-navigation/README.md",
+        "tests/native-xiaomi-preview-navigation/legacy_preview_navigation.py",
+        "tests/native-xiaomi-preview-navigation/source-splices.json"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/native-xiaomi-preview-navigation"
+    },
+    {
+      "changed_sources": [
+        "tests/notes-fixed-intent-fresh/BASELINE-REVALIDATION.md",
+        "tests/notes-fixed-intent-fresh/prepare.py",
+        "tests/notes-fixed-intent-fresh/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/notes-fixed-intent-fresh"
+    },
+    {
+      "changed_sources": [
+        "tests/observation-diagnostics/DiagnosticGraphHost.template",
+        "tests/observation-diagnostics/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/observation-diagnostics"
+    },
+    {
+      "changed_sources": [
+        "tests/observation-pipeline/ObserverPipelineHost.template",
+        "tests/observation-pipeline/run_host_tests.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/observation-pipeline"
+    },
+    {
+      "changed_sources": [
+        "tests/offline-model-import/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/offline-model-import"
+    },
+    {
+      "changed_sources": [
+        "tests/owner-grammar/run_host_tests.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/owner-grammar"
+    },
+    {
+      "changed_sources": [
+        "tests/personal-notes-initialization-recovery/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/personal-notes-initialization-recovery"
+    },
+    {
+      "changed_sources": [
+        "tests/private-write-timing/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/private-write-timing"
+    },
+    {
+      "changed_sources": [
+        "tests/qualification-scope/prepare_fixture.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/qualification-scope"
+    },
+    {
+      "changed_sources": [
+        "tests/source082-qualification/predecessor.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/source082-qualification"
+    },
+    {
+      "changed_sources": [
+        "tests/source083-qualification/predecessor.py",
+        "tests/source083-qualification/source-splices.json"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/source083-qualification"
+    },
+    {
+      "changed_sources": [
+        "tests/vlm-adapter/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/vlm-adapter"
+    },
+    {
+      "changed_sources": [
+        "tests/web-flight/run_query_host_tests.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/web-flight"
+    },
+    {
+      "changed_sources": [
+        "tests/xiaomi-vl-auto/run_host.py"
+      ],
+      "complete_public_input_closure_verified": false,
+      "executed_as_public_successor_tests": false,
+      "path": "tests/xiaomi-vl-auto"
+    }
+  ],
+  "historical_public_runner_not_requalified": true,
+  "included_guards_and_assertions_copied_exactly": true,
+  "missing_private_inputs_are_not_synthesized": true,
+  "schema": "hepta.public083.test-source-catalogue.v1",
+  "source_reference_head": "936a1c585367dc6c35429fc74b4db03744144a5a"
+}

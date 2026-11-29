@@ -1,0 +1,130 @@
+
+    // Actual 75-node A/B and 3-node modal values; all Android clocks, scope,
+    // screenshot pixels and the additional C below are explicit host ports.
+    @SuppressWarnings("unchecked")
+    static void populateOrdinaryActual(ObserverPipelineHost f,Graph graph,
+            NativeActionSnapshotCheckHostTest.Fixture value,int ordinal){
+        populate(f,graph,value,"ordinary_actual_home",ordinal);
+        int window=((Number)value.env.get("window_id")).intValue();
+        List<Integer> bounds=(List<Integer>)value.env.get("root_bounds");
+        graph.windowId=window;
+        graph.bounds.left=bounds.get(0);graph.bounds.top=bounds.get(1);
+        graph.bounds.right=bounds.get(2);graph.bounds.bottom=bounds.get(3);
+        graph.windowMetadata=ObservedWindowMetadata.observed(
+                new int[]{bounds.get(0),bounds.get(1),bounds.get(2),bounds.get(3)},
+                "android.widget.FrameLayout",1,15,
+                new int[]{bounds.get(0),bounds.get(1),bounds.get(2),bounds.get(3)},graph.packageName);
+        Map<String,Object> row=new LinkedHashMap<String,Object>();
+        row.put("window_id",window);row.put("display_id",15);row.put("type",1);row.put("layer",0);
+        row.put("bounds",bounds);row.put("focused",true);row.put("active",false);
+        Map<String,Object> windows=new LinkedHashMap<String,Object>();windows.put("display_id",15);
+        windows.put("target_window_id",window);windows.put("target_layer",0);
+        windows.put("windows",Collections.singletonList(row));windows.put("other_window_roots_traversed",false);
+        windows.put("unreported_windows_excluded",false);graph.nativeActionWindows=NativeAppEvidence.immutableMap(windows);
+        graph.profileWindow=owned(f.taskBackground.profile,window,TEST_TOKEN);
+        graph.digest=NativeActionSnapshotCheck.hash(new org.json.JSONArray(new ArrayList<Map<String,Object>>(value.nodes.values())).toString());
+        graph.nativeObservationComplete=completeNativeObservationGraph(graph);
+        if(ordinal==2||ordinal==5)f.windowValue=frozenObservationWindow(graph);
+    }
+    static Map<String,Object> exerciseXiaomiOrdinaryScenario(final String scenario)throws Exception{
+        mainThread=Thread.currentThread();expect(!observationIoBusy.get()&&observationIo.active.get()==0,"prior worker drain");
+        SystemClock.now=1000;SystemClock.nextElapsedHook=null;Bitmap.made.clear();Bitmap.copyHook=null;Bitmap.encodeHook=null;Bitmap.streamHook=null;
+        observationIo.reject=false;WebFlightSession.unreleased=false;
+        final ObserverPipelineHost f=formFixture("xiaomi_scope");
+        f.ownedController=new LocalTaskController();f.autoScreenshot=false;
+        String literal="测试采集订单预览[preview_open_sku]：在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。";
+        NativeAppGoal goal=NativeAppGoal.parse(literal,NativeAppGoal.XIAOMI_PACKAGE);expect(goal!=null,"actual literal parser");
+        BackgroundSession bg=f.taskBackground;bg.ownerSha256=goal.ownerSha256;
+        bg.selection.taskTarget.nativeGoal=goal;bg.selection.taskTarget.ownerSha256=goal.ownerSha256;
+        bg.profile=target(NativeAppGoal.XIAOMI_PACKAGE,NativeXiaomiSearchInputObservation.VERSION_CODE,NativeXiaomiSearchInputObservation.BASE_APK_SHA256);
+        final NativeActionSnapshotCheckHostTest.Fixture modal=ActualHomeReplay.modal(System.getProperty("hepta.actual.modal"));
+        final NativeActionSnapshotCheckHostTest.Fixture a=ActualHomeReplay.home(System.getProperty("hepta.actual.home"),false);
+        final NativeActionSnapshotCheckHostTest.Fixture b=ActualHomeReplay.home(System.getProperty("hepta.actual.home"),true);
+        final java.util.concurrent.atomic.AtomicReference<ObservationRequest> ordinaryRequest=new java.util.concurrent.atomic.AtomicReference<ObservationRequest>();
+        f.readHook=(graph,n)->{
+            if(n>=4)ordinaryRequest.compareAndSet(null,f.activeObservation);
+            populateOrdinaryActual(f,graph,n<=3?modal:n<=5?a:b,n);
+            if(n>=4&&scenario.equals("foreign_leaf_entire_new_read"))
+                graph.profileWindow=owned(bg.profile,graph.windowId,"44444444-5555-6666-7777-888888888888");
+            if(n==5&&scenario.equals("foreign_leaf_entire_new_read"))f.windowValue=frozenObservationWindow(graph);
+            if(n==6){
+                if(scenario.equals("unknown_event_B"))f.noteObservationEvent(-1,3437,NativeAppGoal.XIAOMI_PACKAGE,true);
+                if(scenario.equals("focus_boundary_B"))f.noteObservationEvent(15,3437,NativeAppGoal.XIAOMI_PACKAGE,false);
+                if(scenario.equals("wrong_window_event_B"))f.noteObservationEvent(15,3438,NativeAppGoal.XIAOMI_PACKAGE,true);
+                if(scenario.equals("nonbanner_change_B"))replaceNode(graph,"0/0/0","text","changed protected search");
+            }
+            if(n==7){
+                if(scenario.equals("missing_census_C"))graph.nativeActionNodes=null;
+                if(scenario.equals("omitted_node_C"))graph.collectionStats=counters(graph,graph.nativeActionNodes.size(),0,1,0);
+                if(scenario.equals("profile_token_C"))graph.profileWindow=owned(bg.profile,graph.windowId,"44444444-5555-6666-7777-888888888888");
+                if(scenario.equals("window_changed_C"))graph.windowId=3439;
+                if(scenario.equals("ime_visible_C"))graph.state=new ObservationState(TEST_SHA,ImeVisibility.VISIBLE);
+                if(scenario.equals("deadline_C"))SystemClock.now=f.activeObservation.deadline;
+                if(scenario.equals("unknown_event_C"))f.noteObservationEvent(-1,3437,NativeAppGoal.XIAOMI_PACKAGE,true);
+            }
+        };
+        Map<String,Object> out=new LinkedHashMap<String,Object>();
+        try{
+            ObservationRequest initial=f.captureFormRead();f.deliverScreenshot();
+            await(()->!observationIoBusy.get()&&observationIo.active.get()==0,"modal worker drain");f.main.drain();
+            expect(f.delivered.size()==1&&f.current!=null&&f.currentGraph!=null,"three-node modal must publish through original ordinary observer: "+f.errors);
+            expect(f.currentGraph.windowId==3438&&f.currentGraph.nativeActionNodes.size()==3,"actual modal raw tree retained");
+            PhoneObservation old=f.current;Graph oldGraph=f.currentGraph;
+            int priorFiles=f.directory.list((parent,name)->name.endsWith(".png")).length;
+            f.delivered.clear();f.errors.clear();f.pendingScreenshot=null;SystemClock.now+=400;
+            if(scenario.equals("late_owned_content"))f.formHistoryHashHook=()->f.noteObservationEvent(15,3437,NativeAppGoal.XIAOMI_PACKAGE,true);
+            if(scenario.equals("late_unknown"))f.formHistoryHashHook=()->f.noteObservationEvent(-1);
+            ObservationRequest request;
+            if(scenario.equals("foreign_leaf_entire_new_read")){
+                f.beginFormRead();f.awaitSample();request=ordinaryRequest.get();
+                expect(request!=null&&!f.errors.isEmpty()&&f.activeObservation==null,"original complete sample rejects a foreign owned leaf before screenshot");
+                out.put("foreign_leaf_rejected_before_capture",true);
+            }else request=f.captureFormRead();
+            long deadline=request.deadline,captured=f.lastScreenshotAt;
+            expect(request.initialController==null&&request.postEffectController==null&&request.postEffectPermit==null,"real ordinary read, no invented post-effect permit");
+            expect(request.readBefore==old&&request.readIdentity!=null&&request.readIdentity.matches(oldGraph),"ordinary read retains its real preceding modal identity");
+            if(!scenario.equals("foreign_leaf_entire_new_read"))expect(request.captured.windowId==3437&&request.captured.nativeActionNodes.size()==75,"independent new HOME sample");
+            if(scenario.equals("controller_changed_B"))f.ownedController=new LocalTaskController();
+            if(scenario.equals("read_before_replaced"))f.current=null;
+            if(scenario.equals("old_identity_mutated"))oldGraph.windowId=3440;
+            if(scenario.equals("read_ordinal_changed"))f.taskObservationAdmissions++;
+            if(scenario.equals("post_effect_marker"))request.postEffectController=new Object();
+            if(!scenario.equals("foreign_leaf_entire_new_read"))f.deliverScreenshot();
+            await(()->!observationIoBusy.get()&&observationIo.active.get()==0,"ordinary A/B/C worker drain");
+            if(scenario.equals("controller_changed_publication"))f.ownedController=new LocalTaskController();
+            if(scenario.equals("authorization_changed_publication"))f.taskAuthorization=new AuthorizationGate();
+            f.main.drain();
+            out.put("scenario",scenario);out.put("publications",f.delivered.size());out.put("errors",new ArrayList<String>(f.errors));
+            out.put("prior_modal_published",true);out.put("prior_modal_window",3438);out.put("new_home_window",3437);
+            out.put("ordinary_controller_captured",request.ordinaryReadController!=null);
+            out.put("ordinary_initial_controller_absent",request.initialController==null);
+            out.put("ordinary_post_effect_permit_absent",request.postEffectPermit==null);
+            out.put("original_deadline_preserved",deadline==request.deadline);
+            out.put("full_reads",f.reads.get());out.put("second_read_full_reads",f.reads.get()-3);
+            out.put("no_action_work",!f.actionWorkPending()&&!f.nativeCancellationWorkPending());
+            File[] histories=f.directory.listFiles((parent,name)->name.endsWith("-home-history.json"));
+            out.put("new_home_history_files",histories.length);
+            out.put("new_png_files",f.directory.list((parent,name)->name.endsWith(".png")).length-priorFiles);
+            out.put("capture_requested_elapsed_ms",captured);
+            if(!f.delivered.isEmpty()){
+                PhoneObservation observed=f.delivered.get(0);out.put("capture_evidence",observed.captureEvidence);
+                out.put("captured_elapsed_ms",observed.capturedElapsedMillis);
+                expect(histories.length==1,"one new ordinary HOME artifact");
+                byte[] bytes=Files.readAllBytes(histories[0].toPath());
+                out.put("home_history_sha256",sha(bytes));out.put("home_history_bytes",bytes.length);
+                out.put("home_history",new org.json.JSONObject(new String(bytes,StandardCharsets.UTF_8)).toMap());
+            }
+            out.put("actual_A_B_raw_source_sha256",ActualHomeReplay.PAIR_SHA);
+            out.put("synthetic_host_C",true);out.put("actual_device_C_available",false);
+            out.put("host_modal_to_home_transition",true);out.put("host_back_dispatch_executed",false);
+            out.put("actual_phone_request_remains_failed",true);out.put("business_completion_verified",false);
+        }finally{
+            SystemClock.nextElapsedHook=null;f.formHistoryHashHook=null;f.afterReadHook=null;f.selectionHook=null;f.windowHook=null;f.dispose();
+        }
+        boolean graphs=true;for(Graph graph:f.graphs)graphs&=graph.closed;
+        boolean bitmaps=true;for(Bitmap bitmap:Bitmap.made)bitmaps&=bitmap.recycled;
+        boolean buffers=true;for(ScreenshotResult shot:f.shots)buffers&=shot.buffer.closes==1;
+        out.put("all_graphs_closed",graphs);out.put("all_bitmaps_recycled",bitmaps);out.put("all_buffers_closed",buffers);
+        out.put("workers_drained",!observationIoBusy.get()&&observationIo.active.get()==0&&observationIo.uncaught.get()==0);
+        return out;
+    }

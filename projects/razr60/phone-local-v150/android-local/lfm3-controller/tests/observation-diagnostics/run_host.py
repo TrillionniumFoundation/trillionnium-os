@@ -67,22 +67,136 @@ def body(raw,start):
             if depth==0:return raw[first:i+1]
         i+=1
     raise RuntimeError('unterminated body')
+def source083_service_projection(raw, component=None):
+    """Exact closed whole-source proof only; actual producer extraction stays current."""
+    if isinstance(raw,str):raw=raw.encode()
+    folder=Path(__file__).resolve().parents[1]/'source083-qualification'
+    paths=[folder/'predecessor.py',folder/'source-splices.json']
+    pins=('5c7053b8e0d6c14f1e9f0f4411e2f28c9ea2678e49d8a731d1d21916cefe83da',
+          '921e727d016e2e1cf8da854ba837138d014efaf77d633ec2b91a35788a43c4bc')
+    if any(sha(path.read_bytes())!=pin for path,pin in zip(paths,pins)):
+        raise RuntimeError('exact complete 083 source proof inputs required')
+    data=json.loads(paths[1].read_bytes())
+    current=data['groups']['HeptaAccessibilityService']['current']
+    if len(raw)==current['bytes'] and sha(raw)==current['sha256']:
+        module=runpy.run_path(str(paths[0]))
+        prior,proof=(module['predecessor'](raw,'HeptaAccessibilityService') if component is None
+            else module['component'](raw,'HeptaAccessibilityService',component))
+        return prior,dict(applied=True,inputs=[meta(x) for x in paths],inverse=proof,
+                          actual_current_methods_execution_required=True)
+    if component is not None:
+        raise RuntimeError('only the exact current 083 Service can select a component proof')
+    return raw,dict(applied=False,inputs=[meta(x) for x in paths],proof_copy_only=True)
+
+
+def xiaomi_home_sampling_legacy_parts(service,parts):
+    """Current callbacks; legacy IO cannot create the new complete HOME sampling proof."""
+    start='    /** Initial explicit Xiaomi HOME only.'
+    end='    private void sampleObservation(final ObservationRequest request){'
+    if start not in service:
+        return dict(parts),dict(present=False,sampling_authority_available=False)
+    projected,source_proof=source083_service_projection(service,'xiaomi_initial')
+    actual=section(service,start,end);qualified=section(projected.decode(),start,end)
+    if actual!=qualified:
+        raise RuntimeError('complete current HOME sampling helper block required')
+    port="""    // No initial HOME sampling capability in this legacy observer IO.
+    private boolean xiaomiHomeSamplingOwner(ObservationRequest request,long now){return false;}
+    private CtripFormSampleRead readXiaomiHomeSample(ObservationRequest request,Graph graph,CtripFormSample before,
+            ObservationEventWatermark readStart,ObservationEventWatermark completed,long completedAt,long epoch){
+        if(before!=null||request.xiaomiHomeSample!=null)throw new AssertionError("legacy HOME sampling unavailable");
+        return null;
+    }
+    private boolean xiaomiHomeSampleCurrent(ObservationRequest request,Graph graph,CtripFormSampleRead read){
+        if(read!=null||request.xiaomiHomeSample!=null)throw new AssertionError("legacy HOME sampling unavailable");
+        return false;
+    }
+    private static Map<String,Object> xiaomiHomeSamplingHistory(CtripFormSampleRead read){
+        throw new AssertionError("legacy HOME sampling evidence unavailable");
+    }
+    private static Map<String,Object> xiaomiHomeSamplingProof(ObservationRequest request,CtripFormSampleRead read,long now){
+        throw new AssertionError("legacy HOME sampling proof unavailable");
+    }
+    private boolean xiaomiHomeSamplingProofCurrent(ObservationRequest request,Map<String,Object> proof){
+        if(proof!=null)throw new AssertionError("legacy HOME sampling proof unavailable");
+        return false;
+    }
+    private void requireXiaomiHomeSamplingCapture(ObservationRequest request,ObservationProduct product){
+        if(product!=null&&product.xiaomiHomeSamplingProof!=null)throw new AssertionError("legacy HOME sampling capture unavailable");
+    }
+    private static Map<String,Object> xiaomiHomeSamplingSummary(Map<String,Object> proof,File path,int bytes,String digest){
+        throw new AssertionError("legacy HOME sampling summary unavailable");
+    }
+
+"""
+    compiled=dict(parts);original=compiled['observation']
+    if original.count(actual)!=1:raise RuntimeError('one complete HOME sampling block in original observer required')
+    compiled['observation']=original.replace(actual,port,1)
+    if compiled['observation'].replace(port,actual,1)!=original:
+        raise RuntimeError('complete HOME sampling IO boundary inverse required')
+    return compiled,dict(present=True,sampling_authority_available=False,source_proof=source_proof,
+        actual_helper_bytes=len(actual.encode()),actual_helper_sha256=sha(actual.encode()),
+        explicit_refusing_port_sha256=sha(port.encode()),actual_callbacks_retained=True,
+        actual_producer_gate='tests/native-xiaomi-home-initial-sampling/run_host.py')
+
+
 def ordinary_form_evidence_sources(source):
     root=Path(source)/'tests/native-ctrip-form-history-evidence'
-    return [root/'legacy_form_evidence.py',root/'service-splices.json']
+    ordinary_home=Path(source)/'tests/native-xiaomi-home-ordinary-read'
+    source082=Path(source)/'tests/source082-qualification'
+    initial=Path(source)/'tests/native-xiaomi-initial-census-diagnostics'
+    source083=Path(source)/'tests/source083-qualification'
+    return [root/'legacy_form_evidence.py',root/'service-splices.json',
+            ordinary_home/'legacy_ordinary_home.py',ordinary_home/'source-splices.json',
+            source082/'predecessor.py',source082/'source-splices.json',
+            initial/'legacy_initial_census.py',initial/'source-splices.json',
+            source083/'predecessor.py',source083/'source-splices.json']
+
+
+def ordinary_home_source_predecessor(service):
+    """Qualify only the closed 082 deltas; callers still compile current methods."""
+    paths=ordinary_form_evidence_sources(Path(__file__).resolve().parents[2])
+    pins=('713e355df37f827ca63c8830598f7b9478f7dcc91481496308a5fb4b15940d94',
+          'a3be061fcd93361fe88c40f1421a1f90cd200ff1be00df0b21f02e4e21382029',
+          '548caed1aa525c60824143cdeb58512c1299ba77ac0a315b16ae76805276d660',
+          'f72f1fc27d942e0013a3c17017ba6837b744bea6362f8d9ddf3b12195bdc1b1c',
+          '1932fd1f2b7c04bfe3953329cc63de60be4d4066bdc7d577e522b2695f535a87',
+          'ed2c80ec9582a3a3821315dc878e40399f37710a8232b598a9849452c0cc7917',
+          '1aa4332e2e1fe99f97c3760161f5fe0a1ab6c45b1cf69feaa4a38f89f4420f63',
+          'a670eed6a5f4e818eff9b15d9bf76cf625af1bcf1e0e69cea477c4ab1249ff6e',
+          '5c7053b8e0d6c14f1e9f0f4411e2f28c9ea2678e49d8a731d1d21916cefe83da',
+          '921e727d016e2e1cf8da854ba837138d014efaf77d633ec2b91a35788a43c4bc')
+    if len(paths)!=len(pins) or any(sha(p.read_bytes())!=pin for p,pin in zip(paths,pins)):
+        raise RuntimeError('exact reviewed ordinary FORM source proof inputs required')
+    raw=service.encode();ordinary,source083_proof=source083_service_projection(raw)
+    diagnostic_inverse=False
+    if sha(ordinary)=='6b49cc3109a4f38ee8eaa0d7214e79612de5cf6e12f4294f840d5cb350f6474c':
+        ordinary=runpy.run_path(str(paths[6]))['predecessor'](ordinary.decode(),
+            filename='HeptaAccessibilityService.java',
+            expected_source_sha256='6b49cc3109a4f38ee8eaa0d7214e79612de5cf6e12f4294f840d5cb350f6474c',
+            expected_predecessor_sha256='d83a1d29a01b0e992b63980fe33bda818f9f4145794a620c08413d1fbcf830b2').encode()
+        diagnostic_inverse=True
+    notes_inverse=None
+    if sha(ordinary)=='d83a1d29a01b0e992b63980fe33bda818f9f4145794a620c08413d1fbcf830b2':
+        ordinary,notes_inverse=runpy.run_path(str(paths[4]))['predecessor'](ordinary,'HeptaAccessibilityService')
+    return ordinary,{'inputs':[meta(p) for p in paths],
+        'current_sha256':sha(raw),'prior_sha256':sha(ordinary),
+        'initial_diagnostic_inverse_applied':diagnostic_inverse,'notes_inverse':notes_inverse,'source083_proof':source083_proof,
+        'whole_source_inverse_verified':True,'proof_copy_only':True,
+        'actual_current_observer_methods_compiled':True}
 
 
 def ordinary_form_evidence_predecessor(service):
     """Whole Service proof copy only; real extraction keeps the supplied source."""
+    ordinary,source082_proof=ordinary_home_source_predecessor(service)
     paths=ordinary_form_evidence_sources(Path(__file__).resolve().parents[2])
-    pins=('713e355df37f827ca63c8830598f7b9478f7dcc91481496308a5fb4b15940d94',
-          'a3be061fcd93361fe88c40f1421a1f90cd200ff1be00df0b21f02e4e21382029')
-    if any(sha(p.read_bytes())!=pin for p,pin in zip(paths,pins)):
-        raise RuntimeError('exact reviewed ordinary FORM source proof inputs required')
     raw=service.encode()
-    prior=runpy.run_path(str(paths[0]))['predecessor'](raw)
+    if sha(ordinary)=='a5333c22b27fe39406cb0787d569cc63a1692916bddf2bd6ed30e6a435416c50':
+        ordinary=runpy.run_path(str(paths[2]))['predecessor'](ordinary)
+    prior=runpy.run_path(str(paths[0]))['predecessor'](ordinary)
     return prior.decode(),{'inputs':[meta(p) for p in paths],
         'current_sha256':sha(raw),'prior_sha256':sha(prior),
+        'ordinary_home_predecessor_sha256':sha(ordinary),
+        'ordinary_home_inverse_applied':ordinary!=raw,'source082_proof':source082_proof,
         'whole_source_inverse_verified':True,'proof_copy_only':True,
         'actual_current_observer_methods_compiled':True}
 
@@ -165,7 +279,8 @@ def native_ax_sampling_legacy_parts(service, parts):
     helpers and executes the real seven-argument sample callback and AX consumer.
     """
     start = '    /** Ctrip native post-effect observation only; no deadline, permit or action is created. */'
-    end = '    private void sampleObservation(final ObservationRequest request){'
+    end = ('    /** Initial explicit Xiaomi HOME only.' if '    /** Initial explicit Xiaomi HOME only.' in service
+           else '    private void sampleObservation(final ObservationRequest request){')
     if start not in service:
         return dict(parts), {'present': False, 'qualified_pair_available': False}
     actual = section(service, start, end)
@@ -221,9 +336,11 @@ def ctrip_sampling_legacy_parts(service, parts, retain_ctrip_sampling=False):
     parts, home_boundary = ctrip_home_legacy_parts(service, parts)
     parts, pixel_boundary = pixel_native_census_legacy_parts(service, parts)
     parts, ax_sampling_boundary = native_ax_sampling_legacy_parts(service, parts)
+    parts, xiaomi_sampling_boundary = xiaomi_home_sampling_legacy_parts(service, parts)
     compiled, boundary = _ctrip_sampling_legacy_parts(service, parts, retain_ctrip_sampling)
     boundary["pixel_native_census_boundary"] = pixel_boundary
     boundary["native_ax_sampling_boundary"] = ax_sampling_boundary
+    boundary["xiaomi_home_sampling_boundary"] = xiaomi_sampling_boundary
     boundary["home_legacy_boundary"] = home_boundary
     boundary["ordinary_form_evidence_boundary"] = form_evidence_boundary
     return compiled, boundary
@@ -488,6 +605,15 @@ def generate(source,output):
       'observation':section(service,'    /** Each observation owns','    synchronized void bindQualificationScope(')}
     compiled_parts,calendar_boundary=calendar_observer_legacy_parts(service,parts)
     template=(source/'tests/observation-pipeline/ObserverPipelineHost.template').read_text()
+    # The current sampler serializer calls put only for a real retained proof.
+    # This legacy scheduler has no such proof; its JSON port must not invent one.
+    observer_compat=runpy.run_path(str(source/'tests/final-public083-qualification/observer_compat.py'))
+    template_qualified=observer_compat['template_proof'](source,template.encode())
+    if sha(template_qualified)!='8f66a666795ee827c9baea55342f96862ccb2d891cbd9c79abc2f813714be212':
+        raise RuntimeError('exact original legacy observer JSON type required')
+    json_port='        JSONObject(Map<?,?> map){value=new org.json.JSONObject(map);}'
+    if template.count(json_port)!=1:raise RuntimeError('unique legacy JSON type required')
+    template=template.replace(json_port,json_port+'\n        JSONObject put(String key,Object item){throw new AssertionError("legacy observer cannot serialize a HOME sampling proof");}',1)
     for name,value in compiled_parts.items():
         marker='{{'+name+'}}'
         if template.count(marker)!=1:raise RuntimeError('pipeline marker '+name)
@@ -495,6 +621,7 @@ def generate(source,output):
     main=body(template,'    public static void main(String[] args)throws Exception{')
     template=template.replace(main,(source/TEST/'DiagnosticPipelineCases.fragment').read_text(),1)
     if '{{' in template:raise RuntimeError('unfilled pipeline fixture')
+    template=observer_compat['public_type_ports'](template)
     write(output/'ObserverPipelineHost.java',template)
     methods={
         'native_stamp':body(service,'    private static ObservationDiagnostics.GraphStamp nativeDiagnosticStamp(Graph graph){'),

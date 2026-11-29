@@ -13,9 +13,12 @@ import shutil
 import subprocess
 import sys
 import time
+import host_gate082
+import host_gate083
+import host_gate_final083
 
 ROOT=Path(__file__).resolve().parents[1]
-PURE_CLASSES=['NativeCtripFormObservation', 'NativeSearchDecision', 'ObservationCaptureEvidence','PixelNativeCensusEvidence', 'NativeXiaomiSearchInputObservation', 'NativeActionSnapshotCheck', 'NativeAppEvidence', 'NativeAppDomain', 'NativeXiaomiDetailScroll', 'NativeCtripFlightPage', 'NativeXiaomiProductPage', 'BackgroundTaskTarget', 'NativeAppGoal', 'NotesCreateWorkflow', 'NotesOwnerIntent', 'CalculatorTaskInputGuard', 'CalculatorGoalContract', 'CalculatorCompletionEvidence', 'NotesTaskPhaseGuard', 'TaskCompletionGate', 'NotesCompletionEvidence', 'FixedIntentAttemptGuard', 'LastModelDecisionProjection', 'BackgroundPermissionPreparation', 'TaskAuthorization', 'QualificationScope', 'ActionDecision', 'ActionPolicy', 'ObservedTargetLabels', 'ObservedAppLabels', 'ObservedScrollActions', 'ObservedImeEnter', 'SubmitAttemptGuard', 'ObservationStabilityGate', 'RecentActionProjection', 'PersistentActionPolicy', 'ImeVisibility', 'ObservationState', 'ObservedWindowMetadata', 'ObservedChildText', 'RepeatActionGuard', 'SameStateNoEffectGuard', 'DecisionGrammar', 'ModelProfile', 'NativeBudgetVerifier', 'LocalRuntimeConfig', 'ModelFileVerifier', 'ConservativeTokenBudget', 'MemoryAvailability', 'AppCatalogueRanker', 'SessionRecovery', 'MobiMindPins', 'MobiMindContract', 'MobiMindSessionContract', 'UiVenusPins', 'UiVenusInputContract', 'UiVenusRequestContract', 'UiVenusContract', 'UiVenusProcessContract', 'UiVenusSessionContract', 'DiagnosticStartupGate', 'ObservedTextProjection', 'ObservedTransitionProjection', 'CompactTaskHistory', 'PromptActionDomain', 'RecoveryQuiescence', 'RecoveryDispatch', 'RecoveryJournalTransaction', 'RecoverySlotHandoff', 'WarmProcessSession', 'OwnedWorkerCancellation', 'Mobi047Pins', 'Mobi047Contract', 'Mobi047ProcessSession']
+PURE_CLASSES=['NativeCtripFormObservation', 'NativeSearchDecision', 'ObservationCaptureEvidence','PixelNativeCensusEvidence', 'NativeXiaomiSearchInputObservation', 'NativeActionSnapshotCheck', 'NativeAppEvidence', 'NativeAppDomain', 'NativeXiaomiDetailScroll', 'NativeXiaomiPreviewNavigation', 'NativeCtripFlightPage', 'NativeXiaomiProductPage', 'BackgroundTaskTarget', 'NativeAppGoal', 'NotesCreateWorkflow', 'NotesOwnerIntent', 'CalculatorTaskInputGuard', 'CalculatorGoalContract', 'CalculatorCompletionEvidence', 'NotesTaskPhaseGuard', 'TaskCompletionGate', 'NotesCompletionEvidence', 'FixedIntentAttemptGuard', 'LastModelDecisionProjection', 'BackgroundPermissionPreparation', 'TaskAuthorization', 'QualificationScope', 'ActionDecision', 'ActionPolicy', 'ObservedTargetLabels', 'ObservedAppLabels', 'ObservedScrollActions', 'ObservedImeEnter', 'SubmitAttemptGuard', 'ObservationStabilityGate', 'RecentActionProjection', 'PersistentActionPolicy', 'ImeVisibility', 'ObservationState', 'ObservedWindowMetadata', 'ObservedChildText', 'RepeatActionGuard', 'SameStateNoEffectGuard', 'DecisionGrammar', 'ModelProfile', 'NativeBudgetVerifier', 'LocalRuntimeConfig', 'ModelFileVerifier', 'ConservativeTokenBudget', 'MemoryAvailability', 'AppCatalogueRanker', 'SessionRecovery', 'MobiMindPins', 'MobiMindContract', 'MobiMindSessionContract', 'UiVenusPins', 'UiVenusInputContract', 'UiVenusRequestContract', 'UiVenusContract', 'UiVenusProcessContract', 'UiVenusSessionContract', 'DiagnosticStartupGate', 'ObservedTextProjection', 'ObservedTransitionProjection', 'CompactTaskHistory', 'PromptActionDomain', 'RecoveryQuiescence', 'RecoveryDispatch', 'RecoveryJournalTransaction', 'RecoverySlotHandoff', 'WarmProcessSession', 'OwnedWorkerCancellation', 'Mobi047Pins', 'Mobi047Contract', 'Mobi047ProcessSession']
 
 
 def main():
@@ -59,6 +62,7 @@ def main():
     def all_inputs():
         paths=set(ROOT.glob("*.py"))
         paths.add(ROOT/"tests/vlm-contract/requirements.txt")
+        paths.add(ROOT/"tests/native-xiaomi-detail-mirror/detail-shape.json")
         paths.add(ROOT/"native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json")
         paths.add(ROOT/"native/local-mobi047-runtime-pins.json")
         paths.add(ROOT/"tests/mobi047-installed-assets/actual-native-metadata.json")
@@ -67,7 +71,17 @@ def main():
                            "tests/native-calendar-compact","tests/xiaomi-vl-auto",
                            "tests/native-ctrip-home-observation","tests/native-search-final-target-census",
                            "tests/ui-memory-feedback","tests/native-calendar-projection","tests/native-xiaomi-home-observation",
-                           "tests/native-ctrip-form-history-evidence","tests/mobi047-bundle-import","tests/offline-model-import","tests/native-xiaomi-detail-scroll"):
+                           "tests/native-ctrip-form-history-evidence","tests/mobi047-bundle-import","tests/offline-model-import","tests/native-xiaomi-detail-scroll",
+                           "tests/native-calendar-source-admission","tests/native-xiaomi-home-ordinary-read","tests/native-mobi-task-deadline",
+                           "tests/notes-fixed-intent-fresh","tests/native-calendar-crop-candidates","tests/source082-qualification",
+                           "tests/native-xiaomi-initial-census-diagnostics",
+                           "tests/native-xiaomi-preview-navigation","tests/native-calendar-final-input",
+                           "tests/native-xiaomi-home-initial-sampling","tests/mobi-notes-prompt",
+                           "tests/source083-qualification","tests/native-xiaomi-product/fixtures",
+                           "tests/integrated082-qualification","tests/mobi047-admission-diagnostics-082",
+                           "tests/native-public-initial-diagnostics","tests/native-calendar-same-date",
+                           "tests/native-public-preview-navigation","tests/exact-admission",
+                           "tests/final-public083-qualification"):
             paths.update(p for p in (ROOT/extra_root).rglob("*") if p.is_file()
                          and "__pycache__" not in p.parts and p.suffix!=".pyc")
         paths.add(ROOT/"tests/mobi047-prefill-profile/upstream-qwen35moe.cpp.inc")
@@ -289,7 +303,7 @@ def main():
             raise RuntimeError("Calendar shape must preserve the original session byte-for-byte")
         intent_source=source_dir/"NativeCalendarDateIntent.java"
         intent_original=intent_source.read_bytes()
-        intent_constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
+        intent_constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v3",ACTION="calendar.select_date";'
         if intent_original.splitlines().count(intent_constants)!=1:
             raise RuntimeError("Actual calendar schema/action constants differ")
         calendar_ports=out/"calendar-legacy-types";calendar_ports.mkdir()
@@ -994,9 +1008,11 @@ final class NativeCalendarDateIntent {
             "native/vlm-worker/native/generation-bridge.c",
             "tests/mobi047-installed-assets/run_host.py",
             "tests/mobi047-installed-assets/actual-native-metadata.json",
-            "tests/mobi047-control-pipe/DERIVATION.json")}
+            "tests/mobi047-control-pipe/DERIVATION.json",
+            "tests/native-mobi-task-deadline/source-splices.json",
+            "tests/native-mobi-task-deadline/admission-diagnostic-splices.json")}
         installed_inputs=installed.get("source_inputs",[])
-        if len(installed_inputs)!=6 or {row.get("path") for row in installed_inputs}!=installed_expected:
+        if len(installed_inputs)!=8 or {row.get("path") for row in installed_inputs}!=installed_expected:
             raise RuntimeError("Installed runtime metadata gate source closure differs")
         outer_inputs={row["path"]:row["sha256"] for row in report["source_inputs"]}
         for row in installed_inputs:
@@ -1060,6 +1076,183 @@ final class NativeCalendarDateIntent {
         report["native_xiaomi_detail_scroll_gate"]={"path":"native-xiaomi-detail-scroll/RESULT.json",
             "bytes":len(detail_raw),"sha256":hashlib.sha256(detail_raw).hexdigest(),"cases":34,
             "phone_operations":0,"synthetic_pixel_capture":True,"synthetic_lifecycle_authority":True,"business_verified":False}
+        run("native-calendar-source-admission",[sys.executable,"-B",ROOT/"tests/native-calendar-source-admission/run_host.py",
+            "--source",ROOT,"--output",out/"native-calendar-source-admission","--java-home",java_home,"--json-jar",json_jar])
+        admission_root=out/"native-calendar-source-admission"
+        admission_raw=(admission_root/"RESULT.json").read_bytes();admission=json.loads(admission_raw)
+        new_cases=admission.get("cases",{});prior_cases=admission.get("original_session_cases",{})
+        if (admission.get("schema")!="hepta.calendar081.source-admission-regression.v1"
+                or admission.get("all_pass") is not True or admission.get("original_reproduction") is not False
+                or admission.get("source_unchanged") is not True or admission.get("tools_unchanged") is not True
+                or admission.get("source")!=str(ROOT.resolve()) or admission.get("phone_operations")!=0
+                or admission.get("model_executions")!=0 or admission.get("android_inputs")!=0
+                or new_cases.get("all_pass") is not True or new_cases.get("cases")!=16 or new_cases.get("assertions")!=52
+                or new_cases.get("actual_LTC_waiter_router_adapter_and_fresh_producer") is not True
+                or new_cases.get("synthetic_pixel_graph_installation_native_return_and_lifecycle_authority") is not True
+                or new_cases.get("business_verified") is not False
+                or prior_cases.get("all_pass") is not True or prior_cases.get("cases")!=18 or prior_cases.get("assertions")!=102
+                or [r.get("name") for r in admission.get("stages",[])]!=["compile","admission","original-session"]
+                or any(r.get("exit_code")!=0 for r in admission["stages"])
+                or admission.get("source_inputs_before")!=admission.get("source_inputs_after")
+                or admission.get("tools_before")!=admission.get("tools_after")):
+            raise RuntimeError("Calendar initial source admission and later fresh-input gate differs")
+        for rows,key,count in ((new_cases,"case_results",16),(prior_cases,"results",18)):
+            values=rows.get(key,[])
+            if (len(values)!=count or len({v.get("name") for v in values})!=count
+                    or any(v.get("passed") is not True for v in values)):
+                raise RuntimeError("Calendar source-admission actual case closure differs")
+        for row in admission["source_inputs_before"]:
+            p=Path(row["path"]).resolve()
+            if ROOT.resolve() not in p.parents and admission_root.resolve() not in p.parents:
+                raise RuntimeError("Calendar source-admission source escaped exact current source/output")
+            data=p.read_bytes()
+            if len(data)!=row["bytes"] or hashlib.sha256(data).hexdigest()!=row["sha256"]:
+                raise RuntimeError("Calendar source-admission actual source changed")
+        for stage in admission["stages"]:
+            for key in ("stdout","stderr"):
+                row=stage[key];p=Path(row["path"]).resolve()
+                if admission_root.resolve() not in p.parents:
+                    raise RuntimeError("Calendar source-admission log escaped current output")
+                data=p.read_bytes()
+                if len(data)!=row["bytes"] or hashlib.sha256(data).hexdigest()!=row["sha256"]:
+                    raise RuntimeError("Calendar source-admission actual log changed")
+        report["calendar_source_admission_gate"]={"path":"native-calendar-source-admission/RESULT.json",
+            "bytes":len(admission_raw),"sha256":hashlib.sha256(admission_raw).hexdigest(),
+            "new_cases":16,"new_assertions":52,"original_session_cases":18,"original_session_assertions":102,
+            "initial_fresh_ms":2000,"action_ms":8000,"phone_operations":0,"business_verified":False}
+        run("xiaomi-home-ordinary-read",[sys.executable,"-B",ROOT/"tests/native-xiaomi-home-ordinary-read/run_host.py",
+            "--source",ROOT,"--output",out/"xiaomi-home-ordinary-read","--java-home",java_home,"--json-jar",json_jar])
+        ordinary_root=out/"xiaomi-home-ordinary-read"
+        ordinary_raw=(ordinary_root/"RESULT.json").read_bytes();ordinary=json.loads(ordinary_raw)
+        if (ordinary.get("schema")!="hepta.xiaomi-home-ordinary-read.host.v1" or ordinary.get("all_pass") is not True
+                or ordinary.get("inputs_unchanged") is not True or ordinary.get("tools_unchanged") is not True
+                or ordinary.get("case_count")!=49 or ordinary.get("assertions")!=962 or ordinary.get("phone_operations")!=0
+                or ordinary.get("android_execution") is not False or ordinary.get("model_executed") is not False
+                or ordinary.get("business_completion_verified") is not False
+                or ordinary.get("actual_phone_request_remains_failed") is not True or ordinary.get("actual_C_available") is not False
+                or ordinary.get("input_before")!=ordinary.get("input_after") or ordinary.get("tools_before")!=ordinary.get("tools_after")
+                or [r.get("name") for r in ordinary.get("stages",[])]!=["compile","actual-pair","original-initial-cases","ordinary-cases"]
+                or any(r.get("exit_code")!=0 for r in ordinary["stages"])):
+            raise RuntimeError("Xiaomi ordinary HOME current producer and original initial cases differ")
+        for rows in (ordinary["input_before"],ordinary["compiled_sources"]):
+            for row in rows:
+                q=Path(row["path"]).resolve()
+                if ROOT.resolve() not in q.parents and ordinary_root.resolve() not in q.parents:
+                    raise RuntimeError("Xiaomi ordinary HOME source escaped current source/output")
+                data=q.read_bytes()
+                if len(data)!=row["bytes"] or hashlib.sha256(data).hexdigest()!=row["sha256"]:
+                    raise RuntimeError("Xiaomi ordinary HOME current input changed")
+        for stage in ordinary["stages"]:
+            for key in ("stdout","stderr"):
+                row=stage[key];q=Path(row["path"]).resolve()
+                if ordinary_root.resolve() not in q.parents:raise RuntimeError("Xiaomi ordinary HOME log escaped output")
+                data=q.read_bytes()
+                if len(data)!=row["bytes"] or hashlib.sha256(data).hexdigest()!=row["sha256"]:
+                    raise RuntimeError("Xiaomi ordinary HOME log changed")
+        case_counts=[]
+        for key in ("actual_pair","initial_cases","ordinary_cases","extraction"):
+            row=ordinary[key];q=Path(row["path"]).resolve()
+            if ordinary_root.resolve() not in q.parents:raise RuntimeError("Xiaomi ordinary HOME evidence escaped output")
+            data=q.read_bytes()
+            if len(data)!=row["bytes"] or hashlib.sha256(data).hexdigest()!=row["sha256"]:
+                raise RuntimeError("Xiaomi ordinary HOME evidence changed")
+            obj=json.loads(data)
+            if key=="extraction":
+                producer=obj.get("actual_service",{});actual_service=ROOT/"src/org/trillionnium/hepta/local/HeptaAccessibilityService.java"
+                actual_bytes=actual_service.read_bytes()
+                if (producer.get("path")!=str(actual_service) or producer.get("bytes")!=len(actual_bytes)
+                        or producer.get("sha256")!=hashlib.sha256(actual_bytes).hexdigest()
+                        or obj.get("compiled_pure_sources_from_current_source") is not True
+                        or obj.get("post_persistence_C_is_explicit_host_input") is not True
+                        or len(obj.get("current_complete_members",[]))!=12 or len(obj.get("current_logic_splices",[]))!=5):
+                    raise RuntimeError("Xiaomi ordinary HOME must compile the exact current producer")
+            else:
+                if obj.get("all_pass") is not True:raise RuntimeError("Xiaomi ordinary HOME case result failed")
+                case_counts.append(obj["cases"])
+        if case_counts!=[1,26,22]:raise RuntimeError("Xiaomi ordinary HOME original/new cases differ")
+        report["xiaomi_home_ordinary_read_gate"]={"path":"xiaomi-home-ordinary-read/RESULT.json",
+            "bytes":len(ordinary_raw),"sha256":hashlib.sha256(ordinary_raw).hexdigest(),"cases":49,"assertions":962,
+            "actual_phone_request_remains_failed":True,"post_persistence_C_is_explicit_host_input":True,
+            "phone_operations":0,"business_verified":False}
+        run("mobi047-task-deadline",[sys.executable,"-B",ROOT/"tests/native-mobi-task-deadline/run_host.py",
+            "--source",ROOT,"--output",out/"mobi047-task-deadline","--java-home",java_home,"--json-jar",json_jar])
+        deadline_root=out/"mobi047-task-deadline"
+        deadline_raw=(deadline_root/"RESULT.json").read_bytes();deadline=json.loads(deadline_raw)
+        if (deadline.get("schema")!="hepta.mobi047.task-deadline-regression.v1" or deadline.get("all_pass") is not True
+                or deadline.get("inputs_unchanged") is not True or deadline.get("inputs_before")!=deadline.get("inputs_after")
+                or deadline.get("phone_operations")!=0 or deadline.get("native_process_launched") is not False
+                or deadline.get("native_model_executed") is not False or deadline.get("actual_native_RUN_sent") is not False
+                or deadline.get("actual080_third_cause_proven") is not False
+                or deadline.get("total_cases")!=24 or deadline.get("total_assertions")!=94
+                or [r.get("name") for r in deadline.get("commands",[])]!=["compile-current","original-lifecycle","deadline-current","compile-historical","original-race-reproduced"]
+                or any(r.get("exit_code")!=0 for r in deadline["commands"])):
+            raise RuntimeError("Mobi original task deadline and lifecycle gate differs")
+        permitted_tools={str(java_home/"bin/java"),str(java_home/"bin/javac"),str(json_jar)}
+        deadline_outer={row["path"]:row["sha256"] for row in report["source_inputs"]}
+        for row in deadline["inputs_before"]:
+            p=Path(row["path"]);data=p.read_bytes()
+            if (p.is_symlink() or p.resolve()!=p or
+                    ROOT not in p.parents and deadline_root not in p.parents and str(p) not in permitted_tools or
+                    len(data)!=row["bytes"] or hashlib.sha256(data).hexdigest()!=row["sha256"]):
+                raise RuntimeError("Mobi deadline actual input closure differs")
+            if ROOT in p.parents and deadline_outer.get(str(p.relative_to(ROOT)))!=row["sha256"]:
+                raise RuntimeError("Mobi deadline source input is outside the canonical input map")
+        for row in deadline["all_generated_class_files"]+[v for stage in deadline["commands"] for v in (stage["stdout"],stage["stderr"])]+[v["file"] for v in deadline["case_results"]]:
+            p=Path(row["path"]);data=p.read_bytes()
+            if (p.is_symlink() or p.resolve()!=p or deadline_root not in p.parents or
+                    len(data)!=row["bytes"] or hashlib.sha256(data).hexdigest()!=row["sha256"]):
+                raise RuntimeError("Mobi deadline actual generated output differs")
+        case_values=[json.loads(Path(r["file"]["path"]).read_bytes()) for r in deadline["case_results"]]
+        if ([len(v.get("cases",[])) for v in case_values]!=[12,11,1]
+                or any(v.get("all_pass") is not True for v in case_values)
+                or any(c.get("passed") is not True for v in case_values for c in v["cases"])):
+            raise RuntimeError("Mobi original/new actual case results differ")
+        report["mobi047_task_deadline_gate"]={"path":"mobi047-task-deadline/RESULT.json",
+            "bytes":len(deadline_raw),"sha256":hashlib.sha256(deadline_raw).hexdigest(),
+            "original_cases":12,"new_budget_cases":11,"original_race_cases":1,
+            "actual080_third_cause_proven":False,"phone_operations":0,"native_model_executed":False}
+        run("notes-fixed-intent-fresh",[sys.executable,"-B",ROOT/"tests/notes-fixed-intent-fresh/run_host.py",
+            "--source",ROOT,"--output",out/"notes-fixed-intent-fresh","--java-home",java_home])
+        report["notes_fixed_intent_fresh_gate"]=host_gate082.notes(ROOT,out,java_home,json_jar,report["source_inputs"])
+        run("native-calendar-crop-candidates",[sys.executable,"-B",ROOT/"tests/native-calendar-crop-candidates/run_host.py",
+            "--root",ROOT,"--out",out/"native-calendar-crop-candidates"])
+        report["native_calendar_crop_candidates_gate"]=host_gate083.calendar_crop_current(ROOT,out,java_home,json_jar,report["source_inputs"])
+        run("native-xiaomi-initial-census-diagnostics",[sys.executable,"-B",ROOT/"tests/native-xiaomi-initial-census-diagnostics/run_host.py",
+            "--source",ROOT,"--output",out/"native-xiaomi-initial-census-diagnostics","--java-home",java_home,"--json-jar",json_jar])
+        report["xiaomi_initial_census_diagnostics_gate"]=host_gate082.initial_diagnostics(ROOT,out,java_home,json_jar,report["source_inputs"])
+        # Four current083 gates follow every original ordered082 member.
+        run("native-xiaomi-preview-navigation",[sys.executable,"-B",ROOT/"tests/native-xiaomi-preview-navigation/run_host.py",
+            "--source",ROOT,"--output",out/"native-xiaomi-preview-navigation","--java-home",java_home,"--json-jar",json_jar])
+        report["native_xiaomi_preview_navigation_gate"]=host_gate083.shopping(ROOT,out,java_home,json_jar,report["source_inputs"])
+        run("native-calendar-final-input",[sys.executable,"-B",ROOT/"tests/native-calendar-final-input/run_host.py",
+            "--source",ROOT,"--output",out/"native-calendar-final-input","--java-home",java_home,"--json-jar",json_jar],timeout=720)
+        report["native_calendar_final_input_gate"]=host_gate083.calendar(ROOT,out,java_home,json_jar,report["source_inputs"])
+        run("xiaomi-home-initial-sampling",[sys.executable,"-B",ROOT/"tests/native-xiaomi-home-initial-sampling/run_host.py",
+            "--source",ROOT,"--output",out/"xiaomi-home-initial-sampling","--java-home",java_home,"--json-jar",json_jar])
+        report["xiaomi_home_initial_sampling_gate"]=host_gate083.initial_home(ROOT,out,java_home,json_jar,report["source_inputs"])
+        run("mobi-notes-prompt",[sys.executable,"-B",ROOT/"tests/mobi-notes-prompt/run_host.py",
+            "--source",ROOT,"--output",out/"mobi-notes-prompt","--java-home",java_home,"--json-jar",json_jar,
+            "--baseline-source",host_gate083.BASE_SOURCE,"--fixture-result",out/"task-completion/RESULT.json"])
+        report["mobi_notes_prompt_gate"]=host_gate083.notes_prompt(ROOT,out,java_home,json_jar,report["source_inputs"])
+        host_gate083.require_check_order(report["checks"])
+        # All original172 ran above; append the four final-source gates without replacing any predecessor.
+        run("mobi047-admission-diagnostics",[sys.executable,"-B",ROOT/"tests/mobi047-admission-diagnostics-082/run_host.py",
+            "--source",ROOT,"--output",out/"mobi047-admission-diagnostics","--java-home",java_home,"--json-jar",json_jar])
+        report["mobi047_admission_diagnostics_gate"]=host_gate082.mobi_admission(ROOT,out,java_home,json_jar,report["source_inputs"])
+        run("native-public-preview-navigation",[sys.executable,"-B",ROOT/"tests/native-public-preview-navigation/run_host.py",
+            "--source",ROOT,"--output",out/"native-public-preview-navigation","--seed",host_gate_final083.PUBLIC_SEED,
+            "--splices",ROOT/"tests/native-public-preview-navigation/FINAL-PRODUCTION-SPLICES.json"])
+        report["native_public_preview_navigation_gate"]=host_gate_final083.public_preview(ROOT,out,java_home,json_jar,report["source_inputs"])
+        run("native-calendar-same-date",[sys.executable,"-B",ROOT/"tests/native-calendar-same-date/run_host.py",
+            "--source",ROOT,"--output",out/"native-calendar-same-date","--java-home",java_home,"--json-jar",json_jar])
+        report["native_calendar_same_date_gate"]=host_gate_final083.same_date(ROOT,out,java_home,json_jar,report["source_inputs"])
+        logging_baseline=host_gate_final083.prepare_logging_baseline(ROOT,out)
+        report["public_initial_diagnostic_counterfactual"]=host_gate_final083.record(logging_baseline)
+        run("native-public-initial-diagnostics",[sys.executable,"-B",ROOT/"tests/native-public-initial-diagnostics/run_host.py",
+            "--source",ROOT,"--output",out/"native-public-initial-diagnostics",
+            "--compile-seed",host_gate_final083.DIAGNOSTIC_SEED,"--baseline-service",logging_baseline])
+        report["native_public_initial_diagnostics_gate"]=host_gate_final083.public_diagnostics(ROOT,out,java_home,json_jar,report["source_inputs"])
+        host_gate_final083.require_check_order(report["checks"])
         if json_jar.read_bytes()!=json_bytes: raise RuntimeError("Host JSON dependency changed during checks")
         if all_inputs()!=report["source_inputs"]: raise RuntimeError("Source changed during host checks")
         report["all_pass"]=True

@@ -99,6 +99,10 @@ public final class Mobi047InferenceAdapter implements LocalInference {
         OwnedWorkerCancellation cancellation;OwnedGenerationScope scope;OwnedGenerationScope.Cleanup generationCleanup;
         Parent parent;WorkerGenerationProof.Identity identity;Mobi047Contract.Task protocol;
         Stamp pending,identityStamp,nativeTerminal,nativeMemory,controlTrace,workerTerminal,aggregate;
+        // Diagnostic evidence cannot admit a request or determine cleanup validity.
+        boolean admissionDiagnosticAttempted;
+        Stamp admissionRefusal;
+        Map<String,Object> admissionPublicationFailure;
         File runner,stderr;boolean reserved,retired,cleanupAttempted,directExit,cleanupKnown,nativeTerminalValid;
         Integer exit;long taskDeadlineElapsed,finishSubmitted,finishDeadline;int accepted;
         String ownerSha,backgroundGeneration,leaseSha;int displayId;
@@ -122,6 +126,14 @@ public final class Mobi047InferenceAdapter implements LocalInference {
             this.grammarBytes=grammar.text.getBytes(StandardCharsets.UTF_8);this.maximum=maximum;this.callback=callback;
             sequence=task.rounds.size()+1;submitted=System.nanoTime();deadline=submitted+TimeUnit.MILLISECONDS.toNanos(timeout);
             directory=new File(new File(task.directory,"requests"),id);
+        }
+        long remainingBeforeRun()throws IOException{
+            // Preserve both clocks: the per-request monotonic bound and the
+            // immutable controller task deadline. Queue/preparation time is spent.
+            long remaining=Math.min(TimeUnit.NANOSECONDS.toMillis(deadline-System.nanoTime()),
+                    observation.taskDeadlineElapsedMillis-SystemClock.elapsedRealtime());
+            need(remaining>0,"request/task budget exhausted before RUN");
+            return remaining;
         }
     }
     public Mobi047InferenceAdapter(Context context,LocalModelEngine engine){
@@ -164,19 +176,36 @@ public final class Mobi047InferenceAdapter implements LocalInference {
         Mobi047Contract.text(original,256*1024);Mobi047Contract.text(instruction,128*1024);
         final Task value=task;final Round round;
         if(value==null)throw new IllegalStateException("Mobi task has not reserved the shared process slot");
+        String admissionStage="current_observation";long deadlineCheckedElapsed=0;
         try{
             observation.requireCurrent();
             synchronized(value){
+                admissionStage="task_state";
                 need(task==value&&!value.ending&&!value.failed&&!value.publicationFailed&&value.current==null
                         &&value.lease.current()&&!value.lease.isCancellationRequested()&&value.rounds.size()<Mobi047Contract.MAX_REQUESTS,
                         "Mobi task is retired or has an overlapping request");
+                admissionStage="original_binding";
                 bind(value,observation,grammar);
-                need(timeout<=observation.taskDeadlineElapsedMillis-SystemClock.elapsedRealtime(),"request exceeds original task deadline");
-                round=new Round(value,observation,grammar,original,instruction,maximum,timeout,callback);
+                admissionStage="original_task_deadline";deadlineCheckedElapsed=SystemClock.elapsedRealtime();
+                // The controller sampled this relative budget before copying and
+                // binding the full prompt. Resample inside its original absolute deadline.
+                long remaining=observation.taskDeadlineElapsedMillis-deadlineCheckedElapsed;
+                long admittedTimeout=Math.min(timeout,remaining);
+                need(admittedTimeout>=1000,"original task budget exhausted before request admission");
+                admissionStage="round_construction";
+                round=new Round(value,observation,grammar,original,instruction,maximum,admittedTimeout,callback);
+                admissionStage="request_identity";
                 need(!round.id.equals(value.taskId)&&!round.id.equals(value.generation)&&!round.id.equals(value.token),"request identity collided");
+                admissionStage="round_publication";
                 value.current=round;value.rounds.add(round);
             }
-        }catch(Exception refused){value.failed=true;value.lease.cancel();throw new IllegalStateException("Mobi request admission refused",refused);}
+        }catch(Exception refused){
+            value.failed=true;value.lease.cancel();
+            // The original failure/cancellation happens first. Diagnostic IO cannot
+            // replace its cause, submit a request, or reclassify an older failure.
+            recordAdmissionRefusal(value,observation,maximum,timeout,admissionStage,deadlineCheckedElapsed,refused);
+            throw new IllegalStateException("Mobi request admission refused",refused);
+        }
         try{engine.submitTaskExternal(value.lease,new Runnable(){public void run(){execute(round);}});}
         catch(RuntimeException rejected){
             synchronized(value){round.finished=true;value.failed=true;if(value.current==round)value.current=null;}
@@ -186,6 +215,81 @@ public final class Mobi047InferenceAdapter implements LocalInference {
             callback.onFailure("Mobi executor rejected original request",value.process==null&&!value.reserved);
         }
         return new Handle(){public void cancel(){value.beginFinish();value.lease.cancel();Mobi047ProcessSession s=value.session;if(s!=null)s.cancel();}};
+    }
+    /** One create-only private receipt for the first refusal in this task. This is
+     * deliberately not a native request receipt: admission failed before submit. */
+    private void recordAdmissionRefusal(Task value,CurrentObservation proposed,int maximum,long timeout,
+            String stage,long deadlineCheckedElapsed,Exception refused){
+        synchronized(value){
+            if(value.admissionDiagnosticAttempted)return;
+            value.admissionDiagnosticAttempted=true;
+            try{
+                Map<String,Object> row=base(value,"hepta.mobi047.request-admission-refusal.v1");
+                row.put("stage",stage);row.put("caught_elapsed_ms",SystemClock.elapsedRealtime());
+                row.put("deadline_check_elapsed_ms",deadlineCheckedElapsed==0?null:Long.valueOf(deadlineCheckedElapsed));
+                row.put("request_timeout_ms",timeout);row.put("maximum_output_tokens",maximum);
+                row.put("proposed_task_id",proposed.taskId);row.put("proposed_owner_sha256",proposed.ownerSha256);
+                row.put("proposed_observation_id",proposed.observationId);row.put("proposed_observation_sha256",proposed.observationSha256);
+                row.put("proposed_display_id",proposed.displayId);row.put("proposed_background_generation",proposed.backgroundGeneration);
+                row.put("proposed_display_lease_sha256",proposed.displayLeaseSha256);
+                row.put("proposed_task_deadline_elapsed_ms",proposed.taskDeadlineElapsedMillis);
+                row.put("remaining_at_deadline_check_ms",deadlineCheckedElapsed==0?null:
+                        Long.valueOf(proposed.taskDeadlineElapsedMillis-deadlineCheckedElapsed));
+                row.put("proposed_binding_independently_revalidated_here",false);
+                row.put("existing_round_count",value.rounds.size());row.put("previously_accepted_requests",value.accepted);
+                row.put("existing_current_request_id",value.current==null?null:value.current.id);
+                row.put("worker_process_already_started",value.process!=null);
+                row.put("task_failed_after_refusal",value.failed);row.put("lease_cancelled_after_refusal",value.lease.isCancellationRequested());
+                row.put("exception",admissionException(refused));
+                row.put("new_request_submitted",false);row.put("diagnostics_only",true);
+                row.put("native_request_receipt",false);row.put("action_authorized",false);
+                row.put("native_inference_verified",false);row.put("business_completion_verified",false);
+                row.put("automatic_retry",false);row.put("historical_failures_reclassified",false);
+                value.admissionRefusal=write(new File(value.taskDirectory,"mobi047-admission-refusal.json"),json(row));
+            }catch(Exception unrecorded){
+                value.admissionPublicationFailure=admissionException(unrecorded);
+                refused.addSuppressed(unrecorded);
+            }
+        }
+    }
+    /** Bounded cause chain with explicit truncation. A digest preserves the full
+     * original UTF-8 message identity without persisting arbitrarily large text. */
+    private static Map<String,Object> admissionException(Throwable failure){
+        List<Map<String,Object>> causes=new ArrayList<Map<String,Object>>();
+        Set<Throwable> seen=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Throwable,Boolean>());
+        Throwable current=failure;boolean cycle=false;
+        while(current!=null&&causes.size()<8){
+            if(!seen.add(current)){cycle=true;break;}
+            Map<String,Object> cause=new LinkedHashMap<String,Object>();String message=current.getMessage();
+            cause.put("class",current.getClass().getName());
+            if(message==null){cause.put("message",null);cause.put("message_utf8_bytes",null);cause.put("message_sha256",null);
+                cause.put("message_truncated",false);}
+            else{
+                byte[] raw=message.getBytes(StandardCharsets.UTF_8);int count=message.codePointCount(0,message.length());
+                cause.put("message",count<=512?message:message.substring(0,message.offsetByCodePoints(0,512)));
+                cause.put("message_utf8_bytes",raw.length);cause.put("message_sha256",Mobi047Contract.hash(raw));
+                cause.put("message_truncated",count>512);
+            }
+            causes.add(cause);current=current.getCause();
+        }
+        Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("causes",causes);
+        out.put("cause_chain_complete",current==null);out.put("cause_cycle_detected",cycle);
+        out.put("cause_chain_limit",8);return out;
+    }
+    /** Re-read the original private diagnostic, but do not turn a diagnostic
+     * publication failure into a different worker/cleanup result. */
+    private static Map<String,Object> admissionReference(Task value){
+        synchronized(value){
+            if(!value.admissionDiagnosticAttempted)return null;
+            Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("diagnostics_only",true);
+            out.put("publication_attempted",true);out.put("receipt",null);out.put("receipt_unchanged",false);
+            out.put("publication_failure",value.admissionPublicationFailure);
+            if(value.admissionRefusal!=null){
+                try{value.admissionRefusal.verify();out.put("receipt",value.admissionRefusal.ref());out.put("receipt_unchanged",true);}
+                catch(Exception changed){out.put("verification_failure",admissionException(changed));}
+            }
+            out.put("controls_native_contract_validity",false);out.put("controls_cleanup_known",false);return out;
+        }
     }
     private static void bind(Task task,CurrentObservation observation,DecisionGrammar grammar)throws Exception{
         need(task.taskId.equals(observation.taskId)&&grammar.authorization!=null&&task.taskId.equals(grammar.authorization.taskId)
@@ -230,7 +334,7 @@ public final class Mobi047InferenceAdapter implements LocalInference {
             round.inputs.add(write(new File(round.directory,"app-pending.json"),json(pending)));
             if(value.session==null)launch(round);
             current(round);value.parent.verify();verifyAssets(value);memory(value,"before_run",Mobi047Pins.RUNTIME_AVAILABLE_BYTES);
-            long remaining=TimeUnit.NANOSECONDS.toMillis(round.deadline-System.nanoTime());need(remaining>0,"request budget exhausted before RUN");
+            long remaining=round.remainingBeforeRun();
             round.request=new Mobi047Contract.Request(value.protocol,round.id,round.sequence,round.observation.observationSha256,
                     round.prompt,round.system,round.grammarBytes,round.maximum,Math.min(600000,remaining));
             round.inputs.add(write(new File(round.directory,"app-run.json"),Mobi047Contract.json(round.request.message())));
@@ -469,6 +573,8 @@ public final class Mobi047InferenceAdapter implements LocalInference {
             aggregate.put("cleanup_known",known);aggregate.put("native_contract_valid",valid);aggregate.put("business_completion_verified",false);
             aggregate.put("external_model_used",false);aggregate.put("automatic_retry",false);aggregate.put("automatic_restart",false);
             aggregate.put("cross_task_reuse",false);aggregate.put("full_ram_peak_measured",false);
+            Map<String,Object> admission=admissionReference(value);
+            if(admission!=null)aggregate.put("request_admission_refusal",admission);
             aggregate.put("finisher_submitted_monotonic_ns",value.finishSubmitted);aggregate.put("finisher_deadline_monotonic_ns",value.finishDeadline);
             value.aggregate=write(new File(value.directory,"mobi047-task-terminal.json"),json(aggregate));
             synchronized(value){

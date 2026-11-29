@@ -86,6 +86,44 @@ public final class RuntimeInferenceAdapter implements LocalInference {
     synchronized CalendarModelBinding bindCalendarModel(String taskId,LocalRuntimeConfig config){
         return new CalendarModelBinding(requireCalendarTask(taskId,config));
     }
+    /** Read-only continuity of a runtime reserved before the original Notes
+     * model request. This grants no tool, payload, target or Android effect. */
+    final class NotesModelBinding {
+        private final Binding original;
+        private NotesModelBinding(Binding original){this.original=original;}
+        void requireCurrent(String taskId,LocalRuntimeConfig config)throws Exception{
+            synchronized(RuntimeInferenceAdapter.this){
+                if(requireNotesTask(taskId,config)!=original)
+                    throw new IllegalStateException("Notes runtime task binding changed");
+            }
+            original.runtime.source.unchanged();
+            synchronized(RuntimeInferenceAdapter.this){
+                if(requireNotesTask(taskId,config)!=original)
+                    throw new IllegalStateException("Notes runtime changed during source verification");
+            }
+        }
+        java.util.Map<String,Object> evidence(){
+            java.util.Map<String,Object> out=new java.util.LinkedHashMap<String,Object>();
+            LocalRuntimeConfig config=original.runtime.configuration();
+            out.put("runtime_generation",original.runtime.id);
+            out.put("runtime_config_sha256",original.runtime.source.sha());
+            out.put("model_profile",config.profile.id);out.put("compute",config.compute);
+            out.put("context_tokens",config.contextTokens);out.put("threads",config.threads);
+            out.put("visual_observation_only",config.visualObservationOnly);
+            return out;
+        }
+    }
+    private Binding requireNotesTask(String taskId,LocalRuntimeConfig config){
+        Binding value=current();
+        if(!value.taskId.equals(taskId)||value.runtime.configuration()!=config
+                ||config.profile.visual()||config.visualObservationOnly||value.runtime.source==null
+                ||value.delegate.configuration()!=config||!value.delegate.modelOutputDispatchAllowed())
+            throw new IllegalStateException("same reserved text task runtime required for Notes");
+        return value;
+    }
+    synchronized NotesModelBinding bindNotesModel(String taskId,LocalRuntimeConfig config){
+        return new NotesModelBinding(requireNotesTask(taskId,config));
+    }
     @Override public void cancelTask(){
         Binding value=binding;if(value!=null)value.delegate.cancelTask();
     }

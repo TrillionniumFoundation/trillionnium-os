@@ -12,18 +12,25 @@ import java.util.TreeSet;
  * visual grounding claim, not an observed AX day cell.
  */
 final class NativeCalendarDateIntent {
-    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";
+    static final String SCHEMA="hepta.native-calendar-select-date.v3",ACTION="calendar.select_date";
+    static final String GRID_ACTION="calendar.read_days",GRID_SCHEMA="hepta.native-calendar-grid-read.v1";
+    private static final Set<String> GRID_KEYS=Collections.unmodifiableSet(new TreeSet<String>(Arrays.asList(
+            "reason","action","observation_id","package","goal_sha256","screen_sha256","visible_days")));
     private static final Set<String> KEYS=Collections.unmodifiableSet(new TreeSet<String>(Arrays.asList(
             "reason","action","observation_id","package","goal_sha256","date","screen_sha256","left","top","right","bottom")));
     final String reason,observationId,packageName,goalSha256,date,pngSha256;
     final Rect cell,modelCell;
-    final String projectionSha256;
-    private NativeCalendarDateIntent(Map<String,Object> f,Rect cell,Rect modelCell,String projectionSha256){
+    final String projectionSha256,modelVisibleDays;
+    final Integer modelTargetIndex;
+    private NativeCalendarDateIntent(Map<String,Object> f,Rect cell,Rect modelCell,String projectionSha256,
+            String visibleDays,Integer targetIndex){
         reason=(String)f.get("reason");observationId=(String)f.get("observation_id");packageName=(String)f.get("package");
         goalSha256=(String)f.get("goal_sha256");date=(String)f.get("date");pngSha256=(String)f.get("screen_sha256");this.cell=cell;this.modelCell=modelCell;this.projectionSha256=projectionSha256;
+        modelVisibleDays=visibleDays;modelTargetIndex=targetIndex;
     }
     static NativeCalendarDateIntent parse(String raw,NativeCalendarDateEnvelope expected)throws ActionDecision.InvalidActionException{
         Map<String,Object> f=ActionDecision.strictFields(raw);
+        if(expected!=null&&expected.projection!=null)return parseGrid(f,expected);
         need(expected!=null&&f.keySet().equals(KEYS),"exact calendar select-date fields required");
         for(String k:Arrays.asList("reason","action","observation_id","package","goal_sha256","date","screen_sha256"))
             need(f.get(k) instanceof String,"calendar string type differs: "+k);
@@ -41,13 +48,44 @@ final class NativeCalendarDateIntent {
         need(expected.monthRegion.contains(cell),"one cell rectangle must be entirely within the actually observed target-month region");
         need((long)(cell.right-cell.left)*7<=expected.monthRegion.right-expected.monthRegion.left,
                 "whole-month and whole-row rectangles are not one date cell");
-        return new NativeCalendarDateIntent(f,cell,modelCell,expected.projection==null?null:expected.projection.projectionSha256);
+        return new NativeCalendarDateIntent(f,cell,modelCell,null,null,null);
+    }
+    /** The image model transcribes all observed slots without seeing the
+     * private requested day. No model-supplied rectangle or forced date echo
+     * selects the first grammar alternative. The transcribed day remains an
+     * untrusted image claim; only a later actual FORM can verify selection. */
+    private static NativeCalendarDateIntent parseGrid(Map<String,Object> f,NativeCalendarDateEnvelope expected)
+            throws ActionDecision.InvalidActionException{
+        need(f.keySet().equals(GRID_KEYS),"exact calendar visible-day transcription fields required");
+        for(String k:GRID_KEYS)need(f.get(k) instanceof String,"calendar grid string type differs: "+k);
+        String why=(String)f.get("reason");
+        need(!why.isEmpty()&&why.codePointCount(0,why.length())<=96,"reason must contain 1..96 Unicode code points");
+        need(GRID_ACTION.equals(f.get("action"))&&expected.facts.observationId.equals(f.get("observation_id"))
+                &&NativeAppGoal.CTRIP_PACKAGE.equals(f.get("package"))
+                &&expected.goal.contractSha256.equals(f.get("goal_sha256"))
+                &&expected.pngSha256.equals(f.get("screen_sha256")),
+                "visible-day transcription is not bound to the original goal and pixel observation");
+        String days=(String)f.get("visible_days");int index;Rect modelCell,cell;
+        try{
+            index=expected.projection.transcribedTargetIndex(days,expected.goal.departureDate.getDayOfMonth());
+            modelCell=expected.projection.modelCellCandidates().get(index);
+            cell=expected.projection.toScreen(modelCell);
+        }catch(IllegalArgumentException invalid){throw new ActionDecision.InvalidActionException(invalid.getMessage());}
+        need(expected.monthRegion.contains(cell),"transcribed target slot left the actually observed month region");
+        Map<String,Object> privateFields=new LinkedHashMap<String,Object>(f);
+        privateFields.put("date",expected.goal.departureDate.toString());
+        return new NativeCalendarDateIntent(privateFields,cell,modelCell,expected.projection.projectionSha256,days,Integer.valueOf(index));
     }
     Map<String,Object> evidence(){Map<String,Object> e=new LinkedHashMap<String,Object>();e.put("schema",SCHEMA);e.put("action",ACTION);
         e.put("observation_id",observationId);e.put("package",packageName);e.put("goal_sha256",goalSha256);e.put("date",date);
         e.put("screen_sha256",pngSha256);e.put("cell",cell.evidence());e.put("reason",reason);
         e.put("model_cell",modelCell.evidence());e.put("coordinate_space","model_image_pixels");
         e.put("model_projection_sha256",projectionSha256);e.put("observed_week_row_and_column_verified",projectionSha256!=null);
+        if(modelVisibleDays!=null){
+            e.put("model_action",GRID_ACTION);e.put("model_visible_days",modelVisibleDays);
+            e.put("model_target_candidate_index",modelTargetIndex);e.put("target_date_from_private_goal",true);
+            e.put("visible_day_semantics_independently_verified",false);
+        }
         e.put("cell_is_model_grounding_claim",true);e.put("grants_dispatch_authority",false);return NativeAppEvidence.immutableMap(e);}
     static final class Rect {
         final int left,top,right,bottom;

@@ -34,7 +34,7 @@ def main():
     # This old pure Owner grammar gate has no Android NativeAppSession.
     # Only supply the new Calendar type shape: all constructors/endpoints refuse.
     # The actual MobiMindContract and Pins above remain production compiler inputs.
-    constants='    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
+    constants='    static final String SCHEMA="hepta.native-calendar-select-date.v3",ACTION="calendar.select_date";'
     intent_source=source/'src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java'
     if intent_source.read_text().splitlines().count(constants)!=1:
         raise RuntimeError('Actual calendar schema/action constants differ')

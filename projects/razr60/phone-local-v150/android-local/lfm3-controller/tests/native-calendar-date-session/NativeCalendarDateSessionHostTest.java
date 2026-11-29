@@ -159,7 +159,7 @@ public final class NativeCalendarDateSessionHostTest {
         one("same_value_new_runtime_configuration_object_refused",()->{Env e=new Env();NativeAppSession.CalendarOffer offer=e.offer();e.model.config=gui();reject(()->offer.grammar());});
         one("installation_rechecked_before_model_grammar",()->{Env e=new Env();NativeAppSession.CalendarOffer offer=e.offer();int before=e.installationChecks;e.installation=false;
             reject(()->offer.grammar());check(e.installationChecks>before,"actual installation callback invoked");});
-        one("model_admission_stale_deadline_and_backward_clock_refused",()->{Env e=new Env();NativeAppSession.CalendarOffer offer=e.offer();e.clock.now=START+2201;reject(()->offer.grammar());
+        one("initial_model_admission_stale_deadline_and_backward_clock_refused",()->{Env e=new Env();e.clock.now=START+2201;reject(()->e.offer());
             Env d=new Env();reject(()->d.session.offerCalendarDate(d.envelope,d.model,d.clock,d.clock.now));
             Env back=new Env();NativeAppSession.CalendarOffer own=back.offer();back.clock.now=START+199;reject(()->own.grammar());});
         one("session_and_actual_gate_retirement_close_admission",()->{Env e=new Env();NativeAppSession.CalendarOffer offer=e.offer();e.session.retire();reject(()->offer.grammar());check(offer.closed(),"session close cascades");

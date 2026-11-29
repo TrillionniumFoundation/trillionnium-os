@@ -142,6 +142,18 @@ final class BackgroundSession {
             return target;
         }
         @Override public BackgroundTaskTarget executionTarget(){return taskTarget;}
+        @Override public NativeAppGoal.PublicPreviewNavigation publicPreviewNavigation(){
+            if(!independentProfileDisplay||independentPersonalDisplay||taskTarget==null||profileTarget==null
+                    ||taskTarget.profileTarget!=profileTarget||!taskTarget.explicitSelection||taskTarget.webHelper()
+                    ||!NativeAppGoal.XIAOMI_PACKAGE.equals(initialPackage)||allowedPackages.size()!=1
+                    ||!allowedPackages.contains(initialPackage)||taskTarget.nativeGoal==null
+                    ||profileTarget.profile.userId!=10||profileTarget.profile.serial!=10L
+                    ||profileTarget.profile.parentUserId!=0)return null;
+            NativeAppGoal goal=taskTarget.nativeGoal;
+            if(goal.publicPreviewNavigation==null)return null;
+            goal.publicPreviewNavigation.requireGoal(goal);
+            return goal.publicPreviewNavigation;
+        }
         void requireImmutableTarget(String owner){
             BackgroundTaskTarget target=requireExplicit(taskTarget);target.requireOwner(owner);
             if(!initialPackage.equals(target.packageName)

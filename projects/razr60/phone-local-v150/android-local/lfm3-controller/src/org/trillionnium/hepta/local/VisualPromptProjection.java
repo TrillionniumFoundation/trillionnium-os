@@ -27,6 +27,7 @@ public final class VisualPromptProjection {
             "fixed_intent_tools仅本轮可用入口：notes.create(text)一次提交OWNER完整正文，不传title；web.search(query)一次提交查询词。每入口本任务仅一次，从列表消失就不能重试。launch_accepted不是已保存/找到结果，draft_opened/search_opened仍待观察。notes.create的owner_bound_execution_mode=create_then_bounded_save_list_reopen_tool_children表示父调用后控制器按原授权有限保存、查找唯一正文条目并重开核对；这些是tool_child，不是你的额外动作，证据不全不会宣称完成。其他模式继续观察，查询必须读取真实结果。\n"+
             "task_phase只收紧原授权；新建笔记不能改旧笔记，本任务notes.create及正文观察成立后才能离开编辑器。固定入口已有完整正文，不再type/submit覆盖。next_goal须由你选择工具实现，阶段名称和back接受不是保存证明。启动可能恢复子页，可据当前页面back，不为重试打开无关应用。查询词或结果同名不等于进入目标页；需要进入就点击结果并再观察。\n"+
             "全部目标按原顺序、动作链和当前结果共同支持才done success；status仅选completion.allowed_done_statuses，空集合不能done，受阻选允许的非success并说明真实阻碍。success_done_allowed只是权限；最终仍须观察与清理验证。done必须同时含status、summary；wait不表示完成或停留。禁止额外字段、密码输入、代码或网络命令。\n";
+    public static final String NOTES_SCHEMA="hepta.notes-model-metadata-projection.v1";
     public static final String NATIVE_SCHEMA="hepta.native-model-metadata-projection.v1";
     /** Native text-only guidance; no controller action or new capability is created. */
     public static final String NATIVE_SYSTEM=

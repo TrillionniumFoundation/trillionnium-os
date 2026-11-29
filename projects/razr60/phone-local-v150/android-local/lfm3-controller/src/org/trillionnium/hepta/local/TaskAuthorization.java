@@ -21,6 +21,7 @@ import org.trillionnium.hepta.local.web.WebShoppingGoal;
 public final class TaskAuthorization {
     public static final String SCHEMA="hepta.owner-task-authorization.v1";
     public static final String PARSER="hepta.owner-tool-clauses.zh.v4-fixed-intents";
+    static final String PUBLIC_PREVIEW_NAVIGATION_RULE="native_public_preview_navigation.v1";
     public static final String NATURAL_FLIGHT_RULE="natural_public_flight_tool_ceiling.v1";
     public static final String NATURAL_SHOPPING_RULE="natural_public_product_tool_ceiling.v1";
     public static final String EXPLICIT_SHOPPING_RULE="explicit_public_product_tool_ceiling.v1";
@@ -87,6 +88,7 @@ public final class TaskAuthorization {
         if(rules.contains(NATURAL_FLIGHT_RULE))parser+="+natural-flight-ceiling.v1";
         if(rules.contains(NATURAL_SHOPPING_RULE))parser+="+natural-product-ceiling.v1";
         if(rules.contains(EXPLICIT_SHOPPING_RULE))parser+="+explicit-product-ceiling.v1";
+        if(rules.contains(PUBLIC_PREVIEW_NAVIGATION_RULE))parser+="+native-public-preview-navigation.v1";
         if(executionTarget!=null&&!executionTarget.webHelper())parser+="+explicit-app-selection.v1";
         parserVersion=parser;
         // Length-delimited fields bind exact UTF-8, including the optional query.
@@ -176,12 +178,45 @@ public final class TaskAuthorization {
         }
         if(target.nativeGoal!=null){
             target.nativeGoal.requireBinding(immutableOwner,target.packageName);
-            narrowed.retainAll(target.nativeGoal.toolCeiling);nextRules.add("native_app_tool_ceiling.v1");
+            Set<String> ceiling=target.nativeGoal.toolCeiling;
+            NativeAppGoal.PublicPreviewNavigation capability=target.nativeGoal.publicPreviewNavigation;
+            if(capability!=null){
+                capability.requireGoal(target.nativeGoal);
+                if(publicPreviewTarget(selection,target,target.nativeGoal))nextRules.add(PUBLIC_PREVIEW_NAVIGATION_RULE);
+                else ceiling=capability.priorTools();
+            }
+            // Always intersect the original OWNER parser result; never add a tool after narrowing.
+            narrowed.retainAll(ceiling);nextRules.add("native_app_tool_ceiling.v1");
         }
         if(requireFindAppBeforeOpen)require(narrowed.contains("find_app")&&narrowed.contains("open"),"原生目的与查找前置冲突");
         TaskAuthorization bound=new TaskAuthorization(immutableOwner,narrowed,requireFindAppBeforeOpen,findQuery,nextRules,selection);
         require(bound.executionTarget==target&&selection.executionTarget()==target,"执行目标在绑定期间被替换");
         return bound;
+    }
+    private static boolean publicPreviewTarget(BackgroundTaskTarget.SelectionBinding selection,
+            BackgroundTaskTarget target,NativeAppGoal goal){
+        return selection!=null&&target!=null&&goal!=null&&goal.publicPreviewNavigation!=null
+                &&selection.executionTarget()==target&&selection.publicPreviewNavigation()==goal.publicPreviewNavigation
+                &&target.nativeGoal==goal&&target.explicitSelection&&!target.webHelper()
+                &&BackgroundTaskTarget.NATIVE_APP.equals(target.route)
+                &&target.effectivePackages.size()==1&&target.effectivePackages.contains(NativeAppGoal.XIAOMI_PACKAGE)
+                &&NativeAppGoal.XIAOMI_PACKAGE.equals(target.packageName)
+                &&target.profileTarget!=null&&NativeAppGoal.XIAOMI_PACKAGE.equals(target.profileTarget.packageName)
+                &&target.profileTarget.profile.userId==10&&target.profileTarget.profile.serial==10L
+                &&target.profileTarget.profile.parentUserId==0
+                &&target.ownerSha256.equals(goal.ownerSha256);
+    }
+    NativeAppGoal.PublicPreviewNavigation requirePublicPreviewNavigation(
+            BackgroundTaskTarget.SelectionBinding selection,NativeAppGoal goal){
+        requireExecutionSelection(selection);
+        BackgroundTaskTarget target=selection.executionTarget();
+        require(publicPreviewTarget(selection,target,goal)&&rules.contains(PUBLIC_PREVIEW_NAVIGATION_RULE),
+                "public preview requires its original independently selected managed target");
+        NativeAppGoal.PublicPreviewNavigation capability=goal.publicPreviewNavigation;
+        capability.requireGoal(goal);goal.requireBinding(immutableOwner,target.packageName);
+        require(allowedTools.contains("click")&&allowedTools.contains("scroll"),
+                "public preview cannot bypass original tool restrictions");
+        return capability;
     }
     void requireExecutionSelection(BackgroundTaskTarget.SelectionBinding selection){
         require(selection!=null&&executionSelection==selection&&executionTarget!=null
@@ -349,6 +384,13 @@ public final class TaskAuthorization {
             proof.put("action","native.open_search");proof.put("source_tool_permission","click");proof.put("mapping","same_explicit_native_read_only_search_navigation.v1");
             proof.put("observation_id",observationId);proof.put("role_id",roleId);proof.put("target_package",goal.packageName);
             proof.put("allowed",true);proof.put("generic_action_authority",false);lastCheck=Collections.unmodifiableMap(proof);
+        }
+        synchronized NativeAppGoal.PublicPreviewNavigation requireNativePreviewNavigation(
+                BackgroundTaskTarget.SelectionBinding selection,NativeAppGoal goal){
+            ready();NativeAppGoal.PublicPreviewNavigation capability=authorization.requirePublicPreviewNavigation(selection,goal);
+            Frame frame=new Frame(this);
+            require(frame.allows("click")&&frame.allows("scroll"),"public preview method prerequisite or tool restriction differs");
+            return capability;
         }
         public synchronized void bindCatalogue(AppCatalogueRanker.Page page){
             ready();require(page!=null&&catalogueSha==null,"初始应用目录缺失或重复");catalogueSha=page.catalogueSha256;

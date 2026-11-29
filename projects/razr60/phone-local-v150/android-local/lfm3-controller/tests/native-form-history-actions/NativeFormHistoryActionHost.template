@@ -44,7 +44,11 @@ final class NativeFormHistoryActionHost {
         NativeAppGoal goal=flightGoal(NativeAppGoal.CTRIP_PACKAGE);
         void verifyInstalled(){if(!installed)throw new StaleObservation("installation changed");}
 
-        Guard(String value){purpose=value;}
+        Guard(String value){
+            if(NativeActionSnapshotCheck.PREVIEW_SKU.equals(value))
+                throw new AssertionError("preview SKU authority unavailable in this Ctrip-only fixture");
+            purpose=value;
+        }
         void requireClaimed(){requireClaimedCalls++;events.add("require_claimed");if(!claimed)throw new StaleObservation("explicit unclaimed port");}
     }
     final class Graph {
@@ -66,6 +70,7 @@ final class NativeFormHistoryActionHost {
     }
     final class ActionWork {
         Map<String,Object> queryCensusRetry;Cancellation cancel=()->false;final State state=new State();
+        final Object notesCreateFresh=null; // This Ctrip-only fixture cannot construct Notes authority.
         void check(){if(cancel.isCancelled()||SystemClock.time>=state.deadlineElapsed)throw new StaleObservation("retired");}
 
         BackgroundSession background=new BackgroundSession();
@@ -75,6 +80,13 @@ final class NativeFormHistoryActionHost {
         Object budget(){return this;}
     }
     private static boolean nativeSearchInputGuard(ActionWork work){return false;} // Xiaomi input authority is unavailable in this Ctrip-only port.
+    private static void requireNotesCreateFresh(ActionWork work,ActionDecision action){
+        if(work!=null&&work.notesCreateFresh!=null)
+            throw new AssertionError("fresh Notes authority unavailable in this Ctrip-only fixture");
+    }
+    private static void recordNotesCreateFreshGraph(ActionWork work,ActionDecision action,Graph actual){
+        requireNotesCreateFresh(work,action);
+    }
     static final class ActionPolicy {
         // Explicit stable-tree classification input; no policy qualification.
         static boolean requiresStableTree(ActionDecision action){return "click".equals(action.action);}

@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.calendar-same-date-source-delta.v1",
+  "base_head": "53dec89d937022fd69daccdba6186807a47fd2d4",
+  "edits": [
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "original_sha256": "93416a0689a0087a8c5f172e84e0751c7fe6ed991d040fe4c75c00d0a3478ae6",
+      "before": "    NativeAppDomain domainFor(NotesCompletionEvidence.Frame frame){NativeAppDomain d=domain();",
+      "after": "    /** Routing only: preserve the ordinary model Back and fresh FORM recheck.\n     * A proposed date from the actual prior FORM and opened calendar title is\n     * not selection, year-round-trip, query or business-completion evidence. */\n    boolean calendarReturnForRequestedDate(String observationId){\n        live();\n        return current!=null&&flight!=null&&NativeCtripFlightPage.supported(goal)\n                &&NativeCtripFlightPage.CALENDAR.equals(flight.phase)\n                &&NativeCtripFlightPage.CALENDAR.equals(current.phase)\n                &&current.frame.observationId.equals(observationId)\n                &&current.backAllowed&&\"return_from_calendar\".equals(current.purposes.get(\"back\"))\n                &&inFlight==null&&pending==null&&recoverableStaleAttempt==null&&reservationReobserveId==null\n                &&calendarDateOffer==null&&calendarSelection==null&&calendarYearProof==null\n                &&lastQueryProof==null&&queryAttempts.isEmpty()&&dateAttempts.isEmpty()\n                &&calendarProposedDate!=null&&calendarProposedDate.equals(goal.departureDate)\n                &&calendarInspection!=null&&current.frame.evidence().equals(calendarInspection.get(\"after\"));\n    }\n    NativeAppDomain domainFor(NotesCompletionEvidence.Frame frame){NativeAppDomain d=domain();",
+      "successor_sha256": "8cf03fd3de51e861c58cd10193f41c63a6452df2a566b420f2408cce364a6f96"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "original_sha256": "93fb4a876910a52f0afbd64142a07020b51500f9bf5bf1c1220be64dacc73705",
+      "before": "                &&before!=null&&before.id.equals(task.domain().frame.observationId);",
+      "after": "                &&before!=null&&before.id.equals(task.domain().frame.observationId)\n                &&!task.calendarReturnForRequestedDate(before.id);",
+      "successor_sha256": "47a03fd6e990edfd56e9be87a40a9f248e2eca0a2bec68102e1b798afdfd036e"
+    }
+  ]
+}

@@ -109,6 +109,16 @@ public final class NativeCalendarDateModelHostTest {
             }
         }
     }
+    /** Explicit synthetic native-return text, never observed image date evidence. */
+    static byte[] projectedRaw(NativeCalendarDateEnvelope e,int slot)throws Exception{
+        int count=e.projection.modelCellCandidates().size();StringBuilder days=new StringBuilder();
+        for(int i=0;i<count;i++){if(i>0)days.append(i%7==0?';':',');days.append(i==slot?e.goal.departureDate.getDayOfMonth():0);}
+        Map<String,Object> f=new LinkedHashMap<String,Object>();f.put("reason","读取日期");
+        f.put("action",NativeCalendarDateIntent.GRID_ACTION);f.put("observation_id",e.facts.observationId);
+        f.put("package",NativeAppGoal.CTRIP_PACKAGE);f.put("goal_sha256",e.goal.contractSha256);
+        f.put("screen_sha256",e.pngSha256);f.put("visible_days",days.toString());
+        return new JSONObject(f).toString().getBytes(StandardCharsets.UTF_8);
+    }
     static final class Environment implements AutoCloseable {
         final NativeCalendarDateSessionHostTest.Env nativeEnv;
         final File files;final Context context;final ManualExecutor executor=new ManualExecutor();
@@ -129,9 +139,7 @@ public final class NativeCalendarDateModelHostTest {
             offer=nativeEnv.session.offerCalendarDate(source,adapter,nativeEnv.clock,NativeCalendarDateSessionHostTest.START+30000);grammar=offer.grammar();
             raw=("\n"+NativeCalendarDateSessionHostTest.raw(source)+" \n").getBytes(StandardCharsets.UTF_8);
             if(codec!=null){
-                JSONObject selected=new JSONObject(NativeCalendarDateSessionHostTest.raw(source));selected.put("reason","选择日期");
-                selected.put("left",200);selected.put("top",130);selected.put("right",230);selected.put("bottom",160);
-                raw=selected.toString().getBytes(StandardCharsets.UTF_8);
+                raw=projectedRaw(source,1);
             }
             adapter.beginTask(TASK);
         }
