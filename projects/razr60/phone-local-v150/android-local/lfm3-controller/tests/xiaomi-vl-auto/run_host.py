@@ -79,10 +79,25 @@ def main():
         need(value.returncode==0,name+' failed')
     try:
         need(sha(jar.read_bytes())=='3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed','JSON jar')
+        source083_path=source/'tests/source083-qualification/predecessor.py'
+        source083_data=source/'tests/source083-qualification/source-splices.json'
+        need(sha(source083_path.read_bytes())=='5c7053b8e0d6c14f1e9f0f4411e2f28c9ea2678e49d8a731d1d21916cefe83da'
+             and sha(source083_data.read_bytes())=='921e727d016e2e1cf8da854ba837138d014efaf77d633ec2b91a35788a43c4bc',
+             'exact reviewed 083 whole-source qualification inputs required')
+        source083=load(source083_path,'source083_actual_qualification')
+        r['source083_qualification_inputs']=[ref(source083_path),ref(source083_data)]
+        source082_path=source/'tests/source082-qualification/predecessor.py'
+        source082_data=source/'tests/source082-qualification/source-splices.json'
+        need(sha(source082_path.read_bytes())=='1932fd1f2b7c04bfe3953329cc63de60be4d4066bdc7d577e522b2695f535a87' and sha(source082_data.read_bytes())=='ed2c80ec9582a3a3821315dc878e40399f37710a8232b598a9849452c0cc7917',
+             'exact reviewed 082 whole-source qualification inputs required')
+        source082=load(source082_path,'source082_actual_qualification')
+        r['source082_qualification_inputs']=[ref(source082_path),ref(source082_data)]
         for rel,h in FIXED.items():
             current=(source/rel).read_bytes();qualified=current
             if rel=='src/org/trillionnium/hepta/local/MainActivity.java':
-                qualified,ui_proof=bundle_import_ui_predecessor(current)
+                ui_prior,ui082_proof=source082.predecessor(current,"MainActivity")
+                qualified,ui_proof=bundle_import_ui_predecessor(ui_prior)
+                r["source082_UI_qualification"]=ui082_proof
                 r['bundle_import_UI_source_proof']=dict(ui_proof,actual_source=ref(source/rel))
             need(sha(qualified)==h,'source binding '+rel)
         r['fixed_sources']=[ref(source/x) for x in FIXED]
@@ -93,7 +108,11 @@ def main():
         query=load(source/'tests/web-flight/run_query_host_tests.py','query_stageA')
         guard_source=(a.stage_controller or source/'src/org/trillionnium/hepta/local/LocalTaskController.java').resolve()
         guard_current=guard_source.read_bytes()
-        guard_prior,detail_scroll_proof=detail_scroll_controller_predecessor(guard_current)
+        guard_082,controller083_proof=source083.predecessor(guard_current,"LocalTaskController")
+        r["source083_Controller_qualification"]=controller083_proof
+        guard_081,controller082_proof=source082.predecessor(guard_082,"LocalTaskController")
+        r["source082_Controller_qualification"]=controller082_proof
+        guard_prior,detail_scroll_proof=detail_scroll_controller_predecessor(guard_081)
         proof_path=source/'tests/xiaomi-vl-auto/combined_calendar_proof.py'
         proof_ref=ref(proof_path)
         need(proof_ref['bytes']==4411 and proof_ref['sha256']=='24bf796b9790609865e72c2e8c0546e0b6d9724f07cfe6010e9efc25428ec82a',
@@ -102,14 +121,18 @@ def main():
         guard_reviewed,guard_proof=proof_module.historical_stage_guard_source(source,guard_prior)
         need(sha(guard_reviewed)==GUARD_SHA,'exact separately reviewed StageA source')
         guard=query.java_block(guard_current,'static void requireLfm3VlToolsSelection(')
+        public_guard=query.java_block(guard_current,'private static void requirePublicPreviewToolsSelection(')
+        # Complete source083/source082 inverses above qualify the historical copy only.
+        # Both actual current runtime methods below remain the compiler input.
+        qualified_guard=query.java_block(guard_081,'static void requireLfm3VlToolsSelection(')
         prior_guard=query.java_block(guard_prior,'static void requireLfm3VlToolsSelection(')
         need(prior_guard==query.java_block(guard_reviewed,'static void requireLfm3VlToolsSelection('),
              'original merged StageA guard must remain byte-identical to reviewed historical guard')
         previous_tools='goal.toolCeiling.equals(new java.util.TreeSet<String>(java.util.Arrays.asList("open","click","type","back","wait","done")))'
         current_tools='goal.toolCeiling.equals(new java.util.TreeSet<String>(java.util.Arrays.asList("open","click","type","scroll","back","wait","done")))'
-        need(prior_guard.count(previous_tools)==1 and guard.count(current_tools)==1
-             and guard.replace(current_tools,previous_tools,1)==prior_guard,
-             'actual StageA guard may contain only the reviewed detail-scroll tool addition')
+        need(prior_guard.count(previous_tools)==1 and qualified_guard.count(current_tools)==1
+             and qualified_guard.replace(current_tools,previous_tools,1)==prior_guard,
+             'qualified historical StageA guard may contain only the reviewed detail-scroll tool addition')
         need(ref(proof_path)==proof_ref,'merge proof source changed')
         r['stage_A_detail_scroll_source_proof']=detail_scroll_proof
         r['stage_A_historical_source_proof']=dict(guard_proof,helper=proof_ref,
@@ -117,7 +140,10 @@ def main():
         r['stage_A_guard']={'source':ref(guard_source),'method_bytes':len(guard.encode()),'method_sha256':sha(guard.encode()),'method_body_verbatim':True,'same_selection_created_by_actual_UI':True}
         need(not any(x.name=='LocalTaskController.java' for x in files),'automatic UI fixture must not shadow a Controller implementation')
         replacement=out/'selection-guard/LocalTaskController.java'
-        write(replacement,('package org.trillionnium.hepta.local;\nimport org.json.JSONObject;\nfinal class LocalTaskController {\n'+guard+'\n}\n').encode())
+        write(replacement,('package org.trillionnium.hepta.local;\nimport org.json.JSONObject;\nfinal class LocalTaskController {\n'+public_guard+'\n'+guard+'\n}\n').encode())
+        r['stage_A_public_guard']={'source':ref(guard_source),'method_bytes':len(public_guard.encode()),
+            'method_sha256':sha(public_guard.encode()),'method_body_verbatim':True,
+            'compiled_with_current_Lfm3_guard':True,'historical_java_not_compiled':True,'generated':ref(replacement)}
         files.append(replacement)
         manual=source/'src/org/trillionnium/hepta/local/NativeOrderPreviewManual.java'
         if not any(x.name==manual.name for x in files):files.append(manual)

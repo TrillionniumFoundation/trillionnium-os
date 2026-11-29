@@ -77,6 +77,36 @@ def inventory(source):
 def replace(text,marker,value):
     need(text.count(marker)==1,'nonunique marker: '+marker);return text.replace(marker,value,1)
 
+# Legacy fixtures execute the current overloads with a null, unconstructible
+# Notes capability. This port cannot request fresh fixed-intent authority.
+def legacy_notes_await_action(controller, body):
+    head = '    private HeptaAccessibilityService.ActionOutcome awaitAction(String id,PhoneObservation observed,ActionDecision action,ObservedTargetLabels targets,\n            org.trillionnium.hepta.background.FixedIntentTarget fixedTarget,TaskAuthorization.Gate authorization,String modelRunId,long deadline'
+    original = body(controller, head + ')throws Exception{')
+    current = head + ',\n            NotesCreateFresh notesFresh)throws Exception{'
+    if current not in controller:
+        need('deadline,null)' not in original, 'current delegate requires its complete overload')
+        return original
+    need('return awaitAction(id,observed,action,targets,fixedTarget,authorization,modelRunId,deadline,null);' in original,
+         'exact current null-capability delegate required')
+    return original + '\n' + body(controller, current)
+
+def legacy_notes_await_port(text):
+    package = 'package org.trillionnium.hepta.local;'
+    need(text.count(package)==1, 'one legacy Java package required')
+    text = text.replace(package, package + '\nimport org.trillionnium.hepta.local.LocalTaskController.NotesCreateFresh;', 1)
+    markers = [line for line in text.splitlines() if line.lstrip().startswith('void perform(')]
+    need(len(markers)==1, 'one existing legacy Service perform IO endpoint required')
+    port = """        void perform(String id,PhoneObservation observed,ActionDecision action,ObservedTargetLabels targets,
+                org.trillionnium.hepta.background.FixedIntentTarget fixed,TaskAuthorization.Gate authorization,
+                String run,long deadline,NativeAppSession.ActionGuard guard,NotesCreateFresh notesFresh,
+                Cancellation cancellation,ActionCallback callback)throws Exception{
+            if(notesFresh!=null)throw new AssertionError("fresh Notes authority unavailable in legacy await fixture");
+            perform(id,observed,action,targets,fixed,authorization,run,deadline,guard,cancellation,callback);
+        }
+"""
+    return replace(text, markers[0], port + markers[0])
+
+
 def generate(source,out):
     extraction=load(source/'tests/observation-diagnostics/run_host.py','integration_original_extractor')
     body=extraction.body;section=extraction.section
@@ -95,7 +125,8 @@ def generate(source,out):
     for key,value in parts.items():text=replace(text,'{{'+key+'}}',value)
     methods={}
     for name,signature in METHODS.items():methods[name]=body(service,signature)
-    text=replace(text,'    // ACTUAL_METHODS','\n'.join(methods.values()))
+    legacy_notes_ports="    // New Notes behavior is exercised by its dedicated full-production gate.\n    // These legacy IO boundaries only accept absence of that authority.\n    private static void requireNotesCreateFresh(ActionWork work,ActionDecision action){\n        if(work!=null&&work.notesCreateFresh!=null)throw new AssertionError(\"fresh Notes authority unavailable in legacy action fixture\");\n    }\n    private static void recordNotesCreateFreshGraph(ActionWork work,ActionDecision action,Graph graph){\n        requireNotesCreateFresh(work,action);\n    }\n    private static void requireNotesCreateFreshEffect(ActionWork work){\n        requireNotesCreateFresh(work,null);\n    }\n    private static Map<String,Object> notesCreateFreshEvidence(ActionWork work){\n        throw new AssertionError(\"fresh Notes evidence unavailable in legacy action fixture\");\n    }\n"
+    text=replace(text,'    // ACTUAL_METHODS','\n'.join(methods.values())+'\n'+legacy_notes_ports)
     bridge=(source/TEST/'BridgeCases.fragment').read_text()
     bridge=replace(bridge,'        signatureCases();rejectionCases();effectCases();equalOpenCases();',
         '        signatureCases();rejectionCases();effectCases();equalOpenCases();publicationActionCases();')
@@ -107,7 +138,7 @@ def generate(source,out):
       'open_record':body(controller,'    private static void record(File directory,String name,JSONObject value)throws Exception{'),
       'open_cleanup_unknown':body(controller,'    private static final class CleanupUnknown extends Exception {'),
       'open_execution_projection':body(controller,'    private static java.util.Map<String,Object> nativeQueryExecution('),
-      'open_await_action':body(controller,'    private HeptaAccessibilityService.ActionOutcome awaitAction('),
+      'open_await_action':legacy_notes_await_action(controller,body),
       'open_legacy_selected_refresh':parts['selected_refresh']}
     legacy_open=replace(parts['click_branch'],
       'if(expected.capture!=null&&expected.capture.formHistory()\n                        ||work!=null&&(work.nativeActionRevalidated||nativeSearchEntryGuard(work)||nativeFlightOpenGuard(work)||nativeProductQueryGuard(work)))',
@@ -116,6 +147,7 @@ def generate(source,out):
     open_parts['open_legacy_click_branch']=legacy_open
     for key,value in open_parts.items():text=replace(text,'{{'+key+'}}',value)
     methods.update(open_parts)
+    text=legacy_notes_await_port(text)
     need('{{' not in text,'unfilled bridge template');write(out/'NativeActionBridgeHost.java',text)
     original=(source/'tests/native-app-provider/NativeXiaomiModalSessionHostTest.java').read_text()
     main=body(original,'    public static void main(String[] args)throws Exception{')
@@ -306,6 +338,9 @@ final class RuntimeInferenceAdapter implements LocalInference {
     controller_port = """package org.trillionnium.hepta.local;
 final class LocalTaskController {
     private LocalTaskController(){throw new AssertionError("calendar controller is outside this legacy fixture");}
+    static final class NotesCreateFresh {
+        private NotesCreateFresh(){throw new AssertionError("fresh Notes capability unavailable in legacy fixture");}
+    }
 }
 """
     generated = []

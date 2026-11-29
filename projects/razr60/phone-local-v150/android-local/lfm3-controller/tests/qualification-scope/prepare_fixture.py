@@ -310,9 +310,27 @@ def prepare(source, output):
         public void close(){throw unavailable();}
     }
     boolean manualFixtureDetailReady(String observationId){throw unavailable();}
+    boolean previewSkuPageCaptured(String observationId){throw unavailable();}
+    Map<String,Object> previewSkuCaptureEvidence(String observationId){throw unavailable();}
     ManualFixture beginManualFixture(String observationId,BackgroundSession background,long deadline,long now){
         throw unavailable();
     }
+'''
+    public_preview_nas_ports='''    /** Public capture ABI only; no authority can be constructed by this legacy carrier. */
+    static final class PublicPreviewCapture implements AutoCloseable {
+        final NativeAppSession session=null;
+        final BackgroundSession background=null;
+        final NativeAppEvidence.Frame before=null;
+        private PublicPreviewCapture(){throw unavailable();}
+        void requireCurrent(long now){throw unavailable();}
+        Map<String,Object> consume(long now){throw unavailable();}
+        public void close(){throw unavailable();}
+    }
+    boolean publicPreviewCaptureReady(String observationId){throw unavailable();}
+    PublicPreviewCapture beginPublicPreviewCapture(String observationId,BackgroundSession background,long deadline,long now){
+        throw unavailable();
+    }
+    boolean calendarReturnForRequestedDate(String observationId){throw unavailable();}
 '''
     calendar_nas_source=source/'tests/native-app/legacy-boundary/NativeAppSession.java'
     calendar_nas_raw=calendar_nas_source.read_text()
@@ -344,7 +362,7 @@ def prepare(source, output):
     calendar_nas_compile=calendar_nas_raw.replace(old_post_type,
         '    static final class PostEffectReadPermit extends PostActionReadAccess {',1)
     (output/'NativeAppSession.java').write_text(
-        calendar_nas_compile.replace(calendar_nas_anchor,calendar_nas_ports+manual_nas_ports+back_nas_ports+calendar_nas_anchor,1))
+        calendar_nas_compile.replace(calendar_nas_anchor,calendar_nas_ports+manual_nas_ports+back_nas_ports+public_preview_nas_ports+calendar_nas_anchor,1))
     (output/'VlmInferenceAdapter.java').write_text('''package org.trillionnium.hepta.local;
 /** Callback type only; no Adapter, accepted request or model can be constructed. */
 final class VlmInferenceAdapter {
@@ -492,7 +510,7 @@ final class VlmInferenceAdapter {
         '    static final class Preferences {Map<String,?> getAll(){return saved;}}\n'
         '    private static Preferences preferences(Context context){return new Preferences();}\n'
         +mode_parts['mode_key']+mode_parts['mode']+'}\n')
-    pure=['NativeXiaomiSearchInputObservation', 'NativeCtripFormObservation', 'ObservationCaptureEvidence', 'BackgroundTaskTarget','NativeAppGoal','NativeAppEvidence','NativeAppDomain','NativeXiaomiDetailScroll','NativeCtripFlightPage','NativeXiaomiProductPage','NativeAppObservation','NotesCreateWorkflow','NotesOwnerIntent','CalculatorTaskInputGuard','CalculatorGoalContract','CalculatorCompletionEvidence','NotesTaskPhaseGuard','TaskCompletionGate','NotesCompletionEvidence','FixedIntentAttemptGuard','LastModelDecisionProjection','TaskAuthorization','ActionDecision','ActionPolicy','ObservedTargetLabels','ObservedScrollActions','ObservedImeEnter','SubmitAttemptGuard','ObservationStabilityGate','RecentActionProjection',
+    pure=['NativeXiaomiSearchInputObservation', 'NativeCtripFormObservation', 'ObservationCaptureEvidence', 'BackgroundTaskTarget','NativeAppGoal','NativeAppEvidence','NativeAppDomain','NativeXiaomiDetailScroll','NativeXiaomiPreviewNavigation','NativeCtripFlightPage','NativeXiaomiProductPage','NativeAppObservation','NotesCreateWorkflow','NotesOwnerIntent','CalculatorTaskInputGuard','CalculatorGoalContract','CalculatorCompletionEvidence','NotesTaskPhaseGuard','TaskCompletionGate','NotesCompletionEvidence','FixedIntentAttemptGuard','LastModelDecisionProjection','TaskAuthorization','ActionDecision','ActionPolicy','ObservedTargetLabels','ObservedScrollActions','ObservedImeEnter','SubmitAttemptGuard','ObservationStabilityGate','RecentActionProjection',
           'PersistentActionPolicy','ImeVisibility','ObservationState','ObservedWindowMetadata','ObservedChildText',
           'RepeatActionGuard','SameStateNoEffectGuard','DecisionGrammar','ModelProfile','LocalRuntimeConfig','VlmPins','VlmResultContract',
           'ConservativeTokenBudget','AppCatalogueRanker','ObservedTextProjection','ObservedTransitionProjection',
@@ -524,7 +542,7 @@ final class VlmInferenceAdapter {
         graphics_provenance[name]={'path':str(port),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
     if graphics_source.read_bytes()!=graphics_raw:raise RuntimeError('host graphics source changed')
     # Compile the real new value/file classes and their strict production JSON reader.
-    pure += ['NativeOrderPreviewManual','NativeOrderPreviewManualFiles','WebEvidenceJson']
+    pure += ['NativeOrderPreviewManual','NativeOrderPreviewManualFiles','WebEvidenceJson','NativePublicPreviewCaptureFiles']
     if (pkg/'ObservedAppLabels.java').is_file():pure.append('ObservedAppLabels')
     files=[pkg/(name+'.java') for name in dict.fromkeys(pure)]
     files += [pkg/'NativeSearchDecision.java']
@@ -637,6 +655,8 @@ final class PublicProfileBusinessRecoveryClient {
             'compiler_sha256':hashlib.sha256(compiled.encode()).hexdigest(),
             'addition_sha256':hashlib.sha256(addition.encode()).hexdigest(),
             'whole_inverse_equal':compiled.replace(addition,'',1)==raw}
+    # The new Notes path requires a live reserved runtime. Old IO models cannot issue it.
+    (output/'RuntimeInferenceAdapter.java').write_text('package org.trillionnium.hepta.local;\n/** Type-only legacy boundary. This fixture cannot reserve a runtime or issue a Notes freshness binding. */\nfinal class RuntimeInferenceAdapter implements LocalInference {\n    private RuntimeInferenceAdapter(){throw unavailable();}\n    private static UnsupportedOperationException unavailable(){return new UnsupportedOperationException("No runtime binding in legacy qualification fixture");}\n    public LocalRuntimeConfig configuration(){throw unavailable();}\n    public Handle generate(String p,String s,java.io.File i,DecisionGrammar g,int n,long t,Callback c){throw unavailable();}\n    final class NotesModelBinding {\n        private NotesModelBinding(){throw unavailable();}\n        void requireCurrent(String task,LocalRuntimeConfig config)throws Exception{throw unavailable();}\n        java.util.Map<String,Object> evidence(){throw unavailable();}\n    }\n    NotesModelBinding bindNotesModel(String task,LocalRuntimeConfig config){throw unavailable();}\n}\n')
     files += sorted(output.glob('*.java'))
     files += [p for p in sorted((Path(__file__).parent/'fixtures').rglob('*.java'))
               if p.name not in ('BackgroundSession.java','WebFlightSession.java','JSONObject.java','JSONArray.java')]
@@ -747,6 +767,17 @@ final class PublicProfileBusinessRecoveryClient {
         'separate_protocol_gate_execution_claimed_here':False,
         'separate_protocol_gate':'tests/order-preview-manual-fixture/run_host.py',
         'android_capture_body_qualification':'full actual Android compilation; not executed by this legacy host IO fixture'}
+    record['public_preview_legacy_boundary']={
+        'complete_controller_source_unchanged':True,'shared_native_session_source_unchanged':True,
+        'added_local_session_ports_sha256':hashlib.sha256(public_preview_nas_ports.encode()).hexdigest(),
+        'all_new_constructors_and_authority_endpoints_refuse':True,
+        'actual_public_publisher_in_compiler_input':{
+            'path':str(pkg/'NativePublicPreviewCaptureFiles.java'),
+            'bytes':(pkg/'NativePublicPreviewCaptureFiles.java').stat().st_size,
+            'sha256':hashlib.sha256((pkg/'NativePublicPreviewCaptureFiles.java').read_bytes()).hexdigest()},
+        'original_cases_or_assertions_changed':False,
+        'public_capture_or_same_date_authority_qualified_here':False,
+        'separate_public_or_same_date_gate_execution_claimed_here':False}
     record['calendar_back_legacy_boundary']={
         'complete_controller_source_unchanged':True,
         'shared_native_session_and_service_fixtures_unchanged':True,

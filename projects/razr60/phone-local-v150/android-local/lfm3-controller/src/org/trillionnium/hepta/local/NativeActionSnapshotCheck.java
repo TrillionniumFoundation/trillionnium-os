@@ -17,6 +17,7 @@ final class NativeActionSnapshotCheck {
     static final int MAX_REJECTION_DIAGNOSTIC_BYTES=262144;
     static final String CTRIP="ctrip.android.view", XIAOMI="com.xiaomi.shop";
     static final String OPEN="open_flight_form", YEAR="inspect_departure_year", QUERY="query_observed_form", SEARCH="open_search", SEARCH_ICON="open_search_icon", SET_QUERY="set_product_query", SUBMIT_QUERY="submit_product_query";
+    static final String PREVIEW_SKU="preview_open_sku";
     static final String CP=CTRIP+":id/";
     static final Set<String> NK=keys("path,parent_class,package,window_id,class,view_id,text,description,label,ref_signature_sha256,bounds,visible,enabled,clickable,editable,scrollable,focused,password,selected,checkable,checked,children,scroll_actions,ime_enter,input_sha256,action_click");
     static final Set<String> EK=keys("task_id,owner_sha256,target_sha256,authorization_sha256,selection_sha256,installed_set_sha256,goal_sha256,background_generation,origin_observation_id,package,display_id,window_id,rotation,width,height,root_bounds,window_metadata_sha256,reported_windows_sha256,reported_windows_complete,ime_visibility,captured_elapsed_ms,full_native_complete,visited,pending,node_omissions,text_omissions,child_omissions");
@@ -62,13 +63,15 @@ final class NativeActionSnapshotCheck {
         Intent(String purpose,String pkg,String path,String label,String refSha256,String run,String node,
                String actionSha,String historySha,Map<String,Object> identity,long started,long deadline,String productQuery){
             need(Arrays.asList(OPEN,YEAR,QUERY,SEARCH,SEARCH_ICON).contains(purpose)
-                    ||(SET_QUERY.equals(purpose)||SUBMIT_QUERY.equals(purpose))&&XIAOMI.equals(pkg),"unsupported purpose");
-            need(((SEARCH.equals(purpose)||SEARCH_ICON.equals(purpose)||SET_QUERY.equals(purpose)||SUBMIT_QUERY.equals(purpose))?XIAOMI:CTRIP).equals(pkg),"purpose/package mismatch");
+                    ||(SET_QUERY.equals(purpose)||SUBMIT_QUERY.equals(purpose)||PREVIEW_SKU.equals(purpose))&&XIAOMI.equals(pkg),"unsupported purpose");
+            need(((SEARCH.equals(purpose)||SEARCH_ICON.equals(purpose)||SET_QUERY.equals(purpose)||SUBMIT_QUERY.equals(purpose)||PREVIEW_SKU.equals(purpose))?XIAOMI:CTRIP).equals(pkg),"purpose/package mismatch");
             need(SUBMIT_QUERY.equals(purpose)?"AX3000T".equalsIgnoreCase(productQuery)&&historySha==null:productQuery==null,"original supported product literal required");
             need(path(path)&&label!=null&&label.length()<=4096&&sha(refSha256)&&id(run)&&node!=null&&node.matches("n[0-9]{1,4}")&&sha(actionSha),"original action identity");
             need(identity!=null&&(identity.keySet().equals(IDENTITY)||identity.keySet().equals(PROFILE_AUTHORITY)),"exact authority identity");
             profileIdentity(identity);
             need(!QUERY.equals(purpose)||sha(historySha)&&!hash("").equals(historySha),"real query history binding missing");
+            need(!PREVIEW_SKU.equals(purpose)||sha(historySha)&&identity.keySet().equals(PROFILE_AUTHORITY),
+                    "original managed selector history required");
             need(started>=0&&deadline>started&&deadline-started<=8000,"original action deadline");
             this.purpose=purpose;this.pkg=pkg;this.path=path;this.label=label;this.refSha256=refSha256;this.run=run;this.node=node;
             this.actionSha=actionSha;this.historySha=historySha;this.productQuery=productQuery;
@@ -91,6 +94,72 @@ final class NativeActionSnapshotCheck {
         boolean usable(){return visible()&&b(v,"enabled")&&!b(v,"password");}
         boolean click(){return usable()&&b(v,"clickable")&&b(v,"action_click")&&!b(v,"editable");}
         boolean within(Node p){return under(path,p.path)&&contains(p.bounds,bounds);}
+    }
+    private static boolean previewNeutral(Node n){
+        if(n==null||!XIAOMI.equals(n.pkg)||!n.view.isEmpty()||!n.desc.isEmpty())return false;
+        for(String k:Arrays.asList("editable","password","selected","checkable","checked","focused"))
+            if(!Boolean.FALSE.equals(n.v.get(k)))return false;
+        return Boolean.TRUE.equals(n.v.get("enabled"));
+    }
+    static Node previewScrollContainer(Map<String,Node> rows){
+        Node scroll=rows.get("0/0"),hint=rows.get("0/0/15"),entry=rows.get("0/0/16"),
+                model=rows.get("0/0/16/0"),units=rows.get("0/0/16/1");
+        if(!previewNeutral(scroll)||!scroll.usable()||!"android.widget.ScrollView".equals(scroll.cls)
+                ||!"android.widget.FrameLayout".equals(scroll.parent)||!scroll.text.isEmpty()||!"".equals(scroll.label)
+                ||!Boolean.TRUE.equals(scroll.v.get("scrollable"))||!Boolean.FALSE.equals(scroll.v.get("clickable"))
+                ||!Boolean.FALSE.equals(scroll.v.get("action_click")))return null;
+        if(!previewNeutral(hint)||!"android.widget.TextView".equals(hint.cls)||!"android.widget.ScrollView".equals(hint.parent)
+                ||hint.children!=0||!"已选".equals(hint.text)||!Boolean.FALSE.equals(hint.v.get("clickable"))
+                ||!Boolean.FALSE.equals(hint.v.get("action_click"))||!Boolean.FALSE.equals(hint.v.get("scrollable")))return null;
+        if(!previewNeutral(entry)||!"android.view.ViewGroup".equals(entry.cls)||!"android.widget.ScrollView".equals(entry.parent)
+                ||entry.children!=2||!entry.text.isEmpty()||!Boolean.TRUE.equals(entry.v.get("clickable"))
+                ||!Boolean.TRUE.equals(entry.v.get("action_click"))||!Boolean.FALSE.equals(entry.v.get("scrollable")))return null;
+        for(Node n:Arrays.asList(model,units)){
+            if(!previewNeutral(n)||!"android.widget.TextView".equals(n.cls)||!"android.view.ViewGroup".equals(n.parent)
+                    ||n.children!=0||!Boolean.FALSE.equals(n.v.get("clickable"))||!Boolean.FALSE.equals(n.v.get("action_click"))
+                    ||!Boolean.FALSE.equals(n.v.get("scrollable")))return null;
+        }
+        // These are the literal recorded selector children, not a selected-SKU or quantity proof.
+        if(!"Xiaomi路由器AX3000T".equals(model.text.trim())||!"X1".equals(units.text.trim()))return null;
+        return scroll;
+    }
+    static Node previewVisibleSelector(Map<String,Node> rows){
+        Node scroll=previewScrollContainer(rows);if(scroll==null)return null;
+        Node hint=rows.get("0/0/15"),entry=rows.get("0/0/16");
+        if(!hint.usable()||!entry.click()||entry.label==null||entry.label.isEmpty()
+                ||!sha((String)entry.v.get("ref_signature_sha256"))
+                ||!hint.within(scroll)||!entry.within(scroll)||hint.bounds.get(2)>entry.bounds.get(0)
+                ||!hint.bounds.get(1).equals(entry.bounds.get(1))||!hint.bounds.get(3).equals(entry.bounds.get(3)))return null;
+        for(String p:Arrays.asList("0/0/16/0","0/0/16/1")){
+            Node n=rows.get(p);
+            if(!n.usable()||!n.within(entry)||!n.bounds.get(1).equals(entry.bounds.get(1))
+                    ||!n.bounds.get(3).equals(entry.bounds.get(3)))return null;
+        }
+        return entry;
+    }
+    /** Called only after the comparator's unchanged authority/window/clock checks. */
+    private static Map<String,Object> comparePreviewSelector(Intent in,Snapshot old,
+            Snapshot fresh){
+        need(PREVIEW_SKU.equals(in.purpose)&&XIAOMI.equals(in.pkg)
+                &&sha(in.historySha)&&in.identity.containsKey("profile_target_sha256")
+                &&Integer.valueOf(10).equals(in.identity.get("profile_user_id"))
+                &&Long.valueOf(10).equals(in.identity.get("profile_user_serial")),"same managed selector history required");
+        Node a=previewVisibleSelector(old.nodes),b=previewVisibleSelector(fresh.nodes);
+        need(a!=null&&b!=null&&in.path.equals(a.path)&&in.path.equals(b.path)&&in.label.equals(a.label)
+                &&in.refSha256.equals(a.v.get("ref_signature_sha256")),"original visible selector target/ref required");
+        need(old.nodes.keySet().equals(fresh.nodes.keySet()),"complete selector census membership changed");
+        for(String p:old.nodes.keySet())need(old.node(p).v.equals(fresh.node(p).v),"complete selector census changed: "+p);
+        Map<String,Object> out=new TreeMap<String,Object>();out.put("schema","hepta.native-action-snapshot-comparison.candidate.v1");
+        out.put("purpose",in.purpose);out.put("target_path",in.path);out.put("model_run_id",in.run);out.put("original_node_id",in.node);
+        out.put("original_action_sha256",in.actionSha);out.put("original_observation_id",in.identity.get("origin_observation_id"));
+        out.put("before_snapshot_sha256",old.sha);out.put("fresh_snapshot_sha256",fresh.sha);
+        out.put("semantic_sha256",hash(canonical(a.v)));out.put("protected_subtrees",Collections.singletonList("0"));
+        out.put("checked_ancestors",Arrays.asList("0","0/0","0/0/16"));out.put("variable_branch_anchors",Collections.emptyList());
+        out.put("changed_paths",Collections.emptyList());out.put("changed_paths_truncated",false);
+        out.put("query_history_binding_sha256",in.historySha);out.put("query_history_proved_by_comparator",false);
+        out.put("grants_dispatch",false);out.put("provider_frame_constructed",false);out.put("session_observed_called",false);
+        out.put("live_node_chain_window_and_one_effect_recheck_required",true);out.put("business_verified",false);
+        return freeze(out);
     }
     static final class Snapshot {
         final Map<String,Object> env; final Map<String,Node> nodes; final String sha;
@@ -131,6 +200,7 @@ final class NativeActionSnapshotCheck {
         need(a.equals(z),"window/display/IME/authority differs");
         if(SET_QUERY.equals(in.purpose))return compareEmptySearchInput(in,old,fresh);
         if(SUBMIT_QUERY.equals(in.purpose))return compareFilledSearchQuery(in,old,fresh);
+        if(PREVIEW_SKU.equals(in.purpose))return comparePreviewSelector(in,old,fresh);
         Node target=old.node(in.path),newTarget=fresh.node(in.path);
         need(target.click()&&newTarget.click()&&in.label.equals(target.label)&&in.refSha256.equals(target.v.get("ref_signature_sha256")),"original target/ref/label");
         need(searchEntryTarget(in,old)

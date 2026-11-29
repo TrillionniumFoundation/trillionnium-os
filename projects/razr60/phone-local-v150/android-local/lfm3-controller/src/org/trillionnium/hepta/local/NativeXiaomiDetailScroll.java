@@ -16,6 +16,16 @@ final class NativeXiaomiDetailScroll {
                 &&"complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition)
                 &&goal.orderPreview!=null&&goal.orderPreview.quantity==1;
     }
+    /** Public read navigation has its own immutable capability; never a
+     * relabeled manual-fixture recognition or a model-supplied permission. */
+    static boolean navigationRequested(NativeAppGoal goal){
+        if(ownerRequested(goal))return true;
+        if(goal==null||goal.publicPreviewNavigation==null)return false;
+        goal.publicPreviewNavigation.requireGoal(goal);
+        return NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)
+                &&NativeAppGoal.XIAOMI_PACKAGE.equals(goal.packageName)&&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)
+                &&goal.orderPreview!=null&&goal.orderPreview.quantity==1;
+    }
     static final class Offer {
         final NativeAppEvidence.Frame before;
         final NativeAppEvidence.Node scroll;
@@ -48,7 +58,7 @@ final class NativeXiaomiDetailScroll {
     }
     static Offer offer(NativeAppGoal goal,NativeAppEvidence.Installed installed,NativeAppEvidence.Frame frame,
             NativeXiaomiProductPage.Page product){
-        if(!ownerRequested(goal)||installed==null||installed.profileTarget==null||frame==null||product==null
+        if(!navigationRequested(goal)||installed==null||installed.profileTarget==null||frame==null||product==null
                 ||product.frame!=frame||product.quote==null||!"detail_display".equals(product.quote.kind)
                 ||!"product_detail_quote".equals(product.phase)||!goal.toolCeiling.contains("scroll"))return null;
         if(installed.profileTarget.profile.userId!=10||installed.profileTarget.profile.serial!=10L

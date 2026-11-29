@@ -18,6 +18,29 @@ def load_module(p,n):
 def inverse(s,a,b):
     need(s.count(b)==1,"exact inverse seam differs")
     return s.replace(b,a)
+def crop082_predecessor(raw):
+    """Exact proof copy only; the formatter below compiles current production."""
+    need(type(raw) is str and len(raw.encode()) == 11194
+         and sha(raw.encode()) == "8ce3a8ffb9b86bed696817cb3fa2593c611687a2486dac56e8ac2f345db4d3cc",
+         "exact current082 calendar Protocol required")
+    seams = json.loads("[[\"    private static String grammar(NativeCalendarDateEnvelope e){\\n\",\"    private static String grammar(NativeCalendarDateEnvelope e){\\n        if(e.projection!=null)return projectedGrammar(e);\\n\"],[\"    private static String field(String key,String expression){\",\"    private static String projectedGrammar(NativeCalendarDateEnvelope e){\\n        java.util.List<NativeCalendarDateIntent.Rect> cells=e.projection.modelCellCandidates();\\n        String head=literal(\\\"{\\\")+\\\" ws \\\"+field(\\\"reason\\\",\\\"reason-string\\\")+comma()+field(\\\"action\\\",value(NativeCalendarDateIntent.ACTION))\\n                +comma()+field(\\\"observation_id\\\",value(e.facts.observationId))+comma()+field(\\\"package\\\",value(NativeAppGoal.CTRIP_PACKAGE))\\n                +comma()+field(\\\"goal_sha256\\\",value(e.goal.contractSha256))+comma()+field(\\\"date\\\",value(e.goal.departureDate.toString()))\\n                +comma()+field(\\\"screen_sha256\\\",value(e.pngSha256))+comma()+\\\"model-cell\\\"+\\\" ws \\\"+literal(\\\"}\\\");\\n        StringBuilder grammar=new StringBuilder(\\\"root ::= ws select-date ws\\\\nselect-date ::= \\\").append(head);\\n        grammar.append(\\\"\\\\nmodel-cell ::= \\\");\\n        for(int i=0;i<cells.size();i++){if(i>0)grammar.append(\\\" | \\\");grammar.append(\\\"cell-\\\").append(i);}\\n        for(int i=0;i<cells.size();i++){\\n            NativeCalendarDateIntent.Rect c=cells.get(i);\\n            grammar.append(\\\"\\\\ncell-\\\").append(i).append(\\\" ::= \\\")\\n                    .append(field(\\\"left\\\",literal(Integer.toString(c.left)))).append(comma())\\n                    .append(field(\\\"top\\\",literal(Integer.toString(c.top)))).append(comma())\\n                    .append(field(\\\"right\\\",literal(Integer.toString(c.right)))).append(comma())\\n                    .append(field(\\\"bottom\\\",literal(Integer.toString(c.bottom))));\\n        }\\n        return grammar.append(\\\"\\\\nreason-string ::= \\\").append(value(\\\"选择日期\\\")).append(\\\"\\\\nws ::= \\\\\\\"\\\\\\\"\\\\n\\\").toString();\\n    }\\n    private static String field(String key,String expression){\"]]")
+    previous = raw
+    for before, after in reversed(seams):
+        need(previous.count(after) == 1, "unique current082 crop inverse seam required")
+        previous = previous.replace(after, before, 1)
+    need(len(previous.encode()) == 9526
+         and sha(previous.encode()) == "5a60cd3bc1960a4bfb60bc0d2556641b0c1e24a361dc47487f665ec04cbdfabc",
+         "whole081 calendar Protocol inverse required")
+    restored = previous
+    for before, after in seams:
+        need(restored.count(before) == 1, "unique current082 crop forward seam required")
+        restored = restored.replace(before, after, 1)
+    need(restored == raw, "whole current082 calendar Protocol round trip required")
+    return previous, dict(current_bytes=len(raw.encode()), current_sha256=sha(raw.encode()),
+        previous_bytes=len(previous.encode()), previous_sha256=sha(previous.encode()),
+        exact_splices=2, whole_source_inverse_verified=True, whole_round_trip_verified=True,
+        proof_copy_only=True, current_formatter_source_used=True)
+
 def grammar_block(s):
     a=s.index("    private static String grammar(")
     b=s.index("    private static void need(",a)
@@ -27,8 +50,17 @@ def fixture_java(block):
 public final class GrammarOnly {
  static final class Facts {String observationId;}
  static final class Goal {String contractSha256;LocalDate departureDate;}
- static final class NativeCalendarDateEnvelope {Facts facts=new Facts();Goal goal=new Goal();String pngSha256;}
- static final class NativeCalendarDateIntent {static final String ACTION="calendar.select_date";}
+ // This historical compact gate deliberately exercises the actual null-projection branch.
+ // The current non-null projection branch is compiled here but can never gain a port.
+ static final class Projection {
+  java.util.List<NativeCalendarDateIntent.Rect> modelCellCandidates() {
+   throw new IllegalStateException("projected geometry belongs to the separate current crop producer gate");
+  }
+ }
+ static final class NativeCalendarDateEnvelope {Facts facts=new Facts();Goal goal=new Goal();String pngSha256;Projection projection;}
+ static final class NativeCalendarDateIntent {static final String ACTION="calendar.select_date",GRID_ACTION="calendar.read_days";
+  static final class Rect {int left,top,right,bottom;}
+ }
  static final class NativeAppGoal {static final String CTRIP_PACKAGE="ctrip.android.view";}
 """ + block + """
  public static void main(String[] a) {
@@ -54,7 +86,9 @@ def main():
     extra=[root/"src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",root/"src/org/trillionnium/hepta/local/NativeAppGoal.java"]
     projection_helper=root/"tests/native-calendar-projection/production_predecessor.py"
     projection_delta=projection_helper.with_name("CALENDAR-PRODUCTION-DELTA.json")
-    inputs=sorted({*testroot.rglob("*"),prod,test,recognize,*extra,projection_helper,projection_delta})
+    current_helper=root/"tests/source083-qualification/predecessor.py"
+    current_delta=current_helper.with_name("source-splices.json")
+    inputs=sorted({*testroot.rglob("*"),prod,test,recognize,*extra,projection_helper,projection_delta,current_helper,current_delta})
     inputs=[p for p in inputs if p.is_file() and "__pycache__" not in p.parts and p.suffix!=".pyc"]
     before=[ref(p) for p in inputs]
     tools=[ref(jdk/"bin/java"),ref(jdk/"bin/javac"),ref(jdk/"lib/modules"),ref(Path(sys.executable))]
@@ -68,8 +102,16 @@ def main():
     try:
         d=json.loads((testroot/"DERIVATION.json").read_text())
         new=prod.read_text()
-        reviewed=runpy.run_path(str(projection_helper))["predecessor"](str(prod.relative_to(root)),new)
-        need(grammar_block(new)==grammar_block(reviewed),"calendar projection may not change the original compact grammar")
+        current082,current_proof=runpy.run_path(str(current_helper))["predecessor"](new.encode(),"NativeCalendarDateProtocol")
+        report["current083_source_qualification"]=current_proof
+        current081,crop_proof=crop082_predecessor(current082.decode())
+        report["crop082_source_qualification"]=crop_proof
+        reviewed=runpy.run_path(str(projection_helper))["predecessor"](str(prod.relative_to(root)),current081)
+        need(grammar_block(current081)==grammar_block(reviewed),"calendar projection may not change the original compact grammar")
+        report["current_formatter_scope"]=dict(source=ref(prod),complete_current_grammar_block_sha256=sha(grammar_block(new).encode()),
+            null_projection_branch_executed=True,projected_geometry_port="always_refuses",
+            projected_geometry_executed_here=False,projected_producer_gate_required_by_canonical="native-calendar-crop-candidates",
+            historical_token_budget_vectors_replayed_without_coordinate_authority=True)
         old=inverse(reviewed,d["old"],d["new"])
         check("whole_original_source_inverse",sha(old.encode())==d["source_sha"]=="301e8524af1013a76c785b2280dac56e56f1ab411e0a7c3ab8597228fd3f3def")
         ts=test.read_text()

@@ -66,7 +66,8 @@ def main():
           'await_raw_request':'    private PhoneObservation awaitObservationRaw(String id,File directory,TaskAuthorization.Gate authorization,long deadline,\n            HeptaAccessibilityService.NativeObservationRetryProof retryProof)throws Exception{',
           'await_raw_calendar':'    private PhoneObservation awaitObservationRaw(String id,File directory,TaskAuthorization.Gate authorization,long deadline,\n            HeptaAccessibilityService.NativeObservationRetryProof retryProof,final CalendarFreshWait calendar)throws Exception{',
           'record':'    private static void record(File directory,String name,JSONObject value)throws Exception{'}
-        methods={key:extractor.body(controller,anchor) for key,anchor in anchors.items()}
+        integration=load(source/'tests/native-action-integration/run_host.py','retry_notes_legacy_io')
+        methods={key:(integration.legacy_notes_await_action(controller,extractor.body) if key=='await_action' else extractor.body(controller,anchor)) for key,anchor in anchors.items()}
         methods['pending_loop_prefix']=extractor.section(controller,'            taskSteps: while(steps<MAX_STEPS){','                // Includes fresh observations after stale/undispatched proposals.')
         # This gate exercises actual query/pending reads, not manual fixture IO.
         # Retain the real manual-detail predicate, but make its separate route
@@ -97,6 +98,7 @@ def main():
                 need(compiled_body.count(manual_port)==1 and compiled_body.replace(manual_port,manual_branch,1)==body,
                      'whole pending prefix inverse after fail-only manual route')
             template=template.replace(marker,compiled_body,1)
+        template=integration.legacy_notes_await_port(template)
         need('{{' not in template,'all actual methods inserted')
         generated=out/'generated/ControllerReadRetryHost.java';common.write(generated,template)
         paths=list(dict.fromkeys([*paths,generated,source/PKG/'ObservationStabilityGate.java',source/PKG/'ActionExecutionState.java',source/PKG/'NativeOrderPreviewManual.java']))

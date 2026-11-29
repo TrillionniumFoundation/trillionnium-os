@@ -1342,6 +1342,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         final ObservationStabilityGate gate;final long started,deadline;final BackgroundSession background;final int displayId;
         final String requestId=UUID.randomUUID().toString().replace("-","");
         PhoneObservation readBefore;Object readAuthorization;NativeReadIdentity readIdentity;
+        Object ordinaryReadController; // Exact live controller captured at ordinary read admission.
         Object nativeAxMode; // Immutable private mode copied only by the actual controller admission.
         NativeObservationRetryProof retrySubmission;
         Object initialController,initialNativeTask;long initialTaskDeadline;int taskReadOrdinal;
@@ -1361,6 +1362,13 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         private NativeAxSample nativeAxSample;private NativeAxSamplePair nativeAxReadyPair;
         private CtripFormSample ctripFormSample;private long ctripFormSampleEpoch;
         private Map<String,Object> ctripSamplingProof;
+        // Separate initial HOME sampling state; never an action/retry capability.
+        private CtripFormSample xiaomiHomeSample;private CtripFormSampleRead xiaomiHomePendingRead;
+        private long xiaomiHomeSampleEpoch;
+        private Map<String,Object> xiaomiHomeSamplingProof,xiaomiHomeCaptureProof;
+        synchronized void clearXiaomiHomeSample(){
+            xiaomiHomeSampleEpoch++;xiaomiHomeSample=null;xiaomiHomePendingRead=null;xiaomiHomeSamplingProof=null;
+        }
         synchronized CtripFormSample ctripSample(){return ctripFormSample;}
         synchronized void clearCtripSample(String reason){
             if(ctripFormSample!=null)recordCtripSampling(this,reason,ctripFormSample,null,null);
@@ -1385,7 +1393,10 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         synchronized void recordEvent(boolean unknown,int kind){
             if(finished)return;
             if(unknown)unknownEvents++;events++;
-            if(unknown||kind!=1)clearCtripSample(unknown?"SAMPLE_UNKNOWN_EVENT":"SAMPLE_BOUNDARY_OR_UNTYPED_EVENT");
+            if(unknown||kind!=1){
+                clearCtripSample(unknown?"SAMPLE_UNKNOWN_EVENT":"SAMPLE_BOUNDARY_OR_UNTYPED_EVENT");
+                clearXiaomiHomeSample();
+            }
             if(kind==1){contentEvents++;note(ObservationDiagnostics.Event.EVENT_TARGET_CONTENT);}
             else if(kind==2){boundaryEvents++;note(ObservationDiagnostics.Event.EVENT_TARGET_BOUNDARY);}
             note(unknown?ObservationDiagnostics.Event.EVENT_UNKNOWN:ObservationDiagnostics.Event.EVENT_TARGET);
@@ -1416,7 +1427,10 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             if(rechecked!=null)rechecked.recordNote(this,sameChildIdentity);
             if(event==ObservationDiagnostics.Event.SAMPLE_NO_ROOT||event==ObservationDiagnostics.Event.SAMPLE_STALE_ROOT
                     ||event==ObservationDiagnostics.Event.SAMPLE_ERROR||event==ObservationDiagnostics.Event.SAMPLE_EVENT_RESET
-                    ||event==ObservationDiagnostics.Event.CAPTURE_RETRY){nativeAxSample=null;nativeAxReadyPair=null;clearCtripSample("SAMPLE_"+event.name());}
+                    ||event==ObservationDiagnostics.Event.CAPTURE_RETRY){
+                nativeAxSample=null;nativeAxReadyPair=null;clearCtripSample("SAMPLE_"+event.name());clearXiaomiHomeSample();
+                if(event==ObservationDiagnostics.Event.CAPTURE_RETRY)xiaomiHomeCaptureProof=null;
+            }
             if(postEffectController!=null){
                 if(event==ObservationDiagnostics.Event.SAMPLE_STALE_ROOT||event==ObservationDiagnostics.Event.SCREENSHOT_GRAPH_STALE){
                     if(typedChildUnavailable)postEffectSamplingTypedChildFailures++;
@@ -1720,6 +1734,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         File formHistoryPath;String formHistoryDigest;int formHistoryBytes;
         Map<String,Object> ordinaryFormReadScope,ordinaryFormFirstCensus,ordinaryFormSecondCensus,ordinaryFormPublicationCensus;
         Map<String,Object> homePair,postEncodingHomePair,homeFirstCensus,homeSecondCensus,homePublicationCensus;
+        Map<String,Object> xiaomiHomeSamplingProof;
         File homeHistoryPath;String homeHistoryDigest;int homeHistoryBytes;
         ObservationEventWatermark homePublishedWatermark;
         PixelNativeCensusEvidence.Png pixelPng;PixelNativeCensusEvidence pixelNativeCensus;File pixelNativeCensusPath;
@@ -1754,6 +1769,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             }
             if(identity.samplingFormProof!=null)
                 e.put("sampling_stability",ctripSamplingSummary(identity.samplingFormProof,formHistoryPath,formHistoryBytes,formHistoryDigest));
+            if(xiaomiHomeSamplingProof!=null)
+                e.put("sampling_stability",xiaomiHomeSamplingSummary(xiaomiHomeSamplingProof,homeHistoryPath,homeHistoryBytes,homeHistoryDigest));
             if(formPair!=null){
                 e.put("form_pair_comparison",NativeCtripFormObservation.captureSummary(formPair,formHistoryPath.getName(),formHistoryBytes,formHistoryDigest,"pre_encoding"));
                 e.put("form_pair_target_events_at_read_start",pairEvents);
@@ -1820,6 +1837,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         ObservationRequest request=activeObservation;
         if(request==null||request.finished||(displayId>=0&&displayId!=request.displayId))return;
         Graph captured=request.captured;boolean content=false;CtripFormSample sampled=request.ctripSample();boolean sampledContent=false;
+        final CtripFormSample homeSampled;boolean homeSampledContent=false;
+        synchronized(request){homeSampled=request.xiaomiHomeSample;}
         try{
             content=displayId>=0&&contentType&&captured!=null&&windowId>=0
                     &&windowId==captured.windowId&&packageName!=null&&packageName.equals(captured.packageName)
@@ -1828,9 +1847,17 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             sampledContent=!content&&captured==null&&sampled!=null&&displayId==request.displayId&&contentType
                     &&windowId>=0&&windowId==sampled.window.windowId&&packageName!=null
                     &&packageName.equals(sampled.window.packageName)&&ctripFormSamplingOwner(request,SystemClock.elapsedRealtime());
-        }catch(RuntimeException unavailable){content=false;sampledContent=false;}
+            // Forward only after this same request accepted a complete exact HOME.
+            // Unknown displays, focus/window boundaries and all earlier events keep their original classification.
+            homeSampledContent=!content&&!sampledContent&&captured==null&&homeSampled!=null
+                    &&displayId==request.displayId&&contentType&&windowId>=0&&windowId==homeSampled.window.windowId
+                    &&packageName!=null&&packageName.equals(homeSampled.window.packageName)
+                    &&homeSampled.acceptedAt>=request.started&&homeSampled.completedAt<=homeSampled.acceptedAt
+                    &&xiaomiHomeSamplingOwner(request,SystemClock.elapsedRealtime());
+        }catch(RuntimeException unavailable){content=false;sampledContent=false;homeSampledContent=false;}
         synchronized(request){
             if(sampledContent)content=request.ctripFormSample==sampled&&sampled.epoch==request.ctripFormSampleEpoch;
+            if(homeSampledContent)content=request.xiaomiHomeSample==homeSampled&&homeSampled.epoch==request.xiaomiHomeSampleEpoch;
             request.recordSdkEvent(displayId<0,content?1:2,sdkEventType,displayId,windowId,
                     captured==null?-1:captured.windowId,captured!=null&&packageName!=null&&packageName.equals(captured.packageName),contentType);
         }
@@ -2152,7 +2179,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 else if(initialController!=null)admitInitialObservation(request,initialAuthorization,initialBackground);
                 else{
                     if(retryProof!=null)consumeObservationRetry(request,retryProof);
-                    request.readBefore=current;request.readAuthorization=taskAuthorization;
+                    request.readBefore=current;request.readAuthorization=taskAuthorization;request.ordinaryReadController=ownedController;
                     if(current!=null&&taskAuthorization!=null&&nativeObservationRecheckAllowed(request,currentGraph))
                         request.readIdentity=new NativeReadIdentity(currentGraph);
                 }
@@ -2598,6 +2625,185 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         return nativeAxEqual(pair.first.census,pair.second.census)
                 &&nativeAxEqual(pair.second.census,nativeAxCensus(graph));
     }
+    /** Initial explicit Xiaomi HOME only. This borrows the existing full blank-
+     * banner predicate for sampling; it creates no action, retry or new budget. */
+    private boolean xiaomiHomeSamplingOwner(ObservationRequest request,long now){
+        return request.initialController!=null&&xiaomiHomeOwner(request)
+                &&!request.finished&&!request.cancel.isCancelled()&&!request.shotPending&&!capturePending
+                &&now>=request.started&&now<request.deadline&&now<request.initialTaskDeadline;
+    }
+    private CtripFormSampleRead readXiaomiHomeSample(ObservationRequest request,Graph graph,CtripFormSample before,
+            ObservationEventWatermark readStart,ObservationEventWatermark completed,long completedAt,long epoch){
+        try{
+            if(graph==null||!xiaomiHomeSamplingOwner(request,SystemClock.elapsedRealtime())
+                    ||!nativeObservationRecheckAllowed(request,graph)||completed.unknownEvents!=0
+                    ||!completed.onlyContentSince(readStart))return null;
+            synchronized(request){
+                if(request.xiaomiHomeSample!=before||request.xiaomiHomeSampleEpoch!=epoch)return null;
+            }
+            FrozenObservationWindow window=frozenObservationWindow(graph);
+            if(window==null||graph.readStartedElapsedMs<request.started
+                    ||graph.readCompletedElapsedMs<graph.readStartedElapsedMs||graph.readCompletedElapsedMs>completedAt)return null;
+            // This is the actual future publication ID. A request/task ID is never
+            // substituted for an observation; a classified capture keeps this UUID.
+            String observationId=before==null?UUID.randomUUID().toString().replace("-",""):
+                    (String)before.census.env.get("origin_observation_id");
+            NativeActionSnapshotCheck.Snapshot census=nativeXiaomiHomeSamplingSnapshot(request,graph,
+                    request.background.profileTarget(),observationId);
+            CtripFormSample after=new CtripFormSample(request,graph,census,window,readStart,completed,completedAt,epoch);
+            if(before!=null){
+                if(!before.requestId.equals(request.requestId)||before.epoch!=epoch
+                        ||before.acceptedAt<request.started||before.completedAt>before.acceptedAt
+                        ||before.gateAcceptedAt<request.started||before.gateAcceptedAt>before.acceptedAt
+                        ||graph.readStartedElapsedMs<before.acceptedAt||after.readOrdinal!=before.readOrdinal+1
+                        ||!before.identity.matches(graph)||!before.window.matches(window)
+                        ||!readStart.onlyContentSince(before.completed)||!completed.onlyContentSince(before.completed))return null;
+                Map<String,Object> comparison=null;
+                try{comparison=NativeXiaomiSearchInputObservation.compareHome(before.census,census);}
+                catch(IllegalArgumentException changed){/* A different HOME may only seed a later original read. */}
+                if(comparison!=null){
+                    requireObservationWork(request);
+                    if(!xiaomiHomeSamplingOwner(request,SystemClock.elapsedRealtime()))return null;
+                    return new CtripFormSampleRead(before,after,comparison,
+                            xiaomiHomeSamplingHistory(request,before,after,comparison));
+                }
+            }
+            NativeXiaomiSearchInputObservation.compareHome(census,census);
+            requireObservationWork(request);
+            return xiaomiHomeSamplingOwner(request,SystemClock.elapsedRealtime())
+                    ?new CtripFormSampleRead(before,after,null,null):null;
+        }catch(IllegalArgumentException refused){return null;}
+    }
+    private boolean xiaomiHomeSampleCurrent(ObservationRequest request,Graph graph,CtripFormSampleRead read){
+        if(read==null||read.after==null||graph==null
+                ||!xiaomiHomeSamplingOwner(request,SystemClock.elapsedRealtime())
+                ||!nativeObservationRecheckAllowed(request,graph))return false;
+        CtripFormSample value=read.after;
+        synchronized(request){
+            if(!value.requestId.equals(request.requestId)||value.epoch!=request.xiaomiHomeSampleEpoch
+                    ||request.xiaomiHomeSample!=read.before||value.readOrdinal!=request.readWorksStarted
+                    ||request.readWorksStarted!=request.readWorksFinished
+                    ||!sameObservationWatermark(value.completed,request.eventWatermark())
+                    ||!value.key.equals(frameKey(graph))||!value.identity.matches(graph)
+                    ||!value.window.matches(frozenObservationWindow(graph)))return false;
+            // Validate the complete immutable values, not only the retained frame key.
+            return value.census.sha.equals(nativeXiaomiHomeSamplingSnapshot(request,graph,request.background.profileTarget(),
+                    (String)value.census.env.get("origin_observation_id")).sha);
+        }
+    }
+    private static Map<String,Object> xiaomiHomeSamplingHistory(ObservationRequest request,CtripFormSample a,
+            CtripFormSample b,Map<String,Object> comparison){
+        Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("schema","hepta.xiaomi-home-sampling-pair.v1");
+        out.put("task_id",request.taskId);out.put("request_id",request.requestId);out.put("sample_epoch",b.epoch);
+        out.put("observation_id",b.census.env.get("origin_observation_id"));
+        out.put("before_key",ctripSampleKey(a.key));out.put("after_key",ctripSampleKey(b.key));
+        out.put("before_census_sha256",a.census.sha);out.put("after_census_sha256",b.census.sha);
+        out.put("before_census",ctripSamplingCensus(a.census));out.put("after_census",ctripSamplingCensus(b.census));
+        out.put("comparison",comparison);
+        out.put("original_started_elapsed_ms",request.started);out.put("original_deadline_elapsed_ms",request.deadline);
+        out.put("original_task_deadline_elapsed_ms",request.initialTaskDeadline);
+        out.put("settle_limit_ms",ObservationStabilityGate.SETTLE_LIMIT_MS);out.put("sample_gap_ms",ObservationStabilityGate.SAMPLE_GAP_MS);
+        out.put("before_read_elapsed_ms",java.util.Arrays.asList(a.readStartedAt,a.readCompletedAt,a.completedAt,a.acceptedAt));
+        out.put("before_gate_key_accepted_elapsed_ms",a.gateAcceptedAt);
+        out.put("after_read_elapsed_ms",java.util.Arrays.asList(b.readStartedAt,b.readCompletedAt,b.completedAt));
+        out.put("sample_ordinals",java.util.Arrays.asList(a.readOrdinal,b.readOrdinal));
+        out.put("forward_binding_elapsed_ms",a.acceptedAt);out.put("forward_binding_watermark",ctripDiagnosticMark(a.completed));
+        out.put("after_read_start_watermark",ctripDiagnosticMark(b.readStart));out.put("after_event_watermark",ctripDiagnosticMark(b.completed));
+        out.put("historic_events_reclassified",false);out.put("sampling_only",true);
+        out.put("full_censuses_preserved",true);out.put("fresh_screenshot_and_saved_graph_checks_required",true);
+        out.put("fresh_action_validation_required",true);out.put("grants_action_authority",false);
+        out.put("business_completion_verified",false);return ObservationCaptureEvidence.freezeMap(out);
+    }
+    private static Map<String,Object> xiaomiHomeSamplingProof(ObservationRequest request,CtripFormSampleRead read,long admittedAt){
+        if(read.before==null||read.comparison==null||read.history==null||read.after.epoch!=request.xiaomiHomeSampleEpoch)
+            throw new IllegalStateException("classified HOME sampling lost its actual consecutive pair");
+        Map<String,Object> out=new LinkedHashMap<String,Object>(read.history);out.put("sampling_admitted_elapsed_ms",admittedAt);
+        return ObservationCaptureEvidence.freezeMap(out);
+    }
+    private boolean xiaomiHomeSamplingProofCurrent(ObservationRequest request,Map<String,Object> proof){
+        long now=SystemClock.elapsedRealtime();CtripFormSample value=request.xiaomiHomeSample;
+        return value!=null&&request.captured!=null&&xiaomiHomeSamplingOwner(request,now)
+                &&nativeObservationRecheckAllowed(request,request.captured)
+                &&request.taskId.equals(proof.get("task_id"))&&request.requestId.equals(proof.get("request_id"))
+                &&Long.valueOf(value.epoch).equals(proof.get("sample_epoch"))&&value.epoch==request.xiaomiHomeSampleEpoch
+                &&value.key.equals(frameKey(request.captured))&&value.identity.matches(request.captured)
+                &&value.window.matches(frozenObservationWindow(request.captured))
+                &&ctripSampleKey(value.key).equals(proof.get("after_key"))&&value.census.sha.equals(proof.get("after_census_sha256"))
+                &&value.census.env.get("origin_observation_id").equals(proof.get("observation_id"))
+                &&sameObservationWatermark(value.completed,request.eventWatermark())
+                &&now>=value.acceptedAt&&now>=((Long)proof.get("sampling_admitted_elapsed_ms")).longValue();
+    }
+    private void requireXiaomiHomeSamplingCapture(ObservationRequest request,ObservationProduct product){
+        Map<String,Object> proof=product.xiaomiHomeSamplingProof;
+        if(proof==null)return;
+        long now=SystemClock.elapsedRealtime();String id=(String)proof.get("observation_id");
+        if(proof!=request.xiaomiHomeCaptureProof||request.initialController==null||!xiaomiHomeOwner(request)
+                ||!request.taskId.equals(proof.get("task_id"))||!request.requestId.equals(proof.get("request_id"))
+                ||id==null||!id.matches("[0-9a-f]{32}")||product.identity==null||!product.identity.nativeRecheck
+                ||request.captured==null||!product.identity.matches(request.captured)
+                ||!nativeObservationRecheckAllowed(request,request.captured)||product.identity.frozenWindow==null
+                ||!product.identity.frozenWindow.matches(frozenObservationWindow(request.captured))
+                ||!ctripSampleKey(frameKey(request.captured)).equals(proof.get("after_key"))
+                ||!nativeXiaomiHomeSamplingSnapshot(request,request.captured,request.background.profileTarget(),id).sha.equals(proof.get("after_census_sha256"))
+                ||product.identity.capturedAt<((Long)proof.get("sampling_admitted_elapsed_ms")).longValue()
+                ||now<product.identity.capturedAt||now>=request.deadline||now>=request.initialTaskDeadline)
+            throw new IllegalStateException("original HOME sampling/capture binding changed");
+        if(product.id!=null&&!product.id.equals(id))throw new IllegalStateException("actual HOME publication ID changed");
+        product.id=id;
+    }
+    private static Map<String,Object> xiaomiHomeSamplingSummary(Map<String,Object> proof,File path,int bytes,String digest){
+        if(path==null||bytes<=0||digest==null)throw new IllegalStateException("complete HOME sampling history required");
+        Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("schema","hepta.xiaomi-home-sampling-summary.v1");
+        out.put("request_id",proof.get("request_id"));out.put("observation_id",proof.get("observation_id"));
+        out.put("before_census_sha256",proof.get("before_census_sha256"));out.put("after_census_sha256",proof.get("after_census_sha256"));
+        out.put("sampling_admitted_elapsed_ms",proof.get("sampling_admitted_elapsed_ms"));
+        out.put("original_deadline_elapsed_ms",proof.get("original_deadline_elapsed_ms"));
+        Map<String,Object> ref=new LinkedHashMap<String,Object>();ref.put("file",path.getName());ref.put("bytes",bytes);
+        ref.put("sha256",digest);ref.put("part","sampling_stability");out.put("complete_sampling_artifact",ref);
+        out.put("full_censuses_preserved",true);out.put("sampling_only",true);out.put("historic_events_reclassified",false);
+        out.put("grants_action_authority",false);out.put("business_completion_verified",false);
+        return ObservationCaptureEvidence.freezeMap(out);
+    }
+
+    /** Complete current values; the UUID is reserved for this future capture only. */
+    private NativeActionSnapshotCheck.Snapshot nativeXiaomiHomeSamplingSnapshot(ObservationRequest request,Graph graph,ProfileTarget target,String observationId){
+        Map<String,Object> binding=new LinkedHashMap<String,Object>();binding.put("observation_id",observationId);
+        Map<String,Object> raw=nativeAxCensus(graph);
+        // The original AX adapter independently requires the complete single
+        // focused application window and exact profile owner, before copying it.
+        NativeXiaomiSearchInputObservation.compareHomeAxCensuses(raw,raw,binding,target.apkSetSha256);
+        PhoneObservation.CollectionStats stats=graph.collectionStats;
+        BackgroundTaskTarget task=request.background.selection.taskTarget;
+        final String actualSelectionSha;
+        try{actualSelectionSha=NativeAppObservation.selectionSha(request.background.selection);}
+        catch(Exception unavailable){throw new IllegalArgumentException("native HOME selection evidence unavailable",unavailable);}
+        if(graph.nativeActionNodes==null||graph.nativeActionWindows==null||graph.truncated||stats==null||stats.truncated()
+                ||graph.state==null||graph.state.imeVisibility!=ImeVisibility.HIDDEN||graph.windowMetadata==null
+                ||graph.profileWindow==null||!request.taskId.equals(graph.nativeActionTaskId)
+                ||!taskAuthorization.authorization.sha256.equals(graph.nativeActionAuthorizationSha)
+                ||!actualSelectionSha.equals(graph.nativeActionSelectionSha)
+                ||!task.targetSha256.equals(graph.nativeActionTargetSha)||!task.nativeGoal.contractSha256.equals(graph.nativeActionGoalSha)
+                ||stats.childSlotsOmitted>Integer.MAX_VALUE||graph.nativeActionCapturedAt<request.started)
+            throw new IllegalArgumentException("complete current read-only native census required");
+        NativeAppEvidence.requireProfileTarget(target,graph.profileWindow);
+        Map<String,Object> env=new java.util.TreeMap<String,Object>();
+        env.put("task_id",graph.nativeActionTaskId);env.put("owner_sha256",graph.backgroundOwnerSha);
+        env.put("target_sha256",graph.nativeActionTargetSha);env.put("authorization_sha256",graph.nativeActionAuthorizationSha);
+        env.put("selection_sha256",graph.nativeActionSelectionSha);env.put("installed_set_sha256",target.apkSetSha256);
+        env.put("goal_sha256",graph.nativeActionGoalSha);env.put("background_generation",graph.backgroundGeneration);
+        env.put("origin_observation_id",observationId);
+        env.putAll(NativeAppEvidence.profileActionIdentity(graph.profileWindow));
+        env.put("package",graph.packageName);env.put("display_id",graph.displayId);env.put("window_id",graph.windowId);
+        env.put("rotation",graph.rotation);env.put("width",graph.nativeActionWidth);env.put("height",graph.nativeActionHeight);
+        env.put("root_bounds",java.util.Arrays.asList(graph.bounds.left,graph.bounds.top,graph.bounds.right,graph.bounds.bottom));
+        env.put("window_metadata_sha256",sha(graph.windowMetadata.bindFreshness("").getBytes(StandardCharsets.UTF_8)));
+        env.put("reported_windows_sha256",NativeAppEvidence.fingerprint(graph.nativeActionWindows));env.put("reported_windows_complete",true);
+        env.put("ime_visibility","hidden");env.put("captured_elapsed_ms",Long.valueOf(graph.nativeActionCapturedAt));
+        env.put("full_native_complete",true);env.put("visited",stats.visited);env.put("pending",stats.pending);
+        env.put("node_omissions",stats.nodeBudgetOmissions);env.put("text_omissions",stats.textBudgetOmissions);
+        env.put("child_omissions",Integer.valueOf((int)stats.childSlotsOmitted));
+        return new NativeActionSnapshotCheck.Snapshot(env,graph.nativeActionNodes);
+    }
     private void sampleObservation(final ObservationRequest request){
         if(!observationActive(request))return;
         if(!observationIoBusy.compareAndSet(false,true)){failObservation(request,"先前屏幕读取尚未退出");return;}
@@ -2606,21 +2812,32 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             Graph graph=null;String error=null;final long unknownEvents=request.unknownEvents,events=request.events;
             CtripFormSampleRead formRead=null;CtripFormSample previous;ObservationEventWatermark formStart;
             NativeAxSampleRead axRead=null;NativeAxSample axPrevious;
-            synchronized(request){previous=request.ctripFormSample;axPrevious=request.nativeAxSample;formStart=request.eventWatermark();}
+            CtripFormSample homePrevious;long homeEpoch;
+            synchronized(request){
+                previous=request.ctripFormSample;axPrevious=request.nativeAxSample;formStart=request.eventWatermark();
+                homePrevious=request.xiaomiHomeSample;homeEpoch=request.xiaomiHomeSampleEpoch;request.xiaomiHomePendingRead=null;
+            }
             try{
                 requireObservationWork(request);
                 try{graph=readGraph(observationBudget(request),request.background);}
                 catch(NoActiveWindow busy){request.note(ObservationDiagnostics.Event.SAMPLE_NO_ROOT);}
                 catch(StaleObservation busy){request.note(ObservationDiagnostics.Event.SAMPLE_STALE_ROOT,busy.backgroundChildUnavailable);
-                    recordNativeGraphStale(request,"sample_graph",busy,formStart,request.eventWatermark(),SystemClock.elapsedRealtime());}
+                    recordNativeGraphStale(request,"sample_graph",busy,formStart,request.eventWatermark(),SystemClock.elapsedRealtime());
+                    recordXiaomiInitialGraphStale(request,"sample_graph",busy,formStart,request.eventWatermark(),SystemClock.elapsedRealtime());}
                 // Freeze the real census endpoint before diagnostics or any pure form comparison.
                 final ObservationEventWatermark formEnd;final long formEpoch;
                 synchronized(request){formEnd=request.eventWatermark();formEpoch=request.ctripFormSampleEpoch;}
                 final long formCompletedAt=SystemClock.elapsedRealtime();
                 request.graph("sample_graph",graph);
-                recordNativeSampleCensus(request,graph,formStart,formEnd,formCompletedAt);requireObservationWork(request);
+                recordNativeSampleCensus(request,graph,formStart,formEnd,formCompletedAt);
+                recordXiaomiInitialSampleCensus(request,graph,formStart,formEnd,formCompletedAt);requireObservationWork(request);
                 formRead=readCtripFormSample(request,graph,previous,formStart,formEnd,formCompletedAt,formEpoch);
                 axRead=readNativeAxSample(request,graph,axPrevious,formStart,formEnd,formCompletedAt);
+                CtripFormSampleRead homeRead=readXiaomiHomeSample(request,graph,homePrevious,formStart,formEnd,formCompletedAt,homeEpoch);
+                synchronized(request){
+                    if(request.xiaomiHomeSampleEpoch==homeEpoch&&request.xiaomiHomeSample==homePrevious)
+                        request.xiaomiHomePendingRead=homeRead;
+                }
             }catch(Exception failure){request.note(ObservationDiagnostics.Event.SAMPLE_ERROR);error="无法读取当前活动窗口："+message(failure);}
             finally{request.worker(false);observationIoBusy.set(false);}
             final Graph sampled=graph;final String failure=error;final CtripFormSampleRead sampledForm=formRead;
@@ -2637,6 +2854,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     }
     private void acceptSample(final ObservationRequest request,Graph graph,String error,long events,long unknownEvents,
             CtripFormSampleRead formRead,NativeAxSampleRead axRead){
+        CtripFormSampleRead homeRead;
+        synchronized(request){homeRead=request.xiaomiHomePendingRead;request.xiaomiHomePendingRead=null;}
         try{
             if(!observationActive(request))return;
             if(error!=null){failObservation(request,error);return;}
@@ -2668,7 +2887,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                         &&graph.readStartedElapsedMs>=seed.graphCompletedAt
                         &&graph.readCompletedElapsedMs>=graph.readStartedElapsedMs;
                 if(!same){
-                    request.resampleSeed=null;request.clearCtripSample("SAMPLE_SEED_RESET");request.gate.resetEvidence();request.nativeSample=false;
+                    request.resampleSeed=null;request.clearCtripSample("SAMPLE_SEED_RESET");request.clearXiaomiHomeSample();request.gate.resetEvidence();request.nativeSample=false;
                     if(request.trace!=null)request.trace.reset();nativeSeedDecision(request,"invalidated_before_sample");
                 }else if(!seed.key.equals(frameKey(graph))){
                     request.resampleSeed=null;nativeSeedDecision(request,"replaced_by_sample");
@@ -2682,17 +2901,22 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     // Target events request fresh evidence; the original gate still compares the whole observed graph.
                     request.note(ObservationDiagnostics.Event.SAMPLE_EVENT_RECHECKED);
                 }else{
-                    if(graph!=null){graph.close();graph=null;}request.resampleSeed=null;request.clearCtripSample("SAMPLE_EVENT_RESET");request.gate.resetEvidence();nativeRecheck=false;
+                    if(graph!=null){graph.close();graph=null;}request.resampleSeed=null;request.clearCtripSample("SAMPLE_EVENT_RESET");request.clearXiaomiHomeSample();request.gate.resetEvidence();nativeRecheck=false;
                     request.note(ObservationDiagnostics.Event.SAMPLE_EVENT_RESET);if(request.trace!=null)request.trace.reset();
                 }
             }
             // Two complete native samples are required; an earlier legacy/incomplete sample cannot seed this path.
-            if(nativeRecheck!=request.nativeSample){request.resampleSeed=null;request.clearCtripSample("SAMPLE_MODE_RESET");request.gate.resetEvidence();if(request.trace!=null)request.trace.reset();}
+            if(nativeRecheck!=request.nativeSample){request.resampleSeed=null;request.clearCtripSample("SAMPLE_MODE_RESET");request.clearXiaomiHomeSample();request.gate.resetEvidence();if(request.trace!=null)request.trace.reset();}
             request.nativeSample=nativeRecheck;
             boolean formCurrent=ctripFormSampleCurrent(request,graph,formRead),classified=false;
+            boolean homeCurrent=xiaomiHomeSampleCurrent(request,graph,homeRead),homeClassified=false;
             long now;ObservationStabilityGate.Result result;
             synchronized(request){
-                request.ctripSamplingProof=null;
+                request.ctripSamplingProof=null;request.xiaomiHomeSamplingProof=null;
+                homeCurrent=homeCurrent&&homeRead.after.epoch==request.xiaomiHomeSampleEpoch
+                        &&request.xiaomiHomeSample==homeRead.before
+                        &&sameObservationWatermark(homeRead.after.completed,request.eventWatermark());
+                if(!homeCurrent)request.clearXiaomiHomeSample();
                 boolean initialFormCurrent=formCurrent;
                 formCurrent=formCurrent&&formRead.after.epoch==request.ctripFormSampleEpoch
                         &&request.ctripFormSample==formRead.before
@@ -2710,6 +2934,12 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     result=request.gate.sampleClassifiedPair(now,formRead.before.key,formRead.before.gateAcceptedAt,formRead.after.key,true);
                     classified=result==ObservationStabilityGate.Result.READY;
                 }
+                if(result==ObservationStabilityGate.Result.WAIT&&homeCurrent&&homeRead.before!=null&&homeRead.comparison!=null
+                        &&!homeRead.before.key.equals(homeRead.after.key)
+                        &&now>=homeRead.before.acceptedAt&&now-homeRead.before.acceptedAt>=ObservationStabilityGate.SAMPLE_GAP_MS){
+                    result=request.gate.sampleClassifiedPair(now,homeRead.before.key,homeRead.before.gateAcceptedAt,homeRead.after.key,true);
+                    homeClassified=result==ObservationStabilityGate.Result.READY;
+                }
                 // WAIT still consumes the actual current key; terminal results never obtain another budget.
                 if(result==ObservationStabilityGate.Result.WAIT)
                     result=request.gate.sample(now,graph==null?null:frameKey(graph),true);
@@ -2721,6 +2951,12 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     request.ctripFormSample=new CtripFormSample(formRead.after,now,gateAt);
                     if(formRead.before==null)recordCtripSampling(request,"SAMPLE_TARGET_BOUND",request.ctripFormSample,null,null);
                     if(classified)request.ctripSamplingProof=ctripSamplingProof(request,formRead,now);
+                }
+                if(homeCurrent&&(result==ObservationStabilityGate.Result.WAIT||result==ObservationStabilityGate.Result.READY)){
+                    boolean sameKey=homeRead.before!=null&&homeRead.before.key.equals(homeRead.after.key);
+                    long gateAt=homeClassified||!sameKey?now:homeRead.before.gateAcceptedAt;
+                    request.xiaomiHomeSample=new CtripFormSample(homeRead.after,now,gateAt);
+                    if(homeClassified)request.xiaomiHomeSamplingProof=xiaomiHomeSamplingProof(request,homeRead,now);
                 }
             }
             NativeAxSamplePair sampledAxPair=acceptNativeAxSample(request,graph,axRead,result,now);
@@ -2750,7 +2986,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             long delay=request.gate.nextSampleDelay(now);
             if(result==ObservationStabilityGate.Result.READY){
                 // The next read must earn its own pair; a throttled classified READY is not carried forward.
-                synchronized(request){request.ctripSamplingProof=null;}
+                synchronized(request){request.ctripSamplingProof=null;request.xiaomiHomeSamplingProof=null;}
                 request.note(ObservationDiagnostics.Event.SCREENSHOT_INTERVAL_WAIT);delay=Math.min(delay,screenshotDelay);
             }
             request.phase("sample_gap");
@@ -2801,6 +3037,68 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     private static Map<String,Object> observationDiagnosticWatermark(ObservationEventWatermark value){
         Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("events",value.events);
         out.put("unknown",value.unknownEvents);out.put("content",value.contentEvents);out.put("boundary",value.boundaryEvents);return out;
+    }
+    /** Copied failure values for the exact admitted initial StageA request.
+     * Identity rejection still vetoes recovery/publication through xiaomiHomeOwner.
+     * This separate diagnostic scope never reads a node, changes a latch or
+     * grants a retry; bind the original immutable trace and original budget. */
+    private boolean xiaomiInitialDiagnosticOwner(ObservationRequest request){
+        if(request==null||request.trace==null||request.initialController==null
+                ||request.initialRetrySubmission!=null||request.postEffectController!=null||request.nativeAxMode!=null
+                ||nativeSearchSession!=null||request.retrySubmission!=null||request.postEffectRetrySubmission!=null
+                ||request.background==null||request.displayId<=1||request.finished||activeObservation!=request
+                ||request.readAuthorization==null||request.readAuthorization!=taskAuthorization
+                ||actionWorkPending()||nativeCancellationWorkPending()
+                ||request.taskReadOrdinal!=1||request.readBefore!=null||request.readIdentity!=null
+                ||!initialObservationOwner(request))return false;
+        ObservationDiagnostics trace=request.trace;BackgroundSession background=request.background;
+        if(!request.taskId.equals(trace.taskId)||!request.requestId.equals(trace.requestId)
+                ||!request.taskId.equals(background.taskId)||!background.ownerSha256.equals(trace.ownerSha)
+                ||!background.generation.equals(trace.generation)
+                ||!background.selection.initialPackage.equals(trace.packageName)
+                ||request.displayId!=trace.displayId||request.displayId!=background.displayId()
+                ||request.started!=trace.started||request.deadline!=trace.deadline
+                ||request.started<0||request.deadline<=request.started||request.deadline>request.initialTaskDeadline
+                ||request.deadline>ObservationStabilityGate.requestDeadline(request.started,request.initialTaskDeadline))return false;
+        ProfileTarget target=background.profileTarget();BackgroundTaskTarget task=background.selection.taskTarget;
+        if(target==null||task==null||task.nativeGoal==null||!NativeXiaomiSearchInputObservation.PACKAGE.equals(target.packageName)
+                ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
+                ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base")))return false;
+        NativeAppGoal goal=task.nativeGoal;
+        if(goal.publicPreviewNavigation!=null){
+            if(!(request.readAuthorization instanceof TaskAuthorization.Gate))return false;
+            TaskAuthorization.Gate readGate=(TaskAuthorization.Gate)request.readAuthorization;
+            if(!request.taskId.equals(readGate.taskId)
+                    ||!background.ownerSha256.equals(readGate.authorization.instructionSha256))return false;
+            // Diagnostics may describe a refused or retired Gate. This immutable
+            // identity check never restores its frame, readiness or action authority.
+            try{return readGate.authorization.requirePublicPreviewNavigation(background.selection,goal)==goal.publicPreviewNavigation;}
+            catch(RuntimeException unavailable){return false;}
+        }
+        return NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)&&goal.readsXiaomiProduct()
+                &&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)&&goal.orderPreview!=null&&goal.orderPreview.quantity==1
+                &&"complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition);
+    }
+
+    /** Failure diagnostics only, from this admitted initial StageA request.
+     * Reuse immutable completed BFS values; never read a node or grant a retry. */
+    private void recordXiaomiInitialSampleCensus(ObservationRequest request,Graph graph,
+            ObservationEventWatermark start,ObservationEventWatermark end,long endpoint){
+        if(request.trace==null||request.initialController==null)return;
+        try{
+            if(!xiaomiInitialDiagnosticOwner(request))return;
+            request.trace.sampleCensus(nativeDiagnosticCensus(graph),observationDiagnosticWatermark(start),
+                    observationDiagnosticWatermark(end),endpoint,SystemClock.elapsedRealtime());
+        }catch(RuntimeException unavailable){/* Diagnostics cannot change a read decision. */}
+    }
+    private void recordXiaomiInitialGraphStale(ObservationRequest request,String stage,StaleObservation failure,
+            ObservationEventWatermark start,ObservationEventWatermark end,long observedAt){
+        if(request.trace==null||request.initialController==null)return;
+        try{
+            if(!xiaomiInitialDiagnosticOwner(request))return;
+            request.trace.graphStale(stage,failure.getMessage(),failure.backgroundChildUnavailable,
+                    failure.backgroundChildPath,observationDiagnosticWatermark(start),observationDiagnosticWatermark(end),observedAt);
+        }catch(RuntimeException unavailable){/* Diagnostics cannot change a read decision. */}
     }
     private static void recordNativeSampleCensus(ObservationRequest request,Graph graph,
             ObservationEventWatermark readStart,ObservationEventWatermark readEnd,long endpoint){
@@ -3020,8 +3318,13 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         if(samplingProof!=null&&!ctripSamplingProofCurrent(request,samplingProof)){
             failObservation(request,"完整表单采样的当前窗口或事件绑定已变化");return;
         }
+        final Map<String,Object> homeSamplingProof=request.xiaomiHomeSamplingProof;
+        if(homeSamplingProof!=null&&!xiaomiHomeSamplingProofCurrent(request,homeSamplingProof)){
+            failObservation(request,"完整首页采样的当前窗口或事件绑定已变化");return;
+        }
         final CaptureIdentity identity=new CaptureIdentity(request.captured,SystemClock.elapsedRealtime(),
                 request.eventWatermark(),request.nativeSample&&nativeObservationRecheckAllowed(request,request.captured),samplingProof);
+        request.xiaomiHomeCaptureProof=homeSamplingProof;request.clearXiaomiHomeSample();
         request.clearCtripSample("SAMPLE_CAPTURE_TRANSFER");
         request.note(ObservationDiagnostics.Event.CAPTURE_START);
         capturePending=true;request.shotPending=true;lastScreenshotAt=identity.capturedAt;
@@ -3054,9 +3357,11 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         request.worker(true);
         try{observationIo.execute(new Runnable(){public void run(){
             final ObservationProduct product=new ObservationProduct(identity,callbackAt);Graph after=null;
+            product.xiaomiHomeSamplingProof=request.xiaomiHomeCaptureProof;
             boolean copyEntered=false,retry=false;String error=null;
             try{
-                requireObservationWork(request);request.phase("screenshot_copy");copyEntered=true;
+                requireObservationWork(request);requireXiaomiHomeSamplingCapture(request,product);
+                request.phase("screenshot_copy");copyEntered=true;
                 product.bitmap=copyScreenshot(result);requireObservationWork(request);
                 request.phase("screenshot_graph");
                 product.pairStartedAt=SystemClock.elapsedRealtime();
@@ -3067,6 +3372,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 catch(StaleObservation busy){
                     PostEffectChildWindowCheck rechecked=recheckPostEffectChildWindow(request,product,pairStart,busy);
                     request.note(ObservationDiagnostics.Event.SCREENSHOT_GRAPH_STALE,busy.backgroundChildUnavailable,rechecked);retry=true;
+                    recordXiaomiInitialGraphStale(request,"screenshot_graph",busy,pairStart,
+                            request.eventWatermark(),SystemClock.elapsedRealtime());
                 }
                 // Freeze the read endpoint before diagnostics or pure comparison.
                 // A later event is not covered by this completed raw census.
@@ -3076,6 +3383,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 product.pairCompletedAt=SystemClock.elapsedRealtime();
                 request.graph("screenshot_graph",after);
                 if(!retry)product.homePair=nativeHomePair(request,product,after,false);
+                // A classified sampling pair may not silently fall back to another capture mode.
+                if(product.xiaomiHomeSamplingProof!=null&&(product.homePair==null||!xiaomiHomeProof(product.homePair)))retry=true;
                 if(!retry&&!identity.matches(after)&&product.homePair==null)product.formPair=nativeCtripFormPair(request,identity,after,product,false);
                 if(!retry&&!identity.matches(after)&&product.formPair==null&&product.homePair==null){request.note(ObservationDiagnostics.Event.SCREENSHOT_GRAPH_CHANGED);retry=true;
                     // The rejected pixels are never published. This complete fresh read may
@@ -3383,7 +3692,14 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         evidence.put("post_encoding_completed_events",ctripDiagnosticMark(product.postEncodingCompletedWatermark));
         evidence.put("published_pair_is_current_tree_claimed",false);evidence.put("grants_action_authority",false);
         evidence.put("business_completion_verified",false);evidence.put("fresh_action_validation_required",true);
-        byte[] bytes=new JSONObject(evidence).toString().getBytes(StandardCharsets.UTF_8);
+        JSONObject serialized=new JSONObject(evidence);
+        if(product.xiaomiHomeSamplingProof!=null){
+            if(!xiaomiHomeProof(product.homePair))throw new IllegalStateException("HOME sampling must retain the full Xiaomi A/B/C chain");
+            requireXiaomiHomeSamplingCapture(request,product);
+            // Preserve actual null-valued node fields, using the existing exact JSON transport.
+            serialized.put("sampling_stability",ordinaryCtripFormJson(product.xiaomiHomeSamplingProof,0));
+        }
+        byte[] bytes=serialized.toString().getBytes(StandardCharsets.UTF_8);
         if(bytes.length<1||bytes.length>786432)throw new IllegalStateException("complete HOME evidence byte bound");
         File path=new File(request.directory,product.id+"-home-history.json");
         if(!path.getAbsoluteFile().equals(path.getCanonicalFile())||!path.createNewFile())
@@ -3509,18 +3825,21 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             return false;
         }
     }
-    /** Only the privately classified initial HOME may keep later same-window
-     * content as historical. Its C watermark is never moved to this callback.
+    /** Only privately classified HOME may keep later same-window content as
+     * historical. Xiaomi ordinary reads keep their original live-controller
+     * binding; Ctrip retains its initial-read owner. C is never moved forward.
      * Window/focus/unknown events, revoked owners and all other phases refuse. */
     private boolean historicalHomePublication(ObservationRequest request,ObservationProduct product,ObservationEventWatermark now){
         return product.homePair!=null&&product.postEncodingHomePair!=null&&product.homeHistoryPath!=null
                 &&product.homeFirstCensus!=null&&product.homeSecondCensus!=null&&product.homePublicationCensus!=null
                 &&product.postEncodingCompletedWatermark!=null&&product.pairCompletedWatermark!=null
                 &&product.seal!=null&&product.frozenWindowRechecked&&product.checkedEvents==product.postEncodingCompletedWatermark.events
-                &&request.initialController!=null&&request.postEffectController==null&&request.nativeAxMode==null
-                &&request.retrySubmission==null&&request.readBefore==null&&request.readIdentity==null
-                &&!request.initialIdentityRejected&&initialObservationOwner(request)
-                &&SystemClock.elapsedRealtime()<request.initialTaskDeadline
+                &&(xiaomiHomeProof(product.homePair)
+                    ?xiaomiHomeOwner(request)&&SystemClock.elapsedRealtime()<request.deadline
+                    :request.initialController!=null&&request.postEffectController==null&&request.nativeAxMode==null
+                        &&request.retrySubmission==null&&request.readBefore==null&&request.readIdentity==null
+                        &&!request.initialIdentityRejected&&initialObservationOwner(request)
+                        &&SystemClock.elapsedRealtime()<request.initialTaskDeadline)
                 &&request.readAuthorization==taskAuthorization&&product.seal.authorization==request.readAuthorization
                 &&nativeObservationRecheckAllowed(request,request.captured)
                 &&now.onlyContentSince(product.postEncodingCompletedWatermark)
@@ -6190,7 +6509,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         Map<String,Object> executionBeforeInput(){requirePermitProducer(permit,false);return liveWork.state.evidence();}
         private void prepare()throws Exception{
             requirePermitProducer(permit,false);liveWork.phase("attempt_journal");values=permit.consumeInput(this);
-            permit.requireInputOriginal(this);requirePermitProducer(permit,false);
+            requirePermitProducer(permit,false);
         }
         /** Consumed before any socket attempt. The returned values have no input
          * authority without this same private object at the final send fence. */
@@ -6271,8 +6590,10 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         if(!posted){permit.close();callback.onResult(new CalendarActionResult(permit,null,null,
                 new ActionOutcome(false,false,false,"日期动作主线程未接受请求"),SystemClock.elapsedRealtime(),null));}
     }
-    private void requireCalendarInputGraph(ActionWork work,NativeAppSession.CalendarPermit permit)throws Exception{
-        work.phase("graph_read");permit.requireForAction(permit.session(),work.background);
+    private void requireCalendarInputGraph(ActionWork work,NativeAppSession.CalendarPermit permit,
+            CalendarInputAttempt input)throws Exception{
+        work.phase("graph_read");input.requirePermitProducer(permit,false);
+        permit.requireInputPure(this,input,SystemClock.elapsedRealtime());
         Graph actual=readGraph(work.budget(),work.background);
         try{
             work.check();calendarFreshRequire(actual!=null&&!actual.truncated&&!work.graph.truncated
@@ -6293,7 +6614,12 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         ActionOutcome result;BackgroundSession.CalendarDateInputReceipt receipt=null;
         try{
             work.phase("worker_started");work.check();input.prepare();
-            requireCalendarInputGraph(work,permit);permit.requireInputOriginal(input);
+            requireCalendarInputGraph(work,permit,input);
+            // The one complete final verification includes the original model,
+            // installed target, full files, publication and durable input claim.
+            // It follows the real graph; no earlier receipt or elapsed time is
+            // substituted. Live-profile/policy and final-send fences stay next.
+            permit.requireInputOriginal(input);
             // This original fence performs the actual live-profile and policy checks before effect entry.
             enterActionEffect(work);input.requirePermitProducer(permit,true);
             receipt=work.background.performCalendarDate(input,work.cancel);
@@ -6414,6 +6740,13 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                         final ObservedTargetLabels targets,final org.trillionnium.hepta.background.FixedIntentTarget fixedTarget,
                         final TaskAuthorization.Gate expectedAuthorization,final String modelRunId,final long deadline,
                         final NativeAppSession.ActionGuard nativeGuard,final Cancellation cancel,final ActionCallback callback){
+        perform(taskId,expected,decision,targets,fixedTarget,expectedAuthorization,modelRunId,deadline,nativeGuard,null,cancel,callback);
+    }
+    void perform(final String taskId,final PhoneObservation expected,final ActionDecision decision,
+                        final ObservedTargetLabels targets,final org.trillionnium.hepta.background.FixedIntentTarget fixedTarget,
+                        final TaskAuthorization.Gate expectedAuthorization,final String modelRunId,final long deadline,
+                        final NativeAppSession.ActionGuard nativeGuard,final LocalTaskController.NotesCreateFresh notesFresh,
+                        final Cancellation cancel,final ActionCallback callback){
         final long queued=SystemClock.elapsedRealtime();
         // A late callback keeps the original task sources, never a newly admitted lease.
         final QualificationScopeConfig.Bound captured;final TaskAuthorization.Gate capturedAuthorization;final BackgroundSession capturedBackground;
@@ -6443,7 +6776,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 WebFlightSession web=taskWeb;
                 WebRegionNativeBridge region=web==null?null:web.nativeRegionForDispatch(decision,modelRunId,expected);
                 snapshot=currentGraph.copyForAction(decision.nodeId,region);
-                final ActionWork work=new ActionWork(taskId,expected,modelRunId,captured,capturedAuthorization,capturedBackground,cancel,snapshot,region,queued,deadline,nativeGuard);
+                final ActionWork work=new ActionWork(taskId,expected,modelRunId,captured,capturedAuthorization,capturedBackground,cancel,snapshot,region,queued,deadline,nativeGuard,notesFresh,decision);
                 if(!actionSlot.acquire(work.state))throw new IllegalStateException("已有动作工作尚未真实退出");
                 activeAction=work;lastActionExecution=work.state;snapshot=null;
                 try{actionIo.execute(new Runnable(){public void run(){
@@ -7882,6 +8215,10 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         boolean nativeActionRevalidated;String nativeActionProof,nativeActionRejection;
         Map<String,Object> queryCensusRetry;
         WindowOwnership profileDispatchProof;
+        final LocalTaskController.NotesCreateFresh notesCreateFresh;
+        final ActionDecision notesCreateAction;
+        final List<Map<String,Object>> notesCreateFreshReads=new ArrayList<Map<String,Object>>();
+        long notesCreateFreshLastRead=-1,notesCreateFreshEffectCheck=-1;
         ActionWork(String task,PhoneObservation expected,String run,QualificationScopeConfig.Bound scope,
                 TaskAuthorization.Gate authorization,BackgroundSession background,Cancellation cancel,Graph graph,WebRegionNativeBridge nativeRegion,long queued,long deadline){
             this(task,expected,run,scope,authorization,background,cancel,graph,nativeRegion,queued,deadline,null);
@@ -7889,7 +8226,13 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         ActionWork(String task,PhoneObservation expected,String run,QualificationScopeConfig.Bound scope,
                 TaskAuthorization.Gate authorization,BackgroundSession background,Cancellation cancel,Graph graph,
                 WebRegionNativeBridge nativeRegion,long queued,long deadline,NativeAppSession.ActionGuard nativeGuard){
-            this.nativeGuard=nativeGuard;
+            this(task,expected,run,scope,authorization,background,cancel,graph,nativeRegion,queued,deadline,nativeGuard,null,null);
+        }
+        ActionWork(String task,PhoneObservation expected,String run,QualificationScopeConfig.Bound scope,
+                TaskAuthorization.Gate authorization,BackgroundSession background,Cancellation cancel,Graph graph,
+                WebRegionNativeBridge nativeRegion,long queued,long deadline,NativeAppSession.ActionGuard nativeGuard,
+                LocalTaskController.NotesCreateFresh notesFresh,ActionDecision notesAction){
+            this.nativeGuard=nativeGuard;notesCreateFresh=notesFresh;notesCreateAction=notesAction;
             this.expected=expected;this.scope=scope;this.authorization=authorization;this.background=background;
             this.cancel=cancel;this.graph=graph;this.nativeRegion=nativeRegion;
             state=new ActionExecutionState(UUID.randomUUID().toString().replace("-",""),task,run,expected.id,
@@ -7914,6 +8257,106 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         void enterEffect(){logMarker(state.enterEffect(cancel.isCancelled(),currentLease()));check();}
         void effectReturned(Boolean accepted){logMarker(state.effectReturned(accepted));}
     }
+    private void requireNotesCreateFresh(ActionWork work,ActionDecision action){
+        if(work==null||work.notesCreateFresh==null)return;
+        actionCheck(work);
+        try{
+            if(work.scope.config!=null||work.nativeGuard!=null||work.nativeRegion!=null)
+                throw new IllegalStateException("Notes fresh binding is outside an ordinary fixed-intent task");
+            work.notesCreateFresh.requireCurrent(this,ownedController,work.state.taskId,work.expected,action,
+                    work.authorization,work.background,work.state.modelRunId,work.state.queuedElapsed,work.state.deadlineElapsed);
+        }catch(Exception denied){throw new StaleObservation("stale:新鲜 Notes 创建绑定不可用："+message(denied));}
+        actionCheck(work);
+    }
+    private void recordNotesCreateFreshGraph(ActionWork work,ActionDecision action,Graph actual){
+        if(work==null||work.notesCreateFresh==null)return;
+        requireNotesCreateFresh(work,action);long now=SystemClock.elapsedRealtime();
+        if(actual==null||actual==work.graph||work.notesCreateFreshReads.size()>=2
+                ||actual.readStartedElapsedMs<work.state.queuedElapsed
+                ||actual.readStartedElapsedMs<work.notesCreateFreshLastRead
+                ||actual.readCompletedElapsedMs<actual.readStartedElapsedMs
+                ||actual.readCompletedElapsedMs>now||now>=work.state.deadlineElapsed
+                ||!work.graph.sameWindow(actual))
+            throw new StaleObservation("stale:Notes 创建缺少本次动作内的真实新图");
+        // Completion still consumes the original model frame. A fresh window alone
+        // cannot preserve its prior-visible-body collision or preCreateRows facts.
+        // Compare that complete semantic projection with EACH actual read, including
+        // the read after the durable one-use attempt. Never replace its id or clock.
+        PhoneObservation original=work.expected;
+        if(original==null||original.profileTarget!=null||original.profileWindow!=null||actual.profileWindow!=null
+                ||original.windowMetadata==null||actual.windowMetadata==null
+                ||!java.util.Objects.equals(original.packageName,actual.packageName)||original.windowId!=actual.windowId
+                ||!java.util.Objects.equals(original.backgroundGeneration,actual.backgroundGeneration)
+                ||!java.util.Objects.equals(original.windowMetadata.status,actual.windowMetadata.status)
+                ||!java.util.Objects.equals(original.windowMetadata.type,actual.windowMetadata.type)
+                ||!java.util.Objects.equals(original.windowMetadata.displayId,actual.windowMetadata.displayId)
+                ||original.nodesTruncated!=actual.truncated||original.nodes.size()!=actual.rows.size())
+            throw new StaleObservation("stale:Notes 创建前的完成判定基线已变化");
+        for(int index=0;index<original.nodes.size();index++){
+            actionCheck(work);
+            PhoneObservation.Node before=original.nodes.get(index),fresh=actual.rows.get(index);
+            if(before==null||fresh==null||before.bounds==null||fresh.bounds==null
+                    ||!java.util.Objects.equals(before.id,fresh.id)||!java.util.Objects.equals(before.packageName,fresh.packageName)
+                    ||!java.util.Objects.equals(before.text,fresh.text)||!java.util.Objects.equals(before.description,fresh.description)
+                    ||!java.util.Objects.equals(before.label(),fresh.label())||!java.util.Objects.equals(before.viewId,fresh.viewId)
+                    ||!java.util.Objects.equals(before.inputTextSha256,fresh.inputTextSha256)
+                    ||before.bounds.left!=fresh.bounds.left||before.bounds.top!=fresh.bounds.top
+                    ||before.bounds.right!=fresh.bounds.right||before.bounds.bottom!=fresh.bounds.bottom
+                    ||before.editable!=fresh.editable||before.clickable!=fresh.clickable||before.scrollable!=fresh.scrollable
+                    ||before.enabled!=fresh.enabled||before.password!=fresh.password
+                    ||!java.util.Objects.equals(before.observedAppTreeSignature,fresh.observedAppTreeSignature)
+                    ||!java.util.Objects.equals(before.className,fresh.className)
+                    ||!java.util.Objects.equals(before.nativeTreePath,fresh.nativeTreePath))
+                throw new StaleObservation("stale:Notes 创建前的完成判定节点已变化");
+            ObservedChildText.Result oldChild=before.childText,newChild=fresh.childText;
+            if(oldChild==null||newChild==null||!java.util.Objects.equals(oldChild.text,newChild.text)
+                    ||!java.util.Objects.equals(oldChild.status,newChild.status)
+                    ||!java.util.Objects.equals(oldChild.fingerprint,newChild.fingerprint)
+                    ||!java.util.Objects.equals(oldChild.rootSignature,newChild.rootSignature)
+                    ||oldChild.truncated!=newChild.truncated||oldChild.sourcesComplete!=newChild.sourcesComplete
+                    ||oldChild.visited!=newChild.visited||oldChild.sources.size()!=newChild.sources.size())
+                throw new StaleObservation("stale:Notes 创建前的派生正文来源已变化");
+            for(int sourceIndex=0;sourceIndex<oldChild.sources.size();sourceIndex++){
+                ObservedChildText.Source a=oldChild.sources.get(sourceIndex),b=newChild.sources.get(sourceIndex);
+                if(a==null||b==null||!java.util.Objects.equals(a.descendantPath,b.descendantPath)
+                        ||!java.util.Objects.equals(a.property,b.property)||!java.util.Objects.equals(a.textSha256,b.textSha256)
+                        ||!java.util.Objects.equals(a.nodeSignature,b.nodeSignature)||!java.util.Objects.equals(a.viewId,b.viewId))
+                    throw new StaleObservation("stale:Notes 创建前的派生正文证据已变化");
+            }
+        }
+        Map<String,Object> row=new java.util.LinkedHashMap<String,Object>();
+        row.put("ordinal",work.notesCreateFreshReads.size()+1);row.put("read_started_elapsed_ms",actual.readStartedElapsedMs);
+        row.put("read_completed_elapsed_ms",actual.readCompletedElapsedMs);row.put("graph_sha256",actual.digest);
+        row.put("package",actual.packageName);row.put("window_id",actual.windowId);row.put("display_id",actual.displayId);
+        row.put("background_generation",actual.backgroundGeneration);row.put("rotation",actual.rotation);
+        row.put("bounds",java.util.Arrays.asList(actual.bounds.left,actual.bounds.top,actual.bounds.right,actual.bounds.bottom));
+        row.put("profile_window",actual.profileWindow==null?null:actual.profileWindow.evidence());
+        row.put("original_completion_baseline_equal",true);
+        work.notesCreateFreshReads.add(java.util.Collections.unmodifiableMap(row));
+        work.notesCreateFreshLastRead=actual.readCompletedElapsedMs;
+    }
+    private void requireNotesCreateFreshEffect(ActionWork work){
+        if(work==null||work.notesCreateFresh==null)return;
+        requireNotesCreateFresh(work,work.notesCreateAction);
+        if(work.notesCreateFreshReads.size()!=2||work.notesCreateFreshLastRead<work.state.queuedElapsed
+                ||work.notesCreateFreshLastRead>SystemClock.elapsedRealtime())
+            throw new StaleObservation("stale:Notes 创建必须完成原日志前后的两次新图复核");
+        work.notesCreateFreshEffectCheck=SystemClock.elapsedRealtime();actionCheck(work);
+    }
+    private static Map<String,Object> notesCreateFreshEvidence(ActionWork work){
+        Map<String,Object> value=new java.util.LinkedHashMap<String,Object>(work.notesCreateFresh.evidence());
+        value.put("schema","hepta.notes-create-fresh-dispatch.v1");
+        value.put("task_id",work.state.taskId);value.put("operation_id",work.state.operationId);
+        value.put("model_run_id",work.state.modelRunId);value.put("original_observation_id",work.expected.id);
+        value.put("original_captured_elapsed_ms",work.expected.capturedElapsedMillis);
+        value.put("original_age_at_queue_ms",work.state.queuedElapsed-work.expected.capturedElapsedMillis);
+        value.put("original_observation_replaced",false);value.put("old_nodes_reused",false);
+        value.put("action_queued_elapsed_ms",work.state.queuedElapsed);value.put("action_deadline_elapsed_ms",work.state.deadlineElapsed);
+        value.put("reads",new ArrayList<Map<String,Object>>(work.notesCreateFreshReads));
+        value.put("fresh_read_count",work.notesCreateFreshReads.size());
+        value.put("effect_identity_checked_elapsed_ms",work.notesCreateFreshEffectCheck<0?null:work.notesCreateFreshEffectCheck);
+        return value;
+    }
     private static void recordStaleDiagnostic(ActionWork work,Graph before,Graph after,String selectedId){
         if(work==null||work.background==null||work.diagnosticFreshness!=null)return;
         try{
@@ -7929,6 +8372,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     }
     private static JSONObject actionDiagnosticEvidence(ActionWork work){
         JSONObject value=new JSONObject(work.state.evidence());
+        if(work.notesCreateFresh!=null)try{value.put("notes_create_fresh_dispatch",new JSONObject(notesCreateFreshEvidence(work)));}
+        catch(Exception unavailable){/* Missing audit metadata cannot authorize or repeat an effect. */}
         if(work.diagnosticFreshness!=null)try{value.put("freshness_diagnostic",new JSONObject(work.diagnosticFreshness));}
         catch(Exception unavailable){/* Preserve the original execution receipt. */}
         if(work.queryCensusRetry!=null)try{
@@ -7973,7 +8418,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     private void enterActionEffect(ActionWork work){if(work!=null){
         requireLiveProfileBeforeEffect(work);
         if(work.background!=null)work.background.requirePolicyBeforeEffect(actionCancellation(work,work.cancel),work.state.deadlineElapsed);
-        actionCheck(work);work.enterEffect();
+        requireNotesCreateFreshEffect(work);actionCheck(work);work.enterEffect();
     }}
     private static void actionEffectReturned(ActionWork work,Boolean accepted){if(work!=null)work.effectReturned(accepted);}
     private boolean refreshActionNode(ActionWork work,AccessibilityNodeInfo node){
@@ -8166,21 +8611,40 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         return first!=null&&second!=null&&NativeActionSnapshotCheck.OPEN.equals(first.get("allowed_native_purpose"))
                 &&NativeActionSnapshotCheck.OPEN.equals(second.get("allowed_native_purpose"));
     }
-    /** This additional historical pixel path is only the already-admitted
-     * explicit visual StageA owner, before its first model/action. It never
-     * switches a text task to pixels, starts a retry, or admits a later phase. */
+    /** Historical HOME pixels for the already-admitted explicit visual StageA
+     * owner. Initial and ordinary reads retain separate live-owner bindings.
+     * This never switches text to pixels, starts a retry or authorizes an action. */
     private boolean xiaomiHomeOwner(ObservationRequest request){
-        if(request.initialController==null||request.initialRetrySubmission!=null||request.taskReadOrdinal!=1
-                ||request.postEffectController!=null||request.nativeAxMode!=null||nativeSearchSession!=null
-                ||request.retrySubmission!=null||request.readBefore!=null||request.readIdentity!=null
-                ||request.initialIdentityRejected||!initialObservationOwner(request)||request.background==null
-                ||request.displayId<=1||request.readAuthorization==null||request.readAuthorization!=taskAuthorization
+        if(request.initialRetrySubmission!=null||request.postEffectController!=null||request.nativeAxMode!=null
+                ||nativeSearchSession!=null||request.retrySubmission!=null||request.postEffectRetrySubmission!=null
+                ||request.initialIdentityRejected||request.background==null||request.displayId<=1
+                ||request.readAuthorization==null||request.readAuthorization!=taskAuthorization
                 ||actionWorkPending()||nativeCancellationWorkPending())return false;
+        if(request.initialController!=null){
+            if(request.taskReadOrdinal!=1||request.readBefore!=null||request.readIdentity!=null
+                    ||!initialObservationOwner(request))return false;
+        }else{
+            // A normal later observation may follow a real window-changing Back.
+            // Bind its original live controller and old current read, never turn
+            // that old modal/tree into the new HOME census or a retry permit.
+            if(live!=this||request.ordinaryReadController==null||ownedController!=request.ordinaryReadController
+                    ||request.initialNativeTask!=null||request.postEffectNativeTask!=null||request.postEffectPermit!=null
+                    ||request.taskReadOrdinal<=1||request.taskReadOrdinal!=taskObservationAdmissions
+                    ||request.readBefore==null||request.readBefore!=current||request.readIdentity==null||currentGraph==null
+                    ||!request.readIdentity.matches(currentGraph)||!nativeObservationRecheckAllowed(request,currentGraph)
+                    ||!owns(request.taskId)||!ownsBackground(request.taskId,request.background)||taskWeb!=null)return false;
+        }
         ProfileTarget target=request.background.profileTarget();BackgroundTaskTarget task=request.background.selection.taskTarget;
         if(target==null||task==null||task.nativeGoal==null||!NativeXiaomiSearchInputObservation.PACKAGE.equals(target.packageName)
                 ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
                 ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base")))return false;
         NativeAppGoal goal=task.nativeGoal;
+        if(goal.publicPreviewNavigation!=null){
+            if(!(request.readAuthorization instanceof TaskAuthorization.Gate))return false;
+            TaskAuthorization.Gate readGate=(TaskAuthorization.Gate)request.readAuthorization;
+            try{return readGate.requireNativePreviewNavigation(request.background.selection,goal)==goal.publicPreviewNavigation;}
+            catch(RuntimeException unavailable){return false;}
+        }
         return NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)&&goal.readsXiaomiProduct()
                 &&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)&&goal.orderPreview!=null&&goal.orderPreview.quantity==1
                 &&"complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition);
@@ -8200,7 +8664,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 ||request.initialIdentity!=null&&(!request.initialIdentity.matches(request.captured)||!request.initialIdentity.matches(after)))return null;
         ProfileTarget target=request.background.profileTarget();
         requireObservationWork(request);long now=SystemClock.elapsedRealtime();
-        if(now>=request.initialTaskDeadline||identity.graphStartedAt<request.started
+        if(now>=request.deadline||request.initialController!=null&&now>=request.initialTaskDeadline
+                ||identity.graphStartedAt<request.started
                 ||identity.graphCompletedAt<identity.graphStartedAt||identity.graphCompletedAt>identity.capturedAt
                 ||after.readStartedElapsedMs<identity.capturedAt||after.readCompletedElapsedMs<after.readStartedElapsedMs
                 ||after.readCompletedElapsedMs>now||!request.eventWatermark().onlyContentSince(identity.eventWatermark))return null;
@@ -8209,6 +8674,10 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 ||after.readStartedElapsedMs<product.persistedAt))return null;
         if(!publication&&(product.path!=null||product.homeFirstCensus!=null||product.homeSecondCensus!=null))return null;
         try{
+            if(request.initialController==null){
+                requireSameProfileOwner(request.readIdentity.profileWindow,request.captured.profileWindow);
+                requireSameProfileOwner(request.readIdentity.profileWindow,after.profileWindow);
+            }
             // Allocate the actual future observation ID, never an invented prior
             // observation or a task/request ID substituted for one.
             if(product.id==null)product.id=UUID.randomUUID().toString().replace("-","");
@@ -8754,13 +9223,15 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         }
         String bindingError=targetBindingError(expected,action,targets);if(bindingError!=null)return bindingError;
         long age=SystemClock.elapsedRealtime()-expected.capturedElapsedMillis;
-        if(age<0||age>MAX_OBSERVATION_AGE_MS)return "stale:观察已过期";
+        if(age<0||(age>MAX_OBSERVATION_AGE_MS&&(work==null||work.notesCreateFresh==null)))return "stale:观察已过期";
         if(!"open".equals(action.action)&&!org.trillionnium.hepta.background.FixedIntentTools.isTool(action.action)&&!expected.packageName.equals(action.packageName))return "stale:动作应用与观察不一致";
         Graph now=null;
         try{
+            requireNotesCreateFresh(work,action);
             actionPhase(work,"graph_read");
             now=readNativeActionGraph(taskId,expected,action,work,false);
             if(!graph.sameWindow(now))return "stale:目标窗口已变化";
+            recordNotesCreateFreshGraph(work,action,now);
             if(ActionPolicy.requiresStableTree(action)){
                 WebFlightSession web=taskWeb;
                 WebFlightNativeStability.Permit permit=web==null?null:web.flightNativePermitForDispatch(action,expected);
@@ -8792,6 +9263,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         final Graph graph=graphForAction(work);
         try{
             authorizationBeforeDispatch(taskId,authorization,action,modelRunId);
+            if(work!=null&&work.notesCreateFresh!=null)work.notesCreateFresh.requireTarget(fixedTarget);
             if(backgroundFor(taskId)!=null){
                 String bindingError=targetBindingError(expected,action,targets);
                 if(bindingError!=null)throw new IllegalArgumentException(bindingError);
@@ -8894,7 +9366,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     web.beforeNativeClickInvocation(action,modelRunId);
                 }
                 if(expected.capture!=null&&expected.capture.formHistory()
-                        ||work!=null&&(work.nativeActionRevalidated||nativeSearchEntryGuard(work)||nativeFlightOpenGuard(work)||nativeProductQueryGuard(work))){
+                        ||work!=null&&(work.nativeActionRevalidated||nativeSearchEntryGuard(work)||nativeFlightOpenGuard(work)||nativeProductQueryGuard(work)
+                        ||work.nativeGuard!=null&&NativeActionSnapshotCheck.PREVIEW_SKU.equals(work.nativeGuard.purpose))){
                     finalNativeActionCheck(taskId,expected,action,work);work.nativeGuard.requireClaimed();
                 }
                 enterActionEffect(work);accepted=node.performAction(AccessibilityNodeInfo.ACTION_CLICK);actionEffectReturned(work,Boolean.valueOf(accepted));

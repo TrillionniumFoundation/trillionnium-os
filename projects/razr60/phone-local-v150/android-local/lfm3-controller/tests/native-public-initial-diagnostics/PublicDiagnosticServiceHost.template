@@ -1,0 +1,108 @@
+package org.trillionnium.hepta.local;
+import java.util.*;
+import org.trillionnium.hepta.background.ProfileTarget;
+/** Framework request values only; real Goal, Selection, authorization and producer methods. */
+final class PublicDiagnosticServiceHost {
+ static final class SystemClock {static long now;static long elapsedRealtime(){return now;}}
+ static final class Graph {final DiagnosticGraphHost.Graph value;Graph(DiagnosticGraphHost.Graph value){this.value=value;}}
+ static final class BackgroundSession {
+  String taskId=DiagnosticChecks.TASK,ownerSha256,generation=DiagnosticChecks.GENERATION;int display=9;
+  org.trillionnium.hepta.local.BackgroundSession.Selection selection;ProfileTarget target;
+  BackgroundSession(org.trillionnium.hepta.local.BackgroundSession.Selection selection){
+   this.selection=selection;target=selection.taskTarget.profileTarget;ownerSha256=selection.taskTarget.ownerSha256;
+  }
+  ProfileTarget profileTarget(){return target;}int displayId(){return display;}
+ }
+ static final class NativeReadIdentity {boolean matches(Object value){throw new AssertionError("no ordinary later read in initial diagnostic fixture");}}
+ static final class PostEffectChildWindowCheck {
+  boolean current(ObservationRequest r){throw new AssertionError("no post-effect capability");}
+  void recordNote(ObservationRequest r,boolean same){throw new AssertionError("no post-effect note");}
+ }
+ static final class ObservationRequest {
+  String taskId=DiagnosticChecks.TASK,requestId=DiagnosticChecks.REQUEST;
+  long started=1000,initialTaskDeadline=20000,deadline=ObservationStabilityGate.requestDeadline(started,initialTaskDeadline);
+  int displayId=9,taskReadOrdinal=1;BackgroundSession background;
+  Object initialController=new Object(),initialNativeTask=new Object(),readAuthorization;
+  Object initialRetrySubmission,postEffectController,nativeAxMode,retrySubmission,postEffectRetrySubmission;
+  Object ordinaryReadController,postEffectNativeTask,postEffectPermit,readBefore;
+  NativeReadIdentity readIdentity;boolean initialIdentityRejected,finished,postEffectIdentityRejected;
+  boolean postEffectSamplingRejected,readRecoveryRejected;int postEffectSamplingTypedChildFailures,readCaptureFailures;
+  Object nativeAxSample,nativeAxReadyPair;int clearCalls;long events,unknownEvents,contentEvents,boundaryEvents;
+  int intervalRetries=7;long token=11;ObservationDiagnostics trace;
+  Object xiaomiHomeSample,xiaomiHomePendingRead;long xiaomiHomeSampleEpoch;
+  Map<String,Object> xiaomiHomeSamplingProof,xiaomiHomeCaptureProof;
+  void clearCtripSample(String reason){clearCalls++;}
+{{clear_home}}
+{{reject_post_effect}}
+{{event_watermark}}
+{{note_short}}
+{{note_typed}}
+{{note_full}}
+ }
+ static final class ObservationEventWatermark {
+  final long events,unknownEvents,contentEvents,boundaryEvents;
+  ObservationEventWatermark(long e,long u,long c,long b){events=e;unknownEvents=u;contentEvents=c;boundaryEvents=b;}
+ }
+ static final class StaleObservation extends RuntimeException {
+  private static final long serialVersionUID=1L;
+  final boolean backgroundChildUnavailable;final String backgroundChildPath;
+  StaleObservation(String s,boolean child,String path){super(s);backgroundChildUnavailable=child;backgroundChildPath=path;}
+ }
+ static PublicDiagnosticServiceHost live;
+ Object ownedController,taskAuthorization,taskWeb,nativeSearchSession,current,currentGraph;
+ ObservationRequest activeObservation;BackgroundSession ownerBackground;String ownerTask;
+ int taskObservationAdmissions=1,workChecks;boolean owned=true,throwsOwner,pendingAction,pendingCancel;
+ boolean owns(String id){if(throwsOwner)throw new IllegalStateException("synthetic owner state unavailable");return owned&&Objects.equals(ownerTask,id);}
+ boolean ownsBackground(String id,BackgroundSession b){return owns(id)&&b==ownerBackground;}
+ boolean actionWorkPending(){return pendingAction;}boolean nativeCancellationWorkPending(){return pendingCancel;}
+ boolean nativeObservationRecheckAllowed(ObservationRequest r,Object g){throw new AssertionError("no ordinary later read");}
+ // Explicit Android work-check value port; no input, capture, publication, or permission is implemented.
+ void requireObservationWork(ObservationRequest r){if(r==null)throw new AssertionError("request missing");workChecks++;}
+ private static ObservationDiagnostics.CensusStamp nativeDiagnosticCensus(Graph graph){return DiagnosticGraphHost.fullStamp(graph==null?null:graph.value);}
+{{initial_owner}}
+{{home_owner}}
+{{diagnostic_owner}}
+{{watermark}}
+{{sample}}
+{{stale}}
+ boolean diagnosticScopeForHost(ObservationRequest r){return xiaomiInitialDiagnosticOwner(r);}
+ boolean businessOwnerForHost(ObservationRequest r){return xiaomiHomeOwner(r);}
+ boolean actualStaleCaller(ObservationRequest request,StaleObservation busy,ObservationEventWatermark pairStart){
+  PostEffectChildWindowCheck rechecked=null;boolean retry=false;
+{{stale_caller}}
+  return retry;
+ }
+ static ObservationDiagnostics trace(ObservationRequest r){
+  return new ObservationDiagnostics(r.taskId,r.requestId,r.background.ownerSha256,r.background.selection.initialPackage,
+    r.background.generation,r.displayId,1,r.started,r.deadline);
+ }
+ static org.trillionnium.hepta.local.BackgroundSession.Selection selected(String owner,ProfileTarget target,boolean independent){
+  return new org.trillionnium.hepta.local.BackgroundSession.Selection(
+    BackgroundTaskTarget.resolveExplicitSelection(owner,NativeAppGoal.XIAOMI_PACKAGE,Collections.singleton(NativeAppGoal.XIAOMI_PACKAGE),target),independent);
+ }
+ ObservationRequest request(String owner,ProfileTarget target,boolean independent){
+  ObservationRequest r=new ObservationRequest();r.background=new BackgroundSession(selected(owner,target,independent));
+  r.readAuthorization=TaskAuthorization.parse(owner).forExecutionSelection(r.background.selection).bind(r.taskId);
+  r.trace=trace(r);live=this;ownedController=r.initialController;taskAuthorization=r.readAuthorization;
+  activeObservation=r;ownerBackground=r.background;ownerTask=r.taskId;return r;
+ }
+ void sample(ObservationRequest request,long start,long end,String text){
+  SystemClock.now=end;request.note(ObservationDiagnostics.Event.SAMPLE_START);
+  DiagnosticGraphHost.Graph value=PublicDiagnosticGraphFixtures.graph(NativeAppGoal.XIAOMI_PACKAGE,start,end,text);
+  value.nativeActionTaskId=request.taskId;value.backgroundOwnerSha=request.background.ownerSha256;
+  value.backgroundGeneration=request.background.generation;
+  value.nativeActionAuthorizationSha=((TaskAuthorization.Gate)taskGateForGraph).authorization.sha256;
+  value.nativeActionSelectionSha=request.background.selection.taskTarget.targetSha256;
+  value.nativeActionTargetSha=request.background.selection.taskTarget.targetSha256;
+  value.nativeActionGoalSha=request.background.selection.taskTarget.nativeGoal.contractSha256;
+  ProfileTarget target=request.background.target;
+  value.profileWindow.fields.put("profile_target_sha256",target.sha256);
+  value.profileWindow.fields.put("profile_user_id",target.profile.userId);
+  value.profileWindow.fields.put("profile_user_serial",target.profile.serial);
+  value.profileWindow.fields.put("profile_full_uid",target.fullUid);
+  Graph graph=new Graph(value);
+  ObservationEventWatermark formStart=request.eventWatermark(),formEnd=formStart;long formCompletedAt=end;
+{{sample_caller}}
+ }
+ Object taskGateForGraph;
+}

@@ -64,8 +64,18 @@ compiled_parts,ax_timing_boundary=sampling_helpers['native_ax_publication_legacy
 compiled_parts,sampling_boundary=sampling_helpers['ctrip_sampling_legacy_parts'](text,compiled_parts)
 template_path=Path(__file__).with_name('ObserverPipelineHost.template')
 template=template_path.read_text()
+# Same exact refusing JSON type extension as diagnostics.generate: this
+# legacy scheduler has no HOME sampling proof and cannot serialize one.
+observer_compat=runpy.run_path(str(root/'tests/final-public083-qualification/observer_compat.py'))
+template_qualified=observer_compat['template_proof'](root,template.encode())
+if hashlib.sha256(template_qualified).hexdigest()!='8f66a666795ee827c9baea55342f96862ccb2d891cbd9c79abc2f813714be212':
+    raise RuntimeError('exact original legacy observer JSON type required')
+json_port='        JSONObject(Map<?,?> map){value=new org.json.JSONObject(map);}'
+if template.count(json_port)!=1:raise RuntimeError('unique legacy JSON type required')
+template=template.replace(json_port,json_port+'\n        JSONObject put(String key,Object item){throw new AssertionError("legacy observer cannot serialize a HOME sampling proof");}',1)
 for key,value in compiled_parts.items():template=template.replace('{{'+key+'}}',value)
 if '{{' in template:raise RuntimeError('unfilled fixture')
+template=observer_compat['public_type_ports'](template)
 fixture=out/'ObserverPipelineHost.java';fixture.write_text(template)
 record={'schema':'hepta.observation-pipeline-host.v1','production_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
         'template_sha256':hashlib.sha256(template_path.read_bytes()).hexdigest(),

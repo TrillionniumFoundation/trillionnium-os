@@ -211,16 +211,72 @@ final class NativeCalendarDateProjection {
         value.put("outside_region_pixels_grant_authority",false);value.put("pixel_tolerance",0);
         value.put("grants_dispatch_authority",false);return NativeAppEvidence.immutableMap(value);
     }
+    /** Geometry alternatives only. No date arithmetic, OCR result or day identity
+     * is assigned here; the model must select a candidate from the actual crop. */
+    List<NativeCalendarDateIntent.Rect> modelCellCandidates(){
+        List<NativeCalendarDateIntent.Rect> values=new ArrayList<NativeCalendarDateIntent.Rect>();
+        for(NativeAppEvidence.Node row:geometry.rows){
+            long width=(long)row.right-row.left;
+            for(int column=0;column<7;column++){
+                // Integer pixels strictly inside the original rational column
+                // boundaries; never round an edge into its adjacent day slot.
+                int left=Math.toIntExact((long)row.left-sourceRect.left+(width*column+6L)/7L);
+                int right=Math.toIntExact((long)row.left-sourceRect.left+width*(column+1L)/7L);
+                NativeCalendarDateIntent.Rect cell=new NativeCalendarDateIntent.Rect(left,row.top-sourceRect.top,
+                        right,row.bottom-sourceRect.top);
+                geometry.toScreen(cell); // The unchanged one-row/one-column guard.
+                values.add(cell);
+            }
+        }
+        need(!values.isEmpty()&&values.size()<=42&&values.size()%7==0,"complete bounded observed candidate grid required");
+        return Collections.unmodifiableList(values);
+    }
+    /** A bounded transcription task, not a list of preselected answers.
+     * Row positions come only from observed nodes. The private requested day
+     * and full-screen transform are deliberately absent from model input. */
     Map<String,Object> promptEvidence(){
         Map<String,Object> value=new LinkedHashMap<String,Object>();value.put("observed_month",original.observedMonth.toString());
         value.put("observation_id",original.facts.observationId);value.put("screen_sha256",original.pngSha256);
         value.put("original_screen_sha256",original.pngSha256);value.put("model_image_sha256",modelPngSha256);
         value.put("model_image_width",modelFrame.width);value.put("model_image_height",modelFrame.height);
-        value.put("coordinate_space","crop_pixels");value.put("source_rect",sourceRect.evidence());
-        value.put("observed_week_rows",geometry.evidence.get("observed_week_rows"));
-        value.put("columns_per_week",7);value.put("whole_month_or_whole_row_rectangle_allowed",false);
+        value.put("coordinate_space","crop_pixels");
+        List<Map<String,Object>> rows=new ArrayList<Map<String,Object>>();
+        for(NativeAppEvidence.Node row:geometry.rows){
+            Map<String,Object> item=new LinkedHashMap<String,Object>();item.put("node_id",row.id);
+            item.put("model_bounds",translate(rect(row),-sourceRect.left,-sourceRect.top).evidence());rows.add(item);
+        }
+        value.put("observed_week_rows",rows);value.put("transcription_rows",rows.size());
+        value.put("columns_per_week",7);value.put("read_order","top_to_bottom_then_left_to_right");
+        value.put("visible_days_format","seven comma-separated day numbers per row; semicolon between rows");
+        value.put("zero_means_empty_or_unreadable",true);value.put("requested_day_disclosed",false);
         value.put("projection_sha256",projectionSha256);value.put("day_coordinates_must_come_from_image",true);
+        value.put("model_transcription_is_date_proof",false);
         return NativeAppEvidence.immutableMap(value);
+    }
+    int transcribedTargetIndex(String visibleDays,int requestedDay){
+        need(visibleDays!=null&&visibleDays.length()>0&&visibleDays.length()<=125
+                &&requestedDay>=1&&requestedDay<=31,"bounded original visible-day transcription required");
+        String[] rows=visibleDays.split(";",-1);
+        need(rows.length==geometry.rows.size(),"transcription must cover every actually observed week row");
+        boolean[] seen=new boolean[32];int at=0,target=-1,previous=0;
+        for(String row:rows){
+            String[] columns=row.split(",",-1);
+            need(columns.length==7,"each observed week row requires exactly seven transcribed slots");
+            for(String value:columns){
+                need(value.matches("0|[1-9]|[12][0-9]|3[01]"),"day transcription must be canonical 0..31");
+                int day=Integer.parseInt(value);
+                need(day<=original.observedMonth.lengthOfMonth(),"transcribed day does not belong to the observed month");
+                if(day>0){
+                    need(!seen[day]&&day>previous,"visible month day readings must be unique and ordered");
+                    seen[day]=true;previous=day;
+                    if(day==requestedDay){need(target<0,"requested day transcription is ambiguous");target=at;}
+                }
+                at++;
+            }
+        }
+        need(at==modelCellCandidates().size()&&target>=0,
+                "requested day must be read exactly once from the actual image; unknown is not a day");
+        return target;
     }
     private static NativeCalendarDateIntent.Rect rect(NativeAppEvidence.Node n){return new NativeCalendarDateIntent.Rect(n.left,n.top,n.right,n.bottom);}
     private static NativeCalendarDateIntent.Rect rectIfNonempty(NativeAppEvidence.Node n){return n.right>n.left&&n.bottom>n.top&&n.left>=0&&n.top>=0?rect(n):null;}

@@ -18,7 +18,10 @@ final class BackgroundTaskTarget {
     static final String HELPER="org.trillionnium.hepta.webhelper";
     static final String NATIVE_APP="native_app",WEB_HELPER="web_helper";
     /** Pure identity interface; the real final BackgroundSession.Selection implements it. */
-    interface SelectionBinding { BackgroundTaskTarget executionTarget(); }
+    interface SelectionBinding {
+        BackgroundTaskTarget executionTarget();
+        default NativeAppGoal.PublicPreviewNavigation publicPreviewNavigation(){return null;}
+    }
     final String packageName,recognition,ownerSha256,originalInitialPackage;
     final List<String> originalPackages;
     final Set<String> effectivePackages;

@@ -67,9 +67,20 @@ public final class NativeCalendarProjectionHostTest {
         f.put("left",l);f.put("top",t);f.put("right",r);f.put("bottom",b);return f;
     }
     static String raw(NativeCalendarDateEnvelope e,int l,int t,int r,int b){return NativeCalendarDateProtocolHostTest.json(fields(e,l,t,r,b));}
+    // Synthetic transcription values exercise the current producer. The pixels
+    // carry no asserted day semantics and no date is independently verified.
+    static Map<String,Object> gridFields(NativeCalendarDateEnvelope e,int slot){
+        int count=e.projection.modelCellCandidates().size();StringBuilder days=new StringBuilder();
+        for(int i=0;i<count;i++){if(i>0)days.append(i%7==0?';':',');days.append(i==slot?e.goal.departureDate.getDayOfMonth():0);}
+        Map<String,Object> f=new LinkedHashMap<String,Object>();f.put("reason","读取日期");
+        f.put("action",NativeCalendarDateIntent.GRID_ACTION);f.put("observation_id",e.facts.observationId);
+        f.put("package",NativeAppGoal.CTRIP_PACKAGE);f.put("goal_sha256",e.goal.contractSha256);
+        f.put("screen_sha256",e.pngSha256);f.put("visible_days",days.toString());return f;
+    }
+    static String gridRaw(NativeCalendarDateEnvelope e,int slot){return NativeCalendarDateProtocolHostTest.json(gridFields(e,slot));}
     static NativeCalendarDateProtocol proposed(NativeCalendarDateEnvelope e)throws Exception{
         NativeCalendarDateProtocol p=new NativeCalendarDateProtocol(e);
-        p.propose(raw(e,200,130,230,160),NativeCalendarDateProtocolHostTest.id(),START+1000,START+9000,START+30000);return p;
+        p.propose(gridRaw(e,1),NativeCalendarDateProtocolHostTest.id(),START+1000,START+9000,START+30000);return p;
     }
     public static void main(String[] args)throws Exception{
         out=Paths.get(args[0]);work=Paths.get(args[1]);Files.createDirectory(work);
@@ -83,25 +94,32 @@ public final class NativeCalendarProjectionHostTest {
             check(Arrays.equals(before,Files.readAllBytes(s.spec.image)),"full original PNG bytes retained");
             check(e.modelImage().capturedElapsedMillis==e.image.capturedElapsedMillis,"crop cannot renew capture time");
             check(e.modelImage().displayId==e.image.displayId&&e.modelImage().windowId==e.image.windowId,"original window identity retained");
-            NativeCalendarDateIntent cell=NativeCalendarDateIntent.parse(raw(e,200,130,230,160),e);
-            check(cell.cell.left==250&&cell.cell.top==330&&cell.modelCell.top==130,"exact reversible coordinate translation");
+            reject(()->NativeCalendarDateIntent.parse(raw(e,200,130,230,160),e));
+            NativeCalendarDateIntent cell=NativeCalendarDateIntent.parse(gridRaw(e,1),e);
+            NativeCalendarDateIntent.Rect selected=e.projection.modelCellCandidates().get(1);
+            check(cell.modelCell.same(selected)&&cell.cell.left==selected.left+50&&cell.cell.top==selected.top+200,
+                    "current complete slot preserves exact reversible coordinate translation");
             check(Boolean.FALSE.equals(e.projection.evidence().get("grants_dispatch_authority")),"crop cannot grant authority");
             check(e.facts.observationId.equals(e.modelPromptEvidence().get("observation_id")),"prompt identifies the actual original observation");
             check(e.pngSha256.equals(e.modelPromptEvidence().get("screen_sha256")),"prompt keeps the exact original full-frame screen hash");
             Files.write(out.resolve("PROJECTION.json"),new JSONObject(e.projection.evidence()).toString(2).getBytes(StandardCharsets.UTF_8));
         });
-        one("every_observed_row_and_column_can_be_model_selected_without_date_inference",()->{
+        one("every_observed_slot_can_be_synthetically_transcribed_without_date_authority",()->{
             NativeCalendarDateEnvelope e=new Scenario().source();
             for(int row=0;row<6;row++)for(int col=0;col<7;col++){
                 int x=(int)(((long)col*1124)/7)+40,y=130+row*250;
-                NativeCalendarDateIntent cell=NativeCalendarDateIntent.parse(raw(e,x,y,x+20,y+20),e);
-                check(cell.cell.left==x+50&&cell.cell.top==y+200,"same model proposal mapped without inferring a date");
+                reject(()->NativeCalendarDateIntent.parse(raw(e,x,y,x+20,y+20),e));
+                NativeCalendarDateIntent cell=NativeCalendarDateIntent.parse(gridRaw(e,row*7+col),e);
+                NativeCalendarDateIntent.Rect selected=e.projection.modelCellCandidates().get(row*7+col);
+                check(cell.modelCell.same(selected)&&cell.cell.left==selected.left+50&&cell.cell.top==selected.top+200,
+                        "unique synthetic visible-day slot maps through unchanged private geometry");
             }
         });
         one("whole_month_whole_crop_and_whole_row_are_refused",()->{
             NativeCalendarDateEnvelope e=new Scenario().source();
             for(int[] b:new int[][]{{0,60,1124,1700},{0,0,1124,1700},{0,100,1124,300},{0,613,1224,973}})
-                reject(()->NativeCalendarDateIntent.parse(raw(e,b[0],b[1],b[2],b[3]),e));
+                {reject(()->NativeCalendarDateIntent.parse(raw(e,b[0],b[1],b[2],b[3]),e));
+                 reject(()->e.projection.toScreen(new NativeCalendarDateIntent.Rect(b[0],b[1],b[2],b[3])));}
             Scenario plain=new Scenario();NativeCalendarDateEnvelope full=plain.capture(null,false);
             reject(()->NativeCalendarDateIntent.parse(raw(full,full.monthRegion.left,full.monthRegion.top,full.monthRegion.right,full.monthRegion.bottom),full));
         });
@@ -109,7 +127,8 @@ public final class NativeCalendarProjectionHostTest {
             NativeCalendarDateEnvelope e=new Scenario().source();
             for(int[] b:new int[][]{{150,130,180,160},{200,280,230,380},{200,310,230,330},{200,10,230,40},
                     {-1,130,20,160},{200,130,1125,160},{200,130,230,1701},{8191,8191,8192,8192}})
-                reject(()->NativeCalendarDateIntent.parse(raw(e,b[0],b[1],b[2],b[3]),e));
+                {reject(()->NativeCalendarDateIntent.parse(raw(e,b[0],b[1],b[2],b[3]),e));
+                 reject(()->e.projection.toScreen(new NativeCalendarDateIntent.Rect(b[0],b[1],b[2],b[3])));}
         });
         one("one_pixel_outside_protected_region_does_not_change_model_input",()->{
             NativeCalendarDateEnvelope e=new Scenario().source();Scenario current=new Scenario();current.pixel(1000,2500);
@@ -153,7 +172,7 @@ public final class NativeCalendarProjectionHostTest {
                 Scenario s=new Scenario();s.nodes.removeIf(n->"n20".equals(n.id));
                 s.nodes.add(NativeCalendarDateProtocolHostTest.node("n20",kind==2?"0/9/2":"0/0/2",kind==0?"android.widget.Button":"android.view.View",
                         "android.widget.ListView","",kind==1?"unknown row content":"",50,300,1174,500,false));
-                if(kind==2){NativeCalendarDateEnvelope e=s.source();reject(()->NativeCalendarDateIntent.parse(raw(e,200,130,230,160),e));}
+                if(kind==2){NativeCalendarDateEnvelope e=s.source();reject(()->NativeCalendarDateIntent.parse(raw(e,200,130,230,160),e));reject(()->e.projection.toScreen(new NativeCalendarDateIntent.Rect(200,130,230,160)));}
                 else reject(s::source);
             }
         });
@@ -163,7 +182,7 @@ public final class NativeCalendarProjectionHostTest {
             NativeCalendarDateProtocol p=proposed(e);reject(()->p.consumeFresh(f.fresh(e),f.spec.clock));
         });
         one("source_and_model_png_hashes_cannot_be_substituted",()->{
-            NativeCalendarDateEnvelope e=new Scenario().source();Map<String,Object> f=fields(e,200,130,230,160);
+            NativeCalendarDateEnvelope e=new Scenario().source();Map<String,Object> f=gridFields(e,1);
             f.put("screen_sha256",e.modelImage().imageSha256);reject(()->NativeCalendarDateIntent.parse(NativeCalendarDateProtocolHostTest.json(f),e));
         });
         one("mutated_or_missing_projected_file_refuses_original_currentness",()->{
@@ -226,13 +245,14 @@ public final class NativeCalendarProjectionHostTest {
             NativeCalendarDateProtocol p=new NativeCalendarDateProtocol(e);
             reject(()->p.propose(raw(e,0,0,1124,1700),NativeCalendarDateProtocolHostTest.id(),START+1000,START+9000,START+30000));
             check(p.closed(),"malformed whole-crop output closes model slot");
-            reject(()->p.propose(raw(e,200,130,230,160),NativeCalendarDateProtocolHostTest.id(),START+1000,START+9000,START+30000));
+            reject(()->p.propose(gridRaw(e,1),NativeCalendarDateProtocolHostTest.id(),START+1000,START+9000,START+30000));
         });
         boolean passed=true;for(Map<String,Object> row:cases)passed&=Boolean.TRUE.equals(row.get("passed"));
         Map<String,Object> report=new LinkedHashMap<String,Object>();report.put("schema","hepta.calendar-model-projection-host.v1");
         report.put("all_pass",passed);report.put("cases",cases.size());report.put("assertions",assertions);report.put("checks",cases);
         report.put("phone_operations",0);report.put("actual_model_executed",false);report.put("android_platform_tested",false);
         report.put("calendar_date_selected",false);report.put("business_verified",false);
+        report.put("synthetic_visible_day_transcriptions",true);report.put("legacy_model_rectangles_rejected",true);
         Files.write(out.resolve("CASES.json"),new JSONObject(report).toString(2).getBytes(StandardCharsets.UTF_8));
         System.out.println(new JSONObject(report).toString());if(!passed)System.exit(1);
     }

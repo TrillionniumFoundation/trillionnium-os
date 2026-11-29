@@ -55,13 +55,17 @@ final class NativeAppObservation {
         PhoneObservation.CollectionStats stats=observed.collectionStats;
         boolean complete=stats!=null&&!stats.truncated()&&stats.retained==nodes.size()&&stats.pending==0
                 &&stats.childSlotsOmitted==0&&stats.nodeBudgetOmissions==0&&stats.textBudgetOmissions==0;
+        boolean publicNavigation=target.nativeGoal.publicPreviewNavigation!=null
+                &&selected.publicPreviewNavigation()==target.nativeGoal.publicPreviewNavigation
+                &&authorization.frame().allows("click")&&authorization.frame().allows("scroll");
+        if(publicNavigation)authorization.requireNativePreviewNavigation(selected,target.nativeGoal);
         return new NativeAppEvidence.Frame(task,target.ownerSha256,target.targetSha256,authorization.authorization.sha256,actual,
                 observed.id,observed.packageName,observed.backgroundGeneration,observed.state.appTreeSha256,observed.treeSha256,
                 observed.screenshotSha256,originalRecordSha,TaskCompletionGate.webFrameSha(completion),completion.displayId,
                 observed.windowId,observed.rotation,observed.width,observed.height,observed.windowBounds.left,observed.windowBounds.top,
                 observed.windowBounds.right,observed.windowBounds.bottom,observed.capturedElapsedMillis,observed.nodesTruncated,complete,nodes,
                 completion.windowType,completion.metadataObserved,observed.profileWindow,observed.capture,
-                NativeXiaomiDetailScroll.ownerRequested(target.nativeGoal)?observed.pixelNativeCensus:null);
+                (NativeXiaomiDetailScroll.ownerRequested(target.nativeGoal)||publicNavigation)?observed.pixelNativeCensus:null);
     }
     private static Object value(Object v)throws Exception{
         if(v==null||v==JSONObject.NULL)return null;

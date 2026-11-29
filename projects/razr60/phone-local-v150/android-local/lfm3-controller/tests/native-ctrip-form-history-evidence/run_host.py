@@ -20,13 +20,18 @@ def main():
     h=load(source/"tests/observation-diagnostics/run_host.py","form_full_census_source_helpers")
     service=source/PKG/"HeptaAccessibilityService.java";raw=service.read_text()
     splices=json.loads((HERE/"service-splices.json").read_text())
-    if h.sha(raw.encode())!=splices["result_sha256"]:raise RuntimeError("exact current Service source")
-    original=raw
+    ordinary_sources=h.ordinary_form_evidence_sources(source)
+    ordinary_pins=("548caed1aa525c60824143cdeb58512c1299ba77ac0a315b16ae76805276d660","f72f1fc27d942e0013a3c17017ba6837b744bea6362f8d9ddf3b12195bdc1b1c")
+    if any(meta(p)["sha256"]!=pin for p,pin in zip(ordinary_sources[2:4],ordinary_pins)):raise RuntimeError("exact ordinary HOME proof inputs")
+    qualified,source082_proof=h.ordinary_home_source_predecessor(raw)
+    ordinary=load(ordinary_sources[2],"form_ordinary_home_proof").predecessor(qualified).decode()
+    if h.sha(ordinary.encode())!=splices["result_sha256"]:raise RuntimeError("exact FORM Service proof predecessor")
+    original=ordinary
     for item in reversed(splices["splices"]):
         if original.count(item["after"])!=1:raise RuntimeError("one exact new splice: "+item["name"])
         original=original.replace(item["after"],item["before"])
     if h.sha(original.encode())!=splices["base_sha256"]:raise RuntimeError("full original Service inverse")
-    if raw.count("readGraph(")!=original.count("readGraph(") or raw.count("SystemClock.")!=original.count("SystemClock."):
+    if ordinary.count("readGraph(")!=original.count("readGraph(") or ordinary.count("SystemClock.")!=original.count("SystemClock."):
         raise RuntimeError("no extra platform reads or clock samples")
     anchors=[
       "    private void retainOrdinaryCtripFormCensuses(",
@@ -64,9 +69,11 @@ def main():
     sources=[source/PKG/n for n in names]+[producer,value_port]
     fixture=source/"tests/native-ctrip-form-observation/form-region-nodes.json"
     originals=[service,source/PKG/"NativeAppEvidence.java",fixture,HERE/"OrdinaryFormHistoryHostTest.template",
-               HERE/"service-splices.json",Path(__file__).resolve(),source/"tests/observation-diagnostics/run_host.py"]+sources
+               HERE/"service-splices.json",Path(__file__).resolve(),source/"tests/observation-diagnostics/run_host.py"]+ordinary_sources+sources
     inputs=[meta(p) for p in originals];tools=[meta(p) for p in [java,javac,java.parent.parent/"lib/modules",java.parent.parent/"lib/ct.sym",jar]]
     result=dict(schema="hepta.ctrip-ordinary-form-evidence-host.v1",all_pass=False,stages=[],input_before=inputs,tools_before=tools,
+       source082_proof=source082_proof,
+       ordinary_home_proof_copy_inverse=dict(inputs=[meta(p) for p in ordinary_sources],current_sha256=h.sha(raw.encode()),prior_sha256=h.sha(ordinary.encode()),whole_source_inverse_verified=True,proof_copy_only=True,actual_current_methods_compiled=True),
        service_full_inverse_verified=True,actual_service_members=[dict(anchor=x,bytes=len(y.encode()),sha256=h.sha(y.encode())) for x,y in zip(anchors,members)],
        actual_value_copy_members=[dict(anchor=x,bytes=len(y.encode()),sha256=h.sha(y.encode())) for x,y in zip(port_anchors,port_members)],
        original_read_graph_and_clock_counts_unchanged=True,original_proof_cap=262144,original_sidecar_cap=786432,

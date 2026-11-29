@@ -149,8 +149,9 @@ final class CensusProjectionBridge {
   private ProfileProofBoundary(){throw new AssertionError("legacy census fixture cannot create a profile proof");}
   Map<String,Object> evidence(){throw new AssertionError("legacy census fixture cannot serialize profile authority");}}
  static final class ActionWork {final ActionExecutionState state;String diagnosticFreshness,nativeActionRejection,nativeActionProof;Guard nativeGuard;ProfileProofBoundary profileDispatchProof;
-  Map<String,Object> queryCensusRetry;
+  Map<String,Object> queryCensusRetry;final Object notesCreateFresh=null;
   ActionWork(ActionExecutionState state){this.state=state;}}
+ static Map<String,Object> notesCreateFreshEvidence(ActionWork work){throw new AssertionError("fresh Notes evidence unavailable in census budget fixture");}
  static final class Action {String action="click",packageName="ctrip.android.view",appLabel=null;}
  static final class Before {String packageName="ctrip.android.view";}
  static final class Outcome {boolean accepted=false,dispatched=false,stale=true;String detail="原生目的复核失败: actual ancestor changed: 0";}

@@ -141,6 +141,7 @@ def main():
    '    private static String fileSha256(File file)throws Exception{',
    '    String observationTimeoutMessage(String taskId){']:
    ha.append(member('HeptaAccessibilityService.java',H,anchor))
+  ha.append("    private static void requireNotesCreateFreshEffect(ActionWork work){\n        if(work!=null&&work.notesCreateFresh!=null)throw new AssertionError(\"fresh Notes effect unavailable in calendar fixture\");\n    }\n    private static Map<String,Object> notesCreateFreshEvidence(ActionWork work){\n        throw new AssertionError(\"fresh Notes evidence unavailable in calendar fixture\");\n    }\n    private void recordXiaomiInitialGraphStale(ObservationRequest request,String stage,StaleObservation failure,\n            ObservationEventWatermark start,ObservationEventWatermark end,long observedAt){\n        if(request.trace==null||request.initialController==null)return;\n        throw new AssertionError(\"initial Xiaomi diagnostics unavailable in calendar fixture\");\n    }\n")
   ha.append(block('HeptaAccessibilityService.java',H,'    interface CalendarActionCallback {','    public void perform(final String taskId,final PhoneObservation expected,final ActionDecision decision,\n                        final ObservedTargetLabels targets,final TaskAuthorization.Gate expectedAuthorization,final String modelRunId,'))
   for anchor in [
    '    private final class ActionWork {',
@@ -190,6 +191,7 @@ def main():
       member('LocalTaskController.java',L,'    private static final class Stopped extends Exception {'),
       member('LocalTaskController.java',L,'    private static void record(File directory,String name,JSONObject value)throws Exception{')]
   lt.append(block('LocalTaskController.java',L,'    private static final String NATIVE_CALENDAR_SYSTEM=', '    private ModelAnswer awaitModel('))
+  lt.append('    static final class NotesCreateFresh {private NotesCreateFresh(){throw new AssertionError("fresh Notes capability unavailable in calendar fixture");}}')
   generated('org/trillionnium/hepta/local/LocalTaskController.java',(here/'ControllerActionHost.template').read_text().replace('@@ACTUAL_LTC@@','\n'.join(lt)))
   qc=selected['org.trillionnium.hepta.local.QualificationScopeConfig'].read_text()
   additions=[member('QualificationScopeConfig.java',Q,'    static final class Bound {')]

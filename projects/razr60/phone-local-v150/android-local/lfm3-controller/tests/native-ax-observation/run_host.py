@@ -81,12 +81,14 @@ def generate(source,out,h,snap):
   matches=[line.strip() for line in provider.splitlines() if marker in line]
   if len(matches)!=1:raise RuntimeError('actual Ctrip provider constant boundary')
   constants.append(matches[0])
- s=once(s,'    static final class NativeAppGoal {String ownerSha256,packageName;}',
+ # The real imported ProfileTarget must not be shadowed by the refusing shared port.
+ s=once(s,'    static final class ProfileTarget {\n        final String packageName=null;final long versionCode=0;\n        final Map<String,String> apkHashes=Collections.emptyMap();\n        private ProfileTarget(){throw new AssertionError("legacy observer cannot create a profile target");}\n    }\n','')
+ s=once(s,'    static final class NativeAppGoal {\n        static final String PRODUCT_ORDER_PREVIEW="native_product_order_preview",PRODUCT_MODEL="AX3000T";\n        String ownerSha256,packageName,kind,productModel,recognition;NativeOrderPreview orderPreview;\n        boolean readsXiaomiProduct(){throw new AssertionError("legacy observer has no Xiaomi goal capability");}\n    }',
  '''    static final class NativeAppGoal {
         static final String PRODUCT_PRICE="native_product_price",XIAOMI_PACKAGE="com.xiaomi.shop";
         static final String CTRIP_PACKAGE="ctrip.android.view",FLIGHT_RESULTS="native_flight_results";
         static final String PRODUCT_ORDER_PREVIEW="native_product_order_preview",PRODUCT_MODEL="AX3000T";
-        String ownerSha256,packageName,kind,fromCity,toCity,productModel;int adults,children,infants;Object orderPreview;
+        String ownerSha256,packageName,kind,fromCity,toCity,productModel,recognition;int adults,children,infants;NativeOrderPreview orderPreview;
         ACTUAL_XIAOMI_PROVIDER_VALUE_PREDICATE
     }
     static final class NativeCtripFlightPage { ACTUAL_CTRIP_PROVIDER_VALUE_PREDICATE }
@@ -123,7 +125,7 @@ def generate(source,out,h,snap):
  s=once(s,'ACTUAL_CTRIP_PROVIDER_VALUE_PREDICATE','\n'.join(constants)+'\n'+supported)
  s=once(s,'ACTUAL_XIAOMI_PROVIDER_VALUE_PREDICATE',product_supported)
  s=once(s,'FLIGHT_RESULTS="native_flight_results"','FLIGHT_RESULTS="'+goal_kind[0]+'"')
- s=once(s,'        Object profileTarget(){return null;} // Explicit scheduling fixture has no profile selection.',
+ s=once(s,'        ProfileTarget profileTarget(){return null;} // Explicit scheduling fixture still has no profile selection.',
      '        ProfileTarget observedProfileTarget;ProfileTarget profileTarget(){return observedProfileTarget;} // Explicit synthetic profile transport; no phone permission.')
  s=once(s,'    static final class BackgroundSession {',
  '''    static final class BackgroundSession {

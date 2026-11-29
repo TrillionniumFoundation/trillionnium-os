@@ -48,7 +48,7 @@ def calendar_legacy_types(source, output, files):
     if compiled.replace(inserted,b"",1)!=raw:raise RuntimeError("Session compiler copy is not reversible")
     constant_source=source/"src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java"
     constant_raw=constant_source.read_bytes()
-    constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
+    constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v3",ACTION="calendar.select_date";'
     if constant_raw.splitlines().count(constants)!=1:raise RuntimeError("Actual calendar schema/action constants changed")
     ports=output/"calendar-legacy-types";ports.mkdir()
     values=[
@@ -237,9 +237,60 @@ final class ObservedPageFacts {
     # boundary which canonical adds separately; no automatic selection exists here.
     auto_helper=source/"tests/native-app/legacy-boundary/prepare_search_pure.py"
     auto_raw=auto_helper.read_bytes()
-    if (len(auto_raw),hashlib.sha256(auto_raw).hexdigest())!=(3525, 'af2cc4a9f385165e4b5924a06d239cd32c395b97c7d15f57492e321ecf59dae4'):
+    auto_historical=auto_raw
+    source083_helper_proof=None
+    source083_inverse_path=source/"tests/exact-admission/FINAL-SEARCH-HELPER-INVERSE.json"
+    source083_inverse_raw=source083_inverse_path.read_bytes()
+    if (len(source083_inverse_raw),hashlib.sha256(source083_inverse_raw).hexdigest())!=(3554,"18a6f7f208cd950c98771b2975cea34c6029478d5426f49875398de9aae1290b"):
+        raise RuntimeError("Exact complete final helper qualification data required")
+    source083_inverse=json.loads(source083_inverse_raw)
+    if (source083_inverse.get("schema")!="hepta.final083.exact-search-helper-proof.v1"
+            or source083_inverse.get("path")!="tests/native-app/legacy-boundary/prepare_search_pure.py"
+            or (len(auto_raw),hashlib.sha256(auto_raw).hexdigest())!=(
+                source083_inverse["current"]["bytes"],source083_inverse["current"]["sha256"])
+            or not source083_inverse.get("splices")):
+        raise RuntimeError("Exact current final helper source required")
+    for splice in reversed(source083_inverse["splices"]):
+        old_part=splice["before"].encode("utf-8");new_part=splice["after"].encode("utf-8")
+        if not old_part or not new_part or auto_historical.count(new_part)!=1:
+            raise RuntimeError("Unique complete final helper inverse seam required")
+        auto_historical=auto_historical.replace(new_part,old_part,1)
+    source083_forward=auto_historical
+    for splice in source083_inverse["splices"]:
+        old_part=splice["before"].encode("utf-8");new_part=splice["after"].encode("utf-8")
+        if source083_forward.count(old_part)!=1:raise RuntimeError("Unique final helper roundtrip seam required")
+        source083_forward=source083_forward.replace(old_part,new_part,1)
+    if source083_forward!=auto_raw:raise RuntimeError("Complete final helper roundtrip differs")
+    if ((len(auto_historical),hashlib.sha256(auto_historical).hexdigest())!=(
+            source083_inverse["previous"]["bytes"],source083_inverse["previous"]["sha256"])
+            or source083_inverse_path.read_bytes()!=source083_inverse_raw
+            or auto_helper.read_bytes()!=auto_raw):
+        raise RuntimeError("Complete original 5003 helper proof or unchanged current source required")
+    source083_helper_proof={"data":{"path":str(source083_inverse_path),
+        "bytes":len(source083_inverse_raw),"sha256":hashlib.sha256(source083_inverse_raw).hexdigest()},
+        "current":source083_inverse["current"],"previous":source083_inverse["previous"],
+        "whole_source_inverse_verified":True,"whole_source_roundtrip_verified":True,
+        "proof_copy_only":True,"actual_current_helper_imported_below":True}
+    if (len(auto_historical),hashlib.sha256(auto_historical).hexdigest())==(5003,'26869ad8ed557fc9174254c6efe35801572e525a2779c11a8ec47b7a74d7f226'):
+        inverse_path=source/"tests/native-calendar-source-admission/LEGACY-SEARCH-HELPER-INVERSE.json"
+        inverse_raw=inverse_path.read_bytes()
+        if (len(inverse_raw),hashlib.sha256(inverse_raw).hexdigest())!=(2539,'b449f9dc78d4e9a0c41bb370d7c056a1ec8593ba5732b11483ad04cb3a64ebc8'):
+            raise RuntimeError("Exact complete helper qualification inverse required")
+        inverse=json.loads(inverse_raw)
+        if (inverse.get("schema")!="hepta.phone081.legacy-search-helper-inverse.v1"
+                or inverse.get("path")!="tests/native-app/legacy-boundary/prepare_search_pure.py"
+                or len(inverse.get("splices",[]))!=2):
+            raise RuntimeError("Original complete helper inverse membership required")
+        for splice in reversed(inverse["splices"]):
+            old=splice["before"].encode("utf-8");new=splice["after"].encode("utf-8")
+            if auto_historical.count(new)!=1:
+                raise RuntimeError("Unique complete helper qualification seam required")
+            auto_historical=auto_historical.replace(new,old,1)
+        if inverse_path.read_bytes()!=inverse_raw or auto_helper.read_bytes()!=auto_raw:
+            raise RuntimeError("Current helper qualification sources changed")
+    if (len(auto_historical),hashlib.sha256(auto_historical).hexdigest())!=(3525, 'af2cc4a9f385165e4b5924a06d239cd32c395b97c7d15f57492e321ecf59dae4'):
         raise RuntimeError("Exact single-clock compiler helper successor required")
-    auto_qualified=auto_raw[:2067]
+    auto_qualified=auto_historical[:2067]
     if hashlib.sha256(auto_qualified).hexdigest()!="3e0cb88cca90701a89b09d68d37ee6655993add75f94cb3ed68ac15bd87ce13d":
         raise RuntimeError("Exact reviewed old-domain automatic compiler helper required")
     spec=importlib.util.spec_from_file_location("exact_admission_auto_boundary",auto_helper)
@@ -261,6 +312,7 @@ final class ObservedPageFacts {
             "page_facts_behavior_tested_here": False,
             "complete_current_prompt_builder_compiled": True},
         "automatic_fixture_compiler_boundary": {
+            "source083_helper_qualification":source083_helper_proof,
             "helper":{"path":str(auto_helper),"bytes":len(auto_raw),"sha256":digest(auto_raw)},
             "source":{"path":str(auto_port),"bytes":auto_port.stat().st_size,"sha256":digest(auto_port.read_bytes())},
             "complete_actual_background_target_retained":True,

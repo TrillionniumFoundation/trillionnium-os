@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.calendar083.production-splices.v1",
+  "base_head": "53dec89d937022fd69daccdba6186807a47fd2d4",
+  "splices": [
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "before": "        Map<String,Object> consumeInput(HeptaAccessibilityService.CalendarInputAttempt actual)throws Exception{\n            synchronized(read.model.offer){\n                if(inputConsumed){close();throw new IllegalStateException(\"calendar input claim already consumed\");}\n                inputConsumed=true;inputAttempt=actual;\n                try{\n                    need(actual!=null,\"private actual calendar input attempt required\");actual.requirePermitProducer(this,false);\n                    requireForAction(read.session,read.background);\n                    permitRecordSha=readRecord(\"native-calendar-permit-attempt.json\",attempt);\n                    Map<String,Object> record=NativeAppEvidence.map();\n                    record.put(\"schema\",\"hepta.native-calendar-input-attempt.v1\");record.put(\"task_id\",read.session.taskId);\n                    record.put(\"model_run_id\",modelRunId());record.put(\"goal_sha256\",read.goal.contractSha256);\n                    record.put(\"date\",read.goal.departureDate.toString());record.put(\"permit_sha256\",permitRecordSha);\n                    record.put(\"fresh_observation\",consumption.fresh.facts.evidence());record.put(\"intent\",intent().evidence());\n                    record.put(\"actual_action_execution\",actual.executionBeforeInput());\n                    record.put(\"claim_requested_elapsed_ms\",read.model.offer.requireArrivalDeadline(read.model.arrival,sealedElapsed));\n                    record.put(\"original_action_deadline_elapsed_ms\",deadlineElapsed);record.put(\"original_task_deadline_elapsed_ms\",read.taskDeadlineElapsed);\n                    record.put(\"permit_consumed\",true);record.put(\"input_attempted\",false);record.put(\"replay_allowed\",false);\n                    record.put(\"model_grounding_is_date_proof\",false);record.put(\"date_selection_verified\",false);\n                    inputRecord=NativeAppEvidence.immutableMap(record);\n                    read.session.journal.write(\"native-calendar-input-attempt.json\",inputRecord);\n                    inputRecordSha=readRecord(\"native-calendar-input-attempt.json\",inputRecord);\n                    actual.requirePermitProducer(this,false);requireForAction(read.session,read.background);\n                    long now=read.model.offer.requireArrivalDeadline(read.model.arrival,sealedElapsed);\n                    requireInputPure(actionProducer,actual,now);\n                    return inputValues();\n                }catch(Exception refused){close();throw refused;}\n            }\n        }",
+      "after": "        Map<String,Object> consumeInput(HeptaAccessibilityService.CalendarInputAttempt actual)throws Exception{\n            synchronized(read.model.offer){\n                if(inputConsumed){close();throw new IllegalStateException(\"calendar input claim already consumed\");}\n                inputConsumed=true;inputAttempt=actual;\n                try{\n                    need(actual!=null,\"private actual calendar input attempt required\");actual.requirePermitProducer(this,false);\n                    requireInputPreparation(actual);\n                    permitRecordSha=readRecord(\"native-calendar-permit-attempt.json\",attempt);\n                    Map<String,Object> record=NativeAppEvidence.map();\n                    record.put(\"schema\",\"hepta.native-calendar-input-attempt.v1\");record.put(\"task_id\",read.session.taskId);\n                    record.put(\"model_run_id\",modelRunId());record.put(\"goal_sha256\",read.goal.contractSha256);\n                    record.put(\"date\",read.goal.departureDate.toString());record.put(\"permit_sha256\",permitRecordSha);\n                    record.put(\"fresh_observation\",consumption.fresh.facts.evidence());record.put(\"intent\",intent().evidence());\n                    record.put(\"actual_action_execution\",actual.executionBeforeInput());\n                    record.put(\"claim_requested_elapsed_ms\",read.model.offer.requireArrivalDeadline(read.model.arrival,sealedElapsed));\n                    record.put(\"original_action_deadline_elapsed_ms\",deadlineElapsed);record.put(\"original_task_deadline_elapsed_ms\",read.taskDeadlineElapsed);\n                    record.put(\"permit_consumed\",true);record.put(\"input_attempted\",false);record.put(\"replay_allowed\",false);\n                    record.put(\"model_grounding_is_date_proof\",false);record.put(\"date_selection_verified\",false);\n                    inputRecord=NativeAppEvidence.immutableMap(record);\n                    read.session.journal.write(\"native-calendar-input-attempt.json\",inputRecord);\n                    inputRecordSha=readRecord(\"native-calendar-input-attempt.json\",inputRecord);\n                    actual.requirePermitProducer(this,false);requireInputPreparation(actual);\n                    long now=read.model.offer.requireArrivalDeadline(read.model.arrival,sealedElapsed);\n                    requireInputPure(actionProducer,actual,now);\n                    return inputValues();\n                }catch(Exception refused){close();throw refused;}\n            }\n        }"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "before": "        /** Runs on the original action worker. The HA object below can only be",
+      "after": "        /** Preparation may only persist the already-issued private claim.\n         * Keep all current object/event and clock checks here. The complete\n         * original file/installed/publication verification runs once after the\n         * actual final graph, before the unchanged live-effect and send fences. */\n        private void requireInputPreparation(HeptaAccessibilityService.CalendarInputAttempt actual){\n            actual.requirePermitProducer(this,false);\n            long now=read.model.offer.clock.elapsedRealtime();\n            requirePureOwner(actionProducer,now);\n            CalendarFreshRead.requireFreshAt(consumption.fresh,now);\n        }\n        /** Runs on the original action worker. The HA object below can only be"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "before": "        private void prepare()throws Exception{\n            requirePermitProducer(permit,false);liveWork.phase(\"attempt_journal\");values=permit.consumeInput(this);\n            permit.requireInputOriginal(this);requirePermitProducer(permit,false);\n        }",
+      "after": "        private void prepare()throws Exception{\n            requirePermitProducer(permit,false);liveWork.phase(\"attempt_journal\");values=permit.consumeInput(this);\n            requirePermitProducer(permit,false);\n        }"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "before": "    private void requireCalendarInputGraph(ActionWork work,NativeAppSession.CalendarPermit permit)throws Exception{\n        work.phase(\"graph_read\");permit.requireForAction(permit.session(),work.background);",
+      "after": "    private void requireCalendarInputGraph(ActionWork work,NativeAppSession.CalendarPermit permit,\n            CalendarInputAttempt input)throws Exception{\n        work.phase(\"graph_read\");input.requirePermitProducer(permit,false);\n        permit.requireInputPure(this,input,SystemClock.elapsedRealtime());"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "before": "            requireCalendarInputGraph(work,permit);permit.requireInputOriginal(input);",
+      "after": "            requireCalendarInputGraph(work,permit,input);\n            // The one complete final verification includes the original model,\n            // installed target, full files, publication and durable input claim.\n            // It follows the real graph; no earlier receipt or elapsed time is\n            // substituted. Live-profile/policy and final-send fences stay next.\n            permit.requireInputOriginal(input);"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",
+      "before": "static final String SCHEMA=\"hepta.native-calendar-select-date.v2\",ACTION=\"calendar.select_date\";",
+      "after": "static final String SCHEMA=\"hepta.native-calendar-select-date.v3\",ACTION=\"calendar.select_date\";\n    static final String GRID_ACTION=\"calendar.read_days\",GRID_SCHEMA=\"hepta.native-calendar-grid-read.v1\";\n    private static final Set<String> GRID_KEYS=Collections.unmodifiableSet(new TreeSet<String>(Arrays.asList(\n            \"reason\",\"action\",\"observation_id\",\"package\",\"goal_sha256\",\"screen_sha256\",\"visible_days\")));"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",
+      "before": "    final String projectionSha256;\n    private NativeCalendarDateIntent(Map<String,Object> f,Rect cell,Rect modelCell,String projectionSha256){",
+      "after": "    final String projectionSha256,modelVisibleDays;\n    final Integer modelTargetIndex;\n    private NativeCalendarDateIntent(Map<String,Object> f,Rect cell,Rect modelCell,String projectionSha256,\n            String visibleDays,Integer targetIndex){"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",
+      "before": "this.cell=cell;this.modelCell=modelCell;this.projectionSha256=projectionSha256;",
+      "after": "this.cell=cell;this.modelCell=modelCell;this.projectionSha256=projectionSha256;\n        modelVisibleDays=visibleDays;modelTargetIndex=targetIndex;"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",
+      "before": "        Map<String,Object> f=ActionDecision.strictFields(raw);\n        need(expected!=null&&f.keySet().equals(KEYS),",
+      "after": "        Map<String,Object> f=ActionDecision.strictFields(raw);\n        if(expected!=null&&expected.projection!=null)return parseGrid(f,expected);\n        need(expected!=null&&f.keySet().equals(KEYS),"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",
+      "before": "return new NativeCalendarDateIntent(f,cell,modelCell,expected.projection==null?null:expected.projection.projectionSha256);",
+      "after": "return new NativeCalendarDateIntent(f,cell,modelCell,null,null,null);"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",
+      "before": "    Map<String,Object> evidence(){Map<String,Object> e=new LinkedHashMap<String,Object>();e.put(\"schema\",SCHEMA);",
+      "after": "    /** The image model transcribes all observed slots without seeing the\n     * private requested day. No model-supplied rectangle or forced date echo\n     * selects the first grammar alternative. The transcribed day remains an\n     * untrusted image claim; only a later actual FORM can verify selection. */\n    private static NativeCalendarDateIntent parseGrid(Map<String,Object> f,NativeCalendarDateEnvelope expected)\n            throws ActionDecision.InvalidActionException{\n        need(f.keySet().equals(GRID_KEYS),\"exact calendar visible-day transcription fields required\");\n        for(String k:GRID_KEYS)need(f.get(k) instanceof String,\"calendar grid string type differs: \"+k);\n        String why=(String)f.get(\"reason\");\n        need(!why.isEmpty()&&why.codePointCount(0,why.length())<=96,\"reason must contain 1..96 Unicode code points\");\n        need(GRID_ACTION.equals(f.get(\"action\"))&&expected.facts.observationId.equals(f.get(\"observation_id\"))\n                &&NativeAppGoal.CTRIP_PACKAGE.equals(f.get(\"package\"))\n                &&expected.goal.contractSha256.equals(f.get(\"goal_sha256\"))\n                &&expected.pngSha256.equals(f.get(\"screen_sha256\")),\n                \"visible-day transcription is not bound to the original goal and pixel observation\");\n        String days=(String)f.get(\"visible_days\");int index;Rect modelCell,cell;\n        try{\n            index=expected.projection.transcribedTargetIndex(days,expected.goal.departureDate.getDayOfMonth());\n            modelCell=expected.projection.modelCellCandidates().get(index);\n            cell=expected.projection.toScreen(modelCell);\n        }catch(IllegalArgumentException invalid){throw new ActionDecision.InvalidActionException(invalid.getMessage());}\n        need(expected.monthRegion.contains(cell),\"transcribed target slot left the actually observed month region\");\n        Map<String,Object> privateFields=new LinkedHashMap<String,Object>(f);\n        privateFields.put(\"date\",expected.goal.departureDate.toString());\n        return new NativeCalendarDateIntent(privateFields,cell,modelCell,expected.projection.projectionSha256,days,Integer.valueOf(index));\n    }\n    Map<String,Object> evidence(){Map<String,Object> e=new LinkedHashMap<String,Object>();e.put(\"schema\",SCHEMA);"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",
+      "before": "        e.put(\"model_projection_sha256\",projectionSha256);e.put(\"observed_week_row_and_column_verified\",projectionSha256!=null);",
+      "after": "        e.put(\"model_projection_sha256\",projectionSha256);e.put(\"observed_week_row_and_column_verified\",projectionSha256!=null);\n        if(modelVisibleDays!=null){\n            e.put(\"model_action\",GRID_ACTION);e.put(\"model_visible_days\",modelVisibleDays);\n            e.put(\"model_target_candidate_index\",modelTargetIndex);e.put(\"target_date_from_private_goal\",true);\n            e.put(\"visible_day_semantics_independently_verified\",false);\n        }"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+      "before": "    Map<String,Object> promptEvidence(){\n        Map<String,Object> value=new LinkedHashMap<String,Object>();value.put(\"observed_month\",original.observedMonth.toString());\n        value.put(\"observation_id\",original.facts.observationId);value.put(\"screen_sha256\",original.pngSha256);\n        value.put(\"original_screen_sha256\",original.pngSha256);value.put(\"model_image_sha256\",modelPngSha256);\n        value.put(\"model_image_width\",modelFrame.width);value.put(\"model_image_height\",modelFrame.height);\n        value.put(\"coordinate_space\",\"crop_pixels\");\n        List<Map<String,Object>> rows=new ArrayList<Map<String,Object>>();\n        for(NativeAppEvidence.Node row:geometry.rows){\n            Map<String,Object> item=new LinkedHashMap<String,Object>();item.put(\"node_id\",row.id);\n            item.put(\"model_bounds\",translate(rect(row),-sourceRect.left,-sourceRect.top).evidence());rows.add(item);\n        }\n        value.put(\"observed_week_rows\",rows);\n        List<Map<String,Object>> candidates=new ArrayList<Map<String,Object>>();int ordinal=0;\n        for(NativeCalendarDateIntent.Rect cell:modelCellCandidates()){\n            Map<String,Object> item=new LinkedHashMap<String,Object>();item.put(\"candidate_index\",ordinal);\n            item.put(\"row_index\",ordinal/7);item.put(\"column_index\",ordinal%7);item.put(\"model_bounds\",cell.evidence());\n            candidates.add(item);ordinal++;\n        }\n        value.put(\"candidate_cells\",candidates);value.put(\"candidate_indices_are_dates\",false);\n        value.put(\"columns_per_week\",7);value.put(\"whole_month_or_whole_row_rectangle_allowed\",false);\n        value.put(\"projection_sha256\",projectionSha256);value.put(\"day_coordinates_must_come_from_image\",true);\n        value.put(\"target_candidate_must_be_selected_from_image\",true);\n        return NativeAppEvidence.immutableMap(value);\n    }",
+      "after": "    /** A bounded transcription task, not a list of preselected answers.\n     * Row positions come only from observed nodes. The private requested day\n     * and full-screen transform are deliberately absent from model input. */\n    Map<String,Object> promptEvidence(){\n        Map<String,Object> value=new LinkedHashMap<String,Object>();value.put(\"observed_month\",original.observedMonth.toString());\n        value.put(\"observation_id\",original.facts.observationId);value.put(\"screen_sha256\",original.pngSha256);\n        value.put(\"original_screen_sha256\",original.pngSha256);value.put(\"model_image_sha256\",modelPngSha256);\n        value.put(\"model_image_width\",modelFrame.width);value.put(\"model_image_height\",modelFrame.height);\n        value.put(\"coordinate_space\",\"crop_pixels\");\n        List<Map<String,Object>> rows=new ArrayList<Map<String,Object>>();\n        for(NativeAppEvidence.Node row:geometry.rows){\n            Map<String,Object> item=new LinkedHashMap<String,Object>();item.put(\"node_id\",row.id);\n            item.put(\"model_bounds\",translate(rect(row),-sourceRect.left,-sourceRect.top).evidence());rows.add(item);\n        }\n        value.put(\"observed_week_rows\",rows);value.put(\"transcription_rows\",rows.size());\n        value.put(\"columns_per_week\",7);value.put(\"read_order\",\"top_to_bottom_then_left_to_right\");\n        value.put(\"visible_days_format\",\"seven comma-separated day numbers per row; semicolon between rows\");\n        value.put(\"zero_means_empty_or_unreadable\",true);value.put(\"requested_day_disclosed\",false);\n        value.put(\"projection_sha256\",projectionSha256);value.put(\"day_coordinates_must_come_from_image\",true);\n        value.put(\"model_transcription_is_date_proof\",false);\n        return NativeAppEvidence.immutableMap(value);\n    }"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+      "before": "    private static NativeCalendarDateIntent.Rect rect(NativeAppEvidence.Node n)",
+      "after": "    int transcribedTargetIndex(String visibleDays,int requestedDay){\n        need(visibleDays!=null&&visibleDays.length()>0&&visibleDays.length()<=125\n                &&requestedDay>=1&&requestedDay<=31,\"bounded original visible-day transcription required\");\n        String[] rows=visibleDays.split(\";\",-1);\n        need(rows.length==geometry.rows.size(),\"transcription must cover every actually observed week row\");\n        boolean[] seen=new boolean[32];int at=0,target=-1,previous=0;\n        for(String row:rows){\n            String[] columns=row.split(\",\",-1);\n            need(columns.length==7,\"each observed week row requires exactly seven transcribed slots\");\n            for(String value:columns){\n                need(value.matches(\"0|[1-9]|[12][0-9]|3[01]\"),\"day transcription must be canonical 0..31\");\n                int day=Integer.parseInt(value);\n                if(day>0){\n                    need(!seen[day]&&day>previous,\"visible month day readings must be unique and ordered\");\n                    seen[day]=true;previous=day;\n                    if(day==requestedDay){need(target<0,\"requested day transcription is ambiguous\");target=at;}\n                }\n                at++;\n            }\n        }\n        need(at==modelCellCandidates().size()&&target>=0,\n                \"requested day must be read exactly once from the actual image; unknown is not a day\");\n        return target;\n    }\n    private static NativeCalendarDateIntent.Rect rect(NativeAppEvidence.Node n)"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProtocol.java",
+      "before": "    private static String projectedGrammar(NativeCalendarDateEnvelope e){\n        java.util.List<NativeCalendarDateIntent.Rect> cells=e.projection.modelCellCandidates();\n        String head=literal(\"{\")+\" ws \"+field(\"reason\",\"reason-string\")+comma()+field(\"action\",value(NativeCalendarDateIntent.ACTION))\n                +comma()+field(\"observation_id\",value(e.facts.observationId))+comma()+field(\"package\",value(NativeAppGoal.CTRIP_PACKAGE))\n                +comma()+field(\"goal_sha256\",value(e.goal.contractSha256))+comma()+field(\"date\",value(e.goal.departureDate.toString()))\n                +comma()+field(\"screen_sha256\",value(e.pngSha256))+comma()+\"model-cell\"+\" ws \"+literal(\"}\");\n        StringBuilder grammar=new StringBuilder(\"root ::= ws select-date ws\\nselect-date ::= \").append(head);\n        grammar.append(\"\\nmodel-cell ::= \");\n        for(int i=0;i<cells.size();i++){if(i>0)grammar.append(\" | \");grammar.append(\"cell-\").append(i);}\n        for(int i=0;i<cells.size();i++){\n            NativeCalendarDateIntent.Rect c=cells.get(i);\n            grammar.append(\"\\ncell-\").append(i).append(\" ::= \")\n                    .append(field(\"left\",literal(Integer.toString(c.left)))).append(comma())\n                    .append(field(\"top\",literal(Integer.toString(c.top)))).append(comma())\n                    .append(field(\"right\",literal(Integer.toString(c.right)))).append(comma())\n                    .append(field(\"bottom\",literal(Integer.toString(c.bottom))));\n        }\n        return grammar.append(\"\\nreason-string ::= \").append(value(\"选择日期\")).append(\"\\nws ::= \\\"\\\"\\n\").toString();\n    }",
+      "after": "    private static String projectedGrammar(NativeCalendarDateEnvelope e){\n        int rows=e.projection.modelCellCandidates().size()/7;\n        String head=literal(\"{\")+\" ws \"+field(\"reason\",\"reason-string\")+comma()+field(\"action\",value(NativeCalendarDateIntent.GRID_ACTION))\n                +comma()+field(\"observation_id\",value(e.facts.observationId))+comma()+field(\"package\",value(NativeAppGoal.CTRIP_PACKAGE))\n                +comma()+field(\"goal_sha256\",value(e.goal.contractSha256))\n                +comma()+field(\"screen_sha256\",value(e.pngSha256))+comma()+field(\"visible_days\",\"visible-days\")+\" ws \"+literal(\"}\");\n        StringBuilder grammar=new StringBuilder(\"root ::= ws read-days ws\\nread-days ::= \").append(head);\n        grammar.append(\"\\nvisible-days ::= \").append(literal(\"\\\"\"));\n        for(int i=0;i<rows;i++){if(i>0)grammar.append(\" \").append(literal(\";\"));grammar.append(\" week-row\");}\n        grammar.append(\" \").append(literal(\"\\\"\")).append(\"\\nweek-row ::= day\");\n        for(int i=1;i<7;i++)grammar.append(\" \").append(literal(\",\")).append(\" day\");\n        return grammar.append(\"\\nday ::= \\\"0\\\" | [1-9] | \\\"1\\\" [0-9] | \\\"2\\\" [0-9] | \\\"3\\\" [01]\")\n                .append(\"\\nreason-string ::= \").append(value(\"读取日期\")).append(\"\\nws ::= \\\"\\\"\\n\").toString();\n    }"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "before": "    private static final String NATIVE_CALENDAR_SYSTEM=\n            \"你是手机本地图像日期格定位器。只使用本次真实截图和完整原始指令，\"\n            +\"返回语法规定的唯一 calendar.select_date JSON。目标 ISO 日期、package、观察和截图哈希必须逐字匹配。\"\n            +\"输入图像是从原屏无缩放裁出的目标月份，左上角为(0,0)。只在这张局部图上读取目标日期数字，\"\n            +\"从candidate_cells中选择图像上包含目标日期数字的唯一候选格，逐字输出该候选格的model_bounds四个像素整数。\"\n            +\"candidate_index、row_index、column_index都不是日期；必须看图辨认目标日，不得按索引或日期算术猜选。\"\n            +\"只使用局部图像坐标，不加原屏偏移，不自行生成矩形，不得输出整个月、整行或相邻日期。\"\n            +\"screen_sha256仍是语法固定的原屏哈希。矩形仅是待核验的定位，不代表已选中日期。\"\n            +\"不得登录、注册、预订、付款、点击任意位置或更改目标日期；不得输出其他工具或成功声明。\";\n",
+      "after": "    private static final String NATIVE_CALENDAR_SYSTEM=\n            \"你是手机本地图像日期数字读取器。只读本次真实裁剪图，返回语法规定的 calendar.read_days JSON。\"\n            +\"按observed_week_rows从上到下，逐行从左到右读取七格里的日期数字，不选择目标日期，不输出坐标。\"\n            +\"visible_days必须每行七个0到31的整数，同行用英文逗号连接，行间用英文分号连接。\"\n            +\"有文字的日期格照图读取，包括灰色、黑色或蓝色数字；空白或看不清写0，不得补全未知数字。\"\n            +\"行列索引不是日期；不得依据月份、日期算术或原任务目标猜填，不得复制示例答案。\"\n            +\"本次输入故意不提供请求的日期。package、观察、目标哈希和原屏哈希按语法原样保留。\"\n            +\"这些数字仅是未验证的图像读数，不代表已选中日期。不得登录、注册、预订、付款、点击或输出成功声明。\";\n    private static JSONObject calendarModelPrompt(String taskId,String ownerSha,String goalSha,NativeCalendarDateEnvelope envelope){\n        return new JSONObject().put(\"schema\",NativeCalendarDateIntent.GRID_SCHEMA).put(\"task_id\",taskId)\n                .put(\"original_instruction_sha256\",ownerSha).put(\"goal_sha256\",goalSha)\n                .put(\"calendar\",new JSONObject(envelope.modelPromptEvidence()))\n                .put(\"requested_day_disclosed\",false).put(\"model_transcription_is_date_proof\",false)\n                .put(\"automatic_replay\",false);\n    }\n"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "before": "            JSONObject payload=new JSONObject().put(\"schema\",NativeCalendarDateIntent.SCHEMA).put(\"task_id\",taskId)\n                    .put(\"original_instruction\",instruction).put(\"goal\",new JSONObject(nativeTask.goal.evidence()))\n                    .put(\"calendar\",new JSONObject(envelope.modelPromptEvidence())).put(\"prior_form_date\",offer.priorObservedFormDate.toString())\n                    .put(\"target_date_already_selected\",false).put(\"model_grounding_is_date_proof\",false)\n                    .put(\"one_date_cell_only\",true).put(\"automatic_replay\",false);",
+      "after": "            JSONObject payload=calendarModelPrompt(taskId,authorization.authorization.instructionSha256,\n                    nativeTask.goal.contractSha256,envelope);"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "before": "new JSONObject().put(\"schema\",\"hepta.native-calendar-prompt.v1\").put(\"prompt\",payload)",
+      "after": "new JSONObject().put(\"schema\",\"hepta.native-calendar-prompt.v2\").put(\"prompt\",payload)"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "before": "emit(\"正在用当前手机图像模型定位指定日期格…\");",
+      "after": "emit(\"正在用当前手机图像模型读取可见日期数字…\");"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "before": "        envelope=envelope.projectForModel(new NativeCalendarDateBitmap(),new NativeCalendarDateProtocol.Clock(){\n            public long elapsedRealtime(){return SystemClock.elapsedRealtime();}});\n        NativeAppSession.CalendarOffer offer=",
+      "after": "        envelope=envelope.projectForModel(new NativeCalendarDateBitmap(),new NativeCalendarDateProtocol.Clock(){\n            public long elapsedRealtime(){return SystemClock.elapsedRealtime();}});\n        if(envelope.projection==null)\n            throw new IllegalStateException(\"calendar image read requires the actual lossless model projection\");\n        NativeAppSession.CalendarOffer offer="
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+      "before": "                int day=Integer.parseInt(value);\n                if(day>0){",
+      "after": "                int day=Integer.parseInt(value);\n                need(day<=original.observedMonth.lengthOfMonth(),\"transcribed day does not belong to the observed month\");\n                if(day>0){"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "before_bytes": 203926,
+      "before_sha256": "93416a0689a0087a8c5f172e84e0751c7fe6ed991d040fe4c75c00d0a3478ae6",
+      "bytes": 204559,
+      "sha256": "0cbe7fa40aed72e732840008ba4c5fc492fb3c8d35a9ea601454415c58e9de3f",
+      "whole_inverse_equal_parent": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "before_bytes": 921627,
+      "before_sha256": "6b49cc3109a4f38ee8eaa0d7214e79612de5cf6e12f4294f840d5cb350f6474c",
+      "bytes": 922034,
+      "sha256": "134e4d5c1bc1d92d9de637d0ee8ce107c720be381c1184613fdd456d861abbb3",
+      "whole_inverse_equal_parent": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",
+      "before_bytes": 5070,
+      "before_sha256": "6a5d63f40f89363ded79871fda40bbac82a520434d217174bff25f143aa2f715",
+      "bytes": 8072,
+      "sha256": "eb1bf97303ab03e5273d1eb9b4944acad2333e0256236506a4df10bdc5c01f8f",
+      "whole_inverse_equal_parent": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+      "before_bytes": 19818,
+      "before_sha256": "46e290badda003e3040a54a2f2b6fe6b895a17c372c8cb63634e2037848b186d",
+      "bytes": 21282,
+      "sha256": "aa6466eaf545aeb4d0bee10b2013d00917e3a643f25b896e11a0b2574e615180",
+      "whole_inverse_equal_parent": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProtocol.java",
+      "before_bytes": 11194,
+      "before_sha256": "8ce3a8ffb9b86bed696817cb3fa2593c611687a2486dac56e8ac2f345db4d3cc",
+      "bytes": 10876,
+      "sha256": "0e5d9eed9f48daf387744e736b906aceff06f899df50ea9c0c628de908d4fdaf",
+      "whole_inverse_equal_parent": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "before_bytes": 341064,
+      "before_sha256": "93fb4a876910a52f0afbd64142a07020b51500f9bf5bf1c1220be64dacc73705",
+      "bytes": 341247,
+      "sha256": "43ce153986f17a8d118748a615c6aa5b1e49907f7edb8b2dca7a737580f15be2",
+      "whole_inverse_equal_parent": true
+    }
+  ],
+  "phone_operations": 0,
+  "actual_model_date_transcription_tested": false,
+  "actual_wall_latency_improvement_tested": false,
+  "original_fresh_ms": 2000,
+  "original_action_ms": 8000
+}

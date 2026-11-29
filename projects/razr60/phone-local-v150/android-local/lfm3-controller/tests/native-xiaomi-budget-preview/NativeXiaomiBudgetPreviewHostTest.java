@@ -327,12 +327,32 @@ public final class NativeXiaomiBudgetPreviewHostTest {
             refuse(()->previewCheck(tools,owner,new BackgroundSession.Selection(BackgroundTaskTarget.resolveExplicitSelection(owner,profile.packageName,
                     new TreeSet<String>(Arrays.asList(profile.packageName,"ctrip.android.view")),profile),true)));
         });
-        one("lfm3vl_xiaomi_capture_rejects_later_pages_plain_preview_price_and_wrong_runtime",()->{
+        one("lfm3vl_xiaomi_public_preview_is_distinct_and_rejects_later_pages_price_and_wrong_runtime",()->{
             String owner=previewOwner("preview_open_sku"),apk="95883c057eb15bc6e50a82f2e22da13b77980871624f60a2fb9e50cfdf4a8373";
             org.trillionnium.hepta.background.ProfileTarget profile=previewProfile(10,10,10423,20261010L,apk,false);
             LocalRuntimeConfig tools=new LocalRuntimeConfig(ModelProfile.LFM3_VL_2B,"npu",8192,4,false);
+            String publicOwner=owner.substring(owner.indexOf('：')+1);
+            BackgroundSession.Selection publicSelection=previewSelection(publicOwner,profile);
+            NativeAppGoal publicGoal=publicSelection.taskTarget.nativeGoal;
+            TaskAuthorization publicAuthorization=TaskAuthorization.parse(publicOwner).forExecutionSelection(publicSelection);
+            check(publicGoal!=null&&publicGoal.publicPreviewNavigation!=null
+                    &&"complete_literal_one_unit_budgeted_order_preview.v1".equals(publicGoal.recognition)
+                    &&publicOwner.equals(publicGoal.immutableOwner),
+                    "the original plain preview OWNER has its distinct public capability");
+            check(publicAuthorization.requirePublicPreviewNavigation(publicSelection,publicGoal)==publicGoal.publicPreviewNavigation,
+                    "the public capability is bound to the same actual selected target and authorization");
+            LocalTaskController.requireLfm3VlToolsSelection(tools,publicOwner,publicAuthorization,publicSelection,publicGoal);
+            check(NativeOrderPreviewManual.recognize(publicGoal)==null,
+                    "public runtime admission must not impersonate a manual fixture owner");
+            Map<String,Object> publicFacts=publicGoal.publicPreviewNavigation.evidence();
+            check(Boolean.FALSE.equals(publicFacts.get("business_success"))
+                    &&Boolean.FALSE.equals(publicFacts.get("quantity_verified"))
+                    &&Boolean.FALSE.equals(publicFacts.get("confirmation_page_verified"))
+                    &&Boolean.FALSE.equals(publicFacts.get("order_submission_authorized"))
+                    &&Boolean.FALSE.equals(publicFacts.get("payment_authorized")),
+                    "public runtime admission is partial navigation only with no order or payment grant");
             for(String later:Arrays.asList(previewOwner("preview_select_requested_variant"),previewOwner("preview_open_confirmation"),
-                    owner.substring(owner.indexOf('：')+1),"在小米商城查询AX3000T价格。")){
+                    "在小米商城查询AX3000T价格。")){
                 refuse(()->previewCheck(tools,later,previewSelection(later,profile)));
             }
             BackgroundSession.Selection selected=previewSelection(owner,profile);

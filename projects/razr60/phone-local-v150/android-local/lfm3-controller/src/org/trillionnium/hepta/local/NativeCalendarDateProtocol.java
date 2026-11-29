@@ -102,6 +102,7 @@ final class NativeCalendarDateProtocol implements AutoCloseable {
             e.put("actual_input_started",false);e.put("grants_broker_or_service_authority",false);return NativeAppEvidence.immutableMap(e);}
     }
     private static String grammar(NativeCalendarDateEnvelope e){
+        if(e.projection!=null)return projectedGrammar(e);
         String rule=literal("{")+" ws "+field("reason","reason-string")+comma()+field("action",value(NativeCalendarDateIntent.ACTION))
                 +comma()+field("observation_id",value(e.facts.observationId))+comma()+field("package",value(NativeAppGoal.CTRIP_PACKAGE))
                 +comma()+field("goal_sha256",value(e.goal.contractSha256))+comma()+field("date",value(e.goal.departureDate.toString()))
@@ -109,6 +110,20 @@ final class NativeCalendarDateProtocol implements AutoCloseable {
                 +comma()+field("right","pixel-int")+comma()+field("bottom","pixel-int")+" ws "+literal("}");
         return "root ::= ws select-date ws\nselect-date ::= "+rule+"\nreason-string ::= "+value("选择日期")
                 +"\npixel-int ::= \"0\" | [1-9] [0-9]{0,3}\nws ::= \"\"\n";
+    }
+    private static String projectedGrammar(NativeCalendarDateEnvelope e){
+        int rows=e.projection.modelCellCandidates().size()/7;
+        String head=literal("{")+" ws "+field("reason","reason-string")+comma()+field("action",value(NativeCalendarDateIntent.GRID_ACTION))
+                +comma()+field("observation_id",value(e.facts.observationId))+comma()+field("package",value(NativeAppGoal.CTRIP_PACKAGE))
+                +comma()+field("goal_sha256",value(e.goal.contractSha256))
+                +comma()+field("screen_sha256",value(e.pngSha256))+comma()+field("visible_days","visible-days")+" ws "+literal("}");
+        StringBuilder grammar=new StringBuilder("root ::= ws read-days ws\nread-days ::= ").append(head);
+        grammar.append("\nvisible-days ::= ").append(literal("\""));
+        for(int i=0;i<rows;i++){if(i>0)grammar.append(" ").append(literal(";"));grammar.append(" week-row");}
+        grammar.append(" ").append(literal("\"")).append("\nweek-row ::= day");
+        for(int i=1;i<7;i++)grammar.append(" ").append(literal(",")).append(" day");
+        return grammar.append("\nday ::= \"0\" | [1-9] | \"1\" [0-9] | \"2\" [0-9] | \"3\" [01]")
+                .append("\nreason-string ::= ").append(value("读取日期")).append("\nws ::= \"\"\n").toString();
     }
     private static String field(String key,String expression){return value(key)+" ws "+literal(":")+" ws "+expression;}
     private static String comma(){return " ws "+literal(",")+" ws ";}

@@ -289,7 +289,7 @@ def main():
     intent_source = source / "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java"
     constants = [line for line in intent_source.read_text().splitlines()
                  if line.startswith("    static final String SCHEMA=")]
-    expected = '    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
+    expected = '    static final String SCHEMA="hepta.native-calendar-select-date.v3",ACTION="calendar.select_date";'
     if constants != [expected]:
         raise ValueError("actual calendar intent constants differ")
     intent_port = output / "fixture/org/trillionnium/hepta/local/NativeCalendarDateIntent.java"

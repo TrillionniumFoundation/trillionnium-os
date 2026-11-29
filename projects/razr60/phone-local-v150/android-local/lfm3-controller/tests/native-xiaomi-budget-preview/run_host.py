@@ -45,13 +45,14 @@ def main():
         port = next(p for p in paths if p.name=="LocalTaskController.java")
         body = query.java_block(actual.read_bytes(),"static final class OutcomeExplanation")
         selection_guard = query.java_block(actual.read_bytes(),"static void requireLfm3VlToolsSelection(")
+        public_selection_guard = query.java_block(actual.read_bytes(),"private static void requirePublicPreviewToolsSelection(")
 
         presentation = out/"presentation/LocalTaskController.java"
         presentation.parent.mkdir()
         original = port.read_text().rstrip()
         if not original.endswith("}") or original.count("final class LocalTaskController")!=1:
             raise RuntimeError("unrecognized legacy controller port")
-        presentation.write_text(original[:-1].replace("final class LocalTaskController","import org.json.JSONObject;\nfinal class LocalTaskController")+"\n"+body+"\n"+selection_guard+"\n}\n")
+        presentation.write_text(original[:-1].replace("final class LocalTaskController","import org.json.JSONObject;\nfinal class LocalTaskController")+"\n"+body+"\n"+public_selection_guard+"\n"+selection_guard+"\n}\n")
         paths=[presentation if p==port else p for p in paths]
         fixtures=source/"tests/native-xiaomi-product/fixtures"
         original_files=json.loads((fixtures/"PROVENANCE.json").read_bytes())["files"]

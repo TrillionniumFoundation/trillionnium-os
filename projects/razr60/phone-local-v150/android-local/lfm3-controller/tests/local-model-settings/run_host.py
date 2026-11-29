@@ -14,7 +14,7 @@ def calendar_legacy_type_inputs(source, output, files, take, put):
     """Compile actual grammar with private refusing Calendar types in this old settings gate."""
     constant_source=source/"src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java"
     actual=take(constant_source)
-    constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v2",ACTION="calendar.select_date";'
+    constants=b'    static final String SCHEMA="hepta.native-calendar-select-date.v3",ACTION="calendar.select_date";'
     need(actual.splitlines().count(constants)==1,"actual calendar schema/action constants required")
     owned={"NativeAppSession.java","NativeCalendarDateEnvelope.java","NativeCalendarDateIntent.java"}
     need(not owned.intersection({p.name for p in files}),"Calendar type-only copies must not shadow original compiler inputs")

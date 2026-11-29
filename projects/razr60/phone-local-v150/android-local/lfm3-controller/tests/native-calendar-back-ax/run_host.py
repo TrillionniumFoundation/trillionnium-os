@@ -117,6 +117,8 @@ def generate(source,out,h):
     # The shared observer-only template has a closed BACK type; this dedicated suite still
     # exercises its original explicit synthetic OPEN/BACK carrier and actual Service body.
     template_raw=(source/'tests/observation-pipeline/ObserverPipelineHost.template').read_bytes()
+    template_proof=load(source/'tests/native-ctrip-child-identity/protected_fixture.py','calendar_back_initial_type_proof')
+    template_raw=template_proof.template_before_initial_diagnostic_types(template_raw)
     # Proof copy only. The actual generated text above retains the complete current template.
     if h.sha(template_raw)!='8f66a666795ee827c9baea55342f96862ccb2d891cbd9c79abc2f813714be212':
         raise RuntimeError('exact Pixel59/current complete observer template required')
@@ -214,6 +216,7 @@ def main():
     fixtures+=[BUNDLE/'tests/native-ax-observation/ActualAxPhoneChecks.java']
     extraction_files=[BUNDLE/p for p in (
         'tests/observation-diagnostics/run_host.py','tests/observation-pipeline/ObserverPipelineHost.template',
+        'tests/native-ctrip-child-identity/protected_fixture.py',
         'tests/native-observation-snapshot/run_host.py','tests/native-observation-snapshot/SnapshotPipelineCases.fragment',
         'tests/native-ax-observation/run_host.py','tests/native-ax-observation/AxPipelineCases.fragment',
         'tests/native-ax-observation/run_empty_loading_host.py','tests/native-ax-observation/EmptyLoadingCases.fragment')]

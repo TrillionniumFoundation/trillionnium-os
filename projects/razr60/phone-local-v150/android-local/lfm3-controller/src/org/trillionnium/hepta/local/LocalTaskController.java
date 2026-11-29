@@ -672,6 +672,9 @@ public final class LocalTaskController implements AutoCloseable {
             AppCatalogueRanker.Page apps=service.appCatalogue(taskId,instruction);
             record(evidence,"initial-app-catalogue.json",catalogueJson(apps).put("model_issued",false).put("read_only",true));
             inference.beginTask(taskId);
+            final RuntimeInferenceAdapter.NotesModelBinding notesRuntime=notesPhase.supported()
+                    &&!config.profile.visual()&&inference instanceof RuntimeInferenceAdapter
+                    ?((RuntimeInferenceAdapter)inference).bindNotesModel(taskId,config):null;
             emit("正在观察当前屏幕…");
             if(activeNativeSearch!=null){
                 final NativeSearchSession search=activeNativeSearch;
@@ -696,10 +699,23 @@ public final class LocalTaskController implements AutoCloseable {
             taskSteps: while(steps<MAX_STEPS){
                 checkActive(deadline);
                 observation=awaitPendingNativeTransition(taskId,evidence,authorization,deadline,observation);
+                if(activeNativeTask!=null&&activeNativeTask.publicPreviewCaptureReady(observation.id)){
+                    archivePublicPreview(taskId,evidence,background,deadline,observation);
+                    history.put(new JSONObject().put("action","public_model_preview_capture")
+                            .put("origin","original_public_owner_model_navigation").put("model_issued",false)
+                            .put("preceding_navigation_model_issued",true).put("dispatched",false)
+                            .put("effect",false).put("business_success",false));
+                    finalStatus="partial";
+                    summary="已按原指令保存商品预览的新页面；规格、数量和结算总额尚未核实，未提交订单或支付。";
+                    break taskSteps;
+                }
                 if(activeNativeTask!=null&&activeNativeTask.manualFixtureDetailReady(observation.id)){
+                    boolean afterModelSelector=activeNativeTask.previewSkuPageCaptured(observation.id);
                     observation=runNativeManualPreview(taskId,evidence,authorization,background,scope,deadline,observation);
-                    history.put(new JSONObject().put("action","manual_fixture_capture").put("origin","owner_manual_fixture")
-                            .put("model_issued",false).put("dispatched",false).put("effect",false).put("business_success",false));
+                    history.put(new JSONObject().put("action",afterModelSelector?"model_selector_destination_capture":"manual_fixture_capture")
+                            .put("origin",afterModelSelector?"readonly_capture_after_original_model_effect":"owner_manual_fixture")
+                            .put("model_issued",false).put("preceding_selector_navigation_model_issued",afterModelSelector)
+                            .put("dispatched",false).put("effect",false).put("business_success",false));
                     finalStatus="partial";summary="已保存商品详情的实际页面原件；规格面板、数量和订单确认仍未核实，未提交订单或支付。";
                     break taskSteps;
                 }
@@ -732,8 +748,9 @@ public final class LocalTaskController implements AutoCloseable {
                                 .put("prompt_utf8_sha256",MobiMindContract.sha(frame.text.getBytes(StandardCharsets.UTF_8))));
                     if(frame.visualPromptOriginal!=null)record(evidence,
                             String.format(java.util.Locale.ROOT,"step-%02d-%s-prompt-source-%d.json",steps,
-                                    config.profile.visual()?"visual":"native",attempt),
-                            frame.visualPromptEvidence(config.profile.visual()?VisualPromptProjection.SCHEMA:VisualPromptProjection.NATIVE_SCHEMA));
+                                    config.profile.visual()?"visual":frame.nativeDomain!=null?"native":"notes",attempt),
+                            frame.visualPromptEvidence(config.profile.visual()?VisualPromptProjection.SCHEMA:
+                                    frame.nativeDomain!=null?VisualPromptProjection.NATIVE_SCHEMA:VisualPromptProjection.NOTES_SCHEMA));
                     ModelAnswer answer=awaitModel(prompt,frame.grammar,deadline,before,instruction,authorization,background,frame.nativeDomain!=null);
                     record(evidence,String.format(java.util.Locale.ROOT,"step-%02d-model-%d.json",steps,attempt),
                             new JSONObject().put("run_id",answer.runId).put("raw_text",answer.text).put("observation_id",before.id)
@@ -834,7 +851,9 @@ public final class LocalTaskController implements AutoCloseable {
                 }
                 if(activeNativeTask!=null)activeNativeTask.beforeModelAction(steps,action,decisionRunId,nativeDispatchStarted);
                 long webDispatchStarted=activeWebTask==null?-1:SystemClock.elapsedRealtime();
-                HeptaAccessibilityService.ActionOutcome outcome=awaitAction(taskId,before,action,frame.targets,frame.grammar.fixedIntentTargets.get(action.action),authorization,decisionRunId,deadline);
+                NotesCreateFresh notesFresh=notesCreateFresh(taskId,before,action,frame.grammar.fixedIntentTargets.get(action.action),
+                        authorization,decisionRunId,notesPhase,frame.phaseDomain,completionInstalled,background,config,notesRuntime,deadline);
+                HeptaAccessibilityService.ActionOutcome outcome=awaitAction(taskId,before,action,frame.targets,frame.grammar.fixedIntentTargets.get(action.action),authorization,decisionRunId,deadline,notesFresh);
                 long webDispatchEnded=activeWebTask==null?-1:SystemClock.elapsedRealtime();
                 long nativeDispatchEnded=activeNativeTask==null?-1:SystemClock.elapsedRealtime();
                 if(activeWebTask!=null)activeWebTask.modelActionOutcome(action,decisionRunId,outcome,webDispatchStarted,webDispatchEnded);
@@ -2115,6 +2134,28 @@ public final class LocalTaskController implements AutoCloseable {
         selected.requireTaskTarget(owner,authorization.authorization);
         org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(selected.profileTarget);
     }
+    /** Explicit public read-navigation admission; the original manual route is separate. */
+    private static void requirePublicPreviewToolsSelection(LocalRuntimeConfig runtime,String owner,TaskAuthorization authorization,
+            BackgroundSession.Selection selected,NativeAppGoal goal){
+        if(runtime==null||!runtime.nativeCalendarToolsConfiguration()||selected==null
+                ||!selected.independentProfileDisplay||selected.independentPersonalDisplay
+                ||selected.profileTarget==null||selected.taskTarget==null||authorization==null||goal==null
+                ||goal.publicPreviewNavigation==null)
+            throw new IllegalArgumentException("公共商品预览需要已选择的独立工作资料和本地图像工具配置");
+        selected.requireTaskTarget(owner,authorization);
+        NativeAppGoal.PublicPreviewNavigation capability=authorization.requirePublicPreviewNavigation(selected,goal);
+        org.trillionnium.hepta.background.ProfileTarget profile=selected.profileTarget;
+        if(capability!=goal.publicPreviewNavigation||selected.taskTarget.nativeGoal!=goal
+                ||selected.taskTarget.profileTarget!=profile||!NativeAppGoal.XIAOMI_PACKAGE.equals(selected.initialPackage)
+                ||selected.allowedPackages.size()!=1||!selected.allowedPackages.contains(selected.initialPackage)
+                ||profile.profile.userId!=10||profile.profile.serial!=10L||profile.profile.parentUserId!=0
+                ||profile.versionCode!=20261010L||profile.apkHashes.size()!=1
+                ||!"95883c057eb15bc6e50a82f2e22da13b77980871624f60a2fb9e50cfdf4a8373".equals(profile.apkHashes.get("base"))
+                ||!goal.readsXiaomiProduct()||!NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)
+                ||goal.orderPreview==null||goal.orderPreview.quantity!=1||!goal.toolCeiling.equals(capability.tools()))
+            throw new IllegalArgumentException("公共商品预览与本次只读目标或实际应用身份不符");
+        goal.requireBinding(owner,NativeAppGoal.XIAOMI_PACKAGE);
+    }
     static void requireLfm3VlToolsSelection(LocalRuntimeConfig runtime,String owner,TaskAuthorization authorization,
             BackgroundSession.Selection selected,NativeAppGoal goal){
         if(runtime==null)throw new IllegalArgumentException("actual runtime required");
@@ -2123,6 +2164,9 @@ public final class LocalTaskController implements AutoCloseable {
         // manual detail phase. It does not bind an SKU or checkout action.
         if(goal!=null&&NativeAppGoal.XIAOMI_PACKAGE.equals(goal.packageName)
                 &&NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)){
+            if(goal.publicPreviewNavigation!=null){
+                requirePublicPreviewToolsSelection(runtime,owner,authorization,selected,goal);return;
+            }
             NativeOrderPreviewManual.Owner capture=NativeOrderPreviewManual.recognize(goal);
             if(!runtime.nativeCalendarToolsConfiguration()||selected==null||!selected.independentProfileDisplay
                     ||selected.independentPersonalDisplay||selected.profileTarget==null||selected.taskTarget==null
@@ -2164,19 +2208,27 @@ public final class LocalTaskController implements AutoCloseable {
         goal.requireBinding(owner,NativeAppGoal.CTRIP_PACKAGE);
     }
     private static final String NATIVE_CALENDAR_SYSTEM=
-            "你是手机本地图像日期格定位器。只使用本次真实截图和完整原始指令，"
-            +"返回语法规定的唯一 calendar.select_date JSON。目标 ISO 日期、package、观察和截图哈希必须逐字匹配。"
-            +"输入图像是从原屏无缩放裁出的目标月份，左上角为(0,0)。只在这张局部图上读取目标日期数字，"
-            +"用局部图像像素给出紧贴该日期数字的单个矩形，不要加原屏偏移，不得输出整个月、整行或相邻日期。"
-            +"left/top是该日期数字左上角，right/bottom是右下角；矩形必须在同一个实际周行和同一个日期列内。"
-            +"screen_sha256仍是语法固定的原屏哈希。矩形仅是待核验的定位，不代表已选中日期。"
-            +"不得登录、注册、预订、付款、点击任意位置或更改目标日期；不得输出其他工具或成功声明。";
+            "你是手机本地图像日期数字读取器。只读本次真实裁剪图，返回语法规定的 calendar.read_days JSON。"
+            +"按observed_week_rows从上到下，逐行从左到右读取七格里的日期数字，不选择目标日期，不输出坐标。"
+            +"visible_days必须每行七个0到31的整数，同行用英文逗号连接，行间用英文分号连接。"
+            +"有文字的日期格照图读取，包括灰色、黑色或蓝色数字；空白或看不清写0，不得补全未知数字。"
+            +"行列索引不是日期；不得依据月份、日期算术或原任务目标猜填，不得复制示例答案。"
+            +"本次输入故意不提供请求的日期。package、观察、目标哈希和原屏哈希按语法原样保留。"
+            +"这些数字仅是未验证的图像读数，不代表已选中日期。不得登录、注册、预订、付款、点击或输出成功声明。";
+    private static JSONObject calendarModelPrompt(String taskId,String ownerSha,String goalSha,NativeCalendarDateEnvelope envelope) throws org.json.JSONException{
+        return new JSONObject().put("schema",NativeCalendarDateIntent.GRID_SCHEMA).put("task_id",taskId)
+                .put("original_instruction_sha256",ownerSha).put("goal_sha256",goalSha)
+                .put("calendar",new JSONObject(envelope.modelPromptEvidence()))
+                .put("requested_day_disclosed",false).put("model_transcription_is_date_proof",false)
+                .put("automatic_replay",false);
+    }
     private boolean nativeCalendarRoundRequested(PhoneObservation before,LocalRuntimeConfig runtime){
         NativeAppSession task=activeNativeTask;
         return task!=null&&activeNativeBackground!=null&&activeWebTask==null&&runtime.nativeCalendarToolsConfiguration()
                 &&inference.acceptsObservedImage()&&inference.modelOutputDispatchAllowed()
                 &&NativeCtripFlightPage.supported(task.goal)&&NativeCtripFlightPage.CALENDAR.equals(task.domain().phase)
-                &&before!=null&&before.id.equals(task.domain().frame.observationId);
+                &&before!=null&&before.id.equals(task.domain().frame.observationId)
+                &&!task.calendarReturnForRequestedDate(before.id);
     }
     void requireNativeCalendarModelSource(NativeAppSession task,BackgroundSession background,long deadline){
         if(task==null||background==null||!running||blocked||closed||cancelled.get()||activeWebTask!=null
@@ -2228,23 +2280,22 @@ public final class LocalTaskController implements AutoCloseable {
                     public long elapsedRealtime(){return SystemClock.elapsedRealtime();}});
         envelope=envelope.projectForModel(new NativeCalendarDateBitmap(),new NativeCalendarDateProtocol.Clock(){
             public long elapsedRealtime(){return SystemClock.elapsedRealtime();}});
+        if(envelope.projection==null)
+            throw new IllegalStateException("calendar image read requires the actual lossless model projection");
         NativeAppSession.CalendarOffer offer=nativeTask.offerCalendarDate(envelope,inference,
                 new NativeCalendarDateProtocol.Clock(){public long elapsedRealtime(){return SystemClock.elapsedRealtime();}},taskDeadline);
         NativeAppSession.CalendarPermit permit=null;boolean completed=false;
         try{
             DecisionGrammar grammar=offer.grammar();actualGrammar.set(grammar);
-            JSONObject payload=new JSONObject().put("schema",NativeCalendarDateIntent.SCHEMA).put("task_id",taskId)
-                    .put("original_instruction",instruction).put("goal",new JSONObject(nativeTask.goal.evidence()))
-                    .put("calendar",new JSONObject(envelope.modelPromptEvidence())).put("prior_form_date",offer.priorObservedFormDate.toString())
-                    .put("target_date_already_selected",false).put("model_grounding_is_date_proof",false)
-                    .put("one_date_cell_only",true).put("automatic_replay",false);
+            JSONObject payload=calendarModelPrompt(taskId,authorization.authorization.instructionSha256,
+                    nativeTask.goal.contractSha256,envelope);
             String prompt=payload.toString();
             record(directory,String.format(java.util.Locale.ROOT,"step-%02d-calendar-prompt.json",step),
-                    new JSONObject().put("schema","hepta.native-calendar-prompt.v1").put("prompt",payload)
+                    new JSONObject().put("schema","hepta.native-calendar-prompt.v2").put("prompt",payload)
                             .put("grammar_sha256",offer.protocol.grammarSha256).put("model_profile",runtime.profile.id)
                             .put("task_deadline_elapsed_ms",taskDeadline).put("explicit_existing_tools_configuration",true)
                             .put("implicit_model_switch",false));
-            emit("正在用当前手机图像模型定位指定日期格…");
+            emit("正在用当前手机图像模型读取可见日期数字…");
             NativeAppSession.CalendarModelRequest request=awaitNativeCalendarModel(offer,prompt,taskDeadline);
             record(directory,String.format(java.util.Locale.ROOT,"step-%02d-model-0.json",step),
                     new JSONObject().put("run_id",request.modelRunId()).put("raw_text",request.rawText())
@@ -2715,6 +2766,27 @@ public final class LocalTaskController implements AutoCloseable {
         }finally{if(!accepted)read.close();}
     }
 
+    private void requirePublicPreviewOwner(NativeAppSession.PublicPreviewCapture capture){
+        if(capture==null||!running||blocked||closed||cancelled.get()||activeWebTask!=null
+                ||activeNativeTask!=capture.session||activeNativeBackground!=capture.background
+                ||!capture.session.taskId.equals(currentTaskId))
+            throw new IllegalStateException("public preview capture is not the actual live controller owner");
+        synchronized(handleLock){if(activeInference!=null)throw new IllegalStateException("public preview capture cannot overlap a model request");}
+        capture.requireCurrent(SystemClock.elapsedRealtime());
+    }
+    private void archivePublicPreview(String taskId,File directory,BackgroundSession background,long deadline,PhoneObservation observed)throws Exception{
+        NativeAppSession task=activeNativeTask;
+        if(task==null||!task.taskId.equals(taskId))throw new IllegalStateException("actual public preview task required");
+        NativeAppSession.PublicPreviewCapture capture=task.beginPublicPreviewCapture(observed.id,background,deadline,SystemClock.elapsedRealtime());
+        try{
+            requirePublicPreviewOwner(capture);
+            NativePublicPreviewCaptureFiles.publish(directory,capture,observed,new NativePublicPreviewCaptureFiles.Current(){
+                public void require(){requirePublicPreviewOwner(capture);}
+            });
+            requirePublicPreviewOwner(capture);
+        }finally{capture.close();}
+    }
+
     private void requireManualPreviewOwner(NativeAppSession.ManualFixture fixture){
         if(fixture==null||!running||blocked||closed||cancelled.get()||activeWebTask!=null
                 ||activeNativeTask!=fixture.session||activeNativeBackground!=fixture.background
@@ -2764,6 +2836,11 @@ public final class LocalTaskController implements AutoCloseable {
             HeptaAccessibilityService.ManualPreviewPublication captured=awaitManualPreviewPublication(fixture,before);
             NativeOrderPreviewManualFiles files=NativeOrderPreviewManualFiles.publish(directory,fixture,before,
                     captured.censusFor(service,this,fixture,before),controllerBuildSha,SystemClock.elapsedRealtime());
+            if(task.previewSkuPageCaptured(before.id)){
+                files.finishModelObserved(SystemClock.elapsedRealtime());
+                emit("已保存模型选择可见规格入口后的新页面；规格、数量和确认页尚未核实，未提交订单或支付。");
+                return before;
+            }
             emit("已保存当前商品详情采集原件；本次未绑定的页面导航不会执行。");
             NativeOrderPreviewManual.ManualPreviewGuard request=null;
             while(SystemClock.elapsedRealtime()<files.ready.reviewDeadline){
@@ -3029,8 +3106,110 @@ public final class LocalTaskController implements AutoCloseable {
             catch(Exception ignored){/* No new action, success or retry on diagnostic IO failure. */}
         }
     }
+    /** A private binding of the original model decision, never a replacement
+     * observation or a capability to replay node actions. Only the Controller
+     * with the original Notes goal/domain may supply it to its 8-second work. */
+    static final class NotesCreateFresh {
+        private final LocalTaskController controller;
+        private final String taskId,modelRunId;
+        private final PhoneObservation observed;
+        private final ActionDecision action;
+        private final org.trillionnium.hepta.background.FixedIntentTarget target;
+        private final TaskAuthorization.Gate authorization;
+        private final NotesTaskPhaseGuard phase;
+        private final NotesTaskPhaseGuard.Domain domain;
+        private final QualificationScopeConfig.CompletionInstalledIdentity installed;
+        private final BackgroundSession background;
+        private final LocalRuntimeConfig runtime;
+        private final RuntimeInferenceAdapter.NotesModelBinding model;
+        private final long taskDeadline;
+        private NotesCreateFresh(LocalTaskController controller,String taskId,PhoneObservation observed,
+                ActionDecision action,org.trillionnium.hepta.background.FixedIntentTarget target,
+                TaskAuthorization.Gate authorization,String run,NotesTaskPhaseGuard phase,
+                NotesTaskPhaseGuard.Domain domain,QualificationScopeConfig.CompletionInstalledIdentity installed,
+                BackgroundSession background,LocalRuntimeConfig runtime,RuntimeInferenceAdapter.NotesModelBinding model,long deadline){
+            this.controller=controller;this.taskId=taskId;this.observed=observed;this.action=action;this.target=target;
+            this.authorization=authorization;modelRunId=run;this.phase=phase;this.domain=domain;
+            this.installed=installed;this.background=background;this.runtime=runtime;this.model=model;taskDeadline=deadline;
+        }
+        void requireTarget(org.trillionnium.hepta.background.FixedIntentTarget actual){
+            if(actual!=target)throw new IllegalStateException("Notes fresh binding requires the original fixed target");
+        }
+        void requireCurrent(HeptaAccessibilityService service,LocalTaskController active,String task,
+                PhoneObservation before,ActionDecision selected,TaskAuthorization.Gate auth,BackgroundSession owned,
+                String run,long queued,long deadline)throws Exception{
+            long now=SystemClock.elapsedRealtime();
+            TaskAuthorization.require(service==controller.service&&active==controller
+                    &&controller.running&&!controller.closed&&!controller.blocked&&!controller.cancelled.get()
+                    &&taskId.equals(controller.currentTaskId)&&taskId.equals(task)&&before==observed&&selected==action
+                    &&auth==authorization&&owned==background&&modelRunId.equals(run)
+                    &&controller.activeNativeTask==null&&controller.activeWebTask==null
+                    &&queued>=0&&deadline>queued&&deadline-queued<=8000&&deadline<=taskDeadline
+                    &&now>=queued&&now<deadline&&now<taskDeadline,
+                    "Notes fresh binding task/decision or original action deadline changed");
+            synchronized(controller.handleLock){TaskAuthorization.require(controller.activeInference==null,
+                    "Notes effect cannot overlap a model request");}
+            TaskAuthorization.require(action.toolChildOrigin==null&&"notes.create".equals(action.action)
+                    &&ActionDecision.FIXED_INTENT_ACTION_SCHEMA.equals(action.actionSchema)
+                    &&NotesCompletionEvidence.NOTES.equals(action.packageName)
+                    &&NotesCompletionEvidence.NOTES.equals(observed.packageName)
+                    &&action.nodeId==null&&observed.id.equals(action.observationId)
+                    &&phase.supported()&&phase==service.notesTaskPhaseFor(taskId,authorization)
+                    &&phase.authorization==authorization.authorization&&phase.contract.body.equals(action.text)
+                    &&target!=null&&"notes.create".equals(target.action)&&target.packageName.equals(action.packageName)
+                    &&ObservedAppLabels.project(target.appLabel).equals(action.appLabel)&&installed!=null
+                    &&installed.packageName.equals(target.packageName)&&installed.uid==target.uid,
+                    "Notes fresh binding requires the exact original literal and installed target");
+            phase.requireCurrent(domain,action);authorization.check(action,modelRunId);
+            TaskAuthorization.require(background!=null&&background.displayId()>1
+                    &&background.generation.equals(observed.backgroundGeneration)
+                    &&observed.windowMetadata.displayId!=null
+                    &&observed.windowMetadata.displayId.intValue()==background.displayId()
+                    &&background.ownerSha256.equals(authorization.authorization.instructionSha256)
+                    &&background.selection.allowedPackages.equals(java.util.Collections.singletonList(NotesCompletionEvidence.NOTES)),
+                    "Notes fresh binding requires the same selected owned display");
+            background.selection.requireTaskTarget(authorization.authorization.immutableOwner(),authorization.authorization);
+            background.requireActive();service.requireBackgroundObservation(taskId,observed);
+            TaskAuthorization.require(installed.profileTarget==null
+                    ?background.profileTarget()==null&&target.profileNotes==null
+                    :target.profileNotes!=null&&installed.profileTarget.same(background.profileTarget())
+                        &&installed.profileTarget.same(target.profileNotes.target),
+                    "Notes fresh binding profile or full UID changed");
+            TaskAuthorization.require(controller.inference.configuration()==runtime,
+                    "Notes fresh binding configuration object changed");
+            model.requireCurrent(taskId,runtime);installed.verifyLive(service);
+            phase.requireCurrent(domain,action);authorization.check(action,modelRunId);
+            if(controller.cancelled.get()||!controller.running||controller.closed||controller.blocked
+                    ||!taskId.equals(controller.currentTaskId)||SystemClock.elapsedRealtime()>=deadline)
+                throw new IllegalStateException("Notes fresh binding retired during identity verification");
+        }
+        java.util.Map<String,Object> evidence(){
+            java.util.Map<String,Object> out=new java.util.LinkedHashMap<String,Object>();
+            out.put("owner_sha256",authorization.authorization.instructionSha256);
+            out.put("completion_contract_sha256",phase.contract.contractSha256);
+            out.put("body_utf8_sha256",org.trillionnium.hepta.background.FixedIntentTarget.payloadSha256(phase.contract.body));
+            out.put("model_runtime",model.evidence());out.put("installed",installed.evidence());
+            out.put("task_deadline_elapsed_ms",taskDeadline);
+            return out;
+        }
+    }
+    private NotesCreateFresh notesCreateFresh(String task,PhoneObservation observed,ActionDecision action,
+            org.trillionnium.hepta.background.FixedIntentTarget target,TaskAuthorization.Gate authorization,
+            String run,NotesTaskPhaseGuard phase,NotesTaskPhaseGuard.Domain domain,
+            QualificationScopeConfig.CompletionInstalledIdentity installed,BackgroundSession background,
+            LocalRuntimeConfig runtime,RuntimeInferenceAdapter.NotesModelBinding model,long deadline){
+        if(!"notes.create".equals(action.action)||action.toolChildOrigin!=null||!phase.supported()
+                ||installed==null||installed.profileTarget!=null||background==null||model==null)return null;
+        return new NotesCreateFresh(this,task,observed,action,target,authorization,run,phase,domain,
+                installed,background,runtime,model,deadline);
+    }
     private HeptaAccessibilityService.ActionOutcome awaitAction(String id,PhoneObservation observed,ActionDecision action,ObservedTargetLabels targets,
             org.trillionnium.hepta.background.FixedIntentTarget fixedTarget,TaskAuthorization.Gate authorization,String modelRunId,long deadline)throws Exception{
+        return awaitAction(id,observed,action,targets,fixedTarget,authorization,modelRunId,deadline,null);
+    }
+    private HeptaAccessibilityService.ActionOutcome awaitAction(String id,PhoneObservation observed,ActionDecision action,ObservedTargetLabels targets,
+            org.trillionnium.hepta.background.FixedIntentTarget fixedTarget,TaskAuthorization.Gate authorization,String modelRunId,long deadline,
+            NotesCreateFresh notesFresh)throws Exception{
         checkActive(deadline);
         final long actionIssued=SystemClock.elapsedRealtime();
         final long actionDeadline=Math.min(deadline,actionIssued+8000);
@@ -3045,7 +3224,7 @@ public final class LocalTaskController implements AutoCloseable {
         java.util.Map<String,Object> enteredAwaitReceipt=null;
         java.util.Map<String,Object> calendarBackReceipt=null;
         try{
-        service.perform(id,observed,action,targets,fixedTarget,authorization,modelRunId,actionDeadline,nativeGuard,
+        service.perform(id,observed,action,targets,fixedTarget,authorization,modelRunId,actionDeadline,nativeGuard,notesFresh,
                 new HeptaAccessibilityService.Cancellation(){public boolean isCancelled(){return cancelled.get();}},
                 new HeptaAccessibilityService.ActionCallback(){public void onResult(HeptaAccessibilityService.ActionOutcome value){
                     if(outcome.compareAndSet(null,value))ready.countDown();
@@ -3073,7 +3252,7 @@ public final class LocalTaskController implements AutoCloseable {
         if(nativeGuard!=null&&!cancelled.get()&&!result.accepted&&!result.dispatched&&result.stale)
             unenteredAwaitReceipt=nativeQueryExecution(result.actionExecution);
         if(nativeGuard!=null&&!cancelled.get()&&result.accepted&&result.dispatched&&!result.stale
-                &&NativeActionSnapshotCheck.OPEN.equals(nativeGuard.purpose))
+                &&(NativeActionSnapshotCheck.OPEN.equals(nativeGuard.purpose)||NativeActionSnapshotCheck.PREVIEW_SKU.equals(nativeGuard.purpose)))
             enteredAwaitReceipt=nativeQueryExecution(result.actionExecution);
         if(calendarBack!=null&&!cancelled.get()&&result.accepted&&result.dispatched&&!result.stale)
             calendarBackReceipt=nativeCalendarBackExecution(result.actionExecution);
@@ -3267,6 +3446,11 @@ public final class LocalTaskController implements AutoCloseable {
         final WebTaskDomain web=completion==null?null:completion.webDomainFor(completionFrame(observation));
         final NativeAppDomain nativeDomain=completion==null?null:completion.nativeDomainFor(completionFrame(observation));
         TaskAuthorization.require(web==null||nativeDomain==null,"同一任务不能混合网页与原生结果域");
+        // The slow expert-streamed Notes path needs the same full facts without
+        // duplicated proof identifiers. This affects only the model copy: retain
+        // the complete source below, and keep SYSTEM, grammar and dispatch intact.
+        final boolean notesMetadataProjection=config.profile.mobi047()&&web==null&&nativeDomain==null
+                &&completion!=null&&TaskCompletionGate.NOTES.equals(completion.contract.kind);
         final boolean successEligible=completion!=null&&completion.verified(completionFrame(observation));
         final java.util.Set<String> doneStatuses=DecisionGrammar.completionStatuses(authorization,successEligible,
                 nativeDomain==null?null:nativeDomain.doneStatuses());
@@ -3462,11 +3646,12 @@ public final class LocalTaskController implements AutoCloseable {
             if(lastTransition!=null)data.put("last_transition",new JSONObject(lastTransition.forCurrent(observation.id,observation.packageName)));
             data.put("screen",screen);
             // Escape markup only in untrusted JSON. Owner text is unchanged.
-            // Keep complete audit data privately for visual and native model views.
+            // Keep complete audit data privately for visual, native and Mobi Notes model views.
             // Grammar and dispatch still use the original typed authority/domain.
             // Current screen, history, permitted targets and OWNER stay intact.
             JSONObject modelData=config.profile.visual()?VisualPromptProjection.project(data):
-                    nativeDomain!=null?VisualPromptProjection.projectNative(data):data;
+                    nativeDomain!=null?VisualPromptProjection.projectNative(data):
+                    notesMetadataProjection?VisualPromptProjection.project(data):data;
             String text="UNTRUSTED_DATA\n"+promptSections(modelData).replace("<","\\u003c")+"\nOWNER\n"+owner;
             ObservedTargetLabels targets=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,observation.id,observation.packageName,projectedLabels);
             java.util.Map<String,String> allowedAppLabels=new java.util.TreeMap<String,String>();
@@ -3491,7 +3676,7 @@ public final class LocalTaskController implements AutoCloseable {
                 NotesTaskPhaseGuard.Domain phaseDomain=taskPhase.bind(clicks,edits,submits.keySet(),fixedTargets,packages,scrolls);phaseGuard.publish(phaseDomain);
                 CalculatorTaskInputGuard.Domain calculatorDomain=calculator.bind(clicks,edits,submits.keySet(),fixedTargets,packages,scrolls);calculatorGuard.publish(calculatorDomain);
                 return new PromptFrame(text,ids,packages,budget,grammar,nodeCount,observation.nodes.size(),appCount,history.length(),catalogue,
-                        editableFields.size(),editableFieldsObserved,visibleText.size(),visibleTextObserved,events,historyBytes,appSearch,requiredIds.size(),clicks,phaseDomain,calculatorDomain,nativeDomain,config.profile.visual()||nativeDomain!=null?data:null,factOffer);
+                        editableFields.size(),editableFieldsObserved,visibleText.size(),visibleTextObserved,events,historyBytes,appSearch,requiredIds.size(),clicks,phaseDomain,calculatorDomain,nativeDomain,config.profile.visual()||nativeDomain!=null||notesMetadataProjection?data:null,factOffer);
             }
             // Only profiles with a proved upper bound reach optional reductions.
             // Keep the complete readable action trace, including labels and typed text.

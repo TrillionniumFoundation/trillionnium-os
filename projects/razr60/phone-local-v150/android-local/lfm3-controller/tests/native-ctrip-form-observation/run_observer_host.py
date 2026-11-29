@@ -230,6 +230,7 @@ def pixel_guarded_member_predecessor(anchor, raw, h):
 
 def generate(source,output,h):
     service=(source/PKG/'HeptaAccessibilityService.java').read_text()
+    observer_compat=runpy.run_path(str(source/'tests/final-public083-qualification/observer_compat.py'))
     home_proof_path=source/'tests/native-ctrip-home-observation/protected_home.py'
     home_proof=runpy.run_path(str(home_proof_path))
     # Existing complete predecessor proofs still run on the exact pre-HOME copy.
@@ -242,6 +243,8 @@ def generate(source,output,h):
     template=(source/'tests/observation-pipeline/ObserverPipelineHost.template').read_text()
     child_fixture=source/'tests/native-ctrip-child-identity/protected_fixture.py'
     child_proof=runpy.run_path(str(child_fixture)) if child_fixture.is_file() else None
+    # Type selection uses the exact pre-port proof copy; actual template stays current.
+    template_type_proof=child_proof['template_before_initial_diagnostic_types'](template.encode()) if child_proof else template.encode()
     proof_template=child_proof['template_predecessor'](template.encode()).decode() if child_proof else template
     if h.sha(proof_template.encode())!='7f78539e600115f929a743b0e36e4399227faaae2701af64ba2482c122634b6f':
         raise RuntimeError('reviewed current observer fixture changed')
@@ -259,7 +262,7 @@ def generate(source,output,h):
     }
 '''
     compiled_typed_child_port = (child_proof['READ_DIAGNOSTIC_TYPED_STALE_PORT']
-            if child_proof is not None and h.sha(template.encode()) in (
+            if child_proof is not None and h.sha(template_type_proof) in (
                 child_proof.get('READ_DIAGNOSTIC_TEMPLATE'),
                 'a7ec7dcd36a7e15ab3f5a97606a1082b341cd94e6069ae047281da573e3291ab',
                 child_proof.get('PIXEL_TEMPLATE')) else typed_child_port)
@@ -390,12 +393,18 @@ def generate(source,output,h):
             continue
         r32_provider_pins={'NativeActionSnapshotCheck.java': '4b44a759dd41f60c6c693c60d500a83fa8ec83962eb7f6b8d6dd5be95953ad6b', 'NativeCtripFlightPage.java': '78d72c577f42e44754da0856df5f02152f9ba69c40b9b219968d869683539892'}
         partial_banner_proof=current
-        if name=='NativeActionSnapshotCheck.java' and actual in ('c1df34cb7613f7b50e206b89140e1518556343f438fe43594ff27ca1c5db3346','46c6aed0dfb6279c5b56ec80095a5d2fead6c3c95335f70d5a47a98bef52e0f6'):
+        snapshot083_proof=None
+        if name=='NativeActionSnapshotCheck.java':
+            snapshot083_inputs=[source/'tests/source083-qualification'/part for part in ('predecessor.py','source-splices.json')]
+            snapshot083_pins=('5c7053b8e0d6c14f1e9f0f4411e2f28c9ea2678e49d8a731d1d21916cefe83da','921e727d016e2e1cf8da854ba837138d014efaf77d633ec2b91a35788a43c4bc')
+            if any(h.sha(p.read_bytes())!=pin for p,pin in zip(snapshot083_inputs,snapshot083_pins)):raise RuntimeError('exact reviewed 083 complete comparator qualification')
+            partial_banner_proof,snapshot083_proof=runpy.run_path(str(snapshot083_inputs[0]))['predecessor'](current,'NativeActionSnapshotCheck')
+        if name=='NativeActionSnapshotCheck.java' and h.sha(partial_banner_proof) in ('c1df34cb7613f7b50e206b89140e1518556343f438fe43594ff27ca1c5db3346','46c6aed0dfb6279c5b56ec80095a5d2fead6c3c95335f70d5a47a98bef52e0f6'):
             helper=source/'tests/native-search-carousel-edge/protected_partial_edge.py'
             if h.sha(helper.read_bytes())!='0e9fd09f587fd7939d20d675952bb5c8b7422c14cd79111b572a930c8e174b1b':raise RuntimeError('exact reviewed partial-edge inverse helper')
-            partial_banner_proof=runpy.run_path(str(helper))['predecessor'](current)
+            partial_banner_proof=runpy.run_path(str(helper))['predecessor'](partial_banner_proof)
             partial_banner_inverse={'current_sha256':actual,'predecessor_sha256':h.sha(partial_banner_proof),
-                'helper':h.meta(helper),'proof_copy_only':True,'actual_compilation_uses_current_source':True}
+                'helper':h.meta(helper),'source083_qualification':snapshot083_proof,'source083_inputs':[h.meta(p) for p in snapshot083_inputs],'proof_copy_only':True,'actual_compilation_uses_current_source':True}
         if name=='NativeActionSnapshotCheck.java' and h.sha(partial_banner_proof)=='400db829f8b5942d9ad4a43a1bbbc18d96fe2138964482146b8cd08fd63ea593':
             prior=runpy.run_path(str(source/'tests/native-ctrip-form-observation/scope_predecessor.py'))['predecessor'](partial_banner_proof)
             prior=runpy.run_path(str(source/'tests/native-xiaomi-query-stability/protected_filled_query.py'))['predecessor'](name,prior)
@@ -414,10 +423,15 @@ def generate(source,output,h):
             protected_files[name]=actual
             continue
         goal_qualified=current
+        public_goal_inverse=None
+        if name=='NativeAppGoal.java' and actual=='448b928e7a468b6b587cb5f2d6eb23fdd9b5e55b5afed14fbe39ad139f06b725':
+            goal_qualified=observer_compat['goal_predecessor'](source,current)
+            public_goal_inverse={'current_sha256':actual,'predecessor_sha256':h.sha(goal_qualified),
+                'proof_copy_only':True,'actual_compilation_uses_current_source':True}
         detail_scroll_goal_inverse=None
-        if name=='NativeAppGoal.java' and actual=='1b2210563630e870ac3e8a54cd55cba9db0ccd5baae1b56d5b3dbb14864aa7e0':
-            if len(current)!=24849:raise RuntimeError('exact detail-scroll OWNER source required')
-            goal_text=current.decode()
+        if name=='NativeAppGoal.java' and h.sha(goal_qualified)=='1b2210563630e870ac3e8a54cd55cba9db0ccd5baae1b56d5b3dbb14864aa7e0':
+            if len(goal_qualified)!=24849:raise RuntimeError('exact detail-scroll OWNER source required')
+            goal_text=goal_qualified.decode()
             goal_text=once(goal_text,'    private static final Set<String> MANUAL_DETAIL_DISCLOSURE_TOOLS = Collections.unmodifiableSet(new TreeSet<String>(\n            Arrays.asList("open","click","type","scroll","back","wait","done")));\n','')
             goal_text=once(goal_text,'        recognition = form; toolCeiling = preview==null?QUERY_TOOLS\n                : "complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(form)\n                    ?MANUAL_DETAIL_DISCLOSURE_TOOLS:PREVIEW_READ_TOOLS;\n','        recognition = form; toolCeiling = preview==null?QUERY_TOOLS:PREVIEW_READ_TOOLS;\n')
             goal_qualified=goal_text.encode()
@@ -438,7 +452,7 @@ def generate(source,output,h):
             prior=runpy.run_path(str(helper))['predecessor'](proof.encode())
             if len(prior)!=21582 or h.sha(prior)!='9f823e54fee2862e390df6b86d7a2fc9a02d463c073159dc6f38d6c3a31cb5c4':
                 raise RuntimeError('complete preceding OWNER source required')
-            manual_owner_inverse={'current_sha256':actual,'detail_scroll_goal_inverse':detail_scroll_goal_inverse,'read_only_owner_sha256':h.sha(proof.encode()),
+            manual_owner_inverse={'current_sha256':actual,'public_goal_inverse':public_goal_inverse,'detail_scroll_goal_inverse':detail_scroll_goal_inverse,'read_only_owner_sha256':h.sha(proof.encode()),
                 'predecessor_sha256':h.sha(prior),'helper':h.meta(helper),
                 'insertion_sha256':[h.sha(value.encode()) for value in MANUAL_GOAL_INSERTIONS],
                 'proof_copy_only':True,'actual_compilation_uses_current_source':True}
@@ -511,7 +525,8 @@ def generate(source,output,h):
     template=once(template,h.body(template,'    static final class WindowOwnership {'),'')
     template=once(template,h.body(template,'    static final class NativeAppEvidence {'),'    static final class NativeAppEvidence {\n'+'\n'.join(evidence_parts)+'\n    }')
     template=once(template,h.body(template,'    static void requireSameProfileOwner('),parts['profile_owner'])
-    template=once(template,'    static final class NativeAppGoal {String ownerSha256,packageName;}','')
+    # Actual top-level goal/profile types replace the complete refusing legacy shadows.
+    template=once(template,'    /** Type declarations for the current diagnostic member; no native/profile capability. */\n    static final class ProfileTarget {\n        final String packageName=null;final long versionCode=0;\n        final Map<String,String> apkHashes=Collections.emptyMap();\n        private ProfileTarget(){throw new AssertionError("legacy observer cannot create a profile target");}\n    }\n    static final class NativeOrderPreview {\n        final int quantity=0;\n        private NativeOrderPreview(){throw new AssertionError("legacy observer cannot create an order preview");}\n    }\n    static final class NativeAppGoal {\n        static final String PRODUCT_ORDER_PREVIEW="native_product_order_preview",PRODUCT_MODEL="AX3000T";\n        String ownerSha256,packageName,kind,productModel,recognition;NativeOrderPreview orderPreview;\n        boolean readsXiaomiProduct(){throw new AssertionError("legacy observer has no Xiaomi goal capability");}\n    }','')
     constants=[]
     for marker in ('    static final String PACKAGE=','    static final long VERSION_CODE=','    static final String BASE_APK_SHA256='):
         lines=[line for line in page.splitlines() if line.startswith(marker)]
@@ -527,7 +542,7 @@ def generate(source,output,h):
                   '    static final class Selection {BackgroundTaskTarget taskTarget;String initialPackage,sha;List<String> allowedPackages;}')
     template=once(template,'        final int display;boolean closed;final String taskId;String ownerSha256,generation;',
                   '        final int display;boolean closed;final String taskId;String ownerSha256,generation;ProfileTarget profile;')
-    template=once(template,'        Object profileTarget(){return null;} // Explicit scheduling fixture has no profile selection.',
+    template=once(template,'        ProfileTarget profileTarget(){return null;} // Explicit scheduling fixture still has no profile selection.',
                   '        ProfileTarget profileTarget(){return profile;} // Synthetic target value; production identity predicates execute.')
     template=once(template,'        final Object state=new Object(),windowMetadata=new Object(),rows=new Object(),collectionStats=new Object();',
                   '        ObservationState state;ObservedWindowMetadata windowMetadata;PhoneObservation.CollectionStats collectionStats;\n        final List<PhoneObservation.Node> rows=new ArrayList<PhoneObservation.Node>();final Map<String,NodeRef> refs=new HashMap<String,NodeRef>();')
@@ -594,6 +609,7 @@ def generate(source,output,h):
         if name=='provider_constants':continue
         compiled_raw=compiled_parts.get(name,raw)
         if template.count(compiled_raw)!=1:raise RuntimeError('actual production body or explicit calendar type boundary was altered or duplicated: '+name)
+    template=observer_compat['public_type_ports'](template)
     h.write(output/'ObserverPipelineHost.java',template)
     return {'schema':'hepta.ctrip-form-observer-extraction.v1',
             'typed_child_port_inverse':{'current_complete_sha256':'1c6df78b51e766282001d5f4b0233efd31a82dc3f04b1182072eaa769aa6a7d2',
@@ -637,6 +653,7 @@ def main():
                source/'tests/observation-pipeline/ObserverPipelineHost.template',source/'tests/observation-diagnostics/run_host.py']
     inputs += [source/'tests/native-xiaomi-query-stability/protected_filled_query.py']
     inputs += [source/'tests/native-search-carousel-edge/protected_partial_edge.py']
+    inputs.extend(p for p in [source/'tests/source083-qualification'/part for part in ('predecessor.py','source-splices.json')] if p not in inputs)
     inputs += [source/'tests/native-ctrip-readonly-owner/protected_readonly_owner.py']
     inputs += [source/'tests/native-ctrip-child-identity/protected_fixture.py']
     inputs += [source/'tests/native-ctrip-home-observation'/n for n in ('protected_home.py','production-home-delta.json')]

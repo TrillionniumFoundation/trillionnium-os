@@ -55,7 +55,7 @@ public final class NativeCalendarProjectionAdapterHostTest {
             this.env=env;
             VlmInferenceAdapter.AcceptedRequestCallback callback=env.offer.modelCallback(signal);
             env.adapter.generateObserved(new JSONObject(env.source.modelPromptEvidence()).toString(),
-                    "原始指令已绑定；仅返回局部图中的一个日期格。",env.frame,env.grammar,256,120000,callback);
+                    "只转录本次局部图每行七格的可见数字，未知写0；不选择日期或输出坐标。",env.frame,env.grammar,256,120000,callback);
             env.executor.take();round=NativeCalendarDateModelHostTest.field(NativeCalendarDateModelHostTest.field(env.adapter,"task"),"current");
             env.guard.round=round;env.lastRound=round;
             NativeCalendarDateModelHostTest.prepareReturned(env,round);
@@ -103,7 +103,8 @@ public final class NativeCalendarProjectionAdapterHostTest {
                 Map<String,Object> journal=object(Files.readAllBytes(e.nativeEnv.directory.resolve("native-calendar-model-registration.json")));
                 @SuppressWarnings("unchecked") Map<String,Object> intent=(Map<String,Object>)journal.get("intent");
                 check(e.originalFrame.imageSha256.equals(intent.get("screen_sha256")),"model semantic protocol preserves original full-frame hash");
-                check(Boolean.TRUE.equals(intent.get("observed_week_row_and_column_verified")),"actual Session parser checked real row/column constraints");
+                check(Boolean.TRUE.equals(intent.get("observed_week_row_and_column_verified"))&&NativeCalendarDateIntent.GRID_ACTION.equals(intent.get("model_action"))
+                        &&Boolean.FALSE.equals(intent.get("visible_day_semantics_independently_verified")),"actual Session checks row/column while synthetic transcription never proves date");
                 check(Boolean.FALSE.equals(journal.get("calendar_permit_issued"))&&Boolean.FALSE.equals(journal.get("android_dispatch_authority")),"model registration does not issue an input permit");
                 Map<String,Object> projection=e.source.projection.evidence();
                 check(e.originalFrame.image.getName().equals(projection.get("source_file_name"))

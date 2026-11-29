@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.final083.exact-search-helper-proof.v1",
+  "path": "tests/native-app/legacy-boundary/prepare_search_pure.py",
+  "current": {
+    "bytes": 5735,
+    "sha256": "ed70580f097697f3d34c4f98fc69474337536cf979fd6690dace78a155195e11"
+  },
+  "historical_r4": {
+    "bytes": 5735,
+    "sha256": "398f308b80cb5c382fc10e42f691265107c9bedb148337e2215ed3eb89344677"
+  },
+  "previous": {
+    "bytes": 5003,
+    "sha256": "26869ad8ed557fc9174254c6efe35801572e525a2779c11a8ec47b7a74d7f226"
+  },
+  "splices": [
+    {
+      "before": "\"\"\"Explicit refusing compiler boundaries for old pure grammars and manual client gates.\"\"\"\nfrom pathlib import Path\nimport hashlib,json\n\ndef add(source, files):\n    source=Path(source)\n    files=list(files)\n    names=[Path(p).name for p in files]\n",
+      "after": "\"\"\"Explicit refusing compiler boundaries for old pure grammars and manual client gates.\"\"\"\nfrom pathlib import Path\nimport hashlib,json,importlib.util\n\ndef add(source, files):\n    source=Path(source)\n    files=list(files)\n    names=[Path(p).name for p in files]\n"
+    },
+    {
+      "before": "    current=source/'src/org/trillionnium/hepta/local/NativeAppSession.java'\n    complete=current.read_bytes()\n    # Only this historical qualification copy is reversed. The actual current\n    # production Session and all original refusing compiler methods remain intact.\n    qualification=complete\n    if (len(complete),hashlib.sha256(complete).hexdigest())==(203926,'93416a0689a0087a8c5f172e84e0751c7fe6ed991d040fe4c75c00d0a3478ae6'):\n        proof_path=source/'tests/native-calendar-source-admission/SOURCE-SPLICES.json'\n        proof_raw=proof_path.read_bytes()\n        if (len(proof_raw),hashlib.sha256(proof_raw).hexdigest())!=(3494,'37d17f160064e04e4e4f2ce7ee4a807bfdce9c01b53955fba42e08a9eff28f88'):\n            raise RuntimeError('Exact calendar source-admission inverse required')\n        proof=json.loads(proof_raw)\n",
+      "after": "    current=source/'src/org/trillionnium/hepta/local/NativeAppSession.java'\n    complete=current.read_bytes()\n    # Only this historical qualification copy is reversed. The actual current\n    # production Session and all original refusing compiler methods remain intact.\n    qualification=complete\n    helper=source/'tests/source083-qualification/predecessor.py'\n    data=source/'tests/source083-qualification/source-splices.json'\n    if hashlib.sha256(helper.read_bytes()).hexdigest()!='5c7053b8e0d6c14f1e9f0f4411e2f28c9ea2678e49d8a731d1d21916cefe83da' or hashlib.sha256(data.read_bytes()).hexdigest()!='921e727d016e2e1cf8da854ba837138d014efaf77d633ec2b91a35788a43c4bc':\n        raise RuntimeError('Exact reviewed 083 whole Session qualification inputs required')\n    spec=importlib.util.spec_from_file_location('_source083_session_qualification',helper)\n    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\n    qualification,_=module.predecessor(complete,'NativeAppSession')\n    if (len(qualification),hashlib.sha256(qualification).hexdigest())==(203926,'93416a0689a0087a8c5f172e84e0751c7fe6ed991d040fe4c75c00d0a3478ae6'):\n        proof_path=source/'tests/native-calendar-source-admission/SOURCE-SPLICES.json'\n        proof_raw=proof_path.read_bytes()\n        if (len(proof_raw),hashlib.sha256(proof_raw).hexdigest())!=(3494,'37d17f160064e04e4e4f2ce7ee4a807bfdce9c01b53955fba42e08a9eff28f88'):\n            raise RuntimeError('Exact calendar source-admission inverse required')\n        proof=json.loads(proof_raw)\n"
+    }
+  ]
+}

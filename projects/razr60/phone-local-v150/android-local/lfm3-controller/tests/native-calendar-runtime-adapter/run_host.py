@@ -84,6 +84,7 @@ final class EngineInferenceAdapter implements LocalInference {
     report['lfm3vl_early_guard_before_bootstrap_and_model']={'run_task_sha256':sha(run_task.encode()),
         'guard_offset':guard_at,'effect_offsets':{effect:run_task.index(effect) for effect in effects},'phone_operations':0}
     additions = [const,
+        member('LocalTaskController.java', '    private static void requirePublicPreviewToolsSelection('),
         member('LocalTaskController.java', '    static void requireLfm3VlToolsSelection('),
         member('LocalTaskController.java', '    void requireNativeCalendarModelSource('),
         member('LocalTaskController.java', '    private NativeAppSession.CalendarModelRequest awaitNativeCalendarModel(')]
@@ -96,6 +97,8 @@ final class EngineInferenceAdapter implements LocalInference {
     generated('org/trillionnium/hepta/local/HeptaAccessibilityService.java', ha)
     budget = S/PKG/'ConservativeTokenBudget.java'
     selected['org.trillionnium.hepta.local.ConservativeTokenBudget'] = budget; originals.append(budget)
+    publisher = S/PKG/'NativePublicPreviewCaptureFiles.java'
+    selected['org.trillionnium.hepta.local.NativePublicPreviewCaptureFiles'] = publisher; originals.append(publisher)
     fixture_source = S/'tests/native-calendar-date-fresh/NativeCalendarDateFreshHostTest.java'
     source = fixture_source.read_text(); originals.append(fixture_source)
     old_env = fresh.body(source, '    static final class Env implements AutoCloseable {')

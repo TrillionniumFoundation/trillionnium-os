@@ -1,0 +1,211 @@
+package org.trillionnium.hepta.local;
+import java.util.*;
+final class InitialDiagnosticServiceHost {
+ static final class SystemClock {static long now;static long elapsedRealtime(){return now;}}
+ static final class Graph {final DiagnosticGraphHost.Graph value;Graph(DiagnosticGraphHost.Graph v){value=v;}}
+ // Framework/task value ports only. The complete production owner predicates,
+ // request note methods and note-to-diagnostic caller tail are compiled below.
+ static final class ProfileTarget {
+  String packageName=NativeXiaomiSearchInputObservation.PACKAGE;
+  long versionCode=NativeXiaomiSearchInputObservation.VERSION_CODE;
+  final Map<String,String> apkHashes=new HashMap<String,String>();
+  ProfileTarget(){apkHashes.put("base",NativeXiaomiSearchInputObservation.BASE_APK_SHA256);}
+ }
+ static final class NativeAppGoal {
+  static final String PRODUCT_ORDER_PREVIEW="product_order_preview",PRODUCT_MODEL="AX3000T";
+  String kind=PRODUCT_ORDER_PREVIEW,productModel=PRODUCT_MODEL;
+  String recognition="complete_literal_manual_order_preview_fixture.v1/preview_open_sku";
+  boolean reading=true;OrderPreview orderPreview=new OrderPreview();
+  // Legacy manual fixture cannot mint any public navigation capability.
+  static final class PublicPreviewNavigation {
+   private PublicPreviewNavigation(){throw new AssertionError("no public navigation capability in legacy diagnostics");}
+  }
+  final PublicPreviewNavigation publicPreviewNavigation=null;
+  boolean readsXiaomiProduct(){return reading;}
+ }
+ static final class OrderPreview {int quantity=1;}
+ // Type-only current Gate boundary. All public authority endpoints refuse.
+ static final class TaskAuthorization {
+  final String instructionSha256=null;
+  private TaskAuthorization(){throw new AssertionError("no public authorization in legacy diagnostics");}
+  NativeAppGoal.PublicPreviewNavigation requirePublicPreviewNavigation(Selection selected,NativeAppGoal goal){
+   throw new AssertionError("no public authorization in legacy diagnostics");
+  }
+  static final class Gate {
+   final String taskId=null;final TaskAuthorization authorization=null;
+   private Gate(){throw new AssertionError("no public Gate in legacy diagnostics");}
+   NativeAppGoal.PublicPreviewNavigation requireNativePreviewNavigation(Selection selected,NativeAppGoal goal){
+    throw new AssertionError("no public readiness or action authority in legacy diagnostics");
+   }
+  }
+ }
+ static final class BackgroundTaskTarget {NativeAppGoal nativeGoal=new NativeAppGoal();}
+ static final class Selection {
+  String initialPackage=NativeXiaomiSearchInputObservation.PACKAGE;
+  BackgroundTaskTarget taskTarget=new BackgroundTaskTarget();
+ }
+ static final class BackgroundSession {
+  String taskId=DiagnosticChecks.TASK,ownerSha256=DiagnosticChecks.OWNER,generation=DiagnosticChecks.GENERATION;
+  final Selection selection=new Selection();ProfileTarget target=new ProfileTarget();int display=9;
+  ProfileTarget profileTarget(){return target;}int displayId(){return display;}
+ }
+ static final class NativeReadIdentity {
+  boolean matches(Object value){throw new AssertionError("ordinary read path unavailable in initial-only fixture");}
+ }
+ static final class PostEffectChildWindowCheck {
+  boolean current(ObservationRequest r){throw new AssertionError("no post-effect capability in initial fixture");}
+  void recordNote(ObservationRequest r,boolean same){throw new AssertionError("no post-effect record in initial fixture");}
+ }
+ static final class ObservationRequest {
+  String taskId=DiagnosticChecks.TASK,requestId=DiagnosticChecks.REQUEST;
+  long started=1000,initialTaskDeadline=20000,deadline=ObservationStabilityGate.requestDeadline(started,initialTaskDeadline);
+  int displayId=9,taskReadOrdinal=1;BackgroundSession background=new BackgroundSession();
+  Object initialController=new Object(),initialNativeTask=new Object(),readAuthorization=new Object();
+  Object initialRetrySubmission,postEffectController,nativeAxMode,retrySubmission,postEffectRetrySubmission;
+  Object ordinaryReadController,postEffectNativeTask,postEffectPermit,readBefore;
+  NativeReadIdentity readIdentity;boolean initialIdentityRejected,finished,postEffectIdentityRejected;
+  boolean postEffectSamplingRejected,readRecoveryRejected;int postEffectSamplingTypedChildFailures,readCaptureFailures;
+  Object nativeAxSample,nativeAxReadyPair;int clearCalls;long events,unknownEvents,contentEvents,boundaryEvents;
+  Object xiaomiHomeSample,xiaomiHomePendingRead,xiaomiHomeSamplingProof,xiaomiHomeCaptureProof;long xiaomiHomeSampleEpoch;
+  int intervalRetries=7;long token=11;ObservationDiagnostics trace;
+  void clearCtripSample(String reason){clearCalls++;}
+{{clear_home}}
+{{reject_post_effect}}
+{{event_watermark}}
+{{note_short}}
+{{note_typed}}
+{{note_full}}
+ }
+ static final class ObservationEventWatermark {
+  final long events,unknownEvents,contentEvents,boundaryEvents;
+  ObservationEventWatermark(long e,long u,long c,long b){events=e;unknownEvents=u;contentEvents=c;boundaryEvents=b;}
+ }
+ static final class StaleObservation extends RuntimeException {
+  private static final long serialVersionUID=1L;
+  final boolean backgroundChildUnavailable;final String backgroundChildPath;
+  StaleObservation(String s,boolean child,String path){super(s);backgroundChildUnavailable=child;backgroundChildPath=path;}
+ }
+ static InitialDiagnosticServiceHost live;
+ Object ownedController,taskAuthorization,taskWeb,nativeSearchSession,current,currentGraph;
+ ObservationRequest activeObservation;BackgroundSession ownerBackground;String ownerTask;
+ int taskObservationAdmissions=1;boolean owned=true,throwsOwner,pendingAction,pendingCancel;
+ boolean owns(String id){if(throwsOwner)throw new IllegalStateException("host state read refused");return owned&&Objects.equals(ownerTask,id);}
+ boolean ownsBackground(String id,BackgroundSession b){return owns(id)&&b==ownerBackground;}
+ boolean actionWorkPending(){return pendingAction;}boolean nativeCancellationWorkPending(){return pendingCancel;}
+ boolean nativeObservationRecheckAllowed(ObservationRequest r,Object g){throw new AssertionError("ordinary read unavailable");}
+ private static ObservationDiagnostics.CensusStamp nativeDiagnosticCensus(Graph graph){return DiagnosticGraphHost.fullStamp(graph==null?null:graph.value);}
+{{initial_owner}}
+{{home_owner}}
+{{diagnostic_owner}}
+{{watermark}}
+{{sample}}
+{{stale}}
+ boolean diagnosticScopeForHost(ObservationRequest r){{{diagnostic_scope_probe}}}
+ boolean actualStaleCaller(ObservationRequest request,StaleObservation busy,ObservationEventWatermark pairStart){
+  // The real initial request has no post-effect child-window capability.
+  PostEffectChildWindowCheck rechecked=null;boolean retry=false;
+{{stale_caller}}
+  return retry;
+ }
+ static ObservationDiagnostics trace(ObservationRequest r){
+  return new ObservationDiagnostics(r.taskId,r.requestId,r.background.ownerSha256,r.background.selection.initialPackage,
+    r.background.generation,r.displayId,1,r.started,r.deadline);
+ }
+ ObservationRequest request(){
+  ObservationRequest r=new ObservationRequest();r.trace=trace(r);live=this;ownedController=r.initialController;
+  taskAuthorization=r.readAuthorization;activeObservation=r;ownerBackground=r.background;ownerTask=r.taskId;return r;
+ }
+ void sample(ObservationRequest r,long start,long end,String text){
+  SystemClock.now=end;r.note(ObservationDiagnostics.Event.SAMPLE_START);
+  ObservationEventWatermark w=r.eventWatermark();
+  recordXiaomiInitialSampleCensus(r,new Graph(XiaomiInitialCensusHostTest.graph("com.xiaomi.shop",start,end,text)),w,w,end);
+ }
+ static void check(boolean v,String s){DiagnosticChecks.check(v,s);}
+ static org.json.JSONObject finish(ObservationDiagnostics d){d.finish("failed",1700);return XiaomiInitialCensusHostTest.raw(d);}
+ static void run()throws Exception{
+  // This test fails on the original 6b49cc Service: note sets the refusal
+  // before the original helper calls xiaomiHomeOwner and silently drops it.
+  DiagnosticChecks.run("actual_Service_note_then_diagnostic_preserves_rejection_and_later_complete_samples",()->{
+   InitialDiagnosticServiceHost h=new InitialDiagnosticServiceHost();ObservationRequest r=h.request();
+   ObservationDiagnostics d=r.trace;long deadline=r.deadline;h.sample(r,1010,1100,"BEFORE_STALE");
+   check(h.xiaomiHomeOwner(r),"original owner was admitted before actual stale note");
+   ObservationEventWatermark start=r.eventWatermark();r.events=1;r.contentEvents=1;SystemClock.now=1150;
+   boolean retry=h.actualStaleCaller(r,new StaleObservation("stale:后台子节点已不可用，需重新观察",true,"0/1"),start);
+   check(retry&&r.initialIdentityRejected&&!h.xiaomiHomeOwner(r),"original retry decision and publication/recovery refusal stay");
+   h.sample(r,1200,1300,"AFTER_STALE");h.sample(r,1500,1600,"AFTER_STALE");
+   org.json.JSONObject v=finish(d);
+   check(v.has("native_graph_stale_reads"),"actual note-before-helper stale failure must remain recorded");
+   org.json.JSONObject failure=v.getJSONArray("native_graph_stale_reads").getJSONObject(0);
+   check(failure.getString("phase").equals("screenshot_graph")
+      &&failure.getString("cause").equals("child_refresh_unavailable")
+      &&failure.getString("node_path").equals("0/1")
+      &&failure.getLong("observed_elapsed_ms")==1150
+      &&failure.getJSONObject("failure_watermark").getLong("content")==1
+      &&!failure.getBoolean("complete_graph_returned"),"original exception/path/endpoints; no invented complete failed graph");
+   check(v.getBoolean("complete_pair_recorded")&&v.getString("selected_pair_stage").equals("sample_graph")
+      &&v.getLong("selected_pair_compared_elapsed_ms")==1300&&v.toString().contains("BEFORE_STALE")
+      &&v.toString().contains("AFTER_STALE"),"later real completed pair recorded after identity rejection");
+   check(r.initialIdentityRejected&&!h.xiaomiHomeOwner(r)&&r.deadline==deadline
+      &&r.intervalRetries==7&&r.token==11&&r.clearCalls==0,"diagnostics do not clear refusal or add attempts/time");
+  });
+  for(final String mode:Arrays.asList("admitted","no_initial","wrong_owner","owner_throws","no_trace")){
+   DiagnosticChecks.run("actual_Service_diagnostic_helper_"+mode,()->{
+    InitialDiagnosticServiceHost h=new InitialDiagnosticServiceHost();ObservationRequest r=h.request();ObservationDiagnostics d=r.trace;
+    if(mode.equals("no_initial"))r.initialController=null;if(mode.equals("wrong_owner"))h.owned=false;
+    if(mode.equals("owner_throws"))h.throwsOwner=true;if(mode.equals("no_trace"))r.trace=null;
+    h.sample(r,1010,1100,"A");h.sample(r,1200,1300,"B");SystemClock.now=1350;
+    h.actualStaleCaller(r,new StaleObservation("stale:后台子树已变化，需重新观察",true,"0/1"),r.eventWatermark());
+    org.json.JSONObject v=finish(d);
+    check(v.getBoolean("complete_pair_recorded")==mode.equals("admitted"),"complete production owner restriction");
+    check(v.has("native_graph_stale_reads")==mode.equals("admitted"),"complete production stale caller restriction");
+   });
+  }
+  for(final String mode:Arrays.asList("trace_task","trace_request","trace_owner","trace_package","trace_generation",
+       "trace_display","trace_start","trace_deadline","active_request","finished","controller","authorization",
+       "native_task","ordinal","initial_retry","post_effect","native_ax","search_session","retry","post_retry",
+       "main_display","cover_display","background_display","background_task","background_owner","background_generation",
+       "read_before","read_identity","action_work","cancel_work","original_task_budget","original_request_budget",
+       "profile_package","profile_version","profile_apk","goal_kind","goal_model","goal_quantity","goal_recognition")){
+   DiagnosticChecks.run("actual_Service_diagnostic_scope_rejects_"+mode,()->{
+    InitialDiagnosticServiceHost h=new InitialDiagnosticServiceHost();ObservationRequest r=h.request();
+    if(mode.equals("active_request"))h.activeObservation=new ObservationRequest();
+    if(mode.equals("finished"))r.finished=true;if(mode.equals("controller"))h.ownedController=new Object();
+    if(mode.equals("authorization"))r.readAuthorization=new Object();if(mode.equals("native_task"))r.initialNativeTask=null;
+    if(mode.equals("ordinal"))r.taskReadOrdinal=2;if(mode.equals("initial_retry"))r.initialRetrySubmission=new Object();
+    if(mode.equals("post_effect"))r.postEffectController=new Object();if(mode.equals("native_ax"))r.nativeAxMode=new Object();
+    if(mode.equals("search_session"))h.nativeSearchSession=new Object();if(mode.equals("retry"))r.retrySubmission=new Object();
+    if(mode.equals("post_retry"))r.postEffectRetrySubmission=new Object();if(mode.equals("main_display"))r.displayId=0;
+    if(mode.equals("cover_display"))r.displayId=1;if(mode.equals("background_display"))r.background.display=10;
+    if(mode.equals("background_task"))r.background.taskId=DiagnosticChecks.repeat('8',32);
+    if(mode.equals("background_owner"))r.background.ownerSha256=DiagnosticChecks.repeat('8',64);
+    if(mode.equals("background_generation"))r.background.generation="99999999-2222-3333-4444-555555555555";
+    if(mode.equals("read_before"))r.readBefore=new Object();if(mode.equals("read_identity"))r.readIdentity=new NativeReadIdentity();
+    if(mode.equals("action_work"))h.pendingAction=true;if(mode.equals("cancel_work"))h.pendingCancel=true;
+    if(mode.equals("original_task_budget"))r.initialTaskDeadline=r.deadline-1;
+    if(mode.equals("original_request_budget")){r.deadline=ObservationStabilityGate.requestDeadline(r.started,r.initialTaskDeadline)+1;r.trace=trace(r);}
+    if(mode.equals("profile_package"))r.background.target.packageName="foreign.app";
+    if(mode.equals("profile_version"))r.background.target.versionCode++;if(mode.equals("profile_apk"))r.background.target.apkHashes.put("base",DiagnosticChecks.repeat('9',64));
+    NativeAppGoal goal=r.background.selection.taskTarget.nativeGoal;
+    if(mode.equals("goal_kind"))goal.kind="foreign";if(mode.equals("goal_model"))goal.productModel="foreign";
+    if(mode.equals("goal_quantity"))goal.orderPreview.quantity=2;if(mode.equals("goal_recognition"))goal.recognition="foreign";
+    if(mode.startsWith("trace_")){
+     ObservationDiagnostics d=r.trace;
+     r.trace=new ObservationDiagnostics(mode.equals("trace_task")?DiagnosticChecks.repeat('8',32):d.taskId,
+      mode.equals("trace_request")?DiagnosticChecks.repeat('8',32):d.requestId,
+      mode.equals("trace_owner")?DiagnosticChecks.repeat('8',64):d.ownerSha,
+      mode.equals("trace_package")?"ctrip.android.view":d.packageName,
+      mode.equals("trace_generation")?"99999999-2222-3333-4444-555555555555":d.generation,
+      mode.equals("trace_display")?10:d.displayId,1,mode.equals("trace_start")?999:d.started,
+      mode.equals("trace_deadline")?d.deadline+1:d.deadline);
+    }
+    ObservationDiagnostics d=r.trace;long oldDeadline=r.deadline;
+    check(!h.diagnosticScopeForHost(r),"actual diagnostic owner rejects this altered field before tracker filtering: "+mode);
+    h.sample(r,1010,1100,"A");SystemClock.now=1150;
+    h.actualStaleCaller(r,new StaleObservation("stale:后台子节点已不可用，需重新观察",true,"0/1"),r.eventWatermark());
+    h.sample(r,1200,1300,"B");org.json.JSONObject v=finish(d);
+    check(!v.getBoolean("complete_pair_recorded")&&!v.has("native_graph_stale_reads"),"foreign/retired lineage cannot receive diagnostics: "+mode);
+    check(r.initialIdentityRejected&&r.deadline==oldDeadline&&r.intervalRetries==7&&r.token==11,"original refusal/budget retained: "+mode);
+   });
+  }
+ }
+}

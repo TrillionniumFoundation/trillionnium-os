@@ -36,6 +36,9 @@ public final class NativeAppGoal {
             Arrays.asList("open", "click", "type", "scroll", "back", "wait", "done")));
     private static final Set<String> PREVIEW_READ_TOOLS = Collections.unmodifiableSet(new TreeSet<String>(
             Arrays.asList("open","click","type","back","wait","done")));
+    private static final String PUBLIC_PREVIEW_RECOGNITION="complete_literal_one_unit_budgeted_order_preview.v1";
+    private static final Set<String> PUBLIC_PREVIEW_NAVIGATION_TOOLS = Collections.unmodifiableSet(new TreeSet<String>(
+            Arrays.asList("open","click","type","scroll","back","wait","done")));
     private static final Set<String> MANUAL_DETAIL_DISCLOSURE_TOOLS = Collections.unmodifiableSet(new TreeSet<String>(
             Arrays.asList("open","click","type","scroll","back","wait","done")));
     private static final String PREFIX = "(?:请)?(?:帮我)?";
@@ -139,6 +142,52 @@ public final class NativeAppGoal {
             budget.put("payment_authorized",false);return Collections.unmodifiableMap(budget);
         }
     }
+    /** OWNER-derived read-navigation facts only. Runtime authority still comes
+     * from the same explicit Selection, TaskAuthorization and current Domain. */
+    public static final class PublicPreviewNavigation {
+        public static final String SCHEMA="hepta.public-order-preview-navigation.v1";
+        private final NativeAppGoal source;
+        public final String sha256;
+        private PublicPreviewNavigation(NativeAppGoal source){
+            if(source==null||!PUBLIC_PREVIEW_RECOGNITION.equals(source.recognition)
+                    ||!PRODUCT_ORDER_PREVIEW.equals(source.kind)||!XIAOMI_PACKAGE.equals(source.packageName)
+                    ||!PRODUCT_MODEL.equals(source.productModel)||source.orderPreview==null||source.orderPreview.quantity!=1)
+                throw new IllegalArgumentException("complete public one-unit preview OWNER required");
+            this.source=source;
+            StringBuilder value=new StringBuilder();
+            for(String part:new String[]{SCHEMA,source.ownerSha256,source.recognition,source.packageName,
+                    source.productModel,source.orderPreview.capYuan,
+                    source.orderPreview.requestedVariant==null?"":source.orderPreview.requestedVariant,
+                    "quantity=1","initial_scroll=1","additional_scrolls=2","visible_selector_clicks=1",
+                    "fresh_capture_partial_only","no_submit_no_payment"})field(value,part);
+            sha256=hash(value.toString());
+        }
+        void requireGoal(NativeAppGoal goal){
+            if(goal!=source||goal.publicPreviewNavigation!=this
+                    ||!PUBLIC_PREVIEW_RECOGNITION.equals(goal.recognition)
+                    ||!goal.ownerSha256.equals(hash(goal.immutableOwner)))
+                throw new IllegalArgumentException("public preview capability source changed");
+        }
+        Set<String> tools(){return PUBLIC_PREVIEW_NAVIGATION_TOOLS;}
+        Set<String> priorTools(){return PREVIEW_READ_TOOLS;}
+        Map<String,Object> evidence(){
+            Map<String,Object> out=new LinkedHashMap<String,Object>();
+            out.put("schema",SCHEMA);out.put("capability_sha256",sha256);out.put("owner_sha256",source.ownerSha256);
+            out.put("public_goal_recognition",source.recognition);out.put("package",source.packageName);
+            out.put("product_model",source.productModel);out.put("quantity",1);
+            out.put("initial_disclosure_limit",1);out.put("additional_disclosure_limit",2);out.put("visible_selector_limit",1);
+            out.put("source","complete_original_public_owner");out.put("owner_rewritten",false);
+            out.put("independent_managed_selection_and_original_authorization_required",true);
+            out.put("current_original_node_and_new_model_proposal_required",true);
+            out.put("next_page_capture_only",true);out.put("selected_variant_verified",false);
+            out.put("quantity_verified",false);out.put("confirmation_page_verified",false);
+            out.put("order_submission_authorized",false);out.put("payment_authorized",false);
+            out.put("grants_tool_authority",false);out.put("business_success",false);
+            return Collections.unmodifiableMap(out);
+        }
+    }
+    public final PublicPreviewNavigation publicPreviewNavigation;
+
     public final OrderPreview orderPreview;
     public boolean readsXiaomiProduct(){
         return XIAOMI_PACKAGE.equals(packageName)&&(PRODUCT_PRICE.equals(kind)||PRODUCT_ORDER_PREVIEW.equals(kind)&&orderPreview!=null);
@@ -160,7 +209,7 @@ public final class NativeAppGoal {
     }
 
     private NativeAppGoal(String owner, String selectedPackage, Matcher match, LocalDate date, int suffix, String form) {
-        kind = FLIGHT_RESULTS; orderPreview=null; packageName = selectedPackage; immutableOwner = owner; ownerSha256 = hash(owner);
+        kind = FLIGHT_RESULTS; orderPreview=null; publicPreviewNavigation=null; packageName = selectedPackage; immutableOwner = owner; ownerSha256 = hash(owner);
         recognition = form;
         toolCeiling = READ_ACTUAL_FLIGHT_FORM.equals(form) ? READ_ACTUAL_FLIGHT_TOOLS : QUERY_TOOLS;
         departureDate = date; fromCity = match.group(5); toCity = match.group(6); productModel = null;
@@ -181,14 +230,16 @@ public final class NativeAppGoal {
     }
     private NativeAppGoal(String owner,String selectedPackage,Matcher match,String form,OrderPreview preview) {
         orderPreview=preview;kind = preview==null?PRODUCT_PRICE:PRODUCT_ORDER_PREVIEW; packageName = selectedPackage; immutableOwner = owner; ownerSha256 = hash(owner);
-        recognition = form; toolCeiling = preview==null?QUERY_TOOLS
-                : "complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(form)
-                    ?MANUAL_DETAIL_DISCLOSURE_TOOLS:PREVIEW_READ_TOOLS;
+        recognition = form;
         departureDate = null; fromCity = toCity = null; productModel = PRODUCT_MODEL;
         adults = children = infants = -1;
         dateStartUtf16 = dateEndUtf16 = fromStartUtf16 = fromEndUtf16 = toStartUtf16 = toEndUtf16 = -1;
         modelStartUtf16 = preview==null?match.start(1):match.start("model");
         modelEndUtf16 = preview==null?match.end(1):match.end("model");
+        publicPreviewNavigation=preview!=null&&PUBLIC_PREVIEW_RECOGNITION.equals(form)?new PublicPreviewNavigation(this):null;
+        toolCeiling=preview==null?QUERY_TOOLS:publicPreviewNavigation!=null?publicPreviewNavigation.tools()
+                :"complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(form)
+                    ?MANUAL_DETAIL_DISCLOSURE_TOOLS:PREVIEW_READ_TOOLS;
         contractSha256 = contractHash();
     }
 
@@ -300,6 +351,7 @@ public final class NativeAppGoal {
             out.put("specifications_inferred", false); out.put("price_kind_inferred", false);
         }
         if(orderPreview!=null)out.put("order_preview",orderPreview.evidence());
+        if(publicPreviewNavigation!=null)out.put("public_preview_navigation",publicPreviewNavigation.evidence());
         out.put("provider_support_claimed", false); out.put("installed_identity_verified", false);
         out.put("grants_tool_authority", false); out.put("query_executed", false);
         out.put("business_verified", false);
@@ -321,6 +373,7 @@ public final class NativeAppGoal {
             field(out,orderPreview.requestedVariant==null?"":orderPreview.requestedVariant);
             field(out,"stop_at_confirmation_without_submission_or_payment");
         }
+        if(publicPreviewNavigation!=null)field(out,publicPreviewNavigation.sha256);
         for (String tool : toolCeiling) field(out, tool);
         return hash(out.toString());
     }

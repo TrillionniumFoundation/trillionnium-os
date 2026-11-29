@@ -1,25 +1,32 @@
 {
-  "candidate_changes_considered": 533,
-  "candidate_changes_excluded": 112,
-  "candidate_changes_included": 421,
+  "candidate_changes_considered": 308,
+  "candidate_changes_excluded": 173,
+  "candidate_changes_included": 135,
   "excluded_categories": [
-    "Private phone captures, screenshots, request/owner records and tokenizer replay output",
-    "Machine-specific native compiler and execution receipts",
-    "Machine-bound helper scripts and current Mobi packaging pins",
-    "Historical execution result files not needed as public test source",
-    "Binary test dependencies; model weights and private keys are not source inputs"
+    "Private phone captures, raw requests, owner records and actual task or observation identifiers",
+    "Machine-bound compiler/proof inputs and operational authority records",
+    "Model weights, binary test dependencies and restricted runtime binary payloads",
+    "Signing material and credentials",
+    "Private documentation replaced by scoped public documentation"
   ],
   "exclusion_reasons": {
-    "actual_device_capture": 7,
-    "data_fixture_or_capture_not_explicitly_public_synthetic": 11,
-    "historical_build_or_execution_evidence_not_public_source": 59,
-    "historical_execution_receipt_not_required_public_source": 3,
-    "private_machine_data_or_binary_or_machine_bound_helper": 32
+    "actual_task_or_observation_identifier_in_source_or_documentation": 6,
+    "new_actual_phone_fixture_or_identity_record": 22,
+    "new_binary_or_phone_capture_not_public_source": 13,
+    "new_machine_bound_helper_or_proof_reference": 17,
+    "preserve_prior_exclusion:actual_device_capture": 7,
+    "preserve_prior_exclusion:data_fixture_or_capture_not_explicitly_public_synthetic": 11,
+    "preserve_prior_exclusion:historical_build_or_execution_evidence_not_public_source": 59,
+    "preserve_prior_exclusion:historical_execution_receipt_not_required_public_source": 3,
+    "preserve_prior_exclusion:private_machine_data_or_binary_or_machine_bound_helper": 32,
+    "retain_public_history_or_replace_with_scoped_public_documentation": 3
   },
   "full_canonical_suite_available_from_public_inputs": false,
   "full_signed_apk_available_from_public_inputs": false,
-  "original_verifiers_unchanged": true,
-  "public_base": "b041f447e6cbe46510c49dbdbd4a1e567b8e5b6b",
+  "included_source_guards_unchanged": true,
+  "inherited_public_members_preserved_except_listed_changes": true,
+  "public_base": "09d53ccf62fb398e25b39fadeb27882d2cf1a8ef",
   "public_baseline_evidence_requalified": false,
-  "schema": "hepta.public-source-exclusions.v1"
+  "schema": "hepta.public-source-exclusions.v2",
+  "source_reference_head": "936a1c585367dc6c35429fc74b4db03744144a5a"
 }

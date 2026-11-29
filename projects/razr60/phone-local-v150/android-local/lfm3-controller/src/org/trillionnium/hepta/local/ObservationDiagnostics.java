@@ -116,7 +116,7 @@ final class ObservationDiagnostics {
      * Gaps and events remain recorded facts; this does not classify stability. */
     synchronized void sampleCensus(CensusStamp after,Map<String,Object> readStart,Map<String,Object> readEnd,
                                    long endpoint,long recordedAt){
-        if(ended||!"ctrip.android.view".equals(packageName)||after==null)return;
+        if(ended||!("ctrip.android.view".equals(packageName)||"com.xiaomi.shop".equals(packageName))||after==null)return;
         try{
             require(recordedAt>=endpoint&&endpoint>=started&&endpoint<deadline
                     &&after.belongs(this)&&after.identity.keySet().containsAll(CENSUS_PROFILE)
@@ -132,6 +132,11 @@ final class ObservationDiagnostics {
                     &&integer(sampleAfterFacts,"sample_ordinal")<ordinal
                     &&integer(sampleAfterFacts,"complete_endpoint_elapsed_ms")<=integer(after.privateReadContext,"read_started_elapsed_ms")
                     &&forwardWatermarks(object(sampleAfterFacts.get("read_end_watermark")),begin);
+            // Initial Xiaomi failures can alternate complete stable samples and a
+            // stale screenshot read. Keep the last actual difference, never make
+            // the failed read into a complete after graph or hide it with equality.
+            if(same&&"com.xiaomi.shop".equals(packageName))
+                fullGraphChange("sample_graph",sampleAfter,after,recordedAt);
             sampleBefore=same?sampleAfter:null;sampleBeforeFacts=same?sampleAfterFacts:null;
             sampleBeforeSummary=same?sampleAfter.summary():null;
             sampleAfter=after;sampleAfterFacts=facts;sampleAfterSummary=after.summary();
@@ -177,8 +182,11 @@ final class ObservationDiagnostics {
     }
     synchronized void graphStale(String stage,String message,boolean typedChild,String path,
                                  Map<String,Object> readStart,Map<String,Object> readEnd,long observedAt){
-        if(ended||!"ctrip.android.view".equals(packageName)
-                ||!("sample_graph".equals(stage)||"ax_seal_graph".equals(stage)||"ax_publication_graph_recheck".equals(stage)))return;
+        boolean ctrip="ctrip.android.view".equals(packageName)
+                &&("sample_graph".equals(stage)||"ax_seal_graph".equals(stage)||"ax_publication_graph_recheck".equals(stage));
+        boolean xiaomi="com.xiaomi.shop".equals(packageName)
+                &&("sample_graph".equals(stage)||"screenshot_graph".equals(stage));
+        if(ended||!(ctrip||xiaomi))return;
         try{
             require(observedAt>=started);
             Map<String,Object> begin=diagnosticWatermark(readStart),end=diagnosticWatermark(readEnd);
@@ -220,7 +228,8 @@ final class ObservationDiagnostics {
     }
     /** Existing immutable census values only. This never admits an observation or action. */
     synchronized void fullGraphChange(String stage,CensusStamp before,CensusStamp after,long now){
-        if(ended||!("screenshot_graph".equals(stage)||"saved_graph".equals(stage)||"ax_seal_graph".equals(stage)||"ax_publication_graph_recheck".equals(stage)))return;
+        if(ended||!("screenshot_graph".equals(stage)||"saved_graph".equals(stage)||"ax_seal_graph".equals(stage)||"ax_publication_graph_recheck".equals(stage)
+                ||"com.xiaomi.shop".equals(packageName)&&"sample_graph".equals(stage)))return;
         Map<String,Object> delta=map();delta.put("schema","hepta.native-observation-census-difference.v1");
         delta.put("stage",stage);delta.put("elapsed_ms",clock(now)-started);
         delta.put("full_census_compared",false);delta.put("node_difference_limit",MAX_NODE_DIFFS);
