@@ -103,6 +103,13 @@ public final class SessionTerminalHost {
         static final int SESSION_LIMIT=65536;static final String INTERRUPTION_LATCH="control-session.interrupted.json";
         final Context context;final Main main=new Main();final ExecutorService io=Executors.newSingleThreadExecutor();
         final SessionJournalQueue journalQueue=new SessionJournalQueue(io,main);
+        // Actual pure Owner stays unowned: this fixture never schedules a task or Service.
+        final TaskForegroundOwner foreground=new TaskForegroundOwner(new TaskForegroundOwner.Starter(){
+            public void start(TaskForegroundOwner.Lease lease){throw new AssertionError("terminal fixture cannot start a foreground task");}
+        },new TaskForegroundOwner.Cancellation(){
+            public void stop(TaskForegroundOwner.Lease lease,String reason){throw new AssertionError("no foreground task to cancel in terminal fixture");}
+        });
+        boolean foregroundControllerAdmitted,foregroundTerminalJournaled;
         LocalTaskController controller=new LocalTaskController();Runnable pendingStart;
         String state="idle",log="",taskId,origin,instructionSha,nonceSha,expectedScopeSha,actualScopeSha;
         TaskAuthorization taskAuthorization;BackgroundSession.Selection backgroundSelection;LocalTaskController.TaskResult lastResult;

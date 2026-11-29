@@ -7,12 +7,16 @@ import java.nio.charset.StandardCharsets;
 import java.nio.ByteBuffer;
 import java.nio.charset.CodingErrorAction;
 import java.util.concurrent.*;
+import java.util.UUID;
 import org.json.*;
 /** Actual schedule, receive, stop and persist methods; Android UI/recovery IO is explicit. */
 public final class LocalTaskSession {
     public interface Listener{void onSessionChanged();}
     java.lang.ref.WeakReference<Listener> ui=new java.lang.ref.WeakReference<Listener>(null);
     final Context context;final LocalModelEngine engine;final Handler main=new Handler(Looper.getMainLooper());
+    // Synthetic foreground IO only; production Owner/Service execute in tests/foreground.
+    final TaskForegroundOwner foreground;
+    boolean foregroundControllerAdmitted,foregroundTerminalJournaled,foregroundReconcilePosted;
     volatile LocalTaskController controller;volatile HeptaAccessibilityService controllerService;Runnable pendingStart;
     String state="",log="",taskId,origin,instructionSha,nonceSha,expectedScopeSha,actualScopeSha;
     TaskAuthorization taskAuthorization;BackgroundSession.Selection backgroundSelection;boolean recovering;
@@ -23,7 +27,11 @@ public final class LocalTaskSession {
         public void execute(Runnable work){if(!main.post(work))throw new RejectedExecutionException("fixture main unavailable");}
     });
     JSONObject startupRecovery;RecoveryJournalTransaction.Proof acknowledgedSession;
-    public LocalTaskSession(Context context,LocalModelEngine engine){this.context=context;this.engine=engine;readLeaseState();}
+    public LocalTaskSession(Context context,LocalModelEngine engine){this.context=context;this.engine=engine;
+        foreground=LocalTaskForegroundService.createOwner(context,new TaskForegroundOwner.Cancellation(){
+            public void stop(TaskForegroundOwner.Lease lease,String reason){cancelFromForeground(lease,reason);}
+        });readLeaseState();}
+
     public boolean isRunning(){return pending||(controller!=null&&controller.isRunning());}
     public boolean isBlocked(){return blocked||journalQueue.pending()||journalQueue.failed()||cachedLeaseUnreleased;}
 {{schedule}}

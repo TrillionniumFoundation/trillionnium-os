@@ -32,6 +32,8 @@ public final class LocalTaskSession {
     public interface Listener { void onSessionChanged(); }
     private final Context context;
     private final LocalModelEngine engine;
+    private final TaskForegroundOwner foreground;
+    private boolean foregroundControllerAdmitted,foregroundTerminalJournaled,foregroundReconcilePosted;
     private final Handler main = new Handler(Looper.getMainLooper());
     private WeakReference<Listener> ui = new WeakReference<>(null);
     private volatile LocalTaskController controller;
@@ -59,6 +61,9 @@ public final class LocalTaskSession {
 
     LocalTaskSession(Context context, LocalModelEngine engine) {
         this.context=context.getApplicationContext(); this.engine=engine;
+        foreground=LocalTaskForegroundService.createOwner(this.context,new TaskForegroundOwner.Cancellation(){
+            public void stop(TaskForegroundOwner.Lease lease,String reason){cancelFromForeground(lease,reason);}
+        });
         recoverPreviousSession();
         readLeaseState();
     }
@@ -97,7 +102,7 @@ public final class LocalTaskSession {
         QualificationScope.expected(expectedScopeSha256);
         TaskAuthorization.require(authorization!=null,"任务授权合同缺失");authorization.requireOwner(owner);
         if (Looper.myLooper()!=Looper.getMainLooper()) throw new IllegalStateException("schedule must run on main thread");
-        if (isRunning() || engine.isBusy() || isBlocked() || recovering) return false;
+        if (isRunning() || engine.isBusy() || isBlocked() || recovering || foreground.hasLease()) return false;
         if(selection!=null)selection.requireTaskTarget(owner,authorization);
         WebFlightSession.validateSelection(owner,selection);
         final HeptaAccessibilityService service=HeptaAccessibilityService.connected();
@@ -109,6 +114,13 @@ public final class LocalTaskSession {
         taskAuthorization=authorization;backgroundSelection=selection;
         expectedScopeSha=expectedScopeSha256;actualScopeSha=null;
         taskId=null;lastResult=null;log="";pending=true;setState((selection==null?"任务已准备，正在等待前台画面稳定…":"任务已准备，正在建立后台空间…")+"\n"+authorization.summary());
+        foregroundControllerAdmitted=false;foregroundTerminalJournaled=false;
+        final TaskForegroundOwner.Lease foregroundLease;
+        try{foregroundLease=foreground.begin(epoch,UUID.randomUUID().toString().replace("-",""));}
+        catch(RuntimeException unavailable){
+            pending=false;pendingStart=null;setState("后台任务服务未能启动："+HeptaAccessibilityService.message(unavailable));
+            persist("not_started",true);return false;
+        }
         pendingStart=new Runnable(){public void run(){
             pendingStart=null;
             if(epoch!=generation||!pending)return;
@@ -117,6 +129,9 @@ public final class LocalTaskSession {
             }
             pending=false;
             if(HeptaAccessibilityService.connected()!=service){setState("无障碍服务已断开，任务未启动");persist("not_started",true);return;}
+            if(!foreground.claimWork(foregroundLease)){
+                setState("后台任务服务未就绪或本次启动已取消，任务未启动");persist("not_started",true);return;
+            }
             try{
                 boolean started=controller.start(owner,expectedScopeSha256,authorization,selection,new LocalTaskController.Listener(){
                     public void onState(String value){if(epoch>recoveryIgnoredGeneration&&epoch==generation&&!pending)receiveState(value);}
@@ -132,7 +147,7 @@ public final class LocalTaskSession {
                     }
                 });
                 if(!started){setState("已有任务正在运行或退出状态待确认，任务未启动");persist("not_started",true);return;}
-                taskId=controller.currentTaskId();setState("任务已启动，正在观察手机…");persist("running",true);
+                foregroundControllerAdmitted=true;taskId=controller.currentTaskId();setState("任务已启动，正在观察手机…");persist("running",true);
             }catch(Exception error){setState("无法启动："+HeptaAccessibilityService.message(error));persist("not_started",true);}
             publish();
         }};
@@ -153,15 +168,19 @@ public final class LocalTaskSession {
             if(HeptaAccessibilityService.connected()!=service){
                 pending=false;pendingStart=null;setState("无障碍服务已断开，任务未启动");persist("not_started",true);return;
             }
-            if(!main.postDelayed(startAfterReservation,Math.max(350,delayMillis))){
-                failSessionWrite(epoch,new IOException("pending start callback unavailable"));return;
-            }
+            foreground.reservationCommitted(foregroundLease,new Runnable(){public void run(){
+                if(epoch!=generation||!pending||pendingStart!=startAfterReservation)return;
+                if(!main.postDelayed(startAfterReservation,Math.max(350,delayMillis)))
+                    failSessionWrite(epoch,new IOException("pending start callback unavailable"));
+            }});
             publish();
         }},reservationFailure);
         if(!submitted){failSessionWrite(epoch,new IOException("session reservation submission unconfirmed"));return false;}
         return true;
     }
     public void stop() {
+        TaskForegroundOwner.Lease foregroundLease=foreground.current();
+        if(foregroundLease!=null)foreground.noteStopping(foregroundLease);
         if(pending){pending=false;generation++;if(pendingStart!=null)main.removeCallbacks(pendingStart);pendingStart=null;setState("已停止，任务尚未开始操作");persist("cancelled_before_start",true);}
         if(controller!=null && controller.isRunning())controller.stop();
         publish();
@@ -177,7 +196,42 @@ public final class LocalTaskSession {
         if(log.length()>16000)log=log.substring(log.length()-16000);
         publish();
     }
-    private void publish() { Listener listener=ui.get();if(listener!=null)listener.onSessionChanged(); }
+    private void publish() {
+        Listener listener=ui.get();if(listener!=null)listener.onSessionChanged();
+        scheduleForegroundReconcile(0);
+    }
+    TaskForegroundOwner foregroundOwner(){return foreground;}
+    private void cancelFromForeground(TaskForegroundOwner.Lease lease,String reason){
+        if(Looper.myLooper()!=Looper.getMainLooper())throw new IllegalStateException("foreground cancellation requires main thread");
+        if(!foreground.isCurrent(lease))return;
+        // A delayed Stop/destruction may never select another session/controller.
+        if(lease.generation==generation)stop();
+        if(!"owner_notification_stop".equals(reason)){
+            state="后台任务服务不可用，已取消本次继续执行："+reason;
+            log=log+state+"\n";if(log.length()>16000)log=log.substring(log.length()-16000);
+        }
+        publish();
+    }
+    private void scheduleForegroundReconcile(long delay){
+        if(foreground==null||!foreground.hasLease()||foregroundReconcilePosted)return;
+        foregroundReconcilePosted=true;
+        if(!main.postDelayed(new Runnable(){public void run(){
+            foregroundReconcilePosted=false;reconcileForeground();
+        }},delay)){
+            foregroundReconcilePosted=false;blocked=true;
+        }
+    }
+    private void reconcileForeground(){
+        final TaskForegroundOwner.Lease lease=foreground.current();
+        if(lease==null||pending||recovering||controller!=null&&controller.isRunning())return;
+        if(journalQueue.pending()||engine.isBusy()){scheduleForegroundReconcile(250);return;}
+        boolean clean=!foregroundControllerAdmitted||lastResult!=null&&lastResult.cleanupKnown;
+        if(!foregroundTerminalJournaled||journalQueue.failed()||cachedLeaseUnreleased||!clean){
+            if(journalQueue.failed()||!clean)foreground.cleanupUnknown(lease);
+            return;
+        }
+        foreground.finish(lease,true,true,true);
+    }
 
     /** The only caller is the positive button of MainActivity's visible owner confirmation. */
     public void acknowledgeInterruptionFromOwnerButton(){
@@ -265,6 +319,8 @@ public final class LocalTaskSession {
                 acknowledgedSession=current;controller=null;controllerService=null;pending=false;pendingStart=null;
                 taskId=null;origin=null;instructionSha=null;nonceSha=null;taskAuthorization=null;backgroundSelection=null;lastResult=null;startupRecovery=null;expectedScopeSha=null;actualScopeSha=null;
                 journalQueue.acknowledgedAfterVerifiedRecovery();
+                // The exact new idle proof retires keepalive only; the old task remains interrupted.
+                foregroundControllerAdmitted=false;foregroundTerminalJournaled=true;
                 blocked=false;state="已建立新的空闲会话，可开始新任务。旧任务仍记为中断，原进程退出与清理状态仍未知。";
                 log=log+state+"\n没有自动启动、恢复或重放任何任务。\n";
                 if(log.length()>16000)log=log.substring(log.length()-16000);
@@ -607,6 +663,10 @@ public final class LocalTaskSession {
     /** Ordinary UI callbacks capture values only; the serial writer owns all disk operations. */
     private void persist(String status,boolean cleanupKnown) {
         final long epoch=generation;
+        final TaskForegroundOwner.Lease capturedForeground=foreground.current();
+        final boolean foregroundTerminalSnapshot=cleanupKnown&&!isRunning()
+                &&((lastResult!=null&&status.equals(lastResult.status))
+                   ||(!foregroundControllerAdmitted&&("not_started".equals(status)||"cancelled_before_start".equals(status))));
         final SessionJournalQueue.Failure failure=journalFailureHook();
         final byte[] snapshot;
         try{snapshot=snapshotSession(status,cleanupKnown);}
@@ -614,7 +674,11 @@ public final class LocalTaskSession {
         boolean submitted=journalQueue.submit(new SessionJournalQueue.Write(){public void run()throws Exception{
             writeSessionSnapshot(snapshot);
         }},new SessionJournalQueue.Completion(){public void finished(SessionJournalQueue.Result result){
-            if(!result.success||journalQueue.failed())failSessionWrite(epoch,result.error);else publish();
+            if(!result.success||journalQueue.failed())failSessionWrite(epoch,result.error);
+            else{
+                if(foregroundTerminalSnapshot&&foreground.isCurrent(capturedForeground))foregroundTerminalJournaled=true;
+                publish();
+            }
         }},failure);
         if(!submitted)failSessionWrite(epoch,new IOException("session write submission unconfirmed"));
     }

@@ -18,6 +18,7 @@ here=Path(__file__).resolve().parent
 session=src/"LocalTaskSession.java"
 helper=src/"SessionTerminalEvidence.java"
 queue=src/"SessionJournalQueue.java"
+foreground_owner=src/"TaskForegroundOwner.java"
 policy=src/"SessionRecovery.java"
 scope=src/"QualificationScopeConfig.java"
 template=here/"SessionTerminalHost.template"
@@ -83,6 +84,9 @@ def emit(name,text):
     path=generated/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text);return path
 harness=emit("org/trillionnium/hepta/local/SessionTerminalHost.java",
              template.read_text().replace("{{SESSION_METHODS}}","\n".join(methods)).replace("{{LEGACY_METHODS}}","\n".join(legacy_methods)))
+# Copy the complete production pure Owner for terminal consumers that exec this preparation prefix.
+owner_copy=emit("org/trillionnium/hepta/local/TaskForegroundOwner.java",foreground_owner.read_text())
+assert owner_copy.read_bytes()==foreground_owner.read_bytes()
 for path in sorted(json_fixture.glob("*.java")):
     text=path.read_text()
     if path.name=="JSONArray.java":
@@ -167,7 +171,7 @@ emit("org/trillionnium/hepta/local/RecoveryJournalStore.java",
 def identity(path):
     raw=path.read_bytes()
     return {"path":str(path.relative_to(root)),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
-source_inputs=[session,helper,queue,policy,scope,template,legacy,here/"legacy-r13-source.json",Path(__file__).resolve()]
+source_inputs=[session,helper,queue,foreground_owner,policy,scope,template,legacy,here/"legacy-r13-source.json",Path(__file__).resolve()]
 source_inputs+=sorted(json_fixture.glob("*.java"))
 source_inputs += [root/"tests/qualification-scope/fixtures/android/system"/n for n in ["Os.java","OsConstants.java","StructStat.java","ErrnoException.java"]]
 pins=json.loads((here/"legacy-r13-source.json").read_text())
@@ -180,6 +184,9 @@ record={"schema":"hepta.session-terminal-host-run.v1","all_pass":False,
  "legacy_parent":pins,"java8_bytecode_target":True,"java8_api_cross_compile":False,
  "java_home":str(java_home),"android_compilation":False,"host_uid_numbering_and_fstat_path_lookup_are_adapters":True,
  "real_host_file_sync_directory_force_and_atomic_move":True,"owner_acknowledgement_proof_is_not_stubbed_as_passing":True,
+ "foreground_boundary":{"actual_pure_owner_compiled":True,"owner_remains_unowned":True,
+    "foreground_start_and_cancellation_endpoints_throw":True,"actual_android_service_executed":False,
+    "original_terminal_and_failure_assertions_unchanged":True},
  "private_replay_requested":args.actual_manifest is not None,"phone_operations":0,"modes":[]}
 if args.actual_manifest:
     args.actual_manifest=args.actual_manifest.resolve()

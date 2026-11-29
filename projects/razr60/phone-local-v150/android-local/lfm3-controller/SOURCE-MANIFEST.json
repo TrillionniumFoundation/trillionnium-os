@@ -1,7 +1,7 @@
 {
   "android_qualified": false,
   "candidate_exact_git_head": null,
-  "candidate_status": "PUBLIC_SOURCE_INCREMENT_WITH_EXPLICIT_PRIVATE_INPUT_EXCLUSIONS",
+  "candidate_status": "PUBLIC_SOURCE_INCREMENT_TASK_LIFETIME_AND_FRAME_ADMISSION_UNQUALIFIED",
   "files": [
     {
       "bytes": 100,
@@ -19,9 +19,9 @@
       "sha256": "e3a0fa3a85d59f1104564af2495a694e0e609f6ed8b18d597fbb0db128a564cb"
     },
     {
-      "bytes": 2621,
+      "bytes": 3336,
       "path": "AndroidManifest.xml",
-      "sha256": "71d1f2e206f2b687d99b97889047710f0ec6ccdeea85bdcaf8b7c7234ca18d2e"
+      "sha256": "9c32ff429983f7a373a211ff983d7c80c1fd50d65b396017a969c02beaec94ea"
     },
     {
       "bytes": 12777,
@@ -154,6 +154,11 @@
       "sha256": "d0170d4846632a6a7289f646eedfb0c4970860a7dbdcc8eb3f4bd6741cd8755e"
     },
     {
+      "bytes": 4277,
+      "path": "FRAME-ADMISSION.md",
+      "sha256": "79c6e34b55477187c6549cc4f80c4f830cb64f91ea63e6d4809888e1bcf8ef59"
+    },
+    {
       "bytes": 5491,
       "path": "GENIEX012-RUNTIME.md",
       "sha256": "b1ca5af6a9af31515b1941c47432aadcfff444f08fbec579ea52bc2f4f760d21"
@@ -167,6 +172,11 @@
       "bytes": 7481,
       "path": "LOCAL-CONTROL.md",
       "sha256": "c4efb7ae2a95f95710e1604412e22fc03df008db1aec7d15fe2c82326f818673"
+    },
+    {
+      "bytes": 9640,
+      "path": "LOCAL-TASK-LIFETIME.md",
+      "sha256": "2ee913db6af459016ea6f6d13c4507c7b00e8f54b720b7feef976a5a6455923d"
     },
     {
       "bytes": 15676,
@@ -204,14 +214,14 @@
       "sha256": "ebe41cf6de0cc441f0d848149825a46aadd747553a32ef5fadd11d6ba5827434"
     },
     {
-      "bytes": 40554,
+      "bytes": 43409,
       "path": "README.md",
-      "sha256": "886380cdb56b65e0332927ee1215b7785e4063533209f9b91ebcef0b555c0d92"
+      "sha256": "a2af467f30b0b4130e5911be0984d8b526d0c941fab27f48da7cd21a72a2294b"
     },
     {
-      "bytes": 7347,
+      "bytes": 9210,
       "path": "SESSION-RECOVERY.md",
-      "sha256": "155c1a7ff3ee9e22d8d2bfafda135a6ab24c84b9faa64013af15e9d26d4d7252"
+      "sha256": "301de5e96af612e60ed8c33392cab851a9203b278df41f3fdf6efc7d230ce156"
     },
     {
       "bytes": 2712,
@@ -2669,6 +2679,16 @@
       "sha256": "fa8c93f30ea6622aa3d70efe88a497bcdf84b1c039bf59d3e5f9662fd3308fbe"
     },
     {
+      "bytes": 1696,
+      "path": "host-evidence/code5-r1/grammar-recognition.stderr",
+      "sha256": "eaa0f0277950d88598e26dec6bbd3f92a199b87aaddcda43ea4374ca6adb5e26"
+    },
+    {
+      "bytes": 0,
+      "path": "host-evidence/code5-r1/grammar-recognition.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
       "bytes": 3187,
       "path": "host-evidence/code5-r1/grammar/all.gbnf",
       "sha256": "eb3a4ab7b3289e4742555499dd26e1998b7d03872db2cbb91d093201409790fb"
@@ -2707,16 +2727,6 @@
       "bytes": 1882,
       "path": "host-evidence/code5-r1/grammar/system.gbnf",
       "sha256": "5e844f20ef35b582bc40acd3557ebad7058267aad54d1bd12579a4158ec9e87e"
-    },
-    {
-      "bytes": 1696,
-      "path": "host-evidence/code5-r1/grammar-recognition.stderr",
-      "sha256": "eaa0f0277950d88598e26dec6bbd3f92a199b87aaddcda43ea4374ca6adb5e26"
-    },
-    {
-      "bytes": 0,
-      "path": "host-evidence/code5-r1/grammar-recognition.stdout",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
@@ -5154,6 +5164,11 @@
       "sha256": "d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5"
     },
     {
+      "bytes": 5347,
+      "path": "native/runtime-candidates/mobi047/model-pins.h",
+      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
+    },
+    {
       "bytes": 4417,
       "path": "native/runtime-candidates/mobi047/model-pins/SHA256SUMS",
       "sha256": "83ccf0b0234649a692371f8d54155350e2b27b13bd8d4bbfa4d98ddb917de454"
@@ -5162,11 +5177,6 @@
       "bytes": 15628,
       "path": "native/runtime-candidates/mobi047/model-pins/download-plan.json",
       "sha256": "51e3f5a548c7914b795233cc07b28ab2b32434a37e7415f58752282830e9a02f"
-    },
-    {
-      "bytes": 5347,
-      "path": "native/runtime-candidates/mobi047/model-pins.h",
-      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
     },
     {
       "bytes": 7032,
@@ -6164,6 +6174,11 @@
       "sha256": "50d0b9a73b4c2e08f0ce0dd5df953637bd69eb519bce0dcd4e5b9001fddfef14"
     },
     {
+      "bytes": 3066,
+      "path": "provenance/mobimind-worker-r4-build.json",
+      "sha256": "86c25f372be4b47ce1b6563919434a035f5fd171a8a993e09ac08d7fba0bbbab"
+    },
+    {
       "bytes": 1257,
       "path": "provenance/mobimind-worker-r4/CMakeLists.txt",
       "sha256": "25260a2133c91a849287e8b09211ead6524e0f56e9ba1685af1a3be1011a197f"
@@ -6272,11 +6287,6 @@
       "bytes": 3372,
       "path": "provenance/mobimind-worker-r4/tests/util_contract.cpp",
       "sha256": "bd2ac495f8dc7c5188dee6bbae71446b57e90edc054ce5ab8f5a0708037a1b3f"
-    },
-    {
-      "bytes": 3066,
-      "path": "provenance/mobimind-worker-r4-build.json",
-      "sha256": "86c25f372be4b47ce1b6563919434a035f5fd171a8a993e09ac08d7fba0bbbab"
     },
     {
       "bytes": 607,
@@ -6984,9 +6994,9 @@
       "sha256": "e2d7cd763683831ced97fcd9bc5e08c2d134e4543dd55c079e5451265d60d0ae"
     },
     {
-      "bytes": 11348,
+      "bytes": 12209,
       "path": "src/org/trillionnium/hepta/local/LocalInference.java",
-      "sha256": "0a1a61fa47969df19cb2a51d400bf75a08c50d3cb98c4002349736f2284704a3"
+      "sha256": "6d08c920000b0446c0da425042b5daf874ba83d4c91b4b1c17a983e3d110b40d"
     },
     {
       "bytes": 91732,
@@ -7034,9 +7044,14 @@
       "sha256": "36cdfcf2a42be7e55559c7df322e56a41542602b8cb86ffe7bdd682dd5a5c1cd"
     },
     {
-      "bytes": 60034,
+      "bytes": 8560,
+      "path": "src/org/trillionnium/hepta/local/LocalTaskForegroundService.java",
+      "sha256": "e3a2cdb56637b421d32437a2a0bd49a7fa7b806402e3d129b296ef9a27373dd5"
+    },
+    {
+      "bytes": 64059,
       "path": "src/org/trillionnium/hepta/local/LocalTaskSession.java",
-      "sha256": "8e482c0595c7f8dec8758fd3c831d89622023ad18523ded496c14810ce3f089b"
+      "sha256": "6024b659c9bb3f3ac0937a3179d2a5ebb6275b8485b2ae6c7d86b0f1ad140ee6"
     },
     {
       "bytes": 109472,
@@ -7532,6 +7547,11 @@
       "bytes": 2142,
       "path": "src/org/trillionnium/hepta/local/TaskDisplayText.java",
       "sha256": "9b2951b649193a18b4e825f4ed102b88d486b06216604be021ae157c2de2149a"
+    },
+    {
+      "bytes": 7704,
+      "path": "src/org/trillionnium/hepta/local/TaskForegroundOwner.java",
+      "sha256": "be903703f48d2e3cb85f904d73b0fa1e65d9259e001e9fe179b2a5365c05ee1b"
     },
     {
       "bytes": 9866,
@@ -8319,6 +8339,16 @@
       "sha256": "a0f929afb1d55bd5e7cae93703580a306c3f9a198d35dd746e3dbc8e40767b55"
     },
     {
+      "bytes": 29532,
+      "path": "tests/completion-status/CompletionStatusHostTest.java",
+      "sha256": "f25f48a5f04f0cebd5dcf84c64a26be6055cdb7d79bb0879a7f5f5a9241001b2"
+    },
+    {
+      "bytes": 148856,
+      "path": "tests/completion-status/fixtures/v49-premature-success-trace.json",
+      "sha256": "1e07f76bfff89c2038d2f0eaa3b6108fadd9e6e8efbd2dd9cc43d1fac1e3c12c"
+    },
+    {
       "bytes": 4298,
       "path": "tests/completion/NotesNamedReopenTest.java",
       "sha256": "c4462a30fffbe8ae96208f4c087f431643a71147d02be67c8332694ac7cbbfb6"
@@ -8374,14 +8404,29 @@
       "sha256": "ef6e422467ec861afe01d70fc24b93b3765c0208d11928a7a9f452eeb361be55"
     },
     {
-      "bytes": 29532,
-      "path": "tests/completion-status/CompletionStatusHostTest.java",
-      "sha256": "f25f48a5f04f0cebd5dcf84c64a26be6055cdb7d79bb0879a7f5f5a9241001b2"
+      "bytes": 7307,
+      "path": "tests/current-frame-admission/CurrentFrameAdmissionHostTest.java",
+      "sha256": "cb0ea70fefba147793b444fe349f8a76be83fb63023ac4a1f5329b5723546ac3"
     },
     {
-      "bytes": 148856,
-      "path": "tests/completion-status/fixtures/v49-premature-success-trace.json",
-      "sha256": "1e07f76bfff89c2038d2f0eaa3b6108fadd9e6e8efbd2dd9cc43d1fac1e3c12c"
+      "bytes": 2480,
+      "path": "tests/current-frame-admission/README.md",
+      "sha256": "43468bd43c33255ad5b90a7ea7da5d9017c033d0395c4abcd7a658b608672bed"
+    },
+    {
+      "bytes": 238,
+      "path": "tests/current-frame-admission/compile-only/DecisionGrammar.java",
+      "sha256": "a332fb4e30d4e3e87fd174f87fed8b2b4ae8897ae5a6704d35ef3eb48a169115"
+    },
+    {
+      "bytes": 244,
+      "path": "tests/current-frame-admission/compile-only/LocalRuntimeConfig.java",
+      "sha256": "06a0433d610eb2aab37e392e8ad6acbd4331748c90fea33321409a4f5cb1eeda"
+    },
+    {
+      "bytes": 5340,
+      "path": "tests/current-frame-admission/run_host.py",
+      "sha256": "2c34e68246bde6825f8b9d242ff76000a9c6c0f53256f38aa803bcc5bae8de6e"
     },
     {
       "bytes": 22667,
@@ -8534,6 +8579,116 @@
       "sha256": "c47289efc3fd1c4587d568e9ec12f1699111428d8f029ac19db2dc5ba89bce8d"
     },
     {
+      "bytes": 7975,
+      "path": "tests/foreground/LocalTaskForegroundServiceTest.java",
+      "sha256": "a527e93f987cc2a5d93aedfbbc1b84dcd04637eb70f640a2887c62c6d7194d39"
+    },
+    {
+      "bytes": 2261,
+      "path": "tests/foreground/README.md",
+      "sha256": "499036c0862f1d60097a3220a0f0687513b5ef64eda10d54397e2ce2c7fb2064"
+    },
+    {
+      "bytes": 9764,
+      "path": "tests/foreground/TaskForegroundOwnerTest.java",
+      "sha256": "b06d655eb205be21ac8cfdc4e355863e80a4d122a23c662d29910bac7d07cf6a"
+    },
+    {
+      "bytes": 149,
+      "path": "tests/foreground/android-stubs/android/R.java",
+      "sha256": "ea36bc3561f0a3be66dc7c5ba134e5d4fe0791a409a5eeb30d8852c1ad988de2"
+    },
+    {
+      "bytes": 82,
+      "path": "tests/foreground/android-stubs/android/app/Application.java",
+      "sha256": "de85066551c32572ae4102eb194afd663be187f00577121be9cf822bf172ffbc"
+    },
+    {
+      "bytes": 2193,
+      "path": "tests/foreground/android-stubs/android/app/Notification.java",
+      "sha256": "d456462beae21168d2af53a54e4366ab7bab2766294fe6cb14b2ad1c5dbb41f3"
+    },
+    {
+      "bytes": 579,
+      "path": "tests/foreground/android-stubs/android/app/NotificationChannel.java",
+      "sha256": "8508895fbc2def86f47a312d56aeb5ad35eaf9be54e6e1fb397322d8834880e0"
+    },
+    {
+      "bytes": 442,
+      "path": "tests/foreground/android-stubs/android/app/NotificationManager.java",
+      "sha256": "c96a85e5038f2374b7df0d6c2ca6fd6cf18beedad41b06b32aa3af18c84c0aa8"
+    },
+    {
+      "bytes": 811,
+      "path": "tests/foreground/android-stubs/android/app/PendingIntent.java",
+      "sha256": "60a7fef7cb921055caf140dd44d4e4dc8ef35d6a4d4aca4922a6927fb0478781"
+    },
+    {
+      "bytes": 1203,
+      "path": "tests/foreground/android-stubs/android/app/Service.java",
+      "sha256": "6af926c66cda7225574afb16b030d3ad47032934a7a7b5e218185342d4cc3778"
+    },
+    {
+      "bytes": 62,
+      "path": "tests/foreground/android-stubs/android/content/ComponentName.java",
+      "sha256": "aad37b3bcca73de94999b163249620c429efeca63158d6a7f2d9f9c7b2a73858"
+    },
+    {
+      "bytes": 410,
+      "path": "tests/foreground/android-stubs/android/content/Context.java",
+      "sha256": "609c7c68e7bc755e710b392ba3e41bd3e19a16f15e824fa2369cb37e4a0b9fbd"
+    },
+    {
+      "bytes": 1020,
+      "path": "tests/foreground/android-stubs/android/content/Intent.java",
+      "sha256": "e0ee567a519ca8c0274f7bb0f02dab98e1ce56cf6ec318bf610ff4b64e0467a9"
+    },
+    {
+      "bytes": 135,
+      "path": "tests/foreground/android-stubs/android/content/pm/ServiceInfo.java",
+      "sha256": "b0fd8d4024ce4c117cd117eb6af337c2073d8b452fb839fbbdadd50997e0e78e"
+    },
+    {
+      "bytes": 218,
+      "path": "tests/foreground/android-stubs/android/net/Uri.java",
+      "sha256": "436db88c2cd274dbfcd316b666169a9c13237d4bcc2861959be311fd2090558c"
+    },
+    {
+      "bytes": 113,
+      "path": "tests/foreground/android-stubs/android/os/Build.java",
+      "sha256": "061820edd3171775378370a307ec42d799892d111af292da08b69ff1aa4e0d0c"
+    },
+    {
+      "bytes": 417,
+      "path": "tests/foreground/android-stubs/android/os/Handler.java",
+      "sha256": "4859d65032813de2c9902a0eb4789a2c7809fa7c6cdaa9b470d9164020ee6eac"
+    },
+    {
+      "bytes": 49,
+      "path": "tests/foreground/android-stubs/android/os/IBinder.java",
+      "sha256": "21d008a91aee0791c192a3034efbd1b85c6e8f0e404935f8584b6d1e905f09ae"
+    },
+    {
+      "bytes": 190,
+      "path": "tests/foreground/android-stubs/android/os/Looper.java",
+      "sha256": "469795b3dbdd15c5b36f7306ddf3323d44ac9c7730ab293438d4a12ae726a996"
+    },
+    {
+      "bytes": 121,
+      "path": "tests/foreground/android-stubs/android/util/Log.java",
+      "sha256": "3db114cd6b7c0d1e7c0e7d31fb720f35c16eedfe3ddec31925dc72ea9358c068"
+    },
+    {
+      "bytes": 229,
+      "path": "tests/foreground/android-stubs/org/trillionnium/hepta/local/LocalProbeApplication.java",
+      "sha256": "34a4f2ca8c32a1f14bcf07c613ad9e0611a6156c9997757dbcc846c7ee56a390"
+    },
+    {
+      "bytes": 155,
+      "path": "tests/foreground/android-stubs/org/trillionnium/hepta/local/LocalTaskSession.java",
+      "sha256": "dc523d4ca544d3c3443207af78a6e10862e30f4f302daa3f90c3bab5e3e90a9a"
+    },
+    {
       "bytes": 113212,
       "path": "tests/home-goal-structure-integration/HOST-VALIDATION.json",
       "sha256": "5dbf93c8936c6db57f4fe92cba4672e0b5369cbaccb0139a29c371aec602afe3"
@@ -8592,6 +8747,56 @@
       "bytes": 173,
       "path": "tests/lfm3-vl-profile/runtime-observe.json",
       "sha256": "6a73c6a91dca0841e4331b84a5e10ac9cf06b2d4bec2a138461c4e010ea3ec0a"
+    },
+    {
+      "bytes": 11038,
+      "path": "tests/local-model-settings-diagnostics/SettingsMemoryAdmissionHostTest.java",
+      "sha256": "e797dc574d131b13d977e53c705a9d7bd2f3415bb0811dc127d4fce908df07ff"
+    },
+    {
+      "bytes": 1676,
+      "path": "tests/local-model-settings-qwen/README.md",
+      "sha256": "38d391302a5ba38f8a635288bee941fbf0044ce7b07065d711c8f5ba09b2f8ac"
+    },
+    {
+      "bytes": 4714,
+      "path": "tests/local-model-settings-qwen/run_host.py",
+      "sha256": "49b9b9e4da904d13da42d703238bedbdd2d25e1f81cf328c4fb7b6e9a225193b"
+    },
+    {
+      "bytes": 1562,
+      "path": "tests/local-model-settings-visual/CASE-CONTRACT.json",
+      "sha256": "f6b3305efd36477afeb9d3f0929469fb60a74ac3ebeda39ab57d0d52392b956e"
+    },
+    {
+      "bytes": 706,
+      "path": "tests/local-model-settings-visual/OBSERVE-CASE-CONTRACT.json",
+      "sha256": "908fd68789590c1a42a338ff0e02b5ebd81ac2218ea9dd6530676b12ca45617d"
+    },
+    {
+      "bytes": 2707,
+      "path": "tests/local-model-settings-visual/README.md",
+      "sha256": "d46a416bb8cf3dc7ac6d64afd498d4f545e098ceb4831eee5e5176d08aad42e4"
+    },
+    {
+      "bytes": 459,
+      "path": "tests/local-model-settings-visual/TOOLS-CASE-CONTRACT.json",
+      "sha256": "45cf299439390b6b16263255f53066fbb52ce1fe70b9739f51cd04b53eaac228"
+    },
+    {
+      "bytes": 9165,
+      "path": "tests/local-model-settings-visual/VisualSettingsBoundary.template",
+      "sha256": "908d167b0e0565a5d198697055a13649019daac4eb7d4dcf88511094a9d83598"
+    },
+    {
+      "bytes": 53385,
+      "path": "tests/local-model-settings-visual/VisualSettingsHostTest.java",
+      "sha256": "f33a62a03c431f2e66e55a4bde3f932fcd35a49819be2c9b566a3d2c08d1684d"
+    },
+    {
+      "bytes": 22051,
+      "path": "tests/local-model-settings-visual/run_host.py",
+      "sha256": "1db2919de0649c1bbf4ae473003b8c262004edbacf09e55cd8d9475d317b3c44"
     },
     {
       "bytes": 3794,
@@ -8699,56 +8904,6 @@
       "sha256": "2f057469c601a09a1ec54121bcd4f3b401f9e5a52ba3b09117dc552677168c33"
     },
     {
-      "bytes": 11038,
-      "path": "tests/local-model-settings-diagnostics/SettingsMemoryAdmissionHostTest.java",
-      "sha256": "e797dc574d131b13d977e53c705a9d7bd2f3415bb0811dc127d4fce908df07ff"
-    },
-    {
-      "bytes": 1676,
-      "path": "tests/local-model-settings-qwen/README.md",
-      "sha256": "38d391302a5ba38f8a635288bee941fbf0044ce7b07065d711c8f5ba09b2f8ac"
-    },
-    {
-      "bytes": 4714,
-      "path": "tests/local-model-settings-qwen/run_host.py",
-      "sha256": "49b9b9e4da904d13da42d703238bedbdd2d25e1f81cf328c4fb7b6e9a225193b"
-    },
-    {
-      "bytes": 1562,
-      "path": "tests/local-model-settings-visual/CASE-CONTRACT.json",
-      "sha256": "f6b3305efd36477afeb9d3f0929469fb60a74ac3ebeda39ab57d0d52392b956e"
-    },
-    {
-      "bytes": 706,
-      "path": "tests/local-model-settings-visual/OBSERVE-CASE-CONTRACT.json",
-      "sha256": "908fd68789590c1a42a338ff0e02b5ebd81ac2218ea9dd6530676b12ca45617d"
-    },
-    {
-      "bytes": 2707,
-      "path": "tests/local-model-settings-visual/README.md",
-      "sha256": "d46a416bb8cf3dc7ac6d64afd498d4f545e098ceb4831eee5e5176d08aad42e4"
-    },
-    {
-      "bytes": 459,
-      "path": "tests/local-model-settings-visual/TOOLS-CASE-CONTRACT.json",
-      "sha256": "45cf299439390b6b16263255f53066fbb52ce1fe70b9739f51cd04b53eaac228"
-    },
-    {
-      "bytes": 9165,
-      "path": "tests/local-model-settings-visual/VisualSettingsBoundary.template",
-      "sha256": "908d167b0e0565a5d198697055a13649019daac4eb7d4dcf88511094a9d83598"
-    },
-    {
-      "bytes": 53250,
-      "path": "tests/local-model-settings-visual/VisualSettingsHostTest.java",
-      "sha256": "1ec5ca1a20463738abbb61cd1a33a82e410dcc658c9d470d674a921f6b254cbb"
-    },
-    {
-      "bytes": 22051,
-      "path": "tests/local-model-settings-visual/run_host.py",
-      "sha256": "1db2919de0649c1bbf4ae473003b8c262004edbacf09e55cd8d9475d317b3c44"
-    },
-    {
       "bytes": 3621,
       "path": "tests/main-ui-permission/MainActivityLocatorHostTest.java",
       "sha256": "7cce1a2c6503d3d5d9275fb5d229ac411404d53965cd6a6b012ae748a0ec28ae"
@@ -8797,21 +8952,6 @@
       "bytes": 3693,
       "path": "tests/managed-profile-notes/run_notes_ownership.py",
       "sha256": "9d8b867ad3d35dc2b7b94a2c0ebce534f7753ae0ee125b75d3fe95054615058c"
-    },
-    {
-      "bytes": 14327,
-      "path": "tests/mobi047/Mobi047AdapterHostTest.java",
-      "sha256": "55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016"
-    },
-    {
-      "bytes": 11080,
-      "path": "tests/mobi047/Mobi047ProcessHostAssertions.java",
-      "sha256": "2d5514968158a2e0a99ae1a65878c8ce9e5c8743b3f2a1b317a77ef57e8623a8"
-    },
-    {
-      "bytes": 11581,
-      "path": "tests/mobi047/run_adapter_host.py",
-      "sha256": "36770542b86c96d957290d1b52058d16e445f330897f46ad1582ee2fde5446dc"
     },
     {
       "bytes": 23438,
@@ -8897,6 +9037,21 @@
       "bytes": 4493,
       "path": "tests/mobi047-startup-terminal/run_host.py",
       "sha256": "2810497172ce4c17167c5020adc8d9cd959da0a57e44f50902b7b9cf8a03c849"
+    },
+    {
+      "bytes": 14327,
+      "path": "tests/mobi047/Mobi047AdapterHostTest.java",
+      "sha256": "55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016"
+    },
+    {
+      "bytes": 11080,
+      "path": "tests/mobi047/Mobi047ProcessHostAssertions.java",
+      "sha256": "2d5514968158a2e0a99ae1a65878c8ce9e5c8743b3f2a1b317a77ef57e8623a8"
+    },
+    {
+      "bytes": 11581,
+      "path": "tests/mobi047/run_adapter_host.py",
+      "sha256": "36770542b86c96d957290d1b52058d16e445f330897f46ad1582ee2fde5446dc"
     },
     {
       "bytes": 17938,
@@ -9007,46 +9162,6 @@
       "bytes": 35546,
       "path": "tests/native-action-integration/run_host.py",
       "sha256": "ce8a8ff5964ed9116b8c36d3ec754bf5138254a71b66e8ca88a935dd209033b4"
-    },
-    {
-      "bytes": 1091,
-      "path": "tests/native-app/legacy-boundary/BackgroundAutoTargetResolver.java",
-      "sha256": "4341eca0c3e5f4e81eee05e2a89f7bb1070475a59d5e5ff28c8c70016ec70e08"
-    },
-    {
-      "bytes": 6796,
-      "path": "tests/native-app/legacy-boundary/NativeAppSession.java",
-      "sha256": "1f9093c6ccb48c16fb4f1ebca1584e500dd0ff3947c9e9a1107e9d8de0ac7ad7"
-    },
-    {
-      "bytes": 663,
-      "path": "tests/native-app/legacy-boundary/NativeSearchPlanning.java",
-      "sha256": "f4fe1776af38cfdffc7c79ba753df970f5e6311ad27de99f34c0889c6038369c"
-    },
-    {
-      "bytes": 697,
-      "path": "tests/native-app/legacy-boundary/NativeSearchSession.java",
-      "sha256": "e8b5bd980f286c2a30c2186ba94e4c4044e08e2fd3a77b28def75ffa24655ba2"
-    },
-    {
-      "bytes": 3525,
-      "path": "tests/native-app/legacy-boundary/prepare_search_pure.py",
-      "sha256": "af2cc4a9f385165e4b5924a06d239cd32c395b97c7d15f57492e321ecf59dae4"
-    },
-    {
-      "bytes": 1506,
-      "path": "tests/native-app/legacy-boundary/search-controller/NativeSearchPlanning.template",
-      "sha256": "bfc170c4e4a7e623ab7702f9ad0b25f2d3f590709ca8e91e7dca2189533205f4"
-    },
-    {
-      "bytes": 4100,
-      "path": "tests/native-app/legacy-boundary/search-controller/NativeSearchSession.template",
-      "sha256": "f2dbea5c5d698f731926a26e8da6be85af2b74c56b8e2e8f59af04bb498690b5"
-    },
-    {
-      "bytes": 751,
-      "path": "tests/native-app/legacy-boundary/search-pure/NativeAppEvidence.java",
-      "sha256": "32f99e72e79b2ff205a86a4da5ae3955c7e7e140439bea62dc607d5b6eddfa72"
     },
     {
       "bytes": 717,
@@ -9452,6 +9567,46 @@
       "bytes": 23472,
       "path": "tests/native-app-routing/run_host.py",
       "sha256": "37c0e9b2c5eda2c8607a04ec990dd926909ed0b19d29c85ca901e59d716ad462"
+    },
+    {
+      "bytes": 1091,
+      "path": "tests/native-app/legacy-boundary/BackgroundAutoTargetResolver.java",
+      "sha256": "4341eca0c3e5f4e81eee05e2a89f7bb1070475a59d5e5ff28c8c70016ec70e08"
+    },
+    {
+      "bytes": 6796,
+      "path": "tests/native-app/legacy-boundary/NativeAppSession.java",
+      "sha256": "1f9093c6ccb48c16fb4f1ebca1584e500dd0ff3947c9e9a1107e9d8de0ac7ad7"
+    },
+    {
+      "bytes": 663,
+      "path": "tests/native-app/legacy-boundary/NativeSearchPlanning.java",
+      "sha256": "f4fe1776af38cfdffc7c79ba753df970f5e6311ad27de99f34c0889c6038369c"
+    },
+    {
+      "bytes": 697,
+      "path": "tests/native-app/legacy-boundary/NativeSearchSession.java",
+      "sha256": "e8b5bd980f286c2a30c2186ba94e4c4044e08e2fd3a77b28def75ffa24655ba2"
+    },
+    {
+      "bytes": 3525,
+      "path": "tests/native-app/legacy-boundary/prepare_search_pure.py",
+      "sha256": "af2cc4a9f385165e4b5924a06d239cd32c395b97c7d15f57492e321ecf59dae4"
+    },
+    {
+      "bytes": 1506,
+      "path": "tests/native-app/legacy-boundary/search-controller/NativeSearchPlanning.template",
+      "sha256": "bfc170c4e4a7e623ab7702f9ad0b25f2d3f590709ca8e91e7dca2189533205f4"
+    },
+    {
+      "bytes": 4100,
+      "path": "tests/native-app/legacy-boundary/search-controller/NativeSearchSession.template",
+      "sha256": "f2dbea5c5d698f731926a26e8da6be85af2b74c56b8e2e8f59af04bb498690b5"
+    },
+    {
+      "bytes": 751,
+      "path": "tests/native-app/legacy-boundary/search-pure/NativeAppEvidence.java",
+      "sha256": "32f99e72e79b2ff205a86a4da5ae3955c7e7e140439bea62dc607d5b6eddfa72"
     },
     {
       "bytes": 62099,
@@ -11219,21 +11374,6 @@
       "sha256": "f0707ab4cf37fc0fab8707ca9070ce7913c57f3c9b50ba2392b3917ddc3fb2a2"
     },
     {
-      "bytes": 34653,
-      "path": "tests/native-xiaomi-search-input/NativeXiaomiSearchInputHostTest.java",
-      "sha256": "416ff522f52b14898d44e3986472b9a658216ded42008bf4d8275c20980419c3"
-    },
-    {
-      "bytes": 703748,
-      "path": "tests/native-xiaomi-search-input/real-censuses.json",
-      "sha256": "a7680b4a53cc702c98da44439543984a933e67e0193e774df23ff07a8c569644"
-    },
-    {
-      "bytes": 6602,
-      "path": "tests/native-xiaomi-search-input/run_host.py",
-      "sha256": "29213760b3435e74460b3a98b5427cb1bce5c187f35dda81ab2f9fba0e0e82ff"
-    },
-    {
       "bytes": 12952,
       "path": "tests/native-xiaomi-search-input-bridge/InputActionCases.fragment",
       "sha256": "e2129e54d877a2795d131fb001a8096fbb91e54dc366e5999b8470a55372d741"
@@ -11252,6 +11392,21 @@
       "bytes": 5850,
       "path": "tests/native-xiaomi-search-input-bridge/run_observer_host.py",
       "sha256": "cfa773aa7b44c2d6bfeb4f18bc28acd9f545f784e8243971b25e782f7ac7e832"
+    },
+    {
+      "bytes": 34653,
+      "path": "tests/native-xiaomi-search-input/NativeXiaomiSearchInputHostTest.java",
+      "sha256": "416ff522f52b14898d44e3986472b9a658216ded42008bf4d8275c20980419c3"
+    },
+    {
+      "bytes": 703748,
+      "path": "tests/native-xiaomi-search-input/real-censuses.json",
+      "sha256": "a7680b4a53cc702c98da44439543984a933e67e0193e774df23ff07a8c569644"
+    },
+    {
+      "bytes": 6602,
+      "path": "tests/native-xiaomi-search-input/run_host.py",
+      "sha256": "29213760b3435e74460b3a98b5427cb1bce5c187f35dda81ab2f9fba0e0e82ff"
     },
     {
       "bytes": 23264,
@@ -12574,36 +12729,6 @@
       "sha256": "308a606fb3afc91bac1ea5fde4dd13c9e5d6161d0f7f5f7f96820263b5c03d80"
     },
     {
-      "bytes": 2271,
-      "path": "tests/profile-recovery/FakeRecoveryProcess.java",
-      "sha256": "b4580cd2f8ea4d34905d613583694e30efc72009e31d6a911f0bd6d97e6a7510"
-    },
-    {
-      "bytes": 12421,
-      "path": "tests/profile-recovery/ProfileRecoveryHostTest.java",
-      "sha256": "c4a79be65b4f38114c041e2c2a1cddb219532f0c09e9608cc78b83acb984d223"
-    },
-    {
-      "bytes": 7006,
-      "path": "tests/profile-recovery/ProfileRecoverySessionHostTest.java",
-      "sha256": "4cc3ee20f162699034bec5224c97c6dd43b03ca5307046c85b1e535001c3030f"
-    },
-    {
-      "bytes": 326,
-      "path": "tests/profile-recovery/RecoveryProofFixture.java",
-      "sha256": "a55bc7736bb8042f9de6d4596760b93ba6502199a64c3a7f14719980828767ff"
-    },
-    {
-      "bytes": 3394,
-      "path": "tests/profile-recovery/run_host.py",
-      "sha256": "8ea160aaa5d3e3141ff3902194d7aca6b3378789e4d124c2a6a70e1e0360723f"
-    },
-    {
-      "bytes": 5291,
-      "path": "tests/profile-recovery/run_session_host.py",
-      "sha256": "335146738003c9b5bf15badb6d58433c377907a745f59c751fa5c1219a4ca8ed"
-    },
-    {
       "bytes": 7075,
       "path": "tests/profile-recovery-census/BusinessRecoveryCensusHostTest.java",
       "sha256": "010f083be0e1a17ae0a9f8894ae248b9dfd2565d8499338f1d6ebca5e00b076d"
@@ -12657,6 +12782,36 @@
       "bytes": 11077,
       "path": "tests/profile-recovery-platform/run_fd_host.py",
       "sha256": "53c59e8588c358fed5847e82ced456255c8c273433bfb848d1847780d389a31a"
+    },
+    {
+      "bytes": 2271,
+      "path": "tests/profile-recovery/FakeRecoveryProcess.java",
+      "sha256": "b4580cd2f8ea4d34905d613583694e30efc72009e31d6a911f0bd6d97e6a7510"
+    },
+    {
+      "bytes": 12421,
+      "path": "tests/profile-recovery/ProfileRecoveryHostTest.java",
+      "sha256": "c4a79be65b4f38114c041e2c2a1cddb219532f0c09e9608cc78b83acb984d223"
+    },
+    {
+      "bytes": 7006,
+      "path": "tests/profile-recovery/ProfileRecoverySessionHostTest.java",
+      "sha256": "4cc3ee20f162699034bec5224c97c6dd43b03ca5307046c85b1e535001c3030f"
+    },
+    {
+      "bytes": 326,
+      "path": "tests/profile-recovery/RecoveryProofFixture.java",
+      "sha256": "a55bc7736bb8042f9de6d4596760b93ba6502199a64c3a7f14719980828767ff"
+    },
+    {
+      "bytes": 3394,
+      "path": "tests/profile-recovery/run_host.py",
+      "sha256": "8ea160aaa5d3e3141ff3902194d7aca6b3378789e4d124c2a6a70e1e0360723f"
+    },
+    {
+      "bytes": 5291,
+      "path": "tests/profile-recovery/run_session_host.py",
+      "sha256": "335146738003c9b5bf15badb6d58433c377907a745f59c751fa5c1219a4ca8ed"
     },
     {
       "bytes": 18748,
@@ -13024,9 +13179,9 @@
       "sha256": "0f8a9d13cf88b9cffd3f12eef6953b19bf5f991a38c2060231725710be259e7b"
     },
     {
-      "bytes": 2158,
+      "bytes": 2642,
       "path": "tests/qualification-scope/SessionFixture.template",
-      "sha256": "26a9dda638d8646cb48cd4c9d1c4d26f085893d97d665f63e82d5d80f5248051"
+      "sha256": "ccc9e1550c30607eff230e492a6b8ec5d22715f450cac94ea7e8b2c62e71ff71"
     },
     {
       "bytes": 3126,
@@ -13229,6 +13384,11 @@
       "sha256": "c166191abe27bb2fbb7f17468a1d0b0aba692033ac6d9e150bb244287f171b6c"
     },
     {
+      "bytes": 571,
+      "path": "tests/qualification-scope/fixtures/org/trillionnium/hepta/local/LocalTaskForegroundService.java",
+      "sha256": "72137a7b7d945843c5c800afd4e93adcf67b0cdf71d8c79b701ff5d4a12e7270"
+    },
+    {
       "bytes": 554,
       "path": "tests/qualification-scope/fixtures/org/trillionnium/hepta/local/PrivateDebugTask.java",
       "sha256": "a9970f2fa713e1ca1c3d6b302043788e62b5e7a7ce793943136ec1e512c5ff09"
@@ -13244,6 +13404,11 @@
       "sha256": "8fc57d538425edc2221b28b51f6496303b3a4af947bad51c930dd7af16e64707"
     },
     {
+      "bytes": 2718,
+      "path": "tests/qualification-scope/fixtures/org/trillionnium/hepta/local/TaskForegroundOwner.java",
+      "sha256": "908b42cb1de0834db1f63dcfde5ebaae25c86cccf8966c3c5f7aedff64f85e93"
+    },
+    {
       "bytes": 4370,
       "path": "tests/qualification-scope/fixtures/org/trillionnium/hepta/local/WebFlightSession.java",
       "sha256": "79f935c7c05d3ff5d5b3b246137c6e940f22457a83b6bbb7ad1950968aec9b6d"
@@ -13254,9 +13419,9 @@
       "sha256": "9be13aa4e057c92210dcb10542a277c1496e8064d262e9bd5c4e19c9f55cb456"
     },
     {
-      "bytes": 66341,
+      "bytes": 66873,
       "path": "tests/qualification-scope/prepare_fixture.py",
-      "sha256": "e44ed27f200c40a343102f4a5c535d267044fda78c5692515f13e68bf84fe56b"
+      "sha256": "fa8bb3253b3a043ea8af01662495be6ce361a65e92202c7ea3af349f6b14f4e4"
     },
     {
       "bytes": 4054,
@@ -13529,14 +13694,14 @@
       "sha256": "b178c2ac6587ff218c61f335ea62bee81ab4bf5d19bef9344996f0f2ba70ae37"
     },
     {
-      "bytes": 21985,
+      "bytes": 23269,
       "path": "tests/session-journal/SessionJournalHost.template",
-      "sha256": "4847bc676c8d30eebd40a0834cd30b72c4a7417ec76faa2ae90b044439689662"
+      "sha256": "fbd8479a5d43b5adfb8b150a61715a6915ef82147375d47f9e58cc97c01fc91a"
     },
     {
-      "bytes": 4633,
+      "bytes": 5046,
       "path": "tests/session-journal/run_host.py",
-      "sha256": "b86805676feadce40606e7a1b1dbaec31a2db2161945a0838658c6360eac634d"
+      "sha256": "56463c5ae772b70b63a22bae08f25f6d2dee6e75df7e336ce77d219d572ce334"
     },
     {
       "bytes": 2160,
@@ -13544,9 +13709,9 @@
       "sha256": "dd12af99f07c44443de8e142e18bef1ffea66bf9104b04573e360b7cccd64938"
     },
     {
-      "bytes": 40808,
+      "bytes": 41436,
       "path": "tests/session-terminal/SessionTerminalHost.template",
-      "sha256": "c0a96563da5fd5ea3dbde362c0b0e8c051bb068b8dead3bbec85e7f3524ce269"
+      "sha256": "74d2bb42d67136bf905585a6908585115e56bcfb6d6d95f98f8e312a864f57b5"
     },
     {
       "bytes": 6079,
@@ -13559,9 +13724,9 @@
       "sha256": "0b0fd3e76ea9299b53e2dc54695f0b6dad23c89fe4c952333cff99657e894317"
     },
     {
-      "bytes": 16383,
+      "bytes": 16966,
       "path": "tests/session-terminal/run_host.py",
-      "sha256": "a3dfbeea735c501a5bf0c529987b0ebaf4e805401c0859b99f325e551e066540"
+      "sha256": "f6cdf7bb3d8aec6cd479f5982fc1a445e294acb18adebae2fc1b1991f158b871"
     },
     {
       "bytes": 23645,
@@ -14564,6 +14729,11 @@
       "sha256": "99e7fbc20936a89fde17d898d56f0e160a0f5f78f58a0f91bf9f4d5e399c382b"
     },
     {
+      "bytes": 1126,
+      "path": "tools/check_task_foreground.py",
+      "sha256": "dd18646ff37c2e77c0099f59745b464b648b037d03a6b30a9b361768916277df"
+    },
+    {
       "bytes": 1236,
       "path": "tools/create_debug_task.py",
       "sha256": "db959a4382b4b4fc67504a9201311f0ea4a38a1c45dfcf093d68ed5a5b7583f2"
@@ -14867,6 +15037,6 @@
   "host_qualified": false,
   "phone_qualified": false,
   "schema": "hepta.local-source.v3",
-  "source_parent_head": "b041f447e6cbe46510c49dbdbd4a1e567b8e5b6b",
-  "source_reference_head": "d4e40c5445cec84b3d3f8f4b103a6081851719c2"
+  "source_parent_head": "09d53ccf62fb398e25b39fadeb27882d2cf1a8ef",
+  "source_reference_head": "09d53ccf62fb398e25b39fadeb27882d2cf1a8ef"
 }

@@ -1,3 +1,57 @@
+# Hepta: task lifetime and current-frame admission increment
+
+This increment adds a task-owned foreground service and tightens construction
+of current visual frames on public commit
+`09d53ccf62fb398e25b39fadeb27882d2cf1a8ef`. Read
+[LOCAL-TASK-LIFETIME.md](LOCAL-TASK-LIFETIME.md) for the durable-reservation /
+foreground-promotion prerequisites, captured Stop identity, terminal-write
+acknowledgement and notification behavior, and
+[FRAME-ADMISSION.md](FRAME-ADMISSION.md) for reserved-display, instruction-hash
+and UTF-8 checks.
+
+The manifest retains public versionCode 80 / `0.80.0-local-agent-fixes`.
+Only the foreground-service permissions and service declaration are added;
+this source increment is not an APK version announcement. Existing local
+model profiles, native workers, tool authority and app completion rules keep
+their original contracts.
+
+Run the new targeted portable checks from this directory:
+
+```sh
+python3 -B tools/check_task_foreground.py
+python3 -B tests/current-frame-admission/run_host.py
+```
+
+The foreground checks pass 27 cases / 70 checks against the production owner
+and service adapter with explicit Android test doubles. The visual boundary
+checks pass 29 cases against the complete production inference interface. An
+existing visual-settings fixture now derives the digest of its actual
+synthetic instruction; its assertions are unchanged. The earlier service
+revision's host pass did not catch a compatibility-only notification API; a
+real SDK compile did, and the current implementation and double were corrected.
+
+Existing qualification, journal and terminal fixtures also receive minimal
+foreground dependency adapters without changing their assertions or production
+method extraction. The qualification fixture uses a synthetic promotion port
+because its inline `Handler` is not Android's main Looper; this is not a
+foreground-service integration test. The distinct fixture boundaries are
+documented in [LOCAL-TASK-LIFETIME.md](LOCAL-TASK-LIFETIME.md).
+
+These selected checks are not a full-suite result. `SOURCE-MANIFEST.json`
+records the complete source membership, retains unchanged public-base entries
+and keeps full host, Android and phone qualification false. No same-head full
+gate, installed APK, phone task or business success is asserted. Complete
+Android compilation and runtime acceptance of this combined increment require
+their own evidence. `POST_NOTIFICATIONS` may be denied; a declared Stop action
+does not guarantee that it is visible in the notification drawer.
+
+This increment contains source, documentation and synthetic tests. It adds no
+private phone records, machine-bound build receipts, signing material, model
+payloads or screenshots. Existing historical public material remains bound to
+its original version and is not qualification of this increment.
+
+## Prior public source increment
+
 # Hepta v80: public source increment
 
 This tree contains the reviewed source increment through versionCode 80 /
@@ -592,3 +646,4 @@ Revision 3 adds explicit package/normalized-label ranking and model-issued local
 Process recreation reads persisted session ownership before admitting new work. Only a known clean terminal state can allow another task; unresolved/corrupt state blocks without replay. The native worker validates its expected parent and uses a parent-death signal. `SESSION-RECOVERY.md` explains the remaining Android-specific qualification.
 
 This standalone candidate has no active Cargo/G1 adoption claim. `CONTROL-INTEGRATION.md` is its current interface, state, resource, evidence, migration and rollback contract. Historical source overlays and old test receipts are not part of this source closure.
+

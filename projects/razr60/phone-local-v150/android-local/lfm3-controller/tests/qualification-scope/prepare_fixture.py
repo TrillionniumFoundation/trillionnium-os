@@ -645,6 +645,13 @@ final class PublicProfileBusinessRecoveryClient {
         'extracted':{n:{'bytes':len(v.encode()),'sha256':hashlib.sha256(v.encode()).hexdigest()} for n,v in {**pieces,**comparison_parts,**session_parts,**ui_parts,**{'preferences_'+n:v for n,v in mode_parts.items()},**{'background_'+n:v for n,v in snapshot_parts.items()}}.items()},
         'full_actual_classes':['TaskCompletionGate','NotesCompletionEvidence','LocalTaskController','QualificationScope','QualificationScopeConfig','MobiMindPrivateFiles','SessionTerminalEvidence'],
         'boundary':'Android IO and effect endpoints are fakes; production admission/dispatch and controller code is executed',
+        'foreground_boundary':{'synthetic_owner_and_successful_promotion':True,
+            'actual_foreground_owner_or_service_executed':False,
+            'android_main_loop_or_keepalive_retirement_tested':False,
+            'production_schedule_persist_methods_unchanged':True,
+            'original_pending_and_journal_gates_executed':True,
+            'covered_separately_by':'tools/check_task_foreground.py',
+            'reason':'Legacy Handler executes inline, including worker callbacks; it is not an Android main loop.'},
         'native_search_legacy_boundary':{
             'no_effect_successor_proof_constructible':False,
             'no_effect_successor_authority_methods_always_refuse':True,
