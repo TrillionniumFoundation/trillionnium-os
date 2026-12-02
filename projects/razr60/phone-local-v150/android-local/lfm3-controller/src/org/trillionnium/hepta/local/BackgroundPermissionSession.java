@@ -9,7 +9,6 @@ import android.system.Os;
 import org.json.JSONObject;
 import java.io.File;
 import java.io.IOException;
-import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -23,7 +22,7 @@ public final class BackgroundPermissionSession implements AutoCloseable {
     private final Context context;private final LocalModelEngine model;private final File files,journal,latch;
     private final ExecutorService worker;private final BackgroundPermissionPreparation.Launcher launcher;private final BackgroundPermissionPreparation.Clock clock;
     private final Handler main=new Handler(Looper.getMainLooper());
-    private WeakReference<Listener> listener=new WeakReference<Listener>(null);
+    private final UiActivityObservers.Subscriptions<Listener> listener=new UiActivityObservers.Subscriptions<Listener>();
     private volatile LocalModelEngine.ExternalRunLease active;
     private volatile boolean blocked=true,closed;
     private volatile String state="后台执行权限尚未核验。请先在 root 管理器中允许 Hepta，再核验当前权限；每次核验不保证永久授权。";
@@ -39,14 +38,14 @@ public final class BackgroundPermissionSession implements AutoCloseable {
         try{files=this.context.getFilesDir().getCanonicalFile();}catch(IOException error){throw new IllegalStateException("private app directory unavailable",error);}
         journal=new File(files,"background-permission-session.json");latch=new File(files,"background-permission-interrupted.json");recover();
     }
-    public void bind(Listener value){listener=new WeakReference<Listener>(value);publish();}
-    public void unbind(Listener value){if(listener.get()==value)listener.clear();}
+    public void bind(Listener value){listener.bind(value);publish();}
+    public void unbind(Listener value){listener.unbind(value);}
     public boolean isRunning(){return active!=null;}
     public boolean isBlocked(){return blocked;}
     public boolean blocksOtherWork(){return blocked||isRunning();}
     public String state(){return state;}
     private static void requireMain(){if(Looper.myLooper()!=Looper.getMainLooper())throw new IllegalStateException("permission preparation requires the app main thread");}
-    private void publish(){main.post(()->{Listener value=listener.get();if(value!=null)value.onPermissionPreparationChanged();});}
+    private void publish(){main.post(()->listener.publish(value -> value.onPermissionPreparationChanged()));}
     private void setState(String value){state=value;publish();}
     public void cancelActive(){LocalModelEngine.ExternalRunLease lease=active;if(lease!=null)lease.cancel();}
     private BackgroundPermissionPreparation.Request request(String id){

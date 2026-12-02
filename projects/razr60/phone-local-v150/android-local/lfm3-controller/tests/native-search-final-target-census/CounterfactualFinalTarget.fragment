@@ -1,0 +1,37 @@
+    /** The same two-first-fence scenario compiles against complete old and new producers.
+     * No new production field/type is referenced, so an old failure is behavioral. */
+    static void finalTargetCases(String[] args)throws Exception{
+        NativeProfileIdentityHostTest.workspace=Paths.get(args[1]);Files.createDirectories(NativeProfileIdentityHostTest.workspace);
+        String archive=System.getProperty("hepta.test.finalTargetOriginal");JSONObject recorded=null;
+        if(archive!=null){byte[] raw=Files.readAllBytes(Paths.get(archive));
+            check(System.getProperty("hepta.test.finalTargetOriginalSha").equals(sha(raw)),"exact original action");
+            recorded=new JSONObject(new String(raw,StandardCharsets.UTF_8)).getJSONObject("action_execution").getJSONObject("native_search_execution");}
+        final JSONObject pair=recorded;final Map<String,Object> observed=new LinkedHashMap<String,Object>();
+        one("same_two_post_D_events_require_one_real_final_verification_before_effect",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                f.refreshGraphChildren=true;
+                if(pair!=null)f.graphHook=()->{recordedHomeSample(f,pair.getJSONObject("latest_D"));f.syncNodes();};
+                NativeSearchSession.Attempt attempt=afterTargetIntent(f);final int[] delivered={0};final Graph[] last={null};
+                SystemClock.beforeRead=()->{SearchActionWork work=s.activeSearchAction;
+                    if(work!=null&&work.latestSnapshot!=null&&work.roleProof!=null&&work.firstFinalEventsElapsed<0
+                            &&work.latestGraph!=last[0]&&delivered[0]<2
+                            &&inMethod("org.trillionnium.hepta.local.HeptaAccessibilityService$SearchActionWork","requireFirstFinalEvents")){
+                        last[0]=work.latestGraph;delivered[0]++;successorEvent(s,3);
+                    }};
+                SearchActionWork work=f.startAction(attempt);if(actionIo.hasJobs())actionIo.one();if(s.main.hasJobs())s.main.one();
+                observed.put("effects",f.effects);observed.put("graph_reads",f.graphReads);
+                observed.put("current_C_reads",work.currentReadAttempts.size());observed.put("complete_pair_resamples",work.finalCensusResamples);
+                observed.put("events",delivered[0]);observed.put("detail",f.outcome==null?null:f.outcome.detail);
+                observed.put("worker_drained",work.state.isDrained());observed.put("all_owned_references_drained",sameReferenceDrained(f));
+                check(f.outcome!=null&&f.outcome.accepted&&f.outcome.dispatched&&f.effects==1,
+                        "two actual post-D content events need a fresh final proof before the one effect");
+            }
+        });
+        boolean pass=Boolean.TRUE.equals(cases.get(0).get("passed"));Map<String,Object> result=new LinkedHashMap<String,Object>();
+        result.put("schema","hepta.native-search-final-target-counterfactual.v1");result.put("all_pass",pass);
+        result.put("case_count",cases.size());result.put("assertions",assertions);result.put("results",cases);result.put("observed",observed);
+        result.put("phone_operations",0);result.put("actual_model_calls",0);result.put("phone_qualified",false);
+        Files.write(Paths.get(args[0]),new JSONObject(result).toString(2).getBytes(StandardCharsets.UTF_8));
+        if(!pass)throw new AssertionError("old/current whole-producer behavior differs from required final verification");
+    }
+

@@ -3,6 +3,8 @@ from pathlib import Path
 import hashlib, json, difflib
 from prompt_evidence_adapter import adapt as add_prompt_evidence
 from warm_runtime_adapter import adapt as add_warm_runtime
+from sdk_exception_adapter import adapt as add_sdk_exception_boundary
+from geniex012_abi import adapt as migrate_geniex012, SDK_COMMIT, LLAMA_COMMIT
 
 def generate(root, out):
     source_path=root/'native/worker-upstream.c'
@@ -10,17 +12,29 @@ def generate(root, out):
     upstream_sha=hashlib.sha256(original).hexdigest()
     assert upstream_sha=='07cd434bea9d1214acef499a69ed204ecef879a6ac05c82f24d062160e2efb3e'
     source=original.decode('utf-8')
-    first=source.index('static bool publish(Destination *d) {')
-    last=source.index('static void destination_close(',first)
+    # Both native workers use the same descriptor-relative private IO. Preserve
+    # the pinned upstream artifact and replace only its generated helper block.
+    first=source.index('static bool utf8(')
+    last=source.index('\ntypedef struct {\n    const char *id,*mode,',first)
+    private_io=(root/'native/vlm-worker/native/private-io.inc').read_text()
+    private_io=private_io.split('\nstatic bool id_ok(',1)[0]
+    assert private_io.count('typedef HeptaInput Input;')==1
+    private_io=private_io.replace('typedef HeptaInput Input;',
+        'typedef struct { const char *path;int fd;struct stat before;unsigned char *bytes;size_t size;char digest[65]; } Input;')
+    private_io+='static bool canonical(const char *path) { struct stat st; return stat_canonical(path,&st)==0; }\n'
+    adapted=source[:first]+private_io+source[last:]
+    first=adapted.index('static bool publish(Destination *d) {')
+    last=adapted.index('static void destination_close(',first)
     replacement=(root/'native/publish-appuid.inc').read_text()
-    adapted=source[:first]+replacement+'\n'+source[last:]
+    assert adapted[first:last].strip()==replacement.strip()
+    adapted=adapted[:first]+replacement+'\n'+adapted[last:]
     # The probe sets feature macros before its first system include. glibc may
     # raise their values for _GNU_SOURCE; a subsequently included worker must
     # preserve that already-selected feature set. Standalone generation keeps
     # the original POSIX/XOPEN defaults when neither macro has been defined.
     feature_prefix = '#define _POSIX_C_SOURCE 200809L\n#define _XOPEN_SOURCE 700\n'
     assert adapted.startswith(feature_prefix)
-    guarded_prefix = '#ifndef _POSIX_C_SOURCE\n#define _POSIX_C_SOURCE 200809L\n#endif\n#ifndef _XOPEN_SOURCE\n#define _XOPEN_SOURCE 700\n#endif\n'
+    guarded_prefix = '#ifndef _GNU_SOURCE\n#define _GNU_SOURCE 1\n#endif\n#ifndef _POSIX_C_SOURCE\n#define _POSIX_C_SOURCE 200809L\n#endif\n#ifndef _XOPEN_SOURCE\n#define _XOPEN_SOURCE 700\n#endif\n'
     adapted = guarded_prefix + adapted[len(feature_prefix):]
     # Replace only the generated primitive. The pinned upstream bytes, full
     # per-request model read, SHA comparison, held FD and metadata fences stay.
@@ -142,6 +156,21 @@ def generate(root, out):
     }''')
     replace_once('    if(!install_signals())return 74;',
                  '    if(!install_signals(hepta_warm_enabled))return 74;')
+    adapted=add_sdk_exception_boundary(adapted)
+    # First nonempty streaming callback: one metadata-only checkpoint per warm request.
+    # Keep the original upstream bytes, callback return/fence, SDK input and deadlines intact.
+    replace_once('static bool on_token(const char *token,void *unused) {',
+                 '#include "first-token-checkpoint.h"\nstatic HeptaFirstTokenCheckpoint hepta_first_token_state;\n\n'
+                 'static bool on_token(const char *token,void *unused) {')
+    replace_once('    if(size>=room)callback_limit=true;\n    return fence(PH_GENERATE)&&!callback_limit;',
+                 '    if(size>=room)callback_limit=true;\n'
+                 '    if(size&&!callback_limit&&hepta_first_token_state.armed&&!hepta_first_token_state.emitted)\n'
+                 '        hepta_first_token_observe(&hepta_first_token_state,stderr,size,callback_count,monotonic_ns(),getpid());\n'
+                 '    return fence(PH_GENERATE)&&!callback_limit;')
+    replace_once('    hepta_timing_begin(HEPTA_TIMED_GENERATE);',
+                 '    hepta_first_token_begin(&hepta_first_token_state,hepta_warm_enabled,hepta_warm_generation,hepta_warm_task_id,o.id);\n'
+                 '    hepta_timing_begin(HEPTA_TIMED_GENERATE);')
+    adapted=migrate_geniex012(adapted)
     (out/'worker-appuid.c').write_text(adapted)
     difference=''.join(difflib.unified_diff(source.splitlines(True),adapted.splitlines(True),fromfile='frozen/worker-upstream.c',tofile='generated/worker-appuid.c'))
     (out/'worker-adapter.diff').write_text(difference)
@@ -150,10 +179,13 @@ def generate(root, out):
         'errno_diagnostics':['write_all','file_fsync','renameat2_noreplace','directory_fsync'],
         'runtime':'llama_cpp','mode':'llm','compute_modes':['npu','gpu'],'context_sizes':[4096,8192],
         'prompt_guard':'all pinned profiles including LFM3: exact same input_ids + output + reserve256',
-        'llama_source_commit':'19cce6919992fdffd92e0ac152caaf1e2b8f254e',
+        'llama_source_commit':LLAMA_COMMIT, 'sdk_source_commit':SDK_COMMIT, 'sdk_version':'0.12.0',
         'model_verification':'native full SHA256, exact filename/size/architecture, held descriptor, unchanged metadata',
         'sha256_dispatch':'runtime HWCAP_SHA2; target(sha2) function; exact upstream portable compression fallback',
         'model_digest_cache':False,'full_model_read_every_one_shot_request':True,
+        'sdk_exception_boundary':{'scope':'serialized_llm_generate_cpp_exceptions','production_cpp_link_required':True,
+            'vendor_sdk_or_abi_changed':True,'automatic_retry':False,'exception_failure_not_normalized_to_signal':True,
+            'actual_sdk_exception_phone_tested':False},
         'warm_cancellation_policy':{'eligible_syscalls_restart':True,'sigpipe_ignored_only_in_warm_process':True,
             'control_epipe_does_not_skip_sdk_cleanup':True,'sdk_or_phone_healthy_cancellation_verified':False},
         'task_worker_mode':{'schema':'hepta.geniex-task-request.result.v1','hash_scope':'one_full_read_per_owned_generation',

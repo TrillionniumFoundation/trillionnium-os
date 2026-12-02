@@ -1,5 +1,5 @@
 /* Included after the worker JSON helpers and the closed model profile table.
- * Only Orvena changes requested sampling. The SDK 0.10.0 zero-value defaults
+ * Only Orvena changes requested sampling. The SDK 0.12.0 explicit-field defaults
  * remain untouched: top_k=40/min_p=.05 are explicit SDK-compatible conditions,
  * not additional values asserted to be in the model's generation_config.json.
  */
@@ -19,6 +19,10 @@ static geniex_SamplerConfig hepta_requested_sampler(void){
         sampler.presence_penalty=0.0f;
         sampler.frequency_penalty=0.0f;
     }
+    sampler.set_fields=GENIEX_SAMPLER_FIELD_TEMPERATURE|GENIEX_SAMPLER_FIELD_TOP_P|
+        GENIEX_SAMPLER_FIELD_TOP_K|GENIEX_SAMPLER_FIELD_MIN_P|
+        GENIEX_SAMPLER_FIELD_REPETITION_PENALTY|GENIEX_SAMPLER_FIELD_PRESENCE_PENALTY|
+        GENIEX_SAMPLER_FIELD_FREQUENCY_PENALTY|GENIEX_SAMPLER_FIELD_SEED;
     return sampler;
 }
 
@@ -37,5 +41,6 @@ static void hepta_write_sampler_requested(FILE *f,const geniex_SamplerConfig *sa
         fputs(",\"presence_penalty\":",f);json_double(f,sampler->presence_penalty);
         fputs(",\"frequency_penalty\":",f);json_double(f,sampler->frequency_penalty);
     }
+    fprintf(f,",\"set_fields\":%" PRIu32,sampler->set_fields);
     fputs("},\"image_token_bounds_exposed_by_abi\":false,",f);
 }

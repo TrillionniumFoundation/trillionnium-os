@@ -24,7 +24,7 @@ public final class UiVenusContract {
         check(errors,exit==0,"process_exit");equal(errors,r,"schema","hepta.ui-venus-vlm-once.result.v1");
         equal(errors,r,"request_id",x.id);number(errors,r,"uid",x.uid);number(errors,r,"euid",x.uid);number(errors,r,"parent_pid",x.parent);
         check(errors,integer(r.get("pid"))>1,"native_pid");equal(errors,r,"sdk_source_commit",UiVenusPins.SDK_COMMIT);
-        check(errors,"0.10.0".equals(r.get("sdk_version"))||"v0.10.0".equals(r.get("sdk_version")),"sdk_version");
+        check(errors,LocalRuntimeConfig.matchesSdkVersion(r.get("sdk_version")),"sdk_version");
         equal(errors,r,"mode","vlm");equal(errors,r,"runtime","llama_cpp");equal(errors,r,"model_profile",UiVenusPins.PROFILE);
         equal(errors,r,"model_repository",UiVenusPins.MODEL_REPO);equal(errors,r,"model_revision",UiVenusPins.MODEL_REVISION);
         equal(errors,r,"model_architecture","qwen35");equal(errors,r,"tokenizer_pre","qwen35");equal(errors,r,"gguf_template_sha256",UiVenusPins.TEMPLATE_SHA);
@@ -66,11 +66,13 @@ public final class UiVenusContract {
         decimal(errors,sampler,"temperature",0.1);decimal(errors,sampler,"top_p",0.95);number(errors,sampler,"top_k",40);
         decimal(errors,sampler,"min_p",0.05);decimal(errors,sampler,"repetition_penalty",1.05);
         decimal(errors,sampler,"presence_penalty",0);decimal(errors,sampler,"frequency_penalty",0.3);number(errors,sampler,"seed",42);
+        number(errors,sampler,"set_fields",255);
         Map<String,Object> config=MobiMindContract.object(r.get("model_config_requested"));number(errors,config,"n_batch",256);number(errors,config,"n_ubatch",128);number(errors,config,"n_seq_max",1);
         Map<String,Object> rc=MobiMindContract.object(r.get("sdk_rc"));
         for(String key:new String[]{"resolve","set_log_level","init","create","template","generate","destroy","deinit"})number(errors,rc,key,0);
-        Map<String,Object> profile=MobiMindContract.object(r.get("profile"));long generated=integer(profile.get("generated_tokens")),prompt=integer(profile.get("prompt_tokens"));
-        check(errors,generated>0&&generated<UiVenusPins.MAX_TOKENS&&prompt>0&&prompt<=UiVenusPins.CONTEXT
+        Map<String,Object> profile=MobiMindContract.object(r.get("profile"));
+        long generated=integer(profile.get("generated_tokens")),prompt=integer(profile.get("total_prompt_tokens")),prefill=integer(profile.get("prompt_tokens"));
+        check(errors,generated>0&&generated<UiVenusPins.MAX_TOKENS&&prompt>0&&prompt<=UiVenusPins.CONTEXT&&prefill>=0&&prefill<=prompt
                 &&prompt+generated<=UiVenusPins.CONTEXT,"SDK_post_run_token_counts");
         number(errors,r,"sdk_reported_token_total",prompt+generated);check(errors,integer(profile.get("media_time_us"))>0,"media_time_observed");
         byte[] raw=artifacts.get("raw.txt");check(errors,raw!=null&&raw.length>0&&raw.length<=1048576,"raw_size");

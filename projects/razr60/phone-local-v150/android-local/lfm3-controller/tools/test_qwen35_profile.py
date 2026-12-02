@@ -27,7 +27,14 @@ class Qwen35ClosedProfile(unittest.TestCase):
     def test_existing_default_is_unchanged(self):
         self.assertEqual(DEFAULT_PROFILE,"lfm3-1.7b-qad-q4_0")
         self.assertEqual(profile(),PROFILES[DEFAULT_PROFILE])
-        self.assertEqual(list(PROFILES)[7],ID)
-        self.assertEqual(list(PROFILES)[8],"qwen3.5-9b-q4_0")
+        names=list(PROFILES)
+        self.assertEqual(names,["lfm3-1.7b-qad-q4_0","minicpm5-2b-q4_k_m","spark-x2.6-4b-q4_k_m","gemma4-e4b-qat-q4_0","gemma4-e2b-qat-q4_0","nemotron-3.5-bolt-e4b-q4_k_m","lfm2.5-8b-a1b-q4_0","qwen3.5-4b-q4_0","qwen3.5-4b-fraqtl-q4_0-v2","qwen3.5-9b-q4_0","bonsai2-9b-q2_0","orvena-4b-q4_k_m","nanbeige4.2-3b-q4_k_m"])
+        self.assertEqual(len(names),13)
+        self.assertEqual(names[7],ID)
+        self.assertEqual(names[8],"qwen3.5-4b-fraqtl-q4_0-v2")
+        self.assertEqual(names[9],"qwen3.5-9b-q4_0")
+        legacy=[name for name in names if name!="qwen3.5-4b-fraqtl-q4_0-v2"]
+        self.assertEqual(legacy[7],ID)
+        self.assertEqual(legacy[8],"qwen3.5-9b-q4_0")
 
 if __name__=="__main__":unittest.main()

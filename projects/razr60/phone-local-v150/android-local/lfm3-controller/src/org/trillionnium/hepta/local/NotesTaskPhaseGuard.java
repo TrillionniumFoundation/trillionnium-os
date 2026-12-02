@@ -29,13 +29,16 @@ public final class NotesTaskPhaseGuard {
     public synchronized Projection prepare(TaskCompletionGate completion,NotesCompletionEvidence.Frame frame){
         require(!retired&&frame!=null&&frame.observationId!=null&&frame.observationId.matches("[0-9a-f]{32}"),"live observed frame required");
         if(completion!=null)require(taskId.equals(completion.taskId)
-                &&contract.contractSha256.equals(completion.contract.contractSha256),"foreign completion contract");
+                &&(contract.contractSha256.equals(completion.contract.contractSha256)
+                    ||(!supported()&&completion.boundNonNotesNativeContract(authorization))),"foreign completion contract");
         TaskCompletionGate.NotesPhase facts=completion==null?null:completion.notesPhase(frame);
         String phase="unrestricted";boolean create=false;String item=null;
         if(supported()){
             phase="observation_required";
             if(facts!=null&&facts.domainValid){
                 if(!facts.launchProved){phase="create_required";create=true;}
+                else if(facts.opaqueExit(frame))phase="leave_opaque_created_editor_once";
+                else if(facts.opaqueReopen(frame)&&facts.currentListItem!=null){phase="reopen_newly_inserted_item";item=facts.currentListItem;}
                 else if(!facts.editorObserved)phase="await_created_editor";
                 else if(facts.reopened&&facts.currentBody)phase="verify_reopened_editor";
                 else if(facts.listObserved&&facts.currentListItem!=null){phase="reopen_saved_item";item=facts.currentListItem;}
@@ -77,9 +80,11 @@ public final class NotesTaskPhaseGuard {
         /** Null retains the existing generic tool set. A proved current editor
          * or list narrows this task only; no action or target is added. */
         public Set<String> toolMask(){
-            if("leave_created_editor".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
+            if("await_created_editor".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
+                    java.util.Arrays.asList("wait","done")));
+            if("leave_created_editor".equals(phase)||"leave_opaque_created_editor_once".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
                     java.util.Arrays.asList("back","wait","done")));
-            return "reopen_saved_item".equals(phase)?Collections.unmodifiableSet(new TreeSet<String>(
+            return ("reopen_saved_item".equals(phase)||"reopen_newly_inserted_item".equals(phase))?Collections.unmodifiableSet(new TreeSet<String>(
                     java.util.Arrays.asList("click","wait","done"))):null;
         }
         public Set<String> openPackages(Set<String> supplied){
@@ -94,7 +99,7 @@ public final class NotesTaskPhaseGuard {
         public Set<String> clicks(Set<String> supplied){
             Set<String> out=new TreeSet<String>(supplied);
             if(!owner.supported())return out;
-            if("reopen_saved_item".equals(phase))out.retainAll(Collections.singleton(listItem));else out.clear();
+            if("reopen_saved_item".equals(phase)||"reopen_newly_inserted_item".equals(phase))out.retainAll(Collections.singleton(listItem));else out.clear();
             return out;
         }
         /** This literal-body contract supplies its entire text once through
@@ -182,6 +187,9 @@ public final class NotesTaskPhaseGuard {
         public void requireAction(ActionDecision action){
             require(action!=null&&projection.observationId.equals(action.observationId),"action belongs to another observation");
             require(toolMask==null||toolMask.contains(action.action),"tool absent from verified current-phase domain");
+            if(("leave_opaque_created_editor_once".equals(projection.phase)&&"back".equals(action.action))
+                    ||("reopen_newly_inserted_item".equals(projection.phase)&&"click".equals(action.action)))
+                require(projection.currentFacts.ownsOpaqueChild(action),"opaque editor requires the original one-use tool child");
             if("click".equals(action.action))require(action.nodeId!=null&&clickIds.contains(action.nodeId),"click absent from current permitted domain");
             if("type".equals(action.action))require(action.nodeId!=null&&editIds.contains(action.nodeId),"type absent from current permitted domain");
             if("submit".equals(action.action))require(action.nodeId!=null&&submitIds.contains(action.nodeId),"submit absent from current permitted domain");

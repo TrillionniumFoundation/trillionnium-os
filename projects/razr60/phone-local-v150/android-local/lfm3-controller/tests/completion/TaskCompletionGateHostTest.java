@@ -3,6 +3,7 @@ package org.trillionnium.hepta.local;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.graphics.Rect;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.trillionnium.hepta.background.FixedIntentTarget;
 import org.trillionnium.hepta.background.FixedIntentTools;
@@ -72,6 +73,80 @@ public final class TaskCompletionGateHostTest {
         test("unknown_readonly_goal_requires_no_write",()->{String owner="读出当前页面的标题，不要点击或输入。";TaskCompletionGate g=new TaskCompletionGate(TASK,owner,TaskAuthorization.parse(owner));Frame f=initial();g.observed(f);check(!g.verified(f)&&Boolean.FALSE.equals(g.prompt(f).get("writes_required_for_unknown_or_read_only_goal")),"no universal write/effect prerequisite");check(!((List<?>)g.prompt(f).get("missing")).contains("model_bound_notes_create_with_owner_body_missing"),"unknown task cannot acquire a note-writing obligation");for(String key:Arrays.asList("notes_launch_observed","editor_body_observed","list_observed","same_list_item_reopened","web_query_dispatched"))check(!g.prompt(f).containsKey(key),"unknown goal has no irrelevant method stages: "+key);});
         test("web_prompt_contains_only_its_relevant_method_stage",()->{TaskCompletionGate g=new TaskCompletionGate(TASK,WEB,TaskAuthorization.parse(WEB));Map<String,Object> p=g.prompt(initial());check(p.containsKey("web_query_dispatched"),"web method stage remains visible");for(String key:Arrays.asList("notes_launch_observed","editor_body_observed","list_observed","same_list_item_reopened"))check(!p.containsKey(key),"web query has no note-writing stage: "+key);});
     }
+    static Object completionBridge(String method,Class<?> type,Object value)throws Exception{
+        java.lang.reflect.Method bridge=LocalTaskController.class.getDeclaredMethod(method,type);bridge.setAccessible(true);
+        try{return bridge.invoke(null,value);}catch(java.lang.reflect.InvocationTargetException wrapped){
+            Throwable cause=wrapped.getCause();if(cause instanceof Exception)throw (Exception)cause;if(cause instanceof Error)throw (Error)cause;throw wrapped;
+        }
+    }
+    @SuppressWarnings("unchecked") static Map<String,Object> receiptObject(JSONObject value)throws Exception{return (Map<String,Object>)completionBridge("completionFixed",JSONObject.class,value);}
+    @SuppressWarnings("unchecked") static Map<String,Object> receiptMap(Map<?,?> value)throws Exception{return (Map<String,Object>)completionBridge("completionMap",Map.class,value);}
+    static void rejected(Case run,String message)throws Exception{
+        try{run.run();}catch(IllegalArgumentException|IllegalStateException expected){check(expected.getMessage().contains(message),"exact typed rejection: "+expected);return;}
+        throw new AssertionError("unsupported receipt accepted: "+message);
+    }
+    static JSONObject brokerArrays()throws Exception{
+        JSONArray tasks=new JSONArray();for(int task:Arrays.asList(41,42))tasks.put(new JSONObject().put("task_id",task).put("display_id",7).put("user_id",0).put("full_uid",10382).put("parent_task_id",-1).put("retirement",JSONObject.NULL));
+        return new JSONObject().put("public_task_location",new JSONObject().put("observed_owned_task_ids",new JSONArray().put(41).put(42)))
+                .put("personal_notes_cleanup",new JSONObject().put("actual_observed_tasks",tasks));
+    }
+    static void receiptCases()throws Exception{
+        test("completion_receipt_android_arrays_preserve_nullable_tasks_and_body",()->{
+            StringBuilder body=new StringBuilder();for(int i=0;i<40;i++)body.append("正文 ").append(i).append('\n');body.append("结束");
+            Map<String,Object> copied=receiptObject(new JSONObject().put("broker_response",brokerArrays()).put("body",body.toString()));
+            Map<?,?> broker=(Map<?,?>)copied.get("broker_response"),location=(Map<?,?>)broker.get("public_task_location"),cleanup=(Map<?,?>)broker.get("personal_notes_cleanup");
+            check(Arrays.asList(41,42).equals(location.get("observed_owned_task_ids")),"Android JSONArray task ids become ordered integer values");
+            List<?> tasks=(List<?>)cleanup.get("actual_observed_tasks");check(tasks.size()==2&&Integer.valueOf(42).equals(((Map<?,?>)tasks.get(1)).get("task_id")),"object array retains both task identities");
+            check(((Map<?,?>)tasks.get(0)).containsKey("retirement")&&((Map<?,?>)tasks.get(0)).get("retirement")==null,"JSONObject.NULL is retained as a present null field");
+            check(body.toString().equals(copied.get("body"))&&body.toString().split("\n",-1).length==41,"40 actual line feeds and owner text remain exact strings");
+        });
+        test("completion_receipt_mixed_map_list_recursion_copies_without_aliases",()->{
+            Map<String,Object> nested=new LinkedHashMap<String,Object>();nested.put("null",JSONObject.NULL);nested.put("integer",Long.valueOf(9));
+            JSONObject object=new JSONObject().put("value","before");JSONArray array=new JSONArray().put(object).put(JSONObject.NULL);
+            List<Object> list=new ArrayList<Object>(Arrays.<Object>asList(null,JSONObject.NULL,nested,array));Map<String,Object> raw=new LinkedHashMap<String,Object>();raw.put("rows",list);
+            Map<String,Object> copied=receiptMap(raw);List<?> rows=(List<?>)copied.get("rows");
+            check(rows.size()==4&&rows.get(0)==null&&rows.get(1)==null&&((Map<?,?>)rows.get(2)).get("null")==null,"Map and List members share null conversion");
+            nested.put("integer",Long.valueOf(10));object.put("value","after");array.put("later");list.clear();
+            check(rows.size()==4&&Long.valueOf(9).equals(((Map<?,?>)rows.get(2)).get("integer")),"source Map/List mutation does not change copied evidence");
+            List<?> inner=(List<?>)rows.get(3);check(inner.size()==2&&"before".equals(((Map<?,?>)inner.get(0)).get("value"))&&inner.get(1)==null,"nested JSONObject/JSONArray are copied recursively");
+        });
+        test("completion_receipt_empty_arrays_null_and_scalar_types_preserved",()->{
+            check(receiptObject(null)==null,"absent receipt remains absent");
+            Map<String,Object> copied=receiptObject(new JSONObject().put("empty",new JSONArray()).put("null",JSONObject.NULL).put("integer",Long.valueOf(7)).put("boolean",true).put("text",""));
+            check(((List<?>)copied.get("empty")).isEmpty()&&copied.containsKey("null")&&copied.get("null")==null,"empty array differs from explicit null");
+            check(copied.get("integer") instanceof Long&&Boolean.TRUE.equals(copied.get("boolean"))&&"".equals(copied.get("text")),"no scalar coercion or stringify fallback");
+        });
+        test("completion_receipt_nested_unknown_objects_and_nonlist_collections_rejected",()->{
+            rejected(()->receiptObject(new JSONObject().put("rows",new JSONArray().put(new Object()))),"completion receipt contains unsupported value");
+            for(Object bad:Arrays.<Object>asList(new Object(),Collections.singleton("not a List"),new int[]{1,2})){
+                Map<String,Object> raw=new LinkedHashMap<String,Object>();raw.put("rows",Arrays.asList(bad));rejected(()->receiptMap(raw),"completion receipt contains unsupported value");
+            }
+        });
+        test("completion_receipt_nested_nonstring_map_key_rejected",()->{
+            Map<Object,Object> bad=new LinkedHashMap<Object,Object>();bad.put(Integer.valueOf(1),"not a string key");Map<String,Object> raw=new LinkedHashMap<String,Object>();raw.put("rows",Arrays.<Object>asList(bad));
+            rejected(()->receiptMap(raw),"completion receipt key must be a string");
+        });
+        test("completion_receipt_normalization_preserves_downstream_numeric_boundaries",()->{
+            for(Number number:Arrays.<Number>asList(Double.NaN,Double.POSITIVE_INFINITY,Float.NEGATIVE_INFINITY)){
+                Map<String,Object> raw=new LinkedHashMap<String,Object>();raw.put("rows",Arrays.<Object>asList(number));Map<String,Object> copied=receiptMap(raw);
+                rejected(()->{java.lang.reflect.Method method=TaskCompletionGate.class.getDeclaredMethod("immutableMap",Map.class);method.setAccessible(true);try{method.invoke(null,copied);}catch(java.lang.reflect.InvocationTargetException wrapped){throw (RuntimeException)wrapped.getCause();}},"finite result number");
+                rejected(()->NativeAppEvidence.immutableMap(copied),"immutable native evidence scalar type");
+            }
+            Map<String,Object> fractional=new LinkedHashMap<String,Object>();fractional.put("rows",Arrays.<Object>asList(Double.valueOf(1.5)));Map<String,Object> copied=receiptMap(fractional);
+            rejected(()->NativeAppEvidence.immutableMap(copied),"immutable native evidence scalar type");
+        });
+        test("completion_receipt_arrays_allow_bound_launch_but_never_prove_save",()->{
+            TaskCompletionGate g=gate();Frame before=initial(),after=editor();ActionDecision a=action(before,"notes.create",BODY,null);JSONObject raw=new JSONObject(fixed(before,a,id(1))).put("broker_response",brokerArrays());
+            g.observed(before);g.action(1,id(1),a,true,true,false,before,after,receiptObject(raw));
+            check(Boolean.TRUE.equals(g.prompt(after).get("notes_launch_observed")),"complete original fixed Intent identity permits recording the real launch");
+            check(!g.verified(after),"arrays and editor body do not prove save/list/same-item reopen");
+        });
+        test("completion_receipt_arrays_cannot_repair_foreign_fixed_identity",()->{
+            TaskCompletionGate g=gate();Frame before=initial(),after=editor();ActionDecision a=action(before,"notes.create",BODY,null);JSONObject raw=new JSONObject(fixed(before,a,id(1))).put("task_id",id(99)).put("broker_response",brokerArrays());
+            g.observed(before);g.action(1,id(1),a,true,true,false,before,after,receiptObject(raw));
+            check(!Boolean.TRUE.equals(g.prompt(after).get("notes_launch_observed"))&&!g.verified(after),"normalization grants no task identity or completion authority");
+        });
+    }
     static void installPackage(QualificationScopeHostTest.Env e,String tool)throws Exception{
         ActivityInfo a=FixedIntentIntegrationHostTest.install(e,tool,10382);PackageInfo p=new PackageInfo();p.packageName=a.packageName;p.version=1;p.applicationInfo=a.applicationInfo;
         Path apk=e.dir.resolve("installed/completion-"+tool.replace('.','-')+".apk");QualificationScopeHostTest.write(apk,("synthetic-installed-"+tool).getBytes(StandardCharsets.UTF_8),0644);p.applicationInfo.sourceDir=apk.toString();e.pm.packages.put(p.packageName,p);
@@ -86,6 +161,7 @@ public final class TaskCompletionGateHostTest {
         public void beginTask(String id){task=id;}
         public TaskCleanup endTask(){
             ends++;
+            if("close_cancelled".equals(mode))e.controller.stop();
             if("close_identity_changed".equals(mode))try{
                 QualificationScopeHostTest.write(Paths.get(e.pm.packages.get(P).applicationInfo.sourceDir),"changed installed bytes after completion".getBytes(StandardCharsets.UTF_8),0644);
             }catch(Exception changed){throw new IllegalStateException(changed);}
@@ -196,7 +272,7 @@ public final class TaskCompletionGateHostTest {
             boolean cleanupExpected=!"close_stop_final_verify_unknown_cleanup".equals(mode);
             LocalTaskController.TaskResult r=box[0];check(r!=null&&r.cleanupKnown==cleanupExpected&&r.modelReportedSuccess&&r.completionVerified==verified,"raw model claim and independently checked completion separated: "+mode+" / "+(r==null?"null":r.status+" "+r.summary));
             check(m.calls==expectedCalls&&m.ends==1,"bounded continuation and one retained task worker teardown");
-            String expectedStatus=!cleanupExpected?"blocked":mode.contains("stop_final_verify")?"cancelled":verified?("complete".equals(mode)?"controller_verified_done":"model_reported_done"):"cancel".equals(mode)?"cancelled":("close_invalid_receipt".equals(mode)||"readonly".equals(mode))?"failed":"partial";
+            String expectedStatus=!cleanupExpected?"blocked":mode.contains("stop_final_verify")?"cancelled":verified?("complete".equals(mode)?"controller_verified_done":"model_reported_done"):("cancel".equals(mode)||"close_cancelled".equals(mode))?"cancelled":("close_invalid_receipt".equals(mode)||"readonly".equals(mode))?"failed":"partial";
             check(expectedStatus.equals(r.status),"honest terminal status: "+mode+" / "+r.status);
             if(mode.contains("stop_final_verify"))check(m.finalVerifyStackObserved,"Stop occurred while real installed identity verifier was active");
             JSONObject result=FixedIntentIntegrationHostTest.json(r.evidenceDirectory.toPath().resolve("result.json"));check(result.getBoolean("model_reported_success")&&result.getBoolean("completion_verified")==verified,"terminal keeps original native success claim");
@@ -249,9 +325,121 @@ public final class TaskCompletionGateHostTest {
             Frame f=(Frame)bridge.invoke(null,o);check(f.nodes.get(0).label.isEmpty(),"whitespace direct text must not hide a truncated derived label");
         }
     }
+    static String naturalNoteOwner(String body) {
+        return "新建一条备忘录，正文为"+body+" 保存后回到列表，再重新打开核对正文。只创建本次这条记录，不修改或删除已有记录，不分享。";
+    }
+    static BackgroundSession.Selection explicitOwner(String owner,String pkg) {
+        return new BackgroundSession.Selection(BackgroundTaskTarget.resolveExplicitSelection(owner,pkg,
+                new java.util.TreeSet<String>(Arrays.asList(P,NativeAppGoal.XIAOMI_PACKAGE,NativeAppGoal.CTRIP_PACKAGE))));
+    }
+    static TaskCompletionGate naturalCompletion(String owner,String pkg) {
+        BackgroundSession.Selection selection=explicitOwner(owner,pkg);
+        TaskAuthorization bound=TaskAuthorization.parse(owner).forExecutionSelection(selection);
+        return new TaskCompletionGate(TASK,owner,bound,selection);
+    }
+    static void naturalOwnerCases()throws Exception {
+        final String product="在小米商城搜索小米路由器AX3000T，读取实际商品页面显示的当前售价并说明商品型号。只查询，不购买、不提交订单、不支付。";
+        final String flight="在携程查询2026年11月25日北京到上海的单程机票，1名成人，读取航班列表中可见的航班时间、航司和价格。只查询，不预订、不支付。";
+        test("natural_product_report_same_goal_authority_and_completion",()->{
+            BackgroundSession.Selection selection=explicitOwner(product,NativeAppGoal.XIAOMI_PACKAGE);
+            TaskAuthorization original=TaskAuthorization.parse(product),bound=original.forExecutionSelection(selection);
+            NativeAppGoal goal=selection.taskTarget.nativeGoal;
+            check(goal!=null&&product.equals(goal.immutableOwner)&&product.equals(bound.immutableOwner()),"complete original owner retained");
+            java.util.Set<String> expected=new java.util.TreeSet<String>(original.allowedTools);expected.retainAll(goal.toolCeiling);
+            check(expected.equals(bound.allowedTools)&&!bound.allows("notes.create")&&!bound.allows("web.search")&&!bound.allows("home"),"actual original authorization intersection only");
+            TaskCompletionGate g=new TaskCompletionGate(TASK,product,bound,selection);
+            check(g.contract.nativeGoal==goal&&g.nativeGoal()==goal&&NativeAppGoal.PRODUCT_PRICE.equals(g.contract.kind),"same selection-owned private goal through completion");
+            check(g.contract.executionTargetSha256.equals(selection.taskTarget.targetSha256),"same explicit target identity");
+            check(!g.verified(null)&&!g.notesCreateWorkflowRequested(bound.bind(TASK).frame()),"recognition is neither product completion nor a note workflow");
+        });
+        test("natural_flight_report_same_goal_without_visible_quote_proof",()->{
+            BackgroundSession.Selection selection=explicitOwner(flight,NativeAppGoal.CTRIP_PACKAGE);
+            TaskAuthorization bound=TaskAuthorization.parse(flight).forExecutionSelection(selection);
+            TaskCompletionGate g=new TaskCompletionGate(TASK,flight,bound,selection);
+            check(g.contract.nativeGoal==selection.taskTarget.nativeGoal&&NativeAppGoal.FLIGHT_RESULTS.equals(g.contract.kind),"flight contract retains exact selection goal");
+            check("2026-11-25".equals(g.contract.nativeGoal.departureDate.toString())&&"北京".equals(g.contract.nativeGoal.fromCity)&&"上海".equals(g.contract.nativeGoal.toCity),"no parameter substitution");
+            check(!g.verified(null)&&!Boolean.TRUE.equals(g.contract.evidence().get("grants_tool_authority")),"no observed flight prices or business success inferred");
+        });
+        test("natural_product_separate_original_submit_denial_remains_effective",()->{
+            String owner=product.replace("不购买、不提交订单、不支付","不购买，不提交订单，不支付");
+            TaskAuthorization original=TaskAuthorization.parse(owner);
+            check(!original.allows("submit"),"original standalone submission prohibition is actually recognized");
+            BackgroundSession.Selection selection=explicitOwner(owner,NativeAppGoal.XIAOMI_PACKAGE);
+            check(selection.taskTarget.nativeGoal!=null,"complete report still recognized");
+            TaskAuthorization bound=original.forExecutionSelection(selection);
+            check(!bound.allows("submit")&&bound.allowedTools.size()<=original.allowedTools.size(),"new goal cannot refund a primitive denial");
+        });
+        test("natural_unknown_model_retains_generic_route_without_native_success",()->{
+            String owner=product.replace("AX3000T","BE3600");
+            BackgroundSession.Selection selection=explicitOwner(owner,NativeAppGoal.XIAOMI_PACKAGE);
+            TaskAuthorization original=TaskAuthorization.parse(owner),bound=original.forExecutionSelection(selection);
+            java.util.Set<String> expected=new java.util.TreeSet<String>(original.allowedTools);expected.remove("web.search");
+            check(selection.taskTarget.nativeGoal==null&&bound.allowedTools.equals(expected),"unsupported model not substituted and old generic route preserved");
+            TaskCompletionGate g=new TaskCompletionGate(TASK,owner,bound,selection);
+            check(TaskCompletionGate.UNKNOWN.equals(g.contract.kind)&&!g.verified(null),"unknown model cannot become qualified completion");
+        });
+        test("natural_read_only_tail_never_authorizes_added_transaction_or_second_app",()->{
+            for(String owner:Arrays.asList(product+"查询完下单。",product.replace("不支付","支付"),flight+"然后预订并支付。",flight+"再去小米商城。")){
+                String pkg=owner.startsWith("在小米")?NativeAppGoal.XIAOMI_PACKAGE:NativeAppGoal.CTRIP_PACKAGE;
+                TaskCompletionGate g=naturalCompletion(owner,pkg);
+                check(g.contract.nativeGoal==null&&TaskCompletionGate.UNKNOWN.equals(g.contract.kind)&&!g.verified(null),"whole unconsumed or contradictory owner stays unsupported");
+            }
+        });
+        test("natural_complete_goal_cannot_reuse_another_selection_or_owner",()->{
+            BackgroundSession.Selection selection=explicitOwner(product,NativeAppGoal.XIAOMI_PACKAGE);
+            TaskAuthorization bound=TaskAuthorization.parse(product).forExecutionSelection(selection);
+            boolean wrongSelection=false,wrongOwner=false;
+            try{new TaskCompletionGate(TASK,product,bound,new BackgroundSession.Selection(selection.taskTarget));}catch(TaskAuthorization.Violation expected){wrongSelection=true;}
+            try{new TaskCompletionGate(TASK,product+"。",bound,selection);}catch(TaskAuthorization.Violation expected){wrongOwner=true;}
+            check(wrongSelection&&wrongOwner,"exact private selection and immutable owner remain required");
+        });
+        test("natural_note_full_owner_has_one_exact_body_and_short_workflow",()->{
+            String text="Hepta 本地验收 23a6246 20261120：整理出行清单。",owner=naturalNoteOwner(text);
+            NotesOwnerIntent.Result note=NotesOwnerIntent.parse(owner);
+            BackgroundSession.Selection selection=explicitOwner(owner,P);
+            TaskAuthorization bound=TaskAuthorization.parse(owner).forExecutionSelection(selection);
+            TaskCompletionGate g=new TaskCompletionGate(TASK,owner,bound,selection);
+            check(note.supported&&TaskCompletionGate.NOTES.equals(g.contract.kind)&&text.equals(g.contract.body),"exact frozen natural body recognized by same actual parsers");
+            check(g.contract.bodyStartUtf16==note.bodyStartUtf16&&g.contract.bodyEndUtf16==note.bodyEndUtf16&&text.equals(owner.substring(g.contract.bodyStartUtf16,g.contract.bodyEndUtf16)),"one exact body source span across completion and intent");
+            check("00f6d5f48b8610f0710b25b69d935e0838bead193d1981e8f92573e985f5bbb5".equals(g.contract.bodySha256),"original UTF-8 body hash");
+            check(g.notesCreateWorkflowRequested(bound.bind(TASK).frame())&&!g.verified(null),"short workflow requested but save/list/reopen still unproved");
+            check(owner.equals(note.maskedOwnerForAuthority(owner)),"body and limits not removed from authority source");
+        });
+        test("natural_note_variable_body_and_original_94_utf16_boundary",()->{
+            for(String text:Arrays.asList("普通出行清单：雨伞、充电器。",String.join("",Collections.nCopies(94,"字")),String.join("",Collections.nCopies(47,"😀")))){
+                String owner=naturalNoteOwner(text);BackgroundSession.Selection s=explicitOwner(owner,P);TaskAuthorization a=TaskAuthorization.parse(owner).forExecutionSelection(s);
+                TaskCompletionGate g=new TaskCompletionGate(TASK,owner,a,s);
+                check(text.equals(g.contract.body)&&g.notesCreateWorkflowRequested(a.bind(TASK).frame())&&!g.verified(null),"literal short body is not tied to test marker/date");
+            }
+            String longOwner=naturalNoteOwner(String.join("",Collections.nCopies(95,"字")));
+            TaskCompletionGate tooLong=naturalCompletion(longOwner,P);
+            check(TaskCompletionGate.UNKNOWN.equals(tooLong.contract.kind)&&!tooLong.verified(null),"existing complete-list body bound is not enlarged");
+        });
+        test("natural_note_unknown_or_contradictory_tail_cannot_get_completion",()->{
+            String owner=naturalNoteOwner(BODY);
+            for(String unsupported:Arrays.asList(owner+"然后分享。",owner+"再新建第二条。",owner+"再打开携程。",owner.replace("不修改或删除已有记录","修改或删除已有记录"),owner.replace("再重新打开核对正文","不要重新打开"),naturalNoteOwner("牛奶然后支付订单"))){
+                BackgroundSession.Selection s=explicitOwner(unsupported,P);TaskAuthorization a=TaskAuthorization.parse(unsupported).forExecutionSelection(s);
+                TaskCompletionGate g=new TaskCompletionGate(TASK,unsupported,a,s);
+                check(!NotesOwnerIntent.parse(unsupported).supported&&TaskCompletionGate.UNKNOWN.equals(g.contract.kind)&&!g.notesCreateWorkflowRequested(a.bind(TASK).frame())&&!g.verified(null),"no implicit creation or completed proof from partial parsing");
+            }
+        });
+        test("natural_note_complete_contract_still_requires_ordered_actual_evidence",()->{
+            String owner=naturalNoteOwner(BODY);TaskCompletionGate g=new TaskCompletionGate(TASK,owner,TaskAuthorization.parse(owner));
+            g.bindInstalled(new NotesCompletionEvidence.Installed(P,10382,Collections.singletonMap("base",H)));
+            Frame e=launched(g);check(!g.verified(e),"new form cannot treat one launch/body read as saved and reopened");
+            Frame list=listing(),reopened=editor();
+            g.action(2,id(2),action(e,"back",null,null),true,true,false,e,list,null);
+            check(!g.verified(list),"list alone cannot complete");
+            g.action(3,id(3),action(list,"click",null,"n0"),true,true,false,list,reopened,null);
+            check(g.verified(reopened),"only the existing complete save/list/same-item/body chain qualifies");
+        });
+    }
+
     public static void main(String[] args)throws Exception{
         output=Paths.get(args[0]);Files.createDirectories(output);QualificationScopeHostTest.output=output;
-        pureCases();test("bridge_clears_whitespace_masked_truncated_child",()->bridgeCase());
+        naturalOwnerCases();
+        pureCases();receiptCases();test("bridge_clears_whitespace_masked_truncated_child",()->bridgeCase());
+        test("actual_controller_complete_natural_note_contract",()->controllerCase("complete",naturalNoteOwner(BODY),true,2));
         test("actual_controller_first_done_recovers_and_real_note_chain_completes",()->controllerCase("complete",OWNER,true,2));
         test("actual_controller_external_window_detour_recovers_only_after_same_item_click",()->controllerCase("detour",OWNER,true,5));
         test("actual_controller_draft_only_done_remains_partial_once",()->controllerCase("draft",DRAFT_OWNER,false,3));
@@ -260,6 +448,7 @@ public final class TaskCompletionGateHostTest {
         test("actual_controller_cancel_after_rejection_stops_without_effect",()->controllerCase("cancel","读出当前页面的标题。",false,2));
         test("actual_controller_installed_identity_rechecked_after_close",()->controllerCase("close_identity_changed",OWNER,false,2));
         test("actual_controller_bad_native_close_receipt_cannot_complete",()->controllerCase("close_invalid_receipt",OWNER,false,2));
+        test("actual_controller_cancel_during_worker_teardown_cannot_complete",()->controllerCase("close_cancelled",OWNER,false,2));
         test("actual_controller_stop_during_final_identity_verify_cancels_workflow",()->controllerCase("close_stop_final_verify",OWNER,false,2));
         test("actual_controller_stop_during_final_identity_verify_cancels_model_done",()->controllerCase("detour_stop_final_verify",OWNER,false,5));
         test("actual_controller_stop_during_final_identity_verify_preserves_unknown_cleanup_block",()->controllerCase("close_stop_final_verify_unknown_cleanup",OWNER,false,2));

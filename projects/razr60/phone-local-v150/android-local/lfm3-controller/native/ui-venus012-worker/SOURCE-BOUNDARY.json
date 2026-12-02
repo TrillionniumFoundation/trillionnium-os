@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.ui-venus.geniex012-source-migration.v1",
+  "passed": true,
+  "baseline_source_generation_sha256": "4bd089e0d061ce1832fda00e764b28e282eb2a991c6037fa50d6f585f3543000",
+  "baseline_members_verified": 19,
+  "unchanged_members": [
+    "native/app-entry-guard.h",
+    "native/official-mobile.h",
+    "native/parent-death-guard.h",
+    "native/phase-timing.h",
+    "native/publish-appuid.inc",
+    "native/sha256-dispatch.h",
+    "native/vendor/llama/LICENSE",
+    "native/vendor/llama/ggml-alloc.h",
+    "native/vendor/llama/ggml-cpu.h",
+    "native/vendor/llama/ggml-opt.h",
+    "native/vendor/llama/gguf.h"
+  ],
+  "shared_sdk_headers_match": true,
+  "model_pair_unchanged": true,
+  "only_declared_abi_migration": true,
+  "phone_contacted": false
+}

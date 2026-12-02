@@ -19,6 +19,10 @@ def prepare(source, output):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     files, _ = module.prepare(source, output)
+    contract_port = output / "org/trillionnium/hepta/local/MobiMindContract.java"
+    if contract_port in files:
+        if files.count(contract_port) != 1: raise RuntimeError("nonunique legacy contract type port")
+        files.remove(contract_port)  # The full actual MobiMindContract is appended below.
     package = source / "src/org/trillionnium/hepta/local"
     context = output / "android/content/Context.java"
     text = context.read_text().replace("private final java.io.File files;", "public int installedUid=10123;private final java.io.File files;")
@@ -29,7 +33,7 @@ def prepare(source, output):
     os = output / "android/system/Os.java"
     os.write_text(os.read_text().replace('r.st_uid=((Number)a.get("uid")).intValue();', "r.st_uid=10123;"))
     settings = output / "android/provider/Settings.java"
-    settings.write_text(settings.read_text().replace("public static int getInt(Object resolver,String key)", "public static int getInt(Object resolver,String key,int fallback){return boot;}public static int getInt(Object resolver,String key)"))
+    assert settings.read_text().count("public static int getInt(Object resolver,String key,int fallback){return boot;}")==1
     handler = output / "android/os/Handler.java"
     handler.write_text("package android.os;public final class Handler {public Handler(Looper looper){}public boolean post(Runnable value){value.run();return true;}}\n")
     files.append(handler)
@@ -45,9 +49,12 @@ final class LocalProbeApplication {
     pieces = {
         "run_handle": section(engine, "    public static final class RunHandle {", "    /** Retains the existing process-wide slot"),
         "external_lease": section(engine, "    /** Shares the existing single-model slot", "    /** An aggregate startup barrier"),
+        "process_admission": section(engine, "    private void claimProcess(", "    public Result lastResult()"),
+        "runtime_generation": section(engine, "    static final class RuntimeGeneration {", "    private volatile RuntimeGeneration runtime;"),
+        "captured_cancellation": section(engine, "    public void cancelActive() {", "    JSONObject cancellationEvidence()"),
     }
     declarations = []
-    for prefix in ("    private static final AtomicReference<RunHandle> PROCESS_ACTIVE", "    private final AtomicReference<RunHandle> active", "    private final AtomicBoolean closed", "    public boolean isBusy()", "    public void cancelActive()"):
+    for prefix in ("    private static final AtomicReference<RunHandle> PROCESS_ACTIVE", "    private static final TaskCancellationQueue ACTIVE_CANCELLATION", "    private static final Object PROCESS_ADMISSION", "    private final AtomicReference<RunHandle> active", "    private final AtomicBoolean closed", "    private volatile TaskCancellationQueue.Ticket lastCancellation", "    private volatile RuntimeGeneration runtime;", "    private volatile boolean settingsBlocked;"):
         matches = [line for line in engine.splitlines() if line.startswith(prefix)]
         if len(matches) != 1:
             raise RuntimeError("nonunique declaration: " + prefix)
@@ -56,17 +63,26 @@ final class LocalProbeApplication {
 import java.util.UUID;import java.util.concurrent.atomic.*;
 final class LocalModelEngine implements AutoCloseable {
  private final android.content.Context context;
- LocalModelEngine(android.content.Context context){this.context=context;}
+ LocalModelEngine(android.content.Context context){this.context=context;runtime=new RuntimeGeneration(LocalRuntimeConfig.defaults(),null,new ModelFileVerifier(),null);}
+ private static final class RuntimeConfigTransaction {static final class Snapshot{}}
 ''' + "\n".join(declarations) + "\n" + "\n".join(pieces.values()) + '''
- static void fixtureReset(){PROCESS_ACTIVE.set(null);}
+ static void fixtureReset(){if(ACTIVE_CANCELLATION.pending())throw new AssertionError("real cancellation worker still active");PROCESS_ACTIVE.set(null);}
  public void close(){closed.set(true);cancelActive();}
 }
 '''
     generated = output / "org/trillionnium/hepta/local/LocalModelEngine.java"
     generated.write_text(rendered)
-    files += [generated, *[package / (name + ".java") for name in ("BackgroundPermissionPreparation", "BackgroundPermissionSession", "MobiMindContract", "MobiMindPins", "OwnedWorkerCancellation")]]
+    files += [generated, *[package / (name + ".java") for name in ("BackgroundPermissionPreparation", "BackgroundPermissionSession", "MobiMindContract", "MobiMindPins", "OwnedWorkerCancellation", "LocalRuntimeConfig", "ModelProfile", "ModelFileVerifier")]]
+    cancellation = package / "TaskCancellationQueue.java"
+    if cancellation not in files:
+        files.append(cancellation)
     record = {"schema": "hepta.permission-session-host-extraction.v1", "actual_classes": ["BackgroundPermissionSession", "BackgroundPermissionPreparation", "MobiMindPrivateFiles"],
               "actual_engine_parts": {name: hashlib.sha256(value.encode()).hexdigest() for name, value in pieces.items()},
+              "production_engine_sha256": hashlib.sha256(engine.encode()).hexdigest(),
+              "production_declaration_sha256": hashlib.sha256(("\n".join(declarations) + "\n").encode()).hexdigest(),
+              "task_cancellation_queue_sha256": hashlib.sha256(cancellation.read_bytes()).hexdigest(),
+              "cancellation_boundary": "Unchanged process-wide TaskCancellationQueue with exact Engine admission and captured cancellation; host tests await real ticket drain before resetting their process fixture",
+              "runtime_boundary": "Exact RuntimeGeneration and config/profile/verifier; opaque snapshot and default constructor are normal model IO fixtures. Original permission assertions unchanged.",
               "android_io_fake": True, "process_launch_fake": True, "phone_tested": False, "real_fsync_or_magisk_tested": False}
     (output / "PERMISSION-EXTRACTION.json").write_text(json.dumps(record, indent=2) + "\n")
     return files, record

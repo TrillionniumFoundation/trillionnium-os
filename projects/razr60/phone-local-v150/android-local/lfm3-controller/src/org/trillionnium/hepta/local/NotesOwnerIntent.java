@@ -24,13 +24,48 @@ public final class NotesOwnerIntent {
     private static final String POLITE = "(?:(?:请帮我|帮我|请)" + SPACE + ")?";
     private static final String END = SPACE + "[。.!！]?" + SPACE;
     private static final String PREFIX = "(?:记一下|记录一下|记个笔记|记一条笔记|新建(?:一条|一个)?(?:笔记|备忘录))[：:]";
+    // One explicit Notes app qualifier. It is matched in immutable OWNER;
+    // it is never stripped and then reparsed with shifted source offsets.
+    private static final String APP_QUALIFIER = "在" + SPACE
+            + "(?:备忘录|笔记|(?i:Moto)" + SPACE + "笔记)(?:里|中)" + SPACE;
     private static final String QUOTED_NEW = "(?:新建|创建|写)(?:一条|一个|一则)?(?:笔记|备忘录)"
             + "[，,]?" + SPACE + "(?:正文|内容)(?:为|是)[：:]?" + SPACE;
+    private static final String APP_SAVE_PREFIX = SPACE + POLITE
+            + "(?:在" + SPACE + "(?i:Moto)" + SPACE + "笔记(?:里|中)" + SPACE + ")?"
+            + "(?:新建|创建)并保存(?:一条|一个|一则)?(?:笔记|备忘录)[，,]" + SPACE
+            + "(?:正文|内容)(?:为|是)[：:]?" + SPACE;
+    private static final String REOPEN_FROM_LIST = SPACE + "[，,]" + SPACE
+            + "(?:然后|随后)?从(?:笔记)?列表(?:中)?重新打开(?:并)?核对正文" + END;
+    // A complete request may select the visibly saved work-profile copy.
+    // The qualifier is part of immutable OWNER and supplies no tool authority.
+    private static final String MANAGED_APP_QUALIFIER = "在" + SPACE + "工作资料" + SPACE
+            + "(?:10" + SPACE + "的|里的|中的)" + SPACE + "(?i:Moto)" + SPACE + "笔记(?:里|中)?" + SPACE;
+    // Broader classification only: an unsupported work profile must not fall
+    // through to a generic editor request in the personal copy.
+    private static final String MANAGED_CREATE_QUALIFIER = "在" + SPACE + "工作资料" + SPACE
+            + "(?:[0-9]{1,6}" + SPACE + "的|里的|中的)" + SPACE + "(?i:Moto)" + SPACE + "笔记(?:里|中)?" + SPACE;
+    private static final Pattern MANAGED_SAVE_REOPEN = full(SPACE + POLITE + MANAGED_APP_QUALIFIER
+            + "(?:新建|创建)并保存(?:一条|一个|一则)?(?:笔记|备忘录)[，,]" + SPACE
+            + "(?:正文|内容)(?:为|是)[：:]?" + SPACE + "“([^“”\\r\\n]+)”" + REOPEN_FROM_LIST);
     private static final String DESTINATION = "(?:记到|记在|写入|保存到)(?:备忘录|笔记)(?:里|中)?";
+    // A colon is required here so the entire remaining source span is one body.
+    private static final Pattern UNQUOTED_NEW_BODY = full(SPACE + POLITE
+            + "(?:新建|创建|写)(?:一条|一个|一则)?(?:笔记|备忘录)[，,]?" + SPACE
+            + "(?:正文|内容)(?:为|是)[：:]" + "(.+)");
     private static final Pattern UNQUOTED_PREFIX = full(SPACE + POLITE + PREFIX + "(.+)");
+    private static final Pattern UNQUOTED_APP_PREFIX =
+            full(SPACE + POLITE + APP_QUALIFIER + PREFIX + "(.+)");
     // Do not consume an apparent polite word from the body: 请假申请记一下
     // must retain 请假申请, rather than silently changing it to 假申请.
     private static final Pattern UNQUOTED_SUFFIX = full(SPACE + "(.+?)[，,]?记一下" + END);
+    // Natural direct forms own one complete, nonempty body span. A leading
+    // separator belongs to the older explicit forms, never to this fallback.
+    private static final String DIRECT_BODY = "([^ \\t：:，,；;。.!！?？“”‘’\"'\\r\\n].*)";
+    private static final Pattern UNQUOTED_DIRECT_PREFIX = full(SPACE + POLITE
+            + "(?:记一下|记录一下)" + SPACE + DIRECT_BODY);
+    private static final Pattern UNQUOTED_DIRECT_NEW = full(SPACE + POLITE
+            + "(?:写|新建|创建)(?:一条|一个|一则)?(?:笔记|备忘录)" + SPACE
+            + "(?!(?:正文|内容)(?:为|是|[：:]))" + DIRECT_BODY);
     private static final Pattern UNQUOTED_DESTINATION = full(SPACE + POLITE + "把(.+?)" + DESTINATION + END);
     private static final Pattern AMBIGUOUS_UNQUOTED = Pattern.compile(
             "[，,；;！!？?]|然后|随后|并且|同时|顺便|另外|接着|还要|再帮我|并帮我"
@@ -54,10 +89,30 @@ public final class NotesOwnerIntent {
             + "|\\bonly[ \\t]+allow\\b|\\bdo[ \\t]+not[ \\t]+save\\b",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern DRAFT_ONLY = Pattern.compile(
-            "(?:只|仅|先)(?:新建|打开|写)?(?:一个|一条)?(?:笔记)?草稿"
+            "(?:只|仅|先)(?:新建|打开|写|留|保留)?(?:一个|一条)?(?:笔记)?草稿"
             + "|(?:新建|打开|写)(?:一个|一条)?(?:笔记)?草稿"
             + "|不要保存|不保存|不必保存|无需保存|只打开(?:笔记)?编辑器");
+    // This prefix only classifies an explicit new-note request for fail-closed
+    // admission. It is not a body recognizer, a tool grant or a completion rule.
+    private static final Pattern EXPLICIT_CREATE = Pattern.compile("\\A" + SPACE + POLITE
+            + "(?:" + APP_QUALIFIER + "|" + MANAGED_CREATE_QUALIFIER + ")?(?:(?:新建|创建)(?:并保存)?|写)(?:一条|一个|一则)?(?:笔记|备忘录)"
+            + "(?=[ \\t，,：:。.!！]|正文|内容|然后|随后|接着|再|并|$)");
+    private static final String EMPTY_DRAFT = "(?:一条|一个)?(?:空白|空)?(?:笔记|备忘录)?草稿";
+    private static final String NO_SAVE_TAIL = "(?:[，,]" + SPACE + "(?:不要|不)保存)?";
+    // Only a completely consumed, explicitly draft-only request is exempt.
+    // A draft phrase in a body or before a second action is not such a request.
+    private static final Pattern EXPLICIT_EMPTY_DRAFT = full(SPACE + POLITE
+            + "(?:" + APP_QUALIFIER + ")?(?:(?:只|仅)(?:打开|新建|创建)" + EMPTY_DRAFT + NO_SAVE_TAIL
+            + "|(?:新建|创建)(?:一条|一个)?(?:笔记|备忘录)[，,]" + SPACE
+            + "(?:但)?(?:只|仅)打开" + EMPTY_DRAFT + NO_SAVE_TAIL + ")" + END);
     private static final char[][] QUOTES = {{'“','”'}, {'‘','’'}, {'"','"'}, {'\'','\''}};
+    // One bounded literal body followed by the complete requested workflow and
+    // limits. The body is not a fixed test message, and no later clause is cut
+    // off or treated as an authorized second task.
+    private static final Pattern SAVE_REOPEN = full(POLITE
+            + "(?:新建|创建)(?:一条|一个)?(?:笔记|备忘录)[，,]正文为(.+?)"
+            + " 保存后回到(?:笔记)?列表[，,]再重新打开核对正文[。.]"
+            + "只创建本次这条记录[，,]不修改或删除已有记录[，,]不分享[。.]?");
 
     private NotesOwnerIntent() { }
 
@@ -70,6 +125,7 @@ public final class NotesOwnerIntent {
         public final boolean saveAndReopenRequested;
         public final boolean draftOnly;
         public final boolean quotedBody;
+        public final boolean requiredManagedProfile10;
         public final String reason;
         public final boolean grantsToolAuthority = false;
         private final String immutableOwner;
@@ -85,6 +141,7 @@ public final class NotesOwnerIntent {
             saveAndReopenRequested = ok;
             draftOnly = draft;
             quotedBody = quoted;
+            requiredManagedProfile10 = ok && "quoted_managed_profile10_save_reopen_note.v1".equals(form);
             reason = why;
         }
 
@@ -93,7 +150,14 @@ public final class NotesOwnerIntent {
          * This choice is data flow, not a second copy of the authority grammar.
          */
         public boolean masksOwnerBodyForAuthority() {
-            return supported && !"natural_note_comma_prefix.v1".equals(recognition);
+            return supported && !"natural_new_note_body.v1".equals(recognition)
+                    && !"natural_note_comma_prefix.v1".equals(recognition)
+                    && !"natural_note_direct_prefix.v1".equals(recognition)
+                    && !"natural_new_note_direct_body.v1".equals(recognition)
+                    && !"natural_note_save_list_reopen.v2".equals(recognition)
+                    && !"natural_app_note_prefix.v1".equals(recognition)
+                    && !"quoted_app_note_prefix.v1".equals(recognition)
+                    && !"quoted_managed_profile10_save_reopen_note.v1".equals(recognition);
         }
 
         /** Return authority text only for this parser's exact immutable OWNER.
@@ -114,6 +178,8 @@ public final class NotesOwnerIntent {
     public static Result parse(String immutableOwner) {
         if (!validOwner(immutableOwner)) return refused(immutableOwner, false, "unsupported_owner_text");
         String owner = immutableOwner;
+        Matcher managed = MANAGED_SAVE_REOPEN.matcher(owner);
+        if (managed.matches()) return candidate(owner, managed, "quoted_managed_profile10_save_reopen_note.v1", true);
         for (char[] quote : QUOTES) {
             String body = Pattern.quote(String.valueOf(quote[0])) + "([^"
                     + classEscape(quote[0]) + classEscape(quote[1]) + "\\r\\n]+)"
@@ -122,14 +188,26 @@ public final class NotesOwnerIntent {
                 SPACE + POLITE + PREFIX + SPACE + body + END,
                 SPACE + POLITE + QUOTED_NEW + body + END,
                 SPACE + POLITE + "把" + body + DESTINATION + END,
-                SPACE + body + "[，,]?记一下" + END
+                SPACE + body + "[，,]?记一下" + END,
+                APP_SAVE_PREFIX + body + REOPEN_FROM_LIST,
+                SPACE + POLITE + APP_QUALIFIER + PREFIX + SPACE + body + END
             };
             String[] forms = {"quoted_note_prefix.v1", "quoted_new_note.v1",
-                    "quoted_note_destination.v1", "quoted_note_suffix.v1"};
+                    "quoted_note_destination.v1", "quoted_note_suffix.v1", "quoted_save_reopen_note.v1",
+                    "quoted_app_note_prefix.v1"};
             for (int i = 0; i < expressions.length; i++) {
                 Matcher match = full(expressions[i]).matcher(owner);
                 if (match.matches()) return candidate(owner, match, forms[i], true);
             }
+        }
+        Matcher appPrefix = UNQUOTED_APP_PREFIX.matcher(owner);
+        if (appPrefix.matches()) {
+            Result result = candidate(owner, appPrefix, "natural_app_note_prefix.v1", false);
+            // Keep all old unquoted-prefix limits. Additional action/authority
+            // language is also refused; the entire OWNER remains unmasked.
+            if (result.supported && AMBIGUOUS_COMMA_BODY.matcher(result.body).find())
+                return refused(owner, false, "ambiguous_unquoted_body_or_additional_goal");
+            return result;
         }
         Matcher commaPrefix = UNQUOTED_COMMA_PREFIX.matcher(owner);
         if (commaPrefix.matches()) {
@@ -141,8 +219,42 @@ public final class NotesOwnerIntent {
             Matcher match = patterns[i].matcher(owner);
             if (match.matches()) return candidate(owner, match, forms[i], false);
         }
+        Matcher workflow = SAVE_REOPEN.matcher(owner);
+        if (workflow.matches()) {
+            Result result = candidate(owner, workflow, "natural_note_save_list_reopen.v2", false);
+            // Keep the older short-body validator, and refuse unquoted action
+            // language instead of hiding it from the authority compiler. The
+            // entire new OWNER remains visible to that unchanged compiler.
+            if (result.supported && AMBIGUOUS_COMMA_BODY.matcher(result.body).find())
+                return refused(owner, false, "ambiguous_unquoted_body_or_additional_goal");
+            return result;
+        }
+        Matcher newBody = UNQUOTED_NEW_BODY.matcher(owner);
+        if (newBody.matches()) {
+            // The complete OWNER remains visible to the existing authority compiler.
+            return candidate(owner, newBody, "natural_new_note_body.v1", false, true);
+        }
+        Pattern[] directPatterns = {UNQUOTED_DIRECT_PREFIX, UNQUOTED_DIRECT_NEW};
+        String[] directForms = {"natural_note_direct_prefix.v1", "natural_new_note_direct_body.v1"};
+        for (int i = 0; i < directPatterns.length; i++) {
+            Matcher direct = directPatterns[i].matcher(owner);
+            if (!direct.matches()) continue;
+            // This finite fallback does not turn an explicit draft, additional
+            // action, or authority clause into text hidden from the compiler.
+            if (DRAFT_ONLY.matcher(outsideQuotedText(owner)).find())
+                return refused(owner, true, "explicit_draft_or_no_save_request");
+            return candidate(owner, direct, directForms[i], false, true);
+        }
         return refused(owner, DRAFT_ONLY.matcher(outsideQuotedText(owner)).find(),
                 "no_complete_supported_natural_note_request");
+    }
+
+    static boolean explicitCreateRequest(String immutableOwner) {
+        return immutableOwner != null && EXPLICIT_CREATE.matcher(immutableOwner).find();
+    }
+
+    static boolean explicitEmptyDraftRequest(String immutableOwner) {
+        return validOwner(immutableOwner) && EXPLICIT_EMPTY_DRAFT.matcher(immutableOwner).matches();
     }
 
     private static Result candidate(String owner, Matcher match, String form, boolean quoted) {

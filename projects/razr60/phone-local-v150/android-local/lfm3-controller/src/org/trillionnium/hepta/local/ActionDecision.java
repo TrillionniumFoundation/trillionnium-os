@@ -16,6 +16,9 @@ import java.util.regex.Pattern;
 public final class ActionDecision {
     public static final String IME_ACTION_SCHEMA="hepta.observed-action-gbnf.v5-ime-enter";
     public static final String FIXED_INTENT_ACTION_SCHEMA="hepta.observed-action-gbnf.v6-fixed-intents";
+    /** Read-only result protocol. A partial result never proves the complete OWNER goal. */
+    public static final String OBSERVED_FACT_ACTION_SCHEMA="hepta.observed-action-gbnf.v7-page-fact";
+    public static final String OBSERVED_FACT_SUMMARY="Current-page observation only; complete OWNER goal unverified.";
     /** Internal typed requests never enter the model JSON parser or its grammar. */
     static final String TOOL_CHILD_SCHEMA="hepta.internal-tool-child.v1";
     interface ToolChildOrigin {
@@ -41,6 +44,7 @@ public final class ActionDecision {
     public final String summary;
     public final String reason;
     public final String query;
+    public final String observedField,observedValue;
     public final int x;
     public final int y;
     public final int durationMs;
@@ -56,6 +60,13 @@ public final class ActionDecision {
     private ActionDecision(String action,String observationId,String packageName,String appLabel,String actionSchema,
                            String nodeId,String nodeLabel,String text,String direction,String status,
                            String summary,String reason,int x,int y,int durationMs,String query,int offset,ToolChildOrigin origin) {
+        this(action,observationId,packageName,appLabel,actionSchema,nodeId,nodeLabel,text,direction,status,
+                summary,reason,x,y,durationMs,query,offset,origin,null,null);
+    }
+    private ActionDecision(String action,String observationId,String packageName,String appLabel,String actionSchema,
+                           String nodeId,String nodeLabel,String text,String direction,String status,
+                           String summary,String reason,int x,int y,int durationMs,String query,int offset,ToolChildOrigin origin,
+                           String observedField,String observedValue) {
         this.action = action;
         this.observationId = observationId;
         this.packageName = packageName;
@@ -74,6 +85,7 @@ public final class ActionDecision {
         this.query = query;
         this.offset = offset;
         this.toolChildOrigin=origin;
+        this.observedField=observedField;this.observedValue=observedValue;
     }
 
     /** A capability supplied by the controller's already-authorized parent tool,
@@ -104,9 +116,10 @@ public final class ActionDecision {
 
     /** The caller selects an explicit protocol; older or unknown node schemas are not inferred. */
     public static ActionDecision parse(String raw, String schema) throws InvalidActionException {
+        boolean observedFact = OBSERVED_FACT_ACTION_SCHEMA.equals(schema);
         boolean fixedIntents = FIXED_INTENT_ACTION_SCHEMA.equals(schema);
         boolean imeProtocol = fixedIntents || IME_ACTION_SCHEMA.equals(schema);
-        boolean appLabeled = imeProtocol || ObservedAppLabels.ACTION_SCHEMA.equals(schema);
+        boolean appLabeled = observedFact || imeProtocol || ObservedAppLabels.ACTION_SCHEMA.equals(schema);
         require(appLabeled || ObservedTargetLabels.ACTION_SCHEMA.equals(schema), "Unknown action schema");
         require(raw != null && !raw.isEmpty(), "Empty model output");
         require(raw.length() <= MAX_JSON_UTF8_BYTES, "Model output exceeds size bound");
@@ -114,6 +127,7 @@ public final class ActionDecision {
         require(utf8Bytes(raw) <= MAX_JSON_UTF8_BYTES, "Model output exceeds 16384 UTF-8 bytes");
         Map<String, Object> fields = new JsonParser(raw).readObject();
         String action = string(fields, "action");
+        require(!observedFact||oneOf(action,"done","wait"),"Page-fact protocol has no input or navigation action");
         String observationId = string(fields, "observation_id");
         require(OBSERVATION_ID.matcher(observationId).matches(), "Invalid observation_id");
         String packageName = string(fields, "package");
@@ -128,6 +142,7 @@ public final class ActionDecision {
         String direction = null;
         String status = null;
         String summary = null;
+        String observedField = null,observedValue = null;
         int x = -1;
         int y = -1;
         int durationMs = -1;
@@ -200,18 +215,28 @@ public final class ActionDecision {
                 durationMs = integer(fields, "duration_ms", 100, 2000);
                 break;
             case "done":
-                requireFields(fields, "package", "status", "summary");
+                if(observedFact&&fields.containsKey("observed_field")){
+                    requireFields(fields,"package","status","summary","node_label","node_id","observed_field","observed_value");
+                    nodeLabel=nodeLabel(fields);nodeId=node(fields);
+                    observedField=string(fields,"observed_field");observedValue=string(fields,"observed_value");
+                    require(oneOf(observedField,"text","description"),"Unsupported observed field");
+                    require(!observedValue.isEmpty()&&observedValue.length()<=96&&observedValue.indexOf('\0')<0,
+                            "Observed value must be one nonempty retained field within 96 UTF-16 units");
+                }else requireFields(fields, "package", "status", "summary");
                 status = string(fields, "status");
                 require(oneOf(status, "success", "partial", "failure"), "Invalid done status");
+                require(!observedFact||oneOf(status,"partial","failure"),"Page-fact result cannot claim business success");
                 summary = string(fields, "summary");
                 require(!summary.isEmpty() && codePoints(summary) <= 1024,
                         "summary must contain 1..1024 characters");
+                require(observedField==null||"partial".equals(status)&&OBSERVED_FACT_SUMMARY.equals(summary),
+                        "Observed fields require the explicit observation-only partial result");
                 break;
             default:
                 throw new InvalidActionException("Unsupported action");
         }
         return new ActionDecision(action, observationId, packageName, appLabel, schema, nodeId, nodeLabel, text,
-                direction, status, summary, reason, x, y, durationMs, query, offset);
+                direction, status, summary, reason, x, y, durationMs, query, offset,null,observedField,observedValue);
     }
 
     public static String schemaGuide() {
@@ -244,6 +269,11 @@ public final class ActionDecision {
     }
 
     public static String schemaGuide(String schema) throws InvalidActionException {
+        if(OBSERVED_FACT_ACTION_SCHEMA.equals(schema))return "Return one strict flat JSON object. Only wait or done is permitted. "
+                +"Every action copies the current observation_id and package. wait has duration_ms 100..2000. "
+                +"A plain done has status partial or failure and summary. To report one current-page fact, use done, status partial, "
+                +"summary exactly "+OBSERVED_FACT_SUMMARY+", and copy the supplied node_label,node_id,observed_field,observed_value tuple. "
+                +"No input, navigation, business success, invented field, rewritten value, duplicate key or extra field is allowed.";
         require(ObservedTargetLabels.ACTION_SCHEMA.equals(schema) || ObservedAppLabels.ACTION_SCHEMA.equals(schema) || IME_ACTION_SCHEMA.equals(schema) || FIXED_INTENT_ACTION_SCHEMA.equals(schema), "Unknown action schema");
         if (ObservedTargetLabels.ACTION_SCHEMA.equals(schema)) return schemaGuide();
         String guide=schemaGuide().replace("open: no additional fields; ",
@@ -374,6 +404,13 @@ public final class ActionDecision {
         if (!condition) {
             throw new InvalidActionException(message);
         }
+    }
+
+    /** Shared strict flat decoding for a separate explicitly selected protocol. This never constructs an old action. */
+    static Map<String,Object> strictFields(String raw)throws InvalidActionException{
+        require(raw!=null&&!raw.isEmpty()&&raw.length()<=MAX_JSON_UTF8_BYTES,"Empty or oversized model output");
+        validateUnicode(raw);require(utf8Bytes(raw)<=MAX_JSON_UTF8_BYTES,"Model output exceeds 16384 UTF-8 bytes");
+        return new JsonParser(raw).readObject();
     }
 
     /** Only JSON strings and canonical integral tokens are admitted as values. */

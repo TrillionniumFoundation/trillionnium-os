@@ -1,0 +1,580 @@
+package org.trillionnium.hepta.background;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** Bounded pre-release retirement. The port has no launch, input, numeric task
+ * removal, root deletion or force-stop operation. A return is never absence. */
+final class PublicPersonalNotesRetirement {
+    interface Port {
+        Sample read() throws Exception;
+        default Sample readAfter(Effect effect) throws Exception{return read();}
+        void remove(Effect effect) throws Exception;
+        long now();
+        void awaitRead() throws Exception;
+    }
+    static final class Sample {
+        final PublicPersonalNotesCustody.Frame frame;
+        final PublicOwnGroupPhysicalFence.RecentCensus recents;
+        final History history;
+        final Map<Integer,BackgroundOwnedSingleTask.Task> actualTasks;
+        final Map<Integer,String> physical;
+        final long begin,end;
+        Sample(PublicPersonalNotesCustody.Frame frame,String rawRecents,
+                Map<Integer,BackgroundOwnedSingleTask.Task> actualTasks,Map<Integer,String> physical,long begin,long end,
+                int ownedDisplay,int ownedUid){
+            need(ownedDisplay>1&&ownedUid>=10000&&frame!=null&&actualTasks!=null&&physical!=null&&physical.size()==2
+                    &&physical.containsKey(0)&&physical.containsKey(1)&&begin>=0&&end>=begin&&end-begin<=1500
+                    &&frame.begin>=begin&&frame.end<=end,"NOTES_RETIREMENT_SAMPLE_INCOMPLETE");
+            for(String hash:physical.values())need(ProfileIdentity.hash(hash),"NOTES_RETIREMENT_PHYSICAL_INCOMPLETE");
+            need(actualTasks.size()<=ProfileTaskPolicy.MAX_LEAVES+ProfileTaskPolicy.MAX_ROOTS
+                    &&actualTasks.keySet().containsAll(frame.global.allIds),"NOTES_RETIREMENT_ACTUAL_UID_CENSUS_INCOMPLETE");
+            Set<Object> tokens=new LinkedHashSet<Object>();
+            for(Map.Entry<Integer,BackgroundOwnedSingleTask.Task> entry:actualTasks.entrySet()){
+                BackgroundOwnedSingleTask.Task task=entry.getValue();
+                need(task!=null&&task.id==entry.getKey()&&task.token!=null&&tokens.add(task.token)&&task.uid>=0&&task.user>=0&&task.display>=0,
+                        "NOTES_RETIREMENT_ACTUAL_TASK_INVALID");
+                ProfileTaskPolicy.Leaf leaf=frame.global.leaves.get(task.id);
+                if(leaf!=null)need(leaf.display==task.display&&leaf.user==task.user,"NOTES_RETIREMENT_LEAF_LOCATION_CHANGED");
+            }
+            Set<Integer> traversed=new LinkedHashSet<Integer>();
+            for(ProfileTaskPolicy.Root root:frame.global.roots){
+                BackgroundOwnedSingleTask.Task actual=actualTasks.get(root.id);
+                need(actual!=null&&actual.parent<0&&actual.display==root.display&&actual.user==root.user,
+                        "NOTES_RETIREMENT_ACTUAL_ROOT_LOCATION");traversed.add(root.id);
+            }
+            for(ProfileTaskPolicy.Leaf leaf:frame.global.leaves.values()){
+                BackgroundOwnedSingleTask.Task node=actualTasks.get(leaf.id);Set<Integer> chain=new LinkedHashSet<Integer>();
+                if(ordinaryForeignRootMember(frame.global,actualTasks,leaf,ownedDisplay,ownedUid)){
+                    traversed.add(node.id);traversed.add(leaf.parent);continue;
+                }
+                while(node.id!=leaf.parent){
+                    need(chain.size()<8&&chain.add(node.id)&&node.parent>0&&node.display==leaf.display,
+                            "NOTES_RETIREMENT_ACTUAL_ANCESTRY");traversed.add(node.id);node=actualTasks.get(node.parent);
+                    need(node!=null,"NOTES_RETIREMENT_ACTUAL_ANCESTOR_MISSING");
+                }
+                traversed.add(node.id);
+            }
+            need(traversed.equals(actualTasks.keySet()),"NOTES_RETIREMENT_UNCLASSIFIED_ACTUAL_TASK");
+            this.frame=frame;history=new History(rawRecents,begin,end);recents=history.census;
+            this.actualTasks=Collections.unmodifiableMap(new LinkedHashMap<Integer,BackgroundOwnedSingleTask.Task>(actualTasks));
+            this.physical=Collections.unmodifiableMap(new LinkedHashMap<Integer,String>(physical));this.begin=begin;this.end=end;
+        }
+        boolean contains(int id){return frame.global.allIds.contains(id)||recents.allIds.contains(id);}
+    }
+    /** Constructed only by this coordinator. The adapter must submit a complete
+     * new final read before entering the original custodian's single-use bit. */
+    static final class Effect {
+        private final PublicPersonalNotesRetirement owner;
+        private final PublicPersonalNotesCustody.TokenEntry entry;
+        private boolean callReturned;
+        private PendingRead pending;
+        private Sample absentBeforeCall;
+        private Effect(PublicPersonalNotesRetirement owner,PublicPersonalNotesCustody.TokenEntry entry){this.owner=owner;this.entry=entry;}
+        Object token(){return entry.token();}
+        int id(){return entry.id();}
+        void beforeCall(Sample actual,long now){owner.verify(actual,now,true);entry.beforeCall(actual.frame,actual.recents,now);}
+        void returned(){entry.returned();callReturned=true;owner.lastReturnedEffect=this;}
+        Sample finalRead(Port port)throws Exception{
+            return owner.lastReturnedEffect==null?port.read():port.readAfter(owner.lastReturnedEffect);
+        }
+        boolean skipAbsent(Sample actual,long now){
+            if(actual.contains(id()))return false;
+            owner.verify(actual,now,true);absentBeforeCall=actual;return true;
+        }
+        PendingRead pendingRead(){
+            need(callReturned&&owner.plan!=null&&owner.plan.attempted(id()),"NOTES_RETIREMENT_RETURNED_EFFECT_REQUIRED");
+            if(pending==null)pending=new PendingRead(owner,this);
+            pending.active();return pending;
+        }
+    }
+    /** Private post-returned observation context. It can discard an inconsistent
+     * read of the exact retiring set, but cannot supply a Sample, an Effect,
+     * an absence count, a VD-release claim, or a new deadline. */
+    static final class PendingRead implements PublicPersonalNotesReader.RetirementRead {
+        private final PublicPersonalNotesRetirement owner;
+        private final Effect effect;
+        private Map<Integer,BackgroundOwnedSingleTask.Task> remaining;
+        private ProfileTaskPolicy.Snapshot priorGlobal;
+        private Map<Integer,List<List<?>>> priorOwnedGlobal;
+        private PendingRead(PublicPersonalNotesRetirement owner,Effect effect){
+            this.owner=owner;this.effect=effect;
+            need(owner.last!=null,"NOTES_RETIREMENT_PRIOR_SAMPLE_REQUIRED");
+            remaining=owned(owner.last.actualTasks);priorGlobal=owner.last.frame.global;
+            priorOwnedGlobal=ownedRows(priorGlobal);active();
+        }
+        private void active(){
+            need(effect.callReturned&&owner.started&&!owner.ready&&owner.plan!=null
+                    &&owner.plan.attempted(effect.id()),"NOTES_RETIREMENT_RETURNED_EFFECT_REQUIRED");
+            owner.plan.requirePendingRead(owner.port.now());
+        }
+        @Override public void requireScope(int display,int uid){
+            active();need(display==owner.plan.display&&uid==owner.plan.uid,"NOTES_RETIREMENT_PENDING_SCOPE");
+        }
+        private Map<Integer,BackgroundOwnedSingleTask.Task> owned(Map<Integer,BackgroundOwnedSingleTask.Task> all){
+            Map<Integer,BackgroundOwnedSingleTask.Task> out=new LinkedHashMap<Integer,BackgroundOwnedSingleTask.Task>();
+            for(Map.Entry<Integer,BackgroundOwnedSingleTask.Task> e:all.entrySet())if(owner.plan.ids.contains(e.getKey()))out.put(e.getKey(),e.getValue());
+            return out;
+        }
+        private Map<Integer,List<List<?>>> ownedRows(ProfileTaskPolicy.Snapshot global){
+            Map<Integer,List<List<?>>> out=new LinkedHashMap<Integer,List<List<?>>>();
+            for(List<?> row:global.excludingRoot(-1)){
+                int id=((Integer)row.get(0)).intValue();
+                if(owner.plan.ids.contains(id))out.computeIfAbsent(id,k->new ArrayList<List<?>>()).add(row);
+            }
+            return out;
+        }
+        private void globalFacts(ProfileTaskPolicy.Snapshot global){
+            need(global!=null&&owner.foreignGlobal(owner.baseline.frame.global).equals(owner.foreignGlobal(global)),
+                    "NOTES_RETIREMENT_FOREIGN_GLOBAL_CHANGED");
+            for(ProfileTaskPolicy.Root root:global.roots)if(owner.plan.ids.contains(root.id))
+                need(root.display==owner.plan.display&&root.user==0,"NOTES_RETIREMENT_PENDING_TASK_MIGRATED");
+            for(ProfileTaskPolicy.Leaf leaf:global.leaves.values())if(owner.plan.ids.contains(leaf.id)||owner.plan.ids.contains(leaf.parent))
+                need(leaf.id==leaf.parent&&owner.plan.ids.contains(leaf.id)&&leaf.display==owner.plan.display&&leaf.user==0,
+                        "NOTES_RETIREMENT_PENDING_TASK_MIGRATED");
+        }
+        private void monotoneGlobal(Map<Integer,List<List<?>>> next){
+            need(priorOwnedGlobal.keySet().containsAll(next.keySet()),"NOTES_RETIREMENT_PENDING_TASK_REAPPEARED");
+            for(Map.Entry<Integer,List<List<?>>> e:next.entrySet()){
+                List<List<?>> a=priorOwnedGlobal.get(e.getKey()),b=e.getValue();
+                need(a.size()==2&&b.size()==2&&a.get(0).size()==7&&b.get(0).size()==7
+                        &&a.get(1).size()==5&&b.get(1).size()==5,"NOTES_RETIREMENT_PENDING_GLOBAL_INCOMPLETE");
+                List<?> x=a.get(0),y=b.get(0),u=a.get(1),v=b.get(1);
+                for(int k:new int[]{0,1,2})need(Objects.equals(x.get(k),y.get(k)),"NOTES_RETIREMENT_PENDING_TASK_MIGRATED");
+                int before=((Integer)x.get(3)).intValue(),after=((Integer)y.get(3)).intValue();
+                need(after<=before&&(!((Boolean)y.get(4)).booleanValue()||((Boolean)x.get(4)).booleanValue()),
+                        "NOTES_RETIREMENT_PENDING_ACTIVITY_GREW");
+                for(int k:new int[]{0,1,2,4})need(Objects.equals(u.get(k),v.get(k)),"NOTES_RETIREMENT_PENDING_CHILD_CHANGED");
+                need(Objects.equals(v.get(0),v.get(1)),"NOTES_RETIREMENT_PENDING_NONLEAF");
+                if(after==before)need(Objects.equals(x.get(5),y.get(5))&&Objects.equals(x.get(6),y.get(6))
+                        &&Objects.equals(u.get(3),v.get(3)),"NOTES_RETIREMENT_PENDING_ACTIVITY_REPLACED");
+                else need((y.get(5)==null||notes((String)y.get(5)))&&(y.get(6)==null||notes((String)y.get(6)))
+                        &&(notes((String)v.get(3))||(after==0&&"unknown".equals(v.get(3)))),
+                        "NOTES_RETIREMENT_PENDING_COMPONENT_CHANGED");
+            }
+        }
+        void pair(BackgroundOwnedSingleTask.Task before,BackgroundOwnedSingleTask.Task after){
+            active();need(before!=null&&after!=null&&owner.plan.ids.contains(before.id)&&before.id==after.id
+                    &&PublicPersonalNotesCustody.sameTokenIdentity(owner.plan.tasks.get(before.id),before)
+                    &&PublicPersonalNotesCustody.sameTokenIdentity(before,after),
+                    "NOTES_RETIREMENT_PENDING_IDENTITY_CHANGED");
+            need(after.activities<=before.activities&&(!after.running||before.running)&&(!after.visible||before.visible),
+                    "NOTES_RETIREMENT_PENDING_ACTIVITY_GREW");
+            if(after.activities==before.activities)need(after.topUid==before.topUid&&Objects.equals(after.base,before.base)
+                    &&Objects.equals(after.top,before.top),"NOTES_RETIREMENT_PENDING_ACTIVITY_REPLACED");
+            need((after.uid==owner.plan.uid&&after.topUid==owner.plan.uid&&after.activities>0
+                    &&notes(after.intentComponent)&&notes(after.base)&&notes(after.real)&&(after.top==null||notes(after.top))
+                    &&(after.orig==null||notes(after.orig)))||PublicPersonalNotesCustody.emptyActivityLeaf(after,owner.plan.uid),
+                    "NOTES_RETIREMENT_PENDING_COMPONENT_CHANGED");
+        }
+        @Override public void observeCensus(ProfileTaskPolicy.Snapshot global,
+                Map<Integer,BackgroundOwnedSingleTask.Task> rows,String stage)throws Exception{
+            active();
+            try{
+                globalFacts(global);Map<Integer,List<List<?>>> nextGlobal=ownedRows(global);monotoneGlobal(nextGlobal);
+                need(nextGlobal.keySet().equals(rows.keySet())&&remaining.keySet().containsAll(rows.keySet()),
+                        "NOTES_RETIREMENT_PENDING_CENSUS_INCOMPLETE");
+                for(BackgroundOwnedSingleTask.Task row:rows.values())pair(remaining.get(row.id),row);
+                remaining=new LinkedHashMap<Integer,BackgroundOwnedSingleTask.Task>(rows);
+                priorOwnedGlobal=nextGlobal;priorGlobal=global;
+            }catch(RuntimeException error){throw refusal(error.getMessage(),stage,priorGlobal,global,rows);}
+        }
+        void actual(ProfileTaskPolicy.Snapshot global,Map<Integer,BackgroundOwnedSingleTask.Task> rows)throws Exception{
+            active();
+            try{owner.requireForeignActual(rows);}
+            catch(RuntimeException error){throw refusal(error.getMessage(),"actual_uid_and_binder",priorGlobal,global,owned(rows));}
+            observeCensus(global,owned(rows),"actual_global_and_uid");
+        }
+        boolean facts(List<PublicPersonalNotesCustody.Frame> frames,String rawRecents,
+                Map<Integer,String> physical,long begin,long end)throws Exception{
+            active();long now=owner.port.now();
+            need(begin>=owner.last.end&&end>=begin&&now>=end&&now-begin<=1500&&now<owner.deadline,
+                    "NOTES_RETIREMENT_DEADLINE_OR_STALE");
+            need(owner.baseline.physical.equals(physical),"NOTES_RETIREMENT_PHYSICAL_CHANGED");
+            need(frames!=null&&frames.size()==6,"NOTES_RETIREMENT_COMPLETE_BATCH_REQUIRED");
+            History history=new History(rawRecents,begin,end);
+            owner.baseline.history.requireSame(history,owner.plan.ids,owner.plan.uid,Math.max(1,(end-owner.baseline.begin+999)/1000+1));
+            boolean pending=false;
+            for(PublicPersonalNotesCustody.Frame frame:frames){
+                need(frame.begin>=begin&&frame.end<=end,"NOTES_RETIREMENT_FRAME_OUTSIDE_BATCH");globalFacts(frame.global);
+                pending|=owner.plan.verifyPendingRead(frame,history.census,now);
+            }
+            return pending;
+        }
+        PublicPersonalNotesReader.TaskInfoReadFailure refusal(String code,String stage,
+                ProfileTaskPolicy.Snapshot before,ProfileTaskPolicy.Snapshot after,
+                Map<Integer,BackgroundOwnedSingleTask.Task> actual){
+            Map<String,Object> evidence=new LinkedHashMap<String,Object>();
+            evidence.put("schema","hepta.notes-pending-retirement-read-refusal.v1");
+            evidence.put("classification","post_returned_read_not_a_cleanup_or_action_proof");
+            evidence.put("returned_effect_task_id",effect.id());evidence.put("effect_returned",effect.callReturned);
+            evidence.put("original_deadline_elapsed_ms",owner.deadline);
+            evidence.put("planned_owned_task_ids",new ArrayList<Integer>(owner.plan.ids));
+            evidence.put("before_task_ids",before==null?Collections.emptyList():new ArrayList<Integer>(before.allIds));
+            evidence.put("after_task_ids",after==null?Collections.emptyList():new ArrayList<Integer>(after.allIds));
+            evidence.put("differing_global_root_ids",differing(before,after));
+            List<Integer> changed=new ArrayList<Integer>();
+            Set<Integer> all=new LinkedHashSet<Integer>(remaining.keySet());if(actual!=null)all.addAll(actual.keySet());
+            for(int id:all)if(actual==null||!sameTask(remaining.get(id),actual.get(id)))changed.add(id);
+            evidence.put("differing_owned_actual_task_ids",changed);
+            evidence.put("diagnostics_grant_authority",false);
+            return new PublicPersonalNotesReader.TaskInfoReadFailure(code,stage,evidence);
+        }
+        private static List<Integer> differing(ProfileTaskPolicy.Snapshot before,ProfileTaskPolicy.Snapshot after){
+            Map<Integer,List<List<?>>> a=group(before),b=group(after);Set<Integer> ids=new LinkedHashSet<Integer>(a.keySet());ids.addAll(b.keySet());
+            List<Integer> out=new ArrayList<Integer>();for(int id:ids)if(!Objects.equals(a.get(id),b.get(id)))out.add(id);return out;
+        }
+        private static Map<Integer,List<List<?>>> group(ProfileTaskPolicy.Snapshot global){
+            Map<Integer,List<List<?>>> out=new LinkedHashMap<Integer,List<List<?>>>();
+            if(global!=null)for(List<?> row:global.excludingRoot(-1))
+                out.computeIfAbsent((Integer)row.get(0),k->new ArrayList<List<?>>()).add(row);
+            return out;
+        }
+    }
+    private final PublicPersonalNotesCustody custody;
+    private final Port port;
+    private final long deadline;
+    private PublicPersonalNotesCustody.TokenPlan plan;
+    private Sample baseline,last;
+    private boolean started,ready;
+    private Effect lastReturnedEffect;
+    PublicPersonalNotesRetirement(PublicPersonalNotesCustody custody,Port port,long deadline){
+        need(custody!=null&&port!=null&&deadline>0,"NOTES_RETIREMENT_BINDING");this.custody=custody;this.port=port;this.deadline=deadline;
+    }
+    void retire() throws Exception {
+        need(!started,"NOTES_RETIREMENT_REENTRY");started=true;
+        try{
+            baseline=port.read();fresh(baseline,port.now());
+            plan=custody.prepareTokenRetirement(baseline.frame,baseline.recents,port.now(),deadline);
+            verify(baseline,port.now(),false);
+            // Two independent complete samples precede the first possible effect.
+            Sample current=port.read();verify(current,port.now(),true);
+            for(int id:plan.ids){
+                if(!current.contains(id))continue;
+                need(current.frame.global.allIds.contains(id),"NOTES_RETIREMENT_DETACHED_RECENT_REQUIRES_MAINTENANCE");
+                Effect effect=new Effect(this,plan.entry(id));port.remove(effect);
+                if(effect.absentBeforeCall!=null){current=effect.absentBeforeCall;continue;}
+                need(plan.attempted(id),"NOTES_RETIREMENT_EFFECT_NOT_ENTERED");
+                int reads=0;
+                do{
+                    need(++reads<=32,"NOTES_RETIREMENT_PENDING_READ_BOUND");
+                    current=port.readAfter(effect);verify(current,port.now(),true);
+                    if(current.contains(id))port.awaitRead();
+                }while(current.contains(id));
+            }
+            plan.absent(current.frame,current.recents,port.now());
+            current=port.read();verify(current,port.now(),true);
+            plan.absent(current.frame,current.recents,port.now());ready=true;
+        }catch(Exception error){custody.unresolved(error.getMessage());throw error;}
+    }
+    void afterRelease(Sample sample,long now){
+        need(ready&&plan!=null,"NOTES_RETIREMENT_RELEASE_NOT_READY");
+        verify(sample,now,false);
+        for(int id:plan.ids)need(!sample.contains(id),"NOTES_RETIREMENT_POST_RELEASE_RESIDUE");
+    }
+    void beforeRelease(long now){
+        need(ready&&last!=null,"NOTES_RETIREMENT_RELEASE_NOT_READY");fresh(last,now);
+        for(int id:plan.ids)need(!last.contains(id),"NOTES_RETIREMENT_RELEASE_ABSENCE_REQUIRED");
+    }
+    private void fresh(Sample sample,long now){need(sample!=null&&now>=sample.end&&now-sample.begin<=1500&&now<deadline,
+            "NOTES_RETIREMENT_DEADLINE_OR_STALE");}
+    private void verify(Sample sample,long now,boolean advance){
+        fresh(sample,now);need(plan!=null&&baseline!=null,"NOTES_RETIREMENT_PLAN_UNAVAILABLE");
+        if(advance)need(last!=null&&sample!=last&&sample.begin>=last.end&&sample.end>last.end,"NOTES_RETIREMENT_SAMPLE_REPLAYED");
+        need(baseline.physical.equals(sample.physical),"NOTES_RETIREMENT_PHYSICAL_CHANGED");
+        need(foreignGlobal(baseline).equals(foreignGlobal(sample)),"NOTES_RETIREMENT_FOREIGN_GLOBAL_CHANGED");
+        requireForeignActual(sample.actualTasks);
+        baseline.history.requireSame(sample.history,plan.ids,plan.uid,Math.max(1,(sample.end-baseline.begin+999)/1000+1));
+        if(!ready)plan.verify(sample.frame,sample.recents,now);
+        last=sample;
+    }
+    private List<List<?>> foreignGlobal(Sample sample){return foreignGlobal(sample.frame.global);}
+    private List<List<?>> foreignGlobal(ProfileTaskPolicy.Snapshot global){
+        Set<Integer> excluded=new LinkedHashSet<Integer>(plan.ids);
+        for(ProfileTaskPolicy.Root root:global.roots)if(unrelatedPhysicalRoot(global,root))excluded.add(root.id);
+        return globalRowsExcept(global,excluded);
+    }
+    /** Unrelated user-0 activity on physical displays may change. All other
+     * rows stay fenced; this never grants an effect on a foreign task. */
+    static boolean unrelatedPhysicalTask(BackgroundOwnedSingleTask.Task task,int targetUid){
+        return task!=null&&(task.display==0||task.display==1)&&task.user==0
+                &&task.uid>=0&&task.uid<100000&&task.uid!=targetUid&&task.topUid!=targetUid
+                &&!notes(task.intentComponent)&&!notes(task.base)&&!notes(task.top)&&!notes(task.real)&&!notes(task.orig);
+    }
+    static boolean sameUnrelatedPhysicalIdentity(BackgroundOwnedSingleTask.Task a,BackgroundOwnedSingleTask.Task b,int targetUid){
+        return unrelatedPhysicalTask(a,targetUid)&&unrelatedPhysicalTask(b,targetUid)&&a.id==b.id
+                &&a.user==b.user&&a.uid==b.uid&&a.parent==b.parent&&Objects.equals(a.token,b.token)
+                &&a.cookies.equals(b.cookies);
+    }
+    private static boolean unrelatedPhysicalRoot(ProfileTaskPolicy.Snapshot global,ProfileTaskPolicy.Root root){
+        if(!((root.display==0||root.display==1)&&root.user==0&&!notes(root.base)&&!notes(root.top)))return false;
+        for(ProfileTaskPolicy.Leaf leaf:global.leaves.values())if(leaf.parent==root.id)
+            if(leaf.user!=0||(leaf.display!=0&&leaf.display!=1)||notes(leaf.name))return false;
+        return true;
+    }
+    static List<List<?>> protectedGlobal(ProfileTaskPolicy.Snapshot global){
+        need(global!=null,"NOTES_RETIREMENT_FOREIGN_GLOBAL_INCOMPLETE");
+        Set<Integer> excluded=new LinkedHashSet<Integer>();
+        for(ProfileTaskPolicy.Root root:global.roots)if(unrelatedPhysicalRoot(global,root))excluded.add(root.id);
+        return globalRowsExcept(global,excluded);
+    }
+    private static List<List<?>> globalRowsExcept(ProfileTaskPolicy.Snapshot global,Set<Integer> excluded){
+        List<List<?>> rows=new ArrayList<List<?>>();
+        for(List<?> row:global.excludingRoot(-1)){
+            int id=(Integer)row.get(0);ProfileTaskPolicy.Leaf leaf=global.leaves.get(id);
+            if(!excluded.contains(id)&&(leaf==null||!excluded.contains(leaf.parent)))rows.add(row);
+        }
+        return rows;
+    }
+    private void requireForeignActual(Map<Integer,BackgroundOwnedSingleTask.Task> current){
+        Map<Integer,List<?>> expected=new LinkedHashMap<Integer,List<?>>(),actual=new LinkedHashMap<Integer,List<?>>();
+        for(BackgroundOwnedSingleTask.Task task:baseline.actualTasks.values())if(!plan.ids.contains(task.id)){
+            if(!unrelatedPhysicalTask(task,plan.uid))expected.put(task.id,taskFields(task));
+            else if(current.containsKey(task.id))need(sameUnrelatedPhysicalIdentity(task,current.get(task.id),plan.uid),
+                    "NOTES_RETIREMENT_FOREIGN_ACTUAL_CHANGED");
+        }
+        for(BackgroundOwnedSingleTask.Task task:current.values())if(!plan.ids.contains(task.id)){
+            need(task.uid!=plan.uid&&task.topUid!=plan.uid&&!notes(task.intentComponent)&&!notes(task.base)
+                    &&!notes(task.top)&&!notes(task.real)&&!notes(task.orig),"NOTES_RETIREMENT_FOREIGN_SAME_UID_OR_PACKAGE");
+            if(!unrelatedPhysicalTask(task,plan.uid))actual.put(task.id,taskFields(task));
+        }
+        need(expected.equals(actual),"NOTES_RETIREMENT_FOREIGN_ACTUAL_CHANGED");
+    }
+    /** TaskInfo exposes parentTaskId only for organizer-created parents. For a
+     * foreign running leaf, the complete RootTaskInfo child arrays still give a
+     * unique root membership. Keep its actual parent=-1; this is a read-only
+     * census relation and can never admit an owned task or grant an effect. */
+    static boolean ordinaryForeignRootMember(ProfileTaskPolicy.Snapshot global,
+            Map<Integer,BackgroundOwnedSingleTask.Task> actual,ProfileTaskPolicy.Leaf leaf,int ownedDisplay,int ownedUid){
+        BackgroundOwnedSingleTask.Task node=actual.get(leaf.id);
+        if(node==null||node.id==leaf.parent||node.parent>=0)return false;
+        need(node.parent==-1&&ownedDisplay>1&&ownedUid>=10000&&global.leaves.get(leaf.id)==leaf,
+                "NOTES_RETIREMENT_ORDINARY_MEMBERSHIP_UNKNOWN");
+        ProfileTaskPolicy.Root declared=null;
+        for(ProfileTaskPolicy.Root root:global.roots){
+            need(root.id!=leaf.id,"NOTES_RETIREMENT_ORDINARY_LEAF_IS_ROOT");
+            if(root.id==leaf.parent){need(declared==null,"NOTES_RETIREMENT_ORDINARY_ROOT_AMBIGUOUS");declared=root;}
+        }
+        BackgroundOwnedSingleTask.Task root=actual.get(leaf.parent);
+        need(declared!=null&&root!=null&&root.id==declared.id&&root.parent==-1
+                &&node.id==leaf.id&&root.token!=null&&node.token!=null&&!Objects.equals(root.token,node.token)
+                &&root.display==declared.display&&root.user==declared.user
+                &&node.display==leaf.display&&node.user==leaf.user
+                &&root.display==node.display&&root.user==node.user
+                &&root.display!=ownedDisplay&&node.display!=ownedDisplay
+                &&root.uid>=0&&node.uid>=0&&root.uid!=ownedUid&&node.uid!=ownedUid
+                &&root.topUid!=ownedUid&&node.topUid!=ownedUid&&node.activities>0&&node.running,
+                "NOTES_RETIREMENT_ORDINARY_FOREIGN_IDENTITY");
+        for(BackgroundOwnedSingleTask.Task task:java.util.Arrays.asList(root,node))
+            need(!notes(task.intentComponent)&&!notes(task.base)&&!notes(task.top)&&!notes(task.real)&&!notes(task.orig),
+                    "NOTES_RETIREMENT_ORDINARY_NOTES_MEMBER_FORBIDDEN");
+        return true;
+    }
+    static List<?> taskFields(BackgroundOwnedSingleTask.Task task){return java.util.Arrays.asList(task.id,task.display,task.user,task.parent,
+            task.uid,task.topUid,task.activities,task.token,task.cookies,task.intentComponent,task.base,task.top,task.real,task.orig,task.running,task.visible);}
+    static boolean sameTask(BackgroundOwnedSingleTask.Task first,BackgroundOwnedSingleTask.Task last){
+        return first!=null&&last!=null&&taskFields(first).equals(taskFields(last));
+    }
+    private static boolean notes(String value){return value!=null&&(value.equals(PublicPersonalNotesCustody.PACKAGE)
+            ||value.startsWith(PublicPersonalNotesCustody.PACKAGE+"/"));}
+    private static void need(boolean ok,String code){if(!ok)throw new IllegalStateException(code);}
+
+    static Map<String,Object> historyDiagnostic(Throwable error){
+        return error!=null&&error.getClass()==IllegalStateException.class
+                &&"NOTES_RETIREMENT_FOREIGN_HISTORY_CHANGED".equals(error.getMessage())
+                &&error.getCause() instanceof History.Refusal?((History.Refusal)error.getCause()).evidence():null;
+    }
+
+    /** Preserve every nonowned internal/visible/hidden body and its ordering.
+     * Only the displayed relative inactivity age may advance naturally. */
+    private static final class History {
+        private static final String INTERNAL="  Recent tasks:\n",VISIBLE="  Visible recent tasks (most recent first):\n";
+        private static final Pattern HEAD=Pattern.compile("(?m)^  \\* Recent #([0-9]+): (Task\\{[0-9a-f]+ #([0-9]+) [^{}\\r\\n]+\\})$");
+        private static final Pattern AGE=Pattern.compile("(?m)^    lastActiveTime=(0|[1-9][0-9]*) \\(inactive for (0|[1-9][0-9]*)s\\)$");
+        final PublicOwnGroupPhysicalFence.RecentCensus census;
+        private final String preamble,raw;
+        private final long sampleBegin,sampleEnd;
+        private final Map<Integer,String> internal=new LinkedHashMap<Integer,String>(),visible=new LinkedHashMap<Integer,String>();
+        private final Map<Integer,Long> ages=new LinkedHashMap<Integer,Long>();
+        History(String raw){this(raw,-1,-1);}
+        History(String raw,long sampleBegin,long sampleEnd){
+            this.raw=raw;this.sampleBegin=sampleBegin;this.sampleEnd=sampleEnd;
+            census=PublicOwnGroupPhysicalFence.inspectRecents(raw);
+            int start=raw.indexOf(INTERNAL),end=raw.indexOf(VISIBLE);boolean omitted=end<0;
+            need(start>=0&&start==raw.lastIndexOf(INTERNAL)&&(omitted||(end>start&&end==raw.lastIndexOf(VISIBLE))),"NOTES_RETIREMENT_HISTORY_SECTIONS");
+            if(omitted)end=raw.length();
+            String prefix=raw.substring(0,start);
+            preamble=prefix.replaceAll("(?m)^mHiddenTasks=\\[[^\\r\\n]*\\]\\n","")+"\nhidden_field="+prefix.contains("\nmHiddenTasks=");
+            String rows=raw.substring(start+INTERNAL.length(),end);List<Matcher> heads=matches(HEAD,rows);
+            for(int i=0;i<heads.size();i++){
+                Matcher h=heads.get(i);int id=Integer.parseInt(h.group(3));PublicOwnGroupPhysicalFence.RecentRecord fact=census.records.get(id);
+                need(Integer.parseInt(h.group(1))==i&&fact!=null&&fact.label.equals(h.group(2)),"NOTES_RETIREMENT_HISTORY_IDENTITY");
+                String body=rows.substring(h.end(),i+1<heads.size()?heads.get(i+1).start():rows.length());
+                Matcher age=one(AGE,body);ages.put(id,Long.parseLong(age.group(2)));
+                String normalized=body.substring(0,age.start())+"    lastActiveTime="+age.group(1)+" (inactive for 0s)"+body.substring(age.end());
+                need(internal.put(id,fact.label+"\n"+normalized)==null,"NOTES_RETIREMENT_HISTORY_DUPLICATE");
+            }
+            need(internal.keySet().equals(census.records.keySet()),"NOTES_RETIREMENT_HISTORY_MEMBERSHIP");
+            String vis=omitted?"":raw.substring(end+VISIBLE.length());List<Matcher> vh=omitted?Collections.<Matcher>emptyList():PublicOwnGroupPhysicalFence.visibleRecentHeaders(vis);
+            Pattern identity=Pattern.compile("(?m)^    id=([0-9]+) userId=([0-9]+) hasTask=(true|false) lastActiveTime=([0-9]+)$");
+            for(int i=0;i<vh.size();i++){
+                Matcher h=vh.get(i);need(Integer.parseInt(h.group(1))==i,"NOTES_RETIREMENT_VISIBLE_ORDER");
+                String body=vis.substring(h.end(),i+1<vh.size()?vh.get(i+1).start():vis.length());Matcher match=one(identity,body);
+                int id=Integer.parseInt(match.group(1));PublicOwnGroupPhysicalFence.RecentRecord fact=census.records.get(id);
+                need(fact!=null&&fact.user==Integer.parseInt(match.group(2))&&visible.put(id,body)==null,"NOTES_RETIREMENT_VISIBLE_IDENTITY");
+            }
+        }
+        private String foreign(Set<Integer> own){StringBuilder value=new StringBuilder();append(value,preamble);
+            for(Map.Entry<Integer,String> row:internal.entrySet())if(!own.contains(row.getKey()))append(value,"internal|"+row.getValue());
+            for(Map.Entry<Integer,String> row:visible.entrySet())if(!own.contains(row.getKey()))append(value,"visible|"+row.getValue());
+            for(Map.Entry<Integer,String> row:census.hiddenLabels.entrySet())if(!own.contains(row.getKey()))append(value,"hidden|"+row.getValue());return value.toString();
+        }
+        private Set<Integer> protectedExclusions(Set<Integer> own,int uid){
+            Set<Integer> excluded=new LinkedHashSet<Integer>(own);excluded.addAll(census.unrelatedPhysicalIds(own,uid));return excluded;
+        }
+        private String protectedForeign(Set<Integer> excluded){
+            StringBuilder value=new StringBuilder();
+            append(value,preamble.replaceAll("(?m)^mFreezeTaskListReordering(?:PendingTimeout)?=(true|false)\\n",""));
+            for(Map.Entry<Integer,String> row:internal.entrySet())if(!excluded.contains(row.getKey()))append(value,"internal|"+row.getValue());
+            for(Map.Entry<Integer,String> row:visible.entrySet())if(!excluded.contains(row.getKey()))append(value,"visible|"+row.getValue());
+            for(Map.Entry<Integer,String> row:census.hiddenLabels.entrySet())if(!excluded.contains(row.getKey()))append(value,"hidden|"+row.getValue());
+            return value.toString();
+        }
+        void requireSame(History after,Set<Integer> own,int uid,long ageBudget){
+            need(after!=null,"NOTES_RETIREMENT_FOREIGN_HISTORY_CHANGED");
+            census.requirePhysicalIdentities(after.census,own,uid);
+            Set<Integer> excluded=protectedExclusions(own,uid),next=after.protectedExclusions(own,uid);
+            if(!protectedForeign(excluded).equals(after.protectedForeign(next)))throw new IllegalStateException(
+                    "NOTES_RETIREMENT_FOREIGN_HISTORY_CHANGED",new Refusal(this,after,own,ageBudget));
+            for(Map.Entry<Integer,Long> row:ages.entrySet())if(!excluded.contains(row.getKey())){
+                Long age=after.ages.get(row.getKey());need(age!=null&&age>=row.getValue()&&age-row.getValue()<=ageBudget,
+                        "NOTES_RETIREMENT_HISTORY_AGE_CHANGED");
+            }
+        }
+        void requireSame(History after,Set<Integer> own,long ageBudget){
+            if(!(after!=null&&foreign(own).equals(after.foreign(own))))throw new IllegalStateException(
+                    "NOTES_RETIREMENT_FOREIGN_HISTORY_CHANGED",new Refusal(this,after,own,ageBudget));
+            for(Map.Entry<Integer,Long> row:ages.entrySet())if(!own.contains(row.getKey())){
+                Long next=after.ages.get(row.getKey());need(next!=null&&next>=row.getValue()&&next-row.getValue()<=ageBudget,
+                        "NOTES_RETIREMENT_HISTORY_AGE_CHANGED");}
+        }
+
+        /** Original rejected strings only. These records are diagnostics, never
+         * replayable history, task authority, or cleanup evidence. */
+        private static final class Refusal extends IllegalStateException {
+            private static final long serialVersionUID=1L;
+            private static final int MAX_PAIR_BYTES=32768;
+            private final History before,after;
+            private final Set<Integer> own;
+            private final long ageBudget;
+            Refusal(History before,History after,Set<Integer> own,long ageBudget){
+                super("NOTES_RETIREMENT_FOREIGN_HISTORY_CHANGED");
+                this.before=before;this.after=after;
+                this.own=Collections.unmodifiableSet(new LinkedHashSet<Integer>(own));this.ageBudget=ageBudget;
+            }
+            Map<String,Object> evidence(){
+                Map<String,Object> out=new LinkedHashMap<String,Object>();
+                out.put("schema","hepta.notes-retirement-history-diagnostic.v1");
+                out.put("reason",getMessage());out.put("diagnostics_grant_authority",false);
+                out.put("release_evidence",false);out.put("model_input",false);
+                out.put("owned_task_ids_excluded",new ArrayList<Integer>(own));
+                out.put("relative_age_budget_seconds",ageBudget);
+                byte[] left=bytes(before.raw),right=after==null?null:bytes(after.raw);
+                out.put("baseline",rawRef(before,left));out.put("current",after==null?null:rawRef(after,right));
+                out.put("baseline_foreign_sha256",sha(before.foreign(own)));
+                out.put("current_foreign_sha256",after==null?null:sha(after.foreign(own)));
+                out.put("first_difference",difference(before,after,own));
+                out.put("all_differences_enumerated",false);
+                boolean complete=right!=null&&left.length<=MAX_PAIR_BYTES
+                        &&right.length<=MAX_PAIR_BYTES-left.length;
+                out.put("raw_pair_limit_bytes",MAX_PAIR_BYTES);out.put("raw_pair_complete",complete);
+                out.put("raw_pair_omission_reason",complete?null:after==null?"current_history_unavailable":"raw_pair_byte_bound");
+                if(complete)try{out.put("raw_pair",packed(left,right));}
+                catch(java.io.IOException unavailable){
+                    out.put("raw_pair_complete",false);out.put("raw_pair_omission_reason","diagnostic_encoding_unavailable");
+                }
+                return out;
+            }
+            private static Map<String,Object> packed(byte[] left,byte[] right)throws java.io.IOException{
+                byte[] raw=new byte[left.length+right.length];
+                System.arraycopy(left,0,raw,0,left.length);System.arraycopy(right,0,raw,left.length,right.length);
+                java.io.ByteArrayOutputStream sink=new java.io.ByteArrayOutputStream();
+                try(java.util.zip.GZIPOutputStream gzip=new java.util.zip.GZIPOutputStream(sink)){gzip.write(raw);}
+                byte[] zipped=sink.toByteArray();Map<String,Object> pair=new LinkedHashMap<String,Object>();
+                pair.put("encoding","gzip-base64-concatenated-original-utf8");
+                pair.put("decoded_bytes",raw.length);pair.put("decoded_sha256",ProfileIdentity.sha(raw));
+                pair.put("compressed_bytes",zipped.length);pair.put("compressed_sha256",ProfileIdentity.sha(zipped));
+                pair.put("data",java.util.Base64.getEncoder().encodeToString(zipped));return pair;
+            }
+            private static Map<String,Object> rawRef(History value,byte[] raw){
+                Map<String,Object> out=new LinkedHashMap<String,Object>();
+                out.put("bytes",raw.length);out.put("sha256",value.census.rawSha256);
+                out.put("sample_begin_elapsed_ms",value.sampleBegin);out.put("sample_end_elapsed_ms",value.sampleEnd);
+                out.put("source","original_complete_retirement_recents_read");return out;
+            }
+            private static Map<String,Object> difference(History a,History b,Set<Integer> own){
+                if(b==null)return detail("history",null,"current_unavailable",null,null);
+                if(!a.preamble.equals(b.preamble))return detail("preamble",null,"body_changed",a.preamble,b.preamble);
+                Map<String,Object> found=section("internal",a.internal,b.internal,own);
+                if(found==null)found=section("visible",a.visible,b.visible,own);
+                if(found==null)found=section("hidden",a.census.hiddenLabels,b.census.hiddenLabels,own);
+                return found==null?detail("foreign_projection",null,"not_localized",a.foreign(own),b.foreign(own)):found;
+            }
+            private static Map<String,Object> section(String name,Map<Integer,String> a,Map<Integer,String> b,Set<Integer> own){
+                List<Integer> left=new ArrayList<Integer>(),right=new ArrayList<Integer>();
+                for(int id:a.keySet())if(!own.contains(id))left.add(id);
+                for(int id:b.keySet())if(!own.contains(id))right.add(id);
+                if(!left.equals(right)){
+                    Map<String,Object> out=detail(name,null,"membership_or_order_changed",left.toString(),right.toString());
+                    out.put("baseline_task_ids",new ArrayList<Integer>(left.subList(0,Math.min(32,left.size()))));
+                    out.put("current_task_ids",new ArrayList<Integer>(right.subList(0,Math.min(32,right.size()))));
+                    out.put("task_id_lists_complete",left.size()<=32&&right.size()<=32);
+                    out.put("baseline_task_count",left.size());out.put("current_task_count",right.size());return out;
+                }
+                for(int id:left)if(!Objects.equals(a.get(id),b.get(id)))
+                    return detail(name,id,"body_changed",a.get(id),b.get(id));
+                return null;
+            }
+            private static Map<String,Object> detail(String section,Integer id,String kind,String a,String b){
+                Map<String,Object> out=new LinkedHashMap<String,Object>();
+                out.put("section",section);out.put("task_id",id);out.put("kind",kind);
+                out.put("baseline_normalized_part_sha256",a==null?null:sha(a));
+                out.put("current_normalized_part_sha256",b==null?null:sha(b));
+                out.put("baseline_part_bytes",a==null?null:bytes(a).length);
+                out.put("current_part_bytes",b==null?null:bytes(b).length);
+                if(a!=null&&b!=null){
+                    String[] left=a.split("\\n",-1),right=b.split("\\n",-1);int line=0;
+                    while(line<left.length&&line<right.length&&left[line].equals(right[line]))line++;
+                    out.put("first_differing_line_zero_based",line);
+                    out.put("baseline_field_key",line<left.length?field(left[line]):"line_absent");
+                    out.put("current_field_key",line<right.length?field(right[line]):"line_absent");
+                    out.put("raw_values_in_summary",false);
+                }
+                return out;
+            }
+            private static String field(String line){
+                String value=line.trim();int equals=value.indexOf('=');
+                if(equals>0&&equals<=64){
+                    String key=value.substring(0,equals);
+                    if(key.matches("[A-Za-z][A-Za-z0-9_.]{0,63}"))return key;
+                }
+                return "unlabelled";
+            }
+            private static byte[] bytes(String value){return value.getBytes(java.nio.charset.StandardCharsets.UTF_8);}
+            private static String sha(String value){return ProfileIdentity.sha(bytes(value));}
+        }
+        private static Matcher one(Pattern pattern,String text){Matcher first=pattern.matcher(text),other=pattern.matcher(text);
+            need(first.find()&&other.find()&&!other.find(),"NOTES_RETIREMENT_HISTORY_FIELD");return first;}
+        private static List<Matcher> matches(Pattern pattern,String text){List<Matcher> out=new ArrayList<Matcher>();Matcher scan=pattern.matcher(text);
+            while(scan.find()){Matcher saved=pattern.matcher(text);need(saved.find(scan.start()),"NOTES_RETIREMENT_HISTORY_PATTERN");out.add(saved);}return out;}
+        private static void append(StringBuilder out,String value){out.append(value.length()).append(':').append(value);}
+    }
+}

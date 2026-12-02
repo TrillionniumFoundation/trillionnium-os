@@ -35,7 +35,7 @@ class FixedResponseContracts(unittest.TestCase):
                     self.assertEqual(actual.read(), b"payload")
             open_url.assert_called_once_with(m.URL, timeout=60)
             sleep.assert_not_called()
-            self.assertFalse((root / "geniex-android-v0.10.0.tar.gz").exists())
+            self.assertFalse((root / "geniex-android-v0.12.0.tar.gz").exists())
             self.assertEqual(self.records(root)[0]["outcome"], "response_opened")
             self.assertFalse(self.records(root)[0]["archive_verified"])
 
@@ -95,7 +95,7 @@ class FixedResponseContracts(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "size/SHA256 mismatch"):
                     m.fetch(root)
             self.assertEqual(open_url.call_count, 2)
-            self.assertEqual((root / "geniex-android-v0.10.0.tar.gz").read_bytes(), b"wrong bytes")
+            self.assertEqual((root / "geniex-android-v0.12.0.tar.gz").read_bytes(), b"wrong bytes")
             self.assertFalse((root / "lib").exists())
             self.assertFalse((root / "dependency-receipt.json").exists())
 
