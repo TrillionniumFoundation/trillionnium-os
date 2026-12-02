@@ -1,0 +1,247 @@
+{
+  "schema": "hepta.mobi047.worker-packaging.v1",
+  "worker_build_qualified": true,
+  "phone_execution_qualified": false,
+  "source_commit": "61b9a2c37a702eec985703434e7e4a440a413b41",
+  "source_archive_sha256": "c7d80f2cfad73550e840e109273c5bb6db318a68c3c8864df36aaf0a5ffb3737",
+  "official_apk_sha256": "3330de3de02f06b487508da078a4a99172ab84f8969f7cf0823788566c8c3caa",
+  "build_receipt": {
+    "bytes": 112062,
+    "sha256": "daa118de02942adf9e7e41625356d2ba8cad0487c52d446ca251fce96becb827"
+  },
+  "runtime_manifest": {
+    "bytes": 1464,
+    "sha256": "928c2e45cd28d4ab48417695581cd0f76f3a5e0c8b0033038ba12ebea14f5856"
+  },
+  "compiler_app_source_root": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app",
+  "compiled_app_sources": [
+    {
+      "path": "native/runtime-candidates/mobi047/build_prefill_worker.py",
+      "bytes": 15776,
+      "sha256": "c7d3a93cf00a349c8ff45257aef05aea554032dcfdd81acb8fbd5222f8fbf15b"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/controller-contract.h",
+      "bytes": 3132,
+      "sha256": "36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/controller-runtime.cpp",
+      "bytes": 15853,
+      "sha256": "a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/controller-runtime.h",
+      "bytes": 2414,
+      "sha256": "e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/mobi-worker.cpp",
+      "bytes": 26221,
+      "sha256": "d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/model-pins.h",
+      "bytes": 5347,
+      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/worker-protocol.h",
+      "bytes": 5199,
+      "sha256": "22dc9120b757dd81bc1abd2ddb66bc1e550cd7eab9085f22504fc8f46fdb88b7"
+    },
+    {
+      "path": "native/vlm-worker/native/generation-bridge.c",
+      "bytes": 5150,
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    {
+      "path": "native/vlm-worker/native/guard-io.h",
+      "bytes": 983,
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    {
+      "path": "native/vlm-worker/native/owned-generation.inc",
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "path": "native/vlm-worker/native/parent-death-guard.h",
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "path": "native/vlm-worker/native/private-io.inc",
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    {
+      "path": "native/vlm-worker/native/sha256-dispatch.h",
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    }
+  ],
+  "members": [
+    {
+      "name": "libhepta_mobi047_runner.so",
+      "bytes": 1238856,
+      "sha256": "a85b4324709e8351eaab260ed0987fea76913c1d3a4fbddce85ca0a2e041e53c",
+      "needed": [
+        "libm047a-common.so",
+        "libm047a.so",
+        "libm04o.so",
+        "libm04t.so",
+        "libm047.so",
+        "libm047-base.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047-base.so",
+      "bytes": 1170640,
+      "sha256": "1073917a4316c197082ff337801e9fdc12248ef3439ef9b321d9afff9173b602",
+      "needed": [
+        "libm.so",
+        "libdl.so",
+        "libm47.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047-cpu.so",
+      "bytes": 1456504,
+      "sha256": "13e5793be8d7f80f17bbdd082542a8120e69c11508556483d70c90212159c184",
+      "needed": [
+        "libm047-base.so",
+        "libm47.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047-hexagon.so",
+      "bytes": 1145440,
+      "sha256": "12ad4307f8e5c9c1a18f24211512bd4d76307158ba4b5fcfda27d8fc4d06e402",
+      "needed": [
+        "liblog.so",
+        "libdl.so",
+        "libm047-base.so",
+        "libm.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047-htp-v79.so",
+      "bytes": 1003560,
+      "sha256": "d3c8ca11f3ad901d68135b857fe70ba2f7e1edd2d3b863e027c1f2ebda6f32dd",
+      "needed": [
+        "libc.so",
+        "libgcc.so"
+      ]
+    },
+    {
+      "name": "libm047.so",
+      "bytes": 59096,
+      "sha256": "c6949c1c16b9eb6b6bbd054f9ca3800e792588489339498cd6634ef141143d9e",
+      "needed": [
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libm047-base.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047a-common.so",
+      "bytes": 3669992,
+      "sha256": "02d7bc2e3d170211737a8d639c5452cd2bbcb179cb7d77313b6bc1059a723ab0",
+      "needed": [
+        "libm047a.so",
+        "libm047.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libm047-base.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047a.so",
+      "bytes": 3081496,
+      "sha256": "e7e40e4297a77d35df3e028c600244222e2239339546e70aa0672ac41c97e6de",
+      "needed": [
+        "libm047.so",
+        "libm047-base.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm04o.so",
+      "bytes": 1235528,
+      "sha256": "9981750b47c0e5a89294b3497f65a266e059c327d6bb22723db122e10cbce2bd",
+      "needed": [
+        "libm047a-common.so",
+        "libm047a.so",
+        "libm047.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libm047-base.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm04t.so",
+      "bytes": 966000,
+      "sha256": "87f0f3f2282bff33c521b3252522d9f698e5ea5251573eff94f5cb298ec11680",
+      "needed": [
+        "libm047a.so",
+        "libm047.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libm047-base.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm47.so",
+      "bytes": 961440,
+      "sha256": "4d8dad03b065b4470ab83c7b62e24f0995523b9ca2fbc98e8b0bc4be9773537b",
+      "needed": [
+        "libdl.so",
+        "libc.so"
+      ]
+    }
+  ],
+  "dependency_build_receipt": {
+    "bytes": 565618,
+    "sha256": "eb0467246cf420861a94328a568910d757534762048439938a5e5e028d642450"
+  },
+  "compiler_generation_bridge_source_root": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3",
+  "prefill_profile": {
+    "moe_slot_bank": 256,
+    "n_batch": 256,
+    "n_ubatch": 256,
+    "trained_top_k": 8,
+    "decode_window": 8,
+    "whole_layer_experts": 256,
+    "bank_delta_bytes": 301989888,
+    "device_memory_or_throughput_qualified": false
+  }
+}

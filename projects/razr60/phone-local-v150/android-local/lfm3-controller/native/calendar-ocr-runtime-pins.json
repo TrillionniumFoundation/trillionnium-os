@@ -1,0 +1,334 @@
+{
+  "schema": "hepta.ppocr6.android-runtime-package.v1",
+  "passed": true,
+  "mac_root": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/package",
+  "pocket4_root": "/home/alex/hepta-razr-paddleocr6-candidate-20261128-sourceaudit-r1/android-runtime-package-r1",
+  "paths_are_relative_to_package_root": true,
+  "java_jars": [
+    {
+      "path": "java/ppocr6-sync-engine.jar",
+      "bytes": 91781,
+      "sha256": "f82c267dc995244445b9050cbc3fec37d714d6784baae8041bb1d2d28ad2727c",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.trillionnium.hepta.ppocr6-tiny-bridge-fixed-r1/classes.jar",
+        "bytes": 109624,
+        "sha256": "6ac860e6be65ef4331ab59472e2057f6233748dafbe441954777d0f33146038a"
+      },
+      "projection": "complete selected class files unchanged",
+      "class_count": 42
+    },
+    {
+      "path": "java/opencv453-ocr.jar",
+      "bytes": 143603,
+      "sha256": "dfdd2486e8aee4640f0a6427a086d79234e0afde18a094c72f0f4a7e1a030be8",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/com.quickbirdstudios.opencv-4.5.3/classes.jar",
+        "bytes": 391205,
+        "sha256": "37dcd6750d7fdcf6ff51b4ac33bf328df7e5614336a5147150022ccb3ea0fa7c"
+      },
+      "projection": "complete selected class files unchanged",
+      "class_count": 59
+    },
+    {
+      "path": "java/onnxruntime-android-1.21.1.jar",
+      "bytes": 110888,
+      "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/com.microsoft.onnxruntime.onnxruntime-android-1.21.1/classes.jar",
+        "bytes": 110888,
+        "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+      },
+      "projection": "whole original classes artifact unchanged",
+      "class_count": 59
+    },
+    {
+      "path": "java/kotlin-stdlib-2.1.0.jar",
+      "bytes": 1690048,
+      "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.jetbrains.kotlin.kotlin-stdlib-2.1.0/kotlin-stdlib.jar",
+        "bytes": 1690048,
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "projection": "whole original classes artifact unchanged",
+      "class_count": 934
+    },
+    {
+      "path": "java/annotations-23.0.0.jar",
+      "bytes": 29371,
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.jetbrains.annotations-23.0.0/annotations.jar",
+        "bytes": 29371,
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      "projection": "whole original classes artifact unchanged",
+      "class_count": 57
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/hepta-ppocr6-tiny/det/inference.onnx",
+      "bytes": 1780590,
+      "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.trillionnium.hepta.ppocr6-tiny-bridge-fixed-r1/assets/hepta-ppocr6-tiny/det/inference.onnx",
+        "bytes": 1780590,
+        "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+      },
+      "apk_path": "assets/hepta-ppocr6-tiny/det/inference.onnx"
+    },
+    {
+      "path": "assets/hepta-ppocr6-tiny/rec/inference.onnx",
+      "bytes": 4462639,
+      "sha256": "9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.trillionnium.hepta.ppocr6-tiny-bridge-fixed-r1/assets/hepta-ppocr6-tiny/rec/inference.onnx",
+        "bytes": 4462639,
+        "sha256": "9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6"
+      },
+      "apk_path": "assets/hepta-ppocr6-tiny/rec/inference.onnx"
+    },
+    {
+      "path": "assets/hepta-ppocr6-tiny/rec/inference.yml",
+      "bytes": 55571,
+      "sha256": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.trillionnium.hepta.ppocr6-tiny-bridge-fixed-r1/assets/hepta-ppocr6-tiny/rec/inference.yml",
+        "bytes": 55571,
+        "sha256": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+      },
+      "apk_path": "assets/hepta-ppocr6-tiny/rec/inference.yml"
+    }
+  ],
+  "native_libraries": [
+    {
+      "path": "native/arm64-v8a/libonnxruntime.so",
+      "bytes": 17908496,
+      "sha256": "11ef853b751532dc827bd7799f557f9495e2ee7523b9b355753fc0344576bd5e",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/native/arm64-v8a/libonnxruntime.so",
+        "bytes": 17908496,
+        "sha256": "11ef853b751532dc827bd7799f557f9495e2ee7523b9b355753fc0344576bd5e"
+      },
+      "apk_name": "lib/arm64-v8a/libonnxruntime.so",
+      "needed": [
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "native/arm64-v8a/libonnxruntime4j_jni.so",
+      "bytes": 100632,
+      "sha256": "f657216254a2f88fcbd89c5e73a2f7ae5a8145d092f8700951aedba8e4a60ef2",
+      "source": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/native/arm64-v8a/libonnxruntime4j_jni.so",
+        "bytes": 100632,
+        "sha256": "f657216254a2f88fcbd89c5e73a2f7ae5a8145d092f8700951aedba8e4a60ef2"
+      },
+      "apk_name": "lib/arm64-v8a/libonnxruntime4j_jni.so",
+      "needed": [
+        "libonnxruntime.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "native/arm64-v8a/libopencv_java4.so",
+      "bytes": 6448864,
+      "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b",
+      "source": {
+        "path": "/Users/qianqi/hepta-opencv453-static-20261129-sourceaudit-r1/build-r1/cmake-build/jni/arm64-v8a/libopencv_java4.so",
+        "bytes": 6448864,
+        "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
+      },
+      "apk_name": "lib/arm64-v8a/libopencv_java4.so",
+      "needed": [
+        "libdl.so",
+        "libm.so",
+        "liblog.so",
+        "libjnigraphics.so",
+        "libz.so",
+        "libc.so"
+      ]
+    }
+  ],
+  "java_resources": [
+    {
+      "path": "java-resources/kotlin/annotation/annotation.kotlin_builtins",
+      "apk_path": "kotlin/annotation/annotation.kotlin_builtins",
+      "bytes": 865,
+      "sha256": "f6bf68d4798ece5071900772a4a87150314aed3788e042d9e30ab60a0857b211",
+      "source_artifact": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.jetbrains.kotlin.kotlin-stdlib-2.1.0/kotlin-stdlib.jar",
+        "bytes": 1690048,
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "source_entry": "kotlin/annotation/annotation.kotlin_builtins"
+    },
+    {
+      "path": "java-resources/kotlin/collections/collections.kotlin_builtins",
+      "apk_path": "kotlin/collections/collections.kotlin_builtins",
+      "bytes": 3635,
+      "sha256": "91d6cd4138e850c100a2dec88a965453b0042bf7f6f51202fe4b1efba38e96c0",
+      "source_artifact": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.jetbrains.kotlin.kotlin-stdlib-2.1.0/kotlin-stdlib.jar",
+        "bytes": 1690048,
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "source_entry": "kotlin/collections/collections.kotlin_builtins"
+    },
+    {
+      "path": "java-resources/kotlin/coroutines/coroutines.kotlin_builtins",
+      "apk_path": "kotlin/coroutines/coroutines.kotlin_builtins",
+      "bytes": 137,
+      "sha256": "98ab3a3c18fcb237528dd63fa489815c583e1d6c13debd2a27ac6d74ccf8717b",
+      "source_artifact": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.jetbrains.kotlin.kotlin-stdlib-2.1.0/kotlin-stdlib.jar",
+        "bytes": 1690048,
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "source_entry": "kotlin/coroutines/coroutines.kotlin_builtins"
+    },
+    {
+      "path": "java-resources/kotlin/internal/internal.kotlin_builtins",
+      "apk_path": "kotlin/internal/internal.kotlin_builtins",
+      "bytes": 583,
+      "sha256": "7489c6bcec13d048a4ce9d9f3bafa1a11bfa08021bfa0e07166978d0bc5e450a",
+      "source_artifact": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.jetbrains.kotlin.kotlin-stdlib-2.1.0/kotlin-stdlib.jar",
+        "bytes": 1690048,
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "source_entry": "kotlin/internal/internal.kotlin_builtins"
+    },
+    {
+      "path": "java-resources/kotlin/kotlin.kotlin_builtins",
+      "apk_path": "kotlin/kotlin.kotlin_builtins",
+      "bytes": 18653,
+      "sha256": "d03111a486daaa503eb6c17aa6770daf744a9b668f54a75b419d1de3deb868a0",
+      "source_artifact": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.jetbrains.kotlin.kotlin-stdlib-2.1.0/kotlin-stdlib.jar",
+        "bytes": 1690048,
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "source_entry": "kotlin/kotlin.kotlin_builtins"
+    },
+    {
+      "path": "java-resources/kotlin/ranges/ranges.kotlin_builtins",
+      "apk_path": "kotlin/ranges/ranges.kotlin_builtins",
+      "bytes": 3349,
+      "sha256": "ecf5a840ebf529fd9d1fa8216febc191b8559412a1068554266f64bc3b6f8428",
+      "source_artifact": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.jetbrains.kotlin.kotlin-stdlib-2.1.0/kotlin-stdlib.jar",
+        "bytes": 1690048,
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "source_entry": "kotlin/ranges/ranges.kotlin_builtins"
+    },
+    {
+      "path": "java-resources/kotlin/reflect/reflect.kotlin_builtins",
+      "apk_path": "kotlin/reflect/reflect.kotlin_builtins",
+      "bytes": 2370,
+      "sha256": "b549fbaa2455d8bd417f44e3df1af2ff6802693a5aa0bb6a740848467b53b69a",
+      "source_artifact": {
+        "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/members/org.jetbrains.kotlin.kotlin-stdlib-2.1.0/kotlin-stdlib.jar",
+        "bytes": 1690048,
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "source_entry": "kotlin/reflect/reflect.kotlin_builtins"
+    }
+  ],
+  "manifest_changes": [],
+  "new_android_components": [],
+  "new_permissions": [],
+  "original_25_artifacts": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-closure-r1/INPUTS.json",
+    "bytes": 79464,
+    "sha256": "c08521ae874688d1143942f4facd8855c44ec73d3b52019f7e83c2f3d0367d5b"
+  },
+  "class_inventory": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r2/CLASS-INVENTORY.json",
+    "bytes": 1174267,
+    "sha256": "161e96cf6c1c5ef59b0da26fb0e0d693eda9c1a6ce8defdb651e4f4e596722c4"
+  },
+  "class_reference_audit": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/CLASS-REFERENCE-AUDIT.json",
+    "bytes": 336274,
+    "sha256": "048fa60798f9b443ca5429c9791c08434399a0a4c21af3e1edec6cf98f30794f"
+  },
+  "d8_result": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/D8-RESULT.json",
+    "bytes": 1757,
+    "sha256": "984b6f67437c1cecf6c3223e33ea05197994bdd29ae3a4f3c611ce7e6b235e82"
+  },
+  "dex_reference_audit": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/DEX-REFERENCE-AUDIT.json",
+    "bytes": 75763,
+    "sha256": "bfee385754f1e9d1285853cae8193099c23a1a70d8d0f640f6f9a4e236be3305"
+  },
+  "opencv_elf_api": {
+    "path": "/Users/qianqi/hepta-opencv453-static-20261129-sourceaudit-r1/elf-api-r1/RESULT.json",
+    "bytes": 49127,
+    "sha256": "3065acdc49535256ac5f2d52601b30f0a94baae02329b71f0243eb229d539573"
+  },
+  "upstream_ort_elf": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/native-audit-r2/RESULT.json",
+    "bytes": 942786,
+    "sha256": "7cba945c425f4b2159620d4b0aa59cec1747dab7f0707755fe3f4c8aefe2988b"
+  },
+  "library_build": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/android-build-r1/RESULT.json",
+    "bytes": 1294,
+    "sha256": "c820be33065b3172133fb7a49d660d30e40439bac8e6cacc3e2e086a3dd80d3c"
+  },
+  "api_jar": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-export-r2/ppocr-sdk-classes.jar",
+    "bytes": 109624,
+    "sha256": "6ac860e6be65ef4331ab59472e2057f6233748dafbe441954777d0f33146038a"
+  },
+  "phone_operations": 0,
+  "android_inference_executed": false,
+  "original_hepta_native29_modified": false,
+  "scope": "PpOcrTinyBridge synchronous OCR engine only; no generic PaddleOCR coroutine facade or unused OpenCV camera/DNN API",
+  "predecessor_manifest": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r2/package/MANIFEST.json",
+    "bytes": 13777,
+    "sha256": "dfa3431322e495c8d802a42f123be2f4a29d17cb27289107265c829c6dbe219c"
+  },
+  "build_tools": {
+    "d8_jar": {
+      "path": "build-tools/r8-8.7.18.jar",
+      "bytes": 17650417,
+      "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903",
+      "version": "8.7.18",
+      "main_class": "com.android.tools.r8.D8",
+      "apk_include": false,
+      "source_url": "https://dl.google.com/dl/android/maven2/com/android/tools/r8/8.7.18/r8-8.7.18.jar"
+    },
+    "d8_version": {
+      "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/D8-VERSION.json",
+      "bytes": 925,
+      "sha256": "6be65f9260630483844cd489ebe2d05c8665f8c7dc6f67c192972ea405e406a7"
+    },
+    "d8_download": {
+      "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/TOOL-DOWNLOAD.json",
+      "bytes": 4123,
+      "sha256": "21c61229f5838c5c5b996c36fc22b1e16ce162663aa319519e40fda5ed9e958a"
+    },
+    "android_library": {
+      "path": "/Users/qianqi/Library/Android/sdk/platforms/android-34/android.jar",
+      "bytes": 26361808,
+      "sha256": "6cea1df3efb77103ac3e2beb9bf4718964b0e0869ab16d39d29d5cbae1c147ad"
+    },
+    "min_api": 30
+  },
+  "previous_d8_result_has_kotlin_metadata_warnings": {
+    "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r2/package/MANIFEST.json",
+    "bytes": 13777,
+    "sha256": "dfa3431322e495c8d802a42f123be2f4a29d17cb27289107265c829c6dbe219c"
+  }
+}

@@ -1,0 +1,136 @@
+    static Map<String,Object> exerciseInitialSeedScenario(final String scenario)throws Exception{
+        mainThread=Thread.currentThread();expect(!observationIoBusy.get()&&observationIo.active.get()==0,"prior worker drain");
+        SystemClock.now=1000;SystemClock.nextElapsedHook=null;Bitmap.made.clear();Bitmap.copyHook=null;Bitmap.encodeHook=null;Bitmap.streamHook=null;
+        observationIo.reject=false;WebFlightSession.unreleased=false;
+        final ObserverPipelineHost f=formFixture("xiaomi_scope");f.ownedController=new LocalTaskController();f.autoScreenshot=false;
+        String literal="在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。";
+        if(scenario.equals("nonpreview_owner"))literal="在小米商城查询小米路由器AX3000T的价格";
+        if(scenario.equals("later_preview_owner"))literal=literal.replace("preview_open_sku","preview_select_requested_variant");
+        NativeAppGoal goal=NativeAppGoal.parse(literal,NativeAppGoal.XIAOMI_PACKAGE);expect(goal!=null,"original literal parser");
+        final BackgroundSession bg=f.taskBackground;bg.ownerSha256=goal.ownerSha256;
+        bg.selection.taskTarget.nativeGoal=goal;bg.selection.taskTarget.ownerSha256=goal.ownerSha256;
+        bg.profile=target(NativeAppGoal.XIAOMI_PACKAGE,NativeXiaomiSearchInputObservation.VERSION_CODE,
+                scenario.equals("wrong_installed")?NativeActionSnapshotCheckHostTest.repeat('b',64):NativeXiaomiSearchInputObservation.BASE_APK_SHA256);
+        final NativeActionSnapshotCheckHostTest.Fixture a=SeedActualReplay.home(System.getProperty("hepta.seed.actual"),false);
+        final NativeActionSnapshotCheckHostTest.Fixture b=SeedActualReplay.home(System.getProperty("hepta.seed.actual"),true);
+        final List<String> actualKeys=new ArrayList<String>();
+        final List<Map<String,Object>> seedEvents=new ArrayList<Map<String,Object>>();
+        final int actualWindow=((Number)a.env.get("window_id")).intValue();
+        f.readHook=(graph,n)->{
+            // The original native-mode reset discards the first candidate. No new
+            // read is requested by this fixture: it only feeds the original schedule.
+            populateOrdinaryActual(f,graph,n==2?a:b,n);
+            if((scenario.equals("preseed_every_content")&&n<=3)
+                    ||(scenario.equals("preseed_content")&&n==2)
+                    ||(scenario.equals("preseed_boundary")&&n==2)
+                    ||(scenario.equals("preseed_unknown")&&n==2)){
+                Map<String,Object> event=new LinkedHashMap<String,Object>();
+                event.put("read_ordinal",n);event.put("baseline_before",f.activeObservation.xiaomiHomeSample!=null);
+                event.put("before",observationDiagnosticWatermark(f.activeObservation.eventWatermark()));
+                f.noteObservationEvent(scenario.equals("preseed_unknown")?-1:15,actualWindow,
+                        NativeAppGoal.XIAOMI_PACKAGE,!scenario.equals("preseed_boundary"));
+                event.put("after",observationDiagnosticWatermark(f.activeObservation.eventWatermark()));
+                seedEvents.add(event);
+            }
+            if(n==3)f.windowValue=frozenObservationWindow(graph);
+            if(n==3){
+                if(scenario.equals("protected_text"))replaceNode(graph,"0/0/0","text","changed search target");
+                if(scenario.equals("missing_nodes"))graph.nativeActionNodes=null;
+                if(scenario.equals("omitted_node"))graph.collectionStats=counters(graph,75,0,1,0);
+                if(scenario.equals("ime_visible"))graph.state=new ObservationState(TEST_SHA,ImeVisibility.VISIBLE);
+                if(scenario.equals("unfocused_window"))samplingWindow(graph,"focus");
+                if(scenario.equals("extra_window"))samplingWindow(graph,"extra");
+                if(scenario.equals("window_changed"))graph.windowId++;
+                if(scenario.equals("profile_token"))graph.profileWindow=owned(bg.profile,graph.windowId,"44444444-5555-6666-7777-888888888888");
+                if(scenario.equals("profile_full_uid"))graph.profileWindow=owned(new ProfileTarget(
+                        new ProfileIdentity(10,7L,0,ProfileIdentity.MANAGED),1012346,NativeAppGoal.XIAOMI_PACKAGE,
+                        NativeAppGoal.XIAOMI_PACKAGE+"/SyntheticActivity",NativeXiaomiSearchInputObservation.VERSION_CODE,
+                        Collections.singletonMap("base",NativeXiaomiSearchInputObservation.BASE_APK_SHA256),Collections.singleton(TEST_SHA)),graph.windowId,TEST_TOKEN);
+                if(scenario.equals("generation_changed"))graph.backgroundGeneration="44444444-5555-6666-7777-888888888888";
+                if(scenario.equals("owner_changed"))graph.backgroundOwnerSha=NativeActionSnapshotCheckHostTest.repeat('d',64);
+                if(scenario.equals("task_changed")){graph.nativeActionTaskId=NativeActionSnapshotCheckHostTest.repeat('c',32);expect(!graph.nativeActionTaskId.equals(f.lease),"negative task must actually differ");}
+                if(scenario.equals("authorization_changed"))graph.nativeActionAuthorizationSha=NativeActionSnapshotCheckHostTest.repeat('b',64);
+                if(scenario.equals("selection_changed"))graph.nativeActionSelectionSha=NativeActionSnapshotCheckHostTest.repeat('b',64);
+                if(scenario.equals("target_changed"))graph.nativeActionTargetSha=NativeActionSnapshotCheckHostTest.repeat('b',64);
+                if(scenario.equals("goal_changed"))graph.nativeActionGoalSha=NativeActionSnapshotCheckHostTest.repeat('b',64);
+                if(scenario.equals("unknown_event"))f.noteObservationEvent(-1,actualWindow,NativeAppGoal.XIAOMI_PACKAGE,true);
+                if(scenario.equals("boundary_event"))f.noteObservationEvent(15,actualWindow,NativeAppGoal.XIAOMI_PACKAGE,false);
+                if(scenario.equals("other_window_event"))f.noteObservationEvent(15,(actualWindow+1),NativeAppGoal.XIAOMI_PACKAGE,true);
+                if(scenario.equals("owned_content"))f.noteObservationEvent(15,actualWindow,NativeAppGoal.XIAOMI_PACKAGE,true);
+                if(scenario.equals("cancelled"))f.cancelled.set(true);
+                if(scenario.equals("settle_expired"))SystemClock.now=f.activeObservation.started+ObservationStabilityGate.SETTLE_LIMIT_MS;
+                if(scenario.equals("request_expired"))SystemClock.now=f.activeObservation.deadline;
+                if(scenario.equals("read_before_request"))graph.readStartedElapsedMs=f.activeObservation.started-1;
+                if(scenario.equals("sample_epoch_changed"))f.activeObservation.clearXiaomiHomeSample();
+                if(scenario.equals("sample_ordinal_changed"))f.activeObservation.readWorksStarted++;
+            }
+            if(n==4){
+                if(scenario.equals("protected_change_after_screenshot"))replaceNode(graph,"0/0/0","text","changed after screenshot");
+                if(scenario.equals("unknown_after_screenshot"))f.noteObservationEvent(-1,actualWindow,NativeAppGoal.XIAOMI_PACKAGE,true);
+            }
+            if(n==5){
+                if(scenario.equals("protected_change_at_publication"))replaceNode(graph,"0/0/0","text","changed after saved bytes");
+                if(scenario.equals("unknown_at_publication"))f.noteObservationEvent(-1,actualWindow,NativeAppGoal.XIAOMI_PACKAGE,true);
+            }
+            if(n<=3)actualKeys.add(graph.digest);
+        };
+        if(scenario.equals("corrupt_history"))f.formHistoryHashHook=()->{
+            try{File[] files=f.directory.listFiles((parent,name)->name.endsWith("-home-history.json"));
+                Files.write(files[0].toPath(),new byte[]{0,1,2});}catch(Exception failure){throw new AssertionError(failure);}
+        };
+        Map<String,Object> out=new LinkedHashMap<String,Object>();
+        try{
+            ObservationCallback callback=new ObservationCallback(){
+                public void onObservation(PhoneObservation value){expect(isMain(),"publish off main");f.delivered.add(value);}
+                public void onError(String error){expect(isMain(),"error off main");f.errors.add(error);}
+            };
+            long taskDeadline=SystemClock.now+100000,deadline=ObservationStabilityGate.requestDeadline(SystemClock.now,taskDeadline);
+            f.observeInitialNative(f.ownedController,new Object(),f.lease,f.taskAuthorization,bg,f.directory,
+                    ()->f.cancelled.get(),deadline,taskDeadline,callback,null);
+            f.main.drain();ObservationRequest request=f.activeObservation;expect(request!=null,"actual initial read admitted");
+            for(int step=1;step<=3;step++){
+                final int wanted=step;
+                await(()->f.pendingScreenshot!=null||(!observationIoBusy.get()&&observationIo.active.get()==0&&(f.reads.get()>=wanted||f.activeObservation==null)),"original scheduled sample");
+                f.main.drainUntil(()->f.pendingScreenshot!=null);
+                if(f.pendingScreenshot!=null||f.activeObservation==null||step==3)break;
+                SystemClock.now+=200;f.main.drainUntil(()->f.pendingScreenshot!=null);
+            }
+            boolean captured=f.pendingScreenshot!=null;out.put("capture_admitted",captured);
+            out.put("samples_before_capture",f.reads.get());out.put("actual_sample_keys",new ArrayList<String>(actualKeys));
+            out.put("sampling_proof_present",request.xiaomiHomeCaptureProof!=null);
+            if(captured){
+                if(scenario.equals("capture_id_tampered")){
+                    Map<String,Object> changed=new LinkedHashMap<String,Object>(request.xiaomiHomeCaptureProof);
+                    changed.put("observation_id",NativeActionSnapshotCheckHostTest.repeat('b',32));
+                    request.xiaomiHomeCaptureProof=ObservationCaptureEvidence.freezeMap(changed);
+                }
+                f.deliverScreenshot();
+                await(()->!observationIoBusy.get()&&observationIo.active.get()==0,"original screenshot and publication worker drain");
+                if(scenario.equals("controller_changed_at_publish"))f.ownedController=new LocalTaskController();
+                if(scenario.equals("authorization_changed_at_publish"))f.taskAuthorization=new AuthorizationGate();
+                f.main.drain();
+            }
+            out.put("scenario",scenario);out.put("seed_events",seedEvents);out.put("publications",f.delivered.size());out.put("errors",new ArrayList<String>(f.errors));
+            out.put("original_deadline_preserved",request.deadline==deadline);out.put("task_deadline_preserved",request.initialTaskDeadline==taskDeadline);
+            out.put("full_reads",f.reads.get());out.put("no_action_work",!f.actionWorkPending()&&!f.nativeCancellationWorkPending());
+            File[] histories=f.directory.listFiles((parent,name)->name.endsWith("-home-history.json"));
+            out.put("history_files",histories.length);out.put("png_files",f.directory.list((parent,name)->name.endsWith(".png")).length);
+            if(!f.delivered.isEmpty()){
+                PhoneObservation observed=f.delivered.get(0);out.put("observation_id",observed.id);out.put("capture_evidence",observed.captureEvidence);
+                expect(histories.length==1,"one full original HOME artifact");
+                byte[] bytes=Files.readAllBytes(histories[0].toPath());out.put("history_bytes",bytes.length);out.put("history_sha256",sha(bytes));
+                out.put("history",new org.json.JSONObject(new String(bytes,StandardCharsets.UTF_8)).toMap());
+            }
+            out.put("actual_complete_pair_sha256",SeedActualReplay.PAIR_SHA);
+            out.put("host_scope_clocks_pixels_and_C",true);out.put("actual_phone_request_remains_failed",true);
+            out.put("business_completion_verified",false);out.put("phone_operations",0);
+        }finally{
+            SystemClock.nextElapsedHook=null;f.formHistoryHashHook=null;f.afterReadHook=null;f.selectionHook=null;f.windowHook=null;f.dispose();
+        }
+        boolean graphs=true;for(Graph graph:f.graphs)graphs&=graph.closed;
+        boolean bitmaps=true;for(Bitmap bitmap:Bitmap.made)bitmaps&=bitmap.recycled;
+        boolean buffers=true;for(ScreenshotResult shot:f.shots)buffers&=shot.buffer.closes==1;
+        out.put("all_graphs_closed",graphs);out.put("all_bitmaps_recycled",bitmaps);out.put("all_buffers_closed",buffers);
+        out.put("workers_drained",!observationIoBusy.get()&&observationIo.active.get()==0&&observationIo.uncaught.get()==0);
+        return out;
+    }

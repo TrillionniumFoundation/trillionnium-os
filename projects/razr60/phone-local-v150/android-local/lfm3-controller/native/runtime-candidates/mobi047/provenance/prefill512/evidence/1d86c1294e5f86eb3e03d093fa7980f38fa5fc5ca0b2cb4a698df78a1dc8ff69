@@ -1,0 +1,157 @@
+{
+  "official_apk": {
+    "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/MobiInfer-Android-v0.4.7.apk",
+    "sha256": "3330de3de02f06b487508da078a4a99172ab84f8969f7cf0823788566c8c3caa",
+    "bytes": 34042589
+  },
+  "libraries": [
+    {
+      "path": "libggml-base.so",
+      "bytes": 1170640,
+      "sha256": "ad0d7f641acafbd40c2b2e88b58e903d83449d2422b62c877b88954b2d8cc153"
+    },
+    {
+      "path": "libggml-cpu-v86.so",
+      "bytes": 1534808,
+      "sha256": "1d51e340d277e3dd1dd3cc7be22920245465aa63cca3cbafbb4d233a8eac44f6"
+    },
+    {
+      "path": "libggml-cpu.so",
+      "bytes": 1456504,
+      "sha256": "acc9e0749660a03c18ec61814d402ceb95790a752b38e701394ed32e056125b6"
+    },
+    {
+      "path": "libggml-hexagon.so",
+      "bytes": 1145440,
+      "sha256": "4eafb2f836d35fcb7e55bc723d69813d4b921698eb4fabb888bb3b5b9d7b8045"
+    },
+    {
+      "path": "libggml-htp-img-v79.so",
+      "bytes": 911112,
+      "sha256": "a24f26cb0014e4dec758b9f3c397425c45c20495732d0f125d16666dc8743e8a"
+    },
+    {
+      "path": "libggml-htp-img-v81.so",
+      "bytes": 927624,
+      "sha256": "8583269993f2a4435a35332ee79cb1094ada46c034e6cfea9b0c81e777b3ced9"
+    },
+    {
+      "path": "libggml-htp-img-v85.so",
+      "bytes": 927624,
+      "sha256": "75da0aa7e59ea54d746bbca8dfd4b44c0433bfb35f560ddd28137247b8755841"
+    },
+    {
+      "path": "libggml-htp-v73.so",
+      "bytes": 982984,
+      "sha256": "864128d20ed0a05422660f855ddc616d571dbaa53280cef00c1f24c638834729"
+    },
+    {
+      "path": "libggml-htp-v75.so",
+      "bytes": 982984,
+      "sha256": "b73c9d0404e387d10928a17af0897bb588dc9892f8b2fcd035658d046a99efaf"
+    },
+    {
+      "path": "libggml-htp-v79.so",
+      "bytes": 1003560,
+      "sha256": "63a193b08ff61f17080119777cbfba4694a328741712a6560065d8931a462b09"
+    },
+    {
+      "path": "libggml-htp-v81.so",
+      "bytes": 1015880,
+      "sha256": "71a29311df61f1987685e372f4e54e33c6a5cf2eb3e6077c353a3d71180e0781"
+    },
+    {
+      "path": "libggml-htp-v85.so",
+      "bytes": 1015880,
+      "sha256": "aa135f2e9afa2090451e9361672d110715327d89ee2c5038e417b54d4f02e1fc"
+    },
+    {
+      "path": "libggml.so",
+      "bytes": 59096,
+      "sha256": "be3400793f81725c06aedba56b3ff8c7ca01ef838f8b5cf4fca9e2b2e544882e"
+    },
+    {
+      "path": "libimagegen.so",
+      "bytes": 64480,
+      "sha256": "9dfb897b0547ba23868b07ed0912c9d85d6e1066771554c17a1981b502ed4c61"
+    },
+    {
+      "path": "libkleidiai.so",
+      "bytes": 569096,
+      "sha256": "d46d89fbf3c97302df327bb3293ae80a902c21d7a7d48e0152ae21880390464d"
+    },
+    {
+      "path": "libllama-batched-bench-impl.so",
+      "bytes": 50176,
+      "sha256": "ebc971e5df4d638ab95840c0445122453274fa7b46168e615a2bdc0f83dc8642"
+    },
+    {
+      "path": "libllama-bench-impl.so",
+      "bytes": 307144,
+      "sha256": "d1df2ed744c6d8e5c5c58a4426db4a0efd51c96d211a7f6c085f71a9a8d4f599"
+    },
+    {
+      "path": "libllama-common.so",
+      "bytes": 3669992,
+      "sha256": "ace62815cdab674377f3083945780f69008da82847b04187cea57f6abab95336"
+    },
+    {
+      "path": "libllama-completion-impl.so",
+      "bytes": 95584,
+      "sha256": "5a18527871080a7ebb1c557b32235ba7da16d9c82f2269179730462f105f025a"
+    },
+    {
+      "path": "libllama-fit-params-impl.so",
+      "bytes": 43720,
+      "sha256": "a5a53a4da9154000f60e8af71e89c68d1d09a8e473f4cf29836a1d011aba2c7e"
+    },
+    {
+      "path": "libllama-perplexity-impl.so",
+      "bytes": 200904,
+      "sha256": "a4d031d49bfa9d9eee162d186a217f70dce9154cd9a45ca5f6de1a737f9704e5"
+    },
+    {
+      "path": "libllama-quantize-impl.so",
+      "bytes": 159304,
+      "sha256": "15872d60da5d75e0c99baeb0edb96c47ceb23e760a1cd4ce6bd373d2782fcea3"
+    },
+    {
+      "path": "libllama.so",
+      "bytes": 3268000,
+      "sha256": "bd8755cc11271c22a87bcaf7a88031260fad2cba76bdfbf4aeaf91b935ebfd8a"
+    },
+    {
+      "path": "libmobiinfer.so",
+      "bytes": 2214680,
+      "sha256": "07687c61cb60481f82d7a48ae23447a8af994cb21fb52a6674558027732933a2"
+    },
+    {
+      "path": "libmtmd.so",
+      "bytes": 966000,
+      "sha256": "c9bae40b922ea6c0dfc61d7dbac4da9abdd7696a1b2435cd58812fde73d51565"
+    },
+    {
+      "path": "libomni.so",
+      "bytes": 1235528,
+      "sha256": "643cf7f3bb6ea1c7517e58010f0d0bf4677c7d981aae7250d060409ea3639b2c"
+    },
+    {
+      "path": "libomp.so",
+      "bytes": 961440,
+      "sha256": "268e38fc67be1ca5159b04d2ddfc6ded1e417bb1d00ec3e3f8f832f432319cd3"
+    },
+    {
+      "path": "libstable-diffusion.so",
+      "bytes": 41159072,
+      "sha256": "10d690e2cdf186a28dd765e648635a10b6cc85129272e0629104c007a2b86e52"
+    }
+  ],
+  "phone_operations": 0,
+  "source": {
+    "root": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source",
+    "url": "https://codeload.github.com/IPADS-SAI/Mobiinfer-Android/tar.gz/61b9a2c37a702eec985703434e7e4a440a413b41",
+    "archive_sha256": "c7d80f2cfad73550e840e109273c5bb6db318a68c3c8864df36aaf0a5ffb3737",
+    "archive_bytes": 179521501,
+    "commit": "61b9a2c37a702eec985703434e7e4a440a413b41"
+  }
+}

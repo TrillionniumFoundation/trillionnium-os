@@ -1,0 +1,11 @@
+package android.graphics;
+public final class BitmapFactory {
+ public static int decoded,recycled;
+ public static final class Options {public Bitmap.Config inPreferredConfig;public boolean inScaled,inPremultiplied;}
+ public static Bitmap decodeByteArray(byte[] bytes,int start,int length,Options options){
+  if(options.inScaled||options.inPremultiplied||options.inPreferredConfig!=Bitmap.Config.ARGB_8888)
+   throw new AssertionError("original pixel inspection options differ");
+  try{java.awt.image.BufferedImage image=javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(bytes,start,length));
+   if(image==null)return null;decoded++;return new Bitmap(image);}
+  catch(java.io.IOException invalid){return null;}}
+}

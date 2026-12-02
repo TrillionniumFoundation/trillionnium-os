@@ -10,7 +10,7 @@ public final class UiVenusContractHostTest {
     static Map<String,Object> map(Object... pairs){Map<String,Object> m=new LinkedHashMap<String,Object>();for(int i=0;i<pairs.length;i+=2)m.put((String)pairs[i],pairs[i+1]);return m;}
     static Map<String,Object> receipt(){
         Map<String,Object> r=map("schema","hepta.ui-venus-vlm-once.result.v1","request_id",x.id,"uid",x.uid,"euid",x.uid,"pid",12346,"parent_pid",x.parent,
-            "sdk_source_commit",UiVenusPins.SDK_COMMIT,"sdk_version","0.10.0","mode","vlm","runtime","llama_cpp","model_profile",UiVenusPins.PROFILE,
+            "sdk_source_commit",UiVenusPins.SDK_COMMIT,"sdk_version",LocalRuntimeConfig.SDK_VERSION,"mode","vlm","runtime","llama_cpp","model_profile",UiVenusPins.PROFILE,
             "model_repository",UiVenusPins.MODEL_REPO,"model_revision",UiVenusPins.MODEL_REVISION,"model_architecture","qwen35","tokenizer_pre","qwen35",
             "gguf_template_sha256",UiVenusPins.TEMPLATE_SHA,"official_mobile_revision",UiVenusPins.OFFICIAL_REVISION,"official_mobile_system_template_sha256",UiVenusPins.OFFICIAL_SYSTEM_SHA,
             "owner_embedded_system_suffix_sha256",x.inputs.ownerSha);
@@ -21,9 +21,9 @@ public final class UiVenusContractHostTest {
         for(String key:new String[]{"raw_text_truncated","automatic_retry","deadline_observed","callback_limit_observed","image_resize_by_worker","cpu_neural_retry_allowed","speculative_decoding","full_multimodal_input_qualified","no_context_shift_proven","pre_generation_multimodal_token_count_available","diagnostic_text_ids_passed_to_vlm","actions_dispatched","ordinary_app_qualified","native_tools_argument","handwritten_grammar","sampler_auto_grammar_used","vision_preprocess_shape_proven","per_operator_backend_coverage_proven"})r.put(key,false);
         r.putAll(map("worker_outcome","completed","error",null,"worker_exit_status_planned",0,"stop_reason","eos","raw_text_source","sdk_full_text","compute_requested","npu","device_resolved","HTP0","device_warning",null,"n_gpu_layers_create",99,
             "vit_device_requested","GPUOpenCL","vision_capability_query_rc",0,"image_count",1,"image_width_original",x.inputs.width,"image_height_original",x.inputs.height,"n_ctx_create",8192,"max_tokens",1024,"generate_attempt_count",1,"history_turns",0,"signal_observed",0));
-        r.put("sampler_requested",map("temperature",0.1,"top_p",0.95,"top_k",40,"min_p",0.05,"repetition_penalty",1.05,"presence_penalty",0.0,"frequency_penalty",0.3,"seed",42));
+        r.put("sampler_requested",map("temperature",0.1,"top_p",0.95,"top_k",40,"min_p",0.05,"repetition_penalty",1.05,"presence_penalty",0.0,"frequency_penalty",0.3,"seed",42,"set_fields",255));
         r.put("model_config_requested",map("n_batch",256,"n_ubatch",128,"n_seq_max",1));Map<String,Object> rc=new LinkedHashMap<String,Object>();for(String k:new String[]{"resolve","set_log_level","init","create","template","generate","destroy","deinit"})rc.put(k,0);r.put("sdk_rc",rc);
-        r.put("profile",map("generated_tokens",10,"prompt_tokens",600,"media_time_us",1));r.put("sdk_reported_token_total",610);
+        r.put("profile",map("generated_tokens",10,"prompt_tokens",600,"total_prompt_tokens",600,"media_time_us",1));r.put("sdk_reported_token_total",610);
         r.put("raw_text_bytes",artifacts.get("raw.txt").length);r.put("raw_text_sha256",MobiMindContract.sha(artifacts.get("raw.txt")));
         Map<String,Object> side=new LinkedHashMap<String,Object>();for(String n:new String[]{"formatted-prompt.txt","gguf-chat-template.jinja","diagnostic-text-only-token-ids.le32","sdk-generation-prefix.txt"})side.put(n,MobiMindContract.sha(artifacts.get(n)));r.put("prompt_sidecar_sha256",side);
         r.put("formatted_prompt_sha256",MobiMindContract.sha(artifacts.get("formatted-prompt.txt")));r.put("diagnostic_text_only_tokens",1);return r;
@@ -42,8 +42,8 @@ public final class UiVenusContractHostTest {
         }
         Map<String,Object> bad=receipt();bad.put("weights",Collections.emptyList());yes(!UiVenusContract.verifyCore(bad,artifacts,x,0).isEmpty());
         bad=receipt();bad.put("input_sha256",map("prompt",inputs.promptSha,"system",inputs.systemSha,"image",inputs.imageSha));yes(!UiVenusContract.verifyCore(bad,artifacts,x,0).isEmpty());
-        bad=receipt();bad.put("profile",map("generated_tokens",1024,"prompt_tokens",600,"media_time_us",1));yes(!UiVenusContract.verifyCore(bad,artifacts,x,0).isEmpty());
-        bad=receipt();bad.put("profile",map("generated_tokens",10,"prompt_tokens",8190,"media_time_us",1));yes(!UiVenusContract.verifyCore(bad,artifacts,x,0).isEmpty());
+        bad=receipt();bad.put("profile",map("generated_tokens",1024,"prompt_tokens",600,"total_prompt_tokens",600,"media_time_us",1));yes(!UiVenusContract.verifyCore(bad,artifacts,x,0).isEmpty());
+        bad=receipt();bad.put("profile",map("generated_tokens",10,"prompt_tokens",8190,"total_prompt_tokens",8190,"media_time_us",1));yes(!UiVenusContract.verifyCore(bad,artifacts,x,0).isEmpty());
         for(String name:new ArrayList<String>(artifacts.keySet())){byte[] old=artifacts.remove(name);yes(!UiVenusContract.verifyCore(receiptWithMissingSafe(name,old),artifacts,x,0).isEmpty());artifacts.put(name,old);}
         yes(!UiVenusContract.verifyCore(receipt(),artifacts,x,143).isEmpty());
         System.out.println("UI-Venus core contracts passed: "+assertions+"; synthetic receipts, not model qualification");

@@ -1,0 +1,3 @@
+package android.content.pm;
+public final class PackageManager {public static final int GET_PERMISSIONS=4096;public final PackageInfo info=new PackageInfo();
+ public PackageInfo getPackageInfo(String name,int flags){return info;}}

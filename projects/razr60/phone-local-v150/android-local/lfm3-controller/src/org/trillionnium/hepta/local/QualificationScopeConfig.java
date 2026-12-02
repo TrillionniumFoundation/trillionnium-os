@@ -180,16 +180,62 @@ final class QualificationScopeConfig {
      * This exposes identity facts only; it does not install a scope or grant tools. */
     static final class CompletionInstalledIdentity {
         private final Installed installed;
-        final String packageName;final int uid;final Map<String,String> apkHashes;
+        private final BackgroundSession profileSession;
+        final org.trillionnium.hepta.background.ProfileTarget profileTarget;
+        final String packageName;final int uid;final long versionCode;final Map<String,String> apkHashes;
         private CompletionInstalledIdentity(Installed value){
-            installed=value;packageName=value.packageName;uid=value.uid;
+            installed=value;profileTarget=null;profileSession=null;packageName=value.packageName;uid=value.uid;versionCode=value.version;
             Map<String,String> hashes=new TreeMap<String,String>();
             for(Map.Entry<String,Apk> e:value.apks.entrySet())hashes.put(e.getKey(),e.getValue().sha256);
             apkHashes=java.util.Collections.unmodifiableMap(hashes);
         }
+        private CompletionInstalledIdentity(org.trillionnium.hepta.background.ProfileTarget target){
+            this(target,null);
+        }
+        private CompletionInstalledIdentity(org.trillionnium.hepta.background.ProfileTarget target,BackgroundSession session){
+            installed=null;profileTarget=target;profileSession=session;packageName=target.packageName;uid=target.fullUid;
+            versionCode=target.versionCode;apkHashes=target.apkHashes;
+            QualificationScope.require(session==null||target.same(session.profileTarget()),"captured profile session target differs");
+        }
+        static CompletionInstalledIdentity captureNativeApp(Context context,NativeAppGoal goal,BackgroundSession background)throws Exception{
+            if(background==null||background.profileTarget()==null)return captureNativeApp(context,goal);
+            background.verifyProfileInstallation();
+            org.trillionnium.hepta.background.ProfileTarget target=background.profileTarget();
+            QualificationScope.require(goal!=null&&(NativeAppGoal.CTRIP_PACKAGE.equals(goal.packageName)
+                    ||NativeAppGoal.XIAOMI_PACKAGE.equals(goal.packageName))
+                    &&goal.packageName.equals(target.packageName),"explicit profile native target differs");
+            return new CompletionInstalledIdentity(target,background);
+        }
+        static CompletionInstalledIdentity captureManagedNotes(BackgroundSession background)throws Exception{
+            QualificationScope.require(background!=null&&background.selection.independentProfileDisplay,"explicit managed Notes scope required");
+            org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(background.profileTarget());
+            background.verifyProfileInstallation();background.inspectProfileNotes();
+            return new CompletionInstalledIdentity(background.profileTarget(),background);
+        }
         static CompletionInstalledIdentity captureNotes(Context context)throws Exception{
             Installed value=Installed.capture(context,"com.motorola.stylus");
             QualificationScope.require(value.uid>=10000&&value.uid<90000,"completion target must be an ordinary installed app");
+            return new CompletionInstalledIdentity(value);
+        }
+        /** Identity capture for an explicit read-only observation result. This
+         * adds no package, launch, input permission or business result provider. */
+        static CompletionInstalledIdentity captureObservedPage(Context context,TaskAuthorization.Gate authorization,
+                BackgroundSession background)throws Exception{
+            QualificationScope.require(authorization!=null&&background!=null&&background.selection!=null,
+                    "page observation requires the actual background selection");
+            authorization.ready();background.selection.requireTaskTarget(authorization.authorization.immutableOwner(),authorization.authorization);
+            BackgroundTaskTarget target=background.selection.taskTarget;
+            QualificationScope.require(target!=null&&target.explicitSelection&&!target.webHelper()&&target.nativeGoal==null
+                    &&new java.util.HashSet<String>(java.util.Arrays.asList("open","find_app","wait","done"))
+                        .containsAll(authorization.authorization.allowedTools),"page observation has no business or input authority");
+            if(background.profileTarget()!=null){
+                background.verifyProfileInstallation();
+                QualificationScope.require(target.profileTarget!=null&&target.profileTarget.same(background.profileTarget()),
+                        "page observation profile selection changed");
+                return new CompletionInstalledIdentity(background.profileTarget(),background);
+            }
+            Installed value=Installed.capture(context,target.packageName);
+            QualificationScope.require(value.uid>=10000&&value.uid<90000,"page observation requires an ordinary selected app UID");
             return new CompletionInstalledIdentity(value);
         }
         static CompletionInstalledIdentity captureCalculator(Context context)throws Exception{
@@ -197,11 +243,30 @@ final class QualificationScopeConfig {
             QualificationScope.require(value.uid>=10000&&value.uid<90000,"Calculator input target must be an ordinary installed app");
             return new CompletionInstalledIdentity(value);
         }
-        void verify(Context context)throws Exception{installed.verify(context);}
+        static CompletionInstalledIdentity captureNativeApp(Context context,NativeAppGoal goal)throws Exception{
+            QualificationScope.require(goal!=null&&(NativeAppGoal.CTRIP_PACKAGE.equals(goal.packageName)
+                    ||NativeAppGoal.XIAOMI_PACKAGE.equals(goal.packageName)),"native result provider is unavailable for this App");
+            Installed value=Installed.capture(context,goal.packageName);
+            QualificationScope.require(value.uid>=10000&&value.uid<90000,"native completion target must be an ordinary installed app");
+            return new CompletionInstalledIdentity(value);
+        }
+        void verify(Context context)throws Exception{if(profileTarget==null)installed.verify(context);else ProfileCatalogueClient.requireCurrent(context,profileTarget);}
+        /** Active-task checks use the exact captured broker, never a cached success.
+         * Its original RPC re-reads target-user PM/profile state and the complete
+         * APK identity. The independent post-cleanup verify above remains separate. */
+        void verifyLive(Context context)throws Exception{
+            if(profileTarget==null){installed.verify(context);return;}
+            QualificationScope.require(profileSession!=null&&profileTarget.same(profileSession.profileTarget()),
+                    "same captured live profile session required");
+            profileSession.verifyProfileInstallation();
+            QualificationScope.require(profileTarget.same(profileSession.profileTarget()),"live profile session target changed");
+        }
         Map<String,Object> evidence(){
-            Map<String,Object> value=new java.util.LinkedHashMap<String,Object>();value.put("source","ordinary_package_manager_and_full_apk_hash");
+            Map<String,Object> value=new java.util.LinkedHashMap<String,Object>();
+            value.put("source",profileTarget==null?"ordinary_package_manager_and_full_apk_hash":"privileged_target_user_package_manager_and_full_apk_hash");
+            if(profileTarget!=null)value.put("profile_target",profileTarget.evidence());
             value.put("package",packageName);value.put("uid",uid);value.put("apk_hashes",apkHashes);
-            value.put("apk_set_sha256",installed.apkSetSha256);value.put("version_code",installed.version);return value;
+            value.put("apk_set_sha256",profileTarget==null?installed.apkSetSha256:profileTarget.apkSetSha256);value.put("version_code",versionCode);return value;
         }
     }
     /** APK-set hash = SHA256 of sorted UTF-8 `base|split:name<TAB>sha256<LF>` rows. */

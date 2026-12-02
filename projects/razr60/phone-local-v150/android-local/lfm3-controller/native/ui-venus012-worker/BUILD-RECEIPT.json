@@ -1,0 +1,215 @@
+{
+  "schema": "hepta.ui-venus.app-native-android-build.v1",
+  "compile_command": [
+    "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang",
+    "-std=c11",
+    "-O2",
+    "-fPIE",
+    "-pie",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/Users/qianqi/hepta-model-runtime-20261127-model-r1/secondary012-source-r1/native/ui-venus012-worker/native/vendor",
+    "-I/Users/qianqi/hepta-model-runtime-20261127-model-r1/secondary012-source-r1/native/ui-venus012-worker/native",
+    "/Users/qianqi/hepta-model-runtime-20261127-model-r1/secondary012-source-r1/native/ui-venus012-worker/native/probe-worker.c",
+    "-L/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib",
+    "-L/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp",
+    "-lgeniex",
+    "-lllama",
+    "-ldl",
+    "-lm",
+    "-Wl,-rpath,$ORIGIN",
+    "-Wl,-rpath-link,/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp",
+    "-Wl,-z,max-page-size=16384",
+    "-o",
+    "/Users/qianqi/hepta-model-runtime-20261127-model-r1/secondary012-build-r1/ui-venus/libhepta_ui_venus_runner.so"
+  ],
+  "actual_ndk_revision": "28.1.13356709",
+  "ndk_directory": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358",
+  "compiler_version": "Android (13324770, +pgo, -bolt, +lto, -mlgo, based on r530567d) clang version 19.0.0 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)\nTarget: aarch64-unknown-linux-android30\nThread model: posix\nInstalledDir: /Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin\n",
+  "compiler_sha256": "cf2d40be93fb6051d3a66f5d6bdd24ccbe6595913040460f3607a241d562af76",
+  "source_properties_sha256": "84bef2c605bb263571c299f1eef3307ff58f741710f8cce514cb525b28567f41",
+  "source_generation_sha256": "a032a49e0a05ef5d608bf2cb1ad28a2ef6335ef2b243fcf34b2bab34aed6ab04",
+  "worker_source_sha256": "767fd5c1f4ae3beba8ea22cc86d3de4923cefede6b29eab5993ebe4d001b8229",
+  "wrapper_source_sha256": "d175b07f001ebc006f50041b0c6eab3aeae31400a7ab21ec78174d880a125941",
+  "entry_guard_sha256": "f9d8d6d4cc29257990c9a1d85dda5550157a473511f199683d63b7aa45f24bf5",
+  "sdk_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+  "llama_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "source_boundary": {
+    "schema": "hepta.ui-venus.geniex012-source-migration.v1",
+    "passed": true,
+    "baseline_source_generation_sha256": "4bd089e0d061ce1832fda00e764b28e282eb2a991c6037fa50d6f585f3543000",
+    "baseline_members_verified": 19,
+    "unchanged_members": [
+      "native/app-entry-guard.h",
+      "native/official-mobile.h",
+      "native/parent-death-guard.h",
+      "native/phase-timing.h",
+      "native/publish-appuid.inc",
+      "native/sha256-dispatch.h",
+      "native/vendor/llama/LICENSE",
+      "native/vendor/llama/ggml-alloc.h",
+      "native/vendor/llama/ggml-cpu.h",
+      "native/vendor/llama/ggml-opt.h",
+      "native/vendor/llama/gguf.h"
+    ],
+    "shared_sdk_headers_match": true,
+    "model_pair_unchanged": true,
+    "only_declared_abi_migration": true,
+    "phone_contacted": false
+  },
+  "original_core_byte_unchanged": false,
+  "original_shell_candidate_modified": false,
+  "only_model_identity_literals_changed": false,
+  "abi_migration_verified": true,
+  "profile": "ui-venus2-9b-q4_0-f16-mmproj",
+  "runtime_core_source_sha256": "dded2523de145685c171fd3dfe56c9a2e101c00beff6e6c8d7560eb6977a46a9",
+  "baseline_app_source_generation_sha256": "c84fd4e7d97f2657aaf3e16f1307ba032ca9dc6c03f0f5d5a4fa3659960a91d5",
+  "build_helper_sha256": "e8ab1cfb5514f19f2549513b972a47c9bcd0724869799e68565e5f8704ed26b5",
+  "sdk_runtime_pins_sha256": "a4cea5057cfacb4f0f45036c56873ef52e8c008428b54b7ceb50de4f5d91766f",
+  "model": {
+    "name": "UI-Venus-2-9B-Q4_0.gguf",
+    "bytes": 5482832672,
+    "sha256": "2e881d6e74899b47b1f0c9052abeeb0a7ff55913dfb18d942a3de3cadb3d1adb"
+  },
+  "mmproj": {
+    "name": "mmproj-UI-Venus-2-9B-f16.gguf",
+    "bytes": 918165664,
+    "sha256": "6ef77c3bf87391664be7cd71c595352e7281dabe52f24e961e2deace550f3af2"
+  },
+  "context_tokens": 8192,
+  "max_tokens": 1024,
+  "deadline_ms": 300000,
+  "enable_thinking": true,
+  "full_multimodal_token_admission_proven": false,
+  "no_context_shift_proven": false,
+  "required_vlm_imports": [
+    "geniex_vlm_create",
+    "geniex_vlm_get_capabilities",
+    "geniex_vlm_apply_chat_template",
+    "geniex_vlm_generate",
+    "geniex_vlm_destroy"
+  ],
+  "worker": {
+    "name": "libhepta_ui_venus_runner.so",
+    "bytes": 58208,
+    "sha256": "240c10cd428e72cb7361c1d022734327748eacdbaf070951d7f7d688136dd95c",
+    "elf_machine": "AArch64",
+    "elf_type": "DYN-PIE",
+    "dt_needed": [
+      "libgeniex.so",
+      "libllama.so",
+      "libdl.so",
+      "libm.so",
+      "libc.so"
+    ],
+    "runpath": [
+      "$ORIGIN"
+    ]
+  },
+  "sdk_libraries": [
+    {
+      "name": "libggml-opencl.so",
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-opencl.so"
+    },
+    {
+      "name": "libggml-hexagon.so",
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-hexagon.so"
+    },
+    {
+      "name": "libmtmd.so",
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libmtmd.so"
+    },
+    {
+      "name": "libggml-cpu.so",
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-cpu.so"
+    },
+    {
+      "name": "libgeniex_plugin_llama_cpp.so",
+      "bytes": 472368,
+      "sha256": "7d93516eea9527c6bc30951344d341b9da1159e8ea1cb39dd2c3818061bf3a29",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libgeniex_plugin.so"
+    },
+    {
+      "name": "libggml.so",
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml.so"
+    },
+    {
+      "name": "libggml-htp-v79.so",
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-htp-v79.so"
+    },
+    {
+      "name": "libllama-common.so",
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libllama-common.so"
+    },
+    {
+      "name": "libllama.so",
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libllama.so"
+    },
+    {
+      "name": "libomp.so",
+      "bytes": 1234864,
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libomp.so"
+    },
+    {
+      "name": "libggml-base.so",
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-base.so"
+    },
+    {
+      "name": "libgeniex.so",
+      "bytes": 19681664,
+      "sha256": "1652df8156ed62d3a53925a95011d396f43fba73f1be1af1e037798d680e3c78",
+      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/libgeniex.so"
+    }
+  ],
+  "dt_needed": [
+    "libgeniex.so",
+    "libllama.so",
+    "libdl.so",
+    "libm.so",
+    "libc.so"
+  ],
+  "runpath": [
+    "$ORIGIN"
+  ],
+  "sha2_instruction_owners": {
+    "hepta_sha256_armv8_blocks": 56
+  },
+  "elapsed_seconds": 0.5250797920000001,
+  "same_directory_bootstrap_unchanged": true,
+  "android_executed": false,
+  "model_inference_performed": false,
+  "ordinary_app_qualified": false,
+  "dispatcher_connected": false,
+  "phone_contacted": false,
+  "installed_runtime_modified": false,
+  "app_entry_policy": {
+    "expected_uid_argument": true,
+    "minimum_uid": 10000,
+    "real_and_effective_uid_match": true,
+    "parent_package": "org.trillionnium.hepta.local",
+    "direct_parent_before_after": true,
+    "selinux_domain_proven": false,
+    "private_files_root_argument": true,
+    "shell_fallback": false
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.local-vlm.worker-packaging.v1",
+  "worker_build_qualified": true,
+  "ordinary_app_runtime_qualified": false,
+  "phone_contacted": false,
+  "source_manifest_sha256": "91c5943d332c82ddb1b7e81d4836d5a7f1809cd0c1018ba53682f2751f61b3bf",
+  "reference_build_receipt_sha256": "900c1c4a9dea7b238bb2943e6c8f9d94fe5459ce485714c5b9e06ed876038691",
+  "llama_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "geniex_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+  "worker": {
+    "apk_name": "libhepta_local_vlm_runner.so",
+    "source_name": "libhepta_local_vlm_runner.so",
+    "bytes": 153952,
+    "sha256": "1a162e0ee3d9e9d4765bb90659c7961f19609e38e6a8b1a0c09a85cdaea987e0",
+    "needed": [
+      "libllama-common.so",
+      "libmtmd.so",
+      "libllama.so",
+      "libggml.so",
+      "libggml-base.so",
+      "libdl.so",
+      "libm.so",
+      "libc.so"
+    ],
+    "runpath": "$ORIGIN"
+  },
+  "runtime": [
+    {
+      "name": "libllama.so",
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"
+    },
+    {
+      "name": "libmtmd.so",
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"
+    },
+    {
+      "name": "libllama-common.so",
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"
+    },
+    {
+      "name": "libggml.so",
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"
+    },
+    {
+      "name": "libggml-base.so",
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"
+    },
+    {
+      "name": "libggml-cpu.so",
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"
+    },
+    {
+      "name": "libggml-hexagon.so",
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"
+    },
+    {
+      "name": "libggml-htp-v79.so",
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"
+    },
+    {
+      "name": "libggml-opencl.so",
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"
+    },
+    {
+      "name": "libomp.so",
+      "bytes": 1234864,
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"
+    }
+  ],
+  "vendor_needed": [
+    {
+      "from": "libggml-opencl.so",
+      "needed": "libOpenCL.so",
+      "device_namespace_verified": false
+    }
+  ],
+  "vendor_versioned_symbols": [
+    "clBuildProgram@OPENCL_1.0",
+    "clCreateBuffer@OPENCL_1.0",
+    "clCreateBufferWithProperties@OPENCL_3.0",
+    "clCreateCommandQueue@OPENCL_1.0",
+    "clCreateContext@OPENCL_1.0",
+    "clCreateImage@OPENCL_1.2",
+    "clCreateKernel@OPENCL_1.0",
+    "clCreateProgramWithBinary@OPENCL_1.0",
+    "clCreateProgramWithSource@OPENCL_1.0",
+    "clCreateSubBuffer@OPENCL_1.1",
+    "clEnqueueBarrierWithWaitList@OPENCL_1.2",
+    "clEnqueueCopyBuffer@OPENCL_1.0",
+    "clEnqueueFillBuffer@OPENCL_1.2",
+    "clEnqueueMapBuffer@OPENCL_1.0",
+    "clEnqueueMarkerWithWaitList@OPENCL_1.2",
+    "clEnqueueNDRangeKernel@OPENCL_1.0",
+    "clEnqueueReadBuffer@OPENCL_1.0",
+    "clEnqueueUnmapMemObject@OPENCL_1.0",
+    "clEnqueueWriteBuffer@OPENCL_1.0",
+    "clFinish@OPENCL_1.0",
+    "clFlush@OPENCL_1.0",
+    "clGetDeviceIDs@OPENCL_1.0",
+    "clGetDeviceInfo@OPENCL_1.0",
+    "clGetKernelSubGroupInfo@OPENCL_2.1",
+    "clGetKernelWorkGroupInfo@OPENCL_1.0",
+    "clGetPlatformIDs@OPENCL_1.0",
+    "clGetPlatformInfo@OPENCL_1.0",
+    "clGetProgramBuildInfo@OPENCL_1.0",
+    "clGetProgramInfo@OPENCL_1.0",
+    "clReleaseEvent@OPENCL_1.0",
+    "clReleaseKernel@OPENCL_1.0",
+    "clReleaseMemObject@OPENCL_1.0",
+    "clReleaseProgram@OPENCL_1.0",
+    "clSetKernelArg@OPENCL_1.0",
+    "clWaitForEvents@OPENCL_1.0"
+  ],
+  "profiles": [
+    {
+      "id": "ui-venus-2-9b-q4_0",
+      "directory": "ui-venus-model",
+      "architecture": "qwen35",
+      "tokenizer_pre": "qwen35",
+      "template_bytes": 7740,
+      "template_sha256": "4a3d47f53cc133e5dc859e9532fcb74baf0459ef426b8f107a3ac6e5926533e5",
+      "model": {
+        "name": "UI-Venus-2-9B-Q4_0.gguf",
+        "bytes": 5482832672,
+        "sha256": "2e881d6e74899b47b1f0c9052abeeb0a7ff55913dfb18d942a3de3cadb3d1adb"
+      },
+      "projector": {
+        "name": "mmproj-UI-Venus-2-9B-f16.gguf",
+        "bytes": 918165664,
+        "sha256": "6ef77c3bf87391664be7cd71c595352e7281dabe52f24e961e2deace550f3af2"
+      }
+    },
+    {
+      "id": "gui-owl-1.5-4b-instruct-i1-q4_0",
+      "directory": "gui-owl-model",
+      "architecture": "qwen3vl",
+      "tokenizer_pre": "qwen2",
+      "tokenizer_model": "gpt2",
+      "template_bytes": 5292,
+      "template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+      "model": {
+        "name": "GUI-Owl-1.5-4B-Instruct.i1-Q4_0.gguf",
+        "bytes": 2375774624,
+        "sha256": "c71f372d2e2b71f173622f1966ac6a1bc60da1c2dbdd6d92534ab6f83724b8df"
+      },
+      "projector": {
+        "name": "GUI-Owl-1.5-4B-Instruct.mmproj-f16.gguf",
+        "bytes": 836180288,
+        "sha256": "eabdc0291d460f2e68874f51044030a7da8fe956c2a6b86abd69fd701227c105"
+      }
+    },
+    {
+      "id": "lfm3-vl-2b-qad-q4_0",
+      "directory": "lfm3-vl-model",
+      "architecture": "lfm3",
+      "tokenizer_pre": "lfm2",
+      "tokenizer_model": "gpt2",
+      "template_bytes": 12129,
+      "template_sha256": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "model": {
+        "name": "LFM3-VL-2B-QAD-Q4_0.gguf",
+        "bytes": 1049615648,
+        "sha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6"
+      },
+      "projector": {
+        "name": "mmproj-LFM3-VL-2B-F16.gguf",
+        "bytes": 378996032,
+        "sha256": "1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e"
+      },
+      "application_mode": "observation_only",
+      "ordinary_app_runtime_qualified": false
+    },
+    {
+      "id": "gemma4-e2b-qat-q4_0-vl",
+      "directory": "gemma4-e2b-vl-model",
+      "architecture": "gemma4",
+      "tokenizer_pre": "",
+      "tokenizer_pre_key_present": false,
+      "tokenizer_model": "gemma4",
+      "template_bytes": 18569,
+      "template_sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+      "model": {
+        "name": "gemma-4-E2B_q4_0-it.gguf",
+        "bytes": 3349516256,
+        "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634"
+      },
+      "projector": {
+        "name": "gemma-4-E2B-it-mmproj.gguf",
+        "bytes": 986833664,
+        "sha256": "021059cce659fe7f9170d5599761d7bbaf644b798dab9503aca30dc43e6beb14"
+      },
+      "application_mode": "explicit_tools",
+      "ordinary_app_runtime_qualified": false
+    }
+  ],
+  "reference_build_receipt_name": "ANDROID-BUILD-GEMMA4-VL-R1.json",
+  "linked_backend_host_receipt_name": "LINKED-BACKENDS-HOST-GEMMA4-VL-R1.json",
+  "vision_init_order_host_receipt_name": "VISION-INIT-ORDER-HOST-GEMMA4-VL-R1.json",
+  "opencl_lifecycle_host_receipt_name": "OPENCL-LIFECYCLE-HOST-GEMMA4-VL-R1.json"
+}

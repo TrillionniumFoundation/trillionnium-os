@@ -85,7 +85,7 @@ public final class QualificationScopeHostTest {
             check(latch.await(10,TimeUnit.SECONDS),"controller terminal timeout");
             write(dir.resolve("host-native-call-count.txt"),bytes(Integer.toString(model.calls)),0600);return result[0];
         }
-        public void close(){if(controller!=null)controller.close();if(service.ownedController!=null)service.ownedController.close();service.releaseTask(task);Handler.queued.clear();Handler.hold=false;Handler.holdPosts=false;}
+        public void close(){if(controller!=null)controller.close();if(service.ownedController!=null)service.ownedController.close();service.awaitWorkers();service.releaseTask(task);Handler.queued.clear();Handler.hold=false;Handler.holdPosts=false;}
     }
     static final class CountingModel implements LocalInference {
         final Env env;final String action,target;final Runnable mutate;int calls;
@@ -247,12 +247,87 @@ public final class QualificationScopeHostTest {
             QualificationScopeConfig.Bound bound=QualificationScopeConfig.capture(e.service,e.task,e.scopeSha,e.runtime);
             rejects(()->bound.requireReady());check(bound.restricted()&&e.scopeSha.equals(bound.actualSha256)&&bound.runtimeFile==null,"intermediate child symlink must be refused before runtime read");
         }});
+        test("canonical_context_root_keeps_session_leaf_symlink_rejected",()->{try(Env e=new Env(false,true)){
+            Path leaf=e.dir.resolve("control-session.json"),target=e.dir.resolve("same-session-bytes.json");
+            byte[] content=bytes("{\"status\":\"pending\"}");write(target,content,0600);Files.createSymbolicLink(leaf,target);
+            java.lang.reflect.Method reader=LocalTaskSession.class.getDeclaredMethod("readSessionRecord",File.class);reader.setAccessible(true);
+            boolean refused=false;
+            try{reader.invoke(null,leaf.toFile());}
+            catch(java.lang.reflect.InvocationTargetException wrapped){
+                Throwable cause=wrapped.getCause();
+                check(cause instanceof IOException&&"session record is not a direct private file".equals(cause.getMessage()),"actual strict reader must reject the child symlink");refused=true;
+            }
+            check(refused&&Files.isSymbolicLink(leaf)&&Arrays.equals(content,Files.readAllBytes(target)),"rejected child symlink and target bytes remain unchanged");
+        }});
+    }
+    private static void concurrentHostFileDescriptorCase()throws Exception{
+        test("host_fd_registry_keeps_parallel_atomic_write_and_read_identity",()->{
+            final int workers=8,rounds=64;
+            final Path dir=Files.createTempDirectory(output,"fd-registry-");
+            final CyclicBarrier registered=new CyclicBarrier(workers),closed=new CyclicBarrier(workers);
+            ExecutorService pool=Executors.newFixedThreadPool(workers);
+            List<Future<Integer>> futures=new ArrayList<Future<Integer>>();
+            try{
+                for(int worker=0;worker<workers;worker++){
+                    final int id=worker;
+                    futures.add(pool.submit(()->{
+                        int completed=0;
+                        for(int round=0;round<rounds;round++){
+                            Path path=dir.resolve("writer-"+id+".json");
+                            byte[] expected=bytes("private-journal-"+id+"-"+round);
+                            android.util.AtomicFile file=new android.util.AtomicFile(path.toFile());
+                            FileOutputStream out=file.startWrite();
+                            FileDescriptor outputFd=out.getFD();
+                            FileDescriptor inputFd=null;
+                            boolean committed=false;
+                            try{
+                                registered.await(10,TimeUnit.SECONDS);
+                                // Each worker keeps its own registered descriptor while other
+                                // workers register, look up and retire distinct descriptors.
+                                int mode=(id%2==0)?0600:0640;
+                                android.system.Os.fchmod(outputFd,mode);
+                                out.write(expected);out.flush();
+                                check((android.system.Os.fstat(outputFd).st_mode&0777)==mode,"chmod must apply to this registered output");
+                                Thread.yield();
+                                inputFd=android.system.Os.open(path.toString(),android.system.OsConstants.O_RDONLY,0);
+                                check(android.system.Os.fstat(inputFd).st_ino==android.system.Os.lstat(path.toString()).st_ino,"read descriptor must retain its file identity");
+                                byte[] actual=new byte[expected.length+1];
+                                int count=android.system.Os.read(inputFd,actual,0,actual.length);
+                                check(count==expected.length&&Arrays.equals(expected,Arrays.copyOf(actual,count)),"parallel read must use the matching output bytes");
+                                android.system.Os.close(inputFd);inputFd=null;
+                                file.finishWrite(out);committed=true;
+                                boolean forgotten=false;
+                                try{android.system.Os.fchmod(outputFd,0600);}
+                                catch(IOException expectedRefusal){forgotten="untracked fixture output".equals(expectedRefusal.getMessage());}
+                                check(forgotten,"retired descriptor must remain refused");
+                                completed++;
+                            }finally{
+                                if(inputFd!=null)android.system.Os.close(inputFd);
+                                if(!committed)file.failWrite(out);
+                            }
+                            closed.await(10,TimeUnit.SECONDS);
+                        }
+                        return completed;
+                    }));
+                }
+                int completed=0;
+                for(Future<Integer> future:futures)completed+=future.get(30,TimeUnit.SECONDS);
+                check(completed==workers*rounds,"all concurrent file lifecycles must finish");
+                boolean unknown=false;
+                try{android.system.Os.fchmod(new FileDescriptor(),0600);}
+                catch(IOException expectedRefusal){unknown="untracked fixture output".equals(expectedRefusal.getMessage());}
+                check(unknown,"unknown descriptor must remain refused");
+            }finally{
+                pool.shutdownNow();
+                check(pool.awaitTermination(10,TimeUnit.SECONDS),"host file workers must be joined");
+            }
+        });
     }
     public static void main(String[] args)throws Exception{
         check(args.length==1||(args.length==2&&"--apk-splits-only".equals(args[1])),"unexpected host test mode");
         output=Paths.get(args[0]);Files.createDirectories(output);apkSplitCases();
         if(args.length==2){writeResult();return;}
-        privatePathCases();
+        privatePathCases();concurrentHostFileDescriptorCase();
         test("closed_config_exact_roles_and_proof_identity",()->{try(Env e=new Env(true)){QualificationScope.Config c=QualificationScope.Config.parse(e.config);check(c.allows(SETTINGS)&&c.allows(SEARCH)&&c.allows(CALC)&&c.allows(HOME),"all roles");for(String p:FOREIGN)check(!c.allows(p),"foreign excluded");}});
         test("closed_config_missing_unknown_duplicate_and_type_rejected",()->{try(Env e=new Env(true)){
             final Map<String,Object> missing=new LinkedHashMap<String,Object>(e.fields);missing.remove("search_observation_sha256");rejects(()->QualificationScope.Config.parse(bytes(new JSONObject(missing).toString())));
@@ -335,7 +410,10 @@ public final class QualificationScopeHostTest {
         }});
         test("owned_type_readback_exception_is_recorded_without_late_effect",()->{try(Env e=new Env(true)){
             e.bind(e.scopeSha);HeptaAccessibilityService.ActionOutcome[] reply=new HeptaAccessibilityService.ActionOutcome[1];Handler.hold=true;
-            e.service.enqueue(e.action("type",SETTINGS),()->false,value->reply[0]=value);e.service.node.onRefresh=()->{throw new IllegalStateException("node disappeared after accepted write");};Handler.drain();
+            // The worker now owns settling/readback before it queues the UI callback.
+            // Inject at the actual effect endpoint so the same readback failure still occurs.
+            e.service.effectHook=()->{e.service.node.onRefresh=()->{throw new IllegalStateException("node disappeared after accepted write");};};
+            e.service.enqueue(e.action("type",SETTINGS),()->false,value->reply[0]=value);Handler.drain();
             check(reply[0]!=null&&!reply[0].accepted&&reply[0].dispatched&&reply[0].qualificationScope.getBoolean("callback_lease_current")&&e.service.node.actions==1,"readback failure retained one known dispatch");
         }});
         test("disconnected_service_late_callback_does_not_throw_or_borrow",()->{try(Env e=new Env(true)){
@@ -369,16 +447,68 @@ public final class QualificationScopeHostTest {
             check(tasks.lastResult!=null&&e.scopeSha.equals(tasks.lastResult.expectedScopeSha256)&&session!=null,"controller receives original expectation");check(e.scopeSha.equals(session.getString("expected_scope_sha256"))&&e.scopeSha.equals(session.getString("actual_scope_sha256")),"session terminal binds both hashes");
             rejects(()->ui.scopeLaunch.claim("打开设置"));
         }});
+        test("actual_ui_start_canonical_context_root_alias_commits_and_completes",()->{try(Env e=new Env(true,true)){
+            CountingModel model=new CountingModel(e,"done",SETTINGS,null);e.service.testInference=model;
+            LocalModelEngine engine=new LocalModelEngine(Paths.get(e.pm.packages.get("org.trillionnium.hepta.local").applicationInfo.sourceDir).toFile(),e.runtime);LocalTaskSession tasks=new LocalTaskSession(e.service,engine);ScopeUiFixture ui=new ScopeUiFixture(tasks,engine);
+            ui.intent(new Intent().putExtra("task","打开设置").putExtra(QualificationScope.EXPECTED_EXTRA,e.scopeSha));Handler.hold=true;check(ui.start(),"ordinary button schedules");
+            check("user_button".equals(tasks.origin)&&e.scopeSha.equals(tasks.expectedScopeSha),"source and expectation bound in pending session");
+            ui.intent(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).putExtra("task","new ordinary task"));check(e.scopeSha.equals(tasks.expectedScopeSha),"running pending session immutable");
+            Handler.drain();long end=System.currentTimeMillis()+10000;JSONObject session=null;
+            // The host Handler executes worker callbacks directly; wait for the actual
+            // terminal session write, rather than racing controller.running=false.
+            while(System.currentTimeMillis()<end){
+                if(tasks.blocked)break;
+                try{JSONObject candidate=new JSONObject(new String(Files.readAllBytes(e.dir.resolve("control-session.json")),StandardCharsets.UTF_8));
+                    if(tasks.lastResult!=null&&"partial".equals(candidate.getString("status"))){session=candidate;break;}}
+                catch(Exception transientWrite){/* host AtomicFile fixture can expose an in-progress write */}
+                Thread.sleep(1);
+            }
+            check(tasks.lastResult!=null&&e.scopeSha.equals(tasks.lastResult.expectedScopeSha256)&&session!=null,"alias-root ordinary task did not complete: "+tasks.log);check(e.scopeSha.equals(session.getString("expected_scope_sha256"))&&e.scopeSha.equals(session.getString("actual_scope_sha256")),"session terminal binds both hashes");
+            check(model.calls>0&&"user_button".equals(session.getString("origin"))&&session.getString("task_id").matches("[0-9a-f]{32}"),"ordinary controller/model request and terminal identity required");
+            check(Arrays.equals(Files.readAllBytes(e.dir.resolve("control-session.json")),Files.readAllBytes(new File(e.service.getFilesDir(),"control-session.json").toPath())),"framework alias and captured canonical root must name the same final journal bytes");
+            rejects(()->ui.scopeLaunch.claim("打开设置"));
+        }});
         test("actual_ui_bad_or_edited_expected_prefill_cannot_start",()->{try(Env e=new Env(true)){
             LocalModelEngine engine=new LocalModelEngine(Paths.get(e.pm.packages.get("org.trillionnium.hepta.local").applicationInfo.sourceDir).toFile(),e.runtime);LocalTaskSession tasks=new LocalTaskSession(e.service,engine);ScopeUiFixture ui=new ScopeUiFixture(tasks,engine);
             ui.intent(new Intent().putExtra("task","打开设置").putExtra(QualificationScope.EXPECTED_EXTRA,e.scopeSha));ui.taskInput.text="修改任务";check(!ui.start()&&!tasks.isRunning(),"edited owner denied");
             ui.intent(new Intent().putExtra("task","打开设置").putExtra(QualificationScope.EXPECTED_EXTRA,"bad"));check(!ui.start(),"malformed expectation denied");
             ui.endUi();check(ui.scopeLaunch.claim("普通任务")==null,"explicit stop clears only UI claim");
         }});
-        test("actual_private_debug_start_passes_same_expected_scope",()->{try(Env e=new Env(true)){
-            e.service.testInference=new CountingModel(e,"done",SETTINGS,null);LocalModelEngine engine=new LocalModelEngine(Paths.get(e.pm.packages.get("org.trillionnium.hepta.local").applicationInfo.sourceDir).toFile(),e.runtime);LocalTaskSession tasks=new LocalTaskSession(e.service,engine);ScopeUiFixture ui=new ScopeUiFixture(tasks,engine);
-            Handler.hold=true;ui.intent(new Intent().putExtra("auto_task",true).putExtra("test_nonce","synthetic-nonce").putExtra(QualificationScope.EXPECTED_EXTRA,e.scopeSha));
-            check(tasks.pending&&e.scopeSha.equals(tasks.expectedScopeSha)&&"private_debug_nonce".equals(tasks.origin),"core private trigger expectation");ui.endUi();check(!tasks.isRunning(),"pending cancelled");
+        test("actual_mode_reader_defaults_background_and_preserves_explicit_choices",()->{
+            Map<String,Object> saved=new HashMap<String,Object>();BackgroundModePreferencesFixture.saved=saved;
+            check(BackgroundModePreferencesFixture.mode(null),"an absent saved preference must default to background");
+            saved.put("enabled",Boolean.FALSE);check(!BackgroundModePreferencesFixture.mode(null),"explicit manual foreground choice remains valid");
+            saved.put("enabled",Boolean.TRUE);check(BackgroundModePreferencesFixture.mode(null),"saved background choice remains valid");
+            saved.put("enabled","false");boolean malformed=false;
+            try{BackgroundModePreferencesFixture.mode(null);}catch(IllegalStateException expected){malformed=true;}
+            check(malformed,"malformed preference must not become a foreground choice");
+        });
+        test("actual_scoped_prefill_keeps_background_and_refuses_scope_conversion",()->{try(Env e=new Env(true)){
+            LocalModelEngine engine=new LocalModelEngine(Paths.get(e.pm.packages.get("org.trillionnium.hepta.local").applicationInfo.sourceDir).toFile(),e.runtime);LocalTaskSession tasks=new LocalTaskSession(e.service,engine);ScopeUiFixture ui=new ScopeUiFixture(tasks,engine);
+            ui.backgroundMode.setChecked(true);byte[] scopeBefore=Files.readAllBytes(e.dir.resolve(QualificationScope.FILE_NAME));
+            ui.intent(new Intent().putExtra("task","打开设置").putExtra(QualificationScope.EXPECTED_EXTRA,e.scopeSha));
+            check(ui.backgroundMode.isChecked()&&e.scopeSha.equals(ui.scopeLaunch.claim("打开设置")),"scope prefill must preserve background mode and original scope binding");
+            check(!ui.start()&&!tasks.isRunning()&&e.service.effects()==0,"foreground qualification cannot be converted to background authority");
+            check(Arrays.equals(scopeBefore,Files.readAllBytes(e.dir.resolve(QualificationScope.FILE_NAME))),"refusal cannot change the qualification scope");
         }});
+        for(boolean background:new boolean[]{false,true})for(String nonce:new String[]{"synthetic-nonce","invalid",null})
+            test("actual_private_debug_refused_before_nonce_mode_"+background+"_nonce_"+nonce,()->{try(Env e=new Env(true)){
+                CountingModel model=new CountingModel(e,"done",SETTINGS,null);e.service.testInference=model;
+                LocalModelEngine engine=new LocalModelEngine(Paths.get(e.pm.packages.get("org.trillionnium.hepta.local").applicationInfo.sourceDir).toFile(),e.runtime);LocalTaskSession tasks=new LocalTaskSession(e.service,engine);ScopeUiFixture ui=new ScopeUiFixture(tasks,engine);
+                ui.backgroundMode.setChecked(background);
+                ui.intent(new Intent().putExtra("task","打开设置").putExtra(QualificationScope.EXPECTED_EXTRA,e.scopeSha));
+                byte[] scopeBefore=Files.readAllBytes(e.dir.resolve(QualificationScope.FILE_NAME));int consumes=PrivateDebugTask.consumeCalls;
+                Intent trigger=new Intent().putExtra("auto_task",true).putExtra("test_nonce",nonce).putExtra("task","自动请求不能替换已有任务")
+                        .putExtra("auto_run",true).putExtra(QualificationScope.EXPECTED_EXTRA,"bad");
+                Handler.hold=true;ui.intent(trigger);
+                check(!tasks.pending&&!tasks.isRunning()&&tasks.taskId==null&&model.calls==0&&e.service.effects()==0,"automatic request must create no session, model call or app effect");
+                check(PrivateDebugTask.consumeCalls==consumes&&!ui.debugConsumed&&!ui.debugAccepted&&ui.debugTriggers==1,"rejection must precede nonce consumption and record refusal");
+                check(ui.debugError!=null&&ui.debugError.contains("后台")&&ui.debugError.contains("开始任务"),"refusal explains the supported background Start path");
+                check(ui.backgroundMode.isChecked()==background&&"打开设置".equals(ui.taskInput.text)&&e.scopeSha.equals(ui.scopeLaunch.claim("打开设置")),"rejected automatic request cannot replace the owner's mode, task or scope");
+                check(Arrays.equals(scopeBefore,Files.readAllBytes(e.dir.resolve(QualificationScope.FILE_NAME))),"rejection cannot change persisted scope");
+                check(!Files.exists(e.dir.resolve("control-session.json"))&&Handler.queued.isEmpty(),"no task journal or queued automatic work");
+                check(!trigger.hasExtra("auto_task")&&!trigger.hasExtra("test_nonce")&&!trigger.hasExtra("auto_run"),"one-use launch selectors removed without consuming private nonce");
+                ui.intent(trigger);check(ui.debugTriggers==1&&PrivateDebugTask.consumeCalls==consumes&&!tasks.isRunning(),"Activity replay cannot revive rejected automatic request");
+            }});
     }
 }

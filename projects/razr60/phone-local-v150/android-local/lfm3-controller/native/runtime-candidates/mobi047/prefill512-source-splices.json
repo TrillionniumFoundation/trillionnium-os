@@ -1,0 +1,114 @@
+{
+  "authority_granted": false,
+  "files": {
+    "native/runtime-candidates/mobi047/controller-runtime.cpp": {
+      "after": {
+        "bytes": 15853,
+        "sha256": "2ad2dca98a6c11075254b749543c3df530860390df1e6c026b132707227ab0c7"
+      },
+      "before": {
+        "bytes": 15853,
+        "sha256": "a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566"
+      },
+      "splices": [
+        {
+          "after": "    p.n_batch = 512;\n",
+          "before": "    p.n_batch = 256;\n"
+        },
+        {
+          "after": "    p.n_ubatch = 512;\n",
+          "before": "    p.n_ubatch = 256;\n"
+        }
+      ]
+    },
+    "native/runtime-candidates/mobi047/mobi-worker.cpp": {
+      "after": {
+        "bytes": 26259,
+        "sha256": "e50ed58df40a5a854931901624338f51ea949610e71bad43afa8b4cf244b6ced"
+      },
+      "before": {
+        "bytes": 26221,
+        "sha256": "d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5"
+      },
+      "splices": [
+        {
+          "after": "                      {\"batch\", 512}, {\"ubatch\", 512}, {\"cache_slots\", 8}, {\"minimum_available_bytes\", memory_floor_bytes},",
+          "before": "                      {\"ubatch\", 256}, {\"cache_slots\", 8}, {\"minimum_available_bytes\", memory_floor_bytes},"
+        },
+        {
+          "after": "receipt[\"schema\"] = \"hepta.mobi047.prefill512.request.v1\";",
+          "before": "receipt[\"schema\"] = \"hepta.mobi047.request.v1\";"
+        },
+        {
+          "after": "terminal[\"schema\"] = \"hepta.mobi047.prefill512.task-terminal.v1\";",
+          "before": "terminal[\"schema\"] = \"hepta.mobi047.task-terminal.v1\";"
+        }
+      ]
+    },
+    "native/runtime-candidates/mobi047/worker-protocol.h": {
+      "after": {
+        "bytes": 5210,
+        "sha256": "212f31ce59c536215efec02513a711931eb2022cf54f3b082c129869f85ef911"
+      },
+      "before": {
+        "bytes": 5199,
+        "sha256": "22dc9120b757dd81bc1abd2ddb66bc1e550cd7eab9085f22504fc8f46fdb88b7"
+      },
+      "splices": [
+        {
+          "after": "constexpr const char * control_schema = \"hepta.mobi047.prefill512.control.v1\";",
+          "before": "constexpr const char * control_schema = \"hepta.mobi047.control.v1\";"
+        }
+      ]
+    },
+    "src/org/trillionnium/hepta/local/Mobi047Contract.java": {
+      "after": {
+        "bytes": 15455,
+        "sha256": "30c1385cff30488da7efb72dfd381321c0a9a78c723fcfc798652146658b1542"
+      },
+      "before": {
+        "bytes": 15390,
+        "sha256": "1d40d3d9cd2e14d19867694116325fcd244b04bef35f342ebfc3e82de27677f7"
+      },
+      "splices": [
+        {
+          "after": "public static final String CONTROL=\"hepta.mobi047.prefill512.control.v1\",REQUEST=\"hepta.mobi047.prefill512.request.v1\";",
+          "before": "public static final String CONTROL=\"hepta.mobi047.control.v1\",REQUEST=\"hepta.mobi047.request.v1\";"
+        },
+        {
+          "after": "runtime_manifest_sha256 trained_top_k bank batch ubatch cache_slots minimum_available_bytes scope_entered",
+          "before": "runtime_manifest_sha256 trained_top_k bank ubatch cache_slots minimum_available_bytes scope_entered"
+        },
+        {
+          "after": "number(value,\"trained_top_k\",8);number(value,\"bank\",256);number(value,\"batch\",512);number(value,\"ubatch\",512);number(value,\"cache_slots\",8);",
+          "before": "number(value,\"trained_top_k\",8);number(value,\"bank\",256);number(value,\"ubatch\",256);number(value,\"cache_slots\",8);"
+        },
+        {
+          "after": "task.common(value,\"hepta.mobi047.prefill512.task-terminal.v1\");",
+          "before": "task.common(value,\"hepta.mobi047.task-terminal.v1\");"
+        }
+      ]
+    },
+    "src/org/trillionnium/hepta/local/Mobi047Pins.java": {
+      "after": {
+        "bytes": 8848,
+        "sha256": "d92f93d4df634ac43026bcd02ac69ceb0f09ee07226eb57473a5f04b74877fab"
+      },
+      "before": {
+        "bytes": 8848,
+        "sha256": "06caada1d124b31f60ef0d14bdcac1f41851ce29162baa011305fd0f3ed21ddc"
+      },
+      "splices": [
+        {
+          "after": "public static final long WORKER_BYTES=1239688L;",
+          "before": "public static final long WORKER_BYTES=1238856L;"
+        },
+        {
+          "after": "60d7b75585eac03bcfe5b4b521f98370e6eb4cd49c3b393cce4da55b4ac9ccdc",
+          "before": "a85b4324709e8351eaab260ed0987fea76913c1d3a4fbddce85ca0a2e041e53c"
+        }
+      ]
+    }
+  },
+  "schema": "hepta.mobi047.prefill512.exact-source-inverse.v1"
+}

@@ -1,0 +1,92 @@
+    static Map<String,Object> exerciseXiaomiHomeScenario(final String scenario)throws Exception{
+        mainThread=Thread.currentThread();expect(!observationIoBusy.get()&&observationIo.active.get()==0,"prior worker drain");
+        SystemClock.now=1000;SystemClock.nextElapsedHook=null;Bitmap.made.clear();Bitmap.copyHook=null;Bitmap.encodeHook=null;Bitmap.streamHook=null;
+        observationIo.reject=false;WebFlightSession.unreleased=false;
+        final ObserverPipelineHost f=formFixture("xiaomi_scope");f.ownedController=new LocalTaskController();f.autoScreenshot=false;
+        String literal="测试采集订单预览[preview_open_sku]：在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。";
+        if(scenario.equals("nonpreview_owner"))literal="在小米商城查询小米路由器AX3000T的价格";
+        if(scenario.equals("later_preview_owner"))literal=literal.replace("preview_open_sku","preview_select_requested_variant");
+        NativeAppGoal goal=NativeAppGoal.parse(literal,NativeAppGoal.XIAOMI_PACKAGE);expect(goal!=null,"actual literal owner parser");
+        BackgroundSession bg=f.taskBackground;bg.ownerSha256=goal.ownerSha256;
+        bg.selection.taskTarget.nativeGoal=goal;bg.selection.taskTarget.ownerSha256=goal.ownerSha256;
+        bg.profile=target(NativeAppGoal.XIAOMI_PACKAGE,NativeXiaomiSearchInputObservation.VERSION_CODE,
+                scenario.equals("unsupported_apk")?NativeActionSnapshotCheckHostTest.repeat('b',64):NativeXiaomiSearchInputObservation.BASE_APK_SHA256);
+        final NativeActionSnapshotCheckHostTest.Fixture a=XiaomiHomePairHostTest.base(),b=XiaomiHomePairHostTest.rotated(a);
+        f.readHook=(graph,n)->{
+            populate(f,graph,n<(scenario.equals("changes_only_at_C")?4:3)?a:b,"home_synthetic",n);
+            graph.digest=n<(scenario.equals("changes_only_at_C")?4:3)?"home-A":"home-B";
+            if(scenario.equals("wrong_phase")&&n>=3){
+                replaceNode(graph,"0/0/0","view_id","com.xiaomi.shop:id/search_input");
+            }
+            if(n==3&&scenario.equals("text_search_route")){f.nativeSearchSession=new Object();return;} // This legacy pixel fixture must not route events to a synthetic text Session.
+            if(n>=3){
+                if(scenario.equals("other_window"))f.noteObservationEvent(15,97,NativeAppGoal.XIAOMI_PACKAGE,true);
+                else if(scenario.equals("focus_boundary"))f.noteObservationEvent(15,96,NativeAppGoal.XIAOMI_PACKAGE,false);
+                else if(scenario.equals("unknown_display"))f.noteObservationEvent(-1,96,NativeAppGoal.XIAOMI_PACKAGE,true);
+                else if(scenario.equals("physical_display"))f.noteObservationEvent(0,96,NativeAppGoal.XIAOMI_PACKAGE,false);
+                else if(scenario.equals("foreign_package"))f.noteObservationEvent(15,96,"another.app",true);
+                else f.noteObservationEvent(15,96,NativeAppGoal.XIAOMI_PACKAGE,true);
+            }
+            if(n==4){
+                if(scenario.equals("target_changed_C"))replaceNode(graph,"0/0/0","bounds",Arrays.asList(157,287,1000,375));
+                if(scenario.equals("interactive_change_C"))replaceNode(graph,"0/2/0","clickable",true);
+                if(scenario.equals("unclassified_change_C"))replaceNode(graph,"0/2/0","text","new scene");
+                if(scenario.equals("missing_census_C"))graph.nativeActionNodes=null;
+                if(scenario.equals("profile_token_C"))graph.profileWindow=owned(f.taskBackground.profile,96,"44444444-5555-6666-7777-888888888888");
+                if(scenario.equals("deadline_at_C"))SystemClock.now=f.activeObservation.deadline;
+                if(scenario.equals("omitted_C"))graph.collectionStats=counters(graph,graph.nativeActionNodes.size(),0,1,0);
+            }
+        };
+        if(scenario.equals("late_owned_content"))f.formHistoryHashHook=()->f.noteObservationEvent(15,96,NativeAppGoal.XIAOMI_PACKAGE,true);
+        if(scenario.equals("late_unknown"))f.formHistoryHashHook=()->f.noteObservationEvent(-1);
+        if(scenario.equals("corrupt_history"))f.formHistoryHashHook=()->{
+            try{File[] files=f.directory.listFiles((parent,name)->name.endsWith("-home-history.json"));Files.write(files[0].toPath(),new byte[]{0,1,2});}
+            catch(Exception failure){throw new AssertionError(failure);}
+        };
+        Map<String,Object> out=new LinkedHashMap<String,Object>();
+        try{
+            ObservationCallback callback=new ObservationCallback(){
+                public void onObservation(PhoneObservation value){expect(isMain(),"publish off main");f.delivered.add(value);}
+                public void onError(String error){expect(isMain(),"error off main");f.errors.add(error);}
+            };
+            long taskDeadline=SystemClock.now+100000;
+            long deadline=ObservationStabilityGate.requestDeadline(SystemClock.now,taskDeadline);
+            f.observeInitialNative(f.ownedController,new Object(),f.lease,f.taskAuthorization,f.taskBackground,f.directory,
+                    ()->f.cancelled.get(),deadline,taskDeadline,callback,null);
+            f.main.drain();ObservationRequest request=f.activeObservation;expect(request!=null,"actual initial read admission");
+            f.awaitSample();SystemClock.now+=200;f.main.drainUntil(()->f.pendingScreenshot!=null);
+            await(()->f.pendingScreenshot!=null||(f.reads.get()>=2&&!observationIoBusy.get()&&observationIo.active.get()==0),"actual second sample");
+            f.main.drainUntil(()->f.pendingScreenshot!=null);expect(f.pendingScreenshot!=null,"actual capture admitted");
+            long captured=f.lastScreenshotAt;f.deliverScreenshot();
+            await(()->!observationIoBusy.get()&&observationIo.active.get()==0,"complete A/B/C worker drain");
+            if(scenario.equals("owner_replaced"))f.ownedController=new LocalTaskController();
+            if(scenario.equals("authorization_replaced"))f.taskAuthorization=new AuthorizationGate();
+            if(scenario.equals("goal_replaced_after_C"))f.taskBackground.selection.taskTarget.nativeGoal=NativeAppGoal.parse("在小米商城查询小米路由器AX3000T的价格",NativeAppGoal.XIAOMI_PACKAGE);
+            if(scenario.equals("deadline_expired"))SystemClock.now=deadline;
+            f.main.drain();
+            out.put("scenario",scenario);out.put("publications",f.delivered.size());out.put("errors",new ArrayList<String>(f.errors));
+            out.put("original_deadline_preserved",request.deadline==deadline);out.put("task_deadline_preserved",request.initialTaskDeadline==taskDeadline);
+            out.put("full_reads",f.reads.get());out.put("capture_requested_elapsed_ms",captured);
+            out.put("no_action_work",!f.actionWorkPending()&&!f.nativeCancellationWorkPending());
+            File[] histories=f.directory.listFiles((parent,name)->name.endsWith("-home-history.json"));
+            out.put("home_history_files",histories.length);out.put("png_files",f.directory.list((parent,name)->name.endsWith(".png")).length);
+            if(!f.delivered.isEmpty()){
+                PhoneObservation observed=f.delivered.get(0);out.put("capture_evidence",observed.captureEvidence);
+                out.put("captured_elapsed_ms",observed.capturedElapsedMillis);
+                out.put("capture_evidence_bytes",new org.json.JSONObject(observed.captureEvidence).toString().getBytes(StandardCharsets.UTF_8).length);
+                expect(histories.length==1,"one actual HOME history file");byte[] bytes=Files.readAllBytes(histories[0].toPath());
+                out.put("home_history_bytes",bytes.length);out.put("home_history_sha256",sha(bytes));
+                out.put("home_history",new org.json.JSONObject(new String(bytes,StandardCharsets.UTF_8)).toMap());
+                out.put("home_history_base64",java.util.Base64.getEncoder().encodeToString(bytes));
+                out.put("installed_set_sha256",f.taskBackground.profile.apkSetSha256);
+            }
+        }finally{
+            SystemClock.nextElapsedHook=null;f.formHistoryHashHook=null;f.afterReadHook=null;f.selectionHook=null;f.windowHook=null;f.dispose();
+        }
+        boolean graphs=true;for(Graph graph:f.graphs)graphs&=graph.closed;
+        boolean bitmaps=true;for(Bitmap bitmap:Bitmap.made)bitmaps&=bitmap.recycled;
+        boolean buffers=true;for(ScreenshotResult shot:f.shots)buffers&=shot.buffer.closes==1;
+        out.put("all_graphs_closed",graphs);out.put("all_bitmaps_recycled",bitmaps);out.put("all_buffers_closed",buffers);
+        out.put("workers_drained",!observationIoBusy.get()&&observationIo.active.get()==0&&observationIo.uncaught.get()==0);
+        return out;
+    }

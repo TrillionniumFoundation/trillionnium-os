@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.mobi047.linked-backends-host.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "model_or_accelerator_execution": false,
+  "synthetic_ggml_io": true,
+  "source_inputs": [
+    {
+      "path": "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/repo/native/runtime-candidates/mobi047/controller-runtime.cpp",
+      "bytes": 15440,
+      "sha256": "7f83adcb0b0e92d3638641bbdc91ee46fe6116765b333a30539694eadf4597e4"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/repo/tests/mobi047-linked-backends/legacy-backend-admission.inc",
+      "bytes": 610,
+      "sha256": "a8e6ae4b168928871dd00918000b7799e43e09973c0cf5a684a518430e26cb29"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/repo/tests/mobi047-linked-backends/test_linked_backends.py",
+      "bytes": 8909,
+      "sha256": "369217f7c6bf6a60b5017ad4c8f495aa3f615a23426698363163c0fd8249edce"
+    }
+  ],
+  "records": [
+    {
+      "name": "compile",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/linked-host-r1/linked-backends.cpp",
+        "-o",
+        "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/linked-host-r1/linked-backends"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.2913456829992356,
+      "stdout": {
+        "path": "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/linked-host-r1/compile.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/linked-host-r1/compile.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "actual-admission",
+      "argv": [
+        "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/linked-host-r1/linked-backends"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.002264421000290895,
+      "stdout": {
+        "path": "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/linked-host-r1/actual-admission.stdout",
+        "bytes": 450,
+        "sha256": "262ac4163faa21e844bfe1cd0531123a8e358481e279de9568058891452d5a4c"
+      },
+      "stderr": {
+        "path": "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/linked-host-r1/actual-admission.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "whole_parent_inverse_equal": true,
+  "parent_source_sha256": "57be2562fdc90bceb78358c691e3243c33911a43aabec227f655fc252932241c",
+  "result": {
+    "passed": true,
+    "cases": 18,
+    "assertions": 37,
+    "case_names": [
+      "linked_release_without_plugin_init",
+      "cpu_registry_missing",
+      "htp_registry_missing",
+      "aliased_registry",
+      "no_cpu_device",
+      "ambiguous_cpu_device",
+      "one_htp_session",
+      "extra_htp_session",
+      "null_cpu_device",
+      "cpu_wrong_type",
+      "cpu_wrong_registry",
+      "htp0_missing",
+      "htp1_missing",
+      "aliased_htp_sessions",
+      "htp0_foreign_registry",
+      "htp1_foreign_registry",
+      "reversed_registry_devices",
+      "unregistered_named_device"
+    ]
+  },
+  "generated_unit": {
+    "path": "/home/alex/hepta-razr-mobi047-cpu-init-20261127-model-r1/linked-host-r1/linked-backends.cpp",
+    "bytes": 7203,
+    "sha256": "1d3da1d248fcb5d1fce5ceb4d36a567c68e128ac8cb469f846ece2c5f7b17db1"
+  },
+  "source_files_unchanged": true
+}

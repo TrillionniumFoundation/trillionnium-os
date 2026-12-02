@@ -1,0 +1,6 @@
+package android.app;
+public final class ActivityManager {
+ public static final class MemoryInfo {public long availMem=8L<<30,totalMem=12L<<30;public boolean lowMemory;}
+ public void getMemoryInfo(MemoryInfo out){}
+ public android.os.Debug.MemoryInfo[] getProcessMemoryInfo(int[] pids){throw new UnsupportedOperationException("host tests do not measure PSS");}
+}

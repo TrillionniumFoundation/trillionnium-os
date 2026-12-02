@@ -1,0 +1,316 @@
+{
+  "schema": "hepta.vlm.source.v1",
+  "llama_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "geniex_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+  "files": [
+    {
+      "path": "native/admission.h",
+      "bytes": 669,
+      "sha256": "a5ff6f3de5c3932648cde762e177b9bb20fd89ccdd75e20ca0403fab45d22728"
+    },
+    {
+      "path": "native/generation-bridge.c",
+      "bytes": 5150,
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    {
+      "path": "native/guard-io.h",
+      "bytes": 983,
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    {
+      "path": "native/link-probe.cpp",
+      "bytes": 2496,
+      "sha256": "71fb7ced9634d7f869cc5fed3c69b32bbdc96e844df9bf01b39f6bac3bd52c4a"
+    },
+    {
+      "path": "native/linked-backends.h",
+      "bytes": 1826,
+      "sha256": "fa05d6bc14e288bcd9136f6e80b7c026d96751dba388da5da160546673dc74d2"
+    },
+    {
+      "path": "native/owned-generation.inc",
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "path": "native/parent-death-guard.h",
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "path": "native/private-io.inc",
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    {
+      "path": "native/sha256-dispatch.h",
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    {
+      "path": "native/stage-clock.h",
+      "bytes": 1641,
+      "sha256": "c357de9b80631ff94e49fa22049776280b27f4626931d1788d1d50e5cf047ee4"
+    },
+    {
+      "path": "native/vlm-worker.cpp",
+      "bytes": 32534,
+      "sha256": "8f1b5c23450619d78517e7f4c3b5eaead17e1d13069e374865f5e8786c0d47c3"
+    },
+    {
+      "path": "vendor/llama/LICENSE",
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "path": "vendor/llama/PIN.json",
+      "bytes": 9559,
+      "sha256": "6ad550edf6504fbac9bcee03b1f22f73e800b1d6e9368d7e4f14d3de1295e92f"
+    },
+    {
+      "path": "vendor/llama/common/chat.h",
+      "bytes": 20843,
+      "sha256": "9c6fe13f9cc3d60a940e9a4a97a0d62fa68cb01c4f55383ea841d4813fe2f896"
+    },
+    {
+      "path": "vendor/llama/common/common.h",
+      "bytes": 59693,
+      "sha256": "f3e006ea692459002b60f405ca42fd73593dc87eb2827f9259012038d389314f"
+    },
+    {
+      "path": "vendor/llama/common/jinja/caps.h",
+      "bytes": 1186,
+      "sha256": "567c0d8798cd8cf2dfeb94ddbeb57a6bc81d9f1cde9aed62d61530c1eaf67315"
+    },
+    {
+      "path": "vendor/llama/common/jinja/lexer.h",
+      "bytes": 5484,
+      "sha256": "ef6291369ee618c8bddd73cf5c8a72b8e9896701172628b3811427a07d76c763"
+    },
+    {
+      "path": "vendor/llama/common/jinja/parser.h",
+      "bytes": 533,
+      "sha256": "6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316"
+    },
+    {
+      "path": "vendor/llama/common/jinja/runtime.h",
+      "bytes": 26648,
+      "sha256": "dfcb9773acaab4900b527488872d5be7106fb97113c8027b90dc855e9d04b36d"
+    },
+    {
+      "path": "vendor/llama/common/jinja/string.h",
+      "bytes": 1765,
+      "sha256": "d32ad2a319398b8dbc1cc43b39dd10ab2eb0ce2eae9d0eaf3c2162777dd615dc"
+    },
+    {
+      "path": "vendor/llama/common/jinja/utils.h",
+      "bytes": 5189,
+      "sha256": "a2172202e7378487c6b7eb44700cbcf0cb2e8bdf84f621f364a5272a0238a98d"
+    },
+    {
+      "path": "vendor/llama/common/jinja/value.h",
+      "bytes": 30200,
+      "sha256": "6e06722e002fbe3cc70695eee51a0e9177208f8c183f7272a4da7509711b241e"
+    },
+    {
+      "path": "vendor/llama/common/json-schema.h",
+      "bytes": 6871,
+      "sha256": "89ad0af2c2ccb023633dd1f68630334e7d263159b887dacc01e73ead0ba3c279"
+    },
+    {
+      "path": "vendor/llama/common/json.h",
+      "bytes": 13476,
+      "sha256": "a352f31307f1be2bdb34c027b876f42a1c5d1ea775cc8e4f11d703b16c40d22f"
+    },
+    {
+      "path": "vendor/llama/common/peg-parser.h",
+      "bytes": 21803,
+      "sha256": "aee87f8536a32bb08273bd9f1eb5741f7036ac3a459d93a97cff0d2b2e5ae852"
+    },
+    {
+      "path": "vendor/llama/common/sampling.h",
+      "bytes": 6443,
+      "sha256": "63faa4ccb76fd466d3b5d86b14bc84a890bafa1f972fc46f66230eeb3384ce29"
+    },
+    {
+      "path": "vendor/llama/ggml-alloc.h",
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "path": "vendor/llama/ggml-backend.h",
+      "bytes": 29047,
+      "sha256": "34464da4b46314c710cd634626578c6f2a6811431d41eddaf5e8aa77082fea2a"
+    },
+    {
+      "path": "vendor/llama/ggml-cpu.h",
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "path": "vendor/llama/ggml-opt.h",
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "path": "vendor/llama/ggml.h",
+      "bytes": 119446,
+      "sha256": "c9400b4ea60067c690fa08fcdf365e0b2b747bd815db84d26c562eda8e99ba25"
+    },
+    {
+      "path": "vendor/llama/gguf.h",
+      "bytes": 11355,
+      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
+    },
+    {
+      "path": "vendor/llama/llama-cpp.h",
+      "bytes": 1102,
+      "sha256": "26175c5711004432b5678d6b14ce711a79388ff96eeff46dab3c9f8a3694521d"
+    },
+    {
+      "path": "vendor/llama/llama.h",
+      "bytes": 91177,
+      "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
+    },
+    {
+      "path": "vendor/llama/mtmd-helper.h",
+      "bytes": 21494,
+      "sha256": "6a4a684577311451ea9644cf51991cfcc6bd463f7ecd8d5f067c27f568eef888"
+    },
+    {
+      "path": "vendor/llama/mtmd.h",
+      "bytes": 30254,
+      "sha256": "7f1a8436341f9f803dcd7ed9e9fdd0ad9e098cc4a5a70761f890d27b0234ad0c"
+    },
+    {
+      "path": "tools/build_android.py",
+      "bytes": 11956,
+      "sha256": "a4276f8ac3b9a4631762340a28de633e0a794d709078d26f7df2980c27e97ec0"
+    },
+    {
+      "path": "tools/freeze.py",
+      "bytes": 1143,
+      "sha256": "8dae00a98052576fd0f17ec47290a142ff270ce609636fa3d3091a173742ca1a"
+    },
+    {
+      "path": "tools/test_linked_backends.py",
+      "bytes": 4024,
+      "sha256": "fccfc533438ce86175e67ca06839bf2d01fe760b723945d109a26397836727af"
+    },
+    {
+      "path": "tools/test_opencl_lifecycle.py",
+      "bytes": 5433,
+      "sha256": "1350cf6ad8ee0b273b70aaa454f361613a0e5b80cf681a03ab5fefa021ae665f"
+    },
+    {
+      "path": "tools/test_runtime_pins.py",
+      "bytes": 3926,
+      "sha256": "053120ef81056270abc868527ee010654e5a415ab412a84690f510de4f0d7777"
+    },
+    {
+      "path": "tools/test_stage_clock.py",
+      "bytes": 2430,
+      "sha256": "fcd2e74bc8a1b47f92a12f33e8ddbe8d2116033b42f14feb0cec210665c658c5"
+    },
+    {
+      "path": "tools/test_vision_init_order.py",
+      "bytes": 5639,
+      "sha256": "3aa47f875984b023ba4ca6d6bd418411909cf40cfbb8e1741f88895631e69802"
+    },
+    {
+      "path": "tests/guard-test.c",
+      "bytes": 3008,
+      "sha256": "6bd082a746cc30844ddc81a39019ee169be7d700bfa3c786e847e437e5cb491d"
+    },
+    {
+      "path": "tests/linked-backends-fixture.cpp",
+      "bytes": 2043,
+      "sha256": "64d386b88fade541b741f1a6f0ad2681eee9a408839b2f4fb7af25d2ad3e2d7f"
+    },
+    {
+      "path": "tests/linked-backends-test.cpp",
+      "bytes": 2014,
+      "sha256": "241dda670ef4ac5ffa1227a7af362440674dd8b4cd2b8473378b56c65a336eaa"
+    },
+    {
+      "path": "tests/opencl-lifecycle-fixture.cpp",
+      "bytes": 10274,
+      "sha256": "a8ba8c89d157f4f27e512b25fa64c9af5b3ea97702e4d0277fb96e2d355219a1"
+    },
+    {
+      "path": "tests/runtime-pin-test.c",
+      "bytes": 6376,
+      "sha256": "1579fd248e900cbdd0acb2ec5aeb405192f6a50c9c1f99ff07f6ba7736e2a13b"
+    },
+    {
+      "path": "tests/runtime-pins/d125-installed-runtime-metadata.json",
+      "bytes": 2333,
+      "sha256": "7f652795640171ade2d057c84759948cf4cb1cd7e87079834dee1fb75c5c164e"
+    },
+    {
+      "path": "tests/stage-clock-test.cpp",
+      "bytes": 2097,
+      "sha256": "bf1ace95b662bc9950120d0c6e8f7e3f1638f4fa89a77de5087d2ad180dca238"
+    },
+    {
+      "path": "tests/vision-init-order-fixture.cpp",
+      "bytes": 5643,
+      "sha256": "9a9083296cb208c76767a61df47b73245fc3bcc0f6fe87c7e9bf0c32367de6d8"
+    }
+  ],
+  "runtime": [
+    {
+      "name": "libllama.so",
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"
+    },
+    {
+      "name": "libmtmd.so",
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"
+    },
+    {
+      "name": "libllama-common.so",
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"
+    },
+    {
+      "name": "libggml.so",
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"
+    },
+    {
+      "name": "libggml-base.so",
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"
+    },
+    {
+      "name": "libggml-cpu.so",
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"
+    },
+    {
+      "name": "libggml-hexagon.so",
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"
+    },
+    {
+      "name": "libggml-htp-v79.so",
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"
+    },
+    {
+      "name": "libggml-opencl.so",
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"
+    },
+    {
+      "name": "libomp.so",
+      "bytes": 1234864,
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"
+    }
+  ],
+  "actions_dispatched": false,
+  "phone_contacted": false
+}
