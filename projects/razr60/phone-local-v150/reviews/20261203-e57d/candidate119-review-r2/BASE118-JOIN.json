@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.candidate119.base118-sha-join.v1",
+  "public_ref": "18e63298b59d67229ba1b93c4b1e6ba04217bfbe",
+  "observed_files": "BASE118-OBSERVED-FILES.json",
+  "rows": [
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "bytes": 239091,
+      "sha256": "80b20cd5d78ea65cbd324e1bb438f296081e75b3809db6109539f6ce39189157",
+      "copied_public114_fixed_commit_exactly_equals_actual118": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAppDomain.java",
+      "bytes": 25678,
+      "sha256": "85c5bce149c7f93de10305c5f25b68d04eb55d76eef7132516572890655a0e51",
+      "copied_public114_fixed_commit_exactly_equals_actual118": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeXiaomiProductPage.java",
+      "bytes": 92989,
+      "sha256": "14f02b26ab47f4718b659b01a2b1b252c55fa8cdd406334e6672126b4958c08c",
+      "copied_public114_fixed_commit_exactly_equals_actual118": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeXiaomiPreviewNavigation.java",
+      "bytes": 16815,
+      "sha256": "3795a3436fe2bab1436096ba130993ab84179dee22a3e836dd0ae7530d0e0ede",
+      "copied_public114_fixed_commit_exactly_equals_actual118": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAppEvidence.java",
+      "bytes": 25564,
+      "sha256": "b51c0976b2e3fffb4f4d66651ec4b2b65599d99836c095d838aeb4c2b2c467bd",
+      "copied_public114_fixed_commit_exactly_equals_actual118": true
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeOrderPreviewManual.java",
+      "bytes": 17988,
+      "sha256": "949fd31a16725409bbc31c8220ce52553ae6f247416d2e54f4b38ea9534a7954",
+      "copied_public114_fixed_commit_exactly_equals_actual118": true
+    }
+  ]
+}

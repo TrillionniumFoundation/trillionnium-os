@@ -1,0 +1,501 @@
+{
+  "schema": "hepta.candidate119.private-order-preview-guard-run.v1",
+  "all_pass": true,
+  "phone_operations": 0,
+  "native_model_inference": false,
+  "android_runtime": false,
+  "complete_sdk119_built": false,
+  "real_page_contract_qualified": false,
+  "business_verified": false,
+  "real_service_dispatch_tested": false,
+  "normal_business_page_transition_connected": false,
+  "synthetic_page_handoff_reflection_in_test_only": true,
+  "original_host_ports_reused": true,
+  "baseline": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-detail-scroll/RESULT.json",
+    "bytes": 397321,
+    "sha256": "5ea45d44b4bc29c9a521a3a226ff3b37f5d2dc96bea730260716b6ddbea891d6"
+  },
+  "actual118_bases": [
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "bytes": 239091,
+      "sha256": "80b20cd5d78ea65cbd324e1bb438f296081e75b3809db6109539f6ce39189157"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/src/org/trillionnium/hepta/local/NativeAppDomain.java",
+      "bytes": 25678,
+      "sha256": "85c5bce149c7f93de10305c5f25b68d04eb55d76eef7132516572890655a0e51"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+      "bytes": 103255,
+      "sha256": "dc2d4d60bafb10b28af931e07f692c7ad87eeedd84423ad032a18bf7501f8898"
+    }
+  ],
+  "selector_factory": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/tests/native-xiaomi-preview-navigation/PreviewNavigationHostTest.java",
+    "bytes": 23346,
+    "sha256": "56bf7140d8b0135c159c2a471186fd7d855ed377cf66e4c09c3bd746b6aa53d3"
+  },
+  "baseline_class_count": 598,
+  "dependencies": [
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar",
+      "bytes": 3619851,
+      "sha256": "fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+      "bytes": 78332,
+      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/recovery114-full-sdk-verifiers-369b-r1/aosp-json-android34.jar",
+      "bytes": 37369,
+      "sha256": "935060fcf98593335f53a0104ae6914ff98bb68e6eae824fbd9b87a3e7e35f15"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/xiaomi-profile/NativeProfileIdentityHostTest.java",
+      "bytes": 15137,
+      "sha256": "3cb92cb0fcc2d28604dab385db439b24717d23c966d695dfb8060bfd124afbb5"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-detail-scroll/DetailScrollHostTest.java",
+      "bytes": 34705,
+      "sha256": "a3b394ffffd0b06a0ef0181dcbb9c588c22f49e745e846d8c9b44b46b6392e1d"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-detail-mirror/detail-shape.json",
+      "bytes": 103794,
+      "sha256": "7a367c32c5781269598704d80c697db87f507a4305dd18e3d13f0c0c9c75bad4"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/detail-readonly.xml",
+      "bytes": 46256,
+      "sha256": "cfcaac115754a654e9091336ba1ef8c7e43ba066191f5e80deeaa238b1b09f88"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/detail.xml",
+      "bytes": 46256,
+      "sha256": "cfcaac115754a654e9091336ba1ef8c7e43ba066191f5e80deeaa238b1b09f88"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/home-promotion.xml",
+      "bytes": 2610,
+      "sha256": "569a4cea3d1e6d30684f74fa33f3974bd861f337136959e4812a81318c288932"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/home-reset.xml",
+      "bytes": 61706,
+      "sha256": "5fb9e9f40d4efbc6e10571281db217f5ffe05043c22b9824fe3c51330074869e"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/home.xml",
+      "bytes": 61712,
+      "sha256": "c23ea3a29252a457f246b6cd6680a2b7a8c6fe974720ef6875331779196c3ed3"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/results.xml",
+      "bytes": 55869,
+      "sha256": "b19c4e8345f6c84db1d0debe7bc64e6257c05c65294ac2ad1d2f176a0b6baa56"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/search-entry.xml",
+      "bytes": 60766,
+      "sha256": "390e9d5c8cf5c7baa89f318d6a48d0a87a33a71dbd6121e19628c71ea49a2e48"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/search-focus.xml",
+      "bytes": 60775,
+      "sha256": "ca29a11ff87ef366612fddf5e8bd70248ffb0734b42ff68425578932a03c109b"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/search-history-overlap.xml",
+      "bytes": 62534,
+      "sha256": "bb973b74d3dfe7ae66a5ef3a4a85a7c9048eca19f8b08be096753d965db28c0f"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures/suggestions.xml",
+      "bytes": 64964,
+      "sha256": "3f4c53a545c42dff04f4aeeaa990b695add1217cc0e468c1054de75c19005a26"
+    }
+  ],
+  "original_synthetic_png": {
+    "bytes": 10754,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-detail-scroll/EXPLICIT-HOST-SYNTHETIC.png",
+    "sha256": "4dfd2c7d27ef20735187d054cc1a48271f47ef18ae7a53319dd94f87f0051704"
+  },
+  "javac": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/javac",
+    "bytes": 16368,
+    "sha256": "1f0ccaede1af2ff0d3cbc6eda708080fa073237bb53a7b2340bbccc378db523f"
+  },
+  "java": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+    "bytes": 16320,
+    "sha256": "a2195ae9f8a91b82f53df7e1d1b9a650937ebbabbf67d0240c6378b4fbd9990b"
+  },
+  "stages": [
+    {
+      "name": "compile",
+      "argv": [
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/javac",
+        "-J-Xmx768m",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-sourcepath",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/empty",
+        "-cp",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-detail-scroll/classes:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar:/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/recovery114-full-sdk-verifiers-369b-r1/aosp-json-android34.jar",
+        "-d",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/classes",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/src/org/trillionnium/hepta/local/NativeAppDomain.java",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/src/org/trillionnium/hepta/local/NativeAppSession.java",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/src/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.java",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/tests/NativeXiaomiOrderPreviewEntryHostTest.java",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/tests/NativeXiaomiOrderPreviewGuardHostTest.java",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/fixture-source/NativeProfileIdentityHostTest.java",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/fixture-source/PreviewNavigationHostTest.java"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.4635221152566373,
+      "stdout": {
+        "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/compile.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/compile.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "guard-cases",
+      "argv": [
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+        "-Xmx384m",
+        "-cp",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/classes:/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-detail-scroll/classes:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar:/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/recovery114-full-sdk-verifiers-369b-r1/aosp-json-android34.jar",
+        "org.trillionnium.hepta.local.NativeXiaomiOrderPreviewGuardHostTest",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-detail-mirror/detail-shape.json",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-detail-scroll/EXPLICIT-HOST-SYNTHETIC.png",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/cases"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.994517093989998,
+      "stdout": {
+        "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/guard-cases.stdout",
+        "bytes": 1259,
+        "sha256": "a628ec1eb824dd571b544f4747754ba58efdd269653ba49b55e8b43f977433f2"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/guard-cases.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "entry-cases",
+      "argv": [
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+        "-Xmx384m",
+        "-cp",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/classes:/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-detail-scroll/classes:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar:/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/recovery114-full-sdk-verifiers-369b-r1/aosp-json-android34.jar",
+        "org.trillionnium.hepta.local.NativeXiaomiOrderPreviewEntryHostTest",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-detail-mirror/detail-shape.json",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-xiaomi-product/fixtures",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-detail-scroll/EXPLICIT-HOST-SYNTHETIC.png",
+        "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/entry-cases"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.6841822238638997,
+      "stdout": {
+        "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/entry-cases.stdout",
+        "bytes": 1253,
+        "sha256": "90d4ed68d4555781f23fc3862f6de4f292e15e8fa314e6d92978c1a6ef771a7e"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/entry-cases.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+      "bytes": 107612,
+      "sha256": "2d361018f75a2d9afeaa070ca4861d85026156d11eab65ba07b0fede765fab1f"
+    },
+    {
+      "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/src/org/trillionnium/hepta/local/NativeAppDomain.java",
+      "bytes": 28278,
+      "sha256": "92843fffa1c725e7e62b1dfde28ff12e9c498922e16ee8cf4f91ab78ad8a0f0c"
+    },
+    {
+      "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "bytes": 254970,
+      "sha256": "b834200c7c5c657195328be3ebec00765c8fc11b21a3d6bb0b790268b5ba1f1a"
+    },
+    {
+      "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/src/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.java",
+      "bytes": 26561,
+      "sha256": "e5e422a7d83d49fe139664e49e8c9abf79874ac2bc88ac6285f422224e42e319"
+    },
+    {
+      "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/tests/NativeXiaomiOrderPreviewEntryHostTest.java",
+      "bytes": 9428,
+      "sha256": "58a3392e8f9fa65aca455ef2886cf5caa5a24159a05b87510d88e55383674edb"
+    },
+    {
+      "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/tests/NativeXiaomiOrderPreviewGuardHostTest.java",
+      "bytes": 16547,
+      "sha256": "94e585ca21544c2665b326af09d209a693df8a4d98a460ed0c805aeb6467011b"
+    }
+  ],
+  "selector_fixture_copy": {
+    "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/fixture-source/PreviewNavigationHostTest.java",
+    "bytes": 23346,
+    "sha256": "56bf7140d8b0135c159c2a471186fd7d855ed377cf66e4c09c3bd746b6aa53d3"
+  },
+  "fixture_transformation": {
+    "before": {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/xiaomi-profile/NativeProfileIdentityHostTest.java",
+      "bytes": 15137,
+      "sha256": "3cb92cb0fcc2d28604dab385db439b24717d23c966d695dfb8060bfd124afbb5"
+    },
+    "after": {
+      "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/fixture-source/NativeProfileIdentityHostTest.java",
+      "bytes": 15142,
+      "sha256": "38ae95d29476d57e9b320c21fa3fc723cead9255691d882caec510fd52da3727"
+    },
+    "production_source_changed": false,
+    "description": "Same explicit independent-profile fixture selection constructor already used by original preview-navigation HOST test; original source unmodified."
+  },
+  "cases": {
+    "schema": "hepta.candidate119.private-order-preview-guard-host.v1",
+    "all_pass": true,
+    "phone_operations": 0,
+    "cases": 26,
+    "original_existing_host_ports_reused": true,
+    "native_model_inference": false,
+    "normal_business_page_transition_connected": false,
+    "real_service_dispatch_tested": false,
+    "android_runtime": false,
+    "assertions": 219,
+    "business_verified": false,
+    "real_page_contract_qualified": false,
+    "results": [
+      {
+        "name": "real_session_guard_and_private_return_seal_preview_select_requested_variant",
+        "passed": true,
+        "assertions": 12
+      },
+      {
+        "name": "real_session_guard_and_private_return_seal_preview_set_quantity_one",
+        "passed": true,
+        "assertions": 12
+      },
+      {
+        "name": "real_session_guard_and_private_return_seal_preview_open_confirmation",
+        "passed": true,
+        "assertions": 12
+      },
+      {
+        "name": "boolean_only_legacy_success_does_not_advance",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "unclaimed_guard_with_return_flags_refused",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "claimed_without_held_return_seal_refused",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "cancelled_after_seal_refused",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_model_run_id",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_task_id",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_observation_id",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_authorization_sha256",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_background_generation",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_display_id",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_window_id",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_effect_entered",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_effect_returned",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_api_accepted",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_worker_drained",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_callback_published",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_callback_authority_current",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_retired",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_automatic_redispatch",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "receipt_replacement_deadline_elapsed_ms",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "repeated_guard_and_action_attempt_refused",
+        "passed": true,
+        "assertions": 9
+      },
+      {
+        "name": "retired_before_outcome_cannot_publish_progress",
+        "passed": true,
+        "assertions": 8
+      },
+      {
+        "name": "lifetime_cannot_be_rebound_after_original_binding",
+        "passed": true,
+        "assertions": 6
+      }
+    ],
+    "synthetic_page_handoff_reflection_in_test_only": true
+  },
+  "cases_ref": {
+    "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/cases/CASES.json",
+    "bytes": 3517,
+    "sha256": "1b1a8bcccb597b80634147fe84389563d4e3235592902ee99db4865aa944d107"
+  },
+  "entry_cases": {
+    "schema": "hepta.candidate119.order-preview-entry-host.v1",
+    "all_pass": true,
+    "phone_operations": 0,
+    "cases": 9,
+    "reflected_page_or_protocol_injection": false,
+    "original_existing_host_ports_reused": true,
+    "normal_sku_page_transition_connected": false,
+    "model_inference": false,
+    "android_runtime": false,
+    "assertions": 39,
+    "business_verified": false,
+    "real_page_contract_qualified": false,
+    "ordinary_entry_connected": true,
+    "results": [
+      {
+        "name": "ordinary_owner_original_model_selector_enters_once_without_semantic_authority",
+        "passed": true,
+        "assertions": 17
+      },
+      {
+        "name": "diagnostic_selector_owner_does_not_create_business_entry",
+        "passed": true,
+        "assertions": 3
+      },
+      {
+        "name": "no_original_controller_lifetime_no_ordinary_entry",
+        "passed": true,
+        "assertions": 3
+      },
+      {
+        "name": "unsealed_selector_callback_cannot_create_entry",
+        "passed": true,
+        "assertions": 3
+      },
+      {
+        "name": "changed_selector_model_identity_cannot_create_entry",
+        "passed": true,
+        "assertions": 3
+      },
+      {
+        "name": "new_unqualified_page_cannot_restart_original_entry",
+        "passed": true,
+        "assertions": 3
+      },
+      {
+        "name": "task_retirement_prevents_entry_publication",
+        "passed": true,
+        "assertions": 3
+      },
+      {
+        "name": "original_task_deadline_cannot_be_extended_for_entry",
+        "passed": true,
+        "assertions": 3
+      },
+      {
+        "name": "entry_needs_original_query_and_card_detail_history",
+        "passed": true,
+        "assertions": 1
+      }
+    ]
+  },
+  "entry_cases_ref": {
+    "path": "/home/qq/hepta-order-preview119-entry-e57dd0181fd1-20261203-r1/entry-cases/CASES.json",
+    "bytes": 1619,
+    "sha256": "d40637e0778f0fc0d921c006b3f97038df714b080225b3adb6ef45b581320b85"
+  }
+}
