@@ -1,0 +1,13 @@
+{
+  "host": "ai395",
+  "executable": "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+  "args": [
+    "-Djava.io.tmpdir=/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1",
+    "-cp",
+    "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/classes:/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+    "org.trillionnium.hepta.local.RetainedFrameSourceHostTest",
+    "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar"
+  ],
+  "timeout_seconds": 40,
+  "idempotency_key": "android-isolation-ctrip118-provider-direct-private-tmp-r5-after-absent-r4"
+}

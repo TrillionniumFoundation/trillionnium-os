@@ -1,0 +1,24 @@
+{
+  "actual_archive_consumed": false,
+  "actual_provider_tests": {
+    "cases": 10,
+    "positive": 2,
+    "rejected": 8
+  },
+  "actual_sdk_facts_compile_and_linkage": true,
+  "business_qualified": false,
+  "copied_classes": 7,
+  "freeze": {
+    "bytes": 18024,
+    "path": "/home/qq/hepta-ctrip-readonly-consumers118-e57dd0181fd1-20261203-r2/FREEZE.json",
+    "sha256": "6453baf7b94261800f157cf86a034c7ffb6394ed5e733136b2fe3ba49a841539"
+  },
+  "old_failures_preserved": true,
+  "output_root": "/home/qq/hepta-ctrip-readonly-consumers118-e57dd0181fd1-20261203-r2",
+  "passed": true,
+  "phone_operations": 0,
+  "python_integrity_tests": 30,
+  "readonly_directory_mode": "0500",
+  "readonly_file_mode": "0400",
+  "schema": "hepta.actual118.ctrip-readonly-consumer-deployment.v1"
+}

@@ -1,0 +1,35 @@
+test_changed_original (history_integrity_tests.ArchiveMembership.test_changed_original) ... ok
+test_different_source (history_integrity_tests.ArchiveMembership.test_different_source) ... ok
+test_directory_membership_differs (history_integrity_tests.ArchiveMembership.test_directory_membership_differs) ... ok
+test_duplicate_original (history_integrity_tests.ArchiveMembership.test_duplicate_original) ... ok
+test_extra_original (history_integrity_tests.ArchiveMembership.test_extra_original) ... ok
+test_missing_original (history_integrity_tests.ArchiveMembership.test_missing_original) ... ok
+test_original_membership (history_integrity_tests.ArchiveMembership.test_original_membership) ... ok
+test_owner_changed (history_integrity_tests.ArchiveMembership.test_owner_changed) ... ok
+test_physical_input_claim (history_integrity_tests.ArchiveMembership.test_physical_input_claim) ... ok
+test_wrong_user (history_integrity_tests.ArchiveMembership.test_wrong_user) ... ok
+test_ambiguous_anchor (history_integrity_tests.DateEvidence.test_ambiguous_anchor) ... ok
+test_anchor_too_far_from_actual_query (history_integrity_tests.DateEvidence.test_anchor_too_far_from_actual_query) ... ok
+test_form_cannot_supply_its_own_year (history_integrity_tests.DateEvidence.test_form_cannot_supply_its_own_year) ... ok
+test_form_year_from_calendar (history_integrity_tests.DateEvidence.test_form_year_from_calendar) ... ok
+test_leap_date (history_integrity_tests.DateEvidence.test_leap_date) ... ok
+test_missing_anchor (history_integrity_tests.DateEvidence.test_missing_anchor) ... ok
+test_noncanonical_short_day (history_integrity_tests.DateEvidence.test_noncanonical_short_day) ... ok
+test_nonconsecutive (history_integrity_tests.DateEvidence.test_nonconsecutive) ... ok
+test_prior_year_does_not_become_owner_year (history_integrity_tests.DateEvidence.test_prior_year_does_not_become_owner_year) ... ok
+test_relative_role_not_day (history_integrity_tests.DateEvidence.test_relative_role_not_day) ... ok
+test_role_selected_claim_refused (history_integrity_tests.DateEvidence.test_role_selected_claim_refused) ... ok
+test_same_proved_query_year (history_integrity_tests.DateEvidence.test_same_proved_query_year) ... ok
+test_year_boundary (history_integrity_tests.DateEvidence.test_year_boundary) ... ok
+test_boolean_not_integer (history_integrity_tests.OriginalIntegrity.test_boolean_not_integer) ... ok
+test_duplicate_key (history_integrity_tests.OriginalIntegrity.test_duplicate_key) ... ok
+test_float_not_integer (history_integrity_tests.OriginalIntegrity.test_float_not_integer) ... ok
+test_hardlink_and_symlink (history_integrity_tests.OriginalIntegrity.test_hardlink_and_symlink) ... ok
+test_invalid_utf8 (history_integrity_tests.OriginalIntegrity.test_invalid_utf8) ... ok
+test_native_fingerprint_known_encoding (history_integrity_tests.OriginalIntegrity.test_native_fingerprint_known_encoding) ... ok
+test_nonfinite_number (history_integrity_tests.OriginalIntegrity.test_nonfinite_number) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.008s
+
+OK

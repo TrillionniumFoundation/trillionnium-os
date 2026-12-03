@@ -1,0 +1,71 @@
+{
+  "actual_archive_consumed": false,
+  "actual_provider_compile": {
+    "bytes": 4163,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/provider-r3-RESULT.json",
+    "sha256": "a6aec44d6e1c8b589e2e165678237870c0bcfa2f41b9c14206d11bf2b4b4329a"
+  },
+  "actual_provider_tests": {
+    "bytes": 239,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/provider-r5-tests.stdout",
+    "sha256": "bb228faea83c1c765265f0297e057d13e31ba70f11c9fe5ad49c589a065bad28"
+  },
+  "actual_sdk_facts_compile": {
+    "bytes": 2613,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/facts-final-r2-RESULT.json",
+    "sha256": "ffe582f33a647ada11657455f446d05c54ea5ffb4b633259984927b943f729de"
+  },
+  "business_qualified": false,
+  "data_consumer_source_complete": true,
+  "facts_terminal": {
+    "bytes": 965,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/1a23cb3a4fa-e37d-5c61-STATUS.json",
+    "sha256": "1c7f06512a60f33cf24b1b587a03a2e4d823b6891cc1b1554684e1960b6468ad"
+  },
+  "pending": [
+    "actual original Ctrip archive",
+    "complete actual model/provider/year/query/terminal replay",
+    "trusted HOST execution/source join",
+    "installed source, ordinary Start, physical history and outer release join"
+  ],
+  "phone_operations": 0,
+  "preserved_deployment_failure": {
+    "bytes": 962,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/deploy-r1-STATUS.json",
+    "sha256": "d162ef39f02dfac12cc96b100327da45ef212b040ebfd4441e9de07e95584257"
+  },
+  "preserved_failures": [
+    {
+      "bytes": 4163,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/provider-r3-RESULT.json",
+      "sha256": "a6aec44d6e1c8b589e2e165678237870c0bcfa2f41b9c14206d11bf2b4b4329a"
+    },
+    {
+      "bytes": 1160,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/provider-r3-tests.stderr",
+      "sha256": "49776bf5172b52bd738b833fb4bb50af9ab2f0604ede0b13a6820f4a6a33f39f"
+    },
+    {
+      "bytes": 1275,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/provider-r2-UNKNOWN.json",
+      "sha256": "137562833ddf6b8bea11206760cc396199c361c5edcd204f3665193776d15630"
+    },
+    {
+      "bytes": 1280,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/provider-r4-UNKNOWN.json",
+      "sha256": "9569d11ed341103df69a386cbf29485f2880b2ab930e8c1c981d1a85a78a8f1f"
+    }
+  ],
+  "production_source_changes": 0,
+  "provider_terminal": {
+    "bytes": 965,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/1a23cb2c61f-e37d-5c53-STATUS.json",
+    "sha256": "15024bba57e788202d84f09bb2103ca4355dd77a964d0c1b133e82d9cedc76f5"
+  },
+  "python_integrity_tests": {
+    "bytes": 926,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/PYTHON-INTEGRITY-RESULT.json",
+    "sha256": "3509dbc6b461f29766b183b700aa4a867d8c5ba432494465c1df853b885ddf66"
+  },
+  "schema": "hepta.actual118.ctrip-readonly-consumer-checkpoint.v1"
+}

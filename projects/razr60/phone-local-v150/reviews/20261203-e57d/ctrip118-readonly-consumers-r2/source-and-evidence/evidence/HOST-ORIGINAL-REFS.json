@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.ctrip118.evidence-original-byte-refs.v1",
+  "phone_operations": 0,
+  "files": [
+    {
+      "local_name": "provider-r3-RESULT.json",
+      "original": {
+        "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/RESULT.json",
+        "bytes": 4163,
+        "sha256": "a6aec44d6e1c8b589e2e165678237870c0bcfa2f41b9c14206d11bf2b4b4329a"
+      }
+    },
+    {
+      "local_name": "provider-r3-tests.stdout",
+      "original": {
+        "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/tests.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "local_name": "provider-r3-tests.stderr",
+      "original": {
+        "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/tests.stderr",
+        "bytes": 1160,
+        "sha256": "49776bf5172b52bd738b833fb4bb50af9ab2f0604ede0b13a6820f4a6a33f39f"
+      }
+    },
+    {
+      "local_name": "facts-final-r2-RESULT.json",
+      "original": {
+        "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/RESULT.json",
+        "bytes": 2613,
+        "sha256": "ffe582f33a647ada11657455f446d05c54ea5ffb4b633259984927b943f729de"
+      }
+    },
+    {
+      "local_name": "facts-final-r2-javac.stderr",
+      "original": {
+        "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/javac.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "local_name": "facts-final-r2-linkage.stdout",
+      "original": {
+        "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/linkage.stdout",
+        "bytes": 214,
+        "sha256": "9308c5085de0b52a1353e1ab920430cbbd1e1763522181540ea045ea34aeee66"
+      }
+    },
+    {
+      "local_name": "facts-final-r2-linkage.stderr",
+      "original": {
+        "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/linkage.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "local_name": "provider-r5-tests.stdout",
+      "original": {
+        "path": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a23cb2c61f-e37d-5c53/stdout.log",
+        "bytes": 239,
+        "sha256": "bb228faea83c1c765265f0297e057d13e31ba70f11c9fe5ad49c589a065bad28"
+      }
+    },
+    {
+      "local_name": "provider-r5-tests.stderr",
+      "original": {
+        "path": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a23cb2c61f-e37d-5c53/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.ctrip118.readonly-deployment.original-refs.v1",
+  "files": [
+    {
+      "local_name": "deploy-stdout.log",
+      "original": {
+        "path": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a23cc28e8d-e37d-5d6c/stdout.log",
+        "bytes": 506,
+        "sha256": "d00623e5a54eb250386f6a3de605888ca87d5d855935f2d111b040a1a49db821"
+      }
+    },
+    {
+      "local_name": "deploy-stderr.log",
+      "original": {
+        "path": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a23cc28e8d-e37d-5d6c/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "local_name": "DEPLOYMENT-RESULT.json",
+      "original": {
+        "path": "/home/qq/hepta-ctrip-readonly-consumers118-e57dd0181fd1-20261203-r2/DEPLOYMENT-RESULT.json",
+        "bytes": 779,
+        "sha256": "5de169f96ce80cfd3aef3bfbf1d44bddd12460131d1bef3d0c0aac3db0e5421b"
+      }
+    },
+    {
+      "local_name": "FREEZE.json",
+      "original": {
+        "path": "/home/qq/hepta-ctrip-readonly-consumers118-e57dd0181fd1-20261203-r2/FREEZE.json",
+        "bytes": 18024,
+        "sha256": "6453baf7b94261800f157cf86a034c7ffb6394ed5e733136b2fe3ba49a841539"
+      }
+    }
+  ],
+  "phone_operations": 0
+}
