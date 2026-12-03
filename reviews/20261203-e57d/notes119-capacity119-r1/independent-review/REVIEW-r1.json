@@ -1,0 +1,109 @@
+{
+  "actual_capture_analysis": {
+    "bytes": 3757,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/ACTUAL-CAPTURE-ANALYSIS.json",
+    "sha256": "4f42cdb70458e8a0656d4771191d0ab99d2b02d68a9bdeb4ae225e4a51be86d7"
+  },
+  "actual_complete_parser_host_result": {
+    "bytes": 6028,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/ACTUAL-CAPACITY-RESULT.json",
+    "sha256": "b427b32ed5e3de9758c7e32e2d550051ec7325869ab1fa23535dc6c56202a680"
+  },
+  "authoritative_job": {
+    "exit_code": 0,
+    "host": "ai395",
+    "job_id": "1a23d471dc6-e37d-64cf",
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded"
+  },
+  "bounds": {
+    "compressed_bytes": {
+      "actual": 8221365,
+      "new": 8388608,
+      "old": 8388608
+    },
+    "expanded_bytes": {
+      "actual": 46073500,
+      "new": 67108864,
+      "old": 41943040
+    },
+    "individual_file_bytes": {
+      "actual_maximum": 9194968,
+      "new": 134217728,
+      "old": 134217728
+    },
+    "legacy_bytes": {
+      "actual": 17395913,
+      "new": 25165824,
+      "old": 16777216
+    },
+    "members": {
+      "actual": 70626,
+      "new": 80000,
+      "old": 50000
+    }
+  },
+  "candidate": {
+    "bytes": 25200,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/private119.py",
+    "sha256": "fdfd24f2a0b4697318bc89aa4ace8aa9eff79a0f3e076de56ada201581d2b406"
+  },
+  "conclusion": "No blocking defect in the capacity-only candidate. Bounded whole-inventory preservation is retained; this review does not authorize or execute a phone installation.",
+  "derivation": {
+    "bytes": 5900,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/PRIVATE-DERIVATION.json",
+    "sha256": "c917bc7696cfb94866049814db9a9693098b208a57bc565199f4f0ebb2e8a711"
+  },
+  "diff": {
+    "bytes": 3381,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/PRIVATE-CAPACITY.diff",
+    "sha256": "21e6492725c67f54c663adcf1af0073d96a038215cf7abbc57cc7483b6bf997f"
+  },
+  "evidence_scope": {
+    "actual_70626_members_and_66233_files_parsed": true,
+    "actual_parser_cases": 34,
+    "actual_parser_cases_passed": 34,
+    "actual_phone_archive_business_qualified": false,
+    "original_failure_reproduced": true
+  },
+  "host_test_author": {
+    "bytes": 12366,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/test_private_capacity119.py",
+    "sha256": "3a57ec93c974718c4d6aa64b0a9ca7a39416d476d41edb11a3284dc11fa6fd8b"
+  },
+  "installer_admission_granted": false,
+  "new_inventory_captures": 0,
+  "original": {
+    "bytes": 25200,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/private119.py",
+    "sha256": "759812f75281ba55fe7140eb8dc1d8239d18677376767f933ab203cc622fb113"
+  },
+  "phone_operations": 0,
+  "remaining_review": [
+    "A separately authored zero-PM historical consumer/binder must preserve the same original once-claim path and prior failed evidence, and require fresh normal-idle admission before the sole authorized PM invocation. That source was not yet frozen at this review."
+  ],
+  "retained_semantics": [
+    "Complete fixed recursive roots including all files/runs; no selection/deletion/skipped historical rows",
+    "Exact single gzip member, CRC/ISIZE, EOF, no trailing data and bounded expansion",
+    "Both complete member censuses and before/after stat equality",
+    "All regular-file complete SHA256 rows and UID/GID/mode/single-link/type/parent checks",
+    "Original failed RESULT and complete capture bytes preserved; actual PM0, no install claim, two readonly host processes and eleven readonly shell records",
+    "Original install/private write/claim/mutex logic not changed by this capacity-only file"
+  ],
+  "review_passed": true,
+  "schema": "hepta.normal119.private-capacity-independent-review.v1",
+  "source_modifications": 0,
+  "whole_file_inverse": {
+    "capacity_literal_occurrences": 7,
+    "changed_functions": [
+      "decode_private_inventory",
+      "parse_private_inventory_v2",
+      "parse_private_inventory"
+    ],
+    "exact_original_restored": true,
+    "phone_inventory_script_byte_identical": true,
+    "total_function_count": 29,
+    "unchanged_function_count": 26
+  }
+}

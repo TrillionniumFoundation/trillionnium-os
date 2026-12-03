@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.normal119.review-source-freeze.v1",
+  "frozen": true,
+  "files": {
+    "artifact119.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/artifact119.py",
+      "bytes": 59861,
+      "sha256": "155598bc4b1e81869d44cbb9e545b40dbc437beb0876f2bddb6aa005820bbabf"
+    },
+    "normal119_contract.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/normal119_contract.py",
+      "bytes": 29707,
+      "sha256": "44a279812db72ce8d97341068eb3e70f7de637567b1620f609a9426e6814fb56"
+    },
+    "install119.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/install119.py",
+      "bytes": 10261,
+      "sha256": "4a7f640995141aa3f54755465dd1b8eb46e77ce1009685083d7eab466bbf8003"
+    },
+    "verify_install119.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/verify_install119.py",
+      "bytes": 13145,
+      "sha256": "e9fd9a82dc4dec7bbe55d5af2ff29762208841c84d64c676fcfa21f6ed8511a5"
+    },
+    "private119.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/private119.py",
+      "bytes": 25200,
+      "sha256": "759812f75281ba55fe7140eb8dc1d8239d18677376767f933ab203cc622fb113"
+    },
+    "ordinary_install_binding119.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/ordinary_install_binding119.py",
+      "bytes": 5564,
+      "sha256": "e8fe5c4c7783164df0a3b38027e30a86096d1463778b5f1d5853eab026e32499"
+    },
+    "ordinary119_handoff.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/ordinary119_handoff.py",
+      "bytes": 15615,
+      "sha256": "88e7270bda4eb188089b0305201da3af562c3dccb5cd18a45d9f27a19dca78ba"
+    },
+    "seal119.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/seal119.py",
+      "bytes": 8571,
+      "sha256": "3da45aa9c6dab6e323e7b5243174bebc44ca87f59919985569eac511415e3358"
+    },
+    "derive_actor119.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/derive_actor119.py",
+      "bytes": 8038,
+      "sha256": "5a1211f03b7c1b9e19d15c4d8f35c9f4f757172489290fec1b2e34c73cb14537"
+    },
+    "bind119.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/bind119.py",
+      "bytes": 6963,
+      "sha256": "63c0055b2185f18f0044e8b9f21511767dafb32ea5930f4e3125ad5941ad2668"
+    },
+    "PRIVATE-DERIVATION.json": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/PRIVATE-DERIVATION.json",
+      "bytes": 5147,
+      "sha256": "e75edf42ee06825213051c1fbfcb52526d7f894aff4b82a180e619bd9be5200f"
+    },
+    "upstream/contract117.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/upstream/contract117.py",
+      "bytes": 24470,
+      "sha256": "15e73bc4c72be4e14167da2671f576205fa37390d2f1e1ee748061c722add33a"
+    },
+    "upstream/replay117.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/upstream/replay117.py",
+      "bytes": 3441,
+      "sha256": "71bd214353da9832be11255db978b6bbd30d9449d1a0f15d2cd503cc81d4c08d"
+    },
+    "upstream/private117.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/upstream/private117.py",
+      "bytes": 6516,
+      "sha256": "95b3505735334e2098f0f754e893a6f539a77819fc22cfa0b4f90bca4e00be56"
+    },
+    "prepare_final119.py": {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/prepare_final119.py",
+      "bytes": 5476,
+      "sha256": "2872aec882ca97310953a5467294fa44104829809a366fa214d2a7023a2c04e2"
+    }
+  },
+  "phone_operations": 0,
+  "actual119_installation": false,
+  "root_reviewed": true,
+  "full_artifact_consumer_job": "1a23d33779f-e37d-6418",
+  "actual_bound_target": {
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/TARGET119-COMPLETE-r1.json",
+    "bytes": 3459,
+    "sha256": "4e3ce6575bd2d552e5fb26ec3e98a097d1785e6cba466833c923ff555a0c2b97"
+  },
+  "actual_origin_host_replay": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal119-source-host-regression-mobilemodels-r5/RESULT.json",
+    "bytes": 10719,
+    "sha256": "7088fb62d94da410358bfab0331dbec90c4a25a8362832f15e2a08ae2601c757"
+  },
+  "install_READY_created": false
+}

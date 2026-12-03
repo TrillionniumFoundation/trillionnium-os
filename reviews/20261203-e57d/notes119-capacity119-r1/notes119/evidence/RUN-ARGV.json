@@ -1,0 +1,37 @@
+{
+  "argv": {
+    "complete_notes": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/NotesReceiptReplay.py",
+      "--collection",
+      "COMPLETE_ACTUAL_COLLECTION_ROOT_REQUIRED",
+      "--manifest-sha256",
+      "ACTUAL_COLLECTION_SHA256_REQUIRED",
+      "--session-state",
+      "ACTUAL_ORIGINAL_SESSION_STATE_REQUIRED",
+      "--state-sha256",
+      "ACTUAL_SESSION_STATE_SHA256_REQUIRED",
+      "--managed-proof",
+      "ACTUAL_MANAGED_LAUNCH_PROOF_REQUIRED",
+      "--managed-proof-sha256",
+      "ACTUAL_MANAGED_LAUNCH_PROOF_SHA256_REQUIRED",
+      "--output",
+      "NEW_INDEPENDENT_HOST_OUTPUT_REQUIRED"
+    ],
+    "managed_launch": [
+      "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+      "-Xmx256m",
+      "-cp",
+      "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/build-r1/classes:/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+      "org.trillionnium.hepta.local.ManagedNotesLaunchReplay",
+      "COMPLETE_ACTUAL_COLLECTION_ROOT_REQUIRED",
+      "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar",
+      "NEW_INDEPENDENT_OUTPUT_JSON_REQUIRED"
+    ]
+  },
+  "phone_operations": 0,
+  "runtime_inputs_bound": false,
+  "schema": "hepta.actual119.notes-consumer-run-argv.v1"
+}

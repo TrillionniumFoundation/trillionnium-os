@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 32534,
+      "path": "ManagedNotesLaunchReplay.java",
+      "sha256": "d26f18a8eed6b3c8484fc2abf1d187f3b9d3818fbb33bcc928a5f28c433b3b51"
+    },
+    {
+      "bytes": 17193,
+      "path": "ManagedNotesLaunchReplayHostTest.java",
+      "sha256": "d87f5199fea3a412fb7b9811eb15b4ba167972a677009a501779c6b44624636e"
+    },
+    {
+      "bytes": 17650,
+      "path": "NotesReceiptReplay.py",
+      "sha256": "36bebd5dc272200be4349b31fa7af663f3df7a318b0ed84e5d6ec4a792270e15"
+    },
+    {
+      "bytes": 4945,
+      "path": "SOURCE-DERIVATION.json",
+      "sha256": "21eaf6429dad6132797c855e2b1baf35f6d2c2b63c81349e213f3a68a17e4960"
+    },
+    {
+      "bytes": 8177,
+      "path": "build119.py",
+      "sha256": "a1e09a00880cd49c051eac2d016a24866b521cf7636046b3cd2314a4a5bb3134"
+    },
+    {
+      "bytes": 32534,
+      "path": "reference118/ManagedNotesLaunchReplay.java",
+      "sha256": "01cdb7607a27f13c3032df797373eb44a99ffee15a87c457288bd5a7a1616cf3"
+    },
+    {
+      "bytes": 17193,
+      "path": "reference118/ManagedNotesLaunchReplayHostTest.java",
+      "sha256": "8a4a80e238a1e5bc480212269066fec87f2802a202ef074d3f0ba70726b8417b"
+    },
+    {
+      "bytes": 17650,
+      "path": "reference118/NotesReceiptReplay.py",
+      "sha256": "9f7956246a559245ee1dffd9a3f51c694c71acee26fbf7178b5e52667982cd56"
+    },
+    {
+      "bytes": 4422,
+      "path": "reference118/run_host119.py",
+      "sha256": "d7ed6fa6b0b835e5391ee765b56c198e3f462edd9ac9bf2c21a43870a9ed84ae"
+    },
+    {
+      "bytes": 4432,
+      "path": "run_host119.py",
+      "sha256": "7d3e64e812e98053352b0fe8da23b9d037aa84a9a3cef6f24570ece51a99cc1e"
+    }
+  ],
+  "phone_operations": 0,
+  "schema": "hepta.actual119.notes-consumer-source.v1"
+}

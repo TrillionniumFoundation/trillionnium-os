@@ -1,0 +1,211 @@
+{
+  "all_original_owner_type_link_hash_parent_rules_retained": true,
+  "automatic_retry": false,
+  "case_count": 34,
+  "cases": [
+    {
+      "name": "whole_file_seven_literal_inverse",
+      "passed": true
+    },
+    {
+      "name": "unchanged_PRIVATE_DIRS",
+      "passed": true
+    },
+    {
+      "name": "unchanged_PRIVATE_FILES",
+      "passed": true
+    },
+    {
+      "name": "unchanged_PRIVATE_PARENTS",
+      "passed": true
+    },
+    {
+      "name": "unchanged_MODEL_ORIGINAL_FILES",
+      "passed": true
+    },
+    {
+      "name": "unchanged_BUSY",
+      "passed": true
+    },
+    {
+      "name": "unchanged_UID",
+      "passed": true
+    },
+    {
+      "name": "unchanged_PKG",
+      "passed": true
+    },
+    {
+      "name": "phone_inventory_script_byte_exact",
+      "passed": true
+    },
+    {
+      "name": "honest_capacity_derivation",
+      "passed": true
+    },
+    {
+      "name": "original_zero_pm_no_claim_boundary",
+      "passed": true
+    },
+    {
+      "name": "actual_original_failure_reproduced",
+      "passed": true,
+      "rejection": "preservation expansion exceeds bound"
+    },
+    {
+      "name": "actual_single_gzip_crc_size_eof",
+      "passed": true
+    },
+    {
+      "name": "actual_complete_candidate_parser",
+      "passed": true
+    },
+    {
+      "name": "whole_actual_legacy_projection_equivalent",
+      "passed": true
+    },
+    {
+      "name": "compressed_eight_MiB_bound_retained",
+      "passed": true,
+      "rejection": "bounded compressed preservation stream required"
+    },
+    {
+      "name": "gzip_truncated",
+      "passed": true,
+      "rejection": "complete single gzip stream and exact EOF required"
+    },
+    {
+      "name": "gzip_crc_tamper",
+      "passed": true,
+      "rejection": "preservation gzip CRC/size/stream validation failed"
+    },
+    {
+      "name": "gzip_isize_tamper",
+      "passed": true,
+      "rejection": "preservation gzip CRC/size/stream validation failed"
+    },
+    {
+      "name": "gzip_second_member",
+      "passed": true,
+      "rejection": "complete single gzip stream and exact EOF required"
+    },
+    {
+      "name": "gzip_trailing_byte",
+      "passed": true,
+      "rejection": "complete single gzip stream and exact EOF required"
+    },
+    {
+      "name": "expanded_sixtyfour_MiB_bound",
+      "passed": true,
+      "rejection": "preservation expansion exceeds bound"
+    },
+    {
+      "name": "legacy_twentyfour_MiB_bound",
+      "passed": true,
+      "rejection": "bounded v1 preservation projection required"
+    },
+    {
+      "name": "full_sixtyfour_MiB_bound",
+      "passed": true,
+      "rejection": "bounded full preservation inventory required"
+    },
+    {
+      "name": "individual_128_MiB_bound_retained",
+      "passed": true,
+      "rejection": "bounded file and complete SHA required"
+    },
+    {
+      "name": "uid_guard_retained",
+      "passed": true,
+      "rejection": "App-owned private object required"
+    },
+    {
+      "name": "gid_guard_retained",
+      "passed": true,
+      "rejection": "App-owned private object required"
+    },
+    {
+      "name": "single_link_guard_retained",
+      "passed": true,
+      "rejection": "private inode type/link differs"
+    },
+    {
+      "name": "complete_sha_guard_retained",
+      "passed": true,
+      "rejection": "bounded file and complete SHA required"
+    },
+    {
+      "name": "v1_exact_eighty_thousand_members_accepted",
+      "passed": true
+    },
+    {
+      "name": "v1_eighty_thousand_member_bound",
+      "passed": true,
+      "rejection": "preservation inventory membership incomplete"
+    },
+    {
+      "name": "v2_eighty_thousand_member_bound",
+      "passed": true,
+      "rejection": "complete fixed-root membership required"
+    },
+    {
+      "name": "full_before_after_stat_stability_retained",
+      "passed": true,
+      "rejection": "full before/after inode metadata changed while hashing"
+    },
+    {
+      "name": "original_inputs_still_complete",
+      "passed": true
+    }
+  ],
+  "complete_actual_parser_executed": true,
+  "compressed_bytes": 8221365,
+  "crc32": 2147239006,
+  "denied_effects": [],
+  "elapsed_seconds": 5.054434052202851,
+  "exact_crc_and_single_stream_eof": true,
+  "expanded_bytes": 46073500,
+  "files": 66233,
+  "fixed_roots_unchanged": true,
+  "inventory_script_unchanged": true,
+  "isize": 46073500,
+  "legacy_projection_bytes": 17395913,
+  "maximum_file_bytes": 9194968,
+  "members": 70626,
+  "old_failure_reproduced": true,
+  "original_capture": {
+    "bytes": 8221365,
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r1/actual-r1/commands/00011-before-private-inventory.stdout",
+    "sha256": "16298b29ec007a8da1aa5696b71adf088ac504d523226bdfaf186a77e19ef72d"
+  },
+  "original_capture_unchanged": true,
+  "original_failed_result": {
+    "bytes": 51189,
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r1/actual-r1/RESULT.json",
+    "sha256": "11386501cf95310e29241fc45b70d1cc8180395f992a6d2e84dbb8feba456ef6"
+  },
+  "original_failed_result_unchanged": true,
+  "original_new_claim_absent": true,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.normal119.bounded-private-capacity-host-regression.v1",
+  "sources": {
+    "candidate": {
+      "bytes": 25200,
+      "path": "/home/qq/hepta-razr-root1876-20261129/normal119-private-capacity-host-mobilemodels-r1/candidate.py",
+      "sha256": "fdfd24f2a0b4697318bc89aa4ace8aa9eff79a0f3e076de56ada201581d2b406"
+    },
+    "derivation": {
+      "bytes": 5900,
+      "path": "/home/qq/hepta-razr-root1876-20261129/normal119-private-capacity-host-mobilemodels-r1/derivation.json",
+      "sha256": "c917bc7696cfb94866049814db9a9693098b208a57bc565199f4f0ebb2e8a711"
+    },
+    "original": {
+      "bytes": 25200,
+      "path": "/home/qq/hepta-razr-root1876-20261129/normal119-private-capacity-host-mobilemodels-r1/original.py",
+      "sha256": "759812f75281ba55fe7140eb8dc1d8239d18677376767f933ab203cc622fb113"
+    }
+  },
+  "target_installed": false,
+  "total_file_bytes": 3898518035
+}

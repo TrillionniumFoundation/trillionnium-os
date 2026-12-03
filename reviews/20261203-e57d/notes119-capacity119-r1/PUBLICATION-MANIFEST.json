@@ -1,0 +1,552 @@
+{
+  "all_source_and_receipt_bytes_preserved": true,
+  "business_qualified": false,
+  "file_count": 90,
+  "files": [
+    {
+      "bytes": 1955,
+      "origin": "packaging summary of included exact evidence",
+      "path": "STATUS.json",
+      "sha256": "8065f831490c4db7f49cbe618bf5c23221be748bc672b00e6ce936e45f3e2a36"
+    },
+    {
+      "bytes": 2302,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/ROOT-INSTALL119-RECEIPT.json",
+      "path": "evidence/ROOT-INSTALL119-RECEIPT.json",
+      "sha256": "079dcd00eb42b1185a3dfbf59e314159b16d5192198c863ff0d39d5875b35351"
+    },
+    {
+      "bytes": 6028,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/ACTUAL-CAPACITY-RESULT.json",
+      "path": "independent-review/ACTUAL-CAPACITY-RESULT.json",
+      "sha256": "b427b32ed5e3de9758c7e32e2d550051ec7325869ab1fa23535dc6c56202a680"
+    },
+    {
+      "bytes": 3757,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/ACTUAL-CAPTURE-ANALYSIS.json",
+      "path": "independent-review/ACTUAL-CAPTURE-ANALYSIS.json",
+      "sha256": "4f42cdb70458e8a0656d4771191d0ab99d2b02d68a9bdeb4ae225e4a51be86d7"
+    },
+    {
+      "bytes": 3012,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/ACTUAL-METADATA11-RESULT.json",
+      "path": "independent-review/ACTUAL-METADATA11-RESULT.json",
+      "sha256": "3df8b68af8187a253c4743f6194d8ae026fdf6c1f63f6f65392225fd738d4c6b"
+    },
+    {
+      "bytes": 4364,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/REVIEW-r1.json",
+      "path": "independent-review/REVIEW-r1.json",
+      "sha256": "5794c5dad37b3c1d30a14c03c1f50287e0127e576e8a9ce0a6c9f87c0d6065db"
+    },
+    {
+      "bytes": 4407,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/REVIEW-r2.json",
+      "path": "independent-review/REVIEW-r2.json",
+      "sha256": "3afb9ebb872ba3c9efd8c3717e881593e64a44a2b36abf18febd8cbadd3274ab"
+    },
+    {
+      "bytes": 5261,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/REVIEW-r3-r2b-metadata.json",
+      "path": "independent-review/REVIEW-r3-r2b-metadata.json",
+      "sha256": "467c3c01bf110ec919ed3e00e275904038baa6e6b917b7089064b7b4c70e8cca"
+    },
+    {
+      "bytes": 10454,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/actual-r1/install119.py",
+      "path": "independent-review/actual-r1/install119.py",
+      "sha256": "807bdb23b9462af9c46ee878c7b499e04353eabb37681df3a65caceb0a0147ee"
+    },
+    {
+      "bytes": 32604,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/actual-r1/normal119_contract.py",
+      "path": "independent-review/actual-r1/normal119_contract.py",
+      "sha256": "45747dceb89e0c0cb29b9fd7ec664c96673087a9e774bb9f0c0829d1a6b63e1b"
+    },
+    {
+      "bytes": 0,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/actual_metadata11.stderr.log",
+      "path": "independent-review/actual_metadata11.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 276,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/actual_metadata11.stdout.log",
+      "path": "independent-review/actual_metadata11.stdout.log",
+      "sha256": "ffadb97a601a8e14a49f5ecfe158c21526f9a43f73bfdee917f8c5a22ba13d1d"
+    },
+    {
+      "bytes": 1664,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/r2-host-failure.stderr.log",
+      "path": "independent-review/r2-host-failure.stderr.log",
+      "sha256": "6f09e0833b58c4a9aeb8d50bd940a02c99f5be947f243cf66151d7dcd8d8142c"
+    },
+    {
+      "bytes": 0,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/r2-host-failure.stdout.log",
+      "path": "independent-review/r2-host-failure.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4611,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/MANIFEST.json",
+      "path": "installer119/review-core-r5/MANIFEST.json",
+      "sha256": "fce81579179d08595220a9363005b7609e3284ad65326e72dd949957108f52ff"
+    },
+    {
+      "bytes": 5147,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/PRIVATE-DERIVATION.json",
+      "path": "installer119/review-core-r5/PRIVATE-DERIVATION.json",
+      "sha256": "e75edf42ee06825213051c1fbfcb52526d7f894aff4b82a180e619bd9be5200f"
+    },
+    {
+      "bytes": 59861,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/artifact119.py",
+      "path": "installer119/review-core-r5/artifact119.py",
+      "sha256": "155598bc4b1e81869d44cbb9e545b40dbc437beb0876f2bddb6aa005820bbabf"
+    },
+    {
+      "bytes": 6963,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/bind119.py",
+      "path": "installer119/review-core-r5/bind119.py",
+      "sha256": "63c0055b2185f18f0044e8b9f21511767dafb32ea5930f4e3125ad5941ad2668"
+    },
+    {
+      "bytes": 8038,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/derive_actor119.py",
+      "path": "installer119/review-core-r5/derive_actor119.py",
+      "sha256": "5a1211f03b7c1b9e19d15c4d8f35c9f4f757172489290fec1b2e34c73cb14537"
+    },
+    {
+      "bytes": 10261,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/install119.py",
+      "path": "installer119/review-core-r5/install119.py",
+      "sha256": "4a7f640995141aa3f54755465dd1b8eb46e77ce1009685083d7eab466bbf8003"
+    },
+    {
+      "bytes": 29707,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/normal119_contract.py",
+      "path": "installer119/review-core-r5/normal119_contract.py",
+      "sha256": "44a279812db72ce8d97341068eb3e70f7de637567b1620f609a9426e6814fb56"
+    },
+    {
+      "bytes": 15615,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/ordinary119_handoff.py",
+      "path": "installer119/review-core-r5/ordinary119_handoff.py",
+      "sha256": "88e7270bda4eb188089b0305201da3af562c3dccb5cd18a45d9f27a19dca78ba"
+    },
+    {
+      "bytes": 5564,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/ordinary_install_binding119.py",
+      "path": "installer119/review-core-r5/ordinary_install_binding119.py",
+      "sha256": "e8fe5c4c7783164df0a3b38027e30a86096d1463778b5f1d5853eab026e32499"
+    },
+    {
+      "bytes": 5476,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/prepare_final119.py",
+      "path": "installer119/review-core-r5/prepare_final119.py",
+      "sha256": "2872aec882ca97310953a5467294fa44104829809a366fa214d2a7023a2c04e2"
+    },
+    {
+      "bytes": 25200,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/private119.py",
+      "path": "installer119/review-core-r5/private119.py",
+      "sha256": "759812f75281ba55fe7140eb8dc1d8239d18677376767f933ab203cc622fb113"
+    },
+    {
+      "bytes": 8571,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/seal119.py",
+      "path": "installer119/review-core-r5/seal119.py",
+      "sha256": "3da45aa9c6dab6e323e7b5243174bebc44ca87f59919985569eac511415e3358"
+    },
+    {
+      "bytes": 24470,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/upstream/contract117.py",
+      "path": "installer119/review-core-r5/upstream/contract117.py",
+      "sha256": "15e73bc4c72be4e14167da2671f576205fa37390d2f1e1ee748061c722add33a"
+    },
+    {
+      "bytes": 6516,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/upstream/private117.py",
+      "path": "installer119/review-core-r5/upstream/private117.py",
+      "sha256": "95b3505735334e2098f0f754e893a6f539a77819fc22cfa0b4f90bca4e00be56"
+    },
+    {
+      "bytes": 3441,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/upstream/replay117.py",
+      "path": "installer119/review-core-r5/upstream/replay117.py",
+      "sha256": "71bd214353da9832be11255db978b6bbd30d9449d1a0f15d2cd503cc81d4c08d"
+    },
+    {
+      "bytes": 13145,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/verify_install119.py",
+      "path": "installer119/review-core-r5/verify_install119.py",
+      "sha256": "e9fd9a82dc4dec7bbe55d5af2ff29762208841c84d64c676fcfa21f6ed8511a5"
+    },
+    {
+      "bytes": 32083,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/CHANGES.diff",
+      "path": "installer119/revision-r2/CHANGES.diff",
+      "sha256": "26455aae7b0b60c211e164c2176058a9b0cf6077fb5e380e7c5b0ccfbd14390e"
+    },
+    {
+      "bytes": 3381,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/PRIVATE-CAPACITY.diff",
+      "path": "installer119/revision-r2/PRIVATE-CAPACITY.diff",
+      "sha256": "21e6492725c67f54c663adcf1af0073d96a038215cf7abbc57cc7483b6bf997f"
+    },
+    {
+      "bytes": 5900,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/PRIVATE-DERIVATION.json",
+      "path": "installer119/revision-r2/PRIVATE-DERIVATION.json",
+      "sha256": "c917bc7696cfb94866049814db9a9693098b208a57bc565199f4f0ebb2e8a711"
+    },
+    {
+      "bytes": 2543,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/REVIEW-MANIFEST.json",
+      "path": "installer119/revision-r2/REVIEW-MANIFEST.json",
+      "sha256": "1490871bb9b9e5830dde4369fb1eedd66e44f40335cfb4d41fe94e44f6d1ca2f"
+    },
+    {
+      "bytes": 59861,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/artifact119.py",
+      "path": "installer119/revision-r2/artifact119.py",
+      "sha256": "155598bc4b1e81869d44cbb9e545b40dbc437beb0876f2bddb6aa005820bbabf"
+    },
+    {
+      "bytes": 7506,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/bind119.py",
+      "path": "installer119/revision-r2/bind119.py",
+      "sha256": "a756846ae43924c9f7acde82fbc35eb0b307b3f98e888e300d76cf9904da7632"
+    },
+    {
+      "bytes": 8038,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/derive_actor119.py",
+      "path": "installer119/revision-r2/derive_actor119.py",
+      "sha256": "5a1211f03b7c1b9e19d15c4d8f35c9f4f757172489290fec1b2e34c73cb14537"
+    },
+    {
+      "bytes": 10482,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/install119.py",
+      "path": "installer119/revision-r2/install119.py",
+      "sha256": "3882a2223dfcbee34315c785a8e09983b5d3a0994b1de0cb9392da22581e0fea"
+    },
+    {
+      "bytes": 41205,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/normal119_contract.py",
+      "path": "installer119/revision-r2/normal119_contract.py",
+      "sha256": "cd21c7a53b0f5d5d0d2ff13a17a5304d0f790933b3266ea0bd2005ec9587820e"
+    },
+    {
+      "bytes": 15615,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/ordinary119_handoff.py",
+      "path": "installer119/revision-r2/ordinary119_handoff.py",
+      "sha256": "88e7270bda4eb188089b0305201da3af562c3dccb5cd18a45d9f27a19dca78ba"
+    },
+    {
+      "bytes": 5564,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/ordinary_install_binding119.py",
+      "path": "installer119/revision-r2/ordinary_install_binding119.py",
+      "sha256": "e8fe5c4c7783164df0a3b38027e30a86096d1463778b5f1d5853eab026e32499"
+    },
+    {
+      "bytes": 5478,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/prepare_final119.py",
+      "path": "installer119/revision-r2/prepare_final119.py",
+      "sha256": "5a7d4032013dad210ba5a6187b9ed9c2962515c3a99003cf9cb693d28d429ecc"
+    },
+    {
+      "bytes": 25200,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/private119.py",
+      "path": "installer119/revision-r2/private119.py",
+      "sha256": "fdfd24f2a0b4697318bc89aa4ace8aa9eff79a0f3e076de56ada201581d2b406"
+    },
+    {
+      "bytes": 8571,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/seal119.py",
+      "path": "installer119/revision-r2/seal119.py",
+      "sha256": "3da45aa9c6dab6e323e7b5243174bebc44ca87f59919985569eac511415e3358"
+    },
+    {
+      "bytes": 12366,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/test_private_capacity119.py",
+      "path": "installer119/revision-r2/test_private_capacity119.py",
+      "sha256": "3a57ec93c974718c4d6aa64b0a9ca7a39416d476d41edb11a3284dc11fa6fd8b"
+    },
+    {
+      "bytes": 24470,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/upstream/contract117.py",
+      "path": "installer119/revision-r2/upstream/contract117.py",
+      "sha256": "15e73bc4c72be4e14167da2671f576205fa37390d2f1e1ee748061c722add33a"
+    },
+    {
+      "bytes": 6516,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/upstream/private117.py",
+      "path": "installer119/revision-r2/upstream/private117.py",
+      "sha256": "95b3505735334e2098f0f754e893a6f539a77819fc22cfa0b4f90bca4e00be56"
+    },
+    {
+      "bytes": 3441,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/upstream/replay117.py",
+      "path": "installer119/revision-r2/upstream/replay117.py",
+      "sha256": "71bd214353da9832be11255db978b6bbd30d9449d1a0f15d2cd503cc81d4c08d"
+    },
+    {
+      "bytes": 13519,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/verify_install119.py",
+      "path": "installer119/revision-r2/verify_install119.py",
+      "sha256": "b0de7ed8a964e9dbfdb3b1b8a1f2181ba115edc21233b8e5d3ddcff649a2eb6d"
+    },
+    {
+      "bytes": 5625,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/CHANGES-TO-r2.diff",
+      "path": "installer119/revision-r2b/CHANGES-TO-r2.diff",
+      "sha256": "5aa0c73c76af355ff369469eb1872e690c68b2b3200e2979b0b25f356f523552"
+    },
+    {
+      "bytes": 5900,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/PRIVATE-DERIVATION.json",
+      "path": "installer119/revision-r2b/PRIVATE-DERIVATION.json",
+      "sha256": "c917bc7696cfb94866049814db9a9693098b208a57bc565199f4f0ebb2e8a711"
+    },
+    {
+      "bytes": 2573,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/REVIEW-MANIFEST.json",
+      "path": "installer119/revision-r2b/REVIEW-MANIFEST.json",
+      "sha256": "690bf9a5016470e24b4e53da6e5c0cfba47118524ad1a9ce16d2f0cce520ea5b"
+    },
+    {
+      "bytes": 59861,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/artifact119.py",
+      "path": "installer119/revision-r2b/artifact119.py",
+      "sha256": "155598bc4b1e81869d44cbb9e545b40dbc437beb0876f2bddb6aa005820bbabf"
+    },
+    {
+      "bytes": 7507,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/bind119.py",
+      "path": "installer119/revision-r2b/bind119.py",
+      "sha256": "b97953cc7179d0d48c90748a1d5eed21214684c6f2bbda468d5fb82a9e0efb8a"
+    },
+    {
+      "bytes": 8038,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/derive_actor119.py",
+      "path": "installer119/revision-r2b/derive_actor119.py",
+      "sha256": "5a1211f03b7c1b9e19d15c4d8f35c9f4f757172489290fec1b2e34c73cb14537"
+    },
+    {
+      "bytes": 10482,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/install119.py",
+      "path": "installer119/revision-r2b/install119.py",
+      "sha256": "3882a2223dfcbee34315c785a8e09983b5d3a0994b1de0cb9392da22581e0fea"
+    },
+    {
+      "bytes": 42453,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/normal119_contract.py",
+      "path": "installer119/revision-r2b/normal119_contract.py",
+      "sha256": "4e9192399a388c4f6caa79676910281ab079fcfb2cb1af43c21d351b08001aa9"
+    },
+    {
+      "bytes": 15615,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/ordinary119_handoff.py",
+      "path": "installer119/revision-r2b/ordinary119_handoff.py",
+      "sha256": "88e7270bda4eb188089b0305201da3af562c3dccb5cd18a45d9f27a19dca78ba"
+    },
+    {
+      "bytes": 5564,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/ordinary_install_binding119.py",
+      "path": "installer119/revision-r2b/ordinary_install_binding119.py",
+      "sha256": "e8fe5c4c7783164df0a3b38027e30a86096d1463778b5f1d5853eab026e32499"
+    },
+    {
+      "bytes": 5480,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/prepare_final119.py",
+      "path": "installer119/revision-r2b/prepare_final119.py",
+      "sha256": "0afad52d549b9440ebd406c1f28ed0c4f9dd1b290d7d78fc3f89232dabaf46fe"
+    },
+    {
+      "bytes": 25200,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/private119.py",
+      "path": "installer119/revision-r2b/private119.py",
+      "sha256": "fdfd24f2a0b4697318bc89aa4ace8aa9eff79a0f3e076de56ada201581d2b406"
+    },
+    {
+      "bytes": 8571,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/seal119.py",
+      "path": "installer119/revision-r2b/seal119.py",
+      "sha256": "3da45aa9c6dab6e323e7b5243174bebc44ca87f59919985569eac511415e3358"
+    },
+    {
+      "bytes": 5508,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/test_original_metadata119.py",
+      "path": "installer119/revision-r2b/test_original_metadata119.py",
+      "sha256": "de98c726728b0756a9ff32b5e173fc80d8fa4956db5062fa78e2ec7008c7918c"
+    },
+    {
+      "bytes": 24470,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/upstream/contract117.py",
+      "path": "installer119/revision-r2b/upstream/contract117.py",
+      "sha256": "15e73bc4c72be4e14167da2671f576205fa37390d2f1e1ee748061c722add33a"
+    },
+    {
+      "bytes": 6516,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/upstream/private117.py",
+      "path": "installer119/revision-r2b/upstream/private117.py",
+      "sha256": "95b3505735334e2098f0f754e893a6f539a77819fc22cfa0b4f90bca4e00be56"
+    },
+    {
+      "bytes": 3441,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/upstream/replay117.py",
+      "path": "installer119/revision-r2b/upstream/replay117.py",
+      "sha256": "71bd214353da9832be11255db978b6bbd30d9449d1a0f15d2cd503cc81d4c08d"
+    },
+    {
+      "bytes": 13519,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/verify_install119.py",
+      "path": "installer119/revision-r2b/verify_install119.py",
+      "sha256": "b0de7ed8a964e9dbfdb3b1b8a1f2181ba115edc21233b8e5d3ddcff649a2eb6d"
+    },
+    {
+      "bytes": 5034,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/FREEZE.json",
+      "path": "notes119/FREEZE.json",
+      "sha256": "5151feb1b0e89db758cb1f44b4f196a261b03ac624cea313ff410781baaa7b32"
+    },
+    {
+      "bytes": 32534,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/ManagedNotesLaunchReplay.java",
+      "path": "notes119/ManagedNotesLaunchReplay.java",
+      "sha256": "d26f18a8eed6b3c8484fc2abf1d187f3b9d3818fbb33bcc928a5f28c433b3b51"
+    },
+    {
+      "bytes": 17193,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/ManagedNotesLaunchReplayHostTest.java",
+      "path": "notes119/ManagedNotesLaunchReplayHostTest.java",
+      "sha256": "d87f5199fea3a412fb7b9811eb15b4ba167972a677009a501779c6b44624636e"
+    },
+    {
+      "bytes": 17650,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/NotesReceiptReplay.py",
+      "path": "notes119/NotesReceiptReplay.py",
+      "sha256": "36bebd5dc272200be4349b31fa7af663f3df7a318b0ed84e5d6ec4a792270e15"
+    },
+    {
+      "bytes": 4108,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/PUBLICATION-MANIFEST.json",
+      "path": "notes119/PUBLICATION-MANIFEST.json",
+      "sha256": "21d824cbf1cd2a7c4481a2aa1ba7b2a2b949d04c0d71662649accc1c90789047"
+    },
+    {
+      "bytes": 4945,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/SOURCE-DERIVATION.json",
+      "path": "notes119/SOURCE-DERIVATION.json",
+      "sha256": "21eaf6429dad6132797c855e2b1baf35f6d2c2b63c81349e213f3a68a17e4960"
+    },
+    {
+      "bytes": 1744,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/SOURCE-MANIFEST.json",
+      "path": "notes119/SOURCE-MANIFEST.json",
+      "sha256": "7ff65f23575b4b096e0cea7f078693dc4a94cca06d123f06ba4f7ebca2fff74d"
+    },
+    {
+      "bytes": 8177,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/build119.py",
+      "path": "notes119/build119.py",
+      "sha256": "a1e09a00880cd49c051eac2d016a24866b521cf7636046b3cd2314a4a5bb3134"
+    },
+    {
+      "bytes": 10699,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/ACTUAL-119-TEST-RESULT.json",
+      "path": "notes119/evidence/ACTUAL-119-TEST-RESULT.json",
+      "sha256": "602f4240e9a25106fe98322ec180065a0cbf6570da39f16d6d9868b9530051b4"
+    },
+    {
+      "bytes": 5481,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/BUILD-RESULT.json",
+      "path": "notes119/evidence/BUILD-RESULT.json",
+      "sha256": "b6f7d9e4e5fe6ba89082160d3533fc83a4d8f2f2d44a2d385747c53cdf51e544"
+    },
+    {
+      "bytes": 302,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/JOB-STATUS.json",
+      "path": "notes119/evidence/JOB-STATUS.json",
+      "sha256": "87a2263d5c6c2eef14035a36b648030b055fe8d7eac4b091cd95e1c58174bc02"
+    },
+    {
+      "bytes": 1526,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/RUN-ARGV.json",
+      "path": "notes119/evidence/RUN-ARGV.json",
+      "sha256": "f28e51177d3dcde7ccc5a11bf4de8828ab2316abbb6ed3cc804bd9b358d9c8db"
+    },
+    {
+      "bytes": 0,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/build.stderr",
+      "path": "notes119/evidence/build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 271,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/build.stdout",
+      "path": "notes119/evidence/build.stdout",
+      "sha256": "71a8d8f6705a7f917eda31ce235e32b7705cd2f108cdc200374d5526ee8582f3"
+    },
+    {
+      "bytes": 0,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/cases.stderr",
+      "path": "notes119/evidence/cases.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4150,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/cases.stdout",
+      "path": "notes119/evidence/cases.stdout",
+      "sha256": "22028a657c0c7b82ca65bc27b0928d1df39fe06cacaab9fbdf7b4347b9d2d34d"
+    },
+    {
+      "bytes": 0,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/compile.stderr",
+      "path": "notes119/evidence/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/compile.stdout",
+      "path": "notes119/evidence/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32534,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/reference118/ManagedNotesLaunchReplay.java",
+      "path": "notes119/reference118/ManagedNotesLaunchReplay.java",
+      "sha256": "01cdb7607a27f13c3032df797373eb44a99ffee15a87c457288bd5a7a1616cf3"
+    },
+    {
+      "bytes": 17193,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/reference118/ManagedNotesLaunchReplayHostTest.java",
+      "path": "notes119/reference118/ManagedNotesLaunchReplayHostTest.java",
+      "sha256": "8a4a80e238a1e5bc480212269066fec87f2802a202ef074d3f0ba70726b8417b"
+    },
+    {
+      "bytes": 17650,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/reference118/NotesReceiptReplay.py",
+      "path": "notes119/reference118/NotesReceiptReplay.py",
+      "sha256": "9f7956246a559245ee1dffd9a3f51c694c71acee26fbf7178b5e52667982cd56"
+    },
+    {
+      "bytes": 4422,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/reference118/run_host119.py",
+      "path": "notes119/reference118/run_host119.py",
+      "sha256": "d7ed6fa6b0b835e5391ee765b56c198e3f462edd9ac9bf2c21a43870a9ed84ae"
+    },
+    {
+      "bytes": 4432,
+      "origin": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/run_host119.py",
+      "path": "notes119/run_host119.py",
+      "sha256": "7d3e64e812e98053352b0fe8da23b9d037aa84a9a3cef6f24570ece51a99cc1e"
+    }
+  ],
+  "raw_phone_private_capture_included": false,
+  "raw_phone_private_result_included": false,
+  "reviewer_phone_operations": 0,
+  "schema": "hepta.notes119-capacity119-publication-manifest.v1",
+  "uncompressed_bytes": 1046777
+}

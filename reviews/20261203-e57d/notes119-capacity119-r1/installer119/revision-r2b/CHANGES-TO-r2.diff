@@ -1,0 +1,88 @@
+--- revision-r2/normal119_contract.py
++++ revision-r2b/normal119_contract.py
+@@ -10,7 +10,7 @@
+ import ast,copy,hashlib,json,math,os,re,shlex,stat,sys,time,types
+ 
+ B=Path('/home/qq/hepta-razr-root1876-20261129')
+-ROOT=B/'normal118-to119-mobilemodels-r2'
++ROOT=B/'normal118-to119-mobilemodels-r2b'
+ ORIGINAL_ROOT=B/'normal118-to119-mobilemodels-r1'
+ ORIGINAL_FAILURE=dict(path=str(ORIGINAL_ROOT/'actual-r1/RESULT.json'),bytes=51189,
+     sha256='11386501cf95310e29241fc45b70d1cc8180395f992a6d2e84dbb8feba456ef6')
+@@ -74,6 +74,30 @@
+     for name,value in values.items():
+         c.same(text.count(found[name]),1,'one metadata source splice');text=text.replace(found[name],name+'='+repr(value),1)
+     return text.encode()
++
++
++def original_metadata_inverse(c,actual,original,values):
++    """Verify the old literal metadata semantically, then restore every byte.
++
++    JSON object ordering is not Python literal ordering. Only these explicitly
++    named whole assignments may differ; all nonmetadata bytes stay exact.
++    """
++    actual_text=actual.decode();original_text=original.decode();sites=[]
++    for name,value in values.items():
++        def site(text):
++            rows=[n for n in ast.parse(text).body if isinstance(n,ast.Assign) and len(n.targets)==1
++                and isinstance(n.targets[0],ast.Name) and n.targets[0].id==name]
++            c.same(len(rows),1,'one original literal metadata assignment '+name)
++            return rows[0],ast.get_source_segment(text,rows[0])
++        old,old_segment=site(original_text);now,now_segment=site(actual_text)
++        c.same(ast.literal_eval(old.value),None,'original metadata site was unbound')
++        c.same(ast.literal_eval(now.value),value,'whole original literal metadata value '+name)
++        sites.append((now_segment,old_segment))
++    restored=actual_text
++    for now,old in sites:
++        c.same(restored.count(now),1,'one exact original metadata inverse splice');restored=restored.replace(now,old,1)
++    c.same(restored.encode(),original,'all original nonmetadata bytes are identical')
++    return True
+ 
+ 
+ def load(require_target=True):
+@@ -191,10 +215,10 @@
+         (4264,'22e463996b15c6eca86677a1b30cc5709f287ae129d375d9587e1eb3afbcf5de'),
+         'exact original fourteen-source manifest')
+     for row in original_author['files'].values():c.read_ref(row)
+-    c.same(c.read_ref(r['source']),metadata_bind(c,c.read_ref(original_author['files']['install119.py']),
+-        dict(CONTRACT_REF=r['contract'])),'original executed producer whole metadata inverse')
+-    c.same(c.read_ref(r['contract']),metadata_bind(c,c.read_ref(original_author['files']['normal119_contract.py']),
+-        dict(BOUND=r['inputs'])),'original failed contract whole metadata inverse')
++    original_metadata_inverse(c,c.read_ref(r['source']),c.read_ref(original_author['files']['install119.py']),
++        dict(CONTRACT_REF=r['contract']))
++    original_metadata_inverse(c,c.read_ref(r['contract']),c.read_ref(original_author['files']['normal119_contract.py']),
++        dict(BOUND=r['inputs']))
+     for key in('parent_ready','business_export','latest_cleanup_result','latest_cleanup_state','latest_cleanup_terminal'):
+         c.same(r['inputs'][key],v[key],'same original acknowledged origin '+key)
+     for key in('original_contract','original_replay','original_private'):
+--- revision-r2/bind119.py
++++ revision-r2b/bind119.py
+@@ -82,7 +82,7 @@
+     consumer=c.put(out/'verify_install119.py',k.metadata_bind(c,read(files['verify_install119.py']),
+         dict(CONTRACT_REF=bound,PRODUCER_REF=producer)))
+     c.same(denied,[],'no forbidden capability attempted by complete119 factory')
+-    key='root-normal118-to119-bounded-r2-'+c.APK['sha256'][:12]+'-'+actual.ORIGINAL_FAILURE['sha256'][:12]
++    key='root-normal118-to119-bounded-r2b-'+c.APK['sha256'][:12]+'-'+actual.ORIGINAL_FAILURE['sha256'][:12]
+     launch=c.put(out/'INSTALL-REQUEST.json',dict(host='ai395',executable='/usr/bin/python3',args=['-B',producer['path']],
+         cwd=str(out),idempotency_key=key,timeout_seconds=1200,nice=10,memory_max_bytes=2147483648))
+     result=c.put(out/'BIND-RESULT.json',dict(schema='hepta.normal119.bound-installation-request.v1',passed=True,
+--- revision-r2/prepare_final119.py
++++ revision-r2b/prepare_final119.py
+@@ -8,7 +8,7 @@
+ import ast,base64,hashlib,json,os,stat,sys,types
+ 
+ B=Path('/home/qq/hepta-razr-root1876-20261129')
+-ROOT=B/'normal119-author-mobilemodels-r2'
++ROOT=B/'normal119-author-mobilemodels-r2b'
+ NAMES={'artifact119.py','normal119_contract.py','install119.py','verify_install119.py','private119.py',
+     'PRIVATE-DERIVATION.json','upstream/contract117.py','upstream/replay117.py','upstream/private117.py',
+     'ordinary119_handoff.py','ordinary_install_binding119.py','derive_actor119.py','seal119.py','bind119.py'}
+@@ -74,7 +74,7 @@
+     entry=put(ROOT/'bind119.py',k.metadata_bind(c,bodies['bind119.py'],dict(INPUT_REF=inputs)))
+     host_request=put(ROOT/'BIND-HOST-REQUEST.json',dict(host='ai395',executable='/usr/bin/python3',
+         args=['-B',entry['path']],cwd=str(ROOT),timeout_seconds=1800,nice=19,memory_max_bytes=2147483648,
+-        idempotency_key='mobilemodels-normal119-bounded-r2-final-origin-bind-'+inputs['sha256'][:16]))
++        idempotency_key='mobilemodels-normal119-bounded-r2b-final-origin-bind-'+inputs['sha256'][:16]))
+     need(not denied,'no forbidden operation attempted')
+     result=put(ROOT/'AUTHOR-RESULT.json',dict(schema='hepta.normal119.final-author-deployment-result.v1',passed=True,
+         source_manifest=manifest,inputs=inputs,binder=entry,request=host_request,phone_operations=0,

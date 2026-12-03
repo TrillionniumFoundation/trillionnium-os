@@ -1,0 +1,387 @@
+--- review-core-r5/normal119_contract.py
++++ revision-r2/normal119_contract.py
+@@ -10,7 +10,16 @@
+ import ast,copy,hashlib,json,math,os,re,shlex,stat,sys,time,types
+ 
+ B=Path('/home/qq/hepta-razr-root1876-20261129')
+-ROOT=B/'normal118-to119-mobilemodels-r1'
++ROOT=B/'normal118-to119-mobilemodels-r2'
++ORIGINAL_ROOT=B/'normal118-to119-mobilemodels-r1'
++ORIGINAL_FAILURE=dict(path=str(ORIGINAL_ROOT/'actual-r1/RESULT.json'),bytes=51189,
++    sha256='11386501cf95310e29241fc45b70d1cc8180395f992a6d2e84dbb8feba456ef6')
++ORIGINAL_BIND=dict(path=str(ORIGINAL_ROOT/'BIND-RESULT.json'),bytes=22498,
++    sha256='5bedad25348a1ba5922db7e0510592dab53869f7572e3243eed209bf2ab61665')
++ORIGINAL_DIAGNOSIS=dict(path=str(B/'normal119-private-capture-analysis-mobilemodels-r1/RESULT.json'),bytes=3757,
++    sha256='4f42cdb70458e8a0656d4771191d0ab99d2b02d68a9bdeb4ae225e4a51be86d7')
++CAPACITY_PROOF=dict(path=str(B/'normal119-private-capacity-host-mobilemodels-r1/RESULT.json'),bytes=6028,
++    sha256='b427b32ed5e3de9758c7e32e2d550051ec7325869ab1fa23535dc6c56202a680')
+ BOUND=None
+ _SOURCES={}
+ FIXED=dict(contract117=(24470,'15e73bc4c72be4e14167da2671f576205fa37390d2f1e1ee748061c722add33a'),
+@@ -73,7 +82,7 @@
+         'latest_cleanup_result','latest_cleanup_state','latest_cleanup_terminal','original_contract','original_replay','original_private',
+         'private_reader','private_derivation','author_manifest'}):
+         raise ValueError('UNBOUND actual acknowledged118 origin and complete119 target')
+-    if v['schema']!='hepta.normal118-to119.source-bound-inputs.v1':raise ValueError('one explicit normal118 origin')
++    if v['schema']!='hepta.normal118-to119.source-bound-inputs.v2':raise ValueError('one explicit normal118 origin after zero-PM inventory rejection')
+     art=source(v['artifact_module'],'normal119_complete_artifact');c=types.SimpleNamespace(**vars(art))
+     for name,row in v.items():
+         if name!='schema':c.read_ref(row)
+@@ -111,10 +120,17 @@
+         raw=c.read_ref(v[key]);c.same((len(raw),c.sha(raw)),FIXED[name],'complete unchanged original helper '+name)
+     private=art.source(v['private_reader'],'normal119_complete_private_inventory')
+     primitive=art.source(v['original_private'],'normal119_actual_private_stat11')
+-    delta=c.obj(v['private_derivation']);c.fields(delta,dict(schema='hepta.normal119.complete-private-reader-derivation.v1',
+-        whole_original_restored=True,original_functions_unchanged=True,expanded_recursive_scope='files/runs',
+-        model_weight_directories_added=False,original_nine_model_records_required=True,phone_operations=0),
+-        'whole private-reader root-only expansion')
++    delta=c.obj(v['private_derivation']);c.fields(delta,dict(schema='hepta.normal119.complete-private-reader-derivation.v2',
++        whole_original_restored=True,original_functions_unchanged=False,expanded_recursive_scope='files/runs',
++        only_additional_changes_are_capacity_literals=True,phone_inventory_script_unchanged=True,
++        non_capacity_function_bytes_restored=True,model_weight_directories_added=False,
++        original_nine_model_records_required=True,phone_operations=0,
++        capacity_changes=dict(expanded_bytes=dict(old=41943040,new=67108864),
++            legacy_projection_bytes=dict(old=16777216,new=25165824),members=dict(old=50000,new=80000),
++            compressed_bytes_unchanged=8388608,per_file_bytes_unchanged=134217728)),
++        'complete fixed-root reader with bounded measured inventory capacity')
++    c.same(art.pin(c.read_ref(v['private_reader'])),{k:delta['candidate'][k]for k in('bytes','sha256')},
++        'whole capacity candidate identity')
+     restored=art.inverse_edits(c.read_ref(v['private_reader']).decode(),delta['edits']).encode()
+     c.same(art.pin(restored),dict(bytes=29134,sha256='5ee9178984ef298700616d136b4b975b62cf7f407af1c56698331867d1abf126'),
+         'entire original private inventory implementation')
+@@ -143,7 +159,117 @@
+         private=private,primitive=primitive,derivation=derivation,inputs=v)
+     context['historical_custody']=p['actual_install_verification']['private_custody']
+     historical_cleanup(context)
++    original_failed_prefix(context)
+     return context
++
++
++def original_failed_prefix(context):
++    """Pin the actual original zero-PM failure; it is never relabelled success."""
++    c=context['c'];v=context['inputs'];r=c.obj(ORIGINAL_FAILURE);bound=c.obj(ORIGINAL_BIND)
++    wanted=set(('ack_invocations activity_launches automatic_retry before_custody before_installation business_started '
++        'clear_invocations contract direct_task_removals error helper_derivation historical_cleanup_replay host_before inputs '
++        'install_dispatch_attempted install_invocations ok operation_lock_acquired original118_recovery_retained phone_inputs '
++        'physical_history_frozen private_mutations processes root_commands schema shell_commands signals_sent source target traceback').split())
++    c.same(set(r),wanted,'exact original failed prefix, without a claim, admission or PM record')
++    c.fields(r,dict(schema='hepta.normal118.same-signer-update119.v1',ok=False,
++        error='ValueError: preservation expansion exceeds bound',install_dispatch_attempted=False,install_invocations=0,
++        phone_inputs=0,activity_launches=0,root_commands=0,private_mutations=0,direct_task_removals=0,signals_sent=0,
++        automatic_retry=False,clear_invocations=0,ack_invocations=0,business_started=False,
++        original118_recovery_retained=True,operation_lock_acquired=True,physical_history_frozen=False,
++        source=bound['producer'],contract=bound['contract'],inputs=bound['inputs'],target=context['dep'].artifact,
++        helper_derivation=context['derivation']),'the precise actual failed pre-PM boundary')
++    c.fields(bound,dict(schema='hepta.normal119.bound-installation-request.v1',passed=True,
++        phone_operations=0,Phone_constructed=False,operation_locks=0,install_invocations=0,clear_invocations=0,
++        ack_invocations=0,automatic_retry=False,actual_update_result=None),'original source-bound request was not an installation result')
++    c.same(bound['producer']['path'],str(ORIGINAL_ROOT/'install119.py'),'original one-time producer')
++    c.same(bound['contract']['path'],str(ORIGINAL_ROOT/'normal119_contract.py'),'original contract')
++    c.same(bound['source_manifest'],r['inputs']['author_manifest'],'original complete author closure')
++    original_author=c.obj(bound['source_manifest'])
++    c.fields(original_author,dict(schema='hepta.normal119.author-source-freeze.v1',frozen=True,phone_operations=0),
++        'original immutable full-source author')
++    c.same((bound['source_manifest']['bytes'],bound['source_manifest']['sha256']),
++        (4264,'22e463996b15c6eca86677a1b30cc5709f287ae129d375d9587e1eb3afbcf5de'),
++        'exact original fourteen-source manifest')
++    for row in original_author['files'].values():c.read_ref(row)
++    c.same(c.read_ref(r['source']),metadata_bind(c,c.read_ref(original_author['files']['install119.py']),
++        dict(CONTRACT_REF=r['contract'])),'original executed producer whole metadata inverse')
++    c.same(c.read_ref(r['contract']),metadata_bind(c,c.read_ref(original_author['files']['normal119_contract.py']),
++        dict(BOUND=r['inputs'])),'original failed contract whole metadata inverse')
++    for key in('parent_ready','business_export','latest_cleanup_result','latest_cleanup_state','latest_cleanup_terminal'):
++        c.same(r['inputs'][key],v[key],'same original acknowledged origin '+key)
++    for key in('original_contract','original_replay','original_private'):
++        c.same(c.read_ref(r['inputs'][key]),c.read_ref(v[key]),'complete original unchanged primitive '+key)
++    original_private=c.read_ref(r['inputs']['private_reader'])
++    c.same((len(original_private),c.sha(original_private)),(25200,
++        '759812f75281ba55fe7140eb8dc1d8239d18677376767f933ab203cc622fb113'),'actual original failed private reader')
++    restored=c.read_ref(v['private_reader']).decode()
++    for before,after,count in(('40*1024*1024','64*1024*1024',4),('16*1024*1024','24*1024*1024',1),('50000','80000',2)):
++        c.same(restored.count(after),count,'exact measured capacity inverse count');restored=restored.replace(after,before)
++    c.same(restored.encode(),original_private,'seven capacity literal changes are the entire reader change')
++    root=Path(ORIGINAL_FAILURE['path']).parent;rows=context['api'].command_index(c,root)
++    c.same(rows,r['shell_commands'],'all eleven original reads and complete streams remain immutable')
++    c.same(len(rows),11,'original parser stopped after eleven readonly commands')
++    c.same([x['purpose']for x in r['processes']],['read-installed-apk','verify-installed-signature'],
++        'no original PM process exists')
++    process_names={Path(x[key]['path']).name for x in r['processes']for key in('intent','metadata','stdout','stderr')}
++    c.same({p.name for p in root.glob('*.process.*')},process_names,'no unrecorded original PM intent or process')
++    diagnosis=c.obj(ORIGINAL_DIAGNOSIS)
++    c.fields(diagnosis,dict(schema='hepta.normal119.captured-private-inventory-diagnosis.v1',passed=True,
++        original_failed_result=ORIGINAL_FAILURE,original_capture=rows[-1]['stdout'],original_install_claim_present=False,
++        original_install_dispatch_attempted=False,original_install_invocations=0,original_new_claim_absent=True,
++        original_process_count=2,original_shell_command_count=11,phone_operations=0,new_phone_capture=False),
++        'historical complete original failure and unconsumed claim observation')
++    c.same(diagnosis['old_claim_path'],str(claim_path(context)),'the same original claim path is retained')
++    proof=c.obj(CAPACITY_PROOF)
++    c.fields(proof,dict(schema='hepta.normal119.bounded-private-capacity-host-regression.v1',passed=True,case_count=34,
++        original_failed_result=ORIGINAL_FAILURE,original_capture=rows[-1]['stdout'],original_failed_result_unchanged=True,
++        original_capture_unchanged=True,phone_operations=0,complete_actual_parser_executed=True,old_failure_reproduced=True,
++        compressed_bytes=8221365,expanded_bytes=46073500,legacy_projection_bytes=17395913,members=70626,files=66233,
++        exact_crc_and_single_stream_eof=True,inventory_script_unchanged=True,fixed_roots_unchanged=True,
++        all_original_owner_type_link_hash_parent_rules_retained=True,original_new_claim_absent=True,target_installed=False,
++        automatic_retry=False,denied_effects=[]),'actual complete bounded capacity regression')
++    c.same(len(proof['cases']),34,'complete capacity regression membership')
++    c.need(all(row.get('passed')is True for row in proof['cases']),'all capacity regression cases passed')
++    for row in proof['sources'].values():c.read_ref(row)
++    c.same(c.read_ref(proof['sources']['original']),original_private,'actual tested original reader')
++    c.same(c.read_ref(proof['sources']['candidate']),c.read_ref(v['private_reader']),'actual tested complete candidate reader')
++    c.same(c.read_ref(proof['sources']['derivation']),c.read_ref(v['private_derivation']),'actual tested capacity derivation')
++    return r,rows
++
++
++def replay_failed_prefix(context,out,historical_cleanup_proof):
++    """Re-run every real original read and process, using only captured bytes."""
++    c=context['c'];o=context['o'];a=context['api'];dep=context['dep'];r,rows=original_failed_prefix(context)
++    c.same(historical_cleanup_proof,c.obj(r['historical_cleanup_replay']),'same complete original historical cleanup replay')
++    c.same(r['host_before'],host_snapshot(context),'original completed states and older claims still exact')
++    root=Path(ORIGINAL_FAILURE['path']).parent;data=a.data_phone(c,o,out,copy.deepcopy(context['state']),rows);data.process_position=0
++    def extra(argv,label,purpose,timeout=90):
++        index=data.process_position;c.need(index<2,'original two-process prefix exhausted');data.process_position+=1
++        if purpose=='verify-installed-signature':argv=argv[:-1]+[str(root/(label.replace('-signature','-full-apk')+'.process.stdout'))]
++        row=r['processes'][index];return a.process_replay(dep,row,argv,label,purpose,root,data.position),row
++    before=a.installed(data,dep,out,'before',118,extra)
++    c.same(before['current_controller'],context['baseline']['verification']['current_controller'],
++        'the actual original failure still had the full installed118 controller')
++    custody=private_custody(context,data,c.mkdir(out/'before-custody'))
++    for name,value in(('before_installation',before),('before_custody',custody)):
++        c.same(expand(c,r[name]),expand(c,value),'entire original failed-prefix replay '+name)
++    script=context['private'].private_inventory_script();data.scripts.add(script)
++    rc,raw=data.command(['run-as',c.PKG,'sh','-c',script],'before-private-inventory',timeout=180)
++    c.same(rc,0,'complete original inventory capture succeeded')
++    inventory=context['private'].parse_private_inventory(raw)
++    c.same((data.position,data.process_position),(11,2),'every original readonly command and process consumed exactly once')
++    c.same((len(inventory['rows']),inventory['files']),(70626,66233),'all actual original private records are preserved')
++    c.read_ref(ORIGINAL_FAILURE);c.read_ref(rows[-1]['stdout'])
++    return dict(schema='hepta.normal119.original-zero-pm-prefix-replay.v1',verified=True,
++        original_failed_result=ORIGINAL_FAILURE,original_binding=ORIGINAL_BIND,original_diagnosis=ORIGINAL_DIAGNOSIS,
++        capacity_regression=CAPACITY_PROOF,complete_read_commands_consumed=11,complete_processes_consumed=2,
++        original_failure_retained=True,original_result_is_still_failed=True,original_install_dispatch_attempted=False,
++        original_install_invocations=0,original_install_claim_present=False,
++        claim_absent_at_original_diagnosis=True,same_once_claim_path=str(claim_path(context)),
++        installed118_identity=before['current_controller'],inventory_capture=rows[-1]['stdout'],
++        full_private_rows_sha256=c.sha(context['private'].encoded(inventory)),members=len(inventory['rows']),files=inventory['files'],
++        original_retained_custody_verified=True,phone_operations=0,new_phone_capture=False,
++        grants_install_or_input_authority=False,current_idle_verified=False)
+ 
+ 
+ def historical_cleanup(context):
+@@ -400,4 +526,4 @@
+ 
+ def claim_path(context):
+     c=context['c'];text=c.SERIAL+c.PHONE_BOOT+context['art'].DONOR_APK['sha256']+context['art'].APK['sha256']
+-    return ROOT/'once-claims'/(c.sha(text.encode())+'.json')
++    return ORIGINAL_ROOT/'once-claims'/(c.sha(text.encode())+'.json')
+--- review-core-r5/install119.py
++++ revision-r2/install119.py
+@@ -31,6 +31,8 @@
+     try:
+         report['historical_cleanup_replay']=c.put(out/'HISTORICAL-CLEANUP-REPLAY.json',
+             k.replay_cleanup(x,c.mkdir(out/'historical-cleanup-host')))
++        report['original_failed_update_replay']=c.put(out/'ORIGINAL-FAILED-UPDATE-REPLAY.json',
++            k.replay_failed_prefix(x,c.mkdir(out/'original-failed-prefix-host'),c.obj(report['historical_cleanup_replay'])))
+         claim=k.claim_path(x);claim.parent.mkdir(mode=0o700,exist_ok=True);parent=claim.parent.lstat()
+         c.need(claim.parent.resolve()==claim.parent and stat.S_ISDIR(parent.st_mode) and parent.st_uid==1000
+             and stat.S_IMODE(parent.st_mode)==0o700,'private canonical independent update claim directory')
+--- review-core-r5/verify_install119.py
++++ revision-r2/verify_install119.py
+@@ -71,7 +71,7 @@
+     wanted=set(('schema ok source contract inputs target helper_derivation phone_inputs activity_launches root_commands '
+         'private_mutations direct_task_removals signals_sent automatic_retry install_dispatch_attempted install_invocations '
+         'clear_invocations ack_invocations business_started original118_recovery_retained operation_lock_acquired '
+-        'physical_history_frozen processes historical_cleanup_replay host_before before_installation before_custody '
++        'physical_history_frozen processes historical_cleanup_replay original_failed_update_replay host_before before_installation before_custody '
+         'before_private before_control target_apk_object admission admission_clock admission_host_monotonic_ns '
+         'preclaim_freshness install_claim dispatch_freshness install after_installation post_absence after_custody '
+         'after_private after_control host_after shell_commands').split())
+@@ -97,6 +97,9 @@
+     audit=c.mkdir(parent/('verify-'+uuid.uuid4().hex));work=c.mkdir(audit/'update')
+     historic=k.replay_cleanup(x,c.mkdir(audit/'historical-cleanup'))
+     c.same(historic,c.obj(r['historical_cleanup_replay']),'original full cleanup journal consumed again without phone IO')
++    prefix=k.replay_failed_prefix(x,c.mkdir(audit/'original-failed-prefix'),historic)
++    c.same(prefix,c.obj(r['original_failed_update_replay']),
++        'complete original zero-PM failure retained and replayed, without requiring the now-spent claim to be absent')
+     data=a.data_phone(c,o,work,copy.deepcopy(x['state']),rows);data.process_position=0
+     def extra(argv,label,purpose,timeout=90):
+         i=data.process_position;c.need(i<len(r['processes']),'actual119 external process journal exhausted');data.process_position+=1
+@@ -149,6 +152,7 @@
+         current_controller=after['current_controller'],donor_controller=before['current_controller'],
+         parent118_ready=x['inputs']['parent_ready'],parent118_baseline=x['ready']['baseline'],
+         original118_official_ack_preserved=True,new_clear_or_ack_performed=False,
++        original_zero_pm_failure_replayed=r['original_failed_update_replay'],
+         latest_completed118_cleanup=x['inputs']['latest_cleanup_result'],private_preservation_verified=True,
+         before_private=r['before_private'],after_private=r['after_private'],private_custody=r['after_custody'],
+         current_control=r['after_control']['control']['body'],fresh_admission=r['admission'],post_install_absence=r['post_absence'],
+--- review-core-r5/private119.py
++++ revision-r2/private119.py
+@@ -253,8 +253,8 @@
+  need(raw.startswith(b"\x1f\x8b\x08"),"gzip deflate preservation stream required")
+  try:
+   reader=zlib.decompressobj(16+zlib.MAX_WBITS)
+-  value=reader.decompress(raw,40*1024*1024+1)
+-  need(len(value)<=40*1024*1024 and not reader.unconsumed_tail,"preservation expansion exceeds bound")
++  value=reader.decompress(raw,64*1024*1024+1)
++  need(len(value)<=64*1024*1024 and not reader.unconsumed_tail,"preservation expansion exceeds bound")
+   need(reader.eof and not reader.unused_data,"complete single gzip stream and exact EOF required")
+   need(reader.flush()==b"","gzip has unexpected pending expansion")
+  except zlib.error as error:
+@@ -264,7 +264,7 @@
+ 
+ 
+ def parse_private_inventory_v2(raw):
+- need(type(raw) is bytes and 0<len(raw)<=40*1024*1024,"bounded full preservation inventory required")
++ need(type(raw) is bytes and 0<len(raw)<=64*1024*1024,"bounded full preservation inventory required")
+  header=b"HEPTA-ORDINARY-PRESERVE-2\0";ending=b"HEPTA-ORDINARY-PRESERVE-END\0"
+  need(raw.startswith(header) and raw.endswith(ending),"complete batched preservation framing required")
+  rest=raw[len(header):]
+@@ -283,7 +283,7 @@
+    need(name not in out,"duplicate batched member")
+    need(not absent or name in PRIVATE_DIRS+PRIVATE_FILES,"only a fixed root may be absent")
+    out[name]=absent
+-  need(0<len(out)<=50000 and all(p in out for p in PRIVATE_DIRS+PRIVATE_FILES+PRIVATE_PARENTS),"complete fixed-root membership required")
++  need(0<len(out)<=80000 and all(p in out for p in PRIVATE_DIRS+PRIVATE_FILES+PRIVATE_PARENTS),"complete fixed-root membership required")
+   return out
+  before_members=members(sections[0]);after_members=members(sections[4])
+  need(before_members==after_members,"full before/after membership changed")
+@@ -328,10 +328,10 @@
+ 
+ 
+ def parse_private_inventory(raw):
+- need(type(raw) is bytes and 0<len(raw)<=40*1024*1024,"bounded full preservation inventory required")
++ need(type(raw) is bytes and 0<len(raw)<=64*1024*1024,"bounded full preservation inventory required")
+  if raw.startswith(b"\x1f\x8b"):return parse_private_inventory(decode_private_inventory(raw))
+  if raw.startswith(b"HEPTA-ORDINARY-PRESERVE-2\0"):return parse_private_inventory_v2(raw)
+- need(len(raw)<=16*1024*1024,"bounded v1 preservation projection required")
++ need(len(raw)<=24*1024*1024,"bounded v1 preservation projection required")
+  lines=raw.decode("utf-8").splitlines()
+  need(len(lines)>=2 and lines[0]=="HEPTA-ORDINARY-PRESERVE-1" and lines[-1]=="HEPTA-ORDINARY-PRESERVE-END","complete preservation framing required")
+  rows={}
+@@ -353,7 +353,7 @@
+   if kind=="file":need(0<=int(size)<=128*1024*1024 and HASH.fullmatch(parts[-1]),"bounded file and complete SHA required")
+   rows[name]=dict(kind=kind,uid=int(uid),gid=int(gid),mode=st&0o7777,
+    bytes=int(size) if kind=="file" else None,sha256=parts[-1] if kind=="file" else None)
+- need(len(rows)<=50000 and all(p in rows for p in PRIVATE_DIRS+PRIVATE_FILES+PRIVATE_PARENTS),"preservation inventory membership incomplete")
++ need(len(rows)<=80000 and all(p in rows for p in PRIVATE_DIRS+PRIVATE_FILES+PRIVATE_PARENTS),"preservation inventory membership incomplete")
+  for name,row in rows.items():
+   for d in PRIVATE_DIRS:
+    if name.startswith(d+"/"):need(rows[d]["kind"]=="directory","child of absent or invalid root")
+--- review-core-r5/PRIVATE-DERIVATION.json
++++ revision-r2/PRIVATE-DERIVATION.json
+@@ -2,13 +2,28 @@
+   "candidate": {
+     "bytes": 25200,
+     "path": "private119.py",
+-    "sha256": "759812f75281ba55fe7140eb8dc1d8239d18677376767f933ab203cc622fb113"
++    "sha256": "fdfd24f2a0b4697318bc89aa4ace8aa9eff79a0f3e076de56ada201581d2b406"
+   },
+   "edits": [
+     {
+       "after": "PRIVATE_DIRS = ('shared_prefs', 'files/control-tasks', 'files/session-recovery', 'files/session-acknowledgements', 'files/model-bakeoff100-5788fe8f07914cf88d0aa85a32b19158', 'files/model-bakeoff100-fd500acf216847089ab95e4de51fa813', 'files/runs')",
+       "before": "PRIVATE_DIRS = ('shared_prefs', 'files/control-tasks', 'files/session-recovery', 'files/session-acknowledgements', 'files/runs/0540666038184849b3f1460f5cc87971', 'files/runs/245c2b4d36a142078f84e51f8ca95958', 'files/runs/3b80fc5f5e844a4bbf37bd2c4583e6da', 'files/runs/6b2e95fada4c4f3cb08863e799dbde99', 'files/runs/a8779a47894c4111902090b32265253f', 'files/runs/cc511fa703284876b3829fadeac37eef', 'files/runs/ccade792a260477faf8c269363953a94', 'files/runs/d56b92b8ce874ba59c21ac8606c20909', 'files/runs/df60289e10e4449fa48616f9adcdd6fe', 'files/runs/ea9fcbed7ece4cc7bbd8099986c83545', 'files/runs/f8e5b4fb41f14000826ef31e77ab1681', 'files/runs/2193315fd7ed4d6c955fd8f77f745f05', 'files/runs/3da04b5b149b4582bc82b4ea4288c029', 'files/runs/563d70650a244a848b893054ecea1b9c', 'files/runs/74f3e64b7c6a45a09b08871a42e40e68', 'files/runs/7d9cfcef82c545a5a8fb312a6e27ba37', 'files/runs/8a5f7cf119b5488abad7f486ca2b7505', 'files/runs/d9aa437e527c4a28acd57eafb39f323f', 'files/runs/fc4407641c2e4185a585f7b63868a397', 'files/runs/2993cc82f0944abbb351dc07028b25e0', 'files/runs/3f13455c44f14880be21f62f3e7dbed3', 'files/runs/70ca64d20ce7424cb92c509301096d38', 'files/runs/b8b6116229de48619868fa10c3ef5222', 'files/runs/e7d33067e06446c5b071ec74e186c53c', 'files/runs/f93f0923d6a04f53b82b3002fa801b89', 'files/runs/1cc00c847b4e42a4b939df576aae8de1', 'files/runs/4988eac492c74c60917ca9cce644e9ea', 'files/runs/851a2a9c1ff44e9cb5f60461d3f66c05', 'files/runs/d4741a09b20b4a978e04fbab5454f6dc', 'files/runs/dcc3f303ea124c1ca376fa7885ff8bc4', 'files/runs/e9e11c8c54214b07b0489c0c0939af87', 'files/model-bakeoff100-5788fe8f07914cf88d0aa85a32b19158', 'files/model-bakeoff100-fd500acf216847089ab95e4de51fa813', 'files/runs/06ae8528ac5a4242b1de02eeedfda4a0', 'files/runs/0eddb9248c01416ba3763703bb817ff1', 'files/runs/1d6f66d4dacf49c9801fd983c9200546', 'files/runs/1fdbe40e977f4ac8a35ec43b977c9845', 'files/runs/30bf7b128bb443f6a4ba9350c841ded6', 'files/runs/37e5b64822be4cdea43cc91cf5768b76', 'files/runs/3b240d09175140068b090a0e411e182b', 'files/runs/455d3ebff71a43b3a5ddf327a0dfd8ab', 'files/runs/556c1339bc874b99891fa3cc21324328', 'files/runs/5eec21971e674d9cab26189b2b73e89a', 'files/runs/5fca1a2a9e75414f97704934ce61b280', 'files/runs/763ce625f9fb4d6db24defe04c7a2013', 'files/runs/76dc5911c36e450cb47cf96eef49dba0', 'files/runs/80badd15f15a49c3848e8160fe21ec0b', 'files/runs/8ef1b329b8054bfa87f556dd660c2251', 'files/runs/9449784549ae4943a91c3d6148a9f723', 'files/runs/97b4f362259c426aabe6635f211e162f', 'files/runs/998b831145394b78b17e4d61d523be1e', 'files/runs/9ffdce03c3bc46f38012023bbb20627c', 'files/runs/a7e46c69e64e4b8ebd6a47e2cf537bba', 'files/runs/ad8fba3f83174126842816a3396108e4', 'files/runs/b11777cfca81400fa4d24916fc55a68a', 'files/runs/bbf58027dbbe44c8bb01de8af134e95b', 'files/runs/c0ceaf251d5d45a0ae9dbaaffdd01e11', 'files/runs/c20c292855ed40d0989f3083d4f93eb1', 'files/runs/c7670301ced84349b102746104f11e0c', 'files/runs/c9bb37db4b004d1c80e55cbe38cb6364', 'files/runs/cd1fbf80fe5943d78160b3f4e29006f3', 'files/runs/d4406cf781504638b661609098c9a553', 'files/runs/d49bcbd04f8a4789b3c739d4c096342c', 'files/runs/d97313934dc240bf8127224d40f328e5', 'files/runs/dbb003839ad649fdb1f7563fe2414229', 'files/runs/dfb7d8906aea4c4ea4c2ca63577a7eff', 'files/runs/e0043fd683e34e82bdd6a5e3c16d7980', 'files/runs/ef306158338044929d536df7c59e3d4d', 'files/runs/f15f602653d24ee6960fd21c1f06d281', 'files/runs/f1d4f35b9c484209b191e02666c8b38d', 'files/runs/ffac767ca4354004bab3144cb88350f7', 'files/runs/19c9966d34a8417690086d37b14570a8', 'files/runs/4927256af0b64380bb2cf0ad2382b77d', 'files/runs/674dc129c26147c0945c6256ebbf4de9', 'files/runs/469aaac6642a43eaab9a17ff9ff09cdd', 'files/runs/a91cce3d443b413ab4384441a07d86e6', 'files/runs/e41c5f7010044fa1b4c862b0b8de167b', 'files/runs/ebfb6ac7353e4a4cac6e55dc77e00eb1', 'files/runs/0d65adb6d2cb40d7b89f82a91b57db36', 'files/runs/6949a4f78c2247159e1b89166ce66bfb', 'files/runs/78df349537534cc28fa7fb85ba604999', 'files/runs/8919de8cce244e9ba2165c576ec5ae90', 'files/runs/9c24df17d54642449b2dd71118ef8ec1', 'files/runs/a2742f8de55c49e38a0d769413a172ff', 'files/runs/e7af70de0d3c435382c7ad7bd3b09042', 'files/runs/fb7ccd105708451dae6325a3b5096a1b')",
+       "count": 1
++    },
++    {
++      "before": "40*1024*1024",
++      "after": "64*1024*1024",
++      "count": 4
++    },
++    {
++      "before": "16*1024*1024",
++      "after": "24*1024*1024",
++      "count": 1
++    },
++    {
++      "before": "50000",
++      "after": "80000",
++      "count": 2
+     }
+   ],
+   "expanded_recursive_scope": "files/runs",
+@@ -18,9 +33,28 @@
+     "path": "upstream/preservation110_io_369b_r1.py",
+     "sha256": "5ee9178984ef298700616d136b4b975b62cf7f407af1c56698331867d1abf126"
+   },
+-  "original_functions_unchanged": true,
++  "original_functions_unchanged": false,
+   "original_nine_model_records_required": true,
+   "phone_operations": 0,
+-  "schema": "hepta.normal119.complete-private-reader-derivation.v1",
+-  "whole_original_restored": true
++  "schema": "hepta.normal119.complete-private-reader-derivation.v2",
++  "whole_original_restored": true,
++  "only_additional_changes_are_capacity_literals": true,
++  "phone_inventory_script_unchanged": true,
++  "non_capacity_function_bytes_restored": true,
++  "capacity_changes": {
++    "expanded_bytes": {
++      "old": 41943040,
++      "new": 67108864
++    },
++    "legacy_projection_bytes": {
++      "old": 16777216,
++      "new": 25165824
++    },
++    "members": {
++      "old": 50000,
++      "new": 80000
++    },
++    "compressed_bytes_unchanged": 8388608,
++    "per_file_bytes_unchanged": 134217728
++  }
+ }
+--- review-core-r5/bind119.py
++++ revision-r2/bind119.py
+@@ -62,7 +62,7 @@
+         and not out.exists() and not out.is_symlink(),'new exact once-only119 metadata root')
+     out.mkdir(mode=0o700)
+     target_ref=c.put(out/'artifact119.py',artifact_raw)
+-    binding=dict(schema='hepta.normal118-to119.source-bound-inputs.v1',artifact_module=target_ref,
++    binding=dict(schema='hepta.normal118-to119.source-bound-inputs.v2',artifact_module=target_ref,
+         parent_ready=request['parent_ready'],business_export=request['business_export'],
+         latest_cleanup_result=request['latest_cleanup_result'],latest_cleanup_state=request['latest_cleanup_state'],
+         latest_cleanup_terminal=request['latest_cleanup_terminal'],
+@@ -73,16 +73,22 @@
+     actual=source(bound,'bind119_actual_origin');context=actual.load()
+     proof=actual.replay_cleanup(context,c.mkdir(out/'origin-complete-host-replay'))
+     origin=c.put(out/'ORIGIN118-REPLAY.json',proof)
++    prior=c.put(out/'ORIGINAL-FAILED-UPDATE-REPLAY.json',
++        actual.replay_failed_prefix(context,c.mkdir(out/'original-failed-prefix-host'),proof))
++    claim=actual.claim_path(context)
++    c.need(claim.parent.resolve()==claim.parent and claim.parent.parent==actual.ORIGINAL_ROOT
++        and not claim.exists() and not claim.is_symlink(),'original unspent119 claim must remain absent before publishing another preflight')
+     producer=c.put(out/'install119.py',k.metadata_bind(c,read(files['install119.py']),dict(CONTRACT_REF=bound)))
+     consumer=c.put(out/'verify_install119.py',k.metadata_bind(c,read(files['verify_install119.py']),
+         dict(CONTRACT_REF=bound,PRODUCER_REF=producer)))
+     c.same(denied,[],'no forbidden capability attempted by complete119 factory')
+-    key='root-normal118-to119-'+c.APK['sha256'][:12]+'-'+request['latest_cleanup_result']['sha256'][:12]
++    key='root-normal118-to119-bounded-r2-'+c.APK['sha256'][:12]+'-'+actual.ORIGINAL_FAILURE['sha256'][:12]
+     launch=c.put(out/'INSTALL-REQUEST.json',dict(host='ai395',executable='/usr/bin/python3',args=['-B',producer['path']],
+         cwd=str(out),idempotency_key=key,timeout_seconds=1200,nice=10,memory_max_bytes=2147483648))
+     result=c.put(out/'BIND-RESULT.json',dict(schema='hepta.normal119.bound-installation-request.v1',passed=True,
+         request=launch,producer=producer,consumer=consumer,contract=bound,artifact_module=target_ref,
+         inputs=binding,source_manifest=request['author'],origin118_replayed=origin,target=target,
++        original_failed_update_replay=prior,same_once_claim_path=str(claim),same_once_claim_currently_absent=True,
+         owner119_proof=request['owner119_proof'],phone_operations=0,Phone_constructed=False,operation_locks=0,
+         current_idle_verified=False,install_invocations=0,clear_invocations=0,ack_invocations=0,
+         original118_sealed_sources_modified=False,automatic_retry=False,actual_update_result=None))
+--- review-core-r5/prepare_final119.py
++++ revision-r2/prepare_final119.py
+@@ -8,7 +8,7 @@
+ import ast,base64,hashlib,json,os,stat,sys,types
+ 
+ B=Path('/home/qq/hepta-razr-root1876-20261129')
+-ROOT=B/'normal119-author-mobilemodels-r1'
++ROOT=B/'normal119-author-mobilemodels-r2'
+ NAMES={'artifact119.py','normal119_contract.py','install119.py','verify_install119.py','private119.py',
+     'PRIVATE-DERIVATION.json','upstream/contract117.py','upstream/replay117.py','upstream/private117.py',
+     'ordinary119_handoff.py','ordinary_install_binding119.py','derive_actor119.py','seal119.py','bind119.py'}
+@@ -74,7 +74,7 @@
+     entry=put(ROOT/'bind119.py',k.metadata_bind(c,bodies['bind119.py'],dict(INPUT_REF=inputs)))
+     host_request=put(ROOT/'BIND-HOST-REQUEST.json',dict(host='ai395',executable='/usr/bin/python3',
+         args=['-B',entry['path']],cwd=str(ROOT),timeout_seconds=1800,nice=19,memory_max_bytes=2147483648,
+-        idempotency_key='mobilemodels-normal119-final-artifact-origin-bind-'+inputs['sha256'][:16]))
++        idempotency_key='mobilemodels-normal119-bounded-r2-final-origin-bind-'+inputs['sha256'][:16]))
+     need(not denied,'no forbidden operation attempted')
+     result=put(ROOT/'AUTHOR-RESULT.json',dict(schema='hepta.normal119.final-author-deployment-result.v1',passed=True,
+         source_manifest=manifest,inputs=inputs,binder=entry,request=host_request,phone_operations=0,

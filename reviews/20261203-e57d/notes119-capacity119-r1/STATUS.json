@@ -1,0 +1,52 @@
+{
+  "actual_installation": {
+    "ack_invocations": 0,
+    "before_after_control_byte_exact": true,
+    "before_after_private_byte_exact": true,
+    "business_qualified": false,
+    "clear_invocations": 0,
+    "evidence": "evidence/ROOT-INSTALL119-RECEIPT.json",
+    "install_invocations": 1,
+    "installed_version": 119,
+    "phone_inputs": 0,
+    "source": "Root sole phone executor; aggregate original receipt copied byte for byte"
+  },
+  "chronology": "Earlier independent review notes retain their then-pending binder/install status. The later root installation receipt establishes the actual installation; no earlier failure or note is rewritten.",
+  "metadata_inverse": {
+    "actual_two_original_sources": true,
+    "cases": 11,
+    "original_nonmetadata_bytes_retained": true,
+    "original_r2_host_failure_retained": true,
+    "passed": true,
+    "same_r1_once_claim": true
+  },
+  "new_git_writes": 0,
+  "new_tests_started_during_packaging": 0,
+  "notes119": {
+    "actual_phone_archive_replayed": false,
+    "actual_sdk_sha256": "432aa106b049ec40b37a7aeebe551cc2f8cabdffdf602b427a33f3b9cc16cb73",
+    "assertions": 88,
+    "business_qualified": false,
+    "cases": 43,
+    "passed": true
+  },
+  "private_capacity": {
+    "cases": 34,
+    "compressed_bytes": 8221365,
+    "compressed_limit_unchanged": 8388608,
+    "expanded_bytes": 46073500,
+    "expanded_limit": 67108864,
+    "legacy_limit": 25165824,
+    "legacy_projection_bytes": 17395913,
+    "member_limit": 80000,
+    "members": 70626,
+    "original_failure_retained": true,
+    "passed": true,
+    "per_file_limit_unchanged": 134217728,
+    "regular_files": 66233,
+    "whole_original_inverse": true
+  },
+  "reviewer_phone_operations": 0,
+  "schema": "hepta.notes119-and-bounded-update-review.v1",
+  "scope": "Complete reviewed HOST sources and aggregate receipts; actual119 installation receipt from the sole root executor. No raw private task/result/capture content is included."
+}
