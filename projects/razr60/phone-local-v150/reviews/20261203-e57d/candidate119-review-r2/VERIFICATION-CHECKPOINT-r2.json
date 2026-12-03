@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.candidate119.verification-checkpoint.v2",
+  "phone_operations": 0,
+  "deployment_ready": false,
+  "business_verified": false,
+  "real_sku_or_confirmation_contract_qualified": false,
+  "ordinary_entry_connected": true,
+  "normal_sku_page_transition_connected": false,
+  "complete_publication_C_storage_connected": true,
+  "production_guards_compile": {
+    "job_id": "1a23c9bc0c4-e37d-5a42",
+    "path": "mac-c-entry-r6/RESULT.json",
+    "bytes": 91845,
+    "sha256": "d28399d93ab6e0127df6e6dfd6f0f1568eec97e8005bc92d353432dfc98d3454",
+    "class_count": 289,
+    "complete_sources": 8,
+    "full_sdk119": false,
+    "android_ports": []
+  },
+  "publication_C": {
+    "job_id": "1a23c9a4566-e37d-5a20",
+    "path": "publication-c-host-r3/RESULT.json",
+    "bytes": 9794,
+    "sha256": "aceb45abbbee0ba1d87da57642eaaca9669e0a3dadf0ba516c80d2b38f487bbe",
+    "cases": 32,
+    "assertions": 86,
+    "actual_sdk118_validator": true,
+    "real_JVM_file_lifecycle": true,
+    "explicit_test_storage_adapter": true,
+    "android_OS_storage_executed": false
+  },
+  "ordinary_entry_and_private_guard": {
+    "job_id": "1a23c95ccb0-e37d-59c8",
+    "path": "entry-host-r1/RESULT.json",
+    "bytes": 21275,
+    "sha256": "4255038480f6ad181bf6fa8dee3ccda4863c440085f8e50952a5db255215032a",
+    "entry_cases": 9,
+    "entry_assertions": 39,
+    "entry_reflected_protocol_or_page_injection": false,
+    "private_guard_cases": 26,
+    "private_guard_assertions": 219,
+    "guard_test_only_reflected_page_handoff": true,
+    "existing_explicit_host_profile_clock_transport_ports": true
+  },
+  "unchanged_protocol_and_census": {
+    "path": "census-host-r1/RESULT.json",
+    "bytes": 7339,
+    "sha256": "06692ea32346688df41a1e1ceffaf8870210b01f241c23de978bb0f7ccf7ee32",
+    "protocol_cases": 18,
+    "protocol_assertions": 162,
+    "census_cases": 12,
+    "census_assertions": 392
+  },
+  "patch": {
+    "path": "IN-PROGRESS-PRODUCTION-PATCH-r4.diff",
+    "bytes": 97735,
+    "sha256": "9789d068d665c7d98e9891d40239ebb8e474945c799a214c3d186446f9149af8"
+  },
+  "source_receipt": {
+    "path": "IN-PROGRESS-SOURCES-r2.json",
+    "bytes": 2980,
+    "sha256": "f692b5b604e62bb6d72f7bf928197d2f4da32b9ef369381a7edc3ddd84269f4f"
+  },
+  "build_inputs": {
+    "path": "BUILD-INPUTS-IN-PROGRESS-r2.json",
+    "bytes": 4153,
+    "sha256": "ad50be6a89162c8b358aaccd035fa8f245d0769b666e60b203cf22cf31c1cf79"
+  },
+  "remaining": {
+    "path": "REMAINING-PRODUCTION-CONNECTIONS-r2.json",
+    "bytes": 2870,
+    "sha256": "c3d8eca34756c0f9c3126640d57012bfa573121efb9134e60daa06a2aec05124"
+  },
+  "preserved_failures": [
+    "publication C HOST r1 failed test compilation due to wrong PosixFilePermissions overload; test corrected, no production relaxation",
+    "Mac C compile r4 refused before javac because old external OCR directory was absent; actual same-byte OCR copy is independently recorded under a new path",
+    "Mac C+entry r5 compiled sources but failed because Os.unlink is not public Android34 API; actual android.jar javap verified public Os.remove, r6 compiles unchanged guards using it",
+    "pre-launch Mac CPU/memory request rejected as unsupported before any job identity; subprocess timeout and explicit javac heap limit retained in supported request"
+  ]
+}
