@@ -118,13 +118,28 @@ has 32 cases and 1103 assertions. It joins the original immutable bootstrap,
 persisted output receipt, complete command digest, parent chain and historical
 process census. It does not authorize a different task or a new broker process.
 
-These changes are being integrated into source version 118, together with the
-verified version-117 cleanup-field compatibility repair, strict successful
-cleanup consumer checks and explicit LFM3 text GPU selection for Notes, Ctrip and
-Xiaomi. The original owner independently completed the retained Ctrip task's
-cleanup and a separate absence verification; this review did not repeat that
-cleanup or delete its existing claim. Lease retirement and normal control-session
-acknowledgement remain separate steps. Version 118 still requires its own full
-Android build, complete host suite, same-signer update, normal owned-display UI
-recovery and real background business acceptance. Main-display migration or
-ignoring retained custody is not an accepted recovery strategy.
+These changes are integrated in frozen source version 118. The actual Android
+build, production SDK classes, DEX and same-signer APK assembly passed. The
+45,465,388-byte APK SHA256 is
+`ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3`.
+The full185 r2 HOST suite completed at 171/185, with 14 failures retained. Narrow
+HOST fixture/version/permission corrections are in progress; no full-suite pass
+or phone installation is claimed. The last verified installed version is117.
+
+The original owner completed the retained Ctrip task cleanup and independent
+absence check. Its original failed117 installation record and subsequent
+readonly completion were consumed together by the original HOST validators;
+that join passed without rewriting the failed result or spent claim. Actual
+App Clear/CAS/ACK and new background business tasks remain separate pending
+steps. Main-display migration and ignored retained ownership are excluded.
+
+Three immutable Notes/Ctrip/Xiaomi owners and the separate selector-capture
+owner passed their actual SDK118 parsers. A raw collector now preserves nested
+VLM/Mobi request artifacts; the provider replay compiles against the actual
+SDK. Neither compilation nor parser success proves a phone business result.
+
+The existing experimental Mobi047 adapter is text-only, already source-integrated,
+and pins all43 model files. It omits the draft and vision models. Upstream
+LES+DSpark benchmark figures therefore are not measurements of this Hepta
+configuration. Current-phone MoE inference and business qualification remain
+unverified in this work.

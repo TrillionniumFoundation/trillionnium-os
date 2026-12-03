@@ -47,6 +47,74 @@ public final class LocalTaskController implements AutoCloseable {
             this.expectedScopeSha256=expectedScope;this.actualScopeSha256=actualScope;
         }
     }
+    /** Bounded diagnostic clocks only. Never consulted by admission or cleanup.
+     * All marks are in memory; JSON is built only in the terminal result path. */
+    static final class CalendarPhaseTiming {
+        static final int CAPACITY=512;
+        static final int PENDING_BEGIN=1,PENDING_END=2,COMPLETION_BEGIN=3,COMPLETION_END=4,
+                RECORD_BEGIN=5,RECORD_END=6,ROUND_BEGIN=7,CAPTURE_BEGIN=8,CAPTURE_END=9,
+                PROJECT_BEGIN=10,PROJECT_END=11,OWNER_FIRST_BEGIN=12,OWNER_FIRST_END=13,
+                OWNER_SERVICE_BEGIN=14,OWNER_SERVICE_END=15,OWNER_LAST_BEGIN=16,OWNER_LAST_END=17,
+                FULL_DECODE_BEGIN=18,FULL_DECODE_END=19,ENCODE_BEGIN=20,ENCODE_END=21,
+                ROUNDTRIP_DECODE_BEGIN=22,ROUNDTRIP_DECODE_END=23,PREPARATION_THROW=24,
+                PREPARATION_END=25,TASK_STOPPED=26,TASK_CLEANUP_UNKNOWN=27,TASK_EXCEPTION=28;
+        private static final String[] NAMES={"unused","pending_transition_begin","pending_transition_end",
+                "completion_observed_begin","completion_observed_end","step_before_record_begin","step_before_record_end",
+                "calendar_round_begin","envelope_capture_begin","envelope_capture_end","projection_begin","projection_end",
+                "owner_first_model_source_begin","owner_first_model_source_end","owner_service_begin","owner_service_end",
+                "owner_last_model_source_begin","owner_last_model_source_end","full_png_decode_begin","full_png_decode_end",
+                "crop_encode_begin","crop_encode_end","roundtrip_png_decode_begin","roundtrip_png_decode_end",
+                "preparation_exception_observed","preparation_end","task_stopped_observed","task_cleanup_unknown_observed",
+                "task_exception_observed"};
+        private final String task;
+        private final Thread thread=Thread.currentThread();
+        private final long[] times=new long[CAPACITY],captures=new long[MAX_STEPS+1];
+        private final int[] codes=new int[CAPACITY],steps=new int[CAPACITY];
+        private final String[] observations=new String[MAX_STEPS+1],generations=new String[MAX_STEPS+1];
+        private int size,dropped,activeStep;
+        private boolean selected,clockUnavailable,invalidIndex;
+        private volatile boolean preparation,foreignThread;
+        CalendarPhaseTiming(String task){this.task=task;}
+        void bind(int step,String observation,String generation,long captured){
+            if(Thread.currentThread()!=thread){foreignThread=true;return;}
+            if(step<1||step>MAX_STEPS){invalidIndex=true;return;}
+            observations[step]=observation;generations[step]=generation;captures[step]=captured;
+        }
+        void mark(int code,int step){
+            if(Thread.currentThread()!=thread){foreignThread=true;return;}
+            if(code<1||code>=NAMES.length||step<0||step>MAX_STEPS){invalidIndex=true;return;}
+            if(size==CAPACITY){if(dropped<Integer.MAX_VALUE)dropped++;return;}
+            final long now;
+            try{now=SystemClock.elapsedRealtime();}catch(RuntimeException unavailable){clockUnavailable=true;return;}
+            times[size]=now;codes[size]=code;steps[size]=step;size++;
+        }
+        void begin(int step){selected=true;activeStep=step;preparation=true;mark(ROUND_BEGIN,step);}
+        void scope(int code){if(preparation)mark(code,activeStep);}
+        void failed(){scope(PREPARATION_THROW);}
+        void end(){if(preparation){scope(PREPARATION_END);preparation=false;}}
+        JSONObject terminalEvidence(){
+            if(!selected)return null;
+            try{
+                JSONArray bindings=new JSONArray(),events=new JSONArray();
+                for(int i=1;i<observations.length;i++)if(observations[i]!=null)
+                    bindings.put(new JSONObject().put("step",i).put("observation_id",observations[i])
+                            .put("background_generation",generations[i]).put("original_capture_elapsed_ms",captures[i]));
+                for(int i=0;i<size;i++){
+                    int step=steps[i];long capture=captures[step];
+                    events.put(new JSONObject().put("phase",NAMES[codes[i]]).put("step",step)
+                            .put("elapsed_ms",times[i]).put("capture_age_ms",observations[step]!=null&&times[i]>=capture
+                                    ?Long.valueOf(times[i]-capture):JSONObject.NULL));
+                }
+                return new JSONObject().put("schema","hepta.native-calendar-phase-timing.v1").put("task_id",task)
+                        .put("capacity",CAPACITY).put("recorded",size).put("dropped",dropped)
+                        .put("clock_unavailable",clockUnavailable).put("foreign_thread_unrecorded",foreignThread)
+                        .put("invalid_index_unrecorded",invalidIndex).put("original_observations",bindings).put("events",events)
+                        .put("serialized_after_cleanup",true).put("timestamps_grant_authority",false)
+                        .put("capture_timestamp_refreshed",false).put("phone_performance_qualified",false);
+            }catch(Exception unavailable){return null;/* Diagnostic failure cannot replace the original terminal result. */}
+        }
+    }
+
     /** Read-only presentation of existing terminal evidence. It neither changes
      * the model summary nor grants an action, success, retry, login or task removal. */
     static final class OutcomeExplanation {
@@ -509,6 +577,7 @@ public final class LocalTaskController implements AutoCloseable {
         QualificationScopeConfig.Bound scope=null;
         BackgroundSession background=null;BackgroundSession.Cleanup backgroundCleanup=null;
         SubmitAttemptGuard submitAttempts=null;FixedIntentAttemptGuard fixedIntentAttempts=null;
+        final CalendarPhaseTiming calendarTiming=new CalendarPhaseTiming(taskId);
         File evidence=null;PhoneObservation observation=null;int steps=0,repairs=0,staleRounds=0;
         String finalStatus="failed",summary="任务未完成";boolean modelSuccess=false,cleanup=true,rawModelSuccessClaimed=false;
         String cancellationSummary="已停止；已经发生的操作不会自动重做";
@@ -727,7 +796,9 @@ public final class LocalTaskController implements AutoCloseable {
             completion.observed(completionFrame(observation));
             taskSteps: while(steps<MAX_STEPS){
                 checkActive(deadline);
-                observation=awaitPendingNativeTransition(taskId,evidence,authorization,deadline,observation);
+                calendarTiming.mark(CalendarPhaseTiming.PENDING_BEGIN,steps+1);
+                try{observation=awaitPendingNativeTransition(taskId,evidence,authorization,deadline,observation);}
+                finally{calendarTiming.mark(CalendarPhaseTiming.PENDING_END,steps+1);}
                 if(activeNativeTask!=null&&activeNativeTask.cityProbeCaptured(observation.id)){
                     record(evidence,"native-city-probe-capture.json",new JSONObject(activeNativeTask.cityProbeCaptureEvidence(observation.id)));
                     history.put(new JSONObject().put("action","city_field_post_click_capture")
@@ -751,10 +822,15 @@ public final class LocalTaskController implements AutoCloseable {
                 final PhoneObservation before=observation;
                 // Includes fresh observations after stale/undispatched proposals.
                 // Observation evidence can advance a stage; it never replays an action.
-                completion.observed(completionFrame(before));
-                record(evidence,String.format(java.util.Locale.ROOT,"step-%02d-before.json",steps),before.toEvidenceJson());
+                calendarTiming.bind(steps,before.id,before.backgroundGeneration,before.capturedElapsedMillis);
+                calendarTiming.mark(CalendarPhaseTiming.COMPLETION_BEGIN,steps);
+                try{completion.observed(completionFrame(before));}
+                finally{calendarTiming.mark(CalendarPhaseTiming.COMPLETION_END,steps);}
+                calendarTiming.mark(CalendarPhaseTiming.RECORD_BEGIN,steps);
+                try{record(evidence,String.format(java.util.Locale.ROOT,"step-%02d-before.json",steps),before.toEvidenceJson());}
+                finally{calendarTiming.mark(CalendarPhaseTiming.RECORD_END,steps);}
                 if(nativeCalendarRoundRequested(before,config)){
-                    CalendarRound selected=runNativeCalendarRound(taskId,instruction,evidence,steps,authorization,background,deadline,before);
+                    CalendarRound selected=runNativeCalendarRound(taskId,instruction,evidence,steps,authorization,background,deadline,before,calendarTiming);
                     observation=selected.after;
                     history.put(new JSONObject().put("step",steps).put("action",NativeCalendarDateIntent.ACTION)
                             .put("model_issued",true).put("model_run_id",selected.modelRunId).put("accepted",true)
@@ -1093,11 +1169,12 @@ public final class LocalTaskController implements AutoCloseable {
             }
             if(steps>=MAX_STEPS&&"failed".equals(finalStatus)&&"任务未完成".equals(summary))summary="已达到本次任务的步骤上限，停止继续操作";
         }catch(Stopped error){
+            calendarTiming.mark(CalendarPhaseTiming.TASK_STOPPED,steps);
             if(error.getMessage()!=null)cancellationSummary=error.getMessage();
             controllerSuccess=false;finalStatus="cancelled";summary=cancellationSummary;
         }
-        catch(CleanupUnknown error){controllerSuccess=false;blocked=true;cleanup=false;finalStatus="blocked";summary=error.getMessage();}
-        catch(Exception error){controllerSuccess=false;finalStatus=cancelled.get()?"cancelled":"failed";summary=HeptaAccessibilityService.message(error);}
+        catch(CleanupUnknown error){calendarTiming.mark(CalendarPhaseTiming.TASK_CLEANUP_UNKNOWN,steps);controllerSuccess=false;blocked=true;cleanup=false;finalStatus="blocked";summary=error.getMessage();}
+        catch(Exception error){calendarTiming.mark(CalendarPhaseTiming.TASK_EXCEPTION,steps);controllerSuccess=false;finalStatus=cancelled.get()?"cancelled":"failed";summary=HeptaAccessibilityService.message(error);}
         finally{
             if(activeNativeSearch!=null)activeNativeSearch.retire();
             service.retireActionWork(taskId,"controller_abandoned");
@@ -1270,6 +1347,7 @@ public final class LocalTaskController implements AutoCloseable {
                     .put("terminal_decided_elapsed_ms",SystemClock.elapsedRealtime())
                     .put("last_action_execution",lastActionExecution==null?JSONObject.NULL:lastActionExecution)
                     .put("observation_diagnostics",takeObservationDiagnostics(taskId))
+                    .put("calendar_phase_timing",calendarTiming.terminalEvidence())
                     .put("failed_native_census_artifact",privateCensusArtifact)
                     .put("failed_capture_artifact",failedCaptureArtifact)
                     .put("summary",summary).put("display_summary",OutcomeExplanation.display(summary,userExplanation))
@@ -2159,7 +2237,9 @@ public final class LocalTaskController implements AutoCloseable {
     /** Optional managed Notes is initially LFM3 text only, separate from personal/Mobi/VLM routes. */
     static void requireManagedNotesSelection(LocalRuntimeConfig runtime,String owner,TaskAuthorization.Gate authorization,
             BackgroundSession.Selection selected,TaskCompletionGate completion){
-        if(runtime==null||runtime.profile!=ModelProfile.LFM3||!"npu".equals(runtime.compute)||runtime.contextTokens!=8192||runtime.threads!=4
+        if(runtime==null||runtime.profile!=ModelProfile.LFM3
+                ||!("npu".equals(runtime.compute)||"gpu".equals(runtime.compute))
+                ||runtime.contextTokens!=8192||runtime.threads!=4
                 ||runtime.visualObservationOnly||selected==null||!selected.independentProfileDisplay||selected.independentPersonalDisplay
                 ||selected.taskTarget==null||!selected.taskTarget.explicitSelection||selected.taskTarget.webHelper()
                 ||selected.taskTarget.nativeGoal!=null||selected.taskTarget.profileTarget!=selected.profileTarget
@@ -2275,7 +2355,10 @@ public final class LocalTaskController implements AutoCloseable {
     /** A dedicated schema in the user's already selected pinned visual tools task.
      * There is one actual model request, no formatting repair or hidden model switch. */
     private CalendarRound runNativeCalendarRound(String taskId,String instruction,File directory,int step,
-            TaskAuthorization.Gate authorization,BackgroundSession background,long taskDeadline,PhoneObservation before)throws Exception{
+            TaskAuthorization.Gate authorization,BackgroundSession background,long taskDeadline,PhoneObservation before,
+            final CalendarPhaseTiming calendarTiming)throws Exception{
+        calendarTiming.begin(step);
+        try{
         final NativeAppSession nativeTask=activeNativeTask;final LocalRuntimeConfig runtime=inference.configuration();
         requireNativeCalendarModelSource(nativeTask,background,taskDeadline);
         if(!nativeCalendarRoundRequested(before,runtime)||authorization!=nativeTask.authorization
@@ -2287,17 +2370,42 @@ public final class LocalTaskController implements AutoCloseable {
                 before.screenshotSha256,before.width,before.height,before.windowMetadata.displayId.intValue(),before.windowId,before.rotation,
                 before.capturedElapsedMillis,instruction.getBytes(StandardCharsets.UTF_8),new LocalInference.Currentness(){
                     public void requireCurrent()throws Exception{
-                        requireNativeCalendarModelSource(nativeTask,background,taskDeadline);
+                        calendarTiming.scope(CalendarPhaseTiming.OWNER_FIRST_BEGIN);
+                        try{requireNativeCalendarModelSource(nativeTask,background,taskDeadline);}
+                        finally{calendarTiming.scope(CalendarPhaseTiming.OWNER_FIRST_END);}
                         DecisionGrammar currentGrammar=actualGrammar.get();
-                        if(currentGrammar==null)service.requireNativeCalendarSourceOwnership(LocalTaskController.this,nativeTask,background,before,taskDeadline);
-                        else service.requireVisualFrameOwnership(LocalTaskController.this,taskId,authorization,background,before,currentGrammar);
-                        requireNativeCalendarModelSource(nativeTask,background,taskDeadline);
+                        calendarTiming.scope(CalendarPhaseTiming.OWNER_SERVICE_BEGIN);
+                        try{if(currentGrammar==null)service.requireNativeCalendarSourceOwnership(LocalTaskController.this,nativeTask,background,before,taskDeadline);
+                        else service.requireVisualFrameOwnership(LocalTaskController.this,taskId,authorization,background,before,currentGrammar);}
+                        finally{calendarTiming.scope(CalendarPhaseTiming.OWNER_SERVICE_END);}
+                        calendarTiming.scope(CalendarPhaseTiming.OWNER_LAST_BEGIN);
+                        try{requireNativeCalendarModelSource(nativeTask,background,taskDeadline);}
+                        finally{calendarTiming.scope(CalendarPhaseTiming.OWNER_LAST_END);}
                     }});
-        NativeCalendarDateEnvelope envelope=NativeCalendarDateEnvelope.capture(nativeTask.goal,nativeTask.domain().frame,image,
+        NativeCalendarDateEnvelope envelope;
+        calendarTiming.scope(CalendarPhaseTiming.CAPTURE_BEGIN);
+        try{envelope=NativeCalendarDateEnvelope.capture(nativeTask.goal,nativeTask.domain().frame,image,
                 nativeTask.installed.profileTarget,runtime,new NativeCalendarDateProtocol.Clock(){
-                    public long elapsedRealtime(){return SystemClock.elapsedRealtime();}});
-        envelope=envelope.projectForModel(new NativeCalendarDateBitmap(),new NativeCalendarDateProtocol.Clock(){
-            public long elapsedRealtime(){return SystemClock.elapsedRealtime();}});
+                    public long elapsedRealtime(){return SystemClock.elapsedRealtime();}});}
+        finally{calendarTiming.scope(CalendarPhaseTiming.CAPTURE_END);}
+        final NativeCalendarDateBitmap calendarCodec=new NativeCalendarDateBitmap();
+        NativeCalendarDateProjection.Codec timedCodec=new NativeCalendarDateProjection.Codec(){
+            private int decodes;
+            public NativeCalendarDateProjection.Pixels decode(byte[] png)throws Exception{
+                int phase=++decodes==1?CalendarPhaseTiming.FULL_DECODE_BEGIN:CalendarPhaseTiming.ROUNDTRIP_DECODE_BEGIN;
+                calendarTiming.scope(phase);
+                try{return calendarCodec.decode(png);}finally{calendarTiming.scope(phase+1);}
+            }
+            public byte[] encode(NativeCalendarDateProjection.Pixels pixels)throws Exception{
+                calendarTiming.scope(CalendarPhaseTiming.ENCODE_BEGIN);
+                try{return calendarCodec.encode(pixels);}finally{calendarTiming.scope(CalendarPhaseTiming.ENCODE_END);}
+            }
+        };
+        calendarTiming.scope(CalendarPhaseTiming.PROJECT_BEGIN);
+        try{envelope=envelope.projectForModel(timedCodec,new NativeCalendarDateProtocol.Clock(){
+            public long elapsedRealtime(){return SystemClock.elapsedRealtime();}});}
+        finally{calendarTiming.scope(CalendarPhaseTiming.PROJECT_END);}
+        calendarTiming.end();
         if(envelope.projection==null)
             throw new IllegalStateException("calendar image read requires the actual lossless model projection");
         NativeAppSession.CalendarOffer offer=nativeTask.offerCalendarDate(envelope,inference,
@@ -2341,6 +2449,8 @@ public final class LocalTaskController implements AutoCloseable {
             record(directory,String.format(java.util.Locale.ROOT,"step-%02d-after.json",step),after.toEvidenceJson());
             completed=true;return new CalendarRound(after,request.modelRunId(),selection);
         }finally{if(!completed){if(permit!=null)permit.close();else offer.close();}}
+        }catch(Exception original){calendarTiming.failed();throw original;}
+        finally{calendarTiming.end();}
     }
     /** Synchronous local recognition of the already sealed model crop. The
      * original offer/grammar exists before this call; OCR cannot refresh its

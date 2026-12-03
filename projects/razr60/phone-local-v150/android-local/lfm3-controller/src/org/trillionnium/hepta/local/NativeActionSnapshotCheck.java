@@ -612,6 +612,10 @@ final class NativeActionSnapshotCheck {
     private static Map<String,String> xiaomiSearchImageCarouselVariation(Intent in,Snapshot old,Snapshot fresh){
         Map<String,String> out=new TreeMap<String,String>();
         if(!searchEntryTarget(in,old)||!searchEntryTarget(in,fresh))return out;
+        return xiaomiSearchImageCarouselVariation(old,fresh,in.path);
+    }
+    private static Map<String,String> xiaomiSearchImageCarouselVariation(Snapshot old,Snapshot fresh,String targetPath){
+        Map<String,String> out=new TreeMap<String,String>();
         List<Node> rows=findId(old,"com.xiaomi.shop:id/recycle_view"),newRows=findId(fresh,"com.xiaomi.shop:id/recycle_view");
         if(rows.size()!=1||newRows.size()!=1)return out;
         Node a=rows.get(0),z=newRows.get(0),pager=oneId(old,"com.xiaomi.shop.plugin.homepage:id/home_3_vp");
@@ -626,7 +630,7 @@ final class NativeActionSnapshotCheck {
                 ||!"com.xiaomi.shop:id/recyclerView".equals(content.view)||!parent(content.path).equals(pager.path)
                 ||!content.v.equals(fresh.node(content.path).v)||!holder.within(content)||!content.within(pager)
                 ||!imageRowContainer(content,false,true,"hepta.observed-scroll-actions.v1|observed|forward"))return out;
-        Node entry=old.node(in.path),icon=oneId(old,"com.xiaomi.shop.plugin.homepage:id/searchIcon");
+        Node entry=old.node(targetPath),icon=oneId(old,"com.xiaomi.shop.plugin.homepage:id/searchIcon");
         if(holder.bounds.get(1)<Math.max(entry.bounds.get(3),icon.bounds.get(3)))return out;
         int navigation=0;
         for(Node n:old.nodes.values())if("com.xiaomi.shop.plugin.homepage:id/main_view_nav_bar_text".equals(n.view)){
@@ -660,6 +664,23 @@ final class NativeActionSnapshotCheck {
         if(oldCardEdge==a.bounds.get(0)||newCardEdge==a.bounds.get(0)
                 ||oldImageEdge==a.bounds.get(0)||newImageEdge==a.bounds.get(0))return out;
         out.put(a.path,"same_disjoint_image_carousel_row_horizontal_geometry_only");return out;
+    }
+    /** Read-restart eligibility only. The known complete image family is checked
+     * against itself; no missing B node is fabricated and no card is an input target. */
+    static boolean historicalHomeImageLeafRead(Snapshot original,String failedPath){
+        if(original==null||failedPath==null)return false;
+        try{
+            if(!original.env.keySet().equals(PROFILE_ENVELOPE)||!XIAOMI.equals(s(original.env,"package")))return false;
+            Map<String,Object> roles=searchPlanningRoleFacts(original);
+            Map<String,String> rows=xiaomiSearchImageCarouselVariation(original,original,s(roles,"target_path"));
+            if(rows.size()!=1)return false;
+            String row=rows.keySet().iterator().next();
+            for(int slot=0;slot<4;slot++)if(failedPath.equals(row+"/"+slot+"/0")){
+                Node leaf=original.node(failedPath);
+                return leaf.visible()&&imageCarouselLeaf(leaf)&&imageRowGeometry(leaf,original.node(row),true);
+            }
+            return false;
+        }catch(IllegalArgumentException unavailable){return false;}
     }
     private static boolean imageRowContainer(Node n,boolean click,boolean scroll,String actions){
         return n.usable()&&neutralFlags(n)&&n.text.isEmpty()&&n.desc.isEmpty()&&"".equals(n.label)

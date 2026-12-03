@@ -1,92 +1,103 @@
-# Hepta118 integration checkpoint — not a completed phone release
+# Hepta118 integration checkpoint — phone release not yet qualified
 
-This checkpoint records the exact integration state on 2026-12-03. The requested
-background business outcome is not yet qualified. The remote H connection failed
-with `tunnel_client_not_connected` before all running results could be collected.
-The error is not a test PASS or a test failure.
+Updated 2026-12-03. H connectivity recovered after the earlier interruption.
+The background business objective remains open. Root alone executes new phone
+actions under the existing shared operation lock.
 
-## Actually verified
+## Actual build and signed artifact
 
-The integrated118 source contains 3864 files and 897 production inputs. All 1248
-production classes, DEX, manifest and native compile stages passed their full
-build checks. The frozen source tree digest is
+Frozen source:3864 files/897 production inputs, tree SHA256
 `354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e`.
-The actual SDK JAR SHA256 is
+All1248 production classes, DEX, manifest and native build checks passed.
+Actual SDK JAR:3619851 bytes, SHA256
 `fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92`.
 
-The current118 cleanup consumer regressions passed 111 cases / 1053 assertions.
-The older116 baseline counterexample suite passed separately with 2 cases /
-20 assertions; it is not counted as current118 acceptance. The current-source
-three-App configuration suites passed 109 cases/groups / 1587 assertions.
-The strict host-source preflight also passed. Initial orchestration failures
-remain preserved; later independent checks do not rewrite the earlier results.
+Signed118 APK:45465388 bytes, SHA256
+`ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3`.
+Original signer preserved; all32 native members match115/116/117 byte-for-byte.
+Assembly RESULT:15420 bytes, SHA256
+`801c79cc9d7a70dee3c927205ac691ca95df3f6a02bc7fb7e3b775a13215ec65`.
+The independent artifact consumer passed complete APK membership, native32,
+SDK/DEX definitions and1253 recovery HOST classes. It did not grant installation
+readiness. **118 has not been installed.**
 
-The complete185 launcher received an actual `launched` / `launch.ok=true`
-receipt for job `1a23c0f778f-e37d-504c`. Its final result was not retrieved before
-the connection failed. Do not replay the task or report 185/185 from this file.
+## Full suite:171/185,14 failures retained
 
-Separate recovery host adapters were compiled against the actual118 SDK:
-1248 original production classes remained byte-identical, with five added host
-classes. The real previous 10-body Request replay passed. This is a host result,
-not a signed APK, phone installation or permission to perform a phone action.
+Original185 r1 failed before cases because its launcher required a child RESULT
+for a historical import failure. R2 repaired only that evidence-collection
+assumption. The real Docker r2 suite completed at171/185,14 failures and20 outer
+validation errors. Frozen production source was unchanged.
 
-The ordinary-App inference comparison in `inference/ordinary-app-npu-audit.json`
-passed with the existing production loader recipe, HTP0/v79, actual NPU model
-buffers and all25 layers offloaded. No production LocalModelEngine loader patch
-was introduced. Visual business tasks still require their normal live-frame,
-worker and owned-display VLM acceptance.
+Failed entries: mobi047-native-packaging; qualification-scope;
+owner-authorization; ime-submit; fixed-intent-integration; task-completion;
+calculator-completion-pure; observation-collection; notes-fixed-intent-fresh;
+profile-permission-ui; native-xiaomi-preview-navigation;
+native-calendar-final-input; mobi-notes-prompt; native-xiaomi-ordinary-preview.
 
-## Actual phone state last verified
+Narrow HOST corrections address obsolete source/version bindings, actual new
+pure dependencies, fixture parser imports and private-directory permissions.
+Production assertions are retained. Failed entries and corresponding outer
+validators must pass before another complete185 run. No185/185 claim.
 
-The phone's main Hepta package was version117, APK SHA256
+Separate118 results remain valid only for their own scope: cleanup consumer
+111 cases/1053 assertions; configuration109 cases/groups/1587 assertions; strict
+source preflight; actual-SDK recovery adapters replaying the original ten-body
+Request. None substitutes for the full suite or phone business acceptance.
+
+## Original installation and official recovery
+
+Last physically verified main Hepta is117, APK SHA256
 `182b1b286e0e86c0db043d76531816ceddade171583cc253324a6d79b8a9227a`.
-Version118 was not signed or installed by this work. The old retained task's
-cleanup and a separate absence check were completed by the original workflow.
-The original117 install physically succeeded, but its later host consumer failed
-on a legitimate hash-only observation with `body=null`.
+The original owner completed retained-task cleanup and an independent absence
+check. Original117 installation physically succeeded, then HOST consumption
+failed on a legitimate hash-only row with body=null.
 
-That original failed result remains failed. Its original workflow subsequently
-started a separate read-only completion capture. No terminal completion result
-was retrieved before disconnection. A separately prepared backup capture was
-never executed. Do not repeat the old cleanup, reinstall117 or delete a claim.
+The original owner's readonly completion now succeeded:109 shell reads, zero
+processes, installations, cleanup claims or UI inputs. Original failed RESULT
+and spent claim remained unchanged. The failed prefix plus original completion
+passed seven actual original Java consumers. HOST result:2257 bytes, SHA256
+`9efa4c575ada26f95c6e87404baa837be0b1ce240c0a2ab5d4a1742efae619e9`.
 
-## Draft source status
+Actual App Clear/CAS/ACK remains unperformed. Source-bound118 installation,
+official recovery UI and ordinary-business handoff are being completed. A
+successful artifact or historical installation join does not set PHONE_READY.
+Do not repeat old cleanup, reinstall117 or delete the spent claim.
 
-`recovery118-draft/target118.py`, `carrier118.py` and `install118.py` are explicitly
-UNBOUND and are not ready-to-run installers. In particular the final target
-consumer still rejects until its signed assembly, native payload, full185 and
-exact-current recovery contracts are completed. Their saved status is syntax
-checking and source review only, not a completed installer regression.
+## Business and model work
 
-`build_host118.py` has an actual successful host build. The assembly preparer is
-ready in source form; its staging request had no confirmed result at connection
-loss. The final assembler, signing and native32 comparison have not run. The
-preparer preserves the original assembler's assertions and verifies exact inverse
-source changes; this is preparation evidence, not an assembly PASS.
+The three immutable Notes/Ctrip/Xiaomi owners passed actual SDK118 parsing.
+The distinct preview_open_sku diagnostic owner also passed parsing and five
+negative cases. It captures the actual model-selected selector page and is not
+shopping completion.118 still lacks the complete variant/quantity/confirmation
+shopping route. Independent119 development requires the real observed SKU page.
 
-The three exact goal files and actual-SDK parser proof under
-`inference/three-app-goals118/` are prepared but have not executed. The parser
-requests were refused by the disconnected tunnel before a job ID or result was
-observed. The code-delta archive script is also unexecuted; no archive size/hash
-or complete118 code ZIP is claimed.
+The new original-evidence collector preserves nested VLM and Mobi request files.
+It explicitly emits business_qualified=false until semantic verification and
+independent outer cleanup pass. The raw-frame/provider consumer compiled against
+actual SDK118 with no Android ports or production overlays. No new real Notes,
+flight or shopping completion is claimed.
 
-## Resume requirements
+Ordinary-App text NPU inference passed HTP0/v79/all25 layers using the unchanged
+production loader. This is separate from VLM image encoding and business tools.
+Mobi047 is already source-integrated as an experimental text-only35B-A3B adapter.
+Its43 pinned model files total17769032040 bytes, omit draft and vision files,
+and preserve trained top-k8. Upstream LES+DSpark speeds are not measurements of
+this no-draft Hepta configuration. Current-phone MoE qualification remains open.
 
-After restoring the connection, first read the existing original185 and
-original117 completion results. Reconcile the previously submitted assembly
-staging request with its original private key; never infer that timeout means
-it did not write. Exact operational requests are retained in the private resume
-checkpoint, not published here.
+## Source preservation and next work
 
-Then finish the real assembly and source/payload verification, complete the
-explicit118 target and installer consumers, run their host contracts and use the
-existing phone mutex for a single same-signer update. Perform normal UI recovery,
-CAS/ACK and new Notes/Ctrip/Xiaomi tasks only through owned background displays.
-Keep all main0/cover1 input and task migration excluded. Shopping acceptance is
-bounded at the requested nonpayment preview; real business success needs actual
-model, tool, output and cleanup evidence.
+The complete14-file public114-to-frozen118 archive was generated and retrieved;
+every full source passed its exact frozen pin. ZIP:2455676 bytes, SHA256
+`bcecd317c2c02ba53b518521588734aa4fbee9e7c850932b39aaf62e90e63a5a`.
 
-The current public own-display-group policy permits unrelated user activity on
-physical screens. Its code review does not prove that simultaneous main-screen
-use was exercised on the phone. A static or powered-off main-screen trial must
-remain labeled with those actual conditions.
+Finish narrow HOST failures and full185, consume the signed artifact/install
+contract, perform the same-signer update and official Clear/CAS/ACK through
+owned background UI. Then run Notes/Ctrip and the distinct Xiaomi capture task.
+Complete119's observed shopping route, affected regressions and actual shopping
+acceptance, stopping before order submission/payment.
+
+Both production public-own-group policy and the original HOST actor permit
+unrelated physical-screen activity. Guards bind physical display identity and
+reject owned-task escape or same-instance migration; they do not freeze the
+user's task/focus history. Actual concurrent-main-screen behavior still needs
+observation. Main0/cover1 inputs and migration of personal tasks stay excluded.

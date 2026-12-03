@@ -47,8 +47,14 @@ final class BackgroundAutoTargetPreferences {
                     ||(p!=null&&ProfileTarget.CTRIP.equals(choice.initial)
                         &&(ModelProfile.GUI_OWL_4B.id.equals(modelProfile)||ModelProfile.LFM3_VL_2B.id.equals(modelProfile)||ModelProfile.GEMMA4_E2B_VL.id.equals(modelProfile)))
                     ||(xiaomiVisualToolsPreference(p)&&ModelProfile.LFM3_VL_2B.id.equals(modelProfile));
-            if(p!=null&&ProfileTarget.NOTES.equals(p.packageName))supported=ModelProfile.LFM3.id.equals(modelProfile);
-            need(supported&&"npu".equals(compute),"自动目标的首选模型组合不受支持");
+            boolean managedNotes=p!=null&&ProfileTarget.NOTES.equals(p.packageName);
+            if(managedNotes)supported=ModelProfile.LFM3.id.equals(modelProfile);
+            boolean managedLfm3Text=p!=null&&ModelProfile.LFM3.id.equals(modelProfile)
+                    &&(ProfileTarget.NOTES.equals(p.packageName)||ProfileTarget.CTRIP.equals(p.packageName)
+                        ||ProfileTarget.XIAOMI.equals(p.packageName));
+            // GPU is explicit for LFM3 text in these three installed profile targets only.
+            need(supported&&("npu".equals(compute)||(managedLfm3Text&&"gpu".equals(compute))),
+                    "自动目标的首选模型组合不受支持");
             this.choice=choice;this.displayMode=displayMode;this.modelProfile=modelProfile;this.compute=compute;
             StringBuilder canonical=new StringBuilder();field(canonical,"hepta.auto-target-entry.v1");
             field(canonical,instanceKey);field(canonical,choice.initial);field(canonical,displayMode);field(canonical,modelProfile);field(canonical,compute);
@@ -57,6 +63,7 @@ final class BackgroundAutoTargetPreferences {
             field(canonical,p==null?"":p.wire());identitySha256=hash(canonical.toString());
         }
         Entry withModel(ModelProfile profile){return new Entry(choice,displayMode,profile.id,compute);}
+        Entry withCompute(String preferredCompute){return new Entry(choice,displayMode,modelProfile,preferredCompute);}
         String packageName(){return choice.initial;}
         boolean independentProfile(){return PROFILE.equals(displayMode);}
         boolean independentPersonal(){return PERSONAL.equals(displayMode);}
@@ -72,7 +79,7 @@ final class BackgroundAutoTargetPreferences {
             if(ModelProfile.QWEN35_4B.id.equals(modelProfile))return "Qwen3.5 4B · NPU（实验）";
             if(ModelProfile.QWEN35_4B_FRAQTL_V2.id.equals(modelProfile))return "Qwen3.5 4B fraQtl v2 · NPU（实验）";
             if(ModelProfile.LFM25_8B_A1B.id.equals(modelProfile))return "LFM2.5-8B-A1B · NPU（实验）";
-            return "LFM3-1.7B · NPU";
+            return "LFM3-1.7B · "+("gpu".equals(compute)?"Adreno GPU":"NPU");
         }
         boolean matches(LocalRuntimeConfig actual){
             return actual!=null&&modelProfile.equals(actual.profile.id)&&compute.equals(actual.compute)

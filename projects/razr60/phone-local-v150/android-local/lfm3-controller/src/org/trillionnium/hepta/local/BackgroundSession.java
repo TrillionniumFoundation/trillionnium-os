@@ -1557,6 +1557,49 @@ final class BackgroundSession {
     /** Optional producer diagnostics only. The original cleanup, scope, task and
      * history fields below remain the authority for consuming a terminal reply. */
     static JSONObject profileCleanupFieldView(JSONObject proof,boolean publicCleanup)throws Exception{
+        if(proof.has("returned_leaf_retirement_read")){
+            if(!publicCleanup)throw new IOException("profile returned-leaf cleanup diagnostic outside public scope");
+            JSONObject fields=PublicProfileBusinessAbsenceRecovery.Request.returnedCleanupFieldView(proof);
+            // The shared117 parser preserves valid historical failure diagnostics. This
+            // consumer accepts only the current producer's successful terminal shape.
+            JSONObject read=proof.getJSONObject("returned_leaf_retirement_read");
+            requireProfileFields(read,"schema","original_deadline_elapsed_ms","started_elapsed_ms",
+                    "leaf_effect_entered_elapsed_ms","leaf_effect_returned_elapsed_ms","leaf_call_return_observed",
+                    "last_sample_started_elapsed_ms","discarded_sample_count","last_discarded_reason",
+                    "last_stage","failure_code","failure_exception_class","maximum_census_age_ms",
+                    "deadline_extended","business_admission_restored","serialized_evidence_is_authority");
+            if(!"hepta.profile-returned-leaf-retirement-read.v1".equals(read.getString("schema"))
+                    ||strictLong(read,"maximum_census_age_ms")!=1500
+                    ||!Boolean.TRUE.equals(read.get("leaf_call_return_observed"))
+                    ||!Boolean.FALSE.equals(read.get("deadline_extended"))
+                    ||!Boolean.FALSE.equals(read.get("business_admission_restored"))
+                    ||!Boolean.FALSE.equals(read.get("serialized_evidence_is_authority"))
+                    ||!"retirement_census_started".equals(read.getString("last_stage"))
+                    ||!read.isNull("failure_code")||!read.isNull("failure_exception_class"))
+                throw new IOException("profile returned-leaf diagnostic does not describe a successful bounded read");
+            long deadline=strictLong(read,"original_deadline_elapsed_ms"),started=strictLong(read,"started_elapsed_ms"),
+                    entered=strictLong(read,"leaf_effect_entered_elapsed_ms"),returned=strictLong(read,"leaf_effect_returned_elapsed_ms"),
+                    sampled=strictLong(read,"last_sample_started_elapsed_ms");
+            if(started<0||deadline<=started||entered<started||returned<entered||sampled<returned||sampled>=deadline)
+                throw new IOException("profile returned-leaf diagnostic clock order or original deadline differs");
+            int discarded=strictInt(read,"discarded_sample_count");
+            if(discarded<0||(discarded==0&&!read.isNull("last_discarded_reason"))
+                    ||(discarded>0&&!("same_owned_empty_taskinfo".equals(read.get("last_discarded_reason"))
+                        ||"global_leaf_precedes_empty_children".equals(read.get("last_discarded_reason")))))
+                throw new IOException("profile returned-leaf discarded-read diagnostic differs");
+            // This diagnostic cannot establish cleanup. Its surrounding authenticated
+            // reply must still pass all original scope, identity, history and absence
+            // checks below; a returned removal always refers to this one owned leaf.
+            if(!proof.has("public_foreign_recent_history")||proof.getJSONArray("owned_tasks").length()!=1
+                    ||strictInt(proof,"display_id")<=1
+                    ||!Boolean.TRUE.equals(proof.get("cleanup_known"))
+                    ||!Boolean.TRUE.equals(proof.get("live_tasks_absent"))
+                    ||!Boolean.TRUE.equals(proof.get("recents_tasks_absent"))
+                    ||!Boolean.FALSE.equals(proof.get("foreign_tasks_present"))
+                    ||!Boolean.FALSE.equals(proof.get("identity_unknown")))
+                throw new IOException("profile returned-leaf diagnostic disagrees with actual cleanup");
+            return fields;
+        }
         if(!proof.has("normal_cleanup_phase"))return proof;
         if(!publicCleanup)throw new IOException("profile normal cleanup diagnostic outside public scope");
         JSONObject phase=proof.getJSONObject("normal_cleanup_phase");

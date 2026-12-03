@@ -954,7 +954,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
 
     /** Static: it cannot capture the Service, request, Graph, node or Bitmap. */
     private static final class DiagnosticSnapshot implements java.util.concurrent.Callable<String> {
-        private final ObservationDiagnostics values;private final PostEffectChildDiagnostic childIdentity;
+        private final ObservationDiagnostics values;private final PostEffectChildDiagnostic childIdentity,initialHomeChild;
         private final CtripReadDiagnostic ctripRead;private final NativeAxPublicationDiagnostic nativeAxPublication;
         DiagnosticSnapshot(ObservationDiagnostics values){this(values,null);}
         DiagnosticSnapshot(ObservationDiagnostics values,PostEffectChildDiagnostic childIdentity){this(values,childIdentity,null);}
@@ -963,7 +963,12 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         }
         DiagnosticSnapshot(ObservationDiagnostics values,PostEffectChildDiagnostic childIdentity,CtripReadDiagnostic ctripRead,
                 NativeAxPublicationDiagnostic nativeAxPublication){
+            this(values,childIdentity,ctripRead,nativeAxPublication,null);
+        }
+        DiagnosticSnapshot(ObservationDiagnostics values,PostEffectChildDiagnostic childIdentity,CtripReadDiagnostic ctripRead,
+                NativeAxPublicationDiagnostic nativeAxPublication,PostEffectChildDiagnostic initialHomeChild){
             this.values=values;this.childIdentity=childIdentity;this.ctripRead=ctripRead;this.nativeAxPublication=nativeAxPublication;
+            this.initialHomeChild=initialHomeChild;
         }
         @SuppressWarnings("unchecked") @Override public String call(){
             Map<String,Object> snapshot=values.snapshot(SystemClock.elapsedRealtime());
@@ -979,6 +984,9 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 snapshot.put("native_ax_publication_timing_omitted_for_budget",true);
                 if(!fits(snapshot))snapshot.remove("native_ax_publication_timing_omitted_for_budget");
             }
+            Map<String,Object> homeChild=initialHomeChild==null?null:initialHomeChild.snapshot();
+            if(homeChild!=null){snapshot.put("initial_xiaomi_image_child_identity_recheck",homeChild);
+                if(!fits(snapshot))snapshot.remove("initial_xiaomi_image_child_identity_recheck");}
             String raw=new JSONObject(snapshot).toString();
             if(!fits(snapshot)&&snapshot.containsKey("last_native_sample_graph_change")){
                 snapshot.remove("last_native_sample_graph_change");
@@ -1497,6 +1505,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         Object initialController,initialNativeTask;long initialTaskDeadline;int taskReadOrdinal;
         InitialObservationRetryProof initialRetrySubmission;
         NativeReadIdentity initialIdentity;boolean initialIdentityRejected,initialHomeIdentityRejected;
+        boolean initialHomeChildRecheckAttempted;
         void rejectInitialIdentity(){initialIdentityRejected=true;initialHomeIdentityRejected=true;}
         WindowOwnership initialProfileOwner;boolean initialProfileBound;
         Object postEffectController;NativeAppSession postEffectNativeTask;NativeAppSession.PostActionReadAccess postEffectPermit;
@@ -1531,6 +1540,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         int readWorksStarted,readWorksFinished,readGraphChanges,readCaptureFailures,readSealedEventFailures;
         boolean postEffectPublicationRecheckAttempted,postEffectChildIdentityRecheckAttempted,postEffectAxWindowRecheckAttempted;
         final PostEffectChildDiagnostic postEffectChildDiagnostic=new PostEffectChildDiagnostic();
+        final PostEffectChildDiagnostic initialHomeChildDiagnostic=new PostEffectChildDiagnostic();
         final CtripReadDiagnostic ctripReadDiagnostic=new CtripReadDiagnostic();
         final NativeAxPublicationDiagnostic nativeAxPublicationDiagnostic=new NativeAxPublicationDiagnostic();
         boolean nativeAxPublicationRecheckAttempted;
@@ -1582,6 +1592,13 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             note(event,typedChildUnavailable,rechecked,false);
         }
         synchronized void note(ObservationDiagnostics.Event event,boolean typedChildUnavailable,PostEffectChildWindowCheck rechecked,boolean knownInitialHomeTermDiscard){
+            note(event,typedChildUnavailable,rechecked,knownInitialHomeTermDiscard,null);
+        }
+        synchronized void note(ObservationDiagnostics.Event event,boolean typedChildUnavailable,PostEffectChildWindowCheck rechecked,
+                boolean knownInitialHomeTermDiscard,InitialHomeChildWindowCheck homeChild){
+            boolean sameHomeChildIdentity=event==ObservationDiagnostics.Event.SCREENSHOT_GRAPH_STALE
+                    &&typedChildUnavailable&&homeChild!=null&&homeChild.current(this);
+            if(homeChild!=null)homeChild.recordNote(this,sameHomeChildIdentity);
             boolean sameChildIdentity=event==ObservationDiagnostics.Event.SCREENSHOT_GRAPH_STALE
                     &&typedChildUnavailable&&rechecked!=null&&rechecked.current(this);
             if(rechecked!=null)rechecked.recordNote(this,sameChildIdentity);
@@ -1617,8 +1634,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     ||event==ObservationDiagnostics.Event.SCREENSHOT_GRAPH_STALE
                     ||event==ObservationDiagnostics.Event.SAVED_GRAPH_MISSING||event==ObservationDiagnostics.Event.SAVED_GRAPH_STALE)){
                 initialIdentityRejected=true;
-                if(event!=ObservationDiagnostics.Event.SAVED_GRAPH_STALE||!typedChildUnavailable||!knownInitialHomeTermDiscard)
-                    initialHomeIdentityRejected=true;
+                if(!sameHomeChildIdentity&&(event!=ObservationDiagnostics.Event.SAVED_GRAPH_STALE
+                        ||!typedChildUnavailable||!knownInitialHomeTermDiscard))initialHomeIdentityRejected=true;
             }
             if(postEffectController!=null&&(event==ObservationDiagnostics.Event.SCREENSHOT_GRAPH_MISSING
                     ||event==ObservationDiagnostics.Event.SCREENSHOT_GRAPH_STALE&&!sameChildIdentity
@@ -1803,6 +1820,42 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         final CtripFormSample before,after;final Map<String,Object> comparison,history;
         CtripFormSampleRead(CtripFormSample before,CtripFormSample after,Map<String,Object> comparison,Map<String,Object> history){
             this.before=before;this.after=after;this.comparison=comparison;this.history=history;
+        }
+    }
+    /** One current identity-only recheck after a discarded initial HOME image-leaf read.
+     * This private value cannot publish the failed body or mint a successor request. */
+    private static final class InitialHomeChildWindowCheck {
+        private final HeptaAccessibilityService issuer;private final ObservationRequest request;
+        private final CaptureIdentity identity;private final Object authorization;
+        private final long token,completed;private final ObservationEventWatermark events;
+        private final Map<String,Object> diagnostic;
+        private InitialHomeChildWindowCheck(HeptaAccessibilityService issuer,ObservationRequest request,CaptureIdentity identity,
+                ObservationEventWatermark events,long completed,Map<String,Object> diagnostic){
+            this.issuer=issuer;this.request=request;this.identity=identity;this.events=events;this.completed=completed;
+            authorization=request.readAuthorization;token=request.token;this.diagnostic=new LinkedHashMap<String,Object>(diagnostic);
+        }
+        private boolean current(ObservationRequest actual){
+            long now=SystemClock.elapsedRealtime();
+            try{return issuer==live&&issuer.activeObservation==actual&&actual==request
+                    &&!actual.finished&&!actual.cancel.isCancelled()&&actual.initialController!=null
+                    &&actual.initialHomeChildRecheckAttempted&&!actual.initialIdentityRejected&&!actual.initialHomeIdentityRejected
+                    &&actual.readAuthorization==authorization&&actual.readAuthorization==issuer.taskAuthorization
+                    &&actual.token==token&&actual.captured!=null&&actual.nativeSample
+                    &&actual.readWorksStarted==actual.readWorksFinished+1
+                    &&"screenshot_graph".equals(actual.phase)&&observationIoBusy.get()
+                    &&!issuer.capturePending&&!actual.shotPending&&issuer.xiaomiHomeOwner(actual)
+                    &&identity.matches(actual.captured)&&identity.frozenWindow!=null
+                    &&identity.frozenWindow.matches(frozenObservationWindow(actual.captured))
+                    &&now>=completed&&completed>=identity.capturedAt&&now>=actual.started
+                    &&now<actual.deadline&&now<actual.initialTaskDeadline&&now<actual.gate.settleDeadlineElapsed()
+                    &&sameObservationWatermark(events,actual.eventWatermark());
+            }catch(RuntimeException changed){return false;}
+        }
+        private void recordNote(ObservationRequest actual,boolean accepted){
+            Map<String,Object> copy=new LinkedHashMap<String,Object>(diagnostic);
+            copy.put("note_elapsed_ms",SystemClock.elapsedRealtime());
+            copy.put("note_events",ctripDiagnosticMark(actual.eventWatermark()));
+            copy.put("same_identity_at_note",accepted);actual.initialHomeChildDiagnostic.record(copy);
         }
     }
     /** Ephemeral result of a real window-only read after a discarded child read.
@@ -2503,7 +2556,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         request.postEffectController=postController;request.postEffectNativeTask=postNativeTask;request.postEffectPermit=postPermit;
         request.postEffectTaskDeadline=postTaskDeadline;request.postEffectRetrySubmission=postProof;
         request.trace=observationDiagnostic(request);
-        if(request.trace!=null)try{callback.onDiagnostic(new DiagnosticSnapshot(request.trace,request.postEffectChildDiagnostic,request.ctripReadDiagnostic,request.nativeAxPublicationDiagnostic));}
+        if(request.trace!=null)try{callback.onDiagnostic(new DiagnosticSnapshot(request.trace,request.postEffectChildDiagnostic,request.ctripReadDiagnostic,request.nativeAxPublicationDiagnostic,request.initialHomeChildDiagnostic));}
         catch(RuntimeException unavailable){/* Optional diagnostics grant no authority and do not replace the observation. */}
         if(request.trace!=null)try{callback.onPrivateCensusDiagnostic(new PrivateCensusSnapshot(request.trace));}
         catch(RuntimeException unavailable){/* Pure optional evidence cannot replace the observation. */}
@@ -3710,7 +3763,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         if(request.finished)return null;
         String diagnostic=request.diagnostic(error);
         request.note(ObservationDiagnostics.Event.REQUEST_ERROR);if(request.trace!=null)request.trace.finish("failed",SystemClock.elapsedRealtime());
-        request.failedAt=SystemClock.elapsedRealtime();request.clearCtripSample("SAMPLE_REQUEST_RETIRED");request.postEffectChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.resampleSeed=null;request.gate.retire();
+        request.failedAt=SystemClock.elapsedRealtime();request.clearCtripSample("SAMPLE_REQUEST_RETIRED");request.postEffectChildDiagnostic.finish();request.initialHomeChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.resampleSeed=null;request.gate.retire();
         if(request.shotPending&&captureSerial==request.token){capturePending=false;captureSerial++;}
         request.shotPending=false;
         if(request.captured!=null){request.captured.close();request.captured=null;}
@@ -3926,7 +3979,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 catch(NoActiveWindow busy){request.note(ObservationDiagnostics.Event.SCREENSHOT_GRAPH_MISSING);retry=true;}
                 catch(StaleObservation busy){
                     PostEffectChildWindowCheck rechecked=recheckPostEffectChildWindow(request,product,pairStart,busy);
-                    request.note(ObservationDiagnostics.Event.SCREENSHOT_GRAPH_STALE,busy.backgroundChildUnavailable,rechecked);retry=true;
+                    InitialHomeChildWindowCheck homeChild=recheckInitialHomeImageChild(request,product,pairStart,busy);
+                    request.note(ObservationDiagnostics.Event.SCREENSHOT_GRAPH_STALE,busy.backgroundChildUnavailable,rechecked,false,homeChild);retry=true;
                     product.pixelChildRetry=postEffectPixelChildRetryCandidate(request,product,rechecked);
                     recordXiaomiInitialGraphStale(request,"screenshot_graph",busy,pairStart,
                             request.eventWatermark(),SystemClock.elapsedRealtime());
@@ -4594,7 +4648,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             clearSnapshot();current=observation;currentGraph=graph;currentBitmap=product.bitmap;
             request.captured=null;product.bitmap=null;product.published=true;
             if(request.trace!=null)request.trace.published(observation.id,SystemClock.elapsedRealtime());
-            request.clearCtripSample("SAMPLE_REQUEST_PUBLISHED");request.postEffectChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.gate.retire();activeObservation=null;
+            request.clearCtripSample("SAMPLE_REQUEST_PUBLISHED");request.postEffectChildDiagnostic.finish();request.initialHomeChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.gate.retire();activeObservation=null;
             request.callback.onObservation(observation);
         }catch(Exception failure){offerFailedCaptureDiagnostic(request,product);failObservation(request,"观察发布失败："+message(failure));}
         finally{if(!transferred)product.close();}
@@ -6927,7 +6981,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             clearSnapshot();current=observation;currentGraph=graph;currentBitmap=null;
             request.captured=null;product.published=true;
             if(request.trace!=null)request.trace.published(observation.id,SystemClock.elapsedRealtime());
-            request.postEffectChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.gate.retire();activeObservation=null;request.callback.onObservation(observation);
+            request.postEffectChildDiagnostic.finish();request.initialHomeChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.gate.retire();activeObservation=null;request.callback.onObservation(observation);
         }catch(Exception failure){
             product.reject("ax_main_handoff","ownership_or_deadline",request.eventWatermark(),SystemClock.elapsedRealtime());
             recordNativeAxPublicationRejection(request,product,"ax_main_handoff");
@@ -9383,9 +9437,76 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         return first!=null&&second!=null&&NativeActionSnapshotCheck.OPEN.equals(first.get("allowed_native_purpose"))
                 &&NativeActionSnapshotCheck.OPEN.equals(second.get("allowed_native_purpose"));
     }
-    /** Historical HOME pixels for the already-admitted explicit visual StageA
-     * owner. Initial and ordinary reads retain separate live-owner bindings.
-     * This never switches text to pixels, starts a retry or authorizes an action. */
+    /** Discard B and its pixels, then prove only that the same initial HOME owner
+     * may take a new complete A/B/C inside its original settle/capture deadlines.
+     * A missing root, unknown failure, boundary, earlier refusal or second attempt
+     * keeps the old permanent refusal. No node is skipped or reused as a new read. */
+    private InitialHomeChildWindowCheck recheckInitialHomeImageChild(ObservationRequest request,ObservationProduct product,
+            ObservationEventWatermark pairStart,StaleObservation failure){
+        if(request.initialController==null)return null;
+        Map<String,Object> diagnostic=new LinkedHashMap<String,Object>();
+        diagnostic.put("schema","hepta.initial-xiaomi-image-child-identity-recheck.v1");
+        diagnostic.put("status","not_eligible");diagnostic.put("read_started_elapsed_ms",null);
+        diagnostic.put("read_completed_elapsed_ms",null);diagnostic.put("same_identity_at_note",false);
+        diagnostic.put("request_deadline_elapsed_ms",request.deadline);
+        diagnostic.put("settle_deadline_elapsed_ms",request.gate.settleDeadlineElapsed());
+        diagnostic.put("task_deadline_elapsed_ms",request.initialTaskDeadline);
+        diagnostic.put("discarded_body_and_pixels",true);diagnostic.put("fresh_complete_abc_required",true);
+        diagnostic.put("grants_publication",false);diagnostic.put("grants_action_authority",false);
+        diagnostic.put("changes_deadline",false);diagnostic.put("initial_recovery_remains_rejected",true);
+        try{
+            CaptureIdentity identity=product==null?null:product.identity;
+            if(failure==null||!failure.backgroundChildUnavailable
+                    ||failure.axReadFailure!=StaleObservation.AxReadFailure.CHILD_REFRESH_UNAVAILABLE
+                    ||failure.backgroundChildPath==null||failure.backgroundChildPath.length()>240
+                    ||!failure.backgroundChildPath.matches("0(?:/(?:0|[1-9][0-9]*))+")
+                    ||request.initialIdentityRejected||request.initialHomeIdentityRejected||request.initialHomeChildRecheckAttempted
+                    ||!xiaomiHomeOwner(request)||activeObservation!=request||request.finished||request.cancel.isCancelled()
+                    ||request.shotPending||capturePending||!observationIoBusy.get()||request.readWorksStarted!=request.readWorksFinished+1
+                    ||!request.initialProfileBound||request.captured==null||!request.nativeSample
+                    ||!"screenshot_graph".equals(request.phase)||identity==null||!identity.nativeRecheck||identity.frozenWindow==null
+                    ||product.bitmap==null||product.path!=null||product.published||product.seal!=null
+                    ||product.homePair!=null||product.formPair!=null||product.homeFirstCensus!=null||product.homeSecondCensus!=null
+                    ||product.encodeStartedAt!=-1||product.pairCompletedAt!=-1||pairStart==null)return null;
+            long now=SystemClock.elapsedRealtime();ObservationEventWatermark before=request.eventWatermark();
+            if(identity.graphStartedAt<request.started||identity.graphCompletedAt<identity.graphStartedAt
+                    ||identity.graphCompletedAt>identity.capturedAt||identity.capturedAt>product.callbackAt
+                    ||product.callbackAt>product.pairStartedAt||product.pairStartedAt>now
+                    ||now>=request.deadline||now>=request.initialTaskDeadline||now>=request.gate.settleDeadlineElapsed()
+                    ||!pairStart.onlyContentSince(identity.eventWatermark)||!before.onlyContentSince(pairStart)
+                    ||!before.onlyContentSince(identity.eventWatermark)||!identity.matches(request.captured)
+                    ||!nativeObservationRecheckAllowed(request,request.captured)
+                    ||!identity.frozenWindow.matches(frozenObservationWindow(request.captured)))return null;
+            requireSameProfileOwner(request.initialProfileOwner,request.captured.profileWindow);
+            if(product.id==null)product.id=UUID.randomUUID().toString().replace("-","");
+            NativeActionSnapshotCheck.Snapshot original=nativeXiaomiHomeSamplingSnapshot(request,request.captured,
+                    request.background.profileTarget(),product.id);
+            if(!NativeActionSnapshotCheck.historicalHomeImageLeafRead(original,failure.backgroundChildPath))return null;
+            requireObservationWork(request);requireTaskAuthorization(request.taskId,taskAuthorization);
+            request.initialHomeChildRecheckAttempted=true;
+            diagnostic.put("status","read_started");diagnostic.put("child_path",failure.backgroundChildPath);
+            diagnostic.put("complete_original_census_sha256",original.sha);
+            diagnostic.put("capture_window_sha256",postEffectChildWindowFingerprint(identity.frozenWindow));
+            diagnostic.put("capture_events",ctripDiagnosticMark(identity.eventWatermark));
+            diagnostic.put("pair_start_events",ctripDiagnosticMark(pairStart));diagnostic.put("before_events",ctripDiagnosticMark(before));
+            long started=SystemClock.elapsedRealtime();diagnostic.put("read_started_elapsed_ms",started);
+            request.initialHomeChildDiagnostic.record(diagnostic);
+            FrozenObservationWindow fresh=readFrozenObservationWindow(request,identity);
+            long completed=SystemClock.elapsedRealtime();ObservationEventWatermark after=request.eventWatermark();
+            diagnostic.put("read_completed_elapsed_ms",completed);diagnostic.put("after_events",ctripDiagnosticMark(after));
+            diagnostic.put("rechecked_window_sha256",fresh==null?null:postEffectChildWindowFingerprint(fresh));
+            requireObservationWork(request);requireTaskAuthorization(request.taskId,taskAuthorization);now=SystemClock.elapsedRealtime();
+            if(!xiaomiHomeOwner(request)||request.initialIdentityRejected||request.initialHomeIdentityRejected
+                    ||completed<started||now<completed||now>=request.deadline||now>=request.initialTaskDeadline
+                    ||now>=request.gate.settleDeadlineElapsed()||!identity.frozenWindow.matches(fresh)
+                    ||!after.onlyContentSince(before)||!after.onlyContentSince(pairStart)||!after.onlyContentSince(identity.eventWatermark)){
+                diagnostic.put("status","identity_clock_or_event_changed");return null;
+            }
+            diagnostic.put("status","same_identity_read_complete");
+            return new InitialHomeChildWindowCheck(this,request,identity,after,completed,diagnostic);
+        }catch(RuntimeException unavailable){diagnostic.put("status","identity_read_refused");return null;}
+        finally{request.initialHomeChildDiagnostic.record(diagnostic);}
+    }
     /** One discarded initial HOME capture may keep normal same-request sampling
      * after its already-classified inert search term disappears during C.
      * The failed C and PNG remain unusable; initial recovery stays rejected.
@@ -9431,6 +9552,9 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     &&Boolean.FALSE.equals(product.homePair.get("business_completion_verified"));
         }catch(RuntimeException changed){return false;}
     }
+    /** Historical HOME pixels for the already-admitted explicit visual StageA
+     * owner. Initial and ordinary reads retain separate live-owner bindings.
+     * This never switches text to pixels, starts a retry or authorizes an action. */
     private boolean xiaomiHomeOwner(ObservationRequest request){
         if(request.initialRetrySubmission!=null||request.postEffectController!=null||request.nativeAxMode!=null
                 ||nativeSearchSession!=null||request.retrySubmission!=null||request.postEffectRetrySubmission!=null

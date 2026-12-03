@@ -1,0 +1,249 @@
+{
+  "schema": "hepta.mobile-moe-source-review.v1",
+  "reviewed_date": "2026-12-03",
+  "phone_target": {
+    "soc": "SM8750 Snapdragon 8 Elite",
+    "hexagon": "v79",
+    "gpu": "Adreno 830",
+    "reported_mem_total_kb": 15540960
+  },
+  "status": {
+    "phone_inference_performed_for_mobiinfer_this_turn": false,
+    "experimental_text_adapter_already_integrated_into_hepta": true,
+    "visual_mobi_adapter_integrated": false,
+    "hepta_business_acceptance_claimed": false
+  },
+  "reviewed_runtime": {
+    "repository": "https://github.com/IPADS-SAI/Mobiinfer-Android",
+    "tag": "v0.4.7",
+    "commit": "61b9a2c37a702eec985703434e7e4a440a413b41",
+    "release_published_at": "2026-11-24T09:43:08Z",
+    "published_apk": {
+      "bytes": 34042589,
+      "sha256": "3330de3de02f06b487508da078a4a99172ab84f8969f7cf0823788566c8c3caa",
+      "downloaded": false,
+      "installed": false
+    },
+    "source_pins": [
+      {
+        "path": "Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.h",
+        "git_blob": "c13e6f4f2fa1e7596c1a7d91b4c05047fa20548e",
+        "bytes": 1724
+      },
+      {
+        "path": "Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp",
+        "git_blob": "badd90329597676fd5a61ca7a7407f19960e4857",
+        "bytes": 30465
+      },
+      {
+        "path": "Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_memory.h",
+        "git_blob": "2508b7515eab17fbe06b8af5820f82a0f8e9b37d",
+        "bytes": 4071
+      },
+      {
+        "path": "Android-App/MobiInfer-Android/app/src/main/java/com/mobiinfer/demo/ModelInfo.kt",
+        "git_blob": "65c587afb50f804c3a1179e9483cf754fd1ede25",
+        "bytes": 20950
+      },
+      {
+        "path": "Android-App/MobiInfer-Android/app/src/main/cpp/CMakeLists.txt",
+        "git_blob": "fd2fd3eaab7704a7ab9b49cb752609ea9a4d988e",
+        "bytes": 3670
+      }
+    ]
+  },
+  "publisher_benchmarks": [
+    {
+      "model": "MiniCPM-V 4.7 35B-A3B",
+      "soc": "Snapdragon 8 Elite",
+      "device": "OnePlus 13",
+      "mode": "text-only",
+      "quantization": "Q3 tiled",
+      "mechanism": "LES + DSpark",
+      "prompt_tokens": 41,
+      "prefill_tps": 22.02,
+      "decode_tps": 17.98,
+      "razr_measurement": false
+    },
+    {
+      "model": "MiniCPM-V 4.7 35B-A3B",
+      "soc": "Snapdragon 8 Elite",
+      "device": "OnePlus 13",
+      "mode": "text-only",
+      "quantization": "Q3 tiled",
+      "mechanism": "LES + DSpark",
+      "prompt_tokens": 512,
+      "prefill_tps": 94.28,
+      "decode_tps": 13.65,
+      "razr_measurement": false
+    },
+    {
+      "model": "MiniCPM-V 4.7 35B-A3B",
+      "soc": "Snapdragon 8 Elite Gen5",
+      "device": "iQOO 15 Ultra",
+      "mode": "text-only",
+      "quantization": "Q2 tiled",
+      "mechanism": "LES + DSpark",
+      "prompt_tokens": 41,
+      "prefill_tps": 24.57,
+      "decode_tps": 31.1,
+      "razr_measurement": false
+    }
+  ],
+  "source_registered_bundles": [
+    {
+      "id": "minicpm-v-4_7",
+      "model": "MiniCPM-V 4.7 35B-A3B",
+      "tier": "Q3",
+      "bytes": 19315173512,
+      "visual": true,
+      "expert_layers": 40,
+      "draft": "DSpark Q8_0",
+      "modelscope_repo": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon"
+    },
+    {
+      "id": "q2k-full",
+      "model": "MiniCPM-V 4.7 35B-A3B",
+      "tier": "Q2_K",
+      "bytes": 12085731803,
+      "visual": false,
+      "expert_layers": 40,
+      "draft": "DSpark Q4_K_M",
+      "modelscope_repo": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon-q2k"
+    },
+    {
+      "id": "qwen35-35b-a3b-q2k",
+      "model": "Qwen3.5-35B-A3B",
+      "tier": "Q2_K",
+      "bytes": 15056375978,
+      "visual": true,
+      "expert_layers": 41,
+      "draft": "DFlash Q8_0",
+      "image_min_tokens": 1024,
+      "image_max_tokens": 1024,
+      "modelscope_repo": "fengerhu1/Qwen3.5-35B-A3B-gguf-hexagon-q2k"
+    },
+    {
+      "id": "qwen35-35b-a3b-q3km",
+      "model": "Qwen3.5-35B-A3B",
+      "tier": "Q3_K_M",
+      "bytes": 20437552395,
+      "visual": true,
+      "expert_layers": 41,
+      "draft": "DFlash Q8_0",
+      "image_min_tokens": 1024,
+      "image_max_tokens": 1024,
+      "modelscope_repo": "fengerhu1/Qwen3.5-35B-A3B-gguf-hexagon-q3km"
+    },
+    {
+      "id": "sage-a1.5",
+      "model": "Sage-A1.5 35B-A3B",
+      "tier": "Q4_K_M",
+      "bytes": 24632376251,
+      "visual": true,
+      "expert_layers": 41,
+      "draft": null,
+      "image_min_tokens": 1024,
+      "image_max_tokens": 1024,
+      "modelscope_repo": "fengerhu1/Sage-A1.5-gguf-hexagon"
+    }
+  ],
+  "bundle_caveat": "Source-registration sizes and names, not downloaded files or independently verified weight hashes. Each exact SHA256SUMS manifest and payload must be independently bound before phone admission.",
+  "pinned_source_findings": [
+    "Runtime header exposes an in-process C++ core with no HTTP listener; embedding in Hepta is technically possible without an external model endpoint.",
+    "The reviewed MiniCPM47Runtime submit API has no caller grammar or tool-schema parameter. Existing Hepta per-request GBNF validation must be wired into the same target sampler, including speculative verification, before accepting tool calls.",
+    "start() retries model load without speculative decoding after a draft-enabled load failure. Missing draft also disables speculation. An explicit Hepta mode must record this or reject it; a successful load must not silently count as the requested DSpark configuration.",
+    "The Q2 MiniCPM bundle registered in ModelInfo.kt has no mmproj; its speed is not visual GUI evidence.",
+    "The memory header is newer than the accompanying runtime note: 5200..13000 MB, fixed estimate 4650000000 bytes, bank256/ubatch128, 62914560 bytes per all-layer expert slot. Prefetch8 is selected only with at least80 total slots.",
+    "Budget is an estimate, not allocator enforcement; comments explicitly say draft3 defaults were not remeasured against the earlier calibration.",
+    "Image token and context admission must be explicit. Runtime uses context4096 by default and image_max_tokens64 unless overridden; old notes describe context2048.",
+    "The reviewed native wrapper runs in the demo UI process. Hepta should preserve its existing separately observed, bounded worker process and live task/frame ownership rather than importing that lifecycle."
+  ],
+  "derived_memory_examples": [
+    {
+      "budget_decimal_mb": 6000,
+      "total_slots": 21,
+      "prefetch_slots": 0,
+      "demand_slots": 21,
+      "estimated_bytes": 5971205760,
+      "measured": false
+    },
+    {
+      "budget_decimal_mb": 10200,
+      "total_slots": 88,
+      "prefetch_slots": 8,
+      "demand_slots": 80,
+      "estimated_bytes": 10186481280,
+      "measured": false
+    }
+  ],
+  "integration_preconditions": [
+    "Pin and verify the complete native dependency closure and device v79 kernels independently of the existing GenieX0.12 release.",
+    "Keep existing Hepta package, no-INTERNET manifest, current frame, owner UID, work-profile target, worker/task lease, grammar and owned-display contracts.",
+    "Load weights, projector, experts and draft from verified app-private files; do not require a third-party App or cloud model at inference time.",
+    "Use actual available-memory and resource measurements during ordinary-App execution; never stop foreground personal Apps to inflate results.",
+    "Qualify text and visual prefill, grammar-constrained decode, cancellation, natural exit, recovery, native cleanup and all three real business outcomes.",
+    "Keep current source118/native32 baseline unchanged until this new backend has independent qualification."
+  ],
+  "selected_status": {
+    "current_small_text_baseline": "LFM3-1.7B QAD Q4_0 ordinary-App production NPU fixture passed",
+    "current_visual_candidate": "LFM3-VL-2B QAD Q4_0 with HTP0 language and GPUOpenCL vision; actual Hepta business qualification pending",
+    "actual_local_larger_moe": "LFM2.5-8B-A1B Q4_0 Adreno830 inference-only fixture passed; no 35B phone run claimed",
+    "larger_visual_experiment_priority": [
+      "MiniCPM-V 4.7 Q3 full visual bundle",
+      "Qwen3.5-35B-A3B Q2_K full visual bundle",
+      "Sage-A1.5 visual bundle"
+    ],
+    "best_model_claimed": false
+  },
+  "sources": [
+    "https://github.com/IPADS-SAI/Mobiinfer-Android",
+    "https://github.com/IPADS-SAI/Mobiinfer-Android/releases/tag/v0.4.7",
+    "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+    "https://huggingface.co/InternScience/Sage-A1.5",
+    "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "https://arxiv.org/html/2609.14643v2"
+  ],
+  "existing_hepta_integration": {
+    "code_reference": "18e63298b59d67229ba1b93c4b1e6ba04217bfbe",
+    "profile_id": "minicpm47-35b-a3b-mobi047",
+    "mode": "npu text only,8192 context,4 threads, original current observation bound",
+    "adapter": "Mobi047InferenceAdapter",
+    "scope": "separate persistent ordinary App-UID worker; no HTTP service; production controller retains business tools",
+    "grammar": "original grammar.gbnf and observation/owner/display lease bound per request; not upstream UI submit(text) API",
+    "automatic_restart": false,
+    "automatic_retry": false,
+    "status": "source integration exists; actual current-phone inference and business qualification remain unproved this turn",
+    "source_files": [
+      {
+        "name": "ModelProfile.java",
+        "bytes": 10653,
+        "sha256": "f80b0fd414456f416720600d0a3dabd46065ed0afcf7040e0c9570caafd6dc05"
+      },
+      {
+        "name": "RuntimeInferenceAdapter.java",
+        "bytes": 10106,
+        "sha256": "235cc6f22cc34a9636d6ac90ba4284a504e20913f8eb708f51eefb2302b3233d"
+      },
+      {
+        "name": "Mobi047InferenceAdapter.java",
+        "bytes": 44289,
+        "sha256": "b901f9eea23a5117bfa0c5ec9c20ea96ac57dd10fc4336e9e11d4e606aa9b11d"
+      },
+      {
+        "name": "Mobi047Pins.java",
+        "bytes": 8884,
+        "sha256": "572db98ba4b8b0ce4c8a77636e05101016e6944d8aee0ff84d71576c2479c011"
+      }
+    ],
+    "model_files": 43,
+    "total_model_files_bytes": 17769032040,
+    "draft_loaded": false,
+    "vision_loaded": false,
+    "trained_top_k": 8,
+    "expert_cache_slots": 8,
+    "admission_available_bytes": 5368709120,
+    "runtime_available_floor_bytes": 1610612736,
+    "publisher_les_plus_dspark_speed_not_applicable_to_this_no_draft_configuration": true
+  }
+}

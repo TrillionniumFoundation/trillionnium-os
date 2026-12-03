@@ -38,12 +38,15 @@ final class NativeCalendarDateProjection {
                 if(argb[y*width+x]!=color)return null;
             return Integer.valueOf(color);
         }
-        Pixels crop(NativeCalendarDateIntent.Rect rect){
-            need(rect!=null&&rect.right<=width&&rect.bottom<=height,"crop outside original decoded pixels");
-            int w=rect.right-rect.left,h=rect.bottom-rect.top;int[] copy=new int[w*h];
-            for(int y=0;y<h;y++)System.arraycopy(argb,(rect.top+y)*width+rect.left,copy,y*w,w);
-            return new Pixels(w,h,copy);
+        /** The source already owns a private, bounded, opaque array. Only
+         * this constructor can adopt the fresh crop array; no caller can
+         * retain an alias or bypass the public decoded-pixel checks. */
+        private Pixels(Pixels source,NativeCalendarDateIntent.Rect rect){
+            need(rect!=null&&rect.right<=source.width&&rect.bottom<=source.height,"crop outside original decoded pixels");
+            width=rect.right-rect.left;height=rect.bottom-rect.top;argb=new int[width*height];
+            for(int y=0;y<height;y++)System.arraycopy(source.argb,(rect.top+y)*source.width+rect.left,argb,y*width,width);
         }
+        Pixels crop(NativeCalendarDateIntent.Rect rect){return new Pixels(this,rect);}
         boolean same(Pixels other){return other!=null&&width==other.width&&height==other.height&&Arrays.equals(argb,other.argb);}
         String sha256()throws Exception{
             MessageDigest digest=MessageDigest.getInstance("SHA-256");
@@ -197,16 +200,17 @@ final class NativeCalendarDateProjection {
     }
     static NativeCalendarDateProjection create(NativeCalendarDateEnvelope source,Codec codec)throws Exception{
         need(source!=null&&source.projection==null&&codec!=null,"one original unprojected calendar frame required");
-        source.requireUnchangedOriginal();Geometry geometry=new Geometry(source);
-        MobiMindPrivateFiles.Read raw=MobiMindPrivateFiles.read(source.image.image,8*1024*1024,true);
-        need(source.pngSha256.equals(MobiMindContract.sha(raw.bytes)),"original full screenshot changed before crop");
+        MobiMindPrivateFiles.Read raw=source.readUnchangedOriginal();Geometry geometry=new Geometry(source);
         Pixels full=codec.decode(raw.bytes);need(full.width==source.image.width&&full.height==source.image.height,"decoded full-frame geometry differs");
         Pixels cropped=full.crop(geometry.crop);byte[] png=codec.encode(cropped);
         need(png!=null&&png.length>0&&png.length<=8*1024*1024,"bounded encoded crop PNG required");
         int[] dimensions=UiVenusInputContract.png(png);
         need(dimensions[0]==cropped.width&&dimensions[1]==cropped.height&&cropped.same(codec.decode(png)),
                 "model PNG must round-trip every original protected pixel without scaling");
-        raw.unchangedPath();source.requireUnchangedOriginal();
+        // Codec work has no effect authority. Check the held source path
+        // and live owner before writing the derived file; the complete
+        // original is read and hashed again below, before acceptance.
+        raw.unchangedPath();source.image.requireCurrent();
         File file=new File(source.image.image.getCanonicalFile().getParentFile(),"native-calendar-model-"+source.facts.observationId+".png");
         MobiMindPrivateFiles.writeNew(file,png);
         NativeCalendarDateProjection result=new NativeCalendarDateProjection(source,geometry,codec,cropped,file,MobiMindContract.sha(png),raw.bytes.length,png.length);
