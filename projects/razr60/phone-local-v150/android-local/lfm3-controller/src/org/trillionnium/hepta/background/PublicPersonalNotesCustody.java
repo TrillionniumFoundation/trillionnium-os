@@ -142,6 +142,15 @@ final class PublicPersonalNotesCustody {
             requireScope(display,uid);BackgroundOwnedSingleTask.Task value=tasks.get(id);
             need(value!=null,"NOTES_ACTIVE_READ_UNKNOWN_TASK");return value;
         }
+        /** Validate a read-only active candidate with the original observation
+         * rules. This does not add it to the retained map or mint task authority. */
+        void requireCandidate(BackgroundOwnedSingleTask.Task task){synchronized(owner){
+            requireScope(display,uid);
+            owner.walk(new Node(task,Collections.<Node>emptyList()),-1,0,
+                    new LinkedHashMap<Integer,BackgroundOwnedSingleTask.Task>(),new LinkedHashSet<Integer>());
+            BackgroundOwnedSingleTask.Task old=tasks.get(task.id);
+            need(old==null?task.cookies.isEmpty():sameTokenIdentity(old,task),"NOTES_ACTIVE_CANDIDATE_IDENTITY_CHANGED");
+        }}
         void requireGlobal(ProfileTaskPolicy.Snapshot global,Map<Integer,BackgroundOwnedSingleTask.Task> rows){
             requireScope(display,uid);need(global!=null&&rows!=null,"NOTES_ACTIVE_GLOBAL_CENSUS_UNAVAILABLE");
             for(ProfileTaskPolicy.Root root:global.roots){

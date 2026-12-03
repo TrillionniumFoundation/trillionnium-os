@@ -15,7 +15,8 @@ from verify_runtime import verify_runtime_archive
 from verify_mobimind_runtime import verify_mobimind_runtime,verify_worker_linker_policy
 from verify_ui_venus_runtime import verify_ui_venus_runtime,verify_worker_dynamic
 from verify_vlm_runtime import verify_vlm_runtime,verify_vlm_worker_dynamic
-from verify_mobi047_ubatch128_runtime import verify_mobi047_runtime,verify_mobi047_dynamic
+from android_elf_contract import verify_android_arm64_pie
+from verify_mobi047_les_runtime import verify_mobi047_runtime,verify_mobi047_dynamic
 VARIANT=selected_variant(os.environ)
 CONFIGURATION=build_configuration(ROOT,VARIANT)
 OUT,OUTPUT_MARKER=claim_build_output(ROOT,VARIANT,os.environ)
@@ -92,13 +93,20 @@ libraries.update({name:item['path'] for name,item in ui_venus_expected.items()})
 vlm_directory=os.environ.get('LOCAL_VLM_ANDROID_RUNTIME_DIR')
 if not vlm_directory:
     raise RuntimeError('Set LOCAL_VLM_ANDROID_RUNTIME_DIR to the independently rebuilt current-frame VLM worker')
-vlm_expected=verify_vlm_runtime(ROOT,Path(vlm_directory).expanduser().resolve(strict=True))
+vlm_provenance=os.environ.get('LOCAL_VLM_BUILD_PROVENANCE','historical-private-replay')
+if vlm_provenance=='public-source-build-v1':
+    from vlm_public_provenance import verify_public_vlm_runtime
+    vlm_expected=verify_public_vlm_runtime(ROOT,Path(vlm_directory).expanduser().resolve(strict=True))
+elif vlm_provenance=='historical-private-replay':
+    vlm_expected=verify_vlm_runtime(ROOT,Path(vlm_directory).expanduser().resolve(strict=True))
+else:
+    raise RuntimeError('LOCAL_VLM_BUILD_PROVENANCE must explicitly select historical-private-replay or public-source-build-v1')
 if set(vlm_expected)&set(libraries):
     raise RuntimeError('Current-frame VLM worker must not replace any existing runtime member')
 libraries.update({name:item['path'] for name,item in vlm_expected.items()})
 mobi047_directory=os.environ.get('MOBI047_ANDROID_RUNTIME_DIR')
 if not mobi047_directory:
-    raise RuntimeError('Set MOBI047_ANDROID_RUNTIME_DIR to the independently built Mobi047 output with lib/logs/generated proof')
+    raise RuntimeError('Set MOBI047_ANDROID_RUNTIME_DIR to the exact LES worker package with its original failed build and completed verification')
 mobi047_expected=verify_mobi047_runtime(ROOT,Path(mobi047_directory).expanduser().resolve(strict=True))
 if set(mobi047_expected)&set(libraries):
     raise RuntimeError('Mobi047 private ABI must not replace any existing GenieX/MNN/VLM runtime member')
@@ -270,23 +278,20 @@ if control:
 (REPORT/'apk-manifest.txt').write_text(manifest)
 (REPORT/'apk-signature.txt').write_text(verify)
 elf=run([READELF,'-h','-l','-d',OUT/'libhepta_local_runner.so'])
-if 'DYN (Position-Independent Executable file)' not in elf: raise RuntimeError('runner must be PIE')
+android_pie_proofs={}
+android_pie_proofs['libhepta_local_runner.so']=verify_android_arm64_pie(OUT/'libhepta_local_runner.so')
 (REPORT/'runner-elf.txt').write_text(elf)
 mobi_elf=run([READELF,'-h','-l','-d',libraries['libhepta_mobimind_runner.so']])
-if 'DYN (Position-Independent Executable file)' not in mobi_elf or '/system/bin/linker64' not in mobi_elf:
-    raise RuntimeError('MobiMind runner must be the unchanged Android PIE executable')
+android_pie_proofs['libhepta_mobimind_runner.so']=verify_android_arm64_pie(libraries['libhepta_mobimind_runner.so'])
 (REPORT/'mobimind-runner-elf.txt').write_text(mobi_elf)
 venus_elf=run([READELF,'-h','-l','-d',libraries['libhepta_ui_venus_runner.so']])
-if 'DYN (Position-Independent Executable file)' not in venus_elf or '/system/bin/linker64' not in venus_elf:
-    raise RuntimeError('UI-Venus App runner must be its independently pinned Android PIE')
+android_pie_proofs['libhepta_ui_venus_runner.so']=verify_android_arm64_pie(libraries['libhepta_ui_venus_runner.so'])
 (REPORT/'ui-venus-runner-elf.txt').write_text(venus_elf)
 vlm_elf=run([READELF,'-h','-l','-d',libraries['libhepta_local_vlm_runner.so']])
-if 'DYN (Position-Independent Executable file)' not in vlm_elf or '/system/bin/linker64' not in vlm_elf:
-    raise RuntimeError('Current-frame VLM runner must be its independently pinned Android PIE')
+android_pie_proofs['libhepta_local_vlm_runner.so']=verify_android_arm64_pie(libraries['libhepta_local_vlm_runner.so'])
 (REPORT/'vlm-runner-elf.txt').write_text(vlm_elf)
 mobi047_elf=run([READELF,'-h','-l','-d',libraries['libhepta_mobi047_runner.so']])
-if 'DYN (Position-Independent Executable file)' not in mobi047_elf or '/system/bin/linker64' not in mobi047_elf:
-    raise RuntimeError('Mobi047 App UID runner must be the installed Android PIE executable')
+android_pie_proofs['libhepta_mobi047_runner.so']=verify_android_arm64_pie(libraries['libhepta_mobi047_runner.so'])
 (REPORT/'mobi047-runner-elf.txt').write_text(mobi047_elf)
 with zipfile.ZipFile(APK) as z:
     if len(z.namelist())!=len(set(z.namelist())): raise RuntimeError('Duplicate APK member')
@@ -359,7 +364,8 @@ receipt={'schema':'hepta.local-model.static-acceptance.v3','apk':str(APK),'apk_b
         'shared_model_slot':True,'aggregate_three_session_recovery':True,'private_one_use_request':True,
         'ordinary_app_runtime_qualified':False,'phone_action_dispatch_connected':False,'model_in_apk':False,
         'full_multimodal_input_qualified':False,'no_context_shift_proven':False},
-    'current_frame_vlm_runtime':{'libraries':[{k:v for k,v in item.items() if k!='path'} for item in vlm_expected.values()],
+    'android_pie_structural_proofs':android_pie_proofs,
+    'current_frame_vlm_runtime':{'build_provenance_profile':vlm_provenance,'libraries':[{k:v for k,v in item.items() if k!='path'} for item in vlm_expected.values()],
         'geniex_ui_venus_abi_migrated_consistently':True,'original_mnn_members_unchanged':True,'linker_policy':vlm_linker_policy,
         'installed_runner_is_pie':True,'native_dispatch_available':False,'model_in_apk':False,
         'sdk_cpp_symbol_closure_verified':True,'vendor_opencl_namespace_verified':False,
@@ -371,7 +377,10 @@ receipt={'schema':'hepta.local-model.static-acceptance.v3','apk':str(APK),'apk_b
         'tls_scratch_raii_patch_compiled':True,'native_tool_dispatch_available':False,
         'java_controller_adapter_present':True,'shared_task_external_lease':True,
         'context_tokens':8192,'trained_top_k':8,'expert_bank':256,'cache_slots':8,
-        'experiment_id':'mobi047-ubatch128-cache0-checkpoint0-batch512-bank256-top8-no-prefix-no-spec-v1',
+        'experiment_id':'mobi047-les-w8p4h2-ubatch128-cache0-checkpoint0-batch512-bank256-top8-no-spec-v1',
+        'les_lookahead_prefetch_depth':4,'les_lookahead_horizon':2,'les_expert_ready':True,
+        'les_refresh_enabled':True,'les_phase_reuse':True,'les_prefetch_workers':2,
+        'original_native_compile_version':112,'native_compile_failed_prefix_preserved':True,
         'protocol_schema_prefix':'hepta.mobi047.ubatch128.cache0.checkpoint0','context_checkpoints':0,'prefill_batch':512,'prefill_microbatch':128,'prompt_cache_ram_mib':0,
         'packed_bank_delta_bytes_vs_current256':0,'prefix_cache_enabled':False,'speculative_decoding_enabled':False,
         'minimum_available_admission_bytes':5368709120,'minimum_available_runtime_bytes':1610612736,

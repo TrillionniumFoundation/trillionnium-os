@@ -1,6 +1,6 @@
 # Build the independent local controller
 
-The current manifest declares versionCode **107**, versionName **0.107.0**.
+The current manifest declares versionCode **114**, versionName **0.114.0**.
 This is an independently identified public source review. Compilation, runtime
 assembly, signing, device acceptance and application completion have separate
 evidence requirements.
@@ -8,8 +8,10 @@ evidence requirements.
 ## Source and publication boundary
 
 `SOURCE-MANIFEST.json` lists the exact published members and current production
-inputs. Program files match the frozen 0.107 source. The README and this build
-guide are public delivery documentation. Two historical device inputs remain
+inputs. Application Java and native inference implementations match the frozen
+0.114 source. This candidate adds an explicit public VLM build/provenance profile;
+its build tools, manifests and tests have separate current source identities.
+The README and this guide are public delivery documentation. Two historical device inputs remain
 external:
 
 - `native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json`
@@ -23,8 +25,8 @@ recreate the exact private diagnostic build identity.
 
 The seven reviewed runtime dependency/build lock files are retained unchanged.
 They contain library, source, model or projector identities and provenance;
-they do not contain the binary model or runtime payloads. The new Mobi memory128
-build record and source derivation also retain their actual bytes. Their absolute
+they do not contain the binary model or runtime payloads. The historical Mobi memory128 records and the later LES compilation/completion
+records retain their actual bytes. Their absolute
 build-host and toolchain paths describe that historical compilation and are not
 portable installation instructions or proof that a new machine has those files.
 
@@ -58,7 +60,7 @@ In particular, the original runtime-pin replay requires the omitted d125 input;
 historical E42 bootstrap evidence has its own missing-original boundary.
 Do not delete assertions, repin invented fixtures or describe a selected
 current regression as the original complete suite. No full 185-suite PASS is
-claimed for this public 0.107 source.
+claimed for this public 0.114 source.
 
 ## Android compilation
 
@@ -87,7 +89,7 @@ assembly before they form an installable controller.
 Qualification must name this public manifest and the actual output receipt.
 The private diagnostic SDK/package results have a different input map and cannot
 be used as this checkout's build result. Results retained for earlier public
-0.103 or private 0.107 sources also remain bound to those exact subjects.
+0.103 or private diagnostic sources also remain bound to those exact subjects.
 
 ## Runtime dependencies
 
@@ -109,35 +111,123 @@ retained build or an independently qualified rebuild is required. Different
 bytes require new reviewed pins and qualification.
 
 The current Mobi047 package is qualified by
-`tools/verify_mobi047_ubatch128_runtime.py`. It binds the complete new native
-worker, its actual eight translation units, source derivation, generated files,
-raw build-log identities and all ten unchanged shared libraries. The new protocol
-prefix is `hepta.mobi047.ubatch128.cache0.checkpoint0`; historical prefill512
-receipts retain their original meaning. The profile uses batch 512 / microbatch
-128, context 8,192, bank 256, top-k 8, decode window 8 and prompt cache 0 MiB.
-The 5 GiB startup and 1.5 GiB runtime available-memory thresholds are unchanged.
+`tools/verify_mobi047_les_runtime.py`. Its complete worker is the actual LES
+W8/P4/H2 native component compiled for version 112 and retained byte-for-byte in
+versions 113 and 114. The consumer binds the eight real compilation units, all 55
+compiler dependencies, three separate historical provenance inputs, all 24
+original successful commands and all 13 completed ELF/symbol checks. The original
+build wrapper failed while comparing compiler and provenance inventories; that
+failed record is retained unchanged, followed by its independent completed
+verification. A boolean in a summary is not sufficient.
+
+The portable source evidence under
+`native/runtime-candidates/mobi047/provenance/les-w8p4h2` contains original build
+records, complete raw streams, clang dependency files and source bytes. It
+contains no runtime binaries or model weights. Source lineage is checked by
+exact whole-file inverse and forward reconstruction of the two changed files;
+the old ubatch128 verifier remains unchanged and retains its historical scope.
+All ten native shared libraries and 43 model-file pins remain unchanged.
+
+For this exact qualified package, the worker must be 1,243,472 bytes with SHA256
+`deda9bfde8c17fc002f9b0b4b4174dd89d66bde8e8dfee1772faa38ec8ca922b`.
+Its external runtime directory contains `lib/` with exactly 11 libraries,
+`runtime-dependencies.json`, `VERIFICATION-RESULT.json`, and
+`provenance/FAILED-BUILD-RESULT.json`. A new native build needs a separately
+qualified complete evidence chain; renaming an old worker or changing the Java
+pin does not satisfy this contract.
+
+The native protocol prefix remains `hepta.mobi047.ubatch128.cache0.checkpoint0`.
+The profile uses batch 512 / microbatch 128, context 8,192, bank 256, trained top-k 8,
+decode window 8 and prompt cache 0 MiB. Lookahead prefetch depth 4 and horizon 2,
+expert-ready and refresh are explicit; effective context depth 4 is required.
+No draft model or CPU fallback is added. The 5 GiB startup and 1.5 GiB runtime
+available-memory thresholds remain unchanged.
 
 A successful host build does not measure phone memory savings or execute a model.
 The Mobi worker and the model bundle are separate artifacts. Weights and visual
 projectors are not bundled in the app.
 
-## Current full public assembly blocker
+## Explicit public VLM build and provenance
 
-The unchanged `tools/verify_vlm_runtime.py.load_pins` validates every member of
-`native/vlm-worker/SOURCE.json`. That exact historical source manifest includes
-the omitted d125 device metadata. The normal assembler invokes this verifier.
-Consequently the public tree **cannot currently satisfy full APK assembly**,
-even when the native runtime binaries are available. The historical runtime-pin
-report is separately external and its original replay remains blocked.
+The default historical VLM verifier still validates every member of
+`native/vlm-worker/SOURCE.json`, including the external d125 metadata. Its old
+runtime-pin replay and exact historical receipts are unchanged. It fails when
+that private input is absent.
 
-Resolving this dependency requires a separately reviewed public source/provenance
-mode and fresh actual build receipts. A public regression can use explicitly
-synthetic input under a new identity, but it cannot replace the old phone
-fixture under its original name or SHA. None of the existing verifier checks is
-disabled in this delivery.
+Public builds select `public-source-build-v1` explicitly. The new
+`native/vlm-worker/PUBLIC-BUILD-SOURCE.json` binds the historical source manifest
+and preserves all 50 other exact input files. It classifies only the exact d125
+metadata member as historical replay input. The original `build_android.py` runs
+unchanged in a fresh isolated stage with this public manifest as its recipe.
+It recompiles the C guard and C++ worker, runs all three existing host regressions,
+and verifies the ten fixed SDK libraries, required APIs, ELF dependency closure,
+RUNPATH and target-only SHA2 instructions. The public worker must retain the
+same full artifact hash as the Java and original native pins.
 
-For maintainers who have the complete legitimate inputs, the existing assembly
-interface is:
+The separate public runtime-policy check executes the original C test with an
+explicitly declared stat-structure vector. It does not claim historical phone
+metadata replay. All 17 policy cases and 12 actual filesystem IO cases must run
+on a host whose real uid and gid are both 1000. The test stages unchanged
+production files and derives one test-only temporary-directory string from the
+original C fixture; the complete forward and reverse byte transformation is
+recorded. No production guard is replaced or disabled.
+
+Run that policy check from this exact candidate on the uid/gid 1000 host:
+
+```sh
+python3 -B tools/test_vlm_runtime_policy.py --out /absolute/new/vlm-policy
+```
+
+Transfer the resulting `RESULT.json` unchanged if the Android compiler is on a
+separate host. The public build wrapper validates its complete source closure,
+declared vector, actual IO case set, and qualification ceiling. On the compiler
+host, using the same exact candidate source and cached pinned SDK:
+
+```sh
+python3 -B tools/build_vlm_worker.py \
+  --provenance public-source-build-v1 \
+  --runtime-policy-receipt /absolute/path/to/vlm-policy/RESULT.json \
+  --ndk /absolute/path/to/verified-ndk-r28b \
+  --sdk-libs /absolute/path/to/pinned-geniex-v0.12.0/lib \
+  --output /absolute/new/public-vlm-native-build
+```
+
+The compiler profile remains bound to the existing qualified NDK r28b compiler
+binary and its complete command/ABI contract. A different host compiler is not
+accepted merely because its NDK version string is similar. A fresh build has new
+absolute paths, elapsed time and raw receipt identities; the explicit public
+validator checks those receipts against the fixed source, command, compiler,
+SDK and worker identities and binds every result in `PUBLIC-BUILD-PROOF.json`.
+It does not edit or reuse an old receipt as the fresh compiler result.
+
+The unchanged historical profile is still the default. For public assembly,
+set both values explicitly:
+
+```sh
+export LOCAL_VLM_BUILD_PROVENANCE=public-source-build-v1
+export LOCAL_VLM_ANDROID_RUNTIME_DIR=/absolute/path/to/public-vlm-native-build
+```
+
+There is no missing-file fallback between profiles. A public proof grants no
+phone authorization, performs no model inference and qualifies no ordinary app
+or vendor OpenCL namespace. The original historical replay remains a separate
+private qualification requirement.
+
+The current production validator's acceptance and corruption controls can be
+replayed against the actual native output:
+
+```sh
+python3 -B tools/test_public_vlm_provenance.py \
+  --source /absolute/path/to/this/source \
+  --runtime /absolute/path/to/public-vlm-native-build \
+  --out /absolute/new/public-vlm-host-controls
+```
+
+A complete APK still requires every other pinned runtime package and fresh
+Android compilation below. The existence of this profile alone is not a full
+assembly result; retain the actual compiler and assembler receipts.
+
+With all runtime packages present, the assembly interface is:
 
 ```sh
 export HEPTA_SIGNING_KEY_PATH=/private/path/to/original/hepta-local-debug.jks
@@ -146,7 +236,7 @@ export GENIEX_ANDROID_ARCHIVE=/absolute/path/to/pinned-geniex-v0.12.0.tar.gz
 export MOBIMIND_ANDROID_RUNTIME_DIR=/absolute/path/to/verified-mobimind-r4-runtime
 export UI_VENUS_ANDROID_RUNTIME_DIR=/absolute/path/to/verified-ui-venus-app-native-build
 export LOCAL_VLM_ANDROID_RUNTIME_DIR=/absolute/path/to/verified-current-frame-vlm-worker
-export MOBI047_ANDROID_RUNTIME_DIR=/absolute/path/to/verified-mobi047-ubatch128-runtime
+export MOBI047_ANDROID_RUNTIME_DIR=/absolute/path/to/verified-mobi047-les-w8p4h2-runtime
 export LOCAL_OCR_ANDROID_RUNTIME_DIR=/absolute/path/to/complete-pinned-ocr-runtime-package
 python3 -B assemble_pocket4.py
 ```
@@ -158,7 +248,18 @@ repository.
 
 The assembler checks current source and artifact identity, all runtime receipts
 and library dependencies, manifest permissions, actual version, signature and
-resource alignment. A compiled Java or DEX artifact alone is not full packaging.
+resource alignment. Its five native executable checks parse the actual ELF
+structures: ELF64 little-endian DYN/AArch64, one exact Android linker64
+interpreter, one terminated dynamic table with DF_1_PIE, and a nonzero entry in
+a file-backed executable segment. Bounds and ELF64 address overflow are rejected.
+These checks support the different GNU and LLVM readelf descriptions without
+editing either tool's output or accepting an ordinary non-PIE shared object.
+Readelf remains the independent dependency/diagnostic tool.
+
+The UI-Venus source package also includes its exact 433-byte README required by
+its unchanged DRAFT-MANIFEST. This public document is restored from the original
+native source with its existing SHA; no historical receipt or source pin changes.
+A compiled Java or DEX artifact alone is not full packaging.
 
 ## Device and application acceptance
 

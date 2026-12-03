@@ -57,13 +57,83 @@ final class ProfileRecoveryProcesses {
         return capture(proc,self,new CensusScope(owner,generation,started,deadline));
     }
     private static final class CensusScope {
-        final int ownerUid;final String generation;final long started,deadline;
+        final int ownerUid;final String generation;final long started,deadline;final MobiScope mobi;
         CensusScope(int owner,String generation,long started,long deadline)throws IOException{
+            this(owner,generation,started,deadline,null);
+        }
+        CensusScope(int owner,String generation,long started,long deadline,MobiScope mobi)throws IOException{
             need(owner>=10000&&owner<90000&&ProfileIdentity.uuid(generation)&&started>=0
                     &&started<=Long.MAX_VALUE-ProfilePrelaunchRecovery.LIMIT_MS
                     &&deadline==started+ProfilePrelaunchRecovery.LIMIT_MS,"RECOVERY_CENSUS_SCOPE");
-            ownerUid=owner;this.generation=generation;this.started=started;this.deadline=deadline;
+            ownerUid=owner;this.generation=generation;this.started=started;this.deadline=deadline;this.mobi=mobi;
         }
+    }
+    /** Only the fully validated Mobi Request may activate this extra process scope. */
+    static JSONObject captureMobi(Proc proc,int self,PublicPersonalNotesAbsenceRecovery.Request r)throws Exception{
+        need(r!=null&&r.mobiFixedIntentReplyLost,"RECOVERY_MOBI_REQUEST_REQUIRED");
+        MobiScope mobi=new MobiScope(r);
+        CensusScope scope=new CensusScope(r.ownerUid,r.generation,r.started,r.deadline,mobi);
+        return captureBusiness(proc,self,scope).put("mobi_current_absence",mobi.evidence());
+    }
+    /** Validate the extra current-process proof before the unchanged generic sample checks. */
+    public static JSONObject requireMobiEvidence(JSONObject value,PublicPersonalNotesAbsenceRecovery.Request r)throws Exception{
+        need(value!=null&&r!=null&&r.mobiFixedIntentReplyLost,"RECOVERY_MOBI_REQUEST_REQUIRED");
+        MobiScope scope=new MobiScope(r);
+        JSONObject copy=PublicPersonalNotesAbsenceRecovery.object(value.toString().getBytes(StandardCharsets.UTF_8));
+        Object raw=copy.remove("mobi_current_absence");
+        need(raw instanceof JSONObject,"RECOVERY_MOBI_PROCESS_PROOF_MISSING");JSONObject proof=(JSONObject)raw;
+        ProfilePrelaunchRecovery.keys(proof,"schema","identity_sha256","leader_absent","group_absent","markers_absent");
+        need("hepta.mobi047.current-process-absence.v1".equals(proof.get("schema"))
+                &&scope.identitySha.equals(proof.get("identity_sha256"))
+                &&Boolean.TRUE.equals(proof.get("leader_absent"))&&Boolean.TRUE.equals(proof.get("group_absent"))
+                &&Boolean.TRUE.equals(proof.get("markers_absent")),"RECOVERY_MOBI_PROCESS_PROOF_BINDING");
+        return copy;
+    }
+    private static final class MobiScope {
+        final String identitySha,argvSha;final String[] markers;final long leaderPid,leaderStart,pgid;
+        MobiScope(PublicPersonalNotesAbsenceRecovery.Request r)throws Exception{
+            JSONObject id=r.mobiProcessIdentity();
+            ProfilePrelaunchRecovery.keys(id,"schema","task_id","worker_generation","logical_task_generation","scope_token",
+                    "owner_uid","leader_pid","leader_start_ticks","pgid","worker_argv","worker_launch_sha256","generation_identity_sha256");
+            need("hepta.mobi047.recovery-process-identity.v1".equals(id.get("schema"))&&r.taskId.equals(id.get("task_id"))
+                    &&PublicPersonalNotesAbsenceRecovery.number(id,"owner_uid")==r.ownerUid,"RECOVERY_MOBI_IDENTITY_BINDING");
+            markers=new String[]{id.getString("task_id"),id.getString("worker_generation"),id.getString("logical_task_generation"),id.getString("scope_token")};
+            Set<String> distinct=new HashSet<String>();for(String marker:markers)
+                need(marker.matches("[0-9a-f]{32}")&&distinct.add(marker),"RECOVERY_MOBI_IDENTITY_MARKERS");
+            leaderPid=PublicPersonalNotesAbsenceRecovery.number(id,"leader_pid");leaderStart=PublicPersonalNotesAbsenceRecovery.number(id,"leader_start_ticks");
+            pgid=PublicPersonalNotesAbsenceRecovery.number(id,"pgid");
+            need(leaderPid>1&&leaderPid<=Integer.MAX_VALUE&&leaderStart>0&&pgid==leaderPid,"RECOVERY_MOBI_IDENTITY_PROCESS");
+            need(ProfileIdentity.hash(id.getString("worker_launch_sha256"))&&ProfileIdentity.hash(id.getString("generation_identity_sha256")),"RECOVERY_MOBI_IDENTITY_HASH");
+            org.json.JSONArray argv=id.getJSONArray("worker_argv");need(argv.length()==11,"RECOVERY_MOBI_IDENTITY_ARGV");
+            StringBuilder wire=new StringBuilder();for(int i=0;i<argv.length();i++){
+                String argument=argv.getString(i);need(argument.length()>0&&argument.indexOf('\0')<0,"RECOVERY_MOBI_IDENTITY_ARGV");wire.append(argument).append('\0');
+            }
+            need("--hepta-mobi047-task-v1".equals(argv.getString(1))&&markers[1].equals(argv.getString(3))
+                    &&markers[0].equals(argv.getString(4)),"RECOVERY_MOBI_IDENTITY_ARGV");
+            byte[] bytes=wire.toString().getBytes(StandardCharsets.UTF_8);need(bytes.length<=CMDLINE_MAX,"RECOVERY_MOBI_IDENTITY_ARGV");
+            argvSha=ProfileIdentity.sha(bytes);identitySha=ProfileIdentity.sha(PublicPersonalNotesAbsenceRecovery.canonical(id));
+        }
+        void command(byte[] bytes)throws Exception{
+            // The original generic check has already rejected unknown/truncated command bytes.
+            if(bytes.length==0)return;
+            need(!argvSha.equals(ProfileIdentity.sha(bytes)),"RECOVERY_MOBI_WORKER_ARGV_STILL_VISIBLE");
+            String command=decode(bytes);for(String marker:markers)
+                need(!command.contains(marker),"RECOVERY_MOBI_GENERATION_STILL_VISIBLE");
+        }
+        String kernel(byte[] first,byte[] last,Identity id)throws Exception{
+            need(id.pid!=leaderPid||id.ticks!=leaderStart,"RECOVERY_MOBI_LEADER_STILL_PRESENT");
+            long before=group(first),after=group(last);
+            need(before==after,"RECOVERY_MOBI_GROUP_CHANGED");
+            // A numeric group still present is unknown, including a possibly reused group.
+            need(before!=pgid,"RECOVERY_MOBI_GROUP_STILL_PRESENT");
+            return ":mobi-group="+before+":"+ProfileIdentity.sha(first)+":"+ProfileIdentity.sha(last);
+        }
+        private long group(byte[] bytes)throws Exception{
+            String text=decode(bytes);String[] fields=text.substring(text.lastIndexOf(')')+2).trim().split("\\s+");
+            long value=decimal(fields[2]);need(value<=Integer.MAX_VALUE,"RECOVERY_MOBI_GROUP_RANGE");return value;
+        }
+        JSONObject evidence()throws Exception{return new JSONObject().put("schema","hepta.mobi047.current-process-absence.v1")
+                .put("identity_sha256",identitySha).put("leader_absent",true).put("group_absent",true).put("markers_absent",true);}
     }
     private static JSONObject capture(Proc proc,int self,CensusScope request)throws Exception{
         long begun=proc.now();SelfPin selfPin=new SelfPin();
@@ -127,7 +197,9 @@ final class ProfileRecoveryProcesses {
                 emptyUnknown=command!=null&&command.length==0&&(before.flags&PF_KTHREAD)==0;
                 if(!emptyUnknown){
                     // Positive broker/generation evidence and every other command error are terminal.
-                    checkCommand(command,before.flags,request.generation);cmdSha=ProfileIdentity.sha(command);
+                    checkCommand(command,before.flags,request.generation);
+                    if(request.mobi!=null)request.mobi.command(command);
+                    cmdSha=ProfileIdentity.sha(command);
                 }
             }
             byte[] afterStat=proc.read(pid,"stat",STAT_MAX),afterStatus=proc.read(pid,"status",STATUS_MAX);
@@ -136,6 +208,7 @@ final class ProfileRecoveryProcesses {
             need(before.same(after),"RECOVERY_PROC_IDENTITY_CHANGED");
             Directory last=proc.directory(pid);
             need(first.same(last),"RECOVERY_PROC_IDENTITY_CHANGED");
+            String mobiKernel=request.mobi==null?"":request.mobi.kernel(beforeStat,afterStat,before);
             if(emptyUnknown){
                 String proved=presentDefunct(beforeStat,beforeStatus,command,afterStat,afterStatus,pid);
                 if(proved!=null){
@@ -143,7 +216,7 @@ final class ProfileRecoveryProcesses {
                     cmdSha=proved;emptyUnknown=false;presentDefunct=true;
                 }
             }
-            if(!emptyUnknown)return new VerifiedRow(first,before,cmdSha,before.inspect(request.ownerUid),presentDefunct);
+            if(!emptyUnknown)return new VerifiedRow(first,before,cmdSha+mobiKernel,before.inspect(request.ownerUid),presentDefunct);
             // An unresolved empty command still requires a new complete row with
             // the same directory/start/UID identity. No absence is inferred.
             pinnedDirectory=first;pinnedIdentity=before;check(proc,request);
@@ -159,7 +232,9 @@ final class ProfileRecoveryProcesses {
     // Within one census, reconcile only native-confirmed exit. Every PID in its final
     // listing has a double-read identity and a directory pin checked against that listing.
     static JSONObject captureBusiness(Proc proc,int self,int owner,String generation,long started,long deadline)throws Exception{
-        CensusScope request=new CensusScope(owner,generation,started,deadline);
+        return captureBusiness(proc,self,new CensusScope(owner,generation,started,deadline));
+    }
+    private static JSONObject captureBusiness(Proc proc,int self,CensusScope request)throws Exception{
         long begun=proc.now();SelfPin selfPin=new SelfPin();
         TreeMap<Integer,VerifiedRow> rows=new TreeMap<Integer,VerifiedRow>();
         Set<Integer> vanished=new HashSet<Integer>();

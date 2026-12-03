@@ -119,9 +119,17 @@ final class NativeCalendarDateProtocol implements AutoCloseable {
                 +comma()+field("screen_sha256",value(e.pngSha256))+comma()+field("visible_days","visible-days")+" ws "+literal("}");
         StringBuilder grammar=new StringBuilder("root ::= ws read-days ws\nread-days ::= ").append(head);
         grammar.append("\nvisible-days ::= ").append(literal("\""));
-        for(int i=0;i<rows;i++){if(i>0)grammar.append(" ").append(literal(";"));grammar.append(" week-row");}
-        grammar.append(" ").append(literal("\"")).append("\nweek-row ::= day");
-        for(int i=1;i<7;i++)grammar.append(" ").append(literal(",")).append(" day");
+        for(int row=0;row<rows;row++){
+            if(row>0)grammar.append(" ").append(literal(";"));grammar.append(" week-row-").append(row);
+        }
+        grammar.append(" ").append(literal("\""));
+        for(int row=0;row<rows;row++){
+            grammar.append("\nweek-row-").append(row).append(" ::=");
+            for(int column=0;column<7;column++){
+                if(column>0)grammar.append(" ").append(literal(","));
+                grammar.append(" ").append(e.projection.uniformEmptySlot(row*7+column)?literal("0"):"day");
+            }
+        }
         return grammar.append("\nday ::= \"0\" | [1-9] | \"1\" [0-9] | \"2\" [0-9] | \"3\" [01]")
                 .append("\nreason-string ::= ").append(value("读取日期")).append("\nws ::= \"\"\n").toString();
     }

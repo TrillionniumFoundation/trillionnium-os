@@ -1,0 +1,233 @@
+package org.trillionnium.hepta.background;
+
+import java.util.Collections;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.LongSupplier;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** Same-read classification only. No historical recovery receipt is a new
+ * launch permission. A full target Recent is preserved as history; it is never
+ * adopted, removed, resumed, or excluded from the normal original-ID guards. */
+final class PublicDormantRecentRead implements AutoCloseable {
+    final ProfileTarget target;
+    final ProfileTaskPolicy.Snapshot live;
+    PublicOwnGroupPhysicalFence.OwnedPair pair;
+    private final BackgroundOwnedSingleTask.Task root,leaf;
+    private final ProfilePermissionTransient.Proof permission;
+    private final boolean scopeOnly,initializationProbe,physicalInitialization;
+    private ProfileTaskPolicy.Snapshot scoped;
+    private final String raw;
+    private final Thread thread=Thread.currentThread();
+    private final int display;
+    private final long started,deadline;
+    private final LongSupplier clock;
+    private PublicOwnGroupPhysicalFence.RecentCensus census;
+    private final Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> dormant=
+            new LinkedHashMap<Integer,PublicOwnGroupPhysicalFence.RecentRecord>();
+    private boolean closed,claimed;
+
+    static PublicDormantRecentRead read(String raw,ProfileTaskPolicy.Recents.Observation parsed,
+            ProfileTarget target,ProfileTaskPolicy.Snapshot live,
+            BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+            ProfilePermissionTransient.Proof permission,int display,
+            long started,long deadline,LongSupplier clock)throws Exception{
+        return read(raw,parsed,target,live,root,leaf,permission,display,started,deadline,clock,false);
+    }
+    static PublicDormantRecentRead read(String raw,ProfileTaskPolicy.Recents.Observation parsed,
+            ProfileTarget target,ProfileTaskPolicy.Snapshot live,
+            BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+            ProfilePermissionTransient.Proof permission,int display,
+            long started,long deadline,LongSupplier clock,boolean initializationProbe)throws Exception{
+        PublicDormantRecentRead read=new PublicDormantRecentRead(raw,target,live,root,leaf,
+                permission,display,started,deadline,clock,false,initializationProbe,false);
+        try{
+            need(parsed!=null,"DORMANT_RECENT_MEMBERSHIP_REQUIRED");
+            read.census=PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,read);
+            read.finish();read.requireFresh();return read;
+        }catch(Exception error){read.close();throw error;}
+    }
+    static PublicDormantRecentRead readPhysical(String raw,ProfileTaskPolicy.Recents.Observation parsed,
+            ProfileTarget target,ProfileTaskPolicy.Snapshot live,
+            BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+            ProfilePermissionTransient.Proof permission,int display,long started,long deadline,LongSupplier clock)throws Exception{
+        PublicDormantRecentRead read=new PublicDormantRecentRead(raw,target,live,root,leaf,permission,display,
+                started,deadline,clock,false,true,true);
+        try{
+            need(parsed!=null,"DORMANT_RECENT_MEMBERSHIP_REQUIRED");
+            read.census=PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,read);
+            read.finish();read.requireFresh();return read;
+        }catch(Exception error){read.close();throw error;}
+    }
+    /** Scope-only parsing never exempts a selected target or supplies a normal
+     * history read. All selected live tasks remain in the returned global tree;
+     * requireDedicatedEmpty/requireOnlyOwned still decides admission. */
+    static ProfileTaskPolicy.Snapshot physicalScope(String raw,ProfileTarget target,
+            ProfileTaskPolicy.Snapshot live,long started,long deadline,LongSupplier clock)throws Exception{
+        try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw);
+                PublicDormantRecentRead read=new PublicDormantRecentRead(raw,target,live,null,null,null,
+                        -1,started,deadline,clock,true,false,false)){
+            read.census=PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,read);
+            read.finish();read.requireFresh();return read.scoped;
+        }
+    }
+    private PublicDormantRecentRead(String raw,ProfileTarget target,ProfileTaskPolicy.Snapshot live,
+            BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+            ProfilePermissionTransient.Proof permission,int display,
+            long started,long deadline,LongSupplier clock,boolean scopeOnly,boolean initializationProbe,boolean physicalInitialization)throws Exception{
+        need(raw!=null&&target!=null&&live!=null&&clock!=null
+                &&target.profile.userId==10&&target.profile.parentUserId==0
+                &&started>=0&&deadline>started&&(display==-1||display>1),"DORMANT_RECENT_READ_SCOPE");
+        this.raw=raw;this.target=target;this.live=live;this.display=display;
+        this.root=root;this.leaf=leaf;this.permission=permission;
+        this.scopeOnly=scopeOnly;this.initializationProbe=initializationProbe;this.physicalInitialization=physicalInitialization;
+        this.started=started;this.deadline=deadline;this.clock=clock;requireFresh();
+        need(!scopeOnly||root==null&&leaf==null&&permission==null&&!initializationProbe&&!physicalInitialization,
+                "DORMANT_RECENT_SCOPE_ONLY_HAS_OWNER");
+    }
+    private void finish()throws Exception{
+        need(census!=null&&census.rawSha256.equals(ProfileIdentity.sha(raw)),"DORMANT_RECENT_CENSUS_BINDING");
+        scoped=live.forCurrentTargetPhysical(target,census);
+        if(!scopeOnly){
+            boolean leafLive=leaf!=null&&live.allIds.contains(leaf.id);
+            if(leafLive){
+                need(root!=null&&display>1,"DORMANT_RECENT_UNBOUND_LEAF");
+                pair=physicalInitialization?PublicOwnGroupPhysicalFence.ownedInitializationPair(
+                        target,scoped,root,leaf,display,permission,clock.getAsLong())
+                        :initializationProbe?PublicOwnGroupPhysicalFence.ownedInitializationHistoryPair(
+                        target,scoped,root,leaf,display,permission,clock.getAsLong())
+                        :PublicOwnGroupPhysicalFence.ownedPair(target,scoped,root,leaf,display,permission,clock.getAsLong());
+            }else{
+                need(permission==null,"DORMANT_RECENT_UNBOUND_PERMISSION");
+                scoped.requireDedicatedEmpty(target);
+                ProfileTaskPolicy.Root currentRoot=null;
+                for(ProfileTaskPolicy.Root value:live.roots)if(value.display==display){
+                    need(currentRoot==null&&root!=null&&value.id==root.id,"DORMANT_RECENT_FOREIGN_ROOT_ON_DISPLAY");
+                    currentRoot=value;
+                }
+                if(currentRoot!=null){
+                    need(root.token!=null&&root.user==0&&root.parent==-1&&root.display==display
+                            &&currentRoot.user==0&&currentRoot.activities==0&&!currentRoot.visible
+                            &&currentRoot.base==null&&currentRoot.top==null,"DORMANT_RECENT_CURRENT_ROOT_NOT_EMPTY");
+                    scoped.requireOnlyOwned(target,display,root.id,-1);
+                }else if(root!=null)need(!live.allIds.contains(root.id),"DORMANT_RECENT_ROOT_RELOCATED");
+            }
+        }
+        requireCensus();
+    }
+    /** A selected row may be tentatively parsed, but no census leaves this
+     * object until finish() runs every original complete pair/global check. */
+    void requireOmittedRow(PublicOwnGroupPhysicalFence.RecentRecord row){
+        requireFresh();
+        if(scopeOnly&&live.allIds.contains(row.task)){requireScopeLiveRow(row);return;}
+        if(!scopeOnly&&leaf!=null&&row.task==leaf.id&&live.allIds.contains(leaf.id))return;
+        requireDormant(row);
+    }
+    private void requireScopeLiveRow(PublicOwnGroupPhysicalFence.RecentRecord row){
+        need(scopeOnly&&selects(row)&&live.allIds.contains(row.task),"DORMANT_RECENT_SCOPE_LIVE_BINDING");
+        ProfileTaskPolicy.Leaf current=live.leaves.get(row.task);
+        need(current!=null&&current.user==row.user&&current.display==row.display&&current.parent==row.root
+                &&ProfileTargetForeground.matchesName(current.name,row)
+                &&!ProfileTargetForeground.activities(row).isEmpty(),"DORMANT_RECENT_SCOPE_LIVE_JOIN");
+    }
+    void requireFresh(){
+        need(Thread.currentThread()==thread&&!closed,"DORMANT_RECENT_READ_RETIRED");
+        long now=clock.getAsLong();
+        need(now>=started&&now-started<1500&&now<deadline,"DORMANT_RECENT_READ_STALE");
+    }
+    boolean selects(PublicOwnGroupPhysicalFence.RecentRecord row){
+        requireFresh();return row.user==target.profile.userId&&row.uid==target.fullUid;
+    }
+    void requireDormant(PublicOwnGroupPhysicalFence.RecentRecord row){
+        requireFresh();
+        need(row!=null&&row.task>0&&row.root==row.task&&selects(row)&&row.display>1
+                &&row.display!=display&&!live.allIds.contains(row.task)
+                &&row.token!=null&&row.token.matches("[0-9a-f]{1,32}")
+                &&target.component.equals(row.base)&&target.component.equals(row.activity)
+                &&"18000000".equals(row.flags)&&"[]".equals(row.activityRecords)
+                &&!row.visible&&!row.hasTask,"DORMANT_RECENT_FULL_CURRENT_IDENTITY");
+        need(row.affinity.startsWith(target.fullUid+":")
+                &&row.affinity.substring(String.valueOf(target.fullUid).length()+1).matches("[A-Za-z0-9_.$]+")
+                &&row.affinity.equals(one("^    affinity=([^\\r\\n]+)$",row.rawBody))
+                &&"1".equals(one("^    autoRemoveRecents=(?:true|false) isPersistable=(?:true|false) activityType=([0-9]+)$",row.rawBody))
+                &&"false".equals(one("^    hasChildPipActivity=(true|false)$",row.rawBody))
+                &&"false".equals(one("^    isPerceptible=(true|false)$",row.rawBody))
+                &&!Pattern.compile("(?m)^    mRootProcess=").matcher(row.rawBody).find(),"DORMANT_RECENT_ACTIVITY_NOT_DETACHED");
+        PublicOwnGroupPhysicalFence.RecentRecord previous=dormant.get(row.task);
+        need(previous==null||previous.identity.equals(row.identity)&&previous.rawBody.equals(row.rawBody),
+                "DORMANT_RECENT_CURRENT_ROW_CHANGED");
+        for(PublicOwnGroupPhysicalFence.RecentRecord other:dormant.values())
+            need(other.task==row.task||!other.token.equals(row.token),"DORMANT_RECENT_TOKEN_REUSED");
+        need(previous!=null||dormant.size()<ProfileTaskPolicy.MAX_LEAVES,"DORMANT_RECENT_CENSUS_BOUND");
+        dormant.put(row.task,row);
+    }
+    private void requireCensus(){
+        need(census!=null&&census.rawSha256.equals(ProfileIdentity.sha(raw)),"DORMANT_RECENT_CENSUS_BINDING");
+        for(PublicOwnGroupPhysicalFence.RecentRecord row:census.records.values())if(selects(row)){
+            if(scopeOnly&&live.allIds.contains(row.task)){requireScopeLiveRow(row);}
+            else if(pair!=null&&row.task==pair.leaf.id){
+                PublicOwnGroupPhysicalFence.requireCurrentOwnedRecent(row,pair);
+            }else requireDormant(row);
+        }
+        for(Map.Entry<Integer,String> h:census.hiddenLabels.entrySet())if(!census.records.containsKey(h.getKey())){
+            Matcher m=Pattern.compile("(?:^| )A=([0-9]+):([^ }]+)").matcher(h.getValue());
+            need(m.find(),"DORMANT_RECENT_HIDDEN_USER_UNKNOWN");String uidText=m.group(1);
+            need(!m.find()&&uidText.length()<=10,"DORMANT_RECENT_HIDDEN_UID_AMBIGUOUS");
+            long uid=Long.parseLong(uidText);
+            need(uid<=Integer.MAX_VALUE&&uid/100000!=target.profile.userId&&uid!=target.fullUid,
+                    "DORMANT_RECENT_UNRESOLVED_PROFILE_LABEL");
+        }
+    }
+    PublicOwnGroupPhysicalFence.RecentCensus claim(String currentRaw,ProfileTarget currentTarget,
+            ProfileTaskPolicy.Snapshot currentLive)throws Exception{
+        requireFresh();
+        need(!scopeOnly&&!claimed&&census!=null&&raw==currentRaw&&target.same(currentTarget)&&live==currentLive,
+                "DORMANT_RECENT_READ_REPLAY_OR_REBOUND");
+        claimed=true;return census;
+    }
+    Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> dormantRecords(){
+        requireFresh();need(claimed&&!scopeOnly,"DORMANT_RECENT_READ_NOT_CLAIMED");
+        return Collections.unmodifiableMap(new LinkedHashMap<Integer,PublicOwnGroupPhysicalFence.RecentRecord>(dormant));
+    }
+    ProfileTaskPolicy.Snapshot scopedLive(){requireFresh();need(scoped!=null,"DORMANT_RECENT_UNFINISHED");return scoped;}
+    void requirePhysicalHistoryAbsent(java.util.Set<Integer> attached){
+        requireFresh();need(claimed&&!scopeOnly&&attached!=null,"DORMANT_RECENT_PHYSICAL_READ_UNBOUND");
+        for(int id:dormant.keySet())need(!attached.contains(id),"DORMANT_RECENT_ATTACHED_IN_PHYSICAL_READ");
+    }
+    boolean classifies(PublicOwnGroupPhysicalFence.RecentRecord row){
+        requireFresh();PublicOwnGroupPhysicalFence.RecentRecord observed=row==null?null:dormant.get(row.task);
+        return claimed&&observed!=null&&Objects.equals(row.identity,observed.identity)&&Objects.equals(row.rawBody,observed.rawBody)
+                &&!row.visible&&!row.hasTask;
+    }
+    Map<String,Object> evidence(){
+        requireFresh();need(claimed&&census!=null,"DORMANT_RECENT_READ_NOT_CLAIMED");
+        Map<String,Object> out=new LinkedHashMap<String,Object>();
+        out.put("schema","hepta.current-target-dormant-recent.draft.v1");
+        out.put("target_sha256",target.sha256);out.put("user_id",target.profile.userId);out.put("full_uid",target.fullUid);
+        out.put("census_sha256",census.rawSha256);out.put("read_started_elapsed_ms",started);
+        out.put("normal_operation_deadline_elapsed_ms",deadline);out.put("dormant_count",dormant.size());
+        List<Map<String,Object>> records=new ArrayList<Map<String,Object>>();
+        for(PublicOwnGroupPhysicalFence.RecentRecord row:dormant.values()){
+            Map<String,Object> record=new LinkedHashMap<String,Object>();
+            record.put("task_id",row.task);record.put("task_dump_token",row.token);
+            record.put("last_display_id",row.display);record.put("raw_body_sha256",ProfileIdentity.sha(row.rawBody));
+            records.add(Collections.unmodifiableMap(record));
+        }
+        out.put("dormant_records",Collections.unmodifiableList(records));
+        out.put("history_excluded",false);out.put("task_adoption_or_removal_authority",false);
+        out.put("same_app_launch_admitted",false);out.put("historical_receipt_used_as_authority",false);
+        out.put("old_cleanup_known_changed",false);out.put("atomic_new_instance_guaranteed",false);
+        return Collections.unmodifiableMap(out);
+    }
+    @Override public void close(){closed=true;}
+    private static String one(String regex,String value){
+        Matcher scan=Pattern.compile(regex,Pattern.MULTILINE).matcher(value);
+        need(scan.find(),"DORMANT_RECENT_FIELD_MISSING");String out=scan.group(1);
+        need(!scan.find(),"DORMANT_RECENT_FIELD_DUPLICATE");return out;
+    }
+    private static void need(boolean value,String code){if(!value)throw new IllegalArgumentException(code);}
+}

@@ -1,22 +1,9 @@
 {
-  "base_commit": "dc56d7eb255954efccb54bacfe83d9bd1aa25e8e",
-  "candidate_status": "PUBLIC_SOURCE_REVIEW_107",
-  "evidence_note": "Qualification requires separate exact-current public source receipts. Historical and private diagnostic evidence is not inherited.",
-  "excluded_frozen_production_inputs": [
-    {
-      "bytes": 5948,
-      "path": "native/vlm-worker/provenance/RUNTIME-PINS-HOST-R1.json",
-      "reason": "Private historical device fixture or its original stat replay; retained externally without replacement.",
-      "sha256": "9f3c33ea3d1a3cef103bfb96d465a6e2cb08c5e84c8e60132379ccc9c8c74d97"
-    },
-    {
-      "bytes": 2333,
-      "path": "native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json",
-      "reason": "Private historical device fixture or its original stat replay; retained externally without replacement.",
-      "sha256": "7f652795640171ade2d057c84759948cf4cb1cd7e87079834dee1fb75c5c164e"
-    }
-  ],
-  "file_count": 3150,
+  "application_algorithm_files_exact_frozen114": 393,
+  "assembly_qualification": "separate_exact_current_public_sdk_and_assembly_receipts_required",
+  "candidate_status": "PUBLIC_SOURCE_REVIEW_114",
+  "current_mobi_component": "les-w8p4h2-exact112-completed",
+  "file_count": 3259,
   "files": [
     {
       "bytes": 100,
@@ -36,7 +23,7 @@
     {
       "bytes": 2953,
       "path": "AndroidManifest.xml",
-      "sha256": "578f81c5463644676c288712c83f11db2b74774fdeec2852d00d171c85a8c68d"
+      "sha256": "cda9718357c6e62998d55967b0fb5808b19022403ca6cfe5b1193c38597f6873"
     },
     {
       "bytes": 12777,
@@ -194,9 +181,9 @@
       "sha256": "9d496c5d908a1177b2b7792a7d244b6c4765e1b891ad5339c98f5f9fc5daf501"
     },
     {
-      "bytes": 9134,
+      "bytes": 14599,
       "path": "PUBLIC-BUILD.md",
-      "sha256": "141bb005f3e2b65b644fd357890a0de6820330a826df55c49810e1da0f337d6b"
+      "sha256": "fac6150c675b5d095470909f13adf2ccaa514c160aa8e147e9d36c8589086058"
     },
     {
       "bytes": 11903,
@@ -204,9 +191,9 @@
       "sha256": "ebe41cf6de0cc441f0d848149825a46aadd747553a32ef5fadd11d6ba5827434"
     },
     {
-      "bytes": 43585,
+      "bytes": 43534,
       "path": "README.md",
-      "sha256": "58e85364aa221c51ec1b981113c2075608a8fdb5794d71f86391c9451ce9bfa7"
+      "sha256": "b1ad75ea297310868f42ebbe07a0b1174c7a4e107a48810fff8b3b51751d1a30"
     },
     {
       "bytes": 7347,
@@ -224,9 +211,9 @@
       "sha256": "140ec917c9b468c63940d78278e6a8dc9e78ee604c0fb11c7db2da538d822711"
     },
     {
-      "bytes": 28624,
+      "bytes": 29241,
       "path": "assemble_pocket4.py",
-      "sha256": "8d4ebcdfb566599182e75e67255e2ffc32594aa6abd0178900dfdd096a1222b1"
+      "sha256": "0252611523ec55f87935dfd26038b323d01c1d84bdc8c363e5f02478e9ffcdd3"
     },
     {
       "bytes": 16583,
@@ -2574,6 +2561,16 @@
       "sha256": "fa8c93f30ea6622aa3d70efe88a497bcdf84b1c039bf59d3e5f9662fd3308fbe"
     },
     {
+      "bytes": 1696,
+      "path": "host-evidence/code5-r1/grammar-recognition.stderr",
+      "sha256": "eaa0f0277950d88598e26dec6bbd3f92a199b87aaddcda43ea4374ca6adb5e26"
+    },
+    {
+      "bytes": 0,
+      "path": "host-evidence/code5-r1/grammar-recognition.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
       "bytes": 3187,
       "path": "host-evidence/code5-r1/grammar/all.gbnf",
       "sha256": "eb3a4ab7b3289e4742555499dd26e1998b7d03872db2cbb91d093201409790fb"
@@ -2612,16 +2609,6 @@
       "bytes": 1882,
       "path": "host-evidence/code5-r1/grammar/system.gbnf",
       "sha256": "5e844f20ef35b582bc40acd3557ebad7058267aad54d1bd12579a4158ec9e87e"
-    },
-    {
-      "bytes": 1696,
-      "path": "host-evidence/code5-r1/grammar-recognition.stderr",
-      "sha256": "eaa0f0277950d88598e26dec6bbd3f92a199b87aaddcda43ea4374ca6adb5e26"
-    },
-    {
-      "bytes": 0,
-      "path": "host-evidence/code5-r1/grammar-recognition.stdout",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
@@ -4904,6 +4891,11 @@
       "sha256": "258eacb93198b308dc0041dddab9023bbed35fe6d00eccb2ce94e7639d6ed244"
     },
     {
+      "bytes": 2468,
+      "path": "native/local-vlm-public-runtime-pins.json",
+      "sha256": "d099265e70693b578493668e490ab87cfca9c66a936e81881f7fe5729458db85"
+    },
+    {
       "bytes": 7227,
       "path": "native/local-vlm-runtime-pins.json",
       "sha256": "2f2b1b2088d4df2f41a7a6afce20f9bae24d28c0b25f5bce26aab3244fb091cb"
@@ -5084,14 +5076,19 @@
       "sha256": "36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791"
     },
     {
-      "bytes": 16023,
+      "bytes": 16950,
       "path": "native/runtime-candidates/mobi047/controller-runtime.cpp",
-      "sha256": "84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98"
+      "sha256": "c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59"
     },
     {
       "bytes": 2414,
       "path": "native/runtime-candidates/mobi047/controller-runtime.h",
       "sha256": "e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936"
+    },
+    {
+      "bytes": 4425,
+      "path": "native/runtime-candidates/mobi047/les-w8p4h2-source.json",
+      "sha256": "94f422a1d44c082856a0c9fbd7be988f7cc5dbd0620d85d5f503494d21945c14"
     },
     {
       "bytes": 7916,
@@ -5102,6 +5099,11 @@
       "bytes": 26408,
       "path": "native/runtime-candidates/mobi047/mobi-worker.cpp",
       "sha256": "d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67"
+    },
+    {
+      "bytes": 5347,
+      "path": "native/runtime-candidates/mobi047/model-pins.h",
+      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
     },
     {
       "bytes": 15863,
@@ -5117,11 +5119,6 @@
       "bytes": 15628,
       "path": "native/runtime-candidates/mobi047/model-pins/download-plan.json",
       "sha256": "51e3f5a548c7914b795233cc07b28ab2b32434a37e7415f58752282830e9a02f"
-    },
-    {
-      "bytes": 5347,
-      "path": "native/runtime-candidates/mobi047/model-pins.h",
-      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
     },
     {
       "bytes": 7032,
@@ -5177,6 +5174,471 @@
       "bytes": 25697,
       "path": "native/runtime-candidates/mobi047/provenance/PREFILL-HOST-R2.json",
       "sha256": "f684dffb8d4eddd17fcc3c2ebae5c4714fd409893be023d3674e860e05d655d1"
+    },
+    {
+      "bytes": 73870,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/TRANSFER-MANIFEST.json",
+      "sha256": "9a9211452f1e1f4fbae8f69683515d5b952a24931f87ffd0e17c9ab9bc09d89f"
+    },
+    {
+      "bytes": 2528,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/00eb2a139e38f502e1562cfd5284a9747b335dd686904b9da5e17b7b461f835c",
+      "sha256": "00eb2a139e38f502e1562cfd5284a9747b335dd686904b9da5e17b7b461f835c"
+    },
+    {
+      "bytes": 4344,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/01cb844928f9367c0858c37f3eda3db53183ff7d5c37c2a704390763fc92a896",
+      "sha256": "01cb844928f9367c0858c37f3eda3db53183ff7d5c37c2a704390763fc92a896"
+    },
+    {
+      "bytes": 3778,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/023724518dcfdc8e2f3d45959f049168f3e0b1ca50ebe980179357d6cb7d261e",
+      "sha256": "023724518dcfdc8e2f3d45959f049168f3e0b1ca50ebe980179357d6cb7d261e"
+    },
+    {
+      "bytes": 36777,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce",
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "bytes": 16757,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/0b3bbac75acd58454b1c47cc29bcf56571135658ef08d1db00218229d2b8adca",
+      "sha256": "0b3bbac75acd58454b1c47cc29bcf56571135658ef08d1db00218229d2b8adca"
+    },
+    {
+      "bytes": 3038,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/165983c51e70d03baecf0f7f5d7a295b35d61aeeb2ae964ffa6b7b83a57fb2da",
+      "sha256": "165983c51e70d03baecf0f7f5d7a295b35d61aeeb2ae964ffa6b7b83a57fb2da"
+    },
+    {
+      "bytes": 29632,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/1690f51b5948e72270016a2e087c56b572dcd925db2f15ab3264f606ce650b3c",
+      "sha256": "1690f51b5948e72270016a2e087c56b572dcd925db2f15ab3264f606ce650b3c"
+    },
+    {
+      "bytes": 4069,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/16d5e32f66ebe860667ce0f0968ad9dda34f29eca37bb5af05b79efd03a97962",
+      "sha256": "16d5e32f66ebe860667ce0f0968ad9dda34f29eca37bb5af05b79efd03a97962"
+    },
+    {
+      "bytes": 7696,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/1aafe97e576ea38c0da57517fb2492955d0b69c1a799842481fc069d6d9d28ef",
+      "sha256": "1aafe97e576ea38c0da57517fb2492955d0b69c1a799842481fc069d6d9d28ef"
+    },
+    {
+      "bytes": 15289,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/1d2d9098ec54bbca998ff30b0634e13347cf87acb21e84b7f6a135bdde191dc1",
+      "sha256": "1d2d9098ec54bbca998ff30b0634e13347cf87acb21e84b7f6a135bdde191dc1"
+    },
+    {
+      "bytes": 3999,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/1ead37b581a9ef922f5eac3168b74f2fe19619c3eb6676dc716c610dcecfe018",
+      "sha256": "1ead37b581a9ef922f5eac3168b74f2fe19619c3eb6676dc716c610dcecfe018"
+    },
+    {
+      "bytes": 109090,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/2917a613a9f814480e0f7f16d48a4da15d8e43728b7a9ef7b28a6d655b44161a",
+      "sha256": "2917a613a9f814480e0f7f16d48a4da15d8e43728b7a9ef7b28a6d655b44161a"
+    },
+    {
+      "bytes": 353,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/2d2a9243a571e0b8c77d1b6dd850de0478e1c9209973180e8450a75b0e3bd29f",
+      "sha256": "2d2a9243a571e0b8c77d1b6dd850de0478e1c9209973180e8450a75b0e3bd29f"
+    },
+    {
+      "bytes": 11162,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/2ddb276a5bece743433160ad863279473431c9d4c171d468bf860a3cda3fbf3f",
+      "sha256": "2ddb276a5bece743433160ad863279473431c9d4c171d468bf860a3cda3fbf3f"
+    },
+    {
+      "bytes": 63201,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/30cb9c68186b0cf554a19d2cba21c4c25bd36e1bb793658b62696b182086c9f5",
+      "sha256": "30cb9c68186b0cf554a19d2cba21c4c25bd36e1bb793658b62696b182086c9f5"
+    },
+    {
+      "bytes": 64369,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/327cc9ea6cd4ed9b409ce36fb3db83de63b7b5606b470ee12e0abebbf3721976",
+      "sha256": "327cc9ea6cd4ed9b409ce36fb3db83de63b7b5606b470ee12e0abebbf3721976"
+    },
+    {
+      "bytes": 14040,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2",
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "bytes": 3132,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791",
+      "sha256": "36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791"
+    },
+    {
+      "bytes": 26702,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3ab6474fbbbe3b120a99b332d0cdb1c1b26ce64892d91fb103513ffaabd331ff",
+      "sha256": "3ab6474fbbbe3b120a99b332d0cdb1c1b26ce64892d91fb103513ffaabd331ff"
+    },
+    {
+      "bytes": 8884,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32",
+      "sha256": "3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32"
+    },
+    {
+      "bytes": 4287,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3c907e3298340e956620fb2c173b6f709fdf75aa19d26283a448d4e614ee21ee",
+      "sha256": "3c907e3298340e956620fb2c173b6f709fdf75aa19d26283a448d4e614ee21ee"
+    },
+    {
+      "bytes": 983,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba",
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    {
+      "bytes": 111243,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3d674f0154c49f543131188fe2ebd75d7b649c26035e28063fd3aecf5ec68ded",
+      "sha256": "3d674f0154c49f543131188fe2ebd75d7b649c26035e28063fd3aecf5ec68ded"
+    },
+    {
+      "bytes": 2611,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3ed3c810bd493b406867035ace854a91e728ea4baea86054c94438a5945d70e5",
+      "sha256": "3ed3c810bd493b406867035ace854a91e728ea4baea86054c94438a5945d70e5"
+    },
+    {
+      "bytes": 5150,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4",
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    {
+      "bytes": 2531,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/40b3022ca624456c2b2fe74fca5d6799ee6627ca88579d9e3331610ab4c3a8a9",
+      "sha256": "40b3022ca624456c2b2fe74fca5d6799ee6627ca88579d9e3331610ab4c3a8a9"
+    },
+    {
+      "bytes": 906,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/4372b4df8c73566790549cac0da35ceddfd7020d160c6835816eecd411255461",
+      "sha256": "4372b4df8c73566790549cac0da35ceddfd7020d160c6835816eecd411255461"
+    },
+    {
+      "bytes": 84209,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/470579d9a4b6b1e8dd6dd393333fc9b02fac0d743749c2550d8abb8755c2d0ed",
+      "sha256": "470579d9a4b6b1e8dd6dd393333fc9b02fac0d743749c2550d8abb8755c2d0ed"
+    },
+    {
+      "bytes": 1763,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/4cbff76daf9c9e23da83310cf1b667b710777f074598277222e4650e055c8bd7",
+      "sha256": "4cbff76daf9c9e23da83310cf1b667b710777f074598277222e4650e055c8bd7"
+    },
+    {
+      "bytes": 56959,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/4f826ddb722af1e91266b64a5c415739007926337f5203dd125202ec6e81662b",
+      "sha256": "4f826ddb722af1e91266b64a5c415739007926337f5203dd125202ec6e81662b"
+    },
+    {
+      "bytes": 7259,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/522782921280bc74b20b6bb0b58f11fbdd1de575de4a540c4c7744967e46ac44",
+      "sha256": "522782921280bc74b20b6bb0b58f11fbdd1de575de4a540c4c7744967e46ac44"
+    },
+    {
+      "bytes": 3066,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/5436029f16d17fe0c07b8dca4058266f9555b0034d77c22f7745e87d256f1ec1",
+      "sha256": "5436029f16d17fe0c07b8dca4058266f9555b0034d77c22f7745e87d256f1ec1"
+    },
+    {
+      "bytes": 218933,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/55d405818d666faa21f1129e567c80305733ba7b4d6c7a12f13f09b24b19dceb",
+      "sha256": "55d405818d666faa21f1129e567c80305733ba7b4d6c7a12f13f09b24b19dceb"
+    },
+    {
+      "bytes": 12878,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/57f595aa0a206c4dec9a84b90a3416028a242da4dd8f219afc0859a6ccb7efe7",
+      "sha256": "57f595aa0a206c4dec9a84b90a3416028a242da4dd8f219afc0859a6ccb7efe7"
+    },
+    {
+      "bytes": 16458,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/5fe0db85d8a4e5673ec07e6512f66ffb518cf2e1c5349faac22c0775280ee5f9",
+      "sha256": "5fe0db85d8a4e5673ec07e6512f66ffb518cf2e1c5349faac22c0775280ee5f9"
+    },
+    {
+      "bytes": 5154,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/61ae8bc57a7a551bdfb294a23a0ef8b5ba8e3cf4d695389f0f0797e2d7689781",
+      "sha256": "61ae8bc57a7a551bdfb294a23a0ef8b5ba8e3cf4d695389f0f0797e2d7689781"
+    },
+    {
+      "bytes": 533,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316",
+      "sha256": "6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316"
+    },
+    {
+      "bytes": 5364,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/63c39377ee79c585a6237b812b4a1f9226d8eae016cb29a124b736e645f7d4b6",
+      "sha256": "63c39377ee79c585a6237b812b4a1f9226d8eae016cb29a124b736e645f7d4b6"
+    },
+    {
+      "bytes": 3850,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/67ad63b44e8dae862edf781589d491dd849c5afa438a34d446f09d598d2efc92",
+      "sha256": "67ad63b44e8dae862edf781589d491dd849c5afa438a34d446f09d598d2efc92"
+    },
+    {
+      "bytes": 592901,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/6c2bf4b8bf2a92980efc82a69fecf1e31bfe1f94c06e7e939be969b4382a0151",
+      "sha256": "6c2bf4b8bf2a92980efc82a69fecf1e31bfe1f94c06e7e939be969b4382a0151"
+    },
+    {
+      "bytes": 4537,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/7c5962054bde8bcba728b45b9c9083bbe9f49e9ac25c3a490c09e1c404a6a4ad",
+      "sha256": "7c5962054bde8bcba728b45b9c9083bbe9f49e9ac25c3a490c09e1c404a6a4ad"
+    },
+    {
+      "bytes": 890,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/82a60ee72259d32744fe178f61be766ddaaac7fe74123cb447604459cb8d38fd",
+      "sha256": "82a60ee72259d32744fe178f61be766ddaaac7fe74123cb447604459cb8d38fd"
+    },
+    {
+      "bytes": 4095,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/8471fb2b57e7ad3525bb893b0f0e948e39c53cb41dd402d2722af474318d3e1b",
+      "sha256": "8471fb2b57e7ad3525bb893b0f0e948e39c53cb41dd402d2722af474318d3e1b"
+    },
+    {
+      "bytes": 16023,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98",
+      "sha256": "84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98"
+    },
+    {
+      "bytes": 55929,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/885fa4e6fca167a7c78033c57c9341f16b9ede52716da1f92a429f952157c41d",
+      "sha256": "885fa4e6fca167a7c78033c57c9341f16b9ede52716da1f92a429f952157c41d"
+    },
+    {
+      "bytes": 5347,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f",
+      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
+    },
+    {
+      "bytes": 17930,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/91e0e83f5298ec7a9b91bc55f1246fdc4eea8098c5ef53e2161f46ef1b4d649d",
+      "sha256": "91e0e83f5298ec7a9b91bc55f1246fdc4eea8098c5ef53e2161f46ef1b4d649d"
+    },
+    {
+      "bytes": 2096,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92",
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "bytes": 5354,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/93aecd72cc952fab08f657aa2a70e9f58421672b19d3179f8bdf555e683a1cc7",
+      "sha256": "93aecd72cc952fab08f657aa2a70e9f58421672b19d3179f8bdf555e683a1cc7"
+    },
+    {
+      "bytes": 1078,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "bytes": 39633,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/95b7217c7b1864f0db2a2ca0d7a784931fc7f2edd479afbbb06ed775aacbbc4c",
+      "sha256": "95b7217c7b1864f0db2a2ca0d7a784931fc7f2edd479afbbb06ed775aacbbc4c"
+    },
+    {
+      "bytes": 5451,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/95eb47f70865e2358b8d03d4dfd7f6d1b54965b1652f5fce5d2bb20b87a88508",
+      "sha256": "95eb47f70865e2358b8d03d4dfd7f6d1b54965b1652f5fce5d2bb20b87a88508"
+    },
+    {
+      "bytes": 25884,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/9e01e3c7a2d953ac5d96629c5fbae25454525cb77cfa612f802d3dc1682efa5d",
+      "sha256": "9e01e3c7a2d953ac5d96629c5fbae25454525cb77cfa612f802d3dc1682efa5d"
+    },
+    {
+      "bytes": 737,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/a0a79b4c22f4e73cca9eeeb89b093bd31387c5548086201c419e13df7db1bb69",
+      "sha256": "a0a79b4c22f4e73cca9eeeb89b093bd31387c5548086201c419e13df7db1bb69"
+    },
+    {
+      "bytes": 226,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/a255949ff4f726bef2dc3464188ad05a8af4465689a0939503940066eefbb393",
+      "sha256": "a255949ff4f726bef2dc3464188ad05a8af4465689a0939503940066eefbb393"
+    },
+    {
+      "bytes": 13763,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/a6c718f2f332ea0d9d9a3b0b671bb120ec9942535009794ed11d354bae79a257",
+      "sha256": "a6c718f2f332ea0d9d9a3b0b671bb120ec9942535009794ed11d354bae79a257"
+    },
+    {
+      "bytes": 953436,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    {
+      "bytes": 3489,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/ac3646ae2174c10579ca5e9e6b8c8d366f7763c95faf406d0725007dff1f28a5",
+      "sha256": "ac3646ae2174c10579ca5e9e6b8c8d366f7763c95faf406d0725007dff1f28a5"
+    },
+    {
+      "bytes": 4267,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/aef82a7a80ee68c0cc54b1b6d4be4a18821212932108bd46210e97bedec666f8",
+      "sha256": "aef82a7a80ee68c0cc54b1b6d4be4a18821212932108bd46210e97bedec666f8"
+    },
+    {
+      "bytes": 7702,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b152c2ee15f4894463080aaf39407d078e96efd86e388088090806cc1286b73d",
+      "sha256": "b152c2ee15f4894463080aaf39407d078e96efd86e388088090806cc1286b73d"
+    },
+    {
+      "bytes": 5228,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b214db9571c57877e82e0039266ab17aa6033bbc24e986ec88035f20b752be3f",
+      "sha256": "b214db9571c57877e82e0039266ab17aa6033bbc24e986ec88035f20b752be3f"
+    },
+    {
+      "bytes": 1132,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b2c413a19142f3447f658d12b7d1ce586974deaec36b71112a392c0345db4b33",
+      "sha256": "b2c413a19142f3447f658d12b7d1ce586974deaec36b71112a392c0345db4b33"
+    },
+    {
+      "bytes": 4529,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b5cbc1513e58f6ee0a6af71750ed28bc4d8f6a54f3e7fc911355680b40ba7f81",
+      "sha256": "b5cbc1513e58f6ee0a6af71750ed28bc4d8f6a54f3e7fc911355680b40ba7f81"
+    },
+    {
+      "bytes": 7208,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a",
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    {
+      "bytes": 3001,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b9d8ef174a2601a6f9b920aac3827f77a8d630d3c31a71a340969bab13dab288",
+      "sha256": "b9d8ef174a2601a6f9b920aac3827f77a8d630d3c31a71a340969bab13dab288"
+    },
+    {
+      "bytes": 4073,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b9ff999d002c152fde677020475bdffbc036cb6a639ad421310533be957644bc",
+      "sha256": "b9ff999d002c152fde677020475bdffbc036cb6a639ad421310533be957644bc"
+    },
+    {
+      "bytes": 13551,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/ba92ff90b21488b002d6d8d92a1d94abc5c39bc388d738939b3e4b32aabcb120",
+      "sha256": "ba92ff90b21488b002d6d8d92a1d94abc5c39bc388d738939b3e4b32aabcb120"
+    },
+    {
+      "bytes": 4120,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/bd765196c7e51a5b58206560fe574d825f1706f003b8a056070165d470d8ff11",
+      "sha256": "bd765196c7e51a5b58206560fe574d825f1706f003b8a056070165d470d8ff11"
+    },
+    {
+      "bytes": 19527,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/be6572602d0795e545ae5bf8c4871663c7d2acb7105234d80b0e2e72658e05e8",
+      "sha256": "be6572602d0795e545ae5bf8c4871663c7d2acb7105234d80b0e2e72658e05e8"
+    },
+    {
+      "bytes": 3950,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/bed9ee3abf336df54addb5eb6b9d56623491a9193ac6e3f46169303e0ef1861f",
+      "sha256": "bed9ee3abf336df54addb5eb6b9d56623491a9193ac6e3f46169303e0ef1861f"
+    },
+    {
+      "bytes": 2610,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/c3a870356a73a7acc95e3d2d66fab18696c806c15c32e215e29a278106d9405c",
+      "sha256": "c3a870356a73a7acc95e3d2d66fab18696c806c15c32e215e29a278106d9405c"
+    },
+    {
+      "bytes": 900,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/c48fd31095d2403a3bf7cbe98333ba0e61a398ee6e83b56f9d8b7237143b9877",
+      "sha256": "c48fd31095d2403a3bf7cbe98333ba0e61a398ee6e83b56f9d8b7237143b9877"
+    },
+    {
+      "bytes": 16950,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59",
+      "sha256": "c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59"
+    },
+    {
+      "bytes": 5583,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/cd065a0799ffc9a8adcb96f5188f77aec139e2520cb76316bf091ca289bb5bcb",
+      "sha256": "cd065a0799ffc9a8adcb96f5188f77aec139e2520cb76316bf091ca289bb5bcb"
+    },
+    {
+      "bytes": 4834,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/cd0bf7680e6f4478d8aadda20c5346709c9aab16ad5daf25215a86df75c48ec7",
+      "sha256": "cd0bf7680e6f4478d8aadda20c5346709c9aab16ad5daf25215a86df75c48ec7"
+    },
+    {
+      "bytes": 3689,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d",
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "bytes": 84972,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d275a2af5a0bea6f416fdee12d8722de24d1bc4518905bdf60c520c5877afb6a",
+      "sha256": "d275a2af5a0bea6f416fdee12d8722de24d1bc4518905bdf60c520c5877afb6a"
+    },
+    {
+      "bytes": 26408,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67",
+      "sha256": "d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67"
+    },
+    {
+      "bytes": 60193,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d47a36fbbf2325749a3f05e6cc0e83de7f4e644cdbfdf40ea198cb6547695d4b",
+      "sha256": "d47a36fbbf2325749a3f05e6cc0e83de7f4e644cdbfdf40ea198cb6547695d4b"
+    },
+    {
+      "bytes": 3381,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d55b140415eaa67c3a037b4417e022d2a0fa6974dfd26479e796241a5194ac7b",
+      "sha256": "d55b140415eaa67c3a037b4417e022d2a0fa6974dfd26479e796241a5194ac7b"
+    },
+    {
+      "bytes": 1434,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d6925f39089f10db6ec889caef0461e9b6f942b944c44191db801fc7ed43568c",
+      "sha256": "d6925f39089f10db6ec889caef0461e9b6f942b944c44191db801fc7ed43568c"
+    },
+    {
+      "bytes": 8085,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446",
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    {
+      "bytes": 10643,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e0142475ef167335e77f9d27f00e55116f161a3b5d3e7472e9b52e56e362eb67",
+      "sha256": "e0142475ef167335e77f9d27f00e55116f161a3b5d3e7472e9b52e56e362eb67"
+    },
+    {
+      "bytes": 17207,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e3a7333ee02aede060823d0444a25f762f05c540310bed1894863b5a97ab8aa2",
+      "sha256": "e3a7333ee02aede060823d0444a25f762f05c540310bed1894863b5a97ab8aa2"
+    },
+    {
+      "bytes": 0,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2786,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e5b42a39db77e33f054190f5dad098810299442b6d8d5782c44db9cc0ea5aaa2",
+      "sha256": "e5b42a39db77e33f054190f5dad098810299442b6d8d5782c44db9cc0ea5aaa2"
+    },
+    {
+      "bytes": 2414,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936",
+      "sha256": "e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936"
+    },
+    {
+      "bytes": 137831,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/ec1ed897fb0953d3b62c5f731e4ec43a902c0a7789374c76f5ad3b8b5b43df8c",
+      "sha256": "ec1ed897fb0953d3b62c5f731e4ec43a902c0a7789374c76f5ad3b8b5b43df8c"
+    },
+    {
+      "bytes": 21214,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/f2066100fad6e2785b135f6e21492184e30defc4c9e2a0b08c7036afb72aa05d",
+      "sha256": "f2066100fad6e2785b135f6e21492184e30defc4c9e2a0b08c7036afb72aa05d"
+    },
+    {
+      "bytes": 10980,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/f2327191b4b8fd812c6b7d98d882c34063354519f9d4bf2ab03f601c94babd27",
+      "sha256": "f2327191b4b8fd812c6b7d98d882c34063354519f9d4bf2ab03f601c94babd27"
+    },
+    {
+      "bytes": 1165,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/f81671e2f817abd15be13ececcfddeccbb1e36b79837504da37574141b029db0",
+      "sha256": "f81671e2f817abd15be13ececcfddeccbb1e36b79837504da37574141b029db0"
+    },
+    {
+      "bytes": 6656,
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/fb6aa70cbece087f37ab4685c182b287c53be54f785f981b9db9d30d2d028b37",
+      "sha256": "fb6aa70cbece087f37ab4685c182b287c53be54f785f981b9db9d30d2d028b37"
     },
     {
       "bytes": 64369,
@@ -7099,6 +7561,11 @@
       "sha256": "5781b694525aa263b831906a87023e4bbf323096233684376883593b9284b105"
     },
     {
+      "bytes": 433,
+      "path": "native/ui-venus012-worker/README.md",
+      "sha256": "1adb421b28d5cfab7978da1dee734caf37bd74c19326414373514af3145e1949"
+    },
+    {
       "bytes": 765,
       "path": "native/ui-venus012-worker/SOURCE-BOUNDARY.json",
       "sha256": "085691620279f28bc19bd61b2330bbf2a03a4ad491168e5b0bb1fbab67b4e45b"
@@ -7302,6 +7769,11 @@
       "bytes": 11453,
       "path": "native/vlm-worker/PROTOCOL.md",
       "sha256": "75af717eb17ca62af80f097ea5f6cb6743532d2e8323461d42ddc8794359b7c0"
+    },
+    {
+      "bytes": 10430,
+      "path": "native/vlm-worker/PUBLIC-BUILD-SOURCE.json",
+      "sha256": "c3f04d818e6880a500b9b5b15cf58cf70cb002a90abd774755834b0634f56975"
     },
     {
       "bytes": 10042,
@@ -7954,6 +8426,11 @@
       "sha256": "50d0b9a73b4c2e08f0ce0dd5df953637bd69eb519bce0dcd4e5b9001fddfef14"
     },
     {
+      "bytes": 3066,
+      "path": "provenance/mobimind-worker-r4-build.json",
+      "sha256": "86c25f372be4b47ce1b6563919434a035f5fd171a8a993e09ac08d7fba0bbbab"
+    },
+    {
       "bytes": 1257,
       "path": "provenance/mobimind-worker-r4/CMakeLists.txt",
       "sha256": "25260a2133c91a849287e8b09211ead6524e0f56e9ba1685af1a3be1011a197f"
@@ -8062,11 +8539,6 @@
       "bytes": 3372,
       "path": "provenance/mobimind-worker-r4/tests/util_contract.cpp",
       "sha256": "bd2ac495f8dc7c5188dee6bbae71446b57e90edc054ce5ab8f5a0708037a1b3f"
-    },
-    {
-      "bytes": 3066,
-      "path": "provenance/mobimind-worker-r4-build.json",
-      "sha256": "86c25f372be4b47ce1b6563919434a035f5fd171a8a993e09ac08d7fba0bbbab"
     },
     {
       "bytes": 607,
@@ -8369,9 +8841,9 @@
       "sha256": "c77cef46cececa13757a439048c55262c81f18479822c306d042d95dd5ad3cff"
     },
     {
-      "bytes": 215937,
+      "bytes": 217410,
       "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
-      "sha256": "c8db1c84b33e3d0e930a2927f38d41593f7d16492715a5db7cd368d171fd7012"
+      "sha256": "d1c22daa3301764cb926253ad6b79d1882d37a365cd81b376bec7ef97efff156"
     },
     {
       "bytes": 25279,
@@ -8439,6 +8911,11 @@
       "sha256": "fee03ea52f86f426e525f43956bbd1443d8a8313829e7324b0a9c841d694fe7b"
     },
     {
+      "bytes": 6964,
+      "path": "src/org/trillionnium/hepta/background/PreservedTargetRecents.java",
+      "sha256": "87c3a8b210e45744feb4660c4e145765c991c755dd5d432f4ae43b8681de1eb7"
+    },
+    {
       "bytes": 11482,
       "path": "src/org/trillionnium/hepta/background/ProfileBackDiagnostics.java",
       "sha256": "11caa99303a5b9b82cb8b966c14a443130bcf9ac86e56d36fb5eb3dde2283113"
@@ -8464,9 +8941,9 @@
       "sha256": "d33c2ebddc6fbd442509af461971226c1520769c197900908cf687c7211666bd"
     },
     {
-      "bytes": 106770,
+      "bytes": 111660,
       "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
-      "sha256": "9f9fe0ba968fa67efb419fe42f9e147ac6e90f23af43aab1ac788e3bd1cdabc4"
+      "sha256": "b4643263a3af261cfad08f6fc54d7d6574ddc6206b92ca07a8fe393cb6a452f4"
     },
     {
       "bytes": 24663,
@@ -8509,9 +8986,9 @@
       "sha256": "d276645f797b4f6c9a2f1aed1fc5f6b18c0dea5dc0083ed411b1f67a7fe99014"
     },
     {
-      "bytes": 21880,
+      "bytes": 28254,
       "path": "src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java",
-      "sha256": "ce8bd32b4afbb7a4e988789b0c94e75ff126b02af2b0368143938b7aa97755ca"
+      "sha256": "5fb94c6b9634e097d5d23e57ccf1084bbb87d4a21105c4df18b182f9b3dbdc58"
     },
     {
       "bytes": 6967,
@@ -8519,19 +8996,24 @@
       "sha256": "bede30bf52d3f0c7636c67dbf414d9f59a05dbf8b096949830469a07ee97a085"
     },
     {
-      "bytes": 15205,
+      "bytes": 15460,
       "path": "src/org/trillionnium/hepta/background/ProfileTargetForeground.java",
-      "sha256": "963cc734fd9c7a6476bf9c0dec3cdd6b8031a1040cc16eac6207e76c321dbe2e"
+      "sha256": "959e29a6b2f89344645d29da7d088af51c0654af7cc800034eafb2403c8eca01"
     },
     {
-      "bytes": 11451,
+      "bytes": 11674,
       "path": "src/org/trillionnium/hepta/background/ProfileTaskPlatform.java",
-      "sha256": "4b75f0ce4d41d9d4a8199876327c4562d779398d07831fb818950fd2dbfc9ccb"
+      "sha256": "557ac5ce7e8038880d9ff1fb44866b34e9d1dadc9791fe268b49086287a61518"
     },
     {
-      "bytes": 18305,
+      "bytes": 18882,
       "path": "src/org/trillionnium/hepta/background/ProfileTaskPolicy.java",
-      "sha256": "1c71664becba6fc8b2a740fbb0479eefd01882bda5086174c634b36dff39ff4b"
+      "sha256": "9a9afc4bff4df7232942b4428ca5b740bfe591e84a8c46b16d0e0302a6a8d0b5"
+    },
+    {
+      "bytes": 15587,
+      "path": "src/org/trillionnium/hepta/background/PublicDormantRecentRead.java",
+      "sha256": "b783460d840f9eba62f8255bf268a7e94070ec20cfeb5f380f400a4820d35b1e"
     },
     {
       "bytes": 1107,
@@ -8544,14 +9026,14 @@
       "sha256": "ac2ad6cfe0b9229bcc4c8b4f3281855d099187569f72d0bb83660353a1ccb4b3"
     },
     {
-      "bytes": 82129,
+      "bytes": 86111,
       "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
-      "sha256": "bb6f266ab0f19f1bce0c8d3053854bf45a465c256b97de3c0f2fd3dd575a5f86"
+      "sha256": "ff6927c42de29338611b9940d25153a3efbac45804f08b2d63a0605b3ff26b73"
     },
     {
-      "bytes": 19922,
+      "bytes": 20565,
       "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
-      "sha256": "e4dfaf376760b01db405412a35a4e4fbf74e9208480d75b840179b9ffba8d23c"
+      "sha256": "5ad5319c1ac71705a6d5b1cdd3af67f530246b8c74f93ce87ed1d2b687001afa"
     },
     {
       "bytes": 18987,
@@ -8579,19 +9061,19 @@
       "sha256": "878ef7a5662d54e2ac3f92889b5870c46f9d145ed868e76fdf3e4a38bb84c247"
     },
     {
-      "bytes": 16422,
+      "bytes": 16540,
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesAbsenceMain.java",
-      "sha256": "db8371471e52fb3fbdf20c7fb48bdf441f410bc6c8ddd40afebf3337cea93ac3"
+      "sha256": "78a3b2ea26e63a4359f508909ffa15fa5c8bec5382af3493d24db7218b021814"
     },
     {
-      "bytes": 246559,
+      "bytes": 278246,
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesAbsenceRecovery.java",
-      "sha256": "0a0dc99f9c5b7a8fc4befdb9ac2707b88ef2cf805063fdc60faec8faee832f5b"
+      "sha256": "6a90eefa57004c7eddd4b6079a7b7555d35289c2a1386fdf504c437c198432af"
     },
     {
-      "bytes": 36850,
+      "bytes": 37528,
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesCustody.java",
-      "sha256": "329361e4284527f78ab41c4f25d7907b63ad03dc3a91e4e3f8327d255229e69d"
+      "sha256": "b772aed076494fd29a6b8628d28ac0d779f5bcc8298d9e0299e29acc6acd6519"
     },
     {
       "bytes": 13325,
@@ -8599,9 +9081,9 @@
       "sha256": "2ae56ac9bdd45aecf1b125efb6dc86fa19dc747cd855deae63e82c54a27a2bcc"
     },
     {
-      "bytes": 32652,
+      "bytes": 37957,
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesReader.java",
-      "sha256": "bd9654436a5669410a68974b3915734774978b9d0500c452187815042f13e545"
+      "sha256": "e045e895b523ebee22874d03e844a04a975ba887dad578051b13228372a4951a"
     },
     {
       "bytes": 42481,
@@ -8619,19 +9101,19 @@
       "sha256": "dce20a2737c360dd666e2ada81b2aef721effedef0a84cba2e4a8f57af9218eb"
     },
     {
-      "bytes": 175211,
+      "bytes": 182249,
       "path": "src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java",
-      "sha256": "67c297c6715aa8ccca5c2524faf9b5c17c83f95a25e424fefbbd0a7783b821d6"
+      "sha256": "da9d5e4ac2075b6a8904f19ee907087b8a0e9c2ce28414e60f83a6b418109bc8"
     },
     {
-      "bytes": 29081,
+      "bytes": 29373,
       "path": "src/org/trillionnium/hepta/background/PublicProfileBusinessRecoveryMain.java",
-      "sha256": "b74962667d435fd0dcbd29838a2210a4590fa9087349d2cb23399e1e97966ccb"
+      "sha256": "90b8301ceea3c6bd56f7315fdf9d59880ea0ffb013160e4dbace7ade3ee5d281"
     },
     {
-      "bytes": 72240,
+      "bytes": 88566,
       "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
-      "sha256": "5e4b94ee2b03d475d3a14ec5e5d885e2584a9bcd06d1805fb6b90c8ded0bf799"
+      "sha256": "e74f7dc777c316b81f5f5f90f6b9ca86bb217c07820e7d7f508b1e38a0dd3340"
     },
     {
       "bytes": 15561,
@@ -8644,19 +9126,24 @@
       "sha256": "117ee8588c76b45cb1b92aec6f709d609bbf4a0177697a1c453e4f293df71be9"
     },
     {
-      "bytes": 18640,
+      "bytes": 32832,
       "path": "src/org/trillionnium/hepta/background/RetainedLiveRecovery.java",
-      "sha256": "9dd8cdf8c42f6a37545335bfb802ae8cd989a7dfefe1b20c0cd2d475825a8454"
+      "sha256": "d0ebaa991a60e1c73befa790f07548bca9d05f5cab090dbc53a11ec4bd8914f3"
     },
     {
-      "bytes": 3400,
+      "bytes": 14405,
+      "path": "src/org/trillionnium/hepta/background/RetainedPreparationPresentationOrigin.java",
+      "sha256": "7924f89d6165f765403684c39d76c93dd493db606e038f3630ddf94fb1c9cabf"
+    },
+    {
+      "bytes": 3695,
       "path": "src/org/trillionnium/hepta/background/RetainedProfileCleanupAttempt.java",
-      "sha256": "65ccee294d0a861690e4f4cf5a1c74fdf5d76eade3f374c192322ec4689fa216"
+      "sha256": "e3922ccffc21c6a970134a473acf1b8eab3716a87ea6f20ceb6dc7c440d6dc06"
     },
     {
-      "bytes": 6444,
+      "bytes": 8868,
       "path": "src/org/trillionnium/hepta/background/RetainedRecentIdentity.java",
-      "sha256": "42b4b3696f280ae06012cb5bb7dec673ded41e99bce0d341aed7661e0fda3c0b"
+      "sha256": "7d34bb1470bd7079199ba714c223faa9459be6c2f4554407545d45b7168239cf"
     },
     {
       "bytes": 16482,
@@ -8724,9 +9211,9 @@
       "sha256": "d35e4e2ec7d9daed58e45151fcbb6bd2e859ca070ba43fb7dc4fea201d8ba410"
     },
     {
-      "bytes": 175314,
+      "bytes": 176247,
       "path": "src/org/trillionnium/hepta/local/BackgroundSession.java",
-      "sha256": "d35a116e0d5a5f9bd70b35d4fb3bbda527e3e80542e1013b08ce1cf51f418796"
+      "sha256": "6e38a3358efb9e66b745e772ccc27953e3b6237c09a971cf1afccfc69d254ba8"
     },
     {
       "bytes": 11556,
@@ -8784,9 +9271,9 @@
       "sha256": "27c88417bbfffc9b67d7a0a4cef896c1499b56fadb326e4985c84f5dd2cb0ef8"
     },
     {
-      "bytes": 52020,
+      "bytes": 57157,
       "path": "src/org/trillionnium/hepta/local/DecisionGrammar.java",
-      "sha256": "f1bf65a19c4442c0b00efa093bc7dcf12778d43ac961c9403d745dc40433b709"
+      "sha256": "0b4037ecec9fb4730506de9ce9ac7324818116da9668a7467ea7a7438a9d9cf5"
     },
     {
       "bytes": 904,
@@ -8864,9 +9351,9 @@
       "sha256": "f33b33df2c6beed803512724012fed543c4ce8eb092217b9709fbf21fb5eab46"
     },
     {
-      "bytes": 366138,
+      "bytes": 368592,
       "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
-      "sha256": "8ca7f5a81e68e72762462a4bea1fba0e950f4dafa1f2c81e62863c294acc2ee0"
+      "sha256": "1ecf657e8bba5bf8a2b31822ede84bbe5aa2d7d6349853eeec40eee509098207"
     },
     {
       "bytes": 64537,
@@ -8904,6 +9391,11 @@
       "sha256": "6550b95459e56a427b85317b85b1766e0881a6aba3dcd336ef28bdb15bbb2118"
     },
     {
+      "bytes": 26222,
+      "path": "src/org/trillionnium/hepta/local/Mobi047DrainedRecoveryProof.java",
+      "sha256": "adf6670af8db13bcda71c48c3af6ecaf9544e6b9234a5b5ac1ee5d88bd4f0c4b"
+    },
+    {
       "bytes": 44289,
       "path": "src/org/trillionnium/hepta/local/Mobi047InferenceAdapter.java",
       "sha256": "b901f9eea23a5117bfa0c5ec9c20ea96ac57dd10fc4336e9e11d4e606aa9b11d"
@@ -8911,12 +9403,12 @@
     {
       "bytes": 8884,
       "path": "src/org/trillionnium/hepta/local/Mobi047Pins.java",
-      "sha256": "3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32"
+      "sha256": "572db98ba4b8b0ce4c8a77636e05101016e6944d8aee0ff84d71576c2479c011"
     },
     {
-      "bytes": 13190,
+      "bytes": 13384,
       "path": "src/org/trillionnium/hepta/local/Mobi047ProcessSession.java",
-      "sha256": "f486e443f258865dee9d23f540b4b2a6fa8908957d367237c618858a7c660328"
+      "sha256": "616ef2252f1dea1dc54fcc8ca43e85de0b8690fd3aa07b6ed8ea926ad4462af7"
     },
     {
       "bytes": 15174,
@@ -8942,6 +9434,11 @@
       "bytes": 2764,
       "path": "src/org/trillionnium/hepta/local/MobiMindSessionContract.java",
       "sha256": "dfc7e7ffec3ac928ba9f22246fc9c09d3c5956e788e62554c83cda1c788bb250"
+    },
+    {
+      "bytes": 13671,
+      "path": "src/org/trillionnium/hepta/local/MobiNotesCreatePrompt.java",
+      "sha256": "33b1668cc491ea157b4707c8187bb8eb8b063631d265e54ff393ae637b399aa5"
     },
     {
       "bytes": 3170,
@@ -8984,9 +9481,9 @@
       "sha256": "e7a74e228d6509f22cc49a7a892d707662c5850571ba8ac33f1b887dee269cfd"
     },
     {
-      "bytes": 238845,
+      "bytes": 239091,
       "path": "src/org/trillionnium/hepta/local/NativeAppSession.java",
-      "sha256": "6e234b84ffd039a1a6d4830d941cccc2591141a7b5aa7590f2764ca1c2079fba"
+      "sha256": "80b20cd5d78ea65cbd324e1bb438f296081e75b3809db6109539f6ce39189157"
     },
     {
       "bytes": 3094,
@@ -9009,14 +9506,14 @@
       "sha256": "eb1bf97303ab03e5273d1eb9b4944acad2333e0256236506a4df10bdc5c01f8f"
     },
     {
-      "bytes": 21282,
+      "bytes": 24700,
       "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
-      "sha256": "aa6466eaf545aeb4d0bee10b2013d00917e3a643f25b896e11a0b2574e615180"
+      "sha256": "c6b1e9ebe073aac08ce62c3a14633136e2c41bc8227fbb346d69c4cf07aee3ed"
     },
     {
-      "bytes": 10876,
+      "bytes": 11165,
       "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProtocol.java",
-      "sha256": "0e5d9eed9f48daf387744e736b906aceff06f899df50ea9c0c628de908d4fdaf"
+      "sha256": "eff821f994e404c558129c6cdbba618ccae9843e5e6f10218d28303da076e666"
     },
     {
       "bytes": 2675,
@@ -9134,9 +9631,9 @@
       "sha256": "e684c9a53f25176b687333d49144a33ced4020cb1190b455f59f4c929527552a"
     },
     {
-      "bytes": 7628,
+      "bytes": 7883,
       "path": "src/org/trillionnium/hepta/local/ObservationStabilityGate.java",
-      "sha256": "ce638ca7df2a3ddc2bb31a2f4475c106c63fa3f7b8ed863e09786882cd52d633"
+      "sha256": "3057cc9424accf0c0c5aa757fd195a1c36bf7ef8d15dbb4049e3103d6ac51a08"
     },
     {
       "bytes": 1258,
@@ -9264,14 +9761,14 @@
       "sha256": "7fc0549f7fccf5516386b6b5c0f2dac1fcaf7b3effa419cb3c88b594fe49d688"
     },
     {
-      "bytes": 47894,
+      "bytes": 58851,
       "path": "src/org/trillionnium/hepta/local/PublicPersonalNotesRecoveryClient.java",
-      "sha256": "d80c2e7c725980b07e5ae6f2a425f5f914cc8c3db7a4c5d8dc6ec55a009df0de"
+      "sha256": "86ef8d11aa47f66679dc50bff80eec59c3d2294b7c45cb9cc9c2b3e0c895c3c2"
     },
     {
-      "bytes": 49868,
+      "bytes": 49866,
       "path": "src/org/trillionnium/hepta/local/PublicProfileBusinessRecoveryClient.java",
-      "sha256": "c8a4a9ffebfe21ce70c89f89e705e3ac2f5d7d9934f8765a692c744dfdf1e841"
+      "sha256": "91f03885c0e1af9200221bab56db52b58f792c61da49505f50390ff83dd6423c"
     },
     {
       "bytes": 18666,
@@ -9334,9 +9831,9 @@
       "sha256": "aa827865a773217eafda71046420cbaf704787b1280b3dcf0cd1af78649b2dbc"
     },
     {
-      "bytes": 21129,
+      "bytes": 21127,
       "path": "src/org/trillionnium/hepta/local/RetainedProfileCleanupClient.java",
-      "sha256": "e91a4338cf53037a36120a75e595fe3403f8d640bd7bf60ae96b3ff83cac80a9"
+      "sha256": "67f05954cc27aea5b33906b9e8aaf916a049bd37b194b49c93be95fea03a252e"
     },
     {
       "bytes": 26869,
@@ -9734,9 +10231,9 @@
       "sha256": "97482f715d03465736fee47f8f1b996c12bf3e8213e3cf44a5626beb2dec610f"
     },
     {
-      "bytes": 11527,
+      "bytes": 11648,
       "path": "tests/ObservationStabilityHostTest.java",
-      "sha256": "bc3ef8018feb66653c8e8020989a6e4c09924d845b75a297b55ec2df412f0e61"
+      "sha256": "2a597c00e0036fab1c83e9e8f5787e6ca021687a45fac948c2e43fb8aec1baee"
     },
     {
       "bytes": 9255,
@@ -10194,6 +10691,16 @@
       "sha256": "a0f929afb1d55bd5e7cae93703580a306c3f9a198d35dd746e3dbc8e40767b55"
     },
     {
+      "bytes": 29532,
+      "path": "tests/completion-status/CompletionStatusHostTest.java",
+      "sha256": "f25f48a5f04f0cebd5dcf84c64a26be6055cdb7d79bb0879a7f5f5a9241001b2"
+    },
+    {
+      "bytes": 148856,
+      "path": "tests/completion-status/fixtures/v49-premature-success-trace.json",
+      "sha256": "1e07f76bfff89c2038d2f0eaa3b6108fadd9e6e8efbd2dd9cc43d1fac1e3c12c"
+    },
+    {
       "bytes": 4298,
       "path": "tests/completion/NotesNamedReopenTest.java",
       "sha256": "c4462a30fffbe8ae96208f4c087f431643a71147d02be67c8332694ac7cbbfb6"
@@ -10247,16 +10754,6 @@
       "bytes": 22745,
       "path": "tests/completion/test_notes_completion.py",
       "sha256": "ef6e422467ec861afe01d70fc24b93b3765c0208d11928a7a9f452eeb361be55"
-    },
-    {
-      "bytes": 29532,
-      "path": "tests/completion-status/CompletionStatusHostTest.java",
-      "sha256": "f25f48a5f04f0cebd5dcf84c64a26be6055cdb7d79bb0879a7f5f5a9241001b2"
-    },
-    {
-      "bytes": 148856,
-      "path": "tests/completion-status/fixtures/v49-premature-success-trace.json",
-      "sha256": "1e07f76bfff89c2038d2f0eaa3b6108fadd9e6e8efbd2dd9cc43d1fac1e3c12c"
     },
     {
       "bytes": 22667,
@@ -10474,6 +10971,31 @@
       "sha256": "9507db4aff49486fadea67ff38a3a5a6e48347e74c631868db15d1dfc6591406"
     },
     {
+      "bytes": 11038,
+      "path": "tests/local-model-settings-diagnostics/SettingsMemoryAdmissionHostTest.java",
+      "sha256": "e797dc574d131b13d977e53c705a9d7bd2f3415bb0811dc127d4fce908df07ff"
+    },
+    {
+      "bytes": 4714,
+      "path": "tests/local-model-settings-qwen/run_host.py",
+      "sha256": "49b9b9e4da904d13da42d703238bedbdd2d25e1f81cf328c4fb7b6e9a225193b"
+    },
+    {
+      "bytes": 9165,
+      "path": "tests/local-model-settings-visual/VisualSettingsBoundary.template",
+      "sha256": "908d167b0e0565a5d198697055a13649019daac4eb7d4dcf88511094a9d83598"
+    },
+    {
+      "bytes": 54619,
+      "path": "tests/local-model-settings-visual/VisualSettingsHostTest.java",
+      "sha256": "a00d842a24e5db619e4b866df540dd436fccec2a7d497bf6684b44e73e94b938"
+    },
+    {
+      "bytes": 23378,
+      "path": "tests/local-model-settings-visual/run_host.py",
+      "sha256": "b6b06d6ae7660cd9cf7366b47a601269ca70a84e1095ba4bf977303e1ce19cc4"
+    },
+    {
       "bytes": 18644,
       "path": "tests/local-model-settings/RuntimeConfigTransactionHostTest.java",
       "sha256": "3f761cd03ecd9c2cd871409e52df8dcf85bca84842d7a1fa336eca578a803b49"
@@ -10564,31 +11086,6 @@
       "sha256": "c2a08a63987b3d947d4d18bec5fde3c93f7db96347af762628ef62bc5b0c8bbe"
     },
     {
-      "bytes": 11038,
-      "path": "tests/local-model-settings-diagnostics/SettingsMemoryAdmissionHostTest.java",
-      "sha256": "e797dc574d131b13d977e53c705a9d7bd2f3415bb0811dc127d4fce908df07ff"
-    },
-    {
-      "bytes": 4714,
-      "path": "tests/local-model-settings-qwen/run_host.py",
-      "sha256": "49b9b9e4da904d13da42d703238bedbdd2d25e1f81cf328c4fb7b6e9a225193b"
-    },
-    {
-      "bytes": 9165,
-      "path": "tests/local-model-settings-visual/VisualSettingsBoundary.template",
-      "sha256": "908d167b0e0565a5d198697055a13649019daac4eb7d4dcf88511094a9d83598"
-    },
-    {
-      "bytes": 54619,
-      "path": "tests/local-model-settings-visual/VisualSettingsHostTest.java",
-      "sha256": "a00d842a24e5db619e4b866df540dd436fccec2a7d497bf6684b44e73e94b938"
-    },
-    {
-      "bytes": 23378,
-      "path": "tests/local-model-settings-visual/run_host.py",
-      "sha256": "b6b06d6ae7660cd9cf7366b47a601269ca70a84e1095ba4bf977303e1ce19cc4"
-    },
-    {
       "bytes": 2825,
       "path": "tests/main-coexistence088/BackgroundControlEntryHost.java",
       "sha256": "8d55d9763ec3c4abb97922ee7c4bcb6d027c6dd79150b233e9dacbf777fe9d14"
@@ -10652,21 +11149,6 @@
       "bytes": 12106,
       "path": "tests/mobi-notes-prompt/run_host.py",
       "sha256": "f8ef1f68e713a64a8b3582f7d72d4f34aff7b6dd2fadbaa7c67519c90ba960cc"
-    },
-    {
-      "bytes": 14327,
-      "path": "tests/mobi047/Mobi047AdapterHostTest.java",
-      "sha256": "55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016"
-    },
-    {
-      "bytes": 11130,
-      "path": "tests/mobi047/Mobi047ProcessHostAssertions.java",
-      "sha256": "b4e92791e2a0409ada9415e4d514082333d558153edca8064f1c68003ffc95e1"
-    },
-    {
-      "bytes": 11581,
-      "path": "tests/mobi047/run_adapter_host.py",
-      "sha256": "36770542b86c96d957290d1b52058d16e445f330897f46ad1582ee2fde5446dc"
     },
     {
       "bytes": 23438,
@@ -10774,6 +11256,21 @@
       "sha256": "60881d1c78cabe48043f61e7b459758e52f56a626f7fb6ef871c755439ba6ce0"
     },
     {
+      "bytes": 14327,
+      "path": "tests/mobi047/Mobi047AdapterHostTest.java",
+      "sha256": "55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016"
+    },
+    {
+      "bytes": 11130,
+      "path": "tests/mobi047/Mobi047ProcessHostAssertions.java",
+      "sha256": "b4e92791e2a0409ada9415e4d514082333d558153edca8064f1c68003ffc95e1"
+    },
+    {
+      "bytes": 11581,
+      "path": "tests/mobi047/run_adapter_host.py",
+      "sha256": "36770542b86c96d957290d1b52058d16e445f330897f46ad1582ee2fde5446dc"
+    },
+    {
       "bytes": 17938,
       "path": "tests/moe-compact-grammar/CompactGrammarHostTest.java",
       "sha256": "a4e0cf618e054492910df0e46651bb9994042eb46743424710ae54d7e133fa58"
@@ -10862,46 +11359,6 @@
       "bytes": 38864,
       "path": "tests/native-action-integration/run_host.py",
       "sha256": "da7179d69ca9303bbefaa10f728490bc91ba3a6aeae9ae3d585a7eec3a02f52e"
-    },
-    {
-      "bytes": 1091,
-      "path": "tests/native-app/legacy-boundary/BackgroundAutoTargetResolver.java",
-      "sha256": "4341eca0c3e5f4e81eee05e2a89f7bb1070475a59d5e5ff28c8c70016ec70e08"
-    },
-    {
-      "bytes": 6796,
-      "path": "tests/native-app/legacy-boundary/NativeAppSession.java",
-      "sha256": "1f9093c6ccb48c16fb4f1ebca1584e500dd0ff3947c9e9a1107e9d8de0ac7ad7"
-    },
-    {
-      "bytes": 663,
-      "path": "tests/native-app/legacy-boundary/NativeSearchPlanning.java",
-      "sha256": "f4fe1776af38cfdffc7c79ba753df970f5e6311ad27de99f34c0889c6038369c"
-    },
-    {
-      "bytes": 697,
-      "path": "tests/native-app/legacy-boundary/NativeSearchSession.java",
-      "sha256": "e8b5bd980f286c2a30c2186ba94e4c4044e08e2fd3a77b28def75ffa24655ba2"
-    },
-    {
-      "bytes": 6483,
-      "path": "tests/native-app/legacy-boundary/prepare_search_pure.py",
-      "sha256": "d99197edb94b9ba5a55a241583ba6092df3801a9f603a0d70bfc51820239b3a5"
-    },
-    {
-      "bytes": 1506,
-      "path": "tests/native-app/legacy-boundary/search-controller/NativeSearchPlanning.template",
-      "sha256": "bfc170c4e4a7e623ab7702f9ad0b25f2d3f590709ca8e91e7dca2189533205f4"
-    },
-    {
-      "bytes": 4100,
-      "path": "tests/native-app/legacy-boundary/search-controller/NativeSearchSession.template",
-      "sha256": "f2dbea5c5d698f731926a26e8da6be85af2b74c56b8e2e8f59af04bb498690b5"
-    },
-    {
-      "bytes": 751,
-      "path": "tests/native-app/legacy-boundary/search-pure/NativeAppEvidence.java",
-      "sha256": "32f99e72e79b2ff205a86a4da5ae3955c7e7e140439bea62dc607d5b6eddfa72"
     },
     {
       "bytes": 717,
@@ -11052,6 +11509,46 @@
       "bytes": 23472,
       "path": "tests/native-app-routing/run_host.py",
       "sha256": "37c0e9b2c5eda2c8607a04ec990dd926909ed0b19d29c85ca901e59d716ad462"
+    },
+    {
+      "bytes": 1091,
+      "path": "tests/native-app/legacy-boundary/BackgroundAutoTargetResolver.java",
+      "sha256": "4341eca0c3e5f4e81eee05e2a89f7bb1070475a59d5e5ff28c8c70016ec70e08"
+    },
+    {
+      "bytes": 6796,
+      "path": "tests/native-app/legacy-boundary/NativeAppSession.java",
+      "sha256": "1f9093c6ccb48c16fb4f1ebca1584e500dd0ff3947c9e9a1107e9d8de0ac7ad7"
+    },
+    {
+      "bytes": 663,
+      "path": "tests/native-app/legacy-boundary/NativeSearchPlanning.java",
+      "sha256": "f4fe1776af38cfdffc7c79ba753df970f5e6311ad27de99f34c0889c6038369c"
+    },
+    {
+      "bytes": 697,
+      "path": "tests/native-app/legacy-boundary/NativeSearchSession.java",
+      "sha256": "e8b5bd980f286c2a30c2186ba94e4c4044e08e2fd3a77b28def75ffa24655ba2"
+    },
+    {
+      "bytes": 6483,
+      "path": "tests/native-app/legacy-boundary/prepare_search_pure.py",
+      "sha256": "d99197edb94b9ba5a55a241583ba6092df3801a9f603a0d70bfc51820239b3a5"
+    },
+    {
+      "bytes": 1506,
+      "path": "tests/native-app/legacy-boundary/search-controller/NativeSearchPlanning.template",
+      "sha256": "bfc170c4e4a7e623ab7702f9ad0b25f2d3f590709ca8e91e7dca2189533205f4"
+    },
+    {
+      "bytes": 4100,
+      "path": "tests/native-app/legacy-boundary/search-controller/NativeSearchSession.template",
+      "sha256": "f2dbea5c5d698f731926a26e8da6be85af2b74c56b8e2e8f59af04bb498690b5"
+    },
+    {
+      "bytes": 751,
+      "path": "tests/native-app/legacy-boundary/search-pure/NativeAppEvidence.java",
+      "sha256": "32f99e72e79b2ff205a86a4da5ae3955c7e7e140439bea62dc607d5b6eddfa72"
     },
     {
       "bytes": 79046,
@@ -12589,16 +13086,6 @@
       "sha256": "f0707ab4cf37fc0fab8707ca9070ce7913c57f3c9b50ba2392b3917ddc3fb2a2"
     },
     {
-      "bytes": 34653,
-      "path": "tests/native-xiaomi-search-input/NativeXiaomiSearchInputHostTest.java",
-      "sha256": "416ff522f52b14898d44e3986472b9a658216ded42008bf4d8275c20980419c3"
-    },
-    {
-      "bytes": 6602,
-      "path": "tests/native-xiaomi-search-input/run_host.py",
-      "sha256": "29213760b3435e74460b3a98b5427cb1bce5c187f35dda81ab2f9fba0e0e82ff"
-    },
-    {
       "bytes": 12952,
       "path": "tests/native-xiaomi-search-input-bridge/InputActionCases.fragment",
       "sha256": "e2129e54d877a2795d131fb001a8096fbb91e54dc366e5999b8470a55372d741"
@@ -12617,6 +13104,16 @@
       "bytes": 5850,
       "path": "tests/native-xiaomi-search-input-bridge/run_observer_host.py",
       "sha256": "cfa773aa7b44c2d6bfeb4f18bc28acd9f545f784e8243971b25e782f7ac7e832"
+    },
+    {
+      "bytes": 34653,
+      "path": "tests/native-xiaomi-search-input/NativeXiaomiSearchInputHostTest.java",
+      "sha256": "416ff522f52b14898d44e3986472b9a658216ded42008bf4d8275c20980419c3"
+    },
+    {
+      "bytes": 6602,
+      "path": "tests/native-xiaomi-search-input/run_host.py",
+      "sha256": "29213760b3435e74460b3a98b5427cb1bce5c187f35dda81ab2f9fba0e0e82ff"
     },
     {
       "bytes": 23264,
@@ -13774,36 +14271,6 @@
       "sha256": "308a606fb3afc91bac1ea5fde4dd13c9e5d6161d0f7f5f7f96820263b5c03d80"
     },
     {
-      "bytes": 2271,
-      "path": "tests/profile-recovery/FakeRecoveryProcess.java",
-      "sha256": "b4580cd2f8ea4d34905d613583694e30efc72009e31d6a911f0bd6d97e6a7510"
-    },
-    {
-      "bytes": 12421,
-      "path": "tests/profile-recovery/ProfileRecoveryHostTest.java",
-      "sha256": "c4a79be65b4f38114c041e2c2a1cddb219532f0c09e9608cc78b83acb984d223"
-    },
-    {
-      "bytes": 7006,
-      "path": "tests/profile-recovery/ProfileRecoverySessionHostTest.java",
-      "sha256": "4cc3ee20f162699034bec5224c97c6dd43b03ca5307046c85b1e535001c3030f"
-    },
-    {
-      "bytes": 326,
-      "path": "tests/profile-recovery/RecoveryProofFixture.java",
-      "sha256": "a55bc7736bb8042f9de6d4596760b93ba6502199a64c3a7f14719980828767ff"
-    },
-    {
-      "bytes": 3394,
-      "path": "tests/profile-recovery/run_host.py",
-      "sha256": "8ea160aaa5d3e3141ff3902194d7aca6b3378789e4d124c2a6a70e1e0360723f"
-    },
-    {
-      "bytes": 5291,
-      "path": "tests/profile-recovery/run_session_host.py",
-      "sha256": "335146738003c9b5bf15badb6d58433c377907a745f59c751fa5c1219a4ca8ed"
-    },
-    {
       "bytes": 19182,
       "path": "tests/profile-recovery-census/BootstrapPresenceHost.java",
       "sha256": "50d09e26a3d9b2a2d1435cbddf65691d6a9381dfbef45c31ea6aaf692d03f4ad"
@@ -13872,6 +14339,36 @@
       "bytes": 11077,
       "path": "tests/profile-recovery-platform/run_fd_host.py",
       "sha256": "53c59e8588c358fed5847e82ced456255c8c273433bfb848d1847780d389a31a"
+    },
+    {
+      "bytes": 2271,
+      "path": "tests/profile-recovery/FakeRecoveryProcess.java",
+      "sha256": "b4580cd2f8ea4d34905d613583694e30efc72009e31d6a911f0bd6d97e6a7510"
+    },
+    {
+      "bytes": 12421,
+      "path": "tests/profile-recovery/ProfileRecoveryHostTest.java",
+      "sha256": "c4a79be65b4f38114c041e2c2a1cddb219532f0c09e9608cc78b83acb984d223"
+    },
+    {
+      "bytes": 7006,
+      "path": "tests/profile-recovery/ProfileRecoverySessionHostTest.java",
+      "sha256": "4cc3ee20f162699034bec5224c97c6dd43b03ca5307046c85b1e535001c3030f"
+    },
+    {
+      "bytes": 326,
+      "path": "tests/profile-recovery/RecoveryProofFixture.java",
+      "sha256": "a55bc7736bb8042f9de6d4596760b93ba6502199a64c3a7f14719980828767ff"
+    },
+    {
+      "bytes": 3394,
+      "path": "tests/profile-recovery/run_host.py",
+      "sha256": "8ea160aaa5d3e3141ff3902194d7aca6b3378789e4d124c2a6a70e1e0360723f"
+    },
+    {
+      "bytes": 5291,
+      "path": "tests/profile-recovery/run_session_host.py",
+      "sha256": "335146738003c9b5bf15badb6d58433c377907a745f59c751fa5c1219a4ca8ed"
     },
     {
       "bytes": 18748,
@@ -15394,19 +15891,24 @@
       "sha256": "2cd4a16f5f33be72a03b803143c42f4929f898a2bfb9917e417eb79eab9e77a5"
     },
     {
+      "bytes": 3580,
+      "path": "tools/android_elf_contract.py",
+      "sha256": "96a79a395f4be2933516e8dd830005243f1e86439c30f70a863206b6c2af5015"
+    },
+    {
       "bytes": 2755,
       "path": "tools/build_geniex012_workers.py",
       "sha256": "1e90df2d3c1aa5b0e7c7b16a4eea33cfae57e3fe897a7a1b8f9b1cd61b8823ad"
     },
     {
-      "bytes": 9429,
+      "bytes": 9676,
       "path": "tools/build_identity.py",
-      "sha256": "56ec45c5046bd344d32a1ec154724dd44d724d77ead2d9754d45dd965f0f224c"
+      "sha256": "65a54f9994beb7a4b80a1f7d67ca57af1fd17cff09d0da85b182ff577432f622"
     },
     {
-      "bytes": 1380,
+      "bytes": 2136,
       "path": "tools/build_vlm_worker.py",
-      "sha256": "99e7fbc20936a89fde17d898d56f0e160a0f5f78f58a0f91bf9f4d5e399c382b"
+      "sha256": "7df8f7723c7c23c9e0e2af3ee49e0d8895c3dc1501fbfc71d38f1da218fc7ee2"
     },
     {
       "bytes": 1236,
@@ -15477,6 +15979,11 @@
       "bytes": 2057,
       "path": "tools/mobi047_checkpoint0_source.py",
       "sha256": "75ad2a8561bb1d892a47ba340fb2fdd0c374eaa04e844325b10b54c17d97a3cc"
+    },
+    {
+      "bytes": 1700,
+      "path": "tools/mobi047_les_source.py",
+      "sha256": "fcc4d8656f9171ae1b19cf46292cc6a867610e83f3d4b3d508c6e1744585a43e"
     },
     {
       "bytes": 2712,
@@ -15557,6 +16064,11 @@
       "bytes": 1243,
       "path": "tools/suite-navigation-draft.json",
       "sha256": "414b3aa19ad61b9287e44173bedda07a46cd8e4afd6e3d609aba49e54c43f376"
+    },
+    {
+      "bytes": 5563,
+      "path": "tools/test_android_elf_contract.py",
+      "sha256": "23679c0bc2a957ffe184aa2b599d18c1a02a6c4b1367203b4740dc2f74905d59"
     },
     {
       "bytes": 10090,
@@ -15649,6 +16161,11 @@
       "sha256": "f72e54d54bd557c9bfbce44954296359ee595e6dfe87c237e70f9f4221b54b5a"
     },
     {
+      "bytes": 8019,
+      "path": "tools/test_public_vlm_provenance.py",
+      "sha256": "34d8141ee9b5b3d3d61fa05aedb78e5bfa7a8fc0c463198c8d728f9e7a68dc0b"
+    },
+    {
       "bytes": 13661,
       "path": "tools/test_qualification_scope_build.py",
       "sha256": "e4013c6953046dd30e30c6dd588ec6ba658f017f9b45b219ae30e1bb1f35f16a"
@@ -15689,6 +16206,11 @@
       "sha256": "fabd3465edc295837415e56b13e654b86fe0919711ea7ca4006ecab989ef7622"
     },
     {
+      "bytes": 5517,
+      "path": "tools/test_vlm_runtime_policy.py",
+      "sha256": "4c59c964a32b38e2213f1022ecc086f63765f253382605975b2fe80cb877e929"
+    },
+    {
       "bytes": 6138,
       "path": "tools/test_warm_collection.py",
       "sha256": "331fd26445451500c65c35475c9999ebb36efcac8cc46b10954260249fd037eb"
@@ -15717,6 +16239,11 @@
       "bytes": 5899,
       "path": "tools/verify_mobi047_checkpoint0_runtime.py",
       "sha256": "19db97f031f46af6834e84da712b6a52d829237e2f0709bdfec739b456476cb8"
+    },
+    {
+      "bytes": 15202,
+      "path": "tools/verify_mobi047_les_runtime.py",
+      "sha256": "79b63bdee9545d413c546f5eddc7cc4046d7a9aa5a75d365a772b00dbbac34eb"
     },
     {
       "bytes": 12307,
@@ -15764,23 +16291,47 @@
       "sha256": "f4a12a7383dba776a1351a7615c9b420b189c0e29e38e9a85b68928986e153b9"
     },
     {
+      "bytes": 26602,
+      "path": "tools/vlm_public_provenance.py",
+      "sha256": "695773c685f02c430aa78118c10f119418441ec1ecf47c1cbc9a0574b5fa8568"
+    },
+    {
       "bytes": 7410,
       "path": "tools/warm_receipts.py",
       "sha256": "d5ab468b1b3155195d24b771376581dd441fd59a20b71feda98af4074fcaa3d5"
     }
   ],
-  "frozen_original_manifest_sha256": "b712e7ba25b4902980d8bf112eac209daf06fe52da3fbdea67b2ec78dfb46118",
-  "full_public_assembly_blocked": true,
+  "frozen114_manifest": {
+    "bytes": 903486,
+    "path": "/home/qq/hepta-razr-root1876-20261129/diagnostic114-integrated-20261202-r1/SOURCE-MANIFEST.json",
+    "sha256": "4254b9620a4a9792ab5a9393656d8e43f0b0124dc40794c822e116b44c028b89"
+  },
+  "full185_publicly_reproducible": false,
+  "historical_replay_exclusions": [
+    {
+      "bytes": 5948,
+      "path": "native/vlm-worker/provenance/RUNTIME-PINS-HOST-R1.json",
+      "reason": "Private historical device fixture or its original stat replay; retained externally without replacement.",
+      "sha256": "9f3c33ea3d1a3cef103bfb96d465a6e2cb08c5e84c8e60132379ccc9c8c74d97"
+    },
+    {
+      "bytes": 2333,
+      "path": "native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json",
+      "reason": "Private historical device fixture or its original stat replay; retained externally without replacement.",
+      "sha256": "7f652795640171ade2d057c84759948cf4cb1cd7e87079834dee1fb75c5c164e"
+    }
+  ],
+  "legacy_mobi_component_verifiers_unchanged": true,
   "phone_qualified": false,
   "private_phone_replay_portable_claimed": false,
   "production_inputs": [
     {
       "path": "AndroidManifest.xml",
-      "sha256": "578f81c5463644676c288712c83f11db2b74774fdeec2852d00d171c85a8c68d"
+      "sha256": "cda9718357c6e62998d55967b0fb5808b19022403ca6cfe5b1193c38597f6873"
     },
     {
       "path": "assemble_pocket4.py",
-      "sha256": "8d4ebcdfb566599182e75e67255e2ffc32594aa6abd0178900dfdd096a1222b1"
+      "sha256": "0252611523ec55f87935dfd26038b323d01c1d84bdc8c363e5f02478e9ffcdd3"
     },
     {
       "path": "build_mac.py",
@@ -15821,6 +16372,10 @@
     {
       "path": "native/local-mobi047-runtime-pins.json",
       "sha256": "258eacb93198b308dc0041dddab9023bbed35fe6d00eccb2ce94e7639d6ed244"
+    },
+    {
+      "path": "native/local-vlm-public-runtime-pins.json",
+      "sha256": "d099265e70693b578493668e490ab87cfca9c66a936e81881f7fe5729458db85"
     },
     {
       "path": "native/local-vlm-runtime-pins.json",
@@ -15960,11 +16515,15 @@
     },
     {
       "path": "native/runtime-candidates/mobi047/controller-runtime.cpp",
-      "sha256": "84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98"
+      "sha256": "c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59"
     },
     {
       "path": "native/runtime-candidates/mobi047/controller-runtime.h",
       "sha256": "e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/les-w8p4h2-source.json",
+      "sha256": "94f422a1d44c082856a0c9fbd7be988f7cc5dbd0620d85d5f503494d21945c14"
     },
     {
       "path": "native/runtime-candidates/mobi047/memory128-source-splices.json",
@@ -16033,6 +16592,378 @@
     {
       "path": "native/runtime-candidates/mobi047/provenance/PREFILL-HOST-R2.json",
       "sha256": "f684dffb8d4eddd17fcc3c2ebae5c4714fd409893be023d3674e860e05d655d1"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/TRANSFER-MANIFEST.json",
+      "sha256": "9a9211452f1e1f4fbae8f69683515d5b952a24931f87ffd0e17c9ab9bc09d89f"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/00eb2a139e38f502e1562cfd5284a9747b335dd686904b9da5e17b7b461f835c",
+      "sha256": "00eb2a139e38f502e1562cfd5284a9747b335dd686904b9da5e17b7b461f835c"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/01cb844928f9367c0858c37f3eda3db53183ff7d5c37c2a704390763fc92a896",
+      "sha256": "01cb844928f9367c0858c37f3eda3db53183ff7d5c37c2a704390763fc92a896"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/023724518dcfdc8e2f3d45959f049168f3e0b1ca50ebe980179357d6cb7d261e",
+      "sha256": "023724518dcfdc8e2f3d45959f049168f3e0b1ca50ebe980179357d6cb7d261e"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce",
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/0b3bbac75acd58454b1c47cc29bcf56571135658ef08d1db00218229d2b8adca",
+      "sha256": "0b3bbac75acd58454b1c47cc29bcf56571135658ef08d1db00218229d2b8adca"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/165983c51e70d03baecf0f7f5d7a295b35d61aeeb2ae964ffa6b7b83a57fb2da",
+      "sha256": "165983c51e70d03baecf0f7f5d7a295b35d61aeeb2ae964ffa6b7b83a57fb2da"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/1690f51b5948e72270016a2e087c56b572dcd925db2f15ab3264f606ce650b3c",
+      "sha256": "1690f51b5948e72270016a2e087c56b572dcd925db2f15ab3264f606ce650b3c"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/16d5e32f66ebe860667ce0f0968ad9dda34f29eca37bb5af05b79efd03a97962",
+      "sha256": "16d5e32f66ebe860667ce0f0968ad9dda34f29eca37bb5af05b79efd03a97962"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/1aafe97e576ea38c0da57517fb2492955d0b69c1a799842481fc069d6d9d28ef",
+      "sha256": "1aafe97e576ea38c0da57517fb2492955d0b69c1a799842481fc069d6d9d28ef"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/1d2d9098ec54bbca998ff30b0634e13347cf87acb21e84b7f6a135bdde191dc1",
+      "sha256": "1d2d9098ec54bbca998ff30b0634e13347cf87acb21e84b7f6a135bdde191dc1"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/1ead37b581a9ef922f5eac3168b74f2fe19619c3eb6676dc716c610dcecfe018",
+      "sha256": "1ead37b581a9ef922f5eac3168b74f2fe19619c3eb6676dc716c610dcecfe018"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/2917a613a9f814480e0f7f16d48a4da15d8e43728b7a9ef7b28a6d655b44161a",
+      "sha256": "2917a613a9f814480e0f7f16d48a4da15d8e43728b7a9ef7b28a6d655b44161a"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/2d2a9243a571e0b8c77d1b6dd850de0478e1c9209973180e8450a75b0e3bd29f",
+      "sha256": "2d2a9243a571e0b8c77d1b6dd850de0478e1c9209973180e8450a75b0e3bd29f"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/2ddb276a5bece743433160ad863279473431c9d4c171d468bf860a3cda3fbf3f",
+      "sha256": "2ddb276a5bece743433160ad863279473431c9d4c171d468bf860a3cda3fbf3f"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/30cb9c68186b0cf554a19d2cba21c4c25bd36e1bb793658b62696b182086c9f5",
+      "sha256": "30cb9c68186b0cf554a19d2cba21c4c25bd36e1bb793658b62696b182086c9f5"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/327cc9ea6cd4ed9b409ce36fb3db83de63b7b5606b470ee12e0abebbf3721976",
+      "sha256": "327cc9ea6cd4ed9b409ce36fb3db83de63b7b5606b470ee12e0abebbf3721976"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2",
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791",
+      "sha256": "36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3ab6474fbbbe3b120a99b332d0cdb1c1b26ce64892d91fb103513ffaabd331ff",
+      "sha256": "3ab6474fbbbe3b120a99b332d0cdb1c1b26ce64892d91fb103513ffaabd331ff"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32",
+      "sha256": "3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3c907e3298340e956620fb2c173b6f709fdf75aa19d26283a448d4e614ee21ee",
+      "sha256": "3c907e3298340e956620fb2c173b6f709fdf75aa19d26283a448d4e614ee21ee"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba",
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3d674f0154c49f543131188fe2ebd75d7b649c26035e28063fd3aecf5ec68ded",
+      "sha256": "3d674f0154c49f543131188fe2ebd75d7b649c26035e28063fd3aecf5ec68ded"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/3ed3c810bd493b406867035ace854a91e728ea4baea86054c94438a5945d70e5",
+      "sha256": "3ed3c810bd493b406867035ace854a91e728ea4baea86054c94438a5945d70e5"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4",
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/40b3022ca624456c2b2fe74fca5d6799ee6627ca88579d9e3331610ab4c3a8a9",
+      "sha256": "40b3022ca624456c2b2fe74fca5d6799ee6627ca88579d9e3331610ab4c3a8a9"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/4372b4df8c73566790549cac0da35ceddfd7020d160c6835816eecd411255461",
+      "sha256": "4372b4df8c73566790549cac0da35ceddfd7020d160c6835816eecd411255461"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/470579d9a4b6b1e8dd6dd393333fc9b02fac0d743749c2550d8abb8755c2d0ed",
+      "sha256": "470579d9a4b6b1e8dd6dd393333fc9b02fac0d743749c2550d8abb8755c2d0ed"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/4cbff76daf9c9e23da83310cf1b667b710777f074598277222e4650e055c8bd7",
+      "sha256": "4cbff76daf9c9e23da83310cf1b667b710777f074598277222e4650e055c8bd7"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/4f826ddb722af1e91266b64a5c415739007926337f5203dd125202ec6e81662b",
+      "sha256": "4f826ddb722af1e91266b64a5c415739007926337f5203dd125202ec6e81662b"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/522782921280bc74b20b6bb0b58f11fbdd1de575de4a540c4c7744967e46ac44",
+      "sha256": "522782921280bc74b20b6bb0b58f11fbdd1de575de4a540c4c7744967e46ac44"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/5436029f16d17fe0c07b8dca4058266f9555b0034d77c22f7745e87d256f1ec1",
+      "sha256": "5436029f16d17fe0c07b8dca4058266f9555b0034d77c22f7745e87d256f1ec1"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/55d405818d666faa21f1129e567c80305733ba7b4d6c7a12f13f09b24b19dceb",
+      "sha256": "55d405818d666faa21f1129e567c80305733ba7b4d6c7a12f13f09b24b19dceb"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/57f595aa0a206c4dec9a84b90a3416028a242da4dd8f219afc0859a6ccb7efe7",
+      "sha256": "57f595aa0a206c4dec9a84b90a3416028a242da4dd8f219afc0859a6ccb7efe7"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/5fe0db85d8a4e5673ec07e6512f66ffb518cf2e1c5349faac22c0775280ee5f9",
+      "sha256": "5fe0db85d8a4e5673ec07e6512f66ffb518cf2e1c5349faac22c0775280ee5f9"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/61ae8bc57a7a551bdfb294a23a0ef8b5ba8e3cf4d695389f0f0797e2d7689781",
+      "sha256": "61ae8bc57a7a551bdfb294a23a0ef8b5ba8e3cf4d695389f0f0797e2d7689781"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316",
+      "sha256": "6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/63c39377ee79c585a6237b812b4a1f9226d8eae016cb29a124b736e645f7d4b6",
+      "sha256": "63c39377ee79c585a6237b812b4a1f9226d8eae016cb29a124b736e645f7d4b6"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/67ad63b44e8dae862edf781589d491dd849c5afa438a34d446f09d598d2efc92",
+      "sha256": "67ad63b44e8dae862edf781589d491dd849c5afa438a34d446f09d598d2efc92"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/6c2bf4b8bf2a92980efc82a69fecf1e31bfe1f94c06e7e939be969b4382a0151",
+      "sha256": "6c2bf4b8bf2a92980efc82a69fecf1e31bfe1f94c06e7e939be969b4382a0151"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/7c5962054bde8bcba728b45b9c9083bbe9f49e9ac25c3a490c09e1c404a6a4ad",
+      "sha256": "7c5962054bde8bcba728b45b9c9083bbe9f49e9ac25c3a490c09e1c404a6a4ad"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/82a60ee72259d32744fe178f61be766ddaaac7fe74123cb447604459cb8d38fd",
+      "sha256": "82a60ee72259d32744fe178f61be766ddaaac7fe74123cb447604459cb8d38fd"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/8471fb2b57e7ad3525bb893b0f0e948e39c53cb41dd402d2722af474318d3e1b",
+      "sha256": "8471fb2b57e7ad3525bb893b0f0e948e39c53cb41dd402d2722af474318d3e1b"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98",
+      "sha256": "84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/885fa4e6fca167a7c78033c57c9341f16b9ede52716da1f92a429f952157c41d",
+      "sha256": "885fa4e6fca167a7c78033c57c9341f16b9ede52716da1f92a429f952157c41d"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f",
+      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/91e0e83f5298ec7a9b91bc55f1246fdc4eea8098c5ef53e2161f46ef1b4d649d",
+      "sha256": "91e0e83f5298ec7a9b91bc55f1246fdc4eea8098c5ef53e2161f46ef1b4d649d"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92",
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/93aecd72cc952fab08f657aa2a70e9f58421672b19d3179f8bdf555e683a1cc7",
+      "sha256": "93aecd72cc952fab08f657aa2a70e9f58421672b19d3179f8bdf555e683a1cc7"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/95b7217c7b1864f0db2a2ca0d7a784931fc7f2edd479afbbb06ed775aacbbc4c",
+      "sha256": "95b7217c7b1864f0db2a2ca0d7a784931fc7f2edd479afbbb06ed775aacbbc4c"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/95eb47f70865e2358b8d03d4dfd7f6d1b54965b1652f5fce5d2bb20b87a88508",
+      "sha256": "95eb47f70865e2358b8d03d4dfd7f6d1b54965b1652f5fce5d2bb20b87a88508"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/9e01e3c7a2d953ac5d96629c5fbae25454525cb77cfa612f802d3dc1682efa5d",
+      "sha256": "9e01e3c7a2d953ac5d96629c5fbae25454525cb77cfa612f802d3dc1682efa5d"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/a0a79b4c22f4e73cca9eeeb89b093bd31387c5548086201c419e13df7db1bb69",
+      "sha256": "a0a79b4c22f4e73cca9eeeb89b093bd31387c5548086201c419e13df7db1bb69"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/a255949ff4f726bef2dc3464188ad05a8af4465689a0939503940066eefbb393",
+      "sha256": "a255949ff4f726bef2dc3464188ad05a8af4465689a0939503940066eefbb393"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/a6c718f2f332ea0d9d9a3b0b671bb120ec9942535009794ed11d354bae79a257",
+      "sha256": "a6c718f2f332ea0d9d9a3b0b671bb120ec9942535009794ed11d354bae79a257"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/ac3646ae2174c10579ca5e9e6b8c8d366f7763c95faf406d0725007dff1f28a5",
+      "sha256": "ac3646ae2174c10579ca5e9e6b8c8d366f7763c95faf406d0725007dff1f28a5"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/aef82a7a80ee68c0cc54b1b6d4be4a18821212932108bd46210e97bedec666f8",
+      "sha256": "aef82a7a80ee68c0cc54b1b6d4be4a18821212932108bd46210e97bedec666f8"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b152c2ee15f4894463080aaf39407d078e96efd86e388088090806cc1286b73d",
+      "sha256": "b152c2ee15f4894463080aaf39407d078e96efd86e388088090806cc1286b73d"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b214db9571c57877e82e0039266ab17aa6033bbc24e986ec88035f20b752be3f",
+      "sha256": "b214db9571c57877e82e0039266ab17aa6033bbc24e986ec88035f20b752be3f"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b2c413a19142f3447f658d12b7d1ce586974deaec36b71112a392c0345db4b33",
+      "sha256": "b2c413a19142f3447f658d12b7d1ce586974deaec36b71112a392c0345db4b33"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b5cbc1513e58f6ee0a6af71750ed28bc4d8f6a54f3e7fc911355680b40ba7f81",
+      "sha256": "b5cbc1513e58f6ee0a6af71750ed28bc4d8f6a54f3e7fc911355680b40ba7f81"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a",
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b9d8ef174a2601a6f9b920aac3827f77a8d630d3c31a71a340969bab13dab288",
+      "sha256": "b9d8ef174a2601a6f9b920aac3827f77a8d630d3c31a71a340969bab13dab288"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/b9ff999d002c152fde677020475bdffbc036cb6a639ad421310533be957644bc",
+      "sha256": "b9ff999d002c152fde677020475bdffbc036cb6a639ad421310533be957644bc"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/ba92ff90b21488b002d6d8d92a1d94abc5c39bc388d738939b3e4b32aabcb120",
+      "sha256": "ba92ff90b21488b002d6d8d92a1d94abc5c39bc388d738939b3e4b32aabcb120"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/bd765196c7e51a5b58206560fe574d825f1706f003b8a056070165d470d8ff11",
+      "sha256": "bd765196c7e51a5b58206560fe574d825f1706f003b8a056070165d470d8ff11"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/be6572602d0795e545ae5bf8c4871663c7d2acb7105234d80b0e2e72658e05e8",
+      "sha256": "be6572602d0795e545ae5bf8c4871663c7d2acb7105234d80b0e2e72658e05e8"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/bed9ee3abf336df54addb5eb6b9d56623491a9193ac6e3f46169303e0ef1861f",
+      "sha256": "bed9ee3abf336df54addb5eb6b9d56623491a9193ac6e3f46169303e0ef1861f"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/c3a870356a73a7acc95e3d2d66fab18696c806c15c32e215e29a278106d9405c",
+      "sha256": "c3a870356a73a7acc95e3d2d66fab18696c806c15c32e215e29a278106d9405c"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/c48fd31095d2403a3bf7cbe98333ba0e61a398ee6e83b56f9d8b7237143b9877",
+      "sha256": "c48fd31095d2403a3bf7cbe98333ba0e61a398ee6e83b56f9d8b7237143b9877"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59",
+      "sha256": "c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/cd065a0799ffc9a8adcb96f5188f77aec139e2520cb76316bf091ca289bb5bcb",
+      "sha256": "cd065a0799ffc9a8adcb96f5188f77aec139e2520cb76316bf091ca289bb5bcb"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/cd0bf7680e6f4478d8aadda20c5346709c9aab16ad5daf25215a86df75c48ec7",
+      "sha256": "cd0bf7680e6f4478d8aadda20c5346709c9aab16ad5daf25215a86df75c48ec7"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d",
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d275a2af5a0bea6f416fdee12d8722de24d1bc4518905bdf60c520c5877afb6a",
+      "sha256": "d275a2af5a0bea6f416fdee12d8722de24d1bc4518905bdf60c520c5877afb6a"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67",
+      "sha256": "d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d47a36fbbf2325749a3f05e6cc0e83de7f4e644cdbfdf40ea198cb6547695d4b",
+      "sha256": "d47a36fbbf2325749a3f05e6cc0e83de7f4e644cdbfdf40ea198cb6547695d4b"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d55b140415eaa67c3a037b4417e022d2a0fa6974dfd26479e796241a5194ac7b",
+      "sha256": "d55b140415eaa67c3a037b4417e022d2a0fa6974dfd26479e796241a5194ac7b"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/d6925f39089f10db6ec889caef0461e9b6f942b944c44191db801fc7ed43568c",
+      "sha256": "d6925f39089f10db6ec889caef0461e9b6f942b944c44191db801fc7ed43568c"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446",
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e0142475ef167335e77f9d27f00e55116f161a3b5d3e7472e9b52e56e362eb67",
+      "sha256": "e0142475ef167335e77f9d27f00e55116f161a3b5d3e7472e9b52e56e362eb67"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e3a7333ee02aede060823d0444a25f762f05c540310bed1894863b5a97ab8aa2",
+      "sha256": "e3a7333ee02aede060823d0444a25f762f05c540310bed1894863b5a97ab8aa2"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e5b42a39db77e33f054190f5dad098810299442b6d8d5782c44db9cc0ea5aaa2",
+      "sha256": "e5b42a39db77e33f054190f5dad098810299442b6d8d5782c44db9cc0ea5aaa2"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936",
+      "sha256": "e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/ec1ed897fb0953d3b62c5f731e4ec43a902c0a7789374c76f5ad3b8b5b43df8c",
+      "sha256": "ec1ed897fb0953d3b62c5f731e4ec43a902c0a7789374c76f5ad3b8b5b43df8c"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/f2066100fad6e2785b135f6e21492184e30defc4c9e2a0b08c7036afb72aa05d",
+      "sha256": "f2066100fad6e2785b135f6e21492184e30defc4c9e2a0b08c7036afb72aa05d"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/f2327191b4b8fd812c6b7d98d882c34063354519f9d4bf2ab03f601c94babd27",
+      "sha256": "f2327191b4b8fd812c6b7d98d882c34063354519f9d4bf2ab03f601c94babd27"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/f81671e2f817abd15be13ececcfddeccbb1e36b79837504da37574141b029db0",
+      "sha256": "f81671e2f817abd15be13ececcfddeccbb1e36b79837504da37574141b029db0"
+    },
+    {
+      "path": "native/runtime-candidates/mobi047/provenance/les-w8p4h2/evidence/fb6aa70cbece087f37ab4685c182b287c53be54f785f981b9db9d30d2d028b37",
+      "sha256": "fb6aa70cbece087f37ab4685c182b287c53be54f785f981b9db9d30d2d028b37"
     },
     {
       "path": "native/runtime-candidates/mobi047/provenance/memory128/ANDROID-BUILD-RESULT.json",
@@ -17711,6 +18642,10 @@
       "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
     },
     {
+      "path": "native/vlm-worker/PUBLIC-BUILD-SOURCE.json",
+      "sha256": "c3f04d818e6880a500b9b5b15cf58cf70cb002a90abd774755834b0634f56975"
+    },
+    {
       "path": "native/vlm-worker/SOURCE.json",
       "sha256": "91c5943d332c82ddb1b7e81d4836d5a7f1809cd0c1018ba53682f2751f61b3bf"
     },
@@ -18264,7 +19199,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
-      "sha256": "c8db1c84b33e3d0e930a2927f38d41593f7d16492715a5db7cd368d171fd7012"
+      "sha256": "d1c22daa3301764cb926253ad6b79d1882d37a365cd81b376bec7ef97efff156"
     },
     {
       "path": "src/org/trillionnium/hepta/background/BackgroundOwnedSingleTask.java",
@@ -18319,6 +19254,10 @@
       "sha256": "fee03ea52f86f426e525f43956bbd1443d8a8313829e7324b0a9c841d694fe7b"
     },
     {
+      "path": "src/org/trillionnium/hepta/background/PreservedTargetRecents.java",
+      "sha256": "87c3a8b210e45744feb4660c4e145765c991c755dd5d432f4ae43b8681de1eb7"
+    },
+    {
       "path": "src/org/trillionnium/hepta/background/ProfileBackDiagnostics.java",
       "sha256": "11caa99303a5b9b82cb8b966c14a443130bcf9ac86e56d36fb5eb3dde2283113"
     },
@@ -18340,7 +19279,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
-      "sha256": "9f9fe0ba968fa67efb419fe42f9e147ac6e90f23af43aab1ac788e3bd1cdabc4"
+      "sha256": "b4643263a3af261cfad08f6fc54d7d6574ddc6206b92ca07a8fe393cb6a452f4"
     },
     {
       "path": "src/org/trillionnium/hepta/background/ProfilePackages.java",
@@ -18376,7 +19315,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/background/ProfileRecoveryProcesses.java",
-      "sha256": "ce8bd32b4afbb7a4e988789b0c94e75ff126b02af2b0368143938b7aa97755ca"
+      "sha256": "5fb94c6b9634e097d5d23e57ccf1084bbb87d4a21105c4df18b182f9b3dbdc58"
     },
     {
       "path": "src/org/trillionnium/hepta/background/ProfileTarget.java",
@@ -18384,15 +19323,19 @@
     },
     {
       "path": "src/org/trillionnium/hepta/background/ProfileTargetForeground.java",
-      "sha256": "963cc734fd9c7a6476bf9c0dec3cdd6b8031a1040cc16eac6207e76c321dbe2e"
+      "sha256": "959e29a6b2f89344645d29da7d088af51c0654af7cc800034eafb2403c8eca01"
     },
     {
       "path": "src/org/trillionnium/hepta/background/ProfileTaskPlatform.java",
-      "sha256": "4b75f0ce4d41d9d4a8199876327c4562d779398d07831fb818950fd2dbfc9ccb"
+      "sha256": "557ac5ce7e8038880d9ff1fb44866b34e9d1dadc9791fe268b49086287a61518"
     },
     {
       "path": "src/org/trillionnium/hepta/background/ProfileTaskPolicy.java",
-      "sha256": "1c71664becba6fc8b2a740fbb0479eefd01882bda5086174c634b36dff39ff4b"
+      "sha256": "9a9afc4bff4df7232942b4428ca5b740bfe591e84a8c46b16d0e0302a6a8d0b5"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/PublicDormantRecentRead.java",
+      "sha256": "b783460d840f9eba62f8255bf268a7e94070ec20cfeb5f380f400a4820d35b1e"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicOwnGroupBootIdentity.java",
@@ -18404,11 +19347,11 @@
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
-      "sha256": "bb6f266ab0f19f1bce0c8d3053854bf45a465c256b97de3c0f2fd3dd575a5f86"
+      "sha256": "ff6927c42de29338611b9940d25153a3efbac45804f08b2d63a0605b3ff26b73"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
-      "sha256": "e4dfaf376760b01db405412a35a4e4fbf74e9208480d75b840179b9ffba8d23c"
+      "sha256": "5ad5319c1ac71705a6d5b1cdd3af67f530246b8c74f93ce87ed1d2b687001afa"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPolicy.java",
@@ -18432,15 +19375,15 @@
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesAbsenceMain.java",
-      "sha256": "db8371471e52fb3fbdf20c7fb48bdf441f410bc6c8ddd40afebf3337cea93ac3"
+      "sha256": "78a3b2ea26e63a4359f508909ffa15fa5c8bec5382af3493d24db7218b021814"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesAbsenceRecovery.java",
-      "sha256": "0a0dc99f9c5b7a8fc4befdb9ac2707b88ef2cf805063fdc60faec8faee832f5b"
+      "sha256": "6a90eefa57004c7eddd4b6079a7b7555d35289c2a1386fdf504c437c198432af"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesCustody.java",
-      "sha256": "329361e4284527f78ab41c4f25d7907b63ad03dc3a91e4e3f8327d255229e69d"
+      "sha256": "b772aed076494fd29a6b8628d28ac0d779f5bcc8298d9e0299e29acc6acd6519"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesHistory.java",
@@ -18448,7 +19391,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesReader.java",
-      "sha256": "bd9654436a5669410a68974b3915734774978b9d0500c452187815042f13e545"
+      "sha256": "e045e895b523ebee22874d03e844a04a975ba887dad578051b13228372a4951a"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicPersonalNotesRetirement.java",
@@ -18464,15 +19407,15 @@
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java",
-      "sha256": "67c297c6715aa8ccca5c2524faf9b5c17c83f95a25e424fefbbd0a7783b821d6"
+      "sha256": "da9d5e4ac2075b6a8904f19ee907087b8a0e9c2ce28414e60f83a6b418109bc8"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicProfileBusinessRecoveryMain.java",
-      "sha256": "b74962667d435fd0dcbd29838a2210a4590fa9087349d2cb23399e1e97966ccb"
+      "sha256": "90b8301ceea3c6bd56f7315fdf9d59880ea0ffb013160e4dbace7ade3ee5d281"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
-      "sha256": "5e4b94ee2b03d475d3a14ec5e5d885e2584a9bcd06d1805fb6b90c8ded0bf799"
+      "sha256": "e74f7dc777c316b81f5f5f90f6b9ca86bb217c07820e7d7f508b1e38a0dd3340"
     },
     {
       "path": "src/org/trillionnium/hepta/background/PublicProfileRecoveryMain.java",
@@ -18484,15 +19427,19 @@
     },
     {
       "path": "src/org/trillionnium/hepta/background/RetainedLiveRecovery.java",
-      "sha256": "9dd8cdf8c42f6a37545335bfb802ae8cd989a7dfefe1b20c0cd2d475825a8454"
+      "sha256": "d0ebaa991a60e1c73befa790f07548bca9d05f5cab090dbc53a11ec4bd8914f3"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/RetainedPreparationPresentationOrigin.java",
+      "sha256": "7924f89d6165f765403684c39d76c93dd493db606e038f3630ddf94fb1c9cabf"
     },
     {
       "path": "src/org/trillionnium/hepta/background/RetainedProfileCleanupAttempt.java",
-      "sha256": "65ccee294d0a861690e4f4cf5a1c74fdf5d76eade3f374c192322ec4689fa216"
+      "sha256": "e3922ccffc21c6a970134a473acf1b8eab3716a87ea6f20ceb6dc7c440d6dc06"
     },
     {
       "path": "src/org/trillionnium/hepta/background/RetainedRecentIdentity.java",
-      "sha256": "42b4b3696f280ae06012cb5bb7dec673ded41e99bce0d341aed7661e0fda3c0b"
+      "sha256": "7d34bb1470bd7079199ba714c223faa9459be6c2f4554407545d45b7168239cf"
     },
     {
       "path": "src/org/trillionnium/hepta/background/WindowInfosCapture.java",
@@ -18548,7 +19495,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/local/BackgroundSession.java",
-      "sha256": "d35a116e0d5a5f9bd70b35d4fb3bbda527e3e80542e1013b08ce1cf51f418796"
+      "sha256": "6e38a3358efb9e66b745e772ccc27953e3b6237c09a971cf1afccfc69d254ba8"
     },
     {
       "path": "src/org/trillionnium/hepta/local/BackgroundTaskTarget.java",
@@ -18596,7 +19543,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/local/DecisionGrammar.java",
-      "sha256": "f1bf65a19c4442c0b00efa093bc7dcf12778d43ac961c9403d745dc40433b709"
+      "sha256": "0b4037ecec9fb4730506de9ce9ac7324818116da9668a7467ea7a7438a9d9cf5"
     },
     {
       "path": "src/org/trillionnium/hepta/local/DiagnosticStartupGate.java",
@@ -18660,7 +19607,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
-      "sha256": "8ca7f5a81e68e72762462a4bea1fba0e950f4dafa1f2c81e62863c294acc2ee0"
+      "sha256": "1ecf657e8bba5bf8a2b31822ede84bbe5aa2d7d6349853eeec40eee509098207"
     },
     {
       "path": "src/org/trillionnium/hepta/local/LocalTaskSession.java",
@@ -18691,16 +19638,20 @@
       "sha256": "6550b95459e56a427b85317b85b1766e0881a6aba3dcd336ef28bdb15bbb2118"
     },
     {
+      "path": "src/org/trillionnium/hepta/local/Mobi047DrainedRecoveryProof.java",
+      "sha256": "adf6670af8db13bcda71c48c3af6ecaf9544e6b9234a5b5ac1ee5d88bd4f0c4b"
+    },
+    {
       "path": "src/org/trillionnium/hepta/local/Mobi047InferenceAdapter.java",
       "sha256": "b901f9eea23a5117bfa0c5ec9c20ea96ac57dd10fc4336e9e11d4e606aa9b11d"
     },
     {
       "path": "src/org/trillionnium/hepta/local/Mobi047Pins.java",
-      "sha256": "3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32"
+      "sha256": "572db98ba4b8b0ce4c8a77636e05101016e6944d8aee0ff84d71576c2479c011"
     },
     {
       "path": "src/org/trillionnium/hepta/local/Mobi047ProcessSession.java",
-      "sha256": "f486e443f258865dee9d23f540b4b2a6fa8908957d367237c618858a7c660328"
+      "sha256": "616ef2252f1dea1dc54fcc8ca43e85de0b8690fd3aa07b6ed8ea926ad4462af7"
     },
     {
       "path": "src/org/trillionnium/hepta/local/MobiMindContract.java",
@@ -18721,6 +19672,10 @@
     {
       "path": "src/org/trillionnium/hepta/local/MobiMindSessionContract.java",
       "sha256": "dfc7e7ffec3ac928ba9f22246fc9c09d3c5956e788e62554c83cda1c788bb250"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/MobiNotesCreatePrompt.java",
+      "sha256": "33b1668cc491ea157b4707c8187bb8eb8b063631d265e54ff393ae637b399aa5"
     },
     {
       "path": "src/org/trillionnium/hepta/local/ModelFileVerifier.java",
@@ -18756,7 +19711,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/local/NativeAppSession.java",
-      "sha256": "6e234b84ffd039a1a6d4830d941cccc2591141a7b5aa7590f2764ca1c2079fba"
+      "sha256": "80b20cd5d78ea65cbd324e1bb438f296081e75b3809db6109539f6ce39189157"
     },
     {
       "path": "src/org/trillionnium/hepta/local/NativeBudgetVerifier.java",
@@ -18776,11 +19731,11 @@
     },
     {
       "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
-      "sha256": "aa6466eaf545aeb4d0bee10b2013d00917e3a643f25b896e11a0b2574e615180"
+      "sha256": "c6b1e9ebe073aac08ce62c3a14633136e2c41bc8227fbb346d69c4cf07aee3ed"
     },
     {
       "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProtocol.java",
-      "sha256": "0e5d9eed9f48daf387744e736b906aceff06f899df50ea9c0c628de908d4fdaf"
+      "sha256": "eff821f994e404c558129c6cdbba618ccae9843e5e6f10218d28303da076e666"
     },
     {
       "path": "src/org/trillionnium/hepta/local/NativeCalendarOcrCancellation.java",
@@ -18876,7 +19831,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/local/ObservationStabilityGate.java",
-      "sha256": "ce638ca7df2a3ddc2bb31a2f4475c106c63fa3f7b8ed863e09786882cd52d633"
+      "sha256": "3057cc9424accf0c0c5aa757fd195a1c36bf7ef8d15dbb4049e3103d6ac51a08"
     },
     {
       "path": "src/org/trillionnium/hepta/local/ObservationState.java",
@@ -18980,11 +19935,11 @@
     },
     {
       "path": "src/org/trillionnium/hepta/local/PublicPersonalNotesRecoveryClient.java",
-      "sha256": "d80c2e7c725980b07e5ae6f2a425f5f914cc8c3db7a4c5d8dc6ec55a009df0de"
+      "sha256": "86ef8d11aa47f66679dc50bff80eec59c3d2294b7c45cb9cc9c2b3e0c895c3c2"
     },
     {
       "path": "src/org/trillionnium/hepta/local/PublicProfileBusinessRecoveryClient.java",
-      "sha256": "c8a4a9ffebfe21ce70c89f89e705e3ac2f5d7d9934f8765a692c744dfdf1e841"
+      "sha256": "91f03885c0e1af9200221bab56db52b58f792c61da49505f50390ff83dd6423c"
     },
     {
       "path": "src/org/trillionnium/hepta/local/PublicProfileRecoveryClient.java",
@@ -19036,7 +19991,7 @@
     },
     {
       "path": "src/org/trillionnium/hepta/local/RetainedProfileCleanupClient.java",
-      "sha256": "e91a4338cf53037a36120a75e595fe3403f8d640bd7bf60ae96b3ff83cac80a9"
+      "sha256": "67f05954cc27aea5b33906b9e8aaf916a049bd37b194b49c93be95fea03a252e"
     },
     {
       "path": "src/org/trillionnium/hepta/local/RuntimeConfigTransaction.java",
@@ -19267,12 +20222,16 @@
       "sha256": "92303867e09343ebcbb3620b9a5850bce683c1d94988d1e534dd272dcaea8647"
     },
     {
+      "path": "tools/android_elf_contract.py",
+      "sha256": "96a79a395f4be2933516e8dd830005243f1e86439c30f70a863206b6c2af5015"
+    },
+    {
       "path": "tools/build_identity.py",
-      "sha256": "56ec45c5046bd344d32a1ec154724dd44d724d77ead2d9754d45dd965f0f224c"
+      "sha256": "65a54f9994beb7a4b80a1f7d67ca57af1fd17cff09d0da85b182ff577432f622"
     },
     {
       "path": "tools/build_vlm_worker.py",
-      "sha256": "99e7fbc20936a89fde17d898d56f0e160a0f5f78f58a0f91bf9f4d5e399c382b"
+      "sha256": "7df8f7723c7c23c9e0e2af3ee49e0d8895c3dc1501fbfc71d38f1da218fc7ee2"
     },
     {
       "path": "tools/fetch_pinned_runtime.py",
@@ -19287,6 +20246,10 @@
       "sha256": "75ad2a8561bb1d892a47ba340fb2fdd0c374eaa04e844325b10b54c17d97a3cc"
     },
     {
+      "path": "tools/mobi047_les_source.py",
+      "sha256": "fcc4d8656f9171ae1b19cf46292cc6a867610e83f3d4b3d508c6e1744585a43e"
+    },
+    {
       "path": "tools/mobi047_prefill512_source.py",
       "sha256": "6f4401b9979e75b20b3f4c96952c6dad3d552439615185181ab8e965de863cf8"
     },
@@ -19295,12 +20258,20 @@
       "sha256": "b0eab394bb9d306bd0d49f8b4c2c4065776169e906be132f036937e8962af658"
     },
     {
+      "path": "tools/test_vlm_runtime_policy.py",
+      "sha256": "4c59c964a32b38e2213f1022ecc086f63765f253382605975b2fe80cb877e929"
+    },
+    {
       "path": "tools/verify_calendar_ocr_runtime.py",
       "sha256": "748775b1847ea5898b8c53e24efcc794fe83f96ee59bd52096258919db76df44"
     },
     {
       "path": "tools/verify_mobi047_checkpoint0_runtime.py",
       "sha256": "19db97f031f46af6834e84da712b6a52d829237e2f0709bdfec739b456476cb8"
+    },
+    {
+      "path": "tools/verify_mobi047_les_runtime.py",
+      "sha256": "79b63bdee9545d413c546f5eddc7cc4046d7a9aa5a75d365a772b00dbbac34eb"
     },
     {
       "path": "tools/verify_mobi047_prefill512_runtime.py",
@@ -19329,23 +20300,22 @@
     {
       "path": "tools/verify_vlm_runtime.py",
       "sha256": "e796bf3d2c69ee33c599d8c4559608306a9732228e555e302ba25fb03ec30c46"
-    }
-  ],
-  "production_inputs_count": 889,
-  "public_documentation_overrides": [
-    {
-      "bytes": 9134,
-      "path": "PUBLIC-BUILD.md",
-      "sha256": "141bb005f3e2b65b644fd357890a0de6820330a826df55c49810e1da0f337d6b"
     },
     {
-      "bytes": 43585,
-      "path": "README.md",
-      "sha256": "58e85364aa221c51ec1b981113c2075608a8fdb5794d71f86391c9451ce9bfa7"
+      "path": "tools/vlm_public_provenance.py",
+      "sha256": "695773c685f02c430aa78118c10f119418441ec1ecf47c1cbc9a0574b5fa8568"
     }
   ],
+  "production_inputs_count": 995,
+  "public_base_git_tree": "83d0bde3a18c6b619d3f61ede565eb7a1f033e2b",
+  "public_base_manifest": {
+    "bytes": 854843,
+    "path": "/home/qq/hepta-razr-root1876-20261129/public114-source-369b-r1/source/SOURCE-MANIFEST.json",
+    "sha256": "d9e105944cc73eb6f1510871f2376de1d1c768ed224542a3238120799fdc2e81"
+  },
+  "public_vlm_profile": "public-source-build-v1",
   "same_apk_build_identity_claimed": false,
   "schema": "hepta.local-source.v3",
-  "version_code": 107,
-  "version_name": "0.107.0"
+  "version_code": 114,
+  "version_name": "0.114.0"
 }

@@ -1,0 +1,7 @@
+/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/generation-bridge.o: \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/generation-bridge.c \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/guard-io.h \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/sha256-dispatch.h \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/parent-death-guard.h \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/private-io.inc \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/owned-generation.inc

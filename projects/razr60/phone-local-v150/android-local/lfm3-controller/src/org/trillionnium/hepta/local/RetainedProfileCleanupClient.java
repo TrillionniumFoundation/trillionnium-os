@@ -170,7 +170,7 @@ final class RetainedProfileCleanupClient {
     }
     private static void requireReply(JSONObject value,BrokerProtocol.RetainedCleanupRequest expected,
             PublicProfileBusinessAbsenceRecovery.Request prior,long deadline)throws Exception{
-        if(org.trillionnium.hepta.background.RetainedLiveRecovery.ATTEMPT_SCHEMA.equals(string(value,"schema"))){
+        if(org.trillionnium.hepta.background.RetainedLiveRecovery.isLiveAttemptSchema(string(value,"schema"))){
             org.trillionnium.hepta.background.RetainedLiveRecovery.requireReply(value,new JSONObject(expected.evidence()),prior);
             if(number(value,"finished_elapsed_ms")>=deadline)throw new IOException("独立实时资源退役回复已超时");
             return;

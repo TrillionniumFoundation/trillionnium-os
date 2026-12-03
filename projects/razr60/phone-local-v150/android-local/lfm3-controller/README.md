@@ -1,59 +1,57 @@
-# Hepta 0.107 source review: offline models and scoped background control
+# Hepta 0.114 source review: local models and scoped background control
 
-The Android manifest in this review declares versionCode **107**, versionName
-**0.107.0**. This module contains the current controller, native worker, model
-contracts and regression authors. It is a source review candidate, with a
-separate public source manifest. Its identity differs from the private diagnostic
-build because private historical device inputs are intentionally excluded.
-
-Read [PUBLIC-BUILD.md](PUBLIC-BUILD.md) for the exact build prerequisites and
-current public assembly blocker. A complete SDK compilation, a signed package,
-an installed update, accelerator execution and a completed application task are
-different qualifications. This checkout does not transfer a private build's
-results to a new source identity.
+The Android manifest declares versionCode **114**, versionName **0.114.0**.
+Application Java and native runtime implementations match the reviewed 114
+controller. Public build tools and provenance form their own exact source map;
+the public source is independently compiled and packaged. Read
+[PUBLIC-BUILD.md](PUBLIC-BUILD.md) for prerequisites, commands and evidence scope.
 
 ## Current changes
 
-- Background control binds each selected application to its Android user,
-  installed identity and owned virtual display. Complete omitted-Visible task
-  records can be joined to ordinary personal-user physical tasks without
-  granting those records background input or visibility authority. Normal
-  runtime input remains bound to the selected task and display.
-- Retained cleanup distinguishes changes in unrelated physical presentation
-  from changes in owned resources or protected nonphysical history. An
-  authenticated live-resource retirement can be reconciled separately from a
-  retained Recent entry. The old task's uncertain cleanup remains uncertain;
-  administrative recovery still requires the original Clear/ACK checks.
-- A typed pixel observation can qualify a filled search query through its
-  verified native companion. The existing fresh query, button, window,
-  ownership and single-use action checks remain in the dispatch path.
-- Mobi terminal handling preserves a worker's failed or cancelled terminal
-  reason, including a foreground-memory reserve failure. It does not reinterpret
-  that terminal as a completed RUN response. Process exit, complete control EOF,
-  the single terminal and matching sidecars still determine finalization.
-- The Mobi profile now uses context 8,192, batch 512, microbatch 128, expert bank
-  256, trained top-k 8 and decode window 8. Global prompt cache is explicitly
-  disabled. The 5 GiB startup and 1.5 GiB runtime available-memory reserves remain.
-  The versioned native READY contract and Java pins describe the same parameters;
-  there is no automatic CPU fallback.
+- Background observation and input retain the selected Android user, application
+  identity, owned task and virtual display. Unrelated activity on the physical
+  screen is distinguished from a change to owned or protected resources.
+- The Notes reader permits a bounded, verified task-set expansion after an
+  application creates a new owned task. The frame and ownership observation use
+  the same reader lock. Existing time limits and one-effect dispatch remain.
+- Typed recovery accepts the exact Mobi fixed-intent reply-lost evidence chain,
+  including a normal upgrade's archived control record and interruption latch.
+  Fresh worker/resource absence, original task bytes and transactional Clear/ACK
+  proofs remain required. Recovery preserves an old task's unsuccessful outcome.
+- Search editing puts immutable product query literals into the model's decoding
+  grammar. The service still checks the selected target and exact query; model
+  output is not rewritten to hide an invalid decision.
+- Calendar projection distinguishes native month/day evidence while retaining
+  date ordering, unique visible readings and task-bound input checks.
+- Mobi terminal collection consumes one actual exit and complete durable stream
+  once. The source-bound LES worker uses W8/P4/H2 with microbatch 128, cache 0,
+  unchanged 43 model-file pins and ten shared libraries. No draft or CPU fallback
+  is enabled; the 5 GiB startup and 1.5 GiB runtime reserves remain.
+- Public VLM building has an explicit `public-source-build-v1` profile. Only the
+  exact private historical d125 metadata input is excluded from that native
+  recipe. Historical private replay remains separate and still fails without
+  its real original input; production guards are not disabled.
 
-## Remaining qualification boundaries
+## Qualification boundaries
 
-A model-generated `done` does not prove flight results, a saved note or a shopping
-order. Each supported completion path needs its original task-bound evidence.
-General shopping SKU, quantity, final price and order-confirmation completion
-are not qualified by this source delivery. Submission or payment authority is
-not added.
+Compilation, complete APK assembly/signing, installation, accelerator execution
+and application task completion are separate results. This source delivery
+does not transfer a private diagnostic package's results to its public build
+identity. The source manifest and each actual build receipt identify their own
+inputs. Signing keys, model weights, phone screenshots and private task archives
+are not published.
 
-The retained Recent recovery changes do not yet provide general same-application
-readmission in the presence of all historical dormant tasks. That lifecycle work
-is separate from 0.107. Virtual-display isolation and zero physical input counts
-also do not establish successful simultaneous human use of the main screen.
+The original185 host entry retains historical private fixture dependencies and
+is not publicly reproducible from this checkout alone. Current maintainer
+regressions use separately bound inputs; a selected passing batch is not a
+complete public185-suite pass. Historical failures remain failures.
 
-The Mobi microbatch change has host protocol/native-build evidence. Its actual
-phone memory reduction, sustained accelerator performance and successful tool
-loop require fresh measurements. No benchmark, original private phone task, or
-historical test result is relabelled as acceptance of this public checkout.
+A model-generated `done` does not prove a saved note, flight results or a shopping
+order. Domain evidence, fresh ownership and cleanup remain necessary. Main-screen
+input counts alone do not prove successful simultaneous human use. Flight result
+completion, shopping SKU/quantity/total-price/order-preview flows and sustained
+phone memory/performance require their own current device evidence. Submission
+and payment authority are not added.
 
 ## Historical implementation notes
 

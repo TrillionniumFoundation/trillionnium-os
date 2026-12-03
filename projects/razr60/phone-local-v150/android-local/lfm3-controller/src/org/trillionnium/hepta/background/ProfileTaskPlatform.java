@@ -41,13 +41,15 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
     }
     static ProfileTaskPolicy.Snapshot targetSnapshot(Object activityTasks,ProfileTarget target,LongSupplier deadline)throws Exception{
         ProfileTaskPolicy.need(SystemClock.elapsedRealtime()<deadline.getAsLong(),"PROFILE_FOREGROUND_READ_DEADLINE");
+        long began=SystemClock.elapsedRealtime();
         ProfileTaskPolicy.Snapshot live=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
         boolean physical=false;
         for(ProfileTaskPolicy.Root row:live.roots)physical|=row.user==target.profile.userId&&(row.display==0||row.display==1);
         for(ProfileTaskPolicy.Leaf row:live.leaves.values())physical|=row.user==target.profile.userId&&(row.display==0||row.display==1);
         if(!physical)return live; // No broadened admission and no unnecessary Recents dump.
         String raw=BackgroundTaskOrganizer.profileRecents(deadline);
-        ProfileTaskPolicy.Snapshot scoped=live.forTargetPhysical(target,raw);
+        ProfileTaskPolicy.Snapshot scoped=PublicDormantRecentRead.physicalScope(raw,target,live,began,
+                deadline.getAsLong(),SystemClock::elapsedRealtime);
         ProfileTaskPolicy.need(SystemClock.elapsedRealtime()<deadline.getAsLong(),"PROFILE_FOREGROUND_READ_DEADLINE");return scoped;
     }
     static ProfilePackages.Readback publicPreflight(Object activityTasks,ProfilePackages packages,
@@ -66,6 +68,7 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
     ProfilePackages.Readback readback(){return last;}
     @Override public void guard()throws Exception{active.check();}
     @Override public long now(){return SystemClock.elapsedRealtime();}
+    @Override public long publicHistoryDeadline(){return deadline.getAsLong();}
     @Override public Object newCookie(){return new Binder();}
     @Override public ProfileTaskPolicy.Snapshot snapshot()throws Exception{
         return publicForeground?targetSnapshot(activityTasks,expected,deadline):BackgroundTaskOrganizer.profileSnapshot(activityTasks);

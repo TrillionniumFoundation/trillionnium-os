@@ -66,19 +66,27 @@ final class PublicOwnGroupPhysicalReader {
         Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
         String activities=dump(am,new String[]{"-a","activities"},deadline);
         String windows=dump(windowManager,new String[]{"-a","displays"},deadline);
+        long currentBegan=SystemClock.elapsedRealtime();
         String recents=dump(am,new String[]{"-a","recents"},deadline);
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
         if(controller!=null)controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
         Map<Integer,String> audit=null;
         PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged deferred=null;
-        if(owned==null) audit=controller==null?PublicOwnGroupPhysicalFence.capture(activities,windows,recents,after,target)
-                :PublicOwnGroupPhysicalFence.captureControllerInitialization(activities,windows,recents,after,target,controller);
-        else try{
+        if(owned==null){
+            ProfileTaskPolicy.Snapshot global=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+            try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(recents);
+                    PublicDormantRecentRead current=PublicDormantRecentRead.read(recents,parsed,target,global,
+                            null,null,null,-1,currentBegan,deadline.getAsLong(),SystemClock::elapsedRealtime)){
+                audit=PublicOwnGroupPhysicalFence.captureCurrentHistory(activities,windows,recents,after,target,controller,current);
+            }
+        }else try{
             audit=owned.readPublicInitializationAudit(target,ownedDisplay,(global,root,leaf,permission,observed)->{
-                PublicOwnGroupPhysicalFence.OwnedPair pair=PublicOwnGroupPhysicalFence.ownedInitializationPair(
-                        target,global,root,leaf,ownedDisplay,permission,observed);
-                return PublicOwnGroupPhysicalFence.captureOwnedInitialization(activities,windows,recents,after,target,controller,pair);
+                try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(recents);
+                        PublicDormantRecentRead current=PublicDormantRecentRead.readPhysical(recents,parsed,target,global,
+                                root,leaf,permission,ownedDisplay,currentBegan,deadline.getAsLong(),SystemClock::elapsedRealtime)){
+                    return PublicOwnGroupPhysicalFence.captureCurrentHistory(activities,windows,recents,after,target,controller,current);
+                }
             },deadline.getAsLong());
         }catch(PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged changed){deferred=changed;}
         PublicOwnGroupPolicy.Readback last=framework.read(java.util.UUID.randomUUID().toString(),ownedDisplay,ownedName);
@@ -159,7 +167,7 @@ final class PublicOwnGroupPhysicalReader {
         if(request.retainedLive==null){request.requireRecordedRecentsAbsent(recents);
             PublicProfileRecentHistory.absence(recents,request.target);}
         else{request.retainedLive.requireTarget(request.target);
-            PublicProfileRecentHistory.retainedRecoveryEvidence(recents,request.retainedLive);}
+            PublicProfileRecentHistory.retainedRecoveryEvidence(recents,request.retainedLive,SystemClock.elapsedRealtime());}
         Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,request.target,request.retainedLive);
         if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
         return result;

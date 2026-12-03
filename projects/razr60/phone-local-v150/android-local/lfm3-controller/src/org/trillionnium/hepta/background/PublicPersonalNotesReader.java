@@ -139,6 +139,16 @@ final class PublicPersonalNotesReader {
         ApplicationInfo current=context.getPackageManager().getApplicationInfo(PublicPersonalNotesCustody.PACKAGE,0);
         need(current!=null&&current.uid==uid&&current.enabled&&sourceDir.equals(current.sourceDir),"NOTES_INSTALLATION_CHANGED");
     }
+    /** One monitor owns a complete read and its observation commit. Marking the
+     * next launch uses the same monitor, but the actual effect never holds it. */
+    synchronized void observe(PublicPersonalNotesCustody custody)throws Exception{
+        need(custody!=null,"NOTES_ACTIVE_CUSTODY_REQUIRED");
+        custody.observe(frame(custody),SystemClock.elapsedRealtime());
+    }
+    synchronized void markLaunch(PublicPersonalNotesCustody custody){
+        if(custody==null)throw new IllegalStateException("NOTES_ACTIVE_CUSTODY_REQUIRED");
+        custody.markLaunch();
+    }
     synchronized PublicPersonalNotesCustody.Frame frame()throws Exception{return frame(null);}
     synchronized PublicPersonalNotesCustody.Frame frame(PublicPersonalNotesCustody custody)throws Exception{
         long begin=SystemClock.elapsedRealtime();check();
@@ -149,7 +159,7 @@ final class PublicPersonalNotesReader {
         Map<Integer,BackgroundOwnedSingleTask.Task> identities=null;
         BackgroundOwnedSingleTask.Task firstRoot=null;
         PublicPersonalNotesCustody.ActiveRead activeRead=custody==null?null:custody.activeRead(display,uid);
-        boolean resampledOwnedContraction=false;
+        boolean resampledOwnedContraction=false,resampledOwnedExpansion=false;
         for(int attempt=1;attempt<=MAX_TASKINFO_SAMPLES;attempt++){
             check();need(SystemClock.elapsedRealtime()-begin<=MAX_FRAME_MS,"NOTES_TASK_FRAME_INVALID");
             BackgroundTaskOrganizer.ReadOnlyRootCensus before=reader.readOnlyRootCensus();
@@ -159,7 +169,7 @@ final class PublicPersonalNotesReader {
             Map<Integer,BackgroundOwnedSingleTask.Task> middle=index(actual,"owned_display_roots"),last=index(after.displayRoots,"after_all_roots");
             boolean differentRoots=!first.keySet().equals(middle.keySet())||!middle.keySet().equals(last.keySet())
                     ||identities!=null&&!identities.keySet().equals(first.keySet());
-            if(firstRoot==null&&differentRoots&&activeRead!=null
+            if(firstRoot==null&&!resampledOwnedExpansion&&differentRoots&&activeRead!=null
                     &&activeContraction(activeRead,identities,first,middle,last,before.global,after.global,attempt)){
                 // Never publish this inconsistent triple. Pin only the exact
                 // surviving identities and spend the existing complete-sample
@@ -170,6 +180,20 @@ final class PublicPersonalNotesReader {
                 }
                 identities=new LinkedHashMap<Integer,BackgroundOwnedSingleTask.Task>(last);
                 resampledOwnedContraction=true;
+                check();need(SystemClock.elapsedRealtime()-begin<=MAX_FRAME_MS,"NOTES_TASK_FRAME_INVALID");
+                Thread.sleep(20);continue;
+            }
+            if(firstRoot==null&&!resampledOwnedContraction&&differentRoots&&activeRead!=null
+                    &&activeExpansion(activeRead,identities,first,middle,last,before.global,after.global,attempt)){
+                // Keep no partial frame. Newly observed roots remain read-only
+                // candidates until a fresh complete triple and the original
+                // custodian's observation check both succeed.
+                if(attempt==MAX_TASKINFO_SAMPLES){
+                    String stage=first.keySet().equals(middle.keySet())&&middle.keySet().equals(last.keySet())?"between_samples":"within_sample";
+                    throw new CensusChanged("NOTES_ROOT_CENSUS_CHANGED",stage,attempt,display,identities,first,middle,last);
+                }
+                identities=new LinkedHashMap<Integer,BackgroundOwnedSingleTask.Task>(last);
+                resampledOwnedExpansion=true;
                 check();need(SystemClock.elapsedRealtime()-begin<=MAX_FRAME_MS,"NOTES_TASK_FRAME_INVALID");
                 Thread.sleep(20);continue;
             }
@@ -220,6 +244,10 @@ final class PublicPersonalNotesReader {
                     verifyActiveCensuses(activeRead,first,middle,last,before.global,after.global,attempt);
                     check();activeRead.requireScope(display,uid);
                 }
+                if(resampledOwnedExpansion){
+                    verifyExpansionCensuses(activeRead,identities,first,middle,last,before.global,after.global,attempt);
+                    check();activeRead.requireScope(display,uid);
+                }
                 return new PublicPersonalNotesCustody.Frame(after.global,nodes,begin,SystemClock.elapsedRealtime());
             }catch(ActivityStateChanged changed){
                 if(attempt==MAX_TASKINFO_SAMPLES)throw changed;
@@ -260,6 +288,51 @@ final class PublicPersonalNotesReader {
             sameIdentity(active.retained(task.id),task,"active_after_identity",attempt);requireSoleLeaf(after,task);
         }
         active.requireScope(display,uid);
+    }
+    /** Only a monotone addition to a nonempty active own-display set may be
+     * sampled again. Every old and new Binder identity stays pinned; roots may
+     * not disappear, move, become nested, or replace a previously seen ID. */
+    private boolean activeExpansion(PublicPersonalNotesCustody.ActiveRead active,
+            Map<Integer,BackgroundOwnedSingleTask.Task> previous,
+            Map<Integer,BackgroundOwnedSingleTask.Task> first,Map<Integer,BackgroundOwnedSingleTask.Task> middle,
+            Map<Integer,BackgroundOwnedSingleTask.Task> last,ProfileTaskPolicy.Snapshot before,
+            ProfileTaskPolicy.Snapshot after,int attempt)throws Exception{
+        if(first.isEmpty()||!middle.keySet().containsAll(first.keySet())||!last.keySet().containsAll(middle.keySet())
+                ||previous!=null&&!first.keySet().containsAll(previous.keySet()))return false;
+        verifyExpansionCensuses(active,previous,first,middle,last,before,after,attempt);return true;
+    }
+    private void verifyExpansionCensuses(PublicPersonalNotesCustody.ActiveRead active,
+            Map<Integer,BackgroundOwnedSingleTask.Task> previous,
+            Map<Integer,BackgroundOwnedSingleTask.Task> first,Map<Integer,BackgroundOwnedSingleTask.Task> middle,
+            Map<Integer,BackgroundOwnedSingleTask.Task> last,ProfileTaskPolicy.Snapshot before,
+            ProfileTaskPolicy.Snapshot after,int attempt)throws Exception{
+        check();active.requireScope(display,uid);
+        active.requireGlobal(before,first);active.requireGlobal(after,last);
+        requireExpansionLocations(before,first,last);requireExpansionLocations(after,last,last);
+        if(previous!=null)for(BackgroundOwnedSingleTask.Task task:previous.values())
+            sameIdentity(task,first.get(task.id),"active_expansion_previous",attempt);
+        for(BackgroundOwnedSingleTask.Task task:first.values()){
+            active.requireCandidate(task);requireSoleLeaf(before,task);
+            sameIdentity(task,middle.get(task.id),"active_expansion_middle",attempt);
+        }
+        for(BackgroundOwnedSingleTask.Task task:middle.values()){
+            active.requireCandidate(task);sameIdentity(task,last.get(task.id),"active_expansion_after",attempt);
+        }
+        for(BackgroundOwnedSingleTask.Task task:last.values()){
+            active.requireCandidate(task);requireSoleLeaf(after,task);
+        }
+        active.requireScope(display,uid);
+    }
+    /** A candidate absent from one side must be globally absent there. A task
+     * moving from another display or hiding as a child is never an addition. */
+    private void requireExpansionLocations(ProfileTaskPolicy.Snapshot global,
+            Map<Integer,BackgroundOwnedSingleTask.Task> rows,Map<Integer,BackgroundOwnedSingleTask.Task> candidates)throws Exception{
+        for(ProfileTaskPolicy.Root root:global.roots)if(candidates.containsKey(root.id))
+            need(root.display==display&&root.user==0&&rows.containsKey(root.id),"NOTES_ACTIVE_CANDIDATE_ESCAPED");
+        for(ProfileTaskPolicy.Leaf leaf:global.leaves.values())
+            if(candidates.containsKey(leaf.id)||candidates.containsKey(leaf.parent))
+                need(leaf.display==display&&leaf.user==0&&leaf.id==leaf.parent&&rows.containsKey(leaf.id),
+                        "NOTES_ACTIVE_CANDIDATE_ESCAPED_OR_NESTED");
     }
     private void requireBootstrapCensus(ProfileTaskPolicy.Snapshot census,BackgroundOwnedSingleTask.Task task,boolean present)throws Exception{
         need(census!=null,"NOTES_GLOBAL_CENSUS_UNAVAILABLE");

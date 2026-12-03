@@ -266,6 +266,34 @@ public final class DecisionGrammar {
                 targets,appLabels,authorization,background,submits,true,null,Collections.<String,String>emptyMap(),taskTools,successEligible,false,taskDoneStatuses);
     }
 
+    /** Narrow existing native edit branches to the immutable current-domain
+     * node/value pairs. This does not grant a tool or replace service checks. */
+    static DecisionGrammar createNativeLiteralAuthorized(String observationId,String currentPackage,Set<String> shownApps,
+            Set<String> clickableNodes,Set<String> editableNodes,Map<String,ObservedScrollActions> scrollActions,
+            Map<String,ObservedImeEnter> submitActions,ObservedTargetLabels targets,ObservedAppLabels appLabels,
+            TaskAuthorization.Frame authorization,boolean background,
+            Map<String,org.trillionnium.hepta.background.FixedIntentTarget> fixedTargets,
+            Set<String> taskTools,boolean successEligible,Set<String> taskDoneStatuses,NativeAppDomain domain){
+        if(domain==null||authorization==null||!background||editableNodes==null||editableNodes.isEmpty()
+                ||!domain.frame.observationId.equals(observationId)||!domain.frame.packageName.equals(currentPackage)
+                ||!domain.frame.taskId.equals(authorization.taskId)
+                ||!domain.frame.ownerSha.equals(authorization.authorization.instructionSha256)
+                ||!domain.frame.authorizationSha.equals(authorization.authorization.sha256)
+                ||!domain.editValues.keySet().containsAll(editableNodes)
+                ||fixedTargets!=null&&!fixedTargets.isEmpty())
+            throw new IllegalArgumentException("native literal edits require the same current frame and OWNER domain");
+        // Keep the original v5/v6 validation, including OWNER and task filtering.
+        DecisionGrammar checked=fixedTargets==null
+                ?createImeAuthorized(observationId,currentPackage,shownApps,clickableNodes,editableNodes,scrollActions,
+                        submitActions,targets,appLabels,authorization,background,taskTools,successEligible,taskDoneStatuses)
+                :createFixedIntentAuthorized(observationId,currentPackage,shownApps,clickableNodes,editableNodes,scrollActions,
+                        submitActions,targets,appLabels,authorization,background,fixedTargets,
+                        Collections.<String,String>emptyMap(),taskTools,successEligible,taskDoneStatuses);
+        return createInternal(observationId,currentPackage,shownApps,clickableNodes,editableNodes,scrollActions,
+                targets,appLabels,authorization,background,checked.submitNodes,true,fixedTargets,
+                Collections.<String,String>emptyMap(),taskTools,successEligible,false,taskDoneStatuses,domain.editValues);
+    }
+
     /** Narrow nonterminal entry for a verified, finite native readiness phase.
      * Ordinary task masks still require terminal reporting. The caller binds
      * this to the same current NativeAppDomain; this factory can emit only wait. */
@@ -408,6 +436,15 @@ public final class DecisionGrammar {
             Set<String> clickableNodes,Set<String> editableNodes,Map<String,ObservedScrollActions> scrollActions,
             ObservedTargetLabels targets,ObservedAppLabels appLabels,TaskAuthorization.Frame authorization,boolean background,Set<String> submitNodes,boolean imeProtocol,
             Map<String,org.trillionnium.hepta.background.FixedIntentTarget> fixedTargets,Map<String,String> exactPayloads,Set<String> taskTools,boolean successEligible,boolean boundedWait,Set<String> taskDoneStatuses){
+        return createInternal(observationId,currentPackage,shownApps,clickableNodes,editableNodes,scrollActions,
+                targets,appLabels,authorization,background,submitNodes,imeProtocol,fixedTargets,exactPayloads,
+                taskTools,successEligible,boundedWait,taskDoneStatuses,null);
+    }
+    private static DecisionGrammar createInternal(String observationId,String currentPackage,Set<String> shownApps,
+            Set<String> clickableNodes,Set<String> editableNodes,Map<String,ObservedScrollActions> scrollActions,
+            ObservedTargetLabels targets,ObservedAppLabels appLabels,TaskAuthorization.Frame authorization,boolean background,Set<String> submitNodes,boolean imeProtocol,
+            Map<String,org.trillionnium.hepta.background.FixedIntentTarget> fixedTargets,Map<String,String> exactPayloads,Set<String> taskTools,boolean successEligible,boolean boundedWait,Set<String> taskDoneStatuses,
+            Map<String,String> literalEditValues){
         if(boundedWait){
             if(!background||authorization==null||!authorization.allows("wait")||!imeProtocol||fixedTargets!=null
                     ||successEligible||!Collections.singleton("wait").equals(taskTools))
@@ -466,8 +503,13 @@ public final class DecisionGrammar {
             rule(rules,"click-target",targetPairs(clicks,targets));
         }
         if(!edits.isEmpty()){
-            branches.add("type");rule(rules,"type",prefix("type",observationId)+field("package",jsonValue(currentPackage))+comma()+"type-target"+comma()+field("text","text-string")+ending());
-            rule(rules,"type-target",targetPairs(edits,targets));
+            if(literalEditValues==null){
+                branches.add("type");rule(rules,"type",prefix("type",observationId)+field("package",jsonValue(currentPackage))+comma()+"type-target"+comma()+field("text","text-string")+ending());
+                rule(rules,"type-target",targetPairs(edits,targets));
+            }else{
+                branches.add("type");rule(rules,"type",prefix("type",observationId)+field("package",jsonValue(currentPackage))+comma()+"type-target"+ending());
+                rule(rules,"type-target",literalEditPairs(edits,targets,literalEditValues));
+            }
         }
         if(!submits.isEmpty()){
             if(!imeProtocol)throw new IllegalArgumentException("legacy protocol cannot submit");
@@ -591,6 +633,25 @@ public final class DecisionGrammar {
         for(String id:ids){
             if(!targets.labels.containsKey(id))throw new IllegalArgumentException("action node was absent from the supplied label projection");
             pairs.add("("+field("node_label",jsonValue(targets.labels.get(id)))+comma()+field("node_id",jsonValue(id))+")");
+        }
+        return join(pairs," | ");
+    }
+    private static String literalEditPairs(Iterable<String> ids,ObservedTargetLabels targets,Map<String,String> values){
+        List<String> pairs=new ArrayList<String>();
+        for(String id:ids){
+            String value=values.get(id);
+            if(!targets.labels.containsKey(id)||value==null||value.indexOf('\0')>=0
+                    ||value.codePointCount(0,value.length())>1024||value.getBytes(StandardCharsets.UTF_8).length>4096)
+                throw new IllegalArgumentException("bounded exact native edit tuple required");
+            for(int i=0;i<value.length();i++){
+                char c=value.charAt(i);
+                if(Character.isHighSurrogate(c)){
+                    if(i+1>=value.length()||!Character.isLowSurrogate(value.charAt(++i)))
+                        throw new IllegalArgumentException("native edit value has an unpaired surrogate");
+                }else if(Character.isLowSurrogate(c))throw new IllegalArgumentException("native edit value has an unpaired surrogate");
+            }
+            pairs.add("("+field("node_label",jsonValue(targets.labels.get(id)))+comma()+field("node_id",jsonValue(id))
+                    +comma()+field("text",jsonValue(value))+")");
         }
         return join(pairs," | ");
     }

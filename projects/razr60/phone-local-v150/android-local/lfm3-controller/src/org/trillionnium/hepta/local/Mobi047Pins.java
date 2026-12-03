@@ -8,8 +8,8 @@ public final class Mobi047Pins {
     public static final String MODEL_DIRECTORY="mobi047-model";
     public static final String WORKER="libhepta_mobi047_runner.so";
     // Actual Android build pins; host compilation does not establish device qualification.
-    public static final long WORKER_BYTES=1242056L;
-    public static final String WORKER_SHA256="4b4e3ad10e697678c9e2aaa4365de4fc9956c33cc4032dea31075155bb26b177";
+    public static final long WORKER_BYTES=1243472L;
+    public static final String WORKER_SHA256="deda9bfde8c17fc002f9b0b4b4174dd89d66bde8e8dfee1772faa38ec8ca922b";
     public static final String RUNTIME_MANIFEST_SHA256="928c2e45cd28d4ab48417695581cd0f76f3a5e0c8b0033038ba12ebea14f5856";
     public static final long ADMISSION_AVAILABLE_BYTES=5L<<30;
     public static final long RUNTIME_AVAILABLE_BYTES=1610612736L;

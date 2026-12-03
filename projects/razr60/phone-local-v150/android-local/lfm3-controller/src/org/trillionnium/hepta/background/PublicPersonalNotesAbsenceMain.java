@@ -95,6 +95,7 @@ public final class PublicPersonalNotesAbsenceMain {
                 .put("physical",new JSONObject().put("0",physical.get(0)).put("1",physical.get(1))).put("target_installation",target);
     }
     private static JSONObject processes(AndroidProc proc,PublicPersonalNotesAbsenceRecovery.Request r)throws Exception{
+        if(r.mobiFixedIntentReplyLost)return ProfileRecoveryProcesses.captureMobi(proc,android.os.Process.myPid(),r);
         return ProfileRecoveryProcesses.capture(proc,android.os.Process.myPid(),r.ownerUid,r.generation,r.started,r.deadline);
     }
     private static JSONObject liveEvidence(ProfileTaskPolicy.Snapshot snapshot,PublicPersonalNotesAbsenceRecovery.Request r)throws Exception{

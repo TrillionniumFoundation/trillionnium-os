@@ -87,7 +87,11 @@ final class ProfileTargetForeground {
     }
     static Scope scope(ProfileTaskPolicy.Snapshot live,ProfileTarget target,String raw)throws Exception{
         need(live!=null&&target!=null&&target.profile.userId==10,"TARGET_FOREGROUND_SCOPE_REQUIRED");
-        PublicOwnGroupPhysicalFence.RecentCensus census=PublicOwnGroupPhysicalFence.inspectRecents(raw);
+        return scope(live,target,PublicOwnGroupPhysicalFence.inspectRecents(raw));
+    }
+    static Scope scope(ProfileTaskPolicy.Snapshot live,ProfileTarget target,
+            PublicOwnGroupPhysicalFence.RecentCensus census)throws Exception{
+        need(live!=null&&target!=null&&target.profile.userId==10&&census!=null,"TARGET_FOREGROUND_SCOPE_REQUIRED");
         Set<Integer> ids=new LinkedHashSet<Integer>();
         for(ProfileTaskPolicy.Leaf leaf:live.leaves.values()){
             if(leaf.user!=target.profile.userId||leaf.display>1)continue;

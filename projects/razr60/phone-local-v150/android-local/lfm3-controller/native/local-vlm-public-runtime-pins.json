@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.local-vlm.public-worker-packaging.v1",
+  "public_source_manifest_sha256": "c3f04d818e6880a500b9b5b15cf58cf70cb002a90abd774755834b0634f56975",
+  "historical_pins_sha256": "2f2b1b2088d4df2f41a7a6afce20f9bae24d28c0b25f5bce26aab3244fb091cb",
+  "worker": {
+    "apk_name": "libhepta_local_vlm_runner.so",
+    "source_name": "libhepta_local_vlm_runner.so",
+    "bytes": 153952,
+    "sha256": "1a162e0ee3d9e9d4765bb90659c7961f19609e38e6a8b1a0c09a85cdaea987e0",
+    "needed": [
+      "libllama-common.so",
+      "libmtmd.so",
+      "libllama.so",
+      "libggml.so",
+      "libggml-base.so",
+      "libdl.so",
+      "libm.so",
+      "libc.so"
+    ],
+    "runpath": "$ORIGIN"
+  },
+  "runtime": [
+    {
+      "name": "libllama.so",
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"
+    },
+    {
+      "name": "libmtmd.so",
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"
+    },
+    {
+      "name": "libllama-common.so",
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"
+    },
+    {
+      "name": "libggml.so",
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"
+    },
+    {
+      "name": "libggml-base.so",
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"
+    },
+    {
+      "name": "libggml-cpu.so",
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"
+    },
+    {
+      "name": "libggml-hexagon.so",
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"
+    },
+    {
+      "name": "libggml-htp-v79.so",
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"
+    },
+    {
+      "name": "libggml-opencl.so",
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"
+    },
+    {
+      "name": "libomp.so",
+      "bytes": 1234864,
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"
+    }
+  ],
+  "proof_schema": "hepta.vlm.public-build-proof.v1",
+  "production_runtime_changed": false,
+  "actual_phone_metadata_replayed": false,
+  "device_authorization_granted": false,
+  "ordinary_app_qualified": false,
+  "phone_contacted": false
+}

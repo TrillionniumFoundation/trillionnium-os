@@ -82,6 +82,9 @@ public final class PublicProfileBusinessRecoveryMain {
             if(request.retainedLive!=null){
                 proof.put("current_live_absence_verified",true).put("retained_recent_history_origin",request.retainedLive.evidence())
                         .put("recent_history_removed",false).put("same_app_launch_admitted",false);
+                if(request.retainedLive.preservesTargetHistory())proof
+                        .put("current_owned_absence_verified",after.getJSONObject("recents").get("current_owned_recents_absent"))
+                        .put("target_recents_absent",false);
                 RetainedLiveRecovery.validate(proof,request,SystemClock.elapsedRealtime(),boot);
             }else PublicProfileBusinessAbsenceRecovery.validate(proof,request,SystemClock.elapsedRealtime(),boot);
             emit(emitted,proof);exit=0;
@@ -127,7 +130,7 @@ public final class PublicProfileBusinessRecoveryMain {
         String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
         JSONObject recents;
         if(r.retainedLive==null){recents=new JSONObject(PublicProfileRecentHistory.absence(recentRaw,r.target).evidence());r.requireRecordedRecentsAbsent(recentRaw);}
-        else recents=PublicProfileRecentHistory.retainedRecoveryEvidence(recentRaw,r.retainedLive);
+        else recents=PublicProfileRecentHistory.retainedRecoveryEvidence(recentRaw,r.retainedLive,SystemClock.elapsedRealtime());
         JSONObject displays=displays(dm,r);
         Map<Integer,String> physical=PublicOwnGroupPhysicalReader.readBusinessRecovery(wm,dm,r,()->r.deadline);
         if(!first)processes=processes(proc,r);

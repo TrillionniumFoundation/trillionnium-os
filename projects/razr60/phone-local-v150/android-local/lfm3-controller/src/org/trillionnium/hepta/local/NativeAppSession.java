@@ -16,7 +16,10 @@ import org.trillionnium.hepta.background.WindowOwnership;
  * the original controller's actual model decision and action receipt. */
 final class NativeAppSession {
     static final String SCHEMA="hepta.native-app-session.v1";
-    static final long OBSERVED_TRANSITION_MS=15000;
+    // Two bounded observations may follow one drained action; this
+    // shared transition clock includes a fixed 5 s handoff allowance.
+    // It never extends the task/lease or admits a second action.
+    static final long OBSERVED_TRANSITION_MS=2*ObservationStabilityGate.TOTAL_LIMIT_MS+5000;
     static final int MAX_OBSERVATIONS=96,MAX_ACTIONS=20;
     static final long PRODUCT_HOME_LOADING_MS=15000;
     static final int MAX_PRODUCT_HOME_LOADING_WAITS=2;

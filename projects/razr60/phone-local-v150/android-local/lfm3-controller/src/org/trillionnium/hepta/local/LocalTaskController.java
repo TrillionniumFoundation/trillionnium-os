@@ -711,7 +711,7 @@ public final class LocalTaskController implements AutoCloseable {
                         .put("task_id",taskId).put("started_elapsed_ms",search.startedElapsed)
                         .put("original_task_deadline_elapsed_ms",search.taskDeadlineElapsed)
                         .put("chain_deadline_elapsed_ms",search.chainDeadlineElapsed).put("maximum_chain_ms",NativeSearchSession.CHAIN_LIMIT_MS)
-                        .put("model_limit_ms",MODEL_TIMEOUT_MS).put("action_limit_ms",8000).put("native_search_navigation_limit_ms",NativeSearchPlanning.NAVIGATION_LIMIT_MS).put("read_limit_ms",NativeSearchPlanning.INITIAL_READ_LIMIT_MS).put("post_effect_read_limit_ms",12000)
+                        .put("model_limit_ms",MODEL_TIMEOUT_MS).put("action_limit_ms",8000).put("native_search_navigation_limit_ms",NativeSearchPlanning.NAVIGATION_LIMIT_MS).put("read_limit_ms",NativeSearchPlanning.INITIAL_READ_LIMIT_MS).put("post_effect_read_limit_ms",ObservationStabilityGate.TOTAL_LIMIT_MS)
                         .put("maximum_post_D_successors",1).put("deadline_fixed_before_first_planning",true));
                 NativeSearchChainResult initialSearch=new NativeSearchChainResult(steps);
                 try{
@@ -779,7 +779,7 @@ public final class LocalTaskController implements AutoCloseable {
                                     config.profile.visual()?"visual":frame.nativeDomain!=null?"native":"notes",attempt),
                             frame.visualPromptEvidence(config.profile.visual()?VisualPromptProjection.SCHEMA:
                                     frame.nativeDomain!=null?VisualPromptProjection.NATIVE_SCHEMA:VisualPromptProjection.NOTES_SCHEMA));
-                    ModelAnswer answer=awaitModel(prompt,frame.grammar,deadline,before,instruction,authorization,background,frame.nativeDomain!=null);
+                    ModelAnswer answer=awaitModel(prompt,frame.grammar,deadline,before,instruction,authorization,background,frame.nativeDomain!=null,frame.mobiNotesCreate);
                     record(evidence,String.format(java.util.Locale.ROOT,"step-%02d-model-%d.json",steps,attempt),
                             new JSONObject().put("run_id",answer.runId).put("raw_text",answer.text).put("observation_id",before.id)
                                     .put("original_instruction_sha256",HeptaAccessibilityService.sha(instruction.getBytes(StandardCharsets.UTF_8))));
@@ -1699,7 +1699,9 @@ public final class LocalTaskController implements AutoCloseable {
                 if(!("hepta.public-profile-history-custody.v1".equals(schema)
                         &&"owned_target_only_with_foreign_history_preserved".equals(scope))
                         &&!("hepta.public-profile-history-custody.v2".equals(schema)
-                        &&"owned_target_only_with_unrelated_physical_history_audited".equals(scope)))return null;
+                        &&"owned_target_only_with_unrelated_physical_history_audited".equals(scope))
+                        &&!("hepta.public-profile-history-custody.v3".equals(schema)
+                        &&"owned_target_only_with_preserved_target_dormant_history".equals(scope)))return null;
                 expected.add("public_foreign_recent_history");expected.add("recents_absence_scope");
             }
             java.util.Set<String> actual=new java.util.HashSet<String>();
@@ -2464,6 +2466,12 @@ public final class LocalTaskController implements AutoCloseable {
     private ModelAnswer awaitModel(String prompt,DecisionGrammar grammar,long taskDeadline,
                                   PhoneObservation before,String originalInstruction,
                                   TaskAuthorization.Gate authorization,BackgroundSession background,boolean nativeApp)throws Exception{
+        return awaitModel(prompt,grammar,taskDeadline,before,originalInstruction,authorization,background,nativeApp,null);
+    }
+    private ModelAnswer awaitModel(String prompt,DecisionGrammar grammar,long taskDeadline,
+                                  PhoneObservation before,String originalInstruction,
+                                  TaskAuthorization.Gate authorization,BackgroundSession background,boolean nativeApp,
+                                  MobiNotesCreatePrompt mobiNotesCreate)throws Exception{
         final boolean searchProtocol=grammar!=null&&NativeSearchDecision.SCHEMA.equals(grammar.schema);
         if(nativeApp){
             NativeAppSession nativeTask=activeNativeTask;
@@ -2499,7 +2507,10 @@ public final class LocalTaskController implements AutoCloseable {
                 throw new IllegalStateException("历史搜索规划只能进入同一非视觉原生模型任务");
             search.requireLive(SystemClock.elapsedRealtime());
         }
-        final String system=searchProtocol?NATIVE_SEARCH_SYSTEM:systemPrompt(runtime,nativeApp,grammar);
+        final String system=mobiNotesCreate!=null
+                ?mobiNotesCreate.requireRequest(runtime,originalInstruction,grammar,authorization,
+                        before==null?null:completionFrame(before),prompt,nativeApp)
+                :searchProtocol?NATIVE_SEARCH_SYSTEM:systemPrompt(runtime,nativeApp,grammar);
         if(!ConservativeTokenBudget.estimate(system,prompt,runtime).mayAttemptNative())
             throw new IllegalStateException("完整指令超出手机本地上下文上限，请拆分任务");
         long remaining=taskDeadline-SystemClock.elapsedRealtime();if(remaining<1000)throw new IllegalStateException("任务时间已用完");
@@ -2705,7 +2716,7 @@ public final class LocalTaskController implements AutoCloseable {
             e.put("absolute_settle_deadline_elapsed_ms",ObservationStabilityGate.initialXiaomi(
                     firstInitialStart,firstInitialStart,deadline,taskDeadline,leaseExpiry).settleDeadlineElapsed());
             e.put("total_limit_ms",ObservationStabilityGate.INITIAL_XIAOMI_TOTAL_MS);
-            e.put("capture_reserve_ms",ObservationStabilityGate.CAPTURE_MARGIN_MS);
+            e.put("capture_reserve_ms",ObservationStabilityGate.INITIAL_XIAOMI_CAPTURE_MS);
             e.put("lease_cleanup_reserve_ms",ObservationStabilityGate.INITIAL_LEASE_CLEANUP_RESERVE_MS);
             e.put("shared_across_screenshot_discard_and_initial_retry",true);
             e.put("first_model_request_not_submitted",true);e.put("model_action_dispatched",false);
@@ -2812,7 +2823,7 @@ public final class LocalTaskController implements AutoCloseable {
                 ||service.nativeCancellationWorkPending())throw new IllegalStateException("操作后转场预算或动作退出边界已变化");
     }
     /** One new read after a privately proved OPEN, calendar BACK or literal product TYPE; never a second dispatch.
-     * The non-initial retry budget and original 15-second transition are shared. */
+     * Each bounded read shares the same one-action transition deadline. */
     private PhoneObservation awaitPostEffectNativeObservation(String id,File directory,TaskAuthorization.Gate authorization,long deadline,
             ActionDecision action,String runId,PhoneObservation before)throws Exception{
         NativeAppSession nativeTask=activeNativeTask;
@@ -3544,6 +3555,7 @@ public final class LocalTaskController implements AutoCloseable {
     private static final class CleanupUnknown extends Exception {private static final long serialVersionUID=1L;CleanupUnknown(String m){super(m);}}
     private static final class PromptFrame {
         final String text;final JSONObject visualPromptOriginal;
+        final MobiNotesCreatePrompt mobiNotesCreate;
         final java.util.Set<String> nodeIds,appPackages,clickNodeIds;final ConservativeTokenBudget budget;
         final DecisionGrammar grammar;
         final NotesTaskPhaseGuard.Domain phaseDomain;
@@ -3556,7 +3568,8 @@ public final class LocalTaskController implements AutoCloseable {
         final int editableFieldsShown,editableFieldsObserved,visibleTextShown,visibleTextObserved,historyProjectionBytes,requiredNodes;
         final RecentActionProjection.ReadableEvents eventHistory;final JSONObject appSearch;
         PromptFrame(String text,java.util.Set<String> ids,java.util.Set<String> packages,ConservativeTokenBudget budget,DecisionGrammar grammar,int shown,int observed,int apps,int history,AppCatalogueRanker.Page catalogue,
-                    int editableFieldsShown,int editableFieldsObserved,int visibleTextShown,int visibleTextObserved,RecentActionProjection.ReadableEvents eventHistory,int historyProjectionBytes,JSONObject appSearch,int requiredNodes,java.util.Set<String> clicks,NotesTaskPhaseGuard.Domain phaseDomain,CalculatorTaskInputGuard.Domain calculatorDomain,NativeAppDomain nativeDomain,JSONObject visualPromptOriginal,ObservedPageFacts.Offer pageFacts){
+                    int editableFieldsShown,int editableFieldsObserved,int visibleTextShown,int visibleTextObserved,RecentActionProjection.ReadableEvents eventHistory,int historyProjectionBytes,JSONObject appSearch,int requiredNodes,java.util.Set<String> clicks,NotesTaskPhaseGuard.Domain phaseDomain,CalculatorTaskInputGuard.Domain calculatorDomain,NativeAppDomain nativeDomain,JSONObject visualPromptOriginal,ObservedPageFacts.Offer pageFacts,MobiNotesCreatePrompt mobiNotesCreate){
+            this.mobiNotesCreate=mobiNotesCreate;
             this.pageFacts=pageFacts;
             this.visualPromptOriginal=visualPromptOriginal;
             this.phaseDomain=phaseDomain;
@@ -3573,6 +3586,7 @@ public final class LocalTaskController implements AutoCloseable {
             return visualPromptEvidence(VisualPromptProjection.SCHEMA);
         }
         JSONObject visualPromptEvidence(String schema)throws Exception{
+            if(mobiNotesCreate!=null)return mobiNotesCreate.audit(visualPromptOriginal);
             if(visualPromptOriginal==null)throw new IllegalStateException("model metadata projection absent");
             return new JSONObject().put("schema",schema)
                     .put("original_controller_data",visualPromptOriginal)
@@ -3656,9 +3670,9 @@ public final class LocalTaskController implements AutoCloseable {
         final WebTaskDomain web=completion==null?null:completion.webDomainFor(completionFrame(observation));
         final NativeAppDomain currentNativeDomain=completion==null?null:completion.nativeDomainFor(completionFrame(observation));
         TaskAuthorization.require(web==null||currentNativeDomain==null,"同一任务不能混合网页与原生结果域");
-        // The slow expert-streamed Notes path needs the same full facts without
-        // duplicated proof identifiers. This affects only the model copy: retain
-        // the complete source below, and keep SYSTEM, grammar and dispatch intact.
+        // Notes keeps the complete source evidence and original action domain.
+        // Only the typed first-create Mobi view below may further reduce model
+        // text and its instructions; later phases keep the complete model view.
         final boolean notesMetadataProjection=config.profile.mobi047()&&web==null&&currentNativeDomain==null
                 &&completion!=null&&TaskCompletionGate.NOTES.equals(completion.contract.kind);
         final boolean successEligible=completion!=null&&completion.verified(completionFrame(observation));
@@ -3862,7 +3876,9 @@ public final class LocalTaskController implements AutoCloseable {
             // Escape markup only in untrusted JSON. Owner text is unchanged.
             // Keep complete audit data privately for visual, native and Mobi Notes model views.
             // Grammar and dispatch still use the original typed authority/domain.
-            // Current screen, history, permitted targets and OWNER stay intact.
+            // This complete metadata view also remains the fallback. A typed
+            // first-create Mobi projection below may omit non-actionable screen
+            // text while retaining every grammar target and the unchanged OWNER.
             JSONObject modelData=config.profile.visual()?VisualPromptProjection.project(data):
                     nativeDomain!=null?VisualPromptProjection.projectNative(data):
                     notesMetadataProjection?VisualPromptProjection.project(data):data;
@@ -3875,15 +3891,25 @@ public final class LocalTaskController implements AutoCloseable {
                     ?nativeDomain.boundedWaitGrammar(targets,appLabels,authorization,taskPhase.toolMask())
                     :nativeDomain!=null&&nativeDomain.imageModalNavigationRequired()
                     ?nativeDomain.imageModalNavigationGrammar(targets,appLabels,authorization,taskPhase.toolMask(),fixedTargets!=null)
+                    :nativeDomain!=null&&!edits.isEmpty()?DecisionGrammar.createNativeLiteralAuthorized(observation.id,observation.packageName,packages,
+                    clicks,edits,scrolls,submits,targets,appLabels,authorization,observation.backgroundGeneration!=null,fixedTargets,
+                    nativeDomain.toolMask(taskPhase.toolMask()),successEligible,doneStatuses,nativeDomain)
                     :fixedTargets==null?DecisionGrammar.createImeAuthorized(observation.id,observation.packageName,packages,
                     clicks,edits,scrolls,submits,targets,appLabels,authorization,observation.backgroundGeneration!=null,nativeDomain!=null?nativeDomain.toolMask(taskPhase.toolMask()):web==null?taskPhase.toolMask():web.toolMask(taskPhase.toolMask()),successEligible,doneStatuses)
                     :DecisionGrammar.createFixedIntentAuthorized(observation.id,observation.packageName,packages,
                     clicks,edits,scrolls,submits,targets,appLabels,authorization,observation.backgroundGeneration!=null,fixedTargets,taskPhase.exactPayloads(fixedTargets),nativeDomain!=null?nativeDomain.toolMask(taskPhase.toolMask()):web==null?taskPhase.toolMask():web.toolMask(taskPhase.toolMask()),successEligible,doneStatuses);
             if(factOffer!=null)grammar=grammar.forObservedPageFacts(factOffer.tuples());
             grammar=profileGrammar(config,grammar);
-            // The typed grammar selects the same system for budgeting and the
-            // actual generate call. Screen JSON never selects a system protocol.
-            ConservativeTokenBudget budget=ConservativeTokenBudget.estimate(systemPrompt(config,nativeDomain!=null,grammar),text,config);
+            // The optional model view is created only from this actual task,
+            // first-create phase and unchanged grammar. JSON cannot select it.
+            MobiNotesCreatePrompt mobiNotesCreate=notesMetadataProjection&&scope==null
+                    ?MobiNotesCreatePrompt.create(config,owner,authorization,completion,taskPhase,
+                            completionFrame(observation),grammar,data):null;
+            if(mobiNotesCreate!=null)text=mobiNotesCreate.text;
+            // Budget exactly the same system/text used at the original generate
+            // call, which still binds the complete original observation/OWNER.
+            String modelSystem=mobiNotesCreate==null?systemPrompt(config,nativeDomain!=null,grammar):mobiNotesCreate.budgetSystem();
+            ConservativeTokenBudget budget=ConservativeTokenBudget.estimate(modelSystem,text,config);
             // Exact-token profiles retain this bounded observation and complete
             // history. A byte heuristic must not erase readouts or reject them
             // before the native same-input-ID budget guard can decide.
@@ -3891,8 +3917,8 @@ public final class LocalTaskController implements AutoCloseable {
                 PromptActionDomain.requireComplete(requiredIds,ids);
                 NotesTaskPhaseGuard.Domain phaseDomain=taskPhase.bind(clicks,edits,submits.keySet(),fixedTargets,packages,scrolls);phaseGuard.publish(phaseDomain);
                 CalculatorTaskInputGuard.Domain calculatorDomain=calculator.bind(clicks,edits,submits.keySet(),fixedTargets,packages,scrolls);calculatorGuard.publish(calculatorDomain);
-                return new PromptFrame(text,ids,packages,budget,grammar,nodeCount,observation.nodes.size(),appCount,history.length(),catalogue,
-                        editableFields.size(),editableFieldsObserved,visibleText.size(),visibleTextObserved,events,historyBytes,appSearch,requiredIds.size(),clicks,phaseDomain,calculatorDomain,nativeDomain,config.profile.visual()||nativeDomain!=null||notesMetadataProjection?data:null,factOffer);
+                return new PromptFrame(text,ids,packages,budget,grammar,mobiNotesCreate==null?nodeCount:mobiNotesCreate.modelNodeCount,observation.nodes.size(),appCount,history.length(),catalogue,
+                        mobiNotesCreate==null?editableFields.size():0,editableFieldsObserved,mobiNotesCreate==null?visibleText.size():0,visibleTextObserved,events,historyBytes,appSearch,requiredIds.size(),clicks,phaseDomain,calculatorDomain,nativeDomain,config.profile.visual()||nativeDomain!=null||notesMetadataProjection?data:null,factOffer,mobiNotesCreate);
             }
             // Only profiles with a proved upper bound reach optional reductions.
             // Keep the complete readable action trace, including labels and typed text.

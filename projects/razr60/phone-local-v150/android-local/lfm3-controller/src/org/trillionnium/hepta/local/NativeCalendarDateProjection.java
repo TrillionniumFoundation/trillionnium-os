@@ -29,6 +29,15 @@ final class NativeCalendarDateProjection {
             for(int pixel:argb)need((pixel>>>24)==255,"calendar projection requires opaque original pixels");
         }
         int[] copyArgb(){return argb.clone();}
+        /** Exact whole-area comparison: no contrast threshold, center crop,
+         * OCR absence, date arithmetic or inferred background color. */
+        Integer uniformArgb(NativeCalendarDateIntent.Rect area){
+            need(area!=null&&area.right<=width&&area.bottom<=height,"complete pixel area required");
+            int color=argb[area.top*width+area.left];
+            for(int y=area.top;y<area.bottom;y++)for(int x=area.left;x<area.right;x++)
+                if(argb[y*width+x]!=color)return null;
+            return Integer.valueOf(color);
+        }
         Pixels crop(NativeCalendarDateIntent.Rect rect){
             need(rect!=null&&rect.right<=width&&rect.bottom<=height,"crop outside original decoded pixels");
             int w=rect.right-rect.left,h=rect.bottom-rect.top;int[] copy=new int[w*h];
@@ -138,11 +147,29 @@ final class NativeCalendarDateProjection {
     private final Pixels protectedPixels;
     private final File modelPath;
     private final Map<String,Object> evidence;
+    private final List<Integer> uniformEmptySlots;
+    private final List<Map<String,Object>> uniformEmptyEvidence;
 
     private NativeCalendarDateProjection(final NativeCalendarDateEnvelope original,Geometry geometry,Codec codec,
             Pixels pixels,File modelPath,String modelSha,int sourcePngBytes,int modelPngBytes)throws Exception{
         this.original=original;this.geometry=geometry;this.codec=codec;protectedPixels=pixels;
         this.modelPath=modelPath;sourceRect=geometry.crop;modelPngSha256=modelSha;protectedArgbSha256=pixels.sha256();
+        List<Integer> emptySlots=new ArrayList<Integer>();
+        List<Map<String,Object>> emptyEvidence=new ArrayList<Map<String,Object>>();
+        for(int index=0;index<geometry.rows.size()*7;index++){
+            NativeCalendarDateIntent.Rect cover=cellPixelCover(index);
+            Integer color=pixels.uniformArgb(cover);
+            if(color!=null){
+                emptySlots.add(index);Map<String,Object> cell=new LinkedHashMap<String,Object>();
+                cell.put("slot_index",index);cell.put("row_index",index/7);cell.put("column_index",index%7);
+                cell.put("model_pixel_cover",cover.evidence());
+                cell.put("pixel_count",(long)(cover.right-cover.left)*(cover.bottom-cover.top));
+                cell.put("uniform_argb",String.format(java.util.Locale.ROOT,"%08x",color.intValue()));
+                cell.put("all_covered_pixels_identical",true);emptyEvidence.add(NativeAppEvidence.immutableMap(cell));
+            }
+        }
+        uniformEmptySlots=Collections.unmodifiableList(emptySlots);
+        uniformEmptyEvidence=Collections.unmodifiableList(emptyEvidence);
         Map<String,Object> value=new LinkedHashMap<String,Object>();value.put("schema",SCHEMA);
         value.put("observation_id",original.facts.observationId);value.put("source_screen_sha256",original.pngSha256);
         value.put("source_file_name",original.image.image.getName());value.put("source_png_bytes",sourcePngBytes);
@@ -156,6 +183,9 @@ final class NativeCalendarDateProjection {
         value.put("scale_numerator",1);value.put("scale_denominator",1);value.put("rotation_applied",false);
         value.put("lossless_roundtrip_pixels_verified",true);value.put("full_original_frame_retained",true);
         value.put("grants_dispatch_authority",false);value.put("model_cell_semantics_verified",false);
+        value.put("uniform_empty_cells",uniformEmptyEvidence);
+        value.put("uniform_empty_cell_policy","all_ARGB_pixels_full_row_height_outward_rounded_column_cover");
+        value.put("uniform_empty_cells_identify_dates",false);
         evidence=NativeAppEvidence.immutableMap(value);projectionSha256=NativeAppEvidence.fingerprint(value);
         LocalInference.CurrentFrame full=original.image;
         modelFrame=new LocalInference.CurrentFrame(modelPath,full.taskId,full.ownerSha256,full.observationId,
@@ -211,6 +241,21 @@ final class NativeCalendarDateProjection {
         value.put("outside_region_pixels_grant_authority",false);value.put("pixel_tolerance",0);
         value.put("grants_dispatch_authority",false);return NativeAppEvidence.immutableMap(value);
     }
+    /** Covers every integer pixel intersecting the full rational day column,
+     * including both fractional edge strips and the complete observed row height.
+     * Unlike the inner action rectangle, this cover cannot crop away an edge glyph. */
+    private NativeCalendarDateIntent.Rect cellPixelCover(int index){
+        need(index>=0&&index<geometry.rows.size()*7,"observed whole-cell index required");
+        NativeAppEvidence.Node row=geometry.rows.get(index/7);int column=index%7;
+        long width=(long)row.right-row.left;
+        int left=Math.toIntExact((long)row.left-sourceRect.left+width*column/7L);
+        int right=Math.toIntExact((long)row.left-sourceRect.left+(width*(column+1L)+6L)/7L);
+        return new NativeCalendarDateIntent.Rect(left,row.top-sourceRect.top,right,row.bottom-sourceRect.top);
+    }
+    boolean uniformEmptySlot(int index){
+        need(index>=0&&index<geometry.rows.size()*7,"observed whole-cell index required");
+        return uniformEmptySlots.contains(index);
+    }
     /** Geometry alternatives only. No date arithmetic, OCR result or day identity
      * is assigned here; the model must select a candidate from the actual crop. */
     List<NativeCalendarDateIntent.Rect> modelCellCandidates(){
@@ -249,6 +294,9 @@ final class NativeCalendarDateProjection {
         value.put("columns_per_week",7);value.put("read_order","top_to_bottom_then_left_to_right");
         value.put("visible_days_format","seven comma-separated day numbers per row; semicolon between rows");
         value.put("zero_means_empty_or_unreadable",true);value.put("requested_day_disclosed",false);
+        value.put("uniform_empty_cells",uniformEmptyEvidence);
+        value.put("uniform_empty_cell_rule","only these complete single-color cells require 0; read all other cells from the image");
+        value.put("uniform_empty_cells_identify_dates",false);
         value.put("projection_sha256",projectionSha256);value.put("day_coordinates_must_come_from_image",true);
         value.put("model_transcription_is_date_proof",false);
         return NativeAppEvidence.immutableMap(value);
@@ -265,6 +313,7 @@ final class NativeCalendarDateProjection {
             for(String value:columns){
                 need(value.matches("0|[1-9]|[12][0-9]|3[01]"),"day transcription must be canonical 0..31");
                 int day=Integer.parseInt(value);
+                need(!uniformEmptySlot(at)||day==0,"uniform whole-cell pixels require empty transcription");
                 need(day<=original.observedMonth.lengthOfMonth(),"transcribed day does not belong to the observed month");
                 if(day>0){
                     need(!seen[day]&&day>previous,"visible month day readings must be unique and ordered");

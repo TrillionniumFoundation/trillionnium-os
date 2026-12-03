@@ -1625,8 +1625,19 @@ final class BackgroundSession {
     private static void checkedPublicProfileHistory(JSONObject response,JSONObject proof,PublicOwnGroupPolicy.Scope scope,
             ProfileTarget target,String generation,int display,Set<Integer> ownedIds)throws Exception{
         JSONObject history=proof.getJSONObject("public_foreign_recent_history");
-        boolean concurrent="hepta.public-profile-history-custody.v2".equals(history.getString("schema"));
-        String expectedScope=concurrent?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved";
+        boolean preserved="hepta.public-profile-history-custody.v3".equals(history.getString("schema"));
+        boolean concurrent=preserved||"hepta.public-profile-history-custody.v2".equals(history.getString("schema"));
+        String expectedScope=preserved?"owned_target_only_with_preserved_target_dormant_history"
+                :concurrent?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved";
+        JSONObject historyFields=history;
+        if(preserved){
+            historyFields=new JSONObject(history.toString());
+            for(String key:new String[]{"target_full_uid","target_user_id","preserved_target_dormant_records",
+                    "current_preserved_target_dormant_records","target_recents_absent","serialized_history_grants_admission"}){
+                if(!history.has(key))throw new IOException("public profile dormant history field missing");
+                historyFields.remove(key);
+            }
+        }
         if(target.profile.userId!=10||target.profile.parentUserId!=0||!ProfileTarget.supportsPackage(target.packageName)
                 ||scope.targetUserId!=target.profile.userId||!scope.targetSha256.equals(target.sha256)
                 ||!scope.generation.equals(generation)||strictInt(response,"version")!=BrokerProtocol.PUBLIC_OWN_GROUP_PROFILE_VERSION
@@ -1637,7 +1648,7 @@ final class BackgroundSession {
                 ||!Boolean.FALSE.equals(response.get("profile_custody_retained"))
                 ||!expectedScope.equals(proof.getString("recents_absence_scope")))
             throw new IOException("public profile cleanup scope differs");
-        if(concurrent)requireProfileFields(history,"schema","target_sha256","foreign_dormant_history_preserved","history_refusal_latched",
+        if(concurrent)requireProfileFields(historyFields,"schema","target_sha256","foreign_dormant_history_preserved","history_refusal_latched",
                 "history_refusal_reason","baseline_elapsed_ms","current_elapsed_ms","baseline_raw_sha256","current_raw_sha256",
                 "nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority",
                 "history_preservation_scope","physical_history_frozen","unrelated_physical_history_changes_observed",
@@ -1669,6 +1680,8 @@ final class BackgroundSession {
         Set<Integer> retained=checkedProfileTaskIds(history.getJSONArray("owned_task_ids"));
         if(!retained.equals(ownedIds)||!Collections.disjoint(baseline,retained))
             throw new IOException("public profile history task binding differs");
+        if(preserved)org.trillionnium.hepta.background.PublicProfileRecentHistory.requirePreservedTargetHistory(
+                history,target,baseline,retained,display,before,after);
     }
     private static Set<Integer> checkedProfileTaskIds(JSONArray values)throws Exception{
         Set<Integer> ids=new java.util.HashSet<Integer>();
