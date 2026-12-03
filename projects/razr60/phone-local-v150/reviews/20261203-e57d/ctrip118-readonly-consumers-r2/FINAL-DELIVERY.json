@@ -1,0 +1,67 @@
+{
+  "actual_archive_consumed": false,
+  "authoritative_status": {
+    "bytes": 965,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/deployed-r2/AUTHORITATIVE-STATUS.json",
+    "sha256": "86a9bd1645f332b7a357abcd2fcf6e96455978aada193e7cd39c198f44f31a52"
+  },
+  "business_qualified": false,
+  "complete_host_argv": {
+    "bytes": 3413,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/RUN-ARGV-r2.json",
+    "sha256": "73e7f1e6ac90070ddc8c1fa2d4879814176fe355b1981836df321df87351c357"
+  },
+  "copied_host_classes": 7,
+  "core_sources": [
+    {
+      "bytes": 64541,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/CtripHistoryReplay.py",
+      "sha256": "81e31ad70865f75f353176beb140195b6671b4b13f65f1eac1079756754b74a6"
+    },
+    {
+      "bytes": 13958,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/CtripHistoryFacts.java",
+      "sha256": "efce573b152d5123265d2260f2283bf6ee518ac258513aa4358d847d644321f3"
+    },
+    {
+      "bytes": 22932,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/provider-candidate-r2/NativeFrameReplay.java",
+      "sha256": "dd65c948896fc2218deb71ab69e81a44ad9f52df4c12536636fed985c4495062"
+    }
+  ],
+  "deployment_job": "1a23cc28e8d-e37d-5d6c",
+  "deployment_result": {
+    "bytes": 779,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/deployed-r2/DEPLOYMENT-RESULT.json",
+    "sha256": "5de169f96ce80cfd3aef3bfbf1d44bddd12460131d1bef3d0c0aac3db0e5421b"
+  },
+  "deployment_root": "/home/qq/hepta-ctrip-readonly-consumers118-e57dd0181fd1-20261203-r2",
+  "frozen_manifest": {
+    "bytes": 18024,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/deployed-r2/FREEZE.json",
+    "sha256": "6453baf7b94261800f157cf86a034c7ffb6394ed5e733136b2fe3ba49a841539"
+  },
+  "passed": true,
+  "payload_files": 52,
+  "pending": [
+    "actual retained Ctrip archive",
+    "complete historical business replay",
+    "caller trusted execution and installed source/Start/physical-history/outer-release joins"
+  ],
+  "phone_operations": 0,
+  "production_classes_overlaid": false,
+  "production_source_changes": 0,
+  "schema": "hepta.actual118.ctrip-readonly-consumer-delivery.v1",
+  "source_and_actual_tests_bundle": {
+    "bytes": 106048,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/ctrip118-readonly-consumers-r2.zip",
+    "sha256": "70f4458a671970c1fee927bf1e20240a5bf25dd1bc05b41865e6ab520fe48442"
+  },
+  "tests": {
+    "actual_facts_compile_and_linkage": true,
+    "actual_provider_cases": 10,
+    "local_integrity_cases": 30,
+    "positive_paths": 2,
+    "rejected_cases": 8
+  }
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    exec(compile(s,'/home/qq/hepta-ctrip-readonly-consumers118-e57dd0181fd1-20261203-r1/author/deploy_readonly_consumers.py','exec'),{'__name__':'__main__'})
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/hepta-ctrip-readonly-consumers118-e57dd0181fd1-20261203-r1/author/deploy_readonly_consumers.py", line 146, in <module>
+  File "/home/qq/hepta-ctrip-readonly-consumers118-e57dd0181fd1-20261203-r1/author/deploy_readonly_consumers.py", line 102, in main
+  File "/home/qq/hepta-ctrip-readonly-consumers118-e57dd0181fd1-20261203-r1/author/deploy_readonly_consumers.py", line 10, in need
+ValueError: actual Java8 HOST class

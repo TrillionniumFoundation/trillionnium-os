@@ -1,0 +1,87 @@
+{
+  "actual_archive_consumed": false,
+  "android_ports": [],
+  "business_qualified": false,
+  "classes": [
+    {
+      "bytes": 27723,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/classes/org/trillionnium/hepta/local/NativeFrameReplay.class",
+      "sha256": "7b1c0bf548c9a4670b62add44ede9e2d12dfae19517e683755b65ca43a33f07a"
+    },
+    {
+      "bytes": 492,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/classes/org/trillionnium/hepta/local/RetainedFrameSourceHostTest$Case.class",
+      "sha256": "9a6c86b3e3e6ac17f606af5c18d723ad34f233e37c98e3cf76eb79423f612167"
+    },
+    {
+      "bytes": 4875,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/classes/org/trillionnium/hepta/local/RetainedFrameSourceHostTest$F.class",
+      "sha256": "19ed7ca33b718086a5b4b87ba36c7d0efe7bd4100fca013df3fd2fdfbfa91dac"
+    },
+    {
+      "bytes": 6895,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/classes/org/trillionnium/hepta/local/RetainedFrameSourceHostTest.class",
+      "sha256": "5899094e88e4eb8de1e047bd04845eb2178e5c51237e704fea5636cf867de7ef"
+    }
+  ],
+  "compile_exit": 0,
+  "compile_stderr": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/javac.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile_stdout": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/javac.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "model_invocations": 0,
+  "org_json": {
+    "bytes": 78332,
+    "path": "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+    "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+  },
+  "passed": false,
+  "phone_operations": 0,
+  "production_classes_overlaid": false,
+  "production_sdk": {
+    "bytes": 3619851,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar",
+    "sha256": "fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92"
+  },
+  "schema": "hepta.typed-form-provider-original-consumer.host-r2",
+  "source_inputs": {
+    "NativeFrameReplay.java": {
+      "bytes": 22932,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/NativeFrameReplay.java",
+      "sha256": "dd65c948896fc2218deb71ab69e81a44ad9f52df4c12536636fed985c4495062"
+    },
+    "NativeFrameReplay.original.java": {
+      "bytes": 20494,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/NativeFrameReplay.original.java",
+      "sha256": "48376e367a9c351d67b030a5efc339c75bc933dc812a8cca226f05ef8addc49b"
+    },
+    "PATCH.json": {
+      "bytes": 3536,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/PATCH.json",
+      "sha256": "679119ae4638e1b298109a74a48455bd6b8473cb030f747608fb26305896e037"
+    },
+    "RetainedFrameSourceHostTest.java": {
+      "bytes": 5386,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/RetainedFrameSourceHostTest.java",
+      "sha256": "457a093decdd27fccded59ed90e33909ff7675d3a5f6c0b9790a30a9fed17339"
+    }
+  },
+  "test_exit": 1,
+  "test_stderr": {
+    "bytes": 1160,
+    "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/tests.stderr",
+    "sha256": "49776bf5172b52bd738b833fb4bb50af9ab2f0604ede0b13a6820f4a6a33f39f"
+  },
+  "test_stdout": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/provider-candidate-r2-run-r3/tests.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "whole_original_inverse": true
+}

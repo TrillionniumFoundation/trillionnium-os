@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.native-frame-replay.typed-form-source-patch.v1",
+  "original": {
+    "bytes": 20494,
+    "sha256": "48376e367a9c351d67b030a5efc339c75bc933dc812a8cca226f05ef8addc49b"
+  },
+  "candidate": {
+    "bytes": 22932,
+    "sha256": "dd65c948896fc2218deb71ab69e81a44ad9f52df4c12536636fed985c4495062"
+  },
+  "edits": [
+    {
+      "before": "    public static void main(String[] args)throws Exception{",
+      "after": "    /** The typed calendar producer stores its successful FORM under this one\n     * fixed name. Read the original; do not fabricate an ordinary-frame alias. */\n    static byte[] retainedFrame(Path root,Map<String,Object> binding,Map<String,Object> expected)throws Exception{\n        String id=text(expected,\"observation_id\");\n        need(id.matches(\"[0-9a-f]{32}\"),\"original observed frame ID\");\n        String ordinary=\"task/native-app-frame-\"+id+\".json\";\n        String selectionName=\"task/native-calendar-selection-evidence.json\";\n        Map<String,Object> publication=null;\n        if(Files.exists(root.resolve(selectionName))){\n            Map<String,Object> selection=obj(read(root,selectionName));\n            need(\"hepta.native-calendar-selection-evidence.v1\".equals(selection.get(\"schema\"))\n                    &&binding.get(\"task_id\").equals(selection.get(\"task_id\"))\n                    &&bool(selection,\"single_effect_causal_chain\")&&bool(selection,\"date_selection_verified\")\n                    &&!bool(selection,\"query_executed\")&&!bool(selection,\"business_verified\"),\n                    \"exact retained typed calendar selection\");\n            publication=map(selection.get(\"actual_form_publication\"));\n            need(\"hepta.native-calendar-form-publication.v1\".equals(publication.get(\"schema\"))\n                    &&\"native-calendar-selection-frame.json\".equals(publication.get(\"record\"))\n                    &&bool(publication,\"private_actual_service_producer\")&&!bool(publication,\"date_selection_verified\"),\n                    \"exact original typed FORM publication\");\n        }\n        boolean typed=publication!=null&&id.equals(map(publication.get(\"frame\")).get(\"observation_id\"));\n        if(Files.exists(root.resolve(ordinary))){\n            need(!typed,\"conflicting ordinary and typed originals for one observation\");\n            return read(root,ordinary);\n        }\n        need(typed,\"missing original frame; no typed FORM publication matches this observation\");\n        equal(publication.get(\"frame\"),expected,\"complete same original typed FORM frame\");\n        byte[] raw=read(root,\"task/native-calendar-selection-frame.json\");\n        need(sha(raw).equals(publication.get(\"source_record_sha256\"))\n                &&sha(raw).equals(expected.get(\"phone_observation_record_sha256\"))\n                &&id.equals(obj(raw).get(\"observation_id\")),\"whole original typed FORM bytes/observation hash\");\n        return raw;\n    }\n    public static void main(String[] args)throws Exception{",
+      "count": 1
+    },
+    {
+      "before": "NativeAppEvidence.Frame f=frame(root,binding,e,read(root,\"task/native-app-frame-\"+id+\".json\"));",
+      "after": "NativeAppEvidence.Frame f=frame(root,binding,e,retainedFrame(root,binding,e));",
+      "count": 1
+    }
+  ],
+  "whole_original_restored": true,
+  "source_scope": "independent HOST consumer only",
+  "phone_operations": 0,
+  "production_source_changes": 0,
+  "actual_archive_consumed": false,
+  "business_qualified": false
+}

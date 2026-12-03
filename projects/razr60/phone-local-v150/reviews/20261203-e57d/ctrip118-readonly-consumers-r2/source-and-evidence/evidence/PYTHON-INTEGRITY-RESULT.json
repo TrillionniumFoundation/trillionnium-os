@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.ctrip118.history-integrity-tests.host.v1",
+  "passed": true,
+  "cases": 30,
+  "failures": 0,
+  "errors": 0,
+  "implementation": {
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/CtripHistoryReplay.py",
+    "bytes": 64541,
+    "sha256": "81e31ad70865f75f353176beb140195b6671b4b13f65f1eac1079756754b74a6"
+  },
+  "test_source": {
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/test_history_integrity.py",
+    "bytes": 8747,
+    "sha256": "1364aa19442516e2f9ee567d19331177d51b0fd084e5245d9c25ea68ee9a042e"
+  },
+  "output": {
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/ctrip118_archive_review/evidence/PYTHON-INTEGRITY-TESTS.log",
+    "bytes": 3086,
+    "sha256": "e412e126ef5c431cd8ef73314dfeb9c00218240686e5b0d61c654b06849adf6a"
+  },
+  "phone_operations": 0,
+  "actual_archive_consumed": false,
+  "business_qualified": false
+}

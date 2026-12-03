@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.ctrip118.preserved-unknown-launch.v1",
+  "job": {
+    "id": "1a23ca7e6d7-e37d-5b91",
+    "idempotency_key": "android-isolation-ctrip118-provider-typed-original-r2",
+    "launch_state": "launch_unknown",
+    "created_unix_ms": 1796313966295
+  },
+  "launch": {},
+  "authoritative_service_read": [
+    {
+      "name": "hepta-runtime-job-1a23ca7e6d7-e37d-5b91",
+      "resolution": "not_found",
+      "resolution_complete": true,
+      "observations": [
+        {
+          "scope": "system",
+          "observation_complete": true,
+          "properties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "MainPID": "0",
+            "InvocationID": "",
+            "SubState": "dead",
+            "ExecMainStatus": "0"
+          }
+        },
+        {
+          "scope": "user",
+          "observation_complete": true,
+          "properties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "MainPID": "0",
+            "InvocationID": "",
+            "SubState": "dead",
+            "ExecMainStatus": "0"
+          }
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "actual_execution_proved": false,
+  "original_unknown_not_reclassified": true,
+  "phone_operations": 0
+}

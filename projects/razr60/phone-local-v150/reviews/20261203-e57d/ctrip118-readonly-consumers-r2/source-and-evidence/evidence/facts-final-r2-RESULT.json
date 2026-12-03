@@ -1,0 +1,60 @@
+{
+  "actual_archive_consumed": false,
+  "android_ports": [],
+  "business_qualified": false,
+  "classes": [
+    {
+      "bytes": 17425,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/classes/org/trillionnium/hepta/local/CtripHistoryFacts.class",
+      "sha256": "ce76d81752ace5238a789db711f7a74b9816ea156e1d257e9b2c92cd8cbd520e"
+    },
+    {
+      "bytes": 2673,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/classes/org/trillionnium/hepta/local/CtripHistoryFactsLinkHostTest.class",
+      "sha256": "bc2a9f0dea8777775f6f3e27cc26c514a24e715789b65ed37fe159b9a4babe3c"
+    }
+  ],
+  "compile_exit": 0,
+  "compile_stderr": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/javac.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "linkage_exit": 0,
+  "linkage_stderr": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/linkage.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "linkage_stdout": {
+    "bytes": 214,
+    "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/linkage.stdout",
+    "sha256": "9308c5085de0b52a1353e1ab920430cbbd1e1763522181540ea045ea34aeee66"
+  },
+  "org_json": {
+    "bytes": 78332,
+    "path": "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+    "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "production_classes_overlaid": false,
+  "production_sdk": {
+    "bytes": 3619851,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar",
+    "sha256": "fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92"
+  },
+  "schema": "hepta.actual118.ctrip-history-facts-final-compile.v1",
+  "sources": {
+    "CtripHistoryFacts.java": {
+      "bytes": 13958,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/CtripHistoryFacts.java",
+      "sha256": "efce573b152d5123265d2260f2283bf6ee518ac258513aa4358d847d644321f3"
+    },
+    "CtripHistoryFactsLinkHostTest.java": {
+      "bytes": 1414,
+      "path": "/home/qq/hepta-ctrip-history-readonly118-e57dd0181fd1-20261203-r1/facts-final-r2/CtripHistoryFactsLinkHostTest.java",
+      "sha256": "d1ebf6ada06dc187677d5b8730c9369f417da68d7d64e08f3f4b6128991fd487"
+    }
+  }
+}

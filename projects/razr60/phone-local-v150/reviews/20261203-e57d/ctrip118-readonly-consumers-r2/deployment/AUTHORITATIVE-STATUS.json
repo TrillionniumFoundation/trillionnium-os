@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.authoritative-process-status.safe-projection.v1",
+  "host": "ai395",
+  "source_tool": "h_process_status",
+  "source_fields": {
+    "at_unix_ms": 1796315714696,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a23cc28e8d-e37d-5d6c",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 506,
+        "stored": 506
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "omitted_fields": [
+    "launch_nonce"
+  ],
+  "phone_operations": 0
+}
