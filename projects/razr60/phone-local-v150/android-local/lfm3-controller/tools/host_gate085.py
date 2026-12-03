@@ -6,6 +6,7 @@ accelerator inference, real application effects or an installed phone.
 import hashlib, json, re, shutil, sys
 from pathlib import Path
 import host_gate083, host_gate084
+import host_external_inputs as _host_inputs
 from host_gate082 import need
 
 NEW_GATE_NAMES = [
@@ -38,7 +39,7 @@ NATURAL_COUNTS = {
     "date": dict(cases=66, assertions=367),
     "original_notes": dict(cases=402, assertions=3345),
     "note": dict(cases=44, assertions=215),
-    "original_auto": dict(cases=55, assertions=916),
+    "original_auto": dict(cases=68, assertions=1027),
     "selection": dict(cases=11, assertions=40),
     "original_provider": dict(cases=451, assertions=2408),
     "fare": dict(cases=12, assertions=63),
@@ -75,13 +76,16 @@ class _Scope(host_gate083._Scope):
     def admit_exact(self, row):
         need(set(row) == {"path", "bytes", "sha256"}, "complete fixed extra file identity")
         self.extra[row["path"]] = dict(row)
+        actual=_host_inputs.actual_ref(row)
+        if actual["path"] in self.extra:need(self.extra[actual["path"]]==actual,"one full relocated extra identity")
+        self.extra[actual["path"]]=actual
 
     def file(self, row, where="either", historical=False, require_outer=True):
         if isinstance(row, dict) and row.get("path") in self.extra:
             expected = self.extra[row["path"]]
             need(where == "either" and {k: row.get(k) for k in expected} == expected,
                  "fixed historical/ABI reference differs")
-            p = Path(row["path"])
+            p = _host_inputs.physical(row["path"],expected)
             need(p.is_absolute() and p.resolve() == p and not p.is_symlink() and p.is_file(),
                  "fixed historical file must remain a regular unaliased file")
             raw = p.read_bytes()
@@ -278,9 +282,9 @@ def _natural(c, path, raw, v):
          and notes.get("assertions") == 3345 and notes.get("native_inference") is False
          and notes.get("android_runtime") is False, "original402 Notes cases differ")
     need(auto.get("source_unchanged") is True and auto.get("compile_inputs_before") == auto.get("compile_inputs_after")
-         and auto["cases"]["cases"] == 55 and auto["cases"]["assertions"] == 916
+         and auto["cases"]["cases"] == 68 and auto["cases"]["assertions"] == 1027
          and auto.get("model_inference") is False and auto.get("business_verified") is False,
-         "actual55 automatic selection cases differ")
+         "all 68 current automatic selection cases differ")
     need(provider.get("inputs_unchanged") is True and provider.get("tools_unchanged") is True
          and provider.get("tools_before") == provider.get("tools_after")
          and provider["cases"]["cases"] == 451 and provider["cases"]["assertions"] == 2408
@@ -319,11 +323,89 @@ def _natural(c, path, raw, v):
              and "phone_tested=false" in text, "actual natural executable stdout differs")
     return c.summary(path, raw, new_cases=133, new_assertions=685,
                      original_goal_cases=86, original_spacing_cases=41, original_notes_cases=402,
-                     original_auto_cases=55, original_provider_cases=451,
+                     original_auto_cases=68, original_provider_cases=451,
                      device_clock_executed=False, phone_business_verified=False)
 
 def natural(root, out, java_home, json_jar, source_inputs):
     return _natural(*_start(0, root, out, java_home, json_jar, source_inputs))
+
+def _city_current114_port_proof(c, path, value, ports, actual):
+    """Keep the original31 inventory after proving the exact repeated IO ref.
+
+    The original current result and its source_before/source_after arrays remain
+    untouched. Only this local proof view removes the second identical port row.
+    """
+    producer=_source(c,Path("tests/native-ctrip-city-probe/run_host.py"))
+    if (len(producer),_sha(producer))!=(8238,'aeb6e0c38b94940f813d98167b223f09c659b1f15916bec12ce7740a17941cc6'):
+        return actual
+    migration=value.get("current111_client_compiler_migration")
+    need(type(migration)is dict and set(migration)=={
+        "schema","actual_sdk_111","captured_old_client","actual_current_client","compiled_current_client",
+        "refusing_process_port","whole_current_client_inverse_equal","exact_factory_projection",
+        "old_captured_files_unchanged","commands","boundary","phone_operations","bootstrap_helper"}
+        and migration["schema"]=="hepta.current111.captured-client-compiler-migration.v1"
+        and migration["whole_current_client_inverse_equal"] is True
+        and migration["old_captured_files_unchanged"] is True
+        and type(migration["phone_operations"])is int and migration["phone_operations"]==0,
+        "complete actual client compiler migration required")
+    author=_source(c,Path("tools/current111_captured_client.py"))
+    need((len(author),_sha(author))==(4834,'35bf709ff3a3c03d92c1d9e6d2c4b380841da80acbfe4a444a82e170fd6200b5'),
+         "exact whole captured-client adapter source")
+    process=next((r for r in ports if r["path"]==str(CITY_PLATFORM/"org/trillionnium/hepta/local/HostRecoveryProcessBoundary.java")),None)
+    old_client=next((r for r in ports if r["path"]==str(CITY_PLATFORM/"org/trillionnium/hepta/local/PublicProfileBusinessRecoveryClient.java")),None)
+    need(process is not None and old_client is not None
+         and (process["bytes"],process["sha256"])==(331,'d782f07d995ec85c740194eeb262f4160de2bdfe32a0b0cc403de8ca50e2a1a9')
+         and (old_client["bytes"],old_client["sha256"])==(41259,'94f91993d5f6515d25191d83014f816ac232f1a80456921b0a0dbeb6341fe247')
+         and _host_inputs.logical_ref(migration["refusing_process_port"])==process
+         and _host_inputs.logical_ref(migration["captured_old_client"])==old_client,
+         "original exact old client and always-refusing process port")
+    duplicates=[i for i,row in enumerate(actual) if row==process]
+    need(len(actual)==32 and len(duplicates)==2
+         and len({row["path"] for row in actual})==31,
+         "exactly the observed second identical process-port reference, no other duplicates")
+    current_ref=dict(path=str(c.root/PKG/"PublicProfileBusinessRecoveryClient.java"),
+                     bytes=49866,sha256='91f03885c0e1af9200221bab56db52b58f792c61da49505f50390ff83dd6423c')
+    compiled_ref=dict(path=str(path.parent/"fixture/current111-client/PublicProfileBusinessRecoveryClient.java"),
+                      bytes=49837,sha256='c92273cb7a1b97b97f6dc077a22ab7e0b046f98ff43ef4d42addae95ce2a9b55')
+    need(migration["actual_current_client"]==current_ref and migration["compiled_current_client"]==compiled_ref,
+         "complete current client and actual generated compiler source")
+    current=c.file(current_ref,"source");compiled=c.file(compiled_ref,"output")
+    old=c.file(old_client);c.file(process)
+    factory=b'new ProcessBuilder("su","-c",command).redirectErrorStream(true).start()'
+    refusal=b'HostRecoveryProcessBoundary.start(command)'
+    need(current.count(factory)==1 and refusal not in current
+         and old.count(refusal)==1 and factory not in old
+         and compiled==current.replace(factory,refusal,1)
+         and compiled.count(refusal)==1 and compiled.replace(refusal,factory,1)==current
+         and migration["exact_factory_projection"]=={"before":factory.decode(),"after":refusal.decode()},
+         "whole current client roundtrip changes only the pre-existing refusing host IO endpoint")
+    stages=value["commands"]
+    need([row.get("label") for row in stages]==["javac","city"]
+         and migration["commands"]==[row["argv"] for row in stages],
+         "migration records the two complete actual compiler/executable commands")
+    argv=stages[0]["argv"]
+    logical_java=[str(_host_inputs.logical(x)) for x in argv if x.endswith(".java")]
+    historic=[x for x in logical_java if CITY_PLATFORM in Path(x).parents]
+    need(len(historic)==len(set(historic))==30
+         and set(historic)=={row["path"] for row in ports if row!=old_client}
+         and argv.count(compiled_ref["path"])==1 and current_ref["path"] not in argv,
+         "actual compiler uses each original30 ports once and the exact full current refusing client once")
+    bootstrap=migration["bootstrap_helper"]
+    expected_bootstrap={"actual":dict(path=str(c.root/"tests/background-session/prepare_fixture.py"),
+        bytes=33944,sha256='c37b2aea32010865d1687acdeb3dee1f42ce4073c3d03261c5ef9575425a5122'),
+        "whole_original_inverse":dict(bytes=33757,sha256='d6f10f18e787711fe178108ee3a2d07b1384990aaebb6e8e25059069c153a0b3'),
+        "whole_inverse_equal":True,"actual_current_helper_executed":True}
+    need(bootstrap==expected_bootstrap,"complete original bootstrap dependency migration")
+    c.file(bootstrap["actual"],"source")
+    module=_actual114_ui_sdk_module(c)
+    proof=module.verify_sdk114(c.root,migration["actual_sdk_111"],stages)
+    need(proof["actual_java_command_count"]==2,"both actual city commands bound to SDK114")
+    for row in proof["inputs"].values():
+        if c.root not in Path(row["path"]).parents:c.admit_exact(row)
+        c.file(row)
+    view=list(actual);view.pop(duplicates[1])
+    return view
+
 
 def _city(c, path, raw, v):
     need(v.get("schema") == "hepta.native-ctrip-city-probe-gate.v1" and v.get("passed") is True
@@ -347,7 +429,8 @@ def _city(c, path, raw, v):
     need(len(ports) == 31 and len({r["path"] for r in ports}) == 31,
          "only the exact31 historical platform Java ports may be reused")
     for row in ports:c.admit_exact({k:row[k] for k in ("path","bytes","sha256")})
-    actual_ports = [r for r in v["source_before"] if CITY_PLATFORM in Path(r["path"]).parents]
+    actual_ports = [_host_inputs.logical_ref(r) for r in v["source_before"] if CITY_PLATFORM in _host_inputs.logical(r["path"]).parents]
+    actual_ports = _city_current114_port_proof(c,path,v,ports,actual_ports)
     need({r["path"]:(r["bytes"],r["sha256"]) for r in actual_ports} ==
          {r["path"]:(r["bytes"],r["sha256"]) for r in ports} and len(actual_ports) == 31,
          "city historical fixture set differs")
@@ -388,6 +471,104 @@ def _city(c, path, raw, v):
 def city(root, out, java_home, json_jar, source_inputs):
     return _city(*_start(1, root, out, java_home, json_jar, source_inputs))
 
+def _navigation_current114_comparison_view(c, v, ports, actual, recorded):
+    """Prove one actual current client, then compare the unchanged old33 set.
+
+    The detached comparison view maps that single complete current compiler
+    input back to the original captured client. It does not claim that the old
+    client was compiled. All original receipts, argv and input arrays stay exact.
+    """
+    producer=_source(c,Path("tests/native-xiaomi-ordinary-preview/run_host.py"))
+    need((len(producer),_sha(producer))==(13345,'81b0e97fa850d7d001a05b43634fade35ef4efc8526dfebea363f3939fdbc5ec'),
+         "exact actual114 ordinary compiler producer")
+    parent_ref=dict(path=str(c.out/"native-xiaomi-preview-navigation/RESULT.json"),
+                    bytes=469267,sha256='fb0a7be36e5b3fb7910c1b7f8a8e6c7b0e0ed64833c2ea8360d45c5b35b118cd')
+    parent=json.loads(c.file(parent_ref,"output"))
+    need(parent.get("schema")=="hepta.xiaomi-preview-model-navigation.host.v1"
+         and parent.get("all_pass") is True and parent.get("source_unchanged") is True
+         and parent.get("inputs_before")==parent.get("inputs_after")
+         and parent.get("case_count")==25 and parent.get("assertions")==117
+         and parent.get("phone_operations")==0 and parent.get("model_inference") is False
+         and parent.get("business_verified") is False,
+         "complete actual same-run navigation producer")
+    migration=parent.get("current111_client_compiler_migration")
+    need(type(migration)is dict and set(migration)=={
+        "schema","actual_sdk_111","captured_old_client","actual_current_client","compiled_current_client",
+        "refusing_process_port","whole_current_client_inverse_equal","exact_factory_projection",
+        "old_captured_files_unchanged","commands","boundary","phone_operations","bootstrap_helper"}
+        and migration["schema"]=="hepta.current111.captured-client-compiler-migration.v1"
+        and migration["whole_current_client_inverse_equal"] is True
+        and migration["old_captured_files_unchanged"] is True
+        and type(migration["phone_operations"])is int and migration["phone_operations"]==0,
+        "complete actual navigation client migration required")
+    author=_source(c,Path("tools/current111_captured_client.py"))
+    need((len(author),_sha(author))==(4834,'35bf709ff3a3c03d92c1d9e6d2c4b380841da80acbfe4a444a82e170fd6200b5'),
+         "exact complete captured-client adapter")
+    process=next((r for r in ports if r["path"]==str(NAVIGATION_PLATFORM_ROOT/"org/trillionnium/hepta/local/HostRecoveryProcessBoundary.java")),None)
+    old_client=next((r for r in ports if r["path"]==str(NAVIGATION_PLATFORM_ROOT/"org/trillionnium/hepta/local/PublicProfileBusinessRecoveryClient.java")),None)
+    need(process is not None and old_client is not None
+         and (process["bytes"],process["sha256"])==(331,'d782f07d995ec85c740194eeb262f4160de2bdfe32a0b0cc403de8ca50e2a1a9')
+         and (old_client["bytes"],old_client["sha256"])==(41259,'94f91993d5f6515d25191d83014f816ac232f1a80456921b0a0dbeb6341fe247')
+         and _host_inputs.logical_ref(migration["refusing_process_port"])==process
+         and _host_inputs.logical_ref(migration["captured_old_client"])==old_client,
+         "exact original old client and refusing process port")
+    expected={r["path"] for r in ports if r!=old_client}
+    need(len(actual)==len(set(actual))==32 and set(actual)==expected
+         and set(recorded)==expected and old_client["path"] not in recorded,
+         "only the single captured client is replaced, every other32 historical compiler input remains")
+    for row in ports:
+        c.admit_exact(row);c.file(row)
+    current_ref=dict(path=str(c.root/PKG/"PublicProfileBusinessRecoveryClient.java"),
+                     bytes=49866,sha256='91f03885c0e1af9200221bab56db52b58f792c61da49505f50390ff83dd6423c')
+    compiled_ref=dict(path=str(c.out/"native-xiaomi-preview-navigation/fixture/current111-client/PublicProfileBusinessRecoveryClient.java"),
+                      bytes=49837,sha256='c92273cb7a1b97b97f6dc077a22ab7e0b046f98ff43ef4d42addae95ce2a9b55')
+    need(migration["actual_current_client"]==current_ref and migration["compiled_current_client"]==compiled_ref,
+         "the complete current client and exact generated compiler input")
+    current=c.file(current_ref,"source");compiled=c.file(compiled_ref,"output");old=c.file(old_client)
+    factory=b'new ProcessBuilder("su","-c",command).redirectErrorStream(true).start()'
+    refusal=b'HostRecoveryProcessBoundary.start(command)'
+    need(current.count(factory)==1 and refusal not in current
+         and old.count(refusal)==1 and factory not in old
+         and compiled==current.replace(factory,refusal,1)
+         and compiled.count(refusal)==1 and compiled.replace(refusal,factory,1)==current
+         and migration["exact_factory_projection"]=={"before":factory.decode(),"after":refusal.decode()},
+         "whole current client inverse changes only the pre-existing refusing host IO factory")
+    rows=[r for r in v["inputs_before"] if r["path"]==compiled_ref["path"]]
+    need(rows==[compiled_ref],"ordinary source inventory binds the same complete generated current client once")
+    stages=parent["commands"]
+    _commands(c,stages,["compile","cases","original-fixture-compile","original-cases"])
+    need(migration["commands"]==[row["argv"] for row in stages],
+         "migration includes all four complete actual navigation commands")
+    ordinary=next(r for r in v["commands"] if r.get("name")=="compile-complete-current-navigation")
+    for argv in (stages[0]["argv"],ordinary["argv"]):
+        historic=[str(_host_inputs.logical(x)) for x in argv if x.endswith(".java")
+                  and NAVIGATION_PLATFORM_ROOT in _host_inputs.logical(x).parents]
+        need(len(historic)==len(set(historic))==32 and set(historic)==expected
+             and argv.count(compiled_ref["path"])==1 and current_ref["path"] not in argv,
+             "both actual javac commands use the same32 old ports and exactly one current refusing client")
+    bootstrap=migration["bootstrap_helper"]
+    expected_bootstrap={"actual":dict(path=str(c.root/"tests/background-session/prepare_fixture.py"),
+        bytes=33944,sha256='c37b2aea32010865d1687acdeb3dee1f42ce4073c3d03261c5ef9575425a5122'),
+        "whole_original_inverse":dict(bytes=33757,sha256='d6f10f18e787711fe178108ee3a2d07b1384990aaebb6e8e25059069c153a0b3'),
+        "whole_inverse_equal":True,"actual_current_helper_executed":True}
+    need(bootstrap==expected_bootstrap,"complete original bootstrap helper migration")
+    c.file(bootstrap["actual"],"source")
+    sdk=_actual114_ui_sdk_module(c).verify_sdk114(c.root,migration["actual_sdk_111"],stages)
+    need(sdk["actual_java_command_count"]==4,"all four original navigation commands bound to actual114 SDK")
+    for row in sdk["inputs"].values():
+        if c.root not in Path(row["path"]).parents:c.admit_exact(row)
+        c.file(row)
+    c.current114_navigation_compiler_proof={"schema":"hepta.current114.navigation-client-comparison.v1",
+        "actual_navigation_parent":parent_ref,"original_port_inventory_count":33,
+        "actually_compiled_historical_ports":32,"actually_compiled_current_client":compiled_ref,
+        "actual_current_client":current_ref,"whole_current_client_factory_inverse":True,
+        "historical_client_compiled_as_current":False,"original_receipts_changed":False,
+        "legacy33_comparison_view_only":True,"phone_operations":0}
+    view=list(actual)+[old_client["path"]]
+    old_view=dict(recorded);old_view[old_client["path"]]=dict(old_client)
+    return view,old_view
+
+
 def _navigation_platform_ports(c, v):
     """Admit only the original33 recorded Android/host ports for navigation javac."""
     c.admit_exact(NAVIGATION_PLATFORM_PARENT)
@@ -402,18 +583,69 @@ def _navigation_platform_ports(c, v):
     need(len(ports) == len(expected) == 33, "exact original33 navigation platform ports required")
     commands = [r for r in v["commands"] if r.get("name") == "compile-complete-current-navigation"]
     need(len(commands) == 1, "one actual current navigation compiler required")
-    actual = [p for p in commands[0]["argv"] if p.endswith(".java")
-              and NAVIGATION_PLATFORM_ROOT in Path(p).parents]
+    actual = [str(_host_inputs.logical(p)) for p in commands[0]["argv"] if p.endswith(".java")
+              and NAVIGATION_PLATFORM_ROOT in _host_inputs.logical(p).parents]
+    compiled_historical_count=len(actual)
+    normalized=[_host_inputs.logical_ref(r) for r in v["inputs_before"]]
+    recorded = {r["path"]: r for r in normalized if r["path"] in expected}
+    if compiled_historical_count==32:
+        actual,recorded=_navigation_current114_comparison_view(c,v,ports,actual,recorded)
     need(len(actual) == len(set(actual)) == 33 and set(actual) == set(expected),
          "actual navigation historical Java inputs differ from the fixed33 ports")
-    recorded = {r["path"]: r for r in v["inputs_before"] if r["path"] in expected}
     need(len(recorded) == 33 and all(
          {k: recorded[p].get(k) for k in ("path", "bytes", "sha256")} == row
          for p, row in expected.items()), "recorded navigation port identities differ")
     for row in expected.values():
         c.admit_exact(row)
         c.file(row)
-    return 33
+    return compiled_historical_count
+
+
+def _actual114_ui_sdk_module(c):
+    """Use one byte-pinned read-only SDK/argv verifier across aggregate scopes."""
+    import importlib.util
+    path=c.root/"tests/source089-qualification/ui_current090.py"
+    raw=c.file(_ref(path))
+    need((len(raw),_sha(raw))==(19957, '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4'),
+         "exact current114 complete UI/SDK verifier source")
+    spec=importlib.util.spec_from_file_location("outer_current114_ui_sdk",path)
+    module=importlib.util.module_from_spec(spec)
+    exec(compile(raw,str(path),"exec"),module.__dict__)
+    return module
+
+
+def _actual114_controller_prefix(c, raw):
+    """Qualify current114 full bytes before the unchanged original086 inverse."""
+    if (len(raw), _sha(raw)) not in ((376765, '618838126c72cdf26e17def175344d90dee567f4941adca0c26e8313b1161253'),
+            (376832, '480acf064b50b738f24821527495e90aead65b3e1d7c03bd28ef8e7283176381')):
+        return raw, None
+    import importlib.util
+    relative = Path("tools/current114_provenance.py")
+    code = _source(c, relative)
+    need((len(code), _sha(code)) == (94007, '080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5'),
+         "exact current114 complete-source qualification author")
+    spec = importlib.util.spec_from_file_location("outer_actual114_controller_lineage", c.root / relative)
+    proof114 = importlib.util.module_from_spec(spec)
+    exec(compile(code, str(c.root / relative), "exec"), proof114.__dict__)
+    for dependency in proof114.sources():
+        c.file(_ref(dependency), "source")
+    current111, lineage114 = proof114.production(raw, str(PKG / "LocalTaskController.java"))
+    relative111 = Path("tools/current111_controller_qualification.py")
+    code111 = _source(c, relative111)
+    need((len(code111), _sha(code111)) == (19340, 'f3e98565355e7159bb35e6d2d682b3525ba356c0d2491a73d1c8b703608975e1'),
+         "exact current111 complete-controller qualification author")
+    spec111 = importlib.util.spec_from_file_location("outer_actual111_controller_lineage", c.root / relative111)
+    proof111 = importlib.util.module_from_spec(spec111)
+    exec(compile(code111, str(c.root / relative111), "exec"), proof111.__dict__)
+    qualified108, lineage111 = proof111.predecessor(current111)
+    need(lineage114["proof_copy_only"] is True and lineage114["whole_inverse_verified"] is True
+         and lineage114["whole_roundtrip_verified"] is True and lineage114["historical_source_compiled"] is False
+         and lineage111["proof_copy_only"] is True and lineage111["whole_source_inverse_verified"] is True
+         and lineage111["whole_source_roundtrip_verified"] is True
+         and lineage111["historical_controller_compiled"] is False
+         and lineage111["historical_controller_executed"] is False,
+         "complete current114/111 proof-copy chain, no historical execution")
+    return qualified108, {"actual114": lineage114, "actual111": lineage111}
 
 
 def _current086_ordinary_guard(c):
@@ -422,13 +654,14 @@ def _current086_ordinary_guard(c):
     hp=Path("tests/source086-qualification/predecessor.py")
     dp=Path("tests/source086-qualification/source-splices.json")
     helper=_source(c,hp);data=_source(c,dp)
-    need((len(helper),_sha(helper))==(1847,"a8ff293ec4bb98b25addc036e34b793bf4bca6de080ffcbd394f82ba2383be65")
+    need((len(helper),_sha(helper))==(2450,'bbc31e226dd8dc385596744149305bed5f204686112bd8f17f5aa244696f7b6f')
          and (len(data),_sha(data))==(54537,"4d8d0929ca40df17b76eb21cacf6c7d6727c98cd4ce1ec513b793ed756a1600b"),
          "exact reviewed086 guard qualification source required")
     spec=importlib.util.spec_from_file_location("ordinary086_source_proof",c.root/hp)
     proof=importlib.util.module_from_spec(spec);exec(compile(helper,str(c.root/hp),"exec"),proof.__dict__)
     current=_source(c,PKG/"LocalTaskController.java")
-    previous,qualification=proof.predecessor(current,"LocalTaskController")
+    qualified,actual114_lineage=_actual114_controller_prefix(c,current)
+    previous,qualification=proof.predecessor(qualified,"LocalTaskController")
     need(qualification["proof_copy_only"]and qualification["whole_round_trip_verified"],
          "whole086 guard proof roundtrip")
     extractor=Path("tests/observation-diagnostics/run_host.py")
@@ -462,7 +695,7 @@ def _ordinary(c, path, raw, v):
          and all(x == str(c.root) for x in v["current_receipt_sources"].values()),
          "ordinary gate dependencies must compile this canonical source")
     c.admit_exact(OCR_ABI)
-    _navigation_platform_ports(c, v)
+    compiled_historical_ports=_navigation_platform_ports(c, v)
     # Original navigation cases include precisely the historical layout already
     # admitted by the unchanged 083 scope; never use it as current production.
     c.rows(v["inputs_before"], historical=True)
@@ -498,7 +731,8 @@ def _ordinary(c, path, raw, v):
             need(all(row.get("passed") is True for row in cases), "ordinary case was not passed")
     _source(c, PKG/"HeptaAccessibilityService.java")
     _source(c, Path("tests/native-xiaomi-ordinary-preview/XiaomiOrdinaryVisualAutoHostTest.java"))
-    return c.summary(path, raw, navigation_cases=25, navigation_assertions=117, exact_historical_platform_ports=33,
+    return c.summary(path, raw, navigation_cases=25, navigation_assertions=117, exact_historical_platform_ports=compiled_historical_ports,
+                     current114_client_compiler_proof=getattr(c,"current114_navigation_compiler_proof",None),
                      ordinary_cases=9, ordinary_assertions=69, ui_cases=14, ui_assertions=197,
                      home_cases=38, home_assertions=372, orders_submitted=False, phone_business_verified=False)
 
@@ -521,7 +755,7 @@ def _refusal(c, path, raw, v):
          and v.get("current_diagnostic_carrier_replaced_value_port") is True,
          "actual refusal diagnostics boundary or complete48 cases differ")
     c.admit_exact(REFUSAL_ACTUAL)
-    matches = [r for r in v["input_before"] if r["path"] == REFUSAL_ACTUAL["path"]]
+    matches = [_host_inputs.logical_ref(r) for r in v["input_before"] if _host_inputs.logical_ref(r)["path"] == REFUSAL_ACTUAL["path"]]
     need(matches == [REFUSAL_ACTUAL], "exact original083 failure census required, never a new capture claim")
     c.rows(v["input_before"]);c.rows(v["tools_before"])
     _commands(c, v["commands"], ["compile","refusal-cases","original-38-sampling-cases"])
@@ -600,12 +834,17 @@ def _ocr(c, path, raw, v):
     hp=Path("tests/source086-qualification/predecessor.py")
     dp=Path("tests/source086-qualification/source-splices.json")
     helper=_source(c,hp);data=_source(c,dp)
-    need((len(helper),_sha(helper))==(1847,"a8ff293ec4bb98b25addc036e34b793bf4bca6de080ffcbd394f82ba2383be65")
+    need((len(helper),_sha(helper))==(2450,'bbc31e226dd8dc385596744149305bed5f204686112bd8f17f5aa244696f7b6f')
          and (len(data),_sha(data))==(54537,"4d8d0929ca40df17b76eb21cacf6c7d6727c98cd4ce1ec513b793ed756a1600b"),
          "exact reviewed086 OCR qualification source required")
     spec=importlib.util.spec_from_file_location("ocr086_complete_source_proof",c.root/hp)
     qualifier=importlib.util.module_from_spec(spec)
     exec(compile(helper,str(c.root/hp),"exec"),qualifier.__dict__)
+    controller,actual114_lineage=_actual114_controller_prefix(c,controller)
+    if actual114_lineage is not None:
+        need(v.get("actual114_controller_qualification")==actual114_lineage["actual114"]
+             and v.get("actual111_controller_qualification")==actual114_lineage["actual111"],
+             "independent full current114/111 OCR producer proof differs")
     controller,current086_proof=qualifier.predecessor(controller,"LocalTaskController")
     need(v.get("source086_qualification")==current086_proof,
          "complete current086 OCR source proof differs")

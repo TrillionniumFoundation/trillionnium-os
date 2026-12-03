@@ -1,0 +1,771 @@
+{
+  "actual_gates": 21,
+  "canonical185_pass_claimed": false,
+  "executions": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tools/test_mobi047_native_packaging.py",
+        "--out",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/mobi047-native-packaging"
+      ],
+      "elapsed_seconds": 5.3097344930283725,
+      "error": null,
+      "exit_code": 0,
+      "name": "mobi047-native-packaging",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/mobi047-native-packaging.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1541,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/mobi047-native-packaging.stdout",
+        "sha256": "401b276e22fc8875f8e1692363bd6b15c1cdc562e68809ba75b0e67a6cf01b10"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/mobi047-native-packaging"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/xiaomi-vl-auto/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/xiaomi-vl-automatic",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 10.551117775030434,
+      "error": null,
+      "exit_code": 0,
+      "name": "xiaomi-vl-automatic",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/xiaomi-vl-automatic.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 272,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/xiaomi-vl-automatic.stdout",
+        "sha256": "6e677447d300965aa718040f06289995c8a7da5dfd549775df5c1570f7b8ced9"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/xiaomi-vl-automatic"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/private-write-timing/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/private-write-timing",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9"
+      ],
+      "elapsed_seconds": 2.718734635040164,
+      "error": null,
+      "exit_code": 0,
+      "name": "private-write-timing",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/private-write-timing.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1307,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/private-write-timing.stdout",
+        "sha256": "4eeee6bd0654d187a7833344ce6f6ff263b39f4857b1399b5ca0d11e98737d58"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/private-write-timing"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/qualification-scope/run_host_tests.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/qualification-scope",
+        "--release8"
+      ],
+      "elapsed_seconds": 17.781491028610617,
+      "error": null,
+      "exit_code": 0,
+      "name": "qualification-scope",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/qualification-scope.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 114145,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/qualification-scope.stdout",
+        "sha256": "eed49f22660d4193e1c59becbf72fe23f7165382ef652f65532be2b890afff0d"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/qualification-scope"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/owner-authorization/run_host_tests.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/owner-authorization",
+        "--release8"
+      ],
+      "elapsed_seconds": 6.106090170796961,
+      "error": null,
+      "exit_code": 0,
+      "name": "owner-authorization",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/owner-authorization.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 235,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/owner-authorization.stdout",
+        "sha256": "58fe2d058a1762a74b8b056a22577bf9d3f1f885b8b9b115d3e4323bf1c7ff33"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/owner-authorization"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/ime-submit/run_host_tests.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/ime-submit",
+        "--release8"
+      ],
+      "elapsed_seconds": 15.603369837161154,
+      "error": null,
+      "exit_code": 0,
+      "name": "ime-submit",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/ime-submit.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 136,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/ime-submit.stdout",
+        "sha256": "8398e45664204bfc4634e59c9438e29fe93e15d188c02355d57ba2a20a9c401e"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/ime-submit"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/fixed-intent-tools/run_integration_tests.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/fixed-intent-integration",
+        "--release8"
+      ],
+      "elapsed_seconds": 5.614276234060526,
+      "error": null,
+      "exit_code": 0,
+      "name": "fixed-intent-integration",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/fixed-intent-integration.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 87,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/fixed-intent-integration.stdout",
+        "sha256": "6e50411f9d0a88921497917a391efdefb4ebd2aaf184c4ef15c19037d148ddb6"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/fixed-intent-integration"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/completion/run_host_tests.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/task-completion",
+        "--release8"
+      ],
+      "elapsed_seconds": 61.02032942697406,
+      "error": null,
+      "exit_code": 0,
+      "name": "task-completion",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/task-completion.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 87,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/task-completion.stdout",
+        "sha256": "6e50411f9d0a88921497917a391efdefb4ebd2aaf184c4ef15c19037d148ddb6"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/task-completion"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/calculator-completion/run_host_tests.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/calculator-completion-pure",
+        "--release8"
+      ],
+      "elapsed_seconds": 2.418664688244462,
+      "error": null,
+      "exit_code": 0,
+      "name": "calculator-completion-pure",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/calculator-completion-pure.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 115,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/calculator-completion-pure.stdout",
+        "sha256": "bd2c07f5d649eac59c4e14abf74065d9290fc6906b6b4f1bd2f6fde7bc648259"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/calculator-completion-pure"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/observation-collection/run_host_tests.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/observation-collection",
+        "--release8"
+      ],
+      "elapsed_seconds": 2.948358764871955,
+      "error": null,
+      "exit_code": 0,
+      "name": "observation-collection",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/observation-collection.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 128,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/observation-collection.stdout",
+        "sha256": "ea150f3a98a9f03b69fa593ce138521418f2308a449ab112d081d5804b4ed938"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/observation-collection"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/native-calendar-projection/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-calendar-projection",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 21.379535614978522,
+      "error": null,
+      "exit_code": 0,
+      "name": "native-calendar-projection",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-calendar-projection.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 312,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-calendar-projection.stdout",
+        "sha256": "02f63db1023ff785375a3ad77aaf1db2ae36ff607d0c5b4cb62ed4fd89fece6a"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/native-calendar-projection"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/profile-permission-ui/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/profile-permission-ui",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 3.6011157501488924,
+      "error": null,
+      "exit_code": 0,
+      "name": "profile-permission-ui",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/profile-permission-ui.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 332,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/profile-permission-ui.stdout",
+        "sha256": "30b758e0a777b30cc24f0eaada5742085cc832e4c758bc2fd333495a30e94df4"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/profile-permission-ui"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/notes-fixed-intent-fresh/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/notes-fixed-intent-fresh",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9"
+      ],
+      "elapsed_seconds": 4.728241702076048,
+      "error": null,
+      "exit_code": 0,
+      "name": "notes-fixed-intent-fresh",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/notes-fixed-intent-fresh.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 890,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/notes-fixed-intent-fresh.stdout",
+        "sha256": "b9d571369de07e0047cc9c25d7c25de7ea599b910c223ddd87e28247916609d7"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/notes-fixed-intent-fresh"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/native-xiaomi-preview-navigation/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-xiaomi-preview-navigation",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 6.071882665622979,
+      "error": null,
+      "exit_code": 0,
+      "name": "native-xiaomi-preview-navigation",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-xiaomi-preview-navigation.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2617,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-xiaomi-preview-navigation.stdout",
+        "sha256": "adf4e0cda7b8fc2265cbfd4dea9ee30bb0a3fd8ff9e3c2bba86a3bbf14bf2444"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/native-xiaomi-preview-navigation"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/native-calendar-final-input/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-calendar-final-input",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 0.043347524013370275,
+      "error": null,
+      "exit_code": 1,
+      "name": "native-calendar-final-input",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-calendar-final-input.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 356,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-calendar-final-input.stdout",
+        "sha256": "73c0d3d56455dee12ac3f56cc95b63c8aa89193540f347dde996234074abcee9"
+      },
+      "timeout_seconds": 720,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/native-calendar-final-input"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/native-xiaomi-home-initial-sampling/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/xiaomi-home-initial-sampling",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 32.739504820201546,
+      "error": null,
+      "exit_code": 0,
+      "name": "xiaomi-home-initial-sampling",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/xiaomi-home-initial-sampling.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 295,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/xiaomi-home-initial-sampling.stdout",
+        "sha256": "8856caa3c174d203475430bfc3866a84574084884835f56f69f9f9129b251c23"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/xiaomi-home-initial-sampling"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/native-ctrip-city-probe/run_host.py",
+        "--source-root",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output-dir",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-ctrip-city-probe"
+      ],
+      "elapsed_seconds": 4.842662351205945,
+      "error": null,
+      "exit_code": 0,
+      "name": "native-ctrip-city-probe",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-ctrip-city-probe.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 405,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-ctrip-city-probe.stdout",
+        "sha256": "eac51685dbed4a19b8d553ca6352c208b504f47193d766ce018b22e934ea2663"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/native-ctrip-city-probe"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/native-ctrip-post-effect-read/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-ctrip-post-effect-read",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 54.72765426989645,
+      "error": null,
+      "exit_code": 0,
+      "name": "native-ctrip-post-effect-read",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-ctrip-post-effect-read.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 296,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-ctrip-post-effect-read.stdout",
+        "sha256": "6c6d7756ff2a3d841dd718aa3eb88bdcb9c7de2012770996cde277e46d17348b"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/native-ctrip-post-effect-read"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/native-calendar-crop-candidates/run_host.py",
+        "--root",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--out",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-calendar-crop-candidates",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 1.3328482247889042,
+      "error": null,
+      "exit_code": 0,
+      "name": "native-calendar-crop-candidates",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-calendar-crop-candidates.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 318,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-calendar-crop-candidates.stdout",
+        "sha256": "ae0fcf5bd0f0c8ad9893dbd0e1f564265b86725dc5b03580a3b3582d44c21203"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/native-calendar-crop-candidates"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/mobi-notes-prompt/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/mobi-notes-prompt",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+        "--baseline-source",
+        "/home/alex/hepta-razr-phone082-root31de-20261128-model-r3/repo",
+        "--fixture-result",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/task-completion/RESULT.json"
+      ],
+      "elapsed_seconds": 4.230015315115452,
+      "error": null,
+      "exit_code": 0,
+      "name": "mobi-notes-prompt",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/mobi-notes-prompt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 290,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/mobi-notes-prompt.stdout",
+        "sha256": "ae33f0053f6151c6baedcc5c5781de02791506f409b96c1d7cbd2c3fbafe5084"
+      },
+      "timeout_seconds": 180,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/mobi-notes-prompt"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/native-xiaomi-ordinary-preview/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-xiaomi-ordinary-preview",
+        "--ui-result",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/xiaomi-vl-automatic/RESULT.json",
+        "--sampling-result",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/xiaomi-home-initial-sampling/RESULT.json",
+        "--task-result",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/task-completion/RESULT.json",
+        "--navigation-result",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-xiaomi-preview-navigation/RESULT.json"
+      ],
+      "elapsed_seconds": 12.576479461975396,
+      "error": null,
+      "exit_code": 0,
+      "name": "native-xiaomi-ordinary-preview",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-xiaomi-ordinary-preview.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 283,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/native-xiaomi-ordinary-preview.stdout",
+        "sha256": "0b616fd8ef7a74f6e2a07014d16307a583452823b7f6bd43cb30fd028f1b9981"
+      },
+      "timeout_seconds": 720,
+      "tmpdir": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/tmp/native-xiaomi-ordinary-preview"
+    }
+  ],
+  "failed14": [
+    "calculator-completion-pure",
+    "fixed-intent-integration",
+    "ime-submit",
+    "mobi-notes-prompt",
+    "mobi047-native-packaging",
+    "native-calendar-final-input",
+    "native-xiaomi-ordinary-preview",
+    "native-xiaomi-preview-navigation",
+    "notes-fixed-intent-fresh",
+    "observation-collection",
+    "owner-authorization",
+    "profile-permission-ui",
+    "qualification-scope",
+    "task-completion"
+  ],
+  "original_case_files_changed": false,
+  "parent_gate_names": [
+    "native-calendar-projection",
+    "xiaomi-home-initial-sampling",
+    "xiaomi-vl-automatic"
+  ],
+  "passed": false,
+  "passed_gates": 20,
+  "phone_operations": 0,
+  "schema": "hepta.current118.hostfix3.focused-execution.v1",
+  "source_inputs_unchanged": true,
+  "source_manifest": {
+    "bytes": 970175,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/SOURCE-MANIFEST.json",
+    "sha256": "e7372b5957c44ba11f6ad74cf6f10056d1ee054285d9bb89cabec2e3d1d1318e"
+  },
+  "validated": [
+    {
+      "name": "private-write-timing outer",
+      "passed": true,
+      "result": {
+        "actual_ax_diagnostic_helper_compiled_and_executed": true,
+        "assertions": 202,
+        "ax_publication_assertions": 79,
+        "ax_publication_cases": 7,
+        "bytes": 73958,
+        "cases": 22,
+        "original_clock_budgets_changed": false,
+        "path": "private-write-timing/RESULT.json",
+        "phone_operations": 0,
+        "real_phone_io_performance_proven": false,
+        "sha256": "eb4b624e1f85e4568e8a16f79406c6212a971ecb3fe3d14eb9e8c1694d422e0c"
+      }
+    },
+    {
+      "name": "calendar-crop outer",
+      "passed": true,
+      "result": {
+        "assertions": 1928,
+        "business_verified": false,
+        "bytes": 301414,
+        "cases": 53,
+        "date_selection_verified": false,
+        "model_executed": false,
+        "path": "native-calendar-crop-candidates/RESULT.json",
+        "phone_operations": 0,
+        "sha256": "a55170eeafac3c574dcc340e237daa7a5ecb238d73f258c0c66496aeb7b3bbac"
+      }
+    },
+    {
+      "name": "ctrip-city outer",
+      "passed": true,
+      "result": {
+        "actual_phone_city_page": false,
+        "assertions": 3832,
+        "business_verified": false,
+        "bytes": 463613,
+        "cases": 38,
+        "city_selection_or_search_verified": false,
+        "exact_historical_platform_ports": 31,
+        "path": "native-ctrip-city-probe/RESULT.json",
+        "phone_operations": 0,
+        "sha256": "6c40ef180137ef037af38f609344446be3ab10e9c243447ae70aaa60647aeec1",
+        "verified_file_count": 849
+      }
+    },
+    {
+      "name": "ctrip-post-effect outer",
+      "passed": true,
+      "result": {
+        "action_replayed": false,
+        "business_verified": false,
+        "bytes": 1995816,
+        "counterfactual_assertions": 10,
+        "counterfactual_cases": 1,
+        "deadline_extended": false,
+        "new_assertions": 531,
+        "new_cases": 36,
+        "original_assertions": 1323,
+        "original_cases": 68,
+        "path": "native-ctrip-post-effect-read/RESULT.json",
+        "phone_operations": 0,
+        "real_commands": 6,
+        "sha256": "86065e825c488e625771bad0d9e3e10e48265dffa879211489ab27fc53318033",
+        "typed095_assertions": 52,
+        "typed095_cases": 2,
+        "verified_file_count": 2200
+      }
+    },
+    {
+      "name": "mobi047 original receipt statements",
+      "passed": true,
+      "result": {
+        "bytes": 147672,
+        "cases": 46,
+        "native_model_executed": false,
+        "path": "mobi047-native-packaging/RESULT.json",
+        "phone_operations": 0,
+        "protocol_cases": 62,
+        "sha256": "a4eb8266a17794a30bdce4e16bc2e162c170b391a4593e23fed11f136ce779be",
+        "tls_allocations": 272,
+        "tls_frees": 272,
+        "tls_thread_exits": 136
+      }
+    },
+    {
+      "name": "permission original contract",
+      "passed": true,
+      "result": {
+        "assertions": 126,
+        "cases": 34,
+        "result": {
+          "bytes": 35909,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/gates/profile-permission-ui/RESULT.json",
+          "sha256": "8abd7cd1ded04e4485aa442a948e2c692f3ab3b5600ae240f4263c6f9bf18ed1"
+        }
+      }
+    }
+  ],
+  "validator_errors": [],
+  "validator_gate_names": [
+    "native-calendar-crop-candidates",
+    "native-ctrip-city-probe",
+    "native-ctrip-post-effect-read",
+    "private-write-timing"
+  ]
+}

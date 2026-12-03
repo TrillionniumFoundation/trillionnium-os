@@ -1,0 +1,584 @@
+{
+  "changes": [
+    {
+      "candidate": {
+        "bytes": 38663,
+        "sha256": "8089585dbab1b2815dadc503a630a78544be3294e2f00b9b9f573fd4d40255b6"
+      },
+      "edits": [
+        {
+          "after": "            raw=read(W/g['path']);qualified=raw\n            qualified,repair116=provenance114['candidate118_predecessor'](raw,g['path'],optional=True)\n            if repair116 is not None:report.setdefault('actual118_repair_qualifications',{})[name]=repair116\n",
+          "before": "            raw=read(W/g['path']);qualified=raw\n",
+          "count": 1
+        },
+        {
+          "after": "                qualified,proofs089[name]=current089.predecessor(qualified,g['path'])\n",
+          "before": "                qualified,proofs089[name]=current089.predecessor(raw,g['path'])\n",
+          "count": 1
+        },
+        {
+          "after": "(19957, '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4')",
+          "before": "(19957, '1da435bff15708ecd7baad1acf50e9db4bce78152d21ab8c7729cdac8c616f9f')",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 38445,
+        "sha256": "70bb01939600f309b3bbef8ce14132462483e5f20b113e2b141f62ef294f2e77"
+      },
+      "path": "tests/gemma4-visual/run_host.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 63456,
+        "sha256": "84c6174299a8dee1c4954977cd01d1630b4df7265517d6ad36e87354acc133d2"
+      },
+      "edits": [
+        {
+          "after": "    path=source/P/'LocalTaskController.java';raw=path.read_bytes()\n    qualifier=__import__('runpy').run_path(str(source/'tools/current114_provenance.py'))\n    qualified,repair=qualifier['candidate118_predecessor'](raw,str(P/'LocalTaskController.java'),optional=True)\n    need((len(qualified),sha(qualified))==(376765,'618838126c72cdf26e17def175344d90dee567f4941adca0c26e8313b1161253'),",
+          "before": "    path=source/P/'LocalTaskController.java';raw=path.read_bytes()\n    need((len(raw),sha(raw))==(376765,'618838126c72cdf26e17def175344d90dee567f4941adca0c26e8313b1161253'),",
+          "count": 1
+        },
+        {
+          "after": "return text,dict(schema='hepta.current-calendar-phase-timing-host-closure.v1',source=ref(path),\n        current118_source_qualification=repair,qualification_copy_not_compiled=True,",
+          "before": "return text,dict(schema='hepta.current-calendar-phase-timing-host-closure.v1',source=ref(path),",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 63158,
+        "sha256": "011e8ad95ad0bc877102c5ae32c1397650272d372935d24434bb29ca6243ea45"
+      },
+      "path": "tests/native-calendar-final-input/run_action_host.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 131795,
+        "sha256": "a65e17d181db3468e6f04aedb336c82f712447897a01660360b0ef3aa24053d7"
+      },
+      "edits": [
+        {
+          "after": "(94007,'080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5')",
+          "before": "(79105,'b8995c71ae29a8098b5223ce324267c3e37e6bac2795a5204058a4961bc79b77')",
+          "count": 1
+        },
+        {
+          "after": "    repair=None;actual=raw\n    repair_candidates={'AndroidManifest.xml': (2953, '227e96ab4fb21ed105039cf41218089164776d9a33b284f934dbc53a8ed0de1f'), 'src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java': (219421, 'efa7548c1785fe0b2660dfbe5e4b989632a4189ad082e482f3747e055a173cd0'), 'src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java': (188501, '3755c3a8b080504373881372f75ac3f9811cdb430315a8989fd1b051c05a8bab'), 'src/org/trillionnium/hepta/local/BackgroundAutoTargetPreferences.java': (16054, '99dccfe7771137405df26d4ae6a8b2345bece204fdd17e71ae48ed4ff95dbd38'), 'src/org/trillionnium/hepta/local/BackgroundSession.java': (180091, '823a607106b9b1a5a9e7e885777b06fd66be78ea26bd0f7f272f02ee96b1bd06'), 'src/org/trillionnium/hepta/local/LocalTaskController.java': (376832, '480acf064b50b738f24821527495e90aead65b3e1d7c03bd28ef8e7283176381'), 'src/org/trillionnium/hepta/local/MainActivity.java': (113909, '76094ffa51e7a45d43a50ee283215b7f7a4361ccbe758b09486490f9b5bd2e7d')}\n    if repair_candidates.get(relative)==(len(raw),sha(raw)):\n        raw,repair=source115_qualification()['candidate118_predecessor'](raw,relative)\n    if candidates.get(relative)!=(len(raw),sha(raw)):return raw,repair\n    previous,proof=source115_qualification()['current115_predecessor'](raw,relative)\n    if repair is not None:\n        proof=dict(proof,current=dict(bytes=len(actual),sha256=sha(actual)),\n                   integrated118_to_frozen116=repair,inverse_operations=repair['inverse_operations']+proof['inverse_operations'])\n    return previous,proof\n",
+          "before": "    if candidates.get(relative)!=(len(raw),sha(raw)):return raw,None\n    return source115_qualification()['current115_predecessor'](raw,relative)\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 130361,
+        "sha256": "aabb65e15615d6043cfe0ccaafa8db2c14a53e662634cca2bd582d520e7036aa"
+      },
+      "path": "tests/observation-diagnostics/run_host.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 13415,
+        "sha256": "9f25fb6034bc4e25b1fed21f789e80f9609170d2f06ee7c606c9cab6e99947d8"
+      },
+      "edits": [
+        {
+          "after": "    confirmation_helper=member(text,'    static boolean initializationConfirmationResampleAllowed(')\n    # This historical fixture has no public scope, dispatch, or effect authority.\n    # The new pure production predicate is verbatim; its optional resample must\n    # remain unavailable here. Original fence counters/refusals stay unchanged.\n    fixture_ports='''    static final class Config {final Object publicOwnGroupScope=null;}\n    final Config config=new Config();\n    final boolean profilePermissionWindowRequested=false,dispatched=false,profileRequestDispatched=false,effectInFlight=false;\n    int permissionPhysicalFence(Request request,boolean allowInitializationReturnResample){\n        if(allowInitializationReturnResample)throw new AssertionError(\"late-ready fixture has no public resample authority\");\n        return permissionPhysicalFence(request);\n    }\n'''\n    request='    static final class Request {final long deadline=1900;final String operation=\"prepare_done\";}'\n    insertion=audit_field+'\\n'+audit+'\\n'+confirmation_helper+'\\n'+fixture_ports+request\n    generated_text=original_template.replace('@@PREPARE_DONE_BODY@@',body)\n    generated_text=generated_text.replace(marker,insertion,1)",
+          "before": "    generated_text=original_template.replace('@@PREPARE_DONE_BODY@@',body)\n    generated_text=generated_text.replace(marker,audit_field+'\\n'+audit+'\\n'+marker,1)",
+          "count": 1
+        },
+        {
+          "after": "inverse=inverse.replace(insertion,marker,1).replace(body,'@@PREPARE_DONE_BODY@@',1)",
+          "before": "inverse=inverse.replace(audit_field+'\\n'+audit+'\\n'+marker,marker,1).replace(body,'@@PREPARE_DONE_BODY@@',1)",
+          "count": 1
+        },
+        {
+          "after": "if inverse!=original_template or generated_text.count(audit)!=1 or generated_text.count(body)!=1 or generated_text.count(confirmation_helper)!=1:",
+          "before": "if inverse!=original_template or generated_text.count(audit)!=1 or generated_text.count(body)!=1:",
+          "count": 1
+        },
+        {
+          "after": "        'diagnostic_instance':audit_field,'original_template_whole_inverse_verified':True,\n        'initialization_confirmation_helper':{'bytes':len(confirmation_helper.encode()),'sha256':hashlib.sha256(confirmation_helper.encode()).hexdigest()},\n        'closed_resample_ports':{'public_scope':None,'operation':'prepare_done','permission_window_requested':False,'dispatched':False,'request_dispatched':False,'effect_in_flight':False,'true_resample_argument_throws':True},",
+          "before": "        'diagnostic_instance':audit_field,'original_template_whole_inverse_verified':True,",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 11958,
+        "sha256": "53e7d2334eae50376aa969f563e56088a05be67b488033b1bd42a885ce70dd8d"
+      },
+      "path": "tests/profile-permission-ui/run_host.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 82899,
+        "sha256": "a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b"
+      },
+      "edits": [
+        {
+          "after": "# Copy all four complete production methods verbatim;",
+          "before": "# Copy all three complete production methods verbatim;",
+          "count": 1
+        },
+        {
+          "after": "        '    private static int strictInt(JSONObject value,String key)throws Exception{',\n        '    private static long strictLong(JSONObject value,String key)throws Exception{',",
+          "before": "        '    private static long strictLong(JSONObject value,String key)throws Exception{',",
+          "count": 1
+        },
+        {
+          "after": "'import org.json.JSONObject;\\nimport java.io.IOException;\\nimport org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;',1)",
+          "before": "'import org.json.JSONObject;\\nimport java.io.IOException;',1)",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 82730,
+        "sha256": "3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae"
+      },
+      "path": "tests/qualification-scope/prepare_fixture.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 19957,
+        "sha256": "1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4"
+      },
+      "edits": [
+        {
+          "after": "SDK114_HELPER={'bytes': 12101, 'sha256': 'b968a3eaff38913478a8c4ebc0744085d882c3d5f83adf4df951f7d9d4a01907'}",
+          "before": "SDK114_HELPER={'bytes': 12087, 'sha256': '7d935d96cf6591520c905543ab78694ae4fa7db22e405e8532ba333ac1174ad7'}",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 19957,
+        "sha256": "1da435bff15708ecd7baad1acf50e9db4bce78152d21ab8c7729cdac8c616f9f"
+      },
+      "path": "tests/source089-qualification/ui_current090.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 20400,
+        "sha256": "58334ec393e4f2ea3fe87630079e39a05cdf12f5e6c4a54613b50ece6ce1f410"
+      },
+      "edits": [
+        {
+          "after": "            current=(source/rel).read_bytes();qualified=current\n            qualified,repair116=provenance114['candidate118_predecessor'](current,rel,optional=True)\n            if repair116 is not None:r.setdefault('actual118_repair_fixed_qualification',{})[rel]=repair116\n",
+          "before": "            current=(source/rel).read_bytes();qualified=current\n",
+          "count": 1
+        },
+        {
+          "after": "                qualified,current_proof=current089.predecessor(qualified,rel)\n",
+          "before": "                qualified,current_proof=current089.predecessor(current,rel)\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 20189,
+        "sha256": "9915665a3c15544132c2473651befc36b6e493ecce79b0505df1698ea8789dc6"
+      },
+      "path": "tests/xiaomi-vl-auto/run_host.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 8834,
+        "sha256": "576d3e1e0704a5bc7fc9db3a672a3bdc28f739d698c0650b75e15637970b5edd"
+      },
+      "edits": [
+        {
+          "after": "immutable118 production inputs.",
+          "before": "immutable116 production inputs.",
+          "count": 1
+        },
+        {
+          "after": "MANIFEST=Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json')",
+          "before": "MANIFEST=R/'diagnostic116-integrated-20261203-r1/SOURCE-MANIFEST.json'",
+          "count": 1
+        },
+        {
+          "after": "MANIFEST_PIN={'bytes':960324,'sha256':'91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306'}",
+          "before": "MANIFEST_PIN={'bytes':951348,'sha256':'2e38146af22b6c8f3c40de97d98d781e7c59b61c4a74217303e38a2de9513237'}",
+          "count": 1
+        },
+        {
+          "after": "manifest['schema']=='hepta.integrated118.source-freeze.v1' and manifest['version_code']==118",
+          "before": "manifest['schema']=='hepta.integrated116.source-freeze.v1' and manifest['version_code']==116",
+          "count": 1
+        },
+        {
+          "after": "manifest['tree_sha256']=='354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e'",
+          "before": "manifest['tree_sha256']=='dd92865ec24ef2ebe4913b730e2af30290588e5cfe5fb7c872ab2d0416ee8146'",
+          "count": 1
+        },
+        {
+          "after": "'actual118 production source freeze; HOST-only files may differ'",
+          "before": "'actual116 production source freeze; HOST-only files may differ'",
+          "count": 1
+        },
+        {
+          "after": "schema='hepta.actual118.native-qualification-application-join.v1'",
+          "before": "schema='hepta.actual116.native-qualification-application-join.v1'",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 8798,
+        "sha256": "0626d534b639e27cf3c86e10aa3822afc73a5ee7aa04ab3b29cfde4cdf314aab"
+      },
+      "path": "tools/current114_mobi_component.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 94007,
+        "sha256": "080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5"
+      },
+      "edits": [
+        {
+          "after": "def _production116(raw,relative):\n",
+          "before": "def production(raw,relative):\n",
+          "count": 1
+        },
+        {
+          "after": "\n\n# Six reviewed Java members plus version metadata are a closed additional whole-source proof prefix.\n# Existing115/116/114-to111 proofs and their closed15 domain stay unchanged.\n_CURRENT118_REPAIRS = json.loads('[{\"candidate\":{\"bytes\":2953,\"sha256\":\"227e96ab4fb21ed105039cf41218089164776d9a33b284f934dbc53a8ed0de1f\"},\"original\":{\"bytes\":2953,\"sha256\":\"96a253f8884fc628b9979df6717a051856d56b7e971b75d45ce0802f1a813f1f\"},\"path\":\"AndroidManifest.xml\",\"splices\":[{\"after\":\"<manifest xmlns:android=\\\\\"http://schemas.android.com/apk/res/android\\\\\" package=\\\\\"org.trillionnium.hepta.local\\\\\" android:versionCode=\\\\\"118\\\\\" android:versionName=\\\\\"0.118.0\\\\\">\\\\n\",\"before\":\"<manifest xmlns:android=\\\\\"http://schemas.android.com/apk/res/android\\\\\" package=\\\\\"org.trillionnium.hepta.local\\\\\" android:versionCode=\\\\\"116\\\\\" android:versionName=\\\\\"0.116.0\\\\\">\\\\n\",\"offset_after\":39,\"offset_before\":39}]},{\"candidate\":{\"bytes\":219421,\"sha256\":\"efa7548c1785fe0b2660dfbe5e4b989632a4189ad082e482f3747e055a173cd0\"},\"original\":{\"bytes\":217890,\"sha256\":\"b8f929982f12ca6dfb54d5bea647035b187a1d72c0b1402300cfd62b1f1d1d20\"},\"path\":\"src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java\",\"splices\":[{\"after\":\"                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,\\\\n                        initializationConfirmationResampleAllowed(r.operation,config.publicOwnGroupScope!=null,\\\\n                                wasReady,profileConfirmationSample,profilePreparing,profilePermissionWindowRequested,\\\\n                                dispatched,profileRequestDispatched,effectInFlight)));\\\\n\",\"before\":\"                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));\\\\n\",\"offset_after\":36484,\"offset_before\":36484},{\"after\":\"                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,\\\\n                        initializationConfirmationResampleAllowed(r.operation,config.publicOwnGroupScope!=null,\\\\n                                wasReady,profileConfirmationSample,profilePreparing,profilePermissionWindowRequested,\\\\n                                dispatched,profileRequestDispatched,effectInFlight)));\\\\n\",\"before\":\"                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));\\\\n\",\"offset_after\":37738,\"offset_before\":37423},{\"after\":\"    /** Final confirmation may discard one exact permission-to-target read only\\\\n     * while both readiness observations are APP_READY and no permission UI or\\\\n     * input was requested. The live owner enforces its original shared one-read\\\\n     * budget, deadline and complete Binder/cookie/UID/topology checks. This flag\\\\n     * grants no task, permission, input or cleanup authority. */\\\\n    static boolean initializationConfirmationResampleAllowed(String operation,boolean publicScope,boolean wasReady,\\\\n            String confirmationSample,boolean preparing,boolean permissionWindowRequested,boolean dispatched,\\\\n            boolean requestDispatched,boolean effectInFlight){\\\\n        return \\\\\"prepare_done\\\\\".equals(operation)&&publicScope&&wasReady&&\\\\\"APP_READY\\\\\".equals(confirmationSample)&&preparing\\\\n                &&!permissionWindowRequested&&!dispatched&&!requestDispatched&&!effectInFlight;\\\\n    }\\\\n\",\"before\":\"\",\"offset_after\":159428,\"offset_before\":158798}]},{\"candidate\":{\"bytes\":188501,\"sha256\":\"3755c3a8b080504373881372f75ac3f9811cdb430315a8989fd1b051c05a8bab\"},\"original\":{\"bytes\":188502,\"sha256\":\"d35100f39420deab26dfd36e48390dd29a84acd31b141606311c8819e10b5690\"},\"path\":\"src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java\",\"splices\":[{\"after\":\"        public static JSONObject returnedCleanupFieldView(JSONObject value)throws Exception{\\\\n\",\"before\":\"        private static JSONObject returnedCleanupFieldView(JSONObject value)throws Exception{\\\\n\",\"offset_after\":112895,\"offset_before\":112895}]},{\"candidate\":{\"bytes\":16054,\"sha256\":\"99dccfe7771137405df26d4ae6a8b2345bece204fdd17e71ae48ed4ff95dbd38\"},\"original\":{\"bytes\":15424,\"sha256\":\"756159c5adfd229559d60427f3c060ae64ba77e320a7d01e8e377fb5ecf6f49e\"},\"path\":\"src/org/trillionnium/hepta/local/BackgroundAutoTargetPreferences.java\",\"splices\":[{\"after\":\"            boolean managedNotes=p!=null&&ProfileTarget.NOTES.equals(p.packageName);\\\\n            if(managedNotes)supported=ModelProfile.LFM3.id.equals(modelProfile);\\\\n            boolean managedLfm3Text=p!=null&&ModelProfile.LFM3.id.equals(modelProfile)\\\\n                    &&(ProfileTarget.NOTES.equals(p.packageName)||ProfileTarget.CTRIP.equals(p.packageName)\\\\n                        ||ProfileTarget.XIAOMI.equals(p.packageName));\\\\n            // GPU is explicit for LFM3 text in these three installed profile targets only.\\\\n            need(supported&&(\\\\\"npu\\\\\".equals(compute)||(managedLfm3Text&&\\\\\"gpu\\\\\".equals(compute))),\\\\n                    \\\\\"\u81ea\u52a8\u76ee\u6807\u7684\u9996\u9009\u6a21\u578b\u7ec4\u5408\u4e0d\u53d7\u652f\u6301\\\\\");\\\\n\",\"before\":\"            if(p!=null&&ProfileTarget.NOTES.equals(p.packageName))supported=ModelProfile.LFM3.id.equals(modelProfile);\\\\n            need(supported&&\\\\\"npu\\\\\".equals(compute),\\\\\"\u81ea\u52a8\u76ee\u6807\u7684\u9996\u9009\u6a21\u578b\u7ec4\u5408\u4e0d\u53d7\u652f\u6301\\\\\");\\\\n\",\"offset_after\":2978,\"offset_before\":2978},{\"after\":\"        Entry withCompute(String preferredCompute){return new Entry(choice,displayMode,modelProfile,preferredCompute);}\\\\n\",\"before\":\"\",\"offset_after\":4432,\"offset_before\":3962},{\"after\":\"            return \\\\\"LFM3-1.7B \u00b7 \\\\\"+(\\\\\"gpu\\\\\".equals(compute)?\\\\\"Adreno GPU\\\\\":\\\\\"NPU\\\\\");\\\\n\",\"before\":\"            return \\\\\"LFM3-1.7B \u00b7 NPU\\\\\";\\\\n\",\"offset_after\":5876,\"offset_before\":5286}]},{\"candidate\":{\"bytes\":180091,\"sha256\":\"823a607106b9b1a5a9e7e885777b06fd66be78ea26bd0f7f272f02ee96b1bd06\"},\"original\":{\"bytes\":176247,\"sha256\":\"6e38a3358efb9e66b745e772ccc27953e3b6237c09a971cf1afccfc69d254ba8\"},\"path\":\"src/org/trillionnium/hepta/local/BackgroundSession.java\",\"splices\":[{\"after\":\"        if(proof.has(\\\\\"returned_leaf_retirement_read\\\\\")){\\\\n            if(!publicCleanup)throw new IOException(\\\\\"profile returned-leaf cleanup diagnostic outside public scope\\\\\");\\\\n            JSONObject fields=PublicProfileBusinessAbsenceRecovery.Request.returnedCleanupFieldView(proof);\\\\n            // The shared117 parser preserves valid historical failure diagnostics. This\\\\n            // consumer accepts only the current producer\\'s successful terminal shape.\\\\n            JSONObject read=proof.getJSONObject(\\\\\"returned_leaf_retirement_read\\\\\");\\\\n            requireProfileFields(read,\\\\\"schema\\\\\",\\\\\"original_deadline_elapsed_ms\\\\\",\\\\\"started_elapsed_ms\\\\\",\\\\n                    \\\\\"leaf_effect_entered_elapsed_ms\\\\\",\\\\\"leaf_effect_returned_elapsed_ms\\\\\",\\\\\"leaf_call_return_observed\\\\\",\\\\n                    \\\\\"last_sample_started_elapsed_ms\\\\\",\\\\\"discarded_sample_count\\\\\",\\\\\"last_discarded_reason\\\\\",\\\\n                    \\\\\"last_stage\\\\\",\\\\\"failure_code\\\\\",\\\\\"failure_exception_class\\\\\",\\\\\"maximum_census_age_ms\\\\\",\\\\n                    \\\\\"deadline_extended\\\\\",\\\\\"business_admission_restored\\\\\",\\\\\"serialized_evidence_is_authority\\\\\");\\\\n            if(!\\\\\"hepta.profile-returned-leaf-retirement-read.v1\\\\\".equals(read.getString(\\\\\"schema\\\\\"))\\\\n                    ||strictLong(read,\\\\\"maximum_census_age_ms\\\\\")!=1500\\\\n                    ||!Boolean.TRUE.equals(read.get(\\\\\"leaf_call_return_observed\\\\\"))\\\\n                    ||!Boolean.FALSE.equals(read.get(\\\\\"deadline_extended\\\\\"))\\\\n                    ||!Boolean.FALSE.equals(read.get(\\\\\"business_admission_restored\\\\\"))\\\\n                    ||!Boolean.FALSE.equals(read.get(\\\\\"serialized_evidence_is_authority\\\\\"))\\\\n                    ||!\\\\\"retirement_census_started\\\\\".equals(read.getString(\\\\\"last_stage\\\\\"))\\\\n                    ||!read.isNull(\\\\\"failure_code\\\\\")||!read.isNull(\\\\\"failure_exception_class\\\\\"))\\\\n                throw new IOException(\\\\\"profile returned-leaf diagnostic does not describe a successful bounded read\\\\\");\\\\n            long deadline=strictLong(read,\\\\\"original_deadline_elapsed_ms\\\\\"),started=strictLong(read,\\\\\"started_elapsed_ms\\\\\"),\\\\n                    entered=strictLong(read,\\\\\"leaf_effect_entered_elapsed_ms\\\\\"),returned=strictLong(read,\\\\\"leaf_effect_returned_elapsed_ms\\\\\"),\\\\n                    sampled=strictLong(read,\\\\\"last_sample_started_elapsed_ms\\\\\");\\\\n            if(started<0||deadline<=started||entered<started||returned<entered||sampled<returned||sampled>=deadline)\\\\n                throw new IOException(\\\\\"profile returned-leaf diagnostic clock order or original deadline differs\\\\\");\\\\n            int discarded=strictInt(read,\\\\\"discarded_sample_count\\\\\");\\\\n            if(discarded<0||(discarded==0&&!read.isNull(\\\\\"last_discarded_reason\\\\\"))\\\\n                    ||(discarded>0&&!(\\\\\"same_owned_empty_taskinfo\\\\\".equals(read.get(\\\\\"last_discarded_reason\\\\\"))\\\\n                        ||\\\\\"global_leaf_precedes_empty_children\\\\\".equals(read.get(\\\\\"last_discarded_reason\\\\\")))))\\\\n                throw new IOException(\\\\\"profile returned-leaf discarded-read diagnostic differs\\\\\");\\\\n            // This diagnostic cannot establish cleanup. Its surrounding authenticated\\\\n            // reply must still pass all original scope, identity, history and absence\\\\n            // checks below; a returned removal always refers to this one owned leaf.\\\\n            if(!proof.has(\\\\\"public_foreign_recent_history\\\\\")||proof.getJSONArray(\\\\\"owned_tasks\\\\\").length()!=1\\\\n                    ||strictInt(proof,\\\\\"display_id\\\\\")<=1\\\\n                    ||!Boolean.TRUE.equals(proof.get(\\\\\"cleanup_known\\\\\"))\\\\n                    ||!Boolean.TRUE.equals(proof.get(\\\\\"live_tasks_absent\\\\\"))\\\\n                    ||!Boolean.TRUE.equals(proof.get(\\\\\"recents_tasks_absent\\\\\"))\\\\n                    ||!Boolean.FALSE.equals(proof.get(\\\\\"foreign_tasks_present\\\\\"))\\\\n                    ||!Boolean.FALSE.equals(proof.get(\\\\\"identity_unknown\\\\\")))\\\\n                throw new IOException(\\\\\"profile returned-leaf diagnostic disagrees with actual cleanup\\\\\");\\\\n            return fields;\\\\n        }\\\\n\",\"before\":\"\",\"offset_after\":127585,\"offset_before\":127585}]},{\"candidate\":{\"bytes\":376832,\"sha256\":\"480acf064b50b738f24821527495e90aead65b3e1d7c03bd28ef8e7283176381\"},\"original\":{\"bytes\":376765,\"sha256\":\"618838126c72cdf26e17def175344d90dee567f4941adca0c26e8313b1161253\"},\"path\":\"src/org/trillionnium/hepta/local/LocalTaskController.java\",\"splices\":[{\"after\":\"        if(runtime==null||runtime.profile!=ModelProfile.LFM3\\\\n                ||!(\\\\\"npu\\\\\".equals(runtime.compute)||\\\\\"gpu\\\\\".equals(runtime.compute))\\\\n                ||runtime.contextTokens!=8192||runtime.threads!=4\\\\n\",\"before\":\"        if(runtime==null||runtime.profile!=ModelProfile.LFM3||!\\\\\"npu\\\\\".equals(runtime.compute)||runtime.contextTokens!=8192||runtime.threads!=4\\\\n\",\"offset_after\":201261,\"offset_before\":201261}]},{\"candidate\":{\"bytes\":113909,\"sha256\":\"76094ffa51e7a45d43a50ee283215b7f7a4361ccbe758b09486490f9b5bd2e7d\"},\"original\":{\"bytes\":113660,\"sha256\":\"0dde051a9ff08120aefaaf25cf693999532b06668b7aede9d50e57f23fe84a10\"},\"path\":\"src/org/trillionnium/hepta/local/MainActivity.java\",\"splices\":[{\"after\":\"                    if(org.trillionnium.hepta.background.ProfileTarget.NOTES.equals(target.packageName))candidates.add(item.withCompute(\\\\\"gpu\\\\\"));\\\\n                    else candidates.add(item.withModel(ModelProfile.MOBI047_35B));\\\\n\",\"before\":\"                    if(!org.trillionnium.hepta.background.ProfileTarget.NOTES.equals(target.packageName))candidates.add(item.withModel(ModelProfile.MOBI047_35B));\\\\n\",\"offset_after\":68221,\"offset_before\":68221},{\"after\":\"                        candidates.add(item.withModel(ModelProfile.LFM3));\\\\n                        candidates.add(item.withModel(ModelProfile.LFM3).withCompute(\\\\\"gpu\\\\\"));\\\\n                        candidates.add(item.withModel(ModelProfile.LFM3_VL_2B));\\\\n\",\"before\":\"                        candidates.add(item.withModel(ModelProfile.LFM3));candidates.add(item.withModel(ModelProfile.LFM3_VL_2B));\\\\n\",\"offset_after\":68555,\"offset_before\":68490},{\"after\":\"                        candidates.add(item.withCompute(\\\\\"gpu\\\\\"));\\\\n\",\"before\":\"\",\"offset_after\":69023,\"offset_before\":68839}]}]')\n_CURRENT118_REPAIR_DELTA = {'bytes': 13540, 'sha256': '1a21214969363216e6ac262d3bf7d579fc6f70ef4bbac3c762c0077d0c3b2ef1'}\n\ndef candidate118_predecessor(raw,relative,optional=False):\n    \"\"\"Qualify an entire exact repaired file; never return a compiler source.\"\"\"\n    need(type(raw)is bytes and type(relative)is str,'whole repair source bytes and member required')\n    rows=[r for r in _CURRENT118_REPAIRS if r['path']==relative]\n    need(len(_CURRENT118_REPAIRS)==7 and len({r['path']for r in _CURRENT118_REPAIRS})==7,\n         'closed seven reviewed production members')\n    if optional and (len(rows)!=1 or pin(raw)!=rows[0]['candidate']):return raw,None\n    need(len(rows)==1 and pin(raw)==rows[0]['candidate'],'exact complete repaired source required: '+relative)\n    row=rows[0];previous=raw.decode('utf-8')\n    for edit in reversed(row['splices']):\n        at=edit['offset_after'];old,new=edit['before'],edit['after']\n        need(type(at)is int and 0<=at<=len(previous) and previous[at:at+len(new)]==new,\n             'exact repair inverse position and complete context')\n        previous=previous[:at]+old+previous[at+len(new):]\n    result=previous.encode('utf-8');need(pin(result)==row['original'],'whole frozen116 predecessor required')\n    for edit in reversed(row['splices']):\n        at=edit['offset_before'];old,new=edit['before'],edit['after']\n        need(type(at)is int and 0<=at<=len(previous) and previous[at:at+len(old)]==old,\n             'exact frozen116 forward position and complete context')\n        previous=previous[:at]+new+previous[at+len(old):]\n    need(previous.encode('utf-8')==raw,'whole repaired source roundtrip')\n    return result,dict(schema='hepta.current118.integrated-to-frozen116-proof-copy.v1',\n        source_path=relative,current=pin(raw),previous=pin(result),inverse_operations=len(row['splices']),\n        whole_inverse_verified=True,whole_roundtrip_verified=True,proof_copy_only=True,\n        historical_source_compiled=False,actual_current_source_compilation_required=True,\n        delta_author_pin=dict(_CURRENT118_REPAIR_DELTA),phone_operations=0,\n        proof_inputs=[dict(path=str(p),**pin(read(p)))for p in sources()])\n\ndef production(raw,relative):\n    previous,prefix=candidate118_predecessor(raw,relative,optional=True)\n    result,legacy=_production116(previous,relative)\n    if prefix is None:return result,legacy\n    combined=dict(legacy)\n    combined.update(schema='hepta.current118.integrated-to-frozen111-source-proof-copy.v1',\n        kind='reviewed118-to-frozen111',current=pin(raw),\n        inverse_operations=prefix['inverse_operations']+legacy['inverse_operations'],\n        integrated118_to_frozen116=prefix,frozen116_and_older=legacy)\n    return result,combined\n",
+          "before": "",
+          "offset_after": 79109,
+          "offset_before": 79109
+        }
+      ],
+      "original": {
+        "bytes": 79105,
+        "sha256": "b8995c71ae29a8098b5223ce324267c3e37e6bac2795a5204058a4961bc79b77"
+      },
+      "path": "tools/current114_provenance.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 12101,
+        "sha256": "b968a3eaff38913478a8c4ebc0744085d882c3d5f83adf4df951f7d9d4a01907"
+      },
+      "edits": [
+        {
+          "after": "READY = Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/HOST-READY.json')",
+          "before": "READY = Path('/home/qq/hepta-razr-root1876-20261129/actual116-complete-sdk-classes-369b-r1/HOST-READY.json')",
+          "count": 1
+        },
+        {
+          "after": "(286406, 'caadef20d22d2b7342136d1053ff44bd1d79bef377d0d2ae6025e9bdd47d9fb7')",
+          "before": "(287575, '07538b7498a664cc62a959ae7c3ab9883efeba5923ff3ab24183067999293ffc')",
+          "count": 1
+        },
+        {
+          "after": "(3619851, 'fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92')",
+          "before": "(3618702, 'f7c9cd74e1b52058be565cb4cc5bb39c514004f1041d52105578f97a013d0bef')",
+          "count": 1
+        },
+        {
+          "after": "(960324, '91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306')",
+          "before": "(951348, '2e38146af22b6c8f3c40de97d98d781e7c59b61c4a74217303e38a2de9513237')",
+          "count": 1
+        },
+        {
+          "after": "(1559313, 'ee68d87cf4eb7b5b3bb6539a41e32f74f0cd6adf12e1c11156ac84929d76d6ef')",
+          "before": "(1558914, '221f555826a316ef4c60d3dd2a6feb606753707495414ccd97a067116884f691')",
+          "count": 1
+        },
+        {
+          "after": "(458097, '66b51198c0b3913bad54c3397b520dde31fcf3f32064d196490d44d218c8a05f')",
+          "before": "(458092, 'c2d43245e00c1fca317db31084a5a2ab58b26dbf39be4bc453166ccc1556d4da')",
+          "count": 1
+        },
+        {
+          "after": "TREE = '354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e'",
+          "before": "TREE = 'dd92865ec24ef2ebe4913b730e2af30290588e5cfe5fb7c872ab2d0416ee8146'",
+          "count": 1
+        },
+        {
+          "after": "'whole_source_files': 3864",
+          "before": "'whole_source_files': 3862",
+          "count": 1
+        },
+        {
+          "after": "len(manifest['files']) != 3864",
+          "before": "len(manifest['files']) != 3862",
+          "count": 1
+        },
+        {
+          "after": "'hepta.actual118.complete-sdk-classes-ai.v1'",
+          "before": "'hepta.actual116.complete-sdk-classes-ai.v1'",
+          "count": 1
+        },
+        {
+          "after": "'candidate_code_version': 118",
+          "before": "'candidate_code_version': 116",
+          "count": 1
+        },
+        {
+          "after": "'hepta.integrated118.source-freeze.v1'",
+          "before": "'hepta.integrated116.source-freeze.v1'",
+          "count": 1
+        },
+        {
+          "after": "manifest['version_code'] != 118",
+          "before": "manifest['version_code'] != 116",
+          "count": 1
+        },
+        {
+          "after": "'hepta.integrated118.sdk-classes.v1'",
+          "before": "'hepta.integrated116.sdk-classes.v1'",
+          "count": 1
+        },
+        {
+          "after": "'hepta.integrated118.complete-android-build.v1'",
+          "before": "'hepta.integrated116.complete-android-build.v1'",
+          "count": 1
+        },
+        {
+          "after": "compiled['version_code'] != 118",
+          "before": "compiled['version_code'] != 116",
+          "count": 1
+        },
+        {
+          "after": "'candidate_version': 118",
+          "before": "'candidate_version': 116",
+          "count": 2
+        },
+        {
+          "after": "'hepta.current118.actual-sdk-host-dependency.v1'",
+          "before": "'hepta.current116.actual-sdk-host-dependency.v1'",
+          "count": 1
+        },
+        {
+          "after": "SDK118",
+          "before": "SDK116",
+          "count": 3
+        },
+        {
+          "after": "explicitly 118",
+          "before": "explicitly 116",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 12087,
+        "sha256": "7d935d96cf6591520c905543ab78694ae4fa7db22e405e8532ba333ac1174ad7"
+      },
+      "path": "tools/current114_sdk.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 15918,
+        "sha256": "0d5204a6943486a9edf36c30616648ba8d021936b4a4c8cf942929414d64c352"
+      },
+      "edits": [
+        {
+          "after": "(94007, '080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5')",
+          "before": "(79105, 'b8995c71ae29a8098b5223ce324267c3e37e6bac2795a5204058a4961bc79b77')",
+          "count": 1
+        },
+        {
+          "after": "dict(bytes=8834, sha256=\"576d3e1e0704a5bc7fc9db3a672a3bdc28f739d698c0650b75e15637970b5edd\")",
+          "before": "dict(bytes=8798, sha256=\"0626d534b639e27cf3c86e10aa3822afc73a5ee7aa04ab3b29cfde4cdf314aab\")",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 15918,
+        "sha256": "5c7d5c4f166c9ced9649591896e26230e3c1e54edd2ca851cdcd76edeb9c429f"
+      },
+      "path": "tools/current115_host_provenance.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 37453,
+        "sha256": "e4c7999132f2482ec6b7434772f94f1fa57cc03bd33fab92f98ff8b338b241d0"
+      },
+      "edits": [
+        {
+          "after": "    expected_cases,expected_checks=(53,1929) if current114 else (38,1866)\n    if current114:\n        # The exact115 lossless projection removed one duplicate source read.\n        # Original Java assertions are unchanged; a separately executed label\n        # trace proves only one repeated CurrentFrame callback disappeared.\n        pair={\n            'NativeCalendarDateEnvelope.java':((18385,'58c07f6880c9f76b04b58c7a3eeab0d4dbac2419064db7eb2b3e8e1f1df2f7a3'),(18116,'bec5a42bf27c2e17ce713052154dab67ebdfe20f2dd38a6092458cafa58da866')),\n            'NativeCalendarDateProjection.java':((25053,'bb76f26cb33142dd480227d3edb9dd078e529bead47f24cb9b147b39dd3f420a'),(24700,'c6b1e9ebe073aac08ce62c3a14633136e2c41bc8227fbb346d69c4cf07aee3ed'))}\n        actual={}\n        for name in pair:\n            path=root/'src/org/trillionnium/hepta/local'/name\n            raw_source=path.read_bytes();checked({'path':str(path),'bytes':len(raw_source),'sha256':_digest(raw_source)},'source')\n            actual[name]=(len(raw_source),_digest(raw_source))\n        if all(actual[name]==pair[name][0] for name in pair):\n            import runpy\n            helper=root/'tools/current114_provenance.py'\n            checked({'path':str(helper),'bytes':94007,'sha256':'080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5'},'source')\n            qualifier=runpy.run_path(str(helper))\n            for name in pair:\n                relative='src/org/trillionnium/hepta/local/'+name\n                previous,proof=qualifier['current115_predecessor']((root/relative).read_bytes(),relative)\n                need((len(previous),_digest(previous))==pair[name][1] and proof['whole_inverse_verified'] is True\n                     and proof['whole_roundtrip_verified'] is True,'exact whole115 lossless projection inverse')\n                for row in proof['proof_inputs']:checked(row,'source')\n            expected_checks=1928\n        else:\n            need(all(actual[name]==pair[name][1] for name in pair),'only the complete114 or exact lossless115 production pair')\n",
+          "before": "    expected_cases,expected_checks=(53,1929) if current114 else (38,1866)\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 35477,
+        "sha256": "fb68dad74b604f9086850939957069841d7f043790a34d2cb780517d710e1ad4"
+      },
+      "path": "tools/host_gate083.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 58066,
+        "sha256": "0e2a62e421bb38d48d0844245f98adcb8c96a442964c3b824345d16a975c4b39"
+      },
+      "edits": [
+        {
+          "after": "(94007, '080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5')",
+          "before": "(79105, 'b8995c71ae29a8098b5223ce324267c3e37e6bac2795a5204058a4961bc79b77')",
+          "count": 1
+        },
+        {
+          "after": "    if (len(raw), _sha(raw)) not in ((376765, '618838126c72cdf26e17def175344d90dee567f4941adca0c26e8313b1161253'),\n            (376832, '480acf064b50b738f24821527495e90aead65b3e1d7c03bd28ef8e7283176381')):\n",
+          "before": "    if (len(raw), _sha(raw)) != (376765, '618838126c72cdf26e17def175344d90dee567f4941adca0c26e8313b1161253'):\n",
+          "count": 1
+        },
+        {
+          "after": "(19957, '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4')",
+          "before": "(19957, '1da435bff15708ecd7baad1acf50e9db4bce78152d21ab8c7729cdac8c616f9f')",
+          "count": 1
+        },
+        {
+          "after": "(4834,'35bf709ff3a3c03d92c1d9e6d2c4b380841da80acbfe4a444a82e170fd6200b5')",
+          "before": "(4750,'f3b53129e167cba4cbedb0ac34c5f6bbf8df8c7019eb838637f12840d70c8a1b')",
+          "count": 2
+        },
+        {
+          "after": "bytes=33944,sha256='c37b2aea32010865d1687acdeb3dee1f42ce4073c3d03261c5ef9575425a5122'",
+          "before": "bytes=33860,sha256='666262d8d44bee716a97e27ce92ac4f5d1d9c9a2c76a4790f0c2c18f8d996ad0'",
+          "count": 2
+        }
+      ],
+      "original": {
+        "bytes": 57970,
+        "sha256": "8d0f515873a64bdfd076e074db62e4d322e4c3129cdce18e756d8754fb985b4d"
+      },
+      "path": "tools/host_gate085.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 86034,
+        "sha256": "e5c586e1d14103f9bd4305ef5104798490cfe73944e0aab14e34af8f54b46a1e"
+      },
+      "edits": [
+        {
+          "after": "(19957, '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4')",
+          "before": "(19957, '1da435bff15708ecd7baad1acf50e9db4bce78152d21ab8c7729cdac8c616f9f')",
+          "count": 1,
+          "path": "tools/host_gate086.py"
+        },
+        {
+          "after": "def _posteffect115_host_producer_predecessor(c,raw):\n    # A proof copy only: the current primary compiler/executable above is intact.\n    identity=lambda value:{'bytes':len(value),'sha256':hashlib.sha256(value).hexdigest()}\n    old={'bytes':40260,'sha256':'ceb5da040153dcd461932e56f45773eb26ab8580fbedaeb01ff220b60001d270'}\n    if identity(raw)==old:return raw\n    need(identity(raw)=={'bytes':46694,'sha256':'de69ad4a5a440f8a353a849aaaa8489016aeb8977c9589b45b6d98bf7c359462'},\n         'exact complete actual115 HOST producer and dependency-only repair')\n    text=raw.decode();original=text;operations=[]\n    first='def counterfactual115_historical_source_projection('\n    last='def counterfactual104_historical_source_projection('\n    need(text.count(first)==text.count(last)==1,'one complete115 historical-only projection helper')\n    member=text[text.index(first):text.index(last)]\n    need(identity(member.encode())=={'bytes': 5980, 'sha256': '03646647fa07804051ce92b20d06cfc9e993746c725d3442003914e7d0833b9f'},'complete exact115 historical-only projection body')\n    pairs=[(member,''),\n        ('    service,text,prefix115=counterfactual115_historical_source_projection(source,service,text,h)\\n',''),\n        ('        source115_historical_fixture_prefix=prefix115,\\n',''),\n        (\"        service114,source115_service_proof=h.source115_predecessor(service.encode(),str(PKG/'HeptaAccessibilityService.java'))\\n        need(source115_service_proof is not None,'exact current115 Service prefix before unchanged legacy proofs')\\n        report['source115_service_proof']=source115_service_proof\\n        observation086=app_qualifier.predecessor(service114,str(PKG/'HeptaAccessibilityService.java'))\\n\",\n         \"        observation086=app_qualifier.predecessor(service.encode(),str(PKG/'HeptaAccessibilityService.java'))\\n\")]\n    for before,after in pairs:\n        need(before and text.count(before)==1,'one complete current115 historical proof context')\n        at=text.index(before);text=text[:at]+after+text[at+len(before):];operations.append((at,before,after))\n    need(identity(text.encode())==old,'complete unchanged40260 historical HOST producer')\n    restored=text\n    for at,before,after in reversed(operations):\n        need(restored[at:at+len(after)]==after,'exact recorded115 HOST forward position')\n        restored=restored[:at]+before+restored[at+len(after):]\n    need(restored==original,'entire actual115 HOST producer forward roundtrip')\n    return text.encode()\n\ndef _posteffect_current_host_producer_predecessor(c,raw):\n",
+          "before": "def _posteffect_current_host_producer_predecessor(c,raw):\n",
+          "count": 1
+        },
+        {
+          "after": "    \"\"\"Exact existing qualifier routing changes; no case or execution rewrite.\"\"\"\n    raw=_posteffect115_host_producer_predecessor(c,raw)\n",
+          "before": "    \"\"\"Exact existing qualifier routing changes; no case or execution rewrite.\"\"\"\n",
+          "count": 1
+        },
+        {
+          "after": "    import runpy\n    diagnostic=c.root/'tests/observation-diagnostics/run_host.py'\n    c.file({'path':str(diagnostic),'bytes':131795,'sha256':'a65e17d181db3468e6f04aedb336c82f712447897a01660360b0ef3aa24053d7'},'source')\n    current_observer=runpy.run_path(str(diagnostic))\n    service114,source115_proof=current_observer['source115_predecessor'](service.encode(),\n        'src/org/trillionnium/hepta/local/HeptaAccessibilityService.java')\n    need(source115_proof is not None and r.get('source115_service_proof')==source115_proof,\n         'complete current115 Service qualification matches actual producer')\n    for proof_input in source115_proof['proof_inputs']:c.file(proof_input,'source')\n    qualified090,source091_proof=_source091()[\"maybe_predecessor\"](service114,\n",
+          "before": "    qualified090,source091_proof=_source091()[\"maybe_predecessor\"](service.encode(),\n",
+          "count": 1
+        },
+        {
+          "after": "    counter_service,counter_source_proof=source092[\"predecessor\"](service114,\n",
+          "before": "    counter_service,counter_source_proof=source092[\"predecessor\"](service.encode(),\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 82808,
+        "sha256": "b20bb24c11dc6594d9c2fc52d587aaa2c1d36eaf3ee4401077ccb370b253fdc3"
+      },
+      "path": "tools/host_gate086.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 71699,
+        "sha256": "ab60f336f987baa0567c0ba03e6470fe7d2691dc4a1478b325d2adf3fc9106aa"
+      },
+      "edits": [
+        {
+          "after": "bytes=94007,sha256='080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5'",
+          "before": "bytes=79105,sha256='b8995c71ae29a8098b5223ce324267c3e37e6bac2795a5204058a4961bc79b77'",
+          "count": 1
+        },
+        {
+          "after": "def source118_repair_runner_predecessor(raw):\n    \"\"\"Keep every original runner validator after a complete two-seam inverse.\"\"\"\n    if type(raw)is not bytes or (len(raw),hashlib.sha256(raw).hexdigest())!=(20400, '58334ec393e4f2ea3fe87630079e39a05cdf12f5e6c4a54613b50ece6ce1f410'):return raw\n    original=raw;seams=[('            current=(source/rel).read_bytes();qualified=current\\n', \"            current=(source/rel).read_bytes();qualified=current\\n            qualified,repair116=provenance114['candidate118_predecessor'](current,rel,optional=True)\\n            if repair116 is not None:r.setdefault('actual118_repair_fixed_qualification',{})[rel]=repair116\\n\"), ('                qualified,current_proof=current089.predecessor(current,rel)\\n', '                qualified,current_proof=current089.predecessor(qualified,rel)\\n')]\n    for before,after in reversed(seams):\n        before,after=before.encode(),after.encode()\n        need(raw.count(after)==1,'unique integrated118 UI-runner inverse seam');raw=raw.replace(after,before,1)\n    need((len(raw),hashlib.sha256(raw).hexdigest())==(20189,'9915665a3c15544132c2473651befc36b6e493ecce79b0505df1698ea8789dc6'),\n         'complete original116 UI runner restored')\n    restored=raw\n    for before,after in seams:\n        before,after=before.encode(),after.encode()\n        need(restored.count(before)==1,'unique integrated118 UI-runner forward seam');restored=restored.replace(before,after,1)\n    need(restored==original,'whole integrated118 UI runner roundtrip')\n    return raw\n\ndef source114_runner_predecessor(raw):\n",
+          "before": "def source114_runner_predecessor(raw):\n",
+          "count": 1
+        },
+        {
+          "after": "    \"\"\"Only an exact proof copy is inverted; the current runner remains the executed input.\"\"\"\n    raw=source118_repair_runner_predecessor(raw)\n",
+          "before": "    \"\"\"Only an exact proof copy is inverted; the current runner remains the executed input.\"\"\"\n",
+          "count": 1
+        },
+        {
+          "after": "            fixed089={};qualified089={};repaired_fixed={}\n            if current114:repair_module=source114_provenance(root,read)\n",
+          "before": "            fixed089={};qualified089={}\n",
+          "count": 1
+        },
+        {
+          "after": "                fixed_raw=read(rows[0])\n                if current114:\n                    fixed_raw,repair116=repair_module.candidate118_predecessor(fixed_raw,relative,optional=True)\n                    if repair116 is not None:repaired_fixed[relative]=repair116\n                qualified089[relative],fixed089[relative]=source089.predecessor(fixed_raw,relative)\n",
+          "before": "                qualified089[relative],fixed089[relative]=source089.predecessor(read(rows[0]),relative)\n",
+          "count": 1
+        },
+        {
+          "after": "            need(p.get(\"source089_qualification\")==fixed089,\"all four complete current089/final090 predecessors\")\n            need(p.get(\"actual118_repair_fixed_qualification\",{})==repaired_fixed,\n                 \"all exact complete repaired UI sources qualified before original089 chain\")\n",
+          "before": "            need(p.get(\"source089_qualification\")==fixed089,\"all four complete current089/final090 predecessors\")\n",
+          "count": 1
+        },
+        {
+          "after": "            ui_source = read(p[\"bundle_import_UI_source_proof\"][\"actual_source\"])\n            if current114:\n                ui_source,ui118_repair=repair_module.candidate118_predecessor(ui_source,\"src/org/trillionnium/hepta/local/MainActivity.java\",optional=True)\n                need(ui118_repair==repaired_fixed.get(\"src/org/trillionnium/hepta/local/MainActivity.java\"),\n                     \"bundle-import complete118 UI prefix matches fixed-source qualification\")\n",
+          "before": "            ui_source = read(p[\"bundle_import_UI_source_proof\"][\"actual_source\"])\n",
+          "count": 1
+        },
+        {
+          "after": "UI114_PIN={'bytes': 19957, 'sha256': '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4'}",
+          "before": "UI114_PIN={'bytes': 19957, 'sha256': '1da435bff15708ecd7baad1acf50e9db4bce78152d21ab8c7729cdac8c616f9f'}",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 69203,
+        "sha256": "a0c32e717130949fa627cd960ab9c9d685c5fd1f279792c08dc3f4ab4983a749"
+      },
+      "path": "tools/phone076_checks.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 12174,
+        "sha256": "026a214550e88684a25c1f5318ed13cd559e45d26b1b7eec2dbe3e3297c319a4"
+      },
+      "edits": [
+        {
+          "after": "    \"tests/source087-qualification/bootstrap-app-splices.json\",\n    \"tests/observation-diagnostics/run_host.py\",\n    \"tools/current114_provenance.py\",\n    \"tests/current114-provenance/SOURCE114-TO111.json\",\n    \"tests/current114-provenance/HOST114-TO111.json\",\n}",
+          "before": "    \"tests/source087-qualification/bootstrap-app-splices.json\",\n}",
+          "count": 1
+        },
+        {
+          "after": "    # The producer now records the complete actual115 Service prefix before\n    # the unchanged historical chain. Verify every added input and exact proof.\n    import runpy\n    diagnostic_path=root/'tests/observation-diagnostics/run_host.py'\n    diagnostic_raw=diagnostic_path.read_bytes()\n    need((len(diagnostic_raw),hashlib.sha256(diagnostic_raw).hexdigest())==\n         (131795,'a65e17d181db3468e6f04aedb336c82f712447897a01660360b0ef3aa24053d7'),\n         'exact complete current diagnostic qualification producer')\n    diagnostic=runpy.run_path(str(diagnostic_path))\n    _,expected_service_proof=diagnostic['source115_predecessor'](\n        (root/'src/org/trillionnium/hepta/local/HeptaAccessibilityService.java').read_bytes(),\n        'src/org/trillionnium/hepta/local/HeptaAccessibilityService.java')\n    need(expected_service_proof is not None and proof.get('source115_service_proof')==expected_service_proof,\n         'complete actual115 Service prefix inverse and all proof inputs')\n    for row in expected_service_proof['proof_inputs']:read_ref(row,root)\n    inputs = proof.get(\"source_inputs\")\n",
+          "before": "    inputs = proof.get(\"source_inputs\")\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 10910,
+        "sha256": "b2abca46e3bd4136139e7f0bf8ce445729095391f60085a9eda0d028954162c1"
+      },
+      "path": "tools/private_write_timing_checks.py",
+      "whole_original_restored": true
+    }
+  ],
+  "complete_compiler_manifest": {
+    "bytes": 960324,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json",
+    "sha256": "91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306"
+  },
+  "no_assertions_removed": true,
+  "no_production_changes": true,
+  "phone_operations": 0,
+  "schema": "hepta.current118.host-only-binding-delta.v1"
+}

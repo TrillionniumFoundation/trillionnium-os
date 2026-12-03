@@ -1,0 +1,152 @@
+{
+  "actual_checks": 1928,
+  "all_original_fixture_assertions_preserved": true,
+  "all_other_assertion_counts_identical": true,
+  "canonical185_pass_claimed": false,
+  "check_label_delta": {
+    "historical copied original bytes unchanged; no live phone authority": -1
+  },
+  "historical_checks": 1929,
+  "original_fixture": {
+    "bytes": 32908,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/native-calendar-crop-candidates/CalendarCropCandidatesHost.java",
+    "sha256": "6352605008f95306b3307a8ec40b605ed4764588f6d51714fe06afea4c091940"
+  },
+  "original_test_assertions_removed": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "production_sources": {
+    "actual118": [
+      {
+        "actual": {
+          "bytes": 18385,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/src/org/trillionnium/hepta/local/NativeCalendarDateEnvelope.java",
+          "sha256": "58c07f6880c9f76b04b58c7a3eeab0d4dbac2419064db7eb2b3e8e1f1df2f7a3"
+        },
+        "compiled": {
+          "bytes": 18385,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/host-crop-counter-audit-r2/actual118/NativeCalendarDateEnvelope.java",
+          "sha256": "58c07f6880c9f76b04b58c7a3eeab0d4dbac2419064db7eb2b3e8e1f1df2f7a3"
+        },
+        "historical_execution_only": false,
+        "historical_proof": null
+      },
+      {
+        "actual": {
+          "bytes": 25053,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+          "sha256": "bb76f26cb33142dd480227d3edb9dd078e529bead47f24cb9b147b39dd3f420a"
+        },
+        "compiled": {
+          "bytes": 25053,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/host-crop-counter-audit-r2/actual118/NativeCalendarDateProjection.java",
+          "sha256": "bb76f26cb33142dd480227d3edb9dd078e529bead47f24cb9b147b39dd3f420a"
+        },
+        "historical_execution_only": false,
+        "historical_proof": null
+      }
+    ],
+    "historical114": [
+      {
+        "actual": {
+          "bytes": 18385,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/src/org/trillionnium/hepta/local/NativeCalendarDateEnvelope.java",
+          "sha256": "58c07f6880c9f76b04b58c7a3eeab0d4dbac2419064db7eb2b3e8e1f1df2f7a3"
+        },
+        "compiled": {
+          "bytes": 18116,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/host-crop-counter-audit-r2/historical114/NativeCalendarDateEnvelope.java",
+          "sha256": "bec5a42bf27c2e17ce713052154dab67ebdfe20f2dd38a6092458cafa58da866"
+        },
+        "historical_execution_only": true,
+        "historical_proof": {
+          "actual_current_source_compilation_required": true,
+          "current": {
+            "bytes": 18385,
+            "sha256": "58c07f6880c9f76b04b58c7a3eeab0d4dbac2419064db7eb2b3e8e1f1df2f7a3"
+          },
+          "historical_source_compiled": false,
+          "inverse_operations": 2,
+          "phone_operations": 0,
+          "previous": {
+            "bytes": 18116,
+            "sha256": "bec5a42bf27c2e17ce713052154dab67ebdfe20f2dd38a6092458cafa58da866"
+          },
+          "proof_copy_only": true,
+          "proof_inputs": [
+            {
+              "bytes": 94007,
+              "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tools/current114_provenance.py",
+              "sha256": "080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5"
+            },
+            {
+              "bytes": 263360,
+              "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/current114-provenance/SOURCE114-TO111.json",
+              "sha256": "ab8a32e2187410fc6f7098cebf07a8550fab06d1852a0d49b06aa81e10beaa42"
+            },
+            {
+              "bytes": 32851,
+              "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/current114-provenance/HOST114-TO111.json",
+              "sha256": "92f245e3edce3a8a203485c45306c49902d86d445224833946f2a2597ce0c7be"
+            }
+          ],
+          "schema": "hepta.actual115.to-actual114-source-proof-copy.v1",
+          "source_path": "src/org/trillionnium/hepta/local/NativeCalendarDateEnvelope.java",
+          "whole_inverse_verified": true,
+          "whole_roundtrip_verified": true
+        }
+      },
+      {
+        "actual": {
+          "bytes": 25053,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+          "sha256": "bb76f26cb33142dd480227d3edb9dd078e529bead47f24cb9b147b39dd3f420a"
+        },
+        "compiled": {
+          "bytes": 24700,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/host-crop-counter-audit-r2/historical114/NativeCalendarDateProjection.java",
+          "sha256": "c6b1e9ebe073aac08ce62c3a14633136e2c41bc8227fbb346d69c4cf07aee3ed"
+        },
+        "historical_execution_only": true,
+        "historical_proof": {
+          "actual_current_source_compilation_required": true,
+          "current": {
+            "bytes": 25053,
+            "sha256": "bb76f26cb33142dd480227d3edb9dd078e529bead47f24cb9b147b39dd3f420a"
+          },
+          "historical_source_compiled": false,
+          "inverse_operations": 3,
+          "phone_operations": 0,
+          "previous": {
+            "bytes": 24700,
+            "sha256": "c6b1e9ebe073aac08ce62c3a14633136e2c41bc8227fbb346d69c4cf07aee3ed"
+          },
+          "proof_copy_only": true,
+          "proof_inputs": [
+            {
+              "bytes": 94007,
+              "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tools/current114_provenance.py",
+              "sha256": "080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5"
+            },
+            {
+              "bytes": 263360,
+              "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/current114-provenance/SOURCE114-TO111.json",
+              "sha256": "ab8a32e2187410fc6f7098cebf07a8550fab06d1852a0d49b06aa81e10beaa42"
+            },
+            {
+              "bytes": 32851,
+              "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source/tests/current114-provenance/HOST114-TO111.json",
+              "sha256": "92f245e3edce3a8a203485c45306c49902d86d445224833946f2a2597ce0c7be"
+            }
+          ],
+          "schema": "hepta.actual115.to-actual114-source-proof-copy.v1",
+          "source_path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+          "whole_inverse_verified": true,
+          "whole_roundtrip_verified": true
+        }
+      }
+    ]
+  },
+  "schema": "hepta.current118.calendar-crop-counter-causal-host-audit.v1",
+  "scope": "HOST counterfactual causal comparison; original185 result remains failed"
+}

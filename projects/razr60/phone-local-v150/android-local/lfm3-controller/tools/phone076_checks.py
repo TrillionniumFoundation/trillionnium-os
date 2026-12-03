@@ -3,10 +3,141 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import current115_host_provenance as _current114_readonly
 import sys
 
 from mobi047_startup_checks import need
 
+
+def source097_runner_predecessor(raw):
+    # Only a proof copy restores the complete original104 helper. The
+    # caller continues importing/executing the actual current helper below.
+    if type(raw) is bytes and (len(raw), hashlib.sha256(raw).hexdigest()) == (19016, '57c4724f5d83f5f0253fdc4c45eae0de6fb3ce7a6aeea1271329ddf2d27acc45'):
+        current108_helper = raw
+        helper108_splices = ((b"    import importlib.util\n    from pathlib import Path\n    paths=[Path(root)/'tests/source089-qualification'/n for n in ('predecessor.py','source-splices.json')]\n    pins=((8378, 'b301cf3d2070e9f2ec563d9bcd4b55be300235dd89e1d1b72943c0840b9b7100'),\n          (131837, '56a858da308a8860b47cf023af5ff812613eed281a99695fd590e46c53ead506'))\n    for path,pin in zip(paths,pins):\n        raw=path.read_bytes()\n", b"    import importlib.util\n    from pathlib import Path\n    paths=[Path(root)/'tests/source089-qualification'/n for n in ('predecessor.py','source-splices.json')]\n    pins=((8378, 'e510cba03beddd5d2618cd5c87dac26e842739e19ba251dc5eedfde2f3b3bdac'),\n          (131837, '56a858da308a8860b47cf023af5ff812613eed281a99695fd590e46c53ead506'))\n    for path,pin in zip(paths,pins):\n        raw=path.read_bytes()\n"), (b"        r['source087_qualification_inputs']=[ref(source087_path),ref(source087_data)]\n        source086_path=source/'tests/source086-qualification/predecessor.py'\n        source086_data=source/'tests/source086-qualification/source-splices.json'\n        need(sha(source086_path.read_bytes())=='6adffb9399da140ac479d6499d55ebf77dbdce9295d305e115dee444ff877404' and sha(source086_data.read_bytes())=='4d8d0929ca40df17b76eb21cacf6c7d6727c98cd4ce1ec513b793ed756a1600b',\n             'exact reviewed 086 whole-source qualification inputs required')\n        source086=load(source086_path,'source086_actual_qualification')\n        r['source086_qualification_inputs']=[ref(source086_path),ref(source086_data)]\n", b"        r['source087_qualification_inputs']=[ref(source087_path),ref(source087_data)]\n        source086_path=source/'tests/source086-qualification/predecessor.py'\n        source086_data=source/'tests/source086-qualification/source-splices.json'\n        need(sha(source086_path.read_bytes())=='bbc31e226dd8dc385596744149305bed5f204686112bd8f17f5aa244696f7b6f' and sha(source086_data.read_bytes())=='4d8d0929ca40df17b76eb21cacf6c7d6727c98cd4ce1ec513b793ed756a1600b',\n             'exact reviewed 086 whole-source qualification inputs required')\n        source086=load(source086_path,'source086_actual_qualification')\n        r['source086_qualification_inputs']=[ref(source086_path),ref(source086_data)]\n"), (b"        guard_prior,detail_scroll_proof=detail_scroll_controller_predecessor(guard_081)\n        proof_path=source/'tests/xiaomi-vl-auto/combined_calendar_proof.py'\n        proof_ref=ref(proof_path)\n        need(proof_ref['bytes']==4411 and proof_ref['sha256']=='4cfe085e93a323b8b14b36aa5279653031919e7daa55233268e1c09f080f6ad0',\n             'exact reviewed independent merge proof required')\n        proof_module=load(proof_path,'actual_stageA_calendar_merge_proof')\n        guard_reviewed,guard_proof=proof_module.historical_stage_guard_source(source,guard_prior)\n", b"        guard_prior,detail_scroll_proof=detail_scroll_controller_predecessor(guard_081)\n        proof_path=source/'tests/xiaomi-vl-auto/combined_calendar_proof.py'\n        proof_ref=ref(proof_path)\n        need(proof_ref['bytes']==4411 and proof_ref['sha256']=='8da4407134945bc16d379401bca494e5698c05558c3e2b31ea4bde1c580e2fac',\n             'exact reviewed independent merge proof required')\n        proof_module=load(proof_path,'actual_stageA_calendar_merge_proof')\n        guard_reviewed,guard_proof=proof_module.historical_stage_guard_source(source,guard_prior)\n"))
+        for before108, after108 in reversed(helper108_splices):
+            if raw.count(after108) != 1:
+                raise RuntimeError('unique whole108 helper metadata inverse')
+            raw = raw.replace(after108, before108, 1)
+        if (len(raw), hashlib.sha256(raw).hexdigest()) != (19016, '5fd22bc48f50ee673180eb9347e383432bd3f698c2237eea08385622271a300e'):
+            raise RuntimeError('complete original104 helper identity')
+        forward108 = raw
+        for before108, after108 in helper108_splices:
+            if forward108.count(before108) != 1:
+                raise RuntimeError('unique whole108 helper metadata forward')
+            forward108 = forward108.replace(before108, after108, 1)
+        if forward108 != current108_helper:
+            raise RuntimeError('whole108 helper metadata roundtrip')
+    need(type(raw)is bytes and (len(raw),hashlib.sha256(raw).hexdigest())==(19016, '5fd22bc48f50ee673180eb9347e383432bd3f698c2237eea08385622271a300e'), "exact complete097 current author required")
+    current=raw
+    changes=((b"    pins=((8378, 'e49aff7e3370bfe2a4fb861dc79330040f09b80882b5b3ce1ad2c6305fe072a7'),\n", b"    pins=((8378, 'b301cf3d2070e9f2ec563d9bcd4b55be300235dd89e1d1b72943c0840b9b7100'),\n"), (b"        need(sha(source086_path.read_bytes())=='0defdb6b7644f74c2201692c3812c9a0a386cbb9f38e11d8bb0dc90ad618fa96' and sha(source086_data.read_bytes())=='4d8d0929ca40df17b76eb21cacf6c7d6727c98cd4ce1ec513b793ed756a1600b',\n", b"        need(sha(source086_path.read_bytes())=='6adffb9399da140ac479d6499d55ebf77dbdce9295d305e115dee444ff877404' and sha(source086_data.read_bytes())=='4d8d0929ca40df17b76eb21cacf6c7d6727c98cd4ce1ec513b793ed756a1600b',\n"), (b"        need(proof_ref['bytes']==4411 and proof_ref['sha256']=='cac19ccb589b4879bb21159bea336b618f6ffe638a17c15693df49479cec3b80',\n", b"        need(proof_ref['bytes']==4411 and proof_ref['sha256']=='4cfe085e93a323b8b14b36aa5279653031919e7daa55233268e1c09f080f6ad0',\n"))
+    for before,after in reversed(changes):
+        need(raw.count(after)==1,"unique whole097 metadata inverse")
+        raw=raw.replace(after,before,1)
+    need((len(raw),hashlib.sha256(raw).hexdigest())==(19016, 'd989d7412077d55815c6e8f6e434d6c2438d2ca957ee23c46d9de2fee53ec121'),"complete frozen096 author restored")
+    previous=raw
+    for before,after in changes:
+        need(previous.count(before)==1,"unique whole097 metadata forward")
+        previous=previous.replace(before,after,1)
+    need(previous==current,"whole097 author roundtrip")
+    return raw
+
+def source096_runner_predecessor(raw):
+    need(type(raw) is bytes and len(raw)==19016 and hashlib.sha256(raw).hexdigest()=='d989d7412077d55815c6e8f6e434d6c2438d2ca957ee23c46d9de2fee53ec121',
+         "exact complete096 automatic runner required")
+    current=raw
+    changes=((b'6a6d48d2e8c49a94a2dc4c3cf28d310a3b33dfd2c731b1927d5c57b03e45407e', b'e49aff7e3370bfe2a4fb861dc79330040f09b80882b5b3ce1ad2c6305fe072a7'), (b'c01888f0d9cf4079b6268b51135e71be69345d8af484e9b2b3a69e9b6ebd0a48', b'0defdb6b7644f74c2201692c3812c9a0a386cbb9f38e11d8bb0dc90ad618fa96'), (b'827f0e6934d2afccc9a30be2ee310d48c56bc8f03ad8d73d4ef939132435c55e', b'cac19ccb589b4879bb21159bea336b618f6ffe638a17c15693df49479cec3b80'))
+    for before,after in reversed(changes):
+        need(raw.count(after)==1,"one exact095 current helper dependency")
+        raw=raw.replace(after,before,1)
+    need(len(raw)==19016 and hashlib.sha256(raw).hexdigest()=='6d4e5b90acba0be82ef24897de13f55b9c21875fd9e61b8f8714db816360b88b',
+         "complete actual095 automatic runner restored")
+    forward=raw
+    for before,after in changes:
+        need(forward.count(before)==1,"one exact095 predecessor helper dependency")
+        forward=forward.replace(before,after,1)
+    need(forward==current,"complete096 automatic runner roundtrip")
+    return raw
+
+def source095_runner_predecessor(raw):
+    need(type(raw) is bytes and len(raw)==19016 and hashlib.sha256(raw).hexdigest()=='6d4e5b90acba0be82ef24897de13f55b9c21875fd9e61b8f8714db816360b88b',
+         "exact complete095 automatic runner required")
+    current=raw
+    changes=((b'517add1b38bcca371f599e3a8635c9b6bcd61f0e673699556c9090062cd46310', b'6a6d48d2e8c49a94a2dc4c3cf28d310a3b33dfd2c731b1927d5c57b03e45407e'), (b'eaacecc56d22992d99629a6d9feb40d54ef83d42ef65d30cafe34da15677ebd6', b'c01888f0d9cf4079b6268b51135e71be69345d8af484e9b2b3a69e9b6ebd0a48'), (b'6dfad9eae61cf7eda9a61bc1cad934af8b08b275f2187f716753bfd09fd2e04f', b'827f0e6934d2afccc9a30be2ee310d48c56bc8f03ad8d73d4ef939132435c55e'))
+    for before,after in reversed(changes):
+        need(raw.count(after)==1,"one exact095 current helper dependency")
+        raw=raw.replace(after,before,1)
+    need(len(raw)==19016 and hashlib.sha256(raw).hexdigest()=='10b2e319f25c635451a9273ac9be3532895b23d445a566be24d8c2a7ae48e901',
+         "complete actual094 automatic runner restored")
+    forward=raw
+    for before,after in changes:
+        need(forward.count(before)==1,"one exact094 predecessor helper dependency")
+        forward=forward.replace(before,after,1)
+    need(forward==current,"complete095 automatic runner roundtrip")
+    return raw
+
+def source094_runner_predecessor(raw):
+    """Qualify the complete current host author; execute the actual current child."""
+    need(type(raw) is bytes and (len(raw),hashlib.sha256(raw).hexdigest())==
+         (19016,"10b2e319f25c635451a9273ac9be3532895b23d445a566be24d8c2a7ae48e901"),
+         "exact complete final094 automatic author required")
+    changes=(
+        (b"bb32e8aee5953b56f7044b5fe82bfe87c66443fcb52fcd1c30c8e0e31afb94f6",b"517add1b38bcca371f599e3a8635c9b6bcd61f0e673699556c9090062cd46310"),
+        (b"146b3070663d60082a3e800d0e0a92c6e9ed06839df6f3e1d79e49555b9c015f",b"eaacecc56d22992d99629a6d9feb40d54ef83d42ef65d30cafe34da15677ebd6"),
+        (b"c0100185071ecf643cbf5685030ef1064442f8a4a909d0694cf3169d3b600f97",b"6dfad9eae61cf7eda9a61bc1cad934af8b08b275f2187f716753bfd09fd2e04f"))
+    prior=raw
+    for previous,current in reversed(changes):
+        need(prior.count(current)==1,"one exact final094 host author dependency pin")
+        prior=prior.replace(current,previous,1)
+    need((len(prior),hashlib.sha256(prior).hexdigest())==
+         (19016,"7d613a68d37872bedc2bf1aa299d03a8d86da1ecf8f5215de5d956e2c9f6fec8"),
+         "complete actual093 automatic author restored")
+    restored=prior
+    for previous,current in changes:
+        need(restored.count(previous)==1,"one exact prior093 host author dependency pin")
+        restored=restored.replace(previous,current,1)
+    need(restored==raw,"complete final094 host author roundtrip")
+    return prior
+
+
+def source093_runner_predecessor(raw):
+    """Full current host author inverse only; actual current child stays executed."""
+    need(type(raw)is bytes,"whole automatic runner bytes required")
+    identity=(len(raw),hashlib.sha256(raw).hexdigest())
+    if identity==(19016,"fd616feef8f2c4baa590fb35b5efc4af844f040c995b6af832d95a8b58b927b6"):
+        return raw
+    need(identity==(19016,"7d613a68d37872bedc2bf1aa299d03a8d86da1ecf8f5215de5d956e2c9f6fec8"),
+         "exact complete final093 automatic author required")
+    changes=(
+        (b"5dd41a40ebbe68263361d7cf4fdb9da1f9d2234ed8141b656e16f44c949b4ff0",b"bb32e8aee5953b56f7044b5fe82bfe87c66443fcb52fcd1c30c8e0e31afb94f6"),
+        (b"7dec9731cba345e62ee7a2688451900f262cd8d9051fdd3e8c8ba57eb83afafc",b"146b3070663d60082a3e800d0e0a92c6e9ed06839df6f3e1d79e49555b9c015f"),
+        (b"78720e1663b97e043e171673db0ea34b19e71744dc3114352f8eef3540d0c3dd",b"c0100185071ecf643cbf5685030ef1064442f8a4a909d0694cf3169d3b600f97"))
+    prior=raw
+    for previous,current in reversed(changes):
+        need(prior.count(current)==1,"one exact current host qualification author pin")
+        prior=prior.replace(current,previous,1)
+    need((len(prior),hashlib.sha256(prior).hexdigest())==
+         (19016,"fd616feef8f2c4baa590fb35b5efc4af844f040c995b6af832d95a8b58b927b6"),
+         "complete actual092 runner restored before its historical inverse")
+    restored=prior
+    for previous,current in changes:
+        need(restored.count(previous)==1,"one exact original host qualification pin")
+        restored=restored.replace(previous,current,1)
+    need(restored==raw,"complete current host author roundtrip")
+    return prior
+
+def source092_runner_predecessor(raw):
+    """Only reverse the current author pin for historical runner proof; execute raw current."""
+    raw=source093_runner_predecessor(source094_runner_predecessor(source095_runner_predecessor(source096_runner_predecessor(source097_runner_predecessor(raw)))))
+    need(type(raw)is bytes and (len(raw),hashlib.sha256(raw).hexdigest())==(19016,"fd616feef8f2c4baa590fb35b5efc4af844f040c995b6af832d95a8b58b927b6"),
+         "exact complete final092 automatic runner required")
+    new=b"7dec9731cba345e62ee7a2688451900f262cd8d9051fdd3e8c8ba57eb83afafc";old=b"a8ff293ec4bb98b25addc036e34b793bf4bca6de080ffcbd394f82ba2383be65"
+    need(raw.count(new)==1,"one complete source086 author pin update")
+    previous=raw.replace(new,old,1)
+    need((len(previous),hashlib.sha256(previous).hexdigest())==(19016,"67f8b1434bc719238fd1944ea2135b64464760ea2f3e69d927bfc61d0133ec8b"),
+         "whole previous final091-qualified runner restored")
+    need(previous.count(old)==1 and previous.replace(old,new,1)==raw,"whole current runner roundtrip")
+    return previous
 
 def source082_runner_predecessor(raw):
     """Whole helper qualification only; current helper and producer are still executed."""
@@ -110,12 +241,63 @@ def source085_runner_predecessor(raw):
     return source083_runner_predecessor(prior)
 
 
+UI114_PIN={'bytes': 19957, 'sha256': '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4'}
+
+def source118_repair_runner_predecessor(raw):
+    """Keep every original runner validator after a complete two-seam inverse."""
+    if type(raw)is not bytes or (len(raw),hashlib.sha256(raw).hexdigest())!=(20400, '58334ec393e4f2ea3fe87630079e39a05cdf12f5e6c4a54613b50ece6ce1f410'):return raw
+    original=raw;seams=[('            current=(source/rel).read_bytes();qualified=current\n', "            current=(source/rel).read_bytes();qualified=current\n            qualified,repair116=provenance114['candidate118_predecessor'](current,rel,optional=True)\n            if repair116 is not None:r.setdefault('actual118_repair_fixed_qualification',{})[rel]=repair116\n"), ('                qualified,current_proof=current089.predecessor(current,rel)\n', '                qualified,current_proof=current089.predecessor(qualified,rel)\n')]
+    for before,after in reversed(seams):
+        before,after=before.encode(),after.encode()
+        need(raw.count(after)==1,'unique integrated118 UI-runner inverse seam');raw=raw.replace(after,before,1)
+    need((len(raw),hashlib.sha256(raw).hexdigest())==(20189,'9915665a3c15544132c2473651befc36b6e493ecce79b0505df1698ea8789dc6'),
+         'complete original116 UI runner restored')
+    restored=raw
+    for before,after in seams:
+        before,after=before.encode(),after.encode()
+        need(restored.count(before)==1,'unique integrated118 UI-runner forward seam');restored=restored.replace(before,after,1)
+    need(restored==original,'whole integrated118 UI runner roundtrip')
+    return raw
+
+def source114_runner_predecessor(raw):
+    """Only an exact proof copy is inverted; the current runner remains the executed input."""
+    raw=source118_repair_runner_predecessor(raw)
+    need(type(raw)is bytes and (len(raw),hashlib.sha256(raw).hexdigest())==
+         (20189,'9915665a3c15544132c2473651befc36b6e493ecce79b0505df1698ea8789dc6'),
+         'complete current114 automatic runner')
+    original=raw
+    seams=[("    out.mkdir(parents=True)\n    r=dict(schema='hepta.xiaomi-vl-automatic.host.v1',all_pass=False,phone_operations=0,android_runtime=False,model_inference=False,business_verified=False,commands=[])\n    files=[]\n    def run(name,argv):\n        started=time.monotonic();env=dict(os.environ,PATH=str(jdk/'bin')+':/usr/local/bin:/usr/bin:/bin',PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1')\n        for key in ('CLASSPATH','JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','PYTHONPATH'):env.pop(key,None)\n        value=subprocess.run(list(map(str,argv)),cwd=out,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)\n", "    out.mkdir(parents=True)\n    r=dict(schema='hepta.xiaomi-vl-automatic.host.v1',all_pass=False,phone_operations=0,android_runtime=False,model_inference=False,business_verified=False,commands=[])\n    files=[]\n    provenance114=__import__('runpy').run_path(str(source/'tools/current114_provenance.py'))\n    _sdk114=__import__('runpy').run_path(str(source/'tools/current114_sdk.py'))['load'](source)\n    r['actual_sdk_114']=_sdk114.receipt()\n    def run(name,argv):\n        argv=_sdk114.command(argv)\n        started=time.monotonic();env=dict(os.environ,PATH=str(jdk/'bin')+':/usr/local/bin:/usr/bin:/bin',PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1')\n        for key in ('CLASSPATH','JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','PYTHONPATH'):env.pop(key,None)\n        value=subprocess.run(list(map(str,argv)),cwd=out,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)\n"), ('                qualified,source086_proof=source086.predecessor(qualified,Path(rel).stem)\n                r.setdefault(\'source086_fixed_qualifications\',{})[rel]=source086_proof\n            if rel==\'tests/native-auto-target/run_host.py\':\n                qualified,helper085_proof=source085.predecessor(current,rel)\n                r["source085_auto_helper_qualification"]=helper085_proof\n            if rel==\'src/org/trillionnium/hepta/local/MainActivity.java\':\n                ui84,ui085_proof=source085.predecessor(qualified,"MainActivity")\n', '                qualified,source086_proof=source086.predecessor(qualified,Path(rel).stem)\n                r.setdefault(\'source086_fixed_qualifications\',{})[rel]=source086_proof\n            if rel==\'tests/native-auto-target/run_host.py\':\n                helper111,helper114_proof=provenance114[\'host\'](current,rel)\n                r[\'actual114_helper_qualification\']=helper114_proof\n                qualified,helper085_proof=source085.predecessor(helper111,rel)\n                r["source085_auto_helper_qualification"]=helper085_proof\n            if rel==\'src/org/trillionnium/hepta/local/MainActivity.java\':\n                ui84,ui085_proof=source085.predecessor(qualified,"MainActivity")\n'), ('        query=load(source/\'tests/web-flight/run_query_host_tests.py\',\'query_stageA\')\n        guard_source=(a.stage_controller or source/\'src/org/trillionnium/hepta/local/LocalTaskController.java\').resolve()\n        guard_current=guard_source.read_bytes()\n        guard_085,controller086_proof=source086.predecessor(guard_current,"LocalTaskController")\n        r["source086_Controller_qualification"]=controller086_proof\n        guard_084,controller085_proof=source085.predecessor(guard_085,"LocalTaskController")\n        r["source085_Controller_qualification"]=controller085_proof\n', '        query=load(source/\'tests/web-flight/run_query_host_tests.py\',\'query_stageA\')\n        guard_source=(a.stage_controller or source/\'src/org/trillionnium/hepta/local/LocalTaskController.java\').resolve()\n        guard_current=guard_source.read_bytes()\n        prefix_path=source/\'tools/current111_controller_qualification.py\'\n        prefix_ref=ref(prefix_path)\n        need((prefix_ref[\'bytes\'],prefix_ref[\'sha256\'])==(19340,\'f3e98565355e7159bb35e6d2d682b3525ba356c0d2491a73d1c8b703608975e1\'),\n             \'exact complete actual111 controller prefix author\')\n        prefix=load(prefix_path,\'xiaomi_actual111_controller_prefix\')\n        guard111,controller114_proof=provenance114[\'production\'](guard_current,\'src/org/trillionnium/hepta/local/LocalTaskController.java\')\n        r[\'actual114_controller_qualification\']=controller114_proof\n        guard_qualified,controller111_proof=prefix.predecessor(guard111)\n        r[\'actual111_controller_qualification\']=dict(author=prefix_ref,proof=controller111_proof)\n        guard_085,controller086_proof=source086.predecessor(guard_qualified,"LocalTaskController")\n        r["source086_Controller_qualification"]=controller086_proof\n        guard_084,controller085_proof=source085.predecessor(guard_085,"LocalTaskController")\n        r["source085_Controller_qualification"]=controller085_proof\n')]
+    for before,after in reversed(seams):
+        before,after=before.encode(),after.encode()
+        need(raw.count(after)==1,'unique current114 runner inverse');raw=raw.replace(after,before,1)
+    need((len(raw),hashlib.sha256(raw).hexdigest())==
+         (19016,'57c4724f5d83f5f0253fdc4c45eae0de6fb3ce7a6aeea1271329ddf2d27acc45'),
+         'complete current108 automatic runner restored')
+    restored=raw
+    for before,after in seams:
+        before,after=before.encode(),after.encode()
+        need(restored.count(before)==1,'unique current114 runner forward');restored=restored.replace(before,after,1)
+    need(restored==original,'complete current114 runner roundtrip')
+    return raw
+
+def source114_provenance(root,read):
+    path=Path(root)/'tools/current114_provenance.py'
+    raw=read(dict(path=str(path),bytes=94007,sha256='080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5'))
+    spec=importlib.util.spec_from_file_location('phone076_current114_provenance',path)
+    module=importlib.util.module_from_spec(spec);exec(compile(raw,str(path),'exec'),module.__dict__)
+    for path in module.sources():
+        raw=path.read_bytes();read(dict(path=str(path),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+    return module
+
 def run_checks(root, out, run, report, java_home, json_jar):
     root, out, java_home, json_jar = map(Path, (root, out, java_home, json_jar))
     outer = {r["path"]: r["sha256"] for r in report["source_inputs"]}
     external = {json_jar.resolve(), (java_home/"bin/java").resolve(),
                 (java_home/"bin/javac").resolve(), (java_home/"lib/ct.sym").resolve(),
                 (java_home/"lib/modules").resolve(), Path(sys.executable).resolve()}
+
+    sdk_external={}
+    ui_module_cache=[]
 
     def read(row, directory=None):
         p = Path(row["path"])
@@ -130,11 +312,29 @@ def run_checks(root, out, run, report, java_home, json_jar):
             need(outer.get(str(p.relative_to(root))) == row["sha256"],
                  "76 child input is absent from the outer full source map")
         else:
-            need(out in p.parents or p in external, "76 artifact has an unrecognized external origin")
+            need(out in p.parents or p in external or (p in sdk_external and
+                 {k:row[k] for k in ("path","bytes","sha256")}==sdk_external[p]),
+                 "76 artifact has an unrecognized external origin")
         return raw
+
+    def ui_module():
+        if not ui_module_cache:
+            path=root/'tests/source089-qualification/ui_current090.py'
+            raw=read(dict(path=str(path),**UI114_PIN))
+            spec=importlib.util.spec_from_file_location('phone076_current114_ui',path)
+            module=importlib.util.module_from_spec(spec);exec(compile(raw,str(path),'exec'),module.__dict__)
+            ui_module_cache.append(module)
+        return ui_module_cache[0]
 
     def refs(value):
         if isinstance(value, dict):
+            if any(k in value for k in ('actual_sdk_114','actual_sdk_111')):
+                sdk_proof=ui_module().verify_actual114_sdk(value,root)
+                for row in sdk_proof['inputs'].values():
+                    path=Path(row['path'])
+                    need(path not in sdk_external or sdk_external[path]==row,'one exact SDK114 external identity')
+                    sdk_external[path]=dict(row)
+                report.setdefault('current114_sdk_dependency_replays',[]).append(sdk_proof)
             if {"path", "bytes", "sha256"} <= set(value):
                 read(value)
             for item in value.values():
@@ -184,7 +384,7 @@ def run_checks(root, out, run, report, java_home, json_jar):
                  and p.get("real_host_pipe_and_process") is True and p.get("android_runtime") is False
                  and p.get("model_executed") is False and p.get("actual75_inference_qualified") is False
                  and p.get("strict_release8") is True and p.get("source_inputs_unchanged") is True
-                 and p.get("synthetic_ready_profile_from_actual_contract") == {"bank":256, "batch":512, "ubatch":512, "context_checkpoints":0},
+                 and p.get("synthetic_ready_profile_from_actual_contract") == {"bank":256, "batch":512, "ubatch":128, "context_checkpoints":0, "prompt_cache_ram_mib":0},
                  "76 actual PFD pipe scope/profile differs")
             cases = p["cases"]
             need(p.get("case_count") == 19 and p.get("assertions") == 124
@@ -205,7 +405,8 @@ def run_checks(root, out, run, report, java_home, json_jar):
                  and prior.get("original_adapter_cases", {}).get("assertions") == 44
                  and len(prior["original_adapter_cases"].get("cases", [])) == 12,
                  "76 original startup/adapter assertions differ")
-            source_rows(prior["source_inputs"], 63, 37); refs(prior)
+            source_rows(_current114_readonly.historical_source_view(
+                root,prior["source_inputs"],outer,"control-pipe-nested-startup"), 70, 44); refs(prior)
             checkpoint_inputs={
                 "tools/mobi047_checkpoint0_source.py":(2057,"75ad2a8561bb1d892a47ba340fb2fdd0c374eaa04e844325b10b54c17d97a3cc"),
                 "tools/mobi047_checkpoint0_source.json":(8258,"21411496f558fb66184f9c21d6fc20708ff00065947cc47ff5cbb9b3f00b3319")}
@@ -256,17 +457,36 @@ def run_checks(root, out, run, report, java_home, json_jar):
                  "76 actual automatic picker/transaction scope differs")
             commands(p["commands"], ["compile","original-transitions","xiaomi-visual"], directory)
             source_rows(p["fixed_sources"], 5, 5)
-            source_rows(p["compile_inputs_before"], 173)
+            # Keep every original176 and the five old additions; actual116 adds
+            # both complete retained-origin sources, with its real SDK proof.
+            current114="actual_sdk_114" in p
+            ui090_path=root/"tests/source089-qualification/ui_current090.py"
+            ui090_raw=read(dict(path=str(ui090_path),**UI114_PIN))
+            ui090_spec=importlib.util.spec_from_file_location("outer_actual090_ui_membership",ui090_path)
+            ui090=importlib.util.module_from_spec(ui090_spec)
+            exec(compile(ui090_raw,str(ui090_path),"exec"),ui090.__dict__)
+            for member in ui090.source_inputs(root,actual114=current114):
+                raw=member.read_bytes()
+                read(dict(path=str(member),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+            report["ui_current090_compiler_membership"]=ui090.compile_membership(p,root,directory)
+            source_rows(p["compile_inputs_before"], 183 if current114 else 181)
+            source_rows([row for row in p["compile_inputs_before"]
+                         if row["path"]!=str(root/ui090.ENTRY)
+                         and row["path"] not in {str(root/rel) for rel in ui090.CURRENT108_RETAINED}
+                         and (not current114 or row["path"] not in {str(root/rel) for rel in ui090.CURRENT114_RETAINED})],176)
             bootstrap_compile_inputs=[
                 root/"src/org/trillionnium/hepta/background/BootstrapRecoveryOrigin.java",
                 root/"src/org/trillionnium/hepta/background/BootstrapProfileAbsenceRecovery.java",
                 directory/"generated/org/trillionnium/hepta/local/BootstrapProfileRecoveryClient.java",
                 directory/"generated/org/trillionnium/hepta/local/WebFlightSession.java",
+                root/"src/org/trillionnium/hepta/local/UiActivityObservers.java",
+                root/"src/org/trillionnium/hepta/background/ProfileTargetForeground.java",
+                directory/"generated/android/widget/TextView.java",
             ]
             for source_path in bootstrap_compile_inputs:
                 need(sum(row["path"]==str(source_path)for row in p["compile_inputs_before"])==1
                      and p["commands"][0]["argv"].count(str(source_path))==1,
-                     "87 automatic closure requires the two actual bootstrap sources and two refusing legacy ports exactly once")
+                     "current automatic closure requires every bootstrap source, observer, foreground helper and declared Android port exactly once")
             for dependency in ("NativeCtripCityProbe.java","NativeOwnerDateClock.java","NativeCalendarOcrCancellation.java"):
                 need(sum(row["path"]==str(root/"src/org/trillionnium/hepta/local"/dependency)
                          for row in p["compile_inputs_before"])==1,
@@ -303,6 +523,34 @@ def run_checks(root, out, run, report, java_home, json_jar):
                 module = importlib.util.module_from_spec(spec)
                 exec(compile(source_raw, str(source_path), "exec"), module.__dict__)
                 return module, source_raw
+            source089,source089_raw=current_module("tests/source089-qualification/predecessor.py",
+                "outer_actual_source089_ui",(8378,'e510cba03beddd5d2618cd5c87dac26e842739e19ba251dc5eedfde2f3b3bdac'))
+            source089_inputs=[]
+            for member in source089.source_inputs(root):
+                raw=member.read_bytes()
+                row=dict(path=str(member),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+                read(row);source089_inputs.append(row)
+            need(p.get("source089_inputs")==source089_inputs,"exact complete source089/final090 proof inputs")
+            fixed089={};qualified089={};repaired_fixed={}
+            if current114:repair_module=source114_provenance(root,read)
+            for relative in ("src/org/trillionnium/hepta/local/MainActivity.java",
+                             "src/org/trillionnium/hepta/local/BackgroundAutoTargetPreferences.java",
+                             "src/org/trillionnium/hepta/local/RuntimeConfigTransaction.java",
+                             "tests/native-auto-target/host_ports.py"):
+                rows=[row for row in p["fixed_sources"]if row["path"]==str(root/relative)]
+                need(len(rows)==1,"one complete current089/final090 fixed source")
+                fixed_raw=read(rows[0])
+                if current114:
+                    fixed_raw,repair116=repair_module.candidate118_predecessor(fixed_raw,relative,optional=True)
+                    if repair116 is not None:repaired_fixed[relative]=repair116
+                qualified089[relative],fixed089[relative]=source089.predecessor(fixed_raw,relative)
+            need(p.get("source089_qualification")==fixed089,"all four complete current089/final090 predecessors")
+            need(p.get("actual118_repair_fixed_qualification",{})==repaired_fixed,
+                 "all exact complete repaired UI sources qualified before original089 chain")
+            need(p.get("source_head")is None
+                 and p.get("source_identity_kind")=="complete_filesystem_snapshot_no_git_commit_claimed"
+                 and p.get("source_status_before")==p.get("source_status_after")==source089.snapshot(root),
+                 "actual complete current source snapshot, with no fabricated Git identity")
             source087,source087_raw=current_module("tests/source087-qualification/ui_sources.py","outer_actual_source087_ui",
                 (1710,"ae66b5ad5fb489f41e60e698836f003bb743c1e49daf2151da4ed9355373bade"))
             data087_ref=dict(path=str(root/"tests/source087-qualification/ui-source-splices.json"),
@@ -313,7 +561,7 @@ def run_checks(root, out, run, report, java_home, json_jar):
                     bytes=len(source087_raw),sha256=hashlib.sha256(source087_raw).hexdigest()),data087_ref],
                 "87 exact whole UI qualification inputs differ")
             source086,source086_raw=current_module("tests/source086-qualification/predecessor.py","outer_actual_source086",
-                (1847, 'a8ff293ec4bb98b25addc036e34b793bf4bca6de080ffcbd394f82ba2383be65'))
+                (2450, 'bbc31e226dd8dc385596744149305bed5f204686112bd8f17f5aa244696f7b6f'))
             data086_ref=dict(path=str(root/"tests/source086-qualification/source-splices.json"),
                 bytes=54537,sha256='4d8d0929ca40df17b76eb21cacf6c7d6727c98cd4ce1ec513b793ed756a1600b')
             read(data086_ref)
@@ -325,7 +573,7 @@ def run_checks(root, out, run, report, java_home, json_jar):
             for rel in ("src/org/trillionnium/hepta/local/MainActivity.java","src/org/trillionnium/hepta/local/BackgroundAutoTargetPreferences.java","src/org/trillionnium/hepta/local/RuntimeConfigTransaction.java"):
                 selected=[row for row in p["fixed_sources"]if row["path"]==str(root/rel)]
                 need(len(selected)==1,"86 exact fixed source membership")
-                current_fixed=read(selected[0])
+                current_fixed=qualified089[rel]
                 if rel=="src/org/trillionnium/hepta/local/MainActivity.java":
                     current_fixed,ui087_proof=source087.predecessor(current_fixed)
                     need(ui087_proof==p.get("source087_UI_qualification"),
@@ -335,7 +583,7 @@ def run_checks(root, out, run, report, java_home, json_jar):
             need(p.get("source086_fixed_qualifications")==fixed086,"86 full fixed source proof differs")
             runner, runner_raw = current_module("tests/xiaomi-vl-auto/run_host.py", "outer_actual_stage_a",
                 (12417, "876c8761753a29fe2d2ba6f353badba2d4990621da47d568e1d08ad31ed4dd6f"),
-                source087_runner_predecessor)
+                lambda raw: source087_runner_predecessor(ui090.runner_predecessor(source092_runner_predecessor(source114_runner_predecessor(raw) if current114 else raw))))
             source082, source082_raw = current_module("tests/source082-qualification/predecessor.py",
                 "outer_actual_source082_qualification",
                 (1736, "1932fd1f2b7c04bfe3953329cc63de60be4d4066bdc7d577e522b2695f535a87"))
@@ -369,13 +617,29 @@ def run_checks(root, out, run, report, java_home, json_jar):
                  "85 exact whole-source qualification closure differs")
             auto_rows=[r for r in p["fixed_sources"] if r["path"]==str(root/"tests/native-auto-target/run_host.py")]
             need(len(auto_rows)==1,"85 current automatic helper source required")
-            auto_previous,auto085_proof=source085.predecessor(read(auto_rows[0]),"tests/native-auto-target/run_host.py")
+            helper_current=read(auto_rows[0])
+            if current114:
+                provenance114=source114_provenance(root,read)
+                helper_current,helper114_proof=provenance114.host(helper_current,"tests/native-auto-target/run_host.py")
+                need(helper114_proof==p.get("actual114_helper_qualification"),"complete current114 automatic-helper inverse receipt")
+            auto_previous,auto085_proof=source085.predecessor(helper_current,"tests/native-auto-target/run_host.py")
             need(auto085_proof==p.get("source085_auto_helper_qualification")
                  and (len(auto_previous),hashlib.sha256(auto_previous).hexdigest())==
                      (9404,"0614cf09b3c53b1eda797c869b1991d4c76e58f361b4d0203900ad8c6adf246d"),
                  "85 actual automatic helper complete inverse differs")
             actual_source = read(guard["source"])
-            source085_input,controller086_proof=source086.predecessor(actual_source,"LocalTaskController")
+            controller_input=actual_source
+            if current114:
+                controller111,controller114_proof=provenance114.production(actual_source,"src/org/trillionnium/hepta/local/LocalTaskController.java")
+                need(controller114_proof==p.get("actual114_controller_qualification"),"complete current114 Controller inverse receipt")
+                prefix,prefix_raw=current_module("tools/current111_controller_qualification.py",
+                    "outer_actual111_controller_prefix",(19340,"f3e98565355e7159bb35e6d2d682b3525ba356c0d2491a73d1c8b703608975e1"))
+                controller_input,controller111_proof=prefix.predecessor(controller111)
+                need(p.get("actual111_controller_qualification")==dict(
+                    author=dict(path=str(root/"tools/current111_controller_qualification.py"),
+                                bytes=len(prefix_raw),sha256=hashlib.sha256(prefix_raw).hexdigest()),
+                    proof=controller111_proof),"complete actual111 Controller prefix receipt")
+            source085_input,controller086_proof=source086.predecessor(controller_input,"LocalTaskController")
             need(controller086_proof==p.get("source086_Controller_qualification"),"86 exact whole Controller inverse receipt differs")
             source084_input,controller085_proof=source085.predecessor(source085_input,"LocalTaskController")
             need(controller085_proof==p.get("source085_Controller_qualification"),
@@ -387,7 +651,14 @@ def run_checks(root, out, run, report, java_home, json_jar):
             need(controller082_proof == p.get("source082_Controller_qualification"),
                  "82 actual whole Controller inverse receipt differs")
             ui_source = read(p["bundle_import_UI_source_proof"]["actual_source"])
-            ui086,ui087_proof=source087.predecessor(ui_source)
+            if current114:
+                ui_source,ui118_repair=repair_module.candidate118_predecessor(ui_source,"src/org/trillionnium/hepta/local/MainActivity.java",optional=True)
+                need(ui118_repair==repaired_fixed.get("src/org/trillionnium/hepta/local/MainActivity.java"),
+                     "bundle-import complete118 UI prefix matches fixed-source qualification")
+            ui089,ui089_proof=source089.predecessor(ui_source,"src/org/trillionnium/hepta/local/MainActivity.java")
+            need(ui089_proof==fixed089["src/org/trillionnium/hepta/local/MainActivity.java"],
+                 "complete current source089/final090 bundle-import predecessor")
+            ui086,ui087_proof=source087.predecessor(ui089)
             need(ui087_proof==p.get("source087_UI_qualification"),
                  "87 exact UI proof is required for the complete bundle-import predecessor")
             ui085,unused_ui086_proof=source086.predecessor(ui086,"MainActivity")
@@ -435,8 +706,20 @@ def run_checks(root, out, run, report, java_home, json_jar):
                  and p.get("case_names_sha256") == "3655e4f03afb803a457c16c301c0655ace06973f4668af67acf0bcac851ce7d6"
                  and len(p.get("cases", [])) == 37 and all(x.get("passed") is True for x in p["cases"]),
                  "76 exact calendar grammar/budget regression differs")
-            source_rows(p["source_inputs"], 30, 30)
-            # The actual 083 producer adds exactly its two whole-source qualification inputs.
+            compact114="actual114_protocol_qualification" in p
+            compact114_sources=set()
+            if compact114:
+                provenance114=source114_provenance(root,read)
+                protocol=root/"src/org/trillionnium/hepta/local/NativeCalendarDateProtocol.java"
+                protocol_raw=protocol.read_bytes()
+                read(dict(path=str(protocol),bytes=len(protocol_raw),sha256=hashlib.sha256(protocol_raw).hexdigest()))
+                unused_protocol,protocol114_proof=provenance114.production(protocol_raw,str(protocol.relative_to(root)))
+                need(protocol114_proof==p["actual114_protocol_qualification"],"complete current114 compact protocol inverse receipt")
+                compact114_sources={str(path.relative_to(root)) for path in provenance114.sources()}
+                need(compact114_sources=={"tools/current114_provenance.py","tests/current114-provenance/SOURCE114-TO111.json", "tests/current114-provenance/HOST114-TO111.json"},
+                     "closed current114 compact protocol proof sources")
+            source_rows(p["source_inputs"], 33 if compact114 else 30,33 if compact114 else 30)
+            # The original30 remain; typed114 additionally binds exactly its three full-source proof inputs.
             compact_source_names = {
                 "src/org/trillionnium/hepta/local/NativeAppGoal.java",
                 "src/org/trillionnium/hepta/local/NativeCalendarDateIntent.java",
@@ -470,7 +753,7 @@ def run_checks(root, out, run, report, java_home, json_jar):
                 "tests/source083-qualification/source-splices.json",
             }
             need({str(Path(row["path"]).relative_to(root)) for row in p["source_inputs"]}
-                 == compact_source_names and p["source_inputs"] == p.get("source_inputs_after"),
+                 == compact_source_names|compact114_sources and p["source_inputs"] == p.get("source_inputs_after"),
                  "83 exact original compact inputs plus current qualification closure differ")
             commands(p["commands"], ["old-compile","old-format","new-compile","new-format"], directory)
             count, assertions = 37, 37
