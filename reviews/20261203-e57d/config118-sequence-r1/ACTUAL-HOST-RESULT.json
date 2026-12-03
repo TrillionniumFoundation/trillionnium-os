@@ -1,0 +1,399 @@
+{
+  "Phone_constructor_calls": [],
+  "cProfile_used": false,
+  "cache_calls": [
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": true,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 21.27846743306145,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1955040199682117,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1584667870774865,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1363470628857613,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1509124729782343,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1885814876295626,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1693847910501063,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.18528716173023,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.209044618997723,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    }
+  ],
+  "cases": [
+    {
+      "expected_refusal": false,
+      "name": "root-reviewed-original-rule-0",
+      "passed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "root-reviewed-original-rule-1",
+      "passed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "fresh-generation-display-and-window-binding",
+      "passed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "unknown-complete-image-exits-without-input",
+      "passed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "dialog-at-first-step-is-not-auto-accepted",
+      "passed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "after-two-inputs-even-known-image-exits",
+      "passed": true
+    },
+    {
+      "error": "ValueError: full actual PNG digest",
+      "expected_refusal": true,
+      "name": "altered-png-byte",
+      "passed": true
+    },
+    {
+      "error": "ValueError: original reviewed-frame 120-second limit; no extension",
+      "expected_refusal": true,
+      "name": "stale-120-second-frame",
+      "passed": true
+    },
+    {
+      "error": "ValueError: original 900-second lifetime; no extension",
+      "expected_refusal": true,
+      "name": "expired-900-second-session",
+      "passed": true
+    },
+    {
+      "error": "ValueError: settings-only session has forbidden flag: released",
+      "expected_refusal": true,
+      "name": "released-session",
+      "passed": true
+    },
+    {
+      "error": "ValueError: settings-only session has forbidden flag: start_attempted",
+      "expected_refusal": true,
+      "name": "start-was-attempted",
+      "passed": true
+    },
+    {
+      "error": "ValueError: no business task or uncertain previous input",
+      "expected_refusal": true,
+      "name": "business-task-present",
+      "passed": true
+    },
+    {
+      "error": "ValueError: no business task or uncertain previous input",
+      "expected_refusal": true,
+      "name": "uncertain-previous-input",
+      "passed": true
+    },
+    {
+      "error": "ValueError: settings-only session has forbidden flag: physical_change_latched",
+      "expected_refusal": true,
+      "name": "physical-change-latched",
+      "passed": true
+    },
+    {
+      "error": "ValueError: ordinary prefill settings session only",
+      "expected_refusal": true,
+      "name": "prefill-boolean-integer-rejected",
+      "passed": true
+    },
+    {
+      "error": "ValueError: current capture identity: display_id",
+      "expected_refusal": true,
+      "name": "display-boolean-rejected",
+      "passed": true
+    },
+    {
+      "error": "ValueError: current capture identity: owner_sha256",
+      "expected_refusal": true,
+      "name": "foreign-owner-receipt",
+      "passed": true
+    },
+    {
+      "error": "ValueError: actual current non-suppressing owned observation",
+      "expected_refusal": true,
+      "name": "different-generation-observation",
+      "passed": true
+    },
+    {
+      "error": "ValueError: only actual owned display windows",
+      "expected_refusal": true,
+      "name": "physical-window-refused",
+      "passed": true
+    },
+    {
+      "error": "ValueError: one actual focused window",
+      "expected_refusal": true,
+      "name": "no-focused-window",
+      "passed": true
+    },
+    {
+      "error": "ValueError: one actual focused window",
+      "expected_refusal": true,
+      "name": "two-focused-windows",
+      "passed": true
+    },
+    {
+      "error": "ValueError: every focused node belongs to the current Hepta window",
+      "expected_refusal": true,
+      "name": "foreign-node-package",
+      "passed": true
+    },
+    {
+      "error": "ValueError: every focused node belongs to the current Hepta window",
+      "expected_refusal": true,
+      "name": "node-window-mismatch",
+      "passed": true
+    },
+    {
+      "error": "ValueError: actual current non-suppressing owned observation",
+      "expected_refusal": true,
+      "name": "suppressing-observation",
+      "passed": true
+    },
+    {
+      "error": "ValueError: complete current capture metadata",
+      "expected_refusal": true,
+      "name": "foreign-capture-display",
+      "passed": true
+    },
+    {
+      "error": "ValueError: complete current capture metadata",
+      "expected_refusal": true,
+      "name": "metadata-does-not-cover-complete-png",
+      "passed": true
+    },
+    {
+      "error": "ValueError: reviewed Hepta window title differs",
+      "expected_refusal": true,
+      "name": "wrong-window-title",
+      "passed": true
+    },
+    {
+      "error": "ValueError: one complete exact reviewed AX target",
+      "expected_refusal": true,
+      "name": "target-visible-integer-refused",
+      "passed": true
+    },
+    {
+      "error": "ValueError: one complete exact reviewed AX target",
+      "expected_refusal": true,
+      "name": "target-changed-bounds",
+      "passed": true
+    },
+    {
+      "error": "ValueError: one complete exact reviewed AX target",
+      "expected_refusal": true,
+      "name": "target-disabled",
+      "passed": true
+    },
+    {
+      "error": "ValueError: one complete exact reviewed AX target",
+      "expected_refusal": true,
+      "name": "unexpected-extra-target-field",
+      "passed": true
+    },
+    {
+      "error": "ValueError: one complete exact reviewed AX target",
+      "expected_refusal": true,
+      "name": "duplicate-target",
+      "passed": true
+    },
+    {
+      "error": "ValueError: session identity changed; never adopt another state",
+      "expected_refusal": true,
+      "name": "changed-original-anchor",
+      "passed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "sequence-two-inputs-three-captures-then-review",
+      "passed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "sequence-unknown-first-frame-zero-inputs",
+      "passed": true
+    },
+    {
+      "expected_refusal": false,
+      "name": "sequence-original-input-refusal-never-retried",
+      "passed": true
+    }
+  ],
+  "closure": {
+    "bytes": 81238,
+    "path": "/home/qq/hepta-config118-sequence-cache-closure-e57dd0181fd1-20261203-r1/CLOSURE.json",
+    "sha256": "80ff41036cce04be3b85f2377fa6a9fb6e664f7ea1c57d4ee067a2cb8ea4ad61"
+  },
+  "constructor_observer_restored": true,
+  "current_phone_session_admission": false,
+  "denied_effect_attempts": [],
+  "fixture_marker": {
+    "bytes": 79,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary115-two-app-369b-r2/host-only-config118-sequence-closure-e57dd0181fd1-r1/HOST-ONLY.json",
+    "sha256": "c3514f58dd67500f02fc2a8ed33f506f20af45914e3755b1c6e4b7eb42e895be"
+  },
+  "inert_host_fixture": "/home/qq/hepta-razr-root1876-20261129/ordinary115-two-app-369b-r2/host-only-config118-sequence-closure-e57dd0181fd1-r1",
+  "no_state_or_nonce_file_created": true,
+  "ordinary_main_called": false,
+  "original_install_proof_equal_before_after": true,
+  "passed": true,
+  "phases": [
+    {
+      "name": "complete_original_r6_load_once",
+      "wall_seconds": 44.882717449218035
+    },
+    {
+      "name": "full_original_install_replay_before_host_fixture",
+      "wall_seconds": 3.1816288577392697
+    },
+    {
+      "name": "full_original_install_replay_after_new_host_directory",
+      "wall_seconds": 3.208326179999858
+    },
+    {
+      "name": "full_original_install_replay_after_new_host_log",
+      "wall_seconds": 3.2221655300818384
+    }
+  ],
+  "phone_operations": 0,
+  "reviewed_origins": [
+    {
+      "frame": {
+        "bytes": 216062,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary115-two-app-369b-r2/config-notes118-e57d-r2/entry-1796320831842965106-capture/review/frame.png",
+        "sha256": "6156c481ad6f846c7da6e71bd6f9f0303e17cc8cdf406f52769e0b66862d842a"
+      },
+      "name": "open_automatic_target_manager",
+      "observation": {
+        "bytes": 30456,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary115-two-app-369b-r2/config-notes118-e57d-r2/entry-1796320831842965106-capture/review/observation.json",
+        "sha256": "9342be3ee900c364690577a1c2708cf5e2374d10ecad1c1d70639a147b47fe64"
+      },
+      "old_display_or_window_authority_reused": false
+    },
+    {
+      "frame": {
+        "bytes": 222257,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary115-two-app-369b-r2/config-notes118-e57d-r2/entry-1796321065835303528-capture/review/frame.png",
+        "sha256": "147e779d4db43f251617d98bc018b1c93ce61b4b387b931f9e026c1bb09c7b87"
+      },
+      "name": "scroll_automatic_target_manager_once",
+      "observation": {
+        "bytes": 20906,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary115-two-app-369b-r2/config-notes118-e57d-r2/entry-1796321065835303528-capture/review/observation.json",
+        "sha256": "27a1bd6c39b106fe91266f598a56cfbdc384eb3ab4971e656452fa69364bcef0"
+      },
+      "old_display_or_window_authority_reused": false
+    }
+  ],
+  "schema": "hepta.config118.sequence-pure-host-check.v1",
+  "source": {
+    "bytes": 24269,
+    "path": "/home/qq/hepta-config118-sequence-e57dd0181fd1-20261203-r1/config_sequence.py",
+    "sha256": "20121a7982d9310258d38b6d1cfe3121149324224341c2ae3b385b2e832143a1"
+  },
+  "source_functions_unchanged": true,
+  "total_cases": 36,
+  "wall_seconds": 54.532829944975674
+}

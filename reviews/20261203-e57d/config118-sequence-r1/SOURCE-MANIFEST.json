@@ -1,0 +1,15 @@
+{
+  "actual_session_ready": false,
+  "files": {
+    "check_host.py": {
+      "bytes": 16254,
+      "sha256": "26e389f24fdcc2daac39f3f682e04517e9a98081f20ee25f5878be5fa8e5b0b7"
+    },
+    "config_sequence.py": {
+      "bytes": 24269,
+      "sha256": "20121a7982d9310258d38b6d1cfe3121149324224341c2ae3b385b2e832143a1"
+    }
+  },
+  "phone_operations": 0,
+  "schema": "hepta.config118.sequence-host-source.v1"
+}
