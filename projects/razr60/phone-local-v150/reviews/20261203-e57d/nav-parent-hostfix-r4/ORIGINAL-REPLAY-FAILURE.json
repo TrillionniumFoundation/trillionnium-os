@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.current118.nav-outer-replay-original-failure.v1",
+  "job_id": "1a23c7fe61b-e37d-5733",
+  "idempotency_key": "root-118-nav-parent-actual-readonly-replay-e57dd-r4",
+  "state": "failed",
+  "exit_code": 1,
+  "output_complete": true,
+  "output_durable": true,
+  "failed_before_output_creation": true,
+  "error": "every original outer source input remains exact",
+  "cause": "Original report source_inputs contains path and SHA256 only; full source manifest additionally contains byte sizes. Both complete3864 sets and SHA values match. Whole manifest source bytes were already verified before this schema comparison.",
+  "driver": {
+    "path": "razr_review/integrated118_candidate/nav-parent-hostfix-r4/replay_actual_nav_outer_initial.py",
+    "bytes": 8098,
+    "sha256": "8c9c011d16f3b70cb843803190841baeaf068b6594981760330b8b92f6ca6c33"
+  },
+  "phone_operations": 0,
+  "production_changes": 0
+}

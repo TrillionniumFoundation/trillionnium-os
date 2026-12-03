@@ -1,0 +1,88 @@
+{
+  "candidate": {
+    "bytes": 13750,
+    "sha256": "0cb5aabdc79a6d21b7ddd2ed15a80e1d0b66b6770169b8d8e78b103062571c33"
+  },
+  "edits": [
+    {
+      "after": "F=R/'hostfix-r4'",
+      "before": "F=R/'hostfix-r3'",
+      "count": 1
+    },
+    {
+      "after": "NAME='hepta-current118-final185-e57dd0181fd1-r2'",
+      "before": "NAME='hepta-current118-final185-e57dd0181fd1-r1'",
+      "count": 1
+    },
+    {
+      "after": "dict(bytes=974247,sha256='bb45d3ea2be936d035698c786e874b63cb0061cb1a2945efb3d655d9e26b8058')",
+      "before": "dict(bytes=970175,sha256='e7372b5957c44ba11f6ad74cf6f10056d1ee054285d9bb89cabec2e3d1d1318e')",
+      "count": 1
+    },
+    {
+      "after": "focus_path=R/'hostfix-r3/focused-r1/RESULT.json'",
+      "before": "focus_path=F/'focused-r1/RESULT.json'",
+      "count": 1
+    },
+    {
+      "after": "focus['source_manifest']==ref(R/'hostfix-r3/SOURCE-MANIFEST.json')",
+      "before": "focus['source_manifest']==manifest_ref",
+      "count": 1
+    },
+    {
+      "after": "calendar_failure_path=R/'hostfix-r3/focused-r1/gates/native-calendar-final-input/RESULT.json'",
+      "before": "calendar_failure_path=F/'focused-r1/gates/native-calendar-final-input/RESULT.json'",
+      "count": 1
+    },
+    {
+      "after": "calendar_pass_path=R/'hostfix-r4-calendar/focused-calendar-r1/RESULT.json';need(pin(calendar_pass_path.read_bytes())==dict(bytes=4893,sha256='23f1cac387737eb44ae3eb6c3410641e6d1613248121fcff30aefef553ef38f5'),'complete real calendar repair execution')\ncalendar_pass=json.loads(calendar_pass_path.read_bytes());need(calendar_pass['passed']is True and calendar_pass['actual_gates']==calendar_pass['passed_gates']==2 and not calendar_pass['validator_errors']and calendar_pass['source_inputs_unchanged']is True and [r['name']for r in calendar_pass['executions']]==['native-calendar-projection','native-calendar-final-input']and all(r['exit_code']==0 for r in calendar_pass['executions']),'real ordered projection/calendar and original outer validation passed')\nfor row in calendar_pass['executions']:\n for kind in ('stdout','stderr'):need(ref(Path(row[kind]['path']))==row[kind],'every real calendar execution stream retained')\nneed((S/'tests/native-calendar-final-input/run_action_host.py').read_bytes()==(R/'hostfix-r4-calendar/source/tests/native-calendar-final-input/run_action_host.py').read_bytes(),'same complete qualified calendar runner for the new185')\nfailures=manifest['original_failed_results']\n",
+      "before": "failures=manifest['original_failed_results']\n",
+      "count": 1
+    },
+    {
+      "after": "F/'PRIOR-FAILURE-EVIDENCE-final-r2.json'",
+      "before": "F/'PRIOR-FAILURE-EVIDENCE-final-r1.json'",
+      "count": 1
+    },
+    {
+      "after": "inherited_prior=ref(R/'PRIOR-FAILURE-EVIDENCE-r2.json'),previous_full185_failure_evidence=ref(R/'hostfix-r3/PRIOR-FAILURE-EVIDENCE-final-r1.json'),actual184_failed_result=ref(R/'hostfix-r3/full185-run-r1/RESULT.json'),calendar_qualified_host_execution=ref(calendar_pass_path),host_repair_proof=",
+      "before": "inherited_prior=ref(R/'PRIOR-FAILURE-EVIDENCE-r2.json'),host_repair_proof=",
+      "count": 1
+    },
+    {
+      "after": "collect_current118_full185_final_r2.py",
+      "before": "collect_current118_full185_final_r1.py",
+      "count": 1
+    },
+    {
+      "after": "COLLECTOR118-BINDINGS-final-r2.json",
+      "before": "COLLECTOR118-BINDINGS-final-r1.json",
+      "count": 1
+    },
+    {
+      "after": "hepta.review=current118-final185-e57dd0181fd1-r2",
+      "before": "hepta.review=current118-final185-e57dd0181fd1-r1",
+      "count": 1
+    },
+    {
+      "after": "=='current118-final185-e57dd0181fd1-r2'",
+      "before": "=='current118-final185-e57dd0181fd1-r1'",
+      "count": 1
+    },
+    {
+      "after": "focused_precheck_all_pass=False,calendar_qualified_host_execution=ref(calendar_pass_path),prior_failure_evidence=prior_ref",
+      "before": "focused_precheck_all_pass=False,prior_failure_evidence=prior_ref",
+      "count": 1
+    },
+    {
+      "after": "focused_precheck_all_pass=False,calendar_qualified_host_execution=ref(calendar_pass_path),canonical185_pass_claimed=False",
+      "before": "focused_precheck_all_pass=False,canonical185_pass_claimed=False",
+      "count": 1
+    }
+  ],
+  "original": {
+    "bytes": 12205,
+    "sha256": "a35acf5bafa054f7c154f0d804f69bf0a0e691bba098c6952036c0bcf68c845e"
+  },
+  "phone_operations": 0
+}

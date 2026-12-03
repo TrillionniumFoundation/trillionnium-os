@@ -1,0 +1,111 @@
+{
+  "actual_gates": 2,
+  "canonical185_pass_claimed": false,
+  "executions": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/source/tests/native-calendar-projection/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/gates/native-calendar-projection",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 13.564745276700705,
+      "execution": {
+        "bytes": 1311,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/gates/native-calendar-projection.EXECUTION.json",
+        "sha256": "b7f8ea55a10518bd11001c933bb22964ff5f318a2594443feab052c47cb677a5"
+      },
+      "exit_code": 0,
+      "name": "native-calendar-projection",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/gates/native-calendar-projection.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 330,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/gates/native-calendar-projection.stdout",
+        "sha256": "574267a0afb82ebb7dba86a43e67632af6fdde0890a9656db7482d5db4589ce3"
+      },
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/source/tests/native-calendar-final-input/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/gates/native-calendar-final-input",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "elapsed_seconds": 16.176713401917368,
+      "execution": {
+        "bytes": 1316,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/gates/native-calendar-final-input.EXECUTION.json",
+        "sha256": "dae3421ffdc8ae83b474c7f816ed88eba22c7c19ac97165fa300b2acb14348ff"
+      },
+      "exit_code": 0,
+      "name": "native-calendar-final-input",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/gates/native-calendar-final-input.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 297,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/gates/native-calendar-final-input.stdout",
+        "sha256": "fca6dfd79547e04b159ae33508c1cc91482fab82e5ef236398e5b33e998845d7"
+      },
+      "timeout_seconds": 720
+    }
+  ],
+  "original184_failed_result": {
+    "bytes": 4768,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/RESULT.json",
+    "sha256": "402670f13ef6822e00198db16dc37d00925a709d7d69490dc2ec833674d38039"
+  },
+  "passed": true,
+  "passed_gates": 2,
+  "phone_operations": 0,
+  "schema": "hepta.current118.calendar-qualified-real-fixture.v1",
+  "source_inputs_unchanged": true,
+  "source_manifest": {
+    "bytes": 972620,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/SOURCE-MANIFEST.json",
+    "sha256": "37c9cafa8719d9bf4c4d5032a61501aadf0aefe9e85a0970706cf4d2f9edf288"
+  },
+  "validated": [
+    {
+      "name": "calendar-final-input original outer",
+      "passed": true,
+      "result": {
+        "action_assertions": 219,
+        "action_cases": 18,
+        "business_verified": false,
+        "bytes": 21023,
+        "counterfactual_cases": 1,
+        "device_date_selection_verified": false,
+        "fresh_capture_ms": 2000,
+        "grid_cases": 39,
+        "original_action_ms": 8000,
+        "path": "native-calendar-final-input/RESULT.json",
+        "phone_operations": 0,
+        "sha256": "7cd153d37510ce6480baa19f675fda3324f7bd00a14bb7a037597d4b95bfec50",
+        "verified_file_count": 241
+      }
+    }
+  ],
+  "validator_errors": []
+}

@@ -1,0 +1,27 @@
+{
+  "full185_pass_claimed": false,
+  "host_changed_files": 16,
+  "host_changes": {
+    "bytes": 55779,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/HOST-CHANGES.json",
+    "sha256": "537dd1808e4dccc9a3f9738ff44a3c0d19f963fff487a7e79ca38f02b0a8751f"
+  },
+  "original_sources_unchanged": true,
+  "passed": true,
+  "phone_operations": 0,
+  "production_changes": 0,
+  "production_classes": 1248,
+  "production_inputs": 897,
+  "repair_proof": {
+    "bytes": 20091,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/HOST-REPAIR-PROOF.json",
+    "sha256": "b65cca1120cc4543a5a1985914e5f2d524bbf11e4259e97bae7f6a31e5abdd75"
+  },
+  "schema": "hepta.current118.hostfix4.preparation.v1",
+  "source_files": 3864,
+  "source_manifest": {
+    "bytes": 974247,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/SOURCE-MANIFEST.json",
+    "sha256": "bb45d3ea2be936d035698c786e874b63cb0061cb1a2945efb3d655d9e26b8058"
+  }
+}

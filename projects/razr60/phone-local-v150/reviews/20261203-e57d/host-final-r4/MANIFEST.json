@@ -1,0 +1,209 @@
+{
+  "actual_calendar_host_fixture_passed": true,
+  "actual_navigation_outer_and_six_tamper_cases_passed": true,
+  "all_whole_compiler_source_inverses_verified": true,
+  "exact_host_helpers": 16,
+  "files": [
+    {
+      "bytes": 3495,
+      "path": "author/CALENDAR-PATCH.json",
+      "sha256": "287a3e57927c78acb34e08b09745fedc00ddb08a1b2e0829eba3063a32ec020d"
+    },
+    {
+      "bytes": 4395,
+      "path": "author/FINAL185-LAUNCHER-CHANGES.json",
+      "sha256": "6a354a67aee0d59a9250faf725c8e47fc1398ff9bafe46afc0e66cbf4d2a3a2c"
+    },
+    {
+      "bytes": 5289,
+      "path": "author/PATCHES.json",
+      "sha256": "ce3a5597d5b467a64997f6d322e7dd22fd6aad81d9ea677f266a2a9e0c73dfdd"
+    },
+    {
+      "bytes": 7597,
+      "path": "author/QUALIFIER-REGRESSION.json",
+      "sha256": "ccd0e8f853161e700df3527454d6067b68d3d2e73d59fde9340f194eac740633"
+    },
+    {
+      "bytes": 3775,
+      "path": "author/focused118_calendar_r4.py",
+      "sha256": "253ce0165b3f1d88b7680eba63bc95e2e9d247493aad0b8148b551a2e4145cb9"
+    },
+    {
+      "bytes": 5263,
+      "path": "author/prepare_calendar_fix.py",
+      "sha256": "8a8268143194b269743f0c0c780d68d15067328b7023b71d348d37fbac5b3f54"
+    },
+    {
+      "bytes": 7793,
+      "path": "author/prepare_calendar_focus_r4.py",
+      "sha256": "36938662c30f34b22c6abdfa3b06cb36ee71bb5d4b0be6f51b1a4477553e4bbc"
+    },
+    {
+      "bytes": 8594,
+      "path": "author/prepare_hostfix4.py",
+      "sha256": "e410ca4f1219edea1be3b6ede72940d527b444048244e254a126a2bc74e2f229"
+    },
+    {
+      "bytes": 13750,
+      "path": "author/run118_full185_final_r2.py",
+      "sha256": "0cb5aabdc79a6d21b7ddd2ed15a80e1d0b66b6770169b8d8e78b103062571c33"
+    },
+    {
+      "bytes": 5221,
+      "path": "author/run_focused118_calendar_docker_r4.py",
+      "sha256": "2058cf887954089be94ff4bdde09953b752b22a3239f1f45fd4bb854d7ca624a"
+    },
+    {
+      "bytes": 4758,
+      "path": "author/test_calendar_qualification.py",
+      "sha256": "ae906a53631e64521ebde03445bfb47831f720019209cc9d1f341f1eba414613"
+    },
+    {
+      "bytes": 4893,
+      "path": "evidence/CALENDAR-ACTUAL-FIXTURE-RESULT.json",
+      "sha256": "23f1cac387737eb44ae3eb6c3410641e6d1613248121fcff30aefef553ef38f5"
+    },
+    {
+      "bytes": 1279,
+      "path": "evidence/CALENDAR-DOCKER-RESULT.json",
+      "sha256": "22eca660d2ba5416b11e786b27001fc88126cb9c0cafd5899b703e2fa2ca1da5"
+    },
+    {
+      "bytes": 2191,
+      "path": "evidence/COLLECTOR118-BINDINGS-final-r2.json",
+      "sha256": "42b1c94ff0dba62766f6610c3b48f009bccdf3c2b2c627b11cd8b2be1832769b"
+    },
+    {
+      "bytes": 27968,
+      "path": "evidence/FULL185-FINAL-R1-INNER-FAILED.json",
+      "sha256": "474e83aaa5fb3852e10b8dc9c2a613fc4c9ac946880a2a9c72d8992a38a0585a"
+    },
+    {
+      "bytes": 4768,
+      "path": "evidence/FULL185-FINAL-R1-OUTER-FAILED.json",
+      "sha256": "402670f13ef6822e00198db16dc37d00925a709d7d69490dc2ec833674d38039"
+    },
+    {
+      "bytes": 1775,
+      "path": "evidence/FULL185-PREPARE-RESULT.json",
+      "sha256": "38489ef42ceb7477b6c9ad132b2dccbf8588ccbfbe43122d05255e1f62bf9ba8"
+    },
+    {
+      "bytes": 55779,
+      "path": "evidence/HOST-CHANGES.json",
+      "sha256": "537dd1808e4dccc9a3f9738ff44a3c0d19f963fff487a7e79ca38f02b0a8751f"
+    },
+    {
+      "bytes": 20091,
+      "path": "evidence/HOST-REPAIR-PROOF.json",
+      "sha256": "b65cca1120cc4543a5a1985914e5f2d524bbf11e4259e97bae7f6a31e5abdd75"
+    },
+    {
+      "bytes": 5179,
+      "path": "evidence/NAV-PARENT-READONLY-REPLAY-RESULT.json",
+      "sha256": "746df8a93e82f88928a7864d7b46570c5cdaa8f97f831eba7019e16169751058"
+    },
+    {
+      "bytes": 28931,
+      "path": "evidence/PRIOR-FAILURE-EVIDENCE-final-r2.json",
+      "sha256": "78e0fc9fbb19c48200a78e19340adcec2afc5081d190dbc588af4fb25b159303"
+    },
+    {
+      "bytes": 1012,
+      "path": "evidence/SOURCE-PREPARE-RESULT.json",
+      "sha256": "eca4ef40f53560e9802e0440ca9df21984c99cc42b26dadd4dc8e7f05fd84578"
+    },
+    {
+      "bytes": 38663,
+      "path": "source/tests/gemma4-visual/run_host.py",
+      "sha256": "8089585dbab1b2815dadc503a630a78544be3294e2f00b9b9f573fd4d40255b6"
+    },
+    {
+      "bytes": 65651,
+      "path": "source/tests/native-calendar-final-input/run_action_host.py",
+      "sha256": "78ef34f7a10e5a1028b002c6c90b3eee3d87169dd0a6d059ba32e534fa47e97b"
+    },
+    {
+      "bytes": 131795,
+      "path": "source/tests/observation-diagnostics/run_host.py",
+      "sha256": "a65e17d181db3468e6f04aedb336c82f712447897a01660360b0ef3aa24053d7"
+    },
+    {
+      "bytes": 13415,
+      "path": "source/tests/profile-permission-ui/run_host.py",
+      "sha256": "9f25fb6034bc4e25b1fed21f789e80f9609170d2f06ee7c606c9cab6e99947d8"
+    },
+    {
+      "bytes": 82899,
+      "path": "source/tests/qualification-scope/prepare_fixture.py",
+      "sha256": "a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b"
+    },
+    {
+      "bytes": 19957,
+      "path": "source/tests/source089-qualification/ui_current090.py",
+      "sha256": "1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4"
+    },
+    {
+      "bytes": 20400,
+      "path": "source/tests/xiaomi-vl-auto/run_host.py",
+      "sha256": "58334ec393e4f2ea3fe87630079e39a05cdf12f5e6c4a54613b50ece6ce1f410"
+    },
+    {
+      "bytes": 8834,
+      "path": "source/tools/current114_mobi_component.py",
+      "sha256": "576d3e1e0704a5bc7fc9db3a672a3bdc28f739d698c0650b75e15637970b5edd"
+    },
+    {
+      "bytes": 94007,
+      "path": "source/tools/current114_provenance.py",
+      "sha256": "080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5"
+    },
+    {
+      "bytes": 12101,
+      "path": "source/tools/current114_sdk.py",
+      "sha256": "b968a3eaff38913478a8c4ebc0744085d882c3d5f83adf4df951f7d9d4a01907"
+    },
+    {
+      "bytes": 15918,
+      "path": "source/tools/current115_host_provenance.py",
+      "sha256": "0d5204a6943486a9edf36c30616648ba8d021936b4a4c8cf942929414d64c352"
+    },
+    {
+      "bytes": 37453,
+      "path": "source/tools/host_gate083.py",
+      "sha256": "e4c7999132f2482ec6b7434772f94f1fa57cc03bd33fab92f98ff8b338b241d0"
+    },
+    {
+      "bytes": 58716,
+      "path": "source/tools/host_gate085.py",
+      "sha256": "0b959ac0bb763c18e3f33360b89b637058be275c6b419fe5f483e6464771059c"
+    },
+    {
+      "bytes": 86034,
+      "path": "source/tools/host_gate086.py",
+      "sha256": "e5c586e1d14103f9bd4305ef5104798490cfe73944e0aab14e34af8f54b46a1e"
+    },
+    {
+      "bytes": 71699,
+      "path": "source/tools/phone076_checks.py",
+      "sha256": "ab60f336f987baa0567c0ba03e6470fe7d2691dc4a1478b325d2adf3fc9106aa"
+    },
+    {
+      "bytes": 12174,
+      "path": "source/tools/private_write_timing_checks.py",
+      "sha256": "026a214550e88684a25c1f5318ed13cd559e45d26b1b7eec2dbe3e3297c319a4"
+    }
+  ],
+  "full185_job": "1a23c817497-e37d-5758",
+  "full185_pass_claimed": false,
+  "full185_status": "running; final result not yet consumed",
+  "phone_operations": 0,
+  "production_changes": 0,
+  "schema": "hepta.current118.hostfix4.source-review.v1",
+  "source_manifest": {
+    "bytes": 974247,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/SOURCE-MANIFEST.json",
+    "sha256": "bb45d3ea2be936d035698c786e874b63cb0061cb1a2945efb3d655d9e26b8058"
+  }
+}

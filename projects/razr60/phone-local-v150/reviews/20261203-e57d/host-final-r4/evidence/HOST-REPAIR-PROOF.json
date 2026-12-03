@@ -1,0 +1,363 @@
+{
+  "actual184_failed_results": [
+    {
+      "bytes": 4768,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/RESULT.json",
+      "sha256": "402670f13ef6822e00198db16dc37d00925a709d7d69490dc2ec833674d38039"
+    },
+    {
+      "bytes": 27968,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/RESULT.json",
+      "sha256": "474e83aaa5fb3852e10b8dc9c2a613fc4c9ac946880a2a9c72d8992a38a0585a"
+    },
+    {
+      "bytes": 1181026,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/HOST-CHECKS.json",
+      "sha256": "132e8a0ac514f74a77a2e6097cb8b5e50e5cc38f84a9cea2de572d5a7cacae76"
+    },
+    {
+      "bytes": 337,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input.stdout",
+      "sha256": "882099fc34892dd1465cd0959bbaab957b8103796305cca753e19da979b477cf"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12297,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input/RESULT.json",
+      "sha256": "9f15043280e3a24f7bd9aeddcbadf5f6e68cf08cbfe582e9a265634a44482130"
+    },
+    {
+      "bytes": 365,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input/final-action.stdout",
+      "sha256": "b405adf28ca59eed2bcb359c82974431874ffd2102c813e1e1868cbcd0e165bc"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input/final-action.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 235245,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input/final-action/RESULT.json",
+      "sha256": "29d39927bc85ab497e815fe39d2271fe1a6a32bb67f0f6b5af132265cad86e42"
+    },
+    {
+      "bytes": 2750,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation.stdout",
+      "sha256": "ea24ac731a1c921af260e5b4f49b41fe452ee826f8c36dd72be7fdedafeb6569"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 470801,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+      "sha256": "bee8580db6bd0ce14fb6699947ee593c0fce71bcbb256037df57c8a0b917a88a"
+    },
+    {
+      "bytes": 298,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-ordinary-preview.stdout",
+      "sha256": "f8ab9a75c4c5cf0eff50eca8d60978bc9253d165123a258024a0b5eff07ab713"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-ordinary-preview.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 850943,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-ordinary-preview/RESULT.json",
+      "sha256": "901b62c04b7868260b55f9fb0feb11f71bef1f27a64d26c667eb51204dd21cdf"
+    }
+  ],
+  "all_897_production_inputs_unchanged": true,
+  "bundle": {
+    "bytes": 37525,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/author/HOSTFIX4-JOINT-r1.zip",
+    "sha256": "48e622af92887e9b974ecf9791847212887ab037e3e0a3a58ea1bb3f4badc85e"
+  },
+  "crop_counter_audit": {
+    "bytes": 7022,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/host-crop-counter-audit-r2/RESULT.json",
+    "sha256": "983a29ac8f46bbe57c81a6044c3ef4b61ae27e8bc7895282a3d39d02714444fc"
+  },
+  "cumulative_host_changes": {
+    "bytes": 55779,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/HOST-CHANGES.json",
+    "sha256": "537dd1808e4dccc9a3f9738ff44a3c0d19f963fff487a7e79ca38f02b0a8751f"
+  },
+  "missing_failed_child_results": [
+    "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/qualification-scope/RESULT.json",
+    "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/owner-authorization/RESULT.json",
+    "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-ordinary-preview/RESULT.json"
+  ],
+  "original_host_manifest": {
+    "bytes": 970175,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/SOURCE-MANIFEST.json",
+    "sha256": "e7372b5957c44ba11f6ad74cf6f10056d1ee054285d9bb89cabec2e3d1d1318e"
+  },
+  "original_java_templates_changed": false,
+  "original_java_tests_changed": false,
+  "patches": {
+    "changes": [
+      {
+        "candidate": {
+          "bytes": 65651,
+          "sha256": "78ef34f7a10e5a1028b002c6c90b3eee3d87169dd0a6d059ba32e534fa47e97b"
+        },
+        "edits": [
+          {
+            "after": "def source095_json_fixture_predecessor(raw):\n    if type(raw)is bytes and (len(raw),sha(raw))==(82899,\"a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b\"):\n        # Qualification copy only. The actual current raw author still supplies\n        # both unchanged OCR literals below; no historical fixture is executed.\n        seams=[('# Copy all three complete production methods verbatim;', '# Copy all four complete production methods verbatim;'), (\"        '    private static long strictLong(JSONObject value,String key)throws Exception{',\", \"        '    private static int strictInt(JSONObject value,String key)throws Exception{',\\n        '    private static long strictLong(JSONObject value,String key)throws Exception{',\"), (\"'import org.json.JSONObject;\\\\nimport java.io.IOException;',1)\", \"'import org.json.JSONObject;\\\\nimport java.io.IOException;\\\\nimport org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;',1)\")]\n        prior=raw\n        for before,after in reversed(seams):\n            before,after=before.encode(),after.encode()\n            need(prior.count(after)==1,\"one complete current118 fixture inverse seam\")\n            prior=prior.replace(after,before,1)\n        need((len(prior),sha(prior))==(82730,\"3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae\"),\n             \"complete prior114 shared fixture author restored\")\n        forward=prior\n        for before,after in seams:\n            before,after=before.encode(),after.encode()\n            need(forward.count(before)==1,\"one complete current118 fixture forward seam\")\n            forward=forward.replace(before,after,1)\n        need(forward==raw,\"whole current118 fixture inverse and forward roundtrip\")\n        result,old=source095_json_fixture_predecessor(prior)\n        return result,dict(schema=\"hepta.current118.calendar-OCR-fixture-dependency-proof.v1\",\n            current_bytes=len(raw),current_sha256=sha(raw),predecessor_bytes=len(prior),predecessor_sha256=sha(prior),\n            exact_host_author_splices=3,whole_inverse_and_roundtrip=True,\n            actual_current_OCR_literals_extracted=True,historical_fixture_executed=False,\n            production_changed=False,original114_qualification=old)\n",
+            "before": "def source095_json_fixture_predecessor(raw):\n",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 63456,
+          "sha256": "84c6174299a8dee1c4954977cd01d1630b4df7265517d6ad36e87354acc133d2"
+        },
+        "path": "tests/native-calendar-final-input/run_action_host.py",
+        "reason": "Exact complete current118 shared author inverse to the already reviewed114 author; every older inverse, unchanged OCR literal, real current extraction, and original final-input assertion is retained.",
+        "whole_original_restored": true
+      },
+      {
+        "candidate": {
+          "bytes": 58716,
+          "sha256": "0b959ac0bb763c18e3f33360b89b637058be275c6b419fe5f483e6464771059c"
+        },
+        "edits": [
+          {
+            "after": "    # This is a same-run compiler parent. Its bytes include the actual output\n    # root and timing records, so a hash from a previous run is not its identity.\n    # Bind it to the unchanged ordinary producer's complete before/after input\n    # inventories. Keep the full parent/source/compiler/case checks below.\n    parent_path=str(c.out/\"native-xiaomi-preview-navigation/RESULT.json\")\n    parents=[r for r in v[\"inputs_before\"] if r.get(\"path\")==parent_path]\n    after_parents=[r for r in v[\"inputs_after\"] if r.get(\"path\")==parent_path]\n    need(len(parents)==len(after_parents)==1 and parents==after_parents\n         and set(parents[0])=={\"path\",\"bytes\",\"sha256\"}\n         and v[\"current_receipt_sources\"][\"navigation\"]==str(c.root),\n         \"one complete unchanged same-run navigation compiler parent\")\n    parent_ref=dict(parents[0])\n",
+            "before": "    parent_ref=dict(path=str(c.out/\"native-xiaomi-preview-navigation/RESULT.json\"),\n                    bytes=469267,sha256='fb0a7be36e5b3fb7910c1b7f8a8e6c7b0e0ed64833c2ea8360d45c5b35b118cd')\n",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 58066,
+          "sha256": "0e2a62e421bb38d48d0844245f98adcb8c96a442964c3b824345d16a975c4b39"
+        },
+        "path": "tools/host_gate085.py",
+        "reason": "Bind the unchanged producer same-run before/after parent reference, then retain all existing exact source, compiler, class and case checks; old output-root/timing-dependent receipt hash was not stable between actual runs.",
+        "whole_original_restored": true
+      }
+    ],
+    "original_source_manifest": {
+      "bytes": 970175,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/SOURCE-MANIFEST.json",
+      "sha256": "e7372b5957c44ba11f6ad74cf6f10056d1ee054285d9bb89cabec2e3d1d1318e"
+    },
+    "phone_operations": 0,
+    "schema": "hepta.current118.hostfix4.joint-patches.v1"
+  },
+  "phone_operations": 0,
+  "prior_host_changes": {
+    "bytes": 52190,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/HOST-CHANGES.json",
+    "sha256": "4a3b2fc8195a1e5c55cbdfcd4dc7b2465e3d37d3211d819d571bc4edba05f999"
+  },
+  "prior_repair_proof": {
+    "bytes": 23988,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/HOST-REPAIR-PROOF.json",
+    "sha256": "d5e55a502e07c4ed1bab07089f9f5fd445a315a656020840e73f063190841a6b"
+  },
+  "qualifier_regression": {
+    "actual_fixture": {
+      "bytes": 82899,
+      "sha256": "a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b"
+    },
+    "assertions": "exact positive and negative whole-source checks",
+    "candidate_runner": {
+      "bytes": 65651,
+      "sha256": "78ef34f7a10e5a1028b002c6c90b3eee3d87169dd0a6d059ba32e534fa47e97b"
+    },
+    "cases": 12,
+    "complete_proof": {
+      "actual_current_OCR_literals_extracted": true,
+      "current_bytes": 82899,
+      "current_sha256": "a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b",
+      "exact_host_author_splices": 3,
+      "historical_fixture_executed": false,
+      "original114_qualification": {
+        "actual_current_OCR_literals_extracted": true,
+        "current_bytes": 82730,
+        "current_sha256": "3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae",
+        "exact_host_author_splices": 3,
+        "historical_fixture_executed": false,
+        "original111_qualification": {
+          "actual_MobiNotesCreatePrompt_compiled": true,
+          "actual_current_author_and_OCR_literals_executed": true,
+          "all_live_receipt_endpoints_throw": true,
+          "current_bytes": 82430,
+          "current_sha256": "2d57e40c723c6d47813051d3f545f2fccdd5ca1fc321e458e47a57a1500a8225",
+          "exact_host_author_splices": 4,
+          "historical_fixture_executed": false,
+          "inactive_live_receipt_final_null": true,
+          "original095_qualification": {
+            "actual_OCR_literals_extracted": true,
+            "current_bytes": 81771,
+            "current_sha256": "282ae55217fd7ce94924c8ce1e26f16c8a84cc7203b5f47b4187b44fff640927",
+            "historical_fixture_executed": false,
+            "identity_literal_only": true,
+            "original095_qualification": {
+              "actual_OCR_literals_extracted": true,
+              "current_bytes": 81771,
+              "current_sha256": "ae5688402aadd80d96209ce80ba89b7a0664930e2fc4bfc5ed5d2b81c9480f62",
+              "historical_fixture_executed": false,
+              "optional_boolean_delegates_original_false_fallback": true,
+              "original095_overload_qualification": {
+                "actual_OCR_literals_extracted": true,
+                "current_bytes": 81684,
+                "current_sha256": "18295305a5dc2f452f8c035d603ce2776ea1804ac239f160368cac0c6bbe706c",
+                "exact_overload_anchor_only": true,
+                "historical_fixture_executed": false,
+                "original094_qualification": {
+                  "actual_current_author_executed": true,
+                  "calendar_assertions_changed": false,
+                  "current_bytes": 81669,
+                  "current_sha256": "99eeb78b3defe5273f04c328fc2d5d9049af9c24ce9f6ed9a507a1a844c6ecd5",
+                  "historical_fixture_executed": false,
+                  "new_authority_supplied": false,
+                  "original093_qualification": {
+                    "actual_OCR_literals_extracted": true,
+                    "current_bytes": 79795,
+                    "current_sha256": "9bda70509c417a1fadb6bb86319748128410ebc1de07eaea9809bcd94877b24d",
+                    "historical_fixture_executed": false,
+                    "inverse_operations": 3,
+                    "predecessor_bytes": 77516,
+                    "predecessor_sha256": "171f8e332e5e288a73b2035e2fa56092dae2a479b8a42c1069cd526cb83ec890",
+                    "whole_source_inverse_verified": true,
+                    "whole_source_roundtrip_verified": true
+                  },
+                  "schema": "hepta.calendar094.complete-fixture-predecessor.v1",
+                  "steps": [
+                    {
+                      "complete_inverse_and_roundtrip_verified": true,
+                      "current_bytes": 81669,
+                      "current_sha256": "99eeb78b3defe5273f04c328fc2d5d9049af9c24ce9f6ed9a507a1a844c6ecd5",
+                      "predecessor_bytes": 79795,
+                      "predecessor_sha256": "9bda70509c417a1fadb6bb86319748128410ebc1de07eaea9809bcd94877b24d",
+                      "reviewed_cas": {
+                        "bytes": 1108,
+                        "path": "/home/alex/hepta-razr-root1876-20261129/host185094-shared-fixture-abi-r1/CAS.json",
+                        "sha256": "b3eddad0324ebdd3bf5543d7280fc02b12f84d4df813edf6a402fa7dfc400b4f"
+                      }
+                    }
+                  ]
+                },
+                "predecessor_bytes": 81669,
+                "predecessor_sha256": "99eeb78b3defe5273f04c328fc2d5d9049af9c24ce9f6ed9a507a1a844c6ecd5",
+                "whole_source_inverse_verified": true,
+                "whole_source_roundtrip_verified": true
+              },
+              "original_JSON_fixtures_unchanged": true,
+              "predecessor_bytes": 81684,
+              "predecessor_sha256": "18295305a5dc2f452f8c035d603ce2776ea1804ac239f160368cac0c6bbe706c",
+              "whole_source_inverse_verified": true,
+              "whole_source_roundtrip_verified": true
+            },
+            "predecessor_bytes": 81771,
+            "predecessor_sha256": "ae5688402aadd80d96209ce80ba89b7a0664930e2fc4bfc5ed5d2b81c9480f62",
+            "schema": "hepta.calendar098.graphics-identity-whole-author.v1",
+            "whole_inverse_and_roundtrip": true
+          },
+          "predecessor_bytes": 81771,
+          "predecessor_sha256": "282ae55217fd7ce94924c8ce1e26f16c8a84cc7203b5f47b4187b44fff640927",
+          "schema": "hepta.current111.calendar-fixture-author-proof.v1",
+          "whole_inverse_and_roundtrip": true
+        },
+        "predecessor_bytes": 82430,
+        "predecessor_sha256": "2d57e40c723c6d47813051d3f545f2fccdd5ca1fc321e458e47a57a1500a8225",
+        "production_changed": false,
+        "schema": "hepta.current114.calendar-OCR-fixture-author-proof.v1",
+        "whole_inverse_and_roundtrip": true
+      },
+      "predecessor_bytes": 82730,
+      "predecessor_sha256": "3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae",
+      "production_changed": false,
+      "schema": "hepta.current118.calendar-OCR-fixture-dependency-proof.v1",
+      "whole_inverse_and_roundtrip": true
+    },
+    "current_Java_fixture_executed": false,
+    "full185_pass_claimed": false,
+    "original_runner": {
+      "bytes": 63456,
+      "sha256": "84c6174299a8dee1c4954977cd01d1630b4df7265517d6ad36e87354acc133d2"
+    },
+    "passed": true,
+    "phone_operations": 0,
+    "qualifier_result": {
+      "bytes": 77516,
+      "sha256": "171f8e332e5e288a73b2035e2fa56092dae2a479b8a42c1069cd526cb83ec890"
+    },
+    "results": [
+      {
+        "name": "original runner reproduces the actual184of185 failure",
+        "passed": true
+      },
+      {
+        "name": "all original114 through093 whole-source guards execute",
+        "passed": true
+      },
+      {
+        "name": "candidate prefix executes complete original inverse chain",
+        "passed": true
+      },
+      {
+        "name": "exact previous author retains original result and complete proof",
+        "passed": true
+      },
+      {
+        "name": "unknown byte append rejected",
+        "passed": true
+      },
+      {
+        "name": "unknown prefix rejected",
+        "passed": true
+      },
+      {
+        "name": "missing actual strictInt dependency rejected",
+        "passed": true
+      },
+      {
+        "name": "missing actual parser import rejected",
+        "passed": true
+      },
+      {
+        "name": "unknown OCR type mutation rejected",
+        "passed": true
+      },
+      {
+        "name": "same byte count unknown mutation rejected",
+        "passed": true
+      },
+      {
+        "name": "both actual current OCR literals remain byte identical",
+        "passed": true
+      },
+      {
+        "name": "complete candidate runner reverses to original failing runner",
+        "passed": true
+      }
+    ],
+    "schema": "hepta.current118.calendar-host-qualification-regression.v1"
+  },
+  "r2_failed_result": {
+    "bytes": 34291,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/RESULT.json",
+    "sha256": "86fa82073fe45a8e580ba3a172d75bbae784b560fd50969c86b387569ef7333d"
+  },
+  "r3_failed_result": {
+    "bytes": 27968,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/RESULT.json",
+    "sha256": "474e83aaa5fb3852e10b8dc9c2a613fc4c9ac946880a2a9c72d8992a38a0585a"
+  },
+  "schema": "hepta.current118.focused-host-repair-proof.v1"
+}

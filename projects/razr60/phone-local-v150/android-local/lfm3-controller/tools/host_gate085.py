@@ -481,8 +481,18 @@ def _navigation_current114_comparison_view(c, v, ports, actual, recorded):
     producer=_source(c,Path("tests/native-xiaomi-ordinary-preview/run_host.py"))
     need((len(producer),_sha(producer))==(13345,'81b0e97fa850d7d001a05b43634fade35ef4efc8526dfebea363f3939fdbc5ec'),
          "exact actual114 ordinary compiler producer")
-    parent_ref=dict(path=str(c.out/"native-xiaomi-preview-navigation/RESULT.json"),
-                    bytes=469267,sha256='fb0a7be36e5b3fb7910c1b7f8a8e6c7b0e0ed64833c2ea8360d45c5b35b118cd')
+    # This is a same-run compiler parent. Its bytes include the actual output
+    # root and timing records, so a hash from a previous run is not its identity.
+    # Bind it to the unchanged ordinary producer's complete before/after input
+    # inventories. Keep the full parent/source/compiler/case checks below.
+    parent_path=str(c.out/"native-xiaomi-preview-navigation/RESULT.json")
+    parents=[r for r in v["inputs_before"] if r.get("path")==parent_path]
+    after_parents=[r for r in v["inputs_after"] if r.get("path")==parent_path]
+    need(len(parents)==len(after_parents)==1 and parents==after_parents
+         and set(parents[0])=={"path","bytes","sha256"}
+         and v["current_receipt_sources"]["navigation"]==str(c.root),
+         "one complete unchanged same-run navigation compiler parent")
+    parent_ref=dict(parents[0])
     parent=json.loads(c.file(parent_ref,"output"))
     need(parent.get("schema")=="hepta.xiaomi-preview-model-navigation.host.v1"
          and parent.get("all_pass") is True and parent.get("source_unchanged") is True
