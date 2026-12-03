@@ -1,0 +1,181 @@
+{
+  "actual_fixture": {
+    "bytes": 82899,
+    "sha256": "a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b"
+  },
+  "assertions": "exact positive and negative whole-source checks",
+  "candidate_runner": {
+    "bytes": 65651,
+    "sha256": "78ef34f7a10e5a1028b002c6c90b3eee3d87169dd0a6d059ba32e534fa47e97b"
+  },
+  "cases": 12,
+  "complete_proof": {
+    "actual_current_OCR_literals_extracted": true,
+    "current_bytes": 82899,
+    "current_sha256": "a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b",
+    "exact_host_author_splices": 3,
+    "historical_fixture_executed": false,
+    "original114_qualification": {
+      "actual_current_OCR_literals_extracted": true,
+      "current_bytes": 82730,
+      "current_sha256": "3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae",
+      "exact_host_author_splices": 3,
+      "historical_fixture_executed": false,
+      "original111_qualification": {
+        "actual_MobiNotesCreatePrompt_compiled": true,
+        "actual_current_author_and_OCR_literals_executed": true,
+        "all_live_receipt_endpoints_throw": true,
+        "current_bytes": 82430,
+        "current_sha256": "2d57e40c723c6d47813051d3f545f2fccdd5ca1fc321e458e47a57a1500a8225",
+        "exact_host_author_splices": 4,
+        "historical_fixture_executed": false,
+        "inactive_live_receipt_final_null": true,
+        "original095_qualification": {
+          "actual_OCR_literals_extracted": true,
+          "current_bytes": 81771,
+          "current_sha256": "282ae55217fd7ce94924c8ce1e26f16c8a84cc7203b5f47b4187b44fff640927",
+          "historical_fixture_executed": false,
+          "identity_literal_only": true,
+          "original095_qualification": {
+            "actual_OCR_literals_extracted": true,
+            "current_bytes": 81771,
+            "current_sha256": "ae5688402aadd80d96209ce80ba89b7a0664930e2fc4bfc5ed5d2b81c9480f62",
+            "historical_fixture_executed": false,
+            "optional_boolean_delegates_original_false_fallback": true,
+            "original095_overload_qualification": {
+              "actual_OCR_literals_extracted": true,
+              "current_bytes": 81684,
+              "current_sha256": "18295305a5dc2f452f8c035d603ce2776ea1804ac239f160368cac0c6bbe706c",
+              "exact_overload_anchor_only": true,
+              "historical_fixture_executed": false,
+              "original094_qualification": {
+                "actual_current_author_executed": true,
+                "calendar_assertions_changed": false,
+                "current_bytes": 81669,
+                "current_sha256": "99eeb78b3defe5273f04c328fc2d5d9049af9c24ce9f6ed9a507a1a844c6ecd5",
+                "historical_fixture_executed": false,
+                "new_authority_supplied": false,
+                "original093_qualification": {
+                  "actual_OCR_literals_extracted": true,
+                  "current_bytes": 79795,
+                  "current_sha256": "9bda70509c417a1fadb6bb86319748128410ebc1de07eaea9809bcd94877b24d",
+                  "historical_fixture_executed": false,
+                  "inverse_operations": 3,
+                  "predecessor_bytes": 77516,
+                  "predecessor_sha256": "171f8e332e5e288a73b2035e2fa56092dae2a479b8a42c1069cd526cb83ec890",
+                  "whole_source_inverse_verified": true,
+                  "whole_source_roundtrip_verified": true
+                },
+                "schema": "hepta.calendar094.complete-fixture-predecessor.v1",
+                "steps": [
+                  {
+                    "complete_inverse_and_roundtrip_verified": true,
+                    "current_bytes": 81669,
+                    "current_sha256": "99eeb78b3defe5273f04c328fc2d5d9049af9c24ce9f6ed9a507a1a844c6ecd5",
+                    "predecessor_bytes": 79795,
+                    "predecessor_sha256": "9bda70509c417a1fadb6bb86319748128410ebc1de07eaea9809bcd94877b24d",
+                    "reviewed_cas": {
+                      "bytes": 1108,
+                      "path": "/home/alex/hepta-razr-root1876-20261129/host185094-shared-fixture-abi-r1/CAS.json",
+                      "sha256": "b3eddad0324ebdd3bf5543d7280fc02b12f84d4df813edf6a402fa7dfc400b4f"
+                    }
+                  }
+                ]
+              },
+              "predecessor_bytes": 81669,
+              "predecessor_sha256": "99eeb78b3defe5273f04c328fc2d5d9049af9c24ce9f6ed9a507a1a844c6ecd5",
+              "whole_source_inverse_verified": true,
+              "whole_source_roundtrip_verified": true
+            },
+            "original_JSON_fixtures_unchanged": true,
+            "predecessor_bytes": 81684,
+            "predecessor_sha256": "18295305a5dc2f452f8c035d603ce2776ea1804ac239f160368cac0c6bbe706c",
+            "whole_source_inverse_verified": true,
+            "whole_source_roundtrip_verified": true
+          },
+          "predecessor_bytes": 81771,
+          "predecessor_sha256": "ae5688402aadd80d96209ce80ba89b7a0664930e2fc4bfc5ed5d2b81c9480f62",
+          "schema": "hepta.calendar098.graphics-identity-whole-author.v1",
+          "whole_inverse_and_roundtrip": true
+        },
+        "predecessor_bytes": 81771,
+        "predecessor_sha256": "282ae55217fd7ce94924c8ce1e26f16c8a84cc7203b5f47b4187b44fff640927",
+        "schema": "hepta.current111.calendar-fixture-author-proof.v1",
+        "whole_inverse_and_roundtrip": true
+      },
+      "predecessor_bytes": 82430,
+      "predecessor_sha256": "2d57e40c723c6d47813051d3f545f2fccdd5ca1fc321e458e47a57a1500a8225",
+      "production_changed": false,
+      "schema": "hepta.current114.calendar-OCR-fixture-author-proof.v1",
+      "whole_inverse_and_roundtrip": true
+    },
+    "predecessor_bytes": 82730,
+    "predecessor_sha256": "3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae",
+    "production_changed": false,
+    "schema": "hepta.current118.calendar-OCR-fixture-dependency-proof.v1",
+    "whole_inverse_and_roundtrip": true
+  },
+  "current_Java_fixture_executed": false,
+  "full185_pass_claimed": false,
+  "original_runner": {
+    "bytes": 63456,
+    "sha256": "84c6174299a8dee1c4954977cd01d1630b4df7265517d6ad36e87354acc133d2"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "qualifier_result": {
+    "bytes": 77516,
+    "sha256": "171f8e332e5e288a73b2035e2fa56092dae2a479b8a42c1069cd526cb83ec890"
+  },
+  "results": [
+    {
+      "name": "original runner reproduces the actual184of185 failure",
+      "passed": true
+    },
+    {
+      "name": "all original114 through093 whole-source guards execute",
+      "passed": true
+    },
+    {
+      "name": "candidate prefix executes complete original inverse chain",
+      "passed": true
+    },
+    {
+      "name": "exact previous author retains original result and complete proof",
+      "passed": true
+    },
+    {
+      "name": "unknown byte append rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown prefix rejected",
+      "passed": true
+    },
+    {
+      "name": "missing actual strictInt dependency rejected",
+      "passed": true
+    },
+    {
+      "name": "missing actual parser import rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown OCR type mutation rejected",
+      "passed": true
+    },
+    {
+      "name": "same byte count unknown mutation rejected",
+      "passed": true
+    },
+    {
+      "name": "both actual current OCR literals remain byte identical",
+      "passed": true
+    },
+    {
+      "name": "complete candidate runner reverses to original failing runner",
+      "passed": true
+    }
+  ],
+  "schema": "hepta.current118.calendar-host-qualification-regression.v1"
+}

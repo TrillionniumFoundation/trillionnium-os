@@ -1,0 +1,39 @@
+{
+  "calendar_qualified_host_execution": {
+    "bytes": 4893,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/RESULT.json",
+    "sha256": "23f1cac387737eb44ae3eb6c3410641e6d1613248121fcff30aefef553ef38f5"
+  },
+  "collector": {
+    "bytes": 18692,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/author/collect_current118_full185_final_r2.py",
+    "sha256": "9abeb5a19497540196c95fbb1db48497e05fc7380c410e6dd58f525bd15e3a45"
+  },
+  "collector_binding": {
+    "bytes": 2191,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/author/COLLECTOR118-BINDINGS-final-r2.json",
+    "sha256": "42b1c94ff0dba62766f6610c3b48f009bccdf3c2b2c627b11cd8b2be1832769b"
+  },
+  "execution_order": "original serial185; every original validator actually executed",
+  "focused_precheck": {
+    "bytes": 34707,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/RESULT.json",
+    "sha256": "cf71d4afc72c0948a0641cfe3f9781b3dc4b28a33f59f0d42e94008ce5df9cd0"
+  },
+  "focused_precheck_all_pass": false,
+  "passed": true,
+  "phone_operations": 0,
+  "prior_failure_evidence": {
+    "bytes": 28931,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/PRIOR-FAILURE-EVIDENCE-final-r2.json",
+    "sha256": "78e0fc9fbb19c48200a78e19340adcec2afc5081d190dbc588af4fb25b159303"
+  },
+  "production_classes": 1248,
+  "production_inputs": 897,
+  "source_files": 3864,
+  "source_manifest": {
+    "bytes": 974247,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/SOURCE-MANIFEST.json",
+    "sha256": "bb45d3ea2be936d035698c786e874b63cb0061cb1a2945efb3d655d9e26b8058"
+  }
+}

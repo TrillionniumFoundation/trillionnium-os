@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.current118.same-run-navigation-parent-host-fix.v1",
+  "path": "tools/host_gate085.py",
+  "original": {
+    "bytes": 58066,
+    "sha256": "0e2a62e421bb38d48d0844245f98adcb8c96a442964c3b824345d16a975c4b39"
+  },
+  "candidate": {
+    "bytes": 58716,
+    "sha256": "0b959ac0bb763c18e3f33360b89b637058be275c6b419fe5f483e6464771059c"
+  },
+  "edits": [
+    {
+      "before": "    parent_ref=dict(path=str(c.out/\"native-xiaomi-preview-navigation/RESULT.json\"),\n                    bytes=469267,sha256='fb0a7be36e5b3fb7910c1b7f8a8e6c7b0e0ed64833c2ea8360d45c5b35b118cd')\n",
+      "after": "    # This is a same-run compiler parent. Its bytes include the actual output\n    # root and timing records, so a hash from a previous run is not its identity.\n    # Bind it to the unchanged ordinary producer's complete before/after input\n    # inventories. Keep the full parent/source/compiler/case checks below.\n    parent_path=str(c.out/\"native-xiaomi-preview-navigation/RESULT.json\")\n    parents=[r for r in v[\"inputs_before\"] if r.get(\"path\")==parent_path]\n    after_parents=[r for r in v[\"inputs_after\"] if r.get(\"path\")==parent_path]\n    need(len(parents)==len(after_parents)==1 and parents==after_parents\n         and set(parents[0])=={\"path\",\"bytes\",\"sha256\"}\n         and v[\"current_receipt_sources\"][\"navigation\"]==str(c.root),\n         \"one complete unchanged same-run navigation compiler parent\")\n    parent_ref=dict(parents[0])\n"
+    }
+  ],
+  "whole_inverse_equal": true,
+  "same_run_before_after_refs_required": true,
+  "original_parent_source_compiler_case_validators_retained": true,
+  "production_changes": 0,
+  "phone_operations": 0,
+  "actual_outer_validation_executed": false
+}

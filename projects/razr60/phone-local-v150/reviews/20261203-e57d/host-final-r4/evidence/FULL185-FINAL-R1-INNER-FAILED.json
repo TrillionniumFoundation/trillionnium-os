@@ -1,0 +1,568 @@
+{
+  "schema": "hepta.current118185.complete-collection-summary.v1",
+  "scope": "host_only",
+  "phone_operations": 0,
+  "current_version": 118,
+  "production_inputs_count": 897,
+  "original_legacy185_pass_claimed": false,
+  "source_manifest": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/SOURCE-MANIFEST.json",
+    "bytes": 970175,
+    "sha256": "e7372b5957c44ba11f6ad74cf6f10056d1ee054285d9bb89cabec2e3d1d1318e"
+  },
+  "actual_sdk118_dependency": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/SDK-DEPENDENCY.json",
+    "bytes": 3527,
+    "sha256": "056a0d99d2e8747340718a48dc20ac9fef0e8448c685752641f93d63aa8cd775"
+  },
+  "host_changes": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/HOST-CHANGES.json",
+    "bytes": 52190,
+    "sha256": "4a3b2fc8195a1e5c55cbdfcd4dc7b2465e3d37d3211d819d571bc4edba05f999"
+  },
+  "production_overlay": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/PRODUCTION-OVERLAY.json",
+    "bytes": 696,
+    "sha256": "5c11d9de5681d45c7949cfc8f86920da4070978caf013027c71e6be57d145172"
+  },
+  "source_inputs_unchanged": true,
+  "current_harness_case_files_unchanged": true,
+  "original_call_order_unchanged": true,
+  "original_failed_results_unchanged": true,
+  "original_failed_result_refs_after_full_run": [
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/RESULT.json",
+      "bytes": 23812,
+      "sha256": "c159214a54f6bb16cd992ac73f9f2c6316258f31798598d625199409e100bc26"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r1/full-current185-r1/RESULT.json",
+      "bytes": 104967,
+      "sha256": "bf1931731a9f460df59b25a1d6ad368cd866862e910c364d5068488f1ad66994"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r2/remaining-observed-r1/RESULT.json",
+      "bytes": 40293,
+      "sha256": "7e5ec872c505c959268112574aa55a88f7904288c8993fcc07848e8cb65b9ac7"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-mobi-completion-author-369b-r1/ORIGINAL-FAILED-PREPARATION.json",
+      "bytes": 6176,
+      "sha256": "10de4e38842c24c4a4cf50ba52f99d39db9080830f0a4b93eb7e09d2711a91f6"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r4/remaining-six-r1/RESULT.json",
+      "bytes": 24405,
+      "sha256": "304ca465cf2e0920821d212989bd31eb798d35ab2fbc91712b8ac917315d2ab9"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r5/calendar-last-r1/RESULT.json",
+      "bytes": 12062,
+      "sha256": "f04f83e33d30d8d61bd1a7e5adb97fa3f54028017cf38d7cd0027215ebcaebaa"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r7/historical-consumers-r1/RESULT.json",
+      "bytes": 41378,
+      "sha256": "8d64c0c3ef35d99e1c91f2b6d511a80541235a00aac8d7c54434ee4693808c2e"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r7/posteffect-current-r2/RESULT.json",
+      "bytes": 8510,
+      "sha256": "032670fd15d27f12834e8648187b7041d842e65c5d9c7ff9508f70894d9a93d0"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-final-r1/full-current185-final-r1/RESULT.json",
+      "bytes": 6852,
+      "sha256": "45f512a07cfc0cab141f159070ced1a736e9d52c233e40c8a35d410933f2c815"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current115-369b-r1/focused-dependencies-r1/RESULT.json",
+      "bytes": 11629,
+      "sha256": "0fa57cec7a15a850aa306a7a1ce7a8d761dd1d96ba4b999baebbf419fbe486bf"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current115-369b-r2/focused-observer-r1/RESULT.json",
+      "bytes": 6731,
+      "sha256": "b1babd428a4144b3ebeef4c5a80208ae84af33591ba43bcf2277fca8dc60c5ec"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-prerequisite-closures-369b-r1/RESULT.json",
+      "bytes": 2929,
+      "sha256": "0fc7c9d7705c29789271527723c033d0293d78b04ab7557702057eb168e1db49"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/HOST-CHECKS.json",
+      "bytes": 1173035,
+      "sha256": "098b878a4f3c22b69e51ff5f80352a722964f520b9c660c965538c99ca5f1395"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/TRANSFORMATION.json",
+      "bytes": 4144,
+      "sha256": "59e869b75f490e00ce5eb7c8aeb7f5935e4e4b71e22b94d643448f178b76ac76"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/private-write-timing.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/private-write-timing.stderr",
+      "bytes": 1741,
+      "sha256": "ce8eefa920facbb903ee2a96a8d7f87a206f070336ca1dfd2d3fc1fb428f3565"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/public-profile-terminal-bridge.stdout",
+      "bytes": 1759,
+      "sha256": "de1a0249e457f2e0778c478e9ba609e28cb77e0092683aeb22f08138913c58de"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/public-profile-terminal-bridge.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/public-profile-terminal-bridge/RESULT.json",
+      "bytes": 1573254,
+      "sha256": "ae11021bfee19cf5b853d06e08302640b6fb5535915831453ad2b298e73334ed"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/owned-generation-cleanup.stdout",
+      "bytes": 326,
+      "sha256": "d9f6439f8437709914e000f7a56d23610041d296023330c64aa842f55a274a69"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/owned-generation-cleanup.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/owned-generation-cleanup/RESULT.json",
+      "bytes": 1073512,
+      "sha256": "419088b4a3f6919050137ae3995aee1fbfc9a6eb07b512ed6fa5d944a0169f1a"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-source-admission.stdout",
+      "bytes": 375,
+      "sha256": "c5ef9d6fb32dfaa157c0ad0b94bc9b4f8a93894c718eec0658d56043dda3f6e0"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-source-admission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-source-admission/RESULT.json",
+      "bytes": 545533,
+      "sha256": "b422e402912f736c4effaf72d2442b0e12218d5bb062fa9b093a45aefbbcbf18"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/xiaomi-home-ordinary-read.stdout",
+      "bytes": 363,
+      "sha256": "fc874f0698129a5d5d4f41aca56f6737c1a44d469433ff498407ee5213fa0f55"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/xiaomi-home-ordinary-read.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/xiaomi-home-ordinary-read/RESULT.json",
+      "bytes": 1236141,
+      "sha256": "76286693d04e31e220cd508cf737d0c74621acf20fe76dc41ca20d9214fd91a1"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-xiaomi-initial-census-diagnostics.stdout",
+      "bytes": 395,
+      "sha256": "155319d7c02f2c3861a6a82dd52e05b7562625a7d2095997d0ce6273a4dac066"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-xiaomi-initial-census-diagnostics.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-xiaomi-initial-census-diagnostics/RESULT.json",
+      "bytes": 48877,
+      "sha256": "ff320ec54ae4affda2cd796e3f2ff4e4cd14d9aa2e48d6db64c2cdf2d1d7d494"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-final-input.stdout",
+      "bytes": 336,
+      "sha256": "927f28bddc86a954e5cf7246c2ab9337757a71d60bf636450958f7dcb52a8f2d"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-final-input.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-final-input/RESULT.json",
+      "bytes": 12279,
+      "sha256": "81026ca39bc6339d854653ba6e9e34e5505f66f8d988f1dcef50e41a8ac7e968"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/gemma4-visual.stdout",
+      "bytes": 442,
+      "sha256": "cf1c2038ceef7b740e37d820dd4edc0b30031b46f373ca1c19f2de94db18f6a9"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/gemma4-visual.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/gemma4-visual/RESULT.json",
+      "bytes": 343036,
+      "sha256": "617e53f628165eb860bc50c99b15f8c38966a4efa86bcca0d8c42ee2f074dd58"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-ctrip-post-effect-read.stdout",
+      "bytes": 1901,
+      "sha256": "b8e3bfd50349a92e02d5d6cbcfd6bb3141cec0835a6230e9cabf826bc7821d33"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-ctrip-post-effect-read.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-ctrip-post-effect-read/RESULT.json",
+      "bytes": 1187510,
+      "sha256": "70e8fae3ae897edb2badf235e8c30133d234598a8b5c68fcaa4d625a0c3b0675"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/bootstrap-profile-absence.stdout",
+      "bytes": 372,
+      "sha256": "b20fc3a444938937a3f996cb998ad7344406b5a54f433c7585e52e68e06b132a"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/bootstrap-profile-absence.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/bootstrap-profile-absence/RESULT.json",
+      "bytes": 325138,
+      "sha256": "ac9a58b897d54fc4fafc2c5fe14f3d63e3879a5d6575b27e9b75a83bb904f009"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/upstream/FAILED118-LAUNCH-r1.stderr",
+      "bytes": 700,
+      "sha256": "c0fd41d881546ec5f8c958615290cf924b4c6027accd75222b7657aabcd732ec"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/RESULT.json",
+      "bytes": 8170,
+      "sha256": "b174ffe2a18108e3bab9e9b29cc8b890d37f7577eec5b7dfecb1df3ad0ce4713"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/RESULT.json",
+      "bytes": 34291,
+      "sha256": "86fa82073fe45a8e580ba3a172d75bbae784b560fd50969c86b387569ef7333d"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/HOST-CHECKS.json",
+      "bytes": 1162333,
+      "sha256": "b593d67314ae3381da6c4168594505088249165503b130176a83542aa2ffab96"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi047-native-packaging.stdout",
+      "bytes": 430,
+      "sha256": "8026b52428b193897e3e6212f4617f387e48ad5d57f65be6e4e1f68f40038682"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi047-native-packaging.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi047-native-packaging/RESULT.json",
+      "bytes": 463,
+      "sha256": "8bbb46034475b1635a50ad12fc7efb3f99e37991547bfcd9cc7f2be05f417859"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/qualification-scope.stdout",
+      "bytes": 1090,
+      "sha256": "57069757bdca9e832d72014bc721a84587215d8d23ffb76b0c3f78e85b82a922"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/qualification-scope.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/owner-authorization.stdout",
+      "bytes": 1090,
+      "sha256": "0446d7351584f749db2c2143ee9c2e5c0235dbfaee900a8afa32c1317bf3eeea"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/owner-authorization.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/ime-submit.stdout",
+      "bytes": 1200,
+      "sha256": "dc62f4491d92df9157c81d0ad39afa2b4a4747ed09e08f31d44b630d5f7466c3"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/ime-submit.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/ime-submit/RESULT.json",
+      "bytes": 176522,
+      "sha256": "748a6caa37eb6148eefc8fb6532cdedf4a9acff6539516b0fefff1c1d680feda"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/fixed-intent-integration.stdout",
+      "bytes": 1193,
+      "sha256": "1fa640e8b96211e7c2db85c78e0b02b235962e667323e0bd5e5805e2a790e8e3"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/fixed-intent-integration.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/fixed-intent-integration/RESULT.json",
+      "bytes": 178352,
+      "sha256": "f29ed6a8ddd5322daf4720bd9f188e66c1f7498519bac0646e378359a23807e1"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/task-completion.stdout",
+      "bytes": 1166,
+      "sha256": "c3483743af49ccbda2b46d0e2fffbc1c43ff3f9c0959513b6002b2935f66cc50"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/task-completion.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/task-completion/RESULT.json",
+      "bytes": 189068,
+      "sha256": "6ede50e522880f5a3f8e359683c804f934ace44a4eeb0e394889c659d0806ca4"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/calculator-completion-pure.stdout",
+      "bytes": 116,
+      "sha256": "e6d9068a3836a34a52bfb4f29f39d3b9f84a7366a8cbee330eb73b0ab25923d9"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/calculator-completion-pure.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/calculator-completion-pure/RESULT.json",
+      "bytes": 179542,
+      "sha256": "7ade72ed5a2a74a0ef56ceb7b557b83fcd5719a406eafda2dd87e600d29f9b17"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/observation-collection.stdout",
+      "bytes": 1228,
+      "sha256": "f2c3faea20192d019ed48c500a4ba4bae595f22d8950377dd1be25bde3c7e24f"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/observation-collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/observation-collection/RESULT.json",
+      "bytes": 183281,
+      "sha256": "93e336b82b442d97ae0453c7a858f8ca092d5cd8d1138241f7767009d65f279b"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/profile-permission-ui.stdout",
+      "bytes": 234,
+      "sha256": "b266cfb4b77200c1a1d00594a767f942c2f103047a0be3cbf28746d92e265047"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/profile-permission-ui.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/profile-permission-ui/RESULT.json",
+      "bytes": 28489,
+      "sha256": "d21b5fbf0e8704f71aa5cfe9dfc2a34943e733bb59b8aba8061f4b2b0e88a569"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/notes-fixed-intent-fresh.stdout",
+      "bytes": 603,
+      "sha256": "ee63c89df28cd5ea64149cd3e2b5d9f531d7e6b4d05dae2670dcfba2ca721c47"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/notes-fixed-intent-fresh.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/notes-fixed-intent-fresh/RESULT.json",
+      "bytes": 112751,
+      "sha256": "486c4292c8a2ed7eb177d7ae7863e0a8e6f3f8649e6649d3631e2b60930596ae"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-preview-navigation.stdout",
+      "bytes": 1456,
+      "sha256": "2cbd8764bcbe220768bc040a46c4d39756fed19515ce4c80648c2ccb37660cd7"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-preview-navigation.stderr",
+      "bytes": 905,
+      "sha256": "00b2bfaaed09a1e357518f03db6889c6a00145da33e14b1c27d9d595af1259a1"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+      "bytes": 189439,
+      "sha256": "171747c6ce0f2eb5d56cafb0b6bae9792f3d38d428b3e9477ad476041fdd3d2d"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-calendar-final-input.stdout",
+      "bytes": 326,
+      "sha256": "94fb3e3631a005da0eea145f6accbcfc7727e94d37ffd5cd359ff8a3f42a7848"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-calendar-final-input.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-calendar-final-input/RESULT.json",
+      "bytes": 11845,
+      "sha256": "caf8c9f36c904aafc2ad8daab48dae2b8368083fb261e7b67d30c15e3ca56865"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi-notes-prompt.stdout",
+      "bytes": 348,
+      "sha256": "009db663ae5bab61d76cdf4a89b8c02e3fa8c575195ea7119e91fefae50d76fc"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi-notes-prompt.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi-notes-prompt/RESULT.json",
+      "bytes": 7013,
+      "sha256": "b0985a9542a0ffab8c26d1e64b406e694b8c29fd274c798d58dc23860afe92d5"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-ordinary-preview.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-ordinary-preview.stderr",
+      "bytes": 950,
+      "sha256": "095324bfbd2e9437f429d10f6a4d67c8c7de0af41a0b4371d6a023f43b1e1ac1"
+    }
+  ],
+  "canonical185_pass_claimed": false,
+  "aggregate_passed": false,
+  "original185_membership_complete": true,
+  "actual_gates": 185,
+  "passed_gates": 184,
+  "failed_gates": [
+    {
+      "name": "native-calendar-final-input",
+      "exit_code": 1,
+      "elapsed_s": 1.7000905303284526,
+      "stdout_sha256": "882099fc34892dd1465cd0959bbaab957b8103796305cca753e19da979b477cf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 337,
+      "stderr_bytes": 0,
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/tests/native-calendar-final-input/run_host.py",
+        "--source",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source",
+        "--output",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "collector_execution_error": null,
+      "current_harness_case_file_unchanged_during_execution": true
+    }
+  ],
+  "validator_errors": [
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 358,
+      "line": 1617,
+      "ast_sha256": "6bb8a9f1ef2fb812d5a7cfa9033b98a82ee52fde1d5b22a16a7d919c1969d4d7",
+      "exception": "RuntimeError",
+      "message": "current calendar combined host gate differs"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 363,
+      "line": 1625,
+      "ast_sha256": "475671c65e87e53137e6af396ab9114f92717a999b445bf59e8bb560ec4bdc35",
+      "exception": "RuntimeError",
+      "message": "the original ordered168 and all four current083 gates must actually return0"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 366,
+      "line": 1629,
+      "ast_sha256": "47c56c9e6b9013dac496c2aa29101fed9389845b224befae4e616c630c46afa8",
+      "exception": "RuntimeError",
+      "message": "the original ordered168 and all four current083 gates must actually return0"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 372,
+      "line": 1644,
+      "ast_sha256": "66f9fc199bba806f51727db52124afe97bf5141224172d7bc023f7a4f0ce9ea8",
+      "exception": "RuntimeError",
+      "message": "gate bytes changed: /home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 377,
+      "line": 1653,
+      "ast_sha256": "ea7985ee59e7c844e3cdb2043d95c75a6df260b84d322df2a022a86009761015",
+      "exception": "RuntimeError",
+      "message": "the original ordered168 and all four current083 gates must actually return0"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 384,
+      "line": 1664,
+      "ast_sha256": "797be6f16925e5c2bdf96c24902629145ced4fc7de0dc847c7bac17f469a9163",
+      "exception": "RuntimeError",
+      "message": "the original ordered168 and all four current083 gates must actually return0"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 393,
+      "line": 1679,
+      "ast_sha256": "de61b4a9278d103b3455e5b807bd6cbee700d32a27560a5f1957ebbd905a4457",
+      "exception": "RuntimeError",
+      "message": "the original ordered168 and all four current083 gates must actually return0"
+    }
+  ],
+  "original_failfast_r11_result": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/host185-current108-369b-r11/canonical-r1/HOST-CHECKS.json",
+    "bytes": 713542,
+    "sha256": "9a6eee035de7783350ef904e7f3b4a0df2793b5b8742072a65bce7e52b19d8f1"
+  },
+  "collection_result": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/HOST-CHECKS.json",
+    "bytes": 1181026,
+    "sha256": "132e8a0ac514f74a77a2e6097cb8b5e50e5cc38f84a9cea2de572d5a7cacae76"
+  },
+  "transformation": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/TRANSFORMATION.json",
+    "bytes": 4159,
+    "sha256": "3c374f2f755eadbca6345799aa5b2bfaef1886fe59924a84dd92e963792b6364"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "actual_gates": 185,
+  "all_current185_gates_and_validators_passed": false,
+  "all_original_failed_artifacts_unchanged": true,
+  "canonical185_pass_claimed": false,
+  "collection_result": {
+    "bytes": 27968,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/RESULT.json",
+    "sha256": "474e83aaa5fb3852e10b8dc9c2a613fc4c9ac946880a2a9c72d8992a38a0585a"
+  },
+  "container": "hepta-current118-final185-e57dd0181fd1-r1",
+  "elapsed_seconds": 846.8358893790282,
+  "exit_code": 1,
+  "failed_gate_names": [
+    "native-calendar-final-input"
+  ],
+  "focused_precheck": {
+    "bytes": 34707,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/RESULT.json",
+    "sha256": "cf71d4afc72c0948a0641cfe3f9781b3dc4b28a33f59f0d42e94008ce5df9cd0"
+  },
+  "focused_precheck_all_pass": false,
+  "image": "sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db",
+  "original_launcher_failure_unchanged": true,
+  "original_missing_child_results_unchanged": true,
+  "passed": false,
+  "passed_gates": 184,
+  "phone_operations": 0,
+  "prior_failure_evidence": {
+    "bytes": 24067,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/PRIOR-FAILURE-EVIDENCE-final-r1.json",
+    "sha256": "3cddb607ad9acc44ac79da8597d55056dfa51c841d7ce19e7de102c318aeb960"
+  },
+  "regression185_binding": {
+    "bytes": 2191,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/author/COLLECTOR118-BINDINGS-final-r1.json",
+    "sha256": "2387a3a8df2e485a62ad6dd5db4aa1ac6856083d95c09858a42e0a8a8281c0e0"
+  },
+  "schema": "hepta.current118.full185.docker-execution.v1",
+  "source_manifest": {
+    "bytes": 970175,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/SOURCE-MANIFEST.json",
+    "sha256": "e7372b5957c44ba11f6ad74cf6f10056d1ee054285d9bb89cabec2e3d1d1318e"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/docker.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 519,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/docker.stdout",
+    "sha256": "facffd6476cdeebb402dbb9d1d0c87f7a3a1cc0c03fc3a24a5df6466036e0e06"
+  },
+  "validator_errors": [
+    {
+      "ast_sha256": "6bb8a9f1ef2fb812d5a7cfa9033b98a82ee52fde1d5b22a16a7d919c1969d4d7",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1617,
+      "message": "current calendar combined host gate differs",
+      "ordinal": 358
+    },
+    {
+      "ast_sha256": "475671c65e87e53137e6af396ab9114f92717a999b445bf59e8bb560ec4bdc35",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1625,
+      "message": "the original ordered168 and all four current083 gates must actually return0",
+      "ordinal": 363
+    },
+    {
+      "ast_sha256": "47c56c9e6b9013dac496c2aa29101fed9389845b224befae4e616c630c46afa8",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1629,
+      "message": "the original ordered168 and all four current083 gates must actually return0",
+      "ordinal": 366
+    },
+    {
+      "ast_sha256": "66f9fc199bba806f51727db52124afe97bf5141224172d7bc023f7a4f0ce9ea8",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1644,
+      "message": "gate bytes changed: /home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+      "ordinal": 372
+    },
+    {
+      "ast_sha256": "ea7985ee59e7c844e3cdb2043d95c75a6df260b84d322df2a022a86009761015",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1653,
+      "message": "the original ordered168 and all four current083 gates must actually return0",
+      "ordinal": 377
+    },
+    {
+      "ast_sha256": "797be6f16925e5c2bdf96c24902629145ced4fc7de0dc847c7bac17f469a9163",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1664,
+      "message": "the original ordered168 and all four current083 gates must actually return0",
+      "ordinal": 384
+    },
+    {
+      "ast_sha256": "de61b4a9278d103b3455e5b807bd6cbee700d32a27560a5f1957ebbd905a4457",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1679,
+      "message": "the original ordered168 and all four current083 gates must actually return0",
+      "ordinal": 393
+    }
+  ]
+}

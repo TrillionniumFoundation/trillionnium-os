@@ -1,0 +1,32 @@
+{
+  "actual_gates": 2,
+  "canonical185_pass_claimed": false,
+  "elapsed_seconds": 31.221367574762553,
+  "exit_code": 0,
+  "failed": [],
+  "focused_result": {
+    "bytes": 4893,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/RESULT.json",
+    "sha256": "23f1cac387737eb44ae3eb6c3410641e6d1613248121fcff30aefef553ef38f5"
+  },
+  "passed": true,
+  "passed_gates": 2,
+  "phone_operations": 0,
+  "schema": "hepta.current118.focused.docker-execution.v1",
+  "source_manifest": {
+    "bytes": 972620,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/SOURCE-MANIFEST.json",
+    "sha256": "37c9cafa8719d9bf4c4d5032a61501aadf0aefe9e85a0970706cf4d2f9edf288"
+  },
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/docker.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 370,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/docker.stdout",
+    "sha256": "1f7c7ec364ca37cd8035aa2665886eb43d11fdf11388c04c30d84a30671ce3f1"
+  },
+  "validator_errors": []
+}

@@ -166,6 +166,29 @@ def source094_calendar_fixture_predecessor(raw):
 
 
 def source095_json_fixture_predecessor(raw):
+    if type(raw)is bytes and (len(raw),sha(raw))==(82899,"a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b"):
+        # Qualification copy only. The actual current raw author still supplies
+        # both unchanged OCR literals below; no historical fixture is executed.
+        seams=[('# Copy all three complete production methods verbatim;', '# Copy all four complete production methods verbatim;'), ("        '    private static long strictLong(JSONObject value,String key)throws Exception{',", "        '    private static int strictInt(JSONObject value,String key)throws Exception{',\n        '    private static long strictLong(JSONObject value,String key)throws Exception{',"), ("'import org.json.JSONObject;\\nimport java.io.IOException;',1)", "'import org.json.JSONObject;\\nimport java.io.IOException;\\nimport org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;',1)")]
+        prior=raw
+        for before,after in reversed(seams):
+            before,after=before.encode(),after.encode()
+            need(prior.count(after)==1,"one complete current118 fixture inverse seam")
+            prior=prior.replace(after,before,1)
+        need((len(prior),sha(prior))==(82730,"3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae"),
+             "complete prior114 shared fixture author restored")
+        forward=prior
+        for before,after in seams:
+            before,after=before.encode(),after.encode()
+            need(forward.count(before)==1,"one complete current118 fixture forward seam")
+            forward=forward.replace(before,after,1)
+        need(forward==raw,"whole current118 fixture inverse and forward roundtrip")
+        result,old=source095_json_fixture_predecessor(prior)
+        return result,dict(schema="hepta.current118.calendar-OCR-fixture-dependency-proof.v1",
+            current_bytes=len(raw),current_sha256=sha(raw),predecessor_bytes=len(prior),predecessor_sha256=sha(prior),
+            exact_host_author_splices=3,whole_inverse_and_roundtrip=True,
+            actual_current_OCR_literals_extracted=True,historical_fixture_executed=False,
+            production_changed=False,original114_qualification=old)
     if type(raw)is bytes and (len(raw),sha(raw))==(82730,"3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae"):
         # A proof copy of the three reviewed114 host graphics-source checks.
         # The actual82730 source remains the AST input for both OCR literals.

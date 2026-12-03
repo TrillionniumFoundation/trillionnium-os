@@ -1,0 +1,77 @@
+{
+  "all_original185_commands_and_timeout_AST_preserved": true,
+  "assertions_removed": 0,
+  "candidate": {
+    "bytes": 18692,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/author/collect_current118_full185_final_r2.py",
+    "sha256": "9abeb5a19497540196c95fbb1db48497e05fc7380c410e6dd58f525bd15e3a45"
+  },
+  "edits": [
+    {
+      "after": "BASE=Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4')",
+      "before": "BASE=R/__FINAL_HOST_BASENAME__",
+      "count": 1
+    },
+    {
+      "after": "OUT=BASE/'full185-run-r1/collection'",
+      "before": "OUT=BASE/'full-current185-final-r1'",
+      "count": 1
+    },
+    {
+      "after": "{'bytes': 974247, 'sha256': 'bb45d3ea2be936d035698c786e874b63cb0061cb1a2945efb3d655d9e26b8058'}",
+      "before": "__HOST_MANIFEST_PIN__",
+      "count": 1
+    },
+    {
+      "after": "manifest['version_code']==118",
+      "before": "manifest['version_code']==116",
+      "count": 1
+    },
+    {
+      "after": "actual_sdk118_dependency",
+      "before": "actual_sdk116_dependency",
+      "count": 2
+    },
+    {
+      "after": "current118185",
+      "before": "current116185",
+      "count": 2
+    },
+    {
+      "after": "current_version=118",
+      "before": "current_version=116",
+      "count": 1
+    },
+    {
+      "after": "{'bytes': 71699, 'sha256': 'ab60f336f987baa0567c0ba03e6470fe7d2691dc4a1478b325d2adf3fc9106aa'}",
+      "before": "{'bytes': 69203, 'sha256': 'a0c32e717130949fa627cd960ab9c9d685c5fd1f279792c08dc3f4ab4983a749'}",
+      "count": 1
+    },
+    {
+      "after": "module_loops[0].lineno==370",
+      "before": "module_loops[0].lineno==353",
+      "count": 1
+    },
+    {
+      "after": "\"line\":370",
+      "before": "\"line\":353",
+      "count": 1
+    },
+    {
+      "after": "original_loop_line=370",
+      "before": "original_loop_line=353",
+      "count": 1
+    },
+    {
+      "after": "T=OUT/'tmp'",
+      "before": "T=R/__FINAL_TMP_BASENAME__",
+      "count": 1
+    }
+  ],
+  "original": {
+    "bytes": 18579,
+    "sha256": "9e7566da7bcebf63f5f216c299e99a5bc24eb5910c1b86287862bce54d910e02"
+  },
+  "phone_operations": 0,
+  "whole_original_restored": true
+}

@@ -1,0 +1,116 @@
+{
+  "actual_failed_collection": {
+    "bytes": 1181026,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/HOST-CHECKS.json",
+    "sha256": "132e8a0ac514f74a77a2e6097cb8b5e50e5cc38f84a9cea2de572d5a7cacae76"
+  },
+  "actual_full_ordinary_outer_passed": true,
+  "actual_full_ordinary_outer_validation": {
+    "business_verified": false,
+    "bytes": 850943,
+    "current114_client_compiler_proof": {
+      "actual_current_client": {
+        "bytes": 49866,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/source/src/org/trillionnium/hepta/local/PublicProfileBusinessRecoveryClient.java",
+        "sha256": "91f03885c0e1af9200221bab56db52b58f792c61da49505f50390ff83dd6423c"
+      },
+      "actual_navigation_parent": {
+        "bytes": 470801,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+        "sha256": "bee8580db6bd0ce14fb6699947ee593c0fce71bcbb256037df57c8a0b917a88a"
+      },
+      "actually_compiled_current_client": {
+        "bytes": 49837,
+        "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/fixture/current111-client/PublicProfileBusinessRecoveryClient.java",
+        "sha256": "c92273cb7a1b97b97f6dc077a22ab7e0b046f98ff43ef4d42addae95ce2a9b55"
+      },
+      "actually_compiled_historical_ports": 32,
+      "historical_client_compiled_as_current": false,
+      "legacy33_comparison_view_only": true,
+      "original_port_inventory_count": 33,
+      "original_receipts_changed": false,
+      "phone_operations": 0,
+      "schema": "hepta.current114.navigation-client-comparison.v1",
+      "whole_current_client_factory_inverse": true
+    },
+    "exact_historical_platform_ports": 32,
+    "home_assertions": 372,
+    "home_cases": 38,
+    "navigation_assertions": 117,
+    "navigation_cases": 25,
+    "orders_submitted": false,
+    "ordinary_assertions": 69,
+    "ordinary_cases": 9,
+    "path": "native-xiaomi-ordinary-preview/RESULT.json",
+    "phone_business_verified": false,
+    "phone_operations": 0,
+    "sha256": "901b62c04b7868260b55f9fb0feb11f71bef1f27a64d26c667eb51204dd21cdf",
+    "ui_assertions": 197,
+    "ui_cases": 14,
+    "verified_file_count": 1018
+  },
+  "business_qualified": false,
+  "candidate": {
+    "bytes": 58716,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/navigation-parent-readonly-replay-r4b/host_gate085.py",
+    "sha256": "0b959ac0bb763c18e3f33360b89b637058be275c6b419fe5f483e6464771059c"
+  },
+  "complete185_pass_claimed": false,
+  "model_inference": false,
+  "negative_cases": [
+    {
+      "error": "one complete unchanged same-run navigation compiler parent",
+      "name": "missing same-run parent",
+      "original_receipts_rewritten": false,
+      "rejected": true
+    },
+    {
+      "error": "one complete unchanged same-run navigation compiler parent",
+      "name": "duplicate same-run parent",
+      "original_receipts_rewritten": false,
+      "rejected": true
+    },
+    {
+      "error": "actual ordinary preview production/IO boundary or exact cases differ",
+      "name": "changed before-after parent",
+      "original_receipts_rewritten": false,
+      "rejected": true
+    },
+    {
+      "error": "one complete unchanged same-run navigation compiler parent",
+      "name": "unexpected parent field",
+      "original_receipts_rewritten": false,
+      "rejected": true
+    },
+    {
+      "error": "gate bytes changed: /home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+      "name": "wrong whole-parent size",
+      "original_receipts_rewritten": false,
+      "rejected": true
+    },
+    {
+      "error": "gate bytes changed: /home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+      "name": "wrong whole-parent SHA256",
+      "original_receipts_rewritten": false,
+      "rejected": true
+    }
+  ],
+  "original_complete_collection_unchanged": true,
+  "original_failed_archive_rewritten": false,
+  "original_failure_reproduced": "gate bytes changed: /home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+  "passed": true,
+  "patch": {
+    "bytes": 1737,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/navigation-parent-readonly-replay-r4b/PATCH.json",
+    "sha256": "09e19a8b308e4ba1588e931165e8cfed72dc0f930803e4aa36d57b561c269d2f"
+  },
+  "phone_operations": 0,
+  "schema": "hepta.current118.actual-navigation-parent-readonly-replay.v1",
+  "source_inputs_unchanged": true,
+  "source_manifest": {
+    "bytes": 970175,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/SOURCE-MANIFEST.json",
+    "sha256": "e7372b5957c44ba11f6ad74cf6f10056d1ee054285d9bb89cabec2e3d1d1318e"
+  },
+  "whole_original_inverse_equal": true
+}

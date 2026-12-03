@@ -1,0 +1,53 @@
+{
+  "changes": [
+    {
+      "candidate": {
+        "bytes": 65651,
+        "sha256": "78ef34f7a10e5a1028b002c6c90b3eee3d87169dd0a6d059ba32e534fa47e97b"
+      },
+      "edits": [
+        {
+          "after": "def source095_json_fixture_predecessor(raw):\n    if type(raw)is bytes and (len(raw),sha(raw))==(82899,\"a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b\"):\n        # Qualification copy only. The actual current raw author still supplies\n        # both unchanged OCR literals below; no historical fixture is executed.\n        seams=[('# Copy all three complete production methods verbatim;', '# Copy all four complete production methods verbatim;'), (\"        '    private static long strictLong(JSONObject value,String key)throws Exception{',\", \"        '    private static int strictInt(JSONObject value,String key)throws Exception{',\\n        '    private static long strictLong(JSONObject value,String key)throws Exception{',\"), (\"'import org.json.JSONObject;\\\\nimport java.io.IOException;',1)\", \"'import org.json.JSONObject;\\\\nimport java.io.IOException;\\\\nimport org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;',1)\")]\n        prior=raw\n        for before,after in reversed(seams):\n            before,after=before.encode(),after.encode()\n            need(prior.count(after)==1,\"one complete current118 fixture inverse seam\")\n            prior=prior.replace(after,before,1)\n        need((len(prior),sha(prior))==(82730,\"3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae\"),\n             \"complete prior114 shared fixture author restored\")\n        forward=prior\n        for before,after in seams:\n            before,after=before.encode(),after.encode()\n            need(forward.count(before)==1,\"one complete current118 fixture forward seam\")\n            forward=forward.replace(before,after,1)\n        need(forward==raw,\"whole current118 fixture inverse and forward roundtrip\")\n        result,old=source095_json_fixture_predecessor(prior)\n        return result,dict(schema=\"hepta.current118.calendar-OCR-fixture-dependency-proof.v1\",\n            current_bytes=len(raw),current_sha256=sha(raw),predecessor_bytes=len(prior),predecessor_sha256=sha(prior),\n            exact_host_author_splices=3,whole_inverse_and_roundtrip=True,\n            actual_current_OCR_literals_extracted=True,historical_fixture_executed=False,\n            production_changed=False,original114_qualification=old)\n",
+          "before": "def source095_json_fixture_predecessor(raw):\n",
+          "count": 1
+        }
+      ],
+      "no_production_changes": true,
+      "original": {
+        "bytes": 63456,
+        "sha256": "84c6174299a8dee1c4954977cd01d1630b4df7265517d6ad36e87354acc133d2"
+      },
+      "path": "tests/native-calendar-final-input/run_action_host.py",
+      "reason": "Exact complete current118 shared author inverse to the already reviewed114 author; every older inverse, unchanged OCR literal, real current extraction, and original final-input assertion is retained.",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 58716,
+        "sha256": "0b959ac0bb763c18e3f33360b89b637058be275c6b419fe5f483e6464771059c"
+      },
+      "edits": [
+        {
+          "after": "    # This is a same-run compiler parent. Its bytes include the actual output\n    # root and timing records, so a hash from a previous run is not its identity.\n    # Bind it to the unchanged ordinary producer's complete before/after input\n    # inventories. Keep the full parent/source/compiler/case checks below.\n    parent_path=str(c.out/\"native-xiaomi-preview-navigation/RESULT.json\")\n    parents=[r for r in v[\"inputs_before\"] if r.get(\"path\")==parent_path]\n    after_parents=[r for r in v[\"inputs_after\"] if r.get(\"path\")==parent_path]\n    need(len(parents)==len(after_parents)==1 and parents==after_parents\n         and set(parents[0])=={\"path\",\"bytes\",\"sha256\"}\n         and v[\"current_receipt_sources\"][\"navigation\"]==str(c.root),\n         \"one complete unchanged same-run navigation compiler parent\")\n    parent_ref=dict(parents[0])\n",
+          "before": "    parent_ref=dict(path=str(c.out/\"native-xiaomi-preview-navigation/RESULT.json\"),\n                    bytes=469267,sha256='fb0a7be36e5b3fb7910c1b7f8a8e6c7b0e0ed64833c2ea8360d45c5b35b118cd')\n",
+          "count": 1
+        }
+      ],
+      "no_production_changes": true,
+      "original": {
+        "bytes": 58066,
+        "sha256": "0e2a62e421bb38d48d0844245f98adcb8c96a442964c3b824345d16a975c4b39"
+      },
+      "path": "tools/host_gate085.py",
+      "reason": "Bind the unchanged producer same-run before/after parent reference, then retain all existing exact source, compiler, class and case checks; old output-root/timing-dependent receipt hash was not stable between actual runs.",
+      "whole_original_restored": true
+    }
+  ],
+  "original_source_manifest": {
+    "bytes": 970175,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/SOURCE-MANIFEST.json",
+    "sha256": "e7372b5957c44ba11f6ad74cf6f10056d1ee054285d9bb89cabec2e3d1d1318e"
+  },
+  "phone_operations": 0,
+  "schema": "hepta.current118.hostfix4.joint-patches.v1"
+}
