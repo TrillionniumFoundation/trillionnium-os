@@ -1,0 +1,38 @@
+{
+  "changes": [
+    {
+      "path": "AndroidManifest.xml",
+      "before_sha256": "01c932340bc55d805599f39a2031699cc22ef02390af606e27be5e9e4f3544a0",
+      "after_sha256": "cb2c193685108cc2bd9f98f663b36087c7ebd774b044146f0194426dd93e10c1",
+      "bytes": 1012
+    },
+    {
+      "path": "src/org/trillionnium/hepta/inferenceprobe/InferenceProbeInstrumentation.java",
+      "before_sha256": "a01e7671f2126b8b6ba7fc0ed1af6f03896e439ea9e162093f599039ae9be473",
+      "after_sha256": "cc1be9f391e3d8a88a0a3bc495f44326f06a726926768ee6187f9a4a959196da",
+      "bytes": 3633
+    },
+    {
+      "path": "src/org/trillionnium/hepta/inferenceprobe/InferenceProbeRunner.java",
+      "before_sha256": "f4fcb15aa24e7c9bad8c5b707b699619cf51c26be910a810a0fdb6c7a22c3c6b",
+      "after_sha256": "7ec31372d61efb498aa5b39f5487de01b0f6ad2660b5321cfaf03a580d0e9bd5",
+      "bytes": 29924
+    },
+    {
+      "path": "src/org/trillionnium/hepta/inferenceprobe/ProbeInitialization.java",
+      "before_sha256": null,
+      "after_sha256": "84894881d4d81cb755d0c176013282fc50a95331b71d3d207ad8d252c4161c6e",
+      "bytes": 3302
+    },
+    {
+      "path": "src/org/trillionnium/hepta/inferenceprobe/MissingProcExit.java",
+      "before_sha256": null,
+      "after_sha256": "2f98b83122ec8c66ca36395f826873e04a47ddba508ef729a1d148a841d9b20c",
+      "bytes": 1946
+    }
+  ],
+  "phone_operations": 0,
+  "native32_unchanged": true,
+  "model_and_fixtures_unchanged": true,
+  "errno_api": "public errno field only; explicit typed proc read provenance; no hidden functionName API"
+}

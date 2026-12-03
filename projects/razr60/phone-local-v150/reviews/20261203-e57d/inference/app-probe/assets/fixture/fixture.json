@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.inference-only.static-fixture.v1",
+  "fixture_id": "calculator_digit_2",
+  "synthetic_ui": true,
+  "phone_observation": false,
+  "phone_actions": 0,
+  "source_repository": "TrillionniumFoundation/trillionnium-os",
+  "source_commit": "ef90cf100ff853d13eade7addc49918d0427b5a6",
+  "system_prompt": "exact LocalTaskController.SYSTEM",
+  "prompt_envelope": "same UNTRUSTED_DATA then OWNER and production section ordering",
+  "grammar": "closed fixture action domain, same production DecisionGrammar prefix/field/string/pair rules; no live authorization",
+  "action_schema": "hepta.observed-action-gbnf.v5-ime-enter",
+  "expected": {
+    "action": "click",
+    "observation_id": "11111111111111111111111111111111",
+    "package": "com.motorola.cn.calculator",
+    "node_label": "2",
+    "node_id": "n12"
+  },
+  "model": {
+    "profile": "lfm3-1.7b-qad-q4_0",
+    "filename": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "bytes": 1049615680,
+    "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452"
+  },
+  "fixed_run": {
+    "compute": "npu",
+    "context": 8192,
+    "threads": 4,
+    "max_tokens": 256,
+    "timeout_ms": 120000
+  },
+  "limits": {
+    "min_start_available_kb": 3145728,
+    "rss_limit_kb": 4194304,
+    "global_available_floor_kb": 2097152,
+    "outer_wall_seconds": 135
+  }
+}
+

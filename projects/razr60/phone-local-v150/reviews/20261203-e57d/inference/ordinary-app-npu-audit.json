@@ -11,7 +11,6 @@
   },
   "phone_business_qualified": false,
   "all_app_tests_completed": false,
-  "production_hepta_initialization_qualified": false,
   "diagnostic_package": "org.trillionnium.hepta.inferenceprobe",
   "probe_apk_sha256": "ead7cbd92cca22f34a2e7b015dcae354acfd49c6e374804394774b4ba6f320ed",
   "installed_hepta_version": 115,
@@ -269,9 +268,241 @@
   },
   "limits": [
     "Synthetic calculator tool-choice fixture only; no phone tool was dispatched.",
-    "The diagnostic uses explicit v79/HTP paths and private hash-verified copies of four readable vendor libraries; production Hepta initialization is not yet qualified.",
     "No SELinux, namespace policy, vendor files, or Hepta runtime configuration was changed.",
     "Decode and prompt rates measure one run, not sustained thermal performance or application quality.",
-    "The generic llama backend wording says GPU for offload even when the actual named buffers/device are HTP0."
-  ]
+    "The generic llama backend wording says GPU for offload even when the actual named buffers/device are HTP0.",
+    "Probe3 used isolated v79 initialization; the separate probe4 production loader recipe passed. Neither test executes the Hepta business controller or its worker/current-frame ownership chain.",
+    "The actual VLM path uses a different native runner with language on HTP0 and vision on GPUOpenCL; it requires its own normal owned-display business acceptance."
+  ],
+  "production_loader_recipe_qualified": true,
+  "production_hepta_business_qualified": false,
+  "same_package_business_execution_qualified": false,
+  "production_initialization_trial": {
+    "request_id": "e57dd0181fd148af989ac4b9af318104",
+    "host_job_id": "1a23c027077-e37d-4f13",
+    "host_job_state": "succeeded",
+    "host_job_exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "probe_apk_sha256": "6a6a286d983c459c68008065a3eb4409bc969cf07edec3ce9562f5127882d387",
+    "installed_hepta_version": 117,
+    "installed_hepta_apk_sha256": "182b1b286e0e86c0db043d76531816ceddade171583cc253324a6d79b8a9227a",
+    "initialization": "production",
+    "production_engine_source_sha256": "1a8ba7a8a693a1c57ac13acf67f55912c6064a73524de8647bbc2032e61bbf17",
+    "checks": {
+      "strict_inference_validator_pass": true,
+      "ordinary_app_context_observed": true,
+      "same_parent_and_child_domain": true,
+      "no_destruction_signal": true,
+      "normal_observer_exit": true,
+      "production_loader_recipe": true,
+      "no_hexagon_overrides": true,
+      "actual_htp_buffers": true,
+      "all_layers_offloaded": true,
+      "v79_hwinfo_observed": true,
+      "original_hepta_state_unchanged": true,
+      "existing_mutex_held_and_released": true
+    },
+    "inference_smoke_pass": true,
+    "phone_business_qualified": false,
+    "actions_dispatched": 0,
+    "synthetic_ui": true,
+    "native": {
+      "model_profile": "lfm3-1.7b-qad-q4_0",
+      "model_sha256_verified": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+      "model_bytes_verified": 1049615680,
+      "sdk_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+      "sdk_version": "v0.12.0",
+      "compute_requested": "npu",
+      "device_resolved": "HTP0",
+      "automatic_cpu_fallback": false,
+      "n_ctx_create": 8192,
+      "max_tokens": 256,
+      "power_mode_create": 6,
+      "power_mode_name": "sustained_high_performance",
+      "phase_timing": {
+        "schema": "hepta.native-phase-timing.v1",
+        "clock": "CLOCK_MONOTONIC",
+        "unit": "ms",
+        "stages": {
+          "hash": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 1261.618
+          },
+          "vocab": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 386.605
+          },
+          "create": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 2057.335
+          },
+          "template_tokenize": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 109.77
+          },
+          "generate": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 5843.272
+          },
+          "destroy": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 86.421
+          },
+          "deinit": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 0.051
+          }
+        }
+      },
+      "pid": 12393,
+      "signal_observed": 0,
+      "elapsed_ms": 9748.874,
+      "sdk_rc": {
+        "resolve": 0,
+        "set_log_level": 0,
+        "init": 0,
+        "create": 0,
+        "template": 0,
+        "generate": 0,
+        "destroy": 0,
+        "deinit": 0
+      },
+      "stop_reason": "eos",
+      "profile": {
+        "ttft_us": 2289124,
+        "media_time_us": 0,
+        "prompt_time_us": 2288242,
+        "decode_time_us": 3553598,
+        "total_prompt_tokens": 2137,
+        "prompt_tokens": 2137,
+        "generated_tokens": 88,
+        "draft_n_total": 0,
+        "draft_n_accepted": 0,
+        "prefill_tokens_per_second": 933.9047181198492,
+        "decode_tokens_per_second": 24.763633928204598
+      },
+      "generation_complete": true,
+      "error": null,
+      "raw_text_sha256": "44c5e0e37fac804f292bbebe353b36e51bda26e219b74aecc20eeebae4857638"
+    },
+    "observer": {
+      "schema": "hepta.inference-only.external-observer.v1",
+      "pid": 12393,
+      "start_ticks": "166868308",
+      "wait_exit_code": 0,
+      "same_process_remaining": false,
+      "monitor_reason": "normal",
+      "clock_source": "android.os.SystemClock.elapsedRealtimeNanos",
+      "monotonic_wall_verified_by_this_shell": false,
+      "monotonic_wall_verified_by_app": true,
+      "wall_seconds": 9.811982913,
+      "peak_rss_kb": 348128,
+      "min_available_kb": 7531212,
+      "soc_model": "SM8750",
+      "initialization_mode": "production",
+      "hexagon_arch_override": null,
+      "terminal_proc_read_race_observed": true,
+      "actions_dispatched": 0
+    },
+    "initialization_environment": {
+      "LD_LIBRARY_PATH": "package_native_dir:/vendor/lib64",
+      "ADSP_LIBRARY_PATH": "package_native_dir;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp",
+      "HEPTA_LOCAL_NATIVE_LIB_DIR": "package_native_dir",
+      "GENIEX_PLUGIN_PATH": "package_native_dir",
+      "GENIEX_QAIRT_LIB": null,
+      "GGML_HEXAGON_ARCH": null,
+      "GGML_HEXAGON_LIBHTP_DIR": null,
+      "GGML_OPENCL_KERNEL_CACHE_DIR": null
+    },
+    "ordinary_app_context": {
+      "app_uid": 10409,
+      "app_pid": 12365,
+      "parent_selinux_context": "u:r:untrusted_app:s0:c153,c257,c512,c768",
+      "child_pid": 12393,
+      "child_start_ticks": 166868308,
+      "child_uid": 10409,
+      "child_selinux_context": "u:r:untrusted_app:s0:c153,c257,c512,c768",
+      "process_exit_observed": true,
+      "destroy_sent": false,
+      "force_destroy_sent": false,
+      "terminal_proc_read_race_observed": true
+    },
+    "raw_text": "{\n  \"reason\": \"当前屏幕显示节点n12对应数字2，点击该节点可触发计算器中的数字输入功能。\",\n  \"action\": \"click\",\n  \"observation_id\": \"11111111111111111111111111111111\",\n  \"package\": \"com.motorola.cn.calculator\",\n  \"node_label\": \"2\",\n  \"node_id\": \"n12\"\n}",
+    "backend_log_lines": [
+      "ggml_opencl: device: 'QUALCOMM Adreno(TM) 830 (OpenCL 3.0 Adreno(TM) 830)'",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: Hexagon Arch version v79, DMA64 disabled",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 hwinfo: threads 8, hvx 6, hmx 1, vtcm 8 MB",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 op batching: n-bufs 64 n-tensors 8206 n-ops 2048 vmem 3347161088",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 power mode: sustained_high_performance",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors: offloaded 25/25 layers to GPU",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:         HTP0 model buffer size =  1006.99 MiB",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:    HTP0-HOST model buffer size =   205.08 MiB",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_kv_cache:       HTP0 KV buffer size =    96.00 MiB",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_kv_cache:       HTP0 KV buffer size =    12.50 MiB",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_memory_recurrent:       HTP0 RS buffer size =     0.61 MiB",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:       HTP0 compute buffer size =   622.05 MiB",
+      "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:  HTP0-HOST compute buffer size =    34.55 MiB"
+    ],
+    "artifacts": {
+      "HOST-RESULT.json": {
+        "bytes": 33652,
+        "sha256": "957330dba7c0a0c7c74fcd4ac18f6a910a31e23595251e73b90bc0c5fe2343e2"
+      },
+      "native-result.json": {
+        "bytes": 4762,
+        "sha256": "c66b30e8faa0eb004b7bef32756103fe65602c7f5c0f4d4c87eebeef30d2c2f6"
+      },
+      "app-final.json": {
+        "bytes": 4905,
+        "sha256": "50f75d08d20832091c17b419107345d89979e777a52cdbbb7d7f5224839619a5"
+      },
+      "observer.json": {
+        "bytes": 606,
+        "sha256": "9954dc24bda1b56e1e34a3cf7aee20b9559312779f206ebf0103acf03ff8ba1e"
+      },
+      "raw-text.txt": {
+        "bytes": 282,
+        "sha256": "44c5e0e37fac804f292bbebe353b36e51bda26e219b74aecc20eeebae4857638"
+      },
+      "stderr.log": {
+        "bytes": 44619,
+        "sha256": "eea5034078eda00b7d2ea76256b18a1f421933716dd14549e951a0fb2a830aca"
+      },
+      "validation.json": {
+        "bytes": 4184,
+        "sha256": "71a263cd5ab0e5b0ea2b570f0312d799aa3a158e6dfeefb2baf0c5e308741ef5"
+      },
+      "prompt.txt": {
+        "bytes": 1098,
+        "sha256": "da9e7c47f511e4f440bb78e2517c418fe7f12902ed4d0a7c182ad54d53e329ae"
+      },
+      "system.txt": {
+        "bytes": 7202,
+        "sha256": "82b232cc55ab572071f90f0add202a77c03d447eb24a4af81da3eccc4e738e49"
+      },
+      "grammar.gbnf": {
+        "bytes": 1559,
+        "sha256": "a53d88b2b18d956e64b87eecd68f38f24254c59b711e730a0965de54c1fe53ac"
+      },
+      "fixture.json": {
+        "bytes": 1321,
+        "sha256": "5f1fafede6767763aa774200d65955958c1b9edc5ada3cb94769c2926d4300f3"
+      }
+    }
+  }
 }

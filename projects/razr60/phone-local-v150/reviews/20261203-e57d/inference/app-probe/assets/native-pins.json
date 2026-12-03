@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.native32.byte-identical-probe-input.v1",
+  "source_apk_sha256": "752fdfd516399d2b1897acbb3a68c4dc81aaf77e29c66fb0d35e96f1d5c501a0",
+  "libraries": [
+    {
+      "name": "libMNN.so",
+      "bytes": 6408488,
+      "sha256": "5019009bfc9b209afeb89d23db0f1c52985cc1111e3364a448f7c7ed7a4c457d"
+    },
+    {
+      "name": "libc++_shared.so",
+      "bytes": 9236352,
+      "sha256": "77a34d3f03b17709f3f6473f37cb7795314e51fa3e5e652b5c37d53cfd05c754"
+    },
+    {
+      "name": "libgeniex.so",
+      "bytes": 19681664,
+      "sha256": "1652df8156ed62d3a53925a95011d396f43fba73f1be1af1e037798d680e3c78"
+    },
+    {
+      "name": "libgeniex_plugin_llama_cpp.so",
+      "bytes": 472368,
+      "sha256": "7d93516eea9527c6bc30951344d341b9da1159e8ea1cb39dd2c3818061bf3a29"
+    },
+    {
+      "name": "libggml-base.so",
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"
+    },
+    {
+      "name": "libggml-cpu.so",
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"
+    },
+    {
+      "name": "libggml-hexagon.so",
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"
+    },
+    {
+      "name": "libggml-htp-v79.so",
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"
+    },
+    {
+      "name": "libggml-opencl.so",
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"
+    },
+    {
+      "name": "libggml.so",
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"
+    },
+    {
+      "name": "libhepta_local_runner.so",
+      "bytes": 81896,
+      "sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959"
+    },
+    {
+      "name": "libhepta_local_vlm_runner.so",
+      "bytes": 153952,
+      "sha256": "1a162e0ee3d9e9d4765bb90659c7961f19609e38e6a8b1a0c09a85cdaea987e0"
+    },
+    {
+      "name": "libhepta_mobi047_runner.so",
+      "bytes": 1243472,
+      "sha256": "deda9bfde8c17fc002f9b0b4b4174dd89d66bde8e8dfee1772faa38ec8ca922b"
+    },
+    {
+      "name": "libhepta_mobimind_runner.so",
+      "bytes": 2186768,
+      "sha256": "b3899c03f88070e0042132dc9f17d81437d2b018c3406598f97939fc52ff9020"
+    },
+    {
+      "name": "libhepta_ui_venus_runner.so",
+      "bytes": 58208,
+      "sha256": "240c10cd428e72cb7361c1d022734327748eacdbaf070951d7f7d688136dd95c"
+    },
+    {
+      "name": "libllama-common.so",
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"
+    },
+    {
+      "name": "libllama.so",
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"
+    },
+    {
+      "name": "libm047-base.so",
+      "bytes": 1170640,
+      "sha256": "1073917a4316c197082ff337801e9fdc12248ef3439ef9b321d9afff9173b602"
+    },
+    {
+      "name": "libm047-cpu.so",
+      "bytes": 1456504,
+      "sha256": "13e5793be8d7f80f17bbdd082542a8120e69c11508556483d70c90212159c184"
+    },
+    {
+      "name": "libm047-hexagon.so",
+      "bytes": 1145440,
+      "sha256": "12ad4307f8e5c9c1a18f24211512bd4d76307158ba4b5fcfda27d8fc4d06e402"
+    },
+    {
+      "name": "libm047-htp-v79.so",
+      "bytes": 1003560,
+      "sha256": "d3c8ca11f3ad901d68135b857fe70ba2f7e1edd2d3b863e027c1f2ebda6f32dd"
+    },
+    {
+      "name": "libm047.so",
+      "bytes": 59096,
+      "sha256": "c6949c1c16b9eb6b6bbd054f9ca3800e792588489339498cd6634ef141143d9e"
+    },
+    {
+      "name": "libm047a-common.so",
+      "bytes": 3669992,
+      "sha256": "02d7bc2e3d170211737a8d639c5452cd2bbcb179cb7d77313b6bc1059a723ab0"
+    },
+    {
+      "name": "libm047a.so",
+      "bytes": 3081496,
+      "sha256": "e7e40e4297a77d35df3e028c600244222e2239339546e70aa0672ac41c97e6de"
+    },
+    {
+      "name": "libm04o.so",
+      "bytes": 1235528,
+      "sha256": "9981750b47c0e5a89294b3497f65a266e059c327d6bb22723db122e10cbce2bd"
+    },
+    {
+      "name": "libm04t.so",
+      "bytes": 966000,
+      "sha256": "87f0f3f2282bff33c521b3252522d9f698e5ea5251573eff94f5cb298ec11680"
+    },
+    {
+      "name": "libm47.so",
+      "bytes": 961440,
+      "sha256": "4d8dad03b065b4470ab83c7b62e24f0995523b9ca2fbc98e8b0bc4be9773537b"
+    },
+    {
+      "name": "libmtmd.so",
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"
+    },
+    {
+      "name": "libomp.so",
+      "bytes": 1234864,
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"
+    },
+    {
+      "name": "libonnxruntime.so",
+      "bytes": 17908496,
+      "sha256": "11ef853b751532dc827bd7799f557f9495e2ee7523b9b355753fc0344576bd5e"
+    },
+    {
+      "name": "libonnxruntime4j_jni.so",
+      "bytes": 100632,
+      "sha256": "f657216254a2f88fcbd89c5e73a2f7ae5a8145d092f8700951aedba8e4a60ef2"
+    },
+    {
+      "name": "libopencv_java4.so",
+      "bytes": 6448864,
+      "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
+    }
+  ]
+}
+
