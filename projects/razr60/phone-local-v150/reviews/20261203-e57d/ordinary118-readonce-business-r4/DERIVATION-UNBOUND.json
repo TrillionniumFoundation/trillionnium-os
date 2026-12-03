@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.ordinary118.readonce-business-source-derivation.v1",
+  "files": {
+    "derive_business118.py": {
+      "before": {
+        "bytes": 8038,
+        "sha256": "b0826f6a8163a40c204e1cad1c4643fb5020798d2b62ea79127e5479d23d63f0"
+      },
+      "after": {
+        "bytes": 8038,
+        "sha256": "b0826f6a8163a40c204e1cad1c4643fb5020798d2b62ea79127e5479d23d63f0"
+      },
+      "edits": [],
+      "whole_original_restored": true
+    },
+    "business118_loader.py": {
+      "before": {
+        "bytes": 17298,
+        "sha256": "5776c815d33c73de2ab9e318f0995f268fda5ace414ce8d124a3546e286d77c5"
+      },
+      "after": {
+        "bytes": 17308,
+        "sha256": "7a634fec416a2c43ff31e207323910a418b3fb117d65e679039f1ed419b2ac2d"
+      },
+      "edits": [
+        {
+          "old": "ROOT=B/'ordinary118-business-export-mobilemodels-r1'",
+          "new": "ROOT=B/'ordinary118-readonce-business-e57dd0181fd1-r4'"
+        },
+        {
+          "old": "PARENT_ROOT=B/'ordinary118-completed-mobilemodels-r1'",
+          "new": "PARENT_ROOT=B/'ordinary118-readonce-e57dd0181fd1-20261203-r4'"
+        }
+      ],
+      "whole_original_restored": true
+    },
+    "bind_business118.py": {
+      "before": {
+        "bytes": 5383,
+        "sha256": "a0d4dfb86887734e0c3410c002cb74b338750d90c94195f45bb52a27a841c30e"
+      },
+      "after": {
+        "bytes": 5383,
+        "sha256": "a0d4dfb86887734e0c3410c002cb74b338750d90c94195f45bb52a27a841c30e"
+      },
+      "edits": [],
+      "whole_original_restored": true
+    },
+    "test_business118.py": {
+      "before": {
+        "bytes": 15667,
+        "sha256": "1872bd627e2e2f317f59efa4b52cffdc4d63856e4f009c28340ee80225b8acd1"
+      },
+      "after": {
+        "bytes": 15667,
+        "sha256": "1872bd627e2e2f317f59efa4b52cffdc4d63856e4f009c28340ee80225b8acd1"
+      },
+      "edits": [],
+      "whole_original_restored": true
+    }
+  },
+  "parent_ready": null,
+  "phone_operations": 0,
+  "original_sources_modified": false,
+  "ready": false
+}

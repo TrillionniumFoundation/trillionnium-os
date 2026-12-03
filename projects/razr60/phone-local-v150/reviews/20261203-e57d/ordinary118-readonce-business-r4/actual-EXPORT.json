@@ -1,0 +1,135 @@
+{
+  "Phone_constructed": false,
+  "binding": {
+    "bytes": 2890,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/BUSINESS-BINDING.json",
+    "sha256": "b7766ef792165b0bc7a1262938aa875b92137a8ea22a7727eeb15e7119e8bf6a"
+  },
+  "business_qualified": false,
+  "current_idle_verified": false,
+  "denied_effect_attempts": [],
+  "grants_start_or_input_authority": false,
+  "loader": {
+    "bytes": 17726,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/business118_loader.py",
+    "sha256": "935c695b6570239448c310625534d56042d71951fa9f43b051e615b8285ab693"
+  },
+  "operation_locks": 0,
+  "original_Phone_patched": false,
+  "original_parent_globals_changed": false,
+  "parent_ready": {
+    "bytes": 4358,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/READY.json",
+    "sha256": "e0105fd527b3efdf7c22c6dc04b20bfd66965171a55cd110ce97561113a72c26"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "proof": {
+    "Phone_constructed": false,
+    "actor": {
+      "bytes": 56961,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/ordinary118_business_actor.py",
+      "sha256": "643c094bba4bb485e27407502518cf7fd4cb18337e8d2149b944c3555ea3dd0b"
+    },
+    "author": {
+      "bytes": 1315,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-author-e57dd0181fd1-r4/SOURCE-MANIFEST.json",
+      "sha256": "0f91a19a32e1fd68f594a0c1ac5b66c2b0e59dc7af6f5e24903c5b68c13e02a2"
+    },
+    "binding": {
+      "bytes": 2890,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/BUSINESS-BINDING.json",
+      "sha256": "b7766ef792165b0bc7a1262938aa875b92137a8ea22a7727eeb15e7119e8bf6a"
+    },
+    "business_qualified": false,
+    "choice": {
+      "bytes": 41761,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/automatic_choice118_business.py",
+      "sha256": "e003c94c7c2f611b966c804170b8932150cf8d5a3e1288943e2dae1ff1036f65"
+    },
+    "current_idle_verified": false,
+    "grants_start_or_input_authority": false,
+    "original_Phone_patched": false,
+    "original_parent_globals_changed": false,
+    "parent_ready": {
+      "bytes": 4358,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/READY.json",
+      "sha256": "e0105fd527b3efdf7c22c6dc04b20bfd66965171a55cd110ce97561113a72c26"
+    },
+    "phone_operations": 0,
+    "schema": "hepta.ordinary118.business-actor-proof.v1",
+    "scope_proofs": {
+      "notes": {
+        "bytes": 7837,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/RESULT.json",
+        "sha256": "17f11bf834a1e9de268e850b08b5ac2cbc93687e651eb4a72242311bb6c968c7"
+      },
+      "notes_scope": {
+        "bytes": 17792,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/SCOPE-RESULT.json",
+        "sha256": "da03a491e903bae0a9aa4e37ccbe6c0ab8e252ff8f2ee2006ac6b906279439af"
+      },
+      "notes_sdk": {
+        "bytes": 2882,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/SDK-RESULT.json",
+        "sha256": "f57cd76873f1c1ac2df81b95a3000cbf72bd2b2e422b1d098ecbe606c48be640"
+      },
+      "selector": {
+        "bytes": 5918,
+        "path": "/home/qq/hepta-xiaomi-selector-diagnostic118-e57dd0181fd1-20261203-r1/RESULT.json",
+        "sha256": "f862593636eb7b5b9afb68c130354840c506f26db0c52f549418b87f23e7c8cc"
+      },
+      "selector_sdk": {
+        "bytes": 5255,
+        "path": "/home/qq/hepta-xiaomi-selector-diagnostic118-e57dd0181fd1-20261203-r1/PARSE-RESULT.json",
+        "sha256": "78a8d30ccb566baa6263b8c049d67c6e3db779617cad58849a0782edc40b301f"
+      }
+    },
+    "verified": true
+  },
+  "schema": "hepta.ordinary118.business-export.v1",
+  "scope_proofs": {
+    "notes": {
+      "bytes": 7837,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/RESULT.json",
+      "sha256": "17f11bf834a1e9de268e850b08b5ac2cbc93687e651eb4a72242311bb6c968c7"
+    },
+    "notes_scope": {
+      "bytes": 17792,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/SCOPE-RESULT.json",
+      "sha256": "da03a491e903bae0a9aa4e37ccbe6c0ab8e252ff8f2ee2006ac6b906279439af"
+    },
+    "notes_sdk": {
+      "bytes": 2882,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/SDK-RESULT.json",
+      "sha256": "f57cd76873f1c1ac2df81b95a3000cbf72bd2b2e422b1d098ecbe606c48be640"
+    },
+    "selector": {
+      "bytes": 5918,
+      "path": "/home/qq/hepta-xiaomi-selector-diagnostic118-e57dd0181fd1-20261203-r1/RESULT.json",
+      "sha256": "f862593636eb7b5b9afb68c130354840c506f26db0c52f549418b87f23e7c8cc"
+    },
+    "selector_sdk": {
+      "bytes": 5255,
+      "path": "/home/qq/hepta-xiaomi-selector-diagnostic118-e57dd0181fd1-20261203-r1/PARSE-RESULT.json",
+      "sha256": "78a8d30ccb566baa6263b8c049d67c6e3db779617cad58849a0782edc40b301f"
+    }
+  },
+  "source_derivation": {
+    "actor": {
+      "bytes": 6325,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/ACTOR-DERIVATION.json",
+      "sha256": "32977eb5b19baf17eba369c4f396334909c3ee4767a6340616da5dd4e610fc25"
+    },
+    "choice": {
+      "bytes": 2918,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/CHOICE-DERIVATION.json",
+      "sha256": "2fd24953c914970105a6e5cc92d3ecec9baa1ae06f3f37f2869be2af1267b07f"
+    }
+  },
+  "source_manifest": {
+    "bytes": 1315,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-author-e57dd0181fd1-r4/SOURCE-MANIFEST.json",
+    "sha256": "0f91a19a32e1fd68f594a0c1ac5b66c2b0e59dc7af6f5e24903c5b68c13e02a2"
+  }
+}

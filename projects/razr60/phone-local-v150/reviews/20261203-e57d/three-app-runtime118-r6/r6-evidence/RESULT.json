@@ -1,0 +1,18 @@
+{
+  "Phone_constructed": false,
+  "actual_parent_roundtrip_executed": false,
+  "bridge": {
+    "bytes": 26475,
+    "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r6/three_app118.py",
+    "sha256": "12e4bd03eeec73e8c5ae7463f9bbdd6820d719bcfdbdd774ec59fef1df07860c"
+  },
+  "derivation": {
+    "bytes": 1167,
+    "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r6/DERIVATION.json",
+    "sha256": "1a888027695bdaf79119528160b5c9c5d5579d43787985c414b925a5fdea2f91"
+  },
+  "grants_start_or_input_authority": false,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.root118.bridge-r6-source-preparation.v1"
+}

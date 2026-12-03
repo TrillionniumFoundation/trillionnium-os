@@ -1,0 +1,30 @@
+{
+  "actual_parent_roundtrip_pending": true,
+  "all_original_functions_classes_byte_identical": true,
+  "candidate": {
+    "bytes": 26475,
+    "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r6/three_app118.py",
+    "sha256": "12e4bd03eeec73e8c5ae7463f9bbdd6820d719bcfdbdd774ec59fef1df07860c"
+  },
+  "edits": [
+    {
+      "after": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4",
+      "before": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1",
+      "count": 1
+    },
+    {
+      "after": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4",
+      "before": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-export-mobilemodels-r1",
+      "count": 1
+    }
+  ],
+  "live_input_or_ttl_changes": false,
+  "original": {
+    "bytes": 26465,
+    "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r5/three_app118.py",
+    "sha256": "0fa98ae16d402ea514f8f7787a32eab211c01d8176a51eabc4de99cf5e870aa5"
+  },
+  "phone_operations": 0,
+  "schema": "hepta.root118.bridge-r6-source-derivation.v1",
+  "whole_original_restored": true
+}

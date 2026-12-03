@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.ordinary118.readonce-business-publication.v1",
+  "source_files": [
+    {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer118_factory/business_readonce_r4/derive_business118.py",
+      "relative": "derive_business118.py",
+      "bytes": 8038,
+      "sha256": "b0826f6a8163a40c204e1cad1c4643fb5020798d2b62ea79127e5479d23d63f0"
+    },
+    {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer118_factory/business_readonce_r4/business118_loader.py",
+      "relative": "business118_loader.py",
+      "bytes": 17308,
+      "sha256": "7a634fec416a2c43ff31e207323910a418b3fb117d65e679039f1ed419b2ac2d"
+    },
+    {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer118_factory/business_readonce_r4/bind_business118.py",
+      "relative": "bind_business118.py",
+      "bytes": 5383,
+      "sha256": "a0d4dfb86887734e0c3410c002cb74b338750d90c94195f45bb52a27a841c30e"
+    },
+    {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer118_factory/business_readonce_r4/test_business118.py",
+      "relative": "test_business118.py",
+      "bytes": 15667,
+      "sha256": "1872bd627e2e2f317f59efa4b52cffdc4d63856e4f009c28340ee80225b8acd1"
+    },
+    {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer118_factory/business_readonce_r4/DERIVATION-UNBOUND.json",
+      "relative": "DERIVATION-UNBOUND.json",
+      "bytes": 2003,
+      "sha256": "8f27ff90aa242414cd38badfb547064ada651c90824f426fc3376c93dc3265a6"
+    },
+    {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer118_factory/business_readonce_r4/prepare_actual_export.py",
+      "relative": "prepare_actual_export.py",
+      "bytes": 3173,
+      "sha256": "d03297484f1c8b506e8160c4382b672eed07fcd9ce7ee830e59cef1baa9d79d0"
+    },
+    {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer118_factory/business_readonce_r4/actual-EXPORT.json",
+      "relative": "actual-EXPORT.json",
+      "bytes": 6039,
+      "sha256": "455a3d33b0420cc33221634e81e9c7531c291933535afb06f63cddc0b903c0b8"
+    },
+    {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer118_factory/business_readonce_r4/actual-BUSINESS-BINDING.json",
+      "relative": "actual-BUSINESS-BINDING.json",
+      "bytes": 2890,
+      "sha256": "b7766ef792165b0bc7a1262938aa875b92137a8ea22a7727eeb15e7119e8bf6a"
+    },
+    {
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer118_factory/business_readonce_r4/actual-FACTORY-TIMING.json",
+      "relative": "actual-FACTORY-TIMING.json",
+      "bytes": 673,
+      "sha256": "bcfc13c5d1274228beab7a4293a8b6b712f98e0a92563ff087d36e059339e36b"
+    }
+  ],
+  "actual_host_job": "1a23d042b73-e37d-6190",
+  "state": "succeeded",
+  "exit_code": 0,
+  "output_complete": true,
+  "output_durable": true,
+  "phone_operations": 0,
+  "historical118_installation_and_ACK_repeated": false,
+  "original_source_files_changed": false,
+  "actual_EXPORT": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/EXPORT.json",
+    "bytes": 6039,
+    "sha256": "455a3d33b0420cc33221634e81e9c7531c291933535afb06f63cddc0b903c0b8"
+  },
+  "complete_nonprofile_factory_seconds": 50.02525552082807,
+  "contains_phone_raw_archive_or_screenshot": false,
+  "contains_private_preference_or_credential_bytes": false
+}

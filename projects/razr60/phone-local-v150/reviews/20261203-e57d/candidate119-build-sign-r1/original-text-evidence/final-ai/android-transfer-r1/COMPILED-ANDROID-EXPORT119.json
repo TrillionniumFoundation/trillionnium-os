@@ -1,0 +1,144 @@
+{
+  "archive": {
+    "bytes": 3799306,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/COMPILED-ANDROID-EXPORT119.zip",
+    "sha256": "0bc909d31b5f222fde93ce9b5c6de4255be81060c009b7c2a9e140b23769dbd2"
+  },
+  "canonical185_pass_claimed": false,
+  "compile_result": {
+    "bytes": 1560650,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/COMPILE-RESULT.json",
+    "sha256": "7f1d56316b31be5dc969d32c5b46ed0d6efd870a716c31dcd4597333f3559ce4"
+  },
+  "compiler_source_manifest": {
+    "bytes": 948127,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/COMPILER-SOURCE-MANIFEST-119.json",
+    "sha256": "1c4599baa531ec3cf9ef0fa520863cfd4b66d097c6af5dab7159cf452e2ba617"
+  },
+  "files": [
+    {
+      "bytes": 948122,
+      "path": "AI-SOURCE-MANIFEST.json",
+      "sha256": "109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf"
+    },
+    {
+      "bytes": 1560650,
+      "path": "COMPILE-RESULT.json",
+      "sha256": "7f1d56316b31be5dc969d32c5b46ed0d6efd870a716c31dcd4597333f3559ce4"
+    },
+    {
+      "bytes": 462772,
+      "path": "SDK-CLASS-INVENTORY.json",
+      "sha256": "d4d056f2de03d3cc46b7b71f60388a0b94f051298a7a95670cebec277912b23a"
+    },
+    {
+      "bytes": 6422,
+      "path": "SDK-CONFIG.json",
+      "sha256": "3dff39217832e8f75130468637997e767fd5314b2060ce1e54651fbeceb25168"
+    },
+    {
+      "bytes": 154427,
+      "path": "actual-build-inputs-r1.json",
+      "sha256": "e1318bf3217ee91576a9d83c82cdaaa66ab7c9bfba93a6d7c4ad4288b64ba339"
+    },
+    {
+      "bytes": 3532,
+      "path": "base.apk",
+      "sha256": "1c2de40ec0edc50e06df60ca4d8cb54c38d5126d2213fc0224fa3e4b69d0bd60"
+    },
+    {
+      "bytes": 19378,
+      "path": "compile119_mac.py",
+      "sha256": "76487eff54ec59858ed6d17448f3d38a30df7cc350462434af4b5763bd9f38cd"
+    },
+    {
+      "bytes": 948127,
+      "path": "compiler-source-manifest.json",
+      "sha256": "1c4599baa531ec3cf9ef0fa520863cfd4b66d097c6af5dab7159cf452e2ba617"
+    },
+    {
+      "bytes": 6844560,
+      "path": "dex/classes.dex",
+      "sha256": "42236937046dcc0229f836f5bc603da537012a0d10908a3a890f86ddf679b065"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/base-badging.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 979,
+      "path": "evidence/base-badging.stdout",
+      "sha256": "fe7798e3a108c82598676adbca4b03a15166ef652ea2901503a323783eee099e"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/base-manifest.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7535,
+      "path": "evidence/base-manifest.stdout",
+      "sha256": "26af4409868a7978f9cbc40120ad9813728ed989997d1eab1cbcf8d6b5c583a8"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/base-permissions.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 120,
+      "path": "evidence/base-permissions.stdout",
+      "sha256": "cd77666cf50bdf1af95f031147c7a89a89aa5045d088a2f751cbd23e0610d9b4"
+    },
+    {
+      "bytes": 131,
+      "path": "evidence/compile-complete-android.stderr",
+      "sha256": "5cbf94a585784f00ef31c1d10db44f2b4f94a0c5d9b018ac6189a3a3c0b2f7d0"
+    },
+    {
+      "bytes": 464432,
+      "path": "evidence/compile-complete-android.stdout",
+      "sha256": "2ef2d947109571d10e7e74d2397f88fddd242d177b2e3aeb78d5fca146afa292"
+    },
+    {
+      "bytes": 178,
+      "path": "evidence/java-version.stderr",
+      "sha256": "059df2d27010f530703c826aee876e36e5cfcbebd27295aab40cdd72ad53b5c7"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/java-version.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/javac-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 13,
+      "path": "evidence/javac-version.stdout",
+      "sha256": "f55672524d9e90cc35d84c62a3e04ddf8f44560d1c6c3882153d1604fe48ccee"
+    },
+    {
+      "bytes": 81896,
+      "path": "libhepta_local_runner.so",
+      "sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959"
+    },
+    {
+      "bytes": 195956,
+      "path": "mac-build-receipt.json",
+      "sha256": "c1d15318e8b1b012b0dd08fe81a841544a85ce875dce4ab5c6f78a24aa63aca0"
+    }
+  ],
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.integrated119.compiled-export.v1",
+  "source_manifest": {
+    "bytes": 948122,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/AI-SOURCE-MANIFEST-119.json",
+    "sha256": "109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf"
+  },
+  "source_tree_sha256": "da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c"
+}

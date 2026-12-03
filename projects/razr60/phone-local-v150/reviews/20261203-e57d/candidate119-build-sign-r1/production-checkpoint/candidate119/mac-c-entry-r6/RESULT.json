@@ -1,0 +1,1562 @@
+{
+  "schema": "hepta.candidate119.production-guards-compile.v1",
+  "all_pass": true,
+  "phone_operations": 0,
+  "dependencies": [
+    {
+      "path": "/Users/qianqi/Library/Android/sdk/platforms/android-34/android.jar",
+      "bytes": 26361808,
+      "sha256": "6cea1df3efb77103ac3e2beb9bf4718964b0e0869ab16d39d29d5cbae1c147ad"
+    },
+    {
+      "path": "/Users/qianqi/hepta-razr-successor116-369b-20261203-r1/android-build-diagnostic116-integrated-r1/compile-only-window-infos.jar",
+      "bytes": 2084,
+      "sha256": "c3bf6be8ee64d7a3e20d1e0ee70b5401ca9c6945c06ec1fac613d5489e04a4b7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar",
+      "bytes": 3619851,
+      "sha256": "fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-dependency-copies-e57dd0181fd1-20261203-r1/ppocr6-sync-engine.jar",
+      "bytes": 91781,
+      "sha256": "f82c267dc995244445b9050cbc3fec37d714d6784baae8041bb1d2d28ad2727c"
+    }
+  ],
+  "android_ports": [],
+  "complete_sdk119_built": false,
+  "apk_built": false,
+  "deployment_ready": false,
+  "page_contract_bound": false,
+  "normal_business_page_transition_connected": false,
+  "ordinary_entry_connected": true,
+  "complete_publication_C_persistence_added": true,
+  "description": "Complete changed production classes, with unchanged remaining SDK118 class dependencies; intermediate candidate guards only.",
+  "inputs": [
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "bytes": 1041678,
+      "sha256": "6193703d697a410ab85889a0f63c0ced4f72f1a12408447c6aa775c1d742f200"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/LocalTaskController.java",
+      "bytes": 376936,
+      "sha256": "f5f7151ad0367ff4d98749a7216b9accc227b1e8006f20e3c36daaa808f0b609"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+      "bytes": 107612,
+      "sha256": "2d361018f75a2d9afeaa070ca4861d85026156d11eab65ba07b0fede765fab1f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeAppDomain.java",
+      "bytes": 28278,
+      "sha256": "92843fffa1c725e7e62b1dfde28ff12e9c498922e16ee8cf4f91ab78ad8a0f0c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeAppSession.java",
+      "bytes": 254970,
+      "sha256": "b834200c7c5c657195328be3ebec00765c8fc11b21a3d6bb0b790268b5ba1f1a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeAxPublicationCensus.java",
+      "bytes": 5435,
+      "sha256": "8933b4bb18f491e41e7c49461de5577df94248da6a728b5641dcd6c2dc61ffe0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeAxPublicationStorage.java",
+      "bytes": 6947,
+      "sha256": "8f4e5f595548a0a64a3e2a741f3be5950deb9cf1494b5a6a03f063cb38942a24"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.java",
+      "bytes": 26561,
+      "sha256": "e5e422a7d83d49fe139664e49e8c9abf79874ac2bc88ac6285f422224e42e319"
+    }
+  ],
+  "compile": {
+    "argv": [
+      "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+      "-J-Xmx1024m",
+      "-encoding",
+      "UTF-8",
+      "--release",
+      "8",
+      "-proc:none",
+      "-sourcepath",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/empty",
+      "-classpath",
+      "/Users/qianqi/Library/Android/sdk/platforms/android-34/android.jar:/Users/qianqi/hepta-razr-successor116-369b-20261203-r1/android-build-diagnostic116-integrated-r1/compile-only-window-infos.jar:/Users/qianqi/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar:/Users/qianqi/hepta-order-preview119-dependency-copies-e57dd0181fd1-20261203-r1/ppocr6-sync-engine.jar",
+      "-d",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/LocalTaskController.java",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeAppDomain.java",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeAppSession.java",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeAxPublicationCensus.java",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeAxPublicationStorage.java",
+      "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/source/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.java"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 5.502674708,
+    "stdout": {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/compile.stderr",
+      "bytes": 261,
+      "sha256": "6695a56b8eca09c852339b0ffe9c2269c4b2eb70751b234d368f30a0d129292d"
+    }
+  },
+  "classes": [
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$1.class",
+      "bytes": 1091,
+      "sha256": "dba03e48107f4586eb6ae7b779e7462a9b44c35ce8ced4273e61294fc3d27f08"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$10$1.class",
+      "bytes": 4588,
+      "sha256": "578023fa7729def944b46b5b9df709b382699765bde68d2b7f5cd40414c5c583"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$10.class",
+      "bytes": 1687,
+      "sha256": "a018765f15037f1c99fd131737c1a4ffcc785ea28412cd942122f77e45d5052e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$11$1.class",
+      "bytes": 6587,
+      "sha256": "6ec2136bbf85d7ec2ec292cd98f18b40ed4b2226dfa4ac2d39909edd63af794d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$11.class",
+      "bytes": 2280,
+      "sha256": "5e44b917be2c681af91b6030e23c77fd100383bec283685f53e17f68d1c0ec1f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$12.class",
+      "bytes": 1241,
+      "sha256": "45ab90e98e0f2efd744ba3692aa856e3b6f8f9047e7b5ce005551c6df1414792"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$13.class",
+      "bytes": 1109,
+      "sha256": "01512bd0b57f14b7133987c411f41b2b2f369b40f1c7bb99661183807218eeea"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$14.class",
+      "bytes": 4120,
+      "sha256": "e2ee16234e014042835ac309035970cd0f7eced0d3bd8466077d90346ef90463"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$15$1.class",
+      "bytes": 1694,
+      "sha256": "92839b7ae9aec50c79e95e216f56d2876e74b01c96f4378ba2dba0bdf2b87a88"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$15.class",
+      "bytes": 27661,
+      "sha256": "11d4fa9f9e067c53c2d486c7481136962c97ab2b060659ad572a53d430de2c7d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$16$1.class",
+      "bytes": 1605,
+      "sha256": "f425b543ccafbff7771465c6e201148e7531a6e5b8266f709e83805c3c0ca590"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$16.class",
+      "bytes": 9506,
+      "sha256": "e61f1499f2eaf7c33153d099a6f4f74ffb5e425b9097dd22574860f67a1365de"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$17.class",
+      "bytes": 1112,
+      "sha256": "bdea8b05bb02442d648b95d88b19d11b6f21788e2d6a8b951be492eb93b9ccd3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$18.class",
+      "bytes": 1079,
+      "sha256": "9d0c7d6b316a9e9e2ec82983619510ebc3d715dcdd05bc2a591358c4c31574a8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$19$1.class",
+      "bytes": 4432,
+      "sha256": "7a405055a74d925a2fa9431689982c48a96855009d966537b5849f7f454a91eb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$19.class",
+      "bytes": 2364,
+      "sha256": "bcd075954ac285eda83a2961ccd3f2d34975bdfaa68590e1dee55985fec77e5f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$2.class",
+      "bytes": 1615,
+      "sha256": "ab8ba3cd3c0960c6d6aba3e921e9ef415a97fb42bc043665b7de84d60b91c300"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$20$1.class",
+      "bytes": 1154,
+      "sha256": "5836689e32d52717961ce8da16bca201a10e6cc11ddb881ab1e68cfae2ce6df7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$20.class",
+      "bytes": 11372,
+      "sha256": "a1609f2781054259608032eefedb295b75ca9e34fc4ae61b6ebdfa77ecfbd022"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$21.class",
+      "bytes": 2165,
+      "sha256": "66556c63b316fcb9b23c20b188b01a726519db2d7dff759091941a332bbc8d09"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$22.class",
+      "bytes": 1075,
+      "sha256": "a53b7cf4e7e39cc0c3d6ef0f7849247b02987bc12a0b51b3397107ba39f23b73"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$23$1.class",
+      "bytes": 2841,
+      "sha256": "da86e69f016c978f1aae14371fe37c70309971adf7759f819e2248dbf17f1544"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$23.class",
+      "bytes": 2129,
+      "sha256": "8e1de38774045a576ce9ea3145b15b910136e55d88efca1faa8041a3d9305f21"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$24$1.class",
+      "bytes": 2284,
+      "sha256": "3ba25eaa30d9601ad570598cd879ee4fd98c7462f7f76927ed55e554027e201f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$24.class",
+      "bytes": 2131,
+      "sha256": "afce2105d885c311a9c9c94b8f914722ecd8ff022dc5db68f3f7294f439b06a1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$25.class",
+      "bytes": 1856,
+      "sha256": "811d65390a6ddcccc4b5bab7a64457ec2588b7cd4cfd3bb0724828840409287d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$26.class",
+      "bytes": 1809,
+      "sha256": "d743e31d725d58ad72ca83811acb18c73cde279b40eef7c66af1727179a77b44"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$27.class",
+      "bytes": 5355,
+      "sha256": "d4b79a1ac7acfd0555289162109d9a3efe5a7c7112b0173d32250935b7b69666"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$28.class",
+      "bytes": 12247,
+      "sha256": "5fd8b12d61b50858a1689270e26f1e98a5e985baf1a153c5fc60c7c875352f4b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$29$1.class",
+      "bytes": 1596,
+      "sha256": "047186c12ae57e8be8157afb4033a737097501c8f880f6c0e05a522f4fc6f144"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$29.class",
+      "bytes": 20649,
+      "sha256": "857559392e085a183a7594b509c9f14adeab90e64a1a76ea4ab6ade8bcab064f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$3.class",
+      "bytes": 1786,
+      "sha256": "6e7b404d10b90eb1317500db7b1c2af4c508105f954567e3ce4d657b34bd57cb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$30.class",
+      "bytes": 1701,
+      "sha256": "f1be0c85b357d48a1a153382f5867ba1e9e35216261367e8999af78ab20b1cb0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$31.class",
+      "bytes": 1667,
+      "sha256": "8258c17b42b0e17cf605851d677ce417405ce9cab3ee290783f240e1df28f8eb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$32$1.class",
+      "bytes": 2342,
+      "sha256": "9a3a24cbc1de79a10212ca4009af172270dd0df7db974cb5e6afe848319e7cb1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$32.class",
+      "bytes": 11888,
+      "sha256": "b8a18625630e90d4f5ea7b1f0a541c989d6e22943ecd3affa9681418a6b2c37c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$33.class",
+      "bytes": 5728,
+      "sha256": "fccc2b90b23a94a9431f4f916eee553a8cdb90aa3189e9e55dbeef55b18d8d72"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$34.class",
+      "bytes": 3873,
+      "sha256": "1f24ad3e96e0134c0c1b977ee76c62d5da0d056ea43cd12e98b53a481475df94"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$35$1$1.class",
+      "bytes": 1442,
+      "sha256": "b80c0458559f78e3344e4030ebcf50a33a100db3fa66a00374e3061630c45826"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$35$1$2.class",
+      "bytes": 3593,
+      "sha256": "75102df2271f1ebe38e694382539c431ec0d97451f2d0f45131398000f38841a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$35$1.class",
+      "bytes": 7422,
+      "sha256": "c8da63942a35370ad2e938e205557bd2ee544a1fb96d4427b640fca5a97528da"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$35.class",
+      "bytes": 11599,
+      "sha256": "1b467b358402c4e36f056f9bc17b774fe42203019c1f312a59b3d1d807bb035f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$36.class",
+      "bytes": 1115,
+      "sha256": "c71ccc1a8c4a5de76a045aabe6665dd6ad0130a9f4e0ad6d92b920acda166c22"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$37$1.class",
+      "bytes": 1555,
+      "sha256": "a0efc4b5576fd93fa2f59efa8a038867d391aa503367fd920d4b88714fabe23f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$37.class",
+      "bytes": 8464,
+      "sha256": "e41b18a47aa3d7b16b696037b318b80e48300988fc2a8d130e85ce1d3dee7278"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$38.class",
+      "bytes": 1892,
+      "sha256": "441b269a96bc96b889e6b22efbb24ae0068b51d2a67623d8f621d0dcd104d259"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$39.class",
+      "bytes": 6301,
+      "sha256": "27f52be6a018d72be4c2f06d95f02db4062968421d69f2eb95329feacc1f5bb7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$4.class",
+      "bytes": 9528,
+      "sha256": "0ed7e46a70dff43fcd1dbda9caadd30b3e2d8bf31ddd678364fdcce62f3bd728"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$40.class",
+      "bytes": 1306,
+      "sha256": "d427e41da74e32ce046f8bdee971d4929565b0dbfd47f1bb33dff7e5020a6453"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$41.class",
+      "bytes": 2600,
+      "sha256": "c1904349b9076036533129db061c0ed7bda69731e0cfedcf1f37a4079aaba4a0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$42.class",
+      "bytes": 4861,
+      "sha256": "35ebab4a6f648b231c8eb773816f5836d90bc24b1309bf16effd42a8231e68f7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$43.class",
+      "bytes": 2323,
+      "sha256": "35da54c4426aedd43dfafbca3bd46070c166b6aedf86e35df915ff5813f0325a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$44.class",
+      "bytes": 3075,
+      "sha256": "4592004598fb31da0dd332ddfd596537b3c239113146f40116c74a1f7e6e3cf5"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$45$1.class",
+      "bytes": 1474,
+      "sha256": "db21ad88718bc74b311a211be1f0115a5142a8d1ea2cf950a38ae8d3d315122e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$45$2.class",
+      "bytes": 1816,
+      "sha256": "bec2c545c313d9d73eda6bf269dfad8af6faaff7872e11a6a1f39413ff1c89cb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$45.class",
+      "bytes": 7993,
+      "sha256": "b54a5dc3c904ab3ea7d385fcb5597e9716833558dcbf50efbc9ce91d6130b0d6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$46$1.class",
+      "bytes": 1292,
+      "sha256": "d6cb8fd6f03df5dd52c192b94014e5df083663192554687c024164375df2ccdb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$46$2.class",
+      "bytes": 1292,
+      "sha256": "30ce6a08784f89db3e73fba379f83f4b2c6ff355644a84e3de6eedb002cbaf57"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$46.class",
+      "bytes": 6584,
+      "sha256": "ac18b175c82a2d24fc9f0224df760b012266575db82e06946a1d511dbca590ba"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$47.class",
+      "bytes": 1557,
+      "sha256": "4182e3aeff934605ca393859db3958fdaebd3c4036467b71c7e2925c1359b762"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$48.class",
+      "bytes": 2212,
+      "sha256": "2c86924e8dbf9d545c15ecfc8fa17fe1b2d3be96855f45f31fb0697dfdee4305"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$49$1.class",
+      "bytes": 1951,
+      "sha256": "af429eca1e17efe983effa85d2b9fcc055b3c4f6fee2bb4b776c26b968853616"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$49.class",
+      "bytes": 7086,
+      "sha256": "fde90e88e32fd2a7fa5cc1485b81c9aa914a900ee647d499f7a97fafd918d649"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$5.class",
+      "bytes": 1056,
+      "sha256": "854f1af80d5164339d797748b584fb9d23919e76ecfeddb34475243ea06df629"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$50.class",
+      "bytes": 1442,
+      "sha256": "43788064376d66cde2ae77b2f62dc524fd75d11b95cf3e736e17e8a9949ee4f9"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$51.class",
+      "bytes": 5647,
+      "sha256": "6ed29e799357e1c593d819898b51905eba65c94e335e30711d7a82058171ce9e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$52.class",
+      "bytes": 1912,
+      "sha256": "c2f138d966d34febc8033f8237f644493223c32f06233927aeeb18a07daa3d12"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$53.class",
+      "bytes": 2713,
+      "sha256": "99f7d16706628b377f85aef444886765e1d4d3934dacecaa2a0370cc8efb33e8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$54.class",
+      "bytes": 3651,
+      "sha256": "3d3e4ae7b66d5a7dafa1b4421373557a4dbef1f7aea930177cdc849efd8c03dd"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$55.class",
+      "bytes": 2401,
+      "sha256": "22c0124191764252b45f409964305c6abcc9ba3514dbb35cd60555b23b38ce15"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$56.class",
+      "bytes": 5456,
+      "sha256": "8b385a947d281d04bc1f4e509b33549eb6ff9a5e8c172d6ea539fe1b64b49248"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$6.class",
+      "bytes": 1596,
+      "sha256": "5f99e2eca65c1cfb0391b83ffc7a93c74b4de10a4b72ae73cbbc4f31d762a15c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$7$1.class",
+      "bytes": 2440,
+      "sha256": "83a9750c131f21f5c6d3518327b2e4d10266b70116fd665314e500d4668c3c42"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$7.class",
+      "bytes": 8479,
+      "sha256": "c845a3764741e080fe2896c5feb5d1a103811458313ca6d5181877a1306adafd"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$8.class",
+      "bytes": 1585,
+      "sha256": "41ebaef873c283d8c764866dd3345027f964b1ad53bc041dd191336246957042"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$9$1.class",
+      "bytes": 5137,
+      "sha256": "841814fadeaf77dcd5e9569df5137a6a356d5130b5b11d1e473603cff6d74836"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$9.class",
+      "bytes": 1677,
+      "sha256": "d638a439d34ae0d27b03b4b9231d2d2b814f38df2877285f38b715bad7bae9cc"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ActionCallback.class",
+      "bytes": 476,
+      "sha256": "ab6ba3ad97b6ebb88e47412b3dd08d7e38434770d6b02799e3d06c145bfe50b6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ActionOutcome.class",
+      "bytes": 3181,
+      "sha256": "f7123d1f837513f349b05198f75e4d6d9e89447e09c47de84f2faf4ef1fcffa2"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ActionWork$1.class",
+      "bytes": 2459,
+      "sha256": "23786d3ba1b0ad4fb3e33523cbf4c7487d7b9aeed981991623634a828dad207d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ActionWork$2.class",
+      "bytes": 1446,
+      "sha256": "8901f9482db67ba2df6a3449b48ff3af09bb4e123f5b7e49729a297a134d5b52"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ActionWork.class",
+      "bytes": 8177,
+      "sha256": "3fe980cb0639ada3ee54a62bf51661825ce7a7e2ecee310577085312dc5efb31"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CalendarActionCallback.class",
+      "bytes": 513,
+      "sha256": "8d43c8c747e17ef44caaeca174f35d8d338392476a0ee7365a3f84e752f72294"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CalendarActionResult.class",
+      "bytes": 6061,
+      "sha256": "329b0075cc487b84e2d1713189b9d533f6417274144865c96982e7dee5cab692"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CalendarFreshCallback.class",
+      "bytes": 832,
+      "sha256": "97d9abe6a1f1e217f3576b3c9a004718a96e3ca21bbe7ccef7a6d679083a33f1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CalendarFreshObservation$1.class",
+      "bytes": 1549,
+      "sha256": "ad8028d8aa37cea8b7c438745c7e42bec3b2fb72c5e08d950e04a8cc25ec12a9"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CalendarFreshObservation$2.class",
+      "bytes": 1267,
+      "sha256": "19fa78f06b25ccdfca597fe987ee8405efb97309fc8586b683fd491228802fcf"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CalendarFreshObservation.class",
+      "bytes": 17594,
+      "sha256": "97e59277d5121b939d316cc1f36ce3dbedcefc86f465d81ad4fe4f2392e6d6aa"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CalendarFreshObserver.class",
+      "bytes": 7062,
+      "sha256": "92a3b78f74680c23fa23d2afee09cd7341273edf58603932bf2c7de675c6ebf3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CalendarInputAttempt.class",
+      "bytes": 6806,
+      "sha256": "3e74ca23e6de8a113c245fdad1d2cd5700df49f288cb155815fe56cab7157e47"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CalendarSelectionObservation.class",
+      "bytes": 4367,
+      "sha256": "1a0d322b9c32fa09af270b7d0788753e4cedb663f00a6438f7173e321655b20b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$Cancellation.class",
+      "bytes": 307,
+      "sha256": "23d2bd9420667d24ff96d7a13427d06ddbd3ab1272a7a4818b7060a452f80c6b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CaptureIdentity.class",
+      "bytes": 3833,
+      "sha256": "74b2cad2ffe0d3f8659de2008b44bdff525cc6c2b64d40c6775624a66af23d1d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CtripFormSample.class",
+      "bytes": 3211,
+      "sha256": "fc45aa4ef0b0d53b1ed32072ed1ad896b133b6483a3cf1423d0c0f708ae3780c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CtripFormSampleRead.class",
+      "bytes": 1250,
+      "sha256": "9c5584d4529a2bd53531c3f8bac81c73542942e83aade4309687be9a44cc7d2f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$CtripReadDiagnostic.class",
+      "bytes": 7654,
+      "sha256": "958b31727927317c3c448d04eb7cf22861979c338211c853fabfb97347997873"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$DiagnosticSnapshot.class",
+      "bytes": 6203,
+      "sha256": "27698085282588c6fcf21f6db762e8c4dc8a84ebe862aeccf736ec50dc0f2599"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$FailedCaptureDiagnostic.class",
+      "bytes": 11325,
+      "sha256": "9303e2a651867fb93cc12bb61a29f7cc4166203f81b7f7db72c863d63776349c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$FlightNativeCheck.class",
+      "bytes": 3277,
+      "sha256": "8e1682508ee235c36bba21bca82a84df3c8638868b6752813fb74de889ba4214"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$FlightObservationRead.class",
+      "bytes": 6117,
+      "sha256": "b734a57b448741449164114b561e64fae9142af759d46bf0b71730062622e532"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$FlightObservationSnapshot.class",
+      "bytes": 6985,
+      "sha256": "40e616ed4d1ccd7222ff25aa9c4c95620c67904bb55cf0167a9f116e7e4f875c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$FrozenObservationWindow.class",
+      "bytes": 2022,
+      "sha256": "dd2982a8ee70873abe57096d4caf656cb7aa4f3428c5d81c2e892be2a1c932a6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$Graph.class",
+      "bytes": 8779,
+      "sha256": "ffbf861ea0bff84b670840771adda23ed2ed6acd49c4be1fc25144547682dcc8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$GraphBudget.class",
+      "bytes": 606,
+      "sha256": "51dde79fbadb32a6ee4cf93baa8db74c5344c8def2f94b89c3cc8df305cb1288"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$InitialHomeChildWindowCheck.class",
+      "bytes": 7612,
+      "sha256": "523a1b36ab8c33771cebbb21cd6aefc0aa1ab49546ec55bf99d9cc83d0a00b3d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$InitialObservationRetryProof.class",
+      "bytes": 5788,
+      "sha256": "4aa0951305dea87065d53dfda3aac006dc882e2e986ff519ad1ff0a3cf3ed99f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ManualPreviewCallback.class",
+      "bytes": 567,
+      "sha256": "db834188f6dfdadad1b29c57cfc0148981d048bd90e0a4dbe4c61d6548d1cad0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ManualPreviewPublication.class",
+      "bytes": 2874,
+      "sha256": "6ba5594dea328165286addecfbeb84d7b5b8fbefa8b63b5550784eb6de08165f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeAxMode.class",
+      "bytes": 780,
+      "sha256": "3f8397ef8e606e3b4c0b7b9974f7445693d77d43f7455529245808109523ed37"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeAxProduct.class",
+      "bytes": 12097,
+      "sha256": "56b6cfea7d65735c1011c5a2304bc0d0690f40a179f09d144f2e34f19377068a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeAxPublicationDiagnostic$Timing.class",
+      "bytes": 4248,
+      "sha256": "9aaa4bc977e8951726c494845000b54a724723bf1c4fc885ec76006715927f10"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeAxPublicationDiagnostic.class",
+      "bytes": 3430,
+      "sha256": "f0861884e13ff792d2082eb09f6182f949082d82ea2dd619db91f280b8f59ded"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeAxSample.class",
+      "bytes": 4016,
+      "sha256": "d76494931629ded352dfed353779a67b395bf4ba1ef6967ab012cba157a23f5c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeAxSamplePair.class",
+      "bytes": 973,
+      "sha256": "7b7f8683bea84f22f923e8c36997ab139b925bd00f9adc6b2b986b652030e6c4"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeAxSampleRead.class",
+      "bytes": 1017,
+      "sha256": "7b33ae193b2f8cf881b74ee8fc394206069382ee9fe0390ca82eb47022a85701"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeObservationRetryProof.class",
+      "bytes": 6123,
+      "sha256": "9f379b5bae436ffaf9e9af60b4db9cc71956534700db4056adfa6e60e1b3b74c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeReadIdentity.class",
+      "bytes": 2465,
+      "sha256": "63301f54a74f429ac9ae9b9ab9cfee02c2ea39142f4521deba4f6a50fd38da87"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeRegionCheck.class",
+      "bytes": 3388,
+      "sha256": "5f4091b271b80c49ef9f2a4d5f39b506edd363f34cbcda4d3af6a5fff0d82f70"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeResampleSeed.class",
+      "bytes": 2567,
+      "sha256": "901b33c6470fb5a7abe1cd6bdd9e882ed005589c9c15ce054c09b6d0c965f941"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchCapturedLabels$1.class",
+      "bytes": 4828,
+      "sha256": "c7b9af5ec03f2c7696f76796d8ee02cdf02a95300d26f77bf9a5eb2837f7e575"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchCapturedLabels.class",
+      "bytes": 5181,
+      "sha256": "898a5f56ee7ac9935b96139042c0224cb35fd04dd886a4fe6a05ce3e86bc1dc0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchFinalCensusChanged.class",
+      "bytes": 1244,
+      "sha256": "a32dc2977d09e5da98b4442879ca081f2fb2b7412603960cd053a984d8ac9822"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchFinalCensusResampleProof$Boundary.class",
+      "bytes": 1709,
+      "sha256": "9a4991d0d044b106d921e6585ed619f069b3dc31f28d24a141af88b36a4efed3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchFinalCensusResampleProof.class",
+      "bytes": 12089,
+      "sha256": "20787124ffd5bd4ba835dc9384a157ebfebf940abb1a1b359c9538dd7c42ce01"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchFinalTargetCensus.class",
+      "bytes": 7790,
+      "sha256": "18b23c4e241c8d055dce626697dea5fe8af3c2eca22b27b33833bd02c7fa2a48"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchFinalTargetRequired.class",
+      "bytes": 2412,
+      "sha256": "aa878952e89346c91aedd08aa8fd83b75b6e12b612ff7dde6b1a3c8cdd2fc0dd"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchGraphBudget.class",
+      "bytes": 625,
+      "sha256": "d91cfa2b3fe3545fad479acfa33322f84457f4d110a514e8d389ddb2eec43e37"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchGraphReadTrace.class",
+      "bytes": 4054,
+      "sha256": "988ab117251756bbe907172a88293c0c99200743d6bd394bf06d6db388c37f9d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchIncompleteCensusChanged.class",
+      "bytes": 4311,
+      "sha256": "fff131ddd00850de19a86ad5612130aa89917e66e4e987abec49448198473570"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchLabelFact.class",
+      "bytes": 2133,
+      "sha256": "31e7e7509eb93a1cb8f48cae01c4e7f75e6085b8c3090da0e8acdd18b0d005f3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchLoadingTransition.class",
+      "bytes": 599,
+      "sha256": "0c1335516974df7ac9a9b48cd9a8700c4152f41458aa977500ac2623e1c24c42"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchNoEffectReplanProof.class",
+      "bytes": 13850,
+      "sha256": "85d2b22433ad3b5ca63866e7a29c17eaa572f69ae5f944a204b6c090b9453fd9"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchPair.class",
+      "bytes": 785,
+      "sha256": "75769fde8d403c5fdb7e966a545e77e85fbba7b8f77c73781e854dcc2c7c2cd5"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchPublicationTrace.class",
+      "bytes": 4323,
+      "sha256": "d7149a841580d87d54535153dfdb2482a9847773d55d9be544fbe19fc290fbaf"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchReadRetryProof.class",
+      "bytes": 7317,
+      "sha256": "50e887345f750ffc60e93b86c1ca863bb6aafa9ec48cd4ec5e037b865779d8bc"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchReplacementTargetProof.class",
+      "bytes": 13209,
+      "sha256": "3415cb6f4d8cb04c1b38a20346af8567d1ce37151f7706e410ae674121990bc3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchRequest.class",
+      "bytes": 7193,
+      "sha256": "30c21bfab85431add673f2400fef21b559450a93029ed1c050812f89282f5fd3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchSample.class",
+      "bytes": 2056,
+      "sha256": "11e16e8ce635f4c0366530c628ec75466c5bdc44de3193a7850c39d9edf92035"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchSamplingAnchor.class",
+      "bytes": 3307,
+      "sha256": "51c8c7eeeebe1bb81016af8c777940482ac37d749f77d06afaa9a9e4a87d8d14"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchSamplingExhausted.class",
+      "bytes": 1298,
+      "sha256": "2de2328911881c018abb6b47ff83a389af3f8c193e051b820228f41c350a5e61"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NativeSearchSamplingExhaustionProof.class",
+      "bytes": 12740,
+      "sha256": "f3b8c4e7870609a8e1791f5eb4ec0787aef64f8e172808ff70c2931669d147ae"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NoActiveWindow.class",
+      "bytes": 505,
+      "sha256": "8b295526890af6725ad3841b98ea9d4e21bc78a43702a508e5ae867a43a87bf0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$NodeRef.class",
+      "bytes": 3404,
+      "sha256": "532771f8091b0f810c848f18792299ad35d2c645a2e64fd231464b695fb202dc"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ObservationAbandoned.class",
+      "bytes": 543,
+      "sha256": "e2ddb15a96b232b30d10335a7f441be1fbed47d1f91b56fe5d939efe02bd234f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ObservationCallback.class",
+      "bytes": 1903,
+      "sha256": "3ca652088ff5a2d1fdb24934875550ac759533759a8f5d5fae3389a806ac7c7a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ObservationEventWatermark.class",
+      "bytes": 932,
+      "sha256": "ffbf8b434a92bd7f7e9afe93d31d1761189efea6e493995af4fb0eb4c012ebf4"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ObservationPairSeal.class",
+      "bytes": 1258,
+      "sha256": "85dc8c441efe0b5e2d89e8ae523fef9f38cfe21bb0550cd533e55cc7c8c93208"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ObservationProduct.class",
+      "bytes": 11061,
+      "sha256": "f4fe08b1f96169aaf4a7daf9996d3bd1d643ec05ea6fd1fa15aba49e089ab4a3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ObservationRequest.class",
+      "bytes": 22755,
+      "sha256": "709df5ac2d2dfd50e7a4953af17d343d28ecebd6918295f7802cfe881d2a0e72"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$PostEffectAxWindowCheck.class",
+      "bytes": 6720,
+      "sha256": "5bdcf2e9369ee13462d2f68148c6e5a7fe95af690cfa7bfdcd05b016ee0a82ae"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$PostEffectChildDiagnostic.class",
+      "bytes": 3130,
+      "sha256": "e182c50149b811dfa34f17af569c54f80a74d23b2c41d30193ecd4dac8538b87"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$PostEffectChildWindowCheck.class",
+      "bytes": 6108,
+      "sha256": "484bb65d9881aa2456b7b4bd6253d7dd01c90b944801885403162369a02ee135"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$PostEffectObservationRetryProof.class",
+      "bytes": 8758,
+      "sha256": "9998403b3b13507ed9dee7583287237d244599bf52331d138d3a159ae7aed9c8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$PostEffectSamplingRetry.class",
+      "bytes": 14222,
+      "sha256": "13840be35da6ba4479a8fee1f9cbe9bde1f132dfb85adad23913ce74690d5755"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$PrivateCensusSnapshot.class",
+      "bytes": 2173,
+      "sha256": "e96ab6c3a4c4d93db6e829e472d1220ab894f495454c063844f681657d62f926"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$ProfileOwnershipViolation.class",
+      "bytes": 596,
+      "sha256": "d9b5c9c682188cea8eb0705ae112303d176d4c9445d56dfdf80381ef9c0e033f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$QueryGraphBudget.class",
+      "bytes": 1542,
+      "sha256": "d64a095c38616081d7a64e990e2932e0232331de12d2d2f59b829c9cfeb79261"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$SearchActionWork$1.class",
+      "bytes": 1716,
+      "sha256": "c56b8623efd42bbe299ae1aece2a43f989f037d3c48b0c411ae7e62c83b9fd3e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$SearchActionWork$2.class",
+      "bytes": 1594,
+      "sha256": "1403bdbbc39aefbbb76b86301b4545f0032babbe9578d21ffc59c0bc725849c6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$SearchActionWork$3.class",
+      "bytes": 1037,
+      "sha256": "463bd24fa4b49287cd1cc1cee339fefc9f9607b51e7693ac27418b669f2c9742"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$SearchActionWork.class",
+      "bytes": 38316,
+      "sha256": "151d331ae504f14b700b958f877ee45ef71b3b0fca47ed8b16365da7c600f82c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$SearchEvents.class",
+      "bytes": 1233,
+      "sha256": "a77b882c04ad40d2769754e2a73dcd4090a8d096897aef6530c14a3cde9e949b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$StaleObservation$AxReadFailure.class",
+      "bytes": 1734,
+      "sha256": "aea5ab1fcb07e159d4a6261a14be7b94f7c063a97840dd5716987ff47c98041f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService$StaleObservation.class",
+      "bytes": 1767,
+      "sha256": "18721f1b44d6b3bab077830cee03f8783d255a9c267dc9ea4ec1de0fad3eb903"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/HeptaAccessibilityService.class",
+      "bytes": 490612,
+      "sha256": "bb0fd7693b29e966e784c30dc6f9cd81f3caa526013af1bc0ff5c1c8325c4450"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$1.class",
+      "bytes": 1975,
+      "sha256": "a34fdf169ad0ab3f46d4512f05c6b7e4a0da1ef7a1c49f22725da8b14faec9d8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$10.class",
+      "bytes": 3198,
+      "sha256": "202a5b0f50e4f422c0ba4963e43481408205a31bb3137119f081f52102e0d805"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$11.class",
+      "bytes": 1353,
+      "sha256": "227821c73fe9ecb7fdaebd259c12e9914725d8c74b0a108d93ba3ebf69b4a989"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$12.class",
+      "bytes": 1808,
+      "sha256": "bd3c0ac11e2132e82c8563093d2691cf62f2e800b28e993caa1876b87cfd316f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$13.class",
+      "bytes": 1545,
+      "sha256": "17f484f7d08c7cf1e673d6048d210d84c27a1acef1e04cbdb3c1ab8c5debcfe8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$14.class",
+      "bytes": 2232,
+      "sha256": "e71ef4acfbd028de6e324c2cbac093a176117828d064a624d77771c21ad9068d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$15.class",
+      "bytes": 2089,
+      "sha256": "c6b3943975fe7ce502c5f5e353d307a071b7162ff92c7caa45153635c27d49ac"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$16.class",
+      "bytes": 17820,
+      "sha256": "b36059ddc7e85052639382a309eaa0b5ca69efe2312d187265c200c227ee4f55"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$17.class",
+      "bytes": 1720,
+      "sha256": "91d39a71a88495d1eb4b18eabf24dca754ee703ecb58e21ab5e9cd9daf532ece"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$18.class",
+      "bytes": 3426,
+      "sha256": "33f03eea8860e99c221765799335bef45869cd77172613787987946761d59496"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$19.class",
+      "bytes": 1510,
+      "sha256": "57310150cc38f34029dc29ba8fdf722e4f9d8819434ca6e61a8e73b25350e4b3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$2.class",
+      "bytes": 1028,
+      "sha256": "6e87fff06dd8b9967dbe199903cd1fbf22e258b29f40fa85eb69339301f51f2f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$20.class",
+      "bytes": 2223,
+      "sha256": "e69f8b5384cfb956740309f1b7e5f9fe864ef22799729c9e3001c54c868647bb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$21.class",
+      "bytes": 1353,
+      "sha256": "ed68bed2643791a45a0f432d4f49e838238dddfa2d0b4795fef87d8cd5ebef27"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$22.class",
+      "bytes": 2247,
+      "sha256": "93a5b60165bffce801321bd71fc8b274598417d0cc76505ef5a9cebb86c60900"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$23.class",
+      "bytes": 3872,
+      "sha256": "fd75cbdb02b21281e9f70c0bdc5ad1da375ae0d53fdefdfb29c3cefca0269c59"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$24.class",
+      "bytes": 1437,
+      "sha256": "da4c7a5d9a5d550b3371f0b6ad109afddd61cb767471a0ef74443b49c1647d8f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$25.class",
+      "bytes": 2454,
+      "sha256": "bf9124dbef70a63734cea19abed5704ebb08d79c2d2f1c897fb2fd53429c592b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$26.class",
+      "bytes": 1437,
+      "sha256": "41cc4008c823463d84107a91f9bec789108f324e639899891d7562f2b6a33a20"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$27.class",
+      "bytes": 1437,
+      "sha256": "485392e298d9c3adf05b5484efb7dfeb5ab22032cf430942948fa068c1e07d9f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$28$1.class",
+      "bytes": 1173,
+      "sha256": "5f7dae782102693f7e171a6c28fdfbb50e9fef972501e9ca6adfdd9947fb16f6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$28.class",
+      "bytes": 1792,
+      "sha256": "2807f5819f39dc234027ad33bd2842706a2b184ea6225204a3252dce87dc0206"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$29.class",
+      "bytes": 1513,
+      "sha256": "195cdb59b11bf8f5432963bd108840ad26b9965d007822108a950110bb66c61c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$3.class",
+      "bytes": 1718,
+      "sha256": "faac30ec4b77ea86b1e941949996a22813e197d19784a59b57602eb56e67f654"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$30.class",
+      "bytes": 1981,
+      "sha256": "6789afc007531f665e17084035d7da7061abf603d8424b24350864f26443f5db"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$31.class",
+      "bytes": 1340,
+      "sha256": "643774f327b69c85b66521fcc3448152c51d33f62fa359f986776f21bd6218b1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$32.class",
+      "bytes": 1724,
+      "sha256": "068b203e5c21367e8cb575bdcec5801fa3f46bc23a1b45b38efb1effe552907a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$33.class",
+      "bytes": 2848,
+      "sha256": "bb8a9e03aade6fd4190896bdd5d4ca093f1a10c40b4322da3f02a0bd3d1dc10c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$34.class",
+      "bytes": 1666,
+      "sha256": "e7146501ad41da211211aecd198c0dcbe5d5eec9dd00c09dc8b2d60dd9d1b5d6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$35.class",
+      "bytes": 2297,
+      "sha256": "6ef38b3a039894f9422689ede031bc9a023dc98fd1684ad3bde76140216ab4ca"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$36.class",
+      "bytes": 3444,
+      "sha256": "ea4cbd0c23e228706cb402ed06ae17fb4e388c10cd3391866e6ef19ca212fb20"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$37.class",
+      "bytes": 1594,
+      "sha256": "1b9bdd2a4ae85e86a984627d6c03cf6ded082b09ed8a8115f8332cd32ee120c6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$38.class",
+      "bytes": 2156,
+      "sha256": "8ae0c4af16a4dffaacefd0102b38c41362417fad6e15ee89e2451601fac0d240"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$39.class",
+      "bytes": 1928,
+      "sha256": "f06259813c4df6068bdcbafc62e074bdae09de24eaa917b1f82536b927a982e4"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$4.class",
+      "bytes": 1331,
+      "sha256": "21c921b92280163f8bed7beba4141a415752f61896575cbfce93caffa62bcc05"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$40.class",
+      "bytes": 1770,
+      "sha256": "aa91fb8b04e8a33dda1021165945b4e32e83e368600c2dceb9be97e8abea4af0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$41.class",
+      "bytes": 7122,
+      "sha256": "db067b1a38fbe0eba879eaa0bfd679611cc705484d514a6c3ccc184aa4dfa91d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$42.class",
+      "bytes": 3684,
+      "sha256": "b2d6f6dd4904fe58a2b2bf7ee2e70b56fde06667ae69b0a00ab61cca1a5477cb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$43.class",
+      "bytes": 1676,
+      "sha256": "9bcdbaf453fb699cc46f4ed9e220cd2cf0a7b720b163ab8115a3ffcba8f92361"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$44.class",
+      "bytes": 2043,
+      "sha256": "a0e797c6dc698c2888e59ab960a206a6bc03dead1a37ea7c6c9dd15319400d22"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$45.class",
+      "bytes": 2976,
+      "sha256": "a014047a4d80929763e10381c77793803b1df1192ececb5da9520cfab49838a8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$5.class",
+      "bytes": 1625,
+      "sha256": "4a654029886f97a6575d5d17d1279608af6d29ba9e5d5d0210e9cd08c7817189"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$6.class",
+      "bytes": 2226,
+      "sha256": "529a55385284daeaa1df6590c93b65f83da5bb6875f9441a473733290eed7630"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$7.class",
+      "bytes": 2248,
+      "sha256": "2b6a9b2ca765b1bfa0ad37abc977d2203ff2ae4e8da6a095be596e02e44f53ef"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$8.class",
+      "bytes": 1801,
+      "sha256": "a3c1a73a6bc09c94d13c4707b0bbdbabf7902dc3e4db00537a025dec19d8f332"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$9.class",
+      "bytes": 1352,
+      "sha256": "d9c6d5899b850e0029f8c7297f3dabfc48c3be377bb4c5a825891c886489de84"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$CalendarFreshWait.class",
+      "bytes": 1165,
+      "sha256": "3d80422f1e35b5918cb696498401b578ce9f5eadd63ab5aecf0bd38d0c3e175e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$CalendarPhaseTiming.class",
+      "bytes": 5730,
+      "sha256": "c53eab080182e9f1dee408296fbd6bb76619d24d0aaa70fb8850a1726e76acfe"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$CalendarRound.class",
+      "bytes": 921,
+      "sha256": "ecae8753dbb9c6243c8c0f0c72814cc4e2416be8a31c42dc0f16962628603c1b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$CleanupUnknown.class",
+      "bytes": 444,
+      "sha256": "4716497273a3dad04a194eed6b860428605839c2e0fc3d71c0890f83f9f9cde8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$FailedCensusDiagnostic.class",
+      "bytes": 2151,
+      "sha256": "dcb78fc8782da333a11686fceb54d898ed80d615e685e8cee3c76d8737ea16eb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$InitialNativeObservation.class",
+      "bytes": 2099,
+      "sha256": "087fadfbd7709f7c7b9ebfa9fe5182d934f0e6d17d6917987cd3b49a70229ec3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$InitialNativeObservationFailure.class",
+      "bytes": 1071,
+      "sha256": "a912b425f9bb93a3ca744fc0c0bc719b4fdef66d08e9a2806605df3d24f45fd3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$InitialNativeObservationWindow.class",
+      "bytes": 7044,
+      "sha256": "7d733f961110be962bc20cdbdca17af08de203d498f22eb62e534b1a420c868c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$Listener.class",
+      "bytes": 469,
+      "sha256": "e827b983d6777129d34c5284dbe13359f242d619dbb1ab5726fa5af5014ca6c6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$ModelAnswer.class",
+      "bytes": 476,
+      "sha256": "396c5518b344abc2ba4989aac4371e686449219a043e6809f400869e0d0e7b22"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NativeObservationTransientFailure.class",
+      "bytes": 1070,
+      "sha256": "06276e9a6eb3848e58ed63b33cb17f14abd29be1dde3ea9e70af16fd61395670"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NativeSearchActionReply.class",
+      "bytes": 1232,
+      "sha256": "16e0bee5cf0cb5a0d372ccac530226e0d05cf237f037fd54d77624b8938307af"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NativeSearchChainResult.class",
+      "bytes": 490,
+      "sha256": "f09af53b51a811c0f51a57c521f911e37dd7eaba1b7a922a8848ed30e3ad2d8b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NativeSearchImageModalReadFailure.class",
+      "bytes": 947,
+      "sha256": "625000cafd3aadbbbd242dad58a26cd4066deff34d4b2d7c65a4069fa40ae649"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NativeSearchLoadingReadFailure.class",
+      "bytes": 1076,
+      "sha256": "14c5806959694e5cce2988ef5cef25cdd09cf5b68c7341e68e14688696b45fda"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NativeSearchNoEffectReplanRequired.class",
+      "bytes": 1655,
+      "sha256": "5e8c1298bb48e5b89fc86f458945932dd2a10af943c49fea0a2c1d76f93a8931"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NativeSearchSamplingReadFailure.class",
+      "bytes": 1112,
+      "sha256": "d25a1471a484291750168f7f9f2315be130062fc8fd3fa45ecc7a7891daebb14"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NotesCreateFresh.class",
+      "bytes": 11447,
+      "sha256": "f5b56c5f05027cf1d89415fb6af5de7624845f08615202168d6789d1307dc323"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NotesEditorReadinessOutcome.class",
+      "bytes": 1423,
+      "sha256": "a985ca25f7b68da8c49eef573b8ddc20d6dbe121d980c0d9d0098389ef73c99e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$NotesWorkflowOutcome.class",
+      "bytes": 710,
+      "sha256": "23670510c9b21ce4645d00c9e6ba88dfcb73d787f5b1506f9b7a401dc1d2b2f6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$OutcomeExplanation.class",
+      "bytes": 18781,
+      "sha256": "7dac9bf00c00d1ef466eb0490474e5b7c53d090e59a73ed9f7f88f8df34d9e79"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$PostEffectNativeObservation.class",
+      "bytes": 1794,
+      "sha256": "84dfe60deb58a8ac5e9bb3e21c09954632240cf50516b6626c0d45e6ecd737f1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$PostEffectNativeObservationFailure.class",
+      "bytes": 1100,
+      "sha256": "d2081b536be62eccf64f51fb690f9d81f696f827a724f8966dfc8a1093bb80d3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$PromptFrame.class",
+      "bytes": 10837,
+      "sha256": "2738848e106edb2c5531ca1161453138b8cb814d7e8df5b6c8b4877693d8e13a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$Stopped.class",
+      "bytes": 489,
+      "sha256": "b5eb47f17e477a58d54da6cc400101e393a564df55291dd1901421b76f88c19a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController$TaskResult.class",
+      "bytes": 2727,
+      "sha256": "add0a9c4737834a882f386f051891e3d88c19dca3cf4c40962bdacec219a359a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/LocalTaskController.class",
+      "bytes": 359602,
+      "sha256": "6055c7e9852ac3c708ab56a47d7f05a63de391cbf6357a49ef5dc5aeb4f824bb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck$1.class",
+      "bytes": 4099,
+      "sha256": "1790964eca02275345abb52c02e6632c2c2ed5dc7281391eda2511b4493f6160"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck$2.class",
+      "bytes": 1198,
+      "sha256": "8bf1fb6a5738205eb67708135dec99ef562f5bd90e7ecc0cf740be6dc8179238"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck$CtripFormRegion.class",
+      "bytes": 969,
+      "sha256": "4671dc238e42d247c30bbe551965206987d4e815bc517bcf322f4094b5d4a4ba"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck$CurrentnessChanged.class",
+      "bytes": 1079,
+      "sha256": "115ec65a562dba1263dc0d7b76f4f4547f70c6bc7d50c53274fac4e44f144b93"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck$CurrentnessReason.class",
+      "bytes": 1374,
+      "sha256": "185211a4588827291d3bbda5aa477b461e9fb100ff1f0cd0c1707428101141e7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck$Intent.class",
+      "bytes": 4500,
+      "sha256": "c22a6f0a46dd260f50469461b15dd1d5dd04b8d3ef187225199938094358cc32"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck$Node.class",
+      "bytes": 3834,
+      "sha256": "86e6ac99199bf8d715f4d908f12a7b4d4906733474cca497278ad40dccda8e04"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck$Scope.class",
+      "bytes": 1866,
+      "sha256": "5df1409822eacdd5eb059e99a6a2fd14c2b20cfcb22c63dc5c80d9b54032734a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck$Snapshot.class",
+      "bytes": 5662,
+      "sha256": "2588f9250fc79ae982544145cf7f0dd2c15dd574ea7196c872c1f07161db52e8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeActionSnapshotCheck.class",
+      "bytes": 76083,
+      "sha256": "77bccb0df23ee6fc2f32f5140aa3be72344f85efaaeb5ab375763bc74a6c96f2"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppDomain.class",
+      "bytes": 27249,
+      "sha256": "62dd46fd7cc092b29bceab7f38d7e361bd13e35cda81f386d119b9dcb1dcead1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$1.class",
+      "bytes": 254,
+      "sha256": "1cda1a88ad191117e110fbebe8eb8e374003221c70e409d8a99b71e2afdf29b7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$ActionGuard$EnteredAwaitReceipt.class",
+      "bytes": 1084,
+      "sha256": "4519b947215d458931259e37b8bfa7a0b6d82935dc965e0f8fce184116cd707e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$ActionGuard$UnenteredAwaitReceipt.class",
+      "bytes": 1088,
+      "sha256": "2bdcd9b1ab399e284a2ab0d7182855b5db59b6b9f00d7f8c181274264387bef7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$ActionGuard.class",
+      "bytes": 16583,
+      "sha256": "24acbfcb5f938c474e38f8adaa9278766bec0f548946b85258b97fcf25c57e60"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$Attempt.class",
+      "bytes": 4259,
+      "sha256": "ceae4f53f711add63a0663c3b6ecfb08b5af6c40091dd1244689105b14e34cf9"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarBackAwait.class",
+      "bytes": 5773,
+      "sha256": "c566ba7699c71f883265e1029e80db31c5779facdd9b3f59d5ebcbb1c57e90d0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarBackReadPermit.class",
+      "bytes": 5295,
+      "sha256": "32f2ebe979d26cf8ee743ea3334ca42cf006a6228e11afccb4f2c5a73b52189b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarFreshRead.class",
+      "bytes": 15251,
+      "sha256": "a19a1bd2f787da42caa8936534039818db0eabd8ff9f261dd6dc13e2ba1d8bac"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarModelArrival.class",
+      "bytes": 1030,
+      "sha256": "4dc5c962f64cbe8101f16afed73d4c0559d23db0cf7c67ed21b2eb8aa99bc93c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarModelRequest.class",
+      "bytes": 8734,
+      "sha256": "a64d0a6d373de46eee7c02c6f50877d46625ef9017d91c5942aa5ac8866a134d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarModelSignal.class",
+      "bytes": 345,
+      "sha256": "2253d90f061aa53979426572c0595c711d79336636ed3cfce3c1ddb90747c3be"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarOffer$1.class",
+      "bytes": 3876,
+      "sha256": "1f952f70cec65a1e41e425887423f3b7584940fc0331c18ef12ee6a8bce50ff4"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarOffer.class",
+      "bytes": 14099,
+      "sha256": "dd83f78da5b2d01d3057a7defff84d9c03e80b5fdc7fb9175a63b84f0acd4582"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarPermit.class",
+      "bytes": 23287,
+      "sha256": "7b866bc359b97c2d7add9cc60eaccf397a616b5222848b9bae40312f04c7deaf"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$CalendarSelectionEvidence.class",
+      "bytes": 2012,
+      "sha256": "125de64594fc9bba3606b96f984b8402b0b5e6b61656e4e8d09eeb8b96f0fef4"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$InstalledVerifier.class",
+      "bytes": 333,
+      "sha256": "19c69b24ca68330977cada03f65cbfb8a7245e7a1851646845bdfe858c4cebef"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$Journal.class",
+      "bytes": 442,
+      "sha256": "21450d739386945b27455a770cd2962e315347ba03866edc4dc1bc3e29c77aff"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$ManualFixture.class",
+      "bytes": 5393,
+      "sha256": "6a679cb5f608191be35c564e0713dc4412f684047724c0d886d3326808a12658"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$PendingObservation.class",
+      "bytes": 4373,
+      "sha256": "603584ea4d19b92339bea67d9ed82ff0d17f387fbd9e37fd150b05c9301760fd"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$PostActionReadAccess.class",
+      "bytes": 955,
+      "sha256": "f82a8a50e541fb6bb96a3d6f4161de07fb58a2bc6fa096d7018625fc8df6d854"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$PostEffectReadPermit.class",
+      "bytes": 4975,
+      "sha256": "da311c2e7b8a3827cd485255fd3e49ddf0ad9d8e16570e2c59f843bf5bd2b233"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$ProductTypeReadAccess.class",
+      "bytes": 5887,
+      "sha256": "a8dcc0bd890a9ffdec85b461e543cee9c2c3dad2004aac06d34c147e2b000924"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$ReadRecoveryPermit.class",
+      "bytes": 3250,
+      "sha256": "5248a556123c88b1141d22d4ade462e4a87cb389c0eb0de1fb59d21a9b69326a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession$SuccessClaim.class",
+      "bytes": 1717,
+      "sha256": "2ed351758aa081f5dd9caa830930ea54c8555713706950190437291f8ce95922"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAppSession.class",
+      "bytes": 133696,
+      "sha256": "2569edee78d20299911e6bbc55063a646694963df7579240e41c72bdc4ede9bd"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAxPublicationCensus$OwnedFile.class",
+      "bytes": 442,
+      "sha256": "936edff87c08dca5eac7984a10a6c9273f77457a1a709fba46ca01cb8b70185c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAxPublicationCensus$Storage.class",
+      "bytes": 513,
+      "sha256": "2b717e00eb91df02c2123095f7c66db72d3c36e40ed086995a22f5e6fecc1bb0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAxPublicationCensus.class",
+      "bytes": 5795,
+      "sha256": "6f87cd99eb01cc6b9396185abbe4bee624b0deb86ae85c7c3ea5f58f9690258b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAxPublicationStorage$Owned.class",
+      "bytes": 3817,
+      "sha256": "0fcb9dcaa187593daa05d0395c4cf94dd8da61cb31a3361d1d556024acd1fbb1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeAxPublicationStorage.class",
+      "bytes": 4391,
+      "sha256": "62ee7abdbadb50b4dacb84632fb0e7967e1650f6c3cfdac21cdda75716e03e6b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol$1.class",
+      "bytes": 302,
+      "sha256": "236914d718bd5a4751d6638f103e0908620e93cb885415bf715df3a6db60afd5"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol$Confirmation.class",
+      "bytes": 1984,
+      "sha256": "5ef3c334ab0c2b6ca57bfe560b12f382116a54ee00f6d62f073d131d8da50596"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol$Frame.class",
+      "bytes": 2225,
+      "sha256": "cc8c527be9d75f57a6eab093608beed8229b6cca4fca19b6134ef5fed50e1964"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol$NavigationRoute.class",
+      "bytes": 1474,
+      "sha256": "80258eb43d09e8532a97ef6cdd07ff746029d546544e117a66a921886999b6e0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol$Offer.class",
+      "bytes": 3130,
+      "sha256": "37db6c062db9a589f2d26b53bf779b0c361728f7ed4959202ee7497531f3a01a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol$Owner.class",
+      "bytes": 3136,
+      "sha256": "6c481f4fbd8f6807706a1513e1af84007665dc087eb4865a50863744b766ae8c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol$Phase.class",
+      "bytes": 1598,
+      "sha256": "df62bdc84b3503763227cb3d539b7d2de84e69152656c98d94fbdcef1bc3ab2f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol$Sku.class",
+      "bytes": 2106,
+      "sha256": "e2fb93eeec1b9a6edc106e6d941ec1c61cfabddc8c81ad320f8d10e2c2a8e975"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol$Target.class",
+      "bytes": 1755,
+      "sha256": "5c84f1cb02505aa64f7b2825c15a02483b029b072f5fbbb1eeef5d3a5033db75"
+    },
+    {
+      "path": "/Users/qianqi/hepta-order-preview119-publication-c-entry-e57dd0181fd1-20261203-r6/classes/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.class",
+      "bytes": 18168,
+      "sha256": "24dcaa0e37db8173911767d607771725752edb2d2fb60d2fcfd0285e9f196b0a"
+    }
+  ]
+}

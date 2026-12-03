@@ -1,0 +1,32 @@
+{
+  "archive": {
+    "bytes": 30727906,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/COMPLETE-SOURCE119.zip",
+    "sha256": "1df675a074c2048929715b046e55a1b3f533a6942352138b1d054d4218dc056a"
+  },
+  "baseline118_unchanged": true,
+  "changed_complete_java_files": 8,
+  "changed_manifest_files": 1,
+  "deployment_ready": false,
+  "installed_on_phone": false,
+  "java_source_files": 261,
+  "new_full_sdk_built": false,
+  "passed": true,
+  "phone_operations": 0,
+  "production_inputs": 900,
+  "real_page_contract_qualified": false,
+  "schema": "hepta.candidate119.complete-source-preparation.v1",
+  "signed_apk_built": false,
+  "source_files": 3867,
+  "source_freeze": {
+    "bytes": 4518,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/SOURCE119-FREEZE.json",
+    "sha256": "49f21b7766cc3fa01a9d3b7487d7bb0f013414debb382f53ef4aadced715a7b0"
+  },
+  "source_manifest": {
+    "bytes": 948122,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json",
+    "sha256": "109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf"
+  },
+  "source_tree_sha256": "da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c"
+}

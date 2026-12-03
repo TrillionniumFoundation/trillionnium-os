@@ -1,0 +1,40 @@
+{
+  "android_ports": [],
+  "application_class_count": 1263,
+  "archive": {
+    "bytes": 4142463,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/COMPLETE-SDK119.zip",
+    "sha256": "75b3be1ff82bcfb5fe22d2373814bae5570680a44f6513ce38fd9c0d5e650241"
+  },
+  "business_verified": false,
+  "class_inventory": {
+    "bytes": 288155,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/SDK-CLASS-INVENTORY.json",
+    "sha256": "581c50e938a398c99f16e4307d1d7bfce2b536c8953d736000ab8970fc3c8a9d"
+  },
+  "compiler_result": {
+    "bytes": 1767947,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/COMPILE-RESULT.json",
+    "sha256": "2c0d037ee9573a1251c2812ccbb786f7ca565db5af862d16f121f8103a81707c"
+  },
+  "current_phone_admission_granted": false,
+  "dex_built": false,
+  "installed_on_phone": false,
+  "jar": {
+    "bytes": 3647645,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar",
+    "sha256": "432aa106b049ec40b37a7aeebe551cc2f8cabdffdf602b427a33f3b9cc16cb73"
+  },
+  "java_source_count": 261,
+  "passed": true,
+  "phone_operations": 0,
+  "production_overlays": [],
+  "schema": "hepta.actual119.complete-sdk-import.v1",
+  "signed_apk_built": false,
+  "source_manifest": {
+    "bytes": 948122,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json",
+    "sha256": "109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf"
+  },
+  "source_tree_sha256": "da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c"
+}

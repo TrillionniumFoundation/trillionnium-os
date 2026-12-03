@@ -1,0 +1,23 @@
+{
+  "cases": 25,
+  "failure": null,
+  "inputs": {
+    "cache": {
+      "bytes": 23163,
+      "sha256": "85a18133c4cdec6f9ea3d162fec38c4ff063fd7b07d2029d0512c020dd26f54e"
+    },
+    "tests": {
+      "bytes": 14046,
+      "sha256": "06deb9d2046293df287b45f6244e2f8ca4c86cf7124661843401b97e4251f385"
+    }
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "schema": "hepta.complete-read-replay-actual-ai-host.v1",
+  "stdout": {
+    "bytes": 1855,
+    "path": "/home/qq/hepta-loader118-cache-tests-e57dd0181fd1-20261203-r4/stdout.json",
+    "sha256": "20b5e3843bb386827238b873c212e58aa4e7321db4f995e70e2a94d1ff5a7376"
+  }
+}

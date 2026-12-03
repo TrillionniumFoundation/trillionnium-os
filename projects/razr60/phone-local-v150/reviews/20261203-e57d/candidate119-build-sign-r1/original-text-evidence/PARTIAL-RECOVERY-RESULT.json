@@ -1,0 +1,277 @@
+{
+  "complete_package_verified": false,
+  "copied_members": [
+    {
+      "category": "assets",
+      "destination": {
+        "bytes": 1780590,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/assets/hepta-ppocr6-tiny/det/inference.onnx",
+        "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "assets/hepta-ppocr6-tiny/det/inference.onnx"
+      }
+    },
+    {
+      "category": "assets",
+      "destination": {
+        "bytes": 4462639,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/assets/hepta-ppocr6-tiny/rec/inference.onnx",
+        "sha256": "9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "assets/hepta-ppocr6-tiny/rec/inference.onnx"
+      }
+    },
+    {
+      "category": "assets",
+      "destination": {
+        "bytes": 55571,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/assets/hepta-ppocr6-tiny/rec/inference.yml",
+        "sha256": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "assets/hepta-ppocr6-tiny/rec/inference.yml"
+      }
+    },
+    {
+      "category": "native_libraries",
+      "destination": {
+        "bytes": 17908496,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/native/arm64-v8a/libonnxruntime.so",
+        "sha256": "11ef853b751532dc827bd7799f557f9495e2ee7523b9b355753fc0344576bd5e"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "lib/arm64-v8a/libonnxruntime.so"
+      }
+    },
+    {
+      "category": "native_libraries",
+      "destination": {
+        "bytes": 100632,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/native/arm64-v8a/libonnxruntime4j_jni.so",
+        "sha256": "f657216254a2f88fcbd89c5e73a2f7ae5a8145d092f8700951aedba8e4a60ef2"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "lib/arm64-v8a/libonnxruntime4j_jni.so"
+      }
+    },
+    {
+      "category": "native_libraries",
+      "destination": {
+        "bytes": 6448864,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/native/arm64-v8a/libopencv_java4.so",
+        "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "lib/arm64-v8a/libopencv_java4.so"
+      }
+    },
+    {
+      "category": "java_resources",
+      "destination": {
+        "bytes": 865,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java-resources/kotlin/annotation/annotation.kotlin_builtins",
+        "sha256": "f6bf68d4798ece5071900772a4a87150314aed3788e042d9e30ab60a0857b211"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "kotlin/annotation/annotation.kotlin_builtins"
+      }
+    },
+    {
+      "category": "java_resources",
+      "destination": {
+        "bytes": 3635,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java-resources/kotlin/collections/collections.kotlin_builtins",
+        "sha256": "91d6cd4138e850c100a2dec88a965453b0042bf7f6f51202fe4b1efba38e96c0"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "kotlin/collections/collections.kotlin_builtins"
+      }
+    },
+    {
+      "category": "java_resources",
+      "destination": {
+        "bytes": 137,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java-resources/kotlin/coroutines/coroutines.kotlin_builtins",
+        "sha256": "98ab3a3c18fcb237528dd63fa489815c583e1d6c13debd2a27ac6d74ccf8717b"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "kotlin/coroutines/coroutines.kotlin_builtins"
+      }
+    },
+    {
+      "category": "java_resources",
+      "destination": {
+        "bytes": 583,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java-resources/kotlin/internal/internal.kotlin_builtins",
+        "sha256": "7489c6bcec13d048a4ce9d9f3bafa1a11bfa08021bfa0e07166978d0bc5e450a"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "kotlin/internal/internal.kotlin_builtins"
+      }
+    },
+    {
+      "category": "java_resources",
+      "destination": {
+        "bytes": 18653,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java-resources/kotlin/kotlin.kotlin_builtins",
+        "sha256": "d03111a486daaa503eb6c17aa6770daf744a9b668f54a75b419d1de3deb868a0"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "kotlin/kotlin.kotlin_builtins"
+      }
+    },
+    {
+      "category": "java_resources",
+      "destination": {
+        "bytes": 3349,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java-resources/kotlin/ranges/ranges.kotlin_builtins",
+        "sha256": "ecf5a840ebf529fd9d1fa8216febc191b8559412a1068554266f64bc3b6f8428"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "kotlin/ranges/ranges.kotlin_builtins"
+      }
+    },
+    {
+      "category": "java_resources",
+      "destination": {
+        "bytes": 2370,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java-resources/kotlin/reflect/reflect.kotlin_builtins",
+        "sha256": "b549fbaa2455d8bd417f44e3df1af2ff6802693a5aa0bb6a740848467b53b69a"
+      },
+      "source": {
+        "apk": {
+          "bytes": 45465388,
+          "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+          "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+        },
+        "member": "kotlin/reflect/reflect.kotlin_builtins"
+      }
+    },
+    {
+      "category": "java_jars",
+      "destination": {
+        "bytes": 91781,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java/ppocr6-sync-engine.jar",
+        "sha256": "f82c267dc995244445b9050cbc3fec37d714d6784baae8041bb1d2d28ad2727c"
+      },
+      "source": {
+        "bytes": 91781,
+        "path": "/home/qq/hepta-razr-root1876-20261129/host185095-dependency-adapter-candidate-r1/dependencies-r1/mirror/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/package/java/ppocr6-sync-engine.jar",
+        "sha256": "f82c267dc995244445b9050cbc3fec37d714d6784baae8041bb1d2d28ad2727c"
+      }
+    }
+  ],
+  "dex_bodies_read": false,
+  "dex_decompiled": false,
+  "donor_apk": {
+    "bytes": 45465388,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+    "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+  },
+  "donor_assembly": {
+    "bytes": 15420,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/RESULT.json",
+    "sha256": "801c79cc9d7a70dee3c927205ac691ca95df3f6a02bc7fb7e3b775a13215ec65"
+  },
+  "exact_missing_members": [
+    {
+      "bytes": 143603,
+      "path": "java/opencv453-ocr.jar",
+      "sha256": "dfdd2486e8aee4640f0a6427a086d79234e0afde18a094c72f0f4a7e1a030be8"
+    },
+    {
+      "bytes": 110888,
+      "path": "java/onnxruntime-android-1.21.1.jar",
+      "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+    },
+    {
+      "bytes": 1690048,
+      "path": "java/kotlin-stdlib-2.1.0.jar",
+      "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+    },
+    {
+      "bytes": 29371,
+      "path": "java/annotations-23.0.0.jar",
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+    },
+    {
+      "bytes": 17650417,
+      "path": "build-tools/r8-8.7.18.jar",
+      "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+    }
+  ],
+  "installed_on_phone": false,
+  "manifest": {
+    "bytes": 15448,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/MANIFEST.json",
+    "sha256": "08ce0b2ea00e911982f7078750c1aa983a99dcc95a1c7c5aae1b1809250a6859"
+  },
+  "original_runtime_path_recreated": false,
+  "package_root": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package",
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.candidate119.partial-ocr-runtime-recovery.v1",
+  "source_pins_modified": false
+}

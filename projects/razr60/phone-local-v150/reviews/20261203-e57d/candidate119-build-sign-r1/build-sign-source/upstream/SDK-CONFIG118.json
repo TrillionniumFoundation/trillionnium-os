@@ -1,0 +1,132 @@
+{
+  "build_output": "/Users/qianqi/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/android-build-diagnostic118-fixes-r1",
+  "environment": {
+    "ANDROID_NDK_ROOT": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358",
+    "ANDROID_SDK_ROOT": "/Users/qianqi/Library/Android/sdk",
+    "GENIEX_ANDROID_LIB_DIR": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib",
+    "HEPTA_BUILD_OUT": "/Users/qianqi/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/android-build-diagnostic118-fixes-r1",
+    "HEPTA_BUILD_VARIANT": "diagnostic",
+    "JAVA_HOME": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home",
+    "LOCAL_OCR_ANDROID_RUNTIME_DIR": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/package"
+  },
+  "missing_toolchain_pins": [],
+  "phone_operations": 0,
+  "previous_current_config": {
+    "bytes": 6148,
+    "path": "/Users/qianqi/hepta-razr-successor116-369b-20261203-r1/build116-integrated-20261203-r1/SDK-CONFIG.json",
+    "sha256": "40ba6bd853d672b941462df3d46f956de8961843fc965e40f99650f6edbc3a88"
+  },
+  "prior_configuration_provenance": {
+    "bytes": 9276,
+    "path": "/home/qq/hepta-razr-root1876-20261129/build097-source-only-r1/run_android_compile097_template.py",
+    "reader": "root full original source read in same session",
+    "sha256": "f5f452b02c98cd50b5cf2b31d5322ade86404139c01d27dfc9721eb5fcfcfe3e"
+  },
+  "reviewed_environment_keys": [
+    "ANDROID_NDK_ROOT",
+    "ANDROID_SDK_ROOT",
+    "GENIEX_ANDROID_LIB_DIR",
+    "HEPTA_BUILD_OUT",
+    "HEPTA_BUILD_VARIANT",
+    "JAVA_HOME",
+    "LOCAL_OCR_ANDROID_RUNTIME_DIR"
+  ],
+  "schema": "hepta.integrated118.sdk-config.v1",
+  "source_head_from_ci": null,
+  "source_root": "/Users/qianqi/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/source",
+  "source_tree_sha256": "354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e",
+  "status": "READY_FOR_EXACT_SDK_BUILD",
+  "toolchain": [
+    {
+      "bytes": 28208,
+      "path": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/java",
+      "sha256": "be6cc6b785dcd1893ce4726bf3cd92590d2d31a987c99e00a83e98c114c3d38f"
+    },
+    {
+      "bytes": 28208,
+      "path": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+      "sha256": "520a565c285dd7d8e7da4979fc6d2e99abee7a7d534693eeb56155e85f4d1005"
+    },
+    {
+      "bytes": 128036083,
+      "path": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/lib/modules",
+      "sha256": "31c766f05f2ba6cdb082bf541ee72335e1761361b2e8999f59dd273ec6362d1b"
+    },
+    {
+      "bytes": 8301486,
+      "path": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/lib/ct.sym",
+      "sha256": "6f2beae47b3208c75fbdc8ac409b91646dbb8731373c127d29b0196b76e2a984"
+    },
+    {
+      "bytes": 18066272,
+      "path": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/lib/server/libjvm.dylib",
+      "sha256": "5d9d90d9ecb03aaa8c61d70e8a3e5bf1fcb23d5324f35dfd1a491fac20a4899d"
+    },
+    {
+      "bytes": 1593,
+      "path": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/release",
+      "sha256": "f5ab87cf4fee29f01ab4b1e2164af015113d567f59acda42088630c1cdf9d732"
+    },
+    {
+      "bytes": 26361808,
+      "path": "/Users/qianqi/Library/Android/sdk/platforms/android-34/android.jar",
+      "sha256": "6cea1df3efb77103ac3e2beb9bf4718964b0e0869ab16d39d29d5cbae1c147ad"
+    },
+    {
+      "bytes": 10240448,
+      "path": "/Users/qianqi/Library/Android/sdk/build-tools/34.0.0/aapt2",
+      "sha256": "22d092d529b050c71016f3f4402f53fadcd358a65fe16df408c400f0fe9ffe62"
+    },
+    {
+      "bytes": 201,
+      "path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang",
+      "sha256": "cf2d40be93fb6051d3a66f5d6bdd24ccbe6595913040460f3607a241d562af76"
+    },
+    {
+      "bytes": 205,
+      "path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+      "sha256": "662b264a3a4ecaa251c2eee4537000a69b5078211223a9eeb76b0c3a213a1ee4"
+    },
+    {
+      "bytes": 172733264,
+      "path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang",
+      "sha256": "ff1800041e683dd1c51ce470a291669a67d6cdee1258c409db33c4124dd175f6"
+    },
+    {
+      "bytes": 172733264,
+      "path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++",
+      "sha256": "ff1800041e683dd1c51ce470a291669a67d6cdee1258c409db33c4124dd175f6"
+    },
+    {
+      "bytes": 115866400,
+      "path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/ld.lld",
+      "sha256": "c2c9ee417b5ca7f976d4d02af44f6086d755b39650e729703e1eca9c619fe398"
+    },
+    {
+      "bytes": 9243040,
+      "path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-strip",
+      "sha256": "f0f2b3de0f11827fed01a84932e740afcaccf40e7f817432babe631a37d3a9f9"
+    },
+    {
+      "bytes": 28941296,
+      "path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-nm",
+      "sha256": "db0a48c7d718521dc16949670ffbabd5cc0fa3a7b8d0447711c3560549b39602"
+    },
+    {
+      "bytes": 11757520,
+      "path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+      "sha256": "3dc3bfd9cb6fed03d1f831cb8c995744cacf2fedd4a9331fe1b21dac168da021"
+    },
+    {
+      "bytes": 32387856,
+      "path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-objdump",
+      "sha256": "73b8145c1192542481369cdb704f1233da99bb7bb4199899eea129b33ba6d920"
+    },
+    {
+      "bytes": 17650417,
+      "path": "/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/package/build-tools/r8-8.7.18.jar",
+      "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+    }
+  ],
+  "toolchain_actual_inventory_job": "1a2319c3330-50d7-4b"
+}

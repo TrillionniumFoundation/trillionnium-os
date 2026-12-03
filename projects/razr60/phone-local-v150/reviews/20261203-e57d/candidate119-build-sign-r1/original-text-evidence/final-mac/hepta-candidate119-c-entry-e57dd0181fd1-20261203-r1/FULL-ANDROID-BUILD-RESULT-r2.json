@@ -1,0 +1,304 @@
+{
+  "actual_build_process": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/compile119_mac.py",
+      "3dff39217832e8f75130468637997e767fd5314b2060ce1e54651fbeceb25168"
+    ],
+    "exit_code": 0,
+    "seconds": 40.698180417,
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/launcher.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 1109,
+      "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/launcher.stdout",
+      "sha256": "9df4ec2ade0c6a5e7aa1610d75354fefde8ce5b1c35d222442ee1a52e98e8b9b"
+    }
+  },
+  "actual_mac_original_ocr_verification": {
+    "additional_cpp_runtime": false,
+    "all_native_load_segments_16k": true,
+    "android_components_added": [],
+    "files": [
+      {
+        "apk_path": "assets/hepta-ppocr6-tiny/det/inference.onnx",
+        "bytes": 1780590,
+        "path": "assets/hepta-ppocr6-tiny/det/inference.onnx",
+        "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+      },
+      {
+        "apk_path": "assets/hepta-ppocr6-tiny/rec/inference.onnx",
+        "bytes": 4462639,
+        "path": "assets/hepta-ppocr6-tiny/rec/inference.onnx",
+        "sha256": "9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6"
+      },
+      {
+        "apk_path": "assets/hepta-ppocr6-tiny/rec/inference.yml",
+        "bytes": 55571,
+        "path": "assets/hepta-ppocr6-tiny/rec/inference.yml",
+        "sha256": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+      },
+      {
+        "bytes": 17650417,
+        "path": "build-tools/r8-8.7.18.jar",
+        "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+      },
+      {
+        "apk_path": "kotlin/annotation/annotation.kotlin_builtins",
+        "bytes": 865,
+        "path": "java-resources/kotlin/annotation/annotation.kotlin_builtins",
+        "sha256": "f6bf68d4798ece5071900772a4a87150314aed3788e042d9e30ab60a0857b211"
+      },
+      {
+        "apk_path": "kotlin/collections/collections.kotlin_builtins",
+        "bytes": 3635,
+        "path": "java-resources/kotlin/collections/collections.kotlin_builtins",
+        "sha256": "91d6cd4138e850c100a2dec88a965453b0042bf7f6f51202fe4b1efba38e96c0"
+      },
+      {
+        "apk_path": "kotlin/coroutines/coroutines.kotlin_builtins",
+        "bytes": 137,
+        "path": "java-resources/kotlin/coroutines/coroutines.kotlin_builtins",
+        "sha256": "98ab3a3c18fcb237528dd63fa489815c583e1d6c13debd2a27ac6d74ccf8717b"
+      },
+      {
+        "apk_path": "kotlin/internal/internal.kotlin_builtins",
+        "bytes": 583,
+        "path": "java-resources/kotlin/internal/internal.kotlin_builtins",
+        "sha256": "7489c6bcec13d048a4ce9d9f3bafa1a11bfa08021bfa0e07166978d0bc5e450a"
+      },
+      {
+        "apk_path": "kotlin/kotlin.kotlin_builtins",
+        "bytes": 18653,
+        "path": "java-resources/kotlin/kotlin.kotlin_builtins",
+        "sha256": "d03111a486daaa503eb6c17aa6770daf744a9b668f54a75b419d1de3deb868a0"
+      },
+      {
+        "apk_path": "kotlin/ranges/ranges.kotlin_builtins",
+        "bytes": 3349,
+        "path": "java-resources/kotlin/ranges/ranges.kotlin_builtins",
+        "sha256": "ecf5a840ebf529fd9d1fa8216febc191b8559412a1068554266f64bc3b6f8428"
+      },
+      {
+        "apk_path": "kotlin/reflect/reflect.kotlin_builtins",
+        "bytes": 2370,
+        "path": "java-resources/kotlin/reflect/reflect.kotlin_builtins",
+        "sha256": "b549fbaa2455d8bd417f44e3df1af2ff6802693a5aa0bb6a740848467b53b69a"
+      },
+      {
+        "bytes": 29371,
+        "class_count": 57,
+        "path": "java/annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "bytes": 1690048,
+        "class_count": 934,
+        "path": "java/kotlin-stdlib-2.1.0.jar",
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      {
+        "bytes": 110888,
+        "class_count": 59,
+        "path": "java/onnxruntime-android-1.21.1.jar",
+        "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+      },
+      {
+        "bytes": 143603,
+        "class_count": 59,
+        "path": "java/opencv453-ocr.jar",
+        "sha256": "dfdd2486e8aee4640f0a6427a086d79234e0afde18a094c72f0f4a7e1a030be8"
+      },
+      {
+        "bytes": 91781,
+        "class_count": 42,
+        "path": "java/ppocr6-sync-engine.jar",
+        "sha256": "f82c267dc995244445b9050cbc3fec37d714d6784baae8041bb1d2d28ad2727c"
+      },
+      {
+        "apk_name": "lib/arm64-v8a/libonnxruntime.so",
+        "bytes": 17908496,
+        "load_segments": [
+          {
+            "alignment": 16384,
+            "filesz": 17490240,
+            "memsz": 17490240,
+            "offset": 0,
+            "vaddr": 0
+          },
+          {
+            "alignment": 16384,
+            "filesz": 409160,
+            "memsz": 409280,
+            "offset": 17490240,
+            "vaddr": 17506624
+          },
+          {
+            "alignment": 16384,
+            "filesz": 6568,
+            "memsz": 53528,
+            "offset": 17899400,
+            "vaddr": 17932168
+          }
+        ],
+        "needed": [
+          "libdl.so",
+          "liblog.so",
+          "libm.so",
+          "libc.so"
+        ],
+        "path": "native/arm64-v8a/libonnxruntime.so",
+        "sha256": "11ef853b751532dc827bd7799f557f9495e2ee7523b9b355753fc0344576bd5e"
+      },
+      {
+        "apk_name": "lib/arm64-v8a/libonnxruntime4j_jni.so",
+        "bytes": 100632,
+        "load_segments": [
+          {
+            "alignment": 16384,
+            "filesz": 73056,
+            "memsz": 73056,
+            "offset": 0,
+            "vaddr": 0
+          },
+          {
+            "alignment": 16384,
+            "filesz": 816,
+            "memsz": 4768,
+            "offset": 73056,
+            "vaddr": 89440
+          }
+        ],
+        "needed": [
+          "libonnxruntime.so",
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "path": "native/arm64-v8a/libonnxruntime4j_jni.so",
+        "sha256": "f657216254a2f88fcbd89c5e73a2f7ae5a8145d092f8700951aedba8e4a60ef2"
+      },
+      {
+        "apk_name": "lib/arm64-v8a/libopencv_java4.so",
+        "bytes": 6448864,
+        "load_segments": [
+          {
+            "alignment": 16384,
+            "filesz": 6305536,
+            "memsz": 6305536,
+            "offset": 0,
+            "vaddr": 0
+          },
+          {
+            "alignment": 16384,
+            "filesz": 113008,
+            "memsz": 116992,
+            "offset": 6305536,
+            "vaddr": 6321920
+          },
+          {
+            "alignment": 16384,
+            "filesz": 27848,
+            "memsz": 693440,
+            "offset": 6418544,
+            "vaddr": 6451312
+          }
+        ],
+        "needed": [
+          "libdl.so",
+          "libm.so",
+          "liblog.so",
+          "libjnigraphics.so",
+          "libz.so",
+          "libc.so"
+        ],
+        "path": "native/arm64-v8a/libopencv_java4.so",
+        "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
+      }
+    ],
+    "java_program_class_count_excluding_module_descriptors": 1151,
+    "java_resources": 7,
+    "java_runtime_jars": 5,
+    "manifest": {
+      "bytes": 15448,
+      "path": "MANIFEST.json",
+      "sha256": "08ce0b2ea00e911982f7078750c1aa983a99dcc95a1c7c5aae1b1809250a6859"
+    },
+    "native_libraries": 3,
+    "ocr_assets": 3,
+    "permissions_added": [],
+    "phone_ocr_executed": false,
+    "schema": "hepta.calendar-ocr.verified-package.v1",
+    "source_pin_sha256": "08ce0b2ea00e911982f7078750c1aa983a99dcc95a1c7c5aae1b1809250a6859"
+  },
+  "application_class_count": 1263,
+  "business_verified": false,
+  "compile_result": {
+    "bytes": 1560650,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/COMPILE-RESULT.json",
+    "sha256": "7f1d56316b31be5dc969d32c5b46ed0d6efd870a716c31dcd4597333f3559ce4"
+  },
+  "compiled_archive": {
+    "bytes": 3799306,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/COMPILED-ANDROID-EXPORT119.zip",
+    "sha256": "0bc909d31b5f222fde93ce9b5c6de4255be81060c009b7c2a9e140b23769dbd2"
+  },
+  "compiled_export": {
+    "bytes": 4941,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/COMPILED-ANDROID-EXPORT119.json",
+    "sha256": "d7c0c2b5f782d8ea549ed3ec875eb17e5d06fa6c288a6243cdbd4066e6252547"
+  },
+  "compiler": {
+    "bytes": 19378,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/compile119_mac.py",
+    "sha256": "76487eff54ec59858ed6d17448f3d38a30df7cc350462434af4b5763bd9f38cd"
+  },
+  "compiler_derivation": {
+    "bytes": 3472,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/COMPILER119-DERIVATION.json",
+    "sha256": "318be438d9de478bb0fa1e73cdc8f96f5b44131118eb8be088e0182b7e0a4b72"
+  },
+  "full_source_builder_unchanged": true,
+  "installed_on_phone": false,
+  "model_executed": false,
+  "original_compile_wrapper": {
+    "bytes": 19371,
+    "path": "/Users/qianqi/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/build/compile118_mac.py",
+    "sha256": "8918384b45cccfb481415dfe4a27869da60bb74179c4cf122199ee0fa0d95d29"
+  },
+  "original_runtime_verifier_used": true,
+  "original_sdk_config": {
+    "bytes": 6142,
+    "path": "/Users/qianqi/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/build/SDK-CONFIG.json",
+    "sha256": "e8fc7bbb06d29897dfcf491863caac8e253a57db86cb2496b748692a300b7422"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "runtime_transfer": {
+    "exit_code": 0,
+    "seconds": 1.65936125,
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/runtime-import.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "schema": "hepta.candidate119.full-android-builder-launch.v1",
+  "sdk_config": {
+    "bytes": 6422,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/SDK-CONFIG.json",
+    "sha256": "3dff39217832e8f75130468637997e767fd5314b2060ce1e54651fbeceb25168"
+  },
+  "signed": false,
+  "source_import": {
+    "bytes": 1055,
+    "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build-r2/IMPORT-RESULT.json",
+    "sha256": "16d4fdc17ae10ed127b400540f8fa65916f81d06f7273b54f0f8f4f9df9a8579"
+  },
+  "source_tree_sha256": "da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c",
+  "source_unchanged": true
+}

@@ -1,0 +1,35 @@
+{
+  "actual_compiled_native_runner_matches118": true,
+  "actual_full_sdk_class_count": 1263,
+  "all_actual_sdk_class_bytes_equal": true,
+  "business_verified": false,
+  "files": {
+    "COMPILED-ANDROID-EXPORT119.json": {
+      "bytes": 4941,
+      "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/android-transfer-r1/COMPILED-ANDROID-EXPORT119.json",
+      "sha256": "d7c0c2b5f782d8ea549ed3ec875eb17e5d06fa6c288a6243cdbd4066e6252547"
+    },
+    "COMPILED-ANDROID-EXPORT119.zip": {
+      "bytes": 3799306,
+      "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/android-transfer-r1/COMPILED-ANDROID-EXPORT119.zip",
+      "sha256": "0bc909d31b5f222fde93ce9b5c6de4255be81060c009b7c2a9e140b23769dbd2"
+    },
+    "FULL-ANDROID-BUILD-RESULT-r2.json": {
+      "bytes": 10845,
+      "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/android-transfer-r1/FULL-ANDROID-BUILD-RESULT-r2.json",
+      "sha256": "df14d5309be964ed62c437d560a90f456ba5d76cafe9847197aa602a21d985ff"
+    }
+  },
+  "installed_on_phone": false,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.actual119.complete-android-transfer.v1",
+  "signed": false,
+  "source_manifest": {
+    "bytes": 948122,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json",
+    "sha256": "109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf"
+  },
+  "source_tree_sha256": "da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c",
+  "source_unchanged": true
+}

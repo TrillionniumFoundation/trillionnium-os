@@ -1,0 +1,261 @@
+{
+  "schema": "hepta.candidate119.review-publish-files.v2",
+  "checkpoint": "ordinary_owner_entry_and_full_publication_C",
+  "phone_operations": 0,
+  "deployment_ready": false,
+  "business_verified": false,
+  "ordinary_owner_entry_connected": true,
+  "complete_publication_C_storage_connected": true,
+  "real_sku_or_confirmation_contract_qualified": false,
+  "normal_sku_page_transition_connected": false,
+  "complete_sdk119_and_signed_apk_pending": true,
+  "original_frozen118_unchanged": true,
+  "full_sources_require_exact_frozen118_baseline_not_public114": true,
+  "no_phone_archives_keys_vendor_binaries_or_transport_nonces_included": true,
+  "previous_review_checkpoint": {
+    "zip": "candidate119-review-checkpoint-r1.zip",
+    "bytes": 457313,
+    "sha256": "847b4fee98cca5ecc7646f302652d9aca989b99498710ef3afb29e77bc1cdda2",
+    "notes_consumer_unchanged": true
+  },
+  "files": [
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/AndroidManifest.xml",
+      "member": "candidate119/AndroidManifest.xml",
+      "kind": "source_binding_and_checkpoint",
+      "bytes": 2953,
+      "sha256": "ace0d91f05b98c909679b3a86f8b125b1dd41f7677e344b13241f98017cf8309"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/BASE118-JOIN.json",
+      "member": "candidate119/BASE118-JOIN.json",
+      "kind": "source_binding_and_checkpoint",
+      "bytes": 1773,
+      "sha256": "1b5d7f13c34b9973ba510a1ebe384464fe9888eed5344d7958ec2639142a5f8f"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/BASE118-OBSERVED-FILES.json",
+      "member": "candidate119/BASE118-OBSERVED-FILES.json",
+      "kind": "source_binding_and_checkpoint",
+      "bytes": 4172,
+      "sha256": "6571d1b1dad9485807b56dd2a00eae4ab71b1fdc3675c1f924c019b7f2f1c411"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/BUILD-INPUTS-IN-PROGRESS-r2.json",
+      "member": "candidate119/BUILD-INPUTS-IN-PROGRESS-r2.json",
+      "kind": "source_binding_and_checkpoint",
+      "bytes": 4153,
+      "sha256": "ad50be6a89162c8b358aaccd035fa8f245d0769b666e60b203cf22cf31c1cf79"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/IN-PROGRESS-PRODUCTION-PATCH-r4.diff",
+      "member": "candidate119/IN-PROGRESS-PRODUCTION-PATCH-r4.diff",
+      "kind": "source_binding_and_checkpoint",
+      "bytes": 97735,
+      "sha256": "9789d068d665c7d98e9891d40239ebb8e474945c799a214c3d186446f9149af8"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/IN-PROGRESS-SOURCES-r2.json",
+      "member": "candidate119/IN-PROGRESS-SOURCES-r2.json",
+      "kind": "source_binding_and_checkpoint",
+      "bytes": 2980,
+      "sha256": "f692b5b604e62bb6d72f7bf928197d2f4da32b9ef369381a7edc3ddd84269f4f"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/REMAINING-PRODUCTION-CONNECTIONS-r2.json",
+      "member": "candidate119/REMAINING-PRODUCTION-CONNECTIONS-r2.json",
+      "kind": "source_binding_and_checkpoint",
+      "bytes": 2870,
+      "sha256": "c3d8eca34756c0f9c3126640d57012bfa573121efb9134e60daa06a2aec05124"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/VERIFICATION-CHECKPOINT-r2.json",
+      "member": "candidate119/VERIFICATION-CHECKPOINT-r2.json",
+      "kind": "source_binding_and_checkpoint",
+      "bytes": 3267,
+      "sha256": "14344c56bd7766b0d98730a4abbfd186b1ff4e5e450eeab15bd87ac8f8d02a58"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/census-host-r1/RESULT.json",
+      "member": "candidate119/census-host-r1/RESULT.json",
+      "kind": "actual_executed_result_or_dependency_copy_receipt",
+      "bytes": 7339,
+      "sha256": "06692ea32346688df41a1e1ceffaf8870210b01f241c23de978bb0f7ccf7ee32"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/entry-host-r1/RESULT.json",
+      "member": "candidate119/entry-host-r1/RESULT.json",
+      "kind": "actual_executed_result_or_dependency_copy_receipt",
+      "bytes": 21275,
+      "sha256": "4255038480f6ad181bf6fa8dee3ccda4863c440085f8e50952a5db255215032a"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/mac-c-entry-r6/OCR-COPY-RECEIPT.json",
+      "member": "candidate119/mac-c-entry-r6/OCR-COPY-RECEIPT.json",
+      "kind": "actual_executed_result_or_dependency_copy_receipt",
+      "bytes": 869,
+      "sha256": "f390067b7a01119b21165a8ccc81cc571b24eb3ed33592e70a74022c37b3ef3d"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/mac-c-entry-r6/RESULT.json",
+      "member": "candidate119/mac-c-entry-r6/RESULT.json",
+      "kind": "actual_executed_result_or_dependency_copy_receipt",
+      "bytes": 91845,
+      "sha256": "d28399d93ab6e0127df6e6dfd6f0f1568eec97e8005bc92d353432dfc98d3454"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/publication-c-host-r3/RESULT.json",
+      "member": "candidate119/publication-c-host-r3/RESULT.json",
+      "kind": "actual_executed_result_or_dependency_copy_receipt",
+      "bytes": 9794,
+      "sha256": "aceb45abbbee0ba1d87da57642eaaca9669e0a3dadf0ba516c80d2b38f487bbe"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/reference118/NativeAxConsumersHostTest.java",
+      "member": "candidate119/reference118/NativeAxConsumersHostTest.java",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 19879,
+      "sha256": "723d07a42666768d0b9c2cbda94b922414376e2bfe2f213d212d083c6c5330a2"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/reference118/PreviewNavigationHostTest.java",
+      "member": "candidate119/reference118/PreviewNavigationHostTest.java",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 23346,
+      "sha256": "56bf7140d8b0135c159c2a471186fd7d855ed377cf66e4c09c3bd746b6aa53d3"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "member": "candidate119/src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "kind": "complete_production_candidate",
+      "bytes": 1041678,
+      "sha256": "6193703d697a410ab85889a0f63c0ced4f72f1a12408447c6aa775c1d742f200"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "member": "candidate119/src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "kind": "complete_production_candidate",
+      "bytes": 376936,
+      "sha256": "f5f7151ad0367ff4d98749a7216b9accc227b1e8006f20e3c36daaa808f0b609"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+      "member": "candidate119/src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+      "kind": "complete_production_candidate",
+      "bytes": 107612,
+      "sha256": "2d361018f75a2d9afeaa070ca4861d85026156d11eab65ba07b0fede765fab1f"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/src/org/trillionnium/hepta/local/NativeAppDomain.java",
+      "member": "candidate119/src/org/trillionnium/hepta/local/NativeAppDomain.java",
+      "kind": "complete_production_candidate",
+      "bytes": 28278,
+      "sha256": "92843fffa1c725e7e62b1dfde28ff12e9c498922e16ee8cf4f91ab78ad8a0f0c"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "member": "candidate119/src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "kind": "complete_production_candidate",
+      "bytes": 254970,
+      "sha256": "b834200c7c5c657195328be3ebec00765c8fc11b21a3d6bb0b790268b5ba1f1a"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/src/org/trillionnium/hepta/local/NativeAxPublicationCensus.java",
+      "member": "candidate119/src/org/trillionnium/hepta/local/NativeAxPublicationCensus.java",
+      "kind": "complete_production_candidate",
+      "bytes": 5435,
+      "sha256": "8933b4bb18f491e41e7c49461de5577df94248da6a728b5641dcd6c2dc61ffe0"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/src/org/trillionnium/hepta/local/NativeAxPublicationStorage.java",
+      "member": "candidate119/src/org/trillionnium/hepta/local/NativeAxPublicationStorage.java",
+      "kind": "complete_production_candidate",
+      "bytes": 6947,
+      "sha256": "8f4e5f595548a0a64a3e2a741f3be5950deb9cf1494b5a6a03f063cb38942a24"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/src/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.java",
+      "member": "candidate119/src/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.java",
+      "kind": "complete_production_candidate",
+      "bytes": 26561,
+      "sha256": "e5e422a7d83d49fe139664e49e8c9abf79874ac2bc88ac6285f422224e42e319"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/NativeAxPublicationCensusHostTest.java",
+      "member": "candidate119/tests/NativeAxPublicationCensusHostTest.java",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 15445,
+      "sha256": "843f3f6f91ab3bcb918b1f76bab9589d43fd4bfc328f2928c2f7b7b1e1a931cc"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/NativeXiaomiOrderPreviewCensusHostTest.java",
+      "member": "candidate119/tests/NativeXiaomiOrderPreviewCensusHostTest.java",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 11087,
+      "sha256": "8639f6025b0b095c2ca4eca2362d2660d1b44350ddd3c6554878db4538ec1a0e"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/NativeXiaomiOrderPreviewEntryHostTest.java",
+      "member": "candidate119/tests/NativeXiaomiOrderPreviewEntryHostTest.java",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 9428,
+      "sha256": "58a3392e8f9fa65aca455ef2886cf5caa5a24159a05b87510d88e55383674edb"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/NativeXiaomiOrderPreviewGuardHostTest.java",
+      "member": "candidate119/tests/NativeXiaomiOrderPreviewGuardHostTest.java",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 16547,
+      "sha256": "94e585ca21544c2665b326af09d209a693df8a4d98a460ed0c805aeb6467011b"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/NativeXiaomiOrderPreviewProtocolHostTest.java",
+      "member": "candidate119/tests/NativeXiaomiOrderPreviewProtocolHostTest.java",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 18255,
+      "sha256": "6228acf129b0feff46a9e14965326712d806425eb210bbc31a3d768dab1699bf"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/compile_mac_publication_c_entry_r6.py",
+      "member": "candidate119/tests/compile_mac_publication_c_entry_r6.py",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 5806,
+      "sha256": "38c493dce6ce461ffc5bdc3515391ab92dbc26aac3ce418f41fd9a7cf0b658e9"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/run_census_host.py",
+      "member": "candidate119/tests/run_census_host.py",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 5405,
+      "sha256": "1dc152d0ea1e7ef21e27a5806d8e3301ee13d44b215b23d26511c4ee37578368"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/run_entry_and_guard_host_r1.py",
+      "member": "candidate119/tests/run_entry_and_guard_host_r1.py",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 11297,
+      "sha256": "2a17087ce23449e6cb91bdc3da697a2f0e0f0f1619c3f0de822333dab101b43f"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/run_private_guard_host_r4.py",
+      "member": "candidate119/tests/run_private_guard_host_r4.py",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 9778,
+      "sha256": "9c588df846afee3a0165f999e5f7838c011a8ee7f7a18d7b6b52ca6cf2856d01"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/run_protocol_host.py",
+      "member": "candidate119/tests/run_protocol_host.py",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 2099,
+      "sha256": "b26d83725fe777f96bddfd1d47df6597d696de0353873d31780abcee665fb27c"
+    },
+    {
+      "workspace_relative_path": "inference-smoke-review/candidate119/tests/run_publication_c_host_r3.py",
+      "member": "candidate119/tests/run_publication_c_host_r3.py",
+      "kind": "host_source_or_pinned_existing_test_factory",
+      "bytes": 5246,
+      "sha256": "6211ee5c5cd0de8f313878236e805f54740e681fe5abdc5c64b168bcaece7f74"
+    }
+  ]
+}

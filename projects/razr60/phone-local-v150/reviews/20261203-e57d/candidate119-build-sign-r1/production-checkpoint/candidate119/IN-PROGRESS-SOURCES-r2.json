@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.candidate119.in-progress-source.v2",
+  "phone_operations": 0,
+  "deployment_ready": false,
+  "ordinary_owner_entry_connected": true,
+  "complete_publication_C_storage_connected": true,
+  "real_sku_or_confirmation_page_contract_qualified": false,
+  "normal_sku_page_transition_connected": false,
+  "business_verified": false,
+  "rows": [
+    {
+      "path": "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "before118": {
+        "bytes": 1038647,
+        "sha256": "6a12426e1a917d3d108aaaa5474ca76ef920015cffbb458bb727dc832fa505ec"
+      },
+      "candidate": {
+        "bytes": 1041678,
+        "sha256": "6193703d697a410ab85889a0f63c0ced4f72f1a12408447c6aa775c1d742f200"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "before118": {
+        "bytes": 376832,
+        "sha256": "480acf064b50b738f24821527495e90aead65b3e1d7c03bd28ef8e7283176381"
+      },
+      "candidate": {
+        "bytes": 376936,
+        "sha256": "f5f7151ad0367ff4d98749a7216b9accc227b1e8006f20e3c36daaa808f0b609"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+      "before118": {
+        "bytes": 103255,
+        "sha256": "dc2d4d60bafb10b28af931e07f692c7ad87eeedd84423ad032a18bf7501f8898"
+      },
+      "candidate": {
+        "bytes": 107612,
+        "sha256": "2d361018f75a2d9afeaa070ca4861d85026156d11eab65ba07b0fede765fab1f"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAppDomain.java",
+      "before118": {
+        "bytes": 25678,
+        "sha256": "85c5bce149c7f93de10305c5f25b68d04eb55d76eef7132516572890655a0e51"
+      },
+      "candidate": {
+        "bytes": 28278,
+        "sha256": "92843fffa1c725e7e62b1dfde28ff12e9c498922e16ee8cf4f91ab78ad8a0f0c"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "before118": {
+        "bytes": 239091,
+        "sha256": "80b20cd5d78ea65cbd324e1bb438f296081e75b3809db6109539f6ce39189157"
+      },
+      "candidate": {
+        "bytes": 254970,
+        "sha256": "b834200c7c5c657195328be3ebec00765c8fc11b21a3d6bb0b790268b5ba1f1a"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAxPublicationCensus.java",
+      "before118": null,
+      "candidate": {
+        "bytes": 5435,
+        "sha256": "8933b4bb18f491e41e7c49461de5577df94248da6a728b5641dcd6c2dc61ffe0"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeAxPublicationStorage.java",
+      "before118": null,
+      "candidate": {
+        "bytes": 6947,
+        "sha256": "8f4e5f595548a0a64a3e2a741f3be5950deb9cf1494b5a6a03f063cb38942a24"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.java",
+      "before118": null,
+      "candidate": {
+        "bytes": 26561,
+        "sha256": "e5e422a7d83d49fe139664e49e8c9abf79874ac2bc88ac6285f422224e42e319"
+      }
+    }
+  ]
+}
