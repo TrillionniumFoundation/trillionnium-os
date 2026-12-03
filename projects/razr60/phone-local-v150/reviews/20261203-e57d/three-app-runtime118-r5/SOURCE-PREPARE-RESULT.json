@@ -1,0 +1,18 @@
+{
+  "files": {
+    "BRIDGE-CONFIGURATION-DERIVATION-r5.json": {
+      "bytes": 951,
+      "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r5/BRIDGE-CONFIGURATION-DERIVATION-r5.json",
+      "sha256": "9c63f17b00b6e7d264b1bf0b6db707cabb3028e7a50e16bfab882bae54867566"
+    },
+    "three_app118.py": {
+      "bytes": 26465,
+      "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r5/three_app118.py",
+      "sha256": "0fa98ae16d402ea514f8f7787a32eab211c01d8176a51eabc4de99cf5e870aa5"
+    }
+  },
+  "full_original_r4_retained": true,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.bridge118.readonly-configuration-source-prepare.v1"
+}
