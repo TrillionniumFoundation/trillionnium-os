@@ -387,7 +387,7 @@ final class PublicProfileBusinessRecoveryClient {
             JSONObject client=object(receipt.bytes);Object response=client.get("response");
             if(response==JSONObject.NULL)return;
             if(!(response instanceof JSONObject))throw new IOException("保留清理回复类型无效");
-            if(!org.trillionnium.hepta.background.RetainedLiveRecovery.ATTEMPT_SCHEMA.equals(string((JSONObject)response,"schema")))return;
+            if(!org.trillionnium.hepta.background.RetainedLiveRecovery.isLiveAttemptSchema(string((JSONObject)response,"schema")))return;
             read(cp,4096,true);read(pp,PublicProfileBusinessAbsenceRecovery.MAX_ORIGINAL,true);
             read(org.trillionnium.hepta.background.RetainedLiveRecovery.attemptPath(id,"request.json"),16384,true);
             read(org.trillionnium.hepta.background.RetainedLiveRecovery.attemptPath(id,"manifest.json"),PublicProfileBusinessAbsenceRecovery.MAX_MANIFEST,true);

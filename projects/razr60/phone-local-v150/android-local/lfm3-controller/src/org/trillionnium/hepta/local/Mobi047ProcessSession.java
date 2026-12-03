@@ -29,6 +29,7 @@ final class Mobi047ProcessSession {
     private final AtomicReference<String> readerFailure=new AtomicReference<String>();
     private final AtomicReference<Map<String,Object>> startupTerminal=new AtomicReference<Map<String,Object>>();
     private final AtomicReference<Map<String,Object>> requestTerminal=new AtomicReference<Map<String,Object>>();
+    private final AtomicBoolean terminalCollected=new AtomicBoolean();
     private final AtomicBoolean cancelled=new AtomicBoolean(),closing=new AtomicBoolean(),busy=new AtomicBoolean();
     private final Set<String> requests=new HashSet<String>();
     private final Thread reader;
@@ -178,6 +179,7 @@ final class Mobi047ProcessSession {
         reader.join(Math.min(1000,Math.max(1,TimeUnit.NANOSECONDS.toMillis(remaining))));
         if(reader.isAlive())throw new IOException("worker control reader exit unknown");
         if(!completeControlStream)throw new IOException("complete durable native control stream not observed: "+String.valueOf(readerFailure.get()));
+        if(!terminalCollected.compareAndSet(false,true))throw new IOException("terminal control frame already collected");
         // A failure terminal consumed during startup or RUN is retained once.
         // Both remain gated by actual Process exit and the complete durable
         // stream above; any additional frame remains a protocol refusal.

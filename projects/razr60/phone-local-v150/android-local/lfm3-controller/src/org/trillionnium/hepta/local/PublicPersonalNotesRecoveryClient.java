@@ -31,7 +31,8 @@ final class PublicPersonalNotesRecoveryClient {
         private final Map<String,MobiMindPrivateFiles.Read> originals;
         private final CancelledArchive cancelled;
         private final AbortedWorkflowArchive aborted;
-        private File savedReceipt,savedCancelledHistory,savedAbortedHistory;
+        private final MobiArchive mobi;
+        private File savedReceipt,savedCancelledHistory,savedAbortedHistory,savedMobiHistory;
         private String savedSha256;
         private final Map<String,File> archives=new LinkedHashMap<String,File>();
         private Receipt(PublicPersonalNotesAbsenceRecovery.Request request,JSONObject proof,byte[] output,String command,long now,
@@ -40,8 +41,13 @@ final class PublicPersonalNotesRecoveryClient {
                 Map<String,MobiMindPrivateFiles.Read> originals,CancelledArchive cancelled){this(request,proof,output,command,now,originals,cancelled,null);}
         private Receipt(PublicPersonalNotesAbsenceRecovery.Request request,JSONObject proof,byte[] output,String command,long now,
                 Map<String,MobiMindPrivateFiles.Read> originals,CancelledArchive cancelled,AbortedWorkflowArchive aborted){
+            this(request,proof,output,command,now,originals,cancelled,aborted,null);
+        }
+        private Receipt(PublicPersonalNotesAbsenceRecovery.Request request,JSONObject proof,byte[] output,String command,long now,
+                Map<String,MobiMindPrivateFiles.Read> originals,CancelledArchive cancelled,AbortedWorkflowArchive aborted,MobiArchive mobi){
             if(request.workflowAbortedAfterBack!=(aborted!=null)||(aborted!=null&&cancelled!=null))throw new IllegalArgumentException("中止工作流恢复缺少完整原件见证");
-            this.cancelled=cancelled;this.aborted=aborted;this.request=request;proofText=proof.toString();outputSha256=HeptaAccessibilityService.sha(output);
+            if(request.mobiFixedIntentReplyLost!=(mobi!=null)||(mobi!=null&&(cancelled!=null||aborted!=null)))throw new IllegalArgumentException("Mobi 恢复缺少独立原件见证");
+            this.mobi=mobi;this.cancelled=cancelled;this.aborted=aborted;this.request=request;proofText=proof.toString();outputSha256=HeptaAccessibilityService.sha(output);
             commandSha256=HeptaAccessibilityService.sha(command.getBytes(StandardCharsets.UTF_8));outputBytes=output.length;
             validatedElapsed=now;this.originals=new LinkedHashMap<String,MobiMindPrivateFiles.Read>(originals);
         }
@@ -49,8 +55,9 @@ final class PublicPersonalNotesRecoveryClient {
         void requireOriginals(boolean journalPresent)throws Exception{
             if(cancelled!=null)cancelled.requireUnchanged(request);
             if(aborted!=null)aborted.requireUnchanged(request);
+            if(mobi!=null)mobi.requireUnchanged(request);
             if(request.releasedBeforeModel||request.initializationFailed)requireLostLaunchEntries(originals.get("result").path.getParentFile(),request.generation);
-            if(request.postModelDrained&&!request.workflowAbortedAfterBack)requireTaskEntries(originals.get("result").path.getParentFile(),true,request.workflowCloseFailed);
+            if(request.postModelDrained&&!request.workflowAbortedAfterBack&&!request.mobiFixedIntentReplyLost)requireTaskEntries(originals.get("result").path.getParentFile(),true,request.workflowCloseFailed);
             for(Map.Entry<String,MobiMindPrivateFiles.Read> item:originals.entrySet()){
                 // The typed receipt already persisted both CAS inputs before unlink. The
                 // normal UI may subsequently persist its own recovered session state.
@@ -67,6 +74,7 @@ final class PublicPersonalNotesRecoveryClient {
             File task=existingDirectory(new File(existingDirectory(new File(root.path,"control-tasks")),request.taskId));
             if(request.cancelledAfterActions)task=cancelledRecoveryDirectory(root.path,request.requestId);
             if(request.workflowAbortedAfterBack)task=abortedRecoveryDirectory(root.path,request.requestId);
+            if(request.mobiFixedIntentReplyLost)task=mobiRecoveryDirectory(root.path,request.requestId);
             String base="background-personal-notes-absence-"+request.requestId;JSONObject refs=new JSONObject();
             for(String name:originals.keySet()){
                 File archive=new File(task,base+".original-"+name+".bin");byte[] raw=request.cancelledAfterActions?originals.get(name).bytes:request.original(name);
@@ -95,6 +103,12 @@ final class PublicPersonalNotesRecoveryClient {
                         .put("historical_model_exit_code",0).put("historical_model_receipt_valid",true).put("historical_business_success",false)
                         .put("historical_notes_workflow_verified",false).put("historical_broker_terminal_state","CLEANUP_UNKNOWN");
             }
+            if(request.mobiFixedIntentReplyLost){
+                File manifest=new File(task,"mobi-history.json");byte[] bytes=request.original("mobi_history");createOrRequireExact(manifest,bytes);savedMobiHistory=manifest;
+                value.put("mobi_history",new JSONObject().put("file",manifest.getName()).put("bytes",bytes.length).put("sha256",HeptaAccessibilityService.sha(bytes)))
+                        .put("historical_model_exit_code",0).put("historical_model_receipt_valid",true).put("historical_business_success",false)
+                        .put("historical_fixed_intent_result","unknown").put("historical_app_broker_exit_observed",false);
+            }
             byte[] raw=value.toString(2).getBytes(StandardCharsets.UTF_8);File receipt=new File(task,base+".json");
             createOrRequireExact(receipt,raw);MobiMindPrivateFiles.syncDirectory(task);
             savedReceipt=receipt;savedSha256=HeptaAccessibilityService.sha(raw);
@@ -112,6 +126,7 @@ final class PublicPersonalNotesRecoveryClient {
             if(!savedSha256.equals(HeptaAccessibilityService.sha(raw)))throw new IOException("备忘录独立缺席恢复收据发生变化");
             if(request.cancelledAfterActions&&(savedCancelledHistory==null||!Arrays.equals(request.original("cancelled_history"),MobiMindPrivateFiles.read(savedCancelledHistory,PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true).bytes)))throw new IOException("取消任务完整原件清单归档发生变化");
             if(request.workflowAbortedAfterBack&&(savedAbortedHistory==null||!Arrays.equals(request.original("aborted_history"),MobiMindPrivateFiles.read(savedAbortedHistory,PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true).bytes)))throw new IOException("中止工作流完整原件清单归档发生变化");
+            if(request.mobiFixedIntentReplyLost&&(savedMobiHistory==null||!Arrays.equals(request.original("mobi_history"),MobiMindPrivateFiles.read(savedMobiHistory,PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true).bytes)))throw new IOException("Mobi 完整原件清单归档发生变化");
             for(Map.Entry<String,File> item:archives.entrySet())if(!Arrays.equals(request.cancelledAfterActions?originals.get(item.getKey()).bytes:request.original(item.getKey()),
                     MobiMindPrivateFiles.read(item.getValue(),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true).bytes))
                 throw new IOException("备忘录独立缺席恢复的原始字节归档发生变化");
@@ -156,6 +171,12 @@ final class PublicPersonalNotesRecoveryClient {
         boolean workflowClose=postModel&&Boolean.TRUE.equals(failed.get("controller_completion_requested"));
         AbortedWorkflowArchive aborted=cancelled==null&&postModel&&!workflowClose
                 &&MobiMindPrivateFiles.exists(new File(task,"step-01-notes-workflow-aborted.json"))?new AbortedWorkflowArchive(task,actual):null;
+        MobiArchive mobi=null;
+        if(postModel&&cancelled==null&&aborted==null&&!workflowClose){
+            String worker=id(failed.getJSONObject("model_session"),"worker_generation");
+            File generationDir=existingDirectory(new File(existingDirectory(new File(root.path,"runs")),worker));
+            if(MobiMindPrivateFiles.exists(new File(generationDir,"mobi047-task-terminal.json")))mobi=new MobiArchive(root.path,task,failed,actual);
+        }
         boolean initialization=PublicPersonalNotesAbsenceRecovery.number(old,"display_id")==-1;
         boolean lostLaunch=!initialization&&!postModel&&Boolean.FALSE.equals(PublicPersonalNotesAbsenceRecovery.object(actual.get("cleanup").bytes).get("bootstrap_dispatched"))
                 &&"RELEASED".equals(PublicPersonalNotesAbsenceRecovery.object(actual.get("broker_output").bytes).optString("state"));
@@ -164,10 +185,11 @@ final class PublicPersonalNotesRecoveryClient {
             for(String[] item:new String[][]{{"initial_binding","background-binding.json"},{"scope_binding","scope-binding.json"},{"completion_identity","completion-installed-identity.json"}})
                 actual.put(item[0],MobiMindPrivateFiles.read(new File(task,item[1]),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true));
         }
-        if(aborted!=null)aborted.requireEntries();
+        if(mobi!=null)mobi.requireEntries();
+        else if(aborted!=null)aborted.requireEntries();
         else if(cancelled==null)requireTaskEntries(task,postModel,workflowClose);
         else cancelled.requireEntries();
-        if(postModel)collectDrainedOriginals(root.path,task,failed,actual);
+        if(postModel&&mobi==null)collectDrainedOriginals(root.path,task,failed,actual);
         if(workflowClose)collectWorkflowOriginals(task,actual);
         Map<String,byte[]> originals=new LinkedHashMap<String,byte[]>();for(Map.Entry<String,MobiMindPrivateFiles.Read> entry:actual.entrySet())originals.put(entry.getKey(),entry.getValue().bytes);
         int uid=android.os.Process.myUid(),boot=Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,-1);
@@ -176,7 +198,7 @@ final class PublicPersonalNotesRecoveryClient {
         if(!apk.getPath().equals(PublicPersonalNotesAbsenceRecovery.string(controller,"source_path")))throw new IOException("备忘录独立缺席恢复的当前代码与安装身份不一致");
         MobiMindPrivateFiles.Read currentControl=MobiMindPrivateFiles.read(new File(root.path,"control-session.json"),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true);
         JSONObject control=PublicPersonalNotesAbsenceRecovery.object(currentControl.bytes);
-        if((lostLaunch||initialization||cancelled!=null||aborted!=null)&&"interrupted".equals(control.optString("status"))){
+        if((lostLaunch||initialization||cancelled!=null||aborted!=null||mobi!=null)&&"interrupted".equals(control.optString("status"))){
             String relative=PublicPersonalNotesAbsenceRecovery.lostLaunchOriginArchive(control);
             File recovery=existingDirectory(new File(root.path,"session-recovery"));
             for(String[] item:new String[][]{{"origin_control",relative},{"interruption_latch","control-session.interrupted.json"}}){
@@ -193,16 +215,21 @@ final class PublicPersonalNotesRecoveryClient {
             aborted.startupArchive="interrupted".equals(control.optString("status"));
             originals=PublicPersonalNotesAbsenceRecovery.packAbortedInputs(originals,aborted.history());
         }
+        if(mobi!=null){
+            mobi.startupArchive="interrupted".equals(control.optString("status"));
+            originals=PublicPersonalNotesAbsenceRecovery.packMobiInputs(originals,mobi.history());
+        }
         actual.put("current_control",currentControl);
         PublicPersonalNotesAbsenceRecovery.Request request=PublicPersonalNotesAbsenceRecovery.request(originals,currentControl.bytes,controller,uid,
                 UUID.randomUUID().toString(),SystemClock.elapsedRealtime(),boot);
-        if(request.postModelDrained||request.cancelledAfterActions)requireDrainedGeneration(request);
+        if((request.postModelDrained||request.cancelledAfterActions)&&!request.mobiFixedIntentReplyLost)requireDrainedGeneration(request);
         if(cancelled!=null){cancelled.requireUnchanged(request);for(Map.Entry<String,MobiMindPrivateFiles.Read> entry:actual.entrySet())request.requireOriginalBytes(entry.getKey(),entry.getValue().bytes);}
         if(aborted!=null){aborted.requireUnchanged(request);for(Map.Entry<String,MobiMindPrivateFiles.Read> entry:actual.entrySet())request.requireOriginalBytes(entry.getKey(),entry.getValue().bytes);}
+        if(mobi!=null){mobi.requireUnchanged(request);for(Map.Entry<String,MobiMindPrivateFiles.Read> entry:actual.entrySet())request.requireOriginalBytes(entry.getKey(),entry.getValue().bytes);}
         String command="CLASSPATH="+quote(apk.getPath())+" /system/bin/app_process / org.trillionnium.hepta.background.PublicPersonalNotesAbsenceMain --request "+quote(request.wire());
         // The complete command must also fit the unchanged root proc-census bound.
         if(command.getBytes(StandardCharsets.UTF_8).length>=60000)throw new IOException("备忘录独立缺席恢复命令超过完整进程核验上限");
-        check.check();if(aborted!=null)aborted.requireUnchanged(request);else if(cancelled==null)requireTaskEntries(task,postModel,workflowClose);else cancelled.requireUnchanged(request);if(lostLaunch||initialization)requireLostLaunchEntries(task,generation);for(MobiMindPrivateFiles.Read first:actual.values())first.unchangedPath();
+        check.check();if(mobi!=null)mobi.requireUnchanged(request);else if(aborted!=null)aborted.requireUnchanged(request);else if(cancelled==null)requireTaskEntries(task,postModel,workflowClose);else cancelled.requireUnchanged(request);if(lostLaunch||initialization)requireLostLaunchEntries(task,generation);for(MobiMindPrivateFiles.Read first:actual.values())first.unchangedPath();
         final Process process=new ProcessBuilder("su","-c",command).redirectErrorStream(true).start();
         final Capture capture=new Capture(process.getInputStream());Thread reader=new Thread(capture,"hepta-personal-notes-recovery-read");reader.setDaemon(true);reader.start();
         boolean exited=false;
@@ -214,7 +241,7 @@ final class PublicPersonalNotesRecoveryClient {
             byte[] output=capture.bytes;JSONObject verified=PublicPersonalNotesAbsenceRecovery.validate(PublicPersonalNotesAbsenceRecovery.object(output),request,
                     SystemClock.elapsedRealtime(),Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,-1));
             if(!PublicPersonalNotesAbsenceRecovery.same(controller,RecoveryControllerIdentity.read(context,uid,request.deadline)))throw new IOException("备忘录独立缺席恢复期间当前安装代码发生变化");
-            check.check();if(aborted!=null)aborted.requireUnchanged(request);else if(cancelled==null)requireTaskEntries(task,postModel,workflowClose);else cancelled.requireUnchanged(request);Receipt receipt=new Receipt(request,verified,output,command,SystemClock.elapsedRealtime(),actual,cancelled,aborted);
+            check.check();if(mobi!=null)mobi.requireUnchanged(request);else if(aborted!=null)aborted.requireUnchanged(request);else if(cancelled==null)requireTaskEntries(task,postModel,workflowClose);else cancelled.requireUnchanged(request);Receipt receipt=new Receipt(request,verified,output,command,SystemClock.elapsedRealtime(),actual,cancelled,aborted,mobi);
             receipt.requireOriginals(true);request.requireFence(SystemClock.elapsedRealtime(),Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,-1));
             return receipt;
         }catch(Exception error){
@@ -322,6 +349,7 @@ final class PublicPersonalNotesRecoveryClient {
         File task=existingDirectory(new File(existingDirectory(new File(root.path,"control-tasks")),request.taskId));
         if(request.cancelledAfterActions)task=cancelledRecoveryDirectory(root.path,request.requestId);
         if(request.workflowAbortedAfterBack)task=abortedRecoveryDirectory(root.path,request.requestId);
+        if(request.mobiFixedIntentReplyLost)task=mobiRecoveryDirectory(root.path,request.requestId);
         String base="background-personal-notes-absence-"+request.requestId;byte[] output=reader.isAlive()?null:capture.bytes;
         JSONObject value=new JSONObject().put("schema","hepta.personal-notes-absence-failed-attempt.v1")
                 .put("request_id",request.requestId).put("task_id",request.taskId).put("generation",request.generation)
@@ -357,6 +385,86 @@ final class PublicPersonalNotesRecoveryClient {
 
     /** Complete original task directory for the distinct one-Back aborted
      * workflow. No recovery files are admitted into this 29-member history. */
+    /** Complete original task membership, plus the closed typed Mobi file layout.
+     * Large memory/maps/log records remain in place and are not cleanup authority. */
+    private static final class MobiArchive {
+        final File task,worker,requests,request,logical;
+        final String requestId,cleanupNonce;
+        final Map<String,MobiMindPrivateFiles.Read> taskFiles=new java.util.TreeMap<String,MobiMindPrivateFiles.Read>();
+        boolean startupArchive;
+        MobiArchive(File root,File task,JSONObject failed,Map<String,MobiMindPrivateFiles.Read> actual)throws Exception{
+            this.task=task;String[] names=task.list();if(names==null||names.length!=19)throw new IOException("Mobi 单步任务原件数量不匹配");
+            Arrays.sort(names);long total=0;
+            for(String name:names){
+                if(!name.matches("[a-zA-Z0-9_.-]{1,128}"))throw new IOException("Mobi 任务原件路径无效");
+                MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(new File(task,name),PublicPersonalNotesAbsenceRecovery.MAX_RECEIPT,true);
+                total+=read.bytes.length;if(total>8388608)throw new IOException("Mobi 完整任务原件超过上限");taskFiles.put(name,read);
+            }
+            for(String[] item:new String[][]{{"step_model","step-01-model-0.json"},{"step_action","step-01-action.json"},
+                    {"fixed_intent_attempt","fixed-intent-01-attempt.json"},{"step_budget","step-01-budget-0.json"},
+                    {"notes_prompt_source","step-01-notes-prompt-source-0.json"},{"completion_identity","completion-installed-identity.json"}}){
+                MobiMindPrivateFiles.Read read=taskFiles.get(item[1]);
+                if(read==null||read.bytes.length>PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL)throw new IOException("Mobi 任务缺少完整语义原件");actual.put(item[0],read);
+            }
+            File runs=existingDirectory(new File(root,"runs"));String workerId=id(failed.getJSONObject("model_session"),"worker_generation");
+            requestId=id(PublicPersonalNotesAbsenceRecovery.object(actual.get("step_model").bytes),"run_id");
+            worker=existingDirectory(new File(runs,workerId));requests=existingDirectory(new File(worker,"requests"));request=existingDirectory(new File(requests,requestId));
+            for(String[] item:new String[][]{{"mobi_worker_launch","app-launch.json"},{"mobi_control","control.ndjson"},
+                    {"mobi_task_terminal","mobi047-task-terminal.json"},{"mobi_worker_terminal","mobi047-worker-terminal.json"},
+                    {"mobi_native_terminal","mobi047-terminal.json"},{"generation_identity","worker-generation.identity"}})
+                actual.put(item[0],MobiMindPrivateFiles.read(new File(worker,item[1]),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true));
+            JSONObject aggregate=PublicPersonalNotesAbsenceRecovery.object(actual.get("mobi_task_terminal").bytes);
+            if(!"hepta.mobi047.app-task-terminal.v1".equals(aggregate.optString("schema"))
+                    ||!HeptaAccessibilityService.sha(actual.get("mobi_task_terminal").bytes).equals(failed.getJSONObject("model_session").getString("app_receipt_sha256")))
+                throw new IOException("Mobi 终结原件不属于原模型会话");
+            String logicalId=id(aggregate,"logical_task_generation");
+            if(workerId.equals(requestId)||workerId.equals(logicalId)||requestId.equals(logicalId))throw new IOException("Mobi 各代目录身份重合");
+            logical=existingDirectory(new File(runs,logicalId));
+            actual.put("mobi_task_pending",MobiMindPrivateFiles.read(new File(logical,"mobi047-task-pending.json"),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true));
+            JSONObject terminal=PublicPersonalNotesAbsenceRecovery.object(actual.get("mobi_worker_terminal").bytes);
+            cleanupNonce=id(terminal.getJSONObject("generation_cleanup"),"cleanup_nonce");
+            actual.put("generation_cleanup_receipt",MobiMindPrivateFiles.read(new File(worker,"generation-cleanup-"+cleanupNonce+".json"),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true));
+            for(String[] item:new String[][]{{"mobi_app_delivery","app-delivery.json"},{"mobi_app_pending","app-pending.json"},{"mobi_app_receipt","app-receipt.json"},
+                    {"mobi_app_run","app-run.json"},{"mobi_display_lease","display-lease.txt"},{"mobi_formatted_prompt","formatted-prompt.txt"},
+                    {"mobi_grammar","grammar.gbnf"},{"mobi_input_ids","input-ids.json"},{"mobi_observation","observation.json"},{"mobi_owner","owner.txt"},
+                    {"mobi_prompt","prompt.txt"},{"mobi_raw","raw.txt"},{"mobi_receipt","receipt.json"},{"mobi_system","system.txt"}})
+                actual.put(item[0],MobiMindPrivateFiles.read(new File(request,item[1]),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true));
+            requireEntries();
+        }
+        JSONObject history()throws Exception{
+            org.json.JSONArray files=new org.json.JSONArray();for(Map.Entry<String,MobiMindPrivateFiles.Read> entry:taskFiles.entrySet())
+                files.put(new org.json.JSONArray().put(entry.getKey()).put(entry.getValue().bytes.length).put(HeptaAccessibilityService.sha(entry.getValue().bytes)));
+            return new JSONObject().put("schema","hepta.personal-notes-mobi047-fixed-intent-reply-lost-history.v1")
+                    .put("startup_archive",startupArchive).put("task_files",files);
+        }
+        private static void entries(File directory,java.util.Set<String> expected)throws Exception{
+            String[] found=directory.list();if(found==null||!new java.util.TreeSet<String>(Arrays.asList(found)).equals(expected))throw new IOException("Mobi 已关闭原件目录成员发生变化");
+            existingDirectory(directory);
+        }
+        private static java.util.Set<String> names(String... values){return new java.util.TreeSet<String>(Arrays.asList(values));}
+        void requireEntries()throws Exception{
+            entries(task,taskFiles.keySet());entries(requests,names(requestId));entries(logical,names("mobi047-task-pending.json"));
+            entries(request,names("app-delivery.json","app-pending.json","app-receipt.json","app-run.json","display-lease.txt","formatted-prompt.txt",
+                    "grammar.gbnf","input-ids.json","observation.json","owner.txt","prompt.txt","raw.txt","receipt.json","runtime-maps.txt","system.txt"));
+            entries(worker,names("app-launch.json","control.ndjson","generation-cleanup-"+cleanupNonce+".json","generation-cleanup-"+cleanupNonce+".stderr",
+                    "generation-cleanup-"+cleanupNonce+".stdout","memory.ndjson","mobi047-task-terminal.json","mobi047-terminal.json","mobi047-worker-terminal.json",
+                    "runtime-maps-ready.txt","stderr.log","worker-generation.identity","requests"));
+        }
+        void requireUnchanged(PublicPersonalNotesAbsenceRecovery.Request request)throws Exception{
+            requireEntries();
+            if(!request.mobiFixedIntentReplyLost||!PublicPersonalNotesAbsenceRecovery.same(history(),PublicPersonalNotesAbsenceRecovery.object(request.original("mobi_history"))))
+                throw new IOException("Mobi 完整任务原件清单发生变化");
+            for(Map.Entry<String,MobiMindPrivateFiles.Read> entry:taskFiles.entrySet()){
+                MobiMindPrivateFiles.Read first=entry.getValue();first.unchangedPath();
+                request.requireMobiTaskWitness(entry.getKey(),MobiMindPrivateFiles.read(first.path,PublicPersonalNotesAbsenceRecovery.MAX_RECEIPT,true).bytes);
+            }
+        }
+    }
+    private static File mobiRecoveryDirectory(File files,String request)throws Exception{
+        File recovery=MobiMindPrivateFiles.directory(new File(files,"session-recovery"),false);
+        return MobiMindPrivateFiles.directory(new File(recovery,"notes-mobi-absence-"+request),true);
+    }
+
     private static final class AbortedWorkflowArchive {
         final File task;final Map<String,MobiMindPrivateFiles.Read> taskFiles=new java.util.TreeMap<String,MobiMindPrivateFiles.Read>();
         boolean startupArchive;

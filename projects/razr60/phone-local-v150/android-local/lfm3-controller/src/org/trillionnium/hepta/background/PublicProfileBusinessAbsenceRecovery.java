@@ -197,6 +197,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
         public final boolean retainedBeforeFirstModel,retainedBeforeNativeSession,retainedAfterBusiness,historicalBrokerExitObserved;
         public final boolean retainedModelDoneCleanupFailure;
         private final boolean closingResponseHistory;
+        private final RetainedPreparationPresentationOrigin preparationPresentationOrigin;
         public final Integer historicalBrokerExitCode;
         private final Map<String,byte[]> originals;
         private final String taskPrefix,modelPrefix;
@@ -271,6 +272,13 @@ public final class PublicProfileBusinessAbsenceRecovery {
             need(same(broker,finalBroker)&&Boolean.TRUE.equals(broker.get("persisted")),"BUSINESS_BROKER_RECEIPT");byte[] output=task("background-broker-"+generation+".bin");
             need(number(broker,"stored_bytes")==output.length&&number(broker,"observed_bytes")==output.length&&ProfileIdentity.sha(output).equals(string(broker,"stored_sha256")),"BUSINESS_BROKER_BYTES");
             requireBootstrapPrefix(bootstrap.getJSONObject("broker_output"),broker,output);
+            // Keep the old valid-leaf contract intact. This distinct historical
+            // kind still requires every original-file/owner/clock check below;
+            // its serialized identity grants no task or display capability.
+            preparationPresentationOrigin=retainedBeforeNativeSession
+                    &&Boolean.FALSE.equals(bootstrap.getJSONObject("last_broker_response").getJSONObject("profile_last_leaf_validation").get("valid"))
+                    ?RetainedPreparationPresentationOrigin.bind(retainedBusinessTerminal(output),bootstrap.getJSONObject("last_broker_response"),
+                            m.liveOnly,target,generation,displayId,created,expires,started):null;
             JSONObject owned=retainedBeforeNativeSession?retainedPreparationOrigin(bootstrap,cleanup,output):retainedBeforeFirstModel?retainedOrigin(bootstrap,cleanup,output):retainedAfterBusiness?retainedBusinessOrigin(bootstrap,cleanup,output):postBusinessOrigin(bootstrap,cleanup,output);ownedRootTaskId=(int)number(owned,"root_task_id");ownedLeafTaskId=(int)number(owned,"leaf_task_id");ownedLeafTaskToken=string(owned,"leaf_task_token");
             long count=number(result,"steps");need((count>0||retainedBeforeFirstModel)&&count>=0&&count<=256&&taskId.equals(string(result,"task_id"))&&"blocked".equals(string(result,"status")),"BUSINESS_TERMINAL");steps=(int)count;
             no(result,"cleanup_known","completion_verified","external_model","automatic_replay","controller_completion_requested");
@@ -527,7 +535,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             need("hepta.profile-task-cleanup.v1".equals(string(end,"schema"))&&generation.equals(string(end,"generation"))
                     &&number(end,"display_id")==displayId&&target.sha256.equals(string(end,"target_sha256"))
                     &&number(end,"user_id")==target.profile.userId&&number(end,"user_serial")==target.profile.serial&&number(end,"full_uid")==target.fullUid
-                    &&"owned_target_only_with_unrelated_physical_history_audited".equals(string(end,"recents_absence_scope")),
+                    &&historicalScope(end.getJSONObject("public_foreign_recent_history")).equals(string(end,"recents_absence_scope")),
                     "PREPARATION_CUSTODY_OWNER");
             no(end,"cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present");yes(end,"identity_unknown");
             JSONArray rows=end.getJSONArray("owned_tasks");need(rows.length()==1,"PREPARATION_OWNED_COUNT");JSONObject owned=rows.getJSONObject(0);
@@ -536,9 +544,10 @@ public final class PublicProfileBusinessAbsenceRecovery {
             need(root>0&&root<=Integer.MAX_VALUE&&leaf>0&&leaf<=Integer.MAX_VALUE&&root!=leaf&&ProfileIdentity.uuid(token)
                     &&number(owned,"user_id")==target.profile.userId&&number(owned,"user_serial")==target.profile.serial
                     &&number(owned,"full_uid")==target.fullUid,"PREPARATION_OWNED_IDENTITY");no(owned,"live_absent","recents_absent");
-            requireHistoricalLeaf(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
+            if(preparationPresentationOrigin==null)requireHistoricalLeaf(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
+            else preparationPresentationOrigin.requireBound(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
             JSONObject history=end.getJSONObject("public_foreign_recent_history");
-            need("hepta.public-profile-history-custody.v2".equals(string(history,"schema"))&&target.sha256.equals(string(history,"target_sha256"))
+            need(concurrentHistory(history)&&target.sha256.equals(string(history,"target_sha256"))
                     &&"nonphysical_and_unresolved_recents".equals(string(history,"history_preservation_scope"))
                     &&number(history,"baseline_elapsed_ms")>=created&&number(history,"current_elapsed_ms")>=number(history,"baseline_elapsed_ms")
                     &&number(history,"current_elapsed_ms")<=started,"PREPARATION_HISTORY_IDENTITY");
@@ -557,6 +566,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             need(ownedIds.length()==2&&numberAt(ownedIds,0)==root&&numberAt(ownedIds,1)==leaf,"PREPARATION_HISTORY_OWNED");
             TreeSet<Long> unique=new TreeSet<Long>();for(int i=0;i<oldIds.length();i++){long id=numberAt(oldIds,i);
                 need(id>0&&id<=Integer.MAX_VALUE&&id!=root&&id!=leaf&&unique.add(id),"PREPARATION_HISTORY_BASELINE");}
+            requirePreservedHistoricalHistory(history,root,leaf);
             JSONObject detach=terminal.getJSONObject("public_surface_detach");
             need("hepta.public-own-group.surface-retirement.v1".equals(string(detach,"schema"))
                     &&"API_RETURNED_UNVERIFIED".equals(string(detach,"state")),"PREPARATION_RETIRED_SURFACE");
@@ -738,7 +748,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             need(refused?history.get("history_refusal_reason") instanceof String&&string(history,"history_refusal_reason").matches("[A-Z0-9_]{1,96}")
                     :history.get("history_refusal_reason")==JSONObject.NULL,"RETAINED_BUSINESS_HISTORY_REFUSAL");
             if(refused)no(history,"foreign_dormant_history_preserved");
-            if("hepta.public-profile-history-custody.v2".equals(string(history,"schema"))){
+            if(concurrentHistory(history)){
                 need("nonphysical_and_unresolved_recents".equals(string(history,"history_preservation_scope")),"RETAINED_BUSINESS_HISTORY_SCOPE");
                 for(String key:new String[]{"nonphysical_history_preserved","unrelated_physical_history_changes_observed","recents_presentation_changes_observed"})
                     need(history.get(key) instanceof Boolean,"RETAINED_BUSINESS_HISTORY_FLAG");
@@ -746,6 +756,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
                 for(String key:new String[]{"protected_history_sha256","current_protected_history_sha256"})need(ProfileIdentity.hash(string(history,key)),"RETAINED_BUSINESS_HISTORY_HASH");
                 need(same(prior.get("protected_history_sha256"),history.get("protected_history_sha256")),"RETAINED_BUSINESS_HISTORY_BASELINE");
             }
+            requirePreservedHistoryTransition(prior,history,root,leaf);
             JSONObject detach=terminal.getJSONObject("public_surface_detach");yes(detach,"admission_irrevocably_retired","worker_finished");
             no(detach,"provides_task_or_display_cleanup_proof","allows_input_or_model_resumption");
             need("API_RETURNED_UNVERIFIED".equals(string(detach,"state")),"RETAINED_BUSINESS_SURFACE_NOT_ABSENCE");
@@ -909,11 +920,15 @@ public final class PublicProfileBusinessAbsenceRecovery {
                     "nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority",
                     "history_preservation_scope","physical_history_frozen","unrelated_physical_history_changes_observed",
                     "protected_history_sha256","current_protected_history_sha256","nonphysical_history_preserved","recents_presentation_changes_observed"};
-            keys(old,historyKeys);keys(last,historyKeys);
-            need("hepta.public-profile-history-custody.v2".equals(string(old,"schema"))
-                    &&same(without(old,"current_elapsed_ms","current_raw_sha256","owned_target_absent"),
-                            without(last,"current_elapsed_ms","current_raw_sha256","owned_target_absent")),
+            keys(preservedHistoryFieldView(old),historyKeys);keys(preservedHistoryFieldView(last),historyKeys);
+            String[] historyChanging=preservedHistory(old)?new String[]{"current_elapsed_ms","current_raw_sha256","owned_target_absent","current_preserved_target_dormant_records"}
+                    :new String[]{"current_elapsed_ms","current_raw_sha256","owned_target_absent"};
+            need(concurrentHistory(old)
+                    &&same(without(old,historyChanging),without(last,historyChanging)),
                     "RETAINED_CLOSING_HISTORY_IDENTITY_CHANGED");
+            JSONArray closingOwned=old.getJSONArray("owned_task_ids");
+            need(closingOwned.length()==2,"BUSINESS_PRESERVED_CLOSING_OWNED_COUNT");
+            requirePreservedHistoryTransition(old,last,numberAt(closingOwned,0),numberAt(closingOwned,1));
             no(old,"owned_target_absent","history_refusal_latched");yes(last,"owned_target_absent");
             yes(old,"nonphysical_history_preserved");no(old,"serialized_task_ids_grant_authority","physical_history_frozen");
             long beforeAt=number(old,"current_elapsed_ms"),afterAt=number(last,"current_elapsed_ms");
@@ -991,8 +1006,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
             requireReleasedResponse(last,terminal,bootstrap.getJSONObject("app_display_readback"),cleanup.getJSONObject("app_display_readback"));
             need(number(bootstrap.getJSONObject("app_display_readback"),"observed_ended_elapsed_ms")<=number(cleanup.getJSONObject("app_display_readback"),"observed_ended_elapsed_ms"),"BUSINESS_RESPONSE_CLOCK");
             JSONObject cleaned=releasedCleanupFieldView(terminal.getJSONObject("profile_cleanup")),history=cleaned.getJSONObject("public_foreign_recent_history");
-            boolean concurrent="hepta.public-profile-history-custody.v2".equals(string(history,"schema"));
-            String historyScope=concurrent?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved";
+            boolean concurrent=concurrentHistory(history);
+            String historyScope=historicalScope(history);
             keys(cleaned,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid","cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","owned_tasks","public_foreign_recent_history","recents_absence_scope");
             need("hepta.profile-task-cleanup.v1".equals(string(cleaned,"schema"))&&generation.equals(string(cleaned,"generation"))&&number(cleaned,"display_id")==displayId
                     &&target.sha256.equals(string(cleaned,"target_sha256"))&&number(cleaned,"user_id")==target.profile.userId&&number(cleaned,"user_serial")==target.profile.serial
@@ -1015,6 +1030,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
                 JSONObject priorHistory=previous.getJSONObject("public_foreign_recent_history");requireHistoricalHistory(priorHistory,root,leaf,false);
                 for(String k:new String[]{"schema","target_sha256","baseline_elapsed_ms","baseline_raw_sha256","baseline_task_ids","owned_task_ids"})
                     need(same(priorHistory.get(k),history.get(k)),"BUSINESS_HISTORY_ORIGIN_CHANGED");
+                requirePreservedHistoryTransition(priorHistory,history,root,leaf);
                 if(concurrent)need(string(priorHistory,"protected_history_sha256").equals(string(history,"protected_history_sha256")),"BUSINESS_PROTECTED_HISTORY_CHANGED");
                 else need(string(priorHistory,"nonowned_history_sha256").equals(string(history,"nonowned_history_sha256")),"BUSINESS_HISTORY_CHANGED");
             }
@@ -1077,8 +1093,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
             requireHistoricalResponse(first,bootstrap.getJSONObject("app_display_readback"));requireHistoricalResponse(last,cleanup.getJSONObject("app_display_readback"));
             need(number(bootstrap.getJSONObject("app_display_readback"),"observed_ended_elapsed_ms")<=number(cleanup.getJSONObject("app_display_readback"),"observed_ended_elapsed_ms"),"BUSINESS_RESPONSE_CLOCK");
             JSONObject cleaned=terminal.getJSONObject("profile_cleanup"),history=cleaned.getJSONObject("public_foreign_recent_history");
-            boolean concurrent="hepta.public-profile-history-custody.v2".equals(string(history,"schema"));
-            String historyScope=concurrent?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved";
+            boolean concurrent=concurrentHistory(history);
+            String historyScope=historicalScope(history);
             keys(cleaned,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid","cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","owned_tasks","public_foreign_recent_history","recents_absence_scope");
             need("hepta.profile-task-cleanup.v1".equals(string(cleaned,"schema"))&&generation.equals(string(cleaned,"generation"))&&number(cleaned,"display_id")==displayId
                     &&target.sha256.equals(string(cleaned,"target_sha256"))&&number(cleaned,"user_id")==target.profile.userId&&number(cleaned,"user_serial")==target.profile.serial
@@ -1101,6 +1117,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
                 JSONObject priorHistory=previous.getJSONObject("public_foreign_recent_history");requireHistoricalHistory(priorHistory,root,leaf,false);
                 for(String k:new String[]{"schema","target_sha256","baseline_elapsed_ms","baseline_raw_sha256","baseline_task_ids","owned_task_ids"})
                     need(same(priorHistory.get(k),history.get(k)),"BUSINESS_HISTORY_ORIGIN_CHANGED");
+                requirePreservedHistoryTransition(priorHistory,history,root,leaf);
                 if(concurrent)need(string(priorHistory,"protected_history_sha256").equals(string(history,"protected_history_sha256")),"BUSINESS_PROTECTED_HISTORY_CHANGED");
                 else need(string(priorHistory,"nonowned_history_sha256").equals(string(history,"nonowned_history_sha256")),"BUSINESS_HISTORY_CHANGED");
             }
@@ -1135,8 +1152,57 @@ public final class PublicProfileBusinessAbsenceRecovery {
                     "display_matches","user_matches","parent_matches","full_uid_matches","top_activity_info_uid_matches","first_claim_launch_cookie","intent_package_matches","base_package_matches","top_package_matches","real_package_matches","orig_package_matches"};
             JSONObject checks=v.getJSONObject("checks");keys(checks,required);yes(checks,required);
         }
+        private static boolean preservedHistory(JSONObject h)throws Exception{
+            return "hepta.public-profile-history-custody.v3".equals(string(h,"schema"));
+        }
+        private static boolean concurrentHistory(JSONObject h)throws Exception{
+            return preservedHistory(h)||"hepta.public-profile-history-custody.v2".equals(string(h,"schema"));
+        }
+        private static String historicalScope(JSONObject h)throws Exception{
+            return preservedHistory(h)?"owned_target_only_with_preserved_target_dormant_history"
+                    :concurrentHistory(h)?"owned_target_only_with_unrelated_physical_history_audited"
+                    :"owned_target_only_with_foreign_history_preserved";
+        }
+        /** Closed data projection only; it never changes a schema or creates an
+         * owner. Original common checks still consume the unmodified history. */
+        private static JSONObject preservedHistoryFieldView(JSONObject h)throws Exception{
+            if(!preservedHistory(h))return h;
+            for(String key:new String[]{"target_full_uid","target_user_id","preserved_target_dormant_records",
+                    "current_preserved_target_dormant_records","target_recents_absent","serialized_history_grants_admission"})
+                need(h.has(key),"BUSINESS_PRESERVED_HISTORY_FIELD");
+            return without(h,"target_full_uid","target_user_id","preserved_target_dormant_records",
+                    "current_preserved_target_dormant_records","target_recents_absent","serialized_history_grants_admission");
+        }
+        private void requirePreservedHistoricalHistory(JSONObject h,long root,long leaf)throws Exception{
+            if(!preservedHistory(h))return;
+            keys(preservedHistoryFieldView(h),"schema","target_sha256","foreign_dormant_history_preserved","history_refusal_latched",
+                    "history_refusal_reason","baseline_elapsed_ms","current_elapsed_ms","baseline_raw_sha256","current_raw_sha256",
+                    "nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority",
+                    "history_preservation_scope","physical_history_frozen","unrelated_physical_history_changes_observed",
+                    "protected_history_sha256","current_protected_history_sha256","nonphysical_history_preserved","recents_presentation_changes_observed");
+            java.util.Set<Integer> baseline=new java.util.LinkedHashSet<Integer>(),owned=new java.util.LinkedHashSet<Integer>();
+            JSONArray old=h.getJSONArray("baseline_task_ids"),current=h.getJSONArray("owned_task_ids");
+            need(current.length()==2&&numberAt(current,0)==root&&numberAt(current,1)==leaf,"BUSINESS_PRESERVED_HISTORY_OWNED");
+            owned.add((int)root);owned.add((int)leaf);
+            for(int n=0;n<old.length();n++){long id=numberAt(old,n);need(id>0&&id<=Integer.MAX_VALUE&&baseline.add((int)id),"BUSINESS_PRESERVED_HISTORY_BASELINE");}
+            PublicProfileRecentHistory.requirePreservedTargetHistory(h,target,baseline,owned,displayId,
+                    number(h,"baseline_elapsed_ms"),number(h,"current_elapsed_ms"));
+        }
+        private void requirePreservedHistoryTransition(JSONObject a,JSONObject b,long root,long leaf)throws Exception{
+            if(!preservedHistory(a)&&!preservedHistory(b))return;
+            need(preservedHistory(a)&&preservedHistory(b)
+                    &&same(a.getJSONArray("preserved_target_dormant_records"),b.getJSONArray("preserved_target_dormant_records")),
+                    "BUSINESS_PRESERVED_HISTORY_ORIGIN_CHANGED");
+            requirePreservedHistoricalHistory(a,root,leaf);requirePreservedHistoricalHistory(b,root,leaf);
+            java.util.Set<Integer> baseline=new java.util.LinkedHashSet<Integer>(),owned=new java.util.LinkedHashSet<Integer>();
+            JSONArray ids=a.getJSONArray("baseline_task_ids");for(int n=0;n<ids.length();n++)baseline.add((int)numberAt(ids,n));
+            owned.add((int)root);owned.add((int)leaf);
+            PublicProfileRecentHistory.requirePreservedRecordPair(a.getJSONArray("current_preserved_target_dormant_records"),
+                    b.getJSONArray("current_preserved_target_dormant_records"),target,baseline,owned,displayId,
+                    number(a,"current_elapsed_ms"),number(b,"current_elapsed_ms"));
+        }
         private void requireHistoricalHistory(JSONObject h,long root,long leaf,boolean absent)throws Exception{
-            boolean concurrent="hepta.public-profile-history-custody.v2".equals(string(h,"schema"));
+            boolean concurrent=concurrentHistory(h);
             need((concurrent||"hepta.public-profile-history-custody.v1".equals(string(h,"schema")))&&target.sha256.equals(string(h,"target_sha256"))
                     &&h.get("history_refusal_reason")==JSONObject.NULL&&Boolean.valueOf(absent).equals(h.get("owned_target_absent"))
                     &&number(h,"baseline_elapsed_ms")>=created&&number(h,"current_elapsed_ms")>=number(h,"baseline_elapsed_ms")&&number(h,"current_elapsed_ms")<=started,"BUSINESS_HISTORICAL_HISTORY");
@@ -1150,6 +1216,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             }
             JSONArray owned=h.getJSONArray("owned_task_ids"),baseline=h.getJSONArray("baseline_task_ids");need(owned.length()==2&&numberAt(owned,0)==root&&numberAt(owned,1)==leaf,"BUSINESS_HISTORY_OWNED_SET");
             TreeSet<Long> ids=new TreeSet<Long>();for(int i=0;i<baseline.length();i++){long n=numberAt(baseline,i);need(n>0&&n<=Integer.MAX_VALUE&&n!=root&&n!=leaf&&ids.add(n),"BUSINESS_HISTORY_BASELINE");}
+            requirePreservedHistoricalHistory(h,root,leaf);
         }
         private void requireVisualStamp(JSONObject stamp,String path)throws Exception{
             byte[] bytes=original(path);
@@ -1426,13 +1493,16 @@ public final class PublicProfileBusinessAbsenceRecovery {
             if(Boolean.TRUE.equals(early.get("eof_seen")))need(size==output.length,"PUBLIC_POSTLAUNCH_EARLY_EOF_DIFFERS");
             if(Boolean.TRUE.equals(early.get("persisted")))need(same(early,complete),"PUBLIC_POSTLAUNCH_PERSISTED_RECEIPT_CHANGED");
         }
-        public JSONObject recordedOwnedIdentity()throws Exception{return new JSONObject().put("display_id",displayId)
+        public JSONObject recordedOwnedIdentity()throws Exception{JSONObject identity=new JSONObject().put("display_id",displayId)
                 .put("root_task_id",ownedRootTaskId).put("leaf_task_id",ownedLeafTaskId).put("leaf_task_token",ownedLeafTaskToken)
                 .put("user_id",target.profile.userId).put("user_serial",target.profile.serial).put("full_uid",target.fullUid)
                 .put("target_sha256",target.sha256).put("public_scope_sha256",publicScope.sha256)
-                .put("serialized_identity_grants_mutation_authority",false);}
+                .put("serialized_identity_grants_mutation_authority",false);
+            if(preparationPresentationOrigin!=null)identity.put("preparation_origin",preparationPresentationOrigin.evidence());
+            return identity;}
         public void requireRecordedLiveAbsent(ProfileTaskPolicy.Snapshot live)throws Exception{
             if(!postlaunch)return;
+            if(retainedLive!=null&&retainedLive.preservesTargetHistory())retainedLive.recent.requireProtectedNoLive(live);
             need(!live.allIds.contains(ownedRootTaskId)&&!live.allIds.contains(ownedLeafTaskId),"PUBLIC_POSTLAUNCH_OWNED_ID_REUSED");
             for(ProfileTaskPolicy.Root root:live.roots)need(root.display!=displayId,"PUBLIC_POSTLAUNCH_RECORDED_DISPLAY_TASK_PRESENT");
             for(ProfileTaskPolicy.Leaf leaf:live.leaves.values())need(leaf.display!=displayId,"PUBLIC_POSTLAUNCH_RECORDED_DISPLAY_TASK_PRESENT");
@@ -1446,8 +1516,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
         }
         public void requireFence(long now,int boot)throws Exception{need(boot==requestBoot&&boot==oldBoot&&now>=started&&now<deadline&&now>expires+EXPIRY_GRACE_MS,"BUSINESS_BOOT_TTL_OR_DEADLINE");}
         public byte[] original(String relative)throws Exception{byte[] b=originals.get(relative);need(b!=null,"BUSINESS_INPUT_MISSING");return b.clone();}
-        public String proofSchema(){return manifest.liveOnly?RetainedLiveRecovery.SCHEMA:SCHEMA;}
-        public String source(){return manifest.liveOnly?RetainedLiveRecovery.SOURCE:retainedBeforeNativeSession?"fresh_public_profile_absence_after_failed_preparation_without_native_session":retainedBeforeFirstModel?"fresh_public_profile_absence_after_unconfirmed_pre_model_close":retainedModelDoneCleanupFailure?RETAINED_MODEL_DONE_SOURCE:retainedAfterBusiness?RETAINED_BUSINESS_SOURCE:SOURCE;}
+        public String proofSchema(){return manifest.liveOnly?retainedLive.proofSchema():preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.PROOF_SCHEMA:SCHEMA;}
+        public String source(){return manifest.liveOnly?retainedLive.source():preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.SOURCE:retainedBeforeNativeSession?"fresh_public_profile_absence_after_failed_preparation_without_native_session":retainedBeforeFirstModel?"fresh_public_profile_absence_after_unconfirmed_pre_model_close":retainedModelDoneCleanupFailure?RETAINED_MODEL_DONE_SOURCE:retainedAfterBusiness?RETAINED_BUSINESS_SOURCE:SOURCE;}
         public boolean retainedCurrentAbsenceRequired(){return retainedBeforeFirstModel||retainedAfterBusiness;}
         public boolean hasRetainedHistoryRecord(){return retainedBeforeNativeSession||retainedAfterBusiness;}
         public JSONObject originalHistoryRefusal()throws Exception{
@@ -1481,6 +1551,11 @@ public final class PublicProfileBusinessAbsenceRecovery {
     private static JSONObject validateMode(JSONObject value,Request r,long now,int boot,boolean liveOnly)throws Exception{
         need(r!=null&&liveOnly==r.manifest.liveOnly,"BUSINESS_REQUEST_MISSING");r.requireFence(now,boot);
         JSONObject vocabulary=liveOnly?without(value,"current_live_absence_verified","retained_recent_history_origin","recent_history_removed","same_app_launch_admitted"):value;
+        boolean preserved=liveOnly&&r.retainedLive.preservesTargetHistory();
+        if(preserved){
+            need(value.get("current_owned_absence_verified") instanceof Boolean,"PRESERVED_RECOVERY_CURRENT_ABSENCE_TYPE");no(value,"target_recents_absent");
+            vocabulary=without(vocabulary,"current_owned_absence_verified","target_recents_absent");
+        }
         keys(r.hasRetainedHistoryRecord()?without(vocabulary,"original_history_refusal","historical_broker_process"):vocabulary,"schema","source","request_id","task_id","generation","owner_uid","owner_sha256","journal_sha256","manifest_sha256","originals_sha256",
                 "public_scope_wire","public_scope_sha256","profile_target_wire","target_sha256","display_name","old_boot_count","current_boot_count","lease_expires_elapsed_ms",
                 "request_started_elapsed_ms","started_elapsed_ms","finished_elapsed_ms","deadline_elapsed_ms","current_controller","before","after","current_absence_verified",
@@ -1514,6 +1589,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
                 &&number(first.getJSONObject("process"),"self_start_ticks")==number(last.getJSONObject("process"),"self_start_ticks"),"BUSINESS_DOUBLE_SAMPLE");
         if(r.retainedCurrentAbsenceRequired())need(string(first,"firmware_fingerprint_sha256").equals(string(last,"firmware_fingerprint_sha256")),"RETAINED_FIRMWARE_CHANGED");
         long age=(number(last,"finished_elapsed_ms")-number(first,"started_elapsed_ms"))/1000+2;
+        if(preserved)need(same(value.get("current_owned_absence_verified"),last.getJSONObject("recents").get("current_owned_recents_absent")),
+                "PRESERVED_RECOVERY_CURRENT_ABSENCE_SCOPE");
         if(liveOnly)PublicProfileRecentHistory.requireSameRetainedRecoveryEvidence(first.getJSONObject("recents"),last.getJSONObject("recents"),r.retainedLive,age);
         else PublicProfileRecentHistory.requireSameRecoveryEvidence(first.getJSONObject("recents"),last.getJSONObject("recents"),r.target,age);
         return object(value.toString().getBytes(StandardCharsets.UTF_8));
@@ -1537,6 +1614,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             need(ids.length()>=number(live,"root_count")&&ids.length()<=number(live,"root_count")+number(live,"leaf_count"),"PUBLIC_POSTLAUNCH_LIVE_MEMBERSHIP");
             for(int i=0;i<ids.length();i++){long id=numberAt(ids,i);need(id>0&&id<=Integer.MAX_VALUE&&seen.add(id)
                     &&id!=r.ownedRootTaskId&&id!=r.ownedLeafTaskId,"PUBLIC_POSTLAUNCH_OWNED_ID_REUSED");}
+            if(r.retainedLive!=null)r.retainedLive.requireNoLiveIds(seen);
             ProfilePrelaunchRecovery.keys(r.hasRetainedHistoryRecord()?without(displays,"including_disabled"):displays,"complete","count","snapshot_sha256","exact_name_absent","recorded_id_absent");
             if(r.hasRetainedHistoryRecord())yes(displays,"including_disabled");
             need(Boolean.TRUE.equals(displays.get("recorded_id_absent")),"PUBLIC_POSTLAUNCH_DISPLAY_ID_REUSED");
@@ -1547,7 +1625,11 @@ public final class PublicProfileBusinessAbsenceRecovery {
         need(Boolean.TRUE.equals(live.get("complete"))&&number(live,"root_count")>0&&number(live,"root_count")<=ProfileTaskPolicy.MAX_ROOTS
                 &&number(live,"leaf_count")>=0&&number(live,"leaf_count")<=ProfileTaskPolicy.MAX_LEAVES&&ProfileIdentity.hash(string(live,"snapshot_sha256"))
                 &&number(live,"target_user_id")==10&&live.getJSONArray("target_task_ids").length()==0,"PUBLIC_RECOVERY_LIVE_SAMPLE");
-        if(r.retainedLive!=null)PublicProfileRecentHistory.requireSameRetainedRecoveryEvidence(recent,recent,r.retainedLive,0);
+        if(r.retainedLive!=null){
+            if(r.retainedLive.preservesTargetHistory())need(number(recent,"observed_elapsed_ms")>=a&&number(recent,"observed_elapsed_ms")<=b,
+                    "PRESERVED_RECOVERY_RECENTS_CLOCK");
+            PublicProfileRecentHistory.requireSameRetainedRecoveryEvidence(recent,recent,r.retainedLive,0);
+        }
         else{PublicProfileRecentHistory.requireSameEvidence(recent,recent,r.target);
             r.requireRecordedRecentsAbsent(string(recent,"raw_text"));}
         need(Boolean.TRUE.equals(displays.get("complete"))&&number(displays,"count")>=2&&number(displays,"count")<=256

@@ -5,8 +5,11 @@ import java.util.Objects;
 /** Bounded stability of the complete observed graph; never authorizes an effect. */
 public final class ObservationStabilityGate {
     // Retries share the original caller deadline; this cap never grants a new observation window.
-    public static final long SAMPLE_GAP_MS=200, SETTLE_LIMIT_MS=10000,
-            CAPTURE_MARGIN_MS=2000, TOTAL_LIMIT_MS=SETTLE_LIMIT_MS+CAPTURE_MARGIN_MS;
+    // Actual managed-App censuses require about 1.0-1.7 s each.
+    // Allow a stable pair after a discarded capture, then reserve two
+    // fresh full graphs plus PNG work. Task/lease clocks never renew.
+    public static final long SAMPLE_GAP_MS=200, SETTLE_LIMIT_MS=15000,
+            CAPTURE_MARGIN_MS=5000, TOTAL_LIMIT_MS=SETTLE_LIMIT_MS+CAPTURE_MARGIN_MS;
     public enum Result { WAIT, READY, EXPIRED, CANCELLED }
 
     /** One total observation budget, clipped to the task. Capture/retry never renews it. */
@@ -20,13 +23,13 @@ public final class ObservationStabilityGate {
     // A separately admitted first Xiaomi read receives this budget before any sampling.
     // These pure clock values grant no observation, input or ownership authority.
     static final long INITIAL_XIAOMI_TOTAL_MS=20000, INITIAL_XIAOMI_SETTLE_MS=18000,
-            INITIAL_LEASE_CLEANUP_RESERVE_MS=60000;
+            INITIAL_XIAOMI_CAPTURE_MS=2000, INITIAL_LEASE_CLEANUP_RESERVE_MS=60000;
     static long initialXiaomiRequestDeadline(long firstInitialStart,long taskDeadline,long leaseExpiry){
         if(firstInitialStart<0||taskDeadline<0||leaseExpiry<INITIAL_LEASE_CLEANUP_RESERVE_MS)
             throw new IllegalArgumentException("original elapsed clocks required");
         long cap=firstInitialStart>Long.MAX_VALUE-INITIAL_XIAOMI_TOTAL_MS?Long.MAX_VALUE:firstInitialStart+INITIAL_XIAOMI_TOTAL_MS;
         long end=Math.min(cap,Math.min(taskDeadline,leaseExpiry-INITIAL_LEASE_CLEANUP_RESERVE_MS));
-        if(end<=firstInitialStart||end-firstInitialStart<=CAPTURE_MARGIN_MS)
+        if(end<=firstInitialStart||end-firstInitialStart<=INITIAL_XIAOMI_CAPTURE_MS)
             throw new IllegalArgumentException("initial read cannot consume its capture or lease cleanup reserve");
         return end;
     }
@@ -34,7 +37,7 @@ public final class ObservationStabilityGate {
                                                   long taskDeadline,long leaseExpiry){
         long end=initialXiaomiRequestDeadline(firstInitialStart,taskDeadline,leaseExpiry);
         long settleCap=firstInitialStart>Long.MAX_VALUE-INITIAL_XIAOMI_SETTLE_MS?Long.MAX_VALUE:firstInitialStart+INITIAL_XIAOMI_SETTLE_MS;
-        long settle=Math.min(settleCap,end-CAPTURE_MARGIN_MS);
+        long settle=Math.min(settleCap,end-INITIAL_XIAOMI_CAPTURE_MS);
         if(requestDeadline!=end||requestStarted<firstInitialStart||requestStarted>=settle)
             throw new IllegalArgumentException("initial read must share its first absolute deadline");
         return new ObservationStabilityGate(requestStarted,end,settle);

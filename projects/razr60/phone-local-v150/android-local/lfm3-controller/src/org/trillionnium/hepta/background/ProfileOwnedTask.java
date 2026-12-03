@@ -25,6 +25,7 @@ public final class ProfileOwnedTask {
         ProfileTaskPolicy.Snapshot snapshot()throws Exception;
         ProfileTaskPolicy.Recents recents()throws Exception;
         default String publicRecentsDump()throws Exception{throw new IllegalStateException("PUBLIC_HISTORY_PLATFORM_UNAVAILABLE");}
+        default long publicHistoryDeadline(){throw new IllegalStateException("PUBLIC_HISTORY_DEADLINE_UNAVAILABLE");}
         List<BackgroundOwnedSingleTask.Task> roots()throws Exception;
         List<BackgroundOwnedSingleTask.Task> children(Object token)throws Exception;
         void createRoot(Object cookie)throws Exception;
@@ -180,6 +181,13 @@ public final class ProfileOwnedTask {
     /** Package-local public-mode observation seam. The default private path has
      * no dependency on public recents/JSON adapters and retains its strict gate. */
     interface PublicRecentHistory {
+        default boolean currentDormantHistory(){return false;}
+        default void observeCurrentParsed(String raw,ProfileTaskPolicy.Recents.Observation parsed,
+                ProfileTarget target,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+                ProfileTaskPolicy.Snapshot global,ProfilePermissionTransient.Proof permission,int display,
+                long began,long deadline,java.util.function.LongSupplier clock,boolean initialization)throws Exception{
+            throw new IllegalStateException("PUBLIC_HISTORY_CURRENT_READ_UNAVAILABLE");
+        }
         void observe(String raw,ProfileTarget target,BackgroundOwnedSingleTask.Task root,
                 BackgroundOwnedSingleTask.Task leaf,int display,long elapsed)throws Exception;
         default void observeParsed(String raw,ProfileTaskPolicy.Recents.Observation parsed,ProfileTarget target,
@@ -224,6 +232,9 @@ public final class ProfileOwnedTask {
         default RetainedRecentIdentity retainedRecent(){return null;}
         default boolean dormantRecentRetained(){return false;}
         default Map<String,Object> dormantRecentEvidence(){return Collections.emptyMap();}
+        default boolean preservedTargetHistory(){return false;}
+        default void requireProtectedNoLive(ProfileTaskPolicy.Snapshot live)throws Exception{}
+        default Map<String,Object> preservedTargetEvidence(){return Collections.emptyMap();}
     }
     private final Platform platform;
     private final ProfileTarget target;
@@ -706,6 +717,10 @@ public final class ProfileOwnedTask {
         RetainedRecentIdentity retainedRecent(ProfileTarget target,long now)throws ProfileTaskPolicy.Refusal{
             requireCurrent(target,now);need(claimed,"PROFILE_RETAINED_PHYSICAL_READ_NOT_CLAIMED");return owned==null?recentOnly:null;
         }
+        RetainedRecentIdentity protectedRecent(ProfileTarget target,long now)throws ProfileTaskPolicy.Refusal{
+            requireCurrent(target,now);need(claimed,"PROFILE_RETAINED_PHYSICAL_READ_NOT_CLAIMED");
+            return recentOnly!=null&&recentOnly.preservesTargetHistory()?recentOnly:owned==null?recentOnly:null;
+        }
         PublicOwnGroupPhysicalFence.OwnedPair claim(ProfileTarget target,long now)throws ProfileTaskPolicy.Refusal{
             requireCurrent(target,now);need(!claimed,"PROFILE_RETAINED_PHYSICAL_READ_ALREADY_CLAIMED");claimed=true;return owned;
         }
@@ -720,7 +735,8 @@ public final class ProfileOwnedTask {
             this.owner=owner;this.facts=Collections.unmodifiableMap(new LinkedHashMap<String,Object>(facts));
         }
         Map<String,Object> evidence(){return facts;}
-        boolean liveOnly(){return Boolean.TRUE.equals(facts.get("dormant_recent_retained"));}
+        boolean preservedTargetHistory(){return "hepta.retained-profile-cleanup-interval.v4".equals(facts.get("schema"));}
+        boolean liveOnly(){return preservedTargetHistory()||Boolean.TRUE.equals(facts.get("dormant_recent_retained"));}
     }
     private static final class RetainedSample {
         final boolean rootLive,leafLive,rootRecent,leafRecent;
@@ -781,7 +797,7 @@ public final class ProfileOwnedTask {
         }
         platform.pause();current=retainedCleanupSample(fresh,outside,deadline,handle,true);
         need(current.liveResourcesRetired(),"PROFILE_RETAINED_TASK_REAPPEARED");
-        if(current.leafRecent){
+        if(current.leafRecent||fresh.preservedTargetHistory()){
             current=retainedCleanupSample(fresh,outside,deadline,handle,true);
             need(current.liveResourcesRetired(),"PROFILE_RETAINED_PRE_RELEASE_LIVE_REAPPEARED");
         }else handle.requireState(true);
@@ -793,11 +809,18 @@ public final class ProfileOwnedTask {
         }
         need(historical.equals(publicHistory.evidence()),"PROFILE_RETAINED_ORIGINAL_HISTORY_CHANGED");
         Map<String,Object> facts=new LinkedHashMap<String,Object>();
-        boolean liveOnly=current.leafRecent;
-        facts.put("schema",liveOnly?"hepta.retained-profile-cleanup-interval.v3":"hepta.retained-profile-cleanup-interval.v2");
-        if(liveOnly){facts.put("live_resources_absent",true);facts.put("dormant_recent_retained",true);
+        boolean preserved=fresh.preservedTargetHistory(),liveOnly=current.leafRecent||preserved;
+        facts.put("schema",preserved?"hepta.retained-profile-cleanup-interval.v4"
+                :liveOnly?"hepta.retained-profile-cleanup-interval.v3":"hepta.retained-profile-cleanup-interval.v2");
+        if(liveOnly){facts.put("live_resources_absent",true);facts.put("dormant_recent_retained",current.leafRecent);
             facts.put("recent_history_removed",false);facts.put("same_app_launch_admitted",false);
-            facts.put("retained_dormant_recent",fresh.dormantRecentEvidence());}
+            facts.put("retained_dormant_recent",current.leafRecent?fresh.dormantRecentEvidence():org.json.JSONObject.NULL);}
+        if(preserved){
+            facts.put("preserved_target_history",fresh.preservedTargetEvidence());
+            facts.put("owned_recent_identity",fresh.retainedRecent().recordedEvidence());
+            facts.put("current_owned_tasks_absent",current.tasksAbsent());
+            facts.put("target_recents_absent",false);
+        }
         facts.put("generation",generation);
         facts.put("target_sha256",target.sha256);facts.put("display_id",display);facts.put("root_task_id",root.id);facts.put("leaf_task_id",leaf.id);
         facts.put("started_elapsed_ms",began);facts.put("finished_elapsed_ms",platform.now());facts.put("deadline_elapsed_ms",deadline);
@@ -842,6 +865,7 @@ public final class ProfileOwnedTask {
             need(beforeRelease&&baseline==null,"PROFILE_RETAINED_HISTORY_START_SCOPE");
             history=publicHistory.beginRetainedCleanup(raw,target,root,leaf,display,observed,owned);
         }else history.observe(raw,observed,owned);
+        history.requireProtectedNoLive(all);
         if(!leafLive&&history.retainedRecent()!=null)history.retainedRecent().requireNoLiveLeaf(all);
         List<List<?>> outside=history.outsideTasks(all,root.id);
         need(baseline==null||baseline.equals(outside),"PROFILE_RETAINED_OUTSIDE_TASK_CHANGED");
@@ -855,6 +879,7 @@ public final class ProfileOwnedTask {
         requireRetainedFresh(observedStarted,deadline);actual(false);
         ProfileTaskPolicy.Snapshot all=platform.snapshot();
         need(baseline.equals(history.outsideTasks(all,root.id)),"PROFILE_RETAINED_FINAL_OUTSIDE_CHANGED");
+        history.requireProtectedNoLive(all);
         List<BackgroundOwnedSingleTask.Task> roots=checked(platform.roots());need(roots.size()==1,"PROFILE_RETAINED_FINAL_ROOT_MISSING");
         requireRootIdentity(roots.get(0));List<BackgroundOwnedSingleTask.Task> children=checked(platform.children(root.token));
         if(requireLeafNow){
@@ -938,7 +963,9 @@ public final class ProfileOwnedTask {
         out.put("owned_tasks",owned);
         if(normalCleanupPhase!=null)out.put("normal_cleanup_phase",normalCleanupPhase.evidence());
         if(publicHistory!=null){Map<String,Object> history=publicHistory.evidence();out.put("public_foreign_recent_history",history);
-            out.put("recents_absence_scope","hepta.public-profile-history-custody.v2".equals(history.get("schema"))
+            out.put("recents_absence_scope","hepta.public-profile-history-custody.v3".equals(history.get("schema"))
+                    ?"owned_target_only_with_preserved_target_dormant_history"
+                    :"hepta.public-profile-history-custody.v2".equals(history.get("schema"))
                     ?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved");}
         return Collections.unmodifiableMap(out);
     }
@@ -1117,6 +1144,14 @@ public final class ProfileOwnedTask {
     }
     private ProfileTaskPolicy.Recents readRecents()throws Exception{
         if(publicHistory==null)return platform.recents();
+        if(publicHistory.currentDormantHistory()){
+            long began=platform.now(),deadline=platform.publicHistoryDeadline();
+            ProfileTaskPolicy.Snapshot global=platform.snapshot();String raw=platform.publicRecentsDump();
+            try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
+                publicHistory.observeCurrentParsed(raw,parsed,target,root,leaf,global,null,display,
+                        began,deadline,platform::now,false);return parsed.result();
+            }
+        }
         String raw=platform.publicRecentsDump();
         try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
             publicHistory.observeParsed(raw,parsed,target,root,leaf,display,platform.now());return parsed.result();
@@ -1126,6 +1161,14 @@ public final class ProfileOwnedTask {
             BackgroundOwnedSingleTask.Task currentLeaf,ProfileTaskPolicy.Snapshot global,
             ProfilePermissionTransient.Proof permission)throws Exception{
         if(publicHistory==null)return platform.recents();
+        if(publicHistory.currentDormantHistory()){
+            long began=platform.now(),deadline=platform.publicHistoryDeadline();
+            ProfileTaskPolicy.Snapshot current=platform.snapshot();String raw=platform.publicRecentsDump();
+            try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
+                publicHistory.observeCurrentParsed(raw,parsed,target,currentRoot,currentLeaf,current,permission,display,
+                        began,deadline,platform::now,initializationRecentProbe);return parsed.result();
+            }
+        }
         String raw=platform.publicRecentsDump();
         try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
             if(initializationRecentProbe)
@@ -1256,6 +1299,24 @@ public final class ProfileOwnedTask {
                 // No second exception is caught: the new graph and new raw census
                 // pass the unchanged strict history path, or its failure is latched.
                 verifyPublicRecentHistory();
+            }catch(ProfilePermissionTransient.ReadChanged changed){
+                // The response may straddle an owned permission-to-target exit.
+                // The rejected pair grants no proof; use the existing exact exit
+                // classification and the same lifetime resample budget as history.
+                ProfilePermissionTransient.ReadChanged pinned=changed.readyConfirmationExit(target);
+                need(!initializationRecentResampleUsed,"PROFILE_INITIALIZATION_RESAMPLE_EXHAUSTED");
+                initializationRecentProbe=false;initializationRecentResampleUsed=true;
+                requireRootIdentity(pinned.exitedRoot);requireRootIdentity(pinned.root);
+                need(leaf!=null&&sameTask(leaf,pinned.exitedLeaf)&&sameTask(leaf,pinned.leaf)
+                        &&pinned.exitedLeaf.uid==target.fullUid&&pinned.leaf.uid==target.fullUid,
+                        "PROFILE_PERMISSION_LEAF_CHANGED_DURING_READ");
+                platform.guard();actual(true);long now=platform.now();
+                need(now<deadline&&deadline-now>20,"PROFILE_PERMISSION_READ_DEADLINE");
+                platform.pause();platform.guard();actual(true);
+                need(platform.now()<deadline,"PROFILE_PERMISSION_READ_DEADLINE");
+                // A single new complete graph must match the after-pair before
+                // strict global/leaf/history checks. No replacement is retried.
+                observeTreeSample(false,pinned);
             }
             platform.guard();actual(true);need(platform.now()<deadline,"PROFILE_PERMISSION_READ_DEADLINE");
         }finally{initializationRecentProbe=false;}

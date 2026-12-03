@@ -42,10 +42,13 @@ final class RetainedProfileCleanupAttempt {
     }
     synchronized ProfileOwnedTask.RetainedCleanupProof completedProof(){return finished?proof:null;}
     synchronized Map<String,Object> evidence(){
-        boolean liveOnly=finished&&proof!=null&&proof.liveOnly();
+        boolean liveOnly=finished&&proof!=null&&proof.liveOnly(),preserved=liveOnly&&proof.preservedTargetHistory();
         Map<String,Object> value=new LinkedHashMap<String,Object>();
-        value.put("schema",liveOnly?"hepta.retained-profile-cleanup-attempt.v2":"hepta.retained-profile-cleanup-attempt.v1");
+        value.put("schema",preserved?"hepta.retained-profile-cleanup-attempt.v3"
+                :liveOnly?"hepta.retained-profile-cleanup-attempt.v2":"hepta.retained-profile-cleanup-attempt.v1");
         if(liveOnly){value.put("current_live_absence_verified",true);value.put("recent_history_retained",true);}
+        if(preserved){value.put("current_owned_absence_verified",proof.evidence().get("current_owned_tasks_absent"));
+            value.put("target_recents_absent",false);}
         value.put("request",request==null?null:request.evidence());value.put("claimed",request!=null);value.put("entered",entered);
         value.put("finished",finished);value.put("finished_elapsed_ms",finishedAt);value.put("current_absence_verified",finished&&proof!=null&&!liveOnly);
         value.put("failure",failure);value.put("interval",proof==null?null:proof.evidence());

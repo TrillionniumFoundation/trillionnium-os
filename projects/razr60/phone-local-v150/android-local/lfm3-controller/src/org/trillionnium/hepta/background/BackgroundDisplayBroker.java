@@ -640,7 +640,11 @@ public final class BackgroundDisplayBroker {
                             .put("goal_independently_verified",false));
                     }
                     dispatched = true; launched.add(r.packageName);
-                    if(publicNotesCustody!=null)publicNotesCustody.markLaunch();
+                    if(publicNotesCustody!=null){
+                        PublicPersonalNotesReader reader=publicNotesReader;
+                        if(reader==null)throw new IOException("NOTES_ACTIVE_READER_UNAVAILABLE");
+                        reader.markLaunch(publicNotesCustody);
+                    }
                     effectInFlight = true;
                     try {
                         // systemMain() supplies a Context but does not register this shell process as
@@ -741,9 +745,12 @@ public final class BackgroundDisplayBroker {
     private ProfilePackages.Readback profilePreflight(long deadline)throws Exception{
         if(config.publicOwnGroupScope==null)return ProfileTaskPlatform.preflight(activityTasks,profilePackages,config.profileTarget,deadline);
         ProfilePackages.Readback actual=ProfileTaskPlatform.publicPreflight(activityTasks,profilePackages,config.profileTarget,deadline);
-        String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
-        if(publicProfileHistory==null)publicProfileHistory=new PublicProfileRecentHistory.Baseline(PublicProfileRecentHistory.absence(raw,actual.target),SystemClock.elapsedRealtime());
-        else publicProfileHistory.requireTargetAbsent(raw,actual.target,SystemClock.elapsedRealtime());
+        long began=SystemClock.elapsedRealtime();String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
+        ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+        if(publicProfileHistory==null)publicProfileHistory=new PublicProfileRecentHistory.Baseline(
+                PublicProfileRecentHistory.currentTargetHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime),
+                SystemClock.elapsedRealtime());
+        else publicProfileHistory.requireCurrentTargetAbsent(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime);
         // Both actual Binder samples still reject the selected target; unrelated
         // physical tasks require independent full UID/Recents identity joins.
         ProfileTaskPlatform.targetSnapshot(activityTasks,actual.target,()->deadline).requireDedicatedEmpty(actual.target);return actual;
@@ -762,13 +769,15 @@ public final class BackgroundDisplayBroker {
         guard(request,true);
     }
     private void requireUnlaunchedProfileEmpty()throws Exception {
+        long began=SystemClock.elapsedRealtime(),deadline=profileDeadline();
         ProfileTaskPolicy.Snapshot snapshot=profileTargetSnapshot();
         snapshot.requireDedicatedEmpty(config.profileTarget);
         String raw=BackgroundTaskOrganizer.profileRecents(()->profileDeadline());
         if(config.publicOwnGroupScope==null)ProfileTaskPolicy.Recents.parse(raw).requireDedicatedEmpty(config.profileTarget);
         else{
             if(publicProfileHistory==null)throw new BrokerProtocol.Refusal("PUBLIC_HISTORY_BASELINE_UNAVAILABLE");
-            publicProfileHistory.requireTargetAbsent(raw,config.profileTarget,SystemClock.elapsedRealtime());
+            ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+            publicProfileHistory.requireCurrentTargetAbsent(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime);
         }
         for(ProfileTaskPolicy.Root root:snapshot.roots)if(root.display==displayId)
             throw new BrokerProtocol.Refusal("PROFILE_FOREIGN_ROOT_ON_DISPLAY");
@@ -1301,7 +1310,7 @@ public final class BackgroundDisplayBroker {
                 }
                 if(publicNotesCustody!=null&&publicNotesReader!=null){
                     phase=PublicPolicyFailureAudit.Phase.NOTES_FRAME_AND_CUSTODY;
-                    publicNotesCustody.observe(publicNotesReader.frame(publicNotesCustody),SystemClock.elapsedRealtime());
+                    publicNotesReader.observe(publicNotesCustody);
                 }
                 lastUnlockedCheck=SystemClock.elapsedRealtime();return;
             }catch(BrokerProtocol.Refusal refusal){throw refusal;}
@@ -1895,8 +1904,11 @@ public final class BackgroundDisplayBroker {
                     profileCleanupFailures.phase(ProfileCleanupFailureAudit.Phase.FINAL_GLOBAL_TASKS);
                     profileTargetSnapshot().requireDedicatedEmpty(config.profileTarget);
                     profileCleanupFailures.phase(ProfileCleanupFailureAudit.Phase.FINAL_PUBLIC_RECENTS);
-                    publicProfileHistory.requireTargetAbsent(BackgroundTaskOrganizer.profileRecents(()->profileDeadline()),
-                            config.profileTarget,SystemClock.elapsedRealtime());
+                    long began=SystemClock.elapsedRealtime(),deadline=profileDeadline();
+                    String finalRecents=BackgroundTaskOrganizer.profileRecents(()->deadline);
+                    ProfileTaskPolicy.Snapshot finalGlobal=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+                    publicProfileHistory.requireCurrentTargetAbsent(finalRecents,config.profileTarget,finalGlobal,
+                            began,deadline,SystemClock::elapsedRealtime);
                     if(normal!=null)normal.requireFresh(tasks);
                 }
                 synchronized(profileTerminalDecisionGate){
@@ -1924,7 +1936,8 @@ public final class BackgroundDisplayBroker {
         out.put("foreign_tasks_present",false);out.put("identity_unknown",!known);
         out.put("owned_tasks",java.util.Collections.emptyList());
         if(publicProfileHistory!=null){out.put("public_foreign_recent_history",publicProfileHistory.evidence());
-            out.put("recents_absence_scope","owned_target_only_with_foreign_history_preserved");}
+            out.put("recents_absence_scope",publicProfileHistory.currentDormantHistory()
+                    ?"owned_target_only_with_preserved_target_dormant_history":"owned_target_only_with_foreign_history_preserved");}
         return java.util.Collections.unmodifiableMap(out);
     }
     private void quarantineProfile(String reason){
@@ -1977,8 +1990,12 @@ public final class BackgroundDisplayBroker {
                             throw new IOException("PROFILE_RETAINED_ORIGINAL_HANDLE_CHANGED");
                         if(before)publicOwnGroupFramework.requireRetiredDestroyHandle(displayId,displayName);
                         else if(!publicOwnedDisplayAbsent())throw new IOException("PROFILE_RETAINED_DISPLAY_STILL_PRESENT");
-                        String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
-                        long now=SystemClock.elapsedRealtime();PublicProfileRecentHistory.Snapshot actual=PublicProfileRecentHistory.absence(raw,config.profileTarget);
+                        long began=SystemClock.elapsedRealtime();String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
+                        ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+                        PublicProfileRecentHistory.Snapshot actual=publicProfileHistory.currentDormantHistory()
+                                ?PublicProfileRecentHistory.currentTargetHistory(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime)
+                                :PublicProfileRecentHistory.absence(raw,config.profileTarget);
+                        long now=SystemClock.elapsedRealtime();
                         if(first==null){first=actual;initial=now;}else first.requireSame(actual,(now-initial)/1000+2);
                     }
                     public void awaitAbsent()throws Exception{

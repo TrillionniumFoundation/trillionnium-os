@@ -1,0 +1,95 @@
+{
+  "algorithm_source_changes": 1,
+  "application_versions": [
+    112,
+    113,
+    114
+  ],
+  "current_native_version": 112,
+  "historical_source_proof_only": true,
+  "java_worker_identity_changes": 1,
+  "members": [
+    {
+      "current": {
+        "bytes": 16950,
+        "sha256": "c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59"
+      },
+      "path": "native/runtime-candidates/mobi047/controller-runtime.cpp",
+      "predecessor": {
+        "bytes": 16023,
+        "sha256": "84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98"
+      },
+      "splices": [
+        {
+          "after": "    // Isolated LES candidate: W8/P4/H2, single-token decode, no draft.\n    // Refresh admission in the pinned engine requires a real Ready window.\n    set_environment(\"LLAMA_MOE_LOOKAHEAD_PREFETCH\", \"1\");\n    set_environment(\"LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH\", \"4\");\n    set_environment(\"LLAMA_MOE_PREFETCH_READ\", \"4\");\n    set_environment(\"LLAMA_MOE_LOOKAHEAD_HORIZON\", \"2\");\n    set_environment(\"LLAMA_MOE_PREFETCH_QUEUE\", \"4\");\n    set_environment(\"LLAMA_MOE_PREFETCH_WORKERS\", \"2\");\n    set_environment(\"LLAMA_MOE_WINDOW_MAX_ROWS\", \"1\");\n    set_environment(\"LLAMA_MOE_PREFETCH_MAX_ROWS\", \"1\");\n    set_environment(\"LLAMA_MOE_PREFETCH_UNIFIED\", \"1\");\n    set_environment(\"LLAMA_MOE_MATMUL_SPLIT\", \"0\");\n    set_environment(\"LLAMA_MOE_EXPERT_IO_BUDGET\", \"0\");\n    set_environment(\"LLAMA_MOE_PREFETCH_H1_FRONT\", \"0\");\n    set_environment(\"LLAMA_MOE_EXPERT_READY\", \"1\");\n    set_environment(\"LLAMA_MOE_PREFETCH_REFRESH\", \"1\");\n",
+          "before": "    set_environment(\"LLAMA_MOE_LOOKAHEAD_PREFETCH\", \"0\");\n    set_environment(\"LLAMA_MOE_PREFETCH_REFRESH\", \"0\");\n    set_environment(\"LLAMA_MOE_EXPERT_READY\", \"0\");\n"
+        },
+        {
+          "after": "    if (!context) throw std::runtime_error(\"loaded runtime has no context\");\n    if (llama_get_moe_lookahead_prefetch_depth(context) != 4)\n        throw std::runtime_error(\"LES candidate requires effective prefetch depth 4; no fallback\");\n",
+          "before": "    if (!context) throw std::runtime_error(\"loaded runtime has no context\");\n"
+        }
+      ]
+    },
+    {
+      "current": {
+        "bytes": 26408,
+        "sha256": "d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67"
+      },
+      "path": "native/runtime-candidates/mobi047/mobi-worker.cpp",
+      "predecessor": {
+        "bytes": 26408,
+        "sha256": "d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67"
+      },
+      "splices": []
+    },
+    {
+      "current": {
+        "bytes": 5228,
+        "sha256": "b214db9571c57877e82e0039266ab17aa6033bbc24e986ec88035f20b752be3f"
+      },
+      "path": "native/runtime-candidates/mobi047/worker-protocol.h",
+      "predecessor": {
+        "bytes": 5228,
+        "sha256": "b214db9571c57877e82e0039266ab17aa6033bbc24e986ec88035f20b752be3f"
+      },
+      "splices": []
+    },
+    {
+      "current": {
+        "bytes": 15743,
+        "sha256": "b6beeb3d58241e98b112b0ff668a334a999b85fb7fed68a86c94a83e4df877e9"
+      },
+      "path": "src/org/trillionnium/hepta/local/Mobi047Contract.java",
+      "predecessor": {
+        "bytes": 15743,
+        "sha256": "b6beeb3d58241e98b112b0ff668a334a999b85fb7fed68a86c94a83e4df877e9"
+      },
+      "splices": []
+    },
+    {
+      "current": {
+        "bytes": 8884,
+        "sha256": "572db98ba4b8b0ce4c8a77636e05101016e6944d8aee0ff84d71576c2479c011"
+      },
+      "path": "src/org/trillionnium/hepta/local/Mobi047Pins.java",
+      "predecessor": {
+        "bytes": 8884,
+        "sha256": "3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32"
+      },
+      "splices": [
+        {
+          "after": "    public static final long WORKER_BYTES=1243472L;\n",
+          "before": "    public static final long WORKER_BYTES=1242056L;\n"
+        },
+        {
+          "after": "    public static final String WORKER_SHA256=\"deda9bfde8c17fc002f9b0b4b4174dd89d66bde8e8dfee1772faa38ec8ca922b\";\n",
+          "before": "    public static final String WORKER_SHA256=\"4b4e3ad10e697678c9e2aaa4365de4fc9956c33cc4032dea31075155bb26b177\";\n"
+        }
+      ]
+    }
+  ],
+  "phone_authorization_granted": false,
+  "schema": "hepta.mobi047.les-w8p4h2.source-lineage.v1",
+  "unchanged_model_file_count": 43,
+  "unchanged_shared_library_count": 10
+}

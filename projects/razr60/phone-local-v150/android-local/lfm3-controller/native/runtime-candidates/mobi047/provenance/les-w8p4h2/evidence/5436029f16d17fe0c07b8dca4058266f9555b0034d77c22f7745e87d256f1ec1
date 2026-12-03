@@ -1,0 +1,31 @@
+/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/hepta-controller-runtime.o: \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-runtime.cpp \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-runtime.h \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-contract.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/chat.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/common.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include/llama-cpp.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include/llama.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-cpu.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-backend.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-alloc.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-opt.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/gguf.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/peg-parser.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor/nlohmann/json_fwd.hpp \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/parser.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/lexer.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/utils.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/runtime.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/value.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/string.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/caps.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-context.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-http.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-task.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-common.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/log.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd/mtmd.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor/nlohmann/json.hpp \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-queue.h

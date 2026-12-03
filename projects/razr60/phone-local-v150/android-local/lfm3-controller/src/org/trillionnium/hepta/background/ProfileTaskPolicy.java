@@ -70,6 +70,13 @@ public final class ProfileTaskPolicy {
             need(foreground==null,"PROFILE_FOREGROUND_SCOPE_ALREADY_BOUND");
             return new Snapshot(this,ProfileTargetForeground.scope(this,target,completeRecents));
         }
+        /** Recompute only the foreign-physical observation scope from this same
+         * complete global tree and the current full census; old scopes are not
+         * reused as a new current observation. Selected target IDs stay guarded. */
+        Snapshot forCurrentTargetPhysical(ProfileTarget target,PublicOwnGroupPhysicalFence.RecentCensus census)throws Exception{
+            need(foreground==null||foreground.target.same(target),"PROFILE_FOREGROUND_SCOPE_CHANGED");
+            return new Snapshot(this,ProfileTargetForeground.scope(this,target,census));
+        }
         boolean foreignPhysical(ProfileTarget target,int task){return foreground!=null&&foreground.exempts(target,task);}
         public Snapshot(List<Root> input)throws Refusal{
             foreground=null;

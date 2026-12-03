@@ -41,8 +41,8 @@ public final class ObservationStabilityHostTest {
         expect(gate.sample(400,a,true)==Result.WAIT,"missing root clears earlier evidence");
         expect(gate.sample(600,a,true)==Result.READY,"two fresh roots after absence");
         ObservationStabilityGate absent=new ObservationStabilityGate(0,20000);
-        expect(absent.sample(9999,null,true)==Result.WAIT,"absence may wait only inside fixed bound");
-        expect(absent.sample(10000,null,true)==Result.EXPIRED,"absence cannot wait forever even with a longer caller deadline");
+        expect(absent.sample(14999,null,true)==Result.WAIT,"absence may wait only inside fixed bound");
+        expect(absent.sample(15000,null,true)==Result.EXPIRED,"absence cannot wait forever even with a longer caller deadline");
     }
     private static void captureMismatchResamplesWithoutOldEvidence(){
         ObservationStabilityGate gate=new ObservationStabilityGate(0,10000);
@@ -58,19 +58,19 @@ public final class ObservationStabilityHostTest {
     private static void continuousChangesExpire(){
         ObservationStabilityGate gate=new ObservationStabilityGate(1000,21000);
         FrameKey last=null;
-        for(long now=1000;now<11000;now+=200){
+        for(long now=1000;now<16000;now+=200){
             last=key("example.app",7,0,0,1080,"changing-observed-digest-"+now,false);
             expect(gate.sample(now,last,true)==Result.WAIT,"continuous changes never qualify as a stable frame");
         }
-        expect(gate.sample(11000,last,true)==Result.EXPIRED,"even a final matching frame cannot cross the original ten-second cap");
-        expect(gate.nextSampleDelay(11000)==0,"expired sampling cannot schedule a fresh waiting window");
+        expect(gate.sample(16000,last,true)==Result.EXPIRED,"even a final matching frame cannot cross the original fifteen-second cap");
+        expect(gate.nextSampleDelay(16000)==0,"expired sampling cannot schedule a fresh waiting window");
     }
     private static void originalDeadlinesNeverExtend(){
         ObservationStabilityGate gate=new ObservationStabilityGate(0,20000);
-        expect(gate.sample(9800,stable(),true)==Result.WAIT,"late first frame");
+        expect(gate.sample(14800,stable(),true)==Result.WAIT,"late first frame");
         gate.resetEvidence();
-        expect(gate.sample(9999,stable(),true)==Result.WAIT,"reset drops the late sample rather than reusing its elapsed gap");
-        expect(gate.sample(10000,stable(),true)==Result.EXPIRED,"reset does not renew the independent settle cap");
+        expect(gate.sample(14999,stable(),true)==Result.WAIT,"reset drops the late sample rather than reusing its elapsed gap");
+        expect(gate.sample(15000,stable(),true)==Result.EXPIRED,"reset does not renew the independent settle cap");
         ObservationStabilityGate shortTask=new ObservationStabilityGate(0,150);
         expect(shortTask.sample(0,stable(),true)==Result.WAIT,"task has less than a full gap");
         expect(shortTask.sample(150,stable(),true)==Result.EXPIRED,"task deadline dominates");
@@ -104,9 +104,10 @@ public final class ObservationStabilityHostTest {
         expect(!gate.requestAlive(400,true),"retired capture remains invalid");
     }
     private static void boundedRequestDeadline(){
-        expect(ObservationStabilityGate.SETTLE_LIMIT_MS==10000&&ObservationStabilityGate.CAPTURE_MARGIN_MS==2000,
+        expect(ObservationStabilityGate.SETTLE_LIMIT_MS==15000&&ObservationStabilityGate.CAPTURE_MARGIN_MS==5000
+                &&ObservationStabilityGate.TOTAL_LIMIT_MS==20000&&ObservationStabilityGate.SAMPLE_GAP_MS==200,
                 "settle and capture margin remain separate fixed budgets");
-        expect(ObservationStabilityGate.requestDeadline(1000,21000)==13000,"one twelve-second observation budget");
+        expect(ObservationStabilityGate.requestDeadline(1000,31000)==21000,"one twenty-second observation budget");
         expect(ObservationStabilityGate.requestDeadline(1000,5000)==5000,"short task deadline wins");
         expect(ObservationStabilityGate.requestDeadline(1000,999)==999,"expired task cannot gain a new window");
         expect(ObservationStabilityGate.requestDeadline(Long.MAX_VALUE-10,Long.MAX_VALUE)==Long.MAX_VALUE,
@@ -119,20 +120,20 @@ public final class ObservationStabilityHostTest {
     private static void captureMarginDoesNotExtendSettling(){
         long deadline=ObservationStabilityGate.requestDeadline(1000,21000);
         ObservationStabilityGate gate=new ObservationStabilityGate(1000,deadline);
-        expect(gate.sample(10600,stable(),true)==Result.WAIT,"late first sample within fixed settle phase");
-        expect(gate.sample(10800,stable(),true)==Result.READY,"late stable pair still requires a full gap");
-        expect(gate.requestAlive(11900,true),"capture and final graph may finish after ten-second settling");
-        expect(gate.requestAlive(12999,true),"last millisecond before total deadline is alive");
-        expect(!gate.requestAlive(13000,true),"exact total deadline forbids publication");
+        expect(gate.sample(15600,stable(),true)==Result.WAIT,"late first sample within fixed settle phase");
+        expect(gate.sample(15800,stable(),true)==Result.READY,"late stable pair still requires a full gap");
+        expect(gate.requestAlive(16900,true),"capture and final graph may finish after fifteen-second settling");
+        expect(gate.requestAlive(20999,true),"last millisecond before total deadline is alive");
+        expect(!gate.requestAlive(21000,true),"exact total deadline forbids publication");
         ObservationStabilityGate retry=new ObservationStabilityGate(1000,deadline);
-        expect(retry.sample(10600,stable(),true)==Result.WAIT,"retry starts with observed sample");
-        expect(retry.sample(10800,stable(),true)==Result.READY,"retry first capture eligible");
+        expect(retry.sample(15600,stable(),true)==Result.WAIT,"retry starts with observed sample");
+        expect(retry.sample(15800,stable(),true)==Result.READY,"retry first capture eligible");
         retry.resetEvidence();
-        expect(retry.sample(11000,stable(),true)==Result.EXPIRED,"capture retry cannot borrow the margin for new samples");
-        expect(retry.nextSampleDelay(11000)==0,"retry does not renew settling");
-        ObservationStabilityGate clipped=new ObservationStabilityGate(1000,ObservationStabilityGate.requestDeadline(1000,11500));
-        clipped.sample(10600,stable(),true);expect(clipped.sample(10800,stable(),true)==Result.READY,"short task capture eligible");
-        expect(clipped.requestAlive(11499,true)&&!clipped.requestAlive(11500,true),"task cutoff still bounds late capture");
+        expect(retry.sample(16000,stable(),true)==Result.EXPIRED,"capture retry cannot borrow the margin for new samples");
+        expect(retry.nextSampleDelay(16000)==0,"retry does not renew settling");
+        ObservationStabilityGate clipped=new ObservationStabilityGate(1000,ObservationStabilityGate.requestDeadline(1000,16500));
+        clipped.sample(15600,stable(),true);expect(clipped.sample(15800,stable(),true)==Result.READY,"short task capture eligible");
+        expect(clipped.requestAlive(16499,true)&&!clipped.requestAlive(16500,true),"task cutoff still bounds late capture");
     }
     public static void main(String[] args){
         stableAndChangingFrames();delayedTransitionBeyondTwoSeconds();transientRootIsBusy();

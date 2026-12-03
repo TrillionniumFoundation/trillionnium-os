@@ -103,9 +103,22 @@ ControllerRuntime::ControllerRuntime(const Options & options) : impl_(new Impl(o
     set_environment("LLAMA_MOE_HTP_PACKED_DIR", options.experts_manifest.c_str());
     set_environment("LLAMA_MOE_IO_THREADS", "8");
     set_environment("LLAMA_MOE_DECODE_WINDOW", "8");
-    set_environment("LLAMA_MOE_LOOKAHEAD_PREFETCH", "0");
-    set_environment("LLAMA_MOE_PREFETCH_REFRESH", "0");
-    set_environment("LLAMA_MOE_EXPERT_READY", "0");
+    // Isolated LES candidate: W8/P4/H2, single-token decode, no draft.
+    // Refresh admission in the pinned engine requires a real Ready window.
+    set_environment("LLAMA_MOE_LOOKAHEAD_PREFETCH", "1");
+    set_environment("LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH", "4");
+    set_environment("LLAMA_MOE_PREFETCH_READ", "4");
+    set_environment("LLAMA_MOE_LOOKAHEAD_HORIZON", "2");
+    set_environment("LLAMA_MOE_PREFETCH_QUEUE", "4");
+    set_environment("LLAMA_MOE_PREFETCH_WORKERS", "2");
+    set_environment("LLAMA_MOE_WINDOW_MAX_ROWS", "1");
+    set_environment("LLAMA_MOE_PREFETCH_MAX_ROWS", "1");
+    set_environment("LLAMA_MOE_PREFETCH_UNIFIED", "1");
+    set_environment("LLAMA_MOE_MATMUL_SPLIT", "0");
+    set_environment("LLAMA_MOE_EXPERT_IO_BUDGET", "0");
+    set_environment("LLAMA_MOE_PREFETCH_H1_FRONT", "0");
+    set_environment("LLAMA_MOE_EXPERT_READY", "1");
+    set_environment("LLAMA_MOE_PREFETCH_REFRESH", "1");
     // The fixed 256-expert bank admits a complete layer union for wide prefill.
     // Phase reuse overlaps it with the unchanged top-8 decode windows; on the
     // pinned 21/19 HTP layer split the tiled bank grows by 288 MiB. Compute
@@ -173,6 +186,8 @@ ControllerRuntime::ControllerRuntime(const Options & options) : impl_(new Impl(o
     if (!impl_->server->load_model(p)) throw std::runtime_error("MobiInfer load failed; no automatic retry");
     auto * context = impl_->server->get_llama_context();
     if (!context) throw std::runtime_error("loaded runtime has no context");
+    if (llama_get_moe_lookahead_prefetch_depth(context) != 4)
+        throw std::runtime_error("LES candidate requires effective prefetch depth 4; no fallback");
     const auto * model = llama_get_model(context);
     char architecture[64] = {};
     const auto arch_size = llama_model_meta_val_str(model, "general.architecture", architecture, sizeof(architecture));

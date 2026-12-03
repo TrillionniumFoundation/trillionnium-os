@@ -116,8 +116,11 @@ def source_inputs(root):
              root / "tools/verify_mobi047_checkpoint0_runtime.py", root / "tools/mobi047_checkpoint0_source.py",
              root / "tools/mobi047_checkpoint0_source.json",
              root / "tools/verify_mobi047_ubatch128_runtime.py",
+             root / "tools/verify_mobi047_les_runtime.py", root / "tools/mobi047_les_source.py",
              root / "tools/verify_calendar_ocr_runtime.py", root / "native/calendar-ocr-runtime-pins.json",
-             root / "tools/verify_vlm_runtime.py", root / "tools/build_vlm_worker.py", root / "provenance/mobimind-worker-r4-build.json",
+             root / "tools/verify_vlm_runtime.py", root / "tools/build_vlm_worker.py",
+             root / "tools/vlm_public_provenance.py", root / "tools/test_vlm_runtime_policy.py",
+             root / "tools/android_elf_contract.py", root / "provenance/mobimind-worker-r4-build.json",
              root / "provenance/mobimind-worker-r4/SOURCE-MANIFEST.json"}
     paths.update(root / "compile-only/window-infos" / name for name in (
         "android/view/InputWindowHandle.java", "android/window/WindowInfosListener.java"))

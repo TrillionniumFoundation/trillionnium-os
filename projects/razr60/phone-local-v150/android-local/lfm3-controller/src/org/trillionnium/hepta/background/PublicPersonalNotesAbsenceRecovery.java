@@ -22,6 +22,16 @@ import org.json.JSONObject;
  * task and its historical broker records stay unchanged. These current absence
  * observations cannot create an App receipt or authorize any business effect. */
 public final class PublicPersonalNotesAbsenceRecovery {
+    private static final String MOBI_REQUEST_SCHEMA="hepta.personal-notes-absence-request.v14-mobi047-fixed-intent-reply-lost";
+    private static final String MOBI_SOURCE="fresh_mobi047_fixed_intent_reply_lost_personal_notes_absence_with_preserved_failure";
+    private static final String MOBI_PROOF_SCHEMA="hepta.personal-notes-mobi047-fixed-intent-reply-lost-current-absence.v1";
+    private static final String MOBI_HISTORY_SCHEMA="hepta.personal-notes-mobi047-fixed-intent-reply-lost-history.v1";
+    private static final String[] MOBI_INPUTS={"journal","owner","bootstrap","cleanup","result","broker_receipt","broker_output",
+            "step_model","step_action","fixed_intent_attempt","step_budget","notes_prompt_source","completion_identity",
+            "mobi_task_pending","mobi_worker_launch","mobi_control","mobi_task_terminal","mobi_worker_terminal","mobi_native_terminal",
+            "generation_identity","generation_cleanup_receipt","mobi_app_delivery","mobi_app_pending","mobi_app_receipt","mobi_app_run",
+            "mobi_display_lease","mobi_formatted_prompt","mobi_grammar","mobi_input_ids","mobi_observation","mobi_owner","mobi_prompt",
+            "mobi_raw","mobi_receipt","mobi_system","mobi_history"};
     public static final String REQUEST_SCHEMA="hepta.personal-notes-absence-request.v1";
     public static final String DRAINED_REQUEST_SCHEMA="hepta.personal-notes-absence-request.v2";
     public static final String WORKFLOW_CLOSE_REQUEST_SCHEMA="hepta.personal-notes-absence-request.v3";
@@ -82,6 +92,8 @@ public final class PublicPersonalNotesAbsenceRecovery {
         public final boolean postModelDrained,workflowCloseFailed,workflowRetirementRefused,workflowPartialRetirement,workflowForeignHistoryRetirement,workflowReleasedReplyLost,cancelledAfterActions;
         public final boolean workflowAbortedAfterBack;
         private final boolean abortedStartup;
+        public final boolean mobiFixedIntentReplyLost;
+        private final boolean mobiStartup;
         private final boolean prelaunchCreateFailure;
         private final boolean releasedTerminal;
         public final boolean releasedBeforeModel,initializationFailed;
@@ -92,6 +104,9 @@ public final class PublicPersonalNotesAbsenceRecovery {
         private Request(Map<String,byte[]> input,byte[] control,JSONObject controller,int uid,String id,long now,int boot)throws Exception{
             need(uid>=10000&&uid<90000&&ProfileIdentity.uuid(id)&&now>=0&&boot>=0,"NOTES_REQUEST_IDENTITY");
             need(input!=null,"NOTES_INPUT_SET");
+            mobiFixedIntentReplyLost=input.containsKey("mobi_history");
+            mobiStartup=mobiFixedIntentReplyLost&&Boolean.TRUE.equals(object(input.get("mobi_history")).get("startup_archive"));
+            need(!mobiFixedIntentReplyLost||(!input.containsKey("cancelled_history")&&!input.containsKey("aborted_history")),"NOTES_MOBI_INPUT_KIND");
             cancelledAfterActions=input.containsKey("cancelled_history");
             workflowAbortedAfterBack=input.containsKey("aborted_history");
             abortedStartup=workflowAbortedAfterBack&&Boolean.TRUE.equals(object(input.get("aborted_history")).get("startup_archive"));
@@ -99,10 +114,10 @@ public final class PublicPersonalNotesAbsenceRecovery {
             boolean startupInputs=input.keySet().equals(new TreeSet<String>(Arrays.asList(LOST_LAUNCH_STARTUP_INPUTS)));
             boolean beforeModelInputs=startupInputs||input.keySet().equals(new TreeSet<String>(Arrays.asList(RELEASED_BEFORE_MODEL_INPUTS)));
             workflowCloseFailed=input.keySet().equals(new TreeSet<String>(Arrays.asList(WORKFLOW_CLOSE_INPUTS)));
-            postModelDrained=workflowAbortedAfterBack||workflowCloseFailed||input.keySet().equals(new TreeSet<String>(Arrays.asList(DRAINED_INPUTS)));
+            postModelDrained=mobiFixedIntentReplyLost||workflowAbortedAfterBack||workflowCloseFailed||input.keySet().equals(new TreeSet<String>(Arrays.asList(DRAINED_INPUTS)));
             need(cancelledAfterActions||beforeModelInputs||postModelDrained||input.keySet().equals(new TreeSet<String>(Arrays.asList(INPUTS))),"NOTES_INPUT_SET");
             LinkedHashMap<String,byte[]> copy=new LinkedHashMap<String,byte[]>();int total=0;
-            String[] names=workflowAbortedAfterBack?abortedNames(abortedStartup):cancelledAfterActions?cancelledNames(object(input.get("cancelled_history"))):startupInputs?LOST_LAUNCH_STARTUP_INPUTS:beforeModelInputs?RELEASED_BEFORE_MODEL_INPUTS:workflowCloseFailed?WORKFLOW_CLOSE_INPUTS:postModelDrained?DRAINED_INPUTS:INPUTS;
+            String[] names=mobiFixedIntentReplyLost?mobiNames(mobiStartup):workflowAbortedAfterBack?abortedNames(abortedStartup):cancelledAfterActions?cancelledNames(object(input.get("cancelled_history"))):startupInputs?LOST_LAUNCH_STARTUP_INPUTS:beforeModelInputs?RELEASED_BEFORE_MODEL_INPUTS:workflowCloseFailed?WORKFLOW_CLOSE_INPUTS:postModelDrained?DRAINED_INPUTS:INPUTS;
             need(input.keySet().equals(new TreeSet<String>(Arrays.asList(names))),"NOTES_INPUT_SET");
             for(String name:names){byte[] raw=input.get(name);need(raw!=null&&raw.length>0&&raw.length<=MAX_ORIGINAL,"NOTES_INPUT_BOUND");
                 total+=raw.length;need(total<=MAX_BUNDLE,"NOTES_INPUT_BOUND");copy.put(name,raw.clone());}
@@ -179,7 +194,11 @@ public final class PublicPersonalNotesAbsenceRecovery {
             need("hepta.background-broker-terminal.v1".equals(string(terminal,"schema"))&&generation.equals(string(terminal,"generation"))
                     &&number(terminal,"display_id")==displayId&&(releasedTerminal||"CLEANUP_UNKNOWN".equals(string(terminal,"state")))
                     &&publicScope.sha256.equals(string(terminal,"display_scope_sha256")),"NOTES_BROKER_TERMINAL_BINDING");
-            if(workflowReleasedReplyLost){
+            if(mobiFixedIntentReplyLost){
+                need(releasedTerminal,"NOTES_MOBI_RELEASED_TERMINAL_REQUIRED");
+                yes(terminal,"release_confirmed");yes(broker,"eof_seen");no(cleanup,"broker_process_exit_observed");
+                need(cleanup.get("broker_process_exit_code")==JSONObject.NULL,"NOTES_MOBI_APP_BROKER_EXIT_UNKNOWN");
+            }else if(workflowReleasedReplyLost){
                 yes(terminal,"release_confirmed");yes(broker,"eof_seen");
                 no(cleanup,"broker_process_exit_observed");
                 need(cleanup.get("broker_process_exit_code")==JSONObject.NULL,"NOTES_WORKFLOW_LOST_CLOSE_OLD_EXIT");
@@ -199,8 +218,8 @@ public final class PublicPersonalNotesAbsenceRecovery {
             need(generation.equals(string(last,"generation"))&&number(last,"display_id")==displayId
                     &&publicScope.sha256.equals(string(last,"display_scope_sha256"))&&number(last,"version")==BrokerProtocol.PUBLIC_OWN_GROUP_VERSION,
                     "NOTES_LAST_RESPONSE_BINDING");
-            need(notesCustody(last.getJSONObject("personal_notes_cleanup"),releasedTerminal&&!releasedBeforeModel&&!workflowReleasedReplyLost)==targetUid,"NOTES_TARGET_UID_CHANGED");
-            if(releasedTerminal&&!releasedBeforeModel&&!workflowReleasedReplyLost){
+            need(notesCustody(last.getJSONObject("personal_notes_cleanup"),releasedTerminal&&!releasedBeforeModel&&!workflowReleasedReplyLost&&!mobiFixedIntentReplyLost)==targetUid,"NOTES_TARGET_UID_CHANGED");
+            if(releasedTerminal&&!releasedBeforeModel&&!workflowReleasedReplyLost&&!mobiFixedIntentReplyLost){
                 need(same(custody,last.getJSONObject("personal_notes_cleanup")),"NOTES_RELEASED_CUSTODY_CHANGED");
                 yes(last,"public_scope_closing");
             }
@@ -229,14 +248,15 @@ public final class PublicPersonalNotesAbsenceRecovery {
                         &&number(location,"initial_task_count")>=0,"NOTES_PRELAUNCH_LOCATION_CLOCK");
                 no(location,"retired","physical_user_activity_frozen","recents_unchanged_claimed");
             }else{
-                JSONObject launched=cancelledAfterActions?bootstrap.getJSONObject("last_broker_response"):(workflowCloseFailed||workflowAbortedAfterBack)?object(originals.get("step_action")).getJSONObject("background_session").getJSONObject("last_broker_response"):last;
+                JSONObject launched=(cancelledAfterActions||mobiFixedIntentReplyLost)?bootstrap.getJSONObject("last_broker_response"):(workflowCloseFailed||workflowAbortedAfterBack)?object(originals.get("step_action")).getJSONObject("background_session").getJSONObject("last_broker_response"):last;
                 JSONObject launch=launched.getJSONObject("task_launch_policy");
                 need("hepta.background-task-launch-policy.v1".equals(string(launch,"schema"))&&generation.equals(string(launch,"generation"))
                         &&number(launch,"display_id")==displayId&&PACKAGE.equals(string(launch,"package"))&&number(launch,"target_uid")==targetUid
                         &&string(launch,"component").startsWith(PACKAGE+"/")&&string(launch,"request_id").equals(string(launched,"request_id"))
                         &&Boolean.TRUE.equals(launch.get("activity_info_rechecked_before_dispatch")),"NOTES_ORIGINAL_LAUNCH_TARGET");
             }
-            if(cancelledAfterActions)requireCancelledBootstrap(bootstrap.getJSONObject("last_broker_response"),last,terminal,ids);
+            if(mobiFixedIntentReplyLost)requireMobiBootstrap(bootstrap.getJSONObject("last_broker_response"),last,terminal,ids);
+            else if(cancelledAfterActions)requireCancelledBootstrap(bootstrap.getJSONObject("last_broker_response"),last,terminal,ids);
             else if(workflowAbortedAfterBack)requireAbortedBootstrap(bootstrap.getJSONObject("last_broker_response"),
                     object(originals.get("step_action")).getJSONObject("background_session").getJSONObject("last_broker_response"),last,terminal,ids);
             else if(workflowReleasedReplyLost)requireWorkflowReleasedReplyLostBootstrap(bootstrap.getJSONObject("last_broker_response"),
@@ -271,7 +291,8 @@ public final class PublicPersonalNotesAbsenceRecovery {
                     &&nativeWork.get("run_id")==JSONObject.NULL,"NOTES_RECOVERY_NATIVE_UNKNOWN");
             for(String key:new String[]{"request_reserved","executor_accepted","worker_started","signal_entered","submission_unknown"})
                 need(Boolean.FALSE.equals(nativeWork.get(key)),"NOTES_RECOVERY_NATIVE_DISPATCH");
-            if(workflowAbortedAfterBack)requireAbortedModel(result,owner,model,
+            if(mobiFixedIntentReplyLost)requireMobiModel(result,owner,model,last);
+            else if(workflowAbortedAfterBack)requireAbortedModel(result,owner,model,
                     object(originals.get("step_action")).getJSONObject("background_session").getJSONObject("last_broker_response"));
             else if(workflowCloseFailed)requireWorkflowModel(result,owner,model,
                     object(originals.get("step_action")).getJSONObject("background_session").getJSONObject("last_broker_response"));
@@ -305,10 +326,232 @@ public final class PublicPersonalNotesAbsenceRecovery {
             if(releasedBeforeModel||initializationFailed)requireLostControl(current,owner,result);
             if(cancelledAfterActions)requireCancelledControl(current,owner,result);
             if(workflowAbortedAfterBack)requireAbortedControl(current,owner,result);
+            if(mobiFixedIntentReplyLost)requireMobiControl(current,owner,result);
             currentControl=control.clone();currentControlSha256=ProfileIdentity.sha(control);
             journalSha256=ProfileIdentity.sha(originals.get("journal"));originalsSha256=ProfileIdentity.sha(canonical(inputHashes()));requireFence(now,boot);
         }
 
+
+
+        /** The Mobi chain is a separate historical kind. No missing broker reply
+         * is manufactured, and the unchanged fresh absence/CAS gate remains necessary. */
+        private JSONObject mobiHistory()throws Exception{
+            JSONObject history=object(originals.get("mobi_history"));keys(history,"schema","startup_archive","task_files");
+            need(MOBI_HISTORY_SCHEMA.equals(string(history,"schema"))&&history.get("startup_archive") instanceof Boolean
+                    &&Boolean.valueOf(mobiStartup).equals(history.get("startup_archive")),"NOTES_MOBI_HISTORY_SCHEMA");return history;
+        }
+        private JSONArray mobiTaskRow(String name)throws Exception{
+            JSONArray rows=mobiHistory().getJSONArray("task_files");JSONArray found=null;
+            for(int i=0;i<rows.length();i++){JSONArray row=rows.getJSONArray(i);
+                if(name.equals(row.getString(0))){need(found==null,"NOTES_MOBI_MANIFEST_DUPLICATE");found=row;}}
+            need(found!=null,"NOTES_MOBI_MANIFEST_MISSING");return found;
+        }
+        public void requireMobiTaskWitness(String name,byte[] raw)throws Exception{
+            need(mobiFixedIntentReplyLost&&raw!=null,"NOTES_NOT_MOBI_KIND");JSONArray row=mobiTaskRow(name);
+            need(row.length()==3&&numberAt(row,1)==raw.length&&ProfileIdentity.sha(raw).equals(row.getString(2)),"NOTES_MOBI_RAW_REFERENCE");
+        }
+        private void requireMobiManifest(String observation)throws Exception{
+            need(observation.matches("[0-9a-f]{32}"),"NOTES_MOBI_CAPTURE_IDENTITY");
+            java.util.Set<String> expected=new TreeSet<String>(Arrays.asList("owner.json","scope-binding.json",
+                    "completion-installed-identity.json","background-binding.json","background-bootstrap.json","initial-app-catalogue.json",
+                    "step-01-before.json","step-01-budget-0.json","step-01-model-0.json","fixed-intent-01-attempt.json","step-01-action.json",
+                    "step-01-failed-after-diagnostic.json","step-01-notes-prompt-source-0.json",observation+".png","scope-observation-"+observation+".json",
+                    "background-broker-"+generation+".bin","background-broker-"+generation+".json","background-cleanup.json","result.json"));
+            JSONArray rows=mobiHistory().getJSONArray("task_files");need(rows.length()==19&&expected.size()==19,"NOTES_MOBI_MANIFEST_COUNT");
+            String previous="";long total=0;
+            for(int i=0;i<rows.length();i++){JSONArray row=rows.getJSONArray(i);
+                need(row.length()==3&&row.get(0) instanceof String&&row.get(2) instanceof String,"NOTES_MOBI_MANIFEST_ROW");
+                String name=row.getString(0);long size=numberAt(row,1);
+                need(name.compareTo(previous)>0&&expected.remove(name)&&size>0&&size<=MAX_RECEIPT&&ProfileIdentity.hash(row.getString(2)),"NOTES_MOBI_MANIFEST_ROW");
+                previous=name;total+=size;need(total<=8388608,"NOTES_MOBI_ARCHIVE_BOUND");
+            }
+            need(expected.isEmpty(),"NOTES_MOBI_MANIFEST_MISSING");
+            for(String[] item:new String[][]{{"owner","owner.json"},{"bootstrap","background-bootstrap.json"},{"cleanup","background-cleanup.json"},
+                    {"result","result.json"},{"broker_receipt","background-broker-"+generation+".json"},{"broker_output","background-broker-"+generation+".bin"},
+                    {"step_model","step-01-model-0.json"},{"step_action","step-01-action.json"},{"fixed_intent_attempt","fixed-intent-01-attempt.json"},
+                    {"step_budget","step-01-budget-0.json"},{"notes_prompt_source","step-01-notes-prompt-source-0.json"},{"completion_identity","completion-installed-identity.json"}})
+                requireMobiTaskWitness(item[1],originals.get(item[0]));
+            JSONObject capture=object(originals.get("mobi_observation"));
+            need(observation.equals(string(capture,"observation_id"))&&string(capture,"screen_sha256").equals(mobiTaskRow(observation+".png").getString(2)),
+                    "NOTES_MOBI_CAPTURE_BYTES");
+        }
+        private void requireMobiBootstrap(JSONObject early,JSONObject last,JSONObject terminal,java.util.Set<Integer> ids)throws Exception{
+            JSONObject cleanup=object(originals.get("cleanup")),action=object(originals.get("step_action"));
+            need(!prelaunchCreateFailure&&releasedTerminal&&!workflowCloseFailed&&postModelDrained
+                    &&"后台 socket 尚不可连接".equals(string(cleanup,"cleanup_error"))
+                    &&"PUBLIC_SCOPE_POLICY_UNAVAILABLE".equals(string(terminal,"reason"))
+                    &&same(last,action.getJSONObject("background_session").getJSONObject("last_broker_response")),"NOTES_MOBI_CUSTODY_KIND");
+            need(number(early,"version")==BrokerProtocol.PUBLIC_OWN_GROUP_VERSION&&generation.equals(string(early,"generation"))
+                    &&number(early,"display_id")==displayId&&publicScope.sha256.equals(string(early,"display_scope_sha256"))
+                    &&"launch".equals(string(early,"operation"))&&"ACTIVE".equals(string(early,"state"))
+                    &&"display_policy".equals(string(last,"operation"))&&"ACTIVE".equals(string(last,"state"))
+                    &&ProfileIdentity.uuid(string(early,"request_id"))&&ProfileIdentity.uuid(string(last,"request_id"))
+                    &&!string(early,"request_id").equals(string(last,"request_id"))&&!last.has("fixed_intent")&&!last.has("task_launch_policy"),
+                    "NOTES_MOBI_LAST_RESPONSE_KIND");
+            yes(early,"ok","dispatched");yes(last,"ok");no(early,"public_scope_admission_retired","public_scope_closing");
+            no(last,"dispatched","public_scope_admission_retired","public_scope_closing");
+            need(notesCustody(early.getJSONObject("personal_notes_cleanup"),false)==targetUid,"NOTES_MOBI_TARGET_UID_CHANGED");
+            JSONObject first=early.getJSONObject("public_task_location"),later=last.getJSONObject("public_task_location");
+            need("hepta.public-own-group.task-location.v1".equals(string(first,"schema"))&&generation.equals(string(first,"generation"))
+                    &&number(first,"display_id")==displayId&&number(first,"target_user_id")==0&&number(first,"observed_elapsed_ms")>=created
+                    &&number(first,"observed_elapsed_ms")<=number(later,"observed_elapsed_ms")
+                    &&number(later,"observed_elapsed_ms")<=number(action.getJSONObject("action_execution"),"worker_drained_elapsed_ms"),
+                    "NOTES_MOBI_BOOTSTRAP_LOCATION");
+            no(first,"task_mutation_authority","retired","physical_user_activity_frozen","recents_unchanged_claimed");
+            no(later,"task_mutation_authority","retired","physical_user_activity_frozen","recents_unchanged_claimed");
+            JSONArray oldIds=first.getJSONArray("observed_owned_task_ids"),laterIds=later.getJSONArray("observed_owned_task_ids");
+            need(oldIds.length()>0&&oldIds.length()<=32,"NOTES_MOBI_TASK_BOUND");java.util.Set<Long> retained=new TreeSet<Long>();
+            for(int i=0;i<laterIds.length();i++)need(retained.add(numberAt(laterIds,i)),"NOTES_MOBI_DUPLICATE_TASK");
+            for(int i=0;i<oldIds.length();i++){long id=numberAt(oldIds,i);need(id>0&&id<=Integer.MAX_VALUE&&retained.contains(id)&&ids.contains((int)id),"NOTES_MOBI_TASK_LOST");}
+            JSONArray oldRows=early.getJSONObject("personal_notes_cleanup").getJSONArray("actual_observed_tasks");
+            JSONArray laterRows=last.getJSONObject("personal_notes_cleanup").getJSONArray("actual_observed_tasks");
+            JSONArray terminalRows=terminal.getJSONObject("personal_notes_cleanup").getJSONArray("actual_observed_tasks");
+            need(oldRows.length()>0&&oldRows.length()<=32,"NOTES_MOBI_TASK_BOUND");
+            for(int i=0;i<oldRows.length();i++)for(JSONArray rows:new JSONArray[]{laterRows,terminalRows}){
+                JSONObject row=oldRows.getJSONObject(i);int matches=0;
+                for(int n=0;n<rows.length();n++)if(number(row,"task_id")==number(rows.getJSONObject(n),"task_id")){
+                    need(same(row,rows.getJSONObject(n)),"NOTES_MOBI_OWNED_IDENTITY_CHANGED");matches++;}
+                need(matches==1,"NOTES_MOBI_OWNED_IDENTITY_LOST");
+            }
+        }
+        private void requireMobiPromptOwner(JSONObject owner,JSONObject action,JSONObject fresh,JSONObject issued,String observation)throws Exception{
+            JSONObject contract=owner.getJSONObject("completion_contract"),phase=action.getJSONObject("task_phase"),source=object(originals.get("notes_prompt_source"));
+            String instruction=string(owner,"instruction"),body=string(issued,"text");long begin=number(contract,"body_source_start_utf16"),end=number(contract,"body_source_end_utf16");
+            need(begin>=0&&end>begin&&end<=instruction.length()&&body.equals(instruction.substring((int)begin,(int)end))
+                    &&ProfileIdentity.sha(body).equals(string(contract,"expected_body_sha256"))&&ownerSha256.equals(string(contract,"owner_sha256"))
+                    &&"hepta.task-completion.v1".equals(string(contract,"schema"))&&"notes_save_list_reopen".equals(string(contract,"kind"))
+                    &&"immutable_owner_contract".equals(string(contract,"source"))&&"save_list_reopen".equals(string(contract,"note_persistence_verification_policy")),
+                    "NOTES_MOBI_LITERAL_OWNER_BODY");
+            no(contract,"body_rewritten","model_may_change_goal","grants_tool_authority");
+            need("hepta.notes-task-phase.v1".equals(string(phase,"schema"))&&"create_required".equals(string(phase,"phase"))
+                    &&taskId.equals(string(phase,"task_id"))&&ownerSha256.equals(string(phase,"owner_sha256"))
+                    &&observation.equals(string(phase,"observation_id"))&&number(phase,"display_id")==displayId
+                    &&generation.equals(string(phase,"background_generation"))&&body.equals(string(phase,"notes_create_expected_text"))
+                    &&string(contract,"expected_body_sha256").equals(string(phase,"expected_body_sha256"))
+                    &&string(contract,"contract_sha256").equals(string(phase,"contract_sha256"))
+                    &&string(contract,"contract_sha256").equals(string(fresh,"completion_contract_sha256")),"NOTES_MOBI_CREATE_PHASE");
+            yes(phase,"supported");no(phase,"grants_tool_authority","automatic_dispatch","direct_text_replacement_allowed");
+            need("hepta.mobi047.notes-create-model-view.v1".equals(string(source,"schema"))
+                    &&same(phase,source.getJSONObject("original_controller_data").getJSONObject("task_phase")),"NOTES_MOBI_PROMPT_SOURCE");
+            no(source,"original_owner_rewritten","history_filtered","grammar_or_dispatch_authority_changed","grants_start_or_input_authority");
+            yes(source,"original_observation_binding_unchanged","metadata_projection_filtered_screen_or_history");
+            need(number(source,"model_prompt_utf8_bytes")==originals.get("mobi_prompt").length
+                    &&ProfileIdentity.sha(originals.get("mobi_prompt")).equals(string(source,"model_prompt_sha256"))
+                    &&number(source,"model_system_utf8_bytes")==originals.get("mobi_system").length
+                    &&ProfileIdentity.sha(originals.get("mobi_system")).equals(string(source,"model_system_sha256"))
+                    &&ProfileIdentity.sha(originals.get("mobi_grammar")).equals(string(source,"grammar_sha256")),"NOTES_MOBI_PROMPT_HASHES");
+            JSONObject runtime=fresh.getJSONObject("model_runtime");
+            need("minicpm47-35b-a3b-mobi047".equals(string(runtime,"model_profile"))&&"npu".equals(string(runtime,"compute"))
+                    &&number(runtime,"context_tokens")==8192&&ProfileIdentity.hash(string(runtime,"runtime_config_sha256"))
+                    &&string(runtime,"runtime_generation").matches("[0-9a-f]{32}"),"NOTES_MOBI_DISPATCH_RUNTIME");
+            no(runtime,"visual_observation_only");
+        }
+        private void requireMobiControl(JSONObject current,JSONObject owner,JSONObject result)throws Exception{
+            JSONObject origin=current;
+            if(mobiStartup){
+                String relative=lostLaunchOriginArchive(current);byte[] raw=originals.get("origin_control");origin=object(raw);String sha=ProfileIdentity.sha(raw);
+                need(relative.equals("session-recovery/control-session.json."+sha+".json"),"NOTES_MOBI_STARTUP_ARCHIVE");
+                JSONObject reason=current.getJSONObject("startup_recovery"),ref=reason.getJSONArray("preserved_records").getJSONObject(0),latch=object(originals.get("interruption_latch"));
+                need(number(ref,"bytes")==raw.length&&"hepta.session-recovery.v1".equals(string(reason,"schema"))&&"blocked_interrupted".equals(string(reason,"decision"))
+                        &&reason.get("read_error")==JSONObject.NULL&&"control-session.interrupted.json".equals(string(reason,"interruption_latch")),"NOTES_MOBI_STARTUP_RECORD");
+                yes(reason,"interruption_latch_observed","interruption_latch_synced");no(reason,"recovery_pending_barrier_observed","automatic_resume","native_cleanup_independently_observed");
+                need("hepta.session-interruption-latch.v1".equals(string(latch,"schema"))&&number(latch,"app_uid")==ownerUid
+                        &&sha.equals(string(latch.getJSONObject("recovery_reason"),"previous_session_sha256")),"NOTES_MOBI_STARTUP_LATCH");
+                yes(latch,"blocked");no(latch,"cleanup_known","automatic_resume");
+                JSONObject initialReason=latch.getJSONObject("recovery_reason");
+                need(same(initialReason,without(reason,"interruption_latch_synced","preserved_records","interruption_latch_observed")
+                        .put("interruption_latch_observed",false)),"NOTES_MOBI_STARTUP_LATCH_ORIGIN");
+                need(current.get("task_authorization")==JSONObject.NULL&&current.get("task_authorization_sha256")==JSONObject.NULL
+                        &&current.get("background_request")==JSONObject.NULL&&!current.has("steps")&&!current.has("completion_evidence"),
+                        "NOTES_MOBI_STARTUP_NOT_RESUMED");
+            }else need("blocked".equals(string(current,"status")),"NOTES_MOBI_CURRENT_STATUS");
+            need("hepta.local-session.v1".equals(string(origin,"schema"))&&"blocked".equals(string(origin,"status"))&&number(origin,"app_uid")==ownerUid
+                    &&taskId.equals(string(origin,"task_id"))&&ownerSha256.equals(string(origin,"instruction_sha256"))&&number(origin,"steps")==1
+                    &&string(owner,"task_authorization_sha256").equals(string(origin,"task_authorization_sha256"))
+                    &&same(owner.getJSONObject("task_authorization"),origin.getJSONObject("task_authorization"))
+                    &&same(owner.getJSONObject("background_request"),origin.getJSONObject("background_request"))
+                    &&same(result.getJSONObject("completion_evidence"),origin.getJSONObject("completion_evidence")),"NOTES_MOBI_ORIGIN_CONTROL");
+            yes(origin,"blocked","background_lease_unreleased");
+            no(origin,"pending","running","cleanup_known","automatic_resume","external_model","web_helper_lease_unreleased","completion_verified","model_reported_success");
+            no(current,"cleanup_known","automatic_resume","external_model","web_helper_lease_unreleased","goal_independently_verified");
+            yes(current,"background_lease_unreleased");
+        }
+
+        private void requireMobiModel(JSONObject result,JSONObject owner,JSONObject projection,JSONObject last)throws Exception{
+            JSONObject step=object(originals.get("step_model")),action=object(originals.get("step_action")),attempt=object(originals.get("fixed_intent_attempt"));
+            JSONObject work=result.getJSONObject("last_action_execution"),fixed=result.getJSONArray("fixed_intent_attempts").getJSONObject(0);
+            String run=string(step,"run_id"),observation=string(step,"observation_id"),authorization=string(owner,"task_authorization_sha256");
+            need(run.matches("[0-9a-f]{32}")&&observation.matches("[0-9a-f]{32}")&&ownerSha256.equals(string(step,"original_instruction_sha256"))
+                    &&observation.equals(string(result,"final_observation_id"))&&run.equals(string(action,"model_run_id"))
+                    &&!work.has("notes_create_fresh_dispatch")&&same(work,without(action.getJSONObject("action_execution"),"notes_create_fresh_dispatch"))&&same(fixed,action.getJSONObject("fixed_intent")),"NOTES_MOBI_ACTION_BINDING");
+            no(action,"accepted","stale","done_success_eligible");yes(action,"dispatched","model_issued");
+            JSONObject issued=object(string(step,"raw_text").getBytes(StandardCharsets.UTF_8));
+            need(same(issued,action.getJSONObject("action"))&&"notes.create".equals(string(issued,"action"))
+                    &&PACKAGE.equals(string(issued,"package"))&&observation.equals(string(issued,"observation_id")),"NOTES_MOBI_MODEL_ACTION");
+            need("hepta.action-execution.v1".equals(string(work,"schema"))&&"serial_action_worker".equals(string(work,"execution_kind"))
+                    &&string(work,"operation_id").matches("[0-9a-f]{32}")&&taskId.equals(string(work,"task_id"))
+                    &&run.equals(string(work,"model_run_id"))&&observation.equals(string(work,"observation_id"))
+                    &&authorization.equals(string(work,"authorization_sha256"))&&number(work,"display_id")==displayId
+                    &&generation.equals(string(work,"background_generation"))&&number(work,"window_id")>=0,"NOTES_MOBI_ACTION_IDENTITY");
+            yes(work,"effect_entered","worker_drained","callback_published","callback_authority_current");
+            no(work,"effect_returned","retired","phases_truncated","automatic_redispatch");
+            need(work.get("api_accepted")==JSONObject.NULL&&work.get("retirement_reason")==JSONObject.NULL,"NOTES_MOBI_EFFECT_REMAINS_UNKNOWN");
+            long terminal=number(result,"terminal_decided_elapsed_ms"),queued=number(work,"queued_elapsed_ms"),drained=number(work,"worker_drained_elapsed_ms");
+            need(queued>=created&&drained>=queued&&drained<=terminal&&number(work,"deadline_elapsed_ms")>queued,"NOTES_MOBI_ACTION_CLOCK");
+            need("hepta.fixed-intent-attempt.v1".equals(string(attempt,"schema"))&&"consumed_before_call".equals(string(attempt,"stage"))
+                    &&"hepta.fixed-intent-result.v1".equals(string(fixed,"schema")),"NOTES_MOBI_ATTEMPT_SCHEMA");
+            Iterator<String> attemptKeys=attempt.keys();while(attemptKeys.hasNext()){String key=attemptKeys.next();
+                if(!"schema".equals(key)&&!"stage".equals(key))need(same(attempt.get(key),fixed.get(key)),"NOTES_MOBI_ATTEMPT_CHANGED");}
+            need(taskId.equals(string(attempt,"task_id"))&&run.equals(string(attempt,"model_run_id"))&&observation.equals(string(attempt,"observation_id"))
+                    &&number(attempt,"source_window_id")==number(work,"window_id")&&PACKAGE.equals(string(attempt,"source_package"))
+                    &&number(attempt,"display_id")==displayId&&generation.equals(string(attempt,"background_generation"))
+                    &&"notes.create".equals(string(attempt,"action"))&&number(attempt,"attempt_ordinal")==1
+                    &&ProfileIdentity.hash(string(attempt,"attempt_id"))&&ProfileIdentity.sha(string(issued,"text")).equals(string(attempt,"payload_sha256")),"NOTES_MOBI_ATTEMPT_IDENTITY");
+            yes(attempt,"attempt_consumed");no(attempt,"automatic_retry_allowed");yes(fixed,"dispatch_attempted");
+            no(fixed,"goal_independently_verified","saved_or_search_results_verified");
+            need(fixed.get("api_accepted")==JSONObject.NULL&&"unknown".equals(string(fixed,"result"))&&"draft_opened".equals(string(fixed,"requested_outcome")),"NOTES_MOBI_EFFECT_REMAINS_UNKNOWN");
+            JSONObject target=attempt.getJSONObject("target");
+            need("installed_package_manager".equals(string(target,"source"))&&"notes.create".equals(string(target,"action"))
+                    &&PACKAGE.equals(string(target,"package"))&&number(target,"target_uid")==targetUid
+                    &&(PACKAGE+"/com.motorola.stylus.note.text.TextNoteActivity").equals(string(target,"component"))
+                    &&target.get("required_permission")==JSONObject.NULL,"NOTES_MOBI_FIXED_TARGET");
+            yes(target,"exported","activity_enabled","application_enabled","declared_intent_filter_matched","ordinary_caller_permission_checked");
+            need(!last.has("fixed_intent")&&!last.has("task_launch_policy")
+                    &&"后台固定本地入口未得到完整确认，不自动重试：后台响应提前结束".equals(string(action,"detail")),"NOTES_MOBI_REPLY_LOST_KIND");
+            // The actual action outcome adds this audit to a copy of state.evidence();
+            // the terminal controller reads the unextended state snapshot above.
+            JSONObject fresh=action.getJSONObject("action_execution").getJSONObject("notes_create_fresh_dispatch"),installed=object(originals.get("completion_identity"));
+            need("hepta.notes-create-fresh-dispatch.v1".equals(string(fresh,"schema"))&&taskId.equals(string(fresh,"task_id"))
+                    &&ownerSha256.equals(string(fresh,"owner_sha256"))&&run.equals(string(fresh,"model_run_id"))
+                    &&string(work,"operation_id").equals(string(fresh,"operation_id"))
+                    &&observation.equals(string(fresh,"original_observation_id"))
+                    &&string(attempt,"payload_sha256").equals(string(fresh,"body_utf8_sha256"))
+                    &&same(installed,fresh.getJSONObject("installed"))&&PACKAGE.equals(string(installed,"package"))
+                    &&number(installed,"uid")==targetUid&&"ordinary_package_manager_and_full_apk_hash".equals(string(installed,"source"))
+                    &&ProfileIdentity.hash(string(installed,"apk_set_sha256"))&&number(installed,"version_code")>0
+                    &&number(fresh,"action_queued_elapsed_ms")==queued&&number(fresh,"action_deadline_elapsed_ms")==number(work,"deadline_elapsed_ms"),
+                    "NOTES_MOBI_ORIGINAL_FRESH_DISPATCH");
+            no(fresh,"original_observation_replaced","old_nodes_reused");
+            JSONArray reads=fresh.getJSONArray("reads");need(reads.length()==2&&number(fresh,"fresh_read_count")==2,"NOTES_MOBI_FRESH_READ_COUNT");
+            long previous=queued;
+            for(int i=0;i<reads.length();i++){JSONObject row=reads.getJSONObject(i);long began=number(row,"read_started_elapsed_ms"),ended=number(row,"read_completed_elapsed_ms");
+                need(number(row,"ordinal")==i+1&&began>=previous&&ended>=began&&ended<=drained
+                        &&PACKAGE.equals(string(row,"package"))&&number(row,"window_id")==number(work,"window_id")
+                        &&number(row,"display_id")==displayId&&generation.equals(string(row,"background_generation"))
+                        &&ProfileIdentity.hash(string(row,"graph_sha256"))&&row.get("profile_window")==JSONObject.NULL,"NOTES_MOBI_FRESH_READ_BINDING");previous=ended;
+            }
+            need(number(fresh,"effect_identity_checked_elapsed_ms")>=previous&&number(fresh,"effect_identity_checked_elapsed_ms")<=drained,
+                    "NOTES_MOBI_EFFECT_IDENTITY_CLOCK");
+            JSONObject gate=result.getJSONObject("task_authorization"),check=gate.getJSONObject("last_check");
+            yes(action.getJSONObject("task_authorization"),"callback_lease_current");no(action.getJSONObject("task_authorization"),"callback_cancelled");
+            need(same(gate,without(action.getJSONObject("task_authorization"),"callback_lease_current","callback_cancelled"))&&authorization.equals(string(action,"task_authorization_sha256"))
+                    &&"hepta.owner-action-check.v1".equals(string(check,"schema"))&&taskId.equals(string(check,"task_id"))
+                    &&authorization.equals(string(check,"authorization_sha256"))&&run.equals(string(check,"model_run_id"))
+                    &&"notes.create".equals(string(check,"action"))&&PACKAGE.equals(string(check,"target_package")),"NOTES_MOBI_AUTHORIZATION");yes(check,"allowed");
+            requireMobiManifest(observation);
+            requireMobiPromptOwner(owner,action,fresh,issued,observation);
+            org.trillionnium.hepta.local.Mobi047DrainedRecoveryProof.require(originals,taskId,ownerUid,displayId,generation,ownerSha256);
+        }
 
         /** A separate historical kind: one model-issued create and one drained
          * tool Back, followed by an unverified observation and retained custody.
@@ -1982,11 +2225,18 @@ public final class PublicPersonalNotesAbsenceRecovery {
         public byte[] original(String name)throws IOException{
             if("current_control".equals(name))return currentControl.clone();byte[] b=originals.get(name);need(b!=null,"NOTES_INPUT_NAME");return b.clone();
         }
-        public String source(){return workflowAbortedAfterBack?WORKFLOW_ABORTED_SOURCE:initializationFailed?INITIALIZATION_SOURCE:cancelledAfterActions?CANCELLED_SOURCE:workflowReleasedReplyLost?WORKFLOW_RELEASED_REPLY_LOST_SOURCE:workflowForeignHistoryRetirement?WORKFLOW_FOREIGN_HISTORY_SOURCE:workflowPartialRetirement?WORKFLOW_PARTIAL_RETIREMENT_SOURCE:workflowRetirementRefused?WORKFLOW_RETIREMENT_REFUSED_SOURCE:SOURCE;}public String proofSchema(){return workflowAbortedAfterBack?WORKFLOW_ABORTED_PROOF_SCHEMA:initializationFailed?INITIALIZATION_PROOF_SCHEMA:cancelledAfterActions?CANCELLED_PROOF_SCHEMA:workflowReleasedReplyLost?WORKFLOW_RELEASED_REPLY_LOST_PROOF_SCHEMA:workflowForeignHistoryRetirement?WORKFLOW_FOREIGN_HISTORY_PROOF_SCHEMA:workflowPartialRetirement?WORKFLOW_PARTIAL_RETIREMENT_PROOF_SCHEMA:workflowRetirementRefused?WORKFLOW_RETIREMENT_REFUSED_PROOF_SCHEMA:SCHEMA;}
+        public String source(){return mobiFixedIntentReplyLost?MOBI_SOURCE:workflowAbortedAfterBack?WORKFLOW_ABORTED_SOURCE:initializationFailed?INITIALIZATION_SOURCE:cancelledAfterActions?CANCELLED_SOURCE:workflowReleasedReplyLost?WORKFLOW_RELEASED_REPLY_LOST_SOURCE:workflowForeignHistoryRetirement?WORKFLOW_FOREIGN_HISTORY_SOURCE:workflowPartialRetirement?WORKFLOW_PARTIAL_RETIREMENT_SOURCE:workflowRetirementRefused?WORKFLOW_RETIREMENT_REFUSED_SOURCE:SOURCE;}public String proofSchema(){return mobiFixedIntentReplyLost?MOBI_PROOF_SCHEMA:workflowAbortedAfterBack?WORKFLOW_ABORTED_PROOF_SCHEMA:initializationFailed?INITIALIZATION_PROOF_SCHEMA:cancelledAfterActions?CANCELLED_PROOF_SCHEMA:workflowReleasedReplyLost?WORKFLOW_RELEASED_REPLY_LOST_PROOF_SCHEMA:workflowForeignHistoryRetirement?WORKFLOW_FOREIGN_HISTORY_PROOF_SCHEMA:workflowPartialRetirement?WORKFLOW_PARTIAL_RETIREMENT_PROOF_SCHEMA:workflowRetirementRefused?WORKFLOW_RETIREMENT_REFUSED_PROOF_SCHEMA:SCHEMA;}
         public JSONObject recordedOwnedIdentity()throws Exception{
             JSONObject value=new JSONObject().put("display_id",displayId).put("display_name",displayName)
                 .put("task_ids",new JSONArray(recordedTaskIds)).put("user_id",0).put("full_uid",targetUid).put("package",PACKAGE)
                 .put("recorded_task_ids_complete",false).put("absence_requires_all_notes_tasks",true).put("serialized_identity_grants_authority",false);
+            if(mobiFixedIntentReplyLost)value.put("historical_model_exit_code",0).put("historical_model_receipt_valid",true)
+                    .put("historical_business_success",false).put("historical_background_cleanup_known",false)
+                    .put("historical_broker_terminal_state","RELEASED").put("historical_broker_eof_observed",true)
+                    .put("historical_broker_process_exit_observed",false).put("historical_broker_exit_code",JSONObject.NULL)
+                    .put("historical_fixed_intent_result","unknown").put("historical_fixed_intent_reply_observed",false)
+                    .put("historical_last_response_state","ACTIVE").put("historical_last_response_operation","display_policy")
+                    .put("historical_cleanup_error","后台 socket 尚不可连接").put("historical_output_is_cleanup_proof",false);
             if(cancelledAfterActions)value.put("historical_model_exit_code",143).put("historical_model_receipt_valid",false)
                     .put("historical_business_success",false).put("historical_background_cleanup_known",false)
                     .put("model_cancellation_kind","expected_cancelled_exit_143_with_observed_sdk_cleanup");
@@ -2036,6 +2286,20 @@ public final class PublicPersonalNotesAbsenceRecovery {
                     .put("app_observed_launch_response",false).put("model_process_started",false);
             return value;
         }
+        /** A typed historical identity for the independent current process scan.
+         * All values came through Mobi047DrainedRecoveryProof before construction returned. */
+        public JSONObject mobiProcessIdentity()throws Exception{
+            need(mobiFixedIntentReplyLost,"NOTES_NOT_MOBI_KIND");
+            JSONObject task=object(originals.get("mobi_task_terminal")),pending=object(originals.get("mobi_task_pending"));
+            JSONObject cleanup=object(originals.get("generation_cleanup_receipt")),launch=object(originals.get("mobi_worker_launch"));
+            return new JSONObject().put("schema","hepta.mobi047.recovery-process-identity.v1").put("task_id",taskId)
+                    .put("worker_generation",string(task,"worker_generation")).put("logical_task_generation",string(task,"logical_task_generation"))
+                    .put("scope_token",string(pending,"scope_token")).put("owner_uid",ownerUid)
+                    .put("leader_pid",number(cleanup,"leader_pid")).put("leader_start_ticks",number(cleanup,"leader_start_ticks"))
+                    .put("pgid",number(cleanup,"pgid")).put("worker_argv",launch.getJSONArray("argv"))
+                    .put("worker_launch_sha256",ProfileIdentity.sha(originals.get("mobi_worker_launch")))
+                    .put("generation_identity_sha256",ProfileIdentity.sha(originals.get("generation_identity")));
+        }
         public boolean targetHint(String text){
             if(text==null)return false;
             return java.util.regex.Pattern.compile("(?<![A-Za-z0-9_.])"+java.util.regex.Pattern.quote(PACKAGE)+"(?=$|[^A-Za-z0-9_.])").matcher(text).find()
@@ -2047,12 +2311,12 @@ public final class PublicPersonalNotesAbsenceRecovery {
             out.put(name,new JSONObject().put("bytes",b.length).put("sha256",ProfileIdentity.sha(b)));}return out;}
         public String wire()throws Exception{
             ByteArrayOutputStream bytes=new ByteArrayOutputStream();DataOutputStream out=new DataOutputStream(bytes);
-            out.writeUTF(workflowAbortedAfterBack?WORKFLOW_ABORTED_REQUEST_SCHEMA:initializationFailed?(interruptedLostLaunch?INITIALIZATION_STARTUP_SCHEMA:INITIALIZATION_REQUEST_SCHEMA):cancelledAfterActions?CANCELLED_REQUEST_SCHEMA:interruptedLostLaunch?LOST_LAUNCH_STARTUP_SCHEMA:releasedBeforeModel?RELEASED_BEFORE_MODEL_SCHEMA:workflowReleasedReplyLost?WORKFLOW_RELEASED_REPLY_LOST_REQUEST_SCHEMA:workflowForeignHistoryRetirement?WORKFLOW_FOREIGN_HISTORY_REQUEST_SCHEMA:workflowPartialRetirement?WORKFLOW_PARTIAL_RETIREMENT_REQUEST_SCHEMA:workflowRetirementRefused?WORKFLOW_RETIREMENT_REFUSED_REQUEST_SCHEMA:workflowCloseFailed?WORKFLOW_CLOSE_REQUEST_SCHEMA:postModelDrained?DRAINED_REQUEST_SCHEMA:REQUEST_SCHEMA);out.writeInt(ownerUid);out.writeUTF(requestId);out.writeLong(started);out.writeInt(requestBoot);
+            out.writeUTF(mobiFixedIntentReplyLost?MOBI_REQUEST_SCHEMA:workflowAbortedAfterBack?WORKFLOW_ABORTED_REQUEST_SCHEMA:initializationFailed?(interruptedLostLaunch?INITIALIZATION_STARTUP_SCHEMA:INITIALIZATION_REQUEST_SCHEMA):cancelledAfterActions?CANCELLED_REQUEST_SCHEMA:interruptedLostLaunch?LOST_LAUNCH_STARTUP_SCHEMA:releasedBeforeModel?RELEASED_BEFORE_MODEL_SCHEMA:workflowReleasedReplyLost?WORKFLOW_RELEASED_REPLY_LOST_REQUEST_SCHEMA:workflowForeignHistoryRetirement?WORKFLOW_FOREIGN_HISTORY_REQUEST_SCHEMA:workflowPartialRetirement?WORKFLOW_PARTIAL_RETIREMENT_REQUEST_SCHEMA:workflowRetirementRefused?WORKFLOW_RETIREMENT_REFUSED_REQUEST_SCHEMA:workflowCloseFailed?WORKFLOW_CLOSE_REQUEST_SCHEMA:postModelDrained?DRAINED_REQUEST_SCHEMA:REQUEST_SCHEMA);out.writeInt(ownerUid);out.writeUTF(requestId);out.writeLong(started);out.writeInt(requestBoot);
             put(out,controllerText.getBytes(StandardCharsets.UTF_8));put(out,currentControl);
-            if(cancelledAfterActions||workflowAbortedAfterBack){out.writeInt(originals.size());for(String name:originals.keySet()){out.writeUTF(name);put(out,originals.get(name));}}
+            if(mobiFixedIntentReplyLost||cancelledAfterActions||workflowAbortedAfterBack){out.writeInt(originals.size());for(String name:originals.keySet()){out.writeUTF(name);put(out,originals.get(name));}}
             else for(String name:originals.keySet())put(out,originals.get(name));out.flush();
             need(bytes.size()<=MAX_BUNDLE+MAX_ORIGINAL+8192,"NOTES_WIRE_BOUND");ByteArrayOutputStream compressed=new ByteArrayOutputStream();
-            try(GZIPOutputStream zip=new GZIPOutputStream(compressed)){zip.write(bytes.toByteArray());}
+            try(GZIPOutputStream zip=mobiFixedIntentReplyLost?new MobiGzipOutputStream(compressed):new GZIPOutputStream(compressed)){zip.write(bytes.toByteArray());}
             String value=Base64.getEncoder().encodeToString(compressed.toByteArray());need(value.length()<=MAX_WIRE,"NOTES_WIRE_BOUND");return value;
         }
     }
@@ -2087,6 +2351,30 @@ public final class PublicPersonalNotesAbsenceRecovery {
     }
 
 
+    /** The larger Mobi original bundle uses standard gzip at its best compression
+     * level. Original bytes, wire framing, limits and every older wire stay unchanged. */
+    private static final class MobiGzipOutputStream extends GZIPOutputStream {
+        MobiGzipOutputStream(ByteArrayOutputStream output)throws IOException{
+            super(output);def.setLevel(java.util.zip.Deflater.BEST_COMPRESSION);
+        }
+    }
+    private static String[] mobiNames(boolean startup){
+        java.util.List<String> names=new java.util.ArrayList<String>(Arrays.asList(MOBI_INPUTS));
+        // Keep the preserved control next to its repeated owner fields within gzip's window.
+        if(startup){names.add(2,"origin_control");names.add(3,"interruption_latch");}return names.toArray(new String[0]);
+    }
+    /** Only the manifest is derived. Every selected source remains its complete original bytes. */
+    public static Map<String,byte[]> packMobiInputs(Map<String,byte[]> raw,JSONObject history)throws Exception{
+        need(raw!=null&&history!=null,"NOTES_MOBI_INPUTS_MISSING");keys(history,"schema","startup_archive","task_files");
+        need(MOBI_HISTORY_SCHEMA.equals(string(history,"schema"))&&history.get("startup_archive") instanceof Boolean,"NOTES_MOBI_HISTORY_SCHEMA");
+        Map<String,byte[]> result=new LinkedHashMap<String,byte[]>();
+        java.util.Set<String> expected=new TreeSet<String>(Arrays.asList(mobiNames(Boolean.TRUE.equals(history.get("startup_archive")))));expected.remove("mobi_history");
+        need(raw.keySet().equals(expected),"NOTES_MOBI_RAW_INPUT_SET");
+        for(String name:mobiNames(Boolean.TRUE.equals(history.get("startup_archive")))){
+            byte[] bytes="mobi_history".equals(name)?canonical(history).getBytes(StandardCharsets.UTF_8):raw.get(name);
+            need(bytes!=null,"NOTES_MOBI_INPUT_MISSING");result.put(name,bytes.clone());
+        }return result;
+    }
     private static String[] abortedNames(boolean startup){
         java.util.List<String> names=new java.util.ArrayList<String>(Arrays.asList(WORKFLOW_ABORTED_INPUTS));
         if(startup){names.add("origin_control");names.add("interruption_latch");}
@@ -2126,11 +2414,11 @@ public final class PublicPersonalNotesAbsenceRecovery {
         ByteArrayOutputStream decoded=new ByteArrayOutputStream();try(GZIPInputStream in=new GZIPInputStream(new ByteArrayInputStream(zipped))){
             byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){need(decoded.size()+n<=MAX_BUNDLE+MAX_ORIGINAL+8192,"NOTES_WIRE_BOUND");decoded.write(b,0,n);}}
         DataInputStream in=new DataInputStream(new ByteArrayInputStream(decoded.toByteArray()));String schema=in.readUTF();
-        need(WORKFLOW_ABORTED_REQUEST_SCHEMA.equals(schema)||INITIALIZATION_REQUEST_SCHEMA.equals(schema)||INITIALIZATION_STARTUP_SCHEMA.equals(schema)||CANCELLED_REQUEST_SCHEMA.equals(schema)||REQUEST_SCHEMA.equals(schema)||DRAINED_REQUEST_SCHEMA.equals(schema)||WORKFLOW_CLOSE_REQUEST_SCHEMA.equals(schema)||WORKFLOW_RETIREMENT_REFUSED_REQUEST_SCHEMA.equals(schema)||WORKFLOW_PARTIAL_RETIREMENT_REQUEST_SCHEMA.equals(schema)||WORKFLOW_FOREIGN_HISTORY_REQUEST_SCHEMA.equals(schema)||WORKFLOW_RELEASED_REPLY_LOST_REQUEST_SCHEMA.equals(schema)||RELEASED_BEFORE_MODEL_SCHEMA.equals(schema)||LOST_LAUNCH_STARTUP_SCHEMA.equals(schema),"NOTES_REQUEST_SCHEMA");
+        need(MOBI_REQUEST_SCHEMA.equals(schema)||WORKFLOW_ABORTED_REQUEST_SCHEMA.equals(schema)||INITIALIZATION_REQUEST_SCHEMA.equals(schema)||INITIALIZATION_STARTUP_SCHEMA.equals(schema)||CANCELLED_REQUEST_SCHEMA.equals(schema)||REQUEST_SCHEMA.equals(schema)||DRAINED_REQUEST_SCHEMA.equals(schema)||WORKFLOW_CLOSE_REQUEST_SCHEMA.equals(schema)||WORKFLOW_RETIREMENT_REFUSED_REQUEST_SCHEMA.equals(schema)||WORKFLOW_PARTIAL_RETIREMENT_REQUEST_SCHEMA.equals(schema)||WORKFLOW_FOREIGN_HISTORY_REQUEST_SCHEMA.equals(schema)||WORKFLOW_RELEASED_REPLY_LOST_REQUEST_SCHEMA.equals(schema)||RELEASED_BEFORE_MODEL_SCHEMA.equals(schema)||LOST_LAUNCH_STARTUP_SCHEMA.equals(schema),"NOTES_REQUEST_SCHEMA");
         int uid=in.readInt();String id=in.readUTF();long now=in.readLong();int boot=in.readInt();JSONObject controller=object(take(in,8192));byte[] control=take(in,MAX_ORIGINAL);
         Map<String,byte[]> inputs=new LinkedHashMap<String,byte[]>();
-        if(CANCELLED_REQUEST_SCHEMA.equals(schema)||WORKFLOW_ABORTED_REQUEST_SCHEMA.equals(schema)){
-            int count=in.readInt();need(WORKFLOW_ABORTED_REQUEST_SCHEMA.equals(schema)?count==24||count==26:count>=14&&count<=60,"NOTES_CANCELLED_INPUT_COUNT");
+        if(MOBI_REQUEST_SCHEMA.equals(schema)||CANCELLED_REQUEST_SCHEMA.equals(schema)||WORKFLOW_ABORTED_REQUEST_SCHEMA.equals(schema)){
+            int count=in.readInt();need(MOBI_REQUEST_SCHEMA.equals(schema)?count==36||count==38:WORKFLOW_ABORTED_REQUEST_SCHEMA.equals(schema)?count==24||count==26:count>=14&&count<=60,"NOTES_CANCELLED_INPUT_COUNT");
             for(int i=0;i<count;i++){String name=in.readUTF();need(name.matches("[a-z_0-9]{1,48}")&&inputs.put(name,take(in,MAX_ORIGINAL))==null,"NOTES_CANCELLED_INPUT_NAME");}
         }else for(String name:(LOST_LAUNCH_STARTUP_SCHEMA.equals(schema)||INITIALIZATION_STARTUP_SCHEMA.equals(schema))?LOST_LAUNCH_STARTUP_INPUTS:(RELEASED_BEFORE_MODEL_SCHEMA.equals(schema)||INITIALIZATION_REQUEST_SCHEMA.equals(schema))?RELEASED_BEFORE_MODEL_INPUTS:(WORKFLOW_CLOSE_REQUEST_SCHEMA.equals(schema)||WORKFLOW_RETIREMENT_REFUSED_REQUEST_SCHEMA.equals(schema)||WORKFLOW_PARTIAL_RETIREMENT_REQUEST_SCHEMA.equals(schema)||WORKFLOW_FOREIGN_HISTORY_REQUEST_SCHEMA.equals(schema)||WORKFLOW_RELEASED_REPLY_LOST_REQUEST_SCHEMA.equals(schema))?WORKFLOW_CLOSE_INPUTS:DRAINED_REQUEST_SCHEMA.equals(schema)?DRAINED_INPUTS:INPUTS)inputs.put(name,take(in,MAX_ORIGINAL));need(in.read()==-1,"NOTES_WIRE_TRAILING");
         Request r=new Request(inputs,control,controller,uid,id,now,boot);need(r.wire().equals(wire),"NOTES_WIRE_NONCANONICAL");return r;
@@ -2168,7 +2456,7 @@ public final class PublicPersonalNotesAbsenceRecovery {
     private static void sample(JSONObject s,Request r,long begin,long end)throws Exception{
         keys(s,"started_elapsed_ms","finished_elapsed_ms","process","live","recents","displays","physical","target_installation");
         long a=number(s,"started_elapsed_ms"),b=number(s,"finished_elapsed_ms");need(a>=begin&&b>=a&&b<=end,"NOTES_SAMPLE_CLOCK");
-        JSONObject p=s.getJSONObject("process");ProfilePrelaunchRecovery.processEvidenceKeys(p,false);
+        JSONObject p=s.getJSONObject("process");if(r.mobiFixedIntentReplyLost)p=ProfileRecoveryProcesses.requireMobiEvidence(p,r);ProfilePrelaunchRecovery.processEvidenceKeys(p,false);
         yes(p,"complete","old_creator_absent");
         need(number(p,"started_elapsed_ms")>=a&&number(p,"finished_elapsed_ms")>=number(p,"started_elapsed_ms")&&number(p,"finished_elapsed_ms")<=b
                 &&number(p,"self_pid")>0&&number(p,"self_start_ticks")>0&&number(p,"process_count")>0&&number(p,"process_count")<=65536
