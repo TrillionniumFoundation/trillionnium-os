@@ -26,6 +26,7 @@ CASES = {"notes": ("com.motorola.stylus", 10),
 ID = re.compile(r"[0-9a-f]{32}")
 NAME = re.compile(r"[A-Za-z0-9_.-]+")
 HANDOFF_ROOT = Path("/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1")
+BUSINESS_EXPORT_ROOT = Path("/home/qq/hepta-razr-root1876-20261129/ordinary118-business-export-mobilemodels-r1")
 
 
 def need(ok, why):
@@ -98,6 +99,56 @@ def load_actor(ready_path, ready_sha256, binding_path):
     module.__file__ = ready["loader"]["path"]
     exec(compile(loaded["loader"], module.__file__, "exec"), module.__dict__)
     return module.load_business_actor(binding_path)
+
+
+def load_business_export(parent_actor, export_path, export_sha256, ready_path, ready_sha256):
+    """Load one reviewed whole-source extension after the original completed handoff."""
+    def original(path, expected_root):
+        need(path.is_absolute() and path.resolve() == path and path.parent == expected_root,
+             "one canonical completed business export member")
+        before = path.lstat()
+        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 < before.st_size <= 1024 * 1024,
+             "bounded complete single-link business export")
+        raw = path.read_bytes()
+        after = path.lstat()
+        need(all(getattr(before, k) == getattr(after, k) for k in
+                 ("st_dev", "st_ino", "st_uid", "st_mode", "st_nlink", "st_size", "st_mtime_ns", "st_ctime_ns")),
+             "business export changed during full read")
+        return raw
+
+    need(export_path == BUSINESS_EXPORT_ROOT / "EXPORT.json"
+         and type(export_sha256) is str and re.fullmatch(r"[0-9a-f]{64}", export_sha256),
+         "explicit complete business export identity")
+    raw = original(export_path, BUSINESS_EXPORT_ROOT)
+    need(sha(raw) == export_sha256, "whole reviewed business export digest")
+    export = decode(raw)
+    need(export.get("schema") == "hepta.ordinary118.business-export.v1",
+         "reviewed current118 whole-source business export")
+    loaded = {}
+    for key, path, root in (("loader", BUSINESS_EXPORT_ROOT / "business118_loader.py", BUSINESS_EXPORT_ROOT),
+                            ("binding", BUSINESS_EXPORT_ROOT / "BUSINESS-BINDING.json", BUSINESS_EXPORT_ROOT),
+                            ("parent_ready", ready_path, HANDOFF_ROOT)):
+        row = export.get(key)
+        need(type(row) is dict and set(row) == {"path", "bytes", "sha256"}
+             and row["path"] == str(path) and type(row["bytes"]) is int and 0 < row["bytes"] <= 1024 * 1024
+             and type(row["sha256"]) is str and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]),
+             "complete business export " + key + " reference")
+        data = original(path, root)
+        need(len(data) == row["bytes"] and sha(data) == row["sha256"], "whole business export " + key)
+        loaded[key] = data
+    need(ready_path == HANDOFF_ROOT / "READY.json" and sha(loaded["parent_ready"]) == ready_sha256,
+         "business export derives from the same completed install and official recovery")
+    module = types.ModuleType("_ordinary118_completed_business_export")
+    module.__file__ = export["loader"]["path"]
+    exec(compile(loaded["loader"], module.__file__, "exec"), module.__dict__)
+    actor = module.load_business_actor(Path(export["binding"]["path"]), parent_actor)
+    need(actor.ROOT == parent_actor.ROOT and actor.APK == parent_actor.APK
+         and actor.SOURCE_MANIFEST_SHA == parent_actor.SOURCE_MANIFEST_SHA
+         and actor.HOST_BOOT == parent_actor.HOST_BOOT and actor.PHONE_BOOT == parent_actor.PHONE_BOOT
+         and actor.LOCK == parent_actor.LOCK and actor.LOCK_ID == parent_actor.LOCK_ID,
+         "business extension retains the complete installed identity and original operation mutex")
+    need(original(export_path, BUSINESS_EXPORT_ROOT) == raw, "business export unchanged after source-bound load")
+    return actor
 
 
 def state_read(o, session):
@@ -318,6 +369,8 @@ def main():
     p.add_argument("--binding", type=Path, required=True)
     p.add_argument("--ready", type=Path, required=True)
     p.add_argument("--ready-sha256", required=True)
+    p.add_argument("--business-export", type=Path)
+    p.add_argument("--business-export-sha256")
     p.add_argument("--session", type=Path, required=True)
     p.add_argument("--case", choices=tuple(CASES))
     p.add_argument("--task-file", type=Path)
@@ -332,6 +385,11 @@ def main():
         p.add_argument("--" + key, type=int)
     args = p.parse_args()
     o = load_actor(args.ready, args.ready_sha256, args.binding)
+    need((args.business_export is None) == (args.business_export_sha256 is None),
+         "business export path and complete digest must be supplied together")
+    if args.business_export is not None:
+        o = load_business_export(o, args.business_export, args.business_export_sha256,
+                                args.ready, args.ready_sha256)
     base = ["--session", str(args.session)]
     if args.command == "collect":
         return collect(o, args.session)

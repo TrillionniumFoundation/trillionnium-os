@@ -1,0 +1,14 @@
+{
+  "actual_handoff_bound": false,
+  "business_export_bound": false,
+  "business_qualified": false,
+  "only_syntax_verified": true,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.ordinary118.ui-bridge-source-preparation.v1",
+  "source": {
+    "bytes": 23149,
+    "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r4/three_app118.py",
+    "sha256": "4563b0e3c5457f9dfc779b7ddbf7c1697a3a829a4c40a6a6ab23106eaac9cb1d"
+  }
+}
