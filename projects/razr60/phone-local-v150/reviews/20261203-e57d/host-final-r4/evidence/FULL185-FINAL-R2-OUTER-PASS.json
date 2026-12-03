@@ -1,0 +1,60 @@
+{
+  "actual_gates": 185,
+  "all_current185_gates_and_validators_passed": true,
+  "all_original_failed_artifacts_unchanged": true,
+  "calendar_qualified_host_execution": {
+    "bytes": 4893,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4-calendar/focused-calendar-r1/RESULT.json",
+    "sha256": "23f1cac387737eb44ae3eb6c3410641e6d1613248121fcff30aefef553ef38f5"
+  },
+  "canonical185_pass_claimed": false,
+  "collection_result": {
+    "bytes": 28609,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/full185-run-r1/collection/RESULT.json",
+    "sha256": "97a8eee41da1606d8a92c8b194cb1d9f920cc0222712a23c527f448a28c4aaa9"
+  },
+  "container": "hepta-current118-final185-e57dd0181fd1-r2",
+  "elapsed_seconds": 839.8332783640362,
+  "exit_code": 0,
+  "failed_gate_names": [],
+  "focused_precheck": {
+    "bytes": 34707,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/focused-r1/RESULT.json",
+    "sha256": "cf71d4afc72c0948a0641cfe3f9781b3dc4b28a33f59f0d42e94008ce5df9cd0"
+  },
+  "focused_precheck_all_pass": false,
+  "image": "sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db",
+  "original_launcher_failure_unchanged": true,
+  "original_missing_child_results_unchanged": true,
+  "passed": true,
+  "passed_gates": 185,
+  "phone_operations": 0,
+  "prior_failure_evidence": {
+    "bytes": 28931,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/PRIOR-FAILURE-EVIDENCE-final-r2.json",
+    "sha256": "78e0fc9fbb19c48200a78e19340adcec2afc5081d190dbc588af4fb25b159303"
+  },
+  "regression185_binding": {
+    "bytes": 2191,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/author/COLLECTOR118-BINDINGS-final-r2.json",
+    "sha256": "42b1c94ff0dba62766f6610c3b48f009bccdf3c2b2c627b11cd8b2be1832769b"
+  },
+  "schema": "hepta.current118.full185.docker-execution.v1",
+  "source_manifest": {
+    "bytes": 974247,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/SOURCE-MANIFEST.json",
+    "sha256": "bb45d3ea2be936d035698c786e874b63cb0061cb1a2945efb3d655d9e26b8058"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/full185-run-r1/docker.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 462,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/full185-run-r1/docker.stdout",
+    "sha256": "7e1e528b558c2d1fcc485d646f914758e709bfdfdc3e7fe73cad1fa35570f046"
+  },
+  "validator_errors": []
+}

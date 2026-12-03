@@ -1,0 +1,114 @@
+{
+  "actual_gates": 185,
+  "all185_original_checks": {
+    "bytes": 1181291,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/full185-run-r1/collection/gates/HOST-CHECKS.json",
+    "sha256": "9b84f87274cfdda1532e0360b9158c0435d5293d4daa1ec2becd054736cf6e3b"
+  },
+  "all_897_production_inputs_and_1248_SDK_classes_unchanged": true,
+  "elapsed_seconds": 839.8332783640362,
+  "failed_gates": 0,
+  "host_only": true,
+  "inner": {
+    "bytes": 28609,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/full185-run-r1/collection/RESULT.json",
+    "sha256": "97a8eee41da1606d8a92c8b194cb1d9f920cc0222712a23c527f448a28c4aaa9"
+  },
+  "installed_on_phone": false,
+  "notes": [
+    "Original full185 membership, execution order, deadlines, every original validator and source inverse were retained.",
+    "This is HOST qualification only; phone installation and business tasks are separately owned by root."
+  ],
+  "old_failures_preserved": [
+    {
+      "label": "actual116",
+      "passed": 175,
+      "total": 185
+    },
+    {
+      "label": "actual118-r2",
+      "passed": 171,
+      "total": 185
+    },
+    {
+      "label": "actual118-r3-focused",
+      "passed": 20,
+      "total": 21
+    },
+    {
+      "label": "actual118-r3-full",
+      "passed": 184,
+      "total": 185
+    }
+  ],
+  "outer": {
+    "bytes": 2707,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/full185-run-r1/RESULT.json",
+    "sha256": "b7791d3c80f872b9e0c9500e31ebfd38b685b489593372cd943ca3986f70b46d"
+  },
+  "passed": true,
+  "passed_gates": 185,
+  "phone_business_verified": false,
+  "phone_operations": 0,
+  "prior_failure_evidence": {
+    "bytes": 28931,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/PRIOR-FAILURE-EVIDENCE-final-r2.json",
+    "sha256": "78e0fc9fbb19c48200a78e19340adcec2afc5081d190dbc588af4fb25b159303"
+  },
+  "regression185_binding": {
+    "bytes": 2191,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/author/COLLECTOR118-BINDINGS-final-r2.json",
+    "sha256": "42b1c94ff0dba62766f6610c3b48f009bccdf3c2b2c627b11cd8b2be1832769b"
+  },
+  "schema": "hepta.current118.host185-final-evidence.v1",
+  "signed_APK": {
+    "bytes": 45465388,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+    "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+  },
+  "source_manifest": {
+    "bytes": 974247,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/SOURCE-MANIFEST.json",
+    "sha256": "bb45d3ea2be936d035698c786e874b63cb0061cb1a2945efb3d655d9e26b8058"
+  },
+  "terminal": {
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a23c817497-e37d-5758",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 304,
+        "stored": 304
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "transformation": {
+    "bytes": 4159,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/full185-run-r1/collection/TRANSFORMATION.json",
+    "sha256": "f0d31c1d20894b66f130bafda4e3e3c78ef368f2ee75b3ead35eb70b1b5d5edb"
+  },
+  "validator_errors": 0
+}
