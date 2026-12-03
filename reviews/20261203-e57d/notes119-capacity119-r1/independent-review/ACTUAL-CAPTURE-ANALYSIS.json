@@ -1,0 +1,133 @@
+{
+  "absent_fixed_members": 7,
+  "commands": [
+    {
+      "exit_code": 0,
+      "label": "00001-before-serial.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 11
+    },
+    {
+      "exit_code": 0,
+      "label": "00002-before-boot.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 37
+    },
+    {
+      "exit_code": 0,
+      "label": "00003-before-uid.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 6
+    },
+    {
+      "exit_code": 0,
+      "label": "00004-before-pm-path.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 108
+    },
+    {
+      "exit_code": 0,
+      "label": "00005-before-device-sha.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 166
+    },
+    {
+      "exit_code": 0,
+      "label": "00006-before-package.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 10828
+    },
+    {
+      "exit_code": 0,
+      "label": "00007-private-root.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 220
+    },
+    {
+      "exit_code": 0,
+      "label": "00008-retained-key.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 456
+    },
+    {
+      "exit_code": 0,
+      "label": "00009-claim.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 843
+    },
+    {
+      "exit_code": 0,
+      "label": "00010-code-observation.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 486
+    },
+    {
+      "exit_code": 0,
+      "label": "00011-before-private-inventory.json",
+      "stderr_bytes": 0,
+      "stdout_bytes": 8221365
+    }
+  ],
+  "elapsed_seconds": 0.25093865767121315,
+  "framing_complete": true,
+  "gzip": {
+    "compressed_bytes": 8221365,
+    "crc32": 2147239006,
+    "crc_and_isize_verified": true,
+    "diagnostic_expansion_limit": 268435456,
+    "exact_single_stream_eof": true,
+    "expanded_bytes": 46073500,
+    "expanded_sha256": "cfd56880dae8421f07f4a0b6c3cb5d6e91eb9e627d969e6f94f3d1ef4e157430",
+    "isize": 46073500,
+    "trailing_bytes": 0
+  },
+  "legacy_projection_bytes": 17395913,
+  "maximum_path_bytes": 194,
+  "maximum_sha_line_bytes": 260,
+  "maximum_stat_line_bytes": 305,
+  "member_lists_before_after_equal": true,
+  "members": 70626,
+  "new_phone_capture": false,
+  "old_claim_path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r1/once-claims/300d0962c9edd8977e28c844bfd3aa1459ea9f0f528e75f0ddb99a470875c10e.json",
+  "original_capture": {
+    "bytes": 8221365,
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r1/actual-r1/commands/00011-before-private-inventory.stdout",
+    "sha256": "16298b29ec007a8da1aa5696b71adf088ac504d523226bdfaf186a77e19ef72d"
+  },
+  "original_failed_result": {
+    "bytes": 51189,
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r1/actual-r1/RESULT.json",
+    "sha256": "11386501cf95310e29241fc45b70d1cc8180395f992a6d2e84dbb8feba456ef6"
+  },
+  "original_install_claim_present": false,
+  "original_install_dispatch_attempted": false,
+  "original_install_invocations": 0,
+  "original_new_claim_absent": true,
+  "original_process_count": 2,
+  "original_shell_command_count": 11,
+  "passed": true,
+  "phone_operations": 0,
+  "present_members": 70619,
+  "regular_files": 66233,
+  "root_member_counts": {
+    "files/control-tasks": 33904,
+    "files/model-bakeoff100-5788fe8f07914cf88d0aa85a32b19158": 5,
+    "files/model-bakeoff100-fd500acf216847089ab95e4de51fa813": 5,
+    "files/runs": 35629,
+    "files/session-acknowledgements": 546,
+    "files/session-recovery": 524,
+    "shared_prefs": 3
+  },
+  "schema": "hepta.normal119.captured-private-inventory-diagnosis.v1",
+  "section_bytes": [
+    5242699,
+    13090457,
+    9407055,
+    13090457,
+    5242699
+  ],
+  "sha_rows": 66233,
+  "stat_lists_before_after_equal": true,
+  "stat_rows": 70619,
+  "unique_members": true
+}

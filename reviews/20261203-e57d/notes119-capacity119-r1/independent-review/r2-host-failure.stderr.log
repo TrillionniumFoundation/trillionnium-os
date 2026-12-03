@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/qq/hepta-razr-root1876-20261129/normal119-author-mobilemodels-r2/bind119.py", line 98, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/home/qq/hepta-razr-root1876-20261129/normal119-author-mobilemodels-r2/bind119.py", line 73, in main
+    actual=source(bound,'bind119_actual_origin');context=actual.load()
+                                                         ~~~~~~~~~~~^^
+  File "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r2/normal119_contract.py", line 162, in load
+    original_failed_prefix(context)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r2/normal119_contract.py", line 194, in original_failed_prefix
+    c.same(c.read_ref(r['source']),metadata_bind(c,c.read_ref(original_author['files']['install119.py']),
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dict(CONTRACT_REF=r['contract'])),'original executed producer whole metadata inverse')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r2/artifact119.py", line 60, in same
+    else:need(a==b,message)
+         ~~~~^^^^^^^^^^^^^^
+  File "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r2/artifact119.py", line 50, in need
+    if not value:raise ValueError(message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: original executed producer whole metadata inverse

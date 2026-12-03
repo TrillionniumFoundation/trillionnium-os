@@ -1,0 +1,111 @@
+{
+  "actual119_installation": false,
+  "actual_cases": {
+    "negative": 8,
+    "passed": 11,
+    "positive": 3,
+    "total": 11
+  },
+  "actual_original_two_source_whole_inverse": [
+    {
+      "actual": {
+        "bytes": 10454,
+        "path": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/actual-r1/install119.py",
+        "sha256": "807bdb23b9462af9c46ee878c7b499e04353eabb37681df3a65caceb0a0147ee"
+      },
+      "assignment": "CONTRACT_REF",
+      "restored": {
+        "bytes": 10261,
+        "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/install119.py",
+        "sha256": "4a7f640995141aa3f54755465dd1b8eb46e77ce1009685083d7eab466bbf8003"
+      },
+      "whole_original_restored": true
+    },
+    {
+      "actual": {
+        "bytes": 32604,
+        "path": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/actual-r1/normal119_contract.py",
+        "sha256": "45747dceb89e0c0cb29b9fd7ec664c96673087a9e774bb9f0c0829d1a6b63e1b"
+      },
+      "assignment": "BOUND",
+      "restored": {
+        "bytes": 29707,
+        "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r5/normal119_contract.py",
+        "sha256": "44a279812db72ce8d97341068eb3e70f7de637567b1620f609a9426e6814fb56"
+      },
+      "whole_original_restored": true
+    }
+  ],
+  "actual_test_author": {
+    "bytes": 5508,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/test_original_metadata119.py",
+    "sha256": "de98c726728b0756a9ff32b5e173fc80d8fa4956db5062fa78e2ec7008c7918c"
+  },
+  "actual_test_job": {
+    "exit_code": 0,
+    "job_id": "1a23d4f526a-e37d-653d",
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded"
+  },
+  "actual_test_result": {
+    "bytes": 3012,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/ACTUAL-METADATA11-RESULT.json",
+    "sha256": "3df8b68af8187a253c4743f6194d8ae026fdf6c1f63f6f65392225fd738d4c6b"
+  },
+  "candidate": {
+    "bytes": 42453,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/normal119_contract.py",
+    "sha256": "4e9192399a388c4f6caa79676910281ab079fcfb2cb1af43c21d351b08001aa9"
+  },
+  "complete_delta": {
+    "bytes": 5625,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/CHANGES-TO-r2.diff",
+    "sha256": "5aa0c73c76af355ff369469eb1872e690c68b2b3200e2979b0b25f356f523552"
+  },
+  "conclusion": "No blocking issue found in the literal-order correction. Original HOST failure is preserved. The complete actual binder result remains separate from this focused HOST proof.",
+  "full_r2b_host_binder_status": "Owned running job1a23d506f6f-e37d-654a; result not yet consumed by this review.",
+  "new_tests_started_by_reviewer": 0,
+  "phone_operations": 0,
+  "preserved_r2_failure": {
+    "exit_code": 1,
+    "job_id": "1a23d4be274-e37d-650a",
+    "output_complete": true,
+    "output_durable": true,
+    "published_install_request": false,
+    "state": "failed",
+    "stderr": {
+      "bytes": 1664,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/r2-host-failure.stderr.log",
+      "sha256": "6f09e0833b58c4a9aeb8d50bd940a02c99f5be947f243cf66151d7dcd8d8142c"
+    },
+    "stdout": {
+      "bytes": 0,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/private119_capacity_review/r2-host-failure.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "previous": {
+    "bytes": 41205,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2/normal119_contract.py",
+    "sha256": "cd21c7a53b0f5d5d0d2ff13a17a5304d0f790933b3266ea0bd2005ec9587820e"
+  },
+  "review_passed": true,
+  "reviewed_constraints": [
+    "Only two fixed whole-file references invoke the new helper: CONTRACT_REF in the original producer and BOUND in the original contract.",
+    "One direct top-level single-name assignment for each named site; the original literal must be None.",
+    "ast.literal_eval accepts literal data only; the complete actual value equals the complete expected value under existing strict typed equality.",
+    "The entire actual assignment is restored to its exact original source segment once; every remaining byte equals the original full author file.",
+    "Current metadata_bind remains unchanged for new executable sources. No general source-pin exception or AST-only equivalence replaces full-file comparison.",
+    "Only independent output and HOST launch identity become r2b. The one update claim remains the fixed original r1 path and hash.",
+    "Install, preservation, signer/UID, fresh-idle, mutex, claim fsync, one-PM and timeout/no-retry logic retain the reviewed r2 bytes."
+  ],
+  "schema": "hepta.normal119.original-metadata-inverse-independent-review.v1",
+  "source_edits_by_reviewer": 0,
+  "source_manifest": {
+    "bytes": 2573,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/revision-r2b/REVIEW-MANIFEST.json",
+    "sha256": "690bf9a5016470e24b4e53da6e5c0cfba47118524ad1a9ce16d2f0cce520ea5b"
+  },
+  "whole_candidate_contract_inverse_to_r2": true
+}

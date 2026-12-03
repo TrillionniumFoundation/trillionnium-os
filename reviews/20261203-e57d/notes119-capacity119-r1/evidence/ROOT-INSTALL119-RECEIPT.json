@@ -1,0 +1,64 @@
+{
+  "ack_invocations": 0,
+  "activity_launches": 0,
+  "actual_version": 119,
+  "before_after_control_byte_exact": true,
+  "before_after_private_byte_exact": true,
+  "business_qualified": false,
+  "business_started": false,
+  "clear_invocations": 0,
+  "dispatch_freshness": {
+    "checked_monotonic_ns": 3351036117610345,
+    "conservative_phone_age_upper_ms": 75,
+    "freshness_origin_reset": false,
+    "host_tail_origin": "last_complete_wave",
+    "last_host_monotonic_ns": 3351036082320887,
+    "maximum_age_ms": 1500,
+    "phone_clock_quantum_ms": 10,
+    "schema": "hepta.install117.dispatch-freshness.v2",
+    "whole_host_tail_ns": 35289458
+  },
+  "exit_code": 0,
+  "full_source_bound_inverse_checked": true,
+  "install_invocations": 1,
+  "installed_apk": {
+    "package": "org.trillionnium.hepta.local",
+    "schema": "hepta.recovery-controller-installation.v1",
+    "signer_sha256": [
+      "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5"
+    ],
+    "source_bytes": 45481774,
+    "source_sha256": "8923784fc2b5d54a418673babfe83b428629b92270a57c8c8e400089a529525b",
+    "uid": 10481,
+    "user_id": 0,
+    "version_code": 119
+  },
+  "job_id": "1a23d52e3bc-e37d-655f",
+  "original_host_claims_unchanged": true,
+  "original_once_claim_consumed_exactly_once": true,
+  "original_r1_zero_PM_failure_retained": true,
+  "original_r2_HOST_failure_retained": true,
+  "output_complete": true,
+  "output_durable": true,
+  "passed": true,
+  "phone_inputs": 0,
+  "physical_history_frozen": false,
+  "post_install_independent_observations": 2,
+  "post_install_owned_resources_absent": true,
+  "private_inventory_members": 70626,
+  "private_inventory_regular_files": 66233,
+  "private_map": {
+    "bytes": 19196920,
+    "sha256": "c0de64a9325db73aa4db0e9f3891c6d4caf04a558e68c7d92aabb207bac63059"
+  },
+  "private_mutations": 0,
+  "result": {
+    "bytes": 232279,
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r2b/actual-r1/RESULT.json",
+    "sha256": "c4be7da645a53a8939863696ae0a0fe19afef5d21be60016eb07d24447098ac5"
+  },
+  "root_commands": 0,
+  "schema": "hepta.root.actual119-update-review.v1",
+  "scope": "Actual same-signer119 installation and data preservation only; Notes/Ctrip/Xiaomi business acceptance remains pending.",
+  "state": "succeeded"
+}

@@ -1,0 +1,109 @@
+{
+  "actual119_test_result": {
+    "bytes": 10699,
+    "path": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/build-r1/RESULT.json",
+    "sha256": "602f4240e9a25106fe98322ec180065a0cbf6570da39f16d6d9868b9530051b4"
+  },
+  "actual_phone_archive_replayed": false,
+  "android_ports": [],
+  "apk": {
+    "bytes": 45481774,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/diagnostic119-r1/hepta-local-0.119.0-diagnostic.apk",
+    "sha256": "8923784fc2b5d54a418673babfe83b428629b92270a57c8c8e400089a529525b"
+  },
+  "assertions": 88,
+  "build_result": {
+    "bytes": 5481,
+    "path": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/BUILD-RESULT.json",
+    "sha256": "b6f7d9e4e5fe6ba89082160d3533fc83a4d8f2f2d44a2d385747c53cdf51e544"
+  },
+  "business_qualified": false,
+  "cases": 43,
+  "compiled_helper_classes": [
+    {
+      "bytes": 33769,
+      "path": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/build-r1/classes/org/trillionnium/hepta/local/ManagedNotesLaunchReplay.class",
+      "sha256": "a009fd6d4841bfc98a03e4091e2065c08b32f366110cd5ac194d843319e0e6e1"
+    },
+    {
+      "bytes": 12860,
+      "path": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/build-r1/classes/org/trillionnium/hepta/local/ManagedNotesLaunchReplayHostTest$Fixture.class",
+      "sha256": "cbaf09d53fa480e97f55bee6ecec69bcbff85757d918dae30ccc6b953ffe7caa"
+    },
+    {
+      "bytes": 527,
+      "path": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/build-r1/classes/org/trillionnium/hepta/local/ManagedNotesLaunchReplayHostTest$Mutation.class",
+      "sha256": "5b6cd8a01b8db0a99ea39b3b617c88c40eb9738157fd760b131509aa6d3f281e"
+    },
+    {
+      "bytes": 14819,
+      "path": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/build-r1/classes/org/trillionnium/hepta/local/ManagedNotesLaunchReplayHostTest.class",
+      "sha256": "7b908d1b566a7c6fb409f5d5c39a97bad8c9080cae5db7d543a192f9ca11146c"
+    }
+  ],
+  "host_qualification_passed": true,
+  "job_observation": {
+    "bytes": 302,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/evidence/JOB-STATUS.json",
+    "sha256": "87a2263d5c6c2eef14035a36b648030b055fe8d7eac4b091cd95e1c58174bc02"
+  },
+  "model_inference": false,
+  "phone_operations": 0,
+  "production_overlay_classes": [],
+  "run_argv": {
+    "bytes": 1526,
+    "path": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/RUN-ARGV.json",
+    "sha256": "f28e51177d3dcde7ccc5a11bf4de8828ab2316abbb6ed3cc804bd9b358d9c8db"
+  },
+  "runtime_inputs_bound": false,
+  "schema": "hepta.actual119.notes-readonly-consumer-freeze.v1",
+  "sdk": {
+    "bytes": 3647645,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar",
+    "sha256": "432aa106b049ec40b37a7aeebe551cc2f8cabdffdf602b427a33f3b9cc16cb73"
+  },
+  "six_unchanged_original096_validators": [
+    {
+      "bytes": 27387,
+      "path": "/home/qq/hepta-razr-root1876-20261129/notes096-qualification-author-r1/validators/collection_workflows090.py",
+      "sha256": "417f262651469ce6907d973e90bdf4eefab46b883dd4e65d11f65be0ab54abd2"
+    },
+    {
+      "bytes": 4158,
+      "path": "/home/qq/hepta-razr-root1876-20261129/notes096-qualification-author-r1/validators/model_profiles.py",
+      "sha256": "b0eab394bb9d306bd0d49f8b4c2c4065776169e906be132f036937e8962af658"
+    },
+    {
+      "bytes": 66465,
+      "path": "/home/qq/hepta-razr-root1876-20261129/notes096-qualification-author-r1/validators/phone_acceptance.py",
+      "sha256": "cd9503a843fdc89baded332303e62de51e9dc50500bdea928c82865b5600105d"
+    },
+    {
+      "bytes": 50893,
+      "path": "/home/qq/hepta-razr-root1876-20261129/notes096-qualification-author-r1/validators/phone_inventory.py",
+      "sha256": "d25889ef9fffb22e08871f7a3b57a57e28d5f48977d4e42929364434599ea58e"
+    },
+    {
+      "bytes": 60941,
+      "path": "/home/qq/hepta-razr-root1876-20261129/notes096-qualification-author-r1/validators/phone_suite.py",
+      "sha256": "eea260c5e6daba000f03b90a1371c39e528214ced13cc2d0ee1b150295a8ed6c"
+    },
+    {
+      "bytes": 7410,
+      "path": "/home/qq/hepta-razr-root1876-20261129/notes096-qualification-author-r1/validators/warm_receipts.py",
+      "sha256": "d5ab468b1b3155195d24b771376581dd441fd59a20b71feda98af4074fcaa3d5"
+    }
+  ],
+  "source_derivation": {
+    "bytes": 4945,
+    "path": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/SOURCE-DERIVATION.json",
+    "sha256": "21eaf6429dad6132797c855e2b1baf35f6d2c2b63c81349e213f3a68a17e4960"
+  },
+  "source_manifest": {
+    "bytes": 1744,
+    "path": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/SOURCE-MANIFEST.json",
+    "sha256": "7ff65f23575b4b096e0cea7f078693dc4a94cca06d123f06ba4f7ebca2fff74d"
+  },
+  "source_root": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1",
+  "whole_metadata_inverse_preserved": true
+}

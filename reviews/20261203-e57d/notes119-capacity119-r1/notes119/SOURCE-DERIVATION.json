@@ -1,0 +1,162 @@
+{
+  "actual_phone_archive_replayed": false,
+  "android_ports": [],
+  "changes": [
+    {
+      "candidate": {
+        "bytes": 17650,
+        "sha256": "36bebd5dc272200be4349b31fa7af663f3df7a318b0ed84e5d6ec4a792270e15"
+      },
+      "edits": [
+        {
+          "after": "8923784fc2b5d54a418673babfe83b428629b92270a57c8c8e400089a529525b",
+          "before": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3",
+          "count": 1
+        },
+        {
+          "after": "432aa106b049ec40b37a7aeebe551cc2f8cabdffdf602b427a33f3b9cc16cb73",
+          "before": "fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92",
+          "count": 1
+        },
+        {
+          "after": "APK119",
+          "before": "APK118",
+          "count": 3
+        },
+        {
+          "after": "SDK119",
+          "before": "SDK118",
+          "count": 3
+        },
+        {
+          "after": "actual119",
+          "before": "actual118",
+          "count": 4
+        },
+        {
+          "after": "Current119",
+          "before": "Current118",
+          "count": 1
+        },
+        {
+          "after": "current119",
+          "before": "current118",
+          "count": 3
+        }
+      ],
+      "only_version_artifact_output_metadata_changed": true,
+      "original": {
+        "bytes": 17650,
+        "sha256": "9f7956246a559245ee1dffd9a3f51c694c71acee26fbf7178b5e52667982cd56"
+      },
+      "path": "NotesReceiptReplay.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 32534,
+        "sha256": "d26f18a8eed6b3c8484fc2abf1d187f3b9d3818fbb33bcc928a5f28c433b3b51"
+      },
+      "edits": [
+        {
+          "after": "432aa106b049ec40b37a7aeebe551cc2f8cabdffdf602b427a33f3b9cc16cb73",
+          "before": "fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92",
+          "count": 1
+        },
+        {
+          "after": "SDK119",
+          "before": "SDK118",
+          "count": 2
+        },
+        {
+          "after": "actual119",
+          "before": "actual118",
+          "count": 1
+        }
+      ],
+      "only_version_artifact_output_metadata_changed": true,
+      "original": {
+        "bytes": 32534,
+        "sha256": "01cdb7607a27f13c3032df797373eb44a99ffee15a87c457288bd5a7a1616cf3"
+      },
+      "path": "ManagedNotesLaunchReplay.java",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 17193,
+        "sha256": "d87f5199fea3a412fb7b9811eb15b4ba167972a677009a501779c6b44624636e"
+      },
+      "edits": [
+        {
+          "after": "actual119",
+          "before": "actual118",
+          "count": 1
+        },
+        {
+          "after": "actual_sdk119_classes",
+          "before": "actual_sdk118_classes",
+          "count": 1
+        }
+      ],
+      "only_version_artifact_output_metadata_changed": true,
+      "original": {
+        "bytes": 17193,
+        "sha256": "8a4a80e238a1e5bc480212269066fec87f2802a202ef074d3f0ba70726b8417b"
+      },
+      "path": "ManagedNotesLaunchReplayHostTest.java",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 4432,
+        "sha256": "7d3e64e812e98053352b0fe8da23b9d037aa84a9a3cef6f24570ece51a99cc1e"
+      },
+      "edits": [
+        {
+          "after": "/home/qq/hepta-notes-readonly-consumers119-e57dd0181fd1-20261203-r1/build-r1",
+          "before": "/home/qq/hepta-managed-notes-launch-replay-e57dd0181fd1-20261203-r5",
+          "count": 1
+        },
+        {
+          "after": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar",
+          "before": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar",
+          "count": 1
+        },
+        {
+          "after": "432aa106b049ec40b37a7aeebe551cc2f8cabdffdf602b427a33f3b9cc16cb73",
+          "before": "fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92",
+          "count": 1
+        },
+        {
+          "after": "'bytes':3647645",
+          "before": "'bytes':3619851",
+          "count": 1
+        },
+        {
+          "after": "hepta.actual119",
+          "before": "hepta.actual118",
+          "count": 2
+        },
+        {
+          "after": "SDK119",
+          "before": "SDK118",
+          "count": 1
+        }
+      ],
+      "only_version_artifact_output_metadata_changed": true,
+      "original": {
+        "bytes": 4422,
+        "sha256": "d7ed6fa6b0b835e5391ee765b56c198e3f462edd9ac9bf2c21a43870a9ed84ae"
+      },
+      "path": "run_host119.py",
+      "whole_original_restored": true
+    }
+  ],
+  "notes_model_tool_and_saved_note_semantics_changed": false,
+  "original_43_cases_88_assertions_retained": true,
+  "phone_operations": 0,
+  "production_overlay_classes": [],
+  "schema": "hepta.actual119.notes-consumer-metadata-derivation.v1",
+  "six_original096_validator_bytes_unchanged": true
+}

@@ -1,0 +1,26 @@
+{
+  "candidate": {
+    "bytes": 25200,
+    "path": "private119.py",
+    "sha256": "759812f75281ba55fe7140eb8dc1d8239d18677376767f933ab203cc622fb113"
+  },
+  "edits": [
+    {
+      "after": "PRIVATE_DIRS = ('shared_prefs', 'files/control-tasks', 'files/session-recovery', 'files/session-acknowledgements', 'files/model-bakeoff100-5788fe8f07914cf88d0aa85a32b19158', 'files/model-bakeoff100-fd500acf216847089ab95e4de51fa813', 'files/runs')",
+      "before": "PRIVATE_DIRS = ('shared_prefs', 'files/control-tasks', 'files/session-recovery', 'files/session-acknowledgements', 'files/runs/0540666038184849b3f1460f5cc87971', 'files/runs/245c2b4d36a142078f84e51f8ca95958', 'files/runs/3b80fc5f5e844a4bbf37bd2c4583e6da', 'files/runs/6b2e95fada4c4f3cb08863e799dbde99', 'files/runs/a8779a47894c4111902090b32265253f', 'files/runs/cc511fa703284876b3829fadeac37eef', 'files/runs/ccade792a260477faf8c269363953a94', 'files/runs/d56b92b8ce874ba59c21ac8606c20909', 'files/runs/df60289e10e4449fa48616f9adcdd6fe', 'files/runs/ea9fcbed7ece4cc7bbd8099986c83545', 'files/runs/f8e5b4fb41f14000826ef31e77ab1681', 'files/runs/2193315fd7ed4d6c955fd8f77f745f05', 'files/runs/3da04b5b149b4582bc82b4ea4288c029', 'files/runs/563d70650a244a848b893054ecea1b9c', 'files/runs/74f3e64b7c6a45a09b08871a42e40e68', 'files/runs/7d9cfcef82c545a5a8fb312a6e27ba37', 'files/runs/8a5f7cf119b5488abad7f486ca2b7505', 'files/runs/d9aa437e527c4a28acd57eafb39f323f', 'files/runs/fc4407641c2e4185a585f7b63868a397', 'files/runs/2993cc82f0944abbb351dc07028b25e0', 'files/runs/3f13455c44f14880be21f62f3e7dbed3', 'files/runs/70ca64d20ce7424cb92c509301096d38', 'files/runs/b8b6116229de48619868fa10c3ef5222', 'files/runs/e7d33067e06446c5b071ec74e186c53c', 'files/runs/f93f0923d6a04f53b82b3002fa801b89', 'files/runs/1cc00c847b4e42a4b939df576aae8de1', 'files/runs/4988eac492c74c60917ca9cce644e9ea', 'files/runs/851a2a9c1ff44e9cb5f60461d3f66c05', 'files/runs/d4741a09b20b4a978e04fbab5454f6dc', 'files/runs/dcc3f303ea124c1ca376fa7885ff8bc4', 'files/runs/e9e11c8c54214b07b0489c0c0939af87', 'files/model-bakeoff100-5788fe8f07914cf88d0aa85a32b19158', 'files/model-bakeoff100-fd500acf216847089ab95e4de51fa813', 'files/runs/06ae8528ac5a4242b1de02eeedfda4a0', 'files/runs/0eddb9248c01416ba3763703bb817ff1', 'files/runs/1d6f66d4dacf49c9801fd983c9200546', 'files/runs/1fdbe40e977f4ac8a35ec43b977c9845', 'files/runs/30bf7b128bb443f6a4ba9350c841ded6', 'files/runs/37e5b64822be4cdea43cc91cf5768b76', 'files/runs/3b240d09175140068b090a0e411e182b', 'files/runs/455d3ebff71a43b3a5ddf327a0dfd8ab', 'files/runs/556c1339bc874b99891fa3cc21324328', 'files/runs/5eec21971e674d9cab26189b2b73e89a', 'files/runs/5fca1a2a9e75414f97704934ce61b280', 'files/runs/763ce625f9fb4d6db24defe04c7a2013', 'files/runs/76dc5911c36e450cb47cf96eef49dba0', 'files/runs/80badd15f15a49c3848e8160fe21ec0b', 'files/runs/8ef1b329b8054bfa87f556dd660c2251', 'files/runs/9449784549ae4943a91c3d6148a9f723', 'files/runs/97b4f362259c426aabe6635f211e162f', 'files/runs/998b831145394b78b17e4d61d523be1e', 'files/runs/9ffdce03c3bc46f38012023bbb20627c', 'files/runs/a7e46c69e64e4b8ebd6a47e2cf537bba', 'files/runs/ad8fba3f83174126842816a3396108e4', 'files/runs/b11777cfca81400fa4d24916fc55a68a', 'files/runs/bbf58027dbbe44c8bb01de8af134e95b', 'files/runs/c0ceaf251d5d45a0ae9dbaaffdd01e11', 'files/runs/c20c292855ed40d0989f3083d4f93eb1', 'files/runs/c7670301ced84349b102746104f11e0c', 'files/runs/c9bb37db4b004d1c80e55cbe38cb6364', 'files/runs/cd1fbf80fe5943d78160b3f4e29006f3', 'files/runs/d4406cf781504638b661609098c9a553', 'files/runs/d49bcbd04f8a4789b3c739d4c096342c', 'files/runs/d97313934dc240bf8127224d40f328e5', 'files/runs/dbb003839ad649fdb1f7563fe2414229', 'files/runs/dfb7d8906aea4c4ea4c2ca63577a7eff', 'files/runs/e0043fd683e34e82bdd6a5e3c16d7980', 'files/runs/ef306158338044929d536df7c59e3d4d', 'files/runs/f15f602653d24ee6960fd21c1f06d281', 'files/runs/f1d4f35b9c484209b191e02666c8b38d', 'files/runs/ffac767ca4354004bab3144cb88350f7', 'files/runs/19c9966d34a8417690086d37b14570a8', 'files/runs/4927256af0b64380bb2cf0ad2382b77d', 'files/runs/674dc129c26147c0945c6256ebbf4de9', 'files/runs/469aaac6642a43eaab9a17ff9ff09cdd', 'files/runs/a91cce3d443b413ab4384441a07d86e6', 'files/runs/e41c5f7010044fa1b4c862b0b8de167b', 'files/runs/ebfb6ac7353e4a4cac6e55dc77e00eb1', 'files/runs/0d65adb6d2cb40d7b89f82a91b57db36', 'files/runs/6949a4f78c2247159e1b89166ce66bfb', 'files/runs/78df349537534cc28fa7fb85ba604999', 'files/runs/8919de8cce244e9ba2165c576ec5ae90', 'files/runs/9c24df17d54642449b2dd71118ef8ec1', 'files/runs/a2742f8de55c49e38a0d769413a172ff', 'files/runs/e7af70de0d3c435382c7ad7bd3b09042', 'files/runs/fb7ccd105708451dae6325a3b5096a1b')",
+      "count": 1
+    }
+  ],
+  "expanded_recursive_scope": "files/runs",
+  "model_weight_directories_added": false,
+  "original": {
+    "bytes": 29134,
+    "path": "upstream/preservation110_io_369b_r1.py",
+    "sha256": "5ee9178984ef298700616d136b4b975b62cf7f407af1c56698331867d1abf126"
+  },
+  "original_functions_unchanged": true,
+  "original_nine_model_records_required": true,
+  "phone_operations": 0,
+  "schema": "hepta.normal119.complete-private-reader-derivation.v1",
+  "whole_original_restored": true
+}

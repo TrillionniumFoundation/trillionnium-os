@@ -1,0 +1,126 @@
+{
+  "actual_phone_archive_replayed": false,
+  "business_qualified": false,
+  "file_count": 22,
+  "files": [
+    {
+      "bytes": 5034,
+      "path": "FREEZE.json",
+      "sha256": "5151feb1b0e89db758cb1f44b4f196a261b03ac624cea313ff410781baaa7b32"
+    },
+    {
+      "bytes": 32534,
+      "path": "ManagedNotesLaunchReplay.java",
+      "sha256": "d26f18a8eed6b3c8484fc2abf1d187f3b9d3818fbb33bcc928a5f28c433b3b51"
+    },
+    {
+      "bytes": 17193,
+      "path": "ManagedNotesLaunchReplayHostTest.java",
+      "sha256": "d87f5199fea3a412fb7b9811eb15b4ba167972a677009a501779c6b44624636e"
+    },
+    {
+      "bytes": 17650,
+      "path": "NotesReceiptReplay.py",
+      "sha256": "36bebd5dc272200be4349b31fa7af663f3df7a318b0ed84e5d6ec4a792270e15"
+    },
+    {
+      "bytes": 4945,
+      "path": "SOURCE-DERIVATION.json",
+      "sha256": "21eaf6429dad6132797c855e2b1baf35f6d2c2b63c81349e213f3a68a17e4960"
+    },
+    {
+      "bytes": 1744,
+      "path": "SOURCE-MANIFEST.json",
+      "sha256": "7ff65f23575b4b096e0cea7f078693dc4a94cca06d123f06ba4f7ebca2fff74d"
+    },
+    {
+      "bytes": 8177,
+      "path": "build119.py",
+      "sha256": "a1e09a00880cd49c051eac2d016a24866b521cf7636046b3cd2314a4a5bb3134"
+    },
+    {
+      "bytes": 10699,
+      "path": "evidence/ACTUAL-119-TEST-RESULT.json",
+      "sha256": "602f4240e9a25106fe98322ec180065a0cbf6570da39f16d6d9868b9530051b4"
+    },
+    {
+      "bytes": 5481,
+      "path": "evidence/BUILD-RESULT.json",
+      "sha256": "b6f7d9e4e5fe6ba89082160d3533fc83a4d8f2f2d44a2d385747c53cdf51e544"
+    },
+    {
+      "bytes": 302,
+      "path": "evidence/JOB-STATUS.json",
+      "sha256": "87a2263d5c6c2eef14035a36b648030b055fe8d7eac4b091cd95e1c58174bc02"
+    },
+    {
+      "bytes": 1526,
+      "path": "evidence/RUN-ARGV.json",
+      "sha256": "f28e51177d3dcde7ccc5a11bf4de8828ab2316abbb6ed3cc804bd9b358d9c8db"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 271,
+      "path": "evidence/build.stdout",
+      "sha256": "71a8d8f6705a7f917eda31ce235e32b7705cd2f108cdc200374d5526ee8582f3"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/cases.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4150,
+      "path": "evidence/cases.stdout",
+      "sha256": "22028a657c0c7b82ca65bc27b0928d1df39fe06cacaab9fbdf7b4347b9d2d34d"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32534,
+      "path": "reference118/ManagedNotesLaunchReplay.java",
+      "sha256": "01cdb7607a27f13c3032df797373eb44a99ffee15a87c457288bd5a7a1616cf3"
+    },
+    {
+      "bytes": 17193,
+      "path": "reference118/ManagedNotesLaunchReplayHostTest.java",
+      "sha256": "8a4a80e238a1e5bc480212269066fec87f2802a202ef074d3f0ba70726b8417b"
+    },
+    {
+      "bytes": 17650,
+      "path": "reference118/NotesReceiptReplay.py",
+      "sha256": "9f7956246a559245ee1dffd9a3f51c694c71acee26fbf7178b5e52667982cd56"
+    },
+    {
+      "bytes": 4422,
+      "path": "reference118/run_host119.py",
+      "sha256": "d7ed6fa6b0b835e5391ee765b56c198e3f462edd9ac9bf2c21a43870a9ed84ae"
+    },
+    {
+      "bytes": 4432,
+      "path": "run_host119.py",
+      "sha256": "7d3e64e812e98053352b0fe8da23b9d037aa84a9a3cef6f24570ece51a99cc1e"
+    }
+  ],
+  "freeze": {
+    "bytes": 5034,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/notes119_archive_review/FREEZE.json",
+    "sha256": "5151feb1b0e89db758cb1f44b4f196a261b03ac624cea313ff410781baaa7b32"
+  },
+  "host_qualification_passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.actual119.notes-readonly-review-publication.v1",
+  "scope": "Metadata-only Notes consumers; actual119 SDK compiler and unchanged43/88 HOST cases. No phone task archive qualified."
+}

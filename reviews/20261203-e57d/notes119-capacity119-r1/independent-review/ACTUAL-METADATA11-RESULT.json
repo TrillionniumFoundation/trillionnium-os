@@ -1,0 +1,98 @@
+{
+  "actual_contract": {
+    "bytes": 32604,
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r1/normal119_contract.py",
+    "sha256": "45747dceb89e0c0cb29b9fd7ec664c96673087a9e774bb9f0c0829d1a6b63e1b"
+  },
+  "actual_failed_result": {
+    "bytes": 51189,
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r1/actual-r1/RESULT.json",
+    "sha256": "11386501cf95310e29241fc45b70d1cc8180395f992a6d2e84dbb8feba456ef6"
+  },
+  "actual_original_binding": {
+    "bytes": 22498,
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r1/BIND-RESULT.json",
+    "sha256": "5bedad25348a1ba5922db7e0510592dab53869f7572e3243eed209bf2ab61665"
+  },
+  "actual_producer": {
+    "bytes": 10454,
+    "path": "/home/qq/hepta-razr-root1876-20261129/normal118-to119-mobilemodels-r1/install119.py",
+    "sha256": "807bdb23b9462af9c46ee878c7b499e04353eabb37681df3a65caceb0a0147ee"
+  },
+  "all_nonmetadata_bytes_restored": true,
+  "case_count": 11,
+  "cases": [
+    {
+      "name": "actual_full_original_producer",
+      "passed": true
+    },
+    {
+      "name": "actual_full_original_contract",
+      "passed": true
+    },
+    {
+      "name": "JSON_object_key_order_does_not_change_whole_metadata",
+      "passed": true
+    },
+    {
+      "name": "different_complete_reference",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "name": "unknown_reference_field",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "name": "duplicate_metadata_assignment",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "name": "any_nonmetadata_byte_changed",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "name": "original_author_must_be_unbound",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "name": "actual_unbound_is_not_a_binding",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "name": "computed_expression_is_not_literal_metadata",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "name": "metadata_site_cannot_be_renamed",
+      "passed": true,
+      "rejected": true
+    }
+  ],
+  "denied_effects": [],
+  "original_HOST_refusal_did_not_publish_install_request": true,
+  "original_HOST_refusal_retained": true,
+  "original_failed_result_retained": true,
+  "passed": true,
+  "phone_operations": 0,
+  "same_update_claim_currently_absent": true,
+  "schema": "hepta.normal119.original-literal-metadata-inverse-host.v1",
+  "source_files": {
+    "artifact": {
+      "bytes": 59861,
+      "path": "/home/qq/hepta-razr-root1876-20261129/normal119-original-metadata-inverse-host-mobilemodels-r1/artifact.py",
+      "sha256": "155598bc4b1e81869d44cbb9e545b40dbc437beb0876f2bddb6aa005820bbabf"
+    },
+    "contract": {
+      "bytes": 42453,
+      "path": "/home/qq/hepta-razr-root1876-20261129/normal119-original-metadata-inverse-host-mobilemodels-r1/contract.py",
+      "sha256": "4e9192399a388c4f6caa79676910281ab079fcfb2cb1af43c21d351b08001aa9"
+    }
+  }
+}

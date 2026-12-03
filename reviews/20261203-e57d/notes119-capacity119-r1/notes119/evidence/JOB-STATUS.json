@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "host": "ai395",
+  "job_id": "1a23d430846-e37d-64a0",
+  "launch_credentials_included": false,
+  "observation_source": "h_process_status",
+  "output_complete": true,
+  "output_durable": true,
+  "schema": "hepta.authoritative-runtime-state-observation.v1",
+  "state": "succeeded"
+}

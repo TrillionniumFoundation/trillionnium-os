@@ -1,0 +1,76 @@
+{
+  "files": {
+    "PRIVATE-DERIVATION.json": {
+      "bytes": 5900,
+      "sha256": "c917bc7696cfb94866049814db9a9693098b208a57bc565199f4f0ebb2e8a711"
+    },
+    "artifact119.py": {
+      "bytes": 59861,
+      "sha256": "155598bc4b1e81869d44cbb9e545b40dbc437beb0876f2bddb6aa005820bbabf"
+    },
+    "bind119.py": {
+      "bytes": 7506,
+      "sha256": "a756846ae43924c9f7acde82fbc35eb0b307b3f98e888e300d76cf9904da7632"
+    },
+    "derive_actor119.py": {
+      "bytes": 8038,
+      "sha256": "5a1211f03b7c1b9e19d15c4d8f35c9f4f757172489290fec1b2e34c73cb14537"
+    },
+    "install119.py": {
+      "bytes": 10482,
+      "sha256": "3882a2223dfcbee34315c785a8e09983b5d3a0994b1de0cb9392da22581e0fea"
+    },
+    "normal119_contract.py": {
+      "bytes": 41205,
+      "sha256": "cd21c7a53b0f5d5d0d2ff13a17a5304d0f790933b3266ea0bd2005ec9587820e"
+    },
+    "ordinary119_handoff.py": {
+      "bytes": 15615,
+      "sha256": "88e7270bda4eb188089b0305201da3af562c3dccb5cd18a45d9f27a19dca78ba"
+    },
+    "ordinary_install_binding119.py": {
+      "bytes": 5564,
+      "sha256": "e8fe5c4c7783164df0a3b38027e30a86096d1463778b5f1d5853eab026e32499"
+    },
+    "prepare_final119.py": {
+      "bytes": 5478,
+      "sha256": "5a7d4032013dad210ba5a6187b9ed9c2962515c3a99003cf9cb693d28d429ecc"
+    },
+    "private119.py": {
+      "bytes": 25200,
+      "sha256": "fdfd24f2a0b4697318bc89aa4ace8aa9eff79a0f3e076de56ada201581d2b406"
+    },
+    "seal119.py": {
+      "bytes": 8571,
+      "sha256": "3da45aa9c6dab6e323e7b5243174bebc44ca87f59919985569eac511415e3358"
+    },
+    "test_private_capacity119.py": {
+      "bytes": 12366,
+      "sha256": "3a57ec93c974718c4d6aa64b0a9ca7a39416d476d41edb11a3284dc11fa6fd8b"
+    },
+    "upstream/contract117.py": {
+      "bytes": 24470,
+      "sha256": "15e73bc4c72be4e14167da2671f576205fa37390d2f1e1ee748061c722add33a"
+    },
+    "upstream/private117.py": {
+      "bytes": 6516,
+      "sha256": "95b3505735334e2098f0f754e893a6f539a77819fc22cfa0b4f90bca4e00be56"
+    },
+    "upstream/replay117.py": {
+      "bytes": 3441,
+      "sha256": "71bd214353da9832be11255db978b6bbd30d9449d1a0f15d2cd503cc81d4c08d"
+    },
+    "verify_install119.py": {
+      "bytes": 13519,
+      "sha256": "b0de7ed8a964e9dbfdb3b1b8a1f2181ba115edc21233b8e5d3ddcff649a2eb6d"
+    }
+  },
+  "frozen": true,
+  "future119_READY": null,
+  "future_install_result": null,
+  "original_PM_invocations": 0,
+  "original_failure_retained": true,
+  "phone_operations": 0,
+  "same_original_once_claim": true,
+  "schema": "hepta.normal119.bounded-capacity-source-review.v1"
+}

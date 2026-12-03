@@ -1,0 +1,53 @@
+--- frozen-r1/private119.py
++++ revision-r2/private119.py
+@@ -253,8 +253,8 @@
+  need(raw.startswith(b"\x1f\x8b\x08"),"gzip deflate preservation stream required")
+  try:
+   reader=zlib.decompressobj(16+zlib.MAX_WBITS)
+-  value=reader.decompress(raw,40*1024*1024+1)
+-  need(len(value)<=40*1024*1024 and not reader.unconsumed_tail,"preservation expansion exceeds bound")
++  value=reader.decompress(raw,64*1024*1024+1)
++  need(len(value)<=64*1024*1024 and not reader.unconsumed_tail,"preservation expansion exceeds bound")
+   need(reader.eof and not reader.unused_data,"complete single gzip stream and exact EOF required")
+   need(reader.flush()==b"","gzip has unexpected pending expansion")
+  except zlib.error as error:
+@@ -264,7 +264,7 @@
+ 
+ 
+ def parse_private_inventory_v2(raw):
+- need(type(raw) is bytes and 0<len(raw)<=40*1024*1024,"bounded full preservation inventory required")
++ need(type(raw) is bytes and 0<len(raw)<=64*1024*1024,"bounded full preservation inventory required")
+  header=b"HEPTA-ORDINARY-PRESERVE-2\0";ending=b"HEPTA-ORDINARY-PRESERVE-END\0"
+  need(raw.startswith(header) and raw.endswith(ending),"complete batched preservation framing required")
+  rest=raw[len(header):]
+@@ -283,7 +283,7 @@
+    need(name not in out,"duplicate batched member")
+    need(not absent or name in PRIVATE_DIRS+PRIVATE_FILES,"only a fixed root may be absent")
+    out[name]=absent
+-  need(0<len(out)<=50000 and all(p in out for p in PRIVATE_DIRS+PRIVATE_FILES+PRIVATE_PARENTS),"complete fixed-root membership required")
++  need(0<len(out)<=80000 and all(p in out for p in PRIVATE_DIRS+PRIVATE_FILES+PRIVATE_PARENTS),"complete fixed-root membership required")
+   return out
+  before_members=members(sections[0]);after_members=members(sections[4])
+  need(before_members==after_members,"full before/after membership changed")
+@@ -328,10 +328,10 @@
+ 
+ 
+ def parse_private_inventory(raw):
+- need(type(raw) is bytes and 0<len(raw)<=40*1024*1024,"bounded full preservation inventory required")
++ need(type(raw) is bytes and 0<len(raw)<=64*1024*1024,"bounded full preservation inventory required")
+  if raw.startswith(b"\x1f\x8b"):return parse_private_inventory(decode_private_inventory(raw))
+  if raw.startswith(b"HEPTA-ORDINARY-PRESERVE-2\0"):return parse_private_inventory_v2(raw)
+- need(len(raw)<=16*1024*1024,"bounded v1 preservation projection required")
++ need(len(raw)<=24*1024*1024,"bounded v1 preservation projection required")
+  lines=raw.decode("utf-8").splitlines()
+  need(len(lines)>=2 and lines[0]=="HEPTA-ORDINARY-PRESERVE-1" and lines[-1]=="HEPTA-ORDINARY-PRESERVE-END","complete preservation framing required")
+  rows={}
+@@ -353,7 +353,7 @@
+   if kind=="file":need(0<=int(size)<=128*1024*1024 and HASH.fullmatch(parts[-1]),"bounded file and complete SHA required")
+   rows[name]=dict(kind=kind,uid=int(uid),gid=int(gid),mode=st&0o7777,
+    bytes=int(size) if kind=="file" else None,sha256=parts[-1] if kind=="file" else None)
+- need(len(rows)<=50000 and all(p in rows for p in PRIVATE_DIRS+PRIVATE_FILES+PRIVATE_PARENTS),"preservation inventory membership incomplete")
++ need(len(rows)<=80000 and all(p in rows for p in PRIVATE_DIRS+PRIVATE_FILES+PRIVATE_PARENTS),"preservation inventory membership incomplete")
+  for name,row in rows.items():
+   for d in PRIVATE_DIRS:
+    if name.startswith(d+"/"):need(rows[d]["kind"]=="directory","child of absent or invalid root")
