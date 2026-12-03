@@ -1,0 +1,70 @@
+{
+  "addition": {
+    "bytes": 2985,
+    "sha256": "d55821798c059cc24a3a54b7a2fff88f97a18ea33e953ccb021c5ab15b17d6aa"
+  },
+  "candidate": {
+    "bytes": 41423,
+    "sha256": "8c6d00b8200106d36fc8d203f1a1937d8b20b16876a5fcc2204b1ff6603c700e"
+  },
+  "candidate_only": true,
+  "changed_functions": [
+    "pre_start_saved_runtime_transition",
+    "selected"
+  ],
+  "changes": [
+    {
+      "after": "    if not lfm3vl_choice(entry, state) and not managed_notes118_choice(entry, state):\n        require_original_selected_models(entry)",
+      "before": "    if not lfm3vl_choice(entry, state):\n        require_original_selected_models(entry)",
+      "function": "selected"
+    },
+    {
+      "after": "             and entry['user_serial'] == 10\n             and (entry.get('package') in (CTRIP, XIAOMI) or managed_notes118_choice(entry, state))",
+      "before": "             and entry['user_serial'] == 10 and entry.get('package') in (CTRIP, XIAOMI)",
+      "function": "pre_start_saved_runtime_transition"
+    }
+  ],
+  "frozen19_recovery_sources_modified": false,
+  "installed_identity_verified": false,
+  "old32_sources_modified": false,
+  "original": {
+    "bytes": 38334,
+    "sha256": "e906c67025d8d0130274579754ca839100198591bb284ffca499a65f697bd9ac"
+  },
+  "original_module_globals_modified": false,
+  "phone_operations": 0,
+  "reviewed_owner_sha256": "e0531e59f52a499933c22da3250a60fdc0f7ac6713b74f70bc92ce67abf01b1b",
+  "schema": "hepta.ordinary118.managed-notes-source-candidate.v1",
+  "source_members": {
+    "build_candidate.py": {
+      "bytes": 3919,
+      "sha256": "b901c2fc09727c8978e4ded12cc88e85159abefc69dad1ae32e556d5363fe7c1"
+    },
+    "notes118_scope.txt": {
+      "bytes": 2985,
+      "sha256": "d55821798c059cc24a3a54b7a2fff88f97a18ea33e953ccb021c5ab15b17d6aa"
+    }
+  },
+  "synthetic_fixture_is_not_phone_identity": true,
+  "unchanged_functions": [
+    "exact_json",
+    "fields",
+    "gemma_choice",
+    "is_hash",
+    "keys",
+    "known_saved_models",
+    "known_xiaomi_visual_saved_profile",
+    "lfm3vl_choice",
+    "mobi047_choice",
+    "need",
+    "profile_wire",
+    "require_original_selected_models",
+    "runtime",
+    "sha",
+    "snapshot",
+    "started",
+    "ui",
+    "unique"
+  ],
+  "whole_original_restored": true
+}

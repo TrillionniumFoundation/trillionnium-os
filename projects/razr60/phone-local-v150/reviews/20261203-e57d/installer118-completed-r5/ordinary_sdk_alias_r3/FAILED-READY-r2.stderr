@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "<string>", line 14, in <module>
+    runpy.run_path(producer['path'],run_name='__main__')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/bind_recovery_chain118.py", line 317, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/bind_recovery_chain118.py", line 285, in main
+    result=globals()[phase.replace('-','_')](request['inputs'],files,request['author'])
+  File "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/bind_recovery_chain118.py", line 244, in ordinary
+    core=source(core_ref,'binding_core118');proof=core.verify_request(request)
+                                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/binding_core118.py", line 205, in verify_request
+    _FULL_REPLAY=complete;_RECOVERY_REPLAY=recovery;_CACHE=projection(complete,recovery,value,shared,parent)
+                                                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/binding_core118.py", line 136, in projection
+    fields(ready,dict(schema='hepta.actual118.complete-sdk-classes-ai.v1',passed=True,candidate_code_version=118,
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     source_manifest=value['source_manifest'],production_classes=1248,jar_member_count=1248,host_entry_classes=0,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     production_classes_byte_exact=True,production_overlay=False,production_recompiled=False,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     phone_operations=0,current_phone_admission_granted=False),'complete actual118 production-only SDK import')
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/binding_core118.py", line 77, in fields
+    for key,item in wanted.items():need(key in value,message+': '+key);same(value[key],item,message+'.'+key)
+                                                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/binding_core118.py", line 70, in same
+    for key in a:same(a[key],b[key],message+'.'+key)
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/binding_core118.py", line 74, in same
+    else:need(a==b,message)
+         ~~~~^^^^^^^^^^^^^^
+  File "/home/qq/hepta-razr-root1876-20261129/ordinary115-two-app-369b-r2/binding_core111.py", line 50, in need
+    raise RuntimeError(message)
+RuntimeError: complete actual118 production-only SDK import.source_manifest.path

@@ -1,0 +1,515 @@
+{
+  "actual118_installation_or_ACK_tested": false,
+  "all_pass": true,
+  "business_qualified": false,
+  "candidate": {
+    "bytes": 41423,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/candidate-r1/automatic_choice118_notes.py",
+    "sha256": "8c6d00b8200106d36fc8d203f1a1937d8b20b16876a5fcc2204b1ff6603c700e"
+  },
+  "cases": 71,
+  "cases_passed": 71,
+  "details": [
+    {
+      "expected": "accept",
+      "name": "whole source inverse and unchanged18 original functions",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "ordinary selected profile remains within its original package scope",
+      "expected": "reject",
+      "name": "original parser explicitly refused managed Notes selected scope",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "candidate accepts exact SDK118 managed Notes owner and full saved identity",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "same original snapshot no authority",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 requires the exact reviewed immutable save/list/reopen owner",
+      "expected": "reject",
+      "name": "selected rejects owner 在工作资料里的 Moto 笔记新建并保存一条笔记，正文为“HEPTA118 本地验收 20261203 R1”，从笔记列表重新打开核对正文。 ",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 requires the exact reviewed immutable save/list/reopen owner",
+      "expected": "reject",
+      "name": "selected rejects owner 在工作资料里的 Moto 笔记新建并保存一条笔记，正文为“HEPTA118 本地验收 20261203 R1”，从笔记列表重新打开核对正文。\n",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 requires the exact reviewed immutable save/list/reopen owner",
+      "expected": "reject",
+      "name": "selected rejects owner 在工作资料里的 Moto 笔记新建并保存一条笔记，正文为“HEPTA118 本地验收 20261203 R2”，从笔记列表重新打开核对正文。",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 requires the exact reviewed immutable save/list/reopen owner",
+      "expected": "reject",
+      "name": "selected rejects owner 在工作资料里的 Moto 笔记新建并保存一条笔记，正文为“HEPTA118 本地验收 20261203 R1”，从笔记列表重新打开核对正文。然后支付。",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 requires the exact reviewed immutable save/list/reopen owner",
+      "expected": "reject",
+      "name": "selected rejects owner 在Moto 笔记新建并保存一条笔记，正文为“HEPTA118 本地验收 20261203 R1”，从笔记列表重新打开核对正文。",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 requires the exact reviewed immutable save/list/reopen owner",
+      "expected": "reject",
+      "name": "selected rejects owner_sha256 0000000000000000000000000000000000000000000000000000000000000000",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "operator target instance differs",
+      "expected": "reject",
+      "name": "selected rejects target_user 0",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "operator target instance differs",
+      "expected": "reject",
+      "name": "selected rejects target_user True",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "operator target instance differs",
+      "expected": "reject",
+      "name": "selected rejects target_package ctrip.android.view",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "one expected complete automatic instance required",
+      "expected": "reject",
+      "name": "selected rejects automatic_instance_key personal:0:com.motorola.stylus",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "saved automatic list changed",
+      "expected": "reject",
+      "name": "selected rejects automatic_list_sha256 1111111111111111111111111111111111111111111111111111111111111111",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "explicit automatic operator binding required",
+      "expected": "reject",
+      "name": "selected rejects selection_mode manual",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "full profile UID differs",
+      "expected": "reject",
+      "name": "canonical saved profile rejects full_uid",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "full profile UID differs",
+      "expected": "reject",
+      "name": "canonical saved profile rejects user",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes saved preference requires its compiled installation",
+      "expected": "reject",
+      "name": "canonical saved profile rejects serial",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed profile identity differs",
+      "expected": "reject",
+      "name": "canonical saved profile rejects parent",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes saved preference requires its compiled installation",
+      "expected": "reject",
+      "name": "canonical saved profile rejects apk_hashes",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "profile signer count differs",
+      "expected": "reject",
+      "name": "canonical saved profile rejects signers",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "profile signer identity differs",
+      "expected": "reject",
+      "name": "canonical saved profile rejects signers",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "explicit model/backend preference differs",
+      "expected": "reject",
+      "name": "managed saved model scope lfm3-1.7b-qad-q4_0/gpu",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "explicit model/backend preference differs",
+      "expected": "reject",
+      "name": "managed saved model scope minicpm47-35b-a3b-mobi047/npu",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "explicit model/backend preference differs",
+      "expected": "reject",
+      "name": "managed saved model scope qwen3.5-4b-q4_0/npu",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "explicit model/backend preference differs",
+      "expected": "reject",
+      "name": "managed saved model scope lfm3-vl-2b-qad-q4_0/npu",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "full entry cross-binding uid",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "full entry cross-binding uid",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "full entry cross-binding user",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "full entry cross-binding user_serial",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "full entry cross-binding signers",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 complete saved entry identity differs",
+      "expected": "reject",
+      "name": "full entry cross-binding identity_sha256",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "full entry cross-binding model_profile",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "full entry cross-binding compute",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "full entry cross-binding display_mode",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "profile dictionary must equal original canonical wire full_uid",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "profile dictionary must equal original canonical wire signers",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "profile dictionary must equal original canonical wire version_code",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs",
+      "expected": "reject",
+      "name": "profile dictionary must equal original canonical wire component",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "saved automatic list changed",
+      "expected": "reject",
+      "name": "fully rehashed different UID still rejected against fixed reviewed list SHA",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition full managed instance differs",
+      "expected": "reject",
+      "name": "unchanged original transition rejects this managed Notes identity",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "exact existing VL tools to LFM idle transition accepts Notes",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "already LFM has no runtime transition",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "transition is only available before the first ordinary automatic Start",
+      "expected": "reject",
+      "name": "idle transition rejects start_attempted",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition is only available before the first ordinary automatic Start",
+      "expected": "reject",
+      "name": "idle transition rejects business_start_observed",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition is only available before the first ordinary automatic Start",
+      "expected": "reject",
+      "name": "idle transition rejects last_input_is_start",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition is only available before the first ordinary automatic Start",
+      "expected": "reject",
+      "name": "idle transition rejects released",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition is only available before the first ordinary automatic Start",
+      "expected": "reject",
+      "name": "idle transition rejects business_task_id",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition original owner digest differs",
+      "expected": "reject",
+      "name": "idle transition rejects owner_sha256",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition saved automatic list differs",
+      "expected": "reject",
+      "name": "idle transition rejects automatic_list_sha256",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition target package, user or backend differs",
+      "expected": "reject",
+      "name": "idle transition rejects target_user",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition current actual runtime differs",
+      "expected": "reject",
+      "name": "idle actual runtime cross-binding compute",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition current actual runtime differs",
+      "expected": "reject",
+      "name": "idle actual runtime cross-binding context_tokens",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition current actual runtime differs",
+      "expected": "reject",
+      "name": "idle actual runtime cross-binding context_tokens",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition current actual runtime differs",
+      "expected": "reject",
+      "name": "idle actual runtime cross-binding threads",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition current actual runtime differs",
+      "expected": "reject",
+      "name": "idle actual runtime cross-binding sha256",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "transition only accepts the reviewed VL tools runtime",
+      "expected": "reject",
+      "name": "idle actual runtime cross-binding visual_mode",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "unchanged full UI function accepts pending real VL to LFM selection",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "unchanged full UI function accepts already LFM selection",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "fresh exact automatic UI field differs: 根据任务自动选择已保存的目标与模型",
+      "expected": "reject",
+      "name": "complete ordinary UI rejects 0/checked",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "fresh exact automatic UI field differs: 本次使用：Moto笔记 · 工作资料 10（独立数据副本）；首选 LFM3-1.7B · NPU。手动起始应用保持不变。",
+      "expected": "reject",
+      "name": "complete ordinary UI rejects 2/text",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "one exact original task field required",
+      "expected": "reject",
+      "name": "complete ordinary UI rejects 6/enabled",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "one exact original task field required",
+      "expected": "reject",
+      "name": "complete ordinary UI rejects -1/text",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "original personal Notes scope unchanged",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "original reviewed Ctrip VL selected scope unchanged",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "original Ctrip transition unchanged",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "unrelated runtime and started remain byte exact",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "whole-source inverse differs outside the two exact Notes clauses",
+      "expected": "reject",
+      "name": "whole source provenance rejects outside helper executable",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "whole-source inverse differs outside the two exact Notes clauses",
+      "expected": "reject",
+      "name": "whole source provenance rejects outside helper comment",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "exact one complete Notes helper suffix",
+      "expected": "reject",
+      "name": "whole source provenance rejects duplicated helper",
+      "observed": "ValueError",
+      "passed": true
+    }
+  ],
+  "dispatch_authority_created": false,
+  "original": {
+    "bytes": 38334,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/candidate-r1/automatic_choice_original.py",
+    "sha256": "e906c67025d8d0130274579754ca839100198591bb284ffca499a65f697bd9ac"
+  },
+  "original_module_globals_modified": false,
+  "phone_operations": 0,
+  "schema": "hepta.ordinary118.managed-notes-selected-host-regression.v1",
+  "sdk_result": {
+    "bytes": 2882,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/SDK-RESULT.json",
+    "sha256": "f57cd76873f1c1ac2df81b95a3000cbf72bd2b2e422b1d098ecbe606c48be640"
+  },
+  "synthetic_fixture_is_not_phone_identity": true
+}

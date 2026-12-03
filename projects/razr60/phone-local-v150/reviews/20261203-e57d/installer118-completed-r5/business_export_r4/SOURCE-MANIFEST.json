@@ -1,0 +1,28 @@
+{
+  "files": {
+    "bind_business118.py": {
+      "bytes": 5383,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-author-mobilemodels-r4/bind_business118.py",
+      "sha256": "a0d4dfb86887734e0c3410c002cb74b338750d90c94195f45bb52a27a841c30e"
+    },
+    "business118_loader.py": {
+      "bytes": 17298,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-author-mobilemodels-r4/business118_loader.py",
+      "sha256": "5776c815d33c73de2ab9e318f0995f268fda5ace414ce8d124a3546e286d77c5"
+    },
+    "derive_business118.py": {
+      "bytes": 8038,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-author-mobilemodels-r4/derive_business118.py",
+      "sha256": "b0826f6a8163a40c204e1cad1c4643fb5020798d2b62ea79127e5479d23d63f0"
+    },
+    "test_business118.py": {
+      "bytes": 15667,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-author-mobilemodels-r4/test_business118.py",
+      "sha256": "1872bd627e2e2f317f59efa4b52cffdc4d63856e4f009c28340ee80225b8acd1"
+    }
+  },
+  "frozen": true,
+  "phone_operations": 0,
+  "schema": "hepta.ordinary118.business-author-freeze.v1",
+  "source_root": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-author-mobilemodels-r4"
+}

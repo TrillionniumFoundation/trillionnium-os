@@ -1,0 +1,57 @@
+{
+  "derived_bytes": 56961,
+  "derived_sha256": "643c094bba4bb485e27407502518cf7fd4cb18337e8d2149b944c3555ea3dd0b",
+  "edits": [
+    {
+      "new": "import automatic_choice118_business as automatic_choice\nimport verified_parent118 as _verified_parent118\n",
+      "old": "import automatic_choice\n"
+    },
+    {
+      "new": "need(owned.p is p,'same already-bound original ownership reader')",
+      "old": "owned.attach(p)"
+    },
+    {
+      "new": "APK = 'ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3'",
+      "old": "APK = '62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b'"
+    },
+    {
+      "new": "SOURCE_MANIFEST_SHA = '91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306'",
+      "old": "SOURCE_MANIFEST_SHA = '7ed026c95b691cbfe96b8e203a9936d264f006d782993a838f72f9abf398c4c5'"
+    },
+    {
+      "new": "INSTALL_BINDING_SHA = '461632d1cddaba96f939a141033b45541a1e37fec9c45be6e81cde927d024f6a'",
+      "old": "INSTALL_BINDING_SHA = 'a972f448542f901c53a02cbdc8077e994d75b2bd15fba0caff1d6b931fc4d421'"
+    },
+    {
+      "new": "raw=regular(Path('/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/CURRENT-INSTALL-BINDING.json'))",
+      "old": "raw=regular(ROOT/'CURRENT-INSTALL-BINDING.json')"
+    },
+    {
+      "new": "def new_install_binding_context():\n import ordinary_install_binding118 as ordinary_install\n return ordinary_install.new_entry_parse_context()",
+      "old": "def new_install_binding_context():\n import ordinary_install_binding as ordinary_install\n return ordinary_install.new_entry_parse_context()"
+    },
+    {
+      "new": "def verify_install_binding(parse_context=None):\n need(PHONE_READY is True and type(APK) is str and re.fullmatch('[0-9a-f]{64}',APK)\n      and HEAD is None and automatic_choice.is_hash(SOURCE_MANIFEST_SHA)\n      and automatic_choice.is_hash(INSTALL_BINDING_SHA),'ordinary installation binding is not ready')\n raw=regular(Path('/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/CURRENT-INSTALL-BINDING.json'))\n need(sha(raw)==INSTALL_BINDING_SHA,'actual ordinary installation binding changed')\n import ordinary_install_binding118 as ordinary_install\n return ordinary_install.validate(raw,dict(source_head=HEAD,source_manifest_sha256=SOURCE_MANIFEST_SHA,apk_sha256=APK,\n  signer_sha256='202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5',\n  uid=10481,serial=SERIAL,phone_boot=PHONE_BOOT,host_boot=HOST_BOOT),installation_ref_read,parse_context=parse_context)",
+      "old": "def verify_install_binding(parse_context=None):\n need(PHONE_READY is True and type(APK) is str and re.fullmatch('[0-9a-f]{64}',APK)\n      and HEAD is None and automatic_choice.is_hash(SOURCE_MANIFEST_SHA)\n      and automatic_choice.is_hash(INSTALL_BINDING_SHA),'ordinary installation binding is not ready')\n raw=regular(Path('/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/CURRENT-INSTALL-BINDING.json'))\n need(sha(raw)==INSTALL_BINDING_SHA,'actual ordinary installation binding changed')\n import ordinary_install_binding as ordinary_install\n return ordinary_install.validate(raw,dict(source_head=HEAD,source_manifest_sha256=SOURCE_MANIFEST_SHA,apk_sha256=APK,\n  signer_sha256='202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5',\n  uid=10481,serial=SERIAL,phone_boot=PHONE_BOOT,host_boot=HOST_BOOT),installation_ref_read,parse_context=parse_context)"
+    },
+    {
+      "new": "def __init__(self,out,fd,state):\n  return _verified_parent118.Phone.__init__(self,out,fd,state)",
+      "old": "def __init__(self,out,fd,state):\n  self.out,self.fd,self.state,self.n=out,fd,state,0\n  self.outer_display=state.get('display_id');self.input_token=None;self.scripts=set()\n  self.input_business_seconds=None\n  self.env=dict(os.environ)\n  for k in ('ADB_SERVER_SOCKET','ANDROID_ADB_SERVER_PORT','ANDROID_ADB_SERVER_ADDRESS','ADB_TRACE','JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','CLASSPATH'):self.env.pop(k,None)\n  (out/'commands').mkdir(mode=0o700)"
+    },
+    {
+      "new": "def command(self,cmd,label,timeout=20,allowed=(0,)):\n  return _verified_parent118.Phone.command(self,cmd,label,timeout,allowed)",
+      "old": "def command(self,cmd,label,timeout=20,allowed=(0,)):\n  deadline=getattr(self,'input_deadline',None) if cmd[0]=='input' else None\n  if cmd[0]=='input':need(type(deadline) in (int,float) and time.monotonic()<deadline,'fresh final input deadline required')\n  self.allow(cmd);self.identity(deadline)\n  return self.wire(['shell','-T',shlex.join(cmd)],label,timeout,allowed,deadline)"
+    },
+    {
+      "new": "_POLICY_IDENTITY_BATCH_REF = _verified_parent118._POLICY_IDENTITY_BATCH_REF\n_policy_identity_batch_bytes = ref_read(_POLICY_IDENTITY_BATCH_REF)\nneed(_policy_identity_batch_bytes == _verified_parent118._policy_identity_batch_bytes,\n 'same complete original installed identity-batch implementation')\n_policy_identity_batch_module = _verified_parent118._policy_identity_batch_module\nneed(_policy_identity_batch_module.__file__ == _POLICY_IDENTITY_BATCH_REF['path'],\n 'same original identity-batch module without a second installation')\n_POLICY_IDENTITY_BATCH_INSTALLATION = _verified_parent118._POLICY_IDENTITY_BATCH_INSTALLATION",
+      "old": "_POLICY_IDENTITY_BATCH_REF = dict(path=str(Path(__file__).resolve().parent/'policy_read_batch_cd39.py'),\n bytes=19029,sha256='8032f1a59e16924931b3e11b0f1a950084eac85769670edd4c0b3b55f579b3ba')\n_policy_identity_batch_bytes = ref_read(_POLICY_IDENTITY_BATCH_REF)\n_policy_identity_batch_module = types.ModuleType('hepta_bound_policy_identity_batch')\n_policy_identity_batch_module.__file__ = _POLICY_IDENTITY_BATCH_REF['path']\nexec(compile(_policy_identity_batch_bytes,_policy_identity_batch_module.__file__,'exec',dont_inherit=True),\n _policy_identity_batch_module.__dict__)\n_POLICY_IDENTITY_BATCH_INSTALLATION = _policy_identity_batch_module.install(owned)"
+    }
+  ],
+  "kind": "complete-original-actor-with-static118-business-bindings",
+  "original_bytes": 57388,
+  "original_sha256": "d32ec52b938b06e44f6fc64e8f8f7758fab78aeabbf4de626e4095aad92d432a",
+  "original_source_written": false,
+  "phone_operations": 0,
+  "schema": "hepta.ordinary118.business-whole-source-derivation.v1",
+  "whole_original_restored": true
+}

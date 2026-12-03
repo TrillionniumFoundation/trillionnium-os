@@ -1,0 +1,192 @@
+{
+  "changes": {
+    "bind_recovery_chain118.py": {
+      "candidate": {
+        "bytes": 26836,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/bind_recovery_chain118.py",
+        "sha256": "8779e363349a5ad9942b1c126a2dfad618538dbac834123616aa1e5694dc40af"
+      },
+      "edits": [
+        {
+          "new": "def sources(row):\n value=obj(row);same(set(value),{'schema','frozen','source_root','files','derivation','phone_operations'},'closed author source freeze')\n same(value['schema'],'hepta.recovery118.author-source-freeze.v1','reviewed source schema');same(value['frozen'],True,'frozen source')\n same(value['phone_operations'],0,'no source authoring phone effects');same(set(value['files']),FILES,'complete nineteen-source closure')\n root=Path(value['source_root']);need(root.resolve()==root and B in root.parents,'canonical reviewed author source root')\n for name,item in value['files'].items():same(item['path'],str(root/name),'fixed complete source member');read(item)\n read(value['derivation']);same(value['files']['bind_recovery_chain118.py'],ref(Path(__file__).resolve()),'executing reviewed full factory')\n require_ack_source_lineage(value);return value['files']",
+          "old": "def sources(row):\n value=obj(row);same(set(value),{'schema','frozen','source_root','files','derivation','phone_operations'},'closed author source freeze')\n same(value['schema'],'hepta.recovery118.author-source-freeze.v1','reviewed source schema');same(value['frozen'],True,'frozen source')\n same(value['phone_operations'],0,'no source authoring phone effects');same(set(value['files']),FILES,'complete nineteen-source closure')\n root=Path(value['source_root']);need(root.resolve()==root and B in root.parents,'canonical reviewed author source root')\n for name,item in value['files'].items():same(item['path'],str(root/name),'fixed complete source member');read(item)\n read(value['derivation']);same(value['files']['bind_recovery_chain118.py'],ref(Path(__file__).resolve()),'executing reviewed full factory')\n return value['files']"
+        },
+        {
+          "new": "def ack_driver(inputs,files,author):\n cb=helper(files);bundle,install=checked_stage(inputs['installation_stage_bundle'],cb);same(bundle['author'],BASE_AUTHOR_REF,'same original installed stage author');historical_files=obj(BASE_AUTHOR_REF)['files']\n ui=obj(inputs['ui_binding_result']);same(ui['schema'],'hepta.885e9c.official118-ui-binding-result.v1','actual official UI binding result')\n same(ui['passed'],True,'real source-bound UI factory passed');cfg=obj(ui['binding'])\n same(cfg['installation_stage'],bundle['stage'],'same true install stage');same(cfg['installation_stage_request'],obj(bundle['shared_request']),'shared request')\n for key,name in [('context','context118.py'),('protocol','protocol118.py'),('gate','gate118.py'),('ui','recovery_ui118.py')]:\n  same(cfg['sources'][key],historical_files[name],'whole actual original official UI source '+key)\n cb.verify_entry(Path(ui['entry']['path']),historical_files['recovery_ui118.py'],ui['binding'],historical_files['context118.py'])\n actual=obj(inputs['verify_cleanup_result']);same(actual['schema'],'hepta.885e9c.official118-recovery-ui-result.v1','actual UI cleanup schema')\n for key,wanted in dict(command='verify-cleanup',passed=True,cleanup_verified=True,source=ui['entry'],binding=ui['binding'],\n  main_screen_inputs=0,cover_screen_inputs=0,business_app_inputs=0,ordinary_business_admission=False,\n  automatic_retry=False,original_business_effect_replayed=False).items():same(actual[key],wanted,'actual cleanup '+key)\n state=obj(actual['state']);same(state['last_recovery_phase'],'ACKNOWLEDGED','real post-ACK phase')\n same(state['released'],True,'original owned display released');same(state['status'],'RELEASED_VERIFIED','verified original outer cleanup')\n same(state['recovery_attempts'],{'reconcile':True,'ack-begin':True,'ack-confirm':True},'spent Clear and both explicit ACK actions')\n completion=source(files['completion118.py'],'factory118_unbound_ack_consumer')\n config=dict(completion.CANDIDATE,ready=True,phase='ACKNOWLEDGED',ui_entry=ui['entry'],ui_binding=ui['binding'],\n  outer_identity={key:state[key]for key in('generation','display_id','pid')})\n config['outer_identity']['task_id']=state['outer_task_observation']['task_id'];completion.shape(config)\n out=directory(B/'ctrip115-official118-host-driver-mobilemodels-r2')\n wrapper=put(out/'verify_completion118_bound.py',bind(read(files['verify_completion118.py']),\n  dict(CONTRACT_REF=files['completion118.py'],BOUND_CONFIG=config)))\n producer=put(out/'run_completion118_bound.py',bind(read(files['run_completion118.py']),\n  dict(CONTRACT_REF=files['completion118.py'],BOUND_CONFIG=config,ACTUAL_RESULT_REF=inputs['verify_cleanup_result'])))\n request=host_request(out/'REQUEST.json',producer,'official-ack-full-host')\n return put(out/'BUNDLE.json',dict(schema='hepta.recovery118.ack-driver-bundle.v1',author=author,\n  installation_stage_bundle=inputs['installation_stage_bundle'],ui_binding_result=inputs['ui_binding_result'],\n  actual_result=inputs['verify_cleanup_result'],config=config,wrapper=wrapper,producer=producer,request=request,\n  phone_operations=0,current_phone_admission_granted=False))",
+          "old": "def ack_driver(inputs,files,author):\n cb=helper(files);bundle,install=checked_stage(inputs['installation_stage_bundle'],cb);same(bundle['author'],author,'same author')\n ui=obj(inputs['ui_binding_result']);same(ui['schema'],'hepta.885e9c.official118-ui-binding-result.v1','actual official UI binding result')\n same(ui['passed'],True,'real source-bound UI factory passed');cfg=obj(ui['binding'])\n same(cfg['installation_stage'],bundle['stage'],'same true install stage');same(cfg['installation_stage_request'],obj(bundle['shared_request']),'shared request')\n for key,name in [('context','context118.py'),('protocol','protocol118.py'),('gate','gate118.py'),('ui','recovery_ui118.py')]:\n  same(cfg['sources'][key],files[name],'whole actual official UI source '+key)\n cb.verify_entry(Path(ui['entry']['path']),files['recovery_ui118.py'],ui['binding'],files['context118.py'])\n actual=obj(inputs['verify_cleanup_result']);same(actual['schema'],'hepta.885e9c.official118-recovery-ui-result.v1','actual UI cleanup schema')\n for key,wanted in dict(command='verify-cleanup',passed=True,cleanup_verified=True,source=ui['entry'],binding=ui['binding'],\n  main_screen_inputs=0,cover_screen_inputs=0,business_app_inputs=0,ordinary_business_admission=False,\n  automatic_retry=False,original_business_effect_replayed=False).items():same(actual[key],wanted,'actual cleanup '+key)\n state=obj(actual['state']);same(state['last_recovery_phase'],'ACKNOWLEDGED','real post-ACK phase')\n same(state['released'],True,'original owned display released');same(state['status'],'RELEASED_VERIFIED','verified original outer cleanup')\n same(state['recovery_attempts'],{'reconcile':True,'ack-begin':True,'ack-confirm':True},'spent Clear and both explicit ACK actions')\n completion=source(files['completion118.py'],'factory118_unbound_ack_consumer')\n config=dict(completion.CANDIDATE,ready=True,phase='ACKNOWLEDGED',ui_entry=ui['entry'],ui_binding=ui['binding'],\n  outer_identity={key:state[key]for key in('generation','display_id','pid')})\n config['outer_identity']['task_id']=state['outer_task_observation']['task_id'];completion.shape(config)\n out=directory(B/'ctrip115-official118-host-driver-mobilemodels-r1')\n wrapper=put(out/'verify_completion118_bound.py',bind(read(files['verify_completion118.py']),\n  dict(CONTRACT_REF=files['completion118.py'],BOUND_CONFIG=config)))\n producer=put(out/'run_completion118_bound.py',bind(read(files['run_completion118.py']),\n  dict(CONTRACT_REF=files['completion118.py'],BOUND_CONFIG=config,ACTUAL_RESULT_REF=inputs['verify_cleanup_result'])))\n request=host_request(out/'REQUEST.json',producer,'official-ack-full-host')\n return put(out/'BUNDLE.json',dict(schema='hepta.recovery118.ack-driver-bundle.v1',author=author,\n  installation_stage_bundle=inputs['installation_stage_bundle'],ui_binding_result=inputs['ui_binding_result'],\n  actual_result=inputs['verify_cleanup_result'],config=config,wrapper=wrapper,producer=producer,request=request,\n  phone_operations=0,current_phone_admission_granted=False))"
+        },
+        {
+          "new": "def ordinary(inputs,files,author):\n cb=helper(files);ib,install=checked_stage(inputs['installation_stage_bundle'],cb)\n ab=obj(inputs['ack_stage_bundle']);same(ab['schema'],'hepta.recovery118.actual-ack-stage-bundle.v1','true complete ACK stage')\n same(ab['author'],author,'same reviewed author source');same(ib['author'],BASE_AUTHOR_REF,'same original completed installation author')\n same(ab['installation_stage_bundle'],inputs['installation_stage_bundle'],'one actual install-to-ACK chain')\n ack_loader=source(ab['stage_loader'],'factory118_ordinary_ack_loader')\n recovery=ack_loader.load(ab['stage'],obj(ib['shared_request']),cb)\n need(recovery['control_session_acknowledged']is True and recovery['new_outer_two_wave_absence_verified']is True,\n      'complete actual ACK and owned-resource cleanup before ordinary binding')\n api=obj(ib['installation_api']);wrapper=source(api['verifier'],'factory118_historical_actor_context')\n c,o=wrapper.contract().actor_context(api['config']);o.verify_host_code();o.verify_install_binding()\n handoff=source(files['ordinary118_handoff.py'],'factory118_unbound_ordinary_handoff')\n parent=obj(dict(path=str(handoff.ACTOR_ROOT/'CURRENT-BASELINE.json'),bytes=42647,\n  sha256='412dbfeece3f35cfb7f71b1cc0011100a8f11632b62afff3785fd493b0d06b10'))\n shared=obj(ib['shared_request']);identity=dict(parent['identity'],source_manifest_sha256=shared['source_manifest']['sha256'],\n  apk_sha256=shared['signed_source_apk']['sha256'])\n request=dict(schema='hepta.ordinary118.actual-installation-and-recovery-request.v1',\n  **{key:shared[key]for key in('source_manifest','static_receipt','signed_source_apk','installation_result',\n     'installation_verifier','installation_producer','sdk_ready')},installation_request=ib['shared_request'],\n  installation_stage=ib['stage'],installation_stage_loader=ib['stage_loader'],recovery_stage=ab['stage'],\n  recovery_stage_loader=ab['stage_loader'],parent115_baseline=dict(path=str(handoff.ACTOR_ROOT/'CURRENT-BASELINE.json'),\n    bytes=42647,sha256='412dbfeece3f35cfb7f71b1cc0011100a8f11632b62afff3785fd493b0d06b10'),\n  parent115_core=dict(path=str(handoff.ACTOR_ROOT/'binding_core115.py'),bytes=11133,\n    sha256='7b89fabb7e497a18cfe694e5486e64984d2429b06b7b4c2c4669eb6f4456f512'))\n out=directory(handoff.ROOT)\n core_ref=put(out/'binding_core118.py',bind(read(files['binding_core118.py']),handoff.core_values(request,identity,files['context118.py'])))\n core=source(core_ref,'binding_core118');proof=core.verify_request(request)\n same(proof['actual_official118_recovery'],recovery,'whole actual ACK consumed by complete new baseline')\n request_ref=put(out/'CURRENT-REQUEST.json',request)\n baseline=put(out/'CURRENT-BASELINE.json',dict(schema='hepta.root1876.diagnostic118.actual-baseline.v1',identity=identity,\n  request=request_ref,verification=proof,current_idle_verified=False,grants_start_or_input_authority=False,\n  prior_terminal_is_118_success_evidence=False))\n epoch=put(out/'epoch_install118.py',bind(read(files['epoch_install118.py']),dict(APK=identity['apk_sha256'],\n  PHONE_READY=True,SOURCE_MANIFEST_SHA=identity['source_manifest_sha256'],BASELINE_REF=baseline)))\n ordinary_module=put(out/'ordinary_install_binding118.py',read(files['ordinary_install_binding118.py']))\n current=put(out/'CURRENT-INSTALL-BINDING.json',dict(schema='hepta.root1876.diagnostic118.ordinary-ui-binding.v1',\n  identity=identity,baseline=baseline,root=str(out),current_idle_verified=False,grants_start_or_input_authority=False))\n binding=put(out/'HANDOFF-BINDING.json',dict(schema='hepta.ordinary118.source-bound-handoff.v1',ready=True,version_code=118,\n  root=str(out),installation_api=ib['installation_api'],request=request_ref,baseline=baseline,core=core_ref,epoch=epoch,\n  ordinary_binding_module=ordinary_module,current_install_binding=current,parent_actor_pins=handoff.PINS,transport=handoff.TRANSPORT))\n loader=put(out/'ordinary118_handoff.py',bind(read(files['ordinary118_handoff.py']),dict(BOUND_BINDING_REF=binding,AUTHOR_MANIFEST_REF=author)))\n loaded=source(loader,'factory118_final_handoff');actor=loaded.load_business_actor(Path(binding['path']))\n same(actor._ordinary118_handoff_proof['identity'],identity,'actual complete handoff round trip')\n need(actor is o and not hasattr(actor,'_official118_recovery_binding'),'same ordinary actor without recovery-only patches')\n return put(out/'READY.json',dict(schema='hepta.ordinary118.source-bound-handoff-ready.v1',passed=True,loader=loader,binding=binding,\n  baseline=baseline,installation_stage_bundle=inputs['installation_stage_bundle'],ack_stage_bundle=inputs['ack_stage_bundle'],\n  proof=actor._ordinary118_handoff_proof,phone_operations=0,Phone_constructed=False,current_idle_verified=False,\n  grants_start_or_input_authority=False,business_qualified=False))",
+          "old": "def ordinary(inputs,files,author):\n cb=helper(files);ib,install=checked_stage(inputs['installation_stage_bundle'],cb)\n ab=obj(inputs['ack_stage_bundle']);same(ab['schema'],'hepta.recovery118.actual-ack-stage-bundle.v1','true complete ACK stage')\n same(ab['author'],author,'same reviewed author source');same(ib['author'],author,'same installation author')\n same(ab['installation_stage_bundle'],inputs['installation_stage_bundle'],'one actual install-to-ACK chain')\n ack_loader=source(ab['stage_loader'],'factory118_ordinary_ack_loader')\n recovery=ack_loader.load(ab['stage'],obj(ib['shared_request']),cb)\n need(recovery['control_session_acknowledged']is True and recovery['new_outer_two_wave_absence_verified']is True,\n      'complete actual ACK and owned-resource cleanup before ordinary binding')\n api=obj(ib['installation_api']);wrapper=source(api['verifier'],'factory118_historical_actor_context')\n c,o=wrapper.contract().actor_context(api['config']);o.verify_host_code();o.verify_install_binding()\n handoff=source(files['ordinary118_handoff.py'],'factory118_unbound_ordinary_handoff')\n parent=obj(dict(path=str(handoff.ACTOR_ROOT/'CURRENT-BASELINE.json'),bytes=42647,\n  sha256='412dbfeece3f35cfb7f71b1cc0011100a8f11632b62afff3785fd493b0d06b10'))\n shared=obj(ib['shared_request']);identity=dict(parent['identity'],source_manifest_sha256=shared['source_manifest']['sha256'],\n  apk_sha256=shared['signed_source_apk']['sha256'])\n request=dict(schema='hepta.ordinary118.actual-installation-and-recovery-request.v1',\n  **{key:shared[key]for key in('source_manifest','static_receipt','signed_source_apk','installation_result',\n     'installation_verifier','installation_producer','sdk_ready')},installation_request=ib['shared_request'],\n  installation_stage=ib['stage'],installation_stage_loader=ib['stage_loader'],recovery_stage=ab['stage'],\n  recovery_stage_loader=ab['stage_loader'],parent115_baseline=dict(path=str(handoff.ACTOR_ROOT/'CURRENT-BASELINE.json'),\n    bytes=42647,sha256='412dbfeece3f35cfb7f71b1cc0011100a8f11632b62afff3785fd493b0d06b10'),\n  parent115_core=dict(path=str(handoff.ACTOR_ROOT/'binding_core115.py'),bytes=11133,\n    sha256='7b89fabb7e497a18cfe694e5486e64984d2429b06b7b4c2c4669eb6f4456f512'))\n out=directory(handoff.ROOT)\n core_ref=put(out/'binding_core118.py',bind(read(files['binding_core118.py']),handoff.core_values(request,identity,files['context118.py'])))\n core=source(core_ref,'binding_core118');proof=core.verify_request(request)\n same(proof['actual_official118_recovery'],recovery,'whole actual ACK consumed by complete new baseline')\n request_ref=put(out/'CURRENT-REQUEST.json',request)\n baseline=put(out/'CURRENT-BASELINE.json',dict(schema='hepta.root1876.diagnostic118.actual-baseline.v1',identity=identity,\n  request=request_ref,verification=proof,current_idle_verified=False,grants_start_or_input_authority=False,\n  prior_terminal_is_118_success_evidence=False))\n epoch=put(out/'epoch_install118.py',bind(read(files['epoch_install118.py']),dict(APK=identity['apk_sha256'],\n  PHONE_READY=True,SOURCE_MANIFEST_SHA=identity['source_manifest_sha256'],BASELINE_REF=baseline)))\n ordinary_module=put(out/'ordinary_install_binding118.py',read(files['ordinary_install_binding118.py']))\n current=put(out/'CURRENT-INSTALL-BINDING.json',dict(schema='hepta.root1876.diagnostic118.ordinary-ui-binding.v1',\n  identity=identity,baseline=baseline,root=str(out),current_idle_verified=False,grants_start_or_input_authority=False))\n binding=put(out/'HANDOFF-BINDING.json',dict(schema='hepta.ordinary118.source-bound-handoff.v1',ready=True,version_code=118,\n  root=str(out),installation_api=ib['installation_api'],request=request_ref,baseline=baseline,core=core_ref,epoch=epoch,\n  ordinary_binding_module=ordinary_module,current_install_binding=current,parent_actor_pins=handoff.PINS,transport=handoff.TRANSPORT))\n loader=put(out/'ordinary118_handoff.py',bind(read(files['ordinary118_handoff.py']),dict(BOUND_BINDING_REF=binding,AUTHOR_MANIFEST_REF=author)))\n loaded=source(loader,'factory118_final_handoff');actor=loaded.load_business_actor(Path(binding['path']))\n same(actor._ordinary118_handoff_proof['identity'],identity,'actual complete handoff round trip')\n need(actor is o and not hasattr(actor,'_official118_recovery_binding'),'same ordinary actor without recovery-only patches')\n return put(out/'READY.json',dict(schema='hepta.ordinary118.source-bound-handoff-ready.v1',passed=True,loader=loader,binding=binding,\n  baseline=baseline,installation_stage_bundle=inputs['installation_stage_bundle'],ack_stage_bundle=inputs['ack_stage_bundle'],\n  proof=actor._ordinary118_handoff_proof,phone_operations=0,Phone_constructed=False,current_idle_verified=False,\n  grants_start_or_input_authority=False,business_qualified=False))"
+        },
+        {
+          "new": "def main():\n need(len(sys.argv)==3 and re.fullmatch('[0-9a-f]{64}',sys.argv[2]),'exact phase input path and full SHA256')\n request_ref=ref(Path(sys.argv[1]));same(request_ref['sha256'],sys.argv[2],'one exact reviewed request')\n request=obj(request_ref);phase=require_request(request);need(phase in('ack-driver','ack-stage','ordinary'),'HOST completion phases only');files=sources(request['author']);denied=[]\n def audit(event,args):\n  if event in('subprocess.Popen','os.posix_spawn','os.posix_spawnp','socket.__new__','socket.connect','socket.connect_ex',\n             'fcntl.flock','os.system','os.fork','os.forkpty','os.exec','os.execve','os.kill','os.killpg'):\n   denied.append(event);raise ValueError('metadata/stage factory forbids process, Phone, network, signal or operation lock')\n sys.addaudithook(audit)\n result=globals()[phase.replace('-','_')](request['inputs'],files,request['author'])\n same(denied,[],'zero forbidden effects');print(json.dumps(dict(passed=True,phase=phase,result=result,phone_operations=0),sort_keys=True))",
+          "old": "def main():\n need(len(sys.argv)==3 and re.fullmatch('[0-9a-f]{64}',sys.argv[2]),'exact phase input path and full SHA256')\n request_ref=ref(Path(sys.argv[1]));same(request_ref['sha256'],sys.argv[2],'one exact reviewed request')\n request=obj(request_ref);phase=require_request(request);files=sources(request['author']);denied=[]\n def audit(event,args):\n  if event in('subprocess.Popen','os.posix_spawn','os.posix_spawnp','socket.__new__','socket.connect','socket.connect_ex',\n             'fcntl.flock','os.system','os.fork','os.forkpty','os.exec','os.execve','os.kill','os.killpg'):\n   denied.append(event);raise ValueError('metadata/stage factory forbids process, Phone, network, signal or operation lock')\n sys.addaudithook(audit)\n result=globals()[phase.replace('-','_')](request['inputs'],files,request['author'])\n same(denied,[],'zero forbidden effects');print(json.dumps(dict(passed=True,phase=phase,result=result,phone_operations=0),sort_keys=True))"
+        },
+        {
+          "new": "BASE_AUTHOR_REF=dict(path='/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/SOURCE-MANIFEST.json',\n bytes=5465,sha256='4b1be95dd7b987556c1b6b949f44d04634ca51d501ef78401d8d24cbabc9ebbc')\n\ndef require_ack_source_lineage(value):\n \"\"\"Preserve the complete original19 and exact failed replay; four reviewed deltas.\"\"\"\n proof=obj(value['derivation']);same(set(proof),{'schema','parent_author','changes','unchanged','original_failure',\n  'original_failure_preserved','phone_operations','original19_modified','only_host_consumer_and_output_names_changed'},\n  'closed typed archive-consumer source derivation')\n same(proof['schema'],'hepta.official118.typed-archive-consumer-source-lineage.v1','narrow completion revision')\n same(proof['parent_author'],BASE_AUTHOR_REF,'one complete original author')\n same(proof['phone_operations'],0,'HOST-only revision');same(proof['original19_modified'],False,'original19 unchanged')\n same(proof['original_failure_preserved'],True,'failed real replay remains failed')\n same(proof['only_host_consumer_and_output_names_changed'],True,'no official UI or production change')\n read(proof['original_failure']);base=obj(BASE_AUTHOR_REF)\n changed={'completion118.py','run_completion118.py','ordinary_ack_stage118.py','bind_recovery_chain118.py'}\n same(set(proof['changes']),changed,'only four exact source revisions');same(set(proof['unchanged']),FILES-changed,'fifteen complete original sources')\n same(set(base['files']),FILES,'complete immutable original19')\n for name in FILES:\n  original=read(base['files'][name]);actual=read(value['files'][name])\n  if name in changed:\n   row=proof['changes'][name];same(set(row),{'original','candidate','edits','whole_original_restored'},'closed whole source delta')\n   same(row['original'],base['files'][name],'exact original source');same(row['candidate'],value['files'][name],'exact derived source')\n   same(row['whole_original_restored'],True,'whole original inverse required');inverse=actual.decode()\n   for edit in reversed(row['edits']):\n    same(set(edit),{'old','new'},'complete exact source splice');same(inverse.count(edit['new']),1,'unique whole inverse site')\n    inverse=inverse.replace(edit['new'],edit['old'],1)\n   same(inverse.encode(),original,'entire original source restored, including untouched guards')\n  else:same(proof['unchanged'][name],base['files'][name],'exact unchanged source evidence');same(actual,original,'unchanged complete source')\n return base['files']\n\nif __name__=='__main__':main()",
+          "old": "if __name__=='__main__':main()"
+        }
+      ],
+      "original": {
+        "bytes": 24086,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/bind_recovery_chain118.py",
+        "sha256": "4e2c58c78a5cb3f6c8c3c0f9b0fdf496e1bc7e397f2ac84a2e8322b64e192aac"
+      },
+      "whole_original_restored": true
+    },
+    "completion118.py": {
+      "candidate": {
+        "bytes": 24922,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/completion118.py",
+        "sha256": "6bfb70ff2e41d6ca9add875a432e7c0e5518823334b0cc348a53ff8ff8aa619f"
+      },
+      "edits": [
+        {
+          "new": "\ndef typed_original_archive_rows(value):\n \"\"\"Exact data rows emitted by the real business-originals JVM for this epoch.\n\n These relative names are members of the already fully replayed phone archive,\n not paths to be opened on the HOST. Preserve every name, length and digest for\n exact comparison with the fresh complete SDK replay. All other references\n retain the original canonical absolute HOST reader.\n \"\"\"\n need(type(value) is dict and set(value)=={'schema','verified','read_only','phone_operations',\n  'current_absence_claimed','current_controller','generation','journal_sha256','live_only','manifest_sha256',\n  'original_files','originals_map_sha256','owned_ids','owner_sha256','proof_schema','recorded_owned_identity',\n  'request_id','source','task_id','typed_historical_business_receipt_verified','typed_historical_live_receipt_verified',\n  'archive_sha256'},'closed actual typed business-originals replay')\n fields(value,dict(schema='hepta.host-business-originals-replay.v1',verified=True,read_only=True,\n  phone_operations=0,current_absence_claimed=False,task_id=TASK,generation=GEN,live_only=False,\n  source='fresh_public_profile_absence_after_retained_preparation_permission_exit',\n  proof_schema='hepta.public-profile-pre-native-permission-exit-absence.v1',\n  typed_historical_live_receipt_verified=False),'same fixed historical archive purpose')\n clear=value['typed_historical_business_receipt_verified'];need(type(clear) is bool,'typed Clear mode')\n for key in('journal_sha256','manifest_sha256','originals_map_sha256','owner_sha256','archive_sha256'):\n  need(type(value[key]) is str and re.fullmatch('[0-9a-f]{64}',value[key]),'complete archive commitment '+key)\n need(value['owner_sha256']=='70133732b5b0093fb3e9b27489c3205e3fc98ddfcba6447c510f9791b27be48e',\n  'same complete immutable historical owner')\n rows=value['original_files'];need(type(rows) is list,'typed archive member array')\n expected={'background-session.active.json','control-session.json'}|{\n  'control-tasks/'+TASK+'/'+name for name in('background-binding.json','background-bootstrap.json',\n   'background-broker-'+GEN+'.bin','background-broker-'+GEN+'.json','background-cleanup.json','owner.json','result.json','scope-binding.json')}\n if clear:expected.add('control-session.interrupted.json')\n names=[];archived=[]\n for row in rows:\n  need(type(row) is dict and set(row)=={'path','bytes','sha256'},'closed relative archive member')\n  name=row['path'];need(type(name) is str and name and not name.startswith('/')\n   and all(part not in('','.','..') for part in name.split('/')) and '\\\\' not in name and '\\x00' not in name,\n   'canonical archive member name, never an absolute HOST path')\n  need(type(row['bytes']) is int and 0<row['bytes']<=512*1024*1024\n   and type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}',row['sha256']),\n   'complete typed archive length and digest')\n  if name not in expected:\n   need(clear and name=='session-recovery/control-session.json.'+row['sha256']+'.json',\n    'only the exact body-hash-named retained control archive')\n   archived.append(name)\n  names.append(name)\n need(names==sorted(names) and len(set(names))==len(names),'ordered unique complete archive members')\n need(len(archived)==(1 if clear else 0) and set(names)==expected|set(archived),\n  'complete fixed actual original file membership')\n hashes={row['path']:dict(bytes=row['bytes'],sha256=row['sha256']) for row in rows}\n # This closed map has only ASCII paths, integer lengths and lowercase digests.\n # The actual Android JSONObject.quote used by the SDK also quotes '/'.\n canonical=json.dumps(hashes,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).replace('/','\\\\/').encode('utf-8')\n need(sha(canonical)==value['originals_map_sha256'],\n  'same actual SDK canonical path-to-original-bytes commitment')\n return copy.deepcopy(rows)\n\ndef expanded(value,root,seen=None):",
+          "old": "\ndef expanded(value,root,seen=None):"
+        },
+        {
+          "new": "def expanded(value,root,seen=None):\n \"\"\"Compare generated host containers after fully reading every exact reference.\n\n Only the two explicitly host-local WAVE timing fields are excluded. Original\n phone uptime, all raw stream bytes, protected history, body hashes and metadata\n remain exact. Reference-container hashes differ solely because their absolute\n host output paths differ; neither file nor its hash is rewritten.\n \"\"\"\n seen=set() if seen is None else seen\n if type(value) is dict:\n  if value.get('schema')=='hepta.host-business-originals-replay.v1':\n   rows=typed_original_archive_rows(value)\n   return {k:rows if k=='original_files' else expanded(v,root,seen) for k,v in value.items()}\n  if set(value)=={'path','bytes','sha256'}:\n   raw=read_ref(value);p=Path(value['path'])\n   if root not in p.parents:return value\n   name=str(p.relative_to(root));need(name not in seen,'acyclic generated reference containers')\n   if p.suffix=='.json' and '/originals/' not in str(p) and not p.name.startswith('business-'):\n    body=decode(raw)\n    if p.name=='WAVE.json':\n     need(type(body) is dict and body.get('schema')=='hepta.885e9c.official118-recovery-census-wave.v1','typed original wave')\n     begin,end=body['started_monotonic_ns'],body['finished_monotonic_ns']\n     need(type(begin) is int and type(end) is int and 0<begin<=end,'ordered complete original host wave interval')\n     body={k:v for k,v in body.items() if k not in ('started_monotonic_ns','finished_monotonic_ns')}\n    return dict(relative=name,container=expanded(body,root,seen|{name}))\n   return dict(relative=name,bytes=len(raw),sha256=sha(raw))\n  return {k:expanded(v,root,seen) for k,v in value.items()}\n if type(value) is list:return [expanded(v,root,seen) for v in value]\n if type(value) is str and (value==str(root) or value.startswith(str(root)+'/')):return '<operation>'+value[len(str(root)):]\n return value",
+          "old": "def expanded(value,root,seen=None):\n \"\"\"Compare generated host containers after fully reading every exact reference.\n\n Only the two explicitly host-local WAVE timing fields are excluded. Original\n phone uptime, all raw stream bytes, protected history, body hashes and metadata\n remain exact. Reference-container hashes differ solely because their absolute\n host output paths differ; neither file nor its hash is rewritten.\n \"\"\"\n seen=set() if seen is None else seen\n if type(value) is dict:\n  if set(value)=={'path','bytes','sha256'}:\n   raw=read_ref(value);p=Path(value['path'])\n   if root not in p.parents:return value\n   name=str(p.relative_to(root));need(name not in seen,'acyclic generated reference containers')\n   if p.suffix=='.json' and '/originals/' not in str(p) and not p.name.startswith('business-'):\n    body=decode(raw)\n    if p.name=='WAVE.json':\n     need(type(body) is dict and body.get('schema')=='hepta.885e9c.official118-recovery-census-wave.v1','typed original wave')\n     begin,end=body['started_monotonic_ns'],body['finished_monotonic_ns']\n     need(type(begin) is int and type(end) is int and 0<begin<=end,'ordered complete original host wave interval')\n     body={k:v for k,v in body.items() if k not in ('started_monotonic_ns','finished_monotonic_ns')}\n    return dict(relative=name,container=expanded(body,root,seen|{name}))\n   return dict(relative=name,bytes=len(raw),sha256=sha(raw))\n  return {k:expanded(v,root,seen) for k,v in value.items()}\n if type(value) is list:return [expanded(v,root,seen) for v in value]\n if type(value) is str and (value==str(root) or value.startswith(str(root)+'/')):return '<operation>'+value[len(str(root)):]\n return value"
+        }
+      ],
+      "original": {
+        "bytes": 20867,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/completion118.py",
+        "sha256": "77da0dc02971905f03a0d61a6450af24af5a21e535796e06f56186a45e189442"
+      },
+      "whole_original_restored": true
+    },
+    "ordinary_ack_stage118.py": {
+      "candidate": {
+        "bytes": 13925,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/ordinary_ack_stage118.py",
+        "sha256": "23af28b032a343c0fe76c96869d66d3b84a7b5cb023921d2cff43f2bd3021a8c"
+      },
+      "edits": [
+        {
+          "new": "VERIFY_OUT=R/'ctrip115-official118-completion-verification-mobilemodels-r2'",
+          "old": "VERIFY_OUT=R/'ctrip115-official118-completion-verification-mobilemodels-r1'"
+        }
+      ],
+      "original": {
+        "bytes": 13925,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/ordinary_ack_stage118.py",
+        "sha256": "9250f3b6e2da9abd89488284553761345e852a71333ff450319a5e49a57c605b"
+      },
+      "whole_original_restored": true
+    },
+    "run_completion118.py": {
+      "candidate": {
+        "bytes": 9687,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/run_completion118.py",
+        "sha256": "54ea3286e9f87ecf51523666ab6d03c939d2d2065907c8a49dc576835ac58404"
+      },
+      "edits": [
+        {
+          "new": "OUT=R/'ctrip115-official118-completion-verification-mobilemodels-r2'",
+          "old": "OUT=R/'ctrip115-official118-completion-verification-mobilemodels-r1'"
+        }
+      ],
+      "original": {
+        "bytes": 9687,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/run_completion118.py",
+        "sha256": "68f026e0a630af6403699b47959b83ed65fb11769c8169f08a7de12af95cbb9e"
+      },
+      "whole_original_restored": true
+    }
+  },
+  "only_host_consumer_and_output_names_changed": true,
+  "original19_modified": false,
+  "original_failure": {
+    "bytes": 23712,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-official118-completion-verification-mobilemodels-r1/RESULT.json",
+    "sha256": "464d03458c642a8969b893b4778038a4cae06ba3b8c12a50fd0ef5572db8476d"
+  },
+  "original_failure_preserved": true,
+  "parent_author": {
+    "bytes": 5465,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/SOURCE-MANIFEST.json",
+    "sha256": "4b1be95dd7b987556c1b6b949f44d04634ca51d501ef78401d8d24cbabc9ebbc"
+  },
+  "phone_operations": 0,
+  "schema": "hepta.official118.typed-archive-consumer-source-lineage.v1",
+  "unchanged": {
+    "bind_recovery118.py": {
+      "bytes": 8606,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/bind_recovery118.py",
+      "sha256": "adc4014cf78d37a8da4b07c072feb5c9b4399c6c09cbb18f057564c75435e91e"
+    },
+    "binding_core118.py": {
+      "bytes": 15132,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/binding_core118.py",
+      "sha256": "59298a130fe591dcd11aeb863731b57fbaa4e62fdb42d2c233a7317affabb15d"
+    },
+    "context118.py": {
+      "bytes": 18138,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/context118.py",
+      "sha256": "9d9671910acaaf3d48d1e04197d49d1672b2506f07b6ed1a8c29abd72ff49af2"
+    },
+    "epoch_install118.py": {
+      "bytes": 2245,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/epoch_install118.py",
+      "sha256": "893d92afc967eaf645edf043bdcceb99cb593e4555ef3c3da2c14168394d3674"
+    },
+    "gate118.py": {
+      "bytes": 14915,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/gate118.py",
+      "sha256": "6a9feb55e4ad8a5e87d842f114575f5ea88caed267a2c56e3b5bb23defd998f0"
+    },
+    "history_access118.py": {
+      "bytes": 1957,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/history_access118.py",
+      "sha256": "820be5f3b48c333fa977d7a060e6898ce6aeaeca161cd972f217987abe5e7c99"
+    },
+    "installation_stage118.py": {
+      "bytes": 22624,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/installation_stage118.py",
+      "sha256": "f45511f0ee3afe9f2f23f1d3257d1e64d2941e55fa81a818796b7cb3ba858b74"
+    },
+    "ordinary118_handoff.py": {
+      "bytes": 12690,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/ordinary118_handoff.py",
+      "sha256": "7a8117167f7ffe8f474d3a868a152422a558a48e29cd29ad9f2e59ef6cfedad5"
+    },
+    "ordinary_install_binding118.py": {
+      "bytes": 1572,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/ordinary_install_binding118.py",
+      "sha256": "6019368558f2cf9406a20324e0dddc19a7f41a40dffe35d047071ac0fa65c448"
+    },
+    "prepare_ack_stage118.py": {
+      "bytes": 2227,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/prepare_ack_stage118.py",
+      "sha256": "7f4e46940bb5b2055c6f5ec627f8cae574cfc6862270a089e2d9d5d25cdfae7b"
+    },
+    "prepare_install_stage118.py": {
+      "bytes": 2039,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/prepare_install_stage118.py",
+      "sha256": "b9adbb3b23816a4fcdb06b2d4cc8f200de5b1b749c69a50a84ec600068a4a2ea"
+    },
+    "protocol118.py": {
+      "bytes": 36425,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/protocol118.py",
+      "sha256": "057b939642338f724a1519009a940955345b34ad6ad4c73ce2634be50067a988"
+    },
+    "recovery_ui118.py": {
+      "bytes": 25311,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/recovery_ui118.py",
+      "sha256": "b5ef627a8477938adbc3341a586f904803504dda2ed194a348a960a341f1abb4"
+    },
+    "verify_completion118.py": {
+      "bytes": 1201,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/verify_completion118.py",
+      "sha256": "2e6e32aca0ea013567ebb5abbb0c592997abd34073805a6c05b3ea402a823a24"
+    },
+    "verify_installation118_host.py": {
+      "bytes": 18717,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/verify_installation118_host.py",
+      "sha256": "7941fc609953d8d7739c3bb785db25c5b50b020a11938c3f045666bd6b2485c7"
+    }
+  }
+}

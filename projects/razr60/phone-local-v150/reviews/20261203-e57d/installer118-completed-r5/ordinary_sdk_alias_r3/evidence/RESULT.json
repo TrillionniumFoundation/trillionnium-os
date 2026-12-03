@@ -1,0 +1,107 @@
+{
+  "actual_compiler": {
+    "bytes": 960324,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json",
+    "sha256": "91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306"
+  },
+  "actual_import": {
+    "bytes": 960324,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/SOURCE-MANIFEST.json",
+    "sha256": "91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306"
+  },
+  "actual_sdk_ready": {
+    "bytes": 286406,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/HOST-READY.json",
+    "sha256": "caadef20d22d2b7342136d1053ff44bd1d79bef377d0d2ae6025e9bdd47d9fb7"
+  },
+  "candidate": {
+    "bytes": 19376,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r3/host-tests-r1/binding_core118_actual_bound.py",
+    "sha256": "d5fcd237dad0e0e454675cc62da672a24c3d38bdc32847f3afcd882197c2650e"
+  },
+  "case_count": 11,
+  "cases": [
+    {
+      "error": "complete actual118 production-only SDK import.source_manifest.path",
+      "name": "original_complete_consumer_reproduces_manifest_path_failure",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "name": "actual_import_and_compiler_full_bytes_join",
+      "passed": true
+    },
+    {
+      "error": "fixed actual118 SDK imported manifest.path",
+      "name": "import_path_rejected",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "error": "fixed actual118 SDK imported manifest.sha256",
+      "name": "import_sha256_rejected",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "error": "fixed actual118 SDK imported manifest.bytes",
+      "name": "import_bytes_rejected",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "error": "fixed actual118 compiler source manifest.path",
+      "name": "compiler_path_rejected",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "error": "fixed actual118 compiler source manifest.sha256",
+      "name": "compiler_sha256_rejected",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "error": "fixed actual118 compiler source manifest.bytes",
+      "name": "compiler_bytes_rejected",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "error": "fixed actual118 SDK imported manifest: fields",
+      "name": "import_extra_ref_field_rejected",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "name": "whole_actual_install_ACK_and_parent115_chain",
+      "passed": true
+    },
+    {
+      "name": "whole_same_interpreter_revalidation",
+      "passed": true
+    }
+  ],
+  "denied_effect_attempts": [],
+  "original_actor_changed": false,
+  "original_failed_prefix_preserved": true,
+  "passed": true,
+  "phone_operations": 0,
+  "producer_host_ready": {
+    "bytes": 312244,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-blocked117-to118-mobilemodels-r1/bound-r1/HOST-READY118.json",
+    "sha256": "a1d97747b0d5719a0b3345676667c36c75a25d194496340985a35187a06a056a"
+  },
+  "production_java_invocations": 0,
+  "proof": {
+    "bytes": 1027851,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r3/host-tests-r1/COMPLETE-PROOF.json",
+    "sha256": "8e438dd78cf4ca428e3a189e14555921e6de9cb36716412ddbe088649d620b7a"
+  },
+  "schema": "hepta.official118.sdk-manifest-alias-actual-host-regression.v1",
+  "source_manifest": {
+    "bytes": 5464,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r3/SOURCE-MANIFEST.json",
+    "sha256": "6da7cad3dd8056bc9093509ab317d86abdb8fd035fd621dfeca2ecdc9c53fe12"
+  }
+}

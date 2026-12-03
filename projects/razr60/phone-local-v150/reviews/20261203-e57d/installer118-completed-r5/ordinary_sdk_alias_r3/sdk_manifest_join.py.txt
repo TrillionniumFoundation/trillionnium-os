@@ -1,0 +1,15 @@
+SDK_COMPILER_MANIFEST=dict(path='/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json',
+ bytes=960324,sha256='91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306')
+SDK_IMPORTED_MANIFEST=dict(path='/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/SOURCE-MANIFEST.json',
+ bytes=960324,sha256='91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306')
+
+def sdk_manifest_join(ready,compiler):
+ # The actual production-only import preserved this exact original manifest
+ # under its own import directory. The actual HOST adapter producer already
+ # verifies this explicit import-path alias by reading both complete files.
+ # This is one fixed118 identity pair, not a general path-insensitive ref rule.
+ same(compiler,SDK_COMPILER_MANIFEST,'fixed actual118 compiler source manifest')
+ same(ready['source_manifest'],SDK_IMPORTED_MANIFEST,'fixed actual118 SDK imported manifest')
+ same(read_ref(SDK_IMPORTED_MANIFEST),read_ref(SDK_COMPILER_MANIFEST),
+  'whole actual SDK import and compiler source manifest bytes are identical')
+ return ready['source_manifest']

@@ -1,0 +1,44 @@
+# BEGIN exact managed Notes118 selected-scope addition
+# This additional HOST selection is limited to one reviewed UTF-8 owner. It
+# accepts only a complete saved profile:10:10 Notes identity, compiled Notes
+# APK and LFM3 NPU preference. The original App still freshly verifies the
+# installation, owner authorization, runtime generation and owned display.
+# A preference or this function never grants a model request or an input.
+MANAGED_NOTES118_OWNER = '在工作资料里的 Moto 笔记新建并保存一条笔记，正文为“HEPTA118 本地验收 20261203 R1”，从笔记列表重新打开核对正文。'
+MANAGED_NOTES118_OWNER_SHA = 'e0531e59f52a499933c22da3250a60fdc0f7ac6713b74f70bc92ce67abf01b1b'
+
+
+def managed_notes118_choice(entry, state):
+    if entry.get('package') != NOTES or entry.get('profile') is None:
+        return False
+    need(state.get('selection_mode') == 'automatic_saved_targets'
+         and state.get('owner') == MANAGED_NOTES118_OWNER
+         and state.get('owner_sha256') == MANAGED_NOTES118_OWNER_SHA
+         and sha(MANAGED_NOTES118_OWNER.encode('utf-8')) == MANAGED_NOTES118_OWNER_SHA,
+         'managed Notes118 requires the exact reviewed immutable save/list/reopen owner')
+    profile = entry['profile']
+    need(type(profile) is dict and type(profile.get('wire')) is str,
+         'managed Notes118 requires the complete canonical saved ProfileTarget')
+    actual = profile_wire(profile['wire'])
+    need(profile == actual and actual['package'] == NOTES
+         and actual['user'] == actual['serial'] == 10 and actual['parent'] == 0
+         and actual['kind'] == 'android.os.usertype.profile.MANAGED'
+         and actual['apk_hashes'] == {'base': '0e1a52a937c04ec8df380bff3750ce4b345fa0d8d33683e5ae8aa08e70e94017'}
+         and entry.get('package') == state.get('target_package') == NOTES
+         and entry.get('instance_key') == state.get('automatic_instance_key')
+             == 'profile:10:10:com.motorola.stylus'
+         and type(entry.get('user')) is int and type(state.get('target_user')) is int
+         and entry['user'] == state['target_user'] == 10
+         and type(entry.get('user_serial')) is int and entry['user_serial'] == 10
+         and type(entry.get('uid')) is int and entry['uid'] == actual['full_uid']
+         and entry.get('signers') == actual['signers']
+         and entry.get('display_mode') == 'profile_independent'
+         and entry.get('model_profile') == LFM and entry.get('compute') == 'npu',
+         'managed Notes118 exact saved user/serial/UID/APK/signer/model identity differs')
+    digest = sha(fields(['hepta.auto-target-entry.v1', entry['instance_key'], NOTES,
+                         'profile_independent', LFM, 'npu', str(actual['full_uid']),
+                         *actual['signers'], actual['wire']]))
+    need(entry.get('identity_sha256') == digest,
+         'managed Notes118 complete saved entry identity differs')
+    return True
+# END exact managed Notes118 selected-scope addition

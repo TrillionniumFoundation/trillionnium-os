@@ -1,0 +1,29 @@
+BASE_AUTHOR_REF=dict(path='/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r1/SOURCE-MANIFEST.json',
+ bytes=5465,sha256='4b1be95dd7b987556c1b6b949f44d04634ca51d501ef78401d8d24cbabc9ebbc')
+
+def require_ack_source_lineage(value):
+ """Preserve the complete original19 and exact failed replay; four reviewed deltas."""
+ proof=obj(value['derivation']);same(set(proof),{'schema','parent_author','changes','unchanged','original_failure',
+  'original_failure_preserved','phone_operations','original19_modified','only_host_consumer_and_output_names_changed'},
+  'closed typed archive-consumer source derivation')
+ same(proof['schema'],'hepta.official118.typed-archive-consumer-source-lineage.v1','narrow completion revision')
+ same(proof['parent_author'],BASE_AUTHOR_REF,'one complete original author')
+ same(proof['phone_operations'],0,'HOST-only revision');same(proof['original19_modified'],False,'original19 unchanged')
+ same(proof['original_failure_preserved'],True,'failed real replay remains failed')
+ same(proof['only_host_consumer_and_output_names_changed'],True,'no official UI or production change')
+ read(proof['original_failure']);base=obj(BASE_AUTHOR_REF)
+ changed={'completion118.py','run_completion118.py','ordinary_ack_stage118.py','bind_recovery_chain118.py'}
+ same(set(proof['changes']),changed,'only four exact source revisions');same(set(proof['unchanged']),FILES-changed,'fifteen complete original sources')
+ same(set(base['files']),FILES,'complete immutable original19')
+ for name in FILES:
+  original=read(base['files'][name]);actual=read(value['files'][name])
+  if name in changed:
+   row=proof['changes'][name];same(set(row),{'original','candidate','edits','whole_original_restored'},'closed whole source delta')
+   same(row['original'],base['files'][name],'exact original source');same(row['candidate'],value['files'][name],'exact derived source')
+   same(row['whole_original_restored'],True,'whole original inverse required');inverse=actual.decode()
+   for edit in reversed(row['edits']):
+    same(set(edit),{'old','new'},'complete exact source splice');same(inverse.count(edit['new']),1,'unique whole inverse site')
+    inverse=inverse.replace(edit['new'],edit['old'],1)
+   same(inverse.encode(),original,'entire original source restored, including untouched guards')
+  else:same(proof['unchanged'][name],base['files'][name],'exact unchanged source evidence');same(actual,original,'unchanged complete source')
+ return base['files']

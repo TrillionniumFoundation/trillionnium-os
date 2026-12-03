@@ -1,0 +1,52 @@
+def typed_original_archive_rows(value):
+ """Exact data rows emitted by the real business-originals JVM for this epoch.
+
+ These relative names are members of the already fully replayed phone archive,
+ not paths to be opened on the HOST. Preserve every name, length and digest for
+ exact comparison with the fresh complete SDK replay. All other references
+ retain the original canonical absolute HOST reader.
+ """
+ need(type(value) is dict and set(value)=={'schema','verified','read_only','phone_operations',
+  'current_absence_claimed','current_controller','generation','journal_sha256','live_only','manifest_sha256',
+  'original_files','originals_map_sha256','owned_ids','owner_sha256','proof_schema','recorded_owned_identity',
+  'request_id','source','task_id','typed_historical_business_receipt_verified','typed_historical_live_receipt_verified',
+  'archive_sha256'},'closed actual typed business-originals replay')
+ fields(value,dict(schema='hepta.host-business-originals-replay.v1',verified=True,read_only=True,
+  phone_operations=0,current_absence_claimed=False,task_id=TASK,generation=GEN,live_only=False,
+  source='fresh_public_profile_absence_after_retained_preparation_permission_exit',
+  proof_schema='hepta.public-profile-pre-native-permission-exit-absence.v1',
+  typed_historical_live_receipt_verified=False),'same fixed historical archive purpose')
+ clear=value['typed_historical_business_receipt_verified'];need(type(clear) is bool,'typed Clear mode')
+ for key in('journal_sha256','manifest_sha256','originals_map_sha256','owner_sha256','archive_sha256'):
+  need(type(value[key]) is str and re.fullmatch('[0-9a-f]{64}',value[key]),'complete archive commitment '+key)
+ need(value['owner_sha256']=='70133732b5b0093fb3e9b27489c3205e3fc98ddfcba6447c510f9791b27be48e',
+  'same complete immutable historical owner')
+ rows=value['original_files'];need(type(rows) is list,'typed archive member array')
+ expected={'background-session.active.json','control-session.json'}|{
+  'control-tasks/'+TASK+'/'+name for name in('background-binding.json','background-bootstrap.json',
+   'background-broker-'+GEN+'.bin','background-broker-'+GEN+'.json','background-cleanup.json','owner.json','result.json','scope-binding.json')}
+ if clear:expected.add('control-session.interrupted.json')
+ names=[];archived=[]
+ for row in rows:
+  need(type(row) is dict and set(row)=={'path','bytes','sha256'},'closed relative archive member')
+  name=row['path'];need(type(name) is str and name and not name.startswith('/')
+   and all(part not in('','.','..') for part in name.split('/')) and '\\' not in name and '\x00' not in name,
+   'canonical archive member name, never an absolute HOST path')
+  need(type(row['bytes']) is int and 0<row['bytes']<=512*1024*1024
+   and type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}',row['sha256']),
+   'complete typed archive length and digest')
+  if name not in expected:
+   need(clear and name=='session-recovery/control-session.json.'+row['sha256']+'.json',
+    'only the exact body-hash-named retained control archive')
+   archived.append(name)
+  names.append(name)
+ need(names==sorted(names) and len(set(names))==len(names),'ordered unique complete archive members')
+ need(len(archived)==(1 if clear else 0) and set(names)==expected|set(archived),
+  'complete fixed actual original file membership')
+ hashes={row['path']:dict(bytes=row['bytes'],sha256=row['sha256']) for row in rows}
+ # This closed map has only ASCII paths, integer lengths and lowercase digests.
+ # The actual Android JSONObject.quote used by the SDK also quotes '/'.
+ canonical=json.dumps(hashes,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).replace('/','\\/').encode('utf-8')
+ need(sha(canonical)==value['originals_map_sha256'],
+  'same actual SDK canonical path-to-original-bytes commitment')
+ return copy.deepcopy(rows)

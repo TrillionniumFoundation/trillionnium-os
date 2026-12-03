@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.118.installed-recovered-ordinary-handoff-checkpoint.v1",
+  "state": "ACTUAL_PARENT_AND_BUSINESS_EXPORT_COMPLETE",
+  "phone_operations_by_this_agent": 0,
+  "actual_installation": {
+    "job_id": "1a23c919fc7-e37d-5937",
+    "result": {
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-blocked117-to118-mobilemodels-r1/actual-r1/RESULT.json",
+      "bytes": 669715,
+      "sha256": "43ba6005a7ea3786a2f6f0fb68280be4c66e4e8855408f771fb2ac297e84eb6e"
+    },
+    "install_invocations": 1,
+    "do_not_repeat": true
+  },
+  "actual_clear_ack_and_cleanup": {
+    "job_id": "1a23cad8699-e37d-5bf5",
+    "result": {
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-ui-mobilemodels-r1/session-r1/entry-1796314361182797111-verify-cleanup/RESULT.json",
+      "bytes": 3364,
+      "sha256": "a3bbe12a1c60c237b8869ef62369a682b7cfce5b3260a4cc59a0dfd2d5902847"
+    },
+    "phase": "ACKNOWLEDGED",
+    "owned_display_released": true,
+    "do_not_repeat": true
+  },
+  "complete_actual_sdk_replay": {
+    "job_id": "1a23cc2a966-e37d-5d6e",
+    "result": {
+      "bytes": 23373,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-official118-completion-verification-mobilemodels-r2/RESULT.json",
+      "sha256": "a138b9894eea31a7c9fac4465c28999c1260bcf602e4ce9b4e374a216d761f8d"
+    },
+    "production_java_invocations": 6,
+    "original_command_count": 277,
+    "phone_operations": 0
+  },
+  "sealed_ack_stage": {
+    "job_id": "1a23cc3a361-e37d-5d83",
+    "bundle": {
+      "bytes": 1580,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-ack-stage-binding-mobilemodels-r1/BUNDLE.json",
+      "sha256": "ec079e8abf6f995eaa1e6cee26929799bbb3d0e5a220ecddbcd13434f3a5a5a9"
+    }
+  },
+  "sdk_manifest_alias_regression": {
+    "job_id": "1a23ccaa5e8-e37d-5df9",
+    "result": {
+      "bytes": 3709,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r3/host-tests-r1/RESULT.json",
+      "sha256": "6c3ee2abf4c43dd0bf7207cd1f8882eeda1a2c32a5bb25dc28afad0aa2db0d31"
+    },
+    "actual_complete_install_and_ack_consumed": true,
+    "cases": 11,
+    "phone_operations": 0
+  },
+  "ordinary": {
+    "job_id": "1a23ccbfe33-e37d-5e12",
+    "author": {
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r3/SOURCE-MANIFEST.json",
+      "bytes": 5464,
+      "sha256": "6da7cad3dd8056bc9093509ab317d86abdb8fd035fd621dfeca2ecdc9c53fe12"
+    },
+    "ready": {
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/READY.json",
+      "bytes": 4325,
+      "sha256": "c5b9317a5b88bbd879cd77e263df9b3f65750c6b914fead906e61f2e43cb3766"
+    },
+    "loader": {
+      "bytes": 13090,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/ordinary118_handoff.py",
+      "sha256": "80e11fc31305da36735442f226d9c9f9fb19ad5f6adbef4b76da78ac52ae94de"
+    },
+    "binding": {
+      "bytes": 2358,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/HANDOFF-BINDING.json",
+      "sha256": "507d72c82d63a84037dc6ecface31edddfeabec8d0248db6692a986e072b2ddf"
+    },
+    "baseline": {
+      "bytes": 1065994,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/CURRENT-BASELINE.json",
+      "sha256": "96a234ebdd336c7283731fbc3ecda90466385e5b6390908ba45cbc1584b15e5f"
+    },
+    "actual_parent_roundtrip_passed": true
+  },
+  "business": {
+    "job_id": "1a23cce7638-e37d-5e39",
+    "export": {
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-export-mobilemodels-r1/EXPORT.json",
+      "bytes": 5991,
+      "sha256": "d4adcc7ccdd0e5abe07251d7177d970fb10c9f39fc46348596f8b85a30bf21a9"
+    },
+    "loader": {
+      "bytes": 17705,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-export-mobilemodels-r1/business118_loader.py",
+      "sha256": "a4f9d9bde86c0d131493cf0b6daed96281d6e50d4223d89ff65f4f278e19c541"
+    },
+    "binding": {
+      "bytes": 2865,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-export-mobilemodels-r1/BUSINESS-BINDING.json",
+      "sha256": "489b114fe64ac0ed10f777bece66356572ee097ef367d0aa974103fef3ae11fc"
+    },
+    "parent_ready": {
+      "bytes": 4325,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/READY.json",
+      "sha256": "c5b9317a5b88bbd879cd77e263df9b3f65750c6b914fead906e61f2e43cb3766"
+    },
+    "source_manifest": {
+      "bytes": 1270,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-author-mobilemodels-r4/SOURCE-MANIFEST.json",
+      "sha256": "5e9d9b9d1d344dbeb9541144d3b44ee77666cee05632b1d4393c523d391fa347"
+    },
+    "source_derivation": {
+      "actor": {
+        "bytes": 6325,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-export-mobilemodels-r1/ACTOR-DERIVATION.json",
+        "sha256": "32977eb5b19baf17eba369c4f396334909c3ee4767a6340616da5dd4e610fc25"
+      },
+      "choice": {
+        "bytes": 2918,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-export-mobilemodels-r1/CHOICE-DERIVATION.json",
+        "sha256": "2fd24953c914970105a6e5cc92d3ecec9baa1ae06f3f37f2869be2af1267b07f"
+      }
+    },
+    "scope_proofs": {
+      "notes": {
+        "bytes": 7837,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/RESULT.json",
+        "sha256": "17f11bf834a1e9de268e850b08b5ac2cbc93687e651eb4a72242311bb6c968c7"
+      },
+      "notes_scope": {
+        "bytes": 17792,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/SCOPE-RESULT.json",
+        "sha256": "da03a491e903bae0a9aa4e37ccbe6c0ab8e252ff8f2ee2006ac6b906279439af"
+      },
+      "notes_sdk": {
+        "bytes": 2882,
+        "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/SDK-RESULT.json",
+        "sha256": "f57cd76873f1c1ac2df81b95a3000cbf72bd2b2e422b1d098ecbe606c48be640"
+      },
+      "selector": {
+        "bytes": 5918,
+        "path": "/home/qq/hepta-xiaomi-selector-diagnostic118-e57dd0181fd1-20261203-r1/RESULT.json",
+        "sha256": "f862593636eb7b5b9afb68c130354840c506f26db0c52f549418b87f23e7c8cc"
+      },
+      "selector_sdk": {
+        "bytes": 5255,
+        "path": "/home/qq/hepta-xiaomi-selector-diagnostic118-e57dd0181fd1-20261203-r1/PARSE-RESULT.json",
+        "sha256": "78a8d30ccb566baa6263b8c049d67c6e3db779617cad58849a0782edc40b301f"
+      }
+    },
+    "actual_parent_roundtrip_passed": true,
+    "original_parent_globals_changed": false,
+    "original_Phone_patched": false,
+    "phone_operations": 0
+  },
+  "failures_preserved": {
+    "typed_archive_r1_job": "1a23cb1c7b9-e37d-5c3f",
+    "sdk_manifest_path_job": "1a23cc43778-e37d-5d8f",
+    "partial_original_core": {
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/binding_core118.py",
+      "bytes": 18233,
+      "sha256": "58a3279e9f5e0d7a2c4b949d738b1d5395b4f11b7509c355dd5a980043430b37"
+    },
+    "original19_modified": false,
+    "original32_modified": false
+  },
+  "current_live_admission_granted": false,
+  "business_e2e_qualified": false,
+  "next": "Root alone uses the new ordinary owned display to save a real managed Notes automatic target, reads fresh preferences under the original mutex, then starts a new Notes session through the completed business export. No installation, recovery or ACK is repeated."
+}
