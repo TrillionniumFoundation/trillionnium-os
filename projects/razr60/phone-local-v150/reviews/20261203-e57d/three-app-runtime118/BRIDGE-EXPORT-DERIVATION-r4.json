@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.ordinary118.ui-bridge-business-export-inverse.v1",
+  "original": {
+    "bytes": 19304,
+    "sha256": "04889b7693c1666a1b86a32d1ee12706a18043d7b5c3c7c7b1092ee3788b7ced"
+  },
+  "candidate": {
+    "bytes": 23149,
+    "sha256": "4563b0e3c5457f9dfc779b7ddbf7c1697a3a829a4c40a6a6ab23106eaac9cb1d"
+  },
+  "whole_original_inverse_equal": true,
+  "only_optional_source_bound_business_export_added": true,
+  "original_phone_actor_ui_and_collector_functions_changed": false,
+  "phone_operations": 0,
+  "actual_export_executed": false,
+  "edits": [
+    {
+      "before": "",
+      "after": "BUSINESS_EXPORT_ROOT = Path(\"/home/qq/hepta-razr-root1876-20261129/ordinary118-business-export-mobilemodels-r1\")\n"
+    },
+    {
+      "before": "",
+      "after": "def load_business_export(parent_actor, export_path, export_sha256, ready_path, ready_sha256):\n    \"\"\"Load one reviewed whole-source extension after the original completed handoff.\"\"\"\n    def original(path, expected_root):\n        need(path.is_absolute() and path.resolve() == path and path.parent == expected_root,\n             \"one canonical completed business export member\")\n        before = path.lstat()\n        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 < before.st_size <= 1024 * 1024,\n             \"bounded complete single-link business export\")\n        raw = path.read_bytes()\n        after = path.lstat()\n        need(all(getattr(before, k) == getattr(after, k) for k in\n                 (\"st_dev\", \"st_ino\", \"st_uid\", \"st_mode\", \"st_nlink\", \"st_size\", \"st_mtime_ns\", \"st_ctime_ns\")),\n             \"business export changed during full read\")\n        return raw\n\n    need(export_path == BUSINESS_EXPORT_ROOT / \"EXPORT.json\"\n         and type(export_sha256) is str and re.fullmatch(r\"[0-9a-f]{64}\", export_sha256),\n         \"explicit complete business export identity\")\n    raw = original(export_path, BUSINESS_EXPORT_ROOT)\n    need(sha(raw) == export_sha256, \"whole reviewed business export digest\")\n    export = decode(raw)\n    need(export.get(\"schema\") == \"hepta.ordinary118.business-export.v1\",\n         \"reviewed current118 whole-source business export\")\n    loaded = {}\n    for key, path, root in ((\"loader\", BUSINESS_EXPORT_ROOT / \"business118_loader.py\", BUSINESS_EXPORT_ROOT),\n                            (\"binding\", BUSINESS_EXPORT_ROOT / \"BUSINESS-BINDING.json\", BUSINESS_EXPORT_ROOT),\n                            (\"parent_ready\", ready_path, HANDOFF_ROOT)):\n        row = export.get(key)\n        need(type(row) is dict and set(row) == {\"path\", \"bytes\", \"sha256\"}\n             and row[\"path\"] == str(path) and type(row[\"bytes\"]) is int and 0 < row[\"bytes\"] <= 1024 * 1024\n             and type(row[\"sha256\"]) is str and re.fullmatch(r\"[0-9a-f]{64}\", row[\"sha256\"]),\n             \"complete business export \" + key + \" reference\")\n        data = original(path, root)\n        need(len(data) == row[\"bytes\"] and sha(data) == row[\"sha256\"], \"whole business export \" + key)\n        loaded[key] = data\n    need(ready_path == HANDOFF_ROOT / \"READY.json\" and sha(loaded[\"parent_ready\"]) == ready_sha256,\n         \"business export derives from the same completed install and official recovery\")\n    module = types.ModuleType(\"_ordinary118_completed_business_export\")\n    module.__file__ = export[\"loader\"][\"path\"]\n    exec(compile(loaded[\"loader\"], module.__file__, \"exec\"), module.__dict__)\n    actor = module.load_business_actor(Path(export[\"binding\"][\"path\"]), parent_actor)\n    need(actor.ROOT == parent_actor.ROOT and actor.APK == parent_actor.APK\n         and actor.SOURCE_MANIFEST_SHA == parent_actor.SOURCE_MANIFEST_SHA\n         and actor.HOST_BOOT == parent_actor.HOST_BOOT and actor.PHONE_BOOT == parent_actor.PHONE_BOOT\n         and actor.LOCK == parent_actor.LOCK and actor.LOCK_ID == parent_actor.LOCK_ID,\n         \"business extension retains the complete installed identity and original operation mutex\")\n    need(original(export_path, BUSINESS_EXPORT_ROOT) == raw, \"business export unchanged after source-bound load\")\n    return actor\n\n\n"
+    },
+    {
+      "before": "",
+      "after": "    p.add_argument(\"--business-export\", type=Path)\n    p.add_argument(\"--business-export-sha256\")\n"
+    },
+    {
+      "before": "",
+      "after": "    need((args.business_export is None) == (args.business_export_sha256 is None),\n         \"business export path and complete digest must be supplied together\")\n    if args.business_export is not None:\n        o = load_business_export(o, args.business_export, args.business_export_sha256,\n                                args.ready, args.ready_sha256)\n"
+    }
+  ]
+}
