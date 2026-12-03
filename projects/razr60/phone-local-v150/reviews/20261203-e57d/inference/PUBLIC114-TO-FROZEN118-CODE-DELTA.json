@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.public114-to-frozen118.code-delta.v1",
+  "public_commit": "18e63298b59d67229ba1b93c4b1e6ba04217bfbe",
+  "source_tree": "354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e",
+  "phone_operations": 0,
+  "changed": [
+    {
+      "path": "AndroidManifest.xml",
+      "public114": {
+        "bytes": 2953,
+        "path": "AndroidManifest.xml",
+        "sha256": "cda9718357c6e62998d55967b0fb5808b19022403ca6cfe5b1193c38597f6873"
+      },
+      "frozen118": {
+        "bytes": 2953,
+        "path": "AndroidManifest.xml",
+        "sha256": "227e96ab4fb21ed105039cf41218089164776d9a33b284f934dbc53a8ed0de1f"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "public114": {
+        "bytes": 217410,
+        "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+        "sha256": "d1c22daa3301764cb926253ad6b79d1882d37a365cd81b376bec7ef97efff156"
+      },
+      "frozen118": {
+        "bytes": 219421,
+        "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+        "sha256": "efa7548c1785fe0b2660dfbe5e4b989632a4189ad082e482f3747e055a173cd0"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "public114": {
+        "bytes": 111660,
+        "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+        "sha256": "b4643263a3af261cfad08f6fc54d7d6574ddc6206b92ca07a8fe393cb6a452f4"
+      },
+      "frozen118": {
+        "bytes": 120879,
+        "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+        "sha256": "a1923fcb2e01201f005198e7284badf57248e58a73f7d12443ab51e4acf4fbef"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
+      "public114": {
+        "bytes": 20565,
+        "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
+        "sha256": "5ad5319c1ac71705a6d5b1cdd3af67f530246b8c74f93ce87ed1d2b687001afa"
+      },
+      "frozen118": {
+        "bytes": 21726,
+        "path": "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
+        "sha256": "b730ac29d10fb701eabb59a20bfc3a4f5f17ef99a2db64789c9109a2035accde"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java",
+      "public114": {
+        "bytes": 182249,
+        "path": "src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java",
+        "sha256": "da9d5e4ac2075b6a8904f19ee907087b8a0e9c2ce28414e60f83a6b418109bc8"
+      },
+      "frozen118": {
+        "bytes": 188501,
+        "path": "src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java",
+        "sha256": "3755c3a8b080504373881372f75ac3f9811cdb430315a8989fd1b051c05a8bab"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/RetainedPreparationPermissionExitOrigin.java",
+      "public114": null,
+      "frozen118": {
+        "bytes": 19279,
+        "path": "src/org/trillionnium/hepta/background/RetainedPreparationPermissionExitOrigin.java",
+        "sha256": "868e0321f27ad74d05d47c0f01f0ac04bf4b867e458fe3b3100d413fbb3b38f8"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/BackgroundAutoTargetPreferences.java",
+      "public114": {
+        "bytes": 15424,
+        "path": "src/org/trillionnium/hepta/local/BackgroundAutoTargetPreferences.java",
+        "sha256": "756159c5adfd229559d60427f3c060ae64ba77e320a7d01e8e377fb5ecf6f49e"
+      },
+      "frozen118": {
+        "bytes": 16054,
+        "path": "src/org/trillionnium/hepta/local/BackgroundAutoTargetPreferences.java",
+        "sha256": "99dccfe7771137405df26d4ae6a8b2345bece204fdd17e71ae48ed4ff95dbd38"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/BackgroundSession.java",
+      "public114": {
+        "bytes": 176247,
+        "path": "src/org/trillionnium/hepta/local/BackgroundSession.java",
+        "sha256": "6e38a3358efb9e66b745e772ccc27953e3b6237c09a971cf1afccfc69d254ba8"
+      },
+      "frozen118": {
+        "bytes": 180091,
+        "path": "src/org/trillionnium/hepta/local/BackgroundSession.java",
+        "sha256": "823a607106b9b1a5a9e7e885777b06fd66be78ea26bd0f7f272f02ee96b1bd06"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+      "public114": {
+        "bytes": 1027237,
+        "path": "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+        "sha256": "3564aa7667af0cd06bfc2e09689d31a3bdd5a5e01412860f8698862b5d0e07ea"
+      },
+      "frozen118": {
+        "bytes": 1038647,
+        "path": "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java",
+        "sha256": "6a12426e1a917d3d108aaaa5474ca76ef920015cffbb458bb727dc832fa505ec"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "public114": {
+        "bytes": 368592,
+        "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+        "sha256": "1ecf657e8bba5bf8a2b31822ede84bbe5aa2d7d6349853eeec40eee509098207"
+      },
+      "frozen118": {
+        "bytes": 376832,
+        "path": "src/org/trillionnium/hepta/local/LocalTaskController.java",
+        "sha256": "480acf064b50b738f24821527495e90aead65b3e1d7c03bd28ef8e7283176381"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/MainActivity.java",
+      "public114": {
+        "bytes": 113660,
+        "path": "src/org/trillionnium/hepta/local/MainActivity.java",
+        "sha256": "0dde051a9ff08120aefaaf25cf693999532b06668b7aede9d50e57f23fe84a10"
+      },
+      "frozen118": {
+        "bytes": 113909,
+        "path": "src/org/trillionnium/hepta/local/MainActivity.java",
+        "sha256": "76094ffa51e7a45d43a50ee283215b7f7a4361ccbe758b09486490f9b5bd2e7d"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+      "public114": {
+        "bytes": 101898,
+        "path": "src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+        "sha256": "d9d085cc6f6bfb819a1718f8df08e4e1d7232e47734ff79cff21deaf5a0ae933"
+      },
+      "frozen118": {
+        "bytes": 103255,
+        "path": "src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java",
+        "sha256": "dc2d4d60bafb10b28af931e07f692c7ad87eeedd84423ad032a18bf7501f8898"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateEnvelope.java",
+      "public114": {
+        "bytes": 18116,
+        "path": "src/org/trillionnium/hepta/local/NativeCalendarDateEnvelope.java",
+        "sha256": "bec5a42bf27c2e17ce713052154dab67ebdfe20f2dd38a6092458cafa58da866"
+      },
+      "frozen118": {
+        "bytes": 18385,
+        "path": "src/org/trillionnium/hepta/local/NativeCalendarDateEnvelope.java",
+        "sha256": "58c07f6880c9f76b04b58c7a3eeab0d4dbac2419064db7eb2b3e8e1f1df2f7a3"
+      }
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+      "public114": {
+        "bytes": 24700,
+        "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+        "sha256": "c6b1e9ebe073aac08ce62c3a14633136e2c41bc8227fbb346d69c4cf07aee3ed"
+      },
+      "frozen118": {
+        "bytes": 25053,
+        "path": "src/org/trillionnium/hepta/local/NativeCalendarDateProjection.java",
+        "sha256": "bb76f26cb33142dd480227d3edb9dd078e529bead47f24cb9b147b39dd3f420a"
+      }
+    }
+  ],
+  "changes": 14
+}
