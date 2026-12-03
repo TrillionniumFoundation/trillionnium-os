@@ -41,6 +41,73 @@ public final class ProfileOwnedTask {
     }
     interface CleanupEffectCheck {void check()throws Exception;}
     private CleanupPhase normalCleanupPhase;
+    private ReturnedLeafRetirementRead returnedLeafRetirementRead;
+
+    /** Only this live, non-normal retirement may record its actual returned
+     * removal. It grants read-discard/re-read only, inside the original deadline;
+     * diagnostic fields and later leaf absence cannot construct this object. */
+    private static final class ReturnedLeafRetirementRead {
+        private final ProfileOwnedTask owner;
+        private final long started,deadline;
+        private long entered=-1,returned=-1,sampleStarted=-1;
+        private int discardedSamples;
+        private String stage="leaf_remove_not_entered",discardedReason=null,failureCode=null,failureClass=null;
+        private ReturnedLeafRetirementRead(ProfileOwnedTask owner,long deadline){
+            this.owner=owner;this.started=owner.platform.now();this.deadline=deadline;
+        }
+        private void requireOwner(ProfileOwnedTask expected)throws Exception{
+            need(owner==expected&&owner.returnedLeafRetirementRead==this&&owner.normalCleanupPhase==null
+                    &&owner.publicHistory!=null&&owner.retiring&&!owner.identityUnknown
+                    &&owner.root!=null&&owner.leaf!=null,
+                    "PROFILE_RETURNED_LEAF_READ_OWNER_RETIRED");
+        }
+        private void entered(ProfileOwnedTask expected)throws Exception{
+            requireOwner(expected);long now=owner.platform.now();
+            need(entered<0&&returned<0&&!owner.leafRemoveAttempted&&!owner.leafRemoved
+                    &&now>=started&&now<deadline,"PROFILE_RETURNED_LEAF_CALL_REPLAY_OR_LATE");
+            entered=now;stage="leaf_remove_call_entered";
+        }
+        private void returned(ProfileOwnedTask expected)throws Exception{
+            requireOwner(expected);returned=owner.platform.now();stage="leaf_remove_call_returned";
+            need(entered>=started&&returned>=entered&&returned<deadline
+                    &&owner.leafRemoveAttempted&&owner.leafRemoved,
+                    "PROFILE_RETURNED_LEAF_CALL_RETURN_UNCONFIRMED");
+        }
+        private void beginRead(ProfileOwnedTask expected)throws Exception{
+            requireOwner(expected);long now=owner.platform.now();
+            need(returned>=entered&&entered>=started&&now>=returned
+                    &&(sampleStarted<0||now>=sampleStarted)&&now<deadline,
+                    "PROFILE_RETURNED_LEAF_READ_DEADLINE");
+            sampleStarted=now;stage="retirement_census_started";
+        }
+        private void requireFresh(ProfileOwnedTask expected)throws Exception{
+            requireOwner(expected);long now=owner.platform.now();
+            need(sampleStarted>=returned&&returned>=entered&&entered>=started
+                    &&now>=sampleStarted&&now<deadline&&now-sampleStarted<1500,
+                    "PROFILE_RETURNED_LEAF_CENSUS_STALE_OR_DEADLINE");
+        }
+        private void requireReturnedRead(ProfileOwnedTask expected)throws Exception{
+            requireFresh(expected);
+            need(owner.leafRemoveAttempted&&owner.leafRemoved&&!owner.rootDeleteAttempted
+                    &&returned<deadline,"PROFILE_RETURNED_LEAF_READ_REQUIRES_ACTUAL_RETURN");
+        }
+        private void discarded(ProfileOwnedTask expected,String reason)throws Exception{
+            requireReturnedRead(expected);discardedSamples++;discardedReason=reason;
+            stage="returned_leaf_sample_discarded";
+        }
+        private Map<String,Object> evidence(){
+            Map<String,Object> out=new LinkedHashMap<String,Object>();
+            out.put("schema","hepta.profile-returned-leaf-retirement-read.v1");
+            out.put("original_deadline_elapsed_ms",deadline);out.put("started_elapsed_ms",started);
+            out.put("leaf_effect_entered_elapsed_ms",entered);out.put("leaf_effect_returned_elapsed_ms",returned);
+            out.put("leaf_call_return_observed",returned>=0);out.put("last_sample_started_elapsed_ms",sampleStarted);
+            out.put("discarded_sample_count",discardedSamples);out.put("last_discarded_reason",discardedReason);
+            out.put("last_stage",stage);out.put("failure_code",failureCode);out.put("failure_exception_class",failureClass);
+            out.put("maximum_census_age_ms",1500);out.put("deadline_extended",false);
+            out.put("business_admission_restored",false);out.put("serialized_evidence_is_authority",false);
+            return Collections.unmodifiableMap(out);
+        }
+    }
 
     /** One authenticated ordinary close. Only a returned, original leaf removal
      * can open its bounded read-convergence interval. No wire/JSON constructor. */
@@ -256,6 +323,7 @@ public final class ProfileOwnedTask {
     private String recentsBeforeSha,recentsAfterSha;
     private boolean initializationRecentProbe,initializationRecentResampleUsed;
     private PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged initializationChainRetry;
+    private ProfilePermissionTransient.ReadChanged initializationPermissionRetry;
     private volatile Map<String,Object> initializationChainReadDiagnostics=Collections.emptyMap();
     /** In-process read coordination only. No parser/wire can turn it into custody. */
     static final class InitializationRecentReadChanged extends Exception {
@@ -577,7 +645,15 @@ public final class ProfileOwnedTask {
                     requireRecentOnlyOwned(readRecents(currentRoot,candidate,global,permission),leaf.id);
                     if(permission!=null)permission.requireMatches(target,currentRoot,candidate,platform.now());
                     // Retained real WindowContainerToken only. No removal by arbitrary task ID.
-                    if(normalCleanupPhase==null){leafRemoveAttempted=true;platform.removeLeaf(leaf.token);leafRemoved=true;}
+                    if(normalCleanupPhase==null){
+                        if(publicHistory!=null){
+                            need(returnedLeafRetirementRead==null,"PROFILE_RETURNED_LEAF_CALL_REPLAY_OR_LATE");
+                            returnedLeafRetirementRead=new ReturnedLeafRetirementRead(this,deadline);
+                            returnedLeafRetirementRead.entered(this);
+                        }
+                        leafRemoveAttempted=true;platform.removeLeaf(leaf.token);leafRemoved=true;
+                        if(returnedLeafRetirementRead!=null)returnedLeafRetirementRead.returned(this);
+                    }
                     else{
                         normalCleanupFinalPair(true);need(!leafRemoveAttempted,"PROFILE_NORMAL_CLEANUP_LEAF_REPLAY");
                         leafRemoveAttempted=true;platform.removeLeaf(leaf.token,()->normalCleanupPhase.claimLeaf(this));
@@ -590,7 +666,9 @@ public final class ProfileOwnedTask {
                             "PROFILE_DETACHED_RECENT_LEAF_UNRESOLVED");
                 }
                 while(platform.now()<retirementReadDeadline(deadline)){
-                    beginNormalRead();actual(false);
+                    beginNormalRead();
+                    if(returnedLeafRetirementRead!=null)returnedLeafRetirementRead.beginRead(this);
+                    actual(false);
                     // Normal public cleanup records complete history before the final live census.
                     // A waiting live leaf must retain a freshly validated owner pair.
                     // The unchanged final live pair and effect guard still fence root deletion.
@@ -615,8 +693,17 @@ public final class ProfileOwnedTask {
                             sampledChildren=checked(platform.children(root.token));
                         }
                     }
-                    ProfileTaskPolicy.Recents recent=normalRecent==null?readRetirementRecents(current):normalRecent;recentsAfterSha=recent.sha256;
+                    ProfileTaskPolicy.Recents recent;
+                    try{recent=normalRecent==null?readRetirementRecents(current):normalRecent;}
+                    catch(ReturnedEmptyLeafPending pending){
+                        // Non-normal cleanup keeps its original history-last order.
+                        // No mixed raw/history/census escapes into root deletion.
+                        need(returnedLeafRetirementRead!=null,"PROFILE_RETURNED_LEAF_READ_REQUIRES_ACTUAL_RETURN");
+                        returnedLeafRetirementRead.requireReturnedRead(this);platform.pause();continue;
+                    }
+                    recentsAfterSha=recent.sha256;
                     requireRecentOnlyOwned(recent,leaf==null?-1:leaf.id);requireNormalFresh();
+                    if(returnedLeafRetirementRead!=null)returnedLeafRetirementRead.requireFresh(this);
                     boolean noLeaf=(leaf==null||(!current.allIds.contains(leaf.id)&&!recentIds(recent).contains(leaf.id)));
                     if(noLeaf){
                         current.requireDedicatedEmpty(target);requireRecentEmpty(recent);
@@ -626,6 +713,7 @@ public final class ProfileOwnedTask {
                                 ?checked(platform.children(root.token)):sampledChildren;
                         need(currentChildren.isEmpty(),"PROFILE_ROOT_CHILDREN_REMAIN");
                         if(normalCleanupPhase==null){
+                            if(returnedLeafRetirementRead!=null)returnedLeafRetirementRead.requireFresh(this);
                             rootDeleteAttempted=true;
                             need(platform.deleteRoot(root.token),"PROFILE_ROOT_DELETE_NOT_ACCEPTED");rootRemoved=true;
                         }else{
@@ -652,6 +740,12 @@ public final class ProfileOwnedTask {
             need(false,"PROFILE_RETIRE_ABSENCE_UNCONFIRMED");
         }catch(Exception error){
             if(normalCleanupPhase!=null)normalCleanupPhase.fail();
+            if(returnedLeafRetirementRead!=null){
+                returnedLeafRetirementRead.failureCode=error instanceof ProfileTaskPolicy.Refusal
+                        ?"PROFILE_POLICY_REFUSAL":"OTHER_RETIREMENT_EXCEPTION";
+                String type=error.getClass().getName();
+                returnedLeafRetirementRead.failureClass=type.length()<=160?type:"OTHER_EXCEPTION_CLASS";
+            }
             identityUnknown=true;
             if(error.getMessage()!=null&&error.getMessage().contains("FOREIGN"))foreignTasks=true;
             throw error;
@@ -962,6 +1056,7 @@ public final class ProfileOwnedTask {
         }
         out.put("owned_tasks",owned);
         if(normalCleanupPhase!=null)out.put("normal_cleanup_phase",normalCleanupPhase.evidence());
+        if(returnedLeafRetirementRead!=null)out.put("returned_leaf_retirement_read",returnedLeafRetirementRead.evidence());
         if(publicHistory!=null){Map<String,Object> history=publicHistory.evidence();out.put("public_foreign_recent_history",history);
             out.put("recents_absence_scope","hepta.public-profile-history-custody.v3".equals(history.get("schema"))
                     ?"owned_target_only_with_preserved_target_dormant_history"
@@ -1088,8 +1183,11 @@ public final class ProfileOwnedTask {
     }
     private void awaitReturnedEmptyLeaf(BackgroundOwnedSingleTask.Task currentRoot,
             BackgroundOwnedSingleTask.Task current,ProfileTaskPolicy.Snapshot global)throws Exception{
-        need(normalCleanupPhase!=null,"PROFILE_NORMAL_CLEANUP_RETURNED_LEAF_READ_REQUIRED");
-        normalCleanupPhase.requireReturnedLeafRead(this);
+        if(normalCleanupPhase!=null)normalCleanupPhase.requireReturnedLeafRead(this);
+        else{
+            need(returnedLeafRetirementRead!=null,"PROFILE_RETURNED_LEAF_READ_REQUIRES_ACTUAL_RETURN");
+            returnedLeafRetirementRead.requireReturnedRead(this);
+        }
         requireRoot(currentRoot,true);
         need(dispatchMarked&&startAccepted&&retiring&&!identityUnknown&&leaf!=null
                 &&emptyRetirementLeaf(current)&&sameTask(leaf,current)
@@ -1106,6 +1204,7 @@ public final class ProfileOwnedTask {
                 "PROFILE_LEAF_NOT_IN_COMPLETE_GLOBAL_SNAPSHOT");
         global.requireOnlyOwned(target,display,currentRoot.id,current.id);
         requireNormalFresh();
+        if(returnedLeafRetirementRead!=null)returnedLeafRetirementRead.discarded(this,"same_owned_empty_taskinfo");
         throw new ReturnedEmptyLeafPending();
     }
     /** Observation only after this owner's original leaf-removal call returned.
@@ -1121,19 +1220,21 @@ public final class ProfileOwnedTask {
         need(roots.size()==1,"PROFILE_RETIRE_READ_ROOT_MISSING");
         BackgroundOwnedSingleTask.Task currentRoot=roots.get(0);requireRootIdentity(currentRoot);
         List<BackgroundOwnedSingleTask.Task> children=checked(platform.children(root.token));
-        if(children.isEmpty()&&normalCleanupPhase!=null){
+        if(children.isEmpty()&&(normalCleanupPhase!=null||returnedLeafRetirementRead!=null)){
             // The earlier global snapshot may precede asynchronous leaf disappearance.
-            // Discard this mixed sample; only the original phase permits another read.
-            normalCleanupPhase.requireReturnedLeafRead(this);
+            // Discard the whole sample only after this object's actual returned call.
+            if(normalCleanupPhase!=null)normalCleanupPhase.requireReturnedLeafRead(this);
+            else returnedLeafRetirementRead.requireReturnedRead(this);
             requireRoot(currentRoot,true);
             global.requireOnlyOwned(target,display,currentRoot.id,leaf.id);
             requireNormalFresh();
+            if(returnedLeafRetirementRead!=null)returnedLeafRetirementRead.discarded(this,"global_leaf_precedes_empty_children");
             throw new ReturnedEmptyLeafPending();
         }
         need(children.size()==1,"PROFILE_RETIRE_READ_LEAF_MISSING");
         BackgroundOwnedSingleTask.Task currentLeaf=children.get(0);
         need(sameTask(leaf,currentLeaf),"PROFILE_LEAF_TOKEN_CHANGED");
-        if(normalCleanupPhase!=null&&emptyRetirementLeaf(currentLeaf))
+        if((normalCleanupPhase!=null||returnedLeafRetirementRead!=null)&&emptyRetirementLeaf(currentLeaf))
             awaitReturnedEmptyLeaf(currentRoot,currentLeaf,global);
         ProfilePermissionTransient.Proof permission=permissionForOwnedPair(currentRoot,currentLeaf,global);
         if(permission==null){requireRoot(currentRoot,true);requireLeaf(currentLeaf,global);}
@@ -1183,9 +1284,14 @@ public final class ProfileOwnedTask {
     interface PublicInitializationRead<T>{T read()throws Exception;}
     synchronized <T> T readPublicInitializationWithChainRetry(ProfileTarget expected,int expectedDisplay,
             PublicInitializationRead<T> read,long deadline)throws Exception{
+        return readPublicInitializationWithChainRetry(expected,expectedDisplay,read,deadline,false);
+    }
+    synchronized <T> T readPublicInitializationWithChainRetry(ProfileTarget expected,int expectedDisplay,
+            PublicInitializationRead<T> read,long deadline,boolean permissionExitRetryAllowed)throws Exception{
         need(publicHistory!=null&&read!=null&&target.same(expected)&&display==expectedDisplay&&display>1
                 &&prepared&&dispatchMarked&&startAccepted&&!retiring&&!identityUnknown&&root!=null&&leaf!=null
-                &&initializationChainRetry==null&&!initializationRecentProbe,"PROFILE_INITIALIZATION_LIVE_OWNER_REQUIRED");
+                &&initializationChainRetry==null&&initializationPermissionRetry==null&&!initializationRecentProbe,
+                "PROFILE_INITIALIZATION_LIVE_OWNER_REQUIRED");
         platform.guard();actual(true);need(platform.now()<deadline,"PROFILE_PERMISSION_READ_DEADLINE");
         try{return read.read();}
         catch(PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged changed){
@@ -1211,6 +1317,29 @@ public final class ProfileOwnedTask {
                     recordInitializationChainRead(changed,observed,deadline,"REPLACEMENT_REFUSED",false);
                 initializationChainRetry=null;
             }
+        }catch(ProfilePermissionTransient.ReadChanged changed){
+            if(!permissionExitRetryAllowed)throw changed;
+            // Only the broker's existing APP_READY prepare_state gate opts in.
+            // The reader completed its final topology/clock guards before this
+            // typed signal; none of its raw observations may be reused.
+            ProfilePermissionTransient.ReadChanged pinned=changed.readyConfirmationExit(target);
+            requireRootIdentity(pinned.exitedRoot);requireRootIdentity(pinned.root);
+            need(leaf!=null&&sameTask(leaf,pinned.exitedLeaf)&&sameTask(leaf,pinned.leaf)
+                    &&pinned.exitedLeaf.uid==target.fullUid&&pinned.leaf.uid==target.fullUid,
+                    "PROFILE_PERMISSION_LEAF_CHANGED_DURING_READ");
+            need(!initializationRecentResampleUsed,"PROFILE_INITIALIZATION_RESAMPLE_EXHAUSTED");
+            initializationRecentResampleUsed=true;initializationPermissionRetry=pinned;
+            try{
+                platform.guard();actual(true);long now=platform.now();
+                need(now<deadline&&deadline-now>20,"PROFILE_PERMISSION_READ_DEADLINE");
+                platform.pause();platform.guard();actual(true);
+                need(platform.now()>=now&&platform.now()<deadline,"PROFILE_PERMISSION_READ_DEADLINE");
+                // The callback starts a new complete framework/windows/recents
+                // read. There is no catch or second retry around this call.
+                T result=read.read();
+                platform.guard();actual(true);need(platform.now()<deadline,"PROFILE_PERMISSION_READ_DEADLINE");
+                return result;
+            }finally{initializationPermissionRetry=null;}
         }
     }
     private void requireInitializationChainPair(PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged changed,
@@ -1260,6 +1389,9 @@ public final class ProfileOwnedTask {
         BackgroundOwnedSingleTask.Task currentLeaf=children.get(0);
         need(sameTask(leaf,currentLeaf)&&leaf.uid==currentLeaf.uid,"PROFILE_LEAF_TOKEN_CHANGED");
         if(initializationChainRetry!=null)requireInitializationChainPair(initializationChainRetry,currentRoot,currentLeaf);
+        if(initializationPermissionRetry!=null){
+            initializationPermissionRetry.requireRoot(currentRoot);initializationPermissionRetry.requireLeaf(currentLeaf);
+        }
         ProfilePermissionTransient.Proof permission=permissionForOwnedPair(currentRoot,currentLeaf,global);
         if(permission==null){requireRoot(currentRoot,true);requireLeaf(currentLeaf,global);}
         global.requireOnlyOwned(target,display,currentRoot.id,currentLeaf.id);

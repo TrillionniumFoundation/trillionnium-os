@@ -1,0 +1,37 @@
+{
+  "android_ports": [],
+  "business_qualified": false,
+  "classes": [
+    {
+      "bytes": 25670,
+      "path": "org/trillionnium/hepta/local/NativeFrameReplay.class",
+      "sha256": "ba1331724d344d8d64470bab30445ca2c4fa2922769a31de916655208c4fc8b2"
+    }
+  ],
+  "exit_code": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "production_classes_overlaid": false,
+  "schema": "hepta.actual118.native-frame-provider-compile.v1",
+  "sdk_sha256": "fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92",
+  "source_inputs": {
+    "NativeFrameReplay.java": {
+      "bytes": 20494,
+      "sha256": "48376e367a9c351d67b030a5efc339c75bc933dc812a8cca226f05ef8addc49b"
+    },
+    "three_app118.py": {
+      "bytes": 16934,
+      "sha256": "f0e8708157ed425fae8891e5a1ebe0568346702729fb63372af20856f2554fcd"
+    }
+  },
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r1/javac.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r1/javac.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
