@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.actual118.three-literal-owners.v1",
+  "phone_operations": 0,
+  "source": "mobile_models requested literal owners",
+  "tasks": [
+    {
+      "name": "ctrip",
+      "path": "/workspace/scratch/e57dd0181fd1/inference-smoke-review/three-app-goals118-r1/tasks/ctrip.txt",
+      "bytes": 152,
+      "sha256": "70133732b5b0093fb3e9b27489c3205e3fc98ddfcba6447c510f9791b27be48e",
+      "trailing_newline": false,
+      "owner": "在携程查询2026-12-05北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。"
+    },
+    {
+      "name": "xiaomi",
+      "path": "/workspace/scratch/e57dd0181fd1/inference-smoke-review/three-app-goals118-r1/tasks/xiaomi.txt",
+      "bytes": 164,
+      "sha256": "02a09d514d3ba58edd2bd2997bfa3ee0aaa6fd910179bffe6703b338d085684e",
+      "trailing_newline": false,
+      "owner": "在小米商城准备购买1台AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单、不支付。"
+    },
+    {
+      "name": "notes",
+      "path": "/workspace/scratch/e57dd0181fd1/inference-smoke-review/three-app-goals118-r1/tasks/notes.txt",
+      "bytes": 156,
+      "sha256": "e0531e59f52a499933c22da3250a60fdc0f7ac6713b74f70bc92ce67abf01b1b",
+      "trailing_newline": false,
+      "owner": "在工作资料里的 Moto 笔记新建并保存一条笔记，正文为“HEPTA118 本地验收 20261203 R1”，从笔记列表重新打开核对正文。"
+    }
+  ]
+}
