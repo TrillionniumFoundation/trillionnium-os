@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.public-dependency119.recovery-publication.v1",
+  "job_id": "1a23cb787a1-e37d-5caa",
+  "state": "succeeded",
+  "exit_code": 0,
+  "output_complete": true,
+  "output_durable": true,
+  "stderr_bytes": 0,
+  "result": {
+    "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/RESULT.json",
+    "bytes": 4591,
+    "sha256": "a61817a480b2a43d04b7aa660ac3dcc7acb57c8f67b76f1cfb65364e79b560d6"
+  },
+  "original_unlaunched_job": {
+    "job_id": "1a23cb5ecf9-e37d-5c8c",
+    "original_request_preserved": true,
+    "remote_job_directory_missing_observed": true,
+    "system_and_user_units_not_found": true,
+    "main_pid_zero": true,
+    "new_execution_refuses_if_old_job_directory_or_old_output_exists": true
+  },
+  "source_distribution_hosts": [
+    "repo.maven.apache.org",
+    "dl.google.com"
+  ],
+  "recovered_public_components": 5,
+  "all_original_full_file_sha256_equal": true,
+  "full_runtime_package_reconstructed": false,
+  "opencv_projection_reconstructed": false,
+  "phone_operations": 0,
+  "business_qualified": false
+}
