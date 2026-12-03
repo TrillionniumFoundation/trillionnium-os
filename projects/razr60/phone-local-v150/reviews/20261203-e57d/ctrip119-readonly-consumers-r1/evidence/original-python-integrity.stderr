@@ -1,0 +1,35 @@
+test_changed_original (__main__.ArchiveMembership.test_changed_original) ... ok
+test_different_source (__main__.ArchiveMembership.test_different_source) ... ok
+test_directory_membership_differs (__main__.ArchiveMembership.test_directory_membership_differs) ... ok
+test_duplicate_original (__main__.ArchiveMembership.test_duplicate_original) ... ok
+test_extra_original (__main__.ArchiveMembership.test_extra_original) ... ok
+test_missing_original (__main__.ArchiveMembership.test_missing_original) ... ok
+test_original_membership (__main__.ArchiveMembership.test_original_membership) ... ok
+test_owner_changed (__main__.ArchiveMembership.test_owner_changed) ... ok
+test_physical_input_claim (__main__.ArchiveMembership.test_physical_input_claim) ... ok
+test_wrong_user (__main__.ArchiveMembership.test_wrong_user) ... ok
+test_ambiguous_anchor (__main__.DateEvidence.test_ambiguous_anchor) ... ok
+test_anchor_too_far_from_actual_query (__main__.DateEvidence.test_anchor_too_far_from_actual_query) ... ok
+test_form_cannot_supply_its_own_year (__main__.DateEvidence.test_form_cannot_supply_its_own_year) ... ok
+test_form_year_from_calendar (__main__.DateEvidence.test_form_year_from_calendar) ... ok
+test_leap_date (__main__.DateEvidence.test_leap_date) ... ok
+test_missing_anchor (__main__.DateEvidence.test_missing_anchor) ... ok
+test_noncanonical_short_day (__main__.DateEvidence.test_noncanonical_short_day) ... ok
+test_nonconsecutive (__main__.DateEvidence.test_nonconsecutive) ... ok
+test_prior_year_does_not_become_owner_year (__main__.DateEvidence.test_prior_year_does_not_become_owner_year) ... ok
+test_relative_role_not_day (__main__.DateEvidence.test_relative_role_not_day) ... ok
+test_role_selected_claim_refused (__main__.DateEvidence.test_role_selected_claim_refused) ... ok
+test_same_proved_query_year (__main__.DateEvidence.test_same_proved_query_year) ... ok
+test_year_boundary (__main__.DateEvidence.test_year_boundary) ... ok
+test_boolean_not_integer (__main__.OriginalIntegrity.test_boolean_not_integer) ... ok
+test_duplicate_key (__main__.OriginalIntegrity.test_duplicate_key) ... ok
+test_float_not_integer (__main__.OriginalIntegrity.test_float_not_integer) ... ok
+test_hardlink_and_symlink (__main__.OriginalIntegrity.test_hardlink_and_symlink) ... ok
+test_invalid_utf8 (__main__.OriginalIntegrity.test_invalid_utf8) ... ok
+test_native_fingerprint_known_encoding (__main__.OriginalIntegrity.test_native_fingerprint_known_encoding) ... ok
+test_nonfinite_number (__main__.OriginalIntegrity.test_nonfinite_number) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.006s
+
+OK

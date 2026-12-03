@@ -1,0 +1,184 @@
+{
+  "actual_archive_consumed": false,
+  "business_qualified": false,
+  "compile_result": {
+    "bytes": 17217,
+    "path": "/home/qq/hepta-ctrip-readonly-consumers119-e57dd0181fd1-20261203-r1/RESULT.json",
+    "sha256": "6dba257abc789467045ed968f5f5acf04c8be8db9d82688a3929e04127ccb83e"
+  },
+  "files": [
+    {
+      "bytes": 13958,
+      "path": "CtripHistoryFacts.java",
+      "sha256": "54eaa7666c6a7403756bbdb4a51225b64ea386197cca3c23c3f684c75f189209"
+    },
+    {
+      "bytes": 1414,
+      "path": "CtripHistoryFactsLinkHostTest.java",
+      "sha256": "d1ebf6ada06dc187677d5b8730c9369f417da68d7d64e08f3f4b6128991fd487"
+    },
+    {
+      "bytes": 64541,
+      "path": "CtripHistoryReplay.py",
+      "sha256": "d4cbb9ac55f5561512c13dd31a6db163dbdd35bca82462b187f5fee34bd22953"
+    },
+    {
+      "bytes": 27431,
+      "path": "NativeFrameReplay.java",
+      "sha256": "1a357a7658eb9f9cb4cac9058d83fd5413d27492346ec662622dd6596a5fff85"
+    },
+    {
+      "bytes": 6148,
+      "path": "PublicationArtifactHostTest.java",
+      "sha256": "268e9a91b33717579ebd6840469b534b7d80ac9776619cf9944a2d24d62b24f3"
+    },
+    {
+      "bytes": 17217,
+      "path": "RESULT.json",
+      "sha256": "6dba257abc789467045ed968f5f5acf04c8be8db9d82688a3929e04127ccb83e"
+    },
+    {
+      "bytes": 3036,
+      "path": "RUN-ARGV.json",
+      "sha256": "d2461bb6ada1e1c5d80a227541b7ee770c54df184b9336688d95bdd83494ab24"
+    },
+    {
+      "bytes": 5386,
+      "path": "RetainedFrameSourceHostTest.java",
+      "sha256": "457a093decdd27fccded59ed90e33909ff7675d3a5f6c0b9790a30a9fed17339"
+    },
+    {
+      "bytes": 45024,
+      "path": "SOURCE-BUNDLE.zip",
+      "sha256": "74bd16eb399a019f3a41e604747718c7480da3aab43b3154029be990863e54f1"
+    },
+    {
+      "bytes": 12708,
+      "path": "SOURCE-DERIVATION.json",
+      "sha256": "752442249cd4791ddbae5e6cca2ebb84ed65e9759e9853d30104baa2535d8f80"
+    },
+    {
+      "bytes": 15230,
+      "path": "VlmReceiptReplay.java",
+      "sha256": "705d89f5ce25cc71391b008cd5228fa08c1ba288f6f273441f3a7857f7290697"
+    },
+    {
+      "bytes": 0,
+      "path": "actual-sdk-link.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 214,
+      "path": "actual-sdk-link.stdout",
+      "sha256": "9308c5085de0b52a1353e1ab920430cbbd1e1763522181540ea045ea34aeee66"
+    },
+    {
+      "bytes": 11040,
+      "path": "build_host119.py",
+      "sha256": "1ef90e79ec8a1562554c6eaf11be000907cdbb809ef9a924c4ce7157f2fe3a3b"
+    },
+    {
+      "bytes": 17425,
+      "path": "classes/org/trillionnium/hepta/local/CtripHistoryFacts.class",
+      "sha256": "f558b68920fa8106b7b662805a5925ee18b7d36318f2643bab38ecd86932d930"
+    },
+    {
+      "bytes": 2673,
+      "path": "classes/org/trillionnium/hepta/local/CtripHistoryFactsLinkHostTest.class",
+      "sha256": "bc2a9f0dea8777775f6f3e27cc26c514a24e715789b65ed37fe159b9a4babe3c"
+    },
+    {
+      "bytes": 31035,
+      "path": "classes/org/trillionnium/hepta/local/NativeFrameReplay.class",
+      "sha256": "c1d9eb9f8fed7ebe5d0f92ff251221c958bb9edbb88d50303024389df8c7c9b9"
+    },
+    {
+      "bytes": 3903,
+      "path": "classes/org/trillionnium/hepta/local/PublicationArtifactHostTest$F.class",
+      "sha256": "54c2ba78395db93dbb9ba39e2bb31459e76248c526f0e616231ae1c6c124ed5e"
+    },
+    {
+      "bytes": 500,
+      "path": "classes/org/trillionnium/hepta/local/PublicationArtifactHostTest$Mutation.class",
+      "sha256": "7d290a9efde6647ea20df4d2346835c9f20ffdf245948e308279ac9de4087ca3"
+    },
+    {
+      "bytes": 7551,
+      "path": "classes/org/trillionnium/hepta/local/PublicationArtifactHostTest.class",
+      "sha256": "52966d3307535d72fd8083a36eaf016b2e4c82b25cb81016644b602b66ab1bb3"
+    },
+    {
+      "bytes": 492,
+      "path": "classes/org/trillionnium/hepta/local/RetainedFrameSourceHostTest$Case.class",
+      "sha256": "9a6c86b3e3e6ac17f606af5c18d723ad34f233e37c98e3cf76eb79423f612167"
+    },
+    {
+      "bytes": 4875,
+      "path": "classes/org/trillionnium/hepta/local/RetainedFrameSourceHostTest$F.class",
+      "sha256": "19ed7ca33b718086a5b4b87ba36c7d0efe7bd4100fca013df3fd2fdfbfa91dac"
+    },
+    {
+      "bytes": 6895,
+      "path": "classes/org/trillionnium/hepta/local/RetainedFrameSourceHostTest.class",
+      "sha256": "5899094e88e4eb8de1e047bd04845eb2178e5c51237e704fea5636cf867de7ef"
+    },
+    {
+      "bytes": 18555,
+      "path": "classes/org/trillionnium/hepta/local/VlmReceiptReplay.class",
+      "sha256": "bd1c8fbfd66fd651f716021c08ac33d1a24050e6a8aaf9d11d1217f96b768372"
+    },
+    {
+      "bytes": 0,
+      "path": "compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-C-descriptor.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 234,
+      "path": "original-C-descriptor.stdout",
+      "sha256": "994d41758ce25685f1e66d31b3a38b4c7696ebaa89df76f0899f9835bbc2b0d6"
+    },
+    {
+      "bytes": 0,
+      "path": "original-frame-source-paths.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 239,
+      "path": "original-frame-source-paths.stdout",
+      "sha256": "bb228faea83c1c765265f0297e057d13e31ba70f11c9fe5ad49c589a065bad28"
+    },
+    {
+      "bytes": 2636,
+      "path": "original-python-integrity.stderr",
+      "sha256": "ab37313ed70b35b5f503014edb7b7671d6fd400d00231dfa339ecce976b07190"
+    },
+    {
+      "bytes": 0,
+      "path": "original-python-integrity.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8747,
+      "path": "test_history_integrity.py",
+      "sha256": "1364aa19442516e2f9ee567d19331177d51b0fd084e5245d9c25ea68ee9a042e"
+    }
+  ],
+  "passed": true,
+  "phone_operations": 0,
+  "run_argv": {
+    "bytes": 3036,
+    "path": "/home/qq/hepta-ctrip-readonly-consumers119-e57dd0181fd1-20261203-r1/RUN-ARGV.json",
+    "sha256": "d2461bb6ada1e1c5d80a227541b7ee770c54df184b9336688d95bdd83494ab24"
+  },
+  "schema": "hepta.actual119.ctrip-readonly-consumer-freeze.v1"
+}
