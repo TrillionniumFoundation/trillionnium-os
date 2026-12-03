@@ -1,0 +1,180 @@
+{
+  "candidate119": {
+    "bytes": 45481774,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/diagnostic119-r1/hepta-local-0.119.0-diagnostic.apk",
+    "sha256": "8923784fc2b5d54a418673babfe83b428629b92270a57c8c8e400089a529525b"
+  },
+  "changed_count": 0,
+  "full_bytes_compared": true,
+  "member_count": 32,
+  "members": [
+    {
+      "bytes": 6408488,
+      "path": "lib/arm64-v8a/libMNN.so",
+      "sha256": "5019009bfc9b209afeb89d23db0f1c52985cc1111e3364a448f7c7ed7a4c457d"
+    },
+    {
+      "bytes": 9236352,
+      "path": "lib/arm64-v8a/libc++_shared.so",
+      "sha256": "77a34d3f03b17709f3f6473f37cb7795314e51fa3e5e652b5c37d53cfd05c754"
+    },
+    {
+      "bytes": 19681664,
+      "path": "lib/arm64-v8a/libgeniex.so",
+      "sha256": "1652df8156ed62d3a53925a95011d396f43fba73f1be1af1e037798d680e3c78"
+    },
+    {
+      "bytes": 472368,
+      "path": "lib/arm64-v8a/libgeniex_plugin_llama_cpp.so",
+      "sha256": "7d93516eea9527c6bc30951344d341b9da1159e8ea1cb39dd2c3818061bf3a29"
+    },
+    {
+      "bytes": 3578280,
+      "path": "lib/arm64-v8a/libggml-base.so",
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"
+    },
+    {
+      "bytes": 954144,
+      "path": "lib/arm64-v8a/libggml-cpu.so",
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"
+    },
+    {
+      "bytes": 5106816,
+      "path": "lib/arm64-v8a/libggml-hexagon.so",
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"
+    },
+    {
+      "bytes": 985960,
+      "path": "lib/arm64-v8a/libggml-htp-v79.so",
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"
+    },
+    {
+      "bytes": 8582528,
+      "path": "lib/arm64-v8a/libggml-opencl.so",
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"
+    },
+    {
+      "bytes": 41120,
+      "path": "lib/arm64-v8a/libggml.so",
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"
+    },
+    {
+      "bytes": 81896,
+      "path": "lib/arm64-v8a/libhepta_local_runner.so",
+      "sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959"
+    },
+    {
+      "bytes": 153952,
+      "path": "lib/arm64-v8a/libhepta_local_vlm_runner.so",
+      "sha256": "1a162e0ee3d9e9d4765bb90659c7961f19609e38e6a8b1a0c09a85cdaea987e0"
+    },
+    {
+      "bytes": 1243472,
+      "path": "lib/arm64-v8a/libhepta_mobi047_runner.so",
+      "sha256": "deda9bfde8c17fc002f9b0b4b4174dd89d66bde8e8dfee1772faa38ec8ca922b"
+    },
+    {
+      "bytes": 2186768,
+      "path": "lib/arm64-v8a/libhepta_mobimind_runner.so",
+      "sha256": "b3899c03f88070e0042132dc9f17d81437d2b018c3406598f97939fc52ff9020"
+    },
+    {
+      "bytes": 58208,
+      "path": "lib/arm64-v8a/libhepta_ui_venus_runner.so",
+      "sha256": "240c10cd428e72cb7361c1d022734327748eacdbaf070951d7f7d688136dd95c"
+    },
+    {
+      "bytes": 6403792,
+      "path": "lib/arm64-v8a/libllama-common.so",
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"
+    },
+    {
+      "bytes": 5904288,
+      "path": "lib/arm64-v8a/libllama.so",
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"
+    },
+    {
+      "bytes": 1170640,
+      "path": "lib/arm64-v8a/libm047-base.so",
+      "sha256": "1073917a4316c197082ff337801e9fdc12248ef3439ef9b321d9afff9173b602"
+    },
+    {
+      "bytes": 1456504,
+      "path": "lib/arm64-v8a/libm047-cpu.so",
+      "sha256": "13e5793be8d7f80f17bbdd082542a8120e69c11508556483d70c90212159c184"
+    },
+    {
+      "bytes": 1145440,
+      "path": "lib/arm64-v8a/libm047-hexagon.so",
+      "sha256": "12ad4307f8e5c9c1a18f24211512bd4d76307158ba4b5fcfda27d8fc4d06e402"
+    },
+    {
+      "bytes": 1003560,
+      "path": "lib/arm64-v8a/libm047-htp-v79.so",
+      "sha256": "d3c8ca11f3ad901d68135b857fe70ba2f7e1edd2d3b863e027c1f2ebda6f32dd"
+    },
+    {
+      "bytes": 59096,
+      "path": "lib/arm64-v8a/libm047.so",
+      "sha256": "c6949c1c16b9eb6b6bbd054f9ca3800e792588489339498cd6634ef141143d9e"
+    },
+    {
+      "bytes": 3669992,
+      "path": "lib/arm64-v8a/libm047a-common.so",
+      "sha256": "02d7bc2e3d170211737a8d639c5452cd2bbcb179cb7d77313b6bc1059a723ab0"
+    },
+    {
+      "bytes": 3081496,
+      "path": "lib/arm64-v8a/libm047a.so",
+      "sha256": "e7e40e4297a77d35df3e028c600244222e2239339546e70aa0672ac41c97e6de"
+    },
+    {
+      "bytes": 1235528,
+      "path": "lib/arm64-v8a/libm04o.so",
+      "sha256": "9981750b47c0e5a89294b3497f65a266e059c327d6bb22723db122e10cbce2bd"
+    },
+    {
+      "bytes": 966000,
+      "path": "lib/arm64-v8a/libm04t.so",
+      "sha256": "87f0f3f2282bff33c521b3252522d9f698e5ea5251573eff94f5cb298ec11680"
+    },
+    {
+      "bytes": 961440,
+      "path": "lib/arm64-v8a/libm47.so",
+      "sha256": "4d8dad03b065b4470ab83c7b62e24f0995523b9ca2fbc98e8b0bc4be9773537b"
+    },
+    {
+      "bytes": 1871104,
+      "path": "lib/arm64-v8a/libmtmd.so",
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"
+    },
+    {
+      "bytes": 1234864,
+      "path": "lib/arm64-v8a/libomp.so",
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"
+    },
+    {
+      "bytes": 17908496,
+      "path": "lib/arm64-v8a/libonnxruntime.so",
+      "sha256": "11ef853b751532dc827bd7799f557f9495e2ee7523b9b355753fc0344576bd5e"
+    },
+    {
+      "bytes": 100632,
+      "path": "lib/arm64-v8a/libonnxruntime4j_jni.so",
+      "sha256": "f657216254a2f88fcbd89c5e73a2f7ae5a8145d092f8700951aedba8e4a60ef2"
+    },
+    {
+      "bytes": 6448864,
+      "path": "lib/arm64-v8a/libopencv_java4.so",
+      "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
+    }
+  ],
+  "original118": {
+    "bytes": 45465388,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1/hepta-local-0.118.0-diagnostic.apk",
+    "sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.actual118-to119.native-full-byte-comparison.v1"
+}

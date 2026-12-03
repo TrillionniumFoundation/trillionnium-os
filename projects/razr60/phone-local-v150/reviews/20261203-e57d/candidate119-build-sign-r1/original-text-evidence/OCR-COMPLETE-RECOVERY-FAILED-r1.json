@@ -1,0 +1,1066 @@
+{
+  "dex_decompiled": false,
+  "dex_used_as_jar": false,
+  "error": "RuntimeError: bounded unchanged-byte projection did not reproduce the exact original JAR SHA256",
+  "java_classes_recompiled": false,
+  "original118_class_inventory": {
+    "bytes": 458097,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/SDK-CLASS-INVENTORY.json",
+    "sha256": "66b51198c0b3913bad54c3397b520dde31fcf3f32064d196490d44d218c8a05f"
+  },
+  "original_runtime_path_recreated": false,
+  "original_upstream_classes": {
+    "bytes": 391205,
+    "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/upstream/opencv-4.5.3-classes.jar",
+    "sha256": "37dcd6750d7fdcf6ff51b4ac33bf328df7e5614336a5147150022ccb3ea0fa7c"
+  },
+  "package_root": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package",
+  "passed": false,
+  "phone_operations": 0,
+  "projection_attempts": [
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "peer_metadata",
+      "order": "sorted",
+      "sha256": "dfbf8d29b1f72f3c15721fa97c9b77b9d8c30b4a6170fa6f5c850a9c56cbc99a"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "peer_metadata",
+      "order": "sorted",
+      "sha256": "d6663bc6c83e9c395070ae136649f6387034c6196242e29baca5169161291285"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "peer_metadata",
+      "order": "sorted",
+      "sha256": "d596638e16f0807ef3d83b13ace9188fefcbb320ae8ccd6d037f494fc0b0436f"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "peer_metadata",
+      "order": "sorted",
+      "sha256": "c2a4f8c45cfdeb4299f084274effbc98131e8221b6e587101947376713ea5b3a"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "peer_metadata",
+      "order": "sorted",
+      "sha256": "ddd85332b8fff7111ec7c984551f63da04b5013b1dc80c17af2a442486cb50b1"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "peer_metadata",
+      "order": "sorted",
+      "sha256": "27a01557a156868309cf534548f43ebe9863aa32a0287899eec030bad658696c"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "peer_metadata",
+      "order": "sorted",
+      "sha256": "b2203f7effd2e94711b62e0d528740bd15dc87f5d3fdbfa559df388a69fa8590"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "peer_metadata",
+      "order": "sorted",
+      "sha256": "10dcecad1ec5fb9a966d4d81cf4e0b37d67cc036615c0a8b71e4ce0cfa295985"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "peer_metadata",
+      "order": "sorted",
+      "sha256": "4eb0c29c6715d9e8516ea01567669a07861887810af6ffe1a75314ccd3604f0c"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "upstream_metadata",
+      "order": "sorted",
+      "sha256": "38f6ee4c5fb68260ea64865e5995aed5fe775093f11b6e9d960c79338439cfea"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "upstream_metadata",
+      "order": "sorted",
+      "sha256": "73503b50f8e5c73d5c014750440fae202af8129ea6d58a27c6b70f513ff2b609"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "upstream_metadata",
+      "order": "sorted",
+      "sha256": "2504ff6198bb1034fd1cf9571736cfd0d537a6e5019ea6e64071f975d13f5c00"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "upstream_metadata",
+      "order": "sorted",
+      "sha256": "e91203f92976663e5d71226015f6475eb57227ea27099df17940acd9c31a8ef3"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "upstream_metadata",
+      "order": "sorted",
+      "sha256": "cd5e38b1f20fe2c4c732e6ed021befea112582dd95607baebd510004ec965710"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "upstream_metadata",
+      "order": "sorted",
+      "sha256": "18bcd5a47734912056fce72bbc83eaa1452f0491ec27bead9c5365aad2b0cd22"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "upstream_metadata",
+      "order": "sorted",
+      "sha256": "69d1430f17ccde70d88ee69dff6175fe4ae8e360eb8b360144d6e05df9e09cc7"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "upstream_metadata",
+      "order": "sorted",
+      "sha256": "26700ae57d95d0a215229cd5ca161162a9a2fd61af5055fc44179b1a2ae7d338"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "upstream_metadata",
+      "order": "sorted",
+      "sha256": "ae07cd936b15c8e170fd89b1f371b9ca23bd287d5e9e39e307d0a16f37fa2a5c"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonical600",
+      "order": "sorted",
+      "sha256": "bd7754e8cb2729b391d9b9f55889cef2b40cbbef3287e73226dab8a9640cb048"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonical600",
+      "order": "sorted",
+      "sha256": "3ab987369423b501d3ffb30d5a82fa4fc6a444ee8c055b74c7d5b980683c0f03"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonical600",
+      "order": "sorted",
+      "sha256": "321190f258c1ac6dd42eaeb3bed80ab76f6ce1664d58af7b938d843e575057ab"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonical600",
+      "order": "sorted",
+      "sha256": "92f88499c33174145a431200a3632e541ce61d0e7efa2de31c312b3e85b49e2f"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonical600",
+      "order": "sorted",
+      "sha256": "c982c04d1fd1c94c5e0bd653cfbcc10d48592881d410841ead5188432f032d5e"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonical600",
+      "order": "sorted",
+      "sha256": "025c59fae36d1cd065a8f668bbba6b346e8335157f911594792891f9c2ac235a"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonical600",
+      "order": "sorted",
+      "sha256": "7fd7d4d5fb3bbc70af115237c6dca874ced02175b568a9491219e8678da28dd7"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonical600",
+      "order": "sorted",
+      "sha256": "b66d4a478e08e72f47813a60b7b5eddf6f6fc562527ef6127b27a68f265bbd34"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonical600",
+      "order": "sorted",
+      "sha256": "d2493e03a7b15d25c45ee7de4de3c5023fa797aa9239f43ddf66a994de14b0b1"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonical644",
+      "order": "sorted",
+      "sha256": "37466cb91657b92b130a055252fbc00b3bcf567e3e070d8cf82ccfa0d3bc9531"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonical644",
+      "order": "sorted",
+      "sha256": "bf2c34b83aa95dffef746fb37c704e03679ba25dfa538b8d6460c306e9781083"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonical644",
+      "order": "sorted",
+      "sha256": "48e8e55249ff18e3884fb65d5610feeec085c4cabfcb74664e7b8d484f593908"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonical644",
+      "order": "sorted",
+      "sha256": "f523dad159d4d5d2b7bd185b2a80e066a932abd7561ce99cdface8168bfaf893"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonical644",
+      "order": "sorted",
+      "sha256": "12e1f8327fa2a78af20b1bc233998cbbb76a89989219bcbb3b2de3c92835e211"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonical644",
+      "order": "sorted",
+      "sha256": "b3d9451ac456c434c331a2f71f741560f1389c44e7704a831b2fd0a98c294161"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonical644",
+      "order": "sorted",
+      "sha256": "7e73a43c2ee756345c8684dac4a5d1aaf0d42c52906edab4028d9141106da520"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonical644",
+      "order": "sorted",
+      "sha256": "b2f60b01b51992030530f0009cb53951c7aa63a8e44244bd5a337f9eabefea6f"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonical644",
+      "order": "sorted",
+      "sha256": "6142d9cd246080afb1a5d869051e10df185c75bf21b4c26ce3456355c4a8653e"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonicalfile600",
+      "order": "sorted",
+      "sha256": "bbda6348336016e028bab06f826d994a6316962a8864654c6e53bac756e3f4aa"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonicalfile600",
+      "order": "sorted",
+      "sha256": "188d242dd77504e5ede09ca4d039e8a0c79eff94114f0fb24b0fe0b84a83205a"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonicalfile600",
+      "order": "sorted",
+      "sha256": "fccad8ae415cb77e1a56f5fb9cc5cfc6adda7a1287a13ebe3022d6bacb97f472"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonicalfile600",
+      "order": "sorted",
+      "sha256": "9dadd2ea81b577dc1b9c332f962aba04e59e5aef8a258dc0882853b691e50675"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonicalfile600",
+      "order": "sorted",
+      "sha256": "3d120f0d7a18284033bd18fadc58f42f3be2184243b0cbac46b49aca6b954b58"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonicalfile600",
+      "order": "sorted",
+      "sha256": "f06610004f48b10edf4a729e46dcccbe9931bd7bc43cb42c100f2e66acde47b7"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonicalfile600",
+      "order": "sorted",
+      "sha256": "095d800054c6a2d78c1090798fe292376d2821a49aa9223443d66e11f75491d4"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonicalfile600",
+      "order": "sorted",
+      "sha256": "b5b6e9ffd2aa1155913b05f5def823ce7ff64eb4e53ec5c6cf88a6ef2ff7868f"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonicalfile600",
+      "order": "sorted",
+      "sha256": "a596d8c3551f185b66d5c7d863df33acc590fdabe78e29c13cca30964202d1e8"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonicalfile644",
+      "order": "sorted",
+      "sha256": "dfbf8d29b1f72f3c15721fa97c9b77b9d8c30b4a6170fa6f5c850a9c56cbc99a"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonicalfile644",
+      "order": "sorted",
+      "sha256": "d6663bc6c83e9c395070ae136649f6387034c6196242e29baca5169161291285"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonicalfile644",
+      "order": "sorted",
+      "sha256": "d596638e16f0807ef3d83b13ace9188fefcbb320ae8ccd6d037f494fc0b0436f"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonicalfile644",
+      "order": "sorted",
+      "sha256": "c2a4f8c45cfdeb4299f084274effbc98131e8221b6e587101947376713ea5b3a"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonicalfile644",
+      "order": "sorted",
+      "sha256": "ddd85332b8fff7111ec7c984551f63da04b5013b1dc80c17af2a442486cb50b1"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonicalfile644",
+      "order": "sorted",
+      "sha256": "27a01557a156868309cf534548f43ebe9863aa32a0287899eec030bad658696c"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonicalfile644",
+      "order": "sorted",
+      "sha256": "b2203f7effd2e94711b62e0d528740bd15dc87f5d3fdbfa559df388a69fa8590"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonicalfile644",
+      "order": "sorted",
+      "sha256": "10dcecad1ec5fb9a966d4d81cf4e0b37d67cc036615c0a8b71e4ce0cfa295985"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonicalfile644",
+      "order": "sorted",
+      "sha256": "4eb0c29c6715d9e8516ea01567669a07861887810af6ffe1a75314ccd3604f0c"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonicaldefault",
+      "order": "sorted",
+      "sha256": "bd7754e8cb2729b391d9b9f55889cef2b40cbbef3287e73226dab8a9640cb048"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonicaldefault",
+      "order": "sorted",
+      "sha256": "3ab987369423b501d3ffb30d5a82fa4fc6a444ee8c055b74c7d5b980683c0f03"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonicaldefault",
+      "order": "sorted",
+      "sha256": "321190f258c1ac6dd42eaeb3bed80ab76f6ce1664d58af7b938d843e575057ab"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonicaldefault",
+      "order": "sorted",
+      "sha256": "92f88499c33174145a431200a3632e541ce61d0e7efa2de31c312b3e85b49e2f"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonicaldefault",
+      "order": "sorted",
+      "sha256": "c982c04d1fd1c94c5e0bd653cfbcc10d48592881d410841ead5188432f032d5e"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonicaldefault",
+      "order": "sorted",
+      "sha256": "025c59fae36d1cd065a8f668bbba6b346e8335157f911594792891f9c2ac235a"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonicaldefault",
+      "order": "sorted",
+      "sha256": "7fd7d4d5fb3bbc70af115237c6dca874ced02175b568a9491219e8678da28dd7"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonicaldefault",
+      "order": "sorted",
+      "sha256": "b66d4a478e08e72f47813a60b7b5eddf6f6fc562527ef6127b27a68f265bbd34"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonicaldefault",
+      "order": "sorted",
+      "sha256": "d2493e03a7b15d25c45ee7de4de3c5023fa797aa9239f43ddf66a994de14b0b1"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "peer_metadata",
+      "order": "upstream_order",
+      "sha256": "95ec0694a282551c95228682c7019040c6ee9bbaaab759cb32cbf0c060a604a6"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "peer_metadata",
+      "order": "upstream_order",
+      "sha256": "bfa9b1e56935e08d11bbc7ee34f622e361d70ebc76359b132033fa9c56867496"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "peer_metadata",
+      "order": "upstream_order",
+      "sha256": "17d269afcb11fa7e79c49a38abd9e9cf06db10dbf4f2c9fd593fc92f4e8ab19b"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "peer_metadata",
+      "order": "upstream_order",
+      "sha256": "92e55ceb15952e32b117cc8d3801d2f501ca155a5afceb60bf746382bf435ba1"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "peer_metadata",
+      "order": "upstream_order",
+      "sha256": "6c0a9859080513edd454ee9e835c6da5b273c9f52c20323e40f9beddaae2317a"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "peer_metadata",
+      "order": "upstream_order",
+      "sha256": "fb8dc3188149c56e1861c3ac9fb5fe5061fe959321d7044a0515a03f2768a89c"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "peer_metadata",
+      "order": "upstream_order",
+      "sha256": "be7bc7ec346a0802eaa6764e2a5082c9544b0b34b8dbe3ba422cd868a6bb8a15"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "peer_metadata",
+      "order": "upstream_order",
+      "sha256": "e0db1324a8b86fdb9e07f43eeda51109f12ab2a4c31d16991c11647e6fc6e7d2"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "peer_metadata",
+      "order": "upstream_order",
+      "sha256": "8b63f2b3c221284aa2453cf39ac3162c656f67b765e95afa6121b55f18d1dd2f"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "upstream_metadata",
+      "order": "upstream_order",
+      "sha256": "82035065d3269dd25218527e7e56da41283e1405ea5e763f8b67e082eac2cd7b"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "upstream_metadata",
+      "order": "upstream_order",
+      "sha256": "07843c5fe4060418f4d5b2438349dbe9c0c20a8fe949bfee1be8f70a1b0ed273"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "upstream_metadata",
+      "order": "upstream_order",
+      "sha256": "d87dfdfe3c629a4c633730469c9835f7431359c383fea4f2155d89599f0affd3"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "upstream_metadata",
+      "order": "upstream_order",
+      "sha256": "836151e782474a897af2aae900b34c7531502d4a4ee8a068e3b5610860761b5e"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "upstream_metadata",
+      "order": "upstream_order",
+      "sha256": "a1d3399ba3a80cf1ea38861c11572fcaee745a8fe7a49f4c1133a7dff3ca248f"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "upstream_metadata",
+      "order": "upstream_order",
+      "sha256": "d1f47a36bbd956ffcd0d2f3c73bc1de3a3aa82d63844ac81e74da876d4a365f4"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "upstream_metadata",
+      "order": "upstream_order",
+      "sha256": "d5cd7300770d355921269fbe66c4e8d98ff985f44d42bc7607c99a949ba6885d"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "upstream_metadata",
+      "order": "upstream_order",
+      "sha256": "5b6c6300b0040884030ac2e601a9630323e0c7a0db509022cc533da8450033d0"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "upstream_metadata",
+      "order": "upstream_order",
+      "sha256": "af54afa41b9079bcec113e9744763ce680c51f562b4aa49b246031c99d290797"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonical600",
+      "order": "upstream_order",
+      "sha256": "8a59d5a358bb6f0eb3f8439a4e1d163c634e4ba2f7a7f82241ed63a0b5064095"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonical600",
+      "order": "upstream_order",
+      "sha256": "332e0754bdd73cfe78ff271beb7f8e578d0bbe957d978d272ae9178de8bd906f"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonical600",
+      "order": "upstream_order",
+      "sha256": "9b4e81b67d44c21023dab94c52b93b50df78b72173a0c3aa69d4e43ce1e239f8"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonical600",
+      "order": "upstream_order",
+      "sha256": "2eb1fe00cef3e9fc523f106700de99f2932350685e0b36ffd73b0ab359356f8c"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonical600",
+      "order": "upstream_order",
+      "sha256": "593b424bf1edf83bc60ca8f76412d8b820a466329149fbf0a9fc7595576d875c"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonical600",
+      "order": "upstream_order",
+      "sha256": "8f16c78ac74b2064957b036a69ccf8730f3c39791639e5431227829051f1d2c7"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonical600",
+      "order": "upstream_order",
+      "sha256": "a75b06f299572134ebbc14759cb11b40aa5c4ba693f2cf7c842e2fca895c074e"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonical600",
+      "order": "upstream_order",
+      "sha256": "9e7d91f4055d228fe8fe8010ed6a228d98744645d56e6c957eeff280a1628074"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonical600",
+      "order": "upstream_order",
+      "sha256": "4267474ad4916b3b75af831108ff306cff60762ede32a2e99ef0cde566acca91"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonical644",
+      "order": "upstream_order",
+      "sha256": "2c2250c52e7cbf521ede29b26eb253399595f2c4106ce52181cb5b953592f1a1"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonical644",
+      "order": "upstream_order",
+      "sha256": "d8229130e615e2e9f59c9bfbebf0adf415a11b253fdf1ac00291caa9eda534c3"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonical644",
+      "order": "upstream_order",
+      "sha256": "c49b1e7545e243d0e713d224f689684027ba0efc9d03612f889aa95d1c0b3059"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonical644",
+      "order": "upstream_order",
+      "sha256": "3e03b860042e5b979ded89cab574f773c7c8935e19d2d5760b758d9c892710d5"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonical644",
+      "order": "upstream_order",
+      "sha256": "dcb6dd5be8125de5787cd5a518667af3fbc82955ccd0e9d42ca615d137e8f863"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonical644",
+      "order": "upstream_order",
+      "sha256": "6f931245963f9f44d4e2c2373a4df23bdc3b8aee32ff9c395794830a5821cc4f"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonical644",
+      "order": "upstream_order",
+      "sha256": "0e67b14a4d103d250c83cc1f7e231c4d5ea8199e25d87dfe290eebc33cd11383"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonical644",
+      "order": "upstream_order",
+      "sha256": "e0e10d75366567efa6ecc8067565b454b3423441f13ef1bd0dfa7795a6ff91aa"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonical644",
+      "order": "upstream_order",
+      "sha256": "978a12566ee70ee7403fcdf5ec102c88aaffb9edbecb8443e0ddc774ea14066a"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonicalfile600",
+      "order": "upstream_order",
+      "sha256": "3db3d36836e837046dfe973d5ab51787f9de8051d6f3f13836f61ac0f8a5bd65"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonicalfile600",
+      "order": "upstream_order",
+      "sha256": "1d1494455552219bfa225c572ccd77de4d78f120083210626291cae12ce6f2bf"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonicalfile600",
+      "order": "upstream_order",
+      "sha256": "ad82e1ecbf35f29d8df2742cac79358e46857b6d865a7f046965136f1bcad328"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonicalfile600",
+      "order": "upstream_order",
+      "sha256": "567cadaaf698b220c01f3518bbdc78fc2398d24660575ab984b3b0d29191b2f8"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonicalfile600",
+      "order": "upstream_order",
+      "sha256": "18149d8cca5879a427c1236a735f6f4f38d7b29d49f65fc6e38c8041c04b507f"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonicalfile600",
+      "order": "upstream_order",
+      "sha256": "96b3ed58687aeea702cae17bfdb4124e4cf4d6c646712e8e51210188b8a9bf7e"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonicalfile600",
+      "order": "upstream_order",
+      "sha256": "ef89c2010c6ef9d1cc2bdd08d2cb6adf260c98c4b57d551ed6cafce2ccaf222a"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonicalfile600",
+      "order": "upstream_order",
+      "sha256": "c25c517cbac299e32d9f1019201e08c2e1fa18085f462814bd1c156c7e111521"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonicalfile600",
+      "order": "upstream_order",
+      "sha256": "d1b8749de4e40441ed6b276f1c08485a8eda7a9d030767e82d1bf3b71d75f81f"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonicalfile644",
+      "order": "upstream_order",
+      "sha256": "95ec0694a282551c95228682c7019040c6ee9bbaaab759cb32cbf0c060a604a6"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonicalfile644",
+      "order": "upstream_order",
+      "sha256": "bfa9b1e56935e08d11bbc7ee34f622e361d70ebc76359b132033fa9c56867496"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonicalfile644",
+      "order": "upstream_order",
+      "sha256": "17d269afcb11fa7e79c49a38abd9e9cf06db10dbf4f2c9fd593fc92f4e8ab19b"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonicalfile644",
+      "order": "upstream_order",
+      "sha256": "92e55ceb15952e32b117cc8d3801d2f501ca155a5afceb60bf746382bf435ba1"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonicalfile644",
+      "order": "upstream_order",
+      "sha256": "6c0a9859080513edd454ee9e835c6da5b273c9f52c20323e40f9beddaae2317a"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonicalfile644",
+      "order": "upstream_order",
+      "sha256": "fb8dc3188149c56e1861c3ac9fb5fe5061fe959321d7044a0515a03f2768a89c"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonicalfile644",
+      "order": "upstream_order",
+      "sha256": "be7bc7ec346a0802eaa6764e2a5082c9544b0b34b8dbe3ba422cd868a6bb8a15"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonicalfile644",
+      "order": "upstream_order",
+      "sha256": "e0db1324a8b86fdb9e07f43eeda51109f12ab2a4c31d16991c11647e6fc6e7d2"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonicalfile644",
+      "order": "upstream_order",
+      "sha256": "8b63f2b3c221284aa2453cf39ac3162c656f67b765e95afa6121b55f18d1dd2f"
+    },
+    {
+      "bytes": 143245,
+      "compression": "deflate",
+      "compression_level": 9,
+      "metadata": "canonicaldefault",
+      "order": "upstream_order",
+      "sha256": "8a59d5a358bb6f0eb3f8439a4e1d163c634e4ba2f7a7f82241ed63a0b5064095"
+    },
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "canonicaldefault",
+      "order": "upstream_order",
+      "sha256": "332e0754bdd73cfe78ff271beb7f8e578d0bbe957d978d272ae9178de8bd906f"
+    },
+    {
+      "bytes": 152576,
+      "compression": "deflate",
+      "compression_level": 1,
+      "metadata": "canonicaldefault",
+      "order": "upstream_order",
+      "sha256": "9b4e81b67d44c21023dab94c52b93b50df78b72173a0c3aa69d4e43ce1e239f8"
+    },
+    {
+      "bytes": 150882,
+      "compression": "deflate",
+      "compression_level": 2,
+      "metadata": "canonicaldefault",
+      "order": "upstream_order",
+      "sha256": "2eb1fe00cef3e9fc523f106700de99f2932350685e0b36ffd73b0ab359356f8c"
+    },
+    {
+      "bytes": 149173,
+      "compression": "deflate",
+      "compression_level": 3,
+      "metadata": "canonicaldefault",
+      "order": "upstream_order",
+      "sha256": "593b424bf1edf83bc60ca8f76412d8b820a466329149fbf0a9fc7595576d875c"
+    },
+    {
+      "bytes": 146317,
+      "compression": "deflate",
+      "compression_level": 4,
+      "metadata": "canonicaldefault",
+      "order": "upstream_order",
+      "sha256": "8f16c78ac74b2064957b036a69ccf8730f3c39791639e5431227829051f1d2c7"
+    },
+    {
+      "bytes": 144199,
+      "compression": "deflate",
+      "compression_level": 5,
+      "metadata": "canonicaldefault",
+      "order": "upstream_order",
+      "sha256": "a75b06f299572134ebbc14759cb11b40aa5c4ba693f2cf7c842e2fca895c074e"
+    },
+    {
+      "bytes": 143348,
+      "compression": "deflate",
+      "compression_level": 7,
+      "metadata": "canonicaldefault",
+      "order": "upstream_order",
+      "sha256": "9e7d91f4055d228fe8fe8010ed6a228d98744645d56e6c957eeff280a1628074"
+    },
+    {
+      "bytes": 143251,
+      "compression": "deflate",
+      "compression_level": 8,
+      "metadata": "canonicaldefault",
+      "order": "upstream_order",
+      "sha256": "4267474ad4916b3b75af831108ff306cff60762ede32a2e99ef0cde566acca91"
+    }
+  ],
+  "public_download_result": {
+    "bytes": 4591,
+    "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/RESULT.json",
+    "sha256": "a61817a480b2a43d04b7aa660ac3dcc7acb57c8f67b76f1cfb65364e79b560d6"
+  },
+  "schema": "hepta.candidate119.complete-ocr-runtime-recovery.v1",
+  "source_pin_manifest": {
+    "bytes": 15448,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/source/native/calendar-ocr-runtime-pins.json",
+    "sha256": "08ce0b2ea00e911982f7078750c1aa983a99dcc95a1c7c5aae1b1809250a6859"
+  },
+  "source_pins_modified": false,
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 90, in main\n    need(recovered is not None,'bounded unchanged-byte projection did not reproduce the exact original JAR SHA256')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 22, in need\n    if not v:raise RuntimeError(m)\n             ^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: bounded unchanged-byte projection did not reproduce the exact original JAR SHA256\n",
+  "unchanged_peer_member_order_sorted": false,
+  "unchanged_peer_zip_metadata": {
+    "comment_hex": "",
+    "compress_type": 8,
+    "create_system": 3,
+    "create_version": 20,
+    "date_time": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "external_attr": 2175008768,
+    "extra_hex": "",
+    "extract_version": 20,
+    "flag_bits": 0,
+    "internal_attr": 0,
+    "reserved": 0,
+    "volume": 0
+  },
+  "unchanged_peer_zip_metadata_uniform": true
+}

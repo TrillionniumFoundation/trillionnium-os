@@ -1,0 +1,149 @@
+{
+  "Phone_constructor_calls": [],
+  "bridge": {
+    "bytes": 26475,
+    "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r6/three_app118.py",
+    "sha256": "12e4bd03eeec73e8c5ae7463f9bbdd6820d719bcfdbdd774ec59fef1df07860c"
+  },
+  "cProfile_used": false,
+  "cache_calls": [
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": true,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 21.240025495178998,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1656649350188673,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.154629871249199,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1438349266536534,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1881226617842913,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.1639069421216846,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    },
+    {
+      "complete_directories": 373,
+      "filesystem_predicates": 110506,
+      "initial_full_verifier": false,
+      "persistent_cache_used": false,
+      "phone_operations": 0,
+      "proof_deep_copied": true,
+      "request_type_sensitive": true,
+      "wall_seconds": 3.165447346866131,
+      "whole_bytes_rehashed": 1687685122,
+      "whole_file_reads": 25731
+    }
+  ],
+  "complete_parent_business_proofs_equal": true,
+  "constructor_observer_restored": true,
+  "denied_effect_attempts": [],
+  "export": {
+    "bytes": 6039,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/EXPORT.json",
+    "sha256": "455a3d33b0420cc33221634e81e9c7531c291933535afb06f63cddc0b903c0b8"
+  },
+  "grants_input_authority": false,
+  "installed_binding": {
+    "baseline": {
+      "bytes": 1065994,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/CURRENT-BASELINE.json",
+      "sha256": "96a234ebdd336c7283731fbc3ecda90466385e5b6390908ba45cbc1584b15e5f"
+    },
+    "current_idle_verified": false,
+    "grants_start_or_input_authority": false,
+    "identity": {
+      "apk_sha256": "ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3",
+      "host_boot": "b1620269-aaef-43e7-bf47-bc6eb1c1a447",
+      "phone_boot": "af20f640-b8ed-48e4-9b12-e826497ebec8",
+      "serial": "ZY22LS7WZT",
+      "signer_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+      "source_head": null,
+      "source_manifest_sha256": "91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306",
+      "uid": 10481
+    },
+    "root": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1",
+    "schema": "hepta.root1876.diagnostic118.ordinary-ui-binding.v1"
+  },
+  "main_called": false,
+  "passed": true,
+  "phases": [
+    {
+      "name": "root_load_actor",
+      "wall_seconds": 38.4589769677259
+    },
+    {
+      "name": "root_load_business_export",
+      "wall_seconds": 6.441222934983671
+    },
+    {
+      "name": "original_verify_install_binding",
+      "wall_seconds": 3.175288088619709
+    }
+  ],
+  "phone_operations": 0,
+  "ready": {
+    "bytes": 4358,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/READY.json",
+    "sha256": "e0105fd527b3efdf7c22c6dc04b20bfd66965171a55cd110ce97561113a72c26"
+  },
+  "schema": "hepta.root118.bridge-r6-actual-host-roundtrip.v1",
+  "total_wall_seconds": 48.07949044322595
+}

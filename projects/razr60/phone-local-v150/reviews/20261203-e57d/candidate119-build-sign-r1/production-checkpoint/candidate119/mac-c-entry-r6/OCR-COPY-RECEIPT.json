@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.candidate119.actual-ocr-dependency-copy.v1",
+  "source_host": "ai395",
+  "source": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/host185095-dependency-adapter-candidate-r1/dependencies-r1/mirror/Users/qianqi/hepta-paddleocr6-android-20261128-sourceaudit-r1/runtime-engine-r3/package/java/ppocr6-sync-engine.jar",
+    "bytes": 91781,
+    "sha256": "f82c267dc995244445b9050cbc3fec37d714d6784baae8041bb1d2d28ad2727c"
+  },
+  "copy_host": "mac",
+  "copy": {
+    "path": "/Users/qianqi/hepta-order-preview119-dependency-copies-e57dd0181fd1-20261203-r1/ppocr6-sync-engine.jar",
+    "bytes": 91781,
+    "sha256": "f82c267dc995244445b9050cbc3fec37d714d6784baae8041bb1d2d28ad2727c"
+  },
+  "ssh_options": [
+    "BatchMode=yes",
+    "StrictHostKeyChecking=yes",
+    "ConnectTimeout=10"
+  ],
+  "original_paths_modified": false,
+  "phone_operations": 0
+}

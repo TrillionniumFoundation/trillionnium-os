@@ -1,0 +1,21 @@
+{
+  "business_verified": false,
+  "error": "NameError: name 'struct' is not defined",
+  "installed_on_phone": false,
+  "model_executed": false,
+  "passed": false,
+  "phone_operations": 0,
+  "runtime_transfer": {
+    "exit_code": 0,
+    "seconds": 1.6979587909999998,
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/build/runtime-import.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "schema": "hepta.candidate119.full-android-builder-launch.v1",
+  "signed": false,
+  "source_tree_sha256": "da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c",
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 100, in main\nNameError: name 'struct' is not defined\n"
+}

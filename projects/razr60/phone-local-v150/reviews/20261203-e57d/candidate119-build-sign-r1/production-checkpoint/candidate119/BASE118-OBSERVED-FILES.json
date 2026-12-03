@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.candidate119.base118-observed-files.v1",
+  "source_tree": "354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e",
+  "rows": [
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/src/org/trillionnium/hepta/local/NativeAppSession.java",
+      "sha256": "80b20cd5d78ea65cbd324e1bb438f296081e75b3809db6109539f6ce39189157",
+      "size": 239091,
+      "version": "66306:60990842:239091:1796306994318752441:1796306994318752441"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/src/org/trillionnium/hepta/local/NativeAppDomain.java",
+      "sha256": "85c5bce149c7f93de10305c5f25b68d04eb55d76eef7132516572890655a0e51",
+      "size": 25678,
+      "version": "66306:60990838:25678:1796306994315325588:1796306994315325588"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/src/org/trillionnium/hepta/local/NativeXiaomiProductPage.java",
+      "sha256": "14f02b26ab47f4718b659b01a2b1b252c55fa8cdd406334e6672126b4958c08c",
+      "size": 92989,
+      "version": "66306:60990863:92989:1796306994334806223:1796306994334806223"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/src/org/trillionnium/hepta/local/NativeXiaomiPreviewNavigation.java",
+      "sha256": "3795a3436fe2bab1436096ba130993ab84179dee22a3e836dd0ae7530d0e0ede",
+      "size": 16815,
+      "version": "66306:60990862:16815:1796306994334121606:1796306994334121606"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/src/org/trillionnium/hepta/local/NativeAppEvidence.java",
+      "sha256": "b51c0976b2e3fffb4f4d66651ec4b2b65599d99836c095d838aeb4c2b2c467bd",
+      "size": 25564,
+      "version": "66306:60990839:25564:1796306994316140590:1796306994316140590"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/src/org/trillionnium/hepta/local/NativeOrderPreviewManual.java",
+      "sha256": "949fd31a16725409bbc31c8220ce52553ae6f247416d2e54f4b38ea9534a7954",
+      "size": 17988,
+      "version": "66306:60990854:17988:1796306994328161799:1796306994328161799"
+    }
+  ]
+}

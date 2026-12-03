@@ -1,0 +1,80 @@
+{
+  "actual_archive": {
+    "bytes": 3799306,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/android-transfer-r1/COMPILED-ANDROID-EXPORT119.zip",
+    "sha256": "0bc909d31b5f222fde93ce9b5c6de4255be81060c009b7c2a9e140b23769dbd2"
+  },
+  "actual_export": {
+    "bytes": 4941,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/android-transfer-r1/COMPILED-ANDROID-EXPORT119.json",
+    "sha256": "d7c0c2b5f782d8ea549ed3ec875eb17e5d06fa6c288a6243cdbd4066e6252547"
+  },
+  "assembler": {
+    "bytes": 26283,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/assembly119-r1/assemble119_bound_r1.py",
+    "sha256": "fea5b3ce28e37371182a361e07056085c813459253ed3e7dcafebb7c470922cc"
+  },
+  "assembly_result": {
+    "bytes": 15444,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/diagnostic119-r1/RESULT.json",
+    "sha256": "54a61f4a68f03908af870fc78bd6e8dbf04175e55d344cca5bdf4d2664d49da5"
+  },
+  "business_verified": false,
+  "derivation": {
+    "bytes": 7790,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/assembly119-r1/ASSEMBLER119-DERIVATION.json",
+    "sha256": "1fccfafb2bf8befd4fdbc1e7dbc9ffa536b8352c8a96077aa2a561a29c50d3af"
+  },
+  "frozen118_unchanged": true,
+  "full185_pass_claimed": false,
+  "full_sdk_class_bytes_equal": true,
+  "installed_on_phone": false,
+  "model_executed": false,
+  "native32_comparison": {
+    "bytes": 6100,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/assembly119-r1/NATIVE118-119-COMPARISON.json",
+    "sha256": "51b45006fe26ff25773a13644b5b1d284aabf1cd6c812e580790bd373e1b8737"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "real_page_contract_qualified": false,
+  "schema": "hepta.candidate119.verified-same-key-assembly-launch.v1",
+  "signed": true,
+  "signed_apk": {
+    "bytes": 45481774,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/diagnostic119-r1/hepta-local-0.119.0-diagnostic.apk",
+    "sha256": "8923784fc2b5d54a418673babfe83b428629b92270a57c8c8e400089a529525b"
+  },
+  "signer_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "source119_unchanged": true,
+  "source_freeze": {
+    "bytes": 4518,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/SOURCE119-FREEZE.json",
+    "sha256": "49f21b7766cc3fa01a9d3b7487d7bb0f013414debb382f53ef4aadced715a7b0"
+  },
+  "source_manifest": {
+    "bytes": 948122,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json",
+    "sha256": "109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf"
+  },
+  "source_tree_sha256": "da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c",
+  "stage": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/assembly119-r1/assemble119_bound_r1.py"
+    ],
+    "exit_code": 0,
+    "seconds": 7.47517164517194,
+    "stderr": {
+      "bytes": 0,
+      "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/assembly119-r1/assembly.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 469,
+      "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/assembly119-r1/assembly.stdout",
+      "sha256": "7c7c96b03f76a0fb810630adeae8d77a4b40152343e21e54841eaf45ed6b80d4"
+    }
+  }
+}

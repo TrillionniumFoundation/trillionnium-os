@@ -1,0 +1,392 @@
+{
+  "actual_jobs": {
+    "business": "1a23d042b73-e37d-6190",
+    "parent": "1a23d01eee8-e37d-616d",
+    "tests": "1a23d0138f7-e37d-6163"
+  },
+  "actual_parent_result": {
+    "bytes": 3035,
+    "path": "/workspace/scratch/e57dd0181fd1/inference-smoke-review/loader118-performance-r1/final-r4/actual-roundtrip-r1/RESULT.json",
+    "sha256": "ed1ffae3d08748e6d94caa48400f90771c23c0a9396db6fb6418c8e6d88e73f4"
+  },
+  "actual_parent_roundtrip": {
+    "bytes": 4358,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/READY.json",
+    "sha256": "e0105fd527b3efdf7c22c6dc04b20bfd66965171a55cd110ce97561113a72c26"
+  },
+  "actual_root_bridge": {
+    "Phone_constructor_calls": 0,
+    "bridge": {
+      "bytes": 26475,
+      "path": "/home/qq/hepta-three-app-runtime118-e57dd0181fd1-20261203-r6/three_app118.py",
+      "sha256": "12e4bd03eeec73e8c5ae7463f9bbdd6820d719bcfdbdd774ec59fef1df07860c"
+    },
+    "cProfile_used": false,
+    "cache_calls": [
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": true,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 21.240025495178998,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 3.1656649350188673,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 3.154629871249199,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 3.1438349266536534,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 3.1881226617842913,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 3.1639069421216846,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 3.165447346866131,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      }
+    ],
+    "complete_parent_business_proofs_equal": true,
+    "export": {
+      "bytes": 6039,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-e57dd0181fd1-r4/EXPORT.json",
+      "sha256": "455a3d33b0420cc33221634e81e9c7531c291933535afb06f63cddc0b903c0b8"
+    },
+    "original_result": {
+      "bytes": 5054,
+      "path": "/workspace/scratch/e57dd0181fd1/inference-smoke-review/three-app-runtime118/r6-evidence/HOST-ROUNDTRIP-RESULT.json",
+      "sha256": "36b0d76e6684b8d71d69f111b28cbc3020c06f20635ed9bc5656ea696a10bfc7"
+    },
+    "phases": [
+      {
+        "name": "root_load_actor",
+        "wall_seconds": 38.4589769677259
+      },
+      {
+        "name": "root_load_business_export",
+        "wall_seconds": 6.441222934983671
+      },
+      {
+        "name": "original_verify_install_binding",
+        "wall_seconds": 3.175288088619709
+      }
+    ],
+    "phone_operations": 0,
+    "total_wall_seconds": 48.07949044322595
+  },
+  "actual_tests": {
+    "bytes": 685,
+    "path": "/home/qq/hepta-loader118-cache-tests-e57dd0181fd1-20261203-r4/RESULT.json",
+    "sha256": "85394194f68683ebdb3164260ac467f13f0abe20c00a88b742e78f69c01a09cb"
+  },
+  "boundaries": {
+    "across_process_cache": false,
+    "bound_metadata_and_original_phone_archives_embedded": false,
+    "display_lifetime_seconds": 900,
+    "frame_deadline_seconds": 120,
+    "full_audit_embedded": false,
+    "grants_input_authority": false,
+    "live_phone_reads_cached": false,
+    "original_sources_modified": false,
+    "original_ui_or_phone_methods_changed": false,
+    "phone_execution_or_business_qualification_claimed": false,
+    "request_bool_integer_equivalence": false,
+    "stat_only_reuse": false
+  },
+  "cache_summary": {
+    "calls": [
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": true,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 31.05575052415952,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 5.943511380814016,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 5.938480281736702,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 5.946584959048778,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      },
+      {
+        "complete_directories": 373,
+        "filesystem_predicates": 110506,
+        "initial_full_verifier": false,
+        "persistent_cache_used": false,
+        "phone_operations": 0,
+        "proof_deep_copied": true,
+        "request_type_sensitive": true,
+        "wall_seconds": 5.989242105279118,
+        "whole_bytes_rehashed": 1687685122,
+        "whole_file_reads": 25731
+      }
+    ],
+    "directories": 373,
+    "files": 25731,
+    "filesystem_predicates": 110506,
+    "grants_start_or_input_authority": false,
+    "live_readers_modified": false,
+    "observer_failures": [],
+    "phone_operations": 0,
+    "predicate_operations": [
+      "os.path.exists",
+      "os.path.isdir",
+      "os.path.islink",
+      "os.path.realpath",
+      "pathlib.exists",
+      "pathlib.is_dir",
+      "pathlib.is_symlink",
+      "pathlib.lstat",
+      "pathlib.resolve"
+    ],
+    "schema": "hepta.readonce-complete-audit-summary.v1",
+    "source": {
+      "bytes": 60534326,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/actual-roundtrip-r1/COMPLETE-READ-REPLAY-AUDIT.json",
+      "sha256": "529c8a74f7cd89fd3a63bbf8d6b662c1572837875ecf333766910ad0c16a33c6"
+    }
+  },
+  "full_audit": {
+    "bytes": 60534326,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/actual-roundtrip-r1/COMPLETE-READ-REPLAY-AUDIT.json",
+    "sha256": "529c8a74f7cd89fd3a63bbf8d6b662c1572837875ecf333766910ad0c16a33c6"
+  },
+  "members": [
+    {
+      "bytes": 1855,
+      "member": "HOST-TESTS-r4.json",
+      "sha256": "20b5e3843bb386827238b873c212e58aa4e7321db4f995e70e2a94d1ff5a7376"
+    },
+    {
+      "bytes": 3779,
+      "member": "REVIEW-r4.md",
+      "sha256": "d07d23cce6975745996f1b437fdbef21ae391dd5b42d032a87b73c0fc0a0729c"
+    },
+    {
+      "bytes": 23163,
+      "member": "complete_read_replay.py",
+      "sha256": "85a18133c4cdec6f9ea3d162fec38c4ff063fd7b07d2029d0512c020dd26f54e"
+    },
+    {
+      "bytes": 10711,
+      "member": "derive_readonce_handoff_r4.py",
+      "sha256": "d87b302577951a7d5119f511c7c696e99740e00ec44bc8b82197d50bd64ec8c1"
+    },
+    {
+      "bytes": 685,
+      "member": "final-r4/hepta-loader118-cache-tests-e57dd0181fd1-20261203-r4/RESULT.json",
+      "sha256": "85394194f68683ebdb3164260ac467f13f0abe20c00a88b742e78f69c01a09cb"
+    },
+    {
+      "bytes": 7934,
+      "member": "profile_completed_loader.py",
+      "sha256": "89334654a4c865420f351d8e89d9e269435840c75066721f0c629049c06bb585"
+    },
+    {
+      "bytes": 16275,
+      "member": "reference/ctrip115-recovery118-author-mobilemodels-r3/binding_core118.py",
+      "sha256": "a3d21555e65cdcb14e6162d2737cd1793accd4a0a0c87118e8bd3f803a0ea8d2"
+    },
+    {
+      "bytes": 12690,
+      "member": "reference/ctrip115-recovery118-author-mobilemodels-r3/ordinary118_handoff.py",
+      "sha256": "7a8117167f7ffe8f474d3a868a152422a558a48e29cd29ad9f2e59ef6cfedad5"
+    },
+    {
+      "bytes": 8924,
+      "member": "run_readonce_roundtrip_r4.py",
+      "sha256": "fb41c69811f8233d0b1960e10487579b043ab017807a362394637c42c1ae095f"
+    },
+    {
+      "bytes": 12284,
+      "member": "superseded-r1/complete_read_replay.py",
+      "sha256": "e56ff0c36bcf31ffdedfccb4a146e64b9b6f4d6e223abddfee3cbbb5c6bc0e71"
+    },
+    {
+      "bytes": 21893,
+      "member": "superseded-r2/complete_read_replay.py",
+      "sha256": "7b556bf024373576c467509b20d18696660657e4278701ea0a400ac8f09ec1e0"
+    },
+    {
+      "bytes": 22280,
+      "member": "superseded-r3/complete_read_replay.py",
+      "sha256": "ac98dfefeedfd39408c66501877264da9b5e358e3cc2dd7c979693cd8537374a"
+    },
+    {
+      "bytes": 14046,
+      "member": "test_complete_read_replay.py",
+      "sha256": "06deb9d2046293df287b45f6244e2f8ca4c86cf7124661843401b97e4251f385"
+    }
+  ],
+  "original_source_inverse": {
+    "full_source_derivation": {
+      "bytes": 13747,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-author-e57dd0181fd1-20261203-r4/SOURCE-DERIVATION.json",
+      "sha256": "505c92f8ee8d5e586d8830fdeaebd63e101dfe497946dafa7f0e18465028df67"
+    },
+    "original_author": {
+      "bytes": 5464,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r3/SOURCE-MANIFEST.json",
+      "sha256": "6da7cad3dd8056bc9093509ab317d86abdb8fd035fd621dfeca2ecdc9c53fe12"
+    },
+    "original_binding": {
+      "bytes": 2358,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/HANDOFF-BINDING.json",
+      "sha256": "507d72c82d63a84037dc6ecface31edddfeabec8d0248db6692a986e072b2ddf"
+    },
+    "original_core": {
+      "bytes": 19376,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/binding_core118_manifest_r3.py",
+      "sha256": "df94ffd9611de1efecddd87fc1c6be8ef463f7752d10644c031c4d88c3d8952e"
+    }
+  },
+  "revision": "r4",
+  "schema": "hepta.complete-read-replay118.review-delivery.v1",
+  "source_export": {
+    "READY_created": false,
+    "actual_handoff_executed": false,
+    "author": {
+      "bytes": 5653,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-author-e57dd0181fd1-20261203-r4/SOURCE-MANIFEST.json",
+      "sha256": "115d5156ce49682cc6dc5f1a5e893a1a16bb643beaad9be704ccc68a8b769259"
+    },
+    "binding": {
+      "bytes": 2371,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/HANDOFF-BINDING.json",
+      "sha256": "a1908332ea823d56e27439396642e3c6ee3e27e29062f2cde15eaa50b6729a6b"
+    },
+    "cache_source": {
+      "bytes": 23163,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-author-e57dd0181fd1-20261203-r4/complete_read_replay.py",
+      "sha256": "85a18133c4cdec6f9ea3d162fec38c4ff063fd7b07d2029d0512c020dd26f54e"
+    },
+    "core": {
+      "bytes": 44541,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/binding_core118_readonce.py",
+      "sha256": "2424150d9c7e014780870535e438e425b0ffaec319db56942e0de53b1852ee74"
+    },
+    "grants_start_or_input_authority": false,
+    "loader": {
+      "bytes": 13115,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/ordinary118_handoff.py",
+      "sha256": "73b7a3864facd1e828019f528ab0a9a223d694ebfacd2e350fa4373e57d1ca02"
+    },
+    "old_ready": {
+      "bytes": 4325,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/READY.json",
+      "sha256": "c5b9317a5b88bbd879cd77e263df9b3f65750c6b914fead906e61f2e43cb3766"
+    },
+    "old_sealed_sources_unchanged": true,
+    "original_Phone_UI_TTL_functions_changed": false,
+    "passed": true,
+    "phone_operations": 0,
+    "schema": "hepta.ordinary118.readonce-source-export.v1",
+    "source_derivation": {
+      "bytes": 13747,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-author-e57dd0181fd1-20261203-r4/SOURCE-DERIVATION.json",
+      "sha256": "505c92f8ee8d5e586d8830fdeaebd63e101dfe497946dafa7f0e18465028df67"
+    }
+  },
+  "source_helper": {
+    "bytes": 23163,
+    "path": "/workspace/scratch/e57dd0181fd1/inference-smoke-review/loader118-performance-r1/complete_read_replay.py",
+    "sha256": "85a18133c4cdec6f9ea3d162fec38c4ff063fd7b07d2029d0512c020dd26f54e"
+  }
+}

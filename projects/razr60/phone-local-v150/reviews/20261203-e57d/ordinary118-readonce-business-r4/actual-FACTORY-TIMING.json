@@ -1,0 +1,17 @@
+{
+  "author": {
+    "bytes": 1315,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-business-author-e57dd0181fd1-r4/SOURCE-MANIFEST.json",
+    "sha256": "0f91a19a32e1fd68f594a0c1ac5b66c2b0e59dc7af6f5e24903c5b68c13e02a2"
+  },
+  "elapsed_seconds": 50.02525552082807,
+  "parent_ready": {
+    "bytes": 4358,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-readonce-e57dd0181fd1-20261203-r4/READY.json",
+    "sha256": "e0105fd527b3efdf7c22c6dc04b20bfd66965171a55cd110ce97561113a72c26"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "profiling_enabled": false,
+  "schema": "hepta.ordinary118.actual-readonce-business-factory-timing.v1"
+}

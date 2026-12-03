@@ -1,0 +1,211 @@
+{
+  "schema": "hepta.candidate119.publication-c-host-run.v1",
+  "all_pass": true,
+  "phone_operations": 0,
+  "android_runtime": false,
+  "android_ports": [],
+  "complete_sdk119_built": false,
+  "production_service_integration_tested": false,
+  "real_page_contract_qualified": false,
+  "business_verified": false,
+  "sdk": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar",
+    "bytes": 3619851,
+    "sha256": "fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92"
+  },
+  "json": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+    "bytes": 78332,
+    "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+  },
+  "original_fixture": {
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source/tests/native-ax-consumers/NativeAxConsumersHostTest.java",
+    "bytes": 19879,
+    "sha256": "723d07a42666768d0b9c2cbda94b922414376e2bfe2f213d212d083c6c5330a2"
+  },
+  "javac": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/javac",
+    "bytes": 16368,
+    "sha256": "1f0ccaede1af2ff0d3cbc6eda708080fa073237bb53a7b2340bbccc378db523f"
+  },
+  "java": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+    "bytes": 16320,
+    "sha256": "a2195ae9f8a91b82f53df7e1d1b9a650937ebbabbf67d0240c6378b4fbd9990b"
+  },
+  "stages": [
+    {
+      "name": "compile",
+      "argv": [
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/javac",
+        "-J-Xmx384m",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-sourcepath",
+        "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/empty",
+        "-cp",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+        "-d",
+        "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes",
+        "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/src/org/trillionnium/hepta/local/NativeAxPublicationCensus.java",
+        "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/tests/NativeAxPublicationCensusHostTest.java",
+        "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/tests/NativeAxConsumersHostTest.java"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.2603121092543006,
+      "stdout": {
+        "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/compile.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/compile.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "cases",
+      "argv": [
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+        "-Xmx128m",
+        "-cp",
+        "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes:/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+        "org.trillionnium.hepta.local.NativeAxPublicationCensusHostTest",
+        "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/actual118-sdk-classes.jar",
+        "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/case-files"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.2852864032611251,
+      "stdout": {
+        "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/cases.stdout",
+        "bytes": 1632,
+        "sha256": "a06310505379ef4675e4ddbfa55b31836baebcf9c70aff5f7fd94f4c1451d203"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/cases.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "result": {
+        "schema": "hepta.candidate119.publication-c-host.v1",
+        "io_adapter": "explicit Java NIO real-files host implementation of new private Storage interface",
+        "all_pass": true,
+        "phone_operations": 0,
+        "production_service_dispatch_tested": false,
+        "cases": 32,
+        "names": [
+          "actual_original_C_roundtrip_keeps_AB_and_clocks",
+          "published_C_survives_only_original_transfer",
+          "no_capture_or_transfer_before_readback",
+          "one_attempt_and_no_retry_after_closed",
+          "C_source_is_frozen_before_write",
+          "unpublished_cleanup_after_partial_write",
+          "unpublished_cleanup_after_fsync",
+          "unpublished_cleanup_after_read",
+          "unpublished_cleanup_after_corrupt_read",
+          "unpublished_cleanup_after_unchanged",
+          "preexisting_C_is_never_overwritten_or_removed",
+          "changed_C_after_readback_refuses_publication",
+          "replaced_path_is_not_owned_cleanup_target",
+          "complete_identity_must_equal_original",
+          "complete_nodes_must_equal_original",
+          "complete_reported_windows_must_equal_original",
+          "complete_window_must_equal_original",
+          "complete_profile_owner_must_equal_original",
+          "incomplete_complete_refused",
+          "incomplete_truncated_refused",
+          "incomplete_visited_refused",
+          "incomplete_pending_refused",
+          "incomplete_node_budget_omissions_refused",
+          "incomplete_child_slots_omitted_refused",
+          "incomplete_text_budget_omissions_refused",
+          "original_AB_and_request_clock_bounds_preserved",
+          "late_uncovered_unknown_refused",
+          "late_uncovered_boundary_refused",
+          "late_uncovered_events_refused",
+          "late_uncovered_content_refused",
+          "second_publication_recheck_refused",
+          "large_or_non_integral_C_refused"
+        ],
+        "android_ports": [],
+        "actual_sdk118_capture_validator": true,
+        "assertions": 86,
+        "business_verified": false,
+        "android_os_storage_executed": false
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/src/org/trillionnium/hepta/local/NativeAxPublicationCensus.java",
+      "bytes": 5435,
+      "sha256": "8933b4bb18f491e41e7c49461de5577df94248da6a728b5641dcd6c2dc61ffe0"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/tests/NativeAxPublicationCensusHostTest.java",
+      "bytes": 15445,
+      "sha256": "843f3f6f91ab3bcb918b1f76bab9589d43fd4bfc328f2928c2f7b7b1e1a931cc"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/tests/NativeAxConsumersHostTest.java",
+      "bytes": 19879,
+      "sha256": "723d07a42666768d0b9c2cbda94b922414376e2bfe2f213d212d083c6c5330a2"
+    }
+  ],
+  "classes": [
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxConsumersHostTest$Work.class",
+      "bytes": 331,
+      "sha256": "6cad77d913be04ec21be5aac3755b617285d740299c45a2494aeb6a92d9b5e13"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxConsumersHostTest.class",
+      "bytes": 28559,
+      "sha256": "7cb1086bdd601b01a5a8024a7e0c6447a7fd99673d2350f457c04645faf4cb36"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxPublicationCensus$OwnedFile.class",
+      "bytes": 442,
+      "sha256": "936edff87c08dca5eac7984a10a6c9273f77457a1a709fba46ca01cb8b70185c"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxPublicationCensus$Storage.class",
+      "bytes": 513,
+      "sha256": "2b717e00eb91df02c2123095f7c66db72d3c36e40ed086995a22f5e6fecc1bb0"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxPublicationCensus.class",
+      "bytes": 5795,
+      "sha256": "6f87cd99eb01cc6b9396185abbe4bee624b0deb86ae85c7c3ea5f58f9690258b"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxPublicationCensusHostTest$Fixture.class",
+      "bytes": 2825,
+      "sha256": "18019422d86450fba29d28aba7cf9019517a730e4c39248d85e25cccae3b921a"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxPublicationCensusHostTest$Io$1.class",
+      "bytes": 3271,
+      "sha256": "44f4821248d0b01b8c372b0d3e10170b8e9045e4df9f4167413756ae17ca1cac"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxPublicationCensusHostTest$Io.class",
+      "bytes": 2509,
+      "sha256": "0d2bd037b8d199a73a06041585090dca9bc4d48c7ab97b9085ac0fb5064358f5"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxPublicationCensusHostTest$Work.class",
+      "bytes": 355,
+      "sha256": "88cd228c84e027a75aa59f62600252431ed0028ddbfaea9e8c326a57cfd205aa"
+    },
+    {
+      "path": "/home/qq/hepta-publication-c119-e57dd0181fd1-20261203-r3/classes/org/trillionnium/hepta/local/NativeAxPublicationCensusHostTest.class",
+      "bytes": 18898,
+      "sha256": "8d2bdd52ce4cbf7535f052baf56e13a82c7effad2cf44496432a57c43a3ddc45"
+    }
+  ]
+}

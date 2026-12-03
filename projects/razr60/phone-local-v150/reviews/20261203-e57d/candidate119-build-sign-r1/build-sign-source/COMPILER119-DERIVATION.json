@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.candidate119.original-complete-compiler-derivation.v1",
+  "original": {
+    "bytes": 19371,
+    "sha256": "8918384b45cccfb481415dfe4a27869da60bb74179c4cf122199ee0fa0d95d29"
+  },
+  "candidate": {
+    "bytes": 19375,
+    "sha256": "0ec4096d1a4d89c6167687a92fb09deb6bb8043398a99bdde9bb3b6f6662e3e0"
+  },
+  "edits": [
+    {
+      "before": "ROOT = Path('/Users/qianqi/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1')",
+      "after": "ROOT = Path('/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1')",
+      "count": 1,
+      "positions_after": [
+        587
+      ]
+    },
+    {
+      "before": "COMPILED = ROOT / 'android-build-diagnostic118-fixes-r1'",
+      "after": "COMPILED = ROOT / 'android-build-diagnostic119-c-entry-r1'",
+      "count": 1,
+      "positions_after": [
+        717
+      ]
+    },
+    {
+      "before": "NEW_PIN = (960324, '91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306')",
+      "after": "NEW_PIN = (948122, '109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf')",
+      "count": 1,
+      "positions_after": [
+        812
+      ]
+    },
+    {
+      "before": "TREE = '354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e'",
+      "after": "TREE = 'da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c'",
+      "count": 1,
+      "positions_after": [
+        899
+      ]
+    },
+    {
+      "before": "one verified integrated116 copy",
+      "after": "one verified independent119 copy",
+      "count": 1,
+      "positions_after": [
+        74
+      ]
+    },
+    {
+      "before": "hepta.integrated118.",
+      "after": "hepta.integrated119.",
+      "count": 4,
+      "positions_after": [
+        6098,
+        9096,
+        14671,
+        18672
+      ]
+    },
+    {
+      "before": "AI-SOURCE-MANIFEST-118.json",
+      "after": "AI-SOURCE-MANIFEST-119.json",
+      "count": 1,
+      "positions_after": [
+        6632
+      ]
+    },
+    {
+      "before": "COMPILER-SOURCE-MANIFEST-118.json",
+      "after": "COMPILER-SOURCE-MANIFEST-119.json",
+      "count": 1,
+      "positions_after": [
+        6756
+      ]
+    },
+    {
+      "before": "versionCode='118'",
+      "after": "versionCode='119'",
+      "count": 1,
+      "positions_after": [
+        15465
+      ]
+    },
+    {
+      "before": "0.118.0",
+      "after": "0.119.0",
+      "count": 2,
+      "positions_after": [
+        15496,
+        16468
+      ]
+    },
+    {
+      "before": "version_code=118",
+      "after": "version_code=119",
+      "count": 1,
+      "positions_after": [
+        16436
+      ]
+    },
+    {
+      "before": "compile118_mac.py",
+      "after": "compile119_mac.py",
+      "count": 1,
+      "positions_after": [
+        17685
+      ]
+    },
+    {
+      "before": "COMPILED-ANDROID-EXPORT118",
+      "after": "COMPILED-ANDROID-EXPORT119",
+      "count": 2,
+      "positions_after": [
+        17966,
+        19027
+      ]
+    }
+  ],
+  "whole_original_restored": true,
+  "assertions_removed": 0,
+  "all_original_helper_and_dex_verifiers_unchanged": true,
+  "phone_operations": 0
+}

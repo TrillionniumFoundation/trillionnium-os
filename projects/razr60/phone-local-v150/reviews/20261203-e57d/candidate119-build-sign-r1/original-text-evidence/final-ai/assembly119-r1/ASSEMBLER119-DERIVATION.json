@@ -1,0 +1,293 @@
+{
+  "actual_compiled_native_matches118": true,
+  "actual_full1263_sdk_class_bytes_equal": true,
+  "assertions_removed": 0,
+  "candidate_author": {
+    "bytes": 26283,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/assembly119-r1/assemble119_bound_r1.py",
+    "sha256": "fea5b3ce28e37371182a361e07056085c813459253ed3e7dcafebb7c470922cc"
+  },
+  "edits": [
+    {
+      "after": "SOURCE = Path('/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/source')",
+      "before": "SOURCE = Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/package-source')",
+      "count": 1,
+      "positions_after": [
+        659
+      ]
+    },
+    {
+      "after": "MANIFEST = Path('/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json')",
+      "before": "MANIFEST = Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json')",
+      "count": 1,
+      "positions_after": [
+        744
+      ]
+    },
+    {
+      "after": "OUT = Path('/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/diagnostic119-r1')",
+      "before": "OUT = Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/diagnostic118-r1')",
+      "count": 1,
+      "positions_after": [
+        958
+      ]
+    },
+    {
+      "after": "EXPORT = Path('/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/android-transfer-r1/COMPILED-ANDROID-EXPORT119.json')",
+      "before": "EXPORT = Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/sdk-transfer-r1/COMPILED-ANDROID-EXPORT118.json')",
+      "count": 1,
+      "positions_after": [
+        1050
+      ]
+    },
+    {
+      "after": "EXPORT_PIN = {'bytes': 4941, 'sha256': 'd7c0c2b5f782d8ea549ed3ec875eb17e5d06fa6c288a6243cdbd4066e6252547'}",
+      "before": "EXPORT_PIN = {'bytes': 4925, 'sha256': 'a8d88d55d5adc699248a9d9563928b4011fd81c75f8ec6217bcbff5b45e6c9a9'}",
+      "count": 1,
+      "positions_after": [
+        1180
+      ]
+    },
+    {
+      "after": "ARCHIVE = Path('/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/android-transfer-r1/COMPILED-ANDROID-EXPORT119.zip')",
+      "before": "ARCHIVE = Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/sdk-transfer-r1/COMPILED-ANDROID-EXPORT118.zip')",
+      "count": 1,
+      "positions_after": [
+        1287
+      ]
+    },
+    {
+      "after": "ARCHIVE_PIN = {'bytes': 3799306, 'sha256': '0bc909d31b5f222fde93ce9b5c6de4255be81060c009b7c2a9e140b23769dbd2'}",
+      "before": "ARCHIVE_PIN = {'bytes': 3787796, 'sha256': 'b9370b429a60f1c364e3f5ab7a3c8eec944e302022fb9b2680bc321e23dbde63'}",
+      "count": 1,
+      "positions_after": [
+        1417
+      ]
+    },
+    {
+      "after": "CLASS_COUNT = 1263",
+      "before": "CLASS_COUNT = 1248",
+      "count": 1,
+      "positions_after": [
+        1528
+      ]
+    },
+    {
+      "after": "SOURCE_FREEZE = Path('/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/SOURCE119-FREEZE.json')",
+      "before": "SOURCE_FREEZE = Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/SOURCE118-FREEZE.json')",
+      "count": 1,
+      "positions_after": [
+        1547
+      ]
+    },
+    {
+      "after": "TREE = 'da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c'",
+      "before": "TREE = '354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e'",
+      "count": 1,
+      "positions_after": [
+        2365
+      ]
+    },
+    {
+      "after": "MANIFEST_PIN = {'bytes': 948122, 'sha256': '109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf'}",
+      "before": "MANIFEST_PIN = {'bytes': 960324, 'sha256': '91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306'}",
+      "count": 1,
+      "positions_after": [
+        2439
+      ]
+    },
+    {
+      "after": "SOURCE_FREEZE_PIN = {'bytes': 4518, 'sha256': '49f21b7766cc3fa01a9d3b7487d7bb0f013414debb382f53ef4aadced715a7b0'}",
+      "before": "SOURCE_FREEZE_PIN = {'bytes': 953, 'sha256': '2505dbdc446df09c1693857eb2f51d2022e6ca1975df357c3ecf5a9f45fd016e'}",
+      "count": 1,
+      "positions_after": [
+        2550
+      ]
+    },
+    {
+      "after": "len(before) == 3867",
+      "before": "len(before) == 3864",
+      "count": 1,
+      "positions_after": [
+        13274
+      ]
+    },
+    {
+      "after": "len(manifest['production_inputs']) == 900",
+      "before": "len(manifest['production_inputs']) == 897",
+      "count": 1,
+      "positions_after": [
+        16369
+      ]
+    },
+    {
+      "after": "Sign isolated119",
+      "before": "Sign isolated118",
+      "count": 1,
+      "positions_after": [
+        26
+      ]
+    },
+    {
+      "after": "actual119",
+      "before": "actual118",
+      "count": 3,
+      "positions_after": [
+        274,
+        11418,
+        14781
+      ]
+    },
+    {
+      "after": "isolated119",
+      "before": "isolated118",
+      "count": 1,
+      "positions_after": [
+        11535
+      ]
+    },
+    {
+      "after": "integrated119",
+      "before": "integrated118",
+      "count": 1,
+      "positions_after": [
+        11677
+      ]
+    },
+    {
+      "after": "final119",
+      "before": "final118",
+      "count": 1,
+      "positions_after": [
+        13204
+      ]
+    },
+    {
+      "after": "frozen119",
+      "before": "frozen118",
+      "count": 1,
+      "positions_after": [
+        13340
+      ]
+    },
+    {
+      "after": "inventory119",
+      "before": "inventory118",
+      "count": 1,
+      "positions_after": [
+        16208
+      ]
+    },
+    {
+      "after": "version119",
+      "before": "version118",
+      "count": 1,
+      "positions_after": [
+        17479
+      ]
+    },
+    {
+      "after": "build119_identity",
+      "before": "build118_identity",
+      "count": 1,
+      "positions_after": [
+        17601
+      ]
+    },
+    {
+      "after": "compiled119",
+      "before": "compiled118",
+      "count": 1,
+      "positions_after": [
+        20439
+      ]
+    },
+    {
+      "after": "0.119.0",
+      "before": "0.118.0",
+      "count": 5,
+      "positions_after": [
+        16025,
+        17450,
+        20916,
+        21993,
+        24787
+      ]
+    },
+    {
+      "after": "'sign119'",
+      "before": "'sign118'",
+      "count": 1,
+      "positions_after": [
+        22029
+      ]
+    },
+    {
+      "after": "'verify119'",
+      "before": "'verify118'",
+      "count": 1,
+      "positions_after": [
+        22302
+      ]
+    },
+    {
+      "after": "signer119",
+      "before": "signer118",
+      "count": 1,
+      "positions_after": [
+        22553
+      ]
+    },
+    {
+      "after": "through119",
+      "before": "through118",
+      "count": 1,
+      "positions_after": [
+        23974
+      ]
+    },
+    {
+      "after": "to119",
+      "before": "to118",
+      "count": 1,
+      "positions_after": [
+        24235
+      ]
+    },
+    {
+      "after": "version_code=119",
+      "before": "version_code=118",
+      "count": 2,
+      "positions_after": [
+        24338,
+        24756
+      ]
+    },
+    {
+      "after": "compile_result['version_code'] == 119",
+      "before": "compile_result['version_code'] == 118",
+      "count": 1,
+      "positions_after": [
+        15948
+      ]
+    },
+    {
+      "after": "versionCode='119'",
+      "before": "versionCode='118'",
+      "count": 1,
+      "positions_after": [
+        17419
+      ]
+    }
+  ],
+  "native_component_verifier_unchanged": true,
+  "original_author": {
+    "bytes": 26276,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/author/assemble118_bound_r1.py",
+    "sha256": "bef9bab313571392daeb1d3cce329a7bf4810e05a927b4a887b2cdddc176477d"
+  },
+  "phone_operations": 0,
+  "schema": "hepta.candidate119.original-assembler-derivation.v1",
+  "source_delta_only_nine_files": true,
+  "whole_original_restored": true
+}

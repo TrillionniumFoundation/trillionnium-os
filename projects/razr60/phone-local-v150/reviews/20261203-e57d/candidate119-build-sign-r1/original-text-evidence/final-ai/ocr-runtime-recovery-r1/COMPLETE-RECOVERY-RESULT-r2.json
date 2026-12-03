@@ -1,0 +1,725 @@
+{
+  "actual_peer_member_order": [
+    "com/paddle/ocr/EngineConfig.class",
+    "com/paddle/ocr/PaddleOCRConfig.class",
+    "com/paddle/ocr/engine/DetectionEngine.class",
+    "com/paddle/ocr/engine/DetectionEngine$DetectionResult.class",
+    "com/paddle/ocr/engine/OCREngine.class",
+    "com/paddle/ocr/engine/OCREngineResult.class",
+    "com/paddle/ocr/engine/ORTSessionManager.class",
+    "com/paddle/ocr/engine/RecognitionEngine.class",
+    "com/paddle/ocr/engine/RecognitionEngine$RecognitionResult.class",
+    "com/paddle/ocr/model/ModelConfig.class",
+    "com/paddle/ocr/model/ModelConfig$Companion.class",
+    "com/paddle/ocr/model/OCRBox.class",
+    "com/paddle/ocr/model/OCRError.class",
+    "com/paddle/ocr/model/OCRError$ConfigParseFailed.class",
+    "com/paddle/ocr/model/OCRError$DecodeError.class",
+    "com/paddle/ocr/model/OCRError$InferenceFailed.class",
+    "com/paddle/ocr/model/OCRError$InvalidImage.class",
+    "com/paddle/ocr/model/OCRError$ModelLoadFailed.class",
+    "com/paddle/ocr/model/OCRError$ModelNotFound.class",
+    "com/paddle/ocr/model/OCRResult.class",
+    "com/paddle/ocr/postprocess/BoxSorter.class",
+    "com/paddle/ocr/postprocess/CTCDecoder.class",
+    "com/paddle/ocr/postprocess/DBPostProcessor.class",
+    "com/paddle/ocr/postprocess/PolygonUnclip.class",
+    "com/paddle/ocr/postprocess/QuadGeometry.class",
+    "com/paddle/ocr/postprocess/QuadGeometry$orderMinAreaRectPoints$$inlined$sortedBy$1.class",
+    "com/paddle/ocr/postprocess/QuadTextCrop.class",
+    "com/paddle/ocr/preprocess/DetPreprocessResult.class",
+    "com/paddle/ocr/preprocess/DetPreprocessor.class",
+    "com/paddle/ocr/preprocess/RecPreprocessResult.class",
+    "com/paddle/ocr/preprocess/RecPreprocessor.class",
+    "com/paddle/ocr/util/BitmapUtils.class",
+    "com/paddle/ocr/util/ImageUtils.class",
+    "com/paddle/ocr/util/MathUtils.class",
+    "com/paddle/ocr/util/OpenCVUtils.class",
+    "com/paddle/ocr/util/YamlUtils.class",
+    "org/trillionnium/hepta/ocr/PpOcrTinyBridge.class",
+    "org/trillionnium/hepta/ocr/PpOcrTinyBridge$Call.class",
+    "org/trillionnium/hepta/ocr/PpOcrTinyBridge$Cancellation.class",
+    "org/trillionnium/hepta/ocr/PpOcrTinyBridge$Output.class",
+    "org/trillionnium/hepta/ocr/PpOcrTinyBridge$Registration.class",
+    "org/trillionnium/hepta/ocr/PpOcrTinyBridge$TextBox.class"
+  ],
+  "all20_members_verified": true,
+  "complete_original_runtime_verifier_passed": true,
+  "dex_decompiled": false,
+  "dex_used_as_jar": false,
+  "exact_projection": {
+    "bytes": 143603,
+    "compression": "deflate",
+    "compression_level": 6,
+    "metadata": "peer_metadata",
+    "order": "binary_path_without_class_suffix",
+    "sha256": "dfdd2486e8aee4640f0a6427a086d79234e0afde18a094c72f0f4a7e1a030be8"
+  },
+  "installed_on_phone": false,
+  "java_classes_recompiled": false,
+  "member_name_proof": {
+    "bytes": 2907,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/ORIGINAL-OPENCV59-MEMBERS.json",
+    "sha256": "961001a1b12f7f7453276a80528b3866d1dc7a9e8baef697dcb47c532a866737"
+  },
+  "original118_class_inventory": {
+    "bytes": 458097,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/SDK-CLASS-INVENTORY.json",
+    "sha256": "66b51198c0b3913bad54c3397b520dde31fcf3f32064d196490d44d218c8a05f"
+  },
+  "original_class_bytes": [
+    {
+      "bytes": 4288,
+      "path": "org/opencv/android/Utils.class",
+      "sha256": "256297f260d975e793c3ab4e3530c2b6c851a7c021111062255489dfe972efeb"
+    },
+    {
+      "bytes": 1285,
+      "path": "org/opencv/core/Algorithm.class",
+      "sha256": "396f4c70ae3fac0f003c0777da92b35ab2007d0d9978955ce6538bc4f57c2816"
+    },
+    {
+      "bytes": 4914,
+      "path": "org/opencv/core/AtableUByte.class",
+      "sha256": "7cd836e5af01b490eed87ded220fe2c529c7a47cfb1d4c0c13efb768f7a08b64"
+    },
+    {
+      "bytes": 4927,
+      "path": "org/opencv/core/AtableUShort.class",
+      "sha256": "636e0b9c26bdf1a99d5db98c54dd157163e67012b31d15c55e101be4a0df8667"
+    },
+    {
+      "bytes": 594,
+      "path": "org/opencv/core/Core$MinMaxLocResult.class",
+      "sha256": "cf34f768b64301c9aee228a0ef530adb6c0efbe20bbf82155025f487150ee901"
+    },
+    {
+      "bytes": 42633,
+      "path": "org/opencv/core/Core.class",
+      "sha256": "fd9d5762d11d70fd1eb2b9d541c7ff607f0570c9ee7d02fe5d90c9d9665df999"
+    },
+    {
+      "bytes": 695,
+      "path": "org/opencv/core/CvException.class",
+      "sha256": "2e3130fc34d4a78efc07629afc97cdc251d7fa0638bf23d78b3bf3c26393a405"
+    },
+    {
+      "bytes": 4262,
+      "path": "org/opencv/core/CvType.class",
+      "sha256": "19b97af3b828d4a0db00047970c5dbbdf331de6e05aab7c731715a4b34871952"
+    },
+    {
+      "bytes": 1362,
+      "path": "org/opencv/core/DMatch.class",
+      "sha256": "0fa219a6405ff8d8f177198048f0c8f7c48908d7a728013c081d4ca87bd3b717"
+    },
+    {
+      "bytes": 1869,
+      "path": "org/opencv/core/KeyPoint.class",
+      "sha256": "f522830ffdced4216eeb8c0177deab4fa601cc0d7b5e1c2a5fc4b268f194af70"
+    },
+    {
+      "bytes": 1077,
+      "path": "org/opencv/core/Mat$Atable.class",
+      "sha256": "04cf8d38cc2a2ff44d80965f3e1bc381ad0eacfb4e4f2a044f782f5cd7edac6f"
+    },
+    {
+      "bytes": 691,
+      "path": "org/opencv/core/Mat$AtableBase.class",
+      "sha256": "c365e1f37d62f49db3b65eb8524ea74e2163bb0a8adfd41df929e0551ac6bd96"
+    },
+    {
+      "bytes": 3857,
+      "path": "org/opencv/core/Mat$AtableByte.class",
+      "sha256": "f576dd72078a094628bcc8dc1398f54d5962e1311104f8d45ae26d0308d1de7f"
+    },
+    {
+      "bytes": 3895,
+      "path": "org/opencv/core/Mat$AtableDouble.class",
+      "sha256": "c9be03c2636492ee2f6e8bf22aca2b0358f990d0b7a782d37a92682f9e00f420"
+    },
+    {
+      "bytes": 3905,
+      "path": "org/opencv/core/Mat$AtableFloat.class",
+      "sha256": "2c6eca99330d97ea4081eaab0f73034e1988a38c79ce1f8e64f58744a0c8e29f"
+    },
+    {
+      "bytes": 3905,
+      "path": "org/opencv/core/Mat$AtableInteger.class",
+      "sha256": "3bb7ae1f9db5d3c0c28b1115d4ad4e0f5e820bc28d6dc2e880ef481d6c2a0e7b"
+    },
+    {
+      "bytes": 3876,
+      "path": "org/opencv/core/Mat$AtableShort.class",
+      "sha256": "a78540983be5078cfd2c6945d8c356ed9aed453351ffb07b5d3ea4f3a438a502"
+    },
+    {
+      "bytes": 1125,
+      "path": "org/opencv/core/Mat$Tuple2.class",
+      "sha256": "835be916cf8baa707ae043cb359ddd6cfc297b0d3adccfb019b5cc869bb7f102"
+    },
+    {
+      "bytes": 1375,
+      "path": "org/opencv/core/Mat$Tuple3.class",
+      "sha256": "39dd95059117722f514fb4a70e1267735093295ad41867a81a978bb58b6514fa"
+    },
+    {
+      "bytes": 1626,
+      "path": "org/opencv/core/Mat$Tuple4.class",
+      "sha256": "c6a87a75cf56cc87a8d427ba797110b349d32ea1ddb8bdee33b6395d5a0c243e"
+    },
+    {
+      "bytes": 25173,
+      "path": "org/opencv/core/Mat.class",
+      "sha256": "4413e682c20599b574b6d2219ce1e202c48d3f8ca8ec6f9b75f5fc889d286597"
+    },
+    {
+      "bytes": 8167,
+      "path": "org/opencv/core/MatAtKt.class",
+      "sha256": "951ccec564f71c1165081f2c887b518af66fb1717a010fb1490e291603a760a5"
+    },
+    {
+      "bytes": 3626,
+      "path": "org/opencv/core/MatOfByte.class",
+      "sha256": "eab267d5813adb611c74c9df4118190e958675c49133944a4c55a0f8d7d1178e"
+    },
+    {
+      "bytes": 3214,
+      "path": "org/opencv/core/MatOfDMatch.class",
+      "sha256": "2eecf78364872c548b6ccacb48bd8bd846b15a84336154f2212a79c56e1dc6d9"
+    },
+    {
+      "bytes": 3089,
+      "path": "org/opencv/core/MatOfDouble.class",
+      "sha256": "c6d395eeda2bdeb1d1b100ecb92456762aaeb233c0d63602fa12ceeb8f256148"
+    },
+    {
+      "bytes": 3074,
+      "path": "org/opencv/core/MatOfFloat.class",
+      "sha256": "3b1ba3c9f91af2e605573d4d624a3850ae782a05f94341fe18cc31ca0dcdb92b"
+    },
+    {
+      "bytes": 3078,
+      "path": "org/opencv/core/MatOfFloat4.class",
+      "sha256": "e3dfd3c4dbb1de05336f6453412cc152ef5fa2841b06367d6f1d3b4c90f92f04"
+    },
+    {
+      "bytes": 3084,
+      "path": "org/opencv/core/MatOfFloat6.class",
+      "sha256": "b46ed660c01440f1bd911259824e4cf9efa087d9b6e19922c76f7d57f0bc88df"
+    },
+    {
+      "bytes": 3070,
+      "path": "org/opencv/core/MatOfInt.class",
+      "sha256": "1488abe7d8488821243947b9adad4e2ba7825cd7d92ba96a70948a542847e76f"
+    },
+    {
+      "bytes": 3069,
+      "path": "org/opencv/core/MatOfInt4.class",
+      "sha256": "8d7bb5857d65c0f7407aa53d3619f37d0a6ee741d80354f56e8c0f6ba8b8f5e7"
+    },
+    {
+      "bytes": 3265,
+      "path": "org/opencv/core/MatOfKeyPoint.class",
+      "sha256": "5abbfaf8b10762d7e4c254a03af5cc6b753fad11e0480e65232be7cf65ed5ef9"
+    },
+    {
+      "bytes": 2897,
+      "path": "org/opencv/core/MatOfPoint.class",
+      "sha256": "7be4224e0aaac08b855e2225b19ef0a12aad166256fe654f4bfc389cba1dbf33"
+    },
+    {
+      "bytes": 2905,
+      "path": "org/opencv/core/MatOfPoint2f.class",
+      "sha256": "5e2e3a99c40e6878b19024d0765ddec490ed6062d39793c57ca749134bbd1c94"
+    },
+    {
+      "bytes": 2951,
+      "path": "org/opencv/core/MatOfPoint3.class",
+      "sha256": "9f374c80e78e329374f33e7f8b9f1f58a132343330f19f5f43e9b6f7e27d60c3"
+    },
+    {
+      "bytes": 2955,
+      "path": "org/opencv/core/MatOfPoint3f.class",
+      "sha256": "001f222e45e8c299df94b52cdbffde0c45f47f899ae4095adbaec768a57d79fb"
+    },
+    {
+      "bytes": 2966,
+      "path": "org/opencv/core/MatOfRect.class",
+      "sha256": "42cf59e05bbe737459d4866e1d7cab1e2916f8b064820b2eb4855e79248d2f30"
+    },
+    {
+      "bytes": 3002,
+      "path": "org/opencv/core/MatOfRect2d.class",
+      "sha256": "bde1648b6a075ff0558d1fab79747d8238c24011343630c5c7c29840fc5a63a1"
+    },
+    {
+      "bytes": 3314,
+      "path": "org/opencv/core/MatOfRotatedRect.class",
+      "sha256": "b9549ab1499860c2cf896ce7bd7febcc225291a5aaf9c94e80f9c611511fc10f"
+    },
+    {
+      "bytes": 2178,
+      "path": "org/opencv/core/Point.class",
+      "sha256": "3c79c03d371ad93dcb0522622f31b290fe4e79b95893c0d3579d083c97a85901"
+    },
+    {
+      "bytes": 2523,
+      "path": "org/opencv/core/Point3.class",
+      "sha256": "46f1ed9613c028d58a8c65d9d5306e532533d13228e1444aeb297c03bbc422ba"
+    },
+    {
+      "bytes": 2535,
+      "path": "org/opencv/core/Range.class",
+      "sha256": "2c85e2796dd9b8eda0d08642ccc969eceb9966ee0950bc3c7d6d35308ce14c94"
+    },
+    {
+      "bytes": 3557,
+      "path": "org/opencv/core/Rect.class",
+      "sha256": "7a714709f8a7737b42c6afec4d76d2512e66aba1d2b0ee7e15fcf7b3e1a561dc"
+    },
+    {
+      "bytes": 3525,
+      "path": "org/opencv/core/Rect2d.class",
+      "sha256": "1aa3cedfe31683b29bbd5ced35bc268bd4cb92f6a456cc6ff03a33dd20035027"
+    },
+    {
+      "bytes": 3791,
+      "path": "org/opencv/core/RotatedRect.class",
+      "sha256": "7d71738c0e17f6c7a6f6a3909a9bd058975ac2542fcdc9742617fccdf573574a"
+    },
+    {
+      "bytes": 3048,
+      "path": "org/opencv/core/Scalar.class",
+      "sha256": "f9261bffe9e8bd89cd56cfe8e69d3571c481062a7a2194efb43eee789b633f35"
+    },
+    {
+      "bytes": 2210,
+      "path": "org/opencv/core/Size.class",
+      "sha256": "8ca26e17feac0d59acbdd285e1733562203a16a2236fd6a8d59f283454ddfc3e"
+    },
+    {
+      "bytes": 2205,
+      "path": "org/opencv/core/TermCriteria.class",
+      "sha256": "25194bacb1a8283d1894cf24c23aa11920b4a2e9c6e57977a90937286cdfbfa2"
+    },
+    {
+      "bytes": 2047,
+      "path": "org/opencv/core/TickMeter.class",
+      "sha256": "34451e1b69c2f275dcca05447c831064ee608cb52e4fd33e1bab0e1bd93e4014"
+    },
+    {
+      "bytes": 7182,
+      "path": "org/opencv/imgcodecs/Imgcodecs.class",
+      "sha256": "d91b1b1f5a50292ce1dd12baf32994fb5acfb680cb4ff27bb55f21bb8ec1ba3e"
+    },
+    {
+      "bytes": 1738,
+      "path": "org/opencv/imgproc/CLAHE.class",
+      "sha256": "b334cf50b2bf47b5bf84cfff0d1fae2e87098f7d75509221a9eab8dd94f9f5f8"
+    },
+    {
+      "bytes": 3951,
+      "path": "org/opencv/imgproc/GeneralizedHough.class",
+      "sha256": "bf7ec8473107baaffb40bea11fcbec8b059f21925bb7ace4106ba3efb05ac6b7"
+    },
+    {
+      "bytes": 1242,
+      "path": "org/opencv/imgproc/GeneralizedHoughBallard.class",
+      "sha256": "4cf591e1d3f541fce9384ebbe3fe7749c5722145cd705335815669fbddae4711"
+    },
+    {
+      "bytes": 3767,
+      "path": "org/opencv/imgproc/GeneralizedHoughGuil.class",
+      "sha256": "3ebe2028da806e4ef8b87b37e2df59f03129037daf76c8f46839b054cc82da44"
+    },
+    {
+      "bytes": 98397,
+      "path": "org/opencv/imgproc/Imgproc.class",
+      "sha256": "b7f4f0d4631d963381b22d9d32c252036372736722b9958e76de6bd94634bd34"
+    },
+    {
+      "bytes": 4325,
+      "path": "org/opencv/imgproc/IntelligentScissorsMB.class",
+      "sha256": "773b261b8ede94a8ff8adc86063d0feaf9ac4c1a130b9c6fb972a58c78e6b7e4"
+    },
+    {
+      "bytes": 2479,
+      "path": "org/opencv/imgproc/LineSegmentDetector.class",
+      "sha256": "50ef6cc4552148836fdf30ab6e724172449d95fb88645beb7acd65ea7acd9f2a"
+    },
+    {
+      "bytes": 7391,
+      "path": "org/opencv/imgproc/Moments.class",
+      "sha256": "b65b5efefb3f0bdd0e97bf77c3b8e7912cf81a4818514c66e3fee14bab3df792"
+    },
+    {
+      "bytes": 6336,
+      "path": "org/opencv/imgproc/Subdiv2D.class",
+      "sha256": "e7c917aa62842a7ee647c4b1b40a3a9b9db2525fcbcf7f03c36fbde37c16b79d"
+    },
+    {
+      "bytes": 24778,
+      "path": "org/opencv/utils/Converters.class",
+      "sha256": "3346bafce5e2d07424b21d0e7754c88a0c53d7381b516acb73da02af50c64549"
+    }
+  ],
+  "original_java_class_count": 59,
+  "original_runtime_path_recreated": false,
+  "original_upstream_classes": {
+    "bytes": 391205,
+    "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/upstream/opencv-4.5.3-classes.jar",
+    "sha256": "37dcd6750d7fdcf6ff51b4ac33bf328df7e5614336a5147150022ccb3ea0fa7c"
+  },
+  "package_members": [
+    "MANIFEST.json",
+    "assets/hepta-ppocr6-tiny/det/inference.onnx",
+    "assets/hepta-ppocr6-tiny/rec/inference.onnx",
+    "assets/hepta-ppocr6-tiny/rec/inference.yml",
+    "build-tools/r8-8.7.18.jar",
+    "java-resources/kotlin/annotation/annotation.kotlin_builtins",
+    "java-resources/kotlin/collections/collections.kotlin_builtins",
+    "java-resources/kotlin/coroutines/coroutines.kotlin_builtins",
+    "java-resources/kotlin/internal/internal.kotlin_builtins",
+    "java-resources/kotlin/kotlin.kotlin_builtins",
+    "java-resources/kotlin/ranges/ranges.kotlin_builtins",
+    "java-resources/kotlin/reflect/reflect.kotlin_builtins",
+    "java/annotations-23.0.0.jar",
+    "java/kotlin-stdlib-2.1.0.jar",
+    "java/onnxruntime-android-1.21.1.jar",
+    "java/opencv453-ocr.jar",
+    "java/ppocr6-sync-engine.jar",
+    "native/arm64-v8a/libonnxruntime.so",
+    "native/arm64-v8a/libonnxruntime4j_jni.so",
+    "native/arm64-v8a/libopencv_java4.so"
+  ],
+  "package_root": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package",
+  "passed": true,
+  "peer_matching_order_rules": [
+    "binary_path_without_class_suffix",
+    "binary_java_name_without_class_suffix"
+  ],
+  "phone_operations": 0,
+  "projection_attempts": [
+    {
+      "bytes": 143603,
+      "compression": "deflate",
+      "compression_level": 6,
+      "metadata": "peer_metadata",
+      "order": "binary_path_without_class_suffix",
+      "sha256": "dfdd2486e8aee4640f0a6427a086d79234e0afde18a094c72f0f4a7e1a030be8"
+    }
+  ],
+  "public_copies": [
+    {
+      "destination": {
+        "bytes": 17650417,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/build-tools/r8-8.7.18.jar",
+        "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+      },
+      "source": {
+        "bytes": 17650417,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/build-tools/r8-8.7.18.jar",
+        "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+      }
+    },
+    {
+      "destination": {
+        "bytes": 29371,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java/annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      "source": {
+        "bytes": 29371,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/java/annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      }
+    },
+    {
+      "destination": {
+        "bytes": 1690048,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java/kotlin-stdlib-2.1.0.jar",
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "source": {
+        "bytes": 1690048,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/java/kotlin-stdlib-2.1.0.jar",
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      }
+    },
+    {
+      "destination": {
+        "bytes": 110888,
+        "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java/onnxruntime-android-1.21.1.jar",
+        "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+      },
+      "source": {
+        "bytes": 110888,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/java/onnxruntime-android-1.21.1.jar",
+        "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+      }
+    }
+  ],
+  "public_download_result": {
+    "bytes": 4591,
+    "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/RESULT.json",
+    "sha256": "a61817a480b2a43d04b7aa660ac3dcc7acb57c8f67b76f1cfb65364e79b560d6"
+  },
+  "recovered_jar": {
+    "bytes": 143603,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/ocr-runtime-recovery-r1/package/java/opencv453-ocr.jar",
+    "sha256": "dfdd2486e8aee4640f0a6427a086d79234e0afde18a094c72f0f4a7e1a030be8"
+  },
+  "schema": "hepta.candidate119.complete-ocr-runtime-recovery.v1",
+  "source_pin_manifest": {
+    "bytes": 15448,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/source/native/calendar-ocr-runtime-pins.json",
+    "sha256": "08ce0b2ea00e911982f7078750c1aa983a99dcc95a1c7c5aae1b1809250a6859"
+  },
+  "source_pins_modified": false,
+  "unchanged_peer_member_order_sorted": false,
+  "unchanged_peer_zip_metadata": {
+    "comment_hex": "",
+    "compress_type": 8,
+    "create_system": 3,
+    "create_version": 20,
+    "date_time": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "external_attr": 2175008768,
+    "extra_hex": "",
+    "extract_version": 20,
+    "flag_bits": 0,
+    "internal_attr": 0,
+    "reserved": 0,
+    "volume": 0
+  },
+  "unchanged_peer_zip_metadata_uniform": true,
+  "verified_runtime_receipt": {
+    "additional_cpp_runtime": false,
+    "all_native_load_segments_16k": true,
+    "android_components_added": [],
+    "files": [
+      {
+        "apk_path": "assets/hepta-ppocr6-tiny/det/inference.onnx",
+        "bytes": 1780590,
+        "path": "assets/hepta-ppocr6-tiny/det/inference.onnx",
+        "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+      },
+      {
+        "apk_path": "assets/hepta-ppocr6-tiny/rec/inference.onnx",
+        "bytes": 4462639,
+        "path": "assets/hepta-ppocr6-tiny/rec/inference.onnx",
+        "sha256": "9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6"
+      },
+      {
+        "apk_path": "assets/hepta-ppocr6-tiny/rec/inference.yml",
+        "bytes": 55571,
+        "path": "assets/hepta-ppocr6-tiny/rec/inference.yml",
+        "sha256": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+      },
+      {
+        "bytes": 17650417,
+        "path": "build-tools/r8-8.7.18.jar",
+        "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+      },
+      {
+        "apk_path": "kotlin/annotation/annotation.kotlin_builtins",
+        "bytes": 865,
+        "path": "java-resources/kotlin/annotation/annotation.kotlin_builtins",
+        "sha256": "f6bf68d4798ece5071900772a4a87150314aed3788e042d9e30ab60a0857b211"
+      },
+      {
+        "apk_path": "kotlin/collections/collections.kotlin_builtins",
+        "bytes": 3635,
+        "path": "java-resources/kotlin/collections/collections.kotlin_builtins",
+        "sha256": "91d6cd4138e850c100a2dec88a965453b0042bf7f6f51202fe4b1efba38e96c0"
+      },
+      {
+        "apk_path": "kotlin/coroutines/coroutines.kotlin_builtins",
+        "bytes": 137,
+        "path": "java-resources/kotlin/coroutines/coroutines.kotlin_builtins",
+        "sha256": "98ab3a3c18fcb237528dd63fa489815c583e1d6c13debd2a27ac6d74ccf8717b"
+      },
+      {
+        "apk_path": "kotlin/internal/internal.kotlin_builtins",
+        "bytes": 583,
+        "path": "java-resources/kotlin/internal/internal.kotlin_builtins",
+        "sha256": "7489c6bcec13d048a4ce9d9f3bafa1a11bfa08021bfa0e07166978d0bc5e450a"
+      },
+      {
+        "apk_path": "kotlin/kotlin.kotlin_builtins",
+        "bytes": 18653,
+        "path": "java-resources/kotlin/kotlin.kotlin_builtins",
+        "sha256": "d03111a486daaa503eb6c17aa6770daf744a9b668f54a75b419d1de3deb868a0"
+      },
+      {
+        "apk_path": "kotlin/ranges/ranges.kotlin_builtins",
+        "bytes": 3349,
+        "path": "java-resources/kotlin/ranges/ranges.kotlin_builtins",
+        "sha256": "ecf5a840ebf529fd9d1fa8216febc191b8559412a1068554266f64bc3b6f8428"
+      },
+      {
+        "apk_path": "kotlin/reflect/reflect.kotlin_builtins",
+        "bytes": 2370,
+        "path": "java-resources/kotlin/reflect/reflect.kotlin_builtins",
+        "sha256": "b549fbaa2455d8bd417f44e3df1af2ff6802693a5aa0bb6a740848467b53b69a"
+      },
+      {
+        "bytes": 29371,
+        "class_count": 57,
+        "path": "java/annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "bytes": 1690048,
+        "class_count": 934,
+        "path": "java/kotlin-stdlib-2.1.0.jar",
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      {
+        "bytes": 110888,
+        "class_count": 59,
+        "path": "java/onnxruntime-android-1.21.1.jar",
+        "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+      },
+      {
+        "bytes": 143603,
+        "class_count": 59,
+        "path": "java/opencv453-ocr.jar",
+        "sha256": "dfdd2486e8aee4640f0a6427a086d79234e0afde18a094c72f0f4a7e1a030be8"
+      },
+      {
+        "bytes": 91781,
+        "class_count": 42,
+        "path": "java/ppocr6-sync-engine.jar",
+        "sha256": "f82c267dc995244445b9050cbc3fec37d714d6784baae8041bb1d2d28ad2727c"
+      },
+      {
+        "apk_name": "lib/arm64-v8a/libonnxruntime.so",
+        "bytes": 17908496,
+        "load_segments": [
+          {
+            "alignment": 16384,
+            "filesz": 17490240,
+            "memsz": 17490240,
+            "offset": 0,
+            "vaddr": 0
+          },
+          {
+            "alignment": 16384,
+            "filesz": 409160,
+            "memsz": 409280,
+            "offset": 17490240,
+            "vaddr": 17506624
+          },
+          {
+            "alignment": 16384,
+            "filesz": 6568,
+            "memsz": 53528,
+            "offset": 17899400,
+            "vaddr": 17932168
+          }
+        ],
+        "needed": [
+          "libdl.so",
+          "liblog.so",
+          "libm.so",
+          "libc.so"
+        ],
+        "path": "native/arm64-v8a/libonnxruntime.so",
+        "sha256": "11ef853b751532dc827bd7799f557f9495e2ee7523b9b355753fc0344576bd5e"
+      },
+      {
+        "apk_name": "lib/arm64-v8a/libonnxruntime4j_jni.so",
+        "bytes": 100632,
+        "load_segments": [
+          {
+            "alignment": 16384,
+            "filesz": 73056,
+            "memsz": 73056,
+            "offset": 0,
+            "vaddr": 0
+          },
+          {
+            "alignment": 16384,
+            "filesz": 816,
+            "memsz": 4768,
+            "offset": 73056,
+            "vaddr": 89440
+          }
+        ],
+        "needed": [
+          "libonnxruntime.so",
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "path": "native/arm64-v8a/libonnxruntime4j_jni.so",
+        "sha256": "f657216254a2f88fcbd89c5e73a2f7ae5a8145d092f8700951aedba8e4a60ef2"
+      },
+      {
+        "apk_name": "lib/arm64-v8a/libopencv_java4.so",
+        "bytes": 6448864,
+        "load_segments": [
+          {
+            "alignment": 16384,
+            "filesz": 6305536,
+            "memsz": 6305536,
+            "offset": 0,
+            "vaddr": 0
+          },
+          {
+            "alignment": 16384,
+            "filesz": 113008,
+            "memsz": 116992,
+            "offset": 6305536,
+            "vaddr": 6321920
+          },
+          {
+            "alignment": 16384,
+            "filesz": 27848,
+            "memsz": 693440,
+            "offset": 6418544,
+            "vaddr": 6451312
+          }
+        ],
+        "needed": [
+          "libdl.so",
+          "libm.so",
+          "liblog.so",
+          "libjnigraphics.so",
+          "libz.so",
+          "libc.so"
+        ],
+        "path": "native/arm64-v8a/libopencv_java4.so",
+        "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
+      }
+    ],
+    "java_program_class_count_excluding_module_descriptors": 1151,
+    "java_resources": 7,
+    "java_runtime_jars": 5,
+    "manifest": {
+      "bytes": 15448,
+      "path": "MANIFEST.json",
+      "sha256": "08ce0b2ea00e911982f7078750c1aa983a99dcc95a1c7c5aae1b1809250a6859"
+    },
+    "native_libraries": 3,
+    "ocr_assets": 3,
+    "permissions_added": [],
+    "phone_ocr_executed": false,
+    "schema": "hepta.calendar-ocr.verified-package.v1",
+    "source_pin_sha256": "08ce0b2ea00e911982f7078750c1aa983a99dcc95a1c7c5aae1b1809250a6859"
+  },
+  "verifier": {
+    "bytes": 11434,
+    "path": "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/source/tools/verify_calendar_ocr_runtime.py",
+    "sha256": "748775b1847ea5898b8c53e24efcc794fe83f96ee59bd52096258919db76df44"
+  },
+  "whole_peer_zip_reproduced": true
+}
