@@ -1,0 +1,48 @@
+{
+  "all185_rerun": false,
+  "files": [
+    {
+      "bytes": 3178,
+      "path": "CHANGES.diff",
+      "sha256": "0dccb2188bde4d5395eb4abf57577a86eb2ed6f29de4d3635998843b26a76608"
+    },
+    {
+      "bytes": 38322,
+      "path": "LINK-OBSERVATIONS.json",
+      "sha256": "fa7b1179b5f982df7fcb8ceca9c070c5763443ccc0a21df65b9aa0abbf868874"
+    },
+    {
+      "bytes": 4915,
+      "path": "PATCH.json",
+      "sha256": "014cc1adc8835da9f85358ed761461ef4d67082293e364763d86d9e91b1f21bf"
+    },
+    {
+      "bytes": 5760,
+      "path": "REPLAY-DERIVATION.json",
+      "sha256": "1ba5f72b9f5636fe39d3a87d7c05e18e49a32b7d7a7e7bb048e9005217297714"
+    },
+    {
+      "bytes": 5845,
+      "path": "author/archival_inventory119.py",
+      "sha256": "93d6d659fda8a655a9f2d14ff7a0d1a0fd414597c37f3444bfe0e8785348ced6"
+    },
+    {
+      "bytes": 3444,
+      "path": "author/launch_readonly_outer119.py",
+      "sha256": "952c603e005b6b07baca49898b39881032e116b716ffa5361453a4c3a13c5e28"
+    },
+    {
+      "bytes": 26285,
+      "path": "author/replay_outer119.py",
+      "sha256": "67a9da4fa8fe08c887660781d4574079b60b16fedf6e504e94bc33d02589956d"
+    },
+    {
+      "bytes": 91771,
+      "path": "host_gate086.py",
+      "sha256": "ee83b93be88e48a7f3be2540e071d2ae00aae9f141a402588a7f21c71a1c9403"
+    }
+  ],
+  "original_source_modified": false,
+  "phone_operations": 0,
+  "schema": "hepta.current119.readonly-outer-source.v1"
+}

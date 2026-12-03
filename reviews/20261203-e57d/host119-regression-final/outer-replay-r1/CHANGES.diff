@@ -1,0 +1,26 @@
+--- immutable-r3/host_gate086.py
++++ readonly-consumer/host_gate086.py
+@@ -794,7 +794,22 @@
+     need(proof["combined_observation_source"]==service_ref,"complete actual compiler Service binding")
+     import runpy
+     diagnostic=c.root/'tests/observation-diagnostics/run_host.py'
+-    c.file({'path':str(diagnostic),'bytes':131795,'sha256':'a65e17d181db3468e6f04aedb336c82f712447897a01660360b0ef3aa24053d7'},'source')
++    # This exact current119 helper was compiled/executed by the sealed185 run.
++    # Its two qualification-only edits must restore the complete original
++    # pinned helper before the unchanged Service/fixture assertions continue.
++    diagnostic_raw=c.file({'path':str(diagnostic),'bytes':132645,'sha256':'7d03ff9068a81227a8c9bff0de21530848f9accf2d901a2ec12b0f9b1ab5e46b'},'source')
++    diagnostic_inverse=diagnostic_raw.decode('utf-8')
++    diagnostic_edits=[("    if (len(raw),sha(raw))!=(94007,'080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5'):\n", "    if (len(raw),sha(raw))!=(135778,'0104edc20ec12f5d44abe89bf63f207f8cbbf371e2f22678993a23a18bf86065'):\n"), ('    if repair_candidates.get(relative)==(len(raw),sha(raw)):\n', "    if (repair_candidates.get(relative)==(len(raw),sha(raw))\n            or (relative,len(raw),sha(raw)) in [('AndroidManifest.xml', 2953, 'ace0d91f05b98c909679b3a86f8b125b1dd41f7677e344b13241f98017cf8309'), ('src/org/trillionnium/hepta/local/HeptaAccessibilityService.java', 1041678, '6193703d697a410ab85889a0f63c0ced4f72f1a12408447c6aa775c1d742f200'), ('src/org/trillionnium/hepta/local/LocalTaskController.java', 376936, 'f5f7151ad0367ff4d98749a7216b9accc227b1e8006f20e3c36daaa808f0b609'), ('src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java', 107612, '2d361018f75a2d9afeaa070ca4861d85026156d11eab65ba07b0fede765fab1f'), ('src/org/trillionnium/hepta/local/NativeAppDomain.java', 28278, '92843fffa1c725e7e62b1dfde28ff12e9c498922e16ee8cf4f91ab78ad8a0f0c'), ('src/org/trillionnium/hepta/local/NativeAppSession.java', 254970, 'b834200c7c5c657195328be3ebec00765c8fc11b21a3d6bb0b790268b5ba1f1a')]):\n")]
++    for old_text,new_text in reversed(diagnostic_edits):
++        need(diagnostic_inverse.count(new_text)==1,'one exact119 diagnostic qualification inverse')
++        diagnostic_inverse=diagnostic_inverse.replace(new_text,old_text,1)
++    diagnostic_old=diagnostic_inverse.encode('utf-8')
++    need(len(diagnostic_old)==131795 and hashlib.sha256(diagnostic_old).hexdigest()=='a65e17d181db3468e6f04aedb336c82f712447897a01660360b0ef3aa24053d7',
++         'complete original diagnostic helper restored; no validator/assertion edits')
++    for old_text,new_text in diagnostic_edits:
++        need(diagnostic_inverse.count(old_text)==1,'one exact119 diagnostic qualification forward')
++        diagnostic_inverse=diagnostic_inverse.replace(old_text,new_text,1)
++    need(diagnostic_inverse.encode('utf-8')==diagnostic_raw,'complete current diagnostic helper round trip')
+     current_observer=runpy.run_path(str(diagnostic))
+     service114,source115_proof=current_observer['source115_predecessor'](service.encode(),
+         'src/org/trillionnium/hepta/local/HeptaAccessibilityService.java')

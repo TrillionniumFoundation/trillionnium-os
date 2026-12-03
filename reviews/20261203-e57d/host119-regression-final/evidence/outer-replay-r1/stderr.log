@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/author/replay_outer119.py", line 260, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/author/replay_outer119.py", line 150, in main
+    archive_before=snapshot(A);archive_ref=save(O/'ORIGINAL-ARCHIVE-MANIFEST.json',dict(schema='hepta.current119.full185.original-archive.v1',root=str(A),files=archive_before,phone_operations=0))
+  File "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/author/replay_outer119.py", line 49, in snapshot
+    need(not p.is_symlink(),'no archive/source links')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/author/replay_outer119.py", line 28, in need
+    if not v:raise RuntimeError(m)
+             ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: no archive/source links

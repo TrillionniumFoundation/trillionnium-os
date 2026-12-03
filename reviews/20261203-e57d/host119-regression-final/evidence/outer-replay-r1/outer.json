@@ -1,0 +1,28 @@
+{
+  "elapsed_seconds": 1.6162701211869717,
+  "exit_code": 1,
+  "gate_processes_launched": 0,
+  "passed": false,
+  "phone_operations": 0,
+  "request": {
+    "bytes": 3506,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/execution-r1/DOCKER-REQUEST.json",
+    "sha256": "7a07f15526f05df5bfca45e7d4f6d3a441df66463ac45d1494cb578be6931e51"
+  },
+  "schema": "hepta.current119.readonly-outer-execution.v1",
+  "source_manifest": {
+    "bytes": 937,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/SOURCE-MANIFEST.json",
+    "sha256": "eed096c0b57fee305f19b4f7b981a264b79e04b9391a8d802375de6e616d26a2"
+  },
+  "stderr": {
+    "bytes": 997,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/execution-r1/stderr.log",
+    "sha256": "5b8ba52c7bb67bc2be84753c4b2e5aad97e5accbfe19d92b4e12ee68f4cab726"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/execution-r1/stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

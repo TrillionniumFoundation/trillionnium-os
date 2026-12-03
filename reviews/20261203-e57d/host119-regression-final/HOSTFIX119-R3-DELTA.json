@@ -1,0 +1,135 @@
+{
+  "changes": [
+    {
+      "candidate": {
+        "bytes": 16124,
+        "sha256": "75b4b1261744f6ae2f77d7798b10fc2cf13a4bedb769ff89d87ce6666fe82003"
+      },
+      "edits": [
+        {
+          "after": "nc.append(str(W/'tests/native-xiaomi-ordinary-preview/OrdinaryPreviewHostTest.java'))\n# The real119 Controller binds the existing task deadline and owned lease\n# exactly once before any frame. This old HOST H constructed Session directly.\n# Its new explicit120s task fixture is bounded by that same existing lease;\n# it never extends a lease, resets a clock, dispatches or changes a test case.\nlifetime_source=W/'tests/native-xiaomi-detail-scroll/DetailScrollHostTest.java'\nlifetime_raw=lifetime_source.read_bytes()\nassert dict(bytes=len(lifetime_raw),sha256=hashlib.sha256(lifetime_raw).hexdigest())=={'bytes': 34705, 'sha256': 'a3b394ffffd0b06a0ef0181dcbb9c588c22f49e745e846d8c9b44b46b6392e1d'},'complete unchanged original H fixture'\nlifetime_controller=W/PKG/'LocalTaskController.java'\nlifetime_controller_raw=lifetime_controller.read_bytes()\nassert dict(bytes=len(lifetime_controller_raw),sha256=hashlib.sha256(lifetime_controller_raw).hexdigest())==dict(bytes=376936,sha256='f5f7151ad0367ff4d98749a7216b9accc227b1e8006f20e3c36daaa808f0b609'),'complete actual119 Controller lifetime producer'\nlifetime_call='                nativeTask.bindOrderPreviewLifetime(background,deadline,SystemClock.elapsedRealtime());\\n'\nassert lifetime_controller_raw.decode().count(lifetime_call)==1,'one actual Controller lifetime binding'\nlifetime_before='                    env.session.generation,env.session.displayId(),()->{},(name,record)->journal.add(NativeAppEvidence.immutableMap(map(\"name\",name,\"record\",record))));\\n'\nlifetime_after='                    env.session.generation,env.session.displayId(),()->{},(name,record)->journal.add(NativeAppEvidence.immutableMap(map(\"name\",name,\"record\",record))));\\n            long fixtureTaskDeadline=Math.min(env.session.expiresElapsed,Math.addExact(SystemClock.elapsedRealtime(),120000L));\\n            task.bindOrderPreviewLifetime(env.session,fixtureTaskDeadline,SystemClock.elapsedRealtime());\\n'\nlifetime_text=once(lifetime_raw.decode(),lifetime_before,lifetime_after)\nassert once(lifetime_text,lifetime_after,lifetime_before).encode()==lifetime_raw,'complete original H inverse'\nlifetime_generated=D/'DetailScrollHostTest.java';lifetime_generated.write_text(lifetime_text)\nassert nc.count(str(lifetime_source))==1 and str(lifetime_generated) not in nc,'one original navigation H compiler input'\nnc[nc.index(str(lifetime_source))]=str(lifetime_generated)\nlifetime_proof=dict(schema='hepta.current119.ordinary-host-lifetime.v1',original_fixture=ref(lifetime_source),generated_fixture=ref(lifetime_generated),controller=ref(lifetime_controller),controller_call=lifetime_call,fixture_task_budget_ms=120000,clamped_to_existing_lease=True,whole_fixture_inverse_equal=True,original_test_cases_changed=False,production_lifetime_guard_replaced=False,phone_operations=0)\n",
+          "before": "nc.append(str(W/'tests/native-xiaomi-ordinary-preview/OrdinaryPreviewHostTest.java'))\n",
+          "count": 1
+        },
+        {
+          "after": "[W/PKG/'HeptaAccessibilityService.java',gpath,sampling_path,task_path,nav_path,oldg,oldsh,lifetime_source,Path(__file__)]",
+          "before": "[W/PKG/'HeptaAccessibilityService.java',gpath,sampling_path,task_path,nav_path,oldg,oldsh,Path(__file__)]",
+          "count": 1
+        },
+        {
+          "after": " current119_lifetime_fixture=lifetime_proof,\n parent_ui=ref(gpath),parent_sampling=ref(sampling_path),parent_full_controller=ref(task_path),parent_classes=class_refs,",
+          "before": " parent_ui=ref(gpath),parent_sampling=ref(sampling_path),parent_full_controller=ref(task_path),parent_classes=class_refs,",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 13345,
+        "sha256": "81b0e97fa850d7d001a05b43634fade35ef4efc8526dfebea363f3939fdbc5ec"
+      },
+      "path": "tests/native-xiaomi-ordinary-preview/run_host.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 48542,
+        "sha256": "4a00d4b78370e9bf8e26b0db985e5a6d3f83c38c9c6c4184489878194a14e692"
+      },
+      "edits": [
+        {
+          "after": "    relative=str(PKG/'HeptaAccessibilityService.java')\n    # Only this historical counterfactual receives the whole119->118 copy.\n    # None of the thirteen exact119 Service changes is extracted into this\n    # FORM fixture. Prove that closed absence before using unchanged115 logic.\n    qualified119=h.source115_qualification()\n    prior119,prefix119=qualified119['candidate119_predecessor'](service.encode(),relative,optional=True)\n    prefix119_record=None\n    if prefix119 is not None:\n        rows119=[row for row in qualified119['_CURRENT119']if row['path']==relative]\n        need(len(rows119)==1 and len(rows119[0]['splices'])==13\n             and rows119[0]['candidate']==dict(bytes=len(service.encode()),sha256=sha(service.encode()))\n             and rows119[0]['original']==dict(bytes=len(prior119),sha256=sha(prior119)),\n             'complete actual119/118 Service pair before historical-only fixture projection')\n        excluded119=[]\n        for ordinal,edit in enumerate(rows119[0]['splices']):\n            need(edit['after'] and text.count(edit['after'])==0,\n                 'every exact119 Service change is outside this unchanged FORM fixture')\n            excluded119.append(dict(ordinal=ordinal,actual119=dict(bytes=len(edit['after'].encode()),sha256=sha(edit['after'].encode())),generated_occurrences=0))\n        prefix119_record=dict(schema='hepta.current119.to118.ctrip-historical-fixture.v1',whole_source_qualification=prefix119,\n            excluded_complete119_contexts=excluded119,generated_before=dict(bytes=len(text.encode()),sha256=sha(text.encode())),\n            generated_after=dict(bytes=len(text.encode()),sha256=sha(text.encode())),whole_generated_unchanged=True,\n            primary_current_compilation_unchanged=True,historical_fixture_only=True,phone_operations=0)\n        service=prior119.decode()\n    previous,proof=h.source115_predecessor(service.encode(),relative)\n",
+          "before": "    relative=str(PKG/'HeptaAccessibilityService.java')\n    previous,proof=h.source115_predecessor(service.encode(),relative)\n",
+          "count": 1
+        },
+        {
+          "after": "    return previous.decode(),work,dict(schema='hepta.current115.to114.ctrip-historical-fixture.v1',\n        source119_historical_fixture_prefix=prefix119_record,\n",
+          "before": "    return previous.decode(),work,dict(schema='hepta.current115.to114.ctrip-historical-fixture.v1',\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 46694,
+        "sha256": "de69ad4a5a440f8a353a849aaaa8489016aeb8977c9589b45b6d98bf7c359462"
+      },
+      "path": "tests/native-ctrip-post-effect-read/run_host.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 66289,
+        "sha256": "3a1e5f93efbf4eb6777742de743203bace6b60c7ab830984fd1eaaeecd6802ac"
+      },
+      "edits": [
+        {
+          "after": "\ndef _ordinary119_host_producer_predecessor(raw):\n    identity=lambda value:{'bytes':len(value),'sha256':hashlib.sha256(value).hexdigest()}\n    need(identity(raw)=={'bytes': 16124, 'sha256': '75b4b1261744f6ae2f77d7798b10fc2cf13a4bedb769ff89d87ce6666fe82003'},'complete actual119 HOST producer before detached inverse')\n    text=raw.decode();original=text\n    pairs=[(\"nc.append(str(W/'tests/native-xiaomi-ordinary-preview/OrdinaryPreviewHostTest.java'))\\n\", 'nc.append(str(W/\\'tests/native-xiaomi-ordinary-preview/OrdinaryPreviewHostTest.java\\'))\\n# The real119 Controller binds the existing task deadline and owned lease\\n# exactly once before any frame. This old HOST H constructed Session directly.\\n# Its new explicit120s task fixture is bounded by that same existing lease;\\n# it never extends a lease, resets a clock, dispatches or changes a test case.\\nlifetime_source=W/\\'tests/native-xiaomi-detail-scroll/DetailScrollHostTest.java\\'\\nlifetime_raw=lifetime_source.read_bytes()\\nassert dict(bytes=len(lifetime_raw),sha256=hashlib.sha256(lifetime_raw).hexdigest())=={\\'bytes\\': 34705, \\'sha256\\': \\'a3b394ffffd0b06a0ef0181dcbb9c588c22f49e745e846d8c9b44b46b6392e1d\\'},\\'complete unchanged original H fixture\\'\\nlifetime_controller=W/PKG/\\'LocalTaskController.java\\'\\nlifetime_controller_raw=lifetime_controller.read_bytes()\\nassert dict(bytes=len(lifetime_controller_raw),sha256=hashlib.sha256(lifetime_controller_raw).hexdigest())==dict(bytes=376936,sha256=\\'f5f7151ad0367ff4d98749a7216b9accc227b1e8006f20e3c36daaa808f0b609\\'),\\'complete actual119 Controller lifetime producer\\'\\nlifetime_call=\\'                nativeTask.bindOrderPreviewLifetime(background,deadline,SystemClock.elapsedRealtime());\\\\n\\'\\nassert lifetime_controller_raw.decode().count(lifetime_call)==1,\\'one actual Controller lifetime binding\\'\\nlifetime_before=\\'                    env.session.generation,env.session.displayId(),()->{},(name,record)->journal.add(NativeAppEvidence.immutableMap(map(\"name\",name,\"record\",record))));\\\\n\\'\\nlifetime_after=\\'                    env.session.generation,env.session.displayId(),()->{},(name,record)->journal.add(NativeAppEvidence.immutableMap(map(\"name\",name,\"record\",record))));\\\\n            long fixtureTaskDeadline=Math.min(env.session.expiresElapsed,Math.addExact(SystemClock.elapsedRealtime(),120000L));\\\\n            task.bindOrderPreviewLifetime(env.session,fixtureTaskDeadline,SystemClock.elapsedRealtime());\\\\n\\'\\nlifetime_text=once(lifetime_raw.decode(),lifetime_before,lifetime_after)\\nassert once(lifetime_text,lifetime_after,lifetime_before).encode()==lifetime_raw,\\'complete original H inverse\\'\\nlifetime_generated=D/\\'DetailScrollHostTest.java\\';lifetime_generated.write_text(lifetime_text)\\nassert nc.count(str(lifetime_source))==1 and str(lifetime_generated) not in nc,\\'one original navigation H compiler input\\'\\nnc[nc.index(str(lifetime_source))]=str(lifetime_generated)\\nlifetime_proof=dict(schema=\\'hepta.current119.ordinary-host-lifetime.v1\\',original_fixture=ref(lifetime_source),generated_fixture=ref(lifetime_generated),controller=ref(lifetime_controller),controller_call=lifetime_call,fixture_task_budget_ms=120000,clamped_to_existing_lease=True,whole_fixture_inverse_equal=True,original_test_cases_changed=False,production_lifetime_guard_replaced=False,phone_operations=0)\\n'), (\"[W/PKG/'HeptaAccessibilityService.java',gpath,sampling_path,task_path,nav_path,oldg,oldsh,Path(__file__)]\", \"[W/PKG/'HeptaAccessibilityService.java',gpath,sampling_path,task_path,nav_path,oldg,oldsh,lifetime_source,Path(__file__)]\"), (' parent_ui=ref(gpath),parent_sampling=ref(sampling_path),parent_full_controller=ref(task_path),parent_classes=class_refs,', ' current119_lifetime_fixture=lifetime_proof,\\n parent_ui=ref(gpath),parent_sampling=ref(sampling_path),parent_full_controller=ref(task_path),parent_classes=class_refs,')]\n    for before,after in reversed(pairs):\n        need(text.count(after)==1,'one full119 HOST inverse context')\n        text=text.replace(after,before,1)\n    need(identity(text.encode())=={'bytes': 13345, 'sha256': '81b0e97fa850d7d001a05b43634fade35ef4efc8526dfebea363f3939fdbc5ec'},'complete unchanged original HOST producer')\n    previous=text\n    for before,after in pairs:\n        need(text.count(before)==1,'one complete original HOST forward context')\n        text=text.replace(before,after,1)\n    need(text==original,'whole actual119 HOST producer roundtrip')\n    return previous.encode()\n\ndef _ordinary119_lifetime_fixture(c,v):\n    original_ref=dict(path=str(c.root/'tests/native-xiaomi-detail-scroll/DetailScrollHostTest.java'),**{'bytes': 34705, 'sha256': 'a3b394ffffd0b06a0ef0181dcbb9c588c22f49e745e846d8c9b44b46b6392e1d'})\n    generated_ref=dict(path=str(c.out/'native-xiaomi-ordinary-preview/generated/DetailScrollHostTest.java'),**{'bytes': 34939, 'sha256': '36e4689c6f4e4f334ddca7cc27516e81f44d33210619e26c0bbd25e12881adc8'})\n    controller_ref=dict(path=str(c.root/PKG/'LocalTaskController.java'),bytes=376936,sha256='f5f7151ad0367ff4d98749a7216b9accc227b1e8006f20e3c36daaa808f0b609')\n    before='                    env.session.generation,env.session.displayId(),()->{},(name,record)->journal.add(NativeAppEvidence.immutableMap(map(\"name\",name,\"record\",record))));\\n';after='                    env.session.generation,env.session.displayId(),()->{},(name,record)->journal.add(NativeAppEvidence.immutableMap(map(\"name\",name,\"record\",record))));\\n            long fixtureTaskDeadline=Math.min(env.session.expiresElapsed,Math.addExact(SystemClock.elapsedRealtime(),120000L));\\n            task.bindOrderPreviewLifetime(env.session,fixtureTaskDeadline,SystemClock.elapsedRealtime());\\n'\n    original=c.file(original_ref,'source');generated=c.file(generated_ref,'output');controller=c.file(controller_ref,'source')\n    need(original.count(before.encode())==1 and generated.count(after.encode())==1\n         and original.replace(before.encode(),after.encode(),1)==generated\n         and generated.replace(after.encode(),before.encode(),1)==original,'entire HOST H inverse changes only one bounded original lifetime bind')\n    call='                nativeTask.bindOrderPreviewLifetime(background,deadline,SystemClock.elapsedRealtime());\\n'\n    need(controller.count(call.encode())==1,'actual119 Controller performs the same one-time owned lifetime bind')\n    expected=dict(schema='hepta.current119.ordinary-host-lifetime.v1',original_fixture=original_ref,generated_fixture=generated_ref,controller=controller_ref,controller_call=call,fixture_task_budget_ms=120000,clamped_to_existing_lease=True,whole_fixture_inverse_equal=True,original_test_cases_changed=False,production_lifetime_guard_replaced=False,phone_operations=0)\n    need(v.get('current119_lifetime_fixture')==expected,'complete source-bound bounded HOST lifetime adaptation')\n    for inventory in (v['inputs_before'],v['inputs_after']):\n        need([r for r in inventory if r['path']==original_ref['path']]==[original_ref]\n             and [r for r in inventory if r['path']==generated_ref['path']]==[generated_ref],\n             'one complete original and generated H in unchanged input inventories')\n    command=next(r for r in v['commands']if r['name']=='compile-complete-current-navigation')\n    need(command['argv'].count(generated_ref['path'])==1 and original_ref['path'] not in command['argv'],\n         'actual javac compiles precisely the bound H adaptation')\n\ndef _navigation_current114_comparison_view(c, v, ports, actual, recorded):",
+          "before": "def _navigation_current114_comparison_view(c, v, ports, actual, recorded):",
+          "count": 1
+        },
+        {
+          "after": "    producer=_ordinary119_host_producer_predecessor(_source(c,Path(\"tests/native-xiaomi-ordinary-preview/run_host.py\")))\n",
+          "before": "    producer=_source(c,Path(\"tests/native-xiaomi-ordinary-preview/run_host.py\"))\n",
+          "count": 1
+        },
+        {
+          "after": "    _ordinary119_lifetime_fixture(c,v)\n    compiled_historical_ports=_navigation_platform_ports(c, v)\n",
+          "before": "    compiled_historical_ports=_navigation_platform_ports(c, v)\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 58807,
+        "sha256": "999208ba41ea7cb09b1398db9beed8ca6915e60b0404dcb4c8264dc37b82e754"
+      },
+      "path": "tools/host_gate085.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 89387,
+        "sha256": "737bd73f72d0c4c3b81e56344c68876b08e678568a9c4f2a81d60eb82fa529b8"
+      },
+      "edits": [
+        {
+          "after": "\ndef _posteffect119_host_producer_predecessor(raw):\n    identity=lambda value:{'bytes':len(value),'sha256':hashlib.sha256(value).hexdigest()}\n    need(identity(raw)=={'bytes': 48542, 'sha256': '4a00d4b78370e9bf8e26b0db985e5a6d3f83c38c9c6c4184489878194a14e692'},'complete actual119 HOST producer before detached inverse')\n    text=raw.decode();original=text\n    pairs=[(\"    relative=str(PKG/'HeptaAccessibilityService.java')\\n    previous,proof=h.source115_predecessor(service.encode(),relative)\\n\", \"    relative=str(PKG/'HeptaAccessibilityService.java')\\n    # Only this historical counterfactual receives the whole119->118 copy.\\n    # None of the thirteen exact119 Service changes is extracted into this\\n    # FORM fixture. Prove that closed absence before using unchanged115 logic.\\n    qualified119=h.source115_qualification()\\n    prior119,prefix119=qualified119['candidate119_predecessor'](service.encode(),relative,optional=True)\\n    prefix119_record=None\\n    if prefix119 is not None:\\n        rows119=[row for row in qualified119['_CURRENT119']if row['path']==relative]\\n        need(len(rows119)==1 and len(rows119[0]['splices'])==13\\n             and rows119[0]['candidate']==dict(bytes=len(service.encode()),sha256=sha(service.encode()))\\n             and rows119[0]['original']==dict(bytes=len(prior119),sha256=sha(prior119)),\\n             'complete actual119/118 Service pair before historical-only fixture projection')\\n        excluded119=[]\\n        for ordinal,edit in enumerate(rows119[0]['splices']):\\n            need(edit['after'] and text.count(edit['after'])==0,\\n                 'every exact119 Service change is outside this unchanged FORM fixture')\\n            excluded119.append(dict(ordinal=ordinal,actual119=dict(bytes=len(edit['after'].encode()),sha256=sha(edit['after'].encode())),generated_occurrences=0))\\n        prefix119_record=dict(schema='hepta.current119.to118.ctrip-historical-fixture.v1',whole_source_qualification=prefix119,\\n            excluded_complete119_contexts=excluded119,generated_before=dict(bytes=len(text.encode()),sha256=sha(text.encode())),\\n            generated_after=dict(bytes=len(text.encode()),sha256=sha(text.encode())),whole_generated_unchanged=True,\\n            primary_current_compilation_unchanged=True,historical_fixture_only=True,phone_operations=0)\\n        service=prior119.decode()\\n    previous,proof=h.source115_predecessor(service.encode(),relative)\\n\"), (\"    return previous.decode(),work,dict(schema='hepta.current115.to114.ctrip-historical-fixture.v1',\\n\", \"    return previous.decode(),work,dict(schema='hepta.current115.to114.ctrip-historical-fixture.v1',\\n        source119_historical_fixture_prefix=prefix119_record,\\n\")]\n    for before,after in reversed(pairs):\n        need(text.count(after)==1,'one full119 HOST inverse context')\n        text=text.replace(after,before,1)\n    need(identity(text.encode())=={'bytes': 46694, 'sha256': 'de69ad4a5a440f8a353a849aaaa8489016aeb8977c9589b45b6d98bf7c359462'},'complete unchanged original HOST producer')\n    previous=text\n    for before,after in pairs:\n        need(text.count(before)==1,'one complete original HOST forward context')\n        text=text.replace(before,after,1)\n    need(text==original,'whole actual119 HOST producer roundtrip')\n    return previous.encode()\n\ndef _posteffect115_host_producer_predecessor(c,raw):",
+          "before": "def _posteffect115_host_producer_predecessor(c,raw):",
+          "count": 1
+        },
+        {
+          "after": "    raw=_posteffect115_host_producer_predecessor(c,_posteffect119_host_producer_predecessor(raw))\n",
+          "before": "    raw=_posteffect115_host_producer_predecessor(c,raw)\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 86034,
+        "sha256": "8374f8dbdae9f1f19312cd2d9dfb091ede3a5921d412de3beebb5bec553c5d87"
+      },
+      "path": "tools/host_gate086.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 25150,
+        "sha256": "405edd36637729e95aef8a407c6a975267cbce86ddcf8d77e73986425cafdd88"
+      },
+      "edits": [
+        {
+          "after": "proof.get(\"schema\")==\"hepta.current119.sdk-parent-replay.v1\"",
+          "before": "proof.get(\"schema\")==\"hepta.current116.sdk-parent-replay.v1\"",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 25150,
+        "sha256": "42ee99cd209da29ea8b108ae3600f08a7c5d8b16111659f4d5211d2aaf4d5476"
+      },
+      "path": "tools/host_gate087.py",
+      "whole_original_restored": true
+    }
+  ],
+  "original_cases_and_assertions_changed": false,
+  "original_java_source_files_changed": false,
+  "phone_operations": 0,
+  "production_source_changed": false,
+  "schema": "hepta.current119.remaining-host-fixtures.v1",
+  "whole_original_sources_restored": true
+}

@@ -1,0 +1,96 @@
+{
+  "assertions_removed": 0,
+  "changes": [
+    {
+      "candidate": {
+        "bytes": 10067,
+        "sha256": "13c7c198ceb847dc4a9c90f2daa3a793b28be48560c6a77780f8c2beb87e8901"
+      },
+      "edits": [
+        {
+          "after": "    paths=[Path(p).resolve() for p in files]\n    # The actual119 pure Domain/Snapshot classes now name this real pure\n    # protocol. Compile its complete source; the refusing Session is unchanged.\n    actual_native={source/'src/org/trillionnium/hepta/local'/name for name in\n                   ('NativeAppDomain.java','NativeActionSnapshotCheck.java')}\n    if any(p in actual_native for p in paths):\n        dependency=source/'src/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.java'\n        raw=dependency.read_bytes()\n        if (len(raw),hashlib.sha256(raw).hexdigest())!=(26561,'e5e422a7d83d49fe139664e49e8c9abf79874ac2bc88ac6285f422224e42e319'):\n            raise RuntimeError('whole actual119 pure order-preview dependency required')\n        existing=[p for p in paths if p.name==dependency.name]\n        if existing and existing!=[dependency]:\n            raise RuntimeError('no replacement or duplicate order-preview compiler input')\n        if not existing:files.append(dependency);paths.append(dependency)\n",
+          "before": "    paths=[Path(p).resolve() for p in files]\n",
+          "count": 1
+        },
+        {
+          "after": "    complete=current.read_bytes();actual_complete=complete\n    # Detached whole119-to118 proof only; compiler inputs retain actual119.\n    if (len(complete),hashlib.sha256(complete).hexdigest())==(254970,'b834200c7c5c657195328be3ebec00765c8fc11b21a3d6bb0b790268b5ba1f1a'):\n        import runpy\n        origin=source/'tools/current114_provenance.py';origin_raw=origin.read_bytes()\n        if (len(origin_raw),hashlib.sha256(origin_raw).hexdigest())!=(135778,'0104edc20ec12f5d44abe89bf63f207f8cbbf371e2f22678993a23a18bf86065'):\n            raise RuntimeError('whole closed119 source qualification helper required')\n        complete,proof=runpy.run_path(str(origin))['candidate119_predecessor'](complete,\n                'src/org/trillionnium/hepta/local/NativeAppSession.java')\n        if not proof['whole_inverse_verified'] or not proof['whole_roundtrip_verified'] or origin.read_bytes()!=origin_raw:\n            raise RuntimeError('complete119 historical proof copy required')\n",
+          "before": "    complete=current.read_bytes()\n",
+          "count": 1
+        },
+        {
+          "after": "    if current.read_bytes()!=actual_complete:\n",
+          "before": "    if current.read_bytes()!=complete:\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 8130,
+        "sha256": "dd7dd8ad13cdc701e9612035031996b05b4265b03fdafde6b9c47160ac2b00e5"
+      },
+      "path": "tests/native-app/legacy-boundary/prepare_search_pure.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 46002,
+        "sha256": "2990d3cc8a16b1134f9c9dd21599b2b2b06f43499eea61f20cc85165dfafdfe4"
+      },
+      "edits": [
+        {
+          "after": "def search_helper_predecessor_091(raw):\n    # The original legacy guard below still sees its whole original helper.\n    # The caller imports the actual119 helper and compiles the actual Protocol.\n    if type(raw) is bytes and (len(raw),hashlib.sha256(raw).hexdigest())==(10067, '13c7c198ceb847dc4a9c90f2daa3a793b28be48560c6a77780f8c2beb87e8901'):\n        actual119=raw\n        edits119=json.loads('[{\"before\":\"    paths=[Path(p).resolve() for p in files]\\\\n\",\"after\":\"    paths=[Path(p).resolve() for p in files]\\\\n    # The actual119 pure Domain/Snapshot classes now name this real pure\\\\n    # protocol. Compile its complete source; the refusing Session is unchanged.\\\\n    actual_native={source/\\'src/org/trillionnium/hepta/local\\'/name for name in\\\\n                   (\\'NativeAppDomain.java\\',\\'NativeActionSnapshotCheck.java\\')}\\\\n    if any(p in actual_native for p in paths):\\\\n        dependency=source/\\'src/org/trillionnium/hepta/local/NativeXiaomiOrderPreviewProtocol.java\\'\\\\n        raw=dependency.read_bytes()\\\\n        if (len(raw),hashlib.sha256(raw).hexdigest())!=(26561,\\'e5e422a7d83d49fe139664e49e8c9abf79874ac2bc88ac6285f422224e42e319\\'):\\\\n            raise RuntimeError(\\'whole actual119 pure order-preview dependency required\\')\\\\n        existing=[p for p in paths if p.name==dependency.name]\\\\n        if existing and existing!=[dependency]:\\\\n            raise RuntimeError(\\'no replacement or duplicate order-preview compiler input\\')\\\\n        if not existing:files.append(dependency);paths.append(dependency)\\\\n\",\"count\":1},{\"before\":\"    complete=current.read_bytes()\\\\n\",\"after\":\"    complete=current.read_bytes();actual_complete=complete\\\\n    # Detached whole119-to118 proof only; compiler inputs retain actual119.\\\\n    if (len(complete),hashlib.sha256(complete).hexdigest())==(254970,\\'b834200c7c5c657195328be3ebec00765c8fc11b21a3d6bb0b790268b5ba1f1a\\'):\\\\n        import runpy\\\\n        origin=source/\\'tools/current114_provenance.py\\';origin_raw=origin.read_bytes()\\\\n        if (len(origin_raw),hashlib.sha256(origin_raw).hexdigest())!=(135778,\\'0104edc20ec12f5d44abe89bf63f207f8cbbf371e2f22678993a23a18bf86065\\'):\\\\n            raise RuntimeError(\\'whole closed119 source qualification helper required\\')\\\\n        complete,proof=runpy.run_path(str(origin))[\\'candidate119_predecessor\\'](complete,\\\\n                \\'src/org/trillionnium/hepta/local/NativeAppSession.java\\')\\\\n        if not proof[\\'whole_inverse_verified\\'] or not proof[\\'whole_roundtrip_verified\\'] or origin.read_bytes()!=origin_raw:\\\\n            raise RuntimeError(\\'complete119 historical proof copy required\\')\\\\n\",\"count\":1},{\"before\":\"    if current.read_bytes()!=complete:\\\\n\",\"after\":\"    if current.read_bytes()!=actual_complete:\\\\n\",\"count\":1}]')\n        for e in reversed(edits119):\n            a,b=e['before'].encode(),e['after'].encode()\n            if raw.count(b)!=e['count']:raise RuntimeError('unique complete119 helper inverse')\n            raw=raw.replace(b,a,e['count'])\n        if (len(raw),hashlib.sha256(raw).hexdigest())!=(8130,'dd7dd8ad13cdc701e9612035031996b05b4265b03fdafde6b9c47160ac2b00e5'):\n            raise RuntimeError('complete original118 helper required')\n        forward119=raw\n        for e in edits119:\n            a,b=e['before'].encode(),e['after'].encode()\n            if forward119.count(a)!=e['count']:raise RuntimeError('unique complete119 helper forward')\n            forward119=forward119.replace(a,b,e['count'])\n        if forward119!=actual119:raise RuntimeError('whole119 helper roundtrip')\n",
+          "before": "def search_helper_predecessor_091(raw):\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 42488,
+        "sha256": "2090ad841604ecf7f5322616c3026beb3b673d3ee312df0f222ff9ed85dec246"
+      },
+      "path": "tests/exact-admission/prepare_fixture.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 83687,
+        "sha256": "f1116ba82044ab62589370ef7f543e5a090f814d48baf8d5cb2862042866acbd"
+      },
+      "edits": [
+        {
+          "after": "    # Actual119 adds the Controller lifetime call and two immutable Guard\n    # field types. This old non-native fixture still cannot construct a Guard\n    # or bind a lifetime: the new method and original constructors throw.\n    guard119_anchor='        private ActionGuard(){throw unavailable();}'\n    if calendar_nas_raw.count(guard119_anchor)!=1:\n        raise RuntimeError('one original private refusing ActionGuard constructor')\n    calendar_nas_raw=calendar_nas_raw.replace(guard119_anchor,\n        '        final NativeAppEvidence.Installed installed=null;\\n'\n        '        final NativeAppEvidence.Frame frame=null;\\n'+guard119_anchor,1)\n    back_nas_ports += '    void bindOrderPreviewLifetime(BackgroundSession background,long taskDeadline,long now){throw unavailable();}\\n'\n    city_nas_ports='''    /** Type-only city diagnostic ABI: this fixture cannot capture or certify a page. */\n",
+          "before": "    city_nas_ports='''    /** Type-only city diagnostic ABI: this fixture cannot capture or certify a page. */\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 82899,
+        "sha256": "a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b"
+      },
+      "path": "tests/qualification-scope/prepare_fixture.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 12360,
+        "sha256": "bc8c0c1be0b4823affbc3b984f94b60e8139069167316629dcd6368fc3ec16fb"
+      },
+      "edits": [
+        {
+          "after": "    'NativeCtripFormObservation.java','NativeActionSnapshotCheck.java','NativeXiaomiOrderPreviewProtocol.java','ObservationCaptureEvidence.java',\n",
+          "before": "    'NativeCtripFormObservation.java','NativeActionSnapshotCheck.java','ObservationCaptureEvidence.java',\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 12320,
+        "sha256": "b31617555d9f852378639de3a3aca19c6cf3d812588fad36a78bb9df67f29eb7"
+      },
+      "path": "tests/observation-pipeline/run_host_tests.py",
+      "whole_original_restored": true
+    }
+  ],
+  "full185_pass_claimed": false,
+  "original_java_tests_changed": false,
+  "phone_operations": 0,
+  "production_source_changes": 0,
+  "schema": "hepta.current119.host-compile-closure-repairs.v1"
+}

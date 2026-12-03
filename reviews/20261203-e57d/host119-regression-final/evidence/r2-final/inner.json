@@ -1,0 +1,3049 @@
+{
+  "schema": "hepta.current119185.complete-collection-summary.v1",
+  "scope": "host_only",
+  "phone_operations": 0,
+  "current_version": 119,
+  "production_inputs_count": 900,
+  "original_legacy185_pass_claimed": false,
+  "source_manifest": {
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/SOURCE-MANIFEST.json",
+    "bytes": 1097335,
+    "sha256": "f8c69f08a785ba86b4c6a2285b9ce339cae22b8504a81edd09ac80310f71b399"
+  },
+  "actual_sdk119_dependency": {
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/SDK-DEPENDENCY.json",
+    "bytes": 9874,
+    "sha256": "a9e6e21e0f3b60f39621cf2a327274cc65128e9193f2e375fd5a9b07673aa010"
+  },
+  "host_changes": {
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/HOST-CHANGES.json",
+    "bytes": 145488,
+    "sha256": "ef2e14dfad1fe3d76168e5447f0be2bc1623d7b444fe77c48431ef14e18a9cf6"
+  },
+  "production_overlay": {
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/PRODUCTION-OVERLAY.json",
+    "bytes": 752,
+    "sha256": "7ab99c66ed9309c51b00579734a8c2e51790c83406a958a57acf538f3c9a0211"
+  },
+  "source_inputs_unchanged": true,
+  "current_harness_case_files_unchanged": true,
+  "original_call_order_unchanged": true,
+  "original_failed_results_unchanged": true,
+  "original_failed_result_refs_after_full_run": [
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/RESULT.json",
+      "bytes": 23812,
+      "sha256": "c159214a54f6bb16cd992ac73f9f2c6316258f31798598d625199409e100bc26"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r1/full-current185-r1/RESULT.json",
+      "bytes": 104967,
+      "sha256": "bf1931731a9f460df59b25a1d6ad368cd866862e910c364d5068488f1ad66994"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r2/remaining-observed-r1/RESULT.json",
+      "bytes": 40293,
+      "sha256": "7e5ec872c505c959268112574aa55a88f7904288c8993fcc07848e8cb65b9ac7"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-mobi-completion-author-369b-r1/ORIGINAL-FAILED-PREPARATION.json",
+      "bytes": 6176,
+      "sha256": "10de4e38842c24c4a4cf50ba52f99d39db9080830f0a4b93eb7e09d2711a91f6"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r4/remaining-six-r1/RESULT.json",
+      "bytes": 24405,
+      "sha256": "304ca465cf2e0920821d212989bd31eb798d35ab2fbc91712b8ac917315d2ab9"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r5/calendar-last-r1/RESULT.json",
+      "bytes": 12062,
+      "sha256": "f04f83e33d30d8d61bd1a7e5adb97fa3f54028017cf38d7cd0027215ebcaebaa"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r7/historical-consumers-r1/RESULT.json",
+      "bytes": 41378,
+      "sha256": "8d64c0c3ef35d99e1c91f2b6d511a80541235a00aac8d7c54434ee4693808c2e"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-r7/posteffect-current-r2/RESULT.json",
+      "bytes": 8510,
+      "sha256": "032670fd15d27f12834e8648187b7041d842e65c5d9c7ff9508f70894d9a93d0"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current114-369b-final-r1/full-current185-final-r1/RESULT.json",
+      "bytes": 6852,
+      "sha256": "45f512a07cfc0cab141f159070ced1a736e9d52c233e40c8a35d410933f2c815"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current115-369b-r1/focused-dependencies-r1/RESULT.json",
+      "bytes": 11629,
+      "sha256": "0fa57cec7a15a850aa306a7a1ce7a8d761dd1d96ba4b999baebbf419fbe486bf"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current115-369b-r2/focused-observer-r1/RESULT.json",
+      "bytes": 6731,
+      "sha256": "b1babd428a4144b3ebeef4c5a80208ae84af33591ba43bcf2277fca8dc60c5ec"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-prerequisite-closures-369b-r1/RESULT.json",
+      "bytes": 2929,
+      "sha256": "0fc7c9d7705c29789271527723c033d0293d78b04ab7557702057eb168e1db49"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/HOST-CHECKS.json",
+      "bytes": 1173035,
+      "sha256": "098b878a4f3c22b69e51ff5f80352a722964f520b9c660c965538c99ca5f1395"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/TRANSFORMATION.json",
+      "bytes": 4144,
+      "sha256": "59e869b75f490e00ce5eb7c8aeb7f5935e4e4b71e22b94d643448f178b76ac76"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/private-write-timing.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/private-write-timing.stderr",
+      "bytes": 1741,
+      "sha256": "ce8eefa920facbb903ee2a96a8d7f87a206f070336ca1dfd2d3fc1fb428f3565"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/public-profile-terminal-bridge.stdout",
+      "bytes": 1759,
+      "sha256": "de1a0249e457f2e0778c478e9ba609e28cb77e0092683aeb22f08138913c58de"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/public-profile-terminal-bridge.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/public-profile-terminal-bridge/RESULT.json",
+      "bytes": 1573254,
+      "sha256": "ae11021bfee19cf5b853d06e08302640b6fb5535915831453ad2b298e73334ed"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/owned-generation-cleanup.stdout",
+      "bytes": 326,
+      "sha256": "d9f6439f8437709914e000f7a56d23610041d296023330c64aa842f55a274a69"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/owned-generation-cleanup.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/owned-generation-cleanup/RESULT.json",
+      "bytes": 1073512,
+      "sha256": "419088b4a3f6919050137ae3995aee1fbfc9a6eb07b512ed6fa5d944a0169f1a"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-source-admission.stdout",
+      "bytes": 375,
+      "sha256": "c5ef9d6fb32dfaa157c0ad0b94bc9b4f8a93894c718eec0658d56043dda3f6e0"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-source-admission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-source-admission/RESULT.json",
+      "bytes": 545533,
+      "sha256": "b422e402912f736c4effaf72d2442b0e12218d5bb062fa9b093a45aefbbcbf18"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/xiaomi-home-ordinary-read.stdout",
+      "bytes": 363,
+      "sha256": "fc874f0698129a5d5d4f41aca56f6737c1a44d469433ff498407ee5213fa0f55"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/xiaomi-home-ordinary-read.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/xiaomi-home-ordinary-read/RESULT.json",
+      "bytes": 1236141,
+      "sha256": "76286693d04e31e220cd508cf737d0c74621acf20fe76dc41ca20d9214fd91a1"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-xiaomi-initial-census-diagnostics.stdout",
+      "bytes": 395,
+      "sha256": "155319d7c02f2c3861a6a82dd52e05b7562625a7d2095997d0ce6273a4dac066"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-xiaomi-initial-census-diagnostics.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-xiaomi-initial-census-diagnostics/RESULT.json",
+      "bytes": 48877,
+      "sha256": "ff320ec54ae4affda2cd796e3f2ff4e4cd14d9aa2e48d6db64c2cdf2d1d7d494"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-final-input.stdout",
+      "bytes": 336,
+      "sha256": "927f28bddc86a954e5cf7246c2ab9337757a71d60bf636450958f7dcb52a8f2d"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-final-input.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-calendar-final-input/RESULT.json",
+      "bytes": 12279,
+      "sha256": "81026ca39bc6339d854653ba6e9e34e5505f66f8d988f1dcef50e41a8ac7e968"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/gemma4-visual.stdout",
+      "bytes": 442,
+      "sha256": "cf1c2038ceef7b740e37d820dd4edc0b30031b46f373ca1c19f2de94db18f6a9"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/gemma4-visual.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/gemma4-visual/RESULT.json",
+      "bytes": 343036,
+      "sha256": "617e53f628165eb860bc50c99b15f8c38966a4efa86bcca0d8c42ee2f074dd58"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-ctrip-post-effect-read.stdout",
+      "bytes": 1901,
+      "sha256": "b8e3bfd50349a92e02d5d6cbcfd6bb3141cec0835a6230e9cabf826bc7821d33"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-ctrip-post-effect-read.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/native-ctrip-post-effect-read/RESULT.json",
+      "bytes": 1187510,
+      "sha256": "70e8fae3ae897edb2badf235e8c30133d234598a8b5c68fcaa4d625a0c3b0675"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/bootstrap-profile-absence.stdout",
+      "bytes": 372,
+      "sha256": "b20fc3a444938937a3f996cb998ad7344406b5a54f433c7585e52e68e06b132a"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/bootstrap-profile-absence.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-razr-root1876-20261129/host185-current116-369b-final-r1/full-current185-final-r1/gates/bootstrap-profile-absence/RESULT.json",
+      "bytes": 325138,
+      "sha256": "ac9a58b897d54fc4fafc2c5fe14f3d63e3879a5d6575b27e9b75a83bb904f009"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/upstream/FAILED118-LAUNCH-r1.stderr",
+      "bytes": 700,
+      "sha256": "c0fd41d881546ec5f8c958615290cf924b4c6027accd75222b7657aabcd732ec"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/RESULT.json",
+      "bytes": 8170,
+      "sha256": "b174ffe2a18108e3bab9e9b29cc8b890d37f7577eec5b7dfecb1df3ad0ce4713"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/RESULT.json",
+      "bytes": 34291,
+      "sha256": "86fa82073fe45a8e580ba3a172d75bbae784b560fd50969c86b387569ef7333d"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/HOST-CHECKS.json",
+      "bytes": 1162333,
+      "sha256": "b593d67314ae3381da6c4168594505088249165503b130176a83542aa2ffab96"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi047-native-packaging.stdout",
+      "bytes": 430,
+      "sha256": "8026b52428b193897e3e6212f4617f387e48ad5d57f65be6e4e1f68f40038682"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi047-native-packaging.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi047-native-packaging/RESULT.json",
+      "bytes": 463,
+      "sha256": "8bbb46034475b1635a50ad12fc7efb3f99e37991547bfcd9cc7f2be05f417859"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/qualification-scope.stdout",
+      "bytes": 1090,
+      "sha256": "57069757bdca9e832d72014bc721a84587215d8d23ffb76b0c3f78e85b82a922"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/qualification-scope.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/owner-authorization.stdout",
+      "bytes": 1090,
+      "sha256": "0446d7351584f749db2c2143ee9c2e5c0235dbfaee900a8afa32c1317bf3eeea"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/owner-authorization.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/ime-submit.stdout",
+      "bytes": 1200,
+      "sha256": "dc62f4491d92df9157c81d0ad39afa2b4a4747ed09e08f31d44b630d5f7466c3"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/ime-submit.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/ime-submit/RESULT.json",
+      "bytes": 176522,
+      "sha256": "748a6caa37eb6148eefc8fb6532cdedf4a9acff6539516b0fefff1c1d680feda"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/fixed-intent-integration.stdout",
+      "bytes": 1193,
+      "sha256": "1fa640e8b96211e7c2db85c78e0b02b235962e667323e0bd5e5805e2a790e8e3"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/fixed-intent-integration.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/fixed-intent-integration/RESULT.json",
+      "bytes": 178352,
+      "sha256": "f29ed6a8ddd5322daf4720bd9f188e66c1f7498519bac0646e378359a23807e1"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/task-completion.stdout",
+      "bytes": 1166,
+      "sha256": "c3483743af49ccbda2b46d0e2fffbc1c43ff3f9c0959513b6002b2935f66cc50"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/task-completion.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/task-completion/RESULT.json",
+      "bytes": 189068,
+      "sha256": "6ede50e522880f5a3f8e359683c804f934ace44a4eeb0e394889c659d0806ca4"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/calculator-completion-pure.stdout",
+      "bytes": 116,
+      "sha256": "e6d9068a3836a34a52bfb4f29f39d3b9f84a7366a8cbee330eb73b0ab25923d9"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/calculator-completion-pure.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/calculator-completion-pure/RESULT.json",
+      "bytes": 179542,
+      "sha256": "7ade72ed5a2a74a0ef56ceb7b557b83fcd5719a406eafda2dd87e600d29f9b17"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/observation-collection.stdout",
+      "bytes": 1228,
+      "sha256": "f2c3faea20192d019ed48c500a4ba4bae595f22d8950377dd1be25bde3c7e24f"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/observation-collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/observation-collection/RESULT.json",
+      "bytes": 183281,
+      "sha256": "93e336b82b442d97ae0453c7a858f8ca092d5cd8d1138241f7767009d65f279b"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/profile-permission-ui.stdout",
+      "bytes": 234,
+      "sha256": "b266cfb4b77200c1a1d00594a767f942c2f103047a0be3cbf28746d92e265047"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/profile-permission-ui.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/profile-permission-ui/RESULT.json",
+      "bytes": 28489,
+      "sha256": "d21b5fbf0e8704f71aa5cfe9dfc2a34943e733bb59b8aba8061f4b2b0e88a569"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/notes-fixed-intent-fresh.stdout",
+      "bytes": 603,
+      "sha256": "ee63c89df28cd5ea64149cd3e2b5d9f531d7e6b4d05dae2670dcfba2ca721c47"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/notes-fixed-intent-fresh.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/notes-fixed-intent-fresh/RESULT.json",
+      "bytes": 112751,
+      "sha256": "486c4292c8a2ed7eb177d7ae7863e0a8e6f3f8649e6649d3631e2b60930596ae"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-preview-navigation.stdout",
+      "bytes": 1456,
+      "sha256": "2cbd8764bcbe220768bc040a46c4d39756fed19515ce4c80648c2ccb37660cd7"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-preview-navigation.stderr",
+      "bytes": 905,
+      "sha256": "00b2bfaaed09a1e357518f03db6889c6a00145da33e14b1c27d9d595af1259a1"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+      "bytes": 189439,
+      "sha256": "171747c6ce0f2eb5d56cafb0b6bae9792f3d38d428b3e9477ad476041fdd3d2d"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-calendar-final-input.stdout",
+      "bytes": 326,
+      "sha256": "94fb3e3631a005da0eea145f6accbcfc7727e94d37ffd5cd359ff8a3f42a7848"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-calendar-final-input.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-calendar-final-input/RESULT.json",
+      "bytes": 11845,
+      "sha256": "caf8c9f36c904aafc2ad8daab48dae2b8368083fb261e7b67d30c15e3ca56865"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi-notes-prompt.stdout",
+      "bytes": 348,
+      "sha256": "009db663ae5bab61d76cdf4a89b8c02e3fa8c575195ea7119e91fefae50d76fc"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi-notes-prompt.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/mobi-notes-prompt/RESULT.json",
+      "bytes": 7013,
+      "sha256": "b0985a9542a0ffab8c26d1e64b406e694b8c29fd274c798d58dc23860afe92d5"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-ordinary-preview.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-ordinary-preview.stderr",
+      "bytes": 950,
+      "sha256": "095324bfbd2e9437f429d10f6a4d67c8c7de0af41a0b4371d6a023f43b1e1ac1"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/RESULT.json",
+      "bytes": 4768,
+      "sha256": "402670f13ef6822e00198db16dc37d00925a709d7d69490dc2ec833674d38039"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/RESULT.json",
+      "bytes": 27968,
+      "sha256": "474e83aaa5fb3852e10b8dc9c2a613fc4c9ac946880a2a9c72d8992a38a0585a"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/HOST-CHECKS.json",
+      "bytes": 1181026,
+      "sha256": "132e8a0ac514f74a77a2e6097cb8b5e50e5cc38f84a9cea2de572d5a7cacae76"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input.stdout",
+      "bytes": 337,
+      "sha256": "882099fc34892dd1465cd0959bbaab957b8103796305cca753e19da979b477cf"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input/RESULT.json",
+      "bytes": 12297,
+      "sha256": "9f15043280e3a24f7bd9aeddcbadf5f6e68cf08cbfe582e9a265634a44482130"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input/final-action.stdout",
+      "bytes": 365,
+      "sha256": "b405adf28ca59eed2bcb359c82974431874ffd2102c813e1e1868cbcd0e165bc"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input/final-action.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-calendar-final-input/final-action/RESULT.json",
+      "bytes": 235245,
+      "sha256": "29d39927bc85ab497e815fe39d2271fe1a6a32bb67f0f6b5af132265cad86e42"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation.stdout",
+      "bytes": 2750,
+      "sha256": "ea24ac731a1c921af260e5b4f49b41fe452ee826f8c36dd72be7fdedafeb6569"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+      "bytes": 470801,
+      "sha256": "bee8580db6bd0ce14fb6699947ee593c0fce71bcbb256037df57c8a0b917a88a"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-ordinary-preview.stdout",
+      "bytes": 298,
+      "sha256": "f8ab9a75c4c5cf0eff50eca8d60978bc9253d165123a258024a0b5eff07ab713"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-ordinary-preview.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/full185-run-r1/collection/gates/native-xiaomi-ordinary-preview/RESULT.json",
+      "bytes": 850943,
+      "sha256": "901b62c04b7868260b55f9fb0feb11f71bef1f27a64d26c667eb51204dd21cdf"
+    },
+    {
+      "path": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a23cdb5205-e37d-5f03/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a23cdb5205-e37d-5f03/stderr.log",
+      "bytes": 494,
+      "sha256": "e88daa95d6f52fccc57f2b0a35dc2d681581fde4f023790b52a904abcc351bcb"
+    },
+    {
+      "path": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a23cf29336-e37d-60a5/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a23cf29336-e37d-60a5/stderr.log",
+      "bytes": 979,
+      "sha256": "e87ddf2afd65441642f9e8ac2dad8ca93249a5c6c8307273f8927d1dee2e6997"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/RESULT.json",
+      "bytes": 1971,
+      "sha256": "31a284780684feed0ddea68b248700109e2d1727d2dd5e53da43d52ced50db56"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/HOST-CHECKS.json",
+      "bytes": 991347,
+      "sha256": "a35f544b503f883c2cbe63ff2f2358507e606e88af45435eb1996057bdf9e040"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/COLLECTION-PROGRESS.json",
+      "bytes": 6822,
+      "sha256": "86151361178e6156d41af10d05b245cd42e17e8f2d79b7b856a27a37ae4f27d9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/docker.stdout",
+      "bytes": 107,
+      "sha256": "22b0c3ee8e2d0b14e30b4fd094ac2021618f6a5802fae5e27e51fc58b53d6f0c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/docker.stderr",
+      "bytes": 1234,
+      "sha256": "42e546c3a6e6cd278e39b55d72799335cc26a030080d2b85c0291e8b100f5ab3"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/SOURCE-MANIFEST.json",
+      "bytes": 976496,
+      "sha256": "b8b8b80bcfc9e7ab8f0a0309967db54f5c56d960cde8d143dac92f164d80b4c4"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/HOST-CHANGES.json",
+      "bytes": 115821,
+      "sha256": "51eb9cdb5e4b5c978b1aec00a93e44ad09a6367b6be442d1c06d7c7dd1984eae"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/HOST-REPAIR-PROOF.json",
+      "bytes": 84347,
+      "sha256": "d87267dc16679f6281eba76f218475b92d5636b5f5ecd227f2c384ed49857164"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/SDK-DEPENDENCY.json",
+      "bytes": 9874,
+      "sha256": "b8b34c316e5d85f331b8bb917c95a695572543d6095961e2e2281e033c4d16d8"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/author/COLLECTOR119-BINDINGS.json",
+      "bytes": 2662,
+      "sha256": "72f3fe4070d92cbb97bc198732623c3f58ad9454531dfa0eedecbc815104831e"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/author/collect_current119_full185.py",
+      "bytes": 18680,
+      "sha256": "d2265a2012fec70536755a4f3a2e18eb83387e8b0ea976b21cd75d38a0e73fa3"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-native-packaging.stdout",
+      "bytes": 1550,
+      "sha256": "3410c95b837fa877a9abbfc3222564be88deb4a061acadf373df340b8ea57378"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-native-packaging.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-native-packaging/RESULT.json",
+      "bytes": 147652,
+      "sha256": "bf1653787b0236f90aad3f37841714407a10a277f26448744ec91c19dac78ac4"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-control-lifecycle.stdout",
+      "bytes": 64,
+      "sha256": "17cca3352dbe959033aec7598d9da0f0eac0a1982bc899f372b62bbc404eb51c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-control-lifecycle.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-control-lifecycle/RESULT.json",
+      "bytes": 45748,
+      "sha256": "b35e57a1680448a721d84c736c269077484cdfc9748bae08b1678b16ff8e62b6"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-opencl-lifecycle.stdout",
+      "bytes": 341,
+      "sha256": "4e2612f9952c43e147335140aeac490ea4d58a48522c009c82bda54a8c7c8231"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-opencl-lifecycle.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-opencl-lifecycle/RESULT.json",
+      "bytes": 8186,
+      "sha256": "0debc9edeea0e741068a92954fc7efca413fdec39ab3703449b446664a16eadf"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-stage-clock.stdout",
+      "bytes": 135,
+      "sha256": "c997bac7afd255b39ff06324d295859a0bf93bd48750b36dfd45c0de1793576f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-stage-clock.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-stage-clock/RESULT.json",
+      "bytes": 6024,
+      "sha256": "0bc63a3cba61ffa61be32f1be75c4cae40947e1dd83ce4841438ab35070415da"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-linked-backends.stdout",
+      "bytes": 275,
+      "sha256": "cd163eed25695b867ba5d90e4ab1e009f31d2537d5a591d3f118b20a800a7948"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-linked-backends.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-linked-backends/RESULT.json",
+      "bytes": 7385,
+      "sha256": "e1377780e0f2b5ba820b85b302907933bb94424b8b0f682e8bbc0e9ab3b58c4e"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-startup-terminal.stdout",
+      "bytes": 279,
+      "sha256": "7a5308e3e776739462e902255acc993af2f6b2e056945af19fec1387cf77d43a"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-startup-terminal.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-startup-terminal/RESULT.json",
+      "bytes": 36565,
+      "sha256": "810d812dfbae4420451432c884471a64501e29f3ebe0f741c8fb898b6c7c8162"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-wide-prefill.stdout",
+      "bytes": 273,
+      "sha256": "7bc996bd74dc469bfbdb9e656bb6ad6138ef9cf151c0acfbd52564b9a9aebcb3"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-wide-prefill.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-wide-prefill/RESULT.json",
+      "bytes": 32059,
+      "sha256": "908540c4ed6378baa2f43955da50dac0be0ba3b4ae9aed69637cec3cfe66d6cc"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-control-pipe.stdout",
+      "bytes": 312,
+      "sha256": "4ef0c8902d19d7c28def4e82191b5ec024800bfe723f6d64571f4db13f29141a"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-control-pipe.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-control-pipe/RESULT.json",
+      "bytes": 18900,
+      "sha256": "af536438a961b4305b5d02076b244f57352042f542948a8e785c309aa9231744"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-physical-concurrency.stdout",
+      "bytes": 523,
+      "sha256": "925f3404cf4b48da2ee73dda00f42541776637e116facdb4e72f386e80c2ad10"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-physical-concurrency.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-physical-concurrency/RESULT.json",
+      "bytes": 39838,
+      "sha256": "c1879fff8aecbe2df5579b1e7f59b2caf9cafc1f8d0793ae8d65c5af82b36761"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-vl-automatic.stdout",
+      "bytes": 275,
+      "sha256": "83db8b1d3b7c4f218446a3322124d943bdc2fa8ecf2da251dcac35ee597696c8"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-vl-automatic.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-vl-automatic/RESULT.json",
+      "bytes": 372889,
+      "sha256": "120fffcfa3bb28d905d6a8e9107f87d49f3cff1e883e1d111c866138a89f6dec"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-compact.stdout",
+      "bytes": 291,
+      "sha256": "1d878dfd5b2109451b36222cf2bbe366fe8c8c99d4bdc5d0d8d94491c5846a42"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-compact.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-compact/RESULT.json",
+      "bytes": 38283,
+      "sha256": "8e18d54c2d0d7b38147947c1a8564f0f4a51b179e631fadd9a2298e252f802fb"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/private-write-timing.stdout",
+      "bytes": 1310,
+      "sha256": "5f1ba69ac6f7da99cd08f69b43726eab522abf2100ae7bfb6b09eeb7a3ba2c04"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/private-write-timing.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/private-write-timing/RESULT.json",
+      "bytes": 73380,
+      "sha256": "556a5a3102ce7514249372f90add8f1e8a8accd4a5cdbda537e6ef9ea547f407"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/managed-profile-notes.stdout",
+      "bytes": 742,
+      "sha256": "5e3ab8aa928ebddf3a1cb17e70a28fbb6a3788f612f8e4a34085ddc7f23824db"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/managed-profile-notes.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/managed-profile-notes/RESULT.json",
+      "bytes": 16160,
+      "sha256": "d76f0261f4519714ba6ae45d5cc474c5482c675ce129201b5065ce3af15233ad"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/managed-notes-owner.stdout",
+      "bytes": 276,
+      "sha256": "de61350ac2fa8fca471b52def2ebbce0bef898e824aa3a62ba52ec2cf9a5bc15"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/managed-notes-owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/managed-notes-owner/RESULT.json",
+      "bytes": 1791756,
+      "sha256": "9fa38163b930a81233c3df09b32f629122747ade7d826d8ac9f32b79b582561e"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-cleanup-sampling.stdout",
+      "bytes": 251,
+      "sha256": "963b3a9ac6c56de7057927b66178525dc40cecc6a552c03a47ac7b899edfd159"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-cleanup-sampling.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-cleanup-sampling/RESULT.json",
+      "bytes": 24365,
+      "sha256": "54a8f7f0b921aab46d77f9b6b411f32f69e78102045bcd68cfc18cd668338c9b"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/java-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/java-compile.stderr",
+      "bytes": 1011,
+      "sha256": "3ec67f939bf86c7647f854e1dfa43152d7ca1540a240781651c36d8f787586df"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ActionFreshnessHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ActionFreshnessHostTest.stderr",
+      "bytes": 134,
+      "sha256": "37103bfa0b789e43e7068bde497f619a50f5af59d988d77c0f66974028da6f98"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/AppCatalogueHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/AppCatalogueHostTest.stderr",
+      "bytes": 128,
+      "sha256": "c0b7dd7170ad3947758b8ae748be39e502ded49750ba8f4c01ac6829b86bb53b"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/BudgetHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/BudgetHostTest.stderr",
+      "bytes": 116,
+      "sha256": "cde2902b2752bde0cfcb4b0fecadeeb30ce912a3805b70a90103c793c6d8c12b"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/CompactEvidenceHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/CompactEvidenceHostTest.stderr",
+      "bytes": 134,
+      "sha256": "ba60148fa1ed020d9706a36a9ce759e8ed7a6fc796689846f97b468638122924"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/CompactSequenceHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/CompactSequenceHostTest.stderr",
+      "bytes": 134,
+      "sha256": "a3e401c8fdf4bdbe436172b1a894084d1ee5127f09a4aaae28f80fd5cdcb23d2"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/CompactTaskHistoryHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/CompactTaskHistoryHostTest.stderr",
+      "bytes": 140,
+      "sha256": "638c0b8def3ccd2c4fcfe4ca844b6956f5e8a0b94b6f0f835cfbf19f921fc693"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/DiagnosticStartupGateHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/DiagnosticStartupGateHostTest.stderr",
+      "bytes": 146,
+      "sha256": "df6592a69871edd2291b8cf4baead336848c812c541e1bbd076220a552f3f261"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/DispatchedActionSequenceHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/DispatchedActionSequenceHostTest.stderr",
+      "bytes": 152,
+      "sha256": "6d3281b95919694f579c0175ad3a4258573ff1179dfc0526ed7a2a0fb7d7cca2"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Gemma4ProfileHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Gemma4ProfileHostTest.stderr",
+      "bytes": 130,
+      "sha256": "e9caa294edeb355dd46f10fcdbdaa775890c3403ab590c1fbfe9d76b0ab7d495"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/GenieX012ProfileHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/GenieX012ProfileHostTest.stderr",
+      "bytes": 136,
+      "sha256": "548e103acda750418a1858796417760ab5ed8200ce205c00a7a5d938829aed97"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ImeObservationHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ImeObservationHostTest.stderr",
+      "bytes": 132,
+      "sha256": "34616331afff7bf19c95102cbe901fa306b78180cd6e67a02d240217a6602878"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/LastModelDecisionProjectionHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/LastModelDecisionProjectionHostTest.stderr",
+      "bytes": 158,
+      "sha256": "e2eec64b02facb4a7af1135c5e84df11b9a6d50a53653e9423c7e1a6266ca06d"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Lfm25MoeProfileHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Lfm25MoeProfileHostTest.stderr",
+      "bytes": 134,
+      "sha256": "4f49824aab984360c1d392e838725815c982208054cfb039efa57a9f872f7905"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Lfm3ExactTokenHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Lfm3ExactTokenHostTest.stderr",
+      "bytes": 132,
+      "sha256": "4685b1a6c54cf887b3a5594f4cb12f1ceeeb748828b616a0d8631ecf6df67616"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/LocalPolicyHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/LocalPolicyHostTest.stderr",
+      "bytes": 126,
+      "sha256": "492fb223776c554e18c8c66e9954c90230a4c8eada19f24b7ae218474faabbae"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/MemoryAvailabilityHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/MemoryAvailabilityHostTest.stderr",
+      "bytes": 140,
+      "sha256": "9320c75dd804881f0372e1b1e051b63b73b041057b834f9b38502c4daa893083"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Mobi047ContractHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Mobi047ContractHostTest.stderr",
+      "bytes": 134,
+      "sha256": "af7a331f76eb419f65d06b31cb0758b28059737d640c06bbb8edb955c9ebeff9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/MobiMindContractHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/MobiMindContractHostTest.stderr",
+      "bytes": 136,
+      "sha256": "1b7d58e38c8d45068e8c10c95d436afc83a21ae45e4c3a44c7a3270efa72d132"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/MobiMindSessionContractHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/MobiMindSessionContractHostTest.stderr",
+      "bytes": 150,
+      "sha256": "2f96cbd708bf417009f54a87c252bc749054fc29c191369155c1934d112e668d"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/MobileAgentProfilesHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/MobileAgentProfilesHostTest.stderr",
+      "bytes": 142,
+      "sha256": "10508353f4e72573d8ff6fe5aa8a6e7dba93dd40a0b4b754a7109b66462b5555"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ModelProfileHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ModelProfileHostTest.stderr",
+      "bytes": 128,
+      "sha256": "c8b2c42983baa59cfb63d31a34f9cb77deb63cc2e948d87bd66c309c1d066a6a"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Nanbeige42ProfileHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Nanbeige42ProfileHostTest.stderr",
+      "bytes": 138,
+      "sha256": "ec747b2669b1028e6162eb64e4d4bdda69927787fdb6f9e37719307a3e6c6a23"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservationStabilityHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservationStabilityHostTest.stderr",
+      "bytes": 144,
+      "sha256": "28f235cd78cbee7e6ae5fb29e7eda920e5e5cd4bf6a9939d301fb2191870fcc4"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedAppLabelsHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedAppLabelsHostTest.stderr",
+      "bytes": 138,
+      "sha256": "3e007948c7b83e2a80051ab3e1c4eea354a64b5ea5fbe284f11d68a18bd589df"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedChildTextHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedChildTextHostTest.stderr",
+      "bytes": 138,
+      "sha256": "779c73b3065c774b8797c0684518e5a6dcadf163e7a73e51fa8f87376fbeb06c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedScrollActionsHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedScrollActionsHostTest.stderr",
+      "bytes": 146,
+      "sha256": "97140b8ddd08578995b5d8741a8ffaef3f950af220a872693a3aa232aebc9cea"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedTargetLabelsHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedTargetLabelsHostTest.stderr",
+      "bytes": 144,
+      "sha256": "d66c1a199a8c3ae05ca691d84e6829b31e7096d30031c4ef3444438174f116c2"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedTextProjectionHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedTextProjectionHostTest.stderr",
+      "bytes": 148,
+      "sha256": "56c356baa2567679fd9078100f7f6142029e34f7eb4f29424563b76b4128d2fb"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedTransitionProjectionHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedTransitionProjectionHostTest.stderr",
+      "bytes": 160,
+      "sha256": "5306c43a06c0d2aaa0b1538e7a58a88e38ecf6b906995082ff50ed342fe0bfe3"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedWindowMetadataHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ObservedWindowMetadataHostTest.stderr",
+      "bytes": 148,
+      "sha256": "8351e9057ac394b1931d0373c3199e5ae7f6475977298bf323a23449fdc5750c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/PersistentActionPolicyHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/PersistentActionPolicyHostTest.stderr",
+      "bytes": 148,
+      "sha256": "46d53b73bf3b754fbcd4ff04346e76ca3d2b6dc44c26a7be32caae2510ae3379"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/PromptActionDomainHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/PromptActionDomainHostTest.stderr",
+      "bytes": 140,
+      "sha256": "562cc0fb2ce0489d4807100a68f5d0a559bab2a5a4b726ec42636aae643f40f2"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/PromptCapabilityProjectionHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/PromptCapabilityProjectionHostTest.stderr",
+      "bytes": 156,
+      "sha256": "d27f58ef3974b83a5504b0d854b78c3d701e1bfc7a39cbe0504b7e6e328feb5c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Qwen35ProfileHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/Qwen35ProfileHostTest.stderr",
+      "bytes": 130,
+      "sha256": "ebe2e2de139301ee5ba9c2e2cfd6395c571a6271f475c307a3b6dcce5ccafbba"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ReadableActionHistoryHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ReadableActionHistoryHostTest.stderr",
+      "bytes": 146,
+      "sha256": "8ab3e5ecdbd44554e3bc1895e4ac5b2168fca3c1b054c6ac7b717c117dd4bf4f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RecentActionProjectionHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RecentActionProjectionHostTest.stderr",
+      "bytes": 148,
+      "sha256": "46a3f473a9bf163e865cdd8dcd4db5f1328d11facac4cf9cbcf839120c05c185"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RecoveryAcknowledgementHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RecoveryAcknowledgementHostTest.stderr",
+      "bytes": 150,
+      "sha256": "443b6cddf18e24b8bb41f6aab2335c45aa5c5e9298d9612f3c22264dd42fb44f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RecoveryDispatchHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RecoveryDispatchHostTest.stderr",
+      "bytes": 136,
+      "sha256": "0a90c41648c37eca5ca58f6ea6dfee14bd4fb530d9aa6455daa9c25691f62333"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RecoverySlotHandoffHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RecoverySlotHandoffHostTest.stderr",
+      "bytes": 142,
+      "sha256": "e7d1c77dd61d56aec6602b60e40a01b0dff01a18822d8bb2cc07659b1b68a050"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RepeatActionGuardHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RepeatActionGuardHostTest.stderr",
+      "bytes": 138,
+      "sha256": "4d9f6110431dcfe8034ae74f7e546a541359c846755471e7c5ea5f048abc2d99"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RepeatClickProjectionHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/RepeatClickProjectionHostTest.stderr",
+      "bytes": 146,
+      "sha256": "895da6487c54d1116d56b9bb4d5fbe6eb101aeda980feb4eb4ad9d1a1fce433f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/SameStateNoEffectGuardHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/SameStateNoEffectGuardHostTest.stderr",
+      "bytes": 148,
+      "sha256": "a8ea14715d87c12dff40cc36fcd6ab1bc5e2e0ccfc1d203937dd06ef1669f6e3"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ScrollGrammarHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ScrollGrammarHostTest.stderr",
+      "bytes": 130,
+      "sha256": "af4b47e94b539fdd6e812c4c51c27fe9772a233c2ccd18b04ed5284261c3e4d0"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/SessionRecoveryHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/SessionRecoveryHostTest.stderr",
+      "bytes": 134,
+      "sha256": "b8074c02581720710ad38f1b0a933aa0ff814bc76baecceef661377fa595e882"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/TaskAuthorizationDomainHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/TaskAuthorizationDomainHostTest.stderr",
+      "bytes": 150,
+      "sha256": "4b8ebdd6628743e5a98e1d94dbf893feec1ed01aa7b200092f5e82b9f5bbf1f7"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusContractHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusContractHostTest.stderr",
+      "bytes": 134,
+      "sha256": "6f5c208de160d2c5089bbf9c6a8c584829a8ae648a1ce4e09369de9f69e3e6d2"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusInputContractHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusInputContractHostTest.stderr",
+      "bytes": 144,
+      "sha256": "c08a07b9e447c9df8de7440520999bdad86ffcb0d9c2e938992b7684b8cfce8d"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusProcessContractHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusProcessContractHostTest.stderr",
+      "bytes": 148,
+      "sha256": "58141a4fb6baf47d4838c49f73f754390e3252dab44a9663300034784b2475e9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusRequestContractHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusRequestContractHostTest.stderr",
+      "bytes": 148,
+      "sha256": "df4504675e4f4adeb06dfdd4be1f908748e35359d0ac4cbda61e0a0fda175dd5"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusSessionContractHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/UiVenusSessionContractHostTest.stderr",
+      "bytes": 148,
+      "sha256": "2feff889dd30ba1fe7f143e74a97d6a69d5ecce28f737e1997e9d761e90d0c1c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/WarmProcessSessionHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/WarmProcessSessionHostTest.stderr",
+      "bytes": 140,
+      "sha256": "fd71751b284d58565eb9801892a95aed3763f65a01083b77c8e043a133fe2982"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ActionDecisionHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ActionDecisionHostTest.stderr",
+      "bytes": 132,
+      "sha256": "1219823eb3a34187f21b117423f82bf6d0c736a1ab4eb7baf5703c67bc66b071"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/DecisionGrammarHostTest.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/DecisionGrammarHostTest.stderr",
+      "bytes": 134,
+      "sha256": "affa85416d5d8d97492d9683f0243a2720335a9f979b7e86144d5f37d07060e1"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/grammar-recognition.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/grammar-recognition.stderr",
+      "bytes": 1295,
+      "sha256": "1bbab17409361b842dd83cc7fa860433b6b756362fa7bc36b35c77a97e77413a"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/app-label-grammar-recognition.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/app-label-grammar-recognition.stderr",
+      "bytes": 1305,
+      "sha256": "0597b62675ddadc6ba905021ea1fdf9b5dae7af7f8c76b9ed4cbff2827da2b8e"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/scroll-grammar-recognition.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/scroll-grammar-recognition.stderr",
+      "bytes": 945,
+      "sha256": "dbe705748174a584d71019c6f8e770255015da6a02dc2ee863a2ae24d0edcf3f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/completion-protocol.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/completion-protocol.stderr",
+      "bytes": 925,
+      "sha256": "2df453becd15275f6c14da4996ffa6dcb7c5db786b3d3cc032295e19b5a04beb"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/same-state-no-effect-grammar.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/same-state-no-effect-grammar.stderr",
+      "bytes": 1305,
+      "sha256": "841b73848351371e996b002b9cdc441039a0c6aa1950b279c6b3aadc37d72561"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-client.stdout",
+      "bytes": 100,
+      "sha256": "95c4f1408552213ce62433d66cb85f94ad18cc9f454e99a8ebc80ab06e190dc6"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-client.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-launch-isolation.stdout",
+      "bytes": 1355,
+      "sha256": "c51804707c9ad254313b7c11dd88e2a6fc8797da57cab13ac981e0639bea453b"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-launch-isolation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-launch-isolation/RESULT.json",
+      "bytes": 1241,
+      "sha256": "378e187cf965ecd9cd6190e9154de5e0b4b0e692859f17210014fc1d48eca7aa"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/qualification-scope.stdout",
+      "bytes": 1294,
+      "sha256": "5deb7ec24eb22584ae1a4967a6e2ef5a054b71be4794db6466fdd24f51d6e8a4"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/qualification-scope.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/observation-pipeline.stdout",
+      "bytes": 419,
+      "sha256": "5770d72496c5e04cdbb8bc2573053da7482dff9ac6ebe0dcf6ee9c48ab457d18"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/observation-pipeline.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/observation-pipeline/RESULT.json",
+      "bytes": 667178,
+      "sha256": "a154751c133fe595596a62901a3b2f787dbeb6813b7b16ed60adf33148eb330c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owner-authorization.stdout",
+      "bytes": 1294,
+      "sha256": "0ae1cf5fb3ba9cb79937c56e61872c3da937ff085a3bc084d74852b7d25bbc19"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owner-authorization.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owner-grammar.stdout",
+      "bytes": 5014,
+      "sha256": "168448af3b360aa3ff6a424654131806a28e84150b750c0f11ece82fb2502f23"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owner-grammar.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owner-grammar/RESULT.json",
+      "bytes": 10811,
+      "sha256": "920f88dd13ff8587eb38b44e6f565a5c4cb17ca53d422f923864475a786b4360"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ime-submit.stdout",
+      "bytes": 1413,
+      "sha256": "c9b6b2c6577122fef3f4eb1700d76f05fc8f1b6088a9e72e4961b10ff4da120a"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ime-submit.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ime-submit/RESULT.json",
+      "bytes": 182890,
+      "sha256": "793030da7d181f139840ac13798553ad5bbf003cb18c0328fd5da143376b1062"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/fixed-intent-tools.stdout",
+      "bytes": 1335,
+      "sha256": "3669696c28ed22dab62d39e5e949cb631f021b0c979d6e0441d61f5e734d01e7"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/fixed-intent-tools.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/fixed-intent-integration.stdout",
+      "bytes": 1392,
+      "sha256": "a31dd0681e95fd7b59c6774959aaea7df798b6964b0fa3bbade98b79c25eeb02"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/fixed-intent-integration.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/fixed-intent-integration/RESULT.json",
+      "bytes": 184725,
+      "sha256": "629000f010f79da6b3671329e4e5de917d6519a4860acb590d5feb81e6195bb4"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-permission.stdout",
+      "bytes": 132,
+      "sha256": "137180d809d9c5b9565bb964d7de7b879c72a672ed89d32188147900e4a7132c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-permission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-permission/RESULT.json",
+      "bytes": 4490,
+      "sha256": "9b25dec5d50603fb1257719288eefcb51a14aa311008bf81459973ddc98837ff"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-permission-session.stdout",
+      "bytes": 131,
+      "sha256": "c5f8d638491abe81bc63c4a48d888be200793c9a2771b1bb26bbb5a1f14bf33c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-permission-session.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-permission-session/RESULT.json",
+      "bytes": 77874,
+      "sha256": "6b80c2dc89d9eaeead6ccaa42ac5043c11154d215c90116c3333dee52feea1e3"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/runtime-config-ui.stdout",
+      "bytes": 110,
+      "sha256": "a4516e8a415ab2c4513553bd9ba93c3544cf2677e17a51706ffc804d4b372b9f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/runtime-config-ui.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/runtime-config-ui/RESULT.json",
+      "bytes": 11861,
+      "sha256": "ab757bdd3e65e3b904b7cc7edf92ed28e514ecf740a2b14b5490496d39629482"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/local-model-settings.stdout",
+      "bytes": 330,
+      "sha256": "77eefee7f6160e2ee4d31213248daefc90db1496afb957320f2305a50940bb61"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/local-model-settings.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/local-model-settings/RESULT.json",
+      "bytes": 49445,
+      "sha256": "9107d708c677415d22700918e77fee34820c3568b368e3a937131fd2317f8769"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/local-model-settings-visual.stdout",
+      "bytes": 337,
+      "sha256": "35eebf4c08608cdd6a40cbb5e00a7f92c324843ed4f1e4f303d9a16e956886af"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/local-model-settings-visual.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/local-model-settings-visual/RESULT.json",
+      "bytes": 64574,
+      "sha256": "5824e53bde894e68c022ed59d548e4f5c445e61888f7741eec7e99001450a8c5"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-broker.stdout",
+      "bytes": 35521,
+      "sha256": "4b0555d0ba09fcaeb903cd86905d3990456b82cc5100be3b0ab3b038b5e492b9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-broker.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-broker/RESULT.json",
+      "bytes": 40417,
+      "sha256": "0b0b7249feb477a20387d59846074877e1a19cae7c2401ad7c126bbf22eb9489"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/public-screen-lease.stdout",
+      "bytes": 4637,
+      "sha256": "128609151eb6647b28b29af9b676b430bf4a4717a1db760679b1b998f0bfeda7"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/public-screen-lease.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/public-screen-lease/RESULT.json",
+      "bytes": 34584,
+      "sha256": "363c9ef2aea14bdc032050a4fe9f23d92c02834850b5ebeffda30c4911e56919"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/main-ui-permission.stdout",
+      "bytes": 455,
+      "sha256": "761bde734648e418ea9c3fc77bfb1699fb18e38ad03788841da8e080aaff5257"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/main-ui-permission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/main-ui-permission/RESULT.json",
+      "bytes": 82786,
+      "sha256": "fefacb1a61f313a76c04aeb217279713a6da171e159fa99ff4b6fe283a77bfbd"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/python-tools.stdout",
+      "bytes": 5047,
+      "sha256": "94182dc1dfb527c2be0aa453964e3758911c45da8b17c22d2610fea83aee5ce8"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/python-tools.stderr",
+      "bytes": 52365,
+      "sha256": "7f04d3144b8c23590582c3e2a964c1f0ff8c9b5c7d1877034e15b0fb1df36ccb"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobimind-private-staging.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobimind-private-staging.stderr",
+      "bytes": 694,
+      "sha256": "e7663d799c0137dc60f29befe39049202cf043fb9ed63aff9805dee6ba00200e"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ui-venus-q4_0-provenance.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ui-venus-q4_0-provenance.stderr",
+      "bytes": 113,
+      "sha256": "62e6bd3a77554540929dd26eab6204ab86056dc07bacce00a71e4482e9f4bcb8"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/lfm25_profile_contract-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/lfm25_profile_contract-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/lfm25_profile_contract.stdout",
+      "bytes": 93,
+      "sha256": "54550180a110c7d8492d635eb737feed176edb14fbcc5d6cb733317496504874"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/lfm25_profile_contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobile_agent_profiles_contract-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobile_agent_profiles_contract-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobile_agent_profiles_contract.stdout",
+      "bytes": 70,
+      "sha256": "ad0143f3b14e647bc4935782765e3738419467d1db469bacb1d540ceb08ab583"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobile_agent_profiles_contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/model_profile_contract-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/model_profile_contract-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/model_profile_contract.stdout",
+      "bytes": 70,
+      "sha256": "bc9b99969b373d72ec83464d72b513fd5e74e5715c2b033f64a3f4af366d06a2"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/model_profile_contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/nanbeige42_profile_contract-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/nanbeige42_profile_contract-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/nanbeige42_profile_contract.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/nanbeige42_profile_contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/parent_death_contract-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/parent_death_contract-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/parent_death_contract.stdout",
+      "bytes": 101,
+      "sha256": "3b78bb55324e37b41ebd8b91ef5928bf8bedc2349cc2f964e827bfe1107af360"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/parent_death_contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/phase_timing_contract-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/phase_timing_contract-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/phase_timing_contract.stdout",
+      "bytes": 2097,
+      "sha256": "f95229894848bdfe84b59efdf63c18ca140edcc526bb84f2dcaa48cc85ed3887"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/phase_timing_contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/prompt_budget_contract-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/prompt_budget_contract-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/prompt_budget_contract.stdout",
+      "bytes": 84,
+      "sha256": "6c4810c55d6d7e97b50ca7215cd9b1de00140c4dcb22095ba4a752d82fe2fb66"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/prompt_budget_contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/publish_contract-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/publish_contract-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/publish_contract.stdout",
+      "bytes": 94,
+      "sha256": "01c5c6781c6c3303246dbe138b3e6f6b7a23baebd4f6756b00f2082f18a6b81f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/publish_contract.stderr",
+      "bytes": 425,
+      "sha256": "0e1ee1829a099dcbcf1a0b85600b0ee89f8a0f672d86c1b2984d2727052cf6ea"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/qwen35_profile_contract-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/qwen35_profile_contract-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/qwen35_profile_contract.stdout",
+      "bytes": 124,
+      "sha256": "439ed6161f57134d3f08febbfe2bac0beb5605462ce64f382c85c5b4684fe648"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/qwen35_profile_contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sha256_probe-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sha256_probe-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sha256_probe.stdout",
+      "bytes": 3947,
+      "sha256": "cf4e1dc1c076bcd93550a61b6c766a3ba425299a21a0fde818915d0e9f9937ac"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sha256_probe.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sha256-hashlib-differential.stdout",
+      "bytes": 272,
+      "sha256": "7e874f33e133453e8c0d174975d446891f8af6d317663f959ebf5f4b33630c73"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sha256-hashlib-differential.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-adapter-syntax.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-adapter-syntax.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/private-prompt-evidence.stdout",
+      "bytes": 194,
+      "sha256": "5ba97844bb2bcaddf2ea123a3e6d760364b43e598c6a144f1fb173c03077de68"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/private-prompt-evidence.stderr",
+      "bytes": 631,
+      "sha256": "47b7630c4181961731722083771a47078e1a8acc388e66fa7b6f96cce3340d83"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/task-worker-native-lifecycle.stdout",
+      "bytes": 211,
+      "sha256": "3fc1f12286f14592034029cccb4b4ae793f2fd75904dc54771f22709d309fb95"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/task-worker-native-lifecycle.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sdk-generate-exception-boundary.stdout",
+      "bytes": 71181,
+      "sha256": "ffbada544437246343c79047adb547646eaef1bce1c906dbd793848e75917697"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sdk-generate-exception-boundary.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-sampler.stdout",
+      "bytes": 185,
+      "sha256": "9fa6b12d421d506ac8598c26ac70d3c3434422e75821a18b6d5664193d42c5e4"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-sampler.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-sampler/RESULT.json",
+      "bytes": 25777,
+      "sha256": "ddf87615563fd5e2126c51d2b523e6c1b8c5adad1c0f5c08aaaa9abe314803da"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-completion-evidence.stdout",
+      "bytes": 533,
+      "sha256": "6dfd0bde1aca5110c1fd004a7c8f786b13b184b40773d2c6832682dd995e113c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-completion-evidence.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/task-completion.stdout",
+      "bytes": 1374,
+      "sha256": "b87d1ab574954e531180282b941ac879b371fbb6dfb23f6cae763e9322da60f5"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/task-completion.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/task-completion/RESULT.json",
+      "bytes": 195361,
+      "sha256": "e3e4def2d211d175762fdb7cb8f80a90abbd628236e01477254f12227b2fc23c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/calculator-completion-pure.stdout",
+      "bytes": 116,
+      "sha256": "e6d9068a3836a34a52bfb4f29f39d3b9f84a7366a8cbee330eb73b0ab25923d9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/calculator-completion-pure.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/calculator-completion-pure/RESULT.json",
+      "bytes": 185909,
+      "sha256": "e57a5a115d716b01a38b24cdd35001b6a4568f10d7bebc0c4986330ea2c303b9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/observation-collection.stdout",
+      "bytes": 1429,
+      "sha256": "54f70ee57ecdd9ef826622356be1e5e8c61e742f925eb988c14a704aff2b6981"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/observation-collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/observation-collection/RESULT.json",
+      "bytes": 189634,
+      "sha256": "834b0d322ab20c33390947850c3bebcfc126333ade0a4290016b575966fc2598"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-owner-intent.stdout",
+      "bytes": 70,
+      "sha256": "8345586aa49326459bdfc568903adea2d0d114b855da9ef4450901130f7be47b"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-owner-intent.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-owner-intent/RESULT.json",
+      "bytes": 10215,
+      "sha256": "079c6715206c165a2fd2728104800803bbabc7aea80e37ac84d4bb33e5e6209e"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-task-info-reader.stdout",
+      "bytes": 502,
+      "sha256": "ac63c603c8b63ed8135b5f6aceaf30d6f7e120cf035450f76329f43ef90f86b7"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-task-info-reader.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-task-info-reader/RESULT.json",
+      "bytes": 101365,
+      "sha256": "72b303e26a162b37261a99a756b966ca4d1ea72c205f737c627833d2a03920da"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/personal-notes-absence.stdout",
+      "bytes": 1651,
+      "sha256": "008a484d6bb5d06c489e1f73a296252b6e62309ccccff8cc18e9a09fb8518a83"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/personal-notes-absence.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/personal-notes-absence/RESULT.json",
+      "bytes": 110561,
+      "sha256": "34a447988de84102a27433f5f091b812ac3341e42f62577158dd9f61ac69122a"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-auto-target.stdout",
+      "bytes": 275,
+      "sha256": "3d3142ba5b6a7b65eb014db8359111f0727ecc1fe6b4c5e0bdc741997e6405fe"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-auto-target.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-auto-target/RESULT.json",
+      "bytes": 1551877,
+      "sha256": "1243fdfeb008ceef058890fc0c91b6fb57bf695b85a0b436568ed4a3e6c99bd7"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ui-memory-feedback.stdout",
+      "bytes": 274,
+      "sha256": "1b669d947c08f4610c6fd81d72dece3d5cb6f5f4dd27768cc595e9ebc1aa7edb"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ui-memory-feedback.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ui-memory-feedback/RESULT.json",
+      "bytes": 266917,
+      "sha256": "3dd6ea909c4df17a589a461705c0f651bb9f44b056667175d89499e717cc2faa"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-budget-preview.stdout",
+      "bytes": 60304,
+      "sha256": "361661273eb93edfce9bee5d5c3b8a37207cf59409b34bd9f2dc46756a2be136"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-budget-preview.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-budget-preview/RESULT.json",
+      "bytes": 102933,
+      "sha256": "be00e552e6a6212da8b61c335fc66192e8fa6c7a9e30a9540f248a60bd6406fc"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-login-handoff.stdout",
+      "bytes": 234,
+      "sha256": "e836c20278296b6877ab0239d8f85770d833a15c311adacc4baf1c05cf65b3ed"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-login-handoff.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-login-handoff/RESULT.json",
+      "bytes": 283943,
+      "sha256": "51610c6acb469e75d566bb844cfb25747c7732d9ec1391109442fce1881ed987"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-producer.stdout",
+      "bytes": 416,
+      "sha256": "f057413ea2c1cbaf9bc5afcb268dc229765a62fa1879dc600c69128462c4e0ac"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-producer.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-producer/RESULT.json",
+      "bytes": 1378990,
+      "sha256": "6ea60794180e808b8faf8921afea33b3557c033b43c714128c9df4ec5ec79fc6"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-post-d-getter.stdout",
+      "bytes": 314,
+      "sha256": "877dda3ff1d3d08a74833e3af56e2140172a7c0c90955bc5ae2a416dc47294ba"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-post-d-getter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-post-d-getter/RESULT.json",
+      "bytes": 236298,
+      "sha256": "0b7412715d3f10d1258bb120b400c9cc0c9cff35d8429e8904c418ae914e3f1f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-recovery-census.stdout",
+      "bytes": 1831,
+      "sha256": "cb48aed247037238bee5d4c9128eb55be3f13d6fca49d21a21bb21ead2c8a151"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-recovery-census.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-recovery-census/RESULT.json",
+      "bytes": 90109,
+      "sha256": "d12b11a48fefc413d5ca06122c49514d217741575059a0201e843e491eb44d2f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/foreground-concurrency.stdout",
+      "bytes": 4133,
+      "sha256": "c2c54589145b2c2a77fcfd6c72c1d05649d0d816e561c22a9679909f381f4704"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/foreground-concurrency.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/foreground-concurrency/RESULT.json",
+      "bytes": 141487,
+      "sha256": "5d2e375733512e4c1ec0a47d0d8a584ce2d577e9680f9de5c3b14a06cd25b526"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-form-observation.stdout",
+      "bytes": 338,
+      "sha256": "5f947e24a8b3371202d3da64504e40580ea7e3dc65889587e4b3b8bda2558bd1"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-form-observation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-form-observation/RESULT.json",
+      "bytes": 3832,
+      "sha256": "0c6410fd6a68abd4faf4d6b88ec67920acfdb12913ab519eeccb7521d779f507"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-final-target-census.stdout",
+      "bytes": 348,
+      "sha256": "2f3f3dabc757577f68e0cd87a8abd3ff805d4d52429899d4be8e35c94621d21f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-final-target-census.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-search-final-target-census/RESULT.json",
+      "bytes": 218002,
+      "sha256": "655f33f9ca8b0146318b49c6099c1a17ace6d446af5c5471675235c58d14df6b"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-home-observation.stdout",
+      "bytes": 328,
+      "sha256": "c13bbcb13118a1be3cf7c5481ca95bf6038af44421b3c4de41f51348693e56f0"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-home-observation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-home-observation/RESULT.json",
+      "bytes": 1514,
+      "sha256": "7c33e881287a19c47f7a5459e3033b7ad1ea3265d214ba85e1190ade9c25dca9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-home-observation.stdout",
+      "bytes": 329,
+      "sha256": "29c03d722314d4fc3840eac01041dfd2774b8677145d181c92605de08039f12f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-home-observation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-home-observation/RESULT.json",
+      "bytes": 1519,
+      "sha256": "ca530a44b4a07f05e3d3b2bfff72909a79ee793cd161060f039f6be2e578646e"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-form-history-actions.stdout",
+      "bytes": 352,
+      "sha256": "73539784d13637446777e2e0588e85ccd2afd6a5b9caf53e00f1d0e50d34b939"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-form-history-actions.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-form-history-actions/RESULT.json",
+      "bytes": 12221,
+      "sha256": "52bb26df12b5590cad11ce301bdb6662ce69adb3b8cbb5e9f8299d6526559f52"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-startup-promotion.stdout",
+      "bytes": 89,
+      "sha256": "ecf3968d470c8e9025b575ed267ad86a7cdfb62759b27681c4a154717c43d099"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-startup-promotion.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-login-return-calendar-minimum.stdout",
+      "bytes": 232,
+      "sha256": "88c6009388a4ea2f514383c67d0537fe623b8452457e22a9c2eda3b3b1c27d5c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-login-return-calendar-minimum.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-login-return-calendar-minimum/RESULT.json",
+      "bytes": 197383,
+      "sha256": "c6e4976a989706d5a25abcf1c55bad1d223f594d16c5c45540b3a1712f690391"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-projection.stdout",
+      "bytes": 314,
+      "sha256": "86c9ebd5ed8a85487ae29ca9d1039697606d2a73a69f09e8d341f1012afcb3d8"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-projection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-projection/RESULT.json",
+      "bytes": 999446,
+      "sha256": "d7ba2378de4bdb8b5ced9a9132d74cafbc6e6f723b5ab81c4c436af52b82f3b9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-sibling-calendar.stdout",
+      "bytes": 205,
+      "sha256": "1d532a5fc1829450eafd309a1f41f408c66537cb1aa5d31ce1a43c2e95cd801d"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-sibling-calendar.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/ctrip-sibling-calendar/RESULT.json",
+      "bytes": 26630,
+      "sha256": "fb26f68eeeecf188e0de6d31b7cb69a0ca16a844978f48509b9a7f292297445e"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/public-profile-terminal-bridge.stdout",
+      "bytes": 913,
+      "sha256": "0ab6ff3cd56165fb05b32c8fb035679fd08c8be238def377f4626bf36b8a4117"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/public-profile-terminal-bridge.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/public-profile-terminal-bridge/RESULT.json",
+      "bytes": 7630880,
+      "sha256": "d63e29b5c5761fa384621538e417d8c050db794868528eb9e1176d70119dc243"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owned-worker-cancellation.stdout",
+      "bytes": 66,
+      "sha256": "3aa0e1398d3d7d0d6995bc7636246320ae78299d1856afe835dc8d490c54d889"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owned-worker-cancellation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owned-worker-cancellation/RESULT.json",
+      "bytes": 2316,
+      "sha256": "c43cca0b17010fe7ed158610b612a706b1ef82e4127504df93d6e74e588291fa"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-owned-task-policy.stdout",
+      "bytes": 45,
+      "sha256": "a702295e026b34be17427f991eaab22586f77c4757566037f31ad8761406554f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/background-owned-task-policy.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sdk-exception-failure-audit.stdout",
+      "bytes": 269,
+      "sha256": "0ceba5e3ec980c2a7a3886a034866435ceff43b34da48e35b114535da1e395a9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sdk-exception-failure-audit.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/sdk-exception-failure-audit/RESULT.json",
+      "bytes": 17057,
+      "sha256": "dcdacd7b9919ba5942f7cc9f903436c577a6f1322cae8b26e9b86783a4661751"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owned-generation-cleanup.stdout",
+      "bytes": 3781,
+      "sha256": "3666111921d27fda89fc0e5749894380c5aec6f574e7b7377c659345e275d83e"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owned-generation-cleanup.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owned-generation-cleanup/RESULT.json",
+      "bytes": 1035356,
+      "sha256": "e13e541e8eb75b313c1f31e2edb45ae57859b5b6fc807c8497f3efa60909ed49"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-permission-transient.stdout",
+      "bytes": 32468,
+      "sha256": "04f3e4204219ff96d37549ff3029a2cafeb2a644dbd742a5b5a3ad1d2c520523"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-permission-transient.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-permission-transient/RESULT.json",
+      "bytes": 35894,
+      "sha256": "41cf26fe770b3da9a4b3b23dd7b9a7167ffe81de58f9fd227da6a88e250999bc"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-permission-initialization.stdout",
+      "bytes": 317,
+      "sha256": "0b2da6f2684062add04a39806ebcbc489056e4f207138b6956c055322e18f288"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-permission-initialization.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-permission-initialization/RESULT.json",
+      "bytes": 50626,
+      "sha256": "bddec8c529f166ba43449078b713bfd15921df5e7491b32faa6c6cadaf4d434a"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-permission-ui.stdout",
+      "bytes": 335,
+      "sha256": "c6f72f74c29767fb0d19342a1a793f0c81cd64858ef9fbb9400992f6615798d0"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-permission-ui.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/profile-permission-ui/RESULT.json",
+      "bytes": 40959,
+      "sha256": "d81ba229bb332415aaad5b7b1874f428d82ba888e1bebd839eb3f2b328a3fac9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/visual-prompt-projection.stdout",
+      "bytes": 185,
+      "sha256": "d8433afce3c7e97f9e7872bbd89af9d14cbb47b4bb68f2de27bd34338937c369"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/visual-prompt-projection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/visual-prompt-projection/RESULT.json",
+      "bytes": 4957,
+      "sha256": "4a4b927ec50c39b1721fa785b0f47579ceb396a50bbd0058cadf905c47991e05"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-result-contract.stdout",
+      "bytes": 132,
+      "sha256": "d57bf9cdc6244e4c5875d73ebaa095a402800eede2ad6facc4fb714a4fd2b16d"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-result-contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-result-contract/RESULT.json",
+      "bytes": 10059,
+      "sha256": "159813e9dbb9ff234aed4f96af7bece29336d35c077edd20489f4cca8194aefb"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-template-render.stdout",
+      "bytes": 81,
+      "sha256": "851f528e314b1e6eab0b094398bb6b7748271c80d4141cb5d2b3243cf57605db"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-template-render.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-template-render/RESULT.json",
+      "bytes": 1558,
+      "sha256": "927fcd5b8ca4049d996d31c22bcc1cb90c60e251c9bfaa8f80f44ff046c93b69"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-runtime-pin-hardlinks.stdout",
+      "bytes": 520,
+      "sha256": "d8472b5ac1b2405de97424c1cf09152a740f068934c360528a0dc3089359f278"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-runtime-pin-hardlinks.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-runtime-pin-hardlinks/RESULT.json",
+      "bytes": 7009,
+      "sha256": "bf409c24377680323e4e8620e595e453c5cc6fb9552fe37a0f11ed5ed86d40c6"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-adapter-lifecycle.stdout",
+      "bytes": 81,
+      "sha256": "9ebac14b3672e72a25fe604f6fd0e1b4344bc1c620af5754f89e34ce0e8c9876"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-adapter-lifecycle.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/vlm-adapter-lifecycle/RESULT.json",
+      "bytes": 25504,
+      "sha256": "de1cda45326b95c641f3c9a5ff890ccc10e4ef1ea7ccdb7a9e8f9d116717cec8"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-adapter-lifecycle.stdout",
+      "bytes": 572,
+      "sha256": "9cdee7cc29f3276b73c0bb50bbeab441d9fe31a41eacdd6197c6e1be01b795b4"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-adapter-lifecycle.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-adapter-lifecycle/RESULT.json",
+      "bytes": 15507,
+      "sha256": "7b296af2542d5e05047ed2cb87f2203f6beb3c2ff4eb316b7f7f2f8da013a0c3"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-installed-assets.stdout",
+      "bytes": 262,
+      "sha256": "10adfd265967cf3064f1887fdfc4d843c7ad00fd1de184dd8c344081760798e1"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-installed-assets.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-installed-assets/RESULT.json",
+      "bytes": 13419,
+      "sha256": "7ff8a1f673fe5e4ef2f36a1f5f116f0857801188953883fdfc5fea944b0c468c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-ctrip-form-history-evidence.stdout",
+      "bytes": 341,
+      "sha256": "82cc04da5a67a15a9b7177f8f8739ebe22d2caf9d3cb93126983123464af4d20"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-ctrip-form-history-evidence.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-ctrip-form-history-evidence/RESULT.json",
+      "bytes": 199671,
+      "sha256": "f1f52fd0d2878d495f77fa9561f2eccb7719786cbbfcfe73823598c4d71e29b2"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-bundle-import.stdout",
+      "bytes": 172,
+      "sha256": "ebcf18ef97ed4c7a1454b7bde7a840b16cea70cffd6bfe62cc231b9df220606b"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-bundle-import.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-bundle-import/RESULT.json",
+      "bytes": 46640,
+      "sha256": "f21a185de1cf8ef6e065b7af31c89cbe4c9920081c6cf02da9ab31d7fc3e223c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-detail-scroll.stdout",
+      "bytes": 283,
+      "sha256": "095309432770f69dee5ca9e5691fa4c288e746bfa4aab32be10382e99731a90f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-detail-scroll.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-detail-scroll/RESULT.json",
+      "bytes": 402394,
+      "sha256": "fb2cd189f8215f3bc3adc057cf27d105fac6cd8015da1daad05fbabb842b9501"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-source-admission.stdout",
+      "bytes": 409,
+      "sha256": "875901ee3529e95b56b4ab70a0f64bc45066c1d9c0c37e08904d6c72718b4d80"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-source-admission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-source-admission/RESULT.json",
+      "bytes": 188907,
+      "sha256": "480706f98af1ec545b1fadd27955a32de66bb588c662cd66725a59ab042fd3a5"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-home-ordinary-read.stdout",
+      "bytes": 404,
+      "sha256": "0664a260f3e72261e5e33fd7d44b285ef7fcbcf3801ee19e5a5a80cb01b9b2ad"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-home-ordinary-read.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-home-ordinary-read/RESULT.json",
+      "bytes": 1170330,
+      "sha256": "1b4b6b517bf60acd2c34ecc1cff21e6de793df019f2cb4219294f5cb318fa963"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-task-deadline.stdout",
+      "bytes": 2122,
+      "sha256": "1185d0f7ddc1d03a70267b998ee3e2e4b616c4674ffdba1118e789b8cfc8ca79"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-task-deadline.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-task-deadline/RESULT.json",
+      "bytes": 126728,
+      "sha256": "7ab803a6d2bb1effd1a50ce2553bf78769f39849025a698cfed7520cd9cd8850"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-fixed-intent-fresh.stdout",
+      "bytes": 601,
+      "sha256": "f3329bdddf29ee73e534ab13ce2d66a66851cfe7cbe08f4a236633f7edbdc7eb"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-fixed-intent-fresh.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/notes-fixed-intent-fresh/RESULT.json",
+      "bytes": 118855,
+      "sha256": "86fbfe125fa6f5bce1469c5fc81f81fdb76376f912b3d4029f6517b28740efd7"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-crop-candidates.stdout",
+      "bytes": 321,
+      "sha256": "57c6b075f5b4d9759e4f91387df15229ee6075ce4ac0efb31c0f6f8c55eef340"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-crop-candidates.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-crop-candidates/RESULT.json",
+      "bytes": 299579,
+      "sha256": "60e8c94c91dbc8ac0fab1b9521e64b71031f0c2ea1031a17d8ce5bfbddc2659d"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-initial-census-diagnostics.stdout",
+      "bytes": 380,
+      "sha256": "aa82d642b00cbd05cce1b827faa70e5604b6885e4e46dba90e273b6f629c83d5"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-initial-census-diagnostics.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-initial-census-diagnostics/RESULT.json",
+      "bytes": 55634,
+      "sha256": "4e44a2e41da589c9aeb6100500008e5d80db023598200d46a2f99678d8a7e319"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-preview-navigation.stdout",
+      "bytes": 2644,
+      "sha256": "ea6791d217d2ac20e455c9734e789a40502a447fed6a52876e51e3ece1615151"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-preview-navigation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json",
+      "bytes": 459530,
+      "sha256": "a4bec04ef5abfc440e56d9fbfd7b93fedf71b6ea0b9d45bb6b976501baf84eed"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-final-input.stdout",
+      "bytes": 325,
+      "sha256": "bfa3ada6c28d14b6942defd6fb7c8197899f60301c3315894e297837df4a4de4"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-final-input.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-final-input/RESULT.json",
+      "bytes": 11803,
+      "sha256": "60346af8155ceddc3758448fb06068d81b0f02bca8faf52bb8629ec9c707192c"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-home-initial-sampling.stdout",
+      "bytes": 355,
+      "sha256": "411286f37a55b0ac7a9602e007635762481d53f23c1205a9b75a1cc4d8f7f2ad"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-home-initial-sampling.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/xiaomi-home-initial-sampling/RESULT.json",
+      "bytes": 1188569,
+      "sha256": "e9f0bb5efaef6e8c73f15137a0ad3c2ae19ccd9a153124e298d6dfd2fc4b1605"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi-notes-prompt.stdout",
+      "bytes": 348,
+      "sha256": "b67ed9aaae5524a22d11811ce6e0d654ce153bfaf95553af84e7cb28b7020367"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi-notes-prompt.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi-notes-prompt/RESULT.json",
+      "bytes": 13594,
+      "sha256": "9cf619beb8e40543a1bd470e49abb7f1f7785d6fe307a7e063e100cf5e4e207f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-prefill512-profile.stdout",
+      "bytes": 279,
+      "sha256": "715cb0c751bea6c365136afd10c23778351a475880c3f94991a209cba129025d"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-prefill512-profile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-prefill512-profile/RESULT.json",
+      "bytes": 33185,
+      "sha256": "eee206cf2a90140d23a823166fe205201ce3ac2b96c8830698a27f7a2d2fcc38"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/natural-owner-entry.stdout",
+      "bytes": 723,
+      "sha256": "eef37ece614cb1be9c86a023c10fa6489dad07b5534ad75f7207bed52f5d9887"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/natural-owner-entry.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/natural-owner-entry/RESULT.json",
+      "bytes": 28515,
+      "sha256": "f25f92fabe4be9f5dea3c153b9a0c3555fa597bc5ddec8857f9286a32fd72911"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-ctrip-city-probe.stdout",
+      "bytes": 406,
+      "sha256": "364d983bc9021f63bc74c546802f07cfc9f1f8eafa5385aefce08ec9db80fe6b"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-ctrip-city-probe.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-ctrip-city-probe/RESULT.json",
+      "bytes": 461617,
+      "sha256": "4d96d1afaa504e4d98c02f98c16d0007d419ec30b3615e4fb295a06d9b5b6666"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-ordinary-preview.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-ordinary-preview.stderr",
+      "bytes": 885,
+      "sha256": "abbaf92b6a8822c26e2eeb69f18e20cd2a24098c8832cd79a6da7acff0c50dbc"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-screenshot-refusal.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-screenshot-refusal.stderr",
+      "bytes": 662,
+      "sha256": "2eb52403d1d4f5a32aec8aa8ff34acc577fb792d0b34e518c10fc688d29d530f"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-local-ocr.stdout",
+      "bytes": 288,
+      "sha256": "c65221cbd543f71c0356a04da83c68fddfae5089068159619e57bd4b0e61aaad"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-local-ocr.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-calendar-local-ocr/RESULT.json",
+      "bytes": 82887,
+      "sha256": "1348338e3ad4f82d84d8a5ae5ff0ff2fd0668eba97cc0ae1e82c17fb4f4ec357"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/gemma4-visual.stdout",
+      "bytes": 385,
+      "sha256": "089227b0e07258d9cd6ca5df717e8a99dfb45e309c041a510bb7bab7250a36b0"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/gemma4-visual.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/gemma4-visual/RESULT.json",
+      "bytes": 213489,
+      "sha256": "53d4daa84d75f1f17ba50d3e58ec661912c3c2a5120475f4ba5c4a6983e6f9fc"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-ctrip-post-effect-read.stdout",
+      "bytes": 1292,
+      "sha256": "dbc5679d3af3216623598a0b73ba63a0a02f6cf69733e1768a0b7d1e7e827281"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-ctrip-post-effect-read.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-ctrip-post-effect-read/RESULT.json",
+      "bytes": 1140168,
+      "sha256": "f3d12a84de8abbda1e9776167ee4f010121d11ed3126b32f5c1d1c45f2a7a027"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-home-initial-seed.stdout",
+      "bytes": 1098,
+      "sha256": "9ab36b8c18933c3fd73e804b2d75396ec13b6ab257671997278d7779c1e071b2"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-home-initial-seed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/native-xiaomi-home-initial-seed/RESULT.json",
+      "bytes": 1101,
+      "sha256": "24536ba5773969f7af4b67b5f5c769673ae25c46decba9bfcdd563b3e2c69319"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-checkpoint0.stdout",
+      "bytes": 272,
+      "sha256": "70654f2bac74ceef1b8aeacb30fd336f93e8172ff04815719c4f09a6b381a6fa"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-checkpoint0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/mobi047-checkpoint0/RESULT.json",
+      "bytes": 53070,
+      "sha256": "8dde51cbc78afdba6736c50d6a1656de765678f4508605384744300a63333418"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/public-profile-first-history-refusal.stdout",
+      "bytes": 2219,
+      "sha256": "fe1ae8e4651031342dbbbef1838ad7a8e0d27911b326fbb824c67da71e8ae6c9"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/public-profile-first-history-refusal.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/public-profile-first-history-refusal/RESULT.json",
+      "bytes": 454288,
+      "sha256": "5e9d72ba3caed86db3ef9d210c195e7bd21af1e25df34f707b932214ad34a887"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owned-recents-projection.stdout",
+      "bytes": 566,
+      "sha256": "ca84efcb7d010c34ac4daa6e0fe40696660467bd15bdc3cf55a729be3c7275e5"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owned-recents-projection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/owned-recents-projection/RESULT.json",
+      "bytes": 327607,
+      "sha256": "31b67ac2f0979f70e4cc147eb29eeeb34feb2f4a827f6b1cbfd43a3167170fd1"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/bootstrap-profile-absence.stdout",
+      "bytes": 427,
+      "sha256": "ed592a32a60467adaff8869718ce92fe233c6811e533ca93e28219ef971cc108"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/bootstrap-profile-absence.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r1/full185-run-r1/collection/gates/bootstrap-profile-absence/RESULT.json",
+      "bytes": 554051,
+      "sha256": "ee15b8dd91483af914d2e480f85a698ab221cbdda343b233c87ebdec4519934e"
+    }
+  ],
+  "canonical185_pass_claimed": false,
+  "aggregate_passed": false,
+  "original185_membership_complete": true,
+  "actual_gates": 185,
+  "passed_gates": 183,
+  "failed_gates": [
+    {
+      "name": "native-xiaomi-ordinary-preview",
+      "exit_code": 1,
+      "elapsed_s": 4.881725375074893,
+      "stdout_sha256": "c4a341a165f9913a9189b393e6eaf65c1943f899306e7dec5f606a337ec1d2ea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2112,
+      "stderr_bytes": 0,
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/source/tests/native-xiaomi-ordinary-preview/run_host.py",
+        "--source",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/source",
+        "--output",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/collection/gates/native-xiaomi-ordinary-preview",
+        "--ui-result",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/collection/gates/xiaomi-vl-automatic/RESULT.json",
+        "--sampling-result",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/collection/gates/xiaomi-home-initial-sampling/RESULT.json",
+        "--task-result",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/collection/gates/task-completion/RESULT.json",
+        "--navigation-result",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/collection/gates/native-xiaomi-preview-navigation/RESULT.json"
+      ],
+      "collector_execution_error": null,
+      "current_harness_case_file_unchanged_during_execution": true
+    },
+    {
+      "name": "native-ctrip-post-effect-read",
+      "exit_code": 1,
+      "elapsed_s": 45.1780199049972,
+      "stdout_sha256": "59ab59cba798edcfe06ba54e884a226af46dbd0ce3a9527cdc32025b41da43af",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2313,
+      "stderr_bytes": 0,
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/source/tests/native-ctrip-post-effect-read/run_host.py",
+        "--source",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/source",
+        "--output",
+        "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/collection/gates/native-ctrip-post-effect-read",
+        "--java-home",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9",
+        "--json-jar",
+        "/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar"
+      ],
+      "collector_execution_error": null,
+      "current_harness_case_file_unchanged_during_execution": true
+    }
+  ],
+  "validator_errors": [
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 372,
+      "line": 1644,
+      "ast_sha256": "66f9fc199bba806f51727db52124afe97bf5141224172d7bc023f7a4f0ce9ea8",
+      "exception": "RuntimeError",
+      "message": "actual ordinary preview production/IO boundary or exact cases differ"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 377,
+      "line": 1653,
+      "ast_sha256": "ea7985ee59e7c844e3cdb2043d95c75a6df260b84d322df2a022a86009761015",
+      "exception": "RuntimeError",
+      "message": "the five ordered085 checks must each actually return zero"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 381,
+      "line": 1659,
+      "ast_sha256": "afc3f73787d52e8b97e8c98ef632340fdab138f3ff433fb4acd14648034ca803",
+      "exception": "RuntimeError",
+      "message": "actual unchanged current observation gate"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 384,
+      "line": 1664,
+      "ast_sha256": "797be6f16925e5c2bdf96c24902629145ced4fc7de0dc847c7bac17f469a9163",
+      "exception": "RuntimeError",
+      "message": "the five ordered085 checks must each actually return zero"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 388,
+      "line": 1671,
+      "ast_sha256": "9dd287e144647b9915b951467fb8f67cca9f5b6c5072ab9a80cb26a1dae95532",
+      "exception": "RuntimeError",
+      "message": "complete source-bound SDK114 command replay"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 390,
+      "line": 1674,
+      "ast_sha256": "3dd241175ba59c6db31654ef3f70db2d5b9329d8e909fac56ee45f89bd2812f6",
+      "exception": "RuntimeError",
+      "message": "complete source-bound SDK114 command replay"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 392,
+      "line": 1678,
+      "ast_sha256": "61d1a8adc6db44f99bccf447f8887aa6c6e11292449c6d15f56fb5493f21f723",
+      "exception": "RuntimeError",
+      "message": "complete source-bound SDK114 command replay"
+    },
+    {
+      "kind": "original_validator_statement",
+      "ordinal": 393,
+      "line": 1679,
+      "ast_sha256": "de61b4a9278d103b3455e5b807bd6cbee700d32a27560a5f1957ebbd905a4457",
+      "exception": "RuntimeError",
+      "message": "the five ordered085 checks must each actually return zero"
+    }
+  ],
+  "original_failfast_r11_result": {
+    "path": "/home/qq/hepta-razr-root1876-20261129/host185-current108-369b-r11/canonical-r1/HOST-CHECKS.json",
+    "bytes": 713542,
+    "sha256": "9a6eee035de7783350ef904e7f3b4a0df2793b5b8742072a65bce7e52b19d8f1"
+  },
+  "collection_result": {
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/collection/gates/HOST-CHECKS.json",
+    "bytes": 1188427,
+    "sha256": "f39cba5a1510fcb4bba0896dff387bc94e4c787781d8d8b07ec9d5461721734c"
+  },
+  "transformation": {
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/collection/TRANSFORMATION.json",
+    "bytes": 4055,
+    "sha256": "9d58cfba09605381f126ff9ee180ac193a2a4dd5b3dc023d835a67e586e69308"
+  }
+}

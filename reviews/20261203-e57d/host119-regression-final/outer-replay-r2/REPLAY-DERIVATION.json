@@ -1,0 +1,85 @@
+{
+  "actual_fixed_link_observations": {
+    "bytes": 38322,
+    "sha256": "fa7b1179b5f982df7fcb8ceca9c070c5763443ccc0a21df65b9aa0abbf868874"
+  },
+  "changes": [
+    {
+      "candidate": {
+        "bytes": 26285,
+        "sha256": "67a9da4fa8fe08c887660781d4574079b60b16fedf6e504e94bc33d02589956d"
+      },
+      "edits": [
+        {
+          "after": "R=Path('/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2')",
+          "before": "R=Path('/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1')",
+          "count": 1
+        },
+        {
+          "after": "def snapshot(root):\n    if root==A:\n        observations=json.loads(read(R/'LINK-OBSERVATIONS.json',{'bytes': 38322, 'sha256': 'fa7b1179b5f982df7fcb8ceca9c070c5763443ccc0a21df65b9aa0abbf868874'}))\n        reader_path=R/'author/archival_inventory119.py'\n        reader_raw=read(reader_path,{'bytes': 5845, 'sha256': '93d6d659fda8a655a9f2d14ff7a0d1a0fd414597c37f3444bfe0e8785348ced6'})\n        namespace={'__name__':'bounded_actual119_archival_inventory','__file__':str(reader_path)}\n        exec(compile(reader_raw,str(reader_path),'exec'),namespace)\n        return namespace['inventory'](root,observations)\n    rows=[]",
+          "before": "def snapshot(root):\n    rows=[]",
+          "count": 1
+        },
+        {
+          "after": "    prior_replay_root=Path('/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1')\n    prior_replay_rows=[dict(path=str(prior_replay_root/'execution-r1/RESULT.json'),bytes=1097,sha256='1f7aa63f52413b779780b45d35d59329368a26d18dd5a65bbc7956f89b26dea2'),dict(path=str(prior_replay_root/'execution-r1/stderr.log'),bytes=997,sha256='5b8ba52c7bb67bc2be84753c4b2e5aad97e5accbfe19d92b4e12ee68f4cab726'),dict(path=str(prior_replay_root/'execution-r1/stdout.log'),bytes=0,sha256='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'),dict(path=str(prior_replay_root/'SOURCE-MANIFEST.json'),bytes=937,sha256='eed096c0b57fee305f19b4f7b981a264b79e04b9391a8d802375de6e616d26a2')]\n    need(all(ref(Path(row['path']))==row for row in prior_replay_rows)and not(prior_replay_root/'runs/replay-r1/RESULT.json').exists(),'original read-only replay failure and absent inner result retained')\n    archive_before=snapshot(A);archive_ref=save(O/'ORIGINAL-ARCHIVE-MANIFEST.json',dict(schema='hepta.current119.full185.original-archive.v2',root=str(A),files=archive_before,archival_link_observations=ref(R/'LINK-OBSERVATIONS.json'),archival_inventory_reader=ref(R/'author/archival_inventory119.py'),symlink_count=42,hardlink_members=4,hardlink_pairs=2,link_targets_inside_same_archive=True,phone_operations=0))",
+          "before": "    archive_before=snapshot(A);archive_ref=save(O/'ORIGINAL-ARCHIVE-MANIFEST.json',dict(schema='hepta.current119.full185.original-archive.v1',root=str(A),files=archive_before,phone_operations=0))",
+          "count": 1
+        },
+        {
+          "after": "        source_files=3867,production_inputs=900,production_classes=1263,actual_gates=185,passed_gates=185,whole_original_consumer_inverse=True,whole_original_helper_inverse=True,prior_replay_failure=prior_replay_rows,prior_replay_inner_absent=True,replay_derivation=ref(R/'REPLAY-DERIVATION.json'),archival_link_observations=ref(R/'LINK-OBSERVATIONS.json'),archival_inventory_reader=ref(R/'author/archival_inventory119.py'))",
+          "before": "        source_files=3867,production_inputs=900,production_classes=1263,actual_gates=185,passed_gates=185,whole_original_consumer_inverse=True,whole_original_helper_inverse=True)",
+          "count": 1
+        },
+        {
+          "after": "        result['all_prior_failed_evidence_unchanged']=all(ref(Path(r['path']))==r for r in manifest['original_failed_results'])and all(ref(Path(r['path']))==r for r in prior_replay_rows)and not(prior_replay_root/'runs/replay-r1/RESULT.json').exists()",
+          "before": "        result['all_prior_failed_evidence_unchanged']=all(ref(Path(r['path']))==r for r in manifest['original_failed_results'])",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 24216,
+        "sha256": "a29b927b25e9712581b19dbc73429dca94e8092f9db5ef7f237793e5114009be"
+      },
+      "path": "author/replay_outer119.py",
+      "whole_original_restored": true
+    },
+    {
+      "candidate": {
+        "bytes": 3444,
+        "sha256": "952c603e005b6b07baca49898b39881032e116b716ffa5361453a4c3a13c5e28"
+      },
+      "edits": [
+        {
+          "after": "R=Path('/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2')",
+          "before": "R=Path('/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1')",
+          "count": 1
+        },
+        {
+          "after": "'hepta-readonly119-outer-e57dd0181fd1-r2'",
+          "before": "'hepta-readonly119-outer-e57dd0181fd1-r1'",
+          "count": 1
+        },
+        {
+          "after": "Path('/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2'),F,Path('/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1'),R)",
+          "before": "Path('/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2'),F,R)",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 3372,
+        "sha256": "7e603e348712be3b12ef371b14f14db2574753e8220ea8aef2a6dcbee7bf391f"
+      },
+      "path": "author/launch_readonly_outer119.py",
+      "whole_original_restored": true
+    }
+  ],
+  "new_archival_reader": {
+    "bytes": 5845,
+    "sha256": "93d6d659fda8a655a9f2d14ff7a0d1a0fd414597c37f3444bfe0e8785348ced6"
+  },
+  "original185_gates_changed": false,
+  "original_outer_assertions_changed": false,
+  "original_source_or_archive_changed": false,
+  "phone_operations": 0,
+  "schema": "hepta.current119.readonly-outer-r2-derivation.v1"
+}

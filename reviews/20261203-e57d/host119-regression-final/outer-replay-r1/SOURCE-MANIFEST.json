@@ -1,0 +1,33 @@
+{
+  "all185_rerun": false,
+  "files": [
+    {
+      "bytes": 3178,
+      "path": "CHANGES.diff",
+      "sha256": "0dccb2188bde4d5395eb4abf57577a86eb2ed6f29de4d3635998843b26a76608"
+    },
+    {
+      "bytes": 4915,
+      "path": "PATCH.json",
+      "sha256": "014cc1adc8835da9f85358ed761461ef4d67082293e364763d86d9e91b1f21bf"
+    },
+    {
+      "bytes": 3372,
+      "path": "author/launch_readonly_outer119.py",
+      "sha256": "7e603e348712be3b12ef371b14f14db2574753e8220ea8aef2a6dcbee7bf391f"
+    },
+    {
+      "bytes": 24216,
+      "path": "author/replay_outer119.py",
+      "sha256": "a29b927b25e9712581b19dbc73429dca94e8092f9db5ef7f237793e5114009be"
+    },
+    {
+      "bytes": 91771,
+      "path": "host_gate086.py",
+      "sha256": "ee83b93be88e48a7f3be2540e071d2ae00aae9f141a402588a7f21c71a1c9403"
+    }
+  ],
+  "original_source_modified": false,
+  "phone_operations": 0,
+  "schema": "hepta.current119.readonly-outer-source.v1"
+}

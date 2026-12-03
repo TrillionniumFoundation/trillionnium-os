@@ -1,0 +1,34 @@
+{
+  "actual_installation_claimed": false,
+  "cross_user_fix": "all users same-package physical tasks and other-user same-appid processes refused; original install/private bytes unchanged",
+  "independent_tests_reexecuted": false,
+  "phone_operations": 0,
+  "prior_review": {
+    "bytes": 1990,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/INSTALLER119-REVIEW-r2.json",
+    "sha256": "da620557fdade7e8c917ba77ac2d87fe2776bd348533138d2b5a496557c49f45"
+  },
+  "ready_claimed": false,
+  "reported_actual_HOST_r4": {
+    "job_id": "1a23d195f48-e37d-62c9",
+    "passed_cases": 49,
+    "result": {
+      "bytes": 9056,
+      "path": "/home/qq/hepta-razr-root1876-20261129/normal119-source-host-regression-mobilemodels-r4/RESULT.json",
+      "sha256": "c19af9c90800ace86458bdfbd434998882fb0fed1222cd274cb9032737a6f09c"
+    }
+  },
+  "reported_actual_HOST_r5": {
+    "passed_cases": 62,
+    "verification_owner": "mobile_models; final authoritative refs required by root"
+  },
+  "review_status": "no_additional_defect_found",
+  "reviewed_manifest": {
+    "bytes": 3330,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r3/MANIFEST.json",
+    "sha256": "86d998d7d0caa99f786ea3bd681a1257012e008a5d58f1ceec0c9ff262efce99"
+  },
+  "schema": "hepta.normal119.independent-source-review.v1",
+  "source_modified_by_reviewer": false,
+  "terminal_delta": "one full same-journal terminal ref; fresh reads byte-identical; release_requested remains non-absence; owned_display_ttl proves same lifetime deadline and elapsed time; original independent two waves retained"
+}

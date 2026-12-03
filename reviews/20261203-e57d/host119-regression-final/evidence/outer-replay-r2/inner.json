@@ -1,0 +1,297 @@
+{
+  "actual_gate_processes_launched": 0,
+  "actual_gates": 185,
+  "actual_sdk119_dependency": {
+    "bytes": 9874,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/SDK-DEPENDENCY.json",
+    "sha256": "bc819616b2edccd3e51401d695577b0eff1321da0997b6ae1f1a53a88f8382da"
+  },
+  "all_185_ordered_argv_and_streams_verified": true,
+  "all_original185_timeouts_preserved": true,
+  "all_original_outer_validators_passed": true,
+  "all_prior_failed_evidence_unchanged": true,
+  "archival_inventory_reader": {
+    "bytes": 5845,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/author/archival_inventory119.py",
+    "sha256": "93d6d659fda8a655a9f2d14ff7a0d1a0fd414597c37f3444bfe0e8785348ced6"
+  },
+  "archival_link_observations": {
+    "bytes": 38322,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/LINK-OBSERVATIONS.json",
+    "sha256": "fa7b1179b5f982df7fcb8ceca9c070c5763443ccc0a21df65b9aa0abbf868874"
+  },
+  "business_qualified": false,
+  "candidate_consumer": {
+    "bytes": 91771,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/host_gate086.py",
+    "sha256": "ee83b93be88e48a7f3be2540e071d2ae00aae9f141a402588a7f21c71a1c9403"
+  },
+  "canonical185_pass_claimed": false,
+  "collector_prefix_ast_sha256": "cc460344d739e80800d45f122d2549b61b10d9614bdf915e9bea073ad27ea345",
+  "consumer_patch": {
+    "bytes": 4915,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/PATCH.json",
+    "sha256": "014cc1adc8835da9f85358ed761461ef4d67082293e364763d86d9e91b1f21bf"
+  },
+  "denied_effects": [],
+  "entire_original_archive_unchanged": true,
+  "existing_generated_file_comparisons": [
+    {
+      "bytes": 1527,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/WebTaskDomain.java",
+      "sha256": "28c6378db9c09c508b950b4f05aab5a001f802da5a8fba06c652e566927c9a31"
+    },
+    {
+      "bytes": 7371,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/calendar-legacy-types/NativeAppSession.java",
+      "sha256": "eb32e60ba553cafa173878e862b807edade5d79e11b3bd3d1ec61ba7624c7045"
+    },
+    {
+      "bytes": 254,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/calendar-legacy-types/NativeCalendarDateEnvelope.java",
+      "sha256": "0243754624c64250133286f6b77eee4f00c770c304b93f1cdc41caf6c3f6623a"
+    },
+    {
+      "bytes": 303,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/calendar-legacy-types/NativeCalendarDateIntent.java",
+      "sha256": "4597a3d455f22133ac22d559c2db1f786ec8c3379fa2f8c0dd7dd2759d62f0f8"
+    },
+    {
+      "bytes": 3030,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/prompt-budget-host-tmp/prompt_budget_contract.c",
+      "sha256": "fd21c90b26c9111afcc75bc4575f311300095c04af433e31f5b8a3d3c94d4c78"
+    },
+    {
+      "bytes": 3226,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/prompt-budget-host-tmp/SOURCE-INVERSE.json",
+      "sha256": "1096f8db983fac27223d3a4c41a633a3bd3c3579f2cd13d214e3010577d12d0e"
+    },
+    {
+      "bytes": 3209,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/publish-contract-host-tmp/publish_contract.c",
+      "sha256": "f4bf82e0ce052139f303d79e0f1cc74070e29e9879c777e64fadddec24cc3114"
+    },
+    {
+      "bytes": 999,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/publish-contract-host-tmp/SOURCE-INVERSE.json",
+      "sha256": "e156557562f1d60daee58c3b4abbc68cb62b29b3f048f2a733cad837c397ea43"
+    },
+    {
+      "bytes": 36972,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/native-generated/worker-appuid.c",
+      "sha256": "1036e925523c44f7a0d9a036932539927e12372e5ce64b95e7c3a394009c80cd"
+    },
+    {
+      "bytes": 35803,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/native-generated/worker-adapter.diff",
+      "sha256": "68e099323a1ad740972f28fb62ab4709c91bad72ef5a92e27e91b349635e7be6"
+    },
+    {
+      "bytes": 2589,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/native-generated/worker-adapter.json",
+      "sha256": "71ada3a90b011f6c84f1cca17bd84e528c8bd9b911ad045279f3d1b87887ad8a"
+    }
+  ],
+  "expected185": {
+    "bytes": 5639,
+    "path": "/home/qq/hepta-razr-root1876-20261129/host185-current108-continue-author-369b-r2/EXPECTED185.json",
+    "sha256": "239deae1f83850bebf299647f3161121ed577188331a5915dd44d2238a06e978"
+  },
+  "host_changes": {
+    "bytes": 164625,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/HOST-CHANGES.json",
+    "sha256": "855c3c141faf8bf0a3952f86d9df6130ed23c91eadb4809d42894e05c7c3d969"
+  },
+  "host_repair_proof": {
+    "bytes": 141201,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/HOST-REPAIR-PROOF.json",
+    "sha256": "e1d009e3227351b2ec8fcc58211591b25a0a6b62be963a79824f89ba11eb266b"
+  },
+  "model_inference": false,
+  "original_archive_manifest": {
+    "bytes": 12806657,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/runs/replay-r1/ORIGINAL-ARCHIVE-MANIFEST.json",
+    "sha256": "e866fe7ca4e851e937774052789393a7c17a740f8d7954faec19f4385e463b6d"
+  },
+  "original_collector_whole_inverse": true,
+  "original_driver": {
+    "bytes": 148333,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/source/tools/run_host_checks.py",
+    "sha256": "4e1b9b1b3efa1b6c26d9ecbcc878772121114cbd63ce09093b4d85d018d4c584"
+  },
+  "original_failed_result_rewritten": false,
+  "original_failure_reproduced": "gate bytes changed: /home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/source/tests/observation-diagnostics/run_host.py",
+  "original_host_checks": {
+    "bytes": 1190017,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/HOST-CHECKS.json",
+    "sha256": "0a10f980e271115eb40b770adf5e57d24c5a1a058ff56cd4cfc788fe48bd5118"
+  },
+  "original_inner": {
+    "bytes": 271539,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/RESULT.json",
+    "sha256": "bab7028653f736f50b8ef3daf00ca3163a830c05d773be32be577625aad9e7a2"
+  },
+  "original_orchestration": {
+    "bytes": 279762,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/ORCHESTRATION-AST.py",
+    "sha256": "7cf9636f508028221203cef8a7064c2d71db70359565b56fbbf03f389d0b68ad"
+  },
+  "original_orchestration_reconstructed_from_exact_collector": true,
+  "original_outer": {
+    "bytes": 2740,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/RESULT.json",
+    "sha256": "414bdd5743be664cb02e0e34af39c3761293a74956c39e08551d5a33669ef187"
+  },
+  "original_transformation": {
+    "bytes": 4055,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/TRANSFORMATION.json",
+    "sha256": "3f7ecf0aaa06c667d1eea271f2e6823167f4426e19169ab819615259dd469a74"
+  },
+  "original_validator_statements_executed": 397,
+  "passed": true,
+  "passed_gates": 185,
+  "phone_operations": 0,
+  "previously_successful_outer_result_fields_unchanged": [
+    "additional_gate_java_home",
+    "android_compiled",
+    "automatic_fixture_boundary",
+    "bootstrap_profile_absence_gate",
+    "calendar_fixture_compiler_copy",
+    "calendar_source_admission_gate",
+    "checks",
+    "current114_sdk_dependency_replays",
+    "external_model_used",
+    "foreground_concurrency_gate",
+    "gemma4_visual_gate",
+    "host_json_dependency",
+    "local_model_settings_gate",
+    "local_model_settings_visual_gate",
+    "mandatory_additional_gate_receipts",
+    "mobi047_adapter_gate",
+    "mobi047_bundle_import_gate",
+    "mobi047_checkpoint0_gate",
+    "mobi047_installed_assets_gate",
+    "mobi047_native_gate",
+    "mobi047_prefill512_profile_gate",
+    "mobi047_prefill_gate",
+    "mobi047_startup_gates",
+    "mobi047_task_deadline_gate",
+    "mobi_notes_prompt_gate",
+    "native_adapter",
+    "native_calendar_crop_candidates_gate",
+    "native_calendar_final_input_gate",
+    "native_calendar_local_ocr_gate",
+    "native_ctrip_city_probe_gate",
+    "native_fixture_boundary",
+    "native_grammar_model_tested",
+    "native_lifecycle_gates",
+    "native_search_post_d_getter",
+    "native_xiaomi_detail_scroll_gate",
+    "native_xiaomi_home_initial_seed_gate",
+    "native_xiaomi_ordinary_preview_gate",
+    "native_xiaomi_preview_navigation_gate",
+    "native_xiaomi_screenshot_refusal_gate",
+    "natural_owner_entry_gate",
+    "notes_fixed_intent_fresh_gate",
+    "notes_task_info_reader_gate",
+    "ordinary_form_history_evidence_gate",
+    "owned_recents_projection_gate",
+    "permission_initialization_gates",
+    "permission_transient_gate",
+    "personal_notes_absence_gate",
+    "phone076_integration_gates",
+    "phone_tested",
+    "private_write_timing_gate",
+    "profile_cleanup_sampling_gate",
+    "prompt_budget_host_tmp_projection",
+    "public_profile_first_history_refusal_gate",
+    "public_profile_terminal_bridge_gate",
+    "public_screen_lease_gate",
+    "publish_contract_host_tmp_projection",
+    "scope",
+    "source_inputs",
+    "ui_current090_compiler_membership",
+    "vlm_runtime_pin_hardlinks_gate",
+    "web_fixture_boundary",
+    "web_fixture_compiler_copy",
+    "xiaomi_home_initial_sampling_gate",
+    "xiaomi_home_ordinary_read_gate",
+    "xiaomi_initial_census_diagnostics_gate"
+  ],
+  "prior_failure_evidence": {
+    "bytes": 296608,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/PRIOR-FAILURE-EVIDENCE.json",
+    "sha256": "76f4636b21c32ac7f98b101a85b5aa0802741bb20b5957c20549ac0411f3ffb4"
+  },
+  "prior_replay_failure": [
+    {
+      "bytes": 1097,
+      "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/execution-r1/RESULT.json",
+      "sha256": "1f7aa63f52413b779780b45d35d59329368a26d18dd5a65bbc7956f89b26dea2"
+    },
+    {
+      "bytes": 997,
+      "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/execution-r1/stderr.log",
+      "sha256": "5b8ba52c7bb67bc2be84753c4b2e5aad97e5accbfe19d92b4e12ee68f4cab726"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/execution-r1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 937,
+      "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r1/SOURCE-MANIFEST.json",
+      "sha256": "eed096c0b57fee305f19b4f7b981a264b79e04b9391a8d802375de6e616d26a2"
+    }
+  ],
+  "prior_replay_inner_absent": true,
+  "production_classes": 1263,
+  "production_inputs": 900,
+  "regression185_binding": {
+    "bytes": 2663,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/author/COLLECTOR119-BINDINGS.json",
+    "sha256": "6295476897c655e988df35f28ae3bb444b5354d516ca0b641bcdcee3b618ef5d"
+  },
+  "replay_AST": {
+    "bytes": 193220,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/runs/replay-r1/READONLY-ORCHESTRATION-AST.py",
+    "sha256": "8f147f65ff99a37b09752683a53a94cccb9ebfae60b3e26cf0b4584a17ceb9ae"
+  },
+  "replay_author": {
+    "bytes": 26285,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/author/replay_outer119.py",
+    "sha256": "67a9da4fa8fe08c887660781d4574079b60b16fedf6e504e94bc33d02589956d"
+  },
+  "replay_calls": {
+    "bytes": 226113,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/runs/replay-r1/REPLAY-185-CALLS.json",
+    "sha256": "9287a6d9a7b07bee3f6cfd4c48f77c5313b3e5db5a60953f2ba87c0e9a75f55b"
+  },
+  "replay_derivation": {
+    "bytes": 5760,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/REPLAY-DERIVATION.json",
+    "sha256": "1ba5f72b9f5636fe39d3a87d7c05e18e49a32b7d7a7e7bb048e9005217297714"
+  },
+  "replay_report": {
+    "bytes": 1183864,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/runs/replay-r1/REPLAY-HOST-CHECKS.json",
+    "sha256": "e5ee64548cd95b35454d8453b53030fcf563a86d6b23b7ae6d80b348929b5ca8"
+  },
+  "replay_transformation": {
+    "bytes": 63020,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/runs/replay-r1/AST-INVERSE.json",
+    "sha256": "f1243fed1d07536e8f7645a38ccac64dde54ece3ed0edce45d52ef4bf0c35862"
+  },
+  "schema": "hepta.current119.full185.corrected-outer-readonly.v1",
+  "scope": "host_only",
+  "source_files": 3867,
+  "source_manifest": {
+    "bytes": 1218691,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/SOURCE-MANIFEST.json",
+    "sha256": "78477869b554278cf0b93d2e28307497ae4c1250f789b230b8e00e55a9986575"
+  },
+  "source_unchanged": true,
+  "whole_original_consumer_inverse": true,
+  "whole_original_helper_inverse": true
+}

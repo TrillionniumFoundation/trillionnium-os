@@ -1,0 +1,64 @@
+{
+  "actual_gates": 185,
+  "all_current185_gates_and_validators_passed": false,
+  "all_original_failed_artifacts_unchanged": true,
+  "canonical185_pass_claimed": false,
+  "collection_result": {
+    "bytes": 271539,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/RESULT.json",
+    "sha256": "bab7028653f736f50b8ef3daf00ca3163a830c05d773be32be577625aad9e7a2"
+  },
+  "container": "hepta-current119-full185-e57dd0181fd1-r3",
+  "elapsed_seconds": 831.2257306138054,
+  "exit_code": 1,
+  "failed_gate_names": [],
+  "historical118_full185_pass": {
+    "bytes": 2707,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/full185-run-r1/RESULT.json",
+    "sha256": "b7791d3c80f872b9e0c9500e31ebfd38b685b489593372cd943ca3986f70b46d"
+  },
+  "historical118_pass_is_not119_acceptance": true,
+  "historical118_pass_unchanged": true,
+  "image": "sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db",
+  "original_missing_child_results_unchanged": true,
+  "passed": false,
+  "passed_gates": 185,
+  "phone_operations": 0,
+  "prior_failure_evidence": {
+    "bytes": 296608,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/PRIOR-FAILURE-EVIDENCE.json",
+    "sha256": "76f4636b21c32ac7f98b101a85b5aa0802741bb20b5957c20549ac0411f3ffb4"
+  },
+  "regression185_binding": {
+    "bytes": 2663,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/author/COLLECTOR119-BINDINGS.json",
+    "sha256": "6295476897c655e988df35f28ae3bb444b5354d516ca0b641bcdcee3b618ef5d"
+  },
+  "schema": "hepta.current119.full185.docker-execution.v1",
+  "source_manifest": {
+    "bytes": 1218691,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/SOURCE-MANIFEST.json",
+    "sha256": "78477869b554278cf0b93d2e28307497ae4c1250f789b230b8e00e55a9986575"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/docker.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 453,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/docker.stdout",
+    "sha256": "73087bfd5c607a4a161e5e94382ab8b304e7aee0432d99df784242af76ffcb94"
+  },
+  "validator_errors": [
+    {
+      "ast_sha256": "afc3f73787d52e8b97e8c98ef632340fdab138f3ff433fb4acd14648034ca803",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1659,
+      "message": "gate bytes changed: /home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/source/tests/observation-diagnostics/run_host.py",
+      "ordinal": 381
+    }
+  ]
+}

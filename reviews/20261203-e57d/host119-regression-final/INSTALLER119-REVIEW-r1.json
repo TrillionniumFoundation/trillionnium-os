@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.normal119.independent-source-review.v1",
+  "reviewed_manifest": {
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r1/MANIFEST.json",
+    "bytes": 1780,
+    "sha256": "eb57a1af8d33756ddabf95fc481926ede81b117bafbda044fcc2d2a2c3432a74"
+  },
+  "all_six_complete_source_pins_verified": true,
+  "source_modified_by_reviewer": false,
+  "phone_operations": 0,
+  "actual_installation_claimed": false,
+  "ready_claimed": false,
+  "review_scope": [
+    "fixed original operation-lock inode, ownership, mode and opened descriptor",
+    "complete original118 recovery and latest cleanup replay before live admission",
+    "two independent full resource absence waves with physical-device identity and owned exclusion",
+    "unchanged1500ms host and phone dispatch age including fsync tail",
+    "full before/after APK bytes, original signer and user0 UID",
+    "complete bounded private inventory with two memberships, two stat passes and full hashes",
+    "retained key/claim/code custody and exact acknowledged control body",
+    "deterministic create-only claim before one PM dispatch; exceptions never retry",
+    "complete pure-HOST result replay with zero new UI, Clear, ACK or live authority"
+  ],
+  "confirmed_finding": {
+    "id": "same-package-other-user-pm-boundary",
+    "source": "normal119_contract.py",
+    "function": "resources",
+    "condition": "if row['user_id']!=0:continue",
+    "effect": "The updater-specific physical-task exclusion skips another user's Hepta task. The process restriction also only matches UID10481. The original physical parser intentionally treats other-user installs as distinct, so it is not an all-user package-update exclusion.",
+    "author_confirmed": true,
+    "author_resolution_in_progress": "Reject same Hepta package physical tasks for every user; reject other-user processes whose AppId equals10481; retain the ordinary user0 package process allowance and unrelated business apps.",
+    "reviewer_fix_or_phone_probe_performed": false
+  },
+  "separate_runtime_observation": {
+    "source": "ordinary_install_binding119.py",
+    "fact": "The current Entry argument checks lifetime only; baseline replays the complete installation consumer. Module reuse does not itself cache that result.",
+    "status": "Author will measure the actual119 loader after the real one-time install and, if necessary, derive a new per-entry read-once closure from actual119 inputs. No118 cached receipt or uncreated119 receipt is accepted as119 proof.",
+    "new_optional_gate_requested": false
+  },
+  "review_status": "cross-user-fix-and-new-snapshot-pending",
+  "full185_status_at_review": "r3 running; latest observed137/137 with zero outer errors"
+}

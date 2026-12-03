@@ -1,0 +1,75 @@
+{
+  "actual_corrected_outer_job": "1a23d3095b8-e37d-63f6",
+  "actual_final_gate_job": "1a23d0de039-e37d-622d",
+  "actual_gates": 185,
+  "actual_version": 119,
+  "additional_gate_processes_launched_for_outer_fix": 0,
+  "all_original_assertions_retained": true,
+  "business_qualified": false,
+  "canonical185_pass_claimed": false,
+  "complete_collector_inverse": true,
+  "complete_consumer_and_helper_inverses": true,
+  "complete_driver_AST_inverse": true,
+  "corrected_inner": {
+    "bytes": 13253,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r2/inner.json",
+    "sha256": "528d6c0b574763041b06cdbbd0c660fcd8b4985e5a61947b43fe580288dbd1c8"
+  },
+  "corrected_outer": {
+    "bytes": 1328,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r2/outer.json",
+    "sha256": "26d55e9cde568452d6228213609373b3db279348de5060711dc0eacbe24841a6"
+  },
+  "corrected_outer_authoritative_state": "succeeded",
+  "corrected_outer_exit_code": 0,
+  "original_archive_manifest": {
+    "bytes": 12806657,
+    "path": "/home/qq/hepta-current119-outer-replay-e57dd0181fd1-20261203-r2/runs/replay-r1/ORIGINAL-ARCHIVE-MANIFEST.json",
+    "sha256": "e866fe7ca4e851e937774052789393a7c17a740f8d7954faec19f4385e463b6d"
+  },
+  "original_failed_inner_preserved": true,
+  "original_failed_outer_preserved": true,
+  "original_host_checks": {
+    "bytes": 1190017,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/gates/HOST-CHECKS.json",
+    "sha256": "0a10f980e271115eb40b770adf5e57d24c5a1a058ff56cd4cfc788fe48bd5118"
+  },
+  "original_inner": {
+    "bytes": 271539,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/RESULT.json",
+    "sha256": "bab7028653f736f50b8ef3daf00ca3163a830c05d773be32be577625aad9e7a2"
+  },
+  "original_outer": {
+    "bytes": 2740,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/RESULT.json",
+    "sha256": "414bdd5743be664cb02e0e34af39c3761293a74956c39e08551d5a33669ef187"
+  },
+  "original_outer_validator_statements_passed": 397,
+  "output_complete": true,
+  "output_durable": true,
+  "passed": true,
+  "passed_gates": 185,
+  "phone_operations": 0,
+  "production_classes": 1263,
+  "production_inputs": 900,
+  "schema": "hepta.current119.full-host-acceptance-summary.v1",
+  "scope": "host_only",
+  "scope_note": "Actual119 signed artifact and complete same-source HOST regression. No phone installation, local-model execution, app business completion or public185 rewrite is claimed by this record.",
+  "sdk_dependency": {
+    "bytes": 9874,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/SDK-DEPENDENCY.json",
+    "sha256": "bc819616b2edccd3e51401d695577b0eff1321da0997b6ae1f1a53a88f8382da"
+  },
+  "source_files": 3867,
+  "source_manifest": {
+    "bytes": 1218691,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/SOURCE-MANIFEST.json",
+    "sha256": "78477869b554278cf0b93d2e28307497ae4c1250f789b230b8e00e55a9986575"
+  },
+  "typed_archival_only_links": {
+    "hardlink_members": 4,
+    "hardlink_pairs": 2,
+    "ordinary_source_reference_rules_unchanged": true,
+    "symlinks": 42
+  }
+}
