@@ -1,0 +1,103 @@
+{
+  "automatic_retry": false,
+  "dex_reused": false,
+  "full_original_runtime_package_reconstructed": false,
+  "items": [
+    {
+      "archive_member": "classes.jar",
+      "download": {
+        "bytes": 27944395,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/downloads/onnxruntime.aar",
+        "sha256": "30e594a4b9246fe3ca25768570e90f71e6d33ceb7b7dd72f92dcd7c267611d3f"
+      },
+      "expected_bytes": 110888,
+      "expected_sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6",
+      "name": "onnxruntime",
+      "passed": true,
+      "recovered": {
+        "bytes": 110888,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/java/onnxruntime-android-1.21.1.jar",
+        "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+      },
+      "url": "https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.21.1/onnxruntime-android-1.21.1.aar"
+    },
+    {
+      "archive_member": null,
+      "download": {
+        "bytes": 1690048,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/downloads/kotlin.jar",
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "expected_bytes": 1690048,
+      "expected_sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f",
+      "name": "kotlin",
+      "passed": true,
+      "recovered": {
+        "bytes": 1690048,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/java/kotlin-stdlib-2.1.0.jar",
+        "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+      },
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.1.0/kotlin-stdlib-2.1.0.jar"
+    },
+    {
+      "archive_member": null,
+      "download": {
+        "bytes": 29371,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/downloads/annotations.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      "expected_bytes": 29371,
+      "expected_sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05",
+      "name": "annotations",
+      "passed": true,
+      "recovered": {
+        "bytes": 29371,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/java/annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar"
+    },
+    {
+      "archive_member": null,
+      "download": {
+        "bytes": 17650417,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/downloads/r8.jar",
+        "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+      },
+      "expected_bytes": 17650417,
+      "expected_sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903",
+      "name": "r8",
+      "passed": true,
+      "recovered": {
+        "bytes": 17650417,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/build-tools/r8-8.7.18.jar",
+        "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+      },
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/r8/8.7.18/r8-8.7.18.jar"
+    },
+    {
+      "archive_member": "classes.jar",
+      "download": {
+        "bytes": 54063091,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/downloads/opencv-upstream.aar",
+        "sha256": "a07523cb265b26a5d0c4fa01d925ca4855f5a181d70d2f5d99ec47fc4328826a"
+      },
+      "expected_bytes": 391205,
+      "expected_sha256": "37dcd6750d7fdcf6ff51b4ac33bf328df7e5614336a5147150022ccb3ea0fa7c",
+      "name": "opencv-upstream",
+      "passed": true,
+      "recovered": {
+        "bytes": 391205,
+        "path": "/home/qq/hepta-public-runtime-dependencies119-e57dd0181fd1-20261203-r2/upstream/opencv-4.5.3-classes.jar",
+        "sha256": "37dcd6750d7fdcf6ff51b4ac33bf328df7e5614336a5147150022ccb3ea0fa7c"
+      },
+      "url": "https://repo.maven.apache.org/maven2/com/quickbirdstudios/opencv/4.5.3/opencv-4.5.3.aar"
+    }
+  ],
+  "opencv_projection_reconstructed": false,
+  "original_paths_replaced": false,
+  "original_pins_changed": false,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.public-exact-runtime-dependency-recovery.v1"
+}
