@@ -1,0 +1,31 @@
+{
+  "candidate": {
+    "bytes": 26465,
+    "path": "/workspace/scratch/e57dd0181fd1/inference-smoke-review/three-app-runtime118/three_app118.py",
+    "sha256": "0fa98ae16d402ea514f8f7787a32eab211c01d8176a51eabc4de99cf5e870aa5"
+  },
+  "main_only_adds_cli_choice_and_dispatch": true,
+  "new_member": "read_configuration",
+  "original": {
+    "bytes": 23149,
+    "path": "/workspace/scratch/e57dd0181fd1/inference-smoke-review/three-app-runtime118/three_app118_original_r4.py",
+    "sha256": "4563b0e3c5457f9dfc779b7ddbf7c1697a3a829a4c40a6a6ab23106eaac9cb1d"
+  },
+  "original32_sources_unchanged": true,
+  "phone_operations": 0,
+  "schema": "hepta.ordinary118.bridge-readonly-configuration-derivation.v1",
+  "unchanged_top_level_members": [
+    "need",
+    "sha",
+    "decode",
+    "put",
+    "load_actor",
+    "load_business_export",
+    "state_read",
+    "ordinary",
+    "button",
+    "RawCollector",
+    "collect"
+  ],
+  "whole_inverse_equal": true
+}
