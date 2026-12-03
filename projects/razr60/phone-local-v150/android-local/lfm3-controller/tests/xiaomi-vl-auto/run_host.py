@@ -61,6 +61,20 @@ def detail_scroll_controller_predecessor(raw):
         prior_sha256=sha(prior),inverse_operations=3,whole_source_inverse_verified=True,
         proof_copy_only=True,actual_current_guard_compiled=True,historical_Controller_compiled=False)
 
+def current089_qualification(root):
+    import importlib.util
+    from pathlib import Path
+    paths=[Path(root)/'tests/source089-qualification'/n for n in ('predecessor.py','source-splices.json')]
+    pins=((8378, 'e510cba03beddd5d2618cd5c87dac26e842739e19ba251dc5eedfde2f3b3bdac'),
+          (131837, '56a858da308a8860b47cf023af5ff812613eed281a99695fd590e46c53ead506'))
+    for path,pin in zip(paths,pins):
+        raw=path.read_bytes()
+        if (len(raw),hashlib.sha256(raw).hexdigest())!=pin:
+            raise RuntimeError('exact089 qualification author and data required')
+    spec=importlib.util.spec_from_file_location('current089_complete_source_qualification',paths[0])
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module
+
 def main():
     p=argparse.ArgumentParser()
     for arg in ('source','output','java-home','json-jar'):p.add_argument('--'+arg,type=Path,required=True)
@@ -70,7 +84,11 @@ def main():
     out.mkdir(parents=True)
     r=dict(schema='hepta.xiaomi-vl-automatic.host.v1',all_pass=False,phone_operations=0,android_runtime=False,model_inference=False,business_verified=False,commands=[])
     files=[]
+    provenance114=__import__('runpy').run_path(str(source/'tools/current114_provenance.py'))
+    _sdk114=__import__('runpy').run_path(str(source/'tools/current114_sdk.py'))['load'](source)
+    r['actual_sdk_114']=_sdk114.receipt()
     def run(name,argv):
+        argv=_sdk114.command(argv)
         started=time.monotonic();env=dict(os.environ,PATH=str(jdk/'bin')+':/usr/local/bin:/usr/bin:/bin',PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1')
         for key in ('CLASSPATH','JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','PYTHONPATH'):env.pop(key,None)
         value=subprocess.run(list(map(str,argv)),cwd=out,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
@@ -87,7 +105,7 @@ def main():
         r['source087_qualification_inputs']=[ref(source087_path),ref(source087_data)]
         source086_path=source/'tests/source086-qualification/predecessor.py'
         source086_data=source/'tests/source086-qualification/source-splices.json'
-        need(sha(source086_path.read_bytes())=='a8ff293ec4bb98b25addc036e34b793bf4bca6de080ffcbd394f82ba2383be65' and sha(source086_data.read_bytes())=='4d8d0929ca40df17b76eb21cacf6c7d6727c98cd4ce1ec513b793ed756a1600b',
+        need(sha(source086_path.read_bytes())=='bbc31e226dd8dc385596744149305bed5f204686112bd8f17f5aa244696f7b6f' and sha(source086_data.read_bytes())=='4d8d0929ca40df17b76eb21cacf6c7d6727c98cd4ce1ec513b793ed756a1600b',
              'exact reviewed 086 whole-source qualification inputs required')
         source086=load(source086_path,'source086_actual_qualification')
         r['source086_qualification_inputs']=[ref(source086_path),ref(source086_data)]
@@ -111,16 +129,25 @@ def main():
              'exact reviewed 082 whole-source qualification inputs required')
         source082=load(source082_path,'source082_actual_qualification')
         r['source082_qualification_inputs']=[ref(source082_path),ref(source082_data)]
+        current089=current089_qualification(source)
+        r['source089_inputs']=[ref(p) for p in current089.source_inputs(source)]
         for rel,h in FIXED.items():
             current=(source/rel).read_bytes();qualified=current
+            qualified,repair116=provenance114['candidate118_predecessor'](current,rel,optional=True)
+            if repair116 is not None:r.setdefault('actual118_repair_fixed_qualification',{})[rel]=repair116
+            if rel in ('src/org/trillionnium/hepta/local/MainActivity.java','src/org/trillionnium/hepta/local/BackgroundAutoTargetPreferences.java','src/org/trillionnium/hepta/local/RuntimeConfigTransaction.java','tests/native-auto-target/host_ports.py'):
+                qualified,current_proof=current089.predecessor(qualified,rel)
+                r.setdefault('source089_qualification',{})[rel]=current_proof
             if rel=='src/org/trillionnium/hepta/local/MainActivity.java':
-                qualified,source087_proof=source087.predecessor(current)
+                qualified,source087_proof=source087.predecessor(qualified)
                 r['source087_UI_qualification']=source087_proof
             if rel in ('src/org/trillionnium/hepta/local/MainActivity.java','src/org/trillionnium/hepta/local/BackgroundAutoTargetPreferences.java','src/org/trillionnium/hepta/local/RuntimeConfigTransaction.java'):
                 qualified,source086_proof=source086.predecessor(qualified,Path(rel).stem)
                 r.setdefault('source086_fixed_qualifications',{})[rel]=source086_proof
             if rel=='tests/native-auto-target/run_host.py':
-                qualified,helper085_proof=source085.predecessor(current,rel)
+                helper111,helper114_proof=provenance114['host'](current,rel)
+                r['actual114_helper_qualification']=helper114_proof
+                qualified,helper085_proof=source085.predecessor(helper111,rel)
                 r["source085_auto_helper_qualification"]=helper085_proof
             if rel=='src/org/trillionnium/hepta/local/MainActivity.java':
                 ui84,ui085_proof=source085.predecessor(qualified,"MainActivity")
@@ -131,14 +158,24 @@ def main():
                 r['bundle_import_UI_source_proof']=dict(ui_proof,actual_source=ref(source/rel))
             need(sha(qualified)==h,'source binding '+rel)
         r['fixed_sources']=[ref(source/x) for x in FIXED]
-        r['source_head']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=source,text=True).strip()
-        r['source_status_before']=subprocess.check_output(['git','status','--porcelain'],cwd=source,text=True)
+        r['source_head']=None
+        r['source_identity_kind']='complete_filesystem_snapshot_no_git_commit_claimed'
+        r['source_status_before']=current089.snapshot(source)
         canonical=load(source/'tests/native-auto-target/run_host.py','actual_auto_for_stageA')
         files,metadata=canonical.prepare(source,out);r['canonical_fixture']=metadata
         query=load(source/'tests/web-flight/run_query_host_tests.py','query_stageA')
         guard_source=(a.stage_controller or source/'src/org/trillionnium/hepta/local/LocalTaskController.java').resolve()
         guard_current=guard_source.read_bytes()
-        guard_085,controller086_proof=source086.predecessor(guard_current,"LocalTaskController")
+        prefix_path=source/'tools/current111_controller_qualification.py'
+        prefix_ref=ref(prefix_path)
+        need((prefix_ref['bytes'],prefix_ref['sha256'])==(19340,'f3e98565355e7159bb35e6d2d682b3525ba356c0d2491a73d1c8b703608975e1'),
+             'exact complete actual111 controller prefix author')
+        prefix=load(prefix_path,'xiaomi_actual111_controller_prefix')
+        guard111,controller114_proof=provenance114['production'](guard_current,'src/org/trillionnium/hepta/local/LocalTaskController.java')
+        r['actual114_controller_qualification']=controller114_proof
+        guard_qualified,controller111_proof=prefix.predecessor(guard111)
+        r['actual111_controller_qualification']=dict(author=prefix_ref,proof=controller111_proof)
+        guard_085,controller086_proof=source086.predecessor(guard_qualified,"LocalTaskController")
         r["source086_Controller_qualification"]=controller086_proof
         guard_084,controller085_proof=source085.predecessor(guard_085,"LocalTaskController")
         r["source085_Controller_qualification"]=controller085_proof
@@ -149,7 +186,7 @@ def main():
         guard_prior,detail_scroll_proof=detail_scroll_controller_predecessor(guard_081)
         proof_path=source/'tests/xiaomi-vl-auto/combined_calendar_proof.py'
         proof_ref=ref(proof_path)
-        need(proof_ref['bytes']==4411 and proof_ref['sha256']=='24bf796b9790609865e72c2e8c0546e0b6d9724f07cfe6010e9efc25428ec82a',
+        need(proof_ref['bytes']==4411 and proof_ref['sha256']=='8da4407134945bc16d379401bca494e5698c05558c3e2b31ea4bde1c580e2fac',
              'exact reviewed independent merge proof required')
         proof_module=load(proof_path,'actual_stageA_calendar_merge_proof')
         guard_reviewed,guard_proof=proof_module.historical_stage_guard_source(source,guard_prior)
@@ -192,7 +229,7 @@ def main():
         need(ref(guard_source)==r['stage_A_guard']['source'],'guard source changed')
         need(ref(source/'src/org/trillionnium/hepta/local/MainActivity.java')==
              r['bundle_import_UI_source_proof']['actual_source'],'current UI source changed')
-        r['source_status_after']=subprocess.check_output(['git','status','--porcelain'],cwd=source,text=True)
+        r['source_status_after']=current089.snapshot(source)
         need(r['source_status_after']==r['source_status_before'],'source changed')
         r['all_pass']=True
     except Exception as e:r['error']=type(e).__name__+': '+str(e)

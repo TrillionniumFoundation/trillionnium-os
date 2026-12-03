@@ -1,0 +1,321 @@
+{
+  "bundle": {
+    "bytes": 110760,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/author/HOSTFIX3-r1.zip",
+    "sha256": "e2b7c61a897896cccebd0cedff23fdec523451b5e892d281c585d5c5178ebb9d"
+  },
+  "crop_counter_audit": {
+    "bytes": 7022,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/host-crop-counter-audit-r2/RESULT.json",
+    "sha256": "983a29ac8f46bbe57c81a6044c3ef4b61ae27e8bc7895282a3d39d02714444fc"
+  },
+  "cumulative_host_changes": {
+    "bytes": 52190,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r3/HOST-CHANGES.json",
+    "sha256": "4a3b2fc8195a1e5c55cbdfcd4dc7b2465e3d37d3211d819d571bc4edba05f999"
+  },
+  "missing_failed_child_results": [
+    "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/qualification-scope/RESULT.json",
+    "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/owner-authorization/RESULT.json",
+    "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/gates/native-xiaomi-ordinary-preview/RESULT.json"
+  ],
+  "original_host_manifest": {
+    "bytes": 959420,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/SOURCE-MANIFEST.json",
+    "sha256": "5303c4ec58949c13f2b34b83910bdb448398147a5c6a172d501f263e99f10528"
+  },
+  "original_java_templates_changed": false,
+  "original_java_tests_changed": false,
+  "patches": {
+    "changes": [
+      {
+        "candidate": {
+          "bytes": 8834,
+          "sha256": "576d3e1e0704a5bc7fc9db3a672a3bdc28f739d698c0650b75e15637970b5edd"
+        },
+        "edits": [
+          {
+            "after": "immutable118 production inputs.",
+            "before": "immutable116 production inputs.",
+            "count": 1
+          },
+          {
+            "after": "MANIFEST=Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/COMPILER-SOURCE-MANIFEST.json')",
+            "before": "MANIFEST=R/'diagnostic116-integrated-20261203-r1/SOURCE-MANIFEST.json'",
+            "count": 1
+          },
+          {
+            "after": "MANIFEST_PIN={'bytes':960324,'sha256':'91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306'}",
+            "before": "MANIFEST_PIN={'bytes':951348,'sha256':'2e38146af22b6c8f3c40de97d98d781e7c59b61c4a74217303e38a2de9513237'}",
+            "count": 1
+          },
+          {
+            "after": "manifest['schema']=='hepta.integrated118.source-freeze.v1' and manifest['version_code']==118",
+            "before": "manifest['schema']=='hepta.integrated116.source-freeze.v1' and manifest['version_code']==116",
+            "count": 1
+          },
+          {
+            "after": "manifest['tree_sha256']=='354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e'",
+            "before": "manifest['tree_sha256']=='dd92865ec24ef2ebe4913b730e2af30290588e5cfe5fb7c872ab2d0416ee8146'",
+            "count": 1
+          },
+          {
+            "after": "'actual118 production source freeze; HOST-only files may differ'",
+            "before": "'actual116 production source freeze; HOST-only files may differ'",
+            "count": 1
+          },
+          {
+            "after": "schema='hepta.actual118.native-qualification-application-join.v1'",
+            "before": "schema='hepta.actual116.native-qualification-application-join.v1'",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 8798,
+          "sha256": "0626d534b639e27cf3c86e10aa3822afc73a5ee7aa04ab3b29cfde4cdf314aab"
+        },
+        "path": "tools/current114_mobi_component.py",
+        "reason": "Bind the unchanged actual112 LES native component to all 897 actual118 production inputs and the exact full compiler manifest; preserve all native/source/runtime/model assertions.",
+        "whole_original_restored": true
+      },
+      {
+        "candidate": {
+          "bytes": 15918,
+          "sha256": "0d5204a6943486a9edf36c30616648ba8d021936b4a4c8cf942929414d64c352"
+        },
+        "edits": [
+          {
+            "after": "dict(bytes=8834, sha256=\"576d3e1e0704a5bc7fc9db3a672a3bdc28f739d698c0650b75e15637970b5edd\")",
+            "before": "dict(bytes=8798, sha256=\"0626d534b639e27cf3c86e10aa3822afc73a5ee7aa04ab3b29cfde4cdf314aab\")",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 15918,
+          "sha256": "a55c8d0143b6a7eeb2fde5c6aac67efefe3a82c7933a7dd9d4f8ab07ed0385a4"
+        },
+        "path": "tools/current115_host_provenance.py",
+        "reason": "Consume only the exact newly reviewed complete Mobi qualifier; retain the complete read-only native112 and 897-production joins.",
+        "whole_original_restored": true
+      },
+      {
+        "candidate": {
+          "bytes": 82899,
+          "sha256": "a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b"
+        },
+        "edits": [
+          {
+            "after": "# Copy all four complete production methods verbatim;",
+            "before": "# Copy all three complete production methods verbatim;",
+            "count": 1
+          },
+          {
+            "after": "        '    private static int strictInt(JSONObject value,String key)throws Exception{',\n        '    private static long strictLong(JSONObject value,String key)throws Exception{',",
+            "before": "        '    private static long strictLong(JSONObject value,String key)throws Exception{',",
+            "count": 1
+          },
+          {
+            "after": "'import org.json.JSONObject;\\nimport java.io.IOException;\\nimport org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;',1)",
+            "before": "'import org.json.JSONObject;\\nimport java.io.IOException;',1)",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 82730,
+          "sha256": "3dc01204787f0968d24c9a6b81c84e29626a8fbfc1384466438a3978631398ae"
+        },
+        "path": "tests/qualification-scope/prepare_fixture.py",
+        "reason": "Compile the real118 cleanup-field method with its real strictInt dependency and public parser import; the parser is supplied by the exact complete118 SDK. Existing refusing IO and Java tests remain unchanged.",
+        "whole_original_restored": true
+      },
+      {
+        "candidate": {
+          "bytes": 13415,
+          "sha256": "9f25fb6034bc4e25b1fed21f789e80f9609170d2f06ee7c606c9cab6e99947d8"
+        },
+        "edits": [
+          {
+            "after": "    confirmation_helper=member(text,'    static boolean initializationConfirmationResampleAllowed(')\n    # This historical fixture has no public scope, dispatch, or effect authority.\n    # The new pure production predicate is verbatim; its optional resample must\n    # remain unavailable here. Original fence counters/refusals stay unchanged.\n    fixture_ports='''    static final class Config {final Object publicOwnGroupScope=null;}\n    final Config config=new Config();\n    final boolean profilePermissionWindowRequested=false,dispatched=false,profileRequestDispatched=false,effectInFlight=false;\n    int permissionPhysicalFence(Request request,boolean allowInitializationReturnResample){\n        if(allowInitializationReturnResample)throw new AssertionError(\"late-ready fixture has no public resample authority\");\n        return permissionPhysicalFence(request);\n    }\n'''\n    request='    static final class Request {final long deadline=1900;final String operation=\"prepare_done\";}'\n    insertion=audit_field+'\\n'+audit+'\\n'+confirmation_helper+'\\n'+fixture_ports+request\n    generated_text=original_template.replace('@@PREPARE_DONE_BODY@@',body)\n    generated_text=generated_text.replace(marker,insertion,1)",
+            "before": "    generated_text=original_template.replace('@@PREPARE_DONE_BODY@@',body)\n    generated_text=generated_text.replace(marker,audit_field+'\\n'+audit+'\\n'+marker,1)",
+            "count": 1
+          },
+          {
+            "after": "inverse=inverse.replace(insertion,marker,1).replace(body,'@@PREPARE_DONE_BODY@@',1)",
+            "before": "inverse=inverse.replace(audit_field+'\\n'+audit+'\\n'+marker,marker,1).replace(body,'@@PREPARE_DONE_BODY@@',1)",
+            "count": 1
+          },
+          {
+            "after": "if inverse!=original_template or generated_text.count(audit)!=1 or generated_text.count(body)!=1 or generated_text.count(confirmation_helper)!=1:",
+            "before": "if inverse!=original_template or generated_text.count(audit)!=1 or generated_text.count(body)!=1:",
+            "count": 1
+          },
+          {
+            "after": "        'diagnostic_instance':audit_field,'original_template_whole_inverse_verified':True,\n        'initialization_confirmation_helper':{'bytes':len(confirmation_helper.encode()),'sha256':hashlib.sha256(confirmation_helper.encode()).hexdigest()},\n        'closed_resample_ports':{'public_scope':None,'operation':'prepare_done','permission_window_requested':False,'dispatched':False,'request_dispatched':False,'effect_in_flight':False,'true_resample_argument_throws':True},",
+            "before": "        'diagnostic_instance':audit_field,'original_template_whole_inverse_verified':True,",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 11958,
+          "sha256": "53e7d2334eae50376aa969f563e56088a05be67b488033b1bd42a885ce70dd8d"
+        },
+        "path": "tests/profile-permission-ui/run_host.py",
+        "reason": "Compile the complete real118 prepare_done branch and pure predicate with explicit unavailable public-scope/dispatch/effect ports. Keep the original template and every test byte unchanged; permit no resample in this fixture.",
+        "whole_original_restored": true
+      },
+      {
+        "candidate": {
+          "bytes": 63456,
+          "sha256": "84c6174299a8dee1c4954977cd01d1630b4df7265517d6ad36e87354acc133d2"
+        },
+        "edits": [
+          {
+            "after": "    path=source/P/'LocalTaskController.java';raw=path.read_bytes()\n    qualifier=__import__('runpy').run_path(str(source/'tools/current114_provenance.py'))\n    qualified,repair=qualifier['candidate118_predecessor'](raw,str(P/'LocalTaskController.java'),optional=True)\n    need((len(qualified),sha(qualified))==(376765,'618838126c72cdf26e17def175344d90dee567f4941adca0c26e8313b1161253'),",
+            "before": "    path=source/P/'LocalTaskController.java';raw=path.read_bytes()\n    need((len(raw),sha(raw))==(376765,'618838126c72cdf26e17def175344d90dee567f4941adca0c26e8313b1161253'),",
+            "count": 1
+          },
+          {
+            "after": "return text,dict(schema='hepta.current-calendar-phase-timing-host-closure.v1',source=ref(path),\n        current118_source_qualification=repair,qualification_copy_not_compiled=True,",
+            "before": "return text,dict(schema='hepta.current-calendar-phase-timing-host-closure.v1',source=ref(path),",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 63158,
+          "sha256": "011e8ad95ad0bc877102c5ae32c1397650272d372935d24434bb29ca6243ea45"
+        },
+        "path": "tests/native-calendar-final-input/run_action_host.py",
+        "reason": "Apply the existing exact whole118-to116 inverse to the qualification copy only. Continue extracting and compiling CalendarPhaseTiming and controller methods from actual raw118 source.",
+        "whole_original_restored": true
+      },
+      {
+        "candidate": {
+          "bytes": 12174,
+          "sha256": "026a214550e88684a25c1f5318ed13cd559e45d26b1b7eec2dbe3e3297c319a4"
+        },
+        "edits": [
+          {
+            "after": "    \"tests/source087-qualification/bootstrap-app-splices.json\",\n    \"tests/observation-diagnostics/run_host.py\",\n    \"tools/current114_provenance.py\",\n    \"tests/current114-provenance/SOURCE114-TO111.json\",\n    \"tests/current114-provenance/HOST114-TO111.json\",\n}",
+            "before": "    \"tests/source087-qualification/bootstrap-app-splices.json\",\n}",
+            "count": 1
+          },
+          {
+            "after": "    # The producer now records the complete actual115 Service prefix before\n    # the unchanged historical chain. Verify every added input and exact proof.\n    import runpy\n    diagnostic_path=root/'tests/observation-diagnostics/run_host.py'\n    diagnostic_raw=diagnostic_path.read_bytes()\n    need((len(diagnostic_raw),hashlib.sha256(diagnostic_raw).hexdigest())==\n         (131795,'a65e17d181db3468e6f04aedb336c82f712447897a01660360b0ef3aa24053d7'),\n         'exact complete current diagnostic qualification producer')\n    diagnostic=runpy.run_path(str(diagnostic_path))\n    _,expected_service_proof=diagnostic['source115_predecessor'](\n        (root/'src/org/trillionnium/hepta/local/HeptaAccessibilityService.java').read_bytes(),\n        'src/org/trillionnium/hepta/local/HeptaAccessibilityService.java')\n    need(expected_service_proof is not None and proof.get('source115_service_proof')==expected_service_proof,\n         'complete actual115 Service prefix inverse and all proof inputs')\n    for row in expected_service_proof['proof_inputs']:read_ref(row,root)\n    inputs = proof.get(\"source_inputs\")\n",
+            "before": "    inputs = proof.get(\"source_inputs\")\n",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 10910,
+          "sha256": "b2abca46e3bd4136139e7f0bf8ce445729095391f60085a9eda0d028954162c1"
+        },
+        "path": "tools/private_write_timing_checks.py",
+        "reason": "Retain the original24 members and require the exact four additional producer/provenance inputs, with recomputed whole actual115 Service proof. All original29 cases and281 assertions remain exact.",
+        "whole_original_restored": true
+      },
+      {
+        "candidate": {
+          "bytes": 58066,
+          "sha256": "0e2a62e421bb38d48d0844245f98adcb8c96a442964c3b824345d16a975c4b39"
+        },
+        "edits": [
+          {
+            "after": "(4834,'35bf709ff3a3c03d92c1d9e6d2c4b380841da80acbfe4a444a82e170fd6200b5')",
+            "before": "(4750,'f3b53129e167cba4cbedb0ac34c5f6bbf8df8c7019eb838637f12840d70c8a1b')",
+            "count": 2
+          },
+          {
+            "after": "bytes=33944,sha256='c37b2aea32010865d1687acdeb3dee1f42ce4073c3d03261c5ef9575425a5122'",
+            "before": "bytes=33860,sha256='666262d8d44bee716a97e27ce92ac4f5d1d9c9a2c76a4790f0c2c18f8d996ad0'",
+            "count": 2
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 58066,
+          "sha256": "c53f90494edc12427624924bd9be19e78da594a8c019f564861ea1c6cd418cdb"
+        },
+        "path": "tools/host_gate085.py",
+        "reason": "Bind the exact complete captured-client adapter and bootstrap compiler closure already in the actual118 compiler snapshot; the only84-byte addition is the real RetainedPreparationPermissionExitOrigin dependency, preserving its whole historical inverse.",
+        "whole_original_restored": true
+      },
+      {
+        "candidate": {
+          "bytes": 86034,
+          "sha256": "e5c586e1d14103f9bd4305ef5104798490cfe73944e0aab14e34af8f54b46a1e"
+        },
+        "edits": [
+          {
+            "after": "def _posteffect115_host_producer_predecessor(c,raw):\n    # A proof copy only: the current primary compiler/executable above is intact.\n    identity=lambda value:{'bytes':len(value),'sha256':hashlib.sha256(value).hexdigest()}\n    old={'bytes':40260,'sha256':'ceb5da040153dcd461932e56f45773eb26ab8580fbedaeb01ff220b60001d270'}\n    if identity(raw)==old:return raw\n    need(identity(raw)=={'bytes':46694,'sha256':'de69ad4a5a440f8a353a849aaaa8489016aeb8977c9589b45b6d98bf7c359462'},\n         'exact complete actual115 HOST producer and dependency-only repair')\n    text=raw.decode();original=text;operations=[]\n    first='def counterfactual115_historical_source_projection('\n    last='def counterfactual104_historical_source_projection('\n    need(text.count(first)==text.count(last)==1,'one complete115 historical-only projection helper')\n    member=text[text.index(first):text.index(last)]\n    need(identity(member.encode())=={'bytes': 5980, 'sha256': '03646647fa07804051ce92b20d06cfc9e993746c725d3442003914e7d0833b9f'},'complete exact115 historical-only projection body')\n    pairs=[(member,''),\n        ('    service,text,prefix115=counterfactual115_historical_source_projection(source,service,text,h)\\n',''),\n        ('        source115_historical_fixture_prefix=prefix115,\\n',''),\n        (\"        service114,source115_service_proof=h.source115_predecessor(service.encode(),str(PKG/'HeptaAccessibilityService.java'))\\n        need(source115_service_proof is not None,'exact current115 Service prefix before unchanged legacy proofs')\\n        report['source115_service_proof']=source115_service_proof\\n        observation086=app_qualifier.predecessor(service114,str(PKG/'HeptaAccessibilityService.java'))\\n\",\n         \"        observation086=app_qualifier.predecessor(service.encode(),str(PKG/'HeptaAccessibilityService.java'))\\n\")]\n    for before,after in pairs:\n        need(before and text.count(before)==1,'one complete current115 historical proof context')\n        at=text.index(before);text=text[:at]+after+text[at+len(before):];operations.append((at,before,after))\n    need(identity(text.encode())==old,'complete unchanged40260 historical HOST producer')\n    restored=text\n    for at,before,after in reversed(operations):\n        need(restored[at:at+len(after)]==after,'exact recorded115 HOST forward position')\n        restored=restored[:at]+before+restored[at+len(after):]\n    need(restored==original,'entire actual115 HOST producer forward roundtrip')\n    return text.encode()\n\ndef _posteffect_current_host_producer_predecessor(c,raw):\n",
+            "before": "def _posteffect_current_host_producer_predecessor(c,raw):\n",
+            "count": 1
+          },
+          {
+            "after": "    \"\"\"Exact existing qualifier routing changes; no case or execution rewrite.\"\"\"\n    raw=_posteffect115_host_producer_predecessor(c,raw)\n",
+            "before": "    \"\"\"Exact existing qualifier routing changes; no case or execution rewrite.\"\"\"\n",
+            "count": 1
+          },
+          {
+            "after": "    import runpy\n    diagnostic=c.root/'tests/observation-diagnostics/run_host.py'\n    c.file({'path':str(diagnostic),'bytes':131795,'sha256':'a65e17d181db3468e6f04aedb336c82f712447897a01660360b0ef3aa24053d7'},'source')\n    current_observer=runpy.run_path(str(diagnostic))\n    service114,source115_proof=current_observer['source115_predecessor'](service.encode(),\n        'src/org/trillionnium/hepta/local/HeptaAccessibilityService.java')\n    need(source115_proof is not None and r.get('source115_service_proof')==source115_proof,\n         'complete current115 Service qualification matches actual producer')\n    for proof_input in source115_proof['proof_inputs']:c.file(proof_input,'source')\n    qualified090,source091_proof=_source091()[\"maybe_predecessor\"](service114,\n",
+            "before": "    qualified090,source091_proof=_source091()[\"maybe_predecessor\"](service.encode(),\n",
+            "count": 1
+          },
+          {
+            "after": "    counter_service,counter_source_proof=source092[\"predecessor\"](service114,\n",
+            "before": "    counter_service,counter_source_proof=source092[\"predecessor\"](service.encode(),\n",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 82808,
+          "sha256": "4cc4925d4c71c30b985cc44b138f8637262ab9b97d04b67a8a3bc7949b5f28b8"
+        },
+        "path": "tools/host_gate086.py",
+        "reason": "Reconsume the exact already-executed actual115 Service prefix and whole46694-to40260 HOST producer inverse before all unchanged090/091/104 proof checks. Keep current primary compilation and every scenario/negative assertion intact.",
+        "whole_original_restored": true
+      },
+      {
+        "candidate": {
+          "bytes": 37453,
+          "sha256": "e4c7999132f2482ec6b7434772f94f1fa57cc03bd33fab92f98ff8b338b241d0"
+        },
+        "edits": [
+          {
+            "after": "    expected_cases,expected_checks=(53,1929) if current114 else (38,1866)\n    if current114:\n        # The exact115 lossless projection removed one duplicate source read.\n        # Original Java assertions are unchanged; a separately executed label\n        # trace proves only one repeated CurrentFrame callback disappeared.\n        pair={\n            'NativeCalendarDateEnvelope.java':((18385,'58c07f6880c9f76b04b58c7a3eeab0d4dbac2419064db7eb2b3e8e1f1df2f7a3'),(18116,'bec5a42bf27c2e17ce713052154dab67ebdfe20f2dd38a6092458cafa58da866')),\n            'NativeCalendarDateProjection.java':((25053,'bb76f26cb33142dd480227d3edb9dd078e529bead47f24cb9b147b39dd3f420a'),(24700,'c6b1e9ebe073aac08ce62c3a14633136e2c41bc8227fbb346d69c4cf07aee3ed'))}\n        actual={}\n        for name in pair:\n            path=root/'src/org/trillionnium/hepta/local'/name\n            raw_source=path.read_bytes();checked({'path':str(path),'bytes':len(raw_source),'sha256':_digest(raw_source)},'source')\n            actual[name]=(len(raw_source),_digest(raw_source))\n        if all(actual[name]==pair[name][0] for name in pair):\n            import runpy\n            helper=root/'tools/current114_provenance.py'\n            checked({'path':str(helper),'bytes':94007,'sha256':'080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5'},'source')\n            qualifier=runpy.run_path(str(helper))\n            for name in pair:\n                relative='src/org/trillionnium/hepta/local/'+name\n                previous,proof=qualifier['current115_predecessor']((root/relative).read_bytes(),relative)\n                need((len(previous),_digest(previous))==pair[name][1] and proof['whole_inverse_verified'] is True\n                     and proof['whole_roundtrip_verified'] is True,'exact whole115 lossless projection inverse')\n                for row in proof['proof_inputs']:checked(row,'source')\n            expected_checks=1928\n        else:\n            need(all(actual[name]==pair[name][1] for name in pair),'only the complete114 or exact lossless115 production pair')\n",
+            "before": "    expected_cases,expected_checks=(53,1929) if current114 else (38,1866)\n",
+            "count": 1
+          }
+        ],
+        "no_production_changes": true,
+        "original": {
+          "bytes": 35477,
+          "sha256": "fb68dad74b604f9086850939957069841d7f043790a34d2cb780517d710e1ad4"
+        },
+        "path": "tools/host_gate083.py",
+        "reason": "Preserve all original53 scenarios and every Java assertion. Only the exact two115 production source pins, with complete114 inverses, use1928 callback checks; exact114 retains1929. Real JVM label-count audit proves the sole delta is one removed redundant source-current callback.",
+        "whole_original_restored": true
+      }
+    ],
+    "full185_pass_claimed": false,
+    "original_java_template_files_changed": 0,
+    "original_java_test_files_changed": 0,
+    "phone_operations": 0,
+    "production_changes": 0,
+    "schema": "hepta.current118.hostfix3.closed-repairs.v1",
+    "source_files_changed": 9
+  },
+  "phone_operations": 0,
+  "r2_failed_result": {
+    "bytes": 34291,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/full185-run-r2/collection/RESULT.json",
+    "sha256": "86fa82073fe45a8e580ba3a172d75bbae784b560fd50969c86b387569ef7333d"
+  },
+  "schema": "hepta.current118.focused-host-repair-proof.v1"
+}

@@ -30,6 +30,10 @@ SOURCE_PATHS = {
     "tests/source086-observation-qualification/source-splices.json",
     "tests/source087-qualification/bootstrap_app_sources.py",
     "tests/source087-qualification/bootstrap-app-splices.json",
+    "tests/observation-diagnostics/run_host.py",
+    "tools/current114_provenance.py",
+    "tests/current114-provenance/SOURCE114-TO111.json",
+    "tests/current114-provenance/HOST114-TO111.json",
 }
 PORT_PATHS = {
     "LegacyPrivateFiles.java", "android/os/ClockState.java",
@@ -90,6 +94,36 @@ def run_checks(root, out, run, report, java_home):
         "phone_operations": 0, "android_io_synthetic": True,
         "real_phone_timing_proven": False},
         "fixed actual AX publication diagnostic cases differ")
+    # Complete final091 provenance is checked separately; the original 24
+    # production/legacy members and every IO assertion below remain exact.
+    q = _source091()
+    private_rel = "src/org/trillionnium/hepta/local/MobiMindPrivateFiles.java"
+    _, expected_private_proof = q["predecessor"]((root / private_rel).read_bytes(), private_rel)
+    need(proof.get("source091_private_proof") == expected_private_proof,
+         "whole final091 private-file predecessor proof differs")
+    expected091 = []
+    for p in q["source_inputs"](root):
+        b = p.read_bytes()
+        expected091.append(dict(path=str(p), bytes=len(b), sha256=hashlib.sha256(b).hexdigest()))
+    need(proof.get("source091_inputs") == expected091,
+         "complete final091 provenance input membership differs")
+    for row in expected091:
+        read_ref(row, root)
+    # The producer now records the complete actual115 Service prefix before
+    # the unchanged historical chain. Verify every added input and exact proof.
+    import runpy
+    diagnostic_path=root/'tests/observation-diagnostics/run_host.py'
+    diagnostic_raw=diagnostic_path.read_bytes()
+    need((len(diagnostic_raw),hashlib.sha256(diagnostic_raw).hexdigest())==
+         (131795,'a65e17d181db3468e6f04aedb336c82f712447897a01660360b0ef3aa24053d7'),
+         'exact complete current diagnostic qualification producer')
+    diagnostic=runpy.run_path(str(diagnostic_path))
+    _,expected_service_proof=diagnostic['source115_predecessor'](
+        (root/'src/org/trillionnium/hepta/local/HeptaAccessibilityService.java').read_bytes(),
+        'src/org/trillionnium/hepta/local/HeptaAccessibilityService.java')
+    need(expected_service_proof is not None and proof.get('source115_service_proof')==expected_service_proof,
+         'complete actual115 Service prefix inverse and all proof inputs')
+    for row in expected_service_proof['proof_inputs']:read_ref(row,root)
     inputs = proof.get("source_inputs")
     need(type(inputs) is list and len(inputs) == len(SOURCE_PATHS)
          and len({r["path"] for r in inputs}) == len(inputs),
@@ -161,3 +195,11 @@ def run_checks(root, out, run, report, java_home):
         "actual_ax_diagnostic_helper_compiled_and_executed": True,
         "phone_operations": 0, "real_phone_io_performance_proven": False,
         "original_clock_budgets_changed": False}
+
+def _source091():
+    import runpy
+    path=Path(__file__).resolve().parents[1]/"tests/source091-qualification/source091.py"
+    raw=path.read_bytes()
+    if (len(raw),hashlib.sha256(raw).hexdigest())!=(6704,'810d436a272026b038a5f758017fc0f7875de0e5cf193c8e4cde8137a8b2790b'):
+        raise RuntimeError("exact reviewed final091 whole-source qualifier required")
+    return runpy.run_path(str(path))

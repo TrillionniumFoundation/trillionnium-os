@@ -4,6 +4,7 @@ These receipts never establish Android execution, NPU speed or phone business su
 import hashlib,json,sys
 from pathlib import Path
 from host_gate082 import need
+import host_external_inputs as _host_inputs
 
 BASE=Path("/home/alex/hepta-razr-phone082-root31de-20261128-model-r3")
 BASE_SOURCE=BASE/"repo"
@@ -40,14 +41,23 @@ class _Scope:
         self.checked={}
     def file(self,row,where="either",historical=False,require_outer=True):
         need(isinstance(row,dict) and isinstance(row.get("path"),str),"typed file reference required")
-        p=Path(row["path"])
-        need(p.is_absolute() and p.resolve()==p and not p.is_symlink(),"unaliased gate file required")
+        logical_row=_host_inputs.logical_ref(row);p=Path(logical_row["path"])
+        physical=_host_inputs.physical(p,logical_row)
+        need(physical.is_absolute() and physical.resolve()==physical and not physical.is_symlink(),"unaliased gate file required")
         source=self.root in p.parents;output=self.out in p.parents
         old=historical and (BASE_SOURCE in p.parents or BASE_CHECKS in p.parents)
         actual=historical and p==ACTUAL_XIAOMI and row.get("sha256")==ACTUAL_XIAOMI_SHA
-        allowed=source if where=="source" else output if where=="output" else source or output or p in self.tools or old or actual
+        # This exact registration is already consumed by logical_ref's
+        # closed fourteen-file relocation loader above. It is a single extra
+        # metadata file, never permission to read its parent directory.
+        e42_registration = logical_row == {
+            "path": "/home/qq/hepta-razr-root1876-20261129/parallel-0c4985-historical-e42-coherent14-r1/REGISTRATION.json",
+            "bytes": 11182,
+            "sha256": "f7d70bb0248c2eaba94fe2ee8830b052e80492396aaf101425ef4bc026a4c746",
+        }
+        allowed=source if where=="source" else output if where=="output" else source or output or p in self.tools or old or actual or e42_registration
         need(allowed,"gate reference escaped its explicit source/output/history: "+str(p))
-        data=p.read_bytes()
+        data=physical.read_bytes()
         need(type(row.get("bytes")) is int and len(data)==row["bytes"] and _digest(data)==row.get("sha256"),
              "gate bytes changed: "+str(p))
         if source and require_outer:
@@ -209,16 +219,30 @@ def notes_prompt(root,out,java_home,json_jar,source_inputs):
          and v.get("phone_operations")==0 and v.get("model_inference") is False and v.get("android_runtime") is False
          and v.get("latency_measured") is False and v.get("exact_token_count_measured") is False
          and v.get("inputs_unchanged") is True,"current Mobi Notes prompt gate differs")
-    c.stages(v["steps"],["baseline-head","export-compile","baseline-compile","candidate-exports","baseline-exports"])
+    historical_tree=v.get("historical_tree")
+    if historical_tree is None:
+        c.stages(v["steps"],["baseline-head","export-compile","baseline-compile","candidate-exports","baseline-exports"])
+    else:
+        # The archived producer verifies every original082 source byte and
+        # explicitly does not claim a live Git checkout or a baseline-head process.
+        actual_tree=_host_inputs.verify_historical_tree(BASE_SOURCE,BASE_HEAD)
+        need(type(historical_tree) is dict and historical_tree==actual_tree
+             and actual_tree["source_head"]==BASE_HEAD
+             and actual_tree["all_full_bytes_equal"] is True
+             and actual_tree["live_git_checkout_claimed"] is False
+             and actual_tree["historical_only"] is True,
+             "exact complete archived082 tree independently reverified")
+        c.stages(v["steps"],["export-compile","baseline-compile","candidate-exports","baseline-exports"])
     need(isinstance(v["inputs"],dict) and len(v["inputs"])>=4,"current Notes source inputs")
     c.rows(list(v["inputs"].values()),"source")
     need(len(v["baseline"])==2,"exact original controller/projection baseline")
     for row in v["baseline"]:
-        p=Path(row["path"]);need(p==BASE_SOURCE/"src/org/trillionnium/hepta/local"/p.name
+        p=Path(_host_inputs.logical_ref(row)["path"]);need(p==BASE_SOURCE/"src/org/trillionnium/hepta/local"/p.name
              and row["sha256"]==BASE_NOTES_SHA.get(p.name),"original complete082 controller/projection hash")
         c.file(row,historical=True)
-    head=v["steps"][0]
-    need(c.file(head["stdout"],"output").decode().strip()==BASE_HEAD,"actual fixed baseline HEAD")
+    if historical_tree is None:
+        head=v["steps"][0]
+        need(c.file(head["stdout"],"output").decode().strip()==BASE_HEAD,"actual fixed baseline HEAD")
     fixture=v["compiled_fixture"]
     need(fixture.get("source_root")==str(root) and fixture.get("classes")==str(out/"task-completion/classes")
          and Path(fixture["receipt"]["path"])==out/"task-completion/RESULT.json"
@@ -235,7 +259,7 @@ def notes_prompt(root,out,java_home,json_jar,source_inputs):
     need(len(class_rows)==fixture["class_count"] and len(class_rows)>100
          and _digest(json.dumps(class_rows,sort_keys=True).encode())==fixture["class_inventory_sha256"],
          "complete reused current fixture class inventory changed")
-    argv=v["steps"][1]["argv"]
+    argv=v["steps"][1 if historical_tree is None else 0]["argv"]
     for name in ("LocalTaskController.java","VisualPromptProjection.java"):
         need(str(root/"src/org/trillionnium/hepta/local"/name) in argv,"actual full current Notes producer not compiled")
     c.file(v["recorded_fixture"],"source")
@@ -252,14 +276,101 @@ def notes_prompt(root,out,java_home,json_jar,source_inputs):
         need(len(row["files"])==count,"unchanged full artifact set")
         c.rows(row["files"],"output")
     return c.summary(path,raw,notes_phases=3,unchanged_modes=4,unchanged_files=22,
-                     exact_token_count_measured=False,latency_measured=False)
+                     exact_token_count_measured=False,latency_measured=False,
+                     baseline_source_verification="live_git" if historical_tree is None else "complete_archived_tree",
+                     archived_baseline_tree=historical_tree)
 
 
 # The same38 crop cases now execute the actual083 transcription contract.
 # The historical082 validator remains unchanged in host_gate082.py.
+def _current114_crop_cases(root,checked,value,producer):
+    """Exact current full-cell pixel contract; no report or proposal rewriting."""
+    need(producer.get("all_historical_projection_fields_verified") is True
+         and producer.get("current_uniform_cells_independently_verified") is True,
+         "actual independently scanned whole-cell policy and original projection preserved")
+    projection=producer.get("projection",{})
+    need(projection.get("uniform_empty_cell_policy")=="all_ARGB_pixels_full_row_height_outward_rounded_column_cover"
+         and projection.get("uniform_empty_cells_identify_dates") is False
+         and type(projection.get("uniform_empty_cells"))is list,
+         "complete current pixel policy never identifies dates")
+    rows=producer.get("candidate_proposals")
+    need(type(rows)is list and len(rows)==14
+         and [row.get("index") for row in rows]==list(range(14)),
+         "all fourteen original proposals remain in observed order")
+    empty=projection["uniform_empty_cells"]
+    need(all(type(row)is dict and type(row.get("slot_index"))is int for row in empty)
+         and len({row["slot_index"] for row in empty})==len(empty)
+         and {row["slot_index"] for row in empty}<=set(range(14)),
+         "exact unique full-cell pixel evidence for the original fourteen slots")
+    blank={row["slot_index"] for row in empty}
+    names=["actual_complete_29_nodes_28_retained_and_original_png_crop_replayed",
+        "actual081_admission_1802ms_preserved","actual_old_rectangle_refused_by_current_transcription_contract",
+        "model_prompt_hides_screen_coordinates","private_source_transform_retained",
+        "actual_controller_system_reads_all_observed_slots_without_target_hint",
+        "original081_grammar_accepts_actual_bad_rectangle","new_grammar_refuses_actual_bad_rectangle",
+        "all_observed_rows_have_all_seven_columns","complete_historical_projection_and_current_full_pixel_policy"]
+    for row in rows:
+        index=row["index"];is_blank=index in blank
+        need(type(row.get("uniform_empty_cell"))is bool and row["uniform_empty_cell"]is is_blank
+             and row.get("legacy_rejected")is True and row.get("parser_accepted")is (not is_blank),
+             "each actual proposal joins independent full-cell evidence and parser outcome")
+        if is_blank:
+            need(row.get("intent")is None
+                 and row.get("parser_refusal")=="uniform whole-cell pixels require empty transcription",
+                 "proved blank nonzero proposal yields no intent")
+        else:
+            need(type(row.get("intent"))is dict and row.get("parser_refusal")is None,
+                 "nonblank actual transcription retains its original intent")
+        kind="proved_blank_nonzero_refused" if is_blank else "nonblank_transcription_accepted"
+        names += ["synthetic_slot_%02d_%s_old_rectangle_rejected"%(index,kind),
+                  "synthetic_slot_%02d_parser_respects_independent_full_cell_pixels"%index]
+    names += ["reject_"+name for name in ("whole_crop","whole_week","cross_column","cross_week",
+        "source_offset","empty_rectangle","negative_coordinate","out_of_crop","not_a_whole_candidate",
+        "wrong_date","wrong_observation","wrong_goal","wrong_png","numeric_string")]
+    names += ["no_automatic_failed_proposal_reuse"]
+    need(len(names)==53 and len(set(names))==53
+         and [row.get("name") for row in value["cases"]]==names,
+         "complete ordered current53 cases including all original proposals and negative shapes")
+
+
 def calendar_crop_current(root,out,java_home,json_jar,source_inputs):
     gate=out/"native-calendar-crop-candidates";path=gate/"RESULT.json";raw=path.read_bytes();v=json.loads(raw)
     checked=_Scope(root,out,java_home,json_jar,source_inputs).file
+    fixture=root/"tests/native-calendar-crop-candidates/CalendarCropCandidatesHost.java"
+    fixture_raw=checked({"path":str(fixture),"bytes":fixture.stat().st_size,
+                         "sha256":_digest(fixture.read_bytes())},"source")
+    current114=(len(fixture_raw),_digest(fixture_raw))==(32908,"6352605008f95306b3307a8ec40b605ed4764588f6d51714fe06afea4c091940")
+    expected_cases,expected_checks=(53,1929) if current114 else (38,1866)
+    if current114:
+        # The exact115 lossless projection removed one duplicate source read.
+        # Original Java assertions are unchanged; a separately executed label
+        # trace proves only one repeated CurrentFrame callback disappeared.
+        pair={
+            'NativeCalendarDateEnvelope.java':((18385,'58c07f6880c9f76b04b58c7a3eeab0d4dbac2419064db7eb2b3e8e1f1df2f7a3'),(18116,'bec5a42bf27c2e17ce713052154dab67ebdfe20f2dd38a6092458cafa58da866')),
+            'NativeCalendarDateProjection.java':((25053,'bb76f26cb33142dd480227d3edb9dd078e529bead47f24cb9b147b39dd3f420a'),(24700,'c6b1e9ebe073aac08ce62c3a14633136e2c41bc8227fbb346d69c4cf07aee3ed'))}
+        actual={}
+        for name in pair:
+            path=root/'src/org/trillionnium/hepta/local'/name
+            raw_source=path.read_bytes();checked({'path':str(path),'bytes':len(raw_source),'sha256':_digest(raw_source)},'source')
+            actual[name]=(len(raw_source),_digest(raw_source))
+        if all(actual[name]==pair[name][0] for name in pair):
+            import runpy
+            helper=root/'tools/current114_provenance.py'
+            checked({'path':str(helper),'bytes':94007,'sha256':'080689804ff216754dcc697e773517236b190b7cb62010f8a8519cbc92cb32c5'},'source')
+            qualifier=runpy.run_path(str(helper))
+            for name in pair:
+                relative='src/org/trillionnium/hepta/local/'+name
+                previous,proof=qualifier['current115_predecessor']((root/relative).read_bytes(),relative)
+                need((len(previous),_digest(previous))==pair[name][1] and proof['whole_inverse_verified'] is True
+                     and proof['whole_roundtrip_verified'] is True,'exact whole115 lossless projection inverse')
+                for row in proof['proof_inputs']:checked(row,'source')
+            expected_checks=1928
+        else:
+            need(all(actual[name]==pair[name][1] for name in pair),'only the complete114 or exact lossless115 production pair')
+    if current114:
+        runner=root/"tests/native-calendar-crop-candidates/run_host.py"
+        runner_ref={"path":str(runner),"bytes":11775,"sha256":"c35ce305d2f0e27ee59f75d4c5eeae383719370a351632e77df484d84922ab06"}
+        checked(runner_ref,"source")
     need(v.get("schema")=="hepta.calendar-crop-candidates.focus.v2" and v.get("all_pass") is True
          and v.get("phone_operations")==0 and v.get("model_executions")==0
          and v.get("date_selection_verified") is False and v.get("business_verified") is False
@@ -268,7 +379,7 @@ def calendar_crop_current(root,out,java_home,json_jar,source_inputs):
          and v.get("source_root")==str(root) and v.get("base_source")==str(root)
          and v.get("source_inputs_unchanged") is True and v.get("tools_unchanged") is True
          and v.get("source_inputs_before")==v.get("source_inputs_after") and v.get("tools_before")==v.get("tools_after")
-         and v.get("case_count")==38 and v.get("checks")==1866 and len(v.get("cases",[]))==38
+         and v.get("case_count")==expected_cases and v.get("checks")==expected_checks and len(v.get("cases",[]))==expected_cases
          and all(r.get("passed") is True for r in v["cases"])
          and [s.get("stage") for s in v.get("stages",[])]==["compile_current_production","actual_full_census_pixel_producer"]
          and all(s.get("exit_code")==0 for s in v["stages"]),"current calendar crop candidate gate differs")
@@ -284,7 +395,7 @@ def calendar_crop_current(root,out,java_home,json_jar,source_inputs):
     for row in v["base_class_files"]+v["class_files"]:checked(row,"output")
     producer=json.loads(checked(v["producer"],"output"))
     need(producer.get("schema")=="hepta.calendar-crop-candidates.host-production.v2"
-         and producer.get("checks")==1866 and producer.get("actual_source_and_crop_pngs_used") is True
+         and producer.get("checks")==expected_checks and producer.get("actual_source_and_crop_pngs_used") is True
          and producer.get("legacy_all_coordinate_proposals_rejected") is True
          and producer.get("synthetic_visible_day_transcription") is True
          and producer.get("actual_native_model_reexecuted") is False
@@ -293,7 +404,11 @@ def calendar_crop_current(root,out,java_home,json_jar,source_inputs):
          and producer.get("original_raw_refusal")=="exact calendar visible-day transcription fields required"
          and producer.get("date_selection_verified") is False and producer.get("synthetic_lifecycle_authority") is True,
          "calendar actual census/crop producer evidence differs")
+    if current114:
+        need(v["stages"][0]["argv"].count(str(fixture))==1,
+             "the complete independently checked pixel fixture was actually compiled exactly once")
+        _current114_crop_cases(root,checked,v,producer)
     for stage in v["stages"]:
         for key in ("stdout","stderr"):checked(stage[key],"output")
     return dict(path="native-calendar-crop-candidates/RESULT.json",bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),
-                cases=38,assertions=1866,phone_operations=0,model_executed=False,date_selection_verified=False,business_verified=False)
+                cases=expected_cases,assertions=expected_checks,phone_operations=0,model_executed=False,date_selection_verified=False,business_verified=False)

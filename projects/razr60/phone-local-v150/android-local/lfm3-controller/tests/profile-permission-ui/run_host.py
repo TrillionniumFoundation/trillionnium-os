@@ -3,9 +3,11 @@
 
 This is a concurrency/lifecycle check, not Android adapter or phone qualification.
 """
+import os
 import argparse
 import hashlib
 import json
+import runpy
 from pathlib import Path
 import subprocess
 import time
@@ -89,16 +91,58 @@ def main():
     body=text.split(begin,1)[1].split(end,1)[0]
     generated_broker=stubs/'org/trillionnium/hepta/background/LateReadyBrokerHost.java'
     generated_broker.parent.mkdir(parents=True,exist_ok=True)
-    generated_broker.write_text(template.read_text().replace('@@PREPARE_DONE_BODY@@',body))
+    extraction_helper=source/'tests/observation-diagnostics/run_host.py'
+    member=runpy.run_path(str(extraction_helper))['body']
+    audit=member(text,'    static final class PublicPolicyFailureAudit {')
+    audit_field='    private final PublicPolicyFailureAudit publicPolicyFailures=new PublicPolicyFailureAudit();'
+    if text.count(audit_field)!=1:raise RuntimeError('exact current diagnostic instance required')
+    original_template=template.read_text()
+    marker='    static final class Request {final long deadline=1900;}'
+    imports='import java.nio.file.*;'
+    if original_template.count(marker)!=1 or original_template.count(imports)!=1:
+        raise RuntimeError('unique complete late-ready fixture boundaries required')
+    confirmation_helper=member(text,'    static boolean initializationConfirmationResampleAllowed(')
+    # This historical fixture has no public scope, dispatch, or effect authority.
+    # The new pure production predicate is verbatim; its optional resample must
+    # remain unavailable here. Original fence counters/refusals stay unchanged.
+    fixture_ports='''    static final class Config {final Object publicOwnGroupScope=null;}
+    final Config config=new Config();
+    final boolean profilePermissionWindowRequested=false,dispatched=false,profileRequestDispatched=false,effectInFlight=false;
+    int permissionPhysicalFence(Request request,boolean allowInitializationReturnResample){
+        if(allowInitializationReturnResample)throw new AssertionError("late-ready fixture has no public resample authority");
+        return permissionPhysicalFence(request);
+    }
+'''
+    request='    static final class Request {final long deadline=1900;final String operation="prepare_done";}'
+    insertion=audit_field+'\n'+audit+'\n'+confirmation_helper+'\n'+fixture_ports+request
+    generated_text=original_template.replace('@@PREPARE_DONE_BODY@@',body)
+    generated_text=generated_text.replace(marker,insertion,1)
+    generated_text=generated_text.replace(imports,imports+'\nimport java.io.IOException;\nimport java.lang.reflect.InvocationTargetException;',1)
+    inverse=generated_text.replace(imports+'\nimport java.io.IOException;\nimport java.lang.reflect.InvocationTargetException;',imports,1)
+    inverse=inverse.replace(insertion,marker,1).replace(body,'@@PREPARE_DONE_BODY@@',1)
+    if inverse!=original_template or generated_text.count(audit)!=1 or generated_text.count(body)!=1 or generated_text.count(confirmation_helper)!=1:
+        raise RuntimeError('whole current audit/prepare branch and template inverse required')
+    generated_broker.write_text(generated_text)
     generated.append(generated_broker)
-    pins={str(path):sha(path) for path in inputs+generated+[fixture,broker,template,Path(__file__).resolve(),jar]}
+    pins={str(path):sha(path) for path in inputs+generated+[fixture,broker,template,extraction_helper,Path(__file__).resolve(),jar]}
     result={'schema':'hepta.permission-ui-host.v1','all_pass':False,'base_head':'f7dbe2f1c06e34c992b140d5d88995a8e99c03db','source_head_from_ci':None,
             'java_release_api_check':True,'compiler_contract':'Java 8 API release; no fallback from --release 8',
             'production_ui_session_executed':False,'android_adapters_compiled':False,'phone_contacted':False,'apk_built':False,
             'substitutes':['Android Looper/Handler/SystemClock','Hepta service and scope identity','BackgroundSession RPC',
                            'ProfilePermissionAndroidAdapter A11y','MobiMindPrivateFiles uses host CREATE_NEW+force'],
             'handler_callbacks_rendered':False,'fixtures_synthetic':True,'source_inputs_sha256':pins,'stages':[]}
+    result['complete_current_broker_extraction']={
+        'diagnostic_class':{'bytes':len(audit.encode()),'sha256':hashlib.sha256(audit.encode()).hexdigest()},
+        'prepare_done_body':{'bytes':len(body.encode()),'sha256':hashlib.sha256(body.encode()).hexdigest()},
+        'diagnostic_instance':audit_field,'original_template_whole_inverse_verified':True,
+        'initialization_confirmation_helper':{'bytes':len(confirmation_helper.encode()),'sha256':hashlib.sha256(confirmation_helper.encode()).hexdigest()},
+        'closed_resample_ports':{'public_scope':None,'operation':'prepare_done','permission_window_requested':False,'dispatched':False,'request_dispatched':False,'effect_in_flight':False,'true_resample_argument_throws':True},
+        'actual_current_members_compiled':True,'diagnostic_does_not_grant_authority':True}
+    _sdk=__import__('runpy').run_path(str(source/'tools/current111_sdk.py'))['load'](source)
+    result['actual_sdk_111']=_sdk.receipt()
     def run(name,argv):
+        argv=_sdk.argv(argv)
+        result.setdefault('actual_sdk_commands',[]).append({'name':name,'argv':argv})
         start=time.monotonic()
         process=subprocess.run(argv,capture_output=True,timeout=50)
         (output/(name+'.stdout')).write_bytes(process.stdout)
@@ -113,11 +157,11 @@ def main():
             raise RuntimeError('Existing full JDK required; no fallback')
         if sha(fixture)!='7f8adcb158486f74a1ebe342e54902b9fc7550ed7b0dd7bf11b36d1d97ab63f0':
             raise RuntimeError('synthetic fixture changed')
-        run('compile',[str(javac),'--release','8','-encoding','UTF-8','-cp',str(jar),'-d',str(classes)]
+        run('compile',[str(javac), '-J-Djava.io.tmpdir='+os.environ["TMPDIR"],'--release','8','-encoding','UTF-8','-cp',str(jar),'-d',str(classes)]
             +[str(path) for path in inputs+generated])
-        output_text=run('ui-lifecycle',[str(java),'-cp',str(classes)+':'+str(jar),'org.trillionnium.hepta.local.ProfilePermissionUiLifecycleHostTest',str(fixture)])
+        output_text=run('ui-lifecycle',[str(java), '-Djava.io.tmpdir='+os.environ["TMPDIR"],'-cp',str(classes)+':'+str(jar),'org.trillionnium.hepta.local.ProfilePermissionUiLifecycleHostTest',str(fixture)])
         result['checks']=json.loads(output_text.rstrip().splitlines()[-1])
-        broker_output=run('late-ready-broker',[str(java),'-cp',str(classes)+':'+str(jar),'org.trillionnium.hepta.background.LateReadyBrokerHost',str(fixture)])
+        broker_output=run('late-ready-broker',[str(java), '-Djava.io.tmpdir='+os.environ["TMPDIR"],'-cp',str(classes)+':'+str(jar),'org.trillionnium.hepta.background.LateReadyBrokerHost',str(fixture)])
         result['late_ready_broker']=json.loads(broker_output.rstrip().splitlines()[-1])
         result['production_ui_session_executed']=True
         for path,digest in pins.items():

@@ -71,7 +71,7 @@ def prepare(source, output):
     # retry; its private type is only the fields consumed by the real cleanup.
     post_effect_cleanup = section(s,
         '    private final Object postEffectSamplingLock=new Object();',
-        '    private void notePostEffectSamplingEvent(')
+        '    private void notePostEffectSamplingEvent(int displayId){')
     post_effect_cleanup_ports = '''    private static final class PostEffectSamplingRetry {
         final String taskId=null;
         boolean invalidated,closed;
@@ -340,6 +340,11 @@ def prepare(source, output):
     CalendarBackAwait calendarBackAwait(ActionDecision action,String run,String observation,long issued,long deadline){throw unavailable();}
     PostActionReadAccess calendarBackReadPermit(ActionDecision action,String run,String observation){throw unavailable();}
 '''
+    if '    static final class ProductTypeReadAccess extends PostActionReadAccess {' in (source/'src/org/trillionnium/hepta/local/NativeAppSession.java').read_text():
+        back_nas_ports += '    /** Type-only TYPE ABI. Neither the issuer nor private Controller seal exists here. */\n    static final class ProductTypeReadAccess extends PostActionReadAccess {\n        private ProductTypeReadAccess(){throw unavailable();}\n        boolean samplingTarget(org.trillionnium.hepta.background.ProfileTarget target,NativeAppGoal goal){throw unavailable();}\n    }\n    ProductTypeReadAccess productTypeReadAccess(ActionDecision action,String run,String observation){throw unavailable();}\n'
+        guard_type='        private ActionGuard(){throw unavailable();}'
+        if calendar_nas_raw.count(guard_type)!=1:raise RuntimeError('unique refusing guard TYPE ABI')
+        calendar_nas_raw=calendar_nas_raw.replace(guard_type,guard_type+'\n        boolean productTypeRead(){throw unavailable();}',1)
     city_nas_ports='''    /** Type-only city diagnostic ABI: this fixture cannot capture or certify a page. */
     boolean cityProbeCaptured(String observationId){throw unavailable();}
     Map<String,Object> cityProbeCaptureEvidence(String observationId){throw unavailable();}
@@ -363,7 +368,40 @@ final class VlmInferenceAdapter {
     if fixture.count(back_service_old)!=2:
         raise RuntimeError('two original unavailable Service post-effect type endpoints')
     fixture=fixture.replace(back_service_old,'NativeAppSession.PostActionReadAccess permit')
+    # Only the ABI is added. This legacy carrier cannot submit any initial read.
+    initial_service_original='''    void observeInitialNative(Object controller,Object nativeTask,String task,Object authorization,BackgroundSession background,
+            File directory,Cancellation cancel,long deadline,long taskDeadline,ObservationCallback callback,InitialObservationRetryProof proof){
+        throw new AssertionError("legacy fixture cannot submit an initial-native read");
+    }
+'''
+    initial_service_ports='''    void observeInitialNative(Object controller,Object nativeTask,String task,Object authorization,BackgroundSession background,
+            File directory,Cancellation cancel,long deadline,long taskDeadline,ObservationCallback callback,InitialObservationRetryProof proof,
+            LocalTaskController.InitialNativeObservationWindow window){
+        throw new AssertionError("legacy fixture cannot submit a scoped initial-native read");
+    }
+'''
+    if fixture.count(initial_service_original)!=1:
+        raise RuntimeError('one original refusing initial Service endpoint required')
+    previous_initial_fixture=fixture
+    fixture=fixture.replace(initial_service_original,initial_service_original+initial_service_ports,1)
+    if fixture.replace(initial_service_ports,'',1)!=previous_initial_fixture:
+        raise RuntimeError('initial Service ABI must preserve the complete legacy template')
 
+    failed_capture_ports='''    /** Type-only boundary: no encoded image, request or private ownership token exists here. */
+    static final class FailedCaptureDiagnostic {
+        final File path=null;final String request=null,digest=null;
+        private FailedCaptureDiagnostic(){throw unavailable();}
+        private static UnsupportedOperationException unavailable(){
+            return new UnsupportedOperationException("No failed-capture token or file authority in legacy qualification fixture");
+        }
+        synchronized boolean claim(Object controller,Object authorization,String task,File directory,
+                                   BackgroundSession background,long deadline){throw unavailable();}
+        synchronized Map<String,Object> terminal(Object controller,Object authorization,String task,File directory){throw unavailable();}
+        synchronized void verifyOriginal(MobiMindPrivateFiles.Read original)throws Exception{throw unavailable();}
+        synchronized void commit(){throw unavailable();}
+        synchronized void close(){throw unavailable();}
+    }
+'''
     ocr_service_ports='''    /** Host-only type boundary. No Android application or OCR engine is available. */
     public android.content.Context getApplicationContext(){
         throw new UnsupportedOperationException("No Android OCR context in legacy qualification fixture");
@@ -371,7 +409,7 @@ final class VlmInferenceAdapter {
 '''
     marker='{{service_interfaces_outcome}}\n'
     if fixture.count(marker)!=1:raise RuntimeError('one legacy Service interface boundary')
-    fixture=fixture.replace(marker,marker+search_io_ports+calendar_io_ports+manual_io_ports+ocr_service_ports+post_effect_cleanup_ports+post_effect_cleanup,1)
+    fixture=fixture.replace(marker,marker+search_io_ports+calendar_io_ports+manual_io_ports+ocr_service_ports+failed_capture_ports+post_effect_cleanup_ports+post_effect_cleanup,1)
     for name, code in pieces.items():
         fixture = fixture.replace('{{' + name + '}}', code)
     if '{{' in fixture:
@@ -508,7 +546,7 @@ final class VlmInferenceAdapter {
     pure=['UiActivityObservers','NativeXiaomiSearchInputObservation', 'NativeCtripFormObservation', 'ObservationCaptureEvidence', 'BackgroundTaskTarget','NativeAppGoal','NativeAppEvidence','NativeAppDomain','NativeXiaomiDetailScroll','NativeXiaomiPreviewNavigation','NativeCtripFlightPage','NativeXiaomiProductPage','NativeAppObservation','NotesCreateWorkflow','NotesOwnerIntent','CalculatorTaskInputGuard','CalculatorGoalContract','CalculatorCompletionEvidence','NotesTaskPhaseGuard','TaskCompletionGate','NotesCompletionEvidence','FixedIntentAttemptGuard','LastModelDecisionProjection','TaskAuthorization','ActionDecision','ActionPolicy','ObservedTargetLabels','ObservedScrollActions','ObservedImeEnter','SubmitAttemptGuard','ObservationStabilityGate','RecentActionProjection',
           'PersistentActionPolicy','ImeVisibility','ObservationState','ObservedWindowMetadata','ObservedChildText',
           'RepeatActionGuard','SameStateNoEffectGuard','DecisionGrammar','ModelProfile','LocalRuntimeConfig','VlmPins','VlmResultContract',
-          'ConservativeTokenBudget','AppCatalogueRanker','ObservedTextProjection','ObservedTransitionProjection',
+          'ConservativeTokenBudget','MobiNotesCreatePrompt','AppCatalogueRanker','ObservedTextProjection','ObservedTransitionProjection',
           'CompactTaskHistory','PromptActionDomain','RecoveryQuiescence','RecoveryJournalTransaction',
           'QualificationScope','QualificationScopeConfig','MobiMindPrivateFiles','LocalTaskController','LocalInference','PhoneObservation','PixelNativeCensusEvidence','VisualPromptProjection','MobiMindContract','MobiMindPins',
           'ActionExecutionState','TaskCancellationQueue','SessionJournalQueue','SessionTerminalEvidence','ObservationDiagnostics','NativeActionSnapshotCheck']
@@ -559,8 +597,10 @@ public final class PpOcrTinyBridge implements AutoCloseable {
     # Reuse only the two already-executed explicit host graphics ports by literal
     # AST extraction. No runner is executed and no Android or pixel claim is made.
     graphics_source=source/'tests/native-calendar-projection/run_host.py'
-    graphics_raw=graphics_source.read_bytes()
-    if hashlib.sha256(graphics_raw).hexdigest()!='72413d7c1b1da3bc1cf59de30ac465d6d8daa8d92c801f89a8657a965d17a6f3':
+    graphics_current=graphics_source.read_bytes()
+    provenance114=__import__('runpy').run_path(str(source/'tools/current114_provenance.py'))
+    graphics_raw,graphics114_proof=provenance114['host'](graphics_current,'tests/native-calendar-projection/run_host.py')
+    if hashlib.sha256(graphics_raw).hexdigest()!='638bafa4e15a9a622d91b28d3f17ceb5770f2b0623fdac88e725a119e0baed49':
         raise RuntimeError('exact independently tested host graphics ports required')
     graphics_literals={}
     for node in ast.parse(graphics_raw).body:
@@ -577,7 +617,7 @@ public final class PpOcrTinyBridge implements AutoCloseable {
         if port.exists():raise RuntimeError('new host graphics compiler path required')
         port.write_bytes(raw)
         graphics_provenance[name]={'path':str(port),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
-    if graphics_source.read_bytes()!=graphics_raw:raise RuntimeError('host graphics source changed')
+    if graphics_source.read_bytes()!=graphics_current:raise RuntimeError('host graphics source changed')
     # Compile the real new value/file classes and their strict production JSON reader.
     pure += ['NativeOrderPreviewManual','NativeOrderPreviewManualFiles','WebEvidenceJson']
     if (pkg/'ObservedAppLabels.java').is_file():pure.append('ObservedAppLabels')
@@ -603,10 +643,11 @@ public final class PpOcrTinyBridge implements AutoCloseable {
     background_fixture=background_fixture.replace(legacy_selection,actual_selection+actual_package_check,1)
     background_fixture=background_fixture.replace('import org.json.JSONObject;', 'import org.json.JSONObject;\nimport org.json.JSONArray;\nimport java.util.*;',1)
     # The new Controller reference must execute the same strict pure JSON view.
-    # Copy all three complete production methods verbatim; broker IO is still the
+    # Copy all four complete production methods verbatim; broker IO is still the
     # original refusing fake and cannot create a profile receipt or effect.
     cleanup_field_methods={signature:java_method(background_raw,signature) for signature in (
         '    static JSONObject profileCleanupFieldView(JSONObject proof,boolean publicCleanup)throws Exception{',
+        '    private static int strictInt(JSONObject value,String key)throws Exception{',
         '    private static long strictLong(JSONObject value,String key)throws Exception{',
         '    private static void requireProfileFields(JSONObject value,String... names)throws Exception{')}
     cleanup_field_body=''.join(cleanup_field_methods.values())
@@ -617,10 +658,10 @@ public final class PpOcrTinyBridge implements AutoCloseable {
     background_fixture=background_fixture.replace('final class BackgroundSession {',
         'final class BackgroundSession {\n'+cleanup_field_body,1)
     background_fixture=background_fixture.replace('import org.json.JSONObject;',
-        'import org.json.JSONObject;\nimport java.io.IOException;',1)
+        'import org.json.JSONObject;\nimport java.io.IOException;\nimport org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;',1)
     cleanup_marker='static final class Cleanup {'
     if background_fixture.count(cleanup_marker)!=1:raise RuntimeError('one legacy Cleanup type required')
-    background_fixture=background_fixture.replace(cleanup_marker,cleanup_marker+'final PublicProfileBusinessRecoveryClient.Receipt businessRecovery=null;',1)
+    background_fixture=background_fixture.replace(cleanup_marker,cleanup_marker+'final PublicProfileBusinessRecoveryClient.Receipt businessRecovery=null;final PublicProfileBusinessRecoveryClient.LiveReceipt businessLiveRecovery=null;',1)
     # These legacy cases never own a checker or a business receipt. Keep the
     # actual Service branches intact, with an impossible typed receipt boundary.
     (output/'PublicProfileBusinessRecoveryClient.java').write_text('''package org.trillionnium.hepta.local;
@@ -635,6 +676,13 @@ final class PublicProfileBusinessRecoveryClient {
     static final class Receipt {
         final Request request=null;
         private Receipt(){throw unavailable();}
+        String receiptSha256(){throw unavailable();}
+        void requirePersisted(){throw unavailable();}
+        void requireOriginals(boolean leasePresent){throw unavailable();}
+    }
+    static final class LiveReceipt {
+        final Request request=null;
+        private LiveReceipt(){throw unavailable();}
         String receiptSha256(){throw unavailable();}
         void requirePersisted(){throw unavailable();}
         void requireOriginals(boolean leasePresent){throw unavailable();}
@@ -683,7 +731,8 @@ final class BootstrapProfileRecoveryClient {
     (output/'BootstrapProfileRecoveryClient.java').write_text(bootstrap_client_ports)
     (output/'BootstrapProfileAbsenceRecovery.java').write_text(bootstrap_absence_ports)
     calendar_bg_ports='''    /** No private read-only broker receipt can be constructed by this old fixture. */
-    final long expiresElapsed=-1;
+    // No valid lease creation clock exists here; actual initial-window admission must refuse.
+    final long createdElapsed=-1,expiresElapsed=-1;
     static final class CalendarWindowProbeReceipt {
         final int windowId=-1,observedTaskId=-1;
         final long receivedElapsedMs=-1;
@@ -712,12 +761,12 @@ final class BootstrapProfileRecoveryClient {
     web_entry_marker='    static void validateSelection(String owner,BackgroundSession.Selection selection){\n'
     if web_io_fixture.count(web_entry_marker)!=1:raise RuntimeError('one legacy Web fixture entry')
     (output/'WebFlightSession.java').write_text(web_io_fixture.replace(web_entry_marker,web_entry_prefix,1))
-    # Local JSON compiler copies add only the two standard typed optional
-    # accessors used by the actual BACK receipt reader. Shared fixtures are
+    # Local JSON compiler copies add only three standard typed optional
+    # accessors used by actual BACK receipt and frozen-census readers. Shared fixtures are
     # unchanged, including all original parser rejection and controller cases.
     json_optional_ports={
         'JSONObject':('    public int optInt(String key,int fallback){',
-            '    public JSONArray optJSONArray(String key){try{return getJSONArray(key);}catch(JSONException missingOrWrongType){return null;}}\n'),
+            '    public JSONArray optJSONArray(String key){try{return getJSONArray(key);}catch(JSONException missingOrWrongType){return null;}}\n    public boolean optBoolean(String key){return optBoolean(key,false);}\n'),
         'JSONArray':('    @Override public String toString(){',
             '    public JSONObject optJSONObject(int index){Object value=opt(index);if(value instanceof JSONObject)return (JSONObject)value;if(value instanceof java.util.Map<?,?>)return new JSONObject((java.util.Map<?,?>)value);return null;}\n')}
     json_optional_copies={}
@@ -849,8 +898,9 @@ final class BootstrapProfileRecoveryClient {
         'original_cases_and_assertions_unchanged':True}
     record['calendar_projection_compiler_dependencies']={
         'actual_production_classes':['NativeCalendarDateProjection','NativeCalendarDateBitmap'],
-        'graphics_literal_source':{'path':str(graphics_source),'bytes':len(graphics_raw),
-            'sha256':hashlib.sha256(graphics_raw).hexdigest()},
+        'graphics_literal_source':{'path':str(graphics_source),'bytes':len(graphics_current),
+            'sha256':hashlib.sha256(graphics_current).hexdigest()},
+        'graphics_literal_actual114_source_proof':graphics114_proof,
         'explicit_host_graphics_ports':graphics_provenance,
         'pixel_or_android_qualification_claimed_here':False,
         'complete_controller_unchanged':True,'original_cases_and_assertions_unchanged':True}
@@ -876,6 +926,27 @@ final class BootstrapProfileRecoveryClient {
         'separate_protocol_gate_execution_claimed_here':False,
         'separate_protocol_gate':'tests/order-preview-manual-fixture/run_host.py',
         'android_capture_body_qualification':'full actual Android compilation; not executed by this legacy host IO fixture'}
+    record['failed_capture_legacy_boundary']={
+        'complete_actual_controller_compiled':True,
+        'complete_actual_observation_callback_compiled':True,
+        'actual_private_producer_type_sha256':hashlib.sha256(java_method(s,'    static final class FailedCaptureDiagnostic {').encode()).hexdigest(),
+        'added_service_type_port_sha256':hashlib.sha256(failed_capture_ports.encode()).hexdigest(),
+        'constructor_private_and_all_endpoints_throw':True,
+        'path_request_digest_are_final_null':True,
+        'original_Service_template_unchanged':True,
+        'token_ownership_or_file_authority_available':False,
+        'actual_png_lifecycle_behavior_qualified_here':False,
+        'original_scope_cases_and_assertions_unchanged':True}
+    record['initial_observation_window_legacy_boundary']={
+        'complete_actual_controller_compiled':True,
+        'real_parameter_type':'LocalTaskController.InitialNativeObservationWindow',
+        'added_service_port_sha256':hashlib.sha256(initial_service_ports.encode()).hexdigest(),
+        'original_Service_template_unchanged':True,'existing_11_argument_endpoint_unchanged':True,
+        'all_new_initial_observation_endpoints_throw':True,
+        'background_creation_elapsed_ms':-1,'background_expiry_elapsed_ms':-1,
+        'valid_initial_lease_clock_manufactured':False,'initial_window_authority_available':False,
+        'actual_initial_window_behavior_qualified_here':False,
+        'original_scope_cases_and_assertions_unchanged':True}
     record['calendar_back_legacy_boundary']={
         'complete_controller_source_unchanged':True,
         'shared_native_session_and_service_fixtures_unchanged':True,
@@ -937,6 +1008,7 @@ final class BootstrapProfileRecoveryClient {
         raise RuntimeError('observed-fact compiler dependencies changed during preparation')
     facts_record['generator'] = {'path':str(facts_path),'bytes':len(facts_raw),
         'sha256':hashlib.sha256(facts_raw).hexdigest()}
+    record['current111_live_receipt_type_boundary']={'business_live_receipt_final_null':True,'private_constructor_and_all_endpoints_throw':True,'live_recovery_behavior_tested_here':False,'actual_service_reconciliation_branches_retained':True}
     record['observed_page_facts_compiler_dependencies'] = facts_record
     # END OBSERVED_FACT_COMPILER_DEPENDENCIES
     (output/'EXTRACTION.json').write_text(json.dumps(record,indent=2)+'\n')
