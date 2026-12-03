@@ -1,0 +1,295 @@
+{
+  "JVM_invocations": 0,
+  "actual_phase": {
+    "bytes": 29569,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-ui-mobilemodels-r1/session-r1/entry-1796314361182797111-verify-cleanup/recovery-gate-001/PHASE.json",
+    "sha256": "534c6f090e3995310502a20b069720a94319d233f549e06145a73e2da44f1088"
+  },
+  "all_pass": true,
+  "business_qualified": false,
+  "cases": 38,
+  "cases_passed": 38,
+  "details": [
+    {
+      "error": "canonical repository original",
+      "expected": "reject",
+      "name": "original complete expanded rejects actual relative archive descriptor",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "real clear exact schema and complete canonical map",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "real retained exact schema and complete canonical map",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.schema",
+      "expected": "reject",
+      "name": "typed archive rejects schema",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.verified",
+      "expected": "reject",
+      "name": "typed archive rejects verified",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.read_only",
+      "expected": "reject",
+      "name": "typed archive rejects read_only",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.phone_operations: type",
+      "expected": "reject",
+      "name": "typed archive rejects phone_operations",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.current_absence_claimed",
+      "expected": "reject",
+      "name": "typed archive rejects current_absence_claimed",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.task_id",
+      "expected": "reject",
+      "name": "typed archive rejects task_id",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.generation",
+      "expected": "reject",
+      "name": "typed archive rejects generation",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same complete immutable historical owner",
+      "expected": "reject",
+      "name": "typed archive rejects owner_sha256",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same actual SDK canonical path-to-original-bytes commitment",
+      "expected": "reject",
+      "name": "typed archive rejects originals_map_sha256",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "only the exact body-hash-named retained control archive",
+      "expected": "reject",
+      "name": "typed archive rejects typed_historical_business_receipt_verified",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.typed_historical_live_receipt_verified",
+      "expected": "reject",
+      "name": "typed archive rejects typed_historical_live_receipt_verified",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.live_only",
+      "expected": "reject",
+      "name": "typed archive rejects live_only",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same fixed historical archive purpose.source",
+      "expected": "reject",
+      "name": "typed archive rejects source",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "canonical archive member name, never an absolute HOST path",
+      "expected": "reject",
+      "name": "typed archive rejects absolute HOST name",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "canonical archive member name, never an absolute HOST path",
+      "expected": "reject",
+      "name": "typed archive rejects traversal",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "only the exact body-hash-named retained control archive",
+      "expected": "reject",
+      "name": "typed archive rejects unknown member",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "canonical archive member name, never an absolute HOST path",
+      "expected": "reject",
+      "name": "typed archive rejects backslash",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "canonical archive member name, never an absolute HOST path",
+      "expected": "reject",
+      "name": "typed archive rejects empty component",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "complete typed archive length and digest",
+      "expected": "reject",
+      "name": "typed archive rejects bool length",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "complete typed archive length and digest",
+      "expected": "reject",
+      "name": "typed archive rejects negative length",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same actual SDK canonical path-to-original-bytes commitment",
+      "expected": "reject",
+      "name": "typed archive rejects full length changed",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "same actual SDK canonical path-to-original-bytes commitment",
+      "expected": "reject",
+      "name": "typed archive rejects digest changed",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "only the exact body-hash-named retained control archive",
+      "expected": "reject",
+      "name": "typed archive rejects archive name/body mismatch",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "ordered unique complete archive members",
+      "expected": "reject",
+      "name": "typed archive rejects duplicate member",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "complete fixed actual original file membership",
+      "expected": "reject",
+      "name": "typed archive rejects missing member",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "ordered unique complete archive members",
+      "expected": "reject",
+      "name": "typed archive rejects reordered member",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "closed relative archive member",
+      "expected": "reject",
+      "name": "typed archive rejects unknown row field",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "closed actual typed business-originals replay",
+      "expected": "reject",
+      "name": "typed archive rejects unknown replay field",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "canonical repository original",
+      "expected": "reject",
+      "name": "relative descriptor outside typed replay remains rejected",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "canonical repository original",
+      "expected": "reject",
+      "name": "unrecognized container never makes relative paths readable",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete actual versus complete captured SDK replay recovery-gate-001",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete actual versus complete captured SDK replay recovery-gate-002",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "ordinary canonical HOST JSON reference still fully read",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "complete referenced bytes[1]",
+      "expected": "reject",
+      "name": "ordinary HOST digest mismatch still rejected",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "canonical repository original",
+      "expected": "reject",
+      "name": "absolute path outside original HOST roots still rejected",
+      "observed": "ValueError",
+      "passed": true
+    }
+  ],
+  "new_capture": false,
+  "original19_modified": false,
+  "original_failure": {
+    "bytes": 23712,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-official118-completion-verification-mobilemodels-r1/RESULT.json",
+    "sha256": "464d03458c642a8969b893b4778038a4cae06ba3b8c12a50fd0ef5572db8476d"
+  },
+  "phone_operations": 0,
+  "previous_failure_remains_failed": true,
+  "prior_replayed_phase": {
+    "bytes": 29611,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-official118-completion-host-replays-mobilemodels-r1/637d85f32b14438296fa4fcecac9c32d/recovery-gate-001/PHASE.json",
+    "sha256": "0fd552e442a9557462671575f357331e139d92d173f89a4e129c6cac46a6e4ac"
+  },
+  "schema": "hepta.official118.typed-archive-completion-regression.v1",
+  "source_manifest": {
+    "bytes": 5464,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/SOURCE-MANIFEST.json",
+    "sha256": "258f34f17cf4756cbb6e2cfb82e4a24b68e53b2e8ec329f53956beda6c480a95"
+  }
+}

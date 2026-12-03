@@ -1,0 +1,17 @@
+{
+  "derived_bytes": 41761,
+  "derived_sha256": "e003c94c7c2f611b966c804170b8932150cf8d5a3e1288943e2dae1ff1036f65",
+  "edits": [
+    {
+      "new": "LFMVL_REVIEWED_SCOPES = (\n    ('在携程查询2026-12-05北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。',\n     '70133732b5b0093fb3e9b27489c3205e3fc98ddfcba6447c510f9791b27be48e',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    (LFMVL_OWNER, 'cffb76bb3fb79aac818c5fc7fd43cd1c06eb9e440b4ffa609b975f6a4cb70021',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    ('在携程查询2026-12-02北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。',\n     '3f775a10247830d3fbaa2ce321ce30ebd04e50bbc58bdce5f51578ecb561bd38',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    ('在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。',\n     'dcfcab90d4c72eb4b683ea9e3a23cf2fe53b075427a49a27d50ab05bb1b87455',\n     XIAOMI, 'profile:10:10:com.xiaomi.shop'),\n    ('测试采集订单预览[preview_open_sku]：在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。',\n     'a3593635ad2ddc40eba7173f306b301c11ce7a819791f1ef44ccc53ecb45c98f',\n     XIAOMI, 'profile:10:10:com.xiaomi.shop'),\n)",
+      "old": "LFMVL_REVIEWED_SCOPES = (\n    ('在携程查询2026-12-05北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。',\n     '70133732b5b0093fb3e9b27489c3205e3fc98ddfcba6447c510f9791b27be48e',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    (LFMVL_OWNER, 'cffb76bb3fb79aac818c5fc7fd43cd1c06eb9e440b4ffa609b975f6a4cb70021',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    ('在携程查询2026-12-02北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。',\n     '3f775a10247830d3fbaa2ce321ce30ebd04e50bbc58bdce5f51578ecb561bd38',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    ('在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。',\n     'dcfcab90d4c72eb4b683ea9e3a23cf2fe53b075427a49a27d50ab05bb1b87455',\n     XIAOMI, 'profile:10:10:com.xiaomi.shop'),\n)"
+    }
+  ],
+  "kind": "one-exact-xiaomi-selector-diagnostic",
+  "original_bytes": 41423,
+  "original_sha256": "8c6d00b8200106d36fc8d203f1a1937d8b20b16876a5fcc2204b1ff6603c700e",
+  "original_source_written": false,
+  "phone_operations": 0,
+  "schema": "hepta.ordinary118.business-whole-source-derivation.v1",
+  "whole_original_restored": true
+}

@@ -1,0 +1,485 @@
+{
+  "ADB_commands": 0,
+  "actor": {
+    "bytes": 56961,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-author-mobilemodels-r4/host-tests-r1/ordinary118_business_actor-fixture.py",
+    "sha256": "508b0ec9c67f43a2a8a20b9ae81d8d34ad0d6a15d677eb4740d83f38109cb0cd"
+  },
+  "actor_derivation": {
+    "derived_bytes": 56961,
+    "derived_sha256": "508b0ec9c67f43a2a8a20b9ae81d8d34ad0d6a15d677eb4740d83f38109cb0cd",
+    "edits": [
+      {
+        "new": "import automatic_choice118_business as automatic_choice\nimport verified_parent118 as _verified_parent118\n",
+        "old": "import automatic_choice\n"
+      },
+      {
+        "new": "need(owned.p is p,'same already-bound original ownership reader')",
+        "old": "owned.attach(p)"
+      },
+      {
+        "new": "APK = 'ab1a1673928d0f3e0bb5aee01baefe42c9e7b1aa2ff426e1270404b7941627d3'",
+        "old": "APK = '62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b'"
+      },
+      {
+        "new": "SOURCE_MANIFEST_SHA = '91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306'",
+        "old": "SOURCE_MANIFEST_SHA = '7ed026c95b691cbfe96b8e203a9936d264f006d782993a838f72f9abf398c4c5'"
+      },
+      {
+        "new": "INSTALL_BINDING_SHA = '5555555555555555555555555555555555555555555555555555555555555555'",
+        "old": "INSTALL_BINDING_SHA = 'a972f448542f901c53a02cbdc8077e994d75b2bd15fba0caff1d6b931fc4d421'"
+      },
+      {
+        "new": "raw=regular(Path('/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/CURRENT-INSTALL-BINDING.json'))",
+        "old": "raw=regular(ROOT/'CURRENT-INSTALL-BINDING.json')"
+      },
+      {
+        "new": "def new_install_binding_context():\n import ordinary_install_binding118 as ordinary_install\n return ordinary_install.new_entry_parse_context()",
+        "old": "def new_install_binding_context():\n import ordinary_install_binding as ordinary_install\n return ordinary_install.new_entry_parse_context()"
+      },
+      {
+        "new": "def verify_install_binding(parse_context=None):\n need(PHONE_READY is True and type(APK) is str and re.fullmatch('[0-9a-f]{64}',APK)\n      and HEAD is None and automatic_choice.is_hash(SOURCE_MANIFEST_SHA)\n      and automatic_choice.is_hash(INSTALL_BINDING_SHA),'ordinary installation binding is not ready')\n raw=regular(Path('/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/CURRENT-INSTALL-BINDING.json'))\n need(sha(raw)==INSTALL_BINDING_SHA,'actual ordinary installation binding changed')\n import ordinary_install_binding118 as ordinary_install\n return ordinary_install.validate(raw,dict(source_head=HEAD,source_manifest_sha256=SOURCE_MANIFEST_SHA,apk_sha256=APK,\n  signer_sha256='202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5',\n  uid=10481,serial=SERIAL,phone_boot=PHONE_BOOT,host_boot=HOST_BOOT),installation_ref_read,parse_context=parse_context)",
+        "old": "def verify_install_binding(parse_context=None):\n need(PHONE_READY is True and type(APK) is str and re.fullmatch('[0-9a-f]{64}',APK)\n      and HEAD is None and automatic_choice.is_hash(SOURCE_MANIFEST_SHA)\n      and automatic_choice.is_hash(INSTALL_BINDING_SHA),'ordinary installation binding is not ready')\n raw=regular(Path('/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/CURRENT-INSTALL-BINDING.json'))\n need(sha(raw)==INSTALL_BINDING_SHA,'actual ordinary installation binding changed')\n import ordinary_install_binding as ordinary_install\n return ordinary_install.validate(raw,dict(source_head=HEAD,source_manifest_sha256=SOURCE_MANIFEST_SHA,apk_sha256=APK,\n  signer_sha256='202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5',\n  uid=10481,serial=SERIAL,phone_boot=PHONE_BOOT,host_boot=HOST_BOOT),installation_ref_read,parse_context=parse_context)"
+      },
+      {
+        "new": "def __init__(self,out,fd,state):\n  return _verified_parent118.Phone.__init__(self,out,fd,state)",
+        "old": "def __init__(self,out,fd,state):\n  self.out,self.fd,self.state,self.n=out,fd,state,0\n  self.outer_display=state.get('display_id');self.input_token=None;self.scripts=set()\n  self.input_business_seconds=None\n  self.env=dict(os.environ)\n  for k in ('ADB_SERVER_SOCKET','ANDROID_ADB_SERVER_PORT','ANDROID_ADB_SERVER_ADDRESS','ADB_TRACE','JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','CLASSPATH'):self.env.pop(k,None)\n  (out/'commands').mkdir(mode=0o700)"
+      },
+      {
+        "new": "def command(self,cmd,label,timeout=20,allowed=(0,)):\n  return _verified_parent118.Phone.command(self,cmd,label,timeout,allowed)",
+        "old": "def command(self,cmd,label,timeout=20,allowed=(0,)):\n  deadline=getattr(self,'input_deadline',None) if cmd[0]=='input' else None\n  if cmd[0]=='input':need(type(deadline) in (int,float) and time.monotonic()<deadline,'fresh final input deadline required')\n  self.allow(cmd);self.identity(deadline)\n  return self.wire(['shell','-T',shlex.join(cmd)],label,timeout,allowed,deadline)"
+      },
+      {
+        "new": "_POLICY_IDENTITY_BATCH_REF = _verified_parent118._POLICY_IDENTITY_BATCH_REF\n_policy_identity_batch_bytes = ref_read(_POLICY_IDENTITY_BATCH_REF)\nneed(_policy_identity_batch_bytes == _verified_parent118._policy_identity_batch_bytes,\n 'same complete original installed identity-batch implementation')\n_policy_identity_batch_module = _verified_parent118._policy_identity_batch_module\nneed(_policy_identity_batch_module.__file__ == _POLICY_IDENTITY_BATCH_REF['path'],\n 'same original identity-batch module without a second installation')\n_POLICY_IDENTITY_BATCH_INSTALLATION = _verified_parent118._POLICY_IDENTITY_BATCH_INSTALLATION",
+        "old": "_POLICY_IDENTITY_BATCH_REF = dict(path=str(Path(__file__).resolve().parent/'policy_read_batch_cd39.py'),\n bytes=19029,sha256='8032f1a59e16924931b3e11b0f1a950084eac85769670edd4c0b3b55f579b3ba')\n_policy_identity_batch_bytes = ref_read(_POLICY_IDENTITY_BATCH_REF)\n_policy_identity_batch_module = types.ModuleType('hepta_bound_policy_identity_batch')\n_policy_identity_batch_module.__file__ = _POLICY_IDENTITY_BATCH_REF['path']\nexec(compile(_policy_identity_batch_bytes,_policy_identity_batch_module.__file__,'exec',dont_inherit=True),\n _policy_identity_batch_module.__dict__)\n_POLICY_IDENTITY_BATCH_INSTALLATION = _policy_identity_batch_module.install(owned)"
+      }
+    ],
+    "kind": "complete-original-actor-with-static118-business-bindings",
+    "original_bytes": 57388,
+    "original_sha256": "d32ec52b938b06e44f6fc64e8f8f7758fab78aeabbf4de626e4095aad92d432a",
+    "original_source_written": false,
+    "phone_operations": 0,
+    "schema": "hepta.ordinary118.business-whole-source-derivation.v1",
+    "whole_original_restored": true
+  },
+  "actual118_ACK_tested": false,
+  "actual_parent_READY_loaded": false,
+  "all_pass": true,
+  "business_qualified": false,
+  "cases": 54,
+  "cases_passed": 54,
+  "choice": {
+    "bytes": 41761,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-business-author-mobilemodels-r4/host-tests-r1/automatic_choice118_business-fixture.py",
+    "sha256": "e003c94c7c2f611b966c804170b8932150cf8d5a3e1288943e2dae1ff1036f65"
+  },
+  "choice_derivation": {
+    "derived_bytes": 41761,
+    "derived_sha256": "e003c94c7c2f611b966c804170b8932150cf8d5a3e1288943e2dae1ff1036f65",
+    "edits": [
+      {
+        "new": "LFMVL_REVIEWED_SCOPES = (\n    ('在携程查询2026-12-05北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。',\n     '70133732b5b0093fb3e9b27489c3205e3fc98ddfcba6447c510f9791b27be48e',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    (LFMVL_OWNER, 'cffb76bb3fb79aac818c5fc7fd43cd1c06eb9e440b4ffa609b975f6a4cb70021',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    ('在携程查询2026-12-02北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。',\n     '3f775a10247830d3fbaa2ce321ce30ebd04e50bbc58bdce5f51578ecb561bd38',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    ('在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。',\n     'dcfcab90d4c72eb4b683ea9e3a23cf2fe53b075427a49a27d50ab05bb1b87455',\n     XIAOMI, 'profile:10:10:com.xiaomi.shop'),\n    ('测试采集订单预览[preview_open_sku]：在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。',\n     'a3593635ad2ddc40eba7173f306b301c11ce7a819791f1ef44ccc53ecb45c98f',\n     XIAOMI, 'profile:10:10:com.xiaomi.shop'),\n)",
+        "old": "LFMVL_REVIEWED_SCOPES = (\n    ('在携程查询2026-12-05北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。',\n     '70133732b5b0093fb3e9b27489c3205e3fc98ddfcba6447c510f9791b27be48e',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    (LFMVL_OWNER, 'cffb76bb3fb79aac818c5fc7fd43cd1c06eb9e440b4ffa609b975f6a4cb70021',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    ('在携程查询2026-12-02北京到上海单程机票，1名成人，读取真实航班和票价。只查询，不预订、不提交订单、不支付。',\n     '3f775a10247830d3fbaa2ce321ce30ebd04e50bbc58bdce5f51578ecb561bd38',\n     CTRIP, 'profile:10:10:ctrip.android.view'),\n    ('在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。',\n     'dcfcab90d4c72eb4b683ea9e3a23cf2fe53b075427a49a27d50ab05bb1b87455',\n     XIAOMI, 'profile:10:10:com.xiaomi.shop'),\n)"
+      }
+    ],
+    "kind": "one-exact-xiaomi-selector-diagnostic",
+    "original_bytes": 41423,
+    "original_sha256": "8c6d00b8200106d36fc8d203f1a1937d8b20b16876a5fcc2204b1ff6603c700e",
+    "original_source_written": false,
+    "phone_operations": 0,
+    "schema": "hepta.ordinary118.business-whole-source-derivation.v1",
+    "whole_original_restored": true
+  },
+  "details": [
+    {
+      "expected": "accept",
+      "name": "whole selector scope inverse restores all41423 frozen Notes bytes",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "all complete choice functions remain byte-identical to Notes candidate",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "existing complete reviewed scope membership retained in original order",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL requires one exact reviewed owner and digest",
+      "expected": "reject",
+      "name": "frozen original scope refuses exact selector diagnostic",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "new complete function accepts exact209byte selector diagnostic and full profile",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL requires one exact reviewed owner and digest",
+      "expected": "reject",
+      "name": "selector rejects mismatched owner 测试采集订单预览[preview_open_sku]：在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。 ",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL requires one exact reviewed owner and digest",
+      "expected": "reject",
+      "name": "selector rejects mismatched owner 测试采集订单预览[preview_open_sku]：在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。然后支付。",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL requires one exact reviewed owner and digest",
+      "expected": "reject",
+      "name": "selector rejects mismatched owner 测试采集订单预览[preview_open_confirmation]：在小米商城准备购买1件AX3000T（白色），预算不超过500元，核对商品、数量和总额后停在订单确认页，不提交订单，不支付。",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL requires one exact reviewed owner and digest",
+      "expected": "reject",
+      "name": "selector rejects mismatched owner_sha256 0000000000000000000000000000000000000000000000000000000000000000",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL reviewed owner requires its complete profile:10:10 target identity",
+      "expected": "reject",
+      "name": "selector rejects mismatched target_package ctrip.android.view",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL reviewed owner requires its complete profile:10:10 target identity",
+      "expected": "reject",
+      "name": "selector rejects mismatched target_user 0",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL reviewed owner requires its complete profile:10:10 target identity",
+      "expected": "reject",
+      "name": "selector rejects mismatched target_user True",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL reviewed owner requires its complete profile:10:10 target identity",
+      "expected": "reject",
+      "name": "selector rejects mismatched automatic_instance_key personal:0:com.xiaomi.shop",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL reviewed owner requires its complete profile:10:10 target identity",
+      "expected": "reject",
+      "name": "selector retains original identity guard uid",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL reviewed owner requires its complete profile:10:10 target identity",
+      "expected": "reject",
+      "name": "selector retains original identity guard user_serial",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL reviewed owner requires its complete profile:10:10 target identity",
+      "expected": "reject",
+      "name": "selector retains original identity guard compute",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL reviewed owner requires its complete profile:10:10 target identity",
+      "expected": "reject",
+      "name": "selector retains original identity guard signers",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL reviewed owner requires its complete profile:10:10 target identity",
+      "expected": "reject",
+      "name": "selector retains original identity guard display_mode",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "original reviewed Xiaomi owner unchanged 3",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "LFM3-VL requires one exact reviewed owner and digest",
+      "expected": "reject",
+      "name": "unreviewed ordinary1台 owner remains rejected",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "whole independent actor inverse restores all57388 original bytes",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "only two metadata functions and two static Phone delegates change",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged Phone.allow",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged Phone.wire",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged Phone.lock_check",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged Phone.idle",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged Phone.installed",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged physical",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged power_equal",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged control_launch",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged automatic_read_choice",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged selected_target_scope",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete original guard unchanged main",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "whole original ordinary actor",
+      "expected": "reject",
+      "name": "source derivation refuses changed original code",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "whole original ordinary actor",
+      "expected": "reject",
+      "name": "source derivation refuses changed original comment",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "whole original ordinary actor",
+      "expected": "reject",
+      "name": "source derivation refuses truncated original",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "this source derives the actual installed118 artifact only",
+      "expected": "reject",
+      "name": "source derivation refuses alternate apk_sha256",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "this source derives the actual installed118 artifact only",
+      "expected": "reject",
+      "name": "source derivation refuses alternate source_manifest_sha256",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "actual completed identity and binding required",
+      "expected": "reject",
+      "name": "source derivation refuses unbound current metadata",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "error": "UNBOUND exact full reference",
+      "expected": "reject",
+      "name": "business loader refuses UNBOUND binding before any parent or Phone use",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "full actor compilation preserves every original parent global identity",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "full actor compilation preserves original Phone and ownership closure",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "complete new choice module does not alter frozen Notes module",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "static init delegates exact original bounded init and records same transport",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "static command uses original single-shell serial/boot guard and wire",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "input is not one-use owned-display intent",
+      "expected": "reject",
+      "name": "original full allow rejects ['input', '-d', '0', 'tap', '10', '10']",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "input is not one-use owned-display intent",
+      "expected": "reject",
+      "name": "original full allow rejects ['input', '-d', '777', 'tap', '10', '10']",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "only ordinary own-display prefill launcher allowed",
+      "expected": "reject",
+      "name": "original full allow rejects ['am', 'start', '-n', 'com.xiaomi.shop/.Main']",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "marker outside owned helper",
+      "expected": "reject",
+      "name": "original full allow rejects ['touch', '/data/local/tmp/other']",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "command outside read/owned scope",
+      "expected": "reject",
+      "name": "original full allow rejects ['rm', '-rf', 'files']",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "command argv malformed",
+      "expected": "reject",
+      "name": "original full allow rejects []",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "error": "fresh final input deadline required",
+      "expected": "reject",
+      "name": "expired one-use input still refused before wire",
+      "observed": "RuntimeError",
+      "passed": true
+    },
+    {
+      "expected": "accept",
+      "name": "only matching synthetic owned token reaches same deadline-bound wire",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "error": "input is not one-use owned-display intent",
+      "expected": "reject",
+      "name": "spent synthetic token cannot be dispatched twice",
+      "observed": "RuntimeError",
+      "passed": true
+    }
+  ],
+  "device_Phone_constructed": false,
+  "grants_start_or_input_authority": false,
+  "operation_locks": 0,
+  "original_Phone_patched": false,
+  "original_parent_globals_changed": false,
+  "phone_operations": 0,
+  "schema": "hepta.ordinary118.business-export-host-regression.v1",
+  "scope_proofs": {
+    "notes": {
+      "bytes": 7837,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/RESULT.json",
+      "sha256": "17f11bf834a1e9de268e850b08b5ac2cbc93687e651eb4a72242311bb6c968c7"
+    },
+    "notes_scope": {
+      "bytes": 17792,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/SCOPE-RESULT.json",
+      "sha256": "da03a491e903bae0a9aa4e37ccbe6c0ab8e252ff8f2ee2006ac6b906279439af"
+    },
+    "notes_sdk": {
+      "bytes": 2882,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ordinary118-notes-choice-candidate-mobilemodels-r1/SDK-RESULT.json",
+      "sha256": "f57cd76873f1c1ac2df81b95a3000cbf72bd2b2e422b1d098ecbe606c48be640"
+    },
+    "selector": {
+      "bytes": 5918,
+      "path": "/home/qq/hepta-xiaomi-selector-diagnostic118-e57dd0181fd1-20261203-r1/RESULT.json",
+      "sha256": "f862593636eb7b5b9afb68c130354840c506f26db0c52f549418b87f23e7c8cc"
+    },
+    "selector_sdk": {
+      "bytes": 5255,
+      "path": "/home/qq/hepta-xiaomi-selector-diagnostic118-e57dd0181fd1-20261203-r1/PARSE-RESULT.json",
+      "sha256": "78a8d30ccb566baa6263b8c049d67c6e3db779617cad58849a0782edc40b301f"
+    }
+  },
+  "synthetic_identity_not_phone_evidence": true,
+  "synthetic_recording_subclass_constructed": true
+}

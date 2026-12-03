@@ -1,0 +1,108 @@
+{
+  "derivation": {
+    "bytes": 37785,
+    "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/SOURCE-DERIVATION.json",
+    "sha256": "0848f2f0979a34278d5a9c338f2e367d7f97dfdf14641a80c8c6eae2d6684c5a"
+  },
+  "files": {
+    "bind_recovery118.py": {
+      "bytes": 8606,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/bind_recovery118.py",
+      "sha256": "adc4014cf78d37a8da4b07c072feb5c9b4399c6c09cbb18f057564c75435e91e"
+    },
+    "bind_recovery_chain118.py": {
+      "bytes": 26836,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/bind_recovery_chain118.py",
+      "sha256": "8779e363349a5ad9942b1c126a2dfad618538dbac834123616aa1e5694dc40af"
+    },
+    "binding_core118.py": {
+      "bytes": 15132,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/binding_core118.py",
+      "sha256": "59298a130fe591dcd11aeb863731b57fbaa4e62fdb42d2c233a7317affabb15d"
+    },
+    "completion118.py": {
+      "bytes": 24922,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/completion118.py",
+      "sha256": "6bfb70ff2e41d6ca9add875a432e7c0e5518823334b0cc348a53ff8ff8aa619f"
+    },
+    "context118.py": {
+      "bytes": 18138,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/context118.py",
+      "sha256": "9d9671910acaaf3d48d1e04197d49d1672b2506f07b6ed1a8c29abd72ff49af2"
+    },
+    "epoch_install118.py": {
+      "bytes": 2245,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/epoch_install118.py",
+      "sha256": "893d92afc967eaf645edf043bdcceb99cb593e4555ef3c3da2c14168394d3674"
+    },
+    "gate118.py": {
+      "bytes": 14915,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/gate118.py",
+      "sha256": "6a9feb55e4ad8a5e87d842f114575f5ea88caed267a2c56e3b5bb23defd998f0"
+    },
+    "history_access118.py": {
+      "bytes": 1957,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/history_access118.py",
+      "sha256": "820be5f3b48c333fa977d7a060e6898ce6aeaeca161cd972f217987abe5e7c99"
+    },
+    "installation_stage118.py": {
+      "bytes": 22624,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/installation_stage118.py",
+      "sha256": "f45511f0ee3afe9f2f23f1d3257d1e64d2941e55fa81a818796b7cb3ba858b74"
+    },
+    "ordinary118_handoff.py": {
+      "bytes": 12690,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/ordinary118_handoff.py",
+      "sha256": "7a8117167f7ffe8f474d3a868a152422a558a48e29cd29ad9f2e59ef6cfedad5"
+    },
+    "ordinary_ack_stage118.py": {
+      "bytes": 13925,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/ordinary_ack_stage118.py",
+      "sha256": "23af28b032a343c0fe76c96869d66d3b84a7b5cb023921d2cff43f2bd3021a8c"
+    },
+    "ordinary_install_binding118.py": {
+      "bytes": 1572,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/ordinary_install_binding118.py",
+      "sha256": "6019368558f2cf9406a20324e0dddc19a7f41a40dffe35d047071ac0fa65c448"
+    },
+    "prepare_ack_stage118.py": {
+      "bytes": 2227,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/prepare_ack_stage118.py",
+      "sha256": "7f4e46940bb5b2055c6f5ec627f8cae574cfc6862270a089e2d9d5d25cdfae7b"
+    },
+    "prepare_install_stage118.py": {
+      "bytes": 2039,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/prepare_install_stage118.py",
+      "sha256": "b9adbb3b23816a4fcdb06b2d4cc8f200de5b1b749c69a50a84ec600068a4a2ea"
+    },
+    "protocol118.py": {
+      "bytes": 36425,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/protocol118.py",
+      "sha256": "057b939642338f724a1519009a940955345b34ad6ad4c73ce2634be50067a988"
+    },
+    "recovery_ui118.py": {
+      "bytes": 25311,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/recovery_ui118.py",
+      "sha256": "b5ef627a8477938adbc3341a586f904803504dda2ed194a348a960a341f1abb4"
+    },
+    "run_completion118.py": {
+      "bytes": 9687,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/run_completion118.py",
+      "sha256": "54ea3286e9f87ecf51523666ab6d03c939d2d2065907c8a49dc576835ac58404"
+    },
+    "verify_completion118.py": {
+      "bytes": 1201,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/verify_completion118.py",
+      "sha256": "2e6e32aca0ea013567ebb5abbb0c592997abd34073805a6c05b3ea402a823a24"
+    },
+    "verify_installation118_host.py": {
+      "bytes": 18717,
+      "path": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/verify_installation118_host.py",
+      "sha256": "7941fc609953d8d7739c3bb785db25c5b50b020a11938c3f045666bd6b2485c7"
+    }
+  },
+  "frozen": true,
+  "phone_operations": 0,
+  "schema": "hepta.recovery118.author-source-freeze.v1",
+  "source_root": "/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2"
+}

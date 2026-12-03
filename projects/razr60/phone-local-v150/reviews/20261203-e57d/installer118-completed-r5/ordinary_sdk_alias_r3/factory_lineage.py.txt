@@ -1,0 +1,44 @@
+ACK_AUTHOR_REF=dict(path='/home/qq/hepta-razr-root1876-20261129/ctrip115-recovery118-author-mobilemodels-r2/SOURCE-MANIFEST.json',
+ bytes=5464,sha256='258f34f17cf4756cbb6e2cfb82e4a24b68e53b2e8ec329f53956beda6c480a95')
+UNPUBLISHED_CORE_REF=dict(path='/home/qq/hepta-razr-root1876-20261129/ordinary118-completed-mobilemodels-r1/binding_core118.py',
+ bytes=18233,sha256='58a3279e9f5e0d7a2c4b949d738b1d5395b4f11b7509c355dd5a980043430b37')
+
+def resume_unpublished_ordinary(path):
+ """Preserve the exact one-file failed HOST output; append new, distinct members."""
+ p=Path(path);same(p,Path(UNPUBLISHED_CORE_REF['path']).parent,'one original unpublished ordinary root')
+ st=p.lstat();need(p.is_absolute() and p.resolve()==p and stat.S_ISDIR(st.st_mode)
+  and st.st_uid==os.getuid() and stat.S_IMODE(st.st_mode)==0o700,'original owned private HOST root')
+ same({q.name for q in p.iterdir()},{'binding_core118.py'},'exact failed prefix only; no READY or other claimed output')
+ read(UNPUBLISHED_CORE_REF);return p
+
+def require_ack_source_lineage(value):
+ proof=obj(value['derivation']);same(set(proof),{'schema','parent_author','changes','unchanged',
+  'original_ready_failure','partial_original_core','producer_host_ready','original_failure_preserved',
+  'phone_operations','original19_modified'},'closed SDK-manifest alias source derivation')
+ same(proof['schema'],'hepta.official118.sdk-manifest-alias-source-lineage.v1','one fixed imported manifest join')
+ same(proof['parent_author'],ACK_AUTHOR_REF,'the actual successful typed ACK source revision')
+ same(proof['phone_operations'],0,'HOST-only identity consumer revision');same(proof['original19_modified'],False,'original19 untouched')
+ same(proof['original_failure_preserved'],True,'prior failed READY remains failed')
+ same(proof['partial_original_core'],UNPUBLISHED_CORE_REF,'exact original failed core preserved')
+ read(proof['original_ready_failure']);read(UNPUBLISHED_CORE_REF)
+ base=obj(ACK_AUTHOR_REF);prior=source(base['files']['bind_recovery_chain118.py'],'factory118_r2_lineage_validator')
+ prior.sources(ACK_AUTHOR_REF)
+ actual_host=obj(proof['producer_host_ready']);same(actual_host['schema'],'hepta.actual118.complete-sdk-jvm-verifiers-ai.v1','actual HOST import producer')
+ same(actual_host['passed'],True,'actual complete HOST import passed')
+ producer=read(actual_host['author'])
+ need(b'complete actual parent input bytes; explicit import-path aliases' in producer,'actual bound producer retains explicit alias verification')
+ changed={'binding_core118.py','bind_recovery_chain118.py'}
+ same(set(proof['changes']),changed,'only fixed SDK consumer and unpublished HOST continuation')
+ same(set(proof['unchanged']),FILES-changed,'seventeen unchanged complete typed-ACK sources')
+ for name in FILES:
+  original=read(base['files'][name]);actual=read(value['files'][name])
+  if name in changed:
+   row=proof['changes'][name];same(set(row),{'original','candidate','edits','whole_original_restored'},'closed full source delta')
+   same(row['original'],base['files'][name],'exact predecessor source');same(row['candidate'],value['files'][name],'exact actual source')
+   same(row['whole_original_restored'],True,'whole inverse required');inverse=actual.decode()
+   for edit in reversed(row['edits']):
+    same(set(edit),{'old','new'},'complete exact source splice');same(inverse.count(edit['new']),1,'unique inverse site')
+    inverse=inverse.replace(edit['new'],edit['old'],1)
+   same(inverse.encode(),original,'entire prior source restored')
+  else:same(proof['unchanged'][name],base['files'][name],'exact unchanged source ref');same(actual,original,'complete unchanged source bytes')
+ return base['files']
