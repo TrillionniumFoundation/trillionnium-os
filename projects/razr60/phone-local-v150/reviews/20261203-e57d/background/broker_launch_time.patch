@@ -1,0 +1,105 @@
+--- python-r1/runtime116.py
++++ python-r2/runtime116.py
+@@ -732,19 +732,97 @@
+         self.private_root_record = self.write_json(label+'.json',record)
+         return observed
+ 
++    def _original_broker_launch(self):
++        # These are the existing closed, byte-pinned originals, already matched
++        # to current private bytes by originals(). No new diagnostic is authority.
++        pins=self.b['task_files']
++        output_name='background-broker-'+GEN+'.bin'
++        receipt_name='background-broker-'+GEN+'.json'
++        bootstrap=decode(read_ref(pins[PREFIX+'background-bootstrap.json']))
++        receipt=decode(read_ref(pins[PREFIX+receipt_name]))
++        output=read_ref(pins[PREFIX+output_name])
++        need(self.state.get('phone_boot')==BOOT and self.state.get('host_boot')==HOST_BOOT
++            and self.state.get('business_task_id')==TASK,
++            'original broker launch belongs to another boot or task')
++        need(bootstrap.get('schema')=='hepta.background-session.v1'
++            and bootstrap.get('task_id')==TASK and bootstrap.get('generation')==GEN
++            and bootstrap.get('app_uid')==UID and bootstrap.get('boot_count')==84
++            and bootstrap.get('socket')=='hepta-bg-'+GEN
++            and bootstrap.get('retained_cleanup_socket')=='hepta-rc-'+GEN,
++            'original broker launch session identity differs')
++        launch=bootstrap.get('broker_output')
++        need(type(launch) is dict and type(receipt) is dict,
++            'original broker launch and persisted output receipt required')
++        fixed=dict(schema='hepta.background-broker-output.v1',task_id=TASK,
++            generation=GEN,app_uid=UID,process_binding='owned_java_process_merged_stream',
++            output_file=output_name,receipt_file=receipt_name,merged_stdout_stderr=True,
++            model_input=False,release_evidence=False,overflow=False,read_failed=False)
++        need(all(launch.get(k)==v and receipt.get(k)==v for k,v in fixed.items()),
++            'original broker process custody differs')
++        fields=('app_pid','process_reference','command_sha256','started_elapsed_ms')
++        need(all(launch.get(k)==receipt.get(k) for k in fields)
++            and all(type(launch.get(k)) is int and launch[k]>0
++                for k in ('app_pid','process_reference','started_elapsed_ms'))
++            and type(launch.get('command_sha256')) is str
++            and HEX.fullmatch(launch['command_sha256']) is not None,
++            'original broker launch receipt identity differs')
++        need(receipt.get('persisted') is True
++            and type(receipt.get('stored_bytes')) is int and receipt['stored_bytes']==len(output)
++            and receipt.get('stored_sha256')==sha(output),
++            'original broker output bytes differ from persisted custody receipt')
++        readback=bootstrap.get('app_display_readback')
++        need(type(readback) is dict
++            and readback.get('schema')=='hepta.public-own-group.app-readback.v1'
++            and readback.get('task_id')==TASK and readback.get('generation')==GEN
++            and readback.get('app_uid')==UID and readback.get('app_pid')==launch['app_pid']
++            and readback.get('display_id')==bootstrap.get('display_id')==41
++            and type(readback.get('broker_readback_sha256')) is str
++            and HEX.fullmatch(readback['broker_readback_sha256']) is not None,
++            'original broker launch lacks the same actual display readback')
++        first=readback.get('observed_started_elapsed_ms');last=readback.get('observed_ended_elapsed_ms')
++        need(type(first) is int and type(last) is int
++            and launch['started_elapsed_ms']<=first<=last,
++            'original broker readback precedes process launch')
++        return launch,first
++
+     def broker_epoch(self,label):
+         need(self.epoch is not None and '13681' in self.epoch['processes'],'same current system_server required first')
++        launch,first_readback=self._original_broker_launch()
+         _,hz=self.phone.command(['getconf','CLK_TCK'],label+'-clock-ticks')
+         need(hz==b'100\n','actual kernel CLK_TCK differs; no clock guess')
++        ticks_per_second=int(hz)
+         values={}
+         for pid in (7020,7025,7026):
+             row=self.process_epoch(pid,label+'-broker');identity=row['identity']
+-            # First sampling is only a fresh epoch. It must be temporally compatible
+-            # with original creation, but it is not relabeled as a historical read.
+-            need(identity['start_ticks']*1000//100<=1653066038+10,'broker PID started after original resource creation')
+-            if str(pid) in self.epoch['processes']:need(identity==self.epoch['processes'][str(pid)],'original broker/wrapper epoch changed')
+-            else:self.epoch['processes'][str(pid)]=identity
++            need(identity['pid']==pid,'original broker/wrapper PID differs')
+             values[str(pid)]=identity
++        parent,shell,broker=(values[str(pid)] for pid in (7020,7025,7026))
++        # BrokerOutput records the App-owned ProcessBuilder su process, after
++        # start() returns. The earlier generation creation is not a spawn time.
++        tick=parent['start_ticks'];started=launch['started_elapsed_ms']
++        need(tick*1000<=started*ticks_per_second<(tick+1)*1000,
++            'App-owned broker process birth is outside its original launch tick')
++        need(parent['ppid']==launch['app_pid'] and parent['argv'][:2]==['su','-c']
++            and len(parent['argv'])==3 and sha(parent['argv'][2].encode())==launch['command_sha256'],
++            'App-owned broker process parent or complete launch command differs')
++        need(shell['argv'][:2]==['/system/bin/sh','-c'] and len(shell['argv'])==3
++            and shell['argv'][2]==parent['argv'][2] and broker['ppid']==shell['pid'],
++            'original broker shell command or direct parent differs')
++        # Descendants can start after ProcessBuilder returned. Their original
++        # same-generation App readback proves an upper bound, not a new lifetime.
++        need(tick<=shell['start_ticks']<=broker['start_ticks']
++            and broker['start_ticks']*1000<=first_readback*ticks_per_second,
++            'broker descendant birth is outside original launch/readback custody')
++        historical=self.census.process_rows(self.census.read_ref(self.census.HISTORICAL_PS))
++        for key,identity in values.items():
++            old=historical.get(key)
++            need(old is not None and old['uid']==identity['uid'] and old['ppid']==identity['ppid']
++                and old['argv_text']==self.census.ps_argv_projection(identity),
++                'complete broker identity differs from exact historical process census')
++            if key in self.epoch['processes']:need(identity==self.epoch['processes'][key],'original broker/wrapper epoch changed')
++        # Publish the operation-local epoch only after the whole original chain
++        # joined. Existing fresh census, boot, socket and Binder custody gates stay.
++        self.epoch['processes'].update(values)
+         return values
+ 
+     def outer_evidence(self,label):

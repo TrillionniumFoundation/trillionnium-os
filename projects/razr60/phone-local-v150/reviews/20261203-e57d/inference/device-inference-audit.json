@@ -1,0 +1,1011 @@
+{
+  "schema": "hepta.independent-inference-audit.v1",
+  "phone_business_qualified": false,
+  "all_app_tests_completed": false,
+  "records": [
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318001",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "d5bd798f3e573318f2b3398da6663aa7138b30558a33f668015418afd50e6b25",
+      "model_profile": "lfm3-1.7b-qad-q4_0",
+      "model_sha256_verified": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+      "model_bytes_verified": 1049615680,
+      "compute_requested": "npu",
+      "device_resolved": "HTP0",
+      "automatic_cpu_fallback": false,
+      "generation_complete": false,
+      "sdk_rc": {
+        "resolve": 0,
+        "set_log_level": 0,
+        "init": 0,
+        "create": -100201,
+        "template": null,
+        "generate": null,
+        "destroy": null,
+        "deinit": 0
+      },
+      "error": "model_create_failed",
+      "driver_loader_profile": null,
+      "native_observed_wall_seconds_monotonic": null,
+      "phase_timing": {
+        "schema": "hepta.native-phase-timing.v1",
+        "clock": "CLOCK_MONOTONIC",
+        "unit": "ms",
+        "stages": {
+          "hash": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 1394.871
+          },
+          "vocab": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 241.014
+          },
+          "create": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 407.048
+          },
+          "template_tokenize": {
+            "started": false,
+            "ended": false,
+            "clock_valid": false,
+            "elapsed_ms": null
+          },
+          "generate": {
+            "started": false,
+            "ended": false,
+            "clock_valid": false,
+            "elapsed_ms": null
+          },
+          "destroy": {
+            "started": false,
+            "ended": false,
+            "clock_valid": false,
+            "elapsed_ms": null
+          },
+          "deinit": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 0.032
+          }
+        }
+      },
+      "profile": null,
+      "native_shell_exit_code": 1,
+      "observer": {
+        "schema": "hepta.inference-only.external-observer.v1",
+        "pid": 23601,
+        "start_ticks": "165992559",
+        "wait_exit_code": 70,
+        "same_process_remaining": false,
+        "monitor_reason": "normal",
+        "wall_seconds": 0,
+        "peak_rss_kb": 115528,
+        "min_available_kb": 9392580,
+        "actions_dispatched": 0
+      },
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [
+        "ggml_opencl: device: 'QUALCOMM Adreno(TM) 830 (OpenCL 3.0 Adreno(TM) 830)'",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v73.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v73.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_model_load: error loading model: ggml-hex: failed to open session (see log for details)"
+      ],
+      "artifact_sha256": {
+        "native-result.json": "f0e3432410dbfef81139ea063d9e65c961077c0dba9cb850572ab20a55ed9603",
+        "raw-text.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observer.json": "cdbeb221569dcc76675b7eddf39d4bf2a13e0ccd7878308ca86f4ac360274d5b",
+        "resources.tsv": "1497c32871d0402256449b95558c89d0c18c38b3af6fcf716183d51edbb366e6",
+        "stderr.log": "b895c49da71d7b609308eba471605973ed16dafff3e07a3dfd85827d795e4ee6"
+      },
+      "raw_text": "",
+      "raw_text_hash_matches_native": true
+    },
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318002",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "2b9bd2730056b4b171cce43c0ee28baa33db9a0765b8619ed1b94ca862acc8ae",
+      "model_profile": null,
+      "model_sha256_verified": null,
+      "model_bytes_verified": null,
+      "compute_requested": null,
+      "device_resolved": null,
+      "automatic_cpu_fallback": null,
+      "generation_complete": false,
+      "sdk_rc": null,
+      "error": null,
+      "driver_loader_profile": null,
+      "native_observed_wall_seconds_monotonic": 0.06847926881164312,
+      "phase_timing": null,
+      "profile": null,
+      "native_shell_exit_code": 78,
+      "observer": {},
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [],
+      "artifact_sha256": {}
+    },
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318003",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "2d920f1b319ecabe679e0913e873d09a9308c9cb8b3c11e2c1ed6f88ebadf0fc",
+      "model_profile": "lfm3-1.7b-qad-q4_0",
+      "model_sha256_verified": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+      "model_bytes_verified": 1049615680,
+      "compute_requested": "npu",
+      "device_resolved": "HTP0",
+      "automatic_cpu_fallback": false,
+      "generation_complete": false,
+      "sdk_rc": {
+        "resolve": 0,
+        "set_log_level": 0,
+        "init": 0,
+        "create": -100201,
+        "template": null,
+        "generate": null,
+        "destroy": null,
+        "deinit": 0
+      },
+      "error": "model_create_failed",
+      "driver_loader_profile": null,
+      "native_observed_wall_seconds_monotonic": 2.2484731478616595,
+      "phase_timing": {
+        "schema": "hepta.native-phase-timing.v1",
+        "clock": "CLOCK_MONOTONIC",
+        "unit": "ms",
+        "stages": {
+          "hash": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 1146.724
+          },
+          "vocab": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 335.621
+          },
+          "create": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 445.587
+          },
+          "template_tokenize": {
+            "started": false,
+            "ended": false,
+            "clock_valid": false,
+            "elapsed_ms": null
+          },
+          "generate": {
+            "started": false,
+            "ended": false,
+            "clock_valid": false,
+            "elapsed_ms": null
+          },
+          "destroy": {
+            "started": false,
+            "ended": false,
+            "clock_valid": false,
+            "elapsed_ms": null
+          },
+          "deinit": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 0.029
+          }
+        }
+      },
+      "profile": null,
+      "native_shell_exit_code": 1,
+      "observer": {
+        "schema": "hepta.inference-only.external-observer.v1",
+        "pid": 29520,
+        "start_ticks": "166054385",
+        "wait_exit_code": 70,
+        "same_process_remaining": false,
+        "monitor_reason": "normal",
+        "clock_source": "date_realtime_seconds",
+        "monotonic_wall_verified_by_this_shell": false,
+        "wall_seconds": 2,
+        "peak_rss_kb": 10784,
+        "min_available_kb": 9121184,
+        "soc_model": "SM8750",
+        "hexagon_arch_override": 79,
+        "actions_dispatched": 0
+      },
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [
+        "ggml_opencl: device: 'QUALCOMM Adreno(TM) 830 (OpenCL 3.0 Adreno(TM) 830)'",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v79.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v79.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_model_load: error loading model: ggml-hex: failed to open session (see log for details)"
+      ],
+      "artifact_sha256": {
+        "native-result.json": "72355791c0063f46faab03692b40f2b5b02c7822918633433666ce077455098e",
+        "raw-text.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observer.json": "548ca2197747eb6f60a06f9c647ab17b201bc98e76328d8d565cae677ffebde5",
+        "resources.tsv": "70bb3579ab5ccf164b16353be481d4ea49548f5866a74e235145deaa28b2a75b",
+        "stderr.log": "05fab15053f885ed2f59f9c53bcae0d8475c958cf5206dcd0d958ad57d0c1772"
+      },
+      "raw_text": "",
+      "raw_text_hash_matches_native": true
+    },
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318004",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "f1a6a866ea181690b703f95472d761f7adfd0212f13ea2d9554fc4bc714bb5d6",
+      "model_profile": "lfm3-1.7b-qad-q4_0",
+      "model_sha256_verified": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+      "model_bytes_verified": 1049615680,
+      "compute_requested": "gpu",
+      "device_resolved": "GPUOpenCL",
+      "automatic_cpu_fallback": false,
+      "generation_complete": true,
+      "sdk_rc": {
+        "resolve": 0,
+        "set_log_level": 0,
+        "init": 0,
+        "create": 0,
+        "template": 0,
+        "generate": 0,
+        "destroy": 0,
+        "deinit": 0
+      },
+      "error": null,
+      "driver_loader_profile": null,
+      "native_observed_wall_seconds_monotonic": 50.7572748712264,
+      "phase_timing": {
+        "schema": "hepta.native-phase-timing.v1",
+        "clock": "CLOCK_MONOTONIC",
+        "unit": "ms",
+        "stages": {
+          "hash": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 1154.161
+          },
+          "vocab": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 310.761
+          },
+          "create": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 43316.09
+          },
+          "template_tokenize": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 108.195
+          },
+          "generate": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 5230.255
+          },
+          "destroy": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 332.251
+          },
+          "deinit": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 0.046
+          }
+        }
+      },
+      "profile": {
+        "ttft_us": 3380415,
+        "media_time_us": 0,
+        "prompt_time_us": 3379666,
+        "decode_time_us": 1849339,
+        "total_prompt_tokens": 2137,
+        "prompt_tokens": 2137,
+        "generated_tokens": 75,
+        "draft_n_total": 0,
+        "draft_n_accepted": 0,
+        "prefill_tokens_per_second": 632.311003513365,
+        "decode_tokens_per_second": 40.55503074341698
+      },
+      "native_shell_exit_code": 0,
+      "observer": {
+        "schema": "hepta.inference-only.external-observer.v1",
+        "pid": 31170,
+        "start_ticks": "166068574",
+        "wait_exit_code": 0,
+        "same_process_remaining": false,
+        "monitor_reason": "normal",
+        "clock_source": "date_realtime_seconds",
+        "monotonic_wall_verified_by_this_shell": false,
+        "wall_seconds": 51,
+        "peak_rss_kb": 637340,
+        "min_available_kb": 7021852,
+        "soc_model": "SM8750",
+        "hexagon_arch_override": 79,
+        "actions_dispatched": 0
+      },
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [
+        "ggml_opencl: device: 'QUALCOMM Adreno(TM) 830 (OpenCL 3.0 Adreno(TM) 830)'",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v79.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors: offloaded 25/25 layers to GPU",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:          CPU model buffer size =   205.08 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:       OpenCL model buffer size =   993.20 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device FP16 support: true",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max image buffer size (pixels): 134217728",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max image2d size: 16384 x 16384",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max workgroup size: 1024",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_kv_cache:     OpenCL KV buffer size =    96.00 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_kv_cache:     OpenCL KV buffer size =     7.50 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:     OpenCL compute buffer size =   297.52 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:        CPU compute buffer size =    37.52 MiB"
+      ],
+      "artifact_sha256": {
+        "native-result.json": "0e6865c1a62f7cb76ee429636c5c8468a11c8cefd61c34e9c0a66f2d6221f1d3",
+        "raw-text.txt": "a3a7bea80f73b71691eaa248c5785731213256afeab0acc5084728598dfcd26c",
+        "observer.json": "4a65070b3f4a56fd380b87ffd55cd887bbbdb5945c004c0ffad2c8e2d06ebc0a",
+        "resources.tsv": "463ac970b66cf5a5561b8d15bc896c81d3e13666e44fb4a2482ea32d80c12bf1",
+        "stderr.log": "edda20697bc8d5db11bf4c12f79e296bfd7334664bdfd59ffee9633d7afb95ae"
+      },
+      "raw_text": "{\n \"reason\": \"当前屏幕节点n12对应数字2，用户要求点击该节点。\",\n \"action\": \"click\",\n \"observation_id\": \"11111111111111111111111111111111\",\n \"package\": \"com.motorola.cn.calculator\",\n \"node_label\": \"2\",\n \"node_id\": \"n12\"\n}",
+      "raw_text_hash_matches_native": true
+    },
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318005",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "5e4277eda6a3e9cf8e4d4670def5d251f553cc09f8cd2444a488e20c3cd6d8b6",
+      "model_profile": null,
+      "model_sha256_verified": null,
+      "model_bytes_verified": null,
+      "compute_requested": null,
+      "device_resolved": null,
+      "automatic_cpu_fallback": null,
+      "generation_complete": false,
+      "sdk_rc": null,
+      "error": null,
+      "driver_loader_profile": null,
+      "native_observed_wall_seconds_monotonic": 0.11854728404432535,
+      "phase_timing": null,
+      "profile": null,
+      "native_shell_exit_code": 1,
+      "observer": {
+        "schema": "hepta.inference-only.external-observer.v1",
+        "pid": 819,
+        "start_ticks": "166085167",
+        "wait_exit_code": 1,
+        "same_process_remaining": false,
+        "monitor_reason": "normal",
+        "clock_source": "date_realtime_seconds",
+        "monotonic_wall_verified_by_this_shell": false,
+        "wall_seconds": 0,
+        "peak_rss_kb": 0,
+        "min_available_kb": 9190360,
+        "soc_model": "SM8750",
+        "hexagon_arch_override": 79,
+        "actions_dispatched": 0
+      },
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [
+        "CANNOT LINK EXECUTABLE \"<installed-native-path>\": library \"libOpenCL.so\" not found: needed by <installed-native-path> in namespace (default)"
+      ],
+      "artifact_sha256": {
+        "observer.json": "a6480e24fbe3ac150796d67c5638cc2cbbb2560fe2e9b38c14515fe527c78b79",
+        "resources.tsv": "053572541499c7392389bca33b7f96db50c8eee2e8b68cc853fd529a1a30f5f8",
+        "stderr.log": "a3d325530ad7e2c5eeb78ec273acea535fb096b44066cde888f4a478597bfbdc"
+      }
+    },
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318006",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "6c0863346d782da0becb4dede29a377ca74bd476864f358bd25cc59e0d092a5a",
+      "model_profile": "qwen3.5-4b-q4_0",
+      "model_sha256_verified": "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb",
+      "model_bytes_verified": 2583221408,
+      "compute_requested": "gpu",
+      "device_resolved": "GPUOpenCL",
+      "automatic_cpu_fallback": false,
+      "generation_complete": true,
+      "sdk_rc": {
+        "resolve": 0,
+        "set_log_level": 0,
+        "init": 0,
+        "create": 0,
+        "template": 0,
+        "generate": 0,
+        "destroy": 0,
+        "deinit": 0
+      },
+      "error": null,
+      "driver_loader_profile": null,
+      "native_observed_wall_seconds_monotonic": 80.20747385593131,
+      "phase_timing": {
+        "schema": "hepta.native-phase-timing.v1",
+        "clock": "CLOCK_MONOTONIC",
+        "unit": "ms",
+        "stages": {
+          "hash": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 3552.099
+          },
+          "vocab": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 378.735
+          },
+          "create": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 58003.177
+          },
+          "template_tokenize": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 152.217
+          },
+          "generate": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 16133.47
+          },
+          "destroy": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 963.607
+          },
+          "deinit": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 0.057
+          }
+        }
+      },
+      "profile": {
+        "ttft_us": 9041804,
+        "media_time_us": 0,
+        "prompt_time_us": 9040022,
+        "decode_time_us": 7091923,
+        "total_prompt_tokens": 1908,
+        "prompt_tokens": 1908,
+        "generated_tokens": 117,
+        "draft_n_total": 0,
+        "draft_n_accepted": 0,
+        "prefill_tokens_per_second": 211.06143325757392,
+        "decode_tokens_per_second": 16.497641048838236
+      },
+      "native_shell_exit_code": 0,
+      "observer": {
+        "schema": "hepta.inference-only.external-observer.v1",
+        "pid": 2337,
+        "start_ticks": "166098189",
+        "wait_exit_code": 0,
+        "same_process_remaining": false,
+        "monitor_reason": "normal",
+        "clock_source": "date_realtime_seconds",
+        "monotonic_wall_verified_by_this_shell": false,
+        "wall_seconds": 80,
+        "peak_rss_kb": 1259348,
+        "min_available_kb": 5170440,
+        "soc_model": "SM8750",
+        "hexagon_arch_override": 79,
+        "actions_dispatched": 0
+      },
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [
+        "ggml_opencl: device: 'QUALCOMM Adreno(TM) 830 (OpenCL 3.0 Adreno(TM) 830)'",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v79.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors: offloaded 33/33 layers to GPU",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:          CPU model buffer size =   497.31 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:       OpenCL model buffer size =  2453.21 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device FP16 support: true",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max image buffer size (pixels): 134217728",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max image2d size: 16384 x 16384",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max workgroup size: 1024",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_kv_cache:     OpenCL KV buffer size =   256.00 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:     OpenCL compute buffer size =   525.02 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:        CPU compute buffer size =    40.02 MiB"
+      ],
+      "artifact_sha256": {
+        "native-result.json": "7bd3abfbd45d025c45cc9b1da0aa964c2c4b7f6a6ac15dc1e1b899c8d59ec81e",
+        "raw-text.txt": "68d0e4cef9b9c42ce6351804efdd3e70815de325cb52cf62a7e25037aa8d789a",
+        "observer.json": "71d969d9a73ff1058b495ed663a92e72a0d2c682b1a9eb3cb495afa9b7aa476e",
+        "resources.tsv": "c6e0ba1f61c9a6b00c81ee5b83a49173068d9c77270ecc8aa9ff6f0c340defaf",
+        "stderr.log": "0fc1c10bf9a0f750b9413a3265d341b3b978195f4bb4cc025b34b8be2e5b127b"
+      },
+      "raw_text": "{\n  \"reason\": \"当前屏幕显示数字2节点且标记为可点击，点击该节点是推进计算器输入任务所需的唯一有效动作。\",\n  \"action\": \"click\",\n  \"observation_id\": \"11111111111111111111111111111111\",\n  \"package\": \"com.motorola.cn.calculator\",\n  \"node_label\": \"2\",\n  \"node_id\": \"n12\"\n}",
+      "raw_text_hash_matches_native": true
+    },
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318007",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "2da5d2ffd5ede2a9ac56e00218ea0ec7abe14275c7e0e25682773d72676c2522",
+      "model_profile": null,
+      "model_sha256_verified": null,
+      "model_bytes_verified": null,
+      "compute_requested": null,
+      "device_resolved": null,
+      "automatic_cpu_fallback": null,
+      "generation_complete": false,
+      "sdk_rc": null,
+      "error": null,
+      "driver_loader_profile": null,
+      "native_observed_wall_seconds_monotonic": 0.2876972812227905,
+      "phase_timing": null,
+      "profile": null,
+      "native_shell_exit_code": 1,
+      "observer": {
+        "schema": "hepta.inference-only.external-observer.v1",
+        "pid": 6747,
+        "start_ticks": "166121483",
+        "wait_exit_code": 1,
+        "same_process_remaining": false,
+        "monitor_reason": "normal",
+        "clock_source": "date_realtime_seconds",
+        "monotonic_wall_verified_by_this_shell": false,
+        "wall_seconds": 0,
+        "peak_rss_kb": 0,
+        "min_available_kb": 9150620,
+        "soc_model": "SM8750",
+        "hexagon_arch_override": 79,
+        "actions_dispatched": 0
+      },
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [
+        "CANNOT LINK EXECUTABLE \"<installed-native-path>\": library \"libOpenCL.so\" needed or dlopened by \"<installed-native-path>\" is not accessible for the namespace \"(default)\""
+      ],
+      "artifact_sha256": {
+        "observer.json": "c6558a1b70eea5606a6267eee4b6c73faa48065bbe99eae8332d75393a103e6d",
+        "resources.tsv": "053572541499c7392389bca33b7f96db50c8eee2e8b68cc853fd529a1a30f5f8",
+        "stderr.log": "ae01e8f3eabedffe64ed303a82ccb139fbaac50c050510f3a7b1c51c16a34060"
+      }
+    },
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318008",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "3a2bec105427eae6e3399413f6487906f2847391b8f6ffa3ae8e37a086e3d589",
+      "model_profile": "gemma4-e4b-qat-q4_0",
+      "model_sha256_verified": "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee",
+      "model_bytes_verified": 5154941280,
+      "compute_requested": "gpu",
+      "device_resolved": "GPUOpenCL",
+      "automatic_cpu_fallback": false,
+      "generation_complete": true,
+      "sdk_rc": {
+        "resolve": 0,
+        "set_log_level": 0,
+        "init": 0,
+        "create": 0,
+        "template": 0,
+        "generate": 0,
+        "destroy": 0,
+        "deinit": 0
+      },
+      "error": null,
+      "driver_loader_profile": null,
+      "native_observed_wall_seconds_monotonic": 86.90657617105171,
+      "phase_timing": {
+        "schema": "hepta.native-phase-timing.v1",
+        "clock": "CLOCK_MONOTONIC",
+        "unit": "ms",
+        "stages": {
+          "hash": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 8069.309
+          },
+          "vocab": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 607.016
+          },
+          "create": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 63001.517
+          },
+          "template_tokenize": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 216.184
+          },
+          "generate": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 12729.045
+          },
+          "destroy": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 1441.414
+          },
+          "deinit": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 0.046
+          }
+        }
+      },
+      "profile": {
+        "ttft_us": 6457066,
+        "media_time_us": 0,
+        "prompt_time_us": 6455157,
+        "decode_time_us": 6272244,
+        "total_prompt_tokens": 2172,
+        "prompt_tokens": 2172,
+        "generated_tokens": 91,
+        "draft_n_total": 0,
+        "draft_n_accepted": 0,
+        "prefill_tokens_per_second": 336.47516241665386,
+        "decode_tokens_per_second": 14.508364151649713
+      },
+      "native_shell_exit_code": 0,
+      "observer": {
+        "schema": "hepta.inference-only.external-observer.v1",
+        "pid": 9196,
+        "start_ticks": "166134589",
+        "wait_exit_code": 0,
+        "same_process_remaining": false,
+        "monitor_reason": "normal",
+        "clock_source": "date_realtime_seconds",
+        "monotonic_wall_verified_by_this_shell": false,
+        "wall_seconds": 87,
+        "peak_rss_kb": 3215168,
+        "min_available_kb": 2880444,
+        "soc_model": "SM8750",
+        "hexagon_arch_override": 79,
+        "actions_dispatched": 0
+      },
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [
+        "ggml_opencl: device: 'QUALCOMM Adreno(TM) 830 (OpenCL 3.0 Adreno(TM) 830)'",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v79.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors: offloaded 43/43 layers to GPU",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:          CPU model buffer size =  2730.00 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:       OpenCL model buffer size =  2696.22 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device FP16 support: true",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max image buffer size (pixels): 134217728",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max image2d size: 16384 x 16384",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max workgroup size: 1024",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_kv_cache:     OpenCL KV buffer size =   128.00 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_kv_cache:     OpenCL KV buffer size =    60.00 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:     OpenCL compute buffer size =   579.02 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:        CPU compute buffer size =    67.02 MiB"
+      ],
+      "artifact_sha256": {
+        "native-result.json": "b09cb7e6f0dd428a71717c88b94b1c83638725216ea47f457adfbaea625db2e3",
+        "raw-text.txt": "1d7c84ad9e193a2091d3c362fd3490dd0d9f2170bdec4a94349be6d373b1945f",
+        "observer.json": "7a7d953b7d83ae26baabe2422d03d13d7c4b4d574465497e1d240079509b21ad",
+        "resources.tsv": "327665daeaf6c6a5fe262eaf16094c7f1475d3a686fd357822124c3a622d156b",
+        "stderr.log": "e9f692aa5874c4d0041aae8a812b253e1636257ba46f8979d4fe94151d9d9176"
+      },
+      "raw_text": "{\"reason\":\"当前屏幕显示计算器界面，目标是点击数字2，节点n12对应数字2。\",\"action\":\"click\",\"observation_id\":\"11111111111111111111111111111111\",\"package\":\"com.motorola.cn.calculator\",\"node_label\":\"2\",\"node_id\":\"n12\"}",
+      "raw_text_hash_matches_native": true
+    },
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318009",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "14f176bc400871317c070e765895a7bb69738cccf2a1053c4e7fa7baa4a30250",
+      "model_profile": "lfm3-1.7b-qad-q4_0",
+      "model_sha256_verified": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+      "model_bytes_verified": 1049615680,
+      "compute_requested": "npu",
+      "device_resolved": "HTP0",
+      "automatic_cpu_fallback": false,
+      "generation_complete": false,
+      "sdk_rc": {
+        "resolve": 0,
+        "set_log_level": 0,
+        "init": 0,
+        "create": -100201,
+        "template": null,
+        "generate": null,
+        "destroy": null,
+        "deinit": 0
+      },
+      "error": "model_create_failed",
+      "driver_loader_profile": "copied_required_vendor_libraries_v1",
+      "native_observed_wall_seconds_monotonic": 3.7176356483250856,
+      "phase_timing": {
+        "schema": "hepta.native-phase-timing.v1",
+        "clock": "CLOCK_MONOTONIC",
+        "unit": "ms",
+        "stages": {
+          "hash": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 1781.182
+          },
+          "vocab": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 294.969
+          },
+          "create": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 379.021
+          },
+          "template_tokenize": {
+            "started": false,
+            "ended": false,
+            "clock_valid": false,
+            "elapsed_ms": null
+          },
+          "generate": {
+            "started": false,
+            "ended": false,
+            "clock_valid": false,
+            "elapsed_ms": null
+          },
+          "destroy": {
+            "started": false,
+            "ended": false,
+            "clock_valid": false,
+            "elapsed_ms": null
+          },
+          "deinit": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 0.032
+          }
+        }
+      },
+      "profile": null,
+      "native_shell_exit_code": 1,
+      "observer": {
+        "schema": "hepta.inference-only.external-observer.v1",
+        "pid": 12278,
+        "start_ticks": "166152247",
+        "wait_exit_code": 70,
+        "same_process_remaining": false,
+        "monitor_reason": "normal",
+        "clock_source": "date_realtime_seconds",
+        "monotonic_wall_verified_by_this_shell": false,
+        "wall_seconds": 4,
+        "peak_rss_kb": 76708,
+        "min_available_kb": 9847456,
+        "soc_model": "SM8750",
+        "hexagon_arch_override": 79,
+        "actions_dispatched": 0
+      },
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v79.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v79.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_model_load: error loading model: ggml-hex: failed to open session (see log for details)"
+      ],
+      "artifact_sha256": {
+        "native-result.json": "82f8e2d036e24719837bd8063cc979df209500f8aac5388665417cd483bd657e",
+        "raw-text.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observer.json": "c256314ea8ea5e6b4a4bae77e451904da0112e30cadee6e5d9f672836e997029",
+        "resources.tsv": "bfd6a3b4f2ff2c205cb80817fd2b888591f03130cfaf2fc79c7046b7c632d9b6",
+        "stderr.log": "ac2ee71d1328da856ca25cd7af05f69508883350df877315c4fb69ca6da2bc06"
+      },
+      "raw_text": "",
+      "raw_text_hash_matches_native": true
+    },
+    {
+      "request_id": "e57dd0181fd148af989ac4b9af318010",
+      "installed_version": 115,
+      "installed_apk_sha256": "62070efb4120496a0b187741d72e06b912be878e737a0ef80918ed6c4a189a2b",
+      "native_runner_sha256": "562223a6c3fff239f3c8501cf1821cf830a724974594aa42eeeae619ab466959",
+      "host_record_sha256": "6732f6164382bdf9eb7b810a6221538b8b30b0acbea8075a146e9e2b3c2f7eb2",
+      "model_profile": "lfm2.5-8b-a1b-q4_0",
+      "model_sha256_verified": "48ed1465d761311b2fd57b7fb46cf969a20b3a8281945b04e10f52bd1609e715",
+      "model_bytes_verified": 4844678368,
+      "compute_requested": "gpu",
+      "device_resolved": "GPUOpenCL",
+      "automatic_cpu_fallback": false,
+      "generation_complete": true,
+      "sdk_rc": {
+        "resolve": 0,
+        "set_log_level": 0,
+        "init": 0,
+        "create": 0,
+        "template": 0,
+        "generate": 0,
+        "destroy": 0,
+        "deinit": 0
+      },
+      "error": null,
+      "driver_loader_profile": null,
+      "native_observed_wall_seconds_monotonic": 81.33139005070552,
+      "phase_timing": {
+        "schema": "hepta.native-phase-timing.v1",
+        "clock": "CLOCK_MONOTONIC",
+        "unit": "ms",
+        "stages": {
+          "hash": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 7474.744
+          },
+          "vocab": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 299.119
+          },
+          "create": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 61370.677
+          },
+          "template_tokenize": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 139.564
+          },
+          "generate": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 10353.687
+          },
+          "destroy": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 1314.594
+          },
+          "deinit": {
+            "started": true,
+            "ended": true,
+            "clock_valid": true,
+            "elapsed_ms": 0.053
+          }
+        }
+      },
+      "profile": {
+        "ttft_us": 7833024,
+        "media_time_us": 0,
+        "prompt_time_us": 7777572,
+        "decode_time_us": 2574176,
+        "total_prompt_tokens": 2135,
+        "prompt_tokens": 2135,
+        "generated_tokens": 101,
+        "draft_n_total": 0,
+        "draft_n_accepted": 0,
+        "prefill_tokens_per_second": 274.507262677864,
+        "decode_tokens_per_second": 39.23585644493617
+      },
+      "native_shell_exit_code": 0,
+      "observer": {
+        "schema": "hepta.inference-only.external-observer.v1",
+        "pid": 16768,
+        "start_ticks": "166184785",
+        "wait_exit_code": 0,
+        "same_process_remaining": false,
+        "monitor_reason": "normal",
+        "clock_source": "date_realtime_seconds",
+        "monotonic_wall_verified_by_this_shell": false,
+        "wall_seconds": 81,
+        "peak_rss_kb": 543544,
+        "min_available_kb": 3736800,
+        "soc_model": "SM8750",
+        "hexagon_arch_override": 79,
+        "actions_dispatched": 0
+      },
+      "application_state_unchanged": true,
+      "package_paths_unchanged": true,
+      "actions_dispatched": 0,
+      "synthetic_ui": true,
+      "app_task_success_claimed": false,
+      "backend_log_evidence": [
+        "ggml_opencl: device: 'QUALCOMM Adreno(TM) 830 (OpenCL 3.0 Adreno(TM) 830)'",
+        "[ WARN] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml-hex: HTP0 failed to open session : uri file:///libggml-htp-v79.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=cdsp&_session=0 error 0x72",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors: offloaded 25/25 layers to GPU",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:          CPU model buffer size =   205.08 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] load_tensors:       OpenCL model buffer size =  4612.45 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device FP16 support: true",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max image buffer size (pixels): 134217728",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max image2d size: 16384 x 16384",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] ggml_opencl: device max workgroup size: 1024",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] llama_kv_cache:     OpenCL KV buffer size =    96.00 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:     OpenCL compute buffer size =   550.01 MiB",
+        "[DEBUG] [plugins/llama_cpp/src/plugin.cpp:53:ggml_to_geniex_log] sched_reserve:        CPU compute buffer size =    34.02 MiB"
+      ],
+      "artifact_sha256": {
+        "native-result.json": "59079db61f336f366b944087f9ef649739c419e3393dee18d0430c325af5c80c",
+        "raw-text.txt": "039de91a468e5fc49a225d4deaeeaf212cfcbfdd8f9dbb32d91b564594914480",
+        "observer.json": "64c0ba7039df7a9503a6b85b554564b8d35c1b6b6bf0e50ec128e70137828b5d",
+        "resources.tsv": "53740be2338db14a0087a762d56b22e5d9f2085666978ac5f44b441be4956350",
+        "stderr.log": "d7b9b228547535099d1053e1c70f8e88016ec3e60f498326052b2cd7f423054a"
+      },
+      "raw_text": "{\n  \"reason\": \"当前观察到屏幕上存在数字2的可点击区域，包含观察ID11111111111111111111111111111111，用于计算器应用。\",\n  \"action\": \"click\",\n  \"observation_id\": \"11111111111111111111111111111111\",\n  \"package\": \"com.motorola.cn.calculator\",\n  \"node_label\": \"2\",\n  \"node_id\": \"n12\"\n}",
+      "raw_text_hash_matches_native": true
+    }
+  ]
+}

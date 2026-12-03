@@ -1,0 +1,44 @@
+--- frozen116/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java
++++ candidate/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java
+@@ -521,7 +521,10 @@
+                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_SAMPLE);
+                 profileConfirmationSample=profileOwnedTask.initializationState(Math.min(r.deadline,expires));
+                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_PHYSICAL_BEFORE);
+-                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));
++                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,
++                        initializationConfirmationResampleAllowed(r.operation,config.publicOwnGroupScope!=null,
++                                wasReady,profileConfirmationSample,profilePreparing,profilePermissionWindowRequested,
++                                dispatched,profileRequestDispatched,effectInFlight)));
+                 if("APP_READY".equals(profileConfirmationSample)){
+                     profileConfirmationSample="UNAVAILABLE";
+                     try{
+@@ -534,7 +537,10 @@
+                     }
+                 }
+                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_PHYSICAL_AFTER);
+-                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));
++                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,
++                        initializationConfirmationResampleAllowed(r.operation,config.publicOwnGroupScope!=null,
++                                wasReady,profileConfirmationSample,profilePreparing,profilePermissionWindowRequested,
++                                dispatched,profileRequestDispatched,effectInFlight)));
+                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_FINAL_GUARD);
+                 guard(r,true);
+                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_STATE_CHECK);
+@@ -2179,6 +2185,17 @@
+     private void closeSockets() {
+         LocalSocket peer = connection; if (peer != null) try { peer.close(); } catch (IOException ignored) {}
+         LocalServerSocket listening = server; if (listening != null) try { listening.close(); } catch (IOException ignored) {}
++    }
++    /** Final confirmation may discard one exact permission-to-target read only
++     * while both readiness observations are APP_READY and no permission UI or
++     * input was requested. The live owner enforces its original shared one-read
++     * budget, deadline and complete Binder/cookie/UID/topology checks. This flag
++     * grants no task, permission, input or cleanup authority. */
++    static boolean initializationConfirmationResampleAllowed(String operation,boolean publicScope,boolean wasReady,
++            String confirmationSample,boolean preparing,boolean permissionWindowRequested,boolean dispatched,
++            boolean requestDispatched,boolean effectInFlight){
++        return "prepare_done".equals(operation)&&publicScope&&wasReady&&"APP_READY".equals(confirmationSample)&&preparing
++                &&!permissionWindowRequested&&!dispatched&&!requestDispatched&&!effectInFlight;
+     }
+     static boolean initializationHistoryResampleAllowed(String operation,String preparationState,boolean preparing,
+             boolean permissionWindowRequested,boolean dispatched,boolean requestDispatched,boolean effectInFlight){

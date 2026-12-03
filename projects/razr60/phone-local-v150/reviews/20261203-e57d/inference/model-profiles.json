@@ -1,0 +1,34 @@
+{
+  "lfm3-1.7b-qad-q4_0": {
+    "profile": "lfm3-1.7b-qad-q4_0",
+    "filename": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "bytes": 1049615680,
+    "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+    "min_start_available_kb": 3145728,
+    "rss_limit_kb": 4194304
+  },
+  "qwen3.5-4b-q4_0": {
+    "profile": "qwen3.5-4b-q4_0",
+    "filename": "Qwen3.5-4B-Q4_0.gguf",
+    "bytes": 2583221408,
+    "sha256": "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb",
+    "min_start_available_kb": 5242880,
+    "rss_limit_kb": 6291456
+  },
+  "lfm2.5-8b-a1b-q4_0": {
+    "profile": "lfm2.5-8b-a1b-q4_0",
+    "filename": "LFM2.5-8B-A1B-Q4_0.gguf",
+    "bytes": 4844678368,
+    "sha256": "48ed1465d761311b2fd57b7fb46cf969a20b3a8281945b04e10f52bd1609e715",
+    "min_start_available_kb": 7340032,
+    "rss_limit_kb": 8388608
+  },
+  "gemma4-e4b-qat-q4_0": {
+    "profile": "gemma4-e4b-qat-q4_0",
+    "filename": "gemma-4-E4B_q4_0-it.gguf",
+    "bytes": 5154941280,
+    "sha256": "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee",
+    "min_start_available_kb": 7340032,
+    "rss_limit_kb": 9437184
+  }
+}

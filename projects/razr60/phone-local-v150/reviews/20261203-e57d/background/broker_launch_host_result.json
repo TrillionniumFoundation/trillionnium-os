@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.broker-launch-time.host-regression.v1",
+  "passed": true,
+  "cases": 32,
+  "passed_cases": 32,
+  "assertions": 1103,
+  "transport_reads": 234,
+  "forbidden_effect_attempts": 0,
+  "original_runtime_sha256": "031238d0376ffbd191fb9f4b4143ac195336aee37c67329caa6cb1f0d93b40ba",
+  "census_sha256": "3eb4245fc2f82f3c76621ed02263693c4bee4bef507d4641196fc228a0be6b9c",
+  "candidate_runtime_sha256": "ca32bd819adf193e9098c1cfc7c0868362e62a70a6e3e31b6bd28947a6f4a463",
+  "test_sha256": "455a770947744ae72e478013a46e6ca4d7d873a0081997a985b721d4586a28c5",
+  "source_scope": {
+    "added": [
+      "_original_broker_launch"
+    ],
+    "modified": [
+      "broker_epoch"
+    ],
+    "unchanged": [
+      "identity",
+      "originals",
+      "process_epoch",
+      "capture_pair",
+      "invoke_entry",
+      "phone transport",
+      "operation lock",
+      "census module",
+      "socket and Binder custody"
+    ]
+  },
+  "executed": [
+    "complete original Runtime module broker_epoch (negative reproduction)",
+    "complete candidate Runtime module broker_epoch and _original_broker_launch",
+    "unchanged Runtime.process_epoch/read_ref/write_bytes",
+    "unchanged census.process_identity/process_rows/ps_argv_projection"
+  ],
+  "fixture_boundary": {
+    "parent_7020": "exact original four proc byte captures",
+    "broker_launch": "exact byte-pinned original bootstrap + persisted receipt + output bin",
+    "historical_ps": "complete exact original capture",
+    "children_7025_7026": "synthetic current proc epochs; argv and parent constrained by original ps",
+    "current_system_server": "provided prerequisite, not freshly captured",
+    "phone_transport": "simulated bytes only; actual methods never contact a phone"
+  },
+  "phone_operations": 0,
+  "phone_inputs": 0,
+  "retained_requests": 0,
+  "staged_dex": 0,
+  "live_process_signals": 0,
+  "real_socket_connections": 0,
+  "APK_builds": 0,
+  "original_job_replayed": false,
+  "business_E2E_executed": false,
+  "unexecuted": [
+    "Runtime.__init__/__enter__",
+    "identity live boot/package checks",
+    "capture_pair fresh Binder/socket census",
+    "stage_code",
+    "invoke_entry",
+    "actual child process epochs",
+    "Android cleanup",
+    "installer",
+    "App E2E"
+  ]
+}
