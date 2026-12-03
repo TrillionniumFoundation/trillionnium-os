@@ -1,0 +1,12 @@
+root ::= ws (click | wait | done) ws
+click ::= "{" ws "\"reason\"" ws ":" ws reason-string ws "," ws "\"action\"" ws ":" ws "\"click\"" ws "," ws "\"observation_id\"" ws ":" ws "\"11111111111111111111111111111111\"" ws "," ws "\"package\"" ws ":" ws "\"com.motorola.cn.calculator\"" ws "," ws click-target ws "}"
+click-target ::= ("\"node_label\"" ws ":" ws "\"1\"" ws "," ws "\"node_id\"" ws ":" ws "\"n11\"") | ("\"node_label\"" ws ":" ws "\"2\"" ws "," ws "\"node_id\"" ws ":" ws "\"n12\"") | ("\"node_label\"" ws ":" ws "\"3\"" ws "," ws "\"node_id\"" ws ":" ws "\"n13\"") | ("\"node_label\"" ws ":" ws "\"清除\"" ws "," ws "\"node_id\"" ws ":" ws "\"n14\"")
+wait ::= "{" ws "\"reason\"" ws ":" ws reason-string ws "," ws "\"action\"" ws ":" ws "\"wait\"" ws "," ws "\"observation_id\"" ws ":" ws "\"11111111111111111111111111111111\"" ws "," ws "\"package\"" ws ":" ws "\"com.motorola.cn.calculator\"" ws "," ws "\"duration_ms\"" ws ":" ws duration ws "}"
+done ::= "{" ws "\"reason\"" ws ":" ws reason-string ws "," ws "\"action\"" ws ":" ws "\"done\"" ws "," ws "\"observation_id\"" ws ":" ws "\"11111111111111111111111111111111\"" ws "," ws "\"package\"" ws ":" ws "\"com.motorola.cn.calculator\"" ws "," ws "\"status\"" ws ":" ws status ws "," ws "\"summary\"" ws ":" ws summary-string ws "}"
+status ::= "\"failure\"" | "\"partial\""
+duration ::= [1-9] [0-9]{2} | "1" [0-9]{3} | "2000"
+reason-string ::= "\"" json-char{1,96} "\""
+summary-string ::= "\"" json-char{1,1024} "\""
+json-char ::= [^"\\\x00-\x1F] | "\\" ["\\/bfnrt]
+ws ::= [ \t\n\r]{0,8}
+

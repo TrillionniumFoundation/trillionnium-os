@@ -1,0 +1,14 @@
+UNTRUSTED_DATA
+{
+"action_schema":"hepta.observed-action-gbnf.v5-ime-enter",
+"task_authorization":{"allowed_tools":["click","wait","done"],"success_done_allowed":false,"require_find_app_before_open":false},
+"completion":{"missing":["数字2的实际点击回执"],"done_success_eligible":false,"allowed_done_statuses":["partial","failure"],"success_requires_final_observation_and_cleanup":true},
+"apps":[],
+"open_allowed_packages":[],
+"apps_omitted":0,
+"app_search":{"query":"","offset":0,"matches":0,"total_apps":0,"next_offset":null,"source":"initial_catalogue","model_issued":false},
+"events":[],
+"screen":{"observation_id":"11111111111111111111111111111111","package":"com.motorola.cn.calculator","size":[1080,2520],"ime_visible":false,"window":{"title":"计算器"},"nodes":[["n11","1",[90,1300,270,1480],"c"],["n12","2",[360,1300,540,1480],"c"],["n13","3",[630,1300,810,1480],"c"],["n14","清除",[90,1030,270,1210],"c"]],"editable_fields":[],"visible_text":["0","1","2","3","清除"],"scroll_actions":[],"submit_actions":[]}
+}
+OWNER
+在当前计算器页面点击数字2，只做这一步。

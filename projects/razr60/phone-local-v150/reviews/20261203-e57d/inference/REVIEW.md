@@ -71,15 +71,30 @@ The measured prompt rate was 930.36 tokens/s, decode rate 24.65 tokens/s,
 and total native elapsed time 9.52 seconds. Power mode was the existing
 `sustained_high_performance` setting, not burst mode.
 
-The full diagnostic is still marked unsuccessful: its observer encountered a
+The version-3 full diagnostic remains marked unsuccessful: its observer encountered a
 `/proc/PID/stat` disappearance after the native process exited normally. The
 error is preserved separately from the successful native inference evidence.
 The isolated diagnostic initialization also differs from the current Hepta
-production loader environment. Probe version 4 is being prepared to fix only
-that terminal-observation race and test the exact production initialization
-first. A production NPU or business-acceptance claim requires those later
-results. `ordinary-app-npu-audit.json` records these limits, native timings,
-original artifact hashes and independently checked output semantics.
+production loader environment. Version 4 subsequently passed the unchanged
+independent inference validator using the production loader recipe: no private
+driver copies, no Hexagon architecture override and no HTP-directory override.
+The native process, observer, strict JSON, independent GBNF validation and expected
+tool target all passed. HTP0/v79 model buffers and all 25 layers were confirmed in
+the actual backend log; Adreno 830 was also enumerated. This run measured 933.90
+prompt tokens/s, 24.76 decode tokens/s and 9.75 seconds total native time. Its
+monitor observed the narrowly handled terminal process-read race and confirmed
+the held child exited naturally without a termination signal. The existing phone
+mutex was held and released, and Hepta117's configuration and control-session
+state hashes were unchanged. No production initialization patch is needed on
+the basis of this comparison.
+
+This is a successful ordinary-App inference fixture using the production loader
+recipe, not a completed Hepta business task. The actual visual path uses a
+separate VLM runner, language on HTP0 and image encoding on GPUOpenCL, with live
+worker/current-frame ownership. It will be qualified through the normal owned
+virtual-display business path. `ordinary-app-npu-audit.json` preserves both probe
+versions, native timings, original artifact hashes and independently checked
+output semantics.
 
 The first two attempts also exposed and preserved harness errors: unreadable
 `/proc/uptime`, and exporting the vendor loader path into system utilities.
