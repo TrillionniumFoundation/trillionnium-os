@@ -54,6 +54,33 @@ process. No SELinux, namespace configuration, vendor files, privilege policy or
 Hepta runtime configuration was changed. Driver binaries are not distributed
 here; the copy helper is a diagnostic source script bound to exact device bytes.
 
+The ordinary-App trial now establishes a narrower positive result. Probe version
+3 launched the unchanged native runner and all 32 original native libraries from
+an AMS-created, no-Activity instrumentation process. Both the parent and its held
+child were observed in the same ordinary `untrusted_app` domain. The diagnostic
+has no Internet permission and dispatched no phone actions. It used explicit
+SM8750 v79 initialization and four private, hash-verified driver copies.
+
+This trial completed all native SDK stages with return code zero, exited with
+status zero, and generated a strictly valid Chinese calculator tool-choice JSON
+matching both the independent GBNF recognizer and fixture expectation. The
+backend log confirms HTP0/v79, 25/25 offloaded layers, 1006.99 MiB of HTP0 model
+buffers, and hardware information of 8 threads, 6 HVX units, 1 HMX unit and
+8 MiB VTCM. HTP0 and HTP1 are virtual devices on one physical NPU, not two NPUs.
+The measured prompt rate was 930.36 tokens/s, decode rate 24.65 tokens/s,
+and total native elapsed time 9.52 seconds. Power mode was the existing
+`sustained_high_performance` setting, not burst mode.
+
+The full diagnostic is still marked unsuccessful: its observer encountered a
+`/proc/PID/stat` disappearance after the native process exited normally. The
+error is preserved separately from the successful native inference evidence.
+The isolated diagnostic initialization also differs from the current Hepta
+production loader environment. Probe version 4 is being prepared to fix only
+that terminal-observation race and test the exact production initialization
+first. A production NPU or business-acceptance claim requires those later
+results. `ordinary-app-npu-audit.json` records these limits, native timings,
+original artifact hashes and independently checked output semantics.
+
 The first two attempts also exposed and preserved harness errors: unreadable
 `/proc/uptime`, and exporting the vendor loader path into system utilities.
 The corrected harness uses a host monotonic clock, a bounded child process and
@@ -76,8 +103,13 @@ has 32 cases and 1103 assertions. It joins the original immutable bootstrap,
 persisted output receipt, complete command digest, parent chain and historical
 process census. It does not authorize a different task or a new broker process.
 
-Neither candidate has been installed. Further work includes the exact-current
-host test failures, the cleanup producer/consumer field mismatch, corrected live
-recovery preflight, ordinary App-context acceleration, APK integration and
-background virtual-display business acceptance. Main-display migration or
+These changes are being integrated into source version 118, together with the
+verified version-117 cleanup-field compatibility repair, strict successful
+cleanup consumer checks and explicit LFM3 text GPU selection for Notes, Ctrip and
+Xiaomi. The original owner independently completed the retained Ctrip task's
+cleanup and a separate absence verification; this review did not repeat that
+cleanup or delete its existing claim. Lease retirement and normal control-session
+acknowledgement remain separate steps. Version 118 still requires its own full
+Android build, complete host suite, same-signer update, normal owned-display UI
+recovery and real background business acceptance. Main-display migration or
 ignoring retained custody is not an accepted recovery strategy.
