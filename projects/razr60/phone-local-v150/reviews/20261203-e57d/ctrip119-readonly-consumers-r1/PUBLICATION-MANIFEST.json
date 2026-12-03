@@ -1,0 +1,139 @@
+{
+  "actual_archive_consumed": false,
+  "actual_sdk_sha256": "432aa106b049ec40b37a7aeebe551cc2f8cabdffdf602b427a33f3b9cc16cb73",
+  "business_qualified": false,
+  "files": [
+    {
+      "bytes": 64541,
+      "path": "CtripHistoryReplay.py",
+      "sha256": "d4cbb9ac55f5561512c13dd31a6db163dbdd35bca82462b187f5fee34bd22953"
+    },
+    {
+      "bytes": 13958,
+      "path": "CtripHistoryFacts.java",
+      "sha256": "54eaa7666c6a7403756bbdb4a51225b64ea386197cca3c23c3f684c75f189209"
+    },
+    {
+      "bytes": 1414,
+      "path": "CtripHistoryFactsLinkHostTest.java",
+      "sha256": "d1ebf6ada06dc187677d5b8730c9369f417da68d7d64e08f3f4b6128991fd487"
+    },
+    {
+      "bytes": 8747,
+      "path": "test_history_integrity.py",
+      "sha256": "1364aa19442516e2f9ee567d19331177d51b0fd084e5245d9c25ea68ee9a042e"
+    },
+    {
+      "bytes": 5386,
+      "path": "RetainedFrameSourceHostTest.java",
+      "sha256": "457a093decdd27fccded59ed90e33909ff7675d3a5f6c0b9790a30a9fed17339"
+    },
+    {
+      "bytes": 15230,
+      "path": "VlmReceiptReplay.java",
+      "sha256": "705d89f5ce25cc71391b008cd5228fa08c1ba288f6f273441f3a7857f7290697"
+    },
+    {
+      "bytes": 27431,
+      "path": "NativeFrameReplay.java",
+      "sha256": "1a357a7658eb9f9cb4cac9058d83fd5413d27492346ec662622dd6596a5fff85"
+    },
+    {
+      "bytes": 6148,
+      "path": "PublicationArtifactHostTest.java",
+      "sha256": "268e9a91b33717579ebd6840469b534b7d80ac9776619cf9944a2d24d62b24f3"
+    },
+    {
+      "bytes": 12708,
+      "path": "SOURCE-DERIVATION.json",
+      "sha256": "752442249cd4791ddbae5e6cca2ebb84ed65e9759e9853d30104baa2535d8f80"
+    },
+    {
+      "bytes": 11040,
+      "path": "build_host119.py",
+      "sha256": "1ef90e79ec8a1562554c6eaf11be000907cdbb809ef9a924c4ce7157f2fe3a3b"
+    },
+    {
+      "bytes": 6316,
+      "path": "evidence/FREEZE.json",
+      "sha256": "33ad597de1f89396e78be9b6a18adb2e467c7b57be245beaffee08b97b340355"
+    },
+    {
+      "bytes": 17217,
+      "path": "evidence/RESULT.json",
+      "sha256": "6dba257abc789467045ed968f5f5acf04c8be8db9d82688a3929e04127ccb83e"
+    },
+    {
+      "bytes": 3036,
+      "path": "evidence/RUN-ARGV.json",
+      "sha256": "d2461bb6ada1e1c5d80a227541b7ee770c54df184b9336688d95bdd83494ab24"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actual-sdk-link.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 214,
+      "path": "evidence/actual-sdk-link.stdout",
+      "sha256": "9308c5085de0b52a1353e1ab920430cbbd1e1763522181540ea045ea34aeee66"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/original-C-descriptor.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 234,
+      "path": "evidence/original-C-descriptor.stdout",
+      "sha256": "994d41758ce25685f1e66d31b3a38b4c7696ebaa89df76f0899f9835bbc2b0d6"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/original-frame-source-paths.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 239,
+      "path": "evidence/original-frame-source-paths.stdout",
+      "sha256": "bb228faea83c1c765265f0297e057d13e31ba70f11c9fe5ad49c589a065bad28"
+    },
+    {
+      "bytes": 2636,
+      "path": "evidence/original-python-integrity.stderr",
+      "sha256": "ab37313ed70b35b5f503014edb7b7671d6fd400d00231dfa339ecce976b07190"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/original-python-integrity.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "host_compilation_and_finite_tests_passed": true,
+  "host_java_classes": 10,
+  "phone_operations": 0,
+  "remote_freeze": {
+    "bytes": 6316,
+    "path": "/home/qq/hepta-ctrip-readonly-consumers119-e57dd0181fd1-20261203-r1/FREEZE.json",
+    "sha256": "33ad597de1f89396e78be9b6a18adb2e467c7b57be245beaffee08b97b340355"
+  },
+  "remote_result": {
+    "bytes": 17217,
+    "path": "/home/qq/hepta-ctrip-readonly-consumers119-e57dd0181fd1-20261203-r1/RESULT.json",
+    "sha256": "6dba257abc789467045ed968f5f5acf04c8be8db9d82688a3929e04127ccb83e"
+  },
+  "remote_root": "/home/qq/hepta-ctrip-readonly-consumers119-e57dd0181fd1-20261203-r1",
+  "schema": "hepta.actual119.ctrip-readonly-publication-files.v1",
+  "signed_apk_sha256": "8923784fc2b5d54a418673babfe83b428629b92270a57c8c8e400089a529525b",
+  "source_manifest_sha256": "109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf"
+}

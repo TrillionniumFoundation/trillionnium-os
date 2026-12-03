@@ -1,0 +1,75 @@
+{
+  "facts": [
+    "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+    "-Xmx512m",
+    "-XX:+UseSerialGC",
+    "-cp",
+    "/home/qq/hepta-ctrip-readonly-consumers119-e57dd0181fd1-20261203-r1/classes:/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+    "org.trillionnium.hepta.local.CtripHistoryFacts",
+    "<COLLECTION_ROOT>",
+    "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar",
+    "<NEW_FACTS_JSON>"
+  ],
+  "history": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/home/qq/hepta-ctrip-readonly-consumers119-e57dd0181fd1-20261203-r1/CtripHistoryReplay.py",
+    "--collection",
+    "<COLLECTION_ROOT>",
+    "--session-state",
+    "<ORIGINAL_SESSION_STATE_JSON>",
+    "--manifest-sha256",
+    "<COLLECTION_RESULT_SHA256>",
+    "--state-sha256",
+    "<ORIGINAL_SESSION_STATE_SHA256>",
+    "--provider-proof",
+    "<NEW_PROVIDER_JSON>",
+    "--provider-proof-sha256",
+    "<ACTUAL_PROVIDER_JSON_SHA256>",
+    "--facts-proof",
+    "<NEW_FACTS_JSON>",
+    "--facts-proof-sha256",
+    "<ACTUAL_FACTS_JSON_SHA256>",
+    "--output",
+    "<NEW_HISTORY_OUTPUT_DIRECTORY>"
+  ],
+  "output_create_only_outside_archive_and_frozen_consumer": true,
+  "phone_operations": 0,
+  "placeholders_are_unbound": true,
+  "provider": [
+    "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+    "-Xmx512m",
+    "-XX:+UseSerialGC",
+    "-cp",
+    "/home/qq/hepta-ctrip-readonly-consumers119-e57dd0181fd1-20261203-r1/classes:/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+    "org.trillionnium.hepta.local.NativeFrameReplay",
+    "<COLLECTION_ROOT>",
+    "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar",
+    "<NEW_PROVIDER_JSON>"
+  ],
+  "required_order": [
+    "provider",
+    "vlm_if_visual",
+    "facts",
+    "history"
+  ],
+  "schema": "hepta.actual119.ctrip-readonly-argv.v1",
+  "visual_history_extra_args": [
+    "--vlm-proof",
+    "<NEW_VLM_IF_VISUAL_JSON>",
+    "--vlm-proof-sha256",
+    "<ACTUAL_VLM_JSON_SHA256>"
+  ],
+  "vlm_if_visual": [
+    "/home/qq/hepta-razr-root1876-20261129/toolchains/jdk-17.0.21+9/bin/java",
+    "-Xmx512m",
+    "-XX:+UseSerialGC",
+    "-cp",
+    "/home/qq/hepta-ctrip-readonly-consumers119-e57dd0181fd1-20261203-r1/classes:/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar:/home/qq/hepta-razr-root1876-20261129/toolchains/json-20240303.jar",
+    "org.trillionnium.hepta.local.VlmReceiptReplay",
+    "<COLLECTION_ROOT>",
+    "/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/actual119-sdk-classes.jar",
+    "<NEW_VLM_IF_VISUAL_JSON>"
+  ]
+}
