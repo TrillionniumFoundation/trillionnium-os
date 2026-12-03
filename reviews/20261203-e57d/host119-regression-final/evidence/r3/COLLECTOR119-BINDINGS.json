@@ -1,0 +1,92 @@
+{
+  "all_original185_commands_and_timeout_AST_preserved": true,
+  "assertions_removed": 0,
+  "candidate": {
+    "bytes": 18681,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/author/collect_current119_full185.py",
+    "sha256": "4bcde467351f501c296f54d0dd03bd3e4a2c414d782a76fbd73cab0b567e818c"
+  },
+  "edits": [
+    {
+      "after": "BASE=Path('/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3')",
+      "before": "BASE=R/__FINAL_HOST_BASENAME__",
+      "count": 1
+    },
+    {
+      "after": "OUT=BASE/'full185-run-r1/collection'",
+      "before": "OUT=BASE/'full-current185-final-r1'",
+      "count": 1
+    },
+    {
+      "after": "{'bytes': 1218691, 'sha256': '78477869b554278cf0b93d2e28307497ae4c1250f789b230b8e00e55a9986575'}",
+      "before": "__HOST_MANIFEST_PIN__",
+      "count": 1
+    },
+    {
+      "after": "manifest['version_code']==119",
+      "before": "manifest['version_code']==116",
+      "count": 1
+    },
+    {
+      "after": "manifest['production_inputs_count']==900",
+      "before": "manifest['production_inputs_count']==897",
+      "count": 1
+    },
+    {
+      "after": "production_inputs_count=900",
+      "before": "production_inputs_count=897",
+      "count": 1
+    },
+    {
+      "after": "actual_sdk119_dependency",
+      "before": "actual_sdk116_dependency",
+      "count": 2
+    },
+    {
+      "after": "current119185",
+      "before": "current116185",
+      "count": 2
+    },
+    {
+      "after": "current_version=119",
+      "before": "current_version=116",
+      "count": 1
+    },
+    {
+      "after": "{'bytes': 71700, 'sha256': 'a35ace70a2133371e3478b64c6246fb87ad7a0382510ca06c4ec74d9bdeb5b41'}",
+      "before": "{'bytes': 69203, 'sha256': 'a0c32e717130949fa627cd960ab9c9d685c5fd1f279792c08dc3f4ab4983a749'}",
+      "count": 1
+    },
+    {
+      "after": "module_loops[0].lineno==370",
+      "before": "module_loops[0].lineno==353",
+      "count": 1
+    },
+    {
+      "after": "\"line\":370",
+      "before": "\"line\":353",
+      "count": 1
+    },
+    {
+      "after": "original_loop_line=370",
+      "before": "original_loop_line=353",
+      "count": 1
+    },
+    {
+      "after": "T=OUT/'tmp'",
+      "before": "T=R/__FINAL_TMP_BASENAME__",
+      "count": 1
+    }
+  ],
+  "original": {
+    "bytes": 18579,
+    "sha256": "9e7566da7bcebf63f5f216c299e99a5bc24eb5910c1b86287862bce54d910e02"
+  },
+  "original_ref": {
+    "bytes": 18579,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/author/original185_collector.py",
+    "sha256": "9e7566da7bcebf63f5f216c299e99a5bc24eb5910c1b86287862bce54d910e02"
+  },
+  "phone_operations": 0,
+  "whole_original_restored": true
+}

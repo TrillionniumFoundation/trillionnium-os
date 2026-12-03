@@ -1,0 +1,123 @@
+{
+  "actual_gates": 185,
+  "all_current185_gates_and_validators_passed": false,
+  "all_original_failed_artifacts_unchanged": true,
+  "canonical185_pass_claimed": false,
+  "collection_result": {
+    "bytes": 154848,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/collection/RESULT.json",
+    "sha256": "99d02a10e88427064c40e566b49bf61050a59a4c4426514c416f538dc0a25909"
+  },
+  "container": "hepta-current119-full185-e57dd0181fd1-r2",
+  "elapsed_seconds": 809.363300323952,
+  "exit_code": 1,
+  "failed_gate_names": [
+    "native-xiaomi-ordinary-preview",
+    "native-ctrip-post-effect-read"
+  ],
+  "historical118_full185_pass": {
+    "bytes": 2707,
+    "path": "/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/hostfix-r4/full185-run-r1/RESULT.json",
+    "sha256": "b7791d3c80f872b9e0c9500e31ebfd38b685b489593372cd943ca3986f70b46d"
+  },
+  "historical118_pass_is_not119_acceptance": true,
+  "historical118_pass_unchanged": true,
+  "image": "sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db",
+  "original_missing_child_results_unchanged": true,
+  "passed": false,
+  "passed_gates": 183,
+  "phone_operations": 0,
+  "prior_failure_evidence": {
+    "bytes": 162206,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/PRIOR-FAILURE-EVIDENCE.json",
+    "sha256": "9e60f5d3bd3bdaf90b93103ed09040988059395500f735877223075a808e06ca"
+  },
+  "regression185_binding": {
+    "bytes": 2663,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/author/COLLECTOR119-BINDINGS.json",
+    "sha256": "3b891277b4d994bb530463c43501bab9a128b52446f44fe3a2dc68c6a948ab64"
+  },
+  "schema": "hepta.current119.full185.docker-execution.v1",
+  "source_manifest": {
+    "bytes": 1097335,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/SOURCE-MANIFEST.json",
+    "sha256": "f8c69f08a785ba86b4c6a2285b9ce339cae22b8504a81edd09ac80310f71b399"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/docker.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 570,
+    "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r2/full185-run-r1/docker.stdout",
+    "sha256": "2a4804ff45d8910cab91ec301b38a82ea7c6a16f69e565531b5b63461752137a"
+  },
+  "validator_errors": [
+    {
+      "ast_sha256": "66f9fc199bba806f51727db52124afe97bf5141224172d7bc023f7a4f0ce9ea8",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1644,
+      "message": "actual ordinary preview production/IO boundary or exact cases differ",
+      "ordinal": 372
+    },
+    {
+      "ast_sha256": "ea7985ee59e7c844e3cdb2043d95c75a6df260b84d322df2a022a86009761015",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1653,
+      "message": "the five ordered085 checks must each actually return zero",
+      "ordinal": 377
+    },
+    {
+      "ast_sha256": "afc3f73787d52e8b97e8c98ef632340fdab138f3ff433fb4acd14648034ca803",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1659,
+      "message": "actual unchanged current observation gate",
+      "ordinal": 381
+    },
+    {
+      "ast_sha256": "797be6f16925e5c2bdf96c24902629145ced4fc7de0dc847c7bac17f469a9163",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1664,
+      "message": "the five ordered085 checks must each actually return zero",
+      "ordinal": 384
+    },
+    {
+      "ast_sha256": "9dd287e144647b9915b951467fb8f67cca9f5b6c5072ab9a80cb26a1dae95532",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1671,
+      "message": "complete source-bound SDK114 command replay",
+      "ordinal": 388
+    },
+    {
+      "ast_sha256": "3dd241175ba59c6db31654ef3f70db2d5b9329d8e909fac56ee45f89bd2812f6",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1674,
+      "message": "complete source-bound SDK114 command replay",
+      "ordinal": 390
+    },
+    {
+      "ast_sha256": "61d1a8adc6db44f99bccf447f8887aa6c6e11292449c6d15f56fb5493f21f723",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1678,
+      "message": "complete source-bound SDK114 command replay",
+      "ordinal": 392
+    },
+    {
+      "ast_sha256": "de61b4a9278d103b3455e5b807bd6cbee700d32a27560a5f1957ebbd905a4457",
+      "exception": "RuntimeError",
+      "kind": "original_validator_statement",
+      "line": 1679,
+      "message": "the five ordered085 checks must each actually return zero",
+      "ordinal": 393
+    }
+  ]
+}

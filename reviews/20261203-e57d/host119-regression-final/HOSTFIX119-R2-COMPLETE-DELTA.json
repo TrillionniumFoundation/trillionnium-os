@@ -1,0 +1,319 @@
+{
+  "assertions_removed": 0,
+  "changes": [
+    {
+      "candidate": {
+        "bytes": 4279,
+        "sha256": "6abb44b5849f9d6a07d6970dcbfa6b887955815b3599e2892e4608b7cf2680c8"
+      },
+      "edits": [
+        {
+          "after": "\"NativeActionSnapshotCheck.java\",\"NativeXiaomiOrderPreviewProtocol.java\",",
+          "before": "\"NativeActionSnapshotCheck.java\",",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 4239,
+        "sha256": "f5b6b369a23baf1da1cbd752c6a0a34ddfba6cf7c49917deeebe597120be37f5"
+      },
+      "path": "tests/native-ctrip-form-observation/run_pure_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 3620,
+        "sha256": "5a9b6e6060ad3edb73e5fe269626a091f813daf046cffd153428cd0e5ebc02d3"
+      },
+      "edits": [
+        {
+          "after": "\"NativeActionSnapshotCheck\",\"NativeXiaomiOrderPreviewProtocol\",",
+          "before": "\"NativeActionSnapshotCheck\",",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 3585,
+        "sha256": "633255442d5ddb41e43692aab143753a7b28c0c5191dc400137c89b622a5c450"
+      },
+      "path": "tests/native-ctrip-form-observation/run_phone_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 137134,
+        "sha256": "0262b264e1736575ad1edcebe46d78e67f7677793e5397504db38ae6655a72cd"
+      },
+      "edits": [
+        {
+          "after": "'ImeVisibility.java','NativeActionSnapshotCheck.java','NativeXiaomiOrderPreviewProtocol.java',",
+          "before": "'ImeVisibility.java','NativeActionSnapshotCheck.java',",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 137094,
+        "sha256": "adf122b043aebd8c670aa9faa55d22322a0c4120423f91e3cd4540e69c455811"
+      },
+      "path": "tests/native-ctrip-form-observation/run_observer_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 4862,
+        "sha256": "b7887b754f77139074cfcc2a8312916d90dc25ea987b83f291770b96bc4ef47c"
+      },
+      "edits": [
+        {
+          "after": "'NativeActionSnapshotCheck', 'NativeXiaomiOrderPreviewProtocol',",
+          "before": "'NativeActionSnapshotCheck',",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 4826,
+        "sha256": "122f6fa38f655e7372a319e251bda915e60dcf4c7bf0b8681546f71b407615f4"
+      },
+      "path": "tests/native-ctrip-home-observation/run_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 4675,
+        "sha256": "daf959e55d9ca9657d4bfbc0c551d4a86a4c7cbb10b2797e763d500e0f5e0e12"
+      },
+      "edits": [
+        {
+          "after": "'NativeActionSnapshotCheck.java', 'NativeXiaomiOrderPreviewProtocol.java',",
+          "before": "'NativeActionSnapshotCheck.java',",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 4634,
+        "sha256": "ac11821806c6288ca97818c6a21065b9fe1f57b0cab8b3a99607e575392233b2"
+      },
+      "path": "tests/native-xiaomi-home-observation/run_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 3640,
+        "sha256": "12cbc44c7b40b08c8895339492b7df96889337f954fe7ca4dee006f5bd8b6520"
+      },
+      "edits": [
+        {
+          "after": "\"NativeActionSnapshotCheck\",\"NativeXiaomiOrderPreviewProtocol\",",
+          "before": "\"NativeActionSnapshotCheck\",",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 3605,
+        "sha256": "b460174f32596643358b3b824054edfde328fcb1113572513068a9efa7795dbd"
+      },
+      "path": "tests/native-xiaomi-home-observation/run_phone_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 8351,
+        "sha256": "4a423060707308822a7aee6f6f9c4421cf22e33bf6812e9bedafe97c04a03a82"
+      },
+      "edits": [
+        {
+          "after": "\"NativeActionSnapshotCheck.java\",\"NativeXiaomiOrderPreviewProtocol.java\",",
+          "before": "\"NativeActionSnapshotCheck.java\",",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 8311,
+        "sha256": "d638fa3442c3692c1d03ba1115c57e7fc7dc7308253199ba8af03365f2c14754"
+      },
+      "path": "tests/native-ctrip-form-history-evidence/run_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 15049,
+        "sha256": "44b3d8f161c40f7c8dc7d12ae82f26181e6704d7ebd4ef4789e1b01ba8930d40"
+      },
+      "edits": [
+        {
+          "after": "'NativeActionSnapshotCheck.java','NativeXiaomiOrderPreviewProtocol.java',",
+          "before": "'NativeActionSnapshotCheck.java',",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 15009,
+        "sha256": "4dd2a8a455b46db28551182070026fb91d3bf56b856ac1d1633251db1912f204"
+      },
+      "path": "tests/native-xiaomi-initial-census-diagnostics/run_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 137149,
+        "sha256": "ad0375cac136c0c37447df9f23fcf03fa9266efcf610bb5d9a6732e46bb53f37"
+      },
+      "edits": [
+        {
+          "after": " and h.sha(proof.encode())=='0fbffdc34dc59df1828d928c70c7514d9732d8cb6afedaf2f2c308918a321d01':",
+          "before": " and actual=='0fbffdc34dc59df1828d928c70c7514d9732d8cb6afedaf2f2c308918a321d01':",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 137134,
+        "sha256": "0262b264e1736575ad1edcebe46d78e67f7677793e5397504db38ae6655a72cd"
+      },
+      "path": "tests/native-ctrip-form-observation/run_observer_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 9260,
+        "sha256": "19179d84f8da76d8be73351e683e822d65c74c2f551254bb8679581c174be96f"
+      },
+      "edits": [
+        {
+          "after": "    # Pin and invert the complete119 source only for the old identity check.\n    # Extraction and all original dependency comparisons below still use raw.\n    identity_raw = raw\n    if pin(raw) == dict(bytes=1041678, sha256='6193703d697a410ab85889a0f63c0ced4f72f1a12408447c6aa775c1d742f200'):\n        identity_raw, proof119 = h.source115_qualification()['candidate119_predecessor'](\n            raw, str(path.relative_to(source)))\n        need(proof119['whole_inverse_verified'] and proof119['whole_roundtrip_verified'],\n             'complete119 Service identity proof and roundtrip')\n    need(pin(identity_raw) == dict(bytes=1038647,",
+          "before": "    need(pin(raw) == dict(bytes=1038647,",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 8665,
+        "sha256": "dda452798c3e95e05fecf7b0d410bbb839aef73711605c0e41e575935d491de7"
+      },
+      "path": "tests/current116-fixture-closure/initial_child.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 14847,
+        "sha256": "83c0d6f58ec24f199b944e9346b01250763688d6fadbc507fa6a273ddc6f1490"
+      },
+      "edits": [
+        {
+          "after": "        order_constants=[line for line in snapshot.read_text(encoding='utf-8').splitlines()\n                         if line.startswith('    static final String PREVIEW_VARIANT=')]\n        need(len(order_constants)==1,'one actual119 preview purpose declaration')\n        order_classifier=module.body(snapshot.read_text(encoding='utf-8'),'    static boolean orderPreviewPurpose(')\n        need(sha(order_classifier.encode())=='9026d4429b98bd8c1e4e6ce91f836b788820eb74fd2e1235f11a41ac308408cf',\n             'whole actual119 pure preview classifier')\n        methods['order_preview_guard']=module.body(raw,'    private static boolean nativeOrderPreviewGuard(')\n        need(sha(methods['order_preview_guard'].encode())=='d435c60325324b62af9c27989bc15b5e20174ba613a5ef1a4ce489a925ffe25d',\n             'complete actual119 preview guard is compiled verbatim')\n        text=template.read_text(encoding='utf-8')\n        template_original=text\n        preview_abi_edits=json.loads('[[\"    {{product_query_guard}}\",\"    {{product_query_guard}}\\\\n    {{order_preview_guard}}\"],[\"    final class Guard {\",\"    // Closed type-only preview ABI: no instance or profile authority exists.\\\\n    static final class PreviewInstalled {\\\\n        final Object profileTarget=null;\\\\n        private PreviewInstalled(){throw new AssertionError(\\\\\"preview identity unavailable\\\\\");}\\\\n    }\\\\n    static final class PreviewFrame {\\\\n        final Object profileWindow=null;\\\\n        private PreviewFrame(){throw new AssertionError(\\\\\"preview identity unavailable\\\\\");}\\\\n    }\\\\n    final class Guard {\\\\n        final PreviewInstalled installed=null;\\\\n        final PreviewFrame frame=null;\"],[\"void verifyInstalled(){if(!installed)\",\"void verifyInstalled(){if(!NativeFormHistoryActionHost.this.installed)\"],[\"if(NativeActionSnapshotCheck.PREVIEW_SKU.equals(value)||NativeActionSnapshotCheck.cityProbePurpose(value))\",\"if(NativeActionSnapshotCheck.PREVIEW_SKU.equals(value)||NativeActionSnapshotCheck.orderPreviewPurpose(value)||NativeActionSnapshotCheck.cityProbePurpose(value))\"]]')\n        for before119,after119 in preview_abi_edits:\n            need(text.count(before119)==1,'one original closed preview ABI seam')\n            text=text.replace(before119,after119,1)\n        template_inverse=text\n        for before119,after119 in reversed(preview_abi_edits):\n            need(template_inverse.count(after119)==1,'one complete preview ABI inverse seam')\n            template_inverse=template_inverse.replace(after119,before119,1)\n        need(template_inverse==template_original,'whole original template and all44 cases unchanged')\n        report['actual119_preview_abi']={'actual_guard_verbatim':True,\n            'actual_classifier_verbatim':True,'preview_identity_fields_immutable_null':True,\n            'all_new_preview_guard_construction_refuses':True,\n            'original_template_whole_inverse':True,'original_assertions_unchanged':True,\n            'new_preview_action_authority':False,'phone_operations':0}\n",
+          "before": "        text=template.read_text(encoding='utf-8')\n",
+          "count": 1
+        },
+        {
+          "after": "constants[0]+'\\n'+preview_constants[0]+'\\n'+order_constants[0]+'\\n'+order_classifier+'\\n'+city_constants[0]+'\\n'+city_classifier,1)",
+          "before": "constants[0]+'\\n'+preview_constants[0]+'\\n'+city_constants[0]+'\\n'+city_classifier,1)",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 11846,
+        "sha256": "d8963dffb8d60ec31d0065ab034750bc56511ac9a92f10c049c436d7bc99fc25"
+      },
+      "path": "tests/native-form-history-actions/run_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 68133,
+        "sha256": "781a93856a56c2f936491818ea41e0c767f518921f8500e3036ea9752c539a5d"
+      },
+      "edits": [
+        {
+          "after": "def source095_json_fixture_predecessor(raw):\n    if type(raw)is bytes and (len(raw),sha(raw))==(83687, 'f1116ba82044ab62589370ef7f543e5a090f814d48baf8d5cb2862042866acbd'):\n        actual119=raw;edits119=json.loads('[{\"after\":\"    # Actual119 adds the Controller lifetime call and two immutable Guard\\\\n    # field types. This old non-native fixture still cannot construct a Guard\\\\n    # or bind a lifetime: the new method and original constructors throw.\\\\n    guard119_anchor=\\'        private ActionGuard(){throw unavailable();}\\'\\\\n    if calendar_nas_raw.count(guard119_anchor)!=1:\\\\n        raise RuntimeError(\\'one original private refusing ActionGuard constructor\\')\\\\n    calendar_nas_raw=calendar_nas_raw.replace(guard119_anchor,\\\\n        \\'        final NativeAppEvidence.Installed installed=null;\\\\\\\\n\\'\\\\n        \\'        final NativeAppEvidence.Frame frame=null;\\\\\\\\n\\'+guard119_anchor,1)\\\\n    back_nas_ports += \\'    void bindOrderPreviewLifetime(BackgroundSession background,long taskDeadline,long now){throw unavailable();}\\\\\\\\n\\'\\\\n    city_nas_ports=\\'\\'\\'    /** Type-only city diagnostic ABI: this fixture cannot capture or certify a page. */\\\\n\",\"before\":\"    city_nas_ports=\\'\\'\\'    /** Type-only city diagnostic ABI: this fixture cannot capture or certify a page. */\\\\n\",\"count\":1}]')\n        for e in reversed(edits119):\n            before,after=e['before'].encode(),e['after'].encode()\n            need(raw.count(after)==e['count'],'complete119 refusing ABI inverse seam')\n            raw=raw.replace(after,before,e['count'])\n        need((len(raw),sha(raw))==(82899,'a7b33579dab472fd1dc3a068252fb2086a5b6f79ee5704a2ed5d91ed47c55b5b'),\n             'whole exact118 fixture author restored')\n        forward=raw\n        for e in edits119:\n            before,after=e['before'].encode(),e['after'].encode()\n            need(forward.count(before)==e['count'],'complete119 refusing ABI forward seam')\n            forward=forward.replace(before,after,e['count'])\n        need(forward==actual119,'whole119 fixture roundtrip')\n        result,old=source095_json_fixture_predecessor(raw)\n        return result,dict(schema='hepta.current119.calendar-OCR-fixture-ABI-proof.v1',\n            current_bytes=len(actual119),current_sha256=sha(actual119),\n            predecessor_bytes=len(raw),predecessor_sha256=sha(raw),\n            whole_inverse_and_roundtrip=True,actual_current_OCR_literals_extracted=True,\n            historical_fixture_executed=False,production_changed=False,original118_qualification=old)\n",
+          "before": "def source095_json_fixture_predecessor(raw):\n",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 65651,
+        "sha256": "78ef34f7a10e5a1028b002c6c90b3eee3d87169dd0a6d059ba32e534fa47e97b"
+      },
+      "path": "tests/native-calendar-final-input/run_action_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 38663,
+        "sha256": "9ce7e2e4cef9b99fd2577cf02a1f52346070fb10f186bf08950906acbfbfc1fd"
+      },
+      "edits": [
+        {
+          "after": "(20842, '2b9995500fa67a49666b5e73767228a0c190911790ea3ab255d4b06e62afc1df')",
+          "before": "(19957, '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4')",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 38663,
+        "sha256": "9c414938a26ad45ee3cc61e132b6cf4b043133d9fec1586186f51a4c5b525b23"
+      },
+      "path": "tests/gemma4-visual/run_host.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 86034,
+        "sha256": "8374f8dbdae9f1f19312cd2d9dfb091ede3a5921d412de3beebb5bec553c5d87"
+      },
+      "edits": [
+        {
+          "after": "(20842, '2b9995500fa67a49666b5e73767228a0c190911790ea3ab255d4b06e62afc1df')",
+          "before": "(19957, '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4')",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 86034,
+        "sha256": "8e2ae040dd9c8d4c83d775177a4ff4ba7ccf076286da50d7d62059c149713eac"
+      },
+      "path": "tools/host_gate086.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 58807,
+        "sha256": "999208ba41ea7cb09b1398db9beed8ca6915e60b0404dcb4c8264dc37b82e754"
+      },
+      "edits": [
+        {
+          "after": "(20842, '2b9995500fa67a49666b5e73767228a0c190911790ea3ab255d4b06e62afc1df')",
+          "before": "(19957, '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4')",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 58807,
+        "sha256": "828d9bf9937b81868edbfdaa7b3ed00b09aa36371723fc0aff7b7fd71fc7af46"
+      },
+      "path": "tools/host_gate085.py",
+      "whole_inverse_and_roundtrip": true
+    },
+    {
+      "candidate": {
+        "bytes": 71700,
+        "sha256": "a35ace70a2133371e3478b64c6246fb87ad7a0382510ca06c4ec74d9bdeb5b41"
+      },
+      "edits": [
+        {
+          "after": "UI114_PIN={'bytes': 20842, 'sha256': '2b9995500fa67a49666b5e73767228a0c190911790ea3ab255d4b06e62afc1df'}",
+          "before": "UI114_PIN={'bytes': 19957, 'sha256': '1845a0287940efc63231748d21d49185222e220ebba3f4a88f910019dfc4f3b4'}",
+          "count": 1
+        }
+      ],
+      "original": {
+        "bytes": 71700,
+        "sha256": "d750500a8ba831ee41d43e776a1197321b700b408f04561a2597fbdf730ad70a"
+      },
+      "path": "tools/phone076_checks.py",
+      "whole_inverse_and_roundtrip": true
+    }
+  ],
+  "original_java_template_sources_changed": false,
+  "original_java_test_sources_changed": false,
+  "phone_operations": 0,
+  "production_changes": 0,
+  "schema": "hepta.current119.focused-host-closure-repairs.v1"
+}

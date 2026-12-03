@@ -1,0 +1,61 @@
+{
+  "full185": {
+    "inner_path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/collection/RESULT.json",
+    "job_id": "1a23d0de039-e37d-622d",
+    "last_completed": 87,
+    "last_passed": 87,
+    "last_validator_errors": 0,
+    "outer_path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/full185-run-r1/RESULT.json",
+    "request": {
+      "bytes": 729,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/author/FULL185119-REQUEST-r3.json",
+      "sha256": "12dcfa58a2a534cec0513e89d16f9bf4fedb9e43b26a6a1c98be59cd2c77f4de"
+    },
+    "state": "running_last_observed"
+  },
+  "full185_pass_claimed": false,
+  "phone_operations": 0,
+  "prepare": {
+    "exit_code": 0,
+    "job_id": "1a23d0d856f-e37d-6227",
+    "output_complete": true,
+    "output_durable": true,
+    "result": {
+      "bytes": 978,
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/r3/PREPARE-RESULT.json",
+      "sha256": "7d439c614054b13052ab788dbbecaf3a6fc994e6054d695ab6c729c7d55d5327"
+    },
+    "state": "succeeded"
+  },
+  "prior_full185": {
+    "actual": 185,
+    "exit_code": 1,
+    "job_id": "1a23cf4b0d7-e37d-60bd",
+    "passed": 183,
+    "state": "failed",
+    "validator_errors": 8
+  },
+  "production_changed": false,
+  "schema": "hepta.current119.host185.r3-resume.v1",
+  "source_root": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/source",
+  "targeted_ctrip": {
+    "job_id": "1a23d0e7041-e37d-623b",
+    "observed_stdout_all_pass": true,
+    "result": {
+      "bytes": 1949919,
+      "path": "/home/qq/hepta-current119-host185-e57dd0181fd1-20261203-r3/focused-ctrip-r1/RESULT.json",
+      "sha256": "9e1a908049e4ff1e155499220ba7fed7cf3c294efd5df40128c74ebce62cf1b3"
+    }
+  },
+  "targeted_original_nine": {
+    "assertions": 69,
+    "cases": 9,
+    "job_id": "1a23d0c4399-e37d-6212",
+    "result": {
+      "bytes": 414792,
+      "path": "/home/qq/hepta-current119-ordinary-lifetime-focus-e57dd0181fd1-20261203-r3b/RESULT.json",
+      "sha256": "b6c5d9f5d8be4fcaa8de794b5621d2bb0f622c24e1d21ce8a97ae9ef5bec4144"
+    },
+    "state": "succeeded"
+  }
+}

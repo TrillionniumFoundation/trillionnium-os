@@ -1,0 +1,20 @@
+{
+  "after": "                    env.session.generation,env.session.displayId(),()->{},(name,record)->journal.add(NativeAppEvidence.immutableMap(map(\"name\",name,\"record\",record))));\n            long fixtureTaskDeadline=Math.min(env.session.expiresElapsed,Math.addExact(SystemClock.elapsedRealtime(),120000L));\n            task.bindOrderPreviewLifetime(env.session,fixtureTaskDeadline,SystemClock.elapsedRealtime());\n",
+  "before": "                    env.session.generation,env.session.displayId(),()->{},(name,record)->journal.add(NativeAppEvidence.immutableMap(map(\"name\",name,\"record\",record))));\n",
+  "candidate": {
+    "bytes": 34939,
+    "sha256": "36e4689c6f4e4f334ddca7cc27516e81f44d33210619e26c0bbd25e12881adc8"
+  },
+  "clamped_to_existing_lease": true,
+  "fixture_task_budget_ms": 120000,
+  "original": {
+    "bytes": 34705,
+    "sha256": "a3b394ffffd0b06a0ef0181dcbb9c588c22f49e745e846d8c9b44b46b6392e1d"
+  },
+  "original_tests_and_assertions_changed": false,
+  "path": "tests/native-xiaomi-detail-scroll/DetailScrollHostTest.java",
+  "phone_operations": 0,
+  "production_changed": false,
+  "schema": "hepta.current119.ordinary-host-lifetime-source.v1",
+  "single_original_session_bind": true
+}

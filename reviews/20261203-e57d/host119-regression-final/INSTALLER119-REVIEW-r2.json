@@ -1,0 +1,45 @@
+{
+  "actual_host_regression_job": "1a23d12b20f-e37d-626e",
+  "actual_host_regression_result": null,
+  "actual_installation_claimed": false,
+  "additional_review": {
+    "READY_written_after_actual_public_loader_and_actor_roundtrip": true,
+    "actual_PM_full_replay_required_before_handoff_creation": true,
+    "fresh_phone_authority_not_granted_by_historical_loader": true,
+    "parent_Phone_and_owned_policy_not_patched": true,
+    "static_verifier_injected_only_through_source_bound_custom_import": true,
+    "whole_actor_and_choice_inverses_verified_by_public_loader": true
+  },
+  "all_eleven_complete_source_pins_verified": true,
+  "cross_user_finding": {
+    "all_user_same_package_physical_tasks_rejected": true,
+    "ordinary_user0_main_process_only": true,
+    "other_user_same_appid_processes_rejected": true,
+    "status": "resolved_in_reviewed_source_actual_HOST_regression_pending",
+    "unrelated_business_apps_not_newly_blocked": true
+  },
+  "phone_operations": 0,
+  "prior_review": {
+    "bytes": 2737,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/INSTALLER119-REVIEW-r1.json",
+    "sha256": "3f048527e06d724d3627101dd632cdb94a227d7f310b969ae59a374f6cd79725"
+  },
+  "ready_claimed": false,
+  "review_status": "no_additional_defect_found_in_reviewed_scope_pending_actual_HOST_result",
+  "reviewed_manifest": {
+    "bytes": 3565,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/installer119_factory/review-core-r2/MANIFEST.json",
+    "sha256": "d5d16450a3eb81e19a63bcc61f2ba7a95e676a897102229bf26534bd201b8a53"
+  },
+  "schema": "hepta.normal119.independent-source-review.v1",
+  "source_modified_by_reviewer": false,
+  "structural_verification": {
+    "contract_methods_changed": [
+      "source",
+      "resources"
+    ],
+    "original_installer_whole_bytes_unchanged": true,
+    "original_mutex_claim_dispatch_freshness_preservation_logic_unchanged": true,
+    "original_private_inventory_whole_bytes_unchanged": true
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "all_original_six_build_stages_required": true,
+  "candidate": {
+    "bytes": 17244,
+    "sha256": "c17d5613829773575a41310ca02ea6b5696749e8ecf2aea8daf0f58c442313f4"
+  },
+  "complete_java_and_dex_both_required": true,
+  "original": {
+    "bytes": 12101,
+    "sha256": "b968a3eaff38913478a8c4ebc0744085d882c3d5f83adf4df951f7d9d4a01907"
+  },
+  "original_classpath_preparation_methods_unchanged": true,
+  "phone_operations": 0,
+  "production_classes": 1263,
+  "reviewed_binding_edits": [
+    {
+      "after": "119",
+      "before": "118",
+      "count": 16
+    },
+    {
+      "after": "1263",
+      "before": "1248",
+      "count": 9
+    },
+    {
+      "after": "900",
+      "before": "897",
+      "count": 7
+    },
+    {
+      "after": "3867",
+      "before": "3864",
+      "count": 2
+    },
+    {
+      "after": "READY = Path('/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/full-sdk119-host-inputs-r1/SDK-FULL-JOIN-RESULT.json')",
+      "before": "READY = Path('/home/qq/hepta-integrated119-fixes-e57dd0181fd1-20261203-r1/actual119-complete-sdk-classes/HOST-READY.json')",
+      "count": 1
+    },
+    {
+      "after": "READY_PIN = (18149, 'e27003e81fc8ec83d860785ff0284a0066eb1b99ce7cdae174cbbeefa8ef67e9')",
+      "before": "READY_PIN = (286406, 'caadef20d22d2b7342136d1053ff44bd1d79bef377d0d2ae6025e9bdd47d9fb7')",
+      "count": 1
+    },
+    {
+      "after": "(3647645, '432aa106b049ec40b37a7aeebe551cc2f8cabdffdf602b427a33f3b9cc16cb73')",
+      "before": "(3619851, 'fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92')",
+      "count": 1
+    },
+    {
+      "after": "(948122, '109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf')",
+      "before": "(960324, '91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306')",
+      "count": 1
+    },
+    {
+      "after": "(1560650, '7f1d56316b31be5dc969d32c5b46ed0d6efd870a716c31dcd4597333f3559ce4')",
+      "before": "(1559313, 'ee68d87cf4eb7b5b3bb6539a41e32f74f0cd6adf12e1c11156ac84929d76d6ef')",
+      "count": 1
+    },
+    {
+      "after": "(462772, 'd4d056f2de03d3cc46b7b71f60388a0b94f051298a7a95670cebec277912b23a')",
+      "before": "(458097, '66b51198c0b3913bad54c3397b520dde31fcf3f32064d196490d44d218c8a05f')",
+      "count": 1
+    },
+    {
+      "after": "da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c",
+      "before": "354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e",
+      "count": 1
+    },
+    {
+      "after": "        expected = {\n            'schema': 'hepta.actual119.full-sdk-host-input-join.v1',\n            'passed': True, 'candidate_code_version': 119, 'application_class_count': 1263,\n            'all1263_actual_sdk_class_bytes_equal': True, 'all_actual_application_classes_in_dex': True,\n            'all_six_original_stages_passed': True, 'source_inputs_full_equal': True,\n            'source_unchanged': True, 'toolchain_unchanged': True,\n            'framework_definitions_in_dex': [], 'original_java_only_receipts_modified': False,\n            'dex_verifier_original_full_source': True, 'source_tree_sha256': TREE, 'phone_operations': 0,\n            'installed_on_phone': False, 'business_verified': False, 'current_phone_admission_granted': False,\n        }\n",
+      "before": "        expected = {\n            'schema': 'hepta.actual119.complete-sdk-classes-ai.v1',\n            'passed': True, 'candidate_code_version': 119,\n            'production_classes': 1263, 'host_entry_classes': 0, 'jar_member_count': 1263,\n            'production_classes_byte_exact': True, 'production_overlay': False,\n            'production_recompiled': False, 'actual_sdk_compiled_in_separate_original_job': True,\n            'production_inputs': 900, 'whole_source_files': 3867,\n            'source_tree_sha256': TREE, 'phone_operations': 0,\n        }\n",
+      "count": 1
+    },
+    {
+      "after": "            aliases = {'jar': 'sdk_jar', 'actual_compile_result': 'full_compile_result',\n                       'actual_class_inventory': 'full_class_inventory'}\n            item = JSON_RUNTIME if key == 'json_runtime' else ready[aliases.get(key, key)]",
+      "before": "            item = JSON_RUNTIME if key == 'json_runtime' else ready[key]",
+      "count": 1
+    },
+    {
+      "after": "        # Original full-builder members and all six actual command streams stay\n        # byte-bound. This is an explicit119 import, not a fabricated118 READY.\n        for name, row in ready['files'].items():\n            read(row['path'], (row['bytes'], row['sha256']))\n            self.pins['full_builder_' + name] = dict(row)\n        extra = {\n            'sdk_import': ('actual119-complete-sdk-classes/SDK-IMPORT-RESULT.json', 1721,\n                '18a8a2f66e4acbd0d276d4a2c9dcebe761a975ac01774c0d78dee6659951dff3'),\n            'java_only_compile': ('actual119-complete-sdk-classes/COMPILE-RESULT.json', 1767947,\n                '2c0d037ee9573a1251c2812ccbb786f7ca565db5af862d16f121f8103a81707c'),\n            'java_only_inventory': ('actual119-complete-sdk-classes/SDK-CLASS-INVENTORY.json', 288155,\n                '581c50e938a398c99f16e4307d1d7bfce2b536c8953d736000ab8970fc3c8a9d'),\n        }\n        for key, (relative, size, digest) in extra.items():\n            path = READY.parent.parent / relative\n            read(path, (size, digest))\n            self.pins[key] = {'path': str(path), 'bytes': size, 'sha256': digest}\n        imported = json.loads(read(self.pins['sdk_import']['path']))\n        java_compiled = json.loads(read(self.pins['java_only_compile']['path']))\n        java_inventory = json.loads(read(self.pins['java_only_inventory']['path']))\n        if (imported['schema'] != 'hepta.actual119.complete-sdk-import.v1' or imported['passed'] is not True\n                or imported['production_overlays'] != [] or imported['android_ports'] != []\n                or imported['application_class_count'] != 1263 or imported['java_source_count'] != 261\n                or imported['jar'] != self.pins['jar'] or imported['source_manifest'] != self.pins['source_manifest']\n                or imported['compiler_result'] != self.pins['java_only_compile']\n                or imported['class_inventory'] != self.pins['java_only_inventory']\n                or imported['source_tree_sha256'] != TREE or imported['phone_operations'] != 0\n                or java_compiled['schema'] != 'hepta.actual119.complete-application-sdk.v1'\n                or java_compiled['passed'] is not True or java_compiled['complete_sdk119_built'] is not True\n                or java_compiled['production_overlays'] != [] or java_compiled['android_ports'] != []\n                or java_compiled['application_class_count'] != 1263\n                or java_compiled['production_java_source_count'] != 261\n                or java_compiled['toolchain_before'] != java_compiled['toolchain_after']\n                or java_inventory['schema'] != 'hepta.actual119.application-class-inventory.v1'\n                or java_inventory['source_tree_sha256'] != TREE):\n            raise ValueError('Whole actual119 independent application compiler/import required')\n        self.pins['helper'] = ref(Path(__file__).resolve())",
+      "before": "        self.pins['helper'] = ref(Path(__file__).resolve())",
+      "count": 1
+    },
+    {
+      "after": "manifest['schema'] != 'hepta.candidate119.complete-compiler-source-manifest.v1'",
+      "before": "manifest['schema'] != 'hepta.integrated119.source-freeze.v1'",
+      "count": 1
+    },
+    {
+      "after": "manifest['candidate_version_code'] != 119 or len(manifest['production_inputs']) != 900",
+      "before": "manifest['version_code'] != 119 or manifest['production_inputs_count'] != 900",
+      "count": 1
+    },
+    {
+      "after": "classes != java_inventory['application_classes']",
+      "before": "classes != ready['complete_class_inventory_join']",
+      "count": 1
+    },
+    {
+      "after": "        if (java_compiled['source_before'] != manifest['files']\n                or java_compiled['source_after'] != manifest['files']\n                or java_compiled['production_inputs'] != manifest['production_inputs']\n                or java_compiled['source_tree_sha256'] != TREE\n                or compiled['toolchain_before'] != compiled['toolchain_after']):\n            raise ValueError('Both complete119 compiler source/toolchain closures required')\n        original_stages = compiled['stages']; copied_stages = ready['actual_full_builder_stages']\n        if len(original_stages) != 6 or len(copied_stages) != 6:\n            raise ValueError('Every original full-builder stage required')\n        for original, copied in zip(original_stages, copied_stages):\n            if any(original[k] != copied[k] for k in ('name', 'argv', 'exit_code')):\n                raise ValueError('Actual original compiler stage identity differs')\n            for kind in ('stdout', 'stderr'):\n                proof = copied[kind]\n                if proof['original'] != original[kind] or proof['full_bytes_equal'] is not True:\n                    raise ValueError('Original full compiler stream reference differs')\n                actual = proof['actual']\n                if (actual['bytes'], actual['sha256']) != (original[kind]['bytes'], original[kind]['sha256']):\n                    raise ValueError('Both whole stream identities required')\n                read(actual['path'], (actual['bytes'], actual['sha256']))\n        for row in inventory['dex']:\n            original = row['file']; members = [v for v in ready['actual_dex'] if v['sha256'] == original['sha256']]\n            if len(members) != 1 or members[0]['bytes'] != original['bytes'] or members[0]['class_count'] != len(row['classes']):\n                raise ValueError('Original DEX definitions and full decoded-byte join required')\n        with zipfile.ZipFile(io.BytesIO(read(self.jar, PINNED['jar']))) as jar:",
+      "before": "        with zipfile.ZipFile(io.BytesIO(read(self.jar, PINNED['jar']))) as jar:",
+      "count": 1
+    }
+  ],
+  "schema": "hepta.current119.actual-sdk-adapter-derivation.v1",
+  "source_inputs": 900,
+  "splices": [
+    {
+      "after": "\"\"\"Complete actual Android SDK119 classes after each original host classpath.\n",
+      "before": "\"\"\"Complete actual Android SDK118 classes after each original host classpath.\n",
+      "offset_after": 0,
+      "offset_before": 0
+    },
+    {
+      "after": "Every current dependency receipt, full900 source join and full1263 class join\nbelow is explicitly 119. The jar contains zero host entry classes. Existing host\n",
+      "before": "Every current dependency receipt, full897 source join and full1248 class join\nbelow is explicitly 118. The jar contains zero host entry classes. Existing host\n",
+      "offset_after": 159,
+      "offset_before": 159
+    },
+    {
+      "after": "READY = Path('/home/qq/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1/full-sdk119-host-inputs-r1/SDK-FULL-JOIN-RESULT.json')\nREADY_PIN = (18149, 'e27003e81fc8ec83d860785ff0284a0066eb1b99ce7cdae174cbbeefa8ef67e9')\n",
+      "before": "READY = Path('/home/qq/hepta-integrated118-fixes-e57dd0181fd1-20261203-r1/actual118-complete-sdk-classes/HOST-READY.json')\nREADY_PIN = (286406, 'caadef20d22d2b7342136d1053ff44bd1d79bef377d0d2ae6025e9bdd47d9fb7')\n",
+      "offset_after": 539,
+      "offset_before": 539
+    },
+    {
+      "after": "    'jar': (3647645, '432aa106b049ec40b37a7aeebe551cc2f8cabdffdf602b427a33f3b9cc16cb73'),\n",
+      "before": "    'jar': (3619851, 'fcd20fe22b8bea6757427b704b6938277521208b673504fa47b0db0e9209ca92'),\n",
+      "offset_after": 768,
+      "offset_before": 762
+    },
+    {
+      "after": "    'source_manifest': (948122, '109fdfcb75e3ba6a8e8079988d47547fcc52e9c3082a73ee3a53ef6aaf15dbcf'),\n    'actual_compile_result': (1560650, '7f1d56316b31be5dc969d32c5b46ed0d6efd870a716c31dcd4597333f3559ce4'),\n    'actual_class_inventory': (462772, 'd4d056f2de03d3cc46b7b71f60388a0b94f051298a7a95670cebec277912b23a'),\n",
+      "before": "    'source_manifest': (960324, '91867e3b45df940c1f42881835a9f4aa2456053a52014e1e3e5a7e454d56d306'),\n    'actual_compile_result': (1559313, 'ee68d87cf4eb7b5b3bb6539a41e32f74f0cd6adf12e1c11156ac84929d76d6ef'),\n    'actual_class_inventory': (458097, '66b51198c0b3913bad54c3397b520dde31fcf3f32064d196490d44d218c8a05f'),\n",
+      "offset_after": 955,
+      "offset_before": 949
+    },
+    {
+      "after": "TREE = 'da779fc9fb4765017f310957e8cbb6e468fb8c1125efcc1d3ac14a3006d5da9c'\n",
+      "before": "TREE = '354c5ad97733b76b58dd7ae27bc2e7ac56894fe4d38c29b32bf2b028f125e79e'\n",
+      "offset_after": 1460,
+      "offset_before": 1454
+    },
+    {
+      "after": "            'schema': 'hepta.actual119.full-sdk-host-input-join.v1',\n            'passed': True, 'candidate_code_version': 119, 'application_class_count': 1263,\n            'all1263_actual_sdk_class_bytes_equal': True, 'all_actual_application_classes_in_dex': True,\n            'all_six_original_stages_passed': True, 'source_inputs_full_equal': True,\n            'source_unchanged': True, 'toolchain_unchanged': True,\n            'framework_definitions_in_dex': [], 'original_java_only_receipts_modified': False,\n            'dex_verifier_original_full_source': True, 'source_tree_sha256': TREE, 'phone_operations': 0,\n            'installed_on_phone': False, 'business_verified': False, 'current_phone_admission_granted': False,\n",
+      "before": "            'schema': 'hepta.actual118.complete-sdk-classes-ai.v1',\n            'passed': True, 'candidate_code_version': 118,\n            'production_classes': 1248, 'host_entry_classes': 0, 'jar_member_count': 1248,\n            'production_classes_byte_exact': True, 'production_overlay': False,\n            'production_recompiled': False, 'actual_sdk_compiled_in_separate_original_job': True,\n            'production_inputs': 897, 'whole_source_files': 3864,\n            'source_tree_sha256': TREE, 'phone_operations': 0,\n",
+      "offset_after": 2343,
+      "offset_before": 2337
+    },
+    {
+      "after": "            aliases = {'jar': 'sdk_jar', 'actual_compile_result': 'full_compile_result',\n                       'actual_class_inventory': 'full_class_inventory'}\n            item = JSON_RUNTIME if key == 'json_runtime' else ready[aliases.get(key, key)]\n",
+      "before": "            item = JSON_RUNTIME if key == 'json_runtime' else ready[key]\n",
+      "offset_after": 3434,
+      "offset_before": 3222
+    },
+    {
+      "after": "        # Original full-builder members and all six actual command streams stay\n        # byte-bound. This is an explicit119 import, not a fabricated118 READY.\n        for name, row in ready['files'].items():\n            read(row['path'], (row['bytes'], row['sha256']))\n            self.pins['full_builder_' + name] = dict(row)\n        extra = {\n            'sdk_import': ('actual119-complete-sdk-classes/SDK-IMPORT-RESULT.json', 1721,\n                '18a8a2f66e4acbd0d276d4a2c9dcebe761a975ac01774c0d78dee6659951dff3'),\n            'java_only_compile': ('actual119-complete-sdk-classes/COMPILE-RESULT.json', 1767947,\n                '2c0d037ee9573a1251c2812ccbb786f7ca565db5af862d16f121f8103a81707c'),\n            'java_only_inventory': ('actual119-complete-sdk-classes/SDK-CLASS-INVENTORY.json', 288155,\n                '581c50e938a398c99f16e4307d1d7bfce2b536c8953d736000ab8970fc3c8a9d'),\n        }\n        for key, (relative, size, digest) in extra.items():\n            path = READY.parent.parent / relative\n            read(path, (size, digest))\n            self.pins[key] = {'path': str(path), 'bytes': size, 'sha256': digest}\n        imported = json.loads(read(self.pins['sdk_import']['path']))\n        java_compiled = json.loads(read(self.pins['java_only_compile']['path']))\n        java_inventory = json.loads(read(self.pins['java_only_inventory']['path']))\n        if (imported['schema'] != 'hepta.actual119.complete-sdk-import.v1' or imported['passed'] is not True\n                or imported['production_overlays'] != [] or imported['android_ports'] != []\n                or imported['application_class_count'] != 1263 or imported['java_source_count'] != 261\n                or imported['jar'] != self.pins['jar'] or imported['source_manifest'] != self.pins['source_manifest']\n                or imported['compiler_result'] != self.pins['java_only_compile']\n                or imported['class_inventory'] != self.pins['java_only_inventory']\n                or imported['source_tree_sha256'] != TREE or imported['phone_operations'] != 0\n                or java_compiled['schema'] != 'hepta.actual119.complete-application-sdk.v1'\n                or java_compiled['passed'] is not True or java_compiled['complete_sdk119_built'] is not True\n                or java_compiled['production_overlays'] != [] or java_compiled['android_ports'] != []\n                or java_compiled['application_class_count'] != 1263\n                or java_compiled['production_java_source_count'] != 261\n                or java_compiled['toolchain_before'] != java_compiled['toolchain_after']\n                or java_inventory['schema'] != 'hepta.actual119.application-class-inventory.v1'\n                or java_inventory['source_tree_sha256'] != TREE):\n            raise ValueError('Whole actual119 independent application compiler/import required')\n",
+      "before": "",
+      "offset_after": 3902,
+      "offset_before": 3510
+    },
+    {
+      "after": "        if (manifest['schema'] != 'hepta.candidate119.complete-compiler-source-manifest.v1'\n                or manifest['candidate_version_code'] != 119 or len(manifest['production_inputs']) != 900\n                or manifest['tree_sha256'] != TREE or len(manifest['files']) != 3867):\n",
+      "before": "        if (manifest['schema'] != 'hepta.integrated118.source-freeze.v1'\n                or manifest['version_code'] != 118 or manifest['production_inputs_count'] != 897\n                or manifest['tree_sha256'] != TREE or len(manifest['files']) != 3864):\n",
+      "offset_after": 7305,
+      "offset_before": 4075
+    },
+    {
+      "after": "        if (inventory['schema'] != 'hepta.integrated119.sdk-classes.v1'\n",
+      "before": "        if (inventory['schema'] != 'hepta.integrated118.sdk-classes.v1'\n",
+      "offset_after": 7944,
+      "offset_before": 4686
+    },
+    {
+      "after": "                or type(classes) is not list or len(classes) != 1263\n                or classes != java_inventory['application_classes']\n                or len({row['path'] for row in classes}) != 1263):\n",
+      "before": "                or type(classes) is not list or len(classes) != 1248\n                or classes != ready['complete_class_inventory_join']\n                or len({row['path'] for row in classes}) != 1248):\n",
+      "offset_after": 8217,
+      "offset_before": 4959
+    },
+    {
+      "after": "        if (compiled['schema'] != 'hepta.integrated119.complete-android-build.v1'\n                or compiled['passed'] is not True or compiled['version_code'] != 119\n                or compiled['application_class_count'] != 1263 or compiled['source_tree_sha256'] != TREE\n",
+      "before": "        if (compiled['schema'] != 'hepta.integrated118.complete-android-build.v1'\n                or compiled['passed'] is not True or compiled['version_code'] != 118\n                or compiled['application_class_count'] != 1248 or compiled['source_tree_sha256'] != TREE\n",
+      "offset_after": 8517,
+      "offset_before": 5260
+    },
+    {
+      "after": "        if (java_compiled['source_before'] != manifest['files']\n                or java_compiled['source_after'] != manifest['files']\n                or java_compiled['production_inputs'] != manifest['production_inputs']\n                or java_compiled['source_tree_sha256'] != TREE\n                or compiled['toolchain_before'] != compiled['toolchain_after']):\n            raise ValueError('Both complete119 compiler source/toolchain closures required')\n        original_stages = compiled['stages']; copied_stages = ready['actual_full_builder_stages']\n        if len(original_stages) != 6 or len(copied_stages) != 6:\n            raise ValueError('Every original full-builder stage required')\n        for original, copied in zip(original_stages, copied_stages):\n            if any(original[k] != copied[k] for k in ('name', 'argv', 'exit_code')):\n                raise ValueError('Actual original compiler stage identity differs')\n            for kind in ('stdout', 'stderr'):\n                proof = copied[kind]\n                if proof['original'] != original[kind] or proof['full_bytes_equal'] is not True:\n                    raise ValueError('Original full compiler stream reference differs')\n                actual = proof['actual']\n                if (actual['bytes'], actual['sha256']) != (original[kind]['bytes'], original[kind]['sha256']):\n                    raise ValueError('Both whole stream identities required')\n                read(actual['path'], (actual['bytes'], actual['sha256']))\n        for row in inventory['dex']:\n            original = row['file']; members = [v for v in ready['actual_dex'] if v['sha256'] == original['sha256']]\n            if len(members) != 1 or members[0]['bytes'] != original['bytes'] or members[0]['class_count'] != len(row['classes']):\n                raise ValueError('Original DEX definitions and full decoded-byte join required')\n",
+      "before": "",
+      "offset_after": 9659,
+      "offset_before": 6402
+    },
+    {
+      "after": "                raise ValueError('Exactly 1263 actual production classes, zero host entry or overlay members required')\n",
+      "before": "                raise ValueError('Exactly 1248 actual production classes, zero host entry or overlay members required')\n",
+      "offset_after": 11756,
+      "offset_before": 6613
+    },
+    {
+      "after": "        if len(production) != 900 or len({row['path'] for row in production}) != 900:\n            raise ValueError('Complete unique production900 source inputs required')\n",
+      "before": "        if len(production) != 897 or len({row['path'] for row in production}) != 897:\n            raise ValueError('Complete unique production897 source inputs required')\n",
+      "offset_after": 12603,
+      "offset_before": 7460
+    },
+    {
+      "after": "            'source_root': str(self.source), 'production_inputs_count': 900,\n            'candidate_version': 119, 'complete_production_classes': 1263, 'host_entry_classes': 0,\n",
+      "before": "            'source_root': str(self.source), 'production_inputs_count': 897,\n            'candidate_version': 118, 'complete_production_classes': 1248, 'host_entry_classes': 0,\n",
+      "offset_after": 13483,
+      "offset_before": 8340
+    },
+    {
+      "after": "            'schema': 'hepta.current119.actual-sdk-host-dependency.v1',\n            'candidate_version': 119, 'complete_sdk_production_classes': 1263,\n",
+      "before": "            'schema': 'hepta.current118.actual-sdk-host-dependency.v1',\n            'candidate_version': 118, 'complete_sdk_production_classes': 1248,\n",
+      "offset_after": 16020,
+      "offset_before": 10877
+    },
+    {
+      "after": "            'classpath_order': 'Original explicit fixture/classes/JSON first; complete production-only SDK119 and separately pinned AOSP JSON fallback last.',\n            'boundary': 'The current114/current111 entry filenames are compatibility labels. Original fixture scope and assertions are retained. Added production classes are actual SDK119 bytes with zero host entry classes. This host run is not Android execution or phone qualification.',\n",
+      "before": "            'classpath_order': 'Original explicit fixture/classes/JSON first; complete production-only SDK118 and separately pinned AOSP JSON fallback last.',\n            'boundary': 'The current114/current111 entry filenames are compatibility labels. Original fixture scope and assertions are retained. Added production classes are actual SDK118 bytes with zero host entry classes. This host run is not Android execution or phone qualification.',\n",
+      "offset_after": 16709,
+      "offset_before": 11566
+    }
+  ],
+  "whole_original_restored": true
+}

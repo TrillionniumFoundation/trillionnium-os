@@ -1,0 +1,523 @@
+{
+  "acceptance": {
+    "bytes": 3290,
+    "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/FINAL119-HOST-ACCEPTANCE.json",
+    "sha256": "0c35bfce1fcbeb6612e3104e92e529eaaa037aeb5cc211558d377f7b32ab249a"
+  },
+  "actual_185_commands_passed": 185,
+  "actual_corrected_outer_job": "1a23d3095b8-e37d-63f6",
+  "actual_original_validator_statements_passed": 397,
+  "canonical185_pass_claimed": false,
+  "file_count": 84,
+  "files": [
+    {
+      "bytes": 9260,
+      "member": "source/tests/current116-fixture-closure/initial_child.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/current116-fixture-closure/initial_child.py",
+      "sha256": "19179d84f8da76d8be73351e683e822d65c74c2f551254bb8679581c174be96f"
+    },
+    {
+      "bytes": 46002,
+      "member": "source/tests/exact-admission/prepare_fixture.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/exact-admission/prepare_fixture.py",
+      "sha256": "2990d3cc8a16b1134f9c9dd21599b2b2b06f43499eea61f20cc85165dfafdfe4"
+    },
+    {
+      "bytes": 38663,
+      "member": "source/tests/gemma4-visual/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/gemma4-visual/run_host.py",
+      "sha256": "9ce7e2e4cef9b99fd2577cf02a1f52346070fb10f186bf08950906acbfbfc1fd"
+    },
+    {
+      "bytes": 10067,
+      "member": "source/tests/native-app/legacy-boundary/prepare_search_pure.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-app/legacy-boundary/prepare_search_pure.py",
+      "sha256": "13c7c198ceb847dc4a9c90f2daa3a793b28be48560c6a77780f8c2beb87e8901"
+    },
+    {
+      "bytes": 68133,
+      "member": "source/tests/native-calendar-final-input/run_action_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-calendar-final-input/run_action_host.py",
+      "sha256": "781a93856a56c2f936491818ea41e0c767f518921f8500e3036ea9752c539a5d"
+    },
+    {
+      "bytes": 8351,
+      "member": "source/tests/native-ctrip-form-history-evidence/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-ctrip-form-history-evidence/run_host.py",
+      "sha256": "4a423060707308822a7aee6f6f9c4421cf22e33bf6812e9bedafe97c04a03a82"
+    },
+    {
+      "bytes": 137149,
+      "member": "source/tests/native-ctrip-form-observation/run_observer_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-ctrip-form-observation/run_observer_host.py",
+      "sha256": "ad0375cac136c0c37447df9f23fcf03fa9266efcf610bb5d9a6732e46bb53f37"
+    },
+    {
+      "bytes": 3620,
+      "member": "source/tests/native-ctrip-form-observation/run_phone_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-ctrip-form-observation/run_phone_host.py",
+      "sha256": "5a9b6e6060ad3edb73e5fe269626a091f813daf046cffd153428cd0e5ebc02d3"
+    },
+    {
+      "bytes": 4279,
+      "member": "source/tests/native-ctrip-form-observation/run_pure_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-ctrip-form-observation/run_pure_host.py",
+      "sha256": "6abb44b5849f9d6a07d6970dcbfa6b887955815b3599e2892e4608b7cf2680c8"
+    },
+    {
+      "bytes": 4862,
+      "member": "source/tests/native-ctrip-home-observation/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-ctrip-home-observation/run_host.py",
+      "sha256": "b7887b754f77139074cfcc2a8312916d90dc25ea987b83f291770b96bc4ef47c"
+    },
+    {
+      "bytes": 48542,
+      "member": "source/tests/native-ctrip-post-effect-read/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-ctrip-post-effect-read/run_host.py",
+      "sha256": "4a00d4b78370e9bf8e26b0db985e5a6d3f83c38c9c6c4184489878194a14e692"
+    },
+    {
+      "bytes": 14847,
+      "member": "source/tests/native-form-history-actions/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-form-history-actions/run_host.py",
+      "sha256": "83c0d6f58ec24f199b944e9346b01250763688d6fadbc507fa6a273ddc6f1490"
+    },
+    {
+      "bytes": 4675,
+      "member": "source/tests/native-xiaomi-home-observation/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-xiaomi-home-observation/run_host.py",
+      "sha256": "daf959e55d9ca9657d4bfbc0c551d4a86a4c7cbb10b2797e763d500e0f5e0e12"
+    },
+    {
+      "bytes": 3640,
+      "member": "source/tests/native-xiaomi-home-observation/run_phone_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-xiaomi-home-observation/run_phone_host.py",
+      "sha256": "12cbc44c7b40b08c8895339492b7df96889337f954fe7ca4dee006f5bd8b6520"
+    },
+    {
+      "bytes": 15049,
+      "member": "source/tests/native-xiaomi-initial-census-diagnostics/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-xiaomi-initial-census-diagnostics/run_host.py",
+      "sha256": "44b3d8f161c40f7c8dc7d12ae82f26181e6704d7ebd4ef4789e1b01ba8930d40"
+    },
+    {
+      "bytes": 16124,
+      "member": "source/tests/native-xiaomi-ordinary-preview/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/native-xiaomi-ordinary-preview/run_host.py",
+      "sha256": "75b4b1261744f6ae2f77d7798b10fc2cf13a4bedb769ff89d87ce6666fe82003"
+    },
+    {
+      "bytes": 132645,
+      "member": "source/tests/observation-diagnostics/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/observation-diagnostics/run_host.py",
+      "sha256": "7d03ff9068a81227a8c9bff0de21530848f9accf2d901a2ec12b0f9b1ab5e46b"
+    },
+    {
+      "bytes": 12360,
+      "member": "source/tests/observation-pipeline/run_host_tests.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/observation-pipeline/run_host_tests.py",
+      "sha256": "bc8c0c1be0b4823affbc3b984f94b60e8139069167316629dcd6368fc3ec16fb"
+    },
+    {
+      "bytes": 13415,
+      "member": "source/tests/profile-permission-ui/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/profile-permission-ui/run_host.py",
+      "sha256": "9f25fb6034bc4e25b1fed21f789e80f9609170d2f06ee7c606c9cab6e99947d8"
+    },
+    {
+      "bytes": 83687,
+      "member": "source/tests/qualification-scope/prepare_fixture.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/qualification-scope/prepare_fixture.py",
+      "sha256": "f1116ba82044ab62589370ef7f543e5a090f814d48baf8d5cb2862042866acbd"
+    },
+    {
+      "bytes": 20842,
+      "member": "source/tests/source089-qualification/ui_current090.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/source089-qualification/ui_current090.py",
+      "sha256": "2b9995500fa67a49666b5e73767228a0c190911790ea3ab255d4b06e62afc1df"
+    },
+    {
+      "bytes": 20400,
+      "member": "source/tests/xiaomi-vl-auto/run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tests/xiaomi-vl-auto/run_host.py",
+      "sha256": "58334ec393e4f2ea3fe87630079e39a05cdf12f5e6c4a54613b50ece6ce1f410"
+    },
+    {
+      "bytes": 8863,
+      "member": "source/tools/current114_mobi_component.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/current114_mobi_component.py",
+      "sha256": "06565771ffd01ee54f5d20747ff819afa59470c1debd06d1495c988615781efc"
+    },
+    {
+      "bytes": 135778,
+      "member": "source/tools/current114_provenance.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/current114_provenance.py",
+      "sha256": "0104edc20ec12f5d44abe89bf63f207f8cbbf371e2f22678993a23a18bf86065"
+    },
+    {
+      "bytes": 17244,
+      "member": "source/tools/current114_sdk.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/current114_sdk.py",
+      "sha256": "c17d5613829773575a41310ca02ea6b5696749e8ecf2aea8daf0f58c442313f4"
+    },
+    {
+      "bytes": 15919,
+      "member": "source/tools/current115_host_provenance.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/current115_host_provenance.py",
+      "sha256": "9404b12e0defe777b3818acbed437492574e44fe23493b3ff5cb0455d902c378"
+    },
+    {
+      "bytes": 37454,
+      "member": "source/tools/host_gate083.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/host_gate083.py",
+      "sha256": "9e79be58d1526ac366a0b40d9c89eaa26bca3aad69afbeeee244311dcba1bbf7"
+    },
+    {
+      "bytes": 66289,
+      "member": "source/tools/host_gate085.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/host_gate085.py",
+      "sha256": "3a1e5f93efbf4eb6777742de743203bace6b60c7ab830984fd1eaaeecd6802ac"
+    },
+    {
+      "bytes": 89387,
+      "member": "source/tools/host_gate086.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/host_gate086.py",
+      "sha256": "737bd73f72d0c4c3b81e56344c68876b08e678568a9c4f2a81d60eb82fa529b8"
+    },
+    {
+      "bytes": 25150,
+      "member": "source/tools/host_gate087.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/host_gate087.py",
+      "sha256": "405edd36637729e95aef8a407c6a975267cbce86ddcf8d77e73986425cafdd88"
+    },
+    {
+      "bytes": 71700,
+      "member": "source/tools/phone076_checks.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/phone076_checks.py",
+      "sha256": "a35ace70a2133371e3478b64c6246fb87ad7a0382510ca06c4ec74d9bdeb5b41"
+    },
+    {
+      "bytes": 12174,
+      "member": "source/tools/private_write_timing_checks.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/overlay-r3/tools/private_write_timing_checks.py",
+      "sha256": "7b62750808b86e6cc89fb5db59ad7f468a2263c924ed3dcddd2463774cf7f999"
+    },
+    {
+      "bytes": 13206,
+      "member": "author/build_hostfix119_r3.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/author/build_hostfix119_r3.py",
+      "sha256": "5f723c8336da06547b9469e952ef680e726e67ecab8bcf61956113d3d87161c0"
+    },
+    {
+      "bytes": 20867,
+      "member": "author/prepare119_host185_r3.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/author/prepare119_host185_r3.py",
+      "sha256": "fc1983674eb7f0d0a5609c8fc5f5b28c983f87a70aa06194c39ee6eb687fc8a4"
+    },
+    {
+      "bytes": 11597,
+      "member": "author/run119_full185_r3.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/author/run119_full185_r3.py",
+      "sha256": "30ec4d7eaaffac3d6a6eb851b7fb2c7c77395220660368bb3f7bcf325597250e"
+    },
+    {
+      "bytes": 5930,
+      "member": "author/focus119_ordinary_lifetime_r3.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/author/focus119_ordinary_lifetime_r3.py",
+      "sha256": "3ab023319fbc56782f6608b5b1dc68d3cad473191ff523c6b247b6b63178a930"
+    },
+    {
+      "bytes": 6467,
+      "member": "author/focus119_ordinary_lifetime_r3b.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/author/focus119_ordinary_lifetime_r3b.py",
+      "sha256": "e2a9faa9a0fcf3bdbe3700a6f6c658e403535f17a4d7ff045abf08e34a7c10e2"
+    },
+    {
+      "bytes": 18579,
+      "member": "reference118/original185_collector.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/reference118/original185_collector.py",
+      "sha256": "9e7566da7bcebf63f5f216c299e99a5bc24eb5910c1b86287862bce54d910e02"
+    },
+    {
+      "bytes": 13345,
+      "member": "reference118/ordinary_preview_run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/reference118/ordinary_preview_run_host.py",
+      "sha256": "81b0e97fa850d7d001a05b43634fade35ef4efc8526dfebea363f3939fdbc5ec"
+    },
+    {
+      "bytes": 46694,
+      "member": "reference118/posteffect_run_host.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/reference118/posteffect_run_host.py",
+      "sha256": "de69ad4a5a440f8a353a849aaaa8489016aeb8977c9589b45b6d98bf7c359462"
+    },
+    {
+      "bytes": 25150,
+      "member": "reference118/host_gate087.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/reference118/host_gate087.py",
+      "sha256": "42ee99cd209da29ea8b108ae3600f08a7c5d8b16111659f4d5211d2aaf4d5476"
+    },
+    {
+      "bytes": 34705,
+      "member": "reference118/DetailScrollHostTest.java",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/reference118/DetailScrollHostTest.java",
+      "sha256": "a3b394ffffd0b06a0ef0181dcbb9c588c22f49e745e846d8c9b44b46b6392e1d"
+    },
+    {
+      "bytes": 11076,
+      "member": "reference118/OrdinaryPreviewHostTest.java",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/reference118/OrdinaryPreviewHostTest.java",
+      "sha256": "32d69fb9895b10f93239509acc86a5ec197c659991a5217a4678f1522c221060"
+    },
+    {
+      "bytes": 42887,
+      "member": "SOURCE119-TO118.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/SOURCE119-TO118.json",
+      "sha256": "e8cd4b23b8c18d242ac55193e53ab4f31ed918a53d613db83a7e7baf0de41721"
+    },
+    {
+      "bytes": 51437,
+      "member": "INITIAL-HOST-QUALIFICATION-CHANGES.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/INITIAL-HOST-QUALIFICATION-CHANGES.json",
+      "sha256": "fb98d0de75800ee40bd0fa15483576035d4600c8364501b140c18162d385cfc0"
+    },
+    {
+      "bytes": 24329,
+      "member": "SDK119-ADAPTER-DERIVATION.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/SDK119-ADAPTER-DERIVATION.json",
+      "sha256": "c503fc02f88da5fb0e7f8a2fbe677c9372ca8a97a7fd78623feb5d713b56469c"
+    },
+    {
+      "bytes": 9659,
+      "member": "HOSTFIX119-R2-DELTA.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/HOSTFIX119-R2-DELTA.json",
+      "sha256": "9b644518c3e5795d1149d103247a4584bb6b2eb0b9103d3592a89896013c4163"
+    },
+    {
+      "bytes": 16885,
+      "member": "HOSTFIX119-R2-COMPLETE-DELTA.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/HOSTFIX119-R2-COMPLETE-DELTA.json",
+      "sha256": "53fe7af93071e5096a27652a469bbedb9ecb24b4db2d5950f850a21639830738"
+    },
+    {
+      "bytes": 20854,
+      "member": "HOSTFIX119-R3-DELTA.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/HOSTFIX119-R3-DELTA.json",
+      "sha256": "6c6cfaa29cb4fa177c54bf25330a2411b76febef7dae2d0d3b72fdfda74d6011"
+    },
+    {
+      "bytes": 1220,
+      "member": "generated-r3/LIFETIME-FIXTURE.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/generated-r3/LIFETIME-FIXTURE.json",
+      "sha256": "d390588f992f44b3440c0131223680fd4ab68e25b98747dee21403ca51c2d142"
+    },
+    {
+      "bytes": 978,
+      "member": "evidence/r3/PREPARE-RESULT.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/r3/PREPARE-RESULT.json",
+      "sha256": "7d439c614054b13052ab788dbbecaf3a6fc994e6054d695ab6c729c7d55d5327"
+    },
+    {
+      "bytes": 2663,
+      "member": "evidence/r3/COLLECTOR119-BINDINGS.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/r3/COLLECTOR119-BINDINGS.json",
+      "sha256": "6295476897c655e988df35f28ae3bb444b5354d516ca0b641bcdcee3b618ef5d"
+    },
+    {
+      "bytes": 4806,
+      "member": "evidence/r2-final/outer.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/r2-final/outer.json",
+      "sha256": "83d054d27d3775ba24c5b0c10761b3cbedc50f2de1b212cdf393841df0a05098"
+    },
+    {
+      "bytes": 154848,
+      "member": "evidence/r2-final/inner.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/r2-final/inner.json",
+      "sha256": "99d02a10e88427064c40e566b49bf61050a59a4c4426514c416f538dc0a25909"
+    },
+    {
+      "bytes": 2176,
+      "member": "RESUME119-R3.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/RESUME119-R3.json",
+      "sha256": "3a5db9723799c82b85bd5c07281b5159ae5c9cf97108d50c134d3866c9231dbc"
+    },
+    {
+      "bytes": 3178,
+      "member": "outer-replay-r1/CHANGES.diff",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r1/CHANGES.diff",
+      "sha256": "0dccb2188bde4d5395eb4abf57577a86eb2ed6f29de4d3635998843b26a76608"
+    },
+    {
+      "bytes": 4915,
+      "member": "outer-replay-r1/PATCH.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r1/PATCH.json",
+      "sha256": "014cc1adc8835da9f85358ed761461ef4d67082293e364763d86d9e91b1f21bf"
+    },
+    {
+      "bytes": 937,
+      "member": "outer-replay-r1/SOURCE-MANIFEST.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r1/SOURCE-MANIFEST.json",
+      "sha256": "eed096c0b57fee305f19b4f7b981a264b79e04b9391a8d802375de6e616d26a2"
+    },
+    {
+      "bytes": 3372,
+      "member": "outer-replay-r1/author/launch_readonly_outer119.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r1/author/launch_readonly_outer119.py",
+      "sha256": "7e603e348712be3b12ef371b14f14db2574753e8220ea8aef2a6dcbee7bf391f"
+    },
+    {
+      "bytes": 24216,
+      "member": "outer-replay-r1/author/replay_outer119.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r1/author/replay_outer119.py",
+      "sha256": "a29b927b25e9712581b19dbc73429dca94e8092f9db5ef7f237793e5114009be"
+    },
+    {
+      "bytes": 91771,
+      "member": "outer-replay-r1/host_gate086.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r1/host_gate086.py",
+      "sha256": "ee83b93be88e48a7f3be2540e071d2ae00aae9f141a402588a7f21c71a1c9403"
+    },
+    {
+      "bytes": 3178,
+      "member": "outer-replay-r2/CHANGES.diff",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r2/CHANGES.diff",
+      "sha256": "0dccb2188bde4d5395eb4abf57577a86eb2ed6f29de4d3635998843b26a76608"
+    },
+    {
+      "bytes": 38322,
+      "member": "outer-replay-r2/LINK-OBSERVATIONS.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r2/LINK-OBSERVATIONS.json",
+      "sha256": "fa7b1179b5f982df7fcb8ceca9c070c5763443ccc0a21df65b9aa0abbf868874"
+    },
+    {
+      "bytes": 4915,
+      "member": "outer-replay-r2/PATCH.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r2/PATCH.json",
+      "sha256": "014cc1adc8835da9f85358ed761461ef4d67082293e364763d86d9e91b1f21bf"
+    },
+    {
+      "bytes": 5760,
+      "member": "outer-replay-r2/REPLAY-DERIVATION.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r2/REPLAY-DERIVATION.json",
+      "sha256": "1ba5f72b9f5636fe39d3a87d7c05e18e49a32b7d7a7e7bb048e9005217297714"
+    },
+    {
+      "bytes": 1418,
+      "member": "outer-replay-r2/SOURCE-MANIFEST.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r2/SOURCE-MANIFEST.json",
+      "sha256": "07c551af776062156aff52dcc9eb1d930131f44d8f63327bc46bceb51ecd378f"
+    },
+    {
+      "bytes": 5845,
+      "member": "outer-replay-r2/author/archival_inventory119.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r2/author/archival_inventory119.py",
+      "sha256": "93d6d659fda8a655a9f2d14ff7a0d1a0fd414597c37f3444bfe0e8785348ced6"
+    },
+    {
+      "bytes": 3444,
+      "member": "outer-replay-r2/author/launch_readonly_outer119.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r2/author/launch_readonly_outer119.py",
+      "sha256": "952c603e005b6b07baca49898b39881032e116b716ffa5361453a4c3a13c5e28"
+    },
+    {
+      "bytes": 26285,
+      "member": "outer-replay-r2/author/replay_outer119.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r2/author/replay_outer119.py",
+      "sha256": "67a9da4fa8fe08c887660781d4574079b60b16fedf6e504e94bc33d02589956d"
+    },
+    {
+      "bytes": 91771,
+      "member": "outer-replay-r2/host_gate086.py",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/outer-replay-r2/host_gate086.py",
+      "sha256": "ee83b93be88e48a7f3be2540e071d2ae00aae9f141a402588a7f21c71a1c9403"
+    },
+    {
+      "bytes": 271539,
+      "member": "evidence/r3-final/inner.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/r3-final/inner.json",
+      "sha256": "bab7028653f736f50b8ef3daf00ca3163a830c05d773be32be577625aad9e7a2"
+    },
+    {
+      "bytes": 2740,
+      "member": "evidence/r3-final/outer.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/r3-final/outer.json",
+      "sha256": "414bdd5743be664cb02e0e34af39c3761293a74956c39e08551d5a33669ef187"
+    },
+    {
+      "bytes": 1097,
+      "member": "evidence/outer-replay-r1/outer.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r1/outer.json",
+      "sha256": "1f7aa63f52413b779780b45d35d59329368a26d18dd5a65bbc7956f89b26dea2"
+    },
+    {
+      "bytes": 997,
+      "member": "evidence/outer-replay-r1/stderr.log",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r1/stderr.log",
+      "sha256": "5b8ba52c7bb67bc2be84753c4b2e5aad97e5accbfe19d92b4e12ee68f4cab726"
+    },
+    {
+      "bytes": 63020,
+      "member": "evidence/outer-replay-r2/AST-INVERSE.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r2/AST-INVERSE.json",
+      "sha256": "f1243fed1d07536e8f7645a38ccac64dde54ece3ed0edce45d52ef4bf0c35862"
+    },
+    {
+      "bytes": 3683,
+      "member": "evidence/outer-replay-r2/DOCKER-REQUEST.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r2/DOCKER-REQUEST.json",
+      "sha256": "486409ae621f6366b2f6bda5f8171e05e1d3a219853d04c48aab1e2a2aaff168"
+    },
+    {
+      "bytes": 13253,
+      "member": "evidence/outer-replay-r2/inner.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r2/inner.json",
+      "sha256": "528d6c0b574763041b06cdbbd0c660fcd8b4985e5a61947b43fe580288dbd1c8"
+    },
+    {
+      "bytes": 1328,
+      "member": "evidence/outer-replay-r2/outer.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r2/outer.json",
+      "sha256": "26d55e9cde568452d6228213609373b3db279348de5060711dc0eacbe24841a6"
+    },
+    {
+      "bytes": 0,
+      "member": "evidence/outer-replay-r2/stderr.log",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 405,
+      "member": "evidence/outer-replay-r2/stdout.log",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/evidence/outer-replay-r2/stdout.log",
+      "sha256": "9757e4c55794034a8f6382947860d020c81405ff880e63bb68931c8d8ad0160f"
+    },
+    {
+      "bytes": 2737,
+      "member": "INSTALLER119-REVIEW-r1.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/INSTALLER119-REVIEW-r1.json",
+      "sha256": "3f048527e06d724d3627101dd632cdb94a227d7f310b969ae59a374f6cd79725"
+    },
+    {
+      "bytes": 1990,
+      "member": "INSTALLER119-REVIEW-r2.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/INSTALLER119-REVIEW-r2.json",
+      "sha256": "da620557fdade7e8c917ba77ac2d87fe2776bd348533138d2b5a496557c49f45"
+    },
+    {
+      "bytes": 1630,
+      "member": "INSTALLER119-REVIEW-r3.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/INSTALLER119-REVIEW-r3.json",
+      "sha256": "72b8db351f853ec64dbbcc2ec7bb620ad0dc6220dac306c91297de88477936f9"
+    },
+    {
+      "bytes": 3290,
+      "member": "FINAL119-HOST-ACCEPTANCE.json",
+      "path": "/workspace/scratch/e57dd0181fd1/razr_review/integrated119_host_regression/FINAL119-HOST-ACCEPTANCE.json",
+      "sha256": "0c35bfce1fcbeb6612e3104e92e529eaaa037aeb5cc211558d377f7b32ab249a"
+    }
+  ],
+  "full_HOST_regression_passed": true,
+  "original_failure_evidence_preserved": true,
+  "phone_operations": 0,
+  "production_source_changed": false,
+  "schema": "hepta.current119.host-regression-publication.v2"
+}
