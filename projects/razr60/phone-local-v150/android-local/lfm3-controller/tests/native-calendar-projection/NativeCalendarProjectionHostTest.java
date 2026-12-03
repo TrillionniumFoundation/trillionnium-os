@@ -82,11 +82,24 @@ public final class NativeCalendarProjectionHostTest {
         NativeCalendarDateProtocol p=new NativeCalendarDateProtocol(e);
         p.propose(gridRaw(e,1),NativeCalendarDateProtocolHostTest.id(),START+1000,START+9000,START+30000);return p;
     }
+    // Explicit synthetic ink makes each of the 42 graph-derived cells nonuniform.
+    // It encodes no number, month, target slot or model result. Uniform blank
+    // pixels are no longer a legal positive fixture for a nonzero transcription.
+    static byte[] syntheticCellInk(byte[] source)throws Exception{
+        BufferedImage image=ImageIO.read(new java.io.ByteArrayInputStream(source));
+        for(int row=0;row<6;row++)for(int column=0;column<7;column++){
+            int x=50+(1124*column)/7+30,y=300+row*250+70;
+            for(int dy=0;dy<7;dy++){image.setRGB(x,y+dy,Color.BLACK.getRGB());image.setRGB(x+1,y+dy,Color.WHITE.getRGB());}
+        }
+        ByteArrayOutputStream encoded=new ByteArrayOutputStream();
+        if(!ImageIO.write(image,"png",encoded))throw new IOException("synthetic cell ink encoding failed");
+        return encoded.toByteArray();
+    }
     public static void main(String[] args)throws Exception{
         out=Paths.get(args[0]);work=Paths.get(args[1]);Files.createDirectory(work);
         NativeCalendarDateProtocolHostTest.work=work;NativeCalendarDateProtocolHostTest.output=out;
-        NativeCalendarDateProtocolHostTest.PNG=NativeCalendarDateProtocolHostTest.png(false);
-        NativeCalendarDateProtocolHostTest.OTHER=NativeCalendarDateProtocolHostTest.png(true);
+        NativeCalendarDateProtocolHostTest.PNG=syntheticCellInk(NativeCalendarDateProtocolHostTest.png(false));
+        NativeCalendarDateProtocolHostTest.OTHER=syntheticCellInk(NativeCalendarDateProtocolHostTest.png(true));
         one("actual_platform_codec_lossless_crop_and_unchanged_original",()->{
             Scenario s=new Scenario();byte[] before=Files.readAllBytes(s.spec.image);NativeCalendarDateEnvelope e=s.source();
             check(e.image==s.spec.current&&e.modelImage()!=e.image,"original and model frames remain distinct");

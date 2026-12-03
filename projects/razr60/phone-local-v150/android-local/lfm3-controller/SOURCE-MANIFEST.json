@@ -11861,9 +11861,9 @@
       "sha256": "654ddf665ba1ac437b7db8f2af6c042ef2e367b481dfa652205ebc7c3e150eb0"
     },
     {
-      "bytes": 21230,
+      "bytes": 22143,
       "path": "tests/native-calendar-projection/NativeCalendarProjectionHostTest.java",
-      "sha256": "c1386d8ae07a3b934a28dd37dcd326d63ad4ea9bd0320ea3cc591db619430b77"
+      "sha256": "c24c1c63984ee549f6068cd27efe11bc58af4f19e036593bb8e9a197b5175e78"
     },
     {
       "bytes": 1858,
@@ -20316,6 +20316,41 @@
   "public_vlm_profile": "public-source-build-v1",
   "same_apk_build_identity_claimed": false,
   "schema": "hepta.local-source.v3",
+  "test_only_followup": {
+    "actual_focused_test": {
+      "exit_code": 0,
+      "result_bytes": 980813,
+      "result_sha256": "e05d2f1469e4821f7d19ee95621aa033a4afa7c027dc4c33703b5e4afe5bc114",
+      "stderr_bytes": 0,
+      "stdout_bytes": 307,
+      "stdout_sha256": "a7635ed8b27c9c46af2d433af7d0ad7dc7f5247f81ea70b6ee82901ca16eac27"
+    },
+    "all_995_production_inputs_unchanged": true,
+    "change": "Add nonuniform synthetic black/white ink to 42 calendar grid cells; encode no digit, month, target or model result.",
+    "changed_test": {
+      "after": {
+        "bytes": 22143,
+        "sha256": "c24c1c63984ee549f6068cd27efe11bc58af4f19e036593bb8e9a197b5175e78"
+      },
+      "before": {
+        "bytes": 21230,
+        "sha256": "c1386d8ae07a3b934a28dd37dcd326d63ad4ea9bd0320ea3cc591db619430b77"
+      },
+      "path": "tests/native-calendar-projection/NativeCalendarProjectionHostTest.java"
+    },
+    "full_public185_suite_pass_claimed": false,
+    "original_20_cases_and_assertions_preserved": true,
+    "private_host_sdk_bridges_or_phone_originals_added": false,
+    "production_recompile_or_apk_reassembly_performed": false,
+    "qualified_assembly_completion_sha256": "bb1eba45a0e2a5aba64c03426c108e495040cf71be0cb02f5ffa9e65f81e5f04",
+    "qualified_build_source": {
+      "bytes": 854829,
+      "commit": "9245a9971877e6f5d6d8e82283a02d8b225d2272",
+      "path": "SOURCE-MANIFEST.json",
+      "sha256": "29c1ac1e91aa63a546aa586fa65af062daa5bf84167bb0c22124ad8df11ec297"
+    },
+    "schema": "hepta.public114.test-only-followup.v1"
+  },
   "version_code": 114,
   "version_name": "0.114.0"
 }
