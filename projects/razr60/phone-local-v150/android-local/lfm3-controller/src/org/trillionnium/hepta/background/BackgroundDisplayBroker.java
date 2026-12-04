@@ -189,6 +189,11 @@ public final class BackgroundDisplayBroker {
         } catch (Throwable error) {
             exit = 70;
             String code = code(error);
+            // Preserve an outer/startup failure before finally retires the lease.
+            // Fixed diagnostic labels are not a request or an execution capability.
+            if (broker != null) try {
+                broker.publicPolicyFailures.recordOperation("broker_main", "UNKNOWN", code, error, SystemClock.elapsedRealtime());
+            } catch (Throwable ignored) { /* The original failure and cleanup remain decisive. */ }
             try { System.err.println(new JSONObject().put("schema", "hepta.background-broker-terminal.v1")
                 .put("error", code).put("state", broker == null ? "INITIAL" : broker.state)); }
             catch (Throwable ignored) { System.err.println("background_broker_failed"); }
@@ -278,7 +283,7 @@ public final class BackgroundDisplayBroker {
         frameworkReady = true;
         Thread locks = new Thread(() -> {
             while (serve && !closing.get()) {
-                try { requireUnlocked(); Thread.sleep(100); }
+                try { requireUnlocked(true); Thread.sleep(100); }
                 catch (Throwable error) {
                     // requireUnlocked may have entered just before the ordinary close retired
                     // the wake lock. Its late result cannot cut the close reader off mid-frame.
@@ -1288,11 +1293,19 @@ public final class BackgroundDisplayBroker {
         }catch(Throwable ignored){/* A diagnostic failure cannot change the original input result or exception. */}
     }
 
-    private void requireUnlocked() throws BrokerProtocol.Refusal {
+    private void requireUnlocked() throws BrokerProtocol.Refusal {requireUnlocked(false);}
+
+    private void requireUnlocked(boolean continuousMonitor) throws BrokerProtocol.Refusal {
         if(config.publicOwnGroupScope!=null){
             if(publicAdmissionRetired.get())throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_RETIRED");
             PublicPolicyFailureAudit.Phase phase=PublicPolicyFailureAudit.Phase.FRAMEWORK_SELECTION;
+            ProfileTaskPolicy.MonitorRead monitorRead=null;
             try{
+                if(continuousMonitor&&config.profileTarget!=null){
+                    long previousCheck=lastUnlockedCheck;
+                    monitorRead=new ProfileTaskPolicy.MonitorRead(
+                            SystemClock.elapsedRealtime(),previousCheck,expires,requestDeadline,frameworkReady);
+                }
                 PublicOwnGroupFramework framework=publicOwnGroupFramework;
                 if(framework==null)throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_FRAMEWORK_UNAVAILABLE");
                 if(publicOwnGroupDisplayReady){
@@ -1317,18 +1330,32 @@ public final class BackgroundDisplayBroker {
                 if(taskFence!=null&&displayId>1){
                     phase=PublicPolicyFailureAudit.Phase.TASK_LOCATION_CENSUS;
                     PublicOwnGroupTaskFence.Census locations=BackgroundTaskOrganizer.publicTaskLocations(activityTasks);
-                    if(taskFence.needsTargetIdentity(locations))taskFence.observe(profileTargetSnapshot(),displayId,SystemClock.elapsedRealtime());
-                    else taskFence.observe(locations,displayId,SystemClock.elapsedRealtime());
+                    if(taskFence.needsTargetIdentity(locations)){
+                        ProfileTaskPolicy.Snapshot target=monitorRead==null?profileTargetSnapshot():
+                                ProfileTaskPlatform.targetSnapshot(activityTasks,config.profileTarget,monitorRead::deadline);
+                        long observed=SystemClock.elapsedRealtime();
+                        if(monitorRead!=null)monitorRead.requireFresh(observed,expires,requestDeadline,closing.get());
+                        taskFence.observe(target,displayId,observed);
+                    }else{
+                        long observed=SystemClock.elapsedRealtime();
+                        if(monitorRead!=null)monitorRead.requireFresh(observed,expires,requestDeadline,closing.get());
+                        taskFence.observe(locations,displayId,observed);
+                    }
                 }
                 if(publicNotesCustody!=null&&publicNotesReader!=null){
                     phase=PublicPolicyFailureAudit.Phase.NOTES_FRAME_AND_CUSTODY;
                     publicNotesReader.observe(publicNotesCustody);
                 }
-                lastUnlockedCheck=SystemClock.elapsedRealtime();return;
+                long checked=SystemClock.elapsedRealtime();
+                if(monitorRead!=null)monitorRead.requireFresh(checked,expires,requestDeadline,closing.get());
+                lastUnlockedCheck=checked;return;
             }catch(BrokerProtocol.Refusal refusal){throw refusal;}
             catch(Exception unavailable){
                 // Best-effort diagnostics cannot mask the original fail-closed refusal.
-                try{publicPolicyFailures.record(phase,unavailable,SystemClock.elapsedRealtime());}
+                try{
+                    if(continuousMonitor)publicPolicyFailures.record(phase,unavailable,SystemClock.elapsedRealtime(),monitorRead);
+                    else publicPolicyFailures.record(phase,unavailable,SystemClock.elapsedRealtime());
+                }
                 catch(Throwable diagnosticUnavailable){/* Original policy outcome is unchanged. */}
                 if(publicNotesCustody!=null)publicNotesReadFailures.runtime(unavailable,SystemClock.elapsedRealtime());
                 throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_POLICY_UNAVAILABLE");
@@ -2006,7 +2033,7 @@ public final class BackgroundDisplayBroker {
                         ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
                         PublicProfileRecentHistory.Snapshot actual=publicProfileHistory.currentDormantHistory()
                                 ?PublicProfileRecentHistory.currentTargetHistory(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime)
-                                :PublicProfileRecentHistory.absence(raw,config.profileTarget);
+                                :PublicProfileRecentHistory.currentAbsence(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime);
                         long now=SystemClock.elapsedRealtime();
                         if(first==null){first=actual;initial=now;}else first.requireSame(actual,(now-initial)/1000+2);
                     }
@@ -2603,6 +2630,20 @@ public final class BackgroundDisplayBroker {
         // A fixed allow-list taken from the already compiled production classes.
         // A source location is diagnostic data, never a task, permission or input capability.
         private static final String[] SOURCE_METHODS = {
+            "org.trillionnium.hepta.background.ProfileOwnedTask$PublicRecentHistory|requiresCurrentRead|",
+            "org.trillionnium.hepta.background.ProfileTargetForeground|activities|component|foreignDormant|foreignIdentity|foreignPhysical|identity|matchesName|need|number|pkg|scope|targetText|",
+            "org.trillionnium.hepta.background.ProfileTargetForeground$Activity|<init>|key|",
+            "org.trillionnium.hepta.background.ProfileTargetForeground$Scope|<init>|exempts|identity|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments|finish|n|need|one|optional|parse|recorded|replay|required|resolve|resolveCurrent|uid|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments$Census|<init>|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments$Fragment|<init>|data|parent|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments$Proof|<init>|activities|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments$Read|<init>|evidence|require|",
+            "org.trillionnium.hepta.background.ProfileTaskPolicy$Snapshot|forCurrentTargetPhysical|readPhysicalActivities|withPhysicalActivityReader|",
+            "org.trillionnium.hepta.background.PublicDormantRecentRead|claim|close|evidence|finish|physicalScope|read|readPhysical|requireCensus|requireDormant|requireFresh|requireScopeLiveRow|",
+            "org.trillionnium.hepta.background.PublicProfileRecentHistory|absence|canonical|currentAbsence|currentTargetHistory|fragmentNumber|need|replayAbsence|requireSameEvidence|requireSameRecoveryEvidence|",
+            "org.trillionnium.hepta.background.PublicProfileRecentHistory$Baseline|currentDormantHistory|observe|observeCurrentParsed|observeHistory|requireCurrentTargetAbsent|requiresCurrentRead|",
+            "org.trillionnium.hepta.background.PublicProfileRecentHistory$Snapshot|<init>|evidence|requireForeign|sameProtectedHistory|",
             "org.trillionnium.hepta.background.BackgroundDisplayBroker$1|<init>|acquire|held|read|release|",
             "org.trillionnium.hepta.background.BackgroundDisplayBroker$2|<init>|detach|prepare|",
             "org.trillionnium.hepta.background.BackgroundDisplayBroker$3|<init>|awaitAbsent|lambda$requireState$0|releaseOriginalHandle|requireState|",
@@ -2747,6 +2788,21 @@ public final class BackgroundDisplayBroker {
             row.put("cause_class",className(cause));
             row.put("reflection_wrapper_count",wrappers);
             row.put("category",category(cause));
+            first=java.util.Collections.unmodifiableMap(row);
+        }
+        /** Typed monitor diagnostics only; no exception message or raw task body. */
+        synchronized void record(Phase phase,Exception error,long now,ProfileTaskPolicy.MonitorRead monitor){
+            if(first!=null)return;
+            record(phase,error,now);
+            java.util.Map<String,Object> row=new java.util.LinkedHashMap<String,Object>(first);
+            Throwable cause=error;int wrappers=0;
+            while(cause instanceof InvocationTargetException&&wrappers++<8){
+                Throwable next=((InvocationTargetException)cause).getTargetException();
+                if(next==null||next==cause)break;cause=next;
+            }
+            String typed=cause instanceof ProfileTaskPolicy.Refusal?((ProfileTaskPolicy.Refusal)cause).code:null;
+            row.put("profile_refusal_code",typed!=null&&typed.matches("PROFILE_[A-Z0-9_]{1,96}")?typed:null);
+            row.put("monitor_read",monitor==null?null:monitor.evidence());
             first=java.util.Collections.unmodifiableMap(row);
         }
         synchronized java.util.Map<String,Object> evidence(){

@@ -176,18 +176,22 @@ final class PublicOwnGroupPhysicalReader {
         if(android.os.Build.VERSION.SDK_INT!=36||request==null)throw new IOException("PUBLIC_AUDIT_PHYSICAL_PLATFORM_UNSUPPORTED");
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> before=displayFacts(displays);
         Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
-        String activities=dump(am,new String[]{"-a","activities"},deadline);
-        String windows=dump(windowManager,new String[]{"-a","displays"},deadline);
-        String recents=dump(am,new String[]{"-a","recents"},deadline);
+        final long readStarted=SystemClock.elapsedRealtime();
+        final long fixedDeadline=Math.min(request.deadline,deadline.getAsLong());
+        final LongSupplier bounded=()->Math.min(fixedDeadline,deadline.getAsLong());
+        String activities=dump(am,new String[]{"-a","activities"},bounded);
+        String windows=dump(windowManager,new String[]{"-a","displays"},bounded);
+        String recents=dump(am,new String[]{"-a","recents"},bounded);
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))
             throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
         if(request.retainedLive==null){request.requireRecordedRecentsAbsent(recents);
-            PublicProfileRecentHistory.absence(recents,request.target);}
+            PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,request.target,
+                    readStarted,bounded.getAsLong(),SystemClock::elapsedRealtime);}
         else{request.retainedLive.requireTarget(request.target);
             PublicProfileRecentHistory.retainedRecoveryEvidence(recents,request.retainedLive,SystemClock.elapsedRealtime());}
         Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,request.target,request.retainedLive);
-        if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
+        if(SystemClock.elapsedRealtime()>=bounded.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
         return result;
     }
     /** A live broker-held owner token brackets the complete, unchanged raw

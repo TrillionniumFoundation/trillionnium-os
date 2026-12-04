@@ -173,7 +173,8 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
                     integer(row,"numActivities"),bool(row,"visible"),component(field(row,"baseActivity")),
                     component(field(row,"topActivity")),(int[])ids,(int[])users,(String[])names,geometry));
         }
-        return new ProfileTaskPolicy.Snapshot(out);
+        return new ProfileTaskPolicy.Snapshot(out).withPhysicalActivityReader(
+                deadline->profileActivities(()->deadline));
     }
 
     /** Complete task locations for the observational public-scope fence only.
@@ -312,6 +313,36 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
         if(reader.isAlive()){pipe[0].close();throw new IOException("PROFILE_RECENTS_DEADLINE");}
         if(failure.get()!=null)throw new IOException("PROFILE_RECENTS_READ_FAILED",failure.get());
         if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PROFILE_RECENTS_DEADLINE");
+        return StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes.toByteArray())).toString();
+    }
+
+    /** Same bounded original Binder reader; no task/VD/input capability. */
+    static String profileActivities(LongSupplier deadline)throws Exception{
+        Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
+        if(!(am instanceof IInterface))throw new IOException("PROFILE_ACTIVITIES_SERVICE_UNAVAILABLE");
+        final IBinder binder=((IInterface)am).asBinder();
+        if(binder==null)throw new IOException("PROFILE_ACTIVITIES_SERVICE_UNAVAILABLE");
+        final ParcelFileDescriptor[] pipe=ParcelFileDescriptor.createPipe();
+        final ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+        final AtomicReference<Throwable> failure=new AtomicReference<Throwable>();
+        Thread reader=new Thread(()->{
+            try(ParcelFileDescriptor.AutoCloseInputStream in=new ParcelFileDescriptor.AutoCloseInputStream(pipe[0])){
+                byte[] buffer=new byte[8192];int n;
+                while((n=in.read(buffer))!=-1){
+                    if(bytes.size()+n>BackgroundOwnedSingleTask.MAX_DUMP_BYTES)throw new IOException("PROFILE_ACTIVITIES_SIZE");
+                    bytes.write(buffer,0,n);
+                }
+            }catch(Throwable error){failure.set(error);}
+        },"HeptaProfileActivities");
+        reader.setDaemon(true);reader.start();
+        try{binder.dump(pipe[1].getFileDescriptor(),new String[]{"-a","activities"});}
+        finally{pipe[1].close();}
+        long remaining=deadline.getAsLong()-SystemClock.elapsedRealtime();
+        if(remaining>0)reader.join(remaining);
+        if(reader.isAlive()){pipe[0].close();throw new IOException("PROFILE_ACTIVITIES_DEADLINE");}
+        if(failure.get()!=null)throw new IOException("PROFILE_ACTIVITIES_READ_FAILED",failure.get());
+        if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PROFILE_ACTIVITIES_DEADLINE");
         return StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
                 .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes.toByteArray())).toString();
     }

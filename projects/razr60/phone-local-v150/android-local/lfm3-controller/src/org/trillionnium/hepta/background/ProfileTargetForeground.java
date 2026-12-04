@@ -35,6 +35,10 @@ final class ProfileTargetForeground {
     }
     static List<Activity> activities(PublicOwnGroupPhysicalFence.RecentRecord row){
         String value=row.activityRecords;need(value!=null&&value.startsWith("[")&&value.endsWith("]"),"TARGET_FOREGROUND_ACTIVITY_LIST");
+        if(value.contains("TaskFragment")){
+            need(row.fragmentProof!=null,"TARGET_FOREGROUND_FRAGMENT_PROOF_REQUIRED");
+            return row.fragmentProof.activities(row);
+        }
         String body=value.substring(1,value.length()-1);List<Activity> out=new ArrayList<Activity>();Set<String> tokens=new HashSet<String>();
         if(body.isEmpty())return Collections.unmodifiableList(out);
         int position=0;Matcher scan=ACTIVITY.matcher(body);
