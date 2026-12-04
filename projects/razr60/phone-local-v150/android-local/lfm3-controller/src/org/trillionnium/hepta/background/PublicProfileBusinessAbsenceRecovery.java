@@ -198,6 +198,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
         public final boolean retainedModelDoneCleanupFailure;
         private final boolean closingResponseHistory;
         private final RetainedPreparationPresentationOrigin preparationPresentationOrigin;
+        private final RetainedPreparationPermissionExitOrigin preparationPermissionExitOrigin;
         public final Integer historicalBrokerExitCode;
         private final Map<String,byte[]> originals;
         private final String taskPrefix,modelPrefix;
@@ -275,8 +276,15 @@ public final class PublicProfileBusinessAbsenceRecovery {
             // Keep the old valid-leaf contract intact. This distinct historical
             // kind still requires every original-file/owner/clock check below;
             // its serialized identity grants no task or display capability.
-            preparationPresentationOrigin=retainedBeforeNativeSession
-                    &&Boolean.FALSE.equals(bootstrap.getJSONObject("last_broker_response").getJSONObject("profile_last_leaf_validation").get("valid"))
+            boolean invalidPreparation=retainedBeforeNativeSession
+                    &&Boolean.FALSE.equals(bootstrap.getJSONObject("last_broker_response").getJSONObject("profile_last_leaf_validation").get("valid"));
+            boolean permissionExit=invalidPreparation&&"PREPARE_STATE_PHYSICAL_FENCE".equals(
+                    bootstrap.getJSONObject("last_broker_response").getJSONObject("operation_failure_diagnostics")
+                            .getJSONObject("first_failure").get("phase"));
+            preparationPermissionExitOrigin=permissionExit
+                    ?RetainedPreparationPermissionExitOrigin.bind(retainedBusinessTerminal(output),bootstrap.getJSONObject("last_broker_response"),
+                            m.liveOnly,target,generation,displayId,created,expires,started):null;
+            preparationPresentationOrigin=invalidPreparation&&!permissionExit
                     ?RetainedPreparationPresentationOrigin.bind(retainedBusinessTerminal(output),bootstrap.getJSONObject("last_broker_response"),
                             m.liveOnly,target,generation,displayId,created,expires,started):null;
             JSONObject owned=retainedBeforeNativeSession?retainedPreparationOrigin(bootstrap,cleanup,output):retainedBeforeFirstModel?retainedOrigin(bootstrap,cleanup,output):retainedAfterBusiness?retainedBusinessOrigin(bootstrap,cleanup,output):postBusinessOrigin(bootstrap,cleanup,output);ownedRootTaskId=(int)number(owned,"root_task_id");ownedLeafTaskId=(int)number(owned,"leaf_task_id");ownedLeafTaskToken=string(owned,"leaf_task_token");
@@ -529,7 +537,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
                     &&created<=number(read,"observed_started_elapsed_ms")&&number(read,"observed_started_elapsed_ms")<=number(read,"observed_ended_elapsed_ms")
                     &&number(read,"observed_ended_elapsed_ms")<expires,"PREPARATION_PRIOR_APP_READBACK");
             yes(read,"valid","root_rpc_registered");no(read,"serialization_grants_authority");
-            JSONObject end=terminal.getJSONObject("profile_cleanup");
+            JSONObject end=returnedCleanupFieldView(terminal.getJSONObject("profile_cleanup"));
             keys(end,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid","cleanup_known",
                     "live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","owned_tasks","public_foreign_recent_history","recents_absence_scope");
             need("hepta.profile-task-cleanup.v1".equals(string(end,"schema"))&&generation.equals(string(end,"generation"))
@@ -544,8 +552,9 @@ public final class PublicProfileBusinessAbsenceRecovery {
             need(root>0&&root<=Integer.MAX_VALUE&&leaf>0&&leaf<=Integer.MAX_VALUE&&root!=leaf&&ProfileIdentity.uuid(token)
                     &&number(owned,"user_id")==target.profile.userId&&number(owned,"user_serial")==target.profile.serial
                     &&number(owned,"full_uid")==target.fullUid,"PREPARATION_OWNED_IDENTITY");no(owned,"live_absent","recents_absent");
-            if(preparationPresentationOrigin==null)requireHistoricalLeaf(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
-            else preparationPresentationOrigin.requireBound(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
+            if(preparationPermissionExitOrigin!=null)preparationPermissionExitOrigin.requireBound(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
+            else if(preparationPresentationOrigin!=null)preparationPresentationOrigin.requireBound(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
+            else requireHistoricalLeaf(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
             JSONObject history=end.getJSONObject("public_foreign_recent_history");
             need(concurrentHistory(history)&&target.sha256.equals(string(history,"target_sha256"))
                     &&"nonphysical_and_unresolved_recents".equals(string(history,"history_preservation_scope"))
@@ -641,6 +650,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             JSONObject detach=terminal.getJSONObject("public_surface_detach");
             yes(detach,"admission_irrevocably_retired","worker_finished");no(detach,"provides_task_or_display_cleanup_proof","allows_input_or_model_resumption");
             need("API_RETURNED_UNVERIFIED".equals(string(detach,"state")),"RETAINED_SURFACE_NOT_PROOF");
+            begin=returnedCleanupFieldView(begin);end=returnedCleanupFieldView(end);
             need("hepta.profile-task-cleanup.v1".equals(string(begin,"schema"))&&generation.equals(string(begin,"generation"))
                     &&number(begin,"display_id")==displayId&&target.sha256.equals(string(begin,"target_sha256"))
                     &&number(begin,"user_id")==target.profile.userId&&number(begin,"user_serial")==target.profile.serial&&number(begin,"full_uid")==target.fullUid
@@ -1062,6 +1072,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
          * Original bytes and the complete close/terminal comparison retain it; no
          * diagnostic flag is used as cleanup, mutation, or current absence authority. */
         private static JSONObject releasedCleanupFieldView(JSONObject value)throws Exception{
+            value=returnedCleanupFieldView(value);
             if(!value.has("normal_cleanup_phase"))return value;
             JSONObject phase=value.getJSONObject("normal_cleanup_phase");
             keys(phase,"schema","original_task_reads_deadline_elapsed_ms","bounded_convergence_deadline_elapsed_ms",
@@ -1081,6 +1092,65 @@ public final class PublicProfileBusinessAbsenceRecovery {
                 need(number(phase,key)>=-1,"BUSINESS_RELEASED_PHASE_CLOCK");
             return without(value,"normal_cleanup_phase");
         }
+        /** A diagnostic from the live non-normal retirement owner. Validate its
+         * complete vocabulary before projecting it out of legacy custody fields.
+         * A recorded return can be late or have a failed clock check; it never
+         * supplies removal, current-absence, or recovery authority. */
+        public static JSONObject returnedCleanupFieldView(JSONObject value)throws Exception{
+            if(!value.has("returned_leaf_retirement_read"))return value;
+            need(!value.has("normal_cleanup_phase"),"BUSINESS_RETURNED_LEAF_PHASE_CONFLICT");
+            JSONObject read=value.getJSONObject("returned_leaf_retirement_read");
+            keys(read,"schema","original_deadline_elapsed_ms","started_elapsed_ms",
+                    "leaf_effect_entered_elapsed_ms","leaf_effect_returned_elapsed_ms","leaf_call_return_observed",
+                    "last_sample_started_elapsed_ms","discarded_sample_count","last_discarded_reason","last_stage",
+                    "failure_code","failure_exception_class","maximum_census_age_ms","deadline_extended",
+                    "business_admission_restored","serialized_evidence_is_authority");
+            need("hepta.profile-returned-leaf-retirement-read.v1".equals(string(read,"schema"))
+                    &&number(read,"maximum_census_age_ms")==1500
+                    &&read.get("leaf_call_return_observed") instanceof Boolean,"BUSINESS_RETURNED_LEAF_SHAPE");
+            no(read,"deadline_extended","business_admission_restored","serialized_evidence_is_authority");
+            long deadline=number(read,"original_deadline_elapsed_ms"),began=number(read,"started_elapsed_ms");
+            long entered=number(read,"leaf_effect_entered_elapsed_ms"),returned=number(read,"leaf_effect_returned_elapsed_ms");
+            long sample=number(read,"last_sample_started_elapsed_ms"),count=number(read,"discarded_sample_count");
+            need(deadline>0&&began>0&&(entered==-1||entered>0)&&(returned==-1||returned>0)
+                    &&(sample==-1||sample>0)&&count>=0&&count<=Integer.MAX_VALUE,
+                    "BUSINESS_RETURNED_LEAF_CLOCK_OR_COUNT");
+            need(read.getBoolean("leaf_call_return_observed")== (returned>=0),"BUSINESS_RETURNED_LEAF_RETURN_FLAG");
+            Object reason=read.get("last_discarded_reason"),failure=read.get("failure_code"),type=read.get("failure_exception_class");
+            need(count==0?reason==JSONObject.NULL
+                    :"same_owned_empty_taskinfo".equals(reason)||"global_leaf_precedes_empty_children".equals(reason),
+                    "BUSINESS_RETURNED_LEAF_DISCARD_REASON");
+            if(failure==JSONObject.NULL)need(type==JSONObject.NULL,"BUSINESS_RETURNED_LEAF_FAILURE_CLASS");
+            else{
+                need("PROFILE_POLICY_REFUSAL".equals(failure)||"OTHER_RETIREMENT_EXCEPTION".equals(failure),
+                        "BUSINESS_RETURNED_LEAF_FAILURE_CODE");
+                need(type instanceof String&&((String)type).length()>0&&((String)type).length()<=160
+                        &&((String)type).matches("[A-Za-z_$][A-Za-z0-9_.$]*"),"BUSINESS_RETURNED_LEAF_FAILURE_CLASS");
+                if("PROFILE_POLICY_REFUSAL".equals(failure))need(
+                        "org.trillionnium.hepta.background.ProfileTaskPolicy$Refusal".equals(type),
+                        "BUSINESS_RETURNED_LEAF_FAILURE_CLASS");
+            }
+            String stage=string(read,"last_stage");
+            if("leaf_remove_not_entered".equals(stage)){
+                need(entered==-1&&returned==-1&&sample==-1&&count==0,"BUSINESS_RETURNED_LEAF_STAGE");
+            }else{
+                need(entered>=began&&entered<deadline,"BUSINESS_RETURNED_LEAF_ENTERED_CLOCK");
+                if("leaf_remove_call_entered".equals(stage)){
+                    need(returned==-1&&sample==-1&&count==0,"BUSINESS_RETURNED_LEAF_STAGE");
+                }else if("leaf_remove_call_returned".equals(stage)){
+                    need(returned>0&&sample==-1&&count==0,"BUSINESS_RETURNED_LEAF_STAGE");
+                    if(returned<entered||returned>=deadline)need("PROFILE_POLICY_REFUSAL".equals(failure),
+                            "BUSINESS_RETURNED_LEAF_FAILED_RETURN_CLOCK");
+                }else{
+                    need("retirement_census_started".equals(stage)||"returned_leaf_sample_discarded".equals(stage),
+                            "BUSINESS_RETURNED_LEAF_STAGE");
+                    need(returned>=entered&&returned<deadline&&sample>=returned&&sample<deadline,
+                            "BUSINESS_RETURNED_LEAF_SAMPLE_CLOCK");
+                    if("returned_leaf_sample_discarded".equals(stage))need(count>0,"BUSINESS_RETURNED_LEAF_STAGE");
+                }
+            }
+            return without(value,"returned_leaf_retirement_read");
+        }
         private JSONObject businessOrigin(JSONObject bootstrap,JSONObject cleanup,byte[] output)throws Exception{
             JSONObject terminal=object(output);
             need("hepta.background-broker-terminal.v1".equals(string(terminal,"schema"))&&generation.equals(string(terminal,"generation"))&&number(terminal,"display_id")==displayId
@@ -1092,7 +1162,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             JSONObject first=bootstrap.getJSONObject("last_broker_response"),last=cleanup.getJSONObject("last_broker_response");
             requireHistoricalResponse(first,bootstrap.getJSONObject("app_display_readback"));requireHistoricalResponse(last,cleanup.getJSONObject("app_display_readback"));
             need(number(bootstrap.getJSONObject("app_display_readback"),"observed_ended_elapsed_ms")<=number(cleanup.getJSONObject("app_display_readback"),"observed_ended_elapsed_ms"),"BUSINESS_RESPONSE_CLOCK");
-            JSONObject cleaned=terminal.getJSONObject("profile_cleanup"),history=cleaned.getJSONObject("public_foreign_recent_history");
+            JSONObject cleaned=returnedCleanupFieldView(terminal.getJSONObject("profile_cleanup")),history=cleaned.getJSONObject("public_foreign_recent_history");
             boolean concurrent=concurrentHistory(history);
             String historyScope=historicalScope(history);
             keys(cleaned,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid","cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","owned_tasks","public_foreign_recent_history","recents_absence_scope");
@@ -1108,7 +1178,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             yes(task,"live_absent","recents_absent");requireHistoricalLeaf(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
             requireHistoricalHistory(history,root,leaf,true);
             for(JSONObject response:new JSONObject[]{first,last}){
-                JSONObject previous=response.getJSONObject("profile_cleanup");JSONArray rows=previous.getJSONArray("owned_tasks");
+                JSONObject previous=returnedCleanupFieldView(response.getJSONObject("profile_cleanup"));JSONArray rows=previous.getJSONArray("owned_tasks");
                 need(rows.length()==1&&same(without(previous,"cleanup_known","live_tasks_absent","recents_tasks_absent","owned_tasks","public_foreign_recent_history"),
                         without(cleaned,"cleanup_known","live_tasks_absent","recents_tasks_absent","owned_tasks","public_foreign_recent_history")),"BUSINESS_CUSTODY_TRANSITION");
                 no(previous,"cleanup_known","live_tasks_absent","recents_tasks_absent");JSONObject old=rows.getJSONObject(0);
@@ -1498,7 +1568,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
                 .put("user_id",target.profile.userId).put("user_serial",target.profile.serial).put("full_uid",target.fullUid)
                 .put("target_sha256",target.sha256).put("public_scope_sha256",publicScope.sha256)
                 .put("serialized_identity_grants_mutation_authority",false);
-            if(preparationPresentationOrigin!=null)identity.put("preparation_origin",preparationPresentationOrigin.evidence());
+            if(preparationPermissionExitOrigin!=null)identity.put("preparation_origin",preparationPermissionExitOrigin.evidence());
+            else if(preparationPresentationOrigin!=null)identity.put("preparation_origin",preparationPresentationOrigin.evidence());
             return identity;}
         public void requireRecordedLiveAbsent(ProfileTaskPolicy.Snapshot live)throws Exception{
             if(!postlaunch)return;
@@ -1516,8 +1587,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
         }
         public void requireFence(long now,int boot)throws Exception{need(boot==requestBoot&&boot==oldBoot&&now>=started&&now<deadline&&now>expires+EXPIRY_GRACE_MS,"BUSINESS_BOOT_TTL_OR_DEADLINE");}
         public byte[] original(String relative)throws Exception{byte[] b=originals.get(relative);need(b!=null,"BUSINESS_INPUT_MISSING");return b.clone();}
-        public String proofSchema(){return manifest.liveOnly?retainedLive.proofSchema():preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.PROOF_SCHEMA:SCHEMA;}
-        public String source(){return manifest.liveOnly?retainedLive.source():preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.SOURCE:retainedBeforeNativeSession?"fresh_public_profile_absence_after_failed_preparation_without_native_session":retainedBeforeFirstModel?"fresh_public_profile_absence_after_unconfirmed_pre_model_close":retainedModelDoneCleanupFailure?RETAINED_MODEL_DONE_SOURCE:retainedAfterBusiness?RETAINED_BUSINESS_SOURCE:SOURCE;}
+        public String proofSchema(){return manifest.liveOnly?retainedLive.proofSchema():preparationPermissionExitOrigin!=null?RetainedPreparationPermissionExitOrigin.PROOF_SCHEMA:preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.PROOF_SCHEMA:SCHEMA;}
+        public String source(){return manifest.liveOnly?retainedLive.source():preparationPermissionExitOrigin!=null?RetainedPreparationPermissionExitOrigin.SOURCE:preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.SOURCE:retainedBeforeNativeSession?"fresh_public_profile_absence_after_failed_preparation_without_native_session":retainedBeforeFirstModel?"fresh_public_profile_absence_after_unconfirmed_pre_model_close":retainedModelDoneCleanupFailure?RETAINED_MODEL_DONE_SOURCE:retainedAfterBusiness?RETAINED_BUSINESS_SOURCE:SOURCE;}
         public boolean retainedCurrentAbsenceRequired(){return retainedBeforeFirstModel||retainedAfterBusiness;}
         public boolean hasRetainedHistoryRecord(){return retainedBeforeNativeSession||retainedAfterBusiness;}
         public JSONObject originalHistoryRefusal()throws Exception{

@@ -18,6 +18,8 @@ final class NativeActionSnapshotCheck {
     static final String CTRIP="ctrip.android.view", XIAOMI="com.xiaomi.shop";
     static final String OPEN="open_flight_form", YEAR="inspect_departure_year", QUERY="query_observed_form", SEARCH="open_search", SEARCH_ICON="open_search_icon", SET_QUERY="set_product_query", SUBMIT_QUERY="submit_product_query";
     static final String PREVIEW_SKU="preview_open_sku";
+    static final String PREVIEW_VARIANT="preview_select_requested_variant",PREVIEW_QUANTITY="preview_set_quantity_one",PREVIEW_CONFIRM="preview_open_confirmation";
+    static boolean orderPreviewPurpose(String purpose){return PREVIEW_VARIANT.equals(purpose)||PREVIEW_QUANTITY.equals(purpose)||PREVIEW_CONFIRM.equals(purpose);}
     static final String CITY_DEPARTURE="diagnose_ctrip_departure_city",CITY_ARRIVAL="diagnose_ctrip_arrival_city";
     static boolean cityProbePurpose(String purpose){return CITY_DEPARTURE.equals(purpose)||CITY_ARRIVAL.equals(purpose);}
     private static boolean ctripFormPurpose(String purpose){return YEAR.equals(purpose)||QUERY.equals(purpose)||cityProbePurpose(purpose);}
@@ -66,9 +68,10 @@ final class NativeActionSnapshotCheck {
         Intent(String purpose,String pkg,String path,String label,String refSha256,String run,String node,
                String actionSha,String historySha,Map<String,Object> identity,long started,long deadline,String productQuery){
             need(Arrays.asList(OPEN,YEAR,QUERY,SEARCH,SEARCH_ICON,CITY_DEPARTURE,CITY_ARRIVAL).contains(purpose)
-                    ||(SET_QUERY.equals(purpose)||SUBMIT_QUERY.equals(purpose)||PREVIEW_SKU.equals(purpose))&&XIAOMI.equals(pkg),"unsupported purpose");
-            need(((SEARCH.equals(purpose)||SEARCH_ICON.equals(purpose)||SET_QUERY.equals(purpose)||SUBMIT_QUERY.equals(purpose)||PREVIEW_SKU.equals(purpose))?XIAOMI:CTRIP).equals(pkg),"purpose/package mismatch");
-            need(SUBMIT_QUERY.equals(purpose)?"AX3000T".equalsIgnoreCase(productQuery)&&historySha==null:productQuery==null,"original supported product literal required");
+                    ||(SET_QUERY.equals(purpose)||SUBMIT_QUERY.equals(purpose)||PREVIEW_SKU.equals(purpose)||orderPreviewPurpose(purpose))&&XIAOMI.equals(pkg),"unsupported purpose");
+            need(((SEARCH.equals(purpose)||SEARCH_ICON.equals(purpose)||SET_QUERY.equals(purpose)||SUBMIT_QUERY.equals(purpose)||PREVIEW_SKU.equals(purpose)||orderPreviewPurpose(purpose))?XIAOMI:CTRIP).equals(pkg),"purpose/package mismatch");
+            need(SUBMIT_QUERY.equals(purpose)?"AX3000T".equalsIgnoreCase(productQuery)&&historySha==null:
+                    PREVIEW_QUANTITY.equals(purpose)?"1".equals(productQuery):productQuery==null,"original supported literal required");
             need(path(path)&&label!=null&&label.length()<=4096&&sha(refSha256)&&id(run)&&node!=null&&node.matches("n[0-9]{1,4}")&&sha(actionSha),"original action identity");
             need(identity!=null&&(identity.keySet().equals(IDENTITY)||identity.keySet().equals(PROFILE_AUTHORITY)),"exact authority identity");
             profileIdentity(identity);
@@ -77,6 +80,10 @@ final class NativeActionSnapshotCheck {
                     "original managed city diagnostic offer history required");
             need(!PREVIEW_SKU.equals(purpose)||sha(historySha)&&identity.keySet().equals(PROFILE_AUTHORITY),
                     "original managed selector history required");
+            need(!orderPreviewPurpose(purpose)||sha(historySha)&&identity.keySet().equals(PROFILE_AUTHORITY)
+                    &&Integer.valueOf(10).equals(identity.get("profile_user_id"))
+                    &&Long.valueOf(10).equals(identity.get("profile_user_serial")),
+                    "original qualified same-managed-instance order-preview offer history required");
             need(started>=0&&deadline>started&&deadline-started<=8000,"original action deadline");
             this.purpose=purpose;this.pkg=pkg;this.path=path;this.label=label;this.refSha256=refSha256;this.run=run;this.node=node;
             this.actionSha=actionSha;this.historySha=historySha;this.productQuery=productQuery;
@@ -107,6 +114,7 @@ final class NativeActionSnapshotCheck {
         return Boolean.TRUE.equals(n.v.get("enabled"));
     }
     static Node previewScrollContainer(Map<String,Node> rows){
+        if(previewTradeInLayout(rows))return previewTradeInScrollContainer(rows);
         Node scroll=rows.get("0/0"),hint=rows.get("0/0/15"),entry=rows.get("0/0/16"),
                 model=rows.get("0/0/16/0"),units=rows.get("0/0/16/1");
         if(!previewNeutral(scroll)||!scroll.usable()||!"android.widget.ScrollView".equals(scroll.cls)
@@ -129,6 +137,7 @@ final class NativeActionSnapshotCheck {
         return scroll;
     }
     static Node previewVisibleSelector(Map<String,Node> rows){
+        if(previewTradeInLayout(rows))return previewTradeInVisibleSelector(rows);
         Node scroll=previewScrollContainer(rows);if(scroll==null)return null;
         Node hint=rows.get("0/0/15"),entry=rows.get("0/0/16");
         if(!hint.usable()||!entry.click()||entry.label==null||entry.label.isEmpty()
@@ -136,6 +145,80 @@ final class NativeActionSnapshotCheck {
                 ||!hint.within(scroll)||!entry.within(scroll)||hint.bounds.get(2)>entry.bounds.get(0)
                 ||!hint.bounds.get(1).equals(entry.bounds.get(1))||!hint.bounds.get(3).equals(entry.bounds.get(3)))return null;
         for(String p:Arrays.asList("0/0/16/0","0/0/16/1")){
+            Node n=rows.get(p);
+            if(!n.usable()||!n.within(entry)||!n.bounds.get(1).equals(entry.bounds.get(1))
+                    ||!n.bounds.get(3).equals(entry.bounds.get(3)))return null;
+        }
+        return entry;
+    }
+    /** The second observed detail layout has its own raw structural identity.
+     * Offscreen text is only a navigation constraint, never a retained selector,
+     * selected-SKU fact, quantity proof, price, NodeRef or dispatch permit. */
+    private static boolean previewTradeInLayout(Map<String,Node> rows){
+        if(rows==null||rows.size()!=109)return false;
+        Node root=rows.get("0"),scroll=rows.get("0/0");
+        if(root==null||root.children!=12||!"android.widget.FrameLayout".equals(root.cls)
+                ||!XIAOMI.equals(root.pkg)||scroll==null||scroll.children!=26)return false;
+        if(!previewTradeInRole(rows.get("0/0/6"),"android.widget.TextView","android.widget.ScrollView",0,false,"Xiaomi路由器AX3000T"))return false;
+        String[] labels={"一站式换新，省心更贴心","享上门服务","以旧换新更超值"};
+        for(int i=0;i<labels.length;i++)
+            if(!previewTradeInRole(rows.get("0/0/"+(14+i)),"android.widget.TextView","android.widget.ScrollView",0,false,labels[i]))return false;
+        if(!previewTradeInRole(rows.get("0/0/17"),"android.view.ViewGroup","android.widget.ScrollView",1,true,"")
+                ||!previewTradeInRole(rows.get("0/0/17/0"),"android.widget.TextView","android.view.ViewGroup",0,false,"立即换新")
+                ||!previewTradeInRole(rows.get("0/0/18"),"android.view.ViewGroup","android.widget.ScrollView",3,true,""))return false;
+        String[] activity={"活动","分期免息","最高享3期免息，低至49.67元/期"};
+        for(int i=0;i<activity.length;i++)
+            if(!previewTradeInRole(rows.get("0/0/18/"+i),"android.widget.TextView","android.view.ViewGroup",0,false,activity[i]))return false;
+        for(Node node:rows.values()){
+            if(!XIAOMI.equals(node.pkg)||!root.v.get("window_id").equals(node.v.get("window_id")))return false;
+            for(int i=0;i<node.children;i++)if(!rows.containsKey(node.path+"/"+i))return false;
+            if(!"0".equals(node.path)){
+                Node parent=rows.get(parent(node.path));
+                if(parent==null||!parent.cls.equals(node.parent)||Integer.parseInt(node.path.substring(node.path.lastIndexOf('/')+1))>=parent.children)return false;
+            }
+        }
+        return true;
+    }
+    private static boolean previewTradeInRole(Node n,String cls,String parent,int children,boolean clickable,String text){
+        return previewNeutral(n)&&cls.equals(n.cls)&&parent.equals(n.parent)&&n.children==children&&text.equals(n.text)
+                &&Boolean.valueOf(clickable).equals(n.v.get("clickable"))
+                &&Boolean.valueOf(clickable).equals(n.v.get("action_click"))&&!b(n.v,"scrollable");
+    }
+    static String previewSelectorEntryPath(Map<String,Node> rows){
+        return previewTradeInLayout(rows)?"0/0/20":"0/0/16";
+    }
+
+    private static Node previewTradeInScrollContainer(Map<String,Node> rows){
+        if(!previewTradeInLayout(rows))return null;
+        Node scroll=rows.get("0/0"),hint=rows.get("0/0/19"),entry=rows.get("0/0/20"),
+                model=rows.get("0/0/20/0"),units=rows.get("0/0/20/1");
+        if(!previewNeutral(scroll)||!scroll.usable()||!"android.widget.ScrollView".equals(scroll.cls)
+                ||!"android.widget.FrameLayout".equals(scroll.parent)||!scroll.text.isEmpty()||!"".equals(scroll.label)
+                ||!Boolean.TRUE.equals(scroll.v.get("scrollable"))||!Boolean.FALSE.equals(scroll.v.get("clickable"))
+                ||!Boolean.FALSE.equals(scroll.v.get("action_click")))return null;
+        if(!previewNeutral(hint)||!"android.widget.TextView".equals(hint.cls)||!"android.widget.ScrollView".equals(hint.parent)
+                ||hint.children!=0||!"已选".equals(hint.text)||!Boolean.FALSE.equals(hint.v.get("clickable"))
+                ||!Boolean.FALSE.equals(hint.v.get("action_click"))||!Boolean.FALSE.equals(hint.v.get("scrollable")))return null;
+        if(!previewNeutral(entry)||!"android.view.ViewGroup".equals(entry.cls)||!"android.widget.ScrollView".equals(entry.parent)
+                ||entry.children!=2||!entry.text.isEmpty()||!Boolean.TRUE.equals(entry.v.get("clickable"))
+                ||!Boolean.TRUE.equals(entry.v.get("action_click"))||!Boolean.FALSE.equals(entry.v.get("scrollable")))return null;
+        for(Node n:Arrays.asList(model,units)){
+            if(!previewNeutral(n)||!"android.widget.TextView".equals(n.cls)||!"android.view.ViewGroup".equals(n.parent)
+                    ||n.children!=0||!Boolean.FALSE.equals(n.v.get("clickable"))||!Boolean.FALSE.equals(n.v.get("action_click"))
+                    ||!Boolean.FALSE.equals(n.v.get("scrollable")))return null;
+        }
+        // These are the literal recorded selector children, not a selected-SKU or quantity proof.
+        if(!"Xiaomi路由器AX3000T".equals(model.text.trim())||!"X1".equals(units.text.trim()))return null;
+        return scroll;
+    }
+    private static Node previewTradeInVisibleSelector(Map<String,Node> rows){
+        Node scroll=previewTradeInScrollContainer(rows);if(scroll==null)return null;
+        Node hint=rows.get("0/0/19"),entry=rows.get("0/0/20");
+        if(!hint.usable()||!entry.click()||entry.label==null||entry.label.isEmpty()
+                ||!sha((String)entry.v.get("ref_signature_sha256"))
+                ||!hint.within(scroll)||!entry.within(scroll)||hint.bounds.get(2)>entry.bounds.get(0)
+                ||!hint.bounds.get(1).equals(entry.bounds.get(1))||!hint.bounds.get(3).equals(entry.bounds.get(3)))return null;
+        for(String p:Arrays.asList("0/0/20/0","0/0/20/1")){
             Node n=rows.get(p);
             if(!n.usable()||!n.within(entry)||!n.bounds.get(1).equals(entry.bounds.get(1))
                     ||!n.bounds.get(3).equals(entry.bounds.get(3)))return null;
@@ -159,9 +242,47 @@ final class NativeActionSnapshotCheck {
         out.put("original_action_sha256",in.actionSha);out.put("original_observation_id",in.identity.get("origin_observation_id"));
         out.put("before_snapshot_sha256",old.sha);out.put("fresh_snapshot_sha256",fresh.sha);
         out.put("semantic_sha256",hash(canonical(a.v)));out.put("protected_subtrees",Collections.singletonList("0"));
-        out.put("checked_ancestors",Arrays.asList("0","0/0","0/0/16"));out.put("variable_branch_anchors",Collections.emptyList());
+        out.put("checked_ancestors",Arrays.asList("0","0/0",a.path));out.put("variable_branch_anchors",Collections.emptyList());
         out.put("changed_paths",Collections.emptyList());out.put("changed_paths_truncated",false);
         out.put("query_history_binding_sha256",in.historySha);out.put("query_history_proved_by_comparator",false);
+        out.put("grants_dispatch",false);out.put("provider_frame_constructed",false);out.put("session_observed_called",false);
+        out.put("live_node_chain_window_and_one_effect_recheck_required",true);out.put("business_verified",false);
+        return freeze(out);
+    }
+    /** Only equality/currentness for a separately qualified original private
+     * Session offer. It does not recognize a SKU page or certify that a button
+     * reaches confirmation. No changed node or unrelated branch is tolerated.
+     * The Service still checks the original NodeRef, actual parent chain,
+     * ACTION_CLICK/SET_TEXT, OWNER, lease and one-use guard at effect entry. */
+    private static Map<String,Object> compareOrderPreview(Intent in,Snapshot old,Snapshot fresh){
+        need(orderPreviewPurpose(in.purpose)&&XIAOMI.equals(in.pkg)&&sha(in.historySha)
+                &&in.identity.keySet().equals(PROFILE_AUTHORITY)
+                &&Integer.valueOf(10).equals(in.identity.get("profile_user_id"))
+                &&Long.valueOf(10).equals(in.identity.get("profile_user_serial")),"same managed qualified preview offer required");
+        Node target=old.node(in.path),current=fresh.node(in.path);
+        need(target.usable()&&current.usable()&&in.label.equals(target.label)
+                &&in.refSha256.equals(target.v.get("ref_signature_sha256"))
+                &&NativeXiaomiOrderPreviewProtocol.safeTargetLabel(in.label),"original non-transaction preview target required");
+        if(PREVIEW_QUANTITY.equals(in.purpose)){
+            need("1".equals(in.productQuery)&&b(target.v,"editable")&&b(current.v,"editable")
+                    &&target.text.matches("[1-9][0-9]?")&&!b(target.v,"password"),"one actual bounded quantity editor and literal one required");
+        }else{
+            need(target.click()&&current.click(),"actual navigation/variant click required");
+            if(PREVIEW_VARIANT.equals(in.purpose))need("白色".equals(target.label),"exact requested observed variant required");
+        }
+        need(old.nodes.keySet().equals(fresh.nodes.keySet()),"complete preview census membership changed");
+        for(String path:old.nodes.keySet())need(old.node(path).v.equals(fresh.node(path).v),"complete preview census changed: "+path);
+        Map<String,Object> out=new TreeMap<String,Object>();out.put("schema","hepta.native-action-snapshot-comparison.candidate.v1");
+        out.put("purpose",in.purpose);out.put("target_path",in.path);out.put("model_run_id",in.run);out.put("original_node_id",in.node);
+        out.put("original_action_sha256",in.actionSha);out.put("original_observation_id",in.identity.get("origin_observation_id"));
+        out.put("before_snapshot_sha256",old.sha);out.put("fresh_snapshot_sha256",fresh.sha);
+        out.put("semantic_sha256",hash(canonical(target.v)));out.put("protected_subtrees",Collections.singletonList("0"));
+        List<String> ancestors=new ArrayList<String>();String at=in.path;
+        while(true){ancestors.add(at);if("0".equals(at))break;at=parent(at);}
+        out.put("checked_ancestors",ancestors);out.put("variable_branch_anchors",Collections.emptyList());
+        out.put("changed_paths",Collections.emptyList());out.put("changed_paths_truncated",false);
+        out.put("query_history_binding_sha256",in.historySha);out.put("query_history_proved_by_comparator",false);
+        out.put("sku_page_or_confirmation_route_proved_by_comparator",false);
         out.put("grants_dispatch",false);out.put("provider_frame_constructed",false);out.put("session_observed_called",false);
         out.put("live_node_chain_window_and_one_effect_recheck_required",true);out.put("business_verified",false);
         return freeze(out);
@@ -206,6 +327,7 @@ final class NativeActionSnapshotCheck {
         if(SET_QUERY.equals(in.purpose))return compareEmptySearchInput(in,old,fresh);
         if(SUBMIT_QUERY.equals(in.purpose))return compareFilledSearchQuery(in,old,fresh);
         if(PREVIEW_SKU.equals(in.purpose))return comparePreviewSelector(in,old,fresh);
+        if(orderPreviewPurpose(in.purpose))return compareOrderPreview(in,old,fresh);
         Node target=old.node(in.path),newTarget=fresh.node(in.path);
         need(target.click()&&newTarget.click()&&in.label.equals(target.label)&&in.refSha256.equals(target.v.get("ref_signature_sha256")),"original target/ref/label");
         need(searchEntryTarget(in,old)
@@ -612,6 +734,10 @@ final class NativeActionSnapshotCheck {
     private static Map<String,String> xiaomiSearchImageCarouselVariation(Intent in,Snapshot old,Snapshot fresh){
         Map<String,String> out=new TreeMap<String,String>();
         if(!searchEntryTarget(in,old)||!searchEntryTarget(in,fresh))return out;
+        return xiaomiSearchImageCarouselVariation(old,fresh,in.path);
+    }
+    private static Map<String,String> xiaomiSearchImageCarouselVariation(Snapshot old,Snapshot fresh,String targetPath){
+        Map<String,String> out=new TreeMap<String,String>();
         List<Node> rows=findId(old,"com.xiaomi.shop:id/recycle_view"),newRows=findId(fresh,"com.xiaomi.shop:id/recycle_view");
         if(rows.size()!=1||newRows.size()!=1)return out;
         Node a=rows.get(0),z=newRows.get(0),pager=oneId(old,"com.xiaomi.shop.plugin.homepage:id/home_3_vp");
@@ -626,7 +752,7 @@ final class NativeActionSnapshotCheck {
                 ||!"com.xiaomi.shop:id/recyclerView".equals(content.view)||!parent(content.path).equals(pager.path)
                 ||!content.v.equals(fresh.node(content.path).v)||!holder.within(content)||!content.within(pager)
                 ||!imageRowContainer(content,false,true,"hepta.observed-scroll-actions.v1|observed|forward"))return out;
-        Node entry=old.node(in.path),icon=oneId(old,"com.xiaomi.shop.plugin.homepage:id/searchIcon");
+        Node entry=old.node(targetPath),icon=oneId(old,"com.xiaomi.shop.plugin.homepage:id/searchIcon");
         if(holder.bounds.get(1)<Math.max(entry.bounds.get(3),icon.bounds.get(3)))return out;
         int navigation=0;
         for(Node n:old.nodes.values())if("com.xiaomi.shop.plugin.homepage:id/main_view_nav_bar_text".equals(n.view)){
@@ -660,6 +786,23 @@ final class NativeActionSnapshotCheck {
         if(oldCardEdge==a.bounds.get(0)||newCardEdge==a.bounds.get(0)
                 ||oldImageEdge==a.bounds.get(0)||newImageEdge==a.bounds.get(0))return out;
         out.put(a.path,"same_disjoint_image_carousel_row_horizontal_geometry_only");return out;
+    }
+    /** Read-restart eligibility only. The known complete image family is checked
+     * against itself; no missing B node is fabricated and no card is an input target. */
+    static boolean historicalHomeImageLeafRead(Snapshot original,String failedPath){
+        if(original==null||failedPath==null)return false;
+        try{
+            if(!original.env.keySet().equals(PROFILE_ENVELOPE)||!XIAOMI.equals(s(original.env,"package")))return false;
+            Map<String,Object> roles=searchPlanningRoleFacts(original);
+            Map<String,String> rows=xiaomiSearchImageCarouselVariation(original,original,s(roles,"target_path"));
+            if(rows.size()!=1)return false;
+            String row=rows.keySet().iterator().next();
+            for(int slot=0;slot<4;slot++)if(failedPath.equals(row+"/"+slot+"/0")){
+                Node leaf=original.node(failedPath);
+                return leaf.visible()&&imageCarouselLeaf(leaf)&&imageRowGeometry(leaf,original.node(row),true);
+            }
+            return false;
+        }catch(IllegalArgumentException unavailable){return false;}
     }
     private static boolean imageRowContainer(Node n,boolean click,boolean scroll,String actions){
         return n.usable()&&neutralFlags(n)&&n.text.isEmpty()&&n.desc.isEmpty()&&"".equals(n.label)

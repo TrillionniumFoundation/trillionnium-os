@@ -489,7 +489,9 @@ public final class BackgroundDisplayBroker {
                         ?profileOwnedTask.initializationStateWithHistoryRetry(Math.min(r.deadline,expires))
                         :profileOwnedTask.initializationState(Math.min(r.deadline,expires));
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_STATE_PHYSICAL_FENCE);
-                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));
+                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,
+                        initializationHistoryResampleAllowed(r.operation,profilePreparationState,profilePreparing,
+                                profilePermissionWindowRequested,dispatched,profileRequestDispatched,effectInFlight)));
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_STATE_REFRESH);
                 refreshProfileTaskEvidence();
             } else if(config.profileTarget!=null&&"permission_window".equals(r.operation)) {
@@ -519,7 +521,10 @@ public final class BackgroundDisplayBroker {
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_SAMPLE);
                 profileConfirmationSample=profileOwnedTask.initializationState(Math.min(r.deadline,expires));
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_PHYSICAL_BEFORE);
-                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));
+                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,
+                        initializationConfirmationResampleAllowed(r.operation,config.publicOwnGroupScope!=null,
+                                wasReady,profileConfirmationSample,profilePreparing,profilePermissionWindowRequested,
+                                dispatched,profileRequestDispatched,effectInFlight)));
                 if("APP_READY".equals(profileConfirmationSample)){
                     profileConfirmationSample="UNAVAILABLE";
                     try{
@@ -532,7 +537,10 @@ public final class BackgroundDisplayBroker {
                     }
                 }
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_PHYSICAL_AFTER);
-                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));
+                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,
+                        initializationConfirmationResampleAllowed(r.operation,config.publicOwnGroupScope!=null,
+                                wasReady,profileConfirmationSample,profilePreparing,profilePermissionWindowRequested,
+                                dispatched,profileRequestDispatched,effectInFlight)));
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_FINAL_GUARD);
                 guard(r,true);
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_DONE_STATE_CHECK);
@@ -788,10 +796,14 @@ public final class BackgroundDisplayBroker {
             throw new BrokerProtocol.Refusal("PROFILE_PERMISSION_PREPARATION_NOT_ACTIVE");
     }
     private java.util.Map<Integer,String> permissionPhysicalFence(BrokerProtocol.Request r)throws Exception{
+        return permissionPhysicalFence(r,false);
+    }
+    private java.util.Map<Integer,String> permissionPhysicalFence(BrokerProtocol.Request r,boolean permissionExitRetryAllowed)throws Exception{
         if(config.publicOwnGroupScope!=null){
             guard(r,true);if(permissionControllerUi!=null)permissionControllerUi.requirePeer(config.ownerUid,activeRequestPeerPid);
             PublicOwnGroupPhysicalReader.InitializationRead value=PublicOwnGroupPhysicalReader.readInitialization(windowManager,displays,activityTasks,
-                    publicOwnGroupFramework,config.publicOwnGroupScope,config.profileTarget,displayId,displayName,permissionControllerUi,profileOwnedTask,()->Math.min(r.deadline,expires));
+                    publicOwnGroupFramework,config.publicOwnGroupScope,config.profileTarget,displayId,displayName,permissionControllerUi,profileOwnedTask,
+                    permissionExitRetryAllowed,()->Math.min(r.deadline,expires));
             guard(r,true);permissionProjectionCurrent=value.projection;permissionPhysicalAudit=value.physicalAudit;return value.physicalAudit;
         }
         if(permissionControllerUi!=null){
@@ -2173,6 +2185,17 @@ public final class BackgroundDisplayBroker {
     private void closeSockets() {
         LocalSocket peer = connection; if (peer != null) try { peer.close(); } catch (IOException ignored) {}
         LocalServerSocket listening = server; if (listening != null) try { listening.close(); } catch (IOException ignored) {}
+    }
+    /** Final confirmation may discard one exact permission-to-target read only
+     * while both readiness observations are APP_READY and no permission UI or
+     * input was requested. The live owner enforces its original shared one-read
+     * budget, deadline and complete Binder/cookie/UID/topology checks. This flag
+     * grants no task, permission, input or cleanup authority. */
+    static boolean initializationConfirmationResampleAllowed(String operation,boolean publicScope,boolean wasReady,
+            String confirmationSample,boolean preparing,boolean permissionWindowRequested,boolean dispatched,
+            boolean requestDispatched,boolean effectInFlight){
+        return "prepare_done".equals(operation)&&publicScope&&wasReady&&"APP_READY".equals(confirmationSample)&&preparing
+                &&!permissionWindowRequested&&!dispatched&&!requestDispatched&&!effectInFlight;
     }
     static boolean initializationHistoryResampleAllowed(String operation,String preparationState,boolean preparing,
             boolean permissionWindowRequested,boolean dispatched,boolean requestDispatched,boolean effectInFlight){

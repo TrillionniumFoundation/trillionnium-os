@@ -41,8 +41,10 @@ public final class RuntimeInferenceAdapter implements LocalInference {
     @Override public boolean modelOutputDispatchAllowed(){return !configuration().visualObservationOnly;}
     @Override public long requestCompletionGraceMillis(){
         Binding value=binding;
-        return value==null?(configuration().profile.visual()?VlmPins.COMPLETION_GRACE_MILLIS:17000L):
-                value.delegate.requestCompletionGraceMillis();
+        if(value!=null)return value.delegate.requestCompletionGraceMillis();
+        LocalRuntimeConfig config=configuration();
+        return config.profile.visual()||config.profile.mobi047()?VlmPins.COMPLETION_GRACE_MILLIS:
+                OwnedWorkerCancellation.requestCompletionGraceMillis("npu".equals(config.compute));
     }
     @Override public synchronized void beginTask(String taskId){
         TaskCleanup.requireTaskId(taskId);
