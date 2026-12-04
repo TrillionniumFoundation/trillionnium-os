@@ -249,6 +249,8 @@ public final class ProfileOwnedTask {
      * no dependency on public recents/JSON adapters and retains its strict gate. */
     interface PublicRecentHistory {
         default boolean currentDormantHistory(){return false;}
+        /** Read selection is distinct from permission to preserve selected dormant history. */
+        default boolean requiresCurrentRead(){return currentDormantHistory();}
         default void observeCurrentParsed(String raw,ProfileTaskPolicy.Recents.Observation parsed,
                 ProfileTarget target,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
                 ProfileTaskPolicy.Snapshot global,ProfilePermissionTransient.Proof permission,int display,
@@ -1245,7 +1247,7 @@ public final class ProfileOwnedTask {
     }
     private ProfileTaskPolicy.Recents readRecents()throws Exception{
         if(publicHistory==null)return platform.recents();
-        if(publicHistory.currentDormantHistory()){
+        if(publicHistory.requiresCurrentRead()){
             long began=platform.now(),deadline=platform.publicHistoryDeadline();
             ProfileTaskPolicy.Snapshot global=platform.snapshot();String raw=platform.publicRecentsDump();
             try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
@@ -1262,7 +1264,7 @@ public final class ProfileOwnedTask {
             BackgroundOwnedSingleTask.Task currentLeaf,ProfileTaskPolicy.Snapshot global,
             ProfilePermissionTransient.Proof permission)throws Exception{
         if(publicHistory==null)return platform.recents();
-        if(publicHistory.currentDormantHistory()){
+        if(publicHistory.requiresCurrentRead()){
             long began=platform.now(),deadline=platform.publicHistoryDeadline();
             ProfileTaskPolicy.Snapshot current=platform.snapshot();String raw=platform.publicRecentsDump();
             try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
