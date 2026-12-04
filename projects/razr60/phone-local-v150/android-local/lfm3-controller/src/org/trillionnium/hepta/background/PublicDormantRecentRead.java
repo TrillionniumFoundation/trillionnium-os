@@ -91,6 +91,11 @@ final class PublicDormantRecentRead implements AutoCloseable {
     }
     private void finish()throws Exception{
         need(census!=null&&census.rawSha256.equals(ProfileIdentity.sha(raw)),"DORMANT_RECENT_CENSUS_BINDING");
+        if(ProfileTaskFragments.required(census)){
+            requireFresh();
+            String activities=live.readPhysicalActivities(Math.min(deadline,started+1500));
+            census=ProfileTaskFragments.resolveCurrent(census,activities,target,started,deadline,clock);requireFresh();
+        }
         scoped=live.forCurrentTargetPhysical(target,census);
         if(!scopeOnly){
             boolean leafLive=leaf!=null&&live.allIds.contains(leaf.id);

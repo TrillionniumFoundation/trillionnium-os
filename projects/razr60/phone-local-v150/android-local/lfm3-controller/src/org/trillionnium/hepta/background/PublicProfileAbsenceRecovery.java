@@ -500,7 +500,7 @@ public final class PublicProfileAbsenceRecovery {
                 &&number(live,"leaf_count")>=0&&number(live,"leaf_count")<=ProfileTaskPolicy.MAX_LEAVES&&ProfileIdentity.hash(string(live,"snapshot_sha256"))
                 &&number(live,"target_user_id")==10&&live.getJSONArray("target_task_ids").length()==0,"PUBLIC_RECOVERY_LIVE_SAMPLE");
         PublicProfileRecentHistory.requireSameEvidence(recent,recent,r.target);
-        r.requireRecordedRecentsAbsent(string(recent,"raw_text"));
+        r.requireRecordedRecentsAbsent(PublicProfileRecentHistory.verifiedRawText(recent,r.target));
         need(Boolean.TRUE.equals(displays.get("complete"))&&number(displays,"count")>=2&&number(displays,"count")<=256
                 &&ProfileIdentity.hash(string(displays,"snapshot_sha256"))&&Boolean.TRUE.equals(displays.get("exact_name_absent")),"PUBLIC_RECOVERY_DISPLAY_SAMPLE");
         JSONObject physical=s.getJSONObject("physical");ProfilePrelaunchRecovery.keys(physical,"0","1");
