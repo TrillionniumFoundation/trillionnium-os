@@ -115,7 +115,7 @@ public final class WarmProcessSession {
         if(!validId(requestId)||maxTokens<1||maxTokens>1024||timeoutMillis<1000||timeoutMillis>300000)
             throw new IllegalArgumentException("invalid bounded request");
         if(!inFlight.compareAndSet(false,true))throw new IllegalStateException("overlapping task requests");
-        final long deadline=System.nanoTime()+TimeUnit.MILLISECONDS.toNanos(timeoutMillis+2000);
+        final long deadline=System.nanoTime()+TimeUnit.MILLISECONDS.toNanos(timeoutMillis+OwnedWorkerCancellation.REQUEST_DEADLINE_PADDING_MILLIS);
         try {
             if(isCancelled())throw new IOException("task worker already retired");
             if(!ready) {

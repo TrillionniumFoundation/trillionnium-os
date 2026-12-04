@@ -42,17 +42,29 @@ final class PublicOwnGroupPhysicalReader {
     static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileTarget target,int ownedDisplay,String ownedName,
             PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,LongSupplier deadline)throws Exception{
+        return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,
+                controller,owned,false,deadline);
+    }
+    static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
+            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileTarget target,int ownedDisplay,String ownedName,
+            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
+            LongSupplier deadline)throws Exception{
         final long originalDeadline=deadline.getAsLong();
         final LongSupplier bounded=()->Math.min(originalDeadline,deadline.getAsLong());
-        if(owned==null)return readInitializationOnce(windowManager,displays,activityTasks,framework,scope,target,
-                ownedDisplay,ownedName,controller,null,bounded);
+        if(owned==null){
+            if(permissionExitRetryAllowed)throw new IOException("PUBLIC_INITIALIZATION_READ_SCOPE_INVALID");
+            return readInitializationOnce(windowManager,displays,activityTasks,framework,scope,target,
+                    ownedDisplay,ownedName,controller,null,false,bounded);
+        }
         return owned.readPublicInitializationWithChainRetry(target,ownedDisplay,
                 ()->readInitializationOnce(windowManager,displays,activityTasks,framework,scope,target,
-                        ownedDisplay,ownedName,controller,owned,bounded),originalDeadline);
+                        ownedDisplay,ownedName,controller,owned,permissionExitRetryAllowed,bounded),originalDeadline,
+                permissionExitRetryAllowed);
     }
     private static InitializationRead readInitializationOnce(Object windowManager,DisplayManager displays,Object activityTasks,
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileTarget target,int ownedDisplay,String ownedName,
-            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,LongSupplier deadline)throws Exception{
+            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
+            LongSupplier deadline)throws Exception{
         if(android.os.Build.VERSION.SDK_INT!=36||framework==null||scope==null||target==null
                 ||scope.targetUserId!=target.profile.userId||!scope.targetSha256.equals(target.sha256)||ownedDisplay<=1)
             throw new IOException("PUBLIC_INITIALIZATION_READ_SCOPE_INVALID");
@@ -73,6 +85,7 @@ final class PublicOwnGroupPhysicalReader {
         if(controller!=null)controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
         Map<Integer,String> audit=null;
         PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged deferred=null;
+        ProfilePermissionTransient.ReadChanged permissionDeferred=null;
         if(owned==null){
             ProfileTaskPolicy.Snapshot global=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
             try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(recents);
@@ -89,6 +102,10 @@ final class PublicOwnGroupPhysicalReader {
                 }
             },deadline.getAsLong());
         }catch(PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged changed){deferred=changed;}
+        catch(ProfilePermissionTransient.ReadChanged changed){
+            if(!permissionExitRetryAllowed)throw changed;
+            permissionDeferred=changed;
+        }
         PublicOwnGroupPolicy.Readback last=framework.read(java.util.UUID.randomUUID().toString(),ownedDisplay,ownedName);
         requireDevices(after,last);
         PermissionWindowObservation.PublicInitialization afterScope=PermissionWindowObservation.PublicInitialization.fromReadback(
@@ -98,6 +115,7 @@ final class PublicOwnGroupPhysicalReader {
         // Only after every original final guard may this discarded sample
         // request a new complete read. Any intervening refusal wins.
         if(deferred!=null)throw deferred;
+        if(permissionDeferred!=null)throw permissionDeferred;
         return new InitializationRead(audit,afterScope);
     }
     /** Cross the complete audit's actual Display rows with the independent

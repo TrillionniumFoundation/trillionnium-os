@@ -78,7 +78,12 @@ final class NativeXiaomiDetailScroll {
                 ||!scroll.text.isEmpty()||!scroll.description.isEmpty()||!scroll.label.isEmpty()
                 ||!Boolean.FALSE.equals(scroll.selected)||!Boolean.FALSE.equals(scroll.checkable)||!Boolean.FALSE.equals(scroll.checked)
                 ||!scroll.scrollDirections.equals(new TreeSet<String>(Arrays.asList("forward","down"))))return null;
-        Map<?,?> original=rows.get(scroll.path),hint=rows.get("0/0/15"),entry=rows.get("0/0/16");
+        // A distinct sealed current detail may disclose where its selector is
+        // clipped. Only the already-visible ScrollView becomes an action target.
+        NativeXiaomiProductPage.TradeInDetailLayout layout=NativeXiaomiProductPage.sealedTradeInDetailLayout(frame);
+        String hintPath=layout==null?"0/0/15":layout.selectedLabelPath;
+        String entryPath=layout==null?"0/0/16":layout.entryPath;
+        Map<?,?> original=rows.get(scroll.path),hint=rows.get(hintPath),entry=rows.get(entryPath);
         if(original==null||!Boolean.TRUE.equals(original.get("visible"))
                 ||!Boolean.TRUE.equals(original.get("enabled"))||!Boolean.TRUE.equals(original.get("scrollable"))
                 ||!Boolean.FALSE.equals(original.get("action_click"))
@@ -90,7 +95,7 @@ final class NativeXiaomiDetailScroll {
                 ||!"已选".equals(hint.get("text"))||!hidden(entry,"android.view.ViewGroup","android.widget.ScrollView",2,true,scroll)
                 ||!"".equals(entry.get("text"))||!sameTop(hint,entry))return null;
         for(int i=0;i<2;i++){
-            Map<?,?> child=rows.get("0/0/16/"+i);
+            Map<?,?> child=rows.get(entryPath+"/"+i);
             if(!hidden(child,"android.widget.TextView","android.view.ViewGroup",0,false,scroll)||!sameTop(entry,child))return null;
         }
         return new Offer(frame,scroll);
@@ -109,7 +114,12 @@ final class NativeXiaomiDetailScroll {
                 ||!scroll.text.isEmpty()||!scroll.description.isEmpty()||!scroll.label.isEmpty()
                 ||!Boolean.FALSE.equals(scroll.selected)||!Boolean.FALSE.equals(scroll.checkable)||!Boolean.FALSE.equals(scroll.checked)
                 ||!scroll.scrollDirections.equals(new TreeSet<String>(Arrays.asList("forward","down"))))return null;
-        Map<?,?> original=rows.get(scroll.path),hint=rows.get("0/0/15"),entry=rows.get("0/0/16");
+        // A distinct sealed current detail may disclose where its selector is
+        // clipped. Only the already-visible ScrollView becomes an action target.
+        NativeXiaomiProductPage.TradeInDetailLayout layout=NativeXiaomiProductPage.sealedTradeInDetailLayout(ax);
+        String hintPath=layout==null?"0/0/15":layout.selectedLabelPath;
+        String entryPath=layout==null?"0/0/16":layout.entryPath;
+        Map<?,?> original=rows.get(scroll.path),hint=rows.get(hintPath),entry=rows.get(entryPath);
         if(original==null||!Boolean.TRUE.equals(original.get("visible"))
                 ||!Boolean.TRUE.equals(original.get("enabled"))||!Boolean.TRUE.equals(original.get("scrollable"))
                 ||!Boolean.FALSE.equals(original.get("action_click"))
@@ -121,7 +131,7 @@ final class NativeXiaomiDetailScroll {
                 ||!"已选".equals(hint.get("text"))||!hidden(entry,"android.view.ViewGroup","android.widget.ScrollView",2,true,scroll)
                 ||!"".equals(entry.get("text"))||!sameTop(hint,entry))return null;
         for(int i=0;i<2;i++){
-            Map<?,?> child=rows.get("0/0/16/"+i);
+            Map<?,?> child=rows.get(entryPath+"/"+i);
             if(!hidden(child,"android.widget.TextView","android.view.ViewGroup",0,false,scroll)||!sameTop(entry,child))return null;
         }
         return new Offer(ax,scroll);

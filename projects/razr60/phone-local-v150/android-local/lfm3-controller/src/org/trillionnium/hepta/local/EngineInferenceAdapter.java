@@ -8,6 +8,9 @@ public final class EngineInferenceAdapter implements LocalInference {
     private volatile LocalModelEngine.WarmTask task;
     public EngineInferenceAdapter(LocalModelEngine engine){if(engine==null)throw new IllegalArgumentException("engine required");this.engine=engine;}
     @Override public LocalRuntimeConfig configuration(){return engine.configuration();}
+    @Override public long requestCompletionGraceMillis(){
+        return OwnedWorkerCancellation.requestCompletionGraceMillis("npu".equals(configuration().compute));
+    }
     @Override public synchronized void beginTask(String taskId){
         if(task!=null)throw new IllegalStateException("prior task worker still owned");
         task=engine.beginWarmTask(taskId);

@@ -1,50 +1,82 @@
-# Hepta 0.114 source review: local models and scoped background control
+# Hepta 0.121 source review: local models and scoped background control
 
-The Android manifest declares versionCode **114**, versionName **0.114.0**.
-Application Java and native runtime implementations match the reviewed 114
-controller. Public build tools and provenance form their own exact source map;
-the public source is independently compiled and packaged. Read
-[PUBLIC-BUILD.md](PUBLIC-BUILD.md) for prerequisites, commands and evidence scope.
+The Android manifest declares versionCode **121**, versionName **0.121.0**.
+All **261 application Java files** and the Android manifest match the frozen
+private 121 compiler source byte for byte. The public build tools, complete
+native/provenance tree and existing public VLM profile are retained from the
+reviewed public predecessor. They form this checkout's own build input map;
+Java equality does not make the public and private build identities equal.
+
+Read [PUBLIC-BUILD.md](PUBLIC-BUILD.md) for prerequisites, commands and exact
+evidence identities. **Independent public SDK compilation and complete stock
+APK assembly now pass** for the frozen public source manifest identified there.
+The build compiled all 261 application Java files, produced 1,264 classes and
+bound the complete 999-input production map and 32 packaged native libraries.
+This later documentation update changes no production input; its complete tree
+has not been recompiled.
+
+The resulting release APK uses a new, isolated review certificate. It is a
+different file and signer from the private 121 APK installed on the phone, and
+cannot update that installation. This public APK has not been installed,
+executed or qualified on the phone. The private 121 full 185-suite run and two
+additional regressions retain their own complete private inputs and do not
+qualify this public tree or APK.
 
 ## Current changes
 
-- Background observation and input retain the selected Android user, application
-  identity, owned task and virtual display. Unrelated activity on the physical
-  screen is distinguished from a change to owned or protected resources.
-- The Notes reader permits a bounded, verified task-set expansion after an
-  application creates a new owned task. The frame and ownership observation use
-  the same reader lock. Existing time limits and one-effect dispatch remain.
-- Typed recovery accepts the exact Mobi fixed-intent reply-lost evidence chain,
-  including a normal upgrade's archived control record and interruption latch.
-  Fresh worker/resource absence, original task bytes and transactional Clear/ACK
-  proofs remain required. Recovery preserves an old task's unsuccessful outcome.
-- Search editing puts immutable product query literals into the model's decoding
-  grammar. The service still checks the selected target and exact query; model
-  output is not rewritten to hide an invalid decision.
-- Calendar projection distinguishes native month/day evidence while retaining
-  date ordering, unique visible readings and task-bound input checks.
-- Mobi terminal collection consumes one actual exit and complete durable stream
-  once. The source-bound LES worker uses W8/P4/H2 with microbatch 128, cache 0,
-  unchanged 43 model-file pins and ten shared libraries. No draft or CPU fallback
-  is enabled; the 5 GiB startup and 1.5 GiB runtime reserves remain.
-- Public VLM building has an explicit `public-source-build-v1` profile. Only the
-  exact private historical d125 metadata input is excluded from that native
-  recipe. Historical private replay remains separate and still fails without
-  its real original input; production guards are not disabled.
+- Scoped background operation retains the selected Android user, application,
+  owned task, window and virtual display. The retained preparation exit and
+  original resource evidence remain distinct from successful app completion.
+- Native observation publication adds bounded census/storage handling and
+  preserves original capture identity. Current ownership and input checks
+  still decide whether a later operation may use an observation.
+- Calendar model input groups the original local OCR boxes by the observed
+  image row and column, while preserving unassigned boxes and the complete
+  original OCR record. The prompt asks for visible digits without supplying the
+  owner's requested date. OCR confidence, row indices and inferred dates do
+  not become click authority. Lossless crop checks and the calendar's bounded
+  completion allowance remain.
+- The request completion allowance now covers the existing owned worker
+  cancellation/publication budget: 46 seconds for the warm NPU text path and
+  24 seconds for the GPU/visual path. Actual TERM/FORCE ownership, clocks and
+  observed process exit remain required; the calendar visual cap stays at
+  24 seconds. This fixes an outer timeout that could expire before the owned
+  cancellation path had finished.
+- Xiaomi detail recognition adds the observed 26-child trade-in layout while
+  preserving the earlier 22-child parser. The quote derives from the visible
+  title and matching price descriptions. Offscreen selected SKU, quantity,
+  address and installment text cannot establish a completed order. Scrolling
+  and the SKU entry require a fresh visible target and the existing bounded
+  model-selected navigation/currentness checks.
+- GenieX **0.12.0**, native implementation files, dependency pins and model pins
+  remain unchanged in this public update. New runtime/model candidates are
+  research options, not a silent dependency upgrade. See the dated
+  [Snapdragon 8 Elite model and NPU research](docs/NPU-MODEL-RESEARCH-2026-12-03.md)
+  for actual measurement limits and proposed comparisons.
 
 ## Qualification boundaries
 
-Compilation, complete APK assembly/signing, installation, accelerator execution
-and application task completion are separate results. This source delivery
-does not transfer a private diagnostic package's results to its public build
-identity. The source manifest and each actual build receipt identify their own
-inputs. Signing keys, model weights, phone screenshots and private task archives
-are not published.
+Source membership verification, host regressions, Android compilation,
+complete APK assembly/signing, installation, accelerator execution and app
+completion are separate results. Each result must identify its own exact
+source and inputs. The public production map contains **999 inputs**; the
+private compiler source has a different 900-input map. Public-only build and
+provenance files are retained, not removed to imitate the private identity.
+Signing keys, model weights, phone screenshots and private task archives are
+not published.
+
+Five new regression source files are included unchanged. The completion-budget
+test uses explicit deterministic Process/clock fixtures. The Xiaomi26 runner
+still requires the exact old 119 source, an explicitly hashed complete SDK and
+all fourteen original frame/receipt/PNG groups from an external private task
+archive. Its later visible-SKU states are explicitly synthetic. Those phone
+originals are not included, the original assertions remain, and no current
+public execution result for either new test is claimed here.
 
 The original185 host entry retains historical private fixture dependencies and
-is not publicly reproducible from this checkout alone. Current maintainer
-regressions use separately bound inputs; a selected passing batch is not a
-complete public185-suite pass. Historical failures remain failures.
+is not publicly reproducible from this checkout alone. A passing selected
+batch or the private 121 185+2 results do not establish a complete public-suite
+pass. Historical failures remain failures.
 
 A model-generated `done` does not prove a saved note, flight results or a shopping
 order. Domain evidence, fresh ownership and cleanup remain necessary. Main-screen

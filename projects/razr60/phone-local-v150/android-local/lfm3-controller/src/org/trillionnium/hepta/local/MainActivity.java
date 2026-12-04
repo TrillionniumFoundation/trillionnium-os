@@ -934,12 +934,16 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 for(org.trillionnium.hepta.background.ProfileTarget target:ProfileCatalogueClient.load(context)){
                     BackgroundAutoTargetPreferences.Entry item=BackgroundAutoTargetPreferences.captureProfile(target);
                     candidates.add(item);
-                    if(!org.trillionnium.hepta.background.ProfileTarget.NOTES.equals(target.packageName))candidates.add(item.withModel(ModelProfile.MOBI047_35B));
+                    if(org.trillionnium.hepta.background.ProfileTarget.NOTES.equals(target.packageName))candidates.add(item.withCompute("gpu"));
+                    else candidates.add(item.withModel(ModelProfile.MOBI047_35B));
                     if(org.trillionnium.hepta.background.ProfileTarget.CTRIP.equals(target.packageName)){
-                        candidates.add(item.withModel(ModelProfile.LFM3));candidates.add(item.withModel(ModelProfile.LFM3_VL_2B));
+                        candidates.add(item.withModel(ModelProfile.LFM3));
+                        candidates.add(item.withModel(ModelProfile.LFM3).withCompute("gpu"));
+                        candidates.add(item.withModel(ModelProfile.LFM3_VL_2B));
                         candidates.add(item.withModel(ModelProfile.GEMMA4_E2B_VL));
                     }
                     else if(org.trillionnium.hepta.background.ProfileTarget.XIAOMI.equals(target.packageName)){
+                        candidates.add(item.withCompute("gpu"));
                         candidates.add(item.withModel(ModelProfile.QWEN35_4B));
                         candidates.add(item.withModel(ModelProfile.QWEN35_4B_FRAQTL_V2));
                         candidates.add(item.withModel(ModelProfile.LFM25_8B_A1B));

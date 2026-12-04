@@ -1,6 +1,6 @@
 # Build the independent local controller
 
-The current manifest declares versionCode **114**, versionName **0.114.0**.
+The current manifest declares versionCode **121**, versionName **0.121.0**.
 This is an independently identified public source review. Compilation, runtime
 assembly, signing, device acceptance and application completion have separate
 evidence requirements.
@@ -8,9 +8,12 @@ evidence requirements.
 ## Source and publication boundary
 
 `SOURCE-MANIFEST.json` lists the exact published members and current production
-inputs. Application Java and native inference implementations match the frozen
-0.114 source. This candidate adds an explicit public VLM build/provenance profile;
-its build tools, manifests and tests have separate current source identities.
+inputs. All 261 application Java files and the Android manifest match the frozen
+private 0.121 compiler source byte for byte. Native implementations, dependency
+pins, public build tools and the explicit public VLM build/provenance profile
+remain unchanged from the public predecessor. They retain separate current
+source identities. The public production map has 999 inputs, while the private
+compiler source has 900; the public-only build and provenance members remain.
 The README and this guide are public delivery documentation. Two historical device inputs remain
 external:
 
@@ -33,6 +36,67 @@ portable installation instructions or proof that a new machine has those files.
 No private phone screenshots, task archives, signing key, model weights or newly
 collected device records are included. The retained third-party org.json JAR is
 the exact public Maven `org.json:json:20240303` artifact, not a phone output.
+
+## Current 0.121 qualification status
+
+Independent public compilation and complete stock APK assembly/signing passed
+against the frozen source manifest below. The unchanged `build_mac.py` compiled
+all 261 application Java files and produced 1,264 classes, resources, DEX and
+the local JNI runner. The unchanged `assemble_pocket4.py` consumed those actual
+new outputs and the complete verified runtime packages. It passed all 32 native
+library pins, the explicit public VLM provenance profile, ELF/manifest/signature
+checks and the actual complete source identity asset. The source, selected
+tools and runtime package members were checked unchanged across the build.
+
+| Recorded artifact | Bytes | SHA256 |
+| --- | ---: | --- |
+| Original public `SOURCE-MANIFEST.json` | 864239 | `94ee3d100189e6e6998e622614dd1247558b65556bbaf8c3086ef9de54847531` |
+| SDK build result | 1356615 | `a6792dba8cf547761e12a8fb4838ee36e5b0889111a045f44f16f441fcca5b1b` |
+| Actual `mac-build-receipt.json` | 219243 | `ec44633b5962f4f9a7b4bd0532edf3bacb73a06c16b5dc6233f0e730abcbe475` |
+| Complete SDK class JAR | 3660861 | `5a41d4116b24867673dc2ea4bd4e3a0de6f12d69a1419ddefa0a4747e02c5585` |
+| Stock assembly result | 1373600 | `f1d2e5090317b4b204d0192e7e320de73ae04c38b7cec6a927b83573f4e6b255` |
+| Actual `STATIC-ACCEPTANCE.json` | 49427 | `1efe18e35edbd9a8cf11d9ff4c5aaeb96fa9562e9915ebbbd09c89a395ab15d6` |
+| Review release APK | 45494063 | `6c8b6e83a45775bd9f8d5835392ef937f6d59698e658fdb35ee28b6ee788f46f` |
+
+These receipts retain that original complete source subject. After the build,
+only the README, this guide, the dated NPU/model research document and the
+source manifest were updated. The later research clarification preserves the
+original build subject and changes no production input.
+The complete 999-input production map, all Java/native implementation files and
+test sources remain byte for byte identical to the compiled subject. The later
+documentation tree has not itself been recompiled; its new manifest records the
+exact relation instead of assigning the earlier complete-tree receipt to it.
+
+The actual compile took 64.970 seconds and stock assembly took 5.937 seconds on
+the recorded Mac toolchain. These are host build durations, not phone inference
+measurements. The complete original command output, dependency inventories,
+compiler receipt, original source archive, signing verification and APK are
+retained together in the build delivery; no signing private key is included.
+
+The stock-declared MNN r4 dependency package was restored into a new directory
+from all three exact retained native payloads and its unchanged original build
+receipt. Its four source/destination identities are recorded in
+`MNN-RECOVERY.json` (2775 bytes, SHA256
+`916340e77424f5c3ff7eebfa13078fb9efb711bb6eb0b6827423f7e29493794d`).
+The current stock verifier then accepted that complete package. The original
+historical directory was not claimed to still exist. Existing complete LES112,
+UI-Venus and public VLM packages were consumed with their original proofs;
+no old APK was opened to reconstruct these packages and no new native build was
+claimed.
+
+The release APK is version 121 / `0.121.0`, with `debuggable=false`. Its new,
+isolated review certificate has SHA256
+`9c93a5c7de7e687551ef7cc0af30ae266d8c7ac739d59aff0768b2255fa12b43`.
+It is a different APK and signer from the private 121 installation and cannot
+update that installed app. No public APK installation, model execution or phone
+application acceptance was performed. Complete buildability does not establish
+accelerator behavior, app completion or simultaneous main-screen use.
+
+The separate private 121 full 185-suite run and its completion-budget/Xiaomi26
+regressions remain bound to their own complete private source, SDK, fixtures and
+output records. They cannot be assigned to the public source or APK. No public
+full185 or new test execution is claimed here. Historical public 0.114 results
+retain their original subjects.
 
 ## Verify the published source
 
@@ -60,7 +124,45 @@ In particular, the original runtime-pin replay requires the omitted d125 input;
 historical E42 bootstrap evidence has its own missing-original boundary.
 Do not delete assertions, repin invented fixtures or describe a selected
 current regression as the original complete suite. No full 185-suite PASS is
-claimed for this public 0.114 source.
+claimed for this public 0.121 source.
+
+## Added 0.121 regression source
+
+The following five files are copied byte for byte from the frozen 121 compiler
+source. Their assertions and input requirements are unchanged. Neither test has
+been executed against this public tree in this source-delivery update.
+
+| Test | Included files | Required external inputs |
+| --- | --- | --- |
+| Request completion budget | `tests/request-completion-budget/run_host_tests.py`, `CompletionBudgetHostTest.java` | JDK 17; a fresh output directory outside this source |
+| Xiaomi26 detail/navigation | `tests/native-xiaomi-detail26/run_host.py`, `TradeInDetailReplayHostTest.java`, `TradeInNavigationReplayHostTest.java` | Exact 119 baseline source; complete explicitly hashed SDK JAR; pinned org.json JAR; JDK; the private original task record, frames, receipts and PNGs |
+
+The completion-budget command is portable source-level coverage with
+deterministic process/clock boundaries; it performs no Android SDK or phone
+execution:
+
+```sh
+python3 -B tests/request-completion-budget/run_host_tests.py \
+  --source "$PWD" \
+  --output /absolute/new/completion-budget \
+  --java-home /absolute/path/to/jdk-17
+```
+
+The Xiaomi runner's explicit arguments are `--source`, `--baseline`,
+`--actual-task`, `--sdk-jar`, `--sdk-sha256`, `--java-home`, `--json-jar` and
+`--output`. The baseline product parser must have its existing SHA256
+`14f02b26ab47f4718b659b01a2b1b252c55fa8cdd406334e6672126b4958c08c`.
+The replay consumes the complete owner, twenty page records and all fourteen
+matching original detail-frame/receipt/PNG groups. It reconstructs the original
+production evidence and rejects changed inputs. The following visible-selector
+states are explicitly synthetic; they do not prove a real scroll, selected SKU,
+model action, order preview or completed phone task.
+
+Those private inputs are not published. Without them this replay is unavailable;
+the source-delivery update does not replace originals, skip assertions or
+produce a public PASS. Any maintainer run must keep its private output outside
+the checkout and retain its own complete source/input/output identities.
+Adding these files does not modify or qualify the original185 host entry.
 
 ## Android compilation
 

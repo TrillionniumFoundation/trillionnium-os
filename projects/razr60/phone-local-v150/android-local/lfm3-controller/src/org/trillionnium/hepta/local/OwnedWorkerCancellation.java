@@ -16,6 +16,14 @@ public final class OwnedWorkerCancellation {
     public static final long FORCE_OBSERVATION_MILLIS=8000;
     public static final long NORMAL_CLOSE_MILLIS=2000;
     public static final long FINISH_FUTURE_MILLIS=22000;
+    /** The control-channel watchdog starts after the native request deadline. */
+    public static final long REQUEST_DEADLINE_PADDING_MILLIS=2000;
+    /** The controller must wait for the entire owned cleanup/publication budget,
+     * including the existing native-to-control deadline padding. */
+    public static long requestCompletionGraceMillis(boolean warmNpu){
+        return FINISH_FUTURE_MILLIS+REQUEST_DEADLINE_PADDING_MILLIS
+                +(warmNpu?WARM_NPU_PREFILL_GRACE_MILLIS-COOPERATIVE_GRACE_MILLIS:0);
+    }
     private final long cooperativeGraceMillis,graceNanos,totalNanos;
     private final String policy;
     private static final long CLOSE_NANOS=TimeUnit.MILLISECONDS.toNanos(NORMAL_CLOSE_MILLIS);

@@ -78,7 +78,10 @@ final class NativeXiaomiPreviewNavigation {
                 ||previous.pixelNativeCensus==null||!sameWindow(previous,frame))return null;
         NativeActionSnapshotCheck.Node scroll=hiddenEntry(rows);
         if(scroll==null)return null;
-        NativeActionSnapshotCheck.Node prior=rows(previous).get("0/0/16"),next=rows.get("0/0/16");
+        Map<String,NativeActionSnapshotCheck.Node> previousRows=rows(previous);
+        String entryPath=NativeActionSnapshotCheck.previewSelectorEntryPath(rows);
+        if(!entryPath.equals(NativeActionSnapshotCheck.previewSelectorEntryPath(previousRows)))return null;
+        NativeActionSnapshotCheck.Node prior=previousRows.get(entryPath),next=rows.get(entryPath);
         // A successful but motionless scroll never authorizes replaying another scroll.
         if(prior==null||next==null||next.bounds.get(1)>=prior.bounds.get(1))return null;
         NativeAppEvidence.Node retained=retained(frame,scroll.path);
@@ -112,7 +115,10 @@ final class NativeXiaomiPreviewNavigation {
         if(priorSource==null)return null;
         NativeActionSnapshotCheck.Node scroll=hiddenEntry(rows);
         if(scroll==null)return null;
-        NativeActionSnapshotCheck.Node prior=priorSource.nodes.get("0/0/16"),next=rows.get("0/0/16");
+        Map<String,NativeActionSnapshotCheck.Node> previousRows=priorSource.nodes;
+        String entryPath=NativeActionSnapshotCheck.previewSelectorEntryPath(rows);
+        if(!entryPath.equals(NativeActionSnapshotCheck.previewSelectorEntryPath(previousRows)))return null;
+        NativeActionSnapshotCheck.Node prior=previousRows.get(entryPath),next=rows.get(entryPath);
         // A successful but motionless scroll never authorizes replaying another scroll.
         if(prior==null||next==null||next.bounds.get(1)>=prior.bounds.get(1))return null;
         NativeAppEvidence.Node retained=retained(frame,scroll.path);
@@ -133,8 +139,10 @@ final class NativeXiaomiPreviewNavigation {
                 ||!goal.ownerSha256.equals(f.ownerSha)||!goal.toolCeiling.contains("click")||!goal.toolCeiling.contains("scroll"))return false;
         NativeAppEvidence.requireProfileTarget(installed.profileTarget,f.profileWindow);
         Map<?,?> receipt=f.pixelNativeCensus.completeReceipt(),binding=(Map<?,?>)receipt.get("binding");
+        boolean tradeIn="0/0/20".equals(NativeActionSnapshotCheck.previewSelectorEntryPath(rows(f)));
         return goal.contractSha256.equals(binding.get("native_goal_sha256"))
-                &&installed.apkSetSha256.equals(receipt.get("installed_set_sha256"));
+                &&installed.apkSetSha256.equals(receipt.get("installed_set_sha256"))
+                &&(!tradeIn||NativeXiaomiProductPage.sealedNavigationProjection(f));
     }
     private static NativeAppEvidence.Node retained(NativeAppEvidence.Frame frame,String path){
         NativeAppEvidence.Node found=null;
@@ -157,8 +165,10 @@ final class NativeXiaomiPreviewNavigation {
     private static NativeActionSnapshotCheck.Node hiddenEntry(Map<String,NativeActionSnapshotCheck.Node> rows){
         NativeActionSnapshotCheck.Node scroll=NativeActionSnapshotCheck.previewScrollContainer(rows);if(scroll==null)return null;
         if(!"hepta.observed-scroll-actions.v1|observed|forward|down".equals(scroll.v.get("scroll_actions")))return null;
-        int top=rows.get("0/0/16").bounds.get(1);
-        for(String p:Arrays.asList("0/0/15","0/0/16","0/0/16/0","0/0/16/1")){
+        String entryPath=NativeActionSnapshotCheck.previewSelectorEntryPath(rows);
+        String hintPath="0/0/20".equals(entryPath)?"0/0/19":"0/0/15";
+        int top=rows.get(entryPath).bounds.get(1);
+        for(String p:Arrays.asList(hintPath,entryPath,entryPath+"/0",entryPath+"/1")){
             NativeActionSnapshotCheck.Node n=rows.get(p);
             if(!Boolean.FALSE.equals(n.v.get("visible"))||n.label!=null||n.v.get("ref_signature_sha256")!=null
                     ||n.bounds.get(1)!=top||n.bounds.get(1)<=scroll.bounds.get(3)||!n.bounds.get(3).equals(scroll.bounds.get(3))

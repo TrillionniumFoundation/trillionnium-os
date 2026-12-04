@@ -86,6 +86,11 @@ final class NativeAppSession {
     private NativeXiaomiPreviewNavigation.Offer previewOffer;
     private NativeAppEvidence.Frame previewAfter,previewPageAfter;
     private Map<String,Object> previewQueryHistory,previewOpenHistory,previewObserved;
+    private BackgroundSession orderPreviewBackground;
+    private long orderPreviewTaskDeadline=-1;
+    private NativeXiaomiOrderPreviewProtocol orderPreviewProtocol;
+    private NativeXiaomiOrderPreviewProtocol.Offer orderPreviewOffer;
+    private Map<String,Object> orderPreviewEntry;
 
     /** Controller wake-up only. Implementations must hand control back to the
      * ordinary task worker; this interface has no observation or input method. */
@@ -789,6 +794,98 @@ final class NativeAppSession {
         e.put("model_actions_required",true);e.put("screenshots_used_as_text",false);e.put("automatic_actions_or_replay",false);
         e.put("query_result_verified",false);journal.write("native-app-binding.json",e);
     }
+    /** Copy the existing Controller task deadline and actual lease once. No
+     * preview path creates or extends either budget, or changes its owner. */
+    void bindOrderPreviewLifetime(BackgroundSession background,long taskDeadline,long now)throws Exception{
+        if(!orderPreviewOwner())return;
+        live();need(orderPreviewBackground==null&&orderPreviewTaskDeadline<0&&current==null
+                &&background!=null&&background.selection==selection&&taskId.equals(background.taskId)
+                &&generation.equals(background.generation)&&displayId==background.displayId()
+                &&background.selection.independentProfileDisplay&&!background.selection.independentPersonalDisplay
+                &&background.profileTarget()!=null&&installed.profileTarget!=null
+                &&background.profileTarget().same(installed.profileTarget)
+                &&now>=background.createdElapsed&&now<background.expiresElapsed&&now<taskDeadline,
+                "one original order-preview task lifetime and managed lease required");
+        background.requireActive();orderPreviewBackground=background;orderPreviewTaskDeadline=taskDeadline;
+    }
+    private boolean orderPreviewOwner(){return goal!=null&&NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)
+            &&NativeAppGoal.XIAOMI_PACKAGE.equals(goal.packageName)&&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)
+            &&"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition)
+            &&goal.orderPreview!=null&&goal.orderPreview.quantity==1&&"白色".equals(goal.orderPreview.requestedVariant)
+            &&installed.profileTarget!=null&&installed.profileTarget.profile.userId==10
+            &&installed.profileTarget.profile.serial==10L&&displayId>1;}
+    private void requireOrderPreviewLifetime(long now){
+        live();need(orderPreviewOwner()&&orderPreviewBackground!=null&&orderPreviewTaskDeadline>0
+                &&orderPreviewBackground.selection==selection&&taskId.equals(orderPreviewBackground.taskId)
+                &&generation.equals(orderPreviewBackground.generation)&&displayId==orderPreviewBackground.displayId()
+                &&orderPreviewBackground.profileTarget().same(installed.profileTarget)
+                &&now>=orderPreviewBackground.createdElapsed&&now<orderPreviewTaskDeadline
+                &&now<orderPreviewBackground.expiresElapsed,"original order-preview owner or lifetime changed");
+        orderPreviewBackground.requireActive();
+    }
+    /** Connect the ordinary complete owner only after its actual model-selected
+     * selector effect and complete fresh observation. This creates no page
+     * interpretation, offered input, new clock or completion claim. */
+    private void bindOrderPreviewEntry(NativeAppEvidence.Frame frame)throws Exception{
+        if(!orderPreviewOwner()||previewPageAfter!=frame)return;
+        requireOrderPreviewLifetime(frame.capturedElapsedMs);
+        need(orderPreviewProtocol==null&&orderPreviewEntry==null&&orderPreviewOffer==null
+                &&previewEntrySpent&&previewOffer!=null&&!previewOffer.scroll()
+                &&previewObserved!=null&&previewQueryHistory!=null&&previewOpenHistory!=null
+                &&previewAfter==frame&&pending==null&&inFlight==null
+                &&frame.profileWindow!=null&&NativeAppEvidence.sameProfileWindow(previewOffer.before.profileWindow,frame.profileWindow)
+                &&frame.collectionComplete&&!frame.nodesTruncated&&frame.metadataObserved&&frame.windowType==1,
+                "one original ordinary model selector outcome and complete owned page required");
+        Map<?,?> navigation=(Map<?,?>)previewObserved.get("model_selector_navigation");
+        need(navigation!=null&&Boolean.TRUE.equals(navigation.get("new_complete_observation"))
+                &&Boolean.TRUE.equals(navigation.get("selector_click_accepted"))
+                &&Boolean.FALSE.equals(navigation.get("sku_panel_semantics_verified"))
+                &&Boolean.FALSE.equals(navigation.get("next_action_authorized")),
+                "actual selector capture cannot become a SKU semantic or input proof");
+        WindowOwnership w=frame.profileWindow;
+        Map<String,Object> identity=NativeAppEvidence.map();identity.put("task_id",taskId);
+        identity.put("owner_sha256",goal.ownerSha256);identity.put("goal_sha256",goal.contractSha256);
+        identity.put("execution_target_sha256",target.targetSha256);identity.put("authorization_sha256",authorization.authorization.sha256);
+        identity.put("selection_sha256",selectionSha);identity.put("installed_set_sha256",installed.apkSetSha256);
+        identity.put("profile_target_sha256",w.targetSha256);identity.put("user_id",w.userId);
+        identity.put("user_serial",w.userSerial);identity.put("full_uid",w.fullUid);
+        identity.put("profile_task_id",w.taskId);identity.put("profile_parent_task_id",w.parentTaskId);
+        identity.put("profile_task_token_id",w.taskTokenId);identity.put("background_generation",generation);identity.put("display_id",displayId);
+        NativeXiaomiOrderPreviewProtocol.Owner owner=new NativeXiaomiOrderPreviewProtocol.Owner(identity,
+                goal.productModel,goal.orderPreview.requestedVariant,goal.orderPreview.quantity,goal.orderPreview.capYuan);
+        final Map<String,Object> census;final String receipt;
+        if(frame.capture!=null){
+            need(ObservationCaptureEvidence.NATIVE_AX.equals(frame.captureKind)&&!frame.capture.planningHistory(),
+                    "ordinary complete AX required for order preview entry");
+            census=frame.capture.sealedNativeAxCensus();receipt=frame.capture.receiptSha256;
+        }else{
+            need(ObservationCaptureEvidence.PIXELS.equals(frame.captureKind)&&frame.pixelNativeCensus!=null,
+                    "original full pixel census required for order preview entry");
+            @SuppressWarnings("unchecked") Map<String,Object> raw=(Map<String,Object>)frame.pixelNativeCensus.completeReceipt().get("census");
+            census=raw;receipt=frame.pixelNativeCensus.receiptSha256;
+        }
+        NativeXiaomiOrderPreviewProtocol.Frame captured=new NativeXiaomiOrderPreviewProtocol.Frame(identity,frame.observationId,
+                frame.sourceRecordSha,ObservationCaptureEvidence.hash(ObservationCaptureEvidence.canonicalBytes(census)),
+                frame.packageName,w.sha256,frame.capturedElapsedMs,frame.windowId,frame.rotation);
+        Map<String,Object> history=NativeAppEvidence.map();
+        history.put("query_sha256",NativeAppEvidence.fingerprint(previewQueryHistory));
+        history.put("card_detail_sha256",NativeAppEvidence.fingerprint(previewOpenHistory));
+        history.put("selector_effect_sha256",NativeAppEvidence.fingerprint(previewObserved));
+        NativeXiaomiOrderPreviewProtocol next=new NativeXiaomiOrderPreviewProtocol(owner,captured,history,
+                orderPreviewTaskDeadline,orderPreviewBackground.expiresElapsed);
+        Map<String,Object> record=base();record.put("schema","hepta.native-xiaomi-order-preview-entry.v1");
+        record.put("ordinary_complete_owner",true);
+        record.put("original_selector_capture_sha256",NativeAppEvidence.fingerprint(previewObserved));
+        record.put("original_scope",identity);record.put("query_and_card_history",history);record.put("current_frame",captured.evidence());
+        record.put("source_census_receipt_sha256",receipt);record.put("original_task_deadline_elapsed_ms",orderPreviewTaskDeadline);
+        record.put("original_lease_deadline_elapsed_ms",orderPreviewBackground.expiresElapsed);
+        record.put("sku_page_semantics_verified",false);record.put("next_action_authorized",false);
+        record.put("order_submission_authorized",false);record.put("payment_authorized",false);record.put("business_verified",false);
+        Map<String,Object> frozen=NativeAppEvidence.immutableMap(record);
+        try{journal.write("native-order-preview-entry.json",frozen);requireOrderPreviewLifetime(frame.capturedElapsedMs);}
+        catch(Exception failure){next.retire();throw failure;}
+        orderPreviewEntry=frozen;orderPreviewProtocol=next;
+    }
     /** The old model query remains real. Only its independently verified detail
      * page can enter this separate, one-use fixture phase. */
     boolean manualFixtureDetailReady(String observationId){
@@ -1055,6 +1152,7 @@ final class NativeAppSession {
         if(product!=null&&NativeXiaomiProductPage.HOME_LOADING.equals(product.phase)&&productHomeLoadingSince<0)
             productHomeLoadingSince=frame.capturedElapsedMs;
         if(pending!=null)advancePending(frame);
+        bindOrderPreviewEntry(frame);
         if(detailScrollReserved&&pending==null&&detailScrollAfter==null)
             need(invalid,"spent detail-scroll attempt requires its original fresh-observation chain");
         current=buildDomain(frame);
@@ -1329,6 +1427,11 @@ final class NativeAppSession {
         if(previewPageAfter!=null){
             need(frame==previewPageAfter&&previewObserved!=null,"unverified selector destination cannot be replaced");
             Map<String,Object> view=NativeAppEvidence.map();view.put("model_selector_capture",previewObserved);
+            if(orderPreviewEntry!=null){
+                need(orderPreviewProtocol!=null&&orderPreviewOwner(),"original ordinary preview entry required");
+                view.put("ordinary_order_preview_entry_sha256",NativeAppEvidence.fingerprint(orderPreviewEntry));
+                view.put("qualified_sku_page_reader_missing",true);
+            }
             view.put("next_goal","已保存模型点击当前可见“已选”后的新页面。规格、数量和订单确认页尚无已验证的生产解释，只能结束 partial/failure；不能选择规格、点击购买、提交订单或支付。");
             return new NativeAppDomain(frame,NativeXiaomiPreviewNavigation.CAPTURE_PHASE,Collections.<String>emptySet(),
                     Collections.<String,String>emptyMap(),Collections.<String,String>emptyMap(),false,view,null,
@@ -1838,11 +1941,7 @@ final class NativeAppSession {
             NativeAppEvidence.requireProfileTarget(installed.profileTarget,frame.profileWindow);
             if(frame.profileWindow!=null)id.putAll(NativeAppEvidence.profileActionIdentity(frame.profileWindow));
             identity=NativeAppEvidence.immutableMap(id);
-            Map<String,Object> a=NativeAppEvidence.map();a.put("action_schema",action.actionSchema);a.put("action",action.action);
-            a.put("observation_id",action.observationId);a.put("package",action.packageName);a.put("node_id",action.nodeId);
-            a.put("node_label",action.nodeLabel);a.put("text",action.text);a.put("model_run_id",run);
-            a.put("ordinal",attempt.ordinal);a.put("step",attempt.step);a.put("before_source_sha256",frame.sourceRecordSha);
-            actionSha=NativeAppEvidence.fingerprint(a);
+            actionSha=attemptActionSha(attempt);
             if(NativeActionSnapshotCheck.QUERY.equals(purpose)){
                 need(attempt.date!=null&&attempt.date.equals(session.confirmedFormDate)&&session.calendarYearProof!=null
                         &&attempt.flight==session.flight&&attempt.flight.form!=null&&attempt.flight.form.matches(attempt.date)
@@ -1868,6 +1967,13 @@ final class NativeAppSession {
                 need(attempt.before.preview!=null&&!attempt.before.preview.scroll()&&session.previewEntrySpent
                         &&attempt.before.preview==session.previewOffer,"original reserved selector history required");
                 queryHistory=attempt.before.preview.history;historySha=attempt.before.preview.historySha;
+            }else if(NativeActionSnapshotCheck.orderPreviewPurpose(purpose)){
+                need(session.orderPreviewOwner()&&session.orderPreviewProtocol!=null
+                        &&attempt.before.orderPreview!=null&&attempt.before.orderPreview==session.orderPreviewOffer
+                        &&attempt.before.orderPreview.protocol==session.orderPreviewProtocol
+                        &&purpose.equals(attempt.before.orderPreview.purpose),"original reserved qualified order-preview offer required");
+                attempt.before.orderPreview.requireDecision(action.observationId,action.packageName,action.action,action.nodeId,action.nodeLabel,action.text);
+                queryHistory=attempt.before.orderPreview.evidence();historySha=NativeAppEvidence.fingerprint(queryHistory);
             }else{queryHistory=null;historySha=null;}
         }
         void requireOpen(ActionDecision expected,String expectedRun,long now){
@@ -1879,7 +1985,8 @@ final class NativeAppSession {
         NativeActionSnapshotCheck.Intent intent(String originalFullSignature){
             return new NativeActionSnapshotCheck.Intent(purpose,goal.packageName,targetNode.path,targetNode.label,
                     NativeAppEvidence.hash(originalFullSignature),run,action.nodeId,actionSha,historySha,identity,issued,deadline,
-                    NativeActionSnapshotCheck.SUBMIT_QUERY.equals(purpose)?goal.immutableOwner.substring(goal.modelStartUtf16,goal.modelEndUtf16):null);
+                    NativeActionSnapshotCheck.SUBMIT_QUERY.equals(purpose)?goal.immutableOwner.substring(goal.modelStartUtf16,goal.modelEndUtf16):
+                        NativeActionSnapshotCheck.PREVIEW_QUANTITY.equals(purpose)?action.text:null);
         }
         void claim(ActionDecision expected,String expectedRun,long now){
             need(action==expected&&run.equals(expectedRun)&&now>=issued&&now<deadline
@@ -1913,7 +2020,7 @@ final class NativeAppSession {
         synchronized void closeAfterEnteredAwait(Map<String,Object> execution,java.util.concurrent.atomic.AtomicBoolean cancelled){
             boolean sealed=false;
             try{
-                if(execution==null||cancelled==null||cancelled.get()||!(NativeActionSnapshotCheck.OPEN.equals(purpose)||NativeActionSnapshotCheck.PREVIEW_SKU.equals(purpose)||NativeActionSnapshotCheck.cityProbePurpose(purpose)||productTypeRead())
+                if(execution==null||cancelled==null||cancelled.get()||!(NativeActionSnapshotCheck.OPEN.equals(purpose)||NativeActionSnapshotCheck.PREVIEW_SKU.equals(purpose)||NativeActionSnapshotCheck.orderPreviewPurpose(purpose)||NativeActionSnapshotCheck.cityProbePurpose(purpose)||productTypeRead())
                         ||!Boolean.TRUE.equals(execution.get("effect_entered"))||!Boolean.TRUE.equals(execution.get("effect_returned"))
                         ||!Boolean.TRUE.equals(execution.get("api_accepted"))||!Boolean.TRUE.equals(execution.get("worker_drained"))
                         ||!Boolean.TRUE.equals(execution.get("callback_published"))||!Boolean.TRUE.equals(execution.get("callback_authority_current")))return;
@@ -1985,7 +2092,12 @@ final class NativeAppSession {
                 &&"0/2".equals(a.before.frame.byId.get(action.nodeId).path)
                 &&"android.widget.FrameLayout".equals(a.before.frame.byId.get(action.nodeId).parentClass)
                 &&"搜索".equals(a.before.frame.byId.get(action.nodeId).label);
-        if(!emptyInput&&!filledQuery&&(!"click".equals(action.action)||!java.util.Arrays.asList(NativeActionSnapshotCheck.OPEN,
+        boolean orderPreview=NativeActionSnapshotCheck.orderPreviewPurpose(a.purpose)&&orderPreviewOwner()
+                &&orderPreviewProtocol!=null&&a.before.orderPreview!=null&&a.before.orderPreview==orderPreviewOffer
+                &&a.before.orderPreview.protocol==orderPreviewProtocol
+                &&(NativeActionSnapshotCheck.PREVIEW_QUANTITY.equals(a.purpose)?"type".equals(action.action)&&"1".equals(action.text):"click".equals(action.action));
+        if(orderPreview)requireOrderPreviewLifetime(issued);
+        if(!emptyInput&&!filledQuery&&!orderPreview&&(!"click".equals(action.action)||!java.util.Arrays.asList(NativeActionSnapshotCheck.OPEN,
                 NativeActionSnapshotCheck.YEAR,NativeActionSnapshotCheck.QUERY,NativeActionSnapshotCheck.SEARCH,NativeActionSnapshotCheck.SEARCH_ICON,NativeActionSnapshotCheck.PREVIEW_SKU,
                 NativeActionSnapshotCheck.CITY_DEPARTURE,NativeActionSnapshotCheck.CITY_ARRIVAL).contains(a.purpose)))return null;
         need(action.toolChildOrigin==null&&a.guard==null&&deadline>issued&&deadline-issued<=8000,
@@ -1994,6 +2106,13 @@ final class NativeAppSession {
         a.guard=new ActionGuard(this,a,issued,deadline);return a.guard;
     }
 
+    private static String attemptActionSha(Attempt attempt){
+        ActionDecision action=attempt.action;Map<String,Object> a=NativeAppEvidence.map();a.put("action_schema",action.actionSchema);a.put("action",action.action);
+        a.put("observation_id",action.observationId);a.put("package",action.packageName);a.put("node_id",action.nodeId);
+        a.put("node_label",action.nodeLabel);a.put("text",action.text);a.put("model_run_id",attempt.run);
+        a.put("ordinal",attempt.ordinal);a.put("step",attempt.step);a.put("before_source_sha256",attempt.before.frame.sourceRecordSha);
+        return NativeAppEvidence.fingerprint(a);
+    }
     private static final class Attempt {
         final int ordinal,step;final String run,purpose;final ActionDecision action;final NativeAppDomain before;
         final NativeCtripFlightPage.Page flight;final NativeXiaomiProductPage.Page product;final long started;
@@ -2026,6 +2145,14 @@ final class NativeAppSession {
             need("wait".equals(action.action)&&++productHomeLoadingWaits<=MAX_PRODUCT_HOME_LOADING_WAITS,"bounded model-issued home loading wait required");
         String purpose="back".equals(action.action)?current.purposes.get("back"):action.nodeId==null?action.action:current.purposes.get(action.nodeId);
         LocalDate date=null;
+        if(NativeActionSnapshotCheck.orderPreviewPurpose(purpose)){
+            requireOrderPreviewLifetime(now);
+            need(orderPreviewProtocol!=null&&current.orderPreview!=null&&pending==null
+                    &&current.orderPreview.protocol==orderPreviewProtocol&&purpose.equals(current.orderPreview.purpose),
+                    "same qualified current order-preview model proposal required");
+            current.orderPreview.requireDecision(action.observationId,action.packageName,action.action,action.nodeId,action.nodeLabel,action.text);
+            orderPreviewOffer=current.orderPreview;
+        }
         if(NativeActionSnapshotCheck.cityProbePurpose(purpose)){
             need(goal.ctripCityProbeRequested()&&!cityProbeSpent&&pending==null&&cityProbeOffer!=null
                     &&cityProbeOffer.before==current.frame&&cityProbeOffer.purpose.equals(purpose),
@@ -2097,6 +2224,8 @@ final class NativeAppSession {
         if(!"wait".equals(action.action)&&!"done".equals(action.action)){acceptedClaim=null;lastDone=null;
             if(!"open_exact_product".equals(purpose)){productOpenProof=null;productSemantic=null;}}
         inFlight=new Attempt(ordinal,step,run,action,current,purpose,flight,product,now,date);
+        if(NativeActionSnapshotCheck.orderPreviewPurpose(purpose))
+            orderPreviewProtocol.reserve(orderPreviewOffer,run,attemptActionSha(inFlight),now);
         Map<String,Object> e=base();e.put("attempt",inFlight.evidence());e.put("same_owner_authorization",authorization.frame().evidence());e.put("dispatch_occurred",false);
         journal.write(String.format(java.util.Locale.ROOT,"native-app-attempt-%02d.json",ordinal),e);
         inFlight.journaled=true;recoverableStaleAttempt=null;
@@ -2113,6 +2242,7 @@ final class NativeAppSession {
         boolean productTypeRead=accepted&&dispatched&&!stale&&provedReturnedProductType(a,actionExecution,finished);
         boolean calendarBack=accepted&&dispatched&&!stale&&provedReturnedCalendarBack(a,actionExecution,finished);
         boolean previewReturned=accepted&&dispatched&&!stale&&provedReturnedPreview(a,actionExecution,finished);
+        boolean orderPreviewReturned=accepted&&dispatched&&!stale&&provedReturnedOrderPreview(a,actionExecution,finished);
         boolean cityReturned=accepted&&dispatched&&!stale&&provedReturnedCityProbe(a,actionExecution,finished);
         boolean release=recovery&&NativeActionSnapshotCheck.QUERY.equals(a.purpose)
                 &&a.date!=null&&queryAttempts.contains(a.date);
@@ -2198,6 +2328,11 @@ final class NativeAppSession {
             outcome.put("automatic_retry",false);outcome.put("sku_semantics_verified",false);
             if(actionExecution!=null)outcome.put("preview_execution_sha256",NativeAppEvidence.fingerprint(actionExecution));
         }
+        if(NativeActionSnapshotCheck.orderPreviewPurpose(a.purpose)){
+            outcome.put("order_preview_attempt_spent",true);outcome.put("order_preview_effect_and_drain_verified",orderPreviewReturned);
+            outcome.put("automatic_retry",false);outcome.put("order_submission_authorized",false);outcome.put("payment_authorized",false);
+            if(actionExecution!=null)outcome.put("order_preview_execution_sha256",NativeAppEvidence.fingerprint(actionExecution));
+        }
         if(NativeActionSnapshotCheck.cityProbePurpose(a.purpose)){
             outcome.put("city_field_attempt_spent",true);outcome.put("city_probe_effect_and_drain_verified",cityReturned);
             outcome.put("city_picker_semantics_verified",false);outcome.put("automatic_retry",false);
@@ -2213,6 +2348,10 @@ final class NativeAppSession {
         }
         if(a.before.preview!=null&&!previewReturned){
             invalidate("preview_effect_or_drain_not_confirmed_no_retry");return;
+        }
+        if(NativeActionSnapshotCheck.orderPreviewPurpose(a.purpose)){
+            if(!orderPreviewReturned){invalidate("order_preview_effect_or_drain_not_confirmed_no_retry");return;}
+            orderPreviewProtocol.returned(a.before.orderPreview,a.run,a.guard.actionSha,NativeAppEvidence.fingerprint(actionExecution),finished);
         }
         // Only the durable receipt above releases a reservation. The old frame
         // and old model run stay unusable; neither a result nor an action is made.
@@ -2395,6 +2534,40 @@ final class NativeAppSession {
                 &&executionNumber(guard,"issued_elapsed_ms")==g.issued&&executionNumber(guard,"deadline_elapsed_ms")==g.deadline
                 &&executionNumber(guard,"state")==1&&Boolean.TRUE.equals(guard.get("single_atomic_claim"))
                 &&g.consumeEnteredOutcome(x);
+    }
+    private boolean provedReturnedOrderPreview(Attempt a,Map<String,Object> x,long finished){
+        if(!NativeActionSnapshotCheck.orderPreviewPurpose(a.purpose))return false;
+        NativeXiaomiOrderPreviewProtocol.Offer offer=a.before.orderPreview;
+        if(offer==null||offer!=orderPreviewOffer||orderPreviewProtocol==null||offer.protocol!=orderPreviewProtocol
+                ||a.before!=current||pending!=null||x==null||!a.purpose.equals(offer.purpose))return false;
+        requireOrderPreviewLifetime(finished);
+        offer.requireDecision(a.action.observationId,a.action.packageName,a.action.action,a.action.nodeId,a.action.nodeLabel,a.action.text);
+        if(!"hepta.action-execution.v1".equals(x.get("schema"))||!"serial_action_worker".equals(x.get("execution_kind"))
+                ||!(x.get("operation_id") instanceof String)||!NativeAppEvidence.id((String)x.get("operation_id"))
+                ||!taskId.equals(x.get("task_id"))||!a.run.equals(x.get("model_run_id"))
+                ||!a.before.frame.observationId.equals(x.get("observation_id"))
+                ||!authorization.authorization.sha256.equals(x.get("authorization_sha256"))
+                ||executionNumber(x,"window_id")!=a.before.frame.windowId||executionNumber(x,"display_id")!=displayId
+                ||!generation.equals(x.get("background_generation")))return false;
+        for(String key:java.util.Arrays.asList("effect_entered","effect_returned","api_accepted","worker_drained",
+                "callback_published","callback_authority_current"))if(!Boolean.TRUE.equals(x.get(key)))return false;
+        if(!Boolean.FALSE.equals(x.get("retired"))||!x.containsKey("retirement_reason")||x.get("retirement_reason")!=null
+                ||!Boolean.FALSE.equals(x.get("automatic_redispatch")))return false;
+        long queued=executionNumber(x,"queued_elapsed_ms"),deadline=executionNumber(x,"deadline_elapsed_ms");
+        long drained=executionNumber(x,"worker_drained_elapsed_ms");
+        if(queued<a.started||deadline<=queued||deadline-queued>8000||drained<queued||drained>finished||finished>=deadline)return false;
+        ActionGuard guard=a.guard;Object raw=x.get("native_action_guard");
+        if(guard==null||guard.action!=a.action||guard.frame!=a.before.frame||!(raw instanceof Map<?,?>)
+                ||queued<guard.issued||deadline!=guard.deadline||!offer.evidence().equals(guard.queryHistory)
+                ||!attemptActionSha(a).equals(guard.actionSha)
+                ||!NativeAppEvidence.fingerprint(offer.evidence()).equals(guard.historySha))return false;
+        Map<?,?> proof=(Map<?,?>)raw;
+        return a.purpose.equals(proof.get("purpose"))&&a.run.equals(proof.get("model_run_id"))
+                &&guard.actionSha.equals(proof.get("action_sha256"))&&guard.historySha.equals(proof.get("query_history_sha256"))
+                &&executionNumber(proof,"attempt_started_elapsed_ms")==a.started
+                &&executionNumber(proof,"issued_elapsed_ms")==guard.issued&&executionNumber(proof,"deadline_elapsed_ms")==guard.deadline
+                &&executionNumber(proof,"state")==1&&Boolean.TRUE.equals(proof.get("single_atomic_claim"))
+                &&guard.consumeEnteredOutcome(x);
     }
     private boolean provedReturnedPreview(Attempt a,Map<String,Object> x,long finished){
         NativeXiaomiPreviewNavigation.Offer offer=a.before.preview;
@@ -2641,6 +2814,9 @@ final class NativeAppSession {
         if(previewOffer!=null){e.put("preview_additional_scroll_attempts_spent",previewScrollAttempts);
             e.put("preview_selector_entry_attempt_spent",previewEntrySpent);e.put("preview_navigation_observed",previewObserved);
             e.put("preview_sku_variant_quantity_confirmation_verified",false);}
+        if(orderPreviewEntry!=null){e.put("ordinary_order_preview_entry",orderPreviewEntry);
+            e.put("order_preview_protocol_phase",orderPreviewProtocol.phase().name().toLowerCase(java.util.Locale.ROOT));
+            e.put("order_preview_semantic_page_contract_verified",false);}
         if(goal.ctripCityProbeRequested()){e.put("city_field_attempt_spent",cityProbeSpent);
             e.put("city_probe_post_click_observed",cityProbeObserved);e.put("city_selection_or_query_verified",false);}
         e.put("product_query_observed",productQueryProof!=null);e.put("product_detail_navigation_observed",productOpenProof!=null);e.put("pending",pending==null?null:pending.evidence());e.put("transitions",transitions);return e;}
@@ -2649,6 +2825,7 @@ final class NativeAppSession {
         if(installed.profileTarget!=null)e.put("profile_target",installed.profileTarget.evidence());return e;}
     private void invalidate(String reason){if(inFlight!=null&&inFlight.guard!=null)inFlight.guard.close();
         if(calendarDateOffer!=null)calendarDateOffer.close();
+        if(orderPreviewProtocol!=null)orderPreviewProtocol.failedAttempt(reason);
         invalid=true;invalidReason=reason;acceptedClaim=null;}
 
     static final class SuccessClaim {
@@ -2676,6 +2853,7 @@ final class NativeAppSession {
         if(inFlight!=null&&inFlight.guard!=null)inFlight.guard.close();
         if(calendarDateOffer!=null)calendarDateOffer.close();
         if(manualFixture!=null)manualFixture.close();
+        if(orderPreviewProtocol!=null)orderPreviewProtocol.retire();
         Map<String,Object> e=base();e.put("action_domain_retired",true);e.put("pending_action",inFlight!=null||pending!=null);
         e.put("invalid",invalid);e.put("invalid_reason",invalidReason);e.put("accepted_completion_candidate",acceptedClaim!=null);
         e.put("progress",progress());journal.write("native-app-retired.json",e);

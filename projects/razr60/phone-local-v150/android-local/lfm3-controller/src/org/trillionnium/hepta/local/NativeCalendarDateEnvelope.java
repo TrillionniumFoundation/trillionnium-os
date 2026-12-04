@@ -134,13 +134,17 @@ final class NativeCalendarDateEnvelope {
         need(projection!=null,"production calendar prompt requires its exact lossless model projection");
         return projection.promptEvidence();
     }
-    void requireUnchangedOriginal()throws Exception{
+    void requireUnchangedOriginal()throws Exception{readUnchangedOriginal();}
+    /** Return the same completely checked private read to a synchronous
+     * derivation. Its bytes carry no live ownership or dispatch authority. */
+    MobiMindPrivateFiles.Read readUnchangedOriginal()throws Exception{
         image.requireCurrent();
         need(originalPath.equals(image.image.getCanonicalFile()),"original screenshot path changed");
         MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(originalPath,8*1024*1024,true);
         need(pngSha256.equals(MobiMindContract.sha(read.bytes)),"sealed screenshot bytes changed");
         read.unchangedPath();image.requireCurrent();
         if(projection!=null)projection.requireStoredModel();
+        return read;
     }
     Map<String,Object> requireFreshReplacement(NativeCalendarDateEnvelope current,long modelCompleted,NativeCalendarDateProtocol.Clock clock)throws Exception{
         need(clock!=null,"actual elapsed-realtime clock required");

@@ -22,6 +22,7 @@ final class NativeAppDomain {
     private final Map<String,Object> providerView,result;
     final NativeXiaomiDetailScroll.Offer detailScroll;
     final NativeXiaomiPreviewNavigation.Offer preview;
+    final NativeXiaomiOrderPreviewProtocol.Offer orderPreview;
     // A model-only restriction over the original Session domain; it grants no action.
     private final TaskAuthorization.Frame imageModalNavigationAuthorization;
     private final Set<String> imageModalNavigationTools;
@@ -38,16 +39,35 @@ final class NativeAppDomain {
     NativeAppDomain(NativeAppEvidence.Frame frame,String phase,Set<String> clicks,Map<String,String> edits,
             Map<String,String> purposes,boolean back,Map<String,Object> providerView,Map<String,Object> result,List<String> missing,
             NativeXiaomiDetailScroll.Offer detailScroll,NativeXiaomiPreviewNavigation.Offer preview){
+        this(frame,phase,clicks,edits,purposes,back,providerView,result,missing,detailScroll,preview,null);
+    }
+    NativeAppDomain(NativeAppEvidence.Frame frame,String phase,Set<String> clicks,Map<String,String> edits,
+            Map<String,String> purposes,boolean back,Map<String,Object> providerView,Map<String,Object> result,List<String> missing,
+            NativeXiaomiDetailScroll.Offer detailScroll,NativeXiaomiPreviewNavigation.Offer preview,
+            NativeXiaomiOrderPreviewProtocol.Offer orderPreview){
         NativeAppEvidence.need(frame!=null&&phase!=null,"native action domain source required");
-        this.detailScroll=detailScroll;this.preview=preview;
+        this.detailScroll=detailScroll;this.preview=preview;this.orderPreview=orderPreview;
         imageModalNavigationAuthorization=null;imageModalNavigationTools=Collections.emptySet();
+        if(orderPreview!=null){
+            NativeAppEvidence.Node node=frame.byId.get(orderPreview.target.node);
+            NativeAppEvidence.need(detailScroll==null&&preview==null&&!back&&result==null
+                    &&"product_order_preview_sku".equals(phase)&&frame.observationId.equals(orderPreview.before.observation)
+                    &&frame.sourceRecordSha.equals(orderPreview.before.recordSha)&&frame.windowId==orderPreview.before.window
+                    &&frame.capturedElapsedMs==orderPreview.before.captured&&node!=null
+                    &&node.path!=null&&node.signature!=null&&node.path.equals(orderPreview.target.path)&&node.signature.equals(orderPreview.target.referenceSha)
+                    &&node.label.equals(orderPreview.target.label)&&node.editable==orderPreview.target.editable
+                    &&purposes.equals(Collections.singletonMap(node.id,orderPreview.purpose))
+                    &&(orderPreview.literal==null?edits.isEmpty()&&clicks.equals(Collections.singleton(node.id)):
+                        clicks.isEmpty()&&"1".equals(orderPreview.literal)&&edits.equals(Collections.singletonMap(node.id,"1"))),
+                    "one original qualified same-frame order-preview model offer required");
+        }
         if(preview!=null)NativeAppEvidence.need(detailScroll==null&&preview.before==frame
                 &&NativeXiaomiPreviewNavigation.PHASE.equals(phase)&&edits.isEmpty()&&!back&&result==null
                 &&purposes.size()==1&&preview.purpose.equals(purposes.get(preview.node.id))
                 &&(preview.scroll()?clicks.isEmpty():clicks.equals(Collections.singleton(preview.node.id))),
                 "one original model selector proposal domain required");
         if(NativeXiaomiPreviewNavigation.CAPTURE_PHASE.equals(phase)||NativeCtripCityProbe.CAPTURE_PHASE.equals(phase))
-            NativeAppEvidence.need(preview==null&&detailScroll==null&&clicks.isEmpty()&&edits.isEmpty()
+            NativeAppEvidence.need(preview==null&&detailScroll==null&&orderPreview==null&&clicks.isEmpty()&&edits.isEmpty()
                     &&purposes.isEmpty()&&!back&&result==null,"unverified selector destination only permits incomplete capture");
         if(detailScroll!=null)NativeAppEvidence.need(detailScroll.before==frame&&NativeXiaomiDetailScroll.PHASE.equals(phase)
                 &&clicks.isEmpty()&&edits.isEmpty()&&!back&&result==null&&purposes.size()==1
@@ -105,7 +125,7 @@ final class NativeAppDomain {
         editValues=source.editValues;purposes=source.purposes;backAllowed=source.backAllowed;
         resultReady=source.resultReady;incompleteLoginReturn=source.incompleteLoginReturn;
         incompleteOrderPreview=source.incompleteOrderPreview;missing=source.missing;
-        providerView=source.providerView;result=source.result;detailScroll=source.detailScroll;preview=source.preview;
+        providerView=source.providerView;result=source.result;detailScroll=source.detailScroll;preview=source.preview;orderPreview=source.orderPreview;
         imageModalNavigationAuthorization=authorization;
         imageModalNavigationTools=Collections.unmodifiableSet(new TreeSet<String>(tools));
     }
@@ -205,6 +225,7 @@ final class NativeAppDomain {
             java.util.Arrays.asList("click","type","back","wait","done"));
         if(detailScroll!=null){out.clear();out.add("scroll");out.add("done");}
         if(preview!=null){out.clear();out.add(preview.scroll()?"scroll":"click");out.add("done");}
+        if(orderPreview!=null){out.clear();out.add(orderPreview.literal==null?"click":"type");out.add("done");}
         if(NativeXiaomiPreviewNavigation.CAPTURE_PHASE.equals(phase)||NativeCtripCityProbe.CAPTURE_PHASE.equals(phase))out.retainAll(Collections.singleton("done"));
         if(original!=null)out.retainAll(original);
         if(clickIds.isEmpty())out.remove("click");if(editValues.isEmpty())out.remove("type");if(!backAllowed)out.remove("back");
@@ -227,6 +248,13 @@ final class NativeAppDomain {
         try{
             NativeAppEvidence.need(action!=null&&action.toolChildOrigin==null&&frame.observationId.equals(action.observationId)
                     &&frame.packageName.equals(action.packageName),"same native model/frame/package required");
+            if(orderPreview!=null){
+                if("done".equals(action.action)){
+                    NativeAppEvidence.need("partial".equals(action.status)||"failure".equals(action.status),
+                            "an outstanding SKU action cannot complete an order preview");return;
+                }
+                orderPreview.requireDecision(action.observationId,action.packageName,action.action,action.nodeId,action.nodeLabel,action.text);return;
+            }
             if(imageModalNavigationRequired()){
                 NativeAppEvidence.need(imageModalNavigationTools.contains(action.action),
                         "unspent image modal Back remains available; choose the current Back or bounded Wait, not done");return;
@@ -292,6 +320,7 @@ final class NativeAppDomain {
         out.put("literal_edit_values",editValues);out.put("back_allowed",backAllowed);out.put("provider",providerView);
         if(detailScroll!=null)out.put("detail_disclosure_scroll",detailScroll.evidence());
         if(preview!=null)out.put("model_selector_navigation",preview.evidence());
+        if(orderPreview!=null)out.put("model_order_preview",orderPreview.evidence());
         if(!resourceClickIds.isEmpty()){
             Map<String,Object> resources=new TreeMap<String,Object>();
             for(String id:resourceClickIds){Map<String,Object> r=frame.byId.get(id).fact("description");
