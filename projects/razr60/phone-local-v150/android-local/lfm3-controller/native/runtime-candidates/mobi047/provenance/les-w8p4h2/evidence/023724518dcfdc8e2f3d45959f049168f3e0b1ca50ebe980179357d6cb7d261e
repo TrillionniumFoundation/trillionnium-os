@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.mobi-les-isolated-source-delta.v1",
+  "baseline": {
+    "path": "/workspace/scratch/369b15ba432b/mobi111-les-w8p4h2-author-r1/baseline/controller-runtime.cpp",
+    "relative_path": "baseline/controller-runtime.cpp",
+    "bytes": 16023,
+    "sha256": "84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98"
+  },
+  "candidate": {
+    "path": "/workspace/scratch/369b15ba432b/mobi111-les-w8p4h2-author-r1/candidate/native/runtime-candidates/mobi047/controller-runtime.cpp",
+    "relative_path": "candidate/native/runtime-candidates/mobi047/controller-runtime.cpp",
+    "bytes": 16950,
+    "sha256": "c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59"
+  },
+  "baseline_original_path": "/workspace/scratch/0c49858b7d4e/razr_resume/reviews/actual107-staging/source/native/runtime-candidates/mobi047/controller-runtime.cpp",
+  "splice_count": 2,
+  "splices": [
+    {
+      "id": "fixed-les-environment",
+      "original_start_byte": 3828,
+      "original_end_byte": 3994,
+      "original_first_line": 106,
+      "original_line_count": 3,
+      "before": "    set_environment(\"LLAMA_MOE_LOOKAHEAD_PREFETCH\", \"0\");\n    set_environment(\"LLAMA_MOE_PREFETCH_REFRESH\", \"0\");\n    set_environment(\"LLAMA_MOE_EXPERT_READY\", \"0\");\n",
+      "after": "    // Isolated LES candidate: W8/P4/H2, single-token decode, no draft.\n    // Refresh admission in the pinned engine requires a real Ready window.\n    set_environment(\"LLAMA_MOE_LOOKAHEAD_PREFETCH\", \"1\");\n    set_environment(\"LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH\", \"4\");\n    set_environment(\"LLAMA_MOE_PREFETCH_READ\", \"4\");\n    set_environment(\"LLAMA_MOE_LOOKAHEAD_HORIZON\", \"2\");\n    set_environment(\"LLAMA_MOE_PREFETCH_QUEUE\", \"4\");\n    set_environment(\"LLAMA_MOE_PREFETCH_WORKERS\", \"2\");\n    set_environment(\"LLAMA_MOE_WINDOW_MAX_ROWS\", \"1\");\n    set_environment(\"LLAMA_MOE_PREFETCH_MAX_ROWS\", \"1\");\n    set_environment(\"LLAMA_MOE_PREFETCH_UNIFIED\", \"1\");\n    set_environment(\"LLAMA_MOE_MATMUL_SPLIT\", \"0\");\n    set_environment(\"LLAMA_MOE_EXPERT_IO_BUDGET\", \"0\");\n    set_environment(\"LLAMA_MOE_PREFETCH_H1_FRONT\", \"0\");\n    set_environment(\"LLAMA_MOE_EXPERT_READY\", \"1\");\n    set_environment(\"LLAMA_MOE_PREFETCH_REFRESH\", \"1\");\n",
+      "candidate_start_byte": 3828,
+      "candidate_end_byte": 4759,
+      "candidate_first_line": 106,
+      "candidate_line_count": 16
+    },
+    {
+      "id": "actual-effective-depth-admission",
+      "original_start_byte": 7237,
+      "original_end_byte": 7314,
+      "original_first_line": 175,
+      "original_line_count": 1,
+      "before": "    if (!context) throw std::runtime_error(\"loaded runtime has no context\");\n",
+      "after": "    if (!context) throw std::runtime_error(\"loaded runtime has no context\");\n    if (llama_get_moe_lookahead_prefetch_depth(context) != 4)\n        throw std::runtime_error(\"LES candidate requires effective prefetch depth 4; no fallback\");\n",
+      "candidate_start_byte": 8002,
+      "candidate_end_byte": 8241,
+      "candidate_first_line": 188,
+      "candidate_line_count": 3
+    }
+  ],
+  "forward_reconstruction_exact": true,
+  "inverse_reconstruction_exact": true,
+  "all_other_bytes_unchanged": true,
+  "generate_and_cancel_suffix_sha256": "9ce8740d5708b51c6ce9725d0299170c83c6445ab7626fb975c82401751036a8",
+  "params_block_sha256": "5365ae8af178c595d452b509ff7e6cf2797ae099c6784edc4b6a7f956acff78a",
+  "patch": {
+    "path": "/workspace/scratch/369b15ba432b/mobi111-les-w8p4h2-author-r1/SOURCE-CHANGES.patch",
+    "relative_path": "SOURCE-CHANGES.patch",
+    "bytes": 2974,
+    "sha256": "ace1538fcaf452566e03721e250574490f94b9dd45bf36f92943f71714073512"
+  },
+  "native_compiled": false,
+  "phone_operations": 0
+}

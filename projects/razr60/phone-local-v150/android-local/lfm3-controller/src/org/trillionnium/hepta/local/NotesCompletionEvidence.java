@@ -33,9 +33,19 @@ public final class NotesCompletionEvidence {
         public final int windowId,displayId,windowType;
         public final boolean metadataObserved,nodesTruncated;
         public final List<Node> nodes;
+        public final org.trillionnium.hepta.background.ProfileTarget profileTarget;
+        public final org.trillionnium.hepta.background.WindowOwnership profileWindow;
+        public final long capturedElapsedMs;
         public Frame(String observationId,String packageName,int windowId,int displayId,
                      String backgroundGeneration,int windowType,boolean metadataObserved,
                      boolean nodesTruncated,List<Node> nodes){
+            this(observationId,packageName,windowId,displayId,backgroundGeneration,windowType,metadataObserved,nodesTruncated,nodes,null,null,-1);
+        }
+        public Frame(String observationId,String packageName,int windowId,int displayId,String backgroundGeneration,
+                int windowType,boolean metadataObserved,boolean nodesTruncated,List<Node> nodes,
+                org.trillionnium.hepta.background.ProfileTarget profileTarget,
+                org.trillionnium.hepta.background.WindowOwnership profileWindow,long capturedElapsedMs){
+            this.profileTarget=profileTarget;this.profileWindow=profileWindow;this.capturedElapsedMs=capturedElapsedMs;
             this.observationId=observationId;this.packageName=packageName;this.windowId=windowId;
             this.displayId=displayId;this.backgroundGeneration=backgroundGeneration;
             this.windowType=windowType;this.metadataObserved=metadataObserved;this.nodesTruncated=nodesTruncated;
@@ -48,6 +58,8 @@ public final class NotesCompletionEvidence {
         public final boolean editable,clickable,scrollable,enabled,password;
         public final ObservedChildText.Result childText;
         public final String observedAppTreeSignature;
+        /** Same-traversal metadata; legacy callers leave these unknown. */
+        public final String className,nativeTreePath;
         private final boolean boundsKnown;
         /** label is the complete original display label, before the existing 36-unit projection.
          * For unavailable/truncated derived child text the bridge must supply an empty label. */
@@ -58,6 +70,12 @@ public final class NotesCompletionEvidence {
         public Node(String id,String packageName,String text,String label,String viewId,String inputTextSha256,
                     int[] bounds,boolean editable,boolean clickable,boolean scrollable,boolean enabled,boolean password,
                     ObservedChildText.Result childText,String observedAppTreeSignature){
+            this(id,packageName,text,label,viewId,inputTextSha256,bounds,editable,clickable,scrollable,enabled,password,
+                    childText,observedAppTreeSignature,null,null);
+        }
+        public Node(String id,String packageName,String text,String label,String viewId,String inputTextSha256,
+                    int[] bounds,boolean editable,boolean clickable,boolean scrollable,boolean enabled,boolean password,
+                    ObservedChildText.Result childText,String observedAppTreeSignature,String className,String nativeTreePath){
             this.id=id;this.packageName=packageName;this.text=text;this.label=label;this.viewId=viewId;
             this.inputTextSha256=inputTextSha256;boundsKnown=bounds!=null&&bounds.length==4;
             left=boundsKnown?bounds[0]:0;top=boundsKnown?bounds[1]:0;
@@ -65,6 +83,7 @@ public final class NotesCompletionEvidence {
             this.editable=editable;this.clickable=clickable;this.scrollable=scrollable;
             this.enabled=enabled;this.password=password;
             this.childText=childText==null?ObservedChildText.notApplicable():childText;this.observedAppTreeSignature=observedAppTreeSignature;
+            this.className=className;this.nativeTreePath=nativeTreePath;
         }
         public int[] bounds(){return new int[]{left,top,right,bottom};}
     }
@@ -73,10 +92,34 @@ public final class NotesCompletionEvidence {
         public final int uid;
         /** Actual sourceDir hash under "base", and actual split hashes under "split:" + split name. */
         public final Map<String,String> apkHashes;
+        public final org.trillionnium.hepta.background.ProfileTarget profileTarget;
         public Installed(String packageName,int uid,Map<String,String> apkHashes){
-            this.packageName=packageName;this.uid=uid;
+            profileTarget=null;this.packageName=packageName;this.uid=uid;
             this.apkHashes=apkHashes==null?null:Collections.unmodifiableMap(new LinkedHashMap<String,String>(apkHashes));
         }
+        public Installed(org.trillionnium.hepta.background.ProfileTarget target){
+            org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(target);profileTarget=target;
+            packageName=target.packageName;uid=target.fullUid;apkHashes=target.apkHashes;
+        }
+    }
+    /** Historical same-frame identity only. Live dispatch still requires the original Service/broker proof. */
+    public static boolean domain(Frame frame,Installed installed){
+        if(frame==null||installed==null)return false;
+        if(installed.profileTarget==null)return frame.profileTarget==null&&frame.profileWindow==null;
+        try{
+            org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(installed.profileTarget);
+            if(frame.profileTarget==null||!installed.profileTarget.same(frame.profileTarget)||frame.profileWindow==null
+                    ||!NOTES.equals(frame.packageName)||frame.displayId<=1)return false;
+            frame.profileWindow.requireMatches(installed.profileTarget,frame.backgroundGeneration,frame.displayId,
+                    frame.windowId,frame.profileWindow.taskId,frame.capturedElapsedMs);return true;
+        }catch(RuntimeException invalid){return false;}
+    }
+    public static boolean sameProfileOwner(org.trillionnium.hepta.background.WindowOwnership before,
+            org.trillionnium.hepta.background.WindowOwnership after){
+        return before!=null&&after!=null&&before.generation.equals(after.generation)
+                &&before.targetSha256.equals(after.targetSha256)&&before.displayId==after.displayId
+                &&before.taskId==after.taskId&&before.parentTaskId==after.parentTaskId&&before.taskTokenId.equals(after.taskTokenId)
+                &&before.userId==after.userId&&before.userSerial==after.userSerial&&before.fullUid==after.fullUid;
     }
     public static final class BodyEvidence {
         public final boolean matched,rawExact,persistentBytesVerified;
@@ -125,7 +168,7 @@ public final class NotesCompletionEvidence {
         String error=frameError(frame);
         if(error!=null)return absentBody(error,body);
         if(!validBody(body))return absentBody("nonempty_valid_owner_body_required",body);
-        if(!installedValid(installed))return absentBody("actual_installed_notes_identity_required",body);
+        if(!installedValid(installed)||!domain(frame,installed))return absentBody("actual_installed_notes_identity_required",body);
         Node context=null,editor=null;int contexts=0,editors=0;
         for(Node node:frame.nodes){
             if(!NOTES.equals(node.packageName)||!node.enabled||node.password)continue;
@@ -134,9 +177,27 @@ public final class NotesCompletionEvidence {
             }
             if(node.editable){editor=node;editors++;}
         }
+        // A full-height Moto editor may fit without advertising a scroll action.
+        // Keep the old scrollable path intact. The additional path requires the
+        // actual WebView class and traversal ancestry; the label alone is not proof.
+        boolean nonScrollableContext=false;
+        if(contexts==0){
+            Node candidate=null;int labelled=0;
+            for(Node node:frame.nodes){
+                if(NOTES.equals(node.packageName)&&node.enabled&&!node.password&&!node.editable
+                        &&"NoteEditor".equals(node.text)){candidate=node;labelled++;}
+            }
+            if(labelled==1&&!candidate.scrollable&&validBounds(candidate)
+                    &&"android.webkit.WebView".equals(candidate.className)
+                    &&nativePath(candidate.nativeTreePath)&&isSha(candidate.observedAppTreeSignature)){
+                context=candidate;contexts=1;nonScrollableContext=true;
+            }
+        }
         if(contexts!=1)return absentBody("unique_observed_NoteEditor_context_required",body);
         if(editors!=1)return absentBody("unique_enabled_nonpassword_editable_required",body);
         if(!validBounds(editor)||!inside(editor,context))return absentBody("editable_outside_observed_editor_bounds",body);
+        if(nonScrollableContext&&!observedEditorDescendant(frame.nodes,context,editor))
+            return absentBody("non_scroll_editor_requires_actual_webview_ancestor",body);
         String rawSha=sha(editor.text),bodySha=sha(body);
         boolean rawExact=body.equals(editor.text);
         boolean observedForty=(body+FORTY_LF).equals(editor.text);
@@ -191,6 +252,77 @@ public final class NotesCompletionEvidence {
         return new ListEvidence(null,item,rule,matchedSource);
     }
 
+    /** The known installed editor is open, but the WebView has published no text child.
+     * This is presentation evidence only. It never proves the requested text. */
+    static boolean opaqueEditor(Frame frame,Installed installed){
+        if(!installedValid(installed)||!domain(frame,installed)||!observedSingleBase(installed)||frameError(frame)!=null||frame.displayId<=0)return false;
+        Node context=null,title=null;
+        for(Node n:frame.nodes){
+            if(!NOTES.equals(n.packageName)||n.editable||n.password||!nativePath(n.nativeTreePath))return false;
+            if("NoteEditor".equals(n.text)){
+                if(context!=null||!n.enabled||n.clickable||!validBounds(n)
+                        ||!"android.webkit.WebView".equals(n.className)||!isSha(n.observedAppTreeSignature))return false;
+                context=n;
+            }
+            if((NOTES+":id/title").equals(n.viewId)){
+                if(title!=null||!"标题".equals(n.text)||!"android.widget.TextView".equals(n.className)
+                        ||!n.enabled||!validBounds(n))return false;
+                title=n;
+            }
+            if((NOTES+":id/note_item_content").equals(n.viewId)||(NOTES+":id/note_summary").equals(n.viewId))return false;
+        }
+        if(context==null||title==null||title.bottom>context.top)return false;
+        for(Node n:frame.nodes)if(n.nativeTreePath.startsWith(context.nativeTreePath+"/"))return false;
+        return true;
+    }
+
+    /** The visible order is measured from the native RecyclerView's child paths.
+     * Raw note text remains in its original local AX observations. */
+    static List<String> orderedSummaryDigests(Frame frame){
+        if(frameError(frame)!=null||frame.displayId<=0)return Collections.emptyList();
+        Node grid=null;int titles=0,pagers=0;
+        for(Node n:frame.nodes){
+            if(!NOTES.equals(n.packageName)||n.editable||n.password||"NoteEditor".equals(n.text))return Collections.emptyList();
+            if((NOTES+":id/title_text").equals(n.viewId)&&"所有笔记".equals(n.text)&&n.enabled&&validBounds(n))titles++;
+            if((NOTES+":id/view_pager2").equals(n.viewId)&&n.scrollable&&n.enabled&&validBounds(n))pagers++;
+            if((NOTES+":id/note_grid").equals(n.viewId)){
+                if(grid!=null||!"androidx.recyclerview.widget.RecyclerView".equals(n.className)||!nativePath(n.nativeTreePath)
+                        ||!n.enabled||!validBounds(n))return Collections.emptyList();
+                grid=n;
+            }
+        }
+        if(grid==null||titles!=1||pagers!=1)return Collections.emptyList();
+        List<String> entries=new ArrayList<String>();
+        for(Node item:frame.nodes){
+            if(!(NOTES+":id/note_item_content").equals(item.viewId))continue;
+            if(!item.enabled||!item.clickable||!validBounds(item)||!inside(item,grid)
+                    ||!(grid.nativeTreePath+"/"+entries.size()).equals(item.nativeTreePath))return Collections.emptyList();
+            String found=null;
+            for(Node summary:frame.nodes){
+                if(!(NOTES+":id/note_summary").equals(summary.viewId)||summary.nativeTreePath==null
+                        ||!summary.nativeTreePath.startsWith(item.nativeTreePath+"/"))continue;
+                ObservedChildText.Source src=summarySource(item,summary.text);
+                if(found!=null||!summary.enabled||!validBody(summary.text)||summary.text.length()>=95
+                        ||summary.text.endsWith("…")||src==null||!"text".equals(src.property)
+                        ||!(item.nativeTreePath+"/"+src.descendantPath).equals(summary.nativeTreePath))return Collections.emptyList();
+                found=src.textSha256;
+            }
+            if(found==null)return Collections.emptyList();
+            entries.add(found);
+        }
+        return entries.size()>=3&&new HashSet<String>(entries).size()>=2
+                ?Collections.unmodifiableList(entries):Collections.<String>emptyList();
+    }
+
+    static boolean insertedAtHead(List<String> before,Frame after,String body){
+        if(before==null||before.size()<3||before.contains(sha(body)))return false;
+        List<String> visible=orderedSummaryDigests(after);
+        if(visible.size()<3||visible.size()>before.size()+1||visible.size()<before.size()
+                ||!sha(body).equals(visible.get(0))||!list(after,body).matched)return false;
+        for(int i=1;i<visible.size();i++)if(!visible.get(i).equals(before.get(i-1)))return false;
+        return true;
+    }
+
     private static ObservedChildText.Source summarySource(Node node,String body){
         ObservedChildText.Result child=node.childText;
         if(!(NOTES+":id/note_item_content").equals(node.viewId)||!node.text.isEmpty()
@@ -236,7 +368,8 @@ public final class NotesCompletionEvidence {
         return null;
     }
     private static boolean installedValid(Installed installed){
-        if(installed==null||!NOTES.equals(installed.packageName)||installed.uid<10000||installed.uid>=90000
+        if(installed==null||!NOTES.equals(installed.packageName)||(installed.profileTarget==null?(installed.uid<10000||installed.uid>=90000)
+                :(installed.uid!=installed.profileTarget.fullUid||!NOTES.equals(installed.profileTarget.packageName)))
                 ||installed.apkHashes==null||installed.apkHashes.isEmpty()||installed.apkHashes.size()>128
                 ||!isSha(installed.apkHashes.get("base")))return false;
         for(Map.Entry<String,String> entry:installed.apkHashes.entrySet()){
@@ -248,6 +381,19 @@ public final class NotesCompletionEvidence {
     }
     private static boolean observedSingleBase(Installed installed){
         return installed.apkHashes.size()==1&&OBSERVED_BASE_APK_SHA256.equals(installed.apkHashes.get("base"));
+    }
+    private static boolean nativePath(String path){
+        return path!=null&&path.matches("0(?:/(?:0|[1-9][0-9]{0,5})){0,127}");
+    }
+    private static boolean observedEditorDescendant(List<Node> nodes,Node context,Node editor){
+        if(!"android.widget.EditText".equals(editor.className)||!nativePath(editor.nativeTreePath)
+                ||!editor.nativeTreePath.startsWith(context.nativeTreePath+"/")
+                ||!isSha(editor.observedAppTreeSignature))return false;
+        for(Node node:nodes){
+            if(node!=context&&context.nativeTreePath.equals(node.nativeTreePath))return false;
+            if(node!=editor&&editor.nativeTreePath.equals(node.nativeTreePath))return false;
+        }
+        return true;
     }
     private static boolean validBounds(Node n){return n.boundsKnown&&n.left>=0&&n.top>=0&&n.right>n.left&&n.bottom>n.top;}
     private static boolean inside(Node n,Node outer){return outer.left<=n.left&&outer.top<=n.top&&n.right<=outer.right&&n.bottom<=outer.bottom;}

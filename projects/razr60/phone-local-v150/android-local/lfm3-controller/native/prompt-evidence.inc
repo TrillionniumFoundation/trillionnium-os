@@ -51,7 +51,7 @@ static bool hepta_capture_prompt_evidence(const Options *o,const Input inputs[4]
     fputs("{\"schema\":\"hepta.private-prompt-evidence.v1\",\"request_id\":",file);json_string(file,o->id);
     fputs(",\"model_profile\":",file);json_string(file,hepta_model_profile->id);
     fputs(",\"model_sha256\":",file);json_string(file,hepta_verified_model_sha);
-    fputs(",\"sdk_source_commit\":\"" SDK_PIN "\",\"llama_source_commit\":\"19cce6919992fdffd92e0ac152caaf1e2b8f254e\",",file);
+    fputs(",\"sdk_source_commit\":\"" SDK_PIN "\",\"llama_source_commit\":\"93cf736a8d1d46aa922e27eb64aa712bcd5ebc30\",",file);
     fputs("\"formatted_prompt_sha256\":",file);json_string(file,formatted_sha);
     fprintf(file,",\"formatted_prompt_bytes\":%zu,\"input_ids_count\":%" PRId32 ",\"input_ids_bytes\":%" PRIu64 ",",bytes,hepta_input_count,(uint64_t)hepta_input_count*4u);
     fputs("\"input_ids_encoding\":\"uint32-little-endian\",\"input_ids_sha256\":",file);json_string(file,ids_sha);

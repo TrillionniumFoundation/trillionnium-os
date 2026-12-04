@@ -1,0 +1,173 @@
+    /** Real Service/Session/Controller code; Android getters, clock and model IO
+     * below are explicit host ports. The archived phone task stays failed. */
+    static final List<Map<String,Object>> postDGetterEvidence=new ArrayList<Map<String,Object>>();
+    static JSONObject getterOriginal(String root,String name,int bytes,String digest)throws Exception{
+        byte[] raw=Files.readAllBytes(Paths.get(root,name));
+        check(raw.length==bytes&&digest.equals(sha(raw)),"exact unchanged complete device original: "+name);
+        return new JSONObject(new String(raw,StandardCharsets.UTF_8));
+    }
+    static int[] armGetterFailure(HeptaAccessibilityService service,Fixture f,boolean postD,Runnable mutation){
+        final int[] fired={0};
+        f.targetReadHook=node->{
+            SearchActionWork work=service.activeSearchAction;
+            if(work==null)return;
+            String target=work.revalidatedRole==null?work.attempt.offer.planning.role.actionPath:work.revalidatedRole.actionPath;
+            if(node!=f.nodes.get(target))return;
+            if((work.firstFinalEventsElapsed>=0)!=postD)return;
+            if(!inMethod("org.trillionnium.hepta.local.HeptaAccessibilityService","observedChildText")
+                    ||!inMethod("org.trillionnium.hepta.local.ObservedChildText","collectTraced")
+                    ||!inMethod("org.trillionnium.hepta.local.HeptaAccessibilityService","readNativeSearchReplacementTargetChain"))return;
+            f.targetReadHook=null;fired[0]++;
+            if(mutation!=null)mutation.run();
+            throw new IllegalStateException("explicit synthetic unavailable getter at the recorded post-D boundary");
+        };
+        return fired;
+    }
+    static NoEffectRun getterRun(HeptaAccessibilityService s,Fixture f,NativeSearchSession.Attempt attempt)throws Exception{
+        int[] injected=armGetterFailure(s,f,true,null);
+        NoEffectRun run=submitCapturedSearch(s,f,attempt);actionIo.one();
+        check(injected[0]==1,"one actual post-D getter port failed");
+        check(run.work.childGetterRefusal!=null&&run.work.postDGetterReplanEligible,"actual first-D failure recorded eligibility");
+        check(run.work.state.isDrained()&&run.work.currentGraph==null&&!actionSlot.pending(),"original worker finally closed graphs and drained slot");
+        check(f.effects==0&&!run.work.platformCallInvoked&&!run.work.state.effectEntered(),"no input/effect in the old failed attempt");
+        check(run.proof==null&&run.outcome==null&&run.work.sealedDiagnostic!=null,"physical drain alone does not mint callback authority");
+        for(NodeData n:f.nodes.values())check(n.obtained==n.recycled,"all acquired Android port references released");
+        return run;
+    }
+    static void getterMarker(NoEffectRun run){
+        run.marker();
+        check(run.outcome!=null&&!run.outcome.accepted&&!run.outcome.dispatched&&run.outcome.stale,"old callback remains a failed unexecuted action");
+    }
+    static void getterRecordedFixture(Fixture f,JSONObject pair){
+        f.refreshGraphChildren=true;
+        f.graphHook=()->{recordedHomeSample(f,pair.getJSONObject("latest_D"));f.syncNodes();};
+    }
+    static void getterSuccessCase(JSONObject recordedPair)throws Exception{
+        HeptaAccessibilityService s=new HeptaAccessibilityService();
+        NativeSearchNoEffectControllerHost controller=new NativeSearchNoEffectControllerHost(s);
+        try(Fixture f=s.new Fixture(controller)){
+            if(recordedPair!=null)getterRecordedFixture(f,recordedPair);
+            controller.bind(f);final long chain=f.base.search.chainDeadlineElapsed,task=f.base.search.taskDeadlineElapsed;
+            final SearchActionWork[] old={null};final int[] failures={0};
+            controller.beforeModel=n->{
+                if(n==1)armGetterFailure(s,f,true,()->{old[0]=s.activeSearchAction;failures[0]++;});
+                if(n==2){
+                    check(old[0]!=null&&old[0].state.isDrained()&&!old[0].state.effectEntered(),"actual old worker drained before second model");
+                    old[0].attempt.requireClosedForSuccessor();
+                    check(!Boolean.TRUE.equals(old[0].attempt.evidence().get("claimed")),"old Attempt is permanently closed and unclaimed");
+                    check(f.effects==0,"new model starts before any platform call");
+                }
+            };
+            Throwable failure=pumpController(controller,f);if(failure!=null)throw new AssertionError("actual new-model successor failed",failure);
+            check(failures[0]==1&&controller.modelCalls==2&&controller.modelRuns.size()==2,"two distinct synthetic model invocations in actual controller");
+            check(!controller.modelRuns.get(0).equals(controller.modelRuns.get(1))
+                    &&!controller.modelObservations.get(0).equals(controller.modelObservations.get(1)),"old output and old observation are never reused");
+            check(f.effects==1&&controller.oldAxCalls==1,"only the new model intent enters one real host input port");
+            check(f.base.search.chainDeadlineElapsed==chain&&f.base.search.taskDeadlineElapsed==task,"original global task and chain deadlines unchanged");
+            check(old[0].childGetterRefusal.get("failed_getter_is_not_a_signature_match").equals(Boolean.TRUE)
+                    &&old[0].childGetterRefusal.get("old_attempt_reusable").equals(Boolean.FALSE),"diagnostic never substitutes a signature or reusable click");
+            Map<String,Object> row=new LinkedHashMap<String,Object>();
+            row.put("kind",recordedPair==null?"synthetic_actual_controller":"recorded_D_values_with_synthetic_getter_and_model_IO");
+            row.put("actual_phone_getter_operation_known",false);row.put("old_failed_diagnostic",old[0].childGetterRefusal);
+            row.put("new_model_runs",controller.modelRuns);row.put("new_observations",controller.modelObservations);
+            row.put("platform_effects",f.effects);row.put("actual_model_calls",0);row.put("phone_operations",0);postDGetterEvidence.add(row);
+        }
+    }
+    static void postDGetterCases(String[] args)throws Exception{
+        NativeProfileIdentityHostTest.workspace=Paths.get(args[1]);Files.createDirectories(NativeProfileIdentityHostTest.workspace);
+        one("getter_actual_controller_fresh_observation_new_model_single_input",()->getterSuccessCase(null));
+        one("getter_unclaimed_proof_requires_actual_serial_marker_and_new_offer",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                NativeSearchSession.Attempt a=afterTargetIntent(f);long oldDeadline=a.deadlineElapsed,chain=f.base.search.chainDeadlineElapsed;
+                NoEffectRun run=getterRun(s,f,a);getterMarker(run);
+                check(run.proof!=null&&"post_D_child_getter_unavailable_before_claim".equals(run.proof.evidence().get("rejection_reason")),"opaque successor proof has exact new cause");
+                check(Boolean.FALSE.equals(run.work.childGetterRefusal.get("cleanup_release_failed")),"all local child releases completed");
+                run.closeOld();NativeSearchSession.Offer next=run.publish();
+                check(a.deadlineElapsed==oldDeadline&&f.base.search.chainDeadlineElapsed==chain,"old attempt and chain never renewed");
+                completeFreshSearch(s,f,next,"9876543210abcdef9876543210abcdef");
+                rejected(()->run.closeOld());
+            }
+        });
+        for(final String mode:Arrays.asList("cancel","expired","foreign_task","foreign_background","unknown_event","platform_possible","diagnostic_changed","D_removed","order_removed")){
+            one("getter_no_successor_after_"+mode,()->{
+                HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                    NoEffectRun run=getterRun(s,f,afterTargetIntent(f));
+                    if("cancel".equals(mode))f.cancelled=true;
+                    if("expired".equals(mode))SystemClock.now=run.attempt.deadlineElapsed;
+                    if("foreign_task".equals(mode))s.lease="foreign-task";
+                    if("foreign_background".equals(mode))s.taskBackground=null;
+                    if("unknown_event".equals(mode))successorEvent(s,0);
+                    if("platform_possible".equals(mode))run.work.platformCallInvoked=true;
+                    if("diagnostic_changed".equals(mode)){
+                        Map<String,Object> wrong=new LinkedHashMap<String,Object>(run.work.childGetterRefusal);wrong.put("latest_D_sha256",NativeSearchSessionHostTest.H);
+                        run.work.childGetterRefusal=NativeAppEvidence.immutableMap(wrong);
+                    }
+                    if("D_removed".equals(mode))run.work.latestSnapshot=null;
+                    if("order_removed".equals(mode))run.work.replacementTargetProof=null;
+                    run.marker();check(run.proof==null&&f.effects==0,"no authority after changed original state: "+mode);
+                }
+            });
+        }
+        one("getter_unknown_event_during_failure_never_becomes_a_getter_successor",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                NativeSearchSession.Attempt a=afterTargetIntent(f);int[] injected=armGetterFailure(s,f,true,()->successorEvent(s,0));
+                NoEffectRun run=submitCapturedSearch(s,f,a);actionIo.one();if(actionIo.hasJobs())actionIo.one();if(s.main.hasJobs())s.main.one();
+                check(injected[0]==1&&run.work.childGetterRefusal!=null&&!run.work.postDGetterReplanEligible,"original event guard rejects getter-boundary pollution");
+                check(run.proof==null&&f.effects==0,"unknown events grant no getter continuation");
+            }
+        });
+        one("getter_pre_D_failure_does_not_gain_post_D_successor",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                NativeSearchSession.Attempt a=afterTargetIntent(f);int[] injected=armGetterFailure(s,f,false,null);
+                NoEffectRun run=submitCapturedSearch(s,f,a);actionIo.one();if(actionIo.hasJobs())actionIo.one();if(s.main.hasJobs())s.main.one();
+                check(injected[0]==1&&!run.work.postDGetterReplanEligible,"pre-D getter failure cannot establish completed D authority; injected="+injected[0]);
+                check(run.proof==null&&f.effects==0,"no continuation outside first-D boundary");
+            }
+        });
+        one("getter_second_unavailable_attempt_cannot_mint_a_third_model",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();NativeSearchNoEffectControllerHost controller=new NativeSearchNoEffectControllerHost(s);
+            try(Fixture f=s.new Fixture(controller)){
+                controller.bind(f);controller.beforeModel=n->armGetterFailure(s,f,true,null);
+                Throwable failure=pumpController(controller,f);
+                check(failure!=null&&controller.modelCalls==2&&f.effects==0,"explicit one-successor allowance fails closed after second getter failure");
+            }
+        });
+        one("getter_second_model_cannot_replay_first_model_run_id",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();NativeSearchNoEffectControllerHost controller=new NativeSearchNoEffectControllerHost(s);
+            try(Fixture f=s.new Fixture(controller)){
+                controller.bind(f);controller.repeatFirstRun=true;controller.beforeModel=n->{if(n==1)armGetterFailure(s,f,true,null);};
+                Throwable failure=pumpController(controller,f);
+                check(failure!=null&&controller.modelCalls==2&&f.effects==0,"spent output identity cannot dispatch even with fresh observation");
+            }
+        });
+        final String originalRoot=System.getProperty("hepta.test.postDGetterOriginals");
+        if(originalRoot!=null){
+            final JSONObject action=getterOriginal(originalRoot,"step-01-action.json",279040,"0fc8380f93d096fe66765fe736db312cf7251f14a21b2cd2764cb38619507492");
+            final JSONObject planning=getterOriginal(originalRoot,"22256c4510b74302b1e086c8957a868d-native-search-planning.json",125610,"bd801a52d40fde2c0c69365c33d00a04a18daf60e7c9bbe71f03fa07eb61cd1b");
+            final JSONObject navigation=getterOriginal(originalRoot,"native-search-navigation-attempt.json",2560,"5efb0a4faf55e72b4dd6f3aa5f0af204579de5132361e3f8a92774475765338d");
+            final JSONObject execution=action.getJSONObject("action_execution"),pair=execution.getJSONObject("native_search_execution");
+            one("getter_archived_phone_run_is_failed_pre_effect_and_does_not_claim_getter_identity",()->{
+                check(!action.getBoolean("accepted")&&!action.getBoolean("dispatched")&&action.getBoolean("stale"),"archived phone action stays failed");
+                check(action.getString("detail").endsWith("stale:replacement target child getters unavailable"),"exact archived refusal");
+                check(!execution.getBoolean("effect_entered")&&!pair.getBoolean("platform_call_invoked")
+                        &&execution.getBoolean("worker_drained")&&!action.getJSONObject("attempt").getBoolean("claimed"),"actual pre-effect drained state");
+                check(execution.getLong("worker_drained_elapsed_ms")<execution.getLong("deadline_elapsed_ms"),"archived failure was inside original deadline");
+                check(pair.getLong("first_final_event_check_elapsed_ms")>=pair.getLong("D_snapshot_completed_elapsed_ms")
+                        &&pair.getJSONObject("initial_census_read_order").getLong("post_D_getter_check_completed_elapsed_ms")==-1,"actual complete D precedes getter failure");
+                check(!pair.has("child_getter_refusal"),"old trace never recorded exact failed getter or child");
+                check(planning.getString("observation_id").equals(execution.getString("observation_id"))
+                        &&navigation.getJSONObject("attempt").getString("task_id").equals(execution.getString("task_id")),"actual original observation and task linkage");
+                check(action.getJSONObject("attempt").getString("planning_receipt_sha256").equals("bd801a52d40fde2c0c69365c33d00a04a18daf60e7c9bbe71f03fa07eb61cd1b"),"raw planning SHA bound by original action");
+            });
+            one("getter_archived_complete_D_values_new_synthetic_model_loop",()->getterSuccessCase(pair));
+        }
+        boolean pass=true;for(Map<String,Object> row:cases)pass&=Boolean.TRUE.equals(row.get("passed"));
+        Map<String,Object> report=new LinkedHashMap<String,Object>();report.put("schema","hepta.native-search-post-D-getter-cases.v1");
+        report.put("all_pass",pass);report.put("case_count",cases.size());report.put("assertions",assertions);report.put("results",cases);
+        report.put("evidence",postDGetterEvidence);report.put("original_replay",originalRoot!=null);
+        report.put("phone_operations",0);report.put("actual_model_calls",0);report.put("business_verified",false);
+        report.put("original_device_run_remains_failed",true);
+        Files.write(Paths.get(args[0]),(new JSONObject(report).toString(2)+"\n").getBytes(StandardCharsets.UTF_8));
+        System.out.println(new JSONObject().put("all_pass",pass).put("cases",cases.size()).put("assertions",assertions));
+        if(!pass)throw new AssertionError("focused post-D getter cases failed");
+    }

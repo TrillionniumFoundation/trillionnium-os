@@ -21,8 +21,7 @@ static int hepta_take_warm_arguments(int *argc,char **argv) {
     if(!generation&&!task&&!directory)return 0;
     if(!generation||!task||!directory||!id_ok(hepta_warm_generation)||!id_ok(hepta_warm_task_id)
        ||!canonical(hepta_warm_session_dir))return -1;
-    struct stat st;
-    if(lstat(hepta_warm_session_dir,&st)<0||!S_ISDIR(st.st_mode)||st.st_uid!=getuid()||(st.st_mode&0777)!=0700)return -1;
+    if(!private_directory_stat(hepta_warm_session_dir,NULL))return -1;
     hepta_warm_enabled=true;return 0;
 }
 static bool hepta_warm_prepare_control(void) {
@@ -73,6 +72,7 @@ static bool hepta_warm_terminal(const Options *o,bool close_requested,int status
     FILE *f=fdopen(dup(dest.fd),"w");if(!f)goto terminal_close;
     fputs("{\"schema\":\"hepta.geniex-task-session.result.v1\",\"process_exit_observed\":false,\"worker_generation\":",f);
     json_string(f,hepta_warm_generation);fputs(",\"task_id\":",f);json_string(f,hepta_warm_task_id);
+    fputc(',',f);hepta_write_sdk_exception(f);
     fprintf(f,",\"pid\":%ld,\"requests_received\":%d,\"requests_completed\":%d,\"model_hash_count\":%d,"
         "\"sdk_init_count\":%d,\"model_create_count\":%d,\"model_reset_count\":%d,"
         "\"model_metadata_unchanged_before_close\":%s,\"close_requested\":%s,\"signal_observed\":%d,"

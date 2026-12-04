@@ -2,7 +2,7 @@ package org.trillionnium.hepta.local;
 
 /** Closed artifact allowlist. Names never select an arbitrary path or model family. */
 public final class ModelProfile {
-    public static final String LLAMA_COMMIT="19cce6919992fdffd92e0ac152caaf1e2b8f254e";
+    public static final String LLAMA_COMMIT="93cf736a8d1d46aa922e27eb64aa712bcd5ebc30";
     public static final ModelProfile LFM3=new ModelProfile("lfm3-1.7b-qad-q4_0","LFM3-1.7B",
             "LiquidAI/LFM3-1.7B-GGUF","", "LFM3-1.7B-QAD-Q4_0.gguf",1049615680L,
             "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452","lfm3",true,3L<<30);
@@ -30,11 +30,38 @@ public final class ModelProfile {
     public static final ModelProfile LFM25_8B_A1B=new ModelProfile("lfm2.5-8b-a1b-q4_0","LFM2.5-8B-A1B（实验）",
             "LiquidAI/LFM2.5-8B-A1B-GGUF","49c14831707011e64d70b2ebd8462ba08d608434","LFM2.5-8B-A1B-Q4_0.gguf",4844678368L,
             "48ed1465d761311b2fd57b7fb46cf969a20b3a8281945b04e10f52bd1609e715","lfm2moe",true,7L<<30);
+    // Pinned visual candidate. The original observation choice remains explicit;
+    // tools are restricted to the qualified native flight route before bootstrap.
+    // The language weights are distinct
+    // from text LFM3 even though both use lfm3. A pinned F16 projector is required.
+    // Four GiB is engineering admission headroom, not measured peak memory.
+    public static final ModelProfile LFM3_VL_2B=new ModelProfile("lfm3-vl-2b-qad-q4_0","LFM3-VL 2B（视觉候选）",
+            "LiquidAI/LFM3-VL-2B-GGUF","1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+            "LFM3-VL-2B-QAD-Q4_0.gguf",1049615648L,
+            "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6","lfm3",true,4L<<30);
+    // Separate pinned projector and an observed image are required by the visual adapter.
+    // This admission threshold is engineering headroom, not measured peak memory.
+    public static final ModelProfile GUI_OWL_4B=new ModelProfile("gui-owl-1.5-4b-instruct-i1-q4_0","GUI-Owl 1.5 4B（视觉候选）",
+            "mradermacher/GUI-Owl-1.5-4B-Instruct-i1-GGUF","86a5a5659edfba4f5e10efed46ac448ae3562467",
+            "GUI-Owl-1.5-4B-Instruct.i1-Q4_0.gguf",2375774624L,
+            "c71f372d2e2b71f173622f1966ac6a1bc60da1c2dbdd6d92534ab6f83724b8df","qwen3vl",true,6L<<30);
+    // Separate exact visual profile; the existing E2B text profile is unchanged.
+    // Six GiB is engineering admission headroom (text floor plus projector),
+    // not a measured combined RAM peak. Current-frame and task gates still apply.
+    public static final ModelProfile GEMMA4_E2B_VL=new ModelProfile("gemma4-e2b-qat-q4_0-vl","Gemma 4 E2B（视觉实验）",
+            "google/gemma-4-E2B-it-qat-q4_0-gguf","675cff42a74c774d6cb76f76d8eacb49b48c9b93",
+            "gemma-4-E2B_q4_0-it.gguf",3349516256L,
+            "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634","gemma4",true,6L<<30);
     // Experimental text-only Qwen candidate. The 5 GiB admission threshold is
     // qualification headroom, not a measured peak. No projector is admitted.
     public static final ModelProfile QWEN35_4B=new ModelProfile("qwen3.5-4b-q4_0","Qwen 3.5 4B（实验）",
             "unsloth/Qwen3.5-4B-GGUF","e87f176479d0855a907a41277aca2f8ee7a09523","Qwen3.5-4B-Q4_0.gguf",2583221408L,
             "298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb","qwen35",true,5L<<30);
+    // Separate, fully pinned text-only quantization. Five GiB is the existing
+    // 4B engineering admission floor, not a measured device peak or qualification.
+    public static final ModelProfile QWEN35_4B_FRAQTL_V2=new ModelProfile("qwen3.5-4b-fraqtl-q4_0-v2","Qwen 3.5 4B fraQtl v2（实验）",
+            "fraQtl/Qwen3.5-4B-NPU-GGUF","3e781c120242a21ad43edc86427c58bc0530fd90",
+            "Qwen3.5-4B-fraQtl-Q4_0-v2.gguf",2583180384L,"b1f0dd85921d06f8e2a908ba6d1d65e1644ba3e06701812fb2bc3279e5fcaa67","qwen35",true,5L<<30);
     // Experimental 9B text-only candidate. This 8 GiB admission threshold is
     // qualification headroom, not measured peak RAM. Vision is not admitted.
     public static final ModelProfile QWEN35_9B=new ModelProfile("qwen3.5-9b-q4_0","Qwen 3.5 9B（实验）",
@@ -52,6 +79,12 @@ public final class ModelProfile {
     public static final ModelProfile NANBEIGE42_3B=new ModelProfile("nanbeige4.2-3b-q4_k_m","Nanbeige4.2 3B（实验）",
             "bartowski/Nanbeige_Nanbeige4.2-3B-GGUF","210b0d6d6c1046044c7ea9d16c9ce3b5716ec2d2","Nanbeige_Nanbeige4.2-3B-Q4_K_M.gguf",2684023968L,
             "b92d2e35c9876b0c4bc671996360204f4149d0546c23d5954d5eb3b106c81f24","nanbeige",true,6L<<30);
+    // Flash-streamed text-only candidate. Full trained top-k is retained; 5 GiB
+    // is launch headroom and does not represent total RAM or a measured peak.
+    public static final ModelProfile MOBI047_35B=new ModelProfile("minicpm47-35b-a3b-mobi047","MiniCPM-V 4.7 35B-A3B（专家流式实验）",
+            "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon","f125f5a71552e70ccc2d5b0061f77f311bee70c5",
+            "minicpm47-les-hexagon.gguf",1662732800L,
+            "a1e700ae07b0d46ccf06b3fc65da503ef3adaeaa149b741a3da04fb48d8f2f83","qwen35moe",true,5L<<30);
     public final String id,displayName,repository,revision,fileName,sha256,architecture;
     public final long bytes,minimumAvailableBytes;
     public final boolean exactTokenizationRequired;
@@ -63,17 +96,31 @@ public final class ModelProfile {
     }
     public static ModelProfile named(String id){
         if(LFM3.id.equals(id))return LFM3;
+        if(MOBI047_35B.id.equals(id))return MOBI047_35B;
         if(LFM25_8B_A1B.id.equals(id))return LFM25_8B_A1B;
+        if(GUI_OWL_4B.id.equals(id))return GUI_OWL_4B;
+        if(LFM3_VL_2B.id.equals(id))return LFM3_VL_2B;
         if(MINICPM5.id.equals(id))return MINICPM5;
         if(SPARK.id.equals(id))return SPARK;
         if(GEMMA4_E4B.id.equals(id))return GEMMA4_E4B;
         if(GEMMA4_E2B.id.equals(id))return GEMMA4_E2B;
+        if(GEMMA4_E2B_VL.id.equals(id))return GEMMA4_E2B_VL;
         if(BOLT_E4B.id.equals(id))return BOLT_E4B;
         if(QWEN35_4B.id.equals(id))return QWEN35_4B;
+        if(QWEN35_4B_FRAQTL_V2.id.equals(id))return QWEN35_4B_FRAQTL_V2;
         if(QWEN35_9B.id.equals(id))return QWEN35_9B;
         if(BONSAI2_9B.id.equals(id))return BONSAI2_9B;
         if(ORVENA4B.id.equals(id))return ORVENA4B;
         if(NANBEIGE42_3B.id.equals(id))return NANBEIGE42_3B;
         throw new IllegalArgumentException("unknown pinned model_profile");
+    }
+    public boolean mobi047(){return this==MOBI047_35B;}
+    public boolean visual(){return this==GUI_OWL_4B||this==LFM3_VL_2B||this==GEMMA4_E2B_VL;}
+    /** Closed private directories; a profile ID never becomes a filesystem path. */
+    public String visualDirectory(){
+        if(this==GUI_OWL_4B)return "gui-owl-model";
+        if(this==GEMMA4_E2B_VL)return "gemma4-e2b-vl-model";
+        if(this==LFM3_VL_2B)return "lfm3-vl-model";
+        throw new IllegalArgumentException("text profile has no visual model directory");
     }
 }

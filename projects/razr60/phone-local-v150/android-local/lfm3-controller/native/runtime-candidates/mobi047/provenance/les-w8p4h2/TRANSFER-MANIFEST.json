@@ -1,0 +1,1421 @@
+{
+  "actual_compiler_input_count": 55,
+  "completion": {
+    "bytes": 111243,
+    "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/VERIFICATION-RESULT.json",
+    "sha256": "3d674f0154c49f543131188fe2ebd75d7b649c26035e28063fd3aecf5ec68ded"
+  },
+  "groups": {
+    "actual_compiler_inputs": [
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/base64.hpp",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/build-info.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/chat.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/common.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/download.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/fit.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/caps.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/lexer.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/parser.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/runtime.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/string.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/utils.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/value.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/json-schema-to-grammar.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/log.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/peg-parser.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/sampling.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/speculative.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-alloc.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-backend.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-cpu.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-opt.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/gguf.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include/llama-cpp.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include/llama.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src/llama-ext.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd/mtmd-helper.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd/mtmd.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-chat.cpp",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-chat.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-common.cpp",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-common.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-context.cpp",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-context.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-http.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-queue.cpp",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-queue.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-task.cpp",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-task.h",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor/nlohmann/json.hpp",
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor/nlohmann/json_fwd.hpp",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/generated/runtime-pins.h",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-contract.h",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-runtime.cpp",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-runtime.h",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/mobi-worker.cpp",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/model-pins.h",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/worker-protocol.h",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/generation-bridge.c",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/guard-io.h",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/owned-generation.inc",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/parent-death-guard.h",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/private-io.inc",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/sha256-dispatch.h"
+    ],
+    "checks-stderr": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libhepta_mobi047_runner.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-base.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-cpu.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-hexagon.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-htp-v79.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047a-common.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047a.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm04o.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm04t.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm47.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/worker-dynamic-symbols.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/llama-provider-dynamic-symbols.stderr"
+    ],
+    "checks-stdout": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libhepta_mobi047_runner.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-base.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-cpu.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-hexagon.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-htp-v79.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047a-common.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047a.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm04o.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm04t.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm47.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/worker-dynamic-symbols.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/llama-provider-dynamic-symbols.stdout"
+    ],
+    "compiler_dependency_files": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/generation-bridge.d",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/hepta-controller-runtime.d",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/hepta-mobi-worker.d",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-chat.d",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-common.d",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-context.d",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-queue.d",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-task.d"
+    ],
+    "completion": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/VERIFICATION-RESULT.json"
+    ],
+    "completion_source": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-native-completion-author-369b-r1/complete_verification.py"
+    ],
+    "configuration": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-native-build-author-369b-r1/CONFIG-REVIEW.json"
+    ],
+    "historical_noncompiler_provenance": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/build_mobi107_memory_369b_r1.py",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi107-memory-native-369b-r1/INPUT.json",
+      "/Users/qianqi/hepta-razr-root1876-20261129/source106-integrated-20261202-r1/native/runtime-candidates/mobi047/provenance/prefill512/ANDROID-BUILD-RESULT.json"
+    ],
+    "original_builder": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-native-build-author-369b-r1/build_native.py"
+    ],
+    "original_compiler_records-stderr": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/compiler-version.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-chat.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-queue.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-task.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-common.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/hepta-controller-runtime.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/hepta-mobi-worker.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/compile-existing-generation-bridge.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-context.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/link-app-uid-worker.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/strip-app-uid-worker.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libhepta_mobi047_runner.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-base.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-cpu.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-hexagon.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-htp-v79.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047a-common.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047a.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm04o.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm04t.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm47.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/worker-dynamic-symbols.stderr",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/llama-provider-dynamic-symbols.stderr"
+    ],
+    "original_compiler_records-stdout": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/compiler-version.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-chat.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-queue.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-task.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-common.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/hepta-controller-runtime.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/hepta-mobi-worker.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/compile-existing-generation-bridge.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-context.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/link-app-uid-worker.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/strip-app-uid-worker.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libhepta_mobi047_runner.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-base.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-cpu.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-hexagon.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-htp-v79.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047a-common.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047a.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm04o.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm04t.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm47.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/worker-dynamic-symbols.stdout",
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/llama-provider-dynamic-symbols.stdout"
+    ],
+    "original_failed_build": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/ANDROID-BUILD-RESULT.json"
+    ],
+    "parent_build": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/source111-integrated-20261202-r1/native/runtime-candidates/mobi047/provenance/memory128/ANDROID-BUILD-RESULT.json"
+    ],
+    "ready": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/PACKAGE-READY.json"
+    ],
+    "source_changes": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-native-build-author-369b-r1/SOURCE-CHANGES.json"
+    ],
+    "source_predecessors": [
+      "/Users/qianqi/hepta-razr-root1876-20261129/source111-integrated-20261202-r1/src/org/trillionnium/hepta/local/Mobi047Pins.java",
+      "/Users/qianqi/hepta-razr-root1876-20261129/source111-integrated-20261202-r1/native/runtime-candidates/mobi047/controller-runtime.cpp"
+    ],
+    "upstream_licenses": [
+      "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/LICENSE"
+    ]
+  },
+  "historical_noncompiler_provenance_count": 3,
+  "licenses": [
+    "LICENSE"
+  ],
+  "mapping": [
+    {
+      "entry": "evidence/94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "original": {
+        "bytes": 1078,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/LICENSE",
+        "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+      }
+    },
+    {
+      "entry": "evidence/57f595aa0a206c4dec9a84b90a3416028a242da4dd8f219afc0859a6ccb7efe7",
+      "original": {
+        "bytes": 12878,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/base64.hpp",
+        "sha256": "57f595aa0a206c4dec9a84b90a3416028a242da4dd8f219afc0859a6ccb7efe7"
+      }
+    },
+    {
+      "entry": "evidence/a255949ff4f726bef2dc3464188ad05a8af4465689a0939503940066eefbb393",
+      "original": {
+        "bytes": 226,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/build-info.h",
+        "sha256": "a255949ff4f726bef2dc3464188ad05a8af4465689a0939503940066eefbb393"
+      }
+    },
+    {
+      "entry": "evidence/a6c718f2f332ea0d9d9a3b0b671bb120ec9942535009794ed11d354bae79a257",
+      "original": {
+        "bytes": 13763,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/chat.h",
+        "sha256": "a6c718f2f332ea0d9d9a3b0b671bb120ec9942535009794ed11d354bae79a257"
+      }
+    },
+    {
+      "entry": "evidence/4f826ddb722af1e91266b64a5c415739007926337f5203dd125202ec6e81662b",
+      "original": {
+        "bytes": 56959,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/common.h",
+        "sha256": "4f826ddb722af1e91266b64a5c415739007926337f5203dd125202ec6e81662b"
+      }
+    },
+    {
+      "entry": "evidence/bed9ee3abf336df54addb5eb6b9d56623491a9193ac6e3f46169303e0ef1861f",
+      "original": {
+        "bytes": 3950,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/download.h",
+        "sha256": "bed9ee3abf336df54addb5eb6b9d56623491a9193ac6e3f46169303e0ef1861f"
+      }
+    },
+    {
+      "entry": "evidence/e5b42a39db77e33f054190f5dad098810299442b6d8d5782c44db9cc0ea5aaa2",
+      "original": {
+        "bytes": 2786,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/fit.h",
+        "sha256": "e5b42a39db77e33f054190f5dad098810299442b6d8d5782c44db9cc0ea5aaa2"
+      }
+    },
+    {
+      "entry": "evidence/a0a79b4c22f4e73cca9eeeb89b093bd31387c5548086201c419e13df7db1bb69",
+      "original": {
+        "bytes": 737,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/caps.h",
+        "sha256": "a0a79b4c22f4e73cca9eeeb89b093bd31387c5548086201c419e13df7db1bb69"
+      }
+    },
+    {
+      "entry": "evidence/93aecd72cc952fab08f657aa2a70e9f58421672b19d3179f8bdf555e683a1cc7",
+      "original": {
+        "bytes": 5354,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/lexer.h",
+        "sha256": "93aecd72cc952fab08f657aa2a70e9f58421672b19d3179f8bdf555e683a1cc7"
+      }
+    },
+    {
+      "entry": "evidence/6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316",
+      "original": {
+        "bytes": 533,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/parser.h",
+        "sha256": "6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316"
+      }
+    },
+    {
+      "entry": "evidence/f2066100fad6e2785b135f6e21492184e30defc4c9e2a0b08c7036afb72aa05d",
+      "original": {
+        "bytes": 21214,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/runtime.h",
+        "sha256": "f2066100fad6e2785b135f6e21492184e30defc4c9e2a0b08c7036afb72aa05d"
+      }
+    },
+    {
+      "entry": "evidence/4cbff76daf9c9e23da83310cf1b667b710777f074598277222e4650e055c8bd7",
+      "original": {
+        "bytes": 1763,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/string.h",
+        "sha256": "4cbff76daf9c9e23da83310cf1b667b710777f074598277222e4650e055c8bd7"
+      }
+    },
+    {
+      "entry": "evidence/61ae8bc57a7a551bdfb294a23a0ef8b5ba8e3cf4d695389f0f0797e2d7689781",
+      "original": {
+        "bytes": 5154,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/utils.h",
+        "sha256": "61ae8bc57a7a551bdfb294a23a0ef8b5ba8e3cf4d695389f0f0797e2d7689781"
+      }
+    },
+    {
+      "entry": "evidence/1690f51b5948e72270016a2e087c56b572dcd925db2f15ab3264f606ce650b3c",
+      "original": {
+        "bytes": 29632,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/value.h",
+        "sha256": "1690f51b5948e72270016a2e087c56b572dcd925db2f15ab3264f606ce650b3c"
+      }
+    },
+    {
+      "entry": "evidence/d6925f39089f10db6ec889caef0461e9b6f942b944c44191db801fc7ed43568c",
+      "original": {
+        "bytes": 1434,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/json-schema-to-grammar.h",
+        "sha256": "d6925f39089f10db6ec889caef0461e9b6f942b944c44191db801fc7ed43568c"
+      }
+    },
+    {
+      "entry": "evidence/cd065a0799ffc9a8adcb96f5188f77aec139e2520cb76316bf091ca289bb5bcb",
+      "original": {
+        "bytes": 5583,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/log.h",
+        "sha256": "cd065a0799ffc9a8adcb96f5188f77aec139e2520cb76316bf091ca289bb5bcb"
+      }
+    },
+    {
+      "entry": "evidence/be6572602d0795e545ae5bf8c4871663c7d2acb7105234d80b0e2e72658e05e8",
+      "original": {
+        "bytes": 19527,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/peg-parser.h",
+        "sha256": "be6572602d0795e545ae5bf8c4871663c7d2acb7105234d80b0e2e72658e05e8"
+      }
+    },
+    {
+      "entry": "evidence/95eb47f70865e2358b8d03d4dfd7f6d1b54965b1652f5fce5d2bb20b87a88508",
+      "original": {
+        "bytes": 5451,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/sampling.h",
+        "sha256": "95eb47f70865e2358b8d03d4dfd7f6d1b54965b1652f5fce5d2bb20b87a88508"
+      }
+    },
+    {
+      "entry": "evidence/67ad63b44e8dae862edf781589d491dd849c5afa438a34d446f09d598d2efc92",
+      "original": {
+        "bytes": 3850,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/speculative.h",
+        "sha256": "67ad63b44e8dae862edf781589d491dd849c5afa438a34d446f09d598d2efc92"
+      }
+    },
+    {
+      "entry": "evidence/d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d",
+      "original": {
+        "bytes": 3689,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-alloc.h",
+        "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+      }
+    },
+    {
+      "entry": "evidence/9e01e3c7a2d953ac5d96629c5fbae25454525cb77cfa612f802d3dc1682efa5d",
+      "original": {
+        "bytes": 25884,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-backend.h",
+        "sha256": "9e01e3c7a2d953ac5d96629c5fbae25454525cb77cfa612f802d3dc1682efa5d"
+      }
+    },
+    {
+      "entry": "evidence/1aafe97e576ea38c0da57517fb2492955d0b69c1a799842481fc069d6d9d28ef",
+      "original": {
+        "bytes": 7696,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-cpu.h",
+        "sha256": "1aafe97e576ea38c0da57517fb2492955d0b69c1a799842481fc069d6d9d28ef"
+      }
+    },
+    {
+      "entry": "evidence/3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2",
+      "original": {
+        "bytes": 14040,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-opt.h",
+        "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+      }
+    },
+    {
+      "entry": "evidence/2917a613a9f814480e0f7f16d48a4da15d8e43728b7a9ef7b28a6d655b44161a",
+      "original": {
+        "bytes": 109090,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml.h",
+        "sha256": "2917a613a9f814480e0f7f16d48a4da15d8e43728b7a9ef7b28a6d655b44161a"
+      }
+    },
+    {
+      "entry": "evidence/2ddb276a5bece743433160ad863279473431c9d4c171d468bf860a3cda3fbf3f",
+      "original": {
+        "bytes": 11162,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/gguf.h",
+        "sha256": "2ddb276a5bece743433160ad863279473431c9d4c171d468bf860a3cda3fbf3f"
+      }
+    },
+    {
+      "entry": "evidence/c48fd31095d2403a3bf7cbe98333ba0e61a398ee6e83b56f9d8b7237143b9877",
+      "original": {
+        "bytes": 900,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include/llama-cpp.h",
+        "sha256": "c48fd31095d2403a3bf7cbe98333ba0e61a398ee6e83b56f9d8b7237143b9877"
+      }
+    },
+    {
+      "entry": "evidence/d275a2af5a0bea6f416fdee12d8722de24d1bc4518905bdf60c520c5877afb6a",
+      "original": {
+        "bytes": 84972,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include/llama.h",
+        "sha256": "d275a2af5a0bea6f416fdee12d8722de24d1bc4518905bdf60c520c5877afb6a"
+      }
+    },
+    {
+      "entry": "evidence/e0142475ef167335e77f9d27f00e55116f161a3b5d3e7472e9b52e56e362eb67",
+      "original": {
+        "bytes": 10643,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src/llama-ext.h",
+        "sha256": "e0142475ef167335e77f9d27f00e55116f161a3b5d3e7472e9b52e56e362eb67"
+      }
+    },
+    {
+      "entry": "evidence/b5cbc1513e58f6ee0a6af71750ed28bc4d8f6a54f3e7fc911355680b40ba7f81",
+      "original": {
+        "bytes": 4529,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd/mtmd-helper.h",
+        "sha256": "b5cbc1513e58f6ee0a6af71750ed28bc4d8f6a54f3e7fc911355680b40ba7f81"
+      }
+    },
+    {
+      "entry": "evidence/1d2d9098ec54bbca998ff30b0634e13347cf87acb21e84b7f6a135bdde191dc1",
+      "original": {
+        "bytes": 15289,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd/mtmd.h",
+        "sha256": "1d2d9098ec54bbca998ff30b0634e13347cf87acb21e84b7f6a135bdde191dc1"
+      }
+    },
+    {
+      "entry": "evidence/3ab6474fbbbe3b120a99b332d0cdb1c1b26ce64892d91fb103513ffaabd331ff",
+      "original": {
+        "bytes": 26702,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-chat.cpp",
+        "sha256": "3ab6474fbbbe3b120a99b332d0cdb1c1b26ce64892d91fb103513ffaabd331ff"
+      }
+    },
+    {
+      "entry": "evidence/4372b4df8c73566790549cac0da35ceddfd7020d160c6835816eecd411255461",
+      "original": {
+        "bytes": 906,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-chat.h",
+        "sha256": "4372b4df8c73566790549cac0da35ceddfd7020d160c6835816eecd411255461"
+      }
+    },
+    {
+      "entry": "evidence/885fa4e6fca167a7c78033c57c9341f16b9ede52716da1f92a429f952157c41d",
+      "original": {
+        "bytes": 55929,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-common.cpp",
+        "sha256": "885fa4e6fca167a7c78033c57c9341f16b9ede52716da1f92a429f952157c41d"
+      }
+    },
+    {
+      "entry": "evidence/ba92ff90b21488b002d6d8d92a1d94abc5c39bc388d738939b3e4b32aabcb120",
+      "original": {
+        "bytes": 13551,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-common.h",
+        "sha256": "ba92ff90b21488b002d6d8d92a1d94abc5c39bc388d738939b3e4b32aabcb120"
+      }
+    },
+    {
+      "entry": "evidence/55d405818d666faa21f1129e567c80305733ba7b4d6c7a12f13f09b24b19dceb",
+      "original": {
+        "bytes": 218933,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-context.cpp",
+        "sha256": "55d405818d666faa21f1129e567c80305733ba7b4d6c7a12f13f09b24b19dceb"
+      }
+    },
+    {
+      "entry": "evidence/63c39377ee79c585a6237b812b4a1f9226d8eae016cb29a124b736e645f7d4b6",
+      "original": {
+        "bytes": 5364,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-context.h",
+        "sha256": "63c39377ee79c585a6237b812b4a1f9226d8eae016cb29a124b736e645f7d4b6"
+      }
+    },
+    {
+      "entry": "evidence/165983c51e70d03baecf0f7f5d7a295b35d61aeeb2ae964ffa6b7b83a57fb2da",
+      "original": {
+        "bytes": 3038,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-http.h",
+        "sha256": "165983c51e70d03baecf0f7f5d7a295b35d61aeeb2ae964ffa6b7b83a57fb2da"
+      }
+    },
+    {
+      "entry": "evidence/5fe0db85d8a4e5673ec07e6512f66ffb518cf2e1c5349faac22c0775280ee5f9",
+      "original": {
+        "bytes": 16458,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-queue.cpp",
+        "sha256": "5fe0db85d8a4e5673ec07e6512f66ffb518cf2e1c5349faac22c0775280ee5f9"
+      }
+    },
+    {
+      "entry": "evidence/522782921280bc74b20b6bb0b58f11fbdd1de575de4a540c4c7744967e46ac44",
+      "original": {
+        "bytes": 7259,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-queue.h",
+        "sha256": "522782921280bc74b20b6bb0b58f11fbdd1de575de4a540c4c7744967e46ac44"
+      }
+    },
+    {
+      "entry": "evidence/470579d9a4b6b1e8dd6dd393333fc9b02fac0d743749c2550d8abb8755c2d0ed",
+      "original": {
+        "bytes": 84209,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-task.cpp",
+        "sha256": "470579d9a4b6b1e8dd6dd393333fc9b02fac0d743749c2550d8abb8755c2d0ed"
+      }
+    },
+    {
+      "entry": "evidence/91e0e83f5298ec7a9b91bc55f1246fdc4eea8098c5ef53e2161f46ef1b4d649d",
+      "original": {
+        "bytes": 17930,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-task.h",
+        "sha256": "91e0e83f5298ec7a9b91bc55f1246fdc4eea8098c5ef53e2161f46ef1b4d649d"
+      }
+    },
+    {
+      "entry": "evidence/aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+      "original": {
+        "bytes": 953436,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor/nlohmann/json.hpp",
+        "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+      }
+    },
+    {
+      "entry": "evidence/fb6aa70cbece087f37ab4685c182b287c53be54f785f981b9db9d30d2d028b37",
+      "original": {
+        "bytes": 6656,
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor/nlohmann/json_fwd.hpp",
+        "sha256": "fb6aa70cbece087f37ab4685c182b287c53be54f785f981b9db9d30d2d028b37"
+      }
+    },
+    {
+      "entry": "evidence/f2327191b4b8fd812c6b7d98d882c34063354519f9d4bf2ab03f601c94babd27",
+      "original": {
+        "bytes": 10980,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/build_mobi107_memory_369b_r1.py",
+        "sha256": "f2327191b4b8fd812c6b7d98d882c34063354519f9d4bf2ab03f601c94babd27"
+      }
+    },
+    {
+      "entry": "evidence/d47a36fbbf2325749a3f05e6cc0e83de7f4e644cdbfdf40ea198cb6547695d4b",
+      "original": {
+        "bytes": 60193,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi107-memory-native-369b-r1/INPUT.json",
+        "sha256": "d47a36fbbf2325749a3f05e6cc0e83de7f4e644cdbfdf40ea198cb6547695d4b"
+      }
+    },
+    {
+      "entry": "evidence/ac3646ae2174c10579ca5e9e6b8c8d366f7763c95faf406d0725007dff1f28a5",
+      "original": {
+        "bytes": 3489,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-native-build-author-369b-r1/CONFIG-REVIEW.json",
+        "sha256": "ac3646ae2174c10579ca5e9e6b8c8d366f7763c95faf406d0725007dff1f28a5"
+      }
+    },
+    {
+      "entry": "evidence/023724518dcfdc8e2f3d45959f049168f3e0b1ca50ebe980179357d6cb7d261e",
+      "original": {
+        "bytes": 3778,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-native-build-author-369b-r1/SOURCE-CHANGES.json",
+        "sha256": "023724518dcfdc8e2f3d45959f049168f3e0b1ca50ebe980179357d6cb7d261e"
+      }
+    },
+    {
+      "entry": "evidence/0b3bbac75acd58454b1c47cc29bcf56571135658ef08d1db00218229d2b8adca",
+      "original": {
+        "bytes": 16757,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-native-build-author-369b-r1/build_native.py",
+        "sha256": "0b3bbac75acd58454b1c47cc29bcf56571135658ef08d1db00218229d2b8adca"
+      }
+    },
+    {
+      "entry": "evidence/e3a7333ee02aede060823d0444a25f762f05c540310bed1894863b5a97ab8aa2",
+      "original": {
+        "bytes": 17207,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-native-completion-author-369b-r1/complete_verification.py",
+        "sha256": "e3a7333ee02aede060823d0444a25f762f05c540310bed1894863b5a97ab8aa2"
+      }
+    },
+    {
+      "entry": "evidence/b152c2ee15f4894463080aaf39407d078e96efd86e388088090806cc1286b73d",
+      "original": {
+        "bytes": 7702,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/PACKAGE-READY.json",
+        "sha256": "b152c2ee15f4894463080aaf39407d078e96efd86e388088090806cc1286b73d"
+      }
+    },
+    {
+      "entry": "evidence/3d674f0154c49f543131188fe2ebd75d7b649c26035e28063fd3aecf5ec68ded",
+      "original": {
+        "bytes": 111243,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/VERIFICATION-RESULT.json",
+        "sha256": "3d674f0154c49f543131188fe2ebd75d7b649c26035e28063fd3aecf5ec68ded"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libhepta_mobi047_runner.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/cd0bf7680e6f4478d8aadda20c5346709c9aab16ad5daf25215a86df75c48ec7",
+      "original": {
+        "bytes": 4834,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libhepta_mobi047_runner.stdout",
+        "sha256": "cd0bf7680e6f4478d8aadda20c5346709c9aab16ad5daf25215a86df75c48ec7"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-base.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/1ead37b581a9ef922f5eac3168b74f2fe19619c3eb6676dc716c610dcecfe018",
+      "original": {
+        "bytes": 3999,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-base.stdout",
+        "sha256": "1ead37b581a9ef922f5eac3168b74f2fe19619c3eb6676dc716c610dcecfe018"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-cpu.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/16d5e32f66ebe860667ce0f0968ad9dda34f29eca37bb5af05b79efd03a97962",
+      "original": {
+        "bytes": 4069,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-cpu.stdout",
+        "sha256": "16d5e32f66ebe860667ce0f0968ad9dda34f29eca37bb5af05b79efd03a97962"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-hexagon.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/b9ff999d002c152fde677020475bdffbc036cb6a639ad421310533be957644bc",
+      "original": {
+        "bytes": 4073,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-hexagon.stdout",
+        "sha256": "b9ff999d002c152fde677020475bdffbc036cb6a639ad421310533be957644bc"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-htp-v79.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/3ed3c810bd493b406867035ace854a91e728ea4baea86054c94438a5945d70e5",
+      "original": {
+        "bytes": 2611,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047-htp-v79.stdout",
+        "sha256": "3ed3c810bd493b406867035ace854a91e728ea4baea86054c94438a5945d70e5"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/bd765196c7e51a5b58206560fe574d825f1706f003b8a056070165d470d8ff11",
+      "original": {
+        "bytes": 4120,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047.stdout",
+        "sha256": "bd765196c7e51a5b58206560fe574d825f1706f003b8a056070165d470d8ff11"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047a-common.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/3c907e3298340e956620fb2c173b6f709fdf75aa19d26283a448d4e614ee21ee",
+      "original": {
+        "bytes": 4287,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047a-common.stdout",
+        "sha256": "3c907e3298340e956620fb2c173b6f709fdf75aa19d26283a448d4e614ee21ee"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047a.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/7c5962054bde8bcba728b45b9c9083bbe9f49e9ac25c3a490c09e1c404a6a4ad",
+      "original": {
+        "bytes": 4537,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm047a.stdout",
+        "sha256": "7c5962054bde8bcba728b45b9c9083bbe9f49e9ac25c3a490c09e1c404a6a4ad"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm04o.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/01cb844928f9367c0858c37f3eda3db53183ff7d5c37c2a704390763fc92a896",
+      "original": {
+        "bytes": 4344,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm04o.stdout",
+        "sha256": "01cb844928f9367c0858c37f3eda3db53183ff7d5c37c2a704390763fc92a896"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm04t.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/aef82a7a80ee68c0cc54b1b6d4be4a18821212932108bd46210e97bedec666f8",
+      "original": {
+        "bytes": 4267,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm04t.stdout",
+        "sha256": "aef82a7a80ee68c0cc54b1b6d4be4a18821212932108bd46210e97bedec666f8"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm47.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/8471fb2b57e7ad3525bb893b0f0e948e39c53cb41dd402d2722af474318d3e1b",
+      "original": {
+        "bytes": 4095,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/elf-libm47.stdout",
+        "sha256": "8471fb2b57e7ad3525bb893b0f0e948e39c53cb41dd402d2722af474318d3e1b"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/llama-provider-dynamic-symbols.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/6c2bf4b8bf2a92980efc82a69fecf1e31bfe1f94c06e7e939be969b4382a0151",
+      "original": {
+        "bytes": 592901,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/llama-provider-dynamic-symbols.stdout",
+        "sha256": "6c2bf4b8bf2a92980efc82a69fecf1e31bfe1f94c06e7e939be969b4382a0151"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/worker-dynamic-symbols.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/ec1ed897fb0953d3b62c5f731e4ec43a902c0a7789374c76f5ad3b8b5b43df8c",
+      "original": {
+        "bytes": 137831,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/logs/worker-dynamic-symbols.stdout",
+        "sha256": "ec1ed897fb0953d3b62c5f731e4ec43a902c0a7789374c76f5ad3b8b5b43df8c"
+      }
+    },
+    {
+      "entry": "evidence/95b7217c7b1864f0db2a2ca0d7a784931fc7f2edd479afbbb06ed775aacbbc4c",
+      "original": {
+        "bytes": 39633,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/ANDROID-BUILD-RESULT.json",
+        "sha256": "95b7217c7b1864f0db2a2ca0d7a784931fc7f2edd479afbbb06ed775aacbbc4c"
+      }
+    },
+    {
+      "entry": "evidence/f81671e2f817abd15be13ececcfddeccbb1e36b79837504da37574141b029db0",
+      "original": {
+        "bytes": 1165,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/generated/runtime-pins.h",
+        "sha256": "f81671e2f817abd15be13ececcfddeccbb1e36b79837504da37574141b029db0"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/compile-existing-generation-bridge.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/compile-existing-generation-bridge.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/compiler-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/2d2a9243a571e0b8c77d1b6dd850de0478e1c9209973180e8450a75b0e3bd29f",
+      "original": {
+        "bytes": 353,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/compiler-version.stdout",
+        "sha256": "2d2a9243a571e0b8c77d1b6dd850de0478e1c9209973180e8450a75b0e3bd29f"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libhepta_mobi047_runner.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/cd0bf7680e6f4478d8aadda20c5346709c9aab16ad5daf25215a86df75c48ec7",
+      "original": {
+        "bytes": 4834,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libhepta_mobi047_runner.stdout",
+        "sha256": "cd0bf7680e6f4478d8aadda20c5346709c9aab16ad5daf25215a86df75c48ec7"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-base.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/1ead37b581a9ef922f5eac3168b74f2fe19619c3eb6676dc716c610dcecfe018",
+      "original": {
+        "bytes": 3999,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-base.stdout",
+        "sha256": "1ead37b581a9ef922f5eac3168b74f2fe19619c3eb6676dc716c610dcecfe018"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-cpu.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/16d5e32f66ebe860667ce0f0968ad9dda34f29eca37bb5af05b79efd03a97962",
+      "original": {
+        "bytes": 4069,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-cpu.stdout",
+        "sha256": "16d5e32f66ebe860667ce0f0968ad9dda34f29eca37bb5af05b79efd03a97962"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-hexagon.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/b9ff999d002c152fde677020475bdffbc036cb6a639ad421310533be957644bc",
+      "original": {
+        "bytes": 4073,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-hexagon.stdout",
+        "sha256": "b9ff999d002c152fde677020475bdffbc036cb6a639ad421310533be957644bc"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-htp-v79.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/3ed3c810bd493b406867035ace854a91e728ea4baea86054c94438a5945d70e5",
+      "original": {
+        "bytes": 2611,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047-htp-v79.stdout",
+        "sha256": "3ed3c810bd493b406867035ace854a91e728ea4baea86054c94438a5945d70e5"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/bd765196c7e51a5b58206560fe574d825f1706f003b8a056070165d470d8ff11",
+      "original": {
+        "bytes": 4120,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047.stdout",
+        "sha256": "bd765196c7e51a5b58206560fe574d825f1706f003b8a056070165d470d8ff11"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047a-common.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/3c907e3298340e956620fb2c173b6f709fdf75aa19d26283a448d4e614ee21ee",
+      "original": {
+        "bytes": 4287,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047a-common.stdout",
+        "sha256": "3c907e3298340e956620fb2c173b6f709fdf75aa19d26283a448d4e614ee21ee"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047a.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/7c5962054bde8bcba728b45b9c9083bbe9f49e9ac25c3a490c09e1c404a6a4ad",
+      "original": {
+        "bytes": 4537,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm047a.stdout",
+        "sha256": "7c5962054bde8bcba728b45b9c9083bbe9f49e9ac25c3a490c09e1c404a6a4ad"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm04o.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/01cb844928f9367c0858c37f3eda3db53183ff7d5c37c2a704390763fc92a896",
+      "original": {
+        "bytes": 4344,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm04o.stdout",
+        "sha256": "01cb844928f9367c0858c37f3eda3db53183ff7d5c37c2a704390763fc92a896"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm04t.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/aef82a7a80ee68c0cc54b1b6d4be4a18821212932108bd46210e97bedec666f8",
+      "original": {
+        "bytes": 4267,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm04t.stdout",
+        "sha256": "aef82a7a80ee68c0cc54b1b6d4be4a18821212932108bd46210e97bedec666f8"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm47.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/8471fb2b57e7ad3525bb893b0f0e948e39c53cb41dd402d2722af474318d3e1b",
+      "original": {
+        "bytes": 4095,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/elf-libm47.stdout",
+        "sha256": "8471fb2b57e7ad3525bb893b0f0e948e39c53cb41dd402d2722af474318d3e1b"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/hepta-controller-runtime.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/hepta-controller-runtime.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/hepta-mobi-worker.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/hepta-mobi-worker.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/link-app-uid-worker.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/link-app-uid-worker.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/llama-provider-dynamic-symbols.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/6c2bf4b8bf2a92980efc82a69fecf1e31bfe1f94c06e7e939be969b4382a0151",
+      "original": {
+        "bytes": 592901,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/llama-provider-dynamic-symbols.stdout",
+        "sha256": "6c2bf4b8bf2a92980efc82a69fecf1e31bfe1f94c06e7e939be969b4382a0151"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-chat.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-chat.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-common.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-common.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-context.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-context.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-queue.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-queue.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-task.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/server-server-task.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/strip-app-uid-worker.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/strip-app-uid-worker.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": {
+        "bytes": 0,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/worker-dynamic-symbols.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "entry": "evidence/ec1ed897fb0953d3b62c5f731e4ec43a902c0a7789374c76f5ad3b8b5b43df8c",
+      "original": {
+        "bytes": 137831,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/logs/worker-dynamic-symbols.stdout",
+        "sha256": "ec1ed897fb0953d3b62c5f731e4ec43a902c0a7789374c76f5ad3b8b5b43df8c"
+      }
+    },
+    {
+      "entry": "evidence/82a60ee72259d32744fe178f61be766ddaaac7fe74123cb447604459cb8d38fd",
+      "original": {
+        "bytes": 890,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/generation-bridge.d",
+        "sha256": "82a60ee72259d32744fe178f61be766ddaaac7fe74123cb447604459cb8d38fd"
+      }
+    },
+    {
+      "entry": "evidence/5436029f16d17fe0c07b8dca4058266f9555b0034d77c22f7745e87d256f1ec1",
+      "original": {
+        "bytes": 3066,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/hepta-controller-runtime.d",
+        "sha256": "5436029f16d17fe0c07b8dca4058266f9555b0034d77c22f7745e87d256f1ec1"
+      }
+    },
+    {
+      "entry": "evidence/b2c413a19142f3447f658d12b7d1ce586974deaec36b71112a392c0345db4b33",
+      "original": {
+        "bytes": 1132,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/hepta-mobi-worker.d",
+        "sha256": "b2c413a19142f3447f658d12b7d1ce586974deaec36b71112a392c0345db4b33"
+      }
+    },
+    {
+      "entry": "evidence/00eb2a139e38f502e1562cfd5284a9747b335dd686904b9da5e17b7b461f835c",
+      "original": {
+        "bytes": 2528,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-chat.d",
+        "sha256": "00eb2a139e38f502e1562cfd5284a9747b335dd686904b9da5e17b7b461f835c"
+      }
+    },
+    {
+      "entry": "evidence/c3a870356a73a7acc95e3d2d66fab18696c806c15c32e215e29a278106d9405c",
+      "original": {
+        "bytes": 2610,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-common.d",
+        "sha256": "c3a870356a73a7acc95e3d2d66fab18696c806c15c32e215e29a278106d9405c"
+      }
+    },
+    {
+      "entry": "evidence/d55b140415eaa67c3a037b4417e022d2a0fa6974dfd26479e796241a5194ac7b",
+      "original": {
+        "bytes": 3381,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-context.d",
+        "sha256": "d55b140415eaa67c3a037b4417e022d2a0fa6974dfd26479e796241a5194ac7b"
+      }
+    },
+    {
+      "entry": "evidence/40b3022ca624456c2b2fe74fca5d6799ee6627ca88579d9e3331610ab4c3a8a9",
+      "original": {
+        "bytes": 2531,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-queue.d",
+        "sha256": "40b3022ca624456c2b2fe74fca5d6799ee6627ca88579d9e3331610ab4c3a8a9"
+      }
+    },
+    {
+      "entry": "evidence/b9d8ef174a2601a6f9b920aac3827f77a8d630d3c31a71a340969bab13dab288",
+      "original": {
+        "bytes": 3001,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/server-server-task.d",
+        "sha256": "b9d8ef174a2601a6f9b920aac3827f77a8d630d3c31a71a340969bab13dab288"
+      }
+    },
+    {
+      "entry": "evidence/36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791",
+      "original": {
+        "bytes": 3132,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-contract.h",
+        "sha256": "36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791"
+      }
+    },
+    {
+      "entry": "evidence/c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59",
+      "original": {
+        "bytes": 16950,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-runtime.cpp",
+        "sha256": "c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59"
+      }
+    },
+    {
+      "entry": "evidence/e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936",
+      "original": {
+        "bytes": 2414,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-runtime.h",
+        "sha256": "e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936"
+      }
+    },
+    {
+      "entry": "evidence/d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67",
+      "original": {
+        "bytes": 26408,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/mobi-worker.cpp",
+        "sha256": "d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67"
+      }
+    },
+    {
+      "entry": "evidence/8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f",
+      "original": {
+        "bytes": 5347,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/model-pins.h",
+        "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
+      }
+    },
+    {
+      "entry": "evidence/b214db9571c57877e82e0039266ab17aa6033bbc24e986ec88035f20b752be3f",
+      "original": {
+        "bytes": 5228,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/worker-protocol.h",
+        "sha256": "b214db9571c57877e82e0039266ab17aa6033bbc24e986ec88035f20b752be3f"
+      }
+    },
+    {
+      "entry": "evidence/40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4",
+      "original": {
+        "bytes": 5150,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/generation-bridge.c",
+        "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+      }
+    },
+    {
+      "entry": "evidence/3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba",
+      "original": {
+        "bytes": 983,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/guard-io.h",
+        "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+      }
+    },
+    {
+      "entry": "evidence/03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce",
+      "original": {
+        "bytes": 36777,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/owned-generation.inc",
+        "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+      }
+    },
+    {
+      "entry": "evidence/92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92",
+      "original": {
+        "bytes": 2096,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/parent-death-guard.h",
+        "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+      }
+    },
+    {
+      "entry": "evidence/dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446",
+      "original": {
+        "bytes": 8085,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/private-io.inc",
+        "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+      }
+    },
+    {
+      "entry": "evidence/b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a",
+      "original": {
+        "bytes": 7208,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/sha256-dispatch.h",
+        "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+      }
+    },
+    {
+      "entry": "evidence/30cb9c68186b0cf554a19d2cba21c4c25bd36e1bb793658b62696b182086c9f5",
+      "original": {
+        "bytes": 63201,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/source106-integrated-20261202-r1/native/runtime-candidates/mobi047/provenance/prefill512/ANDROID-BUILD-RESULT.json",
+        "sha256": "30cb9c68186b0cf554a19d2cba21c4c25bd36e1bb793658b62696b182086c9f5"
+      }
+    },
+    {
+      "entry": "evidence/84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98",
+      "original": {
+        "bytes": 16023,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/source111-integrated-20261202-r1/native/runtime-candidates/mobi047/controller-runtime.cpp",
+        "sha256": "84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98"
+      }
+    },
+    {
+      "entry": "evidence/327cc9ea6cd4ed9b409ce36fb3db83de63b7b5606b470ee12e0abebbf3721976",
+      "original": {
+        "bytes": 64369,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/source111-integrated-20261202-r1/native/runtime-candidates/mobi047/provenance/memory128/ANDROID-BUILD-RESULT.json",
+        "sha256": "327cc9ea6cd4ed9b409ce36fb3db83de63b7b5606b470ee12e0abebbf3721976"
+      }
+    },
+    {
+      "entry": "evidence/3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32",
+      "original": {
+        "bytes": 8884,
+        "path": "/Users/qianqi/hepta-razr-root1876-20261129/source111-integrated-20261202-r1/src/org/trillionnium/hepta/local/Mobi047Pins.java",
+        "sha256": "3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32"
+      }
+    }
+  ],
+  "model_weights_read": false,
+  "new_compiler_invocations": 0,
+  "original_failed_build_preserved": true,
+  "phone_operations": 0,
+  "private_phone_files_read": false,
+  "ready": {
+    "bytes": 7702,
+    "path": "/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-completed-369b-r1/PACKAGE-READY.json",
+    "sha256": "b152c2ee15f4894463080aaf39407d078e96efd86e388088090806cc1286b73d"
+  },
+  "runtime_binaries_in_source": false,
+  "schema": "hepta.mobi047.les-w8p4h2.public-evidence-transfer.v1"
+}

@@ -8,11 +8,22 @@ public final class EngineInferenceAdapter implements LocalInference {
     private volatile LocalModelEngine.WarmTask task;
     public EngineInferenceAdapter(LocalModelEngine engine){if(engine==null)throw new IllegalArgumentException("engine required");this.engine=engine;}
     @Override public LocalRuntimeConfig configuration(){return engine.configuration();}
+    @Override public long requestCompletionGraceMillis(){
+        return OwnedWorkerCancellation.requestCompletionGraceMillis("npu".equals(configuration().compute));
+    }
     @Override public synchronized void beginTask(String taskId){
         if(task!=null)throw new IllegalStateException("prior task worker still owned");
         task=engine.beginWarmTask(taskId);
     }
     @Override public void cancelTask(){LocalModelEngine.WarmTask value=task;if(value!=null)engine.cancelWarmTask(value);}
+    @Override public synchronized TaskCleanup endTask(String expectedTaskId){
+        TaskCleanup.requireTaskId(expectedTaskId);
+        LocalModelEngine.WarmTask value=task;
+        if(value==null)return TaskCleanup.noWorker(expectedTaskId);
+        if(!expectedTaskId.equals(value.taskId))
+            throw new IllegalStateException("model slot is owned by a different task");
+        return TaskCleanup.requireTask(expectedTaskId,endTask());
+    }
     @Override public synchronized TaskCleanup endTask(){
         LocalModelEngine.WarmTask value=task;if(value==null)return TaskCleanup.noWorker();
         TaskCleanup proof=engine.finishWarmTask(value);

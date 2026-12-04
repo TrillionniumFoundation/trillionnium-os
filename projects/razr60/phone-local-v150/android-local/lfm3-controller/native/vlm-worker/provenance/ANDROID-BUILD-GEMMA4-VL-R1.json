@@ -1,0 +1,229 @@
+{
+  "schema": "hepta.vlm.android-build.v1",
+  "commands": [
+    [
+      "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang",
+      "-std=c11",
+      "-O2",
+      "-fPIE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fvisibility=hidden",
+      "-ffile-prefix-map=/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/source/vlm-worker=hepta-vlm-worker",
+      "-c",
+      "/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/source/vlm-worker/native/generation-bridge.c",
+      "-o",
+      "/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/build-r1/generation-bridge.o"
+    ],
+    [
+      "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+      "-std=c++17",
+      "-O2",
+      "-fPIE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fvisibility=hidden",
+      "-ffile-prefix-map=/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/source/vlm-worker=hepta-vlm-worker",
+      "-pie",
+      "-nostdlib++",
+      "-isystem/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/source/vlm-worker/vendor/llama",
+      "-isystem/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/source/vlm-worker/vendor/llama/common",
+      "/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/source/vlm-worker/native/vlm-worker.cpp",
+      "/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/build-r1/generation-bridge.o",
+      "-L/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp",
+      "-lllama-common",
+      "-lmtmd",
+      "-lllama",
+      "-lggml",
+      "-lggml-base",
+      "-ldl",
+      "-lm",
+      "-Wl,-rpath,$ORIGIN",
+      "-Wl,-rpath-link,/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp",
+      "-Wl,-z,max-page-size=16384",
+      "-Wl,-z,now",
+      "-Wl,-z,relro",
+      "-Wl,--no-undefined",
+      "-o",
+      "/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/build-r1/libhepta_local_vlm_runner.so"
+    ]
+  ],
+  "compiler_version": "Android (13324770, +pgo, -bolt, +lto, -mlgo, based on r530567d) clang version 19.0.0 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)\nTarget: aarch64-unknown-linux-android30\nThread model: posix\nInstalledDir: /Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin\n",
+  "compiler_path": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+  "compiler_wrapper_sha256": "662b264a3a4ecaa251c2eee4537000a69b5078211223a9eeb76b0c3a213a1ee4",
+  "source_properties_sha256": "84bef2c605bb263571c299f1eef3307ff58f741710f8cce514cb525b28567f41",
+  "source_manifest_sha256": "91c5943d332c82ddb1b7e81d4836d5a7f1809cd0c1018ba53682f2751f61b3bf",
+  "runtime": [
+    {
+      "name": "libllama.so",
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libllama.so"
+    },
+    {
+      "name": "libmtmd.so",
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libmtmd.so"
+    },
+    {
+      "name": "libllama-common.so",
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libllama-common.so"
+    },
+    {
+      "name": "libggml.so",
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml.so"
+    },
+    {
+      "name": "libggml-base.so",
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-base.so"
+    },
+    {
+      "name": "libggml-cpu.so",
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-cpu.so"
+    },
+    {
+      "name": "libggml-hexagon.so",
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-hexagon.so"
+    },
+    {
+      "name": "libggml-htp-v79.so",
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-htp-v79.so"
+    },
+    {
+      "name": "libggml-opencl.so",
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-opencl.so"
+    },
+    {
+      "name": "libomp.so",
+      "bytes": 1234864,
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76",
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libomp.so"
+    }
+  ],
+  "dt_needed": [
+    "libllama-common.so",
+    "libmtmd.so",
+    "libllama.so",
+    "libggml.so",
+    "libggml-base.so",
+    "libdl.so",
+    "libm.so",
+    "libc.so"
+  ],
+  "runpath": [
+    "$ORIGIN"
+  ],
+  "strong_undefined_closure_complete": false,
+  "sdk_cpp_undefined_closure_complete": true,
+  "vendor_needed": [
+    {
+      "from": "libggml-opencl.so",
+      "needed": "libOpenCL.so",
+      "device_namespace_verified": false
+    }
+  ],
+  "vendor_opencl_verification_pending": true,
+  "vendor_versioned_symbols": [
+    "clBuildProgram@OPENCL_1.0",
+    "clCreateBuffer@OPENCL_1.0",
+    "clCreateBufferWithProperties@OPENCL_3.0",
+    "clCreateCommandQueue@OPENCL_1.0",
+    "clCreateContext@OPENCL_1.0",
+    "clCreateImage@OPENCL_1.2",
+    "clCreateKernel@OPENCL_1.0",
+    "clCreateProgramWithBinary@OPENCL_1.0",
+    "clCreateProgramWithSource@OPENCL_1.0",
+    "clCreateSubBuffer@OPENCL_1.1",
+    "clEnqueueBarrierWithWaitList@OPENCL_1.2",
+    "clEnqueueCopyBuffer@OPENCL_1.0",
+    "clEnqueueFillBuffer@OPENCL_1.2",
+    "clEnqueueMapBuffer@OPENCL_1.0",
+    "clEnqueueMarkerWithWaitList@OPENCL_1.2",
+    "clEnqueueNDRangeKernel@OPENCL_1.0",
+    "clEnqueueReadBuffer@OPENCL_1.0",
+    "clEnqueueUnmapMemObject@OPENCL_1.0",
+    "clEnqueueWriteBuffer@OPENCL_1.0",
+    "clFinish@OPENCL_1.0",
+    "clFlush@OPENCL_1.0",
+    "clGetDeviceIDs@OPENCL_1.0",
+    "clGetDeviceInfo@OPENCL_1.0",
+    "clGetKernelSubGroupInfo@OPENCL_2.1",
+    "clGetKernelWorkGroupInfo@OPENCL_1.0",
+    "clGetPlatformIDs@OPENCL_1.0",
+    "clGetPlatformInfo@OPENCL_1.0",
+    "clGetProgramBuildInfo@OPENCL_1.0",
+    "clGetProgramInfo@OPENCL_1.0",
+    "clReleaseEvent@OPENCL_1.0",
+    "clReleaseKernel@OPENCL_1.0",
+    "clReleaseMemObject@OPENCL_1.0",
+    "clReleaseProgram@OPENCL_1.0",
+    "clSetKernelArg@OPENCL_1.0",
+    "clWaitForEvents@OPENCL_1.0"
+  ],
+  "new_cpp_runtime_added": false,
+  "symbol_closure_sha256": "1cff26d0fbad1cc664a2eb640ce1efcb444541ff77bedb3e2118b1ba740e9cb1",
+  "required_api_imports": [
+    "mtmd_tokenize_from_parts",
+    "mtmd_helper_get_n_tokens",
+    "mtmd_helper_get_n_pos",
+    "mtmd_helper_eval_chunks",
+    "llama_sampler_init_grammar",
+    "llama_model_load_from_file",
+    "mtmd_init_from_file",
+    "ggml_backend_reg_by_name",
+    "ggml_backend_reg_name",
+    "ggml_backend_dev_backend_reg",
+    "ggml_backend_dev_init",
+    "ggml_backend_get_device",
+    "ggml_backend_free"
+  ],
+  "sha2_instruction_owners": {
+    "hepta_sha256_armv8_blocks": 56
+  },
+  "linked_backend_abi": {
+    "registration": "linked_GGML_BACKEND_DL_OFF",
+    "libraries": {
+      "libggml-cpu.so": "ggml_backend_cpu_reg",
+      "libggml-hexagon.so": "ggml_backend_hexagon_reg",
+      "libggml-opencl.so": "ggml_backend_opencl_reg"
+    },
+    "generic_plugin_entry_absent": true,
+    "phone_registration_executed": false
+  },
+  "linked_backend_host_checks": 23,
+  "linked_backend_host_receipt_sha256": "48753ea953af2c353be0a99c2000f589cb3c079f84cc0fdb8eef0eec8714a98b",
+  "vision_init_order_host_cases": 5,
+  "vision_init_order_host_checks": 23,
+  "vision_init_order_host_receipt_sha256": "6efe2a2b6ee2d162cd0f1036576f0a958ed7249b6dd2bd73c67d79b05317b678",
+  "opencl_lifecycle_host_cases": 13,
+  "opencl_lifecycle_host_checks": 169,
+  "opencl_lifecycle_host_receipt_sha256": "67ab29dbb03fac3179cfce3713346a8335ea4a205fea07cfe745734cbd8f0630",
+  "worker": {
+    "path": "/Users/qianqi/hepta-razr-gemma4-v79-20261128-model-r1/native-visual-r1/build-r1/libhepta_local_vlm_runner.so",
+    "bytes": 153952,
+    "sha256": "1a162e0ee3d9e9d4765bb90659c7961f19609e38e6a8b1a0c09a85cdaea987e0"
+  },
+  "elapsed_seconds": 2.56818875,
+  "android_executed": false,
+  "phone_contacted": false,
+  "model_inference_performed": false,
+  "ordinary_app_qualified": false,
+  "dispatcher_connected": false
+}

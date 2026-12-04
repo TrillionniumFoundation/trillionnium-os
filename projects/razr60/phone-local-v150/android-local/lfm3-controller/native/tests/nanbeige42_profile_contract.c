@@ -16,6 +16,26 @@ int main(void){
     assert(hepta_take_model_profile(&argc,duplicate)!=0);
     char *missing[]={"runner","--model-profile",NULL};argc=2;assert(hepta_take_model_profile(&argc,missing)!=0);
     assert(!strcmp(hepta_profiles[0].id,"lfm3-1.7b-qad-q4_0")&&hepta_profiles[0].exact_tokens);
-    assert(sizeof(hepta_profiles)/sizeof(hepta_profiles[0])==12);
+    const char *expected_ids[]={
+        "lfm3-1.7b-qad-q4_0",
+        "minicpm5-2b-q4_k_m",
+        "spark-x2.6-4b-q4_k_m",
+        "gemma4-e4b-qat-q4_0",
+        "gemma4-e2b-qat-q4_0",
+        "nemotron-3.5-bolt-e4b-q4_k_m",
+        "lfm2.5-8b-a1b-q4_0",
+        "qwen3.5-4b-q4_0",
+        "qwen3.5-4b-fraqtl-q4_0-v2",
+        "qwen3.5-9b-q4_0",
+        "bonsai2-9b-q2_0",
+        "orvena-4b-q4_k_m",
+        "nanbeige4.2-3b-q4_k_m"
+    };
+    assert(sizeof(hepta_profiles)/sizeof(hepta_profiles[0])==13);
+    assert(sizeof(expected_ids)/sizeof(expected_ids[0])==13);
+    for(size_t i=0;i<13;i++){
+        assert(!strcmp(hepta_profiles[i].id,expected_ids[i]));
+        assert(hepta_find_profile(expected_ids[i])==&hepta_profiles[i]);
+    }
     return 0;
 }

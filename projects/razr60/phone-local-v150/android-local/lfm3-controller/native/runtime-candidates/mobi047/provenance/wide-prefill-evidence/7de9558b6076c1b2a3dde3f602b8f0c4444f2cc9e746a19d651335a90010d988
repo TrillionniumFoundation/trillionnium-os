@@ -1,0 +1,54 @@
+
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <stdexcept>
+#include <vector>
+static int assertions=0;
+static std::vector<const char *> names;
+static void check(const char * name,bool ok) {
+    ++assertions;
+    if (!ok) throw std::runtime_error(name);
+    names.push_back(name);
+}
+static int64_t capacity(int64_t prefill_cap,int64_t group_total,bool dec_enabled,bool phase_reuse) {
+    return dec_enabled ? (phase_reuse ? std::max(prefill_cap, group_total)
+                                          : prefill_cap + group_total) : prefill_cap;
+}
+static bool union_fits(int rows,int used,int experts,int bank) {
+    return std::min(rows*used,experts)<=bank;
+}
+int main() {
+ try {
+    const int64_t MiB=1024*1024, packed=1572864, resident=1351680;
+    const int bank=256, batch=256, ubatch=256, used=8, experts=256;
+    const int old0=static_cast<int>(capacity(64,21*8,true,true));
+    const int old1=static_cast<int>(capacity(64,19*8,true,true));
+    const int new0=static_cast<int>(capacity(bank,21*8,true,true));
+    const int new1=static_cast<int>(capacity(bank,19*8,true,true));
+    check("observed_parent_two_device_slots",old0==168&&old1==152);
+    check("candidate_two_device_full_layer_banks",new0==256&&new1==256);
+    check("observed_packed_parent_bytes",(old0+old1)*packed==480*MiB);
+    check("candidate_packed_bank_bytes",(new0+new1)*packed==768*MiB);
+    check("packed_bank_delta_exact_288_mib",(new0+new1-old0-old1)*packed==288*MiB);
+    check("resident_layout_parent_412_5_mib",(old0+old1)*resident==825*MiB/2);
+    check("resident_layout_candidate_660_mib",(new0+new1)*resident==660*MiB);
+    check("phase_reuse_max_not_sum",capacity(bank,168,true,true)==256&&capacity(bank,168,true,false)==424);
+    check("disabled_decode_still_complete_bank",capacity(bank,168,false,true)==256);
+    check("batch_ubatch_fixed_pair",batch==256&&ubatch==256);
+    bool windows=true;
+    for(int split: {21,19}) for(int layer=0;layer<split;++layer)
+        windows=windows&&(layer*8>=0&&(layer+1)*8<=capacity(bank,split*8,true,true));
+    check("all_forty_decode_windows_remain_bounded",windows);
+    check("old_eight_rows_fit_64",union_fits(8,used,experts,64));
+    check("old_bank_cannot_hold_wide_worst_union",!union_fits(32,used,experts,64));
+    check("bank_255_refuses_full_union",!union_fits(ubatch,used,experts,255));
+    const int rows[]={1,8,32,128,256};
+    const char * labels[]={"tail_one","tail_eight","width_32","width_128","width_256"};
+    for(int i=0;i<5;++i) check(labels[i],union_fits(rows[i],used,experts,bank));
+    check("trained_top_eight_unchanged",used==8);
+    std::printf("{\"passed\":true,\"cases\":%zu,\"assertions\":%d,\"case_names\":[",names.size(),assertions);
+    for(size_t i=0;i<names.size();++i) std::printf("%s\"%s\"",i?",":"",names[i]);
+    std::puts("]}");
+ } catch(const std::exception & e) {std::fprintf(stderr,"%s\n",e.what());return 1;}
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.vlm.opencl-lifecycle-host-run.v1",
+  "sources": {
+    "native/vlm-worker.cpp": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/native/vlm-worker.cpp",
+      "bytes": 31612,
+      "sha256": "563aa12556d0696ae7e3163ccd1205c3dc01d367ba419b704dd964e0050c92e3"
+    },
+    "tests/opencl-lifecycle-fixture.cpp": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/tests/opencl-lifecycle-fixture.cpp",
+      "bytes": 10274,
+      "sha256": "a8ba8c89d157f4f27e512b25fa64c9af5b3ea97702e4d0277fb96e2d355219a1"
+    },
+    "tools/test_opencl_lifecycle.py": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/tools/test_opencl_lifecycle.py",
+      "bytes": 5433,
+      "sha256": "1350cf6ad8ee0b273b70aaa454f361613a0e5b80cf681a03ab5fefa021ae665f"
+    },
+    "vendor/llama/ggml-alloc.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/ggml-alloc.h",
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    "vendor/llama/ggml-backend.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/ggml-backend.h",
+      "bytes": 29047,
+      "sha256": "34464da4b46314c710cd634626578c6f2a6811431d41eddaf5e8aa77082fea2a"
+    },
+    "vendor/llama/ggml-cpu.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/ggml-cpu.h",
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    "vendor/llama/ggml-opt.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/ggml-opt.h",
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    "vendor/llama/ggml.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/ggml.h",
+      "bytes": 119446,
+      "sha256": "c9400b4ea60067c690fa08fcdf365e0b2b747bd815db84d26c562eda8e99ba25"
+    },
+    "vendor/llama/gguf.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/gguf.h",
+      "bytes": 11355,
+      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
+    },
+    "vendor/llama/llama-cpp.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/llama-cpp.h",
+      "bytes": 1102,
+      "sha256": "26175c5711004432b5678d6b14ce711a79388ff96eeff46dab3c9f8a3694521d"
+    },
+    "vendor/llama/llama.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/llama.h",
+      "bytes": 91177,
+      "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
+    },
+    "vendor/llama/mtmd-helper.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/mtmd-helper.h",
+      "bytes": 21494,
+      "sha256": "6a4a684577311451ea9644cf51991cfcc6bd463f7ecd8d5f067c27f568eef888"
+    },
+    "vendor/llama/mtmd.h": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama/mtmd.h",
+      "bytes": 30254,
+      "sha256": "7f1a8436341f9f803dcd7ed9e9fdd0ad9e098cc4a5a70761f890d27b0234ad0c"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/vendor/llama",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/android-build-r4/opencl-lifecycle-host/opencl-lifecycle.cpp",
+        "-o",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/android-build-r4/opencl-lifecycle-host/opencl-lifecycle-test"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/android-build-r4/opencl-lifecycle-host/compile-test.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/android-build-r4/opencl-lifecycle-host/compile-test.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/android-build-r4/opencl-lifecycle-host/opencl-lifecycle-test"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/android-build-r4/opencl-lifecycle-host/execute-test.stdout",
+        "bytes": 279,
+        "sha256": "8891d5171d0577ead9f3b7750732da79bc44e5d8dd8977f03b6edc73e3c7ba9d"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/android-build-r4/opencl-lifecycle-host/execute-test.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "passed": true,
+  "phone_contacted": false,
+  "model_inference_performed": false,
+  "opencl_backend_executed": false,
+  "extraction": {
+    "resources_line": 223,
+    "initialization_line": 323,
+    "resources_utf8": "struct Resources {\n    llama_model *model=nullptr;llama_context *context=nullptr;mtmd_context *vision=nullptr;\n    mtmd_bitmap *bitmap=nullptr;mtmd_input_chunks *chunks=nullptr;llama_sampler *sampler=nullptr;\n    ggml_backend_t vision_backend=nullptr;\n    ~Resources() {\n        if(sampler)llama_sampler_free(sampler);\n        if(chunks)mtmd_input_chunks_free(chunks);\n        if(bitmap)mtmd_bitmap_free(bitmap);\n        if(vision)mtmd_free(vision);\n        // Keep the explicit OpenCL reference alive through all mtmd teardown.\n        if(vision_backend)ggml_backend_free(vision_backend);\n        if(context)llama_free(context);\n        if(model)llama_model_free(model);\n    }\n};",
+    "initialization_utf8": "    stages.enter(\"vision_backend_init\");r.check();\n    res.vision_backend=ggml_backend_dev_init(gpu,nullptr);\n    need(res.vision_backend && ggml_backend_get_device(res.vision_backend)==gpu,\n        \"explicit GPUOpenCL backend initialization failed; fallback forbidden\");r.check();\n    auto vp=mtmd_context_params_default();vp.use_gpu=true;vp.device=gpu;vp.n_threads=4;\n    vp.warmup=false;vp.image_max_tokens=1024;vp.flash_attn_type=cp.flash_attn_type;\n    vp.progress_callback=load_progress;vp.progress_callback_user_data=&r;\n    stages.enter(\"vision_model_load\");\n    res.vision=mtmd_init_from_file(projector_fd.c_str(),res.model,vp);\n    need(res.vision && mtmd_support_vision(res.vision),\"GPUOpenCL vision load failed; fallback forbidden\");r.check();\n    receipt[\"vision_max_allocation_bytes\"]=uint64_t(ggml_backend_buft_get_max_size(ggml_backend_dev_buffer_type(gpu)));\n",
+    "regression_control": "same actual mtmd block, with explicit GPU initialization omitted",
+    "generated_fixture": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/android-build-r4/opencl-lifecycle-host/opencl-lifecycle.cpp",
+      "bytes": 12361,
+      "sha256": "31f287a7edfefc0dc1250f9a199d9dcd46c8689796c5dc708d0399637f9c2086"
+    }
+  },
+  "result": {
+    "schema": "hepta.vlm.opencl-lifecycle-host.v1",
+    "passed": true,
+    "cases": 13,
+    "checks": 169,
+    "actual_resources_executed": true,
+    "actual_initialization_executed": true,
+    "old_model_first_control_rejected": true,
+    "phone_contacted": false,
+    "opencl_executed": false,
+    "model_inference_performed": false
+  },
+  "sources_unchanged": true
+}

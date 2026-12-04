@@ -1,0 +1,200 @@
+{
+  "schema": "hepta.vendor.llama-headers.v1",
+  "repository": "https://github.com/ggml-org/llama.cpp",
+  "commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "geniex_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+  "files": [
+    {
+      "path": "LICENSE",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/LICENSE",
+      "git_blob": "e7dca554bcb802f98408383a864404e3aa4eacca",
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "path": "common/chat.h",
+      "upstream_path": "common/chat.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/chat.h",
+      "git_blob": "304ccf9eca38a5995a1bfda3a40a313eb1d9b8af",
+      "bytes": 20843,
+      "sha256": "9c6fe13f9cc3d60a940e9a4a97a0d62fa68cb01c4f55383ea841d4813fe2f896"
+    },
+    {
+      "path": "common/common.h",
+      "upstream_path": "common/common.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/common.h",
+      "git_blob": "cc6eef833bb31c239376a1582b74eba7c716537f",
+      "bytes": 59693,
+      "sha256": "f3e006ea692459002b60f405ca42fd73593dc87eb2827f9259012038d389314f"
+    },
+    {
+      "path": "common/jinja/caps.h",
+      "upstream_path": "common/jinja/caps.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/jinja/caps.h",
+      "git_blob": "108501e06b7c10720a7ae9189b08a85b0c73d6ca",
+      "bytes": 1186,
+      "sha256": "567c0d8798cd8cf2dfeb94ddbeb57a6bc81d9f1cde9aed62d61530c1eaf67315"
+    },
+    {
+      "path": "common/jinja/lexer.h",
+      "upstream_path": "common/jinja/lexer.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/jinja/lexer.h",
+      "git_blob": "3f4ebb62a8d5bc1f6ad6f2d223113ce502543467",
+      "bytes": 5484,
+      "sha256": "ef6291369ee618c8bddd73cf5c8a72b8e9896701172628b3811427a07d76c763"
+    },
+    {
+      "path": "common/jinja/parser.h",
+      "upstream_path": "common/jinja/parser.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/jinja/parser.h",
+      "git_blob": "f1cc0212c6a471dfd402af98c4e93c969c57938a",
+      "bytes": 533,
+      "sha256": "6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316"
+    },
+    {
+      "path": "common/jinja/runtime.h",
+      "upstream_path": "common/jinja/runtime.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/jinja/runtime.h",
+      "git_blob": "43e1085516da15edfd1305047dfd6c88571673ad",
+      "bytes": 26648,
+      "sha256": "dfcb9773acaab4900b527488872d5be7106fb97113c8027b90dc855e9d04b36d"
+    },
+    {
+      "path": "common/jinja/string.h",
+      "upstream_path": "common/jinja/string.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/jinja/string.h",
+      "git_blob": "669afb8f1da07ea4e246d3c5dfb7829420019c80",
+      "bytes": 1765,
+      "sha256": "d32ad2a319398b8dbc1cc43b39dd10ab2eb0ce2eae9d0eaf3c2162777dd615dc"
+    },
+    {
+      "path": "common/jinja/utils.h",
+      "upstream_path": "common/jinja/utils.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/jinja/utils.h",
+      "git_blob": "da3757a4aae628e482577d850d2afcd42562935f",
+      "bytes": 5189,
+      "sha256": "a2172202e7378487c6b7eb44700cbcf0cb2e8bdf84f621f364a5272a0238a98d"
+    },
+    {
+      "path": "common/jinja/value.h",
+      "upstream_path": "common/jinja/value.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/jinja/value.h",
+      "git_blob": "8fdff884edeece46383d3d64d6fc432ab33e4051",
+      "bytes": 30200,
+      "sha256": "6e06722e002fbe3cc70695eee51a0e9177208f8c183f7272a4da7509711b241e"
+    },
+    {
+      "path": "common/json-schema.h",
+      "upstream_path": "common/json-schema.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/json-schema.h",
+      "git_blob": "b203e7777aa80aaf84f586393be2b36adb87ab0e",
+      "bytes": 6871,
+      "sha256": "89ad0af2c2ccb023633dd1f68630334e7d263159b887dacc01e73ead0ba3c279"
+    },
+    {
+      "path": "common/json.h",
+      "upstream_path": "common/json.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/json.h",
+      "git_blob": "95b6d6f212e533fc83072b0c8f40120b36c33eef",
+      "bytes": 13476,
+      "sha256": "a352f31307f1be2bdb34c027b876f42a1c5d1ea775cc8e4f11d703b16c40d22f"
+    },
+    {
+      "path": "common/peg-parser.h",
+      "upstream_path": "common/peg-parser.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/peg-parser.h",
+      "git_blob": "46df99875d354319e6d239c96ee4fc88835ce562",
+      "bytes": 21803,
+      "sha256": "aee87f8536a32bb08273bd9f1eb5741f7036ac3a459d93a97cff0d2b2e5ae852"
+    },
+    {
+      "path": "common/sampling.h",
+      "upstream_path": "common/sampling.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/common/sampling.h",
+      "git_blob": "f19bd27c40f8b41de21d409caaa9e343a1eb7d5b",
+      "bytes": 6443,
+      "sha256": "63faa4ccb76fd466d3b5d86b14bc84a890bafa1f972fc46f66230eeb3384ce29"
+    },
+    {
+      "path": "ggml-alloc.h",
+      "upstream_path": "ggml/include/ggml-alloc.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml-alloc.h",
+      "git_blob": "81cce2e2a60778f5fe6d923a74b38f7fa47d7dcc",
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "path": "ggml-backend.h",
+      "upstream_path": "ggml/include/ggml-backend.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml-backend.h",
+      "git_blob": "afb86338aac80da7c663b23bb5faf585f61a46b8",
+      "bytes": 29047,
+      "sha256": "34464da4b46314c710cd634626578c6f2a6811431d41eddaf5e8aa77082fea2a"
+    },
+    {
+      "path": "ggml-cpu.h",
+      "upstream_path": "ggml/include/ggml-cpu.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml-cpu.h",
+      "git_blob": "dc6453c6eaa16667f720f987659ad42d03a403a2",
+      "bytes": 7753,
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "path": "ggml-opt.h",
+      "upstream_path": "ggml/include/ggml-opt.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml-opt.h",
+      "git_blob": "1c2ed79b77420e74fd3b81b83367109164380853",
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "path": "ggml.h",
+      "upstream_path": "ggml/include/ggml.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/ggml.h",
+      "git_blob": "973aea25bc30cecd0447bb0cd4a48e1f54234f6d",
+      "bytes": 119446,
+      "sha256": "c9400b4ea60067c690fa08fcdf365e0b2b747bd815db84d26c562eda8e99ba25"
+    },
+    {
+      "path": "gguf.h",
+      "upstream_path": "ggml/include/gguf.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/ggml/include/gguf.h",
+      "git_blob": "b3a1e1230a06110a0a5f04469d849ac2000b467c",
+      "bytes": 11355,
+      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
+    },
+    {
+      "path": "llama-cpp.h",
+      "upstream_path": "include/llama-cpp.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/include/llama-cpp.h",
+      "git_blob": "880a6a5fae8f539352ac2cc7e0920e9057d2ac62",
+      "bytes": 1102,
+      "sha256": "26175c5711004432b5678d6b14ce711a79388ff96eeff46dab3c9f8a3694521d"
+    },
+    {
+      "path": "llama.h",
+      "upstream_path": "include/llama.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/include/llama.h",
+      "git_blob": "428f51f8df8bc8ae94b925e7d4756b7c033fc5de",
+      "bytes": 91177,
+      "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
+    },
+    {
+      "path": "mtmd-helper.h",
+      "upstream_path": "tools/mtmd/mtmd-helper.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/tools/mtmd/mtmd-helper.h",
+      "git_blob": "7d72fdb994f2f2d1b49a8a66d3b8d1e4de7f704a",
+      "bytes": 21494,
+      "sha256": "6a4a684577311451ea9644cf51991cfcc6bd463f7ecd8d5f067c27f568eef888"
+    },
+    {
+      "path": "mtmd.h",
+      "upstream_path": "tools/mtmd/mtmd.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/93cf736a8d1d46aa922e27eb64aa712bcd5ebc30/tools/mtmd/mtmd.h",
+      "git_blob": "e14f345a657b87c98f088d68a2d512bab7cd4b4c",
+      "bytes": 30254,
+      "sha256": "7f1a8436341f9f803dcd7ed9e9fdd0ad9e098cc4a5a70761f890d27b0234ad0c"
+    }
+  ]
+}

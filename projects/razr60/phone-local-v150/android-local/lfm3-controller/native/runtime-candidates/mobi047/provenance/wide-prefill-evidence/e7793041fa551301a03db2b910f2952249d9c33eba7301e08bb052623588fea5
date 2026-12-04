@@ -1,0 +1,6 @@
+package android.os;
+public final class Process {
+ public static int myUid(){return 10481;}
+ public static int myPid(){return Integer.parseInt(java.lang.management.ManagementFactory.getRuntimeMXBean().getName().split("@")[0]);}
+ public static boolean isApplicationUid(int uid){return uid>=10000;}
+}

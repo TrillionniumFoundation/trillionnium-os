@@ -1,0 +1,3 @@
+package android.os;
+public final class Debug {public static long threadCpuTimeNanos(){throw new UnsupportedOperationException("CPU diagnostic unavailable in legacy host port");}public static final class MemoryInfo {
+ public int getTotalPss(){throw new UnsupportedOperationException("PSS unavailable in host fixture");}}}

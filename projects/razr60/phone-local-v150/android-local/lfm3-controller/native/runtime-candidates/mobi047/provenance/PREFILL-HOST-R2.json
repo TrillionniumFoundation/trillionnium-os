@@ -1,0 +1,491 @@
+{
+  "schema": "hepta.mobi047.wide-prefill-host.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "model_or_accelerator_execution": false,
+  "current_wide_profile_device_memory_measured": false,
+  "throughput_improvement_measured": false,
+  "records": [
+    {
+      "name": "compile-capacity",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/capacity.cpp",
+        "-o",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/capacity"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.24211722199834185,
+      "stdout": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/compile-capacity.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/compile-capacity.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "capacity",
+      "argv": [
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/capacity"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0013767419950454496,
+      "stdout": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/capacity.stdout",
+        "bytes": 614,
+        "sha256": "dee1f3a5acf768d2efa311845746690057d457b32773b1316de385818960a2fd"
+      },
+      "stderr": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/capacity.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "compile-ready-contract",
+      "argv": [
+        "/home/alex/hepta-razr-resume-20261121-c98f4b30-r1/toolchains/temurin17.0.21-r1/extracted/jdk-17.0.21+9/bin/javac",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-cp",
+        "/home/alex/hepta-model-runtime-20261127-model-r1/json-20240303.jar",
+        "-d",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/classes",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalInference.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalRuntimeConfig.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/ModelProfile.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/ModelFileVerifier.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MobiMindContract.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MobiMindPins.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MobiMindPrivateFiles.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/WorkerGenerationProof.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/OwnedWorkerCancellation.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/WarmProcessSession.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/TaskCancellationQueue.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MemoryAvailability.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/Os.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/OsConstants.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/StructStat.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/ErrnoException.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/Process.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/Looper.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/app/ActivityManager.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/graphics/Bitmap.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/graphics/BitmapFactory.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/pm/ApplicationInfo.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/pm/PackageInfo.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/pm/PackageManager.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/Context.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/LocalProbeApplication.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/DecisionGrammar.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/LocalModelEngine.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/OwnedGenerationScope.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/Debug.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/SystemClock.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/RuntimeConfigTransaction.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047Pins.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047Assets.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047Contract.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047ProcessSession.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047InferenceAdapter.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/ConservativeTokenBudget.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047/Mobi047AdapterHostTest.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/Mobi047ContractHostTest.java",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047/Mobi047ProcessHostAssertions.java"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.9223158320019138,
+      "stdout": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/compile-ready-contract.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/compile-ready-contract.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "actual-ready-contract",
+      "argv": [
+        "/home/alex/hepta-razr-resume-20261121-c98f4b30-r1/toolchains/temurin17.0.21-r1/extracted/jdk-17.0.21+9/bin/java",
+        "-ea",
+        "-cp",
+        "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/classes:/home/alex/hepta-model-runtime-20261127-model-r1/json-20240303.jar",
+        "Mobi047ContractHostTest"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.2823084280025796,
+      "stdout": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/actual-ready-contract.stdout",
+        "bytes": 123,
+        "sha256": "48744c38edd530532d35c2432f2578d1d164346a683f19ddad46a0aa4ec20aa9"
+      },
+      "stderr": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/actual-ready-contract.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "whole_parent_inverse_equal": true,
+  "parent_sources": {
+    "runtime": "7f83adcb0b0e92d3638641bbdc91ee46fe6116765b333a30539694eadf4597e4",
+    "worker": "77fa310df9dc7213b8707c1c1126f5824b29d2cca66d62533ed0300ca53acddd",
+    "contract": "c68dd3d1a54b0a9bbfb02c731b04a01a56f2e26ce1821d39998850323be066df"
+  },
+  "native_capacity": {
+    "passed": true,
+    "cases": 20,
+    "assertions": 20,
+    "case_names": [
+      "observed_parent_two_device_slots",
+      "candidate_two_device_full_layer_banks",
+      "observed_packed_parent_bytes",
+      "candidate_packed_bank_bytes",
+      "packed_bank_delta_exact_288_mib",
+      "resident_layout_parent_412_5_mib",
+      "resident_layout_candidate_660_mib",
+      "phase_reuse_max_not_sum",
+      "disabled_decode_still_complete_bank",
+      "batch_ubatch_fixed_pair",
+      "all_forty_decode_windows_remain_bounded",
+      "old_eight_rows_fit_64",
+      "old_bank_cannot_hold_wide_worst_union",
+      "bank_255_refuses_full_union",
+      "tail_one",
+      "tail_eight",
+      "width_32",
+      "width_128",
+      "width_256",
+      "trained_top_eight_unchanged"
+    ]
+  },
+  "source_inputs": [
+    {
+      "path": "/home/alex/hepta-model-runtime-20261127-model-r1/json-20240303.jar",
+      "bytes": 78332,
+      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/app/ActivityManager.java",
+      "bytes": 362,
+      "sha256": "cebb1813f4819b3374e726d522126f1848345f31db8f2d634f12620284d489f6"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/Context.java",
+      "bytes": 948,
+      "sha256": "0dc0f32e05670c7be430a8316fb9837a5924d20d34b6214e0cacfe706ee1f2ca"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/pm/ApplicationInfo.java",
+      "bytes": 155,
+      "sha256": "82bbd2d62eba1d6ed400d32e2e6b36d63c61283d04376a35ee1750a24d1322fe"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/pm/PackageInfo.java",
+      "bytes": 113,
+      "sha256": "c5a0c7b96e33a25500c98f6aa1ea876ad6bee294dc20f10e796a34e054367506"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/pm/PackageManager.java",
+      "bytes": 230,
+      "sha256": "5b207f765acaf8a87c6af922b2f957dd0f971f135ad56e3669e8fb84f360e6dd"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/graphics/Bitmap.java",
+      "bytes": 600,
+      "sha256": "4cac076a18eccf01750e96cb122df362282c616b5e62e7bc78fbd70380e858fb"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/graphics/BitmapFactory.java",
+      "bytes": 722,
+      "sha256": "3e7f6adcd810f4cb77d46ede71df97571624bb14f38b2b1df3170d69d89ff5d1"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/Debug.java",
+      "bytes": 321,
+      "sha256": "3a80b4254e9ef0ae456b1a0facd272231e5aab23d80df343257fd2e42b55246b"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/Looper.java",
+      "bytes": 192,
+      "sha256": "6f0ea4833e540fc31c1988fd91e8ad03de468d18c74e518bb31d88a84d03791b"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/Process.java",
+      "bytes": 298,
+      "sha256": "e7793041fa551301a03db2b910f2952249d9c33eba7301e08bb052623588fea5"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/SystemClock.java",
+      "bytes": 194,
+      "sha256": "c2f080f33947ce5228ab2ae431bca2eaf71e842cd1a80ad6e8ba6cb0e2f36090"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/ErrnoException.java",
+      "bytes": 232,
+      "sha256": "82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/Os.java",
+      "bytes": 3571,
+      "sha256": "d619faf4d890fb52ecb53410205cb4752b910a80e4512a4b9794a591b0cbe319"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/OsConstants.java",
+      "bytes": 308,
+      "sha256": "5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/StructStat.java",
+      "bytes": 150,
+      "sha256": "94941e49098a0062ea4e0113703c31b69ee64be46acc030c06649c46eee6c1b8"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/DecisionGrammar.java",
+      "bytes": 1123,
+      "sha256": "0bd4df6eb843f301ac2f6c2236b96c746d2e274601040d37a3efb22380c21d15"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "bytes": 13790,
+      "sha256": "af74b3d393c090166fc9c3bda5595acde5d1ccde258a1bf9244916830f8533ef"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/LocalProbeApplication.java",
+      "bytes": 375,
+      "sha256": "20e81266a1140a33c729c98aa7baac965318d007ebe14da8b7528eb60eed9d6b"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/OwnedGenerationScope.java",
+      "bytes": 4295,
+      "sha256": "3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/RuntimeConfigTransaction.java",
+      "bytes": 1523,
+      "sha256": "aef0a507bb29011098b42b43eb76fd30a3c454990acde7a82c8994db9692b182"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/native/runtime-candidates/mobi047/controller-runtime.cpp",
+      "bytes": 15853,
+      "sha256": "a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/native/runtime-candidates/mobi047/mobi-worker.cpp",
+      "bytes": 26221,
+      "sha256": "d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/ConservativeTokenBudget.java",
+      "bytes": 3861,
+      "sha256": "e4aa0a5e36c3676b0b2ee9912f5aaaa036ce7088a83645715800766f762cee14"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalInference.java",
+      "bytes": 11348,
+      "sha256": "0a1a61fa47969df19cb2a51d400bf75a08c50d3cb98c4002349736f2284704a3"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "bytes": 91732,
+      "sha256": "1a8ba7a8a693a1c57ac13acf67f55912c6064a73524de8647bbc2032e61bbf17"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalRuntimeConfig.java",
+      "bytes": 5544,
+      "sha256": "8a6cdfcdb9a9151640388629590cf1bd1b4d7f97f64033b53951c52498e9856a"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalTaskController.java",
+      "bytes": 326244,
+      "sha256": "9c34c594fec1b9f851477f48c9fb109db8149e35a24240f9e170f104c80974a3"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MemoryAvailability.java",
+      "bytes": 4417,
+      "sha256": "bce1c5e23aba1febec3fab53794cf80c16d713df4bedf4a4d404d05e3c833003"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047Assets.java",
+      "bytes": 2184,
+      "sha256": "a58b540c6329f29e420e6750f0d531f1d3d0f51a9b6a50b23db87c11b8e8c0a3"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047Contract.java",
+      "bytes": 15390,
+      "sha256": "1d40d3d9cd2e14d19867694116325fcd244b04bef35f342ebfc3e82de27677f7"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047InferenceAdapter.java",
+      "bytes": 43150,
+      "sha256": "6e82af10731e2e1c17dd5e4b9db58aba1df7ecda10fc00f4e01759a4f72c163c"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047Pins.java",
+      "bytes": 8848,
+      "sha256": "707666a0916c2387c5d89134323ca70ea172c738f2d7145be93b529acdcc7bb0"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047ProcessSession.java",
+      "bytes": 10717,
+      "sha256": "2cf6eead2d90b997c2a07f7e15f628be7e09ed7e95014f150ca1a3d6e7ac8801"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MobiMindContract.java",
+      "bytes": 15174,
+      "sha256": "f0cb174fd287ea2b20c857fdfa2eeda13d31ddfccac303d1fd34800c4272f14f"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MobiMindPins.java",
+      "bytes": 2565,
+      "sha256": "2f7117fd3234d514775717eef9bf04a67e347f809a93a1f34623e62a8b7a552e"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MobiMindPrivateFiles.java",
+      "bytes": 11316,
+      "sha256": "26cddf1bbc11283468925aefe2a22fa98d3eaae67d49fd32be8372561775f004"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/ModelFileVerifier.java",
+      "bytes": 3170,
+      "sha256": "4e23633436f181639ec271cacedc2fbb7175483bc8c123935bc9bf46e8d013f5"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/ModelProfile.java",
+      "bytes": 9286,
+      "sha256": "956ca4755e679669abaab7c57f10466934aea25680805f86662055787f685dd3"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/OwnedWorkerCancellation.java",
+      "bytes": 8922,
+      "sha256": "67671d017c7059121afafb2c1f986103f02c7fbece09ee6a1f3f8c6017639f2d"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/RuntimeConfigTransaction.java",
+      "bytes": 26781,
+      "sha256": "c3932b896aa3f95131126f16411b1200b076ec05b63f0f5809be9e5c0b307b02"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/TaskCancellationQueue.java",
+      "bytes": 8063,
+      "sha256": "fe9b0717a548735d0e576dfad675deb9b91b41f0c17b3adfd310ed453a664c7b"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/WarmProcessSession.java",
+      "bytes": 9150,
+      "sha256": "b179a624d475cbf787964bfc17d628ed122d4ae14a08239ac0cb1ece5c58598a"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/WorkerGenerationProof.java",
+      "bytes": 14413,
+      "sha256": "38dcc6d07d9d9dcbd49497f4974661df81f2acfc22f2e093c87fb6fed1a00e19"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/Mobi047ContractHostTest.java",
+      "bytes": 11563,
+      "sha256": "1e0ce26eb4c55a5629d2d8c384d7b79e22811529c2cc69f39682469e37832275"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047-prefill-profile/legacy_profile.py",
+      "bytes": 3010,
+      "sha256": "55e5b12897365f017309dd1707adb095bae2620b2b6d1d681a09b3610ac86364"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047-prefill-profile/run_host.py",
+      "bytes": 10269,
+      "sha256": "9590733b50de0466104e5e5b80990c6cb995ecef3613aa62d3ac5ad0e39768ee"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047-prefill-profile/upstream-qwen35moe.cpp.inc",
+      "bytes": 52485,
+      "sha256": "ec4fa0434ffda33c1977b53341e39dcc03b862ee15d6b914af3c86041ec069d9"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047/Mobi047AdapterHostTest.java",
+      "bytes": 14327,
+      "sha256": "55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047/Mobi047ProcessHostAssertions.java",
+      "bytes": 11080,
+      "sha256": "2d5514968158a2e0a99ae1a65878c8ce9e5c8743b3f2a1b317a77ef57e8623a8"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047/run_adapter_host.py",
+      "bytes": 9446,
+      "sha256": "c97ce850362d8d484d7148a8e43937b127a639270e5ff1d3b94d65e6cc980b95"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/qualification-scope/fixtures/android/system/ErrnoException.java",
+      "bytes": 232,
+      "sha256": "82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/qualification-scope/fixtures/android/system/Os.java",
+      "bytes": 3507,
+      "sha256": "69c90e501fe930ee9f533a815e4828f604d58e4ae50e610e3c069af2413fe266"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/qualification-scope/fixtures/android/system/OsConstants.java",
+      "bytes": 308,
+      "sha256": "5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/qualification-scope/fixtures/android/system/StructStat.java",
+      "bytes": 143,
+      "sha256": "7bda01d378b4343f2afdd150647db95fb5f0f70c0a249c64742780e85e0c6fa5"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/vlm-adapter/GenerationScopeFixture.java.inc",
+      "bytes": 4295,
+      "sha256": "3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/vlm-adapter/ObservationModeFixture.java.inc",
+      "bytes": 2868,
+      "sha256": "5b625af8f03834dae1b2768358d008495c13d612188083a3acb7c001f89bb718"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/vlm-adapter/run_host.py",
+      "bytes": 20881,
+      "sha256": "8fa46ff3f0d11c4725664e1aeb11c66434f15ae3ae5e10e60283f217e90bb810"
+    }
+  ],
+  "java_protocol_assertions": 123,
+  "strict_release8": true,
+  "parameters": {
+    "moe_slot_bank": 256,
+    "n_batch": 256,
+    "n_ubatch": 256
+  },
+  "trained_top_k": 8,
+  "decode_window": 8,
+  "context_tokens": 8192,
+  "admission_available_bytes": 5368709120,
+  "runtime_available_bytes": 1610612736,
+  "bank_delta_bytes": 301989888,
+  "actual_upstream_allocation_expression_executed": true,
+  "actual_java_ready_contract_executed": true,
+  "source_files_unchanged": true,
+  "generated_capacity_unit": {
+    "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/capacity.cpp",
+    "bytes": 2902,
+    "sha256": "7de9558b6076c1b2a3dde3f602b8f0c4444f2cc9e746a19d651335a90010d988"
+  }
+}

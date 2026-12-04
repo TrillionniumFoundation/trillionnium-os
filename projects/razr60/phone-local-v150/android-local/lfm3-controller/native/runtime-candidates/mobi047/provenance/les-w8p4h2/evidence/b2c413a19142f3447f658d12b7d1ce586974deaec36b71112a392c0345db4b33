@@ -1,0 +1,9 @@
+/Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/objects/hepta-mobi-worker.o: \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/mobi-worker.cpp \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/worker-protocol.h \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-runtime.h \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/controller-contract.h \
+  /Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor/nlohmann/json.hpp \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/runtime-candidates/mobi047/model-pins.h \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/generated/runtime-pins.h \
+  /Users/qianqi/hepta-razr-root1876-20261129/mobi112-les-w8p4h2-native-369b-r1/source/native/vlm-worker/native/guard-io.h

@@ -1,0 +1,12 @@
+package android.content;
+public final class Context {
+ public static final String ACTIVITY_SERVICE="activity";
+ private final java.io.File files;public final android.content.pm.PackageManager manager=new android.content.pm.PackageManager();
+ public String packageName="org.trillionnium.hepta.local";public java.io.File cacheDirectory;
+ public Context(java.io.File files){this.files=files;cacheDirectory=new java.io.File(files.getParentFile(),"cache");}
+ public Context getApplicationContext(){return this;}public java.io.File getFilesDir(){return files;}
+ public java.io.File getCacheDir(){return cacheDirectory;}
+ public String getPackageName(){return packageName;}public android.content.pm.PackageManager getPackageManager(){return manager;}
+ public android.content.pm.ApplicationInfo getApplicationInfo(){return new android.content.pm.ApplicationInfo();}
+ public Object getSystemService(String name){return new android.app.ActivityManager();}
+}

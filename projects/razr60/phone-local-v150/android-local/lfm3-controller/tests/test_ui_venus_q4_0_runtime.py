@@ -11,13 +11,16 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
-from verify_ui_venus_runtime import load_pins,verify_q4_0_source_scope
+from verify_ui_venus_runtime import load_pins,verify_q4_0_source_scope,verify_ui_venus_runtime
 NATIVE=ROOT/"provenance/ui-venus-app-r1/native-worker"
 
 class Q40Scope(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pins=load_pins(ROOT)
+        cls.current_pins=load_pins(ROOT)
+        archived=(ROOT/"tests/fixtures/ui-venus-sdk010-packaging-pins.json").read_bytes()
+        assert hashlib.sha256(archived).hexdigest()=="77b0ed0108a63809a774bdeb0a9fa545a1fe4fb861b39d7f4fe291ddbfa03437"
+        cls.pins=json.loads(archived)
         cls.receipt=json.loads((ROOT/"provenance/ui-venus-app-r1/NATIVE-BUILD-RECEIPT.json").read_text())
         cls.generation=json.loads((NATIVE/"SOURCE-GENERATION.json").read_text())
         cls.boundary=json.loads((NATIVE/"SOURCE-BOUNDARY.json").read_text())
@@ -30,7 +33,7 @@ class Q40Scope(unittest.TestCase):
             self.generation if generation is None else generation,
             self.boundary if boundary is None else boundary,self.baseline,
             self.original,self.actual if actual is None else actual)
-    def test_actual_new_build_source_scope(self):
+    def test_preserved_sdk010_build_source_scope(self):
         self.scope()
         self.assertEqual(self.pins["model"]["bytes"],5482832672)
     def test_previous_unchanged_core_claim_rejected(self):
@@ -63,12 +66,27 @@ class Q40Scope(unittest.TestCase):
         root=Path(td.name)
         for rel in ("native","src/org/trillionnium/hepta/local","provenance/ui-venus-app-r1"):
             (root/rel).mkdir(parents=True,exist_ok=True)
-        (root/"native/ui-venus-runtime-pins.json").write_text(json.dumps(self.pins if pins is None else pins))
+        (root/"native/ui-venus-runtime-pins.json").write_text(json.dumps(self.current_pins if pins is None else pins))
         (root/"src/org/trillionnium/hepta/local/UiVenusPins.java").write_text(
             (ROOT/"src/org/trillionnium/hepta/local/UiVenusPins.java").read_text() if java is None else java)
-        (root/"provenance/ui-venus-app-r1/sdk-runtime-pins.json").write_bytes(
-            (ROOT/"provenance/ui-venus-app-r1/sdk-runtime-pins.json").read_bytes())
+        (root/"native/geniex-runtime-pins.json").write_bytes(
+            (ROOT/"native/geniex-runtime-pins.json").read_bytes())
         return td,root
+    def test_current_sdk012_source_is_reconstructed_from_unchanged_ownership_guards(self):
+        path=ROOT/"native/ui-venus012-worker/verify_source_migration.py"
+        spec=importlib.util.spec_from_file_location("ui012_migration",path)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        proof=module.verify()
+        self.assertTrue(proof["passed"] and proof["only_declared_abi_migration"])
+        self.assertTrue(proof["shared_sdk_headers_match"] and proof["model_pair_unchanged"])
+        self.assertEqual(proof["baseline_members_verified"],19)
+        self.assertNotEqual(self.current_pins["sdk_source_commit"],self.pins["sdk_source_commit"])
+    def test_current_packaging_rejects_unchanged_archived_sdk010_build_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runtime=Path(tmp)
+            (runtime/"BUILD-RECEIPT.json").write_bytes((ROOT/"provenance/ui-venus-app-r1/NATIVE-BUILD-RECEIPT.json").read_bytes())
+            with self.assertRaisesRegex(RuntimeError,"0.12 build receipt differs"):
+                verify_ui_venus_runtime(ROOT,runtime)
     def test_old_java_model_name_rejected(self):
         java=(ROOT/"src/org/trillionnium/hepta/local/UiVenusPins.java").read_text().replace("UI-Venus-2-9B-Q4_0.gguf","UI-Venus-2-9B-Q4_K_M.gguf")
         td,root=self.fixture(java=java)
@@ -78,7 +96,7 @@ class Q40Scope(unittest.TestCase):
         td,root=self.fixture(java=java)
         with td,self.assertRaises(RuntimeError):load_pins(root)
     def test_unknown_packaging_schema_rejected(self):
-        pins=copy.deepcopy(self.pins);pins["schema"]="hepta.ui-venus.app-worker-packaging.unknown"
+        pins=copy.deepcopy(self.current_pins);pins["schema"]="hepta.ui-venus.app-worker-packaging.unknown"
         td,root=self.fixture(pins=pins)
         with td,self.assertRaises(RuntimeError):load_pins(root)
 

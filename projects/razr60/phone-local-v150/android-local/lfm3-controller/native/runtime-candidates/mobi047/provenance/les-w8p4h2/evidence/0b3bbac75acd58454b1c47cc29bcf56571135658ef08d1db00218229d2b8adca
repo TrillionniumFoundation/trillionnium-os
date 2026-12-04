@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Compile the isolated candidate112 worker with exact111 inputs; no Android execution."""
+from pathlib import Path
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import time
+import traceback
+import zipfile
+
+M = Path('/Users/qianqi/hepta-razr-root1876-20261129')
+AUTHOR = M/'mobi112-les-native-build-author-369b-r1'
+CURRENT = M/'source111-integrated-20261202-r1'
+OUT = M/'mobi112-les-w8p4h2-native-369b-r1'
+REL = 'native/runtime-candidates/mobi047/'
+MANIFEST = M/'build111-integrated-20261202-r1/AI-SOURCE-MANIFEST-111.json'
+MANIFEST_PIN = (897726, 'b6f3b28b01b0427f6985715635b29e4383b0bb3bb3e6e9ac92dd66dbfe5f1300')
+PARENT = CURRENT/(REL+'provenance/memory128/ANDROID-BUILD-RESULT.json')
+PARENT_PIN = (64369, '327cc9ea6cd4ed9b409ce36fb3db83de63b7b5606b470ee12e0abebbf3721976')
+RUNTIME_PIN = (1464, '928c2e45cd28d4ab48417695581cd0f76f3a5e0c8b0033038ba12ebea14f5856')
+INPUT_PINS = {
+    'controller-runtime.cpp': (16950, 'c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59'),
+    'SOURCE-CHANGES.json': (3778, '023724518dcfdc8e2f3d45959f049168f3e0b1ca50ebe980179357d6cb7d261e'),
+    'CONFIG-REVIEW.json': (3489, 'ac3646ae2174c10579ca5e9e6b8c8d366f7763c95faf406d0725007dff1f28a5'),
+    'NATIVE-PAYLOAD-COMPARISON-111.json': (13151, '6c2e92952374d8d9d02573c29858f87c9a6d199d80336ce639fe6c10ad0840aa'),
+}
+
+
+def need(value, reason):
+    if not value:
+        raise ValueError(reason)
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def read(path, expected=None):
+    path = Path(path)
+    need(path.is_absolute() and path.resolve() == path, 'canonical input: '+str(path))
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    with os.fdopen(fd, 'rb') as stream:
+        before = os.fstat(stream.fileno())
+        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1, 'regular one-link input')
+        raw = stream.read()
+        after = os.fstat(stream.fileno())
+    attrs = ('st_dev', 'st_ino', 'st_mode', 'st_size', 'st_mtime_ns', 'st_ctime_ns', 'st_nlink')
+    need(all(getattr(before, k) == getattr(after, k) for k in attrs) and len(raw) == before.st_size, 'stable input')
+    if expected is not None:
+        want = (expected['bytes'], expected['sha256']) if type(expected) is dict else expected
+        need((len(raw), digest(raw)) == want, 'input pin differs: '+str(path))
+    return raw
+
+
+def ref(path):
+    raw = read(path)
+    return dict(path=str(path), bytes=len(raw), sha256=digest(raw))
+
+
+def put(path, raw):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    need(read(path) == raw, 'create-only output readback')
+    return ref(path)
+
+
+def encoded(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)+'\n').encode()
+
+
+def main():
+    need(len(sys.argv) == 1, 'fixed reviewed candidate only')
+    inputs = {name: read(AUTHOR/name, pin) for name, pin in INPUT_PINS.items()}
+    manifest = json.loads(read(MANIFEST, MANIFEST_PIN))
+    parent = json.loads(read(PARENT, PARENT_PIN))
+    need(parent['passed'] is True and parent['compiled_translation_units'] == 8, 'complete actual107 parent build')
+    files = {row['path']: row for row in manifest['files']}
+    old_out = Path(parent['worker']['path']).parent.parent
+    need(read(old_out/'ANDROID-BUILD-RESULT.json', PARENT_PIN) == read(PARENT, PARENT_PIN), 'same preserved actual parent receipt')
+    old_source = old_out/'source'
+    parent_inputs = parent['actual_compiler_inputs']
+    need(len(parent_inputs) == 58, 'complete original compiler input closure')
+    for row in parent_inputs:
+        read(row['path'], row)
+    selected = {}
+    for row in parent_inputs:
+        p = Path(row['path'])
+        if old_source in p.parents:
+            rel = p.relative_to(old_source).as_posix()
+            need(rel in files and (row['bytes'], row['sha256']) == (files[rel]['bytes'], files[rel]['sha256']),
+                 'actual111 compiler source differs from parent: '+rel)
+            selected[rel] = files[rel]
+    need(len(selected) == 12, 'all12 unchanged baseline native inputs')
+    original = read(CURRENT/(REL+'controller-runtime.cpp'), selected[REL+'controller-runtime.cpp'])
+    need((len(original), digest(original)) == (16023, '84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98'),
+         'exact reviewed111 controller baseline')
+    changes = json.loads(inputs['SOURCE-CHANGES.json'])
+    candidate = inputs['controller-runtime.cpp']
+    forward = original
+    for splice in reversed(changes['splices']):
+        start, end = splice['original_start_byte'], splice['original_end_byte']
+        need(forward[start:end] == splice['before'].encode(), 'exact forward splice')
+        forward = forward[:start]+splice['after'].encode()+forward[end:]
+    inverse = candidate
+    for splice in reversed(changes['splices']):
+        start, end = splice['candidate_start_byte'], splice['candidate_end_byte']
+        need(inverse[start:end] == splice['after'].encode(), 'exact inverse splice')
+        inverse = inverse[:start]+splice['before'].encode()+inverse[end:]
+    need(len(changes['splices']) == 2 and forward == candidate and inverse == original, 'whole two-splice111 inverse')
+    comparison = json.loads(inputs['NATIVE-PAYLOAD-COMPARISON-111.json'])
+    need(comparison['passed'] is True and comparison['candidate_version_code'] == 111 and comparison['changed_count'] == 0
+         and comparison['member_count'] == comparison['unchanged_count'] == 32 and comparison['full_bytes_compared'] is True
+         and comparison['candidate_source_manifest']['sha256'] == MANIFEST_PIN[1], 'exact actual111 native comparison')
+    packaged = {Path(row['path']).name: row for row in comparison['members']}
+    for row in parent['members']:
+        need(packaged[row['name']]['candidate'] == dict(bytes=row['bytes'], sha256=row['sha256']), 'parent library equals111 packaged bytes')
+    OUT.mkdir(exist_ok=False)
+    for name in ('source', 'lib', 'objects', 'generated', 'logs', 'tmp', 'provenance'):
+        (OUT/name).mkdir()
+    os.environ['TMPDIR'] = str(OUT/'tmp')
+    records = []
+    report = dict(schema='hepta.mobi112.les-w8p4h2.native-build.v1', passed=False, candidate_version=112,
+        started_unix=time.time(), records=records, phone_operations=0, android_binary_executions=0,
+        model_or_accelerator_execution=False, model_weight_transfers=0, frozen111_modified=False,
+        source_manifest=ref(MANIFEST), parent_build=ref(PARENT), candidate_source=ref(AUTHOR/'controller-runtime.cpp'),
+        source_changes=ref(AUTHOR/'SOURCE-CHANGES.json'), configuration=ref(AUTHOR/'CONFIG-REVIEW.json'),
+        native111_comparison=ref(AUTHOR/'NATIVE-PAYLOAD-COMPARISON-111.json'), builder=ref(Path(__file__).resolve()),
+        performance_qualified=False, phone_correctness_qualified=False, apk_packaged=False)
+
+    def run(name, argv, timeout=180):
+        start = time.monotonic()
+        proc = subprocess.run(list(map(str, argv)), stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
+        row = dict(name=name, argv=list(map(str, argv)), exit_code=proc.returncode,
+                   elapsed_seconds=time.monotonic()-start,
+                   stdout=put(OUT/'logs'/(name+'.stdout'), proc.stdout),
+                   stderr=put(OUT/'logs'/(name+'.stderr'), proc.stderr))
+        records.append(row)
+        print(json.dumps(dict(stage=name, exit_code=proc.returncode)), flush=True)
+        need(proc.returncode == 0, name+' failed; original logs preserved')
+        return proc.stdout.decode('utf-8', 'strict')
+
+    try:
+        before = {rel: ref(CURRENT/rel) for rel in selected}
+        for rel, row in selected.items():
+            data = read(CURRENT/rel, row)
+            if rel == REL+'controller-runtime.cpp':
+                data = candidate
+            put(OUT/'source'/rel, data)
+        runtime_raw = read(old_out/'runtime-dependencies.json', RUNTIME_PIN)
+        need(runtime_raw == read(CURRENT/(REL+'runtime-dependencies.json'), RUNTIME_PIN), 'same111 dependency manifest')
+        runtime = json.loads(runtime_raw)
+        need(len(runtime['libraries']) == 10, 'ten fixed runtime libraries')
+        put(OUT/'runtime-dependencies.json', runtime_raw)
+        for row in runtime['libraries']:
+            put(OUT/'lib'/row['name'], read(old_out/'lib'/row['name'], row))
+        generated = old_out/'generated/runtime-pins.h'
+        generated_row = next(row for row in parent_inputs if row['path'] == str(generated))
+        put(OUT/'generated/runtime-pins.h', read(generated, generated_row))
+        for name, data in inputs.items():
+            put(OUT/'provenance'/name, data)
+        commands = {row['name']: row for row in parent['records']}
+        compiler = Path(commands['hepta-controller-runtime']['argv'][0])
+        tools_before = []
+        for row in parent['toolchain']:
+            path = Path(row['invoked_path']).resolve(strict=True)
+            need(str(path) == row['resolved']['path'], 'original tool alias resolution')
+            read(path, row['resolved'])
+            tools_before.append(dict(invoked_path=row['invoked_path'], resolved=ref(path)))
+        version = run('compiler-version', [compiler, '--version'])
+        need(version == parent['compiler_version'], 'same actual NDK compiler version')
+        def mapped(argv):
+            return [arg.replace(str(old_out), str(OUT)) for arg in argv]
+        names = ['server-server-'+name for name in ('chat', 'task', 'queue', 'common', 'context')]
+        names += ['hepta-controller-runtime', 'hepta-mobi-worker', 'compile-existing-generation-bridge']
+        def compile_one(name):
+            row = commands[name]
+            need(row['exit_code'] == 0, 'actual prior compile succeeded')
+            return run(name, mapped(row['argv']))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
+            list(executor.map(compile_one, names))
+        for name in ('link-app-uid-worker', 'strip-app-uid-worker'):
+            run(name, mapped(commands[name]['argv']))
+        readelf = compiler.parent/'llvm-readelf'
+        old_members = {row['name']: row for row in parent['members']}
+        members = []
+        for path in sorted((OUT/'lib').glob('*.so')):
+            text = run('elf-'+path.stem, [readelf, '-h', '-l', '-d', path])
+            needed = re.findall(r'Shared library: \[([^\]]+)\]', text)
+            need(needed == old_members[path.name]['needed'], 'unchanged DT_NEEDED: '+path.name)
+            if path.name == 'libm047-htp-v79.so':
+                need('Qualcomm Hexagon' in text and re.search(r'Flags:\s+0x79', text), 'fixed DSP v79 ELF')
+            else:
+                need('AArch64' in text, 'Android AArch64 ELF')
+            if path.name == 'libhepta_mobi047_runner.so':
+                need('/system/bin/linker64' in text and '$ORIGIN' in text, 'unchanged worker loader and RUNPATH')
+                need(ref(path)['sha256'] != parent['worker']['sha256'], 'new worker must not be historical binary')
+            else:
+                read(path, old_members[path.name])
+            members.append(dict(name=path.name, **ref(path), needed=needed))
+        need(len(members) == 11, 'complete11 native package')
+        worker_symbols = run('worker-dynamic-symbols', [readelf, '--dyn-syms', '--wide', OUT/'lib/libhepta_mobi047_runner.so'])
+        provider_symbols = run('llama-provider-dynamic-symbols', [readelf, '--dyn-syms', '--wide', OUT/'lib/libm047a.so'])
+        symbol = 'llama_get_moe_lookahead_prefetch_depth'
+        need(any(symbol in line and ' UND ' in line for line in worker_symbols.splitlines()), 'actual worker references depth getter')
+        need(any(symbol in line and ' UND ' not in line for line in provider_symbols.splitlines()), 'pinned llama library exports getter')
+        discovered = set()
+        dependency_files = sorted((OUT/'objects').glob('*.d'))
+        need(len(dependency_files) == 8, 'all eight actual compiler dependency files')
+        for dep in dependency_files:
+            body = read(dep).decode().replace('\\\n', ' ').split(':', 1)[1]
+            for name in body.split():
+                discovered.add(str(Path(name).resolve(strict=True)))
+        expected_inputs = {row['path'].replace(str(old_out), str(OUT)) for row in parent_inputs}
+        need(discovered == expected_inputs, 'same complete non-system compiler dependency closure')
+        known = {row['path']: row for row in parent_inputs}
+        actual_inputs = []
+        for name in sorted(discovered):
+            path = Path(name)
+            original_path = name.replace(str(OUT), str(old_out))
+            need(original_path in known, 'compiler found an unpinned dependency: '+name)
+            pin = INPUT_PINS['controller-runtime.cpp'] if name == str(OUT/'source'/(REL+'controller-runtime.cpp')) else known[original_path]
+            read(path, pin)
+            actual_inputs.append(ref(path))
+        for row in parent_inputs:
+            read(row['path'], row)
+        need(before == {rel: ref(CURRENT/rel) for rel in selected}, 'all111 source inputs preserved')
+        for row in tools_before:
+            read(row['resolved']['path'], row['resolved'])
+        read(MANIFEST, MANIFEST_PIN)
+        for row in runtime['libraries']:
+            read(old_out/'lib'/row['name'], row)
+        report.update(passed=True, compiler_version=version, toolchain=tools_before,
+            compiled_translation_units=8, actual_compiler_inputs=actual_inputs,
+            original_compiler_closure_rechecked=len(parent_inputs), baseline111_selected_sources=before,
+            runtime_manifest=ref(OUT/'runtime-dependencies.json'), members=members,
+            worker=ref(OUT/'lib/libhepta_mobi047_runner.so'), changed_runtime_members=['libhepta_mobi047_runner.so'],
+            runtime_dependencies_recompiled=0, byte_identical_runtime_dependencies=10,
+            changed_production_source_files=[REL+'controller-runtime.cpp'], source_splices=2,
+            source_forward_and_inverse_exact=True, actual_depth_getter_link_verified=True,
+            abi_dt_needed_unchanged=True, model_bundle_unchanged=True, draft_enabled=False,
+            A4_HTP_pool_enabled=False, configuration_is_not_measured_runtime_effect=True,
+            reproducible_input_and_command_closure=True, bitwise_rebuild_repeat_tested=False)
+    except BaseException as error:
+        report.update(error=repr(error), traceback=traceback.format_exc())
+    finally:
+        report['finished_unix'] = time.time()
+        build_ref = put(OUT/'ANDROID-BUILD-RESULT.json', encoded(report))
+    if not report['passed']:
+        print(json.dumps(dict(passed=False, result=build_ref, error=report['error'])), flush=True)
+        return 1
+    package = OUT/'mobi112-les-w8p4h2-native.zip'
+    artifacts = ['runtime-dependencies.json', 'ANDROID-BUILD-RESULT.json']
+    artifacts += ['lib/'+row['name'] for row in report['members']]
+    artifacts += ['provenance/'+name for name in INPUT_PINS]
+    with zipfile.ZipFile(package, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for name in sorted(artifacts):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100444 << 16
+            archive.writestr(info, read(OUT/name))
+    with zipfile.ZipFile(package) as archive:
+        need(archive.namelist() == sorted(artifacts), 'deterministic complete native package membership')
+        for name in artifacts:
+            need(archive.read(name) == read(OUT/name), 'native package complete byte readback')
+    ready = dict(schema='hepta.mobi112.les-w8p4h2.native-package.v1', passed=True, candidate_version=112,
+        build=build_ref, package=ref(package), worker=report['worker'], runtime_manifest=report['runtime_manifest'],
+        members=report['members'], source_manifest111=ref(MANIFEST), source_changes=report['source_changes'],
+        configuration=report['configuration'], builder=report['builder'], phone_operations=0,
+        android_binary_executions=0, apk_packaged=False, frozen111_modified=False, model_weight_transfers=0,
+        draft_enabled=False, performance_qualified=False, phone_correctness_qualified=False)
+    ready_ref = put(OUT/'PACKAGE-READY.json', encoded(ready))
+    print(json.dumps(dict(passed=True, ready=ready_ref, build=build_ref, package=ready['package'], worker=report['worker'])), flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

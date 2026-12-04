@@ -1,0 +1,222 @@
+package org.trillionnium.hepta.local;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.util.*;
+import org.json.*;
+import org.trillionnium.hepta.local.NativeActionSnapshotCheck.*;
+
+/** Host IO/type ports only. The appended production methods are copied exactly.
+ * Full Snapshot construction and the actual FORM comparator are production.
+ * None of these cases supplies a live Android read identity or an input permit. */
+public final class OrdinaryFormHistoryHostTest {
+    static int checks; static final List<String> names=new ArrayList<String>();
+    interface Body { void run() throws Exception; }
+    static void need(boolean b,String why){checks++;if(!b)throw new AssertionError(why);}
+    static void test(String name,Body body)throws Exception{body.run();names.add(name);System.out.println("PASS "+name);}
+    static void refuse(Body body)throws Exception{
+        boolean refused=false;try{body.run();}catch(IllegalArgumentException|IllegalStateException expected){refused=true;}
+        need(refused,"strict rejection required");
+    }
+    static final class PhoneObservation {
+        String id,packageName,screenshotSha256,treeSha256,backgroundGeneration;
+        long capturedElapsedMillis; int windowId;
+    }
+    static final class WindowValues {
+        final String binding; WindowValues(String value){binding=value;}
+        String bindFreshness(String fresh){if(!"".equals(fresh))throw new AssertionError("original empty freshness");return binding;}
+    }
+    static final class Graph {
+        WindowValues windowMetadata; Map<String,Object> nativeActionWindows;
+        long readStartedElapsedMs,readCompletedElapsedMs;
+    }
+    static final class ReadIdentity {
+        final Set<Graph> graphs;ReadIdentity(Graph... values){graphs=new HashSet<Graph>(Arrays.asList(values));}
+        boolean matches(Graph graph){return graphs.contains(graph);}
+    }
+    static final class ObservationRequest {
+        Object postEffectController;PhoneObservation readBefore;ReadIdentity readIdentity;boolean readRecoveryRejected,active=true;
+        Graph captured;String taskId,requestId;long started,deadline,fixtureNow=2000;File directory;int workChecks;
+    }
+    static final class ObservationEventWatermark {
+        final long events,unknownEvents,contentEvents,boundaryEvents;
+        ObservationEventWatermark(long e,long u,long c,long b){events=e;unknownEvents=u;contentEvents=c;boundaryEvents=b;}
+    }
+    static final class CaptureIdentity {
+        ObservationEventWatermark eventWatermark=new ObservationEventWatermark(3,0,3,0);
+        Map<String,Object> samplingFormProof;
+    }
+    static final class ObservationProduct {
+        CaptureIdentity identity=new CaptureIdentity();
+        Map<String,Object> formPair,postEncodingFormPair;
+        Map<String,Object> ordinaryFormReadScope,ordinaryFormFirstCensus,ordinaryFormSecondCensus,ordinaryFormPublicationCensus;
+        File path,formHistoryPath;String id,digest,formHistoryDigest;int formHistoryBytes;long capturedAt;
+        ObservationEventWatermark pairCompletedWatermark=new ObservationEventWatermark(4,0,4,0);
+        ObservationEventWatermark postEncodingCompletedWatermark=new ObservationEventWatermark(5,0,5,0);
+    }
+    PhoneObservation current;
+    void requireObservationWork(ObservationRequest request){
+        request.workChecks++;
+        if(!request.active||request.fixtureNow>=request.deadline)throw new IllegalStateException("original work guard port");
+    }
+    /* ACTUAL_PRODUCTION_METHODS */
+    static JSONObject originalFixture;static Path output;
+    static final String WINDOW="synthetic full window metadata binding";
+    static Map<String,Object> windows(){
+        Map<String,Object> m=new LinkedHashMap<String,Object>();m.put("scope","all_reported_windows");
+        m.put("window_id",3382);m.put("package","ctrip.android.view");return m;
+    }
+    static Snapshot snapshot(JSONObject serial){
+        List<Node> nodes=new ArrayList<Node>();JSONArray rows=serial.getJSONArray("nodes");
+        for(int i=0;i<rows.length();i++)nodes.add(new Node(rows.getJSONObject(i).toMap()));
+        return new Snapshot(serial.getJSONObject("envelope").toMap(),nodes);
+    }
+    static JSONObject input(boolean after,long time){
+        JSONObject value=new JSONObject();
+        value.put("envelope",new JSONObject(originalFixture.getJSONObject(after?"after_envelope":"before_envelope").toString()));
+        value.put("nodes",new JSONArray(originalFixture.getJSONArray(after?"after":"before").toString()));
+        value.getJSONObject("envelope").put("captured_elapsed_ms",time)
+            .put("window_metadata_sha256",sha(WINDOW.getBytes(StandardCharsets.UTF_8)))
+            .put("reported_windows_sha256",NativeAppEvidence.fingerprint(windows()));
+        return value;
+    }
+    static Graph graph(long at){
+        Graph g=new Graph();g.windowMetadata=new WindowValues(WINDOW);g.nativeActionWindows=windows();
+        g.readStartedElapsedMs=at-1;g.readCompletedElapsedMs=at+1;return g;
+    }
+    static final class Case {
+        final OrdinaryFormHistoryHostTest service=new OrdinaryFormHistoryHostTest();
+        final ObservationRequest request=new ObservationRequest();final ObservationProduct product=new ObservationProduct();
+        final Snapshot a=snapshot(input(false,1000)),b=snapshot(input(true,1100)),c=snapshot(input(true,1200));
+        final Graph ga=graph(1000),gb=graph(1100),gc=graph(1200);
+        Case(String name)throws Exception{
+            request.taskId=(String)a.env.get("task_id");request.requestId="44444444444444444444444444444444";
+            request.started=950;request.deadline=5000;request.directory=output.resolve(name).toFile();
+            need(request.directory.mkdir(),"new host output only");request.captured=ga;
+            request.readIdentity=new ReadIdentity(ga,gb,gc);
+            PhoneObservation old=new PhoneObservation();old.id=(String)a.env.get("origin_observation_id");
+            old.packageName=(String)a.env.get("package");old.capturedElapsedMillis=900;
+            old.windowId=((Number)a.env.get("window_id")).intValue();old.backgroundGeneration=(String)a.env.get("background_generation");
+            old.screenshotSha256=NativeActionSnapshotCheck.hash("old fixture PNG");
+            old.treeSha256=NativeActionSnapshotCheck.hash("old fixture tree");request.readBefore=old;service.current=old;
+            product.id="33333333333333333333333333333333";product.digest=NativeActionSnapshotCheck.hash("new fixture PNG");
+            product.capturedAt=1002;
+        }
+        void pre(){
+            service.retainOrdinaryCtripFormCensuses(request,product,product.identity,gb,a,b,false);
+            product.formPair=NativeCtripFormObservation.compare(a,b);
+        }
+        void post(){
+            product.path=new File(request.directory,product.id+".png");
+            service.retainOrdinaryCtripFormCensuses(request,product,product.identity,gc,a,c,true);
+            product.postEncodingFormPair=NativeCtripFormObservation.compare(a,c);
+        }
+        JSONObject publish()throws Exception{
+            service.persistCtripFormHistory(request,product);
+            byte[] raw=Files.readAllBytes(product.formHistoryPath.toPath());
+            need(raw.length==product.formHistoryBytes&&sha(raw).equals(product.formHistoryDigest),"actual published bytes/hash");
+            need(raw.length<=786432,"original sidecar cap");
+            return new JSONObject(new String(raw,StandardCharsets.UTF_8));
+        }
+    }
+    static Snapshot census(JSONObject value){
+        if(!"hepta.ctrip-ordinary-form-census.v1".equals(value.getString("schema")))throw new IllegalArgumentException("schema");
+        Snapshot s=snapshot(value);
+        if(!s.sha.equals(value.getString("snapshot_sha256")))throw new IllegalArgumentException("complete snapshot SHA");
+        if(!s.env.get("window_metadata_sha256").equals(sha(value.getString("window_metadata_binding").getBytes(StandardCharsets.UTF_8))))
+            throw new IllegalArgumentException("original window metadata");
+        if(!s.env.get("reported_windows_sha256").equals(NativeAppEvidence.fingerprint(value.getJSONObject("reported_windows").toMap())))
+            throw new IllegalArgumentException("full reported windows");
+        long at=((Number)s.env.get("captured_elapsed_ms")).longValue();
+        if(!(value.getLong("read_started_elapsed_ms")<=at&&at<=value.getLong("read_completed_elapsed_ms")))
+            throw new IllegalArgumentException("raw read clocks");
+        return s;
+    }
+    static void replay(JSONObject history){
+        JSONObject all=history.getJSONObject("ordinary_censuses"),scope=all.getJSONObject("read_scope");
+        if(!"hepta.ctrip-ordinary-form-full-censuses.v1".equals(all.getString("schema")))throw new IllegalArgumentException("pair schema");
+        Snapshot a=census(all.getJSONObject("captured_census"));
+        if(!a.env.get("origin_observation_id").equals(scope.getString("read_before_observation_id"))
+                ||!a.env.get("task_id").equals(scope.getString("task_id"))
+                ||!history.getString("request_id").equals(scope.getString("request_id")))throw new IllegalArgumentException("original scope");
+        for(String part:new String[]{"pre_encoding","post_encoding"})if(history.has(part)){
+            Snapshot b=census(all.getJSONObject(part.equals("pre_encoding")?"paired_census":"post_encoding_census"));
+            Map<String,Object> proof=NativeCtripFormObservation.compare(a,b);
+            if(!NativeAppEvidence.fingerprint(new JSONObject(proof).toMap()).equals(NativeAppEvidence.fingerprint(history.getJSONObject(part).toMap())))
+                throw new IllegalArgumentException("full independent original FORM comparison");
+        }
+        for(String flag:new String[]{"grants_action_authority","business_completion_verified","published_pair_is_current_tree_claimed"})
+            if(all.getBoolean(flag))throw new IllegalArgumentException("history cannot grant authority");
+    }
+    public static void main(String[] args)throws Exception{
+        originalFixture=new JSONObject(new String(Files.readAllBytes(Paths.get(args[0])),StandardCharsets.UTF_8));
+        output=Paths.get(args[1]);Files.createDirectory(output);
+        test("pre_pair_full_values_original_comparator_and_actual_publication",()->{
+            Case f=new Case("pre");f.pre();JSONObject h=f.publish();replay(h);
+            need(h.getJSONObject("ordinary_censuses").getJSONObject("captured_census").getJSONArray("nodes").length()==276,"all first rows");
+            need(h.getJSONObject("ordinary_censuses").getJSONObject("paired_census").getJSONArray("nodes").length()==276,"all paired rows");
+            JSONObject first=h.getJSONObject("ordinary_censuses").getJSONObject("captured_census").getJSONArray("nodes").getJSONObject(0);
+            for(String key:new String[]{"label","ref_signature_sha256","input_sha256"})need(first.has(key)&&first.isNull(key),"original null field retained: "+key);
+            need(!h.getJSONObject("pre_encoding").has("entered_open_read_permit"),"no fabricated permit");
+            need(!h.getJSONObject("ordinary_censuses").has("post_encoding_census"),"no fabricated third read");
+        });
+        test("post_only_preserves_exact_captured_and_publication_values",()->{
+            Case f=new Case("post");f.post();JSONObject h=f.publish();replay(h);
+            need(!h.getJSONObject("ordinary_censuses").has("paired_census"),"no fabricated pre comparison");
+        });
+        test("both_parts_share_original_capture_and_replay_separately",()->{
+            Case f=new Case("both");f.pre();f.post();JSONObject h=f.publish();replay(h);
+            need(h.getJSONObject("ordinary_censuses").getJSONObject("post_encoding_census").getJSONArray("nodes").length()==276,"full third rows");
+        });
+        test("detached_values_cannot_follow_mutated_reported_windows",()->{
+            Case f=new Case("detached");f.pre();f.gb.nativeActionWindows.put("window_id",9999);
+            replay(f.publish());
+        });
+        test("refuse_other_current_observation",()->{
+            Case f=new Case("current");f.service.current=new PhoneObservation();refuse(()->f.pre());
+            need(f.product.ordinaryFormReadScope==null,"no partial retained scope");
+        });
+        test("refuse_post_effect_authority_relabelled_ordinary",()->{
+            Case f=new Case("mixed");f.request.postEffectController=new Object();refuse(()->f.pre());
+            need(f.product.ordinaryFormReadScope==null,"no ordinary permit substitute");
+        });
+        test("refuse_second_capture_lineage_change",()->{
+            Case f=new Case("lineage");f.pre();f.ga.windowMetadata=new WindowValues(WINDOW+"changed");refuse(()->f.post());
+        });
+        test("refuse_duplicate_pair_retention",()->{Case f=new Case("duplicate");f.pre();refuse(()->f.pre());});
+        test("refuse_missing_original_pair_census_before_file",()->{
+            Case f=new Case("missing");f.pre();f.product.ordinaryFormSecondCensus=null;refuse(()->f.publish());
+            need(!new File(f.request.directory,f.product.id+"-form-history.json").exists(),"no incomplete publication");
+        });
+        test("refuse_truncated_raw_rows_on_independent_replay",()->{
+            Case f=new Case("rows");f.pre();JSONObject h=f.publish();
+            h.getJSONObject("ordinary_censuses").getJSONObject("paired_census").getJSONArray("nodes").remove(275);refuse(()->replay(h));
+        });
+        test("refuse_altered_window_values_on_independent_replay",()->{
+            Case f=new Case("window");f.pre();JSONObject h=f.publish();
+            h.getJSONObject("ordinary_censuses").getJSONObject("paired_census").getJSONObject("reported_windows").put("window_id",9999);
+            refuse(()->replay(h));
+        });
+        test("retain_original_768k_sidecar_bound",()->{
+            Case f=new Case("bytecap");f.pre();Map<String,Object> scope=new LinkedHashMap<String,Object>(f.product.ordinaryFormReadScope);
+            char[] huge=new char[786432];Arrays.fill(huge,'x');scope.put("oversize_fixture",new String(huge));f.product.ordinaryFormReadScope=scope;
+            refuse(()->f.publish());need(!new File(f.request.directory,f.product.id+"-form-history.json").exists(),"no oversized file");
+        });
+        test("original_posteffect_publication_bytes_unchanged",()->{
+            Case n=new Case("posteffect-new"),o=new Case("posteffect-old");
+            n.request.postEffectController=new Object();o.request.postEffectController=new Object();
+            n.product.formPair=NativeCtripFormObservation.compare(n.a,n.b);o.product.formPair=NativeCtripFormObservation.compare(o.a,o.b);
+            n.publish();o.service.persistCtripFormHistoryLegacy(o.request,o.product);
+            need(Arrays.equals(Files.readAllBytes(n.product.formHistoryPath.toPath()),Files.readAllBytes(o.product.formHistoryPath.toPath())),"old post-effect full bytes unchanged");
+            need(n.request.workChecks==o.request.workChecks,"original work guard checks unchanged");
+        });
+        JSONObject result=new JSONObject().put("schema","hepta.ctrip-ordinary-form-evidence-cases.v1")
+            .put("all_pass",true).put("cases",names.size()).put("assertions",checks).put("case_names",names)
+            .put("actual_service_value_and_publisher_bodies_executed",true).put("actual_snapshot_and_form_comparator_executed",true)
+            .put("android_io_and_read_identity_are_host_ports",true).put("actual_phone_pair_reconstructed",false)
+            .put("phone_operations",0).put("business_verified",false);
+        Files.write(output.resolve("CASES.json"),(result.toString(2)+"\n").getBytes(StandardCharsets.UTF_8));
+        System.out.println(result.toString());
+    }
+}

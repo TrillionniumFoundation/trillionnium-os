@@ -19,12 +19,22 @@ public final class JSONObject {
         if(key==null)throw new JSONException("null key");
         if(value==null)fields.remove(key);else fields.put(key,value);return this;
     }
-    public Object get(String key)throws JSONException{if(!fields.containsKey(key))throw new JSONException("missing "+key);return fields.get(key);}
+    public Object get(String key)throws JSONException{if(!fields.containsKey(key))throw new JSONException("missing "+key);Object value=fields.get(key);return value instanceof Map<?,?>?new JSONObject((Map<?,?>)value):
+            value instanceof Collection<?>?new JSONArray((Collection<?>)value):value;}
     public JSONObject getJSONObject(String key)throws JSONException{
         Object value=get(key);if(value instanceof JSONObject)return (JSONObject)value;
         if(value instanceof Map<?,?>)return new JSONObject((Map<?,?>)value);throw new JSONException("not object");
     }
+    public JSONObject optJSONObject(String key){
+        try{return getJSONObject(key);}catch(JSONException missingOrWrongType){return null;}
+    }
+    public int optInt(String key,int fallback){Object value=opt(key);return value instanceof Number?((Number)value).intValue():fallback;}
+    public long optLong(String key,long fallback){Object value=opt(key);return value instanceof Number?((Number)value).longValue():fallback;}
     public boolean optBoolean(String key,boolean fallback){Object value=fields.get(key);return value instanceof Boolean?(Boolean)value:fallback;}
+    public Object opt(String key){try{return get(key);}catch(JSONException missing){return null;}}
+    public String optString(String key){return optString(key,"");}
+    public String optString(String key,String fallback){Object value=opt(key);return value==null||value==NULL?fallback:String.valueOf(value);}
+    public Object remove(String key){Object value=opt(key);fields.remove(key);return value;}
     public boolean has(String key){return fields.containsKey(key);}
     public boolean isNull(String key){return !has(key)||fields.get(key)==NULL||fields.get(key)==null;}
     public int length(){return fields.size();}

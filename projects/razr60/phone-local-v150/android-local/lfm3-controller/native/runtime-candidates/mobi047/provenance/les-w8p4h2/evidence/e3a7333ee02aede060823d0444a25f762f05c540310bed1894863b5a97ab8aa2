@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Read-only completion of an already compiled candidate112; never recompile it."""
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import traceback
+import zipfile
+
+M = Path('/Users/qianqi/hepta-razr-root1876-20261129')
+ORIGINAL = M/'mobi112-les-w8p4h2-native-369b-r1'
+AUTHOR = M/'mobi112-les-native-build-author-369b-r1'
+OUT = M/'mobi112-les-w8p4h2-completed-369b-r1'
+BUILDER_PIN = (16757, '0b3bbac75acd58454b1c47cc29bcf56571135658ef08d1db00218229d2b8adca')
+FAILED_PIN = (39633, '95b7217c7b1864f0db2a2ca0d7a784931fc7f2edd479afbbb06ed775aacbbc4c')
+
+
+def require(value, reason):
+    if not value:
+        raise ValueError(reason)
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)+'\n').encode()
+
+
+def main():
+    require(len(sys.argv) == 1, 'fixed original compiler result only')
+    builder = AUTHOR/'build_native.py'
+    raw = builder.read_bytes()
+    require((len(raw), hashlib.sha256(raw).hexdigest()) == BUILDER_PIN, 'reviewed original builder')
+    spec = importlib.util.spec_from_file_location('preserved_mobi112_native_builder', builder)
+    old = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(old)  # constants and pure helpers only; __main__ is not invoked.
+    read, ref, put = old.read, old.ref, old.put
+    read(builder, BUILDER_PIN)
+    failure_path = ORIGINAL/'ANDROID-BUILD-RESULT.json'
+    failure_raw = read(failure_path, FAILED_PIN)
+    failure = json.loads(failure_raw)
+    require(failure['passed'] is False and failure['candidate_version'] == 112
+            and failure['error'] == "ValueError('same complete non-system compiler dependency closure')"
+            and failure['builder'] == ref(builder), 'exact preserved failed verification prefix')
+    inputs = {name: read(AUTHOR/name, pin) for name, pin in old.INPUT_PINS.items()}
+    manifest = json.loads(read(old.MANIFEST, old.MANIFEST_PIN))
+    parent = json.loads(read(old.PARENT, old.PARENT_PIN))
+    require(parent['passed'] is True and parent['compiled_translation_units'] == 8, 'actual parent build')
+    parent_out = Path(parent['worker']['path']).parent.parent
+    parent_source = parent_out/'source'
+    parent_inputs = parent['actual_compiler_inputs']
+    require(len(parent_inputs) == 58, 'original recorded58 input closure')
+    for row in parent_inputs:
+        read(row['path'], row)
+    rows = {row['path']: row for row in manifest['files']}
+    selected = {}
+    for row in parent_inputs:
+        path = Path(row['path'])
+        if parent_source in path.parents:
+            rel = path.relative_to(parent_source).as_posix()
+            require(rel in rows and (row['bytes'], row['sha256']) == (rows[rel]['bytes'], rows[rel]['sha256']),
+                    'exact111 native source: '+rel)
+            selected[rel] = rows[rel]
+    require(len(selected) == 12, 'all12 original native source inputs')
+    before111 = {rel: ref(old.CURRENT/rel) for rel in selected}
+    for rel, row in selected.items():
+        data = read(old.CURRENT/rel, row)
+        actual = read(ORIGINAL/'source'/rel)
+        require(actual == (inputs['controller-runtime.cpp'] if rel == old.REL+'controller-runtime.cpp' else data),
+                'unchanged original compiler source except reviewed controller')
+    changes = json.loads(inputs['SOURCE-CHANGES.json'])
+    baseline = read(old.CURRENT/(old.REL+'controller-runtime.cpp'))
+    forward = baseline
+    for splice in reversed(changes['splices']):
+        start, end = splice['original_start_byte'], splice['original_end_byte']
+        require(forward[start:end] == splice['before'].encode(), 'forward exact splice')
+        forward = forward[:start]+splice['after'].encode()+forward[end:]
+    inverse = inputs['controller-runtime.cpp']
+    for splice in reversed(changes['splices']):
+        start, end = splice['candidate_start_byte'], splice['candidate_end_byte']
+        require(inverse[start:end] == splice['after'].encode(), 'inverse exact splice')
+        inverse = inverse[:start]+splice['before'].encode()+inverse[end:]
+    require(len(changes['splices']) == 2 and forward == inputs['controller-runtime.cpp'] and inverse == baseline,
+            'whole two-splice exact111 source derivation')
+    # The old builder included these exact three provenance files in its58 rows.
+    # They remain mandatory immutable inputs, but do not pretend to be clang .d entries.
+    provenance = {
+        str(M/'build_mobi107_memory_369b_r1.py'),
+        str(parent_out/'INPUT.json'),
+        str(M/'source106-integrated-20261202-r1'/(old.REL+'provenance/prefill512/ANDROID-BUILD-RESULT.json')),
+    }
+    require(len(provenance) == 3 and provenance.issubset({r['path'] for r in parent_inputs}), 'exact3 provenance inputs')
+    actual_inputs = set()
+    dependencies = sorted((ORIGINAL/'objects').glob('*.d'))
+    require(len(dependencies) == 8, 'all8 actual compiler dependency records')
+    for path in dependencies:
+        for word in read(path).decode().replace('\\\n', ' ').split(':', 1)[1].split():
+            actual_inputs.add(str(Path(word).resolve(strict=True)))
+    expected_inputs = {r['path'].replace(str(parent_out), str(ORIGINAL))
+                       for r in parent_inputs if r['path'] not in provenance}
+    require(len(actual_inputs) == 55 and actual_inputs == expected_inputs, 'same complete55 compiler dependency closure')
+    known = {r['path']: r for r in parent_inputs}
+    for name in actual_inputs:
+        original_name = name.replace(str(ORIGINAL), str(parent_out))
+        pin = old.INPUT_PINS['controller-runtime.cpp'] if name == str(ORIGINAL/'source'/(old.REL+'controller-runtime.cpp')) else known[original_name]
+        read(name, pin)
+    runtime_raw = read(ORIGINAL/'runtime-dependencies.json', old.RUNTIME_PIN)
+    require(runtime_raw == read(old.CURRENT/(old.REL+'runtime-dependencies.json'), old.RUNTIME_PIN), 'same111 runtime manifest')
+    runtime = json.loads(runtime_raw)
+    require(len(runtime['libraries']) == 10, 'ten fixed dependencies')
+    comparison = json.loads(inputs['NATIVE-PAYLOAD-COMPARISON-111.json'])
+    require(comparison['passed'] is True and comparison['candidate_version_code'] == 111
+            and comparison['member_count'] == comparison['unchanged_count'] == 32 and comparison['changed_count'] == 0
+            and comparison['full_bytes_compared'] is True
+            and comparison['candidate_source_manifest']['sha256'] == old.MANIFEST_PIN[1], 'actual signed111 native comparison')
+    packaged = {Path(r['path']).name: r for r in comparison['members']}
+    original_members = {r['name']: r for r in parent['members']}
+    for row in parent['members']:
+        require(packaged[row['name']]['candidate'] == dict(bytes=row['bytes'], sha256=row['sha256']), 'parent equals actual111 member')
+    for row in runtime['libraries']:
+        require(read(ORIGINAL/'lib'/row['name'], row) == read(parent_out/'lib'/row['name'], row), 'ten byte-identical dependencies')
+    tools = []
+    for row in parent['toolchain']:
+        resolved = Path(row['invoked_path']).resolve(strict=True)
+        require(str(resolved) == row['resolved']['path'], 'original tool resolution')
+        read(resolved, row['resolved']);tools.append(row)
+    recorded = {r['name']: r for r in failure['records']}
+    require(len(recorded) == len(failure['records']) == 24, 'all24 original successful commands')
+    for row in failure['records']:
+        require(row['exit_code'] == 0, 'actual compilation/link/ELF command failed')
+        read(row['stdout']['path'], row['stdout'])
+        require(read(row['stderr']['path'], row['stderr']) == b'', 'actual original command stderr')
+    original_commands = {r['name']: r for r in parent['records']}
+    compile_names = ['server-server-'+name for name in ('chat', 'task', 'queue', 'common', 'context')]
+    compile_names += ['hepta-controller-runtime', 'hepta-mobi-worker', 'compile-existing-generation-bridge']
+    for name in compile_names+['link-app-uid-worker', 'strip-app-uid-worker']:
+        wanted = [arg.replace(str(parent_out), str(ORIGINAL)) for arg in original_commands[name]['argv']]
+        require(recorded[name]['argv'] == wanted, 'unchanged exact original command and flags')
+    require(read(recorded['compiler-version']['stdout']['path']).decode() == parent['compiler_version'], 'same NDK version')
+    # Seal every existing compiler artifact and log before checking it; this completion
+    # writes only a new directory and never changes the failed build or frozen111.
+    preserved_paths = [p for p in ORIGINAL.rglob('*') if p.is_file()]
+    preserved = {str(p): ref(p) for p in preserved_paths}
+    OUT.mkdir(exist_ok=False)
+    (OUT/'logs').mkdir()
+    report = dict(schema='hepta.mobi112.les-w8p4h2.native-completion.v1', passed=False,
+        started_unix=time.time(), candidate_version=112, source_manifest111=ref(old.MANIFEST),
+        original_failed_build=ref(failure_path), original_builder=ref(builder), completion_source=ref(Path(__file__).resolve()),
+        actual_compile_job='1a238f82aee-e37d-1b6e', original_build_status_rewritten=False,
+        original_build_report_passed=False, new_compiler_invocations=0, original_artifacts_reused=True,
+        phone_operations=0, android_binary_executions=0, model_weight_transfers=0, frozen111_modified=False,
+        performance_qualified=False, phone_correctness_qualified=False, apk_packaged=False, checks=[])
+    try:
+        readelf = Path(original_commands['hepta-controller-runtime']['argv'][0]).parent/'llvm-readelf'
+        def inspect(name, argv):
+            require(recorded[name]['argv'] == list(map(str, argv)), 'repeat exact read-only inspection')
+            proc = subprocess.run(list(map(str, argv)), stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
+            row = dict(name=name, argv=list(map(str, argv)), exit_code=proc.returncode,
+                       stdout=put(OUT/'logs'/(name+'.stdout'), proc.stdout), stderr=put(OUT/'logs'/(name+'.stderr'), proc.stderr))
+            report['checks'].append(row)
+            require(proc.returncode == 0 and proc.stderr == b'', 'read-only ELF verification failed')
+            require(proc.stdout == read(recorded[name]['stdout']['path'], recorded[name]['stdout']),
+                    'same actual ELF/symbol inspection output as original compiler job')
+            return proc.stdout.decode('utf-8', 'strict')
+        members = []
+        for path in sorted((ORIGINAL/'lib').glob('*.so')):
+            text = inspect('elf-'+path.stem, [readelf, '-h', '-l', '-d', path])
+            needed = re.findall(r'Shared library: \[([^\]]+)\]', text)
+            require(needed == original_members[path.name]['needed'], 'unchanged complete ABI dependencies')
+            if path.name == 'libm047-htp-v79.so':
+                require('Qualcomm Hexagon' in text and re.search(r'Flags:\s+0x79', text), 'actual Hexagon v79 ELF')
+            else:
+                require('AArch64' in text, 'actual AArch64 ELF')
+            if path.name == 'libhepta_mobi047_runner.so':
+                require('/system/bin/linker64' in text and '$ORIGIN' in text, 'Android executable worker loader')
+                require(ref(path)['sha256'] != parent['worker']['sha256'], 'new candidate worker differs')
+            else:
+                read(path, original_members[path.name])
+            members.append(dict(name=path.name, **ref(path), needed=needed))
+        require(len(members) == 11, 'complete11 runtime membership')
+        worker_symbols = inspect('worker-dynamic-symbols', [readelf, '--dyn-syms', '--wide', ORIGINAL/'lib/libhepta_mobi047_runner.so'])
+        provider_symbols = inspect('llama-provider-dynamic-symbols', [readelf, '--dyn-syms', '--wide', ORIGINAL/'lib/libm047a.so'])
+        symbol = 'llama_get_moe_lookahead_prefetch_depth'
+        require(any(symbol in line and ' UND ' in line for line in worker_symbols.splitlines()), 'worker references actual getter')
+        require(any(symbol in line and ' UND ' not in line for line in provider_symbols.splitlines()), 'actual pinned library exports getter')
+        for row in parent_inputs:
+            read(row['path'], row)
+        for row in tools:
+            read(row['resolved']['path'], row['resolved'])
+        for name, pin in old.INPUT_PINS.items():
+            read(AUTHOR/name, pin)
+        for row in runtime['libraries']:
+            read(parent_out/'lib'/row['name'], row)
+        require(before111 == {rel: ref(old.CURRENT/rel) for rel in selected}, 'frozen111 selected native sources unchanged')
+        require(preserved == {str(p): ref(p) for p in preserved_paths}, 'all failed-build artifacts preserved')
+        read(Path(__file__).resolve(), report['completion_source'])
+        read(old.MANIFEST, old.MANIFEST_PIN);read(failure_path, FAILED_PIN);read(builder, BUILDER_PIN)
+        report.update(passed=True, verification_completed=True, parent_build=ref(old.PARENT),
+            source_changes=ref(AUTHOR/'SOURCE-CHANGES.json'), configuration=ref(AUTHOR/'CONFIG-REVIEW.json'),
+            candidate_source=ref(AUTHOR/'controller-runtime.cpp'), native111_comparison=ref(AUTHOR/'NATIVE-PAYLOAD-COMPARISON-111.json'),
+            original_compiled_translation_units=8, original_successful_command_count=24,
+            original_compiler_records=failure['records'], compiler_version=parent['compiler_version'], toolchain=tools,
+            actual_compiler_inputs=[ref(Path(p)) for p in sorted(actual_inputs)], actual_compiler_input_count=55,
+            historical_noncompiler_provenance=[row for row in parent_inputs if row['path'] in provenance],
+            all58_original_recorded_inputs_rehashed=True, baseline111_selected_sources=before111,
+            source_forward_and_inverse_exact=True, source_splices=2,
+            changed_production_source_files=[old.REL+'controller-runtime.cpp'],
+            runtime_manifest=ref(ORIGINAL/'runtime-dependencies.json'), members=members,
+            worker=ref(ORIGINAL/'lib/libhepta_mobi047_runner.so'), changed_runtime_members=['libhepta_mobi047_runner.so'],
+            runtime_dependencies_recompiled=0, byte_identical_runtime_dependencies=10,
+            actual_depth_getter_link_verified=True, abi_dt_needed_unchanged=True, preserved_artifacts=preserved,
+            draft_enabled=False, A4_HTP_pool_enabled=False, configuration_is_not_measured_runtime_effect=True,
+            reproducible_input_and_command_closure=True, bitwise_rebuild_repeat_tested=False)
+    except BaseException as error:
+        report.update(error=repr(error), traceback=traceback.format_exc())
+    finally:
+        report['finished_unix'] = time.time()
+        result = put(OUT/'VERIFICATION-RESULT.json', encode(report))
+    if not report['passed']:
+        print(json.dumps(dict(passed=False, result=result, error=report['error'])), flush=True)
+        return 1
+    contents = {'runtime-dependencies.json': ORIGINAL/'runtime-dependencies.json',
+                'VERIFICATION-RESULT.json': OUT/'VERIFICATION-RESULT.json',
+                'provenance/FAILED-BUILD-RESULT.json': failure_path,
+                'provenance/build_native.py': builder,
+                'provenance/complete_verification.py': Path(__file__).resolve()}
+    contents.update({'lib/'+row['name']: Path(row['path']) for row in report['members']})
+    contents.update({'provenance/'+name: AUTHOR/name for name in old.INPUT_PINS})
+    package = OUT/'mobi112-les-w8p4h2-native.zip'
+    with zipfile.ZipFile(package, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for name in sorted(contents):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED;info.external_attr = 0o100444 << 16
+            archive.writestr(info, read(contents[name]))
+    with zipfile.ZipFile(package) as archive:
+        require(archive.namelist() == sorted(contents), 'exact deterministic package membership')
+        for name, path in contents.items():
+            require(archive.read(name) == read(path), 'full package byte readback')
+    ready = dict(schema='hepta.mobi112.les-w8p4h2.native-package.v1', passed=True, candidate_version=112,
+        completed_verification=result, original_failed_build=ref(failure_path), original_failed_build_preserved=True,
+        package=ref(package), worker=report['worker'], runtime_manifest=report['runtime_manifest'], members=report['members'],
+        source_manifest111=ref(old.MANIFEST), source_changes=report['source_changes'], configuration=report['configuration'],
+        builder=ref(builder), completion_source=ref(Path(__file__).resolve()), new_compiler_invocations=0,
+        phone_operations=0, android_binary_executions=0, apk_packaged=False, frozen111_modified=False,
+        model_weight_transfers=0, draft_enabled=False, performance_qualified=False, phone_correctness_qualified=False)
+    ready_ref = put(OUT/'PACKAGE-READY.json', encode(ready))
+    print(json.dumps(dict(passed=True, ready=ready_ref, verification=result, package=ready['package'], worker=report['worker'])), flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
