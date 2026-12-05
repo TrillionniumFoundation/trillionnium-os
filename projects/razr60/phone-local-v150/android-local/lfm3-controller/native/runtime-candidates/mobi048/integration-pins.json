@@ -1,0 +1,200 @@
+{
+  "schema": "hepta.mobi048.installed-runtime-integration-pins.v1",
+  "version": "v0.4.8",
+  "upstream_commit": "a48fdd02e25ef9502e61c5b77e1da8f2febbded9",
+  "upstream_repository": "IPADS-SAI/Mobiinfer-Android",
+  "runtime_pack_manifest_sha256": "34952df0c904e56678725179cd6678b4249386f52acf285b191b910661a97aca",
+  "source_review_sha256": "071f869ae2ab57fde33c801d972f5f597a481433bb10307dbb5742cc084fdea2",
+  "peer_review_sha256": "d2539519b70ace73f61420ca0e57939a57a092b86c5a2a066285fe79e1cb3c73",
+  "native_libraries": [
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048infer.so",
+      "bytes": 2215504,
+      "sha256": "d7cfbad9f0aba499568f6b23688edfb8c59af8b200e658269e560539b8af6802",
+      "apk_path": "lib/arm64-v8a/libm048infer.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-base.so",
+      "bytes": 1170640,
+      "sha256": "1fbfb62c8102f2300af28b08b80bdbd0f131d67976b04d46ba5e70448d05de85",
+      "apk_path": "lib/arm64-v8a/libm048-base.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-cpu.so",
+      "bytes": 1456504,
+      "sha256": "98623bdcc279b7c7779426bfb7584858cab18bae12251586a2bf540839480615",
+      "apk_path": "lib/arm64-v8a/libm048-cpu.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-hexagon.so",
+      "bytes": 1145440,
+      "sha256": "28ea1340b0083005649f0cc16f50132d52f0d5d6cd072e8730bf2327ce5d7f38",
+      "apk_path": "lib/arm64-v8a/libm048-hexagon.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-htp-v79.so",
+      "bytes": 1003560,
+      "sha256": "b38dbb013dc58d7b9869c33c02941b6dbc478c1004337b82eaa15ba101d02214",
+      "apk_path": "lib/arm64-v8a/libm048-htp-v79.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048.so",
+      "bytes": 59096,
+      "sha256": "bea329b55ddae3ed017aadfd0846df767d016c1f14b43b3484621c32219490b3",
+      "apk_path": "lib/arm64-v8a/libm048.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a-common.so",
+      "bytes": 3671288,
+      "sha256": "c549942a29bcd4ae90fc754287899452a25f36f192be9d516c600a98796469ff",
+      "apk_path": "lib/arm64-v8a/libm048a-common.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a.so",
+      "bytes": 3359496,
+      "sha256": "7349bc22d899811602a329533567f4dec8e235c0c20732cf1879861e34e73a73",
+      "apk_path": "lib/arm64-v8a/libm048a.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08t.so",
+      "bytes": 966000,
+      "sha256": "d261bc36caa565e615d76cd2b2198bb83b648702d179e70dd463e1139126d44d",
+      "apk_path": "lib/arm64-v8a/libm08t.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08o.so",
+      "bytes": 1235528,
+      "sha256": "4a24d5bfc1de9ad1495dd0d85c8d1dbedba58b99da1a1313d8bee6c9545772e6",
+      "apk_path": "lib/arm64-v8a/libm08o.so"
+    },
+    {
+      "source_path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm48.so",
+      "bytes": 961440,
+      "sha256": "33bf262606a7f9d3366c07a18bbea1c2520d358b9d49605728076768e7d95122",
+      "apk_path": "lib/arm64-v8a/libm48.so"
+    }
+  ],
+  "license_notices": [
+    {
+      "source_path": "assets/mobi048-notices/LICENSE",
+      "bytes": 13859,
+      "sha256": "59b4207ba036df7992e6a7f9e9aeae54a7b1310c9397feb778fc02c01aaca7e8",
+      "apk_path": "assets/mobi048-notices/LICENSE",
+      "upstream_git_blob": "3a866bbc6458bb1b744bf41d462e01003bba73b9",
+      "upstream_path": "LICENSE"
+    },
+    {
+      "source_path": "assets/mobi048-notices/THIRD_PARTY_NOTICES.md",
+      "bytes": 3125,
+      "sha256": "d59702cca5b714b2143a35d64c6904e5261595355364e7865e01bd55d2505959",
+      "apk_path": "assets/mobi048-notices/THIRD_PARTY_NOTICES.md",
+      "upstream_git_blob": "c1a05936a1ed7206339660a693e84dc73b7d0df7",
+      "upstream_path": "THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "source_path": "assets/mobi048-notices/Android-App/LICENSE",
+      "bytes": 2994,
+      "sha256": "95d211f72b22bc863a4ba348754dc595da30686620d126732f4551ad3ec964c9",
+      "apk_path": "assets/mobi048-notices/Android-App/LICENSE",
+      "upstream_git_blob": "cdd6a6536ffa2ddf6e505e6fb8a9bc75964f29fa",
+      "upstream_path": "Android-App/LICENSE"
+    },
+    {
+      "source_path": "assets/mobi048-notices/licenses/LICENSE-curl",
+      "bytes": 1053,
+      "sha256": "55467d323c2e3de4eb87ab345799b25e6f0967a8cfae0b70f36c2a42c0cfc931",
+      "apk_path": "assets/mobi048-notices/licenses/LICENSE-curl",
+      "upstream_git_blob": "da9c038253092b4992247bae77088eddfc1eca53",
+      "upstream_path": "licenses/LICENSE-curl"
+    },
+    {
+      "source_path": "assets/mobi048-notices/licenses/LICENSE-httplib",
+      "bytes": 1074,
+      "sha256": "f8c53951438545b8ed61176d9071bd1039e81502f9ec9590b85ccd5c71a08473",
+      "apk_path": "assets/mobi048-notices/licenses/LICENSE-httplib",
+      "upstream_git_blob": "47c418e0726767c755c592cab89164219b45c43a",
+      "upstream_path": "licenses/LICENSE-httplib"
+    },
+    {
+      "source_path": "assets/mobi048-notices/licenses/LICENSE-jsonhpp",
+      "bytes": 1075,
+      "sha256": "c0d068392ea65358b798b8c165103560f06e9e3b38c4ab4e2d8810a7b931af86",
+      "apk_path": "assets/mobi048-notices/licenses/LICENSE-jsonhpp",
+      "upstream_git_blob": "b5a10275c1cdff6d2d1b4d84f51922d42499dec5",
+      "upstream_path": "licenses/LICENSE-jsonhpp"
+    },
+    {
+      "source_path": "assets/mobi048-notices/licenses/LICENSE-linenoise",
+      "bytes": 1472,
+      "sha256": "211358a422262efacbd4618154d97ab2e28aea15265aaebf1d58ffb3a775b1af",
+      "apk_path": "assets/mobi048-notices/licenses/LICENSE-linenoise",
+      "upstream_git_blob": "b006b3b24dcf79007f257178d29a52e5c7fe67fd",
+      "upstream_path": "licenses/LICENSE-linenoise"
+    },
+    {
+      "source_path": "assets/mobi048-notices/licenses/LICENSE-llamacpp",
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "apk_path": "assets/mobi048-notices/licenses/LICENSE-llamacpp",
+      "upstream_git_blob": "e7dca554bcb802f98408383a864404e3aa4eacca",
+      "upstream_path": "licenses/LICENSE-llamacpp"
+    }
+  ],
+  "java_sources": [
+    {
+      "path": "src/com/mobiinfer/demo/LlamaEngine.java",
+      "bytes": 910,
+      "sha256": "ad051b851d30fb459c67cceaa4f7b61077447d49acc0358dcd39082185f2e262"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/Mobi048AppModelEngine.java",
+      "bytes": 27907,
+      "sha256": "d1b9276c0f631ca3f51fb78079694d713f6ac4a8c0ce03c266190c10ff334a4a"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/Mobi048AppSessionContract.java",
+      "bytes": 2099,
+      "sha256": "e5482f253aa007aee058df1ce62d8b89e6f179c6aa078f68882f3520e23546ab"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/Mobi048DirectProcessReaper.java",
+      "bytes": 1111,
+      "sha256": "2881f0e23c43f3852a8d8322702199574a51e16b37429556c486d571cb57dcb2"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/Mobi048RecoveryContract.java",
+      "bytes": 7707,
+      "sha256": "73beef16825350368a2a7135de81458a39ada3e894e04451bb7475c3dc0d6f2c"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/Mobi048RecoveryEvidence.java",
+      "bytes": 12851,
+      "sha256": "a11431c2f53bd407f943c63611229ca4f320ee14dd1047c5d8243fc50254d32c"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/Mobi048RecoveryStore.java",
+      "bytes": 10055,
+      "sha256": "ec30c23f8b9d250898ddb62598c1443cb5e750845f570e14325328fc34b78dc1"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/mobi048/AppOwnedBridgeMain.java",
+      "bytes": 42524,
+      "sha256": "77f57aea7791006f66b1e30119ad7b856562236c257684e82c1d6abb3eea94d9"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/mobi048/PackPins.java",
+      "bytes": 1328,
+      "sha256": "cb69a02e26095998395403a78e8bf8d56ee4d33e66d986bd0850a6f106b79856"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/mobi048/StrictJson.java",
+      "bytes": 7748,
+      "sha256": "8624248c40239ac6627d65da3c99ae71706d733210a70b81e3dcbf4e17677717"
+    }
+  ],
+  "native_replacements": false,
+  "model_weights_in_apk": false,
+  "entry_scope": "fixed existingQwen3.5-4B dense text diagnostic; no tools dispatch",
+  "original_32_native_preserved": true,
+  "native_execution_qualified": false
+}

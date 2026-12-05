@@ -24,7 +24,8 @@ final class NativeXiaomiSearchInputObservation {
     /** Initial visual planning only. Reuse the complete SEARCH role/hint and
      * blank-banner predicates, without constructing an Intent, Frame, or action.
      * The role proof recomputes each hint's actual label and full reference;
-     * all remaining nodes stay exact except complete blank-banner coverage.
+     * all remaining nodes stay exact except complete blank-banner coverage
+     * and the already defined disjoint four-card horizontal image row.
      * The caller retains the original deadline, pixel A/B/C chain and event fence. */
     static Map<String,Object> compareHomeAxCensuses(Map<String,Object> first,Map<String,Object> second,
             Map<String,Object> binding,String installedSet){
@@ -56,10 +57,22 @@ final class NativeXiaomiSearchInputObservation {
             Node n=snapshot.node(path);need(SCROLL.equals(n.v.get("scroll_actions"))&&IME.equals(n.v.get("ime_enter"))
                     &&n.v.get("input_sha256")==null,"known inert HOME hint input metadata required");
         }
-        String banner=otherChanges.isEmpty()?null:NativeActionSnapshotCheck.historicalHomeSearchBannerSwap(
-                before,after,s(facts,"target_path"),hintPaths);
-        need(otherChanges.isEmpty()||banner!=null,"unclassified HOME change outside complete blank banner coverage");
-        for(String path:otherChanges)need(path.startsWith(banner+"/")&&path.lastIndexOf('/')==banner.length(),
+        Map<String,String> imageRows=otherChanges.isEmpty()?Collections.<String,String>emptyMap():
+                NativeActionSnapshotCheck.historicalHomeSearchImageCarousel(before,after,s(facts,"target_path"));
+        need(imageRows.size()<=1,"one completely classified disjoint image row");
+        Set<String> imagePaths=new TreeSet<String>();
+        // The reused predicate proves exactly four one-child cards. Admit only
+        // those eight copied nodes, never an arbitrary subtree or the row itself.
+        for(String row:imageRows.keySet())for(int slot=0;slot<4;slot++){
+            imagePaths.add(row+"/"+slot);imagePaths.add(row+"/"+slot+"/0");
+        }
+        List<String> remainingChanges=new ArrayList<String>();
+        for(String path:otherChanges)if(!imagePaths.contains(path))remainingChanges.add(path);
+        Set<String> separatelyValidated=new TreeSet<String>(hintPaths);separatelyValidated.addAll(imagePaths);
+        String banner=remainingChanges.isEmpty()?null:NativeActionSnapshotCheck.historicalHomeSearchBannerSwap(
+                before,after,s(facts,"target_path"),separatelyValidated);
+        need(remainingChanges.isEmpty()||banner!=null,"unclassified HOME change outside complete blank banner coverage");
+        for(String path:remainingChanges)need(path.startsWith(banner+"/")&&path.lastIndexOf('/')==banner.length(),
                 "only complete direct blank banner leaves may vary");
         Set<String> roots=new TreeSet<String>(Arrays.asList(s(facts,"target_path"),s(facts,"icon_path")));
         for(Node n:before.nodes.values())if("com.xiaomi.shop.plugin.homepage:id/main_view_nav_bar_text".equals(n.view))roots.add(n.path);
@@ -76,6 +89,9 @@ final class NativeXiaomiSearchInputObservation {
         out.put("hint_literals_right_edge_and_full_references_verified",true);
         out.put("changed_paths_truncated",false);out.put("full_census_compared",true);out.put("whole_graph_equal",changed.isEmpty());
         out.put("all_other_nodes_exact",true);out.put("banner_click_authorized",false);
+        if(!imageRows.isEmpty()){
+            out.put("validated_non_target_image_carousel_rows",imageRows);out.put("image_carousel_click_authorized",false);
+        }
         out.put("same_instant_pixels_and_ax_claimed",false);out.put("published_pair_is_current_tree_claimed",false);
         out.put("fully_unoccluded_claimed",false);out.put("fresh_action_validation_required",true);
         out.put("grants_action_authority",false);out.put("query_or_price_verified",false);out.put("business_completion_verified",false);
