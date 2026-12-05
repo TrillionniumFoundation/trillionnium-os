@@ -15,7 +15,7 @@ final class NativeAppDomain {
     static final String SCHEMA="hepta.native-app-action-domain.v1";
     final NativeAppEvidence.Frame frame;
     final String phase;
-    final Set<String> clickIds,resourceClickIds;
+    final Set<String> clickIds,resourceClickIds,visualCloseClickIds;
     final Map<String,String> editValues,purposes;
     final boolean backAllowed,resultReady,incompleteLoginReturn,incompleteOrderPreview;
     final List<String> missing;
@@ -83,11 +83,25 @@ final class NativeAppDomain {
                 ||(NativeCtripFlightPage.PROMOTION.equals(phase)&&NativeCtripFlightPage.CLOSE_PROMOTION.equals(this.purposes.get(id))
                 &&NativeCtripFlightPage.resourcePromotionCloseClick(frame,id)))resourceIds.add(id);
         resourceClickIds=Collections.unmodifiableSet(resourceIds);
+        Set<String> visualCloseIds=new TreeSet<String>();
+        for(String id:clickIds)if(NativeXiaomiProductPage.IMAGE_MODAL.equals(phase)
+                &&NativeXiaomiImageModalClose.PURPOSE.equals(this.purposes.get(id))
+                &&NativeXiaomiImageModalClose.matches(frame,id))visualCloseIds.add(id);
+        visualCloseClickIds=Collections.unmodifiableSet(visualCloseIds);
         for(String id:clickIds)requireNode(id,true,false);
         for(Map.Entry<String,String> e:editValues.entrySet()){requireNode(e.getKey(),false,true);NativeAppEvidence.need(e.getValue()!=null,"native literal edit value");}
         for(String id:this.purposes.keySet())NativeAppEvidence.need("back".equals(id)||clickIds.contains(id)||editValues.containsKey(id)
                 ||detailScroll!=null&&id.equals(detailScroll.scroll.id)
                 ||preview!=null&&id.equals(preview.node.id),"purpose without granted target");
+        if(frame.capture!=null&&frame.capture.homeHistory()){
+            NativeAppEvidence.need(NativeCtripFlightPage.HOME.equals(phase)&&NativeCtripFlightPage.PACKAGE.equals(frame.packageName)
+                    &&result==null&&!back&&editValues.isEmpty()&&clickIds.size()==1&&this.purposes.size()==1,
+                    "historical HOME only proposes its original flight entry");
+            for(String id:clickIds){
+                NativeAppEvidence.need(NativeActionSnapshotCheck.OPEN.equals(this.purposes.get(id)),"historical HOME purpose differs");
+                frame.capture.requireHomeHistoryTarget(frame.byId.get(id).path);
+            }
+        }
         if(frame.capture!=null&&frame.capture.formHistory()){
             NativeAppEvidence.need(NativeCtripFlightPage.FORM.equals(phase)&&NativeCtripFlightPage.PACKAGE.equals(frame.packageName)
                     &&result==null&&!back&&editValues.isEmpty()&&resourceIds.isEmpty(),
@@ -121,7 +135,7 @@ final class NativeAppDomain {
         this.missing=Collections.unmodifiableList(new ArrayList<String>(missing));
     }
     private NativeAppDomain(NativeAppDomain source,TaskAuthorization.Frame authorization,Set<String> tools){
-        frame=source.frame;phase=source.phase;clickIds=source.clickIds;resourceClickIds=source.resourceClickIds;
+        frame=source.frame;phase=source.phase;clickIds=source.clickIds;resourceClickIds=source.resourceClickIds;visualCloseClickIds=source.visualCloseClickIds;
         editValues=source.editValues;purposes=source.purposes;backAllowed=source.backAllowed;
         resultReady=source.resultReady;incompleteLoginReturn=source.incompleteLoginReturn;
         incompleteOrderPreview=source.incompleteOrderPreview;missing=source.missing;
@@ -152,7 +166,7 @@ final class NativeAppDomain {
                 &&frame.metadataObserved&&frame.windowType==1&&frame.displayId>0
                 &&frame.collectionComplete&&!frame.nodesTruncated
                 &&(frame.capture==null||frame.capture.nativeText()
-                    &&!frame.capture.formHistory()&&!frame.capture.inputHistory())
+                    &&!frame.capture.planningHistory())
                 &&backAllowed&&!resultReady&&!incompleteLoginReturn&&!incompleteOrderPreview
                 &&detailScroll==null&&preview==null&&clickIds.isEmpty()&&editValues.isEmpty()
                 &&purposes.size()==1&&"dismiss_image_modal_once".equals(purposes.get("back"))
@@ -180,7 +194,7 @@ final class NativeAppDomain {
     }
     private void requireNode(String id,boolean click,boolean edit){NativeAppEvidence.Node n=frame.byId.get(id);
         NativeAppEvidence.need(frame.collectionComplete&&!frame.nodesTruncated&&frame.usable(n)&&n.enabled&&!n.password
-                &&(!click||n.clickable&&(!n.label.isEmpty()||resourceClickIds.contains(id)))&&(!edit||n.editable),"native permission must name its actual current node");}
+                &&(!click||n.clickable&&(!n.label.isEmpty()||resourceClickIds.contains(id)||visualCloseClickIds.contains(id)))&&(!edit||n.editable),"native permission must name its actual current node");}
     /** Source qualification only; the calendar rectangle never becomes a node click. */
     void requireCalendarDateSource(NativeCalendarDateEnvelope source){
         NativeAppEvidence.need(source!=null&&source.facts==frame&&NativeCtripFlightPage.CALENDAR.equals(phase)
@@ -193,6 +207,8 @@ final class NativeAppDomain {
                 "the original complete pixel calendar domain is required");
     }
     boolean permitsResourceClick(String id){return resourceClickIds.contains(id);}
+    boolean permitsVisualCloseClick(String id){return visualCloseClickIds.contains(id);}
+    boolean requiresVisualImageModalClose(){return !visualCloseClickIds.isEmpty();}
     Set<String> clicks(Set<String> original){Set<String> out=new TreeSet<String>(original);out.retainAll(clickIds);return out;}
     Set<String> edits(Set<String> original){Set<String> out=new TreeSet<String>(original);out.retainAll(editValues.keySet());return out;}
     Set<String> openPackages(Set<String> original){return Collections.emptySet();}
@@ -328,6 +344,10 @@ final class NativeAppDomain {
                 r.put("provider_base_apk_sha256",NativeCtripFlightPage.BASE_APK_SHA256);r.put("purpose",purposes.get(id));
                 r.put("node_label",frame.byId.get(id).label);r.put("visible_label_inferred",false);resources.put(id,r);}
             out.put("resource_clicks",resources);
+        }
+        if(frame.capture!=null&&frame.capture.homeHistory()){
+            out.put("historical_home_planning_only",true);out.put("published_pair_is_current_tree_claimed",false);
+            out.put("home_history",frame.capture.homeHistoryEvidence());out.put("fresh_complete_census_and_native_guard_required",true);
         }
         if(frame.capture!=null&&frame.capture.formHistory()){
             out.put("historical_form_planning_only",true);out.put("published_pair_is_current_tree_claimed",false);

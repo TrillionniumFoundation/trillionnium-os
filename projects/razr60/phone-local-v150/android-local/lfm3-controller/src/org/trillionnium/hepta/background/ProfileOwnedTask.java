@@ -1348,11 +1348,15 @@ public final class ProfileOwnedTask {
             BackgroundOwnedSingleTask.Task currentRoot,BackgroundOwnedSingleTask.Task currentLeaf)throws Exception{
         need(changed!=null&&root!=null&&leaf!=null,"PROFILE_INITIALIZATION_CHAIN_IDENTITY");
         requireRootIdentity(changed.root);requireRootIdentity(currentRoot);
+        // Launch cookies belong to the activity admission, not to the retained task.
+        // Android may remove them while the same owned task finishes its splash activity.
+        // Both root samples still require our root cookie; both leaf samples must keep
+        // the retained actual token, complete task tuple and installed target UID.
         need(sameTask(root,changed.root)&&root.uid==changed.root.uid&&sameTask(changed.root,currentRoot)
-                &&changed.root.uid==currentRoot.uid&&changed.root.cookies.equals(currentRoot.cookies)
+                &&changed.root.uid==currentRoot.uid
                 &&sameTask(leaf,changed.leaf)&&changed.leaf.uid==target.fullUid
-                &&sameTask(changed.leaf,currentLeaf)&&currentLeaf.uid==target.fullUid
-                &&changed.leaf.cookies.equals(currentLeaf.cookies),"PROFILE_INITIALIZATION_CHAIN_IDENTITY");
+                &&sameTask(changed.leaf,currentLeaf)&&currentLeaf.uid==target.fullUid,
+                "PROFILE_INITIALIZATION_CHAIN_IDENTITY");
     }
     private void recordInitializationChainRead(PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged changed,
             long observed,long deadline,String stage,boolean complete){

@@ -6,6 +6,11 @@ package org.trillionnium.hepta.background;
 public final class FixedIntentTools {
     public static final String NOTES_CREATE = "notes.create";
     public static final String WEB_SEARCH = "web.search";
+    public static final String NOTES_TITLE_EXTRA = "android.intent.extra.TITLE";
+    public static final String NAMED_RESULT_SCHEMA = "hepta.fixed-intent-result.v2-named-notes";
+    public static final String NAMED_BACKGROUND_SCHEMA = "hepta.background-fixed-intent.v2-named-notes";
+    public static final String NAMED_PROFILE_SCHEMA = "hepta.profile-notes-fixed-intent.v2-named-notes";
+    public static final int MAX_NOTES_TITLE_UTF16 = 94;
 
     private static final Profile NOTES = new Profile(NOTES_CREATE,
             "com.motorola.stylus", "com.motorola.stylus.note.text.TextNoteActivity",
@@ -27,6 +32,21 @@ public final class FixedIntentTools {
         return forAction(action) != null;
     }
 
+    /** Optional named Notes value, never an arbitrary extras map or a body rewrite. */
+    public static void validateNotesTitle(String action,String title) {
+        if(title==null)return;
+        if(!NOTES_CREATE.equals(action))throw new IllegalArgumentException("NOTES_TITLE_TOOL_REQUIRED");
+        if(title.length()>MAX_NOTES_TITLE_UTF16)throw new IllegalArgumentException("NOTES_TITLE_TOO_LONG");
+        NOTES.validatePayload(title);
+    }
+    /** Exactly two known title metadata fields, absent in every legacy body-only proof. */
+    public static boolean titleEvidenceMatches(java.util.Map<String,?> proof,String title) {
+        if(proof==null)return false;
+        if(title==null)return !proof.containsKey("notes_title_sha256")&&!proof.containsKey("notes_title_extra_name");
+        try{validateNotesTitle(NOTES_CREATE,title);}catch(IllegalArgumentException invalid){return false;}
+        return NOTES_TITLE_EXTRA.equals(proof.get("notes_title_extra_name"))
+                &&FixedIntentTarget.payloadSha256(title).equals(proof.get("notes_title_sha256"));
+    }
     public static final class Profile {
         public final String action;
         public final String packageName;
@@ -48,6 +68,16 @@ public final class FixedIntentTools {
             this.mimeType = mimeType;
             this.extraName = extraName;
             this.outcome = outcome;
+        }
+
+        /** The adapter alone chooses the fixed keys. Neither value becomes a URI,
+         * component, action, query, command, or a combined title/body string. */
+        public java.util.Map<String,String> extras(String payload,String notesTitle) {
+            validatePayload(payload);validateNotesTitle(action,notesTitle);
+            java.util.Map<String,String> values=new java.util.LinkedHashMap<String,String>();
+            values.put(extraName,payload);
+            if(notesTitle!=null)values.put(NOTES_TITLE_EXTRA,notesTitle);
+            return java.util.Collections.unmodifiableMap(values);
         }
 
         /** Validate without trimming, normalizing or rewriting the caller's text.

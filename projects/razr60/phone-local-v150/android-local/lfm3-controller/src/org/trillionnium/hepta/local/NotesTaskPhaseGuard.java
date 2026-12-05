@@ -36,16 +36,36 @@ public final class NotesTaskPhaseGuard {
         if(supported()){
             phase="observation_required";
             if(facts!=null&&facts.domainValid){
-                if(!facts.launchProved){phase="create_required";create=true;}
+                if(!facts.launchProved){
+                    if(ownerTitleUnsupported(facts))phase="named_title_adapter_unavailable";
+                    else{phase="create_required";create=true;}
+                }
                 else if(facts.opaqueExit(frame))phase="leave_opaque_created_editor_once";
                 else if(facts.opaqueReopen(frame)&&facts.currentListItem!=null){phase="reopen_newly_inserted_item";item=facts.currentListItem;}
                 else if(!facts.editorObserved)phase="await_created_editor";
-                else if(facts.reopened&&facts.currentBody)phase="verify_reopened_editor";
+                else if(facts.reopened&&facts.currentBody&&facts.currentTitle)phase="verify_reopened_editor";
                 else if(facts.listObserved&&facts.currentListItem!=null){phase="reopen_saved_item";item=facts.currentListItem;}
-                else if(!facts.listObserved&&facts.currentBody)phase="leave_created_editor";
+                else if(!facts.listObserved&&facts.currentBody&&facts.currentTitle)phase="leave_created_editor";
+                else if(contract.title!=null&&facts.currentBody&&!facts.currentTitle)phase="await_created_title";
             }
         }
         return new Projection(this,frame,phase,create,item,facts);
+    }
+    private boolean ownerTitleUnsupported(TaskCompletionGate.NotesPhase facts){
+        return contract.title!=null&&!facts.namedTitleIntentSupported;
+    }
+    /** The unchanged model JSON selects notes.create(text). Only this current
+     * owner/phase may supply the separate compiled TITLE extra; it grants no tool. */
+    public synchronized String titleForCreate(ActionDecision action,FixedIntentTarget target){
+        requireCurrent(action);
+        if(!supported()||contract.title==null)return null;
+        require(current!=null&&current.projection.createAllowed&&current.projection.currentFacts!=null
+                &&current.projection.currentFacts.namedTitleIntentSupported
+                &&"notes.create".equals(action.action)&&target!=null&&"notes.create".equals(target.action)
+                &&target.uid==current.projection.currentFacts.installedUid
+                &&NotesCompletionEvidence.NOTES.equals(target.packageName),"named title requires the current installed create domain");
+        org.trillionnium.hepta.background.FixedIntentTools.validateNotesTitle(action.action,contract.title);
+        return contract.title;
     }
     /** Only the final budgeted action domain is published. A repair replaces it;
      * a late decision cannot borrow an older or another task's domain. */
@@ -80,7 +100,8 @@ public final class NotesTaskPhaseGuard {
         /** Null retains the existing generic tool set. A proved current editor
          * or list narrows this task only; no action or target is added. */
         public Set<String> toolMask(){
-            if("await_created_editor".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
+            if("verify_reopened_editor".equals(phase))return Collections.singleton("done");
+            if("await_created_editor".equals(phase)||"await_created_title".equals(phase)||"named_title_adapter_unavailable".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
                     java.util.Arrays.asList("wait","done")));
             if("leave_created_editor".equals(phase)||"leave_opaque_created_editor_once".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
                     java.util.Arrays.asList("back","wait","done")));
@@ -156,6 +177,14 @@ public final class NotesTaskPhaseGuard {
                 o.put("current_surface",currentFacts==null?"unverified":currentFacts.currentSurface());
                 o.put("current_list_item_node_id",currentFacts==null?null:currentFacts.currentListItem);
                 o.put("current_editor_body_matched",currentFacts!=null&&currentFacts.currentBody);
+                if(owner.contract.title!=null){
+                    o.put("expected_title_sha256",owner.contract.titleSha256);
+                    o.put("current_editor_title_matched",currentFacts!=null&&currentFacts.currentTitle);
+                    o.put("notes_create_expected_title",createAllowed?owner.contract.title:null);
+                    o.put("notes_title_extra_name",org.trillionnium.hepta.background.FixedIntentTools.NOTES_TITLE_EXTRA);
+                    o.put("notes_title_bound_to_complete_owner",true);
+                    o.put("named_title_adapter_available",currentFacts!=null&&currentFacts.namedTitleIntentSupported);
+                }
                 o.put("task_tool_filter",toolMask());
                 o.put("direct_text_replacement_allowed",false);o.put("notes_create_expected_text",createAllowed?owner.contract.body:null);
                 o.put("next_goal",nextGoal());
@@ -163,11 +192,17 @@ public final class NotesTaskPhaseGuard {
             return o;
         }
         private String nextGoal(){
+            if(owner.contract.title!=null&&"create_required".equals(phase))return "由模型选择 notes.create，text 逐字传入 OWNER 正文。同一固定 Intent 将按完整 OWNER 独立附送已核验的标题，不能把标题合入正文或增加 JSON 字段。后续仍须观察保存列表并重新打开核对两项。";
+            if("await_created_title".equals(phase))return "本次新建已派发且正文可见，但独立标题尚未逐字匹配。只能重新观察或如实结束，不能重发创建、修改其它笔记或把正文当作标题。";
+            if("named_title_adapter_unavailable".equals(phase))return "当前安装身份没有已核验的独立标题入口；不得丢弃标题、改写正文或使用主屏幕。";
             if("create_required".equals(phase))return "由模型选择可用 notes.create，逐字传入 OWNER 正文；当前已有编辑器不能当成本次新笔记。";
             if("await_created_editor".equals(phase))return "新建入口已派发，等待并观察本次正文；入口接受不等于正文已出现或保存。";
-            if("leave_created_editor".equals(phase))return "本次正文已观察。下一目标是离开编辑器并观察真实笔记列表；可选择 back，可能先关闭输入法，须复查。正文、标题或分类不是保存按钮；back 被接受不等于保存。";
-            if("reopen_saved_item".equals(phase))return "由模型点击当前列表中已核验的同一正文条目，随后重新观察完整正文。";
-            if("verify_reopened_editor".equals(phase))return "已观察同一条目重新打开；核对当前完整正文后由模型选择 done。";
+            if("leave_created_editor".equals(phase))return (owner.contract.title==null?"本次正文已观察。":"本次独立标题和正文已逐字观察。")+ "下一目标是离开编辑器并观察真实笔记列表；可选择 back，可能先关闭输入法，须复查。正文、标题或分类不是保存按钮；back 被接受不等于保存。";
+            if("reopen_saved_item".equals(phase))return owner.contract.title==null?"由模型点击当前列表中已核验的同一正文条目，随后重新观察完整正文。":"由模型点击当前列表中标题和正文均已核验的同一条目，随后重新观察并逐字核对两项。";
+            if("verify_reopened_editor".equals(phase))return (owner.contract.title==null
+                    ?"当前屏幕是同一条目重新打开后的笔记编辑器，当前完整正文已逐字匹配。"
+                    :"当前屏幕是同一条目重新打开后的笔记编辑器，当前独立标题和完整正文均已逐字匹配。")
+                    +"本次创建、保存列表和点击同一条目重开的证据已齐全。由模型选择 done 如实结束；成功仍须通过原完成门复核。本次任务要求的核对已经完成，此阶段无需继续等待、返回列表、点击或编辑。";
             if(currentFacts!=null&&currentFacts.currentBody&&currentFacts.listObserved&&!currentFacts.reopened)
                 return "当前正文完整可见，但尚缺由模型从已核验列表点击同一条目后的重开证据；正文可见不等于已完成该核验。";
             return "当前没有足以允许笔记编辑的本任务证据；复查观察，无法确认时报告 partial 或 failure。";
