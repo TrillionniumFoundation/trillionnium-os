@@ -470,7 +470,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             "LFM3-VL 2B · 语言 NPU + 图像 GPU（仅观察）\nQAD Q4_0 + F16 视觉投影 · 可用内存门槛 4 GiB",
             "Qwen3.5 4B · Hexagon NPU（实验）\nQ4_0 · 可用内存门槛 5 GiB",
             "Qwen3.5 4B · Adreno GPU（实验）\nQ4_0 · 可用内存门槛 5 GiB",
-            "LFM3-VL 2B · 图像工具（携程只读机票）\n语言 NPU + 图像 GPU · 可用内存门槛 4 GiB",
+            "LFM3-VL 2B · 图像工具（携程只读机票 / 小米查价与预览导航）\n语言 NPU + 图像 GPU · 可用内存门槛 4 GiB",
             "MiniCPM-V 4.7 35B-A3B · 专家流式 NPU（实验）\n完整43文件模型包 · 启动可用内存至少5 GiB",
             "Gemma 4 E2B · 图像工具（携程只读机票，实验）\n语言 NPU + 图像 GPU · 可用内存门槛 6 GiB",
             "Qwen3.5 4B fraQtl v2 · Hexagon NPU（实验）\n独立量化文件 · 可用内存门槛 5 GiB"};

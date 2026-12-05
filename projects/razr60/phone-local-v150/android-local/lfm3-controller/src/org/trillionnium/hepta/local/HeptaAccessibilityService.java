@@ -3625,10 +3625,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
                 ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base")))return false;
         NativeAppGoal goal=task.nativeGoal;
-        return NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)&&goal.readsXiaomiProduct()
-                &&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)&&goal.orderPreview!=null&&goal.orderPreview.quantity==1
-                &&("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition)
-                    ||"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition));
+        return goal.xiaomiVisualNavigationRequested();
     }
     /** Copy-only diagnostics for existing initial, ordinary or literal TYPE read owners.
      * The TYPE branch consumes no permit and creates no new read/retry/action. */
@@ -3642,10 +3639,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         if(target==null||goal==null||!NativeXiaomiSearchInputObservation.PACKAGE.equals(target.packageName)
                 ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
                 ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base"))
-                ||!NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)||!goal.readsXiaomiProduct()
-                ||!NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)||goal.orderPreview==null||goal.orderPreview.quantity!=1
-                ||!("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition)
-                    ||"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition)))return false;
+                ||!goal.xiaomiVisualNavigationRequested())return false;
         return ((NativeAppSession.ProductTypeReadAccess)request.postEffectPermit).samplingTarget(target,goal);
     }
     /** Failure diagnostics from the admitted initial, ordinary or literal TYPE Xiaomi owner.
@@ -9742,10 +9736,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
                 ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base")))return false;
         NativeAppGoal goal=task.nativeGoal;
-        return NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)&&goal.readsXiaomiProduct()
-                &&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)&&goal.orderPreview!=null&&goal.orderPreview.quantity==1
-                &&("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition)
-                    ||"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition));
+        return goal.xiaomiVisualNavigationRequested();
     }
     private Map<String,Object> nativeHomePair(ObservationRequest request,ObservationProduct product,Graph after,boolean publication){
         Map<String,Object> ctrip=nativeCtripHomePair(request,product,after,publication);
@@ -11429,10 +11420,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         BackgroundTaskTarget task=background.selection.taskTarget;ProfileTarget target=background.profileTarget();
         NativeAppGoal goal=task==null?null:task.nativeGoal;
         if(task==null||target==null||goal==null||!task.explicitSelection||!BackgroundTaskTarget.NATIVE_APP.equals(task.route)
-                ||!NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)||!goal.readsXiaomiProduct()
-                ||!NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)||goal.orderPreview==null||goal.orderPreview.quantity!=1
-                ||!("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition)
-                    ||"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition))
+                ||!goal.xiaomiVisualNavigationRequested()
                 ||!NativeXiaomiSearchInputObservation.PACKAGE.equals(target.packageName)
                 ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
                 ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base"))

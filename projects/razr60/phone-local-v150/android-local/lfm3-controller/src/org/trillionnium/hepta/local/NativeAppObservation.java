@@ -66,7 +66,7 @@ final class NativeAppObservation {
                 observed.windowId,observed.rotation,observed.width,observed.height,observed.windowBounds.left,observed.windowBounds.top,
                 observed.windowBounds.right,observed.windowBounds.bottom,observed.capturedElapsedMillis,observed.nodesTruncated,complete,nodes,
                 completion.windowType,completion.metadataObserved,observed.profileWindow,observed.capture,
-                (NativeXiaomiDetailScroll.ownerRequested(target.nativeGoal)||target.nativeGoal.ctripCityProbeRequested())?observed.pixelNativeCensus:null);
+                (target.nativeGoal.xiaomiVisualNavigationRequested()||target.nativeGoal.ctripCityProbeRequested())?observed.pixelNativeCensus:null);
     }
     private static Object value(Object v)throws Exception{
         if(v==null||v==JSONObject.NULL)return null;
