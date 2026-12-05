@@ -592,7 +592,7 @@ public final class BackgroundDisplayBroker {
                 if(FixedIntentTools.isTool(r.operation)){
                     fixedTarget=FixedIntentDispatch.inspect(shell,config.ownerUid,r.operation);
                     if(fixedTarget.uid!=r.targetUid)throw new BrokerProtocol.Refusal("FIXED_TARGET_UID_CHANGED");
-                    intent=FixedIntentDispatch.intent(fixedTarget,r.payload);
+                    intent=FixedIntentDispatch.intent(fixedTarget,r.payload,r.notesTitle);
                     resolvedType=FixedIntentTools.forAction(r.operation).mimeType;
                 }else{
                     fixedTarget=null;resolvedType=null;
@@ -645,12 +645,12 @@ public final class BackgroundDisplayBroker {
                     }
                     if(fixedTarget!=null){
                         if(!fixedToolsConsumed.add(r.operation))throw new BrokerProtocol.Refusal("FIXED_TOOL_ALREADY_CONSUMED");
-                        fixedIntentProofs.put(r.requestId,new JSONObject().put("schema","hepta.background-fixed-intent.v1")
+                        fixedIntentProofs.put(r.requestId,withFixedNotesTitle(new JSONObject().put("schema",r.notesTitle==null?"hepta.background-fixed-intent.v1":FixedIntentTools.NAMED_BACKGROUND_SCHEMA)
                             .put("request_id",r.requestId).put("generation",config.generation).put("display_id",displayId)
                             .put("action",r.operation).put("attempt_id",r.attemptId).put("payload_sha256",FixedIntentTarget.payloadSha256(r.payload))
                             .put("target",new JSONObject(fixedTarget.evidence())).put("ordinary_caller_uid",config.ownerUid)
                             .put("resolved_type",resolvedType==null?JSONObject.NULL:resolvedType).put("attempt_consumed",true)
-                            .put("goal_independently_verified",false));
+                            .put("goal_independently_verified",false),r.notesTitle));
                     }
                     dispatched = true; launched.add(r.packageName);
                     if(publicNotesCustody!=null){
@@ -883,11 +883,22 @@ public final class BackgroundDisplayBroker {
         if(!observed)throw new BrokerProtocol.Refusal("PROFILE_LAUNCH_NOT_OBSERVED");
         if(initialization){
             publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_PHYSICAL_AFTER_LAUNCH);
-            requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));
+            requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,
+                    initializationLaunchPermissionExitRetryAllowed(r.operation,config.publicOwnGroupScope!=null,
+                            profilePreparationState,profilePreparing,profilePermissionWindowRequested,
+                            profileRequestDispatched,effectInFlight)));
         }
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_REFRESH_EVIDENCE);
         refreshProfileTaskEvidence();
         return true;
+    }
+    private static JSONObject withFixedNotesTitle(JSONObject proof,String title)throws Exception{
+        if(title!=null){
+            FixedIntentTools.validateNotesTitle("notes.create",title);
+            proof.put("notes_title_extra_name",FixedIntentTools.NOTES_TITLE_EXTRA)
+                    .put("notes_title_sha256",FixedIntentTarget.payloadSha256(title));
+        }
+        return proof;
     }
     /** Compiled SEND within one already owned managed Notes leaf; no main-display route. */
     private boolean dispatchProfileNotes(BrokerProtocol.Request r)throws Exception{
@@ -901,9 +912,8 @@ public final class BackgroundDisplayBroker {
         WindowOwnership before=profileOwnedTask.window(r.windowId,r.observedTaskId,deadline);
         ProfileOwnedTask.NotesLaunch plan=profileOwnedTask.prepareNotes(metadata,before,r.attemptId,deadline);
         FixedIntentTools.forAction("notes.create").validatePayload(r.payload);
-        Intent intent=new Intent(Intent.ACTION_SEND).setType("text/plain")
-                .setComponent(new ComponentName(ProfileNotesTarget.PACKAGE,ProfileNotesTarget.CLASS))
-                .putExtra(Intent.EXTRA_TEXT,r.payload).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent intent=FixedIntentDispatch.intent(FixedIntentTarget.managedNotes(metadata),r.payload,r.notesTitle)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         synchronized(dispatchGate){
             guard(r,true);ProfileNotesTarget fresh=profilePackages.notesTarget(config.profileTarget,deadline);
             final ActivityOptions options=ActivityOptions.makeBasic().setLaunchDisplayId(displayId);
@@ -924,12 +934,12 @@ public final class BackgroundDisplayBroker {
         if(!observed)throw new BrokerProtocol.Refusal("PROFILE_NOTES_EDITOR_NOT_OBSERVED_IN_ORIGINAL_LEAF");
         if(!metadata.same(profilePackages.notesTarget(config.profileTarget,deadline)))throw new BrokerProtocol.Refusal("PROFILE_NOTES_COMPONENT_CHANGED");
         guard(r,true);refreshProfileTaskEvidence();
-        fixedIntentProofs.put(r.requestId,new JSONObject().put("schema","hepta.profile-notes-fixed-intent.v1")
+        fixedIntentProofs.put(r.requestId,withFixedNotesTitle(new JSONObject().put("schema",r.notesTitle==null?"hepta.profile-notes-fixed-intent.v1":FixedIntentTools.NAMED_PROFILE_SCHEMA)
                 .put("request_id",r.requestId).put("generation",config.generation).put("display_id",displayId)
                 .put("action","notes.create").put("attempt_id",r.attemptId).put("payload_sha256",FixedIntentTarget.payloadSha256(r.payload))
                 .put("target",new JSONObject(FixedIntentTarget.managedNotes(metadata).evidence()))
                 .put("owned_window_before_wire",before.wire()).put("same_leaf",new JSONObject(plan.evidence()))
-                .put("attempt_consumed",true).put("resolved_type","text/plain").put("saved_note_verified",false));
+                .put("attempt_consumed",true).put("resolved_type","text/plain").put("saved_note_verified",false),r.notesTitle));
         return true;
     }
     /** Read-only ROM qualification. It cannot consume a calendar model intent or inject input. */
@@ -2212,6 +2222,18 @@ public final class BackgroundDisplayBroker {
     private void closeSockets() {
         LocalSocket peer = connection; if (peer != null) try { peer.close(); } catch (IOException ignored) {}
         LocalServerSocket listening = server; if (listening != null) try { listening.close(); } catch (IOException ignored) {}
+    }
+    /** The first public prepare may straddle an already owned permission page's
+     * exit after its one bootstrap launch. This enables only the existing typed
+     * permission-to-target classification and a new complete physical read; the
+     * live owner retains its shared one-resample budget and original deadline.
+     * It grants no permission input, new launch, task or cleanup authority. */
+    static boolean initializationLaunchPermissionExitRetryAllowed(String operation,boolean publicScope,
+            String preparationState,boolean preparing,boolean permissionWindowRequested,
+            boolean requestDispatched,boolean effectInFlight){
+        return "prepare".equals(operation)&&publicScope&&preparing
+                &&("PERMISSION_PENDING".equals(preparationState)||"APP_READY".equals(preparationState))
+                &&!permissionWindowRequested&&requestDispatched&&!effectInFlight;
     }
     /** Final confirmation may discard one exact permission-to-target read only
      * while both readiness observations are APP_READY and no permission UI or

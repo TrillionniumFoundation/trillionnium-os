@@ -35,6 +35,11 @@ final class NativeAppObservation {
                     "typed AX observation cannot claim pixels");
             Map<String,Object> goalBinding=NativeAppEvidence.map();goalBinding.put("native_goal_sha256",target.nativeGoal.contractSha256);
             observed.capture.requireBinding(goalBinding);
+            if(observed.capture.homeHistory()){
+                NativeAppEvidence.need(NativeCtripFlightPage.observationSupported(target.nativeGoal)
+                        &&background.profileTarget()!=null,"historical HOME requires the actual supported Ctrip profile goal");
+                observed.capture.requireHomeHistoryInstallation(background.profileTarget().apkSetSha256);
+            }
             if(observed.capture.formHistory())NativeAppEvidence.need(NativeCtripFlightPage.observationSupported(target.nativeGoal)
                     &&background.profileTarget()!=null,"historical form requires the actual supported Ctrip profile goal");
             if(observed.capture.inputHistory())NativeAppEvidence.need(target.nativeGoal.readsXiaomiProduct()

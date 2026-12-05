@@ -1114,6 +1114,11 @@ final class NativeAppSession {
         if(f.capture!=null){
             Map<String,Object> bound=NativeAppEvidence.map();bound.put("native_goal_sha256",goal.contractSha256);
             f.capture.requireBinding(bound);
+            if(f.capture.homeHistory()){
+                need(NativeCtripFlightPage.observationSupported(goal)&&installed.profileTarget!=null,
+                        "historical HOME requires the supported installed Ctrip profile");
+                f.capture.requireHomeHistoryInstallation(installed.apkSetSha256);
+            }
             if(f.capture.formHistory())need(NativeCtripFlightPage.observationSupported(goal)&&installed.profileTarget!=null,
                     "historical form requires the supported installed Ctrip profile");
             if(f.capture.inputHistory())need(goal.readsXiaomiProduct()&&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)
@@ -1143,6 +1148,8 @@ final class NativeAppSession {
         if(current!=null)need(frame.capturedElapsedMs>=current.frame.capturedElapsedMs,"native observation clock moved backwards");
         observations.put(frame.observationId,frame.sourceRecordSha);acceptedClaim=null;
         flight=NativeCtripFlightPage.observationSupported(goal)?NativeCtripFlightPage.inspect(goal,frame):null;
+        if(frame.capture!=null&&frame.capture.homeHistory())need(flight!=null&&NativeCtripFlightPage.HOME.equals(flight.phase),
+                "historical HOME cannot become a form, calendar, result or business evidence");
         if(frame.capture!=null&&frame.capture.formHistory())need(flight!=null&&NativeCtripFlightPage.FORM.equals(flight.phase),
                 "historical form cannot become results, calendar, login or business evidence");
         product=NativeAppGoal.XIAOMI_PACKAGE.equals(goal.packageName)?NativeXiaomiProductPage.inspect(goal,frame):null;
@@ -1370,8 +1377,15 @@ final class NativeAppSession {
             view.putAll(product.modelView());view.put("product_modal_exit_attempted",productModalExitAttempted);
             view.put("modal_exit_requires_fresh_home",true);
             if(!productModalExitAttempted&&!productQueryAttempted&&productQueryProof==null&&productOpenProof==null){
-                back=true;purposes.put("back","dismiss_image_modal_once");
-                view.put("next_goal","当前图片内容未分类，但当前动作域已允许一次 back 导航。由你选择现有 back 一次尝试返回，然后读取新页面；不必先识别图片内容或继续等待，不能猜无标签图片的用途或点击坐标。只有新的实际 home_search 页面才能继续查询；back 派发本身不是查询或价格结果。");
+                NativeAppEvidence.Node close=NativeXiaomiImageModalClose.candidate(frame);
+                if(close!=null){
+                    clicks.add(close.id);purposes.put(close.id,NativeXiaomiImageModalClose.PURPOSE);
+                    view.put("visual_close_candidate",NativeXiaomiImageModalClose.projection(frame,close));
+                    view.put("next_goal","请查看本次真实截图，判断当前提供的独立小图片候选控件是否确实显示关闭 X。只有看清它是关闭 X，才可用候选节点的原始 node_id 和原始空 node_label 选择 click 一次；没有文字标签，不要编造标签。不得点击领券大图、领取按钮、商品或购买区域，不得使用坐标，也不得用 back 代替关闭。若看不清、不是关闭 X 或画面不匹配，请 wait 或如实 done failure/partial。本次关闭只是导航，必须重新观察到真实 home_search 后才能继续查询；不能报告商品、价格或订单完成。");
+                }else{
+                    back=true;purposes.put("back","dismiss_image_modal_once");
+                    view.put("next_goal","当前图片内容未分类，但当前动作域已允许一次 back 导航。由你选择现有 back 一次尝试返回，然后读取新页面；不必先识别图片内容或继续等待，不能猜无标签图片的用途或点击坐标。只有新的实际 home_search 页面才能继续查询；back 派发本身不是查询或价格结果。");
+                }
             }else missing.add("one_prequery_modal_exit_attempt_unavailable");
             missing.addAll(product.missing);
         }else{
@@ -2070,6 +2084,11 @@ final class NativeAppSession {
         need(a!=null&&a.journaled&&a.action==action&&a.run.equals(run)&&a.before==current
                 &&a.before.frame.observationId.equals(observation)&&a.started<=issued,
                 "guard requires the same journaled in-flight original Attempt");
+        if(a.before.frame.capture!=null&&a.before.frame.capture.homeHistory()&&!java.util.Arrays.asList("wait","done").contains(action.action)){
+            need("click".equals(action.action)&&NativeActionSnapshotCheck.OPEN.equals(a.purpose),
+                    "historical HOME effect requires the original flight OPEN Guard");
+            a.before.frame.capture.requireHomeHistoryTarget(a.before.frame.byId.get(action.nodeId).path);
+        }
         if(a.before.frame.capture!=null&&a.before.frame.capture.formHistory()&&!java.util.Arrays.asList("wait","done").contains(action.action))need("click".equals(action.action)
                 &&(NativeActionSnapshotCheck.YEAR.equals(a.purpose)||NativeActionSnapshotCheck.QUERY.equals(a.purpose)||NativeActionSnapshotCheck.cityProbePurpose(a.purpose)),
                 "history effect requires the original date/query native Guard");
@@ -2185,6 +2204,14 @@ final class NativeAppSession {
             need(lastQueryProof!=null&&date.equals(flight.resolvedDates(lastQueryDate).get(action.nodeId))&&dateAttempts.add(date),"one actual date-strip proposal per date");}
         else if("verify_form_after_result_date".equals(purpose))date=flight==null||lastQueryDate==null?null:flight.displayedMonthDay(lastQueryDate);
         else if("submit_exact_suggestion".equals(purpose)||"submit_product_query".equals(purpose)){need(!productQueryAttempted,"native product query already attempted");productQueryAttempted=true;}
+        else if(NativeXiaomiImageModalClose.PURPOSE.equals(purpose)){
+            need(product!=null&&NativeXiaomiProductPage.IMAGE_MODAL.equals(product.phase)
+                    &&"click".equals(action.action)&&pending==null
+                    &&NativeXiaomiImageModalClose.matches(current.frame,action.nodeId)
+                    &&!productModalExitAttempted&&!productQueryAttempted&&productQueryProof==null&&productOpenProof==null,
+                    "one same-frame VLM selection of the bounded visible-close candidate required");
+            productModalExitAttempted=true; // Shared one-exit budget; stale/unknown never refunds it.
+        }
         else if("dismiss_image_modal_once".equals(purpose)){
             need(product!=null&&NativeXiaomiProductPage.IMAGE_MODAL.equals(product.phase)
                     &&!productModalExitAttempted&&!productQueryAttempted&&productQueryProof==null&&productOpenProof==null,
@@ -2727,9 +2754,11 @@ final class NativeAppSession {
                 }
                 proof.put("actual_return_destination",product.phase);
                 proof.put("navigation_only",true);proof.put("query_or_result_proof_created",false);complete=true;
-            }else if("dismiss_image_modal_once".equals(a.purpose)&&a.product!=null
+            }else if(("dismiss_image_modal_once".equals(a.purpose)||NativeXiaomiImageModalClose.PURPOSE.equals(a.purpose))&&a.product!=null
                     &&NativeXiaomiProductPage.IMAGE_MODAL.equals(a.product.phase)&&"home_search".equals(product.phase)){
-                proof.put("navigation_only",true);proof.put("query_or_result_proof_created",false);complete=true;
+                proof.put("navigation_only",true);proof.put("query_or_result_proof_created",false);
+                proof.put("modal_dismissal_action",a.action.action);
+                proof.put("model_visible_close_selection",NativeXiaomiImageModalClose.PURPOSE.equals(a.purpose));complete=true;
             }else if(NativeXiaomiProductPage.DECLINE_LOCATION.equals(a.purpose)&&a.product!=null
                     &&NativeXiaomiProductPage.OPTIONAL_LOCATION.equals(a.product.phase)&&"home_search".equals(product.phase)){
                 proof.put("navigation_only",true);proof.put("query_or_result_proof_created",false);

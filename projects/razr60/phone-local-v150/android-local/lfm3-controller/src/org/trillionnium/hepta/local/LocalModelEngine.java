@@ -353,6 +353,34 @@ public final class LocalModelEngine implements AutoCloseable {
         if(!currentSdkFailureOwner(task,h,process))throw new IOException("failed SDK owner changed during readback");
         return proof;
     }
+
+    /** A rejected budget is diagnostic only. Keep original inputs and the same
+     * physically exited request bound; no formatted-ID file exists at this stage. */
+    private NativeContextBudgetFailure readContextBudgetFailure(WarmTask task,RunHandle h,Request request,
+            Process process,File run,byte[] nativeRequest,boolean observed,Integer exit,boolean force,boolean timedOut)throws Exception{
+        JSONObject nativeValue=new JSONObject(new String(nativeRequest,StandardCharsets.UTF_8));
+        if(!NativeContextBudgetFailure.ERROR.equals(nativeValue.opt("error")))return null;
+        if(!currentSdkFailureOwner(task,h,process))throw new IOException("context rejection is no longer the owned wait70");
+        if(request.imageOrNull!=null)throw new IOException("text-only budget rejection required");
+        ArrayList<MobiMindPrivateFiles.Read> held=new ArrayList<>();
+        byte[] prompt=request.prompt.getBytes(StandardCharsets.UTF_8);
+        byte[] system=request.systemPrompt==null||request.systemPrompt.isEmpty()?null:request.systemPrompt.getBytes(StandardCharsets.UTF_8);
+        byte[] grammar=request.controllerGrammar==null?null:request.controllerGrammar.text.getBytes(StandardCharsets.UTF_8);
+        checkSdkOriginal(new File(run,"prompt.txt"),prompt,held);
+        checkSdkOriginal(new File(run,"system.txt"),system,held);
+        checkSdkOriginal(new File(run,"grammar.gbnf"),grammar,held);
+        if(grammar!=null&&!sha256(grammar).equals(request.controllerGrammar.sha256))throw new IOException("original grammar identity differs");
+        LocalRuntimeConfig config=task.runtime.configuration();
+        String modelPath=new File(new File(files.getCanonicalFile(),"model"),config.profile.fileName).getPath();
+        NativeContextBudgetFailure.Expected expected=new NativeContextBudgetFailure.Expected(config,task.generation(),task.taskId,
+                h.runId,task.session.workerPid(),task.session.requestsSent(),task.acceptedRequests,request.maxTokens,
+                modelPath,run.getPath(),prompt,system,grammar);
+        NativeContextBudgetFailure proof=NativeContextBudgetFailure.bind(expected,nativeRequest,observed,exit,force,timedOut);
+        for(MobiMindPrivateFiles.Read value:held)value.unchangedPath();
+        if(!currentSdkFailureOwner(task,h,process))throw new IOException("context rejection owner changed during readback");
+        return proof;
+    }
+
     private static MobiMindPrivateFiles.Read readSdkInput(File path,int maximum,List<MobiMindPrivateFiles.Read> held)throws Exception{
         MobiMindPrivateFiles.Read value=MobiMindPrivateFiles.read(path,maximum,true);held.add(value);return value;
     }
@@ -860,7 +888,7 @@ public final class LocalModelEngine implements AutoCloseable {
         boolean observed = false, complete = false, timedOut = false, forceSent = false;
         Process process = task==null?null:task.owner.child.get();
         WarmProcessSession.Reply warmReply=null;
-        SdkExceptionFailure failedSdkProof=null;
+        SdkExceptionFailure failedSdkProof=null;NativeContextBudgetFailure contextBudgetFailure=null;
         try {
             privateDirectory(files.getCanonicalFile());
             privateDirectory(new File(files, "runs").getCanonicalFile());
@@ -1144,16 +1172,36 @@ public final class LocalModelEngine implements AutoCloseable {
                         MobiMindPrivateFiles.Read nativeRead=MobiMindPrivateFiles.read(resultFile,OUTPUT_LIMIT,true);
                         nativeResult=new JSONObject(new String(nativeRead.bytes,StandardCharsets.UTF_8));
                         put(receipt,"native_result_binding_valid",false);
-                        if(exit!=null&&exit.intValue()==70&&!forceSent&&!timedOut)
-                            failedSdkProof=readSdkFailure(task,h,r,process,run,nativeRead.bytes,observed,exit,forceSent);
+                        if(exit!=null&&exit.intValue()==70&&!forceSent&&!timedOut){
+                            try{contextBudgetFailure=readContextBudgetFailure(task,h,r,process,run,nativeRead.bytes,observed,exit,forceSent,timedOut);}
+                            catch(Exception unavailable){contextBudgetFailure=null;put(receipt,"native_context_budget_failure_read_error",unavailable.toString());}
+                            if(contextBudgetFailure==null)failedSdkProof=readSdkFailure(task,h,r,process,run,nativeRead.bytes,observed,exit,forceSent);
+                        }
                         nativeRead.unchangedPath();
                     }
-                }catch(Exception unavailable){failedSdkProof=null;put(receipt,"sdk_exception_failure_read_error",unavailable.toString());}
+                }catch(Exception unavailable){failedSdkProof=null;contextBudgetFailure=null;put(receipt,"sdk_exception_failure_read_error",unavailable.toString());}
             }
             boolean callerCancellation=h.callerCancellationRequested();
             if(failedSdkProof!=null){
                 complete=false;status=callerCancellation?"cancelled":"native_failed";
                 error="sdk_cpp_exception ("+failedSdkProof.kind+")";
+            }
+            put(receipt,"native_context_budget_failure_binding_valid",false);
+            put(receipt,"native_context_budget_failure",JSONObject.NULL);
+            if(contextBudgetFailure!=null){
+                try{
+                    put(receipt,"native_context_budget_failure",contextBudgetFailure.audit());
+                    put(receipt,"native_context_budget_failure_binding_valid",true);
+                    complete=false;status=contextBudgetFailure.status(callerCancellation);
+                    if(!callerCancellation){
+                        put(receipt,"failure_transport_error",error==null?JSONObject.NULL:error);
+                        error=contextBudgetFailure.message();
+                    }
+                }catch(Exception unavailable){
+                    contextBudgetFailure=null;put(receipt,"native_context_budget_failure_binding_valid",false);
+                    put(receipt,"native_context_budget_failure",JSONObject.NULL);
+                    put(receipt,"native_context_budget_failure_read_error",unavailable.toString());
+                }
             }
             put(receipt,"caller_cancellation_requested",callerCancellation);
             put(receipt,"sdk_exception_failure_binding_valid",failedSdkProof!=null);

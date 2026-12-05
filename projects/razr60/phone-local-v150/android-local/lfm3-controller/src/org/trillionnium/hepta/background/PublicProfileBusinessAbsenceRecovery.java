@@ -30,6 +30,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
     public static final String RETAINED_MODEL_DONE_SOURCE="fresh_public_profile_absence_after_verified_model_done_cleanup_failure";
     public static final String RELEASED_PREPARATION_SCHEMA="hepta.public-profile-released-pre-model-exit-unknown-current-absence.v1";
     public static final String RELEASED_PREPARATION_SOURCE="fresh_public_profile_absence_after_released_pre_model_with_unobserved_parent_exit";
+    public static final String RELEASED_PREPARATION_REPLY_MISSING_SCHEMA="hepta.public-profile-released-prepare-reply-missing-current-absence.v1";
+    public static final String RELEASED_PREPARATION_REPLY_MISSING_SOURCE="fresh_public_profile_absence_after_released_prepare_read_changed_with_missing_reply";
     public static final String CONTROLLER="org.trillionnium.hepta.local";
     public static final String JOURNAL="background-session.active.json",CONTROL="control-session.json",LATCH="control-session.interrupted.json";
     public static final long LIMIT_MS=12000,TTL_MS=540000,EXPIRY_GRACE_MS=2000;
@@ -190,7 +192,11 @@ public final class PublicProfileBusinessAbsenceRecovery {
     /** Routing validates only historical no-native shape; Request still binds all
      * eight originals before the full new read-only checker can be launched. */
     public static void requirePreModelRecoveryOriginal(JSONObject result,String task)throws Exception{
-        if(result.get("profile_permission_preparation")==JSONObject.NULL)requireCompletedPreparationWithoutNativeSession(result,task);
+        if(result.get("profile_permission_preparation")==JSONObject.NULL){
+            if("create".equals(result.getJSONObject("background_cleanup").getJSONObject("last_broker_response").get("operation")))
+                requirePreparationReplyMissingWithoutNativeSession(result,task);
+            else requireCompletedPreparationWithoutNativeSession(result,task);
+        }
         else requirePreparationWithoutNativeSession(result,task);
     }
     private static void requireCompletedPreparationWithoutNativeSession(JSONObject result,String task)throws Exception{
@@ -235,6 +241,50 @@ public final class PublicProfileBusinessAbsenceRecovery {
                 "new_database_item_identity_verified","terminal_binding_and_cleanup_verified","controller_completion_requested","model_done_synthesized");
     }
 
+    /** Missing prepare reply is a distinct no-native history, not completed preparation.
+     * The full Request must still bind the exact released ReadChanged terminal. */
+    private static void requirePreparationReplyMissingWithoutNativeSession(JSONObject result,String task)throws Exception{
+        need(task!=null&&task.matches("[0-9a-f]{32}")&&task.equals(string(result,"task_id"))
+                &&number(result,"steps")==0&&"blocked".equals(string(result,"status")),"PREPARATION_TERMINAL");
+        JSONObject model=result.getJSONObject("model_session");
+        keys(model,"worker_generation","task_id","process_started","process_exit_observed","exit_code","receipt_valid","app_receipt_sha256");
+        need(task.equals(string(model,"task_id"))&&model.get("worker_generation")==JSONObject.NULL
+                &&model.get("exit_code")==JSONObject.NULL&&model.get("app_receipt_sha256")==JSONObject.NULL,"PREPARATION_NO_MODEL_SESSION");
+        no(model,"process_started","process_exit_observed");yes(model,"receipt_valid");
+        need(result.get("last_action_execution")==JSONObject.NULL&&result.get("final_observation_id")==JSONObject.NULL
+                &&result.get("model_done_status")==JSONObject.NULL&&result.get("completion_actor")==JSONObject.NULL,
+                "PREPARATION_NO_NATIVE_EFFECT");
+        no(result,"cleanup_known","completion_verified","goal_independently_verified","model_reported_success",
+                "controller_completion_requested","external_model","automatic_replay","observation_read_worker_pending_at_terminal",
+                "action_worker_pending_at_terminal","native_cancel_worker_pending_at_terminal");
+        need(result.getJSONArray("submit_attempts").length()==0&&result.getJSONArray("fixed_intent_attempts").length()==0,
+                "PREPARATION_NO_EFFECT_ATTEMPT");
+        need(result.get("profile_permission_preparation")==JSONObject.NULL,"COMPLETED_PREPARATION_NO_WORKER_RECORD");
+        JSONObject cleanup=result.getJSONObject("background_cleanup"),last=cleanup.getJSONObject("last_broker_response");
+        need("CLEANUP_UNKNOWN".equals(string(cleanup,"state"))&&"ACTIVE".equals(string(last,"state"))
+                &&"create".equals(string(last,"operation"))&&"NOT_STARTED".equals(string(last,"profile_permission_preparation_state"))
+                &&cleanup.get("broker_process_exit_code")==JSONObject.NULL,"PREPARATION_REPLY_MISSING_ORIGINAL_PHASE");
+        yes(cleanup,"retired","spawn_attempted","profile_launch_attempted");no(cleanup,"bootstrap_dispatched");
+        no(cleanup,"cleanup_known","broker_process_exit_observed","bootstrap_model_issued");
+        yes(last,"ok","dispatched");no(last,"profile_permission_preparing","profile_cleanup_known","profile_custody_retained");
+        JSONObject broker=cleanup.getJSONObject("broker_output");
+        yes(broker,"eof_seen","persisted","merged_stdout_stderr");no(broker,"overflow","read_failed","model_input","release_evidence");
+        JSONObject cancel=result.getJSONObject("native_cancellation");
+        need("hepta.native-cancel-work.v1".equals(string(cancel,"schema"))&&task.equals(string(cancel,"task_id"))
+                &&"task".equals(string(cancel,"identity_kind"))&&cancel.get("run_id")==JSONObject.NULL
+                &&cancel.get("error_class")==JSONObject.NULL,"PREPARATION_NO_CANCEL_IDENTITY");
+        yes(cancel,"native_cleanup_known");
+        no(cancel,"request_reserved","automatic_requeue","native_exit_proved_by_this_record","executor_accepted","worker_started",
+                "signal_entered","signal_returned","worker_drained","queue_rejected","submission_unknown","skipped_after_cleanup","skipped_after_lease_retired");
+        JSONObject completion=result.getJSONObject("completion_evidence");
+        need("hepta.task-completion.v1".equals(string(completion,"schema"))&&task.equals(string(completion,"task_id"))
+                &&completion.get("display_id")==JSONObject.NULL&&completion.get("background_generation")==JSONObject.NULL
+                &&completion.getJSONArray("proofs").length()==0&&completion.getJSONArray("model_success_claims").length()==0,
+                "PREPARATION_NO_NATIVE_COMPLETION");
+        no(completion,"completion_verified","grants_tool_authority","persistent_storage_bytes_verified",
+                "new_database_item_identity_verified","terminal_binding_and_cleanup_verified","controller_completion_requested","model_done_synthesized");
+    }
+
     public static final class Request {
         public final Manifest manifest;
         public final RetainedLiveRecovery.Scope retainedLive;
@@ -246,7 +296,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
         public final boolean postlaunch=true;
         public final boolean retainedBeforeFirstModel,retainedBeforeNativeSession,retainedAfterBusiness,historicalBrokerExitObserved;
         public final boolean retainedModelDoneCleanupFailure;
-        public final boolean releasedPreparationExitUnknown;
+        public final boolean releasedPreparationExitUnknown,releasedPreparationReplyMissing;
         private final boolean closingResponseHistory;
         private final RetainedPreparationPresentationOrigin preparationPresentationOrigin;
         private final RetainedPreparationPermissionExitOrigin preparationPermissionExitOrigin;
@@ -284,6 +334,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
             JSONObject bootstrap=object(task("background-bootstrap.json")),cleanup=object(task("background-cleanup.json")),result=object(task("result.json"));
             retainedBeforeNativeSession=number(result,"steps")==0&&result.getJSONObject("model_session").get("worker_generation")==JSONObject.NULL;
             if(retainedBeforeNativeSession)requirePreModelRecoveryOriginal(result,taskId);
+            releasedPreparationReplyMissing=retainedBeforeNativeSession&&result.get("profile_permission_preparation")==JSONObject.NULL
+                    &&"create".equals(result.getJSONObject("background_cleanup").getJSONObject("last_broker_response").get("operation"));
             bindBackground(bootstrap);bindBackground(cleanup);
             // Classification only: the complete separate origin below must still bind every original.
             releasedPreparationExitUnknown=retainedBeforeNativeSession&&"ACTIVE".equals(string(bootstrap,"state"));
@@ -293,7 +345,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
                     &&("CLEANUP_UNKNOWN".equals(journalState)&&"CLEANUP_UNKNOWN".equals(cleanupState)
                         ||closingResponseHistory&&"CLOSING".equals(journalState)&&"CLOSING".equals(cleanupState)),
                     "BUSINESS_BACKGROUND_STATE");
-            yes(bootstrap,"spawn_attempted");if(retainedBeforeNativeSession&&!releasedPreparationExitUnknown)yes(bootstrap,"retired");else no(bootstrap,"retired");yes(cleanup,"retired","spawn_attempted");no(cleanup,"cleanup_known");
+            yes(bootstrap,"spawn_attempted");if(releasedPreparationReplyMissing||retainedBeforeNativeSession&&!releasedPreparationExitUnknown)yes(bootstrap,"retired");else no(bootstrap,"retired");yes(cleanup,"retired","spawn_attempted");no(cleanup,"cleanup_known");
             need(cleanup.get("broker_process_exit_observed") instanceof Boolean,"BUSINESS_BROKER_EXIT_TYPE");
             historicalBrokerExitObserved=cleanup.getBoolean("broker_process_exit_observed");
             if(historicalBrokerExitObserved){long code=number(cleanup,"broker_process_exit_code");need(code>=0&&code<=255,"BUSINESS_BROKER_EXIT_RANGE");historicalBrokerExitCode=(int)code;}
@@ -340,7 +392,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
             preparationPresentationOrigin=invalidPreparation&&!permissionExit
                     ?RetainedPreparationPresentationOrigin.bind(retainedBusinessTerminal(output),bootstrap.getJSONObject("last_broker_response"),
                             m.liveOnly,target,generation,displayId,created,expires,started):null;
-            JSONObject owned=releasedPreparationExitUnknown?releasedPreparationExitUnknownOrigin(bootstrap,cleanup,output):retainedBeforeNativeSession?retainedPreparationOrigin(bootstrap,cleanup,output):retainedBeforeFirstModel?retainedOrigin(bootstrap,cleanup,output):retainedAfterBusiness?retainedBusinessOrigin(bootstrap,cleanup,output):postBusinessOrigin(bootstrap,cleanup,output);ownedRootTaskId=(int)number(owned,"root_task_id");ownedLeafTaskId=(int)number(owned,"leaf_task_id");ownedLeafTaskToken=string(owned,"leaf_task_token");
+            JSONObject owned=releasedPreparationReplyMissing?releasedPreparationReplyMissingOrigin(bootstrap,cleanup,output):releasedPreparationExitUnknown?releasedPreparationExitUnknownOrigin(bootstrap,cleanup,output):retainedBeforeNativeSession?retainedPreparationOrigin(bootstrap,cleanup,output):retainedBeforeFirstModel?retainedOrigin(bootstrap,cleanup,output):retainedAfterBusiness?retainedBusinessOrigin(bootstrap,cleanup,output):postBusinessOrigin(bootstrap,cleanup,output);ownedRootTaskId=(int)number(owned,"root_task_id");ownedLeafTaskId=(int)number(owned,"leaf_task_id");ownedLeafTaskToken=string(owned,"leaf_task_token");
             long count=number(result,"steps");need((count>0||retainedBeforeFirstModel)&&count>=0&&count<=256&&taskId.equals(string(result,"task_id"))&&"blocked".equals(string(result,"status")),"BUSINESS_TERMINAL");steps=(int)count;
             no(result,"cleanup_known","completion_verified","external_model","automatic_replay","controller_completion_requested");
             if(retainedModelDoneCleanupFailure)yes(result,"model_reported_success");else no(result,"model_reported_success");
@@ -537,6 +589,255 @@ public final class PublicProfileBusinessAbsenceRecovery {
          * or current cleanup authority. This separate origin can only enter the
          * full, newly owned read-only absence checker; it cannot contact an old
          * retained socket or mutate a recorded task/display. */
+        /** Exact failed initial prepare: create was received, the prepare RPC was
+         * not. The complete owned stream records ReadChanged and a released
+         * root/leaf. This is only input identity for a new full absence check;
+         * neither the stream nor recorded task tokens confer cleanup authority. */
+        private JSONObject releasedPreparationReplyMissingOrigin(JSONObject bootstrap,JSONObject cleanup,byte[] output)throws Exception{
+            need(releasedPreparationReplyMissing&&releasedPreparationExitUnknown&&retainedBeforeNativeSession
+                    &&!manifest.liveOnly&&!historicalBrokerExitObserved&&historicalBrokerExitCode==null&&!closingResponseHistory,
+                    "PREPARE_REPLY_MISSING_FULL_ABSENCE_ONLY");
+            need("ACTIVE".equals(string(bootstrap,"state"))&&"CLEANUP_UNKNOWN".equals(string(cleanup,"state"))
+                    &&bootstrap.get("broker_process_exit_code")==JSONObject.NULL,"PREPARE_REPLY_MISSING_PHASE");
+            yes(bootstrap,"retired","spawn_attempted","profile_launch_attempted");
+            no(bootstrap,"bootstrap_dispatched","bootstrap_model_issued","broker_process_exit_observed");
+            JSONObject journal=object(original(JOURNAL)),binding=object(task("background-binding.json"));
+            String[] retained={"retained_cleanup_schema","retained_cleanup_token_sha256","retained_cleanup_socket","retained_cleanup_key_path"};
+            need("hepta.retained-profile-cleanup-bootstrap.v1".equals(string(journal,retained[0]))
+                    &&ProfileIdentity.hash(string(journal,retained[1]))
+                    &&BrokerProtocol.retainedCleanupSocket(generation).equals(string(journal,retained[2]))
+                    &&("session-recovery/retained-cleanup-keys/"+generation+".json").equals(string(journal,retained[3])),
+                    "RELEASED_PREPARATION_RETAINED_COMMITMENT");
+            for(String key:retained)for(JSONObject row:new JSONObject[]{binding,bootstrap,cleanup})
+                need(same(journal.get(key),row.get(key)),"RELEASED_PREPARATION_RETAINED_COMMITMENT_CHANGED");
+            for(String key:new String[]{"schema","task_id","app_uid","owner_sha256","generation","socket","display_name",
+                    "created_elapsed_ms","expires_elapsed_ms","boot_count","selection","owned_task_retirement_required","public_own_group_scope_wire",
+                    "public_own_group_scope_sha256","public_own_group_experimental","public_scope_serialization_grants_authority",
+                    "profile_target_wire","profile_target_sha256","profile_isolation_required"})
+                need(same(journal.get(key),binding.get(key)),"RELEASED_PREPARATION_INITIAL_BINDING");
+            need(number(binding,"display_id")==-1&&"INITIAL".equals(string(binding,"state"))
+                    &&binding.get("last_broker_response")==JSONObject.NULL&&binding.get("app_display_readback")==JSONObject.NULL
+                    &&binding.get("broker_output")==JSONObject.NULL&&binding.get("broker_process_exit_code")==JSONObject.NULL,
+                    "RELEASED_PREPARATION_INITIAL_STATE");
+            no(binding,"profile_launch_attempted","retired","spawn_attempted","bootstrap_dispatched","bootstrap_model_issued","broker_process_exit_observed");
+            String text=new String(output,StandardCharsets.UTF_8);
+            need(output.length>1&&output[output.length-1]=='\n'&&text.indexOf('\n')==text.length()-1
+                    &&text.indexOf('\r')<0&&Arrays.equals(output,text.getBytes(StandardCharsets.UTF_8)),
+                    "RELEASED_PREPARATION_ONE_COMPLETE_TERMINAL");
+            JSONObject terminal=object(output);
+            keys(terminal,"schema","generation","state","display_id","reason","release_confirmed","boot_count_read_retirement_failure",
+                    "owned_single_task","profile_cleanup","profile_cleanup_diagnostics","profile_last_leaf_validation","profile_first_root_refusal",
+                    "profile_permission_first_read_mismatch","profile_custody_retained","display_scope_sha256","public_scope_admission_retired",
+                    "public_surface_detach","public_screen_lease","public_policy_diagnostics","operation_failure_diagnostics");
+            need("hepta.background-broker-terminal.v1".equals(string(terminal,"schema"))&&generation.equals(string(terminal,"generation"))
+                    &&number(terminal,"display_id")==displayId&&"RELEASED".equals(string(terminal,"state"))
+                    &&publicScope.sha256.equals(string(terminal,"display_scope_sha256"))
+                    &&"FRAMEWORK_OPERATION_FAILED".equals(string(terminal,"reason"))
+                    &&terminal.get("boot_count_read_retirement_failure")==JSONObject.NULL&&terminal.get("owned_single_task")==JSONObject.NULL,
+                    "PREPARE_REPLY_MISSING_TERMINAL_IDENTITY");
+            yes(terminal,"release_confirmed","public_scope_admission_retired");no(terminal,"profile_custody_retained");
+            JSONObject first=bootstrap.getJSONObject("last_broker_response"),last=cleanup.getJSONObject("last_broker_response");
+            keys(first,"version","request_id","generation","ok","state","display_id","flags","width","height","density","display_geometry_snapshot","display_geometry_readback","dispatched","display_name","expires_elapsed_ms","capture_secure","always_unlocked","ime_policy","display_policy_readback","display_scope_sha256","public_own_group_readback_wire","public_scope_admission_retired","public_scope_closing","public_surface_detach","public_task_location","public_profile_recent_history","public_policy_diagnostics","operation_failure_diagnostics","operation","profile_target_wire","profile_current_identity_verified","profile_cleanup","profile_cleanup_diagnostics","profile_last_leaf_validation","profile_first_root_refusal","profile_permission_first_read_mismatch","profile_personal_task_audit","profile_cleanup_known","profile_custody_retained","profile_permission_preparing","profile_permission_preparation_state");
+            need(same(first,last)&&same(bootstrap.getJSONObject("app_display_readback"),cleanup.getJSONObject("app_display_readback"))
+                    &&"create".equals(string(first,"operation"))&&"NOT_STARTED".equals(string(first,"profile_permission_preparation_state"))
+                    &&first.get("profile_last_leaf_validation")==JSONObject.NULL&&first.get("profile_first_root_refusal")==JSONObject.NULL
+                    &&first.get("profile_permission_first_read_mismatch")==JSONObject.NULL&&first.get("profile_personal_task_audit")==JSONObject.NULL,
+                    "PREPARE_REPLY_MISSING_LAST_CREATE");
+            yes(first,"dispatched");no(first,"profile_permission_preparing","profile_cleanup_known","profile_custody_retained");
+            requireHistoricalResponse(first,bootstrap.getJSONObject("app_display_readback"));
+            requireHistoricalResponse(last,cleanup.getJSONObject("app_display_readback"));
+            requireEmptyReadChangedDiagnostics(first);
+            JSONObject cleaned=returnedCleanupFieldView(terminal.getJSONObject("profile_cleanup")),history=cleaned.getJSONObject("public_foreign_recent_history");
+            boolean concurrent=concurrentHistory(history);
+            String historyScope=historicalScope(history);
+            keys(cleaned,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid","cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","owned_tasks","public_foreign_recent_history","recents_absence_scope");
+            need("hepta.profile-task-cleanup.v1".equals(string(cleaned,"schema"))&&generation.equals(string(cleaned,"generation"))&&number(cleaned,"display_id")==displayId
+                    &&target.sha256.equals(string(cleaned,"target_sha256"))&&number(cleaned,"user_id")==target.profile.userId&&number(cleaned,"user_serial")==target.profile.serial
+                    &&number(cleaned,"full_uid")==target.fullUid&&historyScope.equals(string(cleaned,"recents_absence_scope")),"BUSINESS_HISTORICAL_CLEANUP");
+            yes(cleaned,"cleanup_known","live_tasks_absent","recents_tasks_absent");no(cleaned,"foreign_tasks_present","identity_unknown");
+            JSONArray tasks=cleaned.getJSONArray("owned_tasks");need(tasks.length()==1,"BUSINESS_OWNED_COUNT");JSONObject task=tasks.getJSONObject(0);
+            keys(task,"task_id","parent_task_id","task_token_id","user_id","user_serial","full_uid","live_absent","recents_absent");
+            long root=number(task,"parent_task_id"),leaf=number(task,"task_id");String token=string(task,"task_token_id");
+            need(root>0&&root<=Integer.MAX_VALUE&&leaf>0&&leaf<=Integer.MAX_VALUE&&root!=leaf&&ProfileIdentity.uuid(token)
+                    &&number(task,"user_id")==target.profile.userId&&number(task,"user_serial")==target.profile.serial&&number(task,"full_uid")==target.fullUid,"BUSINESS_OWNED_IDENTITY");
+            yes(task,"live_absent","recents_absent");requireHistoricalLeaf(terminal.getJSONObject("profile_last_leaf_validation"),root,leaf);
+            requireHistoricalHistory(history,root,leaf,true);
+            need("hepta.public-profile-history-custody.v2".equals(string(history,"schema")),"PREPARE_REPLY_MISSING_HISTORY_SCHEMA");
+            keys(history,"schema","target_sha256","foreign_dormant_history_preserved","nonphysical_history_preserved","history_refusal_latched","history_refusal_reason","history_preservation_scope","physical_history_frozen","unrelated_physical_history_changes_observed","recents_presentation_changes_observed","protected_history_sha256","current_protected_history_sha256","baseline_elapsed_ms","current_elapsed_ms","baseline_raw_sha256","current_raw_sha256","nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority");
+            JSONObject previous=returnedCleanupFieldView(first.getJSONObject("profile_cleanup"));
+            keys(previous,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid","cleanup_known",
+                    "live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","owned_tasks",
+                    "public_foreign_recent_history","recents_absence_scope");
+            for(String key:new String[]{"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid"})
+                need(same(previous.get(key),cleaned.get(key)),"PREPARE_REPLY_MISSING_CREATE_TARGET");
+            need(previous.getJSONArray("owned_tasks").length()==0
+                    &&"owned_target_only_with_foreign_history_preserved".equals(string(previous,"recents_absence_scope")),
+                    "PREPARE_REPLY_MISSING_CREATE_EMPTY_CUSTODY");
+            yes(previous,"identity_unknown");no(previous,"cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present");
+            JSONObject prior=previous.getJSONObject("public_foreign_recent_history");
+            keys(prior,"schema","target_sha256","foreign_dormant_history_preserved","nonphysical_history_preserved","history_refusal_latched","history_refusal_reason","history_preservation_scope","physical_history_frozen","unrelated_physical_history_changes_observed","recents_presentation_changes_observed","protected_history_sha256","current_protected_history_sha256","baseline_elapsed_ms","current_elapsed_ms","baseline_raw_sha256","current_raw_sha256","nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority");
+            need(same(prior,first.getJSONObject("public_profile_recent_history"))&&prior.getJSONArray("owned_task_ids").length()==0,
+                    "PREPARE_REPLY_MISSING_CREATE_HISTORY");
+            for(String key:new String[]{"schema","target_sha256","baseline_elapsed_ms","baseline_raw_sha256","baseline_task_ids",
+                    "protected_history_sha256","current_protected_history_sha256","nonowned_history_sha256","history_preservation_scope"})
+                need(same(prior.get(key),history.get(key)),"PREPARE_REPLY_MISSING_HISTORY_CHANGED");
+            for(JSONObject h:new JSONObject[]{prior,history}){
+                yes(h,"foreign_dormant_history_preserved","nonphysical_history_preserved","owned_target_absent");
+                no(h,"history_refusal_latched","physical_history_frozen","unrelated_physical_history_changes_observed",
+                        "recents_presentation_changes_observed","serialized_task_ids_grant_authority");
+                need(h.get("history_refusal_reason")==JSONObject.NULL&&ProfileIdentity.hash(string(h,"current_raw_sha256")),
+                        "PREPARE_REPLY_MISSING_HISTORY_REFUSAL");
+            }
+            need(number(prior,"current_elapsed_ms")>=number(prior,"baseline_elapsed_ms")
+                    &&number(prior,"current_elapsed_ms")<=number(bootstrap.getJSONObject("app_display_readback"),"observed_ended_elapsed_ms")
+                    &&number(prior,"current_elapsed_ms")<=number(history,"current_elapsed_ms"),"PREPARE_REPLY_MISSING_HISTORY_CLOCK");
+            JSONObject location=first.getJSONObject("public_task_location");
+            keys(location,"schema","target_sha256","target_package","target_full_uid","foreground_scope","generation","display_id",
+                    "target_user_id","observed_elapsed_ms","initial_task_count","observed_owned_task_ids","retired",
+                    "physical_user_activity_frozen","recents_unchanged_claimed","task_mutation_authority");
+            need("hepta.public-own-group.task-location.v2".equals(string(location,"schema"))&&target.sha256.equals(string(location,"target_sha256"))
+                    &&target.packageName.equals(string(location,"target_package"))&&number(location,"target_full_uid")==target.fullUid
+                    &&"selected_target_and_observed_owned_tasks".equals(string(location,"foreground_scope"))&&generation.equals(string(location,"generation"))
+                    &&number(location,"display_id")==displayId&&number(location,"target_user_id")==target.profile.userId
+                    &&number(location,"observed_elapsed_ms")>=created&&number(location,"observed_elapsed_ms")<=number(prior,"current_elapsed_ms")
+                    &&number(location,"initial_task_count")>0&&number(location,"initial_task_count")<=ProfileTaskPolicy.MAX_ROOTS+ProfileTaskPolicy.MAX_LEAVES
+                    &&location.getJSONArray("observed_owned_task_ids").length()==0,"PREPARE_REPLY_MISSING_CREATE_LOCATION");
+            no(location,"retired","physical_user_activity_frozen","recents_unchanged_claimed","task_mutation_authority");
+            long observed=requireReadChangedOperation(terminal,first);
+            requireReadChangedMismatch(terminal.getJSONObject("profile_permission_first_read_mismatch"),root,leaf,observed);
+            requireReadChangedRetirement(terminal,observed,number(history,"current_elapsed_ms"));
+            return new JSONObject().put("root_task_id",root).put("leaf_task_id",leaf).put("leaf_task_token",token);
+        }
+        private void requireEmptyReadChangedDiagnostics(JSONObject response)throws Exception{
+            JSONObject policy=response.getJSONObject("public_policy_diagnostics"),operation=response.getJSONObject("operation_failure_diagnostics"),cleanup=response.getJSONObject("profile_cleanup_diagnostics");
+            keys(policy,"schema","first_failure","diagnostics_grant_authority","provides_cleanup_proof");
+            need("hepta.public-policy-diagnostics.v1".equals(string(policy,"schema"))&&policy.get("first_failure")==JSONObject.NULL,"PREPARE_REPLY_MISSING_CREATE_POLICY");
+            no(policy,"diagnostics_grant_authority","provides_cleanup_proof");
+            keys(operation,"schema","first_failure","first_failure_source_locations","diagnostics_grant_authority","provides_cleanup_proof","allows_input_or_model_resumption","exception_messages_recorded");
+            need("hepta.broker-operation-first-failure.v1".equals(string(operation,"schema"))&&operation.get("first_failure")==JSONObject.NULL
+                    &&operation.get("first_failure_source_locations")==JSONObject.NULL,"PREPARE_REPLY_MISSING_CREATE_OPERATION");
+            no(operation,"diagnostics_grant_authority","provides_cleanup_proof","allows_input_or_model_resumption","exception_messages_recorded");
+            keys(cleanup,"schema","first_failure","diagnostics_grant_authority","provides_cleanup_proof","allows_input_or_model_resumption");
+            need("hepta.profile-cleanup-diagnostics.v1".equals(string(cleanup,"schema"))&&cleanup.get("first_failure")==JSONObject.NULL,"PREPARE_REPLY_MISSING_CREATE_CLEANUP");
+            no(cleanup,"diagnostics_grant_authority","provides_cleanup_proof","allows_input_or_model_resumption");
+        }
+        private long requireReadChangedOperation(JSONObject terminal,JSONObject first)throws Exception{
+            JSONObject operation=terminal.getJSONObject("operation_failure_diagnostics");
+            keys(operation,"schema","first_failure","first_failure_source_locations","diagnostics_grant_authority","provides_cleanup_proof","allows_input_or_model_resumption","exception_messages_recorded");
+            need("hepta.broker-operation-first-failure.v1".equals(string(operation,"schema")),"PREPARE_REPLY_MISSING_OPERATION_SCHEMA");
+            no(operation,"diagnostics_grant_authority","provides_cleanup_proof","allows_input_or_model_resumption","exception_messages_recorded");
+            JSONObject failure=operation.getJSONObject("first_failure");
+            keys(failure,"phase","observed_elapsed_ms","operation","request_id","code","exception_class","cause_class","cause_classes","cause_chain_cycle","cause_chain_truncated","category");
+            String type="org.trillionnium.hepta.background.ProfilePermissionTransient$ReadChanged";
+            long observed=number(failure,"observed_elapsed_ms");
+            need("PROFILE_PHYSICAL_AFTER_LAUNCH".equals(string(failure,"phase"))&&"prepare".equals(string(failure,"operation"))
+                    &&ProfileIdentity.uuid(string(failure,"request_id"))&&!string(failure,"request_id").equals(string(first,"request_id"))
+                    &&"FRAMEWORK_OPERATION_FAILED".equals(string(failure,"code"))&&type.equals(string(failure,"exception_class"))
+                    &&type.equals(string(failure,"cause_class"))&&failure.getJSONArray("cause_classes").length()==1
+                    &&type.equals(failure.getJSONArray("cause_classes").get(0))&&"FRAMEWORK_CHECKED_FAILURE".equals(string(failure,"category"))
+                    &&observed>=number(object(task("background-bootstrap.json")).getJSONObject("app_display_readback"),"observed_ended_elapsed_ms")
+                    &&observed<expires&&observed<=started,"PREPARE_REPLY_MISSING_OPERATION");
+            no(failure,"cause_chain_cycle","cause_chain_truncated");
+            JSONObject locations=operation.getJSONObject("first_failure_source_locations");
+            keys(locations,"schema","frames","frame_limit","scan_limit_per_exception","frame_limit_reached","scan_truncated","source_frame_read_failed",
+                    "compiled_source_methods_only","raw_stack_recorded","exception_messages_recorded","file_paths_recorded","grants_authority");
+            need("hepta.broker-operation-source-locations.v1".equals(string(locations,"schema"))&&number(locations,"frame_limit")==4
+                    &&number(locations,"scan_limit_per_exception")==32&&locations.getJSONArray("frames").length()==4,"PREPARE_REPLY_MISSING_SOURCE_LOCATIONS");
+            yes(locations,"frame_limit_reached","compiled_source_methods_only");
+            no(locations,"scan_truncated","source_frame_read_failed","raw_stack_recorded","exception_messages_recorded","file_paths_recorded","grants_authority");
+            String[] classes={"ProfilePermissionTransient","ProfileTaskPlatform","ProfileTaskPlatform","ProfileOwnedTask"};
+            String[] methods={"requireSameRead","requireSamePermissionPair","permissionTransient","permissionForOwnedPair"};
+            for(int i=0;i<4;i++){JSONObject frame=locations.getJSONArray("frames").getJSONObject(i);keys(frame,"class","method","line","exception_role");
+                need(("org.trillionnium.hepta.background."+classes[i]).equals(string(frame,"class"))&&methods[i].equals(string(frame,"method"))
+                        &&number(frame,"line")>0&&"first_exception".equals(string(frame,"exception_role")),"PREPARE_REPLY_MISSING_SOURCE_FRAME");}
+            return observed;
+        }
+        private void requireReadChangedMismatch(JSONObject mismatch,long root,long leaf,long observed)throws Exception{
+            keys(mismatch,"schema","phase","observed_elapsed_ms","root_count","leaf_count","root","leaf","serialized_evidence_is_authority","allows_input_or_model_resumption");
+            need("hepta.profile-permission-read-mismatch.v1".equals(string(mismatch,"schema"))&&"after_activity_dump".equals(string(mismatch,"phase"))
+                    &&number(mismatch,"observed_elapsed_ms")==observed&&number(mismatch,"root_count")==1&&number(mismatch,"leaf_count")==1,
+                    "PREPARE_REPLY_MISSING_READ_MISMATCH");
+            no(mismatch,"serialized_evidence_is_authority","allows_input_or_model_resumption");
+            long permissionUid=-1;String permission="com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity";
+            String[] equal={"task_id","display_id","user_id","parent_task_id","full_uid","top_activity_info_uid","activity_count","running","visible","actual_binder","actual_cookies","intent","base","top","real","orig"};
+            for(String kind:new String[]{"root","leaf"}){
+                boolean isRoot="root".equals(kind);JSONObject pair=mismatch.getJSONObject(kind);keys(pair,"before","after","equal_fields","complete_identity_equal","complete_taskinfo_equal");
+                yes(pair,"complete_identity_equal");no(pair,"complete_taskinfo_equal");JSONObject a=pair.getJSONObject("before"),b=pair.getJSONObject("after"),eq=pair.getJSONObject("equal_fields");keys(eq,equal);
+                for(JSONObject row:new JSONObject[]{a,b}){
+                    keys(row,"task_id","display_id","user_id","parent_task_id","full_uid","top_activity_info_uid","activity_count","running","visible","actual_binder_present","cookie_count","intent","base","top","real","orig");
+                    need(number(row,"task_id")== (isRoot?root:leaf)&&number(row,"display_id")==displayId
+                            &&number(row,"user_id")== (isRoot?target.profile.parentUserId:target.profile.userId)
+                            &&number(row,"parent_task_id")== (isRoot?-1:root)&&number(row,"full_uid")== (isRoot?0:target.fullUid)
+                            &&number(row,"cookie_count")== (isRoot?2:1)&&row.get("orig")==JSONObject.NULL,"PREPARE_REPLY_MISSING_READ_IDENTITY");
+                    yes(row,"running","visible","actual_binder_present");
+                    need(isRoot?row.get("intent")==JSONObject.NULL&&row.get("real")==JSONObject.NULL:
+                            target.component.equals(string(row,"intent"))&&target.component.equals(string(row,"real")),"PREPARE_REPLY_MISSING_READ_COMPONENT");
+                }
+                long uid=number(a,"top_activity_info_uid");
+                need(uid==target.profile.userId*100000L+10335&&uid!=target.fullUid
+                        &&(permissionUid==-1||permissionUid==uid)&&number(b,"top_activity_info_uid")==target.fullUid
+                        &&number(a,"activity_count")==2&&number(b,"activity_count")==1&&permission.equals(string(a,"top"))
+                        &&same(a.get("base"),b.get("base"))&&same(b.get("base"),b.get("top"))
+                        &&string(b,"top").startsWith(target.packageName+"/")&&string(b,"top").length()<=512&&string(b,"top").substring(target.packageName.length()+1).matches("[A-Za-z_$][A-Za-z0-9_.$]*"),
+                        "PREPARE_REPLY_MISSING_PERMISSION_EXIT");permissionUid=uid;
+                for(String key:equal){boolean unchanged=!("top_activity_info_uid".equals(key)||"activity_count".equals(key)||"top".equals(key));
+                    need(Boolean.valueOf(unchanged).equals(eq.get(key)),"PREPARE_REPLY_MISSING_READ_EQUAL_FIELDS");
+                    if(!"actual_binder".equals(key)&&!"actual_cookies".equals(key))need(same(a.get(key),b.get(key))==unchanged,"PREPARE_REPLY_MISSING_READ_EQUAL_VALUES");}
+            }
+            need(same(mismatch.getJSONObject("root").getJSONObject("after").get("top"),mismatch.getJSONObject("leaf").getJSONObject("after").get("top")),
+                    "PREPARE_REPLY_MISSING_READ_PAIR_TOP");
+        }
+        private void requireReadChangedRetirement(JSONObject terminal,long observed,long historyClock)throws Exception{
+            JSONObject cleanup=terminal.getJSONObject("profile_cleanup_diagnostics");
+            keys(cleanup,"schema","first_failure","diagnostics_grant_authority","provides_cleanup_proof","allows_input_or_model_resumption");
+            need("hepta.profile-cleanup-diagnostics.v1".equals(string(cleanup,"schema"))&&cleanup.get("first_failure")==JSONObject.NULL
+                    &&terminal.getJSONObject("profile_first_root_refusal").length()==0,"PREPARE_REPLY_MISSING_CLEANUP_DIAGNOSTIC");
+            no(cleanup,"diagnostics_grant_authority","provides_cleanup_proof","allows_input_or_model_resumption");
+            JSONObject policy=terminal.getJSONObject("public_policy_diagnostics");keys(policy,"schema","first_failure","diagnostics_grant_authority","provides_cleanup_proof");
+            need("hepta.public-policy-diagnostics.v1".equals(string(policy,"schema")),"PREPARE_REPLY_MISSING_POLICY_SCHEMA");no(policy,"diagnostics_grant_authority","provides_cleanup_proof");
+            JSONObject failure=policy.getJSONObject("first_failure");keys(failure,"phase","observed_elapsed_ms","exception_class","cause_class","reflection_wrapper_count","category","profile_refusal_code","monitor_read");
+            long failed=number(failure,"observed_elapsed_ms");
+            need("SCREEN_LEASE".equals(string(failure,"phase"))&&failed>=observed&&failed<expires&&"java.io.IOException".equals(string(failure,"exception_class"))
+                    &&"java.io.IOException".equals(string(failure,"cause_class"))&&number(failure,"reflection_wrapper_count")==0
+                    &&"PUBLIC_SCREEN_LEASE_RETIRED".equals(string(failure,"category"))&&failure.get("profile_refusal_code")==JSONObject.NULL,
+                    "PREPARE_REPLY_MISSING_SCREEN_FAILURE");
+            JSONObject read=failure.getJSONObject("monitor_read");
+            keys(read,"schema","started_elapsed_ms","previous_check_elapsed_ms","fixed_deadline_elapsed_ms","lease_deadline_elapsed_ms","authenticated_request_deadline_at_start","deadline_refreshed","grants_action_or_cleanup_authority");
+            need("hepta.profile-policy-monitor-read.v1".equals(string(read,"schema")),"PREPARE_REPLY_MISSING_MONITOR_SCHEMA");no(read,"deadline_refreshed","grants_action_or_cleanup_authority");
+            long began=number(read,"started_elapsed_ms"),previous=number(read,"previous_check_elapsed_ms"),fixed=number(read,"fixed_deadline_elapsed_ms"),request=number(read,"authenticated_request_deadline_at_start");
+            need(previous>=created&&previous<=began&&previous<=Long.MAX_VALUE-1500&&began<=observed&&observed<=failed
+                    &&number(read,"lease_deadline_elapsed_ms")==expires&&request>began&&request<=expires
+                    &&fixed==Math.min(expires,Math.min(previous+1500,request))&&began<fixed&&failed<fixed,"PREPARE_REPLY_MISSING_MONITOR_CLOCK");
+            JSONObject detach=terminal.getJSONObject("public_surface_detach");
+            keys(detach,"schema","admission_irrevocably_retired","state","worker_claimed","late_create_worker_claimed","identity_read_completed","adapter_entered","identity_source","api_attempted","api_returned","began_elapsed_ms","ended_elapsed_ms","worker_finished","deadline_exceeded","failure_type","surface_stopped_verified","provides_task_or_display_cleanup_proof","allows_input_or_model_resumption","shutdown_depends_on_fresh_display_binder_query");
+            need("hepta.public-own-group.surface-retirement.v1".equals(string(detach,"schema"))&&"API_RETURNED_UNVERIFIED".equals(string(detach,"state"))
+                    &&"FROZEN_FRAMEWORK_IDENTITY".equals(string(detach,"identity_source"))&&"".equals(string(detach,"failure_type"))
+                    &&number(detach,"began_elapsed_ms")>=observed&&number(detach,"ended_elapsed_ms")>=number(detach,"began_elapsed_ms")
+                    &&number(detach,"ended_elapsed_ms")<=historyClock,"PREPARE_REPLY_MISSING_SURFACE");
+            yes(detach,"admission_irrevocably_retired","worker_claimed","identity_read_completed","adapter_entered","api_attempted","api_returned","worker_finished");
+            no(detach,"late_create_worker_claimed","deadline_exceeded","surface_stopped_verified","provides_task_or_display_cleanup_proof","allows_input_or_model_resumption","shutdown_depends_on_fresh_display_binder_query");
+            JSONObject screen=terminal.getJSONObject("public_screen_lease");
+            keys(screen,"schema","generation","display_id","display_group_id","wake_lock_flags","expires_elapsed_ms","acquire_entered","acquire_returned","acquired_elapsed_ms","admission_retired","release_entered","release_returned","released_elapsed_ms","failure","initial_readiness_started_elapsed_ms","initial_readiness_deadline_elapsed_ms","initial_readiness_census_count","initial_first_display_state","initial_last_display_state","initial_on_observed_elapsed_ms","grants_cleanup_or_business_success");
+            need("hepta.public-own-group.screen-lease.v1".equals(string(screen,"schema"))&&generation.equals(string(screen,"generation"))
+                    &&number(screen,"display_id")==displayId&&number(screen,"display_group_id")>1&&number(screen,"wake_lock_flags")==10
+                    &&number(screen,"expires_elapsed_ms")==expires&&"PUBLIC_SCREEN_LEASE_RETIRED".equals(string(screen,"failure"))
+                    &&number(screen,"acquired_elapsed_ms")>=created&&number(screen,"acquired_elapsed_ms")<=observed
+                    &&number(screen,"released_elapsed_ms")>=failed&&number(screen,"released_elapsed_ms")<=historyClock,
+                    "PREPARE_REPLY_MISSING_SCREEN");
+            yes(screen,"acquire_entered","acquire_returned","admission_retired","release_entered","release_returned");no(screen,"grants_cleanup_or_business_success");
+            long ready=number(screen,"initial_readiness_started_elapsed_ms"),on=number(screen,"initial_on_observed_elapsed_ms"),limit=number(screen,"initial_readiness_deadline_elapsed_ms");
+            need(ready>=created&&on>=ready&&on<=number(screen,"acquired_elapsed_ms")&&limit>on&&limit<=expires
+                    &&number(screen,"initial_readiness_census_count")==1&&number(screen,"initial_first_display_state")==2
+                    &&number(screen,"initial_last_display_state")==2,"PREPARE_REPLY_MISSING_SCREEN_READINESS");
+            long leaf=number(terminal.getJSONObject("profile_last_leaf_validation"),"observed_elapsed_ms");
+            need(leaf>=number(screen,"released_elapsed_ms")&&leaf<=historyClock&&historyClock<expires&&historyClock<=started,"PREPARE_REPLY_MISSING_RETIREMENT_CLOCK");
+            JSONObject returned=terminal.getJSONObject("profile_cleanup").getJSONObject("returned_leaf_retirement_read");
+            need(returned.get("failure_code")==JSONObject.NULL&&returned.get("failure_exception_class")==JSONObject.NULL
+                    &&number(returned,"started_elapsed_ms")>=leaf&&number(returned,"last_sample_started_elapsed_ms")<=historyClock
+                    &&number(returned,"original_deadline_elapsed_ms")<expires,"PREPARE_REPLY_MISSING_RETIREMENT_READ");
+            yes(returned,"leaf_call_return_observed");
+        }
+
         private JSONObject releasedPreparationExitUnknownOrigin(JSONObject bootstrap,JSONObject cleanup,byte[] output)throws Exception{
             need(releasedPreparationExitUnknown&&retainedBeforeNativeSession&&!manifest.liveOnly
                     &&!historicalBrokerExitObserved&&historicalBrokerExitCode==null&&!closingResponseHistory,
@@ -1719,7 +2020,7 @@ public final class PublicProfileBusinessAbsenceRecovery {
                     "created_elapsed_ms","expires_elapsed_ms","boot_count","selection","owned_task_retirement_required","public_own_group_scope_wire",
                     "public_own_group_scope_sha256","public_own_group_experimental","public_scope_serialization_grants_authority","profile_target_wire",
                     "profile_target_sha256","profile_isolation_required","profile_launch_attempted"})need(same(j.get(key),b.get(key)),"PUBLIC_RECOVERY_ORIGINAL_IDENTITY");
-            need(Boolean.valueOf(postlaunch).equals(b.get("bootstrap_dispatched"))&&Boolean.FALSE.equals(b.get("bootstrap_model_issued")),"PUBLIC_RECOVERY_BOOTSTRAP_DISPATCH");
+            need(Boolean.valueOf(postlaunch&&!releasedPreparationReplyMissing).equals(b.get("bootstrap_dispatched"))&&Boolean.FALSE.equals(b.get("bootstrap_model_issued")),"PUBLIC_RECOVERY_BOOTSTRAP_DISPATCH");
             if(!postlaunch)need(b.get("last_broker_response")==JSONObject.NULL&&b.get("app_display_readback")==JSONObject.NULL,"PUBLIC_RECOVERY_BOOTSTRAP_DISPATCH");
         }
         private void requireBroker(JSONObject b)throws Exception{
@@ -1774,8 +2075,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
         }
         public void requireFence(long now,int boot)throws Exception{need(boot==requestBoot&&boot==oldBoot&&now>=started&&now<deadline&&now>expires+EXPIRY_GRACE_MS,"BUSINESS_BOOT_TTL_OR_DEADLINE");}
         public byte[] original(String relative)throws Exception{byte[] b=originals.get(relative);need(b!=null,"BUSINESS_INPUT_MISSING");return b.clone();}
-        public String proofSchema(){return releasedPreparationExitUnknown?RELEASED_PREPARATION_SCHEMA:manifest.liveOnly?retainedLive.proofSchema():preparationPermissionExitOrigin!=null?RetainedPreparationPermissionExitOrigin.PROOF_SCHEMA:preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.PROOF_SCHEMA:SCHEMA;}
-        public String source(){return releasedPreparationExitUnknown?RELEASED_PREPARATION_SOURCE:manifest.liveOnly?retainedLive.source():preparationPermissionExitOrigin!=null?RetainedPreparationPermissionExitOrigin.SOURCE:preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.SOURCE:retainedBeforeNativeSession?"fresh_public_profile_absence_after_failed_preparation_without_native_session":retainedBeforeFirstModel?"fresh_public_profile_absence_after_unconfirmed_pre_model_close":retainedModelDoneCleanupFailure?RETAINED_MODEL_DONE_SOURCE:retainedAfterBusiness?RETAINED_BUSINESS_SOURCE:SOURCE;}
+        public String proofSchema(){return releasedPreparationReplyMissing?RELEASED_PREPARATION_REPLY_MISSING_SCHEMA:releasedPreparationExitUnknown?RELEASED_PREPARATION_SCHEMA:manifest.liveOnly?retainedLive.proofSchema():preparationPermissionExitOrigin!=null?RetainedPreparationPermissionExitOrigin.PROOF_SCHEMA:preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.PROOF_SCHEMA:SCHEMA;}
+        public String source(){return releasedPreparationReplyMissing?RELEASED_PREPARATION_REPLY_MISSING_SOURCE:releasedPreparationExitUnknown?RELEASED_PREPARATION_SOURCE:manifest.liveOnly?retainedLive.source():preparationPermissionExitOrigin!=null?RetainedPreparationPermissionExitOrigin.SOURCE:preparationPresentationOrigin!=null?RetainedPreparationPresentationOrigin.SOURCE:retainedBeforeNativeSession?"fresh_public_profile_absence_after_failed_preparation_without_native_session":retainedBeforeFirstModel?"fresh_public_profile_absence_after_unconfirmed_pre_model_close":retainedModelDoneCleanupFailure?RETAINED_MODEL_DONE_SOURCE:retainedAfterBusiness?RETAINED_BUSINESS_SOURCE:SOURCE;}
         public boolean retainedCurrentAbsenceRequired(){return retainedBeforeFirstModel||retainedAfterBusiness;}
         public boolean hasRetainedHistoryRecord(){return retainedBeforeNativeSession||retainedAfterBusiness;}
         public JSONObject originalHistoryRefusal()throws Exception{

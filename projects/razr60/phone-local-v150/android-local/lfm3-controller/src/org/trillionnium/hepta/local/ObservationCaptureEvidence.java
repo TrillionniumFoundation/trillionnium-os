@@ -16,10 +16,10 @@ import java.util.TreeSet;
  * construct this value. A kind string or an absent screenshot is never AX evidence. */
 final class ObservationCaptureEvidence {
     static final String PIXELS="pixels",NATIVE_AX="native_ax",NATIVE_AX_FORM_HISTORY="native_ax_form_history",
-            NATIVE_AX_INPUT_HISTORY="native_ax_empty_search_input_history";
+            NATIVE_AX_INPUT_HISTORY="native_ax_empty_search_input_history",NATIVE_AX_HOME_HISTORY="native_ax_ctrip_home_history";
     static final int MAX_RECEIPT_BYTES=2*1024*1024,MAX_NODES=1536;
     private static final String SCHEMA="hepta.native-ax-capture.v1",FORM_SCHEMA="hepta.native-ax-form-history.v1",
-            INPUT_SCHEMA="hepta.native-ax-empty-search-input-history.v1";
+            INPUT_SCHEMA="hepta.native-ax-empty-search-input-history.v1",HOME_SCHEMA="hepta.native-ax-ctrip-home-history.v1";
     private static final Set<String> BINDING_KEYS=keys(
             "task_id owner_sha256 execution_target_sha256 task_authorization_sha256 actual_selection_sha256 "
             +"native_goal_sha256 observation_id package background_generation app_tree_sha256 observation_state_sha256 "
@@ -28,7 +28,7 @@ final class ObservationCaptureEvidence {
     private final Map<String,Object> receipt,binding,publicationRecheck;
     private final byte[] raw;
     private ObservationCaptureEvidence(Map<String,Object> receipt,byte[] persisted,String digest,String kind){
-        need(NATIVE_AX.equals(kind)||NATIVE_AX_FORM_HISTORY.equals(kind)||NATIVE_AX_INPUT_HISTORY.equals(kind),"explicit native capture constructor");
+        need(NATIVE_AX.equals(kind)||NATIVE_AX_FORM_HISTORY.equals(kind)||NATIVE_AX_INPUT_HISTORY.equals(kind)||NATIVE_AX_HOME_HISTORY.equals(kind),"explicit native capture constructor");
         this.kind=kind;this.receipt=freezeMap(receipt);binding=map(this.receipt,"binding");publicationRecheck=null;
         byte[] expected=validate(this.receipt,kind);
         need(persisted!=null&&persisted.length>0&&persisted.length<=MAX_RECEIPT_BYTES
@@ -115,12 +115,60 @@ final class ObservationCaptureEvidence {
     static byte[] nativeAxInputHistoryBytes(Map<String,Object> receipt){
         Map<String,Object> frozen=freezeMap(receipt);return validate(frozen,NATIVE_AX_INPUT_HISTORY);
     }
+    static ObservationCaptureEvidence fromSealedNativeAxHomeHistory(Map<String,Object> receipt,byte[] persisted,String digest){
+        return new ObservationCaptureEvidence(receipt,persisted,digest,NATIVE_AX_HOME_HISTORY);
+    }
+    static byte[] nativeAxHomeHistoryBytes(Map<String,Object> receipt){
+        return validate(freezeMap(receipt),NATIVE_AX_HOME_HISTORY);
+    }
+    boolean homeHistory(){return NATIVE_AX_HOME_HISTORY.equals(kind);}
     boolean formHistory(){return NATIVE_AX_FORM_HISTORY.equals(kind);}
     boolean inputHistory(){return NATIVE_AX_INPUT_HISTORY.equals(kind);}
-    boolean planningHistory(){return formHistory()||inputHistory();}
+    boolean planningHistory(){return formHistory()||inputHistory()||homeHistory();}
     boolean nativeText(){return NATIVE_AX.equals(kind)||planningHistory();}
-    String metadataSchema(){return inputHistory()?"hepta.observation-capture.native-ax-empty-search-input-history.v1":
+    String metadataSchema(){return homeHistory()?"hepta.observation-capture.native-ax-ctrip-home-history.v1":inputHistory()?"hepta.observation-capture.native-ax-empty-search-input-history.v1":
             formHistory()?"hepta.observation-capture.native-ax-form-history.v1":"hepta.observation-capture.native-ax.v1";}
+    /** HOME history never supplies a current page, search offer or business result. */
+    Map<String,Object> homeHistoryEvidence(){
+        need(homeHistory(),"explicit Ctrip HOME history required");
+        Map<String,Object> proof=map(map(receipt,"home_history"),"comparison"),e=new TreeMap<String,Object>();
+        e.put("schema","hepta.native-ax-ctrip-home-history-summary.v1");e.put("phase","ctrip_home");
+        e.put("source_census","first");e.put("planning_only",true);
+        e.put("home_flight_target_path",proof.get("home_flight_target_path"));
+        e.put("allowed_native_purpose",proof.get("allowed_native_purpose"));
+        e.put("protected_subtrees",proof.get("protected_subtrees"));e.put("whole_graph_equal",proof.get("whole_graph_equal"));
+        e.put("full_census_compared",true);e.put("first_snapshot_sha256",proof.get("before_snapshot_sha256"));
+        e.put("second_snapshot_sha256",proof.get("after_snapshot_sha256"));
+        e.put("comparison_sha256",hash(canonicalBytes(proof)));e.put("changed_path_count",((List<?>)proof.get("changed_paths")).size());
+        e.put("complete_census_endpoint_elapsed_ms",receipt.get("complete_census_endpoint_elapsed_ms"));
+        e.put("published_pair_is_current_tree_claimed",false);e.put("search_action_permitted",false);
+        e.put("fresh_action_validation_required",true);e.put("grants_action_authority",false);
+        e.put("query_history_proved",false);e.put("business_completion_verified",false);
+        if(receipt.containsKey("home_sampling"))e.put("sampling_history_sha256",hash(canonicalBytes(receipt.get("home_sampling"))));
+        return Collections.unmodifiableMap(e);
+    }
+    void requireHomeHistoryInstallation(String installedSet){
+        if(homeHistory())need(installedSet!=null&&installedSet.equals(map(receipt,"home_history").get("installed_set_sha256")),
+                "HOME history must retain the current verified installed set");
+    }
+    void requireHomeHistoryTarget(String path){
+        if(homeHistory())need(path!=null&&path.equals(map(map(receipt,"home_history"),"comparison").get("home_flight_target_path")),
+                "HOME history exposes only the original flight entry");
+    }
+    private void requireHomeHistoryPublication(Map<String,Object> e){
+        need(metadataSchema().equals(e.get("schema"))&&"complete_native_ax_ctrip_home_history".equals(e.get("mode"))
+                &&Boolean.TRUE.equals(e.get("historical_home_planning_only"))
+                &&Boolean.FALSE.equals(e.get("published_pair_is_current_tree_claimed")),"HOME history cannot claim a current executable graph");
+        need(canonical(homeHistoryEvidence()).equals(canonical(e.get("home_history"))),"actual complete HOME-history proof differs");
+        Map<String,Object> complete=map(receipt,"second_completed_watermark"),published=map(e,"publication_event_watermark");
+        onlyContent(complete,published);
+        need(Boolean.valueOf(num(published,"events")!=num(complete,"events")).equals(e.get("events_after_complete_census_admitted"))
+                &&"historical_home_planning_only".equals(e.get("post_census_events_use"))
+                &&Boolean.TRUE.equals(e.get("publication_window_matched")),"historical HOME event/window facts missing");
+        long at=num(e,"published_elapsed_ms");
+        need(at>=num(receipt,"sealed_elapsed_ms")&&at<num(receipt,"request_deadline_elapsed_ms")
+                &&num(e,"capture_requested_elapsed_ms")==num(binding,"captured_elapsed_ms"),"original HOME clocks/deadline required");
+    }
     Map<String,Object> inputHistoryEvidence(){
         need(inputHistory(),"explicit empty search-input history required");
         Map<String,Object> proof=map(map(receipt,"input_history"),"comparison"),e=new TreeMap<String,Object>();
@@ -176,6 +224,7 @@ final class ObservationCaptureEvidence {
     }
     void requireHistoricalPublication(Map<String,Object> e){
         requirePublicationRecheck(e);
+        if(homeHistory()){requireHomeHistoryPublication(e);return;}
         if(inputHistory()){requireInputHistoryPublication(e);return;}
         if(!formHistory())return;
         need(metadataSchema().equals(e.get("schema"))&&"complete_native_ax_form_history".equals(e.get("mode"))
@@ -228,20 +277,21 @@ final class ObservationCaptureEvidence {
 
     Map<String,Object> evidence(){
         Map<String,Object> e=new TreeMap<String,Object>();
-        e.put("kind",kind);e.put("receipt_schema",inputHistory()?INPUT_SCHEMA:formHistory()?FORM_SCHEMA:SCHEMA);
+        e.put("kind",kind);e.put("receipt_schema",homeHistory()?HOME_SCHEMA:inputHistory()?INPUT_SCHEMA:formHistory()?FORM_SCHEMA:SCHEMA);
         e.put("receipt_file",binding.get("observation_id")+"-native-ax.json");
         e.put("receipt_sha256",receiptSha256);e.put("receipt_bytes",raw.length);
         e.put("screenshot_present",false);e.put("screen_sha256",null);
         e.put("full_two_censuses",true);e.put("publication_refreshes_capture_age",false);
         if(publicationRecheck!=null)e.put("publication_recheck",publicationRecheck);
+        if(homeHistory()){e.put("historical_home_planning_only",true);e.put("published_pair_is_current_tree_claimed",false);e.put("home_history",homeHistoryEvidence());}
         if(formHistory()){e.put("historical_form_planning_only",true);e.put("published_pair_is_current_tree_claimed",false);e.put("form_history",formHistoryEvidence());}
         if(inputHistory()){e.put("historical_empty_input_planning_only",true);e.put("published_pair_is_current_tree_claimed",false);e.put("input_history",inputHistoryEvidence());}
         e.put("grants_action_authority",false);e.put("business_completion_verified",false);
         return Collections.unmodifiableMap(e);
     }
     private static byte[] validate(Map<String,Object> r,String kind){
-        final boolean form=NATIVE_AX_FORM_HISTORY.equals(kind),input=NATIVE_AX_INPUT_HISTORY.equals(kind),history=form||input;
-        need((input?INPUT_SCHEMA:form?FORM_SCHEMA:SCHEMA).equals(r.get("schema"))&&kind.equals(r.get("kind")),"explicit native AX receipt kind/schema required");
+        final boolean form=NATIVE_AX_FORM_HISTORY.equals(kind),input=NATIVE_AX_INPUT_HISTORY.equals(kind),home=NATIVE_AX_HOME_HISTORY.equals(kind),history=form||input||home;
+        need((home?HOME_SCHEMA:input?INPUT_SCHEMA:form?FORM_SCHEMA:SCHEMA).equals(r.get("schema"))&&kind.equals(r.get("kind")),"explicit native AX receipt kind/schema required");
         need(Boolean.FALSE.equals(r.get("visual_model"))&&Boolean.FALSE.equals(r.get("screenshot_present"))
                 &&Boolean.FALSE.equals(r.get("publication_refreshes_capture_age"))
                 &&Boolean.FALSE.equals(r.get("grants_action_authority"))
@@ -291,7 +341,23 @@ final class ObservationCaptureEvidence {
         Map<String,Object> capture=map(r,"capture_watermark"),before=map(r,"second_start_watermark"),end=map(r,"second_completed_watermark");
         onlyContent(capture,before);onlyContent(before,end);onlyContent(capture,end);
         need(Boolean.TRUE.equals(r.get("complete_census_endpoint_frozen")),"complete AX endpoint watermark required");
-        if(input){
+        if(!home)need(!r.containsKey("home_history")&&!r.containsKey("home_sampling")
+                &&!r.containsKey("historical_home_planning_only"),"another AX kind cannot hide HOME history");
+        if(home){
+            Map<String,Object> h=map(r,"home_history");
+            need(h.keySet().equals(keys("phase installed_set_sha256 provider_version_code provider_base_apk_sha256 comparison"))
+                    &&"ctrip_home".equals(h.get("phase"))&&sha(h.get("installed_set_sha256"))
+                    &&num(h,"provider_version_code")==1779
+                    &&"666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa".equals(h.get("provider_base_apk_sha256")),
+                    "explicit installed Ctrip HOME provider required");
+            Map<String,Object> proof=NativeCtripFormObservation.compareHomeAxCensuses(a,z,b,(String)h.get("installed_set_sha256"));
+            need(canonical(proof).equals(canonical(h.get("comparison"))),"recomputed complete HOME-history proof differs");
+            need(Boolean.TRUE.equals(r.get("historical_home_planning_only"))
+                    &&Boolean.FALSE.equals(r.get("published_pair_is_current_tree_claimed"))
+                    &&!r.containsKey("form_history")&&!r.containsKey("historical_form_planning_only")
+                    &&!r.containsKey("input_history")&&!r.containsKey("historical_empty_input_planning_only"),"HOME history cannot acquire another phase");
+            if(r.containsKey("home_sampling"))validateHomeSampling(r,map(r,"home_sampling"),h);
+        }else if(input){
             Map<String,Object> h=map(r,"input_history");
             need(h.keySet().equals(keys("phase installed_set_sha256 provider_version_code provider_base_apk_sha256 comparison"))
                     &&"search_input".equals(h.get("phase"))&&sha(h.get("installed_set_sha256"))
@@ -319,6 +385,45 @@ final class ObservationCaptureEvidence {
                 &&!Boolean.TRUE.equals(r.get("historical_form_planning_only"))&&!Boolean.TRUE.equals(r.get("historical_empty_input_planning_only")),
                 "ordinary equal AX cannot hide history semantics");
         return canonicalBytes(r); // Reuse these exact UTF-8 bytes; the full byte-limit check remains here.
+    }
+    /** A classified sampling pair retains the real A/B originals. B must be the
+     * exact first census subsequently sealed; no old graph or clock is replaced. */
+    private static void validateHomeSampling(Map<String,Object> r,Map<String,Object> s,Map<String,Object> h){
+        need(s.keySet().equals(keys("schema request_id observation_id first second comparison request_started_elapsed_ms "
+                +"request_deadline_elapsed_ms initial_task_deadline_elapsed_ms sample_ordinals first_accepted_elapsed_ms "
+                +"first_gate_accepted_elapsed_ms first_checkpoint_elapsed_ms second_completed_elapsed_ms second_checkpoint_elapsed_ms "
+                +"sampling_admitted_elapsed_ms first_completed_watermark second_start_watermark second_completed_watermark "
+                +"sampling_only historical_events_reclassified grants_action_authority")),"complete HOME sampling fields required");
+        Map<String,Object> b=map(r,"binding"),a=map(s,"first"),z=map(s,"second");
+        validateCensus(a);validateCensus(z);
+        need("hepta.ctrip-home-ax-sampling.v1".equals(s.get("schema"))&&id(s.get("request_id"))
+                &&b.get("observation_id").equals(s.get("observation_id"))
+                &&Boolean.TRUE.equals(s.get("sampling_only"))&&Boolean.FALSE.equals(s.get("historical_events_reclassified"))
+                &&Boolean.FALSE.equals(s.get("grants_action_authority")),"original HOME sampling context required");
+        need(canonical(z).equals(canonical(r.get("first"))),"sampling must end at the actual original capture census");
+        Map<String,Object> proof=NativeCtripFormObservation.compareHomeAxCensuses(a,z,b,(String)h.get("installed_set_sha256"));
+        need(canonical(proof).equals(canonical(s.get("comparison"))),"recomputed complete HOME sampling proof differs");
+        long start=num(r,"request_started_elapsed_ms"),deadline=num(r,"request_deadline_elapsed_ms");
+        long accepted=num(s,"first_accepted_elapsed_ms"),checkpoint=num(s,"first_checkpoint_elapsed_ms"),
+                gate=num(s,"first_gate_accepted_elapsed_ms"),admitted=num(s,"sampling_admitted_elapsed_ms");
+        need(num(s,"request_started_elapsed_ms")==start&&num(s,"request_deadline_elapsed_ms")==deadline
+                &&deadline<=num(s,"initial_task_deadline_elapsed_ms")&&num(a,"read_started_elapsed_ms")>=start
+                &&num(a,"read_completed_elapsed_ms")>=num(a,"read_started_elapsed_ms")
+                &&num(a,"read_completed_elapsed_ms")<=checkpoint&&checkpoint<=accepted&&gate>=start&&gate<=accepted
+                &&num(z,"read_started_elapsed_ms")>=accepted&&num(z,"read_completed_elapsed_ms")>=num(z,"read_started_elapsed_ms")
+                &&num(z,"read_completed_elapsed_ms")<=num(s,"second_completed_elapsed_ms")
+                &&num(s,"second_completed_elapsed_ms")<=num(s,"second_checkpoint_elapsed_ms")
+                &&num(s,"second_checkpoint_elapsed_ms")<=admitted&&admitted<=num(b,"captured_elapsed_ms")
+                &&admitted-accepted>=ObservationStabilityGate.SAMPLE_GAP_MS
+                &&admitted-start<ObservationStabilityGate.SETTLE_LIMIT_MS&&admitted<deadline,
+                "HOME sampling retains original consecutive clocks and budgets");
+        Object ord=s.get("sample_ordinals");need(ord instanceof List&&((List<?>)ord).size()==2,"two actual sampling ordinals required");
+        Object n0=((List<?>)ord).get(0),n1=((List<?>)ord).get(1);
+        need(n0 instanceof Integer&&n1 instanceof Integer&&((Integer)n0)>0&&((Integer)n1)==((Integer)n0)+1,
+                "consecutive actual sampling reads required");
+        onlyContent(map(s,"first_completed_watermark"),map(s,"second_start_watermark"));
+        onlyContent(map(s,"second_start_watermark"),map(s,"second_completed_watermark"));
+        onlyContent(map(s,"second_completed_watermark"),map(r,"capture_watermark"));
     }
     private static void validateCensus(Map<String,Object> c){
         need(Boolean.TRUE.equals(c.get("complete"))&&Boolean.FALSE.equals(c.get("truncated")),"complete AX census required");

@@ -936,20 +936,25 @@ final class BackgroundSession {
         return fixedIntent(target,payload,attemptId,cancellation,Long.MAX_VALUE);
     }
     JSONObject fixedIntent(org.trillionnium.hepta.background.FixedIntentTarget target,String payload,String attemptId,HeptaAccessibilityService.Cancellation cancellation,long actionDeadline)throws Exception{
+        return fixedIntent(target,payload,null,attemptId,cancellation,actionDeadline);
+    }
+    JSONObject fixedIntent(org.trillionnium.hepta.background.FixedIntentTarget target,String payload,String notesTitle,String attemptId,HeptaAccessibilityService.Cancellation cancellation,long actionDeadline)throws Exception{
         if(profileTarget()!=null)throw new IllegalStateException("profile mode does not grant fixed-intent tools");
         if(target==null||!org.trillionnium.hepta.background.FixedIntentTools.isTool(target.action))throw new IllegalArgumentException("fixed background tool required");
         org.trillionnium.hepta.background.FixedIntentTools.forAction(target.action).validatePayload(payload);
+        org.trillionnium.hepta.background.FixedIntentTools.validateNotesTitle(target.action,notesTitle);
         if(attemptId==null||!attemptId.matches("[0-9a-f]{64}"))throw new IllegalArgumentException("durable attempt binding required");
         requireActive();if(cancellation.isCancelled())throw new IllegalStateException("任务已停止");
         if(!allows(target.packageName))throw new IllegalArgumentException("固定工具目标不在后台范围");
         long deadline=boundedActionDeadline(actionDeadline,4000);
         JSONObject request=request(target.action,target.packageName,deadline)
                 .put("target_uid",target.uid).put("payload",payload).put("attempt_id",attemptId);
+        if(notesTitle!=null)request.put("notes_title",notesTitle);
         JSONObject response=exchangeForSession(request,4500,cancellation);
         accept(response,true);requireActive();
         if(!target.action.equals(response.getString("operation"))||!response.getBoolean("dispatched"))throw new IOException("固定工具回执未确认派发");
         JSONObject proof=response.getJSONObject("fixed_intent"),installed=proof.getJSONObject("target");
-        if(!"hepta.background-fixed-intent.v1".equals(proof.getString("schema"))||!request.getString("request_id").equals(proof.getString("request_id"))
+        if(!(notesTitle==null?"hepta.background-fixed-intent.v1":org.trillionnium.hepta.background.FixedIntentTools.NAMED_BACKGROUND_SCHEMA).equals(proof.getString("schema"))||!request.getString("request_id").equals(proof.getString("request_id"))
                 ||!generation.equals(proof.getString("generation"))||displayId()!=strictInt(proof,"display_id")
                 ||!target.action.equals(proof.getString("action"))||!attemptId.equals(proof.getString("attempt_id"))
                 ||!org.trillionnium.hepta.background.FixedIntentTarget.payloadSha256(payload).equals(proof.getString("payload_sha256"))
@@ -961,10 +966,19 @@ final class BackgroundSession {
                 ||!installed.getBoolean("declared_intent_filter_matched")||!installed.getBoolean("ordinary_caller_permission_checked")
                 ||strictInt(proof,"ordinary_caller_uid")!=android.os.Process.myUid()||!proof.getBoolean("attempt_consumed"))
             throw new IOException("固定工具回执与本次动作/目标不匹配");
+        requireFixedNotesTitleReceipt(proof,notesTitle);
         String mime=org.trillionnium.hepta.background.FixedIntentTools.forAction(target.action).mimeType;
         if(!(mime==null?JSONObject.NULL.equals(proof.get("resolved_type")):mime.equals(proof.get("resolved_type"))))
             throw new IOException("固定工具回执 MIME 不匹配");
         return response;
+    }
+    private static void requireFixedNotesTitleReceipt(JSONObject proof,String title)throws Exception{
+        if(title==null){
+            if(proof.has("notes_title_sha256")||proof.has("notes_title_extra_name"))
+                throw new IOException("UNREQUESTED_NOTES_TITLE_RECEIPT");
+        }else if(!org.trillionnium.hepta.background.FixedIntentTools.NOTES_TITLE_EXTRA.equals(proof.get("notes_title_extra_name"))
+                ||!org.trillionnium.hepta.background.FixedIntentTarget.payloadSha256(title).equals(proof.get("notes_title_sha256")))
+            throw new IOException("NOTES_TITLE_RECEIPT_CHANGED");
     }
     org.trillionnium.hepta.background.ProfileNotesTarget inspectProfileNotes()throws Exception{
         org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(profileTarget());
@@ -981,10 +995,15 @@ final class BackgroundSession {
     /** Requires the actual fresh proof obtained by ActionWork immediately before its effect. */
     JSONObject managedNotesIntent(org.trillionnium.hepta.background.FixedIntentTarget target,String payload,String attemptId,
             WindowOwnership current,HeptaAccessibilityService.Cancellation cancel,long actionDeadline)throws Exception{
+        return managedNotesIntent(target,payload,null,attemptId,current,cancel,actionDeadline);
+    }
+    JSONObject managedNotesIntent(org.trillionnium.hepta.background.FixedIntentTarget target,String payload,String notesTitle,String attemptId,
+            WindowOwnership current,HeptaAccessibilityService.Cancellation cancel,long actionDeadline)throws Exception{
         if(target==null||target.profileNotes==null||!target.profileNotes.target.same(profileTarget())||publicOwnGroupScope==null
                 ||!"notes.create".equals(target.action)||attemptId==null||!attemptId.matches("[0-9a-f]{64}"))
             throw new IOException("PROFILE_NOTES_TYPED_ATTEMPT_REQUIRED");
         org.trillionnium.hepta.background.FixedIntentTools.forAction("notes.create").validatePayload(payload);
+        org.trillionnium.hepta.background.FixedIntentTools.validateNotesTitle("notes.create",notesTitle);
         if(current==null)throw new IOException("PROFILE_NOTES_FRESH_OWNED_WINDOW_REQUIRED");
         requireProfileWindow(current,current.windowId,current.taskId,SystemClock.elapsedRealtime());
         if(cancel==null||cancel.isCancelled())throw new IOException("PROFILE_NOTES_ATTEMPT_RETIRED");
@@ -992,18 +1011,20 @@ final class BackgroundSession {
         JSONObject request=request("profile_notes_create",target.packageName,deadline)
                 .put("window_id",current.windowId).put("task_id",current.taskId).put("target_uid",target.uid)
                 .put("payload",payload).put("attempt_id",attemptId).put("notes_component_sha256",target.profileNotes.sha256);
+        if(notesTitle!=null)request.put("notes_title",notesTitle);
         JSONObject response=exchangeForSession(request,4500,cancel);accept(response,true);requireActive();
         if(!response.getBoolean("dispatched")||!"profile_notes_create".equals(response.getString("operation")))
             throw new IOException("PROFILE_NOTES_DISPATCH_NOT_CONFIRMED");
         JSONObject proof=response.getJSONObject("fixed_intent"),actual=proof.getJSONObject("target"),same=proof.getJSONObject("same_leaf");
         WindowOwnership before=WindowOwnership.fromWire(proof.getString("owned_window_before_wire"),profileTarget());
         if(!NativeAppEvidence.sameProfileOwner(current,before)||before.windowId!=current.windowId
-                ||!"hepta.profile-notes-fixed-intent.v1".equals(proof.getString("schema"))
+                ||!(notesTitle==null?"hepta.profile-notes-fixed-intent.v1":org.trillionnium.hepta.background.FixedIntentTools.NAMED_PROFILE_SCHEMA).equals(proof.getString("schema"))
                 ||!request.getString("request_id").equals(proof.getString("request_id"))||!generation.equals(proof.getString("generation"))
                 ||strictInt(proof,"display_id")!=displayId||!"notes.create".equals(proof.getString("action"))
                 ||!attemptId.equals(proof.getString("attempt_id"))||!org.trillionnium.hepta.background.FixedIntentTarget.payloadSha256(payload).equals(proof.getString("payload_sha256"))
                 ||!"text/plain".equals(proof.getString("resolved_type"))||!Boolean.TRUE.equals(proof.get("attempt_consumed"))
                 ||!Boolean.FALSE.equals(proof.get("saved_note_verified")))throw new IOException("PROFILE_NOTES_ORIGINAL_ATTEMPT_CHANGED");
+        requireFixedNotesTitleReceipt(proof,notesTitle);
         requireProfileFields(actual,"source","action","package","component","target_uid","app_label","exported","activity_enabled",
                 "application_enabled","declared_intent_filter_matched","required_permission","ordinary_caller_permission_checked","profile_notes_component","privileged_target_user_readback");
         if(!"installed_target_user_package_manager".equals(actual.getString("source"))||!"notes.create".equals(actual.getString("action"))

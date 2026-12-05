@@ -24,7 +24,8 @@ public final class TaskCompletionGate {
     private static final Pattern NOTE_QUOTED=Pattern.compile("^\\s*(?:请)?"+NOTE_PREFIX+"正文为[：:]?[“]([^“”\\r\\n]+)[”][，, ]*"+NOTE_TAIL+NOTE_LIMITS+"\\s*$");
     public static final class Contract {
         public final String kind,ownerSha256,contractSha256,body,bodySha256,recognition;
-        public final int bodyStartUtf16,bodyEndUtf16;
+        public final String title,titleSha256;
+        public final int bodyStartUtf16,bodyEndUtf16,titleStartUtf16,titleEndUtf16;
         /** The exact selection-owned goal, never reparsed from model or screen text. */
         public final NativeAppGoal nativeGoal;
         public final String executionTargetSha256;
@@ -35,7 +36,15 @@ public final class TaskCompletionGate {
             this(owner,kind,body,recognition,start,end,null);
         }
         private Contract(String owner,String kind,String body,String recognition,int start,int end,BackgroundTaskTarget target){
+            this(owner,kind,body,recognition,start,end,target,null,-1,-1);
+        }
+        private Contract(String owner,String kind,String body,String recognition,int start,int end,BackgroundTaskTarget target,
+                         String exactTitle,int titleStart,int titleEnd){
             this.kind=kind;this.body=body;this.recognition=recognition;ownerSha256=hash(owner);
+            title=exactTitle;titleStartUtf16=titleStart;titleEndUtf16=titleEnd;
+            titleSha256=title==null?null:hash(title);
+            if(title!=null)require(NOTES.equals(kind)&&titleStart>=0&&titleEnd>titleStart&&titleEnd<=owner.length()
+                    &&title.equals(owner.substring(titleStart,titleEnd)),"exact immutable title source span required");
             nativeGoal=target==null?null:target.nativeGoal;
             executionTargetSha256=target==null?null:target.targetSha256;
             if(target!=null){
@@ -46,7 +55,8 @@ public final class TaskCompletionGate {
             bodyStartUtf16=start;bodyEndUtf16=end;
             bodySha256=body==null?null:hash(body);
             contractSha256=hash(SCHEMA+"\n"+ownerSha256+"\n"+kind+"\n"+(bodySha256==null?"":bodySha256)+"\n"+recognition
-                    +(target==null?"":"\n"+target.targetSha256+"\n"+(nativeGoal==null?"":nativeGoal.contractSha256)));
+                    +(target==null?"":"\n"+target.targetSha256+"\n"+(nativeGoal==null?"":nativeGoal.contractSha256))
+                    +(title==null?"":"\nnotes_title_body.v1\n"+titleSha256+"\n"+titleStartUtf16+":"+titleEndUtf16));
         }
         public static Contract parse(String owner,TaskAuthorization authorization){
             if(authorization==null)throw new IllegalArgumentException("owner authorization required");
@@ -63,7 +73,7 @@ public final class TaskCompletionGate {
             NotesOwnerIntent.Result note=NotesOwnerIntent.parse(owner);
             if(note.supported&&note.saveAndReopenRequested&&!note.draftOnly)
                 return new Contract(owner,NOTES,note.body,NotesOwnerIntent.SCHEMA+"/"+note.recognition,
-                        note.bodyStartUtf16,note.bodyEndUtf16);
+                        note.bodyStartUtf16,note.bodyEndUtf16,null,note.title,note.titleStartUtf16,note.titleEndUtf16);
             org.trillionnium.hepta.local.web.WebFlightGoal flight=org.trillionnium.hepta.local.web.WebFlightGoal.parse(owner);
             if(flight!=null)return new Contract(owner,WEB,null,flight.naturalReadOnlyIntent?
                     "natural_csair_flight_owner.v1":"official_csair_flight_owner.v1");
@@ -92,6 +102,11 @@ public final class TaskCompletionGate {
             o.put("expected_body_sha256",bodySha256);o.put("source","immutable_owner_contract");
             if(bodyStartUtf16>=0){o.put("body_source_start_utf16",bodyStartUtf16);o.put("body_source_end_utf16",bodyEndUtf16);
                 o.put("note_persistence_verification_policy","save_list_reopen");o.put("body_rewritten",false);}
+            if(title!=null){
+                o.put("expected_title_sha256",titleSha256);o.put("title_source_start_utf16",titleStartUtf16);
+                o.put("title_source_end_utf16",titleEndUtf16);o.put("title_rewritten",false);
+                o.put("separate_title_and_body_required",true);
+            }
             if(executionTargetSha256!=null){
                 o.put("execution_target_sha256",executionTargetSha256);o.put("route",BackgroundTaskTarget.NATIVE_APP);
                 o.put("native_app_goal",nativeGoal==null?null:nativeGoal.evidence());
@@ -110,6 +125,7 @@ public final class TaskCompletionGate {
     private NotesCompletionEvidence.Installed installed;
     private org.trillionnium.hepta.background.WindowOwnership notesProfileAnchor;
     private boolean domainBound,identityInvalid,launchProved,editorObserved,listObserved,reopened,webDispatched,priorVisibleBodyCollision;
+    private boolean titleObserved;
     private int displayId=-1,rejectedSuccess;private String generation,identityFailure,editorObservationId;
     private final List<Map<String,Object>> proofs=new ArrayList<Map<String,Object>>();
     private final List<Map<String,Object>> claims=new ArrayList<Map<String,Object>>();
@@ -447,16 +463,20 @@ public final class TaskCompletionGate {
             editorObserved=true;editorObservationId=frame.observationId;
             proofs.add(proof("editor_body_observed",0,null,frame,frame));
         }
+        if(contract.title!=null&&!titleObserved&&titleMatches(frame)){
+            titleObserved=true;Map<String,Object> p=proof("editor_title_and_body_observed",0,null,frame,frame);
+            p.put("title_evidence",NotesTitleEvidence.editor(frame,contract.body,contract.title,installed).evidence());proofs.add(p);
+        }
         // Saving may become observable after an app switch or a later reobserve.
         // The current complete list is evidence; no particular navigation API or
         // accepted action is itself a save acknowledgement. Prior task-bound
         // create/body proof and the later model click/reopened body remain required.
-        if(editorObserved&&!listObserved){
-            NotesCompletionEvidence.ListEvidence list=NotesCompletionEvidence.list(frame,contract.body);
-            if(list.matched){
+        if(editorObserved&&!listObserved&&(contract.title==null||titleObserved)){
+            NotesCompletionEvidence.ListEvidence list=list(frame);
+            if(listMatches(frame,list)){
                 listObserved=true;Map<String,Object> p=proof("post_create_observed_list",0,null,null,frame);
                 p.put("editor_observation_id",editorObservationId);p.put("list_body_evidence",list.evidence());
-                proofs.add(p);
+                addTitleListProof(p,frame);proofs.add(p);
             }
         }
     }
@@ -476,35 +496,53 @@ public final class TaskCompletionGate {
         }
         if(!NOTES.equals(contract.kind)){observed(after);return;}
         NotesCompletionEvidence.BodyEvidence beforeBody=body(before),afterBody=body(after);
-        NotesCompletionEvidence.ListEvidence beforeList=NotesCompletionEvidence.list(before,contract.body),afterList=NotesCompletionEvidence.list(after,contract.body);
-        // A pre-existing full body in the actual before editor/list cannot prove
-        // that the new draft, rather than an old identical item, was persisted.
-        // The nonunique result comes only after the provider has validated the
-        // real list scope and found multiple complete executable body matches.
-        boolean beforeListBody=beforeList.matched||"complete_body_list_item_is_not_unique".equals(beforeList.missing);
+        NotesCompletionEvidence.ListEvidence beforeList=list(before),afterList=list(after);
+        NotesCompletionEvidence.ListEvidence beforeBodyList=NotesCompletionEvidence.list(before,contract.body);
+        NotesCompletionEvidence.NamedListEvidence beforeNamed=contract.title==null?null
+                :NotesCompletionEvidence.namedList(before,contract.body,contract.title,installed);
+        // A prior body remains a collision unless every visible matching-body
+        // list row has a complete, same-item title that differs from OWNER.
+        // Named rows with an incomplete body/title binding remain unresolved.
+        // Editor collisions and the original unnamed contract stay unchanged.
+        boolean beforeListBody=beforeBodyList.matched||"complete_body_list_item_is_not_unique".equals(beforeBodyList.missing)
+                ||beforeNamed!=null&&beforeNamed.bodyCandidates>0;
+        boolean distinctTitles=beforeListBody&&beforeNamed!=null&&beforeNamed.differentKnownTitlesOnly();
+        boolean unresolvedPriorBody=beforeBody.matched||beforeListBody&&!distinctTitles;
         if("notes.create".equals(action.action)&&contract.body.equals(action.text)&&!launchProved
-                &&fixedMatches(action,run,before,fixed,true)&&(beforeBody.matched||beforeListBody)){
+                &&fixedMatches(action,run,before,fixed,true)&&unresolvedPriorBody){
             priorVisibleBodyCollision=true;Map<String,Object> p=proof("prior_visible_body_collision",step,run,before,after);
-            p.put("before_editor_body_matched",beforeBody.matched);p.put("before_list_body_evidence",beforeList.evidence());
+            p.put("before_editor_body_matched",beforeBody.matched);p.put("before_list_body_evidence",beforeBodyList.evidence());
+            if(beforeNamed!=null)p.put("before_named_list_evidence",beforeNamed.evidence());
             p.put("unobserved_prior_notes_known",false);proofs.add(p);
         }
         if("notes.create".equals(action.action)&&contract.body.equals(action.text)&&!launchProved
-                &&fixedMatches(action,run,before,fixed,true)&&!beforeBody.matched&&!beforeListBody&&!priorVisibleBodyCollision){
+                &&fixedMatches(action,run,before,fixed,true)&&!unresolvedPriorBody&&!priorVisibleBodyCollision){
+            if(distinctTitles){
+                Map<String,Object> distinct=proof("prior_same_body_items_have_other_titles",step,run,before,after);
+                distinct.put("before_list_body_evidence",beforeBodyList.evidence());
+                distinct.put("before_named_list_evidence",beforeNamed.evidence());
+                distinct.put("unobserved_prior_notes_known",false);proofs.add(distinct);
+            }
             launchProved=true;Map<String,Object> p=proof("model_bound_notes_launch",step,run,before,after);
-            p.put("attempt_id",fixed.get("attempt_id"));p.put("payload_sha256",contract.bodySha256);proofs.add(p);
+            p.put("attempt_id",fixed.get("attempt_id"));p.put("payload_sha256",contract.bodySha256);
+            if(contract.title!=null){p.put("notes_title_sha256",contract.titleSha256);p.put("notes_title_extra_name",org.trillionnium.hepta.background.FixedIntentTools.NOTES_TITLE_EXTRA);}
+            proofs.add(p);
             parentCreateStep=step;parentCreateRun=run;parentCreateAttempt=(String)fixed.get("attempt_id");
             preCreateRows=NotesCompletionEvidence.orderedSummaryDigests(before);preCreateWindow=before.windowId;
             parentCreateBefore=before.observationId;parentCreateAfter=after.observationId;parentCreateActionOrdinal=actionOrdinal;parentCreateAfterSourceSha=webFrameSha(after);
         }else if(editorObserved&&!listObserved&&("back".equals(action.action)||"click".equals(action.action))
-                &&NotesCompletionEvidence.NOTES.equals(action.packageName)&&beforeBody.matched&&afterList.matched){
+                &&NotesCompletionEvidence.NOTES.equals(action.packageName)&&beforeBody.matched&&titleMatches(before)
+                &&listMatches(after,afterList)){
             listObserved=true;Map<String,Object> p=proof("editor_to_observed_list",step,run,before,after);
-            p.put("list_body_evidence",afterList.evidence());proofs.add(p);
+            p.put("list_body_evidence",afterList.evidence());addTitleListProof(p,after);proofs.add(p);
         }else if(listObserved&&!reopened&&"click".equals(action.action)&&NotesCompletionEvidence.NOTES.equals(action.packageName)
-                &&beforeList.matched&&Objects.equals(beforeList.item.nodeId,action.nodeId)
-                &&Objects.equals(beforeList.item.label,action.nodeLabel)&&afterBody.matched){
+                &&listMatches(before,beforeList)&&Objects.equals(beforeList.item.nodeId,action.nodeId)
+                &&Objects.equals(beforeList.item.label,action.nodeLabel)&&afterBody.matched&&titleMatches(after)){
             reopened=true;reopenActor="model";Map<String,Object> p=proof("same_observed_list_item_reopened",step,run,before,after);
             p.put("node_id",action.nodeId);p.put("node_label",action.nodeLabel);p.put("body_raw_exact",afterBody.rawExact);
-            p.put("list_body_evidence",beforeList.evidence());proofs.add(p);
+            p.put("list_body_evidence",beforeList.evidence());addTitleListProof(p,before);
+            if(contract.title!=null)p.put("reopened_title_evidence",NotesTitleEvidence.editor(after,contract.body,contract.title,installed).evidence());
+            proofs.add(p);
         }
         observed(after);
     }
@@ -512,7 +550,14 @@ public final class TaskCompletionGate {
      * unknown goals and insufficient primitive permissions retain draft behavior. */
     public boolean notesCreateWorkflowRequested(TaskAuthorization.Frame frame){
         return frame!=null&&frame.authorization==authorization&&taskId.equals(frame.taskId)
-                &&NOTES.equals(contract.kind)&&contract.body!=null&&contract.body.length()<95
+                &&NOTES.equals(contract.kind)&&contract.title==null&&contract.body!=null&&contract.body.length()<95
+                &&frame.allows("notes.create")&&frame.allows("back")&&frame.allows("click");
+    }
+    /** Same model-selected create tool, with a separately owner-bound title.
+     * Saved-list/reopen actions remain model decisions for this named contract. */
+    public boolean notesNamedCreateRequested(TaskAuthorization.Frame frame){
+        return frame!=null&&frame.authorization==authorization&&taskId.equals(frame.taskId)
+                &&NOTES.equals(contract.kind)&&contract.title!=null&&contract.body!=null
                 &&frame.allows("notes.create")&&frame.allows("back")&&frame.allows("click");
     }
     public NotesCreateWorkflow.Grant notesCreateWorkflow(int step,String run,ActionDecision parent,
@@ -656,21 +701,25 @@ public final class TaskCompletionGate {
                 &&webDomain.generation.equals(current.backgroundGeneration)&&webDomain.displayId==current.displayId
                 &&webDomain.windowId==current.windowId&&webDomain.resultReady();
         return NOTES.equals(contract.kind)&&domainBound&&!identityInvalid&&installed!=null
-                &&launchProved&&editorObserved&&listObserved&&reopened&&sameDomain(current)&&body(current).matched;
+                &&launchProved&&editorObserved&&listObserved&&reopened&&sameDomain(current)&&body(current).matched
+                &&(contract.title==null||titleObserved)&&titleMatches(current);
     }
     /** Read-only existing evidence for an execution restriction. This grants no action
      * and does not alter any completion transition or provider predicate. */
     public static final class NotesPhase {
-        public final boolean domainValid,launchProved,editorObserved,listObserved,reopened,currentBody;
-        public final String currentListItem;
+        public final boolean domainValid,launchProved,editorObserved,listObserved,reopened,currentBody,currentTitle,namedTitleIntentSupported;
+        public final int installedUid;
+        public final String currentListItem,currentTitleHeader;
         private NotesCreateWorkflow.Grant opaqueChild;
         boolean opaqueExit(NotesCompletionEvidence.Frame f){return opaqueChild!=null&&opaqueChild.opaqueExitPhase(f);}
         boolean opaqueReopen(NotesCompletionEvidence.Frame f){return opaqueChild!=null&&opaqueChild.opaqueReopenPhase(f);}
         boolean ownsOpaqueChild(ActionDecision action){return opaqueChild!=null&&opaqueChild.ownsChild(action);}
         private NotesPhase(boolean valid,boolean launch,boolean editor,boolean list,boolean reopened,
-                           boolean currentBody,String item){
+                           boolean currentBody,String item,boolean currentTitle,String titleHeader,boolean namedTitleIntentSupported,int installedUid){
             domainValid=valid;launchProved=launch;editorObserved=editor;listObserved=list;
             this.reopened=reopened;this.currentBody=currentBody;currentListItem=item;
+            this.currentTitle=currentTitle;currentTitleHeader=titleHeader;
+            this.namedTitleIntentSupported=namedTitleIntentSupported;this.installedUid=installedUid;
         }
         /** Current provider facts, independent of the cumulative task phase. */
         public String currentSurface(){
@@ -682,9 +731,13 @@ public final class TaskCompletionGate {
     }
     public NotesPhase notesPhase(NotesCompletionEvidence.Frame current){
         boolean valid=NOTES.equals(contract.kind)&&domainBound&&!identityInvalid&&installed!=null&&sameDomain(current);
-        NotesCompletionEvidence.ListEvidence list=valid?NotesCompletionEvidence.list(current,contract.body):null;
+        NotesCompletionEvidence.ListEvidence list=valid?list(current):null;
+        NotesTitleEvidence.Result title=valid&&contract.title!=null
+                ?NotesTitleEvidence.editor(current,contract.body,contract.title,installed):null;
         NotesPhase phase=new NotesPhase(valid,launchProved,editorObserved,listObserved,reopened,
-                valid&&body(current).matched,list!=null&&list.matched?list.item.nodeId:null);
+                valid&&body(current).matched,list!=null&&listMatches(current,list)?list.item.nodeId:null,
+                valid&&(contract.title==null||title!=null&&title.matched),title!=null&&title.available?title.nodeId:null,
+                valid&&NotesTitleEvidence.knownInstalled(installed),valid?installed.uid:-1);
         if(valid&&workflowGrant!=null&&workflowGrant.opaque())phase.opaqueChild=workflowGrant;
         return phase;
     }
@@ -704,6 +757,10 @@ public final class TaskCompletionGate {
             NotesPhase facts=notesPhase(current);
             o.put("current_surface",facts.currentSurface());o.put("current_list_item_node_id",facts.currentListItem);
             o.put("current_editor_body_matched",facts.currentBody);
+            if(contract.title!=null){
+                o.put("expected_title_sha256",contract.titleSha256);o.put("editor_title_observed",titleObserved);
+                o.put("current_editor_title_matched",facts.currentTitle);
+            }
         }else if(contract.nativeGoal!=null){
             o.put("native_app",nativeSession==null?Collections.singletonMap("missing","native_provider_session_unavailable"):nativeSession.promptEvidence());
         }else if(WEB.equals(contract.kind)){
@@ -726,8 +783,16 @@ public final class TaskCompletionGate {
             result.put("completion_gate_accepted",verified(current));o.put("public_web_result",result);
         }
         if(NOTES.equals(contract.kind)){NotesCompletionEvidence.BodyEvidence v=body(current);o.put("current_editor_raw_exact",v.rawExact);o.put("current_body_evidence",bodyEvidence(v));
-            NotesCompletionEvidence.ListEvidence list=NotesCompletionEvidence.list(current,contract.body);o.put("current_list_match",list.matched);o.put("current_list_missing",list.missing);
-            o.put("current_list_evidence",list.evidence());}
+            NotesCompletionEvidence.ListEvidence list=list(current);o.put("current_list_match",listMatches(current,list));o.put("current_list_missing",list.missing);
+            o.put("current_list_evidence",list.evidence());
+            if(contract.title!=null){
+                o.put("current_named_list_evidence",NotesCompletionEvidence.namedList(current,contract.body,contract.title,installed).evidence());
+                o.put("current_title_evidence",NotesTitleEvidence.editor(current,contract.body,contract.title,installed).evidence());
+                NotesTitleEvidence.Result titleList=NotesTitleEvidence.list(current,contract.body,contract.title,installed);
+                o.put("current_list_title_evidence",titleList.evidence());
+                if(list.matched&&!titleList.matched)o.put("current_list_missing",titleList.missing);
+            }
+        }
         return o;
     }
     public String completionSummary(){
@@ -747,11 +812,14 @@ public final class TaskCompletionGate {
             }
             return "已核对小米官网的 "+value.get("model_raw")+" 页面展示价：人民币 "+value.get("amount_decimal")+" 元。";
         }
+        if(NOTES.equals(contract.kind)&&contract.title!=null)return "已保存并重新打开这条笔记，标题和正文均与指令一致。";
         return "已核验本次正文进入笔记编辑器、返回列表并点击同一可访问正文条目重新打开；列表视觉裁切与存储原始字节未核验。";
     }
     public String incompleteSummary(){
         if(contract.nativeGoal!=null)return "原生应用查询尚未通过本次任务的目标字段、实际模型操作链与当前页面核验，未确认完成。";
-        if(NOTES.equals(contract.kind))return "未完成验证：缺少本次笔记保存、列表或同一条目重新打开的完整证据。";
+        if(NOTES.equals(contract.kind))return contract.title==null
+                ?"未完成验证：缺少本次笔记保存、列表或同一条目重新打开的完整证据。"
+                :"未完成验证：本次笔记的标题、正文、保存或同一条目重新打开证据不完整。";
         if("official_mi_product_owner.v1".equals(contract.recognition))return "尚未取得同一商品详情页、公开价和原生模型导航的完整证据，商品查询未验证完成。";
         if(WEB.equals(contract.kind))return webDispatched||webDomain!=null&&webDomain.queryDispatched()?"已发起网页查询，但尚无实际结果证明，任务部分完成。":"未确认网页查询及结果，任务未验证完成。";
         return "模型提出结束，但本次目标没有可用的完成验证，任务部分完成；请核对实际状态。";
@@ -767,6 +835,11 @@ public final class TaskCompletionGate {
             if(!listObserved)out.add("save_then_real_list_with_unique_body_item_missing");
             if(!reopened)out.add("model_click_same_list_item_then_reopened_body_missing");
             if(!body(current).matched)out.add("current_editor_body_missing");
+            if(contract.title!=null){
+                if(!titleObserved)out.add("actual_editor_title_and_body_missing");
+                if(!titleMatches(current))out.add("current_editor_title_missing");
+                if(!listObserved)out.add("saved_list_same_item_title_and_body_missing");
+            }
         }else if(WEB.equals(contract.kind)){
             if("official_mi_product_owner.v1".equals(contract.recognition)){
                 if(webDomain==null)out.add("current_bound_product_page_missing");
@@ -790,6 +863,21 @@ public final class TaskCompletionGate {
         o.put("match_rule",value.matchRule);o.put("missing",value.missing);return o;
     }
     private NotesCompletionEvidence.BodyEvidence body(NotesCompletionEvidence.Frame frame){return NotesCompletionEvidence.editor(frame,contract.body,installed);}
+    private NotesCompletionEvidence.ListEvidence list(NotesCompletionEvidence.Frame frame){
+        return contract.title==null?NotesCompletionEvidence.list(frame,contract.body)
+                :NotesCompletionEvidence.namedList(frame,contract.body,contract.title,installed).list;
+    }
+    private boolean titleMatches(NotesCompletionEvidence.Frame frame){
+        return contract.title==null||NotesTitleEvidence.editor(frame,contract.body,contract.title,installed).matched;
+    }
+    private boolean listMatches(NotesCompletionEvidence.Frame frame,NotesCompletionEvidence.ListEvidence list){
+        return list!=null&&list.matched&&(contract.title==null
+                ||NotesTitleEvidence.list(frame,contract.body,contract.title,installed).matched);
+    }
+    private void addTitleListProof(Map<String,Object> proof,NotesCompletionEvidence.Frame frame){
+        if(contract.title!=null)proof.put("list_title_evidence",
+                NotesTitleEvidence.list(frame,contract.body,contract.title,installed).evidence());
+    }
     private boolean sameDomain(NotesCompletionEvidence.Frame frame){
         return domainShape(frame)&&domainBound&&frame.displayId==displayId&&Objects.equals(frame.backgroundGeneration,generation)
                 &&(!NOTES.equals(contract.kind)||installed==null||(NotesCompletionEvidence.domain(frame,installed)
@@ -800,7 +888,10 @@ public final class TaskCompletionGate {
                 &&(frame.displayId==0?frame.backgroundGeneration==null:frame.backgroundGeneration!=null&&frame.backgroundGeneration.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"));
     }
     @SuppressWarnings("unchecked") private boolean fixedMatches(ActionDecision action,String run,NotesCompletionEvidence.Frame before,Map<String,Object> fixed,boolean note){
-        if(fixed==null||!"hepta.fixed-intent-result.v1".equals(fixed.get("schema"))||!taskId.equals(fixed.get("task_id"))
+        String title=note?contract.title:null;
+        String expectedSchema=title==null?"hepta.fixed-intent-result.v1":org.trillionnium.hepta.background.FixedIntentTools.NAMED_RESULT_SCHEMA;
+        if(fixed==null||!expectedSchema.equals(fixed.get("schema"))
+                ||!org.trillionnium.hepta.background.FixedIntentTools.titleEvidenceMatches(fixed,title)||!taskId.equals(fixed.get("task_id"))
                 ||!run.equals(fixed.get("model_run_id"))||!before.observationId.equals(fixed.get("observation_id"))
                 ||!before.packageName.equals(fixed.get("source_package"))||!number(fixed.get("source_window_id"),before.windowId)
                 ||!number(fixed.get("display_id"),before.displayId)||!Objects.equals(before.backgroundGeneration,fixed.get("background_generation"))
@@ -810,7 +901,8 @@ public final class TaskCompletionGate {
         String payload=note?action.text:action.query;if(payload==null||!hash(payload).equals(fixed.get("payload_sha256")))return false;
         Object ordinal=fixed.get("attempt_ordinal");
         if(!(ordinal instanceof Number)||((Number)ordinal).intValue()<1||((Number)ordinal).intValue()>2
-                ||!hash(taskId+"|"+((Number)ordinal).intValue()+"|"+action.action+"|"+hash(payload)).equals(fixed.get("attempt_id")))return false;
+                ||!hash(taskId+"|"+((Number)ordinal).intValue()+"|"+action.action+"|"+hash(payload)
+                    +(title==null?"":"|notes_title|"+contract.titleSha256)).equals(fixed.get("attempt_id")))return false;
         Object t=fixed.get("target");if(!(t instanceof Map))return false;Map<String,Object> target=(Map<String,Object>)t;
         org.trillionnium.hepta.background.FixedIntentTools.Profile profile=org.trillionnium.hepta.background.FixedIntentTools.forAction(action.action);
         if(profile==null||!profile.packageName.equals(action.packageName)||!profile.packageName.equals(target.get("package"))
@@ -841,7 +933,8 @@ public final class TaskCompletionGate {
         Object proofRaw=broker.get("fixed_intent");if(!(proofRaw instanceof Map))return false;
         Map<String,Object> proof=(Map<String,Object>)proofRaw;Object sameRaw=proof.get("same_leaf");if(!(sameRaw instanceof Map))return false;
         Map<String,Object> same=(Map<String,Object>)sameRaw;
-        return "hepta.profile-notes-fixed-intent.v1".equals(proof.get("schema"))&&"notes.create".equals(proof.get("action"))
+        return (contract.title==null?"hepta.profile-notes-fixed-intent.v1":org.trillionnium.hepta.background.FixedIntentTools.NAMED_PROFILE_SCHEMA).equals(proof.get("schema"))
+                &&org.trillionnium.hepta.background.FixedIntentTools.titleEvidenceMatches(proof,contract.title)&&"notes.create".equals(proof.get("action"))
                 &&Objects.equals(proof.get("attempt_id"),fixed.get("attempt_id"))&&Objects.equals(proof.get("payload_sha256"),fixed.get("payload_sha256"))
                 &&Objects.equals(proof.get("target"),target)&&Objects.equals(proof.get("generation"),generation)
                 &&number(proof.get("display_id"),displayId)&&Boolean.TRUE.equals(proof.get("attempt_consumed"))
