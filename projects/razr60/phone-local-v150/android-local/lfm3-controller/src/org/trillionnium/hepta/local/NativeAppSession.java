@@ -1126,7 +1126,7 @@ final class NativeAppSession {
         }
         if(f.pixelNativeCensus!=null){
             Map<?,?> receipt=f.pixelNativeCensus.completeReceipt(),bound=(Map<?,?>)receipt.get("binding");
-            need((NativeXiaomiDetailScroll.ownerRequested(goal)||goal.ctripCityProbeRequested())&&goal.contractSha256.equals(bound.get("native_goal_sha256"))
+            need((goal.xiaomiVisualNavigationRequested()||goal.ctripCityProbeRequested())&&goal.contractSha256.equals(bound.get("native_goal_sha256"))
                     &&installed.apkSetSha256.equals(receipt.get("installed_set_sha256")),
                     "pixel product companion must retain this original goal and actual installation");
         }

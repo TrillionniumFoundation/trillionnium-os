@@ -73,7 +73,7 @@ final class BackgroundAutoTargetPreferences {
             if(ModelProfile.GUI_OWL_4B.id.equals(modelProfile))return "GUI-Owl 4B · 语言 NPU + 图像 GPU";
             if(ModelProfile.GEMMA4_E2B_VL.id.equals(modelProfile))return "Gemma 4 E2B · 图像工具 · NPU + GPU（携程只读机票，实验）";
             if(ModelProfile.LFM3_VL_2B.id.equals(modelProfile))return xiaomiVisualToolsPreference(choice.profileTarget)
-                    ?"LFM3-VL 2B · 图像工具 · NPU + GPU（小米限定采集）"
+                    ?"LFM3-VL 2B · 图像工具 · NPU + GPU（小米查价 / 预览导航）"
                     :"LFM3-VL 2B · 图像工具 · NPU + GPU（携程只读机票）";
             if(ModelProfile.MOBI047_35B.id.equals(modelProfile))return "MiniCPM-V 4.7 35B-A3B · 专家流式 NPU（实验）";
             if(ModelProfile.QWEN35_4B.id.equals(modelProfile))return "Qwen3.5 4B · NPU（实验）";
@@ -131,8 +131,8 @@ final class BackgroundAutoTargetPreferences {
         need(context.getPackageManager().getLaunchIntentForPackage(NOTES)!=null,"未找到个人空间的备忘录");
         return new Entry(BackgroundUiPreferences.capture(context,selected,NOTES,selected),PERSONAL,ModelProfile.LFM3.id,"npu");
     }
-    /** A saved preference is not owner authorization. The Controller retains the
-     * separate exact preview_open_sku owner, target, purpose and tool checks. */
+    /** A saved preference is not owner authorization. The Controller retains
+     * complete read-only price/preview owner, target, purpose and tool checks. */
     static boolean xiaomiVisualToolsPreference(ProfileTarget target){
         return target!=null&&ProfileTarget.XIAOMI.equals(target.packageName)
                 &&target.profile.userId==10&&target.profile.serial==10L

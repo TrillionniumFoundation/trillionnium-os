@@ -221,6 +221,19 @@ public final class NativeAppGoal {
     public boolean readsXiaomiProduct(){
         return XIAOMI_PACKAGE.equals(packageName)&&(PRODUCT_PRICE.equals(kind)||PRODUCT_ORDER_PREVIEW.equals(kind)&&orderPreview!=null);
     }
+    /** Eligibility for the existing visual navigation and captured graph only.
+     * Installation, current-frame actions and result completion stay separate.
+     * Preview-only selector and checkout paths retain their own owner checks. */
+    public boolean xiaomiVisualNavigationRequested(){
+        if(!readsXiaomiProduct()||!PRODUCT_MODEL.equals(productModel))return false;
+        if(PRODUCT_PRICE.equals(kind))return orderPreview==null
+                &&"complete_literal_native_product_read_only_report.v2".equals(recognition)
+                &&toolCeiling.equals(QUERY_TOOLS);
+        return PRODUCT_ORDER_PREVIEW.equals(kind)&&orderPreview!=null&&orderPreview.quantity==1
+                &&("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(recognition)
+                    ||"complete_literal_one_unit_budgeted_order_preview.v1".equals(recognition))
+                &&toolCeiling.equals(MANUAL_DETAIL_DISCLOSURE_TOOLS);
+    }
     private static final Pattern CITY_CONTROL = Pattern.compile(
             ".*(?:或者|以及|然后|打开|查询|搜索|预订|下单|支付|删除|提醒|闹钟|成人|儿童|婴儿|登录|注册|授权|机票|航班|官网|网页|商城).*");
 

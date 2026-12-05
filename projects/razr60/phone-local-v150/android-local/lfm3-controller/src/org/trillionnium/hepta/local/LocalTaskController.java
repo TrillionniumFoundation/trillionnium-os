@@ -2258,17 +2258,14 @@ public final class LocalTaskController implements AutoCloseable {
         if(cityDiagnostic&&!runtime.nativeCalendarToolsConfiguration())
             throw new IllegalArgumentException("城市页诊断需要已准入的本地图像工具配置");
         if(!cityDiagnostic&&((runtime.profile!=ModelProfile.LFM3_VL_2B&&runtime.profile!=ModelProfile.GEMMA4_E2B_VL)||runtime.visualObservationOnly))return;
-        // Both complete Xiaomi owners use the same observed detail/selector
-        // navigation. Only the explicit manual owner enters fixture capture;
-        // neither owner receives SKU, quantity, checkout or payment authority.
-        if(runtime.profile==ModelProfile.LFM3_VL_2B&&goal!=null&&NativeAppGoal.XIAOMI_PACKAGE.equals(goal.packageName)
-                &&NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)){
-            NativeOrderPreviewManual.Owner capture=NativeOrderPreviewManual.recognize(goal);
-            boolean ordinaryPreview="complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition);
+        // Complete read-only price and preview owners share captured navigation.
+        // Each current-frame provider retains its own action and result checks;
+        // read-only price never enters the preview selector/checkout protocol.
+        if(runtime.profile==ModelProfile.LFM3_VL_2B&&goal!=null&&NativeAppGoal.XIAOMI_PACKAGE.equals(goal.packageName)){
             if(!runtime.nativeCalendarToolsConfiguration()||selected==null||!selected.independentProfileDisplay
                     ||selected.independentPersonalDisplay||selected.profileTarget==null||selected.taskTarget==null
-                    ||(!ordinaryPreview&&(capture==null||!"preview_open_sku".equals(capture.purpose))))
-                throw new IllegalArgumentException("LFM3-VL 小米导航需要完整预算预览指令或明确详情采集指令");
+                    ||!goal.xiaomiVisualNavigationRequested())
+                throw new IllegalArgumentException("LFM3-VL 小米导航需要完整只读查价、预算预览或明确详情采集指令");
             selected.requireTaskTarget(owner,authorization);
             BackgroundTaskTarget target=selected.taskTarget;
             org.trillionnium.hepta.background.ProfileTarget profile=selected.profileTarget;
@@ -2279,9 +2276,7 @@ public final class LocalTaskController implements AutoCloseable {
                     ||profile.profile.userId!=10||profile.profile.serial!=10L
                     ||profile.versionCode!=20261010L||profile.apkHashes.size()!=1
                     ||!"95883c057eb15bc6e50a82f2e22da13b77980871624f60a2fb9e50cfdf4a8373".equals(profile.apkHashes.get("base"))
-                    ||!goal.readsXiaomiProduct()||!NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)
-                    ||goal.orderPreview==null||goal.orderPreview.quantity!=1
-                    ||!goal.toolCeiling.equals(new java.util.TreeSet<String>(java.util.Arrays.asList("open","click","type","scroll","back","wait","done"))))
+                    ||!goal.readsXiaomiProduct()||!NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel))
                 throw new IllegalArgumentException("LFM3-VL 小米采集与本次明确目标、应用身份或不提交订单范围不符");
             goal.requireBinding(owner,NativeAppGoal.XIAOMI_PACKAGE);
             return;
