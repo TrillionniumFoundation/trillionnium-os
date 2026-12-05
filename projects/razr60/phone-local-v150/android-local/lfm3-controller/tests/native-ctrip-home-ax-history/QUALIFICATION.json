@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.ctrip-home-ax-publication-qualification.v1",
+  "all_pass": true,
+  "cases": 118,
+  "assertions": 149,
+  "production_build_version": 135,
+  "production_jar_sha256": "8a4fc81b8a969bd3806961a91879c5ae15036f036fe2ceb66bf046500021177f",
+  "production_stubs": false,
+  "synthetic_fixture_only": true,
+  "private_phone_artifacts_required": false,
+  "phone_operations": 0,
+  "stages": [
+    {
+      "name": "home-history",
+      "exit_code": 0,
+      "cases": 56,
+      "assertions": 58,
+      "result_sha256": "88e94577745fd16040712266c572c86637fa2519186824fcd04790e77bfc616d"
+    },
+    {
+      "name": "ordinary-consumers",
+      "exit_code": 0,
+      "cases": 61,
+      "assertions": 86,
+      "result_sha256": "bfde6f500bbb82e1e2b6efff3b261533c59cff8085e0a28fb73edfeb326f44be"
+    },
+    {
+      "name": "pair-exclusion",
+      "exit_code": 0,
+      "cases": null,
+      "assertions": 5,
+      "result_sha256": "a8cc9b0c63f6170d1bc2e0583ae36cdd6a0818771f86e1d8440e52398c9f83ff"
+    }
+  ]
+}

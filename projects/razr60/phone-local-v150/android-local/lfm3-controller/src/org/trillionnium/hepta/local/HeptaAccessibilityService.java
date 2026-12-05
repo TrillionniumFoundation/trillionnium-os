@@ -1185,6 +1185,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         }
         private PostEffectObservationRetryProof(Object issuer,ObservationRequest request,long drainedAt,
                 NativeReadIdentity identity,String reason,Object samplingHandoff,Map<String,Object> samplingEvidence){
+            if(request.nativeCensusBeginBoundsRetries!=0)throw new IllegalStateException("begin-window retry already consumed");
             this.issuer=issuer;controller=request.postEffectController;nativeTask=request.postEffectNativeTask;
             this.reason=reason;this.samplingHandoff=samplingHandoff;
             this.samplingEvidence=samplingEvidence==null?null:java.util.Collections.unmodifiableMap(
@@ -1520,8 +1521,11 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         WindowOwnership postEffectProfileOwner;boolean postEffectProfileBound;
         NativeResampleSeed resampleSeed; // Main-owned first-sample lineage only.
         private NativeAxSample nativeAxSample;private NativeAxSamplePair nativeAxReadyPair;
+        private int nativeCensusBeginBoundsRetries; // Same-request, main-owned, at most one.
+        private Map<String,Object> nativeAxHomeSamplingProof;
         private CtripFormSample ctripFormSample;private long ctripFormSampleEpoch;
         private Map<String,Object> ctripSamplingProof;
+        private CtripFormForwardBaseline ctripFormForwardBaseline;
         // Same-request HOME sampling state; initial and ordinary owners remain distinct.
         // These copied values never become an action or retry capability.
         private CtripFormSample xiaomiHomeSample;private CtripFormSampleRead xiaomiHomePendingRead;
@@ -1531,9 +1535,12 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             xiaomiHomeSampleEpoch++;xiaomiHomeSample=null;xiaomiHomePendingRead=null;xiaomiHomeSamplingProof=null;
         }
         synchronized CtripFormSample ctripSample(){return ctripFormSample;}
+        synchronized void clearCtripForwardBaseline(){ctripFormForwardBaseline=null;}
         synchronized void clearCtripSample(String reason){
             if(ctripFormSample!=null)recordCtripSampling(this,reason,ctripFormSample,null,null);
-            if(ctripFormSample!=null||ctripSamplingProof!=null)ctripFormSampleEpoch++;
+            if(ctripFormSample!=null||ctripSamplingProof!=null){
+                ctripFormSampleEpoch++;clearCtripForwardBaseline();
+            }
             ctripFormSample=null;ctripSamplingProof=null;
         }
         boolean readRecoveryRejected;String lastReadDigest;long failedAt=-1;
@@ -1558,7 +1565,10 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             if(unknown)unknownEvents++;events++;
             if(unknown||kind!=1){
                 clearCtripSample(unknown?"SAMPLE_UNKNOWN_EVENT":"SAMPLE_BOUNDARY_OR_UNTYPED_EVENT");
+                clearCtripForwardBaseline();
                 clearXiaomiHomeSample();
+                if(nativeAxSample!=null&&nativeAxSample.homeBaseline!=null)nativeAxSample=null;
+                nativeAxHomeSamplingProof=null;
             }
             if(kind==1){contentEvents++;note(ObservationDiagnostics.Event.EVENT_TARGET_CONTENT);}
             else if(kind==2){boundaryEvents++;note(ObservationDiagnostics.Event.EVENT_TARGET_BOUNDARY);}
@@ -1605,7 +1615,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             if(event==ObservationDiagnostics.Event.SAMPLE_NO_ROOT||event==ObservationDiagnostics.Event.SAMPLE_STALE_ROOT
                     ||event==ObservationDiagnostics.Event.SAMPLE_ERROR||event==ObservationDiagnostics.Event.SAMPLE_EVENT_RESET
                     ||event==ObservationDiagnostics.Event.CAPTURE_RETRY){
-                nativeAxSample=null;nativeAxReadyPair=null;clearCtripSample("SAMPLE_"+event.name());clearXiaomiHomeSample();
+                nativeAxSample=null;nativeAxReadyPair=null;nativeAxHomeSamplingProof=null;clearCtripSample("SAMPLE_"+event.name());clearCtripForwardBaseline();clearXiaomiHomeSample();
                 if(event==ObservationDiagnostics.Event.CAPTURE_RETRY)xiaomiHomeCaptureProof=null;
             }
             if(postEffectController!=null){
@@ -1750,19 +1760,27 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     /** Pure values from one actual serial sample. No Graph or SDK node is retained. */
     private static final class NativeAxSample {
         final Object issuer,authorization,mode,initialController,initialNativeTask;final NativeAppSession.PostActionReadAccess permit;
-        final String taskId,requestId;final long token,acceptedAt,completedAt,initialTaskDeadline;final int readOrdinal,taskReadOrdinal;
-        final CaptureIdentity identity;final Map<String,Object> census;
+        final String taskId,requestId,homeObservationId;final long token,acceptedAt,gateAcceptedAt,completedAt,initialTaskDeadline;final int readOrdinal,taskReadOrdinal;
+        final CaptureIdentity identity;final Map<String,Object> census,homeBaseline;
         final ObservationEventWatermark readStart,completed;
         NativeAxSample(Object issuer,ObservationRequest request,Graph graph,Map<String,Object> census,ObservationEventWatermark start,
                 ObservationEventWatermark end,long completedAt,long checkpoint,ObservationEventWatermark checkpointMark){
+            this(issuer,request,graph,census,start,end,completedAt,checkpoint,checkpointMark,null,null);
+        }
+        NativeAxSample(Object issuer,ObservationRequest request,Graph graph,Map<String,Object> census,ObservationEventWatermark start,
+                ObservationEventWatermark end,long completedAt,long checkpoint,ObservationEventWatermark checkpointMark,
+                String homeObservationId,Map<String,Object> homeBaseline){
+            this.homeObservationId=homeObservationId;this.homeBaseline=homeBaseline;
             this.issuer=issuer;authorization=request.readAuthorization;mode=request.nativeAxMode;permit=request.postEffectPermit;
             initialController=request.initialController;initialNativeTask=request.initialNativeTask;
             initialTaskDeadline=request.initialTaskDeadline;taskReadOrdinal=request.taskReadOrdinal;
             taskId=request.taskId;requestId=request.requestId;token=request.token;readOrdinal=request.readWorksStarted;
-            acceptedAt=-1;this.completedAt=completedAt;readStart=start;completed=end;
+            acceptedAt=-1;gateAcceptedAt=-1;this.completedAt=completedAt;readStart=start;completed=end;
             identity=new CaptureIdentity(graph,checkpoint,checkpointMark,true);this.census=census;
         }
-        NativeAxSample(NativeAxSample value,long acceptedAt){
+        NativeAxSample(NativeAxSample value,long acceptedAt){this(value,acceptedAt,acceptedAt);}
+        NativeAxSample(NativeAxSample value,long acceptedAt,long gateAcceptedAt){
+            homeObservationId=value.homeObservationId;homeBaseline=value.homeBaseline;this.gateAcceptedAt=gateAcceptedAt;
             issuer=value.issuer;authorization=value.authorization;mode=value.mode;permit=value.permit;
             initialController=value.initialController;initialNativeTask=value.initialNativeTask;
             initialTaskDeadline=value.initialTaskDeadline;taskReadOrdinal=value.taskReadOrdinal;
@@ -1780,9 +1798,10 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     }
     /** Only the current serial callback borrows D. A is already a closed graph's pure values. */
     private static final class NativeAxSampleRead {
-        final NativeAxSample before,after;final Graph graph;
-        NativeAxSampleRead(NativeAxSample before,NativeAxSample after,Graph graph){
-            this.before=before;this.after=after;this.graph=graph;
+        final NativeAxSample before,after;final Graph graph;final Map<String,Object> homeComparison;
+        NativeAxSampleRead(NativeAxSample before,NativeAxSample after,Graph graph){this(before,after,graph,null);}
+        NativeAxSampleRead(NativeAxSample before,NativeAxSample after,Graph graph,Map<String,Object> homeComparison){
+            this.before=before;this.after=after;this.graph=graph;this.homeComparison=homeComparison;
         }
     }
     /** Two actual consecutive reads, transferred once after the unchanged Gate returns READY. */
@@ -1794,6 +1813,24 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         }
     }
     /** Same-request copied census only; no Graph, NodeRef, bitmap or callback survives a sample. */
+    /** Complete FORM values for classifying only later same-window content events.
+     * This is not a sampled frame, a classified pair, a Gate result or an input capability. */
+    private static final class CtripFormForwardBaseline {
+        final CtripFormSample source;
+        final Object controller,authorization,mode,permit;
+        final NativeAppSession task;
+        final BackgroundSession background;
+        final WindowOwnership profileOwner;
+        final int taskReadOrdinal;
+        final long started,deadline,taskDeadline,transitionDeadline,boundAt;
+        CtripFormForwardBaseline(ObservationRequest request,CtripFormSample source,long now){
+            this.source=source;controller=request.postEffectController;authorization=request.readAuthorization;
+            mode=request.nativeAxMode;permit=request.postEffectPermit;task=request.postEffectNativeTask;
+            background=request.background;profileOwner=request.postEffectProfileOwner;
+            taskReadOrdinal=request.taskReadOrdinal;started=request.started;deadline=request.deadline;
+            taskDeadline=request.postEffectTaskDeadline;transitionDeadline=request.postEffectTransitionDeadline;boundAt=now;
+        }
+    }
     private static final class CtripFormSample {
         // The latest census acceptance and the Gate's unchanged-key timestamp are distinct clocks.
         final String requestId;final long epoch,acceptedAt,gateAcceptedAt,readStartedAt,readCompletedAt,completedAt;
@@ -2207,7 +2244,9 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         if(request==null||request.finished||(displayId>=0&&displayId!=request.displayId))return;
         Graph captured=request.captured;boolean content=false;CtripFormSample sampled=request.ctripSample();boolean sampledContent=false;
         final CtripFormSample homeSampled;boolean homeSampledContent=false;
-        synchronized(request){homeSampled=request.xiaomiHomeSample;}
+        final NativeAxSample axHomeSampled;boolean axHomeContent=false;
+        final CtripFormForwardBaseline formForward;boolean formForwardContent=false;
+        synchronized(request){homeSampled=request.xiaomiHomeSample;axHomeSampled=request.nativeAxSample;formForward=request.ctripFormForwardBaseline;}
         try{
             content=displayId>=0&&contentType&&captured!=null&&windowId>=0
                     &&windowId==captured.windowId&&packageName!=null&&packageName.equals(captured.packageName)
@@ -2221,6 +2260,13 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             sampledContent=!content&&captured==null&&sampled!=null&&displayId==request.displayId&&contentType
                     &&windowId>=0&&windowId==sampled.window.windowId&&packageName!=null
                     &&packageName.equals(sampled.window.packageName)&&ctripFormSamplingOwner(request,SystemClock.elapsedRealtime());
+            // The worker may bind a complete FORM before the main callback. This
+            // types only future known content events; it accepts no sample or pair.
+            formForwardContent=captured==null&&formForward!=null&&displayId==request.displayId
+                    &&contentType&&ctripFormForwardContentType(sdkEventType)&&windowId>=0
+                    &&windowId==formForward.source.window.windowId&&packageName!=null
+                    &&packageName.equals(formForward.source.window.packageName)
+                    &&ctripFormForwardCurrent(request,formForward,SystemClock.elapsedRealtime());
             // Forward only after this same request accepted a complete exact HOME.
             // Unknown displays, focus/window boundaries and all earlier events keep their original classification.
             homeSampledContent=!content&&!sampledContent&&captured==null&&homeSampled!=null
@@ -2228,10 +2274,29 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     &&packageName!=null&&packageName.equals(homeSampled.window.packageName)
                     &&homeSampled.acceptedAt>=request.started&&homeSampled.completedAt<=homeSampled.acceptedAt
                     &&xiaomiHomeSamplingOwner(request,SystemClock.elapsedRealtime());
-        }catch(RuntimeException unavailable){content=false;sampledContent=false;homeSampledContent=false;}
+            // Only events AFTER this actual accepted complete initial HOME baseline
+            // are typed as content. Earlier, foreign, focus and window events stay boundaries.
+            axHomeContent=!content&&!sampledContent&&!homeSampledContent&&captured==null&&axHomeSampled!=null
+                    &&axHomeSampled.homeBaseline!=null&&axHomeSampled.belongsTo(request)
+                    &&displayId==request.displayId&&contentType&&windowId>=0
+                    &&axHomeSampled.identity.frozenWindow!=null&&windowId==axHomeSampled.identity.frozenWindow.windowId
+                    &&packageName!=null&&packageName.equals(axHomeSampled.identity.frozenWindow.packageName)
+                    &&axHomeSampled.acceptedAt>=request.started&&axHomeSampled.completedAt<=axHomeSampled.acceptedAt
+                    &&nativeAxInitialSamplingOwner(request,SystemClock.elapsedRealtime());
+        }catch(RuntimeException unavailable){content=false;sampledContent=false;homeSampledContent=false;axHomeContent=false;formForwardContent=false;}
         synchronized(request){
+            if(axHomeContent)content=request.nativeAxSample==axHomeSampled;
             if(sampledContent)content=request.ctripFormSample==sampled&&sampled.epoch==request.ctripFormSampleEpoch;
             if(homeSampledContent)content=request.xiaomiHomeSample==homeSampled&&homeSampled.epoch==request.xiaomiHomeSampleEpoch;
+            // Preserve the existing request -> Service owner lock order used
+            // by acceptSample. Recheck owner AND epoch at event commit; a
+            // successful tentative check outside this monitor grants nothing.
+            if(formForwardContent)try{
+                formForwardContent=ctripFormForwardCurrent(request,formForward,SystemClock.elapsedRealtime());
+            }catch(RuntimeException changed){formForwardContent=false;}
+            if(formForward!=null&&request.ctripFormForwardBaseline==formForward&&!formForwardContent)
+                request.clearCtripForwardBaseline();
+            if(formForwardContent&&request.ctripFormForwardBaseline==formForward)content=true;
             request.recordSdkEvent(displayId<0,content?1:2,sdkEventType,displayId,windowId,
                     captured==null?-1:captured.windowId,captured!=null&&packageName!=null&&packageName.equals(captured.packageName),contentType);
         }
@@ -2790,6 +2855,72 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         out.put("rotation",key.rotation);out.put("bounds",java.util.Arrays.asList(key.left,key.top,key.right,key.bottom));
         out.put("observed_digest",key.observedDigest);out.put("truncated",key.truncated);return java.util.Collections.unmodifiableMap(out);
     }
+    /** Only the current original text-AX OPEN read can learn this forward identity. */
+    private boolean ctripFormForwardOwner(ObservationRequest request,long now){
+        return request!=null&&request.nativeAxMode!=null
+                &&request.postEffectPermit instanceof NativeAppSession.PostEffectReadPermit
+                &&request.retrySubmission==null&&request.postEffectRetrySubmission==null
+                &&request.postEffectProfileBound&&request.postEffectProfileOwner!=null
+                &&nativeAxPostEffectSamplingOwner(request,now)&&ctripFormSamplingOwner(request,now);
+    }
+    /** Called solely on the serial read worker after the actual complete FORM comparison.
+     * An event that already changed the endpoint is never admitted or relabelled here. */
+    private void bindCtripFormForwardBaseline(ObservationRequest request,Graph graph,
+            CtripFormSample before,CtripFormSample after){
+        try{
+            long now=SystemClock.elapsedRealtime();
+            if(!ctripFormForwardOwner(request,now)||after==null||graph==null
+                    ||!nativeObservationRecheckAllowed(request,graph)||!completeNativeObservationGraph(graph)
+                    ||!after.identity.matches(graph)||!after.window.matches(frozenObservationWindow(graph))
+                    ||!request.requestId.equals(after.requestId)||after.acceptedAt!=-1||after.gateAcceptedAt!=-1
+                    ||after.readOrdinal<1||after.readStartedAt<request.started
+                    ||after.readCompletedAt<after.readStartedAt||after.completedAt<after.readCompletedAt
+                    ||now<after.completedAt||after.completed.unknownEvents!=0
+                    ||after.readStartedAt!=graph.readStartedElapsedMs||after.readCompletedAt!=graph.readCompletedElapsedMs)
+                return;
+            requireSameProfileOwner(after.identity.profileWindow,request.postEffectProfileOwner);
+            synchronized(request){
+                ObservationEventWatermark current=request.eventWatermark();
+                if(activeObservation!=request||request.finished||request.cancel.isCancelled()
+                        ||request.readAuthorization!=taskAuthorization||request.nativeAxMode!=nativeAxMode
+                        ||request.postEffectController!=ownedController
+                        ||request.ctripFormSample!=before||request.ctripFormSampleEpoch!=after.epoch
+                        ||!observationIoBusy.get()||request.readWorksStarted!=after.readOrdinal
+                        ||request.readWorksFinished+1!=request.readWorksStarted
+                        ||current.events!=after.completed.events||current.unknownEvents!=after.completed.unknownEvents
+                        ||current.contentEvents!=after.completed.contentEvents||current.boundaryEvents!=after.completed.boundaryEvents)
+                    return;
+                request.ctripFormForwardBaseline=new CtripFormForwardBaseline(request,after,now);
+                recordCtripSampling(request,"FORWARD_FORM_BASELINE_BOUND",after,null,null);
+            }
+        }catch(RuntimeException unavailable){/* Failure adds no identity and changes no existing read result. */}
+    }
+    private boolean ctripFormForwardCurrent(ObservationRequest request,CtripFormForwardBaseline baseline,long now){
+        if(baseline==null||!ctripFormForwardOwner(request,now))return false;
+        synchronized(request){
+            CtripFormSample source=baseline.source;
+            return request.ctripFormForwardBaseline==baseline&&activeObservation==request&&!request.finished
+                    &&!request.cancel.isCancelled()&&request.requestId.equals(source.requestId)&&source.epoch==request.ctripFormSampleEpoch
+                    &&request.postEffectController==baseline.controller&&request.readAuthorization==baseline.authorization
+                    &&request.nativeAxMode==baseline.mode&&request.postEffectPermit==baseline.permit
+                    &&request.postEffectNativeTask==baseline.task&&request.background==baseline.background
+                    &&request.readAuthorization==taskAuthorization&&request.nativeAxMode==nativeAxMode
+                    &&request.postEffectController==ownedController&&!request.postEffectIdentityRejected
+                    &&!request.readRecoveryRejected&&request.unknownEvents==0
+                    &&request.postEffectProfileBound&&request.postEffectProfileOwner==baseline.profileOwner
+                    &&request.taskReadOrdinal==baseline.taskReadOrdinal
+                    &&request.started==baseline.started&&request.deadline==baseline.deadline
+                    &&request.postEffectTaskDeadline==baseline.taskDeadline
+                    &&request.postEffectTransitionDeadline==baseline.transitionDeadline
+                    &&now>=baseline.boundAt&&source.completedAt<=baseline.boundAt
+                    &&source.readOrdinal<=request.readWorksStarted
+                    &&request.readWorksStarted-source.readOrdinal<=1;
+        }
+    }
+    private static boolean ctripFormForwardContentType(int type){
+        return type==AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
+                ||type==AccessibilityEvent.TYPE_VIEW_SCROLLED||type==AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED;
+    }
     private static void recordCtripSampling(ObservationRequest request,String reason,CtripFormSample a,CtripFormSample b,Exception failure){
         try{
             Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("stage","sampling");out.put("reason",reason);
@@ -2857,12 +2988,15 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     requireObservationWork(request);
                     if(!ctripFormSamplingOwner(request,SystemClock.elapsedRealtime()))return null;
                     recordCtripSampling(request,"SAMPLE_COMPARE_ACCEPTED",before,after,null);
+                    bindCtripFormForwardBaseline(request,graph,before,after);
                     return new CtripFormSampleRead(before,after,proof,history);
                 }
             }
             stage="SAMPLE_SELF_COMPARE";NativeCtripFormObservation.compare(census,census);
             requireObservationWork(request);
-            return ctripFormSamplingOwner(request,SystemClock.elapsedRealtime())?new CtripFormSampleRead(before,after,null,null):null;
+            if(!ctripFormSamplingOwner(request,SystemClock.elapsedRealtime()))return null;
+            bindCtripFormForwardBaseline(request,graph,before,after);
+            return new CtripFormSampleRead(before,after,null,null);
         }catch(IllegalArgumentException refused){recordCtripSampling(request,stage+"_REJECTED",before,after,refused);return null;}
     }
     private boolean ctripFormSampleCurrent(ObservationRequest request,Graph graph,CtripFormSampleRead read){
@@ -3019,17 +3153,83 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     private NativeAxSampleRead readNativeAxSample(ObservationRequest request,Graph graph,NativeAxSample before,
             ObservationEventWatermark start,ObservationEventWatermark completed,long completedAt){
         if(graph==null||!nativeAxSamplingOwner(request,SystemClock.elapsedRealtime())
-                ||!nativeTextObservationAllowed(request,graph)||!completed.onlyContentSince(start)
+                ||!nativeTextObservationAllowed(request,graph)
                 ||graph.readStartedElapsedMs<request.started||graph.readCompletedElapsedMs<graph.readStartedElapsedMs
                 ||graph.readCompletedElapsedMs>completedAt)return null;
-        Map<String,Object> census=nativeAxCensus(graph);requireObservationWork(request);
+        final Map<String,Object> census;
+        try{census=nativeAxCensus(graph);}
+        catch(IllegalArgumentException unavailable){
+            bindNativeCensusSampleRefusal(request,graph,unavailable);
+            if("complete native AX census missing".equals(unavailable.getMessage()))recordNativeCensusRefusal(request,graph);
+            throw unavailable;
+        }
+        requireObservationWork(request);
+        String homeId=null;Map<String,Object> homeBaseline=null,homeComparison=null;
+        if(nativeAxInitialSamplingOwner(request,SystemClock.elapsedRealtime())){
+            // Reserve a real future publication ID; a task/request ID is never substituted.
+            String candidate=before!=null&&before.homeBaseline!=null?before.homeObservationId:UUID.randomUUID().toString().replace("-","");
+            Map<String,Object> binding=new java.util.LinkedHashMap<String,Object>();binding.put("observation_id",candidate);
+            try{
+                homeBaseline=NativeCtripFormObservation.compareHomeAxCensuses(census,census,binding,request.background.profileTarget().apkSetSha256);
+                homeId=candidate;
+                if(before!=null&&before.homeBaseline!=null&&before.belongsTo(request))
+                    homeComparison=NativeCtripFormObservation.compareHomeAxCensuses(before.census,census,binding,request.background.profileTarget().apkSetSha256);
+            }catch(IllegalArgumentException unclassified){
+                // A complete HOME self-check may seed the next read even when this pair differs.
+                homeComparison=null;
+            }
+        }
+        // A first verified HOME is a forward baseline only. No earlier event changes kind.
+        if(!completed.onlyContentSince(start)&&(before!=null||homeBaseline==null))return null;
         final long checkpoint;final ObservationEventWatermark checkpointMark;
         synchronized(request){checkpoint=SystemClock.elapsedRealtime();checkpointMark=request.eventWatermark();}
-        // This is a new real read-only checkpoint while A still exists, never a later backdated capture.
         if(checkpoint<completedAt||!sameAxWatermark(completed,checkpointMark))return null;
-        NativeAxSample value=new NativeAxSample(this,request,graph,census,start,completed,completedAt,checkpoint,checkpointMark);
+        NativeAxSample value=new NativeAxSample(this,request,graph,census,start,completed,completedAt,checkpoint,checkpointMark,homeId,homeBaseline);
         requireObservationWork(request);
-        return nativeAxSamplingOwner(request,SystemClock.elapsedRealtime())?new NativeAxSampleRead(before,value,graph):null;
+        return nativeAxSamplingOwner(request,SystemClock.elapsedRealtime())?new NativeAxSampleRead(before,value,graph,homeComparison):null;
+    }
+    /** This initial HOME classification only settles sampling. B remains the
+     * actual retained Graph; a NEW B/C receipt and live dispatch check follow. */
+    private boolean nativeAxHomeSampleCurrent(ObservationRequest request,Graph graph,NativeAxSampleRead read,long now){
+        if(read==null||read.graph!=graph||read.before==null||read.after==null||read.homeComparison==null
+                ||read.before.homeBaseline==null||read.after.homeBaseline==null
+                ||!nativeAxInitialSamplingOwner(request,now)||!nativeTextObservationAllowed(request,graph)
+                ||!read.before.belongsTo(request)||!read.after.belongsTo(request)
+                ||read.before.homeObservationId==null||!read.before.homeObservationId.equals(read.after.homeObservationId)
+                ||read.before.identity.frame.equals(read.after.identity.frame)
+                ||read.before.acceptedAt<request.started||read.before.completedAt>read.before.identity.capturedAt
+                ||read.before.identity.capturedAt>read.before.acceptedAt
+                ||read.before.gateAcceptedAt<request.started||read.before.gateAcceptedAt>read.before.acceptedAt
+                ||read.after.readOrdinal!=read.before.readOrdinal+1||read.after.readOrdinal!=request.readWorksStarted
+                ||request.readWorksStarted!=request.readWorksFinished
+                ||read.after.identity.graphStartedAt<read.before.acceptedAt
+                ||read.after.completedAt>read.after.identity.capturedAt||read.after.identity.capturedAt>now
+                ||now-read.before.acceptedAt<ObservationStabilityGate.SAMPLE_GAP_MS
+                ||now-request.started>=ObservationStabilityGate.SETTLE_LIMIT_MS
+                ||!read.after.identity.matches(graph)||read.before.identity.frozenWindow==null
+                ||read.after.identity.frozenWindow==null
+                ||!read.before.identity.frozenWindow.matches(read.after.identity.frozenWindow)
+                ||!read.after.identity.frozenWindow.matches(frozenObservationWindow(graph))
+                ||!read.after.readStart.onlyContentSince(read.before.completed)
+                ||!read.after.completed.onlyContentSince(read.after.readStart)
+                ||!nativeAxEqual(read.after.census,nativeAxCensus(graph)))return false;
+        synchronized(request){return request.nativeAxSample==read.before
+                &&sameAxWatermark(read.after.completed,request.eventWatermark());}
+    }
+    private static Map<String,Object> nativeAxHomeSamplingProof(ObservationRequest request,NativeAxSampleRead read,long admitted){
+        Map<String,Object> out=new java.util.LinkedHashMap<String,Object>();
+        out.put("schema","hepta.ctrip-home-ax-sampling.v1");out.put("request_id",request.requestId);
+        out.put("observation_id",read.after.homeObservationId);out.put("first",read.before.census);out.put("second",read.after.census);
+        out.put("comparison",read.homeComparison);out.put("request_started_elapsed_ms",request.started);
+        out.put("request_deadline_elapsed_ms",request.deadline);out.put("initial_task_deadline_elapsed_ms",request.initialTaskDeadline);
+        out.put("sample_ordinals",java.util.Arrays.asList(read.before.readOrdinal,read.after.readOrdinal));
+        out.put("first_accepted_elapsed_ms",read.before.acceptedAt);out.put("first_gate_accepted_elapsed_ms",read.before.gateAcceptedAt);
+        out.put("first_checkpoint_elapsed_ms",read.before.identity.capturedAt);
+        out.put("second_completed_elapsed_ms",read.after.completedAt);out.put("second_checkpoint_elapsed_ms",read.after.identity.capturedAt);
+        out.put("sampling_admitted_elapsed_ms",admitted);out.put("first_completed_watermark",nativeAxWatermark(read.before.completed));
+        out.put("second_start_watermark",nativeAxWatermark(read.after.readStart));out.put("second_completed_watermark",nativeAxWatermark(read.after.completed));
+        out.put("sampling_only",true);out.put("historical_events_reclassified",false);out.put("grants_action_authority",false);
+        return ObservationCaptureEvidence.freezeMap(out);
     }
     /** The old five/six-argument fixtures cannot supply a new sampling proof. */
     private NativeAxSamplePair acceptNativeAxSample(ObservationRequest request,Graph graph,NativeAxSampleRead read,
@@ -3045,7 +3245,9 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     ||read.after.readOrdinal!=request.readWorksStarted
                     ||request.readWorksStarted!=request.readWorksFinished
                     ||result!=ObservationStabilityGate.Result.WAIT&&result!=ObservationStabilityGate.Result.READY)return null;
-            NativeAxSample accepted=new NativeAxSample(read.after,now);
+            long gateAt=previous!=null&&previous.belongsTo(request)&&previous.identity.frame.equals(read.after.identity.frame)
+                    &&previous.gateAcceptedAt>=request.started&&previous.gateAcceptedAt<=previous.acceptedAt?previous.gateAcceptedAt:now;
+            NativeAxSample accepted=new NativeAxSample(read.after,now,gateAt);
             if(result==ObservationStabilityGate.Result.WAIT){request.nativeAxSample=accepted;return null;}
             if(previous==null||!previous.belongsTo(request)||previous.acceptedAt<request.started
                     ||previous.completedAt>previous.identity.capturedAt||previous.identity.capturedAt>previous.acceptedAt
@@ -3239,7 +3441,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     /** Complete current values; the UUID is reserved for this future capture only. */
     private NativeActionSnapshotCheck.Snapshot nativeXiaomiHomeSamplingSnapshot(ObservationRequest request,Graph graph,ProfileTarget target,String observationId){
         Map<String,Object> binding=new LinkedHashMap<String,Object>();binding.put("observation_id",observationId);
-        Map<String,Object> raw=nativeAxCensus(graph);
+        Map<String,Object> raw=nativeXiaomiHomeCensus(request,graph);
         // The original AX adapter independently requires the complete single
         // focused application window and exact profile owner, before copying it.
         NativeXiaomiSearchInputObservation.compareHomeAxCensuses(raw,raw,binding,target.apkSetSha256);
@@ -3310,6 +3512,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 recordNativeSampleCensus(request,graph,formStart,formEnd,formCompletedAt);
                 recordXiaomiInitialSampleCensus(request,graph,formStart,formEnd,formCompletedAt);requireObservationWork(request);
                 formRead=readCtripFormSample(request,graph,previous,formStart,formEnd,formCompletedAt,formEpoch);
+                if(formRead==null)request.clearCtripForwardBaseline();
                 axRead=readNativeAxSample(request,graph,axPrevious,formStart,formEnd,formCompletedAt);
                 CtripFormSampleRead homeRead=readXiaomiHomeSample(request,graph,homePrevious,formStart,formEnd,formCompletedAt,homeEpoch);
                 synchronized(request){
@@ -3336,7 +3539,10 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         synchronized(request){homeRead=request.xiaomiHomePendingRead;request.xiaomiHomePendingRead=null;}
         try{
             if(!observationActive(request))return;
-            if(error!=null){failObservation(request,error);return;}
+            if(error!=null){
+                if(retryNativeCensusBeginBounds(request,graph))return;
+                failObservation(request,error);return;
+            }
             boolean nativeRecheck=nativeObservationRecheckAllowed(request,graph);
             if(request.postEffectController!=null){
                 if(!postEffectObservationOwner(request))request.rejectPostEffectIdentity();
@@ -3365,7 +3571,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                         &&graph.readStartedElapsedMs>=seed.graphCompletedAt
                         &&graph.readCompletedElapsedMs>=graph.readStartedElapsedMs;
                 if(!same){
-                    request.resampleSeed=null;request.clearCtripSample("SAMPLE_SEED_RESET");request.clearXiaomiHomeSample();request.gate.resetEvidence();request.nativeSample=false;
+                    request.resampleSeed=null;request.clearCtripSample("SAMPLE_SEED_RESET");request.clearCtripForwardBaseline();request.clearXiaomiHomeSample();request.gate.resetEvidence();request.nativeSample=false;
                     if(request.trace!=null)request.trace.reset();nativeSeedDecision(request,"invalidated_before_sample");
                 }else if(!seed.key.equals(frameKey(graph))){
                     request.resampleSeed=null;nativeSeedDecision(request,"replaced_by_sample");
@@ -3379,18 +3585,18 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     // Target events request fresh evidence; the original gate still compares the whole observed graph.
                     request.note(ObservationDiagnostics.Event.SAMPLE_EVENT_RECHECKED);
                 }else{
-                    if(graph!=null){graph.close();graph=null;}request.resampleSeed=null;request.clearCtripSample("SAMPLE_EVENT_RESET");request.clearXiaomiHomeSample();request.gate.resetEvidence();nativeRecheck=false;
+                    if(graph!=null){graph.close();graph=null;}request.resampleSeed=null;request.clearCtripSample("SAMPLE_EVENT_RESET");request.clearCtripForwardBaseline();request.clearXiaomiHomeSample();request.gate.resetEvidence();nativeRecheck=false;
                     request.note(ObservationDiagnostics.Event.SAMPLE_EVENT_RESET);if(request.trace!=null)request.trace.reset();
                 }
             }
             // Two complete native samples are required; an earlier legacy/incomplete sample cannot seed this path.
-            if(nativeRecheck!=request.nativeSample){request.resampleSeed=null;request.clearCtripSample("SAMPLE_MODE_RESET");request.clearXiaomiHomeSample();request.gate.resetEvidence();if(request.trace!=null)request.trace.reset();}
+            if(nativeRecheck!=request.nativeSample){request.resampleSeed=null;request.clearCtripSample("SAMPLE_MODE_RESET");request.clearCtripForwardBaseline();request.clearXiaomiHomeSample();request.gate.resetEvidence();if(request.trace!=null)request.trace.reset();}
             request.nativeSample=nativeRecheck;
             boolean formCurrent=ctripFormSampleCurrent(request,graph,formRead),classified=false;
             boolean homeCurrent=xiaomiHomeSampleCurrent(request,graph,homeRead),homeClassified=false;
             long now;ObservationStabilityGate.Result result;
             synchronized(request){
-                request.ctripSamplingProof=null;request.xiaomiHomeSamplingProof=null;
+                request.ctripSamplingProof=null;request.xiaomiHomeSamplingProof=null;request.nativeAxHomeSamplingProof=null;
                 homeCurrent=homeCurrent&&homeRead.after.epoch==request.xiaomiHomeSampleEpoch
                         &&request.xiaomiHomeSample==homeRead.before
                         &&sameObservationWatermark(homeRead.after.completed,request.eventWatermark());
@@ -3417,6 +3623,11 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                         &&now>=homeRead.before.acceptedAt&&now-homeRead.before.acceptedAt>=ObservationStabilityGate.SAMPLE_GAP_MS){
                     result=request.gate.sampleClassifiedPair(now,homeRead.before.key,homeRead.before.gateAcceptedAt,homeRead.after.key,true);
                     homeClassified=result==ObservationStabilityGate.Result.READY;
+                }
+                if(result==ObservationStabilityGate.Result.WAIT&&nativeAxHomeSampleCurrent(request,graph,axRead,now)){
+                    result=request.gate.sampleClassifiedPair(now,axRead.before.identity.frame,axRead.before.gateAcceptedAt,axRead.after.identity.frame,true);
+                    if(result==ObservationStabilityGate.Result.READY)
+                        request.nativeAxHomeSamplingProof=nativeAxHomeSamplingProof(request,axRead,now);
                 }
                 // WAIT still consumes the actual current key; terminal results never obtain another budget.
                 if(result==ObservationStabilityGate.Result.WAIT)
@@ -3466,7 +3677,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             long delay=request.gate.nextSampleDelay(now);
             if(result==ObservationStabilityGate.Result.READY){
                 // The next read must earn its own pair; a throttled classified READY is not carried forward.
-                synchronized(request){request.ctripSamplingProof=null;request.xiaomiHomeSamplingProof=null;}
+                synchronized(request){request.ctripSamplingProof=null;request.xiaomiHomeSamplingProof=null;request.nativeAxHomeSamplingProof=null;}
                 request.note(ObservationDiagnostics.Event.SCREENSHOT_INTERVAL_WAIT);delay=Math.min(delay,screenshotDelay);
             }
             request.phase("sample_gap");
@@ -3536,10 +3747,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
                 ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base")))return false;
         NativeAppGoal goal=task.nativeGoal;
-        return NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)&&goal.readsXiaomiProduct()
-                &&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)&&goal.orderPreview!=null&&goal.orderPreview.quantity==1
-                &&("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition)
-                    ||"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition));
+        return goal.xiaomiVisualNavigationRequested();
     }
     /** Copy-only diagnostics for existing initial, ordinary or literal TYPE read owners.
      * The TYPE branch consumes no permit and creates no new read/retry/action. */
@@ -3553,10 +3761,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         if(target==null||goal==null||!NativeXiaomiSearchInputObservation.PACKAGE.equals(target.packageName)
                 ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
                 ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base"))
-                ||!NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)||!goal.readsXiaomiProduct()
-                ||!NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)||goal.orderPreview==null||goal.orderPreview.quantity!=1
-                ||!("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition)
-                    ||"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition)))return false;
+                ||!goal.xiaomiVisualNavigationRequested())return false;
         return ((NativeAppSession.ProductTypeReadAccess)request.postEffectPermit).samplingTarget(target,goal);
     }
     /** Failure diagnostics from the admitted initial, ordinary or literal TYPE Xiaomi owner.
@@ -3626,6 +3831,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
      * the original settle limit. All original clocks and serial drain apply. */
     private PostEffectSamplingRetry productTypeSamplingCandidate(ObservationRequest request,Graph graph,
             NativeAxSampleRead read,boolean nativeRecheck,long now){
+        if(request.nativeCensusBeginBoundsRetries!=0)return null;
         if(!(request.postEffectPermit instanceof NativeAppSession.ProductTypeReadAccess)
                 ||request.postEffectRetrySubmission!=null||!nativeAxPostEffectSamplingOwner(request,now)
                 ||request.postEffectSamplingRejected||request.readCaptureFailures<1||!nativeRecheck
@@ -3653,6 +3859,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         return new PostEffectSamplingRetry(this,request,read,now);
     }
     private PostEffectSamplingRetry postEffectSamplingCandidate(ObservationRequest request,Graph graph,boolean nativeRecheck,long now){
+        if(request.nativeCensusBeginBoundsRetries!=0)return null;
         if(request.postEffectController==null||request.postEffectRetrySubmission!=null||!postEffectObservationOwner(request)
                 ||!(request.postEffectPermit instanceof NativeAppSession.PostEffectReadPermit)
                 ||request.initialController!=null||request.retrySubmission!=null||request.readBefore!=null||request.readIdentity!=null
@@ -3671,6 +3878,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     }
     private PostEffectSamplingRetry postEffectPixelChildRetryCandidate(ObservationRequest request,
             ObservationProduct product,PostEffectChildWindowCheck checked){
+        if(request.nativeCensusBeginBoundsRetries!=0)return null;
         long now=SystemClock.elapsedRealtime();
         if(checked==null||!checked.current(request)||activeObservation!=request||request.finished
                 ||!(request.postEffectPermit instanceof NativeAppSession.PostEffectReadPermit)
@@ -3705,6 +3913,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
      * one-use, serial-drained new-read channel before all original deadlines. */
     private PostEffectSamplingRetry postEffectFormSealRetryCandidate(ObservationRequest request,
             ObservationProduct product,Graph after){
+        if(request.nativeCensusBeginBoundsRetries!=0)return null;
         long now=SystemClock.elapsedRealtime();
         CaptureIdentity capture=product.identity;Graph before=request.captured;
         ObservationEventWatermark end=product.pairCompletedWatermark,refused=request.eventWatermark();
@@ -3763,7 +3972,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         if(request.finished)return null;
         String diagnostic=request.diagnostic(error);
         request.note(ObservationDiagnostics.Event.REQUEST_ERROR);if(request.trace!=null)request.trace.finish("failed",SystemClock.elapsedRealtime());
-        request.failedAt=SystemClock.elapsedRealtime();request.clearCtripSample("SAMPLE_REQUEST_RETIRED");request.postEffectChildDiagnostic.finish();request.initialHomeChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.resampleSeed=null;request.gate.retire();
+        request.failedAt=SystemClock.elapsedRealtime();request.clearCtripSample("SAMPLE_REQUEST_RETIRED");request.clearCtripForwardBaseline();request.postEffectChildDiagnostic.finish();request.initialHomeChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.resampleSeed=null;request.gate.retire();
         if(request.shotPending&&captureSerial==request.token){capturePending=false;captureSerial++;}
         request.shotPending=false;
         if(request.captured!=null){request.captured.close();request.captured=null;}
@@ -3851,7 +4060,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                         :request.postEffectSamplingRejected||!postEffectSamplingCurrent(sampling,now);
                 if(sampling!=null&&sampling.axReadIdentity!=null
                         &&(request.postEffectIdentityRejected||request.readRecoveryRejected))identityRefused=true;
-                if(!request.finished||request.postEffectRetrySubmission!=null||!postEffectObservationOwner(request)
+                if(request.nativeCensusBeginBoundsRetries!=0||!request.finished||request.postEffectRetrySubmission!=null||!postEffectObservationOwner(request)
                         ||identityRefused
                         ||request.readWorksStarted!=completed||request.readWorksFinished!=completed||completed<1
                         ||request.captured!=null||request.shotPending||request.resampleSeed!=null||request.cancel.isCancelled()
@@ -3877,7 +4086,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         retryObservation(request,delay,null);
     }
     private void retryObservation(final ObservationRequest request,long delay,NativeResampleSeed seed){
-        request.resetPostEffectSampling();request.resampleSeed=null;request.clearCtripSample("SAMPLE_CAPTURE_RETRY");
+        request.resetPostEffectSampling();request.resampleSeed=null;request.clearCtripSample("SAMPLE_CAPTURE_RETRY");request.clearCtripForwardBaseline();
         if(request.captured!=null){request.captured.close();request.captured=null;}
         request.gate.resetEvidence();request.nativeSample=false;request.note(ObservationDiagnostics.Event.CAPTURE_RETRY);
         if(request.trace!=null)request.trace.reset();
@@ -3933,7 +4142,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         final CaptureIdentity identity=new CaptureIdentity(request.captured,SystemClock.elapsedRealtime(),
                 request.eventWatermark(),request.nativeSample&&nativeObservationRecheckAllowed(request,request.captured),samplingProof);
         request.xiaomiHomeCaptureProof=homeSamplingProof;request.clearXiaomiHomeSample();
-        request.clearCtripSample("SAMPLE_CAPTURE_TRANSFER");
+        request.clearCtripSample("SAMPLE_CAPTURE_TRANSFER");request.clearCtripForwardBaseline();
         request.note(ObservationDiagnostics.Event.CAPTURE_START);
         capturePending=true;request.shotPending=true;lastScreenshotAt=identity.capturedAt;
         final long token=++captureSerial;request.token=token;request.phase("screenshot_callback");
@@ -4006,6 +4215,13 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     product.seed=nativeSavedGraphSeed(request,identity,after,request.events,request.unknownEvents);
                     if(product.seed!=null)request.note(ObservationDiagnostics.Event.SCREENSHOT_GRAPH_SEED_CANDIDATE);
                     recordNativeFullGraphChange(request,"screenshot_graph",request.captured,after);}
+                // Ordinary equal sampling needs no classified sampling proof. If
+                // its later screenshot pair was rejected, retain that actual
+                // refusal before another sample replaces the diagnostic pair.
+                // This copies existing values only; retry/publication stay unchanged.
+                if(retry&&product.homePair==null&&product.xiaomiHomeSamplingProof==null)
+                    recordXiaomiHomeScreenshotRefusal(request,product,after,product.xiaomiHomePairRefusal!=null?product.xiaomiHomePairRefusal:
+                            after==null?"complete_graph_unavailable":"home_pair_proof_unclassified");
                 product.nativeGraphRechecked=product.formPair==null&&product.homePair==null&&!retry&&identity.nativeRecheck&&nativeObservationRecheckAllowed(request,after);
                 // A scoped historical pair may span known target events only when ALL
                 // actual census differences were classified. Unknown events still veto.
@@ -4648,7 +4864,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             clearSnapshot();current=observation;currentGraph=graph;currentBitmap=product.bitmap;
             request.captured=null;product.bitmap=null;product.published=true;
             if(request.trace!=null)request.trace.published(observation.id,SystemClock.elapsedRealtime());
-            request.clearCtripSample("SAMPLE_REQUEST_PUBLISHED");request.postEffectChildDiagnostic.finish();request.initialHomeChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.gate.retire();activeObservation=null;
+            request.clearCtripSample("SAMPLE_REQUEST_PUBLISHED");request.clearCtripForwardBaseline();request.postEffectChildDiagnostic.finish();request.initialHomeChildDiagnostic.finish();request.ctripReadDiagnostic.finish();request.finished=true;request.gate.retire();activeObservation=null;
             request.callback.onObservation(observation);
         }catch(Exception failure){offerFailedCaptureDiagnostic(request,product);failObservation(request,"观察发布失败："+message(failure));}
         finally{if(!transferred)product.close();}
@@ -6342,24 +6558,26 @@ public final class HeptaAccessibilityService extends AccessibilityService {
     private static final class NativeAxProduct {
         final CaptureIdentity identity;final Graph original;final String id;
         final Object mode;final int publicationRecheckCount;final Map<String,Object> previousPair;
-        final NativeAxSamplePair samplePair;boolean readAfterRetryFailed;
+        final NativeAxSamplePair samplePair;final Map<String,Object> homeSampling;boolean readAfterRetryFailed;
         ObservationPairSeal seal;ObservationCaptureEvidence capture;File path;
         NativeAxPublicationCensus publicationCensus;
         NativeAxPublicationDiagnostic.Timing publicationTiming;
         PostEffectAxWindowCheck readRetry;String readFailure;
-        Map<String,Object> first,second,formHistory,inputHistory;String firstIme,secondIme;
-        boolean historical(){return formHistory!=null||inputHistory!=null;}
+        Map<String,Object> first,second,formHistory,inputHistory,homeHistory;String firstIme,secondIme;
+        boolean historical(){return formHistory!=null||inputHistory!=null||homeHistory!=null;}
         ObservationEventWatermark publicationWatermark;
         ObservationEventWatermark completed;long completedAt=-1,persistedAt=-1,windowStarted=-1,windowCompleted=-1;
         boolean windowChecked,windowMatched,published;String stage="ax_seal_graph";
         final List<Map<String,Object>> rejections=new ArrayList<Map<String,Object>>();
         NativeAxProduct(CaptureIdentity identity,Graph original,Object mode){this(identity,original,mode,null);}
-        NativeAxProduct(CaptureIdentity identity,Graph original,Object mode,NativeAxSamplePair pair){
-            this.identity=identity;this.original=original;this.mode=mode;samplePair=pair;
-            id=UUID.randomUUID().toString().replace("-","");publicationRecheckCount=0;previousPair=null;
+        NativeAxProduct(CaptureIdentity identity,Graph original,Object mode,NativeAxSamplePair pair){this(identity,original,mode,pair,null);}
+        NativeAxProduct(CaptureIdentity identity,Graph original,Object mode,NativeAxSamplePair pair,Map<String,Object> homeSampling){
+            this.identity=identity;this.original=original;this.mode=mode;samplePair=pair;this.homeSampling=homeSampling;
+            id=homeSampling==null?UUID.randomUUID().toString().replace("-",""):(String)homeSampling.get("observation_id");
+            publicationRecheckCount=0;previousPair=null;
         }
         NativeAxProduct(NativeAxProduct previous,Map<String,Object> evidence){
-            identity=previous.identity;original=previous.original;mode=previous.mode;id=previous.id;samplePair=previous.samplePair;
+            identity=previous.identity;original=previous.original;mode=previous.mode;id=previous.id;samplePair=previous.samplePair;homeSampling=previous.homeSampling;
             publicationRecheckCount=1;previousPair=ObservationCaptureEvidence.freezeMap(evidence);
             seal=previous.seal;capture=previous.capture;persistedAt=previous.persistedAt;
         }
@@ -6399,7 +6617,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         }
         Map<String,Object> evidence(long at){
             Map<String,Object> e=new java.util.LinkedHashMap<String,Object>(capture.evidence());
-            e.put("schema",capture.metadataSchema());e.put("mode",capture.inputHistory()?"complete_native_ax_empty_search_input_history":
+            e.put("schema",capture.metadataSchema());e.put("mode",capture.homeHistory()?"complete_native_ax_ctrip_home_history":
+                    capture.inputHistory()?"complete_native_ax_empty_search_input_history":
                     capture.formHistory()?"complete_native_ax_form_history":"complete_native_ax_pair");
             e.put("capture_requested_elapsed_ms",identity.capturedAt);e.put("published_elapsed_ms",at);
             e.put("capture_age_at_publication_ms",at-identity.capturedAt);
@@ -6428,6 +6647,14 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 e.put("publication_census_artifact",publicationCensus.evidence());
                 e.put("publication_event_watermark",nativeAxWatermark(publicationWatermark));
                 e.put("publication_window_matched",windowMatched);
+            }
+            if(capture.homeHistory()){
+                e.put("historical_home_planning_only",true);e.put("published_pair_is_current_tree_claimed",false);
+                e.put("home_history",capture.homeHistoryEvidence());
+                e.put("publication_event_watermark",nativeAxWatermark(publicationWatermark));
+                e.put("events_after_complete_census_admitted",publicationWatermark.events!=completed.events);
+                e.put("post_census_events_use","historical_home_planning_only");e.put("publication_window_matched",windowMatched);
+                e.put("events_after_complete_census_admitted_endpoint","recorded_publication_watermark");
             }
             if(capture.formHistory()){
                 e.put("historical_form_planning_only",true);e.put("published_pair_is_current_tree_claimed",false);
@@ -6471,12 +6698,221 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         e.put("left",graph.bounds.left);e.put("top",graph.bounds.top);e.put("right",graph.bounds.right);e.put("bottom",graph.bounds.bottom);
         return e;
     }
+    /** Private origin binding for the existing begin-window refusal. Copied
+     * rectangles are diagnostics; only this same worker's typed begin failure
+     * can request another complete read, never publish an observation. */
+    private static final class NativeCensusWindowReadFailure {
+        final HeptaAccessibilityService issuer;final Graph graph;final StaleObservation failure;
+        final int displayId,windowId,targetLayer;final int[] expected,reported,root;
+        final boolean targetFound,knownGeometryChange;
+        NativeCensusWindowReadFailure(HeptaAccessibilityService issuer,Graph graph,StaleObservation failure,
+                int targetLayer,Rect targetBounds,int[] expected){
+            this.issuer=issuer;this.graph=graph;this.failure=failure;
+            displayId=graph.displayId;windowId=graph.windowId;this.targetLayer=targetLayer;
+            this.expected=expected!=null&&expected.length==4?expected.clone():null;
+            reported=targetBounds==null?null:new int[]{targetBounds.left,targetBounds.top,targetBounds.right,targetBounds.bottom};
+            root=graph.bounds==null?null:new int[]{graph.bounds.left,graph.bounds.top,graph.bounds.right,graph.bounds.bottom};
+            targetFound=targetLayer>=0&&reported!=null;
+            knownGeometryChange=targetFound&&this.expected!=null&&root!=null;
+        }
+        boolean sameCopiedGraph(HeptaAccessibilityService service,Graph current){
+            if(issuer!=service||graph!=current||!knownGeometryChange||current.displayId!=displayId
+                    ||current.windowId!=windowId||current.bounds==null||current.windowMetadata==null)return false;
+            int[] now=current.windowMetadata.windowBounds();
+            return java.util.Arrays.equals(expected,now)&&root[0]==current.bounds.left&&root[1]==current.bounds.top
+                    &&root[2]==current.bounds.right&&root[3]==current.bounds.bottom;
+        }
+        void diagnostics(Map<String,Object> out){
+            out.put("target_window_found",targetFound);out.put("target_window_layer",targetLayer);
+            out.put("target_window_id",windowId);out.put("target_display_id",displayId);
+            out.put("expected_window_bounds_known",expected!=null);out.put("window_geometry_only",knownGeometryChange);
+            String[] edges={"left","top","right","bottom"};
+            for(int i=0;i<4;i++){
+                out.put("expected_window_"+edges[i],expected==null?-1:expected[i]);
+                out.put("reported_window_"+edges[i],reported==null?-1:reported[i]);
+                out.put("selected_root_"+edges[i],root==null?-1:root[i]);
+            }
+        }
+    }
+    private static final class NativeCensusUnavailable extends IllegalArgumentException {
+        final Graph graph;
+        NativeCensusUnavailable(Graph graph){super("complete native AX census missing");this.graph=graph;}
+    }
+    private void requireNativeTargetWindowBounds(Graph graph,int targetLayer,Rect targetBounds,int[] expected){
+        if(targetLayer<0||targetBounds==null||expected==null||expected.length!=4
+                ||targetBounds.left!=expected[0]||targetBounds.top!=expected[1]||targetBounds.right!=expected[2]
+                ||targetBounds.bottom!=expected[3]||!targetBounds.contains(graph.bounds)){
+            StaleObservation changed=new StaleObservation("原生目标窗口或根范围变化");
+            graph.nativeCensusWindowFailure=new NativeCensusWindowReadFailure(this,graph,changed,targetLayer,targetBounds,expected);
+            throw changed;
+        }
+    }
+    private static void bindNativeCensusBeginWindowFailure(Graph graph,Exception failure){
+        NativeCensusWindowReadFailure window=graph.nativeCensusWindowFailure;
+        if(window!=null&&window.graph==graph&&window.failure==failure)graph.nativeCensusBeginWindowFailure=window;
+    }
+    private static void bindNativeCensusSampleRefusal(ObservationRequest request,Graph graph,IllegalArgumentException failure){
+        if(failure instanceof NativeCensusUnavailable&&((NativeCensusUnavailable)failure).graph==graph
+                &&graph.nativeCensusBeginWindowFailure!=null
+                &&graph.nativeCensusBeginWindowFailure==graph.nativeCensusWindowFailure)
+            graph.nativeCensusRefusedRequest=request;
+    }
+    /** Copied evidence only. Live controller, lease, profile and authorization
+     * checks remain in retryNativeCensusBeginBounds before scheduling. */
+    private boolean nativeCensusBeginBoundsEvidence(ObservationRequest request,Graph graph,long now){
+        if(request==null||graph==null||graph.nativeCensusRefusedRequest!=request
+                ||graph.nativeCensusBeginWindowFailure==null
+                ||graph.nativeCensusBeginWindowFailure!=graph.nativeCensusWindowFailure
+                ||!graph.nativeCensusBeginWindowFailure.sameCopiedGraph(this,graph)
+                ||request.nativeCensusBeginBoundsRetries!=0
+                ||request.readWorksStarted!=request.readWorksFinished
+                ||request.readWorksStarted<1||graph.readStartedElapsedMs<request.started
+                ||graph.readCompletedElapsedMs<graph.readStartedElapsedMs||graph.readCompletedElapsedMs>now
+                ||now<request.started||now>=request.deadline
+                ||now>=request.postEffectTaskDeadline||now>=request.postEffectTransitionDeadline
+                ||request.displayId<=1||request.displayId!=graph.displayId
+                ||!graph.nativeObservationComplete||!completeNativeObservationGraph(graph)
+                ||graph.state==null||graph.state.imeVisibility!=ImeVisibility.HIDDEN
+                ||graph.nativeActionNodes!=null||graph.nativeActionWindows!=null
+                ||graph.nativeActionBuilding!=null||graph.nativeCensusNodeAttempts!=0)return false;
+        return true;
+    }
+    /** Consumes only this request's fresh-read budget. Lock the existing
+     * successor sampling path; current-request complete reads remain eligible. */
+    private static boolean spendNativeCensusBeginBoundsRetry(ObservationRequest request){
+        if(request.nativeCensusBeginBoundsRetries!=0)return false;
+        request.nativeCensusBeginBoundsRetries++;
+        request.postEffectSamplingRejected=true;
+        return true;
+    }
+    /** One new read in the SAME original observation request. The failed graph
+     * is closed by acceptSample; it cannot seed a pair, a prompt or an action. */
+    private boolean retryNativeCensusBeginBounds(final ObservationRequest request,Graph graph){
+        long now=SystemClock.elapsedRealtime();
+        if(!nativeCensusBeginBoundsEvidence(request,graph,now)
+                ||request.postEffectRetrySubmission!=null
+                ||request.postEffectPermit instanceof NativeAppSession.ProductTypeReadAccess
+                ||!nativeAxPostEffectSamplingOwner(request,now)
+                ||!nativeObservationRecheckAllowed(request,graph)||!nativeTextObservationAllowed(request,graph)
+                ||observationIoBusy.get())return false;
+        synchronized(request){
+            now=SystemClock.elapsedRealtime();
+            if(request.finished||activeObservation!=request||request.cancel.isCancelled()
+                    ||!nativeCensusBeginBoundsEvidence(request,graph,now)||request.unknownEvents!=0
+                    ||request.gate.sample(now,null,true)!=ObservationStabilityGate.Result.WAIT
+                    ||!spendNativeCensusBeginBoundsRetry(request))return false;
+            request.resampleSeed=null;request.nativeSample=false;
+            request.nativeAxSample=null;request.nativeAxReadyPair=null;request.nativeAxHomeSamplingProof=null;
+            request.clearCtripSample("SAMPLE_NATIVE_BEGIN_BOUNDS_RETRY");request.clearXiaomiHomeSample();
+            request.gate.resetEvidence();if(request.trace!=null)request.trace.reset();
+            request.note(ObservationDiagnostics.Event.SAMPLE_NATIVE_BEGIN_BOUNDS_RETRY);
+        }
+        request.phase("sample_gap");
+        return main.postDelayed(new Runnable(){public void run(){sampleObservation(request);}},request.gate.nextSampleDelay(now));
+    }
+
+    /** Failure-only copies of values already read by this worker. No node,
+     * window, permission or display is read and no incomplete graph is admitted. */
+    private static void recordNativeCensusCopyFailure(Graph graph,String stage,Exception failure){
+        if(graph==null||graph.nativeCensusFailureStage!=null)return;
+        graph.nativeCensusFailureStage=stage;
+        graph.nativeCensusFailureCode=nativeCensusCopyFailureCode(failure);
+        String type=failure==null?"unknown":failure.getClass().getName();
+        graph.nativeCensusFailureClass=type.length()<=160&&type.matches("[A-Za-z0-9_.$]+")?type:"unknown";
+        graph.nativeCensusCopiedBeforeFailure=graph.nativeActionBuilding==null?-1:graph.nativeActionBuilding.size();
+    }
+    private static String nativeCensusCopyFailureCode(Exception failure){
+        String message=failure==null?null:failure.getMessage();
+        if(message!=null&&message.startsWith("stale:"))message=message.substring(6);
+        if(message==null)return "unclassified_exception";
+        switch(message){
+            case "原生完整快照没有当前任务授权":return "task_authorization_unavailable";
+            case "原生显示尺寸或旋转未知":return "display_or_rotation_unknown";
+            case "原生显示范围未知":return "display_dimensions_unknown";
+            case "原生动作窗口集合或元数据不可用":return "window_metadata_or_capability_unavailable";
+            case "原生动作窗口集合缺失":return "reported_windows_missing";
+            case "原生动作窗口集合超出完整预算":return "reported_windows_budget";
+            case "原生动作窗口身份未知":return "reported_window_identity_unknown";
+            case "原生动作窗口范围未知":return "reported_window_bounds_unknown";
+            case "原生动作窗口身份重复":return "reported_window_identity_duplicate";
+            case "原生目标窗口类型变化":return "target_window_type_changed";
+            case "原生导航复核要求已知隐藏输入法":return "reported_ime_present";
+            case "原生目标窗口或根范围变化":return "target_window_or_root_bounds_changed";
+            case "原生目标根被报告窗口覆盖":return "target_root_covered_by_reported_window";
+            case "native census node cap":return "raw_node_limit";
+            case "native census text/byte cap":return "raw_text_or_byte_limit";
+            case "原生完整快照、输入法或窗口集合变化":return "complete_snapshot_ime_or_window_set_changed";
+            case "原生显示已退休":return "display_retired";
+            case "原生显示尺寸或旋转变化":return "display_dimensions_or_rotation_changed";
+            default:return "unclassified_exception";
+        }
+    }
+    private static Map<String,Object> nativeCensusRefusalValues(Graph graph){
+        Map<String,Object> out=new LinkedHashMap<String,Object>();
+        PhoneObservation.CollectionStats stats=graph.collectionStats;
+        ObservedWindowMetadata window=graph.windowMetadata;
+        out.put("native_observation_complete",graph.nativeObservationComplete);
+        out.put("complete_graph_predicate",completeNativeObservationGraph(graph));
+        out.put("graph_truncated",graph.truncated);
+        out.put("stats_present",stats!=null);out.put("stats_truncated",stats!=null&&stats.truncated());
+        out.put("visited",stats==null?-1:stats.visited);out.put("retained",stats==null?-1:stats.retained);
+        out.put("pending",stats==null?-1:stats.pending);out.put("child_slots_omitted",stats==null?-1L:stats.childSlotsOmitted);
+        out.put("node_budget_omissions",stats==null?-1:stats.nodeBudgetOmissions);
+        out.put("text_budget_omissions",stats==null?-1:stats.textBudgetOmissions);
+        out.put("collection_elapsed_ms",stats==null?-1L:stats.elapsedMs);
+        out.put("row_count",graph.rows.size());out.put("ref_count",graph.refs.size());
+        out.put("ime_visibility",graph.state==null?"missing":graph.state.imeVisibility.name().toLowerCase(java.util.Locale.ROOT));
+        out.put("raw_census_available",graph.nativeActionNodes!=null);
+        out.put("raw_count",graph.nativeActionNodes==null?-1:graph.nativeActionNodes.size());
+        out.put("raw_node_attempts",graph.nativeCensusNodeAttempts);
+        out.put("raw_copied_before_failure",graph.nativeCensusCopiedBeforeFailure);
+        out.put("raw_text_utf16",graph.nativeActionText);out.put("raw_json_bytes",graph.nativeActionBytes);
+        out.put("reported_windows_available",graph.nativeActionWindows!=null);
+        out.put("window_status",window==null?"missing":window.status);
+        out.put("window_type",window==null||window.type==null?-1:window.type.intValue());
+        out.put("window_display_matches",window!=null&&window.displayId!=null&&window.displayId.intValue()==graph.displayId);
+        out.put("window_root_class_truncated",window!=null&&window.rootClassTruncated);
+        out.put("window_title_truncated",window!=null&&window.titleTruncated);
+        int[] root=window==null?null:window.rootBounds(),bounds=window==null?null:window.windowBounds();
+        out.put("root_bounds_match",root!=null&&graph.bounds!=null&&root[0]==graph.bounds.left&&root[1]==graph.bounds.top
+                &&root[2]==graph.bounds.right&&root[3]==graph.bounds.bottom);
+        out.put("window_contains_root",root!=null&&bounds!=null&&bounds[0]<=root[0]&&bounds[1]<=root[1]&&bounds[2]>=root[2]&&bounds[3]>=root[3]);
+        int packages=0,missingPaths=0,duplicatePaths=0,selections=0,references=0,signatures=0,changedSignatures=0;
+        java.util.HashSet<String> paths=new java.util.HashSet<String>();
+        for(PhoneObservation.Node row:graph.rows){
+            if(!java.util.Objects.equals(graph.packageName,row.packageName))packages++;
+            if(row.nativeTreePath==null)missingPaths++;else if(!paths.add(row.nativeTreePath))duplicatePaths++;
+            if(!row.selectionStateObserved)selections++;
+            NodeRef ref=graph.refs.get(row.id);
+            if(ref==null)references++;
+            if(row.observedAppTreeSignature==null)signatures++;
+            else if(ref!=null&&!row.observedAppTreeSignature.equals(ref.appTreeSignature))changedSignatures++;
+        }
+        out.put("package_mismatch_count",packages);out.put("missing_native_path_count",missingPaths);
+        out.put("duplicate_native_path_count",duplicatePaths);out.put("unobserved_selection_count",selections);
+        out.put("missing_reference_count",references);out.put("missing_signature_count",signatures);
+        out.put("signature_mismatch_count",changedSignatures);
+        out.put("frozen_window_available",frozenObservationWindow(graph)!=null);
+        out.put("raw_count_matches_visited",stats!=null&&graph.nativeActionNodes!=null&&graph.nativeActionNodes.size()==stats.visited);
+        out.put("native_width",graph.nativeActionWidth);out.put("native_height",graph.nativeActionHeight);
+        out.put("read_started_elapsed_ms",graph.readStartedElapsedMs);out.put("read_completed_elapsed_ms",graph.readCompletedElapsedMs);
+        out.put("failure_stage",graph.nativeCensusFailureStage==null?"none":graph.nativeCensusFailureStage);
+        out.put("failure_code",graph.nativeCensusFailureCode==null?"none":graph.nativeCensusFailureCode);
+        out.put("exception_class",graph.nativeCensusFailureClass==null?"none":graph.nativeCensusFailureClass);
+        if(graph.nativeCensusWindowFailure!=null)graph.nativeCensusWindowFailure.diagnostics(out);
+        return java.util.Collections.unmodifiableMap(out);
+    }
+    private static void recordNativeCensusRefusal(ObservationRequest request,Graph graph){
+        if(request.trace==null||graph==null)return;
+        try{request.trace.nativeCensusUnavailable(nativeCensusRefusalValues(graph),SystemClock.elapsedRealtime());}
+        catch(RuntimeException unavailable){/* Preserve the original complete-census refusal. */}
+    }
     /** Copies every node in the original complete census, never the compact diagnostic rows. */
     private static Map<String,Object> nativeAxCensus(Graph graph){
         FrozenObservationWindow window=frozenObservationWindow(graph);
         if(window==null||!completeNativeObservationGraph(graph)||graph.collectionStats==null
                 ||graph.nativeActionNodes.size()!=graph.collectionStats.visited)
-            throw new IllegalArgumentException("complete native AX census missing");
+            throw new NativeCensusUnavailable(graph);
         Map<String,Object> e=new java.util.LinkedHashMap<String,Object>();
         e.put("identity",nativeAxIdentity(graph));e.put("complete",true);e.put("truncated",graph.truncated);
         e.put("read_started_elapsed_ms",graph.readStartedElapsedMs);e.put("read_completed_elapsed_ms",graph.readCompletedElapsedMs);
@@ -6524,6 +6960,25 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             value.put("provider_version_code",target.versionCode);value.put("provider_base_apk_sha256",target.apkHashes.get("base"));
             value.put("comparison",proof);requireObservationWork(request);
             return ObservationCaptureEvidence.freezeMap(value);
+        }catch(IllegalArgumentException unclassified){return null;}
+    }
+    /** Only the original initial text-AX Ctrip HOME owner may publish this
+     * classified full pair. The unchanged OPEN guard must re-read before input. */
+    private Map<String,Object> nativeAxHomeHistory(ObservationRequest request,NativeAxProduct product,Graph after){
+        if(!nativeAxInitialSamplingOwner(request,SystemClock.elapsedRealtime())
+                ||!nativeTextObservationAllowed(request,product.original)||!nativeTextObservationAllowed(request,after)
+                ||request.captured!=product.original||request.nativeAxMode!=product.mode
+                ||product.identity.frozenWindow==null
+                ||!product.identity.frozenWindow.matches(frozenObservationWindow(after)))return null;
+        ProfileTarget target=request.background.profileTarget();requireObservationWork(request);
+        try{
+            Map<String,Object> binding=new java.util.LinkedHashMap<String,Object>(nativeAxIdentity(product.original));
+            binding.put("observation_id",product.id);
+            Map<String,Object> proof=NativeCtripFormObservation.compareHomeAxCensuses(product.first,product.second,binding,target.apkSetSha256);
+            Map<String,Object> value=new java.util.LinkedHashMap<String,Object>();
+            value.put("phase",NativeCtripFlightPage.HOME);value.put("installed_set_sha256",target.apkSetSha256);
+            value.put("provider_version_code",target.versionCode);value.put("provider_base_apk_sha256",target.apkHashes.get("base"));
+            value.put("comparison",proof);requireObservationWork(request);return ObservationCaptureEvidence.freezeMap(value);
         }catch(IllegalArgumentException unclassified){return null;}
     }
     /** Only a complete installed-profile empty-input pair may be published as
@@ -6679,6 +7134,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         }catch(RuntimeException unavailable){return null;}
     }
     private PostEffectSamplingRetry postEffectAxReadCandidate(ObservationRequest request,NativeAxProduct product){
+        if(request.nativeCensusBeginBoundsRetries!=0)return null;
         PostEffectAxWindowCheck checked=product.readRetry;long now=SystemClock.elapsedRealtime();
         if(checked==null||checked.issuer!=this||!checked.current(request)||!postEffectObservationOwner(request)
                 ||product.readFailure==null||product.publicationRecheckCount!=0||product.seal!=null
@@ -6697,14 +7153,23 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             }else failObservation(request,"文本AX观察没有同次完整原生授权");
             return;
         }
-        final NativeAxSamplePair pair;
-        synchronized(request){pair=request.nativeAxReadyPair;request.nativeAxReadyPair=null;request.nativeAxSample=null;}
+        final NativeAxSamplePair pair;final Map<String,Object> homeSampling;
+        synchronized(request){
+            pair=request.nativeAxReadyPair;homeSampling=request.nativeAxHomeSamplingProof;
+            request.nativeAxReadyPair=null;request.nativeAxSample=null;request.nativeAxHomeSamplingProof=null;
+        }
+        if(homeSampling!=null&&(pair!=null||!nativeAxInitialSamplingOwner(request,SystemClock.elapsedRealtime())
+                ||!request.requestId.equals(homeSampling.get("request_id"))
+                ||!nativeAxCensus(request.captured).equals(homeSampling.get("second"))
+                ||!nativeAxWatermark(request.eventWatermark()).equals(homeSampling.get("second_completed_watermark")))){
+            failObservation(request,"首页采样与当前实际捕获绑定不一致",true);return;
+        }
         if(pair!=null&&(!nativeAxSamplePairCurrent(request,pair,request.captured)||!pair.claimed.compareAndSet(false,true))){
             failObservation(request,"完整页面采样的当前绑定已变化，本次任务已结束",true);return;
         }
         if(!observationIoBusy.compareAndSet(false,true)){failObservation(request,"先前屏幕读取尚未退出");return;}
         final CaptureIdentity identity=pair==null?new CaptureIdentity(request.captured,SystemClock.elapsedRealtime(),request.eventWatermark(),true):pair.first.identity;
-        final NativeAxProduct product=new NativeAxProduct(identity,request.captured,request.nativeAxMode,pair);
+        final NativeAxProduct product=new NativeAxProduct(identity,request.captured,request.nativeAxMode,pair,homeSampling);
         request.note(ObservationDiagnostics.Event.AX_CAPTURE_START);request.worker(true);
         submitNativeAxPair(request,product);
     }
@@ -6754,11 +7219,16 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     product.first=product.samplePair==null?nativeAxCensus(product.original):product.samplePair.first.census;product.second=nativeAxCensus(after);
                     product.firstIme=product.original.state.imeVisibility.name().toLowerCase(java.util.Locale.ROOT);
                     product.secondIme=after.state.imeVisibility.name().toLowerCase(java.util.Locale.ROOT);
-                    if(product.publicationRecheckCount==0)product.formHistory=nativeAxFormHistory(request,product,after);
+                    if(product.publicationRecheckCount==0){
+                        product.formHistory=nativeAxFormHistory(request,product,after);
+                        if(product.formHistory==null)product.homeHistory=nativeAxHomeHistory(request,product,after);
+                        if(product.homeSampling!=null&&product.homeHistory==null)
+                            throw new IllegalArgumentException("classified HOME sampling requires its own complete HOME seal");
+                    }
                     boolean equal=request.captured==product.original&&identity.matches(after)&&nativeObservationRecheckAllowed(request,after)
                             &&identity.frozenWindow!=null&&identity.frozenWindow.matches(frozenObservationWindow(after))
                             &&nativeAxEqual(product.first,product.second);
-                    if(!equal&&product.formHistory==null&&product.publicationRecheckCount==0)
+                    if(!equal&&product.formHistory==null&&product.homeHistory==null&&product.publicationRecheckCount==0)
                         product.inputHistory=nativeAxInputHistory(request,product,after);
                     if(!equal&&!product.historical()){request.note(ObservationDiagnostics.Event.AX_GRAPH_CHANGED);retry=true;
                         product.reject(product.stage,"graph_changed",request.eventWatermark(),SystemClock.elapsedRealtime());
@@ -6792,10 +7262,15 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     binding.put("profile_window",product.first.get("profile_window"));
                     binding.put("profile_action_identity",product.first.get("profile_owner"));
                     Map<String,Object> receipt=new java.util.LinkedHashMap<String,Object>();
-                    receipt.put("schema",product.inputHistory!=null?"hepta.native-ax-empty-search-input-history.v1":
+                    receipt.put("schema",product.homeHistory!=null?"hepta.native-ax-ctrip-home-history.v1":product.inputHistory!=null?"hepta.native-ax-empty-search-input-history.v1":
                             product.formHistory==null?"hepta.native-ax-capture.v1":"hepta.native-ax-form-history.v1");
-                    receipt.put("kind",product.inputHistory!=null?ObservationCaptureEvidence.NATIVE_AX_INPUT_HISTORY:
+                    receipt.put("kind",product.homeHistory!=null?ObservationCaptureEvidence.NATIVE_AX_HOME_HISTORY:product.inputHistory!=null?ObservationCaptureEvidence.NATIVE_AX_INPUT_HISTORY:
                             product.formHistory==null?ObservationCaptureEvidence.NATIVE_AX:ObservationCaptureEvidence.NATIVE_AX_FORM_HISTORY);
+                    if(product.homeHistory!=null){
+                        receipt.put("home_history",product.homeHistory);receipt.put("historical_home_planning_only",true);
+                        receipt.put("published_pair_is_current_tree_claimed",false);
+                        if(product.homeSampling!=null)receipt.put("home_sampling",product.homeSampling);
+                    }
                     if(product.formHistory!=null){
                         receipt.put("form_history",product.formHistory);receipt.put("historical_form_planning_only",true);
                         receipt.put("published_pair_is_current_tree_claimed",false);
@@ -6811,7 +7286,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     receipt.put("second_completed_watermark",nativeAxWatermark(product.completed));receipt.put("complete_census_endpoint_frozen",true);
                     receipt.put("visual_model",false);receipt.put("screenshot_present",false);receipt.put("publication_refreshes_capture_age",false);
                     receipt.put("grants_action_authority",false);receipt.put("business_completion_verified",false);
-                    byte[] bytes=product.inputHistory!=null?ObservationCaptureEvidence.nativeAxInputHistoryBytes(receipt):
+                    byte[] bytes=product.homeHistory!=null?ObservationCaptureEvidence.nativeAxHomeHistoryBytes(receipt):
+                            product.inputHistory!=null?ObservationCaptureEvidence.nativeAxInputHistoryBytes(receipt):
                             product.formHistory==null?ObservationCaptureEvidence.nativeAxBytes(receipt):
                             ObservationCaptureEvidence.nativeAxFormHistoryBytes(receipt);requireObservationWork(request);
                     if(!nativeAxPublicationCovered(product,request.eventWatermark())){
@@ -6833,7 +7309,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                         try{receiptHash=ObservationCaptureEvidence.hash(read.bytes);}
                         finally{NativeAxPublicationDiagnostic.mark(product.publicationTiming,2,false);}
                         NativeAxPublicationDiagnostic.mark(product.publicationTiming,3,true);
-                        try{product.capture=product.inputHistory!=null?
+                        try{product.capture=product.homeHistory!=null?
+                                ObservationCaptureEvidence.fromSealedNativeAxHomeHistory(receipt,read.bytes,receiptHash):product.inputHistory!=null?
                                 ObservationCaptureEvidence.fromSealedNativeAxInputHistory(receipt,read.bytes,receiptHash):
                                 product.formHistory==null?
                                 ObservationCaptureEvidence.fromSealedNativeAx(receipt,read.bytes,receiptHash):
@@ -9602,10 +10079,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
                 ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base")))return false;
         NativeAppGoal goal=task.nativeGoal;
-        return NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)&&goal.readsXiaomiProduct()
-                &&NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)&&goal.orderPreview!=null&&goal.orderPreview.quantity==1
-                &&("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition)
-                    ||"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition));
+        return goal.xiaomiVisualNavigationRequested();
     }
     private Map<String,Object> nativeHomePair(ObservationRequest request,ObservationProduct product,Graph after,boolean publication){
         Map<String,Object> ctrip=nativeCtripHomePair(request,product,after,publication);
@@ -9617,15 +10091,27 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         if(product!=null)product.xiaomiHomePairRefusal=reason;return null;
     }
     private void recordXiaomiHomeScreenshotRefusal(ObservationRequest request,ObservationProduct product,Graph after,String reason){
-        if(request.trace==null||product==null||product.xiaomiHomeSamplingProof==null)return;
+        if(request.trace==null||product==null||product.identity==null||product.pairCompletedWatermark==null)return;
         try{
-            if(!xiaomiHomeOwner(request))return;
+            // Diagnostic eligibility does not depend on the rejected HOME proof.
+            // It still requires this live admitted managed Xiaomi read owner.
+            if(!xiaomiObservationDiagnosticOwner(request))return;
             request.trace.xiaomiHomeScreenshotRejected(reason,nativeDiagnosticCensus(request.captured),nativeDiagnosticCensus(after),
                     observationDiagnosticWatermark(product.identity.eventWatermark),
                     observationDiagnosticWatermark(product.pairCompletedWatermark),
                     observationDiagnosticWatermark(request.eventWatermark()),product.identity.capturedAt,
                     product.pairStartedAt,product.pairCompletedAt,SystemClock.elapsedRealtime());
         }catch(RuntimeException unavailable){/* Optional diagnostics cannot change the existing rejection. */}
+    }
+    /** Preserve the exact existing census exception and its copied refusal facts.
+     * No missing census is completed, replaced, retried or accepted here. */
+    private Map<String,Object> nativeXiaomiHomeCensus(ObservationRequest request,Graph graph){
+        try{return nativeAxCensus(graph);}
+        catch(IllegalArgumentException unavailable){
+            try{if(xiaomiObservationDiagnosticOwner(request))recordNativeCensusRefusal(request,graph);}
+            catch(RuntimeException diagnosticUnavailable){/* Preserve the original exception. */}
+            throw unavailable;
+        }
     }
     private Map<String,Object> nativeXiaomiHomePair(ObservationRequest request,ObservationProduct product,Graph after,boolean publication){
         if(product!=null)product.xiaomiHomePairRefusal=null;
@@ -9661,8 +10147,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             // observation or a task/request ID substituted for one.
             if(product.id==null)product.id=UUID.randomUUID().toString().replace("-","");
             Map<String,Object> binding=new LinkedHashMap<String,Object>();binding.put("observation_id",product.id);
-            Map<String,Object> first=publication?product.homeFirstCensus:nativeAxCensus(request.captured);
-            Map<String,Object> fresh=nativeAxCensus(after);
+            Map<String,Object> first=publication?product.homeFirstCensus:nativeXiaomiHomeCensus(request,request.captured);
+            Map<String,Object> fresh=nativeXiaomiHomeCensus(request,after);
             Map<String,Object> proof=NativeXiaomiSearchInputObservation.compareHomeAxCensuses(first,fresh,binding,target.apkSetSha256);
             requireObservationWork(request);
             if(!xiaomiHomeOwner(request)||request.initialHomeIdentityRejected)
@@ -10206,6 +10692,11 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         if(locked(work.background))return "当前显示范围的锁状态或后台显示凭据不可用";
         try{requireBackgroundObservation(taskId,expected);}catch(Exception mismatch){return "后台观察无效："+message(mismatch);}
         if(expected!=current||graph==null||!expected.id.equals(action.observationId))return "stale:观察标识已失效";
+        if(expected.capture!=null&&expected.capture.homeHistory()&&!"wait".equals(action.action)&&!"done".equals(action.action)){
+            if(!nativeFlightOpenGuard(work)||!"click".equals(action.action))
+                return "stale:历史首页只能经本次机票入口原生Guard重新完整校验";
+            expected.capture.requireHomeHistoryTarget(work.nativeGuard.targetNode.path);
+        }
         if(expected.capture!=null&&expected.capture.formHistory()&&!"wait".equals(action.action)&&!"done".equals(action.action)){
             if(work==null||work.nativeGuard==null||!"click".equals(action.action)
                     ||!(NativeActionSnapshotCheck.YEAR.equals(work.nativeGuard.purpose)
@@ -10361,7 +10852,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     }
                     web.beforeNativeClickInvocation(action,modelRunId);
                 }
-                if(expected.capture!=null&&expected.capture.formHistory()
+                if(expected.capture!=null&&(expected.capture.formHistory()||expected.capture.homeHistory())
                         ||work!=null&&(work.nativeActionRevalidated||nativeSearchEntryGuard(work)||nativeFlightOpenGuard(work)||nativeProductQueryGuard(work)
                         ||work.nativeGuard!=null&&(NativeActionSnapshotCheck.PREVIEW_SKU.equals(work.nativeGuard.purpose)
                         ||NativeActionSnapshotCheck.cityProbePurpose(work.nativeGuard.purpose)||nativeOrderPreviewGuard(work)))){
@@ -10455,6 +10946,10 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         QualificationScope.require(scope.config==null,"fixed intent tools are outside legacy qualification scope");
         final int caller=android.os.Process.myUid();
         final String payload="notes.create".equals(action.action)?action.text:action.query;
+        final String notesTitle="notes.create".equals(action.action)
+                ?notesTaskPhaseFor(taskId,authorization).titleForCreate(action,target):null;
+        if(notesTitle!=null&&target.profileNotes==null&&(work==null||work.notesCreateFresh==null))
+            throw new IllegalStateException("named Notes requires the original model-bound fresh background create");
         recheckFixedIntent(taskId,target,caller);
         final BackgroundSession background=backgroundFor(taskId);
         final int display=background==null?Display.DEFAULT_DISPLAY:background.displayId();
@@ -10462,14 +10957,14 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         // Consume and fsync before either ordinary Android or broker call. A failed journal cannot dispatch.
         actionPhase(work,"attempt_journal");
         final FixedIntentAttemptGuard.Attempt attempt=ledger.consume(new FixedIntentAttemptGuard.Binding(taskId,run,expected.id,
-                expected.packageName,expected.windowId,display,background==null?null:background.generation,target,payload));
+                expected.packageName,expected.windowId,display,background==null?null:background.generation,target,payload,notesTitle));
         try{
             if(cancel.isCancelled())throw new IllegalStateException("task cancelled before fixed intent");
             String invalid=validate(taskId,expected,action,labels,cancel,work);if(invalid!=null)throw new IllegalStateException(invalid);
             scopeBeforeDispatch(taskId,scope,expected,action,null,false,work);authorizationBeforeDispatch(taskId,authorization,action,run);
             recheckFixedIntent(taskId,target,caller);
             if(background==null){
-                Intent intent=org.trillionnium.hepta.background.FixedIntentDispatch.intent(target,payload);
+                Intent intent=org.trillionnium.hepta.background.FixedIntentDispatch.intent(target,payload,notesTitle);
                 ledger.entering(attempt);enterActionEffect(work);
                 try{startActivity(intent);actionEffectReturned(work,Boolean.TRUE);ledger.finished(attempt,Boolean.TRUE);}
                 catch(Exception unknown){ledger.finished(attempt,null);callback.onResult(new ActionOutcome(false,true,false,"固定本地入口派发结果未知，不自动重试："+message(unknown)).withFixedIntent(new JSONObject(ledger.evidence(attempt))));return;}
@@ -10485,8 +10980,8 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                     recheckFixedIntent(taskId,target,caller);
                     ledger.entering(attempt);entered=true;enterActionEffect(work);
                     JSONObject response=target.profileNotes==null
-                            ?background.fixedIntent(target,payload,attempt.id,actionCancellation(work,cancel),work==null?Long.MAX_VALUE:work.state.deadlineElapsed)
-                            :background.managedNotesIntent(target,payload,attempt.id,work==null?null:work.profileDispatchProof,
+                            ?background.fixedIntent(target,payload,notesTitle,attempt.id,actionCancellation(work,cancel),work==null?Long.MAX_VALUE:work.state.deadlineElapsed)
+                            :background.managedNotesIntent(target,payload,notesTitle,attempt.id,work==null?null:work.profileDispatchProof,
                                     actionCancellation(work,cancel),work==null?Long.MAX_VALUE:work.state.deadlineElapsed);
                     actionEffectReturned(work,Boolean.TRUE);
                     ledger.finished(attempt,Boolean.TRUE);
@@ -10819,6 +11314,11 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         Map<String,Object> nativeActionWindows;int nativeActionText,nativeActionBytes,nativeActionWidth,nativeActionHeight;
         long nativeActionCapturedAt,readStartedElapsedMs,readCompletedElapsedMs;
         String nativeActionTaskId,nativeActionAuthorizationSha,nativeActionSelectionSha,nativeActionTargetSha,nativeActionGoalSha;
+        // Failure-only copied scalars; deliberately not transferred by copyForAction.
+        String nativeCensusFailureStage,nativeCensusFailureCode,nativeCensusFailureClass;
+        int nativeCensusNodeAttempts,nativeCensusCopiedBeforeFailure=-1;
+        NativeCensusWindowReadFailure nativeCensusWindowFailure,nativeCensusBeginWindowFailure;
+        ObservationRequest nativeCensusRefusedRequest;
         void freezeFlightSnapshots(GraphBudget budget){
             if(flightNativeSnapshot==null)return;
             try{
@@ -11225,10 +11725,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 if(window.getType()==AccessibilityWindowInfo.TYPE_INPUT_METHOD)throw new StaleObservation("原生导航复核要求已知隐藏输入法");
             }
             int[] expected=graph.windowMetadata.windowBounds();
-            if(targetLayer<0||targetBounds==null||expected==null||expected.length!=4
-                    ||targetBounds.left!=expected[0]||targetBounds.top!=expected[1]||targetBounds.right!=expected[2]
-                    ||targetBounds.bottom!=expected[3]||!targetBounds.contains(graph.bounds))
-                throw new StaleObservation("原生目标窗口或根范围变化");
+            requireNativeTargetWindowBounds(graph,targetLayer,targetBounds,expected);
             for(AccessibilityWindowInfo window:windows)if(window.getId()!=graph.windowId&&window.getLayer()>=targetLayer){
                 checkReadBudget(budget);Rect bounds=new Rect();window.getBoundsInScreen(bounds);
                 if(Rect.intersects(bounds,graph.bounds))throw new StaleObservation("原生目标根被报告窗口覆盖");
@@ -11280,10 +11777,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
         BackgroundTaskTarget task=background.selection.taskTarget;ProfileTarget target=background.profileTarget();
         NativeAppGoal goal=task==null?null:task.nativeGoal;
         if(task==null||target==null||goal==null||!task.explicitSelection||!BackgroundTaskTarget.NATIVE_APP.equals(task.route)
-                ||!NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)||!goal.readsXiaomiProduct()
-                ||!NativeAppGoal.PRODUCT_MODEL.equals(goal.productModel)||goal.orderPreview==null||goal.orderPreview.quantity!=1
-                ||!("complete_literal_manual_order_preview_fixture.v1/preview_open_sku".equals(goal.recognition)
-                    ||"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition))
+                ||!goal.xiaomiVisualNavigationRequested()
                 ||!NativeXiaomiSearchInputObservation.PACKAGE.equals(target.packageName)
                 ||target.versionCode!=NativeXiaomiSearchInputObservation.VERSION_CODE
                 ||!NativeXiaomiSearchInputObservation.BASE_APK_SHA256.equals(target.apkHashes.get("base"))
@@ -11319,12 +11813,13 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             graph.nativeActionGoalSha=background.selection.taskTarget.nativeGoal.contractSha256;
             graph.nativeActionWindows=readNativeActionWindows(graph,budget);
             graph.nativeActionBuilding=new ArrayList<NativeActionSnapshotCheck.Node>();
-        }catch(Exception unavailable){graph.nativeActionBuilding=null;graph.nativeActionWindows=null;}
+        }catch(Exception unavailable){bindNativeCensusBeginWindowFailure(graph,unavailable);recordNativeCensusCopyFailure(graph,"begin",unavailable);graph.nativeActionBuilding=null;graph.nativeActionWindows=null;}
         checkReadBudget(budget);
     }
     private static void collectNativeActionNode(Graph graph,AccessibilityNodeInfo node,String path,String parent,
             PhoneObservation.Node retained,NodeRef reference){
         if(graph.nativeActionBuilding==null)return;
+        graph.nativeCensusNodeAttempts++;
         try{
             if(graph.nativeActionBuilding.size()>=NativeActionSnapshotCheck.MAX_NODES)throw new IllegalStateException("native census node cap");
             NativeActionSnapshotCheck.Node row=snapshotNativeActionNode(node,path,parent,retained,reference,graph);
@@ -11333,7 +11828,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
             if(graph.nativeActionText>NativeActionSnapshotCheck.MAX_TEXT||graph.nativeActionBytes>NativeActionSnapshotCheck.MAX_BYTES)
                 throw new IllegalStateException("native census text/byte cap");
             graph.nativeActionBuilding.add(row);
-        }catch(RuntimeException unavailable){graph.nativeActionBuilding=null;graph.nativeActionNodes=null;}
+        }catch(RuntimeException unavailable){recordNativeCensusCopyFailure(graph,"collect",unavailable);graph.nativeActionBuilding=null;graph.nativeActionNodes=null;}
     }
     @SuppressWarnings("deprecation")
     private void finishNativeActionCensus(Graph graph,GraphBudget budget){
@@ -11351,7 +11846,7 @@ public final class HeptaAccessibilityService extends AccessibilityService {
                 throw new StaleObservation("原生显示尺寸或旋转变化");
             graph.nativeActionNodes=java.util.Collections.unmodifiableList(new ArrayList<NativeActionSnapshotCheck.Node>(graph.nativeActionBuilding));
             graph.nativeActionCapturedAt=SystemClock.elapsedRealtime();checkReadBudget(budget);
-        }catch(RuntimeException unavailable){graph.nativeActionNodes=null;}
+        }catch(RuntimeException unavailable){recordNativeCensusCopyFailure(graph,"finish",unavailable);graph.nativeActionNodes=null;}
         finally{graph.nativeActionBuilding=null;}
         checkReadBudget(budget);
     }

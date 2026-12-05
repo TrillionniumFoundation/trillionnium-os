@@ -239,14 +239,14 @@ public final class BrokerProtocol {
         public final String operation;
         public final String packageName;
         public final long deadline;
-        public final String payload,attemptId,notesComponentSha256;
+        public final String payload,attemptId,notesComponentSha256,notesTitle;
         public final int targetUid;
         public final int version,windowId,observedTaskId;
         public final String profileTargetSha256,displayScopeSha256;
         public final PublicPermissionControllerUi.Locator controllerUi;
         public final CalendarDate calendarDate;
-        private Request(byte[] bytes, String id, String gen, String op, String pkg, long deadline,String payload,String attemptId,int targetUid,int version,String profileTargetSha256,String displayScopeSha256,int windowId,int observedTaskId,PublicPermissionControllerUi.Locator controllerUi,CalendarDate calendarDate,String notesComponentSha256) {
-            this.controllerUi=controllerUi;this.calendarDate=calendarDate;this.notesComponentSha256=notesComponentSha256;
+        private Request(byte[] bytes, String id, String gen, String op, String pkg, long deadline,String payload,String attemptId,int targetUid,int version,String profileTargetSha256,String displayScopeSha256,int windowId,int observedTaskId,PublicPermissionControllerUi.Locator controllerUi,CalendarDate calendarDate,String notesComponentSha256,String notesTitle) {
+            this.controllerUi=controllerUi;this.calendarDate=calendarDate;this.notesComponentSha256=notesComponentSha256;this.notesTitle=notesTitle;
             this.payload=payload;this.attemptId=attemptId;this.targetUid=targetUid;
             this.version=version;this.profileTargetSha256=profileTargetSha256;this.displayScopeSha256=displayScopeSha256;this.windowId=windowId;this.observedTaskId=observedTaskId;
             this.bytes = bytes.clone(); requestId = id; generation = gen; operation = op;
@@ -260,8 +260,9 @@ public final class BrokerProtocol {
                     .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(input)).toString();
             } catch (CharacterCodingException error) { throw new Refusal("INVALID_UTF8"); }
             Map<String,Object> map = new FlatJson(text).parse();
-            // Only the exact dedicated date vocabulary exceeds the legacy ten-field bound.
-            if(map.size()>10&&!"calendar_date".equals(map.get("op"))&&!"profile_notes_create".equals(map.get("op")))throw new Refusal("REQUEST_FIELDS");
+            // Named Notes adds exactly one fixed string key; full key closure below remains mandatory.
+            if(map.size()>10&&!"calendar_date".equals(map.get("op"))&&!"profile_notes_create".equals(map.get("op"))
+                    &&!("notes.create".equals(map.get("op"))&&map.containsKey("notes_title")&&map.size()==11))throw new Refusal("REQUEST_FIELDS");
             Set<String> expected = new LinkedHashSet<String>(Arrays.asList("version", "request_id",
                 "generation", "deadline_elapsed_ms", "op"));
             String op = string(map, "op");
@@ -287,6 +288,11 @@ public final class BrokerProtocol {
             if ("launch".equals(op) || "prepare".equals(op) || "back".equals(op)||fixed||notesTarget) expected.add("package");
             if(fixed||notesCreate)expected.addAll(Arrays.asList("payload","attempt_id","target_uid"));
             if(notesCreate)expected.add("notes_component_sha256");
+            boolean namedNotes=map.containsKey("notes_title");
+            if(namedNotes){
+                if(!notesCreate&&!"notes.create".equals(op))throw new Refusal("NOTES_TITLE_OPERATION_REQUIRED");
+                expected.add("notes_title");
+            }
             if(calendarDate)expected.addAll(Arrays.asList("owner_task_id","goal_sha256","date","observation_id","screen_sha256",
                     "permit_sha256","attempt_record_sha256","display_width","display_height","display_rotation","left","top","right","bottom"));
             boolean controllerUi=map.containsKey("controller_ui_locator");
@@ -315,7 +321,12 @@ public final class BrokerProtocol {
             CalendarDate calendar=calendarDate?new CalendarDate(map):null;
             long deadline = number(map, "deadline_elapsed_ms");
             if (deadline <= 0) throw new Refusal("INVALID_DEADLINE");
-            String payload=null,attempt=null,notesComponentSha=null;int targetUid=-1;
+            String payload=null,attempt=null,notesComponentSha=null,notesTitle=null;int targetUid=-1;
+            if(namedNotes){
+                notesTitle=string(map,"notes_title");
+                try{FixedIntentTools.validateNotesTitle("notes.create",notesTitle);}
+                catch(IllegalArgumentException invalid){throw new Refusal("NOTES_TITLE_INVALID");}
+            }
             if(notesTarget||notesCreate){
                 if(!ProfileTarget.NOTES.equals(pkg))throw new Refusal("PROFILE_NOTES_PACKAGE_REQUIRED");
             }
@@ -339,7 +350,7 @@ public final class BrokerProtocol {
             PublicPermissionControllerUi.Locator controller=null;
             if(controllerUi){try{controller=PublicPermissionControllerUi.Locator.fromWire(string(map,"controller_ui_locator"));}
                 catch(IllegalArgumentException invalid){throw new Refusal("CONTROLLER_UI_LOCATOR_INVALID");}}
-            return new Request(input, id, gen, op, pkg, deadline,payload,attempt,targetUid,version,targetSha,scopeSha,windowId,taskId,controller,calendar,notesComponentSha);
+            return new Request(input, id, gen, op, pkg, deadline,payload,attempt,targetUid,version,targetSha,scopeSha,windowId,taskId,controller,calendar,notesComponentSha,notesTitle);
         }
         public void authenticate(Config config, int peerUid) throws Refusal {
             if (peerUid != config.ownerUid) throw new Refusal("CALLER_UID_MISMATCH");

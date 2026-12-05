@@ -164,6 +164,33 @@ public final class NotesCompletionEvidence {
         }
     }
 
+
+    /** A named note is selected by title and body on the same complete item.
+     * An unknown title on any matching-body item leaves the pair unresolved.
+     * This describes the current bounded list only, never all stored notes. */
+    public static final class NamedListEvidence {
+        public final ListEvidence list;
+        public final boolean allBodyTitlesKnown;
+        public final int bodyCandidates,pairCandidates;
+        private final String titleSha256;
+        private final List<Map<String,Object>> candidates;
+        private NamedListEvidence(ListEvidence list,String title,boolean known,int bodies,int pairs,
+                                  List<Map<String,Object>> candidates){
+            this.list=list;titleSha256=NotesTitleEvidence.validTitle(title)?sha(title):null;
+            allBodyTitlesKnown=known;bodyCandidates=bodies;pairCandidates=pairs;
+            this.candidates=Collections.unmodifiableList(new ArrayList<Map<String,Object>>(candidates));
+        }
+        public boolean differentKnownTitlesOnly(){return allBodyTitlesKnown&&bodyCandidates>0&&pairCandidates==0;}
+        public Map<String,Object> evidence(){
+            Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("schema","hepta.notes-named-list-evidence.v1");
+            out.put("expected_title_sha256",titleSha256);out.put("all_same_body_titles_known",allBodyTitlesKnown);
+            out.put("matching_or_unresolved_body_candidates",bodyCandidates);out.put("same_title_body_candidates",pairCandidates);
+            out.put("different_known_titles_only",differentKnownTitlesOnly());out.put("candidates",candidates);
+            out.put("selection",list.evidence());out.put("unobserved_prior_notes_known",false);
+            out.put("persistent_storage_bytes_verified",false);return out;
+        }
+    }
+
     public static BodyEvidence editor(Frame frame,String body,Installed installed){
         String error=frameError(frame);
         if(error!=null)return absentBody(error,body);
@@ -252,6 +279,85 @@ public final class NotesCompletionEvidence {
         return new ListEvidence(null,item,rule,matchedSource);
     }
 
+    public static NamedListEvidence namedList(Frame frame,String body,String title,Installed installed){
+        List<Map<String,Object>> candidates=new ArrayList<Map<String,Object>>();
+        if(!NotesTitleEvidence.validTitle(title))return absentNamedList("exact_bounded_owner_title_required",title,candidates);
+        if(!NotesTitleEvidence.knownInstalled(installed)||!domain(frame,installed))
+            return absentNamedList("same_observed_notes_installed_profile_required",title,candidates);
+        // Reuse the original complete frame/list validation and its exact body
+        // predicate. Multiple matching bodies are expected for this selector.
+        ListEvidence bodyProof=list(frame,body);
+        if(!bodyProof.matched&&!"complete_body_list_item_is_not_unique".equals(bodyProof.missing)
+                &&!"complete_body_on_one_executable_list_item_missing".equals(bodyProof.missing))
+            return absentNamedList(bodyProof.missing,title,candidates);
+        Node pager=null,header=null;
+        for(Node node:frame.nodes)if(NOTES.equals(node.packageName)){
+            if((NOTES+":id/view_pager2").equals(node.viewId)
+                    &&node.scrollable&&node.enabled&&!node.password&&validBounds(node))pager=node;
+            if((NOTES+":id/title_text").equals(node.viewId)&&"所有笔记".equals(node.text)
+                    &&node.enabled&&!node.password&&validBounds(node))header=node;
+        }
+        if(pager==null)return absentNamedList("unique_all_notes_title_and_scrollable_pager_required",title,candidates);
+        Node selected=null;ObservedChildText.Source selectedSummary=null;int bodies=0,pairs=0;boolean known=true;
+        for(Node node:frame.nodes){
+            if(node==header||node==pager||!NOTES.equals(node.packageName)||!node.clickable||!node.enabled||node.password
+                    ||!validBounds(node)||!inside(node,pager)||(NOTES+":id/clickable_layout").equals(node.viewId))continue;
+            ObservedChildText.Source summary=completeSummarySource(node);
+            if(summary!=null&&!sha(body).equals(summary.textSha256)){
+                if(completeObservedSource(frame,node,summary)!=null)continue;
+                summary=null;
+            }
+            boolean own=body.equals(node.text)&&node.text.equals(node.label);
+            boolean label=node.text.isEmpty()&&body.equals(node.label)&&!"derived".equals(node.childText.status);
+            // Only a complete, bound summary can exclude an unrelated note.
+            // An unreadable/truncated native item remains unresolved; it can
+            // block selection, but can never select or clear a matching row.
+            if(summary==null&&!own&&!label&&!(NOTES+":id/note_item_content").equals(node.viewId))continue;
+            bodies++;ObservedChildText.Source named=summary==null?null:NotesTitleEvidence.boundListTitleSource(node,summary.descendantPath);
+            boolean exact=named!=null&&sha(title).equals(named.textSha256);
+            Node titleNode=named==null?null:completeObservedSource(frame,node,named);
+            boolean titleKnown=named!=null&&(exact||titleNode!=null);
+            Map<String,Object> item=new LinkedHashMap<String,Object>();item.put("node_id",node.id);
+            item.put("body_source_bound",summary!=null);
+            item.put("node_app_tree_sha256",node.observedAppTreeSignature);item.put("child_text_root_sha256",node.childText.rootSignature);
+            item.put("summary_source_path",summary==null?null:summary.descendantPath);
+            item.put("summary_text_sha256",summary==null?null:summary.textSha256);
+            item.put("summary_node_sha256",summary==null?null:summary.nodeSignature);
+            item.put("title_source_path",named==null?null:named.descendantPath);
+            item.put("title_text_sha256",named==null?null:named.textSha256);
+            item.put("title_node_sha256",named==null?null:named.nodeSignature);
+            item.put("title_observation_node_id",titleNode==null?null:titleNode.id);
+            item.put("title_known",titleKnown);
+            item.put("title_and_body_matched",exact);candidates.add(Collections.unmodifiableMap(item));
+            if(!titleKnown)known=false;
+            else if(exact){pairs++;selected=node;selectedSummary=summary;}
+        }
+        // A title-less candidate cannot be discarded in favour of a known pair.
+        String missing=!known||bodies==0?"same_body_candidate_title_unknown_or_ambiguous"
+                :pairs==0?"complete_title_body_pair_not_on_visible_list"
+                :pairs!=1?"complete_title_body_list_item_is_not_unique":null;
+        ListEvidence selectedProof=new ListEvidence(missing,missing==null?selected:null,
+                "bound_note_title_and_summary_accessibility_text",missing==null?selectedSummary:null);
+        return new NamedListEvidence(selectedProof,title,known&&bodies>0,bodies,pairs,candidates);
+    }
+    /** A differing digest alone cannot exclude a clipped/unknown field.
+     * Require its unique, bounded same-traversal raw descendant as well. */
+    private static Node completeObservedSource(Frame frame,Node item,ObservedChildText.Source source){
+        if(!nativePath(item.nativeTreePath))return null;
+        String path=item.nativeTreePath+"/"+source.descendantPath;Node found=null;
+        for(Node node:frame.nodes)if(path.equals(node.nativeTreePath)){
+            if(found!=null)return null;found=node;
+        }
+        if(found==null||!NOTES.equals(found.packageName)||!source.viewId.equals(found.viewId)
+                ||!found.enabled||found.password||found.editable||found.clickable||!validBounds(found)||!inside(found,item)
+                ||!validBody(found.text)||found.text.length()>=95||found.text.endsWith("…")
+                ||!sha(found.text).equals(source.textSha256))return null;
+        return found;
+    }
+    private static NamedListEvidence absentNamedList(String missing,String title,List<Map<String,Object>> candidates){
+        return new NamedListEvidence(absentList(missing),title,false,0,0,candidates);
+    }
+
     /** The known installed editor is open, but the WebView has published no text child.
      * This is presentation evidence only. It never proves the requested text. */
     static boolean opaqueEditor(Frame frame,Installed installed){
@@ -324,6 +430,10 @@ public final class NotesCompletionEvidence {
     }
 
     private static ObservedChildText.Source summarySource(Node node,String body){
+        ObservedChildText.Source source=completeSummarySource(node);
+        return source!=null&&sha(body).equals(source.textSha256)?source:null;
+    }
+    private static ObservedChildText.Source completeSummarySource(Node node){
         ObservedChildText.Result child=node.childText;
         if(!(NOTES+":id/note_item_content").equals(node.viewId)||!node.text.isEmpty()
                 ||!"derived".equals(child.status)||child.truncated||!child.sourcesComplete||!node.label.equals(child.text)
@@ -337,7 +447,7 @@ public final class NotesCompletionEvidence {
                     ||!("text".equals(source.property)||"description".equals(source.property))
                     ||!isSha(source.textSha256)||!isSha(source.nodeSignature)||!unicode(source.viewId))return null;
             if((NOTES+":id/note_summary").equals(source.viewId)){
-                summaries++;if("text".equals(source.property)&&sha(body).equals(source.textSha256))summary=source;
+                summaries++;if("text".equals(source.property))summary=source;
             }
         }
         return summaries==1?summary:null;

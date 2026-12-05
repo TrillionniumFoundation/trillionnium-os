@@ -40,13 +40,17 @@ public final class FixedIntentAttemptGuard {
     public synchronized List<Map<String,Object>> snapshot(){List<Map<String,Object>> rows=new ArrayList<Map<String,Object>>();for(Map<String,Object> r:results.values())rows.add(new LinkedHashMap<String,Object>(r));return rows;}
     private void own(Attempt a){require(a!=null&&attempts.get(a.binding.target.action)==a,"foreign attempt");}
     public static final class Binding {
-        public final String taskId,modelRunId,observationId,sourcePackage,backgroundGeneration,payloadSha256;
+        public final String taskId,modelRunId,observationId,sourcePackage,backgroundGeneration,payloadSha256,notesTitleSha256;
         public final int sourceWindowId,displayId;public final FixedIntentTarget target;
         public Binding(String task,String run,String observation,String source,int window,int display,String generation,FixedIntentTarget target,String payload){
+            this(task,run,observation,source,window,display,generation,target,payload,null);
+        }
+        public Binding(String task,String run,String observation,String source,int window,int display,String generation,FixedIntentTarget target,String payload,String notesTitle){
             require(id(task)&&id(run)&&id(observation)&&target!=null,"native model/task/observation identity required");
             require(source!=null&&!source.isEmpty()&&window>=0&&display>=0,"source window/display required");
             require((display==0&&generation==null)||(display>0&&generation!=null&&org.trillionnium.hepta.background.BrokerProtocol.uuid(generation)),"background display/generation binding required");
             FixedIntentTools.forAction(target.action).validatePayload(payload);
+            FixedIntentTools.validateNotesTitle(target.action,notesTitle);notesTitleSha256=notesTitle==null?null:ObservedImeEnter.hash(notesTitle);
             taskId=task;modelRunId=run;observationId=observation;sourcePackage=source;sourceWindowId=window;
             displayId=display;backgroundGeneration=generation;this.target=target;payloadSha256=ObservedImeEnter.hash(payload);
         }
@@ -54,17 +58,19 @@ public final class FixedIntentAttemptGuard {
     public static final class Attempt {
         public final Binding binding;public final int ordinal;public final String id;
         private Attempt(Binding binding,int ordinal){this.binding=binding;this.ordinal=ordinal;
-            id=ObservedImeEnter.hash(binding.taskId+"|"+ordinal+"|"+binding.target.action+"|"+binding.payloadSha256);}
+            id=ObservedImeEnter.hash(binding.taskId+"|"+ordinal+"|"+binding.target.action+"|"+binding.payloadSha256
+                    +(binding.notesTitleSha256==null?"":"|notes_title|"+binding.notesTitleSha256));}
         private Map<String,Object> identity(){
             Map<String,Object> row=new LinkedHashMap<String,Object>();row.put("task_id",binding.taskId);row.put("model_run_id",binding.modelRunId);
             row.put("observation_id",binding.observationId);row.put("source_package",binding.sourcePackage);row.put("source_window_id",binding.sourceWindowId);
             row.put("display_id",binding.displayId);row.put("background_generation",binding.backgroundGeneration);
             row.put("target",binding.target.evidence());row.put("action",binding.target.action);row.put("payload_sha256",binding.payloadSha256);
+            if(binding.notesTitleSha256!=null){row.put("notes_title_sha256",binding.notesTitleSha256);row.put("notes_title_extra_name",FixedIntentTools.NOTES_TITLE_EXTRA);}
             row.put("attempt_id",id);row.put("attempt_ordinal",ordinal);row.put("attempt_consumed",true);row.put("automatic_retry_allowed",false);return row;
         }
-        public Map<String,Object> journal(){Map<String,Object> row=identity();row.put("schema","hepta.fixed-intent-attempt.v1");row.put("stage","consumed_before_call");return row;}
+        public Map<String,Object> journal(){Map<String,Object> row=identity();row.put("schema",binding.notesTitleSha256==null?"hepta.fixed-intent-attempt.v1":"hepta.fixed-intent-attempt.v2-named-notes");row.put("stage","consumed_before_call");return row;}
         private Map<String,Object> result(boolean entered,Boolean accepted,String state){
-            Map<String,Object> row=identity();row.put("schema","hepta.fixed-intent-result.v1");row.put("dispatch_attempted",entered);row.put("api_accepted",accepted);row.put("result",state);
+            Map<String,Object> row=identity();row.put("schema",binding.notesTitleSha256==null?"hepta.fixed-intent-result.v1":FixedIntentTools.NAMED_RESULT_SCHEMA);row.put("dispatch_attempted",entered);row.put("api_accepted",accepted);row.put("result",state);
             row.put("requested_outcome",FixedIntentTools.forAction(binding.target.action).outcome);
             row.put("goal_independently_verified",false);row.put("saved_or_search_results_verified",false);return row;
         }
