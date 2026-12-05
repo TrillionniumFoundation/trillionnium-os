@@ -9,11 +9,14 @@ public final class LocalProbeApplication extends Application {
     private LocalModelImport modelImport;
     private MobiMindModelEngine visualDiagnostic;
     private UiVenusModelEngine uiVenusDiagnostic;
+    private Mobi048AppModelEngine mobi048Diagnostic;
     private volatile BackgroundPermissionSession backgroundPermission;
     private volatile boolean permissionInitialized;
     private LocalModelEngine.RecoveryBarrier recoveryBarrier;
     private LocalModelEngine.RecoveryReservation controlRecoveryAttempt;
     private BackgroundRecoveryReservation backgroundRecoveryAttempt;
+    private Mobi048RecoveryReservation mobi048RecoveryAttempt;
+    private boolean mobi048RecoveryCloseFailed;
     private boolean backgroundRecoveryCloseFailed;
     private boolean controlRecoveryCallbackFailed;
     private boolean reconcilingRecoveryClose;
@@ -43,7 +46,44 @@ public final class LocalProbeApplication extends Application {
         initializeSessions();
         return uiVenusDiagnostic;
     }
+    public synchronized Mobi048AppModelEngine mobi048Diagnostic(){initializeSessions();return mobi048Diagnostic;}
     public synchronized BackgroundPermissionSession backgroundPermissionPreparation(){initializeSessions();return backgroundPermission;}
+    private void requireMobi048PeersIdle(){
+        recoveryMainThread();initializeSessions();
+        HeptaAccessibilityService service=HeptaAccessibilityService.connected();
+        if(service==null||!service.modelSettingsIdle()||tasks.isRunning()||tasks.isBlocked()||tasks.isRecovering()||tasks.hasBackgroundLease()
+                ||permissionPreparationBlocksWork()||visualDiagnostic.isBusy()||visualDiagnostic.isBlocked()
+                ||uiVenusDiagnostic.isBusy()||uiVenusDiagnostic.isBlocked()||modelSettings.isBusy()||modelImport.isBusy()
+                ||recoveryBarrier!=null||controlRecoveryAttempt!=null||controlRecoveryCallbackFailed
+                ||backgroundRecoveryAttempt!=null||backgroundRecoveryCloseFailed||mobi048RecoveryAttempt!=null||mobi048RecoveryCloseFailed)
+            throw new IllegalStateException("任务、诊断、模型设置或恢复核验尚未空闲；048 诊断未开始");
+    }
+    void requireMobi048StartIdle(){
+        requireMobi048PeersIdle();
+        if(mobi048Diagnostic.isBusy()||mobi048Diagnostic.isBlocked()||model.isBusy()||!model.settingsAdmissionAvailable(false))
+            throw new IllegalStateException("本地模型进程槽或048诊断未空闲");
+    }
+    boolean canStartMobi048Diagnostic(){
+        try{requireMobi048StartIdle();return true;}catch(RuntimeException unavailable){return false;}
+    }
+    java.util.Map<String,Object> mobi048ReservedIdleSnapshot(String id){
+        requireMobi048PeersIdle();
+        if(!mobi048Diagnostic.ownsReservation(id)||mobi048Diagnostic.isBlocked()||!model.isBusy())
+            throw new IllegalStateException("048诊断不再持有其已预约进程槽");
+        java.util.Map<String,Object> m=new java.util.LinkedHashMap<String,Object>();
+        m.put("schema","hepta.mobi048.normal-app-admission.v1");m.put("observed_elapsed_ms",android.os.SystemClock.elapsedRealtime());
+        m.put("request_id",id);m.put("app_uid",android.os.Process.myUid());m.put("app_pid",android.os.Process.myPid());
+        m.put("task_running",tasks.isRunning());m.put("task_blocked",tasks.isBlocked());m.put("task_recovering",tasks.isRecovering());
+        m.put("task_has_background_lease",tasks.hasBackgroundLease());m.put("model_slot_busy",model.isBusy());
+        m.put("model_slot_owned_by_this_diagnostic",mobi048Diagnostic.ownsReservation(id));
+        m.put("visual_diagnostic_busy",visualDiagnostic.isBusy());m.put("visual_diagnostic_blocked",visualDiagnostic.isBlocked());
+        m.put("ui_venus_busy",uiVenusDiagnostic.isBusy());m.put("ui_venus_blocked",uiVenusDiagnostic.isBlocked());
+        m.put("model_settings_busy",modelSettings.isBusy());m.put("model_import_busy",modelImport.isBusy());
+        m.put("permission_preparation_blocks",permissionPreparationBlocksWork());
+        m.put("accessibility_model_settings_idle",HeptaAccessibilityService.connected().modelSettingsIdle());
+        m.put("input_actions_authorized",false);m.put("model_output_dispatch_authorized",false);
+        return m;
+    }
     /** Does not initialize recursively when queried by the model constructor/startup inspection. */
     boolean permissionPreparationBlocksWork(){return !permissionInitialized||backgroundPermission==null||backgroundPermission.blocksOtherWork();}
     static boolean permissionPreparationBlocks(android.content.Context context){
@@ -95,8 +135,9 @@ public final class LocalProbeApplication extends Application {
             throw new IllegalStateException("control recovery must run on the app main thread");
     }
     private boolean otherDiagnosticsClean(){
-        return !permissionPreparationBlocksWork()&&!visualDiagnostic.isBlocked()&&!visualDiagnostic.isBusy()
-                &&!uiVenusDiagnostic.isBlocked()&&!uiVenusDiagnostic.isBusy();
+        return mobi048RecoveryAttempt==null&&!mobi048RecoveryCloseFailed&&!permissionPreparationBlocksWork()&&!visualDiagnostic.isBlocked()&&!visualDiagnostic.isBusy()
+                &&!uiVenusDiagnostic.isBlocked()&&!uiVenusDiagnostic.isBusy()
+                &&!mobi048Diagnostic.isBlocked()&&!mobi048Diagnostic.isBusy();
     }
     private boolean controlRecoveryEligible(){
         return !tasks.isRunning()&&otherDiagnosticsClean()
@@ -161,6 +202,7 @@ public final class LocalProbeApplication extends Application {
         if(permissionPreparationBlocksWork())return "后台权限核验仍在运行或退出未确认，请先处理后台权限状态。";
         if(visualDiagnostic.isBusy()||visualDiagnostic.isBlocked())return "本地视觉诊断仍在运行或退出未确认，请先处理该诊断。";
         if(uiVenusDiagnostic.isBusy()||uiVenusDiagnostic.isBlocked())return "UiVenus 诊断仍在运行或退出未确认，请先处理该诊断。";
+        if(mobi048Diagnostic.isBusy()||mobi048Diagnostic.isBlocked())return "048 诊断仍在运行或退出未确认，请查看高级诊断记录。";
         if(backgroundRecoveryAttempt!=null)return "后台空间核验仍在收尾，完成后才能确认中断。";
         if(backgroundRecoveryCloseFailed)return "后台空间核验的收尾状态未确认，当前不能建立新会话。详情见高级诊断。";
         if(!tasks.isBlocked()&&recoveryBarrier==null)return "当前没有待确认的中断会话。";
@@ -278,6 +320,81 @@ public final class LocalProbeApplication extends Application {
         // Keep Application ownership until close actually releases, or returns, this barrier.
     }
 
+
+    private boolean mobi048RecoveryPeersIdle(){
+        return !permissionPreparationBlocksWork()&&!tasks.isRunning()&&!tasks.isRecovering()&&!tasks.hasBackgroundLease()
+            &&!visualDiagnostic.isBusy()&&!visualDiagnostic.isBlocked()&&!uiVenusDiagnostic.isBusy()&&!uiVenusDiagnostic.isBlocked()
+            &&!modelSettings.isBusy()&&!modelImport.isBusy()&&controlRecoveryAttempt==null&&!controlRecoveryCallbackFailed
+            &&backgroundRecoveryAttempt==null&&!backgroundRecoveryCloseFailed&&!mobi048RecoveryCloseFailed;
+    }
+    synchronized boolean canAcknowledgeMobi048Recovery(){
+        recoveryMainThread();initializeSessions();
+        HeptaAccessibilityService service=HeptaAccessibilityService.connected();
+        return mobi048RecoveryAttempt==null&&mobi048Diagnostic.recoveryAvailable()&&mobi048RecoveryPeersIdle()
+            &&service!=null&&service.modelSettingsIdle()
+            &&(recoveryBarrier==null?!model.isBusy():model.canReserveRecovery(recoveryBarrier));
+    }
+    /** Dedicated no-child borrow of the same aggregate barrier; never an ExternalRunLease. */
+    final class Mobi048RecoveryReservation implements RecoveryDispatch.Lease {
+        final LocalModelEngine.RecoveryBarrier barrier;final LocalModelEngine.RecoveryReservation reservation;
+        private boolean closed,completed;
+        Mobi048RecoveryReservation(LocalModelEngine.RecoveryBarrier b,LocalModelEngine.RecoveryReservation r){barrier=b;reservation=r;}
+        String transactionId(){return reservation.transactionId();}
+        void check(){
+            synchronized(LocalProbeApplication.this){
+                if(closed||mobi048RecoveryAttempt!=this||recoveryBarrier!=barrier||!mobi048RecoveryPeersIdle()
+                    ||!mobi048Diagnostic.recoveryInProgress()||mobi048Diagnostic.hasExternalReservation())
+                    throw new IllegalStateException("048 recovery no longer owns a drained interrupted diagnostic");
+                model.requireBackgroundRecoveryQuiescent(reservation);
+            }
+        }
+        @Override public void close(){
+            synchronized(LocalProbeApplication.this){
+                if(closed)return;closed=true;
+                boolean confirmed=false;
+                try{
+                    boolean same=mobi048RecoveryAttempt==this&&recoveryBarrier==barrier;
+                    reservation.close();
+                    if(!same||!reservation.isCloseFinished())throw new IllegalStateException("048 recovery close ownership unknown");
+                    if(reservation.wasReleased()){
+                        if(!completed)throw new IllegalStateException("uncommitted 048 recovery unexpectedly released");
+                        recoveryBarrier=null;confirmed=true;
+                    }
+                    else if(model.backgroundRecoveryReturnedToBarrier(reservation)){
+                        confirmed=true;
+                        // A task barrier stays occupied for the task's separate owner acknowledgement.
+                        // If this was the sole blocker, cancellation cannot strand an unreachable barrier.
+                        if(completed&&!tasks.isBlocked())mobi048Diagnostic.recoveryBarrierRetained();
+                    }else throw new IllegalStateException("048 recovery did not return its original barrier");
+                }finally{
+                    if(confirmed)mobi048RecoveryAttempt=null;
+                    else{mobi048RecoveryCloseFailed=true;mobi048Diagnostic.recoveryBarrierRetained();}
+                }
+            }
+        }
+    }
+    synchronized Mobi048RecoveryReservation reserveMobi048Recovery(){
+        recoveryMainThread();initializeSessions();
+        if(!canAcknowledgeMobi048Recovery())throw new IllegalStateException("048诊断、其它工作或当前进程槽不允许确认中断");
+        if(recoveryBarrier==null)recoveryBarrier=model.reserveRecoveryBarrier();
+        LocalModelEngine.RecoveryReservation r=model.reserveRecovery(recoveryBarrier);
+        Mobi048RecoveryReservation value=new Mobi048RecoveryReservation(recoveryBarrier,r);mobi048RecoveryAttempt=value;
+        return value;
+    }
+    synchronized void completeMobi048Recovery(Mobi048RecoveryReservation value,RecoveryJournalTransaction.Proof proof){
+        recoveryMainThread();initializeSessions();
+        if(value==null||value!=mobi048RecoveryAttempt||value.closed||!mobi048RecoveryPeersIdle()||proof==null
+            ||proof.acknowledgement.uid!=android.os.Process.myUid()||proof.acknowledgement.uid!=getApplicationInfo().uid
+            ||!value.transactionId().equals(proof.acknowledgement.transactionId))
+            throw new IllegalStateException("048 recovery completion does not own this confirmation");
+        HeptaAccessibilityService service=HeptaAccessibilityService.connected();
+        if(service==null||!service.modelSettingsIdle())throw new IllegalStateException("当前控制页或读写工作尚未空闲");
+        value.check();
+        mobi048Diagnostic.installRecoveredIdle(proof);
+        if(!tasks.isBlocked())value.reservation.commit(value.barrier);
+        value.completed=true;
+    }
+
     private synchronized void initializeSessions() {
         if (initialized) return;
         if (model != null) throw new IllegalStateException("session initialization was interrupted");
@@ -285,9 +402,10 @@ public final class LocalProbeApplication extends Application {
         tasks = new LocalTaskSession(this, model);
         visualDiagnostic = new MobiMindModelEngine(this, model);
         uiVenusDiagnostic = new UiVenusModelEngine(this, model);
+        mobi048Diagnostic = new Mobi048AppModelEngine(this,model);
         backgroundPermission = new BackgroundPermissionSession(this,model);
         permissionInitialized = true;
-        DiagnosticStartupGate gate = new DiagnosticStartupGate(tasks.isBlocked(), visualDiagnostic.isBlocked(), uiVenusDiagnostic.isBlocked());
+        DiagnosticStartupGate gate = new DiagnosticStartupGate(tasks.isBlocked(), visualDiagnostic.isBlocked()||mobi048Diagnostic.isBlocked(), uiVenusDiagnostic.isBlocked());
         gate.apply(() -> recoveryBarrier = model.reserveRecoveryBarrier());
         initialized = true;
         modelSettings = new LocalModelSettings(this,model);
@@ -300,6 +418,7 @@ public final class LocalProbeApplication extends Application {
         if(backgroundPermission!=null)backgroundPermission.close();
         if (visualDiagnostic != null) visualDiagnostic.close();
         if (uiVenusDiagnostic != null) uiVenusDiagnostic.close();
+        if (mobi048Diagnostic != null) mobi048Diagnostic.close();
         if (model != null) model.close();
         super.onTerminate();
     }

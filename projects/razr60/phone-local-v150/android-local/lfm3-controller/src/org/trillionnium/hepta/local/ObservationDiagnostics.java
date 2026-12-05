@@ -23,7 +23,7 @@ final class ObservationDiagnostics {
     enum Event {
         AX_CAPTURE_START,AX_GRAPH_MISSING,AX_GRAPH_STALE,AX_GRAPH_CHANGED,AX_PAIR_REJECTED,
         AX_PUBLICATION_RECHECK_STARTED,AX_PUBLICATION_RECHECK_PASSED,AX_PUBLICATION_RECHECK_REJECTED,
-        SAMPLE_START,SAMPLE_NO_ROOT,SAMPLE_STALE_ROOT,SAMPLE_ERROR,SAMPLE_EVENT_RESET,SAMPLE_EVENT_RECHECKED,
+        SAMPLE_START, SAMPLE_NATIVE_BEGIN_BOUNDS_RETRY,SAMPLE_NO_ROOT,SAMPLE_STALE_ROOT,SAMPLE_ERROR,SAMPLE_EVENT_RESET,SAMPLE_EVENT_RECHECKED,
         SAMPLE_KEY_CHANGED,SAMPLE_MISSING,SAMPLE_READY,SAMPLE_WAIT,SAMPLE_EXPIRED,SAMPLE_CANCELLED,
         SCREENSHOT_INTERVAL_WAIT,CAPTURE_START,CAPTURE_CALLBACK_OK,CAPTURE_CALLBACK_FAIL,
         SCREENSHOT_GRAPH_MISSING,SCREENSHOT_GRAPH_STALE,SCREENSHOT_GRAPH_CHANGED,SCREENSHOT_GRAPH_SEED_CANDIDATE,
@@ -65,6 +65,7 @@ final class ObservationDiagnostics {
     private long graphStaleReadCount;
     private Map<String,Object> lastXiaomiHomeScreenshotRejection,privatePairXiaomiHomeRejection;
     private long xiaomiHomeScreenshotRejections;
+    private Map<String,Object> lastNativeCensusRefusal;private long nativeCensusRefusals;
 
     ObservationDiagnostics(String task,String request,String owner,String pkg,String generation,int display,int sequence,long started,long deadline){
         if(!id(task)||!id(request)||!sha(owner)||pkg==null||pkg.length()>128||!pkg.matches("[A-Za-z0-9_.]+")
@@ -150,6 +151,38 @@ final class ObservationDiagnostics {
                 sampleBefore=null;sampleAfter=null;samplePairStatus="complete_pair_value_budget_exceeded";
             }
         }catch(RuntimeException unavailable){/* Diagnostics cannot change a read decision. */}
+    }
+    /** Last incomplete sample only. This is scalar refusal metadata, never a
+     * complete CensusStamp, a stable pair, model input or publication evidence. */
+    synchronized void nativeCensusUnavailable(Map<String,Object> facts,long observedAt){
+        if(ended||facts==null||facts.isEmpty()||facts.size()>64||observedAt<started)return;
+        try{
+            Map<String,Object> copied=map();
+            for(Map.Entry<String,Object> entry:facts.entrySet()){
+                String key=entry.getKey();Object value=entry.getValue();
+                require(key!=null&&key.length()<=80&&key.matches("[a-z][a-z0-9_]*"));
+                require(value instanceof Boolean||value instanceof Integer||value instanceof Long
+                        ||value instanceof String&&((String)value).length()<=160&&((String)value).matches("[A-Za-z0-9_.$-]+"));
+                copied.put(key,value);
+            }
+            Map<String,Object> row=map();row.put("schema","hepta.native-census-refusal.v1");
+            row.put("phase","sample_graph");row.put("sample_ordinal",counts[Event.SAMPLE_START.ordinal()]);
+            row.put("observed_elapsed_ms",observedAt);row.put("facts",Collections.unmodifiableMap(copied));
+            row.put("node_text_recorded",false);row.put("additional_reads",0);
+            row.put("grants_action_authority",false);row.put("grants_publication",false);row.put("changes_deadline",false);
+            lastNativeCensusRefusal=Collections.unmodifiableMap(row);nativeCensusRefusals=plus(nativeCensusRefusals,1);
+            clock(observedAt);
+        }catch(RuntimeException unavailable){/* Diagnostics cannot change the original refusal. */}
+    }
+    private Map<String,Object> nativeCensusRefusalSummary(){
+        Map<String,Object> out=map();out.put("schema","hepta.native-census-refusal-summary.v1");
+        out.put("sample_ordinal",lastNativeCensusRefusal.get("sample_ordinal"));
+        out.put("observed_elapsed_ms",lastNativeCensusRefusal.get("observed_elapsed_ms"));
+        Map<String,Object> facts=object(lastNativeCensusRefusal.get("facts"));
+        for(String key:Arrays.asList("failure_stage","failure_code","stats_present","visited","raw_count"))
+            if(facts.containsKey(key))out.put(key,facts.get(key));
+        out.put("details_in_failure_artifact",true);out.put("grants_action_authority",false);
+        out.put("grants_publication",false);out.put("changes_deadline",false);return out;
     }
     /** Fixed cause codes from the actual exception, never inferred from an event or hash. */
     static String graphStaleCause(String message){
@@ -563,6 +596,8 @@ final class ObservationDiagnostics {
             value.put("native_seed_admission_count",seedAdmissions);}
         if(graphStaleReadCount>0){value.put("native_graph_stale_reads",copyRows(graphStaleReads));
             value.put("native_graph_stale_read_count",graphStaleReadCount);value.put("native_graph_stale_read_limit",4);}
+        if(lastNativeCensusRefusal!=null){value.put("last_native_census_refusal",nativeCensusRefusalSummary());
+            value.put("native_census_refusal_count",nativeCensusRefusals);}
         value.put("grants_action_authority",false);value.put("changes_deadline",false);return value;
     }
     /** Called only by the separate terminal private-artifact channel. A running
@@ -591,6 +626,8 @@ final class ObservationDiagnostics {
             out.put("native_graph_stale_read_count",graphStaleReadCount);out.put("native_graph_stale_read_limit",4);}
         if(lastAxPublicationRejection!=null){out.put("ax_publication_rejection_count",axPublicationRejections);
             out.put("last_ax_publication_rejection",lastAxPublicationRejection);}
+        if(lastNativeCensusRefusal!=null){out.put("last_native_census_refusal",lastNativeCensusRefusal);
+            out.put("native_census_refusal_count",nativeCensusRefusals);}
         String status=!ended?"request_not_terminal":"failed".equals(terminal)?privatePairStatus:"request_published";
         boolean complete=ended&&"failed".equals(terminal)&&privateBefore!=null&&privateAfter!=null;
         out.put("status",status);out.put("complete_pair_recorded",complete);out.put("raw_pair_count",complete?1:0);

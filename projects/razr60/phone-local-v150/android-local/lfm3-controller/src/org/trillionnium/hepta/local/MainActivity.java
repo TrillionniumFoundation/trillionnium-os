@@ -45,6 +45,12 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private LocalTaskSession tasks;
     private MobiMindModelEngine visualDiagnostic;
     private UiVenusModelEngine uiVenusDiagnostic;
+    private Mobi048AppModelEngine mobi048Diagnostic;
+    private Button runMobi048,acknowledgeMobi048;
+    private TextView mobi048RecoveryState;
+    private android.app.AlertDialog mobi048RecoveryDialog;
+    private TextView mobi048ProbeOutput;
+    private String lastShownMobi048ProbeId;
     private BackgroundPermissionSession backgroundPermission;
     private Button prepareBackgroundPermission,openRootManager;
     private TextView backgroundPermissionState;
@@ -112,6 +118,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         engine=app.modelEngine();tasks=app.taskSession();visualDiagnostic=app.mobiMindDiagnostic();
         backgroundPermission=app.backgroundPermissionPreparation();modelSettings=app.modelSettings();
         uiVenusDiagnostic=app.uiVenusDiagnostic();modelImport=app.modelImport();
+        mobi048Diagnostic=app.mobi048Diagnostic();
         pendingImportAsset=state==null?null:state.getString("pending_model_import_asset");
         LinearLayout screen=new LinearLayout(this);screen.setOrientation(LinearLayout.VERTICAL);
         getWindow().setDecorFitsSystemWindows(false);
@@ -284,6 +291,13 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         LinearLayout probes=new LinearLayout(this);diagnostics.addView(probes);
         runText=button("文本推理");probes.addView(runText);
         runText.setOnClickListener(v -> runProbe(false,128,true));
+        runMobi048=button("048 Qwen 4B 诊断");diagnostics.addView(runMobi048);
+        runMobi048.setOnClickListener(v -> runMobi048Probe());
+        mobi048RecoveryState=text("",12);diagnostics.addView(mobi048RecoveryState);
+        acknowledgeMobi048=button("确认048诊断中断");diagnostics.addView(acknowledgeMobi048);
+        acknowledgeMobi048.setOnClickListener(v -> confirmMobi048Recovery());
+        mobi048ProbeOutput=text("",11);mobi048ProbeOutput.setTextIsSelectable(true);
+        mobi048ProbeOutput.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);diagnostics.addView(mobi048ProbeOutput);
         probeOutput=text("",11);probeOutput.setTypeface(Typeface.MONOSPACE);probeOutput.setTextIsSelectable(true);
         probeOutput.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);diagnostics.addView(probeOutput);
         diagnostics.addView(text("私有截图诊断只生成本地视觉模型输出，不会操作手机。",12));
@@ -1137,6 +1151,45 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         invalidateAutomaticStart();automaticStartFeedback="已取消任务开始。正在进行的模型设置会正常收尾，不会自动启动任务。";taskState.setText(automaticStartFeedback);refresh();return true;
     }
 
+
+    private void confirmMobi048Recovery(){
+        if(!controlUiCurrent()||!hasWindowFocus()||isFinishing()||isDestroyed()
+                ||profileCatalogueLoading||automaticStartPending!=null||mobi048RecoveryDialog!=null
+                ||!mobi048Diagnostic.canAcknowledgeInterruption())return;
+        android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this)
+            .setTitle("保留048记录并核验空闲")
+            .setMessage("旧推理仍记为中断，原退出与清理状态仍未知，不会重放。应用会保存原记录，核验已记录的进程身份，并多次检查当前可见的本应用进程。核验通过后只建立新的空闲状态；已有业务中断仍需另行确认。")
+            .setNegativeButton("暂不确认",null)
+            .setPositiveButton("确认并核验048",(which,button)->{
+                if(which!=mobi048RecoveryDialog||!controlUiCurrent()||isFinishing()||isDestroyed()
+                    ||profileCatalogueLoading||automaticStartPending!=null)return;
+                try{
+                    mobi048Diagnostic.acknowledgeInterruptionFromOwnerButton((message,blocked)->{
+                        if(controlUiCurrent()){mobi048RecoveryState.setText(message);refresh();}
+                    });
+                }catch(Exception error){mobi048RecoveryState.setText("无法确认048中断："+HeptaAccessibilityService.message(error));}
+                refresh();
+            }).create();
+        mobi048RecoveryDialog=dialog;
+        dialog.setOnDismissListener(which->{if(which==mobi048RecoveryDialog)mobi048RecoveryDialog=null;});
+        dialog.show();
+    }
+
+    private void runMobi048Probe(){
+        if(!controlUiCurrent()||!hasWindowFocus()||isFinishing()||isDestroyed()||profileCatalogueLoading||automaticStartPending!=null)return;
+        mobi048ProbeOutput.setText("正在本机验证隔离运行库与现有 Qwen 4B 模型……");
+        try{
+            mobi048Diagnostic.start(result->runOnUiThread(()->{if(controlUiCurrent()){renderMobi048Probe(result);refresh();}}));
+            refresh();
+        }catch(Exception error){mobi048ProbeOutput.setText("无法启动："+HeptaAccessibilityService.message(error));refresh();}
+    }
+    private void renderMobi048Probe(Mobi048AppModelEngine.Result result){
+        lastShownMobi048ProbeId=result.runId;
+        String raw=result.rawText.length()>4000?result.rawText.substring(0,4000)+"\n（完整输出保存在诊断记录）":result.rawText;
+        mobi048ProbeOutput.setText("048 诊断："+result.status+"\n直接子进程退出已确认："+result.cleanupKnown+" / "+result.exitCode
+                +"\n运行库调用已返回："+result.bridgeLifecycleCompleted+"\n此诊断只输出文字；NPU执行以原生日志核验为准。\n"+raw+"\n记录："+result.runDirectory);
+    }
+
     private void renderProbe(LocalModelEngine.Result result){
         lastShownProbeId=result.runId;String receipt;
         try{receipt=result.receipt.toString(2);}catch(Exception error){receipt=result.receipt.toString();}
@@ -1323,6 +1376,17 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 &&(!automaticMode()||(backgroundMode.isChecked()&&backgroundError==null)));
         stopTask.setEnabled(automaticStartPending!=null||(busy&&!modelSettings.isBusy()&&!modelImport.isBusy()));
         runText.setEnabled(configurationReady&&!visualProfile&&!busy&&!tasks.isBlocked());
+        runMobi048.setEnabled(!busy&&!profileCatalogueLoading&&automaticStartPending==null&&modelApp.canStartMobi048Diagnostic());
+        acknowledgeMobi048.setVisibility(mobi048Diagnostic.isBlocked()?View.VISIBLE:View.GONE);
+        acknowledgeMobi048.setEnabled(!profileCatalogueLoading&&automaticStartPending==null&&mobi048Diagnostic.canAcknowledgeInterruption());
+        mobi048RecoveryState.setText(mobi048Diagnostic.recoveryMessage());
+        mobi048RecoveryState.setVisibility(mobi048Diagnostic.recoveryMessage().isEmpty()?View.GONE:View.VISIBLE);
+        Mobi048AppModelEngine.Result mobi048=mobi048Diagnostic.lastResult();
+        if(mobi048!=null&&!mobi048.runId.equals(lastShownMobi048ProbeId))renderMobi048Probe(mobi048);
+        if(mobi048Diagnostic.isBlocked()){
+            startTask.setEnabled(false);runText.setEnabled(false);runMobi048.setEnabled(false);
+            if(mobi048==null)mobi048ProbeOutput.setText(mobi048Diagnostic.recoveryMessage());
+        }
         LocalTaskController.TaskResult result=tasks.lastResult();
         if(result!=null){
             if(!busy&&!tasks.isBlocked()&&!tasks.isRecovering())taskState.setText(TaskDisplayText.forStatus(result.displaySummary));
