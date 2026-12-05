@@ -68,6 +68,39 @@ public final class PublicProfileRecentHistory {
         need(fact!=null,"PUBLIC_HISTORY_DORMANT_RECORD_MISSING");Row row=new Row(fact,fact.rawBody);
         row.visible=fact.visible;row.hasTask=fact.hasTask;return row.evidence();
     }
+    /** Preserve one complete dormant Android profile-HOME routing record.
+     * This is only history classification. The row remains in every history
+     * digest/comparison; live TaskInfo, window, UID and selected-target checks
+     * still run independently. No task/display mutation or cleanup is granted. */
+    private static boolean dormantProfileHome(Row row,ProfileTarget target){
+        PublicOwnGroupPhysicalFence.RecentRecord f=row.fact;
+        int systemUid=target.profile.userId*100000+1000;
+        if(f.uid!=systemUid
+                ||!"android/com.android.internal.app.ForwardIntentToParent".equals(f.base)
+                ||!"android/com.android.internal.app.IntentForwarderActivity".equals(f.activity))return false;
+        need(f.user==target.profile.userId&&f.root==f.task&&(f.display==0||f.display==1)
+                &&f.affinity.equals(systemUid+":android")&&row.affinityLine.equals(f.affinity)
+                &&row.rootAffinityLine.isEmpty()
+                &&f.label.matches("Task\\{[0-9a-f]+ #[0-9]+ type=home A="+systemUid+":android nonResizable\\}"),
+                "PUBLIC_HISTORY_SYSTEM_HOME_IDENTITY");
+        need(!row.visible&&!row.hasTask&&"[]".equals(row.activities),
+                "PUBLIC_HISTORY_SYSTEM_HOME_ACTIVE");
+        need("android/com.android.internal.app.ForwardIntentToParent".equals(homeField(row,"origActivity",
+                "PUBLIC_HISTORY_SYSTEM_HOME_ALIAS")),"PUBLIC_HISTORY_SYSTEM_HOME_ALIAS");
+        need("false isPersistable=false activityType=2".equals(homeField(row,"autoRemoveRecents",
+                "PUBLIC_HISTORY_SYSTEM_HOME_TYPE")),"PUBLIC_HISTORY_SYSTEM_HOME_TYPE");
+        need(homeField(row,"intent","PUBLIC_HISTORY_SYSTEM_HOME_INTENT").matches(
+                "\\{act=android\\.intent\\.action\\.MAIN cat=\\[android\\.intent\\.category\\.HOME\\] flg=0x10800000(?: xflg=0x4)? cmp=android/com\\.android\\.internal\\.app\\.ForwardIntentToParent\\}"),
+                "PUBLIC_HISTORY_SYSTEM_HOME_INTENT");
+        need("false".equals(homeField(row,"hasChildPipActivity","PUBLIC_HISTORY_SYSTEM_HOME_PIP")),
+                "PUBLIC_HISTORY_SYSTEM_HOME_PIP");
+        need("false".equals(homeField(row,"isPerceptible","PUBLIC_HISTORY_SYSTEM_HOME_PERCEPTIBLE")),
+                "PUBLIC_HISTORY_SYSTEM_HOME_PERCEPTIBLE");
+        return true;
+    }
+    private static String homeField(Row row,String name,String code){
+        return one("^    "+Pattern.quote(name)+"=([^\\r\\n]*)$",row.body,code).group(1);
+    }
     private static String optional(String regex,String text){Matcher m=Pattern.compile(regex,Pattern.MULTILINE).matcher(text);
         if(!m.find())return "";String value=m.group(1);need(!m.find(),"PUBLIC_HISTORY_DUPLICATE_AFFINITY");return value;}
     private static final class VisibleRow {
@@ -178,6 +211,7 @@ public final class PublicProfileRecentHistory {
                 // hint in ANY of them vetoes the foreign classification.
                 need(r.fact.uid!=target.fullUid&&!targetPackage(r.fact.label+"\n"+r.body,target)
                         &&!targetUidText(r.fact.label+"\n"+r.body,target),"PUBLIC_HISTORY_TARGET_RECENT_PRESENT");
+                if(dormantProfileHome(r,target))continue;
                 need(r.fact.uid/100000==target.profile.userId&&r.fact.uid%100000>=10000&&component(r.fact.base)&&component(r.fact.activity)
                         &&!r.fact.affinity.isEmpty()&&r.fact.affinity.startsWith(r.fact.uid+":")
                         &&r.affinityLine.equals(r.fact.affinity),"PUBLIC_HISTORY_FOREIGN_IDENTITY_AMBIGUOUS");
