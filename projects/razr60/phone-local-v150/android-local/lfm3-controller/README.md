@@ -1,3 +1,10 @@
+> **IME guard review candidate:** this branch adds the 227 retired-display IME
+> parser change and [portable synthetic tests](tests/retired-foreign-ime/README.md).
+> The 226 checkpoint below describes parent commit
+> `b117a4ff715b9e8ae2bd4b45a60f4deef6030e68`; its build results and source pins
+> do not qualify this changed tree. The manifest remains 226. No public 227 APK,
+> phone recovery or business acceptance is asserted by this review branch.
+
 # Hepta 0.226.0: local models and scoped background control
 
 The manifest declares **versionCode 226**, **versionName
