@@ -83,6 +83,7 @@ public final class GeneralAppRecoveryMain {
         ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(atm,lease.target,()->deadline);live.requireDedicatedEmpty(lease.target);
         for(ProfileTaskPolicy.Root root:live.roots)need(root.display!=lease.display,"GENERAL_RECOVERY_OLD_DISPLAY_TASK_PRESENT");
         for(ProfileTaskPolicy.Leaf leaf:live.leaves.values())need(leaf.display!=lease.display,"GENERAL_RECOVERY_OLD_DISPLAY_TASK_PRESENT");
+        JSONObject liveProof=liveEvidence(live,lease.target);
         long recentAt=SystemClock.elapsedRealtime();String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
         PublicProfileRecentHistory.Snapshot history=PublicProfileRecentHistory.currentAbsence(raw,lease.target,live,recentAt,deadline,SystemClock::elapsedRealtime);
         JSONObject display=displays(lease);Map<Integer,String> physical=PublicOwnGroupPhysicalReader.readGeneralAppAbsence(wm,dm,lease.target,()->deadline);
@@ -91,7 +92,7 @@ public final class GeneralAppRecoveryMain {
         JSONObject devices=new JSONObject();devices.put("0",physical.get(0));devices.put("1",physical.get(1));
         return new JSONObject().put("started_elapsed_ms",began).put("finished_elapsed_ms",SystemClock.elapsedRealtime())
                 .put("processes",processes).put("displays",display).put("physical",devices)
-                .put("live",liveEvidence(live,lease.target)).put("recents",new JSONObject(history.evidence()))
+                .put("live",liveProof).put("recents",new JSONObject(history.evidence()))
                 .put("model_workers_absent",true).put("model_task_id",lease.task);
     }
     private static JSONObject liveEvidence(ProfileTaskPolicy.Snapshot snapshot,ProfileInstallation target)throws Exception{
