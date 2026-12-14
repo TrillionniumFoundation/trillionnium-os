@@ -1,69 +1,21 @@
-# Retained-recent branch differences
+# Source boundary for actual 233
 
-The assembly base remains e29d54c084582ceb37a895d3c01f6e7a2e00d478. This
-comparison preserves distinct source histories; it is not an equivalence or
-superset claim. The [original 228 comparison](https://github.com/TrillionniumFoundation/trillionnium-os/tree/3ae45a314fdde4302db58ef1969815ffd9185718/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/228/BRANCH-DIFFERENCES.md)
-remains immutable. The current snapshot contains the exact actual 229 source.
+The exact owner source projection is [SOURCE-PUBLICATION.json](SOURCE-PUBLICATION.json).
+It is assembled from the pinned immutable base and current overlay, not from
+whatever source happens to be on the publication branch. The root public
+implementation and its historical build records are not rewritten by this
+publication. Source additions, removals, base-to-overlay changes and the
+complete explicit Java input set come from the actual owner full manifest.
 
-## Public shape and same-read context
+The previous published release is 229 at
+`f8b740274fba05fe8f4bad9aa94270ddd6828b39`. Its [immutable source and evidence](https://github.com/TrillionniumFoundation/trillionnium-os/tree/f8b740274fba05fe8f4bad9aa94270ddd6828b39/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current)
+remain separate from this product. The intended publication parent is
+`b611a1e69d46436054588c946e5e962132ff6e85`; this local preparer does not query or modify that Git commit.
+The publisher must compare the candidate's exact expected old blobs and
+expected-absent new paths at that parent before applying its write/delete list.
 
-The public PublicRetiredRecentShape recognizes narrowly specified removed
-empty TaskFragment and user0 secondary-HOME Recent rows. It joins task IDs,
-tokens, user/UID/package, display, fragment headers and current Activities
-before admitting the complete Binder/DM/WM proof. Its context is propagated
-through dormant, owned, retained and detached paths. PublicDormantRecentRead
-obtains Activities before provisional parsing where required and reuses the
-same parsed tree. PublicProfileRecentHistory and ProfileOwnedTask carry the
-corresponding census, ownership, foreign-read, clock, thread and deadline
-inputs. A retained ProcessRecord alone is not current process presence.
-
-Actual 229 retains the actual 228 source set except the three explicitly
-listed members in SOURCE-PUBLICATION. It still has no PublicRetiredRecentShape
-in its 378-file compile set. Its provisional retired fragment/HOME candidates,
-typed current reads, requireRetiredResolved and Snapshot.physicalCensus path
-remain distinct from the public implementation. The helper calls signatures
-not present in the actual path; including it by a Java glob would mix source
-sets. The explicit list excludes it while the public file stays unchanged.
-
-## Evidence format and the exact 229 validation change
-
-Some public retained-foreign evidence uses raw_codec, raw_deflate_base64,
-fragment_activity_read and foreign_retained_read through rawEvidence. The
-corresponding actual history continues to use raw_text. The actual foreign
-observation also folds secondary-home fingerprints into the retained
-identity and can emit detached_secondary_home_task_ids, while the public
-implementation retains a separate secondary-home identity. These formats
-and branches have not been proven interchangeable.
-
-The finite 228-to-229 diff adds EvidenceValidation and VerifiedEvidence inside
-PublicProfileRecentHistory. One validate invocation owns the replayed
-Snapshot. Verification replays each full sample, checks the original JSON
-and reconstructed evidence, and retains the zero-age self comparison.
-Subsequent raw/cross-sample use rechecks the validation owner, target, thread,
-closed state, original JSON and recorded context. PublicProfileAbsenceRecovery
-uses those facts within a try-with-resources lifetime and still performs the
-full cross-sample comparison. No serialized or cross-invocation evidence token
-is introduced. This delta does not merge the public retained-recent parser,
-change the raw-evidence format, or establish a measured phone improvement.
-
-## Dependencies retained beyond the earlier eleven patches
-
-The actual overlay still includes the changed BackgroundDisplayBroker,
-ProfileOwnedTask, ProfileTaskFragments, PublicDormantRecentRead,
-PublicOwnGroupPhysicalFence, PublicOwnGroupPhysicalReader,
-PublicProfileBusinessRecoveryMain, PublicProfileRecentHistory,
-PublicProfileRecoveryMain, PublicRetiredForeignObservation and
-LocalModelImportFile. Publishing only the earlier eleven patch files would
-omit these dependencies. Twenty-one of the 24 current production overlay
-files are unchanged from 228; all are retained in the single current overlay.
-
-LocalModelImportFile still uses the model-import-publication.c JNI bridge:
-checked descriptor/path identity, renameat2(RENAME_NOREPLACE), single-link
-identity and durability checks. Its C source is present and its binary is
-not uploaded. A future public recipe needs the qualified native member or
-an actual reproducible native build.
-
-The 229 full-JAR 6/41 and 5/25 results apply only to their recorded subject and
-cases. They do not prove all old receipt formats compatible, qualify an
-Android cleanup, or combine both source branches. Historical 226/228 build
-and test identities retain their original subjects.
+Owner build, signing and full-JAR qualification facts are copied only after
+their original byte identities and subjects agree. Historical test schema
+names are retained. No fixed source/class/test counts are inherited from the
+previous release. The public source contract does not establish phone success
+or public APK reproducibility. See [qualification scope](QUALIFICATION-SUMMARY.json).

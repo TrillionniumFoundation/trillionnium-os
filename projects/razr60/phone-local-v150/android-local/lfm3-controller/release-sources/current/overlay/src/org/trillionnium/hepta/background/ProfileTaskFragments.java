@@ -72,9 +72,13 @@ final class ProfileTaskFragments {
         final String rawSha256;
         final Map<String,Fragment> byHeader;
         private final Map<Integer,Task> tasks;
+        private final boolean completeHierarchy;
         Census(String raw,Map<String,Fragment> headers,Map<Integer,Task> tasks){
+            this(raw,headers,tasks,false);
+        }
+        private Census(String raw,Map<String,Fragment> headers,Map<Integer,Task> tasks,boolean complete){
             rawSha256=ProfileIdentity.sha(raw);byHeader=Collections.unmodifiableMap(new LinkedHashMap<String,Fragment>(headers));
-            this.tasks=Collections.unmodifiableMap(new LinkedHashMap<Integer,Task>(tasks));
+            this.tasks=Collections.unmodifiableMap(new LinkedHashMap<Integer,Task>(tasks));completeHierarchy=complete;
         }
     }
     /** Structural data only. A zero Activity count does not establish resource
@@ -246,14 +250,28 @@ final class ProfileTaskFragments {
         need(read!=null&&required(recent),"FRAGMENT_RECORDED_INPUT_REQUIRED");read.require(recent,target);
         return resolve(recent,read.raw).withFragmentRead(read);
     }
-    static boolean required(PublicOwnGroupPhysicalFence.RecentCensus census){
-        need(census!=null,"FRAGMENT_RECENT_CENSUS_REQUIRED");
+    private static boolean inlineRequired(PublicOwnGroupPhysicalFence.RecentCensus census){
         for(PublicOwnGroupPhysicalFence.RecentRecord row:census.records.values())
             if(row.activityRecords!=null&&row.activityRecords.contains("TaskFragment"))return true;
         return false;
     }
+    static boolean required(PublicOwnGroupPhysicalFence.RecentCensus census){
+        need(census!=null,"FRAGMENT_RECENT_CENSUS_REQUIRED");
+        if(inlineRequired(census)||census.requiresRetiredRead())return true;
+        // Hidden profile labels still require an independent current ATM read,
+        // even after their complete Recent bodies leave the visible history.
+        for(Map.Entry<Integer,String> h:census.hiddenLabels.entrySet())if(!census.records.containsKey(h.getKey())){
+            Matcher m=Pattern.compile("(?:^| )A=([0-9]+):[A-Za-z0-9_.$]+(?= |})").matcher(h.getValue());
+            if(m.find()){
+                int fullUid=n(m.group(1));need(!m.find(),"FRAGMENT_HIDDEN_UID_AMBIGUOUS");
+                if(fullUid/100000==10&&fullUid%100000>=10000&&fullUid%100000<90000)return true;
+            }
+        }
+        return false;
+    }
     static PublicOwnGroupPhysicalFence.RecentCensus resolve(PublicOwnGroupPhysicalFence.RecentCensus recent,String raw){
         if(!required(recent))return recent;
+        if(!inlineRequired(recent)){parseComplete(raw);return recent;}
         Census live=parse(raw);Map<Integer,Proof> proofs=new LinkedHashMap<Integer,Proof>();
         Set<Integer> changed=new java.util.LinkedHashSet<Integer>();
         for(PublicOwnGroupPhysicalFence.RecentRecord row:recent.records.values()){
@@ -414,14 +432,27 @@ final class ProfileTaskFragments {
                 .equals("/data/user/"+task.user+"/"+fragment.packageName),"FRAGMENT_ACTIVITY_DATA_DIRECTORY");
         current.root="true".equals(root.group(1));fragment.observed.add(current);
     }
-    static Census parse(String raw){
+    static Census parse(String raw){return parse(raw,false);}
+    static Census parseComplete(String raw){return parse(raw,true);}
+    /** Complete current hierarchy, not historical numeric or allocation hints. */
+    static void requireDetachedAbsent(Census census,Set<Integer> ids,Set<String> tokens){
+        need(census!=null&&census.completeHierarchy&&ids!=null&&!ids.isEmpty()
+                &&tokens!=null&&tokens.size()==ids.size(),"RETIRED_DETACHED_ATM_CENSUS");
+        Map<String,String> owners=tokenOwners(census);
+        for(int id:ids)need(id>0&&!census.tasks.containsKey(id),"RETIRED_DETACHED_ATM_ATTACHED");
+        for(String token:tokens){
+            need(token!=null&&token.matches("[0-9a-f]{1,32}"),"RETIRED_DETACHED_ATM_TOKEN");
+            for(String key:owners.keySet())need(!key.endsWith(":"+token),"RETIRED_DETACHED_ATM_TOKEN_REUSED");
+        }
+    }
+    private static Census parse(String raw,boolean complete){
         need(raw!=null&&raw.getBytes(StandardCharsets.UTF_8).length<=MAX&&raw.indexOf('\0')<0
                 &&raw.startsWith("ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)\n")
                 &&!Pattern.compile("dump timed out|permission denial|exception while dumping|output truncated",Pattern.CASE_INSENSITIVE).matcher(raw).find(),"FRAGMENT_COMPLETE_DUMP");
         int end=raw.indexOf(END);need(end>=0&&end==raw.lastIndexOf(END),"FRAGMENT_HIERARCHY_BOUNDARY");
         String hierarchy=raw.substring(0,end);Map<Integer,Task> tasks=new LinkedHashMap<Integer,Task>();
         Map<String,Fragment> fragments=new LinkedHashMap<String,Fragment>(),headers=new LinkedHashMap<String,Fragment>();
-        if(!Pattern.compile("(?m)^\\s*\\* TaskFragment").matcher(hierarchy).find())return new Census(raw,headers,tasks);
+        if(!complete&&!Pattern.compile("(?m)^\\s*\\* TaskFragment").matcher(hierarchy).find())return new Census(raw,headers,tasks);
         List<Container> stack=new ArrayList<Container>();Set<String> tokens=new HashSet<String>();Set<Integer> displays=new HashSet<Integer>();
         ObservedActivity current=null;int display=-1;
         for(String line:hierarchy.split("\n")){
@@ -469,6 +500,9 @@ final class ProfileTaskFragments {
             if(current!=null)current.body.append(line).append('\n');
         }
         finish(current);int consumed=0;
+        if(complete)for(Task task:tasks.values())
+            need(task.size==task.children.size()+task.direct.size()+task.fragments.size(),
+                    "FRAGMENT_COMPLETE_HIERARCHY_CHILDREN");
         for(Task task:tasks.values())if(!task.fragments.isEmpty()){
             need(task.children.isEmpty()&&task.direct.isEmpty()&&task.size==task.fragments.size(),"FRAGMENT_COMPLETE_TASK_CHILDREN");int roots=0,count=0;
             for(Fragment fragment:task.fragments){
@@ -485,6 +519,8 @@ final class ProfileTaskFragments {
             // fragment identities remain present for the enclosing foreign guards.
             need(count==0?roots==0:roots==1,"FRAGMENT_SINGLE_ROOT_ACTIVITY");
         }
-        need(consumed==fragments.size()&&consumed>0,"FRAGMENT_COMPLETE_CENSUS");return new Census(raw,headers,tasks);
+        need(consumed==fragments.size()&&(consumed>0||complete),"FRAGMENT_COMPLETE_CENSUS");
+        if(complete)need(displays.contains(0)&&displays.contains(1),"FRAGMENT_PHYSICAL_DISPLAYS_MISSING");
+        return new Census(raw,headers,tasks,complete);
     }
 }

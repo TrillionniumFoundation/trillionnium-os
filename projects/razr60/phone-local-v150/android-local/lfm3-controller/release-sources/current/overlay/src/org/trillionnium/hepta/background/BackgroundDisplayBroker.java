@@ -160,6 +160,9 @@ public final class BackgroundDisplayBroker {
     private final AtomicBoolean retainedCleanupServerStarted=new AtomicBoolean();
     private final RetainedProfileCleanupAttempt retainedCleanupAttempt;
     private final RetainedEmptyDisplayAttempt retainedEmptyDisplayAttempt;
+    private final GeneralAppRetainedAbsence generalRetainedAbsence;
+    // Monotonic: receiving a General launch can never qualify as never-launched.
+    private volatile boolean generalProfileLaunchAttempted;
     private final Set<String> fixedToolsConsumed=new HashSet<String>();
     private final java.util.Map<String,JSONObject> fixedIntentProofs=new java.util.LinkedHashMap<String,JSONObject>();
     private final java.util.Map<String,JSONObject> taskLaunchPolicies=new java.util.LinkedHashMap<String,JSONObject>();
@@ -168,6 +171,8 @@ public final class BackgroundDisplayBroker {
         this.config = config;
         retainedCleanupAttempt=new RetainedProfileCleanupAttempt(config,SystemClock::elapsedRealtime);
         retainedEmptyDisplayAttempt=new RetainedEmptyDisplayAttempt(config,SystemClock::elapsedRealtime,retainedCleanupAttempt);
+        generalRetainedAbsence=config.generalAppLease&&config.retainedCleanupTokenSha256!=null
+                ?new GeneralAppRetainedAbsence(config,profileCustody,SystemClock::elapsedRealtime):null;
         if (config.expiresElapsedMs <= started) throw new BrokerProtocol.Refusal("START_EXPIRED");
         if(config.publicOwnGroupScope!=null&&config.publicOwnGroupScope.createdElapsedMs>started)
             throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_CREATED_IN_FUTURE");
@@ -892,6 +897,7 @@ public final class BackgroundDisplayBroker {
     }
     private boolean launchProfile(BrokerProtocol.Request r)throws Exception{return launchProfile(r,false);}
     private boolean launchProfile(BrokerProtocol.Request r,boolean initialization)throws Exception {
+        if(config.generalAppLease)generalProfileLaunchAttempted=true;
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_LAUNCH_GUARD);
         guard(r,true);
         if(profileOwnedTask!=null)throw new BrokerProtocol.Refusal("PROFILE_LAUNCH_ALREADY_ATTEMPTED");
@@ -2375,11 +2381,15 @@ public final class BackgroundDisplayBroker {
     /** A distinct retired-state endpoint. It never sets serve, clears closing,
      * reopens the business socket, resets expiry, or prints another old terminal. */
     private void startRetainedCleanupServer(){
+        // The original postlaunch gate is unchanged. Only the separate General
+        // no-effect branch may observe an already absent or never-returned VD.
+        if(!generalUnlaunchedRetainedReady()){
         if(config.retainedCleanupTokenSha256==null||config.publicOwnGroupScope==null||config.profileTarget==null
                 ||!publicAdmissionRetired.get()||!closing.get()||serve||createInFlight||effectInFlight
                 ||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished||profileDisplayReleaseAttempted
-                ||!publicSurfaceRetirement.originalDetachCompleted()||!profileCustody.retain()
-                ||!retainedCleanupServerStarted.compareAndSet(false,true))return;
+                ||!publicSurfaceRetirement.originalDetachCompleted()||!profileCustody.retain())return;
+        }
+        if(!retainedCleanupServerStarted.compareAndSet(false,true))return;
         Thread thread=new Thread(()->{
             try(LocalServerSocket cleanupServer=new LocalServerSocket(BrokerProtocol.retainedCleanupSocket(config.generation))){
                 while(profileCustody.retain()&&!retainedEmptyDisplayAttempt.claimed()){
@@ -2408,16 +2418,20 @@ public final class BackgroundDisplayBroker {
                         ProfileOwnedTask original=profileOwnedTask;
                         // This separate interval can archive late normal-worker observations.
                         // It never rewrites the already captured two-line original broker output.
-                        JSONObject priorDiagnostic=retainedProfileLateDiagnostic();
+                        final boolean generalUnlaunched=generalRetainedAbsence!=null&&!generalProfileLaunchAttempted
+                                &&profileOwnedTask==null&&profilePlatform==null;
+                        JSONObject priorDiagnostic=generalUnlaunched?null:retainedProfileLateDiagnostic();
                         try{
-                            retainedCleanupAttempt.run(this::cleanupRetainedProfile);
+                            if(generalUnlaunched)retainedCleanupAttempt.runGeneral(this::confirmGeneralUnlaunchedAbsence);
+                            else retainedCleanupAttempt.run(this::cleanupRetainedProfile);
                         }catch(Throwable refused){/* The independent reply records failure. No second attempt. */}
                         try{
                             long remaining=deadline-SystemClock.elapsedRealtime();
                             if(remaining<=0)throw new IOException("RETAINED_CLEANUP_REPLY_DEADLINE");
                             peer.setSoTimeout((int)Math.min(SOCKET_MS,remaining));
-                            BrokerProtocol.writeFrame(peer.getOutputStream(),retainedCleanupReply(
-                                    new JSONObject(retainedCleanupAttempt.evidence()),priorDiagnostic));
+                            JSONObject evidence=new JSONObject(retainedCleanupAttempt.evidence());
+                            BrokerProtocol.writeFrame(peer.getOutputStream(),generalUnlaunched
+                                    ?evidence.toString().getBytes(StandardCharsets.UTF_8):retainedCleanupReply(evidence,priorDiagnostic));
                         }finally{
                             // Flush/close precedes custody exit, so main's original
                             // exit(70) cannot kill an otherwise complete reply.
@@ -2425,12 +2439,147 @@ public final class BackgroundDisplayBroker {
                             replyDone.set(true);
                             ProfileOwnedTask.RetainedCleanupProof proof=retainedCleanupAttempt.completedProof();
                             if(proof!=null)profileCustody.retainedCleanupObservedAbsent(original,proof);
+                            GeneralAppRetainedAbsence.Proof generalProof=retainedCleanupAttempt.completedGeneralProof();
+                            if(generalProof!=null)profileCustody.retainedGeneralObservedAbsent(generalRetainedAbsence,generalProof);
                         }
                     }catch(Exception refused){/* Keep the original unknown state and original handles. */}
                 }
             }catch(Exception unavailable){/* No fallback socket, no loss of live custody. */}
         },"HeptaRetainedCleanupOnly");thread.setDaemon(true);thread.start();
     }
+    private GeneralAppRetainedAbsence.State generalUnlaunchedState(){
+        return new GeneralAppRetainedAbsence.State(publicAdmissionRetired.get(),closing.get(),serve,createInFlight,
+                effectInFlight,cleanupStarted.get()&&cleanupDone.getCount()==0,profileOwnedTask==null,
+                !generalProfileLaunchAttempted,profilePlatform==null&&!profilePreparing&&!profileRequestDispatched,
+                "CLEANUP_UNKNOWN".equals(state)&&profileCustody.unknownRetained(),virtual==publicCreateReturnedHandle,
+                publicSurfaceRetirement.generalAbsenceMaySeal(),publicSurfaceRetirement.generalAbsenceSealed(),
+                publicProfileHistory!=null,displayId,profileDisplayReleaseAttempted);
+    }
+    private boolean generalUnlaunchedRetainedReady(){
+        if(generalRetainedAbsence==null)return false;
+        try{generalUnlaunchedState().require(false);return true;}catch(IOException notReady){return false;}
+    }
+    private GeneralAppRetainedAbsence.Proof confirmGeneralUnlaunchedAbsence(
+            final BrokerProtocol.RetainedCleanupRequest request)throws Exception{
+        if(generalRetainedAbsence==null)throw new IOException("GENERAL_ABSENCE_DOMAIN_REQUIRED");
+        retainedReadDeadline.set(request.deadline);
+        try{
+            synchronized(dispatchGate){
+                final PublicProfileRecentHistory.Baseline originalHistory=publicProfileHistory;
+                final PublicProfileRecentHistory.Snapshot[] histories=new PublicProfileRecentHistory.Snapshot[2];
+                final int[] observed={0};
+                return generalRetainedAbsence.observe(request,new GeneralAppRetainedAbsence.Probe(){
+                    public GeneralAppRetainedAbsence.State state()throws Exception{
+                        if(originalHistory==null||originalHistory!=publicProfileHistory)
+                            throw new IOException("GENERAL_ABSENCE_HISTORY_OWNER_CHANGED");
+                        return generalUnlaunchedState();
+                    }
+                    public String originalHistorySha256()throws Exception{
+                        return ProfileIdentity.sha(PublicProfileBusinessAbsenceRecovery.canonical(
+                                new JSONObject(originalHistory.evidence())));
+                    }
+                    public void sealAfterDisplayAbsence(long deadline)throws Exception{
+                        state().require(false);
+                        // No handle is released. Full current display absence
+                        // precedes a seal on this original detach object.
+                        generalUnlaunchedDisplayAbsence(deadline);
+                        state().require(false);
+                        publicSurfaceRetirement.sealGeneralAbsence();
+                        state().require(true);
+                    }
+                    public JSONObject sample(long deadline)throws Exception{
+                        state().require(true);
+                        if(observed[0]>=histories.length)throw new IOException("GENERAL_ABSENCE_SAMPLE_REPLAY");
+                        JSONObject result=generalUnlaunchedSample(deadline,originalHistory,histories,observed[0]);
+                        observed[0]++;state().require(true);return result;
+                    }
+                    public void requireSameHistory()throws Exception{
+                        if(observed[0]!=2||histories[0]==null||histories[1]==null)
+                            throw new IOException("GENERAL_ABSENCE_HISTORY_PAIR_MISSING");
+                        PublicProfileRecentHistory.Baseline.requireUnlaunchedCurrentPair(histories[0],histories[1],
+                                (SystemClock.elapsedRealtime()-request.started)/1000+2);
+                    }
+                    public void pause()throws Exception{Thread.sleep(20);}
+                });
+            }
+        }finally{retainedReadDeadline.remove();}
+    }
+    /** Actual Android reads; original journal/expected hashes never supply observations. */
+    private JSONObject generalUnlaunchedSample(long deadline,PublicProfileRecentHistory.Baseline original,
+            PublicProfileRecentHistory.Snapshot[] histories,int index)throws Exception{
+        final long began=SystemClock.elapsedRealtime(),until=Math.min(deadline,began+1500);
+        if(profilePackages==null||activityTasks==null||windowManager==null||displays==null||began>=deadline)
+            throw new IOException("GENERAL_ABSENCE_PLATFORM_UNAVAILABLE");
+        ProfilePackages.Readback installed=profilePackages.readBound(config.profileTarget,true,until);
+        if(!config.profileTarget.same(installed.target))throw new IOException("GENERAL_ABSENCE_INSTALLATION_CHANGED");
+        ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(activityTasks,config.profileTarget,()->until);
+        live.requireDedicatedEmpty(config.profileTarget);
+        for(ProfileTaskPolicy.Root row:live.roots)if(row.display==displayId)
+            throw new IOException("GENERAL_ABSENCE_OLD_DISPLAY_TASK_PRESENT");
+        for(ProfileTaskPolicy.Leaf row:live.leaves.values())if(row.display==displayId)
+            throw new IOException("GENERAL_ABSENCE_OLD_DISPLAY_TASK_PRESENT");
+        long historyBegan=SystemClock.elapsedRealtime();
+        String raw=BackgroundTaskOrganizer.profileRecents(()->until);
+        PublicProfileRecentHistory.Snapshot current=PublicProfileRecentHistory.currentAbsence(
+                raw,config.profileTarget,live,historyBegan,until,SystemClock::elapsedRealtime);
+        original.requireUnlaunchedRetiredAbsence(current,config.profileTarget,SystemClock.elapsedRealtime());
+        JSONObject display=generalUnlaunchedDisplayAbsence(until);
+        java.util.Map<Integer,String> physical=PublicOwnGroupPhysicalReader.readGeneralAppAbsence(
+                windowManager,displays,config.profileTarget,()->until);
+        ProfilePackages.Readback installedAfter=profilePackages.readBound(config.profileTarget,true,until);
+        if(!installed.target.same(installedAfter.target)||!config.profileTarget.same(installedAfter.target))
+            throw new IOException("GENERAL_ABSENCE_INSTALLATION_CHANGED");
+        java.util.TreeMap<Integer,String> roots=new java.util.TreeMap<Integer,String>(),leaves=new java.util.TreeMap<Integer,String>();
+        for(ProfileTaskPolicy.Root row:live.roots)roots.put(row.id,row.id+":"+row.display+":"+row.user+":"+row.activities+":"+row.visible+":"+row.base+":"+row.top);
+        for(ProfileTaskPolicy.Leaf row:live.leaves.values())leaves.put(row.id,row.id+":"+row.parent+":"+row.display+":"+row.user+":"+row.name);
+        StringBuilder canonical=new StringBuilder("roots\n");
+        for(String row:roots.values())canonical.append(row).append('\n');canonical.append("leaves\n");
+        for(String row:leaves.values())canonical.append(row).append('\n');
+        JSONObject devices=new JSONObject().put("0",physical.get(0)).put("1",physical.get(1));
+        long ended=SystemClock.elapsedRealtime();
+        if(ended<began||ended>=until)throw new IOException("GENERAL_ABSENCE_SAMPLE_STALE");
+        histories[index]=current;
+        return new JSONObject().put("started_elapsed_ms",began).put("finished_elapsed_ms",ended)
+                .put("complete",true).put("target_sha256",installedAfter.target.sha256)
+                .put("target_user_id",installedAfter.target.profile.userId).put("target_full_uid",installedAfter.target.fullUid)
+                .put("installation_before_after_same",true).put("live_root_count",roots.size()).put("live_leaf_count",leaves.size())
+                .put("live_sha256",ProfileIdentity.sha(canonical.toString())).put("target_tasks_absent",true)
+                .put("recents_sha256",ProfileIdentity.sha(raw)).put("target_recents_absent",true)
+                .put("original_history_preserved",true).put("display_count",display.get("count"))
+                .put("display_sha256",display.get("sha256")).put("include_disabled_displays",true)
+                .put("exact_display_name_absent",true).put("recorded_display_id_absent",true)
+                .put("physical_target_windows_absent",true).put("physical",devices);
+    }
+    /** Complete include-disabled census, matching the independent General checker. */
+    private JSONObject generalUnlaunchedDisplayAbsence(long deadline)throws Exception{
+        if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("GENERAL_ABSENCE_DISPLAY_DEADLINE");
+        Object binder=Class.forName("android.os.ServiceManager").getMethod("getService",String.class).invoke(null,"display");
+        if(!(binder instanceof IBinder))throw new IOException("GENERAL_ABSENCE_DISPLAY_SERVICE");
+        Class<?> api=Class.forName("android.hardware.display.IDisplayManager"),info=Class.forName("android.view.DisplayInfo");
+        Object service=Class.forName("android.hardware.display.IDisplayManager$Stub").getMethod("asInterface",IBinder.class).invoke(null,binder);
+        Method ids=api.getMethod("getDisplayIds",boolean.class),get=api.getMethod("getDisplayInfo",int.class);
+        Object all=ids.invoke(service,true);
+        if(!(all instanceof int[]))throw new IOException("GENERAL_ABSENCE_DISPLAY_CENSUS");
+        int[] values=(int[])all;
+        if(values.length<2||values.length>256)throw new IOException("GENERAL_ABSENCE_DISPLAY_BOUND");
+        java.util.Map<Integer,String> rows=new java.util.TreeMap<Integer,String>();
+        for(int id:values){
+            if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("GENERAL_ABSENCE_DISPLAY_DEADLINE");
+            Object d=get.invoke(service,id);
+            if(id<0||!info.isInstance(d)||info.getField("displayId").getInt(d)!=id)
+                throw new IOException("GENERAL_ABSENCE_DISPLAY_UNKNOWN");
+            String name=(String)info.getField("name").get(d),unique=(String)info.getField("uniqueId").get(d);
+            if(id==displayId||displayName.equals(name))throw new IOException("GENERAL_ABSENCE_DISPLAY_PRESENT");
+            if(name==null||unique==null||name.length()>512||unique.length()>1024
+                    ||rows.put(id,id+":"+name+":"+unique)!=null)
+                throw new IOException("GENERAL_ABSENCE_DISPLAY_IDENTITY");
+        }
+        if(!rows.containsKey(0)||!rows.containsKey(1)||!java.util.Arrays.equals(values,(int[])ids.invoke(service,true))
+                ||SystemClock.elapsedRealtime()>=deadline)throw new IOException("GENERAL_ABSENCE_DISPLAY_CENSUS_CHANGED");
+        return new JSONObject().put("count",rows.size()).put("sha256",ProfileIdentity.sha(rows.toString()));
+    }
+
+
     private ProfileOwnedTask.RetainedCleanupProof cleanupRetainedProfile(final long deadline)throws Exception{
         retainedReadDeadline.set(deadline);
         try{
