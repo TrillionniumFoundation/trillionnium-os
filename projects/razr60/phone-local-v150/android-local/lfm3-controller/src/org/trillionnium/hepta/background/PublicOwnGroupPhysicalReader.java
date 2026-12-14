@@ -212,6 +212,7 @@ final class PublicOwnGroupPhysicalReader {
         String windows=dump(windowManager,new String[]{"-a","displays"},deadline);
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
+        read.preparePhysicalContext(target,activities,SystemClock.elapsedRealtime());
         Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureRetainedCleanup(activities,windows,after,target,read,SystemClock.elapsedRealtime());
         read.requireCurrent(target,SystemClock.elapsedRealtime());
         if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
@@ -234,8 +235,9 @@ final class PublicOwnGroupPhysicalReader {
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))
             throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
         long observed=SystemClock.elapsedRealtime();
-        PublicProfileRecentHistory.HistoryContext current=request.retainedLive!=null&&request.retainedLive.monotonicPreservedHistory()
-                ?PublicProfileRecentHistory.currentRetainedPhysicalContext(recents,activities,request.target,readStarted,bounded.getAsLong(),observed):null;
+        PublicProfileRecentHistory.HistoryContext current=request.retainedLive==null?null:
+                PublicProfileRecentHistory.currentRetainedRead(recents,activities,request.target,null,null,request.retainedLive.recent,null,
+                        readStarted,bounded.getAsLong(),observed,SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);
         if(request.retainedLive==null){request.requireRecordedRecentsAbsent(recents);
             PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,request.target,
                     readStarted,bounded.getAsLong(),SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);}

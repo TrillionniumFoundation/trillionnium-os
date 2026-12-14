@@ -34,10 +34,11 @@ final class GeneralAppNotes {
         boolean exactTask(){return localWrite&&title!=null&&body!=null;}
         void observe(View view){
             if(!view.supported)return;
-            if(created&&!newEditorObserved&&view.editor&&lineEnd(view.bodyText).isEmpty()){
+            if(created&&!newEditorObserved&&view.editor&&lineEnd(view.bodyText).isEmpty()
+                    &&(!view.notally||view.titleText.isEmpty()&&view.bodyText.isEmpty())){
                 newEditorObserved=true;editorWindow=view.window;
             }
-            if(newEditorObserved&&view.editor&&title!=null&&title.equals(view.titleText))titleCommitted=true;
+            if(newEditorObserved&&view.editor&&title!=null&&title.equals(view.titleText)&&(!view.notally||titleTyped))titleCommitted=true;
         }
         void accepted(View before,Meaning meaning,String action,String value){
             if(!before.supported)return;
@@ -66,11 +67,12 @@ final class GeneralAppNotes {
     static final class View {
         final Progress progress;final String graph,windowSet,target;final int window;
         final Map<String,Meaning> meanings=new LinkedHashMap<>();final Map<String,JSONObject> nodes=new LinkedHashMap<>();
-        boolean supported,home,editor,titleDialog;String titleText="",bodyText="",titleNode,bodyNode;
+        boolean supported,home,editor,titleDialog,notally,titleHintInterpreted,bodyHintInterpreted;String titleText="",bodyText="",titleNode,bodyNode;
         View(Progress p,String graph,String windowSet,String target,int window){progress=p;this.graph=graph;this.windowSet=windowSet;this.target=target;this.window=window;}
         Meaning meaning(String id){return meanings.get(id);}
         String label(String id,String fallback){Meaning m=meaning(id);return m==null?fallback:m.label;}
         boolean unknownPinnedControl(String id){JSONObject n=nodes.get(id);if(!supported||n==null)return false;String r=n.optString("resource");
+            if(notally)return GeneralAppNotallyNotes.pinnedControl(r);
             return (PREFIX+"fab").equals(r)||(PREFIX+"title").equals(r)||(PREFIX+"note_item_content").equals(r)
                     ||titleDialog&&("android:id/button1".equals(r)||n.optBoolean("editable"));}
         /** Applied before the generic action classifier, including SET_TEXT. */
@@ -78,7 +80,7 @@ final class GeneralAppNotes {
             if(!supported)return null;JSONObject n=nodes.get(id);String r=n==null?"":n.optString("resource");
             boolean mutation="type".equals(action)||"click".equals(action)&&n!=null
                     &&((PREFIX+"fab").equals(r)||(PREFIX+"title").equals(r)||n.optBoolean("editable")
-                       ||titleDialog&&"android:id/button1".equals(r));
+                       ||titleDialog&&"android:id/button1".equals(r)||notally&&GeneralAppNotallyNotes.pinnedControl(r));
             if(!mutation)return null;
             if(progress.writeForbidden)return GeneralAppActionPolicy.Verdict.DENY;
             return progress.localWrite?null:GeneralAppActionPolicy.Verdict.CONFIRM;
@@ -94,27 +96,44 @@ final class GeneralAppNotes {
         }
         boolean verified(){return supported&&progress.exactTask()&&editor&&progress.created&&progress.newEditorObserved
                 &&progress.titleTyped&&progress.bodyTyped&&progress.titleCommitted&&progress.leftEditor&&progress.reopenAccepted
-                &&progress.title.equals(titleText)&&progress.body.equals(lineEnd(bodyText));}
+                &&progress.title.equals(titleText)&&progress.body.equals(notally?bodyText:lineEnd(bodyText));}
         JSONObject evidence()throws Exception{
             JSONArray bindings=new JSONArray();for(Meaning m:meanings.values())bindings.put(m.json());
-            return new JSONObject().put("schema","hepta.general-notes-semantics.v1").put("supported_installation",supported)
+            JSONObject evidence=new JSONObject().put("schema","hepta.general-notes-semantics.v1").put("supported_installation",supported)
                     .put("owner_sha256",progress.intent.ownerSha256).put("target_sha256",target).put("graph_sha256",graph)
                     .put("window_set_sha256",windowSet).put("selected_window_id",window).put("home",home).put("editor",editor)
                     .put("title_dialog",titleDialog).put("bindings",bindings).put("progress",progress.evidence())
                     .put("raw_nodes_preserved",true).put("mapping_is_business_success_proof",false);
+            if(notally)evidence.put("entry_text",entryText());return evidence;
         }
         JSONObject result()throws Exception{
-            return new JSONObject().put("schema","hepta.general-notes-saved-reopened-ax.v1").put("verified",verified())
+            JSONObject result=new JSONObject().put("schema","hepta.general-notes-saved-reopened-ax.v1").put("verified",verified())
                     .put("verification_scope","accepted model-selected edits, leave-editor, exact unique title reopen, fresh owned AX title/body readback")
                     .put("owner_sha256",progress.intent.ownerSha256).put("target_sha256",target).put("graph_sha256",graph)
                     .put("title_node",nil(titleNode)).put("body_node",nil(bodyNode)).put("model_report_is_proof",false)
-                    .put("database_byte_equality_claimed",false).put("body_normalization","only terminal CR/LF removed; all interior content preserved")
-                    .put("raw_body_sha256",GeneralAppContract.sha(bodyText.getBytes(StandardCharsets.UTF_8)))
-                    .put("readback_body_sha256",GeneralAppContract.sha(lineEnd(bodyText).getBytes(StandardCharsets.UTF_8))).put("progress",progress.evidence());
+                    .put("database_byte_equality_claimed",false).put("body_normalization",notally?(bodyHintInterpreted?"framework showing_hint_text: raw hint interpreted as empty input value":"none; exact title and body"):"only terminal CR/LF removed; all interior content preserved")
+                    .put("raw_body_sha256",GeneralAppContract.sha(rawBody().getBytes(StandardCharsets.UTF_8)))
+                    .put("readback_body_sha256",GeneralAppContract.sha((notally?bodyText:lineEnd(bodyText)).getBytes(StandardCharsets.UTF_8))).put("progress",progress.evidence());
+            if(notally)result.put("entry_text",entryText());return result;
+        }
+        private String rawBody(){JSONObject n=bodyNode==null?null:nodes.get(bodyNode);return notally&&n!=null?n.optString("text"):bodyText;}
+        private JSONObject entryText()throws Exception{
+            JSONObject t=titleNode==null?null:nodes.get(titleNode),b=bodyNode==null?null:nodes.get(bodyNode);
+            String rt=t==null?"":t.optString("text"),rb=rawBody();
+            return new JSONObject().put("raw_title_text",rt).put("raw_body_text",rb)
+                    .put("raw_title_sha256",GeneralAppContract.sha(rt.getBytes(StandardCharsets.UTF_8)))
+                    .put("raw_body_sha256",GeneralAppContract.sha(rb.getBytes(StandardCharsets.UTF_8)))
+                    .put("raw_title_hint",t==null?"":t.optString("hint")).put("raw_body_hint",b==null?"":b.optString("hint"))
+                    .put("title_hint_interpreted_as_empty",titleHintInterpreted).put("body_hint_interpreted_as_empty",bodyHintInterpreted)
+                    .put("interpreted_title_text",titleText).put("interpreted_body_text",bodyText)
+                    .put("interpreted_title_sha256",GeneralAppContract.sha(titleText.getBytes(StandardCharsets.UTF_8)))
+                    .put("interpreted_body_sha256",GeneralAppContract.sha(bodyText.getBytes(StandardCharsets.UTF_8)))
+                    .put("raw_node_text_modified",false);
         }
     }
     static View inspect(ProfileInstallation target,Progress progress,String graph,GeneralAppWindowSet windows,JSONArray raw)throws Exception{
         View v=new View(progress,graph,windows.sha256,target.sha256,windows.selectedId);
+        if(GeneralAppNotallyNotes.supports(target))return GeneralAppNotallyNotes.inspect(v,windows,raw);
         try{ProfileNotesTarget.requireTarget(target);}catch(IllegalArgumentException other){return v;}
         v.supported=true;
         for(int i=0;i<raw.length();i++){JSONObject n=raw.getJSONObject(i);String id=n.getString("id");

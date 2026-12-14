@@ -1,83 +1,87 @@
-# Hepta 0.225.0: local models and scoped background control
+# Hepta 0.226.0: local models and scoped background control
 
-The manifest declares **versionCode 225**, **versionName
-0.225.0-geniex013-mm2**. This checkpoint contains the qualified 225 production
-source and the GenieX 0.13 MM2 runtime configuration. The existing
+The manifest declares **versionCode 226**, **versionName
+0.226.0-geniex013-mm2**. This checkpoint contains the qualified 226 production
+source and the unchanged GenieX 0.13 MM2 runtime configuration. The existing
 phone-local-v150 directory name is historical.
 
-The separately signed owner artifact has been installed successfully.
-**Normal recovery and local-model business acceptance remain incomplete.**
-The installation result does not establish a successful recovery, flight
-query, shopping action or note creation.
+**The complete HOST build and the public-source build have passed. Device
+recovery and local-model business acceptance for 226 remain pending.**
+This source update does not claim a successful phone recovery, flight query,
+shopping action or note creation.
 
-This is a public source projection. Of the qualified source's 1,508 files,
-1,493 are included byte for byte. Four historical test/provenance inputs
+This is a public source projection. Of the qualified source's 1,510 files,
+1,495 are included byte for byte. Four historical test/provenance inputs
 remain private, and eleven Mobiinfer runtime binaries remain external.
-[The source manifest](SOURCE-MANIFEST.json) records that boundary. This update
-adds no model weights, signing key, signing password, screenshots or raw
-device records.
+[The source manifest](SOURCE-MANIFEST.json) records this boundary. This update
+adds no model weights, signing material, screenshots or raw device records.
 
-## What changed in 225
+## What changed in 226
 
-Relative to qualified 224, the only production changes are
-PublicProfileRecoveryMain.java and the manifest version. The checker now
-constructs its existing live-evidence JSON immediately after the validated
-live snapshot, then uses that same object in its result. This moves existing
-evidence construction earlier; it does not extend the 1,500 ms observation
-bound or the 12-second request budget, add a retry, or relax ownership,
-freshness, process or cleanup checks.
+The recovery readers now handle additional retained Recent-task shapes,
+including removed empty TaskFragment records and secondary HOME records,
+when their complete, current ownership and display observations agree.
+Current, retained, owned and detached recovery paths carry the same bounded
+read context through history and physical-display checks. Recorded evidence
+is reconstructed and compared before reuse; it does not create a live
+observation or permission to act on someone else's task.
 
-The complete JAR comparison changed two class files in the Main family;
-the other 1,693 classes were byte-identical to 224. All 43 native members
-and the dependency DEX stayed unchanged. The full qualified HOST build
-passed 47 commands and 21 groups against one complete JAR. These are
-separate from the public-source build below and do not establish a device
-timing fix. See [QUALIFICATION-225.md](QUALIFICATION-225.md).
-The previous census and recovery-feedback changes remain described in
-[QUALIFICATION-224.md](QUALIFICATION-224.md).
+The new NotallyX note adapter recognizes the fixed 7.11.4 application
+identity and checks a create, edit, save and reopen sequence with exact title
+and body readback. Accessibility observations now preserve the framework's
+showing-hint flag and raw text separately from an interpreted empty field.
+Missing or false hint flags do not silently turn text into an empty value.
+The Notally-specific HOST examples are authored from upstream layouts;
+real NotallyX accessibility captures and save/reopen acceptance are pending.
+
+These changes do not extend the 1,500 ms observation bound or the 12-second
+recovery request budget. Existing package, UID, user, task, window, process,
+clock and cleanup checks remain in the production paths. All 43 native
+members and the dependency DEX remain unchanged.
+
+The complete qualified HOST build passed 55 commands and 28 groups against
+one production JAR. It compiled 377 Java files into 1,698 classes. Relative
+to 225, 51 existing class files changed, three were added and 1,644 prior
+class files remained byte-identical. See [QUALIFICATION-226.md](QUALIFICATION-226.md).
+The original failed first build remains recorded; correcting four legacy
+expected-refusal strings did not change the production JAR.
 
 ## Build this source
 
 The current entrypoint is
-[tools/build_public225.py](tools/build_public225.py). Follow
+[tools/build_public226.py](tools/build_public226.py). Follow
 [PUBLIC-BUILD.md](PUBLIC-BUILD.md) for pinned dependencies and the command.
 
-The public build has **actually passed** complete compilation of 375 Java
-sources, generation of 1,695 class files and the primary DEX, resource/APK
-assembly, and all declared runtime pins. Every class member and the primary
-DEX match qualified 225. Its ten HOST commands did not sign, install or
-contact a phone. The original public result is
-[provenance/PUBLIC225-BUILD-RESULT.json](provenance/PUBLIC225-BUILD-RESULT.json).
+The public build has **actually passed** complete compilation, primary DEX
+generation, resource/APK assembly and every declared runtime pin. Its JAR
+and primary DEX match qualified 226 byte for byte. Its ten HOST commands did
+not sign, install or contact a phone. The original public result is
+[provenance/PUBLIC226-BUILD-RESULT.json](provenance/PUBLIC226-BUILD-RESULT.json).
 
 The supported configuration remains **diagnostic**:
 aapt2 --debug-mode, compile SDK 36, target SDK 35 and minimum SDK 30.
-The public identity binds the actual public inputs and new public builder;
-it differs from the full qualified identity because the private historical
-fixtures are absent. The public unsigned APK is therefore a separate artifact.
+The public identity binds the actual public inputs and public builder.
+It differs from the full qualified identity because the private historical
+fixtures are absent, so the public unsigned APK is a separate artifact.
 
-The retained build_mac.py, assemblers, version-224 builder and older
-qualification documents describe their original workflows and source
-versions. They are not the current 225 build command. No release-mode or
-Android device acceptance is inferred from public diagnostic assembly.
+Older builders, assemblers and version-specific qualification documents
+remain historical records. They are not the current 226 build command.
+No release-mode or Android acceptance is inferred from public assembly.
 
-## Owner installation is a separate result
+## Device acceptance is separate
 
-A separately signed version-225 owner artifact was installed in one update,
-preserving all 310 protected file identities and hashes, including the five
-existing model files. That transaction performed zero UI inputs, model runs
-or business operations. After installation, one normal App CLEAN attempt
-completed and was rejected with **PHYSICAL_HISTORY_CANDIDATE_IDENTITY**.
-Its terminal state was FAILED_PROCESS_COMPLETE; cleanup remained unknown,
-the lease was not retired, and the original pending marker was retained.
-The 45-second quiet interval issued zero phone commands. No ACK or business
-operation followed. The preceding version-224 recovery failure remains
-recorded as **RETIRED_ORIGINAL_READ_DEADLINE**.
+The preceding signed owner version 225 was installed with all 310 protected
+file identities and hashes preserved. Its subsequent single normal App
+CLEAN attempt failed with **PHYSICAL_HISTORY_CANDIDATE_IDENTITY**; cleanup
+remained unknown and the original pending marker was retained. That
+historical result is preserved in
+[OWNER225-INSTALL-SUMMARY.json](provenance/OWNER225-INSTALL-SUMMARY.json) and
+[QUALIFICATION-225.md](QUALIFICATION-225.md).
 
-[The sanitized 225 installation summary](provenance/OWNER225-INSTALL-SUMMARY.json)
-contains no device IDs, private paths or raw screenshots. It is not an
-installation claim for the unsigned public APK. The earlier
-[224 summary](provenance/OWNER224-INSTALL-SUMMARY.json) retains its original
-subject and failure state.
+No 226 installation, recovery, ACK or business success is asserted by this
+public source/build record. A later device result must identify its own
+signed artifact and complete observations. HOST fixtures, a successful
+builder exit, or a view on a virtual display are not business acceptance.
 
 ## Runtime and model scope
 
@@ -98,7 +102,7 @@ device evidence. A blocked or cleanup-unknown task stays recorded as such.
 
 The builder accepts a separately supplied runtime directory or an authorized
 runtime APK and checks every required member against
-[BUILD225-DEPENDENCIES.json](rebuild-inputs/BUILD225-DEPENDENCIES.json).
+[BUILD226-DEPENDENCIES.json](rebuild-inputs/BUILD226-DEPENDENCIES.json).
 It performs no download or signing operation.
 
 The eleven external Mobiinfer 0.4.8 files retain exact pins and lineage in
@@ -115,6 +119,6 @@ exact public repackaging recipe or redistribution rights for those eleven
 binaries. Supply authorized inputs and retain their upstream and vendor
 terms. Those binaries are not force-added to Git.
 
-Existing repository history, unrelated source and older qualification
-records remain available. The current source map and public build result
-describe 225; older version-specific results retain their original subjects.
+All 3,868 existing project members remain present; no historical file is
+deleted to synchronize this projection. Versioned prior results retain
+their original subjects.

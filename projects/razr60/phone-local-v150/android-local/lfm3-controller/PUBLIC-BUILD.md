@@ -1,129 +1,113 @@
-# Build public Hepta 225
+# Build public Hepta 226
 
-Use `tools/build_public225.py` for this version. It compiles this public source
-projection and produces an unsigned diagnostic APK. It does not sign,
-install, launch a controller, run a model, read a device or send UI input.
+Use [tools/build_public226.py](tools/build_public226.py) for this version.
+It compiles the public source projection and produces an unsigned diagnostic
+APK. It does not sign, install, launch a controller, run a model, read a
+device or send UI input.
 
 ## Explicit external inputs
 
-The pinned HOST setup is Linux x86-64, Python 3, JDK 17.0.21+9, the Android
-API 36 compile JAR, R8/D8 8.7.18, and the declared AAPT2/zipalign binaries.
-The public entrypoint contains no developer-home paths. A local JSON config
-provides canonical tool/dependency paths.
+The pinned HOST setup is Linux x86-64, Python 3, JDK 17.0.21+9, Android API
+36, R8/D8 8.7.18 and the declared AAPT2/zipalign binaries. The public
+entrypoint contains no developer-home paths. A local JSON config provides
+canonical tool and dependency paths.
 
-[BUILD225-DEPENDENCIES.json](rebuild-inputs/BUILD225-DEPENDENCIES.json)
-lists byte sizes and SHA-256 values for:
+[BUILD226-DEPENDENCIES.json](rebuild-inputs/BUILD226-DEPENDENCIES.json)
+locks five tool entry files, eight compiler JARs, 54 runtime entries and
+eight notice files by size and SHA-256. Supply complete working tool
+installations; a launcher hash does not replace their libraries.
 
-- Five tool entry files: `java`, `javac`, the D8 JAR, `aapt2` and `zipalign`.
-  Supply each complete working tool installation; a launcher hash does not
-  replace the installation's libraries.
-- Eight compiler JARs: `json-20240303.jar`, `android.jar`,
-  `kotlin-stdlib-2.1.0.jar`, `annotations-23.0.0.jar`,
-  `onnxruntime-android-1.21.1.jar`, `compile-only-window-infos.jar`,
-  `ocr-dex-derived-host-only.jar` and `opencv-dex-derived-host-only.jar`.
-  The last three provide compile-only API declarations and are not packaged
-  as application definitions.
-- Fifty-four runtime entries: 43 native libraries, `classes2.dex`, seven
-  Kotlin built-in resources and three OCR asset files.
-- Eight unchanged source notice files.
+The runtime set is unchanged: 43 native libraries, classes2.dex, seven
+Kotlin built-in resources and three OCR asset files. The compiler set is
+json-20240303.jar, android.jar, kotlin-stdlib-2.1.0.jar,
+annotations-23.0.0.jar, onnxruntime-android-1.21.1.jar,
+compile-only-window-infos.jar, ocr-dex-derived-host-only.jar and
+opencv-dex-derived-host-only.jar. The last three provide compile-only
+declarations and are not packaged as application definitions.
 
-Use an authorized local dependency cache or obtain/build the artifacts under
-the applicable upstream/vendor terms. The pins and native provenance preserve
-the GenieX 0.13 MM2 and Mobiinfer lineage. This is an explicit-input build,
-not an automatic download or complete native-regeneration recipe.
-The four excluded historical test/provenance inputs are not required for this build.
-No new runtime binary redistribution is authorized by the dependency manifest.
+Use an authorized local dependency cache or obtain/build the artifacts
+under the applicable upstream and vendor terms. This is an explicit-input
+build, not an automatic download or complete native-regeneration recipe.
+The four private historical test/provenance files are not needed for this
+build. The dependency manifest does not authorize redistribution of new
+runtime binaries.
 
 ## Configure and run
 
-Copy
-[CONFIG225.example.json](rebuild-inputs/CONFIG225.example.json)
-outside the checkout and replace all example paths with your tool and JAR
-paths. Each supplied file must match its locked size/hash.
+Copy [CONFIG226.example.json](rebuild-inputs/CONFIG226.example.json) outside
+the checkout and replace its example paths. Each input must match its pin.
 
-Provide a directory containing the exact APK-relative runtime layout:
+With an exact APK-relative runtime directory:
 
-```sh
-python3 tools/build_public225.py \
-  --config /absolute/path/to/hepta-build-config.json \
-  --runtime-root /absolute/path/to/authorized-runtime \
-  --out /absolute/path/to/new-public225-build
-```
+    python3 tools/build_public226.py \
+      --config /absolute/path/to/hepta-build-config.json \
+      --runtime-root /absolute/path/to/authorized-runtime \
+      --out /absolute/path/to/new-public226-build
 
-Or provide an authorized existing APK that contains the exact runtime entries:
+Or with an authorized APK containing those same runtime entries:
 
-```sh
-python3 tools/build_public225.py \
-  --config /absolute/path/to/hepta-build-config.json \
-  --runtime-apk /absolute/path/to/authorized-runtime.apk \
-  --out /absolute/path/to/new-public225-build
-```
+    python3 tools/build_public226.py \
+      --config /absolute/path/to/hepta-build-config.json \
+      --runtime-apk /absolute/path/to/authorized-runtime.apk \
+      --out /absolute/path/to/new-public226-build
 
-The APK option consumes only the 54 locked runtime entries. It does not reuse
-the donor's application Java/primary DEX, manifest, resource table, signature
-or build-identity asset. Application Java, the primary DEX and resources are
-rebuilt from the public source.
+The APK option consumes only the 54 locked runtime entries. Application
+Java, the primary DEX, manifest, resources and build identity are rebuilt.
+It does not reuse the donor's signature or application definitions.
 
 The output must be a new directory outside the source tree. It contains
-`RESULT.json`, original command stdout/stderr, the compiled JAR, DEX,
-resources, source snapshot, APK/member manifests and
-`hepta-local-0.225.0-geniex013-mm2-public-unsigned.apk`.
+RESULT.json, original command logs, the compiled JAR, DEX, resources,
+source snapshot, member manifests and
+hepta-local-0.226.0-geniex013-mm2-public-unsigned.apk.
 
-The supported configuration stays **diagnostic**: `--debug-mode`, compile
-SDK 36, target SDK 35 and minimum SDK 30. No release-mode switch is provided,
-so the debug-gated local import/diagnostic behavior is not silently changed.
+The configuration remains diagnostic: --debug-mode, compile SDK 36, target
+SDK 35 and minimum SDK 30. No release-mode switch is provided.
 
 ## Actual public verification
 
-The current complete public build passed all ten HOST commands. It compiled
-the 375 production Java files and reproduced all 1,695 qualified class
-members and the qualified primary DEX. It also rebuilt resources, checked
-the 43 native files and all other external runtime entries, aligned the APK
-and checked its version, diagnostic flag, target SDK and lack of the
-`INTERNET` permission.
+All ten HOST commands passed. The 377 Java sources produced 1,698 classes.
+The entire application JAR and the primary DEX match qualified 226 byte for
+byte. Resources, every external runtime pin, alignment, the version,
+diagnostic flag, target SDK and lack of INTERNET permission were checked.
 
-Its exact result is
-[PUBLIC225-BUILD-RESULT.json](provenance/PUBLIC225-BUILD-RESULT.json).
-The unsigned public APK is **47,816,556 bytes**, SHA-256
-`94abda7ee90fcf181b8d0220c318cda88d4c62833013c0b28cfe6011b93f9063`.
-It has not been signed or installed by this public build.
+The original result is
+[PUBLIC226-BUILD-RESULT.json](provenance/PUBLIC226-BUILD-RESULT.json).
+The public unsigned APK is **47,827,205 bytes**, SHA-256
+be2cba818b86a81a13b1f219efc40756020e73167aac6d82799bd692d75c648a. It was not signed or installed by this build.
 
-The previous 224 public build and its qualification remain retained under
-their versioned names. The 225 public build used a fresh output directory and
-the same 1,493-member publication boundary. Older results are not relabeled
-as verification of this new source or APK.
+The projection has 1,495 qualified source members. Its build snapshot adds
+the versioned public builder and dependency lock. The generated identity
+therefore differs from the full owner's identity. No private fixture suite,
+native recompilation, Android runtime or business operation ran.
 
-The new identity asset binds the actual public source map, builder and
-external-input lock. It differs from the full qualified artifact's identity.
-This public execution did not run private fixture-based qualification,
-rebuild native libraries or verify Android-runtime/business behavior.
+Older public results stay under their versioned names and are not relabeled
+as verification of the new source.
 
-## Full qualified artifact references
+## Complete qualified artifact references
 
-These retained identities describe the complete owner HOST build,
-a different source subject from the public projection:
+These identities describe the separately qualified complete owner HOST
+build, which includes private fixture inputs:
 
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|
-| Full source manifest | 223352 | 6c3b1c0c4b74dcd2a66e5a5a8a6134c543a361e1ced214d1b1576614ed268c56 |
-| Full HOST RESULT | 195605 | 2e2a94445e603e9b8131c56e91dc1597ad61423d39f770dc04bff136220ab636 |
-| Qualified application JAR | 5036961 | d52aef65b7eae5fd7165da54905474d1f1474030eb1c43c70dec69cf5b059926 |
-| Qualified primary DEX | 5579052 | 94a473449a4ca6aeb77086622dcc1d7e11203e9433e735b29ff5cf35d3707951 |
-| Qualified unsigned APK | 47944303 | ed44917c1d8dafe633d6d79d379662fce2aad32584d2f91a3c5595aa56d6a798 |
+| Full source manifest | 223627 | d505770b0e3e38ab9ef72907c763a764fe07026dee9b5fd3e31c256210cb6d58 |
+| Full HOST RESULT | 224153 | a9816d9716877d76df595a1d995f6b8380c72c6aae4999ea77955c862f1cd23f |
+| Qualified application JAR | 5059325 | 923b07565bf2f26486a5f6dfa7dc6c92d98ca93e585311412da5e18338619363 |
+| Qualified primary DEX | 5603612 | c93900074f04b7a8b1d9ddb2159ab5e9eea3ebd89ab175618ea25527b44217ce |
+| Qualified unsigned APK | 47955036 | 685aa4966c74d6ee148af1d3cdfda10590e08b312f79ae544b84ea3f5069188d |
 
 The exact full source map is
-[QUALIFIED225-SOURCE-MANIFEST.json](rebuild-inputs/QUALIFIED225-SOURCE-MANIFEST.json).
-[EXTERNAL-INPUTS225.json](rebuild-inputs/EXTERNAL-INPUTS225.json) records the
-fifteen excluded source members. A file hash does not publish its contents.
+[QUALIFIED226-SOURCE-MANIFEST.json](rebuild-inputs/QUALIFIED226-SOURCE-MANIFEST.json).
+[EXTERNAL-INPUTS226.json](rebuild-inputs/EXTERNAL-INPUTS226.json) identifies
+the fifteen excluded members by hash; it does not publish their contents.
 
-The qualified owner build completed 47 commands and 21 same-full-JAR groups.
-Those results are retained as their own qualification and are not relabeled
-as a 47-command public-source execution. See
-[QUALIFICATION-225.md](QUALIFICATION-225.md).
+The owner HOST build passed 55 commands and 28 same-full-JAR groups.
+Those are separate from the ten public commands. See
+[QUALIFICATION-226.md](QUALIFICATION-226.md) for the scope of each result.
 
-## Signing
+## Signing and device use
 
-This entrypoint stops at an unsigned APK. The owner's existing key and
-password are not part of the checkout, config or build result. Signing with
-another key creates a different installation identity. No device update,
-credential access or automated signing operation is implemented here.
+This entrypoint stops at an unsigned APK. The owner's key and password are
+not part of the checkout, config or result. Signing with another key creates
+a different installation identity. No device update, credential access or
+automated signing operation is implemented here.
