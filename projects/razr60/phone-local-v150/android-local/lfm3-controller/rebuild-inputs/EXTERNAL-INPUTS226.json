@@ -1,0 +1,83 @@
+{
+  "files": {
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-base.so": {
+      "bytes": 1170640,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "1fbfb62c8102f2300af28b08b80bdbd0f131d67976b04d46ba5e70448d05de85"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-cpu.so": {
+      "bytes": 1456504,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "98623bdcc279b7c7779426bfb7584858cab18bae12251586a2bf540839480615"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-hexagon.so": {
+      "bytes": 1145440,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "28ea1340b0083005649f0cc16f50132d52f0d5d6cd072e8730bf2327ce5d7f38"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-htp-v79.so": {
+      "bytes": 1003560,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "b38dbb013dc58d7b9869c33c02941b6dbc478c1004337b82eaa15ba101d02214"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048.so": {
+      "bytes": 59096,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "bea329b55ddae3ed017aadfd0846df767d016c1f14b43b3484621c32219490b3"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a-common.so": {
+      "bytes": 3671288,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "c549942a29bcd4ae90fc754287899452a25f36f192be9d516c600a98796469ff"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a.so": {
+      "bytes": 3359496,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "7349bc22d899811602a329533567f4dec8e235c0c20732cf1879861e34e73a73"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048infer.so": {
+      "bytes": 2215504,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "d7cfbad9f0aba499568f6b23688edfb8c59af8b200e658269e560539b8af6802"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08o.so": {
+      "bytes": 1235528,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "4a24d5bfc1de9ad1495dd0d85c8d1dbedba58b99da1a1313d8bee6c9545772e6"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08t.so": {
+      "bytes": 966000,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "d261bc36caa565e615d76cd2b2198bb83b648702d179e70dd463e1139126d44d"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm48.so": {
+      "bytes": 961440,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "33bf262606a7f9d3366c07a18bbea1c2520d358b9d49605728076768e7d95122"
+    },
+    "native/vlm-worker/provenance/RUNTIME-PINS-HOST-R1.json": {
+      "bytes": 5948,
+      "reason": "historical_private_device_fixture",
+      "sha256": "9f3c33ea3d1a3cef103bfb96d465a6e2cb08c5e84c8e60132379ccc9c8c74d97"
+    },
+    "native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json": {
+      "bytes": 2333,
+      "reason": "historical_private_device_fixture",
+      "sha256": "7f652795640171ade2d057c84759948cf4cb1cd7e87079834dee1fb75c5c164e"
+    },
+    "tests/native-ctrip-city-probe/fixture/PROVENANCE.json": {
+      "bytes": 2215,
+      "reason": "historical_private_personal_build_paths",
+      "sha256": "51670533a99b36610d4adaf2004a1a482a03cf3d07f9b4616bb33d26bb5baf73"
+    },
+    "tests/native-ctrip-city-probe/run_host.py": {
+      "bytes": 8238,
+      "reason": "historical_private_personal_build_paths",
+      "sha256": "aeb6e0c38b94940f813d98167b223f09c659b1f15916bec12ce7740a17941cc6"
+    }
+  },
+  "mobi048_commit": "a48fdd02e25ef9502e61c5b77e1da8f2febbded9",
+  "mobi048_upstream": "https://github.com/IPADS-SAI/Mobiinfer-Android",
+  "not_part_of_public_compile": true,
+  "schema": "hepta.public226.external-source-inputs.v1"
+}

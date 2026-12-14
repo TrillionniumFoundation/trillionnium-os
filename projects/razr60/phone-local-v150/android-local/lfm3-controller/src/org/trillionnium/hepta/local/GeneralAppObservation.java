@@ -507,7 +507,7 @@ final class GeneralAppObservation implements AutoCloseable {
     }
     static final class Node {
         final String id,path,parent,text,description,hint,resource,clazz,fingerprint;
-        final boolean visible,enabled,clickable,editable,password,scrollable,heading,collection,focused,selected,checkable,checked;
+        final boolean visible,enabled,clickable,editable,password,scrollable,heading,collection,focused,selected,checkable,checked,showingHintText;
         final int children,window;
         final Rect bounds=new Rect();final Set<Integer> actions=new TreeSet<>();final AccessibilityNodeInfo handle;
         Node(String id,String path,String parent,AccessibilityNodeInfo node,String pkg,int expectedWindow)throws Exception{
@@ -515,7 +515,7 @@ final class GeneralAppObservation implements AutoCloseable {
             freshNeed(node.refresh(),"GENERAL_APP_NODE_REFRESH_STALE");
             need(expectedWindow==node.getWindowId()&&pkg.contentEquals(node.getPackageName()==null?"":node.getPackageName()),"GENERAL_APP_NODE_OWNER");
             window=node.getWindowId();text=text(node.getText(),4096);description=text(node.getContentDescription(),1024);
-            hint=text(node.getHintText(),512);resource=text(node.getViewIdResourceName(),512);clazz=text(node.getClassName(),256);
+            hint=text(node.getHintText(),512);showingHintText=node.isShowingHintText();resource=text(node.getViewIdResourceName(),512);clazz=text(node.getClassName(),256);
             visible=node.isVisibleToUser();enabled=node.isEnabled();clickable=node.isClickable();editable=node.isEditable();password=node.isPassword();scrollable=node.isScrollable();heading=node.isHeading();collection=node.getCollectionInfo()!=null;
             focused=node.isFocused();selected=node.isSelected();checkable=node.isCheckable();checked=node.isChecked();
             need(!visible||!password,"GENERAL_APP_PASSWORD_CONTENT_REFUSED");node.getBoundsInScreen(bounds);children=node.getChildCount();need(children>=0&&children<=MAX_NODES,"GENERAL_APP_CHILD_BOUND");
@@ -524,7 +524,7 @@ final class GeneralAppObservation implements AutoCloseable {
             fingerprint=json().toString();
         }
         JSONObject json()throws Exception{return new JSONObject().put("id",id).put("path",path).put("parent",parent).put("text",text)
-                .put("description",description).put("hint",hint).put("resource",resource).put("class",clazz).put("visible",visible)
+                .put("description",description).put("hint",hint).put("showing_hint_text",showingHintText).put("resource",resource).put("class",clazz).put("visible",visible)
                 .put("enabled",enabled).put("clickable",clickable).put("editable",editable).put("password",password)
                 .put("scrollable",scrollable).put("heading",heading).put("collection",collection).put("focused",focused).put("selected",selected).put("checkable",checkable).put("checked",checked).put("children",children).put("window",window)
                 .put("bounds",new JSONArray(new int[]{bounds.left,bounds.top,bounds.right,bounds.bottom})).put("actions",new JSONArray(actions));}

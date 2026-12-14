@@ -1,0 +1,104 @@
+{
+  "application_dex": {
+    "bytes": 5603612,
+    "sha256": "c93900074f04b7a8b1d9ddb2159ab5e9eea3ebd89ab175618ea25527b44217ce"
+  },
+  "application_jar": {
+    "bytes": 5059325,
+    "sha256": "923b07565bf2f26486a5f6dfa7dc6c92d98ca93e585311412da5e18338619363"
+  },
+  "base_git_commit": "928eae9e64be1fd457e5969cbaf9a5ccbab7d723",
+  "base_git_tree": "82376cc32f9e504f9214225a43fdd93fe95a7fbb",
+  "branch": "codex/hepta-224-public-d930",
+  "device_acceptance_claimed": false,
+  "external_runtime_source_members": 11,
+  "files": {
+    "PUBLIC-BUILD.md": {
+      "bytes": 5463,
+      "sha256": "bdddb20f1cbb50efe4932023842ec92d29147aacdcd3ad4078c80f37d10eeeb9"
+    },
+    "QUALIFICATION-226.md": {
+      "bytes": 5358,
+      "sha256": "0e2c6c64890ce70db202c870ee79dc3bb42705d3b732df83f99683b37ad49b41"
+    },
+    "README.md": {
+      "bytes": 6654,
+      "sha256": "0838578c5f86ad7baf73897b6563f878a75de412e738cf33d51cea0d169cbebf"
+    },
+    "provenance/CLASS-CLOSURE226.json": {
+      "bytes": 5439,
+      "sha256": "deec831cded782b4bb1f89a43eefba64d086825d64a2c134969a640da340f554"
+    },
+    "provenance/PUBLIC226-BUILD-RESULT.json": {
+      "bytes": 16171,
+      "sha256": "b7396675f66640bbdaeb02ee5bb48c0590c3c0bd8587eb1fcfc792fb6d1314c5"
+    },
+    "provenance/QUALIFIED226-HOST-SUMMARY.json": {
+      "bytes": 24802,
+      "sha256": "7b15f5b5f3213b4bae24483ad33a20b8522707e9f8a2b239e8cb69ed2982f6e4"
+    },
+    "rebuild-inputs/BUILD226-DEPENDENCIES.json": {
+      "bytes": 12323,
+      "sha256": "c55a0e9f78e7495b4e7684952663123fa8cf9802f7ece41e8026450b0ad94dea"
+    },
+    "rebuild-inputs/CONFIG226.example.json": {
+      "bytes": 1064,
+      "sha256": "dce33532a44ab0ad0acc139630a3ea2f5c76636e773e1aa4a5d6c7e83d0cebc1"
+    },
+    "rebuild-inputs/EXTERNAL-INPUTS226.json": {
+      "bytes": 3953,
+      "sha256": "fd3794fb2c7dd2ab9d99146cb9be101b46b3ce249f9488791f8c493dee68777b"
+    },
+    "rebuild-inputs/QUALIFIED226-JAR-MEMBERS.json": {
+      "bytes": 303979,
+      "sha256": "2acf13e656a11604ba5ea5d55cce2c9ad32790169b536ecbd6182aac79ada2e5"
+    },
+    "rebuild-inputs/QUALIFIED226-SOURCE-MANIFEST.json": {
+      "bytes": 223627,
+      "sha256": "d505770b0e3e38ab9ef72907c763a764fe07026dee9b5fd3e31c256210cb6d58"
+    },
+    "tools/build_public226.py": {
+      "bytes": 17298,
+      "sha256": "2b8bf169e72b068502b84e6227b0addba6d15a5511fc5c6342bd2f00f70cdfb2"
+    }
+  },
+  "manifest_self_excluded": true,
+  "private_dump_contents_published": false,
+  "private_historical_source_members": 4,
+  "production_source_changes": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+    "src/org/trillionnium/hepta/background/ProfileTaskFragments.java",
+    "src/org/trillionnium/hepta/background/PublicDormantRecentRead.java",
+    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
+    "src/org/trillionnium/hepta/background/PublicProfileBusinessRecoveryMain.java",
+    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+    "src/org/trillionnium/hepta/background/PublicRetiredForeignObservation.java",
+    "src/org/trillionnium/hepta/background/PublicRetiredRecentShape.java",
+    "src/org/trillionnium/hepta/local/GeneralAppNotallyNotes.java",
+    "src/org/trillionnium/hepta/local/GeneralAppNotes.java",
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+  ],
+  "public_build": {
+    "bytes": 16171,
+    "sha256": "b7396675f66640bbdaeb02ee5bb48c0590c3c0bd8587eb1fcfc792fb6d1314c5"
+  },
+  "public_build_installed": false,
+  "public_build_signed": false,
+  "public_source_member_count": 1495,
+  "public_unsigned_apk": {
+    "bytes": 47827205,
+    "sha256": "be2cba818b86a81a13b1f219efc40756020e73167aac6d82799bd692d75c648a"
+  },
+  "qualified_host_build": {
+    "bytes": 224153,
+    "sha256": "a9816d9716877d76df595a1d995f6b8380c72c6aae4999ea77955c862f1cd23f"
+  },
+  "qualified_source_member_count": 1510,
+  "removed_project_members": [],
+  "retained_prior_project_member_count": 3868,
+  "schema": "hepta.public226.delivery.v1",
+  "version_code": 226,
+  "version_name": "0.226.0-geniex013-mm2"
+}
