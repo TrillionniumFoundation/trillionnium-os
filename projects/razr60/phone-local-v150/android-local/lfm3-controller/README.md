@@ -1,148 +1,140 @@
-# Hepta 0.232.0: Capture live recovery evidence before recents
+# Hepta 0.233.0: Give guarded background creation its initial budget
 
-This public source projection matches **versionCode 232**, **versionName
-0.232.0-geniex013-mm2**, from the actual complete 232 build. The historical
+This public source projection matches **versionCode 233**, **versionName
+0.233.0-geniex013-mm2**, from the completed normal 233 build. The historical
 phone-local-v150 directory name is unchanged.
 
-**At this checkpoint, actual 232 has been built, signed once and successfully
-installed. General recovery, normal idle, Android runtime behavior and
-business acceptance have not been verified for this update.**
-[BUILD232-STATUS-SUMMARY.json](provenance/BUILD232-STATUS-SUMMARY.json)
-records the build, separate signature and actual installation receipt
-(14,628 bytes; SHA-256
-`16efe1a17c56815ecad29f62f11cc15755f05f65b37a53b592b13673ba3037c6`).
-Installation success does not establish completion of General recovery or
-business acceptance.
-
-The earlier [231 installation checkpoint](provenance/INSTALL231-STATUS-SUMMARY.json)
-is retained unchanged. It records one successful installation and preservation
-of 37,083 inventory entries, nine metadata fields, six GGUF models, settings
-and General state. Those preservation counts belong to the 231 receipt;
-they are not substituted for observations from the 232 installation.
-The 231 checkpoint retained the pending General journal and did not establish
-normal idle, completed General recovery or business acceptance.
+**The actual complete 233 build passed all nine recorded stages, and a later
+separate signature succeeded with one signer invocation. At this checkpoint,
+233 has not been installed or accepted on Android. A separate public233 APK
+rebuild has not been executed.**
+[BUILD233-STATUS-SUMMARY.json](provenance/BUILD233-STATUS-SUMMARY.json)
+records the build identities, source change and remaining verification.
 
 ## Production change
 
-This update starts from public commit
-790f633f272b381656f376cedfbd3f5ac696a273 and changes two production files:
+The update starts from public commit
+`731e94baf8fce9e9a24de49cce54c63daf6ff1dd` and changes two production files:
 
-- [GeneralAppRecoveryMain.java](src/org/trillionnium/hepta/background/GeneralAppRecoveryMain.java)
-  now creates `liveProof` immediately after validating the live task
-  snapshot, before the recents read. Response assembly reuses that JSON
-  object. This keeps live-evidence materialization next to the live checks
-  instead of placing the recents read between them.
+- [GeneralAppResource.java](src/org/trillionnium/hepta/local/GeneralAppResource.java)
+  gives a future new `create` request a 7,000 ms initial budget, replacing
+  3,000 ms. The request still uses the earlier of its new deadline and the
+  existing task expiry. This matches the existing launch budget and remains
+  within the protocol's 10,000 ms request limit.
 - [AndroidManifest.xml](AndroidManifest.xml) advances the version metadata
-  from 231 to 232. The build variant, SDK targets and permissions are retained.
+  from 232 to 233. The diagnostic build configuration, SDK targets and
+  permissions are retained.
+
+A saved ordinary 232 attempt allocated a background display but ended before
+receiving a complete response header. Its EOF was observed one millisecond
+after the original request deadline, while final scope checks and monitoring
+shared that deadline. That evidence motivates the initial-budget change; it
+does not identify the exact inner retained-reader refusal or prove a
+successful 233 request.
+
+The change preserves the 1,500 ms evidence freshness requirement, final scope
+guard, continuous monitor, 300-second task lease and 900-second controller
+lease. The 4,500 ms connection-unavailable retry window and existing launch
+budget are unchanged. No in-flight request has its deadline rebased. The
+232 live-evidence ordering and 231 bounded framework reader are retained.
 
 The complete source boundary remains 1,514 members and 380 production Java
-files. The public projection contains the same 1,499 members, with only the
-two hashes above changed. Four private historical inputs and eleven external
-runtime binaries remain excluded. The exact complete source map is
-[ACTUAL232-SOURCE-MANIFEST.json](rebuild-inputs/ACTUAL232-SOURCE-MANIFEST.json):
+files. The public projection contains 1,499 members; four private historical
+inputs and eleven external runtime binaries remain excluded. There are no
+production source additions or deletions. The complete source map is
+[ACTUAL233-SOURCE-MANIFEST.json](rebuild-inputs/ACTUAL233-SOURCE-MANIFEST.json):
 
-`0c36e928e5bf39483aeb7a6a0d88039953873991bc540bee3fc9fbf04d136c4a`
+`cd441727a968d27819eb1b2aef166285385771f8eb2e112da2c16d3d57091c31`
 
-There are no production source additions or deletions. The 231 bounded
-framework-read implementation is unchanged. It still uses one daemon
-writer and a caller-owned nonblocking read end, keeps the earliest observed
-absolute deadline, and requires EOF plus actual writer termination for
-success. Output limits, strict UTF-8 handling and fixed dump arguments remain
-in place. A timeout does not establish worker cancellation or writer cleanup;
-the active-read slot stays occupied until caller cleanup and actual worker
-termination. Service lookup and other framework reads remain outside that
-patch. The earlier rationale and limits are retained in
-[QUALIFICATION-231.md](QUALIFICATION-231.md).
+## Recorded build evidence
 
-## Recorded HOST evidence
-
-| Check | Recorded 232 outcome |
+| Check | Actual 233 outcome |
 |---|---|
-| Complete Java/DEX/resource build | Passed all nine recorded commands |
-| Production Java source count | 380 |
-| Class members | 1,716 |
-| Class delta from actual 231 | Two members in the GeneralAppRecoveryMain family changed; 1,714 were identical |
-| Retained framework-read classes | All eight members identical to actual 231 |
-| Earlier qualified class members | All 51 members identical; historical qualification was not rerun |
-| Actual unsigned APK member delta | AndroidManifest.xml, build identity and classes.dex |
-| Runtime payload | All 55 runtime members, including 44 native members and classes2.dex, preserved |
-| Separate signature | One invocation; signed payload equals the qualified unsigned payload |
-| Actual installation | Successful 232 installation recorded in its separate receipt |
-| Independent public232 APK rebuild | Not executed in this publication preparation |
-| Android recovery or business acceptance | Not established |
+| Complete Java/DEX/resource build | All nine recorded stages exited 0 |
+| Production Java sources | 380 |
+| Compiled class members | 1,716 |
+| Class delta from actual 232 | GeneralAppResource.class changed; 1,715 members remained byte-identical |
+| Added or removed class members | 0 |
+| Unsigned APK member delta | AndroidManifest.xml, build identity and classes.dex |
+| Runtime payload | 55 members retained, including 44 native members and classes2.dex |
+| Separate signature | One invocation; signed payload matches the qualified unsigned payload |
+| Installation | Not performed at this checkpoint |
+| Independent public233 APK rebuild | Not executed |
+| Android recovery, normal idle or business acceptance | Not established for 233 |
 
-The source map and class map were reconstructed from the prior public
-projection and the actual two-file source delta, then checked directly
-against the existing actual232 source manifest and JAR. The APK member map
-was read from the existing actual232 unsigned APK. These are static identity
-checks; no APK, JAR, model or complete old build directory was copied to
-prepare this publication.
+The source and class maps were reconstructed from the verified public 232
+maps and the recorded two-file source/one-class delta. Their complete
+canonical identities were then checked against the existing actual 233
+source manifest and JAR. The APK map was read from the existing actual 233
+unsigned APK. This publication preparation performed no new compilation,
+signing or phone operation.
 
-The original build receipt still records `signed=false` and
-`host_regression_executed=false`. The later signature and installation are separate events.
-No fault simulation, stress test, private fixture qualification or device
-recovery result is inferred from compilation or signing.
+The changed GeneralAppResource class does not inherit a prior early-EOF
+qualification merely because other classes are unchanged. No private fixture,
+fault or stress test was rerun. Real background task acceptance remains
+necessary after the normal installation workflow.
 
 ## Reproduce the public build
 
-[PUBLIC-BUILD.md](PUBLIC-BUILD.md) describes the pinned inputs and invocation
-of [build_public232.py](tools/build_public232.py). The builder checks 1,499
-production inputs, 380 Java sources, 1,716 expected class members and the
-recorded primary DEX. Its planned source snapshot contains 1,501 members:
-the production projection plus the builder and dependency lock.
+[PUBLIC-BUILD.md](PUBLIC-BUILD.md) documents the pinned inputs and invocation
+of [build_public233.py](tools/build_public233.py). The builder verifies all
+1,499 production inputs, 380 Java sources, 1,716 expected classes and the
+recorded primary DEX. Its planned snapshot has 1,501 members: the production
+projection plus the public builder and dependency lock.
 
-The existing [configuration example](rebuild-inputs/CONFIG231.example.json)
-is reused because its tools/JAR configuration has no version fields.
-[BUILD232-DEPENDENCIES.json](rebuild-inputs/BUILD232-DEPENDENCIES.json)
-retains the same five tool pins, eight compiler dependencies, runtime members
-and notices; it updates the version and expected primary DEX.
+[BUILD233-DEPENDENCIES.json](rebuild-inputs/BUILD233-DEPENDENCIES.json)
+retains the published 232 tool pins, eight compiler dependencies, classpath
+order, runtime members and notices. The existing
+[configuration example](rebuild-inputs/CONFIG231.example.json) is reused
+because its tools/JAR configuration has no version fields.
 
 ```bash
-python3 tools/build_public232.py \
-  --config /absolute/path/hepta232-build-config.json \
-  --runtime-apk /absolute/path/hepta-local-0.232.0-geniex013-mm2-unsigned.apk \
-  --out /absolute/path/hepta-public232-output-r1
+python3 tools/build_public233.py \
+  --config /absolute/path/hepta233-build-config.json \
+  --runtime-apk /absolute/path/hepta-local-0.233.0-geniex013-mm2-unsigned.apk \
+  --out /absolute/path/hepta-public233-output-r1
 ```
 
-The runtime APK in this preparation is the actual232 unsigned artifact.
-The builder can also accept an authorized runtime directory containing the
-same 55 pinned members. It does not sign, install, start a controller or run
-a model. A future successful run must match the recorded actual232 class
-and DEX identities, and its APK payload may differ only in its truthful
-build-identity asset. A public232 output SHA is not claimed before such a run.
-
-The previously executed public231 rebuild remains a historical record in
-[PUBLIC231-BUILD-RESULT.json](provenance/PUBLIC231-BUILD-RESULT.json).
-To reproduce that older version, use its corresponding source commit.
+Supply an authorized runtime APK or directory containing the same 55 pinned
+members. A future successful run must match the actual 233 class and DEX
+identities; its sole APK member-content difference must be the public
+build-identity asset. The actual unsigned APK hash below is not a promised
+hash for that future public APK.
 
 ## Actual artifact identities
 
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|
-| Complete source map | 224,131 | `0c36e928e5bf39483aeb7a6a0d88039953873991bc540bee3fc9fbf04d136c4a` |
-| Compiled application JAR | 5,091,765 | `ad4b7825667b6773239ffa1991cb263d0e60d15f775e9797030c7e35ff31a8ca` |
-| Primary classes.dex | 5,635,832 | `869c15519f299dcbcb4339ea492bec99ae949eb05d60547c133d37dd70f2cc98` |
-| Actual unsigned APK | 47,977,087 | `5d9f73821a3551c1c376342e4b36d0bca7d2d61a64a3578842364dfcf848a022` |
-| Actual signed APK | 47,990,190 | `f4c063523cf8b2df5dac286f516769d412085e8f756e44ea53745d982599d56d` |
+| Complete source map | 224,131 | `cd441727a968d27819eb1b2aef166285385771f8eb2e112da2c16d3d57091c31` |
+| Compiled application JAR | 5,091,765 | `d6b829bcc3062fcdde819ff3689ea814c4a5b6bde19b8b90d9c092b98c657033` |
+| Primary classes.dex | 5,635,828 | `17206e111c4942dee055c4052828c262e588ed1a8438684d3756ea400406ab9b` |
+| Actual unsigned APK | 47,977,087 | `92de8e40bb55fdc4aac3293296103df4bb5ffe1c9e5efd17139552111de27041` |
+| Actual separately signed APK | 47,990,190 | `b9d594dfbd968f2dff2b46ee90bee47c37d9cdb3f091ff0d11e8a4b12d95c565` |
+| Complete build receipt | 61,691 | `34b72296131f50ecdc4bb383ea1e5486157e43bd5977b12e9605ac29a21d7dcc` |
 
-The unsigned and signed APK hashes identify different complete files.
-The signing certificate remains
+The original build receipt retains its unsigned status. The later signature
+has its own 18,916-byte receipt, SHA-256
+`a03aac662b024bfb05549953a2abe09fe7ae76ae97139712acd05cd56b0a3be3`.
+The certificate remains
 `202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5`.
-No APK, JAR, DEX, signing credential, model or external native binary is added
-by this public source update.
+Signing does not establish installation or business acceptance.
 
-## Historical records and external inputs
+This source update contains text, public member identities and a sanitized
+status summary. APKs, JARs, DEX, model weights, signing credentials and
+external native binaries remain outside the publication.
 
-The 231 build, signing, qualification and installation records remain
-unchanged snapshots of their own checkpoints. Their earlier not-installed
-statements are not rewritten as later installation claims. Historical
-229/230 observations remain in [QUALIFICATION-230.md](QUALIFICATION-230.md).
+## Historical records
 
-The fifteen exclusion identities are unchanged from
-[EXTERNAL-INPUTS231.json](rebuild-inputs/EXTERNAL-INPUTS231.json) and are also
-listed in the current [SOURCE-MANIFEST.json](SOURCE-MANIFEST.json). External
-toolchain, runtime and model material must be supplied through the existing
-authorized input boundary; a hash does not grant redistribution rights.
-Existing native integration pins and notices remain in
-[integration-pins.json](native/runtime-candidates/mobi048/integration-pins.json)
-and [assets/mobi048-notices](assets/mobi048-notices/).
+The [232 release checkpoint](provenance/BUILD232-STATUS-SUMMARY.json) remains
+unchanged, including its original build, separate signature and installation
+status. Its observations belong to that historical checkpoint. The executed
+[public231 rebuild](provenance/PUBLIC231-BUILD-RESULT.json) is also retained;
+it is not a new 233 execution. Use the matching source commit to reproduce an
+older fixed-version builder.
+
+The fifteen excluded inputs and their hashes remain listed in
+[SOURCE-MANIFEST.json](SOURCE-MANIFEST.json) and
+[EXTERNAL-INPUTS231.json](rebuild-inputs/EXTERNAL-INPUTS231.json).
+Existing native integration pins and notices are retained. External tools,
+runtime payload and model material must be supplied through the existing
+authorized input boundary; hashes do not grant redistribution rights.
