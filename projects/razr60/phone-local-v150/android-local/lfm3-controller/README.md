@@ -4,17 +4,35 @@ This public source projection matches **versionCode 231**, **versionName
 0.231.0-geniex013-mm2**, from the actual complete 231 build. The historical
 phone-local-v150 directory name is unchanged.
 
-**Actual 231 has been built and separately signed exactly once. It has
-not been installed at this checkpoint, and no 231 device runtime or
-business acceptance is recorded.** The public rebuild remains unsigned.
-[RELEASE231-STATUS-SUMMARY.json](provenance/RELEASE231-STATUS-SUMMARY.json)
-records the separate signature and not-installed status.
+**Actual 231 installation passed.** The previously signed APK was
+installed once; the original install command exited with code 0, and the
+installed version and APK hash were verified.
+[INSTALL231-STATUS-SUMMARY.json](provenance/INSTALL231-STATUS-SUMMARY.json)
+records this installation and preservation checkpoint. The comparison
+covered 37,083 inventory entries, content and nine metadata fields. It
+found no membership, content or metadata changes; all six GGUF models,
+settings and General state were preserved. Physical-observation deltas
+were also empty.
 
-The recorded 231 work establishes complete Java/DEX/resource compilation,
-exact class identity and preservation of the original runtime payload.
-The ten-command public rebuild has also passed. These records make no
-231 Android timing, phone output, cancellation, cleanup or business-goal
-acceptance claim.
+**The General journal remains pending. Normal idle and General recovery
+are not complete, business acceptance is unverified, and Android runtime
+behavior of the new bounded framework dump path has not been verified.**
+This installation checkpoint includes no later recovery or business
+outcome.
+
+The not-installed statements in the original build, signing and
+qualification records, including
+[RELEASE231-STATUS-SUMMARY.json](provenance/RELEASE231-STATUS-SUMMARY.json),
+describe their earlier signed-artifact checkpoint. Those records remain
+unchanged; SOURCE-MANIFEST.json also retains its original release and
+build checkpoint fields while its delivery metadata includes this update.
+The independently rebuilt public APK remains unsigned and uninstalled.
+
+The earlier host build work establishes complete Java/DEX/resource
+compilation, exact class identity and preservation of the original runtime
+payload. The ten-command public rebuild also passed. The installation
+record adds no Android timing, dump-output, cancellation, cleanup or
+business-goal acceptance claim.
 
 [PUBLIC-BUILD.md](PUBLIC-BUILD.md) documents the explicit-input public
 build. [QUALIFICATION-231.md](QUALIFICATION-231.md) records its exact

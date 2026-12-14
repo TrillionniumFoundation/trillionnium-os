@@ -1,0 +1,69 @@
+{
+  "checkpoint": "installation-and-preservation",
+  "evidence_limit": "This is an installation identity and data-preservation checkpoint. It does not establish normal idle, completed General recovery, business acceptance, or Android runtime behavior of the bounded framework dump path. Later outcomes are not included.",
+  "historical_evidence": "The original build, signing and qualification records remain unchanged snapshots from before this installation. The independently rebuilt public APK remains unsigned.",
+  "installation": {
+    "automatic_retry": false,
+    "install_calls": 1,
+    "installed": true,
+    "installed_apk": {
+      "bytes": 47990190,
+      "sha256": "8d0dc87f5847705934985afe682fc963b4e68ec57fed93e94816070ca06c2121"
+    },
+    "original_command_exit_code": 0,
+    "outcome": "ORIGINAL_COMMAND_RETURNED_SUCCESS",
+    "post_install_identity_verified": true
+  },
+  "operation_scope": {
+    "cleanup_calls": 0,
+    "controller_starts": 0,
+    "force_stop_calls": 0,
+    "maintenance_only": true,
+    "model_starts": 0,
+    "process_signal_calls": 0
+  },
+  "original_install_implementation": {
+    "bytes": 67970,
+    "sha256": "f716a0ffd24b87997d916bd3e1315740962b5612cf286392121c1c8e75d3b6b7"
+  },
+  "original_install_receipt": {
+    "bytes": 14540,
+    "schema": "hepta231.general-maintenance-install.v1",
+    "sha256": "e719004d0f22597940b1f7afc9ce0c2908174359e448224ed5d1ba4641dedcd5"
+  },
+  "passed": true,
+  "preservation": {
+    "content_unchanged": true,
+    "deltas": {
+      "added": [],
+      "content_changed": [],
+      "metadata_changed": [],
+      "removed": []
+    },
+    "full_current_inventory_entry_count": 37083,
+    "general_unchanged": true,
+    "gguf_model_count": 6,
+    "historical_native_recovery_files_unchanged": true,
+    "membership_unchanged": true,
+    "metadata_fields_compared": 9,
+    "metadata_unchanged": true,
+    "models_unchanged": true,
+    "passed": true,
+    "physical_observation_deltas": {},
+    "physical_observations_unchanged": true,
+    "physical_task_projection_unchanged": true,
+    "settings_unchanged": true
+  },
+  "publication_scope": "Aggregate outcomes and fixed artifact hashes only; device identifiers, private paths, inventory entries and raw device observations are omitted.",
+  "remaining_status": {
+    "bounded_framework_dump_android_runtime_verified": false,
+    "business_verified": false,
+    "general_recovery_completed": false,
+    "normal_idle_verified": false,
+    "original_general_journal_pending_preserved": true,
+    "recovery_or_business_admitted": false
+  },
+  "schema": "hepta.public231.install-status.v1",
+  "version_code": 231,
+  "version_name": "0.231.0-geniex013-mm2"
+}
