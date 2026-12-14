@@ -249,7 +249,11 @@ final class WindowInfosCapture {
                         rect(r),rects.toArray(new int[rects.size()][]),matrix((Matrix)transform),
                         windowFields.get("alpha").getFloat(w)));
             }
-            return new InputChannelIsolation.Census(ordinal,received,SystemClock.elapsedRealtime(),windows,displays,flags);
+            // requireBootApi pins the real Android16 listener classes. Copying the
+            // callback array above preserves its documented topmost-first order;
+            // register() cached values never enter this path.
+            return InputChannelIsolation.Census.fromFrameworkCallback(
+                    ordinal,received,SystemClock.elapsedRealtime(),windows,displays,flags);
         }
         private int integer(Object w,String name)throws IllegalAccessException{return windowFields.get(name).getInt(w);}
         private static int[] rect(Rect r){return new int[]{r.left,r.top,r.right,r.bottom};}

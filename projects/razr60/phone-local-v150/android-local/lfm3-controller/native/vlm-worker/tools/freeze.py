@@ -11,8 +11,8 @@ for sub in ['native','vendor','tools','tests']:
     for p in sorted((root/sub).rglob('*')):
         if p.is_file() and '__pycache__' not in p.parts:
             b=p.read_bytes();files.append({'path':str(p.relative_to(root)),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
-data={'schema':'hepta.vlm.source.v1','llama_source_commit':'93cf736a8d1d46aa922e27eb64aa712bcd5ebc30',
-      'geniex_source_commit':'cbc93b313d6524b056d67975b8cc9f1f9977727b','files':files,'runtime':runtime,
+data={'schema':'hepta.vlm.source.v1','llama_source_commit':'56354d960f6da37d0de1d52f3cc5254b24298423',
+      'geniex_source_commit':'4049bea75d67e4e4c5b376baba7da3c4f5990c53','files':files,'runtime':runtime,
       'actions_dispatched':False,'phone_contacted':False}
 (root/'SOURCE.json').write_text(json.dumps(data,indent=2)+'\n')
 print(json.dumps({'files':len(files),'source_manifest_sha256':hashlib.sha256((root/'SOURCE.json').read_bytes()).hexdigest()}))

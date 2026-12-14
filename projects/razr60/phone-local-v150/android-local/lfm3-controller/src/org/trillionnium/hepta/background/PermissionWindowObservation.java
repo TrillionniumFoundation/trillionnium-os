@@ -24,11 +24,11 @@ public final class PermissionWindowObservation {
         public static final String SCHEMA="hepta.public-profile-initialization-ownership.v1";
         public final String sha256;
         private final PublicOwnGroupPolicy.Scope scope;
-        private final ProfileTarget target;
+        private final ProfileInstallation target;
         private final PublicOwnGroupPolicy.DisplayState display;
         private final Map<Integer,String> devices;
         private final byte[] canonical;
-        private PublicInitialization(PublicOwnGroupPolicy.Scope scope,ProfileTarget target,
+        private PublicInitialization(PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,
                 PublicOwnGroupPolicy.DisplayState display,Map<Integer,String> devices){
             ProfileIdentity.need(scope!=null&&target!=null&&display!=null&&devices!=null
                     &&scope.targetUserId==target.profile.userId&&scope.targetSha256.equals(target.sha256)
@@ -42,7 +42,7 @@ public final class PermissionWindowObservation {
         }
         /** The caller must already own this actual broker/App RPC readback. This
          * value alone never establishes its provenance or authorizes an effect. */
-        public static PublicInitialization fromReadback(PublicOwnGroupPolicy.Scope scope,ProfileTarget target,
+        public static PublicInitialization fromReadback(PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,
                 PublicOwnGroupPolicy.Readback actual,long now){
             ProfileIdentity.need(actual!=null,"PERMISSION_PUBLIC_READBACK_MISSING");actual.requireFresh(scope,now);
             return new PublicInitialization(scope,target,actual.display,actual.physicalDeviceIdentities);
@@ -57,7 +57,7 @@ public final class PermissionWindowObservation {
             }catch(java.io.IOException impossible){throw new IllegalStateException(impossible);}
         }
         public String wire(){return Base64.getUrlEncoder().withoutPadding().encodeToString(canonical);}
-        private static PublicInitialization fromWire(String wire,ProfileTarget target){
+        private static PublicInitialization fromWire(String wire,ProfileInstallation target){
             ProfileIdentity.need(wire!=null&&!wire.isEmpty()&&wire.length()<=8192&&wire.matches("[A-Za-z0-9_-]+"),"PERMISSION_PUBLIC_PROJECTION_WIRE_INVALID");
             try{DataInputStream in=new DataInputStream(new ByteArrayInputStream(Base64.getUrlDecoder().decode(wire)));
                 ProfileIdentity.need(SCHEMA.equals(in.readUTF()),"PERMISSION_PUBLIC_PROJECTION_SCHEMA");
@@ -73,11 +73,11 @@ public final class PermissionWindowObservation {
             }catch(java.io.IOException invalid){throw new IllegalArgumentException("PERMISSION_PUBLIC_PROJECTION_TRUNCATED",invalid);}
         }
         public boolean same(PublicInitialization other){return other!=null&&java.util.Arrays.equals(canonical,other.canonical);}
-        private void requirePermission(ProfileTarget actual,String generation,int ownedDisplay){
+        private void requirePermission(ProfileInstallation actual,String generation,int ownedDisplay){
             ProfileIdentity.need(target.same(actual)&&scope.generation.equals(generation)&&display.displayId==ownedDisplay,
                     "PERMISSION_PUBLIC_PROJECTION_SCOPE_CHANGED");
         }
-        public void requireReadback(PublicOwnGroupPolicy.Scope expected,ProfileTarget actual,PublicOwnGroupPolicy.Readback readback,long now){
+        public void requireReadback(PublicOwnGroupPolicy.Scope expected,ProfileInstallation actual,PublicOwnGroupPolicy.Readback readback,long now){
             ProfileIdentity.need(same(fromReadback(expected,actual,readback,now)),"PERMISSION_PUBLIC_PROJECTION_READBACK_CHANGED");
         }
         public Map<String,Object> evidence(){
@@ -90,7 +90,7 @@ public final class PermissionWindowObservation {
             e.put("physical_user_activity_frozen",false);return Collections.unmodifiableMap(e);
         }
     }
-    public final ProfileTarget target;
+    public final ProfileInstallation target;
     public final String schema;
     public final String generation,targetSha256,proofId,leafTokenId,activityRecord,resultToActivityRecord;
     public final String systemApkSha256,systemSignerSha256,activitiesSha256,sha256;
@@ -100,12 +100,12 @@ public final class PermissionWindowObservation {
     private final PublicInitialization publicInitialization;
     private final byte[] canonical;
 
-    private PermissionWindowObservation(ProfileTarget target,String generation,String proofId,String leafTokenId,
+    private PermissionWindowObservation(ProfileInstallation target,String generation,String proofId,String leafTokenId,
             int display,int window,int root,int task,int permissionUid,String activity,String resultTo,
             String apk,String signer,String activities,long at,long expiry,Map<Integer,String> physical){
         this(target,generation,proofId,leafTokenId,display,window,root,task,permissionUid,activity,resultTo,apk,signer,activities,at,expiry,physical,null);
     }
-    private PermissionWindowObservation(ProfileTarget target,String generation,String proofId,String leafTokenId,
+    private PermissionWindowObservation(ProfileInstallation target,String generation,String proofId,String leafTokenId,
             int display,int window,int root,int task,int permissionUid,String activity,String resultTo,
             String apk,String signer,String activities,long at,long expiry,Map<Integer,String> physical,PublicInitialization publicInitialization){
         ProfileIdentity.need(target!=null&&ProfileIdentity.uuid(generation)&&ProfileIdentity.uuid(proofId)
@@ -161,7 +161,7 @@ public final class PermissionWindowObservation {
         }catch(java.io.IOException impossible){throw new IllegalStateException(impossible);}
     }
     public String wire(){return Base64.getUrlEncoder().withoutPadding().encodeToString(canonical);}
-    public static PermissionWindowObservation fromWire(String wire,ProfileTarget target){
+    public static PermissionWindowObservation fromWire(String wire,ProfileInstallation target){
         ProfileIdentity.need(target!=null&&wire!=null&&!wire.isEmpty()&&wire.length()<=8192&&wire.matches("[A-Za-z0-9_-]+"),"PERMISSION_READ_WIRE_INVALID");
         try{DataInputStream in=new DataInputStream(new ByteArrayInputStream(Base64.getUrlDecoder().decode(wire)));
             String schema=in.readUTF();ProfileIdentity.need(SCHEMA.equals(schema)||PUBLIC_SCHEMA.equals(schema),"PERMISSION_READ_SCHEMA_INVALID");
@@ -179,7 +179,7 @@ public final class PermissionWindowObservation {
         }catch(java.io.IOException invalid){throw new IllegalArgumentException("PERMISSION_READ_WIRE_TRUNCATED",invalid);}
     }
     public void requireFresh(long now){ProfileIdentity.need(now>=observedElapsedMs&&now<expiresElapsedMs,"PROFILE_PERMISSION_READ_STALE");}
-    public void requireMatches(ProfileTarget target,String generation,int display,int window,int task,long now){
+    public void requireMatches(ProfileInstallation target,String generation,int display,int window,int task,long now){
         requireFresh(now);ProfileIdentity.need(this.target.same(target)&&this.generation.equals(generation)&&displayId==display
                 &&windowId==window&&taskId==task,"PERMISSION_READ_SCOPE_CHANGED");
     }

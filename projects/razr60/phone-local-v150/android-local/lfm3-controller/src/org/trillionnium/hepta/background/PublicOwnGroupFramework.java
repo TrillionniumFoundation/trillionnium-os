@@ -179,6 +179,33 @@ final class PublicOwnGroupFramework {
         return new PublicOwnGroupScreenLease.Snapshot(id,5,owned.flags,owned.ownerUid,owned.groupId,main,cover,
                 members,field(target,"state"),owned.name,owned.uniqueId,owned.ownerPackage,true);
     }
+    /** Complete direct include-disabled census plus a freshly validated original policy.
+     * It supplies facts only; the activation core separately requires that every member
+     * of the target power group is the broker's actual create-returned display. */
+    PublicOwnGroupActivation.Census activationCensus(String requestId,int id,String name)throws Exception{
+        long begin=SystemClock.elapsedRealtime();
+        need(frozenIdentityMatches(id,name),"PUBLIC_ACTIVATION_HANDLE_NOT_FROZEN");
+        Object firstObject=getAllDisplayIds.invoke(displayService,true);
+        need(firstObject instanceof int[],"PUBLIC_ACTIVATION_COMPLETE_CENSUS_REQUIRED");
+        int[] before=((int[])firstObject).clone();
+        need(before.length>=3&&before.length<=32,"PUBLIC_ACTIVATION_COMPLETE_CENSUS_REQUIRED");
+        PublicOwnGroupActivation.Record[] records=new PublicOwnGroupActivation.Record[before.length];
+        for(int i=0;i<before.length;i++){
+            Object actual=getDirectDisplayInfo.invoke(displayService,before[i]);
+            need(infoType.isInstance(actual)&&field(actual,"displayId")==before[i],"PUBLIC_ACTIVATION_DIRECT_INFO_UNAVAILABLE");
+            Object owner=infoType.getField("ownerPackageName").get(actual);
+            need(owner==null||owner instanceof String,"PUBLIC_ACTIVATION_OWNER_TYPE_UNKNOWN");
+            records[i]=new PublicOwnGroupActivation.Record(before[i],field(actual,"displayGroupId"),field(actual,"type"),
+                    field(actual,"ownerUid"),field(actual,"flags"),field(actual,"removeMode"),field(actual,"state"),
+                    text(actual,"uniqueId"),text(actual,"name"),(String)owner);
+        }
+        // This calls the existing credential, user, permission, IME and frozen-identity checks.
+        PublicOwnGroupPolicy.Readback policy=read(requestId,id,name);
+        Object lastObject=getAllDisplayIds.invoke(displayService,true);
+        need(lastObject instanceof int[],"PUBLIC_ACTIVATION_COMPLETE_CENSUS_REQUIRED");
+        return new PublicOwnGroupActivation.Census(begin,SystemClock.elapsedRealtime(),before,((int[])lastObject).clone(),records,
+                policy.scopeSha256,policy.sha256,policy.observedStartedElapsedMs,policy.observedEndedElapsedMs);
+    }
     synchronized void requireRetiredDestroyHandle(int id,String name)throws Exception{
         need(frozenIdentityMatches(id,name),"PUBLIC_RETAINED_DISPLAY_IDENTITY");
         PublicOwnGroupPolicy.DisplayState current=display(id,name);

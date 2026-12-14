@@ -29,6 +29,8 @@ final class NativeSearchSession {
     final TaskAuthorization.Gate authorization;
     final BackgroundTaskTarget.SelectionBinding selection;
     final NativeAppGoal goal;
+    final NativeVisualSearchIntent visualSelection;
+    final HeptaAccessibilityService.VisualSearchPublication visualPublication;
     final String taskId;
     // Two models (55 s each), two 8 s actions, and four existing 12 s read caps:
     // initial, existing loading successor, one post-D successor, final input handoff.
@@ -46,6 +48,12 @@ final class NativeSearchSession {
     private long imageModalTransitionDeadline=-1;
 
     NativeSearchSession(Object controller,NativeAppSession task,BackgroundSession background,long started,long taskDeadline)throws Exception{
+        this(controller,task,background,started,taskDeadline,null,null);
+    }
+    NativeSearchSession(Object controller,NativeAppSession task,BackgroundSession background,long started,long taskDeadline,
+            NativeVisualSearchIntent visual,HeptaAccessibilityService.VisualSearchPublication publication)throws Exception{
+        need((visual==null)==(publication==null),"visual selection requires its actual private source publication");
+        visualSelection=visual;visualPublication=publication;
         need(controller!=null&&task!=null&&background!=null&&started>=0&&taskDeadline>started,"actual controller/native task/background/deadline required");
         need(eligible(task)&&task.selection==background.selection&&task.taskId.equals(background.taskId)
                 &&task.generation.equals(background.generation)&&task.displayId==background.displayId(),"same explicit owned native background");
@@ -61,7 +69,14 @@ final class NativeSearchSession {
         e.put("background_generation",task.generation);e.put("package",goal.packageName);e.put("display_id",task.displayId);
         e.put("profile_target_sha256",task.installed.profileTarget.sha256);e.put("profile_user_id",task.installed.profileTarget.profile.userId);
         e.put("profile_user_serial",task.installed.profileTarget.profile.serial);e.put("profile_full_uid",task.installed.profileTarget.fullUid);
-        binding=NativeAppEvidence.immutableMap(e);task.bindSearchPlanning(this);requireLive(started);
+        binding=NativeAppEvidence.immutableMap(e);
+        if(visual==null)task.bindSearchPlanning(this);
+        else{
+            visual.requireBinding(binding);publication.requireSelection(controller,task,background,visual);
+            need(started==visual.frame.capturedElapsedMs,"visual chain retains original pixel capture clock");
+            task.bindVisualSearchPlanning(this,visual);offered=new Offer(this,visual);
+        }
+        requireLive(visual==null?started:visual.selectedElapsed);
     }
     static boolean eligible(NativeAppSession task){return task!=null&&task.goal.readsXiaomiProduct()
             &&NativeAppGoal.XIAOMI_PACKAGE.equals(task.goal.packageName)&&NativeAppGoal.PRODUCT_MODEL.equalsIgnoreCase(task.goal.productModel)
@@ -76,10 +91,10 @@ final class NativeSearchSession {
         nativeTask.requireSearchPlanningCurrent(this);
     }
     synchronized void requireBeforeFirstPlanning(long now){
-        requireLive(now);need(!imageModalObserving&&offered==null&&attempted==null&&successorProof==null&&closedSuccessorAttempt==null&&!successorOffered&&!navigationEffectRecorded&&!navigationObserved,
+        requireLive(now);need(visualSelection==null&&!imageModalObserving&&offered==null&&attempted==null&&successorProof==null&&closedSuccessorAttempt==null&&!successorOffered&&!navigationEffectRecorded&&!navigationObserved,
                 "loading read recovery cannot cross a planning Offer, model intent or navigation effect");
     }
-    synchronized boolean imageModalPreludeUnused(){return !retired&&!imageModalPreludeUsed&&offered==null&&attempted==null;}
+    synchronized boolean imageModalPreludeUnused(){return visualSelection==null&&!retired&&!imageModalPreludeUsed&&offered==null&&attempted==null;}
     synchronized boolean allowsImageModalObservation(){return !retired&&imageModalObserving&&!imageModalHomePlanning&&offered==null&&attempted==null;}
     synchronized boolean imageModalHomePlanning(){return !retired&&imageModalHomePlanning&&!imageModalHomeObserved;}
     void beginImageModalPrelude(long now){
@@ -158,13 +173,13 @@ final class NativeSearchSession {
                 &&successorProof!=null&&value!=null&&value==offered&&value!=old.offer&&value.session==this;
     }
     synchronized void requireNoEffectCandidate(Attempt value,long now){
-        requireLive(now);need(successorProof==null&&closedSuccessorAttempt==null&&!successorOffered
+        requireLive(now);need(visualSelection==null&&successorProof==null&&closedSuccessorAttempt==null&&!successorOffered
                 &&value!=null&&value==attempted&&value.offer==offered&&!navigationEffectRecorded&&!navigationObserved,
                 "no second search replanning authority");
         value.requireUnclaimedForRetirement(now);
     }
     synchronized void requireModelPlanning(DecisionGrammar grammar,long now){
-        requireLive(now);need(offered!=null&&attempted==null&&grammar!=null
+        requireLive(now);need(visualSelection==null&&offered!=null&&attempted==null&&grammar!=null
                 &&NativeSearchDecision.SCHEMA.equals(grammar.schema)&&offered.planning.id.equals(grammar.observationId)
                 &&goal.packageName.equals(grammar.currentPackage),"actual current search Offer grammar required");
         offered.requireForGrammar(grammar.authorization);nativeTask.requireSearchModelPlanning(this,offered);
@@ -173,6 +188,8 @@ final class NativeSearchSession {
     synchronized Map<String,Object> modelObservationEvidence(DecisionGrammar grammar,long now){
         requireModelPlanning(grammar,now);return offered.promptEvidence();
     }
+
+    synchronized Offer visualOffer(){need(visualSelection!=null&&offered!=null&&offered.visual==visualSelection&&attempted==null,"one original visual Offer required");requireLive(visualSelection.selectedElapsed);return offered;}
 
     synchronized void requireOffer(Offer offer){need(!retired&&offer!=null&&offer==offered&&offer.session==this,"actual current Offer required");}
     synchronized void retire(){retired=true;if(attempted!=null)attempted.close();}
@@ -185,9 +202,19 @@ final class NativeSearchSession {
     static final class Offer {
         final NativeSearchSession session;
         final NativeSearchPlanning planning;
-        private Offer(NativeSearchSession session,NativeSearchPlanning planning){this.session=session;this.planning=planning;}
+        final NativeVisualSearchIntent visual;
+        private Offer(NativeSearchSession session,NativeSearchPlanning planning){this.session=session;this.planning=planning;visual=null;}
+        private Offer(NativeSearchSession session,NativeVisualSearchIntent visual){this.session=session;this.visual=visual;planning=null;}
+        String id(){return visual==null?planning.id:visual.frame.observationId;}
+        String packageName(){return visual==null?planning.packageName:visual.frame.packageName;}
+        String receiptSha(){return visual==null?planning.receiptSha256:visual.historySha256;}
+        long capturedElapsed(){return visual==null?planning.capturedElapsed:visual.frame.capturedElapsedMs;}
+        long persistedElapsed(){return visual==null?planning.persistedElapsed:visual.selectedElapsed;}
+        NativeSearchRole role(){return visual==null?planning.role:visual.role;}
+        NativeActionSnapshotCheck.Snapshot second(){return visual==null?planning.second:visual.second;}
         /** In-memory grammar contract only. The real call chain separately samples its original deadline. */
         void requireForGrammar(TaskAuthorization.Frame frame){
+            need(visual==null,"visual selection is an existing model decision, never a new text grammar");
             session.requireOffer(this);session.authorization.requireNativeSearchIntent(session.selection,session.goal);
             need(frame!=null&&frame.belongsTo(session.authorization)&&frame.authorization==session.authorization.authorization&&frame.taskId.equals(session.taskId)
                     &&NativeSearchPlanning.equal(frame.evidence(),session.authorization.frame().evidence()),"grammar must use the current actual Gate frame");
@@ -232,13 +259,16 @@ final class NativeSearchSession {
         Attempt reserve(NativeSearchDecision decision,String modelRunId,long started,long deadline)throws Exception{
             final Attempt value;
             synchronized(session){
-                session.requireLive(started);session.requireOffer(this);requireForGrammar(session.authorization.frame());
+                session.requireLive(started);session.requireOffer(this);
+                if(visual==null)requireForGrammar(session.authorization.frame());
+                else need(visual==session.visualSelection&&decision!=null&&decision.visualSelection==visual
+                        &&modelRunId.equals(visual.modelRunId),"exact already completed visual model selection required");
                 need(session.attempted==null&&decision!=null&&NativeAppEvidence.id(modelRunId)
-                        &&planning.id.equals(decision.observationId)&&planning.packageName.equals(decision.packageName)
-                        &&planning.role.roleId.equals(decision.roleId),"new real model intent must select this exact Offer");
-                need(started>=planning.persistedElapsed&&started-planning.capturedElapsed<=90000&&deadline>started
+                        &&id().equals(decision.observationId)&&packageName().equals(decision.packageName)
+                        &&role().roleId.equals(decision.roleId),"new real model intent must select this exact Offer");
+                need(started>=persistedElapsed()&&started-capturedElapsed()<=90000&&deadline>started
                         &&deadline<=NativeSearchPlanning.navigationDeadline(started,session.chainDeadlineElapsed),"original observation age and bounded navigation deadline");
-                session.authorization.checkNativeSearchIntent(session.selection,session.goal,modelRunId,planning.id,planning.role.roleId);
+                session.authorization.checkNativeSearchIntent(session.selection,session.goal,modelRunId,id(),role().roleId);
                 value=new Attempt(this,decision,modelRunId,started,deadline);session.attempted=value;
             }
             // No file/installed verification while holding the Stop-visible Session lock.
@@ -266,21 +296,21 @@ final class NativeSearchSession {
             requireLive(now);need(current!=null&&latest!=null,"current full C/D pair required");
             for(Map.Entry<String,Object> field:session.binding.entrySet())need(NativeSearchPlanning.equal(field.getValue(),current.env.get(field.getKey()))
                     &&NativeSearchPlanning.equal(field.getValue(),latest.env.get(field.getKey())),"current census Session identity differs: "+field.getKey());
-            need(offer.planning.id.equals(current.env.get("origin_observation_id"))&&offer.planning.id.equals(latest.env.get("origin_observation_id")),"current census not bound to this Offer");
+            need(offer.id().equals(current.env.get("origin_observation_id"))&&offer.id().equals(latest.env.get("origin_observation_id")),"current census not bound to this Offer");
             long c=((Number)current.env.get("captured_elapsed_ms")).longValue(),d=((Number)latest.env.get("captured_elapsed_ms")).longValue();
             need(startedElapsed<=c&&c<=d&&d<=now,"current actual C/D clocks precede the Attempt");
             synchronized(this){need(state==0&&!claimed&&revalidation==null&&bannerRefusal==null,"live unused C/D comparison required");}
             final NativeSearchRole proof;
-            try{proof=offer.planning.role.compareCurrent(current,latest,true);}
+            try{proof=offer.role().compareCurrent(current,latest,true);}
             catch(NativeSearchRole.RejectedBannerMotion refused){
-                offer.planning.role.requireSameRole(offer.planning.role.compareCurrent(latest,latest,false));
+                offer.role().requireSameRole(offer.role().compareCurrent(latest,latest,false));
                 synchronized(this){
                     need(state==0&&!claimed&&revalidation==null&&bannerRefusal==null,"unused original attempt required for refusal");
                     bannerRefusal=refused;
                 }
                 throw refused;
             }
-            offer.planning.role.requireSameRole(proof);
+            offer.role().requireSameRole(proof);
             synchronized(this){need(state==0&&!claimed&&revalidation==null&&bannerRefusal==null,"one full current C/D proof only");revalidation=proof;revalidatedElapsed=now;latestCensusElapsed=d;}
             return proof;
         }
@@ -331,8 +361,9 @@ final class NativeSearchSession {
         }
         synchronized void close(){state=2;}
         synchronized Map<String,Object> evidence(){Map<String,Object> e=new LinkedHashMap<String,Object>();e.put("schema","hepta.native-search-attempt.v1");
-            e.put("task_id",session.taskId);e.put("model_run_id",modelRunId);e.put("action",decision.evidence());e.put("planning_receipt_sha256",offer.planning.receiptSha256);
-            e.put("authorization_sha256",session.authorization.authorization.sha256);e.put("role_id",offer.planning.role.roleId);
+            e.put("task_id",session.taskId);e.put("model_run_id",modelRunId);e.put("action",decision.evidence());e.put("planning_receipt_sha256",offer.receiptSha());
+            if(offer.visual!=null){e.put("planning_source_kind","original_pixels_HOME_history");e.put("visual_selection",offer.visual.evidence());}
+            e.put("authorization_sha256",session.authorization.authorization.sha256);e.put("role_id",offer.role().roleId);
             e.put("started_elapsed_ms",startedElapsed);e.put("deadline_elapsed_ms",deadlineElapsed);e.put("state",state);e.put("claimed",claimed);
             e.put("revalidation",revalidation==null?null:revalidation.evidence());e.put("final_census_resampled",finalCensusResampled);e.put("automatic_redispatch",false);e.put("query_or_price_verified",false);
             return NativeAppEvidence.immutableMap(e);}
@@ -346,7 +377,7 @@ final class NativeSearchSession {
         synchronized(attempt){need(attempt.claimed&&attempt.state==1&&attempt.revalidation!=null,"actual once-claimed C/D search intent required");}
         JSONObject e=outcome.actionExecution;
         need("hepta.action-execution.v1".equals(e.optString("schema",""))&&taskId.equals(e.optString("task_id",""))
-                &&attempt.modelRunId.equals(e.optString("model_run_id",""))&&attempt.offer.planning.id.equals(e.optString("observation_id",""))
+                &&attempt.modelRunId.equals(e.optString("model_run_id",""))&&attempt.offer.id().equals(e.optString("observation_id",""))
                 &&authorization.authorization.sha256.equals(e.optString("authorization_sha256",""))
                 &&nativeTask.generation.equals(e.optString("background_generation",""))&&e.optInt("display_id",-1)==nativeTask.displayId
                 &&e.optLong("queued_elapsed_ms",-1)==attempt.startedElapsed&&e.optLong("deadline_elapsed_ms",-1)==attempt.deadlineElapsed
@@ -354,7 +385,7 @@ final class NativeSearchSession {
                 &&e.optBoolean("worker_drained",false)&&e.optBoolean("callback_published",false)&&e.optBoolean("callback_authority_current",false)
                 &&!e.optBoolean("retired",true),"actual shared action lifecycle does not prove a current drained single effect");
         need(now<attempt.deadlineElapsed,"navigation outcome is late");
-        nativeTask.recordSearchNavigationEffect(this,attempt,actualReceiptSha,NativeSearchPlanning.map(e),now,!attempt.offer.planning.role.iconAction);
+        nativeTask.recordSearchNavigationEffect(this,attempt,actualReceiptSha,NativeSearchPlanning.map(e),now,!attempt.offer.role().iconAction);
         synchronized(this){navigationEffectRecorded=true;}attempt.close();
     }
     private static void need(boolean value,String why){if(!value)throw new IllegalStateException("native search Session: "+why);}

@@ -49,17 +49,17 @@ public final class ProfilePermissionTransient {
 
     /** Private construction. Serialized evidence cannot create or replay this authority. */
     public static final class Proof {
-        private final ProfileTarget target;
+        private final ProfileInstallation target;
         private final BackgroundOwnedSingleTask.Task root,leaf;
         private final Authority authority;
         private final long started;
         private final String digest,activity,resultTo;
-        private Proof(ProfileTarget target,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+        private Proof(ProfileInstallation target,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
                 Authority authority,long started,String digest,String activity,String resultTo){
             this.target=target;this.root=root;this.leaf=leaf;this.authority=authority;this.started=started;
             this.digest=digest;this.activity=activity;this.resultTo=resultTo;
         }
-        public void requireMatches(ProfileTarget target,BackgroundOwnedSingleTask.Task root,
+        public void requireMatches(ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
                 BackgroundOwnedSingleTask.Task leaf,long now)throws Exception{
             need(this.target.same(target)&&sameTaskInfo(this.root,root)&&sameTaskInfo(this.leaf,leaf)
                     &&now>=started&&now-started<=MAX_AGE_MS,"PROFILE_PERMISSION_PROOF_STALE_OR_CHANGED");
@@ -91,7 +91,7 @@ public final class ProfilePermissionTransient {
     static final class RecoveryObservation {
         private final Proof verified;
         private RecoveryObservation(Proof verified){this.verified=verified;}
-        void requireMatches(ProfileTarget target,BackgroundOwnedSingleTask.Task root,
+        void requireMatches(ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
                 BackgroundOwnedSingleTask.Task leaf,long now)throws Exception{
             verified.requireMatches(target,root,leaf,now);
         }
@@ -111,7 +111,8 @@ public final class ProfilePermissionTransient {
         final BackgroundOwnedSingleTask.Task root,leaf;final String code;
         final BackgroundOwnedSingleTask.Task exitedRoot,exitedLeaf;
         private final BackgroundOwnedSingleTask.Task observedRoot,observedLeaf;
-        private final ProfileTarget readTarget;
+        private final ProfileInstallation readTarget;
+        private final boolean pendingRootExit;
         private ReadChanged(BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,String code){
             this(root,leaf,code,null,null);
         }
@@ -126,27 +127,52 @@ public final class ProfilePermissionTransient {
         }
         private ReadChanged(BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,String code,
                 BackgroundOwnedSingleTask.Task exitedRoot,BackgroundOwnedSingleTask.Task exitedLeaf,
-                BackgroundOwnedSingleTask.Task observedRoot,BackgroundOwnedSingleTask.Task observedLeaf,ProfileTarget readTarget){
+                BackgroundOwnedSingleTask.Task observedRoot,BackgroundOwnedSingleTask.Task observedLeaf,ProfileInstallation readTarget){
+            this(root,leaf,code,exitedRoot,exitedLeaf,observedRoot,observedLeaf,readTarget,false);
+        }
+        private ReadChanged(BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,String code,
+                BackgroundOwnedSingleTask.Task exitedRoot,BackgroundOwnedSingleTask.Task exitedLeaf,
+                BackgroundOwnedSingleTask.Task observedRoot,BackgroundOwnedSingleTask.Task observedLeaf,
+                ProfileInstallation readTarget,boolean pendingRootExit){
             super(code);this.root=root;this.leaf=leaf;this.code=code;
             this.exitedRoot=exitedRoot;this.exitedLeaf=exitedLeaf;
             this.observedRoot=observedRoot;this.observedLeaf=observedLeaf;this.readTarget=readTarget;
+            this.pendingRootExit=pendingRootExit;
         }
-        /** The ready-confirmation path is narrower than the original state retry:
-         * both live pairs keep every capability/cookie, and both permission tops
-         * become the same target. No cookie exit, other presentation or first claim. */
-        ReadChanged readyConfirmationExit(ProfileTarget target)throws Exception{
+        /** The original complete permission-to-target pair remains accepted.
+         * A leaf may finish before its root aggregate catches up only when the
+         * root is wholly unchanged. That mixed pair is discarded, never a Proof:
+         * the existing single replacement must observe the root at the exact
+         * target already observed on the unchanged leaf, with all cookies kept. */
+        ReadChanged readyConfirmationExit(ProfileInstallation target)throws Exception{
+            boolean rootPending=target!=null&&root!=null&&leaf!=null&&sameTaskInfo(root,observedRoot)
+                    &&root.user==0&&root.parent==-1&&root.uid==0&&root.display>1
+                    &&root.activities==2&&root.running&&root.visible
+                    &&root.topUid==leaf.topUid&&COMPONENT.equals(root.top);
             need(exitedRoot==null&&sameReadIdentity(root,observedRoot)&&sameReadIdentity(leaf,observedLeaf)
-                    &&permissionToTarget(target,root,observedRoot)&&permissionToTarget(target,leaf,observedLeaf)
+                    &&permissionToTarget(target,leaf,observedLeaf)
+                    &&(permissionToTarget(target,root,observedRoot)||rootPending)
                     &&leaf.user==target.profile.userId&&leaf.uid==target.fullUid
                     &&leaf.parent==root.id&&leaf.display==root.display,code);
-            return new ReadChanged(observedRoot,observedLeaf,code,root,leaf,null,null,target);
+            return new ReadChanged(observedRoot,observedLeaf,code,root,leaf,null,null,target,rootPending);
         }
         void requireRoot(BackgroundOwnedSingleTask.Task current)throws Exception{
+            if(pendingRootExit){
+                need(sameReadIdentity(root,current)&&permissionToTarget(readTarget,root,current)
+                        &&Objects.equals(current.top,leaf.top)&&current.topUid==leaf.topUid
+                        &&current.activities==leaf.activities&&current.running==leaf.running&&current.visible==leaf.visible,
+                        "PROFILE_PERMISSION_ROOT_CHANGED_DURING_READ");
+                return;
+            }
             need((sameReadIdentity(root,current)&&(exitedRoot==null||sameTaskInfo(root,current)))
                     ||sameReadyTaskAfterLaunchCookieExit(current,true),
                     "PROFILE_PERMISSION_ROOT_CHANGED_DURING_READ");
         }
         void requireLeaf(BackgroundOwnedSingleTask.Task current)throws Exception{
+            if(pendingRootExit){
+                need(sameTaskInfo(leaf,current),"PROFILE_PERMISSION_LEAF_CHANGED_DURING_READ");
+                return;
+            }
             need((sameReadIdentity(leaf,current)&&(exitedRoot==null||sameTaskInfo(leaf,current)))
                     ||sameReadyTaskAfterLaunchCookieExit(current,false),
                     "PROFILE_PERMISSION_LEAF_CHANGED_DURING_READ");
@@ -177,8 +203,150 @@ public final class ProfilePermissionTransient {
             for(Object cookie:expected.cookies)if(!Objects.equals(cookie,launch)&&!current.cookies.contains(cookie))return false;
             return true;
         }
+
+        /** Narrow coordination for an already retained pair: the first read saw
+         * the leaf finish while its root was wholly unchanged. A later complete
+         * pair may consume only this owner's same launch Binder on both tasks.
+         * No first claim, permission proof, input, or extra retry is supplied. */
+        boolean sameRetainedRootLagCookieExit(ProfileInstallation target,
+                BackgroundOwnedSingleTask.Task retainedRoot,BackgroundOwnedSingleTask.Task retainedLeaf,
+                Object rootCookie,Object launchCookie,BackgroundOwnedSingleTask.Task currentRoot,
+                BackgroundOwnedSingleTask.Task currentLeaf){
+            if(pendingRootExit||exitedRoot!=null||readTarget==null||target==null||!readTarget.same(target)
+                    ||rootCookie==null||launchCookie==null||Objects.equals(rootCookie,launchCookie)
+                    ||!sameRetainedToken(root,retainedRoot)||!sameRetainedToken(leaf,retainedLeaf)
+                    ||retainedRoot.cookies.size()!=1||!retainedRoot.cookies.contains(rootCookie)
+                    ||!retainedLeaf.cookies.equals(leaf.cookies)
+                    ||!sameTaskInfo(root,observedRoot)||!sameReadIdentity(leaf,observedLeaf)
+                    ||!permissionToTarget(target,leaf,observedLeaf)
+                    ||root.user!=0||root.parent!=-1||root.uid!=0||root.display<=1
+                    ||root.activities!=2||!root.running||!root.visible
+                    ||!COMPONENT.equals(root.top)||root.topUid!=leaf.topUid
+                    ||leaf.user!=target.profile.userId||leaf.uid!=target.fullUid
+                    ||leaf.parent!=root.id||leaf.display!=root.display
+                    ||root.cookies.size()!=2||!root.cookies.contains(rootCookie)||!root.cookies.contains(launchCookie)
+                    ||leaf.cookies.size()!=1||!leaf.cookies.contains(launchCookie)
+                    ||!sameTaskCapability(root,currentRoot)||!permissionToTarget(target,root,currentRoot)
+                    ||!sameTaskCapability(observedLeaf,currentLeaf)
+                    ||currentRoot.cookies.size()!=1||!currentRoot.cookies.contains(rootCookie)
+                    ||!currentLeaf.cookies.isEmpty())return false;
+            return samePresentation(observedLeaf,currentLeaf)&&samePresentation(currentRoot,currentLeaf);
+        }
+        // A retained root was created empty, before its base activity existed.
+        // Its live Binder/ID/UID custody is pinned here; complete base/intent/
+        // real/orig equality is separately required across the sampled pair above.
+        private static boolean sameRetainedToken(BackgroundOwnedSingleTask.Task a,BackgroundOwnedSingleTask.Task b){
+            return a!=null&&b!=null&&a.id>0&&a.token!=null&&b.token!=null
+                    &&a.id==b.id&&a.display==b.display&&a.user==b.user&&a.parent==b.parent&&a.uid==b.uid
+                    &&Objects.equals(a.token,b.token);
+        }
+        private static boolean samePresentation(BackgroundOwnedSingleTask.Task a,BackgroundOwnedSingleTask.Task b){
+            return a!=null&&b!=null&&a.topUid==b.topUid&&a.activities==b.activities
+                    &&a.running==b.running&&a.visible==b.visible&&Objects.equals(a.top,b.top);
+        }
+        Map<String,Object> rejectedPair(String phase,long observed,int leafCount,
+                BackgroundOwnedSingleTask.Task currentRoot,BackgroundOwnedSingleTask.Task currentLeaf,String refusal){
+            Map<String,Object> out=new LinkedHashMap<String,Object>(
+                    readMismatch(phase,observed,1,leafCount,root,leaf,currentRoot,currentLeaf));
+            out.put("schema","hepta.profile-permission-final-read-refusal.v1");
+            out.put("refusal_code",refusal);
+            out.put("complete_unique_pair_sampled",currentRoot!=null&&currentLeaf!=null&&leafCount==1);
+            out.put("leaf_query_scope","retained_root_actual_binder");
+            if(observedRoot!=null&&observedLeaf!=null)
+                out.put("adjacent_pair_to_rejected_pair",readMismatch(phase,observed,1,leafCount,
+                        observedRoot,observedLeaf,currentRoot,currentLeaf));
+            return Collections.unmodifiableMap(out);
+        }
         void requireAttempt(ReadChanged current)throws Exception{requireRoot(current.root);requireLeaf(current.leaf);}
     }
+    /** A rejected read only. The platform cannot assert the owner's cookie
+     * provenance; only the retained APP_READY coordinator may bind a replacement.
+     * No public constructor, wire decoder, permission proof or input authority. */
+    static final class RetainedLeafCookieReadChanged extends Exception {
+        private static final long serialVersionUID=1L;
+        final BackgroundOwnedSingleTask.Task beforeRoot,beforeLeaf,root,leaf;
+        private final ProfileInstallation target;
+        private RetainedLeafCookieReadChanged(ProfileInstallation target,
+                BackgroundOwnedSingleTask.Task beforeRoot,BackgroundOwnedSingleTask.Task beforeLeaf,
+                BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf){
+            super("PROFILE_PERMISSION_RETAINED_LEAF_COOKIE_READ_CHANGED");
+            this.target=target;this.beforeRoot=beforeRoot;this.beforeLeaf=beforeLeaf;this.root=root;this.leaf=leaf;
+        }
+        RetainedLeafCookieReplacement bindRetained(ProfileOwnedTask owner,ProfileInstallation expected,
+                BackgroundOwnedSingleTask.Task retainedRoot,BackgroundOwnedSingleTask.Task retainedLeaf,
+                Object rootCookie,Object launchCookie)throws Exception{
+            need(owner!=null&&expected!=null&&target.same(expected)
+                    &&retainedLeafCookieExit(target,beforeRoot,beforeLeaf,root,leaf)
+                    &&rootCookie!=null&&launchCookie!=null&&!Objects.equals(rootCookie,launchCookie)
+                    &&sameRetained(retainedRoot,beforeRoot)&&sameRetained(retainedLeaf,beforeLeaf)
+                    &&retainedRoot.cookies.size()==1&&retainedRoot.cookies.contains(rootCookie)
+                    &&retainedLeaf.cookies.size()==1&&retainedLeaf.cookies.contains(launchCookie)
+                    &&beforeRoot.cookies.contains(rootCookie)&&beforeRoot.cookies.contains(launchCookie)
+                    &&beforeLeaf.cookies.contains(launchCookie),
+                    "PROFILE_PERMISSION_LEAF_COOKIE_RETRY_OWNER");
+            return new RetainedLeafCookieReplacement(owner,root,leaf,rootCookie,launchCookie);
+        }
+        private static boolean sameRetained(BackgroundOwnedSingleTask.Task a,BackgroundOwnedSingleTask.Task b){
+            return a!=null&&b!=null&&a.id>0&&a.token!=null&&b.token!=null
+                    &&a.id==b.id&&a.display==b.display&&a.user==b.user&&a.parent==b.parent&&a.uid==b.uid
+                    &&Objects.equals(a.token,b.token);
+        }
+    }
+    /** Valid only during the owner's existing single complete replacement read.
+     * Root launch-cookie retirement is monotonic; leaf cookie reappearance is
+     * never accepted. This object cannot claim a leaf or authorize any effect. */
+    static final class RetainedLeafCookieReplacement {
+        private final ProfileOwnedTask owner;
+        private final BackgroundOwnedSingleTask.Task root,leaf;
+        private final Object rootCookie,launchCookie;
+        private boolean rootLaunchRetired;
+        private RetainedLeafCookieReplacement(ProfileOwnedTask owner,BackgroundOwnedSingleTask.Task root,
+                BackgroundOwnedSingleTask.Task leaf,Object rootCookie,Object launchCookie){
+            this.owner=owner;this.root=root;this.leaf=leaf;this.rootCookie=rootCookie;this.launchCookie=launchCookie;
+        }
+        void requirePair(ProfileOwnedTask expected,BackgroundOwnedSingleTask.Task currentRoot,
+                BackgroundOwnedSingleTask.Task currentLeaf)throws Exception{
+            need(owner==expected&&sameTaskCapability(root,currentRoot)&&sameTaskCapability(leaf,currentLeaf)
+                    &&sameCookieExitPresentation(root,currentRoot)&&sameCookieExitPresentation(leaf,currentLeaf)
+                    &&currentLeaf.cookies.isEmpty(),"PROFILE_PERMISSION_LEAF_COOKIE_REPLACEMENT_CHANGED");
+            boolean kept=currentRoot.cookies.size()==2&&currentRoot.cookies.contains(rootCookie)
+                    &&currentRoot.cookies.contains(launchCookie);
+            boolean retired=currentRoot.cookies.size()==1&&currentRoot.cookies.contains(rootCookie);
+            need((kept&&!rootLaunchRetired)||retired,"PROFILE_PERMISSION_LEAF_COOKIE_REPLACEMENT_COOKIES");
+            if(retired)rootLaunchRetired=true;
+        }
+        boolean rootLaunchRetired(){return rootLaunchRetired;}
+    }
+    private static boolean sameCookieExitPresentation(BackgroundOwnedSingleTask.Task a,
+            BackgroundOwnedSingleTask.Task b){
+        return a!=null&&b!=null&&a.topUid==b.topUid&&a.activities==b.activities
+                &&a.running==b.running&&a.visible==b.visible&&Objects.equals(a.top,b.top);
+    }
+    private static boolean retainedLeafCookieExit(ProfileInstallation target,
+            BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+            BackgroundOwnedSingleTask.Task currentRoot,BackgroundOwnedSingleTask.Task currentLeaf){
+        // One observed legacy Ctrip startup shape only. Other installations,
+        // generic targets and activities retain their original refusal paths.
+        final String home="ctrip.android.view/ctrip.android.publicproduct.home.view.CtripHomeActivity";
+        return target instanceof ProfileTarget&&ProfileTarget.CTRIP.equals(target.packageName)
+                &&sameReadIdentity(root,currentRoot)&&sameTaskCapability(leaf,currentLeaf)
+                &&permissionToTarget(target,root,currentRoot)&&permissionToTarget(target,leaf,currentLeaf)
+                &&root.user==0&&root.uid==0&&root.parent==-1&&root.display>1
+                &&leaf.id!=root.id&&!Objects.equals(root.token,leaf.token)
+                &&leaf.user==target.profile.userId&&leaf.uid==target.fullUid
+                &&leaf.parent==root.id&&leaf.display==root.display
+                &&home.equals(currentRoot.top)&&home.equals(currentLeaf.top)
+                &&sameCookieExitPresentation(currentRoot,currentLeaf)
+                &&root.cookies.size()==2&&leaf.cookies.size()==1
+                &&root.cookies.contains(leaf.cookies.get(0))&&currentLeaf.cookies.isEmpty();
+    }
+    static void requireRetainedLeafCookieExitRead(ProfileInstallation target,
+            BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+            BackgroundOwnedSingleTask.Task currentRoot,BackgroundOwnedSingleTask.Task currentLeaf)throws Exception{
+        if(retainedLeafCookieExit(target,root,leaf,currentRoot,currentLeaf))
+            throw new RetainedLeafCookieReadChanged(target,root,leaf,currentRoot,currentLeaf);
+    }
+
     static boolean sameReadIdentity(BackgroundOwnedSingleTask.Task a,BackgroundOwnedSingleTask.Task b){
         return a!=null&&b!=null&&a.id>0&&a.token!=null&&b.token!=null
                 &&a.id==b.id&&a.display==b.display&&a.user==b.user&&a.parent==b.parent&&a.uid==b.uid
@@ -192,7 +360,7 @@ public final class ProfilePermissionTransient {
                 &&Objects.equals(a.token,b.token)&&Objects.equals(a.intentComponent,b.intentComponent)
                 &&Objects.equals(a.base,b.base)&&Objects.equals(a.real,b.real)&&Objects.equals(a.orig,b.orig);
     }
-    private static boolean permissionToTarget(ProfileTarget target,BackgroundOwnedSingleTask.Task before,
+    private static boolean permissionToTarget(ProfileInstallation target,BackgroundOwnedSingleTask.Task before,
             BackgroundOwnedSingleTask.Task after){
         return target!=null&&before!=null&&after!=null&&before.activities==2&&after.activities==1
                 &&before.running&&before.visible&&after.running&&after.visible
@@ -201,12 +369,12 @@ public final class ProfilePermissionTransient {
     }
     /** This classification only permits finishing the read of the same live root.
      * Cookie provenance is not inferred; no changed pair can become a Proof. */
-    static boolean mayReadCookieExitLeaf(ProfileTarget target,BackgroundOwnedSingleTask.Task before,
+    static boolean mayReadCookieExitLeaf(ProfileInstallation target,BackgroundOwnedSingleTask.Task before,
             BackgroundOwnedSingleTask.Task after){
         return sameTaskCapability(before,after)&&permissionToTarget(target,before,after)
                 &&before.cookies.size()==2&&after.cookies.size()==1&&before.cookies.containsAll(after.cookies);
     }
-    static void requireCookieExitRead(ProfileTarget target,BackgroundOwnedSingleTask.Task root,
+    static void requireCookieExitRead(ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
             BackgroundOwnedSingleTask.Task leaf,BackgroundOwnedSingleTask.Task currentRoot,
             BackgroundOwnedSingleTask.Task currentLeaf)throws Exception{
         need(mayReadCookieExitLeaf(target,root,currentRoot),"PROFILE_PERMISSION_ROOT_CHANGED_DURING_READ");
@@ -218,12 +386,12 @@ public final class ProfilePermissionTransient {
         // Its next full read must exactly match this complete pair, including cookies.
         throw new ReadChanged(currentRoot,currentLeaf,"PROFILE_PERMISSION_ROOT_CHANGED_DURING_READ",root,leaf);
     }
-    private static boolean knownReadPresentation(ProfileTarget target,BackgroundOwnedSingleTask.Task task,int permissionUid){
+    private static boolean knownReadPresentation(ProfileInstallation target,BackgroundOwnedSingleTask.Task task,int permissionUid){
         return task!=null&&task.activities>0&&task.activities<=2048
                 &&((task.topUid==target.fullUid&&targetComponent(target,task.top))
                     ||(task.topUid==permissionUid&&COMPONENT.equals(task.top)));
     }
-    static void requireSameRead(ProfileTarget target,BackgroundOwnedSingleTask.Task root,
+    static void requireSameRead(ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
             BackgroundOwnedSingleTask.Task leaf,BackgroundOwnedSingleTask.Task currentRoot,
             BackgroundOwnedSingleTask.Task currentLeaf)throws Exception{
         need(sameReadIdentity(root,currentRoot),"PROFILE_PERMISSION_ROOT_CHANGED_DURING_READ");
@@ -284,17 +452,28 @@ public final class ProfilePermissionTransient {
     private static final class Activity {
         int user,task,ordinal;String token,component;boolean finishing,exiting;final List<String> detail=new ArrayList<String>();
     }
-    public static Proof verify(String dump,ProfileTarget target,BackgroundOwnedSingleTask.Task root,
+    public static Proof verify(String dump,ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
             BackgroundOwnedSingleTask.Task leaf,Authority authority,long started,long now)throws Exception {
         return verifyChain(dump,target,root,leaf,authority,started,now,false);
     }
     /** Same strict proof; the optional output records a refused identity read only. */
-    static Proof verifyWithIdentityFailure(String dump,ProfileTarget target,BackgroundOwnedSingleTask.Task root,
+    static Proof verifyWithIdentityFailure(String dump,ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
             BackgroundOwnedSingleTask.Task leaf,Authority authority,long started,long now,
             Map<String,Object> failureDiagnostic)throws Exception{
         return verifyChain(dump,target,root,leaf,authority,started,now,false,failureDiagnostic);
     }
-    static RecoveryObservation observeRecovery(String dump,ProfileTarget target,BackgroundOwnedSingleTask.Task root,
+    /** Same permission proof, with this read's two already-validated public
+     * physical scopes. No serialized list can supply a foreign-task exception. */
+    static Proof verifyWithPublicPhysicalIdentityFailure(String dump,ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
+            BackgroundOwnedSingleTask.Task leaf,Authority authority,long started,long now,
+            Map<String,Object> failureDiagnostic,ProfileTaskPolicy.Snapshot before,ProfileTaskPolicy.Snapshot after)throws Exception{
+        need(target!=null&&root!=null&&leaf!=null,"PROFILE_PERMISSION_PROOF_ARGUMENTS");
+        need(before!=null&&after!=null,"PROFILE_PERMISSION_PUBLIC_SCOPE_MISSING");
+        before.requireOnlyOwned(target,root.display,root.id,leaf.id);
+        after.requireOnlyOwned(target,root.display,root.id,leaf.id);
+        return verifyChain(dump,target,root,leaf,authority,started,now,false,failureDiagnostic,before,after);
+    }
+    static RecoveryObservation observeRecovery(String dump,ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
             BackgroundOwnedSingleTask.Task leaf,Authority authority,long started,long now)throws Exception{
         return new RecoveryObservation(verifyChain(dump,target,root,leaf,authority,started,now,true));
     }
@@ -306,13 +485,18 @@ public final class ProfilePermissionTransient {
                 "mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false")
                 &&one(detail,"mAppStopped=").equals("mAppStopped=true");
     }
-    private static Proof verifyChain(String dump,ProfileTarget target,BackgroundOwnedSingleTask.Task root,
+    private static Proof verifyChain(String dump,ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
             BackgroundOwnedSingleTask.Task leaf,Authority authority,long started,long now,boolean recoveryRead)throws Exception {
         return verifyChain(dump,target,root,leaf,authority,started,now,recoveryRead,null);
     }
-    private static Proof verifyChain(String dump,ProfileTarget target,BackgroundOwnedSingleTask.Task root,
+    private static Proof verifyChain(String dump,ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
             BackgroundOwnedSingleTask.Task leaf,Authority authority,long started,long now,boolean recoveryRead,
             Map<String,Object> failureDiagnostic)throws Exception {
+        return verifyChain(dump,target,root,leaf,authority,started,now,recoveryRead,failureDiagnostic,null,null);
+    }
+    private static Proof verifyChain(String dump,ProfileInstallation target,BackgroundOwnedSingleTask.Task root,
+            BackgroundOwnedSingleTask.Task leaf,Authority authority,long started,long now,boolean recoveryRead,
+            Map<String,Object> failureDiagnostic,ProfileTaskPolicy.Snapshot beforePhysical,ProfileTaskPolicy.Snapshot afterPhysical)throws Exception {
         need(dump!=null&&target!=null&&root!=null&&leaf!=null&&authority!=null,"PROFILE_PERMISSION_PROOF_ARGUMENTS");
         need(now>=started&&now-started<=MAX_AGE_MS,"PROFILE_PERMISSION_PROOF_STALE_OR_CHANGED");
         need(authority.user==target.profile.userId&&authority.uid/100000==target.profile.userId
@@ -331,6 +515,13 @@ public final class ProfilePermissionTransient {
         for(int i=0;i<lines.length;i++)if("ActivityTaskSupervisor state:".equals(lines[i])){need(end<0,"PROFILE_PERMISSION_DUMP_INCOMPLETE");end=i;}
         need(end>1&&Pattern.compile("^  TaskOrganizerController:$",Pattern.MULTILINE).matcher(dump).find()
                 &&Pattern.compile("^  SleepTokens=.+$",Pattern.MULTILINE).matcher(dump).find(),"PROFILE_PERMISSION_DUMP_INCOMPLETE");
+        PublicRetiredForeignObservation.Read beforeRetained=beforePhysical==null?null:beforePhysical.retainedForeignRead();
+        PublicRetiredForeignObservation.Read afterRetained=afterPhysical==null?null:afterPhysical.retainedForeignRead();
+        if(beforeRetained!=null||afterRetained!=null){
+            need(beforeRetained!=null&&afterRetained!=null,"PROFILE_PERMISSION_RETAINED_SCOPE_INCOMPLETE");
+            beforeRetained.outsideOwned(root,leaf,root.display);afterRetained.outsideOwned(root,leaf,root.display);
+            beforeRetained.requireActivities(dump);afterRetained.requireActivities(dump);beforeRetained.same(afterRetained);
+        }
         Map<Integer,TaskRow> rows=new LinkedHashMap<Integer,TaskRow>();Set<Integer> displays=new HashSet<Integer>();
         List<TaskRow> stack=new ArrayList<TaskRow>();TaskRow current=null;Activity activity=null;int display=-1;
         for(int i=1;i<end;i++){
@@ -339,6 +530,12 @@ public final class ProfilePermissionTransient {
                 m=Pattern.compile("Display #([0-9]+) \\(activities from top to bottom\\):").matcher(line);
                 need(m.matches(),"PROFILE_PERMISSION_DISPLAY_INVALID");display=number(m.group(1));
                 need(displays.add(display),"PROFILE_PERMISSION_DISPLAY_DUPLICATE");stack.clear();current=null;activity=null;
+            }else if(line.trim().startsWith("* TaskFragment")){
+                need(beforeRetained!=null&&afterRetained!=null&&current!=null&&current.activities.isEmpty()
+                        &&line.startsWith(new String(new char[current.indent+2]).replace('\0',' ')+"* TaskFragment")
+                        &&beforeRetained.emptyFragmentHeader(current.id,line)&&afterRetained.emptyFragmentHeader(current.id,line),
+                        "PROFILE_PERMISSION_UNRESOLVED_TASK_FRAGMENT");
+                activity=null;
             }else if(line.trim().startsWith("* Task")){
                 m=TASK.matcher(line);need(m.matches()&&display>=0&&rows.size()<2048,"PROFILE_PERMISSION_TASK_ROW_INVALID");
                 TaskRow row=new TaskRow();row.indent=m.group(1).length();row.token=m.group(2);row.id=number(m.group(3));row.body=m.group(4);
@@ -365,9 +562,19 @@ public final class ProfilePermissionTransient {
         need(one(parent.detail,"mCreatedByOrganizer=").equals("mCreatedByOrganizer=true"),"PROFILE_PERMISSION_ROOT_NOT_ORGANIZED");
         need(matches("(?:^| )A=([^ ]+)",child.body).equals(Collections.singletonList(target.fullUid+":"+target.packageName)),
                 "PROFILE_PERMISSION_BASE_AFFINITY_CHANGED");
+        Set<Integer> foreignPhysical=new HashSet<Integer>();
         for(TaskRow row:rows.values()){
             if(row.display==root.display)need(row.id==root.id||row.id==leaf.id,"PROFILE_PERMISSION_FOREIGN_TASK");
-            for(Activity a:row.activities)if(a.user==target.profile.userId)need(row.id==leaf.id,"PROFILE_PERMISSION_FOREIGN_ACTIVITY");
+            boolean foreignProfileActivity=row.id!=leaf.id&&row.user==target.profile.userId&&!row.activities.isEmpty();
+            for(Activity a:row.activities)foreignProfileActivity|=a.user==target.profile.userId&&row.id!=leaf.id;
+            if(foreignProfileActivity){
+                requirePreservedPhysicalActivity(row,target,beforePhysical,afterPhysical);
+                foreignPhysical.add(row.id);
+            }
+        }
+        if(beforePhysical!=null||afterPhysical!=null){
+            requirePhysicalCoverage(beforePhysical,target,foreignPhysical);
+            requirePhysicalCoverage(afterPhysical,target,foreignPhysical);
         }
         List<Activity> chain=child.activities;
         need(chain.size()>=2&&chain.size()<=32,"PROFILE_PERMISSION_CHAIN_INCOMPLETE");
@@ -417,9 +624,117 @@ public final class ProfilePermissionTransient {
         need(matched==1,"PROFILE_PERMISSION_RESULT_TARGET_MISSING");
         return new Proof(target,root,leaf,authority,started,ProfileIdentity.sha(raw),top.token,resultToken);
     }
+    /** Preserve unrelated physical roots as observations, not owned tasks. The
+     * complete ordered chain must join both current TaskInfo/Recents scopes.
+     * A stopped process/window or a second Activity is not ownership of the
+     * selected target. This path never supplies input or removal capabilities. */
+    private static void requirePreservedPhysicalActivity(TaskRow row,ProfileInstallation target,
+            ProfileTaskPolicy.Snapshot before,ProfileTaskPolicy.Snapshot after)throws Exception{
+        final String reason="PROFILE_PERMISSION_FOREIGN_ACTIVITY";
+        need(before!=null&&after!=null&&(row.display==0||row.display==1)
+                &&row.user==target.profile.userId&&row.parent==-1&&row.children.isEmpty()
+                &&!row.activities.isEmpty()&&row.activities.size()<=ProfileTaskPolicy.MAX_LEAVES,reason);
+        PublicOwnGroupPhysicalFence.RecentRecord a=before.foreignPhysicalRecord(target,row.id);
+        PublicOwnGroupPhysicalFence.RecentRecord b=after.foreignPhysicalRecord(target,row.id);
+        need(a!=null&&b!=null&&a.fragmentProof==null&&b.fragmentProof==null&&a.task==row.id&&a.root==row.id&&a.user==row.user&&a.display==row.display
+                &&a.uid!=target.fullUid
+                &&a.token.equals(row.token)&&a.task==b.task&&a.root==b.root&&a.user==b.user&&a.uid==b.uid
+                &&a.display==b.display&&a.visible==b.visible&&a.hasTask==b.hasTask
+                &&Objects.equals(a.token,b.token)&&Objects.equals(a.affinity,b.affinity)
+                &&Objects.equals(a.base,b.base)&&Objects.equals(a.activity,b.activity)
+                &&Objects.equals(a.identity,b.identity)&&Objects.equals(a.activityRecords,b.activityRecords),reason);
+        need(requirePreservedPhysicalRoot(before,a,row,reason).equals(requirePreservedPhysicalRoot(after,b,row,reason)),reason);
+        need(matches("(?:^| )type=([^ ]+)",row.body).equals(Collections.singletonList("standard"))
+                &&matches("(?:^| )A=([^ ]+)",row.body).equals(Collections.singletonList(a.affinity))
+                &&matches("(?:^| )visibleRequested=([^ ]+)",row.body).size()==1
+                &&matches("(?:^| )visibleRequested=([^ ]+)",row.body).get(0).matches("true|false")
+                &&matches("(?:^| )sz=([^ ]+)",row.body).equals(Collections.singletonList(String.valueOf(row.activities.size()))),reason);
+        List<ProfileTargetForeground.Activity> expected=ProfileTargetForeground.activities(a);
+        need(expected.size()==row.activities.size(),reason);
+        String pkg=a.base.substring(0,a.base.indexOf('/'));
+        need(!pkg.equals(target.packageName)&&a.affinity.equals(a.uid+":"+pkg),reason);
+        Set<String> tokens=new HashSet<String>();
+        for(int i=0;i<row.activities.size();i++){
+        Activity actual=row.activities.get(i);
+        // Task.mChildren / Recents is bottom-to-top; Hist is top-to-bottom.
+        ProfileTargetForeground.Activity record=expected.get(expected.size()-1-i);
+        need(actual.ordinal==expected.size()-1-i&&!actual.finishing&&!actual.exiting
+                &&tokens.add(actual.token)&&actual.user==row.user&&actual.task==row.id
+                &&actual.token.equals(record.token)&&actual.component.equals(record.component)
+                &&actual.user==record.user&&actual.task==record.task
+                &&actual.component.startsWith(pkg+"/"),reason);
+        need(one(actual.detail,"packageName=").matches("packageName="+Pattern.quote(pkg)
+                    +" processName="+Pattern.quote(pkg)+"(?::[A-Za-z0-9_.$]+)?")
+                &&one(actual.detail,"taskAffinity=").equals("taskAffinity="+a.affinity)
+                &&component(one(actual.detail,"mActivityComponent=").substring(19)).equals(actual.component)
+                &&one(actual.detail,"dataDir=").equals("dataDir=/data/user/"+row.user+"/"+pkg)
+                &&one(actual.detail,"state=").matches("state=(?:INITIALIZING|RESUMED|PAUSING|PAUSED|STOPPING|STOPPED|DESTROYING|DESTROYED|RESTARTING_PROCESS) delayedResume=(?:true|false) finishing=false")
+                &&one(actual.detail,"mVisibleRequested=").matches(
+                        "mVisibleRequested=(?:true|false) mVisible=(?:true|false) mClientVisible=(?:true|false) reportedDrawn=(?:true|false) reportedVisible=(?:true|false)")
+                &&one(actual.detail,"mAppStopped=").matches("mAppStopped=(?:true|false)")
+                &&one(actual.detail,"nowVisible=").matches("nowVisible=(?:true|false) lastVisibleTime=[^\\s]+"),reason);
+        if(!one(actual.detail,"app=").equals("app=null"))requireProcess(actual,pkg,a.uid);
+        requirePhysicalWindows(actual,reason);
+        Matcher owner=Pattern.compile("rootOfTask=(true|false) task=Task\\{([^\\s{}]+) #([0-9]+) ([^{}]+)\\}").matcher(one(actual.detail,"rootOfTask="));
+        need(owner.matches()&&owner.group(1).equals(actual.ordinal==0?"true":"false")
+                &&owner.group(2).equals(row.token)&&number(owner.group(3))==row.id
+                &&matches("(?:^| )A=([^ ]+)",owner.group(4)).equals(Collections.singletonList(a.affinity)),reason);
+        String intent=one(actual.detail,"Intent { ");
+        List<String> cmp=matches("(?:^|[ {])cmp=([^\\s{}]+)",intent);
+        need(intent.endsWith(" }")&&cmp.size()==1&&component(cmp.get(0)).equals(actual.component),reason);
+        }
+    }
+    private static List<?> requirePreservedPhysicalRoot(ProfileTaskPolicy.Snapshot scope,
+            PublicOwnGroupPhysicalFence.RecentRecord row,TaskRow actual,String reason)throws Exception{
+        int count=0;List<Object> identity=new ArrayList<Object>();
+        for(ProfileTaskPolicy.Root root:scope.roots)if(root.id==row.task){
+            count++;need(root.user==row.user&&root.display==row.display&&root.activities==actual.activities.size()
+                    &&matches("(?:^| )visible=([^ ]+)",actual.body).equals(Collections.singletonList(String.valueOf(root.visible)))
+                    &&ProfileTargetForeground.matchesName(root.base,row)&&ProfileTargetForeground.matchesName(root.top,row),reason);
+            identity.add(java.util.Arrays.asList(root.id,root.user,root.display,root.activities,root.visible,root.base,root.top));
+        }
+        need(count==1,reason);
+        for(ProfileTaskPolicy.Leaf child:scope.leaves.values())if(child.parent==row.task){
+            need(child.id==row.task&&child.user==row.user&&child.display==row.display
+                    &&ProfileTargetForeground.matchesName(child.name,row),reason);
+            identity.add(java.util.Arrays.asList(child.id,child.parent,child.user,child.display,child.name));
+        }
+        return Collections.unmodifiableList(identity);
+    }
+    /** The raw complete dump may not omit/add a physical task relative to either
+     * independently joined current scope. Comparing counts alone is insufficient. */
+    private static void requirePhysicalCoverage(ProfileTaskPolicy.Snapshot scope,ProfileInstallation target,
+            Set<Integer> observed)throws Exception{
+        final String reason="PROFILE_PERMISSION_FOREIGN_ACTIVITY";
+        need(scope!=null,reason);Set<Integer> expected=new HashSet<Integer>();
+        for(ProfileTaskPolicy.Root root:scope.roots)if(root.user==target.profile.userId&&root.activities>0&&(root.display==0||root.display==1)){
+            need(scope.foreignPhysicalRecord(target,root.id)!=null,reason);expected.add(root.id);
+        }
+        for(ProfileTaskPolicy.Leaf leaf:scope.leaves.values())if(leaf.user==target.profile.userId&&(leaf.display==0||leaf.display==1)){
+            PublicOwnGroupPhysicalFence.RecentRecord row=scope.foreignPhysicalRecord(target,leaf.id);
+            need(row!=null,reason);
+            if(!ProfileTargetForeground.activities(row).isEmpty())expected.add(leaf.id);
+        }
+        need(expected.equals(observed),reason);
+    }
+    private static void requirePhysicalWindows(Activity activity,String reason)throws Exception{
+        String text=one(activity.detail,"windows=");
+        need(text.startsWith("windows=[")&&text.endsWith("]"),reason);
+        String body=text.substring(9,text.length()-1);if(body.isEmpty())return;
+        Matcher scan=Pattern.compile("Window\\{([0-9a-f]+) u([0-9]+) ("+COMP+")\\}").matcher(body);
+        int position=0,count=0;Set<String> tokens=new HashSet<String>();
+        while(scan.find()){
+            need(scan.start()==position&&++count<=2048&&tokens.add(scan.group(1))
+                    &&number(scan.group(2))==activity.user&&component(scan.group(3)).equals(activity.component),reason);
+            position=scan.end();
+            if(position<body.length()){need(body.startsWith(", ",position)&&position+2<body.length(),reason);position+=2;}
+        }
+        need(count>0&&position==body.length(),reason);
+    }
+
     /** Bounded descriptive evidence. Never returns Proof or changes the failed decision. */
     private static void recordActivityIdentityFailure(Map<String,Object> destination,List<String> detail,
-            ProfileTarget target,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+            ProfileInstallation target,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
             Authority authority,long started,long now,boolean recoveryRead,byte[] raw,String refusal){
         if(destination==null)return;
         try{
@@ -475,7 +790,7 @@ public final class ProfilePermissionTransient {
         need(raw!=null&&raw.matches(COMP),"PROFILE_PERMISSION_COMPONENT_INVALID");int slash=raw.indexOf('/');
         String pkg=raw.substring(0,slash),name=raw.substring(slash+1);return pkg+"/"+(name.startsWith(".")?pkg+name:name);
     }
-    private static boolean targetComponent(ProfileTarget target,String component){return component!=null&&component.startsWith(target.packageName+"/");}
+    private static boolean targetComponent(ProfileInstallation target,String component){return component!=null&&component.startsWith(target.packageName+"/");}
     private static int number(String value)throws Exception{
         need(value.matches("0|[1-9][0-9]*"),"PROFILE_PERMISSION_INTEGER_INVALID");
         try{return Integer.parseInt(value);}catch(NumberFormatException e){throw new ProfileTaskPolicy.Refusal("PROFILE_PERMISSION_INTEGER_INVALID");}

@@ -173,7 +173,8 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
                     integer(row,"numActivities"),bool(row,"visible"),component(field(row,"baseActivity")),
                     component(field(row,"topActivity")),(int[])ids,(int[])users,(String[])names,geometry));
         }
-        return new ProfileTaskPolicy.Snapshot(out);
+        return new ProfileTaskPolicy.Snapshot(out).withPhysicalActivityReader(
+                deadline->profileActivities(()->deadline)).withRetainedReader(PublicRetiredForeignReader::read);
     }
 
     /** Complete task locations for the observational public-scope fence only.
@@ -228,7 +229,11 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
      * transaction, task-id action, reparent or removal method is called. */
     static PublicPermissionControllerUi.Task readOnlyControllerTask(Object activityTasks,int task,int display,
             LongSupplier deadline)throws Exception{
-        if(task<=0||(display!=0&&display!=1)||deadline==null||SystemClock.elapsedRealtime()>=deadline.getAsLong())
+        return readOnlyControllerTask(activityTasks,null,task,display,deadline);
+    }
+    static PublicPermissionControllerUi.Task readOnlyControllerTask(Object activityTasks,
+            android.hardware.display.DisplayManager displays,int task,int display,LongSupplier deadline)throws Exception{
+        if(task<=0||display<0||(display>1&&displays==null)||deadline==null||SystemClock.elapsedRealtime()>=deadline.getAsLong())
             throw new IOException("CONTROLLER_UI_QUERY_INVALID");
         Class<?> atm=Class.forName("android.app.IActivityTaskManager");
         Object raw=atm.getMethod("getAllRootTaskInfos").invoke(activityTasks);
@@ -265,13 +270,14 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
             }
         }
         if(selected==null||SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("CONTROLLER_UI_TASK_NOT_FOUND");
-        PublicPermissionControllerUi.Task value=readControllerTaskRow(selected,binder);
+        PublicPermissionControllerUi.Task value=readControllerTaskRow(selected,binder,displays);
         if(value.id!=task||value.display!=display||value.user!=0
                 ||(leaf!=null&&value.id!=rootId&&value.parent!=leaf.parent))
             throw new IOException("CONTROLLER_UI_GLOBAL_TASK_DISAGREES");
         return value;
     }
-    private static PublicPermissionControllerUi.Task readControllerTaskRow(Object row,Method tokenBinder)throws Exception{
+    private static PublicPermissionControllerUi.Task readControllerTaskRow(Object row,Method tokenBinder,
+            android.hardware.display.DisplayManager displays)throws Exception{
         Object token=field(row,"token"),binder=token==null?null:tokenBinder.invoke(token);
         if(!(binder instanceof IBinder))throw new IOException("CONTROLLER_UI_TASK_TOKEN_UNKNOWN");
         Object rawIntent=field(row,"baseIntent"),rawInfo=field(row,"topActivityInfo");
@@ -280,10 +286,22 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
         if(info.applicationInfo==null||info.packageName==null||info.name==null
                 ||!info.packageName.equals(info.applicationInfo.packageName)||!(info.packageName+"/"+info.name).equals(top))
             throw new IOException("CONTROLLER_UI_TOP_UID_UNKNOWN");
+        PublicPermissionControllerUi.BackgroundState background=null;
+        if(integer(row,"displayId")>1){
+            if(displays==null||!PublicPermissionControllerUi.BACKGROUND_COMPONENT.equals(top))
+                throw new IOException("CONTROLLER_UI_BACKGROUND_COMPONENT_REQUIRED");
+            android.view.Display display=displays.getDisplay(integer(row,"displayId"));
+            if(display==null)throw new IOException("CONTROLLER_UI_BACKGROUND_DISPLAY_MISSING");
+            if(info.targetActivity!=null)throw new IOException("CONTROLLER_UI_BACKGROUND_ALIAS_REFUSED");
+            background=new PublicPermissionControllerUi.BackgroundState(display.getDisplayId(),
+                    (Integer)android.view.Display.class.getMethod("getType").invoke(display),display.getFlags(),
+                    (String)android.view.Display.class.getMethod("getUniqueId").invoke(display),display.getName(),display.isValid(),
+                    info.launchMode,info.taskAffinity,((Intent)rawIntent).getFlags());
+        }
         return new PublicPermissionControllerUi.Task(integer(row,"taskId"),integer(row,"displayId"),integer(row,"userId"),
                 integer(row,"parentTaskId"),integer(row,"effectiveUid"),info.applicationInfo.uid,integer(row,"numActivities"),binder,
                 component(((Intent)rawIntent).getComponent()),component(field(row,"baseActivity")),top,
-                component(field(row,"realActivity")),component(field(row,"origActivity")),bool(row,"isRunning"),bool(row,"isVisible"));
+                component(field(row,"realActivity")),component(field(row,"origActivity")),bool(row,"isRunning"),bool(row,"isVisible"),background);
     }
 
     /** Full raw recent-task dump, before any profile display or organizer container exists. */
@@ -312,6 +330,36 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
         if(reader.isAlive()){pipe[0].close();throw new IOException("PROFILE_RECENTS_DEADLINE");}
         if(failure.get()!=null)throw new IOException("PROFILE_RECENTS_READ_FAILED",failure.get());
         if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PROFILE_RECENTS_DEADLINE");
+        return StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes.toByteArray())).toString();
+    }
+
+    /** Same bounded original Binder reader; no task/VD/input capability. */
+    static String profileActivities(LongSupplier deadline)throws Exception{
+        Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
+        if(!(am instanceof IInterface))throw new IOException("PROFILE_ACTIVITIES_SERVICE_UNAVAILABLE");
+        final IBinder binder=((IInterface)am).asBinder();
+        if(binder==null)throw new IOException("PROFILE_ACTIVITIES_SERVICE_UNAVAILABLE");
+        final ParcelFileDescriptor[] pipe=ParcelFileDescriptor.createPipe();
+        final ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+        final AtomicReference<Throwable> failure=new AtomicReference<Throwable>();
+        Thread reader=new Thread(()->{
+            try(ParcelFileDescriptor.AutoCloseInputStream in=new ParcelFileDescriptor.AutoCloseInputStream(pipe[0])){
+                byte[] buffer=new byte[8192];int n;
+                while((n=in.read(buffer))!=-1){
+                    if(bytes.size()+n>BackgroundOwnedSingleTask.MAX_DUMP_BYTES)throw new IOException("PROFILE_ACTIVITIES_SIZE");
+                    bytes.write(buffer,0,n);
+                }
+            }catch(Throwable error){failure.set(error);}
+        },"HeptaProfileActivities");
+        reader.setDaemon(true);reader.start();
+        try{binder.dump(pipe[1].getFileDescriptor(),new String[]{"-a","activities"});}
+        finally{pipe[1].close();}
+        long remaining=deadline.getAsLong()-SystemClock.elapsedRealtime();
+        if(remaining>0)reader.join(remaining);
+        if(reader.isAlive()){pipe[0].close();throw new IOException("PROFILE_ACTIVITIES_DEADLINE");}
+        if(failure.get()!=null)throw new IOException("PROFILE_ACTIVITIES_READ_FAILED",failure.get());
+        if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PROFILE_ACTIVITIES_DEADLINE");
         return StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
                 .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes.toByteArray())).toString();
     }
@@ -351,6 +399,17 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
     void removeOwnedLeaf(Object token,Check finalCheck) throws Exception {
         locationCheck.check();Object transaction=transactionType.getConstructor().newInstance();
         remove.invoke(transaction,wrapper(token));finalCheck.check();apply.invoke(windowOrganizer,transaction);
+    }
+    /** Normal privileged IATM API, admitted only by this owner's unforgeable
+     * once-only permit. Android exposes no atomic task-ID compare-and-swap. */
+    void removeOwnedDetachedRecent(ProfileOwnedTask.DetachedRecentPermit permit,ProfileOwnedTask.Platform actual)throws Exception{
+        if(permit==null||actual==null||android.os.Process.myUid()!=0)
+            throw new IOException("OWNED_RECENT_ADMIN_PERMIT_REQUIRED");
+        locationCheck.check();
+        Method method=Class.forName("android.app.IActivityTaskManager").getMethod("removeTask",int.class);
+        int id=permit.claim(actual);
+        Object returned=method.invoke(activityTasks,id);
+        permit.returned(actual,Boolean.TRUE.equals(returned));
     }
     boolean deleteOwnedContainer(Object token,Check finalCheck) throws Exception {
         locationCheck.check();Object actual=wrapper(token);finalCheck.check();

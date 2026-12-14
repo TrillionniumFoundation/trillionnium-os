@@ -8,23 +8,18 @@
     },
     {
       "path": "BUILD-RECEIPT.json",
-      "bytes": 8935,
-      "sha256": "d7c8fd51d168cee4ecd238a86953f4d7d763b4f77297873d057fadc0a48006c3"
-    },
-    {
-      "path": "README.md",
-      "bytes": 433,
-      "sha256": "1adb421b28d5cfab7978da1dee734caf37bd74c19326414373514af3145e1949"
+      "bytes": 10005,
+      "sha256": "a6840dead2a9c7958e2569e896f72561bbcd03bd83fad395ba0492f57c7a2658"
     },
     {
       "path": "SOURCE-BOUNDARY.json",
-      "bytes": 765,
-      "sha256": "085691620279f28bc19bd61b2330bbf2a03a4ad491168e5b0bb1fbab67b4e45b"
+      "bytes": 730,
+      "sha256": "6130faa8bdbc2949c4ef3877d1c0db30f7e2f8de3d9332417a30c008b985924d"
     },
     {
       "path": "SOURCE-GENERATION.json",
       "bytes": 5806,
-      "sha256": "a032a49e0a05ef5d608bf2cb1ad28a2ef6335ef2b243fcf34b2bab34aed6ab04"
+      "sha256": "cd6540d1e4da6a443a6b8545c59a1c8511a13cddd86291306a9bb6bfa4d166a2"
     },
     {
       "path": "native/app-entry-guard.h",
@@ -49,7 +44,7 @@
     {
       "path": "native/probe-worker.c",
       "bytes": 3880,
-      "sha256": "d175b07f001ebc006f50041b0c6eab3aeae31400a7ab21ec78174d880a125941"
+      "sha256": "0e294e4379dea8c5fb3130fd024c0c80104c504d06bc873f9f7163d270409184"
     },
     {
       "path": "native/publish-appuid.inc",
@@ -63,8 +58,8 @@
     },
     {
       "path": "native/vendor/geniex.h",
-      "bytes": 47851,
-      "sha256": "0e773cf1e8318e68b8de6c8af75dc6a72a529397d61514617d91c796ba4dd9af"
+      "bytes": 48946,
+      "sha256": "4c951a01d0a28c4e45a772dcced72780333342ac4bcd08353945bc4091055b4a"
     },
     {
       "path": "native/vendor/llama/LICENSE",
@@ -73,8 +68,8 @@
     },
     {
       "path": "native/vendor/llama/PIN.json",
-      "bytes": 1406,
-      "sha256": "757c9e30334606eb117b91d14e166ccf9ac3d46ef5fc95d6bfe860e5820af71f"
+      "bytes": 2849,
+      "sha256": "3c04f5e8258d3f7cfd64cc046a710f77aac888e38cbc965b0c1242366cb36e49"
     },
     {
       "path": "native/vendor/llama/ggml-alloc.h",
@@ -83,8 +78,8 @@
     },
     {
       "path": "native/vendor/llama/ggml-backend.h",
-      "bytes": 29047,
-      "sha256": "34464da4b46314c710cd634626578c6f2a6811431d41eddaf5e8aa77082fea2a"
+      "bytes": 29832,
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
     },
     {
       "path": "native/vendor/llama/ggml-cpu.h",
@@ -98,18 +93,18 @@
     },
     {
       "path": "native/vendor/llama/ggml.h",
-      "bytes": 119446,
-      "sha256": "c9400b4ea60067c690fa08fcdf365e0b2b747bd815db84d26c562eda8e99ba25"
+      "bytes": 113529,
+      "sha256": "9f635d412b7dcff8382b85ed63a155fc08b991e16c5dbfc7ee222ba19f047796"
     },
     {
       "path": "native/vendor/llama/gguf.h",
-      "bytes": 11355,
-      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
+      "bytes": 11428,
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
     },
     {
       "path": "native/vendor/llama/llama.h",
-      "bytes": 91177,
-      "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
+      "bytes": 91980,
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
     },
     {
       "path": "native/venus-runtime.inc",
@@ -119,7 +114,7 @@
     {
       "path": "native/worker-venus.c",
       "bytes": 31676,
-      "sha256": "767fd5c1f4ae3beba8ea22cc86d3de4923cefede6b29eab5993ebe4d001b8229"
+      "sha256": "550ab5eb8df85338d6e21d65be8d3450eed185280f7ce1c3b6909f1e557324d9"
     },
     {
       "path": "tests/HOST-CHECKS.json",
@@ -138,20 +133,28 @@
     },
     {
       "path": "tools/build_android.py",
-      "bytes": 8369,
-      "sha256": "e8ab1cfb5514f19f2549513b972a47c9bcd0724869799e68565e5f8704ed26b5"
+      "bytes": 8359,
+      "sha256": "4bed2c3374bdfe40704fda813789b38be337970b40ece236d1e0ef0b482f434c"
     },
     {
       "path": "tools/sdk-runtime-pins.json",
       "bytes": 2345,
-      "sha256": "a4cea5057cfacb4f0f45036c56873ef52e8c008428b54b7ceb50de4f5d91766f"
+      "sha256": "4cc84f1ff82035d58027f23610a350caf7bd11677a869c3f80b5d8da7be31920"
     },
     {
       "path": "verify_source_migration.py",
       "bytes": 2835,
-      "sha256": "ddc3ba819d5d9fb9f0ec98f5a75cb29913300ae91501e8d4f286e82c38c0d529"
+      "sha256": "e064be94d43862b63565bbb9736f2e76c070f3ba8530dcfc2cc03e74cf74a74c"
     }
   ],
   "android_executed": false,
-  "phone_contacted": false
+  "phone_contacted": false,
+  "parent_manifest_sha256": "5781b694525aa263b831906a87023e4bbf323096233684376883593b9284b105",
+  "omitted_missing_non_runtime_files": [
+    {
+      "path": "README.md",
+      "bytes": 433,
+      "sha256": "1adb421b28d5cfab7978da1dee734caf37bd74c19326414373514af3145e1949"
+    }
+  ]
 }

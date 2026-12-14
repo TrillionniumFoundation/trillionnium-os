@@ -34,11 +34,14 @@ public final class FixedIntentDispatch {
         return new FixedIntentTarget(action,String.valueOf(pm.getApplicationLabel(info.applicationInfo)),info.applicationInfo.uid,info.permission);
     }
     public static Intent intent(FixedIntentTarget target,String payload){
+        return intent(target,payload,null);
+    }
+    public static Intent intent(FixedIntentTarget target,String payload,String notesTitle){
         require(target!=null,"installed target required");FixedIntentTools.Profile profile=FixedIntentTools.forAction(target.action);
-        profile.validatePayload(payload);
+        java.util.Map<String,String> extras=profile.extras(payload,notesTitle);
         Intent result=new Intent(profile.intentAction).setComponent(new ComponentName(profile.packageName,profile.className));
         if(profile.mimeType!=null)result.setType(profile.mimeType);
-        result.putExtra(profile.extraName,payload);
+        for(java.util.Map.Entry<String,String> extra:extras.entrySet())result.putExtra(extra.getKey(),extra.getValue());
         return result.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
     }
     public static void recheck(Context context,int ordinaryUid,FixedIntentTarget expected)throws Exception{

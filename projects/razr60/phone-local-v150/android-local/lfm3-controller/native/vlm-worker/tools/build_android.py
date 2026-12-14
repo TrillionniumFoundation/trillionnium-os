@@ -40,12 +40,12 @@ def build(source,ndk,libs,out):
             if p.is_symlink() or p.stat().st_size!=m['bytes'] or sha(p)!=m['sha256']:raise ValueError('source changed: '+m['path'])
     check_source()
     props=(ndk/'source.properties').read_text()
-    if not re.search(r'^Pkg.Revision\s*=\s*28\.1\.13356709\s*$',props,re.M):raise ValueError('NDK r28b required')
+    if not re.search(r'^Pkg.Revision\s*=\s*28\.2\.13676358\s*$',props,re.M):raise ValueError('NDK r28c required')
     host={'darwin':'darwin-x86_64','linux':'linux-x86_64'}[sys.platform]
     bindir=ndk/'toolchains/llvm/prebuilt'/host/'bin'
     cc=bindir/'aarch64-linux-android30-clang';cxx=bindir/'aarch64-linux-android30-clang++'
     version=run([cxx,'--version'],out,'compiler-version')
-    if '13324770' not in version or '19.0.0' not in version:raise ValueError('compiler family differs')
+    if '13624864' not in version or '19.0.1' not in version:raise ValueError('compiler family differs')
     runtime=[]
     for m in recipe['runtime']:
         p=libs/m['name']

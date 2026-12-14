@@ -1,4 +1,4 @@
-/* Fixed LFM3 app adapter. Upstream worker and exact GenieX 0.12.0 ABI stay vendored. */
+/* Fixed LFM3 app adapter. Upstream worker and exact GenieX 0.13.0 ABI stay vendored. */
 #define _GNU_SOURCE 1
 #define _POSIX_C_SOURCE 200809L
 #define _XOPEN_SOURCE 700
@@ -15,6 +15,8 @@
 #include "prompt-budget.h"
 #include "model-profile.h"
 #include "parent-death-guard.h"
+#include "geniex013-selected.h"
+#include "geniex013-bootstrap.h"
 
 static void *probe_plugin_handle;
 static int probe_bootstrap(void) {
@@ -36,6 +38,7 @@ static int probe_bootstrap(void) {
     // The plugin constructor registers GGML backends immediately and rewrites
     // ADSP_LIBRARY_PATH from GENIEX_PLUGIN_PATH. Set it before create_plugin.
     if (setenv("GENIEX_PLUGIN_PATH", dir, 1) != 0) return 78;
+    if (hepta_geniex013_configure_hexagon() != 0) return 78;
     probe_plugin_handle = dlopen(plugin, RTLD_NOW | RTLD_GLOBAL);
     if (!probe_plugin_handle) { fprintf(stderr,"HEPTA_APPUID_BOOTSTRAP dlopen: %s\n",dlerror()); return 78; }
     geniex_plugin_id_func id = (geniex_plugin_id_func)dlsym(probe_plugin_handle, "plugin_id");
@@ -80,7 +83,7 @@ int main(int argc, char **argv) {
         fputs("HEPTA_OWNED_GENERATION early identity unavailable; SDK not entered\n",stderr);return 78;
     }
     const char *version = geniex_version();
-    if (!version || (strcmp(version,"v0.12.0") && strcmp(version,"0.12.0"))) {
+    if (!version || (strcmp(version,"v0.13.0") && strcmp(version,"0.13.0"))) {
         fputs("HEPTA_APPUID_BOOTSTRAP pinned SDK version mismatch\n",stderr); return 78;
     }
     if(!hepta_warm_prepare_control())return 78;

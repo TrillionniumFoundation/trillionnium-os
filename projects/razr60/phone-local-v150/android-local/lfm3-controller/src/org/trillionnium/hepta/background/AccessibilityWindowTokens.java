@@ -46,7 +46,7 @@ final class AccessibilityWindowTokens {
             return Collections.unmodifiableMap(v);
         }
     }
-    static Read read(ProfilePackages packages,ProfileTarget expected,int windowId,long deadline)throws Exception{
+    static Read read(ProfilePackages packages,ProfileInstallation expected,int windowId,long deadline)throws Exception{
         InputChannelIsolation.need(android.os.Process.myUid()==0&&packages!=null&&expected!=null&&windowId>=0,
                 "INPUT_ACCESSIBILITY_LOOKUP_INVALID");
         long started=SystemClock.elapsedRealtime();time(deadline);

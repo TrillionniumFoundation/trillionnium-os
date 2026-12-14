@@ -8,8 +8,8 @@ public final class LocalRuntimeConfig {
     public static final long MODEL_BYTES = 1049615680L;
     public static final String RUNTIME = "llama_cpp";
     public static final String MODE = "llm";
-    public static final String SDK_VERSION = "0.12.0";
-    public static final String SDK_COMMIT = "cbc93b313d6524b056d67975b8cc9f1f9977727b";
+    public static final String SDK_VERSION = "0.13.0";
+    public static final String SDK_COMMIT = "4049bea75d67e4e4c5b376baba7da3c4f5990c53";
     public static final int GENERATION_TOKENS = 256;
     public static boolean matchesSdkVersion(Object version) {
         return SDK_VERSION.equals(version) || ("v"+SDK_VERSION).equals(version);
@@ -27,6 +27,8 @@ public final class LocalRuntimeConfig {
         this(profile,compute,contextTokens,threads,false);
         if(profile==ModelProfile.LFM3_VL_2B)
             throw new IllegalArgumentException("LFM3-VL requires an explicit observe or tools mode");
+        if(profile==ModelProfile.SICO_GUI_4B)
+            throw new IllegalArgumentException("Sico visual requires an explicit observe or tools mode");
         if(profile==ModelProfile.GEMMA4_E2B_VL)
             throw new IllegalArgumentException("Gemma4 E2B visual requires an explicit tools mode");
     }
@@ -53,11 +55,31 @@ public final class LocalRuntimeConfig {
     }
 
     public static LocalRuntimeConfig defaults() { return new LocalRuntimeConfig("npu", 8192, 4); }
+    /** Explicit General-mode text model admission. This is routing capability,
+     * not a claim of device, model-quality or business qualification. The
+     * selected artifact, memory floor, runtime generation and native grammar
+     * bindings still come from the existing local inference path. */
+    public boolean generalAppTextToolsConfiguration() {
+        return !visualObservationOnly && !profile.visual() && !profile.mobi047()
+                && (profile==ModelProfile.QWEN35_4B || profile==ModelProfile.LFM3
+                    || profile==ModelProfile.LFM25_8B_A1B);
+    }
     /** Closed model/configuration contract only; task and per-action ownership
      * still come from the original native session and current-frame permits. */
     public boolean nativeCalendarToolsConfiguration() {
-        return (profile==ModelProfile.GUI_OWL_4B||profile==ModelProfile.LFM3_VL_2B||profile==ModelProfile.GEMMA4_E2B_VL)
+        return (profile==ModelProfile.GUI_OWL_4B||profile==ModelProfile.LFM3_VL_2B||profile==ModelProfile.GEMMA4_E2B_VL||profile==ModelProfile.SICO_GUI_4B)
                 &&!visualObservationOnly&&"npu".equals(compute)&&contextTokens==8192&&threads==4;
+    }
+    /** The pinned Qwen and LFM3 text tasks may use the independent local calendar
+     * OCR tool. Each still receives text through its original task-bound worker;
+     * the current pixel frame, OCR evidence and fresh action permit stay separate.
+     * This admits routing only, not image inference or model-quality acceptance. */
+    public boolean nativeCalendarOcrOnlyConfiguration() {
+        return (profile==ModelProfile.QWEN35_4B||profile==ModelProfile.LFM3)&&!visualObservationOnly
+                &&"npu".equals(compute)&&contextTokens==8192&&threads==4;
+    }
+    public boolean nativeCalendarPixelToolsConfiguration() {
+        return nativeCalendarToolsConfiguration()||nativeCalendarOcrOnlyConfiguration();
     }
     public static LocalRuntimeConfig fromFields(java.util.Map<String,?> value){
         if(value==null)throw new IllegalArgumentException("runtime config required");

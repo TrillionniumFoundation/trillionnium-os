@@ -10,8 +10,18 @@ import java.util.TreeSet;
 final class NativeSearchDecision {
     static final String SCHEMA="hepta.native-search-intent.v1",ACTION="native.open_search";
     final String observationId,packageName,roleId,reason;
+    final NativeVisualSearchIntent visualSelection;
     private NativeSearchDecision(String observation,String pkg,String role,String reason){
+        this(observation,pkg,role,reason,null);
+    }
+    private NativeSearchDecision(String observation,String pkg,String role,String reason,NativeVisualSearchIntent selected){
         observationId=observation;packageName=pkg;roleId=role;this.reason=reason;
+        visualSelection=selected;
+    }
+    static NativeSearchDecision fromVisualSelection(NativeVisualSearchIntent selected){
+        if(selected==null)throw new IllegalArgumentException("original visual search selection required");
+        return new NativeSearchDecision(selected.frame.observationId,selected.frame.packageName,
+                selected.role.roleId,selected.originalAction.reason,selected);
     }
     static NativeSearchDecision parse(String raw)throws ActionDecision.InvalidActionException{
         Map<String,Object> f=ActionDecision.strictFields(raw);
@@ -24,6 +34,9 @@ final class NativeSearchDecision {
         return new NativeSearchDecision(observation,pkg,role,reason);
     }
     Map<String,Object> evidence(){Map<String,Object> e=new LinkedHashMap<String,Object>();e.put("action",ACTION);e.put("observation_id",observationId);
-        e.put("package",packageName);e.put("role_id",roleId);e.put("reason",reason);return Collections.unmodifiableMap(e);}
+        e.put("package",packageName);e.put("role_id",roleId);e.put("reason",reason);
+        if(visualSelection!=null){e.put("source_model_action",visualSelection.evidence().get("original_model_action"));
+            e.put("model_emitted_native_search_protocol",false);e.put("mapping",visualSelection.evidence().get("mapping"));}
+        return Collections.unmodifiableMap(e);}
     private static void need(boolean value,String why)throws ActionDecision.InvalidActionException{if(!value)throw new ActionDecision.InvalidActionException(why);}
 }

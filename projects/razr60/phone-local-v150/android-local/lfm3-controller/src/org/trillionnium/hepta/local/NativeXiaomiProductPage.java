@@ -444,24 +444,166 @@ final class NativeXiaomiProductPage {
      * layouts still follow the unchanged old branch and remain fail closed. */
     private static Page sealedObservedMirroredDetail(NativeAppEvidence.Frame frame,NativeAppEvidence.Node model){
         Map<String,Map<?,?>> raw=sealedDetailCensus(frame);
-        if(raw!=null&&sealedInteger(raw.get("0/0"),"children",26))
+        if(raw!=null&&raw.get("0/0/2/1/0")!=null&&"立即分期购".equals(raw.get("0/0/2/1/0").get("text")))
+            return sealedInstallmentMirroredDetail(frame,model,raw);
+        if(raw!=null&&raw.get("0/0/19")!=null&&"已选".equals(raw.get("0/0/19").get("text")))
             return sealedTradeInMirroredDetail(frame,model,raw);
         return sealedMirroredDetail(frame,model);
     }
 
+    /** Current displayed price in the observed installment layout. Only the
+     * price/title membership and its competing monetary facts are material;
+     * unrelated marketing siblings do not define the whole page shape.
+     * This read-only parser never offers the financing or purchase controls. */
+    private static Page sealedInstallmentMirroredDetail(NativeAppEvidence.Frame frame,NativeAppEvidence.Node model,
+            Map<String,Map<?,?>> raw){
+        if(raw==null)return page(frame,"product_detail_unverified","sealed_complete_detail_census_required",null,null);
+        Map<String,NativeAppEvidence.Node> retained=new LinkedHashMap<String,NativeAppEvidence.Node>();
+        for(NativeAppEvidence.Node node:frame.nodes)retained.put(node.path,node);
+        String block="0/0",pricePath=block+"/2",mirrorPath=pricePath+"/0",richPath=mirrorPath+"/0";
+        NativeAppEvidence.Node scroll=retained.get(block),price=retained.get(pricePath),mirror=retained.get(mirrorPath);
+        NativeAppEvidence.Node rich=retained.get(richPath),finance=retained.get(pricePath+"/1"),financeLabel=retained.get(pricePath+"/1/0");
+        Map<?,?> root=raw.get("0");
+        if(!sealedBox(root,frame.left,frame.top,frame.right,frame.bottom)
+                ||!sealedPassive(root,"android.widget.FrameLayout",false,false)
+                ||!usable(frame,scroll)||!sealedPassive(raw.get(block),"android.widget.ScrollView",false,true)
+                ||!sealedInside(raw.get(block),root)||!detailEmpty(scroll)
+                ||!detailRole(frame,raw,price,VIEW,2,false,false)||!price.within(scroll)||!price.text.isEmpty()||!price.viewId.isEmpty()
+                ||!detailRole(frame,raw,mirror,VIEW,1,false,false)||!mirror.within(price)||!mirror.text.isEmpty()||!mirror.viewId.isEmpty()
+                ||!detailRole(frame,raw,rich,TEXT,0,false,false)||!rich.within(mirror)||rich.text.isEmpty()
+                ||!rich.description.isEmpty()||!rich.viewId.isEmpty()
+                ||!detailRole(frame,raw,finance,VIEW,1,true,false)||!finance.within(price)||!detailEmpty(finance)
+                ||!detailRole(frame,raw,financeLabel,TEXT,0,false,false)||!financeLabel.within(finance)
+                ||!"立即分期购".equals(financeLabel.text)||!financeLabel.description.isEmpty()||!financeLabel.viewId.isEmpty()
+                ||!financeLabel.text.equals(finance.label)||rich.right>finance.left
+                ||!detailRole(frame,raw,model,TEXT,0,false,false)||!model.within(scroll)
+                ||!TITLE.equals(model.text)||!model.description.isEmpty()||!model.viewId.isEmpty()
+                ||!block.equals(parent(price.path))||!block.equals(parent(model.path))
+                ||price.bottom>=model.top||!price.description.equals(mirror.description)
+                ||!price.label.equals(price.description)||!mirror.label.equals(mirror.description))
+            return page(frame,"product_detail_unverified","installment_price_and_direct_title_membership_required",null,null);
+        Matcher amount=DETAIL.matcher(price.description);
+        if(!amount.matches())return page(frame,"product_detail_unverified","complete_mirrored_price_description_required",null,null);
+        if(!("￥"+amount.group(1)+"0￥"+amount.group(2)).equals(rich.text))
+            return page(frame,"product_detail_unverified","known_mirrored_rich_renderer_required",null,null);
+
+        NativeAppEvidence.Node cart=detailFooterControl(frame,raw,"加入购物车",scroll);
+        NativeAppEvidence.Node buy=detailFooterControl(frame,raw,"立即购买",scroll);
+        if(cart==null||buy==null||cart==buy||cart.right>buy.left)
+            return page(frame,"product_detail_unverified","separate_observed_detail_purchase_footer_required",null,null);
+
+        Set<String> installmentTerms=new LinkedHashSet<String>();
+        List<Map<String,Object>> conditions=new ArrayList<Map<String,Object>>(promotions(frame));
+        for(NativeAppEvidence.Node node:frame.nodes){
+            if(!usable(frame,node)||!under(node.path,block)||!node.within(scroll))continue;
+            if(node.text.matches("最高享[1-9][0-9]?期免息，低至"+MONEY+"元/期")){
+                if(!detailInstallmentCondition(frame,raw,retained,node,scroll,model))
+                    return page(frame,"product_detail_unverified","explicit_installment_activity_membership_required",null,null);
+                installmentTerms.add(node.path);conditions.add(node.fact("text"));
+            }else if(node.text.matches("至高享[1-9][0-9]?期免息")&&TEXT.equals(node.className)
+                    &&!node.clickable&&!node.editable&&!node.scrollable&&node.description.isEmpty()
+                    &&node.top>=price.bottom&&node.bottom<=model.top)conditions.add(node.fact("text"));
+        }
+        int descriptions=0;
+        for(Map.Entry<String,Map<?,?>> entry:raw.entrySet()){
+            String path=entry.getKey();Map<?,?> row=entry.getValue();
+            Object t=row.get("text"),d=row.get("description");
+            if(!(t instanceof String)||!(d instanceof String))
+                return page(frame,"product_detail_unverified","complete_detail_literal_fields_required",null,null);
+            String text=(String)t,description=(String)d;
+            if(text.startsWith("Xiaomi路由器")||description.startsWith("Xiaomi路由器")){
+                boolean originalTitle=model.path.equals(path)&&TITLE.equals(text)&&description.isEmpty();
+                // The observed clipped selection row supplies no selected SKU,
+                // quantity, inventory or delivery claim.
+                Map<?,?> marker=raw.get(block+"/15");
+                boolean hiddenSelected=(block+"/16/0").equals(path)&&marker!=null&&"已选".equals(marker.get("text"))
+                        &&(TITLE+" ").equals(text)&&description.isEmpty()&&TEXT.equals(row.get("class"))
+                        &&VIEW.equals(row.get("parent_class"))&&sealedInteger(row,"children",0)
+                        &&Boolean.FALSE.equals(row.get("visible"))&&row.get("ref_signature_sha256")==null;
+                if(!originalTitle&&!hiddenSelected)
+                    return page(frame,"product_detail_unverified","competing_detail_product_required_absent",null,null);
+            }
+            if(DETAIL.matcher(description).matches()){
+                if(!(pricePath.equals(path)||mirrorPath.equals(path))||!price.description.equals(description))
+                    return page(frame,"product_detail_unverified","competing_detail_price_required_absent",null,null);
+                descriptions++;
+            }else if(detailMoney(description))
+                return page(frame,"product_detail_unverified","competing_detail_description_required_absent",null,null);
+            if(detailMoney(text)&&!richPath.equals(path)&&!PROMOTION.matcher(text).matches()&&!installmentTerms.contains(path))
+                return page(frame,"product_detail_unverified","competing_detail_text_price_required_absent",null,null);
+        }
+        if(descriptions!=2)return page(frame,"product_detail_unverified","exact_parent_child_price_pair_required",null,null);
+        List<Map<String,Object>> sources=new ArrayList<Map<String,Object>>();
+        sources.add(model.fact("text"));sources.add(price.fact("description"));sources.add(mirror.fact("description"));
+        Map<String,Object> membership=map();
+        membership.put("shape",frame.pixelNativeCensus==null?"sealed_native_ax_scroll_installment_detail_mirrored_price_v1"
+                :"sealed_pixel_native_scroll_installment_detail_mirrored_price_v1");
+        membership.put("sealed_receipt_sha256",sealedProductReceiptSha(frame));
+        membership.put("capture_kind",frame.captureKind);membership.put("original_capture_elapsed_ms",frame.capturedElapsedMs);
+        membership.put("complete_raw_nodes",raw.size());membership.put("retained_nodes",frame.nodes.size());
+        membership.put("native_common_product_block_path",block);membership.put("model_fact",model.fact("text"));
+        membership.put("price_fact",price.fact("description"));membership.put("mirror_price_fact",mirror.fact("description"));
+        membership.put("complete_price_subtree_paths",java.util.Arrays.asList(pricePath,mirrorPath,richPath,pricePath+"/1",pricePath+"/1/0"));
+        membership.put("price_source","complete_equal_parent_child_accessibility_descriptions");
+        membership.put("merged_child_text_used_as_amount",false);membership.put("ignored_merged_child_text",Collections.singletonList(rich.fact("text")));
+        membership.put("financing_control",financeLabel.fact("text"));membership.put("financing_control_offered",false);
+        membership.put("explicit_installment_condition_paths",new ArrayList<String>(installmentTerms));
+        membership.put("installment_amount_used_as_price",false);membership.put("installment_total_inferred",false);
+        membership.put("offscreen_sku_or_address_used",false);membership.put("creates_node_reference",false);membership.put("grants_action_authority",false);
+        try{
+            return page(frame,"product_detail_quote",null,null,new Quote(frame,"detail_display",model,amount.group(1),amount.group(2),
+                    "explicit_strikethrough_label",conditions,sources,membership));
+        }catch(IllegalArgumentException invalidAmount){
+            return page(frame,"product_detail_unverified","invalid_observed_amount",null,null);
+        }
+    }
+    /** Footer roles are visible direct controls below this product viewport.
+     * They identify a detail page, but are never offered as query actions. */
+    private static NativeAppEvidence.Node detailFooterControl(NativeAppEvidence.Frame frame,Map<String,Map<?,?>> raw,
+            String text,NativeAppEvidence.Node scroll){
+        NativeAppEvidence.Node label=uniqueText(frame,text),button=label==null?null:clickAncestor(frame,label);
+        if(button==null||!"0".equals(parent(button.path))||!button.path.equals(parent(label.path))
+                ||!"android.widget.FrameLayout".equals(button.parentClass)||!VIEW.equals(label.parentClass)
+                ||!detailRole(frame,raw,button,VIEW,1,true,false)||!detailEmpty(button)
+                ||!detailRole(frame,raw,label,TEXT,0,false,false)||!label.within(button)
+                ||!label.description.isEmpty()||!label.viewId.isEmpty()||!text.equals(button.label)
+                ||button.top<scroll.bottom)return null;
+        return button;
+    }
+    /** One complete observed activity group. Its per-period number is a
+     * condition, never an alternative item price or inferred checkout total. */
+    private static boolean detailInstallmentCondition(NativeAppEvidence.Frame frame,Map<String,Map<?,?>> raw,
+            Map<String,NativeAppEvidence.Node> retained,NativeAppEvidence.Node terms,
+            NativeAppEvidence.Node scroll,NativeAppEvidence.Node model){
+        String groupPath=parent(terms.path);
+        NativeAppEvidence.Node group=retained.get(groupPath),activity=retained.get(groupPath+"/0"),label=retained.get(groupPath+"/1");
+        return scroll.path.equals(parent(groupPath))&&(groupPath+"/2").equals(terms.path)
+                &&detailRole(frame,raw,group,VIEW,3,true,false)&&detailEmpty(group)&&group.within(scroll)
+                &&detailRole(frame,raw,activity,TEXT,0,false,false)&&activity.within(group)
+                &&"活动".equals(activity.text)&&activity.description.isEmpty()&&activity.viewId.isEmpty()
+                &&detailRole(frame,raw,label,TEXT,0,false,false)&&label.within(group)
+                &&"分期免息".equals(label.text)&&label.description.isEmpty()&&label.viewId.isEmpty()
+                &&detailRole(frame,raw,terms,TEXT,0,false,false)&&terms.within(group)
+                &&terms.description.isEmpty()&&terms.viewId.isEmpty()
+                &&activity.right<=label.left&&label.right<=terms.left&&group.top>=model.bottom;
+    }
+
     private static Page sealedTradeInMirroredDetail(NativeAppEvidence.Frame frame,NativeAppEvidence.Node model,
             Map<String,Map<?,?>> raw){
-        if(raw==null||raw.size()!=109||frame.nodes.size()!=60)
+        if(raw==null)
             return page(frame,"product_detail_unverified","complete_observed_trade_in_detail_membership_required",null,null);
         Map<String,NativeAppEvidence.Node> retained=new LinkedHashMap<String,NativeAppEvidence.Node>();
         for(NativeAppEvidence.Node node:frame.nodes)retained.put(node.path,node);
         String block="0/0",pricePath=block+"/2",mirrorPath=pricePath+"/0",richPath=mirrorPath+"/0";
         NativeAppEvidence.Node scroll=retained.get(block),price=retained.get(pricePath),mirror=retained.get(mirrorPath);
         NativeAppEvidence.Node rich=retained.get(richPath),subsidy=retained.get(pricePath+"/1"),subsidyText=retained.get(pricePath+"/1/0");
+        // Two observed offers share this price/title and selected-entry group.
+        // Their marketing/footer presentation is not a whole-page node count.
+        boolean serviceOffer=subsidyText!=null&&"点击领换新补贴".equals(subsidyText.text);
         Map<?,?> root=raw.get("0");
         if(!sealedBox(root,frame.left,frame.top,frame.right,frame.bottom)
-                ||!sealedPassive(root,"android.widget.FrameLayout",false,false)||!sealedInteger(root,"children",12)
-                ||!detailRole(frame,raw,scroll,"android.widget.ScrollView",26,false,true)
+                ||!sealedPassive(root,"android.widget.FrameLayout",false,false)
+                ||!usable(frame,scroll)||!sealedPassive(raw.get(block),"android.widget.ScrollView",false,true)
                 ||!sealedInside(raw.get(block),root)||!detailEmpty(scroll)
                 ||!detailRole(frame,raw,price,VIEW,2,false,false)||!price.within(scroll)||!price.text.isEmpty()||!price.viewId.isEmpty()
                 ||!detailRole(frame,raw,mirror,VIEW,1,false,false)||!mirror.within(price)||!mirror.text.isEmpty()||!mirror.viewId.isEmpty()
@@ -469,7 +611,8 @@ final class NativeXiaomiProductPage {
                 ||!rich.description.isEmpty()||!rich.viewId.isEmpty()
                 ||!detailRole(frame,raw,subsidy,VIEW,1,true,false)||!subsidy.within(price)||!detailEmpty(subsidy)
                 ||!detailRole(frame,raw,subsidyText,TEXT,0,false,false)||!subsidyText.within(subsidy)
-                ||!"下单享补贴".equals(subsidyText.text)||!subsidyText.description.isEmpty()||!subsidyText.viewId.isEmpty()
+                ||!(serviceOffer?"点击领换新补贴":"下单享补贴").equals(subsidyText.text)
+                ||!subsidyText.description.isEmpty()||!subsidyText.viewId.isEmpty()
                 ||!subsidyText.text.equals(subsidy.label)||rich.right>subsidy.left
                 ||!detailRole(frame,raw,model,TEXT,0,false,false)||!model.within(scroll)
                 ||!TITLE.equals(model.text)||!model.description.isEmpty()||!model.viewId.isEmpty()
@@ -483,17 +626,19 @@ final class NativeXiaomiProductPage {
             return page(frame,"product_detail_unverified","known_mirrored_rich_renderer_required",null,null);
         // The intervening rows belong to this one price/title group. Neither a
         // second product/card nor a different price can be hidden in the gap.
-        NativeAppEvidence.Node government=retained.get(block+"/3"),benefits=retained.get(block+"/4");
+        NativeAppEvidence.Node offerLine=retained.get(block+"/3"),benefits=retained.get(block+"/4");
         NativeAppEvidence.Node reward=retained.get(block+"/4/0"),more=retained.get(block+"/4/1"),gap=retained.get(block+"/5");
-        if(!detailRole(frame,raw,government,TEXT,0,false,false)||!government.within(scroll)
-                ||!"政府补贴至高减10% | 换新补贴可享上门服务！ | 至高享3期免息".equals(government.text)||!government.description.isEmpty()||!government.viewId.isEmpty()
+        if(!detailRole(frame,raw,offerLine,TEXT,0,false,false)||!offerLine.within(scroll)
+                ||!(serviceOffer?"换新补贴可享上门服务！ | 至高享3期免息"
+                    :"政府补贴至高减10% | 换新补贴可享上门服务！ | 至高享3期免息").equals(offerLine.text)
+                ||!offerLine.description.isEmpty()||!offerLine.viewId.isEmpty()
                 ||!detailRole(frame,raw,benefits,VIEW,2,true,false)||!benefits.within(scroll)||!detailEmpty(benefits)
                 ||!detailRole(frame,raw,reward,TEXT,0,false,false)||!reward.within(benefits)
                 ||!reward.text.matches("预计得[0-9]{1,8}米金")||!reward.description.isEmpty()||!reward.viewId.isEmpty()
                 ||!detailRole(frame,raw,more,TEXT,0,false,false)||!more.within(benefits)
                 ||!"更多优惠".equals(more.text)||!more.description.isEmpty()||!more.viewId.isEmpty()
                 ||!detailRole(frame,raw,gap,VIEW,0,true,false)||!gap.within(scroll)||!detailEmpty(gap)||!gap.label.isEmpty()
-                ||price.bottom>government.top||government.bottom>benefits.top||benefits.bottom>gap.top||gap.bottom>model.top)
+                ||price.bottom>offerLine.top||offerLine.bottom>benefits.top||benefits.bottom>gap.top||gap.bottom>model.top)
             return page(frame,"product_detail_unverified","single_detail_price_title_group_required",null,null);
         String[] features={"① 满血WiFi6，3000兆级无线速率","② 小米自研Mesh技术，全屋毫秒级，无缝漫游","③ 多设备畅玩不抢网"};
         int previousBottom=model.bottom;
@@ -504,23 +649,20 @@ final class NativeXiaomiProductPage {
                     ||feature.top<previousBottom)return page(frame,"product_detail_unverified","same_detail_product_features_required",null,null);
             previousBottom=feature.bottom;
         }
-        NativeAppEvidence.Node condition=retained.get("0/5");
-        if(!detailRole(frame,raw,condition,TEXT,0,false,false)||!condition.description.isEmpty()||!condition.viewId.isEmpty()
-                ||!"政府补贴至高减10%".equals(condition.text)||condition.top<scroll.bottom)
+        NativeAppEvidence.Node condition=serviceOffer?null:retained.get("0/5");
+        if(!serviceOffer&&(!detailRole(frame,raw,condition,TEXT,0,false,false)
+                ||!condition.description.isEmpty()||!condition.viewId.isEmpty()
+                ||!"政府补贴至高减10%".equals(condition.text)||condition.top<scroll.bottom))
             return page(frame,"product_detail_unverified","observed_detail_condition_required",null,null);
-        String[] footer={"加入购物车","立即购买"};
-        for(int i=0;i<footer.length;i++){
-            String path="0/"+(10+i);NativeAppEvidence.Node button=retained.get(path),label=retained.get(path+"/0");
-            if(!detailRole(frame,raw,button,VIEW,1,true,false)||!detailEmpty(button)
-                    ||!detailRole(frame,raw,label,TEXT,0,false,false)||!label.within(button)
-                    ||!footer[i].equals(label.text)||!label.description.isEmpty()||!label.viewId.isEmpty()
-                    ||!footer[i].equals(button.label)||button.top<condition.bottom)
-                return page(frame,"product_detail_unverified","single_detail_footer_required",null,null);
-        }
-        // These complete, clipped offscreen roles identify this observed
-        // layout only. They supply no selected SKU, quantity, stock, price,
-        // navigation target, or action authority. Keep every raw row.
-        if(!tradeInHiddenRoles(raw,scroll))
+        NativeAppEvidence.Node cart=detailFooterControl(frame,raw,"加入购物车",scroll);
+        NativeAppEvidence.Node buy=detailFooterControl(frame,raw,"立即购买",scroll);
+        if(cart==null||buy==null||cart==buy||cart.right>buy.left
+                ||(condition!=null&&(cart.top<condition.bottom||buy.top<condition.bottom)))
+            return page(frame,"product_detail_unverified","single_detail_footer_required",null,null);
+        // Only the observed service offer may have these three marketing rows
+        // clipped visibly at the viewport edge. The activity and SKU rows stay
+        // closed and hidden; no new visible target or business fact is made.
+        if(!tradeInHiddenRoles(frame,raw,retained,scroll,serviceOffer))
             return page(frame,"product_detail_unverified","closed_hidden_trade_in_and_installment_roles_required",null,null);
         int descriptions=0;
         for(Map.Entry<String,Map<?,?>> entry:raw.entrySet()){
@@ -553,7 +695,8 @@ final class NativeXiaomiProductPage {
         List<Map<String,Object>> sources=new ArrayList<Map<String,Object>>();
         sources.add(model.fact("text"));sources.add(price.fact("description"));sources.add(mirror.fact("description"));
         List<Map<String,Object>> conditions=new ArrayList<Map<String,Object>>(promotions(frame));
-        conditions.add(subsidyText.fact("text"));conditions.add(government.fact("text"));conditions.add(condition.fact("text"));
+        conditions.add(subsidyText.fact("text"));conditions.add(offerLine.fact("text"));
+        if(condition!=null)conditions.add(condition.fact("text"));
         Map<String,Object> membership=map();
         membership.put("shape","sealed_native_ax_scroll_trade_in_detail_mirrored_price_v1");
         membership.put("sealed_receipt_sha256",sealedProductReceiptSha(frame));
@@ -572,6 +715,8 @@ final class NativeXiaomiProductPage {
         membership.put("ignored_hidden_installment_group",java.util.Arrays.asList(
                 raw.get("0/0/18"),raw.get("0/0/18/0"),raw.get("0/0/18/1"),raw.get("0/0/18/2")));
         membership.put("hidden_installment_used_as_amount",false);
+        membership.put("trade_in_offer_variant",serviceOffer?"home_service_offer":"government_subsidy_offer");
+        membership.put("subsidy_controls_offered",false);
         membership.put("offscreen_selected_sku_or_quantity_used",false);
         membership.put("offscreen_sku_or_address_used",false);membership.put("creates_node_reference",false);membership.put("grants_action_authority",false);
         try{
@@ -614,16 +759,17 @@ final class NativeXiaomiProductPage {
         return frame!=null&&sealedDetailCensus(frame)!=null;
     }
 
-    /** Complete observed offscreen groups. Their clipped bounds deliberately
-     * cannot be used as visible targets; no NodeRef or fact is manufactured. */
-    private static boolean tradeInHiddenRoles(Map<String,Map<?,?>> raw,NativeAppEvidence.Node scroll){
+    /** Complete observed groups. Hidden activity/selection rows and clipped
+     * service-offer marketing stay read-only; this creates no NodeRef. */
+    private static boolean tradeInHiddenRoles(NativeAppEvidence.Frame frame,Map<String,Map<?,?>> raw,
+            Map<String,NativeAppEvidence.Node> retained,NativeAppEvidence.Node scroll,boolean serviceOffer){
         String block="0/0";
         String[] labels={"一站式换新，省心更贴心","享上门服务","以旧换新更超值"};
         for(int i=0;i<labels.length;i++)
-            if(!tradeInHiddenRole(raw.get(block+"/"+(14+i)),scroll,TEXT,0,false,labels[i]))return false;
+            if(!tradeInClippedRole(frame,raw,retained,block+"/"+(14+i),scroll,TEXT,0,false,labels[i],serviceOffer&&i==0))return false;
         Map<?,?> exchange=raw.get(block+"/17"),exchangeText=raw.get(block+"/17/0");
-        if(!tradeInHiddenRole(exchange,scroll,VIEW,1,true,"")
-                ||!tradeInHiddenRole(exchangeText,scroll,TEXT,0,false,"立即换新")
+        if(!tradeInClippedRole(frame,raw,retained,block+"/17",scroll,VIEW,1,true,"",serviceOffer)
+                ||!tradeInClippedRole(frame,raw,retained,block+"/17/0",scroll,TEXT,0,false,"立即换新",serviceOffer)
                 ||!tradeInHiddenInside(exchangeText,exchange))return false;
         Map<?,?> activity=raw.get(block+"/18");
         if(!tradeInHiddenRole(activity,scroll,VIEW,3,true,""))return false;
@@ -644,6 +790,19 @@ final class NativeXiaomiProductPage {
                 ||!tradeInHiddenRole(quantityText,scroll,TEXT,0,false," X1")
                 ||!tradeInHiddenInside(selectedText,selected)||!tradeInHiddenInside(quantityText,selected))return false;
         return sealedCoordinate(sealedBounds(selectedText),2)<=sealedCoordinate(sealedBounds(quantityText),0);
+    }
+    /** A visible case must be an original retained row, sealed against the
+     * full census, and clipped exactly at this scroll viewport edge. */
+    private static boolean tradeInClippedRole(NativeAppEvidence.Frame frame,Map<String,Map<?,?>> raw,
+            Map<String,NativeAppEvidence.Node> retained,String path,NativeAppEvidence.Node scroll,
+            String type,int children,boolean clickable,String text,boolean allowVisible){
+        Map<?,?> row=raw.get(path);
+        if(!allowVisible||row==null||!Boolean.TRUE.equals(row.get("visible")))
+            return tradeInHiddenRole(row,scroll,type,children,clickable,text);
+        NativeAppEvidence.Node node=retained.get(path);
+        return detailRole(frame,raw,node,type,children,clickable,false)&&node.within(scroll)
+                &&text.equals(node.text)&&node.description.isEmpty()&&node.viewId.isEmpty()
+                &&node.top<scroll.bottom&&node.bottom==scroll.bottom;
     }
     private static boolean tradeInHiddenRole(Map<?,?> row,NativeAppEvidence.Node scroll,
             String type,int children,boolean clickable,String text){
@@ -967,7 +1126,8 @@ final class NativeXiaomiProductPage {
         if(row==null||!Boolean.TRUE.equals(row.get("visible"))||!(row.get("label") instanceof String))return false;
         return n.path.equals(row.get("path"))&&n.packageName.equals(row.get("package"))
                 &&n.className.equals(row.get("class"))&&n.viewId.equals(row.get("view_id"))
-                &&n.text.equals(row.get("text"))&&n.description.equals(row.get("description"))
+                &&sealedRetainedTextMatches(frame,n.text,row.get("text"))
+                &&sealedRetainedTextMatches(frame,n.description,row.get("description"))
                 &&n.parentClass.equals(row.get("parent_class"))&&sealedFullReferenceMatches(n,row)
                 &&n.label.equals(ObservedTargetLabels.project((String)row.get("label")))
                 &&sealedBox(row,n.left,n.top,n.right,n.bottom)&&sealedInteger(row,"window_id",frame.windowId)
@@ -976,6 +1136,18 @@ final class NativeXiaomiProductPage {
                 &&Boolean.valueOf(n.scrollable).equals(row.get("scrollable"))&&n.selected!=null&&n.checkable!=null&&n.checked!=null
                 &&n.selected.equals(row.get("selected"))&&n.checkable.equals(row.get("checkable"))&&n.checked.equals(row.get("checked"))
                 &&ObservedScrollActions.observed(n.scrollDirections).fingerprintInput().equals(row.get("scroll_actions"));
+    }
+    /** Ordinary AX retains a 96 UTF-16-unit text projection while its sealed
+     * census keeps the complete bounded original. Compare the existing producer
+     * projection exactly; never replace raw text, synthesize a reference, or
+     * claim that a clipped string is the complete value. Pixel/other kinds keep
+     * their original equality rule. Full reference/tree/label checks remain. */
+    private static boolean sealedRetainedTextMatches(NativeAppEvidence.Frame frame,String projected,Object raw){
+        if(!(raw instanceof String))return false;
+        if(frame.capture!=null&&ObservationCaptureEvidence.NATIVE_AX.equals(frame.captureKind)
+                &&ObservationCaptureEvidence.NATIVE_AX.equals(frame.capture.kind))
+            return projected.equals(PixelNativeCensusEvidence.retainedValue((String)raw,96));
+        return projected.equals(raw);
     }
     /** Frame carries the original appTreeSignature. The raw census carries
      * SHA256(NodeRef.signature), after the existing scroll and IME bindings.
@@ -990,38 +1162,25 @@ final class NativeXiaomiProductPage {
                         .equals(row.get("ref_signature_sha256"));
     }
     private static boolean sealedPassive(Map<?,?> row,String type,boolean clickable,boolean scrollable){
-        return row!=null&&type.equals(row.get("class"))&&Boolean.TRUE.equals(row.get("visible"))
-                &&Boolean.TRUE.equals(row.get("enabled"))&&Boolean.FALSE.equals(row.get("password"))
-                &&Boolean.FALSE.equals(row.get("editable"))&&Boolean.FALSE.equals(row.get("focused"))
-                &&Boolean.FALSE.equals(row.get("selected"))&&Boolean.FALSE.equals(row.get("checkable"))
-                &&Boolean.FALSE.equals(row.get("checked"))&&Boolean.valueOf(clickable).equals(row.get("clickable"))
-                &&Boolean.valueOf(clickable).equals(row.get("action_click"))&&Boolean.valueOf(scrollable).equals(row.get("scrollable"))
-                &&(scrollable||ObservedScrollActions.observed(Collections.<String>emptySet()).fingerprintInput().equals(row.get("scroll_actions")));
+        return XiaomiSearchCardFacts.sealedPassive(row,type,clickable,scrollable);
     }
     private static boolean sealedInteger(Map<?,?> row,String key,long value){
-        if(row==null)return false;Object actual=row.get(key);
-        return (actual instanceof Integer||actual instanceof Long)&&((Number)actual).longValue()==value;
+        return XiaomiSearchCardFacts.sealedInteger(row,key,value);
     }
     private static boolean sealedIntegerAtLeast(Map<?,?> row,String key,long value){
-        Object actual=row.get(key);return (actual instanceof Integer||actual instanceof Long)&&((Number)actual).longValue()>=value;
+        return XiaomiSearchCardFacts.sealedIntegerAtLeast(row,key,value);
     }
     private static List<?> sealedBounds(Map<?,?> row){
-        if(row==null||!(row.get("bounds") instanceof List))return null;List<?> b=(List<?>)row.get("bounds");
-        if(b.size()!=4)return null;
-        for(Object value:b)if(!(value instanceof Integer||value instanceof Long)
-                ||((Number)value).longValue()<Integer.MIN_VALUE||((Number)value).longValue()>Integer.MAX_VALUE)return null;
-        return b;
+        return XiaomiSearchCardFacts.sealedBounds(row);
     }
-    private static int sealedCoordinate(List<?> b,int i){return ((Number)b.get(i)).intValue();}
+    private static int sealedCoordinate(List<?> b,int i){
+        return XiaomiSearchCardFacts.sealedCoordinate(b,i);
+    }
     private static boolean sealedBox(Map<?,?> row,int l,int t,int r,int b){
-        List<?> actual=sealedBounds(row);return actual!=null&&sealedCoordinate(actual,0)==l&&sealedCoordinate(actual,1)==t
-                &&sealedCoordinate(actual,2)==r&&sealedCoordinate(actual,3)==b;
+        return XiaomiSearchCardFacts.sealedBox(row,l,t,r,b);
     }
     private static boolean sealedInside(Map<?,?> row,Map<?,?> parent){
-        List<?> a=sealedBounds(row),b=sealedBounds(parent);
-        return a!=null&&b!=null&&sealedCoordinate(a,2)>sealedCoordinate(a,0)&&sealedCoordinate(a,3)>sealedCoordinate(a,1)
-                &&sealedCoordinate(a,0)>=sealedCoordinate(b,0)&&sealedCoordinate(a,1)>=sealedCoordinate(b,1)
-                &&sealedCoordinate(a,2)<=sealedCoordinate(b,2)&&sealedCoordinate(a,3)<=sealedCoordinate(b,3);
+        return XiaomiSearchCardFacts.sealedInside(row,parent);
     }
 
 

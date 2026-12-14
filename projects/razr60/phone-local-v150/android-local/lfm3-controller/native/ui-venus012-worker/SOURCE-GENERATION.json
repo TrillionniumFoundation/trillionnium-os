@@ -1,8 +1,8 @@
 {
   "schema": "hepta.ui-venus.app-native-source.v1",
   "upstream_worker_sha256": "07cd434bea9d1214acef499a69ed204ecef879a6ac05c82f24d062160e2efb3e",
-  "worker_source_sha256": "767fd5c1f4ae3beba8ea22cc86d3de4923cefede6b29eab5993ebe4d001b8229",
-  "wrapper_source_sha256": "d175b07f001ebc006f50041b0c6eab3aeae31400a7ab21ec78174d880a125941",
+  "worker_source_sha256": "550ab5eb8df85338d6e21d65be8d3450eed185280f7ce1c3b6909f1e557324d9",
+  "wrapper_source_sha256": "0e294e4379dea8c5fb3130fd024c0c80104c504d06bc873f9f7163d270409184",
   "files": [
     {
       "path": "native/app-entry-guard.h",
@@ -27,7 +27,7 @@
     {
       "path": "native/probe-worker.c",
       "bytes": 3880,
-      "sha256": "d175b07f001ebc006f50041b0c6eab3aeae31400a7ab21ec78174d880a125941"
+      "sha256": "0e294e4379dea8c5fb3130fd024c0c80104c504d06bc873f9f7163d270409184"
     },
     {
       "path": "native/publish-appuid.inc",
@@ -41,8 +41,8 @@
     },
     {
       "path": "native/vendor/geniex.h",
-      "bytes": 47851,
-      "sha256": "0e773cf1e8318e68b8de6c8af75dc6a72a529397d61514617d91c796ba4dd9af"
+      "bytes": 48946,
+      "sha256": "4c951a01d0a28c4e45a772dcced72780333342ac4bcd08353945bc4091055b4a"
     },
     {
       "path": "native/vendor/llama/LICENSE",
@@ -51,8 +51,8 @@
     },
     {
       "path": "native/vendor/llama/PIN.json",
-      "bytes": 1406,
-      "sha256": "757c9e30334606eb117b91d14e166ccf9ac3d46ef5fc95d6bfe860e5820af71f"
+      "bytes": 2849,
+      "sha256": "3c04f5e8258d3f7cfd64cc046a710f77aac888e38cbc965b0c1242366cb36e49"
     },
     {
       "path": "native/vendor/llama/ggml-alloc.h",
@@ -61,8 +61,8 @@
     },
     {
       "path": "native/vendor/llama/ggml-backend.h",
-      "bytes": 29047,
-      "sha256": "34464da4b46314c710cd634626578c6f2a6811431d41eddaf5e8aa77082fea2a"
+      "bytes": 29832,
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
     },
     {
       "path": "native/vendor/llama/ggml-cpu.h",
@@ -76,18 +76,18 @@
     },
     {
       "path": "native/vendor/llama/ggml.h",
-      "bytes": 119446,
-      "sha256": "c9400b4ea60067c690fa08fcdf365e0b2b747bd815db84d26c562eda8e99ba25"
+      "bytes": 113529,
+      "sha256": "9f635d412b7dcff8382b85ed63a155fc08b991e16c5dbfc7ee222ba19f047796"
     },
     {
       "path": "native/vendor/llama/gguf.h",
-      "bytes": 11355,
-      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
+      "bytes": 11428,
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
     },
     {
       "path": "native/vendor/llama/llama.h",
-      "bytes": 91177,
-      "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
+      "bytes": 91980,
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
     },
     {
       "path": "native/venus-runtime.inc",
@@ -97,7 +97,7 @@
     {
       "path": "native/worker-venus.c",
       "bytes": 31676,
-      "sha256": "767fd5c1f4ae3beba8ea22cc86d3de4923cefede6b29eab5993ebe4d001b8229"
+      "sha256": "550ab5eb8df85338d6e21d65be8d3450eed185280f7ce1c3b6909f1e557324d9"
     }
   ],
   "model": {
@@ -128,8 +128,8 @@
   "compiled": false,
   "ordinary_app_qualified": false,
   "entry_guard_sha256": "f9d8d6d4cc29257990c9a1d85dda5550157a473511f199683d63b7aa45f24bf5",
-  "sdk_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
-  "llama_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "sdk_source_commit": "04825a3613e3e7277bcc7e18036bf63621df0ef1",
+  "llama_source_commit": "ee4671584cbb7da8a281e7ee846c61083fb63f58",
   "shell_source_generation_sha256": "ffee82c294c5859019ab0229d6df768d4ac17cd9549f8ea97228c51e6301f65f",
   "original_core_byte_unchanged": false,
   "original_shell_candidate_modified": false,
@@ -143,8 +143,8 @@
   "execution_identity_policy": "actual UID/EUID equals explicit expected App UID >=10000; direct named App parent; no shell fallback",
   "profile": "ui-venus2-9b-q4_0-f16-mmproj",
   "variant": "q4_0-model-contract-only",
-  "only_model_identity_literals_changed": true,
-  "runtime_core_source_sha256": "28c7209d50b4a13e03b22d65afad92defbb0761aaac6e93c39170ea7d13ac396",
+  "only_model_identity_literals_changed": false,
+  "runtime_core_source_sha256": "dded2523de145685c171fd3dfe56c9a2e101c00beff6e6c8d7560eb6977a46a9",
   "baseline_native_source_manifest_sha256": "62dc3be1929d7c99314ad596711966e12504463490eb080d1bb2675acadbedbc",
   "baseline_app_source_generation_sha256": "c84fd4e7d97f2657aaf3e16f1307ba032ca9dc6c03f0f5d5a4fa3659960a91d5",
   "baseline_native_members_verified": 38,

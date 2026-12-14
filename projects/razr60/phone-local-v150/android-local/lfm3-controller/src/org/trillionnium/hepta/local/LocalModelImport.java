@@ -19,6 +19,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 final class LocalModelImport implements AutoCloseable {
     interface Listener {void onLocalModelImportChanged();}
     interface InputSource {InputStream open(Uri uri)throws Exception;}
+    private interface SelectedSource {InputStream open()throws Exception;}
     private final LocalProbeApplication app;
     private final LocalModelEngine engine;
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -29,12 +30,12 @@ final class LocalModelImport implements AutoCloseable {
     private volatile boolean closed;
     private volatile String state="选择手机中的模型文件，导入后离线使用。";
     private static final class Request {
-        final LocalModelImportAsset asset;final Uri uri;
+        final LocalModelImportAsset asset;final SelectedSource input;
         final LocalModelEngine.SettingsReservation lease;
         final HeptaAccessibilityService service;
         final AtomicBoolean cancelled=new AtomicBoolean();
-        Request(LocalModelImportAsset asset,Uri uri,LocalModelEngine.SettingsReservation lease,HeptaAccessibilityService service){
-            this.asset=asset;this.uri=uri;this.lease=lease;this.service=service;
+        Request(LocalModelImportAsset asset,SelectedSource input,LocalModelEngine.SettingsReservation lease,HeptaAccessibilityService service){
+            this.asset=asset;this.input=input;this.lease=lease;this.service=service;
         }
     }
     LocalModelImport(LocalProbeApplication app,LocalModelEngine engine){
@@ -43,9 +44,13 @@ final class LocalModelImport implements AutoCloseable {
     /** Test seam controls only the read-only document source and serial executor. */
     LocalModelImport(LocalProbeApplication app,LocalModelEngine engine,InputSource source,ExecutorService worker){
         this.app=app;this.engine=engine;this.source=source;this.worker=worker;
+        String stagedProblem=null;
+        try{LocalModelStagedSource.prepare(app);}
+        catch(Exception failure){stagedProblem=HeptaAccessibilityService.message(failure);}
         try{if(LocalModelImportFile.pending(RuntimeConfigTransaction.contextFiles(app)))
             state="上次导入未完成。重新选择文件后会先清理本次导入的临时文件，已有模型会保留。";}
         catch(Exception unknown){state="上次导入记录需要核验；选择文件后会先检查，已有模型会保留。";}
+        if(stagedProblem!=null)state+="\n"+stagedProblem;
     }
     void bind(Listener value){listener.bind(value);publish();}
     void unbind(Listener value){listener.unbind(value);}
@@ -58,11 +63,20 @@ final class LocalModelImport implements AutoCloseable {
         if(closed||active!=null)throw new IllegalStateException("已有模型文件正在导入");
         if(uri==null||!"content".equals(uri.getScheme()))throw new IllegalArgumentException("请选择手机文件管理器中的文件");
         LocalModelImportAsset asset=LocalModelImportAsset.named(assetId);
+        startSelected(asset,()->source.open(uri));
+    }
+    void startStaged(String assetId)throws Exception{
+        mainOnly();
+        if(closed||active!=null)throw new IllegalStateException("已有模型文件正在导入");
+        LocalModelImportAsset asset=LocalModelStagedSource.named(assetId);
+        startSelected(asset,()->LocalModelStagedSource.open(app,asset));
+    }
+    private void startSelected(LocalModelImportAsset asset,SelectedSource input)throws Exception{
         HeptaAccessibilityService service=HeptaAccessibilityService.connected();
         app.requireModelImportIdle(service);
         LocalModelEngine.SettingsReservation lease=engine.reserveSettings(false);
         if(lease.previous.source==null){engine.finishSettings(lease,true);throw new IllegalStateException("请先修复本地模型配置，再导入文件");}
-        Request request=new Request(asset,uri,lease,service);active=request;
+        Request request=new Request(asset,input,lease,service);active=request;
         state="正在读取并核验 "+asset.label+"…";publish();
         try{worker.execute(()->perform(request));}
         catch(RuntimeException rejected){
@@ -109,7 +123,7 @@ final class LocalModelImport implements AutoCloseable {
             if(request.asset.bundle){
                 final long[] lastUpdate={0};
                 // The provider is closed before the reservation can be released.
-                try(InputStream input=source.open(request.uri)){
+                try(InputStream input=request.input.open()){
                     if(input==null)throw new IOException("无法读取所选模型包");
                     LocalModelImportBundle.copy(files,input,cancelled,(copied,total)->{
                         long now=SystemClock.elapsedRealtime();
@@ -131,7 +145,7 @@ final class LocalModelImport implements AutoCloseable {
                 stage=LocalModelImportFile.begin(files,request.asset.pin);
                 final long[] lastUpdate={0};
                 // Keep the same request/lease even if the provider never returns.
-                try(InputStream input=source.open(request.uri)){
+                try(InputStream input=request.input.open()){
                     if(input==null)throw new IOException("无法读取所选文件");
                     ModelImportStream.check(cancelled);
                     stage.copy(input,cancelled,(copied,total)->{

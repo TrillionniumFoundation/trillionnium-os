@@ -520,6 +520,13 @@ final class PublicPersonalNotesReader {
     }
     ProfileTaskPolicy.Snapshot global()throws Exception{check();ProfileTaskPolicy.Snapshot value=BackgroundTaskOrganizer.profileSnapshot(activities);check();return value;}
     PublicOwnGroupPhysicalFence.RecentCensus recents()throws Exception{
-        check();PublicOwnGroupPhysicalFence.RecentCensus value=PublicOwnGroupPhysicalFence.inspectRecents(BackgroundTaskOrganizer.profileRecents(deadline));check();return value;
+        check();long begin=SystemClock.elapsedRealtime(),fixed=Math.min(deadline.getAsLong(),begin+MAX_FRAME_MS);
+        LongSupplier bounded=()->Math.min(fixed,deadline.getAsLong());
+        ProfileTaskPolicy.Snapshot before=global();
+        String raw=BackgroundTaskOrganizer.profileRecents(bounded);
+        ProfileTaskPolicy.Snapshot after=global();
+        PublicOwnGroupPhysicalFence.RecentCensus value=PublicOwnGroupPhysicalFence.inspectHistoryCandidates(raw);
+        value.requireHistoryCandidatesDetached(before.allIds);value.requireHistoryCandidatesDetached(after.allIds);
+        check();need(SystemClock.elapsedRealtime()<bounded.getAsLong(),"NOTES_RECENTS_READ_DEADLINE");return value;
     }
 }

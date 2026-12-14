@@ -97,7 +97,8 @@ final class ProfilePermissionUiSession {
                 .put("owner_visible_choice_registered",work.ownerChoice!=null)
                 .put("deadline_elapsed_ms",work.deadline).put("business_model_used",false)
                 .put("permission_grant_supported",false).put("automatic_retry",false)
-                .put("visible_pixels_verified",false).put("ordinary_ui_state_published",work.preview!=null);}
+                .put("visible_pixels_verified",false).put("ordinary_ui_state_published",work.preview!=null)
+                .put("initial_window_coordination",work.initialWindowCoordination==null?JSONObject.NULL:new JSONObject(work.initialWindowCoordination));}
         catch(org.json.JSONException impossible){throw new IllegalStateException(impossible);}
     }
     private void notifyUi(){
@@ -151,8 +152,51 @@ final class ProfilePermissionUiSession {
         try{work.await();}
         finally{if(!work.done)retire(taskId,"controller_wait_abandoned");}
     }
+
+    /** Only read-only callbacks are available during the initial unpublished
+     * window convergence. No preview, owner choice or input can be retried here. */
+    private interface InitialWindowRead {
+        void requireInitialWindowRead()throws Exception;
+        ProfilePermissionInitialization.Snapshot observe()throws Exception;
+        void acceptTargetOnlyWindow(ProfilePermissionAndroidAdapter.TargetOnlyWindowCensus missing)throws Exception;
+        void waitBriefly()throws Exception;
+        String readyOrPermission()throws Exception;
+        String confirmReady()throws Exception;
+        void initialWindowReadOutcome(String outcome,Throwable failure);
+    }
+    private static ProfilePermissionInitialization.Snapshot firstPendingWindow(InitialWindowRead read)throws Exception{
+        try{
+            for(;;){
+                read.requireInitialWindowRead();
+                try{
+                    ProfilePermissionInitialization.Snapshot first=read.observe();
+                    if(first==null)throw new IllegalStateException("complete initial permission snapshot missing");
+                    read.initialWindowReadOutcome("permission_window_observed",null);
+                    return first;
+                }catch(ProfilePermissionAndroidAdapter.TargetOnlyWindowCensus missing){
+                    read.acceptTargetOnlyWindow(missing);
+                    // This is window publication convergence under the original
+                    // Work deadline. Absence never supplies APP_READY or COMPLETE.
+                    for(;;){
+                        read.waitBriefly();read.requireInitialWindowRead();
+                        String current=read.readyOrPermission();
+                        if("PERMISSION_PENDING".equals(current))break;
+                        if(!"APP_READY".equals(current))throw new IllegalStateException("unrecognized initial preparation state");
+                        String confirmation=read.confirmReady();
+                        if("COMPLETE".equals(confirmation)){
+                            read.initialWindowReadOutcome("app_readiness_confirmed",null);return null;
+                        }
+                        if(!"WAITING".equals(confirmation)&&!"PERMISSION_PENDING".equals(confirmation))
+                            throw new IllegalStateException("unrecognized initial readiness confirmation");
+                    }
+                }
+            }
+        }catch(Exception failure){read.initialWindowReadOutcome("refused",failure);throw failure;}
+        catch(Error failure){read.initialWindowReadOutcome("refused",failure);throw failure;}
+    }
+
     private static final class Work implements Runnable,ProfilePermissionInitialization.Platform,
-            ProfilePermissionInitialization.Journal,ProfilePermissionInitialization.StatePublisher,ProfilePermissionAndroidAdapter.Guard {
+            ProfilePermissionInitialization.Journal,ProfilePermissionInitialization.StatePublisher,ProfilePermissionAndroidAdapter.Guard,InitialWindowRead {
         final ProfilePermissionUiSession owner;
         final String taskId;
         final NativeAppGoal goal;
@@ -171,6 +215,9 @@ final class ProfilePermissionUiSession {
         ProfilePermissionAndroidAdapter adapter;
         Throwable failure;
         volatile boolean attemptReserved,attemptCompleted;
+        private int initialTargetOnlyReads;
+        private Map<String,Object> firstTargetOnlyRead,lastTargetOnlyRead;
+        private volatile Map<String,Object> initialWindowCoordination;
         Work(ProfilePermissionUiSession owner,String taskId,NativeAppGoal goal,TaskAuthorization.Gate authorization,
                 QualificationScopeConfig.Bound scope,BackgroundSession background,File evidence,
                 HeptaAccessibilityService.Cancellation cancellation,long deadline){
@@ -188,6 +235,34 @@ final class ProfilePermissionUiSession {
         public void authority()throws Exception{
             check();owner.service.requirePermissionInitializationCurrent(taskId,scope,authorization,background,cancellation,deadline);check();
         }
+
+        public void requireInitialWindowRead()throws Exception{
+            if(preview!=null||publicationSha!=null||publicationAt!=-1||waitingForOwner||ownerDenyRequested||ownerChoice!=null
+                    ||attemptReserved||attemptCompleted)
+                throw new IllegalStateException("permission window coordination is only before the first preview and input");
+            check();
+            if(ACTIVE.get()!=this||adapter==null)throw new IllegalStateException("initial permission worker changed");
+        }
+        public void acceptTargetOnlyWindow(ProfilePermissionAndroidAdapter.TargetOnlyWindowCensus missing)throws Exception{
+            requireInitialWindowRead();missing.consume(adapter,deadline,now());check();
+            Map<String,Object> facts=missing.evidence();
+            if(initialTargetOnlyReads==0)firstTargetOnlyRead=facts;
+            lastTargetOnlyRead=facts;initialTargetOnlyReads++;
+            initialWindowReadOutcome("waiting_for_authenticated_state",null);
+        }
+        public void initialWindowReadOutcome(String outcome,Throwable failure){
+            if(initialTargetOnlyReads==0)return;
+            Map<String,Object> e=new java.util.LinkedHashMap<String,Object>();
+            e.put("schema","hepta.permission-initial-window-coordination.v1");
+            e.put("original_deadline_elapsed_ms",deadline);e.put("target_only_complete_reads",initialTargetOnlyReads);
+            e.put("first_target_only_read",firstTargetOnlyRead);e.put("last_target_only_read",lastTargetOnlyRead);
+            e.put("outcome",outcome);e.put("failure_class",failure==null?null:failure.getClass().getName());
+            e.put("failure_message",failure==null?null:failure.getMessage());
+            e.put("before_preview_only",true);e.put("effect_replayed",false);
+            e.put("absence_grants_readiness",false);e.put("serialized_evidence_is_authority",false);
+            initialWindowCoordination=Collections.unmodifiableMap(e);
+        }
+
         public ProfilePermissionInitialization.Snapshot observe()throws Exception{check();return adapter.observe();}
         public boolean clickOrdinaryDeny(ProfilePermissionInitialization.Dispatch dispatch)throws Exception{check();return adapter.clickOrdinaryDeny(dispatch);}
         private String write(String leaf,Map<String,Object> value)throws Exception{
@@ -219,11 +294,11 @@ final class ProfilePermissionUiSession {
             write("profile-permission-deny-result.json",result);attemptCompleted=true;
         }
         private String state()throws Exception{authority();String state=background.readPreparation(cancellation,deadline);check();return state;}
-        private void waitBriefly()throws Exception{synchronized(choice){check();choice.wait(Math.min(100,Math.max(1,deadline-now())));}check();}
-        private String readyOrPermission()throws Exception{
+        public void waitBriefly()throws Exception{synchronized(choice){check();choice.wait(Math.min(100,Math.max(1,deadline-now())));}check();}
+        public String readyOrPermission()throws Exception{
             for(;;){String state=state();if(!"WAITING".equals(state))return state;waitBriefly();}
         }
-        private String confirmReady()throws Exception{
+        public String confirmReady()throws Exception{
             String current=state();
             if(!"APP_READY".equals(current))return current;
             authority();String result=background.confirmPermissionPreparation(cancellation,deadline);check();return result;
@@ -248,7 +323,8 @@ final class ProfilePermissionUiSession {
                     if("APP_READY".equals(initial)){requireComplete();return;}
                 }
                 if(!"PERMISSION_PENDING".equals(initial))throw new IllegalStateException("unrecognized permission preparation state");
-                ProfilePermissionInitialization.Snapshot first=observe();
+                ProfilePermissionInitialization.Snapshot first=firstPendingWindow(this);
+                if(first==null)return; // Only authenticated prepare_done COMPLETE can return null.
                 ProfilePermissionInitialization.Session session=new ProfilePermissionInitialization.Session(goal,background.ownerSha256,
                         first.identity,first.physicalIdentities,now(),deadline,new ProfilePermissionInitialization.ReadProvenance(){
                     public void require(PermissionWindowObservation observation,long now)throws Exception{

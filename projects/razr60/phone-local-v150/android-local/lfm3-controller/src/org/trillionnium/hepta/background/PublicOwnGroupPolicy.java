@@ -33,7 +33,7 @@ public final class PublicOwnGroupPolicy {
         public final int appUid,targetUserId,bootCount;
         public final long createdElapsedMs,expiresElapsedMs;
         private final byte[] canonical;
-        public Scope(String task,String owner,String generation,int appUid,ProfileTarget target,
+        public Scope(String task,String owner,String generation,int appUid,ProfileInstallation target,
                 long created,long expires,int boot){
             this(task,owner,generation,appUid,target==null?"":target.sha256,target==null?0:target.profile.userId,created,expires,boot);
         }
@@ -61,7 +61,7 @@ public final class PublicOwnGroupPolicy {
             need(in.read()==-1,"PUBLIC_SCOPE_TRAILING_DATA");Scope value=new Scope(task,owner,generation,uid,target,user,created,expires,boot);
             need(value.wire().equals(wire),"PUBLIC_SCOPE_NONCANONICAL");return value;
         }catch(IOException invalid){throw new IllegalArgumentException("PUBLIC_SCOPE_TRUNCATED",invalid);}}
-        public void requireConfig(int uid,String generation,long expires,ProfileTarget target){
+        public void requireConfig(int uid,String generation,long expires,ProfileInstallation target){
             need(appUid==uid&&this.generation.equals(generation)&&expiresElapsedMs==expires
                     &&targetUserId==(target==null?0:target.profile.userId)
                     &&targetSha256.equals(target==null?"":target.sha256),"PUBLIC_SCOPE_CONFIG_MISMATCH");

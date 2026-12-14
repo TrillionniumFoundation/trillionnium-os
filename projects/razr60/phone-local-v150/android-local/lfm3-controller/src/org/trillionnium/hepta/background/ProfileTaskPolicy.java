@@ -22,6 +22,39 @@ public final class ProfileTaskPolicy {
         public Refusal(String code){super(code);this.code=code;}
     }
     public static void need(boolean value,String code)throws Refusal {if(!value)throw new Refusal(code);}
+    /** A single observational monitor tick. It cannot borrow the completed
+     * startup budget or refresh its deadline while reading a full census.
+     * The previous successful check, current authenticated request (if any),
+     * and absolute lease all remain upper bounds. No mutation authority. */
+    static final class MonitorRead {
+        final long started,previousCheck,leaseDeadline,requestAtStart,deadline;
+        private final Thread thread;
+        MonitorRead(long now,long previous,long lease,long request,boolean frameworkReady)throws Refusal{
+            need(frameworkReady,"PROFILE_MONITOR_NOT_READY");
+            need(now>=0&&previous>=0&&now>=previous&&previous<=Long.MAX_VALUE-1500
+                    &&lease>0&&request>=0,"PROFILE_MONITOR_CLOCK_INVALID");
+            started=now;previousCheck=previous;leaseDeadline=lease;requestAtStart=request;
+            deadline=Math.min(lease,Math.min(previous+1500,request==0?Long.MAX_VALUE:request));
+            thread=Thread.currentThread();
+            requireFresh(now,lease,request,false);
+        }
+        long deadline(){return deadline;}
+        void requireFresh(long now,long lease,long request,boolean retired)throws Refusal{
+            need(Thread.currentThread()==thread,"PROFILE_MONITOR_THREAD_CHANGED");
+            need(lease==leaseDeadline&&!retired,"PROFILE_MONITOR_LIFETIME_CHANGED");
+            need(now>=started&&now<deadline&&request>=0&&(request==0||now<request),
+                    "PROFILE_MONITOR_READ_DEADLINE");
+        }
+        Map<String,Object> evidence(){
+            Map<String,Object> row=new LinkedHashMap<String,Object>();
+            row.put("schema","hepta.profile-policy-monitor-read.v1");
+            row.put("started_elapsed_ms",started);row.put("previous_check_elapsed_ms",previousCheck);
+            row.put("fixed_deadline_elapsed_ms",deadline);row.put("lease_deadline_elapsed_ms",leaseDeadline);
+            row.put("authenticated_request_deadline_at_start",requestAtStart);
+            row.put("deadline_refreshed",false);row.put("grants_action_or_cleanup_authority",false);
+            return Collections.unmodifiableMap(row);
+        }
+    }
     /** Actual framework fields. Child users must never be copied from root.userId. */
     public static final class Root {
         public final int id,display,user,activities;
@@ -50,6 +83,12 @@ public final class ProfileTaskPolicy {
                 childBounds[i]=b.clone();
             }
         }
+        boolean sameObservation(Root other){
+            return other!=null&&id==other.id&&display==other.display&&user==other.user&&activities==other.activities&&visible==other.visible
+                    &&java.util.Objects.equals(base,other.base)&&java.util.Objects.equals(top,other.top)
+                    &&java.util.Arrays.equals(childIds,other.childIds)&&java.util.Arrays.equals(childUsers,other.childUsers)
+                    &&java.util.Arrays.equals(childNames,other.childNames)&&java.util.Arrays.deepEquals(childBounds,other.childBounds);
+        }
     }
     public static final class Leaf {
         public final int id,parent,display,user;
@@ -57,29 +96,83 @@ public final class ProfileTaskPolicy {
         Leaf(Root root,int index){id=root.childIds[index];parent=root.id;display=root.display;
             user=root.childUsers[index];name=root.childNames[index];}
     }
+    interface PhysicalActivityReader {String read(long deadline)throws Exception;}
     public static final class Snapshot {
         public final List<Root> roots;
         public final Map<Integer,Leaf> leaves;
         public final Set<Integer> allIds;
         private final ProfileTargetForeground.Scope foreground;
+        private final PhysicalActivityReader physicalActivityReader;
+        private final ProfileTaskAffinity launchAffinity;
+        private final PublicRetiredForeignObservation.Read retainedForeign;
+        private final PublicRetiredForeignObservation.Source retainedReader;
         private Snapshot(Snapshot source,ProfileTargetForeground.Scope scope){
             roots=source.roots;leaves=source.leaves;allIds=source.allIds;foreground=scope;
+            physicalActivityReader=source.physicalActivityReader;launchAffinity=source.launchAffinity;retainedForeign=source.retainedForeign;retainedReader=source.retainedReader;
+        }
+        private Snapshot(Snapshot source,PhysicalActivityReader reader){
+            roots=source.roots;leaves=source.leaves;allIds=source.allIds;foreground=source.foreground;physicalActivityReader=reader;launchAffinity=source.launchAffinity;retainedForeign=source.retainedForeign;retainedReader=source.retainedReader;
+        }
+        private Snapshot(Snapshot source,ProfileTaskAffinity affinity){
+            roots=source.roots;leaves=source.leaves;allIds=source.allIds;foreground=source.foreground;
+            physicalActivityReader=source.physicalActivityReader;launchAffinity=affinity;retainedForeign=source.retainedForeign;retainedReader=source.retainedReader;
+        }
+        private Snapshot(Snapshot source,PublicRetiredForeignObservation.Read retained){
+            roots=source.roots;leaves=source.leaves;allIds=source.allIds;foreground=source.foreground;
+            physicalActivityReader=source.physicalActivityReader;launchAffinity=source.launchAffinity;retainedForeign=retained;retainedReader=source.retainedReader;
+        }
+        private Snapshot(Snapshot source,PublicRetiredForeignObservation.Source reader){
+            roots=source.roots;leaves=source.leaves;allIds=source.allIds;foreground=source.foreground;
+            physicalActivityReader=source.physicalActivityReader;launchAffinity=source.launchAffinity;retainedForeign=source.retainedForeign;retainedReader=reader;
+        }
+        Snapshot withRetainedReader(PublicRetiredForeignObservation.Source reader)throws Refusal{
+            need(reader!=null&&retainedReader==null,"PROFILE_RETAINED_READER_BINDING");return new Snapshot(this,reader);
+        }
+        PublicRetiredForeignObservation.Read readRetained(PublicOwnGroupPhysicalFence.RecentCensus census,ProfileInstallation target,
+                long started,long deadline,java.util.function.LongSupplier clock,PublicRetiredForeignObservation.Parser parser)throws Exception{
+            return retainedReader==null?null:retainedReader.read(census,target,started,deadline,clock,parser);
+        }
+        boolean hasRetainedReader(){return retainedReader!=null;}
+        Snapshot withRetainedForeign(PublicRetiredForeignObservation.Read read)throws Exception{
+            need(read!=null,"PROFILE_RETAINED_READ_REQUIRED");read.requireSnapshot(this);return new Snapshot(this,read);
+        }
+        boolean foreignRetained(ProfileInstallation target,int task){return retainedForeign!=null&&retainedForeign.scoped(target,task);}
+        PublicRetiredForeignObservation.Read retainedForeignRead(){return retainedForeign;}
+        /** In-process current PM facts, separate from task fields and target wire. */
+        Snapshot withResolvedActivity(ProfileInstallation target,Activity actual)throws Refusal{
+            ProfileTaskAffinity value=ProfileTaskAffinity.current(target,actual);
+            need(launchAffinity==null||launchAffinity.same(value),"PROFILE_AFFINITY_SNAPSHOT_REBOUND");
+            return new Snapshot(this,value);
+        }
+        ProfileTaskAffinity launchAffinity(ProfileInstallation target){
+            if(launchAffinity!=null&&!launchAffinity.target.same(target))
+                throw new IllegalArgumentException("PROFILE_AFFINITY_SNAPSHOT_TARGET");
+            return launchAffinity;
+        }
+        Snapshot withPhysicalActivityReader(PhysicalActivityReader reader)throws Refusal{
+            need(reader!=null&&physicalActivityReader==null,"PROFILE_PHYSICAL_READER_BINDING");return new Snapshot(this,reader);
+        }
+        String readPhysicalActivities(long deadline)throws Exception{
+            need(physicalActivityReader!=null,"PROFILE_PHYSICAL_ACTIVITY_SOURCE_REQUIRED");return physicalActivityReader.read(deadline);
         }
         /** Explicit current public-target scope; legacy snapshots stay strict. */
-        public Snapshot forTargetPhysical(ProfileTarget target,String completeRecents)throws Exception{
+        public Snapshot forTargetPhysical(ProfileInstallation target,String completeRecents)throws Exception{
             need(foreground==null,"PROFILE_FOREGROUND_SCOPE_ALREADY_BOUND");
             return new Snapshot(this,ProfileTargetForeground.scope(this,target,completeRecents));
         }
         /** Recompute only the foreign-physical observation scope from this same
          * complete global tree and the current full census; old scopes are not
          * reused as a new current observation. Selected target IDs stay guarded. */
-        Snapshot forCurrentTargetPhysical(ProfileTarget target,PublicOwnGroupPhysicalFence.RecentCensus census)throws Exception{
+        Snapshot forCurrentTargetPhysical(ProfileInstallation target,PublicOwnGroupPhysicalFence.RecentCensus census)throws Exception{
             need(foreground==null||foreground.target.same(target),"PROFILE_FOREGROUND_SCOPE_CHANGED");
             return new Snapshot(this,ProfileTargetForeground.scope(this,target,census));
         }
-        boolean foreignPhysical(ProfileTarget target,int task){return foreground!=null&&foreground.exempts(target,task);}
+        boolean foreignPhysical(ProfileInstallation target,int task){return foreground!=null&&foreground.exempts(target,task);}
+        PublicOwnGroupPhysicalFence.RecentRecord foreignPhysicalRecord(ProfileInstallation target,int task){
+            return foreignPhysical(target,task)?foreground.record(task):null;
+        }
         public Snapshot(List<Root> input)throws Refusal{
-            foreground=null;
+            foreground=null;physicalActivityReader=null;launchAffinity=null;retainedForeign=null;retainedReader=null;
             need(input!=null&&!input.isEmpty()&&input.size()<=MAX_ROOTS,"PROFILE_GLOBAL_ROOT_QUERY_INCOMPLETE");
             List<Root> copy=new ArrayList<Root>();Map<Integer,Leaf> children=new LinkedHashMap<Integer,Leaf>();
             Set<Integer> rootIds=new HashSet<Integer>(),ids=new LinkedHashSet<Integer>();
@@ -111,19 +204,20 @@ public final class ProfileTaskPolicy {
             }
             return rows;
         }
-        public void requireDedicatedEmpty(ProfileTarget target)throws Refusal{
-            for(Root root:roots)need(root.user!=target.profile.userId||foreignPhysical(target,root.id),"PROFILE_ALREADY_HAS_ROOT_TASK");
-            for(Leaf leaf:leaves.values())need(leaf.user!=target.profile.userId||foreignPhysical(target,leaf.id),"PROFILE_ALREADY_HAS_LEAF_TASK");
+        public void requireDedicatedEmpty(ProfileInstallation target)throws Refusal{
+            for(Root root:roots)need(root.user!=target.profile.userId||foreignPhysical(target,root.id)||foreignRetained(target,root.id),"PROFILE_ALREADY_HAS_ROOT_TASK");
+            for(Leaf leaf:leaves.values())need(leaf.user!=target.profile.userId||foreignPhysical(target,leaf.id)||foreignRetained(target,leaf.id),"PROFILE_ALREADY_HAS_LEAF_TASK");
         }
-        public void requireOnlyOwned(ProfileTarget target,int display,int rootId,int leafId)throws Refusal{
+        public void requireOnlyOwned(ProfileInstallation target,int display,int rootId,int leafId)throws Refusal{
+            if(retainedForeign!=null)retainedForeign.outsideOwned(display,rootId,leafId);
             int onDisplay=0;
             for(Root root:roots){
                 if(root.display==display){onDisplay++;need(root.id==rootId,"PROFILE_FOREIGN_ROOT_ON_DISPLAY");}
-                need(root.user!=target.profile.userId||root.id==leafId||foreignPhysical(target,root.id),"PROFILE_FOREIGN_TARGET_ROOT");
+                need(root.user!=target.profile.userId||root.id==leafId||foreignPhysical(target,root.id)||foreignRetained(target,root.id),"PROFILE_FOREIGN_TARGET_ROOT");
             }
             need(onDisplay==1,"PROFILE_OWNED_ROOT_MISSING");
             for(Leaf leaf:leaves.values()){
-                if(leaf.user==target.profile.userId&&!foreignPhysical(target,leaf.id))
+                if(leaf.user==target.profile.userId&&!foreignPhysical(target,leaf.id)&&!foreignRetained(target,leaf.id))
                     need(leaf.id==leafId&&leaf.parent==rootId&&leaf.display==display,"PROFILE_FOREIGN_TARGET_LEAF");
                 if(leaf.display==display)
                     need((leafId>0&&leaf.id==leafId&&leaf.user==target.profile.userId&&leaf.parent==rootId)
@@ -132,14 +226,14 @@ public final class ProfileTaskPolicy {
             if(leafId>0){Leaf leaf=leaves.get(leafId);need(leaf!=null&&leaf.user==target.profile.userId
                     &&leaf.parent==rootId&&leaf.display==display,"PROFILE_OWNED_LEAF_MISSING");}
         }
-        public Map<Integer,Leaf> personalTargets(ProfileTarget target){
+        public Map<Integer,Leaf> personalTargets(ProfileInstallation target){
             Map<Integer,Leaf> result=new LinkedHashMap<Integer,Leaf>();
             for(Leaf leaf:leaves.values())if(leaf.user==0&&leaf.display==0&&inPackageName(leaf.name,target))result.put(leaf.id,leaf);
             for(Root root:roots)if(root.user==0&&root.display==0&&(inPackage(root.base,target)||inPackage(root.top,target)))
                 for(int id:root.childIds){Leaf leaf=leaves.get(id);if(leaf.user==0)result.put(id,leaf);}
             return Collections.unmodifiableMap(result);
         }
-        public Map<String,Object> personalAudit(ProfileTarget target,Map<Integer,Leaf> previous){
+        public Map<String,Object> personalAudit(ProfileInstallation target,Map<Integer,Leaf> previous){
             List<Integer> absent=new ArrayList<Integer>(),relocated=new ArrayList<Integer>(),added=new ArrayList<Integer>();
             for(Leaf old:previous.values()){
                 Leaf now=leaves.get(old.id);
@@ -243,10 +337,10 @@ public final class ProfileTaskPolicy {
             need(uid>=10000L&&uid<=Integer.MAX_VALUE,"PROFILE_RECENT_UID_INVALID");
             return (int)uid;
         }
-        public void requireDedicatedEmpty(ProfileTarget target)throws Refusal{
+        public void requireDedicatedEmpty(ProfileInstallation target)throws Refusal{
             for(Recent row:rows.values())need(row.user!=target.profile.userId,"PROFILE_ALREADY_HAS_RECENT_TASK");
         }
-        public void requireOnlyOwned(ProfileTarget target,int leafId)throws Refusal{
+        public void requireOnlyOwned(ProfileInstallation target,int leafId)throws Refusal{
             for(Recent row:rows.values())if(row.user==target.profile.userId)
                 need(row.id==leafId&&row.uid==target.fullUid,"PROFILE_FOREIGN_RECENT_TASK");
         }
@@ -264,12 +358,13 @@ public final class ProfileTaskPolicy {
             this.enabled=enabled;applicationEnabled=appEnabled;this.exported=exported;
             this.targetActivity=targetActivity;this.permission=permission;this.sourceDir=sourceDir;this.affinity=affinity;
         }
-        public void requireEligible(ProfileTarget target)throws Refusal{
+        public void requireEligible(ProfileInstallation target)throws Refusal{
             need(target!=null&&target.packageName.equals(packageName)&&target.component.equals(component)
                     &&uid==target.fullUid&&uid/100000==target.profile.userId,"PROFILE_LAUNCH_IDENTITY_MISMATCH");
             need(enabled&&applicationEnabled&&exported&&targetActivity==null&&(permission==null||permission.isEmpty())
                     &&sourceDir!=null&&sourceDir.startsWith("/")&&forbiddenMask!=0&&(flags&forbiddenMask)==0
-                    &&documentMode==0&&(launchMode==0||launchMode==2),"PROFILE_LAUNCH_CAPABILITY_UNAVAILABLE");
+                    &&documentMode==0&&(launchMode==0||launchMode==2
+                    ||target instanceof ExplicitProfileTarget&&launchMode==1),"PROFILE_LAUNCH_CAPABILITY_UNAVAILABLE");
         }
         public boolean same(Activity a){return a!=null&&uid==a.uid&&launchMode==a.launchMode&&documentMode==a.documentMode
                 &&flags==a.flags&&forbiddenMask==a.forbiddenMask&&enabled==a.enabled&&applicationEnabled==a.applicationEnabled
@@ -282,6 +377,6 @@ public final class ProfileTaskPolicy {
     }
     private static boolean validComponent(String s){return s==null||s.matches("[A-Za-z][A-Za-z0-9_.]*/[A-Za-z_.$][A-Za-z0-9_.$]*");}
     private static boolean validName(String s){return (validComponent(s)&&s!=null)||BrokerProtocol.packageName(s);}
-    private static boolean inPackageName(String s,ProfileTarget target){return target.packageName.equals(s)||inPackage(s,target);}
-    private static boolean inPackage(String s,ProfileTarget target){return s!=null&&s.startsWith(target.packageName+"/");}
+    private static boolean inPackageName(String s,ProfileInstallation target){return target.packageName.equals(s)||inPackage(s,target);}
+    private static boolean inPackage(String s,ProfileInstallation target){return s!=null&&s.startsWith(target.packageName+"/");}
 }

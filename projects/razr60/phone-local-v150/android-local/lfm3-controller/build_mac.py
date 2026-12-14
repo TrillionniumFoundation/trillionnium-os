@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Build Android artifacts with cached JDK/SDK/NDK on macOS or Linux; no downloads."""
+if __name__ == "__main__":
+    raise SystemExit("GenieX 0.13 comparison candidate: use tools/build_geniex013.py with its explicit frozen-input manifest; this preserved 216 release driver does not build or sign candidate217.")
+
 from pathlib import Path
 import hashlib, json, os, re, subprocess, sys, shutil, stat, struct, zipfile
 
@@ -36,8 +39,8 @@ calendar_ocr=verify_calendar_ocr_runtime(ROOT,required_path('LOCAL_OCR_ANDROID_R
 # Adding Mobi's independently built libc++ changes global locale/exception symbol
 # resolution during plugin dlopen (observed bad_cast in its IOS constructors).
 # Reuse the existing SDK runtime; the assembler still verifies both full runtimes.
-SDK_CPP_PIN = {'source_name':'llama_cpp/libggml-base.so','bytes':3578280,
-    'sha256':'cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a'}
+SDK_CPP_PIN = {'source_name':'llama_cpp/libggml-base.so','bytes':3600824,
+    'sha256':'12c7999c666dedc0d610753c6913627448ea8e65f2f16f5ff2b6705561cdd630'}
 SDK_CPP_PATH = GENIEX/SDK_CPP_PIN['source_name']
 SDK_CPP_ABI = {'__cxa_begin_catch','__cxa_end_catch','__gxx_personality_v0','_ZTISt9exception'}
 BOUNDARY_UNDEFINED = SDK_CPP_ABI | {'fflush','fprintf','geniex_llm_generate','memset','stderr'}
@@ -208,7 +211,7 @@ receipt={'schema':'hepta.local-model.mac-build.v2','compile_sdk':34,'target_sdk'
     'source_head_from_ci':os.environ.get('SOURCE_HEAD_SHA'),
     'source_inputs':source_before,
     'source_root':str(ROOT),'sdk':str(SDK),'ndk_compiler':str(NDK/'aarch64-linux-android30-clang'),
-    'geniex_version':'0.12.0','geniex_source_commit':'cbc93b313d6524b056d67975b8cc9f1f9977727b',
+    'geniex_version':'0.12.1','geniex_source_commit':'04825a3613e3e7277bcc7e18036bf63621df0ef1',
     'runtime':'llama_cpp','model':'LiquidAI/LFM3-1.7B-GGUF','model_sha256':'43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452',
     'compute_default':'npu','context_default':8192,
     'model_profile_default':DEFAULT_PROFILE,'model_profiles':PROFILES,'llama_source_commit':LLAMA_COMMIT,
@@ -217,7 +220,7 @@ receipt={'schema':'hepta.local-model.mac-build.v2','compile_sdk':34,'target_sdk'
     'actual_ocr_class_definitions_in_dex':sorted(value.decode('ascii') for value in required_ocr_classes),
     'sdk_exception_boundary':{'production_c_object_verified':True,'cpp_runtime_path':str(SDK_CPP_PATH),
         'cpp_runtime_bytes':SDK_CPP_PIN['bytes'],'cpp_runtime_sha256':SDK_CPP_PIN['sha256'],
-        'cpp_runtime_provenance':'existing_pinned_geniex_0_12_0_libggml_base_exports',
+        'cpp_runtime_provenance':'existing_pinned_geniex_0_12_1_libggml_base_exports',
         'geniex_archive_sha256':GENIEX_ARCHIVE_SHA256,'vendor_sdk_or_abi_changed':True,
         'boundary_undefined_symbols':sorted(boundary_symbols),'sdk_exception_abi_symbols':sorted(SDK_CPP_ABI),
         'sdk_exception_abi_exports_verified':True,'additional_cpp_runtime_linked':False,

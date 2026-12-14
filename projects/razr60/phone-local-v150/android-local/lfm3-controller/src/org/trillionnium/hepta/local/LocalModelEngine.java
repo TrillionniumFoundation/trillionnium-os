@@ -123,6 +123,8 @@ public final class LocalModelEngine implements AutoCloseable {
         private final AtomicBoolean callerCancellationRequested = new AtomicBoolean(false);
         private final AtomicReference<Process> child = new AtomicReference<>();
         private volatile OwnedWorkerCancellation ownedCancellation;
+        private volatile RetainedTaskReconciliation retainedReconciliation;
+        private final AtomicBoolean retainedReconciliationQueued=new AtomicBoolean(false);
         private void requestCancellationOnly(){callerCancellationRequested.set(true);cancelRequested.set(true);if(taskOwner!=null)taskOwner.requestCancellationOnly();}
         private void markCallerCancellation(){callerCancellationRequested.set(true);if(taskOwner!=null)taskOwner.markCallerCancellation();}
         public void cancel() {markCallerCancellation();cancelForFailure();}
@@ -353,6 +355,34 @@ public final class LocalModelEngine implements AutoCloseable {
         if(!currentSdkFailureOwner(task,h,process))throw new IOException("failed SDK owner changed during readback");
         return proof;
     }
+
+    /** A rejected budget is diagnostic only. Keep original inputs and the same
+     * physically exited request bound; no formatted-ID file exists at this stage. */
+    private NativeContextBudgetFailure readContextBudgetFailure(WarmTask task,RunHandle h,Request request,
+            Process process,File run,byte[] nativeRequest,boolean observed,Integer exit,boolean force,boolean timedOut)throws Exception{
+        JSONObject nativeValue=new JSONObject(new String(nativeRequest,StandardCharsets.UTF_8));
+        if(!NativeContextBudgetFailure.ERROR.equals(nativeValue.opt("error")))return null;
+        if(!currentSdkFailureOwner(task,h,process))throw new IOException("context rejection is no longer the owned wait70");
+        if(request.imageOrNull!=null)throw new IOException("text-only budget rejection required");
+        ArrayList<MobiMindPrivateFiles.Read> held=new ArrayList<>();
+        byte[] prompt=request.prompt.getBytes(StandardCharsets.UTF_8);
+        byte[] system=request.systemPrompt==null||request.systemPrompt.isEmpty()?null:request.systemPrompt.getBytes(StandardCharsets.UTF_8);
+        byte[] grammar=request.controllerGrammar==null?null:request.controllerGrammar.text.getBytes(StandardCharsets.UTF_8);
+        checkSdkOriginal(new File(run,"prompt.txt"),prompt,held);
+        checkSdkOriginal(new File(run,"system.txt"),system,held);
+        checkSdkOriginal(new File(run,"grammar.gbnf"),grammar,held);
+        if(grammar!=null&&!sha256(grammar).equals(request.controllerGrammar.sha256))throw new IOException("original grammar identity differs");
+        LocalRuntimeConfig config=task.runtime.configuration();
+        String modelPath=new File(new File(files.getCanonicalFile(),"model"),config.profile.fileName).getPath();
+        NativeContextBudgetFailure.Expected expected=new NativeContextBudgetFailure.Expected(config,task.generation(),task.taskId,
+                h.runId,task.session.workerPid(),task.session.requestsSent(),task.acceptedRequests,request.maxTokens,
+                modelPath,run.getPath(),prompt,system,grammar);
+        NativeContextBudgetFailure proof=NativeContextBudgetFailure.bind(expected,nativeRequest,observed,exit,force,timedOut);
+        for(MobiMindPrivateFiles.Read value:held)value.unchangedPath();
+        if(!currentSdkFailureOwner(task,h,process))throw new IOException("context rejection owner changed during readback");
+        return proof;
+    }
+
     private static MobiMindPrivateFiles.Read readSdkInput(File path,int maximum,List<MobiMindPrivateFiles.Read> held)throws Exception{
         MobiMindPrivateFiles.Read value=MobiMindPrivateFiles.read(path,maximum,true);held.add(value);return value;
     }
@@ -423,6 +453,7 @@ public final class LocalModelEngine implements AutoCloseable {
      * Each child keeps its own cancellation clock and generation cleanup proof.
      * Releasing a child never admits another task or diagnostic.
      */
+    interface RetainedTaskReconciliation { void reconcile(long submittedNanos,long deadlineNanos); }
     public final class TaskExternalLease {
         public final String taskId;
         private final RunHandle handle=new RunHandle();
@@ -485,11 +516,19 @@ public final class LocalModelEngine implements AutoCloseable {
             ending=true;
         }
         public synchronized boolean requestPending(){return requestReserved;}
+        synchronized boolean retainedReconciliationCurrent(){
+            return !closed.get()&&current()&&ending&&requestReserved&&handle.child.get()!=null;
+        }
+        synchronized void retainForUserReconciliation(RetainedTaskReconciliation work){
+            if(work==null||!retainedReconciliationCurrent()||handle.retainedReconciliation!=null)
+                throw new IllegalStateException("failed task reconciliation is not exclusively retained");
+            handle.retainedReconciliation=work;
+        }
         public synchronized void releaseAfterTerminalPublication(boolean terminalPublished){
             if(released)return;
             if(!current()||!ending||requestReserved||handle.child.get()!=null||!terminalPublished)
                 throw new IllegalStateException("visual task terminal cannot release its process slot");
-            released=true;
+            released=true;handle.retainedReconciliation=null;
             active.compareAndSet(handle,null);PROCESS_ACTIVE.compareAndSet(handle,null);
         }
     }
@@ -505,6 +544,121 @@ public final class LocalModelEngine implements AutoCloseable {
     Future<?> submitTaskExternal(TaskExternalLease lease,Runnable work){
         if(lease==null||work==null||!lease.current()||closed.get())
             throw new IllegalStateException("visual request has no current process slot");
+        return executor.submit(work);
+    }
+
+    /**
+     * Distinct resident authority. Request retirement keeps the exact live child
+     * and global slot; only task exit plus owned-generation absence can release.
+     * The cold TaskExternalLease above is intentionally unchanged.
+     */
+    final class TaskResidentLease {
+        final String taskId;
+        private final RunHandle handle=new RunHandle();
+        private final String workerGeneration,scopeToken;
+        private final OwnedWorkerCancellation cancellation;
+        private final Set<String> requestIds=new HashSet<String>(),requestNonces=new HashSet<String>();
+        private String requestId,requestNonce;
+        private long submitted,deadline;
+        private int completedSequence,pendingSequence;
+        private boolean requestReserved,processStarted,ending,released,taskRetired;
+        private VlmResidentProcessSession session;
+        private VlmInferenceAdapter.ResidentTaskRetirement taskRetirement;
+        private TaskResidentLease(String taskId){
+            this.taskId=taskId;
+            workerGeneration=UUID.randomUUID().toString().replace("-","");
+            scopeToken=UUID.randomUUID().toString().replace("-","");
+            if(workerGeneration.equals(taskId)||workerGeneration.equals(handle.runId)
+                    ||scopeToken.equals(taskId)||scopeToken.equals(handle.runId)||scopeToken.equals(workerGeneration))
+                throw new IllegalStateException("resident original identities collided");
+            cancellation=new OwnedWorkerCancellation(workerGeneration,taskId);
+            handle.ownedCancellation=cancellation;
+        }
+        String generation(){return handle.runId;}
+        String workerGeneration(){return workerGeneration;}
+        String scopeToken(){return scopeToken;}
+        boolean isCancellationRequested(){return handle.isCancellationRequested();}
+        void cancel(){handle.cancel();}
+        synchronized boolean current(){return !released&&active.get()==handle&&PROCESS_ACTIVE.get()==handle;}
+        synchronized OwnedWorkerCancellation prepareRequest(String request,String nonce,int sequence,long start,long end){
+            Process child=handle.child.get();
+            if(!current()||ending||taskRetired||requestReserved||handle.isCancellationRequested()
+                    ||!WarmProcessSession.validId(request)||!WarmProcessSession.validId(nonce)
+                    ||request.equals(nonce)||request.equals(taskId)||request.equals(handle.runId)
+                    ||request.equals(workerGeneration)||request.equals(scopeToken)
+                    ||nonce.equals(taskId)||nonce.equals(handle.runId)||nonce.equals(workerGeneration)||nonce.equals(scopeToken)
+                    ||sequence<1||sequence>64||sequence!=completedSequence+1
+                    ||requestIds.contains(request)||requestNonces.contains(nonce)
+                    ||start<=0||end<=start||end-start>120000000000L
+                    ||processStarted&&(child==null||!child.isAlive()||session==null))
+                throw new IllegalStateException("resident request ownership/sequence/deadline differs");
+            requestId=request;requestNonce=nonce;pendingSequence=sequence;submitted=start;deadline=end;
+            requestIds.add(request);requestNonces.add(nonce);requestReserved=true;return cancellation;
+        }
+        synchronized void attach(Process process,OwnedWorkerCancellation expected){
+            if(!current()||!requestReserved||processStarted||process==null||expected!=cancellation
+                    ||!handle.child.compareAndSet(null,process))
+                throw new IllegalStateException("foreign resident child ownership");
+            processStarted=true;cancellation.attach(process,workerGeneration,taskId);
+            if(handle.isCancellationRequested())cancellation.cancel();
+        }
+        synchronized void bindSession(VlmResidentProcessSession actual)throws IOException{
+            if(!current()||!requestReserved||actual==null||session!=null||handle.child.get()==null)
+                throw new IllegalStateException("resident session is not exclusively owned");
+            actual.requireOwner(handle.child.get(),cancellation,workerGeneration,taskId,handle.runId);session=actual;
+        }
+        synchronized boolean ownsRequest(String generation,String token,String request,String nonce,int sequence,
+                OwnedWorkerCancellation expected,Process process){
+            return current()&&requestReserved&&workerGeneration.equals(generation)&&scopeToken.equals(token)
+                    &&requestId.equals(request)&&requestNonce.equals(nonce)&&pendingSequence==sequence
+                    &&expected==cancellation&&handle.child.get()==process;
+        }
+        synchronized void retireRequest(VlmResidentProcessSession.Retirement proof,boolean terminalPublished)throws IOException{
+            if(!current()||ending||taskRetired||!requestReserved||!terminalPublished||session==null
+                    ||proof==null||handle.child.get()==null||handle.isCancellationRequested())
+                throw new IllegalStateException("resident request cannot retire without live private authority");
+            proof.requireHeld(session,handle.child.get(),true);
+            if(!requestId.equals(proof.requestId)||!requestNonce.equals(proof.nonce)||pendingSequence!=proof.sequence
+                    ||submitted!=proof.submitted||deadline!=proof.deadline)
+                throw new IllegalStateException("resident retired proof belongs to a different original request");
+            completedSequence=pendingSequence;requestReserved=false;
+        }
+        synchronized void endRequests(){
+            if(!current())throw new IllegalStateException("resident model slot is not current");
+            ending=true;
+        }
+        synchronized boolean requestPending(){return requestReserved;}
+        private void requireTaskRetirement(VlmInferenceAdapter.ResidentTaskRetirement proof,boolean terminalRequired)throws Exception{
+            if(proof==null)throw new IllegalStateException("private resident task retirement missing");
+            Process child=handle.child.get();
+            proof.requireHeld(this,child,cancellation,taskId,handle.runId,workerGeneration,scopeToken,
+                    processStarted,session,terminalRequired);
+        }
+        synchronized void recordTaskExit(VlmInferenceAdapter.ResidentTaskRetirement proof)throws Exception{
+            if(!current()||!ending||taskRetired)throw new IllegalStateException("resident task finalizer is not current");
+            requireTaskRetirement(proof,false);
+            taskRetirement=proof;taskRetired=true;requestReserved=false;
+            // Keep handle.child and the global slot until terminal publication.
+        }
+        synchronized void releaseAfterTerminalPublication(boolean terminalPublished)throws Exception{
+            if(released)return;
+            if(!current()||!ending||requestReserved||!taskRetired||!terminalPublished)
+                throw new IllegalStateException("resident task terminal has not proved full cleanup");
+            requireTaskRetirement(taskRetirement,true);
+            handle.child.set(null);handle.ownedCancellation=null;released=true;
+            active.compareAndSet(handle,null);PROCESS_ACTIVE.compareAndSet(handle,null);
+        }
+    }
+    TaskResidentLease reserveTaskResident(String taskId){
+        LocalProbeApplication.requirePermissionPreparationIdle(context);
+        if(closed.get()||!WarmProcessSession.validId(taskId))
+            throw new IllegalStateException("invalid resident task reservation");
+        TaskResidentLease lease=new TaskResidentLease(taskId);claimProcess(lease.handle,active);
+        if(closed.get())lease.cancel();return lease;
+    }
+    Future<?> submitTaskResident(TaskResidentLease lease,Runnable work){
+        if(lease==null||work==null||!lease.current()||closed.get())
+            throw new IllegalStateException("resident request has no current process slot");
         return executor.submit(work);
     }
 
@@ -536,7 +690,34 @@ public final class LocalModelEngine implements AutoCloseable {
         RunHandle handle=new RunHandle(requestId);
         claimProcess(handle,active);return new ExternalRunLease(handle);
     }
+    /** A no-child capacity reservation for one actually read new-domain lease.
+     * It does not acknowledge or bypass any legacy task/recovery barrier. */
+    ExternalRunLease reserveExplicitReadOnlyRecovery(ExplicitReadOnlySession.RecoveryPermit permit)throws Exception{
+        if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()||permit==null
+                ||!(context instanceof LocalProbeApplication))throw new IllegalStateException("invalid explicit recovery admission");
+        ((LocalProbeApplication)context).requireExplicitReadOnlyIdle(true);permit.requireCurrent(context);
+        if(closed.get())throw new IllegalStateException("model capacity reservation is closed");
+        RunHandle handle=new RunHandle(permit.lease.task);claimProcess(handle,active);return new ExternalRunLease(handle);
+    }
 
+
+    /** Independent new task recovery permit; no legacy barrier is bypassed. */
+    ExternalRunLease reserveExplicitAgentRecovery(ExplicitAgentSession.RecoveryPermit permit)throws Exception{
+        if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()||permit==null
+                ||!(context instanceof LocalProbeApplication))throw new IllegalStateException("invalid explicit task recovery admission");
+        ((LocalProbeApplication)context).requireExplicitAgentIdle(true);permit.requireCurrent(context);
+        if(closed.get())throw new IllegalStateException("model capacity reservation is closed");
+        RunHandle handle=new RunHandle(permit.lease.task);claimProcess(handle,active);return new ExternalRunLease(handle);
+    }
+
+    /** Separate exact general-App recovery; cannot acknowledge legacy journals. */
+    ExternalRunLease reserveGeneralAppRecovery(GeneralAppSession.RecoveryPermit permit)throws Exception{
+        if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()||permit==null
+                ||!(context instanceof LocalProbeApplication))throw new IllegalStateException("invalid explicit task recovery admission");
+        ((LocalProbeApplication)context).requireGeneralAppIdle(true);permit.requireCurrent(context);
+        if(closed.get())throw new IllegalStateException("model capacity reservation is closed");
+        RunHandle handle=new RunHandle(permit.lease.task);claimProcess(handle,active);return new ExternalRunLease(handle);
+    }
 
     /** An aggregate startup barrier has no child attachment API and is never an external lease. */
     public final class RecoveryBarrier {
@@ -706,7 +887,10 @@ public final class LocalModelEngine implements AutoCloseable {
     public boolean isBusy() { return settingsBlocked||PROCESS_ACTIVE.get() != null||ACTIVE_CANCELLATION.pending()||LocalProbeApplication.permissionPreparationBlocks(context); }
     public Result lastResult() { return lastResult; }
     /** Captures once under the same gate as all process admissions. Return is a request, never exit proof. */
-    public void cancelActive() {
+    public void cancelActive() { cancelActive(false,null); }
+    /** Ordinary explicit Stop may reconcile a failed retained task; lifecycle cancellation may not. */
+    public void cancelActiveFromUser(Runnable presentationChanged) { cancelActive(true,presentationChanged); }
+    private void cancelActive(boolean explicitUserStop,Runnable presentationChanged) {
         synchronized(PROCESS_ADMISSION){
             final RunHandle captured=active.get();
             if(captured==null||PROCESS_ACTIVE.get()!=captured)return;
@@ -714,7 +898,28 @@ public final class LocalModelEngine implements AutoCloseable {
             ACTIVE_CANCELLATION.request(captured.cancelTicket,new TaskCancellationQueue.Lease(){public boolean current(String runId){
                 return captured.runId.equals(runId)&&active.get()==captured&&PROCESS_ACTIVE.get()==captured;
             }},new Runnable(){public void run(){captured.cancel();}});
+            if(explicitUserStop)queueRetainedReconciliation(captured,presentationChanged);
         }
+    }
+    private void queueRetainedReconciliation(final RunHandle captured,final Runnable presentationChanged){
+        final RetainedTaskReconciliation work=captured.retainedReconciliation;
+        if(work==null||closed.get()||!captured.retainedReconciliationQueued.compareAndSet(false,true))return;
+        final long submitted=System.nanoTime(),deadline=submitted+Mobi047LateRecovery.WINDOW_NANOS;
+        try{executor.execute(new Runnable(){public void run(){
+            try{
+                synchronized(PROCESS_ADMISSION){
+                    if(closed.get()||active.get()!=captured||PROCESS_ACTIVE.get()!=captured
+                            ||captured.retainedReconciliation!=work)return;
+                }
+                // Queue time and cancellation drain consume this one new user window.
+                if(!captured.cancelTicket.awaitDrain(Math.max(0,TimeUnit.NANOSECONDS.toMillis(deadline-System.nanoTime()))))return;
+                work.reconcile(submitted,deadline);
+            }catch(InterruptedException interrupted){Thread.currentThread().interrupt();}
+            finally{
+                captured.retainedReconciliationQueued.set(false);
+                if(presentationChanged!=null)try{presentationChanged.run();}catch(RuntimeException ignored){}
+            }
+        }});}catch(java.util.concurrent.RejectedExecutionException rejected){captured.retainedReconciliationQueued.set(false);}
     }
     JSONObject cancellationEvidence(){TaskCancellationQueue.Ticket value=lastCancellation;return value==null?null:new JSONObject(value.evidence());}
     public File modelDirectory() { return modelDirectory(configuration()); }
@@ -860,7 +1065,7 @@ public final class LocalModelEngine implements AutoCloseable {
         boolean observed = false, complete = false, timedOut = false, forceSent = false;
         Process process = task==null?null:task.owner.child.get();
         WarmProcessSession.Reply warmReply=null;
-        SdkExceptionFailure failedSdkProof=null;
+        SdkExceptionFailure failedSdkProof=null;NativeContextBudgetFailure contextBudgetFailure=null;
         try {
             privateDirectory(files.getCanonicalFile());
             privateDirectory(new File(files, "runs").getCanonicalFile());
@@ -1144,16 +1349,36 @@ public final class LocalModelEngine implements AutoCloseable {
                         MobiMindPrivateFiles.Read nativeRead=MobiMindPrivateFiles.read(resultFile,OUTPUT_LIMIT,true);
                         nativeResult=new JSONObject(new String(nativeRead.bytes,StandardCharsets.UTF_8));
                         put(receipt,"native_result_binding_valid",false);
-                        if(exit!=null&&exit.intValue()==70&&!forceSent&&!timedOut)
-                            failedSdkProof=readSdkFailure(task,h,r,process,run,nativeRead.bytes,observed,exit,forceSent);
+                        if(exit!=null&&exit.intValue()==70&&!forceSent&&!timedOut){
+                            try{contextBudgetFailure=readContextBudgetFailure(task,h,r,process,run,nativeRead.bytes,observed,exit,forceSent,timedOut);}
+                            catch(Exception unavailable){contextBudgetFailure=null;put(receipt,"native_context_budget_failure_read_error",unavailable.toString());}
+                            if(contextBudgetFailure==null)failedSdkProof=readSdkFailure(task,h,r,process,run,nativeRead.bytes,observed,exit,forceSent);
+                        }
                         nativeRead.unchangedPath();
                     }
-                }catch(Exception unavailable){failedSdkProof=null;put(receipt,"sdk_exception_failure_read_error",unavailable.toString());}
+                }catch(Exception unavailable){failedSdkProof=null;contextBudgetFailure=null;put(receipt,"sdk_exception_failure_read_error",unavailable.toString());}
             }
             boolean callerCancellation=h.callerCancellationRequested();
             if(failedSdkProof!=null){
                 complete=false;status=callerCancellation?"cancelled":"native_failed";
                 error="sdk_cpp_exception ("+failedSdkProof.kind+")";
+            }
+            put(receipt,"native_context_budget_failure_binding_valid",false);
+            put(receipt,"native_context_budget_failure",JSONObject.NULL);
+            if(contextBudgetFailure!=null){
+                try{
+                    put(receipt,"native_context_budget_failure",contextBudgetFailure.audit());
+                    put(receipt,"native_context_budget_failure_binding_valid",true);
+                    complete=false;status=contextBudgetFailure.status(callerCancellation);
+                    if(!callerCancellation){
+                        put(receipt,"failure_transport_error",error==null?JSONObject.NULL:error);
+                        error=contextBudgetFailure.message();
+                    }
+                }catch(Exception unavailable){
+                    contextBudgetFailure=null;put(receipt,"native_context_budget_failure_binding_valid",false);
+                    put(receipt,"native_context_budget_failure",JSONObject.NULL);
+                    put(receipt,"native_context_budget_failure_read_error",unavailable.toString());
+                }
             }
             put(receipt,"caller_cancellation_requested",callerCancellation);
             put(receipt,"sdk_exception_failure_binding_valid",failedSdkProof!=null);

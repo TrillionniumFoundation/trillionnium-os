@@ -1,48 +1,72 @@
 {
-  "schema": "hepta.vendor.llama-headers.v1",
-  "repository": "https://github.com/ggml-org/llama.cpp",
-  "commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
-  "geniex_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+  "commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
   "files": [
     {
-      "path": "llama.h",
-      "bytes": 91177,
-      "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
-    },
-    {
-      "path": "ggml.h",
-      "bytes": 119446,
-      "sha256": "c9400b4ea60067c690fa08fcdf365e0b2b747bd815db84d26c562eda8e99ba25"
-    },
-    {
-      "path": "ggml-alloc.h",
-      "bytes": 3689,
-      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
-    },
-    {
-      "path": "ggml-backend.h",
-      "bytes": 29047,
-      "sha256": "34464da4b46314c710cd634626578c6f2a6811431d41eddaf5e8aa77082fea2a"
-    },
-    {
-      "path": "ggml-cpu.h",
-      "bytes": 7753,
-      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
-    },
-    {
-      "path": "ggml-opt.h",
-      "bytes": 14040,
-      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
-    },
-    {
-      "path": "gguf.h",
-      "bytes": 11355,
-      "sha256": "e56714aab702e5ce62ee587a409643c08f7e93e8fbb77f48ef7cc85075f96fa4"
-    },
-    {
-      "path": "LICENSE",
       "bytes": 1078,
-      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+      "git_blob_sha1": "e7dca554bcb802f98408383a864404e3aa4eacca",
+      "path": "LICENSE",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/56354d960f6da37d0de1d52f3cc5254b24298423/LICENSE"
+    },
+    {
+      "bytes": 3689,
+      "git_blob_sha1": "81cce2e2a60778f5fe6d923a74b38f7fa47d7dcc",
+      "path": "ggml-alloc.h",
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d",
+      "upstream_path": "ggml/include/ggml-alloc.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/56354d960f6da37d0de1d52f3cc5254b24298423/ggml/include/ggml-alloc.h"
+    },
+    {
+      "bytes": 29832,
+      "git_blob_sha1": "4f63999009b9f56034515d89f75ef0c4f3207f0c",
+      "path": "ggml-backend.h",
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052",
+      "upstream_path": "ggml/include/ggml-backend.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/56354d960f6da37d0de1d52f3cc5254b24298423/ggml/include/ggml-backend.h"
+    },
+    {
+      "bytes": 7753,
+      "git_blob_sha1": "dc6453c6eaa16667f720f987659ad42d03a403a2",
+      "path": "ggml-cpu.h",
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e",
+      "upstream_path": "ggml/include/ggml-cpu.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/56354d960f6da37d0de1d52f3cc5254b24298423/ggml/include/ggml-cpu.h"
+    },
+    {
+      "bytes": 14040,
+      "git_blob_sha1": "1c2ed79b77420e74fd3b81b83367109164380853",
+      "path": "ggml-opt.h",
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2",
+      "upstream_path": "ggml/include/ggml-opt.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/56354d960f6da37d0de1d52f3cc5254b24298423/ggml/include/ggml-opt.h"
+    },
+    {
+      "bytes": 114152,
+      "git_blob_sha1": "a223d69f591e40d6035af6195da6c52d56082da6",
+      "path": "ggml.h",
+      "sha256": "b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1",
+      "upstream_path": "ggml/include/ggml.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/56354d960f6da37d0de1d52f3cc5254b24298423/ggml/include/ggml.h"
+    },
+    {
+      "bytes": 11428,
+      "git_blob_sha1": "7423d3fcce66e066d52c949ae90493572d72bd99",
+      "path": "gguf.h",
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa",
+      "upstream_path": "ggml/include/gguf.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/56354d960f6da37d0de1d52f3cc5254b24298423/ggml/include/gguf.h"
+    },
+    {
+      "bytes": 91980,
+      "git_blob_sha1": "9cc17a82b529098c8849f3f023f22818bf3d64eb",
+      "path": "llama.h",
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0",
+      "upstream_path": "include/llama.h",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/56354d960f6da37d0de1d52f3cc5254b24298423/include/llama.h"
     }
-  ]
+  ],
+  "geniex_source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+  "repository": "https://github.com/ggml-org/llama.cpp",
+  "schema": "hepta.vendor.llama-headers.v1"
 }

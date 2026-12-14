@@ -173,6 +173,10 @@ public final class PhoneObservation {
     final ObservationCaptureEvidence capture;
     final PixelNativeCensusEvidence pixelNativeCensus;
     public final long capturedElapsedMillis;
+    // FORM/HOME histories jointly cap sampling and pre/post comparisons at 768 KiB.
+    // Keep those complete proofs plus 8 KiB for clocks and compact summary refs.
+    // The independent complete-observation and receipt bounds still apply.
+    static final int MAX_CAPTURE_EVIDENCE_BYTES=786432+8192;
     private final String captureEvidenceRaw;
     public final int width, height, rotation, windowId;
     public final boolean nodesTruncated;
@@ -311,7 +315,7 @@ public final class PhoneObservation {
                     ||!Boolean.FALSE.equals(captureEvidence.get("business_completion_verified")))
                 throw new IllegalArgumentException("capture evidence cannot replace observation age or grant authority");
             captureEvidenceRaw=new JSONObject(captureEvidence).toString();
-            if(captureEvidenceRaw.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>8192)
+            if(captureEvidenceRaw.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>MAX_CAPTURE_EVIDENCE_BYTES)
                 throw new IllegalArgumentException("capture evidence exceeds fixed byte bound");
         }else captureEvidenceRaw=null;
         this.width=width;this.height=height;this.rotation=rotation;this.windowId=windowId;

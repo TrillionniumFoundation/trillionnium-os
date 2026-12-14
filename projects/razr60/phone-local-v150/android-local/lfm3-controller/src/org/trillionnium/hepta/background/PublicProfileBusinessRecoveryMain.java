@@ -75,7 +75,7 @@ public final class PublicProfileBusinessRecoveryMain {
                     .put("business_dispatch_absent_in_original_receipts",request.retainedBeforeFirstModel)
                     .put("foreign_dormant_history_preserved",true)
                     .put("cleanup_known",!request.manifest.liveOnly).put("automatic_resume",false).put("broker_release_response",false);
-            proof.put("historical_broker_release_observed",!request.retainedCurrentAbsenceRequired()).put("historical_model_exit_verified",!request.retainedBeforeFirstModel).put("business_steps",request.steps)
+            proof.put("historical_broker_release_observed",request.historicalBrokerReleaseObserved()).put("historical_model_exit_verified",!request.retainedBeforeFirstModel).put("business_steps",request.steps)
                     .put("model_requests",request.modelRequests).put("model_generation",request.modelGeneration==null?JSONObject.NULL:request.modelGeneration)
                     .put("recorded_owned_identity",request.recordedOwnedIdentity()).put("rewrites_business_outcome",false).put("acknowledges_control_session",false);
             if(request.hasRetainedHistoryRecord())proof.put("original_history_refusal",request.originalHistoryRefusal()).put("historical_broker_process",request.historicalBrokerProcess());
@@ -126,11 +126,17 @@ public final class PublicProfileBusinessRecoveryMain {
         long begin=SystemClock.elapsedRealtime();JSONObject processes=first?processes(proc,r):null;
         ProfilePackages.Readback installation=pm.read(r.target.profile.userId,r.target.packageName,true,r.deadline);
         need(r.target.same(installation.target),"PUBLIC_RECOVERY_TARGET_INSTALLATION_CHANGED");
+        long liveBegan=SystemClock.elapsedRealtime();
         ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(atm,r.target,()->r.deadline);live.requireDedicatedEmpty(r.target);r.requireRecordedLiveAbsent(live);
-        String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
+        long recentBegan=SystemClock.elapsedRealtime();String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
+        long recentObserved=SystemClock.elapsedRealtime();
+        PublicProfileRecentHistory.HistoryContext historyContext=r.retainedLive!=null&&r.retainedLive.monotonicPreservedHistory()
+                ?PublicProfileRecentHistory.currentRetainedContext(recentRaw,r.target,live,liveBegan,r.deadline,recentObserved)
+                :PublicProfileRecentHistory.currentContext(recentRaw,r.target,live);
         JSONObject recents;
-        if(r.retainedLive==null){recents=new JSONObject(PublicProfileRecentHistory.absence(recentRaw,r.target).evidence());r.requireRecordedRecentsAbsent(recentRaw);}
-        else recents=PublicProfileRecentHistory.retainedRecoveryEvidence(recentRaw,r.retainedLive,SystemClock.elapsedRealtime());
+        if(r.retainedLive==null){recents=new JSONObject(PublicProfileRecentHistory.currentAbsence(recentRaw,r.target,live,
+                recentBegan,r.deadline,SystemClock::elapsedRealtime).evidence());r.requireRecordedRecentsAbsent(recentRaw,historyContext);}
+        else recents=PublicProfileRecentHistory.retainedRecoveryEvidence(recentRaw,r.retainedLive,recentObserved,historyContext);
         JSONObject displays=displays(dm,r);
         Map<Integer,String> physical=PublicOwnGroupPhysicalReader.readBusinessRecovery(wm,dm,r,()->r.deadline);
         if(!first)processes=processes(proc,r);
@@ -155,9 +161,9 @@ public final class PublicProfileBusinessRecoveryMain {
         StringBuilder raw=new StringBuilder("roots\n");for(String row:roots.values())raw.append(row).append('\n');raw.append("leaves\n");for(String row:leaves.values())raw.append(row).append('\n');
         JSONObject result=new JSONObject().put("complete",true).put("root_count",roots.size()).put("leaf_count",leaves.size())
                 .put("snapshot_sha256",ProfileIdentity.sha(raw.toString())).put("target_user_id",target.profile.userId).put("target_task_ids",new JSONArray());
+        result.put("all_task_ids",new JSONArray(new java.util.TreeSet<Integer>(snapshot.allIds)));
         if(request.postlaunch){request.requireRecordedLiveAbsent(snapshot);
-            result.put("all_task_ids",new JSONArray(new java.util.TreeSet<Integer>(snapshot.allIds)))
-                    .put("recorded_owned_ids_absent",true).put("recorded_display_empty",true);}
+            result.put("recorded_owned_ids_absent",true).put("recorded_display_empty",true);}
         return result;
     }
     private static JSONObject displays(DisplayManager dm,PublicProfileBusinessAbsenceRecovery.Request r)throws Exception{

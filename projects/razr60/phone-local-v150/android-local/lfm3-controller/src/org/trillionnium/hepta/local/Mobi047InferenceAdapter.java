@@ -103,12 +103,18 @@ public final class Mobi047InferenceAdapter implements LocalInference {
         Integer exit;long taskDeadlineElapsed,finishSubmitted,finishDeadline;int accepted;
         String ownerSha,backgroundGeneration,leaseSha;int displayId;
         Future<?> finisher;volatile TaskCleanup cleanup;
+        LateTerminal lateTerminal;
         Task(String task,LocalModelEngine.TaskExternalLease lease,File files){
             taskId=task;this.lease=lease;directory=new File(new File(files,"runs"),generation);
             taskDirectory=new File(new File(files,"runs"),lease.generation());
         }
         synchronized void beginFinish(){if(finishSubmitted==0){finishSubmitted=System.nanoTime();
             finishDeadline=finishSubmitted+TimeUnit.MILLISECONDS.toNanos(OwnedWorkerCancellation.FINISH_FUTURE_MILLIS);}}
+    }
+    /** Separate late observations: none of these replace the original failed terminal. */
+    private static final class LateTerminal {
+        final Stamp terminal,control;final int exit;
+        LateTerminal(Stamp terminal,Stamp control,int exit){this.terminal=terminal;this.control=control;this.exit=exit;}
     }
     private static final class Round {
         final Task task;final String id=id();final int sequence,maximum;final long submitted,deadline;
@@ -487,9 +493,95 @@ public final class Mobi047InferenceAdapter implements LocalInference {
                 known&=System.nanoTime()<=value.finishDeadline&&!value.finishExpired;valid&=known;
                 value.cleanup=new TaskCleanup(known,value.process!=null,value.directExit,value.exit,value.generation,value.taskId,valid,value.aggregate.sha);
                 if(known){value.lease.releaseAfterTerminalPublication(true);lastCleanup=value.cleanup;if(task==value)task=null;}
+                else if(!value.publicationFailed&&value.aggregate!=null&&value.workerTerminal!=null&&value.process!=null
+                        &&value.scope!=null&&value.identity!=null&&value.session!=null&&value.current==null){
+                    value.lease.retainForUserReconciliation(new LocalModelEngine.RetainedTaskReconciliation(){
+                        public void reconcile(long submitted,long deadline){reconcileRetained(value,submitted,deadline);}
+                    });
+                }
             }
         }catch(Exception invalid){value.failed=true;value.publicationFailed=true;
             value.cleanup=new TaskCleanup(false,value.process!=null,value.directExit,value.exit,value.generation,value.taskId,false,null);}
+    }
+    private void requireRetained(Task value,long submitted,long deadline)throws Exception{
+        Mobi047LateRecovery.window(submitted,deadline,System.nanoTime());
+        need(task==value&&value.ending&&value.failed&&value.cleanup!=null&&!value.cleanup.cleanupKnown
+                &&!value.publicationFailed&&!value.retired&&value.current==null
+                &&engine.configuration()==config&&value.lease.retainedReconciliationCurrent()
+                &&value.lease.ownsRequest(value.generation,value.token,value.cancellation,value.process),
+                "original failed Mobi task is no longer retained");
+        for(Round round:value.rounds)need(round.finished,"original model request still running");
+        value.parent.verify();value.pending.verify();value.aggregate.verify();value.workerTerminal.verify();
+        value.identityStamp.verify();verifyAssets(value);
+    }
+    private void reconcileRetained(Task value,long submitted,long deadline){
+        final String attempt=id();Map<String,Object> audit=base(value,"hepta.mobi047.app-late-recovery.v1");
+        Stamp business=null;OwnedGenerationScope.Cleanup cleanup=null;LateTerminal late=null;Integer exit=null;
+        boolean direct=false,known=false;String failure=null;
+        audit.put("recovery_id",attempt);audit.put("trigger","explicit_user_stop_after_failed_task");
+        audit.put("submitted_monotonic_ns",submitted);audit.put("deadline_monotonic_ns",deadline);
+        audit.put("original_finisher_submitted_monotonic_ns",value.finishSubmitted);
+        audit.put("original_finisher_deadline_monotonic_ns",value.finishDeadline);
+        audit.put("original_aggregate",value.aggregate==null?null:value.aggregate.ref());
+        audit.put("original_worker_terminal",value.workerTerminal==null?null:value.workerTerminal.ref());
+        audit.put("original_pending",value.pending==null?null:value.pending.ref());
+        audit.put("identity",value.identityStamp==null?null:value.identityStamp.ref());
+        try{
+            requireRetained(value,submitted,deadline);
+            business=new Stamp(new File(new File(new File(files,"control-tasks"),value.taskId),"result.json"),4*1024*1024);
+            String[] ids=new String[value.rounds.size()];boolean[] accepted=new boolean[ids.length];
+            for(int i=0;i<ids.length;i++){Round round=value.rounds.get(i);ids[i]=round.id;accepted[i]=round.accepted;}
+            long originalEnd=Mobi047LateRecovery.original(value.protocol,value.lease.generation(),value.token,ids,accepted,
+                    value.aggregate.read.bytes,value.workerTerminal.read.bytes,value.pending.read.bytes,business.read.bytes);
+            need(originalEnd==value.finishDeadline&&System.nanoTime()>=originalEnd,
+                    "original finisher must already have ended; its deadline is not renewed");
+            // Observe only the exact Process retained since launch. No numeric PID authority,
+            // fresh cancellation clock, model restart, RUN or request retry is created here.
+            exit=Mobi047LateRecovery.exited(value.process);direct=true;
+            if(value.lateTerminal==null){
+                Stamp terminal=value.nativeTerminalValid?value.nativeTerminal:new Stamp(new File(value.directory,"mobi047-terminal.json"),65536);
+                need(terminal!=null,"late original native terminal unavailable");
+                Map<String,Object> parsed=Mobi047Contract.terminal(terminal.read.bytes,value.protocol,value.identity.leaderPid,
+                        value.session.requestsSent(),value.accepted,exit.intValue());
+                if(!value.nativeTerminalValid)Mobi047Contract.terminalFrame(value.session.terminal(deadline),value.protocol,
+                        terminal.read.bytes,(String)parsed.get("status"),(String)parsed.get("error"));
+                Stamp control=value.nativeTerminalValid?value.controlTrace:new Stamp(new File(value.directory,"control.ndjson"),1024*1024);
+                need(control!=null,"complete original control trace unavailable");terminal.verify();control.verify();
+                value.lateTerminal=new LateTerminal(terminal,control,exit.intValue());
+            }
+            late=value.lateTerminal;need(late.exit==exit.intValue(),"late held Process exit differs");
+            late.terminal.verify();late.control.verify();business.verify();requireRetained(value,submitted,deadline);
+            cleanup=value.scope.finishRetainedRecovery(true,submitted,deadline);
+            Mobi047LateRecovery.scope(cleanup,value.identity,submitted,deadline,System.nanoTime());
+            late.terminal.verify();late.control.verify();business.verify();requireRetained(value,submitted,deadline);known=true;
+        }catch(Exception invalid){
+            if(invalid instanceof InterruptedException)Thread.currentThread().interrupt();failure=error(invalid);
+        }
+        audit.put("original_business_result",business==null?null:business.ref());
+        audit.put("direct_process_exit_observed",direct);audit.put("actual_exit_code",exit);
+        audit.put("late_native_terminal",late==null?null:late.terminal.ref());
+        audit.put("late_control_trace",late==null?null:late.control.ref());
+        audit.put("late_native_terminal_bound",late!=null);
+        audit.put("generation_cleanup",cleanup==null?null:cleanup.evidence);
+        audit.put("cleanup_known",known);audit.put("error",failure);
+        audit.put("original_failed_result_changed",false);audit.put("original_failed_aggregate_changed",false);
+        audit.put("original_deadline_extended",false);audit.put("automatic_retry",false);
+        audit.put("automatic_restart",false);audit.put("external_model_used",false);
+        audit.put("inference_success",false);audit.put("business_completion_verified",false);
+        audit.put("slot_release_success_claimed_by_this_receipt",false);
+        try{
+            Stamp receipt=write(new File(value.directory,"mobi047-late-recovery-"+attempt+".json"),json(audit));
+            receipt.verify();
+            if(known){
+                business.verify();late.terminal.verify();late.control.verify();requireRetained(value,submitted,deadline);
+                Mobi047LateRecovery.scope(cleanup,value.identity,submitted,deadline,System.nanoTime());
+                value.lease.retireRequest(value.process,true,exit,cleanup,true);value.retired=true;
+                value.lease.releaseAfterTerminalPublication(true);
+                // Keep the failed TaskCleanup and all business history. Normal recovery ACK
+                // still requires its independent process/background inventory and user input.
+                lastCleanup=value.cleanup;if(task==value)task=null;
+            }
+        }catch(Exception uncommitted){ /* No durable fresh proof means no slot release. */ }
     }
     private static Map<String,Object> base(Task task,String schema){
         Map<String,Object> value=new LinkedHashMap<String,Object>();value.put("schema",schema);value.put("task_id",task.taskId);

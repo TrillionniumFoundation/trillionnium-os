@@ -13,8 +13,7 @@
     "native/vendor/llama/LICENSE",
     "native/vendor/llama/ggml-alloc.h",
     "native/vendor/llama/ggml-cpu.h",
-    "native/vendor/llama/ggml-opt.h",
-    "native/vendor/llama/gguf.h"
+    "native/vendor/llama/ggml-opt.h"
   ],
   "shared_sdk_headers_match": true,
   "model_pair_unchanged": true,

@@ -65,6 +65,7 @@ final class PublicPersonalNotesCustody {
         need(ProfileIdentity.uuid(generation)&&ProfileIdentity.hash(scopeSha)&&uid>=10000&&uid<90000
                 &&initial!=null&&recents!=null,"NOTES_CUSTODY_BINDING_INVALID");
         this.generation=generation;scopeSha256=scopeSha;this.uid=uid;
+        recents.requireHistoryCandidatesDetached(initial.allIds);
         requireNoNotes(initial);requireNoNotes(recents);
         for(String label:recents.hiddenLabels.values())need(!targetHidden(label),"NOTES_ALREADY_HAS_HIDDEN_TASK");
         Set<Integer> ids=new LinkedHashSet<Integer>(initial.allIds);ids.addAll(recents.allIds);
@@ -231,6 +232,7 @@ final class PublicPersonalNotesCustody {
         need(retiring&&!releasePrepared&&!releaseAttempted,"NOTES_RELEASE_ALREADY_PREPARED");
         try{
             observeChecked(frame,now);need(recents!=null,"NOTES_RELEASE_RECENTS_UNAVAILABLE");
+            recents.requireHistoryCandidatesDetached(frame.global.allIds);
             for(PublicOwnGroupPhysicalFence.RecentRecord row:recents.records.values()){
                 if(observed.containsKey(row.task)){
                     requireOwnedRecent(row);releaseRecents.put(row.task,row);
@@ -395,6 +397,7 @@ final class PublicPersonalNotesCustody {
                 }
             }
         }
+        recents.requireHistoryCandidatesDetached(frame.global.allIds);
         requireUnownedRecents(recents);requireHiddenBaseline(recents);return pendingDetached;
     }
     synchronized void enterRelease(){need(tokenPlan==null,"NOTES_TOKEN_RELEASE_TIME_REQUIRED");enterReleaseChecked();}
@@ -458,6 +461,7 @@ final class PublicPersonalNotesCustody {
             for(ProfileTaskPolicy.Leaf leaf:live.leaves.values())if(leaf.display!=display)
                 need(!pkg(leaf.name),"NOTES_TASK_ESCAPED_AFTER_RELEASE");
             requireUnownedRecents(recents);
+            recents.requireHistoryCandidatesDetached(live.allIds);
             releaseCensus.requirePhysicalIdentities(recents,observed.keySet(),uid);
             lastRecents.requirePhysicalIdentities(recents,observed.keySet(),uid);
             need(releaseHistory.equals(protectedHistory(recents)),"NOTES_PROTECTED_HISTORY_CHANGED_AFTER_RELEASE");

@@ -85,8 +85,9 @@ public final class PublicPersonalNotesAbsenceMain {
         ProfileTaskPolicy.Snapshot snapshot=BackgroundTaskOrganizer.profileSnapshot(atm);
         JSONObject live=liveEvidence(snapshot,r);
         String raw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
-        JSONObject recents=new JSONObject(PublicPersonalNotesHistory.absence(raw,r).evidence());
         JSONObject displays=displays(dm,r);
+        PublicPersonalNotesHistory.SampleContext historyContext=PublicPersonalNotesHistory.sampleContext(live,displays,r);
+        JSONObject recents=new JSONObject(PublicPersonalNotesHistory.absence(raw,r,historyContext).evidence());
         Map<Integer,String> physical=PublicOwnGroupPhysicalReader.read(wm,dm,0,()->r.deadline);
         if(!first)processes=processes(proc,r);
         need(SystemClock.elapsedRealtime()<r.deadline,"NOTES_SAMPLE_DEADLINE");

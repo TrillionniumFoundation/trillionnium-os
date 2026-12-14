@@ -41,6 +41,15 @@ final class PixelNativeCensusEvidence {
         "pair_graph_completed_elapsed_ms","pair_sealed_elapsed_ms","png_encode_started_elapsed_ms",
         "png_encode_completed_elapsed_ms","png_persisted_and_hashed_elapsed_ms",
         "publication_check_started_elapsed_ms","publication_check_completed_elapsed_ms"};
+    static final String CALENDAR_POST_PERSISTENCE_MODE="post_encoding_calendar_pair_history";
+    private static final String LEGACY_MODE="pre_encoding_paired_history";
+    static final String FILLED_QUERY_READ_MODE="post_encoding_filled_query_readonly_history";
+    private static final String[] CALENDAR_CLOCK_KEYS={"sample_graph_started_elapsed_ms","sample_graph_completed_elapsed_ms",
+        "capture_requested_elapsed_ms","screenshot_callback_elapsed_ms","png_encode_started_elapsed_ms",
+        "png_encode_completed_elapsed_ms","png_persisted_and_hashed_elapsed_ms","publication_check_started_elapsed_ms",
+        "pair_graph_started_elapsed_ms","pair_graph_completed_elapsed_ms","pair_sealed_elapsed_ms",
+        "publication_check_completed_elapsed_ms"};
+    private final String captureMode;
     final String receiptSha256;
     final int receiptBytes;
     private final byte[] raw;
@@ -81,7 +90,19 @@ final class PixelNativeCensusEvidence {
             String installedSetSha256,Png png,Map<String,Object> timeline){
         return new PixelNativeCensusEvidence(input,observationId,capturedAt,installedSetSha256,png,timeline);
     }
+    /** Read-only evidence of the actual new complete calendar graph after PNG persistence.
+     * Only the Service private same-read product chooses this factory; no input authority is created. */
+    static PixelNativeCensusEvidence fromCalendarPostPersistencePair(Map<String,Object> input,String observationId,long capturedAt,
+            String installedSetSha256,Png png,Map<String,Object> timeline,Map<String,Object> postPersistenceCensus){
+        need(postPersistenceCensus!=null,"actual complete post-persistence calendar census required");
+        return new PixelNativeCensusEvidence(input,observationId,capturedAt,installedSetSha256,png,timeline,postPersistenceCensus);
+    }
     private PixelNativeCensusEvidence(Map<String,Object> input,String id,long capturedAt,String installed,Png png,Map<String,Object> timeline){
+        this(input,id,capturedAt,installed,png,timeline,null);
+    }
+    private PixelNativeCensusEvidence(Map<String,Object> input,String id,long capturedAt,String installed,Png png,
+            Map<String,Object> timeline,Map<String,Object> postPersistenceCensus){
+        captureMode=postPersistenceCensus==null?LEGACY_MODE:CALENDAR_POST_PERSISTENCE_MODE;
         Map<String,Object> census=ObservationCaptureEvidence.freezeMap(input);
         need(census.keySet().equals(CENSUS_KEYS),"exact complete census fields");
         need(Boolean.TRUE.equals(census.get("complete"))&&Boolean.FALSE.equals(census.get("truncated"))
@@ -128,7 +149,9 @@ final class PixelNativeCensusEvidence {
         required.addAll(Arrays.asList("request_started_elapsed_ms","request_deadline_elapsed_ms","proof_copied_elapsed_ms"));
         need(clocks.keySet().equals(required),"exact original clock domain");
         long previous=number(clocks,"request_started_elapsed_ms");need(previous>=0,"original elapsed clock");
-        for(String key:CLOCK_KEYS){long at=number(clocks,key);need(at>=previous,"original capture timeline "+key);previous=at;}
+        for(String key:postPersistenceCensus==null?CLOCK_KEYS:CALENDAR_CLOCK_KEYS){
+            long at=number(clocks,key);need(at>=previous,"original capture timeline "+key);previous=at;
+        }
         long copied=number(clocks,"proof_copied_elapsed_ms"),deadline=number(clocks,"request_deadline_elapsed_ms");
         need(copied>=previous&&copied<deadline,"proof within original request deadline");
         need(number(clocks,"sample_graph_started_elapsed_ms")==number(census,"read_started_elapsed_ms")
@@ -147,6 +170,26 @@ final class PixelNativeCensusEvidence {
         value.put("png_width",png.width);value.put("png_height",png.height);
         value.put("installed_set_sha256",installed);value.put("snapshot_sha256",snapshot.sha);
         value.put("census",census);value.put("capture_stages",clocks);
+        if(postPersistenceCensus!=null){
+            Map<String,Object> actual=ObservationCaptureEvidence.freezeMap(postPersistenceCensus);
+            need(actual.keySet().equals(CENSUS_KEYS)&&Boolean.TRUE.equals(actual.get("complete"))
+                &&Boolean.FALSE.equals(actual.get("truncated"))&&"hidden".equals(actual.get("ime_visibility")),
+                "actual complete post-persistence census fields");
+            // These are the existing Service nativeAxEqual full-value fields, including every node/ref.
+            for(String key:new String[]{"identity","nodes","reported_windows","window","profile_owner"})
+                need(Objects.equals(census.get(key),actual.get(key)),"post-persistence complete calendar census changed: "+key);
+            for(String key:new String[]{"visited","retained","pending","child_slots_omitted","node_budget_omissions","text_budget_omissions"})
+                need(Objects.equals(census.get(key),actual.get(key)),"post-persistence complete census counter changed: "+key);
+            need(actual.get("profile_window") instanceof Map,"actual new profile-window witness");
+            long began=number(actual,"read_started_elapsed_ms"),ended=number(actual,"read_completed_elapsed_ms");
+            need(began>=number(clocks,"pair_graph_started_elapsed_ms")&&began>=number(clocks,"png_persisted_and_hashed_elapsed_ms")
+                &&ended>=began&&ended<=number(clocks,"pair_graph_completed_elapsed_ms")
+                &&number(actual,"census_captured_elapsed_ms")>=began&&number(actual,"census_captured_elapsed_ms")<=ended
+                &&number(clocks,"publication_check_started_elapsed_ms")==number(clocks,"pair_graph_started_elapsed_ms"),
+                "same actual post-persistence calendar read clocks");
+            value.put("capture_order",captureMode);value.put("post_persistence_pair_census",actual);
+            value.put("post_persistence_pair_census_sha256",fingerprint(actual));
+        }
         value.put("complete_original_graph",true);value.put("retained_subset_used_as_full_census",false);
         value.put("same_instant_pixels_and_ax_claimed",false);value.put("current_tree_claimed",false);
         value.put("publication_refreshes_capture_age",false);value.put("grants_action_authority",false);
@@ -154,7 +197,99 @@ final class PixelNativeCensusEvidence {
         receipt=ObservationCaptureEvidence.freezeMap(value);raw=ObservationCaptureEvidence.canonicalBytes(receipt);
         receiptBytes=raw.length;receiptSha256=ObservationCaptureEvidence.hash(raw);persisted=false;
     }
+    /** A/B/C are actual complete reads in one ordinary filled-query request.
+     * This new mode records classified history; the legacy equal and calendar
+     * factories keep their existing order and predicates unchanged. */
+    static PixelNativeCensusEvidence fromFilledQueryReadHistory(Map<String,Object> input,String observationId,long capturedAt,
+            String installedSetSha256,Png png,Map<String,Object> timeline,Map<String,Object> pairedCensus,
+            Map<String,Object> publicationCensus,String literal,String goalSha,Map<String,Object> readScope){
+        PixelNativeCensusEvidence original=fromCapturedGraph(input,observationId,capturedAt,installedSetSha256,png,timeline);
+        return new PixelNativeCensusEvidence(original,pairedCensus,publicationCensus,literal,goalSha,readScope);
+    }
+    private PixelNativeCensusEvidence(PixelNativeCensusEvidence original,Map<String,Object> paired,
+            Map<String,Object> publication,String literal,String goalSha,Map<String,Object> readScope){
+        need(!original.persisted&&LEGACY_MODE.equals(original.captureMode),"one original pre-encoding filled-query pair");
+        captureMode=FILLED_QUERY_READ_MODE;binding=original.binding;clocks=original.clocks;snapshot=original.snapshot;
+        need(sha(goalSha)&&goalSha.equals(snapshot.env.get("goal_sha256")),"same complete filled-query goal");
+        Map<String,Object> first=map(original.receipt,"census"),second=ObservationCaptureEvidence.freezeMap(paired),
+                third=ObservationCaptureEvidence.freezeMap(publication);
+        requireFilledReadInterval(second,number(clocks,"pair_graph_started_elapsed_ms"),number(clocks,"pair_graph_completed_elapsed_ms"));
+        requireFilledReadInterval(third,number(clocks,"publication_check_started_elapsed_ms"),number(clocks,"publication_check_completed_elapsed_ms"));
+        need(number(third,"read_started_elapsed_ms")>=number(clocks,"png_persisted_and_hashed_elapsed_ms"),
+                "filled-query C must be a new complete post-persistence read");
+        Map<String,Object> sourceBinding=new TreeMap<String,Object>(binding);
+        sourceBinding.put("profile_action_identity",first.get("profile_owner"));
+        String installed=(String)original.receipt.get("installed_set_sha256");
+        Map<String,Object> ab=NativeXiaomiSearchInputObservation.compareFilledQueryReadOnlyCensuses(
+                first,second,sourceBinding,installed,literal,goalSha);
+        Map<String,Object> ac=NativeXiaomiSearchInputObservation.compareFilledQueryReadOnlyCensuses(
+                first,third,sourceBinding,installed,literal,goalSha);
+        Map<String,Object> scope=ObservationCaptureEvidence.freezeMap(readScope);
+        need(scope.keySet().equals(keys("request_id capture_events pair_completed_events post_encoding_completed_events"))
+                &&scope.get("request_id") instanceof String&&((String)scope.get("request_id")).matches("[0-9a-f]{32}"),
+                "same original filled-query read scope");
+        requireFilledContentMarks(scope.get("capture_events"),scope.get("pair_completed_events"));
+        requireFilledContentMarks(scope.get("pair_completed_events"),scope.get("post_encoding_completed_events"));
+        Map<String,Object> history=new TreeMap<String,Object>();
+        history.put("schema","hepta.xiaomi-filled-query-pixel-read-history.v1");history.put("purpose","observe_filled_product_query");
+        history.put("query_literal",literal);history.put("goal_sha256",goalSha);history.put("read_scope",scope);
+        history.put("paired_census",second);history.put("publication_census",third);
+        history.put("paired_comparison",ab);history.put("publication_comparison",ac);
+        history.put("read_only",true);history.put("grants_action_authority",false);history.put("grants_publication",false);
+        history.put("business_completion_verified",false);history.put("published_pair_is_current_tree_claimed",false);
+        Map<String,Object> value=new TreeMap<String,Object>(original.receipt);
+        value.put("capture_order",captureMode);value.put("filled_query_readonly_history",history);
+        receipt=ObservationCaptureEvidence.freezeMap(value);raw=ObservationCaptureEvidence.canonicalBytes(receipt);
+        need(raw.length<=ObservationCaptureEvidence.MAX_RECEIPT_BYTES,"complete filled-query receipt byte bound");
+        receiptBytes=raw.length;receiptSha256=ObservationCaptureEvidence.hash(raw);persisted=false;
+    }
+    private static void requireFilledReadInterval(Map<String,Object> census,long started,long completed){
+        need(census.keySet().equals(CENSUS_KEYS)&&Boolean.TRUE.equals(census.get("complete"))
+                &&Boolean.FALSE.equals(census.get("truncated"))&&"hidden".equals(census.get("ime_visibility")),
+                "exact complete filled-query census fields");
+        need(census.get("nodes") instanceof List&&number(census,"visited")==((List<?>)census.get("nodes")).size()
+                &&number(census,"pending")==0&&number(census,"child_slots_omitted")==0
+                &&number(census,"node_budget_omissions")==0&&number(census,"text_budget_omissions")==0,
+                "all filled-query census nodes and child slots required");
+        int retained=0;for(Object value:(List<?>)census.get("nodes")){
+            need(value instanceof Map,"actual filled-query node value");
+            if(((Map<?,?>)value).get("ref_signature_sha256")!=null)retained++;
+        }
+        need(retained==number(census,"retained"),"complete filled-query retained reference count");
+        long a=number(census,"read_started_elapsed_ms"),b=number(census,"read_completed_elapsed_ms"),at=number(census,"census_captured_elapsed_ms");
+        need(started>=0&&a>=started&&b>=a&&b<=completed&&at>=a&&at<=b,"actual complete filled-query read interval");
+    }
+    private static void requireFilledContentMarks(Object before,Object after){
+        need(before instanceof List&&after instanceof List&&((List<?>)before).size()==4&&((List<?>)after).size()==4,
+                "full original event watermarks");
+        List<?> a=(List<?>)before,b=(List<?>)after;long[] x=new long[4],y=new long[4];
+        for(int i=0;i<4;i++){
+            need((a.get(i) instanceof Long||a.get(i) instanceof Integer)&&(b.get(i) instanceof Long||b.get(i) instanceof Integer),
+                    "actual event counts");
+            x[i]=((Number)a.get(i)).longValue();y[i]=((Number)b.get(i)).longValue();
+            need(x[i]>=0&&y[i]>=0,"nonnegative event counts");
+        }
+        need(x[1]==0&&y[1]==0&&x[3]==y[3]&&y[0]>=x[0]&&y[2]>=x[2]&&y[0]-x[0]==y[2]-x[2],
+                "filled-query read admits only same-boundary known content history");
+    }
+    Map<String,Object> filledQueryReadSummary(){
+        need(persisted&&FILLED_QUERY_READ_MODE.equals(captureMode),"persisted explicit filled-query history");
+        Map<String,Object> h=map(receipt,"filled_query_readonly_history"),scope=map(h,"read_scope"),out=new TreeMap<String,Object>();
+        out.put("schema","hepta.xiaomi-filled-query-pixel-read-summary.v1");out.put("purpose","observe_filled_product_query");
+        out.put("query_literal",h.get("query_literal"));out.put("goal_sha256",h.get("goal_sha256"));
+        out.put("request_id",scope.get("request_id"));out.put("receipt_sha256",receiptSha256);out.put("receipt_bytes",receiptBytes);
+        out.put("original_census_sha256",fingerprint(receipt.get("census")));
+        out.put("paired_census_sha256",fingerprint(h.get("paired_census")));
+        out.put("publication_census_sha256",fingerprint(h.get("publication_census")));
+        out.put("paired_comparison_sha256",fingerprint(h.get("paired_comparison")));
+        out.put("publication_comparison_sha256",fingerprint(h.get("publication_comparison")));
+        out.put("complete_census_event_watermark",scope.get("post_encoding_completed_events"));
+        out.put("historical_planning_only",true);out.put("grants_action_authority",false);
+        out.put("grants_publication",false);out.put("business_completion_verified",false);
+        return ObservationCaptureEvidence.freezeMap(out);
+    }
     private PixelNativeCensusEvidence(PixelNativeCensusEvidence original){
+        captureMode=original.captureMode;
         raw=original.raw;receipt=original.receipt;binding=original.binding;clocks=original.clocks;snapshot=original.snapshot;
         receiptBytes=original.receiptBytes;receiptSha256=original.receiptSha256;persisted=true;
     }
@@ -172,6 +307,15 @@ final class PixelNativeCensusEvidence {
                 "same persisted pixel query installation and goal required");
         NativeXiaomiSearchInputObservation.compareFilledQuery(snapshot,snapshot,literal);
     }
+    /** The same persisted original census may qualify an empty-query source.
+     * No pixels are reinterpreted as native text and no fresh input is granted. */
+    void requireEmptyQuerySource(String installedSetSha256,String goalSha256){
+        need(persisted&&sha(installedSetSha256)&&sha(goalSha256)
+                &&installedSetSha256.equals(receipt.get("installed_set_sha256"))
+                &&goalSha256.equals(snapshot.env.get("goal_sha256")),
+                "same persisted pixel empty-query installation and goal required");
+        NativeXiaomiSearchInputObservation.compare(snapshot,snapshot);
+    }
     byte[] receiptBytes(){return raw.clone();}
     Map<String,Object> completeReceipt(){return receipt;}
     Map<String,Object> summary(){
@@ -186,6 +330,7 @@ final class PixelNativeCensusEvidence {
         out.put("complete_original_graph",true);out.put("same_instant_pixels_and_ax_claimed",false);
         out.put("current_tree_claimed",false);out.put("grants_action_authority",false);
         out.put("business_completion_verified",false);out.put("navigation_route_bound",false);
+        if(FILLED_QUERY_READ_MODE.equals(captureMode))out.put("filled_query_readonly_history",filledQueryReadSummary());
         return ObservationCaptureEvidence.freezeMap(out);
     }
     void requirePublished(Map<String,Object> actual,Map<String,Object> capture,int visited,int retained){
@@ -193,11 +338,13 @@ final class PixelNativeCensusEvidence {
         need(actual!=null&&actual.keySet().equals(FRAME_KEYS),"complete actual published pixel identity");
         for(String key:FRAME_KEYS)need(Objects.equals(binding.get(key),actual.get(key)),"published pixel/census identity changed: "+key);
         need(capture!=null&&"hepta.observation-capture.v1".equals(capture.get("schema"))
-            &&"pre_encoding_paired_history".equals(capture.get("mode")),"ordinary original pixel pair required");
+            &&captureMode.equals(capture.get("mode")),"same original pixel pair capture order required");
         for(String key:CLOCK_KEYS)if(!key.startsWith("publication_check_"))
             need(Objects.equals(clocks.get(key),capture.get(key)),"published capture stage changed: "+key);
         long rechecks=number(capture,"post_effect_window_recheck_count");
         need(rechecks==0||rechecks==1,"original bounded publication recheck");
+        if(CALENDAR_POST_PERSISTENCE_MODE.equals(captureMode))need(rechecks==0,
+                "calendar post-persistence pair cannot borrow a post-effect recheck");
         if(rechecks==0){
             for(String key:new String[]{"publication_check_started_elapsed_ms","publication_check_completed_elapsed_ms"})
                 need(Objects.equals(clocks.get(key),capture.get(key)),"published original window check differs");
@@ -207,6 +354,22 @@ final class PixelNativeCensusEvidence {
                 &&Boolean.TRUE.equals(capture.get("historical_pair_after_known_target_event")),"original window-check history missing");
             need(number(capture,"publication_check_started_elapsed_ms")>=number(clocks,"proof_copied_elapsed_ms")
                 &&number(capture,"publication_check_completed_elapsed_ms")>=number(capture,"publication_check_started_elapsed_ms"),"later original window check clock");
+        }
+        if(FILLED_QUERY_READ_MODE.equals(captureMode)){
+            need(rechecks==0,"filled-query history cannot borrow a post-effect recheck");
+            need(Boolean.TRUE.equals(capture.get("historical_filled_query_planning_only"))
+                    &&Boolean.FALSE.equals(capture.get("filled_query_later_content_relabelled_as_census_coverage"))
+                    &&Boolean.FALSE.equals(capture.get("filled_query_later_content_grants_dispatch")),
+                    "explicit read-only filled-query publication");
+            need(Objects.equals(filledQueryReadSummary(),capture.get("filled_query_readonly_history")),
+                    "same persisted complete filled-query receipt");
+            Map<String,Object> scope=map(map(receipt,"filled_query_readonly_history"),"read_scope");
+            Object endpoint=scope.get("post_encoding_completed_events"),publishedMarks=capture.get("filled_query_publication_event_watermark");
+            need(Objects.equals(endpoint,capture.get("filled_query_complete_census_event_watermark")),
+                    "later content cannot advance the complete census endpoint");
+            requireFilledContentMarks(endpoint,publishedMarks);
+            need(number(capture,"publication_check_event_watermark")==((Number)((List<?>)endpoint).get(0)).longValue(),
+                    "publication retains the actual complete C watermark");
         }
         long published=number(capture,"published_elapsed_ms"),at=number(binding,"captured_elapsed_ms");
         need(published>=number(clocks,"proof_copied_elapsed_ms")&&published>=number(capture,"publication_check_completed_elapsed_ms")

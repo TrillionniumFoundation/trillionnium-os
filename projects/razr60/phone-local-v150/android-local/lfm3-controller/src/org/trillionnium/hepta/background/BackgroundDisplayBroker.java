@@ -60,6 +60,9 @@ public final class BackgroundDisplayBroker {
     private final PublicPolicyFailureAudit publicPolicyFailures=new PublicPolicyFailureAudit();
     private final Object dispatchGate = new Object();
     private volatile WindowInfosCapture calendarWindowCapture;
+    private final GeneralAppBackRequest.Attempts generalBackAttempts=new GeneralAppBackRequest.Attempts();
+    private volatile JSONObject generalBackEvidence;
+    private volatile String generalBackRequestId;
     private volatile JSONObject calendarProbeEvidence;
     private volatile String calendarProbeRequest;
     // Dedicated date handler; this lease retains its one-use dispatch claim.
@@ -97,6 +100,11 @@ public final class BackgroundDisplayBroker {
     private final PublicOwnGroupScreenLease publicScreenLease;
     private volatile PowerManager publicPowerManager;
     private Method newDisplayWakeLock;
+    private final AtomicBoolean publicActivationEntered=new AtomicBoolean();
+    private volatile PublicOwnGroupActivationJournal publicActivationJournal;
+    private volatile int publicActivationWakeCalls;
+    private volatile boolean publicActivationAlreadyOn;
+    private volatile PublicOwnGroupActivation.Census publicActivationLastCall;
     private final AtomicBoolean publicAdmissionRetired=new AtomicBoolean();
     private final PublicOwnGroupSurfaceRetirement publicSurfaceRetirement=new PublicOwnGroupSurfaceRetirement();
     // Only the object actually returned by this session's create API. Never reconstructed from an id or wire.
@@ -112,6 +120,7 @@ public final class BackgroundDisplayBroker {
     private volatile LocalSocket connection;
     // Only an authenticated, already admitted profile or personal Notes close RPC owns this peer.
     private volatile LocalSocket authenticatedProfileClosePeer;
+    private volatile PublicPreparationErrorReply preparationErrorReply;
     private volatile LocalServerSocket server;
     private volatile Context shell;
     private volatile DisplayManager displays;
@@ -150,6 +159,7 @@ public final class BackgroundDisplayBroker {
     private final ProfileDisplayCustody profileCustody=new ProfileDisplayCustody();
     private final AtomicBoolean retainedCleanupServerStarted=new AtomicBoolean();
     private final RetainedProfileCleanupAttempt retainedCleanupAttempt;
+    private final RetainedEmptyDisplayAttempt retainedEmptyDisplayAttempt;
     private final Set<String> fixedToolsConsumed=new HashSet<String>();
     private final java.util.Map<String,JSONObject> fixedIntentProofs=new java.util.LinkedHashMap<String,JSONObject>();
     private final java.util.Map<String,JSONObject> taskLaunchPolicies=new java.util.LinkedHashMap<String,JSONObject>();
@@ -157,6 +167,7 @@ public final class BackgroundDisplayBroker {
     private BackgroundDisplayBroker(BrokerProtocol.Config config) throws BrokerProtocol.Refusal {
         this.config = config;
         retainedCleanupAttempt=new RetainedProfileCleanupAttempt(config,SystemClock::elapsedRealtime);
+        retainedEmptyDisplayAttempt=new RetainedEmptyDisplayAttempt(config,SystemClock::elapsedRealtime,retainedCleanupAttempt);
         if (config.expiresElapsedMs <= started) throw new BrokerProtocol.Refusal("START_EXPIRED");
         if(config.publicOwnGroupScope!=null&&config.publicOwnGroupScope.createdElapsedMs>started)
             throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_CREATED_IN_FUTURE");
@@ -189,6 +200,11 @@ public final class BackgroundDisplayBroker {
         } catch (Throwable error) {
             exit = 70;
             String code = code(error);
+            // Preserve an outer/startup failure before finally retires the lease.
+            // Fixed diagnostic labels are not a request or an execution capability.
+            if (broker != null) try {
+                broker.publicPolicyFailures.recordOperation("broker_main", "UNKNOWN", code, error, SystemClock.elapsedRealtime());
+            } catch (Throwable ignored) { /* The original failure and cleanup remain decisive. */ }
             try { System.err.println(new JSONObject().put("schema", "hepta.background-broker-terminal.v1")
                 .put("error", code).put("state", broker == null ? "INITIAL" : broker.state)); }
             catch (Throwable ignored) { System.err.println("background_broker_failed"); }
@@ -263,12 +279,13 @@ public final class BackgroundDisplayBroker {
         if(config.publicOwnGroupScope!=null&&config.profileTarget==null
                 &&config.packages.size()==1&&config.packages.contains(PublicPersonalNotesCustody.PACKAGE)){
             android.content.pm.ApplicationInfo before=shell.getPackageManager().getApplicationInfo(PublicPersonalNotesCustody.PACKAGE,0);
-            PublicOwnGroupPhysicalFence.RecentCensus recents=PublicOwnGroupPhysicalFence.inspectRecents(
+            PublicOwnGroupPhysicalFence.RecentCensus recents=PublicOwnGroupPhysicalFence.inspectHistoryCandidates(
                     BackgroundTaskOrganizer.profileRecents(()->Math.min(expires,started+STARTUP_MS)));
             ProfileTaskPolicy.Snapshot actual=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
             android.content.pm.ApplicationInfo after=shell.getPackageManager().getApplicationInfo(PublicPersonalNotesCustody.PACKAGE,0);
             if(before==null||after==null||before.uid!=after.uid||!before.enabled||!after.enabled
                     ||before.sourceDir==null||!before.sourceDir.equals(after.sourceDir))throw new BrokerProtocol.Refusal("NOTES_INSTALLATION_CHANGED");
+            recents.requireHistoryCandidatesDetached(actual.allIds);
             publicNotesCustody=new PublicPersonalNotesCustody(config.generation,config.publicOwnGroupScope.sha256,before.uid,actual,recents);
         }
         if(config.publicOwnGroupScope!=null)publicTaskFence=config.profileTarget==null?new PublicOwnGroupTaskFence(
@@ -278,11 +295,12 @@ public final class BackgroundDisplayBroker {
         frameworkReady = true;
         Thread locks = new Thread(() -> {
             while (serve && !closing.get()) {
-                try { requireUnlocked(); Thread.sleep(100); }
+                try { requireUnlocked(true); Thread.sleep(100); }
                 catch (Throwable error) {
                     // requireUnlocked may have entered just before the ordinary close retired
                     // the wake lock. Its late result cannot cut the close reader off mid-frame.
-                    if(!profileCloseReplyPending(SystemClock.elapsedRealtime()))shutdown(code(error));
+                    long now=SystemClock.elapsedRealtime();
+                    if(!profileCloseReplyPending(now)&&!preparationFailureReplyPending(now))shutdown(code(error));
                     return;
                 }
             }
@@ -339,6 +357,9 @@ public final class BackgroundDisplayBroker {
                         connectionDeadline = requestDeadline;
                         if(config.publicOwnGroupScope!=null&&(config.profileTarget!=null||publicNotesCustody!=null)&&"close".equals(request.operation))
                             authenticatedProfileClosePeer=accepted;
+                        preparationErrorReply=PublicPreparationErrorReply.authenticated(
+                                config.publicOwnGroupScope!=null&&config.profileTarget!=null,request.operation,
+                                request,accepted,SystemClock.elapsedRealtime(),requestDeadline);
                         response = perform(request);
                         receipts.remember(request, response);
                     }
@@ -358,6 +379,10 @@ public final class BackgroundDisplayBroker {
                     if(keepOriginalFailure)retired.put("public_scope_retirement_error","PUBLIC_SCOPE_RETIRED");
                     response=retired.toString().getBytes(StandardCharsets.UTF_8);
                 }
+                PublicPreparationErrorReply failureReply=preparationErrorReply;
+                if(failureReply!=null&&failureReply.armedFor(accepted)
+                        &&!failureReply.pending(accepted,SystemClock.elapsedRealtime(),preparationFailureCleanupDeadline()))
+                    throw new IOException("PREPARATION_FAILURE_REPLY_DEADLINE");
                 BrokerProtocol.writeFrame(accepted.getOutputStream(), response);
                 // Only perform(close) may set closing. A rejected close envelope cannot retire the session.
                 // Its successfully authenticated response is flushed before the loop notices closing.
@@ -366,7 +391,7 @@ public final class BackgroundDisplayBroker {
                 if (requestDeadline != 0) shutdown("CLIENT_TRANSPORT_LOST");
             } finally {
                 try { accepted.close(); } catch (IOException ignored) {}
-                authenticatedProfileClosePeer=null;
+                authenticatedProfileClosePeer=null;preparationErrorReply=null;
                 connection = null; requestDeadline = 0; connectionDeadline = 0;activeRequestPeerPid=-1;
             }
         }
@@ -438,6 +463,7 @@ public final class BackgroundDisplayBroker {
                     if (closing.get()) throw new BrokerProtocol.Refusal("SESSION_CLOSING");
                     setImePolicy.invoke(windowManager, displayId, imeHide);
                     verifyDisplay();
+                    activatePublicDisplay(created,displayInitializationDeadline,r);
                     acquirePublicScreenLease(created,displayInitializationDeadline);
                     if(publicNotesCustody!=null){
                         publicNotesCustody.bindDisplay(displayId);
@@ -474,7 +500,7 @@ public final class BackgroundDisplayBroker {
                             scope.ownerSha256,scope.appUid,scope.targetUserId,scope.createdElapsedMs,scope.expiresElapsedMs);
                     permissionControllerUi=PublicPermissionControllerUi.bind(r.controllerUi,originScope,
                             config.ownerUid,activeRequestPeerPid,BackgroundTaskOrganizer.readOnlyControllerTask(
-                            activityTasks,r.controllerUi.task,r.controllerUi.display,()->Math.min(r.deadline,expires)),displayId,SystemClock.elapsedRealtime());
+                            activityTasks,displays,r.controllerUi.task,r.controllerUi.display,()->Math.min(r.deadline,expires)),displayId,SystemClock.elapsedRealtime());
                 }
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_PHYSICAL_BASELINE);
                 permissionPhysicalBaseline=permissionPhysicalFence(r);permissionProjectionBaseline=permissionProjectionCurrent;profilePreparing=true;
@@ -483,15 +509,25 @@ public final class BackgroundDisplayBroker {
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_STATE_ACTIVE_GUARD);
                 requirePermissionPreparing(r);
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_STATE_SAMPLE);
-                profilePreparationState=config.publicOwnGroupScope!=null
-                        &&initializationHistoryResampleAllowed(r.operation,profilePreparationState,profilePreparing,
-                                profilePermissionWindowRequested,dispatched,profileRequestDispatched,effectInFlight)
+                // Freeze this authenticated request's read-only admission before
+                // sampling: APP_READY may become PERMISSION_PENDING within the
+                // same full read. No operation, budget, or deadline is extended.
+                final String preparationStateBeforeSample=profilePreparationState;
+                final boolean initializationReadRetryAllowed=config.publicOwnGroupScope!=null
+                        &&initializationHistoryResampleAllowed(r.operation,preparationStateBeforeSample,profilePreparing,
+                                profilePermissionWindowRequested,dispatched,profileRequestDispatched,effectInFlight);
+                profilePreparationState=initializationReadRetryAllowed
                         ?profileOwnedTask.initializationStateWithHistoryRetry(Math.min(r.deadline,expires))
                         :profileOwnedTask.initializationState(Math.min(r.deadline,expires));
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_STATE_PHYSICAL_FENCE);
-                requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,
-                        initializationHistoryResampleAllowed(r.operation,profilePreparationState,profilePreparing,
-                                profilePermissionWindowRequested,dispatched,profileRequestDispatched,effectInFlight)));
+                final boolean initializationPhysicalRetryAllowed=initializationPhysicalResampleAllowed(r.operation,
+                        config.publicOwnGroupScope!=null,preparationStateBeforeSample,profilePreparationState,profilePreparing,
+                        profilePermissionWindowRequested,dispatched,profileRequestDispatched,effectInFlight);
+                if(config.publicOwnGroupScope!=null)
+                    acceptPermissionPreparationRead(publicPermissionPhysicalFence(r,initializationPhysicalRetryAllowed,
+                            initializationReadRetryAllowed&&"APP_READY".equals(profilePreparationState)
+                            &&config.profileTarget instanceof ProfileTarget&&"ctrip.android.view".equals(config.profileTarget.packageName)));
+                else requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,initializationReadRetryAllowed));
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_STATE_REFRESH);
                 refreshProfileTaskEvidence();
             } else if(config.profileTarget!=null&&"permission_window".equals(r.operation)) {
@@ -575,6 +611,8 @@ public final class BackgroundDisplayBroker {
                 // Dedicated authenticated profile operation. The App sends this
                 // only through its private one-use ActionWork/Slot-bound attempt.
                 dispatched=dispatchCalendarDate(r);
+            } else if(config.profileTarget!=null&&GeneralAppBackRequest.OP.equals(r.operation)) {
+                dispatched=backGeneralApp(r);
             } else if(config.profileTarget!=null&&"back".equals(r.operation)) {
                 dispatched=backProfile(r);
             } else if ("launch".equals(r.operation)||FixedIntentTools.isTool(r.operation)) {
@@ -587,7 +625,7 @@ public final class BackgroundDisplayBroker {
                 if(FixedIntentTools.isTool(r.operation)){
                     fixedTarget=FixedIntentDispatch.inspect(shell,config.ownerUid,r.operation);
                     if(fixedTarget.uid!=r.targetUid)throw new BrokerProtocol.Refusal("FIXED_TARGET_UID_CHANGED");
-                    intent=FixedIntentDispatch.intent(fixedTarget,r.payload);
+                    intent=FixedIntentDispatch.intent(fixedTarget,r.payload,r.notesTitle);
                     resolvedType=FixedIntentTools.forAction(r.operation).mimeType;
                 }else{
                     fixedTarget=null;resolvedType=null;
@@ -640,12 +678,12 @@ public final class BackgroundDisplayBroker {
                     }
                     if(fixedTarget!=null){
                         if(!fixedToolsConsumed.add(r.operation))throw new BrokerProtocol.Refusal("FIXED_TOOL_ALREADY_CONSUMED");
-                        fixedIntentProofs.put(r.requestId,new JSONObject().put("schema","hepta.background-fixed-intent.v1")
+                        fixedIntentProofs.put(r.requestId,withFixedNotesTitle(new JSONObject().put("schema",r.notesTitle==null?"hepta.background-fixed-intent.v1":FixedIntentTools.NAMED_BACKGROUND_SCHEMA)
                             .put("request_id",r.requestId).put("generation",config.generation).put("display_id",displayId)
                             .put("action",r.operation).put("attempt_id",r.attemptId).put("payload_sha256",FixedIntentTarget.payloadSha256(r.payload))
                             .put("target",new JSONObject(fixedTarget.evidence())).put("ordinary_caller_uid",config.ownerUid)
                             .put("resolved_type",resolvedType==null?JSONObject.NULL:resolvedType).put("attempt_consumed",true)
-                            .put("goal_independently_verified",false));
+                            .put("goal_independently_verified",false),r.notesTitle));
                     }
                     dispatched = true; launched.add(r.packageName);
                     if(publicNotesCustody!=null){
@@ -722,6 +760,11 @@ public final class BackgroundDisplayBroker {
             try{publicPolicyFailures.recordOperation(r.operation,r.requestId,code(error),error,SystemClock.elapsedRealtime());}
             catch(Throwable ignored){}
             if(config.profileTarget!=null)dispatched|=profileRequestDispatched;
+            // Arm only the original authenticated read before cleanup retires
+            // admission. No effect, successful response or new peer is covered.
+            PublicPreparationErrorReply failureReply=preparationErrorReply;
+            if(failureReply!=null)failureReply.arm(r,connection,SystemClock.elapsedRealtime(),CLEANUP_MS,
+                    closing.get(),dispatched,profileRequestDispatched,effectInFlight);
             beginCleanup(code(error));
             awaitCleanup(Math.max(1, Math.min(CLEANUP_MS, r.deadline - SystemClock.elapsedRealtime())));
             serve = false;
@@ -742,26 +785,29 @@ public final class BackgroundDisplayBroker {
 
     private void recheckProfile(boolean ready,long deadline)throws Exception {
         if(profilePackages==null)throw new BrokerProtocol.Refusal("PROFILE_PLATFORM_UNAVAILABLE");
-        ProfilePackages.Readback actual=profilePackages.read(config.profileTarget.profile.userId,config.profileTarget.packageName,ready,deadline);
+        ProfilePackages.Readback actual=profilePackages.readBound(config.profileTarget,ready,deadline);
         if(!config.profileTarget.same(actual.target))throw new BrokerProtocol.Refusal("PROFILE_INSTALLATION_IDENTITY_CHANGED");
         profileReadback=actual;
     }
     private ProfileTaskPolicy.Snapshot profileTargetSnapshot()throws Exception{
         return config.publicOwnGroupScope==null?BackgroundTaskOrganizer.profileSnapshot(activityTasks)
-                :ProfileTaskPlatform.targetSnapshot(activityTasks,config.profileTarget,()->profileDeadline());
+                :ProfileTaskPlatform.targetSnapshot(activityTasks,config.profileTarget,profileReadback.activity,()->profileDeadline());
     }
     private ProfilePackages.Readback profilePreflight(long deadline)throws Exception{
         if(config.publicOwnGroupScope==null)return ProfileTaskPlatform.preflight(activityTasks,profilePackages,config.profileTarget,deadline);
         ProfilePackages.Readback actual=ProfileTaskPlatform.publicPreflight(activityTasks,profilePackages,config.profileTarget,deadline);
         long began=SystemClock.elapsedRealtime();String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
-        ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+        ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks)
+                .withResolvedActivity(actual.target,actual.activity);
         if(publicProfileHistory==null)publicProfileHistory=new PublicProfileRecentHistory.Baseline(
-                PublicProfileRecentHistory.currentTargetHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime),
+                actual.target instanceof ExplicitProfileTarget
+                        ?PublicProfileRecentHistory.currentAbsence(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime)
+                        :PublicProfileRecentHistory.currentTargetHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime),
                 SystemClock.elapsedRealtime());
         else publicProfileHistory.requireCurrentTargetAbsent(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime);
         // Both actual Binder samples still reject the selected target; unrelated
         // physical tasks require independent full UID/Recents identity joins.
-        ProfileTaskPlatform.targetSnapshot(activityTasks,actual.target,()->deadline).requireDedicatedEmpty(actual.target);return actual;
+        ProfileTaskPlatform.targetSnapshot(activityTasks,actual.target,actual.activity,()->deadline).requireDedicatedEmpty(actual.target);return actual;
     }
     private long profileDeadline(){
         Long retainedDeadline=retainedReadDeadline.get();
@@ -799,13 +845,7 @@ public final class BackgroundDisplayBroker {
         return permissionPhysicalFence(r,false);
     }
     private java.util.Map<Integer,String> permissionPhysicalFence(BrokerProtocol.Request r,boolean permissionExitRetryAllowed)throws Exception{
-        if(config.publicOwnGroupScope!=null){
-            guard(r,true);if(permissionControllerUi!=null)permissionControllerUi.requirePeer(config.ownerUid,activeRequestPeerPid);
-            PublicOwnGroupPhysicalReader.InitializationRead value=PublicOwnGroupPhysicalReader.readInitialization(windowManager,displays,activityTasks,
-                    publicOwnGroupFramework,config.publicOwnGroupScope,config.profileTarget,displayId,displayName,permissionControllerUi,profileOwnedTask,
-                    permissionExitRetryAllowed,()->Math.min(r.deadline,expires));
-            guard(r,true);permissionProjectionCurrent=value.projection;permissionPhysicalAudit=value.physicalAudit;return value.physicalAudit;
-        }
+        if(config.publicOwnGroupScope!=null)return publicPermissionPhysicalFence(r,permissionExitRetryAllowed).physicalAudit;
         if(permissionControllerUi!=null){
             guard(r,true);permissionControllerUi.requirePeer(config.ownerUid,activeRequestPeerPid);
             java.util.Map<Integer,String> value=PublicOwnGroupPhysicalReader.readControllerInitialization(windowManager,displays,
@@ -816,6 +856,29 @@ public final class BackgroundDisplayBroker {
                 ProfilePermissionPhysicalReader.read(windowManager,displays,config.profileTarget.profile.userId,()->Math.min(r.deadline,expires)):
                 PublicOwnGroupPhysicalReader.read(windowManager,displays,config.profileTarget,()->Math.min(r.deadline,expires));
         guard(r,true);return value;
+    }
+    private PublicOwnGroupPhysicalReader.InitializationRead publicPermissionPhysicalFence(BrokerProtocol.Request r,
+            boolean permissionExitRetryAllowed)throws Exception{
+        return publicPermissionPhysicalFence(r,permissionExitRetryAllowed,false);
+    }
+    private PublicOwnGroupPhysicalReader.InitializationRead publicPermissionPhysicalFence(BrokerProtocol.Request r,
+            boolean permissionExitRetryAllowed,boolean taskInfoRetryAllowed)throws Exception{
+        if(taskInfoRetryAllowed&&!(permissionExitRetryAllowed&&r!=null&&"prepare_state".equals(r.operation)
+                &&config.profileTarget instanceof ProfileTarget&&"ctrip.android.view".equals(config.profileTarget.packageName)
+                &&profilePreparing&&"APP_READY".equals(profilePreparationState)&&!profilePermissionWindowRequested
+                &&!profileRequestDispatched&&!effectInFlight))
+            throw new IOException("PROFILE_INITIALIZATION_TASKINFO_SCOPE_INVALID");
+        guard(r,true);if(permissionControllerUi!=null)permissionControllerUi.requirePeer(config.ownerUid,activeRequestPeerPid);
+        PublicOwnGroupPhysicalReader.InitializationRead value=PublicOwnGroupPhysicalReader.readInitialization(windowManager,displays,activityTasks,
+                publicOwnGroupFramework,config.publicOwnGroupScope,config.profileTarget,displayId,displayName,permissionControllerUi,profileOwnedTask,
+                permissionExitRetryAllowed,taskInfoRetryAllowed,profileReadback.activity,()->Math.min(r.deadline,expires));
+        guard(r,true);permissionProjectionCurrent=value.projection;permissionPhysicalAudit=value.physicalAudit;return value;
+    }
+    private void acceptPermissionPreparationRead(PublicOwnGroupPhysicalReader.InitializationRead value)throws Exception{
+        requirePermissionPhysicalUnchanged(value.physicalAudit);
+        // Report the actual accepted full sample, which can supersede the
+        // preliminary state read after a bounded permission-exit replacement.
+        profilePreparationState=value.requireOwnedPreparationState();
     }
     private void requirePermissionPhysicalUnchanged(java.util.Map<Integer,String> actual)throws Exception{
         if(config.publicOwnGroupScope!=null){
@@ -844,6 +907,18 @@ public final class BackgroundDisplayBroker {
             profilePlatform=new ProfileTaskPlatform(activityTasks,options,displayId,profilePackages,
                     config.profileTarget,()->profileActiveGuard(),()->profileDeadline(),config.publicOwnGroupScope!=null);
             profileOwnedTask=new ProfileOwnedTask(profilePlatform,config.profileTarget,config.generation,r.requestId,displayId,publicProfileHistory);
+            if(config.publicOwnGroupScope!=null){
+                final ProfileOwnedTask originalOwner=profileOwnedTask;
+                final ProfileTaskPlatform originalPlatform=profilePlatform;
+                originalPlatform.bindDetachedPhysicalAudit((read,until)->{
+                    if(profileOwnedTask!=originalOwner||profilePlatform!=originalPlatform||!closing.get()
+                            ||!publicAdmissionRetired.get()||virtual==null||virtual!=publicCreateReturnedHandle
+                            ||createInFlight||effectInFlight||SystemClock.elapsedRealtime()>=until)
+                        throw new IOException("OWNED_RECENT_PHYSICAL_OWNER_CHANGED");
+                    publicOwnGroupFramework.requireRetiredDestroyHandle(displayId,displayName);
+                    PublicOwnGroupPhysicalReader.readRetainedCleanup(windowManager,displays,config.profileTarget,read,()->until);
+                });
+            }
             publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_ROOT_PREPARE);
             effectInFlight=true;
             try{profileOwnedTask.prepare();}finally{effectInFlight=false;}
@@ -878,11 +953,22 @@ public final class BackgroundDisplayBroker {
         if(!observed)throw new BrokerProtocol.Refusal("PROFILE_LAUNCH_NOT_OBSERVED");
         if(initialization){
             publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_PHYSICAL_AFTER_LAUNCH);
-            requirePermissionPhysicalUnchanged(permissionPhysicalFence(r));
+            requirePermissionPhysicalUnchanged(permissionPhysicalFence(r,
+                    initializationLaunchPermissionExitRetryAllowed(r.operation,config.publicOwnGroupScope!=null,
+                            profilePreparationState,profilePreparing,profilePermissionWindowRequested,
+                            profileRequestDispatched,effectInFlight)));
         }
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_REFRESH_EVIDENCE);
         refreshProfileTaskEvidence();
         return true;
+    }
+    private static JSONObject withFixedNotesTitle(JSONObject proof,String title)throws Exception{
+        if(title!=null){
+            FixedIntentTools.validateNotesTitle("notes.create",title);
+            proof.put("notes_title_extra_name",FixedIntentTools.NOTES_TITLE_EXTRA)
+                    .put("notes_title_sha256",FixedIntentTarget.payloadSha256(title));
+        }
+        return proof;
     }
     /** Compiled SEND within one already owned managed Notes leaf; no main-display route. */
     private boolean dispatchProfileNotes(BrokerProtocol.Request r)throws Exception{
@@ -896,9 +982,8 @@ public final class BackgroundDisplayBroker {
         WindowOwnership before=profileOwnedTask.window(r.windowId,r.observedTaskId,deadline);
         ProfileOwnedTask.NotesLaunch plan=profileOwnedTask.prepareNotes(metadata,before,r.attemptId,deadline);
         FixedIntentTools.forAction("notes.create").validatePayload(r.payload);
-        Intent intent=new Intent(Intent.ACTION_SEND).setType("text/plain")
-                .setComponent(new ComponentName(ProfileNotesTarget.PACKAGE,ProfileNotesTarget.CLASS))
-                .putExtra(Intent.EXTRA_TEXT,r.payload).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent intent=FixedIntentDispatch.intent(FixedIntentTarget.managedNotes(metadata),r.payload,r.notesTitle)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         synchronized(dispatchGate){
             guard(r,true);ProfileNotesTarget fresh=profilePackages.notesTarget(config.profileTarget,deadline);
             final ActivityOptions options=ActivityOptions.makeBasic().setLaunchDisplayId(displayId);
@@ -919,12 +1004,12 @@ public final class BackgroundDisplayBroker {
         if(!observed)throw new BrokerProtocol.Refusal("PROFILE_NOTES_EDITOR_NOT_OBSERVED_IN_ORIGINAL_LEAF");
         if(!metadata.same(profilePackages.notesTarget(config.profileTarget,deadline)))throw new BrokerProtocol.Refusal("PROFILE_NOTES_COMPONENT_CHANGED");
         guard(r,true);refreshProfileTaskEvidence();
-        fixedIntentProofs.put(r.requestId,new JSONObject().put("schema","hepta.profile-notes-fixed-intent.v1")
+        fixedIntentProofs.put(r.requestId,withFixedNotesTitle(new JSONObject().put("schema",r.notesTitle==null?"hepta.profile-notes-fixed-intent.v1":FixedIntentTools.NAMED_PROFILE_SCHEMA)
                 .put("request_id",r.requestId).put("generation",config.generation).put("display_id",displayId)
                 .put("action","notes.create").put("attempt_id",r.attemptId).put("payload_sha256",FixedIntentTarget.payloadSha256(r.payload))
                 .put("target",new JSONObject(FixedIntentTarget.managedNotes(metadata).evidence()))
                 .put("owned_window_before_wire",before.wire()).put("same_leaf",new JSONObject(plan.evidence()))
-                .put("attempt_consumed",true).put("resolved_type","text/plain").put("saved_note_verified",false));
+                .put("attempt_consumed",true).put("resolved_type","text/plain").put("saved_note_verified",false),r.notesTitle));
         return true;
     }
     /** Read-only ROM qualification. It cannot consume a calendar model intent or inject input. */
@@ -1037,6 +1122,10 @@ public final class BackgroundDisplayBroker {
         proof.put("business_completion_verified",false);proof.put("phase","admission");
         calendarDateRequest=r.requestId;calendarDateEvidence=new JSONObject(proof);
         WindowInfosCapture capture=null;Throwable firstFailure=null;boolean pairAccepted=false;
+        // References only: no extra read, serialization, or RPC on the input path.
+        InputChannelIsolation.Census comparedCensus=null;
+        InputChannelIsolation.Expected comparedExpected=null;
+        long comparedElapsed=-1;String comparisonStage=null;
         MotionEvent down=null,up=null;
         try{
             if(config.publicOwnGroupScope==null||config.profileTarget==null||date==null
@@ -1102,13 +1191,18 @@ public final class BackgroundDisplayBroker {
                 if(calendarWindowCapture!=capture)throw new BrokerProtocol.Refusal("INPUT_LISTENER_OWNER_CHANGED");
                 capture.requireCurrent(census);
                 fresh.requireMatches(config.profileTarget,config.generation,displayId,r.windowId,r.observedTaskId,SystemClock.elapsedRealtime());
-                InputChannelIsolation.Match match=InputChannelIsolation.inspect(census,new InputChannelIsolation.Expected(displayId,
+                InputChannelIsolation.Expected expected=new InputChannelIsolation.Expected(displayId,
                         profileReadback.target.fullUid,profileReadback.target.profile.userId,after.namespaceUserId,
                         r.windowId,r.observedTaskId,r.packageName,finalGeometry.width,finalGeometry.height,
-                        finalGeometry.rotation,after.token),SystemClock.elapsedRealtime(),deadline);
+                        finalGeometry.rotation,after.token);
+                comparedCensus=census;comparedExpected=expected;
+                comparedElapsed=SystemClock.elapsedRealtime();comparisonStage="calendar_target_and_point";
+                InputChannelIsolation.Match match=InputChannelIsolation.inspectCalendar(
+                        census,expected,date,comparedElapsed,deadline);
                 if(!(match.target.inputToken instanceof IBinder)||!((IBinder)match.target.inputToken).isBinderAlive())
                     throw new BrokerProtocol.Refusal("INPUT_CHANNEL_TOKEN_NOT_LIVE");
-                double[] point=InputChannelIsolation.calendarPoint(match,date,SystemClock.elapsedRealtime(),deadline);
+                comparisonStage="calendar_point";comparedElapsed=SystemClock.elapsedRealtime();
+                double[] point=InputChannelIsolation.calendarPoint(match,date,comparedElapsed,deadline);
                 int actualFullUid=profileReadback.target.fullUid;
                 proof.put("target_full_uid",actualFullUid);proof.put("isolation",new JSONObject(match.evidence()));
                 proof.put("logical_point",java.util.Arrays.asList(point[0],point[1]));
@@ -1180,6 +1274,25 @@ public final class BackgroundDisplayBroker {
                 synchronized(dispatchGate){if(calendarWindowCapture==capture&&capture.locallyDrained())calendarWindowCapture=null;}
             }
             proof.put("finished_elapsed_ms",SystemClock.elapsedRealtime());proof.put("input_pair_accepted",pairAccepted);
+            // The original refusal has already happened and the listener has
+            // retired. Copy only the exact failed-comparison census, never its
+            // later replacement. Diagnostics cannot authorize/retry any input.
+            if(firstFailure instanceof InputChannelIsolation.Refusal&&comparedCensus!=null&&comparedExpected!=null
+                    &&!Boolean.TRUE.equals(proof.get("down_attempted"))){
+                try{proof.put("refused_input_census",new JSONObject(InputChannelIsolation.refusalEvidence(
+                        comparedCensus,comparedExpected,((InputChannelIsolation.Refusal)firstFailure).code,
+                        comparisonStage,comparedElapsed,deadline)));}
+                catch(Throwable unavailable){
+                    // Best-effort short marker only; never mask the original failure.
+                    try{
+                        java.util.Map<String,Object> absent=new java.util.LinkedHashMap<String,Object>();
+                        absent.put("schema","hepta.input-channel-refusal-census.v1");
+                        absent.put("complete",false);absent.put("status","UNAVAILABLE");
+                        absent.put("unavailable_reason","DIAGNOSTIC_JSON_PUBLICATION_FAILED");
+                        absent.put("grants_dispatch",false);proof.put("refused_input_census",absent);
+                    }catch(Throwable ignored){/* Original refusal remains decisive. */}
+                }
+            }
             calendarDateEvidence=new JSONObject(proof);
         }
         if(firstFailure!=null){if(firstFailure instanceof Exception)throw (Exception)firstFailure;throw new IllegalStateException(firstFailure);}
@@ -1220,6 +1333,102 @@ public final class BackgroundDisplayBroker {
                 throw new BrokerProtocol.Refusal("CALENDAR_MOTION_BINDING_CHANGED");
             valid=true;return event;
         }finally{if(!valid)event.recycle();}
+    }
+
+    /** Independently authenticated General-App input. The v4/v5 Back route
+     * is not used: both the current AX window Binder and owned task are joined
+     * to the complete real input census before the single key pair. */
+    private boolean backGeneralApp(BrokerProtocol.Request r)throws Exception {
+        final GeneralAppBackRequest back=r.generalBack;
+        if(back==null||!config.generalAppLease)throw new BrokerProtocol.Refusal("GENERAL_BACK_DOMAIN_REQUIRED");
+        final long entered=SystemClock.elapsedRealtime(),deadline=Math.min(r.deadline,expires);
+        final java.util.Map<String,Object> proof=new java.util.LinkedHashMap<String,Object>(back.evidence());
+        proof.put("entered_elapsed_ms",entered);proof.put("original_deadline_elapsed_ms",deadline);
+        proof.put("physical_input",false);proof.put("global_back_used",false);proof.put("attempt_consumed",false);
+        proof.put("atomic_compare_and_dispatch",false);proof.put("phase","admission");
+        generalBackRequestId=r.requestId;generalBackEvidence=new JSONObject(proof);
+        WindowInfosCapture capture=null;GeneralAppBackRequest.Attempt attempt=null;Throwable failure=null;
+        boolean accepted=false;
+        try{
+            back.authenticate(config);guard(r,true);
+            if(profileOwnedTask==null||displayId<=1)throw new BrokerProtocol.Refusal("GENERAL_BACK_OWNED_TASK_REQUIRED");
+            WindowOwnership first=profileOwnedTask.window(r.windowId,r.observedTaskId,deadline);
+            back.requireCurrent(config.profileTarget,config.generation,displayId,first,SystemClock.elapsedRealtime());
+            AccessibilityWindowTokens.Read before=AccessibilityWindowTokens.read(profilePackages,profileReadback.target,r.windowId,deadline);
+            DisplayGeometry geometry=DisplayGeometry.read(displays.getDisplay(displayId),displayId);
+            if(!displayName.equals(geometry.name))throw new BrokerProtocol.Refusal("GENERAL_BACK_DISPLAY_CHANGED");
+            proof.put("window_before",new JSONObject(first.evidence()));proof.put("namespace_before",new JSONObject(before.evidence()));
+            synchronized(dispatchGate){
+                guard(r,true);if(calendarWindowCapture!=null)throw new BrokerProtocol.Refusal("INPUT_LISTENER_SLOT_OCCUPIED");
+                capture=new WindowInfosCapture(deadline);calendarWindowCapture=capture;
+            }
+            capture.register();final InputChannelIsolation.Census census=capture.awaitCallback();capture.requireCurrent(census);
+            guard(r,true);
+            final WindowOwnership fresh=profileOwnedTask.window(r.windowId,r.observedTaskId,deadline);
+            back.requireCurrent(config.profileTarget,config.generation,displayId,fresh,SystemClock.elapsedRealtime());
+            if(first.parentTaskId!=fresh.parentTaskId||!first.taskTokenId.equals(fresh.taskTokenId))
+                throw new BrokerProtocol.Refusal("GENERAL_BACK_TASK_CHANGED_DURING_READ");
+            AccessibilityWindowTokens.Read after=AccessibilityWindowTokens.read(profilePackages,profileReadback.target,r.windowId,deadline);before.requireSame(after);
+            DisplayGeometry finalGeometry=DisplayGeometry.read(displays.getDisplay(displayId),displayId);
+            if(!geometry.sameSize(finalGeometry)||geometry.rotation!=finalGeometry.rotation||!geometry.name.equals(finalGeometry.name))
+                throw new BrokerProtocol.Refusal("GENERAL_BACK_DISPLAY_CHANGED");
+            proof.put("window_after",new JSONObject(fresh.evidence()));proof.put("namespace_after",new JSONObject(after.evidence()));
+            final int targetUid=profileReadback.target.fullUid;
+            final WindowInfosCapture listener=capture;
+            final int waitForResult=calendarPlatformInt(Class.forName("android.hardware.input.InputManager"),"INJECT_INPUT_EVENT_MODE_WAIT_FOR_RESULT");
+            if(waitForResult!=1)throw new BrokerProtocol.Refusal("GENERAL_BACK_INJECTION_MODE_UNSUPPORTED");
+            final Method getKeyDisplay=KeyEvent.class.getMethod("getDisplayId");
+            synchronized(dispatchGate){
+                guard(r,true);listener.requireCurrent(census);
+                if(calendarWindowCapture!=listener)throw new BrokerProtocol.Refusal("INPUT_LISTENER_OWNER_CHANGED");
+                final GeneralAppBackChannels.Match match=GeneralAppBackChannels.inspect(census,
+                        new GeneralAppBackChannels.Expected(profileReadback.target,fresh,after.token,after.namespaceUserId),SystemClock.elapsedRealtime(),deadline);
+                if(!(match.target.inputToken instanceof IBinder)||!((IBinder)match.target.inputToken).isBinderAlive())
+                    throw new BrokerProtocol.Refusal("GENERAL_BACK_INPUT_TOKEN_NOT_LIVE");
+                proof.put("channel_binding",new JSONObject(match.evidence()));proof.put("display_id",displayId);proof.put("target_uid",targetUid);
+                final long when=SystemClock.uptimeMillis();
+                final KeyEvent down=new KeyEvent(when,when,KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_BACK,0,0,
+                        KeyCharacterMap.VIRTUAL_KEYBOARD,0,KeyEvent.FLAG_FROM_SYSTEM,InputDevice.SOURCE_KEYBOARD);
+                final KeyEvent up=new KeyEvent(when,when+1,KeyEvent.ACTION_UP,KeyEvent.KEYCODE_BACK,0,0,
+                        KeyCharacterMap.VIRTUAL_KEYBOARD,0,KeyEvent.FLAG_FROM_SYSTEM,InputDevice.SOURCE_KEYBOARD);
+                keyDisplayId.invoke(down,displayId);keyDisplayId.invoke(up,displayId);
+                if(!Integer.valueOf(displayId).equals(getKeyDisplay.invoke(down))||!Integer.valueOf(displayId).equals(getKeyDisplay.invoke(up)))
+                    throw new BrokerProtocol.Refusal("GENERAL_BACK_EVENT_DISPLAY_MISMATCH");
+                attempt=generalBackAttempts.claim(back);proof.put("attempt_consumed",true);
+                final GeneralAppBackRequest.Attempt effect=attempt;effectInFlight=true;
+                try{
+                    accepted=effect.perform(()->{
+                        guard(r,true);listener.requireCurrent(census);
+                        back.requireCurrent(profileReadback.target,config.generation,displayId,fresh,SystemClock.elapsedRealtime());
+                        if(calendarWindowCapture!=listener||closing.get()||publicAdmissionRetired.get()||targetUid!=profileReadback.target.fullUid
+                                ||SystemClock.elapsedRealtime()>=deadline||!((IBinder)match.target.inputToken).isBinderAlive())
+                            throw new BrokerProtocol.Refusal("GENERAL_BACK_RETIRED_OR_CHANGED_BEFORE_EVENT");
+                    },new GeneralAppBackRequest.Keys(){
+                        public Object down()throws Exception{profileRequestDispatched=true;
+                            generalBackEvidence=new JSONObject(proof).put("key_pair",new JSONObject(effect.evidence()));
+                            return injectInput.invoke(inputManager,down,waitForResult,targetUid);}
+                        public Object up()throws Exception{profileRequestDispatched=true;
+                            generalBackEvidence=new JSONObject(proof).put("key_pair",new JSONObject(effect.evidence()));
+                            return injectInput.invoke(inputManager,up,waitForResult,targetUid);}
+                    });
+                }finally{effectInFlight=false;}
+            }
+            guard(r,true);if(!profileOwnedTask.observe())throw new BrokerProtocol.Refusal("GENERAL_BACK_RESULT_TASK_UNKNOWN");
+            refreshProfileTaskEvidence();proof.put("phase","key_pair_returned_and_task_observed");
+        }catch(Throwable error){failure=error;proof.put("first_failure",code(error));}
+        finally{
+            if(capture!=null){
+                try{capture.unregisterAndDrain(deadline);}catch(Throwable closeError){proof.put("listener_close_failure",code(closeError));if(failure==null)failure=closeError;}
+                proof.put("listener_lifecycle",new JSONObject(capture.evidence()));
+                synchronized(dispatchGate){if(calendarWindowCapture==capture&&capture.locallyDrained())calendarWindowCapture=null;}
+            }
+            if(attempt!=null)proof.put("key_pair",new JSONObject(attempt.evidence()));
+            proof.put("finished_elapsed_ms",SystemClock.elapsedRealtime());proof.put("accepted",accepted);
+            proof.put("replay_allowed",false);generalBackEvidence=new JSONObject(proof);
+        }
+        if(failure!=null){if(failure instanceof Exception)throw(Exception)failure;if(failure instanceof Error)throw(Error)failure;throw new IllegalStateException(failure);}
+        if(capture==null||!capture.locallyDrained()||!accepted)throw new BrokerProtocol.Refusal("GENERAL_BACK_RESULT_UNCONFIRMED");
+        return true;
     }
 
     private boolean backProfile(BrokerProtocol.Request r)throws Exception {
@@ -1288,11 +1497,19 @@ public final class BackgroundDisplayBroker {
         }catch(Throwable ignored){/* A diagnostic failure cannot change the original input result or exception. */}
     }
 
-    private void requireUnlocked() throws BrokerProtocol.Refusal {
+    private void requireUnlocked() throws BrokerProtocol.Refusal {requireUnlocked(false);}
+
+    private void requireUnlocked(boolean continuousMonitor) throws BrokerProtocol.Refusal {
         if(config.publicOwnGroupScope!=null){
             if(publicAdmissionRetired.get())throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_RETIRED");
             PublicPolicyFailureAudit.Phase phase=PublicPolicyFailureAudit.Phase.FRAMEWORK_SELECTION;
+            ProfileTaskPolicy.MonitorRead monitorRead=null;
             try{
+                if(continuousMonitor&&config.profileTarget!=null){
+                    long previousCheck=lastUnlockedCheck;
+                    monitorRead=new ProfileTaskPolicy.MonitorRead(
+                            SystemClock.elapsedRealtime(),previousCheck,expires,requestDeadline,frameworkReady);
+                }
                 PublicOwnGroupFramework framework=publicOwnGroupFramework;
                 if(framework==null)throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_FRAMEWORK_UNAVAILABLE");
                 if(publicOwnGroupDisplayReady){
@@ -1317,18 +1534,32 @@ public final class BackgroundDisplayBroker {
                 if(taskFence!=null&&displayId>1){
                     phase=PublicPolicyFailureAudit.Phase.TASK_LOCATION_CENSUS;
                     PublicOwnGroupTaskFence.Census locations=BackgroundTaskOrganizer.publicTaskLocations(activityTasks);
-                    if(taskFence.needsTargetIdentity(locations))taskFence.observe(profileTargetSnapshot(),displayId,SystemClock.elapsedRealtime());
-                    else taskFence.observe(locations,displayId,SystemClock.elapsedRealtime());
+                    if(taskFence.needsTargetIdentity(locations)){
+                        ProfileTaskPolicy.Snapshot target=monitorRead==null?profileTargetSnapshot():
+                                ProfileTaskPlatform.targetSnapshot(activityTasks,config.profileTarget,profileReadback.activity,monitorRead::deadline);
+                        long observed=SystemClock.elapsedRealtime();
+                        if(monitorRead!=null)monitorRead.requireFresh(observed,expires,requestDeadline,closing.get());
+                        taskFence.observe(target,displayId,observed);
+                    }else{
+                        long observed=SystemClock.elapsedRealtime();
+                        if(monitorRead!=null)monitorRead.requireFresh(observed,expires,requestDeadline,closing.get());
+                        taskFence.observe(locations,displayId,observed);
+                    }
                 }
                 if(publicNotesCustody!=null&&publicNotesReader!=null){
                     phase=PublicPolicyFailureAudit.Phase.NOTES_FRAME_AND_CUSTODY;
                     publicNotesReader.observe(publicNotesCustody);
                 }
-                lastUnlockedCheck=SystemClock.elapsedRealtime();return;
+                long checked=SystemClock.elapsedRealtime();
+                if(monitorRead!=null)monitorRead.requireFresh(checked,expires,requestDeadline,closing.get());
+                lastUnlockedCheck=checked;return;
             }catch(BrokerProtocol.Refusal refusal){throw refusal;}
             catch(Exception unavailable){
                 // Best-effort diagnostics cannot mask the original fail-closed refusal.
-                try{publicPolicyFailures.record(phase,unavailable,SystemClock.elapsedRealtime());}
+                try{
+                    if(continuousMonitor)publicPolicyFailures.record(phase,unavailable,SystemClock.elapsedRealtime(),monitorRead);
+                    else publicPolicyFailures.record(phase,unavailable,SystemClock.elapsedRealtime());
+                }
                 catch(Throwable diagnosticUnavailable){/* Original policy outcome is unchanged. */}
                 if(publicNotesCustody!=null)publicNotesReadFailures.runtime(unavailable,SystemClock.elapsedRealtime());
                 throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_POLICY_UNAVAILABLE");
@@ -1374,6 +1605,76 @@ public final class BackgroundDisplayBroker {
             .put("observed_started_elapsed_ms",readStarted).put("observed_ended_elapsed_ms",SystemClock.elapsedRealtime());
     }
 
+    /** Runs inside the existing create/cleanup dispatchGate; no release can replace
+     * this exact live handle while its one scoped activation call is in progress. */
+    private void activatePublicDisplay(final VirtualDisplay created,final long initializationDeadline,
+            final BrokerProtocol.Request request)throws Exception{
+        if(config.publicOwnGroupScope==null)return;
+        if(!publicActivationEntered.compareAndSet(false,true)||!Thread.holdsLock(dispatchGate)
+                ||created==null||created!=publicCreateReturnedHandle||created!=virtual||!publicOwnGroupDisplayReady
+                ||publicOwnGroupLastReadback==null||!publicOwnGroupFramework.frozenIdentityMatches(displayId,displayName))
+            throw new IOException("PUBLIC_ACTIVATION_CREATE_HANDLE_UNBOUND");
+        final PublicOwnGroupPolicy.Scope scope=config.publicOwnGroupScope;
+        final PublicOwnGroupPolicy.DisplayState original=publicOwnGroupLastReadback.display;
+        final PublicOwnGroupActivation.Binding binding=new PublicOwnGroupActivation.Binding(scope.taskId,config.generation,scope.sha256,
+                scope.ownerSha256,scope.appUid,scope.bootCount,new PublicOwnGroupActivation.Record(original.displayId,original.groupId,
+                5,original.ownerUid,original.flags,original.removeMode,0,original.uniqueId,original.name,original.ownerPackage),expires,initializationDeadline);
+        guard(request,false);
+        PublicOwnGroupActivation.Census initial=publicOwnGroupFramework.activationCensus(request.requestId,displayId,displayName);
+        if(PublicOwnGroupActivation.observedOnWithoutActivation(binding,initial,SystemClock.elapsedRealtime())){
+            publicActivationAlreadyOn=true;return;
+        }
+        final PublicOwnGroupActivationJournal journal=new PublicOwnGroupActivationJournal(binding,()->publicActivationWakeCalls,
+                ()->publicActivationLastCall);
+        publicActivationJournal=journal;
+        PublicOwnGroupActivation.Port port=new PublicOwnGroupActivation.Port(){
+            @Override public void requireOriginalGuards()throws Exception{
+                if(!Thread.holdsLock(dispatchGate)||created!=publicCreateReturnedHandle||created!=virtual
+                        ||created.getDisplay()==null||created.getDisplay().getDisplayId()!=displayId||displayId!=binding.targetId
+                        ||closing.get()||publicAdmissionRetired.get()||!"INITIAL".equals(state)
+                        ||SystemClock.elapsedRealtime()>=initializationDeadline)
+                    throw new IOException("PUBLIC_ACTIVATION_CREATE_HANDLE_RETIRED");
+                scope.requireConfig(config.ownerUid,config.generation,expires,config.profileTarget);
+                guard(request,false);
+            }
+            @Override public PublicOwnGroupActivation.Census readCensus()throws Exception{
+                return publicOwnGroupFramework.activationCensus(request.requestId,displayId,displayName);
+            }
+            @Override public void wakeCreatedDisplay(PublicOwnGroupActivation.Call call)throws Exception{
+                requireOriginalGuards();
+                if(publicActivationWakeCalls!=0||publicPowerManager==null
+                        ||shell.checkSelfPermission("android.permission.DEVICE_POWER")!=0)
+                    throw new IOException("PUBLIC_ACTIVATION_SCOPED_POWER_UNAVAILABLE");
+                Method wake=PowerManager.class.getMethod("wakeUp",long.class,int.class,String.class,int.class);
+                if(wake.getReturnType()!=void.class||PowerManager.class.getField("WAKE_REASON_APPLICATION").getInt(null)!=2)
+                    throw new IOException("PUBLIC_ACTIVATION_EXACT_API_UNAVAILABLE");
+                // Permission, credential policy, entire membership and original handle are fresh
+                // after the durable attempt. No default/invalid-display API or fallback exists.
+                PublicOwnGroupActivation.Census current=readCensus();
+                PublicOwnGroupActivation.requireCall(binding,call,current,SystemClock.elapsedRealtime(),SystemClock.uptimeMillis());
+                if(closing.get()||publicAdmissionRetired.get()||created!=virtual||created!=publicCreateReturnedHandle
+                        ||SystemClock.elapsedRealtime()>=initializationDeadline||SystemClock.elapsedRealtime()>=request.deadline)
+                    throw new IOException("PUBLIC_ACTIVATION_RETIRED_BEFORE_API");
+                publicActivationLastCall=current;publicActivationWakeCalls=1;
+                wake.invoke(publicPowerManager,call.uptime,2,"HeptaOwnedStartup:"+config.generation,displayId);
+            }
+        };
+        new PublicOwnGroupActivation(port,new PublicOwnGroupActivation.Clock(){
+            public long elapsed(){return SystemClock.elapsedRealtime();}
+            public long uptime(){return SystemClock.uptimeMillis();}
+            public void pause(long millis)throws Exception{Thread.sleep(millis);}
+        },journal,binding).activate();
+        // Actual ON and a held lease remain required by the unchanged original method.
+    }
+    private Object publicActivationEvidence()throws Exception{
+        PublicOwnGroupActivationJournal journal=publicActivationJournal;
+        if(journal!=null)return new JSONObject(journal.evidence());
+        if(!publicActivationAlreadyOn)return JSONObject.NULL;
+        return new JSONObject().put("schema",PublicOwnGroupActivation.SCHEMA).put("generation",config.generation)
+                .put("scope_sha256",config.publicOwnGroupScope.sha256).put("outcome","ALREADY_ON_NO_ACTIVATION")
+                .put("actual_scoped_wake_calls",0).put("global_or_default_wake",false).put("journal_required",false)
+                .put("original_lease_verified",false).put("business_success",false).put("resource_absence_proven",false);
+    }
     private void acquirePublicScreenLease(final VirtualDisplay created,long initializationDeadline)throws Exception{
         if(config.publicOwnGroupScope==null)return;
         if(created==null||created!=publicCreateReturnedHandle||created!=virtual||!publicOwnGroupDisplayReady
@@ -1615,6 +1916,12 @@ public final class BackgroundDisplayBroker {
                 // This independent watchdog is the authoritative absolute screen-lease deadline.
                 if(publicScreenLease!=null)publicScreenLease.observeDeadline(now);
                 if(config.publicOwnGroupScope!=null)publicSurfaceRetirement.observeDeadline(now);
+                // Closing normally stops request-deadline checks. This one
+                // failed read still has its original socket deadline, with no
+                // close-response grace, even if a peer stops reading mid-frame.
+                PublicPreparationErrorReply failureReply=preparationErrorReply;
+                if(failureReply!=null&&failureReply.expired(connection,now,preparationFailureCleanupDeadline()))
+                    closeSockets();
                 if (cleanupStarted.get() && now >= cleanupWatchdogDeadline() && !releasedProfileReplyMayFlush(now)) {
                     boolean known = cleanupDone.getCount() == 0 && "RELEASED".equals(state);
                     if(config.profileTarget!=null&&profileCustody.known()){
@@ -1658,6 +1965,13 @@ public final class BackgroundDisplayBroker {
     private long cleanupWatchdogDeadline(){
         ProfileOwnedTask.CleanupPhase normal=normalProfileCleanup;
         return normal==null?cleanupAt+CLEANUP_MS:normal.watchdogDeadline();
+    }
+    private long preparationFailureCleanupDeadline(){
+        return cleanupAt>0?cleanupWatchdogDeadline():0;
+    }
+    private boolean preparationFailureReplyPending(long now){
+        PublicPreparationErrorReply reply=preparationErrorReply;
+        return reply!=null&&reply.pending(connection,now,preparationFailureCleanupDeadline());
     }
     private boolean profileCloseReplyPending(long now){
         LocalSocket peer=authenticatedProfileClosePeer;
@@ -1939,7 +2253,7 @@ public final class BackgroundDisplayBroker {
         if(tasks!=null){profileCleanupReadback=tasks.cleanupEvidence();profilePersonalAudit=tasks.personalAudit();}
     }
     private java.util.Map<String,Object> emptyProfileCleanup(boolean known){
-        ProfileTarget target=config.profileTarget;
+        ProfileInstallation target=config.profileTarget;
         java.util.Map<String,Object> out=new java.util.LinkedHashMap<String,Object>();
         out.put("schema","hepta.profile-task-cleanup.v1");out.put("generation",config.generation);
         out.put("display_id",displayId);out.put("target_sha256",target.sha256);
@@ -2006,7 +2320,7 @@ public final class BackgroundDisplayBroker {
                         ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
                         PublicProfileRecentHistory.Snapshot actual=publicProfileHistory.currentDormantHistory()
                                 ?PublicProfileRecentHistory.currentTargetHistory(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime)
-                                :PublicProfileRecentHistory.absence(raw,config.profileTarget);
+                                :PublicProfileRecentHistory.currentAbsence(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime);
                         long now=SystemClock.elapsedRealtime();
                         if(first==null){first=actual;initial=now;}else first.requireSame(actual,(now-initial)/1000+2);
                     }
@@ -2068,15 +2382,19 @@ public final class BackgroundDisplayBroker {
                 ||!retainedCleanupServerStarted.compareAndSet(false,true))return;
         Thread thread=new Thread(()->{
             try(LocalServerSocket cleanupServer=new LocalServerSocket(BrokerProtocol.retainedCleanupSocket(config.generation))){
-                while(profileCustody.retain()&&!retainedCleanupAttempt.claimed()){
+                while(profileCustody.retain()&&!retainedEmptyDisplayAttempt.claimed()){
                     LocalSocket accepted=cleanupServer.accept();
                     try(LocalSocket peer=accepted){
                         android.net.Credentials credentials=peer.getPeerCredentials();
                         if(credentials==null||credentials.getUid()!=config.ownerUid)continue;
                         peer.setSoTimeout((int)SOCKET_MS);
+                        byte[] requestBytes=BrokerProtocol.readFrame(peer.getInputStream());
+                        if(retainedCleanupAttempt.claimed()){
+                            serveRetainedEmptyDisplay(peer,credentials.getUid(),requestBytes);continue;
+                        }
                         BrokerProtocol.RetainedCleanupRequest request;
                         try{
-                            request=BrokerProtocol.RetainedCleanupRequest.parse(BrokerProtocol.readFrame(peer.getInputStream()));
+                            request=BrokerProtocol.RetainedCleanupRequest.parse(requestBytes);
                             retainedCleanupAttempt.claim(request,credentials.getUid());
                         }catch(Exception invalid){continue;}
                         final LocalSocket exactPeer=peer;final long deadline=request.deadline;final AtomicBoolean replyDone=new AtomicBoolean();
@@ -2124,7 +2442,57 @@ public final class BackgroundDisplayBroker {
                         ||original==null||exact==null||exact!=publicCreateReturnedHandle||publicOwnGroupFramework==null
                         ||!publicOwnGroupFramework.hasFrozenIdentity()||SystemClock.elapsedRealtime()>=deadline)
                     throw new IOException("RETAINED_CLEANUP_ORIGINAL_CUSTODY_UNAVAILABLE");
-                return original.cleanupRetained(deadline,new ProfileOwnedTask.RetiredDisplay(){
+                return original.cleanupRetained(deadline,retainedDisplayHandle(original,exact,deadline));
+            }
+        }finally{retainedReadDeadline.remove();}
+    }
+
+    private void serveRetainedEmptyDisplay(LocalSocket peer,int peerUid,byte[] bytes)throws Exception{
+        BrokerProtocol.RetainedEmptyDisplayRequest request=BrokerProtocol.RetainedEmptyDisplayRequest.parse(bytes);
+        retainedEmptyDisplayAttempt.claim(request,peerUid);
+        final long deadline=request.deadline;final AtomicBoolean replyDone=new AtomicBoolean();
+        Thread closer=new Thread(()->{
+            while(SystemClock.elapsedRealtime()<deadline&&!replyDone.get()){
+                try{Thread.sleep(Math.min(50,Math.max(1,deadline-SystemClock.elapsedRealtime())));}
+                catch(InterruptedException ignored){}
+            }
+            if(!replyDone.get())try{peer.close();}catch(IOException ignored){}
+        },"HeptaRetainedEmptyReplyDeadline");
+        closer.setDaemon(true);closer.start();
+        ProfileOwnedTask original=profileOwnedTask;
+        try{
+            try{retainedEmptyDisplayAttempt.run(this::finalizeRetainedEmptyDisplay);}
+            catch(Exception refused){/* Separate immutable attempt evidence follows. */}
+            long remaining=deadline-SystemClock.elapsedRealtime();
+            if(remaining<=0)throw new IOException("RETAINED_EMPTY_REPLY_DEADLINE");
+            peer.setSoTimeout((int)Math.min(SOCKET_MS,remaining));
+            BrokerProtocol.writeFrame(peer.getOutputStream(),new JSONObject(retainedEmptyDisplayAttempt.evidence())
+                    .toString().getBytes(StandardCharsets.UTF_8));
+        }finally{
+            try{peer.close();}catch(IOException ignored){}
+            replyDone.set(true);
+            ProfileOwnedTask.RetainedEmptyDisplayProof proof=retainedEmptyDisplayAttempt.completedProof();
+            if(proof!=null)profileCustody.retainedEmptyDisplayObservedAbsent(original,proof);
+        }
+    }
+    private ProfileOwnedTask.RetainedEmptyDisplayProof finalizeRetainedEmptyDisplay(final long deadline)throws Exception{
+        retainedReadDeadline.set(deadline);
+        try{
+            synchronized(dispatchGate){
+                final ProfileOwnedTask original=profileOwnedTask;final VirtualDisplay exact=virtual;
+                if(!publicAdmissionRetired.get()||!closing.get()||serve||createInFlight||effectInFlight
+                        ||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished||!profileCustody.retain()
+                        ||!publicSurfaceRetirement.originalDetachCompleted()||profileDisplayReleaseAttempted
+                        ||original==null||exact==null||exact!=publicCreateReturnedHandle||publicOwnGroupFramework==null
+                        ||!publicOwnGroupFramework.hasFrozenIdentity()||SystemClock.elapsedRealtime()>=deadline)
+                    throw new IOException("RETAINED_EMPTY_ORIGINAL_CUSTODY_UNAVAILABLE");
+                return original.finalizeRetainedEmptyDisplay(deadline,retainedDisplayHandle(original,exact,deadline));
+            }
+        }finally{retainedReadDeadline.remove();}
+    }
+    private ProfileOwnedTask.RetiredDisplay retainedDisplayHandle(final ProfileOwnedTask original,
+            final VirtualDisplay exact,final long deadline){
+        return new ProfileOwnedTask.RetiredDisplay(){
                     private java.util.Map<Integer,String> physical;private boolean physicalChanged;
                     public boolean physicalPresentationChanged(){return physicalChanged;}
                     public void beginFreshSample(long began,long sampleDeadline)throws Exception{
@@ -2174,9 +2542,7 @@ public final class BackgroundDisplayBroker {
                             Thread.sleep(20);
                         }
                     }
-                });
-            }
-        }finally{retainedReadDeadline.remove();}
+                };
     }
     private void awaitCleanup(long millis) {
         try { cleanupDone.await(Math.max(1, millis), TimeUnit.MILLISECONDS); }
@@ -2185,6 +2551,18 @@ public final class BackgroundDisplayBroker {
     private void closeSockets() {
         LocalSocket peer = connection; if (peer != null) try { peer.close(); } catch (IOException ignored) {}
         LocalServerSocket listening = server; if (listening != null) try { listening.close(); } catch (IOException ignored) {}
+    }
+    /** The first public prepare may straddle an already owned permission page's
+     * exit after its one bootstrap launch. This enables only the existing typed
+     * permission-to-target classification and a new complete physical read; the
+     * live owner retains its shared one-resample budget and original deadline.
+     * It grants no permission input, new launch, task or cleanup authority. */
+    static boolean initializationLaunchPermissionExitRetryAllowed(String operation,boolean publicScope,
+            String preparationState,boolean preparing,boolean permissionWindowRequested,
+            boolean requestDispatched,boolean effectInFlight){
+        return "prepare".equals(operation)&&publicScope&&preparing
+                &&("PERMISSION_PENDING".equals(preparationState)||"APP_READY".equals(preparationState))
+                &&!permissionWindowRequested&&requestDispatched&&!effectInFlight;
     }
     /** Final confirmation may discard one exact permission-to-target read only
      * while both readiness observations are APP_READY and no permission UI or
@@ -2201,6 +2579,20 @@ public final class BackgroundDisplayBroker {
             boolean permissionWindowRequested,boolean dispatched,boolean requestDispatched,boolean effectInFlight){
         return "prepare_state".equals(operation)&&"APP_READY".equals(preparationState)&&preparing
                 &&!permissionWindowRequested&&!dispatched&&!requestDispatched&&!effectInFlight;
+    }
+    /** The physical fence follows the complete preparation sample in the same
+     * authenticated request. Keep an earlier APP_READY admission, and also
+     * recognize APP_READY established by that sample. This only opts into the
+     * existing typed initialization/full-read replacement: the live owner keeps
+     * its original deadline and shared single-use budget. No rejected read,
+     * permission input, new launch or cleanup authority is admitted here. */
+    static boolean initializationPhysicalResampleAllowed(String operation,boolean publicScope,
+            String beforeSample,String sampledState,boolean preparing,boolean permissionWindowRequested,
+            boolean dispatched,boolean requestDispatched,boolean effectInFlight){
+        return publicScope&&(initializationHistoryResampleAllowed(operation,beforeSample,preparing,
+                    permissionWindowRequested,dispatched,requestDispatched,effectInFlight)
+                ||initializationHistoryResampleAllowed(operation,sampledState,preparing,
+                    permissionWindowRequested,dispatched,requestDispatched,effectInFlight));
     }
     private byte[] response(BrokerProtocol.Request r, boolean ok, String error, boolean dispatched) throws Exception {
         DisplayGeometry geometry=displayGeometry;
@@ -2238,15 +2630,22 @@ public final class BackgroundDisplayBroker {
             value.put("display_scope_sha256",config.publicOwnGroupScope.sha256)
                 .put("public_own_group_readback_wire",publicReply==null?JSONObject.NULL:publicReply.wire())
                 .put("public_scope_admission_retired",publicAdmissionRetired.get()).put("public_scope_closing",closing.get()).put("public_surface_detach",publicDetachEvidence())
+                .put("public_display_activation",publicActivationEvidence())
                 .put("public_task_location",publicTaskFence==null?JSONObject.NULL:new JSONObject(publicTaskFence.evidence()))
                 .put("public_profile_recent_history",publicProfileHistory==null?JSONObject.NULL:new JSONObject(publicProfileHistory.evidence()))
                 .put("public_policy_diagnostics",new JSONObject(publicPolicyFailures.evidence()))
                 .put("operation_failure_diagnostics",new JSONObject(publicPolicyFailures.operationEvidence()));
+            java.util.Map<String,Object> rejected=publicPolicyFailures.ownedRecentRejectionEvidence();
+            if(rejected!=null)value.put("first_failure_owned_recent_rejection",new JSONObject(rejected)
+                    .put("task_id",config.publicOwnGroupScope.taskId).put("generation",config.generation)
+                    .put("scope_sha256",config.publicOwnGroupScope.sha256).put("display_id",displayId));
         }
         if(r!=null&&r.requestId.equals(profileNotesRequest)&&profileNotesComponent!=null)
             value.put("profile_notes_component_wire",profileNotesComponent.wire());
         if(r!=null&&r.requestId.equals(calendarProbeRequest)&&calendarProbeEvidence!=null)
             value.put("calendar_window_probe",new JSONObject(calendarProbeEvidence.toString()));
+        if(r!=null&&r.requestId.equals(generalBackRequestId)&&generalBackEvidence!=null)
+            value.put("general_app_back_input",new JSONObject(generalBackEvidence.toString()));
         if(r!=null&&r.requestId.equals(calendarDateRequest)&&calendarDateEvidence!=null)
             value.put("calendar_date_input",new JSONObject(calendarDateEvidence.toString()));
         if (r != null) {value.put("operation", r.operation);
@@ -2284,6 +2683,9 @@ public final class BackgroundDisplayBroker {
                     .put("profile_personal_task_audit",profilePersonalAudit==null?JSONObject.NULL:new JSONObject(profilePersonalAudit))
                     .put("profile_cleanup_known",Boolean.TRUE.equals(cleanup.get("cleanup_known")))
                     .put("profile_custody_retained",closing.get()&&profileCustody.retain());
+            if(profileOwnedTask!=null&&!profileOwnedTask.initializationTaskInfoReadDiagnostics().isEmpty())
+                value.put("profile_initialization_taskinfo_read_diagnostics",
+                        new JSONObject(profileOwnedTask.initializationTaskInfoReadDiagnostics()));
             WindowOwnership window=profileWindow;
             if(r!=null&&window!=null&&r.requestId.equals(profileWindowRequest))value.put("window_ownership_wire",window.wire());
             value.put("profile_permission_preparing",profilePreparing).put("profile_permission_preparation_state",profilePreparationState);
@@ -2316,6 +2718,29 @@ public final class BackgroundDisplayBroker {
             }
         }
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.RESPONSE_SERIALIZE);
+        return boundedCalendarDiagnosticResponse(value);
+    }
+
+    /** Optional post-refusal bytes must not change the existing wire limit or
+     * displace an original failure/cleanup field. The complete payload is kept
+     * only when the entire ordinary reply fits. No truncated census is emitted. */
+    private static byte[] boundedCalendarDiagnosticResponse(JSONObject value)throws Exception{
+        byte[] raw=value.toString().getBytes(StandardCharsets.UTF_8);
+        JSONObject calendar=value.optJSONObject("calendar_date_input");
+        JSONObject diagnostic=calendar==null?null:calendar.optJSONObject("refused_input_census");
+        if(raw.length<=BrokerProtocol.MAX_RESPONSE||diagnostic==null)return raw;
+        diagnostic.remove("canonical_census_gzip_base64");
+        diagnostic.put("complete",false).put("status","UNAVAILABLE")
+                .put("unavailable_reason","COMPLETE_REPLY_EXCEEDS_ORIGINAL_WIRE_LIMIT");
+        diagnostic.remove("omitted_window_count");diagnostic.remove("omitted_display_count");
+        diagnostic.remove("omitted_region_rectangle_count");
+        raw=value.toString().getBytes(StandardCharsets.UTF_8);
+        if(raw.length<=BrokerProtocol.MAX_RESPONSE)return raw;
+        calendar.remove("refused_input_census");
+        calendar.put("refused_input_census_omitted_for_reply_budget",true);
+        raw=value.toString().getBytes(StandardCharsets.UTF_8);
+        if(raw.length<=BrokerProtocol.MAX_RESPONSE)return raw;
+        calendar.remove("refused_input_census_omitted_for_reply_budget");
         return value.toString().getBytes(StandardCharsets.UTF_8);
     }
     /** Materialize the original evidence fields; no new task refresh or native read. */
@@ -2335,9 +2760,13 @@ public final class BackgroundDisplayBroker {
             .put("profile_permission_first_read_mismatch",profileOwnedTask==null?JSONObject.NULL:
                     new JSONObject(profileOwnedTask.firstPermissionReadMismatch()))
             .put("profile_custody_retained",config.profileTarget!=null&&profileCustody.retain());
+            if(profileOwnedTask!=null&&!profileOwnedTask.initializationTaskInfoReadDiagnostics().isEmpty())
+                terminal.put("profile_initialization_taskinfo_read_diagnostics",
+                        new JSONObject(profileOwnedTask.initializationTaskInfoReadDiagnostics()));
             if(config.publicOwnGroupScope!=null)terminal.put("display_scope_sha256",config.publicOwnGroupScope.sha256)
                     .put("public_scope_admission_retired",publicAdmissionRetired.get()).put("public_surface_detach",publicDetachEvidence())
                     .put("public_screen_lease",new JSONObject(publicScreenLease.evidence()))
+                    .put("public_display_activation",publicActivationEvidence())
                     .put("public_policy_diagnostics",new JSONObject(publicPolicyFailures.evidence()))
                 .put("operation_failure_diagnostics",new JSONObject(publicPolicyFailures.operationEvidence()));
             if(!retainedRecheckOutcome.isEmpty())terminal.put("profile_retained_recheck_outcome",retainedRecheckOutcome);
@@ -2558,6 +2987,7 @@ public final class BackgroundDisplayBroker {
         private volatile OperationPhase operationPhase=OperationPhase.NOT_STARTED;
         private java.util.Map<String,Object> firstOperation;
         private java.util.Map<String,Object> firstOperationSourceLocations;
+        private java.util.Map<String,Object> firstOperationOwnedRecent;
         static OperationPhase entryPhase(String operation){
             if("prepare_state".equals(operation))return OperationPhase.PREPARE_STATE_ENTRY_GUARD;
             if("permission_window".equals(operation))return OperationPhase.PERMISSION_WINDOW_ENTRY_GUARD;
@@ -2591,6 +3021,9 @@ public final class BackgroundDisplayBroker {
             row.put("category",last instanceof Error?"FRAMEWORK_ERROR":category(last));
             firstOperationSourceLocations=sourceLocations(error,last);
             firstOperation=java.util.Collections.unmodifiableMap(row);
+            if(operationPhase==OperationPhase.PREPARE_STATE_PHYSICAL_FENCE&&"prepare_state".equals(operation)
+                    &&"FRAMEWORK_OPERATION_FAILED".equals(code))
+                firstOperationOwnedRecent=OwnedRecentRejectionDiagnostic.fromFailure(error);
         }
         synchronized java.util.Map<String,Object> operationEvidence(){
             java.util.Map<String,Object> out=new java.util.LinkedHashMap<String,Object>();
@@ -2600,9 +3033,32 @@ public final class BackgroundDisplayBroker {
             out.put("allows_input_or_model_resumption",false);out.put("exception_messages_recorded",false);
             return java.util.Collections.unmodifiableMap(out);
         }
+        synchronized java.util.Map<String,Object> ownedRecentRejectionEvidence(){
+            if(firstOperationOwnedRecent==null)return null;
+            java.util.Map<String,Object> out=new java.util.LinkedHashMap<String,Object>();
+            out.put("schema","hepta.broker-first-owned-recent-rejection.v1");
+            out.put("first_failure",firstOperation);out.put("first_failure_source_locations",firstOperationSourceLocations);
+            out.put("sample",firstOperationOwnedRecent);out.put("diagnostics_grant_authority",false);
+            out.put("changes_admission_retry_deadline_or_cleanup",false);
+            return java.util.Collections.unmodifiableMap(out);
+        }
         // A fixed allow-list taken from the already compiled production classes.
         // A source location is diagnostic data, never a task, permission or input capability.
         private static final String[] SOURCE_METHODS = {
+            "org.trillionnium.hepta.background.ProfileOwnedTask$PublicRecentHistory|requiresCurrentRead|",
+            "org.trillionnium.hepta.background.ProfileTargetForeground|activities|component|foreignDormant|foreignIdentity|foreignPhysical|identity|matchesName|need|number|pkg|scope|targetText|",
+            "org.trillionnium.hepta.background.ProfileTargetForeground$Activity|<init>|key|",
+            "org.trillionnium.hepta.background.ProfileTargetForeground$Scope|<init>|exempts|identity|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments|finish|n|need|one|optional|parse|recorded|replay|required|resolve|resolveCurrent|uid|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments$Census|<init>|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments$Fragment|<init>|data|parent|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments$Proof|<init>|activities|",
+            "org.trillionnium.hepta.background.ProfileTaskFragments$Read|<init>|evidence|require|",
+            "org.trillionnium.hepta.background.ProfileTaskPolicy$Snapshot|forCurrentTargetPhysical|readPhysicalActivities|withPhysicalActivityReader|",
+            "org.trillionnium.hepta.background.PublicDormantRecentRead|claim|close|evidence|finish|physicalScope|read|readPhysical|requireCensus|requireDormant|requireFresh|requireScopeLiveRow|",
+            "org.trillionnium.hepta.background.PublicProfileRecentHistory|absence|canonical|currentAbsence|currentTargetHistory|fragmentNumber|need|replayAbsence|requireSameEvidence|requireSameRecoveryEvidence|",
+            "org.trillionnium.hepta.background.PublicProfileRecentHistory$Baseline|currentDormantHistory|observe|observeCurrentParsed|observeHistory|requireCurrentTargetAbsent|requiresCurrentRead|",
+            "org.trillionnium.hepta.background.PublicProfileRecentHistory$Snapshot|<init>|evidence|requireForeign|sameProtectedHistory|",
             "org.trillionnium.hepta.background.BackgroundDisplayBroker$1|<init>|acquire|held|read|release|",
             "org.trillionnium.hepta.background.BackgroundDisplayBroker$2|<init>|detach|prepare|",
             "org.trillionnium.hepta.background.BackgroundDisplayBroker$3|<init>|awaitAbsent|lambda$requireState$0|releaseOriginalHandle|requireState|",
@@ -2615,7 +3071,7 @@ public final class BackgroundDisplayBroker {
             "org.trillionnium.hepta.background.BackgroundDisplayBroker$PublicPolicyFailureAudit|<init>|category|className|evidence|operationEvidence|operationPhase|preserveOriginalFailure|record|recordOperation|summary|",
             "org.trillionnium.hepta.background.BackgroundDisplayBroker$TaskRow|<init>|",
             "org.trillionnium.hepta.background.BackgroundDisplayBroker$TaskSnapshot|<init>|requireNoOtherDisplay|singleVisibleTop|",
-            "org.trillionnium.hepta.background.BackgroundDisplayBroker|<init>|access$000|access$100|access$1000|access$1100|access$1200|access$1300|access$1302|access$1400|access$1500|access$1600|access$1700|access$1800|access$1900|access$200|access$2000|access$2100|access$2200|access$2300|access$300|access$400|access$500|access$600|access$700|access$800|access$900|acquirePublicScreenLease|appendNotesHistoryDiagnostic|appendProfileHistoryDiagnostic|appendProfileInitializationHistoryDiagnostic|awaitCleanup|backProfile|beginCleanup|beginProfileCleanup|beginPublicNotesCleanup|beginPublicSurfaceDetach|calendarMotion|calendarPlatformInt|capturedRetainedSnapshot|checkOwnerPackages|cleanupReadDeadline|cleanupRetainedProfile|cleanupWatchdogDeadline|closeSockets|code|component|dispatchCalendarDate|dispatchProfileNotes|emptyProfileCleanup|ensureNameAbsent|fields|guard|haltAfterBootRead|holdProfileCustody|holdPublicNotesCustody|initializationHistoryResampleAllowed|initializeFramework|lambda$beginCleanup$21|lambda$beginProfileCleanup$25|lambda$beginProfileCleanup$27|lambda$beginPublicNotesCleanup$23|lambda$beginPublicNotesCleanup$24|lambda$dispatchProfileNotes$19|lambda$initializeFramework$1|lambda$initializeFramework$2|lambda$launchProfile$17|lambda$main$0|lambda$perform$3|lambda$perform$4|lambda$perform$5|lambda$perform$6|lambda$perform$7|lambda$perform$8|lambda$profilePreflight$10|lambda$profileTargetSnapshot$9|lambda$startPublicSurfaceDetach$22|lambda$startRetainedCleanupServer$28|lambda$startRetainedCleanupServer$29|lambda$startWatchdog$20|launchActivityInfo|launchProfile|listen|main|perform|permissionPhysicalFence|printTerminal|probeCalendarWindow|profileActiveGuard|profileBackInjectionDiagnostic|profileCloseReplyPending|profileDeadline|profilePreflight|profileTargetSnapshot|publicDetachEvidence|publicOwnedDisplayAbsent|quarantineProfile|quarantinePublicNotes|recheckProfile|recheckRetainedEmptyDisplay|refreshProfileTaskEvidence|releasedProfileReplyMayFlush|releasedState|requireIsolatedTaskLaunch|requirePermissionPhysicalUnchanged|requirePermissionPreparing|requireUnlaunchedProfileEmpty|requireUnlocked|response|retainedCleanupReply|retainedProfileFailureScope|retainedProfileFailureTerminal|retainedProfileLateDiagnostic|retireBootRead|retirePublicScreenLease|shutdown|snapshot|startPublicSurfaceDetach|startRetainedCleanupServer|startWatchdog|taskLaunchPolicyEvidence|terminalRecord|verifyDisplay|verifyLaunchedLocations|",
+            "org.trillionnium.hepta.background.BackgroundDisplayBroker|<init>|access$000|access$100|access$1000|access$1100|access$1200|access$1300|access$1302|access$1400|access$1500|access$1600|access$1700|access$1800|access$1900|access$200|access$2000|access$2100|access$2200|access$2300|access$300|access$400|access$500|access$600|access$700|access$800|access$900|acquirePublicScreenLease|appendNotesHistoryDiagnostic|appendProfileHistoryDiagnostic|appendProfileInitializationHistoryDiagnostic|awaitCleanup|backProfile|beginCleanup|beginProfileCleanup|beginPublicNotesCleanup|beginPublicSurfaceDetach|calendarMotion|calendarPlatformInt|capturedRetainedSnapshot|checkOwnerPackages|cleanupReadDeadline|cleanupRetainedProfile|cleanupWatchdogDeadline|closeSockets|code|component|dispatchCalendarDate|dispatchProfileNotes|emptyProfileCleanup|ensureNameAbsent|fields|guard|haltAfterBootRead|holdProfileCustody|holdPublicNotesCustody|initializationHistoryResampleAllowed|initializationPhysicalResampleAllowed|initializeFramework|lambda$beginCleanup$21|lambda$beginProfileCleanup$25|lambda$beginProfileCleanup$27|lambda$beginPublicNotesCleanup$23|lambda$beginPublicNotesCleanup$24|lambda$dispatchProfileNotes$19|lambda$initializeFramework$1|lambda$initializeFramework$2|lambda$launchProfile$17|lambda$main$0|lambda$perform$3|lambda$perform$4|lambda$perform$5|lambda$perform$6|lambda$perform$7|lambda$perform$8|lambda$profilePreflight$10|lambda$profileTargetSnapshot$9|lambda$startPublicSurfaceDetach$22|lambda$startRetainedCleanupServer$28|lambda$startRetainedCleanupServer$29|lambda$startWatchdog$20|launchActivityInfo|launchProfile|listen|main|perform|permissionPhysicalFence|printTerminal|probeCalendarWindow|profileActiveGuard|profileBackInjectionDiagnostic|profileCloseReplyPending|profileDeadline|profilePreflight|profileTargetSnapshot|publicDetachEvidence|publicOwnedDisplayAbsent|quarantineProfile|quarantinePublicNotes|recheckProfile|recheckRetainedEmptyDisplay|refreshProfileTaskEvidence|releasedProfileReplyMayFlush|releasedState|requireIsolatedTaskLaunch|requirePermissionPhysicalUnchanged|requirePermissionPreparing|requireUnlaunchedProfileEmpty|requireUnlocked|response|retainedCleanupReply|retainedProfileFailureScope|retainedProfileFailureTerminal|retainedProfileLateDiagnostic|retireBootRead|retirePublicScreenLease|shutdown|snapshot|startPublicSurfaceDetach|startRetainedCleanupServer|startWatchdog|taskLaunchPolicyEvidence|terminalRecord|verifyDisplay|verifyLaunchedLocations|",
             "org.trillionnium.hepta.background.BackgroundTaskOrganizer$Check|check|",
             "org.trillionnium.hepta.background.BackgroundTaskOrganizer$ReadOnlyRootCensus|<init>|",
             "org.trillionnium.hepta.background.BackgroundTaskOrganizer|<init>|activitiesDump|bindLaunch|bindProfileNotesLeaf|bindProfileRoot|bool|children|component|createRoot|deleteOwnedContainer|dump|field|guard|integer|lambda$dump$1|lambda$profileRecents$0|liveLeafTaskIds|liveTaskIds|nativeHome|newCookie|profileRecents|profileSnapshot|profileSnapshotRows|publicTaskLocationRows|publicTaskLocations|readControllerTaskRow|readOnlyControllerTask|readOnlyRootCensus|recentsDump|recheckHome|registeredHome|removeOwnedLeaf|reparentEmpty|roots|rows|taskIds|wrapper|",
@@ -2747,6 +3203,21 @@ public final class BackgroundDisplayBroker {
             row.put("cause_class",className(cause));
             row.put("reflection_wrapper_count",wrappers);
             row.put("category",category(cause));
+            first=java.util.Collections.unmodifiableMap(row);
+        }
+        /** Typed monitor diagnostics only; no exception message or raw task body. */
+        synchronized void record(Phase phase,Exception error,long now,ProfileTaskPolicy.MonitorRead monitor){
+            if(first!=null)return;
+            record(phase,error,now);
+            java.util.Map<String,Object> row=new java.util.LinkedHashMap<String,Object>(first);
+            Throwable cause=error;int wrappers=0;
+            while(cause instanceof InvocationTargetException&&wrappers++<8){
+                Throwable next=((InvocationTargetException)cause).getTargetException();
+                if(next==null||next==cause)break;cause=next;
+            }
+            String typed=cause instanceof ProfileTaskPolicy.Refusal?((ProfileTaskPolicy.Refusal)cause).code:null;
+            row.put("profile_refusal_code",typed!=null&&typed.matches("PROFILE_[A-Z0-9_]{1,96}")?typed:null);
+            row.put("monitor_read",monitor==null?null:monitor.evidence());
             first=java.util.Collections.unmodifiableMap(row);
         }
         synchronized java.util.Map<String,Object> evidence(){

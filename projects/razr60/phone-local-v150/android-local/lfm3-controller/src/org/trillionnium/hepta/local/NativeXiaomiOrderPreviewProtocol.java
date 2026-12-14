@@ -30,7 +30,7 @@ final class NativeXiaomiOrderPreviewProtocol {
             "profile_target_sha256", "user_id", "user_serial", "full_uid", "profile_task_id",
             "profile_parent_task_id", "profile_task_token_id", "background_generation", "display_id");
 
-    enum Phase { SKU, AWAITING_VARIANT, AWAITING_QUANTITY, AWAITING_CONFIRMATION, CONFIRMATION, REFUSED, RETIRED }
+    enum Phase { SKU, AWAITING_VARIANT, AWAITING_QUANTITY, AWAITING_CONFIRMATION, DESTINATION_UNVERIFIED, CONFIRMATION, REFUSED, RETIRED, AWAITING_CONFIRMATION_READ2 }
 
     /** Immutable identity copied from the live production Session, never from a
      * model response or the currently displayed text. */
@@ -94,7 +94,7 @@ final class NativeXiaomiOrderPreviewProtocol {
             need(node != null && node.matches("n[0-9]{1,4}") && label != null && !label.isEmpty()
                     && label.length() <= 96 && path != null && path.matches("0(?:/[0-9]{1,4}){0,63}")
                     && hash(referenceSha), "exact observed target and original reference required");
-            need(!forbidden(label), "submission or payment target is never allowed");
+            need(!forbidden(label), "cart, submission or payment target is never allowed");
             this.node = node; this.label = label; this.path = path; this.referenceSha = referenceSha;
             this.editable = editable;
         }
@@ -130,14 +130,29 @@ final class NativeXiaomiOrderPreviewProtocol {
         final Integer quantity;
         final Target requestedVariant, quantityEditor, checkout;
         final NavigationRoute route;
+        final NativeXiaomiSkuPage.Page observedEntry;
         Sku(Frame frame, String observedModel, String selectedVariant, Integer quantity,
                 String currency, String unitAmount, String layoutSha, Target requestedVariant,
                 Target quantityEditor, Target checkout, NavigationRoute route) {
+            this(frame,observedModel,selectedVariant,quantity,currency,unitAmount,layoutSha,requestedVariant,quantityEditor,checkout,route,null);
+        }
+        /** A captured SKU entry is a bounded navigation proposal, not a claim
+         * that an unseen destination is a reviewed confirmation page. */
+        Sku(Frame frame,NativeXiaomiSkuPage.Page observed){
+            this(frame,observed==null?null:observed.model,observed==null?null:observed.variant,
+                    observed==null?null:Integer.valueOf(observed.quantity),"CNY",observed==null?null:observed.unitAmount,
+                    observed==null?null:observed.layoutSha,null,null,observed==null?null:observed.target(),null,observed);
+        }
+        private Sku(Frame frame,String observedModel,String selectedVariant,Integer quantity,String currency,String unitAmount,
+                String layoutSha,Target requestedVariant,Target quantityEditor,Target checkout,NavigationRoute route,NativeXiaomiSkuPage.Page observed){
             need(frame != null && hash(layoutSha), "one qualified SKU layout required");
             this.frame = frame; this.observedModel = observedModel; this.selectedVariant = selectedVariant;
             this.quantity = quantity; this.currency = currency; this.unitAmount = unitAmount;
             this.layoutSha = layoutSha; this.requestedVariant = requestedVariant; this.quantityEditor = quantityEditor;
-            this.checkout = checkout; this.route = route;
+            this.checkout = checkout; this.route = route;observedEntry=observed;
+            if(observed!=null)need(route==null&&frame.observation.equals(observed.frame.observationId)
+                    &&frame.recordSha.equals(observed.frame.sourceRecordSha)&&frame.captured==observed.frame.capturedElapsedMs
+                    &&frame.window==observed.frame.windowId,"observed SKU entry belongs to another frame");
         }
     }
 
@@ -147,18 +162,86 @@ final class NativeXiaomiOrderPreviewProtocol {
         final Frame frame;
         final String observedModel, observedVariant, currency, unitAmount, totalAmount, layoutSha;
         final int quantity, lineItems;
+        private final NativeXiaomiConfirmationPage.Page observedPage;
         Confirmation(Frame frame, String model, String variant, int quantity, int lineItems,
                 String currency, String unitAmount, String totalAmount, String layoutSha) {
             need(frame != null && hash(layoutSha), "one qualified confirmation layout required");
             this.frame = frame; observedModel = model; observedVariant = variant; this.quantity = quantity;
             this.lineItems = lineItems; this.currency = currency; this.unitAmount = unitAmount;
-            this.totalAmount = totalAmount; this.layoutSha = layoutSha;
+            this.totalAmount = totalAmount; this.layoutSha = layoutSha; observedPage = null;
+        }
+        /** Only the actual narrow reader's privately constructed Page may carry
+         * an explicitly unknown unit amount. The legacy constructor stays strict. */
+        private Confirmation(Frame frame, NativeXiaomiConfirmationPage.Page page) {
+            need(page != null, "qualified original confirmation reader required");
+            page.requireProtocolFrame(frame);
+            this.frame=frame;observedPage=page;observedModel=page.model;observedVariant=page.variant;
+            quantity=page.quantity;lineItems=page.lineItems;currency=page.currency;
+            unitAmount=null;totalAmount=page.payable;layoutSha=page.layoutSha;
+        }
+        static Confirmation fromObservedPage(Frame frame, NativeXiaomiConfirmationPage.Page page) {
+            return new Confirmation(frame,page);
         }
         Map<String,Object> values() {
             Map<String,Object> v = map(); v.put("model", observedModel); v.put("variant", observedVariant);
             v.put("quantity", quantity); v.put("line_items", lineItems); v.put("currency", currency);
             v.put("unit_amount", unitAmount); v.put("confirmation_total", totalAmount); v.put("layout_sha256", layoutSha);
+            if(observedPage!=null){
+                v.put("unit_amount_observation_state",NativeXiaomiConfirmationPage.UNIT_UNKNOWN);
+                v.put("unit_amount_observation_reason",NativeXiaomiConfirmationPage.UNIT_REASON);
+                v.put("combined_unit_price_raw_text",observedPage.unitText);
+                v.put("combined_unit_price_literal_amounts",observedPage.unitTokens);
+                v.put("goods_total",observedPage.goodsTotal);v.put("shipping_display",observedPage.shipping);
+                v.put("shipping_address_state",observedPage.addressState);
+            }
             return frozen(v);
+        }
+    }
+    /** Two complete independent reads accepted inside the original navigation
+     * interval. Only this live protocol creates the seal; serialized evidence
+     * cannot recreate it. It retains no service-input or redispatch capability. */
+    static final class ConfirmationSeal {
+        private final NativeXiaomiOrderPreviewProtocol issuer;
+        private final Offer navigation;
+        private final Confirmation first, second;
+        private final Map<String,Object> transition;
+        private final long firstReadAt, sealedAt, deadline;
+        private ConfirmationSeal(NativeXiaomiOrderPreviewProtocol issuer, Offer navigation,
+                Confirmation first, Confirmation second, Map<String,Object> transition,
+                long firstReadAt, long sealedAt, long deadline) {
+            this.issuer=issuer;this.navigation=navigation;this.first=first;this.second=second;
+            this.transition=frozen(transition);this.firstReadAt=firstReadAt;this.sealedAt=sealedAt;this.deadline=deadline;
+        }
+        Map<String,Object> evidence() {
+            Map<String,Object> v=map();v.put("schema","hepta.native-xiaomi-confirmation-read-seal.v1");
+            v.put("original_transition",transition);v.put("first_confirmation",first.frame.evidence());
+            v.put("second_confirmation",second.frame.evidence());v.put("confirmation",second.values());
+            v.put("first_read_accepted_elapsed_ms",firstReadAt);v.put("sealed_elapsed_ms",sealedAt);
+            v.put("original_transition_deadline_elapsed_ms",deadline);v.put("two_reads_within_original_interval",true);
+            v.put("grants_action_authority",false);return frozen(v);
+        }
+    }
+
+    /** One later read-only check of the held seal, for the existing model-done
+     * fresh-observation path. It is not a page reader, input permit or success
+     * claim; the Session still owns current-frame/owner/terminal checks. */
+    static final class FinalConfirmationRead {
+        private final NativeXiaomiOrderPreviewProtocol issuer;
+        private final ConfirmationSeal seal;
+        private final Confirmation page;
+        private final long checkedAt;
+        private boolean consumed;
+        private FinalConfirmationRead(NativeXiaomiOrderPreviewProtocol issuer, ConfirmationSeal seal,
+                Confirmation page, long checkedAt) {
+            this.issuer=issuer;this.seal=seal;this.page=page;this.checkedAt=checkedAt;
+        }
+        Map<String,Object> evidence() {
+            Map<String,Object> v=map();v.put("schema","hepta.native-xiaomi-confirmation-final-read.v1");
+            v.put("current_frame",page.frame.evidence());v.put("confirmation",page.values());
+            v.put("checked_elapsed_ms",checkedAt);v.put("original_transition_sealed_elapsed_ms",seal.sealedAt);
+            v.put("original_transition_deadline_elapsed_ms",seal.deadline);
+            v.put("read_only",true);v.put("navigation_interval_reopened",false);
+            v.put("grants_action_authority",false);return frozen(v);
         }
     }
 
@@ -167,8 +250,12 @@ final class NativeXiaomiOrderPreviewProtocol {
         final Frame before;
         final Target target;
         final String purpose, literal;
+        final NativeXiaomiSkuPage.Page observedSku;
         private Offer(NativeXiaomiOrderPreviewProtocol p, Frame f, Target n, String purpose, String literal) {
-            protocol = p; before = f; target = n; this.purpose = purpose; this.literal = literal;
+            this(p,f,n,purpose,literal,null);
+        }
+        private Offer(NativeXiaomiOrderPreviewProtocol p,Frame f,Target n,String purpose,String literal,NativeXiaomiSkuPage.Page observed){
+            protocol = p; before = f; target = n; this.purpose = purpose; this.literal = literal;observedSku=observed;
         }
         void requireDecision(String observation, String pkg, String action, String node, String label, String text) {
             need(before.observation.equals(observation) && PACKAGE.equals(pkg) && target.node.equals(node)
@@ -180,6 +267,12 @@ final class NativeXiaomiOrderPreviewProtocol {
             v.put("purpose", purpose); v.put("before", before.evidence()); v.put("target", target.evidence());
             v.put("literal_type_text", literal); v.put("query_and_card_history", protocol.history);
             v.put("original_service_guard_required", true); v.put("model_choice_required", true);
+            if(observedSku!=null){
+                v.put("observed_sku_evidence_sha256",NativeAppEvidence.fingerprint(observedSku.evidence()));
+                v.put("navigation_source","complete_current_observed_SKU_modal");
+                v.put("destination_before_after_route_claimed",false);v.put("confirmation_page_verified",false);
+                v.put("fresh_selected_pixels_within_original_action_deadline_required",true);
+            }
             v.put("order_submission_authorized", false); v.put("payment_authorized", false);
             v.put("grants_service_dispatch", false); return frozen(v);
         }
@@ -196,6 +289,10 @@ final class NativeXiaomiOrderPreviewProtocol {
     private String pendingRun, pendingActionSha;
     private long effectFinished = -1, transitionDeadline = -1;
     private Confirmation firstConfirmation, finalConfirmation;
+    private long firstConfirmationReadAt = -1;
+    private ConfirmationSeal confirmationSeal;
+    private FinalConfirmationRead finalConfirmationRead;
+    private boolean candidateConsumed;
     private String failure;
 
     NativeXiaomiOrderPreviewProtocol(Owner owner, Frame afterSelector, Map<String,Object> history,
@@ -207,6 +304,18 @@ final class NativeXiaomiOrderPreviewProtocol {
         this.owner = owner; this.history = frozen(history); taskDeadline = originalTaskDeadline;
         leaseDeadline = originalLeaseDeadline; requireFrame(afterSelector, afterSelector.captured);
         current = afterSelector;
+    }
+
+    /** Qualify the first complete selector destination itself. It is already
+     * this protocol's original current frame, not a claimed later observation.
+     * All serialized frame/owner facts must match before reusing that original
+     * in-memory object; the ordinary requireNext rule remains unchanged. */
+    synchronized Offer inspectCapturedSku(Frame source,NativeXiaomiSkuPage.Page page,long now){
+        live(now);
+        need(source!=null&&page!=null&&phase==Phase.SKU&&offered==null&&pending==null
+                &&spent.isEmpty()&&transitions.isEmpty()&&current.evidence().equals(source.evidence()),
+                "one exact original captured SKU qualification required");
+        return inspectSku(new Sku(current,page),now);
     }
 
     synchronized Offer inspectSku(Sku page, long now) {
@@ -238,6 +347,12 @@ final class NativeXiaomiOrderPreviewProtocol {
             if (page.quantity != 1) {
                 need(page.quantityEditor != null && page.quantityEditor.editable, "observed quantity editor required");
                 return offer(page.frame, page.quantityEditor, SET_ONE, "1");
+            }
+            if(page.observedEntry!=null){
+                need(page.route==null&&page.layoutSha.equals(page.observedEntry.layoutSha)
+                        &&page.checkout.evidence().equals(page.observedEntry.target().evidence()),"same actual SKU modal entry required");
+                need(!spent.contains(OPEN_CONFIRMATION)&&pending==null,"original one-use action budget exhausted");
+                offered=new Offer(this,page.frame,page.checkout,OPEN_CONFIRMATION,null,page.observedEntry);return offered;
             }
             need(page.route != null && page.layoutSha.equals(page.route.layoutSha),
                     "checkout navigation route is not qualified from actual captures");
@@ -281,46 +396,138 @@ final class NativeXiaomiOrderPreviewProtocol {
     synchronized void inspectConfirmation(Confirmation page, long now) {
         live(now);
         try {
-            need(page != null && (phase == Phase.AWAITING_CONFIRMATION || phase == Phase.CONFIRMATION),
+            need(page != null && (phase == Phase.AWAITING_CONFIRMATION || phase == Phase.AWAITING_CONFIRMATION_READ2),
                     "confirmation requires the original checkout-navigation attempt");
-            requireFrame(page.frame, now); requireNext(page.frame);
-            need(owner.model.equals(page.observedModel) && owner.variant.equals(page.observedVariant)
-                    && page.quantity == owner.quantity && page.lineItems == 1 && "CNY".equals(page.currency),
-                    "actual confirmation product, selected variant, quantity or currency differs");
-            money(page.unitAmount);
-            need(money(page.totalAmount).compareTo(owner.cap) <= 0, "complete confirmation total exceeds owner budget");
+            need(pending != null && pending.protocol == this && OPEN_CONFIRMATION.equals(pending.purpose)
+                    && effectFinished >= 0 && now < transitionDeadline && confirmationSeal == null,
+                    "same returned checkout navigation inside its original interval required");
+            requireFrame(page.frame, now); requireNext(page.frame); requireConfirmationValues(page);
             if (phase == Phase.AWAITING_CONFIRMATION) {
-                need(pending != null && OPEN_CONFIRMATION.equals(pending.purpose) && effectFinished >= 0,
-                        "same returned checkout navigation required");
-                sealTransition(page.frame); firstConfirmation = page; phase = Phase.CONFIRMATION;
+                need(firstConfirmation == null && firstConfirmationReadAt < 0, "first confirmation read already accepted");
+                firstConfirmation = page; firstConfirmationReadAt = now;
+                // Keep the exact returned Offer pending so the original Session
+                // can obtain a second read under pendingDeadline(offer).
+                phase = Phase.AWAITING_CONFIRMATION_READ2;
             } else {
-                need(firstConfirmation != null && now < transitionDeadline
+                need(firstConfirmation != null && now >= firstConfirmationReadAt
                         && !firstConfirmation.frame.observation.equals(page.frame.observation)
-                        && page.frame.captured > firstConfirmation.frame.captured
+                        && page.frame.captured > firstConfirmationReadAt
+                        && page.frame.window == firstConfirmation.frame.window
                         && firstConfirmation.values().equals(page.values()), "independent stable confirmation read required");
-                finalConfirmation = page;
+                Offer original = pending;
+                sealTransition(page.frame); finalConfirmation = page;
+                confirmationSeal = new ConfirmationSeal(this, original, firstConfirmation, page,
+                        transitions.get(transitions.size() - 1), firstConfirmationReadAt, now, transitionDeadline);
+                phase = Phase.CONFIRMATION;
             }
             current = page.frame; offered = null;
         } catch (RuntimeException refused) { refuse(refused.getMessage()); throw refused; }
     }
 
+    synchronized ConfirmationSeal confirmationSeal() {
+        need(phase == Phase.CONFIRMATION && confirmationSeal != null && pending == null
+                && !candidateConsumed, "two original in-interval reads must be sealed first");
+        return confirmationSeal;
+    }
+
+    /** The original thirteen-second transition is already finished. Only a
+     * genuinely later full confirmation read may be compared here, within the
+     * unchanged task and lease. No input or new transition interval is created. */
+    synchronized FinalConfirmationRead recheckConfirmation(ConfirmationSeal seal, Confirmation page, long now) {
+        live(now);
+        try {
+            need(phase == Phase.CONFIRMATION && seal != null && seal == confirmationSeal
+                    && seal.issuer == this && seal.navigation.protocol == this
+                    && OPEN_CONFIRMATION.equals(seal.navigation.purpose) && pending == null && offered == null
+                    && finalConfirmation == seal.second && current == seal.second.frame
+                    && finalConfirmationRead == null && !candidateConsumed && now >= seal.sealedAt,
+                    "same live sealed confirmation may be rechecked once");
+            need(page != null && page.frame != current && page.frame.captured > seal.sealedAt,
+                    "a new post-seal complete confirmation read required");
+            requireFrame(page.frame, now); requireNext(page.frame); requireConfirmationValues(page);
+            need(seal.second.values().equals(page.values()), "fresh confirmation differs from the sealed values");
+            finalConfirmationRead = new FinalConfirmationRead(this, seal, page, now);
+            current = page.frame;
+            return finalConfirmationRead;
+        } catch (RuntimeException refused) { refuse(refused.getMessage()); throw refused; }
+    }
+
+    private void requireConfirmationValues(Confirmation page) {
+        need(owner.model.equals(page.observedModel) && owner.variant.equals(page.observedVariant)
+                && page.quantity == owner.quantity && page.lineItems == 1 && "CNY".equals(page.currency),
+                "actual confirmation product, selected variant, quantity or currency differs");
+        if(page.observedPage==null)money(page.unitAmount);
+        else {
+            page.observedPage.requireProtocolFrame(page.frame);
+            need(page.unitAmount==null&&page.layoutSha.equals(page.observedPage.layoutSha)
+                    &&page.totalAmount.equals(page.observedPage.payable),
+                    "unknown unit requires the same privately qualified original confirmation page");
+        }
+        need(money(page.totalAmount).compareTo(owner.cap) <= 0, "complete confirmation total exceeds owner budget");
+    }
+
+    /** A genuine new page after the one captured SKU entry. Until a reader is
+     * qualified from that page's complete originals, it grants neither another
+     * click nor a confirmation/total/SuccessClaim. This consumes, never renews,
+     * the original thirteen-second navigation interval. */
+    synchronized Map<String,Object> captureUnverifiedDestination(Offer original,Frame page,long now){
+        live(now);need(phase==Phase.AWAITING_CONFIRMATION&&original!=null&&original==pending
+                &&original.observedSku!=null&&OPEN_CONFIRMATION.equals(original.purpose)&&effectFinished>=0,
+                "one returned actual SKU navigation required");
+        requireFrame(page,now);requireNext(page);sealTransition(page);current=page;offered=null;phase=Phase.DESTINATION_UNVERIFIED;
+        Map<String,Object> v=map();v.put("schema","hepta.native-xiaomi-preview-destination-capture.v1");
+        v.put("source_sku_evidence_sha256",NativeAppEvidence.fingerprint(original.observedSku.evidence()));
+        v.put("transition",transitions.get(transitions.size()-1));v.put("original_transition_deadline_elapsed_ms",transitionDeadline);
+        v.put("new_complete_observation",true);v.put("confirmation_page_verified",false);v.put("checkout_total_verified",false);
+        v.put("next_action_authorized",false);v.put("order_submitted",false);v.put("payment_dispatched",false);
+        v.put("business_verified",false);return frozen(v);
+    }
+    synchronized long pendingDeadline(Offer original){
+        need(original!=null&&original==pending&&effectFinished>=0&&transitionDeadline>effectFinished,
+                "original returned preview transition required");return transitionDeadline;
+    }
+
+    /** The existing immediate candidate path remains bounded by the original
+     * thirteen seconds; it does not substitute for a later model-done read. */
     synchronized Map<String,Object> candidate(Frame exactFinal, long now) {
         live(now);
-        need(phase == Phase.CONFIRMATION && pending == null && finalConfirmation != null
-                && exactFinal == current && finalConfirmation.frame == current && now < transitionDeadline,
+        need(phase == Phase.CONFIRMATION && pending == null && confirmationSeal != null
+                && finalConfirmation != null && finalConfirmationRead == null && !candidateConsumed
+                && exactFinal == current && finalConfirmation.frame == current
+                && now >= confirmationSeal.sealedAt && now < transitionDeadline,
                 "two complete current confirmation reads required");
+        return consumeCandidate(finalConfirmation, null);
+    }
+
+    /** Only the same one-use, post-seal read can supply a later candidate.
+     * Existing Session success/owner/native-exit/cleanup checks remain required. */
+    synchronized Map<String,Object> candidate(FinalConfirmationRead read, Frame exactFinal, long now) {
+        live(now);
+        need(phase == Phase.CONFIRMATION && pending == null && read != null && read == finalConfirmationRead
+                && read.issuer == this && read.seal == confirmationSeal && !read.consumed && !candidateConsumed
+                && exactFinal == current && read.page.frame == current && now >= read.checkedAt,
+                "same current unconsumed final confirmation read required");
+        Map<String,Object> value = consumeCandidate(read.page, read);
+        read.consumed = true;
+        return value;
+    }
+
+    private Map<String,Object> consumeCandidate(Confirmation page, FinalConfirmationRead read) {
         Map<String,Object> v = map(); v.put("schema", RESULT_SCHEMA); v.putAll(owner.identity);
         v.put("query_and_card_history", history); v.put("transitions", new ArrayList<Map<String,Object>>(transitions));
         v.put("first_confirmation", firstConfirmation.frame.evidence()); v.put("current_frame", current.evidence());
-        v.put("confirmation", finalConfirmation.values()); v.put("same_item_two_observations", true);
+        v.put("confirmation", page.values()); v.put("same_item_two_observations", true);
+        v.put("confirmation_transition_seal", confirmationSeal.evidence());
+        v.put("final_confirmation_recheck", read == null ? null : read.evidence());
         v.put("selected_variant_verified", true); v.put("quantity_verified", true); v.put("checkout_total_verified", true);
         v.put("confirmation_page_reached", true); v.put("order_submitted", false); v.put("payment_dispatched", false);
         v.put("business_verified_before_terminal", false); v.put("terminal_owner_worker_cleanup_required", true);
-        v.put("grants_action_authority", false); return frozen(v);
+        v.put("grants_action_authority", false);
+        Map<String,Object> value = frozen(v); candidateConsumed = true; return value;
     }
 
     synchronized void failedAttempt(String reason) { refuse(reason); }
-    synchronized void retire() { phase = Phase.RETIRED; offered = null; pending = null; finalConfirmation = null; }
+    synchronized void retire() { phase = Phase.RETIRED; offered = null; pending = null; clearConfirmation(); }
     synchronized Phase phase() { return phase; }
     synchronized String failure() { return failure; }
 
@@ -352,11 +559,19 @@ final class NativeXiaomiOrderPreviewProtocol {
         need(phase != Phase.REFUSED && phase != Phase.RETIRED && now >= 0 && now < taskDeadline && now < leaseDeadline,
                 "original preview retired, refused or expired");
     }
-    private void refuse(String why) { failure = why; phase = Phase.REFUSED; offered = null; pending = null; finalConfirmation = null; }
+    private void refuse(String why) { failure = why; phase = Phase.REFUSED; offered = null; pending = null; clearConfirmation(); }
+    private void clearConfirmation() {
+        if (finalConfirmationRead != null) finalConfirmationRead.consumed = true;
+        confirmationSeal = null; finalConfirmationRead = null; firstConfirmation = null; finalConfirmation = null;
+    }
     private static boolean forbidden(String label) {
         label=java.text.Normalizer.normalize(label,java.text.Normalizer.Form.NFKC)
                 .replaceAll("[\\p{Cf}\\s]","").toLowerCase(java.util.Locale.ROOT);
-        return label.contains("提交订单") || label.contains("确认下单") || label.contains("立即下单")
+        // Preview navigation must preserve the owner's existing cart as well as avoid orders/payments.
+        return label.contains("购物车") || label.contains("加购") || label.contains("购物袋")
+                || label.contains("addtocart") || label.contains("addtobasket") || label.contains("addtobag")
+                || label.contains("shoppingcart")
+                || label.contains("提交订单") || label.contains("确认下单") || label.contains("立即下单")
                 || label.contains("去支付") || label.contains("付款") || label.contains("支付")
                 || label.contains("确认购买") || label.contains("免密") || label.contains("分期")
                 ||label.contains("placeorder")||label.contains("submitorder")||label.contains("paynow")||label.contains("confirmpurchase");
@@ -386,3 +601,4 @@ final class NativeXiaomiOrderPreviewProtocol {
     }
     private static void need(boolean value, String why) { if (!value) throw new IllegalArgumentException("order preview: " + why); }
 }
+

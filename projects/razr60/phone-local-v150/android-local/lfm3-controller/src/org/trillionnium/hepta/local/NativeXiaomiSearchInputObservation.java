@@ -24,7 +24,8 @@ final class NativeXiaomiSearchInputObservation {
     /** Initial visual planning only. Reuse the complete SEARCH role/hint and
      * blank-banner predicates, without constructing an Intent, Frame, or action.
      * The role proof recomputes each hint's actual label and full reference;
-     * all remaining nodes stay exact except complete blank-banner coverage.
+     * all remaining nodes stay exact except complete blank-banner coverage
+     * and the already defined disjoint four-card horizontal image row.
      * The caller retains the original deadline, pixel A/B/C chain and event fence. */
     static Map<String,Object> compareHomeAxCensuses(Map<String,Object> first,Map<String,Object> second,
             Map<String,Object> binding,String installedSet){
@@ -56,10 +57,22 @@ final class NativeXiaomiSearchInputObservation {
             Node n=snapshot.node(path);need(SCROLL.equals(n.v.get("scroll_actions"))&&IME.equals(n.v.get("ime_enter"))
                     &&n.v.get("input_sha256")==null,"known inert HOME hint input metadata required");
         }
-        String banner=otherChanges.isEmpty()?null:NativeActionSnapshotCheck.historicalHomeSearchBannerSwap(
-                before,after,s(facts,"target_path"),hintPaths);
-        need(otherChanges.isEmpty()||banner!=null,"unclassified HOME change outside complete blank banner coverage");
-        for(String path:otherChanges)need(path.startsWith(banner+"/")&&path.lastIndexOf('/')==banner.length(),
+        Map<String,String> imageRows=otherChanges.isEmpty()?Collections.<String,String>emptyMap():
+                NativeActionSnapshotCheck.historicalHomeSearchImageCarousel(before,after,s(facts,"target_path"));
+        need(imageRows.size()<=1,"one completely classified disjoint image row");
+        Set<String> imagePaths=new TreeSet<String>();
+        // The reused predicate proves exactly four one-child cards. Admit only
+        // those eight copied nodes, never an arbitrary subtree or the row itself.
+        for(String row:imageRows.keySet())for(int slot=0;slot<4;slot++){
+            imagePaths.add(row+"/"+slot);imagePaths.add(row+"/"+slot+"/0");
+        }
+        List<String> remainingChanges=new ArrayList<String>();
+        for(String path:otherChanges)if(!imagePaths.contains(path))remainingChanges.add(path);
+        Set<String> separatelyValidated=new TreeSet<String>(hintPaths);separatelyValidated.addAll(imagePaths);
+        String banner=remainingChanges.isEmpty()?null:NativeActionSnapshotCheck.historicalHomeSearchBannerSwap(
+                before,after,s(facts,"target_path"),separatelyValidated);
+        need(remainingChanges.isEmpty()||banner!=null,"unclassified HOME change outside complete blank banner coverage");
+        for(String path:remainingChanges)need(path.startsWith(banner+"/")&&path.lastIndexOf('/')==banner.length(),
                 "only complete direct blank banner leaves may vary");
         Set<String> roots=new TreeSet<String>(Arrays.asList(s(facts,"target_path"),s(facts,"icon_path")));
         for(Node n:before.nodes.values())if("com.xiaomi.shop.plugin.homepage:id/main_view_nav_bar_text".equals(n.view))roots.add(n.path);
@@ -76,6 +89,9 @@ final class NativeXiaomiSearchInputObservation {
         out.put("hint_literals_right_edge_and_full_references_verified",true);
         out.put("changed_paths_truncated",false);out.put("full_census_compared",true);out.put("whole_graph_equal",changed.isEmpty());
         out.put("all_other_nodes_exact",true);out.put("banner_click_authorized",false);
+        if(!imageRows.isEmpty()){
+            out.put("validated_non_target_image_carousel_rows",imageRows);out.put("image_carousel_click_authorized",false);
+        }
         out.put("same_instant_pixels_and_ax_claimed",false);out.put("published_pair_is_current_tree_claimed",false);
         out.put("fully_unoccluded_claimed",false);out.put("fresh_action_validation_required",true);
         out.put("grants_action_authority",false);out.put("query_or_price_verified",false);out.put("business_completion_verified",false);
@@ -107,6 +123,32 @@ final class NativeXiaomiSearchInputObservation {
         Snapshot a=axSnapshot(first,binding,installedSet),b=axSnapshot(second,binding,installedSet);
         need(time(b.env,"captured_elapsed_ms")-time(a.env,"captured_elapsed_ms")<=12000,"original AX input-pair deadline");
         return compare(a,b);
+    }
+    /** Separate read-only filled-query census comparison. It uses the same
+     * complete value predicate as the filled action, but supplies no Attempt,
+     * NodeRef, current tree or dispatch/publication capability. */
+    static Map<String,Object> compareFilledQueryReadOnlyCensuses(Map<String,Object> first,Map<String,Object> second,
+            Map<String,Object> binding,String installedSet,String literal,String goalSha){
+        need(binding!=null&&goalSha!=null&&goalSha.matches("[0-9a-f]{64}")
+                &&goalSha.equals(binding.get("native_goal_sha256")),"same immutable filled-query goal binding");
+        for(Map.Entry<String,Object> e:axMap(first,"identity").entrySet())
+            need(binding.containsKey(e.getKey())&&Objects.equals(binding.get(e.getKey()),e.getValue()),
+                    "first filled-query census/binding differs: "+e.getKey());
+        need(Objects.equals(binding.get("profile_action_identity"),first.get("profile_owner"))
+                &&Objects.equals(binding.get("profile_window"),first.get("profile_window")),"original filled-query profile binding differs");
+        need("AX3000T".equalsIgnoreCase(literal),"supported immutable filled-query literal");
+        Snapshot a=axSnapshot(first,binding,installedSet),b=axSnapshot(second,binding,installedSet);
+        need(time(b.env,"captured_elapsed_ms")-time(a.env,"captured_elapsed_ms")<=12000,"original filled-query read pair deadline");
+        Map<String,Object> out=new TreeMap<String,Object>(compare(a,b,literal));
+        out.put("schema","hepta.xiaomi-native-filled-query-readonly-pair.v1");
+        out.put("purpose","observe_filled_product_query");out.put("goal_sha256",goalSha);
+        out.put("read_only",true);out.put("literal_goal_revalidated_by_session",false);
+        out.put("grants_publication",false);
+        return ObservationCaptureEvidence.freezeMap(out);
+    }
+    /** Complete original HOME values only; this copied value grants no input. */
+    static Snapshot homeSnapshot(Map<String,Object> census,Map<String,Object> binding,String installedSet){
+        Snapshot result=axSnapshot(census,binding,installedSet);compareHome(result,result);return result;
     }
     private static Snapshot axSnapshot(Map<String,Object> census,Map<String,Object> binding,String installedSet){
         need(Boolean.TRUE.equals(census.get("complete"))&&Boolean.FALSE.equals(census.get("truncated")),"complete untruncated input AX census required");
@@ -200,7 +242,9 @@ final class NativeXiaomiSearchInputObservation {
         need(a.equals(b),"input window/display/IME/owner/installation/profile differs");
         need(before.nodes.keySet().equals(after.nodes.keySet()),"complete input node membership changed");
         Template left=template(before,literal),right=template(after,literal);
-        need(left.chips.equals(right.chips)&&left.carousel.equals(right.carousel),"recommendation membership changed");
+        need(left.rootChildren==right.rootChildren&&left.enclosure.equals(right.enclosure)
+                &&left.protectedSubtrees.equals(right.protectedSubtrees)
+                &&left.chips.equals(right.chips)&&left.carousel.equals(right.carousel),"same complete input template and recommendation membership required");
         List<String> changed=new ArrayList<String>();
         for(String path:before.nodes.keySet()){
             Node x=before.node(path),y=after.node(path);if(x.v.equals(y.v))continue;
@@ -218,25 +262,30 @@ final class NativeXiaomiSearchInputObservation {
         if(literal!=null){out.put("query_literal",literal);out.put("normal_search_path","0/2");}
         out.put("before_snapshot_sha256",before.sha);out.put("after_snapshot_sha256",after.sha);
         out.put("before_visited_nodes",before.nodes.size());out.put("after_visited_nodes",after.nodes.size());
-        out.put("protected_subtrees",Arrays.asList("0/0","0/1","0/2","0/3","0/4","0/5"));
+        out.put("protected_subtrees",left.protectedSubtrees);
         out.put("checked_ancestors",Collections.singletonList("0"));
-        out.put("variable_branch_anchors",Collections.singletonList("0/6"));out.put("variable_chip_paths",new ArrayList<String>(left.chips));
+        out.put("variable_branch_anchors",Collections.singletonList(left.enclosure));out.put("variable_chip_paths",new ArrayList<String>(left.chips));
         out.put("variable_carousel_path",left.carousel);out.put("variable_carousel_fields",Arrays.asList("scroll_actions","ref_signature_sha256"));
         out.put("changed_paths",changed);out.put("changed_paths_truncated",false);out.put("full_census_compared",true);
         out.put("whole_graph_equal",changed.isEmpty());out.put("published_pair_is_current_tree_claimed",false);
-        out.put("fixed_disjoint_enclosure",before.node("0/6").bounds);out.put("all_coordinates_checked_without_normalization",true);
+        out.put("fixed_disjoint_enclosure",before.node(left.enclosure).bounds);out.put("all_coordinates_checked_without_normalization",true);
         out.put("fresh_action_validation_required",true);out.put("grants_action_authority",false);
         out.put("query_dispatched",false);out.put("business_completion_verified",false);
         return ObservationCaptureEvidence.freezeMap(out);
     }
     private static final class Template {
-        final Set<String> chips;final String carousel;
-        Template(Set<String> chips,String carousel){this.chips=chips;this.carousel=carousel;}
+        final Set<String> chips;final String carousel,enclosure;final int rootChildren;final List<String> protectedSubtrees;
+        Template(Set<String> chips,String carousel,String enclosure,int rootChildren){
+            this.chips=chips;this.carousel=carousel;this.enclosure=enclosure;this.rootChildren=rootChildren;
+            List<String> protectedPaths=new ArrayList<String>();
+            for(int i=0;i<rootChildren-1;i++)protectedPaths.add("0/"+i);
+            this.protectedSubtrees=Collections.unmodifiableList(protectedPaths);
+        }
     }
     private static Template template(Snapshot snapshot,String literal){
         boolean filled=literal!=null;
         Node root=snapshot.node("0"),field=snapshot.node(QUERY_PATH),toggle=snapshot.node("0/0"),normal=snapshot.node(filled?"0/2":"0/4");
-        need(FRAME.equals(root.cls)&&root.parent.isEmpty()&&root.usable()&&root.children==7
+        need(FRAME.equals(root.cls)&&root.parent.isEmpty()&&root.usable()&&(root.children==7||filled&&root.children==6)
                 &&root.text.isEmpty()&&root.desc.isEmpty()&&root.view.isEmpty()&&!b(root.v,"clickable")
                 &&!b(root.v,"action_click")&&passiveMetadata(root),"complete direct-root editor");
         need("android.widget.EditText".equals(field.cls)&&FRAME.equals(field.parent)&&field.usable()
@@ -257,27 +306,30 @@ final class NativeXiaomiSearchInputObservation {
                 &&normal.bounds.get(2)>=field.bounds.get(2)&&toggle.bounds.get(1)>=field.bounds.get(1)
                 &&normal.bounds.get(1)>=field.bounds.get(1)
                 &&Math.min(toggle.bounds.get(3),normal.bounds.get(3))>Math.max(toggle.bounds.get(1),normal.bounds.get(1)),"normal search and mode toggle remain distinct");
-        Node enclosure=snapshot.node("0/6");
+        // Only the filled page has the observed six-child shape. The empty
+        // input keeps its original seven-child template and original paths.
+        String enclosurePath=filled&&root.children==6?"0/5":"0/6";
+        Node enclosure=snapshot.node(enclosurePath);
         need("android.widget.ScrollView".equals(enclosure.cls)&&FRAME.equals(enclosure.parent)&&enclosure.usable()
                 &&enclosure.children>=3&&enclosure.children<=128&&!b(enclosure.v,"clickable")&&!b(enclosure.v,"action_click")
                 &&b(enclosure.v,"scrollable")&&neutralSelection(enclosure)&&!b(enclosure.v,"editable")
                 &&enclosure.text.isEmpty()&&enclosure.desc.isEmpty()&&enclosure.view.isEmpty()
                 &&s(enclosure.v,"scroll_actions").matches("hepta\\.observed-scroll-actions\\.v1\\|observed(?:\\|forward)?(?:\\|backward)?(?:\\|up)?(?:\\|down)?")
                 &&IME.equals(s(enclosure.v,"ime_enter"))&&enclosure.v.get("input_sha256")==null,"fixed complete recommendation ScrollView");
-        int bottom=0;for(int i=0;i<6;i++){
+        int bottom=0;for(int i=0;i<root.children-1;i++){
             Node n=snapshot.node("0/"+i);need(FRAME.equals(n.parent)&&coordinatesWithin(root,n),"actual root child containment");
-            // Filled search moves its two static suggestion panels to 0/4 and
-            // 0/5. They remain byte-exact protected subtrees; only 0/0..0/3
-            // form the actual query/action toolbar above the fixed enclosure.
+            // Filled search has one or two static panels before the last
+            // recommendation ScrollView. Every actual panel subtree remains
+            // byte-exact protected; only 0/0..0/3 form its query/action toolbar.
             if(!filled||i<4)bottom=Math.max(bottom,Math.max(n.bounds.get(1),n.bounds.get(3)));
         }
         need(enclosure.bounds.get(1)>=bottom&&coordinatesWithin(root,enclosure),"recommendations disjoint from entire query/action toolbar");
         int recommendationStart=0;
-        if("搜索历史".equals(snapshot.node("0/6/0").text)){
+        if("搜索历史".equals(snapshot.node(enclosurePath+"/0").text)){
             requireSingleHistoryPrefix(snapshot,enclosure);
             recommendationStart=2;
         }
-        Node heading=snapshot.node("0/6/"+recommendationStart),refresh=snapshot.node("0/6/"+(recommendationStart+1));
+        Node heading=snapshot.node(enclosurePath+"/"+recommendationStart),refresh=snapshot.node(enclosurePath+"/"+(recommendationStart+1));
         need(TEXT.equals(heading.cls)&&"android.widget.ScrollView".equals(heading.parent)&&heading.children==0
                 &&heading.usable()&&"猜你想搜".equals(heading.text)&&!b(heading.v,"clickable")
                 &&!b(heading.v,"action_click")&&passiveMetadata(heading)&&coordinatesWithin(enclosure,heading),"actual recommendation section heading");
@@ -287,7 +339,7 @@ final class NativeXiaomiSearchInputObservation {
                 &&coordinatesWithin(enclosure,refresh),"same observed recommendation refresh control");
         Set<String> chips=new TreeSet<String>();Node carousel=null;
         for(int index=recommendationStart+2;index<enclosure.children;index++){
-            Node chip=snapshot.node("0/6/"+index);
+            Node chip=snapshot.node(enclosurePath+"/"+index);
             if(!VIEW.equals(chip.cls)||chip.children!=1){carousel=chip;break;}
             need(index<34,"bounded complete recommendation chip run");
             Node text=snapshot.node(chip.path+"/0");
@@ -311,13 +363,13 @@ final class NativeXiaomiSearchInputObservation {
                     .contains(s(carousel.v,"scroll_actions"))
                 &&coordinatesWithin(enclosure,carousel),"fixed passive horizontal carousel leaf and known boundary directions");
         NativeActionSnapshotCheck.requireSearchInputReference(snapshot,carousel);
-        return new Template(chips,carousel.path);
+        return new Template(chips,carousel.path,enclosurePath,root.children);
     }
     /** The recorded one-item history prefix is protected, never variable.
      * It grants no history-item click or query submission. The complete pair
      * comparison still requires every prefix node to be byte-for-byte equal. */
     private static void requireSingleHistoryPrefix(Snapshot snapshot,Node enclosure){
-        Node heading=snapshot.node("0/6/0"),item=snapshot.node("0/6/1"),text=snapshot.node("0/6/1/0");
+        Node heading=snapshot.node(enclosure.path+"/0"),item=snapshot.node(enclosure.path+"/1"),text=snapshot.node(enclosure.path+"/1/0");
         need(TEXT.equals(heading.cls)&&"android.widget.ScrollView".equals(heading.parent)&&heading.children==0
                 &&heading.usable()&&heading.view.isEmpty()&&heading.desc.isEmpty()
                 &&"搜索历史".equals(heading.text)&&"搜索历史".equals(heading.label)
@@ -331,7 +383,7 @@ final class NativeXiaomiSearchInputObservation {
                 &&!b(text.v,"clickable")&&!b(text.v,"action_click")&&passiveMetadata(text)
                 &&coordinatesWithin(enclosure,item)&&coordinatesWithin(item,text)
                 &&heading.bounds.get(3)<=item.bounds.get(1)
-                &&item.bounds.get(3)<=snapshot.node("0/6/2").bounds.get(1),"complete observed single search-history item");
+                &&item.bounds.get(3)<=snapshot.node(enclosure.path+"/2").bounds.get(1),"complete observed single search-history item");
         NativeActionSnapshotCheck.requireSearchInputReference(snapshot,heading);
         NativeActionSnapshotCheck.requireSearchInputReference(snapshot,item);
         NativeActionSnapshotCheck.requireSearchInputReference(snapshot,text);

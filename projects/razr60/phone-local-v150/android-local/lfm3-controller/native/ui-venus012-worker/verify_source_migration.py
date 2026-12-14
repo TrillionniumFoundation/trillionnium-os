@@ -35,7 +35,7 @@ def verify():
                 '\\"seed\\":42,\\"set_fields\\":255},\\"image_token_bounds_exposed_by_abi')
             expected = text.encode()
         elif item["path"] == "native/probe-worker.c":
-            expected = raw.replace(b"0.10.0", b"0.12.0")
+            expected = raw.replace(b"0.10.0", b"0.12.1")
         elif item["path"] == "native/venus-runtime.inc":
             expected = raw.replace(b"profile->prompt_tokens", b"profile->total_prompt_tokens")
         if (SOURCE / item["path"]).read_bytes() != expected:

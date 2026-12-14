@@ -247,7 +247,7 @@ public final class BootstrapProfileAbsenceRecovery {
                 &&live.getJSONArray("target_task_ids").length()==0,"BOOTSTRAP_APP_LIVE_SAMPLE");
         TreeSet<Long> ids=new TreeSet<Long>();JSONArray all=live.getJSONArray("all_task_ids");need(all.length()>=number(live,"root_count")&&all.length()<=number(live,"root_count")+number(live,"leaf_count"),"BOOTSTRAP_APP_LIVE_MEMBERSHIP");
         for(int i=0;i<all.length();i++){Object id=all.get(i);need(id instanceof Integer||id instanceof Long,"BOOTSTRAP_APP_TASK_ID");long n=((Number)id).longValue();need(n>0&&n<=Integer.MAX_VALUE&&ids.add(n)&&n!=r.ownedRootTaskId&&n!=r.ownedLeafTaskId,"BOOTSTRAP_APP_OWNED_TASK_PRESENT");}
-        JSONObject recent=s.getJSONObject("recents");PublicProfileRecentHistory.requireSameEvidence(recent,recent,r.target);r.requireRecordedRecentsAbsent(string(recent,"raw_text"));
+        JSONObject recent=s.getJSONObject("recents");PublicProfileRecentHistory.requireSameEvidence(recent,recent,r.target);r.requireRecordedRecentsAbsent(PublicProfileRecentHistory.verifiedRawText(recent,r.target));
         JSONObject d=s.getJSONObject("displays");keys(d,"complete","count","snapshot_sha256","exact_name_absent","recorded_id_absent","including_disabled");yes(d,"complete","exact_name_absent","recorded_id_absent","including_disabled");
         need(number(d,"count")>=2&&number(d,"count")<=256&&ProfileIdentity.hash(string(d,"snapshot_sha256")),"BOOTSTRAP_APP_DISPLAY_SAMPLE");
         JSONObject f=s.getJSONObject("physical");keys(f,"schema","0","1");eq(f,"schema",PublicOwnGroupPhysicalFence.BUSINESS_RECOVERY_SCHEMA);need(ProfileIdentity.hash(string(f,"0"))&&ProfileIdentity.hash(string(f,"1")),"BOOTSTRAP_APP_PHYSICAL");

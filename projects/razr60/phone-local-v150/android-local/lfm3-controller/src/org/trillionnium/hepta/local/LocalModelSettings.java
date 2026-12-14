@@ -14,6 +14,24 @@ import java.util.concurrent.FutureTask;
 /** Ordinary owner settings only: no inference, navigation, task recovery or external runtime. */
 final class LocalModelSettings implements AutoCloseable {
     interface Listener {void onLocalModelSettingsChanged();}
+    /** Internal operation completion is independent of Activity presentation. */
+    interface Completion {void completed(Operation operation);}
+    static final class Operation {
+        private final LocalModelEngine.RuntimeGeneration previous;
+        private final Completion completion;
+        final String id,selectedSha256;
+        private boolean completed,succeeded;
+        private LocalModelEngine.RuntimeGeneration resulting;
+        private Operation(LocalModelEngine.RuntimeGeneration previous,byte[] selected,Completion completion){
+            this.previous=previous;this.completion=completion;
+            id=java.util.UUID.randomUUID().toString().replace("-","");
+            selectedSha256=HeptaAccessibilityService.sha(selected);
+        }
+        LocalModelEngine.RuntimeGeneration previous(){return previous;}
+        boolean completed(){return completed;}
+        boolean succeeded(){return completed&&succeeded;}
+        LocalModelEngine.RuntimeGeneration resulting(){return resulting;}
+    }
     private final LocalProbeApplication app;
     private final LocalModelEngine engine;
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
@@ -56,21 +74,33 @@ final class LocalModelSettings implements AutoCloseable {
     void startVisualTools(String profile,String compute)throws Exception{
         startSelection(profile,compute,false,true);
     }
+    Operation startAutomatic(String profile,String compute,boolean visualTools,Completion completion)throws Exception{
+        if(completion==null)throw new IllegalArgumentException("automatic Start completion missing");
+        return startSelection(profile,compute,false,visualTools,completion);
+    }
     private void startSelection(String profile,String compute,boolean restore,boolean visualTools)throws Exception{
+        startSelection(profile,compute,restore,visualTools,null);
+    }
+    private Operation startSelection(String profile,String compute,boolean restore,boolean visualTools,Completion completion)throws Exception{
         mainOnly();
         if(closed||active)throw new IllegalStateException("已有模型设置正在处理");
+        AutomaticStartSession automatic=app.automaticStartsIfReady();
+        if(completion!=null?(automatic==null||!automatic.ownsCompletion(completion)):(automatic!=null&&automatic.pending()))
+            throw new IllegalStateException("模型设置不属于当前自动开始，或另一开始尚未消费");
         final byte[] selected=restore?null:visualTools?RuntimeConfigTransaction.selectedVisualTools(profile,compute):(ModelProfile.GUI_OWL_4B.id.equals(profile)
-                ?RuntimeConfigTransaction.selectedVisualTools(compute):ModelProfile.LFM3_VL_2B.id.equals(profile)
-                ?RuntimeConfigTransaction.selectedVisualObservation(compute):RuntimeConfigTransaction.selected(profile,compute));
+                ?RuntimeConfigTransaction.selectedVisualTools(compute):(ModelProfile.LFM3_VL_2B.id.equals(profile)||ModelProfile.SICO_GUI_4B.id.equals(profile))
+                ?RuntimeConfigTransaction.selectedVisualObservation(profile,compute):RuntimeConfigTransaction.selected(profile,compute));
         final HeptaAccessibilityService service=HeptaAccessibilityService.connected();
         app.requireModelSettingsIdle(service);
         final LocalModelEngine.SettingsReservation lease=engine.reserveSettings(restore);
+        final Operation operation=completion==null?null:new Operation(lease.previous,selected,completion);
         active=true;lastFailure=null;lastFailureMemory=null;state=restore?"正在核验空闲状态并恢复上次模型配置……":"正在核验空闲状态、可用内存与完整模型文件……";publish();
-        try{worker.execute(()->perform(lease,service,selected,restore));}
+        try{worker.execute(()->perform(lease,service,selected,restore,operation));}
         catch(RuntimeException rejected){
             active=false;engine.finishSettings(lease,!engine.settingsBlocked());
             state="模型设置未开始："+HeptaAccessibilityService.message(rejected);lastFailure=state;publish();throw rejected;
         }
+        return operation;
     }
     private <T>T onMain(Callable<T> work)throws Exception{
         FutureTask<T> task=new FutureTask<T>(work);
@@ -95,7 +125,7 @@ final class LocalModelSettings implements AutoCloseable {
         }
         requireJournals();
     }
-    private void perform(LocalModelEngine.SettingsReservation lease,HeptaAccessibilityService service,byte[] selected,boolean restore){
+    private void perform(LocalModelEngine.SettingsReservation lease,HeptaAccessibilityService service,byte[] selected,boolean restore,Operation operation){
         RuntimeConfigTransaction transaction=null;boolean committed=false;
         LocalModelEngine.SettingsMemoryCheck checkedMemory=null;
         List<RecoveryQuiescence.Sample> samples=new ArrayList<RecoveryQuiescence.Sample>();
@@ -132,7 +162,7 @@ final class LocalModelSettings implements AutoCloseable {
                     +"。本次没有运行推理；速度和应用操作仍需实际验证。"
                     +(memoryEvidenceWarning==null?"":" "+memoryEvidenceWarning);
             final String success=message;
-            onMain(()->{engine.finishSettings(lease,true);active=false;refreshRestore();state=success;publish();return null;});
+            onMain(()->{engine.finishSettings(lease,true);active=false;refreshRestore();state=success;completeOperation(operation,true,next);publish();return null;});
             return;
         }catch(Exception failure){
             message="模型设置未完成："+HeptaAccessibilityService.message(failure)
@@ -159,11 +189,27 @@ final class LocalModelSettings implements AutoCloseable {
             final boolean exact=restored;
             final LocalModelEngine.SettingsMemoryCheck failedMemory=checkedMemory;
             final String result=message+(exact?"。已保留或恢复原始配置，未启动任何推理。":"。新推理继续暂停；原始配置与待恢复记录保留。");
-            try{onMain(()->{engine.finishSettings(lease,exact);active=false;refreshRestore();state=result;lastFailure=result;lastFailureMemory=failedMemory;publish();return null;});}
+            try{onMain(()->{engine.finishSettings(lease,exact);active=false;refreshRestore();state=result;lastFailure=result;lastFailureMemory=failedMemory;completeOperation(operation,false,engine.runtimeGeneration());publish();return null;});}
             catch(Exception unknown){
                 // The shared slot remains occupied when ownership or callback completion cannot be established.
                 state=result+" 设置完成回调未确认。";
             }
+        }
+    }
+    private void completeOperation(Operation operation,boolean succeeded,LocalModelEngine.RuntimeGeneration resulting){
+        if(operation==null)return;
+        if(operation.completed){
+            AutomaticStartSession automatic=app.automaticStartsIfReady();
+            if(automatic!=null)automatic.completionDeliveryFailed(operation,new IllegalStateException("settings completion repeated"));
+            return;
+        }
+        operation.resulting=resulting;operation.succeeded=succeeded;operation.completed=true;
+        try{operation.completion.completed(operation);}
+        catch(RuntimeException failed){
+            // A continuation failure cannot turn a committed configuration into
+            // a rollback, or make a second task attempt. Its own Start retires.
+            AutomaticStartSession automatic=app.automaticStartsIfReady();
+            if(automatic!=null)automatic.completionDeliveryFailed(operation,failed);
         }
     }
     @Override public void close(){closed=true;worker.shutdown();}

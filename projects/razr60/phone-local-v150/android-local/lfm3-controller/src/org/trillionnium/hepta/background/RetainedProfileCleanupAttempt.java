@@ -26,6 +26,10 @@ final class RetainedProfileCleanupAttempt {
         request=next;
     }
     synchronized boolean claimed(){return request!=null;}
+    synchronized void requireFailedRequest(String id)throws BrokerProtocol.Refusal{
+        if(request==null||!request.requestId.equals(id)||!entered||!finished||proof!=null||failure==null)
+            throw new BrokerProtocol.Refusal("RETAINED_EMPTY_PRIOR_FAILURE_REQUIRED");
+    }
     void run(Work work)throws Exception{
         final long deadline;
         synchronized(this){
@@ -44,7 +48,7 @@ final class RetainedProfileCleanupAttempt {
     synchronized Map<String,Object> evidence(){
         boolean liveOnly=finished&&proof!=null&&proof.liveOnly(),preserved=liveOnly&&proof.preservedTargetHistory();
         Map<String,Object> value=new LinkedHashMap<String,Object>();
-        value.put("schema",preserved?"hepta.retained-profile-cleanup-attempt.v3"
+        value.put("schema",preserved&&proof.monotonicPreservedHistory()?"hepta.retained-profile-cleanup-attempt.v4":preserved?"hepta.retained-profile-cleanup-attempt.v3"
                 :liveOnly?"hepta.retained-profile-cleanup-attempt.v2":"hepta.retained-profile-cleanup-attempt.v1");
         if(liveOnly){value.put("current_live_absence_verified",true);value.put("recent_history_retained",true);}
         if(preserved){value.put("current_owned_absence_verified",proof.evidence().get("current_owned_tasks_absent"));

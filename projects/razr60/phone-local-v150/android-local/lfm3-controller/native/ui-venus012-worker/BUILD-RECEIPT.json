@@ -1,7 +1,7 @@
 {
   "schema": "hepta.ui-venus.app-native-android-build.v1",
   "compile_command": [
-    "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang",
+    "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/toolchain/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android30-clang",
     "-std=c11",
     "-O2",
     "-fPIE",
@@ -9,32 +9,32 @@
     "-Wall",
     "-Wextra",
     "-Werror",
-    "-I/Users/qianqi/hepta-model-runtime-20261127-model-r1/secondary012-source-r1/native/ui-venus012-worker/native/vendor",
-    "-I/Users/qianqi/hepta-model-runtime-20261127-model-r1/secondary012-source-r1/native/ui-venus012-worker/native",
-    "/Users/qianqi/hepta-model-runtime-20261127-model-r1/secondary012-source-r1/native/ui-venus012-worker/native/probe-worker.c",
-    "-L/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib",
-    "-L/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp",
+    "-I/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/geniex0121-integration-source-r1/native/ui-venus012-worker/native/vendor",
+    "-I/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/geniex0121-integration-source-r1/native/ui-venus012-worker/native",
+    "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/geniex0121-integration-source-r1/native/ui-venus012-worker/native/probe-worker.c",
+    "-L/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib",
+    "-L/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp",
     "-lgeniex",
     "-lllama",
     "-ldl",
     "-lm",
     "-Wl,-rpath,$ORIGIN",
-    "-Wl,-rpath-link,/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp",
+    "-Wl,-rpath-link,/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp",
     "-Wl,-z,max-page-size=16384",
     "-o",
-    "/Users/qianqi/hepta-model-runtime-20261127-model-r1/secondary012-build-r1/ui-venus/libhepta_ui_venus_runner.so"
+    "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/geniex0121-ui-venus-build-r1/libhepta_ui_venus_runner.so"
   ],
-  "actual_ndk_revision": "28.1.13356709",
-  "ndk_directory": "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358",
-  "compiler_version": "Android (13324770, +pgo, -bolt, +lto, -mlgo, based on r530567d) clang version 19.0.0 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)\nTarget: aarch64-unknown-linux-android30\nThread model: posix\nInstalledDir: /Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin\n",
+  "actual_ndk_revision": "28.2.13676358",
+  "ndk_directory": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/toolchain/android-ndk-r28c",
+  "compiler_version": "Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)\nTarget: aarch64-unknown-linux-android30\nThread model: posix\nInstalledDir: /home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/toolchain/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin\n",
   "compiler_sha256": "cf2d40be93fb6051d3a66f5d6bdd24ccbe6595913040460f3607a241d562af76",
-  "source_properties_sha256": "84bef2c605bb263571c299f1eef3307ff58f741710f8cce514cb525b28567f41",
-  "source_generation_sha256": "a032a49e0a05ef5d608bf2cb1ad28a2ef6335ef2b243fcf34b2bab34aed6ab04",
-  "worker_source_sha256": "767fd5c1f4ae3beba8ea22cc86d3de4923cefede6b29eab5993ebe4d001b8229",
-  "wrapper_source_sha256": "d175b07f001ebc006f50041b0c6eab3aeae31400a7ab21ec78174d880a125941",
+  "source_properties_sha256": "c00aa236fdb205e9be9edd9e2169763e48aca52735efff4e16f34205d49783b5",
+  "source_generation_sha256": "cd6540d1e4da6a443a6b8545c59a1c8511a13cddd86291306a9bb6bfa4d166a2",
+  "worker_source_sha256": "550ab5eb8df85338d6e21d65be8d3450eed185280f7ce1c3b6909f1e557324d9",
+  "wrapper_source_sha256": "0e294e4379dea8c5fb3130fd024c0c80104c504d06bc873f9f7163d270409184",
   "entry_guard_sha256": "f9d8d6d4cc29257990c9a1d85dda5550157a473511f199683d63b7aa45f24bf5",
-  "sdk_source_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
-  "llama_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "sdk_source_commit": "04825a3613e3e7277bcc7e18036bf63621df0ef1",
+  "llama_source_commit": "ee4671584cbb7da8a281e7ee846c61083fb63f58",
   "source_boundary": {
     "schema": "hepta.ui-venus.geniex012-source-migration.v1",
     "passed": true,
@@ -50,8 +50,7 @@
       "native/vendor/llama/LICENSE",
       "native/vendor/llama/ggml-alloc.h",
       "native/vendor/llama/ggml-cpu.h",
-      "native/vendor/llama/ggml-opt.h",
-      "native/vendor/llama/gguf.h"
+      "native/vendor/llama/ggml-opt.h"
     ],
     "shared_sdk_headers_match": true,
     "model_pair_unchanged": true,
@@ -65,8 +64,8 @@
   "profile": "ui-venus2-9b-q4_0-f16-mmproj",
   "runtime_core_source_sha256": "dded2523de145685c171fd3dfe56c9a2e101c00beff6e6c8d7560eb6977a46a9",
   "baseline_app_source_generation_sha256": "c84fd4e7d97f2657aaf3e16f1307ba032ca9dc6c03f0f5d5a4fa3659960a91d5",
-  "build_helper_sha256": "e8ab1cfb5514f19f2549513b972a47c9bcd0724869799e68565e5f8704ed26b5",
-  "sdk_runtime_pins_sha256": "a4cea5057cfacb4f0f45036c56873ef52e8c008428b54b7ceb50de4f5d91766f",
+  "build_helper_sha256": "4bed2c3374bdfe40704fda813789b38be337970b40ece236d1e0ef0b482f434c",
+  "sdk_runtime_pins_sha256": "4cc84f1ff82035d58027f23610a350caf7bd11677a869c3f80b5d8da7be31920",
   "model": {
     "name": "UI-Venus-2-9B-Q4_0.gguf",
     "bytes": 5482832672,
@@ -93,7 +92,7 @@
   "worker": {
     "name": "libhepta_ui_venus_runner.so",
     "bytes": 58208,
-    "sha256": "240c10cd428e72cb7361c1d022734327748eacdbaf070951d7f7d688136dd95c",
+    "sha256": "fff9f54051e831491a196144760cc25c561592ad18991ddee64c796a8ef333ef",
     "elf_machine": "AArch64",
     "elf_type": "DYN-PIE",
     "dt_needed": [
@@ -110,75 +109,75 @@
   "sdk_libraries": [
     {
       "name": "libggml-opencl.so",
-      "bytes": 8582528,
-      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-opencl.so"
+      "bytes": 8838784,
+      "sha256": "3d0d40d671311e52a9ed78f655740dd1fe4cf3dc2aa9b10d91aa11cb5d686707",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libggml-opencl.so"
     },
     {
       "name": "libggml-hexagon.so",
-      "bytes": 5106816,
-      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-hexagon.so"
+      "bytes": 5262888,
+      "sha256": "908481a7930a4dc02188ab78591dfb6ed9c8449b842f6acbeb35250da2bdb972",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libggml-hexagon.so"
     },
     {
       "name": "libmtmd.so",
-      "bytes": 1871104,
-      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libmtmd.so"
+      "bytes": 2457152,
+      "sha256": "8d1e19b1ccc585dc12187e3ce5e162e8322a05d64e2a287b83baea332960c766",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libmtmd.so"
     },
     {
       "name": "libggml-cpu.so",
-      "bytes": 954144,
-      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-cpu.so"
+      "bytes": 978240,
+      "sha256": "a63a560f585907f881c029db925f8bf0fe7b1f69740517fedd3ae94feaff2cf6",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libggml-cpu.so"
     },
     {
       "name": "libgeniex_plugin_llama_cpp.so",
-      "bytes": 472368,
-      "sha256": "7d93516eea9527c6bc30951344d341b9da1159e8ea1cb39dd2c3818061bf3a29",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libgeniex_plugin.so"
+      "bytes": 475984,
+      "sha256": "89066d6ac5a2c4f0777ed89b185157fb71059702b149f6dca7d3e636630e48d6",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libgeniex_plugin.so"
     },
     {
       "name": "libggml.so",
-      "bytes": 41120,
-      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml.so"
+      "bytes": 41136,
+      "sha256": "65389ced2528005c70aa84ae1bb236336b882eba247194711625b305ceb64dbc",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libggml.so"
     },
     {
       "name": "libggml-htp-v79.so",
-      "bytes": 985960,
-      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-htp-v79.so"
+      "bytes": 1862408,
+      "sha256": "dc43243604ec75d3590caa8caa6a524f1c72720fbd5584b5948ba4e661271186",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libggml-htp-v79.so"
     },
     {
       "name": "libllama-common.so",
-      "bytes": 6403792,
-      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libllama-common.so"
+      "bytes": 6784000,
+      "sha256": "eb55613351757780785e0f00af58296535bc819aeca9fa9e11895e997d877f1b",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libllama-common.so"
     },
     {
       "name": "libllama.so",
-      "bytes": 5904288,
-      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libllama.so"
+      "bytes": 6129168,
+      "sha256": "b4ee02c5b290debf42f2d7b9ff9f24c5b37606b69af5911480dabc97e44bacf2",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libllama.so"
     },
     {
       "name": "libomp.so",
       "bytes": 1234864,
       "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libomp.so"
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libomp.so"
     },
     {
       "name": "libggml-base.so",
-      "bytes": 3578280,
-      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/llama_cpp/libggml-base.so"
+      "bytes": 3600824,
+      "sha256": "12c7999c666dedc0d610753c6913627448ea8e65f2f16f5ff2b6705561cdd630",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/llama_cpp/libggml-base.so"
     },
     {
       "name": "libgeniex.so",
-      "bytes": 19681664,
-      "sha256": "1652df8156ed62d3a53925a95011d396f43fba73f1be1af1e037798d680e3c78",
-      "source_path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/sdk012/lib/libgeniex.so"
+      "bytes": 19682096,
+      "sha256": "c551a0d31dc50f846b09a2ce0d5b8cbc3f361fea7fce957426b9269c18902410",
+      "source_path": "/home/qq/hepta-razr-941a-20261205/model-runtime-upgrade-20261207-r1/GenieX-v0.12.1/geniex-bench-android-arm64-v0.12.1/lib/libgeniex.so"
     }
   ],
   "dt_needed": [
@@ -194,7 +193,7 @@
   "sha2_instruction_owners": {
     "hepta_sha256_armv8_blocks": 56
   },
-  "elapsed_seconds": 0.5250797920000001,
+  "elapsed_seconds": 0.28774726390838623,
   "same_directory_bootstrap_unchanged": true,
   "android_executed": false,
   "model_inference_performed": false,

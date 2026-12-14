@@ -15,7 +15,7 @@ final class NativeAppDomain {
     static final String SCHEMA="hepta.native-app-action-domain.v1";
     final NativeAppEvidence.Frame frame;
     final String phase;
-    final Set<String> clickIds,resourceClickIds;
+    final Set<String> clickIds,resourceClickIds,visualCloseClickIds;
     final Map<String,String> editValues,purposes;
     final boolean backAllowed,resultReady,incompleteLoginReturn,incompleteOrderPreview;
     final List<String> missing;
@@ -66,6 +66,10 @@ final class NativeAppDomain {
                 &&purposes.size()==1&&preview.purpose.equals(purposes.get(preview.node.id))
                 &&(preview.scroll()?clicks.isEmpty():clicks.equals(Collections.singleton(preview.node.id))),
                 "one original model selector proposal domain required");
+        if(NativeXiaomiConfirmationPage.WAITING.equals(phase)||NativeXiaomiConfirmationPage.READY.equals(phase))
+            NativeAppEvidence.need(preview==null&&detailScroll==null&&orderPreview==null&&clicks.isEmpty()&&edits.isEmpty()
+                    &&purposes.isEmpty()&&!back&&(NativeXiaomiConfirmationPage.WAITING.equals(phase)?result==null:result!=null),
+                    "confirmation evidence permits no input or navigation");
         if(NativeXiaomiPreviewNavigation.CAPTURE_PHASE.equals(phase)||NativeCtripCityProbe.CAPTURE_PHASE.equals(phase))
             NativeAppEvidence.need(preview==null&&detailScroll==null&&orderPreview==null&&clicks.isEmpty()&&edits.isEmpty()
                     &&purposes.isEmpty()&&!back&&result==null,"unverified selector destination only permits incomplete capture");
@@ -83,11 +87,25 @@ final class NativeAppDomain {
                 ||(NativeCtripFlightPage.PROMOTION.equals(phase)&&NativeCtripFlightPage.CLOSE_PROMOTION.equals(this.purposes.get(id))
                 &&NativeCtripFlightPage.resourcePromotionCloseClick(frame,id)))resourceIds.add(id);
         resourceClickIds=Collections.unmodifiableSet(resourceIds);
+        Set<String> visualCloseIds=new TreeSet<String>();
+        for(String id:clickIds)if(NativeXiaomiProductPage.IMAGE_MODAL.equals(phase)
+                &&NativeXiaomiImageModalClose.PURPOSE.equals(this.purposes.get(id))
+                &&NativeXiaomiImageModalClose.matches(frame,id))visualCloseIds.add(id);
+        visualCloseClickIds=Collections.unmodifiableSet(visualCloseIds);
         for(String id:clickIds)requireNode(id,true,false);
         for(Map.Entry<String,String> e:editValues.entrySet()){requireNode(e.getKey(),false,true);NativeAppEvidence.need(e.getValue()!=null,"native literal edit value");}
         for(String id:this.purposes.keySet())NativeAppEvidence.need("back".equals(id)||clickIds.contains(id)||editValues.containsKey(id)
                 ||detailScroll!=null&&id.equals(detailScroll.scroll.id)
                 ||preview!=null&&id.equals(preview.node.id),"purpose without granted target");
+        if(frame.capture!=null&&frame.capture.homeHistory()){
+            NativeAppEvidence.need(NativeCtripFlightPage.HOME.equals(phase)&&NativeCtripFlightPage.PACKAGE.equals(frame.packageName)
+                    &&result==null&&!back&&editValues.isEmpty()&&clickIds.size()==1&&this.purposes.size()==1,
+                    "historical HOME only proposes its original flight entry");
+            for(String id:clickIds){
+                NativeAppEvidence.need(NativeActionSnapshotCheck.OPEN.equals(this.purposes.get(id)),"historical HOME purpose differs");
+                frame.capture.requireHomeHistoryTarget(frame.byId.get(id).path);
+            }
+        }
         if(frame.capture!=null&&frame.capture.formHistory()){
             NativeAppEvidence.need(NativeCtripFlightPage.FORM.equals(phase)&&NativeCtripFlightPage.PACKAGE.equals(frame.packageName)
                     &&result==null&&!back&&editValues.isEmpty()&&resourceIds.isEmpty(),
@@ -121,7 +139,7 @@ final class NativeAppDomain {
         this.missing=Collections.unmodifiableList(new ArrayList<String>(missing));
     }
     private NativeAppDomain(NativeAppDomain source,TaskAuthorization.Frame authorization,Set<String> tools){
-        frame=source.frame;phase=source.phase;clickIds=source.clickIds;resourceClickIds=source.resourceClickIds;
+        frame=source.frame;phase=source.phase;clickIds=source.clickIds;resourceClickIds=source.resourceClickIds;visualCloseClickIds=source.visualCloseClickIds;
         editValues=source.editValues;purposes=source.purposes;backAllowed=source.backAllowed;
         resultReady=source.resultReady;incompleteLoginReturn=source.incompleteLoginReturn;
         incompleteOrderPreview=source.incompleteOrderPreview;missing=source.missing;
@@ -152,7 +170,7 @@ final class NativeAppDomain {
                 &&frame.metadataObserved&&frame.windowType==1&&frame.displayId>0
                 &&frame.collectionComplete&&!frame.nodesTruncated
                 &&(frame.capture==null||frame.capture.nativeText()
-                    &&!frame.capture.formHistory()&&!frame.capture.inputHistory())
+                    &&!frame.capture.planningHistory())
                 &&backAllowed&&!resultReady&&!incompleteLoginReturn&&!incompleteOrderPreview
                 &&detailScroll==null&&preview==null&&clickIds.isEmpty()&&editValues.isEmpty()
                 &&purposes.size()==1&&"dismiss_image_modal_once".equals(purposes.get("back"))
@@ -180,7 +198,7 @@ final class NativeAppDomain {
     }
     private void requireNode(String id,boolean click,boolean edit){NativeAppEvidence.Node n=frame.byId.get(id);
         NativeAppEvidence.need(frame.collectionComplete&&!frame.nodesTruncated&&frame.usable(n)&&n.enabled&&!n.password
-                &&(!click||n.clickable&&(!n.label.isEmpty()||resourceClickIds.contains(id)))&&(!edit||n.editable),"native permission must name its actual current node");}
+                &&(!click||n.clickable&&(!n.label.isEmpty()||resourceClickIds.contains(id)||visualCloseClickIds.contains(id)))&&(!edit||n.editable),"native permission must name its actual current node");}
     /** Source qualification only; the calendar rectangle never becomes a node click. */
     void requireCalendarDateSource(NativeCalendarDateEnvelope source){
         NativeAppEvidence.need(source!=null&&source.facts==frame&&NativeCtripFlightPage.CALENDAR.equals(phase)
@@ -193,6 +211,17 @@ final class NativeAppDomain {
                 "the original complete pixel calendar domain is required");
     }
     boolean permitsResourceClick(String id){return resourceClickIds.contains(id);}
+    boolean permitsVisualCloseClick(String id){return visualCloseClickIds.contains(id);}
+    boolean requiresVisualImageModalClose(){return !visualCloseClickIds.isEmpty();}
+    /** Model projection only. Retain every target of the already qualified
+     * domain, including an unlabeled disclosure ScrollView. The original
+     * scrolls(), OWNER, full-tree and one-effect checks still grant actions. */
+    Set<String> modelTargetIds(){
+        Set<String> out=new TreeSet<String>(clickIds);out.addAll(editValues.keySet());
+        if(detailScroll!=null)out.add(detailScroll.scroll.id);
+        if(preview!=null&&preview.scroll())out.add(preview.node.id);
+        return Collections.unmodifiableSet(out);
+    }
     Set<String> clicks(Set<String> original){Set<String> out=new TreeSet<String>(original);out.retainAll(clickIds);return out;}
     Set<String> edits(Set<String> original){Set<String> out=new TreeSet<String>(original);out.retainAll(editValues.keySet());return out;}
     Set<String> openPackages(Set<String> original){return Collections.emptySet();}
@@ -227,6 +256,7 @@ final class NativeAppDomain {
         if(preview!=null){out.clear();out.add(preview.scroll()?"scroll":"click");out.add("done");}
         if(orderPreview!=null){out.clear();out.add(orderPreview.literal==null?"click":"type");out.add("done");}
         if(NativeXiaomiPreviewNavigation.CAPTURE_PHASE.equals(phase)||NativeCtripCityProbe.CAPTURE_PHASE.equals(phase))out.retainAll(Collections.singleton("done"));
+        if(NativeXiaomiConfirmationPage.WAITING.equals(phase)||NativeXiaomiConfirmationPage.READY.equals(phase))out.retainAll(Collections.singleton("done"));
         if(original!=null)out.retainAll(original);
         if(clickIds.isEmpty())out.remove("click");if(editValues.isEmpty())out.remove("type");if(!backAllowed)out.remove("back");
         if(NativeXiaomiProductPage.HOME_LOADING.equals(phase))out.retainAll(Collections.singleton("wait"));
@@ -269,6 +299,10 @@ final class NativeAppDomain {
             if(NativeXiaomiPreviewNavigation.CAPTURE_PHASE.equals(phase)||NativeCtripCityProbe.CAPTURE_PHASE.equals(phase)){
                 NativeAppEvidence.need("done".equals(action.action)&&("partial".equals(action.status)||"failure".equals(action.status)),
                         "the unverified destination confers no further input authority");return;
+            }
+            if(NativeXiaomiConfirmationPage.WAITING.equals(phase)||NativeXiaomiConfirmationPage.READY.equals(phase)){
+                NativeAppEvidence.need("done".equals(action.action)&&doneStatuses().contains(action.status),
+                        "confirmation preview admits only the current read-only model termination");return;
             }
             if(detailScroll!=null){
                 if("done".equals(action.action)){
@@ -317,7 +351,7 @@ final class NativeAppDomain {
     Map<String,Object> promptEvidence(){Map<String,Object> out=new LinkedHashMap<String,Object>();
         out.put("schema",SCHEMA);out.put("phase",phase);out.put("observation_id",frame.observationId);
         out.put("package",frame.packageName);out.put("background_generation",frame.generation);out.put("read_only_query_targets",purposes);
-        out.put("literal_edit_values",editValues);out.put("back_allowed",backAllowed);out.put("provider",providerView);
+        out.put("literal_edit_values",editValues);out.put("back_allowed",backAllowed);out.put("provider",modelProviderView());
         if(detailScroll!=null)out.put("detail_disclosure_scroll",detailScroll.evidence());
         if(preview!=null)out.put("model_selector_navigation",preview.evidence());
         if(orderPreview!=null)out.put("model_order_preview",orderPreview.evidence());
@@ -329,6 +363,10 @@ final class NativeAppDomain {
                 r.put("node_label",frame.byId.get(id).label);r.put("visible_label_inferred",false);resources.put(id,r);}
             out.put("resource_clicks",resources);
         }
+        if(frame.capture!=null&&frame.capture.homeHistory()){
+            out.put("historical_home_planning_only",true);out.put("published_pair_is_current_tree_claimed",false);
+            out.put("home_history",frame.capture.homeHistoryEvidence());out.put("fresh_complete_census_and_native_guard_required",true);
+        }
         if(frame.capture!=null&&frame.capture.formHistory()){
             out.put("historical_form_planning_only",true);out.put("published_pair_is_current_tree_claimed",false);
             out.put("form_history",frame.capture.formHistoryEvidence());out.put("fresh_complete_census_and_native_guard_required",true);
@@ -339,6 +377,26 @@ final class NativeAppDomain {
         }
         out.put("result_ready",resultReady);out.put("missing",missing);out.put("booking_purchase_or_payment_allowed",false);
         out.put("web_helper_allowed",false);out.put("external_model_allowed",false);return out;}
-    Map<String,Object> evidence(){Map<String,Object> out=promptEvidence();out.put("source_frame",frame.evidence());
+    /** These two private transition archives contain complete preceding frames
+     * and action history. They are not new model facts or action targets. Keep
+     * their exact digest in the model view, and their full bytes in evidence().
+     * Do not recursively send a prior complete domain back to the model. */
+    private Map<String,Object> modelProviderView(){
+        Map<String,Object> out=new LinkedHashMap<String,Object>(providerView);
+        for(String key:java.util.Arrays.asList("model_selector_capture","order_preview_destination_capture","confirmation_read")){
+            if(!out.containsKey(key))continue;
+            Object original=out.get(key);
+            NativeAppEvidence.need(original instanceof Map,"complete private preview transition archive required");
+            Map<String,Object> reference=new LinkedHashMap<String,Object>();
+            reference.put("schema","hepta.private-preview-history-reference.v1");
+            reference.put("original_sha256",NativeAppEvidence.fingerprint(original));
+            reference.put("complete_private_evidence_retained",true);
+            reference.put("current_page_or_action_authority",false);
+            out.put(key,reference);
+        }
+        return NativeAppEvidence.immutableMap(out);
+    }
+    Map<String,Object> evidence(){Map<String,Object> out=promptEvidence();out.put("provider",providerView);out.put("source_frame",frame.evidence());
         out.put("click_ids",new ArrayList<String>(clickIds));out.put("result",result);out.put("grants_service_dispatch",false);return out;}
 }
+

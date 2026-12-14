@@ -129,6 +129,48 @@ final class NativeXiaomiPreviewNavigation {
         return new Offer(ax,retained,SCROLL,history);
     }
 
+    /** Only the Session's completed original disclosure may enter this route.
+     * The full raw graph remains authoritative when unrelated review text has
+     * a bounded display projection. No quote/SKU fact is derived from it. */
+    static Offer afterDisclosure(NativeAppGoal goal,NativeAppEvidence.Installed installed,
+            NativeAppEvidence.Frame frame,Map<String,Object> history,NativeXiaomiDetailScroll.Offer disclosure){
+        if(disclosure==null||frame==null||frame==disclosure.before||history==null||!history.keySet().equals(HISTORY)
+                ||!source(goal,installed,disclosure.before)||!source(goal,installed,frame)
+                ||!sameWindow(disclosure.before,frame)||frame.observationId.equals(disclosure.before.observationId)
+                ||frame.capturedElapsedMs<=disclosure.before.capturedElapsedMs)return null;
+        for(Object value:history.values())if(!(value instanceof String)||!NativeAppEvidence.sha((String)value))return null;
+        NativeXiaomiDetailScroll.Offer original=NativeXiaomiDetailScroll.offer(goal,installed,disclosure.before,
+                NativeXiaomiProductPage.inspect(goal,disclosure.before));
+        if(original==null||original.scroll!=disclosure.scroll||!original.sourceCensusSha.equals(disclosure.sourceCensusSha)
+                ||!original.directions.equals(disclosure.directions))return null;
+        Map<String,NativeActionSnapshotCheck.Node> rows=rows(frame);
+        NativeActionSnapshotCheck.Node selector=NativeActionSnapshotCheck.previewRevealedSelector(rows);
+        if(selector==null)return null;
+        NativeAppEvidence.Node retained=retained(frame,selector.path);
+        // Bind the exact original retained selector, its direct label and both
+        // literal children to the full graph. Other raw rows remain present
+        // and are compared unchanged by the original Service snapshot gate.
+        String marker=selector.path.substring(0,selector.path.lastIndexOf('/')+1)
+                +(Integer.parseInt(selector.path.substring(selector.path.lastIndexOf('/')+1))-1);
+        for(String path:Arrays.asList("0/0",marker,selector.path,selector.path+"/0",selector.path+"/1")){
+            NativeAppEvidence.Node n=retained(frame,path);NativeActionSnapshotCheck.Node raw=rows.get(path);
+            if(n==null||raw==null||!frame.usable(n)||!n.enabled||n.password||n.editable||!NativeAppEvidence.sha(n.signature)
+                    ||!n.packageName.equals(raw.pkg)||!n.className.equals(raw.cls)||!n.parentClass.equals(raw.parent)
+                    ||!n.viewId.equals(raw.view)||!n.text.equals(raw.text)||!n.description.equals(raw.desc)
+                    ||!n.label.equals(raw.label)||n.clickable!=Boolean.TRUE.equals(raw.v.get("clickable"))
+                    ||n.scrollable!=Boolean.TRUE.equals(raw.v.get("scrollable"))
+                    ||!Boolean.FALSE.equals(n.selected)||!Boolean.FALSE.equals(n.checkable)||!Boolean.FALSE.equals(n.checked)
+                    ||!Arrays.asList(n.left,n.top,n.right,n.bottom).equals(raw.bounds)
+                    ||!ObservedScrollActions.observed(n.scrollDirections).fingerprintInput().equals(raw.v.get("scroll_actions"))
+                    ||!ObservedImeEnter.ABSENT.fingerprintInput().equals(raw.v.get("ime_enter"))
+                    ||raw.v.get("input_sha256")!=null
+                    ||!NativeAppEvidence.hash(ObservedImeEnter.ABSENT.bindFreshness(
+                            ObservedScrollActions.observed(n.scrollDirections).bindFreshness(n.signature),false,null))
+                            .equals(raw.v.get("ref_signature_sha256")))return null;
+        }
+        return new Offer(frame,retained,OPEN,history);
+    }
+
     private static boolean source(NativeAppGoal goal,NativeAppEvidence.Installed installed,NativeAppEvidence.Frame f){
         if(!NativeXiaomiDetailScroll.ownerRequested(goal)||installed==null||installed.profileTarget==null
                 ||installed.profileTarget.profile.userId!=10||installed.profileTarget.profile.serial!=10L

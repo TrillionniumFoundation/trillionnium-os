@@ -21,16 +21,19 @@ final class ObservationDiagnostics {
     static final int MAX_PRIVATE_JSON_BYTES=2097152,MAX_PRIVATE_CONTEXT_BYTES=65536;
     private static final long MAX_PRIVATE_PAIR_VALUES=MAX_PRIVATE_JSON_BYTES-16384L;
     enum Event {
+        XIAOMI_HOME_SAVED_GRAPH_RETRY_STARTED, XIAOMI_HOME_SAVED_GRAPH_RETRY_COMPLETE,
+        XIAOMI_HOME_SCREENSHOT_GRAPH_RETRY_STARTED, XIAOMI_HOME_SCREENSHOT_GRAPH_RETRY_COMPLETE,
         AX_CAPTURE_START,AX_GRAPH_MISSING,AX_GRAPH_STALE,AX_GRAPH_CHANGED,AX_PAIR_REJECTED,
         AX_PUBLICATION_RECHECK_STARTED,AX_PUBLICATION_RECHECK_PASSED,AX_PUBLICATION_RECHECK_REJECTED,
-        SAMPLE_START,SAMPLE_NO_ROOT,SAMPLE_STALE_ROOT,SAMPLE_ERROR,SAMPLE_EVENT_RESET,SAMPLE_EVENT_RECHECKED,
+        SAMPLE_START, SAMPLE_NATIVE_BEGIN_BOUNDS_RETRY,SAMPLE_NO_ROOT,SAMPLE_STALE_ROOT,SAMPLE_ERROR,SAMPLE_EVENT_RESET,SAMPLE_EVENT_RECHECKED,
         SAMPLE_KEY_CHANGED,SAMPLE_MISSING,SAMPLE_READY,SAMPLE_WAIT,SAMPLE_EXPIRED,SAMPLE_CANCELLED,
         SCREENSHOT_INTERVAL_WAIT,CAPTURE_START,CAPTURE_CALLBACK_OK,CAPTURE_CALLBACK_FAIL,
         SCREENSHOT_GRAPH_MISSING,SCREENSHOT_GRAPH_STALE,SCREENSHOT_GRAPH_CHANGED,SCREENSHOT_GRAPH_SEED_CANDIDATE,
-        SAVED_GRAPH_MISSING,SAVED_GRAPH_STALE,SAVED_GRAPH_CHANGED,CAPTURE_EVENT_RESET,CAPTURE_EVENT_RECHECKED,
+        SAVED_GRAPH_MISSING,SAVED_GRAPH_STALE,SAVED_GRAPH_CHANGED,
+        CAPTURE_BOUNDARY_BEFORE_PNG,CAPTURE_BOUNDARY_BEFORE_SAVED_GRAPH,CAPTURE_EVENT_RESET,CAPTURE_EVENT_RECHECKED,
         CAPTURE_RETRY,INTERVAL_RETRY,POST_EFFECT_WINDOW_RECHECK_STARTED,POST_EFFECT_WINDOW_RECHECK_PASSED,
         POST_EFFECT_WINDOW_RECHECK_REJECTED,PUBLISHED,EVENT_TARGET,EVENT_UNKNOWN,EVENT_TARGET_CONTENT,EVENT_TARGET_BOUNDARY,REQUEST_ERROR,WORKER_ABANDONED,
-        SAVED_GRAPH_SEALED_CONTENT_CHANGED,SAVED_GRAPH_UNSEALED_CHANGED
+        SAVED_GRAPH_SEALED_CONTENT_CHANGED,SAVED_GRAPH_UNSEALED_CHANGED,SAMPLE_NATIVE_FINISH_BOUNDS_RETRY
     }
     private static final String[] PHASES={"queued","sample_graph","sample_gap","screenshot_callback",
         "screenshot_copy","screenshot_graph","png_encode","png_fsync","png_hash","saved_graph","publish","retry_gap","publication_window_recheck","ax_seal_graph","ax_receipt_persist","ax_publication_window","ax_publication_graph_recheck"};
@@ -46,6 +49,41 @@ final class ObservationDiagnostics {
     private boolean ended,clockRegressed,workerActive;
     private String previousSampleKey,publishedObservationId,terminal;
     private Map<String,Object> lastSavedGraphChange,lastSeedDecision,lastSampleGraphChange;private long seedAdmissions;
+    private Map<String,Object> lastInFlightSample;private long inFlightSampleAdmissions;
+    private final List<Map<String,Object>> xiaomiHomeSdkEvents=new ArrayList<Map<String,Object>>();
+    private final Map<String,Long> xiaomiHomeSdkTypes=new TreeMap<String,Long>();
+    private long xiaomiHomeSdkTotal,xiaomiHomeForwardBindings;
+    private Map<String,Object> lastXiaomiHomeForward;
+    synchronized void xiaomiHomeSdkEvent(int type,int display,int window,boolean sdkContent,int kind,
+            boolean unknown,boolean baselinePresent,boolean forwardUsed,long at){
+        if(ended||!"com.xiaomi.shop".equals(packageName))return;
+        String key=Integer.toString(type);
+        if(!xiaomiHomeSdkTypes.containsKey(key)&&xiaomiHomeSdkTypes.size()>=16)key="other_types";
+        Long count=xiaomiHomeSdkTypes.get(key);xiaomiHomeSdkTypes.put(key,plus(count==null?0:count.longValue(),1));
+        xiaomiHomeSdkTotal=plus(xiaomiHomeSdkTotal,1);
+        Map<String,Object> row=map();row.put("at_elapsed_ms",at);row.put("sdk_type",type);row.put("display_id",display);
+        row.put("window_id",window);row.put("sdk_content_type",sdkContent);row.put("committed_kind",kind);
+        row.put("unknown",unknown);row.put("forward_present",baselinePresent);row.put("forward_used",forwardUsed);
+        if(xiaomiHomeSdkEvents.size()==16)xiaomiHomeSdkEvents.remove(0);
+        xiaomiHomeSdkEvents.add(Collections.unmodifiableMap(row));
+    }
+    synchronized void xiaomiHomeForwardBound(Map<String,Object> detail){
+        if(ended||!"com.xiaomi.shop".equals(packageName)||detail==null||detail.size()>16
+                ||!requestId.equals(detail.get("request_id"))||privateBudget(detail)>4096)return;
+        lastXiaomiHomeForward=ObservationCaptureEvidence.freezeMap(detail);
+        xiaomiHomeForwardBindings=plus(xiaomiHomeForwardBindings,1);
+    }
+    private Map<String,Object> xiaomiHomeForwardDiagnostic(boolean full){
+        if(xiaomiHomeSdkTotal==0&&lastXiaomiHomeForward==null)return null;
+        Map<String,Object> out=map();out.put("schema","hepta.xiaomi-home-forward-events.v1");
+        out.put("sdk_event_count",xiaomiHomeSdkTotal);out.put("sdk_type_counts",new TreeMap<String,Long>(xiaomiHomeSdkTypes));
+        out.put("event_limit",full?16:4);out.put("events_truncated",xiaomiHomeSdkTotal>(full?16:4));
+        int first=Math.max(0,xiaomiHomeSdkEvents.size()-(full?16:4));
+        out.put("last_events",copyRows(xiaomiHomeSdkEvents.subList(first,xiaomiHomeSdkEvents.size())));
+        out.put("baseline_binding_count",xiaomiHomeForwardBindings);out.put("last_baseline",lastXiaomiHomeForward);
+        out.put("diagnostic_updates_frozen_at_terminal",ended);out.put("grants_action_authority",false);
+        out.put("grants_publication",false);out.put("changes_deadline",false);return out;
+    }
     private GraphStamp previousSampleStamp;
     private Map<String,Object> lastFullGraphChange;private long fullGraphChanges;
     // At most one pair of already completed immutable values; no Android objects.
@@ -65,6 +103,126 @@ final class ObservationDiagnostics {
     private long graphStaleReadCount;
     private Map<String,Object> lastXiaomiHomeScreenshotRejection,privatePairXiaomiHomeRejection;
     private long xiaomiHomeScreenshotRejections;
+    // Exact copied wrapper values from the selected rejected pair only. The full
+    // node values remain in that same pair; original order is recorded separately.
+    private Map<String,Object> privatePairXiaomiHomeInputs;
+    private Map<String,Object> lastNativeCensusRefusal;private long nativeCensusRefusals;
+
+
+    /* XIAOMI_HOME_DIAGNOSTIC_BEGIN */
+    /** One actual comparator pair and a metadata-only last attempt. Existing
+     * immutable Snapshot values only; never a Graph, Android node or capability. */
+    static final int MAX_HOME_SAMPLE_JSON_BYTES=1048576;
+    static final class HomeSampleDiagnostic {
+        final String request;final long ordinal;
+        NativeActionSnapshotCheck.Snapshot before,after;
+        Map<String,Object> read=map(),accept=map(),comparison;
+        boolean comparisonEntered;
+        HomeSampleDiagnostic(String request,long ordinal,NativeActionSnapshotCheck.Snapshot before){
+            this.request=request;this.ordinal=ordinal;this.before=before;
+            read.put("sample_ordinal",ordinal);read.put("stage","entry");
+            read.put("comparison_entered",false);read.put("comparison_returned",false);
+            read.put("before_snapshot_sha256",before==null?null:before.sha);
+            read.put("before_nodes",before==null?0:before.nodes.size());
+        }
+    }
+    private HomeSampleDiagnostic lastHomeSampleAttempt,lastHomeSampleComparison;
+    private long homeSampleAttempts,homeSampleComparisons;
+    synchronized HomeSampleDiagnostic beginHomeSampleDiagnostic(long ordinal,NativeActionSnapshotCheck.Snapshot before){
+        if(ended||!"com.xiaomi.shop".equals(packageName))return null;
+        return new HomeSampleDiagnostic(requestId,ordinal,before);
+    }
+    @SuppressWarnings("unchecked")
+    synchronized void homeSampleReadDiagnostic(HomeSampleDiagnostic value){
+        if(ended||value==null||!requestId.equals(value.request)||!"com.xiaomi.shop".equals(packageName))return;
+        try{
+            value.read=(Map<String,Object>)privateCopy(value.read,0,new long[]{0});
+            homeSampleAttempts=plus(homeSampleAttempts,1);
+            if(value.comparisonEntered&&value.before!=null&&value.after!=null){
+                lastHomeSampleComparison=value;homeSampleComparisons=plus(homeSampleComparisons,1);
+            }else{value.before=null;value.after=null;value.comparison=null;}
+            lastHomeSampleAttempt=value;
+        }catch(RuntimeException unavailable){/* Optional values never affect the read. */}
+    }
+    synchronized void homeSampleAcceptEnteredDiagnostic(HomeSampleDiagnostic value){
+        if(ended||!knownHomeSample(value))return;
+        Map<String,Object> facts=map();facts.put("accept_sample_entered",true);
+        facts.put("gate_reached",false);value.accept=Collections.unmodifiableMap(facts);
+    }
+    @SuppressWarnings("unchecked")
+    synchronized void homeSampleGateDiagnostic(HomeSampleDiagnostic value,Map<String,Object> facts){
+        if(ended||!knownHomeSample(value))return;
+        try{value.accept=(Map<String,Object>)privateCopy(facts,0,new long[]{0});}
+        catch(RuntimeException unavailable){/* Keep the earlier metadata only. */}
+    }
+    private boolean knownHomeSample(HomeSampleDiagnostic value){
+        return value!=null&&requestId.equals(value.request)
+                &&(value==lastHomeSampleAttempt||value==lastHomeSampleComparison);
+    }
+    private static Map<String,Object> homeSampleMetadata(HomeSampleDiagnostic value){
+        if(value==null)return null;Map<String,Object> out=map();
+        out.put("read",value.read);out.put("accept",value.accept);return out;
+    }
+    private boolean homeSnapshotBelongs(NativeActionSnapshotCheck.Snapshot value){
+        return value!=null&&taskId.equals(value.env.get("task_id"))&&ownerSha.equals(value.env.get("owner_sha256"))
+                &&packageName.equals(value.env.get("package"))&&generation.equals(value.env.get("background_generation"))
+                &&displayId==((Number)value.env.get("display_id")).longValue();
+    }
+    private static Map<String,Object> homeSnapshotEvidence(NativeActionSnapshotCheck.Snapshot value){
+        Map<String,Object> out=map();out.put("schema","hepta.native-comparator-snapshot.v1");
+        out.put("snapshot_sha256",value.sha);out.put("envelope",value.env);
+        List<Map<String,Object>> nodes=new ArrayList<Map<String,Object>>();
+        for(NativeActionSnapshotCheck.Node node:value.nodes.values())nodes.add(node.v);
+        out.put("nodes",nodes);out.put("node_order","existing_snapshot_path_order");
+        out.put("node_count",nodes.size());return out;
+    }
+    /** Materialized only by the existing terminal private-census channel. */
+    private Map<String,Object> homeSamplePrivateDiagnostic(){
+        if(lastHomeSampleAttempt==null&&lastHomeSampleComparison==null)return null;
+        Map<String,Object> out=map();out.put("schema","hepta.xiaomi-home-sample-diagnostic.v1");
+        out.put("pair_limit_per_request",1);out.put("byte_limit",MAX_HOME_SAMPLE_JSON_BYTES);
+        out.put("sample_attempt_count",homeSampleAttempts);out.put("actual_comparison_count",homeSampleComparisons);
+        out.put("last_attempt",homeSampleMetadata(lastHomeSampleAttempt));
+        out.put("last_comparison",homeSampleMetadata(lastHomeSampleComparison));
+        out.put("last_attempt_is_last_comparison",lastHomeSampleAttempt==lastHomeSampleComparison);
+        out.put("request_terminal_observed",ended);out.put("diagnostic_updates_frozen_at_terminal",ended);
+        out.put("raw_pair_count",0);out.put("complete_pair_recorded",false);
+        out.put("status",!ended?"request_not_terminal":!"failed".equals(terminal)?"request_published":"no_actual_complete_comparison");
+        HomeSampleDiagnostic pair=lastHomeSampleComparison;
+        if(ended&&"failed".equals(terminal)&&pair!=null&&pair.before!=null&&pair.after!=null){
+            if(!homeSnapshotBelongs(pair.before)||!homeSnapshotBelongs(pair.after))
+                out.put("status","comparison_snapshot_identity_mismatch");
+            else{
+                out.put("before",homeSnapshotEvidence(pair.before));out.put("after",homeSnapshotEvidence(pair.after));
+                if(pair.comparison!=null)out.put("actual_comparison_result",pair.comparison);
+                out.put("raw_pair_count",1);out.put("complete_pair_recorded",true);
+                out.put("status","actual_complete_comparison_inputs");
+            }
+        }
+        out.put("source","already_constructed_native_HOME_comparator_snapshots");
+        out.put("no_comparison_reexecuted",true);out.put("additional_node_samples",0);out.put("additional_screenshots",0);
+        out.put("same_instant_pixels_and_ax_claimed",false);out.put("observation_published",false);
+        out.put("sent_to_model",false);out.put("grants_action_authority",false);out.put("grants_publication",false);
+        out.put("business_verified",false);out.put("changes_deadline",false);return out;
+    }
+    @SuppressWarnings("unchecked")
+    static void omitHomeSampleDiagnosticRaw(Map<String,Object> root,String reason){
+        Object raw=root.get("xiaomi_home_sample_diagnostic");if(!(raw instanceof Map))return;
+        Map<String,Object> value=new LinkedHashMap<String,Object>((Map<String,Object>)raw);
+        value.remove("before");value.remove("after");value.remove("actual_comparison_result");
+        value.put("raw_pair_count",0);value.put("complete_pair_recorded",false);value.put("status",reason);
+        root.put("xiaomi_home_sample_diagnostic",value);
+        root.put("all_diagnostic_raw_pair_count",Boolean.TRUE.equals(root.get("complete_pair_recorded"))?1:0);
+    }
+    static void omitHomeSampleDiagnosticForCombinedBudget(Map<String,Object> root){
+        Map<String,Object> value=map();value.put("schema","hepta.xiaomi-home-sample-diagnostic.v1");
+        value.put("status","metadata_omitted_for_combined_serialization_budget");
+        value.put("pair_limit_per_request",1);value.put("raw_pair_count",0);value.put("complete_pair_recorded",false);
+        value.put("grants_action_authority",false);value.put("grants_publication",false);value.put("changes_deadline",false);
+        root.put("xiaomi_home_sample_diagnostic",value);
+        root.put("all_diagnostic_raw_pair_count",Boolean.TRUE.equals(root.get("complete_pair_recorded"))?1:0);
+    }
+    /* XIAOMI_HOME_DIAGNOSTIC_END */
 
     ObservationDiagnostics(String task,String request,String owner,String pkg,String generation,int display,int sequence,long started,long deadline){
         if(!id(task)||!id(request)||!sha(owner)||pkg==null||pkg.length()>128||!pkg.matches("[A-Za-z0-9_.]+")
@@ -151,6 +309,38 @@ final class ObservationDiagnostics {
             }
         }catch(RuntimeException unavailable){/* Diagnostics cannot change a read decision. */}
     }
+    /** Last incomplete sample only. This is scalar refusal metadata, never a
+     * complete CensusStamp, a stable pair, model input or publication evidence. */
+    synchronized void nativeCensusUnavailable(Map<String,Object> facts,long observedAt){
+        if(ended||facts==null||facts.isEmpty()||facts.size()>64||observedAt<started)return;
+        try{
+            Map<String,Object> copied=map();
+            for(Map.Entry<String,Object> entry:facts.entrySet()){
+                String key=entry.getKey();Object value=entry.getValue();
+                require(key!=null&&key.length()<=80&&key.matches("[a-z][a-z0-9_]*"));
+                require(value instanceof Boolean||value instanceof Integer||value instanceof Long
+                        ||value instanceof String&&((String)value).length()<=160&&((String)value).matches("[A-Za-z0-9_.$-]+"));
+                copied.put(key,value);
+            }
+            Map<String,Object> row=map();row.put("schema","hepta.native-census-refusal.v1");
+            row.put("phase","sample_graph");row.put("sample_ordinal",counts[Event.SAMPLE_START.ordinal()]);
+            row.put("observed_elapsed_ms",observedAt);row.put("facts",Collections.unmodifiableMap(copied));
+            row.put("node_text_recorded",false);row.put("additional_reads",0);
+            row.put("grants_action_authority",false);row.put("grants_publication",false);row.put("changes_deadline",false);
+            lastNativeCensusRefusal=Collections.unmodifiableMap(row);nativeCensusRefusals=plus(nativeCensusRefusals,1);
+            clock(observedAt);
+        }catch(RuntimeException unavailable){/* Diagnostics cannot change the original refusal. */}
+    }
+    private Map<String,Object> nativeCensusRefusalSummary(){
+        Map<String,Object> out=map();out.put("schema","hepta.native-census-refusal-summary.v1");
+        out.put("sample_ordinal",lastNativeCensusRefusal.get("sample_ordinal"));
+        out.put("observed_elapsed_ms",lastNativeCensusRefusal.get("observed_elapsed_ms"));
+        Map<String,Object> facts=object(lastNativeCensusRefusal.get("facts"));
+        for(String key:Arrays.asList("failure_stage","failure_code","stats_present","visited","raw_count"))
+            if(facts.containsKey(key))out.put(key,facts.get(key));
+        out.put("details_in_failure_artifact",true);out.put("grants_action_authority",false);
+        out.put("grants_publication",false);out.put("changes_deadline",false);return out;
+    }
     /** Fixed cause codes from the actual exception, never inferred from an event or hash. */
     static String graphStaleCause(String message){
         if(message==null)return "unclassified_stale";
@@ -215,20 +405,35 @@ final class ObservationDiagnostics {
     private static final Set<String> XIAOMI_HOME_REJECTION_REASONS=keys(
             "owner_or_graph_unavailable,captured_or_fresh_identity_rejected,read_chronology_or_deadline_rejected,boundary_or_unknown_event,"
             +"publication_prerequisite_rejected,unpublished_product_contains_artifacts,post_comparison_owner_changed,"
-            +"post_comparison_boundary_or_unknown_event,home_comparator_rejected,complete_graph_unavailable,home_pair_proof_unclassified,pair_seal_rejected");
+            +"post_comparison_boundary_or_unknown_event,home_comparator_rejected,complete_graph_unavailable,home_pair_proof_unclassified,pair_seal_rejected,publication_pair_not_covered");
     /** Already rejected pixels and already completed censuses only. No new read,
      * event admission, publication, action authority or deadline is provided. */
     synchronized void xiaomiHomeScreenshotRejected(String reason,CensusStamp before,CensusStamp after,
             Map<String,Object> captureMark,Map<String,Object> completedMark,Map<String,Object> currentMark,
             long capturedAt,long readStartedAt,long readCompletedAt,long observedAt){
-        if(ended||!"com.xiaomi.shop".equals(packageName)||!XIAOMI_HOME_REJECTION_REASONS.contains(reason))return;
+        xiaomiHomeScreenshotRejected(reason,before,after,captureMark,completedMark,currentMark,capturedAt,
+                readStartedAt,readCompletedAt,observedAt,"screenshot_graph","unspecified",null,null,null,null,null,null);
+    }
+    /** First complete actual refusal wins. Later compact summaries remain live;
+     * no later saved/sample graph may replace the pair that explains the refusal. */
+    synchronized void xiaomiHomeScreenshotRejected(String reason,CensusStamp before,CensusStamp after,
+            Map<String,Object> captureMark,Map<String,Object> completedMark,Map<String,Object> currentMark,
+            long capturedAt,long readStartedAt,long readCompletedAt,long observedAt,String phase,String comparisonStage,
+            String exceptionClass,String exceptionMessage,Map<String,Object> firstInput,Map<String,Object> secondInput,
+            Map<String,Object> binding,String installedSetSha){
+        if(ended||!"com.xiaomi.shop".equals(packageName)||!XIAOMI_HOME_REJECTION_REASONS.contains(reason)
+                ||!("screenshot_graph".equals(phase)||"saved_graph".equals(phase)))return;
         try{
             require(observedAt>=started&&capturedAt>=0&&readStartedAt>=-1&&readCompletedAt>=-1);
             Map<String,Object> captured=diagnosticWatermark(captureMark),completed=diagnosticWatermark(completedMark),
                     current=diagnosticWatermark(currentMark);
             long recordedAt=clock(observedAt);xiaomiHomeScreenshotRejections=plus(xiaomiHomeScreenshotRejections,1);
             Map<String,Object> row=map();row.put("schema","hepta.xiaomi-home-screenshot-rejection.v1");
-            row.put("phase","screenshot_graph");row.put("reason",reason);row.put("ordinal",xiaomiHomeScreenshotRejections);
+            row.put("phase",phase);row.put("reason",reason);row.put("ordinal",xiaomiHomeScreenshotRejections);
+            row.put("comparison_stage",boundedDiagnosticText(comparisonStage,96));
+            row.put("exception_class",boundedDiagnosticText(exceptionClass,192));
+            row.put("exception_message",boundedDiagnosticText(exceptionMessage,384));
+            row.put("exception_message_truncated",exceptionMessage!=null&&exceptionMessage.length()>384);
             row.put("observed_elapsed_ms",observedAt);row.put("recorded_elapsed_ms",recordedAt);
             row.put("capture_watermark",captured);row.put("completed_watermark",completed);row.put("current_watermark",current);
             row.put("captured_elapsed_ms",capturedAt);row.put("read_started_elapsed_ms",readStartedAt);row.put("read_completed_elapsed_ms",readCompletedAt);
@@ -242,12 +447,15 @@ final class ObservationDiagnostics {
             else if(!before.privateContextReady(this,observedAt)||!after.privateContextReady(this,observedAt)
                     ||integer(before.privateReadContext,"read_completed_elapsed_ms")>integer(after.privateReadContext,"read_started_elapsed_ms"))
                 row.put("status","complete_pair_context_unavailable");
-            else{
+            else if(privatePairXiaomiHomeRejection!=null){
+                row.put("status","first_complete_rejection_already_retained");
+                row.put("first_complete_rejection_ordinal",privatePairOrdinal);
+            }else{
                 boolean equal=before.nodes.equals(after.nodes)&&before.appTree.equals(after.appTree)
                         &&before.state.equals(after.state)&&before.window.equals(after.window);
                 row.put("pair_equal",equal);
-                privateBefore=null;privateAfter=null;privatePairPublication=null;privatePairSampling=null;
-                privatePairStage="screenshot_graph";privatePairAt=recordedAt;privatePairOrdinal=xiaomiHomeScreenshotRejections;
+                privateBefore=null;privateAfter=null;privatePairPublication=null;privatePairSampling=null;privatePairXiaomiHomeInputs=null;
+                privatePairStage=phase;privatePairAt=recordedAt;privatePairOrdinal=xiaomiHomeScreenshotRejections;
                 privateBeforeSummary=before.summary();privateAfterSummary=after.summary();
                 long extra=privateBudget(row)+1024;
                 if(extra>MAX_PRIVATE_PAIR_VALUES||before.privateValueBudget>MAX_PRIVATE_PAIR_VALUES-extra-after.privateValueBudget)
@@ -255,6 +463,13 @@ final class ObservationDiagnostics {
                 else{
                     privateBefore=before;privateAfter=after;
                     privatePairStatus=equal?"complete_equal_pair_xiaomi_home_rejected":"complete_difference_pair_xiaomi_home_rejected";
+                    try{
+                        Map<String,Object> inputs=xiaomiHomeInputMetadata(firstInput,secondInput,binding,installedSetSha,before,after);
+                        if(inputs==null)row.put("comparison_inputs_status","inputs_not_constructed");
+                        else if(privateBudget(inputs)>MAX_PRIVATE_PAIR_VALUES-extra-before.privateValueBudget-after.privateValueBudget)
+                            row.put("comparison_inputs_status","existing_pair_budget_exceeded");
+                        else{privatePairXiaomiHomeInputs=inputs;row.put("comparison_inputs_status","exact_copied_metadata_with_original_node_order");}
+                    }catch(RuntimeException invalidInputs){row.put("comparison_inputs_status","copied_inputs_unavailable_or_not_bound_to_pair");}
                 }
                 row.put("status",privatePairStatus);retain=true;
             }
@@ -270,10 +485,32 @@ final class ObservationDiagnostics {
         delta.put("native_observation_complete",nativeComplete);delta.put("frozen_window_available",frozenWindow);
         delta.put("seed_candidate",candidate);lastSavedGraphChange=Collections.unmodifiableMap(delta);
     }
+    /** At most one bounded pure ticket record; never a Graph, bitmap, request or permit. */
+    synchronized void inFlightSample(Map<String,Object> detail,long now){
+        if(ended||detail==null||detail.size()>32
+                ||!"hepta.native-seed-in-flight-sample.v1".equals(detail.get("schema"))
+                ||!requestId.equals(detail.get("request_id"))||privateBudget(detail)>8192)return;
+        Object stage=detail.get("stage");
+        if(!("admitted".equals(stage)||"sample_returned".equals(stage)
+                ||"ordinary_gate".equals(stage)||"in_flight_gate".equals(stage)))return;
+        lastInFlightSample=ObservationCaptureEvidence.freezeMap(detail);clock(now);
+        if("admitted".equals(stage))inFlightSampleAdmissions=plus(inFlightSampleAdmissions,1);
+    }
+    private Map<String,Object> inFlightSampleSummary(){
+        Map<String,Object> out=map();
+        for(String key:Arrays.asList("schema","stage","at_elapsed_ms","admitted_elapsed_ms",
+                "settle_deadline_elapsed_ms","original_request_deadline_elapsed_ms",
+                "native_read_started_elapsed_ms","native_read_completed_elapsed_ms",
+                "expected_key_sha256","actual_key_sha256","start_watermark","end_watermark",
+                "gate_result","currentness_recheck","post_effect_identity_rejected"))
+            out.put(key,lastInFlightSample.get(key));
+        out.put("grants_action_authority",false);out.put("grants_publication",false);out.put("changes_deadline",false);
+        return Collections.unmodifiableMap(out);
+    }
     synchronized void seedDecision(String decision,long now){
         if(ended||!("admitted".equals(decision)||"discarded_before_admission".equals(decision)
                 ||"invalidated_before_sample".equals(decision)||"replaced_by_sample".equals(decision)
-                ||"ready".equals(decision)))return;
+                ||"ready".equals(decision)||"ready_from_in_flight_read".equals(decision)))return;
         Map<String,Object> row=map();row.put("decision",decision);row.put("elapsed_ms",clock(now)-started);
         row.put("grants_action_authority",false);lastSeedDecision=Collections.unmodifiableMap(row);
         if("admitted".equals(decision))seedAdmissions=plus(seedAdmissions,1);
@@ -326,11 +563,10 @@ final class ObservationDiagnostics {
         if(Boolean.TRUE.equals(delta.get("full_census_compared"))
                 &&(!before.nodes.equals(after.nodes)||!before.appTree.equals(after.appTree)
                 ||!before.state.equals(after.state)||!before.window.equals(after.window))){
-            // A rejected complete screenshot pair is more specific than later sampling.
-            // Keep that one bounded pair while still recording later sampling summaries.
-            if("sample_graph".equals(stage)&&privatePairXiaomiHomeRejection!=null)return;
-            // A later complete non-sampling pair replaces the old pair, including an
-            // explicit budget refusal. An incomplete/foreign comparison cannot replace it.
+            // Keep the FIRST complete HOME rejection across saved graphs as well
+            // as later samples. Above summaries still describe every later comparison.
+            if(privatePairXiaomiHomeRejection!=null)return;
+            // Without a selected HOME refusal, keep the existing replacement rule.
             privateBefore=null;privateAfter=null;privatePairPublication=null;privatePairXiaomiHomeRejection=null;privatePairStage=stage;privatePairAt=lastClock;
             privatePairOrdinal=fullGraphChanges;privateBeforeSummary=before.summary();privateAfterSummary=after.summary();
             if(!before.privateContextReady(this,lastClock)||!after.privateContextReady(this,lastClock))
@@ -374,6 +610,7 @@ final class ObservationDiagnostics {
             else if(!a.privateContextReady(this,observedAt)||!b.privateContextReady(this,observedAt)
                     ||integer(a.privateReadContext,"read_completed_elapsed_ms")>integer(b.privateReadContext,"read_started_elapsed_ms"))
                 record.put("status","complete_pair_context_unavailable");
+            else if(privatePairXiaomiHomeRejection!=null)record.put("status","first_complete_home_rejection_already_retained");
             else{
                 boolean equal=a.nodes.equals(b.nodes)&&a.appTree.equals(b.appTree)&&a.state.equals(b.state)
                         &&a.window.equals(b.window)&&first.get("reported_windows").equals(second.get("reported_windows"))
@@ -525,7 +762,14 @@ final class ObservationDiagnostics {
         }
         now=clock(now);closePhase(now);terminal=status;ended=true;previousSampleStamp=null;
         sampleBefore=null;sampleAfter=null;sampleBeforeFacts=null;sampleAfterFacts=null;
-        if("published".equals(status)){privateBefore=null;privateAfter=null;privatePairPublication=null;privatePairSampling=null;privatePairXiaomiHomeRejection=null;}
+        /* XIAOMI_HOME_DIAGNOSTIC_BEGIN */
+        if("published".equals(status)){
+            if(lastHomeSampleAttempt!=null){lastHomeSampleAttempt.before=null;lastHomeSampleAttempt.after=null;lastHomeSampleAttempt.comparison=null;}
+            if(lastHomeSampleComparison!=null){lastHomeSampleComparison.before=null;lastHomeSampleComparison.after=null;lastHomeSampleComparison.comparison=null;}
+        }
+        /* XIAOMI_HOME_DIAGNOSTIC_END */
+
+        if("published".equals(status)){privateBefore=null;privateAfter=null;privatePairPublication=null;privatePairSampling=null;privatePairXiaomiHomeRejection=null;privatePairXiaomiHomeInputs=null;}
     }
     synchronized Map<String,Object> snapshot(long now){
         long end=ended?lastClock:Math.max(lastClock,now);
@@ -561,8 +805,14 @@ final class ObservationDiagnostics {
             value.put("xiaomi_home_screenshot_rejection_count",xiaomiHomeScreenshotRejections);}
         if(lastSeedDecision!=null){value.put("last_native_seed_decision",new LinkedHashMap<String,Object>(lastSeedDecision));
             value.put("native_seed_admission_count",seedAdmissions);}
+        if(lastInFlightSample!=null){value.put("last_native_in_flight_sample",inFlightSampleSummary());
+            value.put("native_in_flight_admission_count",inFlightSampleAdmissions);}
         if(graphStaleReadCount>0){value.put("native_graph_stale_reads",copyRows(graphStaleReads));
             value.put("native_graph_stale_read_count",graphStaleReadCount);value.put("native_graph_stale_read_limit",4);}
+        if(lastNativeCensusRefusal!=null){value.put("last_native_census_refusal",nativeCensusRefusalSummary());
+            value.put("native_census_refusal_count",nativeCensusRefusals);}
+        Map<String,Object> homeForward=xiaomiHomeForwardDiagnostic(false);
+        if(homeForward!=null)value.put("xiaomi_home_forward",homeForward);
         value.put("grants_action_authority",false);value.put("changes_deadline",false);return value;
     }
     /** Called only by the separate terminal private-artifact channel. A running
@@ -587,19 +837,80 @@ final class ObservationDiagnostics {
             out.put("xiaomi_home_screenshot_rejection_count",xiaomiHomeScreenshotRejections);}
         if(privatePairSampling!=null){out.put("selected_pair_ordinal_kind","complete_sample");
             out.put("selected_pair_sampling",privatePairSampling);}
+        if(lastInFlightSample!=null){out.put("last_native_in_flight_sample",lastInFlightSample);
+            out.put("native_in_flight_admission_count",inFlightSampleAdmissions);}
         if(graphStaleReadCount>0){out.put("native_graph_stale_reads",copyRows(graphStaleReads));
             out.put("native_graph_stale_read_count",graphStaleReadCount);out.put("native_graph_stale_read_limit",4);}
         if(lastAxPublicationRejection!=null){out.put("ax_publication_rejection_count",axPublicationRejections);
             out.put("last_ax_publication_rejection",lastAxPublicationRejection);}
+        if(lastNativeCensusRefusal!=null){out.put("last_native_census_refusal",lastNativeCensusRefusal);
+            out.put("native_census_refusal_count",nativeCensusRefusals);}
         String status=!ended?"request_not_terminal":"failed".equals(terminal)?privatePairStatus:"request_published";
         boolean complete=ended&&"failed".equals(terminal)&&privateBefore!=null&&privateAfter!=null;
         out.put("status",status);out.put("complete_pair_recorded",complete);out.put("raw_pair_count",complete?1:0);
         out.put("node_text_recorded",complete);out.put("raw_pair_omitted_for_budget","complete_pair_value_budget_exceeded".equals(status));
-        if(complete){out.put("before",privateBefore.privateEvidence());out.put("after",privateAfter.privateEvidence());}
+        if(complete){out.put("before",privateBefore.privateEvidence());out.put("after",privateAfter.privateEvidence());
+            if(privatePairXiaomiHomeInputs!=null)out.put("selected_pair_comparison_inputs",privatePairXiaomiHomeInputs);}
+
+        /* XIAOMI_HOME_DIAGNOSTIC_BEGIN */
+        try{
+            Map<String,Object> home=homeSamplePrivateDiagnostic();
+            if(home!=null){
+                out.put("xiaomi_home_sample_diagnostic",home);
+                out.put("selected_pair_limit_fields_apply_to","legacy_before_after_pair");
+                out.put("all_diagnostic_pair_limit",2);
+                out.put("all_diagnostic_raw_pair_count",(complete?1:0)+((Number)home.get("raw_pair_count")).intValue());
+            }
+        }catch(RuntimeException unavailable){/* Preserve the existing independent private artifact. */}
+        /* XIAOMI_HOME_DIAGNOSTIC_END */
+        Map<String,Object> homeForward=xiaomiHomeForwardDiagnostic(true);
+        if(homeForward!=null)out.put("xiaomi_home_forward",homeForward);
         out.put("source","already_completed_native_diagnostic_censuses");
         out.put("additional_node_samples",0);out.put("additional_screenshots",0);out.put("screenshot_pixels_recorded",false);
         out.put("sent_to_model",false);out.put("grants_action_authority",false);out.put("grants_publication",false);
         out.put("business_verified",false);out.put("changes_deadline",false);return out;
+    }
+    private static String boundedDiagnosticText(String value,int limit){
+        return value==null?null:value.length()<=limit?value:value.substring(0,limit);
+    }
+    /** Original AX wrapper metadata, never a newly sampled/reconstructed census.
+     * Original node order plus the selected pair's exact full node values permits
+     * offline replay. All inputs must match the already-bound selected pair. */
+    @SuppressWarnings("unchecked")
+    private static Map<String,Object> xiaomiHomeInputMetadata(Map<String,Object> first,Map<String,Object> second,
+            Map<String,Object> binding,String installedSetSha,CensusStamp before,CensusStamp after){
+        if(first==null||second==null||binding==null||installedSetSha==null)return null;
+        require(binding.keySet().equals(keys("observation_id"))&&binding.get("observation_id") instanceof String
+                &&id((String)binding.get("observation_id"))&&sha(installedSetSha));
+        Map<String,Object> out=map();out.put("schema","hepta.xiaomi-home-rejected-comparison-inputs.v1");
+        out.put("first",xiaomiHomeOneInput(first,before));out.put("second",xiaomiHomeOneInput(second,after));
+        out.put("binding",binding);out.put("installed_set_sha256",installedSetSha);
+        out.put("node_values_source","selected_rejected_pair_before_and_after_native_nodes");
+        out.put("original_nodes_preserved",true);out.put("observation_published",false);
+        out.put("grants_action_authority",false);out.put("grants_publication",false);
+        out.put("business_verified",false);out.put("changes_deadline",false);
+        return (Map<String,Object>)privateCopy(out,0,new long[]{0});
+    }
+    private static Map<String,Object> xiaomiHomeOneInput(Map<String,Object> input,CensusStamp expected){
+        Map<String,Object> check=new LinkedHashMap<String,Object>(input);
+        Object rawIme=check.remove("ime_visibility");
+        String ime=rawIme==null?null:rawIme instanceof String?(String)rawIme:null;
+        CensusStamp actual=axCensus(check,ime);
+        require(actual!=null&&actual.identity.equals(expected.identity)&&actual.nodes.equals(expected.nodes)
+                &&actual.appTree.equals(expected.appTree)&&actual.state.equals(expected.state)&&actual.window.equals(expected.window));
+        require(actual.privateReadContext!=null&&expected.privateReadContext!=null);
+        for(String key:Arrays.asList("read_started_elapsed_ms","read_completed_elapsed_ms","visited_nodes","retained_nodes",
+                "pending_nodes_at_stop","nodes_omitted_by_node_limit","nodes_omitted_by_text_limit","child_slots_omitted_by_traversal_limit"))
+            require(integer(actual.privateReadContext,key)==integer(expected.privateReadContext,key));
+        for(String key:Arrays.asList("native_observation_complete","truncated","reported_windows_complete","reported_windows","ime_visibility"))
+            require(Objects.equals(actual.privateReadContext.get(key),expected.privateReadContext.get(key)));
+        List<String> order=new ArrayList<String>();Set<String> seen=new TreeSet<String>();
+        for(Object value:(List<?>)input.get("nodes")){
+            String path=string(object(value),"path",240);require(seen.add(path));order.add(path);
+        }
+        require(seen.equals(expected.nodes.keySet()));
+        Map<String,Object> metadata=new LinkedHashMap<String,Object>(input);metadata.remove("nodes");
+        metadata.put("original_node_order",Collections.unmodifiableList(order));return metadata;
     }
     private static Map<String,Object> map(){return new LinkedHashMap<String,Object>();}
     private static void append(List<Map<String,Object>> rows,Map<String,Object> row,int limit){

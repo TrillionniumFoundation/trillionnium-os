@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
  * launch permission. A full target Recent is preserved as history; it is never
  * adopted, removed, resumed, or excluded from the normal original-ID guards. */
 final class PublicDormantRecentRead implements AutoCloseable {
-    final ProfileTarget target;
+    final ProfileInstallation target;
     final ProfileTaskPolicy.Snapshot live;
     PublicOwnGroupPhysicalFence.OwnedPair pair;
     private final BackgroundOwnedSingleTask.Task root,leaf;
@@ -32,14 +32,14 @@ final class PublicDormantRecentRead implements AutoCloseable {
     private boolean closed,claimed;
 
     static PublicDormantRecentRead read(String raw,ProfileTaskPolicy.Recents.Observation parsed,
-            ProfileTarget target,ProfileTaskPolicy.Snapshot live,
+            ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
             BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
             ProfilePermissionTransient.Proof permission,int display,
             long started,long deadline,LongSupplier clock)throws Exception{
         return read(raw,parsed,target,live,root,leaf,permission,display,started,deadline,clock,false);
     }
     static PublicDormantRecentRead read(String raw,ProfileTaskPolicy.Recents.Observation parsed,
-            ProfileTarget target,ProfileTaskPolicy.Snapshot live,
+            ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
             BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
             ProfilePermissionTransient.Proof permission,int display,
             long started,long deadline,LongSupplier clock,boolean initializationProbe)throws Exception{
@@ -52,7 +52,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
         }catch(Exception error){read.close();throw error;}
     }
     static PublicDormantRecentRead readPhysical(String raw,ProfileTaskPolicy.Recents.Observation parsed,
-            ProfileTarget target,ProfileTaskPolicy.Snapshot live,
+            ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
             BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
             ProfilePermissionTransient.Proof permission,int display,long started,long deadline,LongSupplier clock)throws Exception{
         PublicDormantRecentRead read=new PublicDormantRecentRead(raw,target,live,root,leaf,permission,display,
@@ -66,7 +66,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
     /** Scope-only parsing never exempts a selected target or supplies a normal
      * history read. All selected live tasks remain in the returned global tree;
      * requireDedicatedEmpty/requireOnlyOwned still decides admission. */
-    static ProfileTaskPolicy.Snapshot physicalScope(String raw,ProfileTarget target,
+    static ProfileTaskPolicy.Snapshot physicalScope(String raw,ProfileInstallation target,
             ProfileTaskPolicy.Snapshot live,long started,long deadline,LongSupplier clock)throws Exception{
         try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw);
                 PublicDormantRecentRead read=new PublicDormantRecentRead(raw,target,live,null,null,null,
@@ -75,7 +75,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
             read.finish();read.requireFresh();return read.scoped;
         }
     }
-    private PublicDormantRecentRead(String raw,ProfileTarget target,ProfileTaskPolicy.Snapshot live,
+    private PublicDormantRecentRead(String raw,ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
             BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
             ProfilePermissionTransient.Proof permission,int display,
             long started,long deadline,LongSupplier clock,boolean scopeOnly,boolean initializationProbe,boolean physicalInitialization)throws Exception{
@@ -91,7 +91,17 @@ final class PublicDormantRecentRead implements AutoCloseable {
     }
     private void finish()throws Exception{
         need(census!=null&&census.rawSha256.equals(ProfileIdentity.sha(raw)),"DORMANT_RECENT_CENSUS_BINDING");
+        if(ProfileTaskFragments.required(census)){
+            requireFresh();
+            String activities=live.readPhysicalActivities(Math.min(deadline,started+1500));
+            census=ProfileTaskFragments.resolveCurrent(census,activities,target,started,deadline,clock);requireFresh();
+        }
+        census.requireHistoryCandidatesDetached(live.allIds);
         scoped=live.forCurrentTargetPhysical(target,census);
+        if(live.hasRetainedReader()&&PublicRetiredForeignObservation.required(census,target)){
+            PublicRetiredForeignObservation.Read read=live.readRetained(census,target,started,deadline,clock,this::parseRetainedBracket);
+            if(read!=null){read.outsideOwned(root,leaf,display);census=census.withRetainedForeign(read);scoped=scoped.withRetainedForeign(read);}
+        }
         if(!scopeOnly){
             boolean leafLive=leaf!=null&&live.allIds.contains(leaf.id);
             if(leafLive){
@@ -150,8 +160,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
                 &&target.component.equals(row.base)&&target.component.equals(row.activity)
                 &&"18000000".equals(row.flags)&&"[]".equals(row.activityRecords)
                 &&!row.visible&&!row.hasTask,"DORMANT_RECENT_FULL_CURRENT_IDENTITY");
-        need(row.affinity.startsWith(target.fullUid+":")
-                &&row.affinity.substring(String.valueOf(target.fullUid).length()+1).matches("[A-Za-z0-9_.$]+")
+        need(ProfileTaskAffinity.dormant(live.launchAffinity(target),target,row.base,row.affinity)
                 &&row.affinity.equals(one("^    affinity=([^\\r\\n]+)$",row.rawBody))
                 &&"1".equals(one("^    autoRemoveRecents=(?:true|false) isPersistable=(?:true|false) activityType=([0-9]+)$",row.rawBody))
                 &&"false".equals(one("^    hasChildPipActivity=(true|false)$",row.rawBody))
@@ -170,7 +179,12 @@ final class PublicDormantRecentRead implements AutoCloseable {
         for(PublicOwnGroupPhysicalFence.RecentRecord row:census.records.values())if(selects(row)){
             if(scopeOnly&&live.allIds.contains(row.task)){requireScopeLiveRow(row);}
             else if(pair!=null&&row.task==pair.leaf.id){
-                PublicOwnGroupPhysicalFence.requireCurrentOwnedRecent(row,pair);
+                try{PublicOwnGroupPhysicalFence.requireCurrentOwnedRecent(row,pair);}
+                catch(IllegalArgumentException refused){
+                    try{OwnedRecentRejectionDiagnostic.bindCensus(refused,census,started,deadline,clock.getAsLong());}
+                    catch(Throwable diagnosticUnavailable){/* Preserve the original guard failure. */}
+                    throw refused;
+                }
             }else requireDormant(row);
         }
         for(Map.Entry<Integer,String> h:census.hiddenLabels.entrySet())if(!census.records.containsKey(h.getKey())){
@@ -178,11 +192,17 @@ final class PublicDormantRecentRead implements AutoCloseable {
             need(m.find(),"DORMANT_RECENT_HIDDEN_USER_UNKNOWN");String uidText=m.group(1);
             need(!m.find()&&uidText.length()<=10,"DORMANT_RECENT_HIDDEN_UID_AMBIGUOUS");
             long uid=Long.parseLong(uidText);
-            need(uid<=Integer.MAX_VALUE&&uid/100000!=target.profile.userId&&uid!=target.fullUid,
+            need(uid<=Integer.MAX_VALUE&&uid!=target.fullUid&&(uid/100000!=target.profile.userId
+                    ||census.retainedForeign!=null&&census.retainedForeign.hidden(h.getKey(),h.getValue())),
                     "DORMANT_RECENT_UNRESOLVED_PROFILE_LABEL");
         }
     }
-    PublicOwnGroupPhysicalFence.RecentCensus claim(String currentRaw,ProfileTarget currentTarget,
+    private PublicOwnGroupPhysicalFence.RecentCensus parseRetainedBracket(String raw)throws Exception{
+        requireFresh();try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
+            return PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,this);
+        }
+    }
+    PublicOwnGroupPhysicalFence.RecentCensus claim(String currentRaw,ProfileInstallation currentTarget,
             ProfileTaskPolicy.Snapshot currentLive)throws Exception{
         requireFresh();
         need(!scopeOnly&&!claimed&&census!=null&&raw==currentRaw&&target.same(currentTarget)&&live==currentLive,
@@ -196,6 +216,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
     ProfileTaskPolicy.Snapshot scopedLive(){requireFresh();need(scoped!=null,"DORMANT_RECENT_UNFINISHED");return scoped;}
     void requirePhysicalHistoryAbsent(java.util.Set<Integer> attached){
         requireFresh();need(claimed&&!scopeOnly&&attached!=null,"DORMANT_RECENT_PHYSICAL_READ_UNBOUND");
+        census.requireHistoryCandidatesDetached(attached);
         for(int id:dormant.keySet())need(!attached.contains(id),"DORMANT_RECENT_ATTACHED_IN_PHYSICAL_READ");
     }
     boolean classifies(PublicOwnGroupPhysicalFence.RecentRecord row){

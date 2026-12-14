@@ -1,5 +1,5 @@
 /* Included after the worker JSON helpers and the closed model profile table.
- * Only Orvena changes requested sampling. The SDK 0.12.0 explicit-field defaults
+ * Only Orvena changes requested sampling. The SDK 0.12.1 explicit-field defaults
  * remain untouched: top_k=40/min_p=.05 are explicit SDK-compatible conditions,
  * not additional values asserted to be in the model's generation_config.json.
  */

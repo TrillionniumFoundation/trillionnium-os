@@ -1,6 +1,6 @@
 """Closed model artifact allowlist; no device access or model download."""
 DEFAULT_PROFILE = "lfm3-1.7b-qad-q4_0"
-LLAMA_COMMIT = "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30"
+LLAMA_COMMIT = "56354d960f6da37d0de1d52f3cc5254b24298423"
 # Separate runtime contract. Legacy GenieX acceptance must not classify this
 # streamed expert bundle as a single GGUF or consume its receipts as warm SDK
 # requests. Mobi047 has its own collector and native worker namespace.

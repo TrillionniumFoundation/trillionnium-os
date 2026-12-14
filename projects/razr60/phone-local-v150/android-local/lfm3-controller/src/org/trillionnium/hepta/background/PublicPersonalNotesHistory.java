@@ -57,6 +57,44 @@ public final class PublicPersonalNotesHistory {
     }
     private static String optional(String regex,String text){Matcher m=Pattern.compile(regex,Pattern.MULTILINE).matcher(text);
         if(!m.find())return "";String value=m.group(1);need(!m.find(),"PUBLIC_HISTORY_DUPLICATE_AFFINITY");return value;}
+    /** A structural binding to one complete recorded sample. It is not a
+     * current-phone observation by itself and grants no input or task authority. */
+    static final class SampleContext {
+        private final PublicPersonalNotesAbsenceRecovery.Request request;
+        private final Set<Integer> attached,displays;
+        private SampleContext(JSONObject live,JSONObject display,PublicPersonalNotesAbsenceRecovery.Request request)throws Exception{
+            need(request!=null,"NOTES_HISTORY_SAMPLE_REQUEST_MISSING");
+            // Copy first: the typed binding never retains mutable caller JSON.
+            JSONObject l=PublicPersonalNotesAbsenceRecovery.object(live.toString().getBytes(StandardCharsets.UTF_8));
+            JSONObject d=PublicPersonalNotesAbsenceRecovery.object(display.toString().getBytes(StandardCharsets.UTF_8));
+            PublicPersonalNotesAbsenceRecovery.requireLive(l,request);
+            PublicPersonalNotesAbsenceRecovery.requireDisplays(d,request);
+            Set<Integer> tasks=new LinkedHashSet<Integer>(),ids=new LinkedHashSet<Integer>();
+            JSONArray roots=l.getJSONArray("roots"),leaves=l.getJSONArray("leaves"),rows=d.getJSONArray("rows");
+            for(int i=0;i<roots.length();i++)tasks.add(roots.getJSONObject(i).getInt("id"));
+            for(int i=0;i<leaves.length();i++){
+                JSONObject leaf=leaves.getJSONObject(i);tasks.add(leaf.getInt("id"));tasks.add(leaf.getInt("parent"));
+            }
+            for(int i=0;i<rows.length();i++)ids.add(rows.getJSONObject(i).getInt("id"));
+            this.request=request;attached=Collections.unmodifiableSet(tasks);displays=Collections.unmodifiableSet(ids);
+        }
+        private void requireDetached(PublicOwnGroupPhysicalFence.RecentCensus census,
+                PublicPersonalNotesAbsenceRecovery.Request request){
+            need(this.request==request,"NOTES_HISTORY_SAMPLE_REQUEST_MISMATCH");
+            census.requireHistoryCandidatesDetached(attached);
+            for(int id:census.historyCandidateIds()){
+                PublicOwnGroupPhysicalFence.RecentRecord row=census.records.get(id);
+                need(row!=null&&row.task==id&&row.display>1&&!displays.contains(row.display),
+                        "NOTES_HISTORY_CANDIDATE_DISPLAY_PRESENT_OR_UNKNOWN");
+            }
+        }
+    }
+    static SampleContext sampleContext(JSONObject live,JSONObject displays,
+            PublicPersonalNotesAbsenceRecovery.Request request)throws Exception{
+        need(live!=null&&displays!=null,"NOTES_HISTORY_SAMPLE_CONTEXT_MISSING");
+        return new SampleContext(live,displays,request);
+    }
+
     private static final class VisibleRow {
         final int id;final String stable;
         VisibleRow(int id,String stable){this.id=id;this.stable=stable;}
@@ -67,11 +105,17 @@ public final class PublicPersonalNotesHistory {
         private final PublicOwnGroupPhysicalFence.RecentCensus census;
         private final Map<Integer,Row> rows;private final List<VisibleRow> visible;
         private final Map<Integer,String> tokens;
-        private Snapshot(String raw,PublicPersonalNotesAbsenceRecovery.Request request)throws Exception{
+        private Snapshot(String raw,PublicPersonalNotesAbsenceRecovery.Request request)throws Exception{this(raw,request,null);}
+        private Snapshot(String raw,PublicPersonalNotesAbsenceRecovery.Request request,SampleContext context)throws Exception{
             need(request!=null,"NOTES_HISTORY_REQUEST_MISSING");this.request=request;
             byte[] bytes=raw==null?null:raw.getBytes(StandardCharsets.UTF_8);
             need(bytes!=null&&bytes.length>0&&bytes.length<=BackgroundOwnedSingleTask.MAX_DUMP_BYTES,"PUBLIC_HISTORY_RAW_BOUND");
-            this.raw=raw;census=PublicOwnGroupPhysicalFence.inspectRecents(raw);
+            this.raw=raw;
+            if(context==null)census=PublicOwnGroupPhysicalFence.inspectRecents(raw);
+            else{
+                census=PublicOwnGroupPhysicalFence.inspectHistoryCandidates(raw);
+                context.requireDetached(census,request);
+            }
             int begin=raw.indexOf(INTERNAL),end=raw.indexOf(VISIBLE);boolean omitted=end<0;
             need(begin>=0&&begin==raw.lastIndexOf(INTERNAL)&&(omitted||(end>begin&&end==raw.lastIndexOf(VISIBLE))),"PUBLIC_HISTORY_SECTIONS");
             if(omitted)end=raw.length();
@@ -153,6 +197,17 @@ public final class PublicPersonalNotesHistory {
     }
     public static Snapshot absence(String raw,PublicPersonalNotesAbsenceRecovery.Request request)throws Exception{
         return new Snapshot(raw,request);
+    }
+    static Snapshot absence(String raw,PublicPersonalNotesAbsenceRecovery.Request request,SampleContext context)throws Exception{
+        need(context!=null,"NOTES_HISTORY_SAMPLE_CONTEXT_MISSING");return new Snapshot(raw,request,context);
+    }
+    static void requireSameEvidence(JSONObject first,JSONObject last,PublicPersonalNotesAbsenceRecovery.Request request,long ageBudget,
+            SampleContext firstContext,SampleContext lastContext)throws Exception{
+        need(first!=null&&last!=null,"NOTES_HISTORY_EVIDENCE_MISSING");
+        Snapshot a=absence(first.getString("raw_text"),request,firstContext),b=absence(last.getString("raw_text"),request,lastContext);
+        need(PublicProfileAbsenceRecovery.same(first,new JSONObject(a.evidence()))
+                &&PublicProfileAbsenceRecovery.same(last,new JSONObject(b.evidence())),"NOTES_HISTORY_EVIDENCE_DIFFERS");
+        a.requireSameForeign(b,ageBudget);
     }
     public static void requireSameEvidence(JSONObject first,JSONObject last,PublicPersonalNotesAbsenceRecovery.Request request,long ageBudget)throws Exception{
         need(first!=null&&last!=null,"NOTES_HISTORY_EVIDENCE_MISSING");

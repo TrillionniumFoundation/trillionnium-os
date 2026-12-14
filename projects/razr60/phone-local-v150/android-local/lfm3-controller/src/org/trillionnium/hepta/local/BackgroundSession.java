@@ -14,6 +14,8 @@ import org.trillionnium.hepta.background.BrokerProtocol;
 import org.trillionnium.hepta.background.PublicOwnGroupPolicy;
 import org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;
 import org.trillionnium.hepta.background.ProfileTarget;
+import org.trillionnium.hepta.background.ProfileInstallation;
+import org.trillionnium.hepta.background.ExplicitProfileTarget;
 import org.trillionnium.hepta.background.ProfilePrelaunchRecovery;
 import org.trillionnium.hepta.background.ProfilePostlaunchRecovery;
 import org.trillionnium.hepta.background.WindowOwnership;
@@ -218,6 +220,9 @@ final class BackgroundSession {
     private final PublicOwnGroupPolicy.LiveLease publicScopeLease;
     private final RetainedProfileCleanupClient.Bootstrap retainedCleanup;
     private volatile PublicOwnGroupPolicy.Readback publicScopeReadback;
+    // BEGIN 195 PUBLICATION POLICY REFRESH
+    private volatile String observationPublicationPolicyTrace;
+    // END 195 PUBLICATION POLICY REFRESH
     private volatile String state="INITIAL";
     private volatile int displayId=-1;
     private volatile boolean retired,spawnAttempted,bootstrapDispatched,cleanupConfirmed;
@@ -655,11 +660,22 @@ final class BackgroundSession {
     /** Admission for read-only verification. An old live broker or retained
      * controller process still prevents acceptance of the new absence receipt. */
     synchronized boolean publicProfileBusinessRecoveryEligible(){
-        return publicProfileRecoveryEligible()||publicOwnGroupScope!=null&&profileTarget()!=null&&profileTarget().profile.userId==10
+        return releasedUndispatchedRecoveryEligible()||publicProfileRecoveryEligible()||publicOwnGroupScope!=null&&profileTarget()!=null&&profileTarget().profile.userId==10
                 &&retired&&profileLaunchAttempted&&bootstrapDispatched&&displayId>1&&businessCleanupFailureState()
                 &&(brokerProcess==null||!brokerProcess.isAlive())
                 &&(!brokerExitObserved&&brokerExitCode==null||brokerExitObserved&&brokerExitCode!=null
                 &&brokerExitCode.intValue()>0&&brokerExitCode.intValue()<=255);
+    }
+    /** Admission only: the complete immutable Request and two current absence
+     * censuses are still required. The reply alone never clears the old journal. */
+    private boolean releasedUndispatchedRecoveryEligible(){
+        if(publicOwnGroupScope==null||profileTarget()==null||!retired||!spawnAttempted||!profileLaunchAttempted
+                ||bootstrapDispatched||permissionPreparing||displayId<=1||!"CLEANUP_UNKNOWN".equals(state)
+                ||!brokerExitObserved||!Integer.valueOf(0).equals(brokerExitCode)
+                ||brokerProcess!=null&&brokerProcess.isAlive()||lastResponse==null)return false;
+        try{org.trillionnium.hepta.background.ReleasedUndispatchedProfileOrigin.requireClosedResponse(lastResponse,
+                profileTarget(),generation,displayId,displayName,expiresElapsed,publicOwnGroupScope.sha256);return true;}
+        catch(Exception refused){return false;}
     }
     /** Cleanup-only admission for the original live broker. Final acceptance still
      * requires the independent absence receipt and actual broker termination. */
@@ -806,6 +822,10 @@ final class BackgroundSession {
                 .put("app_display_readback",appDisplayReadback==null?JSONObject.NULL:new JSONObject(appDisplayReadback.toString()))
                 .put("last_broker_response",lastResponse==null?JSONObject.NULL:new JSONObject(lastResponse.toString()));
             if(personalNotesCleanupEvidence!=null)value.put("personal_notes_cleanup",new JSONObject(personalNotesCleanupEvidence.toString()));
+            // BEGIN 195 PUBLICATION POLICY REFRESH
+            String policyTrace=observationPublicationPolicyTrace;
+            if(policyTrace!=null)value.put("observation_publication_policy_readback",new JSONObject(policyTrace));
+            // END 195 PUBLICATION POLICY REFRESH
             CalendarDateRpcTrace calendarTrace=calendarDateRpcTrace;
             if(calendarTrace!=null)value.put("calendar_date_client_transport",calendarTrace.evidence());
             // Keep the exact existing Selection observation/wire schema. New
@@ -912,7 +932,7 @@ final class BackgroundSession {
                 ||!HeptaAccessibilityService.sha(source.wire().getBytes(StandardCharsets.UTF_8)).equals(proof.getString("locator_sha256"))||strictInt(proof,"owner_uid")!=source.uid
                 ||strictInt(proof,"owner_pid")!=source.pid||strictInt(proof,"task_id")!=source.task
                 ||strictInt(proof,"display_id")!=source.display||strictInt(proof,"owned_display_id")!=displayId
-                ||!org.trillionnium.hepta.background.PublicPermissionControllerUi.COMPONENT.equals(proof.getString("component"))
+                ||!source.component.equals(proof.getString("component"))
                 ||!Boolean.TRUE.equals(proof.get("actual_task_token_retained"))
                 ||!Boolean.TRUE.equals(proof.get("observation_valid"))
                 ||!Boolean.FALSE.equals(proof.get("serialized_locator_grants_authority"))
@@ -936,20 +956,25 @@ final class BackgroundSession {
         return fixedIntent(target,payload,attemptId,cancellation,Long.MAX_VALUE);
     }
     JSONObject fixedIntent(org.trillionnium.hepta.background.FixedIntentTarget target,String payload,String attemptId,HeptaAccessibilityService.Cancellation cancellation,long actionDeadline)throws Exception{
+        return fixedIntent(target,payload,null,attemptId,cancellation,actionDeadline);
+    }
+    JSONObject fixedIntent(org.trillionnium.hepta.background.FixedIntentTarget target,String payload,String notesTitle,String attemptId,HeptaAccessibilityService.Cancellation cancellation,long actionDeadline)throws Exception{
         if(profileTarget()!=null)throw new IllegalStateException("profile mode does not grant fixed-intent tools");
         if(target==null||!org.trillionnium.hepta.background.FixedIntentTools.isTool(target.action))throw new IllegalArgumentException("fixed background tool required");
         org.trillionnium.hepta.background.FixedIntentTools.forAction(target.action).validatePayload(payload);
+        org.trillionnium.hepta.background.FixedIntentTools.validateNotesTitle(target.action,notesTitle);
         if(attemptId==null||!attemptId.matches("[0-9a-f]{64}"))throw new IllegalArgumentException("durable attempt binding required");
         requireActive();if(cancellation.isCancelled())throw new IllegalStateException("任务已停止");
         if(!allows(target.packageName))throw new IllegalArgumentException("固定工具目标不在后台范围");
         long deadline=boundedActionDeadline(actionDeadline,4000);
         JSONObject request=request(target.action,target.packageName,deadline)
                 .put("target_uid",target.uid).put("payload",payload).put("attempt_id",attemptId);
+        if(notesTitle!=null)request.put("notes_title",notesTitle);
         JSONObject response=exchangeForSession(request,4500,cancellation);
         accept(response,true);requireActive();
         if(!target.action.equals(response.getString("operation"))||!response.getBoolean("dispatched"))throw new IOException("固定工具回执未确认派发");
         JSONObject proof=response.getJSONObject("fixed_intent"),installed=proof.getJSONObject("target");
-        if(!"hepta.background-fixed-intent.v1".equals(proof.getString("schema"))||!request.getString("request_id").equals(proof.getString("request_id"))
+        if(!(notesTitle==null?"hepta.background-fixed-intent.v1":org.trillionnium.hepta.background.FixedIntentTools.NAMED_BACKGROUND_SCHEMA).equals(proof.getString("schema"))||!request.getString("request_id").equals(proof.getString("request_id"))
                 ||!generation.equals(proof.getString("generation"))||displayId()!=strictInt(proof,"display_id")
                 ||!target.action.equals(proof.getString("action"))||!attemptId.equals(proof.getString("attempt_id"))
                 ||!org.trillionnium.hepta.background.FixedIntentTarget.payloadSha256(payload).equals(proof.getString("payload_sha256"))
@@ -961,10 +986,19 @@ final class BackgroundSession {
                 ||!installed.getBoolean("declared_intent_filter_matched")||!installed.getBoolean("ordinary_caller_permission_checked")
                 ||strictInt(proof,"ordinary_caller_uid")!=android.os.Process.myUid()||!proof.getBoolean("attempt_consumed"))
             throw new IOException("固定工具回执与本次动作/目标不匹配");
+        requireFixedNotesTitleReceipt(proof,notesTitle);
         String mime=org.trillionnium.hepta.background.FixedIntentTools.forAction(target.action).mimeType;
         if(!(mime==null?JSONObject.NULL.equals(proof.get("resolved_type")):mime.equals(proof.get("resolved_type"))))
             throw new IOException("固定工具回执 MIME 不匹配");
         return response;
+    }
+    private static void requireFixedNotesTitleReceipt(JSONObject proof,String title)throws Exception{
+        if(title==null){
+            if(proof.has("notes_title_sha256")||proof.has("notes_title_extra_name"))
+                throw new IOException("UNREQUESTED_NOTES_TITLE_RECEIPT");
+        }else if(!org.trillionnium.hepta.background.FixedIntentTools.NOTES_TITLE_EXTRA.equals(proof.get("notes_title_extra_name"))
+                ||!org.trillionnium.hepta.background.FixedIntentTarget.payloadSha256(title).equals(proof.get("notes_title_sha256")))
+            throw new IOException("NOTES_TITLE_RECEIPT_CHANGED");
     }
     org.trillionnium.hepta.background.ProfileNotesTarget inspectProfileNotes()throws Exception{
         org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(profileTarget());
@@ -981,10 +1015,15 @@ final class BackgroundSession {
     /** Requires the actual fresh proof obtained by ActionWork immediately before its effect. */
     JSONObject managedNotesIntent(org.trillionnium.hepta.background.FixedIntentTarget target,String payload,String attemptId,
             WindowOwnership current,HeptaAccessibilityService.Cancellation cancel,long actionDeadline)throws Exception{
+        return managedNotesIntent(target,payload,null,attemptId,current,cancel,actionDeadline);
+    }
+    JSONObject managedNotesIntent(org.trillionnium.hepta.background.FixedIntentTarget target,String payload,String notesTitle,String attemptId,
+            WindowOwnership current,HeptaAccessibilityService.Cancellation cancel,long actionDeadline)throws Exception{
         if(target==null||target.profileNotes==null||!target.profileNotes.target.same(profileTarget())||publicOwnGroupScope==null
                 ||!"notes.create".equals(target.action)||attemptId==null||!attemptId.matches("[0-9a-f]{64}"))
             throw new IOException("PROFILE_NOTES_TYPED_ATTEMPT_REQUIRED");
         org.trillionnium.hepta.background.FixedIntentTools.forAction("notes.create").validatePayload(payload);
+        org.trillionnium.hepta.background.FixedIntentTools.validateNotesTitle("notes.create",notesTitle);
         if(current==null)throw new IOException("PROFILE_NOTES_FRESH_OWNED_WINDOW_REQUIRED");
         requireProfileWindow(current,current.windowId,current.taskId,SystemClock.elapsedRealtime());
         if(cancel==null||cancel.isCancelled())throw new IOException("PROFILE_NOTES_ATTEMPT_RETIRED");
@@ -992,18 +1031,20 @@ final class BackgroundSession {
         JSONObject request=request("profile_notes_create",target.packageName,deadline)
                 .put("window_id",current.windowId).put("task_id",current.taskId).put("target_uid",target.uid)
                 .put("payload",payload).put("attempt_id",attemptId).put("notes_component_sha256",target.profileNotes.sha256);
+        if(notesTitle!=null)request.put("notes_title",notesTitle);
         JSONObject response=exchangeForSession(request,4500,cancel);accept(response,true);requireActive();
         if(!response.getBoolean("dispatched")||!"profile_notes_create".equals(response.getString("operation")))
             throw new IOException("PROFILE_NOTES_DISPATCH_NOT_CONFIRMED");
         JSONObject proof=response.getJSONObject("fixed_intent"),actual=proof.getJSONObject("target"),same=proof.getJSONObject("same_leaf");
         WindowOwnership before=WindowOwnership.fromWire(proof.getString("owned_window_before_wire"),profileTarget());
         if(!NativeAppEvidence.sameProfileOwner(current,before)||before.windowId!=current.windowId
-                ||!"hepta.profile-notes-fixed-intent.v1".equals(proof.getString("schema"))
+                ||!(notesTitle==null?"hepta.profile-notes-fixed-intent.v1":org.trillionnium.hepta.background.FixedIntentTools.NAMED_PROFILE_SCHEMA).equals(proof.getString("schema"))
                 ||!request.getString("request_id").equals(proof.getString("request_id"))||!generation.equals(proof.getString("generation"))
                 ||strictInt(proof,"display_id")!=displayId||!"notes.create".equals(proof.getString("action"))
                 ||!attemptId.equals(proof.getString("attempt_id"))||!org.trillionnium.hepta.background.FixedIntentTarget.payloadSha256(payload).equals(proof.getString("payload_sha256"))
                 ||!"text/plain".equals(proof.getString("resolved_type"))||!Boolean.TRUE.equals(proof.get("attempt_consumed"))
                 ||!Boolean.FALSE.equals(proof.get("saved_note_verified")))throw new IOException("PROFILE_NOTES_ORIGINAL_ATTEMPT_CHANGED");
+        requireFixedNotesTitleReceipt(proof,notesTitle);
         requireProfileFields(actual,"source","action","package","component","target_uid","app_label","exported","activity_enabled",
                 "application_enabled","declared_intent_filter_matched","required_permission","ordinary_caller_permission_checked","profile_notes_component","privileged_target_user_readback");
         if(!"installed_target_user_package_manager".equals(actual.getString("source"))||!"notes.create".equals(actual.getString("action"))
@@ -1076,6 +1117,81 @@ final class BackgroundSession {
         try{refreshPublicPolicy(cancel,originalDeadline,true);requireActive();}
         catch(Exception unavailable){retirePublicScope();throw new IllegalStateException("派发前后台显示策略不可验证",unavailable);}
     }
+    // BEGIN 195 PUBLICATION POLICY REFRESH
+    /** One actual authenticated read on the existing worker. This does not
+     * renew the lease, change image provenance or authorize publication. */
+    void refreshPolicyForObservationPublication(String observationRequestId,
+            HeptaAccessibilityService.Cancellation cancel,long originalDeadline){
+        if(publicOwnGroupScope==null)return;
+        final long began=SystemClock.elapsedRealtime();
+        final PublicOwnGroupPolicy.Readback before=publicScopeReadback;
+        String outcome="refused",failureClass=null;
+        try{
+            if(android.os.Looper.myLooper()==android.os.Looper.getMainLooper())
+                throw new IllegalStateException("PUBLIC_SCOPE_PUBLICATION_WORKER_REQUIRED");
+            if(observationRequestId==null||!observationRequestId.matches("[0-9a-f]{32}")||cancel==null
+                    ||cancel.isCancelled()||began>=originalDeadline||originalDeadline>expiresElapsed)
+                throw new IllegalStateException("PUBLIC_SCOPE_PUBLICATION_REQUEST_RETIRED");
+            requireNoPositiveAppCredential();
+            synchronized(publicScopeIo){
+                // The existing root-peer registration, same-lifetime identity,
+                // request replay and public Display cross-checks are unchanged.
+                refreshPublicPolicy(cancel,originalDeadline,true);
+                long now=SystemClock.elapsedRealtime();
+                PublicOwnGroupPolicy.Readback current=publicScopeReadback;
+                if(cancel.isCancelled()||now>=originalDeadline||retired||!"ACTIVE".equals(state)
+                        ||current==null||current==before||current.observedStartedElapsedMs<began)
+                    throw new IllegalStateException("PUBLIC_SCOPE_PUBLICATION_REQUEST_CHANGED");
+                // Unlike requireActive(), this edge cannot schedule a second,
+                // less tightly bounded refresh. It consumes this actual reply.
+                appDisplayReadback=readAppDisplay(lastResponse,displayId);
+                if(cancel.isCancelled()||SystemClock.elapsedRealtime()>=originalDeadline
+                        ||retired||!"ACTIVE".equals(state))
+                    throw new IllegalStateException("PUBLIC_SCOPE_PUBLICATION_REQUEST_CHANGED");
+            }
+            outcome="authenticated_readback_refreshed";
+        }catch(Exception unavailable){
+            failureClass=unavailable.getClass().getName();
+            retirePublicScope();
+            throw new IllegalStateException("观察发布前后台显示策略不可验证："+HeptaAccessibilityService.message(unavailable),unavailable);
+        }finally{
+            recordObservationPublicationPolicy(observationRequestId,originalDeadline,began,
+                    before,publicScopeReadback,outcome,failureClass);
+        }
+    }
+    /** One bounded, pure-value diagnostic survives ordinary cleanup. Neither
+     * the copied proof facts nor this JSON is read by any admission path. */
+    private void recordObservationPublicationPolicy(String observationRequestId,long deadline,long began,
+            PublicOwnGroupPolicy.Readback before,PublicOwnGroupPolicy.Readback after,String outcome,String failureClass){
+        try{
+            long ended=SystemClock.elapsedRealtime();
+            JSONObject value=new JSONObject().put("schema","hepta.observation-publication-policy-readback.v1")
+                    .put("observation_request_id",observationRequestId).put("task_id",taskId)
+                    .put("owner_sha256",ownerSha256).put("generation",generation).put("display_id",displayId)
+                    .put("scope_sha256",publicOwnGroupScope.sha256).put("boot_count",bootCount)
+                    .put("original_deadline_elapsed_ms",deadline).put("lease_expires_elapsed_ms",expiresElapsed)
+                    .put("worker_started_elapsed_ms",began).put("worker_completed_elapsed_ms",ended)
+                    .put("outcome",outcome).put("failure_class",failureClass==null?JSONObject.NULL:failureClass)
+                    .put("before_readback",publicationPolicyFacts(before,began))
+                    .put("after_readback",publicationPolicyFacts(after,ended))
+                    .put("maximum_proof_age_ms",PublicOwnGroupPolicy.MAX_PROOF_AGE_MS)
+                    .put("actual_display_policy_rpc_required",true).put("grants_publication",false)
+                    .put("grants_action_authority",false).put("changes_deadline",false);
+            String raw=value.toString();
+            if(raw.getBytes(StandardCharsets.UTF_8).length<=4096)observationPublicationPolicyTrace=raw;
+            else observationPublicationPolicyTrace=null;
+        }catch(Exception ignored){observationPublicationPolicyTrace=null;}
+    }
+    private static Object publicationPolicyFacts(PublicOwnGroupPolicy.Readback proof,long now)throws Exception{
+        if(proof==null)return JSONObject.NULL;
+        return new JSONObject().put("request_id",proof.requestId).put("readback_sha256",proof.sha256)
+                .put("scope_sha256",proof.scopeSha256).put("display_id",proof.display.displayId)
+                .put("observed_started_elapsed_ms",proof.observedStartedElapsedMs)
+                .put("observed_ended_elapsed_ms",proof.observedEndedElapsedMs)
+                .put("observed_at_elapsed_ms",now).put("age_from_read_start_ms",now-proof.observedStartedElapsedMs)
+                .put("serialization_grants_authority",false);
+    }
+    // END 195 PUBLICATION POLICY REFRESH
     private void refreshPublicPolicy(HeptaAccessibilityService.Cancellation cancellation,long originalDeadline,boolean force)throws Exception{
         synchronized(publicScopeIo){
             if(retired||!"ACTIVE".equals(state)||displayId<=1)throw new IOException("PUBLIC_SCOPE_RETIRED");
@@ -1340,7 +1456,7 @@ final class BackgroundSession {
         }
     }
 
-    private static final class ConnectionUnavailable extends IOException {
+    static final class ConnectionUnavailable extends IOException {
         private static final long serialVersionUID=1L;
         ConnectionUnavailable(IOException cause){super("后台 socket 尚不可连接",cause);}
     }
@@ -1377,14 +1493,29 @@ final class BackgroundSession {
             HeptaAccessibilityService.Cancellation cancellation)throws Exception{
         return exchangeWithPeer(name,generation,request,timeout,cancellation).response;
     }
-    private static final class RootRpcReply {
+    static final class RootRpcReply {
         final JSONObject response;final int peerUid;final long began;
         private RootRpcReply(JSONObject response,int peerUid,long began){this.response=response;this.peerUid=peerUid;this.began=began;}
     }
-    private static RootRpcReply exchangeWithPeer(String name,String generation,JSONObject request,int timeout,
+    static RootRpcReply exchangeWithPeer(String name,String generation,JSONObject request,int timeout,
             HeptaAccessibilityService.Cancellation cancellation)throws Exception{
+        if(request.getInt("version")==org.trillionnium.hepta.background.GeneralAppBackRequest.VERSION)
+            throw new IOException("General Back needs its original selected-App transport binding");
+        return exchangeTypedWithPeer(name,generation,request,timeout,cancellation,null);
+    }
+    static RootRpcReply exchangeGeneralBackWithPeer(String name,String generation,JSONObject request,int timeout,
+            HeptaAccessibilityService.Cancellation cancellation,org.trillionnium.hepta.background.GeneralAppTarget choice)throws Exception{
+        BrokerProtocol.Request parsed=BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
+        if(choice==null||parsed.generalBack==null||!choice.installation.sha256.equals(parsed.profileTargetSha256)
+                ||!choice.installation.packageName.equals(parsed.packageName))
+            throw new IOException("General Back selected-App request differs");
+        return exchangeTypedWithPeer(name,generation,request,timeout,cancellation,choice);
+    }
+    private static RootRpcReply exchangeTypedWithPeer(String name,String generation,JSONObject request,int timeout,
+            HeptaAccessibilityService.Cancellation cancellation,org.trillionnium.hepta.background.GeneralAppTarget general)throws Exception{
         long began=SystemClock.elapsedRealtime();
-        boolean publicScope=BrokerProtocol.isPublicOwnGroupVersion(request.getInt("version"));
+        boolean publicScope=general!=null||BrokerProtocol.isPublicOwnGroupVersion(request.getInt("version"));
+        int responseVersion=general==null?request.getInt("version"):general.protocolVersion();
         byte[] bytes=request.toString().getBytes(StandardCharsets.UTF_8);
         if(bytes.length<1||bytes.length>REQUEST_LIMIT)throw new IOException("后台请求长度越界");
         try(LocalSocket socket=new LocalSocket()){
@@ -1411,15 +1542,28 @@ final class BackgroundSession {
             JSONTokener parser=new JSONTokener(decoded);Object value=parser.nextValue();
             if(!(value instanceof JSONObject)||parser.nextClean()!=0)throw new IOException("后台响应不是单个 JSON 对象");
             JSONObject result=(JSONObject)value;
-            if(result.getInt("version")!=request.getInt("version")||!request.getString("request_id").equals(result.getString("request_id"))
+            if(result.getInt("version")!=responseVersion||!request.getString("request_id").equals(result.getString("request_id"))
                     ||!generation.equals(result.getString("generation")))throw new IOException("后台响应请求/会话标识不匹配");
             if(BrokerProtocol.isProfileVersion(request.getInt("version"))
                     &&(!request.getString("op").equals(result.getString("operation"))
-                       ||!request.getString("target_sha256").equals(ProfileTarget.fromWire(result.getString("profile_target_wire")).sha256)))
+                       ||!request.getString("target_sha256").equals((request.getInt("version")==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION
+                               ?ExplicitProfileTarget.fromWire(result.getString("profile_target_wire"))
+                               :ProfileTarget.fromWire(result.getString("profile_target_wire"))).sha256)))
                 throw new IOException("profile response scope or operation differs");
             if(publicScope&&(!request.getString("op").equals(result.getString("operation"))
                     ||!request.getString("display_scope_sha256").equals(result.getString("display_scope_sha256"))))
                 throw new IOException("PUBLIC_SCOPE_RESPONSE_IDENTITY_CHANGED");
+            if(general!=null){
+                org.trillionnium.hepta.background.ProfileInstallation actual=general.known()
+                        ?ProfileTarget.fromWire(result.getString("profile_target_wire")):ExplicitProfileTarget.fromWire(result.getString("profile_target_wire"));
+                if(!general.installation.same(actual)||!org.trillionnium.hepta.background.GeneralAppBackRequest.OP.equals(result.getString("operation")))
+                    throw new IOException("General Back response target or operation differs");
+                JSONObject inputProof=result.getJSONObject("general_app_back_input");
+                if(inputProof.getInt("input_protocol_version")!=org.trillionnium.hepta.background.GeneralAppBackRequest.VERSION
+                        ||!request.getString("request_id").equals(inputProof.getString("request_id"))
+                        ||!request.getString("attempt_id").equals(inputProof.getString("attempt_id")))
+                    throw new IOException("General Back response lacks its original input-domain receipt");
+            }
             String state=result.getString("state");
             if(!java.util.Arrays.asList("INITIAL","ACTIVE","CLOSING","RELEASED","CLEANUP_UNKNOWN").contains(state))throw new IOException("后台响应状态未知");
             result.getBoolean("ok");result.getInt("display_id");
@@ -1557,6 +1701,12 @@ final class BackgroundSession {
     /** Optional producer diagnostics only. The original cleanup, scope, task and
      * history fields below remain the authority for consuming a terminal reply. */
     static JSONObject profileCleanupFieldView(JSONObject proof,boolean publicCleanup)throws Exception{
+        if(org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.isNormal(proof)){
+            if(!publicCleanup)throw new IOException("owned detached Recent cleanup outside public profile");
+            JSONObject common=org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.normalFieldView(proof);
+            return profileCleanupFieldView(common,true);
+        }
+        org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.normalFieldView(proof);
         if(proof.has("returned_leaf_retirement_read")){
             if(!publicCleanup)throw new IOException("profile returned-leaf cleanup diagnostic outside public scope");
             JSONObject fields=PublicProfileBusinessAbsenceRecovery.Request.returnedCleanupFieldView(proof);
@@ -1624,19 +1774,23 @@ final class BackgroundSession {
             if(strictLong(phase,key)<-1)throw new IOException("profile normal cleanup diagnostic clock differs");
         JSONObject fields=new JSONObject(proof.toString());fields.remove("normal_cleanup_phase");return fields;
     }
-    private static JSONObject checkedProfileCleanup(JSONObject response,ProfileTarget target,PublicOwnGroupPolicy.Scope publicScope,
+    static JSONObject checkedProfileCleanup(JSONObject response,ProfileInstallation target,PublicOwnGroupPolicy.Scope publicScope,
             String generation,int display,boolean launched)throws Exception{
         if(response==null||!Boolean.TRUE.equals(response.get("profile_cleanup_known"))
-                ||!target.same(ProfileTarget.fromWire(response.getString("profile_target_wire"))))
+                ||!target.same(target instanceof ExplicitProfileTarget?ExplicitProfileTarget.fromWire(response.getString("profile_target_wire"))
+                        :ProfileTarget.fromWire(response.getString("profile_target_wire"))))
             throw new IOException("profile cleanup missing actual broker scope");
         JSONObject proof=response.getJSONObject("profile_cleanup");
+        boolean detached=org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.isNormal(proof);
+        if(detached)org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.requireTarget(
+                proof.getJSONObject("owned_detached_recent_removal"),target);
         JSONObject fields=profileCleanupFieldView(proof,publicScope!=null);
         if(publicScope==null)requireProfileFields(fields,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid",
                 "cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","owned_tasks");
         else requireProfileFields(fields,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid",
                 "cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","owned_tasks",
                 "public_foreign_recent_history","recents_absence_scope");
-        if(!"hepta.profile-task-cleanup.v1".equals(proof.getString("schema"))
+        if(!"hepta.profile-task-cleanup.v1".equals(proof.getString("schema"))&&!detached
                 ||!generation.equals(proof.getString("generation"))||display!=strictInt(proof,"display_id")
                 ||!target.sha256.equals(proof.getString("target_sha256"))||target.profile.userId!=strictInt(proof,"user_id")
                 ||target.profile.serial!=strictLong(proof,"user_serial")||target.fullUid!=strictInt(proof,"full_uid"))
@@ -1646,7 +1800,20 @@ final class BackgroundSession {
         for(String key:new String[]{"foreign_tasks_present","identity_unknown"})
             if(!Boolean.FALSE.equals(proof.get(key)))throw new IOException("profile cleanup identity unknown");
         JSONArray tasks=proof.getJSONArray("owned_tasks");
-        if(tasks.length()>32||(launched&&tasks.length()==0))throw new IOException("profile owned task cleanup incomplete");
+        if(tasks.length()>32)throw new IOException("profile owned task cleanup incomplete");
+        boolean releasedUndispatched=false;
+        if(launched&&tasks.length()==0){
+            // profileLaunchAttempted is set before the prepare RPC. It does not
+            // prove that a business task was created. Admit an empty list only
+            // with the authenticated broker's complete, unambiguous NOT_STARTED
+            // close receipt; the usual history and local display-absence checks
+            // still apply. App-side bootstrapDispatched=false is not evidence.
+            if(publicScope==null)throw new IOException("profile owned task cleanup incomplete");
+            org.trillionnium.hepta.background.ReleasedUndispatchedProfileOrigin.requireClosedResponse(
+                    response,target,generation,display,"hepta-bg-"+generation,
+                    publicScope.expiresElapsedMs,publicScope.sha256);
+            releasedUndispatched=true;
+        }
         Set<Integer> ids=new java.util.HashSet<Integer>(),ownedIds=new java.util.HashSet<Integer>();Set<String> tokens=new java.util.HashSet<String>();
         for(int i=0;i<tasks.length();i++){
             JSONObject task=tasks.getJSONObject(i);
@@ -1659,18 +1826,22 @@ final class BackgroundSession {
                     ||!Boolean.TRUE.equals(task.get("recents_absent")))throw new IOException("profile leaf cleanup differs");
             ownedIds.add(id);ownedIds.add(parent);
         }
-        if(publicScope!=null)checkedPublicProfileHistory(response,proof,publicScope,target,generation,display,ownedIds);
+        if(publicScope!=null)checkedPublicProfileHistory(response,proof,publicScope,target,generation,display,ownedIds,releasedUndispatched);
         return new JSONObject(proof.toString());
     }
     /** Consume only the public broker's terminal custody projection. Serialized
      * task IDs do not become removal authority or an independent Binder census.
      * A refused business operation may still carry a confirmed RELEASED cleanup. */
     private static void checkedPublicProfileHistory(JSONObject response,JSONObject proof,PublicOwnGroupPolicy.Scope scope,
-            ProfileTarget target,String generation,int display,Set<Integer> ownedIds)throws Exception{
+            ProfileInstallation target,String generation,int display,Set<Integer> ownedIds,boolean releasedUndispatched)throws Exception{
         JSONObject history=proof.getJSONObject("public_foreign_recent_history");
         boolean preserved="hepta.public-profile-history-custody.v3".equals(history.getString("schema"));
         boolean concurrent=preserved||"hepta.public-profile-history-custody.v2".equals(history.getString("schema"));
-        String expectedScope=preserved?"owned_target_only_with_preserved_target_dormant_history"
+        // The unlaunched producer retains the original scope label while emitting
+        // v2 history. This compatibility is reachable only after its entire
+        // RELEASED/NOT_STARTED receipt passed the strict shared validator above.
+        String expectedScope=releasedUndispatched?"owned_target_only_with_foreign_history_preserved"
+                :preserved?"owned_target_only_with_preserved_target_dormant_history"
                 :concurrent?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved";
         JSONObject historyFields=history;
         if(preserved){
@@ -1681,9 +1852,10 @@ final class BackgroundSession {
                 historyFields.remove(key);
             }
         }
-        if(target.profile.userId!=10||target.profile.parentUserId!=0||!ProfileTarget.supportsPackage(target.packageName)
+        if(target.profile.userId!=10||target.profile.parentUserId!=0||!(target instanceof ProfileTarget&&ProfileTarget.supportsPackage(target.packageName)
+                    ||target instanceof ExplicitProfileTarget)
                 ||scope.targetUserId!=target.profile.userId||!scope.targetSha256.equals(target.sha256)
-                ||!scope.generation.equals(generation)||strictInt(response,"version")!=BrokerProtocol.PUBLIC_OWN_GROUP_PROFILE_VERSION
+                ||!scope.generation.equals(generation)||strictInt(response,"version")!=(target instanceof ExplicitProfileTarget?BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION:BrokerProtocol.PUBLIC_OWN_GROUP_PROFILE_VERSION)
                 ||!generation.equals(response.getString("generation"))||display!=strictInt(response,"display_id")
                 ||!"RELEASED".equals(response.getString("state"))||!scope.sha256.equals(response.getString("display_scope_sha256"))
                 ||!Boolean.TRUE.equals(response.get("public_scope_admission_retired"))
@@ -1891,6 +2063,10 @@ final class BackgroundSession {
         if(RetainedProfileCleanupClient.configured(old)){
             PublicProfileBusinessRecoveryClient.PreparedRetainedCleanup prepared=
                     PublicProfileBusinessRecoveryClient.prepareRetainedCleanup(context,original,check);
+            // A fully bound RELEASED-before-model terminal with an unobserved parent exit
+            // has no retained socket effect authority. Preserve all old records and
+            // proceed directly to the full fresh absence checker below.
+            if(!prepared.request.releasedPreparationExitUnknown&&!prepared.request.releasedWithoutBootstrapDispatch){
             RetainedProfileCleanupClient.cleanupIfConfigured(context,original,check,prepared);
             // The live App may now observe the old broker's nonzero exit. Preserve
             // the pre-effect archive and validate the resulting records afresh;
@@ -1908,6 +2084,7 @@ final class BackgroundSession {
             if(!originalFailureState.equals(next.getString("state"))||!Boolean.TRUE.equals(next.get("profile_launch_attempted")))
                 throw new IOException("独立清理不能把旧租约改写为正常释放");
             original=fresh;
+            }
         }
         PublicProfileBusinessRecoveryClient.Receipt receipt=PublicProfileBusinessRecoveryClient.collect(context,original,check);
         receipt.persist();PublicProfileBusinessRecoveryClient.LiveReceipt liveReceipt=receipt.liveReceipt();
