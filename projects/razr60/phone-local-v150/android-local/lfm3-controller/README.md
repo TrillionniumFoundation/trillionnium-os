@@ -1,28 +1,34 @@
 # Hepta source publication status
 
-The [actual unified 228 source snapshot](release-sources/228/README.md) is
-preserved as a pinned source overlay and an explicit 378-file Java input set.
-It includes the actual dependencies beyond the latest eleven patches.
-**A public 228 build recipe or APK reproducibility result is not claimed.**
+The [current source snapshot: actual 229](release-sources/current/README.md)
+preserves the exact owner production source as a pinned overlay and an
+explicit 378-file Java input set. **A public 229 builder or APK
+reproducibility result is not claimed.** The current directory carries its
+own explicit version and evidence; it does not assert the installed phone
+version or successful recovery.
 
-The module's existing src and root manifest remain on the public 226 lineage
-plus the 227 IME guard review change. Their retained-recent behavior differs
-from the actually compiled 228 path, so they are retained rather than
-silently overwritten. The release overlay has its own 228 manifest; the
-retained root manifest still declares 226. Do not mix the source sets.
-[Branch differences](release-sources/228/BRANCH-DIFFERENCES.md) and
-[source inputs](release-sources/228/SOURCE-PUBLICATION.json) define the boundary.
+The module's public src and root Manifest remain on the public 226 lineage
+plus the 227 IME guard review change. Their retained-recent implementation
+differs from the actual product. The current overlay has the actual 229
+Manifest; the root Manifest still declares 226. Do not mix the source sets.
+[Branch differences](release-sources/current/BRANCH-DIFFERENCES.md) and
+[source inputs](release-sources/current/SOURCE-PUBLICATION.json) define the
+boundary. The [previous 228 source snapshot](https://github.com/TrillionniumFoundation/trillionnium-os/tree/3ae45a314fdde4302db58ef1969815ffd9185718/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/228) remains available
+at its immutable Git commit, with its historical evidence unchanged.
 
-The sole phone lane reported one successful signed 228 installation, followed
-by one ordinary display 498 CLEAN whose UI returned
-PUBLIC_RECOVERY_CONTROLLER_DEADLINE. No new cleanup receipt, ACK or business
-completion was available. Source preservation does not make 228 phone-qualified.
+Actual 229 differs from the preserved actual 228 source in exactly three
+members: its Manifest and two recovery Java files. The owner full JAR contains
+1,710 classes from 378 sources with a Java 8 target. Separate 6/41 and 5/25
+HOST results bind that exact JAR. The signed owner APK has an explicit
+identity, but installation, recovery and business acceptance remain pending
+in this source record. No signing success or HOST result makes 229
+phone-qualified.
 
 Existing [portable IME tests](tests/retired-foreign-ime/README.md) retain their
 source-level scope. The 226 build results below refer to parent commit
 b117a4ff715b9e8ae2bd4b45a60f4deef6030e68. They qualify neither the changed
-public guard tree nor the new228 source projection. **All remaining 226 build
-statements below are historical.**
+public guard tree nor the current 229 source projection. **All remaining
+226 build statements below are historical.**
 
 # Historical Hepta 0.226.0 checkpoint
 

@@ -1,0 +1,215 @@
+{
+  "schema": "hepta.actual229.public-host-summary.v1",
+  "scope": "Sanitized source, full compiled-JAR and signed-artifact identities. No private fixture contents, raw phone records, signing material, model weights or binary payloads.",
+  "actual_evidence": {
+    "qualified_full_source_manifest": {
+      "bytes": 223860,
+      "sha256": "5318ee0c5bae93096db0618f491693a90bf96e03cc22617c7a3b948e1460cdc0"
+    },
+    "owner_build_result": {
+      "bytes": 62917,
+      "sha256": "abc4dffa93062ccdba271da821a87e6e0a5f8ecde521bbc7eed13e68f7833f97"
+    },
+    "owner_full_compiled_jar": {
+      "bytes": 5080001,
+      "sha256": "00a45d350d8da2885b3b9367830ff587c8724dd9ac89ad2b68064c76d5264373"
+    },
+    "owner_sign_result": {
+      "bytes": 17023,
+      "sha256": "275054144ad6137fbbeef7567c19f81fc67186c24610666fdac28bcb382a195b"
+    },
+    "owner_signed_apk": {
+      "bytes": 47986094,
+      "sha256": "e34ddeff19f1fb006644351447ff8413bac13af6abbf447563d19c4bdf5b8203"
+    }
+  },
+  "source_manifest_verification": {
+    "method": "byte-exact reconstruction from the verified actual228 full manifest and exactly three reviewed source changes",
+    "serialization": "json.dumps(ensure_ascii=False, sort_keys=True, indent=2) plus one LF, matching the actual229 owner builder",
+    "complete_reconstructed_bytes_equal_owner_build_manifest_pin": true,
+    "source_member_count": 1512,
+    "added_source_members": 0,
+    "removed_source_members": 0,
+    "changed_source_members": [
+      {
+        "path": "AndroidManifest.xml",
+        "before_sha256": "ffb57e6c0b8d9f6d427ab4fce2d1ad1f01a404f1f1a94f240fb06f9332dbe9e2",
+        "after_sha256": "f707ff0f7c3acf61eec35538e9cb49f2444adc5f010964fa4fe2b67d9b059ebd",
+        "bytes": 4211
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/PublicProfileAbsenceRecovery.java",
+        "before_sha256": "b7d6d90122d9c4cd1b745af3459247b4a89c4f02bac3dab071f76a32cd7788ad",
+        "after_sha256": "c0b9cc4aa9fa07cd62bed05f40ae2b95d31537013eaab1d4a9bc25be2ccb9fb8",
+        "bytes": 55972
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+        "before_sha256": "d0a627f3fe92358aa1147015763e2397a59126f66d0b43d712e14386e0f1495b",
+        "after_sha256": "222833657dab37fdb62706cb31a5538c4ec6f591f4acb0913e688879b01fa11f",
+        "bytes": 140932
+      }
+    ],
+    "remote_full_manifest_read_claimed": false
+  },
+  "actual_owner_build": {
+    "passed": true,
+    "full_java_compilation": true,
+    "java_sources": 378,
+    "java_classes": 1710,
+    "javac_runtime": "JDK 17.0.21+9",
+    "javac_flags": [
+      "--release",
+      "8",
+      "-proc:none",
+      "-implicit:none",
+      "-sourcepath",
+      ""
+    ],
+    "host_regression_executed_in_build_result": false,
+    "native_rebuilt": false,
+    "unchanged_native_members": 44,
+    "dependency_dex_unchanged": true,
+    "dependency_dex": {
+      "bytes": 2743172,
+      "sha256": "25ae31e8123117bbf7aa061be4ea0cb4319dd8349da9599d18a2a14605924b48"
+    },
+    "changed_apk_members": [
+      "AndroidManifest.xml",
+      "assets/hepta-build-identity.json",
+      "classes.dex"
+    ],
+    "source_delta_from_actual228": [
+      {
+        "path": "AndroidManifest.xml",
+        "before_sha256": "ffb57e6c0b8d9f6d427ab4fce2d1ad1f01a404f1f1a94f240fb06f9332dbe9e2",
+        "after_sha256": "f707ff0f7c3acf61eec35538e9cb49f2444adc5f010964fa4fe2b67d9b059ebd",
+        "bytes": 4211
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/PublicProfileAbsenceRecovery.java",
+        "before_sha256": "b7d6d90122d9c4cd1b745af3459247b4a89c4f02bac3dab071f76a32cd7788ad",
+        "after_sha256": "c0b9cc4aa9fa07cd62bed05f40ae2b95d31537013eaab1d4a9bc25be2ccb9fb8",
+        "bytes": 55972
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+        "before_sha256": "d0a627f3fe92358aa1147015763e2397a59126f66d0b43d712e14386e0f1495b",
+        "after_sha256": "222833657dab37fdb62706cb31a5538c4ec6f591f4acb0913e688879b01fa11f",
+        "bytes": 140932
+      }
+    ],
+    "source_postguard_passed": true,
+    "baseline228_source_unchanged": true
+  },
+  "separate_final_full_jar_regressions": [
+    {
+      "suite": "production Main/Capture/transport/receipt chain",
+      "original_report_schema": "hepta.recovery223.production-protocol-host.v1",
+      "cases": 6,
+      "assertions": 41,
+      "passed": true,
+      "report": {
+        "bytes": 5679,
+        "sha256": "37f3d9a42ce82ea8488668fd53173edeabed3851b6e37c61e3fd694e3d3f25da"
+      },
+      "subject_full_jar": {
+        "bytes": 5080001,
+        "sha256": "00a45d350d8da2885b3b9367830ff587c8724dd9ac89ad2b68064c76d5264373"
+      },
+      "actual_codesource_classes": 19
+    },
+    {
+      "suite": "receipt limits and identity/refusal boundary",
+      "original_report_schema": "hepta228.recovery-receipt-boundary-host.v1",
+      "cases": 5,
+      "assertions": 25,
+      "passed": true,
+      "report": {
+        "bytes": 2802,
+        "sha256": "364e88bb90b080adce7ed0ffef5d093723fbce3c0bb3beda40bf37228ead820a"
+      },
+      "subject_full_jar": {
+        "bytes": 5080001,
+        "sha256": "00a45d350d8da2885b3b9367830ff587c8724dd9ac89ad2b68064c76d5264373"
+      }
+    }
+  ],
+  "qualification_execution": {
+    "result": {
+      "bytes": 17352,
+      "sha256": "045cff03ca82311a656f82f1a092475d6ab799e5a6ab7e68ca18bc8d1824f6fa"
+    },
+    "inputs": {
+      "bytes": 6265,
+      "sha256": "c448cb573b8c8668a678fd4031456d9361d8e5136028b38a5f720abcd5c83f9b"
+    },
+    "passed": true,
+    "production_classes": 1710,
+    "production_shadow_count": 0,
+    "production_compilations": 0,
+    "production_class_replacements": 0,
+    "inputs_unchanged": true,
+    "android_runtime_executed": false,
+    "phone_operations": 0,
+    "previous228_tests_inherited": false,
+    "intermediate_overlay_used_as_final_jar_evidence": false,
+    "historical_test_class_and_schema_names_preserved": true
+  },
+  "owner_signing": {
+    "original_schema": "hepta229.slim-sign.v1",
+    "passed": true,
+    "signed": true,
+    "signer_invocations": 1,
+    "signed_payload_equals_qualified_unsigned": true,
+    "qualified_inputs_unchanged": true,
+    "phone_operations": 0,
+    "evidence_source": "Original sign result verified by the owner lane; exact sanitized metadata handoff used for this publication review.",
+    "installation_implied": false
+  },
+  "runtime_comparison_scope": {
+    "actual229_owner_build_preserved_all44_actual228_native_members": true,
+    "actual229_owner_build_preserved_actual228_dependency_dex": true,
+    "historical_public226_comparison": "https://github.com/TrillionniumFoundation/trillionnium-os/tree/3ae45a314fdde4302db58ef1969815ffd9185718/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/228/QUALIFICATION-SUMMARY.json",
+    "public226_runtime_independently_retested_for_this_publication": false,
+    "remaining_kotlin_builtin_and_ocr_asset_set_independently_compared_in_this_review": false,
+    "model_import_bridge_source": "overlay/native/model-import-publication.c",
+    "runtime_binary_payloads_published": false
+  },
+  "device_status": {
+    "version_code": 229,
+    "installation": "pending; no actual installation original included in this source review",
+    "recovery": "pending",
+    "business_acceptance": "pending",
+    "phone_qualified": false,
+    "new_cleanup_receipt_verified_by_this_publication": false,
+    "new_ack_verified_by_this_publication": false,
+    "business_completed_by_this_publication": false,
+    "signing_success_is_not_installation_or_recovery_evidence": true
+  },
+  "previous_release": {
+    "version_code": 228,
+    "publication_commit": "3ae45a314fdde4302db58ef1969815ffd9185718",
+    "release_path": "projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/228",
+    "immutable_url": "https://github.com/TrillionniumFoundation/trillionnium-os/tree/3ae45a314fdde4302db58ef1969815ffd9185718/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/228",
+    "source_publication": {
+      "bytes": 619619,
+      "sha256": "a371999f3b76290657f564399f3b7e7e6e68ec58fea31db7818a72f5a384be5c"
+    },
+    "current_working_tree_copy_retained": false,
+    "historical_evidence_relabelled_as229": false
+  },
+  "public229_recipe_status": "not implemented or qualified",
+  "remaining_recipe_requirements": [
+    "Explicit1497-member source projection plus3 auxiliary LICENSE files; exact378 Java input set.",
+    "Independent actual229 dependency/tool/runtime locks, including the import JNI bridge and complete non-native runtime inventory.",
+    "Full javac with Java8 target, D8, actual1710-class/member targets and primary-DEX identity; no reuse of226 or228 targets or temporary Java17 overlay targets.",
+    "Configurable public inputs without mandatory private directories, fixture contents or unexplained owner donor APKs.",
+    "A public identity generated from actual public inputs, distinct from the owner/private identity.",
+    "Actual public compilation, resource/APK assembly and payload checks before any reproducibility claim."
+  ],
+  "phone_operations_performed_for_this_publication": 0,
+  "product_builds_performed_for_this_publication": 0,
+  "source_publication_qualifies_device_business": false,
+  "merged_retained_recent_behavior_or_all_old_receipt_formats_proven": false
+}
