@@ -107,6 +107,7 @@ final class GeneralAppSession {
             throw new IllegalStateException("自动选应用需要当前配置的本机文本工具模型；不会切换或降级到其他模型。");
         if(config.profile.visual()&&intent.owner.getBytes(StandardCharsets.UTF_8).length>1600)
             throw new IllegalArgumentException("当前视觉 worker 接收至多 1600 字节的完整原始指令；请缩短指令后再开始。");
+        GeneralAppTextContract.requireKnownNoteText(intent.owner);
         Run run=new Run(this,selected,intent,authorization,automatic);begin(run);
         state(run,automatic?"正在读取工作资料应用，准备本机模型选择……":"正在核验所选应用，准备本机模型任务……");
         try{GeneralAppForegroundService.request(app,run.task);startWorker(run,"hepta-general-app");}

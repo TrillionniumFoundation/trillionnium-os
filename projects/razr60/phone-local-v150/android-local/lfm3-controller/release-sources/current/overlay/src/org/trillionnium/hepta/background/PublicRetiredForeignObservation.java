@@ -131,15 +131,19 @@ final class PublicRetiredForeignObservation {
     }
     static boolean required(PublicOwnGroupPhysicalFence.RecentCensus census,ProfileInstallation target){
         if(census.fragmentRead==null)return false;
+        if(census.requiresRetiredRead())return true;
         for(ProfileTaskFragments.EmptyTask task:ProfileTaskFragments.emptyFragmentTasks(ProfileTaskFragments.parse(census.fragmentRead.raw),census.fragmentRead.raw).values())
             if(task.user==target.profile.userId&&task.uid!=target.fullUid&&!task.packageName.equals(target.packageName)&&!task.packageName.equals(OWNER))return true;
         return false;
     }
     private static Map<Integer,ProfileTaskFragments.EmptyTask> candidates(String raw,ProfileInstallation target){
+        return candidates(raw,target,false);
+    }
+    private static Map<Integer,ProfileTaskFragments.EmptyTask> candidates(String raw,ProfileInstallation target,boolean allowEmpty){
         Map<Integer,ProfileTaskFragments.EmptyTask> out=new LinkedHashMap<Integer,ProfileTaskFragments.EmptyTask>();
         for(ProfileTaskFragments.EmptyTask task:ProfileTaskFragments.emptyFragmentTasks(ProfileTaskFragments.parse(raw),raw).values())
             if(task.user==target.profile.userId&&task.uid!=target.fullUid&&!task.packageName.equals(target.packageName)&&!task.packageName.equals(OWNER))out.put(task.id,task);
-        need(!out.isEmpty(),"RETIRED_NO_COMPLETE_CANDIDATES");return out;
+        need(!out.isEmpty()||allowEmpty,"RETIRED_NO_COMPLETE_CANDIDATES");return out;
     }
     static Map<Integer,List<String>> headers(Map<Integer,ProfileTaskFragments.EmptyTask> tasks,boolean fragments){
         Map<Integer,List<String>> out=new LinkedHashMap<Integer,List<String>>();
@@ -151,6 +155,31 @@ final class PublicRetiredForeignObservation {
     }
     static Set<Integer> candidateDisplays(String activities,ProfileInstallation target){
         Set<Integer> out=new LinkedHashSet<Integer>();for(ProfileTaskFragments.EmptyTask row:candidates(activities,target).values())out.add(row.display);return out;
+    }
+    private static Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> detachedCandidates(
+            PublicOwnGroupPhysicalFence.RecentCensus census,ProfileInstallation target,int ownerUid){
+        Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> out=new LinkedHashMap<Integer,PublicOwnGroupPhysicalFence.RecentRecord>();
+        for(PublicOwnGroupPhysicalFence.RecentRecord row:census.records.values())if(row.retiredDetachedCandidate){
+            need(row.user==target.profile.userId&&row.uid!=target.fullUid&&row.uid!=ownerUid&&row.display>1
+                    &&row.task==row.root&&!pkg(row.base).equals(target.packageName)&&!pkg(row.base).equals(OWNER)
+                    &&!hint(row.rawBody,target.packageName)&&!hint(row.rawBody,OWNER)
+                    &&!uidHint(row.rawBody,target.fullUid)&&!uidHint(row.rawBody,ownerUid),"RETIRED_DETACHED_TARGET_OR_OWNER_COLLISION");
+            out.put(row.task,row);
+        }
+        return Collections.unmodifiableMap(out);
+    }
+    static Set<Integer> candidateDisplays(PublicOwnGroupPhysicalFence.RecentCensus census,ProfileInstallation target,int ownerUid){
+        Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> detached=detachedCandidates(census,target,ownerUid);
+        Set<Integer> out=new LinkedHashSet<Integer>();
+        for(ProfileTaskFragments.EmptyTask row:candidates(census.fragmentRead.raw,target,!detached.isEmpty()).values())out.add(row.display);
+        for(PublicOwnGroupPhysicalFence.RecentRecord row:detached.values())out.add(row.display);
+        return out;
+    }
+    private static void noDetachedBinder(Map<Integer,TaskRow> rows,PublicOwnGroupPhysicalFence.RecentRecord candidate){
+        for(TaskRow row:rows.values()){
+            need(row.root.id!=candidate.task&&row.parent!=candidate.task,"RETIRED_DETACHED_BINDER_ATTACHED");
+            for(int child:row.childIds)need(child!=candidate.task,"RETIRED_DETACHED_BINDER_ATTACHED");
+        }
     }
     static void displays(JSONObject value,Set<Integer> absent)throws Exception{
         need(value.length()==5&&"IDisplayManager.getDisplayIds(true)".equals(value.getString("source"))&&bool(value,"include_disabled"),"RETIRED_DM_SOURCE");
@@ -244,7 +273,8 @@ final class PublicRetiredForeignObservation {
         private final Map<Integer,ProfileTaskFragments.EmptyTask> tasks;
         private final Map<Integer,TaskRow> binder;
         private final Map<Integer,String> fullRows,hiddenRows,secondaryHomes;
-        private final Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> homeRecords;
+        private final Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> homeRecords,detachedRecords;
+        private final Map<Integer,String> detachedRows;
         private final String encoded,rawData;
         private final Thread thread;private final LongSupplier clock;
         private Read(ProfileInstallation target,PublicOwnGroupPhysicalFence.RecentCensus original,JSONObject data,
@@ -258,7 +288,9 @@ final class PublicRetiredForeignObservation {
             need(target.sha256.equals(data.getString("target_sha256"))&&original.rawSha256.equals(data.getString("recents_sha256"))
                     &&ProfileIdentity.sha(original.fragmentRead.raw).equals(data.getString("original_activities_sha256")),"RETIRED_SOURCE_BINDING");
             String activities=data.getString("activities"),rb=data.getString("recents_before"),ra=data.getString("recents_after");
-            Map<Integer,ProfileTaskFragments.EmptyTask> old=candidates(original.fragmentRead.raw,target),current=candidates(activities,target);
+            Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> detached=detachedCandidates(original,target,ownerUid);
+            Map<Integer,ProfileTaskFragments.EmptyTask> old=candidates(original.fragmentRead.raw,target,!detached.isEmpty()),
+                    current=candidates(activities,target,!detached.isEmpty());
             need(old.keySet().equals(current.keySet()),"RETIRED_ACTIVITY_MEMBERSHIP_CHANGED");
             for(int id:old.keySet())need(old.get(id).identity().equals(current.get(id).identity()),"RETIRED_ACTIVITY_IDENTITY_CHANGED");
             tasks=Collections.unmodifiableMap(current);Map<Integer,TaskRow> b=rows(before),a=rows(after);binder=b;
@@ -283,6 +315,28 @@ final class PublicRetiredForeignObservation {
                 }
                 if(original.hiddenLabels.containsKey(task.id))hidden.put(task.id,original.hiddenLabels.get(task.id));
             }
+            Set<Integer> detachedDisplays=new LinkedHashSet<Integer>(),detachedIds=new LinkedHashSet<Integer>();
+            Set<String> detachedTokens=new LinkedHashSet<String>();Map<Integer,String> detachedFingerprints=new LinkedHashMap<Integer,String>();
+            Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> db=detachedCandidates(cb,target,ownerUid),da=detachedCandidates(ca,target,ownerUid);
+            need(detached.keySet().equals(db.keySet())&&detached.keySet().equals(da.keySet()),"RETIRED_DETACHED_MEMBERSHIP_CHANGED");
+            for(PublicOwnGroupPhysicalFence.RecentRecord row:detached.values()){
+                need(fingerprint(row).equals(fingerprint(db.get(row.task)))&&fingerprint(row).equals(fingerprint(da.get(row.task))),
+                        "RETIRED_DETACHED_RECENT_CHANGED");
+                need(detachedIds.add(row.task)&&detachedTokens.add(row.token)&&!tasks.containsKey(row.task),
+                        "RETIRED_DETACHED_IDENTITY_REUSED");
+                for(PublicOwnGroupPhysicalFence.RecentRecord other:original.records.values())
+                    need(other.task==row.task||!other.token.equals(row.token),"RETIRED_DETACHED_TOKEN_REUSED");
+                for(Map.Entry<Integer,String> label:original.hiddenLabels.entrySet())
+                    need(label.getKey()==row.task?label.getValue().equals(row.label):
+                            !label.getValue().startsWith("Task{"+row.token+" "),"RETIRED_DETACHED_HIDDEN_TOKEN_REUSED");
+                noDetachedBinder(b,row);noDetachedBinder(a,row);
+                detachedDisplays.add(row.display);detachedFingerprints.put(row.task,fingerprint(row));
+            }
+            if(!detached.isEmpty()){
+                ProfileTaskFragments.requireDetachedAbsent(ProfileTaskFragments.parseComplete(original.fragmentRead.raw),detachedIds,detachedTokens);
+                ProfileTaskFragments.requireDetachedAbsent(ProfileTaskFragments.parseComplete(activities),detachedIds,detachedTokens);
+            }
+            displays.addAll(detachedDisplays);
             for(TaskRow row:b.values())if(displays.contains(row.root.display))need(tasks.containsKey(row.root.id),"RETIRED_EXTRA_BINDER_ROOT");
             for(TaskRow row:a.values())if(displays.contains(row.root.display))need(tasks.containsKey(row.root.id),"RETIRED_EXTRA_BINDER_ROOT");
             PublicRetiredForeignObservation.displays(data.getJSONObject("display_before"),displays);
@@ -290,9 +344,12 @@ final class PublicRetiredForeignObservation {
             PublicRetiredForeignWindows.Observation windows=PublicRetiredForeignWindows.observe(data.getString("window_displays"),data.getString("window_details"),
                     headers(tasks,false),headers(tasks,true),target.fullUid,target.packageName,ownerUid,OWNER);
             physicalWindows(windows,activities,b,a,cb,ca,target);
+            if(!detached.isEmpty())windows.requireDetachedHistory(detachedDisplays,detachedIds,detachedTokens);
+            detachedRecords=detached;detachedRows=Collections.unmodifiableMap(detachedFingerprints);
             // Companion HOME is not a scoped foreign root. It must be absent
             // from both complete Binder tables and every complete current dump,
-            // on a display independently proved gone for an empty-fragment root.
+            // on a display independently proved gone for an empty-fragment root
+            // or the fully detached foreign-history read completed above.
             Map<Integer,String> homes=new LinkedHashMap<Integer,String>();
             Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> homeRows=new LinkedHashMap<Integer,PublicOwnGroupPhysicalFence.RecentRecord>();
             for(PublicOwnGroupPhysicalFence.RecentRecord home:original.records.values())if(home.retiredHomeCandidate){
@@ -318,6 +375,7 @@ final class PublicRetiredForeignObservation {
             StringBuilder joined=new StringBuilder();for(ProfileTaskFragments.EmptyTask task:tasks.values())joined.append(task.identity()).append('|').append(canonical(b.get(task.id).data())).append('\n');
             joined.append(windows.identity);
             for(Map.Entry<Integer,String> home:secondaryHomes.entrySet())joined.append("\nsecondary-home|").append(home.getKey()).append('|').append(home.getValue());
+            for(Map.Entry<Integer,String> row:detachedRows.entrySet())joined.append("\ndetached-process-history|").append(row.getKey()).append('|').append(row.getValue());
             identity=ProfileIdentity.sha(joined.toString());
             fullRows=Collections.unmodifiableMap(full);hiddenRows=Collections.unmodifiableMap(hidden);
             rawData=canonical(data);need(encoded==null||ProfileTaskFragments.decode(encoded).equals(rawData),"RETIRED_RECORDED_NONCANONICAL_DATA");
@@ -340,6 +398,9 @@ final class PublicRetiredForeignObservation {
         boolean observed(PublicOwnGroupPhysicalFence.RecentRecord row){
             return row!=null&&fullRows.containsKey(row.task)&&fullRows.get(row.task).equals(row.identity+"|"+ProfileIdentity.sha(stable(row.rawBody)));
         }
+        boolean detached(PublicOwnGroupPhysicalFence.RecentRecord row){
+            return row!=null&&row.retiredDetachedCandidate&&fingerprint(row).equals(detachedRows.get(row.task));
+        }
         boolean secondaryHome(PublicOwnGroupPhysicalFence.RecentRecord row){
             return row!=null&&row.retiredHomeCandidate&&fingerprint(row).equals(secondaryHomes.get(row.task));
         }
@@ -347,19 +408,27 @@ final class PublicRetiredForeignObservation {
         void requireAttached(Set<Integer> complete){
             need(complete!=null&&complete.containsAll(tasks.keySet()),"RETIRED_COMPLETE_LIVE_MEMBERSHIP");
             for(int id:secondaryHomes.keySet())need(!complete.contains(id),"RETIRED_HOME_OUTER_CURRENT_ATTACHED");
+            for(int id:detachedRecords.keySet())need(!complete.contains(id),"RETIRED_DETACHED_OUTER_CURRENT_ATTACHED");
         }
         boolean emptyFragmentHeader(int taskId,String value){ProfileTaskFragments.EmptyTask task=tasks.get(taskId);return task!=null&&task.fragmentHeaders.contains(value.trim());}
         void requireActivities(String raw){
-            fresh();Map<Integer,ProfileTaskFragments.EmptyTask> current=candidates(raw,target);
+            fresh();Map<Integer,ProfileTaskFragments.EmptyTask> current=candidates(raw,target,!detachedRecords.isEmpty());
             need(current.keySet().equals(tasks.keySet()),"RETIRED_PERMISSION_TASK_SET_CHANGED");
             for(int id:tasks.keySet())need(current.get(id).identity().equals(tasks.get(id).identity()),"RETIRED_PERMISSION_ACTIVITY_CHANGED");
             for(PublicOwnGroupPhysicalFence.RecentRecord home:homeRecords.values())noHomeReference(raw,home,"RETIRED_HOME_CURRENT_ATM_PRESENT");
+            if(!detachedRecords.isEmpty()){
+                Set<String> tokens=new LinkedHashSet<String>();
+                for(PublicOwnGroupPhysicalFence.RecentRecord row:detachedRecords.values())tokens.add(row.token);
+                ProfileTaskFragments.requireDetachedAbsent(ProfileTaskFragments.parseComplete(raw),detachedRecords.keySet(),tokens);
+            }
         }
         String taskIdentity(int id){ProfileTaskFragments.EmptyTask task=tasks.get(id);return task==null?null:task.identity();}
         void outsideOwned(int display,int root,int leaf){
             for(PublicOwnGroupPhysicalFence.RecentRecord home:homeRecords.values())
                 need(home.display!=display&&home.task!=root&&home.task!=leaf,"RETIRED_HOME_OWNED_RESOURCE_COLLISION");
             for(ProfileTaskFragments.EmptyTask task:tasks.values())need(task.display!=display&&task.id!=root&&task.id!=leaf,"RETIRED_OWNED_RESOURCE_COLLISION");
+            for(PublicOwnGroupPhysicalFence.RecentRecord row:detachedRecords.values())
+                need(row.display!=display&&row.task!=root&&row.task!=leaf,"RETIRED_DETACHED_OWNED_RESOURCE_COLLISION");
         }
         void outsideOwned(BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,int display){
             outsideOwned(display,root==null?-1:root.id,leaf==null?-1:leaf.id);
@@ -373,6 +442,10 @@ final class PublicRetiredForeignObservation {
             out.put("raw_bytes",rawData.getBytes(StandardCharsets.UTF_8).length);out.put("raw_sha256",ProfileIdentity.sha(rawData));
             out.put("retained_task_ids",new ArrayList<Integer>(tasks.keySet()));out.put("retained_identity_sha256",identity);
             if(!secondaryHomes.isEmpty())out.put("detached_secondary_home_task_ids",new ArrayList<Integer>(secondaryHomes.keySet()));
+            if(!detachedRows.isEmpty()){
+                out.put("detached_process_history_task_ids",new ArrayList<Integer>(detachedRows.keySet()));
+                out.put("foreign_process_exit_claimed",false);
+            }
             out.put("all_framework_objects_absent",false);out.put("serialized_data_grants_effect_authority",false);
             out.put("foreign_objects_removed_or_controlled",false);return Collections.unmodifiableMap(out);
         }

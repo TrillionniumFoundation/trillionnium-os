@@ -1,34 +1,16 @@
-# Hepta source publication status
+# Hepta public source checkpoints
 
-The [current source snapshot: actual 229](release-sources/current/README.md)
-preserves the exact owner production source as a pinned overlay and an
-explicit 378-file Java input set. **A public 229 builder or APK
-reproducibility result is not claimed.** The current directory carries its
-own explicit version and evidence; it does not assert the installed phone
-version or successful recovery.
+The [current exact owner source snapshot](release-sources/current/README.md)
+identifies actual **233 / 0.233.0-geniex013-mm2**. Its explicit source mapping and
+existing build/sign/full-JAR qualification originals are version-bound.
+This source publication does not evaluate phone installation, recovery or
+business acceptance, and it does not reproduce a public APK.
 
-The module's public src and root Manifest remain on the public 226 lineage
-plus the 227 IME guard review change. Their retained-recent implementation
-differs from the actual product. The current overlay has the actual 229
-Manifest; the root Manifest still declares 226. Do not mix the source sets.
-[Branch differences](release-sources/current/BRANCH-DIFFERENCES.md) and
-[source inputs](release-sources/current/SOURCE-PUBLICATION.json) define the
-boundary. The [previous 228 source snapshot](https://github.com/TrillionniumFoundation/trillionnium-os/tree/3ae45a314fdde4302db58ef1969815ffd9185718/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/228) remains available
-at its immutable Git commit, with its historical evidence unchanged.
-
-Actual 229 differs from the preserved actual 228 source in exactly three
-members: its Manifest and two recovery Java files. The owner full JAR contains
-1,710 classes from 378 sources with a Java 8 target. Separate 6/41 and 5/25
-HOST results bind that exact JAR. The signed owner APK has an explicit
-identity, but installation, recovery and business acceptance remain pending
-in this source record. No signing success or HOST result makes 229
-phone-qualified.
-
-Existing [portable IME tests](tests/retired-foreign-ime/README.md) retain their
-source-level scope. The 226 build results below refer to parent commit
-b117a4ff715b9e8ae2bd4b45a60f4deef6030e68. They qualify neither the changed
-public guard tree nor the current 229 source projection. **All remaining
-226 build statements below are historical.**
+Use the [assembly contract](release-sources/current/SOURCE-PUBLICATION.json)
+and [branch boundary](release-sources/current/BRANCH-DIFFERENCES.md). The public
+root source is not implicitly substituted for the owner overlay. The previous
+published snapshot remains at its [immutable Git commit](https://github.com/TrillionniumFoundation/trillionnium-os/tree/f8b740274fba05fe8f4bad9aa94270ddd6828b39/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current). Historical
+build results and instructions below retain their original subjects.
 
 # Historical Hepta 0.226.0 checkpoint
 

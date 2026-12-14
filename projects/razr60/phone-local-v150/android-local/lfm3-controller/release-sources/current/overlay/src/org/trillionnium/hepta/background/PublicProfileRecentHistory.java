@@ -1049,6 +1049,22 @@ public final class PublicProfileRecentHistory {
         @Override public synchronized boolean currentDormantHistory(){return !first.dormant.isEmpty();}
         @Override public synchronized boolean requiresCurrentRead(){return currentDormantHistory()||first.census.fragmentRead!=null||!first.census.historyCandidateIds().isEmpty()||first.census.requiresRetiredRead();}
         public synchronized Set<Integer> originalIds(){return originalIds;}
+        /** Read-only comparison for a never-launched General custodian. Unlike
+         * normal observation this cannot clear/advance a failed baseline or
+         * alter its first-refusal diagnostics. No task identity is invented. */
+        synchronized void requireUnlaunchedRetiredAbsence(Snapshot current,ProfileInstallation target,long elapsed){
+            need(current!=null&&first.target.same(target)&&current.target.same(target)
+                    &&retained.isEmpty()&&ownedTokens.isEmpty()&&elapsed>=lastAt,
+                    "GENERAL_ABSENCE_ORIGINAL_HISTORY_SCOPE");
+            first.sameProtectedHistory(current,NONE,(elapsed-firstAt)/1000+2);
+            last.sameProtectedHistory(current,NONE,(elapsed-lastAt)/1000+2);
+        }
+        static void requireUnlaunchedCurrentPair(Snapshot before,Snapshot after,long maxAgeAdvance){
+            need(before!=null&&after!=null&&before.target.same(after.target)
+                    &&before.dormant.isEmpty()&&after.dormant.isEmpty(),"GENERAL_ABSENCE_HISTORY_PAIR_SCOPE");
+            before.requireForeign(NONE);after.requireForeign(NONE);
+            before.sameProtectedHistory(after,NONE,maxAgeAdvance);
+        }
         @Override public synchronized RetainedRecentIdentity originalOwnedDetachedIdentity(ProfileInstallation target,
                 BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,int display)throws Exception{
             need(first.target.same(target)&&target instanceof ProfileTarget&&ProfileTarget.CTRIP.equals(target.packageName)

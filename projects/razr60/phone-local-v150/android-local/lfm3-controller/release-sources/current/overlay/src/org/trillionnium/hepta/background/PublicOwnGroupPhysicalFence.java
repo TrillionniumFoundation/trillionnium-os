@@ -388,7 +388,7 @@ public final class PublicOwnGroupPhysicalFence {
     }
     private static final class Recent {
         int task,user,uid,root,display;String token,affinity,activity,base,flags,label,activityRecords,rawBody;
-        boolean visible,hasTask,omittedPersonal,omittedProfilePhysical,historyCandidate,retiredFragmentCandidate,retiredHomeCandidate;
+        boolean visible,hasTask,omittedPersonal,omittedProfilePhysical,historyCandidate,retiredFragmentCandidate,retiredHomeCandidate,retiredDetachedCandidate;
         String data(){return task+"|"+token+"|"+affinity+"|"+user+"|"+uid+"|"+root+"|"+display+"|"+activity+"|"+base+"|"+flags;}
     }
     /** Complete read-only membership and actual UID facts. These values never
@@ -398,20 +398,20 @@ public final class PublicOwnGroupPhysicalFence {
         public final String token,affinity,activity,base,flags,label,identity,activityRecords,rawBody;
         public final boolean visible,hasTask;
         private final boolean omittedPersonal,omittedProfilePhysical,historyCandidate;
-        final boolean retiredFragmentCandidate,retiredHomeCandidate;
+        final boolean retiredFragmentCandidate,retiredHomeCandidate,retiredDetachedCandidate;
         final ProfileTaskFragments.Proof fragmentProof;
         private RecentRecord(Recent row){task=row.task;user=row.user;uid=row.uid;root=row.root;display=row.display;
             token=row.token;affinity=row.affinity;activity=row.activity;base=row.base;flags=row.flags;label=row.label;activityRecords=row.activityRecords;
             rawBody=row.rawBody;visible=row.visible;hasTask=row.hasTask;omittedPersonal=row.omittedPersonal;
             omittedProfilePhysical=row.omittedProfilePhysical;historyCandidate=row.historyCandidate;
-            retiredFragmentCandidate=row.retiredFragmentCandidate;retiredHomeCandidate=row.retiredHomeCandidate;
+            retiredFragmentCandidate=row.retiredFragmentCandidate;retiredHomeCandidate=row.retiredHomeCandidate;retiredDetachedCandidate=row.retiredDetachedCandidate;
             identity=row.data()+"|"+label;fragmentProof=null;}
         private RecentRecord(RecentRecord row,ProfileTaskFragments.Proof proof){
             task=row.task;user=row.user;uid=row.uid;root=row.root;display=row.display;
             token=row.token;affinity=row.affinity;activity=row.activity;base=row.base;flags=row.flags;label=row.label;
             identity=row.identity;activityRecords=row.activityRecords;rawBody=row.rawBody;visible=row.visible;hasTask=row.hasTask;
             omittedPersonal=row.omittedPersonal;omittedProfilePhysical=row.omittedProfilePhysical;historyCandidate=row.historyCandidate;
-            retiredFragmentCandidate=row.retiredFragmentCandidate;retiredHomeCandidate=row.retiredHomeCandidate;fragmentProof=proof;
+            retiredFragmentCandidate=row.retiredFragmentCandidate;retiredHomeCandidate=row.retiredHomeCandidate;retiredDetachedCandidate=row.retiredDetachedCandidate;fragmentProof=proof;
             if(proof!=null)proof.activities(this);
         }
     }
@@ -464,15 +464,16 @@ public final class PublicOwnGroupPhysicalFence {
             return Collections.unmodifiableSet(ids);
         }
         /** Pending classification is data only. Every final consumer must join
-         * both kinds, including user-0 HOME, to the same complete typed read. */
+         * all provisional kinds, including user-0 HOME, to the complete typed read. */
         boolean requiresRetiredRead(){
-            for(RecentRecord row:records.values())if(row.retiredFragmentCandidate||row.retiredHomeCandidate)return true;
+            for(RecentRecord row:records.values())if(row.retiredFragmentCandidate||row.retiredHomeCandidate||row.retiredDetachedCandidate)return true;
             return false;
         }
         void requireRetiredResolved(){
-            for(RecentRecord row:records.values())if(row.retiredFragmentCandidate||row.retiredHomeCandidate)
+            for(RecentRecord row:records.values())if(row.retiredFragmentCandidate||row.retiredHomeCandidate||row.retiredDetachedCandidate)
                 need(retainedForeign!=null&&rawSha256.equals(retainedForeign.recentsSha256)
-                        &&(row.retiredHomeCandidate?retainedForeign.secondaryHome(row):retainedForeign.observed(row)),
+                        &&(row.retiredHomeCandidate?retainedForeign.secondaryHome(row):
+                            row.retiredDetachedCandidate?retainedForeign.detached(row):retainedForeign.observed(row)),
                         "PHYSICAL_RETIRED_CURRENT_JOIN_REQUIRED");
         }
         /** Call only with the complete independently read current task tree,
@@ -1061,13 +1062,17 @@ public final class PublicOwnGroupPhysicalFence {
         PublicProfileRecentHistory.dormantRecordEvidence(new RecentRecord(row));
         row.historyCandidate=true;return true;
     }
-    /** Two exact provisional shapes. Neither is detached/absent by parsing:
-     * the first remains an attached empty-fragment candidate; the second is a
-     * user-0 secondary-HOME history obligation on that same retired display. */
+    /** Three exact provisional shapes. None proves detachment by parsing:
+     * an attached empty-fragment root, an empty process-referenced app history,
+     * or a secondary-HOME obligation on the same independently checked display. */
     private static boolean omittedRetiredCandidate(Recent row,int kind){
         boolean fragment=kind==1&&row.user==10&&row.display>1&&row.activityRecords.startsWith("[TaskFragment{");
         boolean home=kind==2&&row.user==0&&row.display>1;
-        if(!fragment&&!home)return false;
+        // This process reference does not prove attachment or process exit.
+        // The new provisional shape needs the complete current retained read.
+        boolean detached=kind==1&&row.user==10&&row.display>1
+                &&"10000000".equals(row.flags)&&"[]".equals(row.activityRecords);
+        if(!fragment&&!home&&!detached)return false;
         String pkg=componentPackage(row.base);
         need(row.task>0&&row.root==row.task&&row.token.matches("[0-9a-f]{1,32}")
                 &&row.uid/100000==row.user&&row.uid%100000>=10000&&row.uid%100000<90000
@@ -1086,6 +1091,9 @@ public final class PublicOwnGroupPhysicalFence {
                     "\\[TaskFragment\\{[0-9a-f]+ mode=fullscreen\\}(?:, TaskFragment\\{[0-9a-f]+ mode=fullscreen\\})*\\]"),
                     "PHYSICAL_RETIRED_FRAGMENT_SHAPE");
             row.retiredFragmentCandidate=true;
+        }else if(detached){
+            need(row.base.equals(row.activity),"PHYSICAL_RETIRED_DETACHED_COMPONENT");
+            row.retiredDetachedCandidate=true;
         }else{
             need("10000100".equals(row.flags)&&"[]".equals(row.activityRecords),"PHYSICAL_RETIRED_HOME_SHAPE");
             Matcher intent=one("^    intent=\\{act=android.intent.action.MAIN cat=\\[android.intent.category.SECONDARY_HOME\\] flg=0x10000100 pkg=([A-Za-z0-9_.$]+) cmp=([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+)\\}$",

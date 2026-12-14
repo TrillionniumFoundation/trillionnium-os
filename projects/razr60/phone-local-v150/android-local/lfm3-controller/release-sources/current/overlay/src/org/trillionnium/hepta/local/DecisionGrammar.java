@@ -463,7 +463,7 @@ public final class DecisionGrammar {
         Set<String> statuses=new TreeSet<String>(java.util.Arrays.asList("success","partial","failure"));
         DecisionGrammar common=createInternal(observation,pkg,Collections.<String>emptySet(),clicks,edits,scrolls,
                 labels,apps,owner,true,Collections.<String>emptySet(),true,null,Collections.<String,String>emptyMap(),
-                tools,true,false,statuses,null);
+                tools,true,false,statuses,null,true);
         return new DecisionGrammar(common,common.text,ActionDecision.GENERAL_APP_ACTION_SCHEMA,common.pageFacts);
     }
 
@@ -514,6 +514,15 @@ public final class DecisionGrammar {
             ObservedTargetLabels targets,ObservedAppLabels appLabels,TaskAuthorization.Frame authorization,boolean background,Set<String> submitNodes,boolean imeProtocol,
             Map<String,org.trillionnium.hepta.background.FixedIntentTarget> fixedTargets,Map<String,String> exactPayloads,Set<String> taskTools,boolean successEligible,boolean boundedWait,Set<String> taskDoneStatuses,
             Map<String,String> literalEditValues){
+        return createInternal(observationId,currentPackage,shownApps,clickableNodes,editableNodes,scrollActions,
+                targets,appLabels,authorization,background,submitNodes,imeProtocol,fixedTargets,exactPayloads,
+                taskTools,successEligible,boundedWait,taskDoneStatuses,literalEditValues,false);
+    }
+    private static DecisionGrammar createInternal(String observationId,String currentPackage,Set<String> shownApps,
+            Set<String> clickableNodes,Set<String> editableNodes,Map<String,ObservedScrollActions> scrollActions,
+            ObservedTargetLabels targets,ObservedAppLabels appLabels,TaskAuthorization.Frame authorization,boolean background,Set<String> submitNodes,boolean imeProtocol,
+            Map<String,org.trillionnium.hepta.background.FixedIntentTarget> fixedTargets,Map<String,String> exactPayloads,Set<String> taskTools,boolean successEligible,boolean boundedWait,Set<String> taskDoneStatuses,
+            Map<String,String> literalEditValues,boolean generalTextContract){
         if(boundedWait){
             if(!background||authorization==null||!authorization.allows("wait")||!imeProtocol||fixedTargets!=null
                     ||successEligible||!Collections.singleton("wait").equals(taskTools))
@@ -608,7 +617,8 @@ public final class DecisionGrammar {
         rule(rules,"query-string",literal("\"")+" json-char{0,64} "+literal("\""));
         rule(rules,"reason-string",literal("\"")+" json-char{1,96} "+literal("\""));
         // At most 1024 Unicode scalar values imply at most 4096 decoded UTF-8 bytes.
-        rule(rules,"text-string",literal("\"")+" json-char{0,1024} "+literal("\""));
+        int textScalars=generalTextContract?GeneralAppTextContract.TYPE_MAX_SCALARS:1024;
+        rule(rules,"text-string",literal("\"")+" json-char{0,"+textScalars+"} "+literal("\""));
         if(fixedTargets!=null)rule(rules,"fixed-payload-string",literal("\"")+" json-char{1,1024} "+literal("\""));
         rule(rules,"summary-string",literal("\"")+" json-char{1,1024} "+literal("\""));
         rules.append("json-char ::= [^\"\\\\\\x00-\\x1F] | "+literal("\\")+" [\"\\\\/bfnrt]\n");
