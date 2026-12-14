@@ -18,6 +18,7 @@ import org.trillionnium.hepta.background.PublicProfileAbsenceRecovery;
 import org.trillionnium.hepta.background.PublicOwnGroupPolicy;
 import org.trillionnium.hepta.background.ProfileTarget;
 import org.trillionnium.hepta.background.RecoveryControllerIdentity;
+import org.trillionnium.hepta.background.PublicProfileRecoveryTransport;
 
 /** Only the ordinary cleanup worker obtains this opaque public-scope receipt.
  * Historical task files remain byte-exact; no process-discovery PID is signalled. */
@@ -145,8 +146,12 @@ final class PublicProfileRecoveryClient {
             process.getOutputStream().close();long left=request.deadline-SystemClock.elapsedRealtime();
             if(left<=0||!process.waitFor(left,TimeUnit.MILLISECONDS))throw new IOException("公共租约只读核验超时");exited=true;
             left=request.deadline-SystemClock.elapsedRealtime();if(left>0)reader.join(left);
-            if(reader.isAlive()||capture.failure!=null||!capture.eof||process.exitValue()!=0)throw new IOException("公共租约核验没有完整成功回执");
-            byte[] output=capture.bytes;JSONObject verified=PublicProfileAbsenceRecovery.validate(PublicProfileAbsenceRecovery.object(output),request,
+            if(reader.isAlive()||capture.failure!=null||!capture.eof||process.exitValue()!=0){
+                String code=completedCheckerError(request.proofSchema(),request.requestId,capture.bytes,
+                        exited&&!reader.isAlive()&&capture.eof&&capture.failure==null&&process.exitValue()!=0);
+                throw new IOException("公共租约核验没有完整成功回执"+(code==null?"":"："+code));
+            }
+            byte[] output=capture.bytes;JSONObject verified=PublicProfileAbsenceRecovery.validate(PublicProfileRecoveryTransport.decode(output),request,
                     SystemClock.elapsedRealtime(),Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,-1));
             if(!PublicProfileAbsenceRecovery.same(controller,RecoveryControllerIdentity.read(context,uid,request.deadline)))throw new IOException("公共恢复期间当前安装代码发生变化");
             check.check();Receipt receipt=new Receipt(request,verified,output,command,SystemClock.elapsedRealtime(),actual);
@@ -158,6 +163,17 @@ final class PublicProfileRecoveryClient {
             catch(Exception archiveFailure){error.addSuppressed(archiveFailure);}
             throw error;
         }finally{if(!exited)process.destroy();}
+    }
+    /** Display-only diagnostic from a completed failed attempt; never a cleanup proof. */
+    static String completedCheckerError(String schema,String requestId,byte[] output,boolean complete){
+        if(!complete||output==null)return null;
+        try{
+            JSONObject diagnostic=PublicProfileRecoveryTransport.decode(output);
+            String code=PublicProfileAbsenceRecovery.string(diagnostic,"error");
+            if(schema.equals(diagnostic.optString("schema"))&&requestId.equals(diagnostic.optString("request_id"))
+                    &&Boolean.FALSE.equals(diagnostic.get("cleanup_known"))&&code.matches("[A-Z0-9_]{1,96}"))return code;
+        }catch(Exception notAnErrorRecord){/* A partial or mismatched output remains a generic failure. */}
+        return null;
     }
     private static void recordFailedAttempt(Context context,PublicProfileAbsenceRecovery.Request request,Capture capture,
             Thread reader,Process process,boolean exited,String command,Exception error)throws Exception{
@@ -177,7 +193,7 @@ final class PublicProfileRecoveryClient {
                 .put("automatic_resume",false).put("rewrites_original_task_result",false);
         if(output!=null){File raw=new File(task,base+".checker-output.bin");MobiMindPrivateFiles.writeNew(raw,output);
             value.put("output_file",raw.getName()).put("output_bytes",output.length).put("output_sha256",HeptaAccessibilityService.sha(output));
-            if(capture.eof&&capture.failure==null){try{JSONObject diagnostic=PublicProfileAbsenceRecovery.object(output);
+            if(capture.eof&&capture.failure==null){try{JSONObject diagnostic=PublicProfileRecoveryTransport.decode(output);
                 String code=PublicProfileAbsenceRecovery.string(diagnostic,"error");
                 if(request.proofSchema().equals(diagnostic.optString("schema"))&&request.requestId.equals(diagnostic.optString("request_id"))
                         &&Boolean.FALSE.equals(diagnostic.get("cleanup_known"))&&code.matches("[A-Z0-9_]{1,96}"))value.put("checker_error",code);

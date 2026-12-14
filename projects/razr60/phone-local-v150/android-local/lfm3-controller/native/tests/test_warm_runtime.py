@@ -33,7 +33,7 @@ HARNESS = r'''
 static int calls_init,calls_create,calls_reset,calls_generate,calls_destroy,calls_deinit,calls_vocab,calls_vocab_free;
 static int fake_handle,dirty;
 static const HeptaModelProfile test_profile={"host-test-only","fixture.gguf","TEST_MODEL_SHA","host-test",TEST_MODEL_BYTES,true};
-const char *geniex_version(void){return "v0.12.0";}
+const char *geniex_version(void){return "v0.12.1";}
 void geniex_free(void *p){free(p);}
 int32_t geniex_set_log_level(geniex_LogLevel level){(void)level;return 0;}
 int32_t geniex_init(void){assert(++calls_init==1);return 0;}

@@ -18,7 +18,7 @@ public final class WindowOwnership {
     public final long userSerial,observedElapsedMs,expiresElapsedMs;
     private final byte[] canonical;
     /** Producer supplies actual leaf user/UID/serial and its retained token identifier. */
-    public WindowOwnership(ProfileTarget target,String generation,int displayId,int windowId,
+    public WindowOwnership(ProfileInstallation target,String generation,int displayId,int windowId,
             int taskId,int parentTaskId,String taskTokenId,String proofId,int actualUserId,
             long actualUserSerial,int actualFullUid,long observedElapsedMs,long expiresElapsedMs){
         ProfileIdentity.need(target!=null&&ProfileIdentity.uuid(generation)&&ProfileIdentity.uuid(taskTokenId)
@@ -43,7 +43,7 @@ public final class WindowOwnership {
         }catch(java.io.IOException impossible){throw new IllegalStateException(impossible);}
     }
     public String wire(){return Base64.getUrlEncoder().withoutPadding().encodeToString(canonical);}
-    public static WindowOwnership fromWire(String wire,ProfileTarget target){
+    public static WindowOwnership fromWire(String wire,ProfileInstallation target){
         ProfileIdentity.need(target!=null&&wire!=null&&!wire.isEmpty()&&wire.length()<=4096
                 &&wire.matches("[A-Za-z0-9_-]+"),"PROFILE_WINDOW_WIRE_INVALID");
         try{DataInputStream in=new DataInputStream(new ByteArrayInputStream(Base64.getUrlDecoder().decode(wire)));
@@ -57,7 +57,7 @@ public final class WindowOwnership {
             ProfileIdentity.need(result.wire().equals(wire),"PROFILE_WINDOW_WIRE_NONCANONICAL");return result;
         }catch(java.io.IOException invalid){throw new IllegalArgumentException("PROFILE_WINDOW_WIRE_TRUNCATED",invalid);}
     }
-    public void requireMatches(ProfileTarget target,String generation,int display,int window,int observedTask,long now){
+    public void requireMatches(ProfileInstallation target,String generation,int display,int window,int observedTask,long now){
         ProfileIdentity.need(target!=null&&target.sha256.equals(targetSha256)&&target.profile.userId==userId
                 &&target.profile.serial==userSerial&&target.fullUid==fullUid&&this.generation.equals(generation)
                 &&displayId==display&&windowId==window&&taskId==observedTask&&now>=observedElapsedMs&&now<expiresElapsedMs,

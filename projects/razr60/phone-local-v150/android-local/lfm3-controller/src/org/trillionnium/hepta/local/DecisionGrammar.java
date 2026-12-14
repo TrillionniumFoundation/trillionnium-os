@@ -124,6 +124,16 @@ public final class DecisionGrammar {
                 .replace(whitespaceRule,"ws ::= "+literal("")+"\n"));
     }
 
+    /** A typed, same-frame Sico transport. Its hash is the native sampler hash;
+     * the controller retains this original object for all action authorization. */
+    DecisionGrammar forSicoTransport(SicoGuiBinding binding){
+        if(binding==null||binding.policy!=this||binding.protocol==null
+                ||binding.protocol.targets!=targets||authorization==null||!pageFacts.isEmpty()
+                ||!(ActionDecision.IME_ACTION_SCHEMA.equals(schema)||ActionDecision.FIXED_INTENT_ACTION_SCHEMA.equals(schema)))
+            throw new IllegalArgumentException("same native policy and typed Sico binding required");
+        return new DecisionGrammar(this,binding.protocol.grammar,SicoGuiProtocol.SCHEMA,pageFacts);
+    }
+
     private DecisionGrammar(DecisionGrammar original,String text){
         this(original,text,original.schema,original.pageFacts);
     }
@@ -396,6 +406,37 @@ public final class DecisionGrammar {
             org.trillionnium.hepta.background.FixedIntentTools.forAction(payload.getKey()).validatePayload(payload.getValue());
         return createInternal(observationId,currentPackage,shownApps,clickableNodes,editableNodes,scrollActions,
                 targets,appLabels,authorization,background,checked.submitNodes,true,permitted,exactPayloads,taskTools,successEligible,false,taskDoneStatuses);
+    }
+
+    /** New task domain; the caller supplies only currently observed navigation,
+     * literal query edits and a real observed Back button. No old native provider
+     * or lifecycle receipt is used as input authority. */
+    static DecisionGrammar createExplicitRead(String observation,String pkg,Set<String> clicks,Set<String> edits,
+            Map<String,ObservedScrollActions> scrolls,ObservedTargetLabels labels,ObservedAppLabels apps,
+            TaskAuthorization.Frame owner,Map<String,String> literalValues,boolean hasBack,boolean goalVerified){
+        if(owner==null||literalValues==null||!literalValues.keySet().equals(edits))
+            throw new IllegalArgumentException("explicit read task OWNER and literal edit domain required");
+        Set<String> tools=new TreeSet<String>(java.util.Arrays.asList("click","type","scroll","wait","done"));
+        if(hasBack)tools.add("back");
+        Set<String> statuses=new TreeSet<String>(java.util.Arrays.asList("partial","failure"));if(goalVerified)statuses.add("success");
+        DecisionGrammar common=createInternal(observation,pkg,Collections.<String>emptySet(),clicks,edits,scrolls,
+                labels,apps,owner,true,Collections.<String>emptySet(),true,null,Collections.<String,String>emptyMap(),
+                tools,goalVerified,false,statuses,literalValues);
+        return new DecisionGrammar(common,common.text,ActionDecision.EXPLICIT_READ_ACTION_SCHEMA,common.pageFacts);
+    }
+
+    /** General AX actions. Completion is a model report, never a business proof. */
+    static DecisionGrammar createGeneralApp(String observation,String pkg,Set<String> clicks,Set<String> edits,
+            Map<String,ObservedScrollActions> scrolls,ObservedTargetLabels labels,ObservedAppLabels apps,
+            TaskAuthorization.Frame owner,boolean hasBack){
+        if(owner==null)throw new IllegalArgumentException("general App OWNER required");
+        Set<String> tools=new TreeSet<String>(java.util.Arrays.asList("click","type","scroll","wait","done"));
+        if(hasBack)tools.add("back");
+        Set<String> statuses=new TreeSet<String>(java.util.Arrays.asList("success","partial","failure"));
+        DecisionGrammar common=createInternal(observation,pkg,Collections.<String>emptySet(),clicks,edits,scrolls,
+                labels,apps,owner,true,Collections.<String>emptySet(),true,null,Collections.<String,String>emptyMap(),
+                tools,true,false,statuses,null);
+        return new DecisionGrammar(common,common.text,ActionDecision.GENERAL_APP_ACTION_SCHEMA,common.pageFacts);
     }
 
     private static DecisionGrammar createInternal(String observationId,String currentPackage,Set<String> shownApps,

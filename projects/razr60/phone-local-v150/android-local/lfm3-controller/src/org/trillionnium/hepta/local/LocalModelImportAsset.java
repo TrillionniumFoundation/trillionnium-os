@@ -39,7 +39,9 @@ final class LocalModelImportAsset {
             new LocalModelImportAsset(ModelProfile.QWEN35_4B_FRAQTL_V2,false),
             new LocalModelImportAsset(),
             new LocalModelImportAsset(ModelProfile.GEMMA4_E2B_VL,false),
-            new LocalModelImportAsset(ModelProfile.GEMMA4_E2B_VL,true)));
+            new LocalModelImportAsset(ModelProfile.GEMMA4_E2B_VL,true),
+            new LocalModelImportAsset(ModelProfile.SICO_GUI_4B,false),
+            new LocalModelImportAsset(ModelProfile.SICO_GUI_4B,true)));
     static List<LocalModelImportAsset> all(){return ALL;}
     static LocalModelImportAsset named(String id){
         for(LocalModelImportAsset value:ALL)if(value.id.equals(id))return value;

@@ -26,7 +26,7 @@ final class RetainedPreparationPermissionExitOrigin {
      */
     static RetainedPreparationPermissionExitOrigin bind(JSONObject terminal,JSONObject response,boolean liveOnly,
             ProfileTarget target,String generation,int display,long created,long expires,long started)throws Exception{
-        need(!liveOnly&&target!=null&&target.profile.userId==10,"MODE");
+        need(target!=null&&target.profile.userId==10,"MODE");
         for(String key:new String[]{"profile_last_leaf_validation","profile_permission_first_read_mismatch",
                 "profile_cleanup_diagnostics","operation_failure_diagnostics"})
             need(same(terminal.get(key),response.get(key)),"ORIGINAL_DIAGNOSTICS_CHANGED");
@@ -88,7 +88,9 @@ final class RetainedPreparationPermissionExitOrigin {
         keys(retire,"phase","code","observed_elapsed_ms","cleanup_started_elapsed_ms","task_reads_deadline_elapsed_ms");
         need("hepta.profile-cleanup-diagnostics.v1".equals(string(cleanup,"schema"))&&"TASK_RETIRE".equals(string(retire,"phase"))
                 &&"PROFILE_NEW_LEAF_NOT_PROVEN".equals(string(retire,"code"))
-                &&changed==number(failure,"observed_elapsed_ms")&&changed<=number(retire,"cleanup_started_elapsed_ms")
+                // The reader records its mismatch before the catch records the failure.
+                &&changed<=number(failure,"observed_elapsed_ms")
+                &&number(failure,"observed_elapsed_ms")<=number(retire,"cleanup_started_elapsed_ms")
                 &&number(retire,"cleanup_started_elapsed_ms")<=observed&&observed<=number(retire,"observed_elapsed_ms")
                 &&number(retire,"observed_elapsed_ms")<number(retire,"task_reads_deadline_elapsed_ms")
                 &&number(retire,"task_reads_deadline_elapsed_ms")-number(retire,"cleanup_started_elapsed_ms")==1400
@@ -96,9 +98,18 @@ final class RetainedPreparationPermissionExitOrigin {
         no(cleanup,"diagnostics_grant_authority","provides_cleanup_proof","allows_input_or_model_resumption");
         JSONObject detach=terminal.getJSONObject("public_surface_detach");
         need(same(detach,response.getJSONObject("public_surface_detach")),"SURFACE_CAPTURE_CHANGED");
-        requireSurfaceRetirement(detach,number(retire,"cleanup_started_elapsed_ms"),observed);
+        requireSurfaceRetirement(detach,number(failure,"observed_elapsed_ms"),number(retire,"cleanup_started_elapsed_ms"),observed);
         JSONObject history=terminal.getJSONObject("profile_cleanup").getJSONObject("public_foreign_recent_history");
-        need("hepta.public-profile-history-custody.v2".equals(string(history,"schema"))&&history.get("history_refusal_reason")==JSONObject.NULL,"HISTORY_KIND");
+        // This selects a historical kind only. The complete Request still verifies
+        // all v3 preserved target records in requirePreservedHistoricalHistory.
+        String historySchema=string(history,"schema");
+        need(("hepta.public-profile-history-custody.v2".equals(historySchema)
+                ||"hepta.public-profile-history-custody.v3".equals(historySchema))
+                &&history.get("history_refusal_reason")==JSONObject.NULL,"HISTORY_KIND");
+        // A live-only Request cannot escape its constructor before the existing
+        // RetainedLiveRecovery.bind has authenticated the claim, prior full
+        // Request, reply and private Scope. This origin itself remains data only.
+        need(!liveOnly||"hepta.public-profile-history-custody.v3".equals(historySchema),"LIVE_HISTORY_KIND");
         yes(history,"foreign_dormant_history_preserved","nonphysical_history_preserved");no(history,"history_refusal_latched","physical_history_frozen");
         need(ProfileIdentity.hash(string(history,"protected_history_sha256"))
                 &&same(history.get("protected_history_sha256"),history.get("current_protected_history_sha256")),"HISTORY_PRESERVED");
@@ -136,7 +147,7 @@ final class RetainedPreparationPermissionExitOrigin {
                     &&"first_exception".equals(string(row,"exception_role")),"SOURCE_LOCATION_IDENTITY");
         }
     }
-    private static void requireSurfaceRetirement(JSONObject detach,long cleanupStarted,long leafObserved)throws Exception{
+    private static void requireSurfaceRetirement(JSONObject detach,long operationFailed,long cleanupStarted,long leafObserved)throws Exception{
         keys(detach,"schema","admission_irrevocably_retired","state","worker_claimed","late_create_worker_claimed",
                 "identity_read_completed","adapter_entered","identity_source","api_attempted","api_returned","began_elapsed_ms",
                 "ended_elapsed_ms","worker_finished","deadline_exceeded","failure_type","surface_stopped_verified",
@@ -144,7 +155,10 @@ final class RetainedPreparationPermissionExitOrigin {
         need("hepta.public-own-group.surface-retirement.v1".equals(string(detach,"schema"))
                 &&"API_RETURNED_UNVERIFIED".equals(string(detach,"state"))
                 &&"FROZEN_FRAMEWORK_IDENTITY".equals(string(detach,"identity_source"))
-                &&"".equals(detach.get("failure_type"))&&cleanupStarted<=number(detach,"began_elapsed_ms")
+                // beginCleanup requests surface retirement before recording cleanupAt.
+                // The surface worker then runs independently of task retirement.
+                &&"".equals(detach.get("failure_type"))&&operationFailed<=number(detach,"began_elapsed_ms")
+                &&number(detach,"began_elapsed_ms")<=cleanupStarted
                 &&number(detach,"began_elapsed_ms")<=number(detach,"ended_elapsed_ms")
                 &&number(detach,"ended_elapsed_ms")<=leafObserved,"SURFACE_RETIREMENT_ORDER");
         yes(detach,"admission_irrevocably_retired","worker_claimed","identity_read_completed","adapter_entered",

@@ -38,8 +38,8 @@ final class NativeCalendarDateEnvelope {
     static NativeCalendarDateEnvelope capture(NativeAppGoal goal,NativeAppEvidence.Frame facts,
             LocalInference.CurrentFrame image,ProfileTarget profile,LocalRuntimeConfig runtime,NativeCalendarDateProtocol.Clock clock)throws Exception{
         need(clock!=null,"actual elapsed-realtime clock required");long now=clock.elapsedRealtime();
-        need(runtime!=null&&runtime.nativeCalendarToolsConfiguration(),
-                "only an explicit pinned visual tools configuration can produce this proposal");
+        need(runtime!=null&&runtime.nativeCalendarPixelToolsConfiguration(),
+                "only the selected pinned visual tools or local-OCR text configuration can produce this proposal");
         need(NativeCtripFlightPage.supported(goal)&&goal.departureDate!=null&&facts!=null&&image!=null&&profile!=null,
                 "same supported literal flight goal, pixel frame and selected profile required");
         need(profile.versionCode==NativeCtripFlightPage.VERSION_CODE&&profile.apkHashes.size()==1
@@ -147,6 +147,11 @@ final class NativeCalendarDateEnvelope {
         return read;
     }
     Map<String,Object> requireFreshReplacement(NativeCalendarDateEnvelope current,long modelCompleted,NativeCalendarDateProtocol.Clock clock)throws Exception{
+        return requireFreshReplacement(current,modelCompleted,clock,null,null);
+    }
+    Map<String,Object> requireFreshReplacement(NativeCalendarDateEnvelope current,long modelCompleted,
+            NativeCalendarDateProtocol.Clock clock,NativeCalendarOcrEvidence.Grid originalOcr,
+            NativeCalendarDateIntent intent)throws Exception{
         need(clock!=null,"actual elapsed-realtime clock required");
         need(current!=null&&current!=this&&current.goal==goal&&current.profile.same(profile),"same original goal/profile objects required");
         NativeAppEvidence.Frame a=facts,b=current.facts;
@@ -164,7 +169,7 @@ final class NativeCalendarDateEnvelope {
                 "fresh complete tree, state and observed calendar geometry must remain identical");
         requireFresh(b,current.profile,clock.elapsedRealtime());current.requireUnchangedOriginal();
         Map<String,Object> compared;
-        if(projection!=null)compared=projection.requireFreshPixels(current);
+        if(projection!=null)compared=projection.requireFreshPixels(current,originalOcr,intent);
         else{
             need(pngSha256.equals(current.pngSha256),"unprojected protocol still requires identical full PNG bytes");
             Map<String,Object> strict=new LinkedHashMap<String,Object>();

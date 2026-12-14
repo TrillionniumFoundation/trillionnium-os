@@ -814,7 +814,9 @@ final class NativeCtripFlightPage {
             String parent=parent(control.path);if(commonParent==null)commonParent=parent;else need(commonParent.equals(parent),"date cells span different native strips");
             int month=0,day;boolean isFull=leaf.text.matches("[0-9]{2}-[0-9]{2}");
             if(isFull){month=Integer.parseInt(leaf.text.substring(0,2));day=Integer.parseInt(leaf.text.substring(3));LocalDate.of(2000,month,day);full++;}
-            else{need(leaf.text.matches("[1-9]|[12][0-9]|3[01]"),"literal calendar day required");day=Integer.parseInt(leaf.text);}
+            // The App may display 01..09; retain the original text in evidence and
+            // admit only the same literal day value. Full-date and strip checks remain separate.
+            else{need(leaf.text.matches("0?[1-9]|[12][0-9]|3[01]"),"literal calendar day required");day=Integer.parseInt(leaf.text);}
             result.add(new DateCell(control,leaf,month,day,isFull));
         }
         need(result.size()>=3&&result.size()<=8&&full==1,"exactly one visible full month/day in a bounded date strip required");

@@ -123,12 +123,23 @@ final class BackgroundAutoTargetResolver {
                         ||!ProfileTarget.NOTES.equals(selected.packageName()),
                         "工作资料 Moto笔记仍只支持已验证的笔记流程");
                 BackgroundAutoTargetPreferences.need(ModelProfile.LFM3.id.equals(selected.modelProfile)
-                        ||ModelProfile.MOBI047_35B.id.equals(selected.modelProfile),
-                        "通用应用任务需要该实例已保存的 LFM3 文本或 Mobi 首选模型");
+                        ||ModelProfile.MOBI047_35B.id.equals(selected.modelProfile)
+                        ||personalNotesQwenReadOnly(selected,original),
+                        "通用应用任务需要 LFM3 文本或 Mobi 首选模型；个人备忘录的 Qwen3.5 4B NPU 仅支持只读工具范围");
                 matches.add(selected);recognition=EXPLICIT_SAVED_APPLICATION;
             }
         }
         return new Resolution(owner,snapshot,matches,goals,recognition);
+    }
+    /** Model admission only: preserve the exact saved personal instance and the
+     * original OWNER tool ceiling. This grants no observation or completion. */
+    private static boolean personalNotesQwenReadOnly(
+            BackgroundAutoTargetPreferences.Entry selected,TaskAuthorization original){
+        return selected.choice.profileTarget==null&&selected.independentPersonal()
+                &&BackgroundAutoTargetPreferences.NOTES.equals(selected.packageName())
+                &&ModelProfile.QWEN35_4B.id.equals(selected.modelProfile)&&"npu".equals(selected.compute)
+                &&original.allowedTools.contains("done")
+                &&java.util.Arrays.asList("open","find_app","wait","done").containsAll(original.allowedTools);
     }
     private static final String EXPLICIT_SAVED_APPLICATION =
             "explicit_saved_application_unknown_goal.v1";

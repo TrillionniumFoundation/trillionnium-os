@@ -11,6 +11,9 @@ import org.trillionnium.hepta.background.PermissionWindowObservation;
 import org.trillionnium.hepta.background.ProfilePermissionTransient;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.Set;
 
@@ -45,6 +48,69 @@ final class ProfilePermissionAndroidAdapter implements AutoCloseable {
         need(value!=null,"permission accessibility child missing; no partial tree accepted");
         retained.add(value);return value;
     }
+
+    /** Complete target-only WINDOW census, not a permission snapshot or readiness
+     * proof. Only this adapter can issue it after two same-window root reads.
+     * The caller may use it only to coordinate another authenticated read. */
+    static final class TargetOnlyWindowCensus extends Exception {
+        private static final long serialVersionUID=1L;
+        private final ProfilePermissionAndroidAdapter issuer;
+        private final long started,finished,originalDeadline;
+        private final Map<String,Object> facts;
+        private boolean consumed;
+        private TargetOnlyWindowCensus(ProfilePermissionAndroidAdapter issuer,long started,long finished,
+                List<ProfilePermissionInitialization.Window> windows){
+            super("owned PermissionController root unavailable");
+            int task=targetOnlyTask(windows,issuer.background.displayId(),issuer.background.profileTarget().packageName);
+            need(started>=0&&finished>=started&&finished<issuer.deadline,"target-only window read expired");
+            this.issuer=issuer;this.started=started;this.finished=finished;originalDeadline=issuer.deadline;
+            List<Map<String,Object>> rows=new ArrayList<Map<String,Object>>();
+            for(ProfilePermissionInitialization.Window w:windows){
+                Map<String,Object> row=new LinkedHashMap<String,Object>();
+                row.put("window_id",w.id);row.put("display_id",w.display);row.put("task_id",w.task);
+                row.put("type",w.type);row.put("layer",w.layer);row.put("package",w.packageName);
+                row.put("active",w.active);row.put("focused",w.focused);
+                rows.add(Collections.unmodifiableMap(row));
+            }
+            Map<String,Object> e=new LinkedHashMap<String,Object>();
+            e.put("schema","hepta.permission-target-only-window-read.v1");
+            e.put("started_elapsed_ms",started);e.put("finished_elapsed_ms",finished);
+            e.put("original_deadline_elapsed_ms",originalDeadline);e.put("task_id",task);
+            e.put("complete_window_census_read_twice",true);e.put("all_roots_refreshed_and_visible",true);
+            e.put("windows",Collections.unmodifiableList(rows));e.put("permission_window_absent",true);
+            e.put("app_readiness_proved",false);e.put("grants_input",false);
+            e.put("serialized_evidence_is_authority",false);
+            facts=Collections.unmodifiableMap(e);
+        }
+        synchronized void consume(ProfilePermissionAndroidAdapter expected,long deadline,long now){
+            need(!consumed&&issuer==expected&&!issuer.closed&&deadline==originalDeadline
+                    &&issuer.deadline==deadline&&now>=finished&&now>=started&&now<deadline,
+                    "target-only window read is not this live initial preparation");
+            consumed=true;
+        }
+        Map<String,Object> evidence(){return facts;}
+    }
+    private static int targetOnlyTask(List<ProfilePermissionInitialization.Window> windows,int display,String target){
+        need(display>1&&target!=null&&!target.equals(ProfilePermissionTransient.PACKAGE)
+                &&windows!=null&&!windows.isEmpty()&&windows.size()<=16,
+                "complete target-only application window census required");
+        Set<Integer> ids=new HashSet<Integer>();int task=-1,focused=0,active=0;
+        for(ProfilePermissionInitialization.Window w:windows){
+            need(w!=null&&w.id>=0&&ids.add(w.id)&&w.display==display
+                    &&w.type==AccessibilityWindowInfo.TYPE_APPLICATION&&target.equals(w.packageName)&&w.task>0,
+                    "target-only application window identity differs");
+            if(task<0)task=w.task;
+            need(task==w.task,"target-only display includes another task");
+            if(w.focused){focused++;need(w.active,"target-only focused window is not active");}
+            if(w.active)active++;
+        }
+        need(focused==1&&active==1,"target-only current application window is ambiguous");
+        return task;
+    }
+    private void recycleReadHandles(int first){
+        while(retained.size()>first)retained.remove(retained.size()-1).recycle();
+    }
+
     private List<AccessibilityWindowInfo> selectedWindows()throws Exception{
         check();AccessibilityServiceInfo info=service.getServiceInfo();check();
         need(info!=null&&(info.flags&AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS)!=0
@@ -71,6 +137,9 @@ final class ProfilePermissionAndroidAdapter implements AutoCloseable {
         }
     }
     private void requireSameWindowCensus(List<ProfilePermissionInitialization.Window> expected)throws Exception{
+        requireSameWindowCensus(expected,false);
+    }
+    private void requireSameWindowCensus(List<ProfilePermissionInitialization.Window> expected,boolean targetOnly)throws Exception{
         List<AccessibilityWindowInfo> current=selectedWindows();
         try{
             need(current.size()==expected.size(),"permission interactive-window census changed during node read");
@@ -87,15 +156,17 @@ final class ProfilePermissionAndroidAdapter implements AutoCloseable {
                 need(root.refresh(),"permission final census root became stale");check();
                 need(!root.isPassword()&&root.getWindowId()==match.id&&match.packageName.equals(string(root.getPackageName())),
                         "permission final census package/window identity changed");
+                if(targetOnly)need(root.isVisibleToUser(),"target-only final census root is no longer visible");
             }
         }finally{for(AccessibilityWindowInfo window:current)window.recycle();}
     }
     ProfilePermissionInitialization.Snapshot observe()throws Exception{
         check();guard.authority();check();long started=SystemClock.elapsedRealtime();
+        int retainedBefore=retained.size();
         List<AccessibilityWindowInfo> windows=selectedWindows();
         try{
             AccessibilityWindowInfo pc=null;AccessibilityNodeInfo pcRoot=null;
-            int task=-1;Set<Integer> ids=new HashSet<Integer>();
+            int task=-1;Set<Integer> ids=new HashSet<Integer>();boolean targetRootsVisible=true;
             List<ProfilePermissionInitialization.Window> census=new ArrayList<ProfilePermissionInitialization.Window>();
             for(AccessibilityWindowInfo window:windows){
                 check();need(window.getDisplayId()==background.displayId()&&background.displayId()>1
@@ -113,7 +184,16 @@ final class ProfilePermissionAndroidAdapter implements AutoCloseable {
                 if(ProfilePermissionTransient.PACKAGE.equals(pkg)){
                     need(pc==null&&window.isFocused()&&root.isVisibleToUser(),"permission window absent, ambiguous or unfocused");
                     pc=window;pcRoot=root;task=actualTask;
-                }
+                }else targetRootsVisible&=root.isVisibleToUser();
+            }
+            if(pc==null&&pcRoot==null){
+                need(targetRootsVisible,"target-only application root is not visible");
+                targetOnlyTask(census,background.displayId(),background.profileTarget().packageName);
+                requireSameWindowCensus(census,true);check();
+                TargetOnlyWindowCensus absent=new TargetOnlyWindowCensus(this,started,SystemClock.elapsedRealtime(),census);
+                // No permission snapshot retains these handles. Discard this
+                // complete failed read before a later read can begin.
+                recycleReadHandles(retainedBefore);throw absent;
             }
             need(pc!=null&&pcRoot!=null,"owned PermissionController root unavailable");
             PermissionWindowObservation before=background.verifyPermissionWindow(pc.getId(),task,cancellation,deadline);

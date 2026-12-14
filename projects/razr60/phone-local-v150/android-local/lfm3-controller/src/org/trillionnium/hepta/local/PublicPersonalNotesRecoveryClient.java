@@ -56,7 +56,8 @@ final class PublicPersonalNotesRecoveryClient {
             if(cancelled!=null)cancelled.requireUnchanged(request);
             if(aborted!=null)aborted.requireUnchanged(request);
             if(mobi!=null)mobi.requireUnchanged(request);
-            if(request.releasedBeforeModel||request.initializationFailed)requireLostLaunchEntries(originals.get("result").path.getParentFile(),request.generation);
+            if(request.releasedBeforeModel||request.initializationFailed)
+                requireLostLaunchOriginals(originals.get("result").path.getParentFile(),request.generation,originals);
             if(request.postModelDrained&&!request.workflowAbortedAfterBack&&!request.mobiFixedIntentReplyLost)requireTaskEntries(originals.get("result").path.getParentFile(),true,request.workflowCloseFailed);
             for(Map.Entry<String,MobiMindPrivateFiles.Read> item:originals.entrySet()){
                 // The typed receipt already persisted both CAS inputs before unlink. The
@@ -181,7 +182,8 @@ final class PublicPersonalNotesRecoveryClient {
         boolean lostLaunch=!initialization&&!postModel&&Boolean.FALSE.equals(PublicPersonalNotesAbsenceRecovery.object(actual.get("cleanup").bytes).get("bootstrap_dispatched"))
                 &&"RELEASED".equals(PublicPersonalNotesAbsenceRecovery.object(actual.get("broker_output").bytes).optString("state"));
         if(lostLaunch||initialization){
-            requireLostLaunchEntries(task,generation);
+            MobiMindPrivateFiles.Read firstFailure=requireLostLaunchEntries(task,generation);
+            if(firstFailure!=null)actual.put("initial_failure",firstFailure);
             for(String[] item:new String[][]{{"initial_binding","background-binding.json"},{"scope_binding","scope-binding.json"},{"completion_identity","completion-installed-identity.json"}})
                 actual.put(item[0],MobiMindPrivateFiles.read(new File(task,item[1]),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true));
         }
@@ -229,7 +231,7 @@ final class PublicPersonalNotesRecoveryClient {
         String command="CLASSPATH="+quote(apk.getPath())+" /system/bin/app_process / org.trillionnium.hepta.background.PublicPersonalNotesAbsenceMain --request "+quote(request.wire());
         // The complete command must also fit the unchanged root proc-census bound.
         if(command.getBytes(StandardCharsets.UTF_8).length>=60000)throw new IOException("备忘录独立缺席恢复命令超过完整进程核验上限");
-        check.check();if(mobi!=null)mobi.requireUnchanged(request);else if(aborted!=null)aborted.requireUnchanged(request);else if(cancelled==null)requireTaskEntries(task,postModel,workflowClose);else cancelled.requireUnchanged(request);if(lostLaunch||initialization)requireLostLaunchEntries(task,generation);for(MobiMindPrivateFiles.Read first:actual.values())first.unchangedPath();
+        check.check();if(mobi!=null)mobi.requireUnchanged(request);else if(aborted!=null)aborted.requireUnchanged(request);else if(cancelled==null)requireTaskEntries(task,postModel,workflowClose);else cancelled.requireUnchanged(request);if(lostLaunch||initialization)requireLostLaunchOriginals(task,generation,actual);for(MobiMindPrivateFiles.Read first:actual.values())first.unchangedPath();
         final Process process=new ProcessBuilder("su","-c",command).redirectErrorStream(true).start();
         final Capture capture=new Capture(process.getInputStream());Thread reader=new Thread(capture,"hepta-personal-notes-recovery-read");reader.setDaemon(true);reader.start();
         boolean exited=false;
@@ -251,18 +253,38 @@ final class PublicPersonalNotesRecoveryClient {
             throw error;
         }finally{if(!exited)process.destroy();}
     }
-    private static void requireLostLaunchEntries(File task,String generation)throws Exception{
+    private static void requireLostLaunchOriginals(File task,String generation,Map<String,MobiMindPrivateFiles.Read> originals)throws Exception{
+        MobiMindPrivateFiles.Read actual=requireLostLaunchEntries(task,generation),recorded=originals.get("initial_failure");
+        if((actual==null)!=(recorded==null)||actual!=null&&!Arrays.equals(actual.bytes,recorded.bytes))
+            throw new IOException("备忘录启动恢复首错诊断在请求期间发生变化");
+        if(recorded!=null)recorded.unchangedPath();
+    }
+    private static MobiMindPrivateFiles.Read requireLostLaunchEntries(File task,String generation)throws Exception{
         String[] files=task.list();if(files==null)throw new IOException("无法完整读取备忘录启动前后的任务记录");
+        if(!requireLostLaunchNames(files,generation))return null;
+        MobiMindPrivateFiles.Read first=MobiMindPrivateFiles.read(new File(task,"initial-failure.json"),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true);
+        PublicPersonalNotesAbsenceRecovery.requireInitialFailureDiagnostic(first.bytes,
+                MobiMindPrivateFiles.read(new File(task,"result.json"),PublicPersonalNotesAbsenceRecovery.MAX_ORIGINAL,true).bytes);
+        return first;
+    }
+    /** Exact directory membership; optional diagnostic bytes are validated and
+     * bound into the Request immediately by the safe-file wrapper above. */
+    static boolean requireLostLaunchNames(String[] files,String generation)throws Exception{
+        if(files==null)throw new IOException("无法完整读取备忘录启动前后的任务记录");
+        boolean diagnostic=false;java.util.Set<String> seen=new java.util.HashSet<String>();
         java.util.Set<String> expected=new java.util.HashSet<String>(Arrays.asList("owner.json","background-binding.json","background-bootstrap.json",
                 "background-cleanup.json","result.json","scope-binding.json","completion-installed-identity.json",
                 "background-broker-"+generation+".json","background-broker-"+generation+".bin"));
         String checker="background-personal-notes-absence-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
         for(String name:files){
+            if(!seen.add(name))throw new IOException("备忘录启动恢复任务记录重复");
             if(expected.remove(name))continue;
-            if(name.matches(checker+"(?:[.]json|[.]attempt[.]json|[.]checker-output[.]bin|[.]original-(?:journal|owner|bootstrap|cleanup|result|broker_receipt|broker_output|initial_binding|scope_binding|completion_identity|origin_control|interruption_latch|current_control)[.]bin)"))continue;
+            if("initial-failure.json".equals(name)){diagnostic=true;continue;}
+            if(name.matches(checker+"(?:[.]json|[.]attempt[.]json|[.]checker-output[.]bin|[.]original-(?:journal|owner|bootstrap|cleanup|result|broker_receipt|broker_output|initial_binding|scope_binding|completion_identity|initial_failure|origin_control|interruption_latch|current_control)[.]bin)"))continue;
             throw new IOException("备忘录启动恢复发现额外的任务记录");
         }
         if(!expected.isEmpty())throw new IOException("备忘录启动恢复缺少原始任务记录");
+        return diagnostic;
     }
     private static void requireTaskEntries(File task,boolean postModel)throws Exception{
         String[] leaves=task.list();if(leaves==null)throw new IOException("备忘录独立缺席恢复的原任务目录不可读");

@@ -140,7 +140,7 @@ final class RuntimeConfigTransaction {
     }
     static byte[] selectedVisualTools(String profile,String compute)throws Exception{
         ModelProfile selected=ModelProfile.named(profile);
-        if((selected!=ModelProfile.GUI_OWL_4B&&selected!=ModelProfile.LFM3_VL_2B&&selected!=ModelProfile.GEMMA4_E2B_VL)||!"npu".equals(compute))
+        if((selected!=ModelProfile.GUI_OWL_4B&&selected!=ModelProfile.LFM3_VL_2B&&selected!=ModelProfile.GEMMA4_E2B_VL&&selected!=ModelProfile.SICO_GUI_4B)||!"npu".equals(compute))
             throw new IOException("explicit pinned visual tools require HTP0 language and GPUOpenCL vision");
         LocalRuntimeConfig config=new LocalRuntimeConfig(selected,compute,8192,4,false);
         requireSupported(config);
@@ -150,8 +150,13 @@ final class RuntimeConfigTransaction {
     }
     /** This original LFM3-VL observation choice never selects tool mode. */
     static byte[] selectedVisualObservation(String compute)throws Exception{
-        if(!"npu".equals(compute))throw new IOException("LFM3-VL requires HTP0 language and GPUOpenCL vision");
-        LocalRuntimeConfig config=new LocalRuntimeConfig(ModelProfile.LFM3_VL_2B,compute,8192,4,true);
+        return selectedVisualObservation(ModelProfile.LFM3_VL_2B.id,compute);
+    }
+    static byte[] selectedVisualObservation(String profile,String compute)throws Exception{
+        ModelProfile selected=ModelProfile.named(profile);
+        if((selected!=ModelProfile.LFM3_VL_2B&&selected!=ModelProfile.SICO_GUI_4B)||!"npu".equals(compute))
+            throw new IOException("explicit visual observation requires HTP0 language and GPUOpenCL vision");
+        LocalRuntimeConfig config=new LocalRuntimeConfig(selected,compute,8192,4,true);
         requireSupported(config);
         return new JSONObject().put("schema","hepta.local-runtime.v3").put("model_profile",config.profile.id)
                 .put("compute",compute).put("context_tokens",8192).put("threads",4).put("visual_mode","observe")
@@ -159,7 +164,7 @@ final class RuntimeConfigTransaction {
     }
     static void requireSupported(LocalRuntimeConfig config)throws IOException{
         if(config!=null&&config.nativeCalendarToolsConfiguration())return;
-        if(config!=null&&config.profile==ModelProfile.LFM3_VL_2B&&config.visualObservationOnly
+        if(config!=null&&(config.profile==ModelProfile.LFM3_VL_2B||config.profile==ModelProfile.SICO_GUI_4B)&&config.visualObservationOnly
                 &&"npu".equals(config.compute)&&config.contextTokens==8192&&config.threads==4)return;
         requireText(config);
     }

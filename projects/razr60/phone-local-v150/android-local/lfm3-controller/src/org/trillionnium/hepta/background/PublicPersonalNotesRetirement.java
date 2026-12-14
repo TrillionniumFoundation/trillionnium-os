@@ -64,7 +64,7 @@ final class PublicPersonalNotesRetirement {
                 traversed.add(node.id);
             }
             need(traversed.equals(actualTasks.keySet()),"NOTES_RETIREMENT_UNCLASSIFIED_ACTUAL_TASK");
-            this.frame=frame;history=new History(rawRecents,begin,end);recents=history.census;
+            this.frame=frame;history=new History(rawRecents,begin,end,actualTasks.keySet());recents=history.census;
             this.actualTasks=Collections.unmodifiableMap(new LinkedHashMap<Integer,BackgroundOwnedSingleTask.Task>(actualTasks));
             this.physical=Collections.unmodifiableMap(new LinkedHashMap<Integer,String>(physical));this.begin=begin;this.end=end;
         }
@@ -200,11 +200,12 @@ final class PublicPersonalNotesRetirement {
                     "NOTES_RETIREMENT_DEADLINE_OR_STALE");
             need(owner.baseline.physical.equals(physical),"NOTES_RETIREMENT_PHYSICAL_CHANGED");
             need(frames!=null&&frames.size()==6,"NOTES_RETIREMENT_COMPLETE_BATCH_REQUIRED");
-            History history=new History(rawRecents,begin,end);
+            History history=new History(rawRecents,begin,end,frames.get(0).global.allIds);
             owner.baseline.history.requireSame(history,owner.plan.ids,owner.plan.uid,Math.max(1,(end-owner.baseline.begin+999)/1000+1));
             boolean pending=false;
             for(PublicPersonalNotesCustody.Frame frame:frames){
                 need(frame.begin>=begin&&frame.end<=end,"NOTES_RETIREMENT_FRAME_OUTSIDE_BATCH");globalFacts(frame.global);
+                history.census.requireHistoryCandidatesDetached(frame.global.allIds);
                 pending|=owner.plan.verifyPendingRead(frame,history.census,now);
             }
             return pending;
@@ -405,9 +406,12 @@ final class PublicPersonalNotesRetirement {
         private final Map<Integer,String> internal=new LinkedHashMap<Integer,String>(),visible=new LinkedHashMap<Integer,String>();
         private final Map<Integer,Long> ages=new LinkedHashMap<Integer,Long>();
         History(String raw){this(raw,-1,-1);}
-        History(String raw,long sampleBegin,long sampleEnd){
+        History(String raw,long sampleBegin,long sampleEnd){this(raw,sampleBegin,sampleEnd,null);}
+        History(String raw,long sampleBegin,long sampleEnd,Set<Integer> currentTaskIds){
             this.raw=raw;this.sampleBegin=sampleBegin;this.sampleEnd=sampleEnd;
-            census=PublicOwnGroupPhysicalFence.inspectRecents(raw);
+            census=currentTaskIds==null?PublicOwnGroupPhysicalFence.inspectRecents(raw)
+                    :PublicOwnGroupPhysicalFence.inspectHistoryCandidates(raw);
+            if(currentTaskIds!=null)census.requireHistoryCandidatesDetached(currentTaskIds);
             int start=raw.indexOf(INTERNAL),end=raw.indexOf(VISIBLE);boolean omitted=end<0;
             need(start>=0&&start==raw.lastIndexOf(INTERNAL)&&(omitted||(end>start&&end==raw.lastIndexOf(VISIBLE))),"NOTES_RETIREMENT_HISTORY_SECTIONS");
             if(omitted)end=raw.length();

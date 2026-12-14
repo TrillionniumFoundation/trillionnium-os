@@ -11,14 +11,17 @@ import java.util.Map;
  */
 final class NativeCalendarDateProtocol implements AutoCloseable {
     interface Clock {long elapsedRealtime();}
+    interface RawJournal {void write(String leaf,Map<String,Object> value)throws Exception;}
     static final long ACTION_MS=8000L;
     final NativeCalendarDateEnvelope source;
     final String grammar,grammarSha256;
     private boolean modelConsumed,claimConsumed,closed;
     private String runId,rawSha256;
-    private long modelCompleted,deadline;
+    private long modelCompleted,deadline,taskDeadline;
     private NativeCalendarDateIntent intent;
     private Consumption consumption;
+    private boolean originalOcrSource;
+    private Map<String,Object> originalOcrReceipt;
 
     NativeCalendarDateProtocol(NativeCalendarDateEnvelope source){
         need(source!=null,"original calendar pixel envelope required");this.source=source;
@@ -30,24 +33,146 @@ final class NativeCalendarDateProtocol implements AutoCloseable {
      */
     synchronized NativeCalendarDateIntent propose(String raw,String actualRunId,long completed,
             long originalActionDeadline,long originalTaskDeadline)throws Exception{
+        return proposeInternal(raw,actualRunId,completed,originalActionDeadline,originalTaskDeadline,null,null,false);
+    }
+    /** Production calls this only after the opaque Adapter proof has been bound.
+     * Persist the exact untrusted output before semantic parsing. This record
+     * describes transport provenance, not an accepted date or input capability.
+     * A write failure, malformed output or refusal spends the same model slot. */
+    synchronized NativeCalendarDateIntent proposeRecorded(String raw,String actualRunId,long completed,
+            long originalActionDeadline,long originalTaskDeadline,Map<String,Object> acceptedRequest,RawJournal journal)throws Exception{
+        return proposeInternal(raw,actualRunId,completed,originalActionDeadline,originalTaskDeadline,acceptedRequest,journal,true);
+    }
+    private NativeCalendarDateIntent proposeInternal(String raw,String actualRunId,long completed,
+            long originalActionDeadline,long originalTaskDeadline,Map<String,Object> acceptedRequest,RawJournal journal,boolean record)throws Exception{
         need(!closed&&!modelConsumed,"calendar protocol model slot already consumed");modelConsumed=true;
         try{
             need(NativeAppEvidence.id(actualRunId)&&completed>=source.facts.capturedElapsedMs
                     &&originalActionDeadline>completed&&originalActionDeadline-completed<=ACTION_MS
                     &&originalActionDeadline<=originalTaskDeadline,"original run and bounded unchanged task/action clocks required");
             source.requireUnchangedOriginal();
-            intent=NativeCalendarDateIntent.parse(raw,source);runId=actualRunId;rawSha256=NativeAppEvidence.hash(raw);
-            modelCompleted=completed;deadline=originalActionDeadline;return intent;
+            if(record){
+                need(journal!=null,"original raw journal required before semantic parsing");
+                Map<String,Object> original=rawReceipt(raw,actualRunId,completed,originalActionDeadline,originalTaskDeadline,acceptedRequest);
+                journal.write("native-calendar-model-raw-"+actualRunId+".json",original);
+            }
+            intent=NativeCalendarDateIntent.parse(raw,source);
+            need(source.projection==null||NativeCalendarDateIntent.COMPACT_GRID_ACTION.equals(intent.modelAction),
+                    "original compact calendar protocol reply required");
+            runId=actualRunId;rawSha256=NativeAppEvidence.hash(raw);
+            modelCompleted=completed;deadline=originalActionDeadline;taskDeadline=originalTaskDeadline;return intent;
         }catch(Exception failure){closed=true;throw failure;}
+    }
+    private Map<String,Object> rawReceipt(String raw,String actualRunId,long completed,long actionDeadline,
+            long taskDeadline,Map<String,Object> accepted){
+        need(raw!=null&&accepted!=null,"complete original raw and bound request evidence required");
+        String hash=NativeAppEvidence.hash(raw);
+        if("hepta.vlm.accepted-request.v2".equals(accepted.get("schema")))
+            requireResidentRawReceipt(accepted,actualRunId,hash);
+        else{
+        need("hepta.vlm.accepted-request.v1".equals(accepted.get("schema"))
+                &&source.facts.taskId.equals(accepted.get("task_id"))&&source.facts.ownerSha.equals(accepted.get("owner_sha256"))
+                &&source.facts.observationId.equals(accepted.get("observation_id"))
+                &&source.facts.generation.equals(accepted.get("background_generation"))
+                &&actualRunId.equals(accepted.get("request_id"))&&hash.equals(accepted.get("raw_sha256"))
+                &&source.modelImage().imageSha256.equals(accepted.get("screen_sha256"))
+                &&grammarSha256.equals(accepted.get("grammar_sha256"))
+                &&NativeAppEvidence.id((String)accepted.get("task_generation"))&&NativeAppEvidence.id((String)accepted.get("generation"))
+                &&NativeAppEvidence.sha((String)accepted.get("app_receipt_sha256"))&&NativeAppEvidence.sha((String)accepted.get("delivery_receipt_sha256"))
+                &&Boolean.TRUE.equals(accepted.get("actual_private_adapter_request"))
+                &&Boolean.FALSE.equals(accepted.get("grants_android_dispatch"))&&Boolean.FALSE.equals(accepted.get("date_or_business_verified")),
+                "raw record differs from the original bound model request");
+        }
+        Map<String,Object> e=new LinkedHashMap<String,Object>();
+        e.put("schema","hepta.native-calendar-model-raw-receipt.v1");e.put("task_id",source.facts.taskId);
+        e.put("request_id",actualRunId);e.put("observation_id",source.facts.observationId);
+        e.put("source_screen_sha256",source.pngSha256);e.put("model_image_sha256",source.modelImage().imageSha256);
+        e.put("grammar_sha256",grammarSha256);e.put("accepted_transport_request",accepted);
+        e.put("raw_text",raw);e.put("raw_utf8_bytes",raw.getBytes(StandardCharsets.UTF_8).length);e.put("raw_sha256",hash);
+        e.put("model_received_elapsed_ms",completed);e.put("original_action_deadline_elapsed_ms",actionDeadline);
+        e.put("original_task_deadline_elapsed_ms",taskDeadline);e.put("semantic_status","not_evaluated_at_archive");
+        e.put("model_slot_consumed",true);e.put("raw_model_output_rewritten",false);
+        e.put("date_semantics_accepted",false);e.put("fresh_capture_consumed",false);
+        e.put("calendar_permit_issued",false);e.put("android_dispatch_authority",false);
+        return NativeAppEvidence.immutableMap(e);
+    }
+    /** Archival v2 provenance only; Session must bind its private capability first. */
+    private void requireResidentRawReceipt(Map<String,Object> accepted,String actualRunId,String hash){
+        Object seq=accepted.get("request_sequence");
+        long sequence=seq instanceof Integer||seq instanceof Long?((Number)seq).longValue():-1L;
+        need("hepta.vlm.accepted-request.v2".equals(accepted.get("schema"))
+                &&source.facts.taskId.equals(accepted.get("task_id"))&&source.facts.ownerSha.equals(accepted.get("owner_sha256"))
+                &&source.facts.observationId.equals(accepted.get("observation_id"))
+                &&source.facts.generation.equals(accepted.get("background_generation"))
+                &&actualRunId.equals(accepted.get("request_id"))&&hash.equals(accepted.get("raw_sha256"))
+                &&source.modelImage().imageSha256.equals(accepted.get("screen_sha256"))
+                &&grammarSha256.equals(accepted.get("grammar_sha256"))
+                &&NativeAppEvidence.id((String)accepted.get("task_generation"))&&NativeAppEvidence.id((String)accepted.get("generation"))
+                &&NativeAppEvidence.sha((String)accepted.get("app_receipt_sha256"))&&NativeAppEvidence.sha((String)accepted.get("delivery_receipt_sha256"))
+                &&Boolean.TRUE.equals(accepted.get("actual_private_adapter_request"))
+                &&Boolean.FALSE.equals(accepted.get("grants_android_dispatch"))&&Boolean.FALSE.equals(accepted.get("date_or_business_verified"))
+                &&"task-resident-v2".equals(accepted.get("lifecycle_mode"))
+                &&NativeAppEvidence.sha((String)accepted.get("native_retired_sha256"))
+                &&NativeAppEvidence.id((String)accepted.get("request_nonce"))&&sequence>=1&&sequence<=64
+                &&Boolean.TRUE.equals(accepted.get("native_request_retired"))
+                &&Boolean.TRUE.equals(accepted.get("same_process_still_alive_at_acceptance"))
+                &&Boolean.TRUE.equals(accepted.get("native_contract_valid"))
+                &&Boolean.FALSE.equals(accepted.get("process_exit_observed"))
+                &&Boolean.FALSE.equals(accepted.get("generation_cleanup_known"))
+                &&Boolean.FALSE.equals(accepted.get("generation_cleanup_verified"))
+                &&accepted.containsKey("native_exit_code")&&accepted.get("native_exit_code")==null,
+                "raw record differs from the original bound model request");
+    }
+    /** Separate data provenance. This is never a model raw/AcceptedRequest and
+     * cannot grant input. The Session independently owns the actual OCR producer. */
+    synchronized NativeCalendarDateIntent proposeOriginalOcr(NativeCalendarOcrEvidence.DateCandidate candidate,
+            String candidateId,long returned,long actionDeadline,long originalTaskDeadline,
+            Map<String,Object> originalReceipt,RawJournal journal)throws Exception{
+        need(!closed&&!modelConsumed,"calendar proposal slot already consumed");modelConsumed=true;
+        try{
+            need(candidate!=null&&NativeAppEvidence.id(candidateId)&&returned>=source.facts.capturedElapsedMs
+                    &&actionDeadline>returned&&actionDeadline-returned<=ACTION_MS
+                    &&actionDeadline<=originalTaskDeadline&&originalReceipt!=null&&journal!=null,
+                    "typed original OCR and bounded unchanged action/task clocks required");
+            candidate.requireFor(source);source.requireUnchangedOriginal();
+            NativeCalendarDateIntent proposed=NativeCalendarDateIntent.fromOriginalOcr(source,candidate);
+            Map<String,Object> record=new LinkedHashMap<String,Object>();
+            record.put("schema","hepta.native-calendar-original-ocr-proposal.v1");
+            record.put("task_id",source.facts.taskId);record.put("candidate_id",candidateId);
+            record.put("original_observation",originalReceipt);record.put("candidate",candidate.evidence());
+            record.put("intent",proposed.evidence());record.put("ocr_returned_elapsed_ms",returned);
+            record.put("original_action_deadline_elapsed_ms",actionDeadline);
+            record.put("original_task_deadline_elapsed_ms",originalTaskDeadline);
+            record.put("model_raw_created",false);record.put("accepted_model_receipt_created",false);
+            record.put("candidate_slot_consumed",true);record.put("grants_dispatch_authority",false);
+            journal.write("native-calendar-original-ocr-proposal.json",NativeAppEvidence.immutableMap(record));
+            originalOcrSource=true;originalOcrReceipt=NativeAppEvidence.immutableMap(originalReceipt);
+            runId=candidateId;rawSha256=null;modelCompleted=returned;deadline=actionDeadline;
+            taskDeadline=originalTaskDeadline;intent=proposed;return proposed;
+        }catch(Exception refused){closed=true;throw refused;}
     }
     /** Consumes the sole local protocol claim BEFORE any failure or handoff.
      * Even an invalid/expired fresh frame cannot be retried with this object.
      * This does not mark an actual effect entered, and cannot mint an input permit.
      */
     synchronized Consumption consumeFresh(NativeCalendarDateEnvelope fresh,Clock clock)throws Exception{
+        return consumeFresh(fresh,clock,null);
+    }
+    synchronized Consumption consumeFresh(NativeCalendarDateEnvelope fresh,Clock clock,
+            NativeCalendarOcrEvidence.Grid originalOcr)throws Exception{
         need(!closed&&intent!=null&&modelConsumed&&!claimConsumed,"one unconsumed original proposal required");claimConsumed=true;
         try{
-            requireDeadline(clock);source.requireUnchangedOriginal();Map<String,Object> pixels=source.requireFreshReplacement(fresh,modelCompleted,clock);
+            requireDeadline(clock);
+            if(originalOcr!=null)originalOcr.requireFor(source,taskDeadline);
+            source.requireUnchangedOriginal();
+            if(originalOcrSource){
+                need(originalOcr!=null&&intent.originalOcrCandidate!=null,"same original OCR grid/candidate required");
+                intent.originalOcrCandidate.requireFor(source,originalOcr);
+            }
+            // OCR has no model grid. Retain the entire month crop byte-for-pixel;
+            // never use the model-dependent lower-price exclusion for this source.
+            Map<String,Object> pixels=source.requireFreshReplacement(fresh,modelCompleted,clock,
+                    originalOcrSource?null:originalOcr,intent);
             need(fresh.monthRegion.contains(intent.cell),"cell no longer belongs to the same target month");long finalNow=requireDeadline(clock);
             consumption=new Consumption(this,fresh,finalNow,pixels);return consumption;
         }catch(Exception failure){closed=true;throw failure;}
@@ -93,11 +218,14 @@ final class NativeCalendarDateProtocol implements AutoCloseable {
         private final Map<String,Object> protectedPixels;
         private Consumption(NativeCalendarDateProtocol p,NativeCalendarDateEnvelope f,long at,Map<String,Object> pixels){
             protocol=p;fresh=f;consumedElapsed=at;protectedPixels=NativeAppEvidence.immutableMap(pixels);}
-        Map<String,Object> evidence(){Map<String,Object> e=new LinkedHashMap<String,Object>();e.put("schema","hepta.native-calendar-protocol-consumption.v1");
-            e.put("model_run_id",protocol.runId);e.put("raw_sha256",protocol.rawSha256);e.put("grammar_sha256",protocol.grammarSha256);
+        Map<String,Object> evidence(){Map<String,Object> e=new LinkedHashMap<String,Object>();
+            e.put("schema",protocol.originalOcrSource?"hepta.native-calendar-ocr-protocol-consumption.v1":"hepta.native-calendar-protocol-consumption.v1");
+            if(protocol.originalOcrSource){e.put("candidate_id",protocol.runId);e.put("actual_ocr_observation",protocol.originalOcrReceipt);
+                e.put("model_issued",false);}
+            else{e.put("model_run_id",protocol.runId);e.put("raw_sha256",protocol.rawSha256);e.put("grammar_sha256",protocol.grammarSha256);}
             e.put("source",protocol.source.evidence());e.put("fresh_capture",fresh.evidence());e.put("intent",protocol.intent.evidence());
             e.put("protected_pixel_comparison",protectedPixels);
-            e.put("model_completed_elapsed_ms",protocol.modelCompleted);e.put("original_action_deadline_elapsed_ms",protocol.deadline);
+            e.put(protocol.originalOcrSource?"ocr_returned_elapsed_ms":"model_completed_elapsed_ms",protocol.modelCompleted);e.put("original_action_deadline_elapsed_ms",protocol.deadline);
             e.put("protocol_consumed_elapsed_ms",consumedElapsed);e.put("replay_allowed",false);
             e.put("actual_input_started",false);e.put("grants_broker_or_service_authority",false);return NativeAppEvidence.immutableMap(e);}
     }
@@ -113,10 +241,12 @@ final class NativeCalendarDateProtocol implements AutoCloseable {
     }
     private static String projectedGrammar(NativeCalendarDateEnvelope e){
         int rows=e.projection.modelCellCandidates().size()/7;
-        String head=literal("{")+" ws "+field("reason","reason-string")+comma()+field("action",value(NativeCalendarDateIntent.GRID_ACTION))
-                +comma()+field("observation_id",value(e.facts.observationId))+comma()+field("package",value(NativeAppGoal.CTRIP_PACKAGE))
-                +comma()+field("goal_sha256",value(e.goal.contractSha256))
-                +comma()+field("screen_sha256",value(e.pngSha256))+comma()+field("visible_days","visible-days")+" ws "+literal("}");
+        // V2 spends the unchanged output budget on observed slots. The original
+        // Offer/grammar object and private AcceptedRequest retain all immutable
+        // task/owner/package/goal/image bindings; no raw text is repaired.
+        String head=literal("{")+" ws "+field("visible_days","visible-days")
+                +comma()+field("action",value(NativeCalendarDateIntent.COMPACT_GRID_ACTION))
+                +comma()+field("observation_id",value(e.facts.observationId))+" ws "+literal("}");
         StringBuilder grammar=new StringBuilder("root ::= ws read-days ws\nread-days ::= ").append(head);
         grammar.append("\nvisible-days ::= ").append(literal("\""));
         for(int row=0;row<rows;row++){

@@ -78,6 +78,44 @@ public final class ObservationStabilityGate {
     private FrameKey previous;
     private boolean retired;
 
+    /** Main-admitted identity of one already-started same-frame read; no image or effect authority. */
+    static final class InFlightRead {
+        private final ObservationStabilityGate owner;
+        private final FrameKey previous;
+        private final long previousAt,admittedAt;
+        private boolean consumed;
+        private InFlightRead(ObservationStabilityGate owner,FrameKey previous,long previousAt,long admittedAt){
+            this.owner=owner;this.previous=previous;this.previousAt=previousAt;this.admittedAt=admittedAt;
+        }
+    }
+    private InFlightRead inFlightRead;
+    private void invalidateInFlightRead(){
+        if(inFlightRead!=null)inFlightRead.consumed=true;
+        inFlightRead=null;
+    }
+    /** Only an existing complete key may bind a read before the original settle cutoff. */
+    synchronized InFlightRead beginInFlightRead(long now,FrameKey expectedPrevious){
+        if(inFlightRead!=null||!requestAlive(now,true)||now>=settleDeadline
+                ||expectedPrevious==null||expectedPrevious.truncated||previous==null||previous.truncated
+                ||!previous.equals(expectedPrevious)||now<previousAt||now-previousAt<SAMPLE_GAP_MS)return null;
+        inFlightRead=new InFlightRead(this,previous,previousAt,now);return inFlightRead;
+    }
+    /** Finish that one real read inside the unchanged caller deadline; never admit a late new sample. */
+    synchronized Result completeInFlightRead(InFlightRead read,long now,long readStarted,long readCompleted,
+                                             FrameKey actual,boolean allowed){
+        boolean current=read!=null&&read.owner==this&&inFlightRead==read&&!read.consumed;
+        if(read!=null&&read.owner==this)read.consumed=true;
+        if(inFlightRead==read)inFlightRead=null;
+        if(retired||!allowed)return Result.CANCELLED;
+        if(!requestAlive(now,true))return Result.EXPIRED;
+        if(!current||now<settleDeadline||readStarted<read.admittedAt||readStarted>=settleDeadline
+                ||readCompleted<readStarted||readCompleted>now||previous==null||actual==null||actual.truncated
+                ||previousAt!=read.previousAt||!previous.equals(read.previous)||!read.previous.equals(actual)
+                ||now<previousAt||now-previousAt<SAMPLE_GAP_MS)return Result.EXPIRED;
+        return Result.READY;
+    }
+
+
     public ObservationStabilityGate(long started,long requestDeadline){
         if(started<0||requestDeadline<0)throw new IllegalArgumentException("elapsed deadlines required");
         this.started=started;this.lastClock=started;this.requestDeadline=requestDeadline;
@@ -85,12 +123,13 @@ public final class ObservationStabilityGate {
         this.settleDeadline=Math.min(end,requestDeadline);
     }
     /** A screenshot may finish after the settle phase, but never after the caller's deadline. */
-    public boolean requestAlive(long now,boolean allowed){
+    public synchronized boolean requestAlive(long now,boolean allowed){
         if(retired||!allowed||now<started||now<lastClock||now>=requestDeadline)return false;
         lastClock=now;return true;
     }
     /** Null means no active root this time. It is not an empty, stable observation. */
-    public Result sample(long now,FrameKey frame,boolean allowed){
+    public synchronized Result sample(long now,FrameKey frame,boolean allowed){
+        invalidateInFlightRead();
         if(retired||!allowed)return Result.CANCELLED;
         if(!requestAlive(now,true)||now>=settleDeadline)return Result.EXPIRED;
         if(frame==null){previous=null;previousAt=0;return Result.WAIT;}
@@ -101,7 +140,8 @@ public final class ObservationStabilityGate {
     }
     /** Explicit classified pair over two REAL keys. The caller must have compared complete values.
      * This timing helper grants no action or graph authority and never substitutes a digest. */
-    Result sampleClassifiedPair(long now,FrameKey expectedPrevious,long expectedAt,FrameKey actual,boolean allowed){
+    synchronized Result sampleClassifiedPair(long now,FrameKey expectedPrevious,long expectedAt,FrameKey actual,boolean allowed){
+        invalidateInFlightRead();
         if(retired||!allowed)return Result.CANCELLED;
         if(!requestAlive(now,true)||now>=settleDeadline)return Result.EXPIRED;
         boolean sameWindow=expectedPrevious!=null&&actual!=null&&!expectedPrevious.truncated&&!actual.truncated
@@ -115,7 +155,7 @@ public final class ObservationStabilityGate {
         return Result.WAIT;
     }
     /** Drop evidence after a changed screenshot; the original deadlines do not move. */
-    public void resetEvidence(){previous=null;previousAt=0;}
+    public synchronized void resetEvidence(){invalidateInFlightRead();previous=null;previousAt=0;}
     public long nextSampleDelay(long now){return Math.max(0,Math.min(SAMPLE_GAP_MS,settleDeadline-now));}
-    public void retire(){retired=true;previous=null;}
+    public synchronized void retire(){invalidateInFlightRead();retired=true;previous=null;}
 }

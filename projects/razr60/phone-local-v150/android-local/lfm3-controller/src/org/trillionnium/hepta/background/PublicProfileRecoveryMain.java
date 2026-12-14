@@ -81,8 +81,10 @@ public final class PublicProfileRecoveryMain {
         ProfilePackages.Readback installation=pm.read(r.target.profile.userId,r.target.packageName,true,r.deadline);
         need(r.target.same(installation.target),"PUBLIC_RECOVERY_TARGET_INSTALLATION_CHANGED");
         ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(atm,r.target,()->r.deadline);live.requireDedicatedEmpty(r.target);r.requireRecordedLiveAbsent(live);
-        String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
-        PublicProfileRecentHistory.Snapshot recents=PublicProfileRecentHistory.absence(recentRaw,r.target);r.requireRecordedRecentsAbsent(recentRaw);
+        long recentBegan=SystemClock.elapsedRealtime();String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
+        PublicProfileRecentHistory.HistoryContext historyContext=PublicProfileRecentHistory.currentContext(recentRaw,r.target,live);
+        PublicProfileRecentHistory.Snapshot recents=PublicProfileRecentHistory.currentAbsence(recentRaw,r.target,live,
+                recentBegan,r.deadline,SystemClock::elapsedRealtime);r.requireRecordedRecentsAbsent(recentRaw,historyContext);
         JSONObject displays=displays(dm,r);
         Map<Integer,String> physical=PublicOwnGroupPhysicalReader.read(wm,dm,r.target,()->r.deadline);
         if(!first)processes=processes(proc,r);
@@ -94,7 +96,7 @@ public final class PublicProfileRecoveryMain {
                 .put("target_sha256",installation.target.sha256);
     }
     private static JSONObject processes(AndroidProc proc,PublicProfileAbsenceRecovery.Request r)throws Exception{
-        return ProfileRecoveryProcesses.capture(proc,android.os.Process.myPid(),r.ownerUid,r.generation,r.started,r.deadline);
+        return ProfileRecoveryProcesses.captureBusiness(proc,android.os.Process.myPid(),r.ownerUid,r.generation,r.started,r.deadline);
     }
     private static JSONObject liveEvidence(ProfileTaskPolicy.Snapshot snapshot,PublicProfileAbsenceRecovery.Request request)throws Exception{
         ProfileTarget target=request.target;
@@ -104,9 +106,9 @@ public final class PublicProfileRecoveryMain {
         StringBuilder raw=new StringBuilder("roots\n");for(String row:roots.values())raw.append(row).append('\n');raw.append("leaves\n");for(String row:leaves.values())raw.append(row).append('\n');
         JSONObject result=new JSONObject().put("complete",true).put("root_count",roots.size()).put("leaf_count",leaves.size())
                 .put("snapshot_sha256",ProfileIdentity.sha(raw.toString())).put("target_user_id",target.profile.userId).put("target_task_ids",new JSONArray());
+        result.put("all_task_ids",new JSONArray(new java.util.TreeSet<Integer>(snapshot.allIds)));
         if(request.postlaunch){request.requireRecordedLiveAbsent(snapshot);
-            result.put("all_task_ids",new JSONArray(new java.util.TreeSet<Integer>(snapshot.allIds)))
-                    .put("recorded_owned_ids_absent",true).put("recorded_display_empty",true);}
+            result.put("recorded_owned_ids_absent",true).put("recorded_display_empty",true);}
         return result;
     }
     private static JSONObject displays(DisplayManager dm,PublicProfileAbsenceRecovery.Request r)throws Exception{
@@ -126,7 +128,10 @@ public final class PublicProfileRecoveryMain {
     private static void failure(AtomicBoolean emitted,PublicProfileAbsenceRecovery.Request request,String code){try{
         emit(emitted,new JSONObject().put("schema",request==null?PublicProfileAbsenceRecovery.SCHEMA:request.proofSchema()).put("request_id",request==null?JSONObject.NULL:request.requestId)
                 .put("cleanup_known",false).put("error",code));}catch(Throwable ignored){System.err.println("public_profile_recovery_output_failed");}}
-    private static void emit(AtomicBoolean emitted,JSONObject value){if(emitted.compareAndSet(false,true)){System.out.println(value.toString());System.out.flush();}}
+    private static void emit(AtomicBoolean emitted,JSONObject value)throws Exception{
+        byte[] wire=PublicProfileRecoveryTransport.encode(value);
+        if(emitted.compareAndSet(false,true)){System.out.println(new String(wire,java.nio.charset.StandardCharsets.UTF_8));System.out.flush();}
+    }
     private static void need(boolean b,String code)throws IOException{PublicProfileAbsenceRecovery.need(b,code);}
     private static final class AndroidProc implements ProfileRecoveryProcesses.Proc {
         final PublicProfileAbsenceRecovery.Request request;

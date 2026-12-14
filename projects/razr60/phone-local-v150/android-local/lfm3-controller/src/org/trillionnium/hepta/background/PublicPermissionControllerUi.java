@@ -10,28 +10,49 @@ import java.util.Objects;
  * to its authenticated socket peer and retain a real, freshly read task token. */
 public final class PublicPermissionControllerUi {
     public static final String COMPONENT="org.trillionnium.hepta.local/org.trillionnium.hepta.local.MainActivity";
+    public static final String BACKGROUND_COMPONENT="org.trillionnium.hepta.local/org.trillionnium.hepta.local.BackgroundControlActivity";
+    public static final String BACKGROUND_AFFINITY="org.trillionnium.hepta.local.background_control";
+    public static final int BACKGROUND_FLAGS=0x18800000;
     private static final String LOCATOR="hepta.main-activity-start-locator.v1";
+    private static final String BACKGROUND_LOCATOR="hepta.background-control-start-locator.v1";
     private static final long MAX_START_AGE_MS=15000;
     private PublicPermissionControllerUi(){}
     private static void need(boolean ok,String code){if(!ok)throw new IllegalArgumentException(code);}
 
     public static final class Locator {
+        public static final int MAX_WIRE_CHARS=1700;
         public final int uid,pid,task,display;
         public final long captured;
-        public final String ownerSha256;
+        public final String ownerSha256,component,displayUniqueId,displayName,controlGeneration;
+        public final boolean background;
         private Locator(int uid,int pid,int task,int display,long captured,String owner){
-            need(uid>=10000&&uid<90000&&pid>0&&task>0&&(display==0||display==1)
-                    &&captured>=0&&ProfileIdentity.hash(owner),"CONTROLLER_UI_LOCATOR_INVALID");
-            this.uid=uid;this.pid=pid;this.task=task;this.display=display;this.captured=captured;ownerSha256=owner;
+            this(uid,pid,task,display,captured,owner,null,null,null);
         }
-        public String wire(){return LOCATOR+"|main_activity_user_button|"+uid+"|"+pid+"|"+task+"|"+display+"|"+captured+"|"+ownerSha256;}
+        private Locator(int uid,int pid,int task,int display,long captured,String owner,
+                String unique,String name,String generation){
+            background=unique!=null||name!=null||generation!=null;
+            need(uid>=10000&&uid<90000&&pid>0&&task>0&&(background?display>1:(display==0||display==1))
+                    &&captured>=0&&ProfileIdentity.hash(owner),"CONTROLLER_UI_LOCATOR_INVALID");
+            if(background)need(label(unique)&&unique.startsWith("virtual:")&&label(name)
+                    &&ProfileIdentity.uuid(generation),"CONTROLLER_UI_BACKGROUND_LOCATOR_INVALID");
+            this.uid=uid;this.pid=pid;this.task=task;this.display=display;this.captured=captured;ownerSha256=owner;
+            component=background?BACKGROUND_COMPONENT:COMPONENT;displayUniqueId=unique;displayName=name;controlGeneration=generation;
+        }
+        public String wire(){
+            String prefix=background?BACKGROUND_LOCATOR+"|background_control_user_button":LOCATOR+"|main_activity_user_button";
+            return prefix+"|"+uid+"|"+pid+"|"+task+"|"+display+"|"+captured+"|"+ownerSha256
+                    +(background?"|"+controlGeneration+"|"+encode(displayUniqueId)+"|"+encode(displayName):"");
+        }
         public static Locator fromWire(String wire){
-            need(wire!=null&&wire.length()<=320,"CONTROLLER_UI_LOCATOR_INVALID");
+            need(wire!=null&&wire.length()<=MAX_WIRE_CHARS,"CONTROLLER_UI_LOCATOR_INVALID");
             String[] p=wire.split("\\|",-1);
-            need(p.length==8&&LOCATOR.equals(p[0])&&"main_activity_user_button".equals(p[1]),"CONTROLLER_UI_LOCATOR_SOURCE");
+            boolean main=p.length==8&&LOCATOR.equals(p[0])&&"main_activity_user_button".equals(p[1]);
+            boolean background=p.length==11&&BACKGROUND_LOCATOR.equals(p[0])&&"background_control_user_button".equals(p[1]);
+            need(main||background,"CONTROLLER_UI_LOCATOR_SOURCE");
             for(int i=2;i<=6;i++)need(p[i].matches("0|[1-9][0-9]*"),"CONTROLLER_UI_LOCATOR_INTEGER");
             try{
-                Locator out=new Locator(Integer.parseInt(p[2]),Integer.parseInt(p[3]),Integer.parseInt(p[4]),Integer.parseInt(p[5]),Long.parseLong(p[6]),p[7]);
+                Locator out=main?new Locator(Integer.parseInt(p[2]),Integer.parseInt(p[3]),Integer.parseInt(p[4]),Integer.parseInt(p[5]),Long.parseLong(p[6]),p[7]):
+                        new Locator(Integer.parseInt(p[2]),Integer.parseInt(p[3]),Integer.parseInt(p[4]),Integer.parseInt(p[5]),Long.parseLong(p[6]),p[7],decode(p[9]),decode(p[10]),p[8]);
                 need(out.wire().equals(wire),"CONTROLLER_UI_LOCATOR_NONCANONICAL");return out;
             }catch(NumberFormatException bad){throw new IllegalArgumentException("CONTROLLER_UI_LOCATOR_INTEGER",bad);}
         }
@@ -40,6 +61,48 @@ public final class PublicPermissionControllerUi {
      * the main thread. The broker still treats this result solely as a hint. */
     public static Locator fromMainActivityButton(int uid,int pid,int task,int display,long captured,String ownerSha256){
         return new Locator(uid,pid,task,display,captured,ownerSha256);
+    }
+    /** The final BackgroundControlActivity supplies its current entry identity.
+     * Serialized values remain hints; the broker independently reads the real
+     * task token, component, manifest mode and virtual display identity. */
+    public static Locator fromBackgroundControlButton(int uid,int pid,int task,int display,long captured,String ownerSha256,
+            String unique,String name,String generation){
+        return new Locator(uid,pid,task,display,captured,ownerSha256,unique,name,generation);
+    }
+    private static boolean label(String value){
+        if(value==null||value.isEmpty()||value.length()>256)return false;
+        for(int i=0;i<value.length();i++)if(value.charAt(i)<32||value.charAt(i)==127)return false;
+        return value.getBytes(java.nio.charset.StandardCharsets.UTF_8).length<=512;
+    }
+    private static String encode(String value){return java.util.Base64.getUrlEncoder().withoutPadding()
+            .encodeToString(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));}
+    private static String decode(String value){
+        try{return java.nio.charset.StandardCharsets.UTF_8.newDecoder()
+                .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+                .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+                .decode(java.nio.ByteBuffer.wrap(java.util.Base64.getUrlDecoder().decode(value))).toString();}
+        catch(Exception invalid){throw new IllegalArgumentException("CONTROLLER_UI_LOCATOR_ENCODING",invalid);}
+    }
+
+    /** Actual framework observations only; no wire deserializer or effect. */
+    public static final class BackgroundState {
+        final int display,type,flags,launchMode,intentFlags;
+        final String unique,name,affinity;
+        final boolean valid;
+        public BackgroundState(int display,int type,int flags,String unique,String name,boolean valid,
+                int launchMode,String affinity,int intentFlags){
+            this.display=display;this.type=type;this.flags=flags;this.unique=unique;this.name=name;this.valid=valid;
+            this.launchMode=launchMode;this.affinity=affinity;this.intentFlags=intentFlags;
+        }
+        void require(Locator locator){
+            need(locator.background&&display==locator.display&&display>1&&type==5&&flags==7040&&valid
+                    &&locator.displayUniqueId.equals(unique)&&locator.displayName.equals(name)
+                    // Android TaskInfo may expose the UID-qualified runtime affinity.
+                    // Only the bound App UID or the exact manifest spelling is admitted.
+                    &&launchMode==0&&(BACKGROUND_AFFINITY.equals(affinity)
+                        ||(locator.uid+":"+BACKGROUND_AFFINITY).equals(affinity))&&intentFlags==BACKGROUND_FLAGS,
+                    "CONTROLLER_UI_BACKGROUND_IDENTITY_CHANGED");
+        }
     }
 
     /** Broker copies these values from its already authenticated live scope. */
@@ -61,11 +124,17 @@ public final class PublicPermissionControllerUi {
         final Object token;
         final String intentComponent,base,top,real,orig;
         final boolean running,visible;
+        final BackgroundState backgroundState;
         public Task(int id,int display,int user,int parent,int uid,int topUid,int activities,Object token,
                 String intentComponent,String base,String top,String real,String orig,boolean running,boolean visible){
+            this(id,display,user,parent,uid,topUid,activities,token,intentComponent,base,top,real,orig,running,visible,null);
+        }
+        public Task(int id,int display,int user,int parent,int uid,int topUid,int activities,Object token,
+                String intentComponent,String base,String top,String real,String orig,boolean running,boolean visible,
+                BackgroundState backgroundState){
             this.id=id;this.display=display;this.user=user;this.parent=parent;this.uid=uid;this.topUid=topUid;this.activities=activities;
             this.token=token;this.intentComponent=intentComponent;this.base=base;this.top=top;this.real=real;this.orig=orig;
-            this.running=running;this.visible=visible;
+            this.running=running;this.visible=visible;this.backgroundState=backgroundState;
         }
     }
 
@@ -91,9 +160,13 @@ public final class PublicPermissionControllerUi {
             need(actual!=null&&actual.id==locator.task&&actual.display==locator.display&&actual.display!=ownedDisplay
                     &&actual.user==0&&actual.uid==locator.uid&&actual.topUid==locator.uid&&actual.token!=null
                     &&actual.running&&actual.visible&&actual.activities==1
-                    &&COMPONENT.equals(actual.intentComponent)&&COMPONENT.equals(actual.base)
-                    &&COMPONENT.equals(actual.top)&&COMPONENT.equals(actual.real)
-                    &&(actual.orig==null||COMPONENT.equals(actual.orig)),"CONTROLLER_UI_ACTUAL_TASK_INVALID");
+                    &&locator.component.equals(actual.intentComponent)&&locator.component.equals(actual.base)
+                    &&locator.component.equals(actual.top)&&locator.component.equals(actual.real)
+                    &&(actual.orig==null||locator.component.equals(actual.orig)),"CONTROLLER_UI_ACTUAL_TASK_INVALID");
+            if(locator.background){
+                need(actual.parent<0&&actual.backgroundState!=null,"CONTROLLER_UI_BACKGROUND_STATE_MISSING");
+                actual.backgroundState.require(locator);
+            }
         }
         public synchronized void requirePeer(int uid,int pid){
             try{need(!refused&&uid==locator.uid&&pid==locator.pid,"CONTROLLER_UI_CALLER_CHANGED");}
@@ -109,16 +182,17 @@ public final class PublicPermissionControllerUi {
         }
         int task(){return locator.task;}
         int display(){return locator.display;}
+        String component(){return locator.component;}
         int uid(){return locator.uid;}
         int rootTask(){return original.parent<0?original.id:original.parent;}
         int ownedDisplay(){return ownedDisplay;}
         synchronized void requireValid(){need(!refused,"CONTROLLER_UI_PREVIOUS_REFUSAL");}
         boolean taskRow(int display,int task,int user,String affinity,String intent){
             return !refused&&display==locator.display&&task==locator.task&&user==0
-                    &&((locator.uid+":org.trillionnium.hepta.local").equals(affinity)||COMPONENT.equals(intent));
+                    &&((locator.uid+":"+(locator.background?BACKGROUND_AFFINITY:"org.trillionnium.hepta.local")).equals(affinity)||locator.component.equals(intent));
         }
         boolean activityRow(int display,int task,int user,String component){
-            return !refused&&display==locator.display&&task==locator.task&&user==0&&COMPONENT.equals(component);
+            return !refused&&display==locator.display&&task==locator.task&&user==0&&locator.component.equals(component);
         }
         public synchronized Map<String,Object> evidence(){
             Map<String,Object> out=new LinkedHashMap<String,Object>();
@@ -126,7 +200,7 @@ public final class PublicPermissionControllerUi {
             out.put("generation",scope.generation);out.put("scope_sha256",scope.sha256);
             out.put("locator_sha256",ProfileIdentity.sha(locator.wire()));out.put("owner_uid",locator.uid);out.put("owner_pid",locator.pid);
             out.put("task_id",locator.task);out.put("display_id",locator.display);out.put("owned_display_id",ownedDisplay);
-            out.put("component",COMPONENT);out.put("actual_task_token_retained",true);out.put("observed_elapsed_ms",observed);
+            out.put("component",locator.component);out.put("actual_task_token_retained",true);out.put("observed_elapsed_ms",observed);
             out.put("observation_valid",!refused);
             out.put("serialized_locator_grants_authority",false);out.put("physical_input_authorized",false);
             return Collections.unmodifiableMap(out);

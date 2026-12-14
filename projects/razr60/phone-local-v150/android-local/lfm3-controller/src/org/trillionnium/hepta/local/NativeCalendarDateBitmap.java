@@ -21,6 +21,17 @@ final class NativeCalendarDateBitmap implements NativeCalendarDateProjection.Cod
         }finally{if(bitmap!=null)bitmap.recycle();}
     }
     @Override public byte[] encode(NativeCalendarDateProjection.Pixels pixels)throws Exception{
+        // The crop already owns a private opaque ARGB array. Use the existing
+        // bounded lossless encoder without a second Android Bitmap allocation.
+        // Its caller still checks the real capture age/current owner and decodes
+        // this PNG to compare every protected pixel before accepting projection.
+        if(ObservationPngEncoder.supportedSize(pixels.width,pixels.height)){
+            byte[] png=ObservationPngEncoder.encode(pixels.copyArgb(),pixels.width,pixels.height,
+                    new Runnable(){public void run(){/* Pure codec work; no live capture or authority. */}});
+            if(png!=null)return png;
+        }
+        // Preserve the existing platform path for unsupported/bounded output.
+        // Encoder exceptions propagate; they do not choose another path.
         Bitmap bitmap=null;
         try{
             bitmap=Bitmap.createBitmap(pixels.copyArgb(),pixels.width,pixels.height,Bitmap.Config.ARGB_8888);

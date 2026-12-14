@@ -27,7 +27,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Current-frame local inference with one process per request and one slot per task.
+ * Current-frame local inference with an explicit cold or task-resident lifecycle.
+ * Either lifecycle retains one model slot per task; neither grants Android input.
  * Raw text remains model output: only the existing controller may parse or dispatch it.
  */
 public final class VlmInferenceAdapter implements LocalInference {
@@ -40,10 +41,17 @@ public final class VlmInferenceAdapter implements LocalInference {
     private final LocalRuntimeConfig configuration;
     private final VlmResultContract.Profile visualProfile;
     private final File files;
+    private final boolean residentMode;
     private volatile Task task;
     private volatile TaskCleanup lastCleanup;
 
     public VlmInferenceAdapter(Context context,LocalModelEngine engine) {
+        this(context,engine,VlmPins.RESIDENT_LIFECYCLE_V2);
+    }
+    /** Explicit cold qualification keeps the real v1 process/exit path executable. */
+    VlmInferenceAdapter(Context context,LocalModelEngine engine,boolean residentMode) {
+        if(residentMode&&!VlmPins.RESIDENT_LIFECYCLE_V2)throw new IllegalArgumentException("resident lifecycle not compiled");
+        this.residentMode=residentMode;
         if(context==null||engine==null)throw new IllegalArgumentException("context and shared engine required");
         this.context=context.getApplicationContext();this.engine=engine;
         configuration=engine.configuration();
@@ -110,7 +118,7 @@ public final class VlmInferenceAdapter implements LocalInference {
         synchronized(value){
             need(task==value&&!value.failed&&!value.ending&&!value.publicationFailed&&value.current==null
                     &&!value.rounds.isEmpty()&&value.rounds.get(value.rounds.size()-1)==round
-                    &&value.lease.current()&&!value.lease.isCancellationRequested()
+                    &&value.currentLease()&&!value.cancelRequested()
                     &&round.finished&&round.accepted&&round.retired&&round.cleanupKnown&&round.contractValid
                     &&round.process!=null&&round.exitObserved&&Integer.valueOf(0).equals(round.exitCode)
                     &&round.validation.isEmpty()&&!round.timedOut&&!round.logLimit&&round.failure==null
@@ -130,7 +138,7 @@ public final class VlmInferenceAdapter implements LocalInference {
         if(initial)need(System.nanoTime()<round.deadline,"original model deadline expired before proof publication");
         synchronized(value){need(task==value&&!value.failed&&!value.ending&&!value.publicationFailed
                 &&value.current==null&&value.rounds.get(value.rounds.size()-1)==round
-                &&value.lease.current()&&!value.lease.isCancellationRequested()&&round.accepted&&round.retired,
+                &&value.currentLease()&&!value.cancelRequested()&&round.accepted&&round.retired,
                 "visual request changed during final private readback/current-frame checks");}
     }
     private AcceptedRequest produceAcceptedCalendarRequest(Round round)throws Exception{
@@ -141,9 +149,208 @@ public final class VlmInferenceAdapter implements LocalInference {
         AcceptedRequest proof=new AcceptedRequest(round,admitted);round.acceptedCalendarRequest=proof;return proof;
     }
 
+    /** The producer chooses one explicit lifecycle; neither branch fabricates the other. */
+    public interface AcceptedCalendarRequestCallback extends AcceptedRequestCallback {
+        void onAcceptedResidentRequest(AcceptedResidentRequest proof);
+    }
+    /** Private v2 model provenance. It conveys no input, date or business authority. */
+    public final class AcceptedResidentRequest {
+        private final Round round;
+        private final String rawSha,appSha,deliverySha,retiredSha;
+        private final long admittedMonotonicNs;
+        private AcceptedResidentRequest(Round actual,long admitted){
+            round=actual;admittedMonotonicNs=admitted;
+            rawSha=actual.sidecarStamps.get("raw.txt").sha256;appSha=actual.appReceipt.sha256;
+            deliverySha=actual.deliveryReceipt.sha256;retiredSha=actual.sidecarStamps.get("native-request-retired.json").sha256;
+        }
+        public String requestId(){return round.requestId;}
+        public String rawText(){return round.rawText;}
+        public void requireBound(LocalInference actualEngine,CurrentFrame originalFrame,DecisionGrammar originalGrammar)throws Exception{
+            need(actualEngine==VlmInferenceAdapter.this&&round.frame==originalFrame&&round.grammar==originalGrammar
+                    &&round.acceptedResidentCalendarRequest==this,"original private resident adapter/frame/grammar proof required");
+            requireAcceptedResidentCalendarRound(round,false);
+            need(rawSha.equals(round.sidecarStamps.get("raw.txt").sha256)&&appSha.equals(round.appReceipt.sha256)
+                    &&deliverySha.equals(round.deliveryReceipt.sha256)
+                    &&retiredSha.equals(round.sidecarStamps.get("native-request-retired.json").sha256),
+                    "original resident accepted receipt identity changed");
+        }
+        public Map<String,Object> evidence(){
+            Map<String,Object> e=base(round,"hepta.vlm.accepted-request.v2");
+            e.put("lifecycle_mode","task-resident-v2");e.put("profile",configuration.profile.id);
+            e.put("visual_observation_only",configuration.visualObservationOnly);
+            e.put("screen_sha256",round.frame.imageSha256);e.put("grammar_sha256",round.grammar.sha256);
+            e.put("raw_sha256",rawSha);e.put("app_receipt_sha256",appSha);e.put("delivery_receipt_sha256",deliverySha);
+            e.put("native_retired_sha256",retiredSha);e.put("request_sequence",round.residentSequence);
+            e.put("request_nonce",round.requestNonce);e.put("worker_pid",round.retirement.workerPid);
+            e.put("display_id",round.frame.displayId);e.put("window_id",round.frame.windowId);e.put("rotation",round.frame.rotation);
+            e.put("captured_elapsed_ms",round.frame.capturedElapsedMillis);
+            e.put("accepted_monotonic_ns",admittedMonotonicNs);e.put("request_deadline_monotonic_ns",round.deadline);
+            e.put("actual_private_adapter_request",true);e.put("native_request_retired",true);
+            e.put("same_process_still_alive_at_acceptance",true);e.put("native_contract_valid",true);
+            e.put("process_exit_observed",false);e.put("native_exit_code",null);e.put("generation_cleanup_known",false);
+            e.put("generation_cleanup_verified",false);
+            e.put("grants_android_dispatch",false);e.put("date_or_business_verified",false);
+            return Collections.unmodifiableMap(e);
+        }
+    }
+    private void requireAcceptedResidentCalendarRound(Round round,boolean initial)throws Exception{
+        need(round!=null&&round.owner.resident&&configuration.nativeCalendarToolsConfiguration()
+                &&NativeCalendarDateIntent.SCHEMA.equals(round.grammar.schema)
+                &&round.grammar.actions.equals(Collections.singletonList(NativeCalendarDateIntent.ACTION))
+                &&round.grammar.doneStatuses.isEmpty()&&!round.grammar.successAllowed,
+                "only the original resident visual calendar request can issue this proof");
+        Task value=round.owner;
+        synchronized(value){
+            need(task==value&&!value.failed&&!value.ending&&!value.publicationFailed&&value.current==null
+                    &&!value.rounds.isEmpty()&&value.rounds.get(value.rounds.size()-1)==round
+                    &&value.currentLease()&&!value.cancelRequested()&&round.finished&&round.accepted&&round.retired
+                    &&round.contractValid&&!round.cleanupKnown&&!round.exitObserved&&round.exitCode==null
+                    &&round.generationCleanup==null&&round.process==value.residentProcess&&round.retirement!=null
+                    &&round.validation.isEmpty()&&!round.timedOut&&!round.logLimit&&round.failure==null
+                    &&round.rejectionReceipt==null&&round.appReceipt!=null&&round.deliveryReceipt!=null,
+                    "actual live-child retired request and original task required");
+        }
+        round.retirement.requireHeld(value.residentSession,value.residentProcess,initial);
+        OwnedWorkerCancellation.Snapshot stopped=round.cancellation.snapshot();
+        need(!stopped.requested&&stopped.forceAttempts==0&&stopped.termAttempts==0,
+                "cancelled resident request cannot issue calendar provenance");
+        round.parent.verify();validateFrame(value,round.frame,round.grammar);
+        round.appReceipt.verify();round.deliveryReceipt.verify();
+        for(Stamp stamp:round.sidecarStamps.values())stamp.verify();
+        Stamp raw=round.sidecarStamps.get("raw.txt");need(raw!=null&&raw.sha256.equals(
+                MobiMindContract.sha(round.rawText.getBytes(StandardCharsets.UTF_8))),"resident callback raw bytes differ");
+        round.frame.requireCurrent();
+        // Model D stops admission, not the separately bounded post-model action
+        // phase. A later action still needs this same idle child and live owner.
+        round.retirement.requireHeld(value.residentSession,value.residentProcess,initial);
+        synchronized(value){
+            need(task==value&&!value.failed&&!value.ending&&!value.publicationFailed&&value.current==null
+                    &&value.rounds.get(value.rounds.size()-1)==round&&value.currentLease()&&!value.cancelRequested(),
+                    "resident task changed during private readback/current-frame checks");
+        }
+    }
+    private AcceptedResidentRequest produceAcceptedResidentCalendarRequest(Round round)throws Exception{
+        need(round.acceptedResidentCalendarRequest==null&&round.callback instanceof AcceptedCalendarRequestCallback,
+                "one actual resident-capable calendar callback required");
+        requireAcceptedResidentCalendarRound(round,true);
+        long admitted=System.nanoTime();need(admitted<round.deadline,"original resident deadline expired at proof seal");
+        AcceptedResidentRequest proof=new AcceptedResidentRequest(round,admitted);round.acceptedResidentCalendarRequest=proof;return proof;
+    }
+
     private static String id(){return UUID.randomUUID().toString().replace("-","");}
+    /**
+     * Private task retirement, produced only after this Adapter's actual child
+     * wait, owned-generation drain, and original receipt readback. A Cleanup
+     * value or map supplied by another caller cannot mint this capability.
+     */
+    final class ResidentTaskRetirement {
+        private final Task owner;
+        private final Process process;
+        private final VlmResidentProcessSession session;
+        private final VlmResidentProcessSession.Exit exit;
+        private final VlmResidentProcessSession.PreSessionAbortExit abortExit;
+        private final boolean launchReady;
+        private final OwnedGenerationScope scope;
+        private final OwnedGenerationScope.Cleanup absence;
+        private final Stamp pending,absenceReceipt;
+        private final String absenceEvidence;
+        private Stamp terminal;
+        private ResidentTaskRetirement(Task actual){
+            owner=actual;process=actual.residentProcess;session=actual.residentSession;
+            exit=actual.residentExit;abortExit=actual.residentAbortExit;launchReady=actual.residentLaunchReady;
+            scope=actual.residentScope;absence=actual.residentAbsence;
+            pending=actual.pendingReceipt;absenceReceipt=actual.residentAbsenceReceipt;
+            absenceEvidence=absence==null?null:absence.evidence.toString();
+        }
+        private void bindTerminal(Stamp actual)throws Exception{
+            need(terminal==null&&actual!=null
+                    &&actual.path.equals(new File(owner.directory,"vlm-task-terminal.json")),
+                    "one actual resident task terminal publication required");
+            actual.verify();terminal=actual;
+        }
+        void requireHeld(LocalModelEngine.TaskResidentLease lease,Process child,OwnedWorkerCancellation cancellation,
+                String taskId,String taskGeneration,String generation,String token,boolean leaseStarted,
+                VlmResidentProcessSession leaseSession,boolean terminalRequired)throws Exception{
+            need(task==owner&&owner.resident&&owner.residentTaskRetirement==this&&owner.residentLease==lease
+                    &&owner.ending&&!owner.finishExpired&&!owner.publicationFailed&&owner.pendingPublished
+                    &&owner.taskId.equals(taskId)&&owner.generation.equals(taskGeneration)
+                    &&owner.workerGeneration.equals(generation)&&owner.workerToken.equals(token)
+                    &&owner.residentProcess==process&&owner.residentSession==session
+                    &&owner.residentAbortExit==abortExit&&owner.residentLaunchReady==launchReady
+                    &&owner.residentExit==exit&&owner.residentScope==scope&&owner.residentAbsence==absence
+                    &&owner.pendingReceipt==pending&&owner.residentAbsenceReceipt==absenceReceipt,
+                    "actual private resident task/exit/absence owner differs");
+            need(System.nanoTime()<=owner.finishDeadline&&System.nanoTime()<=owner.residentFinishDeadline,
+                    "original resident task retirement deadline expired");
+            pending.verify();
+            if(process==null){
+                need(child==null&&!leaseStarted&&leaseSession==null&&!launchReady&&session==null
+                        &&exit==null&&abortExit==null&&absence==null&&absenceReceipt==null
+                        &&!cancellation.snapshot().processBound,"unstarted task must have no child or fabricated exit");
+            }else{
+                need(scope!=null&&absence!=null&&absence.known&&absenceReceipt!=null
+                        &&absenceEvidence.equals(absence.evidence.toString()),
+                        "actual resident owned-generation drain changed");
+                if(launchReady){
+                    need(child==process&&leaseStarted&&leaseSession==session&&session!=null,
+                            "bound resident task lost its original lease session");
+                }else{
+                    need(owner.failed&&owner.rounds.size()==1&&owner.rounds.get(0).residentSequence==1
+                            &&owner.rounds.get(0).retirement==null&&!owner.rounds.get(0).accepted
+                            &&!owner.rounds.get(0).contractValid&&(session==null||session.requestsSent()==0)
+                            &&((child==null&&!leaseStarted&&leaseSession==null)
+                                ||(child==process&&leaseStarted&&(leaseSession==null||leaseSession==session))),
+                            "only the actual first pre-request launch may have incomplete attachment");
+                }
+                if(session!=null){
+                    need(exit!=null&&abortExit==null,"resident session must use its actual channel exit");
+                    session.requireOwner(process,cancellation,generation,taskId,taskGeneration);
+                    exit.requireHeld(session,process);
+                }else{
+                    need(!launchReady&&exit==null&&abortExit!=null
+                            &&abortExit.submitted==owner.residentFinishSubmitted
+                            &&abortExit.deadline==owner.residentFinishDeadline,
+                            "pre-session failure requires the original failed-launch exit");
+                    abortExit.requireHeld(process,cancellation,generation,taskId);
+                }
+                need(taskId.equals(absence.evidence.optString("task_id"))
+                        &&generation.equals(absence.evidence.optString("worker_generation"))
+                        &&token.equals(absence.evidence.optString("scope_token"))
+                        &&absence.evidence.optBoolean("direct_process_exit_observed",false)
+                        &&absence.evidence.optBoolean("cleanup_known",false)
+                        &&absenceReceipt.path.getPath().equals(absence.evidence.optString("native_receipt_file"))
+                        &&absenceReceipt.sha256.equals(absence.evidence.optString("native_receipt_sha256")),
+                        "actual task scope/drain identity differs");
+                absenceReceipt.verify();owner.residentParent.verify();
+            }
+            if(terminalRequired){
+                need(terminal!=null,"actual create-only task terminal receipt missing");terminal.verify();
+            }
+            need(task==owner&&!owner.finishExpired&&!owner.publicationFailed
+                    &&System.nanoTime()<=owner.finishDeadline&&System.nanoTime()<=owner.residentFinishDeadline,
+                    "resident task changed or expired during final retirement readback");
+        }
+    }
+
     private final class Task {
         final LocalModelEngine.TaskExternalLease lease;
+        final LocalModelEngine.TaskResidentLease residentLease;
+        final boolean resident;
+        final String workerGeneration,workerToken;
+        VlmResidentProcessSession residentSession;
+        Process residentProcess;
+        Parent residentParent;
+        OwnedGenerationScope residentScope;
+        OwnedGenerationScope.Cleanup residentAbsence;
+        VlmResidentProcessSession.Exit residentExit;
+        VlmResidentProcessSession.PreSessionAbortExit residentAbortExit;
+        boolean residentLaunchReady;
+        File residentStderr;
+        String residentNativeDirectory;
+        List<String> residentArgv;
+        long residentFinishSubmitted,residentFinishDeadline;
+        Stamp residentNativeTaskReceipt,residentControlReceipt,residentAbsenceReceipt;
+        ResidentTaskRetirement residentTaskRetirement;
         final String taskId,generation;
         final File directory;
         final List<Round> rounds=new ArrayList<>();
@@ -157,8 +364,22 @@ public final class VlmInferenceAdapter implements LocalInference {
         long finishSubmitted,finishDeadline;
         volatile TaskCleanup cleanup;
         Task(LocalModelEngine.TaskExternalLease lease){
-            this.lease=lease;taskId=lease.taskId;generation=lease.generation();
+            this.lease=lease;residentLease=null;resident=false;workerGeneration=null;workerToken=null;
+            taskId=lease.taskId;generation=lease.generation();
             directory=new File(new File(files,"runs"),generation);
+        }
+        Task(LocalModelEngine.TaskResidentLease lease){
+            this.lease=null;residentLease=lease;resident=true;taskId=lease.taskId;generation=lease.generation();
+            workerGeneration=lease.workerGeneration();workerToken=lease.scopeToken();
+            directory=new File(new File(files,"runs"),generation);
+        }
+        boolean currentLease(){return resident?residentLease.current():lease.current();}
+        boolean cancelRequested(){return resident?residentLease.isCancellationRequested():lease.isCancellationRequested();}
+        void cancelLease(){if(resident)residentLease.cancel();else lease.cancel();}
+        void endLease(){if(resident)residentLease.endRequests();else lease.endRequests();}
+        Future<?> submit(Runnable work){return resident?engine.submitTaskResident(residentLease,work):engine.submitTaskExternal(lease,work);}
+        synchronized void beginResidentFinish(long submitted,long deadline){
+            if(residentFinishSubmitted==0){residentFinishSubmitted=submitted;residentFinishDeadline=deadline;}
         }
     }
     private static final class Stamp {
@@ -231,6 +452,10 @@ public final class VlmInferenceAdapter implements LocalInference {
         String rawText="",failure;
         Stamp appReceipt,deliveryReceipt,rejectionReceipt,originalOwner,requestPending;
         AcceptedRequest acceptedCalendarRequest;
+        AcceptedResidentRequest acceptedResidentCalendarRequest;
+        VlmResidentProcessSession.Retirement retirement;
+        final String requestNonce;
+        final int residentSequence;
         Round(Task owner,String generation,String requestId,String token,CurrentFrame frame,
               DecisionGrammar grammar,byte[] prompt,byte[] system,int maximum,long timeout,Callback callback) {
             this.owner=owner;this.generation=generation;this.requestId=requestId;this.token=token;
@@ -240,7 +465,10 @@ public final class VlmInferenceAdapter implements LocalInference {
             submitted=System.nanoTime();deadline=Math.addExact(submitted,TimeUnit.MILLISECONDS.toNanos(timeout));
             generationDirectory=new File(new File(files,"runs"),generation);
             directory=new File(new File(generationDirectory,"vlm"),requestId);
-            cancellation=owner.lease.prepareRequest(generation,token);
+            requestNonce=owner.resident?id():null;residentSequence=owner.resident?owner.rounds.size()+1:0;
+            cancellation=owner.resident
+                    ?owner.residentLease.prepareRequest(requestId,requestNonce,residentSequence,submitted,deadline)
+                    :owner.lease.prepareRequest(generation,token);
         }
         synchronized void beginFinish(){
             if(finishSubmitted==0){
@@ -252,17 +480,18 @@ public final class VlmInferenceAdapter implements LocalInference {
 
     @Override public synchronized void beginTask(String taskId) {
         if(task!=null)throw new IllegalStateException("prior visual task still owns the model slot");
-        LocalModelEngine.TaskExternalLease lease=engine.reserveTaskExternal(taskId);
-        Task value=new Task(lease);task=value;lastCleanup=null;
+        Task value=residentMode?new Task(engine.reserveTaskResident(taskId)):new Task(engine.reserveTaskExternal(taskId));
+        task=value;lastCleanup=null;
         try{
             MobiMindPrivateFiles.directory(files,false);
             MobiMindPrivateFiles.directory(new File(files,"runs"),false);
             MobiMindPrivateFiles.directory(value.directory,true);
             Map<String,Object> pending=new LinkedHashMap<>();
-            pending.put("schema","hepta.vlm.task-pending.v1");pending.put("task_id",taskId);
+            pending.put("schema",value.resident?"hepta.vlm.task-pending.v2":"hepta.vlm.task-pending.v1");pending.put("task_id",taskId);
             pending.put("task_generation",value.generation);pending.put("app_uid",android.os.Process.myUid());
             pending.put("app_pid",android.os.Process.myPid());pending.put("pending",true);
-            pending.put("cleanup_known",false);pending.put("serial_generations",true);
+            pending.put("cleanup_known",false);pending.put("serial_generations",!value.resident);
+            if(value.resident){pending.put("lifecycle_mode","task-resident-v2");pending.put("worker_generation",value.workerGeneration);}
             pending.put("automatic_resume",false);pending.put("automatic_retry",false);
             value.pendingReceipt=write(new File(value.directory,"vlm-task-pending.json"),json(pending),65536);
             value.pendingPublished=true;
@@ -274,7 +503,12 @@ public final class VlmInferenceAdapter implements LocalInference {
     @Override public void cancelTask(){
         Task value=task;if(value==null)return;
         Round round=value.current;if(round!=null)round.beginFinish();
-        value.lease.cancel();
+        if(value.resident){
+            long start=round==null?System.nanoTime():round.finishSubmitted;
+            long end=round==null?Math.addExact(start,TimeUnit.MILLISECONDS.toNanos(OwnedWorkerCancellation.FINISH_FUTURE_MILLIS)):round.finishDeadline;
+            value.beginResidentFinish(start,end);
+        }
+        value.cancelLease();
     }
     @Override public Handle generate(String prompt,String system,File image,DecisionGrammar grammar,
                                      int maximum,long timeout,Callback callback){
@@ -295,10 +529,10 @@ public final class VlmInferenceAdapter implements LocalInference {
         if(value==null)throw new IllegalStateException("visual task is not reserved");
         synchronized(value){
             if(task!=value||value.ending||value.failed||value.publicationFailed||value.current!=null
-                    ||!value.lease.current()||value.lease.isCancellationRequested()||value.rounds.size()>=MAX_ROUNDS)
+                    ||!value.currentLease()||value.cancelRequested()||value.rounds.size()>=MAX_ROUNDS)
                 throw new IllegalStateException("visual task is retired, cancelled or already has a request");
             validateFrame(value,frame,grammar);
-            String generation=id(),request=id(),token=id();
+            String generation=value.resident?value.workerGeneration:id(),request=id(),token=value.resident?value.workerToken:id();
             if(generation.equals(value.generation)||generation.equals(request)||generation.equals(token)
                     ||request.equals(token)||request.equals(value.generation)||token.equals(value.generation)
                     ||generation.equals(value.taskId)||request.equals(value.taskId)||token.equals(value.taskId))
@@ -306,13 +540,15 @@ public final class VlmInferenceAdapter implements LocalInference {
             round=new Round(value,generation,request,token,frame,grammar,promptBytes,systemBytes,maximum,timeout,callback);
             value.current=round;value.rounds.add(round);
         }
-        try{engine.submitTaskExternal(value.lease,new Runnable(){public void run(){execute(round);}});}
+        try{value.submit(new Runnable(){public void run(){execute(round);}});}
         catch(RuntimeException rejected){
             round.failure="request_executor_rejected";value.failed=true;
             finishRequest(round,rejected);
         }
         return new Handle(){public void cancel(){
-            round.beginFinish();value.lease.cancel();
+            round.beginFinish();
+            if(value.resident)value.beginResidentFinish(round.finishSubmitted,round.finishDeadline);
+            value.cancelLease();
         }};
     }
     private static void validateFrame(Task value,CurrentFrame frame,DecisionGrammar grammar) {
@@ -335,12 +571,13 @@ public final class VlmInferenceAdapter implements LocalInference {
     private void requireCurrent(Round round,boolean beforeDeadline)throws Exception{
         Task value=round.owner;
         need(task==value&&value.current==round&&!value.ending&&!value.failed
-                &&value.lease.current()&&!value.lease.isCancellationRequested(),"visual task no longer current");
+                &&value.currentLease()&&!value.cancelRequested(),"visual task no longer current");
         validateFrame(value,round.frame,round.grammar);
         round.frame.requireCurrent();
         if(beforeDeadline)need(System.nanoTime()<round.deadline,"original visual request deadline expired");
     }
     private void execute(Round round){
+        if(round.owner.resident){executeResident(round);return;}
         Exception error=null;
         try{
             requireCurrent(round,true);
@@ -367,6 +604,8 @@ public final class VlmInferenceAdapter implements LocalInference {
             env.remove("LD_PRELOAD");env.remove("LD_AUDIT");env.remove("GENIEX_QAIRT_LIB");
             File kernels=kernelCacheDirectory(round.audit);
             env.put("GGML_OPENCL_KERNEL_CACHE_DIR",kernels.getPath());
+            env.put("GGML_HEXAGON_POWER_MODE","sustained_high_performance");
+            round.audit.put("requested_hexagon_power_mode",env.get("GGML_HEXAGON_POWER_MODE"));
             round.audit.put("argv",argv);round.audit.put("scope_environment_field_count",WorkerGenerationProof.ENVIRONMENT.length);
             round.audit.put("configured_ld_library_path",env.get("LD_LIBRARY_PATH"));
             round.audit.put("configured_adsp_library_path",env.get("ADSP_LIBRARY_PATH"));
@@ -438,11 +677,138 @@ public final class VlmInferenceAdapter implements LocalInference {
         need(service instanceof ActivityManager,"ActivityManager memory measurement unavailable");
         ((ActivityManager)service).getMemoryInfo(info);
         MemoryAvailability memory=MemoryAvailability.read(info.availMem,info.totalMem,info.lowMemory);
+        admitMemory(round,phase,memory);
+    }
+    /** One fresh measurement, with a separately qualified resident request budget.
+     * These are engineering headroom floors, never a measurement of model peak RAM.
+     * No disk weight size, RSS, prior system delta, or diagnostic sample is credited
+     * as free memory. The original cold/profile floors remain unchanged.
+     */
+    private void admitMemory(Round round,String phase,MemoryAvailability memory)throws Exception{
+        long minimum=memoryMinimum(round,phase);
         round.audit.put("available_memory_"+phase+"_bytes",memory.availableBytes);
         round.audit.put("available_memory_"+phase+"_source",memory.source);
-        round.audit.put("minimum_available_memory_bytes",configuration.profile.minimumAvailableBytes);
+        // Preserve this measurement object; diagnostics must not sample again or alter admission.
+        round.audit.put("available_memory_"+phase+"_measurement_valid",memory.measurementValid);
+        round.audit.put("available_memory_"+phase+"_low_memory",memory.lowMemory);
+        round.audit.put("available_memory_"+phase+"_activity_manager_available_bytes",memory.activityManagerAvailable);
+        round.audit.put("available_memory_"+phase+"_activity_manager_total_bytes",memory.activityManagerTotal);
+        round.audit.put("available_memory_"+phase+"_kernel_available_bytes",memory.kernelAvailable);
+        round.audit.put("available_memory_"+phase+"_kernel_total_bytes",memory.kernelTotal);
+        round.audit.put("available_memory_"+phase+"_kernel_status",memory.kernelStatus);
+        round.audit.put("available_memory_"+phase+"_detail",memory.detail);
+        round.audit.put("minimum_available_memory_bytes",minimum);
+        round.audit.put("minimum_available_memory_"+phase+"_bytes",minimum);
+        round.audit.put("cold_launch_minimum_available_memory_bytes",configuration.profile.minimumAvailableBytes);
         round.audit.put("memory_threshold_is_not_peak_memory_proof",true);
-        need(memory.admits(configuration.profile.minimumAvailableBytes),"available physical memory below pinned visual profile threshold or invalid/lowMemory measurement");
+        round.audit.put("resident_memory_credited_as_available_bytes",0L);
+        need(memory.admits(minimum),
+                "available physical memory below pinned visual profile threshold or invalid/lowMemory measurement"
+                +"（可用 "+(memory.measurementValid
+                    ?String.format(java.util.Locale.ROOT,"%.2f GiB",memory.availableBytes/(double)(1L<<30))
+                    :"未知：测量无效")+"；要求 "+String.format(java.util.Locale.ROOT,"%.2f GiB",
+                            minimum/(double)(1L<<30))
+                +(memory.lowMemory?"；系统报告低内存":"")+"）");
+    }
+    private long memoryMinimum(Round round,String phase)throws Exception{
+        final long cold=configuration.profile.minimumAvailableBytes;
+        round.audit.put("memory_admission_"+phase+"_mode","cold_load_headroom");
+        Task value=round.owner;
+        // Other profiles and every fresh/cold worker retain their original gate.
+        final boolean lfm3=configuration.profile==ModelProfile.LFM3_VL_2B;
+        final boolean sico=configuration.profile==ModelProfile.SICO_GUI_4B;
+        if(!value.resident||round.residentSequence==1||(!lfm3&&!sico))return cold;
+        requireCurrent(round,true);
+        need(engine.configuration()==configuration&&"npu".equals(configuration.compute)
+                &&configuration.contextTokens==8192&&configuration.threads==4
+                &&visualProfile==(sico?VlmResultContract.SICO_GUI_4B:VlmResultContract.LFM3_VL_2B),
+                sico?"resident memory budget requires the same pinned Sico runtime configuration"
+                    :"resident memory budget requires the same pinned LFM3 runtime configuration");
+        need(value.residentLaunchReady&&value.residentSession!=null&&value.residentProcess!=null
+                &&value.residentParent!=null&&value.residentScope!=null
+                &&round.process==value.residentProcess&&round.parent==value.residentParent
+                &&round.scope==value.residentScope&&value.residentProcess.isAlive()
+                &&value.residentLease.ownsRequest(round.generation,round.token,round.requestId,
+                    round.requestNonce,round.residentSequence,round.cancellation,round.process),
+                "resident memory budget requires the original current owned child");
+        value.residentSession.requireOwner(round.process,round.cancellation,round.generation,value.taskId,value.generation);
+        final Round first,previous;
+        synchronized(value){
+            need(value.rounds.size()==round.residentSequence&&round.residentSequence>1
+                    &&value.rounds.get(value.rounds.size()-1)==round,
+                    "resident memory budget requires consecutive original request history");
+            first=value.rounds.get(0);previous=value.rounds.get(value.rounds.size()-2);
+        }
+        need(first.residentSequence==1&&previous.residentSequence==round.residentSequence-1,
+                "resident memory budget requires the first and immediately previous requests");
+        for(Round prior:Arrays.asList(first,previous)){
+            need(prior.owner==value&&prior.process==round.process&&prior.parent==round.parent
+                    &&prior.finished&&prior.accepted&&prior.retired&&prior.contractValid
+                    &&!prior.timedOut&&!prior.logLimit&&prior.failure==null&&prior.validation.isEmpty()
+                    &&prior.retirement!=null&&prior.identity!=null&&prior.appReceipt!=null
+                    &&prior.deliveryReceipt!=null&&prior.rejectionReceipt==null,
+                    "resident memory budget requires unchanged successful original requests");
+            prior.appReceipt.verify();prior.deliveryReceipt.verify();
+            for(String name:new String[]{"request.json","owner.json","worker-generation.identity"}){
+                Stamp stamp=prior.inputStamps.get(name);need(stamp!=null,"resident memory original input missing");stamp.verify();
+            }
+            for(String name:new String[]{"native-result.json","native-request-retired.json"}){
+                Stamp stamp=prior.sidecarStamps.get(name);need(stamp!=null,"resident memory original native receipt missing");stamp.verify();
+            }
+        }
+        // The previous model deadline may have elapsed during an app action.
+        // Its private same-live-idle-child capability must still hold; the new
+        // request retains its own original deadline.
+        previous.retirement.requireHeld(value.residentSession,round.process,false);
+        long pid=previous.identity.leaderPid,start=previous.identity.leaderStart;
+        need(pid==first.identity.leaderPid&&start==first.identity.leaderStart
+                &&pid==previous.retirement.workerPid&&pid==value.residentSession.workerPid()
+                &&WorkerGenerationProof.procStart(proc(new File("/proc/"+pid+"/stat"),8192),pid)==start,
+                "resident memory original worker PID/start identity changed");
+        round.parent.verify();requireCurrent(round,true);
+        previous.retirement.requireHeld(value.residentSession,round.process,false);
+        // The unchanged pinned native worker fixes context/KV capacity at 8192,
+        // batch 256, ubatch 128, one sequence and image-token capacity 1024.
+        // Output is compared with that capacity, not prior generated length.
+        long firstPixels=(long)first.frame.width*first.frame.height;
+        long currentPixels=(long)round.frame.width*round.frame.height;
+        need(round.maximumTokens>=1&&round.maximumTokens<=256,
+                "resident memory output exceeds the pinned native capacity");
+        round.audit.put("resident_memory_previous_request_id",previous.requestId);
+        round.audit.put("resident_memory_worker_pid",pid);round.audit.put("resident_memory_worker_start_ticks",start);
+        round.audit.put("resident_memory_first_success_pixels",firstPixels);
+        round.audit.put("resident_memory_current_pixels",currentPixels);
+        round.audit.put("resident_memory_capacity_context_tokens",8192);
+        round.audit.put("resident_memory_capacity_batch_tokens",256);
+        round.audit.put("resident_memory_capacity_ubatch_tokens",128);
+        round.audit.put("resident_memory_capacity_image_tokens",1024);
+        round.audit.put("resident_memory_capacity_output_tokens",256);
+        if(currentPixels<1||currentPixels>firstPixels){
+            round.audit.put("memory_admission_"+phase+"_mode","cold_headroom_for_larger_resident_image");return cold;
+        }
+        if(sico){
+            // Experimental free-memory reserve for this exact already-loaded worker.
+            // It is not a measured incremental/peak bound or a device calibration.
+            // The first/cold request still requires the profile's original 6 GiB.
+            // All private ownership/history/capacity checks above and the fresh
+            // physical-memory + lowMemory checks in admitMemory remain mandatory.
+            round.audit.put("memory_admission_"+phase+"_mode","sico_same_resident_request_headroom_experiment_v1");
+            round.audit.put("resident_memory_budget_calibration","none_unmeasured_sico_experiment");
+            round.audit.put("resident_memory_budget_experimental",true);
+            round.audit.put("resident_memory_peak_or_incremental_bound_verified",false);
+            round.audit.put("resident_memory_budget_requires_device_validation",true);
+            return 2L<<30;
+        }
+        round.audit.put("memory_admission_"+phase+"_mode","lfm3_same_resident_request_headroom_v2");
+        // Calibrated 3 GiB free reserve for this already qualified bounded warm
+        // request. Six observed warm requests used the same pinned capacities;
+        // their largest sampled system-available drop was below 190 MiB. Those
+        // sparse, shared-system observations are not a peak/allocation bound.
+        // Retain the 4 GiB cold floor and fresh memory/lowMemory checks. Never
+        // credit weight/RSS bytes as available or reuse a prior memory decision.
+        round.audit.put("resident_memory_budget_calibration","six_same_capacity_warm_requests_v1");
+        round.audit.put("resident_memory_budget_requires_device_validation",true);
+        return 3L<<30;
     }
     private void model(Round round,File path,long expectedBytes)throws Exception{
         need(path.equals(path.getCanonicalFile()),"model file aliases");StructStat st=Os.lstat(path.getPath());
@@ -460,8 +826,9 @@ public final class VlmInferenceAdapter implements LocalInference {
     }
     private void reserveRoundDirectory(Round round)throws Exception{
         MobiMindPrivateFiles.directory(files,false);MobiMindPrivateFiles.directory(new File(files,"runs"),false);
-        MobiMindPrivateFiles.directory(round.generationDirectory,true);
-        MobiMindPrivateFiles.directory(new File(round.generationDirectory,"vlm"),true);
+        boolean first=!round.owner.resident||round.residentSequence==1;
+        MobiMindPrivateFiles.directory(round.generationDirectory,first);
+        MobiMindPrivateFiles.directory(new File(round.generationDirectory,"vlm"),first);
         MobiMindPrivateFiles.directory(round.directory,true);
     }
     private void prepareInputs(Round round)throws Exception{
@@ -470,7 +837,7 @@ public final class VlmInferenceAdapter implements LocalInference {
         need(round.frame.imageSha256.equals(MobiMindContract.sha(original.bytes)),"original current screenshot hash differs");
         original.unchangedPath();
         Map<String,Object> owner=new LinkedHashMap<>();
-        owner.put("schema","hepta.vlm.current-frame.v1");owner.put("task_id",round.owner.taskId);
+        owner.put("schema",round.owner.resident?"hepta.vlm.current-frame.v2":"hepta.vlm.current-frame.v1");owner.put("task_id",round.owner.taskId);
         owner.put("generation",round.generation);owner.put("request_id",round.requestId);owner.put("scope_token",round.token);
         owner.put("observation_id",round.frame.observationId);owner.put("background_generation",round.frame.backgroundGeneration);
         owner.put("task_owner_sha256",round.frame.ownerSha256);owner.put("image_sha256",round.frame.imageSha256);
@@ -478,22 +845,32 @@ public final class VlmInferenceAdapter implements LocalInference {
         owner.put("image_height",round.frame.height);owner.put("package_name",round.frame.packageName);
         owner.put("display_id",round.frame.displayId);owner.put("window_id",round.frame.windowId);
         owner.put("rotation",round.frame.rotation);owner.put("captured_elapsed_ms",round.frame.capturedElapsedMillis);
+        if(round.owner.resident){
+            owner.put("task_generation",round.owner.generation);owner.put("request_sequence",round.residentSequence);
+            owner.put("request_nonce",round.requestNonce);
+        }
         round.currentFrame=Collections.unmodifiableMap(owner);
         byte[] ownerBytes=json(owner);
         Map<String,Object> request=new LinkedHashMap<>();
-        request.put("schema","hepta.vlm.request.v1");request.put("profile",configuration.profile.id);
+        request.put("schema",round.owner.resident?"hepta.vlm.request.v2":"hepta.vlm.request.v1");request.put("profile",configuration.profile.id);
         request.put("request_id",round.requestId);request.put("generation",round.generation);request.put("task_id",round.owner.taskId);
         request.put("owner_sha256",MobiMindContract.sha(ownerBytes));request.put("prompt_sha256",MobiMindContract.sha(round.prompt));
         request.put("system_sha256",MobiMindContract.sha(round.system));request.put("image_sha256",round.frame.imageSha256);
         request.put("grammar_sha256",round.grammar.sha256);request.put("max_tokens",round.maximumTokens);
         request.put("deadline_monotonic_ns",round.deadline);request.put("image_width",round.frame.width);
         request.put("image_height",round.frame.height);
+        if(round.owner.resident){
+            request.put("task_generation",round.owner.generation);request.put("request_sequence",round.residentSequence);
+            request.put("request_nonce",round.requestNonce);
+        }
         input(round,"owner.json",ownerBytes,131072);input(round,"prompt.txt",round.prompt,131072);
         input(round,"system.txt",round.system,65536);input(round,"screen.png",original.bytes,VlmPins.IMAGE_BYTES_LIMIT);
         input(round,"decision.gbnf",round.grammarBytes,262144);input(round,"request.json",json(request),16384);
         round.originalOwner=write(new File(round.directory,"task-owner.txt"),round.taskOwner,1600);
-        Map<String,Object> pending=base(round,"hepta.vlm.request-pending.v1");
-        pending.put("pending",true);pending.put("process_started",false);pending.put("cleanup_known",false);
+        Map<String,Object> pending=base(round,round.owner.resident?"hepta.vlm.request-pending.v2":"hepta.vlm.request-pending.v1");
+        pending.put("pending",true);pending.put("process_started",round.owner.resident&&round.owner.residentProcess!=null);
+        pending.put("cleanup_known",false);
+        if(round.owner.resident){pending.put("request_submitted_to_worker",false);pending.put("request_sequence",round.residentSequence);pending.put("request_nonce",round.requestNonce);}
         pending.put("original_deadline_monotonic_ns",round.deadline);pending.put("automatic_retry",false);
         round.requestPending=write(new File(round.directory,"app-request-pending.json"),json(pending),65536);
         inspectOriginalPixels(round,original.bytes);
@@ -559,8 +936,8 @@ public final class VlmInferenceAdapter implements LocalInference {
             long now=System.nanoTime();
             if(now>=round.deadline)round.timedOut=true;
             if(stdout.length()>LOG_LIMIT||stderr.length()>LOG_LIMIT)round.logLimit=true;
-            if(round.owner.lease.isCancellationRequested()||round.timedOut||round.logLimit){
-                round.beginFinish();round.owner.lease.cancel();
+            if(round.owner.cancelRequested()||round.timedOut||round.logLimit){
+                round.beginFinish();round.owner.cancelLease();
                 OwnedWorkerCancellation.Exit stopped=round.cancellation.awaitCancellation();
                 round.exitObserved=stopped.observed;round.exitCode=stopped.code;break;
             }
@@ -573,13 +950,396 @@ public final class VlmInferenceAdapter implements LocalInference {
         if(System.nanoTime()>=round.deadline||Integer.valueOf(124).equals(round.exitCode))round.timedOut=true;
         if(stdout.length()>LOG_LIMIT||stderr.length()>LOG_LIMIT)round.logLimit=true;
     }
+    private void residentFastGuard(Round round)throws Exception{
+        Task value=round.owner;
+        need(value.resident&&task==value&&value.current==round&&!value.ending&&!value.failed
+                &&value.currentLease()&&!value.cancelRequested(),"resident original task no longer current");
+        if(System.nanoTime()>=round.deadline){round.timedOut=true;throw new IOException("original resident deadline expired");}
+        if(value.residentStderr!=null&&value.residentStderr.length()>LOG_LIMIT){
+            round.logLimit=true;throw new IOException("resident native log bound exceeded");
+        }
+    }
+    private void executeResident(final Round round){
+        Task value=round.owner;
+        try{
+            if(value.residentProcess!=null){
+                round.process=value.residentProcess;round.parent=value.residentParent;round.scope=value.residentScope;
+            }
+            requireCurrent(round,true);prepareInputs(round);preflight(round);requireCurrent(round,true);
+            if(value.residentSession==null)launchResident(round);
+            else{
+                need(value.residentProcess!=null&&value.residentNativeDirectory.equals(round.audit.get("native_directory")),
+                        "resident installed native directory changed");
+                round.process=value.residentProcess;round.parent=value.residentParent;round.scope=value.residentScope;
+                round.audit.put("argv",value.residentArgv);round.audit.put("worker_reused",true);
+                checkMemory(round,"before_resident_request");
+                round.parent.verify();requireCurrent(round,true);
+            }
+            round.audit.put("lifecycle_mode","task-resident-v2");
+            round.audit.put("resident_native_stderr",value.residentStderr.getPath());
+            round.retirement=value.residentSession.exchange(round.requestId,round.requestNonce,round.residentSequence,
+                    round.inputStamps.get("request.json").sha256,round.submitted,round.deadline,
+                    new VlmResidentProcessSession.Guard(){public void requireCurrent()throws Exception{residentFastGuard(round);}});
+            requireCurrent(round,true);round.frameCurrent=true;round.parent.verify();round.parentCurrent=true;
+            verifyResidentResult(round);
+            need(round.validation.isEmpty(),"resident result contract rejected: "+round.validation);
+            round.contractValid=true;
+            round.retirement.requireHeld(value.residentSession,value.residentProcess,true);
+            requireCurrent(round,true);publishResidentRequest(round);
+            Map<String,Object> delivery=base(round,"hepta.vlm.request-delivery.v2");
+            delivery.put("lifecycle_mode","task-resident-v2");delivery.put("app_receipt_sha256",round.appReceipt.sha256);
+            delivery.put("success_admitted",true);delivery.put("callback_already_delivered",false);
+            delivery.put("request_retirement_known",true);delivery.put("same_process_still_alive",true);
+            delivery.put("process_exit_observed",false);delivery.put("actual_exit_code",null);delivery.put("cleanup_known",false);
+            delivery.put("model_output_dispatched",false);delivery.put("failure",null);
+            round.deliveryReceipt=write(new File(round.directory,"app-delivery.json"),json(delivery),65536);
+            requireCurrent(round,true);round.retirement.requireHeld(value.residentSession,value.residentProcess,true);
+            value.residentLease.retireRequest(round.retirement,true);round.retired=true;
+            requireCurrent(round,true);round.retirement.requireHeld(value.residentSession,value.residentProcess,true);
+            synchronized(value){round.accepted=true;round.finished=true;if(value.current==round)value.current=null;}
+            AcceptedResidentRequest calendar=null;
+            if(round.callback instanceof AcceptedRequestCallback){
+                need(round.callback instanceof AcceptedCalendarRequestCallback,"resident-capable private calendar callback required");
+                calendar=produceAcceptedResidentCalendarRequest(round);
+            }
+            try{
+                if(calendar!=null)((AcceptedCalendarRequestCallback)round.callback).onAcceptedResidentRequest(calendar);
+                else round.callback.onSuccess(round.rawText,round.requestId);
+            }catch(RuntimeException callbackFailure){
+                // A caller exception cannot release the live child or authorize another round.
+                round.accepted=false;value.failed=true;round.failure="resident_callback_failed";
+                round.beginFinish();value.beginResidentFinish(round.finishSubmitted,round.finishDeadline);value.cancelLease();
+            }
+        }catch(Exception failure){
+            if(failure instanceof VlmResidentProcessSession.Failure)
+                round.timedOut|=((VlmResidentProcessSession.Failure)failure).timedOut;
+            finishResidentFailure(round,failure);
+        }finally{round.originalInputs.clear();}
+    }
+    private void launchResident(Round round)throws Exception{
+        Task value=round.owner;
+        need(value.residentProcess==null&&value.residentSession==null&&round.residentSequence==1,
+                "one original resident child launch required");
+        round.parent=Parent.read();value.residentParent=round.parent;
+        File runner=new File((String)round.audit.get("native_directory"),VlmPins.WORKER);
+        round.scope=new OwnedGenerationScope(files,runner,round.generation,value.taskId,round.token);
+        value.residentScope=round.scope;value.residentNativeDirectory=runner.getParent();
+        value.residentStderr=new File(round.generationDirectory,"stderr.log");
+        MobiMindPrivateFiles.writeNew(value.residentStderr,new byte[0]);
+        List<String> argv=Arrays.asList(runner.getPath(),"--serve-vlm-task-v2",
+                "--expected-parent-pid",Integer.toString(round.parent.pid),"--expected-app-uid",Integer.toString(round.parent.uid),
+                "--app-files-dir",files.getPath(),"--generation",round.generation,"--task-id",value.taskId,
+                "--model-profile",configuration.profile.id,"--task-generation",value.generation);
+        value.residentArgv=Collections.unmodifiableList(new ArrayList<String>(argv));
+        ProcessBuilder builder=new ProcessBuilder(argv).directory(round.generationDirectory).redirectError(value.residentStderr);
+        Map<String,String> env=builder.environment();round.scope.initialEnvironment(env);
+        round.parent.bindEnvironment(env,value.taskId,round.generation,round.token);
+        String nativeDir=runner.getParent();
+        env.put("HEPTA_LOCAL_NATIVE_LIB_DIR",nativeDir);env.put("LD_LIBRARY_PATH",nativeDir+":/vendor/lib64");
+        env.put("ADSP_LIBRARY_PATH",nativeDir+";/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp");
+        env.put("GENIEX_PLUGIN_PATH",nativeDir);env.put("TMPDIR",round.generationDirectory.getPath());
+        env.remove("LD_PRELOAD");env.remove("LD_AUDIT");env.remove("GENIEX_QAIRT_LIB");
+        env.put("GGML_OPENCL_KERNEL_CACHE_DIR",kernelCacheDirectory(round.audit).getPath());
+        env.put("GGML_HEXAGON_POWER_MODE","sustained_high_performance");
+        round.audit.put("requested_hexagon_power_mode",env.get("GGML_HEXAGON_POWER_MODE"));
+        round.audit.put("argv",value.residentArgv);round.audit.put("worker_reused",false);
+        round.audit.put("scope_environment_field_count",WorkerGenerationProof.ENVIRONMENT.length);
+        round.audit.put("configured_ld_library_path",env.get("LD_LIBRARY_PATH"));
+        round.audit.put("configured_adsp_library_path",env.get("ADSP_LIBRARY_PATH"));
+        round.audit.put("linker_environment_is_not_runtime_maps_proof",true);
+        for(FileIdentity stamp:round.runtimeFiles)stamp.verify();for(FileIdentity stamp:round.modelFiles)stamp.verify();
+        checkMemory(round,"before_launch");requireCurrent(round,true);round.parent.verify();
+        value.residentProcess=builder.start();round.process=value.residentProcess;
+        round.cancellation.attach(round.process,round.generation,value.taskId);
+        value.residentLease.attach(round.process,round.cancellation);
+        value.residentSession=new VlmResidentProcessSession(round.process,round.generation,value.taskId,value.generation,round.cancellation);
+        value.residentLease.bindSession(value.residentSession);
+        value.residentLaunchReady=true;
+    }
+    private Map<String,byte[]> readResidentSidecars(Round round)throws Exception{
+        Map<String,byte[]> sidecars=new LinkedHashMap<String,byte[]>();
+        for(String name:VlmResultContract.requiredResidentSidecarNames()){
+            int bound="native-request-retired.json".equals(name)?262144:sidecarLimit(name);
+            try{
+                File path=new File(round.directory,name);MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(path,bound,true);
+                sidecars.put(name,read.bytes);round.sidecarStamps.put(name,new Stamp(path,bound,read.bytes));read.unchangedPath();
+            }catch(Exception missing){round.validation.add("sidecar_unavailable:"+name);}
+        }
+        if(sidecars.containsKey("native-result.json"))
+            round.audit.put("native_receipt",VlmResultContract.jsonObject(sidecars.get("native-result.json")));
+        if(sidecars.containsKey("native-request-retired.json"))
+            round.audit.put("native_retirement",VlmResultContract.jsonObject(sidecars.get("native-request-retired.json")));
+        if(sidecars.containsKey("raw.txt"))round.rawText=MobiMindContract.utf8(sidecars.get("raw.txt"));
+        return sidecars;
+    }
+    private void verifyResidentResult(Round round)throws Exception{
+        Task value=round.owner;
+        need(value.residentSession!=null&&round.retirement!=null&&round.parent!=null&&round.scope==value.residentScope,
+                "actual resident session and original scope required");
+        round.retirement.requireHeld(value.residentSession,value.residentProcess,true);
+        File identityFile=new File(round.generationDirectory,"worker-generation.identity");
+        MobiMindPrivateFiles.Read identity=MobiMindPrivateFiles.read(identityFile,WorkerGenerationProof.IDENTITY_LIMIT,true);
+        round.identity=WorkerGenerationProof.identity(identity.bytes,round.parent.expected(value.taskId,round.generation,round.token));
+        round.originalInputs.put("worker-generation.identity",identity.bytes);
+        round.inputStamps.put("worker-generation.identity",new Stamp(identityFile,WorkerGenerationProof.IDENTITY_LIMIT,identity.bytes));
+        identity.unchangedPath();
+        Map<String,byte[]> sidecars=readResidentSidecars(round);
+        for(Stamp stamp:round.inputStamps.values())stamp.verify();
+        for(FileIdentity stamp:round.modelFiles)stamp.verify();for(FileIdentity stamp:round.runtimeFiles)stamp.verify();
+        need(sidecars.containsKey("native-result.json"),"resident native result unavailable");
+        boolean owns=value.residentLease.ownsRequest(round.generation,round.token,round.requestId,round.requestNonce,
+                round.residentSequence,round.cancellation,round.process)&&round.frameCurrent;
+        VlmResultContract.Expected original=new VlmResultContract.Expected(value.taskId,round.generation,round.requestId,
+                round.token,round.parent.uid,round.parent.pid,(int)round.identity.leaderPid,round.parent.start,
+                round.identity.leaderStart,round.parent.boot,visualProfile,round.originalInputs,round.currentFrame,round.taskOwner,
+                System.nanoTime(),new VlmResultContract.Lifecycle(false,false,false,round.parentCurrent,owns,value.cancelRequested()));
+        VlmResultContract.ResidentExpected expected=new VlmResultContract.ResidentExpected(original,value.generation,
+                round.requestNonce,round.residentSequence,round.submitted,round.deadline,round.retirement);
+        round.validation.addAll(VlmResultContract.verifyResident(VlmResultContract.jsonObject(sidecars.get("native-result.json")),sidecars,expected));
+        round.retirement.requireHeld(value.residentSession,value.residentProcess,true);requireCurrent(round,true);
+    }
+    private void publishResidentRequest(Round round)throws Exception{
+        if(!round.directory.isDirectory()){
+            need(round.process==null,"started resident request lost its private directory");reserveRoundDirectory(round);
+        }
+        Map<String,Object> receipt=base(round,"hepta.vlm.app-request.v2");receipt.putAll(round.audit);
+        receipt.put("lifecycle_mode","task-resident-v2");receipt.put("profile",configuration.profile.id);
+        receipt.put("serial_generations",false);receipt.put("request_sequence",round.residentSequence);
+        receipt.put("request_nonce",round.requestNonce);receipt.put("context_tokens",8192);receipt.put("threads",4);
+        receipt.put("lm_device_requested","HTP0");receipt.put("vision_device_requested","GPUOpenCL");
+        receipt.put("maximum_output_tokens",round.maximumTokens);receipt.put("submitted_monotonic_ns",round.submitted);
+        receipt.put("original_deadline_monotonic_ns",round.deadline);receipt.put("finished_monotonic_ns",System.nanoTime());
+        receipt.put("request_retirement_known",round.contractValid&&round.retirement!=null);
+        receipt.put("same_process_still_alive",round.contractValid&&round.process!=null&&round.process.isAlive());
+        receipt.put("process_started",round.process!=null);receipt.put("process_exit_observed",false);
+        receipt.put("actual_exit_code",null);receipt.put("cleanup_known",false);
+        receipt.put("task_exit_is_recorded_separately",true);
+        receipt.put("native_contract_valid",round.contractValid);receipt.put("validation_errors",new ArrayList<String>(round.validation));
+        receipt.put("failure",round.failure);receipt.put("timeout_observed",round.timedOut);receipt.put("log_limit_observed",round.logLimit);
+        receipt.put("cancellation",cancellation(round.cancellation.snapshot()));
+        receipt.put("original_inputs",stamps(round.inputStamps));receipt.put("native_sidecars",stamps(round.sidecarStamps));
+        receipt.put("original_task_owner",round.originalOwner==null?null:round.originalOwner.evidence());
+        receipt.put("request_pending",round.requestPending==null?null:round.requestPending.evidence());
+        receipt.put("image_transformed_by_app",false);receipt.put("kv_reused",false);receipt.put("image_embedding_reused",false);
+        receipt.put("automatic_retry",false);receipt.put("automatic_restart",false);
+        receipt.put("automatic_device_fallback",false);receipt.put("external_model",false);
+        receipt.put("actions_dispatched",false);receipt.put("business_completion_verified",false);
+        round.appReceipt=write(new File(round.directory,"app-receipt.json"),json(receipt),RECEIPT_LIMIT);
+    }
+    private void stopResident(Task value,long submitted,long deadline,boolean graceful)throws Exception{
+        value.beginResidentFinish(submitted,deadline);
+        need(System.nanoTime()<=value.residentFinishDeadline,"original resident finalizer expired");
+        if(value.residentProcess!=null){
+            if(value.residentSession!=null){
+                if(value.residentExit==null)value.residentExit=value.residentSession.finish(
+                        value.residentFinishSubmitted,value.residentFinishDeadline,graceful&&value.residentLaunchReady);
+            }else{
+                need(!value.residentLaunchReady&&value.rounds.size()==1&&value.rounds.get(0).retirement==null,
+                        "a missing control session is allowed only before the first request");
+                if(value.residentAbortExit==null)value.residentAbortExit=VlmResidentProcessSession.abortBeforeSession(
+                        value.residentProcess,value.rounds.get(0).cancellation,value.workerGeneration,value.taskId,
+                        value.residentFinishSubmitted,value.residentFinishDeadline);
+            }
+            // Never infer absence from a missing identity file. The unchanged
+            // original scope verifier must still observe its actual cleanup.
+            need(value.residentScope!=null,"started resident process lacks its original scope");
+            if(residentActualExitObserved(value)&&value.residentAbsence==null)
+                value.residentAbsence=value.residentScope.finish(true,value.residentFinishSubmitted,value.residentFinishDeadline);
+            value.residentParent.verify();
+        }
+    }
+    private static boolean residentActualExitObserved(Task value){
+        return value.residentExit!=null?value.residentExit.observed
+                :value.residentAbortExit!=null&&value.residentAbortExit.observed;
+    }
+    private static Integer residentActualExitCode(Task value){
+        return value.residentExit!=null?value.residentExit.code
+                :value.residentAbortExit==null?null:value.residentAbortExit.code;
+    }
+    private boolean residentCleanupKnown(Task value){
+        if(value.residentProcess==null)return true;
+        try{
+            need(value.residentAbsence!=null&&value.residentAbsence.known,
+                    "resident actual task exit/absence missing");
+            if(value.residentSession!=null){
+                need(value.residentExit!=null&&value.residentAbortExit==null,"actual resident channel exit missing");
+                value.residentExit.requireHeld(value.residentSession,value.residentProcess);
+            }else{
+                need(!value.residentLaunchReady&&value.residentAbortExit!=null&&value.residentExit==null,
+                        "actual pre-session abort exit missing");
+                value.residentAbortExit.requireHeld(value.residentProcess,value.rounds.get(0).cancellation,value.workerGeneration,value.taskId);
+            }
+            return System.nanoTime()<=value.residentFinishDeadline;
+        }catch(Exception unknown){return false;}
+    }
+    private void finishResidentFailure(Round round,Exception error){
+        Task value=round.owner;round.beginFinish();value.beginResidentFinish(round.finishSubmitted,round.finishDeadline);
+        round.failure=error==null?"resident request was not accepted":describe(error);
+        round.accepted=false;value.failed=true;value.cancelLease();
+        try{
+            stopResident(value,value.residentFinishSubmitted,value.residentFinishDeadline,false);
+            round.cleanupKnown=residentCleanupKnown(value);
+            if(round.process!=null)try{readResidentSidecars(round);}catch(Exception invalid){round.validation.add("resident_failure_sidecars_unreadable");}
+            if(round.appReceipt==null)publishResidentRequest(round);
+            Map<String,Object> refusal=base(round,"hepta.vlm.request-delivery-rejection.v2");
+            refusal.put("lifecycle_mode","task-resident-v2");refusal.put("app_receipt_sha256",round.appReceipt.sha256);
+            refusal.put("delivery_receipt_sha256",round.deliveryReceipt==null?null:round.deliveryReceipt.sha256);
+            refusal.put("success_delivered",false);refusal.put("reason",round.failure);
+            refusal.put("task_process_exit_observed",residentActualExitObserved(value));
+            refusal.put("task_actual_exit_code",residentActualExitCode(value));
+            refusal.put("task_cleanup_known",round.cleanupKnown);
+            if(round.rejectionReceipt==null)round.rejectionReceipt=write(new File(round.directory,"app-delivery-rejection.json"),json(refusal),65536);
+            if(round.deliveryReceipt==null)round.deliveryReceipt=round.rejectionReceipt;
+            round.cleanupKnown&=System.nanoTime()<=value.residentFinishDeadline;
+        }catch(Exception failure){
+            value.publicationFailed=true;round.cleanupKnown=false;round.failure=describe(failure);
+        }finally{
+            round.originalInputs.clear();synchronized(value){round.finished=true;}
+            try{round.callback.onFailure(round.failure,round.cleanupKnown);}catch(RuntimeException ignored){value.failed=true;}
+        }
+    }
+
+    private Map<String,Object> residentHistory(Round round)throws Exception{
+        need(round.retirement!=null&&round.sidecarStamps.containsKey("native-result.json")
+                &&round.sidecarStamps.containsKey("native-request-retired.json")&&round.sidecarStamps.containsKey("raw.txt")
+                &&round.inputStamps.containsKey("request.json"),"original resident request history missing");
+        Map<String,Object> row=new LinkedHashMap<String,Object>();
+        row.put("request_id",round.requestId);row.put("request_sequence",round.residentSequence);
+        row.put("request_nonce",round.requestNonce);row.put("request_sha256",round.inputStamps.get("request.json").sha256);
+        row.put("native_result_sha256",round.sidecarStamps.get("native-result.json").sha256);
+        row.put("native_retired_sha256",round.sidecarStamps.get("native-request-retired.json").sha256);
+        row.put("raw_sha256",round.sidecarStamps.get("raw.txt").sha256);row.put("original_deadline_monotonic_ns",round.deadline);
+        return row;
+    }
+    private void finishResidentTask(Task value){
+        boolean started=value.residentProcess!=null,exited=false,clean=false,accepted=false;
+        Integer exitCode=null;String receiptHash=null;
+        List<Map<String,Object>> rows=new ArrayList<Map<String,Object>>(),history=new ArrayList<Map<String,Object>>();
+        List<String> validation=new ArrayList<String>();
+        try{
+            need(value.resident&&value.ending&&value.pendingReceipt!=null,"original resident task finalizer required");
+            value.pendingReceipt.verify();
+            need(!value.finishExpired&&System.nanoTime()<=value.finishDeadline,"original resident task finalizer expired");
+            boolean roundsAccepted=!value.rounds.isEmpty()&&!value.failed&&!value.cancelRequested();
+            for(Round round:value.rounds)roundsAccepted&=round.finished&&round.accepted&&round.retired&&round.contractValid;
+            stopResident(value,value.finishSubmitted,value.finishDeadline,roundsAccepted);
+            exited=started&&residentActualExitObserved(value);
+            exitCode=residentActualExitCode(value);
+            clean=value.pendingPublished&&!value.publicationFailed&&residentCleanupKnown(value);
+            for(Round round:value.rounds){
+                need(System.nanoTime()<=value.finishDeadline&&!value.finishExpired,"original resident task readback budget expired");
+                need(round.finished&&round.appReceipt!=null&&round.deliveryReceipt!=null,"resident request terminal publication missing");
+                round.appReceipt.verify();round.deliveryReceipt.verify();
+                if(round.rejectionReceipt!=null)round.rejectionReceipt.verify();
+                if(round.originalOwner!=null)round.originalOwner.verify();
+                if(round.requestPending!=null)round.requestPending.verify();
+                for(Stamp stamp:round.inputStamps.values())stamp.verify();
+                for(Stamp stamp:round.sidecarStamps.values())stamp.verify();
+                if(round.accepted)history.add(residentHistory(round));
+                Map<String,Object> row=base(round,"hepta.vlm.resident-request-summary.v2");
+                row.put("request_sequence",round.residentSequence);row.put("request_nonce",round.requestNonce);
+                row.put("app_receipt",round.appReceipt.evidence());row.put("delivery_receipt",round.deliveryReceipt.evidence());
+                row.put("delivery_rejection",round.rejectionReceipt==null?null:round.rejectionReceipt.evidence());
+                row.put("native_receipt",round.sidecarStamps.containsKey("native-result.json")
+                        ?round.sidecarStamps.get("native-result.json").evidence():null);
+                row.put("native_retirement",round.sidecarStamps.containsKey("native-request-retired.json")
+                        ?round.sidecarStamps.get("native-request-retired.json").evidence():null);
+                row.put("native_contract_valid",round.contractValid);row.put("request_retired",round.retired);
+                row.put("success_callback_returned",round.accepted);row.put("process_started",round.process!=null);
+                row.put("process_exit_observed_at_request_retirement",false);
+                row.put("actual_exit_code_at_request_retirement",null);row.put("generation_cleanup_at_request_retirement",false);
+                row.put("task_exit_recorded_separately",true);rows.add(row);
+            }
+            if(started&&value.residentAbsence!=null&&value.residentAbsence.known){
+                String path=value.residentAbsence.evidence.getString("native_receipt_file");
+                String sha=value.residentAbsence.evidence.getString("native_receipt_sha256");
+                MobiMindPrivateFiles.Read original=MobiMindPrivateFiles.read(new File(path),WorkerGenerationProof.RECEIPT_LIMIT,true);
+                need(sha.equals(MobiMindContract.sha(original.bytes)),"resident owned-generation cleanup receipt changed");
+                value.residentAbsenceReceipt=new Stamp(new File(path),WorkerGenerationProof.RECEIPT_LIMIT,original.bytes);
+                original.unchangedPath();
+            }
+            boolean nativeCloseValid=false;
+            if(roundsAccepted&&clean&&exited&&value.residentLaunchReady&&value.residentExit!=null&&Integer.valueOf(0).equals(exitCode)
+                    &&value.residentExit.closeSubmitted&&!value.residentExit.forceSent&&value.residentAbsence.unforced()
+                    &&!value.cancelRequested()){
+                Round first=value.rounds.get(0);need(first.identity!=null,"original resident worker identity missing");
+                File identityPath=new File(first.generationDirectory,"worker-generation.identity");
+                MobiMindPrivateFiles.Read identity=MobiMindPrivateFiles.read(identityPath,WorkerGenerationProof.IDENTITY_LIMIT,true);
+                need(first.inputStamps.get("worker-generation.identity").sha256.equals(MobiMindContract.sha(identity.bytes)),
+                        "resident task original identity changed");
+                identity.unchangedPath();
+                File path=new File(first.generationDirectory,"native-vlm-task-result.json");
+                MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(path,262144,true);
+                value.residentNativeTaskReceipt=new Stamp(path,262144,read.bytes);read.unchangedPath();
+                VlmResultContract.ResidentTaskExpected expected=new VlmResultContract.ResidentTaskExpected(value.taskId,
+                        value.generation,value.workerGeneration,value.workerToken,MobiMindContract.sha(identity.bytes),
+                        visualProfile,value.residentSession.workerPid(),history,value.residentSession,value.residentProcess,value.residentExit);
+                validation.addAll(VlmResultContract.verifyResidentTask(VlmResultContract.jsonObject(read.bytes),read.bytes,expected));
+                OwnedWorkerCancellation.Snapshot stopped=first.cancellation.snapshot();
+                nativeCloseValid=validation.isEmpty()&&!stopped.requested&&stopped.termAttempts==0&&stopped.forceAttempts==0;
+            }else validation.add("resident_normal_task_close_not_accepted");
+            if(value.residentSession!=null){
+                byte[] transcript=value.residentSession.controlTranscript();
+                value.residentControlReceipt=write(new File(new File(new File(files,"runs"),value.workerGeneration),"stdout.log"),transcript,65536);
+            }
+            clean&=System.nanoTime()<=value.finishDeadline&&!value.finishExpired&&value.currentLease();
+            accepted=roundsAccepted&&clean&&nativeCloseValid&&!value.cancelRequested();
+            if(clean){
+                value.residentTaskRetirement=new ResidentTaskRetirement(value);
+                value.residentLease.recordTaskExit(value.residentTaskRetirement);
+            }
+            Map<String,Object> aggregate=new LinkedHashMap<String,Object>();
+            aggregate.put("schema","hepta.vlm.task-aggregate.v2");aggregate.put("lifecycle_mode","task-resident-v2");
+            aggregate.put("task_id",value.taskId);aggregate.put("task_generation",value.generation);
+            aggregate.put("worker_generation",value.workerGeneration);aggregate.put("generation_semantics","one_owned_worker_for_one_task");
+            aggregate.put("profile",configuration.profile.id);aggregate.put("serial_generations",false);
+            aggregate.put("worker_control_session_bound",value.residentLaunchReady);
+            aggregate.put("failed_launch_cleanup",started&&!value.residentLaunchReady);
+            aggregate.put("actual_exit_source",value.residentAbortExit!=null?"pre_session_abort_wait":value.residentExit!=null?"resident_session_wait":null);
+            aggregate.put("requests",rows);aggregate.put("original_pending",value.pendingReceipt.evidence());
+            aggregate.put("process_started",started);aggregate.put("all_started_process_exits_observed",exited);
+            aggregate.put("actual_task_exit_code",exitCode);aggregate.put("cleanup_known",clean);
+            aggregate.put("all_request_bindings_valid",accepted);aggregate.put("aggregate_exit_code",exitCode);
+            aggregate.put("aggregate_exit_zero_semantics","actual_owned_task_worker_exit_with_separate_request_and_close_validation");
+            aggregate.put("native_task_close_valid",nativeCloseValid);aggregate.put("validation_errors",validation);
+            aggregate.put("native_task_receipt",value.residentNativeTaskReceipt==null?null:value.residentNativeTaskReceipt.evidence());
+            aggregate.put("control_transcript",value.residentControlReceipt==null?null:value.residentControlReceipt.evidence());
+            aggregate.put("control_transcript_semantics","bytes_observed_by_bounded_protocol_reader");
+            aggregate.put("control_reader_error",value.residentSession==null?null:value.residentSession.readerError());
+            aggregate.put("control_protocol_valid",value.residentExit!=null&&value.residentExit.protocolValid);
+            aggregate.put("native_stderr",value.residentStderr==null?null:value.residentStderr.getPath());
+            aggregate.put("generation_cleanup",value.residentAbsence==null?null:VlmResultContract.jsonObject(
+                    value.residentAbsence.evidence.toString().getBytes(StandardCharsets.UTF_8)));
+            aggregate.put("cancel_requested",value.cancelRequested());aggregate.put("finisher_submitted_monotonic_ns",value.finishSubmitted);
+            aggregate.put("finisher_deadline_monotonic_ns",value.finishDeadline);aggregate.put("published_monotonic_ns",System.nanoTime());
+            aggregate.put("native_task_session_receipt_fabricated",false);aggregate.put("automatic_retry",false);
+            aggregate.put("automatic_restart",false);aggregate.put("cross_task_reuse",false);
+            aggregate.put("kv_reused",false);aggregate.put("image_embedding_reused",false);
+            aggregate.put("external_model",false);aggregate.put("business_completion_verified",false);
+            Stamp receipt=write(new File(value.directory,"vlm-task-terminal.json"),json(aggregate),8*1024*1024);receiptHash=receipt.sha256;
+            if(clean)value.residentTaskRetirement.bindTerminal(receipt);
+            synchronized(value){
+                clean&=!value.finishExpired&&System.nanoTime()<=value.finishDeadline;accepted&=clean&&!value.cancelRequested();
+                TaskCleanup proof=new TaskCleanup(clean,started,exited,exitCode,value.generation,value.taskId,accepted,receiptHash);
+                if(clean)value.residentLease.releaseAfterTerminalPublication(true);
+                value.cleanup=proof;if(clean){lastCleanup=proof;task=null;}
+            }
+        }catch(Exception failure){
+            value.failed=true;value.publicationFailed=true;
+            TaskCleanup actual=unknown(value);
+            value.cleanup=new TaskCleanup(false,actual.processStarted,actual.processExitObserved,actual.exitCode,
+                    value.generation,value.taskId,false,receiptHash);
+        }
+    }
+
     private void finishRequest(Round round,Exception failure){
+        if(round.owner.resident){finishResidentFailure(round,failure);return;}
         Task value=round.owner;round.beginFinish();
         if(failure!=null)round.failure=describe(failure);
         try{
             if(round.process!=null&&!round.exitObserved){
                 round.cancellation.attach(round.process,round.generation,value.taskId);
-                value.lease.cancel();
+                value.cancelLease();
                 OwnedWorkerCancellation.Exit exit=round.cancellation.awaitCancellation();
                 round.exitObserved=exit.observed;round.exitCode=exit.code;
             }
@@ -599,7 +1359,7 @@ public final class VlmInferenceAdapter implements LocalInference {
             round.cleanupKnown=round.cleanupKnown&&System.nanoTime()<=round.finishDeadline;
             publishRequest(round);
             boolean candidate=round.contractValid&&round.cleanupKnown&&!value.failed&&!value.ending
-                    &&value.lease.current()&&!value.lease.isCancellationRequested();
+                    &&value.currentLease()&&!value.cancelRequested();
             if(candidate)try{requireCurrent(round,true);}catch(Exception changed){candidate=false;round.failure="current_frame_changed_before_delivery";}
             Map<String,Object> delivery=base(round,"hepta.vlm.request-delivery.v1");
             delivery.put("app_receipt_sha256",round.appReceipt.sha256);delivery.put("success_admitted",candidate);
@@ -683,7 +1443,7 @@ public final class VlmInferenceAdapter implements LocalInference {
         VlmResultContract.Lifecycle lifecycle=new VlmResultContract.Lifecycle(round.exitObserved,
                 round.generationCleanup!=null&&round.generationCleanup.known,
                 round.generationCleanup!=null&&round.generationCleanup.unforced()&&cancelled.forceAttempts==0,
-                round.parentCurrent,owns,round.owner.lease.isCancellationRequested());
+                round.parentCurrent,owns,round.owner.cancelRequested());
         VlmResultContract.Expected expected=new VlmResultContract.Expected(round.owner.taskId,round.generation,round.requestId,
                 round.token,round.parent.uid,round.parent.pid,(int)round.identity.leaderPid,round.parent.start,
                 round.identity.leaderStart,round.parent.boot,visualProfile,round.originalInputs,
@@ -740,17 +1500,19 @@ public final class VlmInferenceAdapter implements LocalInference {
         try{
             synchronized(value){
                 if(value.cleanup!=null)return value.cleanup;
-                value.ending=true;value.lease.endRequests();
+                value.ending=true;value.endLease();
                 Round current=value.current;
-                if(current!=null&&!current.finished){current.beginFinish();value.lease.cancel();}
+                if(current!=null&&!current.finished){current.beginFinish();value.cancelLease();}
                 if(value.finisher==null){
                     if(value.finishSubmitted!=0)throw new IllegalStateException("task finisher submission already attempted");
-                    value.finishSubmitted=System.nanoTime();
-                    value.finishDeadline=Math.addExact(value.finishSubmitted,
-                            TimeUnit.MILLISECONDS.toNanos(OwnedWorkerCancellation.FINISH_FUTURE_MILLIS));
+                    value.finishSubmitted=value.resident&&value.residentFinishSubmitted!=0
+                            ?value.residentFinishSubmitted:System.nanoTime();
+                    value.finishDeadline=value.resident&&value.residentFinishDeadline!=0?value.residentFinishDeadline
+                            :Math.addExact(value.finishSubmitted,TimeUnit.MILLISECONDS.toNanos(OwnedWorkerCancellation.FINISH_FUTURE_MILLIS));
+                    if(value.resident)value.beginResidentFinish(value.finishSubmitted,value.finishDeadline);
                     if(current!=null&&!current.finished&&current.finishDeadline!=0)
                         value.finishDeadline=Math.min(value.finishDeadline,current.finishDeadline);
-                    value.finisher=engine.submitTaskExternal(value.lease,new Runnable(){public void run(){finishTask(value);}});
+                    value.finisher=value.submit(new Runnable(){public void run(){finishTask(value);}});
                 }
                 finisher=value.finisher;
             }
@@ -763,13 +1525,14 @@ public final class VlmInferenceAdapter implements LocalInference {
                 if(value.cleanup!=null&&value.cleanup.cleanupKnown)return value.cleanup;
                 value.finishExpired=true;value.failed=true;
             }
-            value.lease.cancel();
+            value.cancelLease();
             return unknown(value);
         }
     }
     private void finishTask(Task value){
+        if(value.resident){finishResidentTask(value);return;}
         boolean anyStarted=false,allExited=true,allClean=value.pendingPublished&&!value.publicationFailed;
-        boolean allAccepted=!value.rounds.isEmpty()&&!value.failed&&!value.lease.isCancellationRequested();
+        boolean allAccepted=!value.rounds.isEmpty()&&!value.failed&&!value.cancelRequested();
         Integer firstNonzero=null;String receiptHash=null;List<Map<String,Object>> rows=new ArrayList<>();
         try{
             need(value.pendingReceipt!=null,"original task reservation missing");value.pendingReceipt.verify();
@@ -808,8 +1571,8 @@ public final class VlmInferenceAdapter implements LocalInference {
                         round.generationCleanup.evidence.toString().getBytes(StandardCharsets.UTF_8)));
                 rows.add(row);
             }
-            allClean&=!value.lease.requestPending()&&value.lease.current()&&!value.finishExpired;
-            allAccepted&=anyStarted&&allExited&&allClean&&!value.lease.isCancellationRequested();
+            allClean&=!value.lease.requestPending()&&value.currentLease()&&!value.finishExpired;
+            allAccepted&=anyStarted&&allExited&&allClean&&!value.cancelRequested();
             Map<String,Object> aggregate=new LinkedHashMap<>();
             aggregate.put("schema",TASK_SCHEMA);aggregate.put("task_id",value.taskId);
             aggregate.put("task_generation",value.generation);aggregate.put("generation_semantics","logical_task_reservation");
@@ -819,7 +1582,7 @@ public final class VlmInferenceAdapter implements LocalInference {
             aggregate.put("cleanup_known",allClean);aggregate.put("all_request_bindings_valid",allAccepted);
             aggregate.put("aggregate_exit_code",allAccepted?Integer.valueOf(0):firstNonzero);
             aggregate.put("aggregate_exit_zero_semantics","all_serial_requests_accepted_with_actual_exit_zero_and_generation_cleanup");
-            aggregate.put("cancel_requested",value.lease.isCancellationRequested());
+            aggregate.put("cancel_requested",value.cancelRequested());
             aggregate.put("finisher_submitted_monotonic_ns",value.finishSubmitted);
             aggregate.put("finisher_deadline_monotonic_ns",value.finishDeadline);
             aggregate.put("published_monotonic_ns",System.nanoTime());
@@ -830,7 +1593,7 @@ public final class VlmInferenceAdapter implements LocalInference {
             receiptHash=receipt.sha256;
             synchronized(value){
                 allClean&=!value.finishExpired&&System.nanoTime()<=value.finishDeadline;
-                allAccepted&=allClean&&!value.lease.isCancellationRequested();
+                allAccepted&=allClean&&!value.cancelRequested();
                 TaskCleanup proof=new TaskCleanup(allClean,anyStarted,anyStarted&&allExited,
                         allAccepted?Integer.valueOf(0):firstNonzero,value.generation,value.taskId,allAccepted,receiptHash);
                 if(allClean)value.lease.releaseAfterTerminalPublication(true);
@@ -845,6 +1608,9 @@ public final class VlmInferenceAdapter implements LocalInference {
         }
     }
     private static TaskCleanup unknown(Task value){
+        if(value.resident)return new TaskCleanup(false,value.residentProcess!=null,
+                residentActualExitObserved(value),
+                residentActualExitCode(value),value.generation,value.taskId,false,null);
         boolean started=false,exited=true;Integer nonzero=null;
         synchronized(value){for(Round round:value.rounds){
             started|=round.process!=null;

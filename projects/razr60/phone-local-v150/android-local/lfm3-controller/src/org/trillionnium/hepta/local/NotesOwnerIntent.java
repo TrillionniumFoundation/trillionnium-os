@@ -20,6 +20,8 @@ public final class NotesOwnerIntent {
     public static final String SCHEMA = "hepta.notes-owner-intent.v1";
     /** The current complete list evidence requires body.length() < 95. */
     public static final int MAX_BODY_UTF16 = 94;
+    /** A title must also fit the complete bounded native text evidence. */
+    public static final int MAX_TITLE_UTF16 = 94;
     private static final String SPACE = "[ \\t]*";
     private static final String POLITE = "(?:(?:请帮我|帮我|请)" + SPACE + ")?";
     private static final String END = SPACE + "[。.!！]?" + SPACE;
@@ -97,6 +99,21 @@ public final class NotesOwnerIntent {
     private static final Pattern EXPLICIT_CREATE = Pattern.compile("\\A" + SPACE + POLITE
             + "(?:" + APP_QUALIFIER + "|" + MANAGED_CREATE_QUALIFIER + ")?(?:(?:新建|创建)(?:并保存)?|写)(?:一条|一个|一则)?(?:笔记|备忘录)"
             + "(?=[ \\t，,：:。.!！]|正文|内容|然后|随后|接着|再|并|$)");
+    // Recognize an explicit named creation even when its unsupported title
+    // occurs before the noun. This only closes admission; it grants no action.
+    private static final Pattern EXPLICIT_NAMED_CREATE = Pattern.compile("\\A" + SPACE + POLITE
+            + "(?:" + APP_QUALIFIER + "|" + MANAGED_CREATE_QUALIFIER + ")?(?:新建|创建)(?:并保存)?(?:一条|一个|一则)?"
+            + "(?:标题(?:为|是|[：:])|名为|题为|叫(?:作|做))");
+    private static final String NAMED_HEAD = SPACE + POLITE + "(?:" + APP_QUALIFIER + ")?"
+            + "(?:新建|创建)(?:并保存)?(?:一条|一个|一则)?";
+    private static final String NAMED_REOPEN = "(?:保存后|保存[，,]" + SPACE + "(?:然后|随后)?)"
+            + "(?:返回|回到)(?:笔记|备忘录)?列表[，,]" + SPACE
+            + "(?:再|然后|随后)(?:重新)?打开(?:这条(?:笔记|备忘录)|它)"
+            + "(?:并)?(?:核对|检查)标题(?:和|与)(?:正文|内容)";
+    private static final String OTHER_NOTES_LIMIT = "(?:不要|不)(?:修改|更改)或删除(?:其他|其它|已有)(?:备忘录|笔记)";
+    private static final String NAMED_TAIL = SPACE + "(?:[。.!！，,]" + SPACE + ")?"
+            + "(?:" + NAMED_REOPEN + SPACE + "[。.!！]?" + SPACE + ")?"
+            + "(?:" + OTHER_NOTES_LIMIT + END + ")?";
     private static final String EMPTY_DRAFT = "(?:一条|一个)?(?:空白|空)?(?:笔记|备忘录)?草稿";
     private static final String NO_SAVE_TAIL = "(?:[，,]" + SPACE + "(?:不要|不)保存)?";
     // Only a completely consumed, explicitly draft-only request is exempt.
@@ -105,7 +122,22 @@ public final class NotesOwnerIntent {
             + "(?:" + APP_QUALIFIER + ")?(?:(?:只|仅)(?:打开|新建|创建)" + EMPTY_DRAFT + NO_SAVE_TAIL
             + "|(?:新建|创建)(?:一条|一个)?(?:笔记|备忘录)[，,]" + SPACE
             + "(?:但)?(?:只|仅)打开" + EMPTY_DRAFT + NO_SAVE_TAIL + ")" + END);
-    private static final char[][] QUOTES = {{'“','”'}, {'‘','’'}, {'"','"'}, {'\'','\''}};
+    private static final char[][] QUOTES = {{'“','”'}, {'‘','’'}, {'"','"'}, {'\'','\''}, {'「','」'}, {'『','』'}};
+    // Four explicit lines own two literal fields. Line delimiters and the complete
+    // save/list/reopen/verify suffix are syntax; field values are never trimmed.
+    private static final String LINE_BREAK = "\\r?\\n";
+    private static final Pattern LABELLED_TITLE_BODY = full(SPACE + POLITE
+            + "(?:" + APP_QUALIFIER + ")?(?:新建|创建)(?:一条|一个|一则)?(?:笔记|备忘录)"
+            + SPACE + "[。.!！]?" + SPACE + LINE_BREAK
+            + SPACE + "标题[：:]([^\\r\\n]+)" + LINE_BREAK
+            + SPACE + "(?:正文|内容)[：:]([^\\r\\n]+)" + LINE_BREAK
+            + SPACE + POLITE + "保存[，,]" + SPACE
+            + "(?:返回|回到)(?:笔记|备忘录)?列表[，,]" + SPACE
+            + "(?:再|然后|随后)(?:重新)?打开(?:这条(?:笔记|备忘录)|它)[，,]?" + SPACE
+            + "(?:并)?(?:核对|检查)标题(?:和|与)(?:正文|内容)" + SPACE + "[。.!！]" + SPACE
+            + "(?:(?:保留(?:其他|其它|已有)(?:笔记|备忘录)|" + OTHER_NOTES_LIMIT + ")"
+            + "[，,]" + SPACE + "不发送[，,]" + SPACE + "不分享" + END + ")?"
+            + "(?:" + LINE_BREAK + ")?");
     // One bounded literal body followed by the complete requested workflow and
     // limits. The body is not a fixed test message, and no later clause is cut
     // off or treated as an authorized second task.
@@ -119,6 +151,9 @@ public final class NotesOwnerIntent {
     public static final class Result {
         public final boolean supported;
         public final String body;
+        /** Null for the unchanged body-only forms; never prepended to the body. */
+        public final String title;
+        public final int titleStartUtf16, titleEndUtf16;
         public final int bodyStartUtf16;
         public final int bodyEndUtf16;
         public final String recognition;
@@ -132,7 +167,16 @@ public final class NotesOwnerIntent {
 
         private Result(String owner, boolean ok, String text, int start, int end,
                        String form, boolean draft, boolean quoted, String why) {
+            this(owner, ok, text, start, end, form, draft, quoted, why, null, -1, -1);
+        }
+
+        private Result(String owner, boolean ok, String text, int start, int end,
+                       String form, boolean draft, boolean quoted, String why,
+                       String exactTitle, int titleStart, int titleEnd) {
             immutableOwner = owner;
+            title = exactTitle;
+            titleStartUtf16 = titleStart;
+            titleEndUtf16 = titleEnd;
             supported = ok;
             body = text;
             bodyStartUtf16 = start;
@@ -157,7 +201,9 @@ public final class NotesOwnerIntent {
                     && !"natural_note_save_list_reopen.v2".equals(recognition)
                     && !"natural_app_note_prefix.v1".equals(recognition)
                     && !"quoted_app_note_prefix.v1".equals(recognition)
-                    && !"quoted_managed_profile10_save_reopen_note.v1".equals(recognition);
+                    && !"quoted_managed_profile10_save_reopen_note.v1".equals(recognition)
+                    && !"quoted_title_body_note.v1".equals(recognition)
+                    && !"labelled_title_body_note.v1".equals(recognition);
         }
 
         /** Return authority text only for this parser's exact immutable OWNER.
@@ -165,7 +211,8 @@ public final class NotesOwnerIntent {
          */
         public String maskedOwnerForAuthority(String owner) {
             if (!supported || immutableOwner == null || !immutableOwner.equals(owner)
-                    || !body.equals(owner.substring(bodyStartUtf16, bodyEndUtf16))) {
+                    || !body.equals(owner.substring(bodyStartUtf16, bodyEndUtf16))
+                    || title != null && !title.equals(owner.substring(titleStartUtf16, titleEndUtf16))) {
                 throw new IllegalArgumentException("EXACT_SUPPORTED_NOTES_OWNER_REQUIRED");
             }
             if (!masksOwnerBodyForAuthority()) return owner;
@@ -176,8 +223,16 @@ public final class NotesOwnerIntent {
     }
 
     public static Result parse(String immutableOwner) {
-        if (!validOwner(immutableOwner)) return refused(immutableOwner, false, "unsupported_owner_text");
+        boolean multiline = immutableOwner != null
+                && (immutableOwner.indexOf('\r') >= 0 || immutableOwner.indexOf('\n') >= 0);
+        if (!validOwner(immutableOwner, multiline)) return refused(immutableOwner, false, "unsupported_owner_text");
         String owner = immutableOwner;
+        if (multiline) {
+            Result labelled = labelledCandidate(owner);
+            return labelled != null ? labelled : refused(owner, false, "unsupported_owner_text");
+        }
+        Result named = namedCandidate(owner);
+        if (named != null) return named;
         Matcher managed = MANAGED_SAVE_REOPEN.matcher(owner);
         if (managed.matches()) return candidate(owner, managed, "quoted_managed_profile10_save_reopen_note.v1", true);
         for (char[] quote : QUOTES) {
@@ -250,11 +305,79 @@ public final class NotesOwnerIntent {
     }
 
     static boolean explicitCreateRequest(String immutableOwner) {
-        return immutableOwner != null && EXPLICIT_CREATE.matcher(immutableOwner).find();
+        return immutableOwner != null && (EXPLICIT_CREATE.matcher(immutableOwner).find()
+                || EXPLICIT_NAMED_CREATE.matcher(immutableOwner).find());
     }
 
     static boolean explicitEmptyDraftRequest(String immutableOwner) {
         return validOwner(immutableOwner) && EXPLICIT_EMPTY_DRAFT.matcher(immutableOwner).matches();
+    }
+
+    /** A labelled field is literal data, while the entire OWNER stays visible to
+     * the unchanged authority compiler. No line is dropped or reinterpreted. */
+    private static Result labelledCandidate(String owner) {
+        Matcher match = LABELLED_TITLE_BODY.matcher(owner);
+        if (!match.matches()) return null;
+        String exactTitle = owner.substring(match.start(1), match.end(1));
+        String exactBody = owner.substring(match.start(2), match.end(2));
+        if (exactTitle.length() > MAX_TITLE_UTF16)
+            return refused(owner, false, "title_exceeds_complete_native_text_limit");
+        if (exactBody.length() > MAX_BODY_UTF16)
+            return refused(owner, false, "body_exceeds_complete_list_limit");
+        try {
+            FixedIntentTools.forAction("notes.create").validatePayload(exactTitle);
+            FixedIntentTools.forAction("notes.create").validatePayload(exactBody);
+        } catch (IllegalArgumentException invalid) {
+            return refused(owner, false, "unsupported_literal_title_or_body");
+        }
+        return new Result(owner, true, exactBody, match.start(2), match.end(2),
+                "labelled_title_body_note.v1", false, false,
+                "separate_exact_labelled_fields_with_save_list_reopen_verification",
+                exactTitle, match.start(1), match.end(1));
+    }
+
+    /** Both quoted values are separate exact spans of the complete immutable OWNER.
+     * The optional workflow/other-note limit is consumed, never stripped away.
+     * This recognizer does not dispatch, normalize text or grant title editing.
+     */
+    private static Result namedCandidate(String owner) {
+        for (char[] titleQuote : QUOTES) {
+            for (char[] bodyQuote : QUOTES) {
+                String title = quotedSpan(titleQuote), body = quotedSpan(bodyQuote);
+                String content = "[，,]" + SPACE + "(?:正文|内容)(?:为|是)[：:]?" + SPACE + body;
+                String[] forms = {
+                    NAMED_HEAD + "标题(?:为|是)[：:]?" + SPACE + title + SPACE + "的(?:笔记|备忘录)" + content,
+                    NAMED_HEAD + "(?:笔记|备忘录)[，,]" + SPACE + "标题(?:为|是)[：:]?" + SPACE + title + content
+                };
+                for (String expression : forms) {
+                    Matcher match = full(expression + NAMED_TAIL).matcher(owner);
+                    if (!match.matches()) continue;
+                    String exactTitle = owner.substring(match.start(1), match.end(1));
+                    String exactBody = owner.substring(match.start(2), match.end(2));
+                    if (exactTitle.length() > MAX_TITLE_UTF16)
+                        return refused(owner, false, "title_exceeds_complete_native_text_limit");
+                    if (exactBody.length() > MAX_BODY_UTF16)
+                        return refused(owner, false, "body_exceeds_complete_list_limit");
+                    try {
+                        FixedIntentTools.forAction("notes.create").validatePayload(exactTitle);
+                        FixedIntentTools.forAction("notes.create").validatePayload(exactBody);
+                    } catch (IllegalArgumentException invalid) {
+                        return refused(owner, false, "unsupported_literal_title_or_body");
+                    }
+                    return new Result(owner, true, exactBody, match.start(2), match.end(2),
+                            "quoted_title_body_note.v1", false, true,
+                            "separate_exact_title_and_body_spans_with_persistence_verification_policy",
+                            exactTitle, match.start(1), match.end(1));
+                }
+            }
+        }
+        return null;
+    }
+
+    private static String quotedSpan(char[] quote) {
+        return Pattern.quote(String.valueOf(quote[0])) + "([^"
+                + classEscape(quote[0]) + classEscape(quote[1]) + "\\r\\n]+)"
+                + Pattern.quote(String.valueOf(quote[1]));
     }
 
     private static Result candidate(String owner, Matcher match, String form, boolean quoted) {
@@ -299,7 +422,8 @@ public final class NotesOwnerIntent {
     private static boolean hasQuote(String text) {
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (c == '“' || c == '”' || c == '‘' || c == '’' || c == '"' || c == '\'') return true;
+            if (c == '“' || c == '”' || c == '‘' || c == '’' || c == '"' || c == '\''
+                    || c == '「' || c == '」' || c == '『' || c == '』') return true;
         }
         return false;
     }
@@ -310,8 +434,8 @@ public final class NotesOwnerIntent {
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             if (close == 0) {
-                if (c == '“' || c == '‘' || c == '"' || c == '\'') {
-                    close = c == '“' ? '”' : c == '‘' ? '’' : c;
+                if (c == '“' || c == '‘' || c == '"' || c == '\'' || c == '「' || c == '『') {
+                    close = c == '“' ? '”' : c == '‘' ? '’' : c == '「' ? '」' : c == '『' ? '』' : c;
                     out.setCharAt(i, ' ');
                 }
             } else {
@@ -322,16 +446,20 @@ public final class NotesOwnerIntent {
         return out.toString();
     }
 
-    private static boolean validOwner(String owner) {
+    private static boolean validOwner(String owner) { return validOwner(owner, false); }
+
+    private static boolean validOwner(String owner, boolean labelled) {
         if (owner == null || owner.isEmpty() || owner.indexOf('\0') >= 0
-                || owner.indexOf('\r') >= 0 || owner.indexOf('\n') >= 0
+                || !labelled && (owner.indexOf('\r') >= 0 || owner.indexOf('\n') >= 0)
                 || owner.contains("<|") || owner.contains("<__image__>")
                 || owner.getBytes(StandardCharsets.UTF_8).length > 1600) return false;
         for (int i = 0; i < owner.length(); i++) {
             char c = owner.charAt(i);
             if (Character.isHighSurrogate(c)) {
                 if (i + 1 >= owner.length() || !Character.isLowSurrogate(owner.charAt(++i))) return false;
-            } else if (Character.isLowSurrogate(c) || Character.isISOControl(c) && c != '\t') return false;
+            } else if (Character.isLowSurrogate(c)
+                    || Character.isISOControl(c) && c != '\t' && !(labelled && (c == '\r' || c == '\n'))
+                    || labelled && (c == 0x2028 || c == 0x2029)) return false;
         }
         return true;
     }

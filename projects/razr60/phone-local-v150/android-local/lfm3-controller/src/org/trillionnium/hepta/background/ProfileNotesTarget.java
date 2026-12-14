@@ -16,13 +16,13 @@ public final class ProfileNotesTarget {
     public static final String CLASS="com.motorola.stylus.note.text.TextNoteActivity";
     public static final String TASK_AFFINITY=PACKAGE+":Main";
     public static final String BASE_APK_SHA256="0e1a52a937c04ec8df380bff3750ce4b345fa0d8d33683e5ae8aa08e70e94017";
-    public final ProfileTarget target;
+    public final ProfileInstallation target;
     public final String appLabel,taskAffinity,sha256;
     public final int activityFlags;
     private final byte[] canonical;
 
     /** Called only after target-user metadata and the exact SEND filter were read in full. */
-    ProfileNotesTarget(ProfileTarget target,String label,String affinity,int launchMode,int documentMode,
+    ProfileNotesTarget(ProfileInstallation target,String label,String affinity,int launchMode,int documentMode,
             int activityFlags,boolean enabled,boolean exported,boolean appEnabled,boolean filterMatched,String permission){
         requireTarget(target);
         need(label!=null&&!label.isEmpty()&&label.length()<=512&&label.indexOf('\0')<0,"PROFILE_NOTES_LABEL_INVALID");
@@ -40,8 +40,8 @@ public final class ProfileNotesTarget {
         this.target=target;appLabel=label;taskAffinity=affinity;this.activityFlags=activityFlags;
         canonical=encode();sha256=ProfileIdentity.sha(canonical);
     }
-    public static void requireTarget(ProfileTarget target){
-        need(target!=null&&PACKAGE.equals(target.packageName)&&target.profile.userId==10
+    public static void requireTarget(ProfileInstallation target){
+        need(target instanceof ProfileTarget&&PACKAGE.equals(target.packageName)&&target.profile.userId==10
                 &&target.profile.serial==10&&target.profile.parentUserId==0&&target.fullUid/100000==10
                 &&target.fullUid%100000>=10000&&target.fullUid%100000<90000
                 &&target.apkHashes.size()==1&&BASE_APK_SHA256.equals(target.apkHashes.get("base")),
@@ -55,7 +55,7 @@ public final class ProfileNotesTarget {
         }catch(java.io.IOException impossible){throw new IllegalStateException(impossible);}
     }
     public String wire(){return Base64.getUrlEncoder().withoutPadding().encodeToString(canonical);}
-    public static ProfileNotesTarget fromWire(String wire,ProfileTarget target){
+    public static ProfileNotesTarget fromWire(String wire,ProfileInstallation target){
         requireTarget(target);need(wire!=null&&!wire.isEmpty()&&wire.length()<=8192&&wire.matches("[A-Za-z0-9_-]+"),
                 "PROFILE_NOTES_WIRE_INVALID");
         try{DataInputStream in=new DataInputStream(new ByteArrayInputStream(Base64.getUrlDecoder().decode(wire)));

@@ -24,9 +24,16 @@ final class PublicOwnGroupPhysicalReader {
     static final class InitializationRead {
         final Map<Integer,String> physicalAudit;
         final PermissionWindowObservation.PublicInitialization projection;
-        private InitializationRead(Map<Integer,String> audit,PermissionWindowObservation.PublicInitialization projection){
+        private final String ownedPreparationState;
+        private InitializationRead(Map<Integer,String> audit,PermissionWindowObservation.PublicInitialization projection,
+                String ownedPreparationState){
             if(audit==null||projection==null)throw new IllegalArgumentException("PUBLIC_INITIALIZATION_READ_INCOMPLETE");
-            physicalAudit=audit;this.projection=projection;
+            physicalAudit=audit;this.projection=projection;this.ownedPreparationState=ownedPreparationState;
+        }
+        String requireOwnedPreparationState()throws IOException{
+            if(!"APP_READY".equals(ownedPreparationState)&&!"PERMISSION_PENDING".equals(ownedPreparationState))
+                throw new IOException("PUBLIC_INITIALIZATION_OWNED_STATE_MISSING");
+            return ownedPreparationState;
         }
     }
     /** Public permission initialization only. Every complete physical hierarchy,
@@ -35,36 +42,50 @@ final class PublicOwnGroupPhysicalReader {
      * while the actual public display topology remains the admission identity.
      * Strict recovery/diagnostic reads below retain their original semantics. */
     static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
-            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileTarget target,int ownedDisplay,String ownedName,
+            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
             PublicPermissionControllerUi.Bound controller,LongSupplier deadline)throws Exception{
         return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,controller,null,deadline);
     }
     static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
-            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileTarget target,int ownedDisplay,String ownedName,
+            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
             PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,LongSupplier deadline)throws Exception{
         return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,
                 controller,owned,false,deadline);
     }
     static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
-            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileTarget target,int ownedDisplay,String ownedName,
+            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
             PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
             LongSupplier deadline)throws Exception{
+        return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,
+                controller,owned,permissionExitRetryAllowed,false,deadline);
+    }
+    static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
+            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
+            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
+            boolean taskInfoRetryAllowed,LongSupplier deadline)throws Exception{
+        return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,
+                controller,owned,permissionExitRetryAllowed,taskInfoRetryAllowed,null,deadline);
+    }
+    static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
+            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
+            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
+            boolean taskInfoRetryAllowed,ProfileTaskPolicy.Activity activity,LongSupplier deadline)throws Exception{
         final long originalDeadline=deadline.getAsLong();
         final LongSupplier bounded=()->Math.min(originalDeadline,deadline.getAsLong());
         if(owned==null){
-            if(permissionExitRetryAllowed)throw new IOException("PUBLIC_INITIALIZATION_READ_SCOPE_INVALID");
+            if(permissionExitRetryAllowed||taskInfoRetryAllowed)throw new IOException("PUBLIC_INITIALIZATION_READ_SCOPE_INVALID");
             return readInitializationOnce(windowManager,displays,activityTasks,framework,scope,target,
-                    ownedDisplay,ownedName,controller,null,false,bounded);
+                    ownedDisplay,ownedName,controller,null,false,false,activity,bounded);
         }
         return owned.readPublicInitializationWithChainRetry(target,ownedDisplay,
                 ()->readInitializationOnce(windowManager,displays,activityTasks,framework,scope,target,
-                        ownedDisplay,ownedName,controller,owned,permissionExitRetryAllowed,bounded),originalDeadline,
-                permissionExitRetryAllowed);
+                        ownedDisplay,ownedName,controller,owned,permissionExitRetryAllowed,taskInfoRetryAllowed,activity,bounded),originalDeadline,
+                permissionExitRetryAllowed,taskInfoRetryAllowed);
     }
     private static InitializationRead readInitializationOnce(Object windowManager,DisplayManager displays,Object activityTasks,
-            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileTarget target,int ownedDisplay,String ownedName,
+            PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
             PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
-            LongSupplier deadline)throws Exception{
+            boolean taskInfoRetryAllowed,ProfileTaskPolicy.Activity activity,LongSupplier deadline)throws Exception{
         if(android.os.Build.VERSION.SDK_INT!=36||framework==null||scope==null||target==null
                 ||scope.targetUserId!=target.profile.userId||!scope.targetSha256.equals(target.sha256)||ownedDisplay<=1)
             throw new IOException("PUBLIC_INITIALIZATION_READ_SCOPE_INVALID");
@@ -72,7 +93,7 @@ final class PublicOwnGroupPhysicalReader {
         PublicOwnGroupPolicy.Readback first=framework.read(java.util.UUID.randomUUID().toString(),ownedDisplay,ownedName);
         PermissionWindowObservation.PublicInitialization beforeScope=PermissionWindowObservation.PublicInitialization.fromReadback(
                 scope,target,first,SystemClock.elapsedRealtime());
-        if(controller!=null)controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
+        if(controller!=null)controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,displays,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> before=displayFacts(displays);
         requireDevices(before,first);
         Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
@@ -82,12 +103,20 @@ final class PublicOwnGroupPhysicalReader {
         String recents=dump(am,new String[]{"-a","recents"},deadline);
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
-        if(controller!=null)controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
+        if(controller!=null)controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,displays,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
         Map<Integer,String> audit=null;
+        // This cell belongs solely to this full read. A discarded read cannot
+        // contribute its state to the replacement or to the broker response.
+        final String[] acceptedOwnedState={null};
         PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged deferred=null;
         ProfilePermissionTransient.ReadChanged permissionDeferred=null;
+        ProfilePermissionTransient.RetainedLeafCookieReadChanged leafCookieDeferred=null;
+        PublicOwnGroupPhysicalFence.FinishingOwnedRecentRead finishingDeferred=null;
+        PublicOwnGroupPhysicalFence.OwnedTaskInfoReadChanged taskInfoDeferred=null;
+        PublicOwnGroupPhysicalFence.PhysicalFocusReadChanged focusDeferred=null;
         if(owned==null){
             ProfileTaskPolicy.Snapshot global=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+            if(activity!=null)global=global.withResolvedActivity(target,activity);
             try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(recents);
                     PublicDormantRecentRead current=PublicDormantRecentRead.read(recents,parsed,target,global,
                             null,null,null,-1,currentBegan,deadline.getAsLong(),SystemClock::elapsedRealtime)){
@@ -98,13 +127,28 @@ final class PublicOwnGroupPhysicalReader {
                 try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(recents);
                         PublicDormantRecentRead current=PublicDormantRecentRead.readPhysical(recents,parsed,target,global,
                                 root,leaf,permission,ownedDisplay,currentBegan,deadline.getAsLong(),SystemClock::elapsedRealtime)){
-                    return PublicOwnGroupPhysicalFence.captureCurrentHistory(activities,windows,recents,after,target,controller,current);
+                    Map<Integer,String> complete=PublicOwnGroupPhysicalFence.captureCurrentHistory(
+                            activities,windows,recents,after,target,controller,current);
+                    // The live owner has already validated the actual root,
+                    // leaf and (when present) strict permission requester proof.
+                    acceptedOwnedState[0]=permission==null?"APP_READY":"PERMISSION_PENDING";
+                    return complete;
                 }
-            },deadline.getAsLong());
-        }catch(PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged changed){deferred=changed;}
+            },deadline.getAsLong(),permissionExitRetryAllowed,taskInfoRetryAllowed);
+        }catch(PublicOwnGroupPhysicalFence.PhysicalFocusReadChanged changed){focusDeferred=changed;}
+        catch(PublicOwnGroupPhysicalFence.OwnedRecentChainReadChanged changed){deferred=changed;}
         catch(ProfilePermissionTransient.ReadChanged changed){
             if(!permissionExitRetryAllowed)throw changed;
             permissionDeferred=changed;
+        }catch(ProfilePermissionTransient.RetainedLeafCookieReadChanged changed){
+            if(!permissionExitRetryAllowed)throw changed;
+            leafCookieDeferred=changed;
+        }catch(PublicOwnGroupPhysicalFence.FinishingOwnedRecentRead changed){
+            if(!permissionExitRetryAllowed)throw changed;
+            finishingDeferred=changed;
+        }catch(PublicOwnGroupPhysicalFence.OwnedTaskInfoReadChanged changed){
+            if(!taskInfoRetryAllowed||!changed.replacementEligible)throw changed;
+            taskInfoDeferred=changed;
         }
         PublicOwnGroupPolicy.Readback last=framework.read(java.util.UUID.randomUUID().toString(),ownedDisplay,ownedName);
         requireDevices(after,last);
@@ -116,7 +160,11 @@ final class PublicOwnGroupPhysicalReader {
         // request a new complete read. Any intervening refusal wins.
         if(deferred!=null)throw deferred;
         if(permissionDeferred!=null)throw permissionDeferred;
-        return new InitializationRead(audit,afterScope);
+        if(leafCookieDeferred!=null)throw leafCookieDeferred;
+        if(finishingDeferred!=null)throw finishingDeferred;
+        if(taskInfoDeferred!=null)throw taskInfoDeferred;
+        if(focusDeferred!=null)throw focusDeferred;
+        return new InitializationRead(audit,afterScope,acceptedOwnedState[0]);
     }
     /** Cross the complete audit's actual Display rows with the independent
      * framework readback's existing stable-device identity serialization. */
@@ -132,11 +180,11 @@ final class PublicOwnGroupPhysicalReader {
     static Map<Integer,String> read(Object windowManager,DisplayManager displays,int targetUser,LongSupplier deadline)throws Exception{
         return read(windowManager,displays,targetUser,null,deadline);
     }
-    static Map<Integer,String> read(Object windowManager,DisplayManager displays,ProfileTarget target,LongSupplier deadline)throws Exception{
+    static Map<Integer,String> read(Object windowManager,DisplayManager displays,ProfileInstallation target,LongSupplier deadline)throws Exception{
         if(target==null||target.profile.userId!=10)throw new IOException("PUBLIC_AUDIT_TARGET_SCOPE_INVALID");
         return read(windowManager,displays,target.profile.userId,target,deadline);
     }
-    private static Map<Integer,String> read(Object windowManager,DisplayManager displays,int targetUser,ProfileTarget target,LongSupplier deadline)throws Exception{
+    private static Map<Integer,String> read(Object windowManager,DisplayManager displays,int targetUser,ProfileInstallation target,LongSupplier deadline)throws Exception{
         if(android.os.Build.VERSION.SDK_INT!=36)throw new IOException("PUBLIC_AUDIT_PHYSICAL_PLATFORM_UNSUPPORTED");
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> before=displayFacts(displays);
         Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
@@ -152,7 +200,7 @@ final class PublicOwnGroupPhysicalReader {
     /** Retained cleanup only: carry this owner's already audited complete
      * recents bytes into the same bounded physical read. No second unjoined
      * recents sample and no task IDs or serialized ownership are accepted. */
-    static Map<Integer,String> readRetainedCleanup(Object windowManager,DisplayManager displays,ProfileTarget target,
+    static Map<Integer,String> readRetainedCleanup(Object windowManager,DisplayManager displays,ProfileInstallation target,
             ProfileOwnedTask.RetainedPhysicalRead read,LongSupplier deadline)throws Exception{
         if(android.os.Build.VERSION.SDK_INT!=36||target==null||target.profile.userId!=10||read==null)
             throw new IOException("PUBLIC_RETAINED_PHYSICAL_SCOPE_INVALID");
@@ -176,18 +224,70 @@ final class PublicOwnGroupPhysicalReader {
         if(android.os.Build.VERSION.SDK_INT!=36||request==null)throw new IOException("PUBLIC_AUDIT_PHYSICAL_PLATFORM_UNSUPPORTED");
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> before=displayFacts(displays);
         Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
-        String activities=dump(am,new String[]{"-a","activities"},deadline);
-        String windows=dump(windowManager,new String[]{"-a","displays"},deadline);
-        String recents=dump(am,new String[]{"-a","recents"},deadline);
+        final long readStarted=SystemClock.elapsedRealtime();
+        final long fixedDeadline=Math.min(request.deadline,deadline.getAsLong());
+        final LongSupplier bounded=()->Math.min(fixedDeadline,deadline.getAsLong());
+        String activities=dump(am,new String[]{"-a","activities"},bounded);
+        String windows=dump(windowManager,new String[]{"-a","displays"},bounded);
+        String recents=dump(am,new String[]{"-a","recents"},bounded);
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))
             throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
+        long observed=SystemClock.elapsedRealtime();
+        PublicProfileRecentHistory.HistoryContext current=request.retainedLive!=null&&request.retainedLive.monotonicPreservedHistory()
+                ?PublicProfileRecentHistory.currentRetainedPhysicalContext(recents,activities,request.target,readStarted,bounded.getAsLong(),observed):null;
         if(request.retainedLive==null){request.requireRecordedRecentsAbsent(recents);
-            PublicProfileRecentHistory.absence(recents,request.target);}
+            PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,request.target,
+                    readStarted,bounded.getAsLong(),SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);}
         else{request.retainedLive.requireTarget(request.target);
-            PublicProfileRecentHistory.retainedRecoveryEvidence(recents,request.retainedLive,SystemClock.elapsedRealtime());}
-        Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,request.target,request.retainedLive);
-        if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
+            PublicProfileRecentHistory.retainedRecoveryEvidence(recents,request.retainedLive,observed,current);}
+        Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,request.target,request.retainedLive,current,observed);
+        if(SystemClock.elapsedRealtime()>=bounded.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
+        return result;
+    }
+    /** New read-only domain: complete current absence, with the same physical
+     * escape/IME/task checks and device-only interval comparison as recovery.
+     * No legacy Request is manufactured for a new installation type. */
+    static Map<Integer,String> readExplicitReadOnlyAbsence(Object windowManager,DisplayManager displays,
+            ExplicitProfileTarget target,LongSupplier deadline)throws Exception{
+        if(android.os.Build.VERSION.SDK_INT!=36||target==null||target.profile.userId!=10)
+            throw new IOException("EXPLICIT_RECOVERY_PHYSICAL_SCOPE");
+        final long fixed=deadline.getAsLong(),began=SystemClock.elapsedRealtime();
+        final LongSupplier bounded=()->Math.min(fixed,deadline.getAsLong());
+        Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> before=displayFacts(displays);
+        Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
+        String activities=dump(am,new String[]{"-a","activities"},bounded);
+        String windows=dump(windowManager,new String[]{"-a","displays"},bounded);
+        String recents=dump(am,new String[]{"-a","recents"},bounded);
+        Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
+        for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))
+            throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
+        PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,target,began,bounded.getAsLong(),SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);
+        Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,target);
+        if(SystemClock.elapsedRealtime()>=bounded.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
+        return result;
+    }
+    /** General App domain only: a verified ordinary or explicit profile target,
+     * complete current absence, and the original fixed physical read interval.
+     * This creates no recovery request and admits no retained-history exception. */
+    static Map<Integer,String> readGeneralAppAbsence(Object windowManager,DisplayManager displays,
+            ProfileInstallation target,LongSupplier deadline)throws Exception{
+        if(android.os.Build.VERSION.SDK_INT!=36||target==null||target.profile.userId!=10
+                ||(!(target instanceof ProfileTarget)&&!(target instanceof ExplicitProfileTarget)))
+            throw new IOException("GENERAL_APP_RECOVERY_PHYSICAL_SCOPE");
+        final long fixed=deadline.getAsLong(),began=SystemClock.elapsedRealtime();
+        final LongSupplier bounded=()->Math.min(fixed,deadline.getAsLong());
+        Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> before=displayFacts(displays);
+        Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
+        String activities=dump(am,new String[]{"-a","activities"},bounded);
+        String windows=dump(windowManager,new String[]{"-a","displays"},bounded);
+        String recents=dump(am,new String[]{"-a","recents"},bounded);
+        Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
+        for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))
+            throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
+        PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,target,began,bounded.getAsLong(),SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);
+        Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,target);
+        if(SystemClock.elapsedRealtime()>=bounded.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
         return result;
     }
     /** A live broker-held owner token brackets the complete, unchanged raw
@@ -197,15 +297,15 @@ final class PublicOwnGroupPhysicalReader {
         return readControllerInitialization(windowManager,displays,activityTasks,targetUser,null,controller,deadline);
     }
     static Map<Integer,String> readControllerInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
-            ProfileTarget target,PublicPermissionControllerUi.Bound controller,LongSupplier deadline)throws Exception{
+            ProfileInstallation target,PublicPermissionControllerUi.Bound controller,LongSupplier deadline)throws Exception{
         if(target==null||target.profile.userId!=10)throw new IOException("PUBLIC_AUDIT_TARGET_SCOPE_INVALID");
         return readControllerInitialization(windowManager,displays,activityTasks,target.profile.userId,target,controller,deadline);
     }
     private static Map<Integer,String> readControllerInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
-            int targetUser,ProfileTarget target,PublicPermissionControllerUi.Bound controller,LongSupplier deadline)throws Exception{
+            int targetUser,ProfileInstallation target,PublicPermissionControllerUi.Bound controller,LongSupplier deadline)throws Exception{
         if(android.os.Build.VERSION.SDK_INT!=36||targetUser!=10||controller==null)
             throw new IOException("CONTROLLER_UI_PHYSICAL_PLATFORM_UNSUPPORTED");
-        controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
+        controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,displays,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> before=displayFacts(displays);
         Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
         String activities=dump(am,new String[]{"-a","activities"},deadline);
@@ -213,7 +313,7 @@ final class PublicOwnGroupPhysicalReader {
         String recents=dump(am,new String[]{"-a","recents"},deadline);
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
-        controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
+        controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,displays,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());
         if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
         return target==null?PublicOwnGroupPhysicalFence.captureControllerInitialization(activities,windows,recents,after,targetUser,controller)
                 :PublicOwnGroupPhysicalFence.captureControllerInitialization(activities,windows,recents,after,target,controller);

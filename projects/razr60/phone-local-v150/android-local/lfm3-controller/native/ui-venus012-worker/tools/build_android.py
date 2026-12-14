@@ -46,13 +46,13 @@ def build(args):
         if p.is_symlink() or p.stat().st_size!=m['bytes'] or sha_file(p)!=m['sha256']:raise ValueError('SDK runtime differs: '+rel)
         verified.append(dict(m,source_path=str(p)))
     props=(ndk/'source.properties').read_text()
-    if not re.search(r'^Pkg.Revision\s*=\s*28\.1\.13356709\s*$',props,re.M):raise ValueError('actual NDK r28b revision required')
+    if not re.search(r'^Pkg.Revision\s*=\s*28\.2\.13676358\s*$',props,re.M):raise ValueError('actual NDK r28c revision required')
     host={'darwin':'darwin-x86_64','linux':'linux-x86_64'}[sys.platform]
     bin=ndk/'toolchains/llvm/prebuilt'/host/'bin';cc=bin/'aarch64-linux-android30-clang'
     version=run([cc,'--version'],out,'compiler-version')
-    if '13324770' not in version or '19.0.0' not in version:raise ValueError('compiler family differs')
-    if host!='darwin-x86_64' or sha_file(cc.resolve())!='cf2d40be93fb6051d3a66f5d6bdd24ccbe6595913040460f3607a241d562af76' or sha_file(ndk/'source.properties')!='84bef2c605bb263571c299f1eef3307ff58f741710f8cce514cb525b28567f41':
-        raise ValueError('previously recorded actual Mac compiler/source.properties bytes differ')
+    if '13624864' not in version or '19.0.1' not in version:raise ValueError('compiler family differs')
+    if host!='linux-x86_64' or sha_file(cc.resolve())!='cf2d40be93fb6051d3a66f5d6bdd24ccbe6595913040460f3607a241d562af76' or sha_file(ndk/'source.properties')!='c00aa236fdb205e9be9edd9e2169763e48aca52735efff4e16f34205d49783b5':
+        raise ValueError('pinned Linux NDK r28c compiler/source.properties bytes differ')
     native=source/'native';target=out/'libhepta_ui_venus_runner.so'
     command=[cc,'-std=c11','-O2','-fPIE','-pie','-Wall','-Wextra','-Werror',
              '-I'+str(native/'vendor'),'-I'+str(native),native/'probe-worker.c',
@@ -79,7 +79,7 @@ def build(args):
     for m in recipe['files']:
         if sha_file(source/m['path'])!=m['sha256']:raise ValueError('prepared source changed during compile')
     receipt={'schema':'hepta.ui-venus.app-native-android-build.v1','compile_command':list(map(str,command)),
-             'actual_ndk_revision':'28.1.13356709','ndk_directory':str(ndk),'compiler_version':version,
+             'actual_ndk_revision':'28.2.13676358','ndk_directory':str(ndk),'compiler_version':version,
              'compiler_sha256':sha_file(cc.resolve()),'source_properties_sha256':sha_file(ndk/'source.properties'),
              'source_generation_sha256':sha_file(source/'SOURCE-GENERATION.json'),
              'worker_source_sha256':recipe['worker_source_sha256'],'wrapper_source_sha256':recipe['wrapper_source_sha256'],

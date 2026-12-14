@@ -3,6 +3,7 @@ package org.trillionnium.hepta.local;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.AtomicFile;
 import org.json.JSONObject;
 import org.json.JSONArray;
@@ -63,6 +64,11 @@ public final class LocalTaskSession {
     }
     public void bind(Listener listener) { ui.bind(listener); publish(); }
     public void unbind(Listener listener) { ui.unbind(listener); }
+    /** Presentation only: notify the currently bound Activity after an explicit Stop reconciliation.
+     * No session journal, result, acknowledgement or blocked flag is changed here. */
+    void modelRecoveryPresentationChanged(){main.post(new Runnable(){public void run(){publish();}});}
+    /** UI only; a preparing Start does not rewrite any existing task journal. */
+    void automaticPreparationPresentationChanged(){main.post(new Runnable(){public void run(){publish();}});}
     public boolean isRunning() { return pending || (controller!=null && controller.isRunning()); }
     public boolean isBlocked() { return blocked||journalQueue.pending()||journalQueue.failed()||hasBackgroundLease(); }
     public boolean hasBackgroundLease(){return cachedLeaseUnreleased;}
@@ -93,9 +99,25 @@ public final class LocalTaskSession {
     }
     public boolean schedule(final String owner,String source,String testNonceSha,final String expectedScopeSha256,final TaskAuthorization authorization,
                             final BackgroundSession.Selection selection,long delayMillis){
+        return scheduleCaptured(owner,source,testNonceSha,expectedScopeSha256,authorization,selection,delayMillis,null);
+    }
+    boolean scheduleAutomatic(AutomaticStartSession.Handoff handoff,long delayMillis){
+        if(handoff==null)throw new IllegalArgumentException("automatic Start handoff missing");
+        return scheduleCaptured(handoff.owner,handoff.source,handoff.originalNonce,null,
+                handoff.authorization,handoff.selection,delayMillis,handoff);
+    }
+    private boolean scheduleCaptured(final String owner,String source,String testNonceSha,final String expectedScopeSha256,
+            final TaskAuthorization authorization,final BackgroundSession.Selection selection,long delayMillis,
+            AutomaticStartSession.Handoff handoff){
         QualificationScope.expected(expectedScopeSha256);
         TaskAuthorization.require(authorization!=null,"任务授权合同缺失");authorization.requireOwner(owner);
         if (Looper.myLooper()!=Looper.getMainLooper()) throw new IllegalStateException("schedule must run on main thread");
+        AutomaticStartSession automatic=((LocalProbeApplication)context).automaticStartsIfReady();
+        if(handoff==null){if(automatic!=null&&automatic.pending())return false;}
+        else{
+            if(automatic==null||!automatic.permitsSchedule(handoff))throw new IllegalStateException("automatic Start no longer owns its handoff");
+            handoff.enter(this,engine);
+        }
         if (isRunning() || engine.isBusy() || isBlocked() || recovering) return false;
         if(selection!=null)selection.requireTaskTarget(owner,authorization);
         WebFlightSession.validateSelection(owner,selection);
@@ -103,19 +125,43 @@ public final class LocalTaskSession {
         if (service==null) throw new IllegalStateException("请先启用 Hepta 手机助手无障碍服务");
         if (owner==null || owner.trim().isEmpty()) throw new IllegalArgumentException("请先输入要完成的手机任务");
         if (controllerService!=service) { controller=service.taskController(engine); controllerService=service; }
+        // Request retention during the owner Start, before the Activity moves behind its target.
+        // This grants no task/tool authority; the durable reservation below still comes first.
+        LocalTaskForegroundService.request(context);
+        // A newly admitted task replaces an old cancelled/preparation-only presentation.
+        if(automatic!=null)automatic.clearPresentation();
         final long epoch=++generation;
         origin=source; instructionSha=HeptaAccessibilityService.sha(owner.getBytes(StandardCharsets.UTF_8)); nonceSha=testNonceSha;
         taskAuthorization=authorization;backgroundSelection=selection;
         expectedScopeSha=expectedScopeSha256;actualScopeSha=null;
         taskId=null;lastResult=null;log="";pending=true;setState((selection==null?"任务已准备，正在等待前台画面稳定…":"任务已准备，正在建立后台空间…")+"\n"+authorization.summary());
+        final ForegroundStartWait foregroundWait=new ForegroundStartWait();
         pendingStart=new Runnable(){public void run(){
-            pendingStart=null;
-            if(epoch!=generation||!pending)return;
+            if(epoch!=generation||!pending||pendingStart!=this)return;
             if(journalQueue.pending()||journalQueue.failed()){
-                pending=false;blocked=true;setState("会话写入尚未完成，任务未启动");return;
+                pending=false;pendingStart=null;blocked=true;setState("会话写入尚未完成，任务未启动");return;
             }
-            pending=false;
-            if(HeptaAccessibilityService.connected()!=service){setState("无障碍服务已断开，任务未启动");persist("not_started",true);return;}
+            if(HeptaAccessibilityService.connected()!=service){
+                pending=false;pendingStart=null;setState("无障碍服务已断开，任务未启动");persist("not_started",true);return;
+            }
+            long waitMillis=foregroundWait.nextDelay(SystemClock.elapsedRealtime(),
+                    LocalTaskForegroundService.readyFor(LocalTaskSession.this));
+            if(waitMillis<0){
+                pending=false;pendingStart=null;
+                setState("Android 后台运行服务未在3秒内就绪或已退出，任务未启动；请重新打开 Hepta 后再开始。");
+                persist("not_started",true);return;
+            }
+            if(waitMillis>0){
+                // Keep this same pending Runnable and epoch until its one FGS
+                // request is ready. Stop can remove it throughout this wait.
+                if(!main.postDelayed(this,waitMillis))
+                    failSessionWrite(epoch,new IOException("foreground readiness callback unavailable"));
+                return;
+            }
+            // This callback and the FGS refresh share the main Looper. No refresh
+            // can run between this handoff and synchronous controller.start;
+            // thereafter the controller or its terminal journal owns retention.
+            pending=false;pendingStart=null;
             try{
                 boolean started=controller.start(owner,expectedScopeSha256,authorization,selection,new LocalTaskController.Listener(){
                     public void onState(String value){if(epoch>recoveryIgnoredGeneration&&epoch==generation&&!pending)receiveState(value);}
@@ -152,7 +198,12 @@ public final class LocalTaskSession {
             if(HeptaAccessibilityService.connected()!=service){
                 pending=false;pendingStart=null;setState("无障碍服务已断开，任务未启动");persist("not_started",true);return;
             }
-            if(!main.postDelayed(startAfterReservation,Math.max(350,delayMillis))){
+            // The readiness deadline begins only after the actual durable write
+            // and its main-thread acknowledgement. No repeated FGS request.
+            if(!foregroundWait.reservationCompleted(SystemClock.elapsedRealtime(),delayMillis)){
+                failSessionWrite(epoch,new IOException("foreground reservation timing invalid"));return;
+            }
+            if(!main.post(startAfterReservation)){
                 failSessionWrite(epoch,new IOException("pending start callback unavailable"));return;
             }
             publish();
@@ -161,6 +212,8 @@ public final class LocalTaskSession {
         return true;
     }
     public void stop() {
+        AutomaticStartSession automatic=((LocalProbeApplication)context).automaticStartsIfReady();
+        if(automatic!=null)automatic.cancel(null);
         if(pending){pending=false;generation++;if(pendingStart!=null)main.removeCallbacks(pendingStart);pendingStart=null;setState("已停止，任务尚未开始操作");persist("cancelled_before_start",true);}
         if(controller!=null && controller.isRunning())controller.stop();
         publish();
@@ -177,6 +230,41 @@ public final class LocalTaskSession {
         publish();
     }
     private void publish() { ui.publish(value -> value.onSessionChanged()); }
+
+    /** Retention only. A journal/lease never authorizes resuming an old task. */
+    boolean foregroundWorkPending() { return isRunning() || journalQueue.pending(); }
+    long foregroundGeneration() { return generation; }
+    /** Pure timing state for the actual pending-start callback. A nonnegative
+     * delay retains pending; zero permits the same callback to attempt start;
+     * -1 is terminal and never becomes ready on a subsequent call. */
+    static final class ForegroundStartWait {
+        private long committed=-1,notBefore,deadline,lastCheck;
+        private boolean readyObserved,terminal;
+        boolean reservationCompleted(long now,long originalDelay){
+            long delay=Math.max(350,originalDelay);
+            if(committed>=0||terminal||now<0||now>Long.MAX_VALUE-3000||delay>Long.MAX_VALUE-now){
+                terminal=true;return false;
+            }
+            committed=now;lastCheck=now;notBefore=now+delay;deadline=now+3000;return true;
+        }
+        long nextDelay(long now,boolean ready){
+            if(terminal||committed<0||now<lastCheck){terminal=true;return -1;}
+            lastCheck=now;
+            if(!readyObserved){
+                if(now>deadline||!ready&&now==deadline){terminal=true;return -1;}
+                if(!ready)return Math.min(100,deadline-now);
+                readyObserved=true;
+            }
+            if(!ready){terminal=true;return -1;}
+            return now<notBefore?notBefore-now:0;
+        }
+    }
+    void foregroundServiceLost(long expectedGeneration) {
+        if(Looper.myLooper()!=Looper.getMainLooper())throw new IllegalStateException("foreground service callback must run on main thread");
+        if(expectedGeneration!=generation || !isRunning())return;
+        // Reuse ordinary cancellation and cleanup. Do not manufacture a terminal result or replay.
+        stop();
+    }
 
     /** The only caller is the positive button of MainActivity's visible owner confirmation. */
     public void acknowledgeInterruptionFromOwnerButton(){

@@ -15,6 +15,7 @@ import java.util.regex.*;
 final class NativeActionSnapshotCheck {
     static final int MAX_NODES=1536, MAX_TEXT=32768, MAX_BYTES=1048576;
     static final int MAX_REJECTION_DIAGNOSTIC_BYTES=262144;
+    static final int MAX_CLOCK_DIAGNOSTIC_BYTES=4096;
     static final String CTRIP="ctrip.android.view", XIAOMI="com.xiaomi.shop";
     static final String OPEN="open_flight_form", YEAR="inspect_departure_year", QUERY="query_observed_form", SEARCH="open_search", SEARCH_ICON="open_search_icon", SET_QUERY="set_product_query", SUBMIT_QUERY="submit_product_query";
     static final String PREVIEW_SKU="preview_open_sku";
@@ -155,10 +156,14 @@ final class NativeActionSnapshotCheck {
      * Offscreen text is only a navigation constraint, never a retained selector,
      * selected-SKU fact, quantity proof, price, NodeRef or dispatch permit. */
     private static boolean previewTradeInLayout(Map<String,Node> rows){
-        if(rows==null||rows.size()!=109)return false;
+        // Total counts also include unrelated footer/marketing descendants.
+        // Keep the bounded complete tree and every original semantic role;
+        // visible selector/ref checks and the exact fresh-tree comparison below
+        // still decide whether a model-selected click may be considered.
+        if(rows==null||rows.isEmpty()||rows.size()>MAX_NODES)return false;
         Node root=rows.get("0"),scroll=rows.get("0/0");
-        if(root==null||root.children!=12||!"android.widget.FrameLayout".equals(root.cls)
-                ||!XIAOMI.equals(root.pkg)||scroll==null||scroll.children!=26)return false;
+        if(root==null||root.children<1||!"android.widget.FrameLayout".equals(root.cls)
+                ||!XIAOMI.equals(root.pkg)||scroll==null||scroll.children<21)return false;
         if(!previewTradeInRole(rows.get("0/0/6"),"android.widget.TextView","android.widget.ScrollView",0,false,"Xiaomi路由器AX3000T"))return false;
         String[] labels={"一站式换新，省心更贴心","享上门服务","以旧换新更超值"};
         for(int i=0;i<labels.length;i++)
@@ -225,6 +230,107 @@ final class NativeActionSnapshotCheck {
         }
         return entry;
     }
+    /** A recycled, already scrolled detail tree has different child indices.
+     * Recognize only the unique visible selected-entry group and the complete
+     * detail header/footer. This is a navigation description, never a SKU,
+     * quantity, price or purchase claim; its caller must prove the disclosure. */
+    static Node previewRevealedSelector(Map<String,Node> rows){
+        if(rows==null||rows.isEmpty()||rows.size()>MAX_NODES)return null;
+        Node root=rows.get("0"),scroll=rows.get("0/0"),hint=null;
+        if(!previewNeutral(root)||!root.usable()||!"android.widget.FrameLayout".equals(root.cls)
+                ||!root.parent.isEmpty()||root.children<1||!root.text.isEmpty()
+                ||b(root.v,"clickable")||b(root.v,"action_click")||b(root.v,"scrollable"))return null;
+        if(!previewNeutral(scroll)||!scroll.usable()||!"android.widget.ScrollView".equals(scroll.cls)
+                ||!"android.widget.FrameLayout".equals(scroll.parent)||!scroll.within(root)
+                ||!scroll.text.isEmpty()||!"".equals(scroll.label)||!b(scroll.v,"scrollable")
+                ||b(scroll.v,"clickable")||b(scroll.v,"action_click"))return null;
+        for(Node n:rows.values()){
+            if(!XIAOMI.equals(n.pkg)||!root.v.get("window_id").equals(n.v.get("window_id")))return null;
+            for(int i=0;i<n.children;i++)if(!rows.containsKey(n.path+"/"+i))return null;
+            if(!"0".equals(n.path)){
+                Node p=rows.get(parent(n.path));
+                if(p==null||!p.cls.equals(n.parent)||Integer.parseInt(n.path.substring(n.path.lastIndexOf('/')+1))>=p.children)return null;
+            }
+            if("已选".equals(n.text)){
+                if(hint!=null||!parent(n.path).equals(scroll.path))return null;
+                hint=n;
+            }
+        }
+        if(hint==null||!previewTradeInRole(hint,"android.widget.TextView","android.widget.ScrollView",0,false,"已选")
+                ||!hint.usable()||!hint.within(scroll))return null;
+        int index=Integer.parseInt(hint.path.substring(hint.path.lastIndexOf('/')+1));
+        Node entry=rows.get(scroll.path+"/"+(index+1));
+        if(!previewTradeInRole(entry,"android.view.ViewGroup","android.widget.ScrollView",2,true,"")
+                ||!entry.click()||!entry.within(scroll)||!"Xiaomi路由器AX3000T · X1".equals(entry.label)
+                ||!sha((String)entry.v.get("ref_signature_sha256"))
+                ||!hint.bounds.get(2).equals(entry.bounds.get(0))
+                ||!hint.bounds.get(1).equals(entry.bounds.get(1))||!hint.bounds.get(3).equals(entry.bounds.get(3)))return null;
+        Node model=rows.get(entry.path+"/0"),units=rows.get(entry.path+"/1");
+        if(!previewTradeInRole(model,"android.widget.TextView","android.view.ViewGroup",0,false,"Xiaomi路由器AX3000T ")
+                ||!previewTradeInRole(units,"android.widget.TextView","android.view.ViewGroup",0,false," X1"))return null;
+        for(Node n:Arrays.asList(model,units))
+            if(!n.usable()||!n.within(entry)||!n.bounds.get(1).equals(entry.bounds.get(1))
+                    ||!n.bounds.get(3).equals(entry.bounds.get(3)))return null;
+        if(!model.bounds.get(0).equals(entry.bounds.get(0))||!model.bounds.get(2).equals(units.bounds.get(0)))return null;
+        Node previous=null;int headerBottom=-1;
+        for(String label:Arrays.asList("商品","评价","详情","推荐")){
+            Node tab=previewRootTextControl(rows,root,label);
+            if(tab==null
+                    ||previous!=null&&(previous.bounds.get(2)>tab.bounds.get(0)
+                        ||!previous.bounds.get(1).equals(tab.bounds.get(1))||!previous.bounds.get(3).equals(tab.bounds.get(3))))return null;
+            previous=tab;headerBottom=tab.bounds.get(3);
+        }
+        if(headerBottom>hint.bounds.get(1)
+                &&!previewRevealedHeaderClipping(rows,root,scroll,hint,entry,model,units,headerBottom))return null;
+        Node cart=previewRootTextControl(rows,root,"加入购物车"),buy=previewRootTextControl(rows,root,"立即购买");
+        if(cart==null||buy==null||cart==buy||cart.bounds.get(2)>buy.bounds.get(0)
+                ||cart.bounds.get(1)<scroll.bounds.get(3)||buy.bounds.get(1)<scroll.bounds.get(3)
+                ||!cart.bounds.get(1).equals(buy.bounds.get(1))||!cart.bounds.get(3).equals(buy.bounds.get(3)))return null;
+        return entry;
+    }
+    /** A fixed detail header may clip only the top of this already disclosed
+     * row. Every current semantic member and the actual click centre must stay
+     * strictly below it; the remaining whole row band must be free of every
+     * other visible root child. Do not infer z-order or expose a hidden entry.
+     * This is still only a selector description; the caller retains original
+     * disclosure ownership, full fresh-census equality and one-effect gates. */
+    private static boolean previewRevealedHeaderClipping(Map<String,Node> rows,Node root,Node scroll,
+            Node hint,Node entry,Node model,Node units,int headerBottom){
+        for(Node n:Arrays.asList(hint,entry,model,units)){
+            int top=n.bounds.get(1),bottom=n.bounds.get(3);
+            if(headerBottom<=top||headerBottom>=top+(bottom-top)/2)return false;
+        }
+        int left=hint.bounds.get(0),right=entry.bounds.get(2),bottom=entry.bounds.get(3);
+        for(Node n:rows.values()){
+            if(n==root||n==scroll||!root.path.equals(parent(n.path))||!Boolean.TRUE.equals(n.v.get("visible")))continue;
+            // Half-open rectangles: the fixed header ending at the band's top
+            // does not cover it. Disabled or non-clickable overlays still do.
+            if(n.bounds.get(0)<right&&n.bounds.get(2)>left
+                    &&n.bounds.get(1)<bottom&&n.bounds.get(3)>headerBottom)return false;
+        }
+        return true;
+    }
+    private static Node previewRootTextControl(Map<String,Node> rows,Node root,String label){
+        Node found=null;
+        for(Node n:rows.values())if(label.equals(n.text)){
+            Node group=rows.get(parent(n.path));
+            if(found!=null||!previewTradeInRole(n,"android.widget.TextView","android.view.ViewGroup",0,false,label)
+                    ||!n.usable()||group==null||!parent(group.path).equals(root.path)
+                    ||!previewRootControlRole(group,label)
+                    ||!group.click()||!group.within(root)||!n.within(group)||!label.equals(group.label))return null;
+            found=group;
+        }
+        return found;
+    }
+    private static boolean previewRootControlRole(Node n,String label){
+        if(n==null||!XIAOMI.equals(n.pkg)||!"android.view.ViewGroup".equals(n.cls)
+                ||!"android.widget.FrameLayout".equals(n.parent)||n.children!=1
+                ||!n.text.isEmpty()||!n.desc.isEmpty()||!n.view.isEmpty()
+                ||!Boolean.valueOf("商品".equals(label)).equals(n.v.get("selected")))return false;
+        for(String flag:Arrays.asList("editable","password","checkable","checked","focused","scrollable"))
+            if(!Boolean.FALSE.equals(n.v.get(flag)))return false;
+        return n.click();
+    }
     /** Called only after the comparator's unchanged authority/window/clock checks. */
     private static Map<String,Object> comparePreviewSelector(Intent in,Snapshot old,
             Snapshot fresh){
@@ -233,6 +339,8 @@ final class NativeActionSnapshotCheck {
                 &&Integer.valueOf(10).equals(in.identity.get("profile_user_id"))
                 &&Long.valueOf(10).equals(in.identity.get("profile_user_serial")),"same managed selector history required");
         Node a=previewVisibleSelector(old.nodes),b=previewVisibleSelector(fresh.nodes);
+        if(a==null)a=previewRevealedSelector(old.nodes);
+        if(b==null)b=previewRevealedSelector(fresh.nodes);
         need(a!=null&&b!=null&&in.path.equals(a.path)&&in.path.equals(b.path)&&in.label.equals(a.label)
                 &&in.refSha256.equals(a.v.get("ref_signature_sha256")),"original visible selector target/ref required");
         need(old.nodes.keySet().equals(fresh.nodes.keySet()),"complete selector census membership changed");
@@ -412,6 +520,90 @@ final class NativeActionSnapshotCheck {
         String full=child.bind(searchHintBase(node))+"\nscroll_actions="+s(node.v,"scroll_actions")
                 +"\nime_enter="+s(node.v,"ime_enter")+"|focused="+b(node.v,"focused")+"|full_input="+node.v.get("input_sha256");
         need(hash(full).equals(node.v.get("ref_signature_sha256")),"input-region complete reference differs");
+    }
+    /** Small failure-only clock values from the exact comparison already attempted.
+     * It performs no clock read, graph read, capture, dispatch or retry, and is
+     * independent of the separate complete-census diagnostic byte budget. */
+    static Map<String,Object> comparisonClockEvidence(Intent in,Snapshot old,Snapshot fresh,long comparedAt,
+            boolean finalCheck,String operation,String originalFrameRecord,String captureKind){
+        need(in!=null&&old!=null&&fresh!=null&&id(operation)&&sha(originalFrameRecord),
+                "same-operation comparison clock binding required");
+        need(ObservationCaptureEvidence.PIXELS.equals(captureKind)
+                ||ObservationCaptureEvidence.NATIVE_AX.equals(captureKind)
+                ||ObservationCaptureEvidence.NATIVE_AX_FORM_HISTORY.equals(captureKind)
+                ||ObservationCaptureEvidence.NATIVE_AX_INPUT_HISTORY.equals(captureKind)
+                ||ObservationCaptureEvidence.NATIVE_AX_HOME_HISTORY.equals(captureKind),
+                "actual original capture kind required for clock label");
+        long first=time(old.env,"captured_elapsed_ms"),last=time(fresh.env,"captured_elapsed_ms");
+        Map<String,Object> predicates=new TreeMap<String,Object>();
+        predicates.put("original_not_after_attempt",first<=in.started);
+        predicates.put("attempt_not_after_fresh",in.started<=last);
+        predicates.put("fresh_not_after_comparison",last<=comparedAt);
+        predicates.put("comparison_before_original_deadline",comparedAt<in.deadline);
+        predicates.put("original_age_not_over_90000_ms",comparedAt-first<=90000);
+        Map<String,Object> out=new TreeMap<String,Object>();
+        out.put("schema","hepta.native-action-comparison-clock.v1");out.put("status","COMPLETE");
+        out.put("comparison_stage",finalCheck?"final_complete_graph":"initial_complete_graph");
+        out.put("operation_id",operation);out.put("model_run_id",in.run);
+        out.put("task_id",in.identity.get("task_id"));out.put("original_observation_id",in.identity.get("origin_observation_id"));
+        out.put("original_action_sha256",in.actionSha);out.put("original_phone_observation_record_sha256",originalFrameRecord);
+        out.put("original_capture_kind",captureKind);out.put("capture_kind_grants_authority",false);
+        out.put("original_snapshot_sha256",old.sha);out.put("fresh_snapshot_sha256",fresh.sha);
+        out.put("original_graph_captured_elapsed_ms",first);out.put("fresh_graph_captured_elapsed_ms",last);
+        out.put("intent_started_elapsed_ms",in.started);out.put("intent_started_source","ActionGuard.issued");
+        out.put("original_action_deadline_elapsed_ms",in.deadline);
+        out.put("comparison_elapsed_ms",comparedAt);out.put("original_age_limit_ms",90000);
+        out.put("comparison_minus_original_graph_ms",comparedAt-first);out.put("predicates",predicates);
+        out.put("combined_clock_predicate",first<=in.started&&in.started<=last&&last<=comparedAt
+                &&comparedAt<in.deadline&&comparedAt-first<=90000);
+        out.put("original_refusal_preserved",true);out.put("additional_clock_samples",0);
+        out.put("additional_graph_reads",0);out.put("additional_screenshots",0);
+        out.put("grants_dispatch",false);out.put("automatic_redispatch",false);
+        need(canonical(out).getBytes(StandardCharsets.UTF_8).length<=MAX_CLOCK_DIAGNOSTIC_BYTES,
+                "small comparison clock diagnostic byte budget");
+        return freeze(out);
+    }
+    /** Small, independent failure telemetry from the exact rejected comparison.
+     * It neither rereads clocks nor replaces either original census. The full
+     * two-census diagnostic has a separate budget and may be unavailable. */
+    static Map<String,Object> clockRejectionEvidence(Intent in,Snapshot old,Snapshot fresh,long comparedAt,
+            String operation,String reason){
+        need(in!=null&&old!=null&&fresh!=null&&id(operation)&&comparedAt>=0
+                &&reason!=null&&!reason.isEmpty()&&reason.length()<=4096,"same-operation bounded clock diagnostic");
+        need(old.env.keySet().equals(fresh.env.keySet())
+                &&old.env.containsKey("profile_target_sha256")==in.identity.containsKey("profile_target_sha256"),
+                "clock diagnostic profile mode changed");
+        for(String k:in.identity.keySet())need(in.identity.get(k).equals(old.env.get(k))
+                &&in.identity.get(k).equals(fresh.env.get(k)),"clock diagnostic cannot cross original identity");
+        need(in.pkg.equals(s(old.env,"package"))&&in.pkg.equals(s(fresh.env,"package")),
+                "clock diagnostic same App required");
+        long first=time(old.env,"captured_elapsed_ms"),last=time(fresh.env,"captured_elapsed_ms");
+        Map<String,Object> checks=new TreeMap<String,Object>();
+        checks.put("original_capture_at_or_before_issue",first<=in.started);
+        checks.put("issue_at_or_before_fresh_capture",in.started<=last);
+        checks.put("fresh_capture_at_or_before_comparison",last<=comparedAt);
+        checks.put("comparison_before_original_deadline",comparedAt<in.deadline);
+        checks.put("original_capture_age_at_most_90000_ms",comparedAt-first<=90000);
+        boolean all=first<=in.started&&in.started<=last&&last<=comparedAt
+                &&comparedAt<in.deadline&&comparedAt-first<=90000;
+        Map<String,Object> out=new TreeMap<String,Object>();
+        out.put("schema","hepta.native-action-clock-rejection.v1");out.put("operation_id",operation);
+        out.put("task_id",in.identity.get("task_id"));out.put("model_run_id",in.run);out.put("purpose",in.purpose);
+        out.put("original_observation_id",in.identity.get("origin_observation_id"));
+        out.put("original_action_sha256",in.actionSha);out.put("before_snapshot_sha256",old.sha);
+        out.put("fresh_snapshot_sha256",fresh.sha);out.put("comparison_refusal_sha256",hash(reason));
+        out.put("original_clock_veto","original age/deadline/clock".equals(reason));
+        out.put("original_census_captured_elapsed_ms",first);out.put("original_action_issued_elapsed_ms",in.started);
+        out.put("fresh_census_captured_elapsed_ms",last);out.put("compared_elapsed_ms",comparedAt);
+        out.put("original_action_deadline_elapsed_ms",in.deadline);
+        out.put("original_census_age_at_comparison_ms",comparedAt-first);
+        out.put("remaining_original_action_budget_ms",in.deadline-comparedAt);
+        out.put("clock_conditions",checks);out.put("all_clock_conditions_hold",all);
+        out.put("clock_resampled",false);out.put("original_capture_clock_replaced",false);
+        out.put("changes_deadline",false);out.put("original_refusal_preserved",true);
+        out.put("grants_dispatch",false);out.put("business_verified",false);
+        need(canonical(out).getBytes(StandardCharsets.UTF_8).length<=MAX_CLOCK_DIAGNOSTIC_BYTES,
+                "clock diagnostic byte budget");return freeze(out);
     }
     /** Complete private diagnostic of a rejected comparison. No screenshot is
      * acquired here and no predicate, action permission or original refusal changes. */
@@ -787,8 +979,16 @@ final class NativeActionSnapshotCheck {
                 ||oldImageEdge==a.bounds.get(0)||newImageEdge==a.bounds.get(0))return out;
         out.put(a.path,"same_disjoint_image_carousel_row_horizontal_geometry_only");return out;
     }
+    /** Historical HOME planning uses the same complete non-target image-row
+     * predicate as the existing SEARCH comparison. Every card/leaf, enclosure,
+     * capability, reference and horizontal bound is still checked there.
+     * This supplies no Intent, target reference, retry or dispatch permission. */
+    static Map<String,String> historicalHomeSearchImageCarousel(Snapshot before,Snapshot after,String entryPath){
+        return Collections.unmodifiableMap(xiaomiSearchImageCarouselVariation(before,after,entryPath));
+    }
     /** Read-restart eligibility only. The known complete image family is checked
-     * against itself; no missing B node is fabricated and no card is an input target. */
+     * against itself. A failed read may name its ImageView leaf or that leaf's
+     * exact single-child card; no missing node is fabricated or becomes an input target. */
     static boolean historicalHomeImageLeafRead(Snapshot original,String failedPath){
         if(original==null||failedPath==null)return false;
         try{
@@ -797,9 +997,17 @@ final class NativeActionSnapshotCheck {
             Map<String,String> rows=xiaomiSearchImageCarouselVariation(original,original,s(roles,"target_path"));
             if(rows.size()!=1)return false;
             String row=rows.keySet().iterator().next();
-            for(int slot=0;slot<4;slot++)if(failedPath.equals(row+"/"+slot+"/0")){
-                Node leaf=original.node(failedPath);
-                return leaf.visible()&&imageCarouselLeaf(leaf)&&imageRowGeometry(leaf,original.node(row),true);
+            for(int slot=0;slot<4;slot++){
+                String cardPath=row+"/"+slot;
+                if(failedPath.equals(cardPath+"/0")){
+                    Node leaf=original.node(failedPath);
+                    return leaf.visible()&&imageCarouselLeaf(leaf)&&imageRowGeometry(leaf,original.node(row),true);
+                }
+                if(failedPath.equals(cardPath)){
+                    Node card=original.node(cardPath),leaf=original.node(cardPath+"/0");
+                    return card.visible()&&imageCarouselCard(card)&&imageRowGeometry(card,original.node(row),false)
+                            &&leaf.visible()&&imageCarouselLeaf(leaf)&&imageRowGeometry(leaf,original.node(row),true);
+                }
             }
             return false;
         }catch(IllegalArgumentException unavailable){return false;}

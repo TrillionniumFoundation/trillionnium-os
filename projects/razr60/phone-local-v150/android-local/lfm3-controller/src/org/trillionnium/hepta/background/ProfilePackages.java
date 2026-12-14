@@ -31,10 +31,10 @@ import java.util.TreeSet;
 /** Root broker's read-only per-user PM adapter. No user creation, policy changes or app data reads. */
 final class ProfilePackages {
     static final class Readback {
-        final ProfileTarget target;
+        final ProfileInstallation target;
         final ProfileTaskPolicy.Activity activity;
         final boolean running,unlocked,quiet,suspended;
-        Readback(ProfileTarget target,ProfileTaskPolicy.Activity activity,boolean running,boolean unlocked,
+        Readback(ProfileInstallation target,ProfileTaskPolicy.Activity activity,boolean running,boolean unlocked,
                  boolean quiet,boolean suspended){this.target=target;this.activity=activity;this.running=running;
             this.unlocked=unlocked;this.quiet=quiet;this.suspended=suspended;}
     }
@@ -67,6 +67,12 @@ final class ProfilePackages {
     }
     Readback read(int userId,String packageName,boolean requireReady,long deadline)throws Exception{
         need(ProfileTarget.supportsPackage(packageName),"PROFILE_PACKAGE_NOT_SUPPORTED");
+        return readInstallation(userId,packageName,null,requireReady,deadline);
+    }
+    private Readback readInstallation(int userId,String packageName,String explicitComponent,boolean requireReady,long deadline)throws Exception{
+        boolean explicit=explicitComponent!=null;
+        need(explicit?userId==10&&ExplicitProfileTarget.acceptsNewPackage(packageName):ProfileTarget.supportsPackage(packageName),
+                "PROFILE_PACKAGE_NOT_SUPPORTED");
         checkTime(deadline);requireParentCurrent();
         ProfileIdentity identity=identity(userId);
         UserHandle handle=handle(userId);
@@ -82,9 +88,10 @@ final class ProfilePackages {
         need(app!=null&&packageName.equals(before.packageName)&&packageName.equals(app.packageName)
                 &&app.uid>0&&app.uid/100000==userId&&(app.flags&ApplicationInfo.FLAG_INSTALLED)!=0,
                 "PROFILE_INSTALLATION_NOT_PRESENT");
+        if(explicit)need(explicitSoleUid(pm,app.uid,packageName),"EXPLICIT_SHARED_UID_UNSUPPORTED");
         boolean suspended=pm.isPackageSuspended(packageName);
         if(requireReady)need(app.enabled&&!suspended&&!pm.isInstantApp(packageName),"PROFILE_PACKAGE_UNAVAILABLE");
-        Intent launcher=pm.getLaunchIntentForPackage(packageName);
+        Intent launcher=explicit?explicitLauncher(pm,packageName,explicitComponent):pm.getLaunchIntentForPackage(packageName);
         need(launcher!=null&&launcher.getComponent()!=null
                 &&packageName.equals(launcher.getComponent().getPackageName()),"PROFILE_LAUNCHER_UNAVAILABLE");
         ComponentName launcherComponent=launcher.getComponent();
@@ -109,7 +116,9 @@ final class ProfilePackages {
         if(ProfileTarget.NOTES.equals(packageName))need(identity.userId==10&&identity.serial==10
                 &&hashes.size()==1&&ProfileNotesTarget.BASE_APK_SHA256.equals(hashes.get("base")),
                 "PROFILE_NOTES_INSTALLATION_UNSUPPORTED");
-        ProfileTarget actual=new ProfileTarget(identity,app.uid,packageName,
+        ProfileInstallation actual=explicit?new ExplicitProfileTarget(identity,app.uid,packageName,
+                component.getPackageName()+"/"+component.getClassName(),before.getLongVersionCode(),hashes,signers)
+                :new ProfileTarget(identity,app.uid,packageName,
                 component.getPackageName()+"/"+component.getClassName(),before.getLongVersionCode(),hashes,signers);
         int forbidden=0;
         for(String name:new String[]{"FLAG_ALLOW_TASK_REPARENTING","FLAG_RELINQUISH_TASK_IDENTITY","FLAG_SHOW_FOR_ALL_USERS"}){
@@ -121,7 +130,7 @@ final class ProfilePackages {
                 activity.documentLaunchMode,activity.flags,forbidden,activity.enabled,activity.applicationInfo.enabled,
                 activity.exported,activity.targetActivity,activity.permission,activity.applicationInfo.sourceDir,activity.taskAffinity);
         if(requireReady)facts.requireEligible(actual);
-        Intent finalLauncher=pm.getLaunchIntentForPackage(packageName);
+        Intent finalLauncher=explicit?explicitLauncher(pm,packageName,explicitComponent):pm.getLaunchIntentForPackage(packageName);
         need(finalLauncher!=null&&launcherComponent.equals(finalLauncher.getComponent()),"PROFILE_LAUNCHER_CHANGED_DURING_READ");
         if(ProfileTarget.XIAOMI.equals(packageName)){
             Intent finalHome=BackgroundTaskOrganizer.nativeHome(userContext,finalLauncher);
@@ -134,10 +143,82 @@ final class ProfilePackages {
                 checked.documentLaunchMode,checked.flags,forbidden,checked.enabled,checked.applicationInfo.enabled,
                 checked.exported,checked.targetActivity,checked.permission,checked.applicationInfo.sourceDir,checked.taskAffinity);
         need(facts.same(finalFacts),"PROFILE_ACTIVITY_CHANGED_DURING_READ");
+        if(explicit)need(explicitSoleUid(pm,app.uid,packageName),"EXPLICIT_UID_PACKAGES_CHANGED_DURING_READ");
         checkTime(deadline);return new Readback(actual,facts,running,unlocked,quiet,suspended);
     }
+    private static boolean explicitSoleUid(PackageManager pm,int uid,String pkg){
+        String[] names=pm.getPackagesForUid(uid);return names!=null&&names.length==1&&pkg.equals(names[0]);
+    }
+    private static Intent explicitLauncher(PackageManager pm,String pkg,String component)throws Exception{
+        ComponentName selected=ComponentName.unflattenFromString(component);
+        need(selected!=null&&pkg.equals(selected.getPackageName()),"EXPLICIT_LAUNCHER_COMPONENT");
+        Intent query=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(pkg);
+        List<android.content.pm.ResolveInfo> rows=pm.queryIntentActivities(query,0);
+        need(rows!=null&&rows.size()<=32,"EXPLICIT_LAUNCHER_QUERY_BOUND");int matches=0;
+        for(android.content.pm.ResolveInfo row:rows){ActivityInfo a=row==null?null:row.activityInfo;
+            need(a!=null&&a.applicationInfo!=null,"EXPLICIT_LAUNCHER_QUERY_INCOMPLETE");
+            if(pkg.equals(a.packageName)&&selected.getClassName().equals(a.name))matches++;
+        }
+        need(matches==1,"EXPLICIT_LAUNCHER_NOT_UNIQUE");return query.setComponent(selected);
+    }
+    Readback readExplicit(ExplicitProfileTarget expected,boolean ready,long deadline)throws Exception{
+        need(expected!=null,"EXPLICIT_TARGET_MISSING");
+        Readback actual=readInstallation(expected.profile.userId,expected.packageName,expected.component,ready,deadline);
+        need(expected.same(actual.target),"EXPLICIT_INSTALLATION_IDENTITY_CHANGED");return actual;
+    }
+    Readback resolveExplicit(ExplicitProfileChoice choice,long deadline)throws Exception{
+        need(choice!=null,"EXPLICIT_CHOICE_MISSING");
+        boolean found=false;for(ExplicitProfileChoice row:explicitChoices(deadline))if(row.wire().equals(choice.wire()))found=true;
+        need(found,"EXPLICIT_CHOICE_NO_LONGER_CURRENT");
+        Readback actual=readInstallation(choice.profile.userId,choice.packageName,choice.component,true,deadline);
+        need(actual.target instanceof ExplicitProfileTarget,"EXPLICIT_TARGET_DOMAIN");choice.requireTarget((ExplicitProfileTarget)actual.target);
+        found=false;for(ExplicitProfileChoice row:explicitChoices(deadline))if(row.wire().equals(choice.wire()))found=true;
+        need(found,"EXPLICIT_CHOICE_CHANGED_DURING_RESOLUTION");return actual;
+    }
+    List<ExplicitProfileChoice> explicitChoices(long deadline)throws Exception{
+        checkTime(deadline);requireParentCurrent();List<ExplicitProfileChoice> result=new ArrayList<ExplicitProfileChoice>();
+        List<Integer> profiles=selectableUsers();if(!profiles.contains(10))return java.util.Collections.unmodifiableList(result);
+        ProfileIdentity profile=identity(10);UserHandle handle=handle(10);
+        need(userState("isUserRunning",handle)&&userState("isUserUnlocked",handle)&&!users.isQuietModeEnabled(handle),"PROFILE_NOT_RUNNING_UNLOCKED");
+        Context userContext=(Context)Context.class.getMethod("createContextAsUser",UserHandle.class,int.class).invoke(shell,handle,0);
+        need(Integer.valueOf(10).equals(Context.class.getMethod("getUserId").invoke(userContext)),"PROFILE_CONTEXT_USER_MISMATCH");
+        PackageManager pm=userContext.getPackageManager();
+        List<android.content.pm.ResolveInfo> rows=pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),0);
+        need(rows!=null&&rows.size()<=ExplicitProfileChoice.MAX_CHOICES,"EXPLICIT_CATALOGUE_BOUND");
+        Set<String> homePackages=new TreeSet<String>();
+        List<android.content.pm.ResolveInfo> homes=pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),0);
+        need(homes!=null&&homes.size()<=32,"EXPLICIT_HOME_QUERY_INCOMPLETE");
+        for(android.content.pm.ResolveInfo row:homes){need(row!=null&&row.activityInfo!=null,"EXPLICIT_HOME_QUERY_INCOMPLETE");homePackages.add(row.activityInfo.packageName);}
+        Map<String,ExplicitProfileChoice> choices=new TreeMap<String,ExplicitProfileChoice>();
+        for(android.content.pm.ResolveInfo row:rows){
+            checkTime(deadline);ActivityInfo a=row==null?null:row.activityInfo;
+            need(a!=null&&a.applicationInfo!=null&&a.packageName!=null&&a.name!=null,"EXPLICIT_CATALOGUE_INCOMPLETE");
+            if(!ExplicitProfileTarget.acceptsNewPackage(a.packageName)||homePackages.contains(a.packageName)
+                    ||"com.android.systemui".equals(a.packageName))continue;
+            if(!a.enabled||!a.applicationInfo.enabled||!a.exported||a.targetActivity!=null
+                    ||a.permission!=null&&!a.permission.isEmpty()||pm.isPackageSuspended(a.packageName)||pm.isInstantApp(a.packageName))continue;
+            PackageInfo pkg=pm.getPackageInfo(a.packageName,0);
+            need(pkg.applicationInfo!=null&&pkg.applicationInfo.uid==a.applicationInfo.uid
+                    &&a.applicationInfo.uid/100000==10&&(pkg.applicationInfo.flags&ApplicationInfo.FLAG_INSTALLED)!=0,"EXPLICIT_CATALOGUE_UID_CHANGED");
+            if(!explicitSoleUid(pm,a.applicationInfo.uid,a.packageName))continue;
+            String label=String.valueOf(row.loadLabel(pm));
+            if(label.isEmpty()||label.length()>200||label.matches("(?s).*[\\p{Cntrl}].*"))label=a.packageName;
+            ExplicitProfileChoice choice=new ExplicitProfileChoice(profile,a.applicationInfo.uid,a.packageName,
+                    a.packageName+"/"+a.name,pkg.getLongVersionCode(),label);
+            need(choices.put(choice.component,choice)==null,"EXPLICIT_CATALOGUE_DUPLICATE_COMPONENT");
+        }
+        need(profile.same(identity(10))&&userState("isUserRunning",handle)&&userState("isUserUnlocked",handle)
+                &&!users.isQuietModeEnabled(handle),"EXPLICIT_CATALOGUE_PROFILE_CHANGED");
+        checkTime(deadline);result.addAll(choices.values());return java.util.Collections.unmodifiableList(result);
+    }
+    Readback readBound(ProfileInstallation expected,boolean ready,long deadline)throws Exception{
+        need(expected!=null,"PROFILE_TARGET_MISSING");
+        if(expected instanceof ProfileTarget)return read(expected.profile.userId,expected.packageName,ready,deadline);
+        need(expected instanceof ExplicitProfileTarget,"PROFILE_TARGET_DOMAIN_INVALID");
+        return readExplicit((ExplicitProfileTarget)expected,ready,deadline);
+    }
     /** Read-only, explicit target-user SEND component admission. No activity is started here. */
-    ProfileNotesTarget notesTarget(ProfileTarget expected,long deadline)throws Exception{
+    ProfileNotesTarget notesTarget(ProfileInstallation expected,long deadline)throws Exception{
         ProfileNotesTarget.requireTarget(expected);checkTime(deadline);
         need(expected.same(read(expected.profile.userId,expected.packageName,true,deadline).target),
                 "PROFILE_NOTES_INSTALLATION_CHANGED");
@@ -154,7 +235,7 @@ final class ProfilePackages {
         need(first.same(after),"PROFILE_NOTES_COMPONENT_CHANGED_DURING_READ");checkTime(deadline);return after;
     }
     private static ProfileNotesTarget notesComponent(PackageManager pm,ComponentName component,
-            ProfileTarget expected,long deadline)throws Exception{
+            ProfileInstallation expected,long deadline)throws Exception{
         checkTime(deadline);ActivityInfo info=pm.getActivityInfo(component,0);
         need(info!=null&&info.applicationInfo!=null&&ProfileNotesTarget.PACKAGE.equals(info.packageName)
                 &&ProfileNotesTarget.CLASS.equals(info.name)&&ProfileNotesTarget.PACKAGE.equals(info.applicationInfo.packageName)
@@ -178,8 +259,9 @@ final class ProfilePackages {
                 info.applicationInfo.enabled,matched==1,info.permission);
     }
     /** No caller-provided action/extras. The actual target-user PM read binds this component. */
-    static Intent launchIntent(ProfileTarget target)throws Exception{
-        need(target!=null&&ProfileTarget.supportsPackage(target.packageName),"PROFILE_PACKAGE_NOT_SUPPORTED");
+    static Intent launchIntent(ProfileInstallation target)throws Exception{
+        need(target!=null&&(target instanceof ProfileTarget&&ProfileTarget.supportsPackage(target.packageName)
+                ||target instanceof ExplicitProfileTarget&&ExplicitProfileTarget.acceptsNewPackage(target.packageName)),"PROFILE_PACKAGE_NOT_SUPPORTED");
         ComponentName component=ComponentName.unflattenFromString(target.component);
         need(component!=null,"PROFILE_LAUNCHER_UNAVAILABLE");
         boolean home=ProfileTarget.XIAOMI.equals(target.packageName);

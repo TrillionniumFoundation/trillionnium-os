@@ -96,7 +96,7 @@ public final class ProfileRecoveryMain {
         }
         System.exit(exit);
     }
-    private static JSONObject liveEvidence(ProfileTaskPolicy.Snapshot snapshot,ProfileTarget target)throws Exception{
+    private static JSONObject liveEvidence(ProfileTaskPolicy.Snapshot snapshot,ProfileInstallation target)throws Exception{
         snapshot.requireDedicatedEmpty(target);TreeMap<Integer,String> roots=new TreeMap<Integer,String>();
         TreeMap<Integer,String> leaves=new TreeMap<Integer,String>();
         for(ProfileTaskPolicy.Root row:snapshot.roots)roots.put(row.id,row.id+":"+row.display+":"+row.user+":"

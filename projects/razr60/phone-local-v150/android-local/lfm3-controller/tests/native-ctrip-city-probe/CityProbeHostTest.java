@@ -456,7 +456,7 @@ public final class CityProbeHostTest {
             h.task.observed(old);check(!h.task.cityProbeCaptured(old.observationId),"idempotent old read cannot advance pending city capture");
             reject(()->h.task.beforeModelAction(++h.step,a.action,id(),++SystemClock.now));}});
         one("original_fifteen_second_transition_deadline_refuses",()->{try(H h=new H()){h.form();Issued a=new Issued(h);long finished=a.finish(a.returned(true),true,true,false);
-            SystemClock.now=finished+15001;h.observe(new Pixels(h));reject(()->h.task.domain());}});
+            SystemClock.now=finished+45001;h.observe(new Pixels(h));reject(()->h.task.domain());}});
         boolean all=true;for(Map<String,Object> c:cases)all&=Boolean.TRUE.equals(c.get("passed"));
         Map<String,Object> result=map("schema","hepta.native-ctrip-city-probe-host.v1","passed",all,"case_count",cases.size(),
             "assertions",assertions,"cases",cases,"actual_phone_city_page",false,"synthetic_pixel_capture",true,

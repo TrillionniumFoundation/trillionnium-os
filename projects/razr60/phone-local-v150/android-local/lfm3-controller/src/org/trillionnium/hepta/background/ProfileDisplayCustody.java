@@ -24,6 +24,11 @@ final class ProfileDisplayCustody {
         // after a distinct cleanup interval has proved current absence.
         retainedObservedAbsent=true;
     }
+    synchronized void retainedEmptyDisplayObservedAbsent(ProfileOwnedTask original,ProfileOwnedTask.RetainedEmptyDisplayProof proof){
+        if(!attempted||!unknown||original==null||!original.ownsRetainedEmptyDisplayProof(proof))
+            throw new IllegalStateException("RETAINED_EMPTY_FINAL_PROOF_MISSING");
+        retainedObservedAbsent=true;
+    }
     synchronized boolean retain(){return attempted&&!displayAbsent&&!retainedObservedAbsent;}
     synchronized boolean known(){return (tasksClear&&displayAbsent&&!unknown)||retainedObservedAbsent;}
 }

@@ -14,6 +14,8 @@ import java.util.regex.Pattern;
  * node, viewport and action preconditions.
  */
 public final class ActionDecision {
+    public static final String GENERAL_APP_ACTION_SCHEMA="hepta.general-app-action.v1";
+    public static final String EXPLICIT_READ_ACTION_SCHEMA="hepta.explicit-read-task-action.v1";
     public static final String IME_ACTION_SCHEMA="hepta.observed-action-gbnf.v5-ime-enter";
     public static final String FIXED_INTENT_ACTION_SCHEMA="hepta.observed-action-gbnf.v6-fixed-intents";
     /** Read-only result protocol. A partial result never proves the complete OWNER goal. */
@@ -116,10 +118,13 @@ public final class ActionDecision {
 
     /** The caller selects an explicit protocol; older or unknown node schemas are not inferred. */
     public static ActionDecision parse(String raw, String schema) throws InvalidActionException {
+        boolean explicitRead = EXPLICIT_READ_ACTION_SCHEMA.equals(schema);
+        boolean generalApp = GENERAL_APP_ACTION_SCHEMA.equals(schema);
+        boolean nodeScoped = explicitRead || generalApp;
         boolean observedFact = OBSERVED_FACT_ACTION_SCHEMA.equals(schema);
         boolean fixedIntents = FIXED_INTENT_ACTION_SCHEMA.equals(schema);
         boolean imeProtocol = fixedIntents || IME_ACTION_SCHEMA.equals(schema);
-        boolean appLabeled = observedFact || imeProtocol || ObservedAppLabels.ACTION_SCHEMA.equals(schema);
+        boolean appLabeled = nodeScoped || observedFact || imeProtocol || ObservedAppLabels.ACTION_SCHEMA.equals(schema);
         require(appLabeled || ObservedTargetLabels.ACTION_SCHEMA.equals(schema), "Unknown action schema");
         require(raw != null && !raw.isEmpty(), "Empty model output");
         require(raw.length() <= MAX_JSON_UTF8_BYTES, "Model output exceeds size bound");
@@ -128,6 +133,8 @@ public final class ActionDecision {
         Map<String, Object> fields = new JsonParser(raw).readObject();
         String action = string(fields, "action");
         require(!observedFact||oneOf(action,"done","wait"),"Page-fact protocol has no input or navigation action");
+        require(!nodeScoped||oneOf(action,"click","type","scroll","back","wait","done"),"Explicit read task has no external or submission tools");
+        require(!nodeScoped||!"click".equals(action)||fields.containsKey("node_id"),"Explicit read task requires an actual AX node");
         String observationId = string(fields, "observation_id");
         require(OBSERVATION_ID.matcher(observationId).matches(), "Invalid observation_id");
         String packageName = string(fields, "package");

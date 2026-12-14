@@ -41,7 +41,8 @@ final class RetainedProfileCleanupClient {
         }
         void addJournalFields(JSONObject value)throws Exception{
             value.put("retained_cleanup_schema",SCHEMA).put("retained_cleanup_token_sha256",tokenSha256)
-                    .put("retained_cleanup_socket",socketName).put("retained_cleanup_key_path",keyPath);
+                    .put("retained_cleanup_socket",socketName).put("retained_cleanup_key_path",keyPath)
+                    .put("retained_empty_display_finalization","hepta.retained-empty-display-finalization.v1");
         }
         void persist(Context context,QualificationScopeConfig.FilesRoot root)throws Exception{
             root.unchanged(context);File recovery=MobiMindPrivateFiles.directory(new File(root.path,"session-recovery"),false);
@@ -83,18 +84,25 @@ final class RetainedProfileCleanupClient {
         if(!prior.taskId.equals(task)||!prior.generation.equals(generation)||!prior.ownerSha256.equals(owner)
                 ||!prior.journalSha256.equals(sha(original.bytes))||!prior.publicScope.sha256.equals(scope.sha256)
                 ||prior.displayId!=number(journal,"display_id")||!prior.target.same(target))throw new IOException("独立清理原件与当前租约不一致");
+        // A previously consumed, fully validated live-only reply proceeds to
+        // the separate current-absence checker. In this route do not read the
+        // secret, create claims, contact either opcode, or rewrite old receipts.
+        if(prepared.requireConsumedLiveReadOnly()){
+            check.checkBusiness(task,owner);root.unchanged(context);original.unchangedPath();return;
+        }
         prepared.beforeEffect();check.checkBusiness(task,owner);root.unchanged(context);original.unchangedPath();
         File recovery=MobiMindPrivateFiles.directory(new File(root.path,"session-recovery"),false);
         File claims=MobiMindPrivateFiles.directory(new File(recovery,"retained-cleanup-claims"),false);
         File claimPath=new File(claims,generation+".json");
         if(MobiMindPrivateFiles.exists(claimPath)){
-            // An interrupted or uncertain prior send is never replayed. The caller
-            // may only proceed to its independent, read-only current-absence check.
+            // The original send is never replayed. New brokers may advertise a
+            // distinct empty-display-only operation; current absence still follows.
             JSONObject claim=object(MobiMindPrivateFiles.read(claimPath,4096,true).bytes);
             if(!"hepta.retained-profile-cleanup-claim.v1".equals(string(claim,"schema"))||!task.equals(string(claim,"task_id"))
                     ||!generation.equals(string(claim,"generation"))||!scope.sha256.equals(string(claim,"scope_sha256"))
                     ||!commitment.equals(string(claim,"token_sha256"))||!prior.journalSha256.equals(string(claim,"journal_sha256")))
                 throw new IOException("旧独立清理预约身份不一致，拒绝重放");
+            finalizeSpentEmptyDisplay(context,root,original,journal,claim,check,prepared);
             prepared.afterEffect();return;
         }
         File keyFile=new File(root.path,string(journal,"retained_cleanup_key_path"));
@@ -168,6 +176,137 @@ final class RetainedProfileCleanupClient {
         }
         prepared.afterEffect();
     }
+
+    /** A fresh, separately recorded finalization after the original request was
+     * spent. Only a new-generation capability advertises this distinct opcode. */
+    private static void finalizeSpentEmptyDisplay(Context context,QualificationScopeConfig.FilesRoot root,
+            MobiMindPrivateFiles.Read original,JSONObject journal,JSONObject priorClaim,
+            BackgroundSession.BusinessReconciliationCheck check,PublicProfileBusinessRecoveryClient.PreparedRetainedCleanup prepared)throws Exception{
+        if(!journal.has("retained_empty_display_finalization"))return;
+        if(!"hepta.retained-empty-display-finalization.v1".equals(journal.get("retained_empty_display_finalization")))
+            throw new IOException("空后台空间收尾能力版本无效");
+        PublicProfileBusinessAbsenceRecovery.Request prior=prepared.request;
+        String generation=prior.generation,task=prior.taskId,owner=prior.ownerSha256;
+        String priorId=string(priorClaim,"request_id"),commitment=string(journal,"retained_cleanup_token_sha256");
+        File recovery=MobiMindPrivateFiles.directory(new File(root.path,"session-recovery"),false);
+        File claims=MobiMindPrivateFiles.directory(new File(recovery,"retained-empty-display-claims"),false);
+        File claimPath=new File(claims,generation+".json");
+        if(MobiMindPrivateFiles.exists(claimPath)){
+            JSONObject claim=object(MobiMindPrivateFiles.read(claimPath,4096,true).bytes);
+            if(!"hepta.retained-empty-display-claim.v1".equals(string(claim,"schema"))
+                    ||!task.equals(string(claim,"task_id"))||!generation.equals(string(claim,"generation"))
+                    ||!priorId.equals(string(claim,"prior_request_id"))||!prior.journalSha256.equals(string(claim,"journal_sha256"))
+                    ||!commitment.equals(string(claim,"token_sha256"))||!prior.publicScope.sha256.equals(string(claim,"scope_sha256")))
+                throw new IOException("空后台空间收尾预约身份不一致");
+            return; // Unknown sends and completed sends are never replayed.
+        }
+        MobiMindPrivateFiles.Read keyRead=MobiMindPrivateFiles.read(new File(root.path,string(journal,"retained_cleanup_key_path")),4096,true);
+        JSONObject key=object(keyRead.bytes);String nonce=string(key,"nonce");
+        if(key.length()!=8||!SCHEMA.equals(string(key,"schema"))||!task.equals(string(key,"task_id"))
+                ||!generation.equals(string(key,"generation"))||!prior.publicScope.sha256.equals(string(key,"scope_sha256"))
+                ||!owner.equals(string(key,"owner_sha256"))||number(key,"owner_uid")!=android.os.Process.myUid()
+                ||!nonce.matches("[0-9a-f]{64}")||!commitment.equals(string(key,"token_sha256"))
+                ||!commitment.equals(sha(nonce.getBytes(StandardCharsets.UTF_8))))
+            throw new IOException("空后台空间收尾私有凭据与原始实例不一致");
+        long began=SystemClock.elapsedRealtime(),deadline=began+BrokerProtocol.RetainedCleanupRequest.LIMIT_MS;
+        String requestId=UUID.randomUUID().toString();
+        JSONObject wire=new JSONObject().put("version",1).put("op","finalize_retained_empty_display")
+                .put("request_id",requestId).put("prior_request_id",priorId).put("generation",generation).put("task_id",task)
+                .put("display_scope_sha256",prior.publicScope.sha256).put("profile_target_sha256",prior.target.sha256)
+                .put("nonce",nonce).put("started_elapsed_ms",began).put("deadline_elapsed_ms",deadline);
+        byte[] requestBytes=wire.toString().getBytes(StandardCharsets.UTF_8);
+        BrokerProtocol.RetainedEmptyDisplayRequest request=BrokerProtocol.RetainedEmptyDisplayRequest.parse(requestBytes);
+        File dir=MobiMindPrivateFiles.directory(new File(recovery,"retained-empty-display-"+requestId),true);
+        byte[] archive=prepared.archiveBytes();
+        byte[] manifest=PublicProfileBusinessAbsenceRecovery.canonical(prior.manifest.json()).getBytes(StandardCharsets.UTF_8);
+        writeVerified(new File(dir,"originals.bin"),archive);writeVerified(new File(dir,"manifest.json"),manifest);
+        JSONObject record=new JSONObject().put("schema","hepta.retained-empty-display-request.v1")
+                .put("request",new JSONObject(request.evidence())).put("request_bytes_sha256",sha(requestBytes))
+                .put("token_sha256",commitment).put("journal_sha256",prior.journalSha256)
+                .put("originals_sha256",sha(archive)).put("manifest_sha256",sha(manifest)).put("secret_archived",false)
+                .put("business_resumed",false).put("original_result_rewritten",false);
+        byte[] recordBytes=record.toString(2).getBytes(StandardCharsets.UTF_8);
+        writeVerified(new File(dir,"request.json"),recordBytes);MobiMindPrivateFiles.syncDirectory(dir);MobiMindPrivateFiles.syncDirectory(recovery);
+        boolean attempted=false;JSONObject reply=null;String failure=null;int peerPid=-1;
+        final AtomicBoolean done=new AtomicBoolean();
+        try(LocalSocket socket=new LocalSocket()){
+            Thread closer=new Thread(()->{
+                while(!done.get()&&SystemClock.elapsedRealtime()<deadline){
+                    try{Thread.sleep(Math.min(50,Math.max(1,deadline-SystemClock.elapsedRealtime())));}catch(InterruptedException ignored){}
+                }
+                if(!done.get())closeSocket(socket);
+            },"hepta-retained-empty-display-deadline");closer.setDaemon(true);closer.start();
+            socket.connect(new LocalSocketAddress(string(journal,"retained_cleanup_socket"),LocalSocketAddress.Namespace.ABSTRACT));
+            Credentials peer=socket.getPeerCredentials();
+            if(peer==null||peer.getUid()!=0||peer.getPid()<=0)throw new IOException("空后台空间收尾服务不是原 root 对端");
+            peerPid=peer.getPid();timeout(socket,deadline);prepared.beforeEffect();check.checkBusiness(task,owner);
+            keyRead.unchangedPath();original.unchangedPath();root.unchanged(context);
+            JSONObject claim=new JSONObject().put("schema","hepta.retained-empty-display-claim.v1").put("task_id",task)
+                    .put("generation",generation).put("prior_request_id",priorId).put("scope_sha256",prior.publicScope.sha256)
+                    .put("token_sha256",commitment).put("journal_sha256",prior.journalSha256)
+                    .put("request_id",requestId).put("request_record_sha256",sha(recordBytes));
+            writeVerified(claimPath,claim.toString().getBytes(StandardCharsets.UTF_8));MobiMindPrivateFiles.syncDirectory(claims);
+            timeout(socket,deadline);attempted=true;BrokerProtocol.writeFrame(socket.getOutputStream(),requestBytes);
+            timeout(socket,deadline);DataInputStream input=new DataInputStream(socket.getInputStream());int size=input.readInt();
+            if(size<=0||size>BrokerProtocol.MAX_RESPONSE)throw new IOException("空后台空间收尾回复长度无效");
+            byte[] bytes=new byte[size];input.readFully(bytes);timeout(socket,deadline);reply=object(bytes);
+            requireEmptyDisplayReply(reply,request,prior,deadline);
+        }catch(Exception error){
+            failure=error.getMessage()==null?error.getClass().getSimpleName():error.getMessage();
+        }finally{
+            done.set(true);Arrays.fill(requestBytes,(byte)0);root.unchanged(context);
+            JSONObject receipt=new JSONObject().put("schema","hepta.retained-empty-display-client.v1")
+                    .put("request_id",requestId).put("prior_request_id",priorId).put("task_id",task).put("generation",generation)
+                    .put("journal_sha256",prior.journalSha256).put("socket_peer_uid",peerPid>0?0:JSONObject.NULL)
+                    .put("socket_peer_pid",peerPid>0?peerPid:JSONObject.NULL).put("request_bytes_attempted",attempted)
+                    .put("request_replayed",false).put("finished_elapsed_ms",SystemClock.elapsedRealtime())
+                    .put("response",reply==null?JSONObject.NULL:reply).put("failure",failure==null?JSONObject.NULL:failure)
+                    .put("original_result_rewritten",false).put("independent_current_absence_still_required",true)
+                    .put("lease_retired",false).put("control_session_acknowledged",false);
+            writeVerified(new File(dir,"receipt.json"),receipt.toString(2).getBytes(StandardCharsets.UTF_8));
+            MobiMindPrivateFiles.syncDirectory(dir);MobiMindPrivateFiles.syncDirectory(recovery);
+        }
+    }
+    private static void requireEmptyDisplayReply(JSONObject value,BrokerProtocol.RetainedEmptyDisplayRequest expected,
+            PublicProfileBusinessAbsenceRecovery.Request prior,long deadline)throws Exception{
+        if(!"hepta.retained-empty-display-finalization-attempt.v1".equals(string(value,"schema"))
+                ||!PublicProfileBusinessAbsenceRecovery.canonical(value.getJSONObject("request")).equals(
+                        PublicProfileBusinessAbsenceRecovery.canonical(new JSONObject(expected.evidence())))
+                ||!Boolean.TRUE.equals(value.get("claimed"))||!Boolean.TRUE.equals(value.get("entered"))
+                ||!Boolean.TRUE.equals(value.get("finished"))||!Boolean.TRUE.equals(value.get("original_attempt_preserved"))
+                ||!Boolean.FALSE.equals(value.get("business_admission_restored"))||!Boolean.FALSE.equals(value.get("business_deadline_extended"))
+                ||!Boolean.FALSE.equals(value.get("leaf_removal_authorized"))||!Boolean.FALSE.equals(value.get("root_deletion_authorized"))
+                ||!Boolean.FALSE.equals(value.get("old_failure_rewritten"))||!Boolean.FALSE.equals(value.get("request_replayed"))
+                ||number(value,"finished_elapsed_ms")<expected.started||number(value,"finished_elapsed_ms")>=deadline)
+            throw new IOException("空后台空间收尾回复身份或期限无效");
+        JSONObject original=value.getJSONObject("original_cleanup_attempt");
+        if(!Boolean.TRUE.equals(original.get("claimed"))||!Boolean.TRUE.equals(original.get("entered"))
+                ||!Boolean.TRUE.equals(original.get("finished"))||original.get("interval")!=JSONObject.NULL
+                ||!(original.get("failure") instanceof String)||((String)original.get("failure")).isEmpty()
+                ||!expected.priorRequestId.equals(string(original.getJSONObject("request"),"request_id")))
+            throw new IOException("空后台空间收尾缺少原失败预约");
+        Object failure=value.get("failure");
+        if(failure!=JSONObject.NULL){
+            if(!(failure instanceof String)||((String)failure).isEmpty()||value.get("interval")!=JSONObject.NULL
+                    ||!Boolean.FALSE.equals(value.get("current_absence_verified")))throw new IOException("空后台空间收尾失败回复无效");
+            throw new IOException("空后台空间收尾未确认: "+failure);
+        }
+        JSONObject interval=value.getJSONObject("interval");
+        if(!"hepta.retained-empty-display-finalization-interval.v1".equals(string(interval,"schema"))
+                ||!Boolean.TRUE.equals(value.get("current_absence_verified"))||!prior.generation.equals(string(interval,"generation"))
+                ||!prior.target.sha256.equals(string(interval,"target_sha256"))||prior.displayId!=number(interval,"display_id")
+                ||prior.ownedRootTaskId!=number(interval,"root_task_id")||prior.ownedLeafTaskId!=number(interval,"leaf_task_id")
+                ||!Boolean.TRUE.equals(interval.get("current_tasks_absent"))||!Boolean.TRUE.equals(interval.get("current_display_absent"))
+                ||!Boolean.FALSE.equals(interval.get("leaf_remove_attempted"))||!Boolean.FALSE.equals(interval.get("root_delete_attempted"))
+                ||!Boolean.TRUE.equals(interval.get("original_display_release_attempted"))
+                ||!Boolean.TRUE.equals(interval.get("outside_nonphysical_tasks_unchanged"))
+                ||!Boolean.FALSE.equals(interval.get("physical_history_frozen"))
+                ||!Boolean.TRUE.equals(interval.get("physical_device_identity_verified"))
+                ||!Boolean.TRUE.equals(interval.get("physical_owned_exclusion_verified"))
+                ||number(interval,"maximum_census_to_effect_age_ms")!=1500
+                ||!Boolean.FALSE.equals(interval.get("business_admission_restored"))||!Boolean.FALSE.equals(interval.get("old_failure_rewritten")))
+            throw new IOException("空后台空间收尾回复未证明原始显示释放");
+    }
     private static void requireReply(JSONObject value,BrokerProtocol.RetainedCleanupRequest expected,
             PublicProfileBusinessAbsenceRecovery.Request prior,long deadline)throws Exception{
         if(org.trillionnium.hepta.background.RetainedLiveRecovery.isLiveAttemptSchema(string(value,"schema"))){
@@ -190,7 +329,11 @@ final class RetainedProfileCleanupClient {
                 throw new IOException("独立清理失败回复形态无效");
             throw new IOException("独立清理失败: "+failure);
         }
-        JSONObject interval=value.getJSONObject("interval");requireIntervalHistory(interval);
+        JSONObject interval=value.getJSONObject("interval");
+        if(org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.INTERVAL.equals(string(interval,"schema")))
+            org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.requireTarget(
+                    interval.getJSONObject("owned_detached_recent_removal"),prior.target);
+        requireIntervalHistory(interval);
         if(!Boolean.TRUE.equals(value.get("current_absence_verified"))
                 ||!prior.generation.equals(string(interval,"generation"))||!prior.target.sha256.equals(string(interval,"target_sha256"))
                 ||prior.displayId!=number(interval,"display_id")||prior.ownedRootTaskId!=number(interval,"root_task_id")
@@ -204,6 +347,16 @@ final class RetainedProfileCleanupClient {
      * presentation changes and requires the narrower protected-history facts. */
     private static void requireIntervalHistory(JSONObject interval)throws Exception{
         String schema=string(interval,"schema");
+        if(org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.INTERVAL.equals(schema)){
+            org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.requireInterval(interval);
+            // Only after the new effect proof passed, reuse the unchanged old
+            // physical/history tuple validator. The original v6 reply is kept.
+            JSONObject common=new JSONObject(interval.toString());
+            common.put("schema","hepta.retained-profile-cleanup-interval.v2");
+            common.put("detached_recent_task_removal_supported",false);
+            common.remove("owned_detached_recent_removal");
+            requireIntervalHistory(common);return;
+        }
         if("hepta.retained-profile-cleanup-interval.v1".equals(schema)){
             if(!Boolean.TRUE.equals(interval.get("outside_live_tasks_unchanged")))
                 throw new IOException("旧清理回复未证明完整外部任务保持");

@@ -111,17 +111,16 @@ def source_inputs(root):
     paths = {root / "AndroidManifest.xml", root / "build_mac.py", root / "assemble_pocket4.py",
              root / "tools/build_identity.py", root / "tools/verify_runtime.py", root / "tools/fetch_pinned_runtime.py",root / "tools/model_profiles.py",
              root / "tools/verify_mobimind_runtime.py", root / "tools/verify_ui_venus_runtime.py",
+             root / "tools/verify_native_upgrade_pack.py",
              root / "tools/verify_mobi047_runtime.py", root / "tools/verify_mobi047_prefill512_runtime.py",
              root / "tools/mobi047_prefill512_source.py",
              root / "tools/verify_mobi047_checkpoint0_runtime.py", root / "tools/mobi047_checkpoint0_source.py",
              root / "tools/mobi047_checkpoint0_source.json",
              root / "tools/verify_mobi047_ubatch128_runtime.py",
-             root / "tools/verify_mobi047_les_runtime.py", root / "tools/mobi047_les_source.py",
              root / "tools/verify_calendar_ocr_runtime.py", root / "native/calendar-ocr-runtime-pins.json",
-             root / "tools/verify_vlm_runtime.py", root / "tools/build_vlm_worker.py",
-             root / "tools/vlm_public_provenance.py", root / "tools/test_vlm_runtime_policy.py",
-             root / "tools/android_elf_contract.py", root / "provenance/mobimind-worker-r4-build.json",
+             root / "tools/verify_vlm_runtime.py", root / "tools/build_vlm_worker.py", root / "provenance/mobimind-worker-r4-build.json",
              root / "provenance/mobimind-worker-r4/SOURCE-MANIFEST.json"}
+    paths.update(root / "tools" / name for name in ("build_geniex013.py", "geniex013_integrate_native.py"))
     paths.update(root / "compile-only/window-infos" / name for name in (
         "android/view/InputWindowHandle.java", "android/window/WindowInfosListener.java"))
     paths.update((root / "src").rglob("*.java"))

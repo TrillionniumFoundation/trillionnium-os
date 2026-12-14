@@ -24,6 +24,8 @@ public final class TaskAuthorization {
     public static final String NATURAL_FLIGHT_RULE="natural_public_flight_tool_ceiling.v1";
     public static final String NATURAL_SHOPPING_RULE="natural_public_product_tool_ceiling.v1";
     public static final String EXPLICIT_SHOPPING_RULE="explicit_public_product_tool_ceiling.v1";
+    public static final String NATIVE_PREVIEW_NO_TRANSACTION_RULE="native_order_preview_no_transaction_clause.v1";
+    public static final String NATURAL_PAGE_READ_RULE="natural_current_page_field_tool_ceiling.v1";
     public static final Set<String> TOOLS=Collections.unmodifiableSet(new TreeSet<String>(Arrays.asList(
             "find_app","open","click","type","submit","scroll","back","home","wait","done","notes.create","web.search")));
     public static final class Violation extends IllegalStateException {
@@ -87,6 +89,8 @@ public final class TaskAuthorization {
         if(rules.contains(NATURAL_FLIGHT_RULE))parser+="+natural-flight-ceiling.v1";
         if(rules.contains(NATURAL_SHOPPING_RULE))parser+="+natural-product-ceiling.v1";
         if(rules.contains(EXPLICIT_SHOPPING_RULE))parser+="+explicit-product-ceiling.v1";
+        if(rules.contains(NATIVE_PREVIEW_NO_TRANSACTION_RULE))parser+="+native-preview-no-transaction.v1";
+        if(rules.contains(NATURAL_PAGE_READ_RULE))parser+="+natural-current-page-field.v1";
         if(executionTarget!=null&&!executionTarget.webHelper())parser+="+explicit-app-selection.v1";
         parserVersion=parser;
         // Length-delimited fields bind exact UTF-8, including the optional query.
@@ -116,7 +120,9 @@ public final class TaskAuthorization {
             }else if(deny.matches()){
                 String body=deny.group(1).trim();
                 if(startsNegation(body)&&containsTool(body))throw new Violation("工具限制含双重否定，不能推断授权");
-                if(startsTool(body)){
+                if(nativePreviewNoTransactionClause(owner,clause)){
+                    denied.add("submit");rules.add(NATIVE_PREVIEW_NO_TRANSACTION_RULE);
+                }else if(startsTool(body)){
                     require(!EXCEPTION.matcher(clause).find(),"工具禁止条款含不支持的条件或例外");
                     denied.addAll(toolList(body,false));rules.add("deny_tools");
                 }
@@ -158,8 +164,31 @@ public final class TaskAuthorization {
             allowed.retainAll(shopping.toolCeiling());
             rules.add(shopping.naturalReadOnlyIntent?NATURAL_SHOPPING_RULE:EXPLICIT_SHOPPING_RULE);
         }
+        // Classify only a completely consumed current-page field request after
+        // every original tool clause/prerequisite above has been checked. This
+        // must precede automatic target admission, which sees this same original
+        // authorization. A ceiling cannot select an app or grant completion.
+        if(NaturalPageReadIntent.matches(owner)){
+            allowed.retainAll(NaturalPageReadIntent.TOOL_CEILING);rules.add(NATURAL_PAGE_READ_RULE);
+        }
         if(first)require(allowed.contains("find_app")&&allowed.contains("open"),"查找前置与工具限制冲突");
         return new TaskAuthorization(owner,allowed,first,query,rules);
+    }
+    /** Optional suffixes of a natural read may only be complete tool denials
+     * or whitelists already parsed above. Positive grants, business clauses and
+     * unconsumed action parameters never turn into read-only classification. */
+    static boolean pageReadRestrictionsOnly(String suffix){
+        if(suffix==null||suffix.isEmpty())return true;
+        boolean seen=false;
+        for(String part:suffix.split("[，,。；;！!？?]")){
+            String clause=part.trim();if(clause.isEmpty())continue;
+            Matcher only=ONLY.matcher(clause),deny=DENY.matcher(clause);
+            String body=only.matches()?only.group(1):deny.matches()?deny.group(1):null;
+            if(body==null||EXCEPTION.matcher(clause).find())return false;
+            try{toolList(body,true);}catch(Violation unsupported){return false;}
+            seen=true;
+        }
+        return seen;
     }
     /** Preserve the exact original OWNER parser result and only narrow it.
      * This binding cannot be moved to an equal-looking replacement Selection.
@@ -203,6 +232,15 @@ public final class TaskAuthorization {
         AppCatalogueRanker.validateQuery(query);
         return query;
     }
+    /** The complete ordinary preview grammar accepts this business prohibition
+     * with a Chinese list separator. Payment is not a tool; preserve submit's
+     * denial without weakening arbitrary tool-list parsing or OWNER clauses. */
+    private static boolean nativePreviewNoTransactionClause(String owner,String clause){
+        if(!clause.matches("不提交(?:订单)?、[ ]*不(?:支付|付款)"))return false;
+        NativeAppGoal goal=NativeAppGoal.parse(owner,NativeAppGoal.XIAOMI_PACKAGE);
+        return goal!=null&&NativeAppGoal.PRODUCT_ORDER_PREVIEW.equals(goal.kind)&&goal.orderPreview!=null
+                &&"complete_literal_one_unit_budgeted_order_preview.v1".equals(goal.recognition);
+    }
     private static boolean startsNegation(String value){return value.startsWith("不")||value.startsWith("禁止")||value.startsWith("不得");}
     private static boolean containsTool(String value){for(String name:NAMES.keySet())if(value.contains(name))return true;return false;}
     private static boolean startsTool(String value){return toolPrefix(value.trim())!=null;}
@@ -231,7 +269,7 @@ public final class TaskAuthorization {
         for(int i=0;i<owner.length();i++){
             char c=owner.charAt(i);
             if(close==0){
-                if(c=='“'||c=='‘'||c=='\"'||c=='\''){close=c=='“'?'”':c=='‘'?'’':c;begin=i;out.setCharAt(i,' ');}
+                if(c=='“'||c=='‘'||c=='\"'||c=='\''||c=='「'||c=='『'){close=c=='“'?'”':c=='‘'?'’':c=='「'?'」':c=='『'?'』':c;begin=i;out.setCharAt(i,' ');}
             }else{
                 out.setCharAt(i,' ');
                 if(c==close){
@@ -388,3 +426,4 @@ public final class TaskAuthorization {
         }
     }
 }
+

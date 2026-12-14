@@ -17,7 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 /** Visible owner task UI, application-owned session, and explicit local model diagnostics. */
-public class MainActivity extends Activity implements LocalTaskSession.Listener,BackgroundPermissionSession.Listener,LocalModelSettings.Listener,LocalModelImport.Listener {
+public class MainActivity extends Activity implements LocalTaskSession.Listener,BackgroundPermissionSession.Listener,LocalModelSettings.Listener,LocalModelImport.Listener,ExplicitAgentSession.Listener,GeneralAppSession.Listener {
     private boolean controlUiReady;
     /** Entry validation creates no task, input, permission or cleanup authority. */
     protected void validateControllerEntry(Bundle state)throws Exception{}
@@ -36,7 +36,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private LocalModelEngine engine;
     private LocalModelSettings modelSettings;
     private LocalModelImport modelImport;
-    private Button importLocalModel,cancelModelImport;
+    private Button importLocalModel,importStagedModel,cancelModelImport;
     private TextView localModelImportState;
     private String pendingImportAsset;
     private static final int MODEL_FILE_REQUEST=8461;
@@ -45,6 +45,17 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private LocalTaskSession tasks;
     private MobiMindModelEngine visualDiagnostic;
     private UiVenusModelEngine uiVenusDiagnostic;
+    private Mobi048AppModelEngine mobi048Diagnostic;
+    private Button runMobi048,acknowledgeMobi048;
+    private TextView mobi048RecoveryState;
+    private android.app.AlertDialog mobi048RecoveryDialog;
+    private TextView mobi048ProbeOutput;
+    private String lastShownMobi048ProbeId;
+    private Qwen4AppModelEngine qwen4Diagnostic;
+    private Button runQwen4,cancelQwen4,acknowledgeQwen4;
+    private TextView qwen4RecoveryState,qwen4ProbeOutput;
+    private android.app.AlertDialog qwen4RecoveryDialog;
+    private String lastShownQwen4ProbeId;
     private BackgroundPermissionSession backgroundPermission;
     private Button prepareBackgroundPermission,openRootManager;
     private TextView backgroundPermissionState;
@@ -75,6 +86,24 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private String backgroundDisplayPreferenceError;
     private Button pickBackgroundApps,pickProfileTarget,cleanupBackground;
     private boolean profileCatalogueLoading;
+    private ExplicitReadOnlySession explicitReadOnly;
+    private ExplicitAgentSession explicitAgent;
+    private GeneralAppSession generalApp;
+    private GeneralAppPreferences.Selection generalSelection;
+    private CheckBox generalAppMode;
+    private Button chooseGeneralApp,recoverGeneralApp;
+    private TextView generalAppState,generalAppHelp;
+    private long generalChoiceEpoch;
+    private String generalFeedback;
+    private AlertDialog generalConfirmationDialog;
+    private GeneralAppConfirmation shownGeneralConfirmation;
+    private Button runExplicitAgent,recoverExplicitAgent;
+    private TextView explicitAgentState;
+    private ExplicitProfilePreferences.Selection explicitSelection;
+    private Button chooseExplicitApp,viewExplicitApp,recoverExplicitApp;
+    private TextView explicitAppState;
+    private long explicitChoiceEpoch;
+    private String explicitChoiceFeedback;
     private Spinner initialBackgroundApp;
     private TextView backgroundChoiceState,backgroundInitialLabel;
     private BackgroundUiPreferences.Selection rememberedBackgroundSelection;
@@ -86,14 +115,17 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private BackgroundAutoTargetResolver.Resolution automaticResolution;
     private String automaticTargetsError,automaticInstanceChoice,automaticStartFeedback,automaticStartDiagnostics;
     private long automaticUiEpoch;
-    private AutomaticStart automaticStartPending,automaticReadyStart;
+    private AutomaticStartSession automaticStarts;
     private final java.util.Map<String,String> backgroundAppLabels=new java.util.TreeMap<String,String>();
     private final java.util.Set<String> backgroundPackages=new java.util.TreeSet<String>();
     private final java.util.List<String> backgroundInitialPackages=new java.util.ArrayList<String>();
     private TextView visualProbeOutput;
     private TextView uiVenusProbeOutput;
     private LinearLayout diagnostics;
-    private Button startTask, stopTask, runText, acknowledgeInterruption;
+    private Button startTask, stopTask, runText, acknowledgeInterruption, accessibility;
+    private TextView startReadinessTitle,startReadinessMessage;
+    private Button showStartReadiness;
+    private TaskStartReadiness startReadiness;
     private String lastShownProbeId;
     private QualificationScope.Launch scopeLaunch=QualificationScope.Launch.normal();
     private String scopeLaunchError;
@@ -110,8 +142,13 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         }
         LocalProbeApplication app=(LocalProbeApplication)getApplication();
         engine=app.modelEngine();tasks=app.taskSession();visualDiagnostic=app.mobiMindDiagnostic();
-        backgroundPermission=app.backgroundPermissionPreparation();modelSettings=app.modelSettings();
+        backgroundPermission=app.backgroundPermissionPreparation();modelSettings=app.modelSettings();automaticStarts=app.automaticStarts();
         uiVenusDiagnostic=app.uiVenusDiagnostic();modelImport=app.modelImport();
+        mobi048Diagnostic=app.mobi048Diagnostic();
+        qwen4Diagnostic=app.qwen4Diagnostic();
+        explicitReadOnly=app.explicitReadOnlySession();explicitAgent=app.explicitAgentSession();generalApp=app.generalAppSession();
+        try{generalSelection=GeneralAppPreferences.load(this);}catch(Exception invalid){generalFeedback="请重新选择通用任务的工作资料应用。";}
+        try{explicitSelection=ExplicitProfilePreferences.load(this);}catch(Exception invalid){explicitChoiceFeedback="请重新选择工作资料应用。";}
         pendingImportAsset=state==null?null:state.getString("pending_model_import_asset");
         LinearLayout screen=new LinearLayout(this);screen.setOrientation(LinearLayout.VERTICAL);
         getWindow().setDecorFitsSystemWindows(false);
@@ -130,9 +167,17 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         int pad=dp(16);page.setPadding(pad,pad,pad,pad);outer.addView(page);
         TextView title=text("Hepta",25);page.addView(title);
         page.addView(text("用手机本地模型理解指令并操作应用",15));
+        LinearLayout readinessCard=new LinearLayout(this);readinessCard.setOrientation(LinearLayout.VERTICAL);
+        readinessCard.setPadding(dp(12),dp(8),dp(12),dp(8));readinessCard.setBackgroundColor(0xffeef5f9);
+        startReadinessTitle=text("",17);startReadinessMessage=text("",13);
+        readinessCard.addView(startReadinessTitle);readinessCard.addView(startReadinessMessage);
+        showStartReadiness=button("查看下一步");readinessCard.addView(showStartReadiness);
+        showStartReadiness.setOnClickListener(v -> revealStartReadiness());page.addView(readinessCard);
         recoveryCard=new LinearLayout(this);recoveryCard.setOrientation(LinearLayout.VERTICAL);
         recoveryCard.setPadding(dp(12),dp(10),dp(12),dp(10));recoveryCard.setBackgroundColor(0xfffff3df);
         recoveryTitle=text("",17);recoveryMessage=text("",13);
+        recoveryMessage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        recoveryMessage.setTextIsSelectable(true);
         recoveryCard.addView(recoveryTitle);recoveryCard.addView(recoveryMessage);
         recoveryCard.setVisibility(View.GONE);page.addView(recoveryCard);
         modelIdentity=text("",12);page.addView(modelIdentity);
@@ -144,14 +189,36 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         chooseLocalModel.setOnClickListener(v -> chooseLocalModelFromOwnerButton());
         importLocalModel.setOnClickListener(v -> chooseModelFileFromOwnerButton());
         cancelModelImport.setOnClickListener(v -> modelImport.cancel());
+        importStagedModel=button("导入已传入模型");page.addView(importStagedModel);
+        importStagedModel.setOnClickListener(v -> chooseStagedModelFromOwnerButton());
         localModelImportState=text("",12);page.addView(localModelImportState);
         localModelSettingsState=text("",12);page.addView(localModelSettingsState);
+        generalAppMode=checkBox();generalAppMode.setText("通用任务 · 本机模型操作所选工作资料应用");
+        generalAppMode.setChecked(getSharedPreferences("general-app-ui-v1",MODE_PRIVATE).getBoolean("enabled",true));page.addView(generalAppMode);
+        chooseGeneralApp=button("选择本次通用任务应用");page.addView(chooseGeneralApp);
+        generalAppState=text("",13);page.addView(generalAppState);
+        generalAppHelp=text("此模式固定使用独立后台屏幕。先选择已安装的工作资料应用，再输入任务并点击开始。支付、提交订单、发送、删除及含义不明确的按钮会等待本人逐次确认。",12);page.addView(generalAppHelp);
+        recoverGeneralApp=button("清理上一次通用任务");page.addView(recoverGeneralApp);
+        chooseGeneralApp.setOnClickListener(v->chooseGeneralInstalledApp());
+        recoverGeneralApp.setOnClickListener(v->{
+            if(!generalUiIdle(true,true))return;
+            try{generalApp.recover();generalFeedback=null;}catch(Exception failure){generalFeedback="清理未开始："+HeptaAccessibilityService.message(failure);}
+            refresh();
+        });
+        generalAppMode.setOnCheckedChangeListener((button,enabled)->{
+            getSharedPreferences("general-app-ui-v1",MODE_PRIVATE).edit().putBoolean("enabled",enabled).apply();
+            automaticInputChanged();if(startTask!=null)refresh(false);
+        });
         taskInput=new EditText(this);taskInput.setHint("你想让手机完成什么？");
-        taskInput.setText("记一下，明天下午3点看牙，带上检查资料。");taskInput.setMinLines(3);page.addView(taskInput);
+        String pendingAutomaticOwner=automaticStarts==null?null:automaticStarts.owner();
+        taskInput.setText(pendingAutomaticOwner==null?"记一下，明天下午3点看牙，带上检查资料。":pendingAutomaticOwner);
+        taskInput.setMinLines(3);page.addView(taskInput);
         taskAuthorizationInfo=text("",12);
         taskInput.addTextChangedListener(new android.text.TextWatcher(){
             public void beforeTextChanged(CharSequence s,int start,int count,int after){}
-            public void onTextChanged(CharSequence s,int start,int before,int count){automaticInputChanged();previewTaskAuthorization();}
+            public void onTextChanged(CharSequence s,int start,int before,int count){
+                automaticInputChanged();if(startTask==null)previewTaskAuthorization();else refresh(false);
+            }
             public void afterTextChanged(android.text.Editable value){}
         });
         previewTaskAuthorization();
@@ -159,13 +226,13 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         automaticTargetMode=checkBox();automaticTargetMode.setText("根据任务自动选择已保存的目标与模型");page.addView(automaticTargetMode);
         pickAutomaticTargets=button("管理自动目标与首选模型");page.addView(pickAutomaticTargets);
         pickAutomaticInstance=button("选择本次应用实例");page.addView(pickAutomaticInstance);pickAutomaticInstance.setVisibility(View.GONE);
-        backgroundPermissionState=text("",12);
+        backgroundPermissionState=text("",12);page.addView(backgroundPermissionState);
         backgroundSummary=text("",12);page.addView(backgroundSummary);
         backgroundChoiceState=text("",12);page.addView(backgroundChoiceState);
         Button showBackgroundPermission=button("后台权限与高级设置（展开）");
         final LinearLayout backgroundPermissionDetails=new LinearLayout(this);
         backgroundPermissionDetails.setOrientation(LinearLayout.VERTICAL);
-        backgroundPermissionDetails.setVisibility(View.GONE);backgroundPermissionDetails.addView(backgroundPermissionState);
+        backgroundPermissionDetails.setVisibility(View.GONE);
         showBackgroundPermission.setOnClickListener(v -> {
             boolean expanded=backgroundPermissionDetails.getVisibility()!=View.VISIBLE;
             backgroundPermissionDetails.setVisibility(expanded?View.VISIBLE:View.GONE);
@@ -174,7 +241,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         backgroundPermissionDetails.addView(text("后台操作需要本机 root 权限。Magisk 31.1 及以上不再弹出授权请求：请在管理器的「超级用户」页点「+」，添加并允许 Hepta（org.trillionnium.hepta.local，UID "+android.os.Process.myUid()+"），然后返回核验。其它版本请按管理器界面操作。",12));
         openRootManager=button("打开 Magisk 管理器");backgroundPermissionDetails.addView(openRootManager);
         openRootManager.setOnClickListener(v -> openRootManagerFromOwnerButton());
-        prepareBackgroundPermission=button("核验后台执行权限");backgroundPermissionDetails.addView(prepareBackgroundPermission);
+        prepareBackgroundPermission=button("核验后台执行权限");page.addView(prepareBackgroundPermission);
         prepareBackgroundPermission.setOnClickListener(v -> {
             if(!hasWindowFocus()||isFinishing()||isDestroyed())return;
             try{app.prepareBackgroundPermissionFromOwnerButton();refresh();}
@@ -185,6 +252,40 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         pickBackgroundApps.setOnClickListener(v -> chooseBackgroundApps());
         pickProfileTarget=button("选择隔离资料中的应用");page.addView(pickProfileTarget);
         pickProfileTarget.setOnClickListener(v -> chooseProfileTarget());
+        page.addView(text("其他工作资料应用 · 后台查看",16));
+        page.addView(text("明确选择已安装的应用，在独立后台空间读取初始画面后退出。这个入口仅查看画面。",12));
+        chooseExplicitApp=button("选择其他工作资料应用");page.addView(chooseExplicitApp);
+        viewExplicitApp=button("查看所选应用后台首页");page.addView(viewExplicitApp);
+        recoverExplicitApp=button("清理所选应用后台空间");page.addView(recoverExplicitApp);
+        explicitAppState=text("",12);page.addView(explicitAppState);
+        runExplicitAgent=button("用本机模型执行所选应用只读任务");page.addView(runExplicitAgent);
+        recoverExplicitAgent=button("清理所选应用任务");page.addView(recoverExplicitAgent);
+        explicitAgentState=text("例如：浏览“下载”文件夹，或搜索“报告”。此入口使用本机 Qwen。",12);page.addView(explicitAgentState);
+        runExplicitAgent.setOnClickListener(v->{
+            if(!explicitAgentUiIdle(false,true))return;
+            try{explicitSelection=ExplicitProfilePreferences.load(this);explicitAgent.start(explicitSelection,taskInput.getText().toString());}
+            catch(Exception failed){explicitChoiceFeedback="所选应用任务未开始："+HeptaAccessibilityService.message(failed);}
+            refresh();
+        });
+        recoverExplicitAgent.setOnClickListener(v->{
+            if(!explicitAgentUiIdle(true,true))return;
+            try{explicitAgent.recover();}catch(Exception failed){explicitChoiceFeedback="所选应用任务清理未开始："+HeptaAccessibilityService.message(failed);}
+            refresh();
+        });
+
+        chooseExplicitApp.setOnClickListener(v->chooseExplicitInstalledApp());
+        viewExplicitApp.setOnClickListener(v->{
+            if(!explicitUiIdle(false,true))return;
+            try{explicitSelection=ExplicitProfilePreferences.load(this);explicitReadOnly.start(explicitSelection);explicitChoiceFeedback=null;}
+            catch(Exception error){explicitChoiceFeedback="后台查看未开始："+HeptaAccessibilityService.message(error);}
+            refresh();
+        });
+        recoverExplicitApp.setOnClickListener(v->{
+            if(!explicitUiIdle(true,true))return;
+            try{explicitReadOnly.recover();explicitChoiceFeedback=null;}
+            catch(Exception error){explicitChoiceFeedback="后台清理未开始："+HeptaAccessibilityService.message(error);}
+            refresh();
+        });
         independentProfileDisplay=checkBox();
         independentProfileDisplay.setText("独立后台显示（无锁屏密码设备的隔离资料应用）");
         page.addView(independentProfileDisplay);
@@ -221,13 +322,16 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         LinearLayout actions=new LinearLayout(this);taskControls.addView(actions);
         startTask=button("开始任务");actions.addView(startTask,new LinearLayout.LayoutParams(0,-2,1));
         stopTask=button("停止");actions.addView(stopTask,new LinearLayout.LayoutParams(0,-2,1));
-        Button accessibility=button("启用无障碍");actions.addView(accessibility,new LinearLayout.LayoutParams(0,-2,1));
+        accessibility=button("启用无障碍");actions.addView(accessibility,new LinearLayout.LayoutParams(0,-2,1));
         recoveryCard.addView(cleanupBackground);
         startTask.setOnClickListener(v -> beginTask(taskInput.getText().toString(),"user_button",null));
         stopTask.setOnClickListener(v -> {
             if(cancelAutomaticStart())return;
             // Controlled tasks cancel their captured task/handle. A diagnostic cancels one captured engine run.
-            boolean controlled=tasks.isRunning();tasks.stop();if(!controlled)engine.cancelActive();
+            if(generalApp!=null&&generalApp.running())generalApp.stop();
+            else if(explicitAgent!=null&&explicitAgent.running())explicitAgent.stop();
+            else if(explicitReadOnly!=null&&explicitReadOnly.running())explicitReadOnly.stop();
+            else{boolean controlled=tasks.isRunning();tasks.stop();if(!controlled)engine.cancelActiveFromUser(tasks::modelRecoveryPresentationChanged);}
             // Explicitly ends this UI prefill only; the running task retains its immutable scope.
             scopeLaunch=QualificationScope.Launch.normal();scopeLaunchError=null;refresh(false);});
         accessibility.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
@@ -284,6 +388,27 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         LinearLayout probes=new LinearLayout(this);diagnostics.addView(probes);
         runText=button("文本推理");probes.addView(runText);
         runText.setOnClickListener(v -> runProbe(false,128,true));
+        runMobi048=button("048 Qwen 4B 诊断");diagnostics.addView(runMobi048);
+        runMobi048.setOnClickListener(v -> runMobi048Probe());
+        mobi048RecoveryState=text("",12);diagnostics.addView(mobi048RecoveryState);
+        acknowledgeMobi048=button("确认048诊断中断");diagnostics.addView(acknowledgeMobi048);
+        acknowledgeMobi048.setOnClickListener(v -> confirmMobi048Recovery());
+        diagnostics.addView(text("实验：Qwen4 本地文本诊断。固定输出测试，不会操作应用或修改默认模型。",12));
+        runQwen4=button("实验：Qwen4 本地文本诊断");diagnostics.addView(runQwen4);
+        runQwen4.setOnClickListener(v -> runQwen4Probe());
+        cancelQwen4=button("停止 Qwen4 诊断");diagnostics.addView(cancelQwen4);
+        cancelQwen4.setOnClickListener(v -> {
+            if(controlUiCurrent()&&hasWindowFocus()&&!isFinishing()&&!isDestroyed()&&qwen4Diagnostic.isBusy()){
+                qwen4Diagnostic.cancelActive();refresh();
+            }
+        });
+        qwen4RecoveryState=text("",12);diagnostics.addView(qwen4RecoveryState);
+        acknowledgeQwen4=button("确认 Qwen4 诊断中断");diagnostics.addView(acknowledgeQwen4);
+        acknowledgeQwen4.setOnClickListener(v -> confirmQwen4Recovery());
+        qwen4ProbeOutput=text("",11);qwen4ProbeOutput.setTextIsSelectable(true);
+        qwen4ProbeOutput.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);diagnostics.addView(qwen4ProbeOutput);
+        mobi048ProbeOutput=text("",11);mobi048ProbeOutput.setTextIsSelectable(true);
+        mobi048ProbeOutput.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);diagnostics.addView(mobi048ProbeOutput);
         probeOutput=text("",11);probeOutput.setTypeface(Typeface.MONOSPACE);probeOutput.setTextIsSelectable(true);
         probeOutput.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);diagnostics.addView(probeOutput);
         diagnostics.addView(text("私有截图诊断只生成本地视觉模型输出，不会操作手机。",12));
@@ -352,7 +477,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private void restoreScopeUi(Bundle state){
         try{
             QualificationScope.require(state.getBoolean("scope_ui_saved",false),"saved UI binding missing");
-            String owner=state.getString("scope_ui_task");QualificationScope.require(owner!=null,"saved task missing");taskInput.setText(owner);
+            String owner=state.getString("scope_ui_task");QualificationScope.require(owner!=null,"saved task missing");
+            // Exact restoration is presentation only; a different saved owner still invokes the edit cancellation.
+            if(!owner.equals(taskInput.getText().toString()))taskInput.setText(owner);
             String expected=state.getString("scope_ui_expected"),ownerSha=state.getString("scope_ui_owner");boolean consumed=state.getBoolean("scope_ui_consumed",false);
             if(expected==null){QualificationScope.require(ownerSha==null&&!consumed,"saved unscoped binding inconsistent");scopeLaunch=QualificationScope.Launch.normal();}
             else scopeLaunch=QualificationScope.Launch.restore(expected,ownerSha,consumed);
@@ -419,6 +546,26 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             probePrompt.post(() -> runProbe(image,max));
         }
     }
+    private void chooseStagedModelFromOwnerButton(){
+        LocalProbeApplication app=(LocalProbeApplication)getApplication();
+        if(!hasWindowFocus()||isFinishing()||isDestroyed()||pendingImportAsset!=null
+                ||profileCatalogueLoading||!app.canImportLocalModel()){
+            localModelImportState.setText("请先等待任务结束，并清理上次后台空间。");return;
+        }
+        try{LocalModelStagedSource.prepare(app);}
+        catch(Exception failure){
+            localModelImportState.setText("传入目录尚未就绪："+HeptaAccessibilityService.message(failure));return;
+        }
+        final java.util.List<LocalModelImportAsset> assets=LocalModelStagedSource.assets();
+        String[] labels=new String[assets.size()];
+        for(int i=0;i<labels.length;i++)labels[i]=assets.get(i).label;
+        new AlertDialog.Builder(this).setTitle("导入已传入模型").setItems(labels,(dialog,which)->{
+            if(!controlUiCurrent()||which<0||which>=assets.size()||pendingImportAsset!=null
+                    ||profileCatalogueLoading||!app.canImportLocalModel())return;
+            try{modelImport.startStaged(assets.get(which).id);refresh();}
+            catch(Exception failure){localModelImportState.setText("导入未开始："+HeptaAccessibilityService.message(failure));}
+        }).setNegativeButton("取消",null).show();
+    }
     private void chooseModelFileFromOwnerButton(){
         LocalProbeApplication app=(LocalProbeApplication)getApplication();
         if(!hasWindowFocus()||isFinishing()||isDestroyed()||pendingImportAsset!=null
@@ -470,14 +617,16 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             "LFM3-VL 2B · 语言 NPU + 图像 GPU（仅观察）\nQAD Q4_0 + F16 视觉投影 · 可用内存门槛 4 GiB",
             "Qwen3.5 4B · Hexagon NPU（实验）\nQ4_0 · 可用内存门槛 5 GiB",
             "Qwen3.5 4B · Adreno GPU（实验）\nQ4_0 · 可用内存门槛 5 GiB",
-            "LFM3-VL 2B · 图像工具（携程只读机票）\n语言 NPU + 图像 GPU · 可用内存门槛 4 GiB",
+            "LFM3-VL 2B · 图像工具（携程只读机票 / 小米查价与预览导航）\n语言 NPU + 图像 GPU · 可用内存门槛 4 GiB",
             "MiniCPM-V 4.7 35B-A3B · 专家流式 NPU（实验）\n完整43文件模型包 · 启动可用内存至少5 GiB",
             "Gemma 4 E2B · 图像工具（携程只读机票，实验）\n语言 NPU + 图像 GPU · 可用内存门槛 6 GiB",
-            "Qwen3.5 4B fraQtl v2 · Hexagon NPU（实验）\n独立量化文件 · 可用内存门槛 5 GiB"};
+            "Qwen3.5 4B fraQtl v2 · Hexagon NPU（实验）\n独立量化文件 · 可用内存门槛 5 GiB",
+            "Sico-GUI 4B · 语言 NPU + 图像 GPU（仅观察，待实测）\nQ4_0 + F16 视觉投影 · 可用内存门槛 6 GiB",
+            "Sico-GUI 4B · 图像工具（携程只读机票 / 小米查价与预览，实验）\nQ4_0 + F16 视觉投影 · 可用内存门槛 6 GiB"};
         final ModelProfile[] profiles={ModelProfile.LFM3,ModelProfile.LFM3,ModelProfile.LFM25_8B_A1B,ModelProfile.LFM25_8B_A1B,
-                ModelProfile.GUI_OWL_4B,ModelProfile.LFM3_VL_2B,ModelProfile.QWEN35_4B,ModelProfile.QWEN35_4B,ModelProfile.LFM3_VL_2B,ModelProfile.MOBI047_35B,ModelProfile.GEMMA4_E2B_VL,ModelProfile.QWEN35_4B_FRAQTL_V2};
-        final String[] computes={"npu","gpu","npu","gpu","npu","npu","npu","gpu","npu","npu","npu","npu"};
-        final boolean[] observationOnly={false,false,false,false,false,true,false,false,false,false,false,false};
+                ModelProfile.GUI_OWL_4B,ModelProfile.LFM3_VL_2B,ModelProfile.QWEN35_4B,ModelProfile.QWEN35_4B,ModelProfile.LFM3_VL_2B,ModelProfile.MOBI047_35B,ModelProfile.GEMMA4_E2B_VL,ModelProfile.QWEN35_4B_FRAQTL_V2,ModelProfile.SICO_GUI_4B,ModelProfile.SICO_GUI_4B};
+        final String[] computes={"npu","gpu","npu","gpu","npu","npu","npu","gpu","npu","npu","npu","npu","npu","npu"};
+        final boolean[] observationOnly={false,false,false,false,false,true,false,false,false,false,false,false,true,false};
         int current=0;
         try{LocalRuntimeConfig config=engine.configuration();
             for(int i=0;i<profiles.length;i++)if(config.profile==profiles[i]&&config.compute.equals(computes[i])
@@ -517,20 +666,26 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     @Override public void onLocalModelSettingsChanged(){
         if(!controlUiCurrent())return;
-        AutomaticStart pending=automaticStartPending;
-        if(pending!=null&&pending.settingsStarted&&!modelSettings.isBusy())finishAutomaticPreparation(pending);
         refresh();
     }
 
-    /** Only the actual physical-screen MainActivity's ordinary Start callback
-     * creates a locator. A VD owner keeps the existing strict initialization path. */
-    private org.trillionnium.hepta.background.PublicPermissionControllerUi.Locator controllerUiFromOwnerButton(String owner){
+    /** The actual visible owner button binds either the personal MainActivity
+     * or the separately validated background controller; no screen is migrated. */
+    private org.trillionnium.hepta.background.PublicPermissionControllerUi.Locator controllerUiFromOwnerButton(String owner)throws Exception{
         android.app.Activity activity=this;
         if(activity==null||android.os.Looper.myLooper()!=android.os.Looper.getMainLooper())
             throw new IllegalArgumentException("CONTROLLER_UI_MAIN_THREAD_REQUIRED");
         android.view.Display actual=activity.getDisplay();
         if(actual==null||!actual.isValid())throw new IllegalArgumentException("CONTROLLER_UI_DISPLAY_UNAVAILABLE");
-        if(actual.getDisplayId()>1)return null;
+        if(actual.getDisplayId()>1){
+            if(activity.getClass()!=BackgroundControlActivity.class||!controlUiCurrent()
+                    ||activity.isFinishing()||activity.isDestroyed()||!activity.hasWindowFocus()
+                    ||activity.getWindow()==null||!activity.getWindow().getDecorView().isShown()
+                    ||activity.getApplicationInfo().uid!=android.os.Process.myUid())
+                throw new IllegalArgumentException("CONTROLLER_UI_OWNER_BUTTON_NOT_VISIBLE");
+            return ((BackgroundControlActivity)activity).permissionControllerLocator(
+                    HeptaAccessibilityService.sha(owner.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        }
         if(activity.getClass()!=MainActivity.class||activity.isFinishing()||activity.isDestroyed()||!activity.hasWindowFocus()
                 ||activity.getWindow()==null||!activity.getWindow().getDecorView().isShown()
                 ||activity.getComponentName()==null
@@ -543,11 +698,12 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     private boolean beginTask(String owner,String source,String nonceSha){
         if(!controlUiCurrent())return false;
+        if(generalMode())return beginGeneralTask(owner,source);
         try{
             if(tasks.isRunning()||tasks.isBlocked()||engine.isBusy())throw new IllegalStateException("已有本地请求正在运行或退出状态待确认");
             if(automaticMode()){
                 if(!backgroundMode.isChecked())throw new IllegalStateException("自动目标需要启用后台空间操作");
-                if(automaticReadyStart==null)return prepareAutomaticStart(owner,source,nonceSha);
+                return prepareAutomaticStart(owner,source,nonceSha);
             }
             if(!engine.modelFile().isFile())throw new IllegalStateException("所选本地模型尚未导入");
             LocalRuntimeConfig selectedModel=engine.configuration();
@@ -568,21 +724,17 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(this);
                 if(expectedScope!=null||MobiMindPrivateFiles.exists(new File(root.path,QualificationScope.FILE_NAME)))
                     throw new IllegalStateException("当前 qualification scope 已启用，后台任务不可启动；原范围保持不变");
-                if(automaticMode())selection=automaticStartSelection(owner);
-                else{
                 requireCurrentBackgroundChoice();
                 BackgroundTaskTarget target=BackgroundTaskTarget.resolveExplicitSelection(owner,selectedBackgroundPackage(),backgroundPackages,selectedProfileTarget(),NativeOwnerDateClock.forOwner(owner));
                 boolean independentProfile=selectedIndependentProfileDisplay();
                 selection=new BackgroundSession.Selection(target,independentProfile,selectedIndependentPersonalDisplay(),
                         independentProfile&&target.profileTarget!=null&&org.trillionnium.hepta.background.ProfileTarget.CTRIP.equals(target.profileTarget.packageName)
                                 ?controllerUiFromOwnerButton(owner):null);
-                }
                 authorization=originalAuthorization.forExecutionSelection(selection);
                 selection.requireTaskTarget(owner,authorization);
                 if(authorization.requireFindAppBeforeOpen||!authorization.allowedTools.contains("open"))
                     throw new IllegalStateException("当前指令不允许打开所选后台起始应用，后台任务未启动");
             }else{selection=null;authorization=originalAuthorization;}
-            if(automaticMode())requireAutomaticSchedule(owner);
             if(!tasks.schedule(owner,source,nonceSha,expectedScope,authorization,selection,500))throw new IllegalStateException("本地任务未能取得唯一会话");
             scopeLaunch=scopeLaunch.accepted();
             InputMethodManager input=(InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
@@ -590,9 +742,133 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             if(selection==null&&!moveTaskToBack(true)){tasks.stop();taskState.setText("无法切换到手机前台画面，任务未开始");return false;}
             return true;
         }catch(Exception error){
-            if(automaticMode()){invalidateAutomaticStart();automaticStartFeedback="无法开始："+HeptaAccessibilityService.message(error);}
+            if(automaticMode()){automaticUiDetached();automaticStartFeedback="无法开始："+HeptaAccessibilityService.message(error);}
             taskState.setText("无法开始："+HeptaAccessibilityService.message(error));return false;
         }
+    }
+
+    private boolean generalMode(){return generalAppMode!=null&&generalAppMode.isChecked();}
+    private boolean generalUiIdle(boolean recovery,boolean focused){
+        return controlUiCurrent()&&!isFinishing()&&!isDestroyed()&&(!focused||hasWindowFocus())
+                &&!profileCatalogueLoading&&!automaticStartPending()&&((LocalProbeApplication)getApplication()).canUseGeneralApp(recovery);
+    }
+    private boolean beginGeneralTask(String owner,String source){
+        try{
+            if(!"user_button".equals(source)||!generalUiIdle(false,true)||!startTask.isShown())
+                throw new IllegalStateException("请从当前 Hepta 控制页明确开始通用任务。");
+            if(!getSharedPreferences("general-app-ui-v1",MODE_PRIVATE).getBoolean("enabled",true))
+                throw new IllegalStateException("执行模式已变化，请重新选择。");
+            if(!engine.modelFile().isFile())throw new IllegalStateException("所选本机模型文件尚未导入。");
+            QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(this);
+            if(scopeLaunchError!=null||scopeLaunch.claim(owner)!=null||MobiMindPrivateFiles.exists(new File(root.path,QualificationScope.FILE_NAME)))
+                throw new IllegalStateException("当前 qualification scope 尚未退出，普通通用任务未开始。");
+            GeneralAppPreferences.requireSaved(this,generalSelection);generalApp.start(generalSelection,owner);generalFeedback=null;
+            InputMethodManager input=(InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
+            if(input!=null)input.hideSoftInputFromWindow(taskInput.getWindowToken(),0);
+            refresh(false);return true;
+        }catch(Exception failed){generalFeedback="无法开始通用任务："+HeptaAccessibilityService.message(failed);refresh(false);return false;}
+    }
+    private void chooseGeneralInstalledApp(){
+        if(!generalUiIdle(false,true))return;
+        final long epoch=++generalChoiceEpoch;profileCatalogueLoading=true;generalFeedback="正在读取工作资料中的已安装应用……";refresh(false);
+        new Thread(()->{
+            java.util.List<GeneralAppPreferences.Candidate> rows=null;String error=null;
+            try{rows=GeneralAppPreferences.catalogue(getApplicationContext());}catch(Exception failed){error=HeptaAccessibilityService.message(failed);}
+            final java.util.List<GeneralAppPreferences.Candidate> candidates=rows;final String failure=error;
+            runOnUiThread(()->{
+                if(epoch!=generalChoiceEpoch)return;profileCatalogueLoading=false;
+                if(!generalUiIdle(false,true))return;
+                if(failure!=null||candidates==null||candidates.isEmpty()){
+                    generalFeedback=failure==null?"工作资料中没有可选择的已安装应用；个人空间应用不会自动复制。":failure;refresh(false);return;
+                }
+                String[] labels=new String[candidates.size()];for(int n=0;n<labels.length;n++)labels[n]=candidates.get(n).label();
+                new AlertDialog.Builder(this).setTitle("选择通用任务的唯一工作资料应用")
+                        .setItems(labels,(dialog,which)->{
+                            if(epoch!=generalChoiceEpoch||!generalUiIdle(false,false)||!(dialog instanceof android.app.Dialog)
+                                    ||((android.app.Dialog)dialog).getWindow()==null||!((android.app.Dialog)dialog).getWindow().getDecorView().hasWindowFocus()
+                                    ||which<0||which>=candidates.size())return;
+                            resolveGeneralSelection(candidates.get(which),epoch);
+                        }).setNegativeButton("取消",null).show();
+                generalFeedback=null;refresh(false);
+            });
+        },"hepta-general-app-catalogue").start();
+    }
+    private void resolveGeneralSelection(GeneralAppPreferences.Candidate candidate,long epoch){
+        profileCatalogueLoading=true;generalFeedback="正在核验所选应用的版本、签名与工作资料身份……";refresh(false);
+        new Thread(()->{
+            GeneralAppPreferences.Selection selected=null;String error=null;
+            try{selected=candidate.resolve(getApplicationContext());}catch(Exception failed){error=HeptaAccessibilityService.message(failed);}
+            final GeneralAppPreferences.Selection result=selected;final String failure=error;
+            runOnUiThread(()->{
+                if(epoch!=generalChoiceEpoch)return;profileCatalogueLoading=false;
+                if(!generalUiIdle(false,true))return;
+                try{
+                    if(result==null)throw new IllegalStateException(failure==null?"所选应用核验未完成":failure);
+                    GeneralAppPreferences.save(this,result);generalSelection=result;generalFeedback=null;generalAppMode.setChecked(true);
+                }catch(Exception invalid){generalFeedback=HeptaAccessibilityService.message(invalid);}
+                refresh(false);
+            });
+        },"hepta-general-app-selection").start();
+    }
+    private void refreshGeneralApp(boolean accessibilityReady,boolean configReady,boolean busy,LocalRuntimeConfig runtime){
+        if(generalApp==null||generalAppMode==null)return;
+        boolean selected=generalSelection!=null;
+        chooseGeneralApp.setText(selected?"本次应用："+generalSelection.choice.label+"（更改）":"选择本次通用任务应用");
+        chooseGeneralApp.setEnabled(generalUiIdle(false,false));
+        generalAppMode.setEnabled(!busy&&!tasks.isBlocked()&&!tasks.isRecovering()&&!modelSettings.isBusy()&&!modelImport.isBusy());
+        boolean pending=GeneralAppSession.hasPending(this);
+        boolean showGeneralState=generalMode()||generalApp.running()||pending;
+        chooseGeneralApp.setVisibility(generalMode()?View.VISIBLE:View.GONE);
+        generalAppHelp.setVisibility(generalMode()?View.VISIBLE:View.GONE);
+        generalAppState.setVisibility(showGeneralState?View.VISIBLE:View.GONE);
+        recoverGeneralApp.setVisibility(pending?View.VISIBLE:View.GONE);recoverGeneralApp.setEnabled(generalUiIdle(true,false));
+        generalAppState.setText((selected?"当前选择："+generalSelection.label():"尚未选择通用任务应用")+"\n"+
+                (generalFeedback==null?generalApp.message():generalFeedback)
+                +(!generalMode()&&selected?"\n通用任务开关已关闭。勾选上方“通用任务”后，输入指令并点击开始，才会使用这个已选应用。":""));
+        if(generalMode()){
+            boolean modelReady=configReady&&cachedModelFilePresent&&GeneralAppSession.generalToolsConfiguration(runtime);
+            boolean ready=accessibilityReady&&selected&&modelReady&&generalUiIdle(false,false);
+            startTask.setEnabled(ready);startReadiness=null;showStartReadiness.setVisibility(View.GONE);
+            startReadinessTitle.setText(generalApp.running()?"通用后台任务进行中":ready?"可以开始通用后台任务":"通用后台任务待准备");
+            String message=generalApp.running()?generalApp.message():!accessibilityReady?"请先启用 Hepta 无障碍服务。":!selected?
+                    "点击“选择本次通用任务应用”，明确选择工作资料中的一个应用。":!modelReady?
+                    "选择并导入本机 Qwen3.5-4B、LFM3-1.7B、LFM2.5-8B-A1B 文本模型，或明确选择本机视觉模型的 tools 模式。":!ready?"请先结束其他任务或核验待清理的后台空间。":
+                    "输入普通指令并点击开始；模型最多执行 20 轮，任务租约最多 300 秒。";
+            startReadinessMessage.setText(generalFeedback==null?message:generalFeedback);
+            backgroundSummary.setText("通用模式仅操作已选工作资料应用的独立后台屏幕；旧版应用范围设置不用于本次任务。");
+            backgroundMode.setEnabled(false);automaticTargetMode.setEnabled(false);pickAutomaticTargets.setEnabled(false);pickAutomaticInstance.setEnabled(false);
+            pickBackgroundApps.setEnabled(false);pickProfileTarget.setEnabled(false);initialBackgroundApp.setEnabled(false);
+            independentProfileDisplay.setEnabled(false);independentPersonalDisplay.setEnabled(false);
+            if(generalApp.running())taskState.setText(generalApp.message());
+        }
+        refreshGeneralConfirmation();
+    }
+    @Override public void onGeneralAppChanged(){if(controlUiCurrent())refresh(false);}
+    boolean generalConfirmationUiCurrent(){
+        boolean dialogFocused=generalConfirmationDialog!=null&&generalConfirmationDialog.isShowing()
+                &&generalConfirmationDialog.getWindow()!=null&&generalConfirmationDialog.getWindow().getDecorView().hasWindowFocus();
+        return controlUiCurrent()&&accessibilityUiStarted&&!isFinishing()&&!isDestroyed()&&(hasWindowFocus()||dialogFocused);
+    }
+    private void refreshGeneralConfirmation(){
+        if(generalApp==null)return;GeneralAppConfirmation current=generalApp.confirmation();
+        if(generalConfirmationDialog!=null&&(current!=shownGeneralConfirmation||current==null||current.state()!=GeneralAppConfirmation.State.PENDING)){
+            generalConfirmationDialog.dismiss();generalConfirmationDialog=null;shownGeneralConfirmation=null;
+        }
+        if(current==null||current.state()!=GeneralAppConfirmation.State.PENDING||generalConfirmationDialog!=null
+                ||!accessibilityUiStarted||!hasWindowFocus()||isFinishing()||isDestroyed()||!controlUiCurrent())return;
+        shownGeneralConfirmation=current;
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("确认本次具体操作")
+                .setMessage(current.description+"\n\n此确认只适用于当前页面中的这个动作；页面变化或停止后失效。")
+                .setNegativeButton("拒绝并停止",(d,w)->humanGeneralDecision(current,false))
+                .setPositiveButton("确认执行一次",(d,w)->humanGeneralDecision(current,true)).create();
+        generalConfirmationDialog=dialog;dialog.setCanceledOnTouchOutside(false);
+        dialog.setOnCancelListener(d->humanGeneralDecision(current,false));dialog.show();
+    }
+    private void humanGeneralDecision(GeneralAppConfirmation expected,boolean approved){
+        try{if(shownGeneralConfirmation!=expected)throw new IllegalStateException("原确认页已变化");generalApp.humanDecision(this,expected,approved);}
+        catch(Exception invalid){generalFeedback=HeptaAccessibilityService.message(invalid);}
+        finally{generalConfirmationDialog=null;shownGeneralConfirmation=null;}
+        refresh(false);
     }
 
     private void runProbe(boolean image,int maxTokens){
@@ -646,6 +922,57 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     private org.trillionnium.hepta.background.ProfileTarget selectedProfileTarget(){
         return rememberedBackgroundSelection==null?null:rememberedBackgroundSelection.profileTarget;
+    }
+    private boolean explicitAgentUiIdle(boolean recovery,boolean focused){
+        return controlUiCurrent()&&(!focused||hasWindowFocus())&&!profileCatalogueLoading&&!automaticStartPending()
+                &&((LocalProbeApplication)getApplication()).canUseExplicitAgent(recovery);
+    }
+    @Override public void onExplicitAgentChanged(){if(controlUiCurrent())refresh(false);}
+    private boolean explicitUiIdle(boolean recovery,boolean focused){
+        return controlUiCurrent()&&!isFinishing()&&!isDestroyed()&&(!focused||hasWindowFocus())
+                &&!profileCatalogueLoading&&!automaticStartPending()
+                &&((LocalProbeApplication)getApplication()).canUseExplicitReadOnly(recovery);
+    }
+    private void chooseExplicitInstalledApp(){
+        if(!explicitUiIdle(false,true))return;
+        final long epoch=++explicitChoiceEpoch;profileCatalogueLoading=true;explicitChoiceFeedback="正在读取工作资料应用目录……";refresh();
+        new Thread(()->{
+            java.util.List<org.trillionnium.hepta.background.ExplicitProfileChoice> choices=null;String failed=null;
+            try{choices=ExplicitProfileCatalogueClient.load(getApplicationContext());}catch(Exception error){failed=HeptaAccessibilityService.message(error);}
+            final java.util.List<org.trillionnium.hepta.background.ExplicitProfileChoice> found=choices;final String failure=failed;
+            runOnUiThread(()->{
+                if(epoch!=explicitChoiceEpoch)return;profileCatalogueLoading=false;
+                if(!explicitUiIdle(false,true)){refresh();return;}
+                if(failure!=null||found==null||found.isEmpty()){explicitChoiceFeedback=failure==null?"未找到可查看的其他工作资料应用。":"应用目录未完成："+failure;refresh();return;}
+                String[] labels=new String[found.size()];for(int i=0;i<labels.length;i++){
+                    org.trillionnium.hepta.background.ExplicitProfileChoice row=found.get(i);
+                    labels[i]=row.label+" · 工作资料 "+row.profile.userId+"\n"+row.packageName;
+                }
+                new AlertDialog.Builder(this).setTitle("选择后台查看的应用").setItems(labels,(dialog,index)->{
+                    if(epoch!=explicitChoiceEpoch||!explicitUiIdle(false,false)||index<0||index>=found.size())return;
+                    resolveExplicitInstalledApp(found.get(index),epoch);
+                }).setNegativeButton("取消",null).show();
+                explicitChoiceFeedback=null;refresh();
+            });
+        },"hepta-explicit-app-choices").start();
+    }
+    private void resolveExplicitInstalledApp(org.trillionnium.hepta.background.ExplicitProfileChoice choice,long epoch){
+        profileCatalogueLoading=true;explicitChoiceFeedback="正在核验所选应用的当前安装……";refresh();
+        new Thread(()->{
+            ExplicitProfilePreferences.Selection selected=null;String failed=null;
+            try{selected=new ExplicitProfilePreferences.Selection(choice,ExplicitProfileCatalogueClient.resolve(getApplicationContext(),choice));}
+            catch(Exception error){failed=HeptaAccessibilityService.message(error);}
+            final ExplicitProfilePreferences.Selection result=selected;final String failure=failed;
+            runOnUiThread(()->{
+                if(epoch!=explicitChoiceEpoch)return;profileCatalogueLoading=false;
+                if(!explicitUiIdle(false,true)){refresh();return;}
+                try{
+                    if(failure!=null||result==null)throw new IllegalStateException(failure==null?"安装核验没有结果":failure);
+                    ExplicitProfilePreferences.save(this,result);explicitSelection=result;explicitChoiceFeedback="已保存所选工作资料应用。";
+                }catch(Exception error){explicitChoiceFeedback="应用选择未保存："+HeptaAccessibilityService.message(error);}
+                refresh();
+            });
+        },"hepta-explicit-app-identity").start();
     }
     private void chooseProfileTarget(){
         if(profileCatalogueLoading||!hasWindowFocus()||isFinishing()||isDestroyed()
@@ -821,7 +1148,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     private void recheckBackgroundChoice(){
         if(backgroundPackages.isEmpty()){
-            backgroundSelectionPreferenceError=backgroundMode.isChecked()?"请选择后台可操作的应用。":null;return;
+            backgroundSelectionPreferenceError=backgroundMode.isChecked()?"请先选择后台应用与模型：选择后台应用范围，并确认本地模型。":null;return;
         }
         try{
             reloadBackgroundApps();
@@ -858,39 +1185,24 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         initialBackgroundApp.setVisibility(backgroundMode.isChecked()?View.VISIBLE:View.GONE);
     }
 
-    /** One visible Start, never restored across an Activity lifecycle. Model
+    /** One visible Start, never restored across process death. Model
      * settings use their original owner/slot/transaction; no task exists yet. */
-    private static final class AutomaticStart {
-        final MainActivity activity;
-        final BackgroundAutoTargetResolver.Resolution resolution;
-        final BackgroundAutoTargetPreferences.Entry entry;
-        final String owner,source,originalNonce,nonce;
-        final long uiEpoch;
-        final LocalModelEngine.RuntimeGeneration previousRuntime;
-        boolean settingsStarted,cancelled,consumed,entered,scheduleAttempted;
-        LocalModelEngine.RuntimeGeneration readyRuntime;
-        BackgroundAutoTargetResolver.StartSelection confirmed;
-        private AutomaticStart(MainActivity activity,BackgroundAutoTargetResolver.Resolution resolution,
-                BackgroundAutoTargetPreferences.Entry entry,String source,String originalNonce,long uiEpoch,
-                LocalModelEngine.RuntimeGeneration previousRuntime){
-            this.activity=activity;this.resolution=resolution;this.entry=entry;owner=resolution.owner;
-            this.source=source;this.originalNonce=originalNonce;this.uiEpoch=uiEpoch;this.previousRuntime=previousRuntime;
-            nonce=java.util.UUID.randomUUID().toString().replace("-","");
-        }
-    }
+    private boolean automaticStartPending(){return automaticStarts!=null&&automaticStarts.pending();}
     private boolean automaticMode(){
-        return automaticTargetMode!=null&&automaticTargetMode.isChecked();
+        return !generalMode()&&automaticTargetMode!=null&&automaticTargetMode.isChecked();
     }
     private void invalidateAutomaticStart(){
-        if(automaticStartPending!=null)automaticStartPending.cancelled=true;
-        if(automaticReadyStart!=null)automaticReadyStart.cancelled=true;
-        automaticStartPending=null;automaticReadyStart=null;automaticUiEpoch++;
+        if(automaticStarts!=null)automaticStarts.cancel("已取消任务开始：任务内容、目标或设置发生变化。");
+        automaticUiEpoch++;
     }
-    private void automaticInputChanged(){
-        invalidateAutomaticStart();automaticResolution=null;automaticInstanceChoice=null;automaticStartFeedback=null;automaticStartDiagnostics=null;
+    private void clearAutomaticPreview(){
+        automaticResolution=null;automaticInstanceChoice=null;automaticStartFeedback=null;automaticStartDiagnostics=null;
     }
+    private void automaticInputChanged(){invalidateAutomaticStart();clearAutomaticPreview();}
+    /** Detaching a presentation never cancels its already captured owner Start. */
+    private void automaticUiDetached(){automaticUiEpoch++;clearAutomaticPreview();}
     private boolean automaticWorkIdle(){
-        return controlUiCurrent()&&!isFinishing()&&!isDestroyed()&&!profileCatalogueLoading
+        return controlUiCurrent()&&!isFinishing()&&!isDestroyed()&&!profileCatalogueLoading&&!automaticStartPending()
                 &&!tasks.isRunning()&&!tasks.isBlocked()&&!tasks.isRecovering()&&!tasks.hasBackgroundLease()
                 &&!engine.isBusy()&&!modelSettings.isBusy()&&!modelImport.isBusy()&&!backgroundPermission.blocksOtherWork();
     }
@@ -898,7 +1210,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private void restoreAutomaticTargets(){
         try{automaticTargets=BackgroundAutoTargetPreferences.load(this);automaticTargetsError=null;automaticTargetMode.setChecked(automaticTargets.automatic);}
         catch(Exception error){automaticTargets=null;automaticTargetsError="自动目标偏好无法读取，请重新明确选择。";automaticTargetMode.setChecked(true);}
-        automaticInputChanged();
+        automaticUiDetached();
     }
     private void installAutomaticTargetListeners(){
         automaticTargetMode.setOnClickListener(view->{
@@ -939,16 +1251,20 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                     if(org.trillionnium.hepta.background.ProfileTarget.CTRIP.equals(target.packageName)){
                         candidates.add(item.withModel(ModelProfile.LFM3));
                         candidates.add(item.withModel(ModelProfile.LFM3).withCompute("gpu"));
+                        candidates.add(item.withModel(ModelProfile.QWEN35_4B));
                         candidates.add(item.withModel(ModelProfile.LFM3_VL_2B));
                         candidates.add(item.withModel(ModelProfile.GEMMA4_E2B_VL));
+                        candidates.add(item.withModel(ModelProfile.SICO_GUI_4B));
                     }
                     else if(org.trillionnium.hepta.background.ProfileTarget.XIAOMI.equals(target.packageName)){
                         candidates.add(item.withCompute("gpu"));
                         candidates.add(item.withModel(ModelProfile.QWEN35_4B));
                         candidates.add(item.withModel(ModelProfile.QWEN35_4B_FRAQTL_V2));
                         candidates.add(item.withModel(ModelProfile.LFM25_8B_A1B));
-                        if(BackgroundAutoTargetPreferences.xiaomiVisualToolsPreference(target))
+                        if(BackgroundAutoTargetPreferences.xiaomiVisualToolsPreference(target)){
                             candidates.add(item.withModel(ModelProfile.LFM3_VL_2B));
+                            candidates.add(item.withModel(ModelProfile.SICO_GUI_4B));
+                        }
                     }
                 }
             }catch(Exception failure){error=HeptaAccessibilityService.message(failure);}
@@ -1001,6 +1317,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private BackgroundAutoTargetResolver.Resolution currentAutomaticResolution(){
         if(automaticTargetsError!=null)throw new IllegalStateException(automaticTargetsError);
         if(!automaticMode()||automaticTargets==null||!automaticTargets.automatic)throw new IllegalStateException("请明确启用自动目标模式");
+        if(automaticTargets.targets.isEmpty())throw new IllegalStateException(TaskStartReadiness.EMPTY_AUTOMATIC_TARGETS);
         String owner=taskInput.getText().toString();
         NativeAppGoal.DeviceDateBasis dateBasis=NativeOwnerDateClock.forOwner(owner);
         if(automaticResolution==null||!automaticResolution.same(owner,automaticTargets)||!automaticResolution.deviceDateCurrent(dateBasis)){
@@ -1031,110 +1348,126 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         catch(Exception error){return HeptaAccessibilityService.message(error);}
     }
     private void refreshAutomaticTargetPreview(){
-        String message;int matches=0;
+        String message,preferredModel=null;int matches=0;
         try{
             BackgroundAutoTargetResolver.Resolution resolution=currentAutomaticResolution();matches=resolution.matches.size();
             BackgroundAutoTargetPreferences.Entry item=resolution.choose(automaticInstanceChoice);
-            message="本次使用："+item.label()+"；首选 "+item.modelLabel()+"。手动起始应用保持不变。";
+            preferredModel=item.modelLabel();
+            message="本次使用："+item.label()+"；首选 "+preferredModel+"。手动起始应用保持不变。";
             String normalized=resolution.normalizedGoalPreview(item);if(!normalized.isEmpty())message+="\n"+normalized;
-        }catch(Exception error){message=HeptaAccessibilityService.message(error);}
+        }catch(Exception error){preferredModel=null;message=HeptaAccessibilityService.message(error);}
+        if(modelIdentity!=null&&backgroundMode.isChecked()&&!tasks.isRunning()&&!automaticStartPending())
+            modelIdentity.setText(preferredModel==null?"本次自动任务模型：待确认"
+                    :"本次自动任务待使用："+preferredModel+"\n开始时核验并应用该配置。");
         if(pickAutomaticInstance!=null)pickAutomaticInstance.setVisibility(matches>1?View.VISIBLE:View.GONE);
         backgroundChoiceState.setText(message+(automaticStartFeedback==null?"":"\n"+automaticStartFeedback));backgroundInitialLabel.setVisibility(View.GONE);initialBackgroundApp.setVisibility(View.GONE);
     }
-    private void requireAutomaticOwner(AutomaticStart pending)throws Exception{
-        if(!controlUiCurrent()||android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()||pending==null||pending.activity!=this||pending.cancelled||pending.uiEpoch!=automaticUiEpoch
-                ||!"user_button".equals(pending.source)||!hasWindowFocus()||!accessibilityUiStarted||isFinishing()||isDestroyed()
-                ||getWindow()==null||!getWindow().getDecorView().isShown()||startTask==null||!startTask.isShown()
-                ||!backgroundMode.isChecked()||!automaticMode()||automaticResolution!=pending.resolution
-                ||!pending.owner.equals(taskInput.getText().toString())||!pending.resolution.same(pending.owner,automaticTargets)
-                ||pending.resolution.choose(automaticInstanceChoice)!=pending.entry)
-            throw new IllegalStateException("本次自动开始已因界面、任务或目标变化而失效");
-        if(backgroundModePreferenceError!=null||!BackgroundUiPreferences.mode(this))
-            throw new IllegalStateException("后台操作模式未保存或已变化");
-        BackgroundAutoTargetPreferences.requireSame(this,pending.resolution.snapshot);pending.entry.requireCurrent(this);
-        pending.resolution.requireDeviceDateCurrent(NativeOwnerDateClock.forOwner(pending.owner));
-    }
     private boolean prepareAutomaticStart(String owner,String source,String nonceSha)throws Exception{
-        if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()||!"user_button".equals(source)||!automaticUiIdle()||!accessibilityUiStarted||!startTask.isShown()||!startTask.isEnabled()
-                ||!owner.equals(taskInput.getText().toString())||automaticStartPending!=null||automaticReadyStart!=null)
+        if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()||!"user_button".equals(source)
+                ||!automaticUiIdle()||!accessibilityUiStarted||!startTask.isShown()||!startTask.isEnabled()
+                ||!owner.equals(taskInput.getText().toString())||automaticStartPending())
             throw new IllegalStateException("自动目标只能由当前可见且空闲的开始按钮确认");
         if(scopeLaunchError!=null)throw new IllegalStateException(scopeLaunchError);
         QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(this);
-        if(scopeLaunch.expectedSha256!=null||MobiMindPrivateFiles.exists(new File(root.path,QualificationScope.FILE_NAME)))
+        if(scopeLaunch.claim(owner)!=null||MobiMindPrivateFiles.exists(new File(root.path,QualificationScope.FILE_NAME)))
             throw new IllegalStateException("当前 qualification scope 已启用，自动目标不可开始");
-        TaskAuthorization original=TaskAuthorization.parse(owner);
-        if(original.requireFindAppBeforeOpen||!original.allowedTools.contains("open"))
-            throw new IllegalStateException("当前指令不允许打开应用，模型设置与任务均未开始");
         BackgroundAutoTargetResolver.Resolution resolution=currentAutomaticResolution();
         BackgroundAutoTargetPreferences.Entry entry=resolution.choose(automaticInstanceChoice);
         BackgroundAutoTargetPreferences.requireSame(this,resolution.snapshot);entry.requireCurrent(this);
+        resolution.requireDeviceDateCurrent(NativeOwnerDateClock.forOwner(owner));
+        if(backgroundModePreferenceError!=null||!BackgroundUiPreferences.mode(this))
+            throw new IllegalStateException("后台操作模式未保存或已变化");
         LocalModelEngine.RuntimeGeneration previous=engine.runtimeGeneration();
-        if(previous==null||previous!=engine.runtimeGeneration()||previous.configuration()!=engine.configuration())throw new IllegalStateException("实际模型代已变化");
-        final AutomaticStart pending=new AutomaticStart(this,resolution,entry,source,nonceSha,automaticUiEpoch,previous);
-        automaticStartPending=pending;automaticStartDiagnostics=null;requireAutomaticOwner(pending);
-        if(entry.matches(previous.configuration()))return finishAutomaticPreparation(pending);
-        LocalProbeApplication app=(LocalProbeApplication)getApplication();
-        if(!app.canChangeLocalModelSettings(false)){invalidateAutomaticStart();throw new IllegalStateException("请先完成模型设置或清理，再开始任务");}
-        pending.settingsStarted=true;automaticStartFeedback="正在准备 "+entry.label()+" 的首选模型 "+entry.modelLabel()+"，完成后开始本次任务……";taskState.setText(automaticStartFeedback);
-        try{
-            if(ModelProfile.named(entry.modelProfile).visual())modelSettings.startVisualTools(entry.modelProfile,entry.compute);
-            else modelSettings.start(entry.modelProfile,entry.compute,false);
-            refresh();return true;
-        }
-        catch(Exception error){invalidateAutomaticStart();throw error;}
-    }
-    private boolean finishAutomaticPreparation(AutomaticStart pending){
-        if(pending==null||automaticStartPending!=pending||pending.cancelled||pending.consumed||modelSettings.isBusy())return false;
-        try{
-            requireAutomaticOwner(pending);
-            LocalProbeApplication app=(LocalProbeApplication)getApplication();
-            if(!app.canChangeLocalModelSettings(false)||engine.settingsBlocked())throw new IllegalStateException("模型准备未完成或退出状态尚未确认");
-            LocalModelEngine.RuntimeGeneration actual=engine.runtimeGeneration();
-            if(actual==null||actual.source==null||actual!=engine.runtimeGeneration()||!pending.entry.matches(actual.configuration())
-                    ||(!pending.settingsStarted&&actual!=pending.previousRuntime)
-                    ||(pending.settingsStarted&&actual==pending.previousRuntime))throw new IllegalStateException("首选模型没有形成已核验的实际配置代");
-            actual.source.unchanged();requireAutomaticOwner(pending);
-            if(actual!=engine.runtimeGeneration())throw new IllegalStateException("模型代在开始前发生变化");
-            pending.readyRuntime=actual;pending.confirmed=pending.resolution.confirm(pending.entry,pending.nonce,actual.id,actual.source.sha());
-            pending.consumed=true;automaticStartPending=null;automaticReadyStart=pending;automaticStartFeedback=null;
-            try{return beginTask(pending.owner,pending.source,pending.originalNonce);}
-            finally{automaticReadyStart=null;refresh();}
-        }catch(Exception error){
-            String settingsFailure=pending.settingsStarted?modelSettings.failure():null;
-            String rejected=HeptaAccessibilityService.message(error);
-            String memoryFailure=pending.settingsStarted?modelSettings.memoryFailure(pending.entry.modelProfile,pending.entry.compute):null;
-            automaticStartDiagnostics=settingsFailure==null?rejected:settingsFailure+"（"+rejected+"）";
-            invalidateAutomaticStart();automaticStartFeedback=memoryFailure==null
-                    ?"自动任务未开始："+automaticStartDiagnostics
-                    :"任务未启动："+memoryFailure+(engine.settingsBlocked()
-                        ?"\n请在“高级诊断”中检查并恢复上次配置。"
-                        :"\n可在“管理自动目标与首选模型”更改模型，或稍后再点“开始任务”。");
-            taskState.setText(automaticStartFeedback);refresh();return false;
-        }
-    }
-    private BackgroundSession.Selection automaticStartSelection(String owner)throws Exception{
-        AutomaticStart pending=automaticReadyStart;
-        if(pending==null||!pending.consumed||pending.entered||pending.confirmed==null||!pending.owner.equals(owner))
-            throw new IllegalStateException("自动目标没有同一次已核验的开始来源");
-        pending.entered=true;requireAutomaticOwner(pending);
-        if(pending.readyRuntime!=engine.runtimeGeneration()||!pending.entry.matches(engine.configuration())||engine.settingsBlocked()||modelSettings.isBusy())
-            throw new IllegalStateException("首选模型在开始前已变化");
-        pending.readyRuntime.source.unchanged();
-        BackgroundTaskTarget target=BackgroundTaskTarget.resolveAutomaticSelection(owner,pending.confirmed);
-        boolean profile=pending.entry.independentProfile();
-        return new BackgroundSession.Selection(target,profile,pending.entry.independentPersonal(),
-                profile&&org.trillionnium.hepta.background.ProfileTarget.CTRIP.equals(target.packageName)?controllerUiFromOwnerButton(owner):null);
-    }
-    private void requireAutomaticSchedule(String owner)throws Exception{
-        AutomaticStart pending=automaticReadyStart;
-        if(pending==null||!pending.entered||pending.scheduleAttempted||!pending.owner.equals(owner))throw new IllegalStateException("自动开始不能重复提交");
-        requireAutomaticOwner(pending);
-        if(pending.readyRuntime!=engine.runtimeGeneration()||!pending.entry.matches(engine.configuration())||engine.settingsBlocked()||modelSettings.isBusy())throw new IllegalStateException("实际模型代已变化");
-        pending.readyRuntime.source.unchanged();pending.scheduleAttempted=true;
+        if(previous==null||previous!=engine.runtimeGeneration()||previous.configuration()!=engine.configuration())
+            throw new IllegalStateException("实际模型代已变化");
+        AutomaticStartSession.Capture capture=new AutomaticStartSession.Capture(resolution,entry,source,nonceSha,
+                previous,HeptaAccessibilityService.connected());
+        automaticStartDiagnostics=null;automaticStartFeedback=null;
+        automaticStarts.begin(capture);scopeLaunch=scopeLaunch.accepted();
+        InputMethodManager input=(InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
+        if(input!=null)input.hideSoftInputFromWindow(taskInput.getWindowToken(),0);
+        refresh();return true;
     }
     private boolean cancelAutomaticStart(){
-        if(automaticStartPending==null)return false;
-        invalidateAutomaticStart();automaticStartFeedback="已取消任务开始。正在进行的模型设置会正常收尾，不会自动启动任务。";taskState.setText(automaticStartFeedback);refresh();return true;
+        if(automaticStarts==null||!automaticStarts.cancel(null))return false;
+        refresh();return true;
+    }
+
+
+    private void confirmMobi048Recovery(){
+        if(!controlUiCurrent()||!hasWindowFocus()||isFinishing()||isDestroyed()
+                ||profileCatalogueLoading||automaticStartPending()||mobi048RecoveryDialog!=null
+                ||!mobi048Diagnostic.canAcknowledgeInterruption())return;
+        android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this)
+            .setTitle("保留048记录并核验空闲")
+            .setMessage("旧推理仍记为中断，原退出与清理状态仍未知，不会重放。应用会保存原记录，核验已记录的进程身份，并多次检查当前可见的本应用进程。核验通过后只建立新的空闲状态；已有业务中断仍需另行确认。")
+            .setNegativeButton("暂不确认",null)
+            .setPositiveButton("确认并核验048",(which,button)->{
+                if(which!=mobi048RecoveryDialog||!controlUiCurrent()||isFinishing()||isDestroyed()
+                    ||profileCatalogueLoading||automaticStartPending())return;
+                try{
+                    mobi048Diagnostic.acknowledgeInterruptionFromOwnerButton((message,blocked)->{
+                        if(controlUiCurrent()){mobi048RecoveryState.setText(message);refresh();}
+                    });
+                }catch(Exception error){mobi048RecoveryState.setText("无法确认048中断："+HeptaAccessibilityService.message(error));}
+                refresh();
+            }).create();
+        mobi048RecoveryDialog=dialog;
+        dialog.setOnDismissListener(which->{if(which==mobi048RecoveryDialog)mobi048RecoveryDialog=null;});
+        dialog.show();
+    }
+
+    private void runMobi048Probe(){
+        if(!controlUiCurrent()||!hasWindowFocus()||isFinishing()||isDestroyed()||profileCatalogueLoading||automaticStartPending())return;
+        mobi048ProbeOutput.setText("正在本机验证隔离运行库与现有 Qwen 4B 模型……");
+        try{
+            mobi048Diagnostic.start(result->runOnUiThread(()->{if(controlUiCurrent()){renderMobi048Probe(result);refresh();}}));
+            refresh();
+        }catch(Exception error){mobi048ProbeOutput.setText("无法启动："+HeptaAccessibilityService.message(error));refresh();}
+    }
+    private void renderMobi048Probe(Mobi048AppModelEngine.Result result){
+        lastShownMobi048ProbeId=result.runId;
+        String raw=result.rawText.length()>4000?result.rawText.substring(0,4000)+"\n（完整输出保存在诊断记录）":result.rawText;
+        mobi048ProbeOutput.setText("048 诊断："+result.status+"\n直接子进程退出已确认："+result.cleanupKnown+" / "+result.exitCode
+                +"\n运行库调用已返回："+result.bridgeLifecycleCompleted+"\n此诊断只输出文字；NPU执行以原生日志核验为准。\n"+raw+"\n记录："+result.runDirectory);
+    }
+
+    private void confirmQwen4Recovery(){
+        if(!controlUiCurrent()||!hasWindowFocus()||isFinishing()||isDestroyed()
+                ||profileCatalogueLoading||automaticStartPending()||qwen4RecoveryDialog!=null
+                ||!qwen4Diagnostic.canAcknowledgeInterruption())return;
+        android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this)
+            .setTitle("保留 Qwen4 记录并核验空闲")
+            .setMessage("旧推理仍记为中断，不会重放。应用会保留原记录与运行文件，核验已记录的进程和当前本应用进程；通过后只建立新的空闲状态。模型权重和其它诊断记录不变，已有业务中断仍需另行确认。")
+            .setNegativeButton("暂不确认",null)
+            .setPositiveButton("确认并核验 Qwen4",(which,button)->{
+                if(which!=qwen4RecoveryDialog||!controlUiCurrent()||isFinishing()||isDestroyed()
+                    ||profileCatalogueLoading||automaticStartPending())return;
+                try{
+                    qwen4Diagnostic.acknowledgeInterruptionFromOwnerButton((message,blocked)->{
+                        if(controlUiCurrent()){qwen4RecoveryState.setText(message);refresh();}
+                    });
+                }catch(Exception error){qwen4RecoveryState.setText("无法确认Qwen4中断："+HeptaAccessibilityService.message(error));}
+                refresh();
+            }).create();
+        qwen4RecoveryDialog=dialog;
+        dialog.setOnDismissListener(which->{if(which==qwen4RecoveryDialog)qwen4RecoveryDialog=null;});
+        dialog.show();
+    }
+
+    private void runQwen4Probe(){
+        if(!controlUiCurrent()||!hasWindowFocus()||isFinishing()||isDestroyed()||profileCatalogueLoading||automaticStartPending())return;
+        qwen4ProbeOutput.setText("正在本机校验 Qwen4 文件并执行固定文本诊断……");
+        try{
+            qwen4Diagnostic.start(result->runOnUiThread(()->{if(controlUiCurrent()){renderQwen4Probe(result);refresh();}}));
+            refresh();
+        }catch(Exception error){qwen4ProbeOutput.setText("无法启动："+HeptaAccessibilityService.message(error));refresh();}
+    }
+    private void renderQwen4Probe(Qwen4AppModelEngine.Result result){
+        lastShownQwen4ProbeId=result.runId;
+        String raw=result.rawText.length()>4000?result.rawText.substring(0,4000)+"\n（完整输出保存在诊断记录）":result.rawText;
+        qwen4ProbeOutput.setText("Qwen4 诊断："+result.status+"\n直接子进程退出已确认："+result.cleanupKnown+" / "+result.exitCode
+                +"\n运行库调用已返回："+result.bridgeLifecycleCompleted+"\n此实验只输出文字；NPU与投机算法以对应原生日志核验为准。\n"+raw+"\n记录："+result.runDirectory);
     }
 
     private void renderProbe(LocalModelEngine.Result result){
@@ -1198,7 +1531,10 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     @Override public void onSessionChanged(){
         if(!controlUiCurrent())return;
-        recoveryUiFeedback=null;refresh(false);
+        // Session publications also arrive after an unsuccessful cleanup. Keep
+        // this owner's feedback until another explicit attempt or a real idle state.
+        if(!tasks.isRecovering()&&!tasks.hasBackgroundLease()&&!tasks.isBlocked())recoveryUiFeedback=null;
+        refresh(false);
         if(ownerCleanupFeedbackPending&&!tasks.isRecovering()){
             ownerCleanupFeedbackPending=false;revealTaskState();
         }
@@ -1254,8 +1590,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         boolean available=HeptaAccessibilityService.connected()!=null;
         String device,modelName="本地模型",modelState;
         boolean configurationReady=false,visualProfile=false,visualObserve=false;
+        LocalRuntimeConfig readinessConfiguration=null;
         try {
-            LocalRuntimeConfig configuration=engine.configuration();
+            LocalRuntimeConfig configuration=engine.configuration();readinessConfiguration=configuration;
             visualProfile=configuration.profile.visual();visualObserve=configuration.visualObservationOnly;
             device="npu".equals(configuration.compute)?"Hexagon NPU":"Adreno GPU";modelName=configuration.profile.displayName;
             if(visualProfile)device="Hexagon NPU + Adreno GPU视觉";
@@ -1267,26 +1604,55 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         }catch(Exception error) {
             device="运行参数待修正";modelState="本地配置错误："+HeptaAccessibilityService.message(error);
         }
-        modelIdentity.setText("当前模型："+modelName+" · "+device);
-        modelInfo.setText(modelState+" · "+(available?"无障碍已启用":"请启用无障碍"));
-        modelDiagnostics.setText(modelName+" · "+device+" · 无外部模型");
+        boolean automaticPresentation=automaticMode()&&backgroundMode.isChecked();
+        String automaticState=automaticStarts==null?null:automaticStarts.presentation();
+        if(automaticPresentation&&automaticStartPending())
+            modelIdentity.setText(automaticState==null?"本次自动任务模型准备中":automaticState);
+        else modelIdentity.setText((automaticPresentation&&tasks.isRunning()?"本次任务模型："
+                :automaticPresentation?"已保存配置：":"当前模型：")+modelName+" · "+device);
+        String configurationPrefix=automaticPresentation&&!tasks.isRunning()?"已保存配置 "+modelName+" · ":"";
+        modelInfo.setText(configurationPrefix+modelState+" · "+(available?"无障碍已启用":"请启用无障碍"));
+        modelDiagnostics.setText((automaticPresentation&&!tasks.isRunning()?"已保存配置：":"")+modelName+" · "+device+" · 无外部模型");
         LocalProbeApplication modelApp=(LocalProbeApplication)getApplication();
+        if(explicitAgent!=null){
+            runExplicitAgent.setEnabled(explicitAgentUiIdle(false,false)&&explicitSelection!=null);
+            boolean pending=ExplicitAgentSession.hasPending(this);recoverExplicitAgent.setVisibility(pending?View.VISIBLE:View.GONE);
+            recoverExplicitAgent.setEnabled(explicitAgentUiIdle(true,false));explicitAgentState.setText(explicitAgent.message());
+        }
+        if(explicitReadOnly!=null){
+            boolean selectedIdle=!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canUseExplicitReadOnly(false);
+            chooseExplicitApp.setEnabled(selectedIdle);viewExplicitApp.setEnabled(selectedIdle&&explicitSelection!=null);
+            boolean pending=ExplicitReadOnlySession.hasPending(this);
+            recoverExplicitApp.setVisibility(pending?View.VISIBLE:View.GONE);
+            recoverExplicitApp.setEnabled(!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canUseExplicitReadOnly(true));
+            String label=explicitSelection==null?"尚未选择其他应用":explicitSelection.choice.label+" · 工作资料 "+explicitSelection.choice.profile.userId+" · "+explicitSelection.choice.packageName;
+            explicitAppState.setText(label+"\n"+(explicitChoiceFeedback==null?explicitReadOnly.message():explicitChoiceFeedback)
+                    +(pending&&!explicitReadOnly.running()?"\n上一次后台空间尚未确认退出；原记录会保留到清理核验通过。":""));
+        }
         importLocalModel.setEnabled(pendingImportAsset==null&&!profileCatalogueLoading&&modelApp.canImportLocalModel());
+        importStagedModel.setEnabled(pendingImportAsset==null&&!profileCatalogueLoading&&modelApp.canImportLocalModel());
         cancelModelImport.setVisibility(modelImport.isBusy()?View.VISIBLE:View.GONE);
         cancelModelImport.setEnabled(modelImport.isBusy());localModelImportState.setText(modelImport.state());
         chooseLocalModel.setEnabled(!profileCatalogueLoading&&modelApp.canChangeLocalModelSettings(false));
         restoreLocalModel.setEnabled(!profileCatalogueLoading&&modelApp.canChangeLocalModelSettings(true));
-        localModelSettingsState.setText(modelSettings.state()+"\n设置只使用本机文件；不自动回退 CPU。内存门槛不是实测峰值。"
+        String settingsPresentation=modelSettings.state();
+        if(automaticPresentation&&(settingsPresentation.startsWith("已保存本地模型配置。下一次请求使用 ")
+                ||settingsPresentation.startsWith("已恢复上次配置。下一次请求使用 ")))
+            settingsPresentation="上次模型设置记录："+settingsPresentation.replace("下一次请求使用 ","保存配置为 ")
+                    .replace("本次没有运行推理；","该次设置未运行推理；");
+        localModelSettingsState.setText(settingsPresentation+"\n设置只使用本机文件；不自动回退 CPU。内存门槛不是实测峰值。"
                 +(automaticStartDiagnostics==null?"":"\n自动任务准备："+automaticStartDiagnostics));
-        taskState.setText(TaskDisplayText.forStatus(tasks.state()));taskLog.setText(tasks.log());
-        boolean busy=tasks.isRunning()||engine.isBusy()||profileCatalogueLoading||automaticStartPending!=null;
+        taskState.setText(TaskDisplayText.forStatus(automaticState==null?tasks.state():automaticState));taskLog.setText(tasks.log());
+        boolean busy=tasks.isRunning()||engine.isBusy()||profileCatalogueLoading||automaticStartPending()
+                ||explicitReadOnly!=null&&explicitReadOnly.running()||explicitAgent!=null&&explicitAgent.running()||generalApp!=null&&generalApp.running();
         backgroundPermissionState.setText(backgroundPermission.state());
         boolean recoveryAvailable=tasks.canAcknowledgeInterruption();
         BackgroundRecoveryPresentation recovery=BackgroundRecoveryPresentation.from(tasks.isRunning(),tasks.isRecovering(),
                 tasks.hasBackgroundLease(),tasks.isBlocked(),recoveryAvailable,
-                recoveryAvailable?null:tasks.interruptionRecoveryUnavailableReason());
+                recoveryAvailable?null:tasks.interruptionRecoveryUnavailableReason(),tasks.state());
         recoveryCard.setVisibility(recovery.visible?View.VISIBLE:View.GONE);
-        recoveryTitle.setText(recovery.title);recoveryMessage.setText(recoveryUiFeedback==null?recovery.message:recoveryUiFeedback);
+        recoveryTitle.setText(recovery.title);recoveryMessage.setText(recoveryUiFeedback==null||tasks.isRecovering()
+                ?recovery.message:recoveryUiFeedback+"\n"+recovery.message);
         backgroundSummary.setText(recovery.visible?recovery.title:tasks.isRunning()&&backgroundMode.isChecked()?"正在后台执行":
                 tasks.hasBackgroundLease()?"上次后台空间待清理":
                 backgroundMode.isChecked()?(independentProfileDisplay.isChecked()?"将在所选隔离资料应用的独立后台显示中操作":
@@ -1319,14 +1685,34 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         pickBackgroundApps.setText(backgroundError==null
                 ?(backgroundPackages.isEmpty()?"选择后台应用范围":"后台范围："+backgroundPackages.size()+" 个应用（更改）")
                 :"后台应用范围（需重新确认）");
-        startTask.setEnabled(available&&configurationReady&&!busy&&!tasks.isBlocked()&&(!backgroundMode.isChecked()||backgroundError==null)
-                &&(!automaticMode()||(backgroundMode.isChecked()&&backgroundError==null)));
-        stopTask.setEnabled(automaticStartPending!=null||(busy&&!modelSettings.isBusy()&&!modelImport.isBusy()));
+        stopTask.setEnabled(automaticStartPending()||(busy&&!modelSettings.isBusy()&&!modelImport.isBusy()));
         runText.setEnabled(configurationReady&&!visualProfile&&!busy&&!tasks.isBlocked());
+        runMobi048.setEnabled(!busy&&!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canStartMobi048Diagnostic());
+        acknowledgeMobi048.setVisibility(mobi048Diagnostic.isBlocked()?View.VISIBLE:View.GONE);
+        acknowledgeMobi048.setEnabled(!profileCatalogueLoading&&!automaticStartPending()&&mobi048Diagnostic.canAcknowledgeInterruption());
+        mobi048RecoveryState.setText(mobi048Diagnostic.recoveryMessage());
+        mobi048RecoveryState.setVisibility(mobi048Diagnostic.recoveryMessage().isEmpty()?View.GONE:View.VISIBLE);
+        Mobi048AppModelEngine.Result mobi048=mobi048Diagnostic.lastResult();
+        if(mobi048!=null&&!mobi048.runId.equals(lastShownMobi048ProbeId))renderMobi048Probe(mobi048);
+        if(mobi048Diagnostic.isBlocked()){
+            runText.setEnabled(false);runMobi048.setEnabled(false);
+            if(mobi048==null)mobi048ProbeOutput.setText(mobi048Diagnostic.recoveryMessage());
+        }
+        runQwen4.setEnabled(!busy&&!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canStartQwen4Diagnostic());
+        cancelQwen4.setEnabled(qwen4Diagnostic.isBusy()&&!profileCatalogueLoading&&!automaticStartPending());
+        acknowledgeQwen4.setVisibility(qwen4Diagnostic.isBlocked()?View.VISIBLE:View.GONE);
+        acknowledgeQwen4.setEnabled(!profileCatalogueLoading&&!automaticStartPending()&&qwen4Diagnostic.canAcknowledgeInterruption());
+        qwen4RecoveryState.setText(qwen4Diagnostic.recoveryMessage());
+        qwen4RecoveryState.setVisibility(qwen4Diagnostic.recoveryMessage().isEmpty()?View.GONE:View.VISIBLE);
+        Qwen4AppModelEngine.Result qwen4=qwen4Diagnostic.lastResult();
+        if(qwen4!=null&&!qwen4.runId.equals(lastShownQwen4ProbeId))renderQwen4Probe(qwen4);
+        if(qwen4Diagnostic.isBlocked()){
+            runText.setEnabled(false);runMobi048.setEnabled(false);runQwen4.setEnabled(false);
+            if(qwen4==null)qwen4ProbeOutput.setText(qwen4Diagnostic.recoveryMessage());
+        }
         LocalTaskController.TaskResult result=tasks.lastResult();
         if(result!=null){
-            if(!busy&&!tasks.isBlocked()&&!tasks.isRecovering())taskState.setText(TaskDisplayText.forStatus(result.displaySummary));
-            taskResult.setText(TaskDisplayText.forStatus(result.displaySummary));
+            taskResult.setText("上次任务结果："+TaskDisplayText.forStatus(result.displaySummary));
             taskDiagnostics.setText("任务："+result.taskId+"\n步骤："+result.steps
                     +"\n退出状态已确认："+result.cleanupKnown+"\n记录："+result.evidenceDirectory);
         }else{
@@ -1337,17 +1723,100 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         MobiMindModelEngine.Result visual=visualDiagnostic.lastResult();
         if(visual!=null&&!visual.runId.equals(lastShownVisualProbeId))renderVisualProbe(visual);
         if(visualDiagnostic.isBlocked()){
-            startTask.setEnabled(false);runText.setEnabled(false);
+            runText.setEnabled(false);
             if(visual==null)visualProbeOutput.setText(visualDiagnostic.recoveryMessage());
         }
         UiVenusModelEngine.Result venus=uiVenusDiagnostic.lastResult();
         if(venus!=null&&!venus.runId.equals(lastShownUiVenusProbeId))renderUiVenusProbe(venus);
         if(uiVenusDiagnostic.isBlocked()){
-            startTask.setEnabled(false);runText.setEnabled(false);
+            runText.setEnabled(false);
             if(venus==null)uiVenusProbeOutput.setText(uiVenusDiagnostic.recoveryMessage());
         }
-        if(automaticStartFeedback!=null&&!tasks.isRunning()&&!tasks.isBlocked()&&!tasks.isRecovering())
-            taskState.setText(automaticStartFeedback);
+        refreshStartReadiness(available,configurationReady,busy,backgroundError,modelState,recovery,readinessConfiguration);
+        refreshGeneralApp(available,configurationReady,busy,readinessConfiguration);
+    }
+    /** The explanation and Start button consume the same captured gate result. */
+    private void refreshStartReadiness(boolean available,boolean configurationReady,boolean busy,
+            String backgroundError,String modelState,BackgroundRecoveryPresentation recovery,LocalRuntimeConfig runtime){
+        if(generalMode())return;
+        TaskStartReadiness.Inputs value=new TaskStartReadiness.Inputs();
+        value.accessibilityReady=available;value.configurationReady=configurationReady;value.busy=busy;
+        value.taskBlocked=tasks.isBlocked();value.backgroundMode=backgroundMode.isChecked();value.automaticMode=automaticMode();
+        value.backgroundError=backgroundError;value.configurationMessage=modelState;
+        if(configurationReady&&!busy&&!value.automaticMode&&value.backgroundMode&&backgroundError==null
+                &&TaskStartReadiness.checksManualVisualSelection(runtime)){
+            try{
+                String owner=taskInput.getText().toString();
+                BackgroundTaskTarget target=BackgroundTaskTarget.resolveExplicitSelection(owner,selectedBackgroundPackage(),
+                        backgroundPackages,selectedProfileTarget(),NativeOwnerDateClock.forOwner(owner));
+                BackgroundSession.Selection selected=new BackgroundSession.Selection(target,
+                        selectedIndependentProfileDisplay(),selectedIndependentPersonalDisplay());
+                value.manualModelSelection=TaskStartReadiness.manualVisualSelection(runtime,owner,selected);
+            }catch(RuntimeException error){
+                value.manualModelSelection=new TaskStartReadiness.Diagnostic(true,"本次目标",
+                        HeptaAccessibilityService.message(error),
+                        "检查任务内容与后台应用选择，再确认所用模型。",TaskStartReadiness.Target.BACKGROUND_APPS);
+            }
+        }
+        value.recoveryMessage=recovery.visible?recovery.title+"。"+recovery.message:tasks.state();
+        value.activeTask=tasks.isRunning()||automaticStartPending();
+        if(tasks.isRunning()){
+            value.busyMessage="本次任务仍在运行。";value.busyNextStep="等待本次任务结束，或点击「停止」。";value.busyTarget=TaskStartReadiness.Target.STOP;
+        }else if(automaticStartPending()){
+            value.busyMessage="正在准备本次自动任务。";value.busyNextStep="等待准备结束，或点击「停止」取消本次准备。";value.busyTarget=TaskStartReadiness.Target.STOP;
+        }else if(profileCatalogueLoading){
+            value.busyMessage="正在读取可选择的应用与模型。";value.busyNextStep="等待本次读取结束，再选择目标。";value.busyTarget=TaskStartReadiness.Target.NONE;
+        }else if(backgroundPermission.blocksOtherWork()){
+            value.busyMessage=backgroundPermission.state();value.busyNextStep="查看首页的后台权限状态，等待本次核验或退出确认。";value.busyTarget=TaskStartReadiness.Target.PERMISSION;
+        }else if(modelSettings.isBusy()){
+            value.busyMessage="本地模型配置正在处理。";value.busyNextStep="等待配置完成，再开始任务。";value.busyTarget=TaskStartReadiness.Target.MODEL;
+        }else if(modelImport.isBusy()){
+            value.busyMessage="本地模型文件正在导入。";value.busyNextStep="等待导入结束，或使用「取消导入」。";value.busyTarget=TaskStartReadiness.Target.MODEL;
+        }
+        value.backgroundTarget=automaticMode()?(automaticResolution!=null&&automaticResolution.matches.size()>1
+                ?TaskStartReadiness.Target.AUTOMATIC_INSTANCE:TaskStartReadiness.Target.AUTOMATIC_TARGETS):TaskStartReadiness.Target.BACKGROUND_APPS;
+        value.diagnostics=new TaskStartReadiness.Diagnostic[]{
+            new TaskStartReadiness.Diagnostic(mobi048Diagnostic.isBlocked(),"048",mobi048Diagnostic.recoveryMessage(),
+                    acknowledgeMobi048.isEnabled()?"在诊断区点击「确认048诊断中断」，完成现有核验。":"查看048诊断说明；恢复条件尚未满足时继续等待退出确认。",TaskStartReadiness.Target.MOBI048),
+            new TaskStartReadiness.Diagnostic(qwen4Diagnostic.isBlocked(),"Qwen4",qwen4Diagnostic.recoveryMessage(),
+                    acknowledgeQwen4.isEnabled()?"在诊断区点击「确认 Qwen4 诊断中断」，完成现有核验。":"查看 Qwen4 诊断说明；恢复条件尚未满足时继续等待退出确认。",TaskStartReadiness.Target.QWEN4),
+            new TaskStartReadiness.Diagnostic(visualDiagnostic.isBlocked(),"MobiMind",visualDiagnostic.recoveryMessage(),
+                    "查看 MobiMind 诊断记录；原进程退出与清理未确认前不能开始新任务。",TaskStartReadiness.Target.MOBIMIND),
+            new TaskStartReadiness.Diagnostic(uiVenusDiagnostic.isBlocked(),"UI-Venus",uiVenusDiagnostic.recoveryMessage(),
+                    "查看 UI-Venus 诊断记录；原进程退出与清理未确认前不能开始新任务。",TaskStartReadiness.Target.UI_VENUS)};
+        startReadiness=TaskStartReadiness.from(value);
+        startTask.setEnabled(startReadiness.canStart);
+        startReadinessTitle.setText(startReadiness.title());startReadinessMessage.setText(startReadiness.message());
+        showStartReadiness.setVisibility(startReadiness.target==TaskStartReadiness.Target.NONE?View.GONE:View.VISIBLE);
+        String automaticState=automaticStarts==null?null:automaticStarts.presentation();
+        taskState.setText(startReadiness.footer(TaskDisplayText.forStatus(automaticState==null?tasks.state():automaticState),automaticStartFeedback));
+    }
+    /** Scroll/expand this Activity only. Never invoke the target button or a permission action. */
+    private void revealStartReadiness(){
+        if(startReadiness==null||!controlUiCurrent())return;
+        View target;
+        switch(startReadiness.target){
+            case ACCESSIBILITY:target=accessibility;break;
+            case MODEL:target=chooseLocalModel;break;
+            case BACKGROUND_MODE:target=backgroundMode;break;
+            case BACKGROUND_APPS:target=pickBackgroundApps;break;
+            case AUTOMATIC_TARGETS:target=pickAutomaticTargets;break;
+            case AUTOMATIC_INSTANCE:target=pickAutomaticInstance;break;
+            case RECOVERY:target=recoveryCard;break;
+            case PERMISSION:target=backgroundPermissionState;break;
+            case STOP:target=stopTask;break;
+            case MOBI048:diagnostics.setVisibility(View.VISIBLE);target=acknowledgeMobi048;break;
+            case QWEN4:diagnostics.setVisibility(View.VISIBLE);target=acknowledgeQwen4;break;
+            case MOBIMIND:diagnostics.setVisibility(View.VISIBLE);target=visualProbeOutput;break;
+            case UI_VENUS:diagnostics.setVisibility(View.VISIBLE);target=uiVenusProbeOutput;break;
+            case DIAGNOSTICS:diagnostics.setVisibility(View.VISIBLE);target=diagnostics;break;
+            default:return;
+        }
+        target.post(() -> {
+            if(accessibilityUiStarted&&hasWindowFocus()&&!isFinishing()&&!isDestroyed())
+                target.requestRectangleOnScreen(new android.graphics.Rect(0,0,target.getWidth(),
+                        Math.max(1,Math.min(target.getHeight(),dp(300)))),false);
+        });
     }
     private void recordUiVenusTrigger(String nonce,String requestId,boolean accepted,boolean consumed,String error){
         AtomicFile file=new AtomicFile(new File(getFilesDir(),"ui-venus-probe-trigger-result.json"));FileOutputStream out=null;
@@ -1389,6 +1858,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         }catch(Exception ignored){if(out!=null)file.failWrite(out);}
     }
     @Override protected void onStart(){super.onStart();if(!controlUiCurrent())return;if(tasks!=null)tasks.bind(this);if(backgroundPermission!=null)backgroundPermission.bind(this);if(modelSettings!=null)modelSettings.bind(this);if(modelImport!=null)modelImport.bind(this);
+        if(explicitAgent!=null)explicitAgent.addListener(this);
+        if(generalApp!=null)generalApp.addListener(this);
         accessibilityUiStarted=true;HeptaAccessibilityService.addConnectionListener(accessibilityConnectionChanged);
         if(profilePermissionService!=null)profilePermissionService.permissionUi().bind(profilePermissionChanged);
         refreshProfilePermission();
@@ -1397,13 +1868,16 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     @Override public void onWindowFocusChanged(boolean focused){
         super.onWindowFocusChanged(focused);
         if(!controlUiCurrent())return;
-        if(!focused&&automaticStartPending!=null){invalidateAutomaticStart();automaticStartFeedback="已离开当前任务界面，自动开始已取消。";}
         if(!focused&&profilePermissionService!=null)profilePermissionService.permissionUi().ownerVisibility(this,null,false);
-        if(focused&&accessibilityUiStarted)refreshProfilePermission();
+        if(focused&&accessibilityUiStarted){refreshProfilePermission();refreshGeneralConfirmation();}
     }
-    @Override protected void onStop(){automaticInputChanged();detachControlUi();super.onStop();}
-    @Override protected void onDestroy(){automaticInputChanged();detachControlUi();super.onDestroy();}
-    private void detachControlUi(){accessibilityUiStarted=false;HeptaAccessibilityService.removeConnectionListener(accessibilityConnectionChanged);
+    @Override protected void onStop(){automaticUiDetached();detachControlUi();super.onStop();}
+    @Override protected void onDestroy(){automaticUiDetached();detachControlUi();super.onDestroy();}
+    private void detachControlUi(){
+        generalChoiceEpoch++;
+        if(generalApp!=null)generalApp.removeListener(this);
+        if(generalConfirmationDialog!=null){generalConfirmationDialog.dismiss();generalConfirmationDialog=null;shownGeneralConfirmation=null;}
+        if(explicitAgent!=null)explicitAgent.removeListener(this);accessibilityUiStarted=false;HeptaAccessibilityService.removeConnectionListener(accessibilityConnectionChanged);
         if(profilePermissionService!=null){
             profilePermissionService.permissionUi().ownerVisibility(this,null,false);
             profilePermissionService.permissionUi().unbind(profilePermissionChanged);

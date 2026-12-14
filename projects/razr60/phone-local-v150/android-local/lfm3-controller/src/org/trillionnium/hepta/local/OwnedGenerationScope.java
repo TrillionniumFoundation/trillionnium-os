@@ -53,6 +53,19 @@ final class OwnedGenerationScope {
                 Long.toString(expected.appStart),expected.boot};
         for(int i=0;i<values.length;i++)env.put(WorkerGenerationProof.ENVIRONMENT[i],values[i]);
     }
+    /** New explicit user-recovery observation; never resets the failed finisher.
+     * The copied immutable scope still requires the original live App parent,
+     * early identity, exact exited Process, full census and pidfd-bound cleanup.
+     */
+    private OwnedGenerationScope(OwnedGenerationScope original){
+        expected=original.expected;files=original.files;directory=original.directory;
+        runner=original.runner;nativeDirectory=original.nativeDirectory;identityFile=original.identityFile;
+    }
+    Cleanup finishRetainedRecovery(boolean directExitObserved,long submitted,long deadline)throws IOException{
+        Mobi047LateRecovery.window(submitted,deadline,System.nanoTime());
+        WorkerGenerationProof.need(directExitObserved,"retained direct Process exit remains unknown");
+        return new OwnedGenerationScope(this).finish(true,submitted,deadline);
+    }
     synchronized Cleanup finish(boolean directExitObserved,long finisherSubmitted,long finisherDeadline){
         if(sealed!=null)return sealed;
         JSONObject audit=new JSONObject(),nativeAudit=null;
@@ -160,3 +173,4 @@ final class OwnedGenerationScope {
         try{value.put(key,field==null?JSONObject.NULL:field);}catch(Exception impossible){throw new IllegalStateException(impossible);}
     }
 }
+

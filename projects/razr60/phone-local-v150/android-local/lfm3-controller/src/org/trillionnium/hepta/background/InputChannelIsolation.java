@@ -101,8 +101,21 @@ final class InputChannelIsolation {
         final Flags flags;
         final String sha256;
         final int regionRects;
+        // Only the boot WindowInfosListener adapter may supply this ordering fact.
+        // The legacy constructor deliberately keeps unknown-order censuses strict.
+        final boolean frameworkCallbackReverseZ;
+        static final String FRAMEWORK_ORDER_SOURCE=
+                "android16_boot_WindowInfosListener_callback_reverse_z_topmost_first";
         Census(long ordinal,long received,long completed,List<WindowFacts> windows,
                 List<DisplayFacts> displays,Flags flags)throws Refusal{
+            this(ordinal,received,completed,windows,displays,flags,false);
+        }
+        static Census fromFrameworkCallback(long ordinal,long received,long completed,
+                List<WindowFacts> windows,List<DisplayFacts> displays,Flags flags)throws Refusal{
+            return new Census(ordinal,received,completed,windows,displays,flags,true);
+        }
+        private Census(long ordinal,long received,long completed,List<WindowFacts> windows,
+                List<DisplayFacts> displays,Flags flags,boolean frameworkCallbackReverseZ)throws Refusal{
             need(ordinal>0&&received>=0&&completed>=received,"INPUT_CALLBACK_CLOCK_INVALID");
             need(windows!=null&&!windows.isEmpty()&&windows.size()<=MAX_WINDOWS
                     &&displays!=null&&!displays.isEmpty()&&displays.size()<=MAX_DISPLAYS&&flags!=null,
@@ -129,12 +142,16 @@ final class InputChannelIsolation {
             this.windows=Collections.unmodifiableList(new ArrayList<WindowFacts>(windows));
             this.displays=Collections.unmodifiableList(new ArrayList<DisplayFacts>(displays));
             unresolvedPhysicalDisplayIds=Collections.unmodifiableList(unresolved);
-            this.flags=flags;regionRects=count;sha256=hashFacts();
+            this.flags=flags;regionRects=count;this.frameworkCallbackReverseZ=frameworkCallbackReverseZ;
+            sha256=hashFacts();
         }
-        private String hashFacts()throws Refusal{
+        private byte[] canonicalFacts()throws Refusal{
             try{
                 ByteArrayOutputStream bytes=new ByteArrayOutputStream();DataOutputStream out=new DataOutputStream(bytes);
-                out.writeUTF("hepta.raw-window-infos-census.v1");out.writeLong(ordinal);
+                out.writeUTF(frameworkCallbackReverseZ
+                        ?"hepta.raw-window-infos-census.v2":"hepta.raw-window-infos-census.v1");
+                if(frameworkCallbackReverseZ)out.writeUTF(FRAMEWORK_ORDER_SOURCE);
+                out.writeLong(ordinal);
                 out.writeLong(receivedElapsedMs);out.writeLong(completedElapsedMs);
                 out.writeInt(flags.values.size());for(Map.Entry<String,Integer> e:flags.values.entrySet()){out.writeUTF(e.getKey());out.writeInt(e.getValue());}
                 out.writeInt(displays.size());for(DisplayFacts d:displays){out.writeInt(d.id);out.writeInt(d.width);out.writeInt(d.height);write(out,d.transform);}
@@ -147,10 +164,110 @@ final class InputChannelIsolation {
                     write(out,w.transform);out.writeInt(Float.floatToIntBits(w.alpha));
                 }
                 out.flush();need(bytes.size()<=1048576,"INPUT_CENSUS_BYTE_LIMIT");
-                byte[] digest=MessageDigest.getInstance("SHA-256").digest(bytes.toByteArray());
-                StringBuilder s=new StringBuilder(64);for(byte b:digest)s.append(String.format(java.util.Locale.ROOT,"%02x",b&255));return s.toString();
+                return bytes.toByteArray();
             }catch(Refusal e){throw e;}catch(Exception e){throw new Refusal("INPUT_CENSUS_HASH_FAILED");}
         }
+        private String hashFacts()throws Refusal{
+            try{return sha(canonicalFacts());}
+            catch(Refusal e){throw e;}catch(Exception e){throw new Refusal("INPUT_CENSUS_HASH_FAILED");}
+        }
+    }
+
+    /** Lossless diagnostic of the same already-copied census after a refusal.
+     * It cannot refresh a sample, resolve a token, or grant input authority.
+     * The binary payload is exactly the original hashFacts input, not a second
+     * framework read. Integer token IDs express local object identity only. */
+    static final int REFUSAL_CENSUS_BASE64_LIMIT=16384;
+    static Map<String,Object> refusalEvidence(Census c,Expected e,String refusal,String stage,
+            long checked,long deadline){
+        Map<String,Object> out=new LinkedHashMap<String,Object>();
+        out.put("schema","hepta.input-channel-refusal-census.v1");
+        out.put("diagnostic_only",true);out.put("grants_dispatch",false);
+        out.put("serialized_tokens_grant_authority",false);out.put("additional_framework_reads",0);
+        out.put("input_attempts_added",0);out.put("currentness_refreshed",false);
+        out.put("source","same_immutable_WindowInfosListener_Census_used_by_failed_comparison");
+        out.put("refusal_code",refusal);out.put("comparison_stage",stage);
+        out.put("comparison_elapsed_ms",checked);out.put("original_dispatch_deadline_elapsed_ms",deadline);
+        out.put("complete",false);out.put("status","UNAVAILABLE");
+        out.put("payload_encoding",c!=null&&c.frameworkCallbackReverseZ
+                ?"base64_gzip_of_hepta.raw-window-infos-census.v2_DataOutputStream"
+                :"base64_gzip_of_hepta.raw-window-infos-census.v1_DataOutputStream");
+        out.put("base64_limit_bytes",REFUSAL_CENSUS_BASE64_LIMIT);
+        out.put("window_order",c!=null&&c.frameworkCallbackReverseZ
+                ?Census.FRAMEWORK_ORDER_SOURCE:"original_callback_array_order_not_a_z_order_or_layer_claim");
+        out.put("framework_callback_order_provenance",c!=null&&c.frameworkCallbackReverseZ);
+        out.put("window_layer","unknown_not_copied_by_framework_adapter");
+        out.put("window_name","unknown_not_copied_by_framework_adapter");
+        out.put("layout_type_source","actual_InputWindowHandle.layoutParamsType");
+        out.put("token_id_semantics","0=null;positive=first_occurrence_identity_across_input_and_window_tokens;-1=expected_token_absent");
+        try{
+            if(c==null||e==null||checked<0||deadline<=0){
+                out.put("unavailable_reason","COMPARISON_SNAPSHOT_UNAVAILABLE");return Collections.unmodifiableMap(out);
+            }
+            out.put("census_sha256",c.sha256);out.put("callback_ordinal",c.ordinal);
+            out.put("callback_received_elapsed_ms",c.receivedElapsedMs);
+            out.put("facts_copy_completed_elapsed_ms",c.completedElapsedMs);
+            out.put("window_count",c.windows.size());out.put("display_count",c.displays.size());
+            out.put("region_rectangle_count",c.regionRects);
+            Map<String,Object> expected=new LinkedHashMap<String,Object>();
+            expected.put("display_id",e.displayId);expected.put("full_uid",e.fullUid);
+            expected.put("profile_user_id",e.userId);expected.put("accessibility_namespace_user_id",e.namespaceUserId);
+            expected.put("accessibility_window_id",e.windowId);expected.put("task_id",e.taskId);
+            expected.put("package",e.packageName);expected.put("width",e.width);
+            expected.put("height",e.height);expected.put("rotation",e.rotation);
+            IdentityHashMap<Object,Integer> ids=new IdentityHashMap<Object,Integer>();
+            int matches=0,owned=0,touchable=0,foreignTouchable=0,differentTokenTouchable=0;
+            for(WindowFacts w:c.windows){
+                tokenId(ids,w.inputToken);tokenId(ids,w.windowToken);
+                if(w.windowToken==e.axWindowToken)matches++;
+                if(w.displayId!=e.displayId)continue;
+                owned++;
+                if(w.inputToken!=null&&!c.flags.has(w.inputConfig,"NOT_VISIBLE")
+                        &&!c.flags.has(w.inputConfig,"NOT_TOUCHABLE")){
+                    touchable++;
+                    if(w.uid!=e.fullUid||!e.packageName.equals(w.packageName))foreignTouchable++;
+                    else if(w.windowToken!=e.axWindowToken)differentTokenTouchable++;
+                }
+            }
+            Integer id=ids.get(e.axWindowToken);
+            expected.put("window_token_equivalence_id",id==null?-1:id.intValue());
+            out.put("expected",Collections.unmodifiableMap(expected));
+            out.put("actual_target_window_token_match_count",matches);
+            out.put("owned_display_window_count",owned);out.put("owned_display_touchable_channel_rows",touchable);
+            out.put("owned_display_foreign_touchable_channel_rows",foreignTouchable);
+            out.put("owned_display_same_owner_different_token_touchable_rows",differentTokenTouchable);
+            byte[] raw=c.canonicalFacts();
+            out.put("canonical_bytes",raw.length);
+            if(!c.sha256.equals(sha(raw))){
+                out.put("unavailable_reason","COPIED_CENSUS_HASH_MISMATCH");return Collections.unmodifiableMap(out);
+            }
+            ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+            try(java.util.zip.GZIPOutputStream zip=new java.util.zip.GZIPOutputStream(bytes)){zip.write(raw);}
+            byte[] compressed=bytes.toByteArray();
+            out.put("gzip_bytes",compressed.length);out.put("gzip_sha256",sha(compressed));
+            long encodedLength=4L*((compressed.length+2L)/3L);
+            if(encodedLength>REFUSAL_CENSUS_BASE64_LIMIT){
+                out.put("unavailable_reason","COMPLETE_CENSUS_EXCEEDS_DIAGNOSTIC_BUDGET");
+                return Collections.unmodifiableMap(out);
+            }
+            String encoded=java.util.Base64.getEncoder().encodeToString(compressed);
+            out.put("canonical_census_gzip_base64",encoded);
+            out.put("omitted_window_count",0);out.put("omitted_display_count",0);
+            out.put("omitted_region_rectangle_count",0);
+            out.put("complete",true);out.put("status","COMPLETE");
+        }catch(Throwable unavailable){
+            out.remove("canonical_census_gzip_base64");
+            out.put("complete",false);out.put("status","UNAVAILABLE");
+            out.put("unavailable_reason","DIAGNOSTIC_SERIALIZATION_FAILED");
+            out.put("failure_class",unavailable.getClass().getName());
+        }
+        return Collections.unmodifiableMap(out);
+    }
+    private static String sha(byte[] value)throws Exception{
+        byte[] digest=MessageDigest.getInstance("SHA-256").digest(value);
+        StringBuilder s=new StringBuilder(64);
+        for(byte b:digest)s.append(String.format(java.util.Locale.ROOT,"%02x",b&255));
+        return s.toString();
     }
 
     static final class Expected {
@@ -174,11 +291,14 @@ final class InputChannelIsolation {
         final WindowFacts target;
         final Expected expected;
         final long checkedElapsedMs;
-        final int ownedWindows,ownedChannels,foreignDisplayWindows;
+        final int ownedWindows,ownedChannels,foreignDisplayWindows,lowerSameProcessBaseWindows;
         private final double[] logicalFrame;
         Match(Census c,WindowFacts w,Expected e,long now,int owned,int channels,int foreign,double[] frame){
+            this(c,w,e,now,owned,channels,foreign,frame,0);
+        }
+        Match(Census c,WindowFacts w,Expected e,long now,int owned,int channels,int foreign,double[] frame,int lower){
             census=c;target=w;expected=e;checkedElapsedMs=now;ownedWindows=owned;ownedChannels=channels;
-            foreignDisplayWindows=foreign;logicalFrame=frame.clone();
+            foreignDisplayWindows=foreign;logicalFrame=frame.clone();lowerSameProcessBaseWindows=lower;
         }
         Map<String,Object> evidence(){
             Map<String,Object> v=new LinkedHashMap<String,Object>();
@@ -217,6 +337,10 @@ final class InputChannelIsolation {
             v.put("unresolved_physical_window_count",unresolvedWindows);
             v.put("omitted_window_count",0);v.put("owned_display_window_count",ownedWindows);
             v.put("owned_display_channel_count",ownedChannels);v.put("other_display_window_count",foreignDisplayWindows);
+            v.put("framework_callback_order_provenance",census.frameworkCallbackReverseZ);
+            v.put("window_order",census.frameworkCallbackReverseZ?Census.FRAMEWORK_ORDER_SOURCE:"unknown");
+            v.put("lower_same_process_base_application_windows",lowerSameProcessBaseWindows);
+            v.put("lower_windows_excluded_for_calendar_point",lowerSameProcessBaseWindows>0);
             v.put("target_profile_user_id",expected.userId);v.put("accessibility_namespace_user_id",expected.namespaceUserId);
             v.put("full_uid",expected.fullUid);v.put("package",expected.packageName);v.put("display_id",expected.displayId);
             v.put("accessibility_window_id",expected.windowId);v.put("observed_task_id",expected.taskId);
@@ -235,11 +359,26 @@ final class InputChannelIsolation {
     }
 
     static Match inspect(Census c,Expected e,long now,long deadline)throws Refusal{
+        // Read-only/general channel inspection keeps the original unique-recipient rule.
+        return inspect(c,e,now,deadline,false);
+    }
+
+    static Match inspectCalendar(Census c,Expected e,BrokerProtocol.CalendarDate date,
+            long now,long deadline)throws Refusal{
+        // A point-bound result is never exposed before the target's actual touchable
+        // region and date/image geometry have both passed. This creates no input permit.
+        Match match=inspect(c,e,now,deadline,true);
+        calendarPoint(match,date,now,deadline);
+        return match;
+    }
+
+    private static Match inspect(Census c,Expected e,long now,long deadline,
+            boolean calendarPointBound)throws Refusal{
         need(c!=null&&e!=null&&deadline>0&&now>=c.completedElapsedMs&&now<deadline
                 &&now-c.receivedElapsedMs<=MAX_CALLBACK_AGE_MS,"INPUT_CENSUS_STALE");
         DisplayFacts display=null;for(DisplayFacts d:c.displays)if(d.id==e.displayId)display=d;
         need(display!=null&&display.width==e.width&&display.height==e.height,"INPUT_DISPLAY_GEOMETRY_MISMATCH");
-        WindowFacts target=null;int matches=0,owned=0,foreign=0;
+        WindowFacts target=null,firstTouchable=null;int matches=0,owned=0,foreign=0,lower=0;
         IdentityHashMap<Object,Integer> ownedInputs=new IdentityHashMap<Object,Integer>();
         IdentityHashMap<Object,Integer> ownedWindows=new IdentityHashMap<Object,Integer>();
         for(WindowFacts w:c.windows){
@@ -248,9 +387,24 @@ final class InputChannelIsolation {
                 if(w.inputToken!=null)ownedInputs.put(w.inputToken,ownedInputs.containsKey(w.inputToken)?ownedInputs.get(w.inputToken)+1:1);
                 if(w.windowToken!=null)ownedWindows.put(w.windowToken,ownedWindows.containsKey(w.windowToken)?ownedWindows.get(w.windowToken)+1:1);
                 need(!c.flags.has(w.inputConfig,"CLONE")&&!c.flags.has(w.inputConfig,"SPY"),"INPUT_OWNED_SPY_OR_CLONE");
-                if(w.inputToken!=null&&!c.flags.has(w.inputConfig,"NOT_VISIBLE")&&!c.flags.has(w.inputConfig,"NOT_TOUCHABLE")){
+                boolean visibleTouchable=!c.flags.has(w.inputConfig,"NOT_VISIBLE")
+                        &&!c.flags.has(w.inputConfig,"NOT_TOUCHABLE");
+                // Even an inputless visible row before the target leaves uncertain
+                // routing/occlusion. It cannot authorize the lower-window exception.
+                if(visibleTouchable&&firstTouchable==null)firstTouchable=w;
+                if(w.inputToken!=null&&visibleTouchable){
                     need(w.uid==e.fullUid&&e.packageName.equals(w.packageName),"INPUT_FOREIGN_TOUCH_RECIPIENT");
-                    need(w.windowToken==e.axWindowToken,"INPUT_ADDITIONAL_OWNED_TOUCH_RECIPIENT");
+                    if(w.windowToken!=e.axWindowToken){
+                        // Android16 dispatch searches the real callback order from front to
+                        // back. Only a plain same-process base application window BELOW
+                        // the bound target may remain visible without receiving its DOWN.
+                        // The later calendarPoint check still must hit the target region.
+                        need(calendarPointBound&&c.frameworkCallbackReverseZ
+                                &&firstTouchable.windowToken==e.axWindowToken,
+                                "INPUT_ADDITIONAL_OWNED_TOUCH_RECIPIENT");
+                        requireOrdinaryLowerWindow(w,firstTouchable,e,display);
+                        lower++;
+                    }
                 }
             }else foreign++;
             if(w.windowToken==e.axWindowToken){matches++;target=w;}
@@ -261,9 +415,14 @@ final class InputChannelIsolation {
         need(target.inputToken!=target.windowToken,"INPUT_TOKEN_NAMESPACES_COLLIDE");
         for(Integer n:ownedInputs.values())need(n.intValue()==1,"INPUT_OWNED_CHANNEL_AMBIGUOUS");
         for(Integer n:ownedWindows.values())need(n.intValue()==1,"INPUT_OWNED_WINDOW_AMBIGUOUS");
+        if(lower>0)for(Object input:ownedInputs.keySet())
+            need(!ownedWindows.containsKey(input),"INPUT_TOKEN_NAMESPACES_COLLIDE");
         for(WindowFacts w:c.windows)if(w.displayId!=e.displayId){
             need(w.inputToken==null||!ownedInputs.containsKey(w.inputToken),"INPUT_CHANNEL_CROSS_DISPLAY_ALIAS");
             need(w.windowToken==null||!ownedWindows.containsKey(w.windowToken),"INPUT_WINDOW_CROSS_DISPLAY_ALIAS");
+            if(lower>0)need((w.inputToken==null||!ownedWindows.containsKey(w.inputToken))
+                    &&(w.windowToken==null||!ownedInputs.containsKey(w.windowToken)),
+                    "INPUT_CROSS_DISPLAY_TOKEN_NAMESPACE_ALIAS");
         }
         for(String name:new String[]{"NO_INPUT_CHANNEL","NOT_VISIBLE","NOT_TOUCHABLE","SPY","CLONE",
                 "DUPLICATE_TOUCH_TO_WALLPAPER","IS_WALLPAPER","SLIPPERY"})
@@ -273,7 +432,24 @@ final class InputChannelIsolation {
         double[] logical=mapRect(display.transform,target.frame);
         need(logical[0]>=0&&logical[1]>=0&&logical[2]<=e.width&&logical[3]<=e.height
                 &&logical[0]<logical[2]&&logical[1]<logical[3],"INPUT_TARGET_OUTSIDE_OWNED_DISPLAY");
-        return new Match(c,target,e,now,owned,ownedInputs.size(),foreign,logical);
+        return new Match(c,target,e,now,owned,ownedInputs.size(),foreign,logical,lower);
+    }
+
+    private static void requireOrdinaryLowerWindow(WindowFacts lower,WindowFacts top,
+            Expected e,DisplayFacts display)throws Refusal{
+        // TYPE_BASE_APPLICATION is the Android public value 1. No dialogs, overlays,
+        // observers, vendor input flags, other processes or missing tokens enter this case.
+        need(top.layoutType==1&&lower.layoutType==1&&top.inputConfig==0&&lower.inputConfig==0
+                &&top.pid>0&&lower.pid==top.pid&&lower.uid==top.uid
+                &&lower.packageName.equals(top.packageName)&&lower.windowToken!=null
+                &&lower.inputToken!=null&&lower.inputToken!=lower.windowToken,
+                "INPUT_ADDITIONAL_OWNED_TOUCH_RECIPIENT");
+        need(lower.alpha>0&&positive(lower.frame)&&lower.region.length>0,
+                "INPUT_ADDITIONAL_OWNED_TOUCH_RECIPIENT");
+        rectilinear(display.transform);rectilinear(lower.transform);
+        double[] logical=mapRect(display.transform,lower.frame);
+        need(logical[0]>=0&&logical[1]>=0&&logical[2]<=e.width&&logical[3]<=e.height
+                &&logical[0]<logical[2]&&logical[1]<logical[3],"INPUT_LOWER_WINDOW_OUTSIDE_OWNED_DISPLAY");
     }
 
     /**

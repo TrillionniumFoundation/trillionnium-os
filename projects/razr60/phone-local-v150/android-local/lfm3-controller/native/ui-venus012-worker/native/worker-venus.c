@@ -3,7 +3,7 @@
 /* One invocation, at most one generate(). This is NOT a production receipt
  * server. A separate supervisor must observe waitpid/pidfd and own cancellation
  * ordering. SIGTERM during SDK init/prefill can still require external SIGKILL.
- * Build only against the vendored GenieX v0.12.0 C ABI. */
+ * Build only against the vendored GenieX v0.13.0 C ABI. */
 #include "geniex.h"
 #include <errno.h>
 #include <fcntl.h>
@@ -27,7 +27,7 @@
 #define IMAGE_LIMIT (8u * 1024u * 1024u)
 #define OUTPUT_LIMIT (1024u * 1024u)
 #define STOP_LIMIT 127u
-#define SDK_PIN "cbc93b313d6524b056d67975b8cc9f1f9977727b"
+#define SDK_PIN "4049bea75d67e4e4c5b376baba7da3c4f5990c53"
 #define MODEL_POWER_MODE GENIEX_POWER_MODE_SUSTAINED_HIGH_PERFORMANCE
 
 #include "sha256-dispatch.h"
@@ -240,6 +240,7 @@ static bool output_metadata(Destination *dest,const Options *o,const Input input
     bool output_utf8,bool output_truncated,const char *raw_source,bool unchanged,bool complete,const char *outcome,int exit_status,const char *prompt_sha) {
     FILE *f=fdopen(dup(dest->fd),"w");if(!f)return false;
     fputs("{\"schema\":\"hepta.ui-venus-vlm-once.result.v1\",\"production_receipt\":false,\"native_action_authorized\":false,\"process_exit_observed\":false,",f);
+    hepta_write_hexagon_engine_contract(f);
     venus_write_contract(f,o,profile,generated);
     hepta_write_phase_timing(f);
     fputs("\"request_id\":",f);json_string(f,o->id);fputs(",\"sdk_source_commit\":\"" SDK_PIN "\",\"sdk_version\":",f);json_string(f,version);
@@ -318,7 +319,7 @@ int main(int argc,char **argv) {
     bool raw_utf8=true,raw_truncated=false,sdk_output_present=false,unchanged=true;
     if(sdk_version){size_t size=strnlen(sdk_version,sizeof(version_copy));
         if(size<sizeof(version_copy)&&utf8((const unsigned char*)sdk_version,size)){memcpy(version_copy,sdk_version,size);version=version_copy;}}
-    if(!version||(strcmp(version,"v0.12.0")&&strcmp(version,"0.12.0"))){error="runtime_version_differs_from_pinned_abi";goto sdk_cleanup;}
+    if(!version||(strcmp(version,"v0.13.0")&&strcmp(version,"0.13.0"))){error="runtime_version_differs_from_pinned_abi";goto sdk_cleanup;}
     if(!venus_first_frame(inputs)){error="official_first_frame_inputs_differ";goto sdk_cleanup;}
     hepta_timing_begin(HEPTA_TIMED_HASH);
     bool weights_ok=venus_verify_weights(&o);

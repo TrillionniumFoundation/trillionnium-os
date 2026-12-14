@@ -12,6 +12,8 @@
 #include <sys/syscall.h>
 #include <linux/fs.h>
 #include "parent-death-guard.h"
+#include "geniex013-selected.h"
+#include "geniex013-bootstrap.h"
 static void *probe_plugin_handle;
 static int probe_bootstrap(void) {
     const char *dir = getenv("HEPTA_LOCAL_NATIVE_LIB_DIR");
@@ -32,6 +34,7 @@ static int probe_bootstrap(void) {
     // The plugin constructor registers GGML backends immediately and rewrites
     // ADSP_LIBRARY_PATH from GENIEX_PLUGIN_PATH. Set it before create_plugin.
     if (setenv("GENIEX_PLUGIN_PATH", dir, 1) != 0) return 78;
+    if (hepta_geniex013_configure_hexagon() != 0) return 78;
     probe_plugin_handle = dlopen(plugin, RTLD_NOW | RTLD_GLOBAL);
     if (!probe_plugin_handle) { fprintf(stderr,"HEPTA_APPUID_BOOTSTRAP dlopen: %s\n",dlerror()); return 78; }
     geniex_plugin_id_func id = (geniex_plugin_id_func)dlsym(probe_plugin_handle, "plugin_id");
@@ -67,7 +70,7 @@ int main(int argc,char **argv){
     fprintf(stderr,"HEPTA_UI_VENUS_APP parent=%ld uid=%lu euid=%lu pid=%ld private_scope=verified\n",
             (long)getppid(),(unsigned long)getuid(),(unsigned long)geteuid(),(long)getpid());
     const char *version=geniex_version();
-    if(!version||(strcmp(version,"0.12.0")&&strcmp(version,"v0.12.0")))return 78;
+    if(!version||(strcmp(version,"0.13.0")&&strcmp(version,"v0.13.0")))return 78;
     int rc=probe_bootstrap();
     if(rc)return rc;
     entry.same_directory_bootstrap_verified=true;

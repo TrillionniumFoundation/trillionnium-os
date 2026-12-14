@@ -13,6 +13,7 @@ public final class ActionExecutionState {
     public final int windowId,displayId;
     public final long queuedElapsed,deadlineElapsed;
     private final Clock clock;
+    private final String originalOcrCandidateId;
     private final List<Map<String,Object>> phases=new ArrayList<Map<String,Object>>();
     private boolean retired,drained,effectEntered,effectReturned,phasesTruncated,published,publicationAllowed;
     private Boolean apiAccepted;
@@ -21,14 +22,26 @@ public final class ActionExecutionState {
 
     public ActionExecutionState(String operation,String task,String run,String observation,String authorization,
             int window,int display,String generation,long queued,long deadline,Clock clock){
-        require(id(operation)&&id(task)&&id(run)&&id(observation),"action identity required");
+        this(operation,task,run,observation,authorization,window,display,generation,queued,deadline,clock,null);
+    }
+    /** Source metadata only. The original action slot/effect/publication rules are unchanged. */
+    static ActionExecutionState forOriginalOcr(String operation,String task,String candidate,String observation,String authorization,
+            int window,int display,String generation,long queued,long deadline,Clock clock){
+        require(id(candidate),"original OCR candidate identity required");
+        return new ActionExecutionState(operation,task,null,observation,authorization,window,display,generation,
+                queued,deadline,clock,candidate);
+    }
+    private ActionExecutionState(String operation,String task,String run,String observation,String authorization,
+            int window,int display,String generation,long queued,long deadline,Clock clock,String originalOcrCandidate){
+        require(id(operation)&&id(task)&&id(observation)
+                &&(originalOcrCandidate==null?id(run):run==null&&id(originalOcrCandidate)),"action identity required");
         require(authorization!=null&&authorization.matches("[0-9a-f]{64}"),"action authorization hash required");
         require(window>=0&&display>=0&&queued>=0&&deadline>0&&clock!=null,"action clock/window/display required");
         require((display==0&&generation==null)||(display>0&&generation!=null
                 &&generation.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")),
                 "action display generation required");
         long now=clock.elapsedRealtime();require(now>=queued,"action clock precedes queue sample");
-        operationId=operation;taskId=task;modelRunId=run;observationId=observation;
+        operationId=operation;taskId=task;modelRunId=run;observationId=observation;originalOcrCandidateId=originalOcrCandidate;
         authorizationSha256=authorization;windowId=window;displayId=display;backgroundGeneration=generation;
         queuedElapsed=queued;deadlineElapsed=deadline;this.clock=clock;lastClockElapsed=now;
         append("queued",queued);
@@ -37,7 +50,7 @@ public final class ActionExecutionState {
     private static void require(boolean value,String message){if(!value)throw new IllegalStateException(message);}
     private static void requirePhase(String phase){
         require(java.util.Arrays.asList("queued","snapshot_cloned","worker_started","scope_read","graph_read",
-                "node_refresh","attempt_journal","effect_entered","effect_returned","readback","settle",
+                "node_refresh","native_final_census_deferred","attempt_journal","effect_entered","effect_returned","readback","settle",
                 "retired","worker_drained","callback_published").contains(phase),"fixed action phase required");
     }
     private static void requireReason(String reason){
@@ -132,7 +145,10 @@ public final class ActionExecutionState {
     }
     private Map<String,Object> identity(){
         Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("operation_id",operationId);out.put("task_id",taskId);
-        out.put("model_run_id",modelRunId);out.put("observation_id",observationId);out.put("authorization_sha256",authorizationSha256);
+        out.put("model_run_id",modelRunId);
+        if(originalOcrCandidateId!=null){out.put("candidate_id",originalOcrCandidateId);
+            out.put("source_kind","original_local_ocr");out.put("model_issued",false);}
+        out.put("observation_id",observationId);out.put("authorization_sha256",authorizationSha256);
         out.put("window_id",windowId);out.put("display_id",displayId);out.put("background_generation",backgroundGeneration);return out;
     }
 

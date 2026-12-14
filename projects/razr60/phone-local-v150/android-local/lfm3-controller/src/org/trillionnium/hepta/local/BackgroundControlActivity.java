@@ -40,6 +40,14 @@ public final class BackgroundControlActivity extends MainActivity {
         try{if(entry==null)return false;entry.requireSame(observe());return true;}
         catch(Exception unavailable){return false;}
     }
+    org.trillionnium.hepta.background.PublicPermissionControllerUi.Locator permissionControllerLocator(String ownerSha256)throws Exception{
+        if(entry==null||android.os.Looper.myLooper()!=android.os.Looper.getMainLooper())
+            throw new IllegalStateException("CONTROLLER_UI_MAIN_THREAD_REQUIRED");
+        BackgroundControlEntry current=observe();entry.requireSame(current);
+        return org.trillionnium.hepta.background.PublicPermissionControllerUi.fromBackgroundControlButton(
+                android.os.Process.myUid(),android.os.Process.myPid(),current.task,current.display,
+                android.os.SystemClock.elapsedRealtime(),ownerSha256,current.hostUnique,current.name,current.generation);
+    }
     @Override protected boolean acceptControllerIntent(Intent intent){return false;}
     @Override protected void onSaveInstanceState(Bundle state){
         super.onSaveInstanceState(state);if(entry!=null)state.putString(SAVED,entry.savedIdentity());

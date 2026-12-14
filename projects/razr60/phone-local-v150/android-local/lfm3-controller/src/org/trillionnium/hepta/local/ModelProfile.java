@@ -2,7 +2,7 @@ package org.trillionnium.hepta.local;
 
 /** Closed artifact allowlist. Names never select an arbitrary path or model family. */
 public final class ModelProfile {
-    public static final String LLAMA_COMMIT="93cf736a8d1d46aa922e27eb64aa712bcd5ebc30";
+    public static final String LLAMA_COMMIT="56354d960f6da37d0de1d52f3cc5254b24298423";
     public static final ModelProfile LFM3=new ModelProfile("lfm3-1.7b-qad-q4_0","LFM3-1.7B",
             "LiquidAI/LFM3-1.7B-GGUF","", "LFM3-1.7B-QAD-Q4_0.gguf",1049615680L,
             "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452","lfm3",true,3L<<30);
@@ -41,6 +41,12 @@ public final class ModelProfile {
             "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6","lfm3",true,4L<<30);
     // Separate pinned projector and an observed image are required by the visual adapter.
     // This admission threshold is engineering headroom, not measured peak memory.
+    // Explicit experimental visual profile. Six GiB is admission headroom,
+    // not a measured peak or device qualification; no default selection changes.
+    public static final ModelProfile SICO_GUI_4B=new ModelProfile("sico-gui-4b-q4_0","Sico-GUI 4B（视觉实验）",
+            "bartowski/Sico-GUI-4B-GGUF","6624cc9393e036c7d9eec0fefb7b960ef28f6ba7",
+            "Sico-GUI-4B-Q4_0.gguf",2634336864L,
+            "5038943f1ac81f928b3a99428bff791c9549200ff920a20d4bd98b93cb67cdc4","qwen35",true,6L<<30);
     public static final ModelProfile GUI_OWL_4B=new ModelProfile("gui-owl-1.5-4b-instruct-i1-q4_0","GUI-Owl 1.5 4B（视觉候选）",
             "mradermacher/GUI-Owl-1.5-4B-Instruct-i1-GGUF","86a5a5659edfba4f5e10efed46ac448ae3562467",
             "GUI-Owl-1.5-4B-Instruct.i1-Q4_0.gguf",2375774624L,
@@ -98,6 +104,7 @@ public final class ModelProfile {
         if(LFM3.id.equals(id))return LFM3;
         if(MOBI047_35B.id.equals(id))return MOBI047_35B;
         if(LFM25_8B_A1B.id.equals(id))return LFM25_8B_A1B;
+        if(SICO_GUI_4B.id.equals(id))return SICO_GUI_4B;
         if(GUI_OWL_4B.id.equals(id))return GUI_OWL_4B;
         if(LFM3_VL_2B.id.equals(id))return LFM3_VL_2B;
         if(MINICPM5.id.equals(id))return MINICPM5;
@@ -115,9 +122,10 @@ public final class ModelProfile {
         throw new IllegalArgumentException("unknown pinned model_profile");
     }
     public boolean mobi047(){return this==MOBI047_35B;}
-    public boolean visual(){return this==GUI_OWL_4B||this==LFM3_VL_2B||this==GEMMA4_E2B_VL;}
+    public boolean visual(){return this==GUI_OWL_4B||this==LFM3_VL_2B||this==GEMMA4_E2B_VL||this==SICO_GUI_4B;}
     /** Closed private directories; a profile ID never becomes a filesystem path. */
     public String visualDirectory(){
+        if(this==SICO_GUI_4B)return "sico-gui-model";
         if(this==GUI_OWL_4B)return "gui-owl-model";
         if(this==GEMMA4_E2B_VL)return "gemma4-e2b-vl-model";
         if(this==LFM3_VL_2B)return "lfm3-vl-model";

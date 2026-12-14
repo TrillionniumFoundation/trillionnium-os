@@ -77,6 +77,16 @@ public final class VlmResultContract {
         }
     }
 
+    /** Same-revision Q4_0 language weights and F16 visual projector. */
+    public static final Profile SICO_GUI_4B = new Profile(
+            "sico-gui-4b-q4_0",
+            "Sico-GUI-4B-Q4_0.gguf", 2634336864L,
+            "5038943f1ac81f928b3a99428bff791c9549200ff920a20d4bd98b93cb67cdc4",
+            "mmproj-Sico-GUI-4B-f16.gguf", 672423552L,
+            "94a13556cfb9079d96a6e04787e587a18829cbb6b04f42e4831999e72b9777e3",
+            "qwen35", "qwen35", "gpt2",
+            "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715");
+
     public static final Profile GUI_OWL_4B = new Profile(
             "gui-owl-1.5-4b-instruct-i1-q4_0",
             "GUI-Owl-1.5-4B-Instruct.i1-Q4_0.gguf", 2375774624L,
@@ -118,6 +128,7 @@ public final class VlmResultContract {
 
     /** Closed names select complete local pins, never caller-supplied metadata. */
     public static Profile named(String id){
+        if(SICO_GUI_4B.id.equals(id))return SICO_GUI_4B;
         if(GUI_OWL_4B.id.equals(id))return GUI_OWL_4B;
         if(LFM3_VL_2B.id.equals(id))return LFM3_VL_2B;
         if(GEMMA4_E2B_VL.id.equals(id))return GEMMA4_E2B_VL;
@@ -157,7 +168,7 @@ public final class VlmResultContract {
                     ||bootId==null||!bootId.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
                     // UI-Venus stays unavailable until its tokenizer metadata is
                     // independently read from the pinned file. Do not infer it.
-                    ||(profile!=GUI_OWL_4B&&profile!=LFM3_VL_2B&&profile!=GEMMA4_E2B_VL)||lifecycle==null)
+                    ||(profile!=GUI_OWL_4B&&profile!=LFM3_VL_2B&&profile!=GEMMA4_E2B_VL&&profile!=SICO_GUI_4B)||lifecycle==null)
                 throw new IllegalArgumentException("invalid independent VLM expectation");
             this.taskId=taskId; this.generation=generation; this.requestId=requestId;
             this.scopeToken=scopeToken; this.appUid=appUid; this.appPid=appPid;
@@ -315,6 +326,16 @@ public final class VlmResultContract {
             check(e,Arrays.equals(formatted,expectedFormatted.getBytes(StandardCharsets.UTF_8)),
                     "formatted_prompt_not_exact_pinned_template");
         }
+        if (p==SICO_GUI_4B&&promptText!=null&&systemText!=null) {
+            // Keep the controller's original JSON/node tool protocol. The pinned
+            // Qwen3.5 template closes thinking when the worker disables it.
+            // Rewritten or trimmed original inputs remain rejected, not repaired.
+            String expectedFormatted="<|im_start|>system\n"+systemText+"<|im_end|>\n"
+                    +"<|im_start|>user\n"+MEDIA_MARKER+promptText+"<|im_end|>\n"
+                    +"<|im_start|>assistant\n<think>\n\n</think>\n\n";
+            check(e,Arrays.equals(formatted,expectedFormatted.getBytes(StandardCharsets.UTF_8)),
+                    "formatted_prompt_not_exact_pinned_template");
+        }
         if (p==LFM3_VL_2B&&promptText!=null&&systemText!=null) {
             // Exact embedded template. add_bos=false means its explicit BOS stays
             // in common_chat_templates_apply's output. The worker disables thinking.
@@ -369,6 +390,422 @@ public final class VlmResultContract {
         check(e,started>0&&deadline>started&&deadline-started<=MAX_RUN_NS,"native_original_deadline_window");
         check(e,ended>=started&&ended>0&&ended<deadline,"native_finished_before_deadline");
         check(e,x.acceptanceMonotonicNs>=ended&&x.acceptanceMonotonicNs<deadline,"acceptance_before_original_deadline");
+    }
+
+    /*
+     * Separate v2 verifier. The complete v1 verifier above remains unchanged:
+     * no schema rewriting, invented exit code or Boolean lifecycle adapter.
+     */
+    private static final Set<String> RESIDENT_REQUEST_KEYS=additional(REQUEST_KEYS,
+            "task_generation request_sequence request_nonce");
+    private static final Set<String> RESIDENT_RECEIPT_KEYS=additional(RECEIPT_KEYS,
+            "task_generation request_sequence request_nonce lifecycle_mode memory_samples "
+            +"full_sha_descriptor_binding weights_reused kv_reused image_embedding_reused "
+            +"language_scheduler_synchronized vision_graph_synchronous_return resource_counts");
+    private static final Set<String> RESIDENT_SIDECAR_NAMES=additional(SIDECAR_NAMES,"native-request-retired.json");
+    private static final Set<String> RESIDENT_RETIREMENT_KEYS=names("schema lifecycle_mode task_id task_generation generation request_id request_sequence request_nonce profile worker_pid scope_token generation_identity_sha256 request_sha256 owner_sha256 raw_sha256 raw_bytes native_result_sha256 original_deadline_monotonic_ns resources_destroyed_monotonic_ns callback_detached_monotonic_ns retired_monotonic_ns request_resources_destroyed language_context_synchronized vision_graph_synchronous_return callback_owner_detached callback_attach_count callback_detach_count resource_counts worker_idle process_exit_observed actual_exit_code generation_cleanup_known model_slot_retained automatic_retry automatic_restart kv_reused image_embedding_reused cross_task_reuse actions_dispatched action_authorized business_completion_verified");
+    private static final Set<String> RESIDENT_COUNTS_KEYS=names(
+            "model_hash_rounds runtime_hash_rounds model_loads vision_loads contexts_created contexts_freed "
+            +"bitmaps_created bitmaps_freed chunks_created chunks_freed samplers_created samplers_freed");
+    private static final Set<String> MEMORY_SAMPLE_KEYS=names(
+            "phase sample_monotonic_ns process_rss_bytes process_hwm_bytes system_mem_available_bytes source is_model_peak_memory_proof");
+    private static Set<String> additional(Set<String> original,String extra){
+        Set<String> copy=new LinkedHashSet<String>(original);copy.addAll(names(extra));return Collections.unmodifiableSet(copy);
+    }
+    static Set<String> requiredResidentSidecarNames(){return RESIDENT_SIDECAR_NAMES;}
+    static final class ResidentExpected {
+        final Expected original;
+        final String taskGeneration,nonce;
+        final int sequence;
+        final long submitted,deadline;
+        final VlmResidentProcessSession.Retirement authority;
+        ResidentExpected(Expected original,String taskGeneration,String nonce,int sequence,long submitted,long deadline,
+                VlmResidentProcessSession.Retirement authority){
+            if(original==null||!id(taskGeneration)||!id(nonce)||authority==null||sequence<1||sequence>64
+                    ||submitted<=0||deadline<=submitted||deadline-submitted>120000000000L
+                    ||taskGeneration.equals(original.generation)||taskGeneration.equals(original.taskId)
+                    ||nonce.equals(original.generation)||nonce.equals(original.taskId)||nonce.equals(original.requestId)
+                    ||nonce.equals(taskGeneration))throw new IllegalArgumentException("original private resident expectation required");
+            this.original=original;this.taskGeneration=taskGeneration;this.nonce=nonce;this.sequence=sequence;
+            this.submitted=submitted;this.deadline=deadline;this.authority=authority;
+        }
+        void requireAuthority()throws Exception{
+            byte[] manifest=original.originalInput("request.json");
+            if(manifest==null)throw new IllegalArgumentException("resident original manifest missing");
+            authority.requireContract(original.taskId,taskGeneration,original.generation,original.requestId,nonce,sequence,
+                    sha256(manifest),submitted,deadline);
+            if(authority.workerPid!=original.workerPid)throw new IllegalArgumentException("original resident child PID differs");
+        }
+    }
+    static List<String> verifyResident(Map<String,Object> receipt,Map<String,byte[]> sidecars,ResidentExpected expected){
+        List<String> errors=new ArrayList<String>();
+        if(expected==null){errors.add("resident_expected_missing");return Collections.unmodifiableList(errors);}
+        try{
+            expected.requireAuthority();
+            verifyResidentInternal(errors,receipt,copyBytes(sidecars),expected);
+            expected.requireAuthority(); // All hash/parse work remains inside the same original D.
+        }catch(Exception failure){errors.add("resident_contract_unreadable:"+failure.getClass().getSimpleName());}
+        return Collections.unmodifiableList(errors);
+    }
+
+    private static void verifyResidentInternal(List<String> e,Map<String,Object> supplied,
+            Map<String,byte[]> sidecars,ResidentExpected resident)throws Exception {
+        Expected x=resident.original;
+        check(e,!x.lifecycle.directExitObserved&&!x.lifecycle.cleanupKnown&&!x.lifecycle.cleanupUnforced,
+                "resident_request_must_not_claim_exit_or_generation_cleanup");
+        check(e,x.lifecycle.parentStillMatches,"live_parent_identity_mismatch");
+        check(e,x.lifecycle.scopeStillCurrent,"live_scope_ownership_mismatch");
+        check(e,!x.lifecycle.cancelled,"cancelled");
+        check(e,x.inputs.keySet().equals(INPUT_NAMES),"original_input_membership");
+        check(e,sidecars.keySet().equals(RESIDENT_SIDECAR_NAMES),"sidecar_membership");
+
+        byte[] request=bytes(e,x.inputs,"request.json",1,16384);
+        byte[] owner=bytes(e,x.inputs,"owner.json",1,131072);
+        byte[] prompt=bytes(e,x.inputs,"prompt.txt",1,131072);
+        byte[] system=bytes(e,x.inputs,"system.txt",1,65536);
+        byte[] image=bytes(e,x.inputs,"screen.png",33,32*1024*1024);
+        byte[] grammar=bytes(e,x.inputs,"decision.gbnf",1,262144);
+        byte[] identity=bytes(e,x.inputs,"worker-generation.identity",1,2047);
+        byte[] receiptBytes=bytes(e,sidecars,"native-result.json",1,MAX_RECEIPT);
+        byte[] raw=bytes(e,sidecars,"raw.txt",1,MAX_RAW);
+        byte[] template=bytes(e,sidecars,"gguf-chat-template.jinja",1,65536);
+        byte[] formatted=bytes(e,sidecars,"formatted-prompt.txt",1,MAX_FORMATTED);
+        byte[] chunksBytes=bytes(e,sidecars,"chunks.json",1,MAX_CHUNKS);
+        if (request==null||owner==null||prompt==null||system==null||image==null||grammar==null
+                ||identity==null||receiptBytes==null||raw==null||template==null||formatted==null||chunksBytes==null)
+            return;
+
+        Map<String,Object> r=parseObject(e,receiptBytes,"native_result_json");
+        Map<String,Object> q=parseObject(e,request,"request_json");
+        Map<String,Object> frame=parseObject(e,owner,"owner_json");
+        if (r==null||q==null||frame==null) return;
+        check(e,deepEqual(r,supplied),"supplied_receipt_not_identical_to_sidecar");
+        check(e,r.keySet().equals(RESIDENT_RECEIPT_KEYS),"result_field_membership");
+        check(e,q.keySet().equals(RESIDENT_REQUEST_KEYS),"request_field_membership");
+        String canonical=canonicalJson(q);
+        String requestText=utf8(e,request,"request_utf8");
+        check(e,canonical.equals(requestText)||(canonical+"\n").equals(requestText),"request_not_canonical");
+
+        equal(e,q,"schema","hepta.vlm.request.v2");
+        equal(e,r,"schema","hepta.vlm.result.v2");
+        for(Map<String,Object> object:Arrays.asList(q,r,frame)) {
+            equal(e,object,"task_id",x.taskId);
+            equal(e,object,"generation",x.generation);
+            equal(e,object,"request_id",x.requestId);
+        }
+        equal(e,q,"profile",x.profile.id);
+        equal(e,r,"profile",x.profile.id);
+        equal(e,r,"scope_token",x.scopeToken);
+        equal(e,frame,"scope_token",x.scopeToken);
+        equal(e,frame,"schema","hepta.vlm.current-frame.v2");
+        check(e,deepEqual(frame,x.currentFrame),"original_owner_not_current_frame");
+        check(e,deepEqual(frame,r.get("current_frame")),"receipt_current_frame_mismatch");
+        check(e,x.taskOwnerEvidence!=null&&x.taskOwnerEvidence.length>0,"task_owner_original_bytes_missing");
+        if(x.taskOwnerEvidence!=null) equal(e,frame,"task_owner_sha256",sha256(x.taskOwnerEvidence));
+
+        bind(e,r,"request_sha256",request);
+        bind(e,r,"generation_identity_sha256",identity);
+        String[] hashes={"owner_sha256","prompt_sha256","system_sha256","image_sha256","grammar_sha256"};
+        byte[][] contents={owner,prompt,system,image,grammar};
+        for(int i=0;i<hashes.length;i++){bind(e,q,hashes[i],contents[i]);bind(e,r,hashes[i],contents[i]);}
+        bind(e,frame,"image_sha256",image); bind(e,frame,"grammar_sha256",grammar);
+
+        long maximum=integer(q.get("max_tokens")), width=integer(q.get("image_width")),
+                height=integer(q.get("image_height")), deadline=integer(q.get("deadline_monotonic_ns"));
+        check(e,maximum>=1&&maximum<=256,"original_max_tokens");
+        check(e,width>=1&&width<=8192&&height>=1&&height<=8192&&width*height<=24000000L,"original_image_dimensions");
+        check(e,deadline>0,"original_deadline");
+        for(Map<String,Object> object:Arrays.asList(r,frame)){
+            number(e,object,"image_width",width); number(e,object,"image_height",height);
+        }
+        verifyPng(e,image,width,height);
+        boundedString(e,frame,"observation_id",128);
+        boundedString(e,frame,"background_generation",128);
+        boundedString(e,frame,"package_name",256);
+        check(e,range(frame.get("display_id"),1,Integer.MAX_VALUE),"current_frame_display");
+        check(e,range(frame.get("window_id"),0,Integer.MAX_VALUE),"current_frame_window");
+        check(e,range(frame.get("rotation"),0,3),"current_frame_rotation");
+        check(e,range(frame.get("captured_elapsed_ms"),1,Long.MAX_VALUE),"original_capture_time");
+        // captured_elapsed_ms and System.nanoTime are different clocks. Freshness
+        // is supplied by the independently refreshed ownership/lifecycle proof.
+
+        number(e,r,"app_uid",x.appUid); number(e,r,"expected_app_uid",x.appUid);
+        number(e,r,"app_pid",x.appPid); number(e,r,"expected_parent_pid",x.appPid);
+        number(e,r,"observed_parent_pid_before",x.appPid); number(e,r,"observed_parent_pid_after",x.appPid);
+        number(e,r,"worker_pid",x.workerPid); number(e,r,"app_start_ticks",x.appStartTicks);
+        equal(e,r,"boot_id",x.bootId); number(e,r,"parent_death_signal",9);
+        verifyGenerationIdentity(e,identity,x);
+        for(String key:new String[]{"parent_verified_before","parent_verified_after",
+                "private_scope_verified_before","scope_unchanged_after"}) equal(e,r,key,Boolean.TRUE);
+
+        Profile p=x.profile;
+        equal(e,r,"model_filename",p.modelFilename); number(e,r,"model_bytes",p.modelBytes);
+        equal(e,r,"model_sha256",p.modelSha256);
+        equal(e,r,"projector_filename",p.projectorFilename); number(e,r,"projector_bytes",p.projectorBytes);
+        equal(e,r,"projector_sha256",p.projectorSha256);
+        equal(e,r,"model_files_full_sha_verified",Boolean.TRUE);
+        equal(e,r,"runtime_files_full_sha_verified",Boolean.TRUE);
+        equal(e,r,"architecture",p.architecture); equal(e,r,"tokenizer_pre",p.tokenizerPre);
+        equal(e,r,"tokenizer_model",p.tokenizerModel);
+        equal(e,r,"chat_template_sha256",p.templateSha256);
+        check(e,p.templateSha256.equals(sha256(template)),"template_not_profile_pin");
+        number(e,r,"chat_template_bytes",template.length);
+        check(e,range(r.get("template_now_unix_ms"),1,Long.MAX_VALUE),"template_time");
+        utf8(e,template,"template_utf8");
+        String promptText=utf8(e,prompt,"original_prompt_utf8"),systemText=utf8(e,system,"original_system_utf8");
+        String grammarText=utf8(e,grammar,"original_grammar_utf8"),formattedText=utf8(e,formatted,"formatted_prompt_utf8");
+        utf8(e,raw,"raw_utf8");
+        check(e,promptText!=null&&promptText.indexOf('\0')<0&&systemText!=null&&systemText.indexOf('\0')<0,
+                "original_text_contains_nul");
+        check(e,grammarText!=null&&grammarText.indexOf('\0')<0,"grammar_contains_nul");
+        check(e,promptText!=null&&!promptText.contains(MEDIA_MARKER)
+                &&systemText!=null&&!systemText.contains(MEDIA_MARKER),"original_reserved_media_marker");
+        bind(e,r,"formatted_prompt_sha256",formatted);
+        check(e,formattedText!=null&&occurrences(formattedText,MEDIA_MARKER)==1,"formatted_image_marker_count");
+        check(e,formattedText!=null&&promptText!=null&&formattedText.contains(promptText),"formatted_original_prompt_missing");
+        check(e,formattedText!=null&&systemText!=null&&formattedText.contains(systemText),"formatted_original_system_missing");
+        // This exact pinned GUI-Owl template has no date branch, uses strings
+        // unchanged when tools are absent, and adds this assistant prefix.
+        // Validate bytes; never replace the native formatted prompt or raw text.
+        if (p==GUI_OWL_4B&&promptText!=null&&systemText!=null) {
+            String expectedFormatted="<|im_start|>system\n"+systemText+"<|im_end|>\n"
+                    +"<|im_start|>user\n"+MEDIA_MARKER+promptText+"<|im_end|>\n"
+                    +"<|im_start|>assistant\n";
+            check(e,Arrays.equals(formatted,expectedFormatted.getBytes(StandardCharsets.UTF_8)),
+                    "formatted_prompt_not_exact_pinned_template");
+        }
+        if (p==SICO_GUI_4B&&promptText!=null&&systemText!=null) {
+            // Keep the controller's original JSON/node tool protocol. The pinned
+            // Qwen3.5 template closes thinking when the worker disables it.
+            // Rewritten or trimmed original inputs remain rejected, not repaired.
+            String expectedFormatted="<|im_start|>system\n"+systemText+"<|im_end|>\n"
+                    +"<|im_start|>user\n"+MEDIA_MARKER+promptText+"<|im_end|>\n"
+                    +"<|im_start|>assistant\n<think>\n\n</think>\n\n";
+            check(e,Arrays.equals(formatted,expectedFormatted.getBytes(StandardCharsets.UTF_8)),
+                    "formatted_prompt_not_exact_pinned_template");
+        }
+        if (p==LFM3_VL_2B&&promptText!=null&&systemText!=null) {
+            // Exact embedded template. add_bos=false means its explicit BOS stays
+            // in common_chat_templates_apply's output. The worker disables thinking.
+            String expectedFormatted="<|startoftext|>"
+                    +(systemText.isEmpty()?"":"<|im_start|>system\n"+systemText+"<|im_end|>\n")
+                    +"<|im_start|>user\n"+MEDIA_MARKER+promptText+"<|im_end|>\n"
+                    +"<|im_start|>assistant\n<think></think>";
+            check(e,Arrays.equals(formatted,expectedFormatted.getBytes(StandardCharsets.UTF_8)),
+                    "formatted_prompt_not_exact_pinned_template");
+        }
+        if (p==GEMMA4_E2B_VL&&promptText!=null&&systemText!=null) {
+            // The exact GGUF template emits BOS; the pinned common/chat.cpp
+            // removes it because this model's add_bos metadata is true.
+            // mtmd adds the original BOS once during counted tokenization.
+            // Reject trimmed/rewritten inputs instead of repairing worker output.
+            String expectedFormatted="<|turn>system\n"+systemText+"<turn|>\n"
+                    +"<|turn>user\n"+MEDIA_MARKER+promptText+"<turn|>\n"
+                    +"<|turn>model\n";
+            check(e,Arrays.equals(formatted,expectedFormatted.getBytes(StandardCharsets.UTF_8)),
+                    "formatted_prompt_not_exact_pinned_template");
+        }
+        bind(e,r,"chunks_sha256",chunksBytes);
+        bind(e,r,"raw_sha256",raw); number(e,r,"raw_bytes",raw.length);
+
+        equal(e,r,"lm_device","HTP0"); equal(e,r,"vision_device","GPUOpenCL");
+        boundedString(e,r,"lm_device_description",4096); boundedString(e,r,"vision_device_description",4096);
+        check(e,range(r.get("vision_max_allocation_bytes"),1,Long.MAX_VALUE),"vision_allocation_limit");
+        number(e,r,"context_tokens",CONTEXT_TOKENS); number(e,r,"max_output_tokens",maximum);
+        number(e,r,"output_reserved_tokens",maximum); number(e,r,"image_max_tokens",IMAGE_MAX_TOKENS);
+        equal(e,r,"sampler","current-frame-gbnf-then-greedy"); equal(e,r,"grammar_root","root");
+        for(String key:new String[]{"generation_completed","eog_observed","full_multimodal_admission_passed",
+                "same_chunks_counted_and_evaluated","mtmd_internal_image_preprocessing"}) equal(e,r,key,Boolean.TRUE);
+        for(String key:new String[]{"template_enable_thinking","native_tools_argument","automatic_device_fallback",
+                "zero_cpu_operations_proven","context_shift_used","input_image_transformed_by_worker",
+                "actions_dispatched","action_authorized","business_completion_verified",
+                "process_exit_observed","cleanup_known"}) equal(e,r,key,Boolean.FALSE);
+        number(e,r,"native_return_code",0); number(e,r,"cancel_signal",0);
+        equal(e,r,"error","none"); number(e,r,"prefill_return_code",0);
+
+        verifyChunks(e,r,chunksBytes,sha256(image),maximum);
+        long generated=integer(r.get("generated_tokens_including_eog"));
+        check(e,generated>=2&&generated<=maximum,"generated_token_count");
+        long positions=integer(r.get("prompt_positions"));
+        number(e,r,"prefill_positions",positions);
+        if(positions>0&&positions<=CONTEXT_TOKENS&&generated>=2&&generated<=256)
+            number(e,r,"final_position",positions+generated-1);
+        else check(e,false,"final_position_unverifiable");
+        check(e,range(r.get("final_position"),1,CONTEXT_TOKENS),"final_position_capacity");
+
+        long started=integer(r.get("started_monotonic_ns")),ended=integer(r.get("ended_monotonic_ns"));
+        number(e,r,"deadline_monotonic_ns",deadline);
+        check(e,started>0&&deadline>started&&deadline-started<=120000000000L,"native_original_deadline_window");
+        check(e,ended>=started&&ended>0&&ended<deadline,"native_finished_before_deadline");
+        check(e,x.acceptanceMonotonicNs>=ended&&x.acceptanceMonotonicNs<deadline,"acceptance_before_original_deadline");
+        verifyResidentRetirement(e,r,q,frame,sidecars,resident);
+    }
+
+    private static void verifyResidentRetirement(List<String> e,Map<String,Object> result,Map<String,Object> request,
+            Map<String,Object> frame,Map<String,byte[]> sidecars,ResidentExpected resident)throws Exception{
+        Expected x=resident.original;
+        for(Map<String,Object> value:Arrays.asList(result,request,frame)){
+            equal(e,value,"task_generation",resident.taskGeneration);equal(e,value,"request_nonce",resident.nonce);
+            number(e,value,"request_sequence",resident.sequence);
+        }
+        equal(e,result,"lifecycle_mode","task-resident-v2");
+        equal(e,result,"full_sha_descriptor_binding","fresh-held-fd-same-file-as-task-held-fd");
+        equal(e,result,"weights_reused",Boolean.valueOf(resident.sequence>1));
+        equal(e,result,"kv_reused",Boolean.FALSE);equal(e,result,"image_embedding_reused",Boolean.FALSE);
+        equal(e,result,"language_scheduler_synchronized",Boolean.TRUE);
+        equal(e,result,"vision_graph_synchronous_return",Boolean.TRUE);
+        number(e,request,"deadline_monotonic_ns",resident.deadline);
+        check(e,integer(result.get("started_monotonic_ns"))>=resident.submitted,"resident_began_before_original_submission");
+        byte[] bytes=bytes(e,sidecars,"native-request-retired.json",1,MAX_RECEIPT);
+        if(bytes==null)return;
+        check(e,resident.authority.retiredSha.equals(sha256(bytes)),"resident_retirement_not_control_hash");
+        Map<String,Object> retired=parseObject(e,bytes,"resident_retirement_json");if(retired==null)return;
+        check(e,retired.keySet().equals(RESIDENT_RETIREMENT_KEYS),"resident_retirement_field_membership");
+        equal(e,retired,"schema","hepta.vlm.request-retired.v2");equal(e,retired,"lifecycle_mode","task-resident-v2");
+        equal(e,retired,"task_id",x.taskId);equal(e,retired,"task_generation",resident.taskGeneration);
+        equal(e,retired,"generation",x.generation);equal(e,retired,"request_id",x.requestId);
+        equal(e,retired,"request_nonce",resident.nonce);number(e,retired,"request_sequence",resident.sequence);
+        equal(e,retired,"profile",x.profile.id);number(e,retired,"worker_pid",x.workerPid);
+        equal(e,retired,"scope_token",x.scopeToken);
+        bind(e,retired,"generation_identity_sha256",x.inputs.get("worker-generation.identity"));
+        bind(e,retired,"request_sha256",x.inputs.get("request.json"));
+        bind(e,retired,"owner_sha256",x.inputs.get("owner.json"));
+        bind(e,retired,"raw_sha256",sidecars.get("raw.txt"));
+        number(e,retired,"raw_bytes",sidecars.get("raw.txt").length);
+        bind(e,retired,"native_result_sha256",sidecars.get("native-result.json"));
+        number(e,retired,"original_deadline_monotonic_ns",resident.deadline);
+        number(e,retired,"callback_attach_count",resident.sequence);number(e,retired,"callback_detach_count",resident.sequence);
+        for(String key:new String[]{"request_resources_destroyed","language_context_synchronized",
+                "vision_graph_synchronous_return","callback_owner_detached","worker_idle","model_slot_retained"})
+            equal(e,retired,key,Boolean.TRUE);
+        for(String key:new String[]{"process_exit_observed","generation_cleanup_known","automatic_retry","automatic_restart",
+                "kv_reused","image_embedding_reused","cross_task_reuse","actions_dispatched",
+                "action_authorized","business_completion_verified"})equal(e,retired,key,Boolean.FALSE);
+        check(e,retired.containsKey("actual_exit_code")&&retired.get("actual_exit_code")==null,"resident_idle_cannot_claim_exit_code");
+        verifyResidentCounts(e,result.get("resource_counts"),resident.sequence);
+        check(e,deepEqual(result.get("resource_counts"),retired.get("resource_counts")),"resident_counts_differ_between_receipts");
+        long started=integer(result.get("started_monotonic_ns")),ended=integer(result.get("ended_monotonic_ns")),
+                destroyed=integer(retired.get("resources_destroyed_monotonic_ns")),
+                detached=integer(retired.get("callback_detached_monotonic_ns")),idle=integer(retired.get("retired_monotonic_ns"));
+        check(e,started>=resident.submitted&&destroyed>=started&&detached>=destroyed&&idle>=detached
+                &&ended>=idle&&resident.authority.observedMonotonicNs>=ended
+                &&x.acceptanceMonotonicNs>=resident.authority.observedMonotonicNs
+                &&x.acceptanceMonotonicNs<resident.deadline,"resident_retirement_original_timeline");
+        Object memory=result.get("memory_samples");
+        List<String> phases=resident.sequence==1
+                ?Arrays.asList("before_weights_load_or_reuse","after_language_weights_load","before_context_init",
+                    "after_context_init","after_vision_weights_load_with_context","idle_after_context_free_weights_and_vision_retained")
+                :Arrays.asList("before_weights_load_or_reuse","before_context_init","after_context_init",
+                    "idle_after_context_free_weights_and_vision_retained");
+        check(e,memory instanceof List&&((List<?>)memory).size()==phases.size(),"resident_memory_phase_membership");
+        if(memory instanceof List&&((List<?>)memory).size()==phases.size()){
+            long previous=started;
+            for(int i=0;i<phases.size();i++){
+                Map<String,Object> sample=object(((List<?>)memory).get(i));
+                if(sample==null){check(e,false,"resident_memory_sample:"+i);continue;}
+                verifyMemorySample(e,sample,phases.get(i));
+                long now=integer(sample.get("sample_monotonic_ns"));
+                check(e,now>=previous&&now<=ended,"resident_memory_sample_clock:"+i);previous=now;
+            }
+        }
+    }
+    private static void verifyResidentCounts(List<String> e,Object value,int sequence){
+        Map<String,Object> counts=object(value);
+        if(counts==null){check(e,false,"resident_resource_counts_missing");return;}
+        check(e,counts.keySet().equals(RESIDENT_COUNTS_KEYS),"resident_resource_count_membership");
+        for(String key:RESIDENT_COUNTS_KEYS)
+            number(e,counts,key,("model_loads".equals(key)||"vision_loads".equals(key))?1:sequence);
+    }
+    private static void verifyMemorySample(List<String> e,Map<String,Object> sample,String phase){
+        check(e,sample.keySet().equals(MEMORY_SAMPLE_KEYS),"resident_memory_sample_fields");
+        equal(e,sample,"phase",phase);equal(e,sample,"source","proc-self-status-and-proc-meminfo");
+        equal(e,sample,"is_model_peak_memory_proof",Boolean.FALSE);
+        check(e,range(sample.get("sample_monotonic_ns"),1,Long.MAX_VALUE),"resident_memory_sample_time");
+        for(String key:new String[]{"process_rss_bytes","process_hwm_bytes","system_mem_available_bytes"}){
+            Object value=sample.get(key);
+            check(e,value==null||range(value,0,Long.MAX_VALUE),"resident_memory_sample_value:"+key);
+        }
+        // Missing /proc diagnostics remain explicitly null. They never supply
+        // ActivityManager's independent admission or prove a model peak bound.
+    }
+
+    private static final Set<String> RESIDENT_TASK_KEYS=names("schema lifecycle_mode task_id task_generation generation profile worker_pid scope_token generation_identity_sha256 close_requested completed_requests requests resource_counts model_frees vision_frees backend_inits backend_frees callback_owner_detached task_weights_destroyed close_deadline_monotonic_ns finished_monotonic_ns memory_before_weights_release memory_after_weights_release native_return_code process_exit_observed cleanup_known automatic_retry automatic_restart cross_task_reuse kv_reused image_embedding_reused actions_dispatched business_completion_verified");
+    static final class ResidentTaskExpected {
+        final String taskId,taskGeneration,generation,scopeToken,identitySha;
+        final Profile profile;
+        final long workerPid;
+        final List<Object> requests;
+        final VlmResidentProcessSession channel;
+        final Process process;
+        final VlmResidentProcessSession.Exit exit;
+        ResidentTaskExpected(String task,String logical,String generation,String token,String identitySha,
+                Profile profile,long pid,List<Map<String,Object>> originalRequests,
+                VlmResidentProcessSession channel,Process process,VlmResidentProcessSession.Exit exit){
+            if(!id(task)||!id(logical)||!id(generation)||!id(token)||identitySha==null
+                    ||!identitySha.matches("[0-9a-f]{64}")||profile==null||pid<=1
+                    ||originalRequests==null||originalRequests.size()>64||channel==null||process==null||exit==null)
+                throw new IllegalArgumentException("original resident task close expectation required");
+            taskId=task;taskGeneration=logical;this.generation=generation;scopeToken=token;this.identitySha=identitySha;
+            this.profile=profile;workerPid=pid;this.channel=channel;this.process=process;this.exit=exit;
+            @SuppressWarnings("unchecked") List<Object> copy=(List<Object>)freeze(originalRequests,0);
+            requests=copy;
+        }
+        void requireAuthority()throws Exception{
+            exit.requireHeld(channel,process);
+            if(!channel.taskId.equals(taskId)||!channel.taskGeneration.equals(taskGeneration)
+                    ||!channel.generation.equals(generation)||channel.workerPid()!=workerPid
+                    ||channel.requestsSent()!=requests.size()||!exit.closeSubmitted||exit.forceSent||!exit.protocolValid
+                    ||!Integer.valueOf(0).equals(exit.code))
+                throw new IllegalArgumentException("actual normal resident CLOSE and original task child required");
+        }
+    }
+    static List<String> verifyResidentTask(Map<String,Object> supplied,byte[] originalReceipt,ResidentTaskExpected x){
+        List<String> e=new ArrayList<String>();
+        if(x==null){e.add("resident_task_expected_missing");return Collections.unmodifiableList(e);}
+        try{
+            x.requireAuthority();
+            check(e,originalReceipt!=null&&originalReceipt.length>0&&originalReceipt.length<=MAX_RECEIPT,
+                    "resident_task_receipt_bound");
+            if(originalReceipt==null||originalReceipt.length==0||originalReceipt.length>MAX_RECEIPT)return Collections.unmodifiableList(e);
+            Map<String,Object> r=parseObject(e,originalReceipt,"resident_task_receipt_json");
+            if(r==null)return Collections.unmodifiableList(e);
+            check(e,deepEqual(r,supplied),"resident_task_supplied_receipt_differs");
+            check(e,r.keySet().equals(RESIDENT_TASK_KEYS),"resident_task_receipt_membership");
+            equal(e,r,"schema","hepta.vlm.task-native.v2");equal(e,r,"lifecycle_mode","task-resident-v2");
+            equal(e,r,"task_id",x.taskId);equal(e,r,"task_generation",x.taskGeneration);
+            equal(e,r,"generation",x.generation);equal(e,r,"scope_token",x.scopeToken);
+            equal(e,r,"profile",x.profile.id);number(e,r,"worker_pid",x.workerPid);
+            equal(e,r,"generation_identity_sha256",x.identitySha);number(e,r,"completed_requests",x.requests.size());
+            check(e,deepEqual(r.get("requests"),x.requests),"resident_task_original_request_history_differs");
+            int loads=x.requests.isEmpty()?0:1;
+            number(e,r,"model_frees",loads);number(e,r,"vision_frees",loads);
+            number(e,r,"backend_inits",loads);number(e,r,"backend_frees",loads);
+            if(loads!=0)verifyResidentCounts(e,r.get("resource_counts"),x.requests.size());
+            else{
+                Map<String,Object> counts=object(r.get("resource_counts"));
+                check(e,counts!=null&&counts.keySet().equals(RESIDENT_COUNTS_KEYS),"resident_empty_task_count_membership");
+                if(counts!=null)for(String key:RESIDENT_COUNTS_KEYS)number(e,counts,key,0);
+            }
+            for(String key:new String[]{"close_requested","callback_owner_detached","task_weights_destroyed"})
+                equal(e,r,key,Boolean.TRUE);
+            for(String key:new String[]{"process_exit_observed","cleanup_known","automatic_retry","automatic_restart",
+                    "cross_task_reuse","kv_reused","image_embedding_reused","actions_dispatched","business_completion_verified"})
+                equal(e,r,key,Boolean.FALSE);
+            number(e,r,"native_return_code",0);number(e,r,"close_deadline_monotonic_ns",x.exit.deadline);
+            long finished=integer(r.get("finished_monotonic_ns"));
+            check(e,finished>=x.exit.submitted&&finished<=x.exit.finishedMonotonicNs&&finished<x.exit.deadline,
+                    "resident_task_close_original_deadline");
+            Map<String,Object> before=object(r.get("memory_before_weights_release")),after=object(r.get("memory_after_weights_release"));
+            check(e,before!=null&&after!=null,"resident_task_memory_samples_missing");
+            if(before!=null&&after!=null){
+                verifyMemorySample(e,before,"before_task_weights_release");
+                verifyMemorySample(e,after,"after_task_weights_release");
+                long first=integer(before.get("sample_monotonic_ns")),last=integer(after.get("sample_monotonic_ns"));
+                check(e,first>=x.exit.submitted&&last>=first&&last<=finished,"resident_task_memory_sample_timeline");
+            }
+            x.requireAuthority();
+        }catch(Exception failure){e.add("resident_task_contract_unreadable:"+failure.getClass().getSimpleName());}
+        return Collections.unmodifiableList(e);
     }
 
     private static void verifyChunks(List<String> e,Map<String,Object> r,byte[] bytes,String imageSha,long maximum) {

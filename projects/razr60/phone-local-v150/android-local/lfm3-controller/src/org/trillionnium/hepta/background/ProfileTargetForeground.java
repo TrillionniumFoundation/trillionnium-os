@@ -23,7 +23,7 @@ final class ProfileTargetForeground {
         int i=value.indexOf('/');String p=value.substring(0,i),c=value.substring(i+1);return p+"/"+(c.startsWith(".")?p+c:c);
     }
     private static String pkg(String value){return component(value).split("/",2)[0];}
-    private static boolean targetText(String text,ProfileTarget target){
+    private static boolean targetText(String text,ProfileInstallation target){
         return text!=null&&(Pattern.compile("(?<![A-Za-z0-9_.])"+Pattern.quote(target.packageName)+"(?=$|[^A-Za-z0-9_.])").matcher(text).find()
                 ||Pattern.compile("(?<![0-9])"+target.fullUid+"(?=$|[^0-9])").matcher(text).find()
                 ||Pattern.compile("(?<![A-Za-z0-9])u"+target.profile.userId+"a"+(target.fullUid%100000-10000)+"(?=$|[^A-Za-z0-9])").matcher(text).find());
@@ -35,6 +35,10 @@ final class ProfileTargetForeground {
     }
     static List<Activity> activities(PublicOwnGroupPhysicalFence.RecentRecord row){
         String value=row.activityRecords;need(value!=null&&value.startsWith("[")&&value.endsWith("]"),"TARGET_FOREGROUND_ACTIVITY_LIST");
+        if(value.contains("TaskFragment")){
+            need(row.fragmentProof!=null,"TARGET_FOREGROUND_FRAGMENT_PROOF_REQUIRED");
+            return row.fragmentProof.activities(row);
+        }
         String body=value.substring(1,value.length()-1);List<Activity> out=new ArrayList<Activity>();Set<String> tokens=new HashSet<String>();
         if(body.isEmpty())return Collections.unmodifiableList(out);
         int position=0;Matcher scan=ACTIVITY.matcher(body);
@@ -48,7 +52,7 @@ final class ProfileTargetForeground {
     }
     /** Recents alone never grants a live-task exception. It supplies complete
      * identity facts to the separate live joins below and the history reader. */
-    static boolean foreignIdentity(PublicOwnGroupPhysicalFence.RecentRecord row,ProfileTarget target){
+    static boolean foreignIdentity(PublicOwnGroupPhysicalFence.RecentRecord row,ProfileInstallation target){
         if(row==null||target==null||row.user!=target.profile.userId||row.uid==target.fullUid)return false;
         if(row.uid/100000!=row.user||row.uid%100000<10000||row.uid%100000>=90000
                 ||row.task<=0||row.root<=0||row.token==null||!row.token.matches("[0-9a-f]+")
@@ -59,11 +63,11 @@ final class ProfileTargetForeground {
         for(Activity a:activities(row))if(!packageName.equals(pkg(a.component)))return false;
         return true;
     }
-    static boolean foreignPhysical(PublicOwnGroupPhysicalFence.RecentRecord row,ProfileTarget target){
+    static boolean foreignPhysical(PublicOwnGroupPhysicalFence.RecentRecord row,ProfileInstallation target){
         return foreignIdentity(row,target)&&(row.display==0||row.display==1)
                 &&(!row.visible||row.hasTask==!activities(row).isEmpty());
     }
-    static boolean foreignDormant(PublicOwnGroupPhysicalFence.RecentRecord row,ProfileTarget target){
+    static boolean foreignDormant(PublicOwnGroupPhysicalFence.RecentRecord row,ProfileInstallation target){
         return foreignIdentity(row,target)&&activities(row).isEmpty()&&(!row.visible||!row.hasTask);
     }
     static boolean matchesName(String name,PublicOwnGroupPhysicalFence.RecentRecord row){
@@ -73,25 +77,32 @@ final class ProfileTargetForeground {
         for(Activity a:activities(row))if(a.component.equals(actual))return true;return false;
     }
     static final class Scope {
-        final ProfileTarget target;final String recentsSha;final Set<Integer> foreignPhysicalIds;
+        final ProfileInstallation target;final String recentsSha;final Set<Integer> foreignPhysicalIds;
         private final java.util.Map<Integer,List<?>> physicalIdentities;
-        private Scope(ProfileTarget target,String sha,Set<Integer> ids,java.util.Map<Integer,List<?>> identities){
+        private final java.util.Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> physicalRecords;
+        private Scope(ProfileInstallation target,String sha,Set<Integer> ids,java.util.Map<Integer,List<?>> identities,
+                java.util.Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> records){
             this.target=target;recentsSha=sha;foreignPhysicalIds=Collections.unmodifiableSet(ids);
             physicalIdentities=Collections.unmodifiableMap(identities);
+            physicalRecords=Collections.unmodifiableMap(new java.util.LinkedHashMap<Integer,PublicOwnGroupPhysicalFence.RecentRecord>(records));
         }
-        boolean exempts(ProfileTarget current,int id){need(current!=null&&target.same(current),"TARGET_FOREGROUND_SCOPE_CHANGED");return foreignPhysicalIds.contains(id);}
+        boolean exempts(ProfileInstallation current,int id){need(current!=null&&target.same(current),"TARGET_FOREGROUND_SCOPE_CHANGED");return foreignPhysicalIds.contains(id);}
         List<?> identity(int id){List<?> value=physicalIdentities.get(id);need(value!=null,"TARGET_FOREGROUND_IDENTITY_MISSING");return value;}
+        // Only records joined to the complete current TaskInfo census enter this
+        // map. Structural containers without a real Recents row have no record.
+        PublicOwnGroupPhysicalFence.RecentRecord record(int id){return physicalRecords.get(id);}
     }
     private static List<?> identity(PublicOwnGroupPhysicalFence.RecentRecord row){
         return Collections.unmodifiableList(java.util.Arrays.asList("actual_recent_identity",row.task,row.token,row.user,row.uid,row.root,row.display,pkg(row.base)));
     }
-    static Scope scope(ProfileTaskPolicy.Snapshot live,ProfileTarget target,String raw)throws Exception{
+    static Scope scope(ProfileTaskPolicy.Snapshot live,ProfileInstallation target,String raw)throws Exception{
         need(live!=null&&target!=null&&target.profile.userId==10,"TARGET_FOREGROUND_SCOPE_REQUIRED");
-        return scope(live,target,PublicOwnGroupPhysicalFence.inspectRecents(raw));
+        return scope(live,target,PublicOwnGroupPhysicalFence.inspectHistoryCandidates(raw));
     }
-    static Scope scope(ProfileTaskPolicy.Snapshot live,ProfileTarget target,
+    static Scope scope(ProfileTaskPolicy.Snapshot live,ProfileInstallation target,
             PublicOwnGroupPhysicalFence.RecentCensus census)throws Exception{
         need(live!=null&&target!=null&&target.profile.userId==10&&census!=null,"TARGET_FOREGROUND_SCOPE_REQUIRED");
+        census.requireHistoryCandidatesDetached(live.allIds);
         Set<Integer> ids=new LinkedHashSet<Integer>();
         for(ProfileTaskPolicy.Leaf leaf:live.leaves.values()){
             if(leaf.user!=target.profile.userId||leaf.display>1)continue;
@@ -124,21 +135,22 @@ final class ProfileTargetForeground {
             }
         }
         java.util.Map<Integer,List<?>> identities=new java.util.LinkedHashMap<Integer,List<?>>();
-        for(int id:ids){PublicOwnGroupPhysicalFence.RecentRecord r=census.records.get(id);if(r!=null)identities.put(id,identity(r));}
+        java.util.Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> records=new java.util.LinkedHashMap<Integer,PublicOwnGroupPhysicalFence.RecentRecord>();
+        for(int id:ids){PublicOwnGroupPhysicalFence.RecentRecord r=census.records.get(id);if(r!=null){identities.put(id,identity(r));records.put(id,r);}}
         for(ProfileTaskPolicy.Root root:live.roots)if(ids.contains(root.id)&&!identities.containsKey(root.id)){
             List<Integer> children=new ArrayList<Integer>();for(ProfileTaskPolicy.Leaf leaf:live.leaves.values())if(leaf.parent==root.id)children.add(leaf.id);
             Collections.sort(children);List<List<?>> childIdentities=new ArrayList<List<?>>();
             for(int child:children){List<?> known=identities.get(child);need(known!=null,"TARGET_FOREGROUND_CONTAINER_IDENTITY");childIdentities.add(known);}
             identities.put(root.id,Collections.unmodifiableList(java.util.Arrays.asList("actual_structural_container",root.id,root.display,root.user,Collections.unmodifiableList(childIdentities))));
         }
-        return new Scope(target,census.rawSha256,ids,identities);
+        return new Scope(target,census.rawSha256,ids,identities,records);
     }
     /** Cleanup-only observation projection. An unrelated user-0 physical root
      * is omitted only when every actual RootTaskInfo child and activity is
      * covered by the same complete Recents census. No UID is invented for a
      * structural container; no row supplies task/removal/input authority. */
     static List<List<?>> retainedOutside(ProfileTaskPolicy.Snapshot live,
-            PublicOwnGroupPhysicalFence.RecentCensus census,ProfileTarget target,Set<Integer> owned,int ownedRoot){
+            PublicOwnGroupPhysicalFence.RecentCensus census,ProfileInstallation target,Set<Integer> owned,int ownedRoot){
         need(live!=null&&census!=null&&target!=null&&target.profile.userId==10
                 &&owned!=null&&owned.contains(ownedRoot),"RETAINED_OUTSIDE_SCOPE");
         Set<Integer> eligible=census.unrelatedPhysicalIds(owned,target),leaves=new HashSet<Integer>(),roots=new HashSet<Integer>();
@@ -188,7 +200,7 @@ final class ProfileTargetForeground {
         for(Activity a:chain)if(!name.equals(pkg(a.component)))return false;
         return true;
     }
-    static void requireTargetAbsentRecents(String raw,ProfileTarget target)throws Exception{
+    static void requireTargetAbsentRecents(String raw,ProfileInstallation target)throws Exception{
         need(target!=null&&target.profile.userId==10,"TARGET_FOREGROUND_SCOPE_REQUIRED");
         PublicOwnGroupPhysicalFence.RecentCensus census=PublicOwnGroupPhysicalFence.inspectRecents(raw);
         for(PublicOwnGroupPhysicalFence.RecentRecord row:census.records.values())if(row.user==target.profile.userId)

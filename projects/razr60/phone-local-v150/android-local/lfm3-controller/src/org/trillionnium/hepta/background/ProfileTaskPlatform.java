@@ -11,56 +11,70 @@ import java.util.function.LongSupplier;
 final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
     private final Object activityTasks;
     private final ProfilePackages packages;
-    private final ProfileTarget expected;
+    private final ProfileInstallation expected;
     private final BackgroundTaskOrganizer organizer;
     private final BackgroundTaskOrganizer.Check active;
     private final LongSupplier deadline;
     private final boolean publicForeground;
+    private final String detachedOriginalBoot;
+    interface DetachedPhysicalAudit {void read(ProfileOwnedTask.RetainedPhysicalRead read,long deadline)throws Exception;}
+    private DetachedPhysicalAudit detachedPhysicalAudit;
+    void bindDetachedPhysicalAudit(DetachedPhysicalAudit value)throws Exception{
+        ProfileTaskPolicy.need(value!=null&&detachedPhysicalAudit==null&&publicForeground,"OWNED_RECENT_PHYSICAL_BINDING");
+        detachedPhysicalAudit=value;
+    }
     private volatile ProfilePackages.Readback last;
     private volatile java.util.Map<String,Object> firstPermissionReadMismatch=java.util.Collections.emptyMap();
     private volatile java.util.Map<String,Object> firstPermissionActivityIdentityFailure=java.util.Collections.emptyMap();
     ProfileTaskPlatform(Object activityTasks,ActivityOptions options,int display,ProfilePackages packages,
-            ProfileTarget expected,BackgroundTaskOrganizer.Check active,LongSupplier deadline)throws Exception {
+            ProfileInstallation expected,BackgroundTaskOrganizer.Check active,LongSupplier deadline)throws Exception {
         this(activityTasks,options,display,packages,expected,active,deadline,false);
     }
     ProfileTaskPlatform(Object activityTasks,ActivityOptions options,int display,ProfilePackages packages,
-            ProfileTarget expected,BackgroundTaskOrganizer.Check active,LongSupplier deadline,boolean publicForeground)throws Exception {
+            ProfileInstallation expected,BackgroundTaskOrganizer.Check active,LongSupplier deadline,boolean publicForeground)throws Exception {
         this.publicForeground=publicForeground;
         this.activityTasks=activityTasks;this.packages=packages;this.expected=expected;
         this.active=active;this.deadline=deadline;
         organizer=new BackgroundTaskOrganizer(activityTasks,options,display,active,()->recheck(false),deadline);
+        detachedOriginalBoot=publicForeground&&expected instanceof ProfileTarget&&ProfileTarget.CTRIP.equals(expected.packageName)
+                ?OwnedDetachedRecentScopeReader.boot(deadline.getAsLong()):null;
     }
     static ProfilePackages.Readback preflight(Object activityTasks,ProfilePackages packages,
-            ProfileTarget expected,long deadline)throws Exception {
-        ProfilePackages.Readback actual=packages.read(expected.profile.userId,expected.packageName,true,deadline);
+            ProfileInstallation expected,long deadline)throws Exception {
+        ProfilePackages.Readback actual=packages.readBound(expected,true,deadline);
         ProfileTaskPolicy.need(expected.same(actual.target),"PROFILE_INSTALLATION_IDENTITY_CHANGED");
         BackgroundTaskOrganizer.profileSnapshot(activityTasks).requireDedicatedEmpty(actual.target);
         ProfileTaskPolicy.Recents.parse(BackgroundTaskOrganizer.profileRecents(()->deadline))
                 .requireDedicatedEmpty(actual.target);
         return actual;
     }
-    static ProfileTaskPolicy.Snapshot targetSnapshot(Object activityTasks,ProfileTarget target,LongSupplier deadline)throws Exception{
+    static ProfileTaskPolicy.Snapshot targetSnapshot(Object activityTasks,ProfileInstallation target,LongSupplier deadline)throws Exception{
+        return targetSnapshot(activityTasks,target,null,deadline);
+    }
+    static ProfileTaskPolicy.Snapshot targetSnapshot(Object activityTasks,ProfileInstallation target,
+            ProfileTaskPolicy.Activity activity,LongSupplier deadline)throws Exception{
         ProfileTaskPolicy.need(SystemClock.elapsedRealtime()<deadline.getAsLong(),"PROFILE_FOREGROUND_READ_DEADLINE");
         long began=SystemClock.elapsedRealtime();
         ProfileTaskPolicy.Snapshot live=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+        if(activity!=null)live=live.withResolvedActivity(target,activity);
         boolean physical=false;
         for(ProfileTaskPolicy.Root row:live.roots)physical|=row.user==target.profile.userId&&(row.display==0||row.display==1);
         for(ProfileTaskPolicy.Leaf row:live.leaves.values())physical|=row.user==target.profile.userId&&(row.display==0||row.display==1);
-        if(!physical)return live; // No broadened admission and no unnecessary Recents dump.
+        if(!physical&&!PublicRetiredForeignObservation.possible(live,target))return live;
         String raw=BackgroundTaskOrganizer.profileRecents(deadline);
         ProfileTaskPolicy.Snapshot scoped=PublicDormantRecentRead.physicalScope(raw,target,live,began,
                 deadline.getAsLong(),SystemClock::elapsedRealtime);
         ProfileTaskPolicy.need(SystemClock.elapsedRealtime()<deadline.getAsLong(),"PROFILE_FOREGROUND_READ_DEADLINE");return scoped;
     }
     static ProfilePackages.Readback publicPreflight(Object activityTasks,ProfilePackages packages,
-            ProfileTarget expected,long deadline)throws Exception {
-        ProfilePackages.Readback actual=packages.read(expected.profile.userId,expected.packageName,true,deadline);
+            ProfileInstallation expected,long deadline)throws Exception {
+        ProfilePackages.Readback actual=packages.readBound(expected,true,deadline);
         ProfileTaskPolicy.need(expected.same(actual.target),"PROFILE_INSTALLATION_IDENTITY_CHANGED");
-        targetSnapshot(activityTasks,actual.target,()->deadline).requireDedicatedEmpty(actual.target);
+        targetSnapshot(activityTasks,actual.target,actual.activity,()->deadline).requireDedicatedEmpty(actual.target);
         return actual;
     }
-    @Override public ProfileTarget recheck(boolean ready)throws Exception {
-        ProfilePackages.Readback actual=packages.read(expected.profile.userId,expected.packageName,ready,deadline.getAsLong());
+    @Override public ProfileInstallation recheck(boolean ready)throws Exception {
+        ProfilePackages.Readback actual=packages.readBound(expected,ready,deadline.getAsLong());
         ProfileTaskPolicy.need(expected.same(actual.target),"PROFILE_INSTALLATION_IDENTITY_CHANGED");
         if(ready)actual.activity.requireEligible(actual.target);
         last=actual;return actual.target;
@@ -71,7 +85,11 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
     @Override public long publicHistoryDeadline(){return deadline.getAsLong();}
     @Override public Object newCookie(){return new Binder();}
     @Override public ProfileTaskPolicy.Snapshot snapshot()throws Exception{
-        return publicForeground?targetSnapshot(activityTasks,expected,deadline):BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+        if(!publicForeground)return BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+        // The existing deadline and APK/ActivityInfo brackets remain in force.
+        // A decoded target or an old history receipt cannot supply this value.
+        recheck(false);ProfilePackages.Readback current=last;
+        return targetSnapshot(activityTasks,current.target,current.activity,deadline);
     }
     @Override public ProfileTaskPolicy.Recents recents()throws Exception{
         return ProfileTaskPolicy.Recents.parse(BackgroundTaskOrganizer.profileRecents(deadline));
@@ -89,16 +107,21 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
         ProfileTaskPolicy.need(started<deadline.getAsLong(),"PROFILE_PERMISSION_PROOF_DEADLINE");recheck(false);
         ProfilePermissionTransient.Authority before=packages.permissionController(expected.profile.userId,deadline.getAsLong());
         requireSamePermissionPair(root,leaf,"before_activity_dump");
-        snapshot().requireOnlyOwned(expected,root.display,root.id,leaf.id);
+        ProfileTaskPolicy.Snapshot beforePhysical=snapshot();
+        beforePhysical.requireOnlyOwned(expected,root.display,root.id,leaf.id);
         String chain=organizer.activitiesDump();
         ProfilePermissionTransient.Authority after=packages.permissionController(expected.profile.userId,deadline.getAsLong());
         ProfileTaskPolicy.need(before.same(after),"PROFILE_PERMISSION_SYSTEM_IDENTITY_CHANGED");
         requireSamePermissionPair(root,leaf,"after_activity_dump");recheck(false);
-        snapshot().requireOnlyOwned(expected,root.display,root.id,leaf.id);
+        ProfileTaskPolicy.Snapshot afterPhysical=snapshot();
+        afterPhysical.requireOnlyOwned(expected,root.display,root.id,leaf.id);
         ProfileTaskPolicy.need(SystemClock.elapsedRealtime()<deadline.getAsLong(),"PROFILE_PERMISSION_PROOF_DEADLINE");
         java.util.Map<String,Object> diagnostic=new java.util.LinkedHashMap<String,Object>();
-        try{return ProfilePermissionTransient.verifyWithIdentityFailure(chain,expected,root,leaf,after,
-                started,SystemClock.elapsedRealtime(),diagnostic);}
+        try{return publicForeground
+                ?ProfilePermissionTransient.verifyWithPublicPhysicalIdentityFailure(chain,expected,root,leaf,after,
+                        started,SystemClock.elapsedRealtime(),diagnostic,beforePhysical,afterPhysical)
+                :ProfilePermissionTransient.verifyWithIdentityFailure(chain,expected,root,leaf,after,
+                        started,SystemClock.elapsedRealtime(),diagnostic);}
         catch(ProfileTaskPolicy.Refusal refused){recordPermissionActivityIdentityFailure(diagnostic);throw refused;}
     }
     @Override public java.util.Map<String,Object> permissionReadMismatchEvidence(){
@@ -135,6 +158,7 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
         if(!ProfilePermissionTransient.sameTaskInfo(root,currentRoot)||!ProfilePermissionTransient.sameTaskInfo(leaf,currentLeaf))
             recordPermissionMismatch(phase,roots,leaves,root,leaf);
         if(cookieExit)ProfilePermissionTransient.requireCookieExitRead(expected,root,leaf,currentRoot,currentLeaf);
+        ProfilePermissionTransient.requireRetainedLeafCookieExitRead(expected,root,leaf,currentRoot,currentLeaf);
         ProfilePermissionTransient.requireSameRead(expected,root,leaf,currentRoot,currentLeaf);
     }
     @Override public void createRoot(Object cookie)throws Exception{organizer.createRoot(cookie);}
@@ -149,6 +173,28 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
     }
     @Override public boolean deleteRoot(Object token,ProfileOwnedTask.CleanupEffectCheck check)throws Exception{
         return organizer.deleteOwnedContainer(token,()->check.check());
+    }
+    @Override public OwnedDetachedRecentScope detachedRecentScope(ProfileOwnedTask.DetachedRecentRead read)throws Exception{
+        read.requireCurrent(expected,SystemClock.elapsedRealtime());
+        ProfileTaskPolicy.need(detachedOriginalBoot!=null&&publicForeground,"OWNED_RECENT_PLATFORM_DOMAIN");
+        recheck(false);long until=Math.min(read.deadline,deadline.getAsLong());
+        ProfilePermissionTransient.Authority before=packages.permissionController(expected.profile.userId,until);
+        OwnedDetachedRecentScope.Raw raw=OwnedDetachedRecentScopeReader.read(read.permissionPid(),until);
+        ProfilePermissionTransient.Authority after=packages.permissionController(expected.profile.userId,until);
+        ProfileTaskPolicy.need(before.same(after),"OWNED_RECENT_PERMISSION_INSTALLATION_CHANGED");
+        recheck(false);read.requireCurrent(expected,SystemClock.elapsedRealtime());
+        return OwnedDetachedRecentScope.verify(expected,after,detachedOriginalBoot,read.permissionPid(),read.permissionToken(),
+                raw,read.started,SystemClock.elapsedRealtime(),read.deadline);
+    }
+    @Override public void auditDetachedRecentPhysical(ProfileOwnedTask.RetainedPhysicalRead read,long until)throws Exception{
+        ProfileTaskPolicy.need(detachedPhysicalAudit!=null,"OWNED_RECENT_PHYSICAL_BINDING_MISSING");
+        detachedPhysicalAudit.read(read,Math.min(until,deadline.getAsLong()));
+    }
+    @Override public void removeOwnedDetachedRecent(ProfileOwnedTask.DetachedRecentPermit permit)throws Exception{
+        ProfileTaskPolicy.need(publicForeground&&detachedOriginalBoot!=null
+                &&detachedOriginalBoot.equals(OwnedDetachedRecentScopeReader.boot(deadline.getAsLong())),
+                "OWNED_RECENT_BOOT_OR_PLATFORM_CHANGED");
+        organizer.removeOwnedDetachedRecent(permit,this);
     }
     @Override public void pause()throws Exception{Thread.sleep(20);}
 }

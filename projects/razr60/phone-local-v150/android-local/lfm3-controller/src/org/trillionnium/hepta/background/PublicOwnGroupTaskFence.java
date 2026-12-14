@@ -61,7 +61,7 @@ final class PublicOwnGroupTaskFence {
     }
     private final Set<Integer> initialIds,observedOnOwned=new LinkedHashSet<Integer>();
     private final int targetUser;
-    private final ProfileTarget selectedTarget;
+    private final ProfileInstallation selectedTarget;
     private final String generation;
     private boolean retired;
     private int display=-1;
@@ -71,32 +71,35 @@ final class PublicOwnGroupTaskFence {
         initialIds=Collections.unmodifiableSet(new LinkedHashSet<Integer>(initial.allIds));
         this.targetUser=targetUser;this.generation=generation;selectedTarget=null;
     }
-    PublicOwnGroupTaskFence(ProfileTaskPolicy.Snapshot initial,ProfileTarget target,String generation)throws BrokerProtocol.Refusal{
+    PublicOwnGroupTaskFence(ProfileTaskPolicy.Snapshot initial,ProfileInstallation target,String generation)throws BrokerProtocol.Refusal{
         need(initial!=null&&target!=null&&target.profile.userId==10&&ProfileIdentity.uuid(generation),"PUBLIC_TASK_FENCE_INITIAL_INVALID");
         initialIds=Collections.unmodifiableSet(new LinkedHashSet<Integer>(initial.allIds));
         selectedTarget=target;targetUser=target.profile.userId;this.generation=generation;
     }
     synchronized boolean needsTargetIdentity(Census actual){
         if(selectedTarget==null||actual==null)return false;
-        for(Location row:actual.locations)if(row.user==targetUser&&(row.display==0||row.display==1))return true;
+        for(Location row:actual.locations)if(row.user==targetUser&&((row.display==0||row.display==1)||row.display!=display))return true;
         return false;
     }
     private static void need(boolean ok,String reason)throws BrokerProtocol.Refusal{if(!ok)throw new BrokerProtocol.Refusal(reason);}
     synchronized void observe(ProfileTaskPolicy.Snapshot actual,int ownedDisplay,long now)throws BrokerProtocol.Refusal{
-        Set<Integer> foreign=new LinkedHashSet<Integer>();
-        if(actual!=null&&selectedTarget!=null)for(int id:actual.allIds)if(actual.foreignPhysical(selectedTarget,id))foreign.add(id);
-        observeLocations(actual==null?null:locations(actual),ownedDisplay,now,foreign);
+        Set<Integer> foreign=new LinkedHashSet<Integer>(),retained=new LinkedHashSet<Integer>();
+        if(actual!=null&&selectedTarget!=null)for(int id:actual.allIds){
+            if(actual.foreignPhysical(selectedTarget,id))foreign.add(id);
+            if(actual.foreignRetained(selectedTarget,id))retained.add(id);
+        }
+        observeLocations(actual==null?null:locations(actual),ownedDisplay,now,foreign,retained);
     }
     synchronized void observe(Census actual,int ownedDisplay,long now)throws BrokerProtocol.Refusal{
-        observeLocations(actual==null?null:actual.locations,ownedDisplay,now,Collections.<Integer>emptySet());
+        observeLocations(actual==null?null:actual.locations,ownedDisplay,now,Collections.<Integer>emptySet(),Collections.<Integer>emptySet());
     }
-    private void observeLocations(java.util.List<Location> actual,int ownedDisplay,long now,Set<Integer> foreignPhysical)throws BrokerProtocol.Refusal{
+    private void observeLocations(java.util.List<Location> actual,int ownedDisplay,long now,Set<Integer> foreignPhysical,Set<Integer> retained)throws BrokerProtocol.Refusal{
         try{
             need(!retired&&actual!=null&&ownedDisplay>1&&now>=0,"PUBLIC_TASK_FENCE_UNAVAILABLE");
             need(display<0||display==ownedDisplay,"PUBLIC_TASK_FENCE_DISPLAY_CHANGED");
             Set<Integer> currentOwned=new LinkedHashSet<Integer>();
             for(Location row:actual){
-                location(row.id,row.display,row.user,ownedDisplay,foreignPhysical.contains(row.id));
+                location(row.id,row.display,row.user,ownedDisplay,foreignPhysical.contains(row.id),retained.contains(row.id));
                 if(row.display==ownedDisplay)currentOwned.add(row.id);
             }
             Set<Integer> cumulative=new LinkedHashSet<Integer>(observedOnOwned);cumulative.addAll(currentOwned);
@@ -104,10 +107,12 @@ final class PublicOwnGroupTaskFence {
             observedOnOwned.addAll(currentOwned);display=ownedDisplay;observedAt=now;
         }catch(BrokerProtocol.Refusal refused){retired=true;throw refused;}
     }
-    private void location(int id,int actualDisplay,int user,int ownedDisplay,boolean foreignPhysical)throws BrokerProtocol.Refusal{
+    private void location(int id,int actualDisplay,int user,int ownedDisplay,boolean foreignPhysical,boolean retained)throws BrokerProtocol.Refusal{
+        if(retained)need(initialIds.contains(id)&&actualDisplay>1&&actualDisplay!=ownedDisplay,"PUBLIC_RETAINED_TASK_NOT_INITIAL_FOREIGN");
         if(actualDisplay==0||actualDisplay==1)
             need(targetUser==0||user!=targetUser||foreignPhysical,"PUBLIC_TARGET_PROFILE_ON_PHYSICAL_DISPLAY");
-        if(targetUser>0&&user==targetUser)need(actualDisplay==ownedDisplay||foreignPhysical&&(actualDisplay==0||actualDisplay==1),"PUBLIC_TARGET_PROFILE_ON_FOREIGN_DISPLAY");
+        if(targetUser>0&&user==targetUser)need(actualDisplay==ownedDisplay||foreignPhysical&&(actualDisplay==0||actualDisplay==1)
+                ||retained&&actualDisplay>1,"PUBLIC_TARGET_PROFILE_ON_FOREIGN_DISPLAY");
         if(actualDisplay==ownedDisplay)need(!initialIds.contains(id),"PUBLIC_PREEXISTING_TASK_MOVED_TO_OWNED_DISPLAY");
         else need(!observedOnOwned.contains(id),"PUBLIC_OBSERVED_OWNED_TASK_ESCAPED");
     }

@@ -27,7 +27,7 @@ final class LocalModelImportFile {
         final String id,directory,filename,sha256;final long bytes;
         Pin(String id,String directory,String filename,long bytes,String sha256){
             if(id==null||!id.matches("[a-zA-Z0-9._/-]{1,160}")
-                    ||!("model".equals(directory)||"gui-owl-model".equals(directory)||"lfm3-vl-model".equals(directory)||"gemma4-e2b-vl-model".equals(directory))
+                    ||!("model".equals(directory)||"gui-owl-model".equals(directory)||"lfm3-vl-model".equals(directory)||"gemma4-e2b-vl-model".equals(directory)||"sico-gui-model".equals(directory))
                     ||filename==null||!filename.matches("[a-zA-Z0-9._-]+[.]gguf")
                     ||bytes<=0||sha256==null||!sha256.matches("[0-9a-f]{64}"))
                 throw new IllegalArgumentException("固定模型文件参数无效");

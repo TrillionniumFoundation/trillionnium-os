@@ -235,14 +235,16 @@ public final class PublicProfileAbsenceRecovery {
                     &&Boolean.TRUE.equals(readback.get("root_rpc_registered"))
                     &&Boolean.FALSE.equals(readback.get("serialization_grants_authority")),"PUBLIC_POSTLAUNCH_APP_READBACK");
             if(startupResponseOnly)requireStartupResponse(response,readback);
-            JSONObject cleaned=terminal.getJSONObject("profile_cleanup");
+            JSONObject originalCleaned=terminal.getJSONObject("profile_cleanup");
+            JSONObject cleaned=OwnedDetachedRecentEvidence.isNormal(originalCleaned)
+                    ?PublicProfileBusinessAbsenceRecovery.Request.returnedCleanupFieldView(originalCleaned):originalCleaned;
             JSONObject history=cleaned.getJSONObject("public_foreign_recent_history");
             boolean concurrent="hepta.public-profile-history-custody.v2".equals(string(history,"schema"));
             String historyScope=concurrent?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved";
             ProfilePrelaunchRecovery.keys(cleaned,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid",
                     "cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","owned_tasks",
                     "public_foreign_recent_history","recents_absence_scope");
-            need((startupResponseOnly||same(cleaned,response.getJSONObject("profile_cleanup")))
+            need((startupResponseOnly||same(originalCleaned,response.getJSONObject("profile_cleanup")))
                     &&"hepta.profile-task-cleanup.v1".equals(string(cleaned,"schema"))&&generation.equals(string(cleaned,"generation"))
                     &&number(cleaned,"display_id")==displayId&&target.sha256.equals(string(cleaned,"target_sha256"))
                     &&number(cleaned,"user_id")==target.profile.userId&&number(cleaned,"user_serial")==target.profile.serial
@@ -383,8 +385,11 @@ public final class PublicProfileAbsenceRecovery {
             for(ProfileTaskPolicy.Leaf leaf:live.leaves.values())need(leaf.display!=displayId,"PUBLIC_POSTLAUNCH_RECORDED_DISPLAY_TASK_PRESENT");
         }
         public void requireRecordedRecentsAbsent(String raw)throws Exception{
+            requireRecordedRecentsAbsent(raw,null);
+        }
+        void requireRecordedRecentsAbsent(String raw,PublicProfileRecentHistory.HistoryContext context)throws Exception{
             if(!postlaunch)return;
-            PublicOwnGroupPhysicalFence.RecentCensus census=PublicOwnGroupPhysicalFence.inspectRecents(raw);
+            PublicOwnGroupPhysicalFence.RecentCensus census=PublicProfileRecentHistory.inspectAbsenceRecents(raw,target,context);
             need(!census.allIds.contains(ownedRootTaskId)&&!census.allIds.contains(ownedLeafTaskId),"PUBLIC_POSTLAUNCH_RECENT_OWNED_ID_REUSED");
             for(PublicOwnGroupPhysicalFence.RecentRecord row:census.records.values())
                 need(row.root!=ownedRootTaskId&&row.root!=ownedLeafTaskId&&row.display!=displayId,"PUBLIC_POSTLAUNCH_RECENT_OWNED_LOCATION_PRESENT");
@@ -461,7 +466,8 @@ public final class PublicProfileAbsenceRecovery {
         need(Boolean.valueOf(!r.postlaunch).equals(value.get("historical_creation_unknown"))
                 &&Boolean.valueOf(!r.postlaunch).equals(value.get("business_dispatch_absent_in_original_receipts")),"PUBLIC_RECOVERY_PROOF_PHASE_FLAGS");
         need(Boolean.FALSE.equals(value.get("automatic_resume"))&&Boolean.FALSE.equals(value.get("broker_release_response")),"PUBLIC_RECOVERY_PROOF_FLAGS");
-        JSONObject first=value.getJSONObject("before"),last=value.getJSONObject("after");sample(first,r,begin,end);sample(last,r,begin,end);
+        JSONObject first=value.getJSONObject("before"),last=value.getJSONObject("after");
+        PublicProfileRecentHistory.HistoryContext firstContext=sample(first,r,begin,end),lastContext=sample(last,r,begin,end);
         need(number(first,"finished_elapsed_ms")<=number(last,"started_elapsed_ms")&&same(first.getJSONObject("physical"),last.getJSONObject("physical"))
                 &&number(first.getJSONObject("process"),"self_pid")==number(last.getJSONObject("process"),"self_pid")
                 &&number(first.getJSONObject("process"),"self_start_ticks")==number(last.getJSONObject("process"),"self_start_ticks"),"PUBLIC_RECOVERY_DOUBLE_SAMPLE_CHANGED");
@@ -469,10 +475,10 @@ public final class PublicProfileAbsenceRecovery {
         // Rebuild both complete public history proofs, preserving all unrelated
         // records and their order; only naturally increasing inactivity may differ.
         long ageAdvanceSeconds=(number(last,"finished_elapsed_ms")-number(first,"started_elapsed_ms"))/1000+2;
-        PublicProfileRecentHistory.requireSameEvidence(first.getJSONObject("recents"),last.getJSONObject("recents"),r.target,ageAdvanceSeconds);
+        PublicProfileRecentHistory.requireSameEvidence(first.getJSONObject("recents"),last.getJSONObject("recents"),r.target,ageAdvanceSeconds,firstContext,lastContext);
         return object(value.toString().getBytes(StandardCharsets.UTF_8));
     }
-    private static void sample(JSONObject s,Request r,long begin,long end)throws Exception{
+    private static PublicProfileRecentHistory.HistoryContext sample(JSONObject s,Request r,long begin,long end)throws Exception{
         ProfilePrelaunchRecovery.keys(s,"started_elapsed_ms","finished_elapsed_ms","process","live","recents","displays","physical","target_sha256");
         long a=number(s,"started_elapsed_ms"),b=number(s,"finished_elapsed_ms");need(a>=begin&&b>=a&&b<=end&&r.target.sha256.equals(string(s,"target_sha256")),"PUBLIC_RECOVERY_SAMPLE_CLOCK");
         JSONObject p=s.getJSONObject("process");ProfilePrelaunchRecovery.processEvidenceKeys(p,false);
@@ -482,6 +488,15 @@ public final class PublicProfileAbsenceRecovery {
                 &&number(p,"inspected_count")>0&&number(p,"inspected_count")<=number(p,"process_count")
                 &&ProfileIdentity.hash(string(p,"inventory_sha256")),"PUBLIC_RECOVERY_PROCESS_SAMPLE");
         JSONObject live=s.getJSONObject("live"),recent=s.getJSONObject("recents"),displays=s.getJSONObject("displays");
+        if(recent.has("foreign_retained_read")){
+            JSONObject retained=recent.getJSONObject("foreign_retained_read");
+            need(number(retained,"owner_uid")==r.ownerUid&&number(retained,"read_started_elapsed_ms")>=a
+                    &&number(retained,"read_finished_elapsed_ms")<=b&&number(retained,"deadline_elapsed_ms")<=r.deadline,
+                    "PUBLIC_RECOVERY_RETAINED_FOREIGN_CONTEXT");
+            JSONArray retainedIds=retained.getJSONArray("retained_task_ids");
+            if(r.postlaunch)for(int i=0;i<retainedIds.length();i++)need(numberAt(retainedIds,i)!=r.ownedRootTaskId
+                    &&numberAt(retainedIds,i)!=r.ownedLeafTaskId,"PUBLIC_RECOVERY_RETAINED_OWNED_COLLISION");
+        }
         if(r.postlaunch){
             ProfilePrelaunchRecovery.keys(live,"complete","root_count","leaf_count","snapshot_sha256","target_user_id","target_task_ids",
                     "all_task_ids","recorded_owned_ids_absent","recorded_display_empty");
@@ -493,18 +508,21 @@ public final class PublicProfileAbsenceRecovery {
             ProfilePrelaunchRecovery.keys(displays,"complete","count","snapshot_sha256","exact_name_absent","recorded_id_absent");
             need(Boolean.TRUE.equals(displays.get("recorded_id_absent")),"PUBLIC_POSTLAUNCH_DISPLAY_ID_REUSED");
         }else{
-            ProfilePrelaunchRecovery.keys(live,"complete","root_count","leaf_count","snapshot_sha256","target_user_id","target_task_ids");
+            if(live.has("all_task_ids"))ProfilePrelaunchRecovery.keys(live,"complete","root_count","leaf_count","snapshot_sha256","target_user_id","target_task_ids","all_task_ids");
+            else ProfilePrelaunchRecovery.keys(live,"complete","root_count","leaf_count","snapshot_sha256","target_user_id","target_task_ids");
             ProfilePrelaunchRecovery.keys(displays,"complete","count","snapshot_sha256","exact_name_absent");
         }
         need(Boolean.TRUE.equals(live.get("complete"))&&number(live,"root_count")>0&&number(live,"root_count")<=ProfileTaskPolicy.MAX_ROOTS
                 &&number(live,"leaf_count")>=0&&number(live,"leaf_count")<=ProfileTaskPolicy.MAX_LEAVES&&ProfileIdentity.hash(string(live,"snapshot_sha256"))
                 &&number(live,"target_user_id")==10&&live.getJSONArray("target_task_ids").length()==0,"PUBLIC_RECOVERY_LIVE_SAMPLE");
-        PublicProfileRecentHistory.requireSameEvidence(recent,recent,r.target);
-        r.requireRecordedRecentsAbsent(string(recent,"raw_text"));
+        PublicProfileRecentHistory.HistoryContext context=PublicProfileRecentHistory.recordedContext(s,r.target);
+        PublicProfileRecentHistory.requireSameEvidence(recent,recent,r.target,0,context,context);
+        r.requireRecordedRecentsAbsent(PublicProfileRecentHistory.verifiedRawText(recent,r.target,context),context);
         need(Boolean.TRUE.equals(displays.get("complete"))&&number(displays,"count")>=2&&number(displays,"count")<=256
                 &&ProfileIdentity.hash(string(displays,"snapshot_sha256"))&&Boolean.TRUE.equals(displays.get("exact_name_absent")),"PUBLIC_RECOVERY_DISPLAY_SAMPLE");
         JSONObject physical=s.getJSONObject("physical");ProfilePrelaunchRecovery.keys(physical,"0","1");
         need(ProfileIdentity.hash(string(physical,"0"))&&ProfileIdentity.hash(string(physical,"1")),"PUBLIC_RECOVERY_PHYSICAL_SAMPLE");
+        return context;
     }
     public static JSONObject object(byte[] b)throws Exception{return ProfilePrelaunchRecovery.object(b);}
     public static String string(JSONObject o,String k)throws Exception{return ProfilePrelaunchRecovery.string(o,k);}

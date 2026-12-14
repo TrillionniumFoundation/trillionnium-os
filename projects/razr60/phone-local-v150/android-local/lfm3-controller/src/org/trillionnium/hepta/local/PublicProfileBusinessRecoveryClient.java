@@ -75,7 +75,7 @@ final class PublicProfileBusinessRecoveryClient {
         if(MobiMindPrivateFiles.exists(new File(root.path,"control-tasks/"+task+"/native-app-retired.json")))return true;
         JSONObject result=object(MobiMindPrivateFiles.read(new File(root.path,"control-tasks/"+task+"/result.json"),
                 PublicProfileBusinessAbsenceRecovery.MAX_ORIGINAL,true).bytes);
-        PublicProfileBusinessAbsenceRecovery.requirePreparationWithoutNativeSession(result,task);
+        PublicProfileBusinessAbsenceRecovery.requirePreModelRecoveryOriginal(result,task);
         root.unchanged(context);return true; // Complete custody originals are validated on the owned worker before any socket effect.
     }
     private static String originPath(JSONObject current)throws Exception{
@@ -111,9 +111,25 @@ final class PublicProfileBusinessRecoveryClient {
             else {separatePreparation.check();if(!request.retainedBeforeNativeSession)throw new IOException("独立准备清理不接受已分配模型会话");}
         }
         byte[] archiveBytes()throws Exception{return request.archiveBytes();}
+        /** A private, fully bound consumed reply is only a prerequisite for the
+         * following independent current checker. It never authorizes another
+         * cleanup/finalizer send and does not retire or acknowledge the lease. */
+        boolean requireConsumedLiveReadOnly()throws Exception{
+            if(!request.manifest.liveOnly&&request.retainedLive==null)return false;
+            if(separatePreparation!=null||!request.manifest.liveOnly||request.retainedLive==null)
+                throw new IOException("已消费清理回执缺少普通恢复的独立只读绑定");
+            check.checkBusiness(request.taskId,request.ownerSha256);requirePermissionIdle();
+            inputs.unchanged(true);request.requireFence(SystemClock.elapsedRealtime(),boot(context));
+            request.requireRetainedCleanupEffectOrigin(); // Rejection gate only; no mutation capability.
+            if(!PublicProfileBusinessAbsenceRecovery.same(request.controller(),RecoveryControllerIdentity.read(
+                    context,android.os.Process.myUid(),request.deadline)))throw new IOException("读取已消费回执期间安装代码发生变化");
+            inputs.unchanged(true);check.checkBusiness(request.taskId,request.ownerSha256);
+            request.requireFence(SystemClock.elapsedRealtime(),boot(context));return true;
+        }
         void beforeEffect()throws Exception{
             check.checkBusiness(request.taskId,request.ownerSha256);requirePermissionIdle();
             inputs.unchanged(true);request.requireFence(SystemClock.elapsedRealtime(),separatePreparation==null?boot(context):separatePreparation.observedBootCount());
+            request.requireRetainedCleanupEffectOrigin();
             if(!request.retainedCurrentAbsenceRequired())throw new IOException("独立清理入口需要原始未确认退出的保留租约");
         }
         void afterEffect()throws Exception{
@@ -138,7 +154,8 @@ final class PublicProfileBusinessRecoveryClient {
         if(Looper.myLooper()==Looper.getMainLooper())throw new IllegalStateException("保留租约原件核验必须在后台执行");
         if(check==null||workPending())throw new IOException("保留租约清理缺少独立队列预约或检查器尚未排空");
         check.check();LocalProbeApplication.requirePermissionPreparationIdle(context);
-        Inputs inputs=new Inputs(context,journal);check.checkBusiness(inputs.taskId,inputs.ownerSha);inputs.readAll();requireModelGeneration(inputs);
+        Inputs inputs=new Inputs(context,journal);check.checkBusiness(inputs.taskId,inputs.ownerSha);inputs.readAll();
+        inputs.readRetainedAttempt();requireModelGeneration(inputs);
         JSONObject controller=RecoveryControllerIdentity.read(context,android.os.Process.myUid(),SystemClock.elapsedRealtime()+PublicProfileBusinessAbsenceRecovery.LIMIT_MS);
         if(!new File(context.getApplicationInfo().sourceDir).getCanonicalPath().equals(string(controller,"source_path")))
             throw new IOException("保留租约清理的当前代码与实际安装身份不一致");
@@ -268,6 +285,8 @@ final class PublicProfileBusinessRecoveryClient {
                     .put("business_steps",request.steps).put("model_requests",request.modelRequests).put("rewrites_original_task_result",false)
                     .put("acknowledges_control_session",false).put("automatic_resume",false);
             if(liveOnly)out.put("current_live_absence_verified",true).put("recent_history_removed",false).put("same_app_launch_admitted",false);
+            if(request.releasedPreparationExitUnknown)out.put("historical_model_exit_verified",false).put("historical_broker_release_observed",false)
+                    .put("historical_broker_process",request.historicalBrokerProcess());
             if(request.retainedAfterBusiness)out.put("historical_model_exit_verified",true).put("historical_broker_release_observed",false)
                     .put("original_history_refusal",request.originalHistoryRefusal()).put("historical_broker_process",request.historicalBrokerProcess());
             return out;
@@ -340,7 +359,7 @@ final class PublicProfileBusinessRecoveryClient {
             }
             JSONObject result=object(get("control-tasks/"+taskId+"/result.json"));
             if(result.getJSONObject("model_session").get("worker_generation")==JSONObject.NULL){
-                PublicProfileBusinessAbsenceRecovery.requirePreparationWithoutNativeSession(result,taskId);
+                PublicProfileBusinessAbsenceRecovery.requirePreModelRecoveryOriginal(result,taskId);
                 beforeNativeSession=true;unchanged(true);return;
             }
             String generation=string(result.getJSONObject("model_session"),"worker_generation");
@@ -373,7 +392,9 @@ final class PublicProfileBusinessRecoveryClient {
         }
         private boolean liveOnly;
         /** Examine only this generation's immutable claim and derived attempt.
-         * Failed/unknown old attempts stay on the strict full-absence route. */
+         * A recognized live reply still needs complete private Scope binding;
+         * only its one known diagnostic-vocabulary failure can be revalidated.
+         * Missing/unknown replies retain the strict original route. */
         void readRetainedAttempt()throws Exception{
             JSONObject journal=object(get(PublicProfileBusinessAbsenceRecovery.JOURNAL));
             String generation=string(journal,"generation");
@@ -427,7 +448,7 @@ final class PublicProfileBusinessRecoveryClient {
     private static void requireModelGeneration(Inputs inputs)throws Exception{
         JSONObject result=object(inputs.get("control-tasks/"+inputs.taskId+"/result.json"));
         if(inputs.beforeNativeSession){
-            PublicProfileBusinessAbsenceRecovery.requirePreparationWithoutNativeSession(result,inputs.taskId);
+            PublicProfileBusinessAbsenceRecovery.requirePreModelRecoveryOriginal(result,inputs.taskId);
             inputs.stableMetadata();return; // No model generation was allocated; the complete task membership is checked by Request.
         }
         String generation=string(result.getJSONObject("model_session"),"worker_generation"),prefix="runs/"+generation+"/";

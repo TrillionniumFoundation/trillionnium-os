@@ -96,7 +96,7 @@ public final class ProfilePostlaunchRecoveryMain {
         }
         System.exit(exit);
     }
-    private static JSONObject liveEvidence(ProfileTaskPolicy.Snapshot snapshot,ProfileTarget target,int recordedDisplay)throws Exception{
+    private static JSONObject liveEvidence(ProfileTaskPolicy.Snapshot snapshot,ProfileInstallation target,int recordedDisplay)throws Exception{
         snapshot.requireDedicatedEmpty(target);
         for(ProfileTaskPolicy.Root row:snapshot.roots)
             ProfilePostlaunchRecovery.need(row.display!=recordedDisplay,"RECOVERY_OLD_DISPLAY_ROOT_PRESENT");

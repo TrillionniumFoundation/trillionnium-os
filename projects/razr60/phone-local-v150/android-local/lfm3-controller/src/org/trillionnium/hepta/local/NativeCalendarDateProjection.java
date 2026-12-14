@@ -48,6 +48,13 @@ final class NativeCalendarDateProjection {
         }
         Pixels crop(NativeCalendarDateIntent.Rect rect){return new Pixels(this,rect);}
         boolean same(Pixels other){return other!=null&&width==other.width&&height==other.height&&Arrays.equals(argb,other.argb);}
+        boolean same(Pixels other,NativeCalendarDateIntent.Rect area){
+            need(other!=null&&width==other.width&&height==other.height&&area!=null
+                    &&area.right<=width&&area.bottom<=height,"same complete bounded pixel canvases required");
+            for(int y=area.top;y<area.bottom;y++)for(int x=area.left;x<area.right;x++)
+                if(argb[y*width+x]!=other.argb[y*width+x])return false;
+            return true;
+        }
         String sha256()throws Exception{
             MessageDigest digest=MessageDigest.getInstance("SHA-256");
             byte[] row=new byte[width*4];
@@ -225,6 +232,10 @@ final class NativeCalendarDateProjection {
     Map<String,Object> evidence(){Map<String,Object> copy=new LinkedHashMap<String,Object>(evidence);
         copy.put("projection_sha256",projectionSha256);return NativeAppEvidence.immutableMap(copy);}
     Map<String,Object> requireFreshPixels(NativeCalendarDateEnvelope current)throws Exception{
+        return requireFreshPixels(current,null,null);
+    }
+    Map<String,Object> requireFreshPixels(NativeCalendarDateEnvelope current,
+            NativeCalendarOcrEvidence.Grid originalOcr,NativeCalendarDateIntent intent)throws Exception{
         need(current!=null&&current.projection==null,"fresh original full-frame capture required");
         Geometry freshGeometry=new Geometry(current);
         need(geometry.evidence.equals(freshGeometry.evidence),"fresh observed month title and week-row geometry changed");
@@ -233,17 +244,47 @@ final class NativeCalendarDateProjection {
         Pixels decoded=codec.decode(raw.bytes);
         need(decoded.width==current.image.width&&decoded.height==current.image.height,"fresh decoded full-frame geometry differs");
         Pixels fresh=decoded.crop(sourceRect);
-        need(protectedPixels.same(fresh),"fresh month-title and complete target-month pixels changed");
+        NativeCalendarOcrEvidence.DatePixelBands semantic=compareDatePixels(fresh,originalOcr,intent);
+        boolean wholeMonthIdentical=semantic==null;
         String freshSha=fresh.sha256();raw.unchangedPath();current.requireUnchangedOriginal();requireStoredModel();
-        Map<String,Object> value=new LinkedHashMap<String,Object>();value.put("schema","hepta.native-calendar-protected-pixel-comparison.v1");
+        Map<String,Object> value=new LinkedHashMap<String,Object>();value.put("schema",wholeMonthIdentical
+                ?"hepta.native-calendar-protected-pixel-comparison.v1":"hepta.native-calendar-date-state-pixel-comparison.v2");
         value.put("projection_sha256",projectionSha256);value.put("source_screen_sha256",original.pngSha256);
         value.put("fresh_screen_sha256",current.pngSha256);value.put("source_rect",sourceRect.evidence());
-        value.put("source_protected_argb_sha256",protectedArgbSha256);value.put("fresh_protected_argb_sha256",freshSha);
-        value.put("protected_pixel_count",(long)fresh.width*fresh.height);value.put("all_protected_pixels_identical",true);
-        value.put("month_title_and_complete_month_region_protected",true);value.put("complete_tree_and_state_required",true);
+        if(wholeMonthIdentical){
+            value.put("source_protected_argb_sha256",protectedArgbSha256);value.put("fresh_protected_argb_sha256",freshSha);
+        }else{
+            // These hashes cover the archived whole crop, including pixels
+            // outside the enumerated date-selection comparison regions.
+            value.put("source_whole_month_argb_sha256",protectedArgbSha256);value.put("fresh_whole_month_argb_sha256",freshSha);
+        }
+        value.put("protected_pixel_count",wholeMonthIdentical?(long)fresh.width*fresh.height:semantic.regionPixelCount);
+        value.put("all_protected_pixels_identical",true);
+        value.put("month_title_and_complete_month_region_protected",wholeMonthIdentical);value.put("complete_tree_and_state_required",true);
+        if(semantic!=null){
+            value.put("protected_pixel_count_includes_region_overlap",true);
+            value.put("original_date_state_regions",semantic.evidence);
+            value.put("month_title_and_all_observed_date_state_bands_protected",true);
+            value.put("complete_model_target_cell_protected",true);
+            value.put("source_and_fresh_whole_month_pixels_identical",false);
+            value.put("lower_price_or_non_date_pixels_are_date_authority",false);
+            value.put("calendar_hint_price_is_business_result",false);
+        }
         value.put("full_screenshot_bytes_identical",original.pngSha256.equals(current.pngSha256));
         value.put("outside_region_pixels_grant_authority",false);value.put("pixel_tolerance",0);
         value.put("grants_dispatch_authority",false);return NativeAppEvidence.immutableMap(value);
+    }
+    /** Pure exact-pixel comparison only. The enclosing production method owns
+     * all current capture, whole-file, owner and geometry checks. */
+    private NativeCalendarOcrEvidence.DatePixelBands compareDatePixels(Pixels fresh,
+            NativeCalendarOcrEvidence.Grid originalOcr,NativeCalendarDateIntent intent){
+        if(protectedPixels.same(fresh))return null;
+        need(originalOcr!=null&&intent!=null,"fresh month-title and complete target-month pixels changed");
+        NativeCalendarOcrEvidence.DatePixelBands semantic=originalOcr.datePixelBands(this,intent);
+        semantic.requireFor(this,intent);
+        for(NativeCalendarDateIntent.Rect region:semantic.regions)
+            need(protectedPixels.same(fresh,region),"fresh month title, date/state band or complete target cell changed");
+        return semantic;
     }
     /** Covers every integer pixel intersecting the full rational day column,
      * including both fractional edge strips and the complete observed row height.
@@ -256,6 +297,78 @@ final class NativeCalendarDateProjection {
         int right=Math.toIntExact((long)row.left-sourceRect.left+(width*(column+1L)+6L)/7L);
         return new NativeCalendarDateIntent.Rect(left,row.top-sourceRect.top,right,row.bottom-sourceRect.top);
     }
+    /** Exact original pixels may prove that overlapping OCR rectangle edges
+     * contain only the same surrounding cell color. This never changes a box,
+     * interprets a numeral, repairs OCR or supplies an input capability. */
+    private static Integer uniformOcrBoundary(Pixels pixels,NativeCalendarDateIntent.Rect cell,
+            NativeCalendarDateIntent.Rect date,NativeCalendarDateIntent.Rect price){
+        if(pixels==null||cell==null||date==null||price==null
+                ||cell.right>pixels.width||cell.bottom>pixels.height
+                ||!cell.contains(date)||!cell.contains(price)
+                ||date.top>=price.top||price.top>=date.bottom||date.bottom>=price.bottom)return null;
+        int left=Math.min(date.left,price.left),right=Math.max(date.right,price.right);
+        // Both full-height side margins must exist inside the original slot.
+        // Do not crop down to the text intersection or infer a background color.
+        if(left<=cell.left||right>=cell.right)return null;
+        NativeCalendarDateIntent.Rect overlap=new NativeCalendarDateIntent.Rect(cell.left,price.top,cell.right,date.bottom);
+        NativeCalendarDateIntent.Rect leftMargin=new NativeCalendarDateIntent.Rect(cell.left,date.top,left,price.bottom);
+        NativeCalendarDateIntent.Rect rightMargin=new NativeCalendarDateIntent.Rect(right,date.top,cell.right,price.bottom);
+        Integer color=pixels.uniformArgb(overlap);
+        if(color==null||!color.equals(pixels.uniformArgb(leftMargin))||!color.equals(pixels.uniformArgb(rightMargin))
+                ||pixels.uniformArgb(date)!=null||pixels.uniformArgb(price)!=null)return null;
+        return color;
+    }
+    OcrDatePriceSeparation originalOcrDatePriceSeparation(int slot,NativeCalendarDateIntent.Rect date,
+            NativeCalendarDateIntent.Rect price){
+        List<NativeCalendarDateIntent.Rect> cells=modelCellCandidates();
+        if(slot<0||slot>=cells.size())return null;
+        NativeCalendarDateIntent.Rect cell=cells.get(slot);
+        Integer color=uniformOcrBoundary(protectedPixels,cell,date,price);
+        return color==null?null:new OcrDatePriceSeparation(this,slot,cell,date,price,color.intValue());
+    }
+    /** A private immutable data proof bound to this exact protected projection. */
+    static final class OcrDatePriceSeparation {
+        private final NativeCalendarDateProjection projection;
+        private final int slot;
+        private final NativeCalendarDateIntent.Rect date,price;
+        private final Map<String,Object> value;
+        private OcrDatePriceSeparation(NativeCalendarDateProjection p,int slot,NativeCalendarDateIntent.Rect cell,
+                NativeCalendarDateIntent.Rect date,NativeCalendarDateIntent.Rect price,int color){
+            projection=p;this.slot=slot;this.date=date;this.price=price;
+            int left=Math.min(date.left,price.left),right=Math.max(date.right,price.right);
+            NativeCalendarDateIntent.Rect overlap=new NativeCalendarDateIntent.Rect(cell.left,price.top,cell.right,date.bottom);
+            NativeCalendarDateIntent.Rect leftMargin=new NativeCalendarDateIntent.Rect(cell.left,date.top,left,price.bottom);
+            NativeCalendarDateIntent.Rect rightMargin=new NativeCalendarDateIntent.Rect(right,date.top,cell.right,price.bottom);
+            Map<String,Object> e=new LinkedHashMap<String,Object>();
+            e.put("schema","hepta.native-calendar-original-ocr-pixel-separation.v1");
+            e.put("task_id",p.original.facts.taskId);e.put("owner_sha256",p.original.facts.ownerSha);
+            e.put("observation_id",p.original.facts.observationId);e.put("background_generation",p.original.facts.generation);
+            e.put("display_id",p.original.facts.displayId);e.put("window_id",p.original.facts.windowId);
+            e.put("source_screen_sha256",p.original.pngSha256);e.put("model_image_sha256",p.modelPngSha256);
+            e.put("model_image_width",p.protectedPixels.width);e.put("model_image_height",p.protectedPixels.height);
+            e.put("projection_sha256",p.projectionSha256);e.put("protected_argb_sha256",p.protectedArgbSha256);
+            e.put("source_rect",p.sourceRect.evidence());e.put("target_slot_index",slot);
+            e.put("coordinate_space","crop_pixels");e.put("original_inner_cell",cell.evidence());
+            e.put("original_date_box",date.evidence());e.put("original_price_box",price.evidence());
+            e.put("whole_inner_width_overlap_band",overlap.evidence());
+            e.put("whole_box_height_left_margin",leftMargin.evidence());e.put("whole_box_height_right_margin",rightMargin.evidence());
+            e.put("uniform_argb",String.format(java.util.Locale.ROOT,"%08x",color));
+            e.put("overlap_height",date.bottom-price.top);e.put("pixel_tolerance",0);
+            e.put("all_separator_and_margin_pixels_identical",true);e.put("both_original_text_boxes_are_nonuniform",true);
+            e.put("color_was_observed_not_preselected",true);e.put("original_ocr_boxes_rewritten",false);
+            e.put("ocr_text_repaired",false);e.put("date_arithmetic_performed",false);
+            e.put("model_transcript_created",false);e.put("date_selection_verified",false);e.put("grants_dispatch_authority",false);
+            value=NativeAppEvidence.immutableMap(e);
+        }
+        void requireFor(NativeCalendarDateProjection expected,int target,NativeCalendarDateIntent.Rect actualDate,
+                NativeCalendarDateIntent.Rect actualPrice){
+            need(projection==expected&&slot==target&&actualDate!=null&&actualPrice!=null
+                    &&date.evidence().equals(actualDate.evidence())&&price.evidence().equals(actualPrice.evidence()),
+                    "same original projection, slot and unmodified OCR rectangles required");
+        }
+        Map<String,Object> evidence(){return value;}
+    }
+    NativeCalendarDateIntent.Rect completeCellPixelCover(int index){return cellPixelCover(index);}
     boolean uniformEmptySlot(int index){
         need(index>=0&&index<geometry.rows.size()*7,"observed whole-cell index required");
         return uniformEmptySlots.contains(index);
@@ -310,7 +423,7 @@ final class NativeCalendarDateProjection {
                 &&requestedDay>=1&&requestedDay<=31,"bounded original visible-day transcription required");
         String[] rows=visibleDays.split(";",-1);
         need(rows.length==geometry.rows.size(),"transcription must cover every actually observed week row");
-        boolean[] seen=new boolean[32];int at=0,target=-1,previous=0;
+        boolean[] seen=new boolean[32];int at=0,target=-1,previous=0,previousIndex=-1;
         for(String row:rows){
             String[] columns=row.split(",",-1);
             need(columns.length==7,"each observed week row requires exactly seven transcribed slots");
@@ -321,7 +434,11 @@ final class NativeCalendarDateProjection {
                 need(day<=original.observedMonth.lengthOfMonth(),"transcribed day does not belong to the observed month");
                 if(day>0){
                     need(!seen[day]&&day>previous,"visible month day readings must be unique and ordered");
-                    seen[day]=true;previous=day;
+                    // A missing/unreadable slot remains 0. This is a veto only:
+                    // it never fills a date or chooses a weekday origin.
+                    need(previousIndex<0||day-previous==at-previousIndex,
+                            "nonzero day spacing differs from the original slot spacing");
+                    seen[day]=true;previous=day;previousIndex=at;
                     if(day==requestedDay){need(target<0,"requested day transcription is ambiguous");target=at;}
                 }
                 at++;
