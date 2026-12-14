@@ -1,7 +1,7 @@
 # Hepta public source checkpoints
 
 The [current exact owner source snapshot](release-sources/current/README.md)
-identifies actual **233 / 0.233.0-geniex013-mm2**. Its explicit source mapping and
+identifies actual **236 / 0.236.0-geniex013-mm2**. Its explicit source mapping and
 existing build/sign/full-JAR qualification originals are version-bound.
 This source publication does not evaluate phone installation, recovery or
 business acceptance, and it does not reproduce a public APK.
@@ -9,7 +9,7 @@ business acceptance, and it does not reproduce a public APK.
 Use the [assembly contract](release-sources/current/SOURCE-PUBLICATION.json)
 and [branch boundary](release-sources/current/BRANCH-DIFFERENCES.md). The public
 root source is not implicitly substituted for the owner overlay. The previous
-published snapshot remains at its [immutable Git commit](https://github.com/TrillionniumFoundation/trillionnium-os/tree/f8b740274fba05fe8f4bad9aa94270ddd6828b39/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current). Historical
+published snapshot remains at its [immutable Git commit](https://github.com/TrillionniumFoundation/trillionnium-os/tree/c896c962c7a0ef99a75f9e3936e802638f21ad1a/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current). Historical
 build results and instructions below retain their original subjects.
 
 # Historical Hepta 0.226.0 checkpoint

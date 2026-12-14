@@ -100,7 +100,7 @@ final class GeneralAppResource {
             long until=SystemClock.elapsedRealtime()+4500;
             while(true){
                 if(owner.cancelled())throw new IllegalStateException("所选应用任务已停止");
-                try{rpc("create",-1,-1,Math.min(expires,SystemClock.elapsedRealtime()+3000),false);break;}
+                try{rpc("create",-1,-1,Math.min(expires,SystemClock.elapsedRealtime()+7000),false);break;}
                 catch(BackgroundSession.ConnectionUnavailable noWrite){if(SystemClock.elapsedRealtime()>=until)throw noWrite;Thread.sleep(80);}
             }
             requireReadActive();save(false);launchAttempted=true;save(false);
