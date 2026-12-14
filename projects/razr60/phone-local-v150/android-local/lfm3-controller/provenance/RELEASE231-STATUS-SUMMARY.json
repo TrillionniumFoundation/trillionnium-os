@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.public231.release-status-summary.v1",
+  "version_code": 231,
+  "version_name": "0.231.0-geniex013-mm2",
+  "actual_build": {
+    "passed": true,
+    "full_java_compilation": true,
+    "java_sources": 380,
+    "java_classes": 1716,
+    "unsigned_apk": {
+      "bytes": 47977087,
+      "sha256": "b08a7dc8ab5fed58ddf049a80d7ddc0f6a30249bedaacc00c2284080355f1a0a"
+    },
+    "build_result": {
+      "bytes": 62804,
+      "sha256": "11a2b31831070a064ba2428f42a26079ae0f6aa01461889498eae2874224468a"
+    }
+  },
+  "separate_actual_signing": {
+    "passed": true,
+    "signed": true,
+    "signed_apk": {
+      "bytes": 47990190,
+      "sha256": "8d0dc87f5847705934985afe682fc963b4e68ec57fed93e94816070ca06c2121"
+    },
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "signing_result": {
+      "bytes": 19020,
+      "sha256": "cbc5c42f543a5d9213b0c247922155e2fcfad0567bf06efc3eded5b34406bb44"
+    },
+    "wrapper_result": {
+      "bytes": 1953,
+      "sha256": "784c4ae599f132673f56ff4a01cbca023a304a9b35b1cc32010ba82a65c14384"
+    },
+    "signer_invocations": 1,
+    "existing_signing_key_retained": true,
+    "qualified_inputs_unchanged": true,
+    "signed_payload_equals_qualified_unsigned": true,
+    "phone_operations": 0,
+    "model_executions": 0,
+    "production_builds": 0,
+    "credentials_printed": false,
+    "credentials_written": false,
+    "private_key_copied_or_exported": false
+  },
+  "public_build": {
+    "passed": true,
+    "signed": false,
+    "installed": false,
+    "public_source_members": 1499,
+    "snapshot_source_members": 1501,
+    "java_sources": 380,
+    "java_classes": 1716,
+    "result": {
+      "bytes": 16421,
+      "sha256": "993f615dd7276c01c104c6100ec2929f8af1ea7464293ebbef299dcf0824bc4f"
+    },
+    "unsigned_apk": {
+      "bytes": 47843890,
+      "sha256": "ba3c1d733e00cf03ea2882f364b12368c07ebcbc01a62e1189236c4356065e1b"
+    },
+    "class_members_equal_actual231": true,
+    "application_dex_equal_actual231": true,
+    "payload_differences_from_actual231": [
+      "assets/hepta-build-identity.json"
+    ],
+    "phone_operations": 0,
+    "model_runs": 0,
+    "native_rebuilt": false
+  },
+  "actual231_device_status": {
+    "installed": false,
+    "android_runtime_verified": false,
+    "business_verified": false,
+    "model_inference_verified": false,
+    "evidence": "ROOT reported the completed one-time signing and no installation of 231. No 231 device qualification is included in this publication."
+  },
+  "source_change_scope": "Two profile readers and one private WM dump reader plus one package-private helper; the manifest version advances to 231.",
+  "caller_expiry_is_worker_cancellation": false,
+  "caller_expiry_is_cleanup_confirmation": false,
+  "prior_230_qualification": {
+    "report": "provenance/HOST230-QUALIFICATION-SUMMARY.json",
+    "retained_members": 51,
+    "actual231_members_byte_identical": true,
+    "reexecuted": false
+  },
+  "limitations": [
+    "No fault reproduction, simulated hang, stress test, or new Android timing evidence was produced for 231.",
+    "A timed-out dump worker can remain alive; the conservative one-read slot stays occupied until worker termination.",
+    "Historical 229/230 device observations remain version-specific and do not establish 231 runtime or business acceptance."
+  ],
+  "status_scope": "Checkpoint after the separate actual231 signing and before any 231 installation."
+}

@@ -81,19 +81,13 @@ final class PublicRetiredForeignReader {
     private static String dump(Object wm,String command,long deadline)throws Exception{
         need(wm instanceof IInterface&&("displays".equals(command)||"windows".equals(command)),"RETIRED_FIXED_WINDOW_READ");
         IBinder binder=((IInterface)wm).asBinder();need(binder!=null&&SystemClock.elapsedRealtime()<deadline,"RETIRED_WINDOW_DEADLINE");
-        ParcelFileDescriptor[] pipe=ParcelFileDescriptor.createPipe();ByteArrayOutputStream bytes=new ByteArrayOutputStream();
-        AtomicReference<Throwable> failure=new AtomicReference<Throwable>();
-        Thread reader=new Thread(()->{
-            try(ParcelFileDescriptor.AutoCloseInputStream input=new ParcelFileDescriptor.AutoCloseInputStream(pipe[0])){
-                byte[] block=new byte[8192];int count;while((count=input.read(block))!=-1){need(bytes.size()+count<=2*1024*1024,"RETIRED_WINDOW_DUMP_BOUND");bytes.write(block,0,count);}
-            }catch(Throwable problem){failure.set(problem);}
-        },"HeptaRetainedForeignReadOnly");reader.setDaemon(true);reader.start();
-        try{binder.dump(pipe[1].getFileDescriptor(),new String[]{"-a",command});}finally{pipe[1].close();}
-        long left=deadline-SystemClock.elapsedRealtime();if(left>0)reader.join(left);
-        if(reader.isAlive()){pipe[0].close();throw new IllegalArgumentException("RETIRED_WINDOW_READ_TIMEOUT");}
-        need(failure.get()==null&&SystemClock.elapsedRealtime()<deadline,"RETIRED_WINDOW_READ_FAILED");
-        return StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
-                .decode(ByteBuffer.wrap(bytes.toByteArray())).toString();
+        BoundedFrameworkDump.Result read=BoundedFrameworkDump.read(binder,command,deadline,()->deadline,
+                2*1024*1024,new IllegalArgumentException("RETIRED_WINDOW_DUMP_BOUND"),"HeptaRetainedForeignReadOnly");
+        if(read.timedOut)throw new IllegalArgumentException("RETIRED_WINDOW_READ_TIMEOUT");
+        need(read.failure==null&&SystemClock.elapsedRealtime()<deadline,"RETIRED_WINDOW_READ_FAILED");
+        String result=StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
+                .decode(ByteBuffer.wrap(read.bytes)).toString();
+        need(SystemClock.elapsedRealtime()<deadline,"RETIRED_WINDOW_READ_FAILED");return result;
     }
     static PublicRetiredForeignObservation.Read read(PublicOwnGroupPhysicalFence.RecentCensus original,ProfileInstallation target,
             long started,long deadline,LongSupplier clock,PublicRetiredForeignObservation.Parser parser)throws Exception{

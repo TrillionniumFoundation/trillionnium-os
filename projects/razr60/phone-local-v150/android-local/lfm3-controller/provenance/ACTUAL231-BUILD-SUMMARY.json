@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.public231.actual-build-summary.v1",
+  "version_code": 231,
+  "version_name": "0.231.0-geniex013-mm2",
+  "base_version_code": 230,
+  "actual_result": {
+    "bytes": 62804,
+    "sha256": "11a2b31831070a064ba2428f42a26079ae0f6aa01461889498eae2874224468a"
+  },
+  "source_manifest": {
+    "bytes": 224131,
+    "sha256": "42cf4e5bff123216d7aaacb5d22fba1efd1a1d265f929f6b0f943d91aa6c93c5"
+  },
+  "compiled_app": {
+    "bytes": 5091754,
+    "sha256": "07ba604b9a2fb04f805492c9d9d9ccd9dc1042ce195d0fd8bd4e6f7fa88d83db"
+  },
+  "primary_dex": {
+    "bytes": 5635600,
+    "sha256": "5f004591c70a6a13d7394fe1f3e8e0c68bbed05c68af126d43da7e827e0caa9f"
+  },
+  "unsigned_apk": {
+    "bytes": 47977087,
+    "sha256": "b08a7dc8ab5fed58ddf049a80d7ddc0f6a30249bedaacc00c2284080355f1a0a"
+  },
+  "build_identity": {
+    "bytes": 204131,
+    "sha256": "93354c78a927ccfa72c8feca136608362e99dc72e0b80259153a7150bff27ab3"
+  },
+  "complete_source_members": 1514,
+  "java_sources": 380,
+  "java_classes": 1716,
+  "full_java_compilation": true,
+  "production_source_changes": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/background/BackgroundTaskOrganizer.java",
+    "src/org/trillionnium/hepta/background/BoundedFrameworkDump.java",
+    "src/org/trillionnium/hepta/background/PublicRetiredForeignReader.java"
+  ],
+  "added_sources": [
+    "src/org/trillionnium/hepta/background/BoundedFrameworkDump.java"
+  ],
+  "changed_classes": [
+    "org/trillionnium/hepta/background/BackgroundTaskOrganizer.class",
+    "org/trillionnium/hepta/background/BoundedFrameworkDump$Deadline.class",
+    "org/trillionnium/hepta/background/BoundedFrameworkDump$Result.class",
+    "org/trillionnium/hepta/background/BoundedFrameworkDump$Writer.class",
+    "org/trillionnium/hepta/background/BoundedFrameworkDump.class",
+    "org/trillionnium/hepta/background/PublicRetiredForeignReader.class"
+  ],
+  "changed_apk_members": [
+    "AndroidManifest.xml",
+    "assets/hepta-build-identity.json",
+    "classes.dex"
+  ],
+  "unchanged_native_members": 44,
+  "dependency_dex_unchanged": true,
+  "unrelated_classes_byte_identical": true,
+  "baseline230_unchanged": true,
+  "source_postguard_passed": true,
+  "host_regression_executed": false,
+  "android_runtime_verified": false,
+  "business_verified": false,
+  "original_build_signed": false,
+  "original_build_installed": false,
+  "phone_operations": 0,
+  "model_executions": 0,
+  "native_rebuilt": false,
+  "scope": "This summarizes the immutable actual231 build result. Separate signing or device work does not change the original build scope."
+}
