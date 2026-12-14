@@ -1,127 +1,135 @@
-# Hepta 0.229.0: local models and scoped background control
+# Hepta 0.230.0: General text contract and broker diagnostics
 
-This public source projection matches **versionCode 229**, **versionName
-0.229.0-geniex013-mm2**, from the actual installed 229 build. The historical
+This public source projection matches **versionCode 230**, **versionName
+0.230.0-geniex013-mm2**, from the actual complete 230 build. The historical
 phone-local-v150 directory name is unchanged.
 
-**229 was installed, normal App recovery completed with acknowledgement and
-controller release, and a separate normal UI import made the pinned LFM3
-model available. These records do not establish local-model business
-acceptance.** Flight queries, shopping results, saved/reopened notes and
-all-app background operation require their own actual application evidence.
+**230 has been built and signed, but has not been installed or tested on the
+phone at this review checkpoint. No 230 business task has passed.**
+The 229 device record includes a successful local NPU cold response of
+“42” and correct Calculator selection from 18 offered applications. The
+subsequent Calculator business run failed during its first broker create
+exchange, before any App observation, action or App-model round. Its
+separate General recovery also failed. Selecting an App is not completion
+of the task inside that App.
 
-The ten-command public build has actually passed. The public artifact is unsigned and was not installed.
-See [PUBLIC-BUILD.md](PUBLIC-BUILD.md) and
-[QUALIFICATION-229.md](QUALIFICATION-229.md) for the separate build and device
-evidence scopes.
+The ten-command public build has actually passed. This public artifact is unsigned and was not
+installed. [PUBLIC-BUILD.md](PUBLIC-BUILD.md) documents the reproducible
+public build; [QUALIFICATION-230.md](QUALIFICATION-230.md) separates the
+build, prior HOST qualifications and actual device outcomes.
 
-## Exact source lineage
+## Source changes
 
-The source of truth is the complete 229 build manifest, SHA-256
-5318ee0c5bae93096db0618f491693a90bf96e03cc22617c7a3b948e1460cdc0.
-It contains 1,512 members and 378 production Java files. The public
-projection includes 1,497 members byte for byte; four private historical
-inputs and eleven external runtime binaries remain excluded.
+The complete 230 source manifest has 1,513 members and 379 production Java
+files. Its SHA-256 is
+7a719647e54279bfa75e598aefb48015392deedbd587df65128b2a22c031ae0f.
+The public projection retains 1,498 members byte for byte and the existing
+fifteen exclusions: four private historical fixture/provenance files and
+eleven externally obtained Mobiinfer binaries.
 
 This update starts from public commit
-b117a4ff715b9e8ae2bd4b45a60f4deef6030e68. Compared with that published 226
-source, the actual 229 source has 22 modifications, three additions and
-one deletion. It includes the installed recovery/WM/proof-transport changes,
-General application selection and warm-task handling, and the atomic model
-publication JNI path. It removes PublicRetiredRecentShape.java, which is
-not part of the actual 229 compilation.
+5dda7ebc14d08d3e0042086416e8a74a9ff84301. Relative to its published 229
+production source, it modifies six Java files and the Android manifest,
+and adds GeneralAppTextContract.java. There are no production deletions.
 
-These are the exact installed-source differences. Unapplied recovery,
-transport or performance candidates from other preparation work are not
-merged into this projection. Earlier versioned qualification documents
-remain records about their original builds.
+The seven Java source changes have two purposes:
 
-[The public source manifest](SOURCE-MANIFEST.json) contains the complete
-member mapping, exclusion reasons and delivery identities.
-[The actual build summary](provenance/ACTUAL229-BUILD-SUMMARY.json) records
-the original build scope without reusing the older 226 qualification label.
+- The General text path uses one explicit text contract across model
+  grammar, action parsing, observation and session execution.
+- Broker diagnostics retain non-content response-progress metadata and
+  bounded output/exit evidence, including close-RPC failures and output
+  arriving after the old short drain interval.
 
-## Recorded device progress
+The broker response deadline, response bound, authentication, ownership
+and cleanup requirements remain in force. A process exit or diagnostic
+file does not prove resource cleanup. This is an evidence improvement;
+it does not establish the underlying cause of the previous create EOF
+or claim that the phone failure is fixed.
 
-[DEVICE229-STATUS-SUMMARY.json](provenance/DEVICE229-STATUS-SUMMARY.json)
-contains a restricted summary and hashes of the separately retained
-original evidence. It excludes device serials, boot IDs, private paths,
-process/file metadata and screenshots.
+[The source manifest](SOURCE-MANIFEST.json) records the exact projection,
+exclusion pins and public delivery identities.
+[ACTUAL230-BUILD-SUMMARY.json](provenance/ACTUAL230-BUILD-SUMMARY.json)
+records the original complete build, and
+[HOST230-QUALIFICATION-SUMMARY.json](provenance/HOST230-QUALIFICATION-SUMMARY.json)
+records the narrowly checked relationship to prior qualified class
+families. Private test inputs are not included or relabeled as publicly
+reproduced tests.
 
-| Operation | Recorded result and limit |
+## Device progress and remaining failures
+
+[RELEASE230-STATUS-SUMMARY.json](provenance/RELEASE230-STATUS-SUMMARY.json)
+contains a restricted checkpoint summary and hashes of retained original
+evidence. It omits device IDs, private paths, process/file metadata, raw
+screenshots and model contents.
+
+| Stage | Recorded outcome |
 |---|---|
-| Signed 229 installation | Succeeded; full pre/post inventory content and metadata, models, settings and physical task observations were preserved. Installation itself was maintenance-only. |
-| Normal App recovery | App cleanup receipt and new-idle acknowledgement verified, followed by normal owned-controller release. |
-| Independent post-release observation | Two read-only waves, 54 phone reads; current idle/resource absence passed with zero model starts and zero physical-screen inputs. This is a dated observation, not perpetual admission to future work. |
-| LFM3 normal UI import | The 1,049,615,680-byte pinned GGUF was present with its full hash, normal UI success and transaction-idle evidence; the import controller was normally released. |
-| Inference and business acceptance | Not established by these recovery/import records. The import evidence records zero model starts and no content-correctness or business acceptance. |
+| Earlier 229 normal App recovery | Completed with an App cleanup receipt, new-idle acknowledgement, normal controller release and a separate two-wave read-only observation. |
+| LFM3 import and settings on 229 | Normal App import and settings were completed; the selected configuration was LFM3/NPU with context 8192 and four threads. |
+| 229 local NPU cold check | The response was “42”; runtime routing reported HTP0. Independent hardware execution was not verified. |
+| 229 automatic App selection | One local LFM3 HTP0 selector request chose Calculator from 18 candidates. The selector worker completed with its own model-cleanup evidence. |
+| Calculator business execution on 229 | First broker create failed with early EOF. There were zero App observations, tool actions and App-model rounds; App cleanup remained unknown. |
+| Subsequent General recovery on 229 | Failed with RECOVERY_BROKER_OR_CREATOR_STILL_VISIBLE. No resource-absence or journal-retirement success is claimed. |
+| 230 | Complete Java/DEX/resource build and one separate signing completed. Phone installation, runtime recovery and all business acceptance remain untested. |
 
-The imported file is LFM3-1.7B-QAD-Q4_0.gguf, SHA-256
+The earlier successful recovery of the old pending task and the later
+failed General recovery are separate transactions. Historical failed
+results remain failed; no diagnostic change rewrites them.
+
+LFM3-1.7B-QAD-Q4_0.gguf is an external 1,049,615,680-byte model with SHA-256
 43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452.
-Model weights are not included in Git. Import success does not prove model
-selection, NPU/GPU execution, performance, tool correctness or a successful
-app task.
+Weights are not included in Git. A cold response or successful selector
+does not establish a flight result, shopping price, saved/reopened note,
+calculator answer inside the App, or all-app background compatibility.
 
-Recovery does not rewrite the original failed business result as success.
-The original business failure remains preserved, including its historical
-cleanup-unknown status. The new normal App recovery and acknowledgement
-have their own evidence.
+## Build the public projection
 
-## Build this source
-
-Use [tools/build_public229.py](tools/build_public229.py), with the explicit
-input configuration described in [PUBLIC-BUILD.md](PUBLIC-BUILD.md).
-The public build recompiles all 378 Java sources, generates the primary
-DEX, and assembles resources and the pinned runtime.
-
-Its 1,710 class members and primary DEX match the actual 229 build.
-All APK member contents match that build except the build-identity asset,
-which truthfully binds this public projection and its builder. The public
-build runs no private fixture suite, native recompilation, signing,
-installation, phone operation or model inference.
+Use [tools/build_public230.py](tools/build_public230.py) with the declared
+external inputs in [PUBLIC-BUILD.md](PUBLIC-BUILD.md). It recompiles all
+379 Java files and generates the primary DEX. All 1,712 class members and
+the primary DEX match actual 230 byte for byte. All 68 APK member names
+and member contents match actual 230 except the build-identity asset,
+which records this public projection and its builder truthfully.
 
 The configuration remains diagnostic: aapt2 --debug-mode, compile SDK 36,
-target SDK 35 and minimum SDK 30. The current 229 entrypoint has no release
-mode option. Older assemblers and builders are historical, not alternate
-current build commands.
+target SDK 35 and minimum SDK 30. The current entrypoint has no release
+mode or signing option. Historical versioned builders and qualification
+documents remain records of their original inputs.
+
+The public build runs no private fixture suite, native recompilation,
+signing, installation, model inference or phone operation. The separately
+signed 230 APK and the public unsigned APK are distinct artifacts.
 
 ## Runtime and background scope
 
-The Android package has no INTERNET permission. Local LLM weights and
-projectors are separate assets. Pinned small OCR models are packaged for
-the existing local OCR path. Model format, backend, context and tool
-constraints follow the production source and runtime pins.
+The Android package has no INTERNET permission. Models and projectors are
+separate assets; the existing small OCR assets are part of the pinned
+runtime. [BUILD230-DEPENDENCIES.json](rebuild-inputs/BUILD230-DEPENDENCIES.json)
+locks five tool entry files, eight compiler JARs and 55 runtime entries,
+including the same 44 native libraries and dependency DEX as 229.
 
-Background operation remains scoped to an Android user, package, task,
-window and owned virtual display. A virtual display separates presentation
-surfaces; it does not itself isolate audio focus, sensors or simultaneous
-physical-screen activity. Current observation, ownership, lifecycle and
-cleanup checks remain required. All-app compatibility and coexistence
-with active foreground use need separate device evidence.
+Scoped background operation still requires current user, package, task,
+window, owned-display and lifecycle checks. Display isolation does not
+itself isolate audio focus or sensors, or prove coexistence with active
+foreground use. All-app operation and full business goals remain unproven.
 
 ## External dependencies and notices
 
-[BUILD229-DEPENDENCIES.json](rebuild-inputs/BUILD229-DEPENDENCIES.json)
-locks the tools, compiler JARs and 55 external runtime entries. These
-include 44 native members: the prior 43 retain their exact pins and
-libhepta_model_import.so adds the installed atomic publication path.
-Its C source is published at
-[native/model-import-publication.c](native/model-import-publication.c).
-
 The builder accepts an authorized runtime directory or runtime APK and
-verifies each member. It does not download dependencies or read signing
-credentials. No model, APK, new native binary, keystore or raw device
-record is added by this update.
+checks every declared member. It neither downloads inputs nor reads
+signing credentials. This update adds no model, APK, runtime library,
+keystore or raw device record.
 
-The eleven external Mobiinfer 0.4.8 binaries retain their source lineage
-and pins in
+The eleven external Mobiinfer 0.4.8 binaries retain their recorded pins in
 [integration-pins.json](native/runtime-candidates/mobi048/integration-pins.json).
 The recorded upstream is
 [IPADS-SAI/Mobiinfer-Android](https://github.com/IPADS-SAI/Mobiinfer-Android),
-commit a48fdd02e25ef9502e61c5b77e1da8f2febbded9. The eight existing notice
-files under [assets/mobi048-notices](assets/mobi048-notices) are unchanged.
+commit a48fdd02e25ef9502e61c5b77e1da8f2febbded9. The eight notice files in
+[assets/mobi048-notices](assets/mobi048-notices) are unchanged.
+[native/model-import-publication.c](native/model-import-publication.c)
+remains the published source for the existing atomic-import JNI member.
 
 A source-repository license does not establish redistribution rights for
-every separately obtained SDK or binary. This projection preserves that
-boundary and provides no new redistribution authorization. Supply lawful
-external inputs and retain their applicable terms.
+every separately obtained SDK or binary. The dependency manifests provide
+pins and provenance, not a new redistribution authorization. Supply lawful
+external inputs and retain the applicable upstream and vendor terms.

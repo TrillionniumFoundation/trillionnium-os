@@ -1,0 +1,46 @@
+{
+  "compiled_app": {
+    "bytes": 5087032,
+    "sha256": "4410c6ddd62005ee26a8fc311539b4c00768e96c3e9deeb40a980466ea8b527b"
+  },
+  "full_java_compilation": true,
+  "host_regression_executed": false,
+  "java_classes": 1712,
+  "java_sources": 379,
+  "native_members": 44,
+  "native_rebuilt": false,
+  "original_build": {
+    "bytes": 65227,
+    "sha256": "d001ae2922ae08d570cbef3c063e2cde6ffeb47e3ced2d62a95d3d5fc26aedab"
+  },
+  "original_build_schema": "hepta230.general-auto-build.v1",
+  "original_command_count": 9,
+  "phone_operations": 0,
+  "private_fixture_suite_reexecution_claimed": false,
+  "public_projection_has_separate_build_identity": true,
+  "schema": "hepta.public230.actual-build-summary.v1",
+  "source_delta_from_actual229": {
+    "added": [
+      "src/org/trillionnium/hepta/local/GeneralAppTextContract.java"
+    ],
+    "deleted": [],
+    "modified": [
+      "AndroidManifest.xml",
+      "src/org/trillionnium/hepta/local/ActionDecision.java",
+      "src/org/trillionnium/hepta/local/BackgroundSession.java",
+      "src/org/trillionnium/hepta/local/DecisionGrammar.java",
+      "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "src/org/trillionnium/hepta/local/GeneralAppSession.java"
+    ]
+  },
+  "source_manifest": {
+    "bytes": 223994,
+    "sha256": "7a719647e54279bfa75e598aefb48015392deedbd587df65128b2a22c031ae0f"
+  },
+  "source_members": 1513,
+  "unsigned_apk": {
+    "bytes": 47977087,
+    "sha256": "12812819334eab1a9c03b6f99cf97e1f51b83d9d3c4603f076e5c33c72c0628c"
+  }
+}

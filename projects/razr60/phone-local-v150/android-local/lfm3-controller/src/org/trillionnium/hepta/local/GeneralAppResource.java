@@ -5,9 +5,13 @@ import android.hardware.display.DisplayManager;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.system.Os;
+import android.system.OsConstants;
+import android.system.StructStat;
 import android.view.Display;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileDescriptor;
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
@@ -40,7 +44,12 @@ final class GeneralAppResource {
         final Object scopeOwner=new Object();final PublicOwnGroupPolicy.LiveLease live;
         volatile String state="RESERVED";volatile int display=-1;volatile boolean spawned,launchAttempted,closing;
         JSONObject last;Process broker;Thread drain;
+        private static final int BROKER_OUTPUT_LIMIT=2097152;
         final ByteArrayOutputStream output=new ByteArrayOutputStream();volatile boolean overflow,outputFailed,outputEof;
+        volatile boolean outputStreamOpened,outputStreamSynced,outputStreamClosed,outputStreamIdentityChecked,outputDrainFinished;
+        volatile long outputStreamBytes;volatile String outputPersistenceFailure,drainReceiptFailure;
+        JSONObject firstCreateFailure;boolean firstCreateFailureSaved;String firstCreateFailureWriteFailure;
+        Integer brokerExitCode;String brokerExitObservationFailure;
         GeneralAppResource(LocalProbeApplication app,GeneralAppPreferences.Selection selected,String task,Owner owner,GeneralAppTaskIntent intent,String authorizationSha256)throws Exception{
             this.app=app;this.selected=selected;this.task=task;this.owner=owner;this.intent=intent;this.authorizationSha256=authorizationSha256;
             files=new QualificationScopeConfig.FilesRoot(app);journal=new File(files.path,GeneralAppContract.JOURNAL);
@@ -88,9 +97,7 @@ final class GeneralAppResource {
             owner.requireCurrent();
             state="STARTING";spawned=true;save(false);owner.requireCurrent();
             broker=new ProcessBuilder("su","-c",command).redirectErrorStream(true).start();
-            drain=new Thread(()->{try(InputStream in=broker.getInputStream()){byte[] b=new byte[8192];int n;
-                while((n=in.read(b))!=-1)synchronized(output){if(output.size()+n<=2097152)output.write(b,0,n);else overflow=true;}outputEof=true;
-            }catch(Exception error){outputFailed=true;}},"hepta-general-app-broker-output");drain.setDaemon(true);drain.start();
+            drain=new Thread(this::drainBrokerOutput,"hepta-general-app-broker-output");drain.setDaemon(true);drain.start();
             long until=SystemClock.elapsedRealtime()+4500;
             while(true){
                 if(owner.cancelled())throw new IllegalStateException("所选应用任务已停止");
@@ -114,9 +121,15 @@ final class GeneralAppResource {
             if("launch".equals(operation)||"window".equals(operation))request.put("package",selected.target.packageName);
             if("window".equals(operation))request.put("window_id",window).put("task_id",task);
             BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
-            BackgroundSession.RootRpcReply result=BackgroundSession.exchangeWithPeer("hepta-bg-"+generation,generation,request,
-                    (int)Math.min(10500,deadline-now+500),closingCall?null:owner::cancelled);
-            return acceptResponse(result,request,closingCall);
+            try{
+                BackgroundSession.RootRpcReply result=BackgroundSession.exchangeWithPeer("hepta-bg-"+generation,generation,request,
+                        (int)Math.min(10500,deadline-now+500),closingCall?null:owner::cancelled);
+                return acceptResponse(result,request,closingCall);
+            }catch(Exception failure){
+                if("create".equals(operation)&&!(failure instanceof BackgroundSession.ConnectionUnavailable))
+                    captureFirstCreateFailure(request,failure);
+                throw failure;
+            }
         }
         private JSONObject acceptResponse(BackgroundSession.RootRpcReply result,JSONObject request,boolean closingCall)throws Exception{
             JSONObject reply=result.response;ProfileInstallation actual=selected.choice.known()?ProfileTarget.fromWire(reply.getString("profile_target_wire")):ExplicitProfileTarget.fromWire(reply.getString("profile_target_wire"));
@@ -194,14 +207,25 @@ final class GeneralAppResource {
                         displayCleanup=BackgroundSession.checkedProfileCleanup(reply,selected.target,scope,generation,display,launchAttempted);
                         displayCleanupKnown=true;
                     }
-                    if(broker!=null)displayExit=broker.waitFor(2000,TimeUnit.MILLISECONDS);
-                    displayCleanupKnown&=displayExit;
                 }
             }catch(Exception refused){displayCleanupKnown=false;displayFailure=HeptaAccessibilityService.message(refused);}
+            // Observe the process independently even when close RPC has failed.
+            // Exit is only one original conjunct; it never substitutes for the release proof.
+            if(spawned){
+                try{
+                    if(broker!=null){displayExit=broker.waitFor(2000,TimeUnit.MILLISECONDS);
+                        if(displayExit)brokerExitCode=broker.exitValue();}
+                }catch(Exception observationFailure){
+                    displayExit=false;brokerExitObservationFailure=observationFailure.getClass().getName();
+                }
+                displayCleanupKnown&=displayExit;
+            }
             state=displayCleanupKnown?"CLOSING":"CLEANUP_UNKNOWN";save(false);
             JSONObject receipt=new JSONObject().put("schema","hepta.general-app-display-close.v1").put("task_id",task).put("generation",generation)
                     .put("target_sha256",selected.target.sha256).put("scope_sha256",scope.sha256).put("display_id",display)
                     .put("display_cleanup_known",displayCleanupKnown).put("broker_exit_observed",displayExit)
+                    .put("broker_exit_code",brokerExitCode==null?JSONObject.NULL:brokerExitCode)
+                    .put("broker_exit_observation_failure",brokerExitObservationFailure==null?JSONObject.NULL:brokerExitObservationFailure)
                     .put("model_cleanup_still_required",true).put("cleanup",displayCleanup==null?JSONObject.NULL:displayCleanup)
                     .put("error",displayFailure==null?JSONObject.NULL:displayFailure).put("finished_elapsed_ms",SystemClock.elapsedRealtime());
             MobiMindPrivateFiles.writeNew(new File(directory,"DISPLAY-CLOSE.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
@@ -211,17 +235,136 @@ final class GeneralAppResource {
             boolean known=closing&&displayCleanupKnown&&displayExit&&modelCleanup.cleanupKnown&&displayAbsent()&&cancellationDrained;
             state=known?"RELEASED":"CLEANUP_UNKNOWN";save(false);
             if(drain!=null)drain.join(200);byte[] brokerBytes;synchronized(output){brokerBytes=output.toByteArray();}
+            // The original snapshot is immutable; the bounded stream independently retains late bytes.
+            persistFirstCreateFailure();
             MobiMindPrivateFiles.writeNew(new File(directory,"broker-output.txt"),brokerBytes);
             String error=failure==null?displayFailure:failure;
             JSONObject terminal=new JSONObject().put("schema","hepta.general-app-resource-terminal.v1").put("task_id",task).put("generation",generation)
                     .put("target_sha256",selected.target.sha256).put("scope_sha256",scope.sha256).put("cleanup_known",known)
                     .put("display_cleanup_known",displayCleanupKnown).put("broker_exit_observed",displayExit)
                     .put("broker_output_eof",outputEof).put("broker_output_overflow",overflow).put("broker_output_read_failed",outputFailed)
+                    .put("broker_exit_code",brokerExitCode==null?JSONObject.NULL:brokerExitCode)
+                    .put("broker_exit_observation_failure",brokerExitObservationFailure==null?JSONObject.NULL:brokerExitObservationFailure)
+                    .put("first_create_failure",firstCreateFailure==null?JSONObject.NULL:new JSONObject(firstCreateFailure.toString()))
+                    .put("first_create_failure_saved",firstCreateFailureSaved)
+                    .put("first_create_failure_write_failure",firstCreateFailureWriteFailure==null?JSONObject.NULL:firstCreateFailureWriteFailure)
+                    .put("broker_output_stream",streamEvidence())
                     .put("broker_output_sha256",GeneralAppContract.sha(brokerBytes)).put("last_observation_saved",observed!=null)
                     .put("model_cleanup",modelEvidence(modelCleanup)).put("business_goal_verified",goalVerified)
                     .put("action_attempts",actions).put("cancellation_worker_drained",cancellationDrained).put("physical_input_count",0)
                     .put("cleanup",displayCleanup==null?JSONObject.NULL:displayCleanup).put("error",error==null?JSONObject.NULL:error);
             MobiMindPrivateFiles.writeNew(new File(directory,"RESOURCE-RESULT.json"),terminal.toString().getBytes(StandardCharsets.UTF_8));return known;
+        }
+
+        /** Capture in memory before cleanup; persistence follows the original cleanup path. */
+        private void captureFirstCreateFailure(JSONObject request,Exception failure){
+            if(firstCreateFailure!=null)return;
+            try{
+                JSONObject read=BackgroundSession.responseReadFailureMetadata(failure);
+                firstCreateFailure=new JSONObject().put("schema","hepta.general-app-create-failure.v1")
+                        .put("task_id",task).put("generation",generation).put("operation","create")
+                        .put("request_id",request.getString("request_id"))
+                        .put("request_deadline_elapsed_ms",request.getLong("deadline_elapsed_ms"))
+                        .put("observed_elapsed_ms",SystemClock.elapsedRealtime())
+                        .put("failure_class",failure.getClass().getName())
+                        .put("phase",read==null?"exchange_or_response_validation":"response_read")
+                        .put("request_flush_completed",read==null?JSONObject.NULL:Boolean.TRUE)
+                        .put("response_read",read==null?JSONObject.NULL:read)
+                        .put("diagnostic_only",true).put("provides_cleanup_proof",false);
+            }catch(Throwable ignored){/* Preserve the original failure and cleanup path. */}
+        }
+        private void persistFirstCreateFailure(){
+            if(firstCreateFailure==null||firstCreateFailureSaved)return;
+            try{MobiMindPrivateFiles.writeNew(new File(directory,"CREATE-FAILURE.json"),
+                    firstCreateFailure.toString().getBytes(StandardCharsets.UTF_8));firstCreateFailureSaved=true;}
+            catch(Exception failure){firstCreateFailureWriteFailure=failure.getClass().getName();}
+        }
+        /** One app-private, no-follow, exclusive file; only the existing drain thread writes it.
+         * It is explicitly incomplete until the separate immutable drain receipt says otherwise. */
+        private FileDescriptor openBrokerOutputStream()throws Exception{
+            File path=new File(directory,"broker-output-stream.txt");
+            if(!path.getAbsoluteFile().equals(path.getCanonicalFile()))throw new IOException("diagnostic path must be canonical");
+            FileDescriptor fd=Os.open(path.getPath(),OsConstants.O_WRONLY|OsConstants.O_CREAT|OsConstants.O_EXCL
+                    |OsConstants.O_NOFOLLOW|OsConstants.O_CLOEXEC,0600);
+            try{
+                StructStat held=Os.fstat(fd),named=Os.lstat(path.getPath());
+                if(!OsConstants.S_ISREG(held.st_mode)||held.st_uid!=android.os.Process.myUid()
+                        ||held.st_nlink!=1||(held.st_mode&0777)!=0600||held.st_size!=0
+                        ||held.st_dev!=named.st_dev||held.st_ino!=named.st_ino)
+                    throw new IOException("diagnostic file identity differs");
+                outputStreamOpened=true;return fd;
+            }catch(Exception failure){try{Os.close(fd);}catch(Exception ignored){}throw failure;}
+        }
+        private void outputPersistenceFailed(Exception failure){
+            if(outputPersistenceFailure==null)outputPersistenceFailure=failure.getClass().getName();
+        }
+        private JSONObject streamEvidence()throws Exception{
+            return new JSONObject().put("schema","hepta.general-app-broker-output-stream.v1")
+                    .put("file","broker-output-stream.txt").put("limit_bytes",BROKER_OUTPUT_LIMIT)
+                    .put("opened",outputStreamOpened).put("bytes_written",outputStreamBytes)
+                    .put("synced",outputStreamSynced).put("closed",outputStreamClosed)
+                    .put("path_identity_checked_after_writes",outputStreamIdentityChecked)
+                    .put("drain_finished",outputDrainFinished)
+                    .put("persistence_failure",outputPersistenceFailure==null?JSONObject.NULL:outputPersistenceFailure)
+                    .put("receipt_failure",drainReceiptFailure==null?JSONObject.NULL:drainReceiptFailure)
+                    .put("diagnostic_only",true).put("provides_cleanup_proof",false);
+        }
+        private void drainBrokerOutput(){
+            FileDescriptor stream=null;
+            try{
+                try{stream=openBrokerOutputStream();}catch(Exception failure){outputPersistenceFailed(failure);}
+                try(InputStream in=broker.getInputStream()){
+                    byte[] b=new byte[8192];int n;
+                    while((n=in.read(b))!=-1){
+                        int keep;synchronized(output){
+                            keep=Math.min(n,BROKER_OUTPUT_LIMIT-output.size());
+                            if(keep>0)output.write(b,0,keep);if(keep<n)overflow=true;
+                        }
+                        if(stream!=null&&keep>0)try{
+                            int at=0;while(at<keep){
+                                int wrote=Os.write(stream,b,at,keep-at);
+                                if(wrote<=0)throw new IOException("short diagnostic stream write");
+                                at+=wrote;outputStreamBytes+=wrote;
+                            }
+                        }catch(Exception failure){
+                            outputPersistenceFailed(failure);
+                            try{Os.close(stream);outputStreamClosed=true;}catch(Exception closeFailure){outputPersistenceFailed(closeFailure);}
+                            stream=null;
+                        }
+                    }
+                    outputEof=true;
+                }
+            }catch(Exception failure){outputFailed=true;}
+            finally{
+                if(stream!=null){
+                    try{
+                        StructStat held=Os.fstat(stream),named=Os.lstat(new File(directory,"broker-output-stream.txt").getPath());
+                        if(!OsConstants.S_ISREG(held.st_mode)||held.st_uid!=android.os.Process.myUid()
+                                ||held.st_nlink!=1||(held.st_mode&0777)!=0600||held.st_size!=outputStreamBytes
+                                ||held.st_dev!=named.st_dev||held.st_ino!=named.st_ino)
+                            throw new IOException("diagnostic stream path changed");
+                        outputStreamIdentityChecked=true;Os.fsync(stream);outputStreamSynced=true;
+                    }catch(Exception failure){outputPersistenceFailed(failure);}
+                    try{Os.close(stream);outputStreamClosed=true;}catch(Exception failure){outputPersistenceFailed(failure);}
+                }
+                outputDrainFinished=true;
+                // A nonblocking late exit observation never updates cleanup authority.
+                Integer lateExit=null;try{lateExit=broker.exitValue();}catch(IllegalThreadStateException running){}
+                catch(Exception failure){/* An unavailable exit value remains unknown. */}
+                try{
+                    byte[] bytes;synchronized(output){bytes=output.toByteArray();}
+                    JSONObject record=new JSONObject().put("schema","hepta.general-app-broker-drain.v1")
+                            .put("task_id",task).put("generation",generation)
+                            .put("finished_elapsed_ms",SystemClock.elapsedRealtime())
+                            .put("captured_bytes",bytes.length).put("captured_sha256",GeneralAppContract.sha(bytes))
+                            .put("output_eof",outputEof).put("output_overflow",overflow).put("output_read_failed",outputFailed)
+                            .put("stream",streamEvidence()).put("process_exit_observed",lateExit!=null)
+                            .put("exit_code",lateExit==null?JSONObject.NULL:lateExit)
+                            .put("exit_observation","nonblocking_after_drain")
+                            .put("diagnostic_only",true).put("provides_cleanup_proof",false);
+                    MobiMindPrivateFiles.writeNew(new File(directory,"BROKER-DRAIN.json"),record.toString().getBytes(StandardCharsets.UTF_8));
+                }catch(Exception failure){drainReceiptFailure=failure.getClass().getName();}
+            }
         }
 
     void publishTaskTerminal(JSONObject terminal,boolean known)throws Exception{
