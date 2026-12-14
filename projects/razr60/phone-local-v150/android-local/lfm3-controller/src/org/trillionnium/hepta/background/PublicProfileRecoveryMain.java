@@ -81,6 +81,7 @@ public final class PublicProfileRecoveryMain {
         ProfilePackages.Readback installation=pm.read(r.target.profile.userId,r.target.packageName,true,r.deadline);
         need(r.target.same(installation.target),"PUBLIC_RECOVERY_TARGET_INSTALLATION_CHANGED");
         ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(atm,r.target,()->r.deadline);live.requireDedicatedEmpty(r.target);r.requireRecordedLiveAbsent(live);
+        final JSONObject liveProof=liveEvidence(live,r);
         long recentBegan=SystemClock.elapsedRealtime();String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
         PublicProfileRecentHistory.HistoryContext historyContext=PublicProfileRecentHistory.currentContext(recentRaw,r.target,live);
         PublicProfileRecentHistory.Snapshot recents=PublicProfileRecentHistory.currentAbsence(recentRaw,r.target,live,
@@ -90,7 +91,7 @@ public final class PublicProfileRecoveryMain {
         if(!first)processes=processes(proc,r);
         need(SystemClock.elapsedRealtime()<r.deadline,"PUBLIC_RECOVERY_SAMPLE_DEADLINE");
         return new JSONObject().put("started_elapsed_ms",begin).put("finished_elapsed_ms",SystemClock.elapsedRealtime())
-                .put("process",processes).put("live",liveEvidence(live,r))
+                .put("process",processes).put("live",liveProof)
                 .put("recents",new JSONObject(recents.evidence()))
                 .put("displays",displays).put("physical",new JSONObject().put("0",physical.get(0)).put("1",physical.get(1)))
                 .put("target_sha256",installation.target.sha256);
