@@ -1,11 +1,30 @@
-> **IME guard review candidate:** this branch adds the 227 retired-display IME
-> parser change and [portable synthetic tests](tests/retired-foreign-ime/README.md).
-> The 226 checkpoint below describes parent commit
-> `b117a4ff715b9e8ae2bd4b45a60f4deef6030e68`; its build results and source pins
-> do not qualify this changed tree. The manifest remains 226. No public 227 APK,
-> phone recovery or business acceptance is asserted by this review branch.
+# Hepta source publication status
 
-# Hepta 0.226.0: local models and scoped background control
+The [actual unified 228 source snapshot](release-sources/228/README.md) is
+preserved as a pinned source overlay and an explicit 378-file Java input set.
+It includes the actual dependencies beyond the latest eleven patches.
+**A public 228 build recipe or APK reproducibility result is not claimed.**
+
+The module's existing src and root manifest remain on the public 226 lineage
+plus the 227 IME guard review change. Their retained-recent behavior differs
+from the actually compiled 228 path, so they are retained rather than
+silently overwritten. The release overlay has its own 228 manifest; the
+retained root manifest still declares 226. Do not mix the source sets.
+[Branch differences](release-sources/228/BRANCH-DIFFERENCES.md) and
+[source inputs](release-sources/228/SOURCE-PUBLICATION.json) define the boundary.
+
+The sole phone lane reported one successful signed 228 installation, followed
+by one ordinary display 498 CLEAN whose UI returned
+PUBLIC_RECOVERY_CONTROLLER_DEADLINE. No new cleanup receipt, ACK or business
+completion was available. Source preservation does not make 228 phone-qualified.
+
+Existing [portable IME tests](tests/retired-foreign-ime/README.md) retain their
+source-level scope. The 226 build results below refer to parent commit
+b117a4ff715b9e8ae2bd4b45a60f4deef6030e68. They qualify neither the changed
+public guard tree nor the new228 source projection. **All remaining 226 build
+statements below are historical.**
+
+# Historical Hepta 0.226.0 checkpoint
 
 The manifest declares **versionCode 226**, **versionName
 0.226.0-geniex013-mm2**. This checkpoint contains the qualified 226 production
