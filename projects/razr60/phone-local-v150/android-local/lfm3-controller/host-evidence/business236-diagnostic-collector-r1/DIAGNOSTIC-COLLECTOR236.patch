@@ -1,0 +1,90 @@
+--- actual236/source/general_monitor236.py
++++ candidate/source/general_monitor236.py
+@@ -129,7 +129,8 @@
+         if relative.startswith(prefix):
+             name = relative[len(prefix):]
+             if name in ('task-owner.json', 'RESULT.json', 'RESOURCE-RESULT.json', 'DISPLAY-CLOSE.json',
+-                        'final-journal.json', 'broker-output.txt'):
++                        'final-journal.json', 'broker-output.txt', 'CREATE-FAILURE.json',
++                        'BROKER-DRAIN.json', 'broker-output-stream.txt'):
+                 return True
+             if re.fullmatch(r'back-rpc-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.json', name):
+                 return True
+@@ -148,11 +149,50 @@
+            'task inventory leaf malformed')
+     if re.fullmatch(r'recovery-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', name):
+         return dict(name=name, kind='directory', inventory_only=True)
+-    if name in ('cleanup.key', 'retained-cleanup.claim.agent.v1.json'):
++    if name in ('cleanup.key', 'retained-cleanup.claim.agent.v1.json', 'broker-output-stream.txt'):
+         return dict(name=name, kind='file', inventory_only=True)
+     e.need(allowed_private(TASK_ROOT + '/' + task + '/' + name, task, runs),
+            'task directory contains unrecognized evidence')
+     return dict(name=name, kind='file', inventory_only=False)
++
++
++def diagnostic_stream_binding(raw, binding):
++    """An immutable final diagnostic record may authorize only its bounded output read.
++
++    No field in this record participates in terminal/cleanup/readiness admission.
++    Missing, incomplete or unbound records leave the possibly growing stream
++    inventory-only; the record itself is still retained as an original.
++    """
++    try:
++        value = e.object_bytes(raw, 32768)
++        stream = value.get('stream')
++        e.need(type(binding) is dict and value.get('schema') == 'hepta.general-app-broker-drain.v1'
++               and value.get('task_id') == binding.get('task_id')
++               and value.get('generation') == binding.get('generation')
++               and value.get('diagnostic_only') is True
++               and value.get('provides_cleanup_proof') is False,
++               'diagnostic drain identity differs')
++        e.need(type(stream) is dict
++               and stream.get('schema') == 'hepta.general-app-broker-output-stream.v1'
++               and stream.get('file') == 'broker-output-stream.txt'
++               and type(stream.get('limit_bytes')) is int and stream['limit_bytes'] == 2097152
++               and stream.get('diagnostic_only') is True
++               and stream.get('provides_cleanup_proof') is False
++               and all(stream.get(k) is True for k in
++                       ('opened', 'closed', 'synced', 'drain_finished', 'path_identity_checked_after_writes'))
++               and stream.get('persistence_failure') is None and stream.get('receipt_failure') is None,
++               'diagnostic stream is not a closed checked original')
++        e.need(type(value.get('captured_bytes')) is int and 0 <= value['captured_bytes'] <= 2097152
++               and type(stream.get('bytes_written')) is int
++               and stream['bytes_written'] == value['captured_bytes']
++               and type(value.get('captured_sha256')) is str
++               and re.fullmatch(r'[0-9a-f]{64}', value['captured_sha256'])
++               and all(type(value.get(k)) is bool for k in
++                       ('output_eof', 'output_overflow', 'output_read_failed')),
++               'diagnostic stream length or digest differs')
++        return value
++    except Exception:
++        return None
+ 
+ 
+ class Reader:
+@@ -602,11 +642,23 @@
+     originals={};inventory_only=[];hardware=[]
+     if monitor.get('task_binding'):
+         names=reader.directory(TASK_ROOT+'/'+reader.task,task_files=True)
++        stream_binding=None
++        if 'BROKER-DRAIN.json' in names:
++            raw=reader.private(TASK_ROOT+'/'+reader.task+'/BROKER-DRAIN.json',optional=False,maximum=32768)
++            originals['BROKER-DRAIN.json']=raw
++            stream_binding=diagnostic_stream_binding(raw,monitor['task_binding'])
+         for name in names:
+             entry=task_inventory_entry(name,reader.task,reader.runs)
+-            if entry['inventory_only']:
++            if name=='broker-output-stream.txt' and stream_binding is not None:
++                raw=reader.private(TASK_ROOT+'/'+reader.task+'/'+name,optional=False,maximum=2097152)
++                e.need(len(raw)==stream_binding['captured_bytes'] and
++                       e.sha(raw)==stream_binding['captured_sha256'],'closed diagnostic stream original differs')
++                originals[name]=raw
++            elif entry['inventory_only']:
+                 inventory_only.append(entry);continue
+-            originals[name]=reader.private(TASK_ROOT+'/'+reader.task+'/'+name,optional=False)
++            elif name not in originals:
++                originals[name]=reader.private(TASK_ROOT+'/'+reader.task+'/'+name,optional=False,
++                                               maximum=32768 if name=='CREATE-FAILURE.json' else 8388608)
+             e.need(sum(map(len,originals.values()))<=67108864,'task export byte bound')
+         binding=dict(monitor)
+         if monitor.get('last_journal'):binding['last_journal_bytes']=ref_bytes(monitor['last_journal'])
