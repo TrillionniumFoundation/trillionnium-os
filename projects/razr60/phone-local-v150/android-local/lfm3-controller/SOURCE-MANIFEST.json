@@ -1,7 +1,7 @@
 {
   "actual_public_member_count": 1499,
   "actual_public_members": {
-    "AndroidManifest.xml": "7d616a365b85b4cb9e039bcd34127d4782d25475cf28dff55100ec033fab7f84",
+    "AndroidManifest.xml": "0bc8423d3ea1efc08ccf662ece52de729b30b814a1225aa1347f91c3010cfd50",
     "GENIEX013-CANDIDATE.md": "8aa303ce574aee55c420edbc1a9283332645e33264bfdaffad08a08684421efd",
     "assemble_pocket4.py": "5a7f30dc5af2046d6014283de365c40144a94a87ebb7a4491d084e6ed498b458",
     "assets/mobi048-notices/Android-App/LICENSE": "95d211f72b22bc863a4ba348754dc595da30686620d126732f4551ad3ec964c9",
@@ -695,7 +695,7 @@
     "src/org/trillionnium/hepta/background/GeneralAppBackChannels.java": "b20a05440bb0ca6a2c178aa3b1a64cba12f4184c4b96bda021f934e9aa54be0c",
     "src/org/trillionnium/hepta/background/GeneralAppBackRequest.java": "5912725a1a746b3fd4ed9af06fab31f0f18a72d1afbeadd2a89e03983e6fd418",
     "src/org/trillionnium/hepta/background/GeneralAppContract.java": "b4d26d1be51ef59546bb0fb331b7aa517b16d522726bb8ff69e180a99b1b090a",
-    "src/org/trillionnium/hepta/background/GeneralAppRecoveryMain.java": "3e35c3898e8497ee4c7517c81d3d580745ee902e9b47ab0f8e9794131a60225b",
+    "src/org/trillionnium/hepta/background/GeneralAppRecoveryMain.java": "dded2d52924cab24996f32caf113869cd88bcf2e479aea729a569f73781d2861",
     "src/org/trillionnium/hepta/background/GeneralAppTarget.java": "edfd22370e2a4c76723f3069cf535b5e8d161a35cdde8d290e740939681d0709",
     "src/org/trillionnium/hepta/background/GeneralAppTaskIntent.java": "20645e3f387c7c351c714a3dc171a100927ad79deffea2f0442a57c5f4db706c",
     "src/org/trillionnium/hepta/background/InputChannelIsolation.java": "4ea59b98a3c7561415405c2a026bf943c001214dc3b75b1dd696a8769084a120",
@@ -1504,75 +1504,53 @@
   "actual_release_checkpoint": {
     "android_runtime_verified": false,
     "business_verified": false,
-    "installed": false,
+    "general_recovery_verified": false,
+    "installation_result": {
+      "bytes": 14628,
+      "sha256": "16efe1a17c56815ecad29f62f11cc15755f05f65b37a53b592b13673ba3037c6"
+    },
+    "installed": true,
+    "normal_idle_verified": false,
     "signed": true,
     "signer_invocations": 1,
-    "status_scope": "Signed artifact checkpoint before any 231 installation or device acceptance; no later device state is inferred."
+    "status_scope": "Actual 232 built, signed once and successfully installed; General recovery, normal idle, Android runtime behavior and business acceptance remain unverified."
   },
-  "actual_source_manifest_sha256": "42cf4e5bff123216d7aaacb5d22fba1efd1a1d265f929f6b0f943d91aa6c93c5",
+  "actual_source_manifest_sha256": "0c36e928e5bf39483aeb7a6a0d88039953873991bc540bee3fc9fbf04d136c4a",
   "actual_source_member_count": 1514,
-  "base_git_commit": "cf008e056c2471f738ebacb8baf54051d1e6fa29",
-  "base_git_tree": "0b4d6f922209c15a42a37eebd93712e10162c846",
+  "base_git_commit": "790f633f272b381656f376cedfbd3f5ac696a273",
+  "base_git_tree": "d27687f3489ac63b4f804dbc35ec101e47f49b7d",
   "delivery_files": {
     "PUBLIC-BUILD.md": {
-      "bytes": 8332,
-      "sha256": "d32243b507c13877b5236a9ef0439efedae7a8b2d450ce12bdd989458bd8fd8d"
-    },
-    "QUALIFICATION-231.md": {
-      "bytes": 9723,
-      "sha256": "643591ca58b80663396bb63f48427b1007e7295ee7f3343872f52e8cc5ff156b"
+      "bytes": 8216,
+      "sha256": "5fea50b9a25a78bae0e7ee638a25dce5d77485ed683af2b8da9ba113181c4e74"
     },
     "README.md": {
-      "bytes": 9142,
-      "sha256": "6562f521decb76772f28a2f3f8ca19508518c381d5d0b96698b69d230adf10a9"
+      "bytes": 8248,
+      "sha256": "88deb61ed00fc051ac66e7c6fca6613269843dc993eefe04665fae32c7ac1b88"
     },
-    "provenance/ACTUAL231-BUILD-SUMMARY.json": {
-      "bytes": 2579,
-      "sha256": "8dfc4fa2d9a9eaab586ba194783fe9f2c2ba1a596a968c7b0afb32a4b50c7001"
+    "provenance/BUILD232-STATUS-SUMMARY.json": {
+      "bytes": 7049,
+      "sha256": "a329e6057ffa6ea48d34ae77662ae3b58ec996e71f3d8b6150db1a191b07d8cd"
     },
-    "provenance/HOST231-QUALIFICATION-SUMMARY.json": {
-      "bytes": 6680,
-      "sha256": "7c350749b9bb3cc14d4773683e2c6b14fddef06aaf9b6912941722e02ace8a33"
-    },
-    "provenance/INSTALL231-STATUS-SUMMARY.json": {
-      "bytes": 2676,
-      "sha256": "7f1d4a2ed1586571cebff3a8192892b53dfa20a461e809789dfdc4439238d388"
-    },
-    "provenance/PUBLIC231-BUILD-RESULT.json": {
-      "bytes": 16421,
-      "sha256": "993f615dd7276c01c104c6100ec2929f8af1ea7464293ebbef299dcf0824bc4f"
-    },
-    "provenance/RELEASE231-STATUS-SUMMARY.json": {
-      "bytes": 3450,
-      "sha256": "efd97768d2205901c39888e6700b0df8dcf4627bcce1b6750e351453c1d0ba23"
-    },
-    "rebuild-inputs/ACTUAL231-APK-MEMBERS.json": {
+    "rebuild-inputs/ACTUAL232-APK-MEMBERS.json": {
       "bytes": 10013,
-      "sha256": "c63086c3a0526525691afc69b8e74e2ba264a0291386de6c5997ec12f3d15b93"
+      "sha256": "2fe19c50d7429ba396033690ec7b6c52b2f60ff9065c74e2709201342093f104"
     },
-    "rebuild-inputs/ACTUAL231-JAR-MEMBERS.json": {
+    "rebuild-inputs/ACTUAL232-JAR-MEMBERS.json": {
       "bytes": 307167,
-      "sha256": "fd4f9ee19e145730187d3f5df1c982555f8a645e92e701c45341f1600c3b3f25"
+      "sha256": "51ef2b3768c988c428f03ba59501cf0f0d05a8b9b284f5b7be31494108ba58b2"
     },
-    "rebuild-inputs/ACTUAL231-SOURCE-MANIFEST.json": {
+    "rebuild-inputs/ACTUAL232-SOURCE-MANIFEST.json": {
       "bytes": 224131,
-      "sha256": "42cf4e5bff123216d7aaacb5d22fba1efd1a1d265f929f6b0f943d91aa6c93c5"
+      "sha256": "0c36e928e5bf39483aeb7a6a0d88039953873991bc540bee3fc9fbf04d136c4a"
     },
-    "rebuild-inputs/BUILD231-DEPENDENCIES.json": {
+    "rebuild-inputs/BUILD232-DEPENDENCIES.json": {
       "bytes": 12482,
-      "sha256": "8fddf42931792291976042afeaa4cabe402ccf66c4e7afb5c45dc73ff958400e"
+      "sha256": "8de970c47b190264bf8c56e51cccc2cf0f03579c7e3de7d8be863faab775c65d"
     },
-    "rebuild-inputs/CONFIG231.example.json": {
-      "bytes": 1064,
-      "sha256": "dce33532a44ab0ad0acc139630a3ea2f5c76636e773e1aa4a5d6c7e83d0cebc1"
-    },
-    "rebuild-inputs/EXTERNAL-INPUTS231.json": {
-      "bytes": 3953,
-      "sha256": "676e96fa53745eaf786914f6ef436861b8a588081cbc8392a0f67fbbf7d5e701"
-    },
-    "tools/build_public231.py": {
+    "tools/build_public232.py": {
       "bytes": 18216,
-      "sha256": "87812c4afdb66392ccfd8951ef09f2111b2e608a363be1174cc1704f9939e087"
+      "sha256": "cc42ab893a4d01288f11d183c34eb37ddd9283601aaf1a12d2707a4f68d22685"
     }
   },
   "excluded_source_members": {
@@ -1652,29 +1630,90 @@
       "sha256": "aeb6e0c38b94940f813d98167b223f09c659b1f15916bec12ce7740a17941cc6"
     }
   },
+  "historical_public231_build_result": {
+    "bytes": 16421,
+    "path": "provenance/PUBLIC231-BUILD-RESULT.json",
+    "sha256": "993f615dd7276c01c104c6100ec2929f8af1ea7464293ebbef299dcf0824bc4f"
+  },
+  "latest_included_installation_checkpoint": {
+    "bytes": 7049,
+    "path": "provenance/BUILD232-STATUS-SUMMARY.json",
+    "sha256": "a329e6057ffa6ea48d34ae77662ae3b58ec996e71f3d8b6150db1a191b07d8cd",
+    "version_code": 232
+  },
   "manifest_self_excluded": true,
   "native_recompiled": false,
+  "planned_public_build_snapshot_members": 1501,
   "private_fixture_qualification_rerun": false,
   "production_java_source_count": 380,
-  "production_source_delta_from_remote230": {
-    "added": [
-      "src/org/trillionnium/hepta/background/BoundedFrameworkDump.java"
-    ],
+  "production_source_delta_from_remote231": {
+    "added": [],
     "deleted": [],
     "modified": [
       "AndroidManifest.xml",
-      "src/org/trillionnium/hepta/background/BackgroundTaskOrganizer.java",
-      "src/org/trillionnium/hepta/background/PublicRetiredForeignReader.java"
+      "src/org/trillionnium/hepta/background/GeneralAppRecoveryMain.java"
     ]
   },
   "public_build_installed": false,
-  "public_build_result": {
-    "bytes": 16421,
-    "sha256": "993f615dd7276c01c104c6100ec2929f8af1ea7464293ebbef299dcf0824bc4f"
-  },
+  "public_build_result": null,
   "public_build_signed": false,
-  "schema": "hepta.public231.source-projection.v1",
-  "scope": "Exact public projection of the built and signed 231 source with a separately verified unsigned public rebuild. Signing is a checkpoint; installation and Android business acceptance are not established by this publication. Four private historical inputs and eleven external runtime binaries remain excluded.",
-  "version_code": 231,
-  "version_name": "0.231.0-geniex013-mm2"
+  "public_rebuild_executed": false,
+  "retained_historical_delivery_files": {
+    "QUALIFICATION-231.md": {
+      "bytes": 9723,
+      "sha256": "643591ca58b80663396bb63f48427b1007e7295ee7f3343872f52e8cc5ff156b"
+    },
+    "provenance/ACTUAL231-BUILD-SUMMARY.json": {
+      "bytes": 2579,
+      "sha256": "8dfc4fa2d9a9eaab586ba194783fe9f2c2ba1a596a968c7b0afb32a4b50c7001"
+    },
+    "provenance/HOST231-QUALIFICATION-SUMMARY.json": {
+      "bytes": 6680,
+      "sha256": "7c350749b9bb3cc14d4773683e2c6b14fddef06aaf9b6912941722e02ace8a33"
+    },
+    "provenance/INSTALL231-STATUS-SUMMARY.json": {
+      "bytes": 2676,
+      "sha256": "7f1d4a2ed1586571cebff3a8192892b53dfa20a461e809789dfdc4439238d388"
+    },
+    "provenance/PUBLIC231-BUILD-RESULT.json": {
+      "bytes": 16421,
+      "sha256": "993f615dd7276c01c104c6100ec2929f8af1ea7464293ebbef299dcf0824bc4f"
+    },
+    "provenance/RELEASE231-STATUS-SUMMARY.json": {
+      "bytes": 3450,
+      "sha256": "efd97768d2205901c39888e6700b0df8dcf4627bcce1b6750e351453c1d0ba23"
+    },
+    "rebuild-inputs/ACTUAL231-APK-MEMBERS.json": {
+      "bytes": 10013,
+      "sha256": "c63086c3a0526525691afc69b8e74e2ba264a0291386de6c5997ec12f3d15b93"
+    },
+    "rebuild-inputs/ACTUAL231-JAR-MEMBERS.json": {
+      "bytes": 307167,
+      "sha256": "fd4f9ee19e145730187d3f5df1c982555f8a645e92e701c45341f1600c3b3f25"
+    },
+    "rebuild-inputs/ACTUAL231-SOURCE-MANIFEST.json": {
+      "bytes": 224131,
+      "sha256": "42cf4e5bff123216d7aaacb5d22fba1efd1a1d265f929f6b0f943d91aa6c93c5"
+    },
+    "rebuild-inputs/BUILD231-DEPENDENCIES.json": {
+      "bytes": 12482,
+      "sha256": "8fddf42931792291976042afeaa4cabe402ccf66c4e7afb5c45dc73ff958400e"
+    },
+    "rebuild-inputs/CONFIG231.example.json": {
+      "bytes": 1064,
+      "sha256": "dce33532a44ab0ad0acc139630a3ea2f5c76636e773e1aa4a5d6c7e83d0cebc1"
+    },
+    "rebuild-inputs/EXTERNAL-INPUTS231.json": {
+      "bytes": 3953,
+      "sha256": "676e96fa53745eaf786914f6ef436861b8a588081cbc8392a0f67fbbf7d5e701"
+    },
+    "tools/build_public231.py": {
+      "bytes": 18216,
+      "sha256": "87812c4afdb66392ccfd8951ef09f2111b2e608a363be1174cc1704f9939e087"
+    }
+  },
+  "schema": "hepta.public232.source-projection.v1",
+  "scope": "Public projection of the complete 232 build with separately recorded signature and successful installation. This update changes only GeneralAppRecoveryMain and version metadata in production. It prepares the strict public232 builder without claiming an independently executed public232 APK rebuild, General recovery, normal idle, Android runtime behavior or business acceptance.",
+  "version_code": 232,
+  "version_name": "0.232.0-geniex013-mm2"
 }
