@@ -199,6 +199,8 @@ public final class ActionDecision {
                 text = string(fields, "text");
                 require(text.indexOf('\0') < 0, "text contains NUL");
                 require(utf8Bytes(text) <= MAX_TEXT_UTF8_BYTES, "text exceeds 4096 UTF-8 bytes");
+                if (generalApp) require(GeneralAppTextContract.permitsTypeText(text),
+                        "General text exceeds the 1024 Unicode scalar / 4096 UTF-8 byte contract");
                 break;
             case "submit":
                 require(imeProtocol,"submit requires the observed IME action protocol");

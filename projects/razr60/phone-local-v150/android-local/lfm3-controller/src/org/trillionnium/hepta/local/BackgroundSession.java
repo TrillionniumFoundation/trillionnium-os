@@ -1431,9 +1431,9 @@ final class BackgroundSession {
             trace.mark("request_write_attempted");
             output.writeInt(bytes.length);output.write(bytes);output.flush();trace.mark("request_write_completed");
             DataInputStream input=new DataInputStream(socket.getInputStream());byte[] header=new byte[4];
-            readResponseBytes(socket,input,header,request,timeout,cancellation);int length=ByteBuffer.wrap(header).getInt();
+            readResponseBytes(socket,input,header,request,timeout,cancellation,"header");int length=ByteBuffer.wrap(header).getInt();
             if(length<1||length>RESPONSE_LIMIT)throw new IOException("后台响应长度越界");
-            byte[] payload=new byte[length];readResponseBytes(socket,input,payload,request,timeout,cancellation);
+            byte[] payload=new byte[length];readResponseBytes(socket,input,payload,request,timeout,cancellation,"body");
             trace.payload(payload); // Complete bytes were received even if UTF-8/JSON/identity checks below fail.
             String decoded=StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
                     .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(payload)).toString();
@@ -1472,18 +1472,48 @@ final class BackgroundSession {
         if(remaining<=0)throw new java.net.SocketTimeoutException("后台动作原始截止时间已到；请求不重发");
         return (int)Math.min((long)maximum,remaining);
     }
+    /** A suppressed, stack-free note preserves the original failure type/message.
+     * It contains no request payload, response bytes, cleanup token or authority. */
+    private static final class ResponseReadDiagnostic extends Exception {
+        final String requestId,phase;final int expected,received;
+        ResponseReadDiagnostic(String requestId,String phase,int expected,int received){
+            super("bounded response-read diagnostic",null,false,false);
+            this.requestId=requestId;this.phase=phase;this.expected=expected;this.received=received;
+        }
+        JSONObject evidence()throws Exception{
+            boolean body="body".equals(phase);
+            return new JSONObject().put("schema","hepta.background-response-read-failure.v1")
+                    .put("request_id",requestId).put("phase",phase)
+                    .put("frame_expected_bytes",expected).put("frame_received_bytes",received)
+                    .put("header_received_bytes",body?4:received).put("body_received_bytes",body?received:0)
+                    .put("announced_body_bytes",body?Integer.valueOf(expected):JSONObject.NULL)
+                    .put("frame_read_complete",received==expected).put("request_flush_completed",true)
+                    .put("diagnostic_only",true).put("provides_cleanup_proof",false);
+        }
+    }
+    static JSONObject responseReadFailureMetadata(Throwable failure)throws Exception{
+        if(failure!=null)for(Throwable note:failure.getSuppressed())
+            if(note instanceof ResponseReadDiagnostic)return ((ResponseReadDiagnostic)note).evidence();
+        return null;
+    }
     private static void readResponseBytes(LocalSocket socket,DataInputStream input,byte[] bytes,
-            JSONObject request,int maximum,HeptaAccessibilityService.Cancellation cancellation)throws Exception{
+            JSONObject request,int maximum,HeptaAccessibilityService.Cancellation cancellation,String phase)throws Exception{
         if(cancellation==null){input.readFully(bytes);return;}
         int offset=0;
-        while(offset<bytes.length){
-            socket.setSoTimeout(remainingActionTimeout(request,maximum,cancellation));
-            int count=input.read(bytes,offset,bytes.length-offset);
-            if(count<0)throw new java.io.EOFException("后台响应提前结束");
-            offset+=count;
+        try{
+            while(offset<bytes.length){
+                socket.setSoTimeout(remainingActionTimeout(request,maximum,cancellation));
+                int count=input.read(bytes,offset,bytes.length-offset);
+                if(count<0)throw new java.io.EOFException("后台响应提前结束");
+                offset+=count;
+            }
+            // A late read return is not a new budget or a completed action at the original deadline.
+            remainingActionTimeout(request,maximum,cancellation);
+        }catch(Exception failure){
+            try{failure.addSuppressed(new ResponseReadDiagnostic(request.getString("request_id"),phase,bytes.length,offset));}
+            catch(Throwable ignored){/* Diagnostics cannot replace the original read failure. */}
+            throw failure;
         }
-        // A late read return is not a new budget or a completed action at the original deadline.
-        remainingActionTimeout(request,maximum,cancellation);
     }
     /** One bounded framed request, peer UID checked before any request bytes are sent. */
     private static JSONObject exchange(String name,String generation,JSONObject request,int timeout)throws Exception{
@@ -1534,9 +1564,9 @@ final class BackgroundSession {
                 throw new IllegalStateException("后台动作已停止、租约已退休或原始截止时间已到；未发送请求");
             output.writeInt(bytes.length);output.write(bytes);output.flush();
             DataInputStream input=new DataInputStream(socket.getInputStream());byte[] header=new byte[4];
-            readResponseBytes(socket,input,header,request,timeout,cancellation);int length=ByteBuffer.wrap(header).getInt();
+            readResponseBytes(socket,input,header,request,timeout,cancellation,"header");int length=ByteBuffer.wrap(header).getInt();
             if(length<1||length>RESPONSE_LIMIT)throw new IOException("后台响应长度越界");
-            byte[] payload=new byte[length];readResponseBytes(socket,input,payload,request,timeout,cancellation);
+            byte[] payload=new byte[length];readResponseBytes(socket,input,payload,request,timeout,cancellation,"body");
             String decoded=StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
                     .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(payload)).toString();
             JSONTokener parser=new JSONTokener(decoded);Object value=parser.nextValue();

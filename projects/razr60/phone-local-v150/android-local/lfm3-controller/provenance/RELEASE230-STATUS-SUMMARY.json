@@ -1,0 +1,124 @@
+{
+  "android_runtime_verified": false,
+  "business_runs": 0,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "checkpoint_scope": "230 built and signed; not installed. The latest actual device evidence is version 229.",
+  "full_business_acceptance": false,
+  "installed": false,
+  "original_signing_receipt": {
+    "bytes": 17186,
+    "sha256": "d8814e81047ad2f429e9ce419c7fea1f19695ff5cdee265a4499c25c10d71507"
+  },
+  "prior229": {
+    "calculator_business": {
+      "App_cleanup_known": false,
+      "App_model_rounds": 0,
+      "App_observations": 0,
+      "error": "后台响应提前结束",
+      "error_english": "Background response ended early",
+      "original": {
+        "bytes": 3141,
+        "sha256": "712a50da9d27d6a791f82206f2ed5634a32be2ffcdfd3bf779f79c7866db9f71"
+      },
+      "passed": false,
+      "tool_actions": 0
+    },
+    "calculator_selection": {
+      "backend": "HTP0",
+      "candidate_count": 18,
+      "input_tokens": 2440,
+      "model": "LFM3",
+      "model_cleanup_verified": true,
+      "original_route_result": {
+        "bytes": 3676,
+        "sha256": "d0d0730cf592b6032e75888f11b2264100ed6c02196dafec1764adde4aef280c"
+      },
+      "output_tokens": 103,
+      "passed": true,
+      "selector_requests": 1
+    },
+    "complete_business_goal_verified": false,
+    "earlier_independent_readonly_idle": {
+      "historical_not_perpetual_admission": true,
+      "original": {
+        "bytes": 143679,
+        "sha256": "6082f8ba4b0a80cc4895999d947e8856f1bc015790acbcc093da7484025458a2"
+      },
+      "read_commands": 54,
+      "waves": 2
+    },
+    "earlier_native_pending_recovery_and_release_verified": true,
+    "local_npu_cold": {
+      "App_reported_duration_ms": 5533,
+      "SDK_reported": {
+        "decode_tokens_per_second": 27.5854,
+        "prefill_tokens_per_second": 573.6053,
+        "time_to_first_token_ms": 68.832
+      },
+      "backend": "HTP0",
+      "evidence_basis": "Original device records reviewed by the authorized operator in this execution session.",
+      "generated_tokens": 1,
+      "hardware_execution_independently_verified": false,
+      "model_worker_exit_code": 0,
+      "original_collection": {
+        "bytes": 1840,
+        "sha256": "164a0bdfa71b83d72ad0665c3e60777f9874c0fb9f12a388fe5804a320041249"
+      },
+      "original_release": {
+        "bytes": 1289,
+        "sha256": "713fc935d5b8cfb4c31067c635825fd11f5b5dd2eaf747f43ff3c0ee20d67dac"
+      },
+      "passed": true,
+      "prompt_tokens": 39,
+      "recorded_output": "42",
+      "runtime_device_routing_verified": true,
+      "steady_state_benchmark": false
+    },
+    "model_cleanup_is_distinct_from_App_cleanup": true,
+    "normal_model_import": {
+      "bytes": 1049615680,
+      "model": "LFM3-1.7B-QAD-Q4_0.gguf",
+      "original": {
+        "bytes": 898,
+        "sha256": "1c3b194ffa1e53d3c889ee3370c0896ed49ed0a66ba7711a01a2297819734dd1"
+      },
+      "passed": true,
+      "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452"
+    },
+    "saved_model_settings": {
+      "backend": "NPU",
+      "context_tokens": 8192,
+      "model": "LFM3",
+      "threads": 4
+    },
+    "subsequent_general_recovery": {
+      "current_absence_proven": false,
+      "error": "RECOVERY_BROKER_OR_CREATOR_STILL_VISIBLE",
+      "journal_retired": false,
+      "passed": false
+    }
+  },
+  "private_device_paths_identifiers_raw_records_and_models_excluded": true,
+  "review_statement": "Original evidence reviewed in this execution session.",
+  "schema": "hepta.public230.release-status-summary.v1",
+  "signed": true,
+  "signed_apk": {
+    "bytes": 47990190,
+    "sha256": "7210c066b310d562ed328c61e6ed4d7f0335b7721e6474b40d95ed54f6240ba0"
+  },
+  "signed_payload_equals_qualified_unsigned": true,
+  "signer_invocations": 1,
+  "source_manifest": {
+    "bytes": 223994,
+    "sha256": "7a719647e54279bfa75e598aefb48015392deedbd587df65128b2a22c031ae0f"
+  },
+  "targets": {
+    "all_app_background": false,
+    "calculator_in_app_answer": false,
+    "native_ctrip": false,
+    "saved_reopened_notes": false,
+    "shopping": false
+  },
+  "version_code": 230,
+  "version_name": "0.230.0-geniex013-mm2"
+}

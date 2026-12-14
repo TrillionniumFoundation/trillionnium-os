@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="229" android:versionName="0.229.0-geniex013-mm2">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="230" android:versionName="0.230.0-geniex013-mm2">
     <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35" />
     <uses-permission android:name="org.trillionnium.hepta.webhelper.permission.BIND_EVIDENCE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />

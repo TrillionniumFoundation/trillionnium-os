@@ -181,12 +181,13 @@ final class GeneralAppObservation implements AutoCloseable {
         JSONObject prompt=new JSONObject().put("task_schema","hepta.general-app-task.v1").put("owner",run.intent.owner)
                 .put("observation_id",id).put("package",run.resource.target().packageName).put("target_labels",new JSONObject(labels.labels))
                 .put("allowed_click",new JSONArray(clicks.keySet())).put("editable_nodes",new JSONArray(edits.keySet()))
-                .put("type_text_limit",2048).put("click_policy",new JSONObject(risks))
+                .put("click_policy",new JSONObject(risks))
                 .put("allowed_scroll",new JSONObject(grammar().scrollDirections)).put("back_available",back!=null||systemBack)
                 .put("local_note_progress",notes.evidence()).put("local_note_readback_verified",notes.verified())
                 .put("editing_rule",notes.supported?"Use type directly on the offered edit node. The title field and body are separate. After saving with Back, reopen the unique requested title and read the editor again; do not create another note.":"Use only offered actions on the selected App. Reobserve after each action and verify the requested result.")
                 .put("completion_rule","Only report success when the observed page shows the requested result. A model report is not independent verification.")
                 .put("untrusted_screen_content",new JSONArray());
+        GeneralAppTextContract.putPromptLimits(prompt,run.runtime.configuration());
         if(Boolean.TRUE.equals(productResult.get("supported")))prompt.put("read_only_product_result",new JSONObject(GeneralAppProductResult.prompt(productResult)));
         if(visual!=null)prompt.put("current_image",new JSONObject()
                 .put("observation_id",id).put("image_sha256",visual.frame.imageSha256)
@@ -327,8 +328,7 @@ final class GeneralAppObservation implements AutoCloseable {
         offered.requireCompletionStatus(action);offered.authorization.requireDecision(action);
         if("click".equals(action.action)||"type".equals(action.action)||"scroll".equals(action.action))
             need(offered.targets.matches(action.observationId,action.packageName,action.nodeId,action.nodeLabel),"GENERAL_APP_LABEL_MISMATCH");
-        if("type".equals(action.action))need(action.text!=null&&action.text.length()<=2048
-                &&action.text.getBytes(StandardCharsets.UTF_8).length<=4096,"GENERAL_APP_TEXT_BOUND");
+        if("type".equals(action.action))need(GeneralAppTextContract.permitsTypeText(action.text),"GENERAL_APP_TEXT_BOUND");
         if("scroll".equals(action.action))need(offered.allowsScroll(action.nodeId,action.direction),"GENERAL_APP_SCROLL_NOT_OFFERED");
     }
     /** The old frame is only a proposal. No coordinates or old live node handles
