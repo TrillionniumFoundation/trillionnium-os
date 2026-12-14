@@ -1,8 +1,8 @@
 {
-  "schema": "hepta.actual228.source-publication.v1",
-  "scope": "Exact public source projection of the compiled unified228 owner product. Declarative assembly contract, not a public build or a branch-feature merger.",
-  "version_code": 228,
-  "version_name": "0.228.0-geniex013-mm2",
+  "schema": "hepta.actual229.source-publication.v1",
+  "scope": "Exact public source projection of the compiled recovery229 owner product. Declarative assembly contract; not a public builder or a retained-recent branch-feature merger.",
+  "version_code": 229,
+  "version_name": "0.229.0-geniex013-mm2",
   "base_repository": "TrillionniumFoundation/trillionnium-os",
   "base_git_commit": "e29d54c084582ceb37a895d3c01f6e7a2e00d478",
   "base_module_path": "projects/razr60/phone-local-v150/android-local/lfm3-controller",
@@ -10,15 +10,23 @@
   "actual_evidence": {
     "qualified_full_source_manifest": {
       "bytes": 223860,
-      "sha256": "768c6e13c69f068ce152001990c45db454d980e03fd6ee4eeeb9e4e019b8b679"
+      "sha256": "5318ee0c5bae93096db0618f491693a90bf96e03cc22617c7a3b948e1460cdc0"
     },
     "owner_build_result": {
-      "bytes": 70823,
-      "sha256": "6438874d93f3c9b68395dc79c0171c2ba4d4a4175944b84b9b307eda5a50ce10"
+      "bytes": 62917,
+      "sha256": "abc4dffa93062ccdba271da821a87e6e0a5f8ecde521bbc7eed13e68f7833f97"
     },
     "owner_full_compiled_jar": {
-      "bytes": 5076960,
-      "sha256": "bbfd536f8643d6e48c8d93a61d7e0635d37fabe7506a46a2da7847f64d738f2e"
+      "bytes": 5080001,
+      "sha256": "00a45d350d8da2885b3b9367830ff587c8724dd9ac89ad2b68064c76d5264373"
+    },
+    "owner_sign_result": {
+      "bytes": 17023,
+      "sha256": "275054144ad6137fbbeef7567c19f81fc67186c24610666fdac28bcb382a195b"
+    },
+    "owner_signed_apk": {
+      "bytes": 47986094,
+      "sha256": "e34ddeff19f1fb006644351447ff8413bac13af6abbf447563d19c4bdf5b8203"
     }
   },
   "full_owner_source_member_count": 1512,
@@ -413,11 +421,11 @@
   ],
   "source_members": {
     "AndroidManifest.xml": {
-      "sha256": "ffb57e6c0b8d9f6d427ab4fce2d1ad1f01a404f1f1a94f240fb06f9332dbe9e2",
+      "sha256": "f707ff0f7c3acf61eec35538e9cb49f2444adc5f010964fa4fe2b67d9b059ebd",
       "origin": "overlay",
       "overlay_path": "overlay/AndroidManifest.xml",
       "bytes": 4211,
-      "git_blob_sha": "154a23d27549625739128961fc0be6594aabdc4e"
+      "git_blob_sha": "75be622dcc1fcef4fe036ec3f601af4ca9c93bd8"
     },
     "GENIEX013-CANDIDATE.md": {
       "sha256": "8aa303ce574aee55c420edbc1a9283332645e33264bfdaffad08a08684421efd",
@@ -5635,11 +5643,11 @@
       "git_blob_sha": "4b75996d12d1dbe51793ee73715de5d946776671"
     },
     "src/org/trillionnium/hepta/background/PublicProfileAbsenceRecovery.java": {
-      "sha256": "b7d6d90122d9c4cd1b745af3459247b4a89c4f02bac3dab071f76a32cd7788ad",
+      "sha256": "c0b9cc4aa9fa07cd62bed05f40ae2b95d31537013eaab1d4a9bc25be2ccb9fb8",
       "origin": "overlay",
       "overlay_path": "overlay/src/org/trillionnium/hepta/background/PublicProfileAbsenceRecovery.java",
-      "bytes": 55935,
-      "git_blob_sha": "020cdc5c2505df222f0fa64a3cef818d60978749"
+      "bytes": 55972,
+      "git_blob_sha": "8fbfc05331e4872ad04fcbed72b32762c39faba1"
     },
     "src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java": {
       "sha256": "48fb7f856e841ffcca7e39cb20d73b68d4dccf38e4635b1bbefebd2ab3e5655f",
@@ -5656,11 +5664,11 @@
       "git_blob_sha": "cac5e4b9411d2ed45efa8aaa395cab7ac13cfd48"
     },
     "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java": {
-      "sha256": "d0a627f3fe92358aa1147015763e2397a59126f66d0b43d712e14386e0f1495b",
+      "sha256": "222833657dab37fdb62706cb31a5538c4ec6f591f4acb0913e688879b01fa11f",
       "origin": "overlay",
       "overlay_path": "overlay/src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
-      "bytes": 137978,
-      "git_blob_sha": "89eb9b8ed6420342fddc596f4e8c06b6c69a09cf"
+      "bytes": 140932,
+      "git_blob_sha": "d8dd8f7735181e5c4b6106f32b525b542636a308"
     },
     "src/org/trillionnium/hepta/background/PublicProfileRecoveryMain.java": {
       "sha256": "f8e44961f0de3baf5b98290c0083e37f15079330e009a1b022bd37a4c7dd7ebc",
@@ -10902,7 +10910,9 @@
       "role": "auxiliary_notice",
       "required_for_documentation_links": true,
       "qualified_owner_source_member": false,
-      "original_228_apk_member": false
+      "original_228_apk_member": false,
+      "actual229_owner_source_member": false,
+      "introduced_into_any_apk_by_this_publication": false
     },
     {
       "path": "assets/mobi048-notices/vendor/sdcpp-hexagon/LICENSE",
@@ -10913,7 +10923,9 @@
       "role": "auxiliary_notice",
       "required_for_documentation_links": true,
       "qualified_owner_source_member": false,
-      "original_228_apk_member": false
+      "original_228_apk_member": false,
+      "actual229_owner_source_member": false,
+      "introduced_into_any_apk_by_this_publication": false
     },
     {
       "path": "assets/mobi048-notices/gguf-py/LICENSE",
@@ -10924,7 +10936,9 @@
       "role": "auxiliary_notice",
       "required_for_documentation_links": true,
       "qualified_owner_source_member": false,
-      "original_228_apk_member": false
+      "original_228_apk_member": false,
+      "actual229_owner_source_member": false,
+      "introduced_into_any_apk_by_this_publication": false
     }
   ],
   "excluded_owner_source_members": {
@@ -11009,7 +11023,7 @@
       "path": "src/org/trillionnium/hepta/background/PublicRetiredRecentShape.java",
       "git_blob_sha": "beb73b781ddeb128932579b42c549599e5634c34",
       "bytes": 9869,
-      "reason": "Retain public-branch behavior and API. This file is absent from the actual228 manifest and all378 Java compile inputs; implicit discovery is forbidden."
+      "reason": "Retain public-branch behavior and API. This file is absent from the actual229 full manifest and all378 Java compile inputs, as it was from actual228; implicit discovery is forbidden."
     }
   ],
   "compiler_source_discovery": {
@@ -11023,7 +11037,9 @@
       "-sourcepath",
       ""
     ],
-    "public228_builder_implemented": false
+    "public229_builder_implemented": false,
+    "owner_javac_runtime": "JDK 17.0.21+9",
+    "owner_java_target_release": 8
   },
   "historical_226_inputs_preserved": [
     {
@@ -11104,9 +11120,51 @@
   ],
   "qualification_scope": {
     "source_bytes_equal_actual_owner_projection": true,
-    "public228_apk_build_verified": false,
-    "public228_apk_reproduced": false,
-    "current_public_branch_features_merged_into_actual228": false,
+    "public229_apk_build_verified": false,
+    "public229_apk_reproduced": false,
+    "current_public_branch_features_merged_into_actual229": false,
     "source_publication_qualifies_phone_recovery_or_business": false
+  },
+  "working_tree_release_path": "release-sources/current",
+  "previous_release": {
+    "version_code": 228,
+    "publication_commit": "3ae45a314fdde4302db58ef1969815ffd9185718",
+    "release_path": "projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/228",
+    "immutable_url": "https://github.com/TrillionniumFoundation/trillionnium-os/tree/3ae45a314fdde4302db58ef1969815ffd9185718/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/228",
+    "source_publication": {
+      "bytes": 619619,
+      "sha256": "a371999f3b76290657f564399f3b7e7e6e68ec58fea31db7818a72f5a384be5c"
+    },
+    "current_working_tree_copy_retained": false,
+    "historical_evidence_relabelled_as229": false
+  },
+  "source_manifest_verification": {
+    "method": "byte-exact reconstruction from the verified actual228 full manifest and exactly three reviewed source changes",
+    "serialization": "json.dumps(ensure_ascii=False, sort_keys=True, indent=2) plus one LF, matching the actual229 owner builder",
+    "complete_reconstructed_bytes_equal_owner_build_manifest_pin": true,
+    "source_member_count": 1512,
+    "added_source_members": 0,
+    "removed_source_members": 0,
+    "changed_source_members": [
+      {
+        "path": "AndroidManifest.xml",
+        "before_sha256": "ffb57e6c0b8d9f6d427ab4fce2d1ad1f01a404f1f1a94f240fb06f9332dbe9e2",
+        "after_sha256": "f707ff0f7c3acf61eec35538e9cb49f2444adc5f010964fa4fe2b67d9b059ebd",
+        "bytes": 4211
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/PublicProfileAbsenceRecovery.java",
+        "before_sha256": "b7d6d90122d9c4cd1b745af3459247b4a89c4f02bac3dab071f76a32cd7788ad",
+        "after_sha256": "c0b9cc4aa9fa07cd62bed05f40ae2b95d31537013eaab1d4a9bc25be2ccb9fb8",
+        "bytes": 55972
+      },
+      {
+        "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+        "before_sha256": "d0a627f3fe92358aa1147015763e2397a59126f66d0b43d712e14386e0f1495b",
+        "after_sha256": "222833657dab37fdb62706cb31a5538c4ec6f591f4acb0913e688879b01fa11f",
+        "bytes": 140932
+      }
+    ],
+    "remote_full_manifest_read_claimed": false
   }
 }

@@ -473,18 +473,20 @@ public final class PublicProfileAbsenceRecovery {
                 &&Boolean.valueOf(!r.postlaunch).equals(value.get("business_dispatch_absent_in_original_receipts")),"PUBLIC_RECOVERY_PROOF_PHASE_FLAGS");
         need(Boolean.FALSE.equals(value.get("automatic_resume"))&&Boolean.FALSE.equals(value.get("broker_release_response")),"PUBLIC_RECOVERY_PROOF_FLAGS");
         JSONObject first=value.getJSONObject("before"),last=value.getJSONObject("after");
-        PublicProfileRecentHistory.HistoryContext firstContext=sample(first,r,begin,end),lastContext=sample(last,r,begin,end);
-        need(number(first,"finished_elapsed_ms")<=number(last,"started_elapsed_ms")&&same(first.getJSONObject("physical"),last.getJSONObject("physical"))
-                &&number(first.getJSONObject("process"),"self_pid")==number(last.getJSONObject("process"),"self_pid")
-                &&number(first.getJSONObject("process"),"self_start_ticks")==number(last.getJSONObject("process"),"self_start_ticks"),"PUBLIC_RECOVERY_DOUBLE_SAMPLE_CHANGED");
-        // Current owned-resource absence is distinct from an empty profile history.
-        // Rebuild both complete public history proofs, preserving all unrelated
-        // records and their order; only naturally increasing inactivity may differ.
-        long ageAdvanceSeconds=(number(last,"finished_elapsed_ms")-number(first,"started_elapsed_ms"))/1000+2;
-        PublicProfileRecentHistory.requireSameEvidence(first.getJSONObject("recents"),last.getJSONObject("recents"),r.target,ageAdvanceSeconds,firstContext,lastContext);
-        return object(value.toString().getBytes(StandardCharsets.UTF_8));
+        try(PublicProfileRecentHistory.EvidenceValidation validation=PublicProfileRecentHistory.evidenceValidation(r.target)){
+            PublicProfileRecentHistory.VerifiedEvidence firstEvidence=sample(first,r,begin,end,validation),lastEvidence=sample(last,r,begin,end,validation);
+            need(number(first,"finished_elapsed_ms")<=number(last,"started_elapsed_ms")&&same(first.getJSONObject("physical"),last.getJSONObject("physical"))
+                    &&number(first.getJSONObject("process"),"self_pid")==number(last.getJSONObject("process"),"self_pid")
+                    &&number(first.getJSONObject("process"),"self_start_ticks")==number(last.getJSONObject("process"),"self_start_ticks"),"PUBLIC_RECOVERY_DOUBLE_SAMPLE_CHANGED");
+            // Both complete histories were replayed from this invocation's own
+            // original samples. Preserve the same full cross-sample comparison.
+            long ageAdvanceSeconds=(number(last,"finished_elapsed_ms")-number(first,"started_elapsed_ms"))/1000+2;
+            validation.requireSame(firstEvidence,lastEvidence,ageAdvanceSeconds);
+            return object(value.toString().getBytes(StandardCharsets.UTF_8));
+        }
     }
-    private static PublicProfileRecentHistory.HistoryContext sample(JSONObject s,Request r,long begin,long end)throws Exception{
+    private static PublicProfileRecentHistory.VerifiedEvidence sample(JSONObject s,Request r,long begin,long end,
+            PublicProfileRecentHistory.EvidenceValidation validation)throws Exception{
         ProfilePrelaunchRecovery.keys(s,"started_elapsed_ms","finished_elapsed_ms","process","live","recents","displays","physical","target_sha256");
         long a=number(s,"started_elapsed_ms"),b=number(s,"finished_elapsed_ms");need(a>=begin&&b>=a&&b<=end&&r.target.sha256.equals(string(s,"target_sha256")),"PUBLIC_RECOVERY_SAMPLE_CLOCK");
         JSONObject p=s.getJSONObject("process");ProfilePrelaunchRecovery.processEvidenceKeys(p,false);
@@ -522,13 +524,13 @@ public final class PublicProfileAbsenceRecovery {
                 &&number(live,"leaf_count")>=0&&number(live,"leaf_count")<=ProfileTaskPolicy.MAX_LEAVES&&ProfileIdentity.hash(string(live,"snapshot_sha256"))
                 &&number(live,"target_user_id")==10&&live.getJSONArray("target_task_ids").length()==0,"PUBLIC_RECOVERY_LIVE_SAMPLE");
         PublicProfileRecentHistory.HistoryContext context=PublicProfileRecentHistory.recordedContext(s,r.target);
-        PublicProfileRecentHistory.requireSameEvidence(recent,recent,r.target,0,context,context);
-        r.requireRecordedRecentsAbsent(PublicProfileRecentHistory.verifiedRawText(recent,r.target,context),context);
+        PublicProfileRecentHistory.VerifiedEvidence verified=validation.verify(recent,context);
+        r.requireRecordedRecentsAbsent(validation.raw(verified),context);
         need(Boolean.TRUE.equals(displays.get("complete"))&&number(displays,"count")>=2&&number(displays,"count")<=256
                 &&ProfileIdentity.hash(string(displays,"snapshot_sha256"))&&Boolean.TRUE.equals(displays.get("exact_name_absent")),"PUBLIC_RECOVERY_DISPLAY_SAMPLE");
         JSONObject physical=s.getJSONObject("physical");ProfilePrelaunchRecovery.keys(physical,"0","1");
         need(ProfileIdentity.hash(string(physical,"0"))&&ProfileIdentity.hash(string(physical,"1")),"PUBLIC_RECOVERY_PHYSICAL_SAMPLE");
-        return context;
+        return verified;
     }
     public static JSONObject object(byte[] b)throws Exception{return ProfilePrelaunchRecovery.object(b);}
     public static String string(JSONObject o,String k)throws Exception{return ProfilePrelaunchRecovery.string(o,k);}

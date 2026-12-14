@@ -816,6 +816,51 @@ public final class PublicProfileRecentHistory {
         need(canonical(value).equals(canonical(new JSONObject(snapshot.evidence()))),"PUBLIC_HISTORY_EVIDENCE_DIFFERS");
         return snapshot.raw;
     }
+    /** One validate invocation owns these already replayed immutable facts.
+     * No token is serialized or reused by another invocation or thread. The
+     * original JSON and enclosing sample context are rechecked at every use. */
+    static final class EvidenceValidation implements AutoCloseable {
+        private final ProfileInstallation target;
+        private final Thread thread=Thread.currentThread();
+        private boolean closed;
+        private EvidenceValidation(ProfileInstallation target){
+            need(target!=null,"PUBLIC_HISTORY_TARGET");this.target=target;
+        }
+        private void active(){need(!closed&&Thread.currentThread()==thread,"PUBLIC_HISTORY_VERIFIED_LIFETIME");}
+        VerifiedEvidence verify(JSONObject value,HistoryContext context)throws Exception{
+            active();need(value!=null,"PUBLIC_HISTORY_EVIDENCE_MISSING");
+            String original=canonical(value);
+            Snapshot snapshot=replayAbsence(value,target,context);
+            need(original.equals(canonical(value))&&original.equals(canonical(new JSONObject(snapshot.evidence()))),
+                    "PUBLIC_HISTORY_EVIDENCE_DIFFERS");
+            // Preserve the original per-sample comparison against itself,
+            // including all foreign/retained/history/zero-age predicates.
+            snapshot.requireSame(snapshot,0);
+            VerifiedEvidence verified=new VerifiedEvidence(this,value,context,original,snapshot);
+            require(verified);return verified;
+        }
+        private void require(VerifiedEvidence value)throws Exception{
+            active();need(value!=null&&value.owner==this&&target.same(value.snapshot.target),"PUBLIC_HISTORY_VERIFIED_SCOPE");
+            need(value.original.equals(canonical(value.evidence)),"PUBLIC_HISTORY_EVIDENCE_DIFFERS");
+            if(value.context!=null)value.context.requireEvidence(value.evidence,target);
+        }
+        String raw(VerifiedEvidence value)throws Exception{require(value);return value.snapshot.raw;}
+        void requireSame(VerifiedEvidence first,VerifiedEvidence last,long maxAgeAdvanceSeconds)throws Exception{
+            require(first);require(last);first.snapshot.requireSame(last.snapshot,maxAgeAdvanceSeconds);
+        }
+        @Override public void close(){active();closed=true;}
+    }
+    static final class VerifiedEvidence {
+        private final EvidenceValidation owner;
+        private final JSONObject evidence;
+        private final HistoryContext context;
+        private final String original;
+        private final Snapshot snapshot;
+        private VerifiedEvidence(EvidenceValidation owner,JSONObject evidence,HistoryContext context,String original,Snapshot snapshot){
+            this.owner=owner;this.evidence=evidence;this.context=context;this.original=original;this.snapshot=snapshot;
+        }
+    }
+    static EvidenceValidation evidenceValidation(ProfileInstallation target){return new EvidenceValidation(target);}
     /** Reconstruct every fragment/Activity/process identity from both complete
      * raw dumps. Supplied flags/hashes cannot construct a trusted classification. */
     private static Snapshot replayAbsence(JSONObject value,ProfileInstallation target)throws Exception{
