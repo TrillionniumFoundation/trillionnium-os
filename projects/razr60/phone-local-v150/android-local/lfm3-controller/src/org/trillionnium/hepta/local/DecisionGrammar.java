@@ -109,6 +109,34 @@ public final class DecisionGrammar {
         catch(RuntimeException refused){offer.close();throw refused;}
     }
 
+    /** A catalogue proposal has no Android action or completion capability. */
+    private DecisionGrammar(GeneralAppAutoSelection.Offer offer,TaskAuthorization.Frame frame,String text){
+        schema=GeneralAppAutoSelection.SCHEMA;authorization=frame;appLabels=null;
+        observationId=offer.id;currentPackage="org.trillionnium.hepta.local";
+        targets=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,observationId,currentPackage,
+                Collections.<String,String>emptyMap());
+        actions=Collections.emptyList();scrollDirections=Collections.emptyMap();submitNodes=Collections.emptySet();
+        fixedIntentTargets=Collections.emptyMap();doneStatuses=Collections.emptySet();pageFacts=Collections.emptyMap();
+        successAllowed=false;this.text=text;byte[] bytes=text.getBytes(StandardCharsets.UTF_8);
+        if(bytes.length>65536)throw new IllegalArgumentException("bounded selection grammar required");
+        sha256=MobiMindContract.sha(bytes);
+    }
+    static DecisionGrammar createGeneralAppSelection(GeneralAppAutoSelection.Offer offer,TaskAuthorization.Frame frame){
+        if(offer==null)throw new IllegalArgumentException("actual catalogue offer required");
+        offer.claimGrammar(frame);
+        List<String> ids=new ArrayList<>();for(GeneralAppAutoSelection.Entry entry:offer.entries)ids.add(entry.id);
+        String start=literal("{")+" ws "+field("selection_id",jsonValue(offer.id))+comma();
+        String end=comma()+field("reason","reason-string")+ending();StringBuilder rules=new StringBuilder();
+        rule(rules,"selected",start+field("status",jsonValue("selected"))+comma()
+                +field("candidate_id","("+alternatives(ids)+")")+end);
+        rule(rules,"unselected",start+field("status","("+alternatives(java.util.Arrays.asList("ambiguous","unavailable"))+")")
+                +comma()+field("candidate_id",literal("null"))+end);
+        rule(rules,"reason-string",literal("\"")+" json-char{1,96} "+literal("\""));
+        rules.append("json-char ::= [^\"\\\\\\x00-\\x1F] | "+literal("\\")+" [\"\\\\/bfnrt]\n");
+        rule(rules,"ws","[ \\t\\n\\r]{0,8}");
+        return new DecisionGrammar(offer,frame,"root ::= ws (selected | unselected) ws\n"+rules);
+    }
+
     /** A format-only subset of this already observed and OWNER-bound grammar.
      * The schema and every immutable authority/domain object remain identical. */
     DecisionGrammar compactReasonAndWhitespace(){

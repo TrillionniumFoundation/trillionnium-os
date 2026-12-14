@@ -124,15 +124,17 @@ public final class PublicRetiredForeignWindows {
             for(WindowRow w:on){found.add(w.token);wi.add(w.identity());we.add(w.evidence());}
             for(String ref:d.windowContainerRefs)windowRef(ref,all.byToken);
             need(d.windowContainers.equals(found),"IME_CONTAINER_WINDOW_JOIN");
+            need(!d.imeShowing||on.isEmpty(),"IME_SHOWING_WINDOW_PRESENT");
             retainedWindows+=on.size();
             Map<String,Object> row=new LinkedHashMap<String,Object>();row.put("display_id",id);
             row.put("task_headers",tasks.get(id));row.put("fragment_headers",fragments.get(id));
             row.put("current_focus",null);row.put("focused_app",null);row.put("hold_screen_window",null);
-            row.put("ime_showing",false);row.put("ime_client_visible",false);
+            row.put("ime_showing",d.imeShowing);row.put("ime_client_visible",false);
             row.put("ime_control_observations",list(d.imeLines));
             row.put("window_container_tokens",list(d.windowContainers));row.put("retained_windows",list(wi));
             identities.add(map(row));
             Map<String,Object> ev=new LinkedHashMap<String,Object>(row);ev.put("wm_display_source",digest(d.raw));
+            ev.put("ime_showing_detached_provider",d.imeShowing);
             ev.put("retained_windows",list(we));ev.put("ime_observations",list(d.imeLines));
             ev.put("historical_orientation_references",list(d.historicalOrientation));
             ev.put("all_window_objects_absent",on.isEmpty());ev.put("all_interactive_windows_absent_in_observation",true);
@@ -157,6 +159,7 @@ public final class PublicRetiredForeignWindows {
 
     private static final class DisplayRow {
         final int id;final String raw;final List<String> tasks,fragments;
+        boolean imeShowing;
         final Set<String> windowContainers=new LinkedHashSet<String>();
         final List<String> windowContainerRefs=new ArrayList<String>();
         final List<String> imeLines=new ArrayList<String>(),historicalOrientation=new ArrayList<String>();
@@ -189,7 +192,7 @@ public final class PublicRetiredForeignWindows {
                 historicalOrientation.add(line.trim());
             }
             need("false".equals(one("^    mIsImeShowing=(true|false)$",raw,"PINNED_IME_SHOWING")),"PINNED_IME_SHOWING");
-            need("false".equals(one("\\bmImeShowing=(true|false)\\b",raw,"IME_SHOWING")),"IME_SHOWING");
+            imeShowing=bool(one("\\bmImeShowing=(true|false)\\b",raw,"IME_SHOWING"));
             need("false".equals(one("\\bmClientVisible=(true|false)\\b",raw,"IME_CLIENT_VISIBLE")),"IME_CLIENT_VISIBLE");
             need("null".equals(one("\\bmImeRequester=([^\\r\\n ]+)",raw,"IME_REQUESTER")),"IME_REQUESTER");
             need(count("showImePostLayout not scheduled",raw)==1,"IME_PENDING_SHOW");
@@ -205,6 +208,25 @@ public final class PublicRetiredForeignWindows {
                 if(line.contains("type=ime")||line.contains("mImeShowing=")||line.contains("mIsImeShowing=")
                         ||line.contains("mClientVisible=")||line.contains("mWindowContainer=")||line.contains("mLeash=")
                         ||line.contains("mCapturedLeash="))imeLines.add(line.trim());
+            }
+            if(imeShowing){
+                // IMMS's showing intent can outlive a removed display's provider.
+                // The caller has already bracketed DM absence and empty ATM/Binder
+                // identities. Accept this bit only with a detached, nonrendering
+                // provider; the complete windows/routes census still joins below.
+                need(windowContainers.isEmpty(),"IME_SHOWING_WINDOW_CONTAINER");
+                need(count("^      ImeInsetsSourceProvider$",raw)==1
+                        &&count("^      [A-Za-z][A-Za-z0-9]*InsetsSourceProvider$",raw)==1,"IME_SHOWING_PROVIDER_SCOPE");
+                need(count("^    Control map:\\n      none[ ]*InsetsSourceProviders:$",raw)==1,"IME_SHOWING_CONTROL_MAP");
+                need(count("\\b(?:mWindowContainer|mControl|mAdapter|mLeash|mCapturedLeash|mControlTarget|mFakeControlTarget)=",raw)==0,
+                        "IME_SHOWING_CONTROL_ATTACHED");
+                need("false".equals(one("\\bmLastDrawn=(true|false)\\b",raw,"IME_SHOWING_DRAWN")),"IME_SHOWING_DRAWN");
+                need("false".equals(one("\\bmHasPendingPosition=(true|false)\\b",raw,"IME_SHOWING_PENDING_POSITION")),"IME_SHOWING_PENDING_POSITION");
+                need(count("^        mSourceFrame=Rect\\(0, 0 - 0, 0\\)$",raw)==1,"IME_SHOWING_SOURCE_FRAME");
+                for(String line:imeSources)need(count("\\bframe=\\[0,0\\]\\[0,0\\](?: |$)",line)==1,"IME_SHOWING_INSETS_FRAME");
+                int pending=count("\\bmPendingControlTarget=",raw);
+                need(pending<=1&&pending==count("^        mPendingControlTarget=com\\.android\\.server\\.wm\\.InsetsStateController\\$1@[0-9a-f]+$",raw),
+                        "IME_SHOWING_PENDING_CONTROL_TARGET");
             }
         }
     }

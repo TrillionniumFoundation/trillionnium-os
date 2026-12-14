@@ -212,7 +212,6 @@ final class PublicOwnGroupPhysicalReader {
         String windows=dump(windowManager,new String[]{"-a","displays"},deadline);
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
-        read.preparePhysicalContext(target,activities,SystemClock.elapsedRealtime());
         Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureRetainedCleanup(activities,windows,after,target,read,SystemClock.elapsedRealtime());
         read.requireCurrent(target,SystemClock.elapsedRealtime());
         if(SystemClock.elapsedRealtime()>=deadline.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
@@ -235,15 +234,15 @@ final class PublicOwnGroupPhysicalReader {
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))
             throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
         long observed=SystemClock.elapsedRealtime();
-        PublicProfileRecentHistory.HistoryContext current=request.retainedLive==null?null:
-                PublicProfileRecentHistory.currentRetainedRead(recents,activities,request.target,null,null,request.retainedLive.recent,null,
-                        readStarted,bounded.getAsLong(),observed,SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);
+        PublicProfileRecentHistory.HistoryContext current=request.retainedLive!=null&&request.retainedLive.monotonicPreservedHistory()
+                ?PublicProfileRecentHistory.currentRetainedPhysicalContext(recents,activities,request.target,readStarted,bounded.getAsLong(),observed):null;
+        PublicProfileRecentHistory.Snapshot absence=null;
         if(request.retainedLive==null){request.requireRecordedRecentsAbsent(recents);
-            PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,request.target,
+            absence=PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,request.target,
                     readStarted,bounded.getAsLong(),SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);}
         else{request.retainedLive.requireTarget(request.target);
             PublicProfileRecentHistory.retainedRecoveryEvidence(recents,request.retainedLive,observed,current);}
-        Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,request.target,request.retainedLive,current,observed);
+        Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,request.target,request.retainedLive,current,observed,absence);
         if(SystemClock.elapsedRealtime()>=bounded.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
         return result;
     }
@@ -264,8 +263,8 @@ final class PublicOwnGroupPhysicalReader {
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))
             throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
-        PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,target,began,bounded.getAsLong(),SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);
-        Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,target);
+        PublicProfileRecentHistory.Snapshot absence=PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,target,began,bounded.getAsLong(),SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);
+        Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,target,null,null,-1,absence);
         if(SystemClock.elapsedRealtime()>=bounded.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
         return result;
     }
@@ -274,6 +273,15 @@ final class PublicOwnGroupPhysicalReader {
      * This creates no recovery request and admits no retained-history exception. */
     static Map<Integer,String> readGeneralAppAbsence(Object windowManager,DisplayManager displays,
             ProfileInstallation target,LongSupplier deadline)throws Exception{
+        return readCurrentAbsence(windowManager,displays,target,deadline,false);
+    }
+    /** Ordinary recovery Main retains the original full physical projection. */
+    static Map<Integer,String> readCurrentProfileAbsence(Object windowManager,DisplayManager displays,
+            ProfileInstallation target,LongSupplier deadline)throws Exception{
+        return readCurrentAbsence(windowManager,displays,target,deadline,true);
+    }
+    private static Map<Integer,String> readCurrentAbsence(Object windowManager,DisplayManager displays,
+            ProfileInstallation target,LongSupplier deadline,boolean fullAudit)throws Exception{
         if(android.os.Build.VERSION.SDK_INT!=36||target==null||target.profile.userId!=10
                 ||(!(target instanceof ProfileTarget)&&!(target instanceof ExplicitProfileTarget)))
             throw new IOException("GENERAL_APP_RECOVERY_PHYSICAL_SCOPE");
@@ -287,8 +295,9 @@ final class PublicOwnGroupPhysicalReader {
         Map<Integer,PublicOwnGroupPhysicalFence.DisplayFacts> after=displayFacts(displays);
         for(int id:new int[]{0,1})if(!before.get(id).data().equals(after.get(id).data()))
             throw new IOException("PUBLIC_AUDIT_PHYSICAL_STATE_CHANGED_DURING_READ");
-        PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,target,began,bounded.getAsLong(),SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);
-        Map<Integer,String> result=PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,target);
+        PublicProfileRecentHistory.Snapshot absence=PublicProfileRecentHistory.currentPhysicalAbsence(recents,activities,target,began,bounded.getAsLong(),SystemClock::elapsedRealtime,PublicRetiredForeignReader::read);
+        Map<Integer,String> result=fullAudit?PublicOwnGroupPhysicalFence.captureCurrentAbsence(activities,windows,recents,after,target,absence)
+                :PublicOwnGroupPhysicalFence.captureBusinessRecovery(activities,windows,recents,after,target,null,null,-1,absence);
         if(SystemClock.elapsedRealtime()>=bounded.getAsLong())throw new IOException("PUBLIC_AUDIT_PHYSICAL_READ_DEADLINE");
         return result;
     }

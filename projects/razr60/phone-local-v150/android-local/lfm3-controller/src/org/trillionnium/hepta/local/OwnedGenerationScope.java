@@ -30,6 +30,7 @@ final class OwnedGenerationScope {
     private volatile Process cleanupProcess;
     private Cleanup sealed;
     private boolean attempted;
+    private OwnedGenerationScope retainedWarmAttempt;
     OwnedGenerationScope(File files,File runner,String generation,String task,String token)throws Exception{
         this.files=files.getCanonicalFile();this.runner=runner.getCanonicalFile();
         nativeDirectory=this.runner.getParentFile();
@@ -65,6 +66,21 @@ final class OwnedGenerationScope {
         Mobi047LateRecovery.window(submitted,deadline,System.nanoTime());
         WorkerGenerationProof.need(directExitObserved,"retained direct Process exit remains unknown");
         return new OwnedGenerationScope(this).finish(true,submitted,deadline);
+    }
+    /** A separate explicit warm Stop observation. The original sealed result
+     * and any earlier helper remain owned; a live helper cannot be abandoned. */
+    synchronized Cleanup finishWarmRetainedRecovery(long submitted,long deadline,boolean warmNpu)throws Exception{
+        WarmTaskLateRecovery.window(submitted,deadline,System.nanoTime(),warmNpu);
+        requireHelperExited();
+        if(retainedWarmAttempt!=null)retainedWarmAttempt.requireHelperExited();
+        verifyApp();
+        retainedWarmAttempt=new OwnedGenerationScope(this);
+        return retainedWarmAttempt.finish(true,submitted,deadline);
+    }
+    private void requireHelperExited()throws Exception{
+        Process prior=cleanupProcess;
+        WorkerGenerationProof.need(prior==null||prior.waitFor(0,TimeUnit.NANOSECONDS)&&!prior.isAlive(),
+                "original or prior warm cleanup helper exit remains unknown");
     }
     synchronized Cleanup finish(boolean directExitObserved,long finisherSubmitted,long finisherDeadline){
         if(sealed!=null)return sealed;

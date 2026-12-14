@@ -19,9 +19,11 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
-/** Lossless wire transport only. The original process/EOF/deadline/64KiB
- * ceiling precedes decoding, and the original request/sample validator follows
- * it. The table is local to this message; it cannot supply a current scope.
+/** Lossless wire transport only. Process/EOF/deadline checks precede decoding;
+ * the original request/sample validator follows it. A complete bounded proof
+ * may use its exact JSON bytes when the optional 64KiB compression envelope
+ * cannot represent it. The table budget is enforced on both representations.
+ * The table is local to this message; it cannot supply a current scope.
  *
  * Large rich proofs contain already-deflated raw dumps. Compressing those
  * base64 strings again loses cross-sample repetition. Only the fields named
@@ -35,6 +37,7 @@ public final class PublicProfileRecoveryTransport {
     private static final String PACK_SCHEMA="hepta.public-profile-recovery.raw-table.v1";
     private static final String REF_SCHEMA="hepta.public-profile-recovery.raw-ref.v1";
     private static final String CODEC="zlib-deflate-base64.v1";
+    private static final int LEGACY_OUTPUT_BOUND=65536;
     private static final int PACK_BOUND=2*1024*1024, TABLE_BOUND=32, REFERENCE_BOUND=64;
     private static final int CHUNK_BOUND=8192, CHUNK_BYTES=16384, PIECE_BOUND=32768;
     private PublicProfileRecoveryTransport(){}
@@ -70,7 +73,9 @@ public final class PublicProfileRecoveryTransport {
             worker.setInput(raw);worker.finish();ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] block=new byte[4096];
             while(!worker.finished()){
                 int count=worker.deflate(block);need(count>0||worker.finished(),"PUBLIC_RECOVERY_WIRE_ENCODER");
-                need(out.size()+count<=49152,"PUBLIC_RECOVERY_WIRE_COMPRESSED_BOUND");out.write(block,0,count);
+                // Compression is optional, never permission to omit proof bytes.
+                if(out.size()+count>49152)return null;
+                out.write(block,0,count);
             }
             need(worker.getTotalIn()==raw.length,"PUBLIC_RECOVERY_WIRE_ENCODER");return out.toByteArray();
         }finally{worker.end();}
@@ -271,30 +276,51 @@ public final class PublicProfileRecoveryTransport {
         need(used.equals(table.keySet()),"PUBLIC_RECOVERY_TABLE_UNUSED_ENTRY");rich(proof);
         byte[] raw=utf8(proof.toString());budget.complete(packed.length,raw.length);strict(text(raw));return raw;
     }
-    public static byte[] encode(JSONObject value)throws Exception{
-        byte[] raw=utf8(value.toString());
+    /** Validate the unchanged raw-table bounds even when the wire uses plain
+     * JSON. This prevents the larger framing bound from skipping raw expansion,
+     * canonical inner encodings or exact reconstruction checks. */
+    private static byte[] checkedPacked(byte[] raw)throws Exception{
         need(raw.length>0&&raw.length<=PublicProfileAbsenceRecovery.MAX_BUNDLE,"PUBLIC_RECOVERY_WIRE_RAW_BOUND");
-        if(raw.length+1<=PublicProfileAbsenceRecovery.MAX_OUTPUT)return raw;
-        rich(value);JSONObject proof=strict(text(raw));need(!envelope(proof),"PUBLIC_RECOVERY_WIRE_NESTED_ENVELOPE");
+        JSONObject proof=strict(text(raw));rich(proof);
+        need(!envelope(proof),"PUBLIC_RECOVERY_WIRE_NESTED_ENVELOPE");
         Map<String,Entry> table=new TreeMap<String,Entry>();Budget budget=new Budget();pack(proof,table,budget,0);
         need(!table.isEmpty(),"PUBLIC_RECOVERY_TABLE_MISSING_RAW");JSONArray entries=new JSONArray();
         Chunks chunks=new Chunks();for(Entry entry:table.values())entries.put(entry.data(chunks));
         JSONObject body=new JSONObject().put("schema",PACK_SCHEMA).put("proof",proof).put("raw_table",entries)
                 .put("utf8_chunks",chunks.sorted(entries));
         byte[] packed=utf8(body.toString());budget.complete(packed.length,raw.length);
-        // Establish exact serialization/encoding reversibility before emitting.
         need(Arrays.equals(unpack(packed),raw),"PUBLIC_RECOVERY_TABLE_JSON_NOT_BYTE_IDENTICAL");
+        return packed;
+    }
+    public static byte[] encode(JSONObject value)throws Exception{
+        byte[] raw=utf8(value.toString());
+        need(raw.length>0&&raw.length<=PublicProfileAbsenceRecovery.MAX_BUNDLE,"PUBLIC_RECOVERY_WIRE_RAW_BOUND");
+        if(raw.length+1<=LEGACY_OUTPUT_BOUND)return raw;
+        byte[] packed=checkedPacked(raw),zipped=compressed(packed);
+        // The logical proof limit already admits these exact bytes. A poor
+        // compression ratio must not turn an otherwise complete proof into a
+        // false cleanup result or a truncated record. Main adds one LF only.
+        if(zipped==null)return raw;
         JSONObject result=new JSONObject().put("schema",TABLE_SCHEMA).put("codec",CODEC)
                 .put("raw_utf8_bytes",raw.length).put("raw_sha256",ProfileIdentity.sha(raw))
                 .put("packed_utf8_bytes",packed.length).put("packed_sha256",ProfileIdentity.sha(packed))
-                .put("payload",Base64.getEncoder().encodeToString(compressed(packed)));
+                .put("payload",Base64.getEncoder().encodeToString(zipped));
         byte[] wire=utf8(result.toString());
-        need(wire.length+1<=PublicProfileAbsenceRecovery.MAX_OUTPUT,"PUBLIC_RECOVERY_WIRE_OUTPUT_BOUND");return wire;
+        return wire.length+1<=LEGACY_OUTPUT_BOUND?wire:raw;
     }
     public static JSONObject decode(byte[] wire)throws Exception{
         need(wire!=null&&wire.length>0&&wire.length<=PublicProfileAbsenceRecovery.MAX_OUTPUT,"PUBLIC_RECOVERY_WIRE_OUTPUT_BOUND");
         JSONObject value=strict(text(wire));String schema=value.optString("schema");
-        if(!SCHEMA.equals(schema)&&!TABLE_SCHEMA.equals(schema))return PublicProfileAbsenceRecovery.object(wire);
+        if(!SCHEMA.equals(schema)&&!TABLE_SCHEMA.equals(schema)){
+            if(wire.length>LEGACY_OUTPUT_BOUND){
+                byte[] raw=wire[wire.length-1]=='\n'?Arrays.copyOf(wire,wire.length-1):wire;
+                checkedPacked(raw);
+                return PublicProfileAbsenceRecovery.object(raw);
+            }
+            return PublicProfileAbsenceRecovery.object(wire);
+        }
+        // The existing envelope remains exactly bounded and backward readable.
+        need(wire.length<=LEGACY_OUTPUT_BOUND,"PUBLIC_RECOVERY_WIRE_OUTPUT_BOUND");
         need(CODEC.equals(value.get("codec")),"PUBLIC_RECOVERY_WIRE_FIELDS");
         long expected=number(value,"raw_utf8_bytes");
         need(expected>0&&expected<=PublicProfileAbsenceRecovery.MAX_BUNDLE,"PUBLIC_RECOVERY_WIRE_RAW_BOUND");

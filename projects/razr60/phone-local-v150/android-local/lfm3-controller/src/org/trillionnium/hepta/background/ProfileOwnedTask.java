@@ -312,12 +312,6 @@ public final class ProfileOwnedTask {
                 PublicOwnGroupPhysicalFence.OwnedPair owned,ProfileTaskPolicy.Snapshot live,long began,long deadline)throws Exception{
             return beginRetainedCleanup(raw,target,root,leaf,display,elapsed,owned);
         }
-        default RetainedRecentHistory beginRetainedCleanup(String raw,ProfileInstallation target,
-                BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,int display,long elapsed,
-                PublicOwnGroupPhysicalFence.OwnedPair owned,ProfileTaskPolicy.Snapshot live,long began,long deadline,
-                java.util.function.LongSupplier clock)throws Exception{
-            return beginRetainedCleanup(raw,target,root,leaf,display,elapsed,owned,live,began,deadline);
-        }
     }
     /** Fresh cleanup observations have their own baseline; the business latch is never reset. */
     interface RetainedRecentHistory {
@@ -327,10 +321,6 @@ public final class ProfileOwnedTask {
         }
         default void observe(String raw,long elapsed,PublicOwnGroupPhysicalFence.OwnedPair owned,
                 ProfileTaskPolicy.Snapshot live,long began,long deadline)throws Exception{observe(raw,elapsed,owned);}
-        default void observe(String raw,long elapsed,PublicOwnGroupPhysicalFence.OwnedPair owned,
-                ProfileTaskPolicy.Snapshot live,long began,long deadline,java.util.function.LongSupplier clock)throws Exception{
-            observe(raw,elapsed,owned,live,began,deadline);
-        }
         Set<Integer> observedIds();
         Map<String,Object> evidence();
         /** Default remains the strict legacy projection. Only complete current
@@ -952,7 +942,6 @@ public final class ProfileOwnedTask {
         final String raw;
         final long started,deadline;
         final RetainedRecentIdentity original;
-        final ProfileTaskPolicy.Snapshot live;
         final boolean present,retained;
         final Thread thread=Thread.currentThread();
         private boolean active=true,physicalComplete;
@@ -969,7 +958,7 @@ public final class ProfileOwnedTask {
             owner.requireDetachedOwner();
             this.owner=owner;this.target=owner.target;this.raw=raw;this.started=started;this.deadline=deadline;
             this.present=present;this.retained=owner.identityUnknown;this.anchor=anchor;
-            need(live!=null,"OWNED_RECENT_AFFINITY_CURRENT_READ");this.live=live;affinity=live.launchAffinity(target);
+            need(live!=null,"OWNED_RECENT_AFFINITY_CURRENT_READ");affinity=live.launchAffinity(target);
             if(anchor!=null)need(affinity==null?anchor.affinity==null:affinity.same(anchor.affinity),
                     "OWNED_RECENT_AFFINITY_CHANGED");
             if(anchor==null){
@@ -1001,11 +990,6 @@ public final class ProfileOwnedTask {
                 need(deadline<=owner.retirementReadDeadline(owner.ordinaryRetireDeadline),
                         "OWNED_RECENT_ORIGINAL_RETIRE_DEADLINE");
             }
-        }
-        PublicProfileRecentHistory.HistoryContext historyContext(String raw,ProfileTaskPolicy.Snapshot current)throws Exception{
-            long now=owner.platform.now();requireCurrent(target,now);
-            return PublicProfileRecentHistory.currentRetainedRead(raw,null,target,current,null,null,this,
-                    started,deadline,now,owner.platform::now,null);
         }
         boolean selects(int id){return id==original.leaf;}
         void requireRecord(PublicOwnGroupPhysicalFence.RecentRecord row)throws Exception{
@@ -1241,25 +1225,19 @@ public final class ProfileOwnedTask {
         private final PublicOwnGroupPhysicalFence.OwnedPair owned;
         private final RetainedRecentIdentity recentOnly;
         private final DetachedRecentRead detached;
-        private final ProfileTaskPolicy.Snapshot live;
-        private PublicProfileRecentHistory.HistoryContext context;
         private final long started,deadline;
         private final Thread thread=Thread.currentThread();
         private boolean active=true,claimed;
         private RetainedPhysicalRead(ProfileOwnedTask owner,String raw,PublicOwnGroupPhysicalFence.OwnedPair owned,
                 RetainedRecentIdentity recentOnly,long started,long deadline)throws ProfileTaskPolicy.Refusal{
-            this(owner,raw,owned,recentOnly,started,deadline,null);
-        }
-        private RetainedPhysicalRead(ProfileOwnedTask owner,String raw,PublicOwnGroupPhysicalFence.OwnedPair owned,
-                RetainedRecentIdentity recentOnly,long started,long deadline,ProfileTaskPolicy.Snapshot live)throws ProfileTaskPolicy.Refusal{
             need(owner!=null&&raw!=null&&started>=0&&deadline>started,"PROFILE_RETAINED_PHYSICAL_READ_SCOPE");
             this.owner=owner;this.raw=raw;this.owned=owned;this.recentOnly=recentOnly;this.started=started;this.deadline=deadline;
-            this.detached=null;this.live=live;
+            this.detached=null;
         }
         private RetainedPhysicalRead(ProfileOwnedTask owner,DetachedRecentRead detached)throws Exception{
             need(owner!=null&&detached!=null&&detached.owner==owner,"OWNED_RECENT_PHYSICAL_OWNER");
             this.owner=owner;this.raw=detached.raw;this.owned=null;this.recentOnly=null;
-            this.started=detached.started;this.deadline=detached.deadline;this.detached=detached;this.live=detached.live;
+            this.started=detached.started;this.deadline=detached.deadline;this.detached=detached;
             detached.requireCurrent(owner.target,owner.platform.now());
         }
         void requireCurrent(ProfileInstallation target,long now)throws ProfileTaskPolicy.Refusal{
@@ -1276,17 +1254,6 @@ public final class ProfileOwnedTask {
             if(owned!=null)need(owned.target.same(target)&&owned.display==owner.display
                     &&sameTask(owner.root,owned.root)&&sameTask(owner.leaf,owned.leaf)
                     &&owner.leaf.uid==owned.leaf.uid,"PROFILE_RETAINED_PHYSICAL_OWNER_CHANGED");
-        }
-        void preparePhysicalContext(ProfileInstallation target,String activities,long now)throws Exception{
-            requireCurrent(target,now);
-            need(!claimed&&context==null&&live!=null,"PROFILE_RETAINED_PHYSICAL_CONTEXT_SCOPE");
-            RetainedRecentIdentity selected=recentOnly!=null&&recentOnly.preservesTargetHistory()?recentOnly:owned==null?recentOnly:null;
-            context=PublicProfileRecentHistory.currentRetainedRead(raw,activities,target,live,owned,selected,detached,
-                    started,deadline,now,owner.platform::now,null);
-            requireCurrent(target,owner.platform.now());
-        }
-        PublicProfileRecentHistory.HistoryContext physicalContext(ProfileInstallation target,long now)throws ProfileTaskPolicy.Refusal{
-            requireCurrent(target,now);need(claimed,"PROFILE_RETAINED_PHYSICAL_READ_NOT_CLAIMED");return context;
         }
         String raw(ProfileInstallation target,long now)throws ProfileTaskPolicy.Refusal{requireCurrent(target,now);return raw;}
         DetachedRecentRead detachedRecent(ProfileInstallation target,long now)throws ProfileTaskPolicy.Refusal{
@@ -1558,14 +1525,14 @@ public final class ProfileOwnedTask {
             return retainedCleanupSampleOnce(history,baseline,deadline,handle,true);
         if(history==null){
             need(beforeRelease&&baseline==null,"PROFILE_RETAINED_HISTORY_START_SCOPE");
-            history=publicHistory.beginRetainedCleanup(raw,target,root,leaf,display,observed,owned,all,began,Math.min(deadline,began+1500),platform::now);
-        }else history.observe(raw,observed,owned,all,began,Math.min(deadline,began+1500),platform::now);
+            history=publicHistory.beginRetainedCleanup(raw,target,root,leaf,display,observed,owned,all,began,Math.min(deadline,began+1500));
+        }else history.observe(raw,observed,owned,all,began,Math.min(deadline,began+1500));
         history.requireProtectedNoLive(all);
         if(!leafLive&&history.retainedRecent()!=null)history.retainedRecent().requireNoLiveLeaf(all);
         List<List<?>> outside=history.outsideTasks(all,root.id);
         need(baseline==null||baseline.equals(outside),"PROFILE_RETAINED_OUTSIDE_TASK_CHANGED");
         Set<Integer> ids=history.observedIds();
-        try(RetainedPhysicalRead read=new RetainedPhysicalRead(this,raw,owned,history.retainedRecent(),began,deadline,all)){
+        try(RetainedPhysicalRead read=new RetainedPhysicalRead(this,raw,owned,history.retainedRecent(),began,deadline)){
             handle.requireState(beforeRelease,read);requireRetainedFresh(began,deadline);
         }
         return new RetainedSample(rootLive,leafLive,ids.contains(root.id),ids.contains(leaf.id),outside,began,history);

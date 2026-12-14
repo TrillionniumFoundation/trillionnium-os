@@ -1,171 +1,7 @@
 {
-  "base_git_commit": "928eae9e64be1fd457e5969cbaf9a5ccbab7d723",
-  "base_git_tree": "82376cc32f9e504f9214225a43fdd93fe95a7fbb",
-  "delivery_files": {
-    "DELIVERY226-MANIFEST.json": {
-      "bytes": 4178,
-      "sha256": "904f7ca97471c9cac4cc16b803ae8bf0fb00c5053827a2237458b1c8aa81c9f5"
-    },
-    "PUBLIC-BUILD.md": {
-      "bytes": 5463,
-      "sha256": "bdddb20f1cbb50efe4932023842ec92d29147aacdcd3ad4078c80f37d10eeeb9"
-    },
-    "QUALIFICATION-226.md": {
-      "bytes": 5358,
-      "sha256": "0e2c6c64890ce70db202c870ee79dc3bb42705d3b732df83f99683b37ad49b41"
-    },
-    "README.md": {
-      "bytes": 6654,
-      "sha256": "0838578c5f86ad7baf73897b6563f878a75de412e738cf33d51cea0d169cbebf"
-    },
-    "provenance/CLASS-CLOSURE226.json": {
-      "bytes": 5439,
-      "sha256": "deec831cded782b4bb1f89a43eefba64d086825d64a2c134969a640da340f554"
-    },
-    "provenance/PUBLIC226-BUILD-RESULT.json": {
-      "bytes": 16171,
-      "sha256": "b7396675f66640bbdaeb02ee5bb48c0590c3c0bd8587eb1fcfc792fb6d1314c5"
-    },
-    "provenance/QUALIFIED226-HOST-SUMMARY.json": {
-      "bytes": 24802,
-      "sha256": "7b15f5b5f3213b4bae24483ad33a20b8522707e9f8a2b239e8cb69ed2982f6e4"
-    },
-    "rebuild-inputs/BUILD226-DEPENDENCIES.json": {
-      "bytes": 12323,
-      "sha256": "c55a0e9f78e7495b4e7684952663123fa8cf9802f7ece41e8026450b0ad94dea"
-    },
-    "rebuild-inputs/CONFIG226.example.json": {
-      "bytes": 1064,
-      "sha256": "dce33532a44ab0ad0acc139630a3ea2f5c76636e773e1aa4a5d6c7e83d0cebc1"
-    },
-    "rebuild-inputs/EXTERNAL-INPUTS226.json": {
-      "bytes": 3953,
-      "sha256": "fd3794fb2c7dd2ab9d99146cb9be101b46b3ce249f9488791f8c493dee68777b"
-    },
-    "rebuild-inputs/QUALIFIED226-JAR-MEMBERS.json": {
-      "bytes": 303979,
-      "sha256": "2acf13e656a11604ba5ea5d55cce2c9ad32790169b536ecbd6182aac79ada2e5"
-    },
-    "rebuild-inputs/QUALIFIED226-SOURCE-MANIFEST.json": {
-      "bytes": 223627,
-      "sha256": "d505770b0e3e38ab9ef72907c763a764fe07026dee9b5fd3e31c256210cb6d58"
-    },
-    "tools/build_public226.py": {
-      "bytes": 17298,
-      "sha256": "2b8bf169e72b068502b84e6227b0addba6d15a5511fc5c6342bd2f00f70cdfb2"
-    }
-  },
-  "excluded_source_members": {
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-base.so": {
-      "bytes": 1170640,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "1fbfb62c8102f2300af28b08b80bdbd0f131d67976b04d46ba5e70448d05de85"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-cpu.so": {
-      "bytes": 1456504,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "98623bdcc279b7c7779426bfb7584858cab18bae12251586a2bf540839480615"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-hexagon.so": {
-      "bytes": 1145440,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "28ea1340b0083005649f0cc16f50132d52f0d5d6cd072e8730bf2327ce5d7f38"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-htp-v79.so": {
-      "bytes": 1003560,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "b38dbb013dc58d7b9869c33c02941b6dbc478c1004337b82eaa15ba101d02214"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048.so": {
-      "bytes": 59096,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "bea329b55ddae3ed017aadfd0846df767d016c1f14b43b3484621c32219490b3"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a-common.so": {
-      "bytes": 3671288,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "c549942a29bcd4ae90fc754287899452a25f36f192be9d516c600a98796469ff"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a.so": {
-      "bytes": 3359496,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "7349bc22d899811602a329533567f4dec8e235c0c20732cf1879861e34e73a73"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048infer.so": {
-      "bytes": 2215504,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "d7cfbad9f0aba499568f6b23688edfb8c59af8b200e658269e560539b8af6802"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08o.so": {
-      "bytes": 1235528,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "4a24d5bfc1de9ad1495dd0d85c8d1dbedba58b99da1a1313d8bee6c9545772e6"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08t.so": {
-      "bytes": 966000,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "d261bc36caa565e615d76cd2b2198bb83b648702d179e70dd463e1139126d44d"
-    },
-    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm48.so": {
-      "bytes": 961440,
-      "reason": "external_runtime_redistribution_not_established",
-      "sha256": "33bf262606a7f9d3366c07a18bbea1c2520d358b9d49605728076768e7d95122"
-    },
-    "native/vlm-worker/provenance/RUNTIME-PINS-HOST-R1.json": {
-      "bytes": 5948,
-      "reason": "historical_private_device_fixture",
-      "sha256": "9f3c33ea3d1a3cef103bfb96d465a6e2cb08c5e84c8e60132379ccc9c8c74d97"
-    },
-    "native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json": {
-      "bytes": 2333,
-      "reason": "historical_private_device_fixture",
-      "sha256": "7f652795640171ade2d057c84759948cf4cb1cd7e87079834dee1fb75c5c164e"
-    },
-    "tests/native-ctrip-city-probe/fixture/PROVENANCE.json": {
-      "bytes": 2215,
-      "reason": "historical_private_personal_build_paths",
-      "sha256": "51670533a99b36610d4adaf2004a1a482a03cf3d07f9b4616bb33d26bb5baf73"
-    },
-    "tests/native-ctrip-city-probe/run_host.py": {
-      "bytes": 8238,
-      "reason": "historical_private_personal_build_paths",
-      "sha256": "aeb6e0c38b94940f813d98167b223f09c659b1f15916bec12ce7740a17941cc6"
-    }
-  },
-  "local_base_git_commit": "01b0ee0501a4b5248180654fccdefdeb2c5ed6c2",
-  "manifest_self_excluded": true,
-  "native_recompiled": false,
-  "previous_public_result": {
-    "bytes": 16168,
-    "path": "provenance/PUBLIC225-BUILD-RESULT.json",
-    "sha256": "5d3dcc193feabfd7a32b12b63204ff86c9e46a3890e2682e568e3fbf71e2f710"
-  },
-  "private_fixture_qualification_rerun": false,
-  "production_java_source_count": 377,
-  "production_source_changes_from_prior_public": [
-    "AndroidManifest.xml",
-    "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
-    "src/org/trillionnium/hepta/background/ProfileTaskFragments.java",
-    "src/org/trillionnium/hepta/background/PublicDormantRecentRead.java",
-    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
-    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
-    "src/org/trillionnium/hepta/background/PublicProfileBusinessRecoveryMain.java",
-    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
-    "src/org/trillionnium/hepta/background/PublicRetiredForeignObservation.java",
-    "src/org/trillionnium/hepta/background/PublicRetiredRecentShape.java",
-    "src/org/trillionnium/hepta/local/GeneralAppNotallyNotes.java",
-    "src/org/trillionnium/hepta/local/GeneralAppNotes.java",
-    "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
-  ],
-  "public_build_installed": false,
-  "public_build_result": {
-    "bytes": 16171,
-    "sha256": "b7396675f66640bbdaeb02ee5bb48c0590c3c0bd8587eb1fcfc792fb6d1314c5"
-  },
-  "public_build_signed": false,
-  "qualified_public_member_count": 1495,
-  "qualified_public_members": {
-    "AndroidManifest.xml": "099550f2d565d1d8b5bb6ae000528279ebcdd6f901b5174701f691d69c2e7bdf",
+  "actual_public_member_count": 1497,
+  "actual_public_members": {
+    "AndroidManifest.xml": "f707ff0f7c3acf61eec35538e9cb49f2444adc5f010964fa4fe2b67d9b059ebd",
     "GENIEX013-CANDIDATE.md": "8aa303ce574aee55c420edbc1a9283332645e33264bfdaffad08a08684421efd",
     "assemble_pocket4.py": "5a7f30dc5af2046d6014283de365c40144a94a87ebb7a4491d084e6ed498b458",
     "assets/mobi048-notices/Android-App/LICENSE": "95d211f72b22bc863a4ba348754dc595da30686620d126732f4551ad3ec964c9",
@@ -192,6 +28,7 @@
     "native/local-text-runtime-pins.json": "bad0a4469f92c7f363434ed4b96759b89a5ad76318b9cff74665c14cbb26dac0",
     "native/local-vlm-runtime-pins.json": "2dd51c736e3d6e5cafc5dd325ee2bac8d111837a08077816985edff0e782d4ea",
     "native/mobimind-runtime-pins.json": "e5625896f94811e68a4b9121448834ced02aa8534dc12f4168baeacb0f4f9c99",
+    "native/model-import-publication.c": "63004dcd7e08a2a63e10a555429f4784ce8eae4be7a91f9bfb38ac432f606fc9",
     "native/model-profile.h": "b351582ed3ac014b76ac78210c28ab2f0dbeee4401e1462517dbfe0b78557725",
     "native/model-runtime.inc": "99b5e73899a5fd2ec5e1c704e625a1ac89a8e2b4dbfd0961552509771a8382e4",
     "native/owned-generation.inc": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce",
@@ -834,7 +671,7 @@
     "res/xml/hepta_accessibility_service.xml": "1e0a313b943d12352bd740cc30dd9834b86225a9c52b27117319f44810f9f409",
     "src/com/mobiinfer/demo/LlamaEngine.java": "ad051b851d30fb459c67cceaa4f7b61077447d49acc0358dcd39082185f2e262",
     "src/org/trillionnium/hepta/background/AccessibilityWindowTokens.java": "fd2ea89f328517b1ad13e10124272d8714e52fd76d6d278dcc8892f653e0273e",
-    "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java": "08e1a7c2f7649fdabdf9d8114ad3a6600ce7cfd0450d8afda27bfcba0b71211c",
+    "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java": "30d29b7183c89e3e9398dc34e0bcfe1ea7ad9bb29144ee3625bd475df4f8dab3",
     "src/org/trillionnium/hepta/background/BackgroundOwnedSingleTask.java": "c11744cde9daad3723388b44ea3bcc600ca64fe525aba994278e2a62ce168269",
     "src/org/trillionnium/hepta/background/BackgroundOwnedTaskPolicy.java": "68f8a0a263eeac17e815750b0c1526d7d272e2620cd9933d764e3b468cb55c75",
     "src/org/trillionnium/hepta/background/BackgroundTaskOrganizer.java": "408b5bac0b2ef676576b80de09cff5ee80022e444a8fe00a12757911d1a29bcd",
@@ -874,7 +711,7 @@
     "src/org/trillionnium/hepta/background/ProfileIdentity.java": "7c170e15deb8407a80b4dbcab3564697d2192c63365bb5a062ecba6f3ebbadcd",
     "src/org/trillionnium/hepta/background/ProfileInstallation.java": "c1e7333b48db0b50869ee29aa43b38ebd9b18cfe79b15bc4fe3543922b051f8f",
     "src/org/trillionnium/hepta/background/ProfileNotesTarget.java": "3c56e290f268363fc88be1d62cb93d03220927b8cdd9a5121f95a52ffacd8109",
-    "src/org/trillionnium/hepta/background/ProfileOwnedTask.java": "85e1c34d76689b2b1d7a432c4df4ea1ed6838a94ceb41f6b77922b784270b508",
+    "src/org/trillionnium/hepta/background/ProfileOwnedTask.java": "7eb309d54a947619a6cc4f87d2648354dbaa7b9860068fcd71d32075445d6781",
     "src/org/trillionnium/hepta/background/ProfilePackages.java": "b5183d771d8afc68f03df34b29e4bdc461781ed96964739837e36740eddb6ff1",
     "src/org/trillionnium/hepta/background/ProfilePermissionPhysicalReader.java": "d39e6fc4a671d364551ec84476cf611db8d07a5c979cd6594b8b69e27ed8111e",
     "src/org/trillionnium/hepta/background/ProfilePermissionTransient.java": "9f3bbeaac42e1e81cf02847ece1c74848ecf5ad80f707dad45a2ce4765703d8c",
@@ -887,16 +724,16 @@
     "src/org/trillionnium/hepta/background/ProfileTarget.java": "2784eeb395c1806c572551e9c884ccc4a7449a6b060caec006c5fa85d2d93ffa",
     "src/org/trillionnium/hepta/background/ProfileTargetForeground.java": "af00a33dd4fdf0544934be5d5194e9ea07329ebbfcc53ce0a5e107a361b6c42e",
     "src/org/trillionnium/hepta/background/ProfileTaskAffinity.java": "981c4e39eea5b90ec786e6201dd34a9ed8bd614fbeecbbf02019d36a73256c5b",
-    "src/org/trillionnium/hepta/background/ProfileTaskFragments.java": "d635496b2e2082b0d6302beca50db2279454f88216020c2306c2015aad2ea1d1",
+    "src/org/trillionnium/hepta/background/ProfileTaskFragments.java": "f1c7f3a577d99b1d38eed4189ffade0e7dbd66b13d5074b81fac22418bb68923",
     "src/org/trillionnium/hepta/background/ProfileTaskPlatform.java": "4da57c3059b2f2f34f2acf6504204859263e495464b2443728760fac808a195e",
     "src/org/trillionnium/hepta/background/ProfileTaskPolicy.java": "3fb45dddf1f6505b277fb43de5e82a891dd4ac5d9bd118371fba4391517d1efe",
-    "src/org/trillionnium/hepta/background/PublicDormantRecentRead.java": "c78def8585960d035393f22af67aa401e1bff03980132e9a8cdafcefabf60e8f",
+    "src/org/trillionnium/hepta/background/PublicDormantRecentRead.java": "64665c2083d0749d10f9409f176adfb4e38219c34926252b694c509f6998e118",
     "src/org/trillionnium/hepta/background/PublicOwnGroupActivation.java": "b95b55f5e9ec168f4ef98c1c9f73cc6851c32a98a884ddb8b1566144779ad2fb",
     "src/org/trillionnium/hepta/background/PublicOwnGroupActivationJournal.java": "a450936eb7508f283bd7d204299ef2b8ac5e5b6ad686906c5ea719d562fe8754",
     "src/org/trillionnium/hepta/background/PublicOwnGroupBootIdentity.java": "186665f9b08be339f43b6d3a3d4313908e2d22f4762dfd28cd8166c3a43fc2f8",
     "src/org/trillionnium/hepta/background/PublicOwnGroupFramework.java": "6b565cde8d0983ee6ebed13e7f1c2f53264729c7d2da84f856a14966c6aded7a",
-    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java": "f7b3b5d805d573e0987cdd38dbfd4fb1c974bc9d2ee807580f3ff165ef598920",
-    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java": "b7938b42b4e414e56a3ec29ab5e578c3ba7f45f91c520ec999ec53877d64cee9",
+    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java": "e53a50942ce18b1e75c233ccb0f27c7dcb24e90a586b16098183f84db196718a",
+    "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java": "04abcad95a7baf8f8adfd2a78c09fd232e2ba8158f87bedce76033f991f1cd19",
     "src/org/trillionnium/hepta/background/PublicOwnGroupPolicy.java": "8e051145b7b6a23aca34a8a3b8a6cb098c9ba75f20f7ea37931f78233d579394",
     "src/org/trillionnium/hepta/background/PublicOwnGroupScreenLease.java": "c3f29dccb0c3d43d15bb04820b54397af5b8dae8069e5befd9ff5f9608f7cda3",
     "src/org/trillionnium/hepta/background/PublicOwnGroupSurfaceRetirement.java": "85a18b844176abb19a0bf1f04335f01dc534a7b411ac03c7afe42a965faa083e",
@@ -910,16 +747,15 @@
     "src/org/trillionnium/hepta/background/PublicPersonalNotesRetirement.java": "8aa73da5bd65b21f4752a2d1282ee72cddb01a3873e00d02eb41259307a7e2f3",
     "src/org/trillionnium/hepta/background/PublicPersonalNotesRetirementAdapter.java": "650a4f8a7fcf9f44c1aaf6439228185305687dbd5c5ecd47eee6652a4378fd0a",
     "src/org/trillionnium/hepta/background/PublicPreparationErrorReply.java": "aa2937d742687c5954085652e5c8add1762b033282f054df79a7aee147e84595",
-    "src/org/trillionnium/hepta/background/PublicProfileAbsenceRecovery.java": "3a174345c0ca23f62ece043eead7d6239b06ee7d7f8046d28eb74cc6951b6cd8",
+    "src/org/trillionnium/hepta/background/PublicProfileAbsenceRecovery.java": "c0b9cc4aa9fa07cd62bed05f40ae2b95d31537013eaab1d4a9bc25be2ccb9fb8",
     "src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java": "48fb7f856e841ffcca7e39cb20d73b68d4dccf38e4635b1bbefebd2ab3e5655f",
-    "src/org/trillionnium/hepta/background/PublicProfileBusinessRecoveryMain.java": "93b44e492ad00f67c8d28a75d666a7ed46be3eecc84f89bf746cc85877501164",
-    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java": "c2f27bbc039d3030847c894e89846d848cf630648f0ce87c811820055ef33a53",
-    "src/org/trillionnium/hepta/background/PublicProfileRecoveryMain.java": "304e5c1c02f62a88f5a044be0750670b68c92a49bea086b1707b10019216fa97",
-    "src/org/trillionnium/hepta/background/PublicProfileRecoveryTransport.java": "0b96362146f9ef343103b27b684eae4e40cd71e59d0330169fa8d114a93962c3",
-    "src/org/trillionnium/hepta/background/PublicRetiredForeignObservation.java": "f071a28d9ce00c1bb41875364e9fb3c7c29bb4c9d940c3c6024e9bf7439e658f",
+    "src/org/trillionnium/hepta/background/PublicProfileBusinessRecoveryMain.java": "cc88a2d4cc4a291f8d342b7681735c7dc93fdbe0de560ce73bbb0575e70cf103",
+    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java": "222833657dab37fdb62706cb31a5538c4ec6f591f4acb0913e688879b01fa11f",
+    "src/org/trillionnium/hepta/background/PublicProfileRecoveryMain.java": "f8e44961f0de3baf5b98290c0083e37f15079330e009a1b022bd37a4c7dd7ebc",
+    "src/org/trillionnium/hepta/background/PublicProfileRecoveryTransport.java": "232aa2aa9a6617969b64e0ab41cf2252127c71cdae3fa88d8afd296b69485210",
+    "src/org/trillionnium/hepta/background/PublicRetiredForeignObservation.java": "0265a5813a698a8bfab516f3ec2b7029742682a4a2fbe4ed54a46cb140d4f383",
     "src/org/trillionnium/hepta/background/PublicRetiredForeignReader.java": "6797f3285ede3592be532a335a0e23b22ff47a2632037c02bd8bea50a00e5309",
-    "src/org/trillionnium/hepta/background/PublicRetiredForeignWindows.java": "9a44b6a8e2dafe2fb17d314dfbc8c168e8225a4c1d752198dfac86123b105b11",
-    "src/org/trillionnium/hepta/background/PublicRetiredRecentShape.java": "0c69bdc5cd9cd32bd8b6c2224cddd3d1421befc1914d686ab399db779fbd5552",
+    "src/org/trillionnium/hepta/background/PublicRetiredForeignWindows.java": "b33540ec0e9bca669a9856d99de7474c8060409b7c09ca06bbf6c0a6bf5fe4e1",
     "src/org/trillionnium/hepta/background/RecoveryControllerIdentity.java": "117ee8588c76b45cb1b92aec6f709d609bbf4a0177697a1c453e4f293df71be9",
     "src/org/trillionnium/hepta/background/ReleasedUndispatchedProfileOrigin.java": "75487bdab73f2b151a076b437ba09354dbc84b475fe058c857a8dd52f47806ea",
     "src/org/trillionnium/hepta/background/RetainedEmptyDisplayAttempt.java": "c7c5cacf26b460f2c40b6588792ca039d6a7523f6c4e636675e27bb5c2995a2b",
@@ -957,7 +793,7 @@
     "src/org/trillionnium/hepta/local/CsairCalendar.java": "2af8121fd6e36bd631871a20393af4869535d2f6b18ac84777b5c74dee4cd7c1",
     "src/org/trillionnium/hepta/local/CsairCityPicker.java": "699f1eebe2db1ae4d7973f95f51c342748c24d767efd6f1a998d27f60c9b339f",
     "src/org/trillionnium/hepta/local/CsairFlightForm.java": "27c88417bbfffc9b67d7a0a4cef896c1499b56fadb326e4985c84f5dd2cb0ef8",
-    "src/org/trillionnium/hepta/local/DecisionGrammar.java": "1fb0e0f4f0df2c63b5a67d4404c507aaff4cfbb87113fcebb39a07463459e470",
+    "src/org/trillionnium/hepta/local/DecisionGrammar.java": "5a906ff97be270accfb7dbc68af8fa0470b25af3855271fd21dcd213b29a6d5c",
     "src/org/trillionnium/hepta/local/DiagnosticStartupGate.java": "b2656fc23d0ad7166c20330e7e05e89ba550be4a87ebf8f3512b906e16fbfb54",
     "src/org/trillionnium/hepta/local/EngineInferenceAdapter.java": "f63ef410f1a96e503383a9aa6ec29e34bee02e30712c45541ee5c498fc4e49c2",
     "src/org/trillionnium/hepta/local/ExplicitAgentObservation.java": "d32308b03094c6518a4c04088acfa76cd3a81d999192564cf4d97bf9b59e4c3f",
@@ -971,6 +807,7 @@
     "src/org/trillionnium/hepta/local/ExplicitReadOnlySession.java": "7c135d71255965d8257b858c8d85c406ef1cd3671a6e7afbe3506e47eed7ea38",
     "src/org/trillionnium/hepta/local/FixedIntentAttemptGuard.java": "9247d7cb2cbcf3ff30de9568a8108b2b29b58546d2440ce01fa32c9255c56b3f",
     "src/org/trillionnium/hepta/local/GeneralAppActionPolicy.java": "4fcbb5764b4e9301cf09b791d4d9033132df109f68a5e84ea9abbfe50a5b7b5b",
+    "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java": "1be624ec4e09460cea6184f139fc8e1ca8783095125c141657e4fa8013d7c865",
     "src/org/trillionnium/hepta/local/GeneralAppConfirmation.java": "85398f85cdd80ddc9479f67103883b41465b1505f2a4d91a4627ccb6228d8785",
     "src/org/trillionnium/hepta/local/GeneralAppConfirmationContext.java": "eb810f4000b4392abbbd52ef91175643cd733797f9ae06b684ecef982ad5a181",
     "src/org/trillionnium/hepta/local/GeneralAppForegroundService.java": "1f25d1d6e2dccc9ac5982a8a62ad9a9d5e8dcdb2fafcddbfd4e5cba2d8c0b34d",
@@ -979,22 +816,22 @@
     "src/org/trillionnium/hepta/local/GeneralAppNoteFields.java": "4b8f6c6f41d46ded64e913ff5a8f3bbb3a27c5c67e79239ecaef9b2fbaf60709",
     "src/org/trillionnium/hepta/local/GeneralAppNotes.java": "a41763d3a4aeace9c30bd4aaaf91092a7f87b7f80ab3fe655987899d37872fda",
     "src/org/trillionnium/hepta/local/GeneralAppObservation.java": "f88a1160e2e3823d45007389357fbb052ed60bcdaf06b6332e926af00e365b30",
-    "src/org/trillionnium/hepta/local/GeneralAppPreferences.java": "306c31769c558fea5ac8e6bed915ee0d8777b311dcb7241d7da5a910435f43c2",
+    "src/org/trillionnium/hepta/local/GeneralAppPreferences.java": "12aeb29410c9053b44969eb4e03b95e414fe30f4a470f1d98fd24acd38c569b9",
     "src/org/trillionnium/hepta/local/GeneralAppProductResult.java": "a9a52bbc394725012ab09a9b1b22ef549d06dc2a4df647496adda820c2232a42",
     "src/org/trillionnium/hepta/local/GeneralAppRecoveryClient.java": "445ae7d05c0a2b26ae4847fd0c198a8d7f8cc3df1b9b8b774e8eddfa8c52bce4",
     "src/org/trillionnium/hepta/local/GeneralAppResource.java": "d3cd8d1756baceb1bc0d5897edd159cd8b8b03da545e08825042b62f266e3527",
-    "src/org/trillionnium/hepta/local/GeneralAppSession.java": "053d2844b7f3503bdfadf5cdcd1af82559b294b498e565a871f41596f89c623b",
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java": "ed807615e4c8956be6ed098801431ce16e7b44df69d4a70bd7076b5f46637d2b",
     "src/org/trillionnium/hepta/local/GeneralAppVisualCapture.java": "d74fbc1c18fa2e404d4a54d0a194c3867b5c00782c4f8dc2f74dc39591cffa86",
     "src/org/trillionnium/hepta/local/GeneralAppWindowSet.java": "5460165d9dc706032d4693c4e9faff2b2d4b864cb18654e8dc775d414cc46bea",
     "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java": "8abc23a5bd2e279868f65837af2235b00f54385fee4df37460aa3a7f2330da3f",
     "src/org/trillionnium/hepta/local/ImeVisibility.java": "4e7fdaf10d6d502e77642fb043296e8da5d94fbfc78d884826f60dafed8f6e36",
     "src/org/trillionnium/hepta/local/LastModelDecisionProjection.java": "e2d7cd763683831ced97fcd9bc5e08c2d134e4543dd55c079e5451265d60d0ae",
     "src/org/trillionnium/hepta/local/LocalInference.java": "0a1a61fa47969df19cb2a51d400bf75a08c50d3cb98c4002349736f2284704a3",
-    "src/org/trillionnium/hepta/local/LocalModelEngine.java": "15d378a1f76556b3a639f9ab06935579b1f90b7e03400dc65cbf73bc31191484",
+    "src/org/trillionnium/hepta/local/LocalModelEngine.java": "3a8ca53ec387587cb435204b1ba2877358df6738da35ba94005ceee8bdfb9784",
     "src/org/trillionnium/hepta/local/LocalModelImport.java": "ef30f945b246aee74120d1990cafb89a0e571601b4c97c2060130721b36ce67e",
     "src/org/trillionnium/hepta/local/LocalModelImportAsset.java": "62143f75649c6f0b0d803942b3752a59e76909a55f4ef608f9ddbd892c7eac34",
     "src/org/trillionnium/hepta/local/LocalModelImportBundle.java": "363f1d4d52f981ca7073476be1100aa7d19d05fcc5b0e5fad2e7faca11d900a5",
-    "src/org/trillionnium/hepta/local/LocalModelImportFile.java": "1d5819eeb8f24e96a2b91e0496eb8fa276c493152851fa90dabb6de3362bdf60",
+    "src/org/trillionnium/hepta/local/LocalModelImportFile.java": "6b62ba935c57f43139d0eff55cad03027cae38551fd9c25f5ce7af779eb8fed1",
     "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java": "374855b13c4d17819a9c6ebaf9b03d8a8b961d819ce09b4f821c16eea26d6b4f",
     "src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java": "07e3fe476f3ed181673df7092318e9983cc9deb9fff620d34f9dcd676948e487",
     "src/org/trillionnium/hepta/local/LocalModelSettings.java": "947ff6329655b92ba8b97549680a7e435e3289a983c2e44949143e8dfbba73ae",
@@ -1004,7 +841,7 @@
     "src/org/trillionnium/hepta/local/LocalTaskController.java": "878fce8e5e1eea0d9f6ad4fa9819fe1f2767244576dc9a224f29fdb7d48a8e0f",
     "src/org/trillionnium/hepta/local/LocalTaskForegroundService.java": "3af360727a4db99fe6b11f0762378bed702250b90f43a9cd700218b38407eae6",
     "src/org/trillionnium/hepta/local/LocalTaskSession.java": "302593c1e96f95486b6b4957ee8c748fc65bbd184eba1869acfe7cf0bfa0d9d3",
-    "src/org/trillionnium/hepta/local/MainActivity.java": "70a6686d4697270423746c4880ba2f75ca374b69c21690f37edeb26fb2dfe8cb",
+    "src/org/trillionnium/hepta/local/MainActivity.java": "a68acd37239acb70ea6298ca2029d51893d657476c7f457f1e0fec67ca8886e4",
     "src/org/trillionnium/hepta/local/MemoryAvailability.java": "bce1c5e23aba1febec3fab53794cf80c16d713df4bedf4a4d404d05e3c833003",
     "src/org/trillionnium/hepta/local/MiPublicProductPage.java": "aaddee9837555083ec1d796b67a2cfc37a280b023b12b2dbd4e474d47586ac8b",
     "src/org/trillionnium/hepta/local/Mobi047Assets.java": "a58b540c6329f29e420e6750f0d531f1d3d0f51a9b6a50b23db87c11b8e8c0a3",
@@ -1091,7 +928,7 @@
     "src/org/trillionnium/hepta/local/ObservedTextProjection.java": "6fa92103e2984452a0ea16f1fb87187b0bea66c58e87a54f81399284ad5fff50",
     "src/org/trillionnium/hepta/local/ObservedTransitionProjection.java": "a1f0cb19c3d461dadff7675819cdd551dcdb4e42a5a053417388aa52608010c3",
     "src/org/trillionnium/hepta/local/ObservedWindowMetadata.java": "73948e97e6a164ef27753ba0536d0cfadac2ee670179aa2e5b4bb2af0e9e66c5",
-    "src/org/trillionnium/hepta/local/OwnedGenerationScope.java": "3676e27716f831839dcff4c08527e868af83f21963081d7734d269de0ca0c184",
+    "src/org/trillionnium/hepta/local/OwnedGenerationScope.java": "57ce6743d9cb0ad1e92127483bd2c6567523e1eff815468113980ec2fb52203b",
     "src/org/trillionnium/hepta/local/OwnedWorkerCancellation.java": "c61c462e8c882dc080ed35b30133618abfba434b072459df6d83dec0baa37a6d",
     "src/org/trillionnium/hepta/local/PersistentActionPolicy.java": "0e498e9d58792be305b334bb12dc8d1f060e005c90555e04aa09b8f860f82db0",
     "src/org/trillionnium/hepta/local/PhoneObservation.java": "245e09533a8cc1a9241117825c6bf2671ac9842ffb97965a0776ad8e0aa1997d",
@@ -1108,7 +945,7 @@
     "src/org/trillionnium/hepta/local/PromptActionDomain.java": "7fc0549f7fccf5516386b6b5c0f2dac1fcaf7b3effa419cb3c88b594fe49d688",
     "src/org/trillionnium/hepta/local/PublicPersonalNotesRecoveryClient.java": "43d194316c1883d4d22366ac9a2c3fee5e3f68b9366f47899e5d9ad159eaadc9",
     "src/org/trillionnium/hepta/local/PublicProfileBusinessRecoveryClient.java": "b1394c90cbd989dfa62620b16a561165b059b76914281c12e395843ece17ded4",
-    "src/org/trillionnium/hepta/local/PublicProfileRecoveryClient.java": "469e635f09ef61d0d87848a2936c51c69684aab04cf2e7c54283dc2693fc955d",
+    "src/org/trillionnium/hepta/local/PublicProfileRecoveryClient.java": "c2dfa1d6e0c9a28867993fc4b43d6d388f4034d6370e5e4e68d4c4216a8142bc",
     "src/org/trillionnium/hepta/local/PublicProfileRetainedPreparationCleanupMain.java": "3df915bea980d32d9a56474dc25c7197b8279714c65bddda9413a2bd3204e5cd",
     "src/org/trillionnium/hepta/local/QualificationScope.java": "1879d69f1f344e3f4f7d2f8afd12a78a2747ca183d8895ac9e5e2b6f4f0e3a5d",
     "src/org/trillionnium/hepta/local/QualificationScopeConfig.java": "766265352bc2f9545835a89f1b2a6a7dce364bae7ddb0570b543221b6b7510f3",
@@ -1156,6 +993,7 @@
     "src/org/trillionnium/hepta/local/VlmResidentProcessSession.java": "ffab44ea6cad21c9476f69ff209ead3351307de0013b37e2e44e388af47bef0b",
     "src/org/trillionnium/hepta/local/VlmResultContract.java": "4595f121406e937ef963fbe26b1d50ca4604716b4ca5eb33a0e5e064b76015e6",
     "src/org/trillionnium/hepta/local/WarmProcessSession.java": "658f17e77fc363482e78cc5ebf8086c62b0543a747ae2c091786ceab7d2a7657",
+    "src/org/trillionnium/hepta/local/WarmTaskLateRecovery.java": "3466795bbf74702040ff84531c8cf12fb9ff492c10f3428a09eebab1de41f1f8",
     "src/org/trillionnium/hepta/local/WebEvidenceClient.java": "df41e357703ab364fb4261d61500c3e0742a8c9872f4f100d3255617a021b7bb",
     "src/org/trillionnium/hepta/local/WebEvidenceJournal.java": "9b28de19a9ecd0546b32a44bb96e2eb17de302b0c046e38d4d1d8ccd777e8978",
     "src/org/trillionnium/hepta/local/WebEvidenceJson.java": "4f9c66cc527948d498f941543240d2bb304610b388735f3bc7264b9ccefa4e1e",
@@ -1661,10 +1499,187 @@
     "tools/verify_ui_venus_runtime.py": "bdd98d0c2caf572ef04bb322a8041adcafc88d833939226dc0212365afb20d26",
     "tools/verify_vlm_runtime.py": "9bba2bd0b09c1f90feba2ffd7d277ccd0c17937ba857369a294edc0c671fe72f"
   },
-  "qualified_source_manifest_sha256": "d505770b0e3e38ab9ef72907c763a764fe07026dee9b5fd3e31c256210cb6d58",
-  "qualified_source_member_count": 1510,
-  "schema": "hepta.public226.source-projection.v1",
-  "scope": "Qualified 226 public source projection; four private historical inputs and eleven external runtime binaries excluded. No signing, phone or private-fixture qualification performed by public build.",
-  "version_code": 226,
-  "version_name": "0.226.0-geniex013-mm2"
+  "actual_source_manifest_sha256": "5318ee0c5bae93096db0618f491693a90bf96e03cc22617c7a3b948e1460cdc0",
+  "actual_source_member_count": 1512,
+  "base_git_commit": "b117a4ff715b9e8ae2bd4b45a60f4deef6030e68",
+  "base_git_tree": "c3409c9b219e2d2fd13ca7660582d28b402a8a3f",
+  "delivery_files": {
+    "PUBLIC-BUILD.md": {
+      "bytes": 6236,
+      "sha256": "bec7b12c4b0ed583eef1775a77e22418934445bdf8225d79937e767514df5d22"
+    },
+    "QUALIFICATION-229.md": {
+      "bytes": 4494,
+      "sha256": "20cb57e74bf79d48744bb776eef6885125393514ef6ac27740c771521fcedf76"
+    },
+    "README.md": {
+      "bytes": 6987,
+      "sha256": "4ea62953de26a0938934b8f444d0679eb9942ea04cb559be013d356fb1e40e9b"
+    },
+    "provenance/ACTUAL229-BUILD-SUMMARY.json": {
+      "bytes": 1166,
+      "sha256": "46c5fcc7cce6f2d3e443a177b7753fc3eabddbbae928da7c3a21df94489ec061"
+    },
+    "provenance/DEVICE229-STATUS-SUMMARY.json": {
+      "bytes": 2432,
+      "sha256": "61969953bcae5a9c08f82db462dec31b1243d0adb7e1a869e77dbd608cc57fac"
+    },
+    "provenance/PUBLIC229-BUILD-RESULT.json": {
+      "bytes": 16417,
+      "sha256": "2602b6f9aa166594a8b4e055491ce3575429ba5ae1f22021af52ab8f9609ce2e"
+    },
+    "rebuild-inputs/ACTUAL229-APK-MEMBERS.json": {
+      "bytes": 10013,
+      "sha256": "21842a6b47e4855a4b1f2cfaffd1d12b4b191625ca5035561685b14ff9599b38"
+    },
+    "rebuild-inputs/ACTUAL229-JAR-MEMBERS.json": {
+      "bytes": 306095,
+      "sha256": "2028aede88f15418239d31fddbba6fa23645c8c6ee488b761eab7f155af98e49"
+    },
+    "rebuild-inputs/ACTUAL229-SOURCE-MANIFEST.json": {
+      "bytes": 223860,
+      "sha256": "5318ee0c5bae93096db0618f491693a90bf96e03cc22617c7a3b948e1460cdc0"
+    },
+    "rebuild-inputs/BUILD229-DEPENDENCIES.json": {
+      "bytes": 12482,
+      "sha256": "22d41a7741a71ab068f45f483ae326889fe68547710bef2f89e964a0980e3257"
+    },
+    "rebuild-inputs/CONFIG229.example.json": {
+      "bytes": 1064,
+      "sha256": "dce33532a44ab0ad0acc139630a3ea2f5c76636e773e1aa4a5d6c7e83d0cebc1"
+    },
+    "rebuild-inputs/EXTERNAL-INPUTS229.json": {
+      "bytes": 3953,
+      "sha256": "0d1a3e5eab57993ec9b277f734f57ae7c211660d8779c435ba49f3f8c52633ab"
+    },
+    "tools/build_public229.py": {
+      "bytes": 17979,
+      "sha256": "ebc7542f15ad9389042ec422ccd2e896c9f6c0364dc65a948f5eb6718d8dec29"
+    }
+  },
+  "excluded_source_members": {
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-base.so": {
+      "bytes": 1170640,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "1fbfb62c8102f2300af28b08b80bdbd0f131d67976b04d46ba5e70448d05de85"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-cpu.so": {
+      "bytes": 1456504,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "98623bdcc279b7c7779426bfb7584858cab18bae12251586a2bf540839480615"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-hexagon.so": {
+      "bytes": 1145440,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "28ea1340b0083005649f0cc16f50132d52f0d5d6cd072e8730bf2327ce5d7f38"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-htp-v79.so": {
+      "bytes": 1003560,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "b38dbb013dc58d7b9869c33c02941b6dbc478c1004337b82eaa15ba101d02214"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048.so": {
+      "bytes": 59096,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "bea329b55ddae3ed017aadfd0846df767d016c1f14b43b3484621c32219490b3"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a-common.so": {
+      "bytes": 3671288,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "c549942a29bcd4ae90fc754287899452a25f36f192be9d516c600a98796469ff"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a.so": {
+      "bytes": 3359496,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "7349bc22d899811602a329533567f4dec8e235c0c20732cf1879861e34e73a73"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048infer.so": {
+      "bytes": 2215504,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "d7cfbad9f0aba499568f6b23688edfb8c59af8b200e658269e560539b8af6802"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08o.so": {
+      "bytes": 1235528,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "4a24d5bfc1de9ad1495dd0d85c8d1dbedba58b99da1a1313d8bee6c9545772e6"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08t.so": {
+      "bytes": 966000,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "d261bc36caa565e615d76cd2b2198bb83b648702d179e70dd463e1139126d44d"
+    },
+    "native/runtime-candidates/mobi048/lib/arm64-v8a/libm48.so": {
+      "bytes": 961440,
+      "reason": "external_runtime_redistribution_not_established",
+      "sha256": "33bf262606a7f9d3366c07a18bbea1c2520d358b9d49605728076768e7d95122"
+    },
+    "native/vlm-worker/provenance/RUNTIME-PINS-HOST-R1.json": {
+      "bytes": 5948,
+      "reason": "historical_private_device_fixture",
+      "sha256": "9f3c33ea3d1a3cef103bfb96d465a6e2cb08c5e84c8e60132379ccc9c8c74d97"
+    },
+    "native/vlm-worker/tests/runtime-pins/d125-installed-runtime-metadata.json": {
+      "bytes": 2333,
+      "reason": "historical_private_device_fixture",
+      "sha256": "7f652795640171ade2d057c84759948cf4cb1cd7e87079834dee1fb75c5c164e"
+    },
+    "tests/native-ctrip-city-probe/fixture/PROVENANCE.json": {
+      "bytes": 2215,
+      "reason": "historical_private_personal_build_paths",
+      "sha256": "51670533a99b36610d4adaf2004a1a482a03cf3d07f9b4616bb33d26bb5baf73"
+    },
+    "tests/native-ctrip-city-probe/run_host.py": {
+      "bytes": 8238,
+      "reason": "historical_private_personal_build_paths",
+      "sha256": "aeb6e0c38b94940f813d98167b223f09c659b1f15916bec12ce7740a17941cc6"
+    }
+  },
+  "manifest_self_excluded": true,
+  "native_recompiled": false,
+  "private_fixture_qualification_rerun": false,
+  "production_java_source_count": 378,
+  "production_source_delta_from_remote226": {
+    "added": [
+      "native/model-import-publication.c",
+      "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+      "src/org/trillionnium/hepta/local/WarmTaskLateRecovery.java"
+    ],
+    "deleted": [
+      "src/org/trillionnium/hepta/background/PublicRetiredRecentShape.java"
+    ],
+    "modified": [
+      "AndroidManifest.xml",
+      "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "src/org/trillionnium/hepta/background/ProfileTaskFragments.java",
+      "src/org/trillionnium/hepta/background/PublicDormantRecentRead.java",
+      "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+      "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
+      "src/org/trillionnium/hepta/background/PublicProfileAbsenceRecovery.java",
+      "src/org/trillionnium/hepta/background/PublicProfileBusinessRecoveryMain.java",
+      "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+      "src/org/trillionnium/hepta/background/PublicProfileRecoveryMain.java",
+      "src/org/trillionnium/hepta/background/PublicProfileRecoveryTransport.java",
+      "src/org/trillionnium/hepta/background/PublicRetiredForeignObservation.java",
+      "src/org/trillionnium/hepta/background/PublicRetiredForeignWindows.java",
+      "src/org/trillionnium/hepta/local/DecisionGrammar.java",
+      "src/org/trillionnium/hepta/local/GeneralAppPreferences.java",
+      "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "src/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "src/org/trillionnium/hepta/local/LocalModelImportFile.java",
+      "src/org/trillionnium/hepta/local/MainActivity.java",
+      "src/org/trillionnium/hepta/local/OwnedGenerationScope.java",
+      "src/org/trillionnium/hepta/local/PublicProfileRecoveryClient.java"
+    ]
+  },
+  "public_build_installed": false,
+  "public_build_result": {
+    "bytes": 16417,
+    "sha256": "2602b6f9aa166594a8b4e055491ce3575429ba5ae1f22021af52ab8f9609ce2e"
+  },
+  "public_build_signed": false,
+  "schema": "hepta.public229.source-projection.v1",
+  "scope": "Exact public projection of the installed 229 source, with a separately verified public build. Four private historical inputs and eleven external runtime binaries remain excluded.",
+  "version_code": 229,
+  "version_name": "0.229.0-geniex013-mm2"
 }

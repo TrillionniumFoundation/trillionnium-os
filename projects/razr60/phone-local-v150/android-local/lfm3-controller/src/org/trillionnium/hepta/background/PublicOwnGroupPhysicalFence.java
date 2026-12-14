@@ -388,7 +388,7 @@ public final class PublicOwnGroupPhysicalFence {
     }
     private static final class Recent {
         int task,user,uid,root,display;String token,affinity,activity,base,flags,label,activityRecords,rawBody;
-        boolean visible,hasTask,omittedPersonal,omittedProfilePhysical,historyCandidate;
+        boolean visible,hasTask,omittedPersonal,omittedProfilePhysical,historyCandidate,retiredFragmentCandidate,retiredHomeCandidate;
         String data(){return task+"|"+token+"|"+affinity+"|"+user+"|"+uid+"|"+root+"|"+display+"|"+activity+"|"+base+"|"+flags;}
     }
     /** Complete read-only membership and actual UID facts. These values never
@@ -398,17 +398,20 @@ public final class PublicOwnGroupPhysicalFence {
         public final String token,affinity,activity,base,flags,label,identity,activityRecords,rawBody;
         public final boolean visible,hasTask;
         private final boolean omittedPersonal,omittedProfilePhysical,historyCandidate;
+        final boolean retiredFragmentCandidate,retiredHomeCandidate;
         final ProfileTaskFragments.Proof fragmentProof;
         private RecentRecord(Recent row){task=row.task;user=row.user;uid=row.uid;root=row.root;display=row.display;
             token=row.token;affinity=row.affinity;activity=row.activity;base=row.base;flags=row.flags;label=row.label;activityRecords=row.activityRecords;
             rawBody=row.rawBody;visible=row.visible;hasTask=row.hasTask;omittedPersonal=row.omittedPersonal;
             omittedProfilePhysical=row.omittedProfilePhysical;historyCandidate=row.historyCandidate;
+            retiredFragmentCandidate=row.retiredFragmentCandidate;retiredHomeCandidate=row.retiredHomeCandidate;
             identity=row.data()+"|"+label;fragmentProof=null;}
         private RecentRecord(RecentRecord row,ProfileTaskFragments.Proof proof){
             task=row.task;user=row.user;uid=row.uid;root=row.root;display=row.display;
             token=row.token;affinity=row.affinity;activity=row.activity;base=row.base;flags=row.flags;label=row.label;
             identity=row.identity;activityRecords=row.activityRecords;rawBody=row.rawBody;visible=row.visible;hasTask=row.hasTask;
-            omittedPersonal=row.omittedPersonal;omittedProfilePhysical=row.omittedProfilePhysical;historyCandidate=row.historyCandidate;fragmentProof=proof;
+            omittedPersonal=row.omittedPersonal;omittedProfilePhysical=row.omittedProfilePhysical;historyCandidate=row.historyCandidate;
+            retiredFragmentCandidate=row.retiredFragmentCandidate;retiredHomeCandidate=row.retiredHomeCandidate;fragmentProof=proof;
             if(proof!=null)proof.activities(this);
         }
     }
@@ -459,6 +462,18 @@ public final class PublicOwnGroupPhysicalFence {
             Set<Integer> ids=new java.util.LinkedHashSet<Integer>();
             for(RecentRecord row:records.values())if(row.historyCandidate)ids.add(row.task);
             return Collections.unmodifiableSet(ids);
+        }
+        /** Pending classification is data only. Every final consumer must join
+         * both kinds, including user-0 HOME, to the same complete typed read. */
+        boolean requiresRetiredRead(){
+            for(RecentRecord row:records.values())if(row.retiredFragmentCandidate||row.retiredHomeCandidate)return true;
+            return false;
+        }
+        void requireRetiredResolved(){
+            for(RecentRecord row:records.values())if(row.retiredFragmentCandidate||row.retiredHomeCandidate)
+                need(retainedForeign!=null&&rawSha256.equals(retainedForeign.recentsSha256)
+                        &&(row.retiredHomeCandidate?retainedForeign.secondaryHome(row):retainedForeign.observed(row)),
+                        "PHYSICAL_RETIRED_CURRENT_JOIN_REQUIRED");
         }
         /** Call only with the complete independently read current task tree,
          * or an independently validated recorded sample in evidence replay.
@@ -536,11 +551,15 @@ public final class PublicOwnGroupPhysicalFence {
      * task/root IDs to their own complete current or recorded sample before
      * admitting an action or cleanup. The raw-only public parser stays strict. */
     static RecentCensus inspectHistoryCandidates(String raw){return recents(raw,0,null,null,null,null,true);}
-    /** Complete Activities-bound data parsing only. No effect/absence scope is
-     * granted until the existing current retired Binder/DM/WM read succeeds. */
-    static RecentCensus inspectRetainedShapeRecents(String raw,PublicRetiredRecentShape shape){
-        need(shape!=null,"PHYSICAL_RETAINED_SHAPE_REQUIRED");
-        return recents(raw,0,null,null,null,null,true,null,shape);
+    /** Re-resolve only this call's complete raw bytes. An existing live Read
+     * must independently accept the new Activity carrier before being rejoined;
+     * serialized reads and stale/thread-mismatched reads cannot use this path. */
+    private static RecentCensus resolvePhysicalCensus(RecentCensus census,String raw){
+        PublicRetiredForeignObservation.Read read=census.retainedForeign;
+        if(read!=null)read.requireActivities(raw);
+        RecentCensus out=ProfileTaskFragments.resolve(census,raw);
+        if(read!=null&&out.retainedForeign==null)out=out.withRetainedForeign(read);
+        out.requireRetiredResolved();return out;
     }
     /** Complete existing all-display Activity hierarchy, including ordinary
      * tasks when there are no TaskFragments. This is observation, not ownership. */
@@ -1042,11 +1061,45 @@ public final class PublicOwnGroupPhysicalFence {
         PublicProfileRecentHistory.dormantRecordEvidence(new RecentRecord(row));
         row.historyCandidate=true;return true;
     }
+    /** Two exact provisional shapes. Neither is detached/absent by parsing:
+     * the first remains an attached empty-fragment candidate; the second is a
+     * user-0 secondary-HOME history obligation on that same retired display. */
+    private static boolean omittedRetiredCandidate(Recent row,int kind){
+        boolean fragment=kind==1&&row.user==10&&row.display>1&&row.activityRecords.startsWith("[TaskFragment{");
+        boolean home=kind==2&&row.user==0&&row.display>1;
+        if(!fragment&&!home)return false;
+        String pkg=componentPackage(row.base);
+        need(row.task>0&&row.root==row.task&&row.token.matches("[0-9a-f]{1,32}")
+                &&row.uid/100000==row.user&&row.uid%100000>=10000&&row.uid%100000<90000
+                &&!pkg.isEmpty()&&!CONTROLLER.equals(pkg)&&pkg.equals(componentPackage(row.activity))
+                &&!row.visible&&!row.hasTask,"PHYSICAL_RETIRED_CANDIDATE_IDENTITY");
+        need(row.affinity.equals(row.uid+":"+pkg)&&row.affinity.equals(one("^    affinity=([^\\r\\n]+)$",
+                row.rawBody,"PHYSICAL_RETIRED_CANDIDATE_AFFINITY").group(1)),"PHYSICAL_RETIRED_CANDIDATE_AFFINITY");
+        need(("false isPersistable=true activityType="+kind).equals(one("^    autoRemoveRecents=([^\\r\\n]+)$",
+                row.rawBody,"PHYSICAL_RETIRED_CANDIDATE_TYPE").group(1))
+                &&"false".equals(one("^    hasChildPipActivity=(true|false)$",row.rawBody,"PHYSICAL_RETIRED_CANDIDATE_PIP").group(1))
+                &&"false".equals(one("^    isPerceptible=(true|false)$",row.rawBody,"PHYSICAL_RETIRED_CANDIDATE_PERCEPTIBLE").group(1)),
+                "PHYSICAL_RETIRED_CANDIDATE_INTERACTIVE");
+        omittedProfileProcess(row.rawBody,"    mRootProcess",row.uid,pkg);
+        if(fragment){
+            need("10000000".equals(row.flags)&&row.activityRecords.matches(
+                    "\\[TaskFragment\\{[0-9a-f]+ mode=fullscreen\\}(?:, TaskFragment\\{[0-9a-f]+ mode=fullscreen\\})*\\]"),
+                    "PHYSICAL_RETIRED_FRAGMENT_SHAPE");
+            row.retiredFragmentCandidate=true;
+        }else{
+            need("10000100".equals(row.flags)&&"[]".equals(row.activityRecords),"PHYSICAL_RETIRED_HOME_SHAPE");
+            Matcher intent=one("^    intent=\\{act=android.intent.action.MAIN cat=\\[android.intent.category.SECONDARY_HOME\\] flg=0x10000100 pkg=([A-Za-z0-9_.$]+) cmp=([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+)\\}$",
+                    row.rawBody,"PHYSICAL_RETIRED_HOME_INTENT");
+            need(pkg.equals(intent.group(1))&&component(intent.group(2)).equals(row.base),"PHYSICAL_RETIRED_HOME_INTENT");
+            row.retiredHomeCandidate=true;
+        }
+        PublicProfileRecentHistory.dormantRecordEvidence(new RecentRecord(row));return true;
+    }
     /** Presentation-only compatibility for the observed AOSP16 empty Visible list.
      * Every internal/hidden ID and original byte remains in the census. These
      * labels never prove live attachment, ownership, release, or absence. */
     private static boolean omittedVisibleRow(Recent row,String body,OwnedPair owned,RetainedRecentIdentity retained,PublicDormantRecentRead dormant,boolean historyCandidates,
-            ProfileOwnedTask.DetachedRecentRead detached,PublicRetiredRecentShape shape,String fullRecents){
+            ProfileOwnedTask.DetachedRecentRead detached){
         for(String line:body.split("\\n",-1))need(line.trim().isEmpty()||line.startsWith("    "),
                 "PHYSICAL_OMITTED_VISIBLE_PARTIAL_SECTION");
         int kind=n(one("^    autoRemoveRecents=(?:true|false) isPersistable=(?:true|false) activityType=([0-9]+)$",
@@ -1059,7 +1112,7 @@ public final class PublicOwnGroupPhysicalFence {
         }
         if(retained!=null&&retained.selects(row.task)){retained.requireRecord(new RecentRecord(row));return false;}
         if(dormant!=null&&dormant.selects(new RecentRecord(row))){dormant.requireOmittedRow(new RecentRecord(row));return false;}
-        if(shape!=null&&shape.selects(new RecentRecord(row))){shape.require(new RecentRecord(row),kind,fullRecents);return false;}
+        if(historyCandidates&&omittedRetiredCandidate(row,kind))return false;
         if(historyCandidates&&omittedHistoryCandidate(row,kind))return false;
         if(kind==2){
             // Preserve the observed framework profile-HOME row as history.
@@ -1260,6 +1313,7 @@ public final class PublicOwnGroupPhysicalFence {
     private static void requireOmittedPersonalJoin(RecentCensus census,Hierarchy hierarchy,
             String activityRaw,String windowRaw,SelectedPhysical selection){
         census.requireHistoryCandidatesDetached(hierarchy.tasks.keySet());
+        census.requireRetiredResolved();
         // A dormant system routing row must remain detached in the complete
         // same-read hierarchy, including virtual displays. Recents alone never
         // grants live-task, input, removal or absence authority.
@@ -1334,11 +1388,8 @@ public final class PublicOwnGroupPhysicalFence {
         return recents(raw,targetUser,parsed,null);
     }
     static RecentCensus inspectOwnedRecents(String raw,ProfileTaskPolicy.Recents.Observation parsed,OwnedPair owned){
-        return inspectOwnedRecents(raw,parsed,owned,null);
-    }
-    static RecentCensus inspectOwnedRecents(String raw,ProfileTaskPolicy.Recents.Observation parsed,OwnedPair owned,PublicRetiredRecentShape shape){
         need(parsed!=null&&owned!=null,"PHYSICAL_OWNED_RECENT_PROOF_MISSING");
-        RecentCensus result=recents(raw,0,parsed,owned,null,null,true,null,shape);
+        RecentCensus result=recents(raw,0,parsed,owned,null,null,true);
         result.requireHistoryCandidatesDetached(owned.global.allIds);return result;
     }
     private static RecentCensus recents(String raw,int targetUser,ProfileTaskPolicy.Recents.Observation parsed,OwnedPair owned){
@@ -1352,23 +1403,15 @@ public final class PublicOwnGroupPhysicalFence {
      * read must cross-join candidates before its single-use result is claimed. */
     static RecentCensus inspectRetainedHistoryCandidates(String raw,ProfileTaskPolicy.Recents.Observation parsed,
             RetainedRecentIdentity retained){
-        return inspectRetainedHistoryCandidates(raw,parsed,retained,null);
-    }
-    static RecentCensus inspectRetainedHistoryCandidates(String raw,ProfileTaskPolicy.Recents.Observation parsed,
-            RetainedRecentIdentity retained,PublicRetiredRecentShape shape){
         need(retained!=null,"PHYSICAL_RETAINED_RECENT_IDENTITY_MISSING");
-        RecentCensus result=recents(raw,0,parsed,null,retained,null,true,null,shape);retained.requireCensus(result);return result;
+        RecentCensus result=recents(raw,0,parsed,null,retained,null,true);retained.requireCensus(result);return result;
     }
     static RecentCensus inspectRetainedOwnedRecents(String raw,ProfileTaskPolicy.Recents.Observation parsed,
             OwnedPair owned,RetainedRecentIdentity retained){
-        return inspectRetainedOwnedRecents(raw,parsed,owned,retained,null);
-    }
-    static RecentCensus inspectRetainedOwnedRecents(String raw,ProfileTaskPolicy.Recents.Observation parsed,
-            OwnedPair owned,RetainedRecentIdentity retained,PublicRetiredRecentShape shape){
         need(parsed!=null&&owned!=null&&retained!=null&&retained.preservesTargetHistory()
                 &&owned.target.same(retained.target)&&owned.root.id==retained.root&&owned.leaf.id==retained.leaf
                 &&owned.display==retained.display,"PHYSICAL_RETAINED_PRESERVED_OWNER_BINDING");
-        RecentCensus result=recents(raw,0,parsed,owned,retained,null,true,null,shape);
+        RecentCensus result=recents(raw,0,parsed,owned,retained,null,true);
         result.requireHistoryCandidatesDetached(owned.global.allIds);
         retained.requireProtectedCensus(result,Long.MAX_VALUE);
         for(RecentRecord row:result.records.values())if(row.uid==retained.target.fullUid)
@@ -1395,24 +1438,14 @@ public final class PublicOwnGroupPhysicalFence {
     }
     static RecentCensus inspectOwnedDetachedRecents(String raw,ProfileTaskPolicy.Recents.Observation parsed,
             ProfileOwnedTask.DetachedRecentRead detached)throws Exception{
-        return inspectOwnedDetachedRecents(raw,parsed,detached,null);
-    }
-    static RecentCensus inspectOwnedDetachedRecents(String raw,ProfileTaskPolicy.Recents.Observation parsed,
-            ProfileOwnedTask.DetachedRecentRead detached,PublicRetiredRecentShape shape)throws Exception{
         need(detached!=null,"OWNED_RECENT_TYPED_READ_REQUIRED");
         detached.requireCurrent(detached.target,android.os.SystemClock.elapsedRealtime());
-        RecentCensus result=recents(raw,0,parsed,null,null,null,true,detached,shape);
+        RecentCensus result=recents(raw,0,parsed,null,null,null,true,detached);
         detached.requireCensus(result);return result;
     }
     private static RecentCensus recents(String raw,int targetUser,ProfileTaskPolicy.Recents.Observation parsed,OwnedPair owned,
             RetainedRecentIdentity retained,PublicDormantRecentRead dormant,boolean historyCandidates,
             ProfileOwnedTask.DetachedRecentRead detached){
-        return recents(raw,targetUser,parsed,owned,retained,dormant,historyCandidates,detached,
-                dormant==null?null:dormant.retainedShape());
-    }
-    private static RecentCensus recents(String raw,int targetUser,ProfileTaskPolicy.Recents.Observation parsed,OwnedPair owned,
-            RetainedRecentIdentity retained,PublicDormantRecentRead dormant,boolean historyCandidates,
-            ProfileOwnedTask.DetachedRecentRead detached,PublicRetiredRecentShape shape){
         need(detached==null||owned==null&&retained==null&&dormant==null,"OWNED_RECENT_PARSER_CONTEXT_CONFLICT");
         String text=checked(raw,"ACTIVITY MANAGER RECENT TASKS (dumpsys activity recents)");
         // The same complete membership proof remains mandatory. Only the exact
@@ -1444,7 +1477,7 @@ public final class PublicOwnGroupPhysicalFence {
             r.activity="null".equals(activity)?"null":component(activity);
             r.display=n(one("^    lastDisplayId=(-?[0-9]+)[ \\t\\r\\n]*\\z",body,"PHYSICAL_RECENT_DISPLAY_MISSING").group(1));
             String[] in=intent(one("^    intent=(\\{[^\\r\\n]*\\}|null)$",body,"PHYSICAL_RECENT_INTENT_MISSING").group(1));r.base=in[0];r.flags=in[1];
-            if(omitted&&omittedVisibleRow(r,body,owned,retained,dormant,historyCandidates,detached,shape,raw))need(++omittedControllers==1,"PHYSICAL_OMITTED_VISIBLE_MULTIPLE_CONTROLLERS");
+            if(omitted&&omittedVisibleRow(r,body,owned,retained,dormant,historyCandidates,detached))need(++omittedControllers==1,"PHYSICAL_OMITTED_VISIBLE_MULTIPLE_CONTROLLERS");
             need(rows.put(r.task,r)==null,"PHYSICAL_RECENT_DUPLICATE");if(targetUser==0||r.user!=targetUser){
                 String fact="internal|"+r.data();append(out,fact);facts.add(new RecentFact(r.task,fact));}
         }
@@ -1495,6 +1528,12 @@ public final class PublicOwnGroupPhysicalFence {
     static Map<Integer,String> captureBusinessRecovery(String activityRaw,String windowRaw,String recentRaw,
             Map<Integer,DisplayFacts> displays,ProfileInstallation target,RetainedLiveRecovery.Scope retained,
             PublicProfileRecentHistory.HistoryContext context,long now)throws Exception{
+        return captureBusinessRecovery(activityRaw,windowRaw,recentRaw,displays,target,retained,context,now,null);
+    }
+    static Map<Integer,String> captureBusinessRecovery(String activityRaw,String windowRaw,String recentRaw,
+            Map<Integer,DisplayFacts> displays,ProfileInstallation target,RetainedLiveRecovery.Scope retained,
+            PublicProfileRecentHistory.HistoryContext context,long now,PublicProfileRecentHistory.Snapshot currentAbsence)throws Exception{
+        need(currentAbsence==null||retained==null&&context==null,"PHYSICAL_RETIRED_CONTEXT_CONFLICT");
         if(retained!=null)retained.requireTarget(target);
         need(target!=null&&target.profile.userId==10&&displays!=null&&displays.size()==2
                 &&displays.containsKey(0)&&displays.containsKey(1)&&displays.get(0).id==0&&displays.get(1).id==1
@@ -1503,15 +1542,10 @@ public final class PublicOwnGroupPhysicalFence {
         if(current!=null&&current.monotonicPreservedHistory()){
             need(context!=null,"PHYSICAL_CURRENT_RETAINED_CONTEXT_REQUIRED");current=context.currentRecent(recentRaw,current,now);
         }
-        PublicRetiredRecentShape shape=current==null?new PublicRetiredRecentShape(activityRaw,target):context==null?null:
-                context.parsingShape(recentRaw,target,null,current,null);
-        RecentCensus census=current==null?shape.parse(recentRaw):inspectRetainedHistoryCandidates(recentRaw,null,current,shape);
-        if(current!=null&&context!=null){
-            context.requirePhysicalActivities(activityRaw);
-            census=context.resolveCensus(recentRaw,target,census,null,current,null);
-        }
+        RecentCensus census=currentAbsence!=null?currentAbsence.physicalCensus(recentRaw,activityRaw,target)
+                :current==null?inspectHistoryCandidates(recentRaw):inspectRetainedHistoryCandidates(recentRaw,null,current);
         PersonalMain personal=new PersonalMain(census);
-        census=shape==null?ProfileTaskFragments.resolve(census,activityRaw):shape.resolve(census);
+        census=resolvePhysicalCensus(census,activityRaw);
         SelectedPhysical selected=new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activityRaw,target.profile.userId,null,personal,selected);
         businessRecoveryWindows(windowRaw,displays,target.profile.userId,personal,selected);
@@ -1524,6 +1558,14 @@ public final class PublicOwnGroupPhysicalFence {
         }
         return Collections.unmodifiableMap(result);
     }
+    /** The original strict physical projection, with a completed same-read
+     * absence census. This does not substitute the business device-only hash. */
+    static Map<Integer,String> captureCurrentAbsence(String activities,String windows,String recents,
+            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicProfileRecentHistory.Snapshot absence)throws Exception{
+        need(absence!=null,"PHYSICAL_CURRENT_ABSENCE_REQUIRED");
+        return capture(activities,windows,recents,displays,target.profile.userId,target,
+                absence.physicalCensus(recents,activities,target));
+    }
     /** Same-read bootstrap recovery audit. The supplied typed read has already
      * claimed the full recents carrier; this path never claims or parses it again. */
     static Map<Integer,String> captureBootstrapRecovery(String activityRaw,String windowRaw,String recentRaw,
@@ -1532,7 +1574,7 @@ public final class PublicOwnGroupPhysicalFence {
                 &&displays.containsKey(0)&&displays.containsKey(1)&&displays.get(0).id==0&&displays.get(1).id==1
                 &&!displays.get(0).uniqueId.equals(displays.get(1).uniqueId),"PHYSICAL_DISPLAY_CENSUS_INCOMPLETE");
         RecentCensus census=read.physicalCensus(activityRaw,recentRaw,target,now);PersonalMain personal=new PersonalMain(census);
-        census=ProfileTaskFragments.resolve(census,activityRaw);
+        census=resolvePhysicalCensus(census,activityRaw);
         SelectedPhysical selected=new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activityRaw,target.profile.userId,null,personal,selected);
         businessRecoveryWindows(windowRaw,displays,target.profile.userId,personal,selected);
@@ -1610,7 +1652,7 @@ public final class PublicOwnGroupPhysicalFence {
         RecentCensus census=current.claim(recent,target,current.live);
         // Reuse the complete original parsing logic for the same bytes, then
         // explicitly reject any old dormant ID attached in the actual dump.
-        census=ProfileTaskFragments.resolve(census,activities);
+        census=resolvePhysicalCensus(census,activities);
         PersonalMain personal=new PersonalMain(census);SelectedPhysical selected=new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activities,target.profile.userId,controller,personal,selected);
         current.requirePhysicalHistoryAbsent(hierarchy.tasks.keySet());
@@ -1637,18 +1679,12 @@ public final class PublicOwnGroupPhysicalFence {
         String recentRaw=read.raw(target,now);OwnedPair owned=read.claim(target,now);
         RetainedRecentIdentity retained=read.protectedRecent(target,now);
         ProfileOwnedTask.DetachedRecentRead detached=read.detachedRecent(target,now);
-        PublicProfileRecentHistory.HistoryContext context=read.physicalContext(target,now);
-        PublicRetiredRecentShape shape=context==null?null:context.parsingShape(recentRaw,target,owned,retained,detached);
         RecentCensus census;
         try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(recentRaw)){
-            census=detached!=null?inspectOwnedDetachedRecents(recentRaw,parsed,detached,shape)
-                    :owned!=null&&retained!=null&&retained.preservesTargetHistory()?inspectRetainedOwnedRecents(recentRaw,parsed,owned,retained,shape)
-                    :owned!=null?inspectOwnedRecents(recentRaw,parsed,owned,shape):retained!=null?
-                    inspectRetainedHistoryCandidates(recentRaw,parsed,retained,shape):recents(recentRaw,0,parsed,null,null,null,true,null,shape);
-        }
-        if(context!=null){
-            context.requirePhysicalActivities(activityRaw);
-            census=context.resolveCensus(recentRaw,target,census,owned,retained,detached);
+            census=detached!=null?inspectOwnedDetachedRecents(recentRaw,parsed,detached)
+                    :owned!=null&&retained!=null&&retained.preservesTargetHistory()?inspectRetainedOwnedRecents(recentRaw,parsed,owned,retained)
+                    :owned!=null?inspectOwnedRecents(recentRaw,parsed,owned):retained!=null?
+                    inspectRetainedHistoryCandidates(recentRaw,parsed,retained):recents(recentRaw,0,parsed,null,null,null,true);
         }
         String projection=census.projection;
         if(owned!=null){
@@ -1662,7 +1698,7 @@ public final class PublicOwnGroupPhysicalFence {
             }else need(!census.allIds.contains(owned.leaf.id),"PHYSICAL_RETAINED_UNRESOLVED_HIDDEN_LEAF");
             projection=census.historyExcept(Collections.singleton(owned.leaf.id));
         }
-        census=ProfileTaskFragments.resolve(census,activityRaw);
+        census=resolvePhysicalCensus(census,activityRaw);
         PersonalMain personal=new PersonalMain(census);SelectedPhysical selected=new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activityRaw,target.profile.userId,null,personal,selected);
         Map<Integer,String> focused=windows(windowRaw,hierarchy,displays,target.profile.userId,null,personal,selected);
@@ -1693,10 +1729,8 @@ public final class PublicOwnGroupPhysicalFence {
             int targetUser,ProfileInstallation target,RecentCensus reviewed,InitializationFocusProbe probe){
         need(targetUser>=0&&displays!=null&&displays.size()==2&&displays.containsKey(0)&&displays.containsKey(1)
                 &&displays.get(0).id==0&&displays.get(1).id==1&&!displays.get(0).uniqueId.equals(displays.get(1).uniqueId),"PHYSICAL_DISPLAY_CENSUS_INCOMPLETE");
-        PublicRetiredRecentShape shape=reviewed==null&&target!=null?new PublicRetiredRecentShape(activities,target):null;
-        RecentCensus census=reviewed==null?(shape==null?recents(recents,targetUser,null,null,null,null,true):shape.parse(recents)):reviewed;
-        PersonalMain personal=new PersonalMain(census);
-        census=shape==null?ProfileTaskFragments.resolve(census,activities):shape.resolve(census);
+        RecentCensus census=reviewed==null?recents(recents,target==null?targetUser:0,null,null,null,null,true):reviewed;PersonalMain personal=new PersonalMain(census);
+        census=resolvePhysicalCensus(census,activities);
         SelectedPhysical selected=target==null?null:new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activities,targetUser,null,personal,selected);Map<Integer,String> focused=windows(windows,hierarchy,displays,targetUser,null,personal,selected,probe);
         requireOmittedPersonalJoin(census,hierarchy,activities,windows,selected);
@@ -1734,7 +1768,7 @@ public final class PublicOwnGroupPhysicalFence {
                 "CONTROLLER_UI_PHYSICAL_CENSUS_INVALID");
         controller.requireValid();Map<String,Object> owner=controller.evidence();
         RecentCensus recentCensus=reviewed==null?recents(recents,target==null?targetUser:0,null,null,null,null,true):reviewed;PersonalMain personal=new PersonalMain(recentCensus);
-        recentCensus=ProfileTaskFragments.resolve(recentCensus,activities);
+        recentCensus=resolvePhysicalCensus(recentCensus,activities);
         SelectedPhysical selected=target==null?null:new SelectedPhysical(target,recentCensus);
         Hierarchy hierarchy=activities(activities,targetUser,controller,personal,selected);
         need(hierarchy.activities.containsKey(controller.display()),"CONTROLLER_UI_DISPLAY_NOT_IN_HIERARCHY");

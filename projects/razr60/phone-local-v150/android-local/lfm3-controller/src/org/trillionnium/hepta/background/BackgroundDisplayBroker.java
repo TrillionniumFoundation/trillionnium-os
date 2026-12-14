@@ -2635,10 +2635,6 @@ public final class BackgroundDisplayBroker {
                 .put("public_profile_recent_history",publicProfileHistory==null?JSONObject.NULL:new JSONObject(publicProfileHistory.evidence()))
                 .put("public_policy_diagnostics",new JSONObject(publicPolicyFailures.evidence()))
                 .put("operation_failure_diagnostics",new JSONObject(publicPolicyFailures.operationEvidence()));
-            java.util.Map<String,Object> rejected=publicPolicyFailures.ownedRecentRejectionEvidence();
-            if(rejected!=null)value.put("first_failure_owned_recent_rejection",new JSONObject(rejected)
-                    .put("task_id",config.publicOwnGroupScope.taskId).put("generation",config.generation)
-                    .put("scope_sha256",config.publicOwnGroupScope.sha256).put("display_id",displayId));
         }
         if(r!=null&&r.requestId.equals(profileNotesRequest)&&profileNotesComponent!=null)
             value.put("profile_notes_component_wire",profileNotesComponent.wire());
@@ -2779,6 +2775,8 @@ public final class BackgroundDisplayBroker {
             if(config.publicOwnGroupScope!=null&&publicProfileHistory!=null)appendProfileInitializationHistoryDiagnostic(
                     terminal,publicProfileHistory,config.publicOwnGroupScope.taskId,config.generation,
                     config.publicOwnGroupScope.sha256,displayId);
+            if(config.publicOwnGroupScope!=null)appendOwnedRecentRejectionDiagnostic(terminal,publicPolicyFailures,
+                    config.publicOwnGroupScope.taskId,config.generation,config.publicOwnGroupScope.sha256,displayId);
         return terminal;
     }
     private boolean retainedProfileFailureScope(){
@@ -2866,6 +2864,25 @@ public final class BackgroundDisplayBroker {
             System.out.println(frozen==null?terminalRecord().toString():frozen);
         }
         catch (Throwable ignored) { System.err.println("terminal_receipt_unavailable"); }
+    }
+    /** Optional first-rejection metadata belongs only to the private terminal.
+     * The immutable first sample is reused; no framework read, input, retry or
+     * cleanup authority is added, and an unavailable diagnostic changes nothing. */
+    static void appendOwnedRecentRejectionDiagnostic(JSONObject terminal,PublicPolicyFailureAudit audit,
+            String task,String generation,String scope,int display){
+        try{
+            if(terminal==null||audit==null||terminal.has("first_failure_owned_recent_rejection"))return;
+            java.util.Map<String,Object> detail=audit.ownedRecentRejectionEvidence();
+            if(detail==null)return;
+            int terminalLimit=BrokerProtocol.MAX_RESPONSE/2-1024;
+            JSONObject value=new JSONObject(detail).put("task_id",task).put("generation",generation)
+                    .put("scope_sha256",scope).put("display_id",display).put("diagnostic_limit_bytes",8192)
+                    .put("terminal_record_limit_bytes",terminalLimit).put("persistence_scope","private_task_broker_output");
+            if(value.toString().getBytes(StandardCharsets.UTF_8).length>8192)return;
+            JSONObject candidate=new JSONObject(terminal.toString()).put("first_failure_owned_recent_rejection",value);
+            if(candidate.toString().getBytes(StandardCharsets.UTF_8).length<=terminalLimit)
+                terminal.put("first_failure_owned_recent_rejection",value);
+        }catch(Throwable ignored){/* Original refusal, terminal and cleanup remain decisive. */}
     }
     /** Diagnostic-only augmentation of the original single terminal object.
      * No protocol/journal fields or cleanup decisions consume this field. */

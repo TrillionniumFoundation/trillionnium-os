@@ -1,0 +1,69 @@
+{
+  "business_acceptance_proven_by_these_records": false,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "inference_content_correctness_proven_by_import": false,
+  "installation": {
+    "full_inventory_content_and_metadata_preserved": true,
+    "maintenance_only_at_install": true,
+    "model_starts": 0,
+    "original": {
+      "bytes": 20839,
+      "sha256": "71a983f3b1838c8f4a61cf1229022f001764b7420ea73f2fdf4f8a4cc5a94b96"
+    },
+    "passed": true,
+    "phone_ui_inputs": 0
+  },
+  "normal_model_import": {
+    "bytes": 1049615680,
+    "model_name": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "normal_UI_import_verified": true,
+    "original_collection": {
+      "bytes": 898,
+      "sha256": "1c3b194ffa1e53d3c889ee3370c0896ed49ed0a66ba7711a01a2297819734dd1"
+    },
+    "original_release": {
+      "bytes": 1305,
+      "sha256": "eaf1a7b69fc63b96d28a897b122adce7f171b317a564a0222ad60afa22e31dd0"
+    },
+    "owned_release_verified": true,
+    "phone_model_starts": 0,
+    "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+    "transaction_idle_proven": true
+  },
+  "normal_recovery": {
+    "finite_recovery_verified": true,
+    "new_idle_acknowledgement_verified": true,
+    "normal_App_cleanup_receipt_verified": true,
+    "old_native_cleanup_still_unknown": true,
+    "original_business_failure_preserved": true,
+    "original_business_success": false,
+    "original_release": {
+      "bytes": 1539,
+      "sha256": "8d04bc587dc7ab270a0e13fea4b8188bdf1fdfe6866ca4bb9d3e6c63e97548ed"
+    },
+    "owned_release_verified": true
+  },
+  "postrelease_observation": {
+    "cover_screen_inputs": 0,
+    "historical_observation_not_perpetual_admission": true,
+    "main_screen_inputs": 0,
+    "model_starts": 0,
+    "original": {
+      "bytes": 143679,
+      "sha256": "6082f8ba4b0a80cc4895999d947e8856f1bc015790acbcc093da7484025458a2"
+    },
+    "passed": true,
+    "read_commands": 54,
+    "schema": "hepta229.peer-r1-postrelease-idle.v1",
+    "waves": 2
+  },
+  "raw_device_paths_identifiers_screenshots_and_file_metadata_excluded": true,
+  "review_statement": "Original evidence reviewed in this execution session.",
+  "schema": "hepta.public229.device-status-summary.v1",
+  "signed_apk": {
+    "bytes": 47986094,
+    "sha256": "e34ddeff19f1fb006644351447ff8413bac13af6abbf447563d19c4bdf5b8203"
+  },
+  "version_code": 229,
+  "version_name": "0.229.0-geniex013-mm2"
+}

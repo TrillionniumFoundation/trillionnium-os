@@ -1,0 +1,34 @@
+{
+  "changed_from_immediate_228_build": [
+    "AndroidManifest.xml",
+    "src/org/trillionnium/hepta/background/PublicProfileAbsenceRecovery.java",
+    "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java"
+  ],
+  "compiled_app": {
+    "bytes": 5080001,
+    "sha256": "00a45d350d8da2885b3b9367830ff587c8724dd9ac89ad2b68064c76d5264373"
+  },
+  "full_java_compilation": true,
+  "host_regression_executed": false,
+  "java_classes": 1710,
+  "java_sources": 378,
+  "native_members": 44,
+  "native_rebuilt": false,
+  "original_build": {
+    "bytes": 62917,
+    "sha256": "abc4dffa93062ccdba271da821a87e6e0a5f8ecde521bbc7eed13e68f7833f97"
+  },
+  "original_build_schema": "hepta229.general-auto-build.v1",
+  "private_fixture_suite_reexecution_claimed": false,
+  "public_projection_has_separate_build_identity": true,
+  "schema": "hepta.public229.actual-build-summary.v1",
+  "source_manifest": {
+    "bytes": 223860,
+    "sha256": "5318ee0c5bae93096db0618f491693a90bf96e03cc22617c7a3b948e1460cdc0"
+  },
+  "source_members": 1512,
+  "unsigned_apk": {
+    "bytes": 47972991,
+    "sha256": "598c6addcf409cb5e478717fec26d710b1a872d41fd39ead2ab08ede235045b9"
+  }
+}

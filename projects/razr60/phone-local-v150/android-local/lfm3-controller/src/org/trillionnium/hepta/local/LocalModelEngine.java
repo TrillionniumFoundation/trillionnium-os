@@ -31,6 +31,7 @@ public final class LocalModelEngine implements AutoCloseable {
     private final AtomicBoolean closed = new AtomicBoolean(false);
     private volatile Result lastResult;
     private volatile TaskCancellationQueue.Ticket lastCancellation;
+    private volatile WarmTaskLateRecovery.Outcome lastWarmRecovery;
     /** Stable engine shell; one immutable configuration/cache generation per explicit settings commit. */
     static final class RuntimeGeneration {
         final String id=UUID.randomUUID().toString().replace("-","");
@@ -303,7 +304,100 @@ public final class LocalModelEngine implements AutoCloseable {
         boolean cleanup=persisted&&(process==null||observed&&generationKnown);
         LocalInference.TaskCleanup result=new LocalInference.TaskCleanup(cleanup,process!=null,observed,exit,task.generation(),task.taskId,valid,receiptHash);
         if(cleanup){task.owner.child.set(null);active.compareAndSet(task.owner,null);PROCESS_ACTIVE.compareAndSet(task.owner,null);warmActive.compareAndSet(task,null);}
-        task.cleanup=result;return result;
+        task.cleanup=result;
+        if(!cleanup&&!closed.get())retainWarmForUserReconciliation(task,result,process,receipt);
+        return result;
+    }
+
+    /** No failed finisher or business receipt is overwritten. A later explicit
+     * Stop only proves and retires the exact still-held warm generation. */
+    private void retainWarmForUserReconciliation(final WarmTask task,final LocalInference.TaskCleanup failed,
+            final Process originalProcess,JSONObject originalObservation){
+        try{
+            JSONObject old=new JSONObject().put("task_id",failed.taskId).put("worker_generation",failed.generation)
+                    .put("cleanup_known",failed.cleanupKnown).put("process_started",failed.processStarted)
+                    .put("process_exit_observed",failed.processExitObserved)
+                    .put("exit_code",failed.exitCode==null?JSONObject.NULL:failed.exitCode)
+                    .put("receipt_valid",failed.receiptValid)
+                    .put("receipt_sha256",failed.receiptSha256==null?JSONObject.NULL:failed.receiptSha256);
+            final WarmTaskLateRecovery.Original original=new WarmTaskLateRecovery.Original(task.taskId,task.generation(),
+                    task.scopeToken,task.runtime.id,task.runtime.source.sha(),originalProcess,
+                    "npu".equals(task.runtime.configuration().compute),task.finisherSubmittedNanos,task.finisherDeadlineNanos,
+                    android.os.Process.myUid(),android.os.Process.myPid(),old,
+                    originalObservation.toString(2).getBytes(StandardCharsets.UTF_8));
+            final WarmProcessSession originalSession=task.session;
+            final OwnedGenerationScope originalScope=task.generationScope;
+            final class RetainedWarm implements RetainedTaskReconciliation,WarmTaskLateRecovery.Owner {
+                public long windowNanos(){return WarmTaskLateRecovery.windowNanos(original.warmNpu);}
+                public void reconcile(long submitted,long deadline){
+                    lastWarmRecovery=WarmTaskLateRecovery.reconcile(original,this,submitted,deadline);
+                }
+                private void currentLocked()throws IOException{
+                    WarmTaskLateRecovery.need(!closed.get()&&warmActive.get()==task&&active.get()==task.owner
+                            &&PROCESS_ACTIVE.get()==task.owner&&runtime==task.runtime&&task.ending.get()
+                            &&task.cleanup==failed&&!failed.cleanupKnown&&task.finisher!=null&&task.finisher.isDone()
+                            &&task.request.get()==null&&task.owner.child.get()==originalProcess
+                            &&task.session==originalSession&&task.generationScope==originalScope
+                            &&task.owner.retainedReconciliation==this&&task.owner.isCancellationRequested(),
+                            "original failed warm finisher is no longer exclusively retained");
+                }
+                public void requireCurrent()throws Exception{
+                    synchronized(PROCESS_ADMISSION){currentLocked();}
+                    WarmTaskLateRecovery.need(task.owner.cancelTicket.awaitDrain(0),"captured Stop cancellation still pending");
+                    if(originalProcess==null)WarmTaskLateRecovery.need(originalSession==null
+                            &&!task.cancellation.snapshot().processBound&&task.acceptedRequests==0,
+                            "a started warm worker cannot be recovered as unstarted");
+                }
+                public JSONObject originalReceipt()throws Exception{
+                    File file=new File(task.directory(),"app-session-receipt.json");
+                    if(!MobiMindPrivateFiles.exists(file))return null;
+                    byte[] bytes=MobiMindPrivateFiles.read(file,OUTPUT_LIMIT,true).bytes;
+                    return new JSONObject().put("path",file.getPath()).put("bytes",bytes.length).put("sha256",sha256(bytes));
+                }
+                public JSONObject generation(long submitted,long deadline)throws Exception{
+                    requireCurrent();WarmTaskLateRecovery.need(originalProcess!=null&&originalScope!=null,
+                            "original process generation scope unavailable");
+                    WarmTaskLateRecovery.exited(originalProcess);
+                    OwnedGenerationScope.Cleanup proof=originalScope.finishWarmRetainedRecovery(submitted,deadline,original.warmNpu);
+                    requireCurrent();return proof.evidence;
+                }
+                public byte[] publish(String nonce,byte[] body)throws Exception{
+                    requireCurrent();
+                    MobiMindPrivateFiles.directory(files.getCanonicalFile(),false);
+                    MobiMindPrivateFiles.directory(new File(files,"runs"),false);
+                    File directory=MobiMindPrivateFiles.directory(task.directory(),false);
+                    File file=new File(directory,"warm-retained-recovery-"+nonce+".json");
+                    MobiMindPrivateFiles.writeNew(file,body);
+                    return MobiMindPrivateFiles.read(file,OUTPUT_LIMIT,true).bytes;
+                }
+                public void release(long submitted,long deadline)throws Exception{
+                    requireCurrent();
+                    synchronized(PROCESS_ADMISSION){
+                        currentLocked();
+                        WarmTaskLateRecovery.window(submitted,deadline,System.nanoTime(),original.warmNpu);
+                        WarmTaskLateRecovery.need(!ACTIVE_CANCELLATION.pending(),"native cancellation worker is still active");
+                        task.owner.cancelTicket.observeNativeCleanup(true);
+                        task.owner.child.set(null);task.owner.retainedReconciliation=null;
+                        active.compareAndSet(task.owner,null);PROCESS_ACTIVE.compareAndSet(task.owner,null);
+                        warmActive.compareAndSet(task,null);
+                    }
+                }
+            }
+            synchronized(PROCESS_ADMISSION){
+                if(!closed.get()&&warmActive.get()==task&&active.get()==task.owner&&PROCESS_ACTIVE.get()==task.owner
+                        &&task.cleanup==failed&&task.owner.retainedReconciliation==null)
+                    task.owner.retainedReconciliation=new RetainedWarm();
+            }
+        }catch(Exception unavailable){
+            lastWarmRecovery=new WarmTaskLateRecovery.Outcome(task.taskId,false,null,
+                    "retained recovery binding unavailable: "+unavailable.getClass().getSimpleName()+": "+unavailable.getMessage());
+        }
+    }
+    String warmRecoveryPresentation(String taskId){
+        WarmTaskLateRecovery.Outcome value=lastWarmRecovery;
+        if(value==null||!value.task.equals(taskId))return null;
+        return value.released?"后续停止核验已确认原模型退出并释放模型槽；上一次任务仍保留原失败记录。":
+                "原模型清理仍未确认，模型槽保留。可再次点击停止进行新的有限核验。";
     }
 
 
@@ -453,7 +547,10 @@ public final class LocalModelEngine implements AutoCloseable {
      * Each child keeps its own cancellation clock and generation cleanup proof.
      * Releasing a child never admits another task or diagnostic.
      */
-    interface RetainedTaskReconciliation { void reconcile(long submittedNanos,long deadlineNanos); }
+    interface RetainedTaskReconciliation {
+        default long windowNanos(){return Mobi047LateRecovery.WINDOW_NANOS;}
+        void reconcile(long submittedNanos,long deadlineNanos);
+    }
     public final class TaskExternalLease {
         public final String taskId;
         private final RunHandle handle=new RunHandle();
@@ -904,7 +1001,7 @@ public final class LocalModelEngine implements AutoCloseable {
     private void queueRetainedReconciliation(final RunHandle captured,final Runnable presentationChanged){
         final RetainedTaskReconciliation work=captured.retainedReconciliation;
         if(work==null||closed.get()||!captured.retainedReconciliationQueued.compareAndSet(false,true))return;
-        final long submitted=System.nanoTime(),deadline=submitted+Mobi047LateRecovery.WINDOW_NANOS;
+        final long submitted=System.nanoTime(),deadline=submitted+work.windowNanos();
         try{executor.execute(new Runnable(){public void run(){
             try{
                 synchronized(PROCESS_ADMISSION){

@@ -1,5 +1,7 @@
 package org.trillionnium.hepta.local;
 
+import android.os.ParcelFileDescriptor;
+import android.system.ErrnoException;
 import android.system.Os;
 import android.system.OsConstants;
 import android.system.StructStat;
@@ -14,8 +16,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import org.json.JSONObject;
 
-/** One private file transaction. Atomic link publication never replaces an existing destination.
- * The temporary second link is removed and its absence fsynced before the model slot is released.
+/** One private file transaction. Atomic no-replace rename never replaces an existing destination.
+ * The source and destination directory stay open through publication and durability checks.
  * A durable marker lets a later, explicitly requested import remove only its exact interrupted temp.
  */
 final class LocalModelImportFile {
@@ -138,6 +140,8 @@ final class LocalModelImportFile {
         File dir=directory(files,pin),target=new File(dir,pin.filename);
         File temporary=new File(dir,".hepta-import-"+value.getString("token")+".partial");
         removeTemporary(temporary,target,pin,null);
+        // Also durably settle a completed rename whose process died before retiring this marker.
+        MobiMindPrivateFiles.syncDirectory(dir);
         held.unchangedPath();Os.remove(pending.getPath());MobiMindPrivateFiles.syncDirectory(files);
     }
     private static void removeTemporary(File temporary,File target,Pin pin,StructStat owned)throws Exception{
@@ -164,12 +168,28 @@ final class LocalModelImportFile {
         MobiMindPrivateFiles.writeNew(marker,value.toString().getBytes(StandardCharsets.UTF_8));
         return new Stage(files,dir,target,temp,pin,MobiMindPrivateFiles.read(marker,4096,true));
     }
+    private static void requirePublicationDirectory(FileDescriptor fd,File path,StructStat before)throws Exception{
+        StructStat held=Os.fstat(fd),named=Os.lstat(path.getPath());
+        if(!path.getAbsoluteFile().equals(path.getCanonicalFile())||!OsConstants.S_ISDIR(held.st_mode)
+                ||held.st_uid!=android.os.Process.myUid()||(held.st_mode&07777)!=0700
+                ||!inode(before,held)||!inode(held,named))
+            throw new IOException("模型发布目录的描述符、路径或归属已变化");
+    }
+    /** Only the installed APK's small libc-only bridge is loaded; there is no worker or shell. */
+    private static final class AtomicPublication {
+        static{System.loadLibrary("hepta_model_import");}
+        private static native int renameNoReplace(int directoryFd,int sourceFd,String temporary,
+                String destination,long expectedBytes);
+    }
     static final class Stage {
         final File files,directory,target,temporary;final Pin pin;
-        final MobiMindPrivateFiles.Read marker;
-        private StructStat owned,complete;private boolean copied,published,finished,markerRemoved;
-        Stage(File files,File directory,File target,File temporary,Pin pin,MobiMindPrivateFiles.Read marker){
+        final MobiMindPrivateFiles.Read marker;final StructStat directoryIdentity;
+        private StructStat owned,complete;private boolean copied,published,finished,markerRemoved,publicationAttempted;
+        Stage(File files,File directory,File target,File temporary,Pin pin,MobiMindPrivateFiles.Read marker)throws Exception{
             this.files=files;this.directory=directory;this.target=target;this.temporary=temporary;this.pin=pin;this.marker=marker;
+            directoryIdentity=Os.lstat(directory.getPath());
+            if(!OsConstants.S_ISDIR(directoryIdentity.st_mode)||directoryIdentity.st_uid!=android.os.Process.myUid()
+                    ||(directoryIdentity.st_mode&07777)!=0700)throw new IOException("模型导入的原目录身份不符");
         }
         void copy(InputStream input,ModelImportStream.Cancellation cancelled,ModelImportStream.Progress progress)throws Exception{
             if(copied||owned!=null||finished)throw new IOException("本次导入已开始");
@@ -192,29 +212,62 @@ final class LocalModelImportFile {
             if(!copied||finished||published)throw new IOException("导入文件尚未完整核验");
             ModelImportStream.check(cancelled);marker.unchangedPath();
             if(!unchanged(complete,regular(temporary,pin.bytes)))throw new IOException("待导入文件身份已变化");
-            // link() is atomic and refuses EEXIST. rename() would overwrite a newly arrived good model.
-            Os.link(temporary.getPath(),target.getPath());published=true;
-            StructStat targetStat=regular(target,pin.bytes),tempStat=regular(temporary,pin.bytes);
-            if(!inode(complete,targetStat)||!inode(targetStat,tempStat)
-                    ||targetStat.st_size!=pin.bytes||targetStat.st_nlink!=2)throw new IOException("模型发布身份不符");
-            removeTemporary(temporary,target,pin,owned);
-            StructStat finalStat=regular(target,pin.bytes);
-            if(!inode(complete,finalStat)||finalStat.st_size!=pin.bytes||finalStat.st_nlink!=1)
-                throw new IOException("模型发布尚未完成");
-            MobiMindPrivateFiles.syncDirectory(directory);
+            FileDescriptor directoryFd=Os.open(directory.getPath(),OsConstants.O_RDONLY
+                    |OsConstants.O_NONBLOCK|OsConstants.O_NOFOLLOW|OsConstants.O_CLOEXEC,0);
+            try{
+                requirePublicationDirectory(directoryFd,directory,directoryIdentity);
+                FileDescriptor sourceFd=Os.open(temporary.getPath(),OsConstants.O_RDONLY
+                        |OsConstants.O_NONBLOCK|OsConstants.O_NOFOLLOW|OsConstants.O_CLOEXEC,0);
+                try{
+                    if(!unchanged(complete,Os.fstat(sourceFd))
+                            ||!unchanged(complete,regular(temporary,pin.bytes)))
+                        throw new IOException("待导入文件描述符或路径已变化");
+                    try(ParcelFileDescriptor heldDirectory=ParcelFileDescriptor.dup(directoryFd);
+                            ParcelFileDescriptor heldSource=ParcelFileDescriptor.dup(sourceFd)){
+                        ModelImportStream.check(cancelled);marker.unchangedPath();
+                        requirePublicationDirectory(directoryFd,directory,directoryIdentity);
+                        publicationAttempted=true;
+                        final int error;
+                        try{
+                            error=AtomicPublication.renameNoReplace(heldDirectory.getFd(),heldSource.getFd(),
+                                    temporary.getName(),target.getName(),pin.bytes);
+                        }catch(LinkageError unavailable){
+                            throw new IOException("原子模型发布组件不可用；原文件已保留",unavailable);
+                        }
+                        if(error!=0)throw new ErrnoException("renameat2(RENAME_NOREPLACE)",error);
+                        published=true;
+                        requirePublished(sourceFd);
+                        requirePublicationDirectory(directoryFd,directory,directoryIdentity);
+                        Os.fsync(directoryFd);
+                        requirePublished(sourceFd);
+                        requirePublicationDirectory(directoryFd,directory,directoryIdentity);
+                    }
+                }finally{Os.close(sourceFd);}
+            }finally{Os.close(directoryFd);}
             finishMarker();finished=true;
         }
         void abort()throws Exception{
             if(finished)return;
             // If exclusive create failed, a pre-existing path is not ours to remove.
             if(owned==null&&MobiMindPrivateFiles.exists(temporary))throw new IOException("临时文件创建归属未确认");
+            // Never retire the marker after an unconfirmed native outcome consumed the source.
+            if(publicationAttempted&&!published&&!MobiMindPrivateFiles.exists(temporary))
+                throw new IOException("模型发布结果尚未确认；原文件和导入记录已保留");
             removeTemporary(temporary,target,pin,owned);
             if(published){
                 StructStat result=regular(target,pin.bytes);
                 if(!inode(complete,result)||result.st_size!=pin.bytes||result.st_nlink!=1)
                     throw new IOException("已发布模型的完整状态未确认");
+                MobiMindPrivateFiles.syncDirectory(directory);
             }
             finishMarker();finished=true;
+        }
+        private void requirePublished(FileDescriptor sourceFd)throws Exception{
+            StructStat held=Os.fstat(sourceFd),actual=regular(target,pin.bytes);
+            if(!inode(complete,held)||held.st_size!=pin.bytes||held.st_nlink!=1
+                    ||held.st_mtime!=complete.st_mtime||!unchanged(held,actual)
+                    ||!unchanged(held,Os.fstat(sourceFd))||MobiMindPrivateFiles.exists(temporary))
+                throw new IOException("模型原子发布的文件身份或单链接状态不符");
         }
         private void finishMarker()throws Exception{
             if(!markerRemoved){marker.unchangedPath();Os.remove(marker.path.getPath());markerRemoved=true;}
