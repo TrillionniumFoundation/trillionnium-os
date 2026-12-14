@@ -29,7 +29,8 @@ final class GeneralAppSession {
     private final CopyOnWriteArrayList<Listener> listeners=new CopyOnWriteArrayList<>();
     private volatile Operation active;
     private volatile Operation retiredCancellation;
-    private volatile String message="明确选择工作资料应用后，可输入普通任务；模型会在独立后台空间操作。";
+    private volatile String lastFinishedTask;
+    private volatile String message="输入任务后，本机模型会选择工作资料应用并在独立后台空间操作；也可明确手选应用。";
     private static final ThreadLocal<Run> MODEL_CALL=new ThreadLocal<>();
     private static final ThreadLocal<Run> PREPARING=new ThreadLocal<>();
     static final int MAX_ROUNDS=20;
@@ -55,7 +56,11 @@ final class GeneralAppSession {
     GeneralAppSession(LocalProbeApplication app){this.app=app;}
     boolean running(){return active!=null;}
     boolean cancellationPending(){Operation previous=retiredCancellation;return previous!=null&&!previous.cancelWorkerDrained();}
-    String message(){return message;}
+    String message(){
+        if(active!=null)return message;
+        String recovered=app.modelEngine().warmRecoveryPresentation(lastFinishedTask);
+        return recovered==null?message:message+"\n"+recovered;
+    }
     void addListener(Listener listener){listeners.addIfAbsent(listener);}
     void removeListener(Listener listener){listeners.remove(listener);}
     private void changed(){new Handler(Looper.getMainLooper()).post(()->{for(Listener l:listeners)l.onGeneralAppChanged();});}
@@ -86,16 +91,24 @@ final class GeneralAppSession {
         return hasPending(app)||session!=null&&(session.running()||session.cancellationPending());
     }
     void start(GeneralAppPreferences.Selection selected,String owner){
+        start(selected,owner,false);
+    }
+    void startAutomatic(String owner){start(null,owner,true);}
+    private void start(GeneralAppPreferences.Selection selected,String owner,boolean automatic){
         app.requireGeneralAppIdle(false);
+        GeneralAppPreferences.requireMode(app,automatic);
         GeneralAppTaskIntent intent=GeneralAppTaskIntent.parse(owner);TaskAuthorization authorization=TaskAuthorization.parse(owner);
-        if(selected==null||!authorization.instructionSha256.equals(intent.ownerSha256))throw new IllegalArgumentException("需明确选择工作资料应用和当前任务。");
+        if((!automatic&&selected==null)||!authorization.instructionSha256.equals(intent.ownerSha256))throw new IllegalArgumentException("需明确当前任务与应用选择方式。");
         if(authorization.requireFindAppBeforeOpen||!authorization.allows("open"))
             throw new IllegalStateException("当前指令的方法限制不允许直接打开已选应用；请明确在该应用中执行任务。");
         LocalRuntimeConfig config=app.modelEngine().configuration();
         requireGeneralToolsConfiguration(config);
+        if(automatic&&!config.generalAppTextToolsConfiguration())
+            throw new IllegalStateException("自动选应用需要当前配置的本机文本工具模型；不会切换或降级到其他模型。");
         if(config.profile.visual()&&intent.owner.getBytes(StandardCharsets.UTF_8).length>1600)
             throw new IllegalArgumentException("当前视觉 worker 接收至多 1600 字节的完整原始指令；请缩短指令后再开始。");
-        Run run=new Run(this,selected,intent,authorization);begin(run);state(run,"正在核验所选应用，准备本机模型任务……");
+        Run run=new Run(this,selected,intent,authorization,automatic);begin(run);
+        state(run,automatic?"正在读取工作资料应用，准备本机模型选择……":"正在核验所选应用，准备本机模型任务……");
         try{GeneralAppForegroundService.request(app,run.task);startWorker(run,"hepta-general-app");}
         catch(RuntimeException failure){run.stop();finish(run,"后台任务保持服务未开始："+HeptaAccessibilityService.message(failure));throw failure;}
     }
@@ -110,7 +123,7 @@ final class GeneralAppSession {
     static int generalMaximumTokens(LocalRuntimeConfig config){requireGeneralToolsConfiguration(config);return config.profile.visual()?256:384;}
     private synchronized void begin(Operation operation){if(active!=null||operation==null||operation.stopped())throw new IllegalStateException("所选应用任务尚未空闲");active=operation;}
     private synchronized void require(Operation operation){if(active!=operation||operation.stopped())throw new IllegalStateException("所选应用任务已停止或归属已变化");}
-    private synchronized void finish(Operation operation,String terminal){if(active!=operation)return;retiredCancellation=operation.cancelWorkerDrained()?null:operation;active=null;message=operation.present(terminal);changed();}
+    private synchronized void finish(Operation operation,String terminal){if(active!=operation)return;retiredCancellation=operation.cancelWorkerDrained()?null:operation;lastFinishedTask=operation instanceof Run?((Run)operation).task:null;active=null;message=operation.present(terminal);changed();}
     private void startWorker(Operation operation,String name){
         try{new Thread(operation,name).start();}
         catch(RuntimeException|Error failure){operation.stop();operation.beforeWorkerFailure();finish(operation,"所选应用任务工作线程未能开始。");throw failure;}
@@ -189,7 +202,14 @@ final class GeneralAppSession {
     }
     static final class Run extends Operation implements GeneralAppResource.Owner {
         final String task=UUID.randomUUID().toString().replace("-","");
-        final GeneralAppPreferences.Selection selected;
+        volatile GeneralAppPreferences.Selection selected;
+        final boolean automatic;final long preparationDeadline;
+        private final AtomicBoolean automaticCatalogueIssued=new AtomicBoolean();
+        private GeneralAppAutoSelection.Offer automaticOffer;
+        private GeneralAppAutoSelection.Entry automaticCandidate;
+        private File routingDirectory;
+        private JSONObject automaticSelectionEvidence,routingModelEvidence;
+        private boolean routingModelRequested;
         final GeneralAppTaskIntent intent;final TaskAuthorization authorization;final TaskAuthorization.Gate gate;final GeneralAppNotes.Progress notes;
         final HeptaAccessibilityService service;final LocalModelEngine.RuntimeGeneration runtime;
         final LocalInference inference;
@@ -201,16 +221,22 @@ final class GeneralAppSession {
         volatile boolean inModelCall,effectAccepted,queryTyped;volatile String lastEffectGraphSha;int actions,modelRounds;
         final JSONArray stepEvidence=new JSONArray();
         JSONObject initialWindowReadiness;
-        Run(GeneralAppSession session,GeneralAppPreferences.Selection selected,GeneralAppTaskIntent intent,TaskAuthorization authorization){
+        Run(GeneralAppSession session,GeneralAppPreferences.Selection selected,GeneralAppTaskIntent intent,TaskAuthorization authorization,boolean automatic){
             super(session);this.selected=selected;this.intent=intent;this.authorization=authorization;gate=authorization.bind(task);notes=new GeneralAppNotes.Progress(intent);
+            this.automatic=automatic;preparationDeadline=SystemClock.elapsedRealtime()+90000;
             service=HeptaAccessibilityService.connected();runtime=session.app.modelEngine().runtimeGeneration();
             inference=new RuntimeInferenceAdapter(session.app,session.app.modelEngine());
         }
-        @Override String present(String value){return taskMessage("任务",task,selected.target.packageName,selected.choice.label,value);}
+        @Override String present(String value){GeneralAppPreferences.Selection choice=selected;
+            return choice==null?"任务 · 本机模型选择工作资料应用\n任务 "+task+"\n"+value:
+                    taskMessage("任务",task,choice.target.packageName,choice.choice.label,value);}
         public void requireCurrent(){
             super.requireCurrent();
             if(service==null||service!=HeptaAccessibilityService.connected()||session.app.modelEngine().runtimeGeneration()!=runtime)
                 throw new IllegalStateException("所选应用任务的服务或模型配置已变化");
+            GeneralAppPreferences.requireMode(session.app,automatic);
+            if(automatic&&resource==null&&SystemClock.elapsedRealtime()>=preparationDeadline)
+                throw new IllegalStateException("本机应用选择的原准备时间已到期，任务未继续。");
             if(resource!=null&&SystemClock.elapsedRealtime()>=workDeadline())throw new IllegalStateException("所选应用任务原租约已到期");
         }
         synchronized void registerVisualCapture(GeneralAppVisualCapture.Pending pending){
@@ -229,15 +255,85 @@ final class GeneralAppSession {
             requireCurrent();
             if(resource!=null||round!=null||inModelCall||MODEL_CALL.get()!=null||modelRounds!=0||actions!=0
                     ||session.app.generalAppWithoutInitialize()!=session)
-                throw new IllegalStateException("目录复核仅属于尚未启动模型和后台空间的原任务");
+                throw new IllegalStateException("目录复核仅属于尚未创建后台空间且无模型请求在途的原任务");
         }
         private void recheckCatalogue()throws Exception{
             requireCataloguePreparationCurrent();
             if(!catalogueReadIssued.compareAndSet(false,true)||PREPARING.get()!=null)
                 throw new IllegalStateException("原任务目录复核不可重试或嵌套");
             PREPARING.set(this);
-            try{GeneralAppPreferences.requireCurrent(session.app,selected);requireCataloguePreparationCurrent();}
+            try{
+                if(automatic){
+                    if(selected!=null||automaticOffer==null||automaticCandidate==null||routingModelEvidence==null)
+                        throw new IllegalStateException("原本机模型的唯一应用选择尚未完成。");
+                    selected=automaticOffer.resolve(session.app,automaticCandidate);
+                }else GeneralAppPreferences.requireCurrent(session.app,selected);
+                requireCataloguePreparationCurrent();
+            }
             finally{PREPARING.remove();}
+        }
+        private void prepareAutomaticCatalogue()throws Exception{
+            requireCataloguePreparationCurrent();
+            if(!automatic||selected!=null||!automaticCatalogueIssued.compareAndSet(false,true)||PREPARING.get()!=null)
+                throw new IllegalStateException("原自动选择目录不可重试或嵌套。");
+            PREPARING.set(this);
+            try{
+                automaticOffer=GeneralAppAutoSelection.prepare(task,intent.owner,runtime,gate,GeneralAppPreferences.catalogue(session.app));
+                requireCataloguePreparationCurrent();
+            }finally{PREPARING.remove();}
+            QualificationScopeConfig.FilesRoot files=new QualificationScopeConfig.FilesRoot(session.app);
+            File parent=MobiMindPrivateFiles.directory(new File(files.path,"general-app-routing-v1"),false);
+            routingDirectory=MobiMindPrivateFiles.directory(new File(parent,task),true);
+            MobiMindPrivateFiles.writeNew(new File(routingDirectory,"OFFER.json"),automaticOffer.evidence().toString().getBytes(StandardCharsets.UTF_8));
+        }
+        private void selectAutomaticApp()throws Exception{
+            requireCurrent();
+            if(automaticOffer==null||selected!=null||round!=null||!runtime.configuration().generalAppTextToolsConfiguration()
+                    ||inference.acceptsObservedImage()||inference.requiresObservedBinding())
+                throw new IllegalStateException("自动选择需要同一文本模型与原始目录。");
+            DecisionGrammar grammar=DecisionGrammar.createGeneralAppSelection(automaticOffer,gate.frame());
+            final String prompt=automaticOffer.prompt();long timeout=Math.min(45000,
+                    preparationDeadline-SystemClock.elapsedRealtime()-inference.requestCompletionGraceMillis()-5000);
+            if(timeout<5000)throw new IllegalStateException("本机选择预算不足，尚未打开应用。");
+            Round request=new Round(new Round.Authority(){
+                public void requireCurrent(){Run.this.requireCurrent();}
+                public boolean cancelled(){return Run.this.cancelled();}
+                public boolean owns(Round value){return round==value;}
+            },automaticOffer.id,Math.min(preparationDeadline,SystemClock.elapsedRealtime()+timeout+inference.requestCompletionGraceMillis()));
+            round=request;boolean returned=false;
+            try{
+                session.state(this,"本机模型正在根据指令选择工作资料应用……");
+                request.publishHandle(modelCall(()->inference.generate(prompt,GeneralAppAutoSelection.SYSTEM,null,
+                        grammar,GeneralAppAutoSelection.MAX_TOKENS,timeout,new LocalInference.Callback(){
+                    public void onSuccess(String raw,String id){request.success(raw,id,SystemClock.elapsedRealtime());}
+                    public void onFailure(String error,boolean cleanupKnown){request.failure(error,SystemClock.elapsedRealtime());}
+                })));
+                routingModelRequested=true;if(cancelled())request.cancel();
+                while(!request.done.await(100,TimeUnit.MILLISECONDS)){
+                    requireCurrent();if(SystemClock.elapsedRealtime()>=request.deadline){request.cancel();throw new IllegalStateException("本机应用选择请求已到期。");}
+                }
+                requireCurrent();request.requireAccepted();
+                routingModelEvidence=new JSONObject().put("schema","hepta.general-app-routing-model.v1")
+                        .put("task_id",task).put("selection_id",automaticOffer.id).put("model_run_id",request.modelRunId)
+                        .put("runtime_generation",runtime.id).put("runtime_config_sha256",runtime.source.sha())
+                        .put("model_profile",runtime.configuration().profile.id).put("compute",runtime.configuration().compute)
+                        .put("grammar_schema",grammar.schema).put("grammar_sha256",grammar.sha256)
+                        .put("prompt_sha256",GeneralAppContract.sha(prompt.getBytes(StandardCharsets.UTF_8)))
+                        .put("prompt_utf8_bytes",prompt.getBytes(StandardCharsets.UTF_8).length).put("raw",request.raw)
+                        .put("image_captured",false).put("external_model_used",false).put("grants_action_authority",false);
+                MobiMindPrivateFiles.writeNew(new File(routingDirectory,"MODEL.json"),routingModelEvidence.toString().getBytes(StandardCharsets.UTF_8));
+                automaticCandidate=automaticOffer.consume(request.raw);returned=true;
+            }finally{if(returned)request.retire();else request.cancel();if(round==request)round=null;}
+            recheckCatalogue();requireCurrent();
+            automaticSelectionEvidence=new JSONObject().put("schema","hepta.general-app-model-selection.v1")
+                    .put("task_id",task).put("owner_sha256",intent.ownerSha256).put("selection_id",automaticOffer.id)
+                    .put("catalogue_sha256",automaticOffer.catalogueSha256).put("candidate_id",automaticCandidate.id)
+                    .put("selection_wire",selected.choice.wire()).put("target_sha256",selected.target.sha256)
+                    .put("selected_user",10).put("model_run_id",routingModelEvidence.getString("model_run_id"))
+                    .put("model_response_sha256",GeneralAppContract.sha(routingModelEvidence.toString().getBytes(StandardCharsets.UTF_8)))
+                    .put("model_or_screen_selected_target",true).put("selection_source","local_model_catalogue_proposal")
+                    .put("semantic_selection_independently_verified",false).put("manual_preference_changed",false)
+                    .put("personal_or_physical_fallback",false).put("external_model_used",false).put("grants_action_authority",false);
         }
         GeneralAppConfirmation awaitConfirmation(GeneralAppObservation view,ActionDecision action,String modelRunId,String label)throws Exception{
             requireCurrent();if(confirmation!=null)throw new IllegalStateException("上一动作仍在等待确认");
@@ -275,15 +371,19 @@ final class GeneralAppSession {
         @Override public void run(){
             boolean goal=false,known=false,reportedComplete=false;String modelSummary=null,independentProductSummary=null;String failure=null;JSONObject observed=null;LocalInference.TaskCleanup model=null;
             try{
-                requireCurrent();GeneralAppPreferences.requireSaved(session.app,selected);
+                requireCurrent();if(!automatic)GeneralAppPreferences.requireSaved(session.app,selected);
                 long foregroundDeadline=SystemClock.elapsedRealtime()+5000;
                 while(!GeneralAppForegroundService.readyFor(session,task)){
                     requireCurrent();if(SystemClock.elapsedRealtime()>=foregroundDeadline)throw new IllegalStateException("后台运行保持服务未就绪，任务未启动。");Thread.sleep(50);
                 }
-                recheckCatalogue();
+                if(automatic){
+                    prepareAutomaticCatalogue();
+                    modelCall(()->{inference.beginTask(task);return null;});requireCurrent();
+                    selectAutomaticApp();
+                }else recheckCatalogue();
                 requireCurrent();
                 resource=new GeneralAppResource(session.app,selected,task,this,intent,authorization.sha256);resource.modelBeginning();
-                modelCall(()->{inference.beginTask(task);return null;});requireCurrent();
+                if(!automatic)modelCall(()->{inference.beginTask(task);return null;});requireCurrent();
                 requireGeneralToolsConfiguration(runtime.configuration());
                 if(inference.configuration()!=runtime.configuration()
                         ||inference.acceptsObservedImage()!=runtime.configuration().profile.visual()
@@ -296,6 +396,7 @@ final class GeneralAppSession {
                         .put("authorization",new JSONObject(authorization.evidence())).put("target_wire",resource.target().wire())
                         .put("runtime_generation",runtime.id).put("runtime_config_sha256",runtime.source.sha())
                         .put("model_profile",runtime.configuration().profile.id).put("compute",runtime.configuration().compute)
+                        .put("application_selection",automaticSelectionEvidence==null?JSONObject.NULL:automaticSelectionEvidence)
                         .put("external_model_allowed",false).toString().getBytes(StandardCharsets.UTF_8));
                 GeneralAppObservation.awaitInitialWindow(this);requireCurrent();
                 for(int step=0;step<MAX_ROUNDS;step++){
@@ -338,10 +439,21 @@ final class GeneralAppSession {
                 try{
                     known=resource==null?model.cleanupKnown&&!hasPending(session.app)&&cancellationDrained&&visualCaptureDrained:
                             resource.finishCleanup(observed,failure,model,goal,actions,cancellationDrained&&visualCaptureDrained);
+                    if(routingDirectory!=null)MobiMindPrivateFiles.writeNew(new File(routingDirectory,"RESULT.json"),new JSONObject()
+                            .put("schema","hepta.general-app-routing-terminal.v1").put("task_id",task).put("owner_sha256",intent.ownerSha256)
+                            .put("selection_id",automaticOffer.id).put("routing_model_request_issued",routingModelRequested)
+                            .put("model_response",routingModelEvidence==null?JSONObject.NULL:routingModelEvidence)
+                            .put("application_selection",automaticSelectionEvidence==null?JSONObject.NULL:automaticSelectionEvidence)
+                            .put("app_resource_created",resource!=null).put("model_cleanup",GeneralAppResource.modelEvidence(model))
+                            .put("cleanup_known",known).put("business_success_claimed",false).put("physical_input_count",0)
+                            .put("external_model_used",false).put("error",failure==null?JSONObject.NULL:failure)
+                            .toString().getBytes(StandardCharsets.UTF_8));
                     if(resource!=null){JSONObject terminal=new JSONObject().put("schema","hepta.general-app-task-terminal.v1")
                             .put("task_id",task).put("generation",resource.generation).put("owner_sha256",intent.ownerSha256)
                             .put("target_sha256",resource.target().sha256).put("model_profile",runtime.configuration().profile.id)
                             .put("runtime_generation",runtime.id).put("model_rounds",modelRounds).put("steps",stepEvidence)
+                            .put("application_selection",automaticSelectionEvidence==null?JSONObject.NULL:automaticSelectionEvidence)
+                            .put("routing_model_requests",routingModelRequested?1:0)
                             .put("initial_window_readiness",initialWindowReadiness==null?JSONObject.NULL:initialWindowReadiness)
                             .put("action_attempts",actions).put("last_observation_id",observed==null?JSONObject.NULL:observed.getString("observation_id"))
                             .put("last_observation_sha256",observed==null?JSONObject.NULL:GeneralAppContract.sha(observed.toString().getBytes(StandardCharsets.UTF_8)))
@@ -357,7 +469,9 @@ final class GeneralAppSession {
                         resource.publishTaskTerminal(terminal,known);}
                 }catch(Exception unknown){known=false;failure=HeptaAccessibilityService.message(unknown);}
                 gate.retire();String terminal=reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
-                        known?"本次任务已结束，后台空间和模型已退出。":"本次任务退出尚未确认，原始记录保留，请使用通用任务清理。";
+                        known?"本次任务已结束，后台空间和模型已退出。":resource==null?
+                                "本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。":
+                                "本次任务退出尚未确认，原始记录保留，请先点击停止核验模型，再使用通用任务清理。";
                 if(independentProductSummary!=null)terminal+="\n独立读回："+independentProductSummary;
                 if(modelSummary!=null)terminal+="\n模型报告："+modelSummary;
                 if(failure!=null)terminal+="\n"+failure;session.finish(this,terminal);

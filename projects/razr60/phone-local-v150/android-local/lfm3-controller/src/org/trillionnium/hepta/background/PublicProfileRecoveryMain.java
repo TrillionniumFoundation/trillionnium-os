@@ -87,7 +87,7 @@ public final class PublicProfileRecoveryMain {
         PublicProfileRecentHistory.Snapshot recents=PublicProfileRecentHistory.currentAbsence(recentRaw,r.target,live,
                 recentBegan,r.deadline,SystemClock::elapsedRealtime);r.requireRecordedRecentsAbsent(recentRaw,historyContext);
         JSONObject displays=displays(dm,r);
-        Map<Integer,String> physical=PublicOwnGroupPhysicalReader.read(wm,dm,r.target,()->r.deadline);
+        Map<Integer,String> physical=PublicOwnGroupPhysicalReader.readCurrentProfileAbsence(wm,dm,r.target,()->r.deadline);
         if(!first)processes=processes(proc,r);
         need(SystemClock.elapsedRealtime()<r.deadline,"PUBLIC_RECOVERY_SAMPLE_DEADLINE");
         return new JSONObject().put("started_elapsed_ms",begin).put("finished_elapsed_ms",SystemClock.elapsedRealtime())

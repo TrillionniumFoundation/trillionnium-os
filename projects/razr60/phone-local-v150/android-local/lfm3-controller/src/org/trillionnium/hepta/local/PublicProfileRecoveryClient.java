@@ -69,20 +69,24 @@ final class PublicProfileRecoveryClient {
                     .put("historical_creation_unknown",!request.postlaunch).put("broker_release_response",false);
             if(request.postlaunch)value.put("profile_bootstrap_dispatched",true).put("historical_broker_release_observed",true)
                     .put("recorded_owned_identity",request.recordedOwnedIdentity());
-            byte[] raw=value.toString(2).getBytes(StandardCharsets.UTF_8);File receipt=new File(task,base+".json");
-            createOrRequireExact(receipt,raw);MobiMindPrivateFiles.syncDirectory(task);
+            byte[] raw=value.toString().getBytes(StandardCharsets.UTF_8);File receipt=new File(task,base+".json");
+            createOrRequireExact(receipt,raw,PublicProfileAbsenceRecovery.MAX_RECEIPT);MobiMindPrivateFiles.syncDirectory(task);
             savedReceipt=receipt;savedSha256=HeptaAccessibilityService.sha(raw);
             requirePersisted();requireOriginals(true);root.unchanged(context);
         }
         private static void createOrRequireExact(File file,byte[] raw)throws Exception{
+            createOrRequireExact(file,raw,PublicProfileAbsenceRecovery.MAX_BUNDLE);
+        }
+        private static void createOrRequireExact(File file,byte[] raw,int maximum)throws Exception{
+            if(raw==null||raw.length==0||raw.length>maximum)throw new IOException("公共恢复凭据超过独立持久化上限");
             if(MobiMindPrivateFiles.exists(file)){
-                if(!Arrays.equals(raw,MobiMindPrivateFiles.read(file,PublicProfileAbsenceRecovery.MAX_BUNDLE,true).bytes))
+                if(!Arrays.equals(raw,MobiMindPrivateFiles.read(file,maximum,true).bytes))
                     throw new IOException("恢复请求的已有归档不是同一字节记录");
             }else MobiMindPrivateFiles.writeNew(file,raw);
         }
         void requirePersisted()throws Exception{
             if(savedReceipt==null||savedSha256==null||archives.size()!=originals.size())throw new IOException("公共恢复凭据尚未持久保存");
-            byte[] raw=MobiMindPrivateFiles.read(savedReceipt,PublicProfileAbsenceRecovery.MAX_BUNDLE,true).bytes;
+            byte[] raw=MobiMindPrivateFiles.read(savedReceipt,PublicProfileAbsenceRecovery.MAX_RECEIPT,true).bytes;
             if(!savedSha256.equals(HeptaAccessibilityService.sha(raw)))throw new IOException("公共恢复收据发生变化");
             for(Map.Entry<String,File> item:archives.entrySet())if(!Arrays.equals(request.original(item.getKey()),
                     MobiMindPrivateFiles.read(item.getValue(),PublicProfileAbsenceRecovery.MAX_ORIGINAL,true).bytes))

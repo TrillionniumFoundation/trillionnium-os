@@ -197,7 +197,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         generalAppMode.setChecked(getSharedPreferences("general-app-ui-v1",MODE_PRIVATE).getBoolean("enabled",true));page.addView(generalAppMode);
         chooseGeneralApp=button("选择本次通用任务应用");page.addView(chooseGeneralApp);
         generalAppState=text("",13);page.addView(generalAppState);
-        generalAppHelp=text("此模式固定使用独立后台屏幕。先选择已安装的工作资料应用，再输入任务并点击开始。支付、提交订单、发送、删除及含义不明确的按钮会等待本人逐次确认。",12);page.addView(generalAppHelp);
+        generalAppHelp=text("输入任务并点击开始，本机模型会选择已安装的工作资料应用，在独立后台屏幕操作；也可手动选择应用。支付、提交订单、发送、删除及含义不明确的按钮会等待本人逐次确认。",12);page.addView(generalAppHelp);
         recoverGeneralApp=button("清理上一次通用任务");page.addView(recoverGeneralApp);
         chooseGeneralApp.setOnClickListener(v->chooseGeneralInstalledApp());
         recoverGeneralApp.setOnClickListener(v->{
@@ -748,6 +748,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
 
     private boolean generalMode(){return generalAppMode!=null&&generalAppMode.isChecked();}
+    private boolean generalAutomaticMode(){return GeneralAppPreferences.automatic(this);}
     private boolean generalUiIdle(boolean recovery,boolean focused){
         return controlUiCurrent()&&!isFinishing()&&!isDestroyed()&&(!focused||hasWindowFocus())
                 &&!profileCatalogueLoading&&!automaticStartPending()&&((LocalProbeApplication)getApplication()).canUseGeneralApp(recovery);
@@ -762,7 +763,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(this);
             if(scopeLaunchError!=null||scopeLaunch.claim(owner)!=null||MobiMindPrivateFiles.exists(new File(root.path,QualificationScope.FILE_NAME)))
                 throw new IllegalStateException("当前 qualification scope 尚未退出，普通通用任务未开始。");
-            GeneralAppPreferences.requireSaved(this,generalSelection);generalApp.start(generalSelection,owner);generalFeedback=null;
+            if(generalAutomaticMode())generalApp.startAutomatic(owner);
+            else{GeneralAppPreferences.requireSaved(this,generalSelection);generalApp.start(generalSelection,owner);}
+            generalFeedback=null;
             InputMethodManager input=(InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
             if(input!=null)input.hideSoftInputFromWindow(taskInput.getWindowToken(),0);
             refresh(false);return true;
@@ -781,13 +784,19 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 if(failure!=null||candidates==null||candidates.isEmpty()){
                     generalFeedback=failure==null?"工作资料中没有可选择的已安装应用；个人空间应用不会自动复制。":failure;refresh(false);return;
                 }
-                String[] labels=new String[candidates.size()];for(int n=0;n<labels.length;n++)labels[n]=candidates.get(n).label();
-                new AlertDialog.Builder(this).setTitle("选择通用任务的唯一工作资料应用")
+                String[] labels=new String[candidates.size()+1];labels[0]="由本机模型根据指令自动选择";
+                for(int n=0;n<candidates.size();n++)labels[n+1]=candidates.get(n).label();
+                new AlertDialog.Builder(this).setTitle("选择工作资料应用的方式")
                         .setItems(labels,(dialog,which)->{
                             if(epoch!=generalChoiceEpoch||!generalUiIdle(false,false)||!(dialog instanceof android.app.Dialog)
                                     ||((android.app.Dialog)dialog).getWindow()==null||!((android.app.Dialog)dialog).getWindow().getDecorView().hasWindowFocus()
-                                    ||which<0||which>=candidates.size())return;
-                            resolveGeneralSelection(candidates.get(which),epoch);
+                                    ||which<0||which>=labels.length)return;
+                            if(which==0){
+                                try{GeneralAppPreferences.automatic(this,true);generalFeedback=null;}
+                                catch(Exception invalid){generalFeedback=HeptaAccessibilityService.message(invalid);}
+                                refresh(false);return;
+                            }
+                            resolveGeneralSelection(candidates.get(which-1),epoch);
                         }).setNegativeButton("取消",null).show();
                 generalFeedback=null;refresh(false);
             });
@@ -804,7 +813,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 if(!generalUiIdle(false,true))return;
                 try{
                     if(result==null)throw new IllegalStateException(failure==null?"所选应用核验未完成":failure);
-                    GeneralAppPreferences.save(this,result);generalSelection=result;generalFeedback=null;generalAppMode.setChecked(true);
+                    GeneralAppPreferences.save(this,result);GeneralAppPreferences.automatic(this,false);
+                    generalSelection=result;generalFeedback=null;generalAppMode.setChecked(true);
                 }catch(Exception invalid){generalFeedback=HeptaAccessibilityService.message(invalid);}
                 refresh(false);
             });
@@ -812,8 +822,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     private void refreshGeneralApp(boolean accessibilityReady,boolean configReady,boolean busy,LocalRuntimeConfig runtime){
         if(generalApp==null||generalAppMode==null)return;
-        boolean selected=generalSelection!=null;
-        chooseGeneralApp.setText(selected?"本次应用："+generalSelection.choice.label+"（更改）":"选择本次通用任务应用");
+        boolean selected=generalSelection!=null,automatic=generalAutomaticMode();
+        chooseGeneralApp.setText(automatic?"本次应用：本机模型自动选择（更改）":
+                selected?"本次应用："+generalSelection.choice.label+"（更改）":"选择本次通用任务应用");
         chooseGeneralApp.setEnabled(generalUiIdle(false,false));
         generalAppMode.setEnabled(!busy&&!tasks.isBlocked()&&!tasks.isRecovering()&&!modelSettings.isBusy()&&!modelImport.isBusy());
         boolean pending=GeneralAppSession.hasPending(this);
@@ -822,20 +833,21 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         generalAppHelp.setVisibility(generalMode()?View.VISIBLE:View.GONE);
         generalAppState.setVisibility(showGeneralState?View.VISIBLE:View.GONE);
         recoverGeneralApp.setVisibility(pending?View.VISIBLE:View.GONE);recoverGeneralApp.setEnabled(generalUiIdle(true,false));
-        generalAppState.setText((selected?"当前选择："+generalSelection.label():"尚未选择通用任务应用")+"\n"+
+        generalAppState.setText((automatic?"本机模型将根据指令选择工作资料应用":selected?"当前选择："+generalSelection.label():"尚未选择通用任务应用")+"\n"+
                 (generalFeedback==null?generalApp.message():generalFeedback)
-                +(!generalMode()&&selected?"\n通用任务开关已关闭。勾选上方“通用任务”后，输入指令并点击开始，才会使用这个已选应用。":""));
+                +(!generalMode()?"\n通用任务开关已关闭。启用后输入指令并点击开始，才会使用当前选择方式。":""));
         if(generalMode()){
-            boolean modelReady=configReady&&cachedModelFilePresent&&GeneralAppSession.generalToolsConfiguration(runtime);
-            boolean ready=accessibilityReady&&selected&&modelReady&&generalUiIdle(false,false);
+            boolean modelReady=configReady&&cachedModelFilePresent&&GeneralAppSession.generalToolsConfiguration(runtime)
+                    &&(!automatic||runtime.generalAppTextToolsConfiguration());
+            boolean ready=accessibilityReady&&(automatic||selected)&&modelReady&&generalUiIdle(false,false);
             startTask.setEnabled(ready);startReadiness=null;showStartReadiness.setVisibility(View.GONE);
             startReadinessTitle.setText(generalApp.running()?"通用后台任务进行中":ready?"可以开始通用后台任务":"通用后台任务待准备");
-            String message=generalApp.running()?generalApp.message():!accessibilityReady?"请先启用 Hepta 无障碍服务。":!selected?
+            String message=generalApp.running()?generalApp.message():!accessibilityReady?"请先启用 Hepta 无障碍服务。":!automatic&&!selected?
                     "点击“选择本次通用任务应用”，明确选择工作资料中的一个应用。":!modelReady?
-                    "选择并导入本机 Qwen3.5-4B、LFM3-1.7B、LFM2.5-8B-A1B 文本模型，或明确选择本机视觉模型的 tools 模式。":!ready?"请先结束其他任务或核验待清理的后台空间。":
+                    (automatic?"自动选应用需要导入并选择本机 LFM3-1.7B、Qwen3.5-4B 或 LFM2.5-8B-A1B 文本工具模型。":"选择并导入本机文本工具模型，或明确选择本机视觉模型的 tools 模式。"):!ready?"请先结束其他任务或核验待清理的后台空间。":
                     "输入普通指令并点击开始；模型最多执行 20 轮，任务租约最多 300 秒。";
             startReadinessMessage.setText(generalFeedback==null?message:generalFeedback);
-            backgroundSummary.setText("通用模式仅操作已选工作资料应用的独立后台屏幕；旧版应用范围设置不用于本次任务。");
+            backgroundSummary.setText(automatic?"本机模型选择工作资料应用后，仅在该应用的独立后台屏幕执行任务。":"通用模式仅操作已选工作资料应用的独立后台屏幕；旧版应用范围设置不用于本次任务。");
             backgroundMode.setEnabled(false);automaticTargetMode.setEnabled(false);pickAutomaticTargets.setEnabled(false);pickAutomaticInstance.setEnabled(false);
             pickBackgroundApps.setEnabled(false);pickProfileTarget.setEnabled(false);initialBackgroundApp.setEnabled(false);
             independentProfileDisplay.setEnabled(false);independentPersonalDisplay.setEnabled(false);

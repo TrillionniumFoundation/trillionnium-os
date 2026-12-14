@@ -30,17 +30,6 @@ final class PublicDormantRecentRead implements AutoCloseable {
     private final Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> dormant=
             new LinkedHashMap<Integer,PublicOwnGroupPhysicalFence.RecentRecord>();
     private boolean closed,claimed;
-    private PublicRetiredRecentShape retainedShape;
-    private void prepareRetainedShape()throws Exception{
-        // Move the existing required Activity read before provisional row
-        // parsing. The same bytes and parsed tree are reused in finish().
-        if(raw.contains("Activities=[TaskFragment")){
-            requireFresh();
-            retainedShape=new PublicRetiredRecentShape(live.readPhysicalActivities(Math.min(deadline,started+1500)),target);
-            requireFresh();
-        }
-    }
-    PublicRetiredRecentShape retainedShape(){requireFresh();return retainedShape;}
 
     static PublicDormantRecentRead read(String raw,ProfileTaskPolicy.Recents.Observation parsed,
             ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
@@ -58,7 +47,6 @@ final class PublicDormantRecentRead implements AutoCloseable {
                 permission,display,started,deadline,clock,false,initializationProbe,false);
         try{
             need(parsed!=null,"DORMANT_RECENT_MEMBERSHIP_REQUIRED");
-            read.prepareRetainedShape();
             read.census=PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,read);
             read.finish();read.requireFresh();return read;
         }catch(Exception error){read.close();throw error;}
@@ -71,7 +59,6 @@ final class PublicDormantRecentRead implements AutoCloseable {
                 started,deadline,clock,false,true,true);
         try{
             need(parsed!=null,"DORMANT_RECENT_MEMBERSHIP_REQUIRED");
-            read.prepareRetainedShape();
             read.census=PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,read);
             read.finish();read.requireFresh();return read;
         }catch(Exception error){read.close();throw error;}
@@ -84,7 +71,6 @@ final class PublicDormantRecentRead implements AutoCloseable {
         try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw);
                 PublicDormantRecentRead read=new PublicDormantRecentRead(raw,target,live,null,null,null,
                         -1,started,deadline,clock,true,false,false)){
-            read.prepareRetainedShape();
             read.census=PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,read);
             read.finish();read.requireFresh();return read.scoped;
         }
@@ -107,12 +93,8 @@ final class PublicDormantRecentRead implements AutoCloseable {
         need(census!=null&&census.rawSha256.equals(ProfileIdentity.sha(raw)),"DORMANT_RECENT_CENSUS_BINDING");
         if(ProfileTaskFragments.required(census)){
             requireFresh();
-            if(retainedShape!=null)census=retainedShape.resolveCurrent(census,started,deadline,clock);
-            else{
-                String activities=live.readPhysicalActivities(Math.min(deadline,started+1500));
-                census=ProfileTaskFragments.resolveCurrent(census,activities,target,started,deadline,clock);
-            }
-            requireFresh();
+            String activities=live.readPhysicalActivities(Math.min(deadline,started+1500));
+            census=ProfileTaskFragments.resolveCurrent(census,activities,target,started,deadline,clock);requireFresh();
         }
         census.requireHistoryCandidatesDetached(live.allIds);
         scoped=live.forCurrentTargetPhysical(target,census);
@@ -120,6 +102,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
             PublicRetiredForeignObservation.Read read=live.readRetained(census,target,started,deadline,clock,this::parseRetainedBracket);
             if(read!=null){read.outsideOwned(root,leaf,display);census=census.withRetainedForeign(read);scoped=scoped.withRetainedForeign(read);}
         }
+        census.requireRetiredResolved();
         if(!scopeOnly){
             boolean leafLive=leaf!=null&&live.allIds.contains(leaf.id);
             if(leafLive){
@@ -194,9 +177,6 @@ final class PublicDormantRecentRead implements AutoCloseable {
     }
     private void requireCensus(){
         need(census!=null&&census.rawSha256.equals(ProfileIdentity.sha(raw)),"DORMANT_RECENT_CENSUS_BINDING");
-        for(PublicOwnGroupPhysicalFence.RecentRecord row:census.records.values())
-            if(PublicRetiredRecentShape.secondaryHome(row))need(census.retainedForeign!=null&&census.retainedForeign.observed(row),
-                    "DORMANT_RECENT_SECONDARY_HOME_UNPROVEN");
         for(PublicOwnGroupPhysicalFence.RecentRecord row:census.records.values())if(selects(row)){
             if(scopeOnly&&live.allIds.contains(row.task)){requireScopeLiveRow(row);}
             else if(pair!=null&&row.task==pair.leaf.id){

@@ -20,6 +20,17 @@ import org.trillionnium.hepta.background.ExplicitProfileTarget;
  * profile fallback. Catalogue entries alone grant no model/action authority. */
 final class GeneralAppPreferences {
     private static final String FILE="general-app-choice.v1.json",SCHEMA="hepta.general-app-preference.v1";
+    static boolean automatic(Context context){
+        return context.getSharedPreferences("general-app-ui-v1",Context.MODE_PRIVATE).getBoolean("automatic_target",true);
+    }
+    static void automatic(Context context,boolean enabled){
+        if(!context.getSharedPreferences("general-app-ui-v1",Context.MODE_PRIVATE).edit()
+                .putBoolean("automatic_target",enabled).commit())
+            throw new IllegalStateException("应用选择方式未能保存，请重试。");
+    }
+    static void requireMode(Context context,boolean expected){
+        if(automatic(context)!=expected)throw new IllegalStateException("应用选择方式已变化，本次任务未继续。");
+    }
     static final class Selection {
         final GeneralAppTarget choice;final ProfileInstallation target;
         Selection(GeneralAppTarget choice){if(choice==null)throw new IllegalArgumentException("selection missing");this.choice=choice;target=choice.installation;}

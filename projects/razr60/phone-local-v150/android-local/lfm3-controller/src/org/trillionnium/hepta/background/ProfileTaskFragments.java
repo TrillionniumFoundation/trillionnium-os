@@ -77,12 +77,6 @@ final class ProfileTaskFragments {
             this.tasks=Collections.unmodifiableMap(new LinkedHashMap<Integer,Task>(tasks));
         }
     }
-    /** Complete parsed Activity task membership, including empty containers.
-     * This is observation data only; it grants no live-task or effect scope. */
-    static Set<Integer> taskIds(Census census){
-        need(census!=null,"FRAGMENT_COMPLETE_CENSUS_REQUIRED");
-        return Collections.unmodifiableSet(new java.util.LinkedHashSet<Integer>(census.tasks.keySet()));
-    }
     /** Structural data only. A zero Activity count does not establish resource
      * absence or give ownership of this retained Task/TaskFragment tree. */
     static final class EmptyTask {
@@ -130,10 +124,6 @@ final class ProfileTaskFragments {
             if(empty)out.put(task.id,new EmptyTask(task,raw));
         }
         return Collections.unmodifiableMap(out);
-    }
-    static void requireTaskTokenAbsent(Census census,int id,String token){
-        need(census!=null&&id>0&&token!=null,"RETAINED_HOME_COMPLETE_ACTIVITY_REQUIRED");
-        need(!census.tasks.containsKey(id)&&!tokenOwners(census).containsKey(token),"RETAINED_HOME_ACTIVITY_PRESENT");
     }
     /** Identity join for a different physical task of the same foreign App.
      * Activity presentation is not compared across samples or granted effects. */
@@ -196,13 +186,9 @@ final class ProfileTaskFragments {
     }
     static PublicOwnGroupPhysicalFence.RecentCensus resolveCurrent(PublicOwnGroupPhysicalFence.RecentCensus recent,
             String raw,ProfileInstallation target,long started,long deadline,java.util.function.LongSupplier clock){
-        return resolveCurrent(recent,raw,target,started,deadline,clock,null);
-    }
-    static PublicOwnGroupPhysicalFence.RecentCensus resolveCurrent(PublicOwnGroupPhysicalFence.RecentCensus recent,
-            String raw,ProfileInstallation target,long started,long deadline,java.util.function.LongSupplier clock,Census parsed){
         need(clock!=null,"FRAGMENT_READ_CLOCK");
         final PublicOwnGroupPhysicalFence.RecentCensus resolved;
-        try{resolved=parsed==null?resolve(recent,raw):resolve(recent,raw,parsed);}
+        try{resolved=resolve(recent,raw);}
         catch(ChildReadMismatch mixed){
             Read rejected=new Read(raw,encode(raw),recent.rawSha256,target,started,clock.getAsLong(),deadline);
             throw new CurrentReadChanged(mixed,rejected);
@@ -268,12 +254,7 @@ final class ProfileTaskFragments {
     }
     static PublicOwnGroupPhysicalFence.RecentCensus resolve(PublicOwnGroupPhysicalFence.RecentCensus recent,String raw){
         if(!required(recent))return recent;
-        return resolve(recent,raw,parse(raw));
-    }
-    static PublicOwnGroupPhysicalFence.RecentCensus resolve(PublicOwnGroupPhysicalFence.RecentCensus recent,String raw,Census live){
-        if(!required(recent))return recent;
-        need(live!=null&&live.rawSha256.equals(ProfileIdentity.sha(raw)),"FRAGMENT_PARSED_SOURCE_REBOUND");
-        Map<Integer,Proof> proofs=new LinkedHashMap<Integer,Proof>();
+        Census live=parse(raw);Map<Integer,Proof> proofs=new LinkedHashMap<Integer,Proof>();
         Set<Integer> changed=new java.util.LinkedHashSet<Integer>();
         for(PublicOwnGroupPhysicalFence.RecentRecord row:recent.records.values()){
             if(row.activityRecords==null||!row.activityRecords.contains("TaskFragment"))continue;

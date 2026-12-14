@@ -130,10 +130,9 @@ public final class PublicProfileBusinessRecoveryMain {
         ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(atm,r.target,()->r.deadline);live.requireDedicatedEmpty(r.target);r.requireRecordedLiveAbsent(live);
         long recentBegan=SystemClock.elapsedRealtime();String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
         long recentObserved=SystemClock.elapsedRealtime();
-        PublicProfileRecentHistory.HistoryContext historyContext=r.retainedLive==null
-                ?PublicProfileRecentHistory.currentContext(recentRaw,r.target,live)
-                :PublicProfileRecentHistory.currentRetainedRead(recentRaw,null,r.target,live,null,r.retainedLive.recent,null,
-                        liveBegan,r.deadline,recentObserved,SystemClock::elapsedRealtime,null);
+        PublicProfileRecentHistory.HistoryContext historyContext=r.retainedLive!=null&&r.retainedLive.monotonicPreservedHistory()
+                ?PublicProfileRecentHistory.currentRetainedContext(recentRaw,r.target,live,liveBegan,r.deadline,recentObserved)
+                :PublicProfileRecentHistory.currentContext(recentRaw,r.target,live);
         JSONObject recents;
         if(r.retainedLive==null){recents=new JSONObject(PublicProfileRecentHistory.currentAbsence(recentRaw,r.target,live,
                 recentBegan,r.deadline,SystemClock::elapsedRealtime).evidence());r.requireRecordedRecentsAbsent(recentRaw,historyContext);}
