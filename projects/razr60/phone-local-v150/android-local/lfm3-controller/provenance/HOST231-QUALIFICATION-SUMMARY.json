@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.public231.host-qualification-summary.v1",
+  "passed": true,
+  "scope": "Normal compilation and exact source/class/payload identity. No new fault, timing, or Android runtime qualification.",
+  "original_actual_build": {
+    "schema": "hepta231.general-auto-build.v1",
+    "bytes": 62804,
+    "sha256": "11a2b31831070a064ba2428f42a26079ae0f6aa01461889498eae2874224468a",
+    "full_java_compilation": true,
+    "java_sources": 380,
+    "java_classes": 1716,
+    "host_regression_executed": false,
+    "android_runtime_verified": false,
+    "business_verified": false
+  },
+  "normal_compile": {
+    "bytes": 6267,
+    "sha256": "8609a0bb44f71f9f257d7c691b730a4ceb36813e179a69cf5917e1b6981461c8",
+    "jdk": "17.0.21+9",
+    "java_release": 8,
+    "exit_code": 0,
+    "compiler_stdout_bytes": 0,
+    "compiler_stderr_bytes": 0,
+    "source_count": 3,
+    "class_member_count": 8,
+    "source_members": {
+      "src/org/trillionnium/hepta/background/BackgroundTaskOrganizer.java": {
+        "bytes": 35189,
+        "sha256": "70b55111d524b336dcab4cc632ae934342fccc930c7dfc537ffaf9492b10d7c3"
+      },
+      "src/org/trillionnium/hepta/background/BoundedFrameworkDump.java": {
+        "bytes": 7611,
+        "sha256": "4576c08fbc3677b04f39dfc9b1068b7943101092b9c53bc7774a4f9c7a874f42"
+      },
+      "src/org/trillionnium/hepta/background/PublicRetiredForeignReader.java": {
+        "bytes": 11207,
+        "sha256": "d4dd1575e29dcd2e5f270bc8cf2ff0a9e1fdb19951afef60097a259ada27142a"
+      }
+    },
+    "class_members": {
+      "org/trillionnium/hepta/background/BackgroundTaskOrganizer$Check.class": {
+        "bytes": 339,
+        "sha256": "62ef40d6189f615d2e0b13eb138b0262f4dbfe7d8c2d4d4658c12fce03ad8b92"
+      },
+      "org/trillionnium/hepta/background/BackgroundTaskOrganizer$ReadOnlyRootCensus.class": {
+        "bytes": 1363,
+        "sha256": "76d526aa403204f114e537103b3189f6b0b3ed2d5db2da3bd29b99ff06a72461"
+      },
+      "org/trillionnium/hepta/background/BackgroundTaskOrganizer.class": {
+        "bytes": 30371,
+        "sha256": "929c68a95c3d82e78700fbb3ab13f42ed27f43b946c58a2b456b5bd5a9d0afdb"
+      },
+      "org/trillionnium/hepta/background/BoundedFrameworkDump$Deadline.class": {
+        "bytes": 746,
+        "sha256": "4be91ba347f8e06b0f45efe9aebb4035fb23f0d8822cbff7b7ea7c0c1aa54ec7"
+      },
+      "org/trillionnium/hepta/background/BoundedFrameworkDump$Result.class": {
+        "bytes": 1830,
+        "sha256": "3635c154211b71305fc10007005bfa2301d37209e2055de2d80c4b27a9f46b79"
+      },
+      "org/trillionnium/hepta/background/BoundedFrameworkDump$Writer.class": {
+        "bytes": 1156,
+        "sha256": "30d619fcf356020ae2777bd71f8bf974c0f223c8c6f0360c52340a17091d780c"
+      },
+      "org/trillionnium/hepta/background/BoundedFrameworkDump.class": {
+        "bytes": 5705,
+        "sha256": "7d45438d7b4dfeaab22323a45ec0ea763f4be2917ab6cd8d9648e2969449b8aa"
+      },
+      "org/trillionnium/hepta/background/PublicRetiredForeignReader.class": {
+        "bytes": 14845,
+        "sha256": "a81157f1776e38fbaa1117c0dbf0c3fc597072eb854a34279b0d47be2df5925c"
+      }
+    },
+    "actual231_class_members_byte_identical": true
+  },
+  "source_and_class_bridge": {
+    "bytes": 16864,
+    "sha256": "14e02b4927ec64662a5782e8974e8c8cb22c0183622d3c452c955cb86b0a6afb",
+    "normal_compile_members": 8,
+    "unchanged_baseline_class_members": 1710,
+    "modified_baseline_class_members": 2,
+    "new_class_members": 4,
+    "removed_class_members": 0,
+    "changed_classes": [
+      "org/trillionnium/hepta/background/BackgroundTaskOrganizer.class",
+      "org/trillionnium/hepta/background/BoundedFrameworkDump$Deadline.class",
+      "org/trillionnium/hepta/background/BoundedFrameworkDump$Result.class",
+      "org/trillionnium/hepta/background/BoundedFrameworkDump$Writer.class",
+      "org/trillionnium/hepta/background/BoundedFrameworkDump.class",
+      "org/trillionnium/hepta/background/PublicRetiredForeignReader.class"
+    ]
+  },
+  "retained_actual230_qualification": {
+    "public_summary": "provenance/HOST230-QUALIFICATION-SUMMARY.json",
+    "bytes": 13750,
+    "sha256": "b3f5638773051eeec37f768a8bc5fd0107f800bbcc6fe40396bb527980eff8d1",
+    "class_member_count": 51,
+    "actual231_members_byte_identical": true,
+    "qualification_reexecuted": false,
+    "old_fixture_files_opened": false
+  },
+  "payload_preservation": {
+    "bytes": 9772,
+    "sha256": "201a7df50d7e3830d9f679c9e8b99771e5a4d0804cd3cd58b333a1313513370d",
+    "original_version": 230,
+    "candidate_version": 231,
+    "apk_members": 68,
+    "unchanged_apk_members": 65,
+    "changed_apk_members": [
+      "AndroidManifest.xml",
+      "assets/hepta-build-identity.json",
+      "classes.dex"
+    ],
+    "unchanged_runtime_members": 55,
+    "unchanged_native_members": 44,
+    "dependency_dex": {
+      "bytes": 2743172,
+      "sha256": "25ae31e8123117bbf7aa061be4ea0cb4319dd8349da9599d18a2a14605924b48"
+    },
+    "primary_dex": {
+      "bytes": 5635600,
+      "sha256": "5f004591c70a6a13d7394fe1f3e8e0c68bbed05c68af126d43da7e827e0caa9f"
+    },
+    "native_rebuilt": false
+  },
+  "rebuild_maps": {
+    "ACTUAL231-APK-MEMBERS.json": {
+      "bytes": 10013,
+      "sha256": "c63086c3a0526525691afc69b8e74e2ba264a0291386de6c5997ec12f3d15b93"
+    },
+    "ACTUAL231-JAR-MEMBERS.json": {
+      "bytes": 307167,
+      "sha256": "fd4f9ee19e145730187d3f5df1c982555f8a645e92e701c45341f1600c3b3f25"
+    },
+    "ACTUAL231-SOURCE-MANIFEST.json": {
+      "bytes": 224131,
+      "sha256": "42cf4e5bff123216d7aaacb5d22fba1efd1a1d265f929f6b0f943d91aa6c93c5"
+    }
+  },
+  "caller_deadline_semantics": {
+    "fixed_dump_arguments_preserved": true,
+    "output_caps_preserved": true,
+    "strict_utf8_preserved": true,
+    "success_requires_eof_and_worker_termination": true,
+    "observed_deadline_can_only_shorten": true,
+    "writer_closed_only_by_writer_after_start": true,
+    "active_read_limit_per_process": 1,
+    "timeout_is_worker_cancellation": false,
+    "timeout_is_cleanup_confirmation": false,
+    "late_result_can_replace_failure": false
+  },
+  "phone_operations": 0,
+  "model_executions": 0,
+  "fault_tests_executed": false,
+  "simulated_hang_executed": false,
+  "stress_tests_executed": false,
+  "credential_source_read": false,
+  "private_key_read": false,
+  "limitations": [
+    "The new dump paths have normal compile and identity evidence only.",
+    "A timed-out worker may continue running and retain the single active-read slot.",
+    "Existing 230 qualifications remain historical and apply only to byte-identical retained families.",
+    "No Android Binder or pipe timing result, device behavior, model inference, or business acceptance is claimed."
+  ]
+}

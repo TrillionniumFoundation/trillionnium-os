@@ -1,64 +1,72 @@
-# Hepta 0.230.0: General text contract and broker diagnostics
+# Hepta 0.231.0: Framework dump waits under the original deadline
 
-This public source projection matches **versionCode 230**, **versionName
-0.230.0-geniex013-mm2**, from the actual complete 230 build. The historical
+This public source projection matches **versionCode 231**, **versionName
+0.231.0-geniex013-mm2**, from the actual complete 231 build. The historical
 phone-local-v150 directory name is unchanged.
 
-**230 has been built and signed, but has not been installed or tested on the
-phone at this review checkpoint. No 230 business task has passed.**
-The 229 device record includes a successful local NPU cold response of
-“42” and correct Calculator selection from 18 offered applications. The
-subsequent Calculator business run failed during its first broker create
-exchange, before any App observation, action or App-model round. Its
-separate General recovery also failed. Selecting an App is not completion
-of the task inside that App.
+**Actual 231 has been built and separately signed exactly once. It has
+not been installed at this checkpoint, and no 231 device runtime or
+business acceptance is recorded.** The public rebuild remains unsigned.
+[RELEASE231-STATUS-SUMMARY.json](provenance/RELEASE231-STATUS-SUMMARY.json)
+records the separate signature and not-installed status.
 
-The ten-command public build has actually passed. This public artifact is unsigned and was not
-installed. [PUBLIC-BUILD.md](PUBLIC-BUILD.md) documents the reproducible
-public build; [QUALIFICATION-230.md](QUALIFICATION-230.md) separates the
-build, prior HOST qualifications and actual device outcomes.
+The recorded 231 work establishes complete Java/DEX/resource compilation,
+exact class identity and preservation of the original runtime payload.
+The ten-command public rebuild has also passed. These records make no
+231 Android timing, phone output, cancellation, cleanup or business-goal
+acceptance claim.
+
+[PUBLIC-BUILD.md](PUBLIC-BUILD.md) documents the explicit-input public
+build. [QUALIFICATION-231.md](QUALIFICATION-231.md) records its exact
+source, class and payload evidence. Historical qualifications and device
+outcomes remain in [QUALIFICATION-230.md](QUALIFICATION-230.md).
 
 ## Source changes
 
-The complete 230 source manifest has 1,513 members and 379 production Java
-files. Its SHA-256 is
-7a719647e54279bfa75e598aefb48015392deedbd587df65128b2a22c031ae0f.
-The public projection retains 1,498 members byte for byte and the existing
-fifteen exclusions: four private historical fixture/provenance files and
-eleven externally obtained Mobiinfer binaries.
+The complete 231 source manifest has 1,514 members and 380 production
+Java files. Its SHA-256 is
+42cf4e5bff123216d7aaacb5d22fba1efd1a1d265f929f6b0f943d91aa6c93c5.
+The public projection retains 1,499 members byte for byte, with the same
+fifteen exclusions: four private historical inputs and eleven externally
+obtained Mobiinfer binaries.
 
 This update starts from public commit
-5dda7ebc14d08d3e0042086416e8a74a9ff84301. Relative to its published 229
-production source, it modifies six Java files and the Android manifest,
-and adds GeneralAppTextContract.java. There are no production deletions.
+cf008e056c2471f738ebacb8baf54051d1e6fa29. It changes only profileRecents
+and profileActivities in BackgroundTaskOrganizer and the private WM
+dump method in PublicRetiredForeignReader, adds BoundedFrameworkDump,
+and updates the Android version metadata. There are no production
+source deletions.
 
-The seven Java source changes have two purposes:
+The fixed read-only IBinder.dump calls move to one daemon writer.
+The caller owns a nonblocking read end, keeps the earliest observed
+absolute deadline, and requires EOF plus actual writer termination
+before accepting success. Existing output limits, strict UTF-8
+decoding, fixed arguments, error codes and surrounding identity checks
+remain in place.
 
-- The General text path uses one explicit text contract across model
-  grammar, action parsing, observation and session execution.
-- Broker diagnostics retain non-content response-progress metadata and
-  bounded output/exit evidence, including close-RPC failures and output
-  arriving after the old short drain interval.
+After the writer starts, only that worker closes its writer descriptor.
+A failed caller can close its own read end and return while the daemon
+continues. A single active-read slot remains occupied until caller
+cleanup and actual worker termination; later completion cannot turn
+an already selected failure into success. Service lookup and other
+framework reads remain outside this patch.
 
-The broker response deadline, response bound, authentication, ownership
-and cleanup requirements remain in force. A process exit or diagnostic
-file does not prove resource cleanup. This is an evidence improvement;
-it does not establish the underlying cause of the previous create EOF
-or claim that the phone failure is fixed.
+[ACTUAL231-SOURCE-MANIFEST.json](rebuild-inputs/ACTUAL231-SOURCE-MANIFEST.json)
+records the exact complete source boundary.
+[EXTERNAL-INPUTS231.json](rebuild-inputs/EXTERNAL-INPUTS231.json) retains
+the same exclusion pins.
+[ACTUAL231-BUILD-SUMMARY.json](provenance/ACTUAL231-BUILD-SUMMARY.json)
+records the original complete build.
+[HOST231-QUALIFICATION-SUMMARY.json](provenance/HOST231-QUALIFICATION-SUMMARY.json)
+records the normal candidate compilation's eight matching class members,
+1,710 unchanged baseline classes, the unchanged 51 previously qualified
+members, and preservation of all 55 declared runtime payload members.
+No historical suite is relabeled as a newly executed 231 test.
 
-[The source manifest](SOURCE-MANIFEST.json) records the exact projection,
-exclusion pins and public delivery identities.
-[ACTUAL230-BUILD-SUMMARY.json](provenance/ACTUAL230-BUILD-SUMMARY.json)
-records the original complete build, and
-[HOST230-QUALIFICATION-SUMMARY.json](provenance/HOST230-QUALIFICATION-SUMMARY.json)
-records the narrowly checked relationship to prior qualified class
-families. Private test inputs are not included or relabeled as publicly
-reproduced tests.
-
-## Device progress and remaining failures
+## Historical 229/230 device checkpoint
 
 [RELEASE230-STATUS-SUMMARY.json](provenance/RELEASE230-STATUS-SUMMARY.json)
-contains a restricted checkpoint summary and hashes of retained original
+contains the historical checkpoint summary and hashes of retained original
 evidence. It omits device IDs, private paths, process/file metadata, raw
 screenshots and model contents.
 
@@ -84,12 +92,13 @@ calculator answer inside the App, or all-app background compatibility.
 
 ## Build the public projection
 
-Use [tools/build_public230.py](tools/build_public230.py) with the declared
-external inputs in [PUBLIC-BUILD.md](PUBLIC-BUILD.md). It recompiles all
-379 Java files and generates the primary DEX. All 1,712 class members and
-the primary DEX match actual 230 byte for byte. All 68 APK member names
-and member contents match actual 230 except the build-identity asset,
-which records this public projection and its builder truthfully.
+Use [tools/build_public231.py](tools/build_public231.py) with the declared
+external inputs in [PUBLIC-BUILD.md](PUBLIC-BUILD.md). The successful
+public build recompiles all 380 Java files and generates the primary
+DEX. All 1,716 class members and the primary DEX match actual 231 byte
+for byte. All 68 APK member names and member contents match actual 231
+except the build-identity asset, which truthfully records this public
+projection and its builder.
 
 The configuration remains diagnostic: aapt2 --debug-mode, compile SDK 36,
 target SDK 35 and minimum SDK 30. The current entrypoint has no release
@@ -97,16 +106,16 @@ mode or signing option. Historical versioned builders and qualification
 documents remain records of their original inputs.
 
 The public build runs no private fixture suite, native recompilation,
-signing, installation, model inference or phone operation. The separately
-signed 230 APK and the public unsigned APK are distinct artifacts.
+signing, installation, model inference or phone operation. Its unsigned
+output and the separately signed actual 231 package are distinct artifacts.
 
 ## Runtime and background scope
 
 The Android package has no INTERNET permission. Models and projectors are
 separate assets; the existing small OCR assets are part of the pinned
-runtime. [BUILD230-DEPENDENCIES.json](rebuild-inputs/BUILD230-DEPENDENCIES.json)
+runtime. [BUILD231-DEPENDENCIES.json](rebuild-inputs/BUILD231-DEPENDENCIES.json)
 locks five tool entry files, eight compiler JARs and 55 runtime entries,
-including the same 44 native libraries and dependency DEX as 229.
+including the same 44 native libraries and dependency DEX as actual 230.
 
 Scoped background operation still requires current user, package, task,
 window, owned-display and lifecycle checks. Display isolation does not

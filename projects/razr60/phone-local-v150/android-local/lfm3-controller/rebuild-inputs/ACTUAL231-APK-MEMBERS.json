@@ -1,0 +1,274 @@
+{
+  "AndroidManifest.xml": {
+    "bytes": 8316,
+    "sha256": "1a0413f6bd1560b7754e49735c9660ab75fe77195cce45510ac5d03ed4ca648d"
+  },
+  "assets/hepta-build-identity.json": {
+    "bytes": 204131,
+    "sha256": "93354c78a927ccfa72c8feca136608362e99dc72e0b80259153a7150bff27ab3"
+  },
+  "assets/hepta-ppocr6-tiny/det/inference.onnx": {
+    "bytes": 1780590,
+    "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+  },
+  "assets/hepta-ppocr6-tiny/rec/inference.onnx": {
+    "bytes": 4462639,
+    "sha256": "9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6"
+  },
+  "assets/hepta-ppocr6-tiny/rec/inference.yml": {
+    "bytes": 55571,
+    "sha256": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+  },
+  "assets/mobi048-notices/Android-App/LICENSE": {
+    "bytes": 2994,
+    "sha256": "95d211f72b22bc863a4ba348754dc595da30686620d126732f4551ad3ec964c9"
+  },
+  "assets/mobi048-notices/LICENSE": {
+    "bytes": 13859,
+    "sha256": "59b4207ba036df7992e6a7f9e9aeae54a7b1310c9397feb778fc02c01aaca7e8"
+  },
+  "assets/mobi048-notices/THIRD_PARTY_NOTICES.md": {
+    "bytes": 3125,
+    "sha256": "d59702cca5b714b2143a35d64c6904e5261595355364e7865e01bd55d2505959"
+  },
+  "assets/mobi048-notices/licenses/LICENSE-curl": {
+    "bytes": 1053,
+    "sha256": "55467d323c2e3de4eb87ab345799b25e6f0967a8cfae0b70f36c2a42c0cfc931"
+  },
+  "assets/mobi048-notices/licenses/LICENSE-httplib": {
+    "bytes": 1074,
+    "sha256": "f8c53951438545b8ed61176d9071bd1039e81502f9ec9590b85ccd5c71a08473"
+  },
+  "assets/mobi048-notices/licenses/LICENSE-jsonhpp": {
+    "bytes": 1075,
+    "sha256": "c0d068392ea65358b798b8c165103560f06e9e3b38c4ab4e2d8810a7b931af86"
+  },
+  "assets/mobi048-notices/licenses/LICENSE-linenoise": {
+    "bytes": 1472,
+    "sha256": "211358a422262efacbd4618154d97ab2e28aea15265aaebf1d58ffb3a775b1af"
+  },
+  "assets/mobi048-notices/licenses/LICENSE-llamacpp": {
+    "bytes": 1078,
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  "classes.dex": {
+    "bytes": 5635600,
+    "sha256": "5f004591c70a6a13d7394fe1f3e8e0c68bbed05c68af126d43da7e827e0caa9f"
+  },
+  "classes2.dex": {
+    "bytes": 2743172,
+    "sha256": "25ae31e8123117bbf7aa061be4ea0cb4319dd8349da9599d18a2a14605924b48"
+  },
+  "kotlin/annotation/annotation.kotlin_builtins": {
+    "bytes": 865,
+    "sha256": "f6bf68d4798ece5071900772a4a87150314aed3788e042d9e30ab60a0857b211"
+  },
+  "kotlin/collections/collections.kotlin_builtins": {
+    "bytes": 3635,
+    "sha256": "91d6cd4138e850c100a2dec88a965453b0042bf7f6f51202fe4b1efba38e96c0"
+  },
+  "kotlin/coroutines/coroutines.kotlin_builtins": {
+    "bytes": 137,
+    "sha256": "98ab3a3c18fcb237528dd63fa489815c583e1d6c13debd2a27ac6d74ccf8717b"
+  },
+  "kotlin/internal/internal.kotlin_builtins": {
+    "bytes": 583,
+    "sha256": "7489c6bcec13d048a4ce9d9f3bafa1a11bfa08021bfa0e07166978d0bc5e450a"
+  },
+  "kotlin/kotlin.kotlin_builtins": {
+    "bytes": 18653,
+    "sha256": "d03111a486daaa503eb6c17aa6770daf744a9b668f54a75b419d1de3deb868a0"
+  },
+  "kotlin/ranges/ranges.kotlin_builtins": {
+    "bytes": 3349,
+    "sha256": "ecf5a840ebf529fd9d1fa8216febc191b8559412a1068554266f64bc3b6f8428"
+  },
+  "kotlin/reflect/reflect.kotlin_builtins": {
+    "bytes": 2370,
+    "sha256": "b549fbaa2455d8bd417f44e3df1af2ff6802693a5aa0bb6a740848467b53b69a"
+  },
+  "lib/arm64-v8a/libMNN.so": {
+    "bytes": 6408488,
+    "sha256": "5019009bfc9b209afeb89d23db0f1c52985cc1111e3364a448f7c7ed7a4c457d"
+  },
+  "lib/arm64-v8a/libc++_shared.so": {
+    "bytes": 9236352,
+    "sha256": "77a34d3f03b17709f3f6473f37cb7795314e51fa3e5e652b5c37d53cfd05c754"
+  },
+  "lib/arm64-v8a/libgeniex.so": {
+    "bytes": 5191872,
+    "sha256": "5f0f73a3f3e48a36dd0f8e77754121dfd74d68f13a7fa82ce59b55ff78c33b8c"
+  },
+  "lib/arm64-v8a/libgeniex_plugin_llama_cpp.so": {
+    "bytes": 367776,
+    "sha256": "ff120065363d4166b826dcb21343adf0351ac30298b342d8527fecd114413e43"
+  },
+  "lib/arm64-v8a/libggml-base.so": {
+    "bytes": 1064976,
+    "sha256": "4c13ee2d24b9783c95946944681976b6e0f074af16ff8276d26e90e33f1ff0ff"
+  },
+  "lib/arm64-v8a/libggml-cpu.so": {
+    "bytes": 898688,
+    "sha256": "b4dcf0ef76f5cf7f9b912e0abb8de3538dbfa59bf04e6078d9d6c822ed137ead"
+  },
+  "lib/arm64-v8a/libggml-hexagon.so": {
+    "bytes": 1177864,
+    "sha256": "fecd2378fe3cfb27c72fb0a87befe2233d3fb338623ec87d2fb664e76aba9c25"
+  },
+  "lib/arm64-v8a/libggml-htp-v79.so": {
+    "bytes": 1856564,
+    "sha256": "6e833345dc8f7d324b1544dabb960b1d187b8ca0961e0d1a1fe31b61b25ee350"
+  },
+  "lib/arm64-v8a/libggml-opencl.so": {
+    "bytes": 4829432,
+    "sha256": "28dd8cf3a83b1deade63734140dcbb76821dfa8f0240bc03e610bae1d60b7a8e"
+  },
+  "lib/arm64-v8a/libggml.so": {
+    "bytes": 30480,
+    "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47"
+  },
+  "lib/arm64-v8a/libhepta_local_runner.so": {
+    "bytes": 83024,
+    "sha256": "438c629ed630106b59368f45513cf51436c742c8ca27447af5564ded54e1621b"
+  },
+  "lib/arm64-v8a/libhepta_local_vlm_runner.so": {
+    "bytes": 247952,
+    "sha256": "a4376a7b6a92465a5df9951596ca89498f41e61a9d4f3062fac9167aa4f1a3ea"
+  },
+  "lib/arm64-v8a/libhepta_mobi047_runner.so": {
+    "bytes": 1243472,
+    "sha256": "deda9bfde8c17fc002f9b0b4b4174dd89d66bde8e8dfee1772faa38ec8ca922b"
+  },
+  "lib/arm64-v8a/libhepta_mobimind_runner.so": {
+    "bytes": 2186768,
+    "sha256": "b3899c03f88070e0042132dc9f17d81437d2b018c3406598f97939fc52ff9020"
+  },
+  "lib/arm64-v8a/libhepta_model_import.so": {
+    "bytes": 7576,
+    "sha256": "56aa0a9b2d993c37e84aae9586369efaf2830d678f6e15bad3fcfe8a51d82908"
+  },
+  "lib/arm64-v8a/libhepta_ui_venus_runner.so": {
+    "bytes": 59200,
+    "sha256": "cbb0ab2776c38476291e125fe855b495c500246dd82072ca8e6283e03d03f189"
+  },
+  "lib/arm64-v8a/libllama-common.so": {
+    "bytes": 4347192,
+    "sha256": "d30c9ba96dac79cd8f21537215314452e07058a438b4dcce0366ded103d8a512"
+  },
+  "lib/arm64-v8a/libllama.so": {
+    "bytes": 4452696,
+    "sha256": "5a023502fa2d897a52e8eac74aadb587320480ad91efb02abc4acdd0d289e7a0"
+  },
+  "lib/arm64-v8a/libm047-base.so": {
+    "bytes": 1170640,
+    "sha256": "1073917a4316c197082ff337801e9fdc12248ef3439ef9b321d9afff9173b602"
+  },
+  "lib/arm64-v8a/libm047-cpu.so": {
+    "bytes": 1456504,
+    "sha256": "13e5793be8d7f80f17bbdd082542a8120e69c11508556483d70c90212159c184"
+  },
+  "lib/arm64-v8a/libm047-hexagon.so": {
+    "bytes": 1145440,
+    "sha256": "12ad4307f8e5c9c1a18f24211512bd4d76307158ba4b5fcfda27d8fc4d06e402"
+  },
+  "lib/arm64-v8a/libm047-htp-v79.so": {
+    "bytes": 1003560,
+    "sha256": "d3c8ca11f3ad901d68135b857fe70ba2f7e1edd2d3b863e027c1f2ebda6f32dd"
+  },
+  "lib/arm64-v8a/libm047.so": {
+    "bytes": 59096,
+    "sha256": "c6949c1c16b9eb6b6bbd054f9ca3800e792588489339498cd6634ef141143d9e"
+  },
+  "lib/arm64-v8a/libm047a-common.so": {
+    "bytes": 3669992,
+    "sha256": "02d7bc2e3d170211737a8d639c5452cd2bbcb179cb7d77313b6bc1059a723ab0"
+  },
+  "lib/arm64-v8a/libm047a.so": {
+    "bytes": 3081496,
+    "sha256": "e7e40e4297a77d35df3e028c600244222e2239339546e70aa0672ac41c97e6de"
+  },
+  "lib/arm64-v8a/libm048-base.so": {
+    "bytes": 1170640,
+    "sha256": "1fbfb62c8102f2300af28b08b80bdbd0f131d67976b04d46ba5e70448d05de85"
+  },
+  "lib/arm64-v8a/libm048-cpu.so": {
+    "bytes": 1456504,
+    "sha256": "98623bdcc279b7c7779426bfb7584858cab18bae12251586a2bf540839480615"
+  },
+  "lib/arm64-v8a/libm048-hexagon.so": {
+    "bytes": 1145440,
+    "sha256": "28ea1340b0083005649f0cc16f50132d52f0d5d6cd072e8730bf2327ce5d7f38"
+  },
+  "lib/arm64-v8a/libm048-htp-v79.so": {
+    "bytes": 1003560,
+    "sha256": "b38dbb013dc58d7b9869c33c02941b6dbc478c1004337b82eaa15ba101d02214"
+  },
+  "lib/arm64-v8a/libm048.so": {
+    "bytes": 59096,
+    "sha256": "bea329b55ddae3ed017aadfd0846df767d016c1f14b43b3484621c32219490b3"
+  },
+  "lib/arm64-v8a/libm048a-common.so": {
+    "bytes": 3671288,
+    "sha256": "c549942a29bcd4ae90fc754287899452a25f36f192be9d516c600a98796469ff"
+  },
+  "lib/arm64-v8a/libm048a.so": {
+    "bytes": 3359496,
+    "sha256": "7349bc22d899811602a329533567f4dec8e235c0c20732cf1879861e34e73a73"
+  },
+  "lib/arm64-v8a/libm048infer.so": {
+    "bytes": 2215504,
+    "sha256": "d7cfbad9f0aba499568f6b23688edfb8c59af8b200e658269e560539b8af6802"
+  },
+  "lib/arm64-v8a/libm04o.so": {
+    "bytes": 1235528,
+    "sha256": "9981750b47c0e5a89294b3497f65a266e059c327d6bb22723db122e10cbce2bd"
+  },
+  "lib/arm64-v8a/libm04t.so": {
+    "bytes": 966000,
+    "sha256": "87f0f3f2282bff33c521b3252522d9f698e5ea5251573eff94f5cb298ec11680"
+  },
+  "lib/arm64-v8a/libm08o.so": {
+    "bytes": 1235528,
+    "sha256": "4a24d5bfc1de9ad1495dd0d85c8d1dbedba58b99da1a1313d8bee6c9545772e6"
+  },
+  "lib/arm64-v8a/libm08t.so": {
+    "bytes": 966000,
+    "sha256": "d261bc36caa565e615d76cd2b2198bb83b648702d179e70dd463e1139126d44d"
+  },
+  "lib/arm64-v8a/libm47.so": {
+    "bytes": 961440,
+    "sha256": "4d8dad03b065b4470ab83c7b62e24f0995523b9ca2fbc98e8b0bc4be9773537b"
+  },
+  "lib/arm64-v8a/libm48.so": {
+    "bytes": 961440,
+    "sha256": "33bf262606a7f9d3366c07a18bbea1c2520d358b9d49605728076768e7d95122"
+  },
+  "lib/arm64-v8a/libmtmd.so": {
+    "bytes": 2080200,
+    "sha256": "a9fb2999e0c44ec30c404de18ceea4f371021795db472788560c6d694f3a6cee"
+  },
+  "lib/arm64-v8a/libomp.so": {
+    "bytes": 1234864,
+    "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"
+  },
+  "lib/arm64-v8a/libonnxruntime.so": {
+    "bytes": 17908496,
+    "sha256": "11ef853b751532dc827bd7799f557f9495e2ee7523b9b355753fc0344576bd5e"
+  },
+  "lib/arm64-v8a/libonnxruntime4j_jni.so": {
+    "bytes": 100632,
+    "sha256": "f657216254a2f88fcbd89c5e73a2f7ae5a8145d092f8700951aedba8e4a60ef2"
+  },
+  "lib/arm64-v8a/libopencv_java4.so": {
+    "bytes": 6448864,
+    "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
+  },
+  "res/xml/hepta_accessibility_service.xml": {
+    "bytes": 648,
+    "sha256": "9ea231b98439f65a35cdc9077383840fef3c233ca08c82b4c98353aedd858857"
+  },
+  "resources.arsc": {
+    "bytes": 1008,
+    "sha256": "8c9835ee21b319889e39df6146f88147815bda68b1f88d3c1b44f29db5b402f8"
+  }
+}
