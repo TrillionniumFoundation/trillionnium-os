@@ -20,6 +20,7 @@ from tools.g1_pr_aggregate_model import REQUIREMENTS
 from tools.g1_pr_aggregate_workflow import _verify_workflow
 from tools.tests.g1_pr_aggregate_fixture_base import (
     AGG,
+    NOW,
     AggregateFixtureBase,
     FakeApi,
 )
@@ -160,16 +161,20 @@ class SourceAggregateFixture(AggregateFixtureBase):
         return FakeApi._response(value, path)
 
     def verify(self) -> dict[str, object]:
-        return AGG._verify(
-            repository=self.repo,
-            pr_number=self.pr_number,
-            base_commit=self.base_commit,
-            head_commit=self.head_commit,
-            repo_root=self.repo_root,
-            api=FakeApi(self.values, self.blobs),
-            timeout_seconds=0,
-            poll_seconds=0,
-        )
+        # Artifact timestamps belong to this fixed fixture, not the test host's
+        # wall clock. Keep the production retention check active at that time.
+        with mock.patch.object(AGG, "datetime", wraps=AGG.datetime) as clock:
+            clock.now.return_value = NOW
+            return AGG._verify(
+                repository=self.repo,
+                pr_number=self.pr_number,
+                base_commit=self.base_commit,
+                head_commit=self.head_commit,
+                repo_root=self.repo_root,
+                api=FakeApi(self.values, self.blobs),
+                timeout_seconds=0,
+                poll_seconds=0,
+            )
 
 
 class SourceGateBoundaryTest(SourceAggregateFixture):
@@ -333,6 +338,15 @@ class SourceGateBoundaryTest(SourceAggregateFixture):
         payload["artifacts"][0]["expired"] = True
         self.values[self.artifacts_path] = payload
         with self.assertRaisesRegex(COMMON.AggregateError, "is expired"):
+            self.verify()
+
+    def test_retention_elapsed_at_fixture_clock_fails(self) -> None:
+        payload = deepcopy(self.values[self.artifacts_path])
+        payload["artifacts"][0]["expires_at"] = NOW.isoformat().replace(
+            "+00:00", "Z"
+        )
+        self.values[self.artifacts_path] = payload
+        with self.assertRaisesRegex(COMMON.AggregateError, "retention has expired"):
             self.verify()
 
     def test_third_artifact_fails_closed(self) -> None:
