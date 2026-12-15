@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.mobi248.android-review-inputs.v1",
+  "sources": [
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/active_owned_scope228.py",
+      "bytes": 17038,
+      "sha256": "a48bbc9fb20605dd5b4645028b602434252f1d8791c56519eb7903a8cb735701"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business247.py",
+      "bytes": 7063,
+      "sha256": "d7faa4a6daf150ae40f056b8561abed750ac9163a51b41fdfd646b8e394ef048"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business247_binding.py",
+      "bytes": 12430,
+      "sha256": "9b3789ce87cac0c875c1bffa95f8ee0ac7c516f891a19d62ba53484c404cc768"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business247_entry.py",
+      "bytes": 4307,
+      "sha256": "0a54ac98634d1db65df8df85bd51dd9e6f182abc217aa6fbaa5f013944ed1cc5"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business_cases228.py",
+      "bytes": 4400,
+      "sha256": "8aef92622d0d6bf284aa5e1d09be43579c2ca5948576e0671e06c4cebf119c06"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business_evidence228.py",
+      "bytes": 58847,
+      "sha256": "901facf5b163bf92f054ff405c1bd1673c3953fc2c54cbd74471e87b590928fe"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/calculator228_contract.py",
+      "bytes": 20441,
+      "sha256": "4ff66d816b5092aed8ff6cfbba337c7fe440d4c0205114f16821a9e5b6e3a6ae"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/controller247_contract.py",
+      "bytes": 28655,
+      "sha256": "21589a601165855805312e071313abeb908842d75608f0c95eaa3da4bc92cf94"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/ctrip247_consumer.py",
+      "bytes": 4222,
+      "sha256": "49e1c1bc11b45523f6c0a40c9071991b8fbbf2431c2dc11e3106c631bc06511a"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/ctrip_general228_contract.py",
+      "bytes": 31592,
+      "sha256": "269f120de046ee167f998f56afeeef7479d8971e485dee0fbb3ff88f9c7f96e9"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/general_monitor247.py",
+      "bytes": 69703,
+      "sha256": "90010e7a1783261cee53ad5cc70257f573648c1c4519390ecb1999d9026eee30"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/generic_contract216.py",
+      "bytes": 22399,
+      "sha256": "cace64879618577a71b37af0ab546f6a7c1d0a1db23143ccbeab6fc156814979"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/mobi047_evidence248.py",
+      "bytes": 53351,
+      "sha256": "e4a5fd9d30e2001e84628051b79045e55d5687fb9f74383c96c7197b3823bf31"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/monitor_scope228.py",
+      "bytes": 23546,
+      "sha256": "6787dabaf694bca3d9905e9e0209107f373318ba809cfb4af6ad73eb130a4302"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/notally_confirmation228.py",
+      "bytes": 27316,
+      "sha256": "50b8159c47f3aa455a6902081ed1dd8ff121d8e1d44c6cc45d54e578e0522900"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/notally_notes228_contract.py",
+      "bytes": 36801,
+      "sha256": "d4550dc7726eec8f0fa30666b4a0f2e3de119841c95e28a20e0c52a61f0fde69"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/routing228.py",
+      "bytes": 25434,
+      "sha256": "c6e4f119973e53b1c1bb2f80fea57af53aef20891f6dcead4047aa45e542d34b"
+    }
+  ],
+  "scope": "Frozen after publicationFailed unknown handling and exact Chinese Calculator hint/scrollable/checkable checks. Offline consumer testing only."
+}
