@@ -206,6 +206,56 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
         return new PublicOwnGroupTaskFence.Census(out);
     }
 
+
+    /** One new Binder response, with independent location and strict identity
+     * projections. The raw response never leaves this lexical, same-thread read.
+     * Neither a later sample nor a mutation may borrow this object's contents. */
+    static final class PublicTaskRead implements AutoCloseable {
+        private Object raw;
+        private final PublicOwnGroupTaskFence.Census locations;
+        final long started;
+        private final Thread owner=Thread.currentThread();
+        private final LongSupplier source,clock;
+        private long until;
+        private boolean projected,closed;
+        private PublicTaskRead(Object raw,long started,long originalDeadline,
+                LongSupplier source,LongSupplier clock)throws Exception{
+            if(source==null||clock==null||started<0||originalDeadline<=started)
+                throw new IOException("PUBLIC_TASK_READ_BINDING");
+            this.raw=raw;this.started=started;this.until=originalDeadline;this.source=source;this.clock=clock;
+            requireCurrent();locations=publicTaskLocationRows(raw);requireCurrent();
+        }
+        private void requireCurrent()throws IOException{
+            if(closed||Thread.currentThread()!=owner)throw new IOException("PUBLIC_TASK_READ_RETIRED");
+            until=Math.min(until,source.getAsLong());
+            long now=clock.getAsLong();
+            if(now<started||now>=until)throw new IOException("PROFILE_FOREGROUND_READ_DEADLINE");
+        }
+        long deadline(){
+            if(closed||Thread.currentThread()!=owner)throw new IllegalStateException("PUBLIC_TASK_READ_RETIRED");
+            until=Math.min(until,source.getAsLong());return until;
+        }
+        PublicOwnGroupTaskFence.Census locations()throws Exception{requireCurrent();return locations;}
+        ProfileTaskPolicy.Snapshot snapshot()throws Exception{
+            requireCurrent();
+            if(projected)throw new IOException("PUBLIC_TASK_READ_ALREADY_PROJECTED");
+            projected=true;Object same=raw;raw=null;
+            ProfileTaskPolicy.Snapshot value=profileSnapshotRows(same);
+            requireCurrent();return value;
+        }
+        @Override public void close(){
+            if(closed||Thread.currentThread()!=owner)throw new IllegalStateException("PUBLIC_TASK_READ_RETIRED");
+            closed=true;raw=null;
+        }
+    }
+    static PublicTaskRead publicTaskRead(Object activityTasks,LongSupplier deadline)throws Exception{
+        if(deadline==null)throw new IOException("PUBLIC_TASK_READ_BINDING");
+        long began=SystemClock.elapsedRealtime(),until=deadline.getAsLong();
+        if(began<0||began>=until)throw new IOException("PROFILE_FOREGROUND_READ_DEADLINE");
+        Object raw=Class.forName("android.app.IActivityTaskManager").getMethod("getAllRootTaskInfos").invoke(activityTasks);
+        return new PublicTaskRead(raw,began,until,deadline,SystemClock::elapsedRealtime);
+    }
+
     /** Read-only Notes census: complete global child arrays and real TaskInfo fields
      * from this same ATM response. Existing organizer roots()/children()/rows()
      * contracts, including null refusal, are unchanged. */

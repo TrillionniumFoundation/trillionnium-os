@@ -77,8 +77,22 @@ final class BoundedFrameworkDump {
         Deadline budget=new Deadline(originalDeadline,deadline);
         if(budget.remaining()<=0)return Result.timeout(budget.until);
         Writer worker=new Writer(binder,command,name);
-        retire(ACTIVE.get());
-        if(!ACTIVE.compareAndSet(null,worker))return Result.failed(new IOException("framework dump read already active"),budget.until);
+        boolean contended=false;
+        while(true){
+            // Publication may precede Thread.start. Only retire() can establish
+            // that the prior caller and its actual writer have both finished.
+            retire(ACTIVE.get());
+            if(budget.remaining()<=0)return contended
+                    ?Result.failed(new IOException("FRAMEWORK_DUMP_SLOT_DEADLINE"),budget.until)
+                    :Result.timeout(budget.until);
+            if(ACTIVE.compareAndSet(null,worker))break;
+            contended=true;
+            long left=budget.remaining();
+            if(left<=0)return Result.failed(new IOException("FRAMEWORK_DUMP_SLOT_DEADLINE"),budget.until);
+            // Wait within this caller's original, shrink-only deadline. Never
+            // cancel, close, replace or borrow a still-owned writer's result.
+            Thread.sleep(Math.min(left,RECHECK_MS));
+        }
         ParcelFileDescriptor input=null;boolean started=false;Result result;
         try{
             ParcelFileDescriptor[] pipe=ParcelFileDescriptor.createPipe();input=pipe[0];worker.output=pipe[1];

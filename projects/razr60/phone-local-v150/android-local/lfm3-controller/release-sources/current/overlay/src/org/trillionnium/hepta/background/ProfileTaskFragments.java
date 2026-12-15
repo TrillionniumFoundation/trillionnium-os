@@ -19,21 +19,49 @@ final class ProfileTaskFragments {
     private static final int MAX=2*1024*1024;
     private static final String END="\nActivityTaskSupervisor state:\n";
     private static final Pattern RECENT=Pattern.compile("TaskFragment\\{([0-9a-f]+) mode=(fullscreen)\\}");
+    // Immutable regex programs only. Every call still creates its own Matcher and
+    // performs the complete fresh raw parse; no read, target, or deadline is cached.
+    private static final Pattern VISIBLE=Pattern.compile("(?:^| )visible=(true|false)(?= |$)",Pattern.MULTILINE);
+    private static final Pattern VISIBLE_REQUESTED=Pattern.compile("(?:^| )visibleRequested=(true|false)(?= |$)",Pattern.MULTILINE);
+    private static final Pattern PAUSED_REFERENCE=Pattern.compile("^ +mLastPausedActivity: ActivityRecord\\{[0-9a-f]+ u([0-9]+) ([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+) t-1 f\\}\\}$",Pattern.MULTILINE);
+    private static final Pattern ROOT_PROCESS=Pattern.compile("^    mRootProcess=ProcessRecord\\{[0-9a-f]+ ([0-9]+):([^/ ]+)/([^ }\\r\\n]+)\\}$",Pattern.MULTILINE);
+    private static final Pattern DISPLAY_LINE=Pattern.compile("^Display #([0-9]+) \\(activities from top to bottom\\):$",Pattern.MULTILINE);
+    private static final Pattern FRAGMENT_HEADER=Pattern.compile("^( +)\\* TaskFragment\\{([0-9a-f]+) mode=(fullscreen) organizerUid=([0-9]+) organizerProc=([A-Za-z0-9_.$]+(?::[A-Za-z0-9_.$]+)?)\\}$",Pattern.MULTILINE);
+    private static final Pattern TASK_HEADER=Pattern.compile("^( +)\\* Task\\{([0-9a-f]+) #([0-9]+) ([^{}\\r\\n]+)\\}$",Pattern.MULTILINE);
+    private static final Pattern TASK_USER=Pattern.compile("(?:^| )U=([0-9]+)(?= |$)",Pattern.MULTILINE);
+    private static final Pattern TASK_MODE=Pattern.compile("(?:^| )mode=([^ ]+)(?= |$)",Pattern.MULTILINE);
+    private static final Pattern TASK_SIZE=Pattern.compile("(?:^| )sz=([0-9]+)(?= |$)",Pattern.MULTILINE);
+    private static final Pattern ACTIVITY_HEADER=Pattern.compile("^( +)\\* Hist +#([0-9]+): ActivityRecord\\{([0-9a-f]+) u([0-9]+) ([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+) t([0-9]+)(?: f\\})?(?: isExiting)?\\}$",Pattern.MULTILINE);
+    private static final Pattern AFFINITY=Pattern.compile("(?:^| )A=([^ ]+)");
+    private static final Pattern COMPACT_UID=Pattern.compile("u(0|[1-9][0-9]*)a(0|[1-9][0-9]*)");
+    private static final Pattern NEXT_ROOT=Pattern.compile("(?m)^(?:Display #[0-9]+ \\(activities from top to bottom\\):| {1,2}\\* Task\\{)");
+    private static final Pattern HIDDEN_UID=Pattern.compile("(?:^| )A=([0-9]+):[A-Za-z0-9_.$]+(?= |\\})");
+    private static final Pattern INCOMPLETE_DUMP=Pattern.compile("dump timed out|permission denial|exception while dumping|output truncated",Pattern.CASE_INSENSITIVE);
+    private static final Pattern ANY_FRAGMENT=Pattern.compile("(?m)^\\s*\\* TaskFragment");
+    private static final Pattern NUMERIC_UID=Pattern.compile("0|[1-9][0-9]*");
+    private static final Pattern TOKEN=Pattern.compile("[0-9a-f]{1,32}");
+    private static final Pattern FRAGMENT_LINE=Pattern.compile("\\s*\\* TaskFragment.*");
+    private static final Pattern TASK_LINE=Pattern.compile("\\s*\\* Task.*");
+    private static final Pattern ACTIVITY_LINE=Pattern.compile("\\s*\\* Hist\\b.*");
+    private static final Pattern CONTAINER_LINE=Pattern.compile("\\s*\\* .*");
     private ProfileTaskFragments(){}
     private static void need(boolean value,String code){if(!value)throw new IllegalArgumentException(code);}
     private static int n(String value){try{return Integer.parseInt(value);}catch(NumberFormatException e){throw new IllegalArgumentException("FRAGMENT_INTEGER",e);}}
     private static Matcher one(String regex,String text,String code){
-        Matcher scan=Pattern.compile(regex,Pattern.MULTILINE).matcher(text);
+        return one(Pattern.compile(regex,Pattern.MULTILINE),text,code);
+    }
+    private static Matcher one(Pattern regex,String text,String code){
+        Matcher scan=regex.matcher(text);
         need(scan.find(),code);int begin=scan.start(),end=scan.end();need(!scan.find(),code);
         scan.reset();need(scan.find()&&scan.start()==begin&&scan.end()==end,code);return scan;
     }
-    private static String optional(String regex,String text){
-        Matcher scan=Pattern.compile(regex).matcher(text);if(!scan.find())return "";
+    private static String optional(Pattern regex,String text){
+        Matcher scan=regex.matcher(text);if(!scan.find())return "";
         String value=scan.group(1);need(!scan.find(),"FRAGMENT_DUPLICATE_FIELD");return value;
     }
     private static int uid(String value){
-        if(value.matches("0|[1-9][0-9]*"))return n(value);
-        Matcher m=Pattern.compile("u(0|[1-9][0-9]*)a(0|[1-9][0-9]*)").matcher(value);
+        if(NUMERIC_UID.matcher(value).matches())return n(value);
+        Matcher m=COMPACT_UID.matcher(value);
         need(m.matches(),"FRAGMENT_PROCESS_UID");long result=100000L*n(m.group(1))+10000L+n(m.group(2));
         need(n(m.group(2))<80000&&result<=Integer.MAX_VALUE,"FRAGMENT_PROCESS_UID");return (int)result;
     }
@@ -93,8 +121,8 @@ final class ProfileTaskFragments {
             packageName=task.fragments.get(0).packageName;
             need(task.parent==-1&&task.level==2&&task.children.isEmpty()&&task.direct.isEmpty()
                     &&task.size==task.fragments.size(),"RETIRED_FRAGMENT_ROOT_SHAPE");
-            need("false".equals(one("(?:^| )visible=(true|false)(?= |$)",header,"RETIRED_FRAGMENT_VISIBLE").group(1))
-                    &&"false".equals(one("(?:^| )visibleRequested=(true|false)(?= |$)",header,"RETIRED_FRAGMENT_VISIBLE_REQUESTED").group(1)),
+            need("false".equals(one(VISIBLE,header,"RETIRED_FRAGMENT_VISIBLE").group(1))
+                    &&"false".equals(one(VISIBLE_REQUESTED,header,"RETIRED_FRAGMENT_VISIBLE_REQUESTED").group(1)),
                     "RETIRED_FRAGMENT_VISIBLE");
             List<String> heads=new ArrayList<String>(),tokens=new ArrayList<String>();
             for(Fragment fragment:task.fragments){
@@ -106,11 +134,11 @@ final class ProfileTaskFragments {
             int hierarchyEnd=raw.indexOf(END);need(hierarchyEnd>0,"RETIRED_FRAGMENT_RAW_BOUNDARY");
             Matcher headerLine=one("^"+Pattern.quote(header)+"$",raw.substring(0,hierarchyEnd),"RETIRED_FRAGMENT_RAW_HEADER");
             int at=headerLine.start(),end=hierarchyEnd;
-            Matcher next=Pattern.compile("(?m)^(?:Display #[0-9]+ \\(activities from top to bottom\\):| {1,2}\\* Task\\{)").matcher(raw);
+            Matcher next=NEXT_ROOT.matcher(raw);
             if(next.find(at+header.length()+1))end=Math.min(end,next.start());
             rawBlock=raw.substring(at,end);
             for(String line:rawBlock.split("\n"))if(line.contains("ActivityRecord{")){
-                Matcher paused=one("^ +mLastPausedActivity: ActivityRecord\\{[0-9a-f]+ u([0-9]+) ([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+) t-1 f\\}\\}$",line,
+                Matcher paused=one(PAUSED_REFERENCE,line,
                         "RETIRED_FRAGMENT_UNRESOLVED_ACTIVITY_REFERENCE");
                 need(n(paused.group(1))==user&&paused.group(2).split("/",2)[0].equals(packageName),
                         "RETIRED_FRAGMENT_PAUSED_IDENTITY");
@@ -261,7 +289,7 @@ final class ProfileTaskFragments {
         // Hidden profile labels still require an independent current ATM read,
         // even after their complete Recent bodies leave the visible history.
         for(Map.Entry<Integer,String> h:census.hiddenLabels.entrySet())if(!census.records.containsKey(h.getKey())){
-            Matcher m=Pattern.compile("(?:^| )A=([0-9]+):[A-Za-z0-9_.$]+(?= |})").matcher(h.getValue());
+            Matcher m=HIDDEN_UID.matcher(h.getValue());
             if(m.find()){
                 int fullUid=n(m.group(1));need(!m.find(),"FRAGMENT_HIDDEN_UID_AMBIGUOUS");
                 if(fullUid/100000==10&&fullUid%100000>=10000&&fullUid%100000<90000)return true;
@@ -304,7 +332,7 @@ final class ProfileTaskFragments {
                 for(int j=fragment.observed.size()-1;j>=0;j--){
                     ObservedActivity observed=fragment.observed.get(j);activities.add(observed.value);
                     if(observed.root){
-                        Matcher process=one("^    mRootProcess=ProcessRecord\\{[0-9a-f]+ ([0-9]+):([^/ ]+)/([^ }\\r\\n]+)\\}$",row.rawBody,"FRAGMENT_RECENT_ROOT_PROCESS");
+                        Matcher process=one(ROOT_PROCESS,row.rawBody,"FRAGMENT_RECENT_ROOT_PROCESS");
                         need(n(process.group(1))==observed.pid&&process.group(2).equals(observed.process)&&uid(process.group(3))==row.uid,
                                 "FRAGMENT_RECENT_ROOT_PROCESS");
                     }
@@ -427,7 +455,7 @@ final class ProfileTaskFragments {
         need(ProfileTargetForeground.component(one(prefix+"mActivityComponent=([^\\r\\n]+)$",body,"FRAGMENT_ACTIVITY_COMPONENT").group(1))
                 .equals(current.value.component),"FRAGMENT_ACTIVITY_COMPONENT");
         Matcher root=one(prefix+"rootOfTask=(true|false) task=Task\\{([0-9a-f]+) #([0-9]+) ([^{}\\r\\n]+)\\}$",body,"FRAGMENT_ACTIVITY_PARENT");
-        need(root.group(2).equals(task.token)&&n(root.group(3))==task.id&&optional("(?:^| )A=([^ ]+)",root.group(4)).equals(task.affinity),"FRAGMENT_ACTIVITY_PARENT");
+        need(root.group(2).equals(task.token)&&n(root.group(3))==task.id&&optional(AFFINITY,root.group(4)).equals(task.affinity),"FRAGMENT_ACTIVITY_PARENT");
         need(one(prefix+"dataDir=([^\\r\\n]+)$",body,"FRAGMENT_ACTIVITY_DATA_DIRECTORY").group(1)
                 .equals("/data/user/"+task.user+"/"+fragment.packageName),"FRAGMENT_ACTIVITY_DATA_DIRECTORY");
         current.root="true".equals(root.group(1));fragment.observed.add(current);
@@ -441,28 +469,28 @@ final class ProfileTaskFragments {
         Map<String,String> owners=tokenOwners(census);
         for(int id:ids)need(id>0&&!census.tasks.containsKey(id),"RETIRED_DETACHED_ATM_ATTACHED");
         for(String token:tokens){
-            need(token!=null&&token.matches("[0-9a-f]{1,32}"),"RETIRED_DETACHED_ATM_TOKEN");
+            need(token!=null&&TOKEN.matcher(token).matches(),"RETIRED_DETACHED_ATM_TOKEN");
             for(String key:owners.keySet())need(!key.endsWith(":"+token),"RETIRED_DETACHED_ATM_TOKEN_REUSED");
         }
     }
     private static Census parse(String raw,boolean complete){
         need(raw!=null&&raw.getBytes(StandardCharsets.UTF_8).length<=MAX&&raw.indexOf('\0')<0
                 &&raw.startsWith("ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)\n")
-                &&!Pattern.compile("dump timed out|permission denial|exception while dumping|output truncated",Pattern.CASE_INSENSITIVE).matcher(raw).find(),"FRAGMENT_COMPLETE_DUMP");
+                &&!INCOMPLETE_DUMP.matcher(raw).find(),"FRAGMENT_COMPLETE_DUMP");
         int end=raw.indexOf(END);need(end>=0&&end==raw.lastIndexOf(END),"FRAGMENT_HIERARCHY_BOUNDARY");
         String hierarchy=raw.substring(0,end);Map<Integer,Task> tasks=new LinkedHashMap<Integer,Task>();
         Map<String,Fragment> fragments=new LinkedHashMap<String,Fragment>(),headers=new LinkedHashMap<String,Fragment>();
-        if(!complete&&!Pattern.compile("(?m)^\\s*\\* TaskFragment").matcher(hierarchy).find())return new Census(raw,headers,tasks);
+        if(!complete&&!ANY_FRAGMENT.matcher(hierarchy).find())return new Census(raw,headers,tasks);
         List<Container> stack=new ArrayList<Container>();Set<String> tokens=new HashSet<String>();Set<Integer> displays=new HashSet<Integer>();
         ObservedActivity current=null;int display=-1;
         for(String line:hierarchy.split("\n")){
             if(line.startsWith("Display #")){
-                finish(current);current=null;Matcher m=one("^Display #([0-9]+) \\(activities from top to bottom\\):$",line,"FRAGMENT_DISPLAY");
+                finish(current);current=null;Matcher m=one(DISPLAY_LINE,line,"FRAGMENT_DISPLAY");
                 display=n(m.group(1));need(displays.add(display),"FRAGMENT_DUPLICATE_DISPLAY");stack.clear();continue;
             }
-            if(line.matches("\\s*\\* TaskFragment.*")){
+            if(FRAGMENT_LINE.matcher(line).matches()){
                 finish(current);current=null;
-                Matcher m=one("^( +)\\* TaskFragment\\{([0-9a-f]+) mode=(fullscreen) organizerUid=([0-9]+) organizerProc=([A-Za-z0-9_.$]+(?::[A-Za-z0-9_.$]+)?)\\}$",line,"FRAGMENT_HEADER");
+                Matcher m=one(FRAGMENT_HEADER,line,"FRAGMENT_HEADER");
                 int level=m.group(1).length();while(!stack.isEmpty()&&stack.get(stack.size()-1).level>=level)stack.remove(stack.size()-1);
                 need(display>=0&&!stack.isEmpty()&&stack.get(stack.size()-1).fragment==null&&level==stack.get(stack.size()-1).level+2,"FRAGMENT_DIRECT_TASK_PARENT");
                 Task task=stack.get(stack.size()-1).task;int fullUid=n(m.group(4));String process=m.group(5),pkg=process.split(":",2)[0];
@@ -471,22 +499,22 @@ final class ProfileTaskFragments {
                 Fragment fragment=new Fragment(task,line,m.group(2),m.group(3),fullUid,process,level);
                 fragments.put(fragment.token,fragment);headers.put(line,fragment);task.fragments.add(fragment);stack.add(new Container(task,fragment,level));continue;
             }
-            if(line.matches("\\s*\\* Task.*")){
-                finish(current);current=null;Matcher m=one("^( +)\\* Task\\{([0-9a-f]+) #([0-9]+) ([^{}\\r\\n]+)\\}$",line,"FRAGMENT_TASK_HEADER");
+            if(TASK_LINE.matcher(line).matches()){
+                finish(current);current=null;Matcher m=one(TASK_HEADER,line,"FRAGMENT_TASK_HEADER");
                 int level=m.group(1).length();while(!stack.isEmpty()&&stack.get(stack.size()-1).level>=level)stack.remove(stack.size()-1);
                 need(display>=0&&(stack.isEmpty()||stack.get(stack.size()-1).fragment==null),"FRAGMENT_NESTED_TASK_UNSUPPORTED");
                 Task task=new Task();task.id=n(m.group(3));task.token=m.group(2);task.level=level;task.display=display;
-                task.header=line;String body=m.group(4);task.user=n(one("(?:^| )U=([0-9]+)(?= |$)",body,"FRAGMENT_TASK_USER").group(1));
-                task.affinity=optional("(?:^| )A=([^ ]+)",body);task.mode=one("(?:^| )mode=([^ ]+)(?= |$)",body,"FRAGMENT_TASK_MODE").group(1);
-                task.size=n(one("(?:^| )sz=([0-9]+)(?= |$)",body,"FRAGMENT_TASK_SIZE").group(1));
+                task.header=line;String body=m.group(4);task.user=n(one(TASK_USER,body,"FRAGMENT_TASK_USER").group(1));
+                task.affinity=optional(AFFINITY,body);task.mode=one(TASK_MODE,body,"FRAGMENT_TASK_MODE").group(1);
+                task.size=n(one(TASK_SIZE,body,"FRAGMENT_TASK_SIZE").group(1));
                 task.parent=stack.isEmpty()?-1:stack.get(stack.size()-1).task.id;
                 need(task.id>0&&tasks.size()<ProfileTaskPolicy.MAX_LEAVES&&!tasks.containsKey(task.id),"FRAGMENT_DUPLICATE_TASK");
                 if(task.parent!=-1)stack.get(stack.size()-1).task.children.add(task.id);
                 tasks.put(task.id,task);stack.add(new Container(task,null,level));continue;
             }
-            if(line.matches("\\s*\\* Hist\\b.*")){
+            if(ACTIVITY_LINE.matcher(line).matches()){
                 finish(current);current=null;
-                Matcher m=one("^( +)\\* Hist +#([0-9]+): ActivityRecord\\{([0-9a-f]+) u([0-9]+) ([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+) t([0-9]+)(?: f\\})?(?: isExiting)?\\}$",line,"FRAGMENT_ACTIVITY_HEADER");
+                Matcher m=one(ACTIVITY_HEADER,line,"FRAGMENT_ACTIVITY_HEADER");
                 int level=m.group(1).length();while(!stack.isEmpty()&&stack.get(stack.size()-1).level>=level)stack.remove(stack.size()-1);
                 need(!stack.isEmpty()&&level==stack.get(stack.size()-1).level+2,"FRAGMENT_ACTIVITY_CONTAINER");
                 Container container=stack.get(stack.size()-1);Task task=container.task;
@@ -496,7 +524,7 @@ final class ProfileTaskFragments {
                 else need(activity.component.split("/",2)[0].equals(container.fragment.packageName),"FRAGMENT_ACTIVITY_CROSS_PACKAGE");
                 current=new ObservedActivity(activity,n(m.group(2)),level,container.fragment);continue;
             }
-            need(!line.matches("\\s*\\* .*"),"FRAGMENT_UNKNOWN_CONTAINER");
+            need(!CONTAINER_LINE.matcher(line).matches(),"FRAGMENT_UNKNOWN_CONTAINER");
             if(current!=null)current.body.append(line).append('\n');
         }
         finish(current);int consumed=0;

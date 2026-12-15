@@ -1472,6 +1472,181 @@ public final class ProfileOwnedTask {
         facts.put("business_admission_restored",false);facts.put("old_failure_rewritten",false);facts.put("serialized_tokens_grant_authority",false);
         return new RetainedCleanupProof(this,facts);
     }
+
+    /** An independently authenticated, already-retired root-only interval.
+     * Only the exact live owner can construct this proof. Wire facts never
+     * recreate its original Binder/root-cookie or release authority. */
+    static final class PartialPrepareProof {
+        private final ProfileOwnedTask owner;
+        private final BrokerProtocol.RetainedCleanupRequest request;
+        private final String interval;
+        private PartialPrepareProof(ProfileOwnedTask owner,BrokerProtocol.RetainedCleanupRequest request,
+                org.json.JSONObject interval){
+            this.owner=owner;this.request=request;this.interval=interval.toString();
+        }
+        org.json.JSONObject evidence()throws Exception{return new org.json.JSONObject(interval);}
+        void requireRequest(BrokerProtocol.RetainedCleanupRequest expected)throws Exception{
+            need(request==expected,"PARTIAL_PREPARE_REQUEST_CHANGED");
+        }
+    }
+    private boolean retainedPartialPrepareClaimed;
+    private PartialPrepareProof completedPartialPrepareProof;
+    private boolean partialPrepareOriginalState(){
+        return publicHistory!=null&&retiring&&identityUnknown&&!foreignTasks&&!cleanupKnown
+                &&rootAttempted&&root!=null&&leaf==null&&!beforeIds.contains(root.id)
+                &&!dispatchMarked&&!startAccepted&&!rootRemoved&&!leafRemoved
+                &&!rootDeleteAttempted&&!leafRemoveAttempted&&!retainedReleaseChecked
+                &&!retainedCleanupClaimed&&!retainedEmptyDisplayClaimed&&display>1;
+    }
+    synchronized boolean partialPrepareRetainedEligible(Platform expected){
+        return expected==platform&&!retainedPartialPrepareClaimed&&partialPrepareOriginalState();
+    }
+    synchronized void requirePartialPrepareRetainedOwner(Platform expected)throws Exception{
+        need(expected==platform&&retainedPartialPrepareClaimed&&partialPrepareOriginalState(),
+                "PARTIAL_PREPARE_ORIGINAL_OWNER_CHANGED");
+    }
+    synchronized boolean ownsPartialPrepareProof(PartialPrepareProof proof){
+        return proof!=null&&proof==completedPartialPrepareProof&&proof.owner==this&&retainedPartialPrepareClaimed;
+    }
+    private String partialPrepareHistorySha()throws Exception{
+        return ProfileIdentity.sha(PublicProfileBusinessAbsenceRecovery.canonical(
+                new org.json.JSONObject(publicHistory.evidence())));
+    }
+    synchronized PartialPrepareProof cleanupRetainedPartialPrepare(BrokerProtocol.Config config,
+            BrokerProtocol.RetainedCleanupRequest request,RetiredDisplay handle)throws Exception{
+        need(config!=null&&config.generalAppLease&&config.publicOwnGroupScope!=null
+                &&config.profileTarget!=null&&config.profileTarget.same(target)
+                &&config.generation.equals(generation)&&handle!=null&&request!=null
+                &&partialPrepareRetainedEligible(platform),"PARTIAL_PREPARE_NOT_ELIGIBLE");
+        request.authenticate(config,config.ownerUid,platform.now());
+        retainedPartialPrepareClaimed=true;
+        final long began=platform.now(),deadline=request.deadline;
+        need(began>=request.started&&began<deadline&&deadline-began<=10000,"PARTIAL_PREPARE_DEADLINE");
+        final Object interval=new Object();
+        final BackgroundOwnedSingleTask.Task originalRoot=root;
+        final boolean originallyPrepared=prepared;
+        final String historical=partialPrepareHistorySha();
+        PartialPrepareSample first=partialPrepareSample(interval,null,deadline,handle,true,
+                originalRoot,originallyPrepared,historical);
+        platform.pause();
+        PartialPrepareSample second=partialPrepareSample(interval,first.history,deadline,handle,true,
+                originalRoot,originallyPrepared,historical);
+        // The final live Binder/children/global guard belongs to the second
+        // original sample. Neither it nor the callback can renew that deadline.
+        requirePartialPrepareState(originalRoot,originallyPrepared,historical);
+        requireRetainedFresh(second.started,deadline);actual(false);
+        ProfileTaskPolicy.Snapshot finalLive=platform.snapshot();
+        requirePartialPrepareEmptyRoot(finalLive,true);
+        second.history.requireFinalLive(finalLive,platform.now());
+        requirePartialPrepareState(originalRoot,originallyPrepared,historical);
+        requireRetainedFresh(second.started,deadline);
+        handle.releaseOriginalHandle(second.started,deadline);
+        handle.awaitAbsent();
+        platform.pause();
+        PartialPrepareSample third=partialPrepareSample(interval,second.history,deadline,handle,false,
+                originalRoot,originallyPrepared,historical);
+        platform.pause();
+        PartialPrepareSample fourth=partialPrepareSample(interval,third.history,deadline,handle,false,
+                originalRoot,originallyPrepared,historical);
+        requirePartialPrepareState(originalRoot,originallyPrepared,historical);
+        long ended=platform.now();
+        need(ended>=began&&ended<deadline,"PARTIAL_PREPARE_DEADLINE");
+        org.json.JSONObject facts=new org.json.JSONObject()
+                .put("schema",GeneralAppPartialPrepareCleanup.INTERVAL_SCHEMA)
+                .put("task_id",config.publicOwnGroupScope.taskId).put("generation",generation)
+                .put("owner_uid",config.ownerUid).put("boot_count",config.publicOwnGroupScope.bootCount)
+                .put("target_sha256",target.sha256).put("scope_sha256",config.publicOwnGroupScope.sha256)
+                .put("token_sha256",config.retainedCleanupTokenSha256).put("request_id",request.requestId)
+                .put("request_started_elapsed_ms",request.started).put("deadline_elapsed_ms",deadline)
+                .put("started_elapsed_ms",began).put("finished_elapsed_ms",ended)
+                .put("display_id",display).put("root_task_id",root.id).put("prepared_before",originallyPrepared)
+                .put("original_history_sha256",historical).put("root_cookie_retained",true)
+                .put("actual_binder_retained",true).put("task_launch_attempted",true)
+                .put("dispatch_marked",false).put("start_accepted",false)
+                .put("admission_irrevocably_retired",true).put("historical_unknown_preserved",true)
+                .put("old_cleanup_known",false).put("old_identity_unknown",true)
+                .put("root_delete_attempted",false).put("leaf_remove_attempted",false)
+                .put("display_release_attempts",1).put("current_owned_display_absent",true)
+                .put("current_root_absent",true).put("target_tasks_absent",true).put("target_recents_absent",true)
+                .put("physical_presentation_changed",handle.physicalPresentationChanged())
+                .put("before",new org.json.JSONArray().put(first.facts).put(second.facts))
+                .put("after",new org.json.JSONArray().put(third.facts).put(fourth.facts));
+        GeneralAppPartialPrepareCleanup.requireInterval(facts,config.publicOwnGroupScope,target,
+                config.retainedCleanupTokenSha256,request,ended);
+        PartialPrepareProof proof=new PartialPrepareProof(this,request,facts);
+        completedPartialPrepareProof=proof;return proof;
+    }
+    private void requirePartialPrepareState(BackgroundOwnedSingleTask.Task originalRoot,
+            boolean originallyPrepared,String historical)throws Exception{
+        requirePartialPrepareRetainedOwner(platform);
+        need(root==originalRoot&&prepared==originallyPrepared&&historical.equals(partialPrepareHistorySha()),
+                "PARTIAL_PREPARE_ORIGINAL_STATE_CHANGED");
+    }
+    private static final class PartialPrepareSample {
+        final long started;
+        final PublicProfileRecentHistory.PartialPrepareHistory history;
+        final org.json.JSONObject facts;
+        PartialPrepareSample(long started,PublicProfileRecentHistory.PartialPrepareHistory history,
+                org.json.JSONObject facts){this.started=started;this.history=history;this.facts=facts;}
+    }
+    private PartialPrepareSample partialPrepareSample(Object interval,
+            PublicProfileRecentHistory.PartialPrepareHistory previous,long deadline,RetiredDisplay handle,
+            boolean before,BackgroundOwnedSingleTask.Task originalRoot,boolean originallyPrepared,
+            String historical)throws Exception{
+        final long began=platform.now();
+        need(began<deadline,"PARTIAL_PREPARE_DEADLINE");
+        handle.beginFreshSample(began,Math.min(deadline,began+1500));
+        requirePartialPrepareState(originalRoot,originallyPrepared,historical);actual(false);
+        ProfileTaskPolicy.Snapshot live=platform.snapshot();
+        requirePartialPrepareEmptyRoot(live,before);
+        String raw=platform.publicRecentsDump();
+        PublicProfileRecentHistory.PartialPrepareHistory history=PublicProfileRecentHistory.partialPrepareAbsence(
+                interval,raw,target,live,root.id,display,began,deadline,platform::now);
+        if(previous!=null)previous.requirePair(history,platform.now());
+        // This distinct callback performs the full current physical exclusion
+        // audit. It does not pretend a missing App leaf is a retained pair.
+        handle.requireState(before);
+        actual(false);requirePartialPrepareState(originalRoot,originallyPrepared,historical);
+        requireRetainedFresh(began,deadline);
+        long ended=platform.now();
+        org.json.JSONObject facts=new org.json.JSONObject().put("started_elapsed_ms",began)
+                .put("finished_elapsed_ms",ended).put("complete",true).put("target_sha256",target.sha256)
+                .put("target_user_id",target.profile.userId).put("target_full_uid",target.fullUid)
+                .put("display_id",display).put("root_task_id",root.id).put("root_present",before)
+                .put("root_children",0).put("current_owned_display_absent",!before)
+                .put("installation_before_after_same",true).put("target_tasks_absent",true)
+                .put("target_recents_absent",true).put("original_history_preserved",true)
+                .put("physical_target_windows_absent",true).put("live_root_count",live.roots.size())
+                .put("live_leaf_count",live.leaves.size()).put("recents_sha256",history.rawSha256())
+                .put("outside_sha256",history.outsideSha256());
+        return new PartialPrepareSample(began,history,facts);
+    }
+    private void requirePartialPrepareEmptyRoot(ProfileTaskPolicy.Snapshot live,boolean before)throws Exception{
+        live.requireDedicatedEmpty(target);
+        if(before){
+            List<BackgroundOwnedSingleTask.Task> roots=checked(platform.roots());
+            need(roots.size()==1,"PARTIAL_PREPARE_ORIGINAL_ROOT_MISSING");
+            requireRoot(roots.get(0),false);
+            need(checked(platform.children(root.token)).isEmpty(),"PARTIAL_PREPARE_ROOT_NOT_EMPTY");
+            live.requireOnlyOwned(target,display,root.id,-1);
+            ProfileTaskPolicy.Root exact=null;
+            for(ProfileTaskPolicy.Root row:live.roots)if(row.display==display){
+                need(exact==null&&row.id==root.id,"PARTIAL_PREPARE_FOREIGN_DISPLAY_ROOT");exact=row;
+            }
+            need(exact!=null&&exact.user==0&&exact.activities==0&&!exact.visible
+                    &&exact.base==null&&exact.top==null,"PARTIAL_PREPARE_GLOBAL_ROOT_NOT_EMPTY");
+            for(ProfileTaskPolicy.Leaf row:live.leaves.values())if(row.display==display)
+                need(row.id==root.id&&row.parent==root.id&&row.user==0&&"unknown".equals(row.name),
+                        "PARTIAL_PREPARE_GLOBAL_CHILD_PRESENT");
+        }else{
+            need(!live.allIds.contains(root.id),"PARTIAL_PREPARE_ROOT_REMAINED_OR_MOVED");
+            for(ProfileTaskPolicy.Root row:live.roots)
+                need(row.display!=display,"PARTIAL_PREPARE_FOREIGN_DISPLAY_ROOT");
+            for(ProfileTaskPolicy.Leaf row:live.leaves.values())
+                need(row.display!=display,"PARTIAL_PREPARE_GLOBAL_CHILD_PRESENT");
+        }
+    }
+
     private RetainedSample retainedCleanupSample(RetainedRecentHistory history,List<List<?>> baseline,long deadline,
             RetiredDisplay handle,boolean beforeRelease)throws Exception{
         while(true){

@@ -788,6 +788,64 @@ public final class PublicProfileRecentHistory {
             need(out.dormant.isEmpty(),"PUBLIC_HISTORY_TARGET_RECENT_PRESENT");out.requireForeign(NONE);read.requireFresh();return out;
         }
     }
+
+    /** A new current empty-root interval. It never reads or advances a failed
+     * Baseline, and its private samples carry observation only, not Binder or
+     * display-release authority. Every call reparses its complete current raw. */
+    static final class PartialPrepareHistory {
+        private final Object interval;
+        private final ProfileInstallation target;
+        private final int root,display;
+        private final long deadline,started,finished;
+        private final Snapshot snapshot;
+        private final List<List<?>> outside;
+        private final Thread thread=Thread.currentThread();
+        private PartialPrepareHistory(Object interval,String raw,ProfileInstallation target,
+                ProfileTaskPolicy.Snapshot live,int root,int display,long started,long deadline,
+                java.util.function.LongSupplier clock)throws Exception{
+            need(interval!=null&&raw!=null&&target!=null&&live!=null&&root>0&&display>1
+                    &&started>=0&&deadline>started&&deadline-started<=10000,
+                    "PARTIAL_PREPARE_HISTORY_SCOPE");
+            this.interval=interval;this.target=target;this.root=root;this.display=display;
+            this.started=started;this.deadline=deadline;
+            snapshot=currentAbsence(raw,target,live,started,Math.min(deadline,started+1500),clock);
+            snapshot.census.requireHistoryCandidatesDetached(live.allIds);
+            need(!snapshot.census.allIds.contains(root),"PARTIAL_PREPARE_ROOT_IN_RECENTS");
+            for(PublicOwnGroupPhysicalFence.RecentRecord row:snapshot.census.records.values())
+                need(row.root!=root&&row.display!=display,"PARTIAL_PREPARE_DISPLAY_RECENT_PRESENT");
+            outside=ProfileTargetForeground.retainedOutside(live,snapshot.census,target,
+                    Collections.singleton(root),root);
+            finished=clock.getAsLong();
+            requireFresh(finished);
+        }
+        private void requireFresh(long now){
+            need(Thread.currentThread()==thread&&now>=finished&&now>=started
+                    &&now-started<1500&&now<deadline,"PARTIAL_PREPARE_HISTORY_STALE");
+        }
+        void requirePair(PartialPrepareHistory later,long now){
+            need(later!=null&&Thread.currentThread()==thread&&later.thread==thread
+                    &&interval==later.interval&&target.same(later.target)&&root==later.root
+                    &&display==later.display&&deadline==later.deadline&&finished<=later.started,
+                    "PARTIAL_PREPARE_HISTORY_PAIR_SCOPE");
+            later.requireFresh(now);
+            snapshot.sameProtectedHistory(later.snapshot,NONE,(now-started)/1000+2);
+            need(outside.equals(later.outside),"PARTIAL_PREPARE_OUTSIDE_TASK_CHANGED");
+        }
+        void requireFinalLive(ProfileTaskPolicy.Snapshot live,long now){
+            requireFresh(now);
+            snapshot.census.requireHistoryCandidatesDetached(live.allIds);
+            need(outside.equals(ProfileTargetForeground.retainedOutside(live,snapshot.census,target,
+                    Collections.singleton(root),root)),"PARTIAL_PREPARE_FINAL_OUTSIDE_CHANGED");
+        }
+        String rawSha256(){return snapshot.census.rawSha256;}
+        String outsideSha256(){return ProfileIdentity.sha(new JSONArray(outside).toString());}
+    }
+    static PartialPrepareHistory partialPrepareAbsence(Object interval,String raw,ProfileInstallation target,
+            ProfileTaskPolicy.Snapshot live,int root,int display,long began,long deadline,
+            java.util.function.LongSupplier clock)throws Exception{
+        return new PartialPrepareHistory(interval,raw,target,live,root,display,began,deadline,clock);
+    }
+
     private static long fragmentNumber(JSONObject value,String key)throws Exception{
         Object n=value.get(key);need(n instanceof Integer||n instanceof Long,"PUBLIC_HISTORY_FRAGMENT_INTEGER");
         return ((Number)n).longValue();

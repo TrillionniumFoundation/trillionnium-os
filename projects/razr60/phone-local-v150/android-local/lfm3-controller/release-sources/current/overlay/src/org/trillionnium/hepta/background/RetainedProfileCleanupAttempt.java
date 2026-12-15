@@ -10,6 +10,9 @@ import java.util.function.LongSupplier;
 final class RetainedProfileCleanupAttempt {
     interface Work {ProfileOwnedTask.RetainedCleanupProof run(long deadline)throws Exception;}
     interface GeneralWork {GeneralAppRetainedAbsence.Proof run(BrokerProtocol.RetainedCleanupRequest request)throws Exception;}
+    interface PartialPrepareWork {ProfileOwnedTask.PartialPrepareProof run(BrokerProtocol.RetainedCleanupRequest request)throws Exception;}
+    private ProfileOwnedTask.PartialPrepareProof partialPrepareProof;
+    private boolean partialPrepareAttempt;
     private final BrokerProtocol.Config config;
     private final LongSupplier clock;
     private BrokerProtocol.RetainedCleanupRequest request;
@@ -30,7 +33,7 @@ final class RetainedProfileCleanupAttempt {
     }
     synchronized boolean claimed(){return request!=null;}
     synchronized void requireFailedRequest(String id)throws BrokerProtocol.Refusal{
-        if(generalAttempt||request==null||!request.requestId.equals(id)||!entered||!finished||proof!=null||failure==null)
+        if(generalAttempt||partialPrepareAttempt||request==null||!request.requestId.equals(id)||!entered||!finished||proof!=null||failure==null)
             throw new BrokerProtocol.Refusal("RETAINED_EMPTY_PRIOR_FAILURE_REQUIRED");
     }
     void run(Work work)throws Exception{
@@ -68,7 +71,50 @@ final class RetainedProfileCleanupAttempt {
         finally{synchronized(this){if(!finished){finishedAt=clock.getAsLong();finished=true;}}}
     }
     synchronized GeneralAppRetainedAbsence.Proof completedGeneralProof(){return finished?generalProof:null;}
+
+    void runPartialPrepare(PartialPrepareWork work)throws Exception{
+        final BrokerProtocol.RetainedCleanupRequest exact;
+        synchronized(this){
+            if(request==null||entered||work==null)throw new BrokerProtocol.Refusal("RETAINED_CLEANUP_ALREADY_ENTERED");
+            entered=true;partialPrepareAttempt=true;exact=request;
+        }
+        try{
+            if(clock.getAsLong()>=exact.deadline)throw new BrokerProtocol.Refusal("RETAINED_CLEANUP_DEADLINE");
+            ProfileOwnedTask.PartialPrepareProof result=work.run(exact);
+            if(result==null)throw new BrokerProtocol.Refusal("PARTIAL_PREPARE_PROOF_LATE_OR_MISSING");
+            result.requireRequest(exact);
+            synchronized(this){
+                long completedAt=clock.getAsLong();
+                if(completedAt>=exact.deadline)throw new BrokerProtocol.Refusal("PARTIAL_PREPARE_PROOF_LATE_OR_MISSING");
+                partialPrepareProof=result;finishedAt=completedAt;finished=true;
+            }
+        }catch(Exception error){
+            synchronized(this){failure=error.getMessage()==null?error.getClass().getSimpleName():error.getMessage();}
+            throw error;
+        }finally{synchronized(this){if(!finished){finishedAt=clock.getAsLong();finished=true;}}}
+    }
+    synchronized ProfileOwnedTask.PartialPrepareProof completedPartialPrepareProof(){
+        return finished?partialPrepareProof:null;
+    }
+    private Map<String,Object> partialPrepareEvidence(){
+        Map<String,Object> value=new LinkedHashMap<String,Object>();
+        value.put("schema",GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA);
+        value.put("request",request==null?null:request.evidence());value.put("claimed",request!=null);
+        value.put("entered",entered);value.put("finished",finished);value.put("finished_elapsed_ms",finishedAt);
+        value.put("current_absence_verified",finished&&partialPrepareProof!=null);
+        value.put("failure",failure==null?org.json.JSONObject.NULL:failure);
+        try{value.put("interval",partialPrepareProof==null?org.json.JSONObject.NULL:partialPrepareProof.evidence());}
+        catch(Exception impossible){throw new IllegalStateException("PARTIAL_PREPARE_PROOF_SERIALIZATION",impossible);}
+        value.put("business_admission_restored",false);value.put("business_deadline_extended",false);
+        value.put("old_failure_rewritten",false);value.put("request_replayed",false);
+        // A failed/lost callback may already have released the original handle.
+        // Unknown is deliberately not reported as "no retirement effect".
+        value.put("retirement_effects_attempted",partialPrepareProof==null?org.json.JSONObject.NULL:Boolean.TRUE);
+        return Collections.unmodifiableMap(value);
+    }
+
     synchronized Map<String,Object> evidence(){
+        if(partialPrepareAttempt)return partialPrepareEvidence();
         if(generalAttempt){
             Map<String,Object> value=new LinkedHashMap<String,Object>();
             value.put("schema",GeneralAppRetainedAbsence.ATTEMPT_SCHEMA);value.put("request",request==null?null:request.evidence());
