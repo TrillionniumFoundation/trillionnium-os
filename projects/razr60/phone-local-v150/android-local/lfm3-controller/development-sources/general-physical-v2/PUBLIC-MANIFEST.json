@@ -1,10 +1,19 @@
 {
   "android_runtime_qualified": false,
+  "complete240_build_result": {
+    "bytes": 72727,
+    "installed": false,
+    "java_classes": 1743,
+    "java_sources": 385,
+    "merged_source_patches": 7,
+    "sha256": "79fea9391a93857939ff1501025ed3b705d8de3132525eaee7138fcd48735fea",
+    "signed": false
+  },
   "files": [
     {
-      "bytes": 10377,
+      "bytes": 10787,
       "path": "README.md",
-      "sha256": "719d9a0ca54f97b673c6af331aa05017b7ec078ad26c1774314ab6617002f6f3"
+      "sha256": "ac36548ee7758c36ddebe224fa2ae5cf74182f57f9eef6ecdf5924a4a6ba921f"
     },
     {
       "bytes": 18537,
@@ -57,7 +66,7 @@
       "sha256": "21ac44861ba360906ca4e334692067b1f30ba0bbf60715fc3a9adcd42c4c2d05"
     }
   ],
-  "full_apk_built": false,
+  "full_apk_built": true,
   "grants_action_authority": false,
   "grants_recovery_authority": false,
   "independent_original_execution_review_passed": true,
@@ -66,5 +75,5 @@
   "portable_entry_executed": false,
   "portable_entry_syntax_checked": true,
   "schema": "hepta.general-physical-v2-public-source-manifest.v1",
-  "state": "HOST_13_CASES_27_ASSERTIONS_PASSED_ANDROID_AND_FULL_APK_PENDING"
+  "state": "HOST_13_CASES_27_ASSERTIONS_PASSED_COMPLETE240_BUILT_RUNTIME_QUALIFICATION_PENDING"
 }

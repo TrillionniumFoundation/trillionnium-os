@@ -15,10 +15,15 @@ returned an explicit absolute-executable validation error. Correcting only
 that argument with the same stable key produced the first valid launch, which
 completed with exit code zero. The old request record remains unchanged.
 
-No Phone command, install, recovery or business action was performed. Android
-runtime qualification and a complete successor APK remain pending. Deployment
-requires one complete rebuilt APK containing the matching Main, Reader,
-Contract and helper.
+The complete240 successor has now built successfully with all four changes
+below and the three detached-hidden-recents changes. It contains 385 Java
+sources and 1743 compiled classes; its 44 native members and dependency DEX
+match actual239. The unsigned APK SHA-256 is
+`da758060675a76c4dcf318c4f3f8dbe1283821194c4cbad83a2b2cf399cd1787`.
+Full240 HOST/Android qualification, signing, installation and normal App recovery
+remain separate pending steps. No Phone command, install, recovery or business
+action is claimed by this source qualification or the complete build. See the
+sibling `detached-hidden-recents240` validation summary for the build identities.
 
 ## Corrected source behavior
 
