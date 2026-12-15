@@ -1,0 +1,113 @@
+{
+  "schema": "hepta247.published-source-plan.v1",
+  "parent_commit": "ca3b0961f2ba2d4eb04b5f1aed457163f71a9cab",
+  "product": {
+    "path": "/home/qq/hepta-2817368e-integrated247-r3/build-r1/compiled-app.jar",
+    "bytes": 5181382,
+    "sha256": "384a2c82b2ba8df5e56c464f2ad5e7f00595d3cc68b1952e00b8eb82bec5cbd8"
+  },
+  "files": [
+    {
+      "published_path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "bytes": 223115,
+      "sha256": "f892049dc2824a307647dbddd422890154e65b9200e3a0bb08423fa7f3849705"
+    },
+    {
+      "published_path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "bytes": 284131,
+      "sha256": "e2603de0057b8e801ba34f7f040a393920ef717aed44ee610dae7ff05ab4e5c6"
+    },
+    {
+      "published_path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "bytes": 66469,
+      "sha256": "8918e92fc4e727463c0f381848a2eabc7704b912ad0f88767e627cdca0b99135"
+    },
+    {
+      "published_path": "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "bytes": 50606,
+      "sha256": "139f43b8f2fdffc653c33d994a3c87785f998bdd8803fbd82c52aff011ab02f8"
+    },
+    {
+      "published_path": "ctrip-regression/run_host-r2.py",
+      "bytes": 6686,
+      "sha256": "059044ff52714088c31dbf9b8387b79cad77fad7634fec605c5e98f0a69ec11a"
+    },
+    {
+      "published_path": "ctrip-regression/GeneralLaunchPermissionExitHostTest-r2.java",
+      "bytes": 20223,
+      "sha256": "36068900aaad58b18b6c4928dccc9bea3a95dd3d065516bdd2457c4525202801"
+    },
+    {
+      "published_path": "build247.py",
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/build247.py",
+      "bytes": 42812,
+      "sha256": "aa535ba13290877d856c2c80e87a1eefb60294ea4c06fdcfefa34eee983f4b42"
+    },
+    {
+      "published_path": "CANDIDATE-MANIFEST.json",
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/CANDIDATE-MANIFEST.json",
+      "bytes": 8728,
+      "sha256": "07ea540a7b7e804b915c5476a2543f0a3e8fb6e4a9833a52be5788e2d4a4bb51"
+    },
+    {
+      "published_path": "REVIEW-MOBILE.json",
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/REVIEW-MOBILE.json",
+      "bytes": 2633,
+      "sha256": "b713fc2d879fbed5ee9ca5aef206e4de7622c0498ccb3b205ea738077454ac35"
+    },
+    {
+      "published_path": "observation-regression/run-product-regression.py",
+      "path": "/home/qq/hepta-2817368e-observation247-r2/run-product-regression.py",
+      "bytes": 8689,
+      "sha256": "7e6d44afc74cf5e59ad8fc3f2510436f1d146757f2853622f85f8d3f23858a79"
+    },
+    {
+      "published_path": "observation-regression/test/org/trillionnium/hepta/local/ObservationSettlingRegression.java",
+      "path": "/home/qq/hepta-2817368e-observation247-r2/test/org/trillionnium/hepta/local/ObservationSettlingRegression.java",
+      "bytes": 10857,
+      "sha256": "0711788e4e7891c79aff994ea83de4a367051a9ef9935590e65085715056c08a"
+    },
+    {
+      "published_path": "qualification/ROOT-RESULT.json",
+      "path": "/home/qq/hepta-2817368e-product247-root-gates-r1/RESULT.json",
+      "bytes": 1791,
+      "sha256": "33713c9c8d45d5b453c90a183dda4def0818172fe56d787a5ed817886848b00a"
+    },
+    {
+      "published_path": "qualification/LAUNCH-RESULT.json",
+      "path": "/home/qq/hepta-2817368e-product247-root-gates-r1/launch/RESULT.json",
+      "bytes": 2621,
+      "sha256": "f433d509e063fd08d3c98a239baf8dac9401f7b44ac10604a09a8b777d0d1d88"
+    },
+    {
+      "published_path": "qualification/OBSERVATION-RESULT.json",
+      "path": "/home/qq/hepta-2817368e-product247-root-gates-r1/observation/RESULT.json",
+      "bytes": 25185,
+      "sha256": "08df76ce52a5f41f01600e0da7379857ae0527cd42cac4a2e31ef72bc3e740ab"
+    },
+    {
+      "published_path": "qualification/MOBILE-RESULT.json",
+      "path": "/home/qq/hepta-2817368e-product247-mobile-gates-r1/RESULT.json",
+      "bytes": 8146,
+      "sha256": "3dd8c08899080c54b91f2cea2fa10824498ee0f47fd755d3e8f22cc913df85e0"
+    },
+    {
+      "published_path": "qualification/ANDROID-FIVE-RESULT.json",
+      "path": "/home/qq/hepta-2817368e-ctrip246-permission-first-claim-r1/whole-product247-r3-five-gates-r1/RESULT.json",
+      "bytes": 13812,
+      "sha256": "aef9a8c7da89864f9816267106c369c1983f2e7c37808ec0db814a6de23c441d"
+    },
+    {
+      "published_path": "sign247.py",
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/sign247.py",
+      "bytes": 23777,
+      "sha256": "7977afb3109757b9fffe9492fe340fb86b8e8e696ca0c62910ecb18cd767f23d"
+    },
+    {
+      "published_path": "qualification/SIGNING-RESULT.json",
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/sign-r3/RESULT.json",
+      "bytes": 19683,
+      "sha256": "7414856428225cd0153559acb023c0165587e9c8b770508b15c012f648459ee2"
+    }
+  ]
+}
