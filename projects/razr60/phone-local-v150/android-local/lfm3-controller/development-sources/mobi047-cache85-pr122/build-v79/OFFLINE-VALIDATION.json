@@ -1,0 +1,358 @@
+{
+  "schema": "hepta.native-build.offline-validation-publication.v1",
+  "status": "SOURCE_AND_OFFLINE_ADMISSION_PASSED_REAL_BUILD_PENDING",
+  "final_builder": {
+    "bytes": 33185,
+    "sha256": "18af7d2e026a07be6d11e00b933b1ea28e5e969e8a16d65e3926d79675844b2a"
+  },
+  "build_contract": {
+    "bytes": 6781,
+    "sha256": "fe8cb2720c1b5aaccc92011d9fd5435b1b2027f5e0fe360ed33e8bd788e54a6b"
+  },
+  "admission": {
+    "result": {
+      "bytes": 16117,
+      "sha256": "d3c47b40206251e86532b1b6e6d7587b8bf675b0f5e1f6ea2f87116658a64908"
+    },
+    "producer": {
+      "bytes": 31092,
+      "sha256": "9faaee1ed86557fcfea3446f979afe714dd6315c4f5f02851fa60da38fa09395"
+    },
+    "cases": 48,
+    "failed": 0,
+    "scope": "Real pinned input bytes plus synthetic compiler-command metadata; no compiler stand-in",
+    "checks": [
+      {
+        "name": "real-nine-production-file-union",
+        "passed": true
+      },
+      {
+        "name": "original-builder-loaded-only-as-pinned-helpers",
+        "passed": true
+      },
+      {
+        "name": "real-complete-sdk-inventory-admitted",
+        "passed": true
+      },
+      {
+        "name": "frozen-cmake-real-translation-unit-list",
+        "passed": true
+      },
+      {
+        "name": "reject-lost-cache85-get-rows-ops.c",
+        "passed": true
+      },
+      {
+        "name": "reject-lost-cache85-hex-common.h",
+        "passed": true
+      },
+      {
+        "name": "reject-lost-cache85-hex-utils.h",
+        "passed": true
+      },
+      {
+        "name": "reject-lost-cache85-htp-dcache.c",
+        "passed": true
+      },
+      {
+        "name": "reject-lost-cache85-htp-dcache.h",
+        "passed": true
+      },
+      {
+        "name": "reject-lost-cache85-main.c",
+        "passed": true
+      },
+      {
+        "name": "reject-lost-pr122-cmake-toolchain.cmake",
+        "passed": true
+      },
+      {
+        "name": "reject-lost-pr122-ssm-conv.c",
+        "passed": true
+      },
+      {
+        "name": "reject-lost-pr122-unary-ops.c",
+        "passed": true
+      },
+      {
+        "name": "reject-unexpected-tenth-production-delta",
+        "passed": true
+      },
+      {
+        "name": "reject-pr122-baseline-drift",
+        "passed": true
+      },
+      {
+        "name": "reject-pr122-patch-drift",
+        "passed": true
+      },
+      {
+        "name": "reject-original-cache85_private_dsp",
+        "passed": true
+      },
+      {
+        "name": "reject-original-cache85_raw_dsp",
+        "passed": true
+      },
+      {
+        "name": "reject-original-cache85_worker",
+        "passed": true
+      },
+      {
+        "name": "reject-real-original-successful-build-result",
+        "passed": true
+      },
+      {
+        "name": "real-old-compile-log-binds-qurt-object-layout",
+        "passed": true
+      },
+      {
+        "name": "synthetic-command-metadata-37-complete-units",
+        "passed": true
+      },
+      {
+        "name": "reject-missing-translation-unit",
+        "passed": true
+      },
+      {
+        "name": "reject-duplicate-translation-unit",
+        "passed": true
+      },
+      {
+        "name": "reject-wrong-compiler-driver",
+        "passed": true
+      },
+      {
+        "name": "reject-compile-lto-omission",
+        "passed": true
+      },
+      {
+        "name": "reject-competing-architecture",
+        "passed": true
+      },
+      {
+        "name": "reject-thin-lto-substitution",
+        "passed": true
+      },
+      {
+        "name": "reject-explicit-no-lto",
+        "passed": true
+      },
+      {
+        "name": "reject-opaque-response-file",
+        "passed": true
+      },
+      {
+        "name": "reject-compile-xqf-omission",
+        "passed": true
+      },
+      {
+        "name": "reject-compile-argv-source-mismatch",
+        "passed": true
+      },
+      {
+        "name": "reject-compile-object-elsewhere",
+        "passed": true
+      },
+      {
+        "name": "reject-assumed-posix-object-extension",
+        "passed": true
+      },
+      {
+        "name": "reject-compile-missing-explicit-source",
+        "passed": true
+      },
+      {
+        "name": "synthetic-link-metadata-exact-driver-flags-output",
+        "passed": true
+      },
+      {
+        "name": "reject-old-shared-link-without-lto",
+        "passed": true
+      },
+      {
+        "name": "reject-shared-link-xqf-omission",
+        "passed": true
+      },
+      {
+        "name": "reject-ambiguous-double-link",
+        "passed": true
+      },
+      {
+        "name": "reject-link-output-redirection",
+        "passed": true
+      },
+      {
+        "name": "synthetic-cmake-trace-records-xqf",
+        "passed": true
+      },
+      {
+        "name": "reject-old-cmake-shared-link-trace",
+        "passed": true
+      },
+      {
+        "name": "reject-missing-cmake-shared-link-trace",
+        "passed": true
+      },
+      {
+        "name": "reject-inconsistent-cmake-xqf-trace",
+        "passed": true
+      },
+      {
+        "name": "reject-real-missing-sdk-tree-without-executing-tools",
+        "passed": true
+      },
+      {
+        "name": "reject-altered-original-builder-before-import",
+        "passed": true
+      },
+      {
+        "name": "reject-altered-sdk-inventory",
+        "passed": true
+      },
+      {
+        "name": "real-cli-rejects-existing-output-before-source-or-sdk",
+        "passed": true
+      }
+    ]
+  },
+  "publication_faults": {
+    "result": {
+      "bytes": 3123,
+      "sha256": "7903b3e1b7e0fc09d5c4ed5d1a8a1eb311ff9b3eb63de08e3e09d28a3091bf92"
+    },
+    "producer": {
+      "bytes": 33185,
+      "sha256": "18af7d2e026a07be6d11e00b933b1ea28e5e969e8a16d65e3926d79675844b2a"
+    },
+    "cases": 10,
+    "failed": 0,
+    "scope": "Real file operations and explicit ENOSPC injection; test markers cannot qualify a build",
+    "checks": [
+      {
+        "detail": {
+          "complete_single_link_marker": true,
+          "exact_result_sha_bound": "57e79fb2c8538bfcd71790d31c5361e2b261288294b2c0b3617000556413e388",
+          "test_only": true
+        },
+        "name": "complete-result-before-atomic-marker",
+        "passed": true
+      },
+      {
+        "detail": {
+          "fault_at_fsync": 1,
+          "fsync_calls": 1,
+          "marker_preceded_retraction": false,
+          "success_marker_absent": true
+        },
+        "name": "result-fsync-enospc",
+        "passed": true
+      },
+      {
+        "detail": {
+          "fault_at_fsync": 2,
+          "fsync_calls": 2,
+          "marker_preceded_retraction": false,
+          "success_marker_absent": true
+        },
+        "name": "marker-file-fsync-enospc",
+        "passed": true
+      },
+      {
+        "detail": {
+          "fault_at_fsync": 3,
+          "fsync_calls": 3,
+          "marker_preceded_retraction": false,
+          "success_marker_absent": true
+        },
+        "name": "directory-before-marker-enospc",
+        "passed": true
+      },
+      {
+        "detail": {
+          "fault_at_fsync": 4,
+          "fsync_calls": 5,
+          "marker_preceded_retraction": true,
+          "success_marker_absent": true
+        },
+        "name": "directory-after-marker-enospc",
+        "passed": true
+      },
+      {
+        "detail": {
+          "durable_result_present": true,
+          "partial_only": true,
+          "success_marker_absent": true
+        },
+        "name": "partial-marker-write-never-published",
+        "passed": true
+      },
+      {
+        "detail": {
+          "inode_unchanged": true,
+          "pre_existing_file_preserved": true
+        },
+        "name": "existing-result-not-replaced",
+        "passed": true
+      },
+      {
+        "detail": {
+          "inode_unchanged": true,
+          "pre_existing_file_preserved": true
+        },
+        "name": "existing-marker-not-replaced-or-deleted",
+        "passed": true
+      },
+      {
+        "detail": {
+          "marker_absent": true,
+          "result_written": true
+        },
+        "name": "failed-or-prepare-only-result-has-no-marker",
+        "passed": true
+      },
+      {
+        "detail": {
+          "candidate_marker_absent": true,
+          "commands_executed": 0,
+          "complete_failure_result": {
+            "bytes": 1297,
+            "path": "/workspace/scratch/6dcd424e2c00/continuation81/native_build/publication-fault-tests-r1/actual-cli-missing-map-produces-only-failure-result/real-cli-output/RESULT.json",
+            "sha256": "6e04661211ed5e7708aee8e6525e86fb84279056baa63a330fbd670a779d7414"
+          },
+          "exit_code": 1,
+          "missing_map_rejected": true
+        },
+        "name": "actual-cli-missing-map-produces-only-failure-result",
+        "passed": true
+      }
+    ]
+  },
+  "independent_review": {
+    "result": {
+      "bytes": 5378,
+      "sha256": "69e488357fa6cd23277b60bc90725ecccdb677c3db5f066bb7d28a534af5eadc"
+    },
+    "status": "PASS_SOURCE_REVIEW_WITH_FINDING_RESOLVED",
+    "resolved_finding": "NATIVE81-RESULT-MARKER-ORDER",
+    "admission_body_unchanged": {
+      "method": "Read-only in-memory inverse of the two added publication helpers and six localized main-tail edits",
+      "restored_builder": {
+        "bytes": 31092,
+        "sha256": "9faaee1ed86557fcfea3446f979afe714dd6315c4f5f02851fa60da38fa09395"
+      },
+      "byte_exact_match": true,
+      "original48_cases_reexecuted": false,
+      "qualification_scope_expanded": false
+    }
+  },
+  "native_builds": 0,
+  "DSP_execution": 0,
+  "numerical_qualification": false,
+  "phone_operations": 0,
+  "runtime_activation_allowed": false,
+  "fixed_sdk_and_full_source_map_restore_required": true,
+  "worker_or_APK_updated": false,
+  "full_raw_evidence_retained_locally": true,
+  "archive_destination": "Hepta_Razr_239_Continuation.zip"
+}

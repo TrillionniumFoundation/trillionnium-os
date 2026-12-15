@@ -59,13 +59,13 @@ HOME 没有因缺省进程字段获得独立资源证明；它仍须绑定到同
 
 ## 结果来源与可复核性
 
-结果在 [READ-INTEGRATION.json](READ-INTEGRATION.json)，包含编译命令、原始 stdout / stderr、全部继承输入和 class 的 SHA、JVM class-load 来源以及前后不变性检查。
+[READ-INTEGRATION.json](READ-INTEGRATION.json) 提供执行摘要及完整原件身份。完整 RESULT 与日志在续接证据中保留编译命令、原始 stdout / stderr、全部输入和 class 的 SHA、JVM class-load 来源以及前后不变性检查。
 
 | 对象 | 已验证身份 |
 |---|---|
-| 本轮 RESULT | 289,972 B / `9c3b11c2e2f4ace586cb2af0adfd751986c240ae17b3397012ae203a8223550c` |
+| 首次保留工作区执行的 RESULT | 289,972 B / `9c3b11c2e2f4ace586cb2af0adfd751986c240ae17b3397012ae203a8223550c` |
 | fixture | 26,058 B / `2388d5682f20519db77fd4787904945b3c9e1177e01db4757ba5db6ce9bcc0b0` |
-| runner | 9,449 B / `11199c59af4acf86e81fe247b60cf919d0482a9eb423e756a9ea8e87472a59f5` |
+| 首次保留工作区执行的 runner | 9,449 B / `11199c59af4acf86e81fe247b60cf919d0482a9eb423e756a9ea8e87472a59f5` |
 | 已编译生产闭包 | baseline 197 类，candidate 197 类；仅 Fence.class 不同 |
 | 实际加载生产类 | baseline 50；candidate 53；全部来源与 SHA 已核验 |
 | JSON 依赖 | 原 official JSON-java 20240303 源闭包的 30 个 class |
