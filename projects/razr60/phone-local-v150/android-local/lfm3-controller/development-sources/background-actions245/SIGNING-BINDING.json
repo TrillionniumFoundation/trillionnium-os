@@ -1,0 +1,40 @@
+{
+  "build_sha256": "6379499a24e9698451976742dd9a63064b8277e1ebe86cb954f302e91d0f1b14",
+  "qualifications": {
+    "launch": {
+      "path": "/home/qq/hepta-2817368e-product245-root-gates-r1/launch/RESULT.json",
+      "bytes": 2621,
+      "sha256": "08105ef18a87e25862ebc9f75b3d43adba7d0ef9d2790fd3bc4220c2f4895bac"
+    },
+    "observation": {
+      "path": "/home/qq/hepta-2817368e-product245-root-gates-r1/observation/RESULT.json",
+      "bytes": 3070,
+      "sha256": "b4bc2fdae5c74b371038dd8796bdff54a26d1b5e45ac79d6d6ea638d073b0879"
+    },
+    "selector": {
+      "path": "/home/qq/hepta-2817368e-selector245-r1/product245-r3/RESULT.json",
+      "bytes": 8268,
+      "sha256": "3826a16d7c53a92e380fa43db00f3691eefe32df57a02518acf5324ef3899273"
+    },
+    "windows": {
+      "path": "/home/qq/hepta-2817368e-product244-wm-home-r1/product245-r3/WM-RESULT.json",
+      "bytes": 11295,
+      "sha256": "6d6dc49ef20c01482f54eeb4cc38556606c8d0183baa8fe8db376e484fb008b3"
+    },
+    "home": {
+      "path": "/home/qq/hepta-2817368e-product244-wm-home-r1/product245-r3/HOME-RESULT.json",
+      "bytes": 14540,
+      "sha256": "a3b9c6ac587f203f9541b5c99f00a6b2cfb604f540c6117fea482351eed092e8"
+    },
+    "normal_close": {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/whole-product245-r3/RESULT.json",
+      "bytes": 37751,
+      "sha256": "a987c09303df87d6ec766018cf4f74aaddac61da933454993e5b1520a94b6816"
+    },
+    "retirement": {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/whole-product245-retirement-r3/RESULT.json",
+      "bytes": 29515,
+      "sha256": "c23672f4f58c99434c0f935199a28ee35a3b94ce4f4f47e270e57a5790d84b7c"
+    }
+  }
+}

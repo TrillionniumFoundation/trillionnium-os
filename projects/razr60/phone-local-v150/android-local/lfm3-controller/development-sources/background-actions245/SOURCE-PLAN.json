@@ -1,0 +1,75 @@
+[
+  {
+    "relative": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+    "candidate": {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "bytes": 283991,
+      "sha256": "d0dcf8576956e5629e6eaa6097b7e466303e2fe962eeef813c30d47b2e89374f"
+    },
+    "actual244_preimage": {
+      "path": "/home/qq/hepta-2817368e-integrated244-r2/build-r1/source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "bytes": 283939,
+      "sha256": "08bd1ea2d91ee70dc1b687280d182dabbbc06ce402c571a52aba6841c57beaae"
+    }
+  },
+  {
+    "relative": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+    "candidate": {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "bytes": 213226,
+      "sha256": "e96f1be1e0db2193db702d634612b40efd16d36e178a30ad34f93d2cde08e642"
+    },
+    "actual244_preimage": {
+      "path": "/home/qq/hepta-2817368e-integrated244-r2/build-r1/source/src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "bytes": 212564,
+      "sha256": "accd021ee95013d3bfd63d835869d4108032707e75d39b157055a41c7ae65d83"
+    }
+  },
+  {
+    "relative": "src/org/trillionnium/hepta/local/GeneralAppResource.java",
+    "candidate": {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "bytes": 36348,
+      "sha256": "260c3220808ffb20bd776bb90817d3499c8241b7a4a7cae7f8f6f02560d8073c"
+    },
+    "actual244_preimage": {
+      "path": "/home/qq/hepta-2817368e-integrated244-r2/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "bytes": 36348,
+      "sha256": "7d228aed8eaac4ca1f4abb4038c633632c3073330c870f83b352c4e917f4586e"
+    }
+  },
+  {
+    "relative": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+    "candidate": {
+      "path": "/home/qq/hepta-2817368e-observation245-r1/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "bytes": 53170,
+      "sha256": "7c8e048f81f9ac5417c6617eae53cc7d4690db0907b346d6529f310e457a9e92"
+    },
+    "actual244_preimage": {
+      "bytes": 52666,
+      "sha256": "4772215ec75458a6f3f6f4f258fd0801ae7aa875f45f494407d5bdc18066a18f"
+    }
+  },
+  {
+    "relative": "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+    "candidate": {
+      "path": "/home/qq/hepta-2817368e-selector245-r1/src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+      "bytes": 14143,
+      "sha256": "3798af01ead96bc75c6f97eb6738ef4c600a4ec73349c0ea52644bfbef6f0e37"
+    },
+    "actual244_preimage": {
+      "sha256": "1be624ec4e09460cea6184f139fc8e1ca8783095125c141657e4fa8013d7c865"
+    }
+  },
+  {
+    "relative": "src/org/trillionnium/hepta/local/DecisionGrammar.java",
+    "candidate": {
+      "path": "/home/qq/hepta-2817368e-selector245-r1/src/org/trillionnium/hepta/local/DecisionGrammar.java",
+      "bytes": 63773,
+      "sha256": "f9890681e8b85e6c4ec535fef093af6daa8e4ebe2c44b794adf253fc6497cd8e"
+    },
+    "actual244_preimage": {
+      "sha256": "44636028a2d61e79df37459eae35707a77d055a76bb3221ea129fc3f0db770f8"
+    }
+  }
+]
