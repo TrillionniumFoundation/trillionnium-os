@@ -20,6 +20,6 @@ Ten final regression families use this same complete JAR and compile only fixtur
 
 The original certificate signed the qualified APK once. The signer checked all ten report hashes before and after signing, and verified the signed payload equals the qualified unsigned payload. Exact references are in VALIDATION.json.
 
-This publication records the signed candidate before new handset qualification. Prior246 Notes, Ctrip and Shopping business tasks remain failures even after resource recovery. The default remains phone-local LFM3-1.7B / GenieX0.13 / HTP0. No external provider or native change is added relative to246.
+The signed247 APK is now installed with its original certificate. Actual readback confirms version247 and the qualified APK hash; model inventory, preferences, runtime configuration, and physical-display task identities and focus are preserved. New handset business qualification is continuing. Prior246 Notes, Ctrip and Shopping business tasks remain failures even after resource recovery. The default remains phone-local LFM3-1.7B / GenieX0.13 / HTP0. No external provider or native change is added relative to246.
 
 Mobi047 GeneralApp binding, large-MoE startup budgets, actual model comparison, full App coverage and final junk removal remain separate work. Fixed HOST paths preserve this build's provenance. Private phone captures, App data, credentials, signing keys, weights and compiled artifacts are omitted.
