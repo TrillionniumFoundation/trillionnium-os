@@ -2,18 +2,18 @@
   "android_runtime_qualified": true,
   "complete240_build_result": {
     "bytes": 72727,
-    "installed": false,
+    "installed": true,
     "java_classes": 1743,
     "java_sources": 385,
     "merged_source_patches": 7,
     "sha256": "79fea9391a93857939ff1501025ed3b705d8de3132525eaee7138fcd48735fea",
-    "signed": false
+    "signed": true
   },
   "files": [
     {
-      "bytes": 11477,
+      "bytes": 12239,
       "path": "README.md",
-      "sha256": "6793e8a7f16ae197f4c0c64e5c769e3a79592e02dcbdaef969be79096bd8493f"
+      "sha256": "6fc20e7da13f5e9f179f703c1faa8b0448f2f9894c77c84b0428f43d45d40f90"
     },
     {
       "bytes": 18537,
@@ -67,8 +67,13 @@
     },
     {
       "path": "COMPLETE240-QUALIFICATION.json",
-      "bytes": 5299,
-      "sha256": "5c1895bfea6d0f6f0da21b8a7bcb57f1a96cb3a4aa471c74a5d6dc5fd4ff54fb"
+      "bytes": 5535,
+      "sha256": "7f7740584f4c9326d6f6cf803edaa674b4fb52b198d9d697001e159a2f3c0387"
+    },
+    {
+      "path": "INSTALL240-QUALIFICATION.json",
+      "bytes": 2601,
+      "sha256": "c0c372f9ffeddae638d8d001e6b1f7ab1cb494eb00b6f253fd01c839a5750ae0"
     }
   ],
   "full_apk_built": true,
@@ -80,9 +85,17 @@
   "portable_entry_executed": false,
   "portable_entry_syntax_checked": true,
   "schema": "hepta.general-physical-v2-public-source-manifest.v1",
-  "state": "COMPLETE240_HOST_AND_SYNTHETIC_ART_PASSED_INSTALLATION_PENDING",
+  "state": "COMPLETE240_HOST_ART_AND_PENDING_PRESERVING_UPDATE_PASSED_NORMAL_APP_RECOVERY_PENDING",
   "full_product_host_qualification": true,
   "android_runtime_scope": "Exact complete240 product APK DEX; 45 synthetic cases; framework resource recovery and business validation remain pending.",
   "source_qualification_phone_commands": 0,
-  "phone_commands_scope": "Separate actual ART fixture execution only; no UI, installation or business inputs."
+  "phone_commands_scope": "Separate actual ART fixture execution only; no UI, installation or business inputs.",
+  "installation": {
+    "path": "INSTALL240-QUALIFICATION.json",
+    "bytes": 2601,
+    "sha256": "c0c372f9ffeddae638d8d001e6b1f7ab1cb494eb00b6f253fd01c839a5750ae0"
+  },
+  "package_update_phone_commands": 1878,
+  "normal_app_recovery_verified": false,
+  "business_verified": false
 }

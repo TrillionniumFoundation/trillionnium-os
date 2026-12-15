@@ -50,9 +50,13 @@ product APK DEX also passed all 45 cases on Android SDK 36 / Dalvik, with both
 full result objects equal to the HOST run. See
 `../general-physical-v2/COMPLETE240-QUALIFICATION.json` for the exact results.
 The probe preserved the installed238 identity and performed no UI input or
-framework resource recovery. Signing, installation, normal App recovery and
-business tests remain separate work. This publication does not update the
-release-source projection or claim that 240 is installed.
+framework resource recovery. The subsequent original-certificate signing and
+single package update to installed240 have now completed. Both actual pre/post
+General v2 checks accepted the current framework observations while preserving
+the pending journal and all persistent data. See
+`../general-physical-v2/INSTALL240-QUALIFICATION.json` for the separate update
+result. Normal App recovery and business tests remain open. This publication
+does not update the release-source projection or claim business completion.
 
 ## Test inputs
 

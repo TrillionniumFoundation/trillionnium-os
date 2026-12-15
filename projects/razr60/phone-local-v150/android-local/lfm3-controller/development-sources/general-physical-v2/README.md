@@ -31,9 +31,20 @@ was unchanged, and the probe removed its own temporary container.
 `COMPLETE240-QUALIFICATION.json` records the exact build, HOST, ART and transcript
 identities. The original failed archive traversal remains failed; a separate
 read-only finalization validated its declared outputs without following the
-intentional scratch symlink or rerunning completed tests. Signing, installation,
-normal App recovery and business validation remain pending. The synthetic ART
+intentional scratch symlink or rerunning completed tests. The synthetic ART
 run does not perform framework resource recovery or establish current absence.
+
+The qualified APK has now been signed once with the original certificate and
+installed once, upgrading the verified installed238 package to installed240.
+`INSTALL240-QUALIFICATION.json` records the signed APK and the complete original
+update result. The update preserved all six model files, settings, pending
+journal and all nine persistent metadata fields. Both actual pre/post General
+v2 resource checks passed in their original observation intervals. Stable
+physical display identities remained equal; presentation observations were
+validated separately. The update issued no UI input, model request, display
+creation, task removal, process signal or force-stop, and removed its own
+48,022,958-byte preflight overlay. Normal App recovery must still retire the
+pending journal before fresh business tests. No business completion is claimed.
 
 ## Corrected source behavior
 
