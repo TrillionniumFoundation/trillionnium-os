@@ -1,5 +1,5 @@
 {
-  "android_runtime_qualified": false,
+  "android_runtime_qualified": true,
   "complete240_build_result": {
     "bytes": 72727,
     "installed": false,
@@ -11,9 +11,9 @@
   },
   "files": [
     {
-      "bytes": 10787,
+      "bytes": 11477,
       "path": "README.md",
-      "sha256": "ac36548ee7758c36ddebe224fa2ae5cf74182f57f9eef6ecdf5924a4a6ba921f"
+      "sha256": "6793e8a7f16ae197f4c0c64e5c769e3a79592e02dcbdaef969be79096bd8493f"
     },
     {
       "bytes": 18537,
@@ -64,6 +64,11 @@
       "bytes": 2637,
       "path": "INDEPENDENT-ENTRY-REVIEW.json",
       "sha256": "21ac44861ba360906ca4e334692067b1f30ba0bbf60715fc3a9adcd42c4c2d05"
+    },
+    {
+      "path": "COMPLETE240-QUALIFICATION.json",
+      "bytes": 5299,
+      "sha256": "5c1895bfea6d0f6f0da21b8a7bcb57f1a96cb3a4aa471c74a5d6dc5fd4ff54fb"
     }
   ],
   "full_apk_built": true,
@@ -71,9 +76,13 @@
   "grants_recovery_authority": false,
   "independent_original_execution_review_passed": true,
   "independent_portable_source_review_passed": true,
-  "phone_commands": 0,
+  "phone_commands": 22,
   "portable_entry_executed": false,
   "portable_entry_syntax_checked": true,
   "schema": "hepta.general-physical-v2-public-source-manifest.v1",
-  "state": "HOST_13_CASES_27_ASSERTIONS_PASSED_COMPLETE240_BUILT_RUNTIME_QUALIFICATION_PENDING"
+  "state": "COMPLETE240_HOST_AND_SYNTHETIC_ART_PASSED_INSTALLATION_PENDING",
+  "full_product_host_qualification": true,
+  "android_runtime_scope": "Exact complete240 product APK DEX; 45 synthetic cases; framework resource recovery and business validation remain pending.",
+  "source_qualification_phone_commands": 0,
+  "phone_commands_scope": "Separate actual ART fixture execution only; no UI, installation or business inputs."
 }
