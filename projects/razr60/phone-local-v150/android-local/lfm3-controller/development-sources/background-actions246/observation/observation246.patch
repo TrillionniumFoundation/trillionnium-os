@@ -1,0 +1,48 @@
+--- 245/GeneralAppObservation.java
++++ 246/GeneralAppObservation.java
+@@ -457,9 +457,16 @@
+      * A refreshed root belonging to another window or package remains a hard
+      * ownership failure. This check never dispatches or replays an input. */
+     static void requireFreshRootOwner(AccessibilityNodeInfo root,int window,String pkg)throws Exception{
++        freshNeed(root!=null,"GENERAL_APP_ROOT_UNAVAILABLE");
+         freshNeed(root.refresh(),"GENERAL_APP_ROOT_REFRESH_STALE");
+         need(root.getWindowId()==window,"GENERAL_APP_ROOT_WINDOW_OWNER");
+         need(pkg.contentEquals(root.getPackageName()==null?"":root.getPackageName()),"GENERAL_APP_ROOT_PACKAGE_OWNER");
++    }
++
++    /** A child may disappear between childCount and getChild. Discard the
++     * incomplete graph; no missing handle or previous action is reused. */
++    static AccessibilityNodeInfo requireCurrentChild(AccessibilityNodeInfo parent,int index,String code)throws StaleFrame{
++        AccessibilityNodeInfo child=parent.getChild(index);freshNeed(child!=null,code);return child;
+     }
+ 
+     public void close(){if(!closed){closed=true;graph.close();}}
+@@ -496,8 +503,8 @@
+                 JSONArray raw=new JSONArray();
+                 for(AccessibilityWindowInfo w:rows){
+                     need(w!=null&&w.getDisplayId()==run.resource.display&&w.getType()==AccessibilityWindowInfo.TYPE_APPLICATION,"GENERAL_APP_WINDOW_TYPE_UNKNOWN");
+-                    AccessibilityNodeInfo root=w.getRoot();need(root!=null,"GENERAL_APP_ROOT_UNAVAILABLE");
+-                    need(!roots.containsKey(w.getId()),"GENERAL_APP_WINDOW_ID_DUPLICATE");roots.put(w.getId(),root);
++                    AccessibilityNodeInfo root=w.getRoot();
++                    need(!roots.containsKey(w.getId()),"GENERAL_APP_WINDOW_ID_DUPLICATE");if(root!=null)roots.put(w.getId(),root);
+                     requireFreshRootOwner(root,w.getId(),run.resource.target().packageName);
+                     Rect b=new Rect();w.getBoundsInScreen(b);
+                     raw.put(new JSONObject().put("id",w.getId()).put("display",w.getDisplayId()).put("task",HeptaAccessibilityService.actualProfileAccessibilityTaskId(w))
+@@ -568,7 +575,7 @@
+                     try{node=new Node("n"+(g.nodes.size()+1),entry.path,entry.parent,raw,run.resource.target().packageName,g.window.id);
+                         g.nodes.put(node.id,node);raw=null;
+                         for(int n=0;n<node.children;n++){need(queue.size()+g.nodes.size()<MAX_NODES,"GENERAL_APP_COMPLETE_GRAPH_BOUND");
+-                            AccessibilityNodeInfo child=node.handle.getChild(n);need(child!=null,"GENERAL_APP_CHILD_UNAVAILABLE");queue.add(new Entry(child,entry.path+"/"+n,node.id));}
++                            AccessibilityNodeInfo child=requireCurrentChild(node.handle,n,"GENERAL_APP_CHILD_UNAVAILABLE");queue.add(new Entry(child,entry.path+"/"+n,node.id));}
+                     }finally{if(raw!=null)raw.recycle();}
+                 }
+                 g.sha256=GeneralAppContract.sha((g.window.meta+"\n"+g.json().toString()).getBytes(StandardCharsets.UTF_8));return g;
+@@ -589,7 +596,7 @@
+                         Node live=new Node(expected.id,expected.path,expected.parent,node,run.resource.target().packageName,current.id);
+                         freshNeed(expected.fingerprint.equals(live.fingerprint)&&expected.handle.equals(node),"GENERAL_APP_ANCESTOR_CHANGED");
+                         if(i+1==indices.length)break;
+-                        int childIndex=Integer.parseInt(indices[i+1]);AccessibilityNodeInfo child=node.getChild(childIndex);need(child!=null,"GENERAL_APP_TARGET_PATH_GONE");
++                        int childIndex=Integer.parseInt(indices[i+1]);AccessibilityNodeInfo child=requireCurrentChild(node,childIndex,"GENERAL_APP_TARGET_PATH_GONE");
+                         node.recycle();node=child;String path=expected.path+"/"+childIndex;expected=null;
+                         for(Node candidate:nodes.values())if(candidate.path.equals(path)){expected=candidate;break;}need(expected!=null,"GENERAL_APP_TARGET_PATH_UNKNOWN");
+                     }

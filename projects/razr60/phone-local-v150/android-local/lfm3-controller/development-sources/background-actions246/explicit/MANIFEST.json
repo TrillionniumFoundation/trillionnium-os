@@ -1,0 +1,81 @@
+{
+  "baseline_product": {
+    "bytes": 5164896,
+    "path": "/home/qq/hepta-2817368e-integrated245-r3/build-r1/compiled-app.jar",
+    "sha256": "838bc31a3af1499437f518efc371c58e3b91a023b00e691dc70e8f324f1a7511"
+  },
+  "baseline_source_manifest": {
+    "bytes": 224847,
+    "path": "/home/qq/hepta-2817368e-integrated245-r3/build-r1/SOURCE-MANIFEST.json",
+    "sha256": "5a4710b8862c39d85a84eb8c06a2e7f56a2de3a46c11c686f68838c61c631d4e"
+  },
+  "consumers": [
+    {
+      "bytes": 68264,
+      "path": "/home/qq/hepta-2817368e-explicit246-r1/consumer/general_monitor246.py",
+      "sha256": "95a9dfa2f99dcf7fec77c3eb884a4eee1a335279020960de74a90c09a208230b"
+    },
+    {
+      "bytes": 25434,
+      "path": "/home/qq/hepta-2817368e-explicit246-r1/consumer/routing228.py",
+      "sha256": "2ef5f7249c14b825b39b49cd823bf3f5b26b2f78993f1a6e920b85687023f1c4"
+    }
+  ],
+  "model_executions": 0,
+  "original_sources": [
+    {
+      "bytes": 14143,
+      "path": "/home/qq/hepta-2817368e-integrated245-r3/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+      "sha256": "3798af01ead96bc75c6f97eb6738ef4c600a4ec73349c0ea52644bfbef6f0e37"
+    },
+    {
+      "bytes": 48528,
+      "path": "/home/qq/hepta-2817368e-integrated245-r3/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "sha256": "37dd4c2443f5335e0744221eaeeda9b5493186fa2d7cf60ed299b1efaee5aadc"
+    },
+    {
+      "bytes": 153152,
+      "path": "/home/qq/hepta-2817368e-integrated245-r3/build-r1/source/src/org/trillionnium/hepta/local/MainActivity.java",
+      "sha256": "a68acd37239acb70ea6298ca2029d51893d657476c7f457f1e0fec67ca8886e4"
+    },
+    {
+      "bytes": 19814,
+      "path": "/home/qq/hepta-2817368e-business245-r1/source/routing228.py",
+      "sha256": "72d119320bdcba4c2b6bdcd4375535fa94bcc07bbece42bdbe3afff422577a61"
+    },
+    {
+      "bytes": 66264,
+      "path": "/home/qq/hepta-2817368e-business245-r1/source/general_monitor245.py",
+      "sha256": "89b07eede3a35270fbbe58896be4c08eb2d091cb0be1b4bd46d85d4d8b1daf8a"
+    }
+  ],
+  "patch": {
+    "bytes": 34395,
+    "path": "/home/qq/hepta-2817368e-explicit246-r1/explicit246.patch",
+    "sha256": "771bbf82f380610254723b373888e4ba06d7a1703fc6a2d252d3acce7a08aa16"
+  },
+  "phone_operations": 0,
+  "producer": {
+    "bytes": 8704,
+    "path": "/home/qq/hepta-2817368e-explicit246-r1/STAGE-PRODUCER.py",
+    "sha256": "99e2b4558b1475820bb1d10ccfa30dab4d59ff40aa8176911528d5fc212b0cf1"
+  },
+  "schema": "hepta246.explicit-target-candidate.v1",
+  "sources": [
+    {
+      "bytes": 16164,
+      "path": "/home/qq/hepta-2817368e-explicit246-r1/src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java",
+      "sha256": "2ccbc502a4421634eecac1f8471369c2b3639b9d706b7083aa10b92c3d0495ca"
+    },
+    {
+      "bytes": 50055,
+      "path": "/home/qq/hepta-2817368e-explicit246-r1/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "sha256": "27506a28ac210cb9327f93d16f5647bbce1134c48619d39ec46530e30158a8af"
+    },
+    {
+      "bytes": 153167,
+      "path": "/home/qq/hepta-2817368e-explicit246-r1/src/org/trillionnium/hepta/local/MainActivity.java",
+      "sha256": "674727b3a41bd9d1a472c5ce93091b862579a1cd3cb692f9029bd6207e0dea16"
+    }
+  ]
+}
