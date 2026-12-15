@@ -1,0 +1,73 @@
+{
+  "actual_business_success_claimed": false,
+  "gates": [
+    {
+      "error": null,
+      "exit_code": 0,
+      "name": "history",
+      "passed": true,
+      "result": {
+        "bytes": 12815,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/RESULT.json",
+        "sha256": "ffa188d7b271bdb5d420ee270c94b1d022e74a5440df1eb0ed67ce4245513c11"
+      },
+      "runner": {
+        "bytes": 7918,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/run-history250.py",
+        "sha256": "5c5f8ec08225725377972d63cc14ea3cdd3357065b1f04f86cb30a8a697f2ed4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 232,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history.stdout",
+        "sha256": "edb0d45fa4bd458c8ef18b2804b6ccbb8dddb9619f41c6e525230332417c6a2d"
+      }
+    },
+    {
+      "error": null,
+      "exit_code": 0,
+      "name": "mobi",
+      "passed": true,
+      "result": {
+        "bytes": 25778,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/mobi/RESULT.json",
+        "sha256": "600cce415ed1efd99a2dfd11e4b1f17e8e20161cf7cd491034974ba5087969fc"
+      },
+      "runner": {
+        "bytes": 15989,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/run-mobi250.py",
+        "sha256": "6b524c4631990fb7efabef4fa9e0f1c3d4fbc556c447d9ce20ce8eb4c699cab6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/mobi.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 229,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/mobi.stdout",
+        "sha256": "2e0659fbcea6ce155cc8c28012ba0ab150d293590ad7eaab6bd65f17cd10dfaa"
+      }
+    }
+  ],
+  "model_executions": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "preparation": {
+    "bytes": 1183,
+    "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/PREPARATION.json",
+    "sha256": "2c5988f9ece08cae7216a9c85a7ed122cbb7c7389f07e3cd8d4f3eb92cd6f57b"
+  },
+  "product": {
+    "bytes": 5202685,
+    "path": "/home/qq/hepta-2817368e-integrated250-r1/build-r1/compiled-app.jar",
+    "sha256": "c1c63691096bfc682a0f8e8a39e5041a61671b871ecceccc468cab6e417d487e"
+  },
+  "production_classes_shadowed": false,
+  "production_sources_compiled": 0,
+  "schema": "hepta250.mobile-history-mobi-whole-product-gates.v1"
+}

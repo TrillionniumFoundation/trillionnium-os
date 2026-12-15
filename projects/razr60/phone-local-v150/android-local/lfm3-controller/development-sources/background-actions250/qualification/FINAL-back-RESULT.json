@@ -1,0 +1,219 @@
+{
+  "schema": "hepta.back-preparation-after249-regression.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "models_started": 0,
+  "actual_phone_business_success": false,
+  "source_review_not_live_authority": true,
+  "stages": [
+    {
+      "name": "compile-fixtures",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/compile-fixtures.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/compile-fixtures.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/baseline.stdout",
+        "bytes": 621,
+        "sha256": "6e583a4e9535ddb00360ceecf62ed6de08c8c78af6f3c4cd667c8f967fd8bacb"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "candidate",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/candidate.stdout",
+        "bytes": 1267,
+        "sha256": "a42f47ddc8baf253597c5c137022647cdd66b12e8087876c8668c9bc2eb9aa57"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/candidate.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "javap-resource",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/javap-resource.stdout",
+        "bytes": 216113,
+        "sha256": "2dabd5e21b94f0c532434e6b7b1e8a76f0a5df40c4c44d8c1f60d9283fee9066"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/javap-resource.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "javap-prepared",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/javap-prepared.stdout",
+        "bytes": 10266,
+        "sha256": "a598708fcc818cbf1ca9b19d54057f7b7a43be92c7171b29282a0a252ea042d6"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/javap-prepared.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "javap-observation",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/javap-observation.stdout",
+        "bytes": 326267,
+        "sha256": "9ba55bda12009b283051e220ebaacfdf454cdab6cb1aaba03396647f4ecb5349"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/whole-product250-r1/javap-observation.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-2817368e-integrated249-r1/build-r1/compiled-app.jar",
+      "bytes": 5199424,
+      "sha256": "6f0a5c64983b6d7fbaf687236c1a85a0b96d8bb5729501ccb5895ace715e76ca"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/CANDIDATE.json",
+      "bytes": 1193,
+      "sha256": "78d7d51612e5588e67ac06e69f0278c2c274bd0c24812d7d0e8c3e1a1e808a1b"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/test/BackPreparationHostTest.java",
+      "bytes": 16410,
+      "sha256": "ee451e5d393824a78344960092081a43d2796015db2290076f6de7a80f64a37f"
+    },
+    {
+      "path": "/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/android.jar",
+      "bytes": 27768026,
+      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+    },
+    {
+      "path": "/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/json-20240303.jar",
+      "bytes": 78332,
+      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-ordinary247-r1/source/sessions/business247-2817368e-notally-lfm3-r1/entry-1797364507131021904-general-poll/original-008-RESULT.json",
+      "bytes": 14436,
+      "sha256": "2467b46f385f6c8d408238254965fd442547506a72e01e50203c6462b1b215b0"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-ordinary247-r1/source/sessions/business247-2817368e-notally-lfm3-r1/entry-1797364523791606128-general-export/original-016-attempt-6abeb598-238d-4677-9723-025f3a053023.result.json",
+      "bytes": 2021,
+      "sha256": "de17c8fdbefec79726d129acef7857870fe2aabdf0148e9d39aead23f2788ae6"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-ordinary247-r1/source/sessions/business247-2817368e-notally-lfm3-r1/entry-1797364523791606128-general-export/original-023-observation-1c2598fa888440228e4d2063347af271.json",
+      "bytes": 16008,
+      "sha256": "6bdcd22f9637ee6164fab466cca2b54df33d4a0644b934498c84e2c147a74b81"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/os/SystemClock.java",
+      "bytes": 241,
+      "sha256": "6345d5dfd84a839aefc7af9d423e43a505e80dc0ec897781c505293bbd883df5"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "bytes": 71036,
+      "sha256": "3aeaf61141bc2809fad6133a7443d96e1fb58dd4fa8efe07d572f04b770ace45"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-back-preparation-after249-r3/src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "bytes": 39076,
+      "sha256": "2b38222e1d610af8c57b27b35fc7b98494edfdfc604ebca20a7716cda9d136e2"
+    }
+  ],
+  "production_sources_compiled": 0,
+  "candidate_overlay": false,
+  "product": {
+    "path": "/home/qq/hepta-2817368e-integrated250-r1/build-r1/compiled-app.jar",
+    "bytes": 5202685,
+    "sha256": "c1c63691096bfc682a0f8e8a39e5041a61671b871ecceccc468cab6e417d487e"
+  },
+  "production_classes_shadowed": false,
+  "baseline": {
+    "schema": "hepta.back-preparation-host-fixture.v1",
+    "resource_state_and_new_proof_are_authored_counterfactual": true,
+    "product": "/home/qq/hepta-2817368e-integrated249-r1/build-r1/compiled-app.jar",
+    "phone_operations": 0,
+    "cases": [
+      "actual247_pretransport_margin_is_348ms_and_unaccepted",
+      "actual249_back_rejects_recorded_short_proof_before_RootRpc",
+      "production_classes_origin_is_the_selected_product_JAR"
+    ],
+    "actual_notes247_timestamps_and_readonly_install_wire": true,
+    "send_invocations": 0,
+    "baseline": true,
+    "model_executions": 0,
+    "passed": true,
+    "assertions": 10,
+    "business_success_claimed": false,
+    "no_live_Binder_or_input_authority": true
+  },
+  "candidate": {
+    "schema": "hepta.back-preparation-host-fixture.v1",
+    "resource_state_and_new_proof_are_authored_counterfactual": true,
+    "product": "/home/qq/hepta-2817368e-integrated250-r1/build-r1/compiled-app.jar",
+    "phone_operations": 0,
+    "cases": [
+      "actual247_pretransport_margin_is_348ms_and_unaccepted",
+      "new_read_preallocates_within_same_original_16s_without_renewing_old_proof",
+      "actual_prepare_builds_and_parses_v6_before_claim_or_transport",
+      "normal_window_budget_remains_4000_and_short_totals_cap_back_read",
+      "all_original_work_lease_planning_and_clock_bounds_remain",
+      "sub_1500ms_proof_or_original_budget_never_produces_prepared_packet",
+      "prepared_packet_deadline_is_fixed_as_readiness_ages",
+      "post_proof_graph_read_consumes_the_same_budget_before_claim",
+      "foreign_display_generation_or_target_is_rejected_before_preparation",
+      "closing_or_cancelled_original_resource_is_not_prepared_or_sent",
+      "same_thread_and_consumed_packet_checks_are_not_wire_authority",
+      "malformed_v6_identity_fails_during_packet_preparation",
+      "production_classes_origin_is_the_selected_product_JAR"
+    ],
+    "actual_notes247_timestamps_and_readonly_install_wire": true,
+    "send_invocations": 0,
+    "baseline": false,
+    "model_executions": 0,
+    "passed": true,
+    "assertions": 63,
+    "business_success_claimed": false,
+    "no_live_Binder_or_input_authority": true
+  },
+  "compiled_source_boundaries": {
+    "prepare_parses_before_claim": true,
+    "prepare_has_no_RootRpc": true,
+    "exactly_one_claim_send_callsite": true,
+    "entered_mark_precedes_transport": true,
+    "original_v6_reply_and_error_receipts_unchanged": true,
+    "original_resource_cleanup_unchanged": true,
+    "AX_node_dispatch_unchanged": true,
+    "original_total_deadline_not_extended": true,
+    "Back_only_complete_AX_read_after_final_proof": true,
+    "post_proof_graph_equality_not_relaxed": true
+  }
+}

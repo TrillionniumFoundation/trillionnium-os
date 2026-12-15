@@ -1,0 +1,228 @@
+{
+  "base_version": 249,
+  "files": [
+    {
+      "after_sha256": "3aeaf61141bc2809fad6133a7443d96e1fb58dd4fa8efe07d572f04b770ace45",
+      "before_sha256": "0328c44aff7fdd0585235de16f9114bc19d3177af9d0fae12ae3ee78677dd0dd",
+      "exact_line_replacements": [
+        {
+          "after": "        return capture(run,modelInput,false,Long.MAX_VALUE);\n    }\n    private static GeneralAppObservation capture(GeneralAppSession.Run run,boolean modelInput,\n            boolean backPreparation,long originalBackDeadline)throws Exception{\n        need(!backPreparation||!modelInput,\"GENERAL_APP_BACK_CAPTURE_DOMAIN\");\n",
+          "after_lines": [
+            321,
+            326
+          ],
+          "before": "",
+          "before_lines": [
+            321,
+            321
+          ],
+          "kind": "insert"
+        },
+        {
+          "after": "        run.requireCurrent();long start=SystemClock.elapsedRealtime(),deadline=Math.min(Math.min(run.workDeadline(),start+(image?25000:16000)),originalBackDeadline);\n",
+          "after_lines": [
+            327,
+            328
+          ],
+          "before": "        run.requireCurrent();long start=SystemClock.elapsedRealtime(),deadline=Math.min(run.workDeadline(),start+(image?25000:16000));\n",
+          "before_lines": [
+            322,
+            323
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "                public GeneralAppObservation read()throws Exception{return captureOnce(run,image,start,deadline,backPreparation);}\n",
+          "after_lines": [
+            333,
+            334
+          ],
+          "before": "                public GeneralAppObservation read()throws Exception{return captureOnce(run,image,start,deadline);}\n",
+          "before_lines": [
+            328,
+            329
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "    private static GeneralAppObservation captureOnce(GeneralAppSession.Run run,boolean image,long start,long deadline,boolean backPreparation)throws Exception{\n",
+          "after_lines": [
+            407,
+            408
+          ],
+          "before": "    private static GeneralAppObservation captureOnce(GeneralAppSession.Run run,boolean image,long start,long deadline)throws Exception{\n",
+          "before_lines": [
+            402,
+            403
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "        Graph a=null,b=null,c=null;\n",
+          "after_lines": [
+            415,
+            416
+          ],
+          "before": "        Graph a=null,b=null;\n",
+          "before_lines": [
+            410,
+            411
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "            WindowOwnership last=run.resource.window(b.window.id,b.window.task,finalWindowReadDeadline(backPreparation,SystemClock.elapsedRealtime(),deadline));\n            if(backPreparation){\n                // The longer final RPC must not silently age the AX graph.\n                // A complete current graph must still equal both prior graphs.\n                c=Graph.read(run,deadline);\n                if(!b.sha256.equals(c.sha256)||!b.window.same(c.window))recordFirstGraphDifference(run,b,c);\n                freshNeed(b.sha256.equals(c.sha256)&&b.window.same(c.window),\"GENERAL_APP_BACK_GRAPH_CHANGED_AFTER_PROOF\");\n                b.close();b=c;c=null;\n                last.requireMatches(run.resource.target(),run.resource.generation,b.window.display,b.window.id,b.window.task,SystemClock.elapsedRealtime());\n            }\n",
+          "after_lines": [
+            421,
+            431
+          ],
+          "before": "            WindowOwnership last=run.resource.window(b.window.id,b.window.task,Math.min(deadline,SystemClock.elapsedRealtime()+4000));\n",
+          "before_lines": [
+            416,
+            417
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "        }finally{if(a!=null)a.close();if(b!=null)b.close();if(c!=null)c.close();}\n",
+          "after_lines": [
+            444,
+            445
+          ],
+          "before": "        }finally{if(a!=null)a.close();if(b!=null)b.close();}\n",
+          "before_lines": [
+            430,
+            431
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "        final long originalDeadline=backPreparationDeadline(SystemClock.elapsedRealtime(),started,\n                run.workDeadline(),run.resource.expires);\n        try(GeneralAppObservation fresh=capture(run,false,true,originalDeadline)){\n",
+          "after_lines": [
+            598,
+            601
+          ],
+          "before": "        try(GeneralAppObservation fresh=capture(run)){\n",
+          "before_lines": [
+            584,
+            585
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "            String attempt=UUID.randomUUID().toString();\n            GeneralAppResource.PreparedBack prepared=run.resource.prepareBack(fresh.after,attempt,modelRunId,\n                    fresh.id,fresh.graph.sha256,fresh.graph.window.set.sha256,originalDeadline);\n            JSONObject receipt=new JSONObject().put(\"schema\",\"hepta.general-app-action-attempt.v1\")\n",
+          "after_lines": [
+            603,
+            607
+          ],
+          "before": "            String attempt=UUID.randomUUID().toString();JSONObject receipt=new JSONObject().put(\"schema\",\"hepta.general-app-action-attempt.v1\")\n",
+          "before_lines": [
+            587,
+            588
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "                prepared.requireReady();\n",
+          "after_lines": [
+            622,
+            623
+          ],
+          "before": "",
+          "before_lines": [
+            603,
+            603
+          ],
+          "kind": "insert"
+        },
+        {
+          "after": "                    JSONObject root=prepared.send();\n",
+          "after_lines": [
+            625,
+            626
+          ],
+          "before": "                    JSONObject root=run.resource.back(fresh.after,attempt,modelRunId,fresh.id,fresh.graph.sha256,fresh.graph.window.set.sha256);\n",
+          "before_lines": [
+            605,
+            606
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "    }\n\n    /** Back allocates its final read before the request exists. No old\n     * proof, request, lease or model attempt gets a later deadline. */\n    static long backPreparationDeadline(long now,long planningStarted,long workDeadline,long leaseDeadline){\n        needUnchecked(now>=0&&planningStarted>=0&&now>=planningStarted&&now-planningStarted<90000\n                &&now<=Long.MAX_VALUE-16000&&planningStarted<=Long.MAX_VALUE-90000,\n                \"GENERAL_APP_BACK_PREPARATION_CLOCK_OR_FRAME\");\n        long deadline=Math.min(Math.min(workDeadline,leaseDeadline),Math.min(now+16000,planningStarted+90000));\n        needUnchecked(deadline-now>=1500,\"GENERAL_APP_BACK_PREPARATION_BUDGET\");return deadline;\n    }\n    static long finalWindowReadDeadline(boolean backPreparation,long now,long originalDeadline){\n        needUnchecked(now>=0&&now<originalDeadline&&now<=Long.MAX_VALUE-9500,\"GENERAL_APP_WINDOW_READ_BUDGET\");\n        return Math.min(originalDeadline,now+(backPreparation?9500:4000));\n",
+          "after_lines": [
+            637,
+            651
+          ],
+          "before": "",
+          "before_lines": [
+            617,
+            617
+          ],
+          "kind": "insert"
+        }
+      ],
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    },
+    {
+      "after_sha256": "2b38222e1d610af8c57b27b35fc7b98494edfdfc604ebca20a7716cda9d136e2",
+      "before_sha256": "260c3220808ffb20bd776bb90817d3499c8241b7a4a7cae7f8f6f02560d8073c",
+      "exact_line_replacements": [
+        {
+          "after": "        PreparedBack prepareBack(WindowOwnership window,String attempt,String modelRun,String observation,\n                String graph,String windowSet,long originalDeadline)throws Exception{\n",
+          "after_lines": [
+            150,
+            152
+          ],
+          "before": "        JSONObject back(WindowOwnership window,String attempt,String modelRun,String observation,String graph,String windowSet)throws Exception{\n",
+          "before_lines": [
+            150,
+            151
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "            long deadline=preparedBackDeadline(now,expires,window.expiresElapsedMs,originalDeadline);\n",
+          "after_lines": [
+            154,
+            155
+          ],
+          "before": "            long deadline=Math.min(Math.min(expires,window.expiresElapsedMs),now+9500);\n            if(deadline-now<1500)throw new IllegalStateException(\"通用返回的原窗口证明即将过期，未派发。\");\n",
+          "before_lines": [
+            153,
+            155
+          ],
+          "kind": "replace"
+        },
+        {
+          "after": "            return new PreparedBack(window,request,attempt,modelRun,observation,graph,windowSet,now,deadline);\n        }\n        static long preparedBackDeadline(long now,long leaseDeadline,long proofDeadline,long originalDeadline){\n            if(now<0||now>Long.MAX_VALUE-9500)throw new IllegalStateException(\"通用返回的时钟无效，未派发。\");\n            long deadline=Math.min(Math.min(leaseDeadline,proofDeadline),Math.min(originalDeadline,now+9500));\n            if(deadline-now<1500)throw new IllegalStateException(\"通用返回的原窗口证明即将过期，未派发。\");\n            return deadline;\n        }\n        /** In-memory, same-thread prepared packet. It is neither a wire\n         * decoder nor an input capability; the one Run DispatchClaim sends it. */\n        final class PreparedBack {\n            private final WindowOwnership window;\n            private final JSONObject request;\n            private final String attempt,modelRun,observation,graph,windowSet;\n            private final long preparedAt,deadline;\n            private final Thread thread=Thread.currentThread();\n            private boolean entered;\n            private PreparedBack(WindowOwnership window,JSONObject request,String attempt,String modelRun,\n                    String observation,String graph,String windowSet,long preparedAt,long deadline){\n                this.window=window;this.request=request;this.attempt=attempt;this.modelRun=modelRun;\n                this.observation=observation;this.graph=graph;this.windowSet=windowSet;\n                this.preparedAt=preparedAt;this.deadline=deadline;\n            }\n            void requireReady()throws Exception{\n                if(Thread.currentThread()!=thread||entered)throw new IllegalStateException(\"通用返回准备不属于当前单次调用。\");\n                requireReadActive();owner.requireCurrent();long now=SystemClock.elapsedRealtime();\n                if(now<preparedAt)throw new IllegalStateException(\"通用返回的准备时钟发生变化。\");\n                window.requireMatches(selected.target,generation,display,window.windowId,window.taskId,now);\n                preparedBackDeadline(now,expires,window.expiresElapsedMs,deadline);\n            }\n            synchronized JSONObject send()throws Exception{\n                requireReady();entered=true;return sendBack(this);\n            }\n        }\n        private JSONObject sendBack(PreparedBack prepared)throws Exception{\n            final JSONObject request=prepared.request;\n            final String attempt=prepared.attempt,modelRun=prepared.modelRun,observation=prepared.observation,\n                    graph=prepared.graph,windowSet=prepared.windowSet;\n            final long deadline=prepared.deadline,now=SystemClock.elapsedRealtime();\n",
+          "after_lines": [
+            162,
+            201
+          ],
+          "before": "",
+          "before_lines": [
+            162,
+            162
+          ],
+          "kind": "insert"
+        }
+      ],
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppResource.java"
+    }
+  ],
+  "inherited_history_guard": {
+    "builder": {
+      "bytes": 29086,
+      "path": "/home/qq/hepta-2817368e-integrated249-r1/build249.py",
+      "sha256": "d4d9859335148ddc8c6a5707956ba942a847277f5e048c8b5e635af930a9cf2e"
+    },
+    "source_boundaries": {
+      "bytes": 2285,
+      "path": "/home/qq/hepta-2817368e-integrated249-r1/SOURCE-BOUNDARIES.json",
+      "sha256": "03fbb87dcee9b52c13ad2f0f56ff8efa2e7b98218fe70a2c0dd20508152f3367"
+    }
+  },
+  "schema": "hepta250.exact-back-source-boundaries.v1",
+  "version_code": 250
+}
