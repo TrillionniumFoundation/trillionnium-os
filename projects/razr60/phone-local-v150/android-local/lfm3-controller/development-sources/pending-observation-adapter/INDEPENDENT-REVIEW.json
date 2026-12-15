@@ -1,0 +1,47 @@
+{
+  "candidate": {
+    "bytes": 14218,
+    "file": "pending_snapshot.py",
+    "sha256": "f208f0784af9db49eab559cf5e411da963b4c077c4c2ce8241ae7fc29c48fb6e"
+  },
+  "checks": {
+    "all_install_recovery_business_and_action_authority_false": true,
+    "baseline_context_kept_for_post_collection": true,
+    "collection_brackets_join_all_nine_metadata_fields": true,
+    "cross_update_full_inventory_comparison_required": true,
+    "five_protected_paths_preserved": true,
+    "immutable_collection_context_dto_and_original_entries_rechecked": true,
+    "imported_component_and_fixture_hashes_bound_before_execution": true,
+    "known_secrets_metadata_only": true,
+    "mode_change_detected_across_successful_individual_collections": true,
+    "original_read_protocol_and_inventory_used": true,
+    "original_receipts_not_rewritten": true,
+    "previous_adapter_exact_prefix_preserved": true,
+    "retained_receipt_matches_current_frozen_sources": true,
+    "unknown_or_failed_reads_have_no_automatic_retry": true
+  },
+  "findings": [],
+  "fixture": {
+    "bytes": 15032,
+    "file": "test_pending_snapshot.py",
+    "sha256": "e9c0c87debd3ac778ad4c3157854e3f3f2a6d96c340a77e5dcd94a290e35ab22"
+  },
+  "limits": [
+    "Host tests use synthetic physical transport, installed identity and locking. Actual original inventory/request/frame implementations execute; Phone transport does not.",
+    "Collection success and preservation comparison are data evidence only. Fresh live resource absence and the final signed complete APK remain separate admission requirements.",
+    "No current Phone read, install, recovery or business action was performed by this independent review."
+  ],
+  "new_test_executions": 0,
+  "phone_operations": 0,
+  "private_paths_or_identity_values_included": false,
+  "retained_receipt": {
+    "bytes": 3801,
+    "errors": 0,
+    "failures": 0,
+    "file": "HOST-TESTS-r3.json",
+    "sha256": "9b2ab09d3491653c39ebdfd259889e4c85e0f538481ec8be2ab853498408ae30",
+    "tests": 13
+  },
+  "schema": "hepta.pending-adapter-public-independent-review.v1",
+  "status": "PASS_SOURCE_AND_RETAINED_RECEIPT_REVIEW"
+}
