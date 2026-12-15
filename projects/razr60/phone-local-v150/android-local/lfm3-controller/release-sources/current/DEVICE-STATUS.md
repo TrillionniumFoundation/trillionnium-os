@@ -6,7 +6,9 @@
 
 升级只调用一次。实际 APK、版本、原签名证书均匹配，六个现有模型文件、设置及任务历史保持一致。升级时主屏、外屏的设备身份与任务投影不变。
 
-238 的计算器任务只完成了本地模型应用选择，随后报“后台 socket 尚不可连接”。业务观察、工具模型轮、按键动作均为 0。业务资源清理状态未确认，原控制器 release 未执行。不得据此声称设备已经空闲、计算器完成或全部 App 可用。
+238 的计算器任务只完成了本地模型应用选择，随后报“后台 socket 尚不可连接”。现已读取真实 broker 原件，并在 razr Android 运行时精确确认：`ProfileTaskFragments` 第 38 行 `HIDDEN_UID` 正则中的裸右花括号导致 `PatternSyntaxException`，引发静态初始化失败，broker 在监听 socket 前以 70 退出。业务观察、工具模型轮、按键动作均为 0。
+
+最小修复只为该右花括号增加字面转义；原 24 条表达式在 Android 上只有这一条失败，候选 24 条全部编译成功。239 的完整产品构建、签名、升级、恢复和实际业务验收仍在推进。资源清理尚未闭合，不能声明当前空闲或全部 App 可用。
 
 **此文件是执行状态记录。** 相邻 SOURCE-PUBLICATION.json 仍描述已发布的 236 源码。238 源码 bundle 已在构建主机生成，但完整源码尚未推送。本状态文档的发布不代表 238 源码发布完成。
 
@@ -36,6 +38,9 @@
 | 238 Calculator batch RESULT | 35077 | `f257fbcf2d1ac4a8fd286a29fd4c231b3fb784fc5a6417618b3642c3a75270c9` |
 | 238 Calculator 原业务 RESULT | 3146 | `0fca15c547cc2d647fc15429578774ae98ab65aa3b69dfe1c6994f6e1d9a7e89` |
 | 238 Calculator export RESULT | 10609 | `56e48f35210a101ee6f482b211033b170d4daf4e237867a311b9ca5d94983702` |
+| 238 broker original output | 4635 | `99e44905dc9c370060223b5ed434c445b7a925d57159dd5ce034c1518167d48b` |
+| 实际 Android 原因诊断 RESULT | 23077 | `91e56c41b30bd2c4a26895745284035379120ca2e70c18e8c34a1f1e0302112d` |
+| 失败后原只读 capture RESULT | 1819 | `4b89ab0b698fec346c0d4a8e07812745079203c3fe59d2d35c737c6e93128cf9` |
 
 ## 本次失败的证据边界
 
@@ -43,11 +48,13 @@ host-check、create、arm、capture、start、poll、export 命令均返回 0，
 
 原记录确认：本地模型选中了预期计算器，未使用外部模型；工具轮、业务观察和实际动作均为 0。模型工作进程退出 0 且其清理凭据有效，但这不能代表业务资源已清理。`display_id=-1` 只是客户端记录，不能证明手机不存在残留。主屏和外屏输入均为 0。
 
-成功取得的导出目录 listing 包含 broker 输出、RESOURCE-RESULT、BROKER-DRAIN、DISPLAY-CLOSE 和 broker RESULT，但完整内容尚未读取成功。连接先出现 SSH 255 / connection closed，随后纯配置 `host_list` 也返回 MCP -32603 request timed out。**实际 broker 启动首因仍未知。**
+真实 broker / RESOURCE / DRAIN / CLOSE 原件已完整读回。首次异常链为 `ExceptionInInitializerError → PatternSyntaxException`；broker phase 为 NOT_STARTED，原进程退出码 70、输出 EOF 和 drain 结束均有原件确认。这证明了启动错误，不代表所有任务资源已独立核验为空。
 
-已读同源启动逻辑先执行框架初始化与隔离检查，再开放 socket。因此客户端错误可能遮蔽更早拒绝；这只是对源码的解释，不能替代本轮日志。
+对手机上实际 238 APK 执行纯正则类加载诊断，Android ICU 报 `ProfileTaskFragments.<clinit>:38`、pattern index 39。原表达式 `(?:^| )A=([0-9]+):[A-Za-z0-9_.$]+(?= |})` 是 24 条中唯一不兼容的表达式。候选只为右花括号增加字面转义，24 条全部编译成功。诊断未启动业务 App，没有屏幕输入或 App 私有数据修改；临时诊断 jar 已删除。
 
-另一次失败后的只读 capture 启动回执未知，原终端查询为 unknown terminal identity。应对账原请求，不能把未返回解释为没有执行，也不能重发输入。旧控制器的原租期和当前归属未经重新核实，不得再输入。
+失败后的原只读 capture 已对账：原进程退出 1，因自有显示不再包含一个有效 controller task 而拒绝，0 屏幕输入、0 私有数据修改。旧 527 不再用于输入；该拒绝也不能代替完整资源缺席证明。
+
+主机 Java 接受原表达式，解释了为什么既有 HOST 资格未暴露 Android ICU 的差异。修复验证需要实际 Android 运行时和随后新的端到端业务结果；不能以 HOST 编译通过代替。
 
 ## 本地模型与实测
 
@@ -96,13 +103,12 @@ host-check、create、arm、capture、start、poll、export 命令均返回 0，
 
 ## 接续顺序
 
-1. 恢复控制连接，对账原未知 capture。
-2. 读取真实 broker / resource / drain / close 原件，定位首个启动错误。
-3. 重新核对控制器租期和归属，过期控制器不再输入。
-4. 优先走 Hepta 正常 App 恢复，取得独立的新鲜资源缺席证明、记录退役和控制器释放；恢复不改写原业务失败。
-5. 修复已确认首因，再用新任务验收 Calculator、Notally、Ctrip、shopping。
-6. 真正空闲后导入 8B，进行相同业务条件下的 NPU/GPU 比较，继续补齐全 App 覆盖。
-7. 完整 238 源码发布前修正四份状态文档，并只公开 Pattern 汇总 case 数；重新审查分支 HEAD 后非强制 CAS 更新。
-8. 业务和恢复闭合后清理不再使用的过程产物，只保留最终方案和必要记录。
+1. 对最小 239 执行原有完整产品资格与签名，保持 native、receiver 和其余产品源码不变。
+2. 在 Android 上验证修复后的生产类及原 48 条解析样例，保留原拒绝语义。
+3. 核实已安装 238 的正常恢复是否也受同一静态初始化影响。若必须先升级，则需新鲜完整的资源静止证明、原模型与设置及失败记录保留；升级后由 App 自身正常 checker 完成恢复。
+4. 新任务验收 Calculator、Notally、Ctrip、shopping，记录实际观察、模型工具轮与业务结果。
+5. 真正空闲后导入 8B，进行相同业务条件下的 NPU/GPU 比较，继续补齐全 App 覆盖。
+6. 发布最终版本的完整源码及更新后的状态文档，重新审查分支 HEAD 后更新。
+7. 业务和恢复闭合后清理不再使用的过程产物，只保留最终方案和必要记录。
 
 **全部 blocker 尚未闭合。**
