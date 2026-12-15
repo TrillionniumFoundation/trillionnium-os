@@ -198,8 +198,8 @@
     },
     "qualification_applies_to_current_r2": false
   },
-  "related_provenance_directory": "projects/razr60/phone-local-v150/android-local/lfm3-controller/provenance/normal-phone-improvements",
-  "related_provenance_scope": "Related existing historical records; no current_r2 build, qualification, Android, backend or App receipt is claimed to exist there.",
+  "related_provenance_directory": "projects/razr60/phone-local-v150/android-local/lfm3-controller/provenance",
+  "related_provenance_scope": "Repository-wide provenance records. This manifest's historical_r1 object records the historical build and qualification identities; no current_r2 build, qualification, Android, backend or App receipt is claimed in the provenance directory.",
   "release_source_relationship": {
     "repository_path": "projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current",
     "modified_by_this_payload": false,
