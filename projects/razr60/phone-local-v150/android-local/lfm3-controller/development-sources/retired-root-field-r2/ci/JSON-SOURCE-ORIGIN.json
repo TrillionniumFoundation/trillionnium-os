@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.retired-root.json-source-origin.v1",
+  "repository": "stleary/JSON-java",
+  "tag": "20240303",
+  "resolved_commit": "f9b5587c87aaf02e4a5ed1991d48d6c05993624a",
+  "commit_url": "https://github.com/stleary/JSON-java/commit/f9b5587c87aaf02e4a5ed1991d48d6c05993624a",
+  "source_count": 25,
+  "source_bytes": 362469,
+  "verification": "All 25 source members locally verified against exact Git blob SHA1 plus bytes/SHA256 in SOURCE-CLOSURE.json before and after both JVM runs.",
+  "source_compilation_not_original_jar_reproduction": true,
+  "original_host_jar_bytes": 78332,
+  "original_host_jar_sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.retired-root.portable-entry-checks.v1",
+  "source_materializer_verify_only": {
+    "exit_code": 0,
+    "passed": true,
+    "members": 71,
+    "source_bytes": 1898691,
+    "downloaded": 0,
+    "verified_existing": 71
+  },
+  "source_materializer_online_download_executed": false,
+  "portable_runner_help_exit_code": 0,
+  "portable_runner_ast_parse_passed": true,
+  "portable_runner_fresh_full_run_executed": false,
+  "actual_runtime_evidence": "../SOURCE-CLASSIFICATION.json",
+  "phone_operations": 0
+}

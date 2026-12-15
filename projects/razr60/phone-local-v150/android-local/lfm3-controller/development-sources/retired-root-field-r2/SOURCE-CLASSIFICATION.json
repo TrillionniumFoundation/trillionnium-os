@@ -1,0 +1,572 @@
+{
+  "schema": "hepta.retired-root.published236-source-classification-summary.v1",
+  "passed": true,
+  "scope": "Independent real source classification: exact Fence baseline/candidate with published236 production dependency closure",
+  "production_source_count": 46,
+  "production_source_bytes": 1536222,
+  "compiled_class_counts": {
+    "json": 30,
+    "platform": 1,
+    "baseline": 197,
+    "candidate": 197,
+    "fixture": 4
+  },
+  "changed_production_class_files": [
+    "org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.class"
+  ],
+  "source_manifest": {
+    "path": "ci/SOURCE-CLOSURE.json",
+    "bytes": 48288,
+    "sha256": "cf5a6a59c42d62f05cd85f138b86ba6cebe7d6880f9af8e3351b02701bf63123"
+  },
+  "json_source_origin": {
+    "path": "ci/JSON-SOURCE-ORIGIN.json",
+    "bytes": 689,
+    "sha256": "25a27df48e3683464151e0e0efe1d3fc1a8d374d998261a9fcdc6b97bfca17b2"
+  },
+  "modes": {
+    "baseline": {
+      "summary": {
+        "schema": "hepta239.retired-root.classification-regression.v1",
+        "mode": "baseline",
+        "cases": 59,
+        "assertions": 267,
+        "failed": 0,
+        "passed": true,
+        "classification_only": true,
+        "device_observations": 0,
+        "absence_or_recovery_proved": false,
+        "loaded_class_sha256": "b42ee1fa520df2c413a49c2011d6a874034ced399dcb616dd3f3dd99caace7f0"
+      },
+      "native_exit_code": 0,
+      "actual_observed_code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/",
+      "framework_gate": {
+        "schema": "hepta.classification.forbidden-framework-calls.v1",
+        "stub_classes": [
+          "android.os.SystemClock"
+        ],
+        "elapsedRealtime_calls": 0,
+        "constructor_calls": 0,
+        "all_methods_always_throw": true,
+        "zero_calls": true,
+        "android_runtime_executed": false,
+        "device_absence_proved": false
+      },
+      "loaded_production_classes": {
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence": {
+          "bytes": 82951,
+          "sha256": "b42ee1fa520df2c413a49c2011d6a874034ced399dcb616dd3f3dd99caace7f0",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$OwnedRecentChainReadChanged": {
+          "bytes": 3136,
+          "sha256": "3272f5efa958aad156bff115346f9110ffb70ea24655e2474b0d40269ec579ea",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$PhysicalFocusReadChanged": {
+          "bytes": 3489,
+          "sha256": "21b9baedfa85b2cc0b9ab45e8ef16f43fbbfcacd3988558ebda8c83be1cb6ac9",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$Recent": {
+          "bytes": 1510,
+          "sha256": "c1e4bc9b05dce27c36fd038104e5737977842c9a55ff7e6284b6bc5528f3bb63",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$1": {
+          "bytes": 297,
+          "sha256": "3041b254e670fabfca396c8a9a1e4e2916c67f96624c36e800fb429216c56216",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$RecentRecord": {
+          "bytes": 3363,
+          "sha256": "38b169ea02d95ab2e995a1889199c2da8f6d77102f4fa652ff931ef34255b503",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileTaskFragments$Proof": {
+          "bytes": 2402,
+          "sha256": "536e80c92efe718f2a3b3923f865b2af7183a7d7a53fc0a2f55484b051da557a",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileInstallation": {
+          "bytes": 6316,
+          "sha256": "2c4e4069d446671412886c2fa43aea7e9e0596d84a01718e74cf0a3e9d58170b",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$RecentCensus": {
+          "bytes": 12780,
+          "sha256": "27c24772058e625f53d0cb168c620efbb408dc6dc70df04ccd9e1c7ff7af1a86",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$InitializationFocusProbe": {
+          "bytes": 6829,
+          "sha256": "aff66d6dce92aecf9b6beec1fd769fcb1365b610c1d3b1888ae7d85ddedcb68f",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicPermissionControllerUi$Bound": {
+          "bytes": 6717,
+          "sha256": "c205346498f9062560e4c572ec907d92f4691030f10a81fdb1ae0eaf65f70c0b",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$PersonalMain": {
+          "bytes": 4473,
+          "sha256": "3a340db44d7c03b44e444daefbc2d7bfe30879908c09ce9b0a4980c689a69e7c",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$Hierarchy": {
+          "bytes": 1139,
+          "sha256": "d6f8d14b9bef04b67229a325cf023f4b509ef3fcaa2628be77a28a306ab56ccf",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$SelectedPhysical": {
+          "bytes": 6829,
+          "sha256": "5f370066f185147f99128a57f286621e6ff91e81fddbe898b0a062f3feda7f29",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileTaskPolicy$Recents$Observation": {
+          "bytes": 2021,
+          "sha256": "89c475517893feb0af00f1bf6a90e049a216b2a694d2a14e257ee1d8fb6b2d68",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$OwnedPair": {
+          "bytes": 19993,
+          "sha256": "396c5a32a5c419469044e0774baa8aaec007a413bcb2cc64b1c30736f5062432",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.RetainedRecentIdentity": {
+          "bytes": 12939,
+          "sha256": "ecd6bcc25863469d8f34f758a7986251394399c8ac69b41add1bacfd959bc1ab",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicDormantRecentRead": {
+          "bytes": 21350,
+          "sha256": "d83a2af30072a5c761f1411f32e2d830f1f677416041ae5bae2cbaa4e5b3c8ed",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileOwnedTask$DetachedRecentRead": {
+          "bytes": 16812,
+          "sha256": "fca46c0df2a47203656f409cf12bd091d7ee2ee3c450d6b6d442c41767f57595",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.RetainedLiveRecovery$Scope": {
+          "bytes": 3551,
+          "sha256": "f7b86358568105019a5c58e4f2835c495791dec8676c9dd5601bcf02e58b1ff8",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory$HistoryContext": {
+          "bytes": 6105,
+          "sha256": "1bf36794dfa0bfccb06df19f3c1d4cdb19bf17bb79974e4c322c5bf49d1d9008",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory$Snapshot": {
+          "bytes": 37391,
+          "sha256": "f47353e3e9d07865fafe905e7913fceed007da4dbadca6ebc635caf8ccd896a7",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileTaskPolicy$Snapshot": {
+          "bytes": 15340,
+          "sha256": "804e7528d8d5a86c669189af8bcdce5f1ea4db3ca493a6fe35f3926e2b3677f9",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.BackgroundOwnedSingleTask$Task": {
+          "bytes": 1636,
+          "sha256": "d03660422e309e74944bf709d92e6a83a2ffdf1dd90d2688a9243d339d68af31",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfilePermissionTransient$Proof": {
+          "bytes": 4505,
+          "sha256": "cb705cb4c43a2c0e1b1bd8a4b707bea09d8d10de62b3eda4f1d9f175459f0142",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfilePermissionTransient$RecoveryObservation": {
+          "bytes": 2093,
+          "sha256": "626ad7d0b08891e2c4f85352ba55c8fce0fae75a0ca0ee67d3baf01a622047ad",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory$RecoveryRead": {
+          "bytes": 14927,
+          "sha256": "9fa15feaab32fe44bcfa3ab7279212cbac0a8637013abb12712c54633159fdb9",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileOwnedTask$RetainedPhysicalRead": {
+          "bytes": 7009,
+          "sha256": "21be9fcf210c19a4e04ae4a0ad0265b9ea66c682a7d3422749201f3265ddd87e",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory": {
+          "bytes": 44328,
+          "sha256": "7b31cda31fd68368ac5fd5f621745d5f802ba1c9f2e1da08c689cf738949cee4",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory$Row": {
+          "bytes": 4422,
+          "sha256": "9b488a7f1d77527aab5085b600207a5adfac73aedc62429fdd46574fbc4a13c6",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileIdentity": {
+          "bytes": 3651,
+          "sha256": "00c81b70cfe8b4ec6b2d552395e87b742e345b90a6158a9aa344cc28ad656990",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/baseline-classes/"
+        }
+      },
+      "case_names": [
+        "detached/existing-root",
+        "detached/genuinely-omitted-root",
+        "detached/explicit-null",
+        "detached/malformed-field",
+        "detached/wrong-indentation",
+        "detached/two-valid-fields",
+        "detached/valid-and-null-duplicate",
+        "detached/valid-and-form-feed-null-duplicate",
+        "detached/valid-and-vertical-tab-null-duplicate",
+        "detached/form-feed-prefixed-single-field",
+        "detached/vertical-tab-prefixed-single-field",
+        "detached/wrong-package",
+        "detached/zero-pid",
+        "detached/wrong-user-uid",
+        "fragment/existing-root",
+        "fragment/genuinely-omitted-root",
+        "fragment/explicit-null",
+        "fragment/malformed-field",
+        "fragment/wrong-indentation",
+        "fragment/two-valid-fields",
+        "fragment/valid-and-null-duplicate",
+        "fragment/valid-and-form-feed-null-duplicate",
+        "fragment/valid-and-vertical-tab-null-duplicate",
+        "fragment/form-feed-prefixed-single-field",
+        "fragment/vertical-tab-prefixed-single-field",
+        "fragment/wrong-package",
+        "fragment/zero-pid",
+        "fragment/wrong-user-uid",
+        "home/existing-root",
+        "home/genuinely-omitted-root",
+        "home/explicit-null",
+        "home/malformed-field",
+        "home/wrong-indentation",
+        "home/two-valid-fields",
+        "home/valid-and-null-duplicate",
+        "home/valid-and-form-feed-null-duplicate",
+        "home/valid-and-vertical-tab-null-duplicate",
+        "home/form-feed-prefixed-single-field",
+        "home/vertical-tab-prefixed-single-field",
+        "home/wrong-package",
+        "home/zero-pid",
+        "home/wrong-user-uid",
+        "identity/wrong-root",
+        "identity/visible",
+        "identity/has-task",
+        "identity/wrong-uid-user",
+        "identity/different-package",
+        "identity/affinity",
+        "interactive/perceptible",
+        "interactive/pip",
+        "shape/fragment-flags",
+        "shape/fragment-malformed",
+        "shape/detached-component",
+        "shape/home-intent",
+        "scope/physical-display",
+        "scope/personal-standard-user",
+        "scope/different-kind",
+        "evidence/missing-age",
+        "evidence/duplicate-age"
+      ],
+      "reused_completed_execution": true
+    },
+    "candidate": {
+      "summary": {
+        "schema": "hepta239.retired-root.classification-regression.v1",
+        "mode": "candidate",
+        "cases": 59,
+        "assertions": 231,
+        "failed": 0,
+        "passed": true,
+        "classification_only": true,
+        "device_observations": 0,
+        "absence_or_recovery_proved": false,
+        "loaded_class_sha256": "e8fa4ccf1957c8abfc03d7c5e75e468f9358b84c54f54291853b09ef4f7377e6"
+      },
+      "native_exit_code": 0,
+      "actual_observed_code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/",
+      "framework_gate": {
+        "schema": "hepta.classification.forbidden-framework-calls.v1",
+        "stub_classes": [
+          "android.os.SystemClock"
+        ],
+        "elapsedRealtime_calls": 0,
+        "constructor_calls": 0,
+        "all_methods_always_throw": true,
+        "zero_calls": true,
+        "android_runtime_executed": false,
+        "device_absence_proved": false
+      },
+      "loaded_production_classes": {
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence": {
+          "bytes": 83054,
+          "sha256": "e8fa4ccf1957c8abfc03d7c5e75e468f9358b84c54f54291853b09ef4f7377e6",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$OwnedRecentChainReadChanged": {
+          "bytes": 3136,
+          "sha256": "3272f5efa958aad156bff115346f9110ffb70ea24655e2474b0d40269ec579ea",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$PhysicalFocusReadChanged": {
+          "bytes": 3489,
+          "sha256": "21b9baedfa85b2cc0b9ab45e8ef16f43fbbfcacd3988558ebda8c83be1cb6ac9",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$Recent": {
+          "bytes": 1510,
+          "sha256": "c1e4bc9b05dce27c36fd038104e5737977842c9a55ff7e6284b6bc5528f3bb63",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$1": {
+          "bytes": 297,
+          "sha256": "3041b254e670fabfca396c8a9a1e4e2916c67f96624c36e800fb429216c56216",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$RecentRecord": {
+          "bytes": 3363,
+          "sha256": "38b169ea02d95ab2e995a1889199c2da8f6d77102f4fa652ff931ef34255b503",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileTaskFragments$Proof": {
+          "bytes": 2402,
+          "sha256": "536e80c92efe718f2a3b3923f865b2af7183a7d7a53fc0a2f55484b051da557a",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileInstallation": {
+          "bytes": 6316,
+          "sha256": "2c4e4069d446671412886c2fa43aea7e9e0596d84a01718e74cf0a3e9d58170b",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$RecentCensus": {
+          "bytes": 12780,
+          "sha256": "27c24772058e625f53d0cb168c620efbb408dc6dc70df04ccd9e1c7ff7af1a86",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$InitializationFocusProbe": {
+          "bytes": 6829,
+          "sha256": "aff66d6dce92aecf9b6beec1fd769fcb1365b610c1d3b1888ae7d85ddedcb68f",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicPermissionControllerUi$Bound": {
+          "bytes": 6717,
+          "sha256": "c205346498f9062560e4c572ec907d92f4691030f10a81fdb1ae0eaf65f70c0b",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$PersonalMain": {
+          "bytes": 4473,
+          "sha256": "3a340db44d7c03b44e444daefbc2d7bfe30879908c09ce9b0a4980c689a69e7c",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$Hierarchy": {
+          "bytes": 1139,
+          "sha256": "d6f8d14b9bef04b67229a325cf023f4b509ef3fcaa2628be77a28a306ab56ccf",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$SelectedPhysical": {
+          "bytes": 6829,
+          "sha256": "5f370066f185147f99128a57f286621e6ff91e81fddbe898b0a062f3feda7f29",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileTaskPolicy$Recents$Observation": {
+          "bytes": 2021,
+          "sha256": "89c475517893feb0af00f1bf6a90e049a216b2a694d2a14e257ee1d8fb6b2d68",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$OwnedPair": {
+          "bytes": 19993,
+          "sha256": "396c5a32a5c419469044e0774baa8aaec007a413bcb2cc64b1c30736f5062432",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.RetainedRecentIdentity": {
+          "bytes": 12939,
+          "sha256": "ecd6bcc25863469d8f34f758a7986251394399c8ac69b41add1bacfd959bc1ab",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicDormantRecentRead": {
+          "bytes": 21350,
+          "sha256": "d83a2af30072a5c761f1411f32e2d830f1f677416041ae5bae2cbaa4e5b3c8ed",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileOwnedTask$DetachedRecentRead": {
+          "bytes": 16812,
+          "sha256": "fca46c0df2a47203656f409cf12bd091d7ee2ee3c450d6b6d442c41767f57595",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.RetainedLiveRecovery$Scope": {
+          "bytes": 3551,
+          "sha256": "f7b86358568105019a5c58e4f2835c495791dec8676c9dd5601bcf02e58b1ff8",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory$HistoryContext": {
+          "bytes": 6105,
+          "sha256": "1bf36794dfa0bfccb06df19f3c1d4cdb19bf17bb79974e4c322c5bf49d1d9008",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory$Snapshot": {
+          "bytes": 37391,
+          "sha256": "f47353e3e9d07865fafe905e7913fceed007da4dbadca6ebc635caf8ccd896a7",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileTaskPolicy$Snapshot": {
+          "bytes": 15340,
+          "sha256": "804e7528d8d5a86c669189af8bcdce5f1ea4db3ca493a6fe35f3926e2b3677f9",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.BackgroundOwnedSingleTask$Task": {
+          "bytes": 1636,
+          "sha256": "d03660422e309e74944bf709d92e6a83a2ffdf1dd90d2688a9243d339d68af31",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfilePermissionTransient$Proof": {
+          "bytes": 4505,
+          "sha256": "cb705cb4c43a2c0e1b1bd8a4b707bea09d8d10de62b3eda4f1d9f175459f0142",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfilePermissionTransient$RecoveryObservation": {
+          "bytes": 2093,
+          "sha256": "626ad7d0b08891e2c4f85352ba55c8fce0fae75a0ca0ee67d3baf01a622047ad",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory$RecoveryRead": {
+          "bytes": 14927,
+          "sha256": "9fa15feaab32fe44bcfa3ab7279212cbac0a8637013abb12712c54633159fdb9",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileOwnedTask$RetainedPhysicalRead": {
+          "bytes": 7009,
+          "sha256": "21be9fcf210c19a4e04ae4a0ad0265b9ea66c682a7d3422749201f3265ddd87e",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory": {
+          "bytes": 44328,
+          "sha256": "7b31cda31fd68368ac5fd5f621745d5f802ba1c9f2e1da08c689cf738949cee4",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.PublicProfileRecentHistory$Row": {
+          "bytes": 4422,
+          "sha256": "9b488a7f1d77527aab5085b600207a5adfac73aedc62429fdd46574fbc4a13c6",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        },
+        "org.trillionnium.hepta.background.ProfileIdentity": {
+          "bytes": 3651,
+          "sha256": "00c81b70cfe8b4ec6b2d552395e87b742e345b90a6158a9aa344cc28ad656990",
+          "code_source": "file:/workspace/scratch/6dcd424e2c00/android_validation239/source-classification-public236-r1/execution-r1/candidate-classes/"
+        }
+      },
+      "case_names": [
+        "detached/existing-root",
+        "detached/genuinely-omitted-root",
+        "detached/explicit-null",
+        "detached/malformed-field",
+        "detached/wrong-indentation",
+        "detached/two-valid-fields",
+        "detached/valid-and-null-duplicate",
+        "detached/valid-and-form-feed-null-duplicate",
+        "detached/valid-and-vertical-tab-null-duplicate",
+        "detached/form-feed-prefixed-single-field",
+        "detached/vertical-tab-prefixed-single-field",
+        "detached/wrong-package",
+        "detached/zero-pid",
+        "detached/wrong-user-uid",
+        "fragment/existing-root",
+        "fragment/genuinely-omitted-root",
+        "fragment/explicit-null",
+        "fragment/malformed-field",
+        "fragment/wrong-indentation",
+        "fragment/two-valid-fields",
+        "fragment/valid-and-null-duplicate",
+        "fragment/valid-and-form-feed-null-duplicate",
+        "fragment/valid-and-vertical-tab-null-duplicate",
+        "fragment/form-feed-prefixed-single-field",
+        "fragment/vertical-tab-prefixed-single-field",
+        "fragment/wrong-package",
+        "fragment/zero-pid",
+        "fragment/wrong-user-uid",
+        "home/existing-root",
+        "home/genuinely-omitted-root",
+        "home/explicit-null",
+        "home/malformed-field",
+        "home/wrong-indentation",
+        "home/two-valid-fields",
+        "home/valid-and-null-duplicate",
+        "home/valid-and-form-feed-null-duplicate",
+        "home/valid-and-vertical-tab-null-duplicate",
+        "home/form-feed-prefixed-single-field",
+        "home/vertical-tab-prefixed-single-field",
+        "home/wrong-package",
+        "home/zero-pid",
+        "home/wrong-user-uid",
+        "identity/wrong-root",
+        "identity/visible",
+        "identity/has-task",
+        "identity/wrong-uid-user",
+        "identity/different-package",
+        "identity/affinity",
+        "interactive/perceptible",
+        "interactive/pip",
+        "shape/fragment-flags",
+        "shape/fragment-malformed",
+        "shape/detached-component",
+        "shape/home-intent",
+        "scope/physical-display",
+        "scope/personal-standard-user",
+        "scope/different-kind",
+        "evidence/missing-age",
+        "evidence/duplicate-age"
+      ],
+      "reused_completed_execution": false
+    }
+  },
+  "raw_evidence_identities": {
+    "original_failed_result": {
+      "bytes": 247717,
+      "sha256": "ad567e30a9369161530abda751349528cfcfe2d3c28cc9738e7ae5a986da065c"
+    },
+    "final_continuation_result": {
+      "bytes": 104662,
+      "sha256": "e647ee9ca8286bc1acf1c5674acf4efb1227fdfcff4fd0ff9389fe013e7db583"
+    },
+    "original_runner": {
+      "bytes": 10223,
+      "sha256": "3df3e8911337bf627597a093328c940a2f78403df70022072aed15073355f1f8"
+    },
+    "continuation_runner": {
+      "bytes": 10424,
+      "sha256": "8ec08e06ec65e989481a7806c6fb835e8e0e062a3d5fba59095d397ac044103d"
+    },
+    "baseline_stdout": {
+      "bytes": 5526,
+      "sha256": "1d5d1ada377f63738f270f1fe3cd81b1e16875b439d093f59cd4e035f444a938"
+    },
+    "baseline_class_load_log": {
+      "bytes": 99774,
+      "sha256": "604c1feb747db2bb92fcb38115f521cf0d19b7b17f18baada76ec0d9ab9d3f3a"
+    },
+    "candidate_stdout": {
+      "bytes": 5529,
+      "sha256": "d29a65e26a7bf685c6d6656b437d81aa8e91e8ec3e2771466914e1855684d0bf"
+    },
+    "candidate_class_load_log": {
+      "bytes": 100009,
+      "sha256": "5e87f1b34168d0a1832dfe27a43613d4afdce006e835073b7a94f6cc3676af66"
+    }
+  },
+  "postprocessor_correction": "file:/ and file:/// compared by exact URI components instead of raw strings; original failed result and successful baseline execution preserved unchanged.",
+  "inputs_and_original_results_unchanged_after_execution": true,
+  "actual239_jar_qualification": false,
+  "android_runtime_qualification": false,
+  "prior_actual239_twelve_suites_reexecuted_or_inherited": false,
+  "device_absence_or_recovery_proved": false,
+  "phone_operations": 0,
+  "all_production_types_real": true,
+  "only_framework_header": "android.os.SystemClock",
+  "all_framework_methods_always_throw": true,
+  "all_framework_call_counters_zero": true,
+  "runtime": "OpenJDK 21.0.13.1+2-1-deb13u1-Debian",
+  "production_source_target": 8,
+  "fixture_source_target": 17,
+  "release_api_binding": false
+}
