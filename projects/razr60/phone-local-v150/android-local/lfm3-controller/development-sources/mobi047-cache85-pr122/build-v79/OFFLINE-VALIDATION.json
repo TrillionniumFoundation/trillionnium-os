@@ -1,6 +1,6 @@
 {
-  "schema": "hepta.native-build.offline-validation-publication.v2",
-  "status": "SCOPED_XQF_SOURCE_QUALIFIED_NATIVE_BUILD_RUNNING",
+  "schema": "hepta.native-build.offline-validation-publication.v3",
+  "status": "OFFLINE_TESTS_COMPLETE_ACTUAL_RESULTS_RECORDED_SEPARATELY",
   "final_builder": {
     "bytes": 36033,
     "sha256": "ba80095d935fd2e28fa7687cf83232dcb3958cbee14b24f582742e92fe39a621"
@@ -11,7 +11,7 @@
   },
   "historical_commit": "a4aad99c28b56baf7fa3d473283d4d7e1007b898",
   "historical_results_inherited": false,
-  "native_build_success": false,
+  "native_build_success": true,
   "DSP_execution": 0,
   "numerical_qualification": false,
   "phone_operations": 0,
@@ -405,6 +405,8 @@
     },
     "full_replay_reported_pass": true,
     "new_build_started": true,
-    "new_build_completed": false
-  }
+    "new_build_completed": true
+  },
+  "subsequent_actual_validation": "ACTUAL-VALIDATION.json",
+  "numerical_qualification_scope": "Full native DSP library and phone model remain unexecuted; extracted helper simulator result is in ACTUAL-VALIDATION.json"
 }

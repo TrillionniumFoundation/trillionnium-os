@@ -1,8 +1,16 @@
 # Cache85 + PR122 的固定 v79 构建入口
 
-本交付将 PR122 的三文件补丁接到 Cache85 六文件基线，并固定 v79 构建入口。2026-12-15 已恢复并核对完整固定 SDK 与源码闭包。第一次实际构建完成工具检查与 CMake 配置后，因 XQF 轨迹解析混合了根 v79 作用域与嵌套编译器检查而失败，尚未进入 37 个翻译单元的编译。本次修复按原文件来源及 frame/global_frame 绑定根配置，并独立检查生成命令的唯一 XQF 参数。新 DSP、模拟器数值与手机运行资格仍待完成，运行时身份尚未更新。
+2026-12-15，固定 SDK 6.6.0.0 / Tools 19.0.07 下的37个翻译单元已完成实际v79编译、LTO链接和产物检查，总耗时44.175秒。新raw DSP为1,011,016 B，SHA256 `f66e3afb43b36f938acd109722a60521e26d23316b812ed0bb28e801e3d6407a`。其受影响内核在v79模拟器上24/24候选用例通过，旧源对照18/24用例失败。完整手机模型资格仍待运行。
 
 [OFFLINE-VALIDATION.json](OFFLINE-VALIDATION.json) 记录同一份新版构建器的实际测试：准入 48/48、结果发布故障 10/10、XQF 作用域与覆盖冲突 24/24。48 项保留原案例名称，仅适配新解析 API、真实 XQF 参数及拒绝文本；发布测试程序全文未改。24 项使用原始完整轨迹中提取的全部 7 个相关赋值事件，完整轨迹回放单独记录。上述测试不代替 Hexagon 编译或数值验证。
+
+## 实际构建与数值检查
+
+[ACTUAL-VALIDATION.json](ACTUAL-VALIDATION.json) 记录实际构建、对象及链接核对、ABI检查和模拟器原结果的SHA256。37个LLVM bitcode对象与实际链接集合对应；格式检查不等于IR语义验证。新旧private DSP的88个动态导出一致，9个ARM依赖已按实际字节核对，NDK r28c可用；下一步重建带新runtime pins的worker，并同步manifest与Java pins。
+
+首次模拟器因为缺少libncurses.so.5在装载阶段exit127，执行数值用例为0。`restore_private_ncurses5.py`经Ubuntu archive签名及索引SHA256验证后，在私有目录提取两份官方ABI5库及原相对符号链接，不安装系统包、不更改SDK。
+
+`run_simulator_probe.py`、`sim_probe_reference.py`和`sim_probe_driver.py`精确抽取受影响SSM decode4与FWHT32/64 helper，运行24候选及24旧源控制用例。候选24/24通过、0失败lane；对照6通过、18失败、518失败lane。模拟器命令exit0、耗时1.104秒；完整资格过程18.179001秒。SDK、probe和私有依赖前后核对通过。原reference明确允许subnormal flush；本测试范围不包括完整native DSP库、模型或实体手机。
 
 ## 已补齐的连接
 
@@ -95,7 +103,7 @@ python3 -I -B /absolute/candidate/test_identity_publication.py \
 
 ## 后继产物仍需的资格
 
-真实新 ELF 产出后，须审查反汇编并以冻结基线的核函数做数值验证。上游 PR122 附带的模拟器测试使用较新 SDK/Tools，并依赖本基线缺少的函数，不能拿上游测试结果代替本候选的测试。
+真实新ELF已产出，受影响helper数值验证已完成；后续继续完整运行时集成及手机模型资格。上游 PR122 附带的模拟器测试使用较新 SDK/Tools，并依赖本基线缺少的函数，不能拿上游测试结果代替本候选的测试。
 
 数值验证通过后，应生成新的 private DSP，更新运行时依赖清单和 `runtime-pins.h`，重建 worker，让 Java/APK 校验绑定同一批新身份，再对准确运行时做手机资格验证。旧 239 的 native 产物和原有测试仍属旧身份，未被登记为已吸收 PR122。
 
