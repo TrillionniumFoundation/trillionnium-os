@@ -1,0 +1,325 @@
+{
+  "schema": "hepta.pr122.worker-runtime.actual-build-summary.v1",
+  "verdict": "PASS_HOST_BUILD_AND_INPUT_OUTPUT_BINDING",
+  "scope": "One actual AArch64 eight-translation-unit worker rebuild and isolated private DSP/runtime bundle. No Android, Phone, whole-model or shared-DSP execution is inferred.",
+  "producer": {
+    "name": "build_pr122_worker_bundle.py",
+    "bytes": 33541,
+    "sha256": "99f8aab341111bf6f0906db073a01d244ef5a5b73c9378d8b86bad1d42f65259"
+  },
+  "original_input_contract": {
+    "bytes": 24879,
+    "sha256": "9d3daa9901dfce1b0040e57eeb7ccaec3dc9c82021b7cd9dda76624828a5971b"
+  },
+  "actual_successor_input_contract": {
+    "bytes": 24021,
+    "sha256": "4f3ac7b03b56eb618c7f559b275be7e6e1b5219c555c7daca153547d4f35c19c"
+  },
+  "actual_result": {
+    "bytes": 69679,
+    "sha256": "ae06ad75a36730948a5d0cab3f6382585fcb2fb38ec733399d311678c110d03d"
+  },
+  "actual_identity": {
+    "bytes": 3936,
+    "sha256": "8727d565313fd897e80676c7f1d19e062becaf84238185d9b390cb7d1c972f23"
+  },
+  "process": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "automatic_retry": false,
+    "elapsed_seconds": 13.522304
+  },
+  "baseline": {
+    "app_version": 239,
+    "source_manifest": {
+      "bytes": 224559,
+      "sha256": "5b8f0e5e3d67297541686260bd133aa340689b08ce1702c6bea58c41aa0188ed"
+    },
+    "unsigned_APK": {
+      "bytes": 48005759,
+      "sha256": "f12ed567240cc85dc9953f9cf759b6cf5330b0489f870b0f9d5af1aaa6cd7a20"
+    },
+    "Mobi047Pins": {
+      "bytes": 8884,
+      "sha256": "572db98ba4b8b0ce4c8a77636e05101016e6944d8aee0ff84d71576c2479c011"
+    },
+    "runtime_manifest": {
+      "bytes": 1464,
+      "sha256": "928c2e45cd28d4ab48417695581cd0f76f3a5e0c8b0033038ba12ebea14f5856"
+    },
+    "worker": {
+      "bytes": 1243472,
+      "sha256": "deda9bfde8c17fc002f9b0b4b4174dd89d66bde8e8dfee1772faa38ec8ca922b"
+    },
+    "private_DSP": {
+      "bytes": 1003560,
+      "sha256": "d3c8ca11f3ad901d68135b857fe70ba2f7e1edd2d3b863e027c1f2ebda6f32dd"
+    }
+  },
+  "actual_build": {
+    "NDK_revision": "28.2.13676358",
+    "compiler": "Android NDK clang 19.0.1, target aarch64-unknown-linux-android30",
+    "owner_source_members": 12,
+    "upstream_source_members": 42,
+    "actual_compiler_dependencies": 55,
+    "generated_runtime_header_dependencies": 1,
+    "translation_units": 8,
+    "actual_objects": 8,
+    "link_commands": 1,
+    "strip_commands": 1,
+    "all_commands": 12,
+    "maximum_concurrent_translation_units": 2,
+    "records": [
+      {
+        "name": "compiler-version",
+        "exit_code": 0,
+        "elapsed_seconds": 0.032384,
+        "stdout_bytes": 361,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "server-server-chat",
+        "exit_code": 0,
+        "elapsed_seconds": 2.584915,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "server-server-task",
+        "exit_code": 0,
+        "elapsed_seconds": 6.173147,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "server-server-queue",
+        "exit_code": 0,
+        "elapsed_seconds": 1.829123,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "server-server-common",
+        "exit_code": 0,
+        "elapsed_seconds": 2.938171,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "server-server-context",
+        "exit_code": 0,
+        "elapsed_seconds": 6.274326,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "hepta-controller-runtime",
+        "exit_code": 0,
+        "elapsed_seconds": 1.778803,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "hepta-mobi-worker",
+        "exit_code": 0,
+        "elapsed_seconds": 2.435289,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "compile-existing-generation-bridge",
+        "exit_code": 0,
+        "elapsed_seconds": 0.266189,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "link-app-uid-worker",
+        "exit_code": 0,
+        "elapsed_seconds": 0.06461,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "strip-app-uid-worker",
+        "exit_code": 0,
+        "elapsed_seconds": 0.007587,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      {
+        "name": "elf-current-worker",
+        "exit_code": 0,
+        "elapsed_seconds": 0.001234,
+        "stdout_bytes": 4834,
+        "stderr_bytes": 0
+      }
+    ],
+    "observed_worker_ELF": {
+      "class": "ELF64",
+      "endianness": "little",
+      "machine": "AArch64",
+      "type": "PIE",
+      "interpreter": "/system/bin/linker64",
+      "runpath": "$ORIGIN",
+      "SONAME": null,
+      "needed": [
+        "libm047a-common.so",
+        "libm047a.so",
+        "libm04o.so",
+        "libm04t.so",
+        "libm047.so",
+        "libm047-base.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "load_alignment_bytes": 16384
+    }
+  },
+  "candidate": {
+    "worker": {
+      "name": "libhepta_mobi047_runner.so",
+      "bytes": 1243288,
+      "sha256": "54496beb11fa73ae45182421d6fec6daa68a8a2786460c7e273bc9811be612e4"
+    },
+    "private_DSP": {
+      "name": "libm047-htp-v79.so",
+      "bytes": 1011016,
+      "sha256": "0388a550748b9afce397ccefaa3edd9deac202dcaca2c022de95362c4f51111c"
+    },
+    "runtime_manifest": {
+      "name": "runtime-dependencies.json",
+      "bytes": 1464,
+      "sha256": "9a7173da9007d81e5e0ce1c83da470b87f506e71088514d7648cd1ec7853a813"
+    },
+    "runtime_header": {
+      "name": "runtime-pins.h",
+      "bytes": 1165,
+      "sha256": "bc24bd29e769899a318089250258e6fe364928cbe89a7add35719ae7de81ea1c"
+    },
+    "Mobi047Pins": {
+      "name": "Mobi047Pins.java",
+      "bytes": 8884,
+      "sha256": "425a8ba3f3944e49085c91cc11a8062b8ce9fc592df0199664f2833e8b0cb045"
+    },
+    "java_pin_proposal": {
+      "bytes": 998,
+      "sha256": "af6e729e9ea4b9a839c2816e45e299a31da1bf56674306decfb9092395f63b12"
+    },
+    "native_members": {
+      "count": 11,
+      "total_bytes": 16000440,
+      "identities": "The final marker and full RESULT bind all eleven. The runtime manifest pins the ten dependencies; the separate worker ref pins member eleven."
+    },
+    "reused_ARM_libraries": 9,
+    "new_or_rebuilt_native_members": 2,
+    "java_pin_values_changed": [
+      "WORKER_BYTES",
+      "WORKER_SHA256",
+      "RUNTIME_MANIFEST_SHA256",
+      "libm047-htp-v79.so bytes",
+      "libm047-htp-v79.so sha256"
+    ],
+    "java_changes_reverse_exactly_to_baseline": true,
+    "model_rows_changed": false,
+    "worker_protocol_source_changed": false,
+    "JNI_interface_change": false,
+    "worker_interface": "Existing standalone PIE process protocol; no new JNI entry point",
+    "DSP_export_count": 88,
+    "DSP_export_surface_equal_to_actual239": true,
+    "DSP_namespace_replacements": {
+      "libggml_to_libm047": 3
+    },
+    "DSP_executable_sections_unchanged_by_namespace_conversion": true
+  },
+  "verification": {
+    "result_and_marker_bound": true,
+    "all_twelve_text_files_whole_sha_verified": true,
+    "worker_and_DSP_current_whole_file_identity_verified": true,
+    "actual_twelve_commands_exit_zero": true,
+    "exact_eight_compile_link_strip_recipe_preserved": true,
+    "all_55_actual_compiler_inputs_match_frozen_54_sources_and_new_header": true,
+    "exact_eleven_native_members": true,
+    "nine_reused_runtime_rows_unchanged": true,
+    "exact_five_Java_pin_changes": true,
+    "ELF64_AArch64_PIE_and_needed_runpath_verified": true,
+    "no_phone_or_full_model_qualification_claimed": true
+  },
+  "prerequisites": {
+    "inspection": {
+      "result": {
+        "bytes": 40564,
+        "sha256": "44a9eb97aed4b31d35f3711a31b64b624a133f1fcad4f220078356d913b618c3"
+      },
+      "identity": {
+        "bytes": 724,
+        "sha256": "35c793226d187fc3484bcdb78a8d4bb348b1d931d26f75700e5a4b1adb218bcd"
+      },
+      "scope": "Static actual-file, ABI-surface and input inspection only; no native code, model or Phone execution."
+    },
+    "native": {
+      "result": {
+        "bytes": 18870,
+        "sha256": "75db2968f36329e1088084e466058e11d98519d6efe230b6c3f11b544d5c573b"
+      },
+      "identity": {
+        "bytes": 1266,
+        "sha256": "e23e4b99ee928b94825541451a0ad25b1b8fcdfa3d65eb55b669d39194d3024b"
+      },
+      "scope": null
+    },
+    "numerical": {
+      "result": {
+        "bytes": 42328,
+        "sha256": "b710651489e787e78b52a328738bd2dec9c11d6dbe81da330fc539aa4d5e4b18"
+      },
+      "identity": {
+        "bytes": 1982,
+        "sha256": "39b8afcc14f81807785a20959812bd83bc049e1d9f0226d7bef6834a2e8150b1"
+      },
+      "scope": "Exact extracted SSM decode4 and FWHT32/64 helpers under the fixed v79 simulator. The full native DSP library, models, Android and Phone are not executed. Pre-PR122 source controls use the same current probe compile/link flags."
+    },
+    "objects": {
+      "result": {
+        "bytes": 27735,
+        "sha256": "3c7ad239c3202ec668a493eb0fe85955ab2049b19edc6f770bcddea923baf316"
+      },
+      "identity": {
+        "bytes": 1156,
+        "sha256": "d692c769f1465f6b75bd6173f3387c680e1ba276ca939cd464b34e16d1d22933"
+      },
+      "scope": "Postbuild inventory of the 37 actual objects, link arguments, retained source closure and raw v79 ELF. Object SHA values are measured after the build, not inside the original link process. No compiler, simulator, DSP, model or Phone is executed. Instruction counts are observations, not semantic or numerical qualification."
+    }
+  },
+  "qualification": {
+    "HOST_worker_build_passed": true,
+    "private_runtime_bundle_materialized": true,
+    "actual_object_and_input_postguards_passed": true,
+    "prior_scoped_v79_helper_simulator_candidate_cases": 24,
+    "prior_scoped_v79_helper_simulator_candidate_passes": 24,
+    "simulator_rerun_in_this_step": false,
+    "worker_executed_on_Android": false,
+    "physical_DSP_qualified": false,
+    "full_model_qualified": false,
+    "phone_execution_qualified": false,
+    "runtime_activation_allowed": false,
+    "APK_built": false,
+    "signed": false,
+    "installed": false,
+    "original_APK_unchanged": true,
+    "default_provider_changed": false,
+    "Phone_operations": 0
+  },
+  "remaining": [
+    "Rebuild a separate full application candidate against these exact Java and native pins while preserving the recovered production app baseline",
+    "Qualify the worker, full DSP runtime and existing pinned model on the phone before any default-provider activation",
+    "Complete product tool-loop and background virtual-display app acceptance using the separately controlled Phone lane"
+  ],
+  "evidence_handling": "Summary only. Full original RESULT, final marker, driver output, commands, ELF report and delivered texts are retained with their whole-byte identities; SDK, NDK and binary artifacts remain on the build host."
+}
