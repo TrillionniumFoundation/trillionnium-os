@@ -133,6 +133,13 @@ public final class ProfileOwnedTask {
     static final class CleanupPhase {
         private final ProfileOwnedTask owner;
         private final java.util.function.BooleanSupplier normalAllowed;
+        private final boolean generalAppLease;
+        private boolean staleReadReplaced;
+        private NormalReadStage readStage=NormalReadStage.UNSTARTED;
+        private long readStageEntered=-1,readStageReturned=-1;
+        private boolean readStageSucceeded;
+        private final List<Map<String,Object>> completedReads=new ArrayList<Map<String,Object>>();
+        private Map<String,Object> firstStaleRead=Collections.emptyMap(),failureRead=Collections.emptyMap();
         final long started,originalDeadline,convergenceDeadline;
         private volatile boolean activated,failed;
         private volatile long sampleStarted=-1,sampleDeadline=-1;
@@ -140,7 +147,7 @@ public final class ProfileOwnedTask {
         private volatile long displayEntered=-1,displayReturned=-1;
         private CleanupPhase(ProfileOwnedTask owner,long started,long requestDeadline,
                 java.util.function.BooleanSupplier normalAllowed,boolean generalAppLease){
-            this.owner=owner;this.started=started;this.normalAllowed=normalAllowed;
+            this.owner=owner;this.started=started;this.normalAllowed=normalAllowed;this.generalAppLease=generalAppLease;
             originalDeadline=started+1400;
             // Selected once from the authenticated General App domain. Only an
             // actually returned leaf removal activates this fixed total interval.
@@ -154,9 +161,17 @@ public final class ProfileOwnedTask {
             requireOwner(expected);long now=owner.platform.now();
             need(now>=started&&now<readDeadline(),"PROFILE_NORMAL_CLEANUP_READ_DEADLINE");
             sampleStarted=now;sampleDeadline=Math.min(readDeadline(),now+1500);
+            readStage=NormalReadStage.UNSTARTED;readStageEntered=readStageReturned=-1;readStageSucceeded=false;completedReads.clear();
         }
         private long freshNow(ProfileOwnedTask expected)throws Exception{
             requireOwner(expected);long now=owner.platform.now();
+            if(generalAppLease&&activated&&sampleStarted>=started&&now>=sampleStarted
+                    &&now<readDeadline()&&now-sampleStarted>=1500){
+                ProfileTaskPolicy.Refusal refused=new ProfileTaskPolicy.Refusal("PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE");
+                refused.initCause(new StaleNormalRead(this,sampleStarted,sampleDeadline,now));
+                if(firstStaleRead.isEmpty())firstStaleRead=readDiagnostic(refused,now);
+                throw refused;
+            }
             need(sampleStarted>=started&&now>=sampleStarted&&now<sampleDeadline&&now<readDeadline()
                     &&now-sampleStarted<1500,"PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE");
             return now;
@@ -207,6 +222,74 @@ public final class ProfileOwnedTask {
         boolean mayAwait(long now){return activated&&!failed&&normalAllowed.getAsBoolean()
                 &&now>=started&&now<convergenceDeadline;}
         void fail(){failed=true;}
+        /** Discard only a read after the original leaf call returned. Any task
+         * effect attempt in this sample permanently excludes replacement. */
+        private boolean replaceStaleRead(ProfileOwnedTask expected,ProfileTaskPolicy.Refusal refused)throws Exception{
+            if(!(refused.getCause() instanceof StaleNormalRead))return false;
+            StaleNormalRead stale=(StaleNormalRead)refused.getCause();requireOwner(expected);
+            long now=owner.platform.now();
+            if(!generalAppLease||staleReadReplaced||stale.phase!=this||!Thread.holdsLock(owner)
+                    ||stale.thread!=Thread.currentThread()||stale.sampleStarted!=sampleStarted
+                    ||stale.sampleDeadline!=sampleDeadline||stale.observed<sampleStarted
+                    ||stale.observed-sampleStarted<1500||now<stale.observed
+                    ||now>=convergenceDeadline||convergenceDeadline-now<=20
+                    ||!activated||leafEntered<started||leafReturned<leafEntered||leafReturned>=originalDeadline
+                    ||sampleStarted<leafReturned||!owner.retiring||owner.identityUnknown
+                    ||!owner.leafRemoveAttempted||!owner.leafRemoved||owner.rootDeleteAttempted||owner.rootRemoved
+                    ||owner.detachedRecentEffectAttempted||owner.detachedRecentPermit!=null||owner.detachedRecentRead!=null
+                    ||rootEntered>=0||rootReturned>=0||displayEntered>=0
+                    ||owner.root==null||owner.leaf==null)return false;
+            staleReadReplaced=true;return true;
+        }
+        private void readEntered(ProfileOwnedTask expected,NormalReadStage stage){
+            if(expected!=owner||!Thread.holdsLock(owner))return;
+            readStage=stage;readStageEntered=owner.platform.now();readStageReturned=-1;readStageSucceeded=false;
+        }
+        private void readReturned(ProfileOwnedTask expected,NormalReadStage stage,boolean succeeded){
+            if(expected!=owner||!Thread.holdsLock(owner)||readStage!=stage)return;
+            readStageReturned=owner.platform.now();readStageSucceeded=succeeded;
+            Map<String,Object> read=new LinkedHashMap<String,Object>();
+            read.put("stage",readStage.name());read.put("entered_elapsed_ms",readStageEntered);
+            read.put("returned_elapsed_ms",readStageReturned);read.put("succeeded",succeeded);
+            if(completedReads.size()==12)completedReads.remove(0);
+            completedReads.add(Collections.unmodifiableMap(read));
+        }
+        private Map<String,Object> readDiagnostic(Throwable error,long observed){
+            Map<String,Object> out=new LinkedHashMap<String,Object>();
+            out.put("stage",readStage.name());out.put("read_entered_elapsed_ms",readStageEntered);
+            out.put("read_returned_elapsed_ms",readStageReturned);out.put("read_succeeded",readStageSucceeded);
+            out.put("completed_reads",Collections.unmodifiableList(new ArrayList<Map<String,Object>>(completedReads)));
+            out.put("sample_started_elapsed_ms",sampleStarted);
+            out.put("observed_elapsed_ms",observed);
+            out.put("sample_age_ms",sampleStarted<0?org.json.JSONObject.NULL:Long.valueOf(observed-sampleStarted));
+            out.put("sample_deadline_elapsed_ms",sampleDeadline);out.put("fixed_total_deadline_elapsed_ms",convergenceDeadline);
+            out.put("leaf_remove_attempted",owner.leafRemoveAttempted);
+            out.put("leaf_call_return_observed",owner.leafRemoved&&leafReturned>=0);
+            out.put("root_delete_attempted",owner.rootDeleteAttempted);
+            out.put("root_call_return_observed",owner.rootRemoved&&rootReturned>=0);
+            out.put("detached_recent_permit_created",owner.detachedRecentPermit!=null);
+            out.put("detached_recent_effect_attempted",owner.detachedRecentEffectAttempted);
+            out.put("detached_recent_effect_entered_elapsed_ms",owner.detachedRecentPermit==null?-1:owner.detachedRecentPermit.entered);
+            out.put("detached_recent_effect_returned_elapsed_ms",owner.detachedRecentPermit==null?-1:owner.detachedRecentPermit.returned);
+            out.put("display_effect_entered_elapsed_ms",displayEntered);
+            List<Map<String,Object>> locations=new ArrayList<Map<String,Object>>();
+            if(error!=null)for(StackTraceElement frame:error.getStackTrace()){
+                String name=frame.getClassName();
+                if(!name.equals("org.trillionnium.hepta.background.ProfileOwnedTask")
+                        &&!name.startsWith("org.trillionnium.hepta.background.ProfileOwnedTask$")
+                        &&!name.equals("org.trillionnium.hepta.background.ProfileTaskPlatform")
+                        &&!name.equals("org.trillionnium.hepta.background.BackgroundTaskOrganizer"))continue;
+                Map<String,Object> item=new LinkedHashMap<String,Object>();
+                item.put("class",name);item.put("method",frame.getMethodName());item.put("line",frame.getLineNumber());
+                locations.add(Collections.unmodifiableMap(item));if(locations.size()==8)break;
+            }
+            out.put("source_locations",Collections.unmodifiableList(locations));
+            return Collections.unmodifiableMap(out);
+        }
+        private void failedRead(ProfileOwnedTask expected,Throwable error){
+            if(expected==owner&&Thread.holdsLock(owner)&&failureRead.isEmpty())
+                failureRead=readDiagnostic(error,owner.platform.now());
+        }
         Map<String,Object> evidence(){
             Map<String,Object> out=new LinkedHashMap<String,Object>();
             out.put("schema","hepta.profile-normal-cleanup-phase.v1");
@@ -218,8 +301,41 @@ public final class ProfileOwnedTask {
             out.put("leaf_effect_entered_elapsed_ms",leafEntered);out.put("leaf_effect_returned_elapsed_ms",leafReturned);
             out.put("root_effect_entered_elapsed_ms",rootEntered);out.put("root_effect_returned_elapsed_ms",rootReturned);
             out.put("display_effect_entered_elapsed_ms",displayEntered);out.put("display_effect_returned_elapsed_ms",displayReturned);
+            if(generalAppLease&&(!firstStaleRead.isEmpty()||!failureRead.isEmpty())){
+                Map<String,Object> diagnostic=new LinkedHashMap<String,Object>();
+                diagnostic.put("schema","hepta.normal-cleanup-read-diagnostics.v1");
+                diagnostic.put("first_stale_read",firstStaleRead.isEmpty()?org.json.JSONObject.NULL:firstStaleRead);
+                diagnostic.put("failed_read",failureRead.isEmpty()?org.json.JSONObject.NULL:failureRead);
+                diagnostic.put("complete_read_replacement_count",staleReadReplaced?1:0);
+                diagnostic.put("maximum_complete_read_replacements",1);
+                diagnostic.put("discarded_sample_accepted",false);diagnostic.put("diagnostics_grant_authority",false);
+                out.put("read_diagnostics",Collections.unmodifiableMap(diagnostic));
+            }
             out.put("business_admission_restored",false);out.put("serialized_evidence_is_authority",false);
             return Collections.unmodifiableMap(out);
+        }
+    }
+    private enum NormalReadStage {
+        UNSTARTED, INSTALLATION_RECHECK, SCOPED_SNAPSHOT_BEFORE_RECENTS,
+        RECENTS_AND_DETACHED_CHECK, SCOPED_SNAPSHOT_AFTER_RECENTS,
+        OWNED_ROOTS, OWNED_CHILDREN, FINAL_ROOT_PAIR, TASK_ABSENCE
+    }
+    private interface NormalCleanupRead<T>{T read()throws Exception;}
+    private <T>T normalCleanupRead(NormalReadStage stage,NormalCleanupRead<T> read)throws Exception{
+        CleanupPhase phase=normalCleanupPhase;
+        if(phase==null||!phase.generalAppLease)return read.read();
+        phase.readEntered(this,stage);boolean succeeded=false;
+        try{T result=read.read();succeeded=true;return result;}
+        finally{phase.readReturned(this,stage,succeeded);}
+    }
+    /** Only freshNow creates this typed rejection. The rejected sample carries
+     * no task/recents/display authority and is never reused by a replacement. */
+    private static final class StaleNormalRead extends Exception {
+        private static final long serialVersionUID=1L;
+        final CleanupPhase phase;final long sampleStarted,sampleDeadline,observed;
+        final Thread thread=Thread.currentThread();
+        private StaleNormalRead(CleanupPhase phase,long started,long deadline,long observed){
+            this.phase=phase;sampleStarted=started;sampleDeadline=deadline;this.observed=observed;
         }
     }
     /** The live owner, never a serialized ID, creates this optional close phase.
@@ -1031,31 +1147,39 @@ public final class ProfileOwnedTask {
                 }
                 if(normalCleanupPhase==null)requireNormalFresh();
                 while(platform.now()<retirementReadDeadline(deadline)){
+                    try{
                     beginNormalRead();
                     if(returnedLeafRetirementRead!=null)returnedLeafRetirementRead.beginRead(this);
-                    actual(false);
+                    normalCleanupRead(NormalReadStage.INSTALLATION_RECHECK,()->{actual(false);return null;});
                     // Normal public cleanup records complete history before the final live census.
                     // A waiting live leaf must retain a freshly validated owner pair.
                     // The unchanged final live pair and effect guard still fence root deletion.
                     ProfileTaskPolicy.Recents normalRecent;
                     try{
-                        normalRecent=normalCleanupPhase!=null&&publicHistory!=null
-                                ?readRetirementRecents(platform.snapshot()):null;
+                        normalRecent=null;
+                        if(normalCleanupPhase!=null&&publicHistory!=null){
+                            ProfileTaskPolicy.Snapshot beforeRecent=normalCleanupRead(
+                                    NormalReadStage.SCOPED_SNAPSHOT_BEFORE_RECENTS,()->platform.snapshot());
+                            normalRecent=normalCleanupRead(NormalReadStage.RECENTS_AND_DETACHED_CHECK,
+                                    ()->readRetirementRecents(beforeRecent));
+                        }
                     }catch(ReturnedEmptyLeafPending pending){
                         // No recents/history sample or effect survives this transitional TaskInfo.
                         // Only the original phase deadline permits another complete read.
                         requireNormalFresh();platform.pause();continue;
                     }
-                    ProfileTaskPolicy.Snapshot current=platform.snapshot();personalAudit=current.personalAudit(target,personal);
+                    ProfileTaskPolicy.Snapshot current=normalCleanupRead(
+                            NormalReadStage.SCOPED_SNAPSHOT_AFTER_RECENTS,()->platform.snapshot());
+                    personalAudit=current.personalAudit(target,personal);
                     boolean liveLeafGone=leaf==null||!current.allIds.contains(leaf.id);
                     List<BackgroundOwnedSingleTask.Task> sampledRoots=null,sampledChildren=null;
                     if(publicHistory!=null&&liveLeafGone){
                         // Keep actual retained root/children from the same bounded interval.
                         // Without a normal phase, the original history-last ordering remains.
-                        sampledRoots=checked(platform.roots());
+                        sampledRoots=normalCleanupRead(NormalReadStage.OWNED_ROOTS,()->checked(platform.roots()));
                         if(sampledRoots.size()==1){
                             requireRootIdentity(sampledRoots.get(0));
-                            sampledChildren=checked(platform.children(root.token));
+                            sampledChildren=normalCleanupRead(NormalReadStage.OWNED_CHILDREN,()->checked(platform.children(root.token)));
                         }
                     }
                     ProfileTaskPolicy.Recents recent;
@@ -1084,7 +1208,8 @@ public final class ProfileOwnedTask {
                                     :platform.deleteRoot(root.token,()->requireNormalFresh());
                             need(removed,"PROFILE_ROOT_DELETE_NOT_ACCEPTED");rootRemoved=true;
                         }else{
-                            normalCleanupFinalPair(false);need(!rootDeleteAttempted,"PROFILE_NORMAL_CLEANUP_ROOT_REPLAY");
+                            normalCleanupRead(NormalReadStage.FINAL_ROOT_PAIR,()->{normalCleanupFinalPair(false);return null;});
+                            need(!rootDeleteAttempted,"PROFILE_NORMAL_CLEANUP_ROOT_REPLAY");
                             rootDeleteAttempted=true;
                             need(platform.deleteRoot(root.token,()->normalCleanupPhase.claimRoot(this)),"PROFILE_ROOT_DELETE_NOT_ACCEPTED");
                             rootRemoved=true;normalCleanupPhase.returnedRoot(this);
@@ -1094,6 +1219,13 @@ public final class ProfileOwnedTask {
                     // Any unrelated profile leaf or task on this display vetoes further cleanup.
                     current.requireOnlyOwned(target,display,root.id,liveLeafGone?-1:leaf.id);
                     platform.pause();
+                    }catch(ProfileTaskPolicy.Refusal refused){
+                        // Only this General phase's first typed rejection of a
+                        // still effect-free sample may discard the whole
+                        // local sample; the next iteration re-reads every source.
+                        if(normalCleanupPhase==null||!normalCleanupPhase.replaceStaleRead(this,refused))throw refused;
+                        platform.pause();
+                    }
                 }
                 need(rootRemoved,"PROFILE_LEAF_RETIRE_NOT_CONFIRMED");
             }else{
@@ -1102,12 +1234,12 @@ public final class ProfileOwnedTask {
                 if(normalCleanupPhase==null)requireNormalFresh();
             }
             while(platform.now()<retirementReadDeadline(deadline)){
-                beginNormalRead();boolean gone=absent();requireNormalFresh();
+                beginNormalRead();boolean gone=normalCleanupRead(NormalReadStage.TASK_ABSENCE,()->absent());requireNormalFresh();
                 if(gone)return;platform.pause();
             }
             need(false,"PROFILE_RETIRE_ABSENCE_UNCONFIRMED");
         }catch(Exception error){
-            if(normalCleanupPhase!=null)normalCleanupPhase.fail();
+            if(normalCleanupPhase!=null){normalCleanupPhase.failedRead(this,error);normalCleanupPhase.fail();}
             if(returnedLeafRetirementRead!=null){
                 returnedLeafRetirementRead.failureCode=error instanceof ProfileTaskPolicy.Refusal
                         ?"PROFILE_POLICY_REFUSAL":"OTHER_RETIREMENT_EXCEPTION";

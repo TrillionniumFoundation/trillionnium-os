@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.normal-stale-source-pins.v1",
+  "source_bundle": {
+    "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/candidate-r7.bundle.json.gz",
+    "bytes": 149586,
+    "sha256": "7230b5e9fd01cbcbcf264595db2d439096a3a611904224c173a68aca6f5c68e8"
+  },
+  "files": [
+    {
+      "path": "BusinessNormalCleanupReadConsumerHostTest.java",
+      "bytes": 5699,
+      "sha256": "3297662f97dfc68076f0df3d126f2947df5f027e29f52df04aa45c7fbc7e26c1"
+    },
+    {
+      "path": "NormalCleanupReadConsumerHostTest.java",
+      "bytes": 7163,
+      "sha256": "d159ccead25c996c1d39fb7414f1e4192c559bcf51cfeb601b48e9dad783904f"
+    },
+    {
+      "path": "NormalCleanupStaleReadHostTest.java",
+      "bytes": 16409,
+      "sha256": "cacbdbde276b1e102b31acfebf82a4122fd44eb6a7f0ed172a33af55cba20a10"
+    },
+    {
+      "path": "run_host.py",
+      "bytes": 9748,
+      "sha256": "b1c9007eb3de82e0f17fca60729dab547d3775e857c1c6ab392fe8ba5ee161bc"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/NormalCleanupReadEvidence.java",
+      "bytes": 7128,
+      "sha256": "16ef7ac4ad4922b2453b494e7e469bbf4b999e6487951ba5f97b2e9ffc1adf2d"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "bytes": 233528,
+      "sha256": "6c3d17aade09b9d5927b661d829f2b4e05cc3403c934f8e5feaf37947c474c9e"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java",
+      "bytes": 318391,
+      "sha256": "c516d90620a2dcc2e8d3d5c257eb9954bf6effd57d508d9e1c7580b1581f9c11"
+    },
+    {
+      "path": "src/org/trillionnium/hepta/local/BackgroundSession.java",
+      "bytes": 196457,
+      "sha256": "cc29979114d23c577b768d96d833a001aa3225a2c95f3b95d3fa3ade60f12bb4"
+    }
+  ]
+}
