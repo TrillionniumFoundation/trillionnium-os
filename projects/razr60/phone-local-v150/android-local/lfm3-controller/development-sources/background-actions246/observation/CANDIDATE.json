@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.general-app-missing-ax-node-candidate.v2",
+  "preimage": {
+    "bytes": 53170,
+    "sha256": "7c8e048f81f9ac5417c6617eae53cc7d4690db0907b346d6529f310e457a9e92"
+  },
+  "candidate": {
+    "path": "/workspace/scratch/2817368e5cf7/observation246/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+    "bytes": 53566,
+    "sha256": "9aff5da1eed6506736fdbfc963814b0cb455295355251f1e1303a8bc7c21f4c3"
+  },
+  "observed_failures": [
+    {
+      "task_id": "0efa749265a54bdaba9ddf42872c467a",
+      "version": 245,
+      "error": "GENERAL_APP_ROOT_UNAVAILABLE",
+      "accepted_actions": 1,
+      "model_rounds": 1,
+      "business_success": false,
+      "original_result_sha256": "a5ba82e752b3278e517b5f532e666dabca94b2c0ed59ad94cbabf14aefb8ce62"
+    },
+    {
+      "task_id": "8630e49229ec4d9eabc484b9bd81c240",
+      "version": 245,
+      "error": "GENERAL_APP_CHILD_UNAVAILABLE",
+      "accepted_actions": 0,
+      "model_rounds": 0,
+      "business_success": false,
+      "original_result_sha256": "e687241ee4aae692343d8adb9311c189300d6141c045df0eeea0c8e79e432e31"
+    }
+  ],
+  "retry_policy": "existing 20-round session loop; original deadline; missing root/child/target path discard current graph before action claim; no accepted action replay",
+  "changed_dispatch_logic": false,
+  "changed_session_logic": false,
+  "null_nodes_do_not_authorize_action": true,
+  "phone_success_demonstrated": false
+}
