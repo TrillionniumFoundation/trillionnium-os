@@ -1,0 +1,69 @@
+{
+  "actual_installation": {
+    "bytes": 255721,
+    "sha256": "c1b01366566ee48c579b5407b7185346696bae391aaafb363a0f3c4dcfa14ee0"
+  },
+  "all_job_streams_complete": true,
+  "all_jobs_exit_zero": true,
+  "app_result": {
+    "bytes": 426,
+    "sha256": "8cc413c80f3eb60e789558e3471a6efd1f7f7c8bdf07781727b3bca0f439f316"
+  },
+  "automatic_retry": false,
+  "business_app_inputs": 0,
+  "business_starts": 0,
+  "cleanup_target": "owned virtual display only",
+  "complete240_production_contract_verified": true,
+  "complete_recovery_archive_leaves": 7,
+  "cover_screen_inputs": 0,
+  "current_phone_idle_claimed": false,
+  "direct_private_mutations": 0,
+  "durable_original_jobs": 5,
+  "final_controller_state": {
+    "bytes": 17028,
+    "sha256": "6d73dafc29727cc799be2d660ca9d556135c6ded6234ba7ee334936bb73fd3b1"
+  },
+  "full_readback": {
+    "bytes": 30238,
+    "sha256": "fd92480c8e971053ac029ee960be1f6eb13b7ceb60e026389d96dac9cb513e81"
+  },
+  "hash_checked_original_files": 36,
+  "host_external_model_requests": 0,
+  "independent_root_review": {
+    "bytes": 4141,
+    "sha256": "da0dda79e0e81f0bbdd61cbe01eda17a8bbe3004b25c91529204f7fd928906e3"
+  },
+  "installed_apk_sha256": "f7bd7f0fd04bc0ca2a2d0d5e3d8c2b42f2220a2febb2f6003483956c51cd7dfc",
+  "journal_retired_by_app": true,
+  "main_screen_inputs": 0,
+  "model_requests": 0,
+  "new_business_requires_fresh_general_journal_and_resource_checks": true,
+  "new_business_success": false,
+  "nine_field_private_metadata_checked": true,
+  "normal_app_cleanup_inputs": 1,
+  "old_business_success": false,
+  "old_failed_result_preserved": true,
+  "owned_ui_released": true,
+  "passed": true,
+  "production_contract_result": {
+    "bytes": 2873,
+    "sha256": "6004d41e05d2f268923069b2ad8387cb8858716fdefcee02dccdc9ff8ebef2b2"
+  },
+  "raw_phone_observations_published": false,
+  "release_result": {
+    "bytes": 1916,
+    "sha256": "bbbde4627bccc4a73eef1913f2daf837469dcc1f1fd8c711ac0d5a7b4a486cb1"
+  },
+  "release_source_projection_updated": false,
+  "root_java_reexecution": false,
+  "saved_completion": {
+    "bytes": 3015,
+    "sha256": "5c96b136649d6fd015c9fadf585df51a5a6a90a54f0774ff0b22d42dd08a595d"
+  },
+  "saved_result_grants_action_authority": false,
+  "schema": "hepta240.public-normal-app-recovery.v1",
+  "scope": "One exact preserved General task was recovered through the normal installed240 UI on a new owned virtual display. The App retired its journal; the ordinary controller then released its own display. Business tests are separate.",
+  "secret_bodies_exported": false,
+  "version_code": 240,
+  "version_name": "0.240.0-geniex013-bg-physical-v2"
+}

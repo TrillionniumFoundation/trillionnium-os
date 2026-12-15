@@ -55,8 +55,13 @@ single package update to installed240 have now completed. Both actual pre/post
 General v2 checks accepted the current framework observations while preserving
 the pending journal and all persistent data. See
 `../general-physical-v2/INSTALL240-QUALIFICATION.json` for the separate update
-result. Normal App recovery and business tests remain open. This publication
-does not update the release-source projection or claim business completion.
+result. Subsequent normal App recovery has now completed on a new owned
+virtual display: one cleanup input, App journal retirement, and verified
+release of that display. All five original jobs completed successfully, with
+zero main-screen, cover-screen or business input. See
+`../general-physical-v2/RECOVERY240-QUALIFICATION.json`. New business tests retain
+their separate current-state admission and remain open. The release-source
+projection is unchanged.
 
 ## Test inputs
 
