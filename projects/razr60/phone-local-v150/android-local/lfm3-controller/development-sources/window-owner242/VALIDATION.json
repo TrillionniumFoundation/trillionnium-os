@@ -1,0 +1,38 @@
+{
+  "schema": "hepta242.wm-owner-public-validation.v1",
+  "version_code": 242,
+  "source_sha256": "b95e3828c93b682c4fbaf286300ae0ade123848d04dd758d76cded2a27ae5d72",
+  "full_java_sources": 385,
+  "full_classes": 1743,
+  "baseline_cases": 15,
+  "baseline_assertions": 19,
+  "candidate_cases": 15,
+  "candidate_assertions": 34,
+  "production_classes_shadowed": false,
+  "production_jar": {
+    "bytes": 5156078,
+    "path": "/home/qq/hepta-2817368e-integrated242-r1/build-r2/compiled-app.jar",
+    "sha256": "294cbdaf3f38886eeab81e5738ed816894998fd0531bb4c22d2177ab6532b7b2"
+  },
+  "host_regression": {
+    "path": "/home/qq/hepta-2817368e-wm_uid_fix/product242-regression-r1/RESULT.json",
+    "bytes": 10574,
+    "sha256": "ef130a2f86727e510e3d21c5e6566d6067fad6db5751ae03ab6f6d048eb2a891"
+  },
+  "build": {
+    "bytes": 73096,
+    "path": "/home/qq/hepta-2817368e-integrated242-r1/build-r2/RESULT.json",
+    "sha256": "186a261d5e488025b2525a27daec1eea9892a3f9696c17e0c560e160e675be55"
+  },
+  "signed_apk": {
+    "bytes": 48022958,
+    "path": "/home/qq/hepta-2817368e-integrated242-r1/sign-r1/hepta-local-0.242.0-geniex013-wm-identity.apk",
+    "sha256": "67ec3dbc2526d8f6bc88c5fae6847a6146e324cd493072adf12fb1ee696cc47e"
+  },
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "real_window_snapshot_count": 27,
+  "original_failure_window_dump_captured": false,
+  "synthetic_cross_user_cases": 3,
+  "phone_business_verified": false,
+  "old_session_cleanup_verified": false
+}
