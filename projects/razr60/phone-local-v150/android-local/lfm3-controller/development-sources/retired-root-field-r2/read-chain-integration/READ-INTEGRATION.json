@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.retired-read.integration-publication.v1",
+  "status": "SOURCE_INTEGRATION_PASSED",
+  "production_source_changes_this_round": 0,
+  "candidate_source_sha256": "7b1efb999f2985eceaee4385437f16a8e4fff5441b2039c6c0e2ceb5ff89a9f5",
+  "baseline_source_sha256": "6988e0e5522cd03b79cff3a968a6af8b1a9ae8ad9cad3e9a98e843bf8dcdf00a",
+  "source_manifest_sha256": "cf5a6a59c42d62f05cd85f138b86ba6cebe7d6880f9af8e3351b02701bf63123",
+  "fixture": {
+    "path": "RetiredReadIntegration.java",
+    "bytes": 26058,
+    "sha256": "2388d5682f20519db77fd4787904945b3c9e1177e01db4757ba5db6ce9bcc0b0"
+  },
+  "portable_runner": {
+    "path": "run_read_integration.py",
+    "bytes": 12698,
+    "sha256": "46f2d4b0d4532db78bedeebe69726b8cdc1a6e55e73aaf663848144fd2f52de5"
+  },
+  "source_counts": {
+    "production": 46,
+    "official_json_java_20240303": 25
+  },
+  "class_counts": {
+    "json": 30,
+    "platform": 1,
+    "baseline": 197,
+    "candidate": 197,
+    "fixture": 3
+  },
+  "recompiled_classes_compared_with_original": {
+    "baseline": {
+      "count": 197,
+      "all_match_retained_compilation": true
+    },
+    "candidate": {
+      "count": 197,
+      "all_match_retained_compilation": true
+    },
+    "json": {
+      "count": 30,
+      "all_match_retained_compilation": true
+    },
+    "platform": {
+      "count": 1,
+      "all_match_retained_compilation": true
+    }
+  },
+  "changed_production_classes": [
+    "org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.class"
+  ],
+  "runtime_version": "openjdk 21.0.13.1 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+  "source_target": 8,
+  "release_api_binding_claimed": false,
+  "original_read_chain_execution": {
+    "path": "continuation81/background_validation/execution-r1/RESULT.json",
+    "bytes": 289972,
+    "sha256": "9c3b11c2e2f4ace586cb2af0adfd751986c240ae17b3397012ae203a8223550c"
+  },
+  "portable_execution": {
+    "path": "continuation81/background_validation/portable-execution-r1/RESULT.json",
+    "bytes": 318688,
+    "sha256": "cfc7655cacd9e3f560ec5a6bafe2f2274f84b8bb0715eead3ec36630884b2277"
+  },
+  "purpose_of_portable_execution": "Resolve dependency on absolute workspace paths and prior compiler manifests; compile exact sources afresh without rerunning original59 classification cases.",
+  "modes": {
+    "baseline": {
+      "summary": {
+        "schema": "hepta.retired-read.integration.v1",
+        "mode": "baseline",
+        "all_pass": true,
+        "phone_operations": 0,
+        "cases": 2,
+        "names": [
+          "complete explicit-process detached control reaches both consumers",
+          "baseline omission fails before a current resource reader is called"
+        ],
+        "framework_constructor_calls": 0,
+        "framework_time_calls": 0,
+        "assertions": 7,
+        "actual239_qualification": false,
+        "android_qualification": false
+      },
+      "exit_code": 0,
+      "loaded_production_classes": 50,
+      "stdout": {
+        "path": "run-baseline.stdout",
+        "bytes": 536,
+        "sha256": "75cfd9785afe5b0b1b4d376fba0047968a766d5d0e556ef9102dcf9f21a9a93c"
+      },
+      "stderr": {
+        "path": "run-baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "class_load_log": {
+        "path": "baseline-class-load.log",
+        "bytes": 83572,
+        "sha256": "c09934bc1a0d65090d01f054c7fea015a3d7c102861be2679edd7cf6b091f558"
+      }
+    },
+    "candidate": {
+      "summary": {
+        "schema": "hepta.retired-read.integration.v1",
+        "mode": "candidate",
+        "all_pass": true,
+        "phone_operations": 0,
+        "cases": 19,
+        "names": [
+          "complete explicit-process detached control reaches both consumers",
+          "complete no-process detached read reaches both final consumers",
+          "complete no-process empty-fragment read reaches both consumers",
+          "companion secondary HOME requires the independently verified detached display",
+          "missing foreign read cannot promote provisional absence",
+          "raw-only public parser remains strict",
+          "recorded observations cannot become either current physical consumer",
+          "completed read keeps its original deadline at both consumers",
+          "completed read cannot cross threads",
+          "new recents bytes cannot reuse a completed snapshot",
+          "changed installation identity cannot reuse a completed snapshot",
+          "a detached task reappearing in complete AM invalidates prior proof",
+          "DM lookup presence refuses before current absence is returned",
+          "personal user-zero Ctrip navigation is not target-user business identity",
+          "navigation between nonmatching recents and AM remains a discarded sample",
+          "switching main to a different user-zero App preserves business device identity",
+          "target profile on main is refused before foreign-resource source",
+          "target identity cannot masquerade as detached foreign candidate",
+          "main-screen target IME is still fenced after foreign proof"
+        ],
+        "framework_constructor_calls": 0,
+        "framework_time_calls": 0,
+        "assertions": 58,
+        "actual239_qualification": false,
+        "android_qualification": false
+      },
+      "exit_code": 0,
+      "loaded_production_classes": 53,
+      "stdout": {
+        "path": "run-candidate.stdout",
+        "bytes": 2768,
+        "sha256": "3cd6750b51cd06bacc9c2acfc7cebd8f1f3597a1617f75b21f1e6f104b101098"
+      },
+      "stderr": {
+        "path": "run-candidate.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "class_load_log": {
+        "path": "candidate-class-load.log",
+        "bytes": 93334,
+        "sha256": "8c82fba0e926898ac1973be3d4233007854b384a8a62d728eae5d2d64459acd1"
+      }
+    }
+  },
+  "input_hashes_unchanged": true,
+  "class_hashes_unchanged": true,
+  "original_59_classification_cases_reexecuted": false,
+  "actual239_jar_qualification": false,
+  "android_runtime_qualification": false,
+  "device_absence_or_recovery_proved": false,
+  "phone_operations": 0,
+  "native_libraries_executed": false,
+  "product_implementation_stubs": 0,
+  "full_raw_evidence_retained_locally": true,
+  "archive_destination": "Hepta_Razr_239_Continuation.zip"
+}
