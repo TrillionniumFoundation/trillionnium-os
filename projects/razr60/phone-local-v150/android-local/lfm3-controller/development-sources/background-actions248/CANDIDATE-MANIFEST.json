@@ -1,0 +1,112 @@
+{
+  "base": {
+    "RESULT.json": {
+      "bytes": 88857,
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/build-r1/RESULT.json",
+      "sha256": "6f1f2efbc8aaea78e7748fabaef67d30104f262f64ebc0a3d1ac0f62db79d732"
+    },
+    "SOURCE-MANIFEST.json": {
+      "bytes": 224847,
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/build-r1/SOURCE-MANIFEST.json",
+      "sha256": "36c5b469cc7f3152739554b0c959d410b657808cfb0c8bc69a4c0412cbe0e793"
+    },
+    "compiled-app.jar": {
+      "bytes": 5181382,
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/build-r1/compiled-app.jar",
+      "sha256": "384a2c82b2ba8df5e56c464f2ad5e7f00595d3cc68b1952e00b8eb82bec5cbd8"
+    },
+    "hepta-local-0.247.0-geniex013-bg-actions-unsigned.apk": {
+      "bytes": 48026239,
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/build-r1/hepta-local-0.247.0-geniex013-bg-actions-unsigned.apk",
+      "sha256": "a678c153224b4312330a09e4bf298b3d5e1587d5c533ef52efd21c610bf86f66"
+    }
+  },
+  "baseline_java_sources": 385,
+  "baseline_source_files": 1519,
+  "expected_java_sources": 386,
+  "full_integrated_affected_regressions_pending": true,
+  "mobi_bound_observation_routing": true,
+  "mobile_candidate_manifest": {
+    "bytes": 2014,
+    "path": "/home/qq/hepta-2817368e-mobi-general248-r2/CANDIDATE.json",
+    "sha256": "d662feff0bde7819ba844c11d961e8f9d2f2ded39f11adc7dc52c5c57d311372"
+  },
+  "model_executions": 0,
+  "model_pin_changes": 0,
+  "native_payload_changes": 0,
+  "native_payload_members": 44,
+  "native_payload_sha256": "ad76d6f90565235f59326e2e2a71f52ac6fece7b48f1ab0247016b6904e8349f",
+  "normal_candidate_receipt": {
+    "bytes": 62955,
+    "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/candidate-r7/regression-r1/RESULT.json",
+    "sha256": "1324f9766596084fca5f7e6399f3c96099e41e53554bb4867d83f3ae0059d405"
+  },
+  "normal_source_manifest": {
+    "bytes": 2964,
+    "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/candidate-r7/SOURCE-ONLY-r7.json",
+    "sha256": "a62176a2b63e5afff5037ac68cca3c03c41068476f360ed7c75ea7d449808000"
+  },
+  "normal_stale_bounded_one_read": true,
+  "patches": [
+    {
+      "before_sha256": null,
+      "bytes": 7128,
+      "relative": "src/org/trillionnium/hepta/background/NormalCleanupReadEvidence.java",
+      "sha256": "16ef7ac4ad4922b2453b494e7e469bbf4b999e6487951ba5f97b2e9ffc1adf2d",
+      "source": "/home/qq/hepta-2817368e-normal-stale-after246-r1/candidate-r7/src/org/trillionnium/hepta/background/NormalCleanupReadEvidence.java"
+    },
+    {
+      "before_sha256": "f892049dc2824a307647dbddd422890154e65b9200e3a0bb08423fa7f3849705",
+      "bytes": 233528,
+      "relative": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "sha256": "6c3d17aade09b9d5927b661d829f2b4e05cc3403c934f8e5feaf37947c474c9e",
+      "source": "/home/qq/hepta-2817368e-normal-stale-after246-r1/candidate-r7/src/org/trillionnium/hepta/background/ProfileOwnedTask.java"
+    },
+    {
+      "before_sha256": "48fb7f856e841ffcca7e39cb20d73b68d4dccf38e4635b1bbefebd2ab3e5655f",
+      "bytes": 318391,
+      "relative": "src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java",
+      "sha256": "c516d90620a2dcc2e8d3d5c257eb9954bf6effd57d508d9e1c7580b1581f9c11",
+      "source": "/home/qq/hepta-2817368e-normal-stale-after246-r1/candidate-r7/src/org/trillionnium/hepta/background/PublicProfileBusinessAbsenceRecovery.java"
+    },
+    {
+      "before_sha256": "151bb97e297866603b24c105ba6728b6880e7b12801a8427b1c38d16e0a19b5d",
+      "bytes": 196457,
+      "relative": "src/org/trillionnium/hepta/local/BackgroundSession.java",
+      "sha256": "cc29979114d23c577b768d96d833a001aa3225a2c95f3b95d3fa3ade60f12bb4",
+      "source": "/home/qq/hepta-2817368e-normal-stale-after246-r1/candidate-r7/src/org/trillionnium/hepta/local/BackgroundSession.java"
+    },
+    {
+      "before_sha256": "139f43b8f2fdffc653c33d994a3c87785f998bdd8803fbd82c52aff011ab02f8",
+      "bytes": 55570,
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "sha256": "7535bbaf744668a3b889dc3d5fa9ed15a70c972b1ec51dfa075ac815dbf9f53a",
+      "source": "/home/qq/hepta-2817368e-mobi-general248-r2/src/org/trillionnium/hepta/local/GeneralAppSession.java"
+    },
+    {
+      "before_sha256": "8918e92fc4e727463c0f381848a2eabc7704b912ad0f88767e627cdca0b99135",
+      "bytes": 68369,
+      "relative": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "sha256": "a1e7d8a2db489c2133625aa4a6bbc8e955de43836278d0544e4b8b293de28268",
+      "source": "/home/qq/hepta-2817368e-mobi-general248-r2/src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    },
+    {
+      "before_sha256": "674727b3a41bd9d1a472c5ce93091b862579a1cd3cb692f9029bd6207e0dea16",
+      "bytes": 154090,
+      "relative": "src/org/trillionnium/hepta/local/MainActivity.java",
+      "sha256": "bbc24535a8151abaf58cccc415706c80865baff7d55e33c00ebf18b9e2cdefd6",
+      "source": "/home/qq/hepta-2817368e-mobi-general248-r2/src/org/trillionnium/hepta/local/MainActivity.java"
+    }
+  ],
+  "phone_operations": 0,
+  "retained_final_current_join": true,
+  "schema": "hepta248.complete-source-candidate.v1",
+  "signing_operations": 0,
+  "source_boundaries": {
+    "bytes": 16655,
+    "path": "/home/qq/hepta-2817368e-integrated248-r2/SOURCE-BOUNDARIES.json",
+    "sha256": "e029fde2cad4e5c841d7155dd793289c3fc80200a97040cba4e0354a89dfb2e5"
+  },
+  "unsigned_build_only": true,
+  "version_code": 248
+}
