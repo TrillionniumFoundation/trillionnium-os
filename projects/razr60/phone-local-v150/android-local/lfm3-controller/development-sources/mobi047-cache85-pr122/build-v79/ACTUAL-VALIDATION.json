@@ -1,0 +1,1340 @@
+{
+  "ABI": {
+    "NDK_available": true,
+    "NDK_revision": "28.2.13676358",
+    "nine_ARM_dependencies_verified": 9,
+    "observed": {
+      "ARM_runtime_libraries_requiring_source_rebuild": [],
+      "DSP_ABI_comparison": {
+        "added": [],
+        "after_defined_symbols": 88,
+        "before_defined_symbols": 88,
+        "changed": {},
+        "removed": []
+      },
+      "passed": true,
+      "private_DSP_written": false,
+      "private_executable_sections_unchanged": true,
+      "worker_source_rebuild_needed_for_new_runtime_header": true
+    },
+    "original_result": {
+      "bytes": 40564,
+      "sha256": "44a9eb97aed4b31d35f3711a31b64b624a133f1fcad4f220078356d913b618c3"
+    },
+    "worker_or_APK_updated": false
+  },
+  "build": {
+    "observed": {
+      "ELF": {
+        "ELF_class": 32,
+        "SWIV_sections": [
+          {
+            "bytes": 16,
+            "offset": 1011000
+          }
+        ],
+        "e_flags": "0x79",
+        "e_machine": 164,
+        "e_type": 3,
+        "little_endian": true
+      },
+      "actual_link_matches_planned": true,
+      "complete_sdk_verified_before_and_after": true,
+      "elapsed_seconds": 44.175,
+      "passed": true,
+      "source_members": 157
+    },
+    "original_result": {
+      "bytes": 18870,
+      "sha256": "75db2968f36329e1088084e466058e11d98519d6efe230b6c3f11b544d5c573b"
+    },
+    "raw_DSP": {
+      "bytes": 1011016,
+      "sha256": "f66e3afb43b36f938acd109722a60521e26d23316b812ed0bb28e801e3d6407a"
+    }
+  },
+  "full_native_DSP_library_executed": false,
+  "host_dependency_repair": {
+    "observed": {
+      "SDK_modified": false,
+      "all_observed_inputs_unchanged": true,
+      "host_loader_list_verified": true,
+      "libraries": [
+        {
+          "bytes": 149736,
+          "file": "libncurses.so.5.9",
+          "needed": [
+            "libtinfo.so.5",
+            "libc.so.6"
+          ],
+          "package": "libncurses5",
+          "sha256": "0ca0129cf026cf9ca90fad055ee04192fe7582c04f301991bd04b22a8887605f",
+          "soname": "libncurses.so.5",
+          "symlink_target": "libncurses.so.5.9"
+        },
+        {
+          "bytes": 191928,
+          "file": "libtinfo.so.5.9",
+          "needed": [
+            "libc.so.6"
+          ],
+          "package": "libtinfo5",
+          "sha256": "a5edbc2cf082a33a4cca3606c22369f07f8862652a878b6d967332c8cba9ebac",
+          "soname": "libtinfo.so.5",
+          "symlink_target": "libtinfo.so.5.9"
+        }
+      ],
+      "passed": true,
+      "system_package_installations": 0
+    },
+    "original_result": {
+      "bytes": 18781,
+      "sha256": "c87fbead7cbcc69011de2a80d4678dcbb714f51c90d4635727f67a525fb7bb83"
+    }
+  },
+  "objects": {
+    "observed": {
+      "actual_link_object_binding_passed": true,
+      "all_observed_files_unchanged_after_audit": true,
+      "object_count": 37,
+      "object_format_inspection": "File magic or ELF header only; LLVM IR content is not parsed",
+      "passed": true
+    },
+    "original_result": {
+      "bytes": 27735,
+      "sha256": "3c7ad239c3202ec668a493eb0fe85955ab2049b19edc6f770bcddea923baf316"
+    },
+    "semantic_IR_audit_performed": false
+  },
+  "phone_operations": 0,
+  "physical_DSP_executions": 0,
+  "runtime_activation_allowed": false,
+  "schema": "hepta.native-build.actual-validation-publication.v1",
+  "simulator_first_attempt": {
+    "observed": {
+      "error": {
+        "message": "HOST command failed: simulate-probe",
+        "type": "RuntimeError"
+      },
+      "passed": false,
+      "simulator_invocations_completed": 0,
+      "simulator_launch_attempts": 1
+    },
+    "original_result": {
+      "bytes": 6706,
+      "sha256": "00688f76bfc0da6e1f50731bce857edffc948298fb0ee593a213a7a565b73f18"
+    }
+  },
+  "simulator_followup": {
+    "SDK_before_equals_after": true,
+    "comparison": {
+      "candidate_cases": 24,
+      "candidate_failed_lanes": 0,
+      "candidate_passed": true,
+      "cases": [
+        {
+          "case": "zero",
+          "failed_lanes": 32,
+          "first_failures": [
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 1
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 2
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 4
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 5
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 7
+            }
+          ],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 9.5367431640625e-07,
+          "n": 32,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "zero",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "sparse",
+          "failed_lanes": 5,
+          "first_failures": [
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 10
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 17
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 24
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 31
+            }
+          ],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 9.5367431640625e-07,
+          "n": 32,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "sparse",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 1.9073486328125e-06,
+          "n": 32,
+          "passed": true,
+          "variant": "control"
+        },
+        {
+          "case": "dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "underflow",
+          "failed_lanes": 32,
+          "first_failures": [
+            {
+              "actual_bits": "f9800001",
+              "expected_bits": "80000200",
+              "lane": 0
+            },
+            {
+              "actual_bits": "79800001",
+              "expected_bits": "00000200",
+              "lane": 1
+            },
+            {
+              "actual_bits": "f9800001",
+              "expected_bits": "80000200",
+              "lane": 2
+            },
+            {
+              "actual_bits": "79800001",
+              "expected_bits": "00000200",
+              "lane": 3
+            },
+            {
+              "actual_bits": "f9800001",
+              "expected_bits": "80000200",
+              "lane": 4
+            },
+            {
+              "actual_bits": "79800001",
+              "expected_bits": "00000200",
+              "lane": 5
+            },
+            {
+              "actual_bits": "f9800001",
+              "expected_bits": "80000200",
+              "lane": 6
+            },
+            {
+              "actual_bits": "79800001",
+              "expected_bits": "00000200",
+              "lane": 7
+            }
+          ],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 8.307675964007756e+34,
+          "n": 32,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "underflow",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "cancellation",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "control"
+        },
+        {
+          "case": "cancellation",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "large_dyadic",
+          "failed_lanes": 11,
+          "first_failures": [
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 9
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 12
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 15
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 18
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 21
+            }
+          ],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 1125899906842624.0,
+          "n": 32,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "large_dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "zero",
+          "failed_lanes": 32,
+          "first_failures": [
+            {
+              "actual_bits": "377c0000",
+              "expected_bits": "00000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "36f80000",
+              "expected_bits": "00000000",
+              "lane": 1
+            },
+            {
+              "actual_bits": "36700000",
+              "expected_bits": "00000000",
+              "lane": 2
+            },
+            {
+              "actual_bits": "36700000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "35e00000",
+              "expected_bits": "00000000",
+              "lane": 4
+            },
+            {
+              "actual_bits": "35e00000",
+              "expected_bits": "00000000",
+              "lane": 5
+            },
+            {
+              "actual_bits": "35e00000",
+              "expected_bits": "00000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "35e00000",
+              "expected_bits": "00000000",
+              "lane": 7
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 1.5020370483398438e-05,
+          "n": 32,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "zero",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "impulse",
+          "failed_lanes": 21,
+          "first_failures": [
+            {
+              "actual_bits": "3e000391",
+              "expected_bits": "3e000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "bdfffca2",
+              "expected_bits": "be000000",
+              "lane": 1
+            },
+            {
+              "actual_bits": "bdfffe62",
+              "expected_bits": "be000000",
+              "lane": 2
+            },
+            {
+              "actual_bits": "3e0000b1",
+              "expected_bits": "3e000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "bdffffa2",
+              "expected_bits": "be000000",
+              "lane": 5
+            },
+            {
+              "actual_bits": "bdffff62",
+              "expected_bits": "be000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "3e000031",
+              "expected_bits": "3e000000",
+              "lane": 7
+            },
+            {
+              "actual_bits": "3dffffa2",
+              "expected_bits": "3e000000",
+              "lane": 8
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 1.360476016998291e-05,
+          "n": 32,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "impulse",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "alternating",
+          "failed_lanes": 31,
+          "first_failures": [
+            {
+              "actual_bits": "34f80000",
+              "expected_bits": "00000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "34700000",
+              "expected_bits": "00000000",
+              "lane": 2
+            },
+            {
+              "actual_bits": "34f00000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "33e00000",
+              "expected_bits": "00000000",
+              "lane": 4
+            },
+            {
+              "actual_bits": "34e00000",
+              "expected_bits": "00000000",
+              "lane": 5
+            },
+            {
+              "actual_bits": "33e00000",
+              "expected_bits": "00000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "34600000",
+              "expected_bits": "00000000",
+              "lane": 7
+            },
+            {
+              "actual_bits": "33400000",
+              "expected_bits": "00000000",
+              "lane": 8
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 4.76837158203125e-07,
+          "n": 32,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "alternating",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 1.1920928955078125e-06,
+          "n": 32,
+          "passed": true,
+          "variant": "control"
+        },
+        {
+          "case": "dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "underflow",
+          "failed_lanes": 32,
+          "first_failures": [
+            {
+              "actual_bits": "7b202900",
+              "expected_bits": "00001400",
+              "lane": 0
+            },
+            {
+              "actual_bits": "f9ff1800",
+              "expected_bits": "80000400",
+              "lane": 1
+            },
+            {
+              "actual_bits": "7a004400",
+              "expected_bits": "00000400",
+              "lane": 2
+            },
+            {
+              "actual_bits": "f9ff9800",
+              "expected_bits": "80000400",
+              "lane": 3
+            },
+            {
+              "actual_bits": "f9ffd800",
+              "expected_bits": "80000400",
+              "lane": 4
+            },
+            {
+              "actual_bits": "7a002400",
+              "expected_bits": "00000400",
+              "lane": 5
+            },
+            {
+              "actual_bits": "f9ffd800",
+              "expected_bits": "80000400",
+              "lane": 6
+            },
+            {
+              "actual_bits": "fabffe00",
+              "expected_bits": "80000c00",
+              "lane": 7
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 1.4957262962212924e+36,
+          "n": 32,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "underflow",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "large_dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 13194139533312.0,
+          "n": 32,
+          "passed": true,
+          "variant": "control"
+        },
+        {
+          "case": "large_dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 32,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "zero",
+          "failed_lanes": 64,
+          "first_failures": [
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 1
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 2
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 4
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 5
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 7
+            }
+          ],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 9.5367431640625e-07,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "zero",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "sparse",
+          "failed_lanes": 9,
+          "first_failures": [
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 10
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 17
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 24
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 31
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 38
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 45
+            },
+            {
+              "actual_bits": "35800000",
+              "expected_bits": "00000000",
+              "lane": 52
+            }
+          ],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 9.5367431640625e-07,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "sparse",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 3.814697265625e-06,
+          "n": 64,
+          "passed": true,
+          "variant": "control"
+        },
+        {
+          "case": "dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "underflow",
+          "failed_lanes": 64,
+          "first_failures": [
+            {
+              "actual_bits": "f9800001",
+              "expected_bits": "80000200",
+              "lane": 0
+            },
+            {
+              "actual_bits": "79800001",
+              "expected_bits": "00000200",
+              "lane": 1
+            },
+            {
+              "actual_bits": "f9800001",
+              "expected_bits": "80000200",
+              "lane": 2
+            },
+            {
+              "actual_bits": "79800001",
+              "expected_bits": "00000200",
+              "lane": 3
+            },
+            {
+              "actual_bits": "f9800001",
+              "expected_bits": "80000200",
+              "lane": 4
+            },
+            {
+              "actual_bits": "79800001",
+              "expected_bits": "00000200",
+              "lane": 5
+            },
+            {
+              "actual_bits": "f9800001",
+              "expected_bits": "80000200",
+              "lane": 6
+            },
+            {
+              "actual_bits": "79800001",
+              "expected_bits": "00000200",
+              "lane": 7
+            }
+          ],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 8.307675964007756e+34,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "underflow",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "cancellation",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "control"
+        },
+        {
+          "case": "cancellation",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "large_dyadic",
+          "failed_lanes": 22,
+          "first_failures": [
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 9
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 12
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 15
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 18
+            },
+            {
+              "actual_bits": "d7000000",
+              "expected_bits": "00000000",
+              "lane": 21
+            }
+          ],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 1125899906842624.0,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "large_dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "ssm_decode4",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "zero",
+          "failed_lanes": 32,
+          "first_failures": [
+            {
+              "actual_bits": "37fc0000",
+              "expected_bits": "00000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "37780000",
+              "expected_bits": "00000000",
+              "lane": 1
+            },
+            {
+              "actual_bits": "36f00000",
+              "expected_bits": "00000000",
+              "lane": 2
+            },
+            {
+              "actual_bits": "36f00000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "36600000",
+              "expected_bits": "00000000",
+              "lane": 4
+            },
+            {
+              "actual_bits": "36600000",
+              "expected_bits": "00000000",
+              "lane": 5
+            },
+            {
+              "actual_bits": "36600000",
+              "expected_bits": "00000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "36600000",
+              "expected_bits": "00000000",
+              "lane": 7
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 3.0040740966796875e-05,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "zero",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "impulse",
+          "failed_lanes": 38,
+          "first_failures": [
+            {
+              "actual_bits": "3e000781",
+              "expected_bits": "3e000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "bdfff8c2",
+              "expected_bits": "be000000",
+              "lane": 1
+            },
+            {
+              "actual_bits": "bdfffc82",
+              "expected_bits": "be000000",
+              "lane": 2
+            },
+            {
+              "actual_bits": "3e0001a1",
+              "expected_bits": "3e000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "3e000081",
+              "expected_bits": "3e000000",
+              "lane": 4
+            },
+            {
+              "actual_bits": "bdfffec2",
+              "expected_bits": "be000000",
+              "lane": 5
+            },
+            {
+              "actual_bits": "bdfffe82",
+              "expected_bits": "be000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "3e0000a1",
+              "expected_bits": "3e000000",
+              "lane": 7
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 2.8625130653381348e-05,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "impulse",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "alternating",
+          "failed_lanes": 31,
+          "first_failures": [
+            {
+              "actual_bits": "35780000",
+              "expected_bits": "00000000",
+              "lane": 0
+            },
+            {
+              "actual_bits": "34f00000",
+              "expected_bits": "00000000",
+              "lane": 2
+            },
+            {
+              "actual_bits": "35700000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "34600000",
+              "expected_bits": "00000000",
+              "lane": 4
+            },
+            {
+              "actual_bits": "35600000",
+              "expected_bits": "00000000",
+              "lane": 5
+            },
+            {
+              "actual_bits": "34600000",
+              "expected_bits": "00000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "34e00000",
+              "expected_bits": "00000000",
+              "lane": 7
+            },
+            {
+              "actual_bits": "33c00000",
+              "expected_bits": "00000000",
+              "lane": 8
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 9.5367431640625e-07,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "alternating",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "dyadic",
+          "failed_lanes": 3,
+          "first_failures": [
+            {
+              "actual_bits": "3d7fff80",
+              "expected_bits": "3d800000",
+              "lane": 12
+            },
+            {
+              "actual_bits": "3e400040",
+              "expected_bits": "3e400000",
+              "lane": 23
+            },
+            {
+              "actual_bits": "3e8fffd8",
+              "expected_bits": "3e900000",
+              "lane": 31
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 1.9073486328125e-06,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "underflow",
+          "failed_lanes": 48,
+          "first_failures": [
+            {
+              "actual_bits": "7ba02900",
+              "expected_bits": "00002800",
+              "lane": 0
+            },
+            {
+              "actual_bits": "76780000",
+              "expected_bits": "00000000",
+              "lane": 1
+            },
+            {
+              "actual_bits": "75f00000",
+              "expected_bits": "00000000",
+              "lane": 2
+            },
+            {
+              "actual_bits": "fa7f9800",
+              "expected_bits": "80000800",
+              "lane": 3
+            },
+            {
+              "actual_bits": "75600000",
+              "expected_bits": "00000000",
+              "lane": 4
+            },
+            {
+              "actual_bits": "7a802400",
+              "expected_bits": "00000800",
+              "lane": 5
+            },
+            {
+              "actual_bits": "fa7fd800",
+              "expected_bits": "80000800",
+              "lane": 6
+            },
+            {
+              "actual_bits": "75600000",
+              "expected_bits": "00000000",
+              "lane": 7
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 2.991493157261792e+36,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "underflow",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        },
+        {
+          "case": "large_dyadic",
+          "failed_lanes": 11,
+          "first_failures": [
+            {
+              "actual_bits": "55000000",
+              "expected_bits": "00000000",
+              "lane": 3
+            },
+            {
+              "actual_bits": "55800000",
+              "expected_bits": "00000000",
+              "lane": 6
+            },
+            {
+              "actual_bits": "54800000",
+              "expected_bits": "00000000",
+              "lane": 7
+            },
+            {
+              "actual_bits": "54800000",
+              "expected_bits": "00000000",
+              "lane": 12
+            },
+            {
+              "actual_bits": "54800000",
+              "expected_bits": "00000000",
+              "lane": 13
+            },
+            {
+              "actual_bits": "55000000",
+              "expected_bits": "00000000",
+              "lane": 18
+            },
+            {
+              "actual_bits": "55000000",
+              "expected_bits": "00000000",
+              "lane": 19
+            },
+            {
+              "actual_bits": "54800000",
+              "expected_bits": "00000000",
+              "lane": 24
+            }
+          ],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 17592186044416.0,
+          "n": 64,
+          "passed": false,
+          "variant": "control"
+        },
+        {
+          "case": "large_dyadic",
+          "failed_lanes": 0,
+          "first_failures": [],
+          "kernel": "fwht",
+          "maximum_finite_absolute_error": 0.0,
+          "n": 64,
+          "passed": true,
+          "variant": "candidate"
+        }
+      ],
+      "control_cases": 24,
+      "control_corruption_observed": true,
+      "control_failed_cases": 18,
+      "tolerance": {
+        "absolute": 1e-37,
+        "expected_zero_except_underflow": "Exact numeric zero",
+        "relative": 4e-06,
+        "underflow": "Flush-to-zero permitted; no bit-exact IEEE subnormal claim"
+      }
+    },
+    "elapsed_seconds": 18.179001,
+    "original_result": {
+      "bytes": 42328,
+      "sha256": "b710651489e787e78b52a328738bd2dec9c11d6dbe81da330fc539aa4d5e4b18"
+    },
+    "original_stdout": {
+      "bytes": 22976,
+      "sha256": "6dcba3042103f9847fcf4000303bc61d23db2bec91581d2229143026ad61c196"
+    },
+    "passed": true,
+    "private_host_runtime_postguard_passed": true,
+    "probe_files_postguard_passed": true,
+    "scope": "Exact extracted SSM decode4 and FWHT32/64 helpers under the fixed v79 simulator. The full native DSP library, models, Android and Phone are not executed. Pre-PR122 source controls use the same current probe compile/link flags.",
+    "simulator_invocations_completed": 1
+  },
+  "status": "ACTUAL_V79_BUILD_AND_EXTRACTED_KERNEL_SIMULATOR_PASS_FULL_RUNTIME_PENDING"
+}
