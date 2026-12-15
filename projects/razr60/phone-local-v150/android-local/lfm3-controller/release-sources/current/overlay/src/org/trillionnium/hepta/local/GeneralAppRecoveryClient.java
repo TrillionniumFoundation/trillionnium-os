@@ -22,6 +22,7 @@ import org.json.JSONObject;
 import org.trillionnium.hepta.background.BrokerProtocol;
 import org.trillionnium.hepta.background.GeneralAppContract;
 import org.trillionnium.hepta.background.GeneralAppRetainedAbsence;
+import org.trillionnium.hepta.background.GeneralAppPartialPrepareCleanup;
 import org.trillionnium.hepta.background.PublicProfileAbsenceRecovery;
 import org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;
 import org.trillionnium.hepta.background.RecoveryControllerIdentity;
@@ -133,7 +134,8 @@ final class GeneralAppRecoveryClient {
             // A cleanup receipt is observation only. The separate checker below
             // reparses full live/history/process evidence before any retirement.
             String schema=GeneralAppContract.string(response,"schema");
-            if(!(schema.matches("hepta\\.retained-profile-cleanup-attempt\\.v[1-4]")||GeneralAppRetainedAbsence.ATTEMPT_SCHEMA.equals(schema))
+            if(!(schema.matches("hepta\\.retained-profile-cleanup-attempt\\.v[1-4]")||GeneralAppRetainedAbsence.ATTEMPT_SCHEMA.equals(schema)
+                    ||GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema))
                     ||!PublicProfileBusinessAbsenceRecovery.same(response.getJSONObject("request"),new JSONObject(request.evidence()))
                     ||!Boolean.TRUE.equals(response.get("claimed"))||!Boolean.TRUE.equals(response.get("entered"))||!Boolean.TRUE.equals(response.get("finished"))
                     ||!Boolean.FALSE.equals(response.get("business_admission_restored"))||!Boolean.FALSE.equals(response.get("business_deadline_extended"))
@@ -142,6 +144,8 @@ final class GeneralAppRecoveryClient {
                 throw new IOException("只读清理回复身份或终态无效");
             if(GeneralAppRetainedAbsence.ATTEMPT_SCHEMA.equals(schema))
                 GeneralAppRetainedAbsence.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
+            if(GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema))
+                GeneralAppPartialPrepareCleanup.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
         }catch(Exception error){failure=HeptaAccessibilityService.message(error);}
         finally{
             done.set(true);Arrays.fill(bytes,(byte)0);Arrays.fill(key.bytes,(byte)0);

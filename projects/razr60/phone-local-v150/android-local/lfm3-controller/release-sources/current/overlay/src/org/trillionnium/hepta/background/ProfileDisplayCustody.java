@@ -2,7 +2,7 @@ package org.trillionnium.hepta.background;
 
 /** Monotonic lifecycle gate shared by normal cleanup, watchdog, main and shutdown hook. */
 final class ProfileDisplayCustody {
-    private boolean attempted,tasksClear,displayAbsent,unknown,retainedObservedAbsent,generalObservedAbsent;
+    private boolean attempted,tasksClear,displayAbsent,unknown,retainedObservedAbsent,generalObservedAbsent,partialPrepareObservedAbsent;
     synchronized void beforeCreate(){attempted=true;}
     synchronized void tasksVerified(){if(!unknown)tasksClear=true;}
     synchronized boolean mayRelease(){return tasksClear&&!unknown;}
@@ -29,14 +29,20 @@ final class ProfileDisplayCustody {
             throw new IllegalStateException("RETAINED_EMPTY_FINAL_PROOF_MISSING");
         retainedObservedAbsent=true;
     }
-    synchronized boolean retain(){return attempted&&!displayAbsent&&!retainedObservedAbsent&&!generalObservedAbsent;}
-    synchronized boolean unknownRetained(){return attempted&&unknown&&!displayAbsent&&!retainedObservedAbsent&&!generalObservedAbsent;}
+    synchronized boolean retain(){return attempted&&!displayAbsent&&!retainedObservedAbsent&&!generalObservedAbsent&&!partialPrepareObservedAbsent;}
+    synchronized boolean unknownRetained(){return attempted&&unknown&&!displayAbsent&&!retainedObservedAbsent&&!generalObservedAbsent&&!partialPrepareObservedAbsent;}
     synchronized void retainedGeneralObservedAbsent(GeneralAppRetainedAbsence original,GeneralAppRetainedAbsence.Proof proof){
         if(!unknownRetained()||original==null||!original.owns(this,proof))
             throw new IllegalStateException("GENERAL_ABSENCE_ORIGINAL_CUSTODY_PROOF_MISSING");
         // Only live custody ends. unknown/tasksClear/displayAbsent and every
         // historical normal-cleanup result remain unchanged.
         generalObservedAbsent=true;
+    }
+    synchronized void retainedPartialPrepareObservedAbsent(ProfileOwnedTask original,ProfileOwnedTask.PartialPrepareProof proof){
+        if(!unknownRetained()||original==null||!original.ownsPartialPrepareProof(proof))
+            throw new IllegalStateException("PARTIAL_PREPARE_ORIGINAL_CUSTODY_PROOF_MISSING");
+        // End live custody only. Every historical normal-cleanup field remains unchanged.
+        partialPrepareObservedAbsent=true;
     }
     synchronized boolean known(){return (tasksClear&&displayAbsent&&!unknown)||retainedObservedAbsent;}
 }
