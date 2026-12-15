@@ -1,6 +1,6 @@
 {
   "schema": "hepta247.complete-product-qualification.v1",
-  "status": "signed247_installation_pending",
+  "status": "installed247_preserving_data_business_validation_pending",
   "version_code": 247,
   "version_name": "0.247.0-geniex013-bg-actions",
   "build": {
@@ -90,12 +90,47 @@
       "sha256": "1ea5ecb35c4c3fa7ae6ec912da12f5ef0adf775a9f01a5e5c6d5fdf4f06e83ce"
     }
   },
-  "phone_installation_verified": false,
+  "phone_installation_verified": true,
   "phone_business_successes": 0,
-  "phone_business_result": "Fresh247 handset tasks required; prior246 Notes, Ctrip and Shopping remain failures.",
+  "phone_business_result": "Fresh247 handset tasks pending; prior246 Notes, Ctrip and Shopping remain failures. Resource recovery is complete.",
   "native_changes_from246": 0,
   "external_model_added": false,
   "physical_input_from_host_gates": 0,
   "model_default": "existing LFM3-1.7B QAD Q4_0 / GenieX0.13 / HTP0",
-  "bulk_cleanup_deleted_bytes": 0
+  "bulk_cleanup_deleted_bytes": 0,
+  "phone_installation": {
+    "result": {
+      "path": "/home/qq/hepta-2817368e-install247-v1/RESULT.json",
+      "bytes": 1588,
+      "sha256": "8141b79210b53747dd898cb6317b48955a48d7981a5088fdfdab24a5968673f0"
+    },
+    "installed_current": {
+      "path": "/home/qq/hepta-2817368e-install247-v1/INSTALLED-CURRENT.json",
+      "bytes": 375,
+      "sha256": "57a62f2c7951193d3c082d20930e9f6dc29b5dc676088ca928f7214fb88bae92"
+    },
+    "apk_sha256": "777f2393cb535dab8b9cf743075b9669ecb9bee68d90560617a3e5902b1a9a32",
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "version_code": 247,
+    "runtime_config_unchanged": true,
+    "private_preferences_unchanged": true,
+    "model_inventory_unchanged": true,
+    "physical_task_identities_and_focus_unchanged": true
+  },
+  "prior_shopping246_recovery": {
+    "result": {
+      "path": "/home/qq/hepta-2817368e-shopping246-recovery-completion-v1/COMPLETION.json",
+      "bytes": 29640,
+      "sha256": "99d827d4e93d41310810e993f365f0911ba640846436cca0be55300c4137a671"
+    },
+    "current_absence_verified": true,
+    "original_journal_retired_by_app": true,
+    "outer_displays_released": [
+      551,
+      553,
+      554
+    ],
+    "retained_claim_replayed": false,
+    "original_business_success": false
+  }
 }
