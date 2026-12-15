@@ -46,7 +46,7 @@ r1 的实际完整 Java 构建包含 388 个源、1,757 个类及 1,522 个源�
 
 该原始回执为 35,874 B / `39769adb3c978766cdc91e747ec1f2f52af44aa7892420f2d8e7af387ee70d4d`。当时 Calculator 的 13 个生产类与原资格样本逐字节相同，实际生产类来源为上述 r1 JAR。complete_host_qualification 为 false，历史 63 / 836 未并入统计。
 
-相关既有资料保留在 [provenance/normal-phone-improvements](../../../provenance/normal-phone-improvements/)；也可从 [provenance](../../../provenance/) 查看相关来源目录。这些链接用于追溯已有记录，**不表示该目录已有 r2 编译或运行验收回执**。
+上述 r1 构建和验证记录的身份保留在本目录 [DEVELOPMENT-MANIFEST.json](DEVELOPMENT-MANIFEST.json) 的 historical_r1 中；仓库其他来源记录可从 [provenance](../../../provenance/) 查看。历史身份记录与当前 r2 的编译、运行回执分别保存，**本目录尚无 r2 编译或运行验收回执**。
 
 ## current_r2：后续证据范围
 
