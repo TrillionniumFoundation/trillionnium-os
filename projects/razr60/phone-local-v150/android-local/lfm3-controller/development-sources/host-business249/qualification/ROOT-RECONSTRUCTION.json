@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "source_count": 17,
+  "all_source_bytes_match_actual_host_manifest": true,
+  "publisher_sha256": "fdd4fda41675c36cf8ea2219080cd9281c64fe44efc7adbf8e3ece7b3528bd15",
+  "inputs_from_independently_tested17": true,
+  "phone_operations": 0
+}

@@ -1,0 +1,1471 @@
+{
+  "schema": "hepta.mobi248.offline-android-consumer-regression.v1",
+  "passed": true,
+  "evidence_kind": "Authored producer-contract fixtures on local temporary files; no phone, model, or business execution",
+  "phone_operations": 0,
+  "models_started": 0,
+  "business_success_claimed": false,
+  "production_sources_modified": false,
+  "source_pins": {
+    "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/tests/SOURCE-PINS-ANDROID-r2.json",
+    "bytes": 3898,
+    "sha256": "ea3fbdc501386726c1bfebcb1751c3df4b3ca161d6565aacf596038bf8dc2682"
+  },
+  "sources_before": [
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/active_owned_scope228.py",
+      "bytes": 17038,
+      "sha256": "a48bbc9fb20605dd5b4645028b602434252f1d8791c56519eb7903a8cb735701"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business247.py",
+      "bytes": 7063,
+      "sha256": "d7faa4a6daf150ae40f056b8561abed750ac9163a51b41fdfd646b8e394ef048"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business247_binding.py",
+      "bytes": 12430,
+      "sha256": "9b3789ce87cac0c875c1bffa95f8ee0ac7c516f891a19d62ba53484c404cc768"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business247_entry.py",
+      "bytes": 4307,
+      "sha256": "0a54ac98634d1db65df8df85bd51dd9e6f182abc217aa6fbaa5f013944ed1cc5"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business_cases228.py",
+      "bytes": 4400,
+      "sha256": "8aef92622d0d6bf284aa5e1d09be43579c2ca5948576e0671e06c4cebf119c06"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business_evidence228.py",
+      "bytes": 58847,
+      "sha256": "901facf5b163bf92f054ff405c1bd1673c3953fc2c54cbd74471e87b590928fe"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/calculator228_contract.py",
+      "bytes": 20441,
+      "sha256": "4ff66d816b5092aed8ff6cfbba337c7fe440d4c0205114f16821a9e5b6e3a6ae"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/controller247_contract.py",
+      "bytes": 28655,
+      "sha256": "21589a601165855805312e071313abeb908842d75608f0c95eaa3da4bc92cf94"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/ctrip247_consumer.py",
+      "bytes": 4222,
+      "sha256": "49e1c1bc11b45523f6c0a40c9071991b8fbbf2431c2dc11e3106c631bc06511a"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/ctrip_general228_contract.py",
+      "bytes": 31592,
+      "sha256": "269f120de046ee167f998f56afeeef7479d8971e485dee0fbb3ff88f9c7f96e9"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/general_monitor247.py",
+      "bytes": 69703,
+      "sha256": "90010e7a1783261cee53ad5cc70257f573648c1c4519390ecb1999d9026eee30"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/generic_contract216.py",
+      "bytes": 22399,
+      "sha256": "cace64879618577a71b37af0ab546f6a7c1d0a1db23143ccbeab6fc156814979"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/mobi047_evidence248.py",
+      "bytes": 53351,
+      "sha256": "e4a5fd9d30e2001e84628051b79045e55d5687fb9f74383c96c7197b3823bf31"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/monitor_scope228.py",
+      "bytes": 23546,
+      "sha256": "6787dabaf694bca3d9905e9e0209107f373318ba809cfb4af6ad73eb130a4302"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/notally_confirmation228.py",
+      "bytes": 27316,
+      "sha256": "50b8159c47f3aa455a6902081ed1dd8ff121d8e1d44c6cc45d54e578e0522900"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/notally_notes228_contract.py",
+      "bytes": 36801,
+      "sha256": "d4550dc7726eec8f0fa30666b4a0f2e3de119841c95e28a20e0c52a61f0fde69"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/routing228.py",
+      "bytes": 25434,
+      "sha256": "c6e4f119973e53b1c1bb2f80fea57af53aef20891f6dcead4047aa45e542d34b"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/active_owned_scope228.py",
+      "bytes": 17038,
+      "sha256": "a48bbc9fb20605dd5b4645028b602434252f1d8791c56519eb7903a8cb735701"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business247.py",
+      "bytes": 7063,
+      "sha256": "d7faa4a6daf150ae40f056b8561abed750ac9163a51b41fdfd646b8e394ef048"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business247_binding.py",
+      "bytes": 12430,
+      "sha256": "9b3789ce87cac0c875c1bffa95f8ee0ac7c516f891a19d62ba53484c404cc768"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business247_entry.py",
+      "bytes": 4307,
+      "sha256": "0a54ac98634d1db65df8df85bd51dd9e6f182abc217aa6fbaa5f013944ed1cc5"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business_cases228.py",
+      "bytes": 4400,
+      "sha256": "8aef92622d0d6bf284aa5e1d09be43579c2ca5948576e0671e06c4cebf119c06"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/business_evidence228.py",
+      "bytes": 58847,
+      "sha256": "901facf5b163bf92f054ff405c1bd1673c3953fc2c54cbd74471e87b590928fe"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/calculator228_contract.py",
+      "bytes": 20441,
+      "sha256": "4ff66d816b5092aed8ff6cfbba337c7fe440d4c0205114f16821a9e5b6e3a6ae"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/controller247_contract.py",
+      "bytes": 28655,
+      "sha256": "21589a601165855805312e071313abeb908842d75608f0c95eaa3da4bc92cf94"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/ctrip247_consumer.py",
+      "bytes": 4222,
+      "sha256": "49e1c1bc11b45523f6c0a40c9071991b8fbbf2431c2dc11e3106c631bc06511a"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/ctrip_general228_contract.py",
+      "bytes": 31592,
+      "sha256": "269f120de046ee167f998f56afeeef7479d8971e485dee0fbb3ff88f9c7f96e9"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/general_monitor247.py",
+      "bytes": 69703,
+      "sha256": "90010e7a1783261cee53ad5cc70257f573648c1c4519390ecb1999d9026eee30"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/generic_contract216.py",
+      "bytes": 22399,
+      "sha256": "cace64879618577a71b37af0ab546f6a7c1d0a1db23143ccbeab6fc156814979"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/mobi047_evidence248.py",
+      "bytes": 53351,
+      "sha256": "e4a5fd9d30e2001e84628051b79045e55d5687fb9f74383c96c7197b3823bf31"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/monitor_scope228.py",
+      "bytes": 23546,
+      "sha256": "6787dabaf694bca3d9905e9e0209107f373318ba809cfb4af6ad73eb130a4302"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/notally_confirmation228.py",
+      "bytes": 27316,
+      "sha256": "50b8159c47f3aa455a6902081ed1dd8ff121d8e1d44c6cc45d54e578e0522900"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/notally_notes228_contract.py",
+      "bytes": 36801,
+      "sha256": "d4550dc7726eec8f0fa30666b4a0f2e3de119841c95e28a20e0c52a61f0fde69"
+    },
+    {
+      "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/src/routing228.py",
+      "bytes": 25434,
+      "sha256": "c6e4f119973e53b1c1bb2f80fea57af53aef20891f6dcead4047aa45e542d34b"
+    }
+  ],
+  "sources_unchanged": true,
+  "test_source": {
+    "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/tests/test_mobi_evidence_android.py",
+    "bytes": 40776,
+    "sha256": "4a5857e79ad9837ce49c78828cad38134ab1521359827f51eeafc1bb4b0f7bd9"
+  },
+  "fixture_source": {
+    "path": "/workspace/scratch/2817368e5cf7/work248/mobi_consumer/tests/fixture_mobi047.py",
+    "bytes": 14550,
+    "sha256": "35bb603b6f8164cb7961e71c6b569b47d860c8b5410af8d200cf9ab84f5de563"
+  },
+  "tests_run": 20,
+  "assertions": 445,
+  "subcase_count": 197,
+  "test_results": [
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_no_deadline_renewal_and_no_false_unforced",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_live_collection_avoids_growing_final_evidence",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_memory_native_original_keeps_full_eight_mib_bound",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_multiple_new_tasks_and_unlisted_requests_rejected",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_publication_failure_preserves_unknown_without_worker_proof",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_smoke_prefix_and_existing_case_declarations",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_terminal_collection_preserves_nested_origins",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_two_round_original_chain_and_software_scope",
+      "passed": true
+    },
+    {
+      "test": "__main__.EvidenceTests.test_unstarted_zero_round_without_explicit_selection",
+      "passed": true
+    }
+  ],
+  "subcases": [
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='prompt.txt')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='system.txt')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='grammar.gbnf')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='observation.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='owner.txt')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='display-lease.txt')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='app-pending.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='app-run.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='receipt.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='raw.txt')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='formatted-prompt.txt')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='input-ids.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='app-receipt.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required",
+      "case": "test_all_original_inputs_and_outputs_are_required (__main__.EvidenceTests.test_all_original_inputs_and_outputs_are_required) (missing='app-delivery.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='resource')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='class')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='description')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='text')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='hint')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='children')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='children')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='visible')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='enabled')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='clickable')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='editable')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='password')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='scrollable')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='checkable')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='乘', key='actions')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='resource')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='class')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='description')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='text')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='hint')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='children')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='children')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='visible')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='enabled')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='clickable')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='editable')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='password')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='scrollable')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='checkable')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf",
+      "case": "test_calculator_chinese_aliases_require_exact_real_leaf (__main__.EvidenceTests.test_calculator_chinese_aliases_require_exact_real_leaf) (label='等于', key='actions')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "case": "test_capability_and_foreign_paths_never_reach_carrier (__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier) (relative='files/general-app-v1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/cleanup.key')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "case": "test_capability_and_foreign_paths_never_reach_carrier (__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier) (relative='files/runs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/cleanup.key')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "case": "test_capability_and_foreign_paths_never_reach_carrier (__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier) (relative='files/runs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/requests/00000000000000000000000000000001/cleanup.key')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "case": "test_capability_and_foreign_paths_never_reach_carrier (__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier) (relative='files/runs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/requests/ffffffffffffffffffffffffffffffff/owner.txt')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "case": "test_capability_and_foreign_paths_never_reach_carrier (__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier) (relative='files/runs/ffffffffffffffffffffffffffffffff/mobi047-terminal.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "case": "test_capability_and_foreign_paths_never_reach_carrier (__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier) (relative='files/runs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/requests/00000000000000000000000000000001/../owner.txt')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "case": "test_capability_and_foreign_paths_never_reach_carrier (__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier) (relative='files/runs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/requests/00000000000000000000000000000001/native-result.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "case": "test_capability_and_foreign_paths_never_reach_carrier (__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier) (relative='files/runs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/requests/00000000000000000000000000000001/raw-text.txt')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier",
+      "case": "test_capability_and_foreign_paths_never_reach_carrier (__main__.EvidenceTests.test_capability_and_foreign_paths_never_reach_carrier) (relative='/data/user/0/org.trillionnium.hepta.local/files/runs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/app-launch.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='helper_pid')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='helper_uid')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='helper_pgid')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='helper_parent_pid')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='leader_start_ticks')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='cleanup_nonce')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='remaining_owned_count')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='unknown_count')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='escaped_generation_count')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='scan_complete')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='cleanup_known')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='pidfd_supported')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='numeric_pid_signal_used')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='group_signal_used')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='sdk_called')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='worker_started')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='failure')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='group_presence_probe_used')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='scans')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='empty_readbacks')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='group_presence_probe_signal')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract",
+      "case": "test_cleanup_helper_and_fresh_double_absence_contract (__main__.EvidenceTests.test_cleanup_helper_and_fresh_double_absence_contract) (helper='deadline_monotonic_ns')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (worker='worker_generation')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (worker='task_id')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (worker='app_uid')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (worker='display_id')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (worker='direct_process_exit_observed')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (worker='exit_code')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (worker='automatic_retry')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (worker='external_model_used')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (generation='app_pid')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (generation='app_start_ticks')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (generation='leader_pid')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (generation='leader_start_ticks')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (generation='pgid')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (generation='scope_token')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding",
+      "case": "test_cleanup_worker_identity_and_direct_exit_binding (__main__.EvidenceTests.test_cleanup_worker_identity_and_direct_exit_binding) (generation='boot_id')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=0)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=1)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=2)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=3)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=4)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=5)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=6)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=7)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=8)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (control=9)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (terminal='worker_pid')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (terminal='request_in_flight')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (terminal='exit_code')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (terminal='runtime_joined')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (terminal='display_id')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (terminal='source_commit')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (terminal='minimum_system_available_bytes')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (terminal='native_action_authorized')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals",
+      "case": "test_control_and_native_terminal_are_same_worker_originals (__main__.EvidenceTests.test_control_and_native_terminal_are_same_worker_originals) (terminal='maximum_child_pss_bytes')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior",
+      "case": "test_dense_native_verifier_unchanged_source_and_behavior (__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior) (profile='qwen3.5-4b-q4_0', compute='npu')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior",
+      "case": "test_dense_native_verifier_unchanged_source_and_behavior (__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior) (profile='qwen3.5-4b-q4_0', compute='gpu')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior",
+      "case": "test_dense_native_verifier_unchanged_source_and_behavior (__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior) (profile='lfm3-1.7b-qad-q4_0', compute='npu')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior",
+      "case": "test_dense_native_verifier_unchanged_source_and_behavior (__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior) (profile='lfm3-1.7b-qad-q4_0', compute='gpu')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior",
+      "case": "test_dense_native_verifier_unchanged_source_and_behavior (__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior) (profile='lfm2.5-8b-a1b-q4_0', compute='npu')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior",
+      "case": "test_dense_native_verifier_unchanged_source_and_behavior (__main__.EvidenceTests.test_dense_native_verifier_unchanged_source_and_behavior) (profile='lfm2.5-8b-a1b-q4_0', compute='gpu')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_multiple_new_tasks_and_unlisted_requests_rejected",
+      "case": "test_multiple_new_tasks_and_unlisted_requests_rejected (__main__.EvidenceTests.test_multiple_new_tasks_and_unlisted_requests_rejected) (mutation='extra_task')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_multiple_new_tasks_and_unlisted_requests_rejected",
+      "case": "test_multiple_new_tasks_and_unlisted_requests_rejected (__main__.EvidenceTests.test_multiple_new_tasks_and_unlisted_requests_rejected) (mutation='extra_request')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=0, name='app-receipt.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=1, name='app-receipt.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=2, name='app-receipt.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=3, name='app-receipt.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=4, name='app-receipt.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=5, name='app-receipt.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=6, name='app-receipt.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=7, name='app-delivery.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=8, name='app-delivery.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=9, name='app-delivery.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields",
+      "case": "test_original_reference_order_path_length_digest_and_fields (__main__.EvidenceTests.test_original_reference_order_path_length_digest_and_fields) (index=10, name='app-delivery.json')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_publication_failure_preserves_unknown_without_worker_proof",
+      "case": "test_publication_failure_preserves_unknown_without_worker_proof (__main__.EvidenceTests.test_publication_failure_preserves_unknown_without_worker_proof) (rounds=2, started=True)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_publication_failure_preserves_unknown_without_worker_proof",
+      "case": "test_publication_failure_preserves_unknown_without_worker_proof (__main__.EvidenceTests.test_publication_failure_preserves_unknown_without_worker_proof) (rounds=0, started=False)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity",
+      "case": "test_raw_output_lease_formatted_prompt_and_token_integrity (__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity) (name='raw.txt', raw=b' {\"action\":\"wait\"} ')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity",
+      "case": "test_raw_output_lease_formatted_prompt_and_token_integrity (__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity) (name='owner.txt', raw=b'other instruction')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity",
+      "case": "test_raw_output_lease_formatted_prompt_and_token_integrity (__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity) (name='display-lease.txt', raw=b'hepta.mobi047.display-binding.v1\\nwrong\\n')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity",
+      "case": "test_raw_output_lease_formatted_prompt_and_token_integrity (__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity) (name='formatted-prompt.txt', raw=b'changed format')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity",
+      "case": "test_raw_output_lease_formatted_prompt_and_token_integrity (__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity) (name='input-ids.json', raw=b'[1,true,3]')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity",
+      "case": "test_raw_output_lease_formatted_prompt_and_token_integrity (__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity) (name='input-ids.json', raw=b'[1,2,-3]')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity",
+      "case": "test_raw_output_lease_formatted_prompt_and_token_integrity (__main__.EvidenceTests.test_raw_output_lease_formatted_prompt_and_token_integrity) (name='input-ids.json', raw=b'[1,2]')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-receipt.json', key='task_id', value='ffffffffffffffffffffffffffffffff')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-receipt.json', key='request_id', value='ffffffffffffffffffffffffffffffff')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-receipt.json', key='worker_generation', value='ffffffffffffffffffffffffffffffff')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-receipt.json', key='app_uid', value=10480)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-receipt.json', key='display_id', value=1)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-receipt.json', key='request_sequence', value=True)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-receipt.json', key='accepted_monotonic_ns', value=1000000000000000)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-pending.json', key='original_request_submitted_monotonic_ns', value=True)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-pending.json', key='original_request_deadline_monotonic_ns', value=1000000000000000)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-pending.json', key='model_output_dispatched', value=True)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-run.json', key='request_sequence', value=2)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-run.json', key='timeout_ms', value=85001)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-run.json', key='timeout_ms', value=True)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-run.json', key='max_tokens', value=257)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-run.json', key='display_id', value=0)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-run.json', key='observation_sha256', value='ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='app-run.json', key='grammar_sha256', value='ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='source_commit', value='0000000000000000000000000000000000000000')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='model_manifest_sha256', value='0000000000000000000000000000000000000000000000000000000000000000')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='runtime_manifest_sha256', value='0000000000000000000000000000000000000000000000000000000000000000')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='worker_pid', value=32001)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='app_uid', value=10480)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='context_tokens', value=4096)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='context_checkpoints', value=1)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='prompt_tokens_evaluated', value=2)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='generated_tokens', value=257)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='native_action_authorized', value=True)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='all_input_fds_unchanged', value=False)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='model_fds_unchanged', value=False)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='runtime_fds_unchanged', value=False)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='prompt_cache_reused', value=True)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='prompt_truncated', value=True)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='inference_complete', value=False)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='request_committed', value=False)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='ttft_ms', value=True)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='prompt_ms', value=-1)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash",
+      "case": "test_request_identity_budgets_and_native_flags_after_rehash (__main__.EvidenceTests.test_request_identity_budgets_and_native_flags_after_rehash) (file='receipt.json', key='decode_ms', value=85001)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (owner='task_id')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (owner='generation')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (owner='owner')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (owner='owner_sha256')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (owner='runtime_config_sha256')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (owner='runtime_generation')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (owner='model_profile')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (owner='compute')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (owner='external_model_allowed')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (ax='task_id')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (ax='display_id')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (ax='observation_id')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (ax='complete')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (ax='image_captured')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (ax='owner_sha256')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (binding='runtime_sha256')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (binding='compute')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (binding='expected_profile')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (binding='routing_explicit_original')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding",
+      "case": "test_same_task_owner_ax_model_and_runtime_binding (__main__.EvidenceTests.test_same_task_owner_ax_model_and_runtime_binding) (binding='routing_model_original')",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_unstarted_zero_round_without_explicit_selection",
+      "case": "test_unstarted_zero_round_without_explicit_selection (__main__.EvidenceTests.test_unstarted_zero_round_without_explicit_selection) (rounds=2, started=True, live=None)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_unstarted_zero_round_without_explicit_selection",
+      "case": "test_unstarted_zero_round_without_explicit_selection (__main__.EvidenceTests.test_unstarted_zero_round_without_explicit_selection) (rounds=0, started=True, live=None)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "__main__.EvidenceTests.test_unstarted_zero_round_without_explicit_selection",
+      "case": "test_unstarted_zero_round_without_explicit_selection (__main__.EvidenceTests.test_unstarted_zero_round_without_explicit_selection) (rounds=2, started=True, live='00000000000000000000000000000001')",
+      "passed": true,
+      "error": null
+    }
+  ],
+  "elapsed_seconds": 0.8222194760001003,
+  "errors": 0,
+  "failures": 0
+}
