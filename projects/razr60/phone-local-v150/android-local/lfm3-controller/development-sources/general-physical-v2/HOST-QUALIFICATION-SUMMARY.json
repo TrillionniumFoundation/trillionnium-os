@@ -1,0 +1,363 @@
+{
+  "schema": "hepta.general-physical-v2-host-qualification-summary.v1",
+  "status": "HOST_COMPILE_AND_SYNTHETIC_PRODUCTION_CHAIN_PASSED",
+  "actual239_compiled_app": {
+    "bytes": 5145202,
+    "sha256": "917303a2536fc6c1667bc3df4e8baf2116552427432d3dbd0a21cc85b2969ce5"
+  },
+  "compiled_candidate_classes": 10,
+  "compiled_fixture_classes": 3,
+  "tests": [
+    "rotation_in_read_through_v2_contract",
+    "fold_dimensions_between_samples_through_v2_contract",
+    "power_off_on_through_v2_contract",
+    "main_user_zero_navigates_to_different_app_and_uid",
+    "stable_unique_id_change_refused",
+    "map_id_rebind_and_type_change_refused",
+    "same_read_am_wm_activity_contradiction_refused",
+    "virtual_target_task_rejected_by_actual_main_live_evidence",
+    "strict_projection_keeps_original_presentation_semantics",
+    "old_v1_shape_rejected_by_v2_consumer",
+    "forged_delta_refused_by_v2_consumer",
+    "forged_stable_hash_refused_by_v2_consumer",
+    "current_absence_is_still_mandatory"
+  ],
+  "tests_passed": 13,
+  "assertions": 27,
+  "loaded_production_class_origins_verified": 53,
+  "host_result": {
+    "bytes": 19632,
+    "sha256": "a0be989e5d60ff30ea748b7619aa95c708dbb6857649818b9bde33b4c7c3afce"
+  },
+  "original_inputs_postguard_passed": true,
+  "candidate_sources_postread_matched": true,
+  "original_driver_includes_candidate_postguard": false,
+  "synthetic_io": true,
+  "phone_commands": 0,
+  "android_runtime_qualified": false,
+  "apk_assembled": false,
+  "absence_verified": false,
+  "grants_recovery_authority": false,
+  "grants_action_authority": false,
+  "qualification_sources": [
+    {
+      "path": "candidate/src/org/trillionnium/hepta/background/GeneralAppContract.java",
+      "bytes": 13839,
+      "sha256": "783839c726bf8baa879507674a76a3e7fa5577c43acf2fe803caa773d47185fe"
+    },
+    {
+      "path": "candidate/src/org/trillionnium/hepta/background/GeneralAppPhysicalObservation.java",
+      "bytes": 9131,
+      "sha256": "be41596308332ae8cf9398eb13920e6fe51c818c886b2772824cfa005c75a394"
+    },
+    {
+      "path": "candidate/src/org/trillionnium/hepta/background/GeneralAppRecoveryMain.java",
+      "bytes": 17908,
+      "sha256": "0bbdb853ec935c7be5b237c41458eff560c49db3a4dc027c1ee7a023ec1b11d8"
+    },
+    {
+      "path": "candidate/src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java",
+      "bytes": 33243,
+      "sha256": "13a7a1c23b1607c098dabdb9614b99d58224984b8a14621606abc5fad44e6e99"
+    },
+    {
+      "path": "test/org/trillionnium/hepta/background/GeneralPhysicalV2Integration.java",
+      "bytes": 18077,
+      "sha256": "aea986427aecb5127dcc1c3785a4db666d46f0048e2a5557608b7a53a428c2cd"
+    }
+  ],
+  "classes": {
+    "candidate": [
+      {
+        "bytes": 5924,
+        "path": "candidate-classes/org/trillionnium/hepta/background/GeneralAppContract$Lease.class",
+        "sha256": "e4cc03c8751277a4aa5dbdd0e104c7d3debc609899b6d1bd175baaa77dd9b339"
+      },
+      {
+        "bytes": 9632,
+        "path": "candidate-classes/org/trillionnium/hepta/background/GeneralAppContract.class",
+        "sha256": "cedae9e485fbd7d817d252920241196103bf2eeb3306fdc6bbedad1261bd20de"
+      },
+      {
+        "bytes": 10260,
+        "path": "candidate-classes/org/trillionnium/hepta/background/GeneralAppPhysicalObservation.class",
+        "sha256": "22d2edf585512979ee22aba6afb1a069fcb7a91a8e09063d600e4857cca43eae"
+      },
+      {
+        "bytes": 5120,
+        "path": "candidate-classes/org/trillionnium/hepta/background/GeneralAppRecoveryMain$AndroidProc.class",
+        "sha256": "b1ae4fa3d8e4e6718093e9cfdf15842ab8b06f562d83f76d1e0f6b83d437c3e2"
+      },
+      {
+        "bytes": 20135,
+        "path": "candidate-classes/org/trillionnium/hepta/background/GeneralAppRecoveryMain.class",
+        "sha256": "fac6447772a2fbfb93dbffca9e19c2ff07c480c039aa80b667ba8ceda073deff"
+      },
+      {
+        "bytes": 300,
+        "path": "candidate-classes/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader$1.class",
+        "sha256": "54700dd80e916a95bbe82e501430ae4ade7547e1d77f7828e72c995cc3021071"
+      },
+      {
+        "bytes": 2092,
+        "path": "candidate-classes/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader$InitializationRead.class",
+        "sha256": "cf29043ca484ab1635f088c645c0df88b2311f7dcc02885c7e24a37c89c9e381"
+      },
+      {
+        "bytes": 36413,
+        "path": "candidate-classes/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.class",
+        "sha256": "d4a1e3a4c1d772c7e42caa437df56cd24062908fc26030a0606fc82e7fbdf346"
+      },
+      {
+        "bytes": 1502,
+        "path": "candidate-classes/org/trillionnium/hepta/local/GeneralAppRecoveryClient$Capture.class",
+        "sha256": "aa9cb48979d5dffebdece2ea2d5f41da93fef8a63169afc736c2b91cf8bac15f"
+      },
+      {
+        "bytes": 17459,
+        "path": "candidate-classes/org/trillionnium/hepta/local/GeneralAppRecoveryClient.class",
+        "sha256": "84702aba4e4d2e3973c94213ce40fcb5c0a922d3a0cf0356a167b402c5f5f1d7"
+      }
+    ],
+    "fixture": [
+      {
+        "bytes": 5694,
+        "path": "fixture-classes/org/trillionnium/hepta/background/GeneralPhysicalV2Integration$Frame.class",
+        "sha256": "83069f957e72296e8e7368bf55e6025328ae9793527e6827049078fc5409f597"
+      },
+      {
+        "bytes": 350,
+        "path": "fixture-classes/org/trillionnium/hepta/background/GeneralPhysicalV2Integration$Work.class",
+        "sha256": "33b6f2b600fcc49b841639bc2cc04282c24126ae871f44a9b930b36f381555f3"
+      },
+      {
+        "bytes": 22462,
+        "path": "fixture-classes/org/trillionnium/hepta/background/GeneralPhysicalV2Integration.class",
+        "sha256": "c200b13d36101ddb5ac0726b8dfe1f85c13789d4fa2c71ee0c8bdf4b1024bcba"
+      }
+    ]
+  },
+  "loaded_production_classes": [
+    {
+      "class": "org.trillionnium.hepta.background.ProfileInstallation",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTarget",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileIdentity",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$DisplayFacts",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$OwnedRecentChainReadChanged",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$PhysicalFocusReadChanged",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.GeneralAppTaskIntent",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPolicy$Scope",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPolicy",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.GeneralAppTarget",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ExplicitProfileTarget",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.GeneralAppContract$Lease",
+      "origin": "candidate-classes"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.GeneralAppContract",
+      "origin": "candidate-classes"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskPolicy$Root",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskPolicy",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskPolicy$Refusal",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskPolicy$Snapshot",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskPolicy$PhysicalActivityReader",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicProfileRecentHistory",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskPolicy$Recents",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskPolicy$Recents$Observation",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.BackgroundOwnedSingleTask$RecentTasks",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.BackgroundOwnedSingleTask",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.BackgroundOwnedSingleTask$Refusal",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskPolicy$Recent",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicDormantRecentRead",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$RecentFact",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$Recent",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$RecentRecord",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTargetForeground",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTargetForeground$Activity",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$RecentCensus",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskFragments",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskFragments$ChildReadMismatch",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskFragments$CurrentReadChanged",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTargetForeground$Scope",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicProfileRecentHistory$Snapshot",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicProfileRecentHistory$Row",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicProfileRecentHistory$HistoryContext",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$PersonalMain",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$SelectedPhysical",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileTaskFragments$Census",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$Hierarchy",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicOwnGroupPhysicalFence$Activity",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.GeneralAppPhysicalObservation",
+      "origin": "candidate-classes"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.GeneralAppRecoveryMain",
+      "origin": "candidate-classes"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileRecoveryProcesses$Proc",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfilePackages",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.GeneralAppRecoveryMain$AndroidProc",
+      "origin": "candidate-classes"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfileRecoveryBootCount",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.PublicProfileAbsenceRecovery",
+      "origin": "actual239-compiled-app.jar"
+    },
+    {
+      "class": "org.trillionnium.hepta.background.ProfilePrelaunchRecovery",
+      "origin": "actual239-compiled-app.jar"
+    }
+  ],
+  "class_load_log": {
+    "bytes": 94845,
+    "sha256": "420f125ea2a25f0d367cfda8848012bd034d25b59568b096ab7855d4fadc8f43"
+  },
+  "unchanged_consumer_source": {
+    "path": "org/trillionnium/hepta/local/GeneralAppRecoveryClient.java",
+    "bytes": 16215,
+    "sha256": "03798ee66d57f17dd73e7a0582c4b773dfddd6fe5e245728a3ea6de3a1dc327c"
+  }
+}

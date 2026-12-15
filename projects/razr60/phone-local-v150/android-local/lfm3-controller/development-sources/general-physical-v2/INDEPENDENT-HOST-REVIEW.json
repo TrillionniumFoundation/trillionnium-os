@@ -1,0 +1,23 @@
+{
+  "APK": false,
+  "Android": false,
+  "absence_verified": false,
+  "actual239_dependency": true,
+  "assertions": 27,
+  "candidate_files_matched": 5,
+  "cases": 13,
+  "compile_and_runtime_steps": 3,
+  "full_original_stdout_matches": true,
+  "input_postguard_reported": true,
+  "passed": true,
+  "phone_commands": 0,
+  "production_class_origins": 53,
+  "raw_class_log_reparsed": true,
+  "result": {
+    "bytes": 19632,
+    "sha256": "a0be989e5d60ff30ea748b7619aa95c708dbb6857649818b9bde33b4c7c3afce"
+  },
+  "reviewer": "root",
+  "runtime_rerun": false,
+  "schema": "hepta.root81.general-v2-host-result-review.v1"
+}
