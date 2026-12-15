@@ -129,7 +129,7 @@ def main():
     # invoked, or substituted for the missing actual Hexagon compiler.
     source, build, sdk = Path("/synthetic/native-source"), Path("/synthetic/build-v79"), Path("/synthetic/sdk")
     compiler = sdk / c["sdk"]["compiler_relative"]
-    xqf = ["-mhvx-ieee-fp"]
+    xqf = ["-mllvm", "-enable-xqf-gen=true"]
     flags = c["architecture_flags"] + ["-flto"] + xqf
     records = []
     for name in units:
@@ -154,7 +154,7 @@ def main():
     command_mutation("reject-thin-lto-substitution", lambda a: a.append("-flto=thin"), "architecture/LTO override")
     command_mutation("reject-explicit-no-lto", lambda a: a.append("-fno-lto"), "contradictory compiler")
     command_mutation("reject-opaque-response-file", lambda a: a.append("@unread.rsp"), "contradictory compiler")
-    command_mutation("reject-compile-xqf-omission", lambda a: a.remove(xqf[0]), "XQF flags not forwarded")
+    command_mutation("reject-compile-xqf-omission", lambda a: a.remove(xqf[0]), "XQF flags missing")
     command_mutation("reject-compile-argv-source-mismatch", lambda a: a.__setitem__(a.index("-c") + 1, "/other/main.c"), "input differs")
     command_mutation("reject-compile-object-elsewhere", lambda a: a.__setitem__(a.index("-o") + 1, "/other/main.c.obj"), "frozen QURT")
     command_mutation("reject-assumed-posix-object-extension", lambda a: a.__setitem__(a.index("-o") + 1, "CMakeFiles/ggml-htp-v79.dir/main.c.o"), "frozen QURT")
@@ -167,15 +167,23 @@ def main():
     missing_lto = line.replace(" -flto ", " ")
     case("reject-old-shared-link-without-lto", lambda: reject(lambda: module.shared_link_signature(missing_lto, compiler, build, c, xqf), "exact compiler flag"))
     missing_xqf = line.replace(" " + xqf[0] + " ", " ")
-    case("reject-shared-link-xqf-omission", lambda: reject(lambda: module.shared_link_signature(missing_xqf, compiler, build, c, xqf), "XQF flags not forwarded"))
+    case("reject-shared-link-xqf-omission", lambda: reject(lambda: module.shared_link_signature(missing_xqf, compiler, build, c, xqf), "XQF flags missing"))
     case("reject-ambiguous-double-link", lambda: reject(lambda: module.shared_link_signature(line + "\n" + line, compiler, build, c, xqf), "Exactly one"))
     case("reject-link-output-redirection", lambda: reject(lambda: module.shared_link_signature(line.replace("-o libggml-htp-v79.so", "-o /other/libggml-htp-v79.so"), compiler, build, c, xqf), "another artifact"))
-    trace = "\n".join([json.dumps({"cmd": "set", "args": ["XQF_ARGS"] + xqf}),
-                       json.dumps({"cmd": "set", "args": ["PIC_SHARED_LD_FLAGS", "-mcpu=v79", "-flto"]})])
-    case("synthetic-cmake-trace-records-xqf", lambda: {"metadata_only": True, **module.parse_xqf_trace(trace)})
-    case("reject-old-cmake-shared-link-trace", lambda: reject(lambda: module.parse_xqf_trace(trace.replace(', "-flto"', '')), "shared-link LTO"))
-    case("reject-missing-cmake-shared-link-trace", lambda: reject(lambda: module.parse_xqf_trace("{}\n"), "No real expanded"))
-    case("reject-inconsistent-cmake-xqf-trace", lambda: reject(lambda: module.parse_xqf_trace(trace + "\n" + json.dumps({"cmd": "set", "args": ["XQF_ARGS", "different"]})), "Inconsistent XQF"))
+    sdk_arch_file = sdk / c["sdk"]["root_relative"] / "build/cmake/hexagon_arch.cmake"
+    toolchain_file = source / module.HTP / "cmake-toolchain.cmake"
+    trace = "\n".join([
+        json.dumps({"cmd": "set", "args": ["XQF_ARGS", ""], "file": str(sdk_arch_file), "frame": 4, "global_frame": 4}),
+        json.dumps({"cmd": "set", "args": ["XQF_ARGS", " ".join(xqf)], "file": str(sdk_arch_file), "frame": 4, "global_frame": 4}),
+        json.dumps({"cmd": "set", "args": ["PIC_SHARED_LD_FLAGS", " ".join(c["architecture_flags"]), "-flto", " ".join(xqf), "-shared"],
+                    "file": str(toolchain_file), "frame": 3, "global_frame": 3})])
+    def parse_trace(text):
+        return module.parse_xqf_trace(text, sdk_arch_file, toolchain_file, c)
+    case("synthetic-cmake-trace-records-xqf", lambda: {"metadata_only": True, **parse_trace(trace)})
+    case("reject-old-cmake-shared-link-trace", lambda: reject(lambda: parse_trace(trace.replace(', "-flto"', '')), "shared-link LTO"))
+    case("reject-missing-cmake-shared-link-trace", lambda: reject(lambda: parse_trace("{}\n"), "Exactly one main v79"))
+    case("reject-inconsistent-cmake-xqf-trace", lambda: reject(lambda: parse_trace(trace + "\n" + json.dumps({
+        "cmd": "set", "args": ["XQF_ARGS", "different"], "file": str(sdk_arch_file), "frame": 4, "global_frame": 4})), "Main XQF value changed"))
     empty_sdk = out / "empty-sdk"
     empty_sdk.mkdir()
     case("reject-real-missing-sdk-tree-without-executing-tools", lambda: reject(lambda: module.verify_sdk(empty_sdk, inventory, base), "SDK tree member set differs"))

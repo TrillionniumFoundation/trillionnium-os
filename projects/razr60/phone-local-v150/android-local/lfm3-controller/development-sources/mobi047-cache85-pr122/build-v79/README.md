@@ -1,8 +1,8 @@
 # Cache85 + PR122 的固定 v79 构建入口
 
-本交付把 PR122 的三文件补丁接到原有 Cache85 六文件基线，并为后继 DSP 建立独立构建入口和产物身份。**本轮未执行 Hexagon 编译、模拟器数值测试或手机运行，未更新 native bundle、worker 或 APK 239。** 当前缺少准确的原源码闭包和固定 SDK，真实构建仍是待完成项。
+本交付将 PR122 的三文件补丁接到 Cache85 六文件基线，并固定 v79 构建入口。2026-12-15 已恢复并核对完整固定 SDK 与源码闭包。第一次实际构建完成工具检查与 CMake 配置后，因 XQF 轨迹解析混合了根 v79 作用域与嵌套编译器检查而失败，尚未进入 37 个翻译单元的编译。本次修复按原文件来源及 frame/global_frame 绑定根配置，并独立检查生成命令的唯一 XQF 参数。新 DSP、模拟器数值与手机运行资格仍待完成，运行时身份尚未更新。
 
-[OFFLINE-VALIDATION.json](OFFLINE-VALIDATION.json) 保存准入与发布故障验证摘要及原件身份：离线准入 48/48，针对发布顺序修复的真实文件故障测试 10/10。完整原始结果保留在续接证据中。后者在最终 builder 上执行，前者在只有报告发布尾部尚未修复的版本上执行，未把两次生产者 SHA 混成同一版本。命令检查的正反例为明确标注的合成元数据，未创建或调用替身编译器。
+[OFFLINE-VALIDATION.json](OFFLINE-VALIDATION.json) 记录同一份新版构建器的实际测试：准入 48/48、结果发布故障 10/10、XQF 作用域与覆盖冲突 24/24。48 项保留原案例名称，仅适配新解析 API、真实 XQF 参数及拒绝文本；发布测试程序全文未改。24 项使用原始完整轨迹中提取的全部 7 个相关赋值事件，完整轨迹回放单独记录。上述测试不代替 Hexagon 编译或数值验证。
 
 ## 已补齐的连接
 
@@ -24,11 +24,9 @@ CMake 展开跟踪记录真实 `XQF_ARGS`，并验证共享链接有 `-flto`。�
 
 故障测试使用真实文件操作，在 RESULT 文件、临时身份文件、发布前目录、发布后目录四个 `fsync` 点注入 ENOSPC；也验证半写、已有文件保护、无身份的失败结果，以及真实 CLI 缺少 map 时的失败行为。测试标记使用 `TEST-*` 名称和测试专属 schema，不是成功构建身份。
 
-## 当前还缺哪些输入
+## 当前固定输入
 
-本地 PATH 没有 CMake、Ninja、Clang、Hexagon compiler、simulator 或 Hexagon objdump。历史 r4 的 `SDK-CLEANUP-RESULT.original.json` 明确为 `passed=true` 且 `SDK_root_absent=true`：旧 SDK 整树已清除。此结论来自保留的历史记录，本轮未对 AI MAX 做新探测。
-
-该清理记录的 `protected_after` 保留了完整源 map 身份，但本地尚未取到它及对应源码闭包。入口会拒绝缺失输入，不能拿九文件缩减清单代替完整保留 map，也不能把另一版 SDK 当成原固定工具链。
+AI MAX 已恢复 SDK 6.6.0.0；9,497 项目录、文件和符号链接通过完整清单核对。实际源码闭包为 157 项、2,775,217 B。第一次配置的原始失败结果、2,698,451 B 完整 CMake 轨迹和 37 条编译数据库均保留。新版继续检查原文件来源、根配置初始化至 v79 启用与共享链接的完整序列，并独立要求每条生成命令保持有效 `-O2`、v79、LTO 及唯一且无后续覆盖的 XQF 参数。嵌套上下文仅记录，不与根配置混合。
 
 | 输入 | 固定要求 |
 |---|---|
@@ -93,7 +91,7 @@ python3 -I -B /absolute/candidate/test_identity_publication.py \
 
 `retained-inputs` 除原 builder、胶囊和 SDK 清单外，还须有原 `actual-build/BUILD-RESULT.original.json` 及 `actual-build/compile-v79.stdout.original`。三项 PR122 原前像取自已有的 `local-apply-check`，测试不会改写该目录。
 
-48 项准入检查覆盖每项 Cache85/PR122 遗失、额外源修改、输入漂移、旧 DSP/worker/成功结果误接、真实 QURT 对象命名、37 TU 和显式输入/对象绑定、LTO/架构/XQF 丢失或冲突、链接歧义、缺 SDK、篡改 builder/清单及已有输出根保护。这些只证明准入检查有效，不能证明新代码已由 Hexagon 编译器接受。10 项发布故障检查是对后续身份发布修复的定向验证，没有重跑或扩充为所谓 native 全量资格。
+48 项准入检查覆盖每项 Cache85/PR122 遗失、额外源修改、输入漂移、旧 DSP/worker/成功结果误接、真实 QURT 对象命名、37 TU 和显式输入/对象绑定、LTO/架构/XQF 丢失或冲突、链接歧义、缺 SDK、篡改 builder/清单及已有输出根保护。这些只证明准入检查有效，不能证明新代码已由 Hexagon 编译器接受。10 项发布故障检查已在本次同一份新版构建器上重新执行。24 项 XQF 测试覆盖来源、frame/global_frame、嵌套检查和后续覆盖冲突；这些检查仍不构成 native 运行资格。
 
 ## 后继产物仍需的资格
 
