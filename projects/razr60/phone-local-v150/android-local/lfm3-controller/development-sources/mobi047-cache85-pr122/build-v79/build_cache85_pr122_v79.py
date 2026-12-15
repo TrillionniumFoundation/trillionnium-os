@@ -302,30 +302,70 @@ def required_codegen_flags(tokens, contract, xqf):
             need(token in contract["architecture_flags"], "Unexpected architecture/LTO override")
         need(token != "-fno-lto" and not token.startswith("@"), "Opaque/contradictory compiler arguments")
     if xqf:
-        need(any(tokens[i:i + len(xqf)] == xqf for i in range(len(tokens) - len(xqf) + 1)),
-             "Expanded XQF flags not forwarded")
+        need(xqf == ["-mllvm", "-enable-xqf-gen=true"], "Fixed v79 XQF selection differs")
+        need(sum(tokens[i:i + len(xqf)] == xqf for i in range(len(tokens) - len(xqf) + 1)) == 1 and
+             [t for t in tokens if "xqf" in t.lower()] == xqf[1:],
+             "Expanded XQF flags missing, duplicated or contradicted")
 
 
-def parse_xqf_trace(text):
-    values, records = [], 0
-    for line in text.splitlines():
+def parse_xqf_trace(text, sdk_arch_file, toolchain_file, contract):
+    """Resolve the fixed main configuration, never flatten nested CMake scopes.
+
+    SDK 6.6 initializes XQF_ARGS, then enables it for v79. CMake's nested
+    compiler checks can subsequently initialize their own v68 variables. Their
+    global/local frame offset is nonzero; those values cannot select this target.
+    The real 37 compile commands and planned/actual link remain independent gates.
+    """
+    expected = ["-mllvm", "-enable-xqf-gen=true"]
+    origins = {"XQF_ARGS": str(sdk_arch_file), "PIC_SHARED_LD_FLAGS": str(toolchain_file)}
+    root_values, root_links, nested = [], [], []
+    for trace_line, line in enumerate(text.splitlines(), 1):
         try:
             row = json.loads(line)
         except (ValueError, TypeError):
             continue
         if not isinstance(row, dict):
             continue
-        if row.get("cmd", "").lower() == "set" and row.get("args", [])[:1] == ["XQF_ARGS"]:
-            args = row["args"][1:]
-            need(not any(a in ("CACHE", "PARENT_SCOPE") for a in args), "Unsupported XQF trace assignment")
-            values.append(shlex.split(" ".join(args).replace(";", " ")))
-        if row.get("cmd", "").lower() == "set" and row.get("args", [])[:1] == ["PIC_SHARED_LD_FLAGS"]:
-            records += 1
-            need("-flto" in row["args"], "Trace did not expand patched shared-link LTO")
-    need(records > 0, "No real expanded shared-link trace")
-    need(not values or all(v == values[0] for v in values), "Inconsistent XQF assignments")
-    return {"tokens": values[0] if values else [], "assignment_observed": bool(values),
-            "patched_shared_link_assignments": records}
+        command, args = row.get("cmd", "").lower(), row.get("args", [])
+        if command not in ("set", "unset") or not args or args[0] not in origins:
+            continue
+        variable = args[0]
+        need(command == "set" and isinstance(args, list) and all(isinstance(a, str) for a in args) and
+             not any(a in ("CACHE", "PARENT_SCOPE") for a in args[1:]) and "defer" not in row,
+             "Unsupported XQF/link scope mutation")
+        need(row.get("file") == origins[variable], "XQF/link assignment comes from another source")
+        frame, global_frame = row.get("frame"), row.get("global_frame")
+        need(type(frame) is int and type(global_frame) is int and 0 < frame <= global_frame,
+             "CMake trace must identify local and global scope")
+        tokens = shlex.split(" ".join(args[1:]).replace(";", " "))
+        event = {"trace_line": trace_line, "source_line": row.get("line"),
+                 "frame": frame, "global_frame": global_frame, "variable": variable}
+        if variable == "PIC_SHARED_LD_FLAGS":
+            need(tokens.count("-flto") == 1, "Trace did not expand patched shared-link LTO")
+        if global_frame != frame:
+            event["scope_offset"] = global_frame - frame
+            event["XQF_tokens"] = tokens if variable == "XQF_ARGS" else [t for t in tokens if "xqf" in t.lower()]
+            event["architecture"] = [t for t in tokens if t.startswith("-mcpu=")]
+            nested.append(event)
+            continue
+        if variable == "XQF_ARGS":
+            need(not root_links, "Main XQF value changed after effective shared-link selection")
+            root_values.append(dict(event, tokens=tokens))
+        else:
+            need([x["tokens"] for x in root_values] == [[], expected],
+                 "Main SDK must initialize XQF then select the fixed v79 value")
+            need(root_values[0]["frame"] == root_values[1]["frame"] == frame + 1,
+                 "Main SDK include and toolchain scopes do not join")
+            required_codegen_flags(tokens, contract, expected)
+            need(tokens.count("-shared") == 1, "Main target is not the shared DSP library")
+            root_links.append(event)
+    need([x["tokens"] for x in root_values] == [[], expected] and len(root_links) == 1,
+         "Exactly one main v79 effective XQF/link chain required")
+    return {"tokens": expected, "assignment_observed": True,
+            "patched_shared_link_assignments": len(root_links),
+            "scope_resolution": "fixed-main-initialization-then-v79-enable",
+            "main_assignments": root_values, "main_shared_link": root_links[0],
+            "nested_assignments_observed_not_used": nested}
 
 
 def command_argv(row):
@@ -561,7 +601,9 @@ def main():
                 base.run(name, argv, env, 30)
             report["phase"] = "configure-v79"
             base.run("configure-v79", configure_argv(source, build, sdk_parent, contract), env, 180)
-            xqf = parse_xqf_trace((output / "evidence/configure-v79.stderr").read_text())
+            xqf = parse_xqf_trace((output / "evidence/configure-v79.stderr").read_text(),
+                                  sdk / "build/cmake/hexagon_arch.cmake",
+                                  source / HTP / "cmake-toolchain.cmake", contract)
             report["expanded_XQF"] = xqf
             units = expected_translation_units((source / HTP / "CMakeLists.txt").read_bytes(), contract)
             compile_path = build / "compile_commands.json"

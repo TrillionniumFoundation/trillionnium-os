@@ -1,22 +1,30 @@
 {
-  "schema": "hepta.native-build.offline-validation-publication.v1",
-  "status": "SOURCE_AND_OFFLINE_ADMISSION_PASSED_REAL_BUILD_PENDING",
+  "schema": "hepta.native-build.offline-validation-publication.v2",
+  "status": "SCOPED_XQF_SOURCE_QUALIFIED_NATIVE_BUILD_RUNNING",
   "final_builder": {
-    "bytes": 33185,
-    "sha256": "18af7d2e026a07be6d11e00b933b1ea28e5e969e8a16d65e3926d79675844b2a"
+    "bytes": 36033,
+    "sha256": "ba80095d935fd2e28fa7687cf83232dcb3958cbee14b24f582742e92fe39a621"
   },
   "build_contract": {
     "bytes": 6781,
     "sha256": "fe8cb2720c1b5aaccc92011d9fd5435b1b2027f5e0fe360ed33e8bd788e54a6b"
   },
+  "historical_commit": "a4aad99c28b56baf7fa3d473283d4d7e1007b898",
+  "historical_results_inherited": false,
+  "native_build_success": false,
+  "DSP_execution": 0,
+  "numerical_qualification": false,
+  "phone_operations": 0,
+  "runtime_activation_allowed": false,
+  "worker_or_APK_updated": false,
   "admission": {
     "result": {
-      "bytes": 16117,
-      "sha256": "d3c47b40206251e86532b1b6e6d7587b8bf675b0f5e1f6ea2f87116658a64908"
+      "bytes": 17115,
+      "sha256": "9efd801c00ca0332c78a821503b0b223eb847304644406efd00931a85311d38f"
     },
     "producer": {
-      "bytes": 31092,
-      "sha256": "9faaee1ed86557fcfea3446f979afe714dd6315c4f5f02851fa60da38fa09395"
+      "bytes": 36033,
+      "sha256": "ba80095d935fd2e28fa7687cf83232dcb3958cbee14b24f582742e92fe39a621"
     },
     "cases": 48,
     "failed": 0,
@@ -218,141 +226,185 @@
   },
   "publication_faults": {
     "result": {
-      "bytes": 3123,
-      "sha256": "7903b3e1b7e0fc09d5c4ed5d1a8a1eb311ff9b3eb63de08e3e09d28a3091bf92"
+      "bytes": 3124,
+      "sha256": "4954d99759cf2ac118704f6a59837e18d50fad8e16f79b52c71a72c268be4888"
     },
     "producer": {
-      "bytes": 33185,
-      "sha256": "18af7d2e026a07be6d11e00b933b1ea28e5e969e8a16d65e3926d79675844b2a"
+      "bytes": 36033,
+      "sha256": "ba80095d935fd2e28fa7687cf83232dcb3958cbee14b24f582742e92fe39a621"
     },
     "cases": 10,
     "failed": 0,
     "scope": "Real file operations and explicit ENOSPC injection; test markers cannot qualify a build",
     "checks": [
       {
-        "detail": {
-          "complete_single_link_marker": true,
-          "exact_result_sha_bound": "57e79fb2c8538bfcd71790d31c5361e2b261288294b2c0b3617000556413e388",
-          "test_only": true
-        },
         "name": "complete-result-before-atomic-marker",
         "passed": true
       },
       {
-        "detail": {
-          "fault_at_fsync": 1,
-          "fsync_calls": 1,
-          "marker_preceded_retraction": false,
-          "success_marker_absent": true
-        },
         "name": "result-fsync-enospc",
         "passed": true
       },
       {
-        "detail": {
-          "fault_at_fsync": 2,
-          "fsync_calls": 2,
-          "marker_preceded_retraction": false,
-          "success_marker_absent": true
-        },
         "name": "marker-file-fsync-enospc",
         "passed": true
       },
       {
-        "detail": {
-          "fault_at_fsync": 3,
-          "fsync_calls": 3,
-          "marker_preceded_retraction": false,
-          "success_marker_absent": true
-        },
         "name": "directory-before-marker-enospc",
         "passed": true
       },
       {
-        "detail": {
-          "fault_at_fsync": 4,
-          "fsync_calls": 5,
-          "marker_preceded_retraction": true,
-          "success_marker_absent": true
-        },
         "name": "directory-after-marker-enospc",
         "passed": true
       },
       {
-        "detail": {
-          "durable_result_present": true,
-          "partial_only": true,
-          "success_marker_absent": true
-        },
         "name": "partial-marker-write-never-published",
         "passed": true
       },
       {
-        "detail": {
-          "inode_unchanged": true,
-          "pre_existing_file_preserved": true
-        },
         "name": "existing-result-not-replaced",
         "passed": true
       },
       {
-        "detail": {
-          "inode_unchanged": true,
-          "pre_existing_file_preserved": true
-        },
         "name": "existing-marker-not-replaced-or-deleted",
         "passed": true
       },
       {
-        "detail": {
-          "marker_absent": true,
-          "result_written": true
-        },
         "name": "failed-or-prepare-only-result-has-no-marker",
         "passed": true
       },
       {
-        "detail": {
-          "candidate_marker_absent": true,
-          "commands_executed": 0,
-          "complete_failure_result": {
-            "bytes": 1297,
-            "path": "/workspace/scratch/6dcd424e2c00/continuation81/native_build/publication-fault-tests-r1/actual-cli-missing-map-produces-only-failure-result/real-cli-output/RESULT.json",
-            "sha256": "6e04661211ed5e7708aee8e6525e86fb84279056baa63a330fbd670a779d7414"
-          },
-          "exit_code": 1,
-          "missing_map_rejected": true
-        },
         "name": "actual-cli-missing-map-produces-only-failure-result",
         "passed": true
       }
     ]
   },
-  "independent_review": {
+  "xqf_scope": {
     "result": {
-      "bytes": 5378,
-      "sha256": "69e488357fa6cd23277b60bc90725ecccdb677c3db5f066bb7d28a534af5eadc"
+      "bytes": 6894,
+      "sha256": "3ccc040e4f3e83c2daba8fa425ebe1815991c35e5f1cdcd94d689f889e2ccd9c"
     },
-    "status": "PASS_SOURCE_REVIEW_WITH_FINDING_RESOLVED",
-    "resolved_finding": "NATIVE81-RESULT-MARKER-ORDER",
-    "admission_body_unchanged": {
-      "method": "Read-only in-memory inverse of the two added publication helpers and six localized main-tail edits",
-      "restored_builder": {
-        "bytes": 31092,
-        "sha256": "9faaee1ed86557fcfea3446f979afe714dd6315c4f5f02851fa60da38fa09395"
+    "producer": {
+      "bytes": 36033,
+      "sha256": "ba80095d935fd2e28fa7687cf83232dcb3958cbee14b24f582742e92fe39a621"
+    },
+    "cases": 24,
+    "failed": 0,
+    "scope": "All seven set(XQF_ARGS/PIC_SHARED_LD_FLAGS) events extracted from the original SHA-verified full trace; other trace commands are not replayed here",
+    "checks": [
+      {
+        "name": "original_parser_reproduces_actual_failure",
+        "passed": true
       },
-      "byte_exact_match": true,
-      "original48_cases_reexecuted": false,
-      "qualification_scope_expanded": false
-    }
+      {
+        "name": "actual_v79_main_with_two_nested_v68_checks",
+        "passed": true
+      },
+      {
+        "name": "missing_root_initialization",
+        "passed": true
+      },
+      {
+        "name": "missing_root_v79_enable",
+        "passed": true
+      },
+      {
+        "name": "root_false_enable",
+        "passed": true
+      },
+      {
+        "name": "root_order_reversed",
+        "passed": true
+      },
+      {
+        "name": "nested_context_cannot_supply_main",
+        "passed": true
+      },
+      {
+        "name": "root_link_wrong_architecture",
+        "passed": true
+      },
+      {
+        "name": "root_link_missing_xqf",
+        "passed": true
+      },
+      {
+        "name": "root_link_missing_lto",
+        "passed": true
+      },
+      {
+        "name": "root_link_duplicate_xqf",
+        "passed": true
+      },
+      {
+        "name": "root_link_late_false_override",
+        "passed": true
+      },
+      {
+        "name": "root_scope_metadata_missing",
+        "passed": true
+      },
+      {
+        "name": "nested_scope_metadata_missing",
+        "passed": true
+      },
+      {
+        "name": "root_source_origin_wrong",
+        "passed": true
+      },
+      {
+        "name": "root_value_changed_after_link",
+        "passed": true
+      },
+      {
+        "name": "root_parent_scope_mutation",
+        "passed": true
+      },
+      {
+        "name": "nested_parent_scope_propagation",
+        "passed": true
+      },
+      {
+        "name": "root_unset_refused",
+        "passed": true
+      },
+      {
+        "name": "duplicate_main_link",
+        "passed": true
+      },
+      {
+        "name": "nested_link_missing_lto_still_refused",
+        "passed": true
+      },
+      {
+        "name": "actual_generated_root_link_flags",
+        "passed": true
+      },
+      {
+        "name": "separate_codegen_gate_rejects_duplicate_xqf",
+        "passed": true
+      },
+      {
+        "name": "separate_codegen_gate_rejects_false_override",
+        "passed": true
+      }
+    ],
+    "full_trace_replayed_by_this_test": false
   },
-  "native_builds": 0,
-  "DSP_execution": 0,
-  "numerical_qualification": false,
-  "phone_operations": 0,
-  "runtime_activation_allowed": false,
-  "fixed_sdk_and_full_source_map_restore_required": true,
-  "worker_or_APK_updated": false,
-  "full_raw_evidence_retained_locally": true,
-  "archive_destination": "Hepta_Razr_239_Continuation.zip"
+  "actual_configuration": {
+    "original_attempt_failed_before_compile": true,
+    "original_trace": {
+      "bytes": 2698451,
+      "sha256": "0f2f61b40b649e6ddd1c149648c215022d789b17623078fc2b7dc2fb242c92b1"
+    },
+    "sdk_restored_and_inventory_verified": true,
+    "translation_units": 37,
+    "full_replay_stdout": {
+      "bytes": 10627,
+      "sha256": "321d16c9200e926907c5d6573695391490cf6be0915335f87f5da90ca018a68d"
+    },
+    "full_replay_reported_pass": true,
+    "new_build_started": true,
+    "new_build_completed": false
+  }
 }
