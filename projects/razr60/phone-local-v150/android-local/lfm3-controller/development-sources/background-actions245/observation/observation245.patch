@@ -1,0 +1,27 @@
+--- 244/GeneralAppObservation.java
++++ 245/GeneralAppObservation.java
+@@ -453,6 +453,15 @@
+     String windowBinding(){return graph.window.meta;}
+     static boolean stale(Throwable failure){return failure instanceof StaleFrame;}
+     private static void freshNeed(boolean condition,String code)throws StaleFrame{if(!condition)throw new StaleFrame(code);}
++    /** A detached AX snapshot is discarded by the existing bounded session loop.
++     * A refreshed root belonging to another window or package remains a hard
++     * ownership failure. This check never dispatches or replays an input. */
++    static void requireFreshRootOwner(AccessibilityNodeInfo root,int window,String pkg)throws Exception{
++        freshNeed(root.refresh(),"GENERAL_APP_ROOT_REFRESH_STALE");
++        need(root.getWindowId()==window,"GENERAL_APP_ROOT_WINDOW_OWNER");
++        need(pkg.contentEquals(root.getPackageName()==null?"":root.getPackageName()),"GENERAL_APP_ROOT_PACKAGE_OWNER");
++    }
++
+     public void close(){if(!closed){closed=true;graph.close();}}
+     private static void need(boolean b,String code)throws Exception{GeneralAppContract.need(b,code);}
+     private static void needUnchecked(boolean b,String code){if(!b)throw new IllegalStateException(code);}
+@@ -489,7 +498,7 @@
+                     need(w!=null&&w.getDisplayId()==run.resource.display&&w.getType()==AccessibilityWindowInfo.TYPE_APPLICATION,"GENERAL_APP_WINDOW_TYPE_UNKNOWN");
+                     AccessibilityNodeInfo root=w.getRoot();need(root!=null,"GENERAL_APP_ROOT_UNAVAILABLE");
+                     need(!roots.containsKey(w.getId()),"GENERAL_APP_WINDOW_ID_DUPLICATE");roots.put(w.getId(),root);
+-                    need(root.refresh()&&root.getWindowId()==w.getId()&&run.resource.target().packageName.contentEquals(root.getPackageName()==null?"":root.getPackageName()),"GENERAL_APP_ROOT_OWNER");
++                    requireFreshRootOwner(root,w.getId(),run.resource.target().packageName);
+                     Rect b=new Rect();w.getBoundsInScreen(b);
+                     raw.put(new JSONObject().put("id",w.getId()).put("display",w.getDisplayId()).put("task",HeptaAccessibilityService.actualProfileAccessibilityTaskId(w))
+                             .put("type",w.getType()).put("layer",w.getLayer()).put("active",w.isActive()).put("focused",w.isFocused())
