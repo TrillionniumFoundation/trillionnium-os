@@ -203,14 +203,21 @@
   },
   "full_product_host_qualification": true,
   "android_runtime_qualification": true,
-  "installed": false,
-  "current_resource_absence_verified": false,
+  "installed": true,
+  "current_resource_absence_verified": true,
   "business_verified": false,
   "raw_phone_inputs_published": false,
   "android_runtime_qualification_scope": "45 synthetic production-parser cases on exact complete240 APK DEX; no framework resource recovery or business actions",
   "complete240_qualification_summary": {
     "path": "../general-physical-v2/COMPLETE240-QUALIFICATION.json",
-    "bytes": 5299,
-    "sha256": "5c1895bfea6d0f6f0da21b8a7bcb57f1a96cb3a4aa471c74a5d6dc5fd4ff54fb"
-  }
+    "bytes": 5535,
+    "sha256": "7f7740584f4c9326d6f6cf803edaa674b4fb52b198d9d697001e159a2f3c0387"
+  },
+  "current_resource_absence_scope": "Both actual General v2 checks within the completed package-update interval; saved results do not authorize new actions.",
+  "installation_summary": {
+    "path": "../general-physical-v2/INSTALL240-QUALIFICATION.json",
+    "bytes": 2601,
+    "sha256": "c0c372f9ffeddae638d8d001e6b1f7ab1cb494eb00b6f253fd01c839a5750ae0"
+  },
+  "normal_app_recovery_completed": false
 }

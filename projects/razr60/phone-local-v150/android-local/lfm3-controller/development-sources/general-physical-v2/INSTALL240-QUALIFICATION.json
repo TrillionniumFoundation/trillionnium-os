@@ -1,0 +1,75 @@
+{
+  "schema": "hepta240.public-install-qualification.v1",
+  "passed": true,
+  "scope": "One completed package update from installed238 to installed240, preserving pending-task data. Both current-resource checks belong to that update interval; stored records do not authorize subsequent actions.",
+  "version_code": 240,
+  "version_name": "0.240.0-geniex013-bg-physical-v2",
+  "apply_result": {
+    "bytes": 255721,
+    "sha256": "c1b01366566ee48c579b5407b7185346696bae391aaafb363a0f3c4dcfa14ee0"
+  },
+  "root_saved_result_review": {
+    "bytes": 3666,
+    "sha256": "2c690734da4923501bb062cf92db19382102d53806651b70bd07a7053d970c53"
+  },
+  "signed_result": {
+    "bytes": 19000,
+    "sha256": "81b62e35aeea6545358315c6618164c7666b0cc8f11a8b0d3b741a61d38f03cd"
+  },
+  "signed_apk": {
+    "bytes": 48022958,
+    "sha256": "f7bd7f0fd04bc0ca2a2d0d5e3d8c2b42f2220a2febb2f6003483956c51cd7dfc"
+  },
+  "installer_source": {
+    "bytes": 19729,
+    "sha256": "d87da678d70977ad84801d377dcc5f034d046813992163009849f7ec65803961"
+  },
+  "art_result": {
+    "bytes": 34962,
+    "sha256": "54f525d77de217a10924b6a14d385ff8686a379c6fe0f18dbe9b0e6d9546d6b1"
+  },
+  "original_install_command": {
+    "bytes": 898,
+    "sha256": "7d9ab9a2078152a12d1aa82645141a203d98a21d0b0401ab1bbf501720f26c4b"
+  },
+  "install_calls": 1,
+  "original_install_exit_code": 0,
+  "phone_command_count": 1878,
+  "duration_seconds": 159.21942163072526,
+  "source_version_before": 238,
+  "source_version_after": 240,
+  "original_uid_and_boot_preserved": true,
+  "original_signing_certificate_preserved": true,
+  "full_pending_inventory_observed": true,
+  "all_nine_metadata_fields_unchanged": true,
+  "pending_journal_preserved": true,
+  "six_model_files_preserved": true,
+  "settings_preserved": true,
+  "persistent_deltas": {
+    "added": [],
+    "content_changed": [],
+    "metadata_changed": [],
+    "removed": []
+  },
+  "both_main_v2_current_absence_checks_passed": true,
+  "stable_physical_device_identity_preserved": true,
+  "physical_presentation_deltas_validated": true,
+  "own_preflight_overlay_removed": true,
+  "own_preflight_overlay_bytes": 48022958,
+  "main_screen_inputs": 0,
+  "cover_screen_inputs": 0,
+  "business_inputs": 0,
+  "model_requests": 0,
+  "display_creations": 0,
+  "task_removals": 0,
+  "process_signals": 0,
+  "force_stops": 0,
+  "direct_private_app_writes": 0,
+  "ordinary_app_recovery_completed": false,
+  "journal_retired": false,
+  "business_verified": false,
+  "raw_phone_observations_published": false,
+  "release_source_projection_updated": false,
+  "automatic_resume": false,
+  "automatic_retry": false
+}

@@ -1,7 +1,7 @@
 {
   "schema": "hepta240.complete-product-public-qualification.v1",
   "passed": true,
-  "scope": "Completed complete240 HOST qualification and actual Android ART execution of synthetic production-parser fixtures. Installation, current resource recovery and business validation remain separate.",
+  "scope": "Complete240 HOST and actual Android ART execution of synthetic production-parser fixtures, followed by a separately recorded package update preserving pending data. Normal App recovery and business validation remain separate.",
   "version_code": 240,
   "version_name": "0.240.0-geniex013-bg-physical-v2",
   "production_build": {
@@ -152,9 +152,15 @@
     "synthetic_only": true,
     "current_absence_verified": false
   },
-  "installed": false,
+  "installed": true,
   "normal_app_recovery_verified": false,
   "business_verified": false,
   "release_projection_updated": false,
-  "raw_phone_observations_published": false
+  "raw_phone_observations_published": false,
+  "signing_completed": true,
+  "installation_summary": {
+    "path": "INSTALL240-QUALIFICATION.json",
+    "bytes": 2601,
+    "sha256": "c0c372f9ffeddae638d8d001e6b1f7ab1cb494eb00b6f253fd01c839a5750ae0"
+  }
 }
