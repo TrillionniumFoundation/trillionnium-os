@@ -6,12 +6,12 @@
   "baseline_source_sha256": "6988e0e5522cd03b79cff3a968a6af8b1a9ae8ad9cad3e9a98e843bf8dcdf00a",
   "source_manifest_sha256": "cf5a6a59c42d62f05cd85f138b86ba6cebe7d6880f9af8e3351b02701bf63123",
   "fixture": {
-    "path": "RetiredReadIntegration.java",
+    "path": "test/org/trillionnium/hepta/background/RetiredReadIntegration.java",
     "bytes": 26058,
     "sha256": "2388d5682f20519db77fd4787904945b3c9e1177e01db4757ba5db6ce9bcc0b0"
   },
   "portable_runner": {
-    "path": "run_read_integration.py",
+    "path": "ci/run_read_integration.py",
     "bytes": 12698,
     "sha256": "46f2d4b0d4532db78bedeebe69726b8cdc1a6e55e73aaf663848144fd2f52de5"
   },
