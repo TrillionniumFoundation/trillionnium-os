@@ -1,0 +1,170 @@
+{
+  "schema": "hepta244.background-actions-validation.v1",
+  "date": "2026-12-15",
+  "build_result": {
+    "path": "/home/qq/hepta-2817368e-integrated244-r2/build-r1/RESULT.json",
+    "bytes": 79879,
+    "sha256": "6c2382d0d0ec56ba8531d0d9bb970b9aca7f88e4097a6d0edf413398b497f28c"
+  },
+  "build": {
+    "passed": true,
+    "version_code": 244,
+    "version_name": "0.244.0-geniex013-bg-actions",
+    "compiled_app": {
+      "bytes": 5162389,
+      "path": "/home/qq/hepta-2817368e-integrated244-r2/build-r1/compiled-app.jar",
+      "sha256": "b76151c26cbc7906157fd9dd69aa6a506da0b78acbe73bf163f318333e7c381e"
+    },
+    "source_manifest": {
+      "bytes": 224847,
+      "path": "/home/qq/hepta-2817368e-integrated244-r2/build-r1/SOURCE-MANIFEST.json",
+      "sha256": "453e381340a6c4259b7dc740568dc333c6b0f71fa144af3dc3b3ccbab98c29ee"
+    },
+    "unsigned_apk": {
+      "bytes": 48013951,
+      "path": "/home/qq/hepta-2817368e-integrated244-r2/build-r1/hepta-local-0.244.0-geniex013-bg-actions-unsigned.apk",
+      "sha256": "1c08c33cb2990d5c50cd55a864be71ec980e824314bc30f78cbcf664c8ea6f71"
+    },
+    "java_sources": 385,
+    "java_classes": 1744,
+    "unchanged_class_count": 1688,
+    "unrelated_classes_byte_identical": true,
+    "changed_native_member_count": 2,
+    "unchanged_native_members": 42,
+    "dependency_dex_unchanged": true,
+    "preleaf_retirement_binding": true,
+    "fresh_retained_foreign_join": true,
+    "launch_request_budget_ms": 9500,
+    "exceptional_general_profile_cleanup_ms": 5000,
+    "duration_seconds": 20.33855656348169,
+    "changed_class_count": 56
+  },
+  "build_steps": [
+    {
+      "name": "full-javac",
+      "exit_code": 0
+    },
+    {
+      "name": "d8",
+      "exit_code": 0
+    },
+    {
+      "name": "aapt-compile",
+      "exit_code": 0
+    },
+    {
+      "name": "aapt-link",
+      "exit_code": 0
+    },
+    {
+      "name": "zipalign",
+      "exit_code": 0
+    },
+    {
+      "name": "verify-alignment",
+      "exit_code": 0
+    },
+    {
+      "name": "aapt-badging",
+      "exit_code": 0
+    },
+    {
+      "name": "aapt-permissions",
+      "exit_code": 0
+    },
+    {
+      "name": "aapt-xmltree",
+      "exit_code": 0
+    }
+  ],
+  "sign_result": {
+    "path": "/home/qq/hepta-2817368e-integrated244-r2/sign-r1/RESULT.json",
+    "bytes": 18291,
+    "sha256": "79d1468c58ce2a1681d7822683af396910c7237efeab52a0732c4d4ddc60d996"
+  },
+  "signed_apk": {
+    "bytes": 48027054,
+    "path": "/home/qq/hepta-2817368e-integrated244-r2/sign-r1/hepta-local-0.244.0-geniex013-bg-actions.apk",
+    "sha256": "82d2b76a070972914efb4e02aae9d65208cf2d33e9eb450b9a3cebb04898db84"
+  },
+  "signature": {
+    "passed": true,
+    "signer_invocations": 1,
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "payload_equals_qualified_unsigned": true,
+    "qualified_inputs_unchanged": true,
+    "new_key_created": false,
+    "secret_disclosed": false,
+    "secret_written": false
+  },
+  "qualifications": {
+    "launch": {
+      "path": "/home/qq/hepta-2817368e-launch244-budget-r1/product244-r2/RESULT.json",
+      "bytes": 2621,
+      "sha256": "08ae56e7b79e70f65bc9e99e2dde87b2063ade40991890df695e5eff85a33a62"
+    },
+    "windows": {
+      "path": "/home/qq/hepta-2817368e-product244-wm-home-r1/product244-r2/WM-RESULT.json",
+      "bytes": 11295,
+      "sha256": "6911803b9a5a0b3af8661bf25774cbd7713d5f19bfef4abb44b117bf2475e37e"
+    },
+    "home": {
+      "path": "/home/qq/hepta-2817368e-product244-wm-home-r1/product244-r2/HOME-RESULT.json",
+      "bytes": 14540,
+      "sha256": "b3424e117a6aa578839f6870348f5737b24b1a1946a681dda3d1fc3d4a45f912"
+    },
+    "retirement": {
+      "path": "/home/qq/hepta-2817368e-preleaf-cleanup-r1/whole-product244-r2/RESULT.json",
+      "bytes": 28563,
+      "sha256": "e03ded017ee7f5dc9feae3458d7f1ce27603ed14c95bdfea4c44b6fdaea4e99f"
+    }
+  },
+  "qualification_scope": {
+    "production_jar": {
+      "bytes": 5162389,
+      "path": "/home/qq/hepta-2817368e-integrated244-r2/build-r1/compiled-app.jar",
+      "sha256": "b76151c26cbc7906157fd9dd69aa6a506da0b78acbe73bf163f318333e7c381e"
+    },
+    "production_classes_recompiled_for_tests": false,
+    "production_classes_shadowed": false,
+    "phone_operations": 0,
+    "model_operations": 0,
+    "framework_identity_and_clock_fixtures": "explicitly synthetic; saved phone dumps are test input, never live authority",
+    "retirement_candidate_cases": {
+      "preleaf": 35,
+      "foreign_home_and_hidden": 14,
+      "exceptional_budget": 10,
+      "retained": 30,
+      "profile": 47
+    },
+    "window_cases": 15,
+    "home_cases": 28,
+    "launch_assertions": 31
+  },
+  "phone_validation": {
+    "installation": "pending at publication",
+    "business_successes": 0,
+    "all_app_smoke_successes": 0,
+    "full_phone_qualification": false
+  },
+  "prior_calculator243": {
+    "outcome": "failed before first business observation",
+    "launch_deadline_ms": 7000,
+    "retained_cleanup_failure": "PHYSICAL_RETIRED_CURRENT_JOIN_REQUIRED",
+    "current_scope_recovery_completed": true,
+    "recovery_completion_sha256": "55e5dc53a8a038546cc89c477dc5ed5a9106c143a481c4765953e95d7d43e0dd",
+    "historical_business_success": false
+  },
+  "preflight_corrections": [
+    {
+      "stage": "initial build244-r1",
+      "result": "rejected before production compilation",
+      "reason": "version substitution changed a native dependency byte-size pin; digit-boundary substitution and full fixed-input AST equality now preserve both hashes and sizes"
+    },
+    {
+      "stage": "first signing preflight",
+      "result": "rejected before any signing-material read or signer invocation",
+      "reason": "relative retirement-fixture references required explicit binding to their immutable report directory; file bytes and hashes are still verified"
+    }
+  ]
+}
