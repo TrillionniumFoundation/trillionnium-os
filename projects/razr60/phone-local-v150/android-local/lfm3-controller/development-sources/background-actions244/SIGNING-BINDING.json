@@ -1,0 +1,25 @@
+{
+  "build_sha256": "6c2382d0d0ec56ba8531d0d9bb970b9aca7f88e4097a6d0edf413398b497f28c",
+  "qualifications": {
+    "launch": {
+      "path": "/home/qq/hepta-2817368e-launch244-budget-r1/product244-r2/RESULT.json",
+      "bytes": 2621,
+      "sha256": "08ae56e7b79e70f65bc9e99e2dde87b2063ade40991890df695e5eff85a33a62"
+    },
+    "windows": {
+      "path": "/home/qq/hepta-2817368e-product244-wm-home-r1/product244-r2/WM-RESULT.json",
+      "bytes": 11295,
+      "sha256": "6911803b9a5a0b3af8661bf25774cbd7713d5f19bfef4abb44b117bf2475e37e"
+    },
+    "home": {
+      "path": "/home/qq/hepta-2817368e-product244-wm-home-r1/product244-r2/HOME-RESULT.json",
+      "bytes": 14540,
+      "sha256": "b3424e117a6aa578839f6870348f5737b24b1a1946a681dda3d1fc3d4a45f912"
+    },
+    "retirement": {
+      "path": "/home/qq/hepta-2817368e-preleaf-cleanup-r1/whole-product244-r2/RESULT.json",
+      "bytes": 28563,
+      "sha256": "e03ded017ee7f5dc9feae3458d7f1ce27603ed14c95bdfea4c44b6fdaea4e99f"
+    }
+  }
+}
