@@ -20,10 +20,20 @@ below and the three detached-hidden-recents changes. It contains 385 Java
 sources and 1743 compiled classes; its 44 native members and dependency DEX
 match actual239. The unsigned APK SHA-256 is
 `da758060675a76c4dcf318c4f3f8dbe1283821194c4cbad83a2b2cf399cd1787`.
-Full240 HOST/Android qualification, signing, installation and normal App recovery
-remain separate pending steps. No Phone command, install, recovery or business
-action is claimed by this source qualification or the complete build. See the
-sibling `detached-hidden-recents240` validation summary for the build identities.
+Complete240 HOST qualification has passed: the original 12 runtime groups,
+13 General cases / 27 assertions, and 32 hidden-recents cases / 161 assertions
+all use the complete product JAR. The exact APK production DEX was then executed
+on Android SDK 36 / Dalvik; all 45 synthetic cases and both full result objects
+matched the HOST run. The 22 probe commands completed with zero exit codes,
+with no main-screen, cover-screen or business input. The installed238 identity
+was unchanged, and the probe removed its own temporary container.
+
+`COMPLETE240-QUALIFICATION.json` records the exact build, HOST, ART and transcript
+identities. The original failed archive traversal remains failed; a separate
+read-only finalization validated its declared outputs without following the
+intentional scratch symlink or rerunning completed tests. Signing, installation,
+normal App recovery and business validation remain pending. The synthetic ART
+run does not perform framework resource recovery or establish current absence.
 
 ## Corrected source behavior
 

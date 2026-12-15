@@ -44,10 +44,15 @@ native members and dependency DEX are byte-identical to actual239. Only the
 manifest, application DEX and build identity asset differ. `VALIDATION.json`
 records the exact JAR, unsigned APK and source-manifest identities.
 
-These are completed source tests and a completed full build. Full240 HOST/ART
-qualification, signing, installation, current resource recovery and business
-tests are separate work. This publication does not update the release-source
-projection or claim that 240 is installed.
+The complete240 HOST qualification subsequently passed the 12 original runtime
+groups and the 13 General plus 32 hidden-recents synthetic cases. The exact
+product APK DEX also passed all 45 cases on Android SDK 36 / Dalvik, with both
+full result objects equal to the HOST run. See
+`../general-physical-v2/COMPLETE240-QUALIFICATION.json` for the exact results.
+The probe preserved the installed238 identity and performed no UI input or
+framework resource recovery. Signing, installation, normal App recovery and
+business tests remain separate work. This publication does not update the
+release-source projection or claim that 240 is installed.
 
 ## Test inputs
 

@@ -1,0 +1,160 @@
+{
+  "schema": "hepta240.complete-product-public-qualification.v1",
+  "passed": true,
+  "scope": "Completed complete240 HOST qualification and actual Android ART execution of synthetic production-parser fixtures. Installation, current resource recovery and business validation remain separate.",
+  "version_code": 240,
+  "version_name": "0.240.0-geniex013-bg-physical-v2",
+  "production_build": {
+    "bytes": 72727,
+    "sha256": "79fea9391a93857939ff1501025ed3b705d8de3132525eaee7138fcd48735fea"
+  },
+  "production_jar": {
+    "bytes": 5156010,
+    "sha256": "1b4b787539fe20e2cb31c21d552615ea4eda5142ca25b3305082ec06977bbe0a"
+  },
+  "source_manifest": {
+    "bytes": 224847,
+    "sha256": "179852ed68c9044e9f4d185210acd99e0a301a18c4785dbc943aeeee99c56f44"
+  },
+  "unsigned_apk": {
+    "bytes": 48009855,
+    "sha256": "da758060675a76c4dcf318c4f3f8dbe1283821194c4cbad83a2b2cf399cd1787"
+  },
+  "production_sources": 385,
+  "production_classes": 1743,
+  "unchanged_native_members": 44,
+  "host": {
+    "passed": true,
+    "final_result": {
+      "bytes": 29227,
+      "sha256": "8edcc7f1f07e68b84192f4ed28ea92db1d05b6c16ae91a9ce9342be27b3516e6"
+    },
+    "finalizer": {
+      "bytes": 41781,
+      "sha256": "8e34214b021fa945f50772a805737fc93cb9fcf423d28674bba1730fed44a252"
+    },
+    "input_closure": {
+      "bytes": 491616,
+      "sha256": "553589dee36b13f8bc82ab64e94b8757aa20ab5d7245ce42717cb566aea0237e"
+    },
+    "output_closure": {
+      "bytes": 22016,
+      "sha256": "59b6ca1a7db8d819c6eb5c1a12896d65326b315777a82154920febf83393bfb2"
+    },
+    "legacy_runtime_groups": 12,
+    "legacy_result": {
+      "bytes": 65700,
+      "sha256": "dbf1285b62bedb3fa6263e254a5bd89f6d7f1e51a536c58f8b9e1065fe483d32"
+    },
+    "general_cases": 13,
+    "general_assertions": 27,
+    "hidden_cases": 32,
+    "hidden_assertions": 161,
+    "synthetic_proofs": 3,
+    "original_r3_result": {
+      "bytes": 26264,
+      "sha256": "09ba6956ae61be98fa0c7843f04bf4d89d9789bbaf24a0c7dd8a41d096f4d3e2"
+    },
+    "original_r3_passed": false,
+    "original_r3_error": "Legacy result symlink",
+    "original_r3_steps": [
+      "fixture-javac",
+      "general13",
+      "hidden32",
+      "proof-export",
+      "fixture-d8"
+    ],
+    "original_r3_steps_all_exit_zero": true,
+    "finalization_new_runtime_invocations": 0,
+    "finalization_new_compiler_invocations": 0,
+    "all_declared_inputs_outputs_revalidated": true,
+    "postguard_scope": "Finalization before/after observations; no reconstructed original Python launcher prehash.",
+    "original_r3_result_unchanged": true,
+    "scratch_symlink_followed": false,
+    "scratch_symlink_removed": false,
+    "production_current_jar_only": true
+  },
+  "art": {
+    "passed": true,
+    "result": {
+      "bytes": 34962,
+      "sha256": "54f525d77de217a10924b6a14d385ff8686a379c6fe0f18dbe9b0e6d9546d6b1"
+    },
+    "collector": {
+      "bytes": 17752,
+      "sha256": "e7125814620d0f815ecbc1fab2f962113c6fd87b0cac27972bf2bf95dd946fdb"
+    },
+    "binding": {
+      "bytes": 1356,
+      "sha256": "a6948fd1ca61ad1d84f81e6ea319836c3921a0d32f17bbfa3a4680bff1f07377"
+    },
+    "container": {
+      "bytes": 3457378,
+      "sha256": "8a77e57f9894384869215ea9280e7951debd801430815da876953b5971a5555e"
+    },
+    "command": {
+      "bytes": 1121,
+      "sha256": "50fe4fa23ab49b1cc7595e9b512f9a4d878064ebae808f54454d67dc3c6c8a6a"
+    },
+    "stdout": {
+      "bytes": 6356,
+      "sha256": "56e4c3d657bb7af1f3ad17546122b0bdb1c37a5072a527fac721d7253d17a2b8"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vm": "Dalvik",
+    "sdk_int": 36,
+    "general_cases": 13,
+    "general_assertions": 27,
+    "hidden_cases": 32,
+    "hidden_assertions": 161,
+    "pass_names_equal_host": true,
+    "result_objects_equal_host": true,
+    "complete_original_transcript": true,
+    "command_count": 22,
+    "all_commands_exit_zero": true,
+    "same_installed238_before_after": true,
+    "own_probe_temp_removed": true,
+    "exact_product_apk_dex_bytes": true,
+    "fixture_only_third_dex": true,
+    "synthetic_io": true,
+    "actual_production_parsers": true,
+    "android_framework_resource_read": false,
+    "install_calls": 0,
+    "display_creation_calls": 0,
+    "main_screen_inputs": 0,
+    "cover_screen_inputs": 0,
+    "business_app_inputs": 0,
+    "model_requests": 0,
+    "current_absence_verified": false,
+    "business_verified": false,
+    "grants_action_authority": false,
+    "grants_recovery_authority": false
+  },
+  "python_v2_consumer": {
+    "passed": true,
+    "case_count": 49,
+    "actual_java_export_proofs_accepted": 3,
+    "source": {
+      "bytes": 7094,
+      "sha256": "8edb3c5910a5f1456b000cb962dd8dd2310fee2175723de1f657f8736f980bab"
+    },
+    "test_source": {
+      "bytes": 9792,
+      "sha256": "0ddef65cd772364b05a29037efe9b9a4dec6ebb68d438999abeaa9620f097dad"
+    },
+    "original_java_export": {
+      "bytes": 30594,
+      "sha256": "c5b1ddb812ac9e91b22cee25945942ebe3dff42adfd186707607cd29851fb633"
+    },
+    "synthetic_only": true,
+    "current_absence_verified": false
+  },
+  "installed": false,
+  "normal_app_recovery_verified": false,
+  "business_verified": false,
+  "release_projection_updated": false,
+  "raw_phone_observations_published": false
+}

@@ -1,7 +1,7 @@
 {
   "schema": "hepta.detached-hidden.public-validation.v1",
   "passed": true,
-  "scope": "Exact actual239 source closure plus candidate production-chain HOST tests; complete240 build is recorded separately.",
+  "scope": "Exact actual239 source qualification is preserved; subsequent complete240 HOST and synthetic ART qualification are recorded separately.",
   "source_qualification": {
     "original_result": {
       "bytes": 142702,
@@ -201,10 +201,16 @@
       "sha256": "59807c66594e2e03a4b8f07b1809eb40db5a66617b187450746b31124e702c9b"
     }
   },
-  "full_product_host_qualification": false,
-  "android_runtime_qualification": false,
+  "full_product_host_qualification": true,
+  "android_runtime_qualification": true,
   "installed": false,
   "current_resource_absence_verified": false,
   "business_verified": false,
-  "raw_phone_inputs_published": false
+  "raw_phone_inputs_published": false,
+  "android_runtime_qualification_scope": "45 synthetic production-parser cases on exact complete240 APK DEX; no framework resource recovery or business actions",
+  "complete240_qualification_summary": {
+    "path": "../general-physical-v2/COMPLETE240-QUALIFICATION.json",
+    "bytes": 5299,
+    "sha256": "5c1895bfea6d0f6f0da21b8a7bcb57f1a96cb3a4aa471c74a5d6dc5fd4ff54fb"
+  }
 }
