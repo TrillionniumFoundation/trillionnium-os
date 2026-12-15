@@ -11,9 +11,9 @@
   },
   "files": [
     {
-      "bytes": 12239,
+      "bytes": 12965,
       "path": "README.md",
-      "sha256": "6fc20e7da13f5e9f179f703c1faa8b0448f2f9894c77c84b0428f43d45d40f90"
+      "sha256": "91e17274cc84c86b35c8e8b6f9c096b06c7d1aa470c56457a103a17cffe0982a"
     },
     {
       "bytes": 18537,
@@ -67,13 +67,18 @@
     },
     {
       "path": "COMPLETE240-QUALIFICATION.json",
-      "bytes": 5535,
-      "sha256": "7f7740584f4c9326d6f6cf803edaa674b4fb52b198d9d697001e159a2f3c0387"
+      "bytes": 5727,
+      "sha256": "bc6751913f9db2eeb1ef4ae24cff8e406ca28313638df0be5ac0919e67d11502"
     },
     {
       "path": "INSTALL240-QUALIFICATION.json",
       "bytes": 2601,
       "sha256": "c0c372f9ffeddae638d8d001e6b1f7ab1cb494eb00b6f253fd01c839a5750ae0"
+    },
+    {
+      "path": "RECOVERY240-QUALIFICATION.json",
+      "bytes": 2613,
+      "sha256": "752af33769e7b0e4f06622b3d586bc3db8195ab3b9a41363636ed7d9be28c9bd"
     }
   ],
   "full_apk_built": true,
@@ -85,9 +90,9 @@
   "portable_entry_executed": false,
   "portable_entry_syntax_checked": true,
   "schema": "hepta.general-physical-v2-public-source-manifest.v1",
-  "state": "COMPLETE240_HOST_ART_AND_PENDING_PRESERVING_UPDATE_PASSED_NORMAL_APP_RECOVERY_PENDING",
+  "state": "COMPLETE240_HOST_ART_INSTALL_AND_NORMAL_APP_RECOVERY_PASSED_BUSINESS_PENDING",
   "full_product_host_qualification": true,
-  "android_runtime_scope": "Exact complete240 product APK DEX; 45 synthetic cases; framework resource recovery and business validation remain pending.",
+  "android_runtime_scope": "Exact complete240 product APK DEX; 45 synthetic cases. Subsequent real normal App recovery is recorded separately.",
   "source_qualification_phone_commands": 0,
   "phone_commands_scope": "Separate actual ART fixture execution only; no UI, installation or business inputs.",
   "installation": {
@@ -96,6 +101,11 @@
     "sha256": "c0c372f9ffeddae638d8d001e6b1f7ab1cb494eb00b6f253fd01c839a5750ae0"
   },
   "package_update_phone_commands": 1878,
-  "normal_app_recovery_verified": false,
-  "business_verified": false
+  "normal_app_recovery_verified": true,
+  "business_verified": false,
+  "recovery": {
+    "path": "RECOVERY240-QUALIFICATION.json",
+    "bytes": 2613,
+    "sha256": "752af33769e7b0e4f06622b3d586bc3db8195ab3b9a41363636ed7d9be28c9bd"
+  }
 }

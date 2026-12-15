@@ -43,8 +43,21 @@ v2 resource checks passed in their original observation intervals. Stable
 physical display identities remained equal; presentation observations were
 validated separately. The update issued no UI input, model request, display
 creation, task removal, process signal or force-stop, and removed its own
-48,022,958-byte preflight overlay. Normal App recovery must still retire the
-pending journal before fresh business tests. No business completion is claimed.
+48,022,958-byte preflight overlay.
+
+Normal App recovery has subsequently completed through the installed240 UI on
+a newly owned virtual display. One cleanup input produced the complete App
+archive and retired the preserved journal. The ordinary controller then
+released its own virtual display. All five original jobs completed with zero
+exit codes and complete durable streams; 36 retained originals were re-read
+and SHA-256 checked. The full240 production Contract accepted the original
+recovery proof. No main-screen, cover-screen or business input was issued.
+The failed business result remains preserved as failed.
+
+`RECOVERY240-QUALIFICATION.json` records this separate real recovery. Fresh
+business sessions still perform their own General journal/resource admission;
+the stored recovery result supplies no current-state authorization. Business
+completion remains unverified.
 
 ## Corrected source behavior
 
