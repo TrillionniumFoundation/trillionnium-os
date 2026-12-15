@@ -1,0 +1,1273 @@
+{
+  "schema": "hepta.general-normal-close-budget-regression.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "input_scope": "saved Notally244 failure plus authored synthetic framework latency",
+  "stages": [
+    {
+      "name": "compile-fixtures",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/compile-fixtures.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/compile-fixtures.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "baseline244",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/baseline244.stdout",
+        "bytes": 2774,
+        "sha256": "63f2aa6759be270a569c8bf61edc37671609b92123eac525e44a5b1415254a24"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/baseline244.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "normal-general245",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/normal-general245.stdout",
+        "bytes": 21963,
+        "sha256": "e4a94652c518f69e0061711acc0de6b4d5ab6804a487bc4418a6d50ce90010e5"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/normal-general245.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "existing-exceptional-budget",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/existing-exceptional-budget.stdout",
+        "bytes": 3850,
+        "sha256": "8ed1c44579e93f1bc551dcdc2d70633242b5abee36ada8011cb33d71175575d0"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/existing-exceptional-budget.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "broker-bytecode",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/broker-bytecode.stdout",
+        "bytes": 1103616,
+        "sha256": "7122e49b3df6bd2c2263160f3923c49c7c61afdf5342868ae3141a279ec16222"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/broker-bytecode.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "resource-bytecode",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/resource-bytecode.stdout",
+        "bytes": 211943,
+        "sha256": "833d571d62a718f31e63964773dbd70d58a682a547269fdc30bce267775104b4"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-normal-stale-after246-r1/whole-product249-r1/existing-normal-close/resource-bytecode.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-2817368e-integrated244-r2/build-r1/compiled-app.jar",
+      "bytes": 5162389,
+      "sha256": "b76151c26cbc7906157fd9dd69aa6a506da0b78acbe73bf163f318333e7c381e"
+    },
+    {
+      "path": "/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/android.jar",
+      "bytes": 27768026,
+      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+    },
+    {
+      "path": "/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/json-20240303.jar",
+      "bytes": 78332,
+      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-notally244-diagnostics-v1/broker-output-stream.stdout",
+      "bytes": 16890,
+      "sha256": "e489838fab6c245f53f126a02b3bb1eb9cbc9a12787c529064c7814d84d61aa2"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-preleaf-cleanup-r1/tests/RetirementBudgetHostTest.java",
+      "bytes": 11640,
+      "sha256": "961a417262e6f7b83570483c2071ababb904d8b6ff7e4ff0ccf0dfc60f080891"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/tests/org/trillionnium/hepta/background/NormalCloseBudgetHostTest.java",
+      "bytes": 11970,
+      "sha256": "9d98c43d3b7a9205d1f0c8e7ccc92a9668a6a24db8a2877b40892f10637b5879"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "bytes": 283991,
+      "sha256": "d0dcf8576956e5629e6eaa6097b7e466303e2fe962eeef813c30d47b2e89374f"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "bytes": 213226,
+      "sha256": "e96f1be1e0db2193db702d634612b40efd16d36e178a30ad34f93d2cde08e642"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "bytes": 36348,
+      "sha256": "260c3220808ffb20bd776bb90817d3499c8241b7a4a7cae7f8f6f02560d8073c"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/app/ActivityManager.java",
+      "bytes": 138,
+      "sha256": "6ac5146784ec9291614ca05271e72c43491b3938736d213e1844b599ad8b5e9f"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/app/IActivityTaskManager.java",
+      "bytes": 106,
+      "sha256": "d7632cba839a79794b4e37ed87dbf3fa77be8bf80331b9e93571cb0282487649"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/content/ComponentName.java",
+      "bytes": 329,
+      "sha256": "f831876de7c71f39e6823bf84a7db33b74ceacf22e3cce760c048bddb4c8c149"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/content/Context.java",
+      "bytes": 148,
+      "sha256": "ad9d635d82eccd2ec6e5d1485135df01569e56c4ed4b9d77de3fcb7dd906a05e"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/content/pm/ApplicationInfo.java",
+      "bytes": 100,
+      "sha256": "10517a02d8ebca4e76663ef8e85133124912cc34289517946a967dd894681e4e"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/graphics/Rect.java",
+      "bytes": 147,
+      "sha256": "20091cc135f8448a3b1583636a0f8405d1f1b51e32426db87b502c8e7cd990d3"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/hardware/display/DisplayManager.java",
+      "bytes": 295,
+      "sha256": "fa0431fdafb15305965a19a2e1f6cefb1e98d5b8021bb55ba9aba4e6de837088"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/os/Build.java",
+      "bytes": 115,
+      "sha256": "f2e6ac4a3344b018749d246a43d065d474955b7d946ae1cdd5365af45911c29d"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/os/IBinder.java",
+      "bytes": 125,
+      "sha256": "1e364f0335043d4a9ba0ff47c15d4be0655b4f4bb37c5edc9b87e6ece6baa63e"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/os/IInterface.java",
+      "bytes": 70,
+      "sha256": "6849b8ff88712996fb80d7845423d4fb175c99933a9fa1afb96e0194169cd8f1"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/os/ParcelFileDescriptor.java",
+      "bytes": 1558,
+      "sha256": "ae3e0b0362ca72f70bcc9baa297aa27a9194c0d6df8ff24e8f4a7e6aeab6e309"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/os/Process.java",
+      "bytes": 128,
+      "sha256": "a1b0f354cb3c94fb4f1ea7f269ee752cd745c4020e9222ccf5cc191c3287c9fc"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/os/SystemClock.java",
+      "bytes": 241,
+      "sha256": "6345d5dfd84a839aefc7af9d423e43a505e80dc0ec897781c505293bbd883df5"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/util/DisplayMetrics.java",
+      "bytes": 99,
+      "sha256": "d9796525544b26c778ae540546e9fa6d626b636884549052744a440560bbcb91"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/view/Display.java",
+      "bytes": 855,
+      "sha256": "6697a842a906d18a9348bc4896aa1b8ea20093b2ff6709e43b0867dec19de208"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/view/DisplayInfo.java",
+      "bytes": 206,
+      "sha256": "7931454c684fb6ac44a918d45f67b69ac6c579023aceaaa526a37bbbd9868951"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/android/window/WindowContainerToken.java",
+      "bytes": 209,
+      "sha256": "63f3bc9fd0968772480c23ae005523c2ea90c804bb71b746dc46aa47c278ea46"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/org/trillionnium/hepta/background/FinishingRecentHostTest.java",
+      "bytes": 29596,
+      "sha256": "70fefa1f4a2c35ac9b4fd52234da7493cf3fc4b5851185fa37ac45ba2357cf8f"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/org/trillionnium/hepta/background/ProfileBrokerHostTest.java",
+      "bytes": 27862,
+      "sha256": "5880a651260aa18566364f4dbca427c5adbba8048eee7f1b8a3d55f4a6f69e04"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/profile-finishing-recent-init/src/org/trillionnium/hepta/background/PublicPhysicalAuditHostTest.java",
+      "bytes": 11669,
+      "sha256": "f5e1c8699e39f22fbb13eb7d2a007f85f38a4feeb34941556e6b6182f736fa72"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/background-control-permission-init/src/android/content/Intent.java",
+      "bytes": 347,
+      "sha256": "984f09db9704494c10ce2c7890fa5541470959e55e06fc928542929fa0c79ce9"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/background-control-permission-init/src/android/content/pm/ActivityInfo.java",
+      "bytes": 193,
+      "sha256": "258f5f313e04ce46d466d1c31a76ff9560fa20d4b739fd5d71e29302569ccf59"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/background-control-permission-init/src/org/trillionnium/hepta/background/BackgroundControlPermissionHostTest.java",
+      "bytes": 18459,
+      "sha256": "8042553fe1155575aaba0b5bea47b621f7394a87900bb78ea14066c744b44c85"
+    },
+    {
+      "path": "/home/qq/hepta-cont81-integrated240-candidate-r2/build-r1/source/tests/background-control-permission-init/src/org/trillionnium/hepta/background/RuntimeAffinityRegressionHostTest.java",
+      "bytes": 1237,
+      "sha256": "d15c59e2c38fbec688b8ae3108840eb59120b7c5d5a6c952767fe6e23c741415"
+    }
+  ],
+  "integration_product": {
+    "path": "/home/qq/hepta-2817368e-integrated249-r1/build-r1/compiled-app.jar",
+    "bytes": 5199424,
+    "sha256": "6f0a5c64983b6d7fbaf687236c1a85a0b96d8bb5729501ccb5895ace715e76ca"
+  },
+  "production_classes_shadowed": false,
+  "baseline244": {
+    "fixture_scope": "authored framework latency; exact saved failure anchors stage timing only",
+    "phone_operations": 0,
+    "production_origins": {
+      "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase": "file:/home/qq/hepta-2817368e-integrated244-r2/build-r1/compiled-app.jar",
+      "org.trillionnium.hepta.background.PublicProfileRecentHistory": "file:/home/qq/hepta-2817368e-integrated244-r2/build-r1/compiled-app.jar",
+      "org.trillionnium.hepta.background.ProfileOwnedTask": "file:/home/qq/hepta-2817368e-integrated244-r2/build-r1/compiled-app.jar",
+      "org.trillionnium.hepta.background.ProfileTaskPolicy": "file:/home/qq/hepta-2817368e-integrated244-r2/build-r1/compiled-app.jar"
+    },
+    "cases": [
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 3774,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 4000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 1,
+        "fixed_convergence_ms": 3000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 3174,
+        "watchdog_offset_ms": 3100,
+        "name": "unchanged legacy API refuses real-shaped late display census",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 3774,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 4000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 1,
+        "fixed_convergence_ms": 3000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 3174,
+        "watchdog_offset_ms": 3100,
+        "name": "baseline244 same late sequence cannot release display",
+        "passed": true,
+        "display_release_calls": 0
+      }
+    ],
+    "actual_notally_timing_source": "/home/qq/hepta-2817368e-notally244-diagnostics-v1/broker-output-stream.stdout",
+    "passed": true,
+    "assertions": 17
+  },
+  "normal-general245": {
+    "fixture_scope": "authored framework latency; exact saved failure anchors stage timing only",
+    "phone_operations": 0,
+    "production_origins": {
+      "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase": "file:/home/qq/hepta-2817368e-integrated249-r1/build-r1/compiled-app.jar",
+      "org.trillionnium.hepta.background.PublicProfileRecentHistory": "file:/home/qq/hepta-2817368e-integrated249-r1/build-r1/compiled-app.jar",
+      "org.trillionnium.hepta.background.ProfileOwnedTask": "file:/home/qq/hepta-2817368e-integrated249-r1/build-r1/compiled-app.jar",
+      "org.trillionnium.hepta.background.ProfileTaskPolicy": "file:/home/qq/hepta-2817368e-integrated249-r1/build-r1/compiled-app.jar"
+    },
+    "cases": [
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 3774,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 4000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 1,
+        "fixed_convergence_ms": 3000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 3174,
+        "watchdog_offset_ms": 3100,
+        "name": "unchanged legacy API refuses real-shaped late display census",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": 4174,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 4174,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": 4174,
+          "bounded_convergence_deadline_elapsed_ms": 6000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "initial_budget_ms": 1400,
+        "root_delete_calls": 1,
+        "elapsed_ms": 3774,
+        "watchdog_offset_ms": 5100,
+        "fixed_convergence_ms": 5000,
+        "name": "General 5000ms completes original task/display/final census sequence",
+        "final_complete_censuses": 1,
+        "passed": true,
+        "display_release_calls": 1,
+        "actual_notally_final_sample_offset_ms": 2774
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 1800,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 4000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "initial_budget_ms": 1400,
+        "root_delete_calls": 1,
+        "elapsed_ms": 1000,
+        "watchdog_offset_ms": 3100,
+        "fixed_convergence_ms": 3000,
+        "name": "new overload with false does not widen old domain",
+        "final_complete_censuses": 0,
+        "passed": true,
+        "display_release_calls": 0,
+        "actual_notally_final_sample_offset_ms": 2774
+      },
+      {
+        "leaf_remove_calls": 0,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": -1,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": -1,
+          "read_convergence_activated": false,
+          "last_sample_started_elapsed_ms": 1000,
+          "root_effect_returned_elapsed_ms": -1,
+          "failed": true,
+          "read_diagnostics": {
+            "schema": "hepta.normal-cleanup-read-diagnostics.v1",
+            "complete_read_replacement_count": 0,
+            "failed_read": {
+              "display_effect_entered_elapsed_ms": -1,
+              "sample_deadline_elapsed_ms": 2400,
+              "leaf_remove_attempted": false,
+              "read_succeeded": false,
+              "detached_recent_effect_attempted": false,
+              "sample_started_elapsed_ms": 1000,
+              "sample_age_ms": 1500,
+              "source_locations": [
+                {
+                  "method": "need",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 3144
+                },
+                {
+                  "method": "access$800",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 19
+                },
+                {
+                  "method": "freshNow",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 175
+                },
+                {
+                  "method": "requireFresh",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 179
+                },
+                {
+                  "method": "requireNormalFresh",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 369
+                },
+                {
+                  "method": "normalCleanupFinalPair",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 398
+                },
+                {
+                  "method": "retire",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 1138
+                }
+              ],
+              "root_call_return_observed": false,
+              "leaf_call_return_observed": false,
+              "stage": "UNSTARTED",
+              "read_returned_elapsed_ms": -1,
+              "detached_recent_permit_created": false,
+              "read_entered_elapsed_ms": -1,
+              "observed_elapsed_ms": 2500,
+              "root_delete_attempted": false,
+              "detached_recent_effect_returned_elapsed_ms": -1,
+              "fixed_total_deadline_elapsed_ms": 6000,
+              "completed_reads": [],
+              "detached_recent_effect_entered_elapsed_ms": -1
+            },
+            "diagnostics_grant_authority": false,
+            "maximum_complete_read_replacements": 1,
+            "first_stale_read": null,
+            "discarded_sample_accepted": false
+          },
+          "leaf_effect_returned_elapsed_ms": -1,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 6000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 0,
+        "fixed_convergence_ms": 5000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 1500,
+        "watchdog_offset_ms": 1500,
+        "name": "General phase still refuses late first leaf before any effect",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 0,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": -1,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": -1,
+          "read_convergence_activated": false,
+          "last_sample_started_elapsed_ms": 1000,
+          "root_effect_returned_elapsed_ms": -1,
+          "failed": true,
+          "read_diagnostics": {
+            "schema": "hepta.normal-cleanup-read-diagnostics.v1",
+            "complete_read_replacement_count": 0,
+            "failed_read": {
+              "display_effect_entered_elapsed_ms": -1,
+              "sample_deadline_elapsed_ms": 2400,
+              "leaf_remove_attempted": true,
+              "read_succeeded": false,
+              "detached_recent_effect_attempted": false,
+              "sample_started_elapsed_ms": 1000,
+              "sample_age_ms": 1700,
+              "source_locations": [
+                {
+                  "method": "need",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 3144
+                },
+                {
+                  "method": "access$800",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 19
+                },
+                {
+                  "method": "freshNow",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 175
+                },
+                {
+                  "method": "claimLeaf",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 188
+                },
+                {
+                  "method": "access$9500",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 133
+                },
+                {
+                  "method": "lambda$retire$1",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 1139
+                },
+                {
+                  "method": "retire",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 1139
+                }
+              ],
+              "root_call_return_observed": false,
+              "leaf_call_return_observed": false,
+              "stage": "UNSTARTED",
+              "read_returned_elapsed_ms": -1,
+              "detached_recent_permit_created": false,
+              "read_entered_elapsed_ms": -1,
+              "observed_elapsed_ms": 2700,
+              "root_delete_attempted": false,
+              "detached_recent_effect_returned_elapsed_ms": -1,
+              "fixed_total_deadline_elapsed_ms": 6000,
+              "completed_reads": [],
+              "detached_recent_effect_entered_elapsed_ms": -1
+            },
+            "diagnostics_grant_authority": false,
+            "maximum_complete_read_replacements": 1,
+            "first_stale_read": null,
+            "discarded_sample_accepted": false
+          },
+          "leaf_effect_returned_elapsed_ms": -1,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 6000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 0,
+        "fixed_convergence_ms": 5000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 1700,
+        "watchdog_offset_ms": 1500,
+        "name": "late leaf callback cannot use future 5000ms convergence",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": -1,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 1300,
+          "root_effect_returned_elapsed_ms": -1,
+          "failed": true,
+          "read_diagnostics": {
+            "schema": "hepta.normal-cleanup-read-diagnostics.v1",
+            "complete_read_replacement_count": 0,
+            "failed_read": {
+              "display_effect_entered_elapsed_ms": -1,
+              "sample_deadline_elapsed_ms": 2800,
+              "leaf_remove_attempted": true,
+              "read_succeeded": true,
+              "detached_recent_effect_attempted": false,
+              "sample_started_elapsed_ms": 1300,
+              "sample_age_ms": 2000,
+              "source_locations": [
+                {
+                  "method": "freshNow",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 170
+                },
+                {
+                  "method": "claimRoot",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 201
+                },
+                {
+                  "method": "access$9400",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 133
+                },
+                {
+                  "method": "lambda$retire$10",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 1214
+                },
+                {
+                  "method": "retire",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 1214
+                }
+              ],
+              "root_call_return_observed": false,
+              "leaf_call_return_observed": true,
+              "stage": "FINAL_ROOT_PAIR",
+              "read_returned_elapsed_ms": 1800,
+              "detached_recent_permit_created": false,
+              "read_entered_elapsed_ms": 1700,
+              "observed_elapsed_ms": 3300,
+              "root_delete_attempted": true,
+              "detached_recent_effect_returned_elapsed_ms": -1,
+              "fixed_total_deadline_elapsed_ms": 6000,
+              "completed_reads": [
+                {
+                  "stage": "INSTALLATION_RECHECK",
+                  "entered_elapsed_ms": 1300,
+                  "returned_elapsed_ms": 1300,
+                  "succeeded": true
+                },
+                {
+                  "stage": "SCOPED_SNAPSHOT_BEFORE_RECENTS",
+                  "entered_elapsed_ms": 1300,
+                  "returned_elapsed_ms": 1400,
+                  "succeeded": true
+                },
+                {
+                  "stage": "RECENTS_AND_DETACHED_CHECK",
+                  "entered_elapsed_ms": 1400,
+                  "returned_elapsed_ms": 1600,
+                  "succeeded": true
+                },
+                {
+                  "stage": "SCOPED_SNAPSHOT_AFTER_RECENTS",
+                  "entered_elapsed_ms": 1600,
+                  "returned_elapsed_ms": 1700,
+                  "succeeded": true
+                },
+                {
+                  "stage": "OWNED_ROOTS",
+                  "entered_elapsed_ms": 1700,
+                  "returned_elapsed_ms": 1700,
+                  "succeeded": true
+                },
+                {
+                  "stage": "OWNED_CHILDREN",
+                  "entered_elapsed_ms": 1700,
+                  "returned_elapsed_ms": 1700,
+                  "succeeded": true
+                },
+                {
+                  "stage": "FINAL_ROOT_PAIR",
+                  "entered_elapsed_ms": 1700,
+                  "returned_elapsed_ms": 1800,
+                  "succeeded": true
+                }
+              ],
+              "detached_recent_effect_entered_elapsed_ms": -1
+            },
+            "diagnostics_grant_authority": false,
+            "maximum_complete_read_replacements": 1,
+            "first_stale_read": {
+              "display_effect_entered_elapsed_ms": -1,
+              "sample_deadline_elapsed_ms": 2800,
+              "leaf_remove_attempted": true,
+              "read_succeeded": true,
+              "detached_recent_effect_attempted": false,
+              "sample_started_elapsed_ms": 1300,
+              "sample_age_ms": 2000,
+              "source_locations": [
+                {
+                  "method": "freshNow",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 170
+                },
+                {
+                  "method": "claimRoot",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 201
+                },
+                {
+                  "method": "access$9400",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 133
+                },
+                {
+                  "method": "lambda$retire$10",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 1214
+                },
+                {
+                  "method": "retire",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 1214
+                }
+              ],
+              "root_call_return_observed": false,
+              "leaf_call_return_observed": true,
+              "stage": "FINAL_ROOT_PAIR",
+              "read_returned_elapsed_ms": 1800,
+              "detached_recent_permit_created": false,
+              "read_entered_elapsed_ms": 1700,
+              "observed_elapsed_ms": 3300,
+              "root_delete_attempted": true,
+              "detached_recent_effect_returned_elapsed_ms": -1,
+              "fixed_total_deadline_elapsed_ms": 6000,
+              "completed_reads": [
+                {
+                  "stage": "INSTALLATION_RECHECK",
+                  "entered_elapsed_ms": 1300,
+                  "returned_elapsed_ms": 1300,
+                  "succeeded": true
+                },
+                {
+                  "stage": "SCOPED_SNAPSHOT_BEFORE_RECENTS",
+                  "entered_elapsed_ms": 1300,
+                  "returned_elapsed_ms": 1400,
+                  "succeeded": true
+                },
+                {
+                  "stage": "RECENTS_AND_DETACHED_CHECK",
+                  "entered_elapsed_ms": 1400,
+                  "returned_elapsed_ms": 1600,
+                  "succeeded": true
+                },
+                {
+                  "stage": "SCOPED_SNAPSHOT_AFTER_RECENTS",
+                  "entered_elapsed_ms": 1600,
+                  "returned_elapsed_ms": 1700,
+                  "succeeded": true
+                },
+                {
+                  "stage": "OWNED_ROOTS",
+                  "entered_elapsed_ms": 1700,
+                  "returned_elapsed_ms": 1700,
+                  "succeeded": true
+                },
+                {
+                  "stage": "OWNED_CHILDREN",
+                  "entered_elapsed_ms": 1700,
+                  "returned_elapsed_ms": 1700,
+                  "succeeded": true
+                },
+                {
+                  "stage": "FINAL_ROOT_PAIR",
+                  "entered_elapsed_ms": 1700,
+                  "returned_elapsed_ms": 1800,
+                  "succeeded": true
+                }
+              ],
+              "detached_recent_effect_entered_elapsed_ms": -1
+            },
+            "discarded_sample_accepted": false
+          },
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 6000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 0,
+        "fixed_convergence_ms": 5000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 2300,
+        "watchdog_offset_ms": 1500,
+        "name": "activated General root effect still requires fresh 1500ms sample",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 3200,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "read_diagnostics": {
+            "schema": "hepta.normal-cleanup-read-diagnostics.v1",
+            "complete_read_replacement_count": 0,
+            "failed_read": null,
+            "diagnostics_grant_authority": false,
+            "maximum_complete_read_replacements": 1,
+            "first_stale_read": {
+              "display_effect_entered_elapsed_ms": -1,
+              "sample_deadline_elapsed_ms": 4700,
+              "leaf_remove_attempted": true,
+              "read_succeeded": false,
+              "detached_recent_effect_attempted": false,
+              "sample_started_elapsed_ms": 3200,
+              "sample_age_ms": 1600,
+              "source_locations": [
+                {
+                  "method": "freshNow",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 170
+                },
+                {
+                  "method": "requireFresh",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 179
+                },
+                {
+                  "method": "prepareNormalDisplayRelease",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask",
+                  "line": 404
+                }
+              ],
+              "root_call_return_observed": true,
+              "leaf_call_return_observed": true,
+              "stage": "UNSTARTED",
+              "read_returned_elapsed_ms": -1,
+              "detached_recent_permit_created": false,
+              "read_entered_elapsed_ms": -1,
+              "observed_elapsed_ms": 4800,
+              "root_delete_attempted": true,
+              "detached_recent_effect_returned_elapsed_ms": -1,
+              "fixed_total_deadline_elapsed_ms": 6000,
+              "completed_reads": [],
+              "detached_recent_effect_entered_elapsed_ms": -1
+            },
+            "discarded_sample_accepted": false
+          },
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 6000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 1,
+        "fixed_convergence_ms": 5000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 3800,
+        "watchdog_offset_ms": 5100,
+        "name": "display census over 1500ms refused inside larger total budget",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 2000,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "read_diagnostics": {
+            "schema": "hepta.normal-cleanup-read-diagnostics.v1",
+            "complete_read_replacement_count": 0,
+            "failed_read": null,
+            "diagnostics_grant_authority": false,
+            "maximum_complete_read_replacements": 1,
+            "first_stale_read": {
+              "display_effect_entered_elapsed_ms": -1,
+              "sample_deadline_elapsed_ms": 3500,
+              "leaf_remove_attempted": true,
+              "read_succeeded": false,
+              "detached_recent_effect_attempted": false,
+              "sample_started_elapsed_ms": 2000,
+              "sample_age_ms": 1500,
+              "source_locations": [
+                {
+                  "method": "freshNow",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 170
+                },
+                {
+                  "method": "claimDisplay",
+                  "class": "org.trillionnium.hepta.background.ProfileOwnedTask$CleanupPhase",
+                  "line": 210
+                }
+              ],
+              "root_call_return_observed": true,
+              "leaf_call_return_observed": true,
+              "stage": "UNSTARTED",
+              "read_returned_elapsed_ms": -1,
+              "detached_recent_permit_created": false,
+              "read_entered_elapsed_ms": -1,
+              "observed_elapsed_ms": 3500,
+              "root_delete_attempted": true,
+              "detached_recent_effect_returned_elapsed_ms": -1,
+              "fixed_total_deadline_elapsed_ms": 6000,
+              "completed_reads": [],
+              "detached_recent_effect_entered_elapsed_ms": -1
+            },
+            "discarded_sample_accepted": false
+          },
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 6000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 1,
+        "fixed_convergence_ms": 5000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 2500,
+        "watchdog_offset_ms": 5100,
+        "name": "display effect callback independently refuses stale sample",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 1800,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 6000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 1,
+        "fixed_convergence_ms": 5000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_READ_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 5000,
+        "watchdog_offset_ms": 5100,
+        "name": "absolute General deadline expires without a later display effect",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 3774,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 4050,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 1,
+        "fixed_convergence_ms": 3050,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_CENSUS_STALE_OR_DEADLINE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 3174,
+        "watchdog_offset_ms": 3150,
+        "name": "shorter authenticated request still blocks late display effect",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": -1,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 1800,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": true,
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": -1,
+          "bounded_convergence_deadline_elapsed_ms": 6000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 1,
+        "fixed_convergence_ms": 5000,
+        "final_complete_censuses": 0,
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_RETIRED",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 2774,
+        "watchdog_offset_ms": 1500,
+        "name": "failed custody remains monotonic under General budget",
+        "passed": true,
+        "display_release_calls": 0
+      },
+      {
+        "leaf_remove_calls": 1,
+        "phase": {
+          "schema": "hepta.profile-normal-cleanup-phase.v1",
+          "root_effect_entered_elapsed_ms": 1800,
+          "display_effect_entered_elapsed_ms": 3200,
+          "business_admission_restored": false,
+          "maximum_census_to_effect_age_ms": 1500,
+          "leaf_effect_entered_elapsed_ms": 1300,
+          "read_convergence_activated": true,
+          "last_sample_started_elapsed_ms": 3200,
+          "root_effect_returned_elapsed_ms": 1800,
+          "failed": false,
+          "leaf_effect_returned_elapsed_ms": 1300,
+          "serialized_evidence_is_authority": false,
+          "display_effect_returned_elapsed_ms": 3200,
+          "bounded_convergence_deadline_elapsed_ms": 6000,
+          "original_task_reads_deadline_elapsed_ms": 2400
+        },
+        "root_delete_calls": 1,
+        "fixed_convergence_ms": 5000,
+        "final_complete_censuses": 0,
+        "refusal_code": "DORMANT_RECENT_READ_STALE",
+        "actual_notally_final_sample_offset_ms": 2774,
+        "initial_budget_ms": 1400,
+        "elapsed_ms": 4600,
+        "watchdog_offset_ms": 5100,
+        "name": "final publication still rejects a stale complete census",
+        "passed": true,
+        "display_release_calls": 1
+      }
+    ],
+    "actual_notally_timing_source": "/home/qq/hepta-2817368e-notally244-diagnostics-v1/broker-output-stream.stdout",
+    "passed": true,
+    "assertions": 68
+  },
+  "existing-exceptional-budget": {
+    "phone_operations": 0,
+    "cases": [
+      {
+        "leaf_remove_calls": 1,
+        "cleanup_known": false,
+        "complete_snapshot_count": 2,
+        "root_delete_calls": 0,
+        "elapsed_ms": 1500,
+        "original_budget_ms": 1400,
+        "name": "old 1400ms total rejects multiple individually fresh censuses",
+        "refusal_code": "PROFILE_RETIRE_CENSUS_STALE_OR_DEADLINE",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 300,
+        "maximum_snapshot_through_recents_ms": 900
+      },
+      {
+        "leaf_remove_calls": 1,
+        "cleanup_known": true,
+        "complete_snapshot_count": 3,
+        "root_delete_calls": 1,
+        "elapsed_ms": 2100,
+        "original_budget_ms": 4900,
+        "name": "same reads complete within fixed 4900ms exceptional task interval",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 300,
+        "maximum_snapshot_through_recents_ms": 900
+      },
+      {
+        "leaf_remove_calls": 1,
+        "cleanup_known": false,
+        "complete_snapshot_count": 8,
+        "root_delete_calls": 1,
+        "elapsed_ms": 5200,
+        "original_budget_ms": 4900,
+        "name": "still-visible exact root beyond 4900ms remains refused",
+        "refusal_code": "PROFILE_RETIRE_CENSUS_STALE_OR_DEADLINE",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 300,
+        "maximum_snapshot_through_recents_ms": 900
+      },
+      {
+        "leaf_remove_calls": 1,
+        "cleanup_known": true,
+        "complete_snapshot_count": 6,
+        "root_delete_calls": 1,
+        "elapsed_ms": 0,
+        "original_budget_ms": 1400,
+        "name": "normal client-close still uses original 1400/3000 phases",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 0,
+        "maximum_snapshot_through_recents_ms": 0
+      },
+      {
+        "leaf_remove_calls": 0,
+        "cleanup_known": false,
+        "complete_snapshot_count": 0,
+        "root_delete_calls": 0,
+        "elapsed_ms": 0,
+        "original_budget_ms": 4900,
+        "name": "normal close rejects caller substitution of exceptional deadline",
+        "refusal_code": "PROFILE_NORMAL_CLEANUP_DEADLINE_BINDING",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 0,
+        "maximum_snapshot_through_recents_ms": 0
+      },
+      {
+        "leaf_remove_calls": 0,
+        "cleanup_known": false,
+        "complete_snapshot_count": 1,
+        "root_delete_calls": 0,
+        "elapsed_ms": 1600,
+        "original_budget_ms": 4900,
+        "name": "complete first census over 1500ms cannot remove leaf",
+        "refusal_code": "PROFILE_RETIRE_CENSUS_STALE_OR_DEADLINE",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 800,
+        "maximum_snapshot_through_recents_ms": 1600
+      },
+      {
+        "leaf_remove_calls": 0,
+        "cleanup_known": false,
+        "complete_snapshot_count": 1,
+        "root_delete_calls": 0,
+        "elapsed_ms": 1600,
+        "original_budget_ms": 4900,
+        "name": "effect-entry callback refuses leaf after preparation consumes freshness",
+        "refusal_code": "PROFILE_RETIRE_CENSUS_STALE_OR_DEADLINE",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 300,
+        "maximum_snapshot_through_recents_ms": 600
+      },
+      {
+        "leaf_remove_calls": 0,
+        "cleanup_known": false,
+        "complete_snapshot_count": 2,
+        "root_delete_calls": 0,
+        "elapsed_ms": 2400,
+        "original_budget_ms": 4900,
+        "name": "empty root with no leaf still requires complete fresh census",
+        "refusal_code": "PROFILE_RETIRE_CENSUS_STALE_OR_DEADLINE",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 800,
+        "maximum_snapshot_through_recents_ms": 1600
+      },
+      {
+        "leaf_remove_calls": 0,
+        "cleanup_known": false,
+        "complete_snapshot_count": 2,
+        "root_delete_calls": 0,
+        "elapsed_ms": 1900,
+        "original_budget_ms": 4900,
+        "name": "effect-entry callback refuses empty root without prior leaf removal",
+        "refusal_code": "PROFILE_RETIRE_CENSUS_STALE_OR_DEADLINE",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 300,
+        "maximum_snapshot_through_recents_ms": 600
+      },
+      {
+        "leaf_remove_calls": 0,
+        "cleanup_known": false,
+        "complete_snapshot_count": 1,
+        "root_delete_calls": 0,
+        "elapsed_ms": 1600,
+        "original_budget_ms": 4900,
+        "name": "no-root path cannot publish a stale complete absence",
+        "refusal_code": "PROFILE_RETIRE_CENSUS_STALE_OR_DEADLINE",
+        "passed": true,
+        "authored_each_snapshot_and_recent_latency_ms": 800,
+        "maximum_snapshot_through_recents_ms": 1600
+      }
+    ],
+    "framework_timing": "explicit synthetic IO latency; no wall-clock phone claim",
+    "passed": true,
+    "assertions": 87,
+    "production_origin": "file:/home/qq/hepta-2817368e-integrated249-r1/build-r1/compiled-app.jar"
+  },
+  "compiled_entrypoints_verified": true
+}
