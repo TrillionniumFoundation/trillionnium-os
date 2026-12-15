@@ -1,0 +1,76 @@
+def verify_session_routing_change(source,jar,report):
+    """Exactly reverse Back r3, then execute the frozen249 and inherited248 guards."""
+    boundary=Path(__file__).resolve().parent/'SOURCE-BOUNDARIES.json'
+    value=json.loads(checked(boundary,SOURCE_BOUNDARIES_PIN))
+    need(value.get('schema')=='hepta250.exact-back-source-boundaries.v1'
+         and value.get('base_version')==249 and value.get('version_code')==250,
+         'Frozen249 exact Back boundary manifest required')
+    expected={'src/org/trillionnium/hepta/local/'+name for name in
+              ('GeneralAppObservation.java','GeneralAppResource.java')}
+    need(len(value['files'])==2 and {row['relative'] for row in value['files']}==expected
+         and set(PATCHES)==expected and all(pin['before_sha256'] is not None for pin in PATCHES.values()),
+         'Exactly two reviewed Back-only existing sources required')
+    restored={};before_sources={};after_sources={}
+    for row in value['files']:
+        rel=row['relative']; before=raw_file(BASE/'source'/rel).decode(); after=raw_file(source/rel).decode()
+        need(digest(before.encode())==row['before_sha256']==PATCHES[rel]['before_sha256']
+             and digest(after.encode())==row['after_sha256']==PATCHES[rel]['sha256'],
+             'Frozen249 preimage and reviewed250 Back candidate required: '+rel)
+        changes=row['exact_line_replacements'];need(changes and len(changes)<=32,'Bounded exact Back replacements required')
+        lines=after.splitlines(keepends=True);last=len(lines)+1
+        for change in reversed(changes):
+            start,end=change['after_lines']
+            need(isinstance(start,int) and isinstance(end,int) and 0<=start<=end<last
+                 and ''.join(lines[start:end])==change['after'],'Exact reversed Back slice differs: '+rel)
+            lines[start:end]=change['before'].splitlines(keepends=True);last=start
+        normalized=''.join(lines)
+        need(normalized==before,'Unreviewed source change after exact Back reversal: '+rel)
+        restored[rel]=digest(normalized.encode());before_sources[rel]=before;after_sources[rel]=after
+    obs='src/org/trillionnium/hepta/local/GeneralAppObservation.java'
+    res='src/org/trillionnium/hepta/local/GeneralAppResource.java'
+    def section(text,start,end):
+        need(text.count(start)==1 and text.count(end)==1,'Unique protected source section required')
+        a=text.index(start);b=text.index(end,a);return text[a:b]
+    start='    JSONObject dispatch(ActionDecision action,String modelRunId)throws Exception{'
+    end='    /** Back has no invented AX node.'
+    need(section(before_sources[obs],start,end)==section(after_sources[obs],start,end),
+         'Original AX node dispatch must remain byte-identical to249')
+    start='            BackgroundSession.RootRpcReply result=null;String failure=null;'
+    end='        PublicOwnGroupPolicy.AppDisplay appDisplay('
+    need(section(before_sources[res],start,end)==section(after_sources[res],start,end),
+         'Original v6 root response validation and failure receipts must remain byte-identical')
+    need(before_sources[res][before_sources[res].index(end):]==after_sources[res][after_sources[res].index(end):],
+         'Original resource lifecycle and cleanup suffix must remain byte-identical')
+    old_capture='    static GeneralAppObservation capture(GeneralAppSession.Run run)throws Exception{return capture(run,false);}'
+    model_capture='    static GeneralAppObservation captureForModel(GeneralAppSession.Run run)throws Exception{return capture(run,true);}'
+    for marker in (old_capture,model_capture):
+        need(before_sources[obs].count(marker)==after_sources[obs].count(marker)==1,'Normal capture entry changed')
+    need('return capture(run,modelInput,false,Long.MAX_VALUE);' in after_sources[obs]
+         and 'freshNeed(a.sha256.equals(b.sha256)&&a.window.same(b.window),"GENERAL_APP_GRAPH_CHANGED");' in after_sources[obs]
+         and 'freshNeed(b.sha256.equals(c.sha256)&&b.window.same(c.window),"GENERAL_APP_BACK_GRAPH_CHANGED_AFTER_PROOF");' in after_sources[obs],
+         'Normal original graph equality and additional Back graph equality required')
+    inherited=value['inherited_history_guard'];prior_builder=Path(inherited['builder']['path'])
+    checked(prior_builder,(29086,'d4d9859335148ddc8c6a5707956ba942a847277f5e048c8b5e635af930a9cf2e'))
+    prior_boundary=Path(inherited['source_boundaries']['path'])
+    checked(prior_boundary,(2285,'03fbb87dcee9b52c13ad2f0f56ff8efa2e7b98218fe70a2c0dd20508152f3367'))
+    spec=importlib.util.spec_from_file_location('unchanged_frozen249_boundary_producer',prior_builder)
+    prior_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(prior_module)
+    need(prior_module.BASE==Path('/home/qq/hepta-2817368e-integrated248-r2/build-r1')
+         and prior_module.SOURCE_BOUNDARIES_PIN==[2285,'03fbb87dcee9b52c13ad2f0f56ff8efa2e7b98218fe70a2c0dd20508152f3367'],
+         'Original249 source guard provenance required')
+    prior={};prior_module.verify_session_routing_change(BASE/'source',BASE/'compiled-app.jar',prior)
+    need(prior['session249_exact_three_insertions_on248'] is True
+         and prior['observation249_exact_two_insertions_on248'] is True
+         and prior['inherited_mobi_guards_unchanged_and_executed'] is True
+         and prior['dispatch_confirmation_native_and_cleanup_unchanged'] is True,
+         'All original249 and248 Mobi source guards must remain satisfied')
+    report.update(source_boundaries=reference(boundary),back250_exact_reversal_restores249=True,
+        back_reversal_sha256=restored,AX_node_dispatch_exactly249=True,
+        normal_capture_mode_and_graph_equality_unchanged=True,Back_post_proof_complete_graph_required=True,
+        original_v6_root_reply_and_failure_receipts_exactly249=True,resource_cleanup_exactly249=True,
+        inherited_history_guard=prior,inherited_history_builder=reference(prior_builder),
+        inherited_history_source_boundaries=reference(prior_boundary),
+        inherited_mobi_builder=prior['inherited_mobi_builder'],
+        inherited_mobi_source_boundaries=prior['inherited_mobi_source_boundaries'],
+        inherited249_and248_guards_unchanged_and_executed=True,
+        node_dispatch_confirmation_native_and_cleanup_unchanged=True)

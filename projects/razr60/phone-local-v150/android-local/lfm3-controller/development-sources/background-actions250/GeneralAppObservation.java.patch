@@ -1,0 +1,118 @@
+--- actual249/GeneralAppObservation.java
++++ candidate/GeneralAppObservation.java
+@@ -319,14 +319,19 @@
+     static GeneralAppObservation capture(GeneralAppSession.Run run)throws Exception{return capture(run,false);}
+     static GeneralAppObservation captureForModel(GeneralAppSession.Run run)throws Exception{return capture(run,true);}
+     private static GeneralAppObservation capture(GeneralAppSession.Run run,boolean modelInput)throws Exception{
++        return capture(run,modelInput,false,Long.MAX_VALUE);
++    }
++    private static GeneralAppObservation capture(GeneralAppSession.Run run,boolean modelInput,
++            boolean backPreparation,long originalBackDeadline)throws Exception{
++        need(!backPreparation||!modelInput,"GENERAL_APP_BACK_CAPTURE_DOMAIN");
+         boolean image=modelInput&&run.inference.acceptsObservedImage();
+-        run.requireCurrent();long start=SystemClock.elapsedRealtime(),deadline=Math.min(run.workDeadline(),start+(image?25000:16000));
++        run.requireCurrent();long start=SystemClock.elapsedRealtime(),deadline=Math.min(Math.min(run.workDeadline(),start+(image?25000:16000)),originalBackDeadline);
+         final ObservationReadAudit audit=new ObservationReadAudit(run,start,deadline);
+         try{
+             GeneralAppObservation result=settleObservation(new Readiness<GeneralAppObservation>(){
+                 public long now(){return SystemClock.elapsedRealtime();}
+                 public void requireCurrent(){run.requireCurrent();run.resource.requireReadActive();}
+-                public GeneralAppObservation read()throws Exception{return captureOnce(run,image,start,deadline);}
++                public GeneralAppObservation read()throws Exception{return captureOnce(run,image,start,deadline,backPreparation);}
+                 public void rejected(StaleFrame failure,int count)throws Exception{audit.rejected(failure,count);}
+                 public void pause(long millis)throws Exception{Thread.sleep(millis);}
+             },deadline);
+@@ -400,7 +405,7 @@
+                     .put("stale_reads_discarded",rejected).put("ready",ready);
+         }
+     }
+-    private static GeneralAppObservation captureOnce(GeneralAppSession.Run run,boolean image,long start,long deadline)throws Exception{
++    private static GeneralAppObservation captureOnce(GeneralAppSession.Run run,boolean image,long start,long deadline,boolean backPreparation)throws Exception{
+         HeptaAccessibilityService service=run.service;
+         ExplicitReadOnlyObservation.requireIdle(new ExplicitReadOnlyObservation.IdleCarrier(){
+             public void requireLive(){run.requireCurrent();needUnchecked(service==HeptaAccessibilityService.connected(),"GENERAL_APP_SERVICE_CHANGED");}
+@@ -408,13 +413,22 @@
+             public boolean mainThreadIdle(){return service.modelSettingsIdle();}
+             public long now(){return SystemClock.elapsedRealtime();}
+         },deadline);
+-        Graph a=null,b=null;
++        Graph a=null,b=null,c=null;
+         try{
+             a=Graph.read(run,deadline);WindowOwnership first=run.resource.window(a.window.id,a.window.task,Math.min(deadline,SystemClock.elapsedRealtime()+4500));
+             b=Graph.read(run,deadline);
+             if(!a.sha256.equals(b.sha256)||!a.window.same(b.window))recordFirstGraphDifference(run,a,b);
+             freshNeed(a.sha256.equals(b.sha256)&&a.window.same(b.window),"GENERAL_APP_GRAPH_CHANGED");
+-            WindowOwnership last=run.resource.window(b.window.id,b.window.task,Math.min(deadline,SystemClock.elapsedRealtime()+4000));
++            WindowOwnership last=run.resource.window(b.window.id,b.window.task,finalWindowReadDeadline(backPreparation,SystemClock.elapsedRealtime(),deadline));
++            if(backPreparation){
++                // The longer final RPC must not silently age the AX graph.
++                // A complete current graph must still equal both prior graphs.
++                c=Graph.read(run,deadline);
++                if(!b.sha256.equals(c.sha256)||!b.window.same(c.window))recordFirstGraphDifference(run,b,c);
++                freshNeed(b.sha256.equals(c.sha256)&&b.window.same(c.window),"GENERAL_APP_BACK_GRAPH_CHANGED_AFTER_PROOF");
++                b.close();b=c;c=null;
++                last.requireMatches(run.resource.target(),run.resource.generation,b.window.display,b.window.id,b.window.task,SystemClock.elapsedRealtime());
++            }
+             freshNeed(first.taskTokenId.equals(last.taskTokenId)&&first.parentTaskId==last.parentTaskId,"GENERAL_APP_TASK_CHANGED");
+             run.requireCurrent();need(SystemClock.elapsedRealtime()<deadline,"GENERAL_APP_OBSERVATION_DEADLINE");
+             GeneralAppObservation result=new GeneralAppObservation(run,start,SystemClock.elapsedRealtime(),b,first,last);b=null;
+@@ -428,7 +442,7 @@
+                 MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"observation-"+result.id+".json"),result.evidence.toString().getBytes(StandardCharsets.UTF_8));
+                 published=true;return result;
+             }finally{if(!published)result.close();}
+-        }finally{if(a!=null)a.close();if(b!=null)b.close();}
++        }finally{if(a!=null)a.close();if(b!=null)b.close();if(c!=null)c.close();}
+     }
+     /** Describe the first rejected pair from its actual complete AX graphs.
+      * Bounded diagnostics do not replace either graph or authorize an action. */
+@@ -582,10 +596,15 @@
+      * enters transport, even a missing reply is terminal for this attempt. */
+     private JSONObject dispatchSystemBack(ActionDecision action,String modelRunId)throws Exception{
+         need(systemBack,"GENERAL_APP_SYSTEM_BACK_NOT_OFFERED");
+-        try(GeneralAppObservation fresh=capture(run)){
++        final long originalDeadline=backPreparationDeadline(SystemClock.elapsedRealtime(),started,
++                run.workDeadline(),run.resource.expires);
++        try(GeneralAppObservation fresh=capture(run,false,true,originalDeadline)){
+             freshNeed(fresh.systemBack&&graph.sha256.equals(fresh.graph.sha256)&&graph.window.same(fresh.graph.window)
+                     &&after.taskTokenId.equals(fresh.after.taskTokenId),"GENERAL_APP_FRAME_CHANGED_BEFORE_BACK");
+-            String attempt=UUID.randomUUID().toString();JSONObject receipt=new JSONObject().put("schema","hepta.general-app-action-attempt.v1")
++            String attempt=UUID.randomUUID().toString();
++            GeneralAppResource.PreparedBack prepared=run.resource.prepareBack(fresh.after,attempt,modelRunId,
++                    fresh.id,fresh.graph.sha256,fresh.graph.window.set.sha256,originalDeadline);
++            JSONObject receipt=new JSONObject().put("schema","hepta.general-app-action-attempt.v1")
+                     .put("attempt_id",attempt).put("task_id",run.task).put("generation",run.resource.generation).put("model_run_id",modelRunId)
+                     .put("owner_sha256",run.intent.ownerSha256).put("authorization_sha256",run.authorization.sha256)
+                     .put("target_sha256",run.resource.target().sha256).put("observation_id",id).put("fresh_observation_id",fresh.id)
+@@ -601,9 +620,10 @@
+                 run.requireCurrent();need(SystemClock.elapsedRealtime()-fresh.completed<2500,"GENERAL_APP_BACK_VALIDATION_EXPIRED");
+                 fresh.graph.requireWindowCurrent();fresh.after.requireMatches(run.resource.target(),run.resource.generation,
+                         fresh.graph.window.display,fresh.graph.window.id,fresh.graph.window.task,SystemClock.elapsedRealtime());
++                prepared.requireReady();
+                 claim=run.claimAction(attempt);need(claim!=null,"GENERAL_APP_ATTEMPT_STOPPED_OR_CONSUMED");
+                 boolean accepted=claim.invoke(()->{
+-                    JSONObject root=run.resource.back(fresh.after,attempt,modelRunId,fresh.id,fresh.graph.sha256,fresh.graph.window.set.sha256);
++                    JSONObject root=prepared.send();
+                     receipt.put("root_back_receipt",root);return root.getBoolean("ok");
+                 });
+                 if(accepted)run.notes.accepted(fresh.notes,null,"back",null);
+@@ -615,6 +635,20 @@
+             if(failure!=null){if(claim==null&&failure instanceof StaleFrame)throw failure;throw new IllegalStateException(HeptaAccessibilityService.message(failure));}
+             return receipt;
+         }
++    }
++
++    /** Back allocates its final read before the request exists. No old
++     * proof, request, lease or model attempt gets a later deadline. */
++    static long backPreparationDeadline(long now,long planningStarted,long workDeadline,long leaseDeadline){
++        needUnchecked(now>=0&&planningStarted>=0&&now>=planningStarted&&now-planningStarted<90000
++                &&now<=Long.MAX_VALUE-16000&&planningStarted<=Long.MAX_VALUE-90000,
++                "GENERAL_APP_BACK_PREPARATION_CLOCK_OR_FRAME");
++        long deadline=Math.min(Math.min(workDeadline,leaseDeadline),Math.min(now+16000,planningStarted+90000));
++        needUnchecked(deadline-now>=1500,"GENERAL_APP_BACK_PREPARATION_BUDGET");return deadline;
++    }
++    static long finalWindowReadDeadline(boolean backPreparation,long now,long originalDeadline){
++        needUnchecked(now>=0&&now<originalDeadline&&now<=Long.MAX_VALUE-9500,"GENERAL_APP_WINDOW_READ_BUDGET");
++        return Math.min(originalDeadline,now+(backPreparation?9500:4000));
+     }
+ 
+     static final class StaleFrame extends java.io.IOException {StaleFrame(String message){super(message);}}

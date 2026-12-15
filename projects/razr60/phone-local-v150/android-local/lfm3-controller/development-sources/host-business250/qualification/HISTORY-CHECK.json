@@ -1,0 +1,27 @@
+{
+  "completion": {
+    "bytes": 12025,
+    "path": "/home/qq/hepta-2817368e-calculator249-recovery-completion-v1/COMPLETION.json",
+    "sha256": "57faa7567254f8e443cdefe5cb4a284d97f2890c213a3e4d0a3d380353d95723"
+  },
+  "fresh_phone_readiness_claimed": false,
+  "helper": {
+    "bytes": 7545,
+    "path": "/home/qq/hepta-2817368e-latest249-history-root.py",
+    "sha256": "0dda5bb0ca937b8d8ecbcb76ec2f9bd28541419c99b4c38dfac1b40501cffd42"
+  },
+  "installed_historical_version": 249,
+  "model_executions": 0,
+  "new_product_installation_claimed": false,
+  "original_business_passed": false,
+  "original_claim_replayed": false,
+  "original_source_evidence_count": 28,
+  "passed": true,
+  "phone_operations": 0,
+  "prior_controller": {
+    "bytes": 18713,
+    "path": "/home/qq/hepta-2817368e-business249-r1/source/controller249_contract.py",
+    "sha256": "90a0002e05f360c0f0c1294ecda0b036d7934b5f5bd716169355875805dd4329"
+  },
+  "schema": "hepta250.saved249-history-host-check.v1"
+}

@@ -1,0 +1,283 @@
+{
+  "actual_business_quality_verified": false,
+  "actual_saved_inputs": [
+    {
+      "bytes": 24170,
+      "path": "/home/qq/hepta-2817368e-ordinary247-r1/source/sessions/business247-2817368e-calculator-lfm3-r1/entry-1797364920250964553-general-export/original-011-RESULT.json",
+      "sha256": "7ca42fdba812f668c770c8218a42d46a2db07f634ce24729acea67ae08d2496d"
+    },
+    {
+      "bytes": 3919,
+      "path": "/home/qq/hepta-2817368e-ordinary247-r1/source/sessions/business247-2817368e-calculator-lfm3-r1/entry-1797364920250964553-general-export/original-060-task-owner.json",
+      "sha256": "df175be5d56450c2764ddb573de7968e81262cb8245f495804a1e38ee3c1a508"
+    },
+    {
+      "bytes": 6216,
+      "path": "/home/qq/hepta-2817368e-ordinary247-r1/source/sessions/business247-2817368e-calculator-lfm3-r1/entry-1797364920250964553-general-export/original-064-prompt.txt",
+      "sha256": "7a3c3c2b4475db13648ea10174ead571d904e38238f0ba84461c84a78500d558"
+    },
+    {
+      "bytes": 6216,
+      "path": "/home/qq/hepta-2817368e-ordinary247-r1/source/sessions/business247-2817368e-calculator-lfm3-r1/entry-1797364920250964553-general-export/original-071-prompt.txt",
+      "sha256": "a4b59f2207eb379762e7b96edf6764e114ac0d49a88857480b236afc2fa15518"
+    }
+  ],
+  "base_product": {
+    "bytes": 5193882,
+    "path": "/home/qq/hepta-2817368e-integrated248-r2/build-r1/compiled-app.jar",
+    "sha256": "00aed8ff1794c4783bb9754105bc8618ef06a9b9d30f9990506cfa7867aa5b28"
+  },
+  "baseline": {
+    "actual_model_quality_improved_verified": false,
+    "assertions": 15,
+    "baseline": true,
+    "business_success_verified": false,
+    "cases": 4,
+    "model_executions": 0,
+    "names": [
+      "actual247_repeated_clear_has_nine_returned_effects",
+      "original_prompt_contains_no_generic_accepted_feedback",
+      "actual248_generic_policy_confirms_chinese_arithmetic_labels",
+      "actual_production_classes_have_original_JAR_origin"
+    ],
+    "negative_mutations_synthetic": true,
+    "node_objects_reconstructed_without_Android_handles": true,
+    "passed": true,
+    "phone_operations": 0,
+    "product": "/home/qq/hepta-2817368e-integrated248-r2/build-r1/compiled-app.jar",
+    "saved_actual247_inputs": true,
+    "schema": "hepta249.accepted-history-calculator-host-regression.v1"
+  },
+  "candidate": {
+    "actual_model_quality_improved_verified": false,
+    "assertions": 84,
+    "baseline": false,
+    "business_success_verified": false,
+    "cases": 16,
+    "model_executions": 0,
+    "names": [
+      "actual247_repeated_clear_has_nine_returned_effects",
+      "original_prompt_contains_no_generic_accepted_feedback",
+      "actual248_generic_policy_confirms_chinese_arithmetic_labels",
+      "after_one_actual_accepted_clear_next_prompt_receives_fact",
+      "new_Run_starts_empty_and_does_not_inherit_old_actions",
+      "nine_actual_returns_are_bounded_and_recent_rows_truthful",
+      "future_or_unknown_or_failed_returns_cannot_advance_history",
+      "foreign_task_owner_generation_target_graph_request_rejected",
+      "duplicate_step_or_foreign_observation_is_not_imported",
+      "accepted_history_does_not_follow_mutated_returned_JSON",
+      "crowded_prompt_does_not_expand_original_bound",
+      "exact_saved_motorola_install_and_two_current_nodes_pass",
+      "same_label_wrong_install_version_uid_apk_signer_component_refused",
+      "every_observed_chinese_key_shape_boundary_is_narrow",
+      "generic_unknown_payment_and_confirm_policy_unchanged",
+      "actual_production_classes_have_original_JAR_origin"
+    ],
+    "negative_mutations_synthetic": true,
+    "node_objects_reconstructed_without_Android_handles": true,
+    "passed": true,
+    "phone_operations": 0,
+    "product": "/home/qq/hepta-2817368e-integrated250-r1/build-r1/compiled-app.jar",
+    "saved_actual247_inputs": true,
+    "schema": "hepta249.accepted-history-calculator-host-regression.v1"
+  },
+  "candidate_overlay_not_final_product": false,
+  "compiled_actual_call_sites_bound": true,
+  "exact_back_inverse": {
+    "actual_product": {
+      "bytes": 5202685,
+      "path": "/home/qq/hepta-2817368e-integrated250-r1/build-r1/compiled-app.jar",
+      "sha256": "c1c63691096bfc682a0f8e8a39e5041a61671b871ecceccc468cab6e417d487e"
+    },
+    "added_class_entries": [
+      "org/trillionnium/hepta/local/GeneralAppResource$1.class",
+      "org/trillionnium/hepta/local/GeneralAppResource$PreparedBack.class"
+    ],
+    "builder_source_boundary": {
+      "bytes": 12810,
+      "path": "/home/qq/hepta-2817368e-integrated250-r1/SOURCE-BOUNDARIES.json",
+      "sha256": "9b86f0f445957db7328bd5243bab9ea8672898195cb6c2f6d4bf5e622d9e0131"
+    },
+    "changed_class_entries": [
+      "org/trillionnium/hepta/local/GeneralAppObservation$2.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation$3.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation$Graph$Entry.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation$Graph.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation$Node.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation$ObservationReadAudit.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation$StaleFrame.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation$Window.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation$WindowReadAudit.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation.class",
+      "org/trillionnium/hepta/local/GeneralAppResource$BrokerCloseObservation.class",
+      "org/trillionnium/hepta/local/GeneralAppResource$BrokerOutput$Capture.class",
+      "org/trillionnium/hepta/local/GeneralAppResource$BrokerOutput.class",
+      "org/trillionnium/hepta/local/GeneralAppResource.class"
+    ],
+    "current_Back_behavior_is_separately_tested": true,
+    "frozen249_product": {
+      "bytes": 5199424,
+      "path": "/home/qq/hepta-2817368e-integrated249-r1/build-r1/compiled-app.jar",
+      "sha256": "6f0a5c64983b6d7fbaf687236c1a85a0b96d8bb5729501ccb5895ace715e76ca"
+    },
+    "inherited_source_guards_apply_after_exact_inverse": true,
+    "production_classes_shadowed": false,
+    "production_sources_recompiled": 0,
+    "schema": "hepta250.exact-back-inverse-for-inherited-gates.v1",
+    "sources": [
+      {
+        "actual": {
+          "bytes": 71036,
+          "path": "/home/qq/hepta-2817368e-integrated250-r1/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+          "sha256": "3aeaf61141bc2809fad6133a7443d96e1fb58dd4fa8efe07d572f04b770ace45"
+        },
+        "exact_context_hunks": 7,
+        "frozen249": {
+          "bytes": 68556,
+          "path": "/home/qq/hepta-2817368e-integrated249-r1/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+          "sha256": "0328c44aff7fdd0585235de16f9114bc19d3177af9d0fae12ae3ee78677dd0dd"
+        },
+        "inverse_patch": {
+          "bytes": 9473,
+          "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/GeneralAppObservation.java.patch",
+          "sha256": "ae203cba2a06ba7c7b78edb7c4c35bebf6a312c56299d2feb68fdf09ef9b4319"
+        },
+        "restored_sha256": "0328c44aff7fdd0585235de16f9114bc19d3177af9d0fae12ae3ee78677dd0dd"
+      },
+      {
+        "actual": {
+          "bytes": 39076,
+          "path": "/home/qq/hepta-2817368e-integrated250-r1/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppResource.java",
+          "sha256": "2b38222e1d610af8c57b27b35fc7b98494edfdfc604ebca20a7716cda9d136e2"
+        },
+        "exact_context_hunks": 2,
+        "frozen249": {
+          "bytes": 36348,
+          "path": "/home/qq/hepta-2817368e-integrated249-r1/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppResource.java",
+          "sha256": "260c3220808ffb20bd776bb90817d3499c8241b7a4a7cae7f8f6f02560d8073c"
+        },
+        "inverse_patch": {
+          "bytes": 5044,
+          "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/GeneralAppResource.java.patch",
+          "sha256": "5532441035435a0536f163865a94d4084d67d5897e732fd8996e0fb9ab7e1257"
+        },
+        "restored_sha256": "260c3220808ffb20bd776bb90817d3499c8241b7a4a7cae7f8f6f02560d8073c"
+      }
+    ],
+    "unchanged_product_entries": 1742
+  },
+  "model_executions": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "product": {
+    "bytes": 5202685,
+    "path": "/home/qq/hepta-2817368e-integrated250-r1/build-r1/compiled-app.jar",
+    "sha256": "c1c63691096bfc682a0f8e8a39e5041a61671b871ecceccc468cab6e417d487e"
+  },
+  "production_sources_compiled": 0,
+  "schema": "hepta250.inherited-accepted-history-calculator-regression.v1",
+  "source_boundary": {
+    "accepted_history_has_no_action_or_native_calls": true,
+    "confirmation_and_claims_unchanged": true,
+    "dispatch_implementation_byte_source_unchanged": true,
+    "existing_Observation_exact_after_two_insertions_removed": true,
+    "existing_Session_exact_after_three_insertions_removed": true,
+    "generic_action_policy_unchanged": true,
+    "original_lease_model_deadlines_and_Max20_unchanged": true
+  },
+  "source_boundary_scope": "original249 guards after exact approved250 Back inverse",
+  "source_pins": [
+    {
+      "bytes": 6631,
+      "path": "/home/qq/hepta-2817368e-history249-r1/src/org/trillionnium/hepta/local/GeneralAppActionHistory.java",
+      "sha256": "4d493445ad883e74745d5003fbd7e7978775c3065943997039fa46bd6ecd5f1c"
+    },
+    {
+      "bytes": 1871,
+      "path": "/home/qq/hepta-2817368e-history249-r1/src/org/trillionnium/hepta/local/GeneralAppCalculatorKeys.java",
+      "sha256": "d163324b0ee9a5245cf02437e71a614e54e64fbdc4b7f437e3e67d6798445cd1"
+    },
+    {
+      "bytes": 68556,
+      "path": "/home/qq/hepta-2817368e-history249-r1/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "sha256": "0328c44aff7fdd0585235de16f9114bc19d3177af9d0fae12ae3ee78677dd0dd"
+    },
+    {
+      "bytes": 55802,
+      "path": "/home/qq/hepta-2817368e-history249-r1/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "sha256": "92fb1cdb8f63c791f154a4b81005363433867244989b16c6fe54f7398261c2ee"
+    }
+  ],
+  "steps": [
+    {
+      "exit_code": 0,
+      "name": "compile-tests",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/compile-tests.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/compile-tests.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "baseline",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/baseline.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 685,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/baseline.stdout",
+        "sha256": "4cbedbdd5531c06f029422d601fac5bdc35e241ca92db1007b18ad44a7be48dd"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "candidate",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/candidate.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1381,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/candidate.stdout",
+        "sha256": "25bf268e6b9074c9d60067e1c272f6d8402c13ed7d7abc31f1f3a7b737b95adc"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "javap-run",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/javap-run.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 241523,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/javap-run.stdout",
+        "sha256": "5386b03bd95fe14cdf66d6952ae0fe655a4b6c42bbe31c2aea11e56151be780a"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "javap-observation",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/javap-observation.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 326267,
+        "path": "/home/qq/hepta-2817368e-mobile-gates250-r1/whole-product250-r1/history/javap-observation.stdout",
+        "sha256": "9ba55bda12009b283051e220ebaacfdf454cdab6cb1aaba03396647f4ecb5349"
+      }
+    }
+  ]
+}
