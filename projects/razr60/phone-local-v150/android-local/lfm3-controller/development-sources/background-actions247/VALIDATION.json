@@ -1,0 +1,101 @@
+{
+  "schema": "hepta247.complete-product-qualification.v1",
+  "status": "signed247_installation_pending",
+  "version_code": 247,
+  "version_name": "0.247.0-geniex013-bg-actions",
+  "build": {
+    "path": "/home/qq/hepta-2817368e-integrated247-r3/build-r1/RESULT.json",
+    "bytes": 88857,
+    "sha256": "6f1f2efbc8aaea78e7748fabaef67d30104f262f64ebc0a3d1ac0f62db79d732"
+  },
+  "product": {
+    "path": "/home/qq/hepta-2817368e-integrated247-r3/build-r1/compiled-app.jar",
+    "bytes": 5181382,
+    "sha256": "384a2c82b2ba8df5e56c464f2ad5e7f00595d3cc68b1952e00b8eb82bec5cbd8"
+  },
+  "source_manifest": {
+    "path": "/home/qq/hepta-2817368e-integrated247-r3/build-r1/SOURCE-MANIFEST.json",
+    "bytes": 224847,
+    "sha256": "36c5b469cc7f3152739554b0c959d410b657808cfb0c8bc69a4c0412cbe0e793"
+  },
+  "signing": {
+    "result": {
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/sign-r3/RESULT.json",
+      "bytes": 19683,
+      "sha256": "7414856428225cd0153559acb023c0165587e9c8b770508b15c012f648459ee2"
+    },
+    "apk": {
+      "bytes": 48039342,
+      "path": "/home/qq/hepta-2817368e-integrated247-r3/sign-r3/hepta-local-0.247.0-geniex013-bg-actions.apk",
+      "sha256": "777f2393cb535dab8b9cf743075b9669ecb9bee68d90560617a3e5902b1a9a32"
+    },
+    "certificate": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "signer_invocations": 1,
+    "qualified_inputs_unchanged": true,
+    "signed_payload_equals_qualified_unsigned": true
+  },
+  "complete_java_sources": 385,
+  "complete_java_classes": 1750,
+  "production_class_families_changed_from246": 4,
+  "unchanged_production_classes_from246": 1693,
+  "qualifications": {
+    "alias": {
+      "path": "/home/qq/hepta-2817368e-alias-after245-r1/whole-product247-r3-alias-r1/RESULT.json",
+      "bytes": 25441,
+      "sha256": "44729c4790d87f7f2818c718ea3e0f91a82992c5f9ce7a4c32a9de94bf0632df"
+    },
+    "ctrip": {
+      "path": "/home/qq/hepta-2817368e-ctrip246-permission-first-claim-r1/whole-product247-r3-ctrip-r1/RESULT.json",
+      "bytes": 36964,
+      "sha256": "0a40055e37e631fe3e768ffc00d8a07e9149177a5491065d8655639d49306388"
+    },
+    "draw": {
+      "path": "/home/qq/hepta-2817368e-shopping245-draw-fix-r1/whole-product247-r3-draw-r1/RESULT.json",
+      "bytes": 12888,
+      "sha256": "cdd12543cc819e8786ac422c02b97fec69cf7b5ae689c909100f289f47eddfe4"
+    },
+    "normal_close": {
+      "path": "/home/qq/hepta-2817368e-normal-cleanup245-r1/whole-product247-r3-normal-r1/RESULT.json",
+      "bytes": 37871,
+      "sha256": "1da9852c9d5a5714f79e5097a2f6a1d3600e2b55dc271f2bdb857c617218c5e7"
+    },
+    "retirement": {
+      "path": "/home/qq/hepta-2817368e-preleaf-cleanup-r1/whole-product247-r3-retirement-r1/RESULT.json",
+      "bytes": 29532,
+      "sha256": "1aa9599dbee2612b26043952f739129a78938802df225f249efe8aa766900870"
+    },
+    "launch": {
+      "path": "/home/qq/hepta-2817368e-product247-root-gates-r1/launch/RESULT.json",
+      "bytes": 2621,
+      "sha256": "f433d509e063fd08d3c98a239baf8dac9401f7b44ac10604a09a8b777d0d1d88"
+    },
+    "observation": {
+      "path": "/home/qq/hepta-2817368e-product247-root-gates-r1/observation/RESULT.json",
+      "bytes": 25185,
+      "sha256": "08df76ce52a5f41f01600e0da7379857ae0527cd42cac4a2e31ef72bc3e740ab"
+    },
+    "selector": {
+      "path": "/home/qq/hepta-2817368e-product247-mobile-gates-r1/selector/RESULT.json",
+      "bytes": 13133,
+      "sha256": "119fc35355e694b5ac139cc3ebb490d8be9a36cb9a8d86532864175b167b5d3b"
+    },
+    "windows": {
+      "path": "/home/qq/hepta-2817368e-product247-mobile-gates-r1/wm-home/WM-RESULT.json",
+      "bytes": 11763,
+      "sha256": "01f1240376c7841458f856f61f7e5efb443e7906ada97106aa2b274f7439d44d"
+    },
+    "home": {
+      "path": "/home/qq/hepta-2817368e-product247-mobile-gates-r1/wm-home/HOME-RESULT.json",
+      "bytes": 15002,
+      "sha256": "1ea5ecb35c4c3fa7ae6ec912da12f5ef0adf775a9f01a5e5c6d5fdf4f06e83ce"
+    }
+  },
+  "phone_installation_verified": false,
+  "phone_business_successes": 0,
+  "phone_business_result": "Fresh247 handset tasks required; prior246 Notes, Ctrip and Shopping remain failures.",
+  "native_changes_from246": 0,
+  "external_model_added": false,
+  "physical_input_from_host_gates": 0,
+  "model_default": "existing LFM3-1.7B QAD Q4_0 / GenieX0.13 / HTP0",
+  "bulk_cleanup_deleted_bytes": 0
+}
