@@ -1,0 +1,17 @@
+{
+  "schema": "hepta249.publication-root-review.v1",
+  "complete_source_build_verified": true,
+  "six_full_product_gates_verified": true,
+  "signer_main_inverse_to248_exact": true,
+  "actual_signer_invocations": 1,
+  "signed_payload_equals_qualified_unsigned": true,
+  "actual_signed_apk": {
+    "bytes": 48047534,
+    "path": "/home/qq/hepta-2817368e-integrated249-r1/sign-r1/hepta-local-0.249.0-geniex013-bg-actions.apk",
+    "sha256": "61f56b2992d0d31a66b2235350afaca517f73f880dca64923d0e63b50e8697b8"
+  },
+  "phone_installation_status": "requested after fresh original247 recovery; actual249 receipt pending",
+  "complete_business_successes": 0,
+  "model_quality_improvement_verified": false,
+  "bulk_cleanup_deleted_bytes": 0
+}
