@@ -1,0 +1,49 @@
+{
+  "all_existing_task_and_recent_rows_unchanged": true,
+  "automatic_retry": false,
+  "business_verified": false,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "cleanup_claim_preserved": true,
+  "cleanup_secret_identity_unchanged": true,
+  "evidence_dir": "/home/qq/hepta-2817368e-maintenance-install255-v1",
+  "fresh255_recovery_performed": false,
+  "general_journal_retired": false,
+  "general_journal_state": "CLEANUP_UNKNOWN_PRESERVED",
+  "general_journal_unchanged": true,
+  "installed_apk_path": "/data/app/~~yHshqhgF0X2go7meplKCdA==/org.trillionnium.hepta.local-09quEbetqVdzDZqv8Y6ozg==/base.apk",
+  "installed_apk_sha256": "b260c4206f1c80b3eaf6cabcc5c4d27ef0b35441e97bdb087c263785b97aa8ad",
+  "installed_current": {
+    "apk_path": "/data/app/~~yHshqhgF0X2go7meplKCdA==/org.trillionnium.hepta.local-09quEbetqVdzDZqv8Y6ozg==/base.apk",
+    "apk_sha256": "b260c4206f1c80b3eaf6cabcc5c4d27ef0b35441e97bdb087c263785b97aa8ad",
+    "phone_boot": "af20f640-b8ed-48e4-9b12-e826497ebec8",
+    "serial": "ZY22LS7WZT",
+    "uid": 10481,
+    "version_code": 255,
+    "version_name": "0.255.0-geniex013-bg-actions"
+  },
+  "installed_current_ref": {
+    "bytes": 375,
+    "path": "/home/qq/hepta-2817368e-maintenance-install255-v1/INSTALLED-CURRENT.json",
+    "sha256": "dc53e1b920ac8e1bb59390e97b39d04a1b599da3564f091ee4b347508fe1d01e"
+  },
+  "installed_version_code": 255,
+  "installed_version_name": "0.255.0-geniex013-bg-actions",
+  "maintenance_upgrade": true,
+  "model_executions": 0,
+  "model_files_fullhash_repeated": false,
+  "model_inventory_members": 49,
+  "model_inventory_unchanged": true,
+  "phone_inputs": 0,
+  "physical_task_identities_and_focus_unchanged": true,
+  "post_update_independent_app_recovery_required": true,
+  "preserve_data": true,
+  "private_preferences_unchanged": true,
+  "rollback_previous_retained": "/home/qq/hepta-2817368e-integrated254-r1/sign-r1/hepta-local-0.254.0-geniex013-bg-actions.apk",
+  "runtime_config_unchanged": true,
+  "signed_result": {
+    "bytes": 20078,
+    "path": "/home/qq/hepta-2817368e-integrated255-r2/sign-r1/RESULT.json",
+    "sha256": "1bf60d3d36926c35f66c8ef3f3f8c927b3df482c141c72539b1d11334e3c119d"
+  },
+  "status": "installed255_preserving_data_verified"
+}

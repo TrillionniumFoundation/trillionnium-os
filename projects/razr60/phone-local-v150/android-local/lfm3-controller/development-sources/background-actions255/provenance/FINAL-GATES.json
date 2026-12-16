@@ -1,0 +1,46 @@
+{
+  "schema": "hepta255.final-product-gates.v1",
+  "passed": true,
+  "product": {
+    "bytes": 5254506,
+    "path": "/home/qq/hepta-2817368e-integrated255-r2/build-r1/compiled-app.jar",
+    "sha256": "65451dccfb7d88bca5da7c58d4b2a1a53f8f65fe52d32a6f31038610d0071156"
+  },
+  "production_recompiled": false,
+  "phone_operations": 0,
+  "model_executions": 0,
+  "business_success_verified": false,
+  "qualifications": {
+    "mobi": {
+      "path": "/home/qq/hepta-2817368e-mobi-preparation255-r1/candidate-r2/whole-product255-r2/RESULT.json",
+      "bytes": 7881,
+      "sha256": "24f78dc99d6335bc5590a8d628e343e838a3fbc6ea8b27568f003cd0759cff49"
+    },
+    "proc_diagnostic": {
+      "path": "/home/qq/hepta-2817368e-proc-diagnostic255-r1/whole-product255-r2/RESULT.json",
+      "bytes": 4744,
+      "sha256": "5fadcb93ddacb18b4a1b5999a9941efb7bc06665714cc9de83899c3882d93a31"
+    },
+    "physical": {
+      "path": "/home/qq/hepta-2817368e-integrated255-r2/physical-gate-r1/RESULT.json",
+      "bytes": 8364,
+      "sha256": "f2de69a2527f3d92ff5837ced722b54a3ba4623ef602165de7c0c50f0e03b5d4"
+    },
+    "qwen": {
+      "path": "/home/qq/hepta-2817368e-integrated255-r2/qwen-java-gate-r2/RESULT.json",
+      "bytes": 2241,
+      "sha256": "ed80f251b643ed3d1764746d4a4b70c8f0f8f4d03eaaa668ca4a03cd3694f119"
+    },
+    "timing": {
+      "path": "/home/qq/hepta-2817368e-integrated255-r2/timing-gate-r1/RESULT.json",
+      "bytes": 5547,
+      "sha256": "6359f3457a9f6a81a8ad417ff79ee9b1157961656745be2b6ab6af97c8e41af8"
+    }
+  },
+  "timing_runner_receipt": {
+    "path": "/home/qq/hepta-2817368e-integrated255-r2/timing-gate-r1/INHERITED-RESULT.json",
+    "bytes": 3149,
+    "sha256": "e43032cf10a73d7dbf2c5a961b3662ca7f5a9274d34758782835e25972057dd4"
+  },
+  "native_members_byte_identical_to254": 44
+}

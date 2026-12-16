@@ -1,0 +1,59 @@
+# Hepta Razr Android 255 source checkpoint
+
+## Recorded status
+
+The installed application is **0.255.0-geniex013-bg-actions** (version code 255). Completed end-to-end phone business tasks in this qualification series: **0**. Production readiness has not been established.
+
+The signed APK is 48,080,302 bytes, SHA-256 `b260c4206f1c80b3eaf6cabcc5c4d27ef0b35441e97bdb087c263785b97aa8ad`. The [installation receipt](provenance/INSTALLATION-RESULT.json) and [installed identity](provenance/INSTALLED-CURRENT.json) confirm the same-certificate upgrade, UID 10481, unchanged inventory of 49 model files, preferences, existing task identities and physical-screen focus. Installation performed no model inference or fresh 255 recovery. The prior journal remains `CLEANUP_UNKNOWN_PRESERVED`; its retirement has not been established.
+
+The 579 attempt stopped during prelaunch freshness checks. Two HOST successor source files were subsequently published with create-only writes; the original eight sources and BINDING remained unchanged. The actual normal release of 579 returned exit 0. Its helper terminal already existed, so no stop request was dispatched; two absence observations completed the release check. This closes that failed-prelaunch scope only.
+
+The fresh 255 r2 scope also stopped before UI launch: no matching full policy response was observed within the original five-second request. Its original polling records are being preserved and normal release is in progress; no further scope is being created. Native255 recovery has not run and business completion remains unverified. Notes0009, Calculator, Ctrip, shopping and the 54-app smoke run remain pending.
+
+## Complete source and product identity
+
+`source/` carries **1,518 files** directly. Eleven retained Mobi048 ELF dependencies are recovered from the exact signed 255 APK, completing the **1,529-file** [source manifest](SOURCE-MANIFEST.json). Its original bytes are 226,102 bytes, SHA-256 `dbf568293a537bec6104c16e4ba93ac1082ccfb7bfda8b4c62ad45b10524cb08`.
+
+The [qualified complete build](provenance/BUILD-RESULT.json) compiled **391 Java sources into 1,781 classes**. All **44 native APK members and classes2.dex** remain byte-identical to 254. The APK payload changes are limited to AndroidManifest.xml, classes.dex and the build-identity asset. The application has no INTERNET permission.
+
+| Qualified artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Complete compiled JAR | 5,254,506 | `65451dccfb7d88bca5da7c58d4b2a1a53f8f65fe52d32a6f31038610d0071156` |
+| Unsigned APK | 48,067,199 | `1a4a52ed9777a937bf16f6f48d6175ae049e21ec0888ed30052aa8849a4c6525` |
+
+The changes cover Mobi preparation and prompt projection, the physical-fence treatment of transient profile evidence, and process-failure diagnostics. The complete source and retained provenance identify the actual inputs; fixture coverage does not establish phone execution.
+
+## Five gates on the same complete JAR
+
+The [final gate index](provenance/FINAL-GATES.json) binds all five gates to the qualified JAR above. These gates did not recompile production Java.
+
+| Gate | Recorded result | Evidence boundary |
+| --- | --- | --- |
+| [Mobi preparation](provenance/MOBI-RESULT.json) | 10 cases, 83 assertions | Authored process/prompt fixtures; no native inference or phone AX read |
+| [Process diagnostics](provenance/PROC-RESULT.json) | 7 cases, 130 candidate assertions | Authored Proc rows; unchanged call traces and error codes; no OS Proc reads |
+| [Physical/profile fence](provenance/PHYSICAL-RESULT.json) | 23 cases, 101 assertions | HOST Binder/clock fixtures and saved nearby observations; no full Android Binder checker |
+| [LFM/Qwen Java protocol](provenance/QWEN-RESULT.json) | 15 cases, 711 assertions | No actual SDK generation; native fixtures were not replayed for 255 |
+| [Action timing](provenance/TIMING-RESULT.json) | 10 candidate cases, 41 assertions | Authored clock fixtures; no actual Android AX graph read |
+
+Additional HOST evidence includes the [Mobi consumer regression](provenance/CONSUMER-REGRESSION.json), with 8 cases and 119 assertions; the [policy transport regression](provenance/POLICY-TRANSPORT-REGRESSION.json), with 50 assertions; and the [never-launched release regression](provenance/EMPTY-RELEASE-REGRESSION.json), with 25 cases. Transport startup counts come from local fake executions and are not measured Android latency. Release fixtures use immutable 579 failure bytes with authored surrounding device state. The actual 579 release observation above is separate from those fixture results.
+
+## Native materialization and standalone rebuild
+
+Run from this checkpoint directory with the exact already-signed APK:
+
+```sh
+python3 materialize_native.py --apk /absolute/path/to/hepta-local-0.255.0-geniex013-bg-actions.apk --check-only
+python3 materialize_native.py --apk /absolute/path/to/hepta-local-0.255.0-geniex013-bg-actions.apk
+```
+
+[The helper](materialize_native.py) checks the whole APK hash, all eleven [member sizes and hashes](NATIVE-ARTIFACTS.json), destination paths and unchanged APK identity. It refuses different existing destination bytes and performs no download. The 255 helper is written; its real signed-255 `--check-only` invocation is **still pending**. Retained 254 native evidence is not a new 255 helper run.
+
+The standalone HOST directory is `/home/qq/hepta-2817368e-production255-r1`. Its approved bootstrap and preparation completed with exit code 0. The driver then proceeds to the approved independent rebuild; that stage's actual start/completion receipts have not been retrieved after MCP read timeouts, so its result remains **unknown**. Do not substitute the qualified integration build for this missing independent result.
+
+The standalone builder uses the complete source, eight copied compiler dependencies and the fixed retained toolchain. It requires network isolation, hidden historical build roots, exact JAR equality, all 68 payload members and whole unsigned-APK equality. Native members are retained, not recompiled. Signed APKs, model weights, private keys and the compiler installation are not included in this Git source snapshot.
+
+## Preserved operating boundaries
+
+Original observation, planning, work and display-lease deadlines remain in force. A late or stale read does not renew the original deadline or helper lifetime. HOST fixture passage does not waive these gates.
+
+Phone actions remain confined to independently owned background displays. **Main display 0 and cover display 1 receive no test input**; their tasks are not moved or stopped to force a pass. Purchases stop before an unspecified transaction or payment. Actual model tool execution, app-state readback and cleanup each require their own preserved phone evidence.
