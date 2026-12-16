@@ -1,0 +1,45 @@
+--- a/src/org/trillionnium/hepta/local/GeneralAppObservation.java
++++ b/src/org/trillionnium/hepta/local/GeneralAppObservation.java
+@@ -419,20 +419,19 @@
+         },deadline);
+         Graph a=null,b=null,c=null;
+         try{
+-            a=Graph.read(run,deadline);WindowOwnership first=run.resource.window(a.window.id,a.window.task,Math.min(deadline,SystemClock.elapsedRealtime()+4500));
++            a=Graph.read(run,deadline);WindowOwnership first=run.resource.window(a.window.id,a.window.task,finalWindowReadDeadline(actionPreparation,SystemClock.elapsedRealtime(),deadline));
+             b=Graph.read(run,deadline);
+             if(!a.sha256.equals(b.sha256)||!a.window.same(b.window))recordFirstGraphDifference(run,a,b);
+             freshNeed(a.sha256.equals(b.sha256)&&a.window.same(b.window),"GENERAL_APP_GRAPH_CHANGED");
+             WindowOwnership last=run.resource.window(b.window.id,b.window.task,finalWindowReadDeadline(actionPreparation,SystemClock.elapsedRealtime(),deadline));
+-            if(actionPreparation){
+-                // The longer final RPC must not silently age the AX graph.
+-                // A complete current graph must still equal both prior graphs.
+-                c=Graph.read(run,deadline);
+-                if(!b.sha256.equals(c.sha256)||!b.window.same(c.window))recordFirstGraphDifference(run,b,c);
+-                freshNeed(b.sha256.equals(c.sha256)&&b.window.same(c.window),preparationCode+"_GRAPH_CHANGED_AFTER_PROOF");
+-                b.close();b=c;c=null;
+-                last.requireMatches(run.resource.target(),run.resource.generation,b.window.display,b.window.id,b.window.task,SystemClock.elapsedRealtime());
+-            }
++            // Both ordinary observations and action preparation use the same
++            // bounded proof RPC. Always read AX again after it: the longer
++            // proof must never make an older page current by itself.
++            c=Graph.read(run,deadline);
++            if(!b.sha256.equals(c.sha256)||!b.window.same(c.window))recordFirstGraphDifference(run,b,c);
++            freshNeed(b.sha256.equals(c.sha256)&&b.window.same(c.window),preparationCode+"_GRAPH_CHANGED_AFTER_PROOF");
++            b.close();b=c;c=null;
++            last.requireMatches(run.resource.target(),run.resource.generation,b.window.display,b.window.id,b.window.task,SystemClock.elapsedRealtime());
+             freshNeed(first.taskTokenId.equals(last.taskTokenId)&&first.parentTaskId==last.parentTaskId,"GENERAL_APP_TASK_CHANGED");
+             run.requireCurrent();need(SystemClock.elapsedRealtime()<deadline,"GENERAL_APP_OBSERVATION_DEADLINE");
+             GeneralAppObservation result=new GeneralAppObservation(run,start,SystemClock.elapsedRealtime(),b,first,last);b=null;
+@@ -661,9 +660,11 @@
+         long deadline=Math.min(Math.min(workDeadline,leaseDeadline),Math.min(now+16000,planningStarted+90000));
+         needUnchecked(deadline>now&&deadline-now>=1500,code+"_PREPARATION_BUDGET");return deadline;
+     }
++    /** Allocate each new proof RPC before sending it. Full capture, task and
++     * lease deadlines remain fixed; no timed-out RPC is replayed or extended. */
+     static long finalWindowReadDeadline(boolean actionPreparation,long now,long originalDeadline){
+         needUnchecked(now>=0&&now<originalDeadline&&now<=Long.MAX_VALUE-9500,"GENERAL_APP_WINDOW_READ_BUDGET");
+-        return Math.min(originalDeadline,now+(actionPreparation?9500:4000));
++        return Math.min(originalDeadline,now+9500);
+     }
+ 
+     static final class StaleFrame extends java.io.IOException {StaleFrame(String message){super(message);}}

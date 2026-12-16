@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.mobi047.candidate.v1",
+  "upstream": "https://github.com/IPADS-SAI/Mobiinfer-Android",
+  "tag": "v0.4.7",
+  "upstream_commit": "61b9a2c37a702eec985703434e7e4a440a413b41",
+  "patch_sha256": "64d3777ec4882e1085cb7b416cf0e6638414bd7c78b9f64eeef6327895775bba",
+  "patched_sources": [
+    {
+      "path": "src/llama-moe-slot.cpp",
+      "sha256": "21dfaad8e3cbbb668176a679940aac2825b3e4bb7a1494121b4e9b2b29d45046",
+      "bytes": 342739
+    },
+    {
+      "path": "src/llama-moe-aligned-buffer.h",
+      "sha256": "91c7e48eefd5a6f12dd65f0e4f24f560ca46b27bb9025bd56dffb39824a58aba",
+      "bytes": 1345
+    },
+    {
+      "path": "tests/test-moe-aligned-buffer.cpp",
+      "sha256": "6be7cdb1ca69ff45efa23a5976047c93a7eee26b77761acce9b1ffffe5ac68b1",
+      "bytes": 3262
+    }
+  ],
+  "historical_bundle": {
+    "revision": "f125f5a71552e70ccc2d5b0061f77f311bee70c5",
+    "manifest_sha256": "83ccf0b0234649a692371f8d54155350e2b27b13bd8d4bbfa4d98ddb917de454",
+    "files": 45,
+    "bytes": 19315173512,
+    "manifest_local_path_identified": false
+  },
+  "phone_contacted": false,
+  "patched_android_runtime_built": false,
+  "apk_integration_qualified": false
+}

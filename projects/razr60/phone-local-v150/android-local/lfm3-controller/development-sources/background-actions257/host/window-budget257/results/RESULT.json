@@ -1,0 +1,354 @@
+{
+  "schema": "hepta.window-budget257.host-review.v1",
+  "passed": true,
+  "steps": [
+    {
+      "label": "compile-full-production-class",
+      "argv": [
+        "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/javac",
+        "-J-XX:-UsePerfData",
+        "--release",
+        "8",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "/home/qq/hepta-2817368e-production256-r3/build-r1/compiled-app.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/json-20240303.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/android.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/annotations-23.0.0.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/compile-only-window-infos.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/kotlin-stdlib-2.1.0.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/ocr-dex-derived-host-only.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/onnxruntime-android-1.21.1.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/opencv-dex-derived-host-only.jar",
+        "-d",
+        "/home/qq/hepta-71b9-window257-tests/run-r1/candidate-classes",
+        "/home/qq/hepta-71b9-window257-tests/source/GeneralAppObservation.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/compile-full-production-class.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/compile-full-production-class.stderr",
+        "bytes": 165,
+        "sha256": "43755bc269b846831035d4a931ec6fd4ce29ece0546d649dff3b259a57ee5ac3"
+      }
+    },
+    {
+      "label": "compile-fixture",
+      "argv": [
+        "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/javac",
+        "-J-XX:-UsePerfData",
+        "--release",
+        "8",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/json-20240303.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/android.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/annotations-23.0.0.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/compile-only-window-infos.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/kotlin-stdlib-2.1.0.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/ocr-dex-derived-host-only.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/onnxruntime-android-1.21.1.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/opencv-dex-derived-host-only.jar",
+        "-d",
+        "/home/qq/hepta-71b9-window257-tests/run-r1/fixture-classes",
+        "/home/qq/hepta-71b9-window257-tests/tests/WindowReadBudget257HostTest.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/compile-fixture.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/compile-fixture.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "run-baseline",
+      "argv": [
+        "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/java",
+        "-XX:-UsePerfData",
+        "-cp",
+        "/home/qq/hepta-71b9-window257-tests/run-r1/fixture-classes:/home/qq/hepta-2817368e-production256-r3/build-r1/compiled-app.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/json-20240303.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/android.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/annotations-23.0.0.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/compile-only-window-infos.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/kotlin-stdlib-2.1.0.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/ocr-dex-derived-host-only.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/onnxruntime-android-1.21.1.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/opencv-dex-derived-host-only.jar",
+        "org.trillionnium.hepta.local.WindowReadBudget257HostTest",
+        "baseline",
+        "/home/qq/hepta-2817368e-production256-r3/build-r1/compiled-app.jar",
+        "/home/qq/hepta-71b9-window257-tests/run-r1/BASELINE.json"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/run-baseline.stdout",
+        "bytes": 2393,
+        "sha256": "405f956fb894c99be08594195ec1b535e8f3e1573822bd3233bbb177c5e2398e"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/run-baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "javap-baseline",
+      "argv": [
+        "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/javap",
+        "-p",
+        "-c",
+        "-classpath",
+        "/home/qq/hepta-2817368e-production256-r3/build-r1/compiled-app.jar",
+        "org.trillionnium.hepta.local.GeneralAppObservation"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/javap-baseline.stdout",
+        "bytes": 332975,
+        "sha256": "1d6d5403842245d2ef0802cae75278c279db7909beff3d3c7909748fda156ab4"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/javap-baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "run-candidate",
+      "argv": [
+        "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/java",
+        "-XX:-UsePerfData",
+        "-cp",
+        "/home/qq/hepta-71b9-window257-tests/run-r1/fixture-classes:/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/json-20240303.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/android.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/annotations-23.0.0.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/compile-only-window-infos.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/kotlin-stdlib-2.1.0.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/ocr-dex-derived-host-only.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/onnxruntime-android-1.21.1.jar:/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/opencv-dex-derived-host-only.jar",
+        "org.trillionnium.hepta.local.WindowReadBudget257HostTest",
+        "candidate",
+        "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+        "/home/qq/hepta-71b9-window257-tests/run-r1/CANDIDATE.json"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/run-candidate.stdout",
+        "bytes": 2374,
+        "sha256": "aee86d80caa27714f60ae6958c57086fd910fd7000f0aae94ecb95388e145cd1"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/run-candidate.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "javap-candidate",
+      "argv": [
+        "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/javap",
+        "-p",
+        "-c",
+        "-classpath",
+        "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+        "org.trillionnium.hepta.local.GeneralAppObservation"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/javap-candidate.stdout",
+        "bytes": 332794,
+        "sha256": "18e6943a54505dc1ad8226132a79341600bada14593786b1e1a625cfc9386504"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/javap-candidate.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "phone_operations": 0,
+  "model_runs": 0,
+  "input_effects": 0,
+  "actual_capture_once_executed": false,
+  "android_accessibility_or_binder_executed": false,
+  "production_algorithm_copies": false,
+  "network_namespace_isolated": true,
+  "production_paths_read_only": true,
+  "surrounding_production_classes_retained_from_baseline": true,
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/build-r1/compiled-app.jar",
+      "bytes": 5340816,
+      "sha256": "4d52a773b79a6efaed62671e291015a12f1538185ec0b176d448a7a8ede5454d"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "bytes": 72339,
+      "sha256": "254eb8237eedad8eb28e27db38a600dfb08da852e0fb5c3d1789fa52fe1f1a71"
+    },
+    {
+      "path": "/home/qq/hepta-71b9-window257-tests/source/GeneralAppObservation.java",
+      "bytes": 72501,
+      "sha256": "265d8ba6ed5813959f9ba582cf05790a8ba090bdb1fa8c40a6c7b02e5851d91f"
+    },
+    {
+      "path": "/home/qq/hepta-71b9-window257-tests/tests/WindowReadBudget257HostTest.java",
+      "bytes": 13098,
+      "sha256": "c1f45b835aa7a2587fb39899cc126576c23655f7ffc74bb3199446dc6a6fe257"
+    },
+    {
+      "path": "/home/qq/hepta-71b9-window257-tests/run_host_full257.py",
+      "bytes": 12755,
+      "sha256": "fc62d01e5a7f7507e113c8b251135766dd053d7b02a19da1db94d9a4db6e5d7a"
+    },
+    {
+      "path": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+      "bytes": 5340777,
+      "sha256": "d389c9a220de73c98ca7d0d6b9edb6fb27bbb601ec425fad35b3731dff263bfc"
+    },
+    {
+      "path": "/home/qq/hepta-71b9-production257-r1/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "bytes": 72501,
+      "sha256": "265d8ba6ed5813959f9ba582cf05790a8ba090bdb1fa8c40a6c7b02e5851d91f"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/json-20240303.jar",
+      "bytes": 78332,
+      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/android.jar",
+      "bytes": 27768026,
+      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/annotations-23.0.0.jar",
+      "bytes": 29371,
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/compile-only-window-infos.jar",
+      "bytes": 1477,
+      "sha256": "ee67cdc43b1991a536271a920392fc845c3fbcab7763875626bf18dffaee188d"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/kotlin-stdlib-2.1.0.jar",
+      "bytes": 1690048,
+      "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/ocr-dex-derived-host-only.jar",
+      "bytes": 9651,
+      "sha256": "3aa925ddc9264cccb05d0aba3bfbf8cb594d8c64d3683b80ade7112b2492bba1"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/onnxruntime-android-1.21.1.jar",
+      "bytes": 110888,
+      "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-production256-r3/compiler-dependencies/opencv-dex-derived-host-only.jar",
+      "bytes": 102121,
+      "sha256": "82b9ed5bbe377a42cf771456753f2f03e0561edfc81b61b43fb7df87a0a5b3f7"
+    },
+    {
+      "path": "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/java",
+      "bytes": 16320,
+      "sha256": "a2195ae9f8a91b82f53df7e1d1b9a650937ebbabbf67d0240c6378b4fbd9990b"
+    },
+    {
+      "path": "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/javac",
+      "bytes": 16368,
+      "sha256": "1f0ccaede1af2ff0d3cbc6eda708080fa073237bb53a7b2340bbccc378db523f"
+    },
+    {
+      "path": "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/javap",
+      "bytes": 16336,
+      "sha256": "380f83323043aa2a6b1e5835c96d615b88e2dcd34019eaa35c1fdc83d8d962d6"
+    },
+    {
+      "path": "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/lib/modules",
+      "bytes": 130545348,
+      "sha256": "fcdfc72acc1ec5e8542fc2170c587ef23edbbdeddcbf435f169d270e02469d7c"
+    }
+  ],
+  "modes": {
+    "baseline": {
+      "result": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/BASELINE.json",
+        "bytes": 2914,
+        "sha256": "534425cdb089aad5aa5431b904d1097edfbaa1258b23117381d841754b73a785"
+      },
+      "cases": 16,
+      "assertions": 81
+    },
+    "candidate": {
+      "result": {
+        "path": "/home/qq/hepta-71b9-window257-tests/run-r1/CANDIDATE.json",
+        "bytes": 2895,
+        "sha256": "68ef21f0c7c069c05a6ea98ca1d770cc61e6962f2b5e4f4bb849129699ef2251"
+      },
+      "cases": 16,
+      "assertions": 81
+    }
+  },
+  "compiled_graph_c_control_flow": [
+    {
+      "mode": "baseline",
+      "graph_read_calls": 3,
+      "window_proof_calls": 2,
+      "budget_helper_calls": 1,
+      "graph_c_dominates_observation_constructor": false,
+      "graph_c_equality_dominates_constructor": false,
+      "fresh_proof_check_dominates_constructor": false,
+      "graph_c_offset": 209,
+      "last_proof_offset": 196,
+      "fresh_proof_offset": 370,
+      "observation_constructor_offset": 437,
+      "exception_edges_analyzed": false,
+      "scope": "compiled normal-return control flow, not Android execution"
+    },
+    {
+      "mode": "candidate",
+      "graph_read_calls": 3,
+      "window_proof_calls": 2,
+      "budget_helper_calls": 2,
+      "graph_c_dominates_observation_constructor": true,
+      "graph_c_equality_dominates_constructor": true,
+      "fresh_proof_check_dominates_constructor": true,
+      "graph_c_offset": 202,
+      "last_proof_offset": 194,
+      "fresh_proof_offset": 363,
+      "observation_constructor_offset": 430,
+      "exception_edges_analyzed": false,
+      "scope": "compiled normal-return control flow, not Android execution"
+    }
+  ],
+  "outer_capture_16s_25s_unchanged": true,
+  "complete_graph_reader_unchanged": true,
+  "production_source_count_compiled": 1,
+  "production_family_class_count": 14,
+  "baseline_product": {
+    "path": "/home/qq/hepta-2817368e-production256-r3/build-r1/compiled-app.jar",
+    "bytes": 5340816,
+    "sha256": "4d52a773b79a6efaed62671e291015a12f1538185ec0b176d448a7a8ede5454d"
+  },
+  "candidate_product": {
+    "path": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+    "bytes": 5340777,
+    "sha256": "d389c9a220de73c98ca7d0d6b9edb6fb27bbb601ec425fad35b3731dff263bfc"
+  },
+  "independently_compiled_overlay": {
+    "path": "/home/qq/hepta-71b9-window257-tests/run-r1/candidate-app.jar",
+    "bytes": 5350233,
+    "sha256": "124c5df0a314c9add50ebbc16f1c448185a616b1661c81fbd321d94e216cc384"
+  },
+  "full257_family_matches_independent_compile": true,
+  "final_candidate_is_full257_build": true,
+  "source_diff": {
+    "path": "/home/qq/hepta-71b9-window257-tests/run-r1/production-source.diff",
+    "bytes": 3667,
+    "sha256": "6f1b783d159970f9bfa0eb2589e277cebee2caba3461fa70213c0e70ced484a8"
+  },
+  "fixture_class_count": 4,
+  "fixture_production_shadowing": false,
+  "actual_methods_executed": [
+    "finalWindowReadDeadline",
+    "actionPreparationDeadline",
+    "backPreparationDeadline",
+    "settleObservation",
+    "WindowOwnership.requireMatches"
+  ],
+  "elapsed_seconds": 2.2107093390077353
+}
