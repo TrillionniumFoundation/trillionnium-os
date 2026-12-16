@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.ctrip-city-recorded-layout-fixtures.v1",
+  "original_task_id": "67aca7b05cac445c954cdbe8f3ea0faf",
+  "copies": [
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-ctrip082-nov30-collector-20261128-bg-r1/actual67aca7-capture-r1/files/control-tasks/67aca7b05cac445c954cdbe8f3ea0faf/58463d787c574bfaaedabcf6458185c5-form-history.json",
+        "bytes": 381800,
+        "sha256": "1ccc08e1f6da632a29f9f56a9cd97b23f48b607bf9903cc46a794f8af164e4bf"
+      },
+      "copy": {
+        "path": "/home/alex/hepta-razr-ctrip-city-diagnostic-20261128-bg-r1/repo/tests/native-ctrip-city-probe/fixture/original-form-history.json",
+        "bytes": 381800,
+        "sha256": "1ccc08e1f6da632a29f9f56a9cd97b23f48b607bf9903cc46a794f8af164e4bf"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-ctrip082-nov30-collector-20261128-bg-r1/actual67aca7-capture-r1/files/control-tasks/67aca7b05cac445c954cdbe8f3ea0faf/native-app-frame-58463d787c574bfaaedabcf6458185c5.json",
+        "bytes": 169395,
+        "sha256": "55e986a50c35788250b704e72005fa9c919275b937912a6e14cb77493167d6d9"
+      },
+      "copy": {
+        "path": "/home/alex/hepta-razr-ctrip-city-diagnostic-20261128-bg-r1/repo/tests/native-ctrip-city-probe/fixture/original-form-frame.json",
+        "bytes": 169395,
+        "sha256": "55e986a50c35788250b704e72005fa9c919275b937912a6e14cb77493167d6d9"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-ctrip082-nov30-collector-20261128-bg-r1/actual67aca7-capture-r1/files/control-tasks/67aca7b05cac445c954cdbe8f3ea0faf/native-app-frame-78f2196ec6e74d798b22d359b3df42e9.json",
+        "bytes": 119546,
+        "sha256": "9f960ce794839bc26d88a2a660c56a4b6dd5f30b12a258a55136f4f397bc50e4"
+      },
+      "copy": {
+        "path": "/home/alex/hepta-razr-ctrip-city-diagnostic-20261128-bg-r1/repo/tests/native-ctrip-city-probe/fixture/original-home-frame.json",
+        "bytes": 119546,
+        "sha256": "9f960ce794839bc26d88a2a660c56a4b6dd5f30b12a258a55136f4f397bc50e4"
+      }
+    }
+  ],
+  "actual_city_page_present": false,
+  "new_png_synthetic": true,
+  "new_lifecycle_authority_synthetic": true,
+  "new_effect_synthetic": true
+}

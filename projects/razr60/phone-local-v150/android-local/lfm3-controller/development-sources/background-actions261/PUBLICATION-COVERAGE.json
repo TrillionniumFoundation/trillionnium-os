@@ -1,0 +1,63 @@
+{
+  "after_native_materialization_complete": false,
+  "exact_text_delta": 6,
+  "fresh_checkout_complete": false,
+  "full_product_source_members": 1595,
+  "models_apk_jars_native_binaries_uploaded": false,
+  "native_dependencies_not_committed": 23,
+  "no_product_source_bytes_modified": true,
+  "private_provenance_not_committed": 4,
+  "public_git_source_members": 1568,
+  "schema": "hepta261.public-source-coverage.v1",
+  "source_blobs_to_publish": [
+    {
+      "bytes": 4218,
+      "git_blob": "6e51baa5a6a7ea5413ba66980aa101466997d95c",
+      "mode": "100644",
+      "path": "AndroidManifest.xml",
+      "previous_sha256": "bb5c8ed1f24d876a265ecc8eb6f056d47b3f0648169ffecd9b195dda65885352",
+      "sha256": "5b1e11765adcba29936325d8e3f0f8266d0d700073e3e3b8ae0fa44d27353df5"
+    },
+    {
+      "bytes": 296160,
+      "git_blob": "559a61ae79de4acfb0097c56d8a67db2e95814f6",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "previous_sha256": "49bc263a5169179c2d344d8f6484a48c0a26415543a203b2593337cf74502464",
+      "sha256": "79f08d4451fa2193997111dfc5c654bf8cd9a5a108a2cd289daadf6320e742a0"
+    },
+    {
+      "bytes": 158633,
+      "git_blob": "9550fbeafa5a7f9b4a2c63e47d4985d7855767d8",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java",
+      "previous_sha256": "ab9310ac81e4194bda682ed88208fd5c6d97ad7d2602e04357a586130541ed5f",
+      "sha256": "57bb6001dd8524af393b59d8c21402252ef9365be0dfec823aa3615cfe78ec60"
+    },
+    {
+      "bytes": 83287,
+      "git_blob": "65e7940a8ecc3816e858e20a03b31a8e5b9222b7",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "previous_sha256": "714f339e209218e65a75be9b76ef478375d18564e9956d1fcf9b984236dad6b2",
+      "sha256": "8370f4d0ca07b442dfc90f03efaf6a8032aa50e42b811643a03d56c8c84729d2"
+    },
+    {
+      "bytes": 73983,
+      "git_blob": "5c8c35e461b82a7901305e7f9fc445d7fba2cfcc",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "previous_sha256": "133aa54c9c1de0b280f57ee63dc409a6b8dd92e4378e5c1cd6e11ad924515cc7",
+      "sha256": "531071c2154bae5cac7509603962b9798bf87b7037d2ecdc2a92b808f8ef81a9"
+    },
+    {
+      "bytes": 7502,
+      "git_blob": "55eb9a0b0c62a49e66eea9a506b999c275e86411",
+      "mode": "100644",
+      "path": "tests/launch256-current-history/qualify_complete.py",
+      "previous_sha256": "65265dc1001db034134941163719b2783cdbab0245f7222db01071beedf91df9",
+      "sha256": "6a8c6b36cbe4a040b5abd6469b2310780154b8c9c3f38262c6061e3e66fdeb06"
+    }
+  ],
+  "unchanged_public_git_source_members": 1562
+}
