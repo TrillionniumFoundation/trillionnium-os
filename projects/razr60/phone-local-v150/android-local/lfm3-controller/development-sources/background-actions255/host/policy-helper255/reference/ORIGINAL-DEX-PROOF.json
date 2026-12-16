@@ -1,0 +1,192 @@
+{
+  "schema": "hepta.helper-minimal-dex-insertion.v1",
+  "original_java_source_reconstructed": false,
+  "adapter_sha256": "bccc924b93e7a53e74cbf217c5cf4ad5ce794fc592330b23701af2e3e6a5720c",
+  "phone_operations": 0,
+  "class_proofs": [
+    {
+      "original_semantic_sha256": "1dae8b47dc2f87a05ab01616e9df78318452b8b21d721934fb6df32a582cace4",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/OwnedDisplayPowerLease$Clock;"
+    },
+    {
+      "original_semantic_sha256": "57e12f2781534a028cc1f06eedd55219033f4bec7f0b8c5249fd1995d68918d6",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/OwnedDisplayPowerLease$InitialWait;"
+    },
+    {
+      "original_semantic_sha256": "99007f275fd900baec8b515269b4169fcebf58f9751358db82b5415e6a37d4a1",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/OwnedDisplayPowerLease$Platform;"
+    },
+    {
+      "original_semantic_sha256": "8f479ac2f1333d1a324c190e44085efa0f3857925df964567ecbb0a7c917b997",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/OwnedDisplayPowerLease$Scope;"
+    },
+    {
+      "original_semantic_sha256": "ffcf8aa95d05ca2aace89195397bdd64dcde4d715e96cd66ec264639f811482a",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/OwnedDisplayPowerLease$ScreenLock;"
+    },
+    {
+      "original_semantic_sha256": "944a330ffc9536481c39f849e8df576e1b2d0fb4e3fde7530e5e665c83dad177",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/OwnedDisplayPowerLease$StateReadChanged;"
+    },
+    {
+      "original_semantic_sha256": "8f93cfdc60d5a4c9c5c3f3aef5ba485494246d2a4584e05a3dcb4f1b2e6f97fc",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/OwnedDisplayPowerLease;"
+    },
+    {
+      "original_semantic_sha256": "b8b3eced2c3bd82abdc171773aaf45afcff62b7c881182395e76f2dacb109435",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$$ExternalSyntheticBackportWithForwarding0;"
+    },
+    {
+      "original_semantic_sha256": "5c5cddf0c7ab4491fad4508f24abc893ded6d330a8bf6b27c5ec07821e066aa7",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$1;"
+    },
+    {
+      "original_semantic_sha256": "4f799f93297a843f52695ac0649300fbb95a5fe65118994fabec0478a15f7a27",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$Clock;"
+    },
+    {
+      "original_semantic_sha256": "9107718f933dedd502e6a9ba5c6ca7d9da598682ab3b574d6bcf1f902cb7ff9e",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$Current;"
+    },
+    {
+      "original_semantic_sha256": "c0fc9e4a6e9ea02ed92b92d294fcee5e8d527ae293ad2eca7a7c302b6f2b63d6",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$Progress;"
+    },
+    {
+      "original_semantic_sha256": "4afa79dee9882c50a64c746262e419b69d590db0eef7c9be992cd1c7e298b26d",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$Publication;"
+    },
+    {
+      "original_semantic_sha256": "13bab628d7be7538cd010456a4e600c0d8e0651012a50ab649c05b09cddcad33",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$Request;"
+    },
+    {
+      "original_semantic_sha256": "9b592101070718e906995af61edb3e9dd9e7543aa6cec78c098feae9fe058649",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$Sample;"
+    },
+    {
+      "original_semantic_sha256": "d0330e1e932c465a79c5161b733dfedd364f06268ae9155f65ddb329198f6d06",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$Sink;"
+    },
+    {
+      "original_semantic_sha256": "5b255b2aebecb2a6e150242559ca20280182cec24b7179741ec1123f968e5cca",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange$StopFlag;"
+    },
+    {
+      "original_semantic_sha256": "a4a6a4a86b377bf3d18094f5d942e01eb7536c7dbfc45ae84cc178a911d98d94",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/PolicyObservationExchange;"
+    },
+    {
+      "original_semantic_sha256": "0fe8477611f634689a1b180f9ecadf0409fd5febfff32aea7e9649c84c743fa9",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$$ExternalSyntheticLambda0;"
+    },
+    {
+      "original_semantic_sha256": "e8ac6514a4932e0873b7468b356d5e042660599293c8a81c29b3e6ab996e9c5b",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$$ExternalSyntheticLambda1;"
+    },
+    {
+      "original_semantic_sha256": "f7fbb6461d41235362da054858bd3f7d3735ce9b34cd71ab744ad11c60ace440",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$$ExternalSyntheticLambda2;"
+    },
+    {
+      "original_semantic_sha256": "846508dcd4e441837d7b6168f81c5631a2d5956ca20ec7cb9c369d1e72519b5a",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$$ExternalSyntheticLambda3;"
+    },
+    {
+      "original_semantic_sha256": "9c2a5cbc927f1f42d6af2dfedba76e5038fe5bbaef94e11997f5574d11d55e01",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$$ExternalSyntheticLambda4;"
+    },
+    {
+      "original_semantic_sha256": "73b7444904fa73da973a5d68ed3fdb1d3718b9bc79b497ad95002440e1d6c6dc",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$$ExternalSyntheticLambda5;"
+    },
+    {
+      "original_semantic_sha256": "2375a80f8f00a174d4679f6b3a068d36d9ff6e8afae4ec3bf452057c29011c59",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$$ExternalSyntheticLambda6;"
+    },
+    {
+      "original_semantic_sha256": "4183d85717a4c1949cb23e27640ffd580960e48288c1ee8774e54c0334aa37ec",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$1$1;"
+    },
+    {
+      "original_semantic_sha256": "cba0ee8ac6c6fbf28a5f5f646f7ceb9bed19713c4af0ae7a927ae5aaa4ba1743",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$1;"
+    },
+    {
+      "original_semantic_sha256": "e90bc74c79162888560ccccda1ce66281dcc790298fd94d601afdf8c561fd89b",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$2;"
+    },
+    {
+      "original_semantic_sha256": "743978466799fefc2d6df3e69cf72192e29ad03ae15c6f2c26945cfc73afeb50",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$3;"
+    },
+    {
+      "original_semantic_sha256": "4d98e2e3bb42852093e09d25db0f2db8ded1d97e2a68bdf2bf800d451bf47d17",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$4;"
+    },
+    {
+      "original_semantic_sha256": "ed16b4914f141874373585f0b41f8f15460acab5413a90f49f5f42ff5b5ef240",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$5;"
+    },
+    {
+      "original_semantic_sha256": "6f6d0c805fc29a9932ab2164b2a29e0fd2f0c179ff026e202d5751550f8c8931",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$6;"
+    },
+    {
+      "original_semantic_sha256": "1df99418476780058fdeb50cff1ec6c69f2ab8b3469d637c9309ed481cd669fc",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe$7;"
+    },
+    {
+      "original_semantic_sha256": "83e9bcc19bd7e8d48e30574beaecb37e5b59c67967d4310b58ba04e2a3563db6",
+      "matched": true,
+      "class": "Lorg/trillionnium/hepta/displayprobe/VirtualDisplayProbe;"
+    }
+  ],
+  "android_executed": false,
+  "insertion_old_code_address": 68,
+  "original_sha256": "c8ed04c561d1ac6b395b2c03ad48b998da743973fc82a140519fa2de4ed61c54",
+  "result_bytes": 101628,
+  "original_classes": 34,
+  "changed_original_methods": 1,
+  "original_methods": 150,
+  "unchanged_original_methods": 149,
+  "passed": true,
+  "declared_insertions": 1,
+  "helper_executed": false,
+  "all_original_semantics_after_removing_only_declared_call_equal": true,
+  "result_sha256": "fe8881466f4f59458ea94b490493d416e9b80c991bc67a784f70bbdff048b540",
+  "adapter_classes": 19
+}
