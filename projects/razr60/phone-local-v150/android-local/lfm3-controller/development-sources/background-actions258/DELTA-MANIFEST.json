@@ -1,0 +1,64 @@
+{
+  "added": [],
+  "base_commit": "4d730bc76dff3eb61eb497bb5b16e1399c000cc0",
+  "base_source_tree": "1f58d4bf1a67533d811b71634a755fe99671f8e7",
+  "changed": [
+    {
+      "bytes": 4220,
+      "git_blob": "fdf9b09be87568d5c6ba546ce4b99fd544cf3a7d",
+      "mode": "100644",
+      "path": "AndroidManifest.xml",
+      "previous_sha256": "37dc5ff059701bb6f71cd079dbac6e9114982e63372d427fe4903ff2b73a02ec",
+      "sha256": "4165b58376cac81e7587bbdd0c5a28c0101d15bcbff87a7c4977b3cadc9ec25d"
+    },
+    {
+      "bytes": 291198,
+      "git_blob": "12c0b072dc1c2a724d49d6da66de6bce90de037d",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "previous_sha256": "47faaf0cb7a649c4b190e41f7ead5c390f2401a7ec478e4c11425d52b2b30d4a",
+      "sha256": "1daf97226424b4dd27fce138acc1426671bb6366f0092ffb2ae96d67e80b3a7b"
+    },
+    {
+      "bytes": 235588,
+      "git_blob": "38e511506b87e970b1d522b971162150f80a0b27",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "previous_sha256": "8569dc174f4a565081a634929d37252dbfc509a393ba71a5cd38c4568286d26b",
+      "sha256": "43ccaa3389f5bfe3d66e18e34427721d37a45cbe53572888b2d9d94d1918926f"
+    },
+    {
+      "bytes": 72527,
+      "git_blob": "0092bb101db939e116607228d5724cdbc0a48e62",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "previous_sha256": "265d8ba6ed5813959f9ba582cf05790a8ba090bdb1fa8c40a6c7b02e5851d91f",
+      "sha256": "f9bfb76f72f032de198c291fc5e5e653dbf8c60164cc1e01b5c0620b6224c8c0"
+    },
+    {
+      "bytes": 39370,
+      "git_blob": "9937956247743a64ae20f410ce1a88e527f63a66",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "previous_sha256": "2b38222e1d610af8c57b27b35fc7b98494edfdfc604ebca20a7716cda9d136e2",
+      "sha256": "6b02e22410dba474e2eb45731f4fb3e2121c34c99d43496e8c4e5886cec7624a"
+    },
+    {
+      "bytes": 7502,
+      "git_blob": "a7f78d3249f8ad3bdde23e5777dfd1cdd6d16c7d",
+      "mode": "100644",
+      "path": "tests/launch256-current-history/qualify_complete.py",
+      "previous_sha256": "48c2b11c883e66c3393ba9011b59b4ffd6923b33db548904890519f1a49bb4ff",
+      "sha256": "68817ad70c9af8f3c14634f7b1478be7662873c5ca548ae01d621262d669f360"
+    }
+  ],
+  "changed_count": 6,
+  "changed_native_count": 0,
+  "changed_text_count": 6,
+  "full_source_members": 1574,
+  "product_source_manifest_sha256": "98b334872de9d13589f0e0c0ac771e5176125c5efa3c058a51d49eb93ec8f709",
+  "removed": [],
+  "schema": "hepta258.exact-source-git-delta.v1",
+  "unchanged_count": 1568,
+  "unchanged_does_not_imply_present_in_git": true
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.general-window258.actual-production-host.v1",
+  "copied_production_algorithms": false,
+  "phone_operations": 0,
+  "cases": [
+    {
+      "name": "known_legacy_api_original_request_clipped_wire",
+      "passed": true
+    },
+    {
+      "name": "known_legacy_late_read_still_rejects",
+      "passed": true
+    },
+    {
+      "name": "explicit_legacy_api_original_request_clipped_wire",
+      "passed": true
+    },
+    {
+      "name": "explicit_legacy_late_read_still_rejects",
+      "passed": true
+    },
+    {
+      "name": "baseline_has_no_general_observation_producer",
+      "passed": true
+    }
+  ],
+  "synthetic_platform_history_and_retained_owner": true,
+  "actual_android_binder_executed": false,
+  "model_runs": 0,
+  "mode": "baseline",
+  "actual_rpc_executed": false,
+  "case_count": 5,
+  "input_effects": 0,
+  "actual_full_profile_owned_task_methods_executed": true,
+  "passed": true,
+  "assertions": 26,
+  "production_class_origins": {
+    "org.trillionnium.hepta.background.GeneralAppBackRequest": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+    "org.trillionnium.hepta.background.WindowOwnership": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+    "org.trillionnium.hepta.background.ProfileOwnedTask": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+    "org.trillionnium.hepta.background.BrokerProtocol": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar"
+  }
+}
