@@ -1,0 +1,24 @@
+{
+  "actual_signed_apk_sha256": "4bd3ce39292efdfeb97ed33754c43ecc771ca15893e112e07d11f38cdc7cf1f4",
+  "facts": {
+    "check_only": true,
+    "checked_members": 23,
+    "created_files": 0,
+    "full_source_closure_claimed": false,
+    "passed": true,
+    "phone_operations": 0,
+    "schema": "hepta262.native-artifact-materialization.v1",
+    "withheld_private_provenance_files_not_restored": 4
+  },
+  "no_native_files_created": true,
+  "original_result": {
+    "bytes": 251,
+    "sha256": "bca4540c997584aa3fa89104907d1d73495fa55090fe297e94aca3ad295f1f02"
+  },
+  "phone_operations": 0,
+  "schema": "hepta262.public-native-materializer-check.v1",
+  "source": {
+    "bytes": 4674,
+    "sha256": "f6c85ddc400364c8053167007c0ef2fc7bf86a379af72b9627b3e51784bc3378"
+  }
+}

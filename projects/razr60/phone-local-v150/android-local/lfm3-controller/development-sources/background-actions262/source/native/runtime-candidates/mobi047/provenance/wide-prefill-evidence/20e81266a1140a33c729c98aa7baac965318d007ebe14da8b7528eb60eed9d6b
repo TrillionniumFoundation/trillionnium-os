@@ -1,0 +1,7 @@
+package org.trillionnium.hepta.local;
+final class LocalProbeApplication {
+ static boolean permissionBusy;
+ static boolean permissionPreparationBlocks(android.content.Context context){return permissionBusy;}
+ static void requirePermissionPreparationIdle(android.content.Context context){
+  if(permissionBusy)throw new IllegalStateException("host permission fixture busy");}
+}

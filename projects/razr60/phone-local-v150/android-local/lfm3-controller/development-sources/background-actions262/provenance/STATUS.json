@@ -1,0 +1,25 @@
+{
+  "all_apps_qualified_claimed": false,
+  "android_speedup_proven": false,
+  "business_success_claimed": false,
+  "complete_jar_sha256": "e2d27dd62fc9877206ead34eb2c3c2bb430313acd169d78ee293b645f1d6fcaf",
+  "cross_request_and_cross_phase_cache_added": false,
+  "original_deadlines_and_proof_expiry_preserved": true,
+  "physical_and_owner_guards_preserved": true,
+  "publisher_phone_operations": 0,
+  "qwen4_phone_executed": false,
+  "qwen4_phone_imported": false,
+  "retries_added": false,
+  "schema": "hepta262.public-status.v1",
+  "scope": "Installation/source publication snapshot; subsequent business outcomes are recorded independently.",
+  "signed_apk_sha256": "4bd3ce39292efdfeb97ed33754c43ecc771ca15893e112e07d11f38cdc7cf1f4",
+  "source_changes": [
+    "Remove proved same-phase redundant outer window guards without caching",
+    "Require original text for offered confirmation actions",
+    "Bind existing visual nodes to their observed bounds"
+  ],
+  "state": "Built twice, eight complete-JAR HOST gates passed, same-certificate signed once and preserve-data installed.",
+  "user_goal_complete_claimed": false,
+  "version_code": 262,
+  "version_name": "0.262.0-local-bg-window-read"
+}

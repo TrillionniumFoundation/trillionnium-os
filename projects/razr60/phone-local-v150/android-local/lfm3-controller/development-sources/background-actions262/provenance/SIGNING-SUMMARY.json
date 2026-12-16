@@ -1,0 +1,214 @@
+{
+  "commands_and_private_key_locations_omitted": true,
+  "facts": {
+    "actual_signed_apk": {
+      "bytes": 49804806,
+      "path": "/home/qq/hepta-71b9-production262-r1/sign-r1/hepta-local-0.262.0-local-bg-window-read.apk",
+      "sha256": "4bd3ce39292efdfeb97ed33754c43ecc771ca15893e112e07d11f38cdc7cf1f4"
+    },
+    "business_success": false,
+    "business_verified": false,
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "compiled_app": {
+      "bytes": 5380343,
+      "path": "/home/qq/hepta-71b9-production262-r1/build-r1/compiled-app.jar",
+      "sha256": "e2d27dd62fc9877206ead34eb2c3c2bb430313acd169d78ee293b645f1d6fcaf"
+    },
+    "model_executions": 0,
+    "new_signing_key_created": false,
+    "passed": true,
+    "phone_operations": 0,
+    "qualification": {
+      "actual_host_results": {
+        "combined": {
+          "bytes": 15327,
+          "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/RESULT.json",
+          "sha256": "738b11c5cbb011c3d5434c1c97b3730747a12170f672ef4c94bd0d47ab583f94"
+        },
+        "merged_broker": {
+          "bytes": 33819,
+          "path": "/home/qq/hepta-71b9-broker262-diagnostics-r1/final262-host-r1/RESULT.json",
+          "sha256": "518d803afab3fc70365fadb004aee111156a85ba264b9d385bfff8bcc29bd2fc"
+        },
+        "observation": {
+          "bytes": 11741,
+          "path": "/home/qq/hepta-71b9-observation-timing262-r1/final262-host-r1/RESULT.json",
+          "sha256": "1fb8ab0f412d22d455dc5d3e0d5b1eb32e3eabd3f13dd976a90d63f9c2be3e02"
+        },
+        "ordering": {
+          "bytes": 13841,
+          "path": "/home/qq/hepta-71b9-final262-host-r1/ordering-r1/RESULT.json",
+          "sha256": "a9c0f9f3e543a7871d247d8920a786f8ba75cde6b8438b570277f92c1dcfc71e"
+        },
+        "projection": {
+          "bytes": 17484,
+          "path": "/home/qq/hepta-71b9-observation262-projection-r1/host-full262-r1/RESULT.json",
+          "sha256": "0210f277a25006bb468ada7135ecbd1b7e69f77dc8b08045e9cac4e14560500e"
+        },
+        "prompt": {
+          "bytes": 10425,
+          "path": "/home/qq/hepta-71b9-final262-host-r1/prompt-r1/RESULT.json",
+          "sha256": "6777990889c208c13248698c4caa3626acb13a34e60f5b7b5816247c3f35ec07"
+        },
+        "snapshot": {
+          "bytes": 30327,
+          "path": "/home/qq/hepta-71b9-cleanup262-snapshot-r1/host-full262-r1/RESULT.json",
+          "sha256": "1d2f0eb8fe6100ad88995996afde5f0c9627e68e8ba7362c54805add69013f6f"
+        },
+        "window": {
+          "bytes": 13750,
+          "path": "/home/qq/hepta-71b9-window262-guard-r1/final262-host-r1/RESULT.json",
+          "sha256": "87df610cb20f0e0593e18faed18dd60adfef6dd4be1fe92930a4b82c7162b20e"
+        }
+      },
+      "android_window_performance_proven": false,
+      "closure": {
+        "bytes": 320883,
+        "path": "/home/qq/hepta-71b9-production262-r1/CLOSURE.json",
+        "sha256": "3c17a7b6ef90c63527d3c126a9255d9b43f3daf348693d2d181f81f0d097454f"
+      },
+      "combined_host_inputs": {
+        "bytes": 3779,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/INPUTS.json",
+        "sha256": "3df497a9c7601bca1a44c5246afb7aba6e67e3cc0894c4d7d69cef7eb3e7160c"
+      },
+      "executed_complete_product": {
+        "bytes": 5380343,
+        "path": "/home/qq/hepta-71b9-production262-r1/build-r1/compiled-app.jar",
+        "sha256": "e2d27dd62fc9877206ead34eb2c3c2bb430313acd169d78ee293b645f1d6fcaf"
+      },
+      "execution": {
+        "bytes": 5970,
+        "path": "/home/qq/hepta-71b9-signing262-r1/EXECUTION-RESULT.json",
+        "sha256": "713388bbe0acf3445ce8e7e98463b9a7132b8b6b99255814c1c36fcaeca543b9"
+      },
+      "first_build": {
+        "bytes": 99435,
+        "path": "/home/qq/hepta-71b9-production262-r1/build-r1/RESULT.json",
+        "sha256": "7122a6105ab6d1d98e5314d7d262f9ad952537f12e6d32aa0aa4ad9e1bd93192"
+      },
+      "first_qualification": {
+        "bytes": 19869,
+        "path": "/home/qq/hepta-71b9-production262-r1/build-r1/qualification/RESULT.json",
+        "sha256": "eebb863d43e13d75c4dcb8a15132d3950334816d20bb67feee0934e4b569365d"
+      },
+      "frozen259_payload": {
+        "bytes": 10173,
+        "path": "/home/qq/hepta-71b9-production259-r2/build-r1/PAYLOAD-MANIFEST.json",
+        "sha256": "f416a9eecfb853c28c53250d4aad07413fca8ab4b45d4afe2ced66caff1c4dce"
+      },
+      "frozen260_payload": {
+        "bytes": 10173,
+        "path": "/home/qq/hepta-71b9-production260-r2/build-r1/PAYLOAD-MANIFEST.json",
+        "sha256": "9d40dd6d1068fc3b46119211e31449af5504d1d74ee914c605bdb4df938e4519"
+      },
+      "frozen261_payload": {
+        "bytes": 10173,
+        "path": "/home/qq/hepta-71b9-production261-r1/build-r1/PAYLOAD-MANIFEST.json",
+        "sha256": "377274e313b3a98e0a2b592d0401034a19a0b1f7fd7d7d4fb611b4f0a9439713"
+      },
+      "independent_rebuild_equality": {
+        "all_69_payload_members_byte_identical": true,
+        "complete_java_sources_recompiled": 403,
+        "previous_result": {
+          "bytes": 99435,
+          "path": "/home/qq/hepta-71b9-production262-r1/build-r1/RESULT.json",
+          "sha256": "7122a6105ab6d1d98e5314d7d262f9ad952537f12e6d32aa0aa4ad9e1bd93192"
+        },
+        "reused_compiler_objects": 0,
+        "whole_jar_byte_identical": true,
+        "whole_unsigned_apk_byte_identical": true
+      },
+      "isolated_projection_candidate_used_as262_execution": false,
+      "isolated_snapshot_candidate_used_as262_execution": false,
+      "merged_broker_final_full262_jar_executed": true,
+      "merged_broker_host": {
+        "bytes": 33819,
+        "path": "/home/qq/hepta-71b9-broker262-diagnostics-r1/final262-host-r1/RESULT.json",
+        "sha256": "518d803afab3fc70365fadb004aee111156a85ba264b9d385bfff8bcc29bd2fc"
+      },
+      "observation_constructor_executed": false,
+      "observation_host": {
+        "bytes": 11741,
+        "path": "/home/qq/hepta-71b9-observation-timing262-r1/final262-host-r1/RESULT.json",
+        "sha256": "1fb8ab0f412d22d455dc5d3e0d5b1eb32e3eabd3f13dd976a90d63f9c2be3e02"
+      },
+      "observation_timing_actual_full262_executed": true,
+      "old258_back_result_used_as262_execution": false,
+      "old_retained20_210_executed_in_merged_gate": true,
+      "original258_payload": {
+        "bytes": 10015,
+        "path": "/home/qq/hepta-71b9-production258-r1/build-r1/PAYLOAD-MANIFEST.json",
+        "sha256": "521be32f9d25977bd21c17372627f40d428667f5642a3ff45337b4b00106d6c6"
+      },
+      "projection_actual_full262_executed": true,
+      "projection_host": {
+        "bytes": 17484,
+        "path": "/home/qq/hepta-71b9-observation262-projection-r1/host-full262-r1/RESULT.json",
+        "sha256": "0210f277a25006bb468ada7135ecbd1b7e69f77dc8b08045e9cac4e14560500e"
+      },
+      "prompt_actual_full262_executed": true,
+      "prompt_host": {
+        "bytes": 10425,
+        "path": "/home/qq/hepta-71b9-final262-host-r1/prompt-r1/RESULT.json",
+        "sha256": "6777990889c208c13248698c4caa3626acb13a34e60f5b7b5816247c3f35ec07"
+      },
+      "sealer_source": {
+        "bytes": 4062,
+        "path": "/home/qq/hepta-71b9-signing262-r1/seal262.py",
+        "sha256": "6d4b06b704c93e496f3d51f8e8e7759cbb675e5405032ff99ead6d4bffc19fb7"
+      },
+      "second_build": {
+        "bytes": 99863,
+        "path": "/home/qq/hepta-71b9-production262-r1/build-r2/RESULT.json",
+        "sha256": "e273bf9685f3bd6f3187fe1b27ce158b4efb12bcf81352ac329f202a0fa3c2b5"
+      },
+      "second_qualification": {
+        "bytes": 19870,
+        "path": "/home/qq/hepta-71b9-production262-r1/build-r2/qualification/RESULT.json",
+        "sha256": "54591850417b8d5487db5f88e3a88bc2cf522f640af61f0ad0f753ec0c9e1b59"
+      },
+      "signer_source": {
+        "bytes": 82955,
+        "path": "/home/qq/hepta-71b9-signing262-r1/sign262.py",
+        "sha256": "a5790420921b2a4a5cb0a761c7d2c234e528dcc4887490ceec1443374c3c3a2c"
+      },
+      "signing_inputs": {
+        "bytes": 5250,
+        "path": "/home/qq/hepta-71b9-signing262-r1/SIGNING-INPUTS.json",
+        "sha256": "bda5451d62bd20ad8fdaf448fb5f7f5a16a21da92a3e9279e4eb1213f923025d"
+      },
+      "snapshot_full262_jar_executed": true,
+      "snapshot_host": {
+        "bytes": 30327,
+        "path": "/home/qq/hepta-71b9-cleanup262-snapshot-r1/host-full262-r1/RESULT.json",
+        "sha256": "1d2f0eb8fe6100ad88995996afde5f0c9627e68e8ba7362c54805add69013f6f"
+      },
+      "window_actual_full262_executed": true,
+      "window_host": {
+        "bytes": 13750,
+        "path": "/home/qq/hepta-71b9-window262-guard-r1/final262-host-r1/RESULT.json",
+        "sha256": "87df610cb20f0e0593e18faed18dd60adfef6dd4be1fe92930a4b82c7162b20e"
+      }
+    },
+    "qualified_inputs_unchanged": true,
+    "schema": "hepta262.existing-key-sign.v1",
+    "secret_disclosed": false,
+    "secret_written": false,
+    "signed": true,
+    "signed_payload_equals_qualified_unsigned": true,
+    "signer_invocations": 1,
+    "source_manifest": {
+      "bytes": 235126,
+      "path": "/home/qq/hepta-71b9-production262-r1/SOURCE-MANIFEST.json",
+      "sha256": "a130b49c021bb04a88b1b990fcae8866a9929ba91415c2a052bff2755babf72d"
+    },
+    "version_code": 262,
+    "version_name": "0.262.0-local-bg-window-read"
+  },
+  "original_report": {
+    "bytes": 24644,
+    "sha256": "ac25c7190aa45fcbd26965a4e5890b8170cd1686f25525d91e297a73b3ff8f04"
+  },
+  "schema": "hepta262.public-signing-summary.v1"
+}

@@ -1,0 +1,69 @@
+{
+  "archive": {
+    "bytes": 95441574,
+    "format": "aar",
+    "sha256": "c17fbc62efd09f2c56e4dbd1147e71319a56781b2ceb40e3654642904462cafe",
+    "url": "https://github.com/qualcomm/GenieX/releases/download/v0.13.0/geniex-android-aar-v0.13.0.aar"
+  },
+  "files": [
+    {
+      "bytes": 5191872,
+      "name": "libgeniex.so",
+      "sha256": "5f0f73a3f3e48a36dd0f8e77754121dfd74d68f13a7fa82ce59b55ff78c33b8c"
+    },
+    {
+      "bytes": 367776,
+      "name": "libgeniex_plugin_llama_cpp.so",
+      "sha256": "ff120065363d4166b826dcb21343adf0351ac30298b342d8527fecd114413e43"
+    },
+    {
+      "bytes": 1064976,
+      "name": "libggml-base.so",
+      "sha256": "4c13ee2d24b9783c95946944681976b6e0f074af16ff8276d26e90e33f1ff0ff"
+    },
+    {
+      "bytes": 898688,
+      "name": "libggml-cpu.so",
+      "sha256": "b4dcf0ef76f5cf7f9b912e0abb8de3538dbfa59bf04e6078d9d6c822ed137ead"
+    },
+    {
+      "bytes": 1177864,
+      "name": "libggml-hexagon.so",
+      "sha256": "fecd2378fe3cfb27c72fb0a87befe2233d3fb338623ec87d2fb664e76aba9c25"
+    },
+    {
+      "bytes": 1856564,
+      "name": "libggml-htp-v79.so",
+      "sha256": "6e833345dc8f7d324b1544dabb960b1d187b8ca0961e0d1a1fe31b61b25ee350"
+    },
+    {
+      "bytes": 4829432,
+      "name": "libggml-opencl.so",
+      "sha256": "28dd8cf3a83b1deade63734140dcbb76821dfa8f0240bc03e610bae1d60b7a8e"
+    },
+    {
+      "bytes": 30480,
+      "name": "libggml.so",
+      "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47"
+    },
+    {
+      "bytes": 4347192,
+      "name": "libllama-common.so",
+      "sha256": "d30c9ba96dac79cd8f21537215314452e07058a438b4dcce0366ded103d8a512"
+    },
+    {
+      "bytes": 4452696,
+      "name": "libllama.so",
+      "sha256": "5a023502fa2d897a52e8eac74aadb587320480ad91efb02abc4acdd0d289e7a0"
+    },
+    {
+      "bytes": 2080200,
+      "name": "libmtmd.so",
+      "sha256": "a9fb2999e0c44ec30c404de18ceea4f371021795db472788560c6d694f3a6cee"
+    }
+  ],
+  "llama_commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
+  "schema": "hepta.geniex.runtime-pins.v1",
+  "sdk_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+  "sdk_version": "0.13.0"
+}

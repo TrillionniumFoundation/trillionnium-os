@@ -1,0 +1,981 @@
+{
+  "schema": "hepta.mobi047.control-lifecycle-host-run.v1",
+  "passed": true,
+  "source_inputs": [
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/mobi-worker.cpp",
+      "bytes": 26218,
+      "sha256": "77fa310df9dc7213b8707c1c1126f5824b29d2cca66d62533ed0300ca53acddd"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/worker-protocol.h",
+      "bytes": 5199,
+      "sha256": "22dc9120b757dd81bc1abd2ddb66bc1e550cd7eab9085f22504fc8f46fdb88b7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/controller-runtime.h",
+      "bytes": 2414,
+      "sha256": "e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/controller-contract.h",
+      "bytes": 3132,
+      "sha256": "36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/tests/control-lifecycle-fixture.cpp",
+      "bytes": 12032,
+      "sha256": "6b2b81610f6469e3dbbc01e9afa258f72d8c03c4197a7feddc2c1ba8443f15b6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/test_control_lifecycle.py",
+      "bytes": 6903,
+      "sha256": "a274332328e373385b9f1fb3dd9afeb38dea2ddae4b685b14733ce0d30ffe805"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/HOST-VENDOR.json",
+      "bytes": 568,
+      "sha256": "35cbb5c0590aef2f1c299711c4f0c7b63edd69749f52e268906c27098b59c7af"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/vendor/nlohmann/json.hpp",
+      "bytes": 953436,
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/vendor/nlohmann/json_fwd.hpp",
+      "bytes": 6656,
+      "sha256": "fb6aa70cbece087f37ab4685c182b287c53be54f785f981b9db9d30d2d028b37"
+    }
+  ],
+  "phone_operations": 0,
+  "model_or_accelerator_execution": false,
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-I/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source",
+        "-isystem/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/source/vendor",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/control-lifecycle.cpp",
+        "-o",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/control-lifecycle-test"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/compile.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/compile.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "execute",
+      "argv": [
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/control-lifecycle-test",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/execute.stdout",
+        "bytes": 11776,
+        "sha256": "d7d9db162811ae47f12881c43774d1c83f3cb3afb422a15059bc05e0d6993bdd"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/execute.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "extraction": {
+    "verbatim_parts": {
+      "@CONTROL@": "class Control {\npublic:\n    explicit Control(Session & session) : s(session), admission(session.options), started(hv_now()) {\n        const auto initial = memory_sample();\n        require(initial.available >= memory_admission_bytes, \"less than5GiB physical headroom before load\");\n        minimum_available.store(initial.available);\n        log_fd = open((s.directory + \"/memory.ndjson\").c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600);\n        require(log_fd >= 0, \"create-only memory journal unavailable\");\n        reader = std::thread([this] { read_loop(); });\n    }\n    ~Control() {\n        stop_reader.store(true);\n        if (reader.joinable()) reader.join();\n        if (log_fd >= 0) { fsync(log_fd); close(log_fd); }\n    }\n    void bind(ControllerRuntime * value) {\n        std::lock_guard<std::mutex> lock(runtime_mutex);\n        runtime = value;\n        if (runtime && cancelled.load()) runtime->cancel_owned(s.options.task_id, s.options.worker_generation);\n    }\n    void ready() {\n        std::lock_guard<std::mutex> lock(mutex);\n        require(fence() && !closing && !busy && !ready_for_requests, \"task stopped before READY\");\n        ready_for_requests = true;\n    }\n    bool fence() const { return !cancelled.load() && !interrupted && hv_now() - started < s.task_timeout_ms * 1000000; }\n    static int progress(void * pointer) { return static_cast<Control *>(pointer)->fence() ? 1 : 0; }\n    bool next(Json & out, Request & request) {\n        std::unique_lock<std::mutex> lock(mutex);\n        cv.wait(lock, [&] { return has_pending || closing || cancelled.load(); });\n        if (cancelled.load() || closing) return false;\n        out = pending; request = pending_request; has_pending = false;\n        return true;\n    }\n    void completed() {\n        std::lock_guard<std::mutex> lock(mutex);\n        require(fence() && !closing && busy, \"cancelled result cannot commit\");\n        busy = false;\n    }\n    void fail(const std::string & why) {\n        { std::lock_guard<std::mutex> lock(mutex); if (failure.empty()) failure = why.substr(0, 512); }\n        cancel();\n    }\n    void cancel() {\n        cancelled.store(true);\n        { std::lock_guard<std::mutex> lock(runtime_mutex);\n          if (runtime) runtime->cancel_owned(s.options.task_id, s.options.worker_generation); }\n        cv.notify_all();\n    }\n    std::string error() { std::lock_guard<std::mutex> lock(mutex); return failure; }\n    // A CLOSE frame alone cannot seal a session: the exact input stream must\n    // reach a clean EOF, with no trailing frame or fragment, before success.\n    bool normal_close() { std::lock_guard<std::mutex> lock(mutex); return closing && input_eof.load() && fence() && failure.empty(); }\n    void await_input_close() {\n        if (reader.joinable()) reader.join();\n    }\n    void seal_memory() {\n        stop_reader.store(true);\n        if (reader.joinable()) reader.join();\n        require(log_fd >= 0, \"memory journal already sealed\");\n        // The reader no longer writes. Include teardown's final sample, then\n        // durably close the journal before terminal statistics are read.\n        record_memory(hv_now());\n        const int fd = log_fd; log_fd = -1;\n        const int synced = fsync(fd), closed = close(fd);\n        require(synced == 0 && closed == 0, \"memory journal durable close failed\");\n    }\n    uint64_t minimum() const { return minimum_available.load(); }\n    uint64_t maximum_pss() const { return maximum_child_pss.load(); }\n    bool pss_known() const { return child_pss_readable.load(); }\n    uint64_t samples() const { return memory_samples.load(); }\n    uint64_t sequence() { std::lock_guard<std::mutex> lock(mutex); return admission.sequence(); }\nprivate:\n    Session & s;\n    ProtocolAdmission admission;\n    const uint64_t started;\n    std::mutex mutex, runtime_mutex;\n    std::condition_variable cv;\n    std::thread reader;\n    ControllerRuntime * runtime = nullptr;\n    Json pending;\n    Request pending_request;\n    std::string failure;\n    bool busy = false, has_pending = false, closing = false, ready_for_requests = false;\n    std::atomic<bool> cancelled{false}, stop_reader{false}, input_eof{false}, child_pss_readable{false};\n    std::atomic<uint64_t> minimum_available{UINT64_MAX}, maximum_child_pss{0}, memory_samples{0};\n    int log_fd = -1;\n    bool accept(const std::string & line) {\n        const auto message = parse_control(line);\n        bool stop = false, terminal_line = false;\n        {\n            std::lock_guard<std::mutex> lock(mutex);\n            require(!closing && !cancelled.load(), \"control already terminal\");\n            admission.owns(message);\n            const auto op = field_text(message, \"op\");\n            if (op == \"run\") {\n                require(ready_for_requests, \"RUN before READY is forbidden\");\n                pending_request = admission.admit(message, busy);\n                pending = message; has_pending = busy = true;\n            } else {\n                admission.close(); closing = true; terminal_line = true;\n                stop = op == \"cancel\" || busy || !ready_for_requests;\n            }\n        }\n        if (stop) cancel();\n        cv.notify_all();\n        return terminal_line;\n    }\n    void record_memory(uint64_t now) {\n        const auto value = memory_sample();\n        minimum_available.store(std::min(minimum_available.load(), value.available));\n        if (value.pss_readable) {\n            child_pss_readable.store(true);\n            maximum_child_pss.store(std::max(maximum_child_pss.load(), value.child_pss));\n        }\n        const auto count = memory_samples.fetch_add(1) + 1;\n        Json row{{\"monotonic_ns\", now}, {\"mem_available_bytes\", value.available}, {\"mem_total_bytes\", value.total},\n                 {\"child_pid\", getpid()}, {\"child_pss_readable\", value.pss_readable},\n                 {\"child_pss_bytes\", value.child_pss}, {\"dsp_attributed_bytes_measured\", false}};\n        require(count <= 2000 && write_all(log_fd, row.dump() + \"\\n\"), \"bounded memory journal failed\");\n        if (count % 10 == 0) require(fsync(log_fd) == 0, \"memory journal fsync failed\");\n        require(value.available >= memory_floor_bytes, \"foreground physical-memory reserve breached\");\n    }\n    void read_loop() noexcept {\n        try {\n            std::string buffered; uint64_t sampled = 0; bool terminal_line = false;\n            while (!stop_reader.load() && !cancelled.load()) {\n                const auto now = hv_now();\n                if (interrupted) { cancel(); break; }\n                require(now - started < s.task_timeout_ms * 1000000, \"original task deadline exhausted\");\n                require(hv_parent(s.parent, s.uid), \"original App parent lifetime changed\");\n                if (!sampled || now - sampled >= 500000000) { record_memory(now); sampled = now; }\n                pollfd p{STDIN_FILENO, POLLIN, 0};\n                const int status = poll(&p, 1, 100);\n                if (status < 0 && errno == EINTR) continue;\n                require(status >= 0, \"control poll failed\");\n                if (!status) continue;\n                require(!(p.revents & (POLLERR | POLLNVAL)), \"control pipe failed\");\n                if (p.revents & (POLLIN | POLLHUP)) {\n                    char chunk[4096]; const auto n = read(STDIN_FILENO, chunk, sizeof(chunk));\n                    if (n < 0 && errno == EINTR) continue;\n                    require(n >= 0, \"control read failed\");\n                    if (!n) {\n                        require(buffered.empty(), \"incomplete control frame at EOF\");\n                        if (terminal_line) input_eof.store(true);\n                        else cancel();\n                        break;\n                    }\n                    for (ssize_t i = 0; i < n; ++i) {\n                        require(!terminal_line, \"bytes after terminal control frame\");\n                        require(chunk[i] != '\\0', \"control NUL byte\");\n                        if (chunk[i] == '\\n') { terminal_line = accept(buffered); buffered.clear(); }\n                        else { require(buffered.size() < 4096, \"control line over bound\"); buffered.push_back(chunk[i]); }\n                    }\n                }\n            }\n        } catch (const std::exception & e) { fail(e.what()); }\n        catch (...) { fail(\"unknown control failure\"); }\n        cv.notify_all();\n    }\n};\n",
+      "@CLASSIFY@": "        control.await_input_close();\n        if (control.normal_close()) { status = \"closed\"; exit_code = 0; }\n        else { error = control.error(); status = error.empty() ? \"cancelled\" : \"failed\"; exit_code = error.empty() ? 143 : 70; }\n",
+      "@SEAL@": "    control.bind(nullptr); runtime.reset();\n    try { control.seal_memory(); }\n    catch (const std::exception & failure) {\n        if (error.empty()) error = failure.what();\n        status = \"failed\"; exit_code = 70;\n    }\n    catch (...) { error = \"unknown memory journal sealing failure\"; status = \"failed\"; exit_code = 70; }\n    if (status == \"closed\" && !control.normal_close()) {\n        error = control.error(); status = error.empty() ? \"cancelled\" : \"failed\";\n        exit_code = error.empty() ? 143 : 70;\n    }\n"
+    },
+    "generated_fixture": {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/control-lifecycle.cpp",
+      "bytes": 21111,
+      "sha256": "d748be49f30fd25e502e718c6ad22d5614e3d017fdf2a0e766657553e52bc268"
+    }
+  },
+  "result": {
+    "actual_classification_and_seal_executed": true,
+    "actual_control_class_executed": true,
+    "assertions": 959,
+    "cases": 16,
+    "executions": 47,
+    "model_or_accelerator_execution": false,
+    "normal_close_eof_race_repetitions": 32,
+    "passed": true,
+    "phone_operations": 0,
+    "real_pipe_and_thread": true,
+    "results": [
+      {
+        "elapsed_ns": 109250,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 1,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 85083,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 2,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 75667,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 3,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 104209,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 4,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 73083,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 5,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 63584,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 6,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 67750,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 7,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 69042,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 8,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 71250,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 9,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 65292,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 10,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 68834,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 11,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 66417,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 12,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 57417,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 13,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 81917,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 14,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 69375,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 15,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 73125,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 16,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 61500,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 17,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 65834,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 18,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 71333,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 19,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 73834,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 20,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 77583,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 21,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 70666,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 22,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 64791,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 23,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 112083,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 24,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 67959,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 25,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 63500,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 26,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 63875,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 27,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 64208,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 28,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 72792,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 29,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 67584,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 30,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 58125,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 31,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 67834,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "normal-close-eof-race",
+        "ordinal": 32,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 68292,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "close-before-actual-eof",
+        "ordinal": 33,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 139083,
+        "error": "bytes after terminal control frame",
+        "exit_code": 70,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "same-read-tail-after-close",
+        "ordinal": 34,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "failed"
+      },
+      {
+        "elapsed_ns": 71833,
+        "error": "bytes after terminal control frame",
+        "exit_code": 70,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "next-read-tail-after-close",
+        "ordinal": 35,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "failed"
+      },
+      {
+        "elapsed_ns": 60125,
+        "error": "incomplete control frame at EOF",
+        "exit_code": 70,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "partial-frame-at-eof",
+        "ordinal": 36,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "failed"
+      },
+      {
+        "elapsed_ns": 58458,
+        "error": "",
+        "exit_code": 143,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "eof-without-close",
+        "ordinal": 37,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "cancelled"
+      },
+      {
+        "elapsed_ns": 66125,
+        "error": "bytes after terminal control frame",
+        "exit_code": 70,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "duplicate-close",
+        "ordinal": 38,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "failed"
+      },
+      {
+        "elapsed_ns": 101146208,
+        "error": "original task deadline exhausted",
+        "exit_code": 70,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "close-without-eof-original-deadline",
+        "ordinal": 39,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "failed"
+      },
+      {
+        "elapsed_ns": 117916,
+        "error": "",
+        "exit_code": 143,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "cancel-in-flight-request",
+        "ordinal": 40,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "cancelled"
+      },
+      {
+        "elapsed_ns": 86792,
+        "error": "",
+        "exit_code": 143,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "close-in-flight-request",
+        "ordinal": 41,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "cancelled"
+      },
+      {
+        "elapsed_ns": 58083,
+        "error": "",
+        "exit_code": 143,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "close-before-ready",
+        "ordinal": 42,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "cancelled"
+      },
+      {
+        "elapsed_ns": 54459,
+        "error": "memory journal durable close failed",
+        "exit_code": 70,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "journal-fsync-failure",
+        "ordinal": 43,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "failed"
+      },
+      {
+        "elapsed_ns": 64167,
+        "error": "memory journal durable close failed",
+        "exit_code": 70,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "journal-close-failure",
+        "ordinal": 44,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "failed"
+      },
+      {
+        "elapsed_ns": 116333,
+        "error": "",
+        "exit_code": 0,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "two-distinct-requests-then-close",
+        "ordinal": 45,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 0,
+        "status": "closed"
+      },
+      {
+        "elapsed_ns": 105208,
+        "error": "duplicate or stale request; replay forbidden",
+        "exit_code": 70,
+        "journal_rows": 2,
+        "memory_after_seal_unchanged": true,
+        "name": "request-replay-rejected",
+        "ordinal": 46,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "failed"
+      },
+      {
+        "elapsed_ns": 50584,
+        "error": "",
+        "exit_code": 143,
+        "journal_rows": 1,
+        "memory_after_seal_unchanged": true,
+        "name": "cancel-does-not-require-eof",
+        "ordinal": 47,
+        "passed": true,
+        "reader_joined_before_terminal": true,
+        "runtime_cancel_calls": 1,
+        "status": "cancelled"
+      }
+    ],
+    "schema": "hepta.mobi047.control-lifecycle-host.v1"
+  },
+  "case_names_sha256": "5d4437260b9c405af05b382ca7d51d9bf4c208d7c8633404ccf24b6e198861fe",
+  "journals": [
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-1/memory.ndjson",
+      "bytes": 408,
+      "sha256": "e18b7f7079872b64623f1be659966b1671ac20ea2de412058d8e718c1827a76f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-10/memory.ndjson",
+      "bytes": 408,
+      "sha256": "a210e41ec282e7fb907b91e3e8d161d6f4bb87f9aa2d6b2bc1e41bd088f5acda"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-11/memory.ndjson",
+      "bytes": 408,
+      "sha256": "4843e3e96de759439db05eddaab90bf3caff5969471dedc4d8a39b9b04101c5b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-12/memory.ndjson",
+      "bytes": 408,
+      "sha256": "a46bbb522d15ca731b9dd7cbeaa70b74f2e0eb9ceb19f21f47d6564cf502f9f3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-13/memory.ndjson",
+      "bytes": 408,
+      "sha256": "908751de19349299d18e1bb00618a5f178027f277c5ca3c117f2baff4c9c5fc2"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-14/memory.ndjson",
+      "bytes": 408,
+      "sha256": "3899ed30bc4c598dd05b46f47ecde0d0abd483ee7c6adf3863206bb89646f6c6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-15/memory.ndjson",
+      "bytes": 408,
+      "sha256": "b4e2bfddec5c1d685f91efe82bc3b9e9953ce1c72ecc2fc7c1448fc33ff5f864"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-16/memory.ndjson",
+      "bytes": 408,
+      "sha256": "df15466ab9d22b8b64b8dec3829554952395f900e734ee07bf42b327aca51da6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-17/memory.ndjson",
+      "bytes": 408,
+      "sha256": "09e27a835ad047a2ccd563c20c7f7855e3c80bf513a546663f31828c2e1bde25"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-18/memory.ndjson",
+      "bytes": 408,
+      "sha256": "9ec6a29a010f5026c5375cd268839903677023208e13848dc6df599e13ffdfa9"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-19/memory.ndjson",
+      "bytes": 408,
+      "sha256": "a5541c119ba90c3a6eb1b2c6300198e2b4ee95340f91129b703c6def550a1611"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-2/memory.ndjson",
+      "bytes": 408,
+      "sha256": "9aad2b5c34fbb69c52b5b65a87ed43f3bc5b818debce576e084397f5b895f352"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-20/memory.ndjson",
+      "bytes": 408,
+      "sha256": "e0b99ec3d2f7a55b6c9baf673cd95baee8ac20ee0d7b585afaff63a2806604db"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-21/memory.ndjson",
+      "bytes": 408,
+      "sha256": "4039d0ca8ee16bd0d3e21d2a65f21903f2807d921da68500e541dace28a6c8d8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-22/memory.ndjson",
+      "bytes": 408,
+      "sha256": "1acc1174864e10c6d95d9f05227532f9f27a991b9a9fab07d0afe5763f102c10"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-23/memory.ndjson",
+      "bytes": 408,
+      "sha256": "54a95f1f49352247fae84e29cb10e65a5ccb7823e0117ff80ca2075a7e98bf1c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-24/memory.ndjson",
+      "bytes": 408,
+      "sha256": "3a92c2fb7373532d24f9c194841cf386f11b454aece71036838eef3121c1b05a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-25/memory.ndjson",
+      "bytes": 408,
+      "sha256": "6ee10f86450bdadd4e86611c0e50c2be52ab3386d8875215849dd6dc6bd36204"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-26/memory.ndjson",
+      "bytes": 408,
+      "sha256": "6c28ef4c370bd2a6ece851a6c6f710634412d3654b81cbed29b14cb593d9f593"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-27/memory.ndjson",
+      "bytes": 408,
+      "sha256": "8d73378970746bbbc89cfd7b6474796d2f77aca08350d53769f7edc28b03d7d9"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-28/memory.ndjson",
+      "bytes": 408,
+      "sha256": "94c3525d874bc5495eb8f7efac01d4189a51dd417a7aba4cc685cbd9bdde8e01"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-29/memory.ndjson",
+      "bytes": 408,
+      "sha256": "2c73ff2b579e054160cec002b823fe3bc119d9ecb725fcc0dd72415c85456476"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-3/memory.ndjson",
+      "bytes": 408,
+      "sha256": "e8e1a5a9d137a3928cc0de9b178a9f39fd15dddec388dae6da027a2e7486274a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-30/memory.ndjson",
+      "bytes": 408,
+      "sha256": "9d7177987ffadec527e5b431e06ae2db7c40a2dd61a2a50dc79aef2124dc7bcf"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-31/memory.ndjson",
+      "bytes": 408,
+      "sha256": "4c1dd392bed6e9ec5f315f1e7281408b425215782040548cfa9595acde72a89e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-32/memory.ndjson",
+      "bytes": 408,
+      "sha256": "c4a5006a7c2d09932ce88f9ed700c2003eb6999bd4911f92176ec3432cd6ca5f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-33/memory.ndjson",
+      "bytes": 408,
+      "sha256": "49370a600253892b7f3fad927ae3388be55755672c59a6a2753c05793ae44c74"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-34/memory.ndjson",
+      "bytes": 408,
+      "sha256": "019089a056a43ec3ffcde5add8fb3b7e85137e213014adc3c2b4f5938ecf9f74"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-35/memory.ndjson",
+      "bytes": 408,
+      "sha256": "b0aa10d5c39681819629cdfad97a395037e2c3f29458a5efe3b431ef2e856df8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-36/memory.ndjson",
+      "bytes": 408,
+      "sha256": "a114031c69ab418209da458513fcc9c69d8427a4b7f311098d573c696a182e23"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-37/memory.ndjson",
+      "bytes": 408,
+      "sha256": "cb3396fba06e7555dd52723deb4712d88168f709e93f2dd504cfb1c54d8eddf1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-38/memory.ndjson",
+      "bytes": 408,
+      "sha256": "14727327ee82d0d99801d62205156c1157bc4014fc7ff1ec2443565b25714a08"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-39/memory.ndjson",
+      "bytes": 408,
+      "sha256": "8fdc07a7e4a131e82b3725b6cebf9d2b46809b1d9c775b4cda7ddd9d466e8dc1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-4/memory.ndjson",
+      "bytes": 408,
+      "sha256": "542994ec46d8a8d4ab2015a29162814ecee3914e6268987d880c7cd1a9a14817"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-40/memory.ndjson",
+      "bytes": 408,
+      "sha256": "6dec8e69ad865a63f44b04cd096e1910a5f0dc86b67d2def99709468bbf6b950"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-41/memory.ndjson",
+      "bytes": 408,
+      "sha256": "e9b60ba010d84735329edfb2800cf642d7de36f8ee98aaadb7ce40e9ac557ec2"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-42/memory.ndjson",
+      "bytes": 408,
+      "sha256": "fd8cd1bff0a7b5aeb133ace8dae5cb3ec400a07e02708c05fe4e6513c87131f2"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-43/memory.ndjson",
+      "bytes": 408,
+      "sha256": "1a002a4e80b073e1a29d0041dbb9975ca63fb76a72adf62fdb5eca5d68292bff"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-44/memory.ndjson",
+      "bytes": 408,
+      "sha256": "309df2114640ecadada25ebfcadadf7b2a1975779d432f92844b8b9a8865663f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-45/memory.ndjson",
+      "bytes": 408,
+      "sha256": "7d32afcbe7afaae9a0d55d91e059590b925d80548a867ca09fc05d8daf47a7a1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-46/memory.ndjson",
+      "bytes": 408,
+      "sha256": "a0f86bf2b76799dfc04d0096685151697dfe02c040e63328a76424a19949dfb5"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-47/memory.ndjson",
+      "bytes": 204,
+      "sha256": "76ea84f8ba6ea29d72767a1618bf658dc809cc367232eb8ed82dabd18a85f1a3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-5/memory.ndjson",
+      "bytes": 408,
+      "sha256": "de507eb17a5ea8286603d86359a24fdf3c29c70baf3dea4c6cdd5e92ea967fee"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-6/memory.ndjson",
+      "bytes": 408,
+      "sha256": "3d8ee25c0bdfb821c386c29a1f07ba8903423bd25a5348e06d10a6e2f86dc903"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-7/memory.ndjson",
+      "bytes": 408,
+      "sha256": "479085d625f05b34455d6ba551b9d16665b2504dcd199de29c61ddc1a9af9e9e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-8/memory.ndjson",
+      "bytes": 408,
+      "sha256": "3c8a99e9e7375a11c67abd701d9686a115acdaef7e994415cca17bc26ba6f2e8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-close-eof-r2/host-r1/sessions/case-9/memory.ndjson",
+      "bytes": 408,
+      "sha256": "c0930b87e56ee7fe8e0e2baacfe9a112efb255f20b06c9a7b70d7b962d50254d"
+    }
+  ],
+  "source_files_unchanged": true
+}

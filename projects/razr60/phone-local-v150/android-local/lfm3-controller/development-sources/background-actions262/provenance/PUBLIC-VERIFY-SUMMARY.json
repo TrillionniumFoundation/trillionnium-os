@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "compiled_app": {
+      "bytes": 5380343,
+      "path": "/home/qq/hepta-71b9-production262-r1/build-r1/compiled-app.jar",
+      "sha256": "e2d27dd62fc9877206ead34eb2c3c2bb430313acd169d78ee293b645f1d6fcaf"
+    },
+    "credential_access_attempted": false,
+    "credential_helper_loaded": false,
+    "key_material_access_attempted": false,
+    "model_executions": 0,
+    "passed": true,
+    "phone_operations": 0,
+    "public_gates_verified": true,
+    "qualified_inputs_unchanged": true,
+    "signed": false,
+    "signer_invocations": 0,
+    "source_manifest": {
+      "bytes": 235126,
+      "path": "/home/qq/hepta-71b9-production262-r1/SOURCE-MANIFEST.json",
+      "sha256": "a130b49c021bb04a88b1b990fcae8866a9929ba91415c2a052bff2755babf72d"
+    },
+    "verify_only": true,
+    "version_code": 262,
+    "version_name": "0.262.0-local-bg-window-read"
+  },
+  "original_report": {
+    "bytes": 13507,
+    "sha256": "8132f91f55da9165535ddfa798f9b2b09d2dcf6daf3e1130f24af566c13eff8b"
+  },
+  "schema": "hepta262.public-verify-summary.v1"
+}

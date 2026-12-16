@@ -1,0 +1,106 @@
+{
+  "commands_and_private_original_inputs_omitted": true,
+  "facts": {
+    "business_success": false,
+    "compiled_app": {
+      "bytes": 5380343,
+      "path": "/home/qq/hepta-71b9-production262-r1/build-r2/compiled-app.jar",
+      "sha256": "e2d27dd62fc9877206ead34eb2c3c2bb430313acd169d78ee293b645f1d6fcaf"
+    },
+    "from_frozen261": {
+      "added": [],
+      "baseline_jar": {
+        "bytes": 5379269,
+        "path": "/home/qq/hepta-71b9-production262-r1/reference261/compiled-app.jar",
+        "sha256": "3b0db0212b55b8d14489ba14977dc90f65cfe710030f09c102eb5b5ba65be384"
+      },
+      "changed": [
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$1.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$2.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$3.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$4.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$5.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$6.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$7.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$8.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$9.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$DisplayGeometry.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$ProfileCleanupFailureAudit$Phase.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$ProfileCleanupFailureAudit.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit$OperationPhase.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit$Phase.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$TaskRow.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$TaskSnapshot.class",
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$1.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$2.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$3.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$CaptureReadTiming.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$FinalInputRead.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$Graph$Entry.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$Graph.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$InitialWindowAudit.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$InitialWindowPending.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$Node.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$ObservationReadAudit.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$StaleFrame.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$Window.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation$WindowReadAudit.class",
+        "org/trillionnium/hepta/local/GeneralAppObservation.class"
+      ],
+      "native_members_byte_identical": 45,
+      "removed": [],
+      "untouched_classes_byte_identical": 1790
+    },
+    "independent_rebuild_equality": {
+      "all_69_payload_members_byte_identical": true,
+      "complete_java_sources_recompiled": 403,
+      "previous_result": {
+        "bytes": 99435,
+        "path": "/home/qq/hepta-71b9-production262-r1/build-r1/RESULT.json",
+        "sha256": "7122a6105ab6d1d98e5314d7d262f9ad952537f12e6d32aa0aa4ad9e1bd93192"
+      },
+      "reused_compiler_objects": 0,
+      "whole_jar_byte_identical": true,
+      "whole_unsigned_apk_byte_identical": true
+    },
+    "installed": false,
+    "java_classes": 1823,
+    "java_sources": 403,
+    "model_executions": 0,
+    "native_members": 45,
+    "native_members_preserved_from261": 45,
+    "native_rebuilt": false,
+    "network_namespace_isolated": true,
+    "no_internet_permission": true,
+    "passed": true,
+    "payload_members": 69,
+    "phone_operations": 0,
+    "portable_to_16k_page_devices": false,
+    "schema": "hepta.product262.complete-candidate-build.v1",
+    "signed": false,
+    "source_members": 1595,
+    "target_page_size_bytes": 4096,
+    "unsigned_apk": {
+      "bytes": 49792542,
+      "path": "/home/qq/hepta-71b9-production262-r1/build-r2/current-unsigned.apk",
+      "sha256": "cc6b9bef0c63a370d75fd717782badf5988016a3c9b39d7a8ffdb0e4507eb208"
+    },
+    "version_code": 262,
+    "version_name": "0.262.0-local-bg-window-read",
+    "whole_java_sources_compiled": 403
+  },
+  "original_closure_sha256": "3c17a7b6ef90c63527d3c126a9255d9b43f3daf348693d2d181f81f0d097454f",
+  "original_reports": {
+    "first": {
+      "bytes": 99435,
+      "sha256": "7122a6105ab6d1d98e5314d7d262f9ad952537f12e6d32aa0aa4ad9e1bd93192"
+    },
+    "second": {
+      "bytes": 99863,
+      "sha256": "e273bf9685f3bd6f3187fe1b27ce158b4efb12bcf81352ac329f202a0fa3c2b5"
+    }
+  },
+  "schema": "hepta262.public-build-summary.v1"
+}

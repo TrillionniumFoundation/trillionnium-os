@@ -1,0 +1,42 @@
+{
+  "bytes_unchanged_from258": true,
+  "bytes_unchanged_from261": true,
+  "files": [
+    {
+      "bytes": 2979,
+      "git_blob": "d328c6bb93778b1bb10008e2fef38e2cc7776959",
+      "path": "native/runtime-candidates/mobi054/producer/TARGET-PAGE-PROOF.json",
+      "reason": "Contains retained device identifiers or original device command evidence; raw content is intentionally not republished.",
+      "sha256": "d85668841c4d0e54c4748bd4d684d28a38baf3b6c337a67a83076b396d7a1365"
+    },
+    {
+      "bytes": 1948,
+      "git_blob": "c64719c5659175deedadd46095edd6ea9f77f807",
+      "path": "native/runtime-candidates/mobi054/producer/TARGET-PLATFORM.json",
+      "reason": "Contains retained device identifiers or original device command evidence; raw content is intentionally not republished.",
+      "sha256": "aad8fd0a1331b2d5fb7ac45d1714d507bfd08bf4e6502cb7bcab6e8b08b22bad"
+    },
+    {
+      "bytes": 148768,
+      "git_blob": "9518f84942a6372e8d7447c9d82c659803837d7b",
+      "path": "native/runtime-candidates/mobi054/provenance/BUILD-RESULT.json",
+      "reason": "Contains retained device identifiers or original device command evidence; raw content is intentionally not republished.",
+      "sha256": "1ce333dc468c7c012640159f28751d34ccd87d4762bc9aa4b9cf20586dcbe5a9"
+    },
+    {
+      "bytes": 10472,
+      "git_blob": "48a1e14977756333aedbcd3f85fcd9e3fe3db421",
+      "path": "native/runtime-candidates/mobi054/provenance/PREPARE-RESULT.json",
+      "reason": "Contains retained device identifiers or original device command evidence; raw content is intentionally not republished.",
+      "sha256": "b2f4510a842baf5628874f4398174c7442678dea444c4b4fe1816a4119df51c1"
+    }
+  ],
+  "full_source_closure_requires_exact_originals": true,
+  "native_page_size_summary": {
+    "observed_page_size_bytes": 4096,
+    "portable_to_16k_page_devices": false
+  },
+  "originals_remain_private": true,
+  "public_replacement_is_original": false,
+  "schema": "hepta262.withheld-private-provenance.v1"
+}
