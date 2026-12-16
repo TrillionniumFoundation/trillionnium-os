@@ -1,0 +1,59 @@
+{
+  "authored_non_elf_inputs_only": true,
+  "cases": [
+    {
+      "case": "check_only_validates_22_authored_members_without_writes",
+      "passed": true
+    },
+    {
+      "case": "materialize_22_authored_members",
+      "passed": true
+    },
+    {
+      "case": "same_existing_members_are_not_replaced",
+      "passed": true
+    },
+    {
+      "case": "reject_conflicting_existing_member",
+      "passed": true
+    },
+    {
+      "case": "reject_wrong_whole_apk_identity",
+      "passed": true
+    },
+    {
+      "case": "reject_parent_path",
+      "passed": true
+    },
+    {
+      "case": "reject_wrong_git_blob",
+      "passed": true
+    },
+    {
+      "case": "reject_duplicate_manifest_member",
+      "passed": true
+    },
+    {
+      "case": "reject_symlink_destination",
+      "passed": true
+    },
+    {
+      "case": "missing_private_provenance_cannot_be_full_closure",
+      "passed": true
+    },
+    {
+      "case": "require_complete_rejects_missing_original",
+      "passed": true
+    },
+    {
+      "case": "complete_authored_source_requires_every_exact_member",
+      "passed": true
+    }
+  ],
+  "model_runs": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "real_native_materialization_tested": false,
+  "real_signed_apk_tested": false,
+  "schema": "hepta258.publication-helper-authored-tests.v1"
+}

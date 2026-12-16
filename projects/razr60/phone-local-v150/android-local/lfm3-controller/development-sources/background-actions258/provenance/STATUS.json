@@ -1,0 +1,19 @@
+{
+  "all_apps_qualified": false,
+  "business_success": false,
+  "historical_257_notes0011": "../background-actions257/provenance/DEVICE-FACTS.json",
+  "installed_apk_sha256": "67836658a2deec14ae73a81c92700d916d1845d6ff31108588f567d54f81bcb2",
+  "installed_version_code": 258,
+  "installed_version_name": "0.258.0-back-budget-bg-actions",
+  "no_new_model_or_htp_success_evidence_created": true,
+  "publisher": {
+    "adb_operations": 0,
+    "large_native_downloads": 0,
+    "model_downloads": 0,
+    "phone_operations": 0,
+    "production_modifications": 0
+  },
+  "schema": "hepta258.public-status.v1",
+  "status_at_installation_publication_handoff": "Built, independently rebuilt, qualified, signed and installed; 258 business task has not run at this snapshot.",
+  "user_goal_complete": false
+}

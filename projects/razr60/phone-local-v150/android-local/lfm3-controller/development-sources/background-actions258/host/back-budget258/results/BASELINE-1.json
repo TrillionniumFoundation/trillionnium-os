@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.back-budget258.actual-production-host.v1",
+  "copied_production_algorithms": false,
+  "phone_operations": 0,
+  "cases": [
+    {
+      "name": "only_new_back_attempt_gets_26s_action_remains_16s",
+      "passed": true
+    },
+    {
+      "name": "work_lease_original_90s_frame_and_1500ms_minimum",
+      "passed": true
+    },
+    {
+      "name": "invalid_expired_or_reversed_planning_clock",
+      "passed": true
+    },
+    {
+      "name": "back_long_boundary_and_overflow",
+      "passed": true
+    },
+    {
+      "name": "action_old_boundary_unchanged",
+      "passed": true
+    },
+    {
+      "name": "window_rpc_9500_and_fixed_capture_deadline",
+      "passed": true
+    },
+    {
+      "name": "actual_back_packet_9500_cap_under_all_bounds",
+      "passed": true
+    },
+    {
+      "name": "actual_packet_minimum_and_overflow",
+      "passed": true
+    },
+    {
+      "name": "stored_packet_deadline_never_grows_at_require_ready",
+      "passed": true
+    },
+    {
+      "name": "expanding_outer_attempt_alone_cannot_defeat_old_proof_cap",
+      "passed": true
+    },
+    {
+      "name": "joint_fix_still_respects_observation_age_no_9500_guarantee",
+      "passed": true
+    },
+    {
+      "name": "baseline_return_helper_absent",
+      "passed": true
+    }
+  ],
+  "numeric_intervals_authored": true,
+  "model_runs": 0,
+  "mode": "baseline",
+  "actual_rpc_executed": false,
+  "case_count": 12,
+  "actual_capture_executed": false,
+  "input_effects": 0,
+  "passed": true,
+  "assertions": 45,
+  "production_class_origins": {
+    "org.trillionnium.hepta.local.GeneralAppObservation": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+    "org.trillionnium.hepta.local.GeneralAppResource": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar"
+  },
+  "actual_production_budget_and_return_methods_executed": true
+}

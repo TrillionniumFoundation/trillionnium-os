@@ -1,0 +1,84 @@
+--- 257/src/org/trillionnium/hepta/background/ProfileOwnedTask.java
++++ 258-candidate/src/org/trillionnium/hepta/background/ProfileOwnedTask.java
+@@ -959,6 +959,28 @@
+         return new WindowOwnership(fresh,generation,display,windowId,current.id,current.parent,
+                 leafTokenId,UUID.randomUUID().toString(),current.user,fresh.profile.serial,current.topUid,
+                 at,Math.min(deadline,at+10000));
++    }
++    /** A newly completed General App observation has a bounded readback lifetime
++     * independent of this read RPC's execution deadline. The original observation
++     * start, lease and full current read remain fixed; this value grants no input.
++     * Legacy window() callers retain their original request-clipped contract. */
++    public synchronized WindowOwnership windowForGeneralObservation(BrokerProtocol.Config config,
++            int windowId,int observedTaskId,long deadline)throws Exception{
++        need(config!=null&&config.generalAppLease&&config.publicOwnGroupScope!=null
++                &&config.profileTarget!=null&&config.profileTarget.same(target)&&generation.equals(config.generation)
++                &&publicHistory!=null&&deadline>0&&deadline<=config.expiresElapsedMs,
++                "PROFILE_GENERAL_WINDOW_SCOPE");
++        need(startAccepted&&!retiring&&windowId>=0&&observedTaskId>0,"PROFILE_WINDOW_REQUEST_INVALID");
++        platform.guard();ProfileInstallation fresh=actual(true);
++        long at=platform.now();
++        need(at>=0&&at<=Long.MAX_VALUE-10000&&at<deadline,"PROFILE_GENERAL_WINDOW_CLOCK_OR_DEADLINE");
++        BackgroundOwnedSingleTask.Task current=observeTree(true);
++        need(current!=null&&current.id==observedTaskId,"PROFILE_WINDOW_TASK_MISMATCH");
++        platform.guard();long completed=platform.now();
++        need(completed>=at&&completed<deadline,"PROFILE_WINDOW_DEADLINE");
++        return new WindowOwnership(fresh,generation,display,windowId,current.id,current.parent,
++                leafTokenId,UUID.randomUUID().toString(),current.user,fresh.profile.serial,current.topUid,
++                at,Math.min(config.expiresElapsedMs,at+10000));
+     }
+     /** A separate, read-only permission identity. It never becomes WindowOwnership,
+      * a business observation, or an input permit. The caller still needs a separate
+--- 257/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java
++++ 258-candidate/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java
+@@ -601,7 +601,9 @@
+             } else if(config.profileTarget!=null&&"window".equals(r.operation)) {
+                 guard(r,true);
+                 if(profileOwnedTask==null)throw new BrokerProtocol.Refusal("PROFILE_TASK_NOT_ACTIVE");
+-                profileWindow=profileOwnedTask.window(r.windowId,r.observedTaskId,Math.min(r.deadline,expires));
++                profileWindow=config.generalAppLease
++                        ?profileOwnedTask.windowForGeneralObservation(config,r.windowId,r.observedTaskId,Math.min(r.deadline,expires))
++                        :profileOwnedTask.window(r.windowId,r.observedTaskId,Math.min(r.deadline,expires));
+                 profileWindowRequest=r.requestId;
+                 refreshProfileTaskEvidence();
+             } else if(config.profileTarget!=null&&"profile_notes_target".equals(r.operation)) {
+--- 257/src/org/trillionnium/hepta/local/GeneralAppResource.java
++++ 258-candidate/src/org/trillionnium/hepta/local/GeneralAppResource.java
+@@ -109,7 +109,11 @@
+         WindowOwnership window(int id,int task,long deadline)throws Exception{
+             requireReadActive();JSONObject reply=rpc("window",id,task,deadline,false);
+             WindowOwnership proof=WindowOwnership.fromWire(reply.getString("window_ownership_wire"),selected.target);
+-            proof.requireMatches(selected.target,generation,display,id,task,SystemClock.elapsedRealtime());return proof;
++            long returned=SystemClock.elapsedRealtime();requireWindowReadReturn(returned,deadline);
++            proof.requireMatches(selected.target,generation,display,id,task,returned);return proof;
++        }
++        static void requireWindowReadReturn(long returned,long originalDeadline){
++            if(returned<0||returned>=originalDeadline)throw new IllegalStateException("GENERAL_APP_WINDOW_READ_DEADLINE");
+         }
+         JSONObject rpc(String operation,int window,int task,long deadline,boolean closingCall)throws Exception{
+             if(!closingCall)owner.requireCurrent();
+--- 257/src/org/trillionnium/hepta/local/GeneralAppObservation.java
++++ 258-candidate/src/org/trillionnium/hepta/local/GeneralAppObservation.java
+@@ -648,16 +648,16 @@
+     /** Preparation allocates its final read before the request exists. No old
+      * proof, request, lease or model attempt gets a later deadline. */
+     static long backPreparationDeadline(long now,long planningStarted,long workDeadline,long leaseDeadline){
+-        return preparationDeadline(now,planningStarted,workDeadline,leaseDeadline,"GENERAL_APP_BACK");
++        return preparationDeadline(now,planningStarted,workDeadline,leaseDeadline,26000,"GENERAL_APP_BACK");
+     }
+     static long actionPreparationDeadline(long now,long planningStarted,long workDeadline,long leaseDeadline){
+-        return preparationDeadline(now,planningStarted,workDeadline,leaseDeadline,"GENERAL_APP_ACTION");
+-    }
+-    private static long preparationDeadline(long now,long planningStarted,long workDeadline,long leaseDeadline,String code){
++        return preparationDeadline(now,planningStarted,workDeadline,leaseDeadline,16000,"GENERAL_APP_ACTION");
++    }
++    private static long preparationDeadline(long now,long planningStarted,long workDeadline,long leaseDeadline,long budget,String code){
+         needUnchecked(now>=0&&planningStarted>=0&&now>=planningStarted&&now-planningStarted<90000
+-                &&now<=Long.MAX_VALUE-16000&&planningStarted<=Long.MAX_VALUE-90000,
++                &&now<=Long.MAX_VALUE-budget&&planningStarted<=Long.MAX_VALUE-90000,
+                 code+"_PREPARATION_CLOCK_OR_FRAME");
+-        long deadline=Math.min(Math.min(workDeadline,leaseDeadline),Math.min(now+16000,planningStarted+90000));
++        long deadline=Math.min(Math.min(workDeadline,leaseDeadline),Math.min(now+budget,planningStarted+90000));
+         needUnchecked(deadline>now&&deadline-now>=1500,code+"_PREPARATION_BUDGET");return deadline;
+     }
+     /** Allocate each new proof RPC before sending it. Full capture, task and

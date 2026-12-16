@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.back-budget258.candidate-source.v1",
+  "base_version": 257,
+  "production_modified": false,
+  "phone_operations": 0,
+  "files": [
+    {
+      "name": "ProfileOwnedTask.java",
+      "product_relative_path": "src/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+      "baseline": {
+        "bytes": 233884,
+        "sha256": "8569dc174f4a565081a634929d37252dbfc509a393ba71a5cd38c4568286d26b"
+      },
+      "candidate": {
+        "bytes": 235588,
+        "sha256": "43ccaa3389f5bfe3d66e18e34427721d37a45cbe53572888b2d9d94d1918926f"
+      },
+      "baseline_source": "/workspace/scratch/2817368e5cf7/work/launch256/ProfileOwnedTask.java"
+    },
+    {
+      "name": "BackgroundDisplayBroker.java",
+      "product_relative_path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "baseline": {
+        "bytes": 291015,
+        "sha256": "47faaf0cb7a649c4b190e41f7ead5c390f2401a7ec478e4c11425d52b2b30d4a"
+      },
+      "candidate": {
+        "bytes": 291198,
+        "sha256": "1daf97226424b4dd27fce138acc1426671bb6366f0092ffb2ae96d67e80b3a7b"
+      },
+      "baseline_source": "/workspace/scratch/2817368e5cf7/work/launch256/BackgroundDisplayBroker.java"
+    },
+    {
+      "name": "GeneralAppResource.java",
+      "product_relative_path": "src/org/trillionnium/hepta/local/GeneralAppResource.java",
+      "baseline": {
+        "bytes": 39076,
+        "sha256": "2b38222e1d610af8c57b27b35fc7b98494edfdfc604ebca20a7716cda9d136e2"
+      },
+      "candidate": {
+        "bytes": 39370,
+        "sha256": "6b02e22410dba474e2eb45731f4fb3e2121c34c99d43496e8c4e5886cec7624a"
+      },
+      "baseline_source": "/workspace/scratch/71b9cf57d7dc/review/sources/GeneralAppResource.java"
+    },
+    {
+      "name": "GeneralAppObservation.java",
+      "product_relative_path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "baseline": {
+        "bytes": 72501,
+        "sha256": "265d8ba6ed5813959f9ba582cf05790a8ba090bdb1fa8c40a6c7b02e5851d91f"
+      },
+      "candidate": {
+        "bytes": 72527,
+        "sha256": "f9bfb76f72f032de198c291fc5e5e653dbf8c60164cc1e01b5c0620b6224c8c0"
+      },
+      "baseline_source": "/workspace/scratch/71b9cf57d7dc/work/window_budget257/GeneralAppObservation.java"
+    }
+  ]
+}
