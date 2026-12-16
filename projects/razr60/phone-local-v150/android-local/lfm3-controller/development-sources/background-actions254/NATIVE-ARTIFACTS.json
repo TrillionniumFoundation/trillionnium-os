@@ -1,0 +1,90 @@
+{
+  "schema": "hepta254.retained-native-artifacts.v1",
+  "apk": {
+    "bytes": 48068014,
+    "path": "/home/qq/hepta-2817368e-integrated254-r1/sign-r1/hepta-local-0.254.0-geniex013-bg-actions.apk",
+    "sha256": "f1f75408c000f1d61175e4438d8ef6ec3ce07d7a76866deab2927146057a3bcc"
+  },
+  "artifact_count": 11,
+  "files": [
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-base.so",
+      "apk_member": "lib/arm64-v8a/libm048-base.so",
+      "bytes": 1170640,
+      "sha256": "1fbfb62c8102f2300af28b08b80bdbd0f131d67976b04d46ba5e70448d05de85",
+      "git_blob": "d7997c4dfd947938e4432e28aecbd88e29efc16c"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-cpu.so",
+      "apk_member": "lib/arm64-v8a/libm048-cpu.so",
+      "bytes": 1456504,
+      "sha256": "98623bdcc279b7c7779426bfb7584858cab18bae12251586a2bf540839480615",
+      "git_blob": "701f686ecd5a1b8aad26e131da9759a4c4d6a7e3"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-hexagon.so",
+      "apk_member": "lib/arm64-v8a/libm048-hexagon.so",
+      "bytes": 1145440,
+      "sha256": "28ea1340b0083005649f0cc16f50132d52f0d5d6cd072e8730bf2327ce5d7f38",
+      "git_blob": "99bf6ebd6fa727bd16fdd90487e2e21fbd6da958"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-htp-v79.so",
+      "apk_member": "lib/arm64-v8a/libm048-htp-v79.so",
+      "bytes": 1003560,
+      "sha256": "b38dbb013dc58d7b9869c33c02941b6dbc478c1004337b82eaa15ba101d02214",
+      "git_blob": "1fe035a315e2fabf4789f375cbd5a219f5d4ee44"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048.so",
+      "apk_member": "lib/arm64-v8a/libm048.so",
+      "bytes": 59096,
+      "sha256": "bea329b55ddae3ed017aadfd0846df767d016c1f14b43b3484621c32219490b3",
+      "git_blob": "4fd8ab658ba584ddc345c79f78c5880e206d0f21"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a-common.so",
+      "apk_member": "lib/arm64-v8a/libm048a-common.so",
+      "bytes": 3671288,
+      "sha256": "c549942a29bcd4ae90fc754287899452a25f36f192be9d516c600a98796469ff",
+      "git_blob": "37524d99948733d93e7601376f627fa0333f4864"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a.so",
+      "apk_member": "lib/arm64-v8a/libm048a.so",
+      "bytes": 3359496,
+      "sha256": "7349bc22d899811602a329533567f4dec8e235c0c20732cf1879861e34e73a73",
+      "git_blob": "cc361aa7a6448dcdc9b5907a6c848c9fdbcadecd"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048infer.so",
+      "apk_member": "lib/arm64-v8a/libm048infer.so",
+      "bytes": 2215504,
+      "sha256": "d7cfbad9f0aba499568f6b23688edfb8c59af8b200e658269e560539b8af6802",
+      "git_blob": "c35f33c7ad115ee5c40486633d9555e188e4de53"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08o.so",
+      "apk_member": "lib/arm64-v8a/libm08o.so",
+      "bytes": 1235528,
+      "sha256": "4a24d5bfc1de9ad1495dd0d85c8d1dbedba58b99da1a1313d8bee6c9545772e6",
+      "git_blob": "052314f5710a2eec708c97979d625166dea78353"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08t.so",
+      "apk_member": "lib/arm64-v8a/libm08t.so",
+      "bytes": 966000,
+      "sha256": "d261bc36caa565e615d76cd2b2198bb83b648702d179e70dd463e1139126d44d",
+      "git_blob": "2471b39c132eba95c6389d3b98b6f71ecc7d48b6"
+    },
+    {
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm48.so",
+      "apk_member": "lib/arm64-v8a/libm48.so",
+      "bytes": 961440,
+      "sha256": "33bf262606a7f9d3366c07a18bbea1c2520d358b9d49605728076768e7d95122",
+      "git_blob": "431614bc7d4cc04137cc985064c661a5ff967b4d"
+    }
+  ],
+  "source_sha256_manifest": "SOURCE-MANIFEST.json",
+  "note": "These generated native dependencies are recovered from the exact already signed APK. Source code is kept in source/. No model weights, private signing key or credentials are included."
+}
