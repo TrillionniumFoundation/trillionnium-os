@@ -1,0 +1,294 @@
+{
+  "schema": "hepta.policy-ephemeral-host-build.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "android_api_executed": false,
+  "helper_executed": false,
+  "original_java_recompiled": false,
+  "semantic_fixture_is_not_production": true,
+  "source_manifest": {
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/SOURCE-INPUTS.json",
+    "bytes": 3112,
+    "sha256": "6cd1cb2e7b27b32d2982ce4d0a0bbae762145e94ff2b2e2b52e9e3c6738d0b98"
+  },
+  "steps": [
+    {
+      "name": "compile-abi",
+      "argv": [
+        "/home/qq/hepta-razr-803165-20261210/toolchains/jdk-17.0.21+9/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-g",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "",
+        "-d",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/abi-classes",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/compile-abi/org/trillionnium/hepta/displayprobe/PolicyObservationExchange.java"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-abi.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-abi.stderr",
+        "bytes": 88,
+        "sha256": "a3b1de55303279161eef96c187a0b73628b0af4395891624e7aa13652f63c5ef"
+      }
+    },
+    {
+      "name": "compile-adapter",
+      "argv": [
+        "/home/qq/hepta-razr-803165-20261210/toolchains/jdk-17.0.21+9/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-g",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "",
+        "-cp",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-only-abi.jar",
+        "-d",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/adapter-classes",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/source/org/trillionnium/hepta/displayprobe/PolicyPublicationRetry.java"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-adapter.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-adapter.stderr",
+        "bytes": 88,
+        "sha256": "a3b1de55303279161eef96c187a0b73628b0af4395891624e7aa13652f63c5ef"
+      }
+    },
+    {
+      "name": "compile-semantic-fixture",
+      "argv": [
+        "/home/qq/hepta-razr-803165-20261210/toolchains/jdk-17.0.21+9/bin/javac",
+        "--release",
+        "17",
+        "-g",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "",
+        "-d",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/semantic-fixture-classes",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/test-fixture/org/trillionnium/hepta/displayprobe/PolicyObservationExchange$$ExternalSyntheticBackportWithForwarding0.java",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/test-fixture/org/trillionnium/hepta/displayprobe/PolicyObservationExchange.java"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-semantic-fixture.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-semantic-fixture.stderr",
+        "bytes": 110,
+        "sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+      }
+    },
+    {
+      "name": "compile-tests",
+      "argv": [
+        "/home/qq/hepta-razr-803165-20261210/toolchains/jdk-17.0.21+9/bin/javac",
+        "--release",
+        "17",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "",
+        "-cp",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/policy-publication-retry.jar:/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/semantic-fixture-classes",
+        "-d",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/test-classes",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/host-tests/PolicyPublicationRetryRegression.java"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-tests.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-tests.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "test-actual-adapter",
+      "argv": [
+        "/home/qq/hepta-razr-803165-20261210/toolchains/jdk-17.0.21+9/bin/java",
+        "-XX:-UsePerfData",
+        "-cp",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/test-classes:/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/policy-publication-retry.jar:/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/semantic-fixture-classes",
+        "org.trillionnium.hepta.displayprobe.PolicyPublicationRetryRegression",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/policy-publication-retry.jar",
+        "da2b327e7d5811aea7103aca3494f6fe7ce8238e5faaeb0d468eddff31d5d284",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/TEST-RESULT.json"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/test-actual-adapter.stdout",
+        "bytes": 1237,
+        "sha256": "f70a303a74cf25d407d6043d34f6639bae68824dfda6969aa8f07f82afa35c37"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/test-actual-adapter.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "d8-adapter",
+      "argv": [
+        "/home/qq/hepta-razr-803165-20261210/toolchains/jdk-17.0.21+9/bin/java",
+        "-Xmx512m",
+        "-cp",
+        "/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/r8-8.7.18.jar",
+        "com.android.tools.r8.D8",
+        "--min-api",
+        "26",
+        "--lib",
+        "/home/qq/hepta-ede0-release211-general-r1/retained-inputs/inputs/compiler-dependencies/android.jar",
+        "--classpath",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-only-abi.jar",
+        "--no-desugaring",
+        "--output",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/adapter-dex",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/policy-publication-retry.jar"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/d8-adapter.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/d8-adapter.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "compile-patcher",
+      "argv": [
+        "/home/qq/hepta-razr-803165-20261210/toolchains/jdk-17.0.21+9/bin/javac",
+        "--release",
+        "17",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "",
+        "-cp",
+        "/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/baksmali-2.5.2.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/dexlib2-2.5.2.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/error_prone_annotations-2.2.0.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/failureaccess-1.0.1.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/guava-27.1-android.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/j2objc-annotations-1.1.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/jcommander-1.64.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/jsr305-3.0.2.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/util-2.5.2.jar:/home/qq/hepta-ede0-release211-general-r1/retained-inputs/inputs/compiler-dependencies/json-20240303.jar",
+        "-d",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/tool-classes",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-tools/InsertActivation.java",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-tools/InsertPolicyRetry.java"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-patcher.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-patcher.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "transform-and-independent-inverse",
+      "argv": [
+        "/home/qq/hepta-razr-803165-20261210/toolchains/jdk-17.0.21+9/bin/java",
+        "-Xmx512m",
+        "-cp",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/tool-classes:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/baksmali-2.5.2.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/dexlib2-2.5.2.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/error_prone_annotations-2.2.0.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/failureaccess-1.0.1.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/guava-27.1-android.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/j2objc-annotations-1.1.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/jcommander-1.64.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/jsr305-3.0.2.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/qq/hepta-razr-803165-20261210/toolchains/apk-tools-r1/util-2.5.2.jar:/home/qq/hepta-ede0-release211-general-r1/retained-inputs/inputs/compiler-dependencies/json-20240303.jar",
+        "InsertPolicyRetry",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/inputs/fixed-current-helper.dex",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/adapter-dex/classes.dex",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/probe.dex",
+        "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/DEX-PROOF.json"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/transform-and-independent-inverse.stdout",
+        "bytes": 17119,
+        "sha256": "d13c802a5d82d6f7c658a924ca7bce9779104a1523f05d06f07d892e6f920844"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/transform-and-independent-inverse.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "tool_pins": {
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-tools/TOOL-PINS.json",
+    "bytes": 3569,
+    "sha256": "7d47ea2930f2cb01a631eae47210a942f27184cf84af3312b50e60bfb4c58c86"
+  },
+  "fixed_dex": {
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/inputs/fixed-current-helper.dex",
+    "bytes": 101628,
+    "sha256": "fe8881466f4f59458ea94b490493d416e9b80c991bc67a784f70bbdff048b540"
+  },
+  "compile_only_abi": {
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/compile-only-abi.jar",
+    "bytes": 4325,
+    "sha256": "47e4d9de928e8d8e354617ec494c1e5d11947fc459dd649babbce444cd172a79"
+  },
+  "adapter_jar": {
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/policy-publication-retry.jar",
+    "bytes": 5612,
+    "sha256": "da2b327e7d5811aea7103aca3494f6fe7ce8238e5faaeb0d468eddff31d5d284"
+  },
+  "regression": {
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/TEST-RESULT.json",
+    "bytes": 1237,
+    "sha256": "f70a303a74cf25d407d6043d34f6639bae68824dfda6969aa8f07f82afa35c37"
+  },
+  "cases": 16,
+  "assertions": 102,
+  "adapter_dex": {
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/adapter-dex/classes.dex",
+    "bytes": 6668,
+    "sha256": "b6451a1e1f7858d456200f9870a8c07bc2cbb0388ec99718877f6a6024d0c7ee"
+  },
+  "dex_proof": {
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/DEX-PROOF.json",
+    "bytes": 17119,
+    "sha256": "d13c802a5d82d6f7c658a924ca7bce9779104a1523f05d06f07d892e6f920844"
+  },
+  "final_dex": {
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/probe.dex",
+    "bytes": 105732,
+    "sha256": "0c970f66ba7f6782d00e94e40ca9ad1584691c64e437842f250833b7db7b8c76"
+  },
+  "all_inputs_unchanged": true
+}

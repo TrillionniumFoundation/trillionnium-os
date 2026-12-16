@@ -1,0 +1,69 @@
+{
+  "activation_consumer": {
+    "bytes": 33882,
+    "path": "/home/qq/hepta-2817368e-ordinary255-r2/source/ordinary_activation_consumer.py",
+    "sha256": "702be4f1148156ed70d4b7848b2c3fac6bf6395d710ceed8c56cd04c9a5432ed"
+  },
+  "binding": {
+    "bytes": 3767,
+    "path": "/home/qq/hepta-2817368e-ordinary255-r2/BINDING.json",
+    "sha256": "9403f7c11189d0ff53a4e5158191562fafa7b3b5a7c33cc0bdf4151e69087ab6"
+  },
+  "business_passed": false,
+  "current_phone_idle_claimed": false,
+  "driver": {
+    "bytes": 105458,
+    "path": "/home/qq/hepta-2817368e-ordinary255-r2/source/ordinary_task_driver.py",
+    "sha256": "4456de0ba892dd22823b2859625938bad7615cecdefb0ff017b2651662bafe6e"
+  },
+  "help_verified": true,
+  "helper": {
+    "bytes": 105732,
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/probe.dex",
+    "sha256": "0c970f66ba7f6782d00e94e40ca9ad1584691c64e437842f250833b7db7b8c76"
+  },
+  "helper_qualification": {
+    "bytes": 13437,
+    "path": "/home/qq/hepta-2817368e-policy-ephemeral-r1/build-r1/RESULT.json",
+    "sha256": "bf3553a28364d31f21967a9c1bfe2530859aa2e67d226b651c27945d5fddadc7"
+  },
+  "main_or_cover_inputs": 0,
+  "model_executions": 0,
+  "original255_bundle_unchanged": true,
+  "original_freshness_and_lease_limits_unchanged": true,
+  "passed": true,
+  "patches": {
+    "source/ordinary_activation_consumer.py": {
+      "bytes": 575,
+      "path": "/home/qq/hepta-2817368e-ordinary255-r2/diffs/ordinary_activation_consumer.py.patch",
+      "sha256": "a0a0394750d6897db0fd236e8e933abb9eb63074dce261f18acb48bfa2873673"
+    },
+    "source/ordinary_task_driver.py": {
+      "bytes": 3397,
+      "path": "/home/qq/hepta-2817368e-ordinary255-r2/diffs/ordinary_task_driver.py.patch",
+      "sha256": "4ab51a8c4f182a2b19e1d6a7bde3a4749e250dfd94fe67544c13f920c2319658"
+    }
+  },
+  "phone_operations": 0,
+  "post_update_recovery_completed_claimed": false,
+  "reviewed_driver_parent": {
+    "bytes": 105508,
+    "path": "/home/qq/hepta-2817368e-ordinary255-r1/source/ordinary_task_driver255_empty_release_r2.py",
+    "sha256": "5e6e69dda21d610f01054ad80882e9a488be6f0ec1e55888e117bac7ec1d6505"
+  },
+  "reviewed_transport_parent": {
+    "bytes": 14500,
+    "path": "/home/qq/hepta-2817368e-ordinary255-r1/source/protocol/policy_transport255_identity_r1.py",
+    "sha256": "515a6b84a0bac0f9ac06f8a6d4c35583886d08578f616144e84395a41fc47ddd"
+  },
+  "schema": "hepta255.ordinary-successor-publication.v1",
+  "source_count": 8,
+  "source_transforms_inverse_byte_equal": true,
+  "syntax_verified": true,
+  "transport": {
+    "bytes": 14500,
+    "path": "/home/qq/hepta-2817368e-ordinary255-r2/source/protocol/policy_transport.py",
+    "sha256": "515a6b84a0bac0f9ac06f8a6d4c35583886d08578f616144e84395a41fc47ddd"
+  },
+  "unchanged_original_modules": 5
+}
