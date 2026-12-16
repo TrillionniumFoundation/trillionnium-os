@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.empty-release255.candidate-r2-closure.v1",
+  "passed": true,
+  "candidate": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/source/ordinary_task_driver255_empty_release_r2.py",
+    "bytes": 105508,
+    "sha256": "5e6e69dda21d610f01054ad80882e9a488be6f0ec1e55888e117bac7ec1d6505"
+  },
+  "patch": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/CANDIDATE.patch",
+    "bytes": 6767,
+    "sha256": "8c8276435abb57170ed81997accfb520ac835902af121416c29c4c6504788502"
+  },
+  "source_pins": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/SOURCE-PINS.json",
+    "bytes": 1521,
+    "sha256": "57cd59d553dcc2097ad10975a8bd1bb0f1e1bb97ba9305cac0ae502f6f57f446"
+  },
+  "producer": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/build_candidate.py",
+    "bytes": 9074,
+    "sha256": "7749d845b486ff5b4c13c30816a0dc288df10799172f27738eb7f8b523a8b72b"
+  },
+  "runner": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/run_regression.py",
+    "bytes": 17666,
+    "sha256": "7499e3040f2db1d05b66a674c5bf04c6c0f2a558b05dc88a03eeae3be1465e25"
+  },
+  "regression": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/regression-r1/RESULT.json",
+    "bytes": 18328,
+    "sha256": "35b3612a519ffdea213296937bff17707edbc5ce44db03af84eafbf4ad29ec61"
+  },
+  "cases": 33,
+  "assertions": 225,
+  "approved_base_reconstruction": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/reconstructed-approved-base.py",
+    "bytes": 100855,
+    "sha256": "f13977d15bb11075f20aab7ce40a484dd776aabc63e48c96e811613abd500bc9"
+  },
+  "unchanged_transport": {
+    "path": "/tmp/hepta-2817368e-phone255/outer580/originals/protocol/policy_transport255_identity_r1.py",
+    "bytes": 14500,
+    "sha256": "515a6b84a0bac0f9ac06f8a6d4c35583886d08578f616144e84395a41fc47ddd"
+  },
+  "actual580_origin_refs": [
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer580/originals/STATE-AFTER.json",
+      "bytes": 12511,
+      "sha256": "366d4b052a7d0e1bb8ba7bd08866f134de4f1ba73af8ebe0812f0f083cae01d1"
+    },
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer580/originals/RESULT.json",
+      "bytes": 2375,
+      "sha256": "83f779f59d1647e41b7ddf4caf7511c8a87521a0633754f38eda9498e4c39dcc"
+    },
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer580/originals/created.json",
+      "bytes": 2816,
+      "sha256": "9d49b7681c9eb02a1d3522a4252e820068c6d12aa0487d4998be9d842f3f2402"
+    },
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer580/originals/power-activation-create.json",
+      "bytes": 13619,
+      "sha256": "1bb2357de9e7c8bb290f177b49169ec2be78ebdb063016401bde45bd416efff7"
+    }
+  ],
+  "actual_terminal_not_observed_by_this_agent": true,
+  "all_terminal_and_fresh_process_observations_in_tests_authored": true,
+  "same_directory_new_entrypoint": "ordinary_task_driver255_empty_release_r2.py",
+  "reuses_existing_transport_module": "protocol/policy_transport255_identity_r1.py",
+  "old_driver_or_binding_overwritten": false,
+  "phone_operations": 0,
+  "host_h_calls": 0,
+  "deployment_status": "local-qualified-not-published"
+}

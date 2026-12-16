@@ -1,0 +1,589 @@
+{
+  "schema": "hepta.empty-release255.missing-identity-regression.v1",
+  "passed": true,
+  "candidate": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/source/ordinary_task_driver255_empty_release_r2.py",
+    "bytes": 105508,
+    "sha256": "5e6e69dda21d610f01054ad80882e9a488be6f0ec1e55888e117bac7ec1d6505"
+  },
+  "baseline": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/reconstructed-approved-base.py",
+    "bytes": 100855,
+    "sha256": "f13977d15bb11075f20aab7ce40a484dd776aabc63e48c96e811613abd500bc9"
+  },
+  "runner": {
+    "path": "/tmp/hepta-2817368e-empty-release255/candidate-r2/run_regression.py",
+    "bytes": 17666,
+    "sha256": "7499e3040f2db1d05b66a674c5bf04c6c0f2a558b05dc88a03eeae3be1465e25"
+  },
+  "origin_files": [
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer579/originals/RESULT.json",
+      "bytes": 3463,
+      "sha256": "7d60819afef35bcea73a66628777ef3cd9a87fb5cc12de93cacedd6dc2bc8580"
+    },
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer579/originals/STATE-AFTER.json",
+      "bytes": 12700,
+      "sha256": "79ec3775315d0f2387eb5fa64e6c368a339dc78ba3f638fab9ff5bf1b417a422"
+    },
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer579/originals/created.json",
+      "bytes": 2818,
+      "sha256": "f4fac0774a5b7c9e318a1dc9bd8b4b145a872911a895179d5b283ae78fe57041"
+    },
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer580/originals/RESULT.json",
+      "bytes": 2375,
+      "sha256": "83f779f59d1647e41b7ddf4caf7511c8a87521a0633754f38eda9498e4c39dcc"
+    },
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer580/originals/STATE-AFTER.json",
+      "bytes": 12511,
+      "sha256": "366d4b052a7d0e1bb8ba7bd08866f134de4f1ba73af8ebe0812f0f083cae01d1"
+    },
+    {
+      "path": "/tmp/hepta-2817368e-phone255/outer580/originals/created.json",
+      "bytes": 2816,
+      "sha256": "9d49b7681c9eb02a1d3522a4252e820068c6d12aa0487d4998be9d842f3f2402"
+    }
+  ],
+  "helper_identity_source": {
+    "path": "/tmp/hepta-2817368e-phone255/outer579/ordinary255/source/protocol/owned_session.py",
+    "bytes": 23706,
+    "sha256": "cf2bb0f516c384e61dce202d0e040070956a652865c305d001d7caa595d795b3"
+  },
+  "original_helper_identity_called": true,
+  "original_policy_response_valid_called": true,
+  "original_main_finally_ast_executed": true,
+  "unchanged_functions": [
+    "main",
+    "live",
+    "release",
+    "physical",
+    "require_empty_owned_scope"
+  ],
+  "changed_functions": [
+    "never_launched_origin",
+    "release_never_launched"
+  ],
+  "cases": [
+    {
+      "name": "baseline580_missing_identity_reject",
+      "mode": "terminal",
+      "passed": true,
+      "error": "RuntimeError: empty release original product, process or display binding differs",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": []
+    },
+    {
+      "name": "580_terminal_without_historical_identity",
+      "mode": "terminal",
+      "passed": true,
+      "error": null,
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 2,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1",
+        "empty-release-processes-1",
+        "after-empty-release-2",
+        "empty-release-processes-2"
+      ]
+    },
+    {
+      "name": "580_live_establishes_identity_then_single_stop",
+      "mode": "live",
+      "passed": true,
+      "error": null,
+      "stops": 1,
+      "live_calls": 1,
+      "absence_samples": 2,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry",
+        "original_helper_identity:policy-empty-release-terminal",
+        "original_helper_identity:policy-empty-release-created",
+        "original_helper_identity:policy-empty-release-stat",
+        "original_helper_identity:policy-empty-release-status",
+        "original_helper_identity:policy-empty-release-cmdline",
+        "original_live_succeeded",
+        "persist",
+        "stop-only-never-launched-helper",
+        "after-empty-release-1",
+        "empty-release-processes-1",
+        "after-empty-release-2",
+        "empty-release-processes-2"
+      ]
+    },
+    {
+      "name": "no_stop_no_response",
+      "mode": "no_response",
+      "passed": true,
+      "error": "RuntimeError: matching fresh full policy response not observed within original five-second request",
+      "stops": 0,
+      "live_calls": 1,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry"
+      ]
+    },
+    {
+      "name": "no_stop_lease_expired",
+      "mode": "lease_expired",
+      "passed": true,
+      "error": "RuntimeError: original helper lifetime ended; no renewal",
+      "stops": 0,
+      "live_calls": 1,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry"
+      ]
+    },
+    {
+      "name": "no_stop_live_without_identity",
+      "mode": "live_without_identity",
+      "passed": true,
+      "error": "RuntimeError: successful live policy did not establish the owned helper identity",
+      "stops": 0,
+      "live_calls": 1,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry"
+      ]
+    },
+    {
+      "name": "no_stop_process_write_absent",
+      "mode": "process_write_absent",
+      "passed": true,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/hepta-2817368e-ordinary255-r1/source/sessions/qwen251-recovery-and-lfm255-r2/entry-9000000000000000001-release/policy-empty-release-process.json'",
+      "stops": 0,
+      "live_calls": 1,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry",
+        "original_helper_identity:policy-empty-release-terminal",
+        "original_helper_identity:policy-empty-release-created",
+        "original_helper_identity:policy-empty-release-stat",
+        "original_helper_identity:policy-empty-release-status",
+        "original_helper_identity:policy-empty-release-cmdline",
+        "original_live_succeeded"
+      ]
+    },
+    {
+      "name": "no_stop_stale_after_identity",
+      "mode": "stale_after_identity",
+      "passed": true,
+      "error": "RuntimeError: post-request full sample is stale, incomplete, stopping or outside its original deadline",
+      "stops": 0,
+      "live_calls": 1,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry",
+        "original_helper_identity:policy-empty-release-terminal",
+        "original_helper_identity:policy-empty-release-created",
+        "original_helper_identity:policy-empty-release-stat",
+        "original_helper_identity:policy-empty-release-status",
+        "original_helper_identity:policy-empty-release-cmdline"
+      ]
+    },
+    {
+      "name": "no_stop_foreign_task",
+      "mode": "foreign_task",
+      "passed": true,
+      "error": "RuntimeError: never-launched owned display has a task or retained history",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release"
+      ]
+    },
+    {
+      "name": "readonly_reject_after_pid",
+      "mode": "after_pid",
+      "passed": true,
+      "error": "RuntimeError: owned helper PID or command is still present; PID reuse is not assumed",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 1,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1",
+        "empty-release-processes-1"
+      ]
+    },
+    {
+      "name": "readonly_reject_after_remote",
+      "mode": "after_remote",
+      "passed": true,
+      "error": "RuntimeError: owned helper PID or command is still present; PID reuse is not assumed",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 1,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1",
+        "empty-release-processes-1"
+      ]
+    },
+    {
+      "name": "readonly_reject_bad_ps",
+      "mode": "bad_ps",
+      "passed": true,
+      "error": "RuntimeError: complete owned-process absence readback missing",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 1,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1",
+        "empty-release-processes-1"
+      ]
+    },
+    {
+      "name": "readonly_reject_after_dm",
+      "mode": "after_dm",
+      "passed": true,
+      "error": "RuntimeError: empty owned display still exists in DM",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 1,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1"
+      ]
+    },
+    {
+      "name": "readonly_reject_after_wm",
+      "mode": "after_wm",
+      "passed": true,
+      "error": "RuntimeError: empty owned display still exists in WM",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 1,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1"
+      ]
+    },
+    {
+      "name": "readonly_reject_after_task",
+      "mode": "after_task",
+      "passed": true,
+      "error": "RuntimeError: never-launched owned display has a task or retained history",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 1,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1"
+      ]
+    },
+    {
+      "name": "readonly_reject_bad_terminal",
+      "mode": "bad_terminal",
+      "passed": true,
+      "error": "RuntimeError: empty terminal identity/protocol differs",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release"
+      ]
+    },
+    {
+      "name": "legacy579_terminal",
+      "mode": "terminal",
+      "passed": true,
+      "error": null,
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 2,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1",
+        "empty-release-processes-1",
+        "after-empty-release-2",
+        "empty-release-processes-2"
+      ]
+    },
+    {
+      "name": "legacy579_live",
+      "mode": "live",
+      "passed": true,
+      "error": null,
+      "stops": 1,
+      "live_calls": 1,
+      "absence_samples": 2,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry",
+        "original_live_succeeded",
+        "persist",
+        "stop-only-never-launched-helper",
+        "after-empty-release-1",
+        "empty-release-processes-1",
+        "after-empty-release-2",
+        "empty-release-processes-2"
+      ]
+    },
+    {
+      "name": "sequence_first_identity_then_age_failure",
+      "mode": "stale_after_identity",
+      "passed": true,
+      "error": "RuntimeError: post-request full sample is stale, incomplete, stopping or outside its original deadline",
+      "stops": 0,
+      "live_calls": 1,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry",
+        "original_helper_identity:policy-empty-release-terminal",
+        "original_helper_identity:policy-empty-release-created",
+        "original_helper_identity:policy-empty-release-stat",
+        "original_helper_identity:policy-empty-release-status",
+        "original_helper_identity:policy-empty-release-cmdline",
+        "persist"
+      ]
+    },
+    {
+      "name": "sequence_terminal_readonly_from_failed_release_state",
+      "mode": "terminal",
+      "passed": true,
+      "error": null,
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 2,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1",
+        "empty-release-processes-1",
+        "after-empty-release-2",
+        "empty-release-processes-2"
+      ]
+    },
+    {
+      "name": "history_reject_unbound_dictionary",
+      "mode": "terminal",
+      "passed": true,
+      "error": "RuntimeError: introduced helper identity requires its original release evidence",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": []
+    },
+    {
+      "name": "history_reject_changed_identity",
+      "mode": "terminal",
+      "passed": true,
+      "error": "RuntimeError: original release process evidence differs",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": []
+    },
+    {
+      "name": "history_reject_changed_result_kind",
+      "mode": "terminal",
+      "passed": true,
+      "error": "RuntimeError: introduced identity lacks its original failed-release result",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": []
+    },
+    {
+      "name": "history_reject_changed_after_bytes",
+      "mode": "terminal",
+      "passed": true,
+      "error": "RuntimeError: referenced file changed",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": []
+    },
+    {
+      "name": "history_reject_changed_before_scope",
+      "mode": "terminal",
+      "passed": true,
+      "error": "RuntimeError: introduced identity was not first read in this original scope",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": []
+    },
+    {
+      "name": "history_reject_changed_process_bytes",
+      "mode": "terminal",
+      "passed": true,
+      "error": "RuntimeError: referenced file changed",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": []
+    },
+    {
+      "name": "history_reject_changed_current_pid",
+      "mode": "terminal",
+      "passed": true,
+      "error": "RuntimeError: empty release original session, lease or helper identity changed",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": []
+    },
+    {
+      "name": "history_reject_changed_current_lease",
+      "mode": "terminal",
+      "passed": true,
+      "error": "RuntimeError: empty release original session, lease or helper identity changed",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": []
+    },
+    {
+      "name": "derived_identity_rejects_pid_reuse",
+      "mode": "changed_start",
+      "passed": true,
+      "error": "RuntimeError: helper pid reused or command changed",
+      "stops": 0,
+      "live_calls": 1,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry",
+        "original_helper_identity:policy-empty-release-terminal",
+        "original_helper_identity:policy-empty-release-created",
+        "original_helper_identity:policy-empty-release-stat",
+        "original_helper_identity:policy-empty-release-status",
+        "original_helper_identity:policy-empty-release-cmdline"
+      ]
+    },
+    {
+      "name": "derived_history_not_live_authority",
+      "mode": "no_response",
+      "passed": true,
+      "error": "RuntimeError: matching fresh full policy response not observed within original five-second request",
+      "stops": 0,
+      "live_calls": 1,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry"
+      ]
+    },
+    {
+      "name": "single_stop_then_terminal_mismatch",
+      "mode": "live",
+      "passed": true,
+      "error": "RuntimeError: empty terminal identity/protocol differs",
+      "stops": 1,
+      "live_calls": 1,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "original_live_entry",
+        "original_helper_identity:policy-empty-release-terminal",
+        "original_helper_identity:policy-empty-release-created",
+        "original_helper_identity:policy-empty-release-stat",
+        "original_helper_identity:policy-empty-release-status",
+        "original_helper_identity:policy-empty-release-cmdline",
+        "original_live_succeeded",
+        "persist",
+        "stop-only-never-launched-helper",
+        "persist"
+      ]
+    },
+    {
+      "name": "previous_stop_never_repeated",
+      "mode": "live",
+      "passed": true,
+      "error": "RuntimeError: previous stop dispatch uncertain; no automatic repeat",
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 0,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release"
+      ]
+    },
+    {
+      "name": "previous_stop_later_terminal_readonly",
+      "mode": "terminal",
+      "passed": true,
+      "error": null,
+      "stops": 0,
+      "live_calls": 0,
+      "absence_samples": 2,
+      "trace": [
+        "original_activation_bound",
+        "app_readonly",
+        "before-empty-release",
+        "after-empty-release-1",
+        "empty-release-processes-1",
+        "after-empty-release-2",
+        "empty-release-processes-2"
+      ]
+    }
+  ],
+  "assertions": 225,
+  "fixture_scope": "Real immutable579/580 failed-create origins. All fresh device policy/process/terminal/absence inputs and follow-up release states are authored. Exact original helper_identity, policy_response_valid and main finally execute locally. No real /proc, adb, su, H or phone calls.",
+  "phone_operations": 0,
+  "host_h_calls": 0,
+  "model_requests": 0
+}
