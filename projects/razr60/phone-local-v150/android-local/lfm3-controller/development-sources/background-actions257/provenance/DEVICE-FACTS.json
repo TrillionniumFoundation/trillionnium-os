@@ -1,0 +1,50 @@
+{
+  "all_apps_qualified": false,
+  "calculator_snapshot": {
+    "cause": "Two host persistence syncs after the final AX sample consumed the remaining input budget.",
+    "model_or_app_failure": false,
+    "scope": "Status at the publication handoff; later attempts require their own records.",
+    "stage": "First Start was not dispatched before the host input deadline expired."
+  },
+  "evidence_kind": "Concise non-content summary supplied by the active deployment task; original phone records remain private.",
+  "installed_apk_sha256": "d74a8d5075b06cc76e94a51621c16caa6306449ea399dec4ac59fd96b247b681",
+  "installed_version_code": 257,
+  "installed_version_name": "0.257.0-window-proof-bg-actions",
+  "notes0011": {
+    "actual_device": "HTP0",
+    "back_rpc_deadline_failed": true,
+    "body_type_accepted": true,
+    "business_success": false,
+    "create_accepted": true,
+    "external_model_used": false,
+    "model_profile": "lfm3-1.7b-qad-q4_0",
+    "model_rounds": 3,
+    "model_selected_back_with_empty_title": true,
+    "physical_screen_input_count": 0,
+    "private_note_content_included": false,
+    "rounds": [
+      {
+        "app_round_seconds": 12.075,
+        "decode_tokens_per_second": 31.865,
+        "prefill_tokens_per_second": 1169.675,
+        "round": 1
+      },
+      {
+        "app_round_seconds": 10.004,
+        "decode_tokens_per_second": 27.387,
+        "prefill_tokens_per_second": 812.166,
+        "round": 2
+      },
+      {
+        "app_round_seconds": 15.77,
+        "decode_tokens_per_second": 25.646,
+        "prefill_tokens_per_second": 1098.073,
+        "round": 3
+      }
+    ],
+    "title_type_accepted": false
+  },
+  "phone_operations_by_publisher": 0,
+  "schema": "hepta257.public-device-facts.v1",
+  "user_goal_complete": false
+}

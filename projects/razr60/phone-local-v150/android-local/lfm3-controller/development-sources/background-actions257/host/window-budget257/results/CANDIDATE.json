@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.window-budget257.actual-production-host.v1",
+  "copied_production_algorithms": false,
+  "phone_operations": 0,
+  "cases": [
+    {
+      "name": "ordinary_final_proof_cap_baseline_4000_candidate_9500",
+      "passed": true
+    },
+    {
+      "name": "action_final_proof_cap_remains_9500",
+      "passed": true
+    },
+    {
+      "name": "authored_notes_like_second_rpc_interval_exposes_old_4000_limit",
+      "passed": true
+    },
+    {
+      "name": "new_proof_gets_own_allocation_under_same_original_deadline",
+      "passed": true
+    },
+    {
+      "name": "short_original_deadline_always_truncates_both_modes",
+      "passed": true
+    },
+    {
+      "name": "image_capture_remaining_budget_is_not_extended",
+      "passed": true
+    },
+    {
+      "name": "window_budget_rejects_invalid_clock_and_deadline",
+      "passed": true
+    },
+    {
+      "name": "window_budget_exact_long_boundary_and_overflow_refusal",
+      "passed": true
+    },
+    {
+      "name": "preparation_16s_work_lease_and_90s_frame_bounds",
+      "passed": true
+    },
+    {
+      "name": "preparation_insufficient_or_reversed_and_overflow_reject",
+      "passed": true
+    },
+    {
+      "name": "actual_settler_allows_one_successful_read_over_4s_within_original_capture",
+      "passed": true
+    },
+    {
+      "name": "actual_settler_never_replays_rpc_exception",
+      "passed": true
+    },
+    {
+      "name": "actual_settler_discards_post_proof_graph_change_after_settle_interval",
+      "passed": true
+    },
+    {
+      "name": "actual_settler_closes_late_result_at_original_deadline",
+      "passed": true
+    },
+    {
+      "name": "actual_settler_rejects_clock_reversal_and_closes_value",
+      "passed": true
+    },
+    {
+      "name": "actual_window_proof_revalidation_expires_after_graph_c",
+      "passed": true
+    }
+  ],
+  "synthetic_readiness_and_clock": true,
+  "model_runs": 0,
+  "notes_like_interval_authored": true,
+  "actual_budget_settle_and_proof_methods_executed": true,
+  "mode": "candidate",
+  "actual_rpc_executed": false,
+  "case_count": 16,
+  "android_accessibility_or_binder_executed": false,
+  "input_effects": 0,
+  "passed": true,
+  "assertions": 81,
+  "production_class_origins": {
+    "org.trillionnium.hepta.local.GeneralAppObservation$Readiness": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+    "org.trillionnium.hepta.background.WindowOwnership": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+    "org.trillionnium.hepta.local.GeneralAppObservation": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+    "org.trillionnium.hepta.background.ExplicitProfileTarget": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar",
+    "org.trillionnium.hepta.local.GeneralAppObservation$Graph": "/home/qq/hepta-71b9-production257-r1/build-r1/compiled-app.jar"
+  },
+  "capture_once_executed": false
+}

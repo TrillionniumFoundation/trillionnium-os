@@ -1,0 +1,14 @@
+package org.trillionnium.hepta.local;
+import java.nio.charset.StandardCharsets;
+public final class DecisionGrammar {
+ public final String text,sha256,observationId,currentPackage;public final AuthorizationFrame authorization;
+ public DecisionGrammar(String task,String owner,String observation,String packageName){
+  text="root ::= \"{}\"\n";sha256=MobiMindContract.sha(text.getBytes(StandardCharsets.UTF_8));
+  observationId=observation;currentPackage=packageName;authorization=new AuthorizationFrame(task,owner);}
+ public static final class AuthorizationFrame {public final String taskId;public final Authorization authorization;
+  AuthorizationFrame(String task,String owner){taskId=task;authorization=new Authorization(owner);}}
+ public static final class Authorization {public final String instructionSha256;
+  Authorization(String owner){instructionSha256=MobiMindContract.sha(owner.getBytes(StandardCharsets.UTF_8));}
+  public void requireOwner(String owner){if(!instructionSha256.equals(MobiMindContract.sha(owner.getBytes(StandardCharsets.UTF_8))))
+   throw new IllegalArgumentException("host OWNER differs");}}
+}

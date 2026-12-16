@@ -1,0 +1,191 @@
+{
+  "schema": "hepta.mobi047.ubatch128.cache0.source-derivation.v1",
+  "passed": true,
+  "source_manifest": {
+    "path": "/tmp/hepta107-mobi-audit/SOURCE-MANIFEST-106.json",
+    "bytes": 899159,
+    "sha256": "2213e536b21f6ed1ad6dd2526de2c63f3eccdd1a80681a7df899f2483060b16b"
+  },
+  "base_source_root": "/home/qq/hepta-razr-root1876-20261129/diagnostic106-integrated-20261202-r1/source",
+  "worker_pin_pending": false,
+  "actual_worker_build": {
+    "path": "/tmp/hepta107-mobi-memory-originals/ANDROID-BUILD-RESULT.json",
+    "bytes": 64369,
+    "sha256": "327cc9ea6cd4ed9b409ce36fb3db83de63b7b5606b470ee12e0abebbf3721976"
+  },
+  "phone_operations": 0,
+  "native_model_executed": false,
+  "changes": [
+    {
+      "relative": "native/runtime-candidates/mobi047/controller-runtime.cpp",
+      "before": {
+        "path": "/tmp/hepta107-mobi-memory-originals/source106/native/runtime-candidates/mobi047/controller-runtime.cpp",
+        "bytes": 15853,
+        "sha256": "0e39dbe46055ceb8f8461948be94a665aca8cd6c2c890de0589a54363802451d"
+      },
+      "after": {
+        "path": "/tmp/hepta107-mobi-memory-candidate-r1/final-r1/source/native/runtime-candidates/mobi047/controller-runtime.cpp",
+        "bytes": 16023,
+        "sha256": "84a66c61f309398c0401174af236cd7914249f2acd7c000677f53c5fd94ebe98"
+      },
+      "splices": [
+        {
+          "before": "    p.n_ubatch = 512;",
+          "after": "    p.n_ubatch = 128;"
+        },
+        {
+          "before": "    p.n_ctx_checkpoints = 0;\n    p.n_parallel = 1;",
+          "after": "    p.n_ctx_checkpoints = 0;\n    // The pinned server uses 0 to disable its global prompt RAM cache.\n    // Per-request cache_prompt=false alone does not disable that cache.\n    p.cache_ram_mib = 0;\n    p.n_parallel = 1;"
+        }
+      ],
+      "whole_inverse_equal": true,
+      "forward_roundtrip_equal": true
+    },
+    {
+      "relative": "native/runtime-candidates/mobi047/worker-protocol.h",
+      "before": {
+        "path": "/tmp/hepta107-mobi-memory-originals/source106/native/runtime-candidates/mobi047/worker-protocol.h",
+        "bytes": 5222,
+        "sha256": "9e560889af9f7e8c0ca2e0a63d6d1b5ae5b0be6e7d06da45c4024a3ec173d417"
+      },
+      "after": {
+        "path": "/tmp/hepta107-mobi-memory-candidate-r1/final-r1/source/native/runtime-candidates/mobi047/worker-protocol.h",
+        "bytes": 5228,
+        "sha256": "b214db9571c57877e82e0039266ab17aa6033bbc24e986ec88035f20b752be3f"
+      },
+      "splices": [
+        {
+          "before": "hepta.mobi047.prefill512.checkpoint0.control.v1",
+          "after": "hepta.mobi047.ubatch128.cache0.checkpoint0.control.v1"
+        }
+      ],
+      "whole_inverse_equal": true,
+      "forward_roundtrip_equal": true
+    },
+    {
+      "relative": "native/runtime-candidates/mobi047/mobi-worker.cpp",
+      "before": {
+        "path": "/tmp/hepta107-mobi-memory-originals/source106/native/runtime-candidates/mobi047/mobi-worker.cpp",
+        "bytes": 26367,
+        "sha256": "e29efc0ba9a51c67ac4bf8f8229f7f165bd88af092bbc1f4e62eb8b6a04f64b0"
+      },
+      "after": {
+        "path": "/tmp/hepta107-mobi-memory-candidate-r1/final-r1/source/native/runtime-candidates/mobi047/mobi-worker.cpp",
+        "bytes": 26408,
+        "sha256": "d46f7d846fa674dc24b30ccc89151433a8b0c5f2fc6b46dd24cf1cb501010f67"
+      },
+      "splices": [
+        {
+          "before": "hepta.mobi047.prefill512.checkpoint0.request.v1",
+          "after": "hepta.mobi047.ubatch128.cache0.checkpoint0.request.v1"
+        },
+        {
+          "before": "hepta.mobi047.prefill512.checkpoint0.task-terminal.v1",
+          "after": "hepta.mobi047.ubatch128.cache0.checkpoint0.task-terminal.v1"
+        },
+        {
+          "before": "{\"batch\", 512}, {\"ubatch\", 512}, {\"context_checkpoints\", 0}, {\"cache_slots\", 8}, {\"minimum_available_bytes\", memory_floor_bytes},",
+          "after": "{\"batch\", 512}, {\"ubatch\", 128}, {\"context_checkpoints\", 0}, {\"cache_slots\", 8}, {\"prompt_cache_ram_mib\", 0}, {\"minimum_available_bytes\", memory_floor_bytes},"
+        }
+      ],
+      "whole_inverse_equal": true,
+      "forward_roundtrip_equal": true
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/Mobi047Contract.java",
+      "before": {
+        "path": "/workspace/scratch/369b15ba432b/mobi104-cached-originals/Mobi047Contract.java",
+        "bytes": 15665,
+        "sha256": "0e227e151828008f7a0b372e2cf4b3b04c1f6b65034cde28075c6ed88164f931"
+      },
+      "after": {
+        "path": "/tmp/hepta107-mobi-memory-candidate-r1/final-r1/source/src/org/trillionnium/hepta/local/Mobi047Contract.java",
+        "bytes": 15743,
+        "sha256": "b6beeb3d58241e98b112b0ff668a334a999b85fb7fed68a86c94a83e4df877e9"
+      },
+      "splices": [
+        {
+          "before": "hepta.mobi047.prefill512.checkpoint0.control.v1",
+          "after": "hepta.mobi047.ubatch128.cache0.checkpoint0.control.v1"
+        },
+        {
+          "before": "hepta.mobi047.prefill512.checkpoint0.request.v1",
+          "after": "hepta.mobi047.ubatch128.cache0.checkpoint0.request.v1"
+        },
+        {
+          "before": "hepta.mobi047.prefill512.checkpoint0.task-terminal.v1",
+          "after": "hepta.mobi047.ubatch128.cache0.checkpoint0.task-terminal.v1"
+        },
+        {
+          "before": "context_checkpoints cache_slots minimum_available_bytes scope_entered",
+          "after": "context_checkpoints cache_slots prompt_cache_ram_mib minimum_available_bytes scope_entered"
+        },
+        {
+          "before": "number(value,\"ubatch\",512);number(value,\"context_checkpoints\",0);number(value,\"cache_slots\",8);",
+          "after": "number(value,\"ubatch\",128);number(value,\"context_checkpoints\",0);number(value,\"cache_slots\",8);number(value,\"prompt_cache_ram_mib\",0);"
+        }
+      ],
+      "whole_inverse_equal": true,
+      "forward_roundtrip_equal": true
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/Mobi047Pins.java",
+      "before": {
+        "path": "/tmp/hepta107-mobi-memory-originals/source106/src/org/trillionnium/hepta/local/Mobi047Pins.java",
+        "bytes": 8848,
+        "sha256": "d9f2bf7748f9380089556c84d7d49490be3961d6a7ab1bf2e3b6dfa4de5667ba"
+      },
+      "after": {
+        "path": "/tmp/hepta107-mobi-memory-candidate-r1/final-r1/source/src/org/trillionnium/hepta/local/Mobi047Pins.java",
+        "bytes": 8884,
+        "sha256": "3bd40e9c8098b50b6d7a2f45b6eed66b99f1a559496eb3e9e58116766a3f9d32"
+      },
+      "splices": [
+        {
+          "before": "WORKER_BYTES=1241608L",
+          "after": "WORKER_BYTES=1242056L"
+        },
+        {
+          "before": "WORKER_SHA256=\"5910bda095fbf726743ae099648ab537d4b76bbcb954b17a756485b2f771a819\"",
+          "after": "WORKER_SHA256=\"4b4e3ad10e697678c9e2aaa4365de4fc9956c33cc4032dea31075155bb26b177\""
+        },
+        {
+          "before": "CONTEXT_TOKENS=8192,TRAINED_TOP_K=8,BANK=64,UBATCH=8,CACHE_SLOTS=8;",
+          "after": "CONTEXT_TOKENS=8192,TRAINED_TOP_K=8,BANK=256,BATCH=512,UBATCH=128,CACHE_SLOTS=8,PROMPT_CACHE_RAM_MIB=0;"
+        }
+      ],
+      "whole_inverse_equal": true,
+      "forward_roundtrip_equal": true
+    }
+  ],
+  "unchanged_policy": {
+    "context_tokens": 8192,
+    "trained_top_k": 8,
+    "bank": 256,
+    "batch": 512,
+    "decode_window": 8,
+    "context_checkpoints": 0,
+    "startup_available_bytes": 5368709120,
+    "runtime_available_bytes": 1610612736,
+    "per_request_cache_prompt": false,
+    "cache_reuse": 0,
+    "automatic_retry": false,
+    "speculative_decoding": false,
+    "cpu_fallback": false
+  },
+  "parameter_changes": {
+    "ubatch": {
+      "before": 512,
+      "after": 128
+    },
+    "global_prompt_cache_ram_mib": {
+      "before": 8192,
+      "after": 0,
+      "actual_failed_task_cache_used_mib": 0
+    }
+  },
+  "phone_memory_savings_measured": false,
+  "source_manifest_version_assigned": false,
+  "production_files": 5,
+  "splices": 14
+}
