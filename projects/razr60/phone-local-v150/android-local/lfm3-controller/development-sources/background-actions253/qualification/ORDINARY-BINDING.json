@@ -1,0 +1,92 @@
+{
+  "automatic_retry": false,
+  "bound_once": true,
+  "build_result": {
+    "bytes": 91490,
+    "path": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/RESULT.json",
+    "sha256": "119bd5607a11813035932a4398abd42b712350790fb888c7bd2be0ec849fed7b"
+  },
+  "business_admitted": false,
+  "helper": {
+    "bytes": 101628,
+    "path": "/home/qq/hepta-cont81-general240-normal-recovery-r1/source/probe.dex",
+    "sha256": "fe8881466f4f59458ea94b490493d416e9b80c991bc67a784f70bbdff048b540"
+  },
+  "installation": {
+    "bytes": 2267,
+    "path": "/home/qq/hepta-2817368e-maintenance-install253-v1/RESULT.json",
+    "sha256": "dd7b688c348f709db126195cd90aeaa6aa7382f7915b07e76ed9ea0c5bfb314a"
+  },
+  "installed_claimed": false,
+  "normal_app_recovery_after_update_completed": false,
+  "normal_idle_claimed": false,
+  "phone_operations": 0,
+  "product": {
+    "apk_sha256": "8021c3b01b629e175b37cbf289d9607ceb3a4388740f385481fa2c5a9cc965c6",
+    "version_code": 253,
+    "version_name": "0.253.0-geniex013-bg-actions"
+  },
+  "publication_scope": "253 owner UI transport; actual App recovery is separately recorded",
+  "publisher": {
+    "bytes": 6995,
+    "path": "/home/qq/hepta-2817368e-ordinary253-r1/PUBLISHER.py",
+    "sha256": "e3354a246dab086076d00f68dc6f8e8981cd104cfac926922f7d91cd285d2b6c"
+  },
+  "recovery_evidence": null,
+  "root": "/home/qq/hepta-2817368e-ordinary253-r1",
+  "schema": "hepta253.ordinary-bundle.v1",
+  "signed_result": {
+    "bytes": 19801,
+    "path": "/home/qq/hepta-2817368e-integrated253-r1/sign-r1/RESULT.json",
+    "sha256": "c93ef9e33dc702933133b35c75d8478c2c59267bc492a05bcbecf3de64ef0fb6"
+  },
+  "source_manifest": {
+    "bytes": 225848,
+    "path": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/SOURCE-MANIFEST.json",
+    "sha256": "f9d927953f60eabe5d980c35fdf28f377537b614ea7421ca17ea3eba267a88d4"
+  },
+  "source_parent_binding": {
+    "bytes": 3522,
+    "path": "/home/qq/hepta-2817368e-ordinary251-r1/BINDING.json",
+    "sha256": "1b86555dee5f422cb055cb5ec95beca2b7dd31cd5ca74deb7d168e704e069270"
+  },
+  "sources": {
+    "source/main_scroll_predicate.py": {
+      "bytes": 9847,
+      "sha256": "33fbb0d8be844cec9625b63384e6526be33e156a6efe9f4c5a756dfe7462fd5a"
+    },
+    "source/ordinary_activation_consumer.py": {
+      "bytes": 33882,
+      "sha256": "3b6d2e3699f2608fb843bf1ba04974f409462f8d2a42e398088dafd3f1a770de"
+    },
+    "source/ordinary_task_driver.py": {
+      "bytes": 93744,
+      "sha256": "70ddf3c07cd6669e05acec870ae1efbeeebe8e342878bf525ac965ff6033abcf"
+    },
+    "source/protocol/fresh_observation.py": {
+      "bytes": 21615,
+      "sha256": "07c2e6426672e6b1f1142af48f0173715843bb9e1cdc1be226510f30eb5688e4"
+    },
+    "source/protocol/owned_session.py": {
+      "bytes": 23706,
+      "sha256": "cf2bb0f516c384e61dce202d0e040070956a652865c305d001d7caa595d795b3"
+    },
+    "source/protocol/physical_power.py": {
+      "bytes": 11169,
+      "sha256": "6455eb0e6c0d93d2d3902a30de1643eb21e12faaae84619c236a050f9890f872"
+    },
+    "source/protocol/policy_transport.py": {
+      "bytes": 12549,
+      "sha256": "5f4a3bf1527287b48053fad0ddce8a7fa182af51a61ebc8a7a66248332f83165"
+    },
+    "source/protocol/ui_common.py": {
+      "bytes": 419,
+      "sha256": "06ce5cec1572437883d064c6e07cae69e92f53785339ddebf18d28285cd6901e"
+    }
+  },
+  "target_apk": {
+    "bytes": 48068014,
+    "path": "/home/qq/hepta-2817368e-integrated253-r1/sign-r1/hepta-local-0.253.0-geniex013-bg-actions.apk",
+    "sha256": "8021c3b01b629e175b37cbf289d9607ceb3a4388740f385481fa2c5a9cc965c6"
+  }
+}

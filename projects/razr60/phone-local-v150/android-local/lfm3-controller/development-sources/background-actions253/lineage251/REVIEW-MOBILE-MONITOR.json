@@ -1,0 +1,47 @@
+{
+  "business_success_claimed": false,
+  "findings": [
+    "Only the continuous monitor caller supplies continuousMonitor=true; both new broker call sites additionally require config.generalAppLease. Request-thread and legacy modes use the original constructor and gate.",
+    "Continuous census deadline is fixed once to min(lease, previous successful complete read + 1500); later request completion cannot retroactively expire this census. The deadline is never refreshed during the read.",
+    "Every requireFresh still checks original thread, unchanged lease, retirement flag, monotonic time and current active request deadline. An active expired request is still rejected; the patch does not authorize an expired RPC.",
+    "The read-gate rereads request, last-success time and clock after acquiring the lock. Waiting never advances last-success; failed admission releases the lock. Only a complete fresh owner census advances lastUnlockedCheck.",
+    "Request parse/authenticate/deadline writes, response handling, socket finally, dispatch, watchdog and cleanup are byte-identical under the exact inverse. No action or cleanup authority is introduced.",
+    "Legacy evidence retains the same schema, fields and values; only the new General continuous mode adds its distinct diagnostic schema and request-bounds-census=false.",
+    "The saved failure proves a 51 ms inherited census deadline. The actual socket finally completion time is unknown; this review does not claim the next real task succeeds."
+  ],
+  "model_executions": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "regression_readback": {
+    "bytes": 12371,
+    "path": "/workspace/scratch/2817368e5cf7/android_displays/monitor_after249/candidate-r1/REGRESSION-r1-RESULT.json",
+    "sha256": "af4f373752612bc07c96f370a9b56840bba00f5a60793b7c36405d26f15e3c9d"
+  },
+  "reviewer": "mobile_models",
+  "runtime_tests_executed_by_reviewer": false,
+  "schema": "hepta251.mobile-independent-source-review.v1",
+  "scope": "three complete source files and exact patches; no new runtime tests",
+  "sources": [
+    {
+      "before_sha256": "34ed610bf6f103dd38d5f65c47077346245cce726b05019fded212bf50da38a1",
+      "bytes": 30496,
+      "exact_inverse": true,
+      "path": "/workspace/scratch/2817368e5cf7/android_displays/monitor_after249/candidate-r1/src/org/trillionnium/hepta/background/ProfileTaskPolicy.java",
+      "sha256": "9f2d4f29f87a10f149dda9a85c50dca5ac607c1ce1957a61f3882d7b10e44622"
+    },
+    {
+      "before_sha256": "c882f608c7fc0b757d3183ff928caf1e0d89c8e98cb926a2adace97759767435",
+      "bytes": 4128,
+      "exact_inverse": true,
+      "path": "/workspace/scratch/2817368e5cf7/android_displays/monitor_after249/candidate-r1/src/org/trillionnium/hepta/background/PublicProfileReadGate.java",
+      "sha256": "55090d22e92e3516b242b5b8d89d07e9c17de46756efe92f6fbc2928133a0c98"
+    },
+    {
+      "before_sha256": "e2603de0057b8e801ba34f7f040a393920ef717aed44ee610dae7ff05ab4e5c6",
+      "bytes": 284818,
+      "exact_inverse": true,
+      "path": "/workspace/scratch/2817368e5cf7/android_displays/monitor_after249/candidate-r1/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "sha256": "d6c3d5038cfff121c2ef6ae2e1b8eaf4b48bdf82b8957d6f97a3c537f0df579d"
+    }
+  ]
+}

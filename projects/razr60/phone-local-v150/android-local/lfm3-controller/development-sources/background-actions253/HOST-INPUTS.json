@@ -1,0 +1,371 @@
+{
+  "files": [
+    {
+      "bytes": 16232,
+      "name": "native/generate_adapter.py",
+      "sha256": "cba9848d16193fc72b4920814ba556edcd130cba8750eb847fd82c694c1c4864",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/native/generate_adapter.py"
+    },
+    {
+      "bytes": 13411,
+      "name": "native/lfm3-tools.inc",
+      "sha256": "41ded09a184602df735d2d048391e30e94918f65014742bb3d4e410fef822202",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/native/lfm3-tools.inc"
+    },
+    {
+      "bytes": 2653,
+      "name": "native/lfm_tools_adapter.py",
+      "sha256": "784c5538534e14314555d7d8e303f6ec1866cf3687745964976a970f3441da42",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/native/lfm_tools_adapter.py"
+    },
+    {
+      "bytes": 7878,
+      "name": "native/local-text-runtime-pins.json",
+      "sha256": "7f2da44bfa58f518276d8a896db4680374cd8f8bc0901765f630b0e80b1abc46",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/native/local-text-runtime-pins.json"
+    },
+    {
+      "bytes": 6092,
+      "name": "native/prompt-evidence.inc",
+      "sha256": "a582d33ab80f90c12f6e932c3d212a738460861f2fd53e6c3700e5478994d5cd",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/native/prompt-evidence.inc"
+    },
+    {
+      "bytes": 21430,
+      "name": "provenance/lfm3-tools251/NATIVE-BUILD.json",
+      "sha256": "b83863973609f82c73ce7e255dc8f0fd6a95a50ec6e3c16c95d210941084e56d",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/provenance/lfm3-tools251/NATIVE-BUILD.json"
+    },
+    {
+      "bytes": 291015,
+      "name": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "sha256": "47faaf0cb7a649c4b190e41f7ead5c390f2401a7ec478e4c11425d52b2b30d4a",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java"
+    },
+    {
+      "bytes": 6947,
+      "name": "src/org/trillionnium/hepta/background/GeneralAppBackPreparation.java",
+      "sha256": "d1a708c5d016c35a0d989b7151f1cfeed2873c0185636326f76dba6d4662f58e",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/background/GeneralAppBackPreparation.java"
+    },
+    {
+      "bytes": 30496,
+      "name": "src/org/trillionnium/hepta/background/ProfileTaskPolicy.java",
+      "sha256": "9f2d4f29f87a10f149dda9a85c50dca5ac607c1ce1957a61f3882d7b10e44622",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/background/ProfileTaskPolicy.java"
+    },
+    {
+      "bytes": 12469,
+      "name": "src/org/trillionnium/hepta/background/PublicOwnGroupScreenLease.java",
+      "sha256": "716cd40f725f2e1914566a36a2b47ba42ffe28bf695627edc1ca1dff68d69795",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/background/PublicOwnGroupScreenLease.java"
+    },
+    {
+      "bytes": 4128,
+      "name": "src/org/trillionnium/hepta/background/PublicProfileReadGate.java",
+      "sha256": "55090d22e92e3516b242b5b8d89d07e9c17de46756efe92f6fbc2928133a0c98",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/background/PublicProfileReadGate.java"
+    },
+    {
+      "bytes": 20243,
+      "name": "src/org/trillionnium/hepta/background/WindowInfosCapture.java",
+      "sha256": "2463007f826571393b17243b53030990df8403f790d028a8cd116ac54da6b85d",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/background/WindowInfosCapture.java"
+    },
+    {
+      "bytes": 64759,
+      "name": "src/org/trillionnium/hepta/local/DecisionGrammar.java",
+      "sha256": "c56c885b6f15415d82c2cdd356917e6455a5226ff5e3c5d7655903afcff8a1aa",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/local/DecisionGrammar.java"
+    },
+    {
+      "bytes": 11313,
+      "name": "src/org/trillionnium/hepta/local/GeneralAppActionHistory.java",
+      "sha256": "7ccbc9ef720231e1e8e31a6389abb41086ad6bd6afda4b90419c2c3646b92102",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppActionHistory.java"
+    },
+    {
+      "bytes": 71045,
+      "name": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "sha256": "88d6e3486a9e64febfcc276af2ce4e219ffb0a6eee307f6bea49f4111302a137",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppObservation.java"
+    },
+    {
+      "bytes": 57889,
+      "name": "src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "sha256": "af3bf51c07f6ec1fb5e123277bb02c0e332d05d7594ea0652628673567c7dedc",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppSession.java"
+    },
+    {
+      "bytes": 22780,
+      "name": "src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java",
+      "sha256": "6932a7769331e3788b3cbd22c3fdeb8e4365908d5876c02fc02a1838a02a85ec",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java"
+    },
+    {
+      "bytes": 117292,
+      "name": "src/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "sha256": "71325d471044e5f0aabbc88ef26c038f4da1e1e03186f366846c0e4f41606878",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/local/LocalModelEngine.java"
+    },
+    {
+      "bytes": 4218,
+      "name": "AndroidManifest.xml",
+      "sha256": "5843265e820f4275542a41f54175642fa34614a3bf15a976b008184bbbc0bf1c",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/AndroidManifest.xml"
+    },
+    {
+      "bytes": 45000,
+      "name": "src/org/trillionnium/hepta/background/ProfileTaskFragments.java",
+      "sha256": "d6a54040cd13bd8126854bb4a5a66f73de7b79aeb0188281460e7f40e382a157",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/background/ProfileTaskFragments.java"
+    },
+    {
+      "bytes": 2559,
+      "name": "src/org/trillionnium/hepta/local/GeneralAppCalculatorKeys.java",
+      "sha256": "f82975140de8ab277e59fb1dc1e4fe3d525b31e8f2977cf266a412e54b307868",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/source/src/org/trillionnium/hepta/local/GeneralAppCalculatorKeys.java"
+    },
+    {
+      "bytes": 225848,
+      "name": "SOURCE-MANIFEST.json",
+      "sha256": "f9d927953f60eabe5d980c35fdf28f377537b614ea7421ca17ea3eba267a88d4",
+      "source": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/SOURCE-MANIFEST.json"
+    },
+    {
+      "bytes": 240222,
+      "name": "current-build/CLOSURE.json",
+      "sha256": "5f354ca45f09837e706bd0b47c270ebff5798518f18f56fc09fab9fac5c58304",
+      "source": "/home/qq/hepta-2817368e-production253-r1/CLOSURE.json"
+    },
+    {
+      "bytes": 37994,
+      "name": "lineage251/build251.py",
+      "sha256": "41b74422065c4c56819d4a72e96f1548a83542d2e0473cdd4e9650071448932b",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/build251.py"
+    },
+    {
+      "bytes": 61125,
+      "name": "lineage251/SOURCE-BOUNDARIES.json",
+      "sha256": "f3778d8e7be317c3477f80250675c38322f29e0100737fe6dcf12abb391cb48a",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/SOURCE-BOUNDARIES.json"
+    },
+    {
+      "bytes": 7137,
+      "name": "lineage251/CANDIDATE-MANIFEST.json",
+      "sha256": "2a609f49dfbcaf846599f37661d288d623a39603755757f86cc915f317b56b44",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/CANDIDATE-MANIFEST.json"
+    },
+    {
+      "bytes": 5840,
+      "name": "lineage251/PREPARATION.json",
+      "sha256": "3172715b792347c2f94a6f2c4cdb7636acbb265506419282a92de584aed52261",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/PREPARATION.json"
+    },
+    {
+      "bytes": 5282,
+      "name": "lineage251/REFS.json",
+      "sha256": "8d3aed76418d9d9050021199f7f06e999aef3e3e86ad627ccc11170d3f622bdb",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/REFS.json"
+    },
+    {
+      "bytes": 786,
+      "name": "lineage251/NATIVE-CHANGE.json",
+      "sha256": "8b3ac42613f1cc5c8448e38c538913bec596c8e0cb968317a701b43902d28d47",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/NATIVE-CHANGE.json"
+    },
+    {
+      "bytes": 3270,
+      "name": "lineage251/REVIEW-MOBILE-MONITOR.json",
+      "sha256": "f3ed0038e5369960738c49b01a43cfafcf9a5ca40f72242a0766ab1fa5085b7a",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/REVIEW-MOBILE-MONITOR.json"
+    },
+    {
+      "bytes": 4239,
+      "name": "lineage251/REVIEW-ROOT-MOBILE.json",
+      "sha256": "fc6f7948d60c9563929f0e02ff28bfaa13924946f4a8228e1e7f3d126c051383",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/REVIEW-ROOT-MOBILE.json"
+    },
+    {
+      "bytes": 23315,
+      "name": "lineage251/qualification/back_input/RESULT.json",
+      "sha256": "a0ef7a2ec426f757d03f3cfbe673b04059676f35de6d02f036f13bc6df7fe0b4",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/gates-r1/back-input/RESULT.json"
+    },
+    {
+      "bytes": 19132,
+      "name": "lineage251/qualification/history_mobi_inherited/RESULT.json",
+      "sha256": "5ab08da218d00e6b90814da9d6eb09884e77ea98b677a9d121427fe1373909d5",
+      "source": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-inherited-r1/RESULT.json"
+    },
+    {
+      "bytes": 53709,
+      "name": "lineage251/qualification/lfm_tools/RESULT.json",
+      "sha256": "c9b6bb4dbdeab0c425619bd2ab7ee34469465d19352d3b81fdc660ec7520ee56",
+      "source": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/RESULT.json"
+    },
+    {
+      "bytes": 19028,
+      "name": "lineage251/qualification/monitor/RESULT.json",
+      "sha256": "676614df75326d5f98ef6c6a1f4f8c0b82786c3bad85f2d93894de57c888b90c",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/gates-r1/monitor/RESULT.json"
+    },
+    {
+      "bytes": 3434,
+      "name": "lineage251/qualification/no_progress/RESULT.json",
+      "sha256": "33e696f0816ab0a549d590b6c34f1584aa63e8a42d9ab1ee552e4588f08d1b8c",
+      "source": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/no-progress/RESULT.json"
+    },
+    {
+      "bytes": 54658,
+      "name": "lineage251/qualification/normal_close/RESULT.json",
+      "sha256": "c10967421987f6dee3f34999e2afeecc18257357d179408ffe8e8d8c924b822d",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/gates-r1/normal-retained/existing-normal-close/RESULT.json"
+    },
+    {
+      "bytes": 57354,
+      "name": "lineage251/qualification/normal_retained/RESULT.json",
+      "sha256": "2abef955800653a9a92f6df1eb3118acf7d2a196df00dd78a012bc3f22a1a38e",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/gates-r1/normal-retained/RESULT.json"
+    },
+    {
+      "bytes": 18370,
+      "name": "lineage251/qualification/retained_join/RESULT.json",
+      "sha256": "90c275e78e9ced25c2b1d5aa9622e8c0a1a30b3f4c3f368c0106e781a6e669db",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/gates-r1/normal-retained/retained-final-join/RESULT.json"
+    },
+    {
+      "bytes": 30110,
+      "name": "lineage251/qualification/retirement/RESULT.json",
+      "sha256": "89a1720f3576dd426ff449ebd6e58bc273ac22a44f3755e237a5607f4e4d0d18",
+      "source": "/home/qq/hepta-2817368e-integrated251-r1/gates-r1/normal-retained/retained-final-join/existing-full-retirement/RESULT.json"
+    },
+    {
+      "bytes": 5254,
+      "name": "tests/fragment253/run-regression.py",
+      "sha256": "e8c443c655faff35bfd3047e43ffe2a066c344500ddd95a4a8016b35e18e9092",
+      "source": "/home/qq/hepta-2817368e-fragment-process253-r1/run-regression.py"
+    },
+    {
+      "bytes": 12017,
+      "name": "tests/fragment253/test/FragmentProcess253Regression.java",
+      "sha256": "f90e5a5f89fdb9d8bd1647f5a011b84219fdefcc3d9417d36f9de20dd8fd22eb",
+      "source": "/home/qq/hepta-2817368e-fragment-process253-r1/test/FragmentProcess253Regression.java"
+    },
+    {
+      "bytes": 15468,
+      "name": "tests/fragment253/CANDIDATE.patch",
+      "sha256": "aac056b4de0cba01464b74f1dafb32ada8d8a9961717569effb73d3b04bfa949",
+      "source": "/home/qq/hepta-2817368e-fragment-process253-r1/CANDIDATE.patch"
+    },
+    {
+      "bytes": 15468,
+      "name": "tests/fragment253/INVERSE.patch",
+      "sha256": "4166d7ca1479adda4dc900378ac4a87b085cfe206e033413ca0a5dc4820cab45",
+      "source": "/home/qq/hepta-2817368e-fragment-process253-r1/INVERSE.patch"
+    },
+    {
+      "bytes": 867,
+      "name": "tests/fragment253/SOURCE-PINS.json",
+      "sha256": "e672bb0f07b472af0e2b447a0d593a94e0dbd59a191eeb0bd782bd8f851be8ca",
+      "source": "/home/qq/hepta-2817368e-fragment-process253-r1/SOURCE-PINS.json"
+    },
+    {
+      "bytes": 2917,
+      "name": "tests/fragment253/FragmentPhysical253Probe.java",
+      "sha256": "df2b3bb5fb74e38b948ddeb6ea69507317b9dab95d61e10e4cf67c4d4173257c",
+      "source": "/home/qq/hepta-2817368e-fragment-process253-r1/test/FragmentPhysical253Probe.java"
+    },
+    {
+      "bytes": 6350,
+      "name": "tests/accepted-effect252/run-regression.py",
+      "sha256": "3b484286b9222e3a01c6d1250afe0ba64a8ce08f5bd6fb19814995c6d34fad51",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/run-regression.py"
+    },
+    {
+      "bytes": 2424,
+      "name": "tests/accepted-effect252/CANDIDATE.patch",
+      "sha256": "bfdfb8efbe1d6c676318d0d1c94038020522cb097d98aa268726dd7b1b2af431",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/CANDIDATE.patch"
+    },
+    {
+      "bytes": 2424,
+      "name": "tests/accepted-effect252/INVERSE.patch",
+      "sha256": "c016dc5ef332d842cbe952e145b7a4709b092844cd32ad6935f49ada6136ff88",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/INVERSE.patch"
+    },
+    {
+      "bytes": 838,
+      "name": "tests/accepted-effect252/SOURCE-PINS.json",
+      "sha256": "6abe6a7b7ce041498a1bf6827757c29cdc3e036ebb46d2245c28067bbbb276a5",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/SOURCE-PINS.json"
+    },
+    {
+      "bytes": 8186,
+      "name": "tests/accepted-effect252/test/AcceptedEffect252Regression.java",
+      "sha256": "348a7923519180542e5979d8b9ced64314fde191d4e8590e8b800fda7ced0d59",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/test/AcceptedEffect252Regression.java"
+    },
+    {
+      "bytes": 247,
+      "name": "tests/accepted-effect252/test/android/content/Context.java",
+      "sha256": "04d514ad28382c4a448b68f305c619b59e92f792ac40a55fa0771af95c71ab17",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/test/android/content/Context.java"
+    },
+    {
+      "bytes": 121,
+      "name": "tests/accepted-effect252/test/android/os/Process.java",
+      "sha256": "14e7b253ccc0d6a2c211de426297175866de6003c25de8e7c7b9332310d5622d",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/test/android/os/Process.java"
+    },
+    {
+      "bytes": 215,
+      "name": "tests/accepted-effect252/test/android/system/ErrnoException.java",
+      "sha256": "a1e3c36a3f4c0c98d25306c90d82af1c224244d9fd24e9e85b973279d30f0421",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/test/android/system/ErrnoException.java"
+    },
+    {
+      "bytes": 1070,
+      "name": "tests/accepted-effect252/test/android/system/Os.java",
+      "sha256": "fd0f842b974517ba01c2a95aa322fd337f4e980e20f89bf1ba8534a59ddafd14",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/test/android/system/Os.java"
+    },
+    {
+      "bytes": 409,
+      "name": "tests/accepted-effect252/test/android/system/OsConstants.java",
+      "sha256": "ad7a1f366c9cb033bac726fc591b78af4523086b9bdb69e51ad355c5177b2851",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/test/android/system/OsConstants.java"
+    },
+    {
+      "bytes": 162,
+      "name": "tests/accepted-effect252/test/android/system/StructStat.java",
+      "sha256": "c1e249de95eae3d04a1c34e624fee649cbb6bbf1bea262dd09cb47f76ebf7582",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/test/android/system/StructStat.java"
+    },
+    {
+      "bytes": 4377,
+      "name": "tests/accepted-effect252/test/posix-android-shim.c",
+      "sha256": "051e7e9bf8a893bc3f071e46b19dfaad478a65c6caaa6a63539953ad0043dd01",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-r1/test/posix-android-shim.c"
+    },
+    {
+      "bytes": 2952,
+      "name": "lineage252/qualification/alias-RESULT.json",
+      "sha256": "ffd8fba2cfe89e368764419875feadb06a7f427cef605cffdcf30835bd9c3489",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-final-r1/alias/RESULT.json"
+    },
+    {
+      "bytes": 1057,
+      "name": "lineage252/qualification/history-RESULT.json",
+      "sha256": "2f5730af40b0d5e2143aaada853caa3d327a8157af4054c8f88dc31e3e0faca6",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-final-r1/history/RESULT.json"
+    },
+    {
+      "bytes": 2587,
+      "name": "lineage252/qualification/combined-RESULT.json",
+      "sha256": "ee7eeb3489b038442dcda4f11cd622d33103c4765a9a551c619b4022ac78a8c9",
+      "source": "/home/qq/hepta-2817368e-accepted-effect252-final-r1/RESULT.json"
+    }
+  ],
+  "schema": "hepta253.selected-public-inputs.v1"
+}

@@ -1,0 +1,46 @@
+{
+  "activation_consumer": {
+    "bytes": 33882,
+    "path": "/home/qq/hepta-2817368e-ordinary253-r1/source/ordinary_activation_consumer.py",
+    "sha256": "3b6d2e3699f2608fb843bf1ba04974f409462f8d2a42e398088dafd3f1a770de"
+  },
+  "binding": {
+    "bytes": 3534,
+    "path": "/home/qq/hepta-2817368e-ordinary253-r1/BINDING.json",
+    "sha256": "bc70dd93c18ba731ed362adec59a9ef3fcde1e2c58ebe4c1c2831194e2b33dad"
+  },
+  "business_passed": false,
+  "changed_modules": 2,
+  "driver": {
+    "bytes": 93744,
+    "path": "/home/qq/hepta-2817368e-ordinary253-r1/source/ordinary_task_driver.py",
+    "sha256": "70ddf3c07cd6669e05acec870ae1efbeeebe8e342878bf525ac965ff6033abcf"
+  },
+  "help_verified": true,
+  "idle_guard_unchanged": true,
+  "main_or_cover_inputs": 0,
+  "model_executions": 0,
+  "original251_sources_unchanged": true,
+  "owner_display_freshness_and_input_guards_unchanged": true,
+  "passed": true,
+  "patches": {
+    "source/ordinary_activation_consumer.py": {
+      "bytes": 755,
+      "path": "/home/qq/hepta-2817368e-ordinary253-r1/diffs/ordinary_activation_consumer.py.patch",
+      "sha256": "e7933200e2009541753a32fb7f4d47b7efe97df60a5ed2b097fc966b037deb8b"
+    },
+    "source/ordinary_task_driver.py": {
+      "bytes": 2199,
+      "path": "/home/qq/hepta-2817368e-ordinary253-r1/diffs/ordinary_task_driver.py.patch",
+      "sha256": "55f43b978caef82e3bc751488bf1650378537103b29d3464ff8f75ca9780627c"
+    }
+  },
+  "phone_operations": 0,
+  "post_update_recovery_completed_claimed": false,
+  "pure_new_product_accepted": true,
+  "pure_old_product_rejected": true,
+  "schema": "hepta253.ordinary-publication.v1",
+  "source_count": 8,
+  "syntax_verified": true,
+  "unchanged_modules": 6
+}

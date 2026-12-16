@@ -1,0 +1,26 @@
+{
+  "CANDIDATE.patch": {
+    "bytes": 15468,
+    "sha256": "aac056b4de0cba01464b74f1dafb32ada8d8a9961717569effb73d3b04bfa949"
+  },
+  "INVERSE.patch": {
+    "bytes": 15468,
+    "sha256": "4166d7ca1479adda4dc900378ac4a87b085cfe206e033413ca0a5dc4820cab45"
+  },
+  "reference/ProfileTaskFragments.java": {
+    "bytes": 41559,
+    "sha256": "c072d5d356ba6865b7827f4e2725e73f551b97a43bb03477f0f53e3c66b00e1d"
+  },
+  "run-regression.py": {
+    "bytes": 5254,
+    "sha256": "e8c443c655faff35bfd3047e43ffe2a066c344500ddd95a4a8016b35e18e9092"
+  },
+  "src/org/trillionnium/hepta/background/ProfileTaskFragments.java": {
+    "bytes": 45000,
+    "sha256": "d6a54040cd13bd8126854bb4a5a66f73de7b79aeb0188281460e7f40e382a157"
+  },
+  "test/FragmentProcess253Regression.java": {
+    "bytes": 12017,
+    "sha256": "f90e5a5f89fdb9d8bd1647f5a011b84219fdefcc3d9417d36f9de20dd8fd22eb"
+  }
+}
