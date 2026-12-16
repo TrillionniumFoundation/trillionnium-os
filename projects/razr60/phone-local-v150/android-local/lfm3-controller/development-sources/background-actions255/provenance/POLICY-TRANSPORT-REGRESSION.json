@@ -1,0 +1,449 @@
+{
+  "schema": "hepta255.owned-policy-coalesced-identity.regression.v1",
+  "passed": true,
+  "baseline": {
+    "path": "/tmp/hepta-2817368e-phone255/outer579/ordinary255/source/protocol/policy_transport.py",
+    "bytes": 12549,
+    "sha256": "5f4a3bf1527287b48053fad0ddce8a7fa182af51a61ebc8a7a66248332f83165"
+  },
+  "candidate": {
+    "path": "/tmp/hepta-2817368e-outer255-transport-r1/policy_transport.py",
+    "bytes": 14500,
+    "sha256": "515a6b84a0bac0f9ac06f8a6d4c35583886d08578f616144e84395a41fc47ddd"
+  },
+  "runner": {
+    "path": "/tmp/hepta-2817368e-outer255-transport-r1/run-regression.py",
+    "bytes": 11768,
+    "sha256": "bdd411d41c6aa2a368176590d3c9928987e85c8c4374d39052804043614ea96a"
+  },
+  "fake_command": {
+    "path": "/tmp/hepta-2817368e-outer255-transport-r1/test/fake_command.py",
+    "bytes": 1561,
+    "sha256": "d4554d7c826f74b0fdc0ed6363cab1f184f020b20d59865ac6a20c8729a90e2f"
+  },
+  "actual_wire": {
+    "path": "/tmp/hepta-2817368e-phone255/outer579/originals/commands/0047-policy-prelaunch-response-identity-batch-10.stdout",
+    "bytes": 10532,
+    "sha256": "c56c69b82163634ccb4de55e438a93f13bacc5b45e7b6a8b3bfb7b9ca03090bc"
+  },
+  "actual_state": {
+    "path": "/tmp/hepta-2817368e-phone255/outer579/originals/STATE-AFTER.json",
+    "bytes": 12700,
+    "sha256": "79ec3775315d0f2387eb5fa64e6c368a339dc78ba3f638fab9ff5bf1b417a422"
+  },
+  "actual_request": {
+    "path": "/tmp/hepta-2817368e-phone255/outer579/originals/policy-prelaunch-request.json",
+    "bytes": 667,
+    "sha256": "e731e4b905857b88a01a2b407263c4dd60ea9b2ed35fd201aa22c55e0afa1e77"
+  },
+  "assertions": 50,
+  "shell_and_negative_cases": [
+    {
+      "name": "old_exact579",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-2817368e-outer255-transport-r1/regression-r1/old_exact579/stdout",
+        "bytes": 10532,
+        "sha256": "c56c69b82163634ccb4de55e438a93f13bacc5b45e7b6a8b3bfb7b9ca03090bc"
+      },
+      "logical_reads": [
+        {
+          "command": "head",
+          "argv": [
+            "-c",
+            "131073",
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/policy-observation.json"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/terminal.json"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/created.json"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/proc/23965/stat"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/proc/23965/status"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/proc/23965/cmdline"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/terminal.json"
+          ]
+        }
+      ],
+      "startups": {
+        "run-as": 3,
+        "su": 3
+      },
+      "parsed_frames": 7,
+      "parse_error": null
+    },
+    {
+      "name": "new_exact579",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-2817368e-outer255-transport-r1/regression-r1/new_exact579/stdout",
+        "bytes": 10532,
+        "sha256": "c56c69b82163634ccb4de55e438a93f13bacc5b45e7b6a8b3bfb7b9ca03090bc"
+      },
+      "logical_reads": [
+        {
+          "command": "head",
+          "argv": [
+            "-c",
+            "131073",
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/policy-observation.json"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/terminal.json"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/created.json"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/proc/23965/stat"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/proc/23965/status"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/proc/23965/cmdline"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/terminal.json"
+          ]
+        }
+      ],
+      "startups": {
+        "run-as": 1,
+        "su": 1
+      },
+      "parsed_frames": 7,
+      "parse_error": null
+    },
+    {
+      "name": "old_nonce_miss",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-2817368e-outer255-transport-r1/regression-r1/old_nonce_miss/stdout",
+        "bytes": 3714,
+        "sha256": "cfe4a10c4d2ccffed2f00f7e393ca82b25af9d9fbd93eebddfe4149be0f74a48"
+      },
+      "logical_reads": [
+        {
+          "command": "head",
+          "argv": [
+            "-c",
+            "131073",
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/policy-observation.json"
+          ]
+        }
+      ],
+      "startups": {
+        "run-as": 0,
+        "su": 0
+      },
+      "parsed_frames": 1,
+      "parse_error": null
+    },
+    {
+      "name": "old_permission_denied",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-2817368e-outer255-transport-r1/regression-r1/old_permission_denied/stdout",
+        "bytes": 8496,
+        "sha256": "ecc6baf8d158dba261dae31421b5cdbffb0af956cadbe93c2a6ba9c40a119670"
+      },
+      "logical_reads": [
+        {
+          "command": "head",
+          "argv": [
+            "-c",
+            "131073",
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/policy-observation.json"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/terminal.json"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/created.json"
+          ]
+        },
+        {
+          "command": "cat",
+          "argv": [
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/terminal.json"
+          ]
+        }
+      ],
+      "startups": {
+        "run-as": 3,
+        "su": 0
+      },
+      "parsed_frames": 7,
+      "parse_error": null,
+      "accepted_identity": false
+    },
+    {
+      "name": "old_serial_mismatch",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-2817368e-outer255-transport-r1/regression-r1/old_serial_mismatch/stdout",
+        "bytes": 100,
+        "sha256": "88037bb827b249592e7c508d2d8d19b25c67e28ac9eb120ffcb2312dd5f417ab"
+      },
+      "logical_reads": [],
+      "startups": {
+        "run-as": 0,
+        "su": 0
+      },
+      "parsed_frames": null,
+      "parse_error": "RuntimeError: batch return code missing or identity guard failed"
+    },
+    {
+      "name": "new_nonce_miss",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-2817368e-outer255-transport-r1/regression-r1/new_nonce_miss/stdout",
+        "bytes": 3714,
+        "sha256": "cfe4a10c4d2ccffed2f00f7e393ca82b25af9d9fbd93eebddfe4149be0f74a48"
+      },
+      "logical_reads": [
+        {
+          "command": "head",
+          "argv": [
+            "-c",
+            "131073",
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/policy-observation.json"
+          ]
+        }
+      ],
+      "startups": {
+        "run-as": 0,
+        "su": 0
+      },
+      "parsed_frames": 1,
+      "parse_error": null
+    },
+    {
+      "name": "new_permission_denied",
+      "exit_code": 126,
+      "stdout": {
+        "path": "/tmp/hepta-2817368e-outer255-transport-r1/regression-r1/new_permission_denied/stdout",
+        "bytes": 3714,
+        "sha256": "cfe4a10c4d2ccffed2f00f7e393ca82b25af9d9fbd93eebddfe4149be0f74a48"
+      },
+      "logical_reads": [
+        {
+          "command": "head",
+          "argv": [
+            "-c",
+            "131073",
+            "/data/local/tmp/hepta-vdisplay-profile-a6e6a4d015ee45d0b4cde28809dd3ac2/policy-observation.json"
+          ]
+        }
+      ],
+      "startups": {
+        "run-as": 1,
+        "su": 0
+      },
+      "parsed_frames": 1,
+      "parse_error": null,
+      "accepted_identity": false
+    },
+    {
+      "name": "new_serial_mismatch",
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-2817368e-outer255-transport-r1/regression-r1/new_serial_mismatch/stdout",
+        "bytes": 100,
+        "sha256": "88037bb827b249592e7c508d2d8d19b25c67e28ac9eb120ffcb2312dd5f417ab"
+      },
+      "logical_reads": [],
+      "startups": {
+        "run-as": 0,
+        "su": 0
+      },
+      "parsed_frames": null,
+      "parse_error": "RuntimeError: batch return code missing or identity guard failed"
+    },
+    {
+      "name": "wrong_package",
+      "rejected_before_execution": true,
+      "error": "RuntimeError: original owned helper identity reader required"
+    },
+    {
+      "name": "mixed_pid",
+      "rejected_before_execution": true,
+      "error": "RuntimeError: one helper PID required"
+    },
+    {
+      "name": "foreign_terminal",
+      "rejected_before_execution": true,
+      "error": "RuntimeError: owned terminal path required"
+    },
+    {
+      "name": "foreign_created",
+      "rejected_before_execution": true,
+      "error": "RuntimeError: same owned directory and terminal bracket required"
+    },
+    {
+      "name": "write_command",
+      "rejected_before_execution": true,
+      "error": "RuntimeError: one read-only identity leaf required"
+    },
+    {
+      "name": "shell_metacharacters",
+      "rejected_before_execution": true,
+      "error": "RuntimeError: one read-only identity leaf required"
+    },
+    {
+      "name": "missing_final_terminal",
+      "rejected_before_execution": true,
+      "error": "RuntimeError: complete owned identity command list required"
+    },
+    {
+      "name": "wrong_leaf",
+      "rejected_before_execution": true,
+      "error": "RuntimeError: exact helper PID and identity leaf required"
+    },
+    {
+      "name": "pid_one",
+      "rejected_before_execution": true,
+      "error": "RuntimeError: exact helper PID and identity leaf required"
+    }
+  ],
+  "timing_cases": [
+    {
+      "name": "actual579_conservative_age1656",
+      "now_upper_ms": 2779310515,
+      "age_ms": 1656,
+      "accepted": false,
+      "error": "RuntimeError: post-request full sample is stale, incomplete, stopping or outside its original deadline"
+    },
+    {
+      "name": "sample_age1500_boundary",
+      "now_upper_ms": 2779310359,
+      "age_ms": 1500,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "name": "sample_age1501_refused",
+      "now_upper_ms": 2779310360,
+      "age_ms": 1501,
+      "accepted": false,
+      "error": "RuntimeError: post-request full sample is stale, incomplete, stopping or outside its original deadline"
+    },
+    {
+      "name": "five_second_bound_cannot_extend",
+      "now_upper_ms": 2779308959,
+      "age_ms": 100,
+      "accepted": false,
+      "error": "RuntimeError: post-request full sample is stale, incomplete, stopping or outside its original deadline"
+    },
+    {
+      "name": "one_ms_before_original_request_deadline",
+      "now_upper_ms": 2779313641,
+      "age_ms": 999,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "name": "exact_original_request_deadline",
+      "now_upper_ms": 2779313642,
+      "age_ms": 1000,
+      "accepted": false,
+      "error": "RuntimeError: post-request full sample is stale, incomplete, stopping or outside its original deadline"
+    },
+    {
+      "name": "one_ms_before_original_lease_deadline",
+      "now_upper_ms": 2780207716,
+      "age_ms": 99,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "name": "exact_original_lease_deadline",
+      "now_upper_ms": 2780207717,
+      "age_ms": 100,
+      "accepted": false,
+      "error": "RuntimeError: post-request full sample is stale, incomplete, stopping or outside its original deadline"
+    },
+    {
+      "name": "original_lease_cannot_extend",
+      "now_upper_ms": 2779308959,
+      "age_ms": 100,
+      "accepted": false,
+      "error": "RuntimeError: screen lease was replaced or extended: deadline_elapsed_ms"
+    }
+  ],
+  "source_boundary": {
+    "only_added_function": "coalesced_identity_script",
+    "only_changed_original_function": "response_identity_script",
+    "changed_original_lines": 1,
+    "unchanged_functions": [
+      "need",
+      "guard",
+      "install",
+      "batch_script",
+      "parse_batch",
+      "install_successor",
+      "parse_response_identity",
+      "policy"
+    ],
+    "policy_parser_clock_byte_unchanged": true
+  },
+  "local_shell_replay_uses_only_saved_bytes": true,
+  "original_helper_identity_parser_executed": true,
+  "phone_connections": 0,
+  "real_su_calls": 0,
+  "requested_real_proc_reads": 0,
+  "host_remote_requests": 0,
+  "limitation": "Shell startup counts are structural local fake executions, not measured Android latency. Permission failure old transport can retain seven frames with failed return codes; both paths reject identity. New transport cannot emit identity frames when its sole root startup fails."
+}

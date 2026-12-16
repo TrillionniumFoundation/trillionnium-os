@@ -1,0 +1,1484 @@
+{
+  "LFM_tools_consumer_originals_bound": true,
+  "Mobi_preparation_consumer_reviewed": true,
+  "Qwen_tools_consumer_qualified_with_authored_fixtures": true,
+  "actual_source_manifest": {
+    "bytes": 226102,
+    "path": "/home/qq/hepta-2817368e-integrated255-r2/SOURCE-MANIFEST.json",
+    "sha256": "dbf568293a537bec6104c16e4ba93ac1082ccfb7bfda8b4c62ad45b10524cb08"
+  },
+  "all54_smoke_prefixes_explicit": true,
+  "default_model_changed_by_publisher": false,
+  "exact_calculator_chinese_key_oracle_preserved": true,
+  "frozen_previous_files_unchanged": [
+    {
+      "bytes": 55168,
+      "path": "/home/qq/hepta-2817368e-business254-r1/RESULT.json",
+      "sha256": "722b135a22d26133c82a5fdd714e17d7503e6e3ce3006c8fd24d906dbae69cf6"
+    },
+    {
+      "bytes": 2649,
+      "path": "/home/qq/hepta-2817368e-business254-r1/SOURCE-MANIFEST.json",
+      "sha256": "d6fd1f5fc532dbd225e28067a5da8daa34a59ccba68796a8e34b76b0c57978df"
+    },
+    {
+      "bytes": 17038,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/active_owned_scope228.py",
+      "sha256": "a48bbc9fb20605dd5b4645028b602434252f1d8791c56519eb7903a8cb735701"
+    },
+    {
+      "bytes": 7173,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/business254.py",
+      "sha256": "b831024fb6bf2a22a10ccf686d63cd98c262feadc1318bd01717e6330149ee00"
+    },
+    {
+      "bytes": 14182,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/business254_binding.py",
+      "sha256": "0e5c9585a01680d60a56f33dbbfa09e25aeda42b77d33d286b158f63d09e5a6b"
+    },
+    {
+      "bytes": 4307,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/business254_entry.py",
+      "sha256": "2c18f920627c399e58d234ddd70d65ec00a9198b5d5c5ddbe54f6c68ac1a74d5"
+    },
+    {
+      "bytes": 4400,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/business_cases228.py",
+      "sha256": "8aef92622d0d6bf284aa5e1d09be43579c2ca5948576e0671e06c4cebf119c06"
+    },
+    {
+      "bytes": 73348,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/business_evidence228.py",
+      "sha256": "e61b2af4610c4323cddb759743a81ba258b12455f8c2d5882acbbe2f5411bd90"
+    },
+    {
+      "bytes": 20418,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/calculator228_contract.py",
+      "sha256": "5d609f08d516a015f36dd804d17c11881167670f988656a779ae789eb0ffc18d"
+    },
+    {
+      "bytes": 16831,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/controller254_contract.py",
+      "sha256": "c0dbcd740682ce19cab9175043fec195108818c92ef9ff54067da5b1f1e6af95"
+    },
+    {
+      "bytes": 4335,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/ctrip254_consumer.py",
+      "sha256": "b1b3244933e803c6186b95e699253005e4509ba417be41282d52ac86ad1cafad"
+    },
+    {
+      "bytes": 31569,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/ctrip_general228_contract.py",
+      "sha256": "81cb4e5426e2e7f061e8e56a26efd202aed30f156c8b4f893fdb9fbd1386ac00"
+    },
+    {
+      "bytes": 70279,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/general_monitor254.py",
+      "sha256": "6179803343f91075ade004c976ff642b5a2a8035f745b390f43ffca59102204d"
+    },
+    {
+      "bytes": 22339,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/generic_contract216.py",
+      "sha256": "1b88c1f0701e84e055df998f872582e7ba11ce9798162c15b2087e6c8462662d"
+    },
+    {
+      "bytes": 25110,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/lfm3_evidence251.py",
+      "sha256": "c9eab1af0f3b66942ef5ff188b42d9e7bc48bfb4d21ffbfac0a5ebf9bb551630"
+    },
+    {
+      "bytes": 53831,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/mobi047_evidence248.py",
+      "sha256": "220f57c546e464de98555ac83ac0127498c5e8f6d652c26e7bc1fd48d9f6a7dd"
+    },
+    {
+      "bytes": 23546,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/monitor_scope228.py",
+      "sha256": "6787dabaf694bca3d9905e9e0209107f373318ba809cfb4af6ad73eb130a4302"
+    },
+    {
+      "bytes": 29080,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/notally_confirmation228.py",
+      "sha256": "2eb273f7c16d6fd278e767fe7a43b40e837037eecabe1a83d6a7ee2f2f00a327"
+    },
+    {
+      "bytes": 36778,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/notally_notes228_contract.py",
+      "sha256": "16d0aef7f9f393cbe1b6c1ad116399bcf26fb155fa34a3bbef1267500b712ebf"
+    },
+    {
+      "bytes": 25434,
+      "path": "/home/qq/hepta-2817368e-business254-r1/source/routing228.py",
+      "sha256": "b26ae03e9bd37636b2379549795bdf27566dba2ace70a8aaad6012b9382e219f"
+    },
+    {
+      "bytes": 31197,
+      "path": "/home/qq/hepta-2817368e-business254-r1/calculator254_batch.py",
+      "sha256": "a4e7ce93a7b92982c2d0ca6cfcf460574bd0a46464c6240bc4cadba9ab88c3ad"
+    },
+    {
+      "bytes": 31070,
+      "path": "/home/qq/hepta-2817368e-business254-r1/ctrip254_batch.py",
+      "sha256": "193b6ec1eb27fce2ddd5fceb0fc3e981075cdfb3be023168334c3ea64b7137da"
+    },
+    {
+      "bytes": 32194,
+      "path": "/home/qq/hepta-2817368e-business254-r1/notally254_batch.py",
+      "sha256": "f031fe71c7c15d5e22b8b58d941eb06a7fcb7ca86e7034d3e4413ca0f2ed4090"
+    },
+    {
+      "bytes": 31065,
+      "path": "/home/qq/hepta-2817368e-business254-r1/shopping254_batch.py",
+      "sha256": "32d3baad3e3164dacba950886f435fdf572c391ab5c92aff555c5da275959175"
+    },
+    {
+      "bytes": 32401,
+      "path": "/home/qq/hepta-2817368e-business254-r1/smoke254_batch.py",
+      "sha256": "4d4f8536cbe3e235ff553826c88c06df14f0d61de3f70bf5de1782941bb27245"
+    },
+    {
+      "bytes": 4802,
+      "path": "/home/qq/hepta-2817368e-business254-r1/NOTALLY-PLAN.json",
+      "sha256": "7a61068f243beca24a935d1c9cbf0dadf233d7acc10ab2fec1650145c743dc7a"
+    },
+    {
+      "bytes": 4001,
+      "path": "/home/qq/hepta-2817368e-business254-r1/CALCULATOR-PLAN.json",
+      "sha256": "2605a0a97c8a238d0a3e889bc21f8ce4ec7b303a4e36a394ccbcca4418e3551a"
+    },
+    {
+      "bytes": 3365,
+      "path": "/home/qq/hepta-2817368e-business254-r1/CTRIP-PLAN.json",
+      "sha256": "ddd5154d6dfa826887aea899ce5c7fba68b3d68701fa3efef226dc05dfac6d01"
+    },
+    {
+      "bytes": 3197,
+      "path": "/home/qq/hepta-2817368e-business254-r1/SHOPPING-PLAN.json",
+      "sha256": "85c5f00ffe5b0dcbeefc823bed588bc768d24ebd3b91adcd651012985772944f"
+    },
+    {
+      "bytes": 27616,
+      "path": "/home/qq/hepta-2817368e-business254-r1/SMOKE-INDEX.json",
+      "sha256": "e2cf474d29a0be6a405b3230a17d96b9e4c05d357feb8773a2a652fad2fbe63d"
+    }
+  ],
+  "historical_recovery_version": 249,
+  "history_check": {
+    "bytes": 672,
+    "path": "/home/qq/hepta-2817368e-business255-r1/HISTORY-CHECK.json",
+    "sha256": "fcc6692bd4ae5282e9e35201afc058bfe9efde7e19e87892b66f27082b1889b3"
+  },
+  "host_checks": [
+    {
+      "bytes": 266,
+      "path": "/home/qq/hepta-2817368e-business255-r1/NOTALLY-HOST-CHECK.json",
+      "sha256": "9e4162cfe84b2e25d00c7a2e1e45a8a41e5dd81f8bf79fc8a8a6406bd2865956"
+    },
+    {
+      "bytes": 253,
+      "path": "/home/qq/hepta-2817368e-business255-r1/CALCULATOR-HOST-CHECK.json",
+      "sha256": "218d2a33b98c19b5941fdc62d135c750eb59a44e7d104364ff42656bc07984e1"
+    },
+    {
+      "bytes": 267,
+      "path": "/home/qq/hepta-2817368e-business255-r1/CTRIP-HOST-CHECK.json",
+      "sha256": "f7b58f352f289cc274967438bfc70084a9d521d07aebc5eabee358f50f824df5"
+    },
+    {
+      "bytes": 256,
+      "path": "/home/qq/hepta-2817368e-business255-r1/SHOPPING-HOST-CHECK.json",
+      "sha256": "9d894efcb59ec178968740f07a45a3d259325d3f1f0855c91a00afd3c13066b9"
+    }
+  ],
+  "input_file": {
+    "bytes": 1088,
+    "path": "/home/qq/hepta-2817368e-business255-preparation-r1/ACTUAL-INPUTS.json",
+    "sha256": "6ac9e0d2b72e85f9a7f190c0d9c3c8a47421409006e108e554ba8d0a09119228"
+  },
+  "input_pins": {
+    "bundle": {
+      "bytes": 3525,
+      "path": "/home/qq/hepta-2817368e-ordinary255-r1/BINDING.json",
+      "sha256": "3d16b4338ef46351c399d8e261f5e80344d28d013b6559e3ff39867235f5d25c"
+    },
+    "completion": {
+      "bytes": 12025,
+      "path": "/home/qq/hepta-2817368e-calculator249-recovery-completion-v1/COMPLETION.json",
+      "sha256": "57faa7567254f8e443cdefe5cb4a284d97f2890c213a3e4d0a3d380353d95723"
+    },
+    "installation": {
+      "bytes": 2267,
+      "path": "/home/qq/hepta-2817368e-maintenance-install255-v1/RESULT.json",
+      "sha256": "a17a621c5c2aeb63fe488001154024b7dd971a09e531b8f63bc6f6ac54ab3f3e"
+    },
+    "installed_observation": {
+      "bytes": 375,
+      "path": "/home/qq/hepta-2817368e-maintenance-install255-v1/INSTALLED-CURRENT.json",
+      "sha256": "dc53e1b920ac8e1bb59390e97b39d04a1b599da3564f091ee4b347508fe1d01e"
+    }
+  },
+  "installed_product_version": 255,
+  "model_executions": 0,
+  "model_import_performed_by_publisher": false,
+  "notes_unique_code": "2817368e0009",
+  "old_notes_replayed": false,
+  "ordinary_fresh_admission_unchanged": true,
+  "passed": true,
+  "phone_operations": 0,
+  "plans": [
+    {
+      "bytes": 4802,
+      "path": "/home/qq/hepta-2817368e-business255-r1/NOTALLY-PLAN.json",
+      "sha256": "c2757aee714d489870532a6946722af24b6c0077094895323f49d2a5f9d9c93d"
+    },
+    {
+      "bytes": 4001,
+      "path": "/home/qq/hepta-2817368e-business255-r1/CALCULATOR-PLAN.json",
+      "sha256": "f42cff84a061e7feb9b4d990f2069931386d05a966dfeecdaebc274a741f0123"
+    },
+    {
+      "bytes": 3365,
+      "path": "/home/qq/hepta-2817368e-business255-r1/CTRIP-PLAN.json",
+      "sha256": "6e7bcf8388db907633d4bd3fa0d3a3dd70355646da493e1dca192128bede58c0"
+    },
+    {
+      "bytes": 3197,
+      "path": "/home/qq/hepta-2817368e-business255-r1/SHOPPING-PLAN.json",
+      "sha256": "0319e2b0bb38a09894004872731c34b8b3a956c4c2f7e220db2ee8e5fee279dd"
+    }
+  ],
+  "previous_business_failures_preserved": true,
+  "previous_publication": {
+    "bytes": 55168,
+    "path": "/home/qq/hepta-2817368e-business254-r1/RESULT.json",
+    "sha256": "722b135a22d26133c82a5fdd714e17d7503e6e3ce3006c8fd24d906dbae69cf6"
+  },
+  "publisher": {
+    "bytes": 13332,
+    "path": "/home/qq/hepta-2817368e-business255-preparation-r1/publish255.py",
+    "sha256": "3e966b86143cde31f429cb2bc014af3cdda9a5643cbce66b4693451a8dc2b412"
+  },
+  "recovery_after255_install_claimed": false,
+  "schema": "hepta255.business-publication.v1",
+  "smoke_index": {
+    "bytes": 27616,
+    "path": "/home/qq/hepta-2817368e-business255-r1/SMOKE-INDEX.json",
+    "sha256": "455ee6aabacc28a453d5c397cc08398cad5635d14b2461ba3621db3bf1b6a32a"
+  },
+  "source_changes": [
+    {
+      "approved_input": {
+        "bytes": 17038,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/active_owned_scope228.py",
+        "sha256": "a48bbc9fb20605dd5b4645028b602434252f1d8791c56519eb7903a8cb735701"
+      },
+      "current": {
+        "bytes": 17038,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/active_owned_scope228.py",
+        "sha256": "a48bbc9fb20605dd5b4645028b602434252f1d8791c56519eb7903a8cb735701"
+      },
+      "only_version_parameters": true,
+      "output_name": "active_owned_scope228.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 7173,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/business254.py",
+        "sha256": "b831024fb6bf2a22a10ccf686d63cd98c262feadc1318bd01717e6330149ee00"
+      },
+      "current": {
+        "bytes": 7173,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/business255.py",
+        "sha256": "601fd62bb9eb376ea1f96906a0afa847c9f2a369ea64b38330316f2f361663fe"
+      },
+      "only_version_parameters": true,
+      "output_name": "business255.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 14182,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/business254_binding.py",
+        "sha256": "0e5c9585a01680d60a56f33dbbfa09e25aeda42b77d33d286b158f63d09e5a6b"
+      },
+      "current": {
+        "bytes": 15251,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/business255_binding.py",
+        "sha256": "d72b4cc6b2cfa997177011d6c15c20d441440d108ce6d3b4dca03b02e93315f3"
+      },
+      "only_version_parameters": false,
+      "output_name": "business255_binding.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 4307,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/business254_entry.py",
+        "sha256": "2c18f920627c399e58d234ddd70d65ec00a9198b5d5c5ddbe54f6c68ac1a74d5"
+      },
+      "current": {
+        "bytes": 4307,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/business255_entry.py",
+        "sha256": "f2494df8b00964a5a2310738f4832a99f7747d6d49d4b61fee39c8098ad25f43"
+      },
+      "only_version_parameters": true,
+      "output_name": "business255_entry.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 4400,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/business_cases228.py",
+        "sha256": "8aef92622d0d6bf284aa5e1d09be43579c2ca5948576e0671e06c4cebf119c06"
+      },
+      "current": {
+        "bytes": 4400,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/business_cases228.py",
+        "sha256": "8aef92622d0d6bf284aa5e1d09be43579c2ca5948576e0671e06c4cebf119c06"
+      },
+      "only_version_parameters": true,
+      "output_name": "business_cases228.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 73348,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/business_evidence228.py",
+        "sha256": "e61b2af4610c4323cddb759743a81ba258b12455f8c2d5882acbbe2f5411bd90"
+      },
+      "current": {
+        "bytes": 73348,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/business_evidence228.py",
+        "sha256": "e61b2af4610c4323cddb759743a81ba258b12455f8c2d5882acbbe2f5411bd90"
+      },
+      "only_version_parameters": true,
+      "output_name": "business_evidence228.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 20418,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/calculator228_contract.py",
+        "sha256": "5d609f08d516a015f36dd804d17c11881167670f988656a779ae789eb0ffc18d"
+      },
+      "current": {
+        "bytes": 20418,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/calculator228_contract.py",
+        "sha256": "6f916c6c217d5ca97ae78fdb96c63ee8302940d8baaa6fe87a77c7ec7f563eb3"
+      },
+      "only_version_parameters": true,
+      "output_name": "calculator228_contract.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 16831,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/controller254_contract.py",
+        "sha256": "c0dbcd740682ce19cab9175043fec195108818c92ef9ff54067da5b1f1e6af95"
+      },
+      "current": {
+        "bytes": 16831,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/controller255_contract.py",
+        "sha256": "e85b5e69a3b659e6ef6ba359f1be5270fcb857802ed5f2ca3de293fedfbe31ab"
+      },
+      "only_version_parameters": false,
+      "output_name": "controller255_contract.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 4335,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/ctrip254_consumer.py",
+        "sha256": "b1b3244933e803c6186b95e699253005e4509ba417be41282d52ac86ad1cafad"
+      },
+      "current": {
+        "bytes": 4335,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/ctrip255_consumer.py",
+        "sha256": "7f11769217714b6823a9a384b96c25981aaa3b8df7822d35ca3eae68d6bae308"
+      },
+      "only_version_parameters": true,
+      "output_name": "ctrip255_consumer.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 31569,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/ctrip_general228_contract.py",
+        "sha256": "81cb4e5426e2e7f061e8e56a26efd202aed30f156c8b4f893fdb9fbd1386ac00"
+      },
+      "current": {
+        "bytes": 31569,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/ctrip_general228_contract.py",
+        "sha256": "81cb4e5426e2e7f061e8e56a26efd202aed30f156c8b4f893fdb9fbd1386ac00"
+      },
+      "only_version_parameters": true,
+      "output_name": "ctrip_general228_contract.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 70683,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/general_monitor254.py",
+        "sha256": "3ddabffb75444bb424561f095e949fa586ae1cecb46e2ee327b88a0e9e16605a"
+      },
+      "current": {
+        "bytes": 70683,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/general_monitor255.py",
+        "sha256": "90c3163302c6a7be054f668b5accf017ede5c927f34f83fc35eebd454d9b5df5"
+      },
+      "only_version_parameters": true,
+      "output_name": "general_monitor255.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 22339,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/generic_contract216.py",
+        "sha256": "1b88c1f0701e84e055df998f872582e7ba11ce9798162c15b2087e6c8462662d"
+      },
+      "current": {
+        "bytes": 22339,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/generic_contract216.py",
+        "sha256": "1b88c1f0701e84e055df998f872582e7ba11ce9798162c15b2087e6c8462662d"
+      },
+      "only_version_parameters": true,
+      "output_name": "generic_contract216.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 25110,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/lfm3_evidence251.py",
+        "sha256": "c9eab1af0f3b66942ef5ff188b42d9e7bc48bfb4d21ffbfac0a5ebf9bb551630"
+      },
+      "current": {
+        "bytes": 25110,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/lfm3_evidence251.py",
+        "sha256": "c9eab1af0f3b66942ef5ff188b42d9e7bc48bfb4d21ffbfac0a5ebf9bb551630"
+      },
+      "only_version_parameters": true,
+      "output_name": "lfm3_evidence251.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 64201,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/mobi047_evidence248.py",
+        "sha256": "f8f1a07feebe5f7388c8c836b34932d7d60347c0d3eee7fb618788b2f62b6ca3"
+      },
+      "current": {
+        "bytes": 64201,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/mobi047_evidence248.py",
+        "sha256": "f8f1a07feebe5f7388c8c836b34932d7d60347c0d3eee7fb618788b2f62b6ca3"
+      },
+      "only_version_parameters": true,
+      "output_name": "mobi047_evidence248.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 23546,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/monitor_scope228.py",
+        "sha256": "6787dabaf694bca3d9905e9e0209107f373318ba809cfb4af6ad73eb130a4302"
+      },
+      "current": {
+        "bytes": 23546,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/monitor_scope228.py",
+        "sha256": "6787dabaf694bca3d9905e9e0209107f373318ba809cfb4af6ad73eb130a4302"
+      },
+      "only_version_parameters": true,
+      "output_name": "monitor_scope228.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 29080,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/notally_confirmation228.py",
+        "sha256": "2eb273f7c16d6fd278e767fe7a43b40e837037eecabe1a83d6a7ee2f2f00a327"
+      },
+      "current": {
+        "bytes": 29080,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/notally_confirmation228.py",
+        "sha256": "2eb273f7c16d6fd278e767fe7a43b40e837037eecabe1a83d6a7ee2f2f00a327"
+      },
+      "only_version_parameters": true,
+      "output_name": "notally_confirmation228.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 36778,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/notally_notes228_contract.py",
+        "sha256": "16d0aef7f9f393cbe1b6c1ad116399bcf26fb155fa34a3bbef1267500b712ebf"
+      },
+      "current": {
+        "bytes": 36778,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/notally_notes228_contract.py",
+        "sha256": "8fd0ef544101309d55e2eab9900d90f0ed3b1b0735b14a9fa4a61cf79068a7d0"
+      },
+      "only_version_parameters": true,
+      "output_name": "notally_notes228_contract.py"
+    },
+    {
+      "approved_input": {
+        "bytes": 25434,
+        "path": "/home/qq/hepta-2817368e-business255-preparation-r1/approved-source/routing228.py",
+        "sha256": "b26ae03e9bd37636b2379549795bdf27566dba2ace70a8aaad6012b9382e219f"
+      },
+      "current": {
+        "bytes": 25434,
+        "path": "/home/qq/hepta-2817368e-business255-r1/source/routing228.py",
+        "sha256": "b965531e709fab9d610dd03fe3c3a09f2eb58590b93017c776765cdd09392fc0"
+      },
+      "only_version_parameters": true,
+      "output_name": "routing228.py"
+    }
+  ],
+  "source_manifest": {
+    "bytes": 2649,
+    "path": "/home/qq/hepta-2817368e-business255-r1/SOURCE-MANIFEST.json",
+    "sha256": "bcfa8f5bc952c3280c92a27a5bdbbf816f43c708724e270e5643a029727a6e35"
+  },
+  "wrapper_load_bound_plan_checks": [
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 4802,
+        "path": "/home/qq/hepta-2817368e-business255-r1/NOTALLY-PLAN.json",
+        "sha256": "c2757aee714d489870532a6946722af24b6c0077094895323f49d2a5f9d9c93d"
+      },
+      "wrapper": {
+        "bytes": 32194,
+        "path": "/home/qq/hepta-2817368e-business255-r1/notally255_batch.py",
+        "sha256": "160c961eb82f9bc1aea67328d22f16e1a41eab32affe2859255f5fee0e125372"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 4001,
+        "path": "/home/qq/hepta-2817368e-business255-r1/CALCULATOR-PLAN.json",
+        "sha256": "f42cff84a061e7feb9b4d990f2069931386d05a966dfeecdaebc274a741f0123"
+      },
+      "wrapper": {
+        "bytes": 31197,
+        "path": "/home/qq/hepta-2817368e-business255-r1/calculator255_batch.py",
+        "sha256": "b21994f962a3a46a249a1a39d6601190fc81012cb476ec2391606a9abca8b886"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3365,
+        "path": "/home/qq/hepta-2817368e-business255-r1/CTRIP-PLAN.json",
+        "sha256": "6e7bcf8388db907633d4bd3fa0d3a3dd70355646da493e1dca192128bede58c0"
+      },
+      "wrapper": {
+        "bytes": 31070,
+        "path": "/home/qq/hepta-2817368e-business255-r1/ctrip255_batch.py",
+        "sha256": "811d06be811bddb6c5397f8c7f3904327dc6cf2c6440bb415a91389aef8952dc"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3197,
+        "path": "/home/qq/hepta-2817368e-business255-r1/SHOPPING-PLAN.json",
+        "sha256": "0319e2b0bb38a09894004872731c34b8b3a956c4c2f7e220db2ee8e5fee279dd"
+      },
+      "wrapper": {
+        "bytes": 31065,
+        "path": "/home/qq/hepta-2817368e-business255-r1/shopping255_batch.py",
+        "sha256": "f344962c376ae09427b0d072115ff1364b853c63c04b1f8a3c68c3086d40daf6"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3528,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/01-com.android.contacts.json",
+        "sha256": "62b46ae75393b12990773a53831d2ef77a6baf4ac539d48f44df45a4861e2b5d"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3524,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/02-com.android.dialer.json",
+        "sha256": "38ed73e1b4365c839a476bd6f0647b5f8c656f7e2e44748bfed0578702856fd8"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3530,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/03-com.android.messaging.json",
+        "sha256": "741cb674d3c578944688137426b1a879a641f9e80579ffce9611fd4b6e89935e"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3524,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/04-com.baidu.BaiduMap.json",
+        "sha256": "c45f259848416b2abdf85cf5ed287199c65096dafaa1dc0f007c0e7bd1c06412"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3526,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/05-com.baidu.searchbox.json",
+        "sha256": "fcab4dc832c08c179955fc95f9a8e801aceb45951476a12435ca074439e9758f"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3518,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/06-com.dragon.read.json",
+        "sha256": "9f4bc6562daf70b7f6f6577cf01f0ed2356b80f1478a4045db8f717554da3cbb"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3542,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/07-com.icoolme.android.weather.json",
+        "sha256": "902f1538b143401d713449c0dff4a3ec161f7e6982afc24a6b59f141727f362d"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3530,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/08-com.jingdong.app.mall.json",
+        "sha256": "78be5a7333d60245e86f410050424e5165a78075be9c1a0fde2c722ded363651"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3526,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/09-com.lenovo.club.app.json",
+        "sha256": "a6978e05e77415e1b55f616efc7627dac7c5f2fe54a6ce2980d73f8ce807f95d"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3536,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/10-com.lenovo.leos.appstore.json",
+        "sha256": "1e6f14494fffdcb3b0d35aeaa44154088b9f5925a9fdd591fe032f3c8ded6071"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3542,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/11-com.lenovo.lfh.smartscanner.json",
+        "sha256": "f80c2e3c9e6dc7f702a8d84775f3916efa2b652ccf59d94247fdde7d386256e6"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3524,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/12-com.lenovo.octopus.json",
+        "sha256": "1712f2bdf5864066cdbc4829fb3097aa5f32af45ebf24dfb8e9803a0f0374f48"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3516,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/13-com.lenovo.xbb.json",
+        "sha256": "80627981aea712cd5af950ff295baa946c4d5ac52cb64463cbf3b56c5bc93cbd"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3542,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/14-com.lenovoimage.MotoZXPrint.json",
+        "sha256": "f7a74a6c8d7b53019ab57cbdd021558d2e9b88d889ff8a931b4cb5b551f346df"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3546,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/15-com.moto.redteamobile.roaming.json",
+        "sha256": "aaa8fddece8e213e14bc8a35626fc83533e76322fea0ccce774af863488569b5"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3540,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/16-com.motorola.aitranslation.json",
+        "sha256": "a012a2a3590024c1ad07f1c09bea1da9dac0240bd47f0dd3854c579fbea28a15"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3540,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/17-com.motorola.audiorecorder.json",
+        "sha256": "50844accd2c1e663b88df0bdc80709fb01d62174559c744a1488955e6c17dec7"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3544,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/18-com.motorola.callassistantui.json",
+        "sha256": "60d3f2a6367b450e30383b397df791f00bd879c92bec4c3597cefba8f6d6c64a"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3528,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/19-com.motorola.camera5.json",
+        "sha256": "f5cb91b2974d7815c98ce27a3fc3a681ef2119fa4b08c2e413d71b6e9d8733c1"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3540,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/20-com.motorola.cn.calculator.json",
+        "sha256": "811f4a36d92f8aa10c1b875f13aee0ed513b53560e220ac7728e22d7a2f499c3"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3536,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/21-com.motorola.cn.calendar.json",
+        "sha256": "7805a3d27b54f3fccab57a8222f34cb02c47701a8fb5eaa85bdc038927c369ae"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3534,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/22-com.motorola.cn.compass.json",
+        "sha256": "52b6ad4fe8b3befd7cf8e7b052d99c91d1de68d356b500d1fce7fa2308981780"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3538,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/23-com.motorola.cn.deskclock.json",
+        "sha256": "c8826cfbfb5c7ce9e3f95f04733ae191a16170187e5970434294c6c69d1fd464"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3536,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/24-com.motorola.cn.dicegame.json",
+        "sha256": "01232cefd2a4a9ccb3d5f77eccdc729ab81e858843b50fe13dc4731ba1f9bdcd"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3534,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/25-com.motorola.cn.gallery.json",
+        "sha256": "385242c52b0a9936df814592753afb75abfad2e54936950bc5e2aabc378e798c"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3536,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/26-com.motorola.cn.lrhealth.json",
+        "sha256": "1eb15bfe9e50d95a18351fc873e3e6965d926ff67b3e3fcf511b06410eea5ff3"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3532,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/27-com.motorola.cn.wallet.json",
+        "sha256": "f75fb5380e55560fd0173d6132a36e13ae79ff16c65bff9fb99544ae5459ea5d"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3538,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/28-com.motorola.createwithai.json",
+        "sha256": "e935e4e8c337b1d383c592c1821f6636ac10d035ec3c688c6a8bea584ed87244"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3538,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/29-com.motorola.deviceshield.json",
+        "sha256": "64dc2a92a339931348fde0c1543cc03f05e6989c23046c4776135a7e49e6e3d6"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3540,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/30-com.motorola.dolby.dolbyui.json",
+        "sha256": "95377d6aca14c4d9d7c055431174a063be8ebeae06028d6843d0eae9d60b8c0a"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3528,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/31-com.motorola.gamehub.json",
+        "sha256": "29f0a94af4451c86bdc88eb00cda175382538ea69068573ae265363470a3ce31"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3540,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/32-com.motorola.mobiledesktop.json",
+        "sha256": "0880d5651f8cbc9108f0ce8dae0bf1fb3bc71a00d15e22f79fffc6d7d79918a8"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3530,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/33-com.motorola.musicbox.json",
+        "sha256": "2baca8d9e9eed0a865f1813b4ddcd8f324da81e7c5552a862b4e663058aae8b0"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3534,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/34-com.motorola.myfavorite.json",
+        "sha256": "2fc51e994f6764c19df75dca8767c1669c8085aa2375a91b97234e5a9e3b3ea8"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3522,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/35-com.motorola.play.json",
+        "sha256": "d64b4f9c1f15205ab04b79df053a0cdc153550e9d806011909c2eaec49cbf2ec"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3526,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/36-com.motorola.stylus.json",
+        "sha256": "9a6bc0edada8e1c8b683de84f045fb7a46399ead6add4587429b696489922630"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3520,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/37-com.mt.mtxx.mtxx.json",
+        "sha256": "8ccb45fe073068300178903c4afb6402c1709334658956fe102dc2a144b25e8d"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3532,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/38-com.netease.cloudmusic.json",
+        "sha256": "d96f748e99e00afd2853087e6bcf1d996864822ef54db67cda0408309d75f09f"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3528,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/39-com.philkes.notallyx.json",
+        "sha256": "dad7fa8789761147699d091ab026ecd0385b390934433308cba2cfc908703138"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3516,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/40-com.qiyi.video.json",
+        "sha256": "57ef416f8f615e5b63868bdbd4bfd0ed495d43c36e4c26c300364036999593c3"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3516,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/41-com.sina.weibo.json",
+        "sha256": "19d2de3458f6a0c07ec4209bac05d202124f4c0db7c531d5f281ed2898b1fdeb"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3524,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/42-com.smile.gifmaker.json",
+        "sha256": "ddeba5dfd8321d80468a038591f5767292205fa90c0772d60a4c4bd50559580b"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3542,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/43-com.ss.android.article.news.json",
+        "sha256": "70912145bd55482c9cbe3b1ab637561d46f470f02163ce27b7f15041144b59c9"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3526,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/44-com.ss.android.lark.json",
+        "sha256": "382b61ab2b1f31df80f81c2fe04dd80c45ca484ad0a4b8afa5162e83e401321e"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3536,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/45-com.ss.android.ugc.aweme.json",
+        "sha256": "bc6d588cfb8fd0fb90fb75a8311dd8d55d48fd877bd42902b08b63039ba92a0c"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3516,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/46-com.tencent.mm.json",
+        "sha256": "1ab28127e510111c60a84ffab96cbda3a7824c87c0a06e15c46e93c3598e9fb7"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3526,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/47-com.tencent.qqmusic.json",
+        "sha256": "408d07306b1c5d0107dd06df1b62cb2d689deddb55e7ee41f2c114097a8e1606"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3518,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/48-com.xiaomi.shop.json",
+        "sha256": "1a4e0ee8d173c6bd4586f39648beb441dd92b242dcc2ad0c3151acf85e6cbc71"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3516,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/49-com.xingin.xhs.json",
+        "sha256": "026f3311d20fbdfc90927fa797511063a1e241579f2615c13735b7314dbf8bb5"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3518,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/50-com.youku.phone.json",
+        "sha256": "4c04de7242d60c3caab3d21b8f185a4676117cd43b1b495b9ca0b417171553ac"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3518,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/51-com.zui.browser.json",
+        "sha256": "3742594126ebd5666fa49b7f7af57667a62aab229ac5cefbf85367149de8a351"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3526,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/52-com.zui.filemanager.json",
+        "sha256": "1d2c20d909ebf21659481884c2975c17d0f69dd0ccdb4d19ce3a5c3f91b29b18"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3524,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/53-ctrip.android.view.json",
+        "sha256": "869ce4d75faf76f0f9a4929ac591c3c34882e26d2729a76be03c0b3043650af4"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    },
+    {
+      "entry": "load_bound_plan",
+      "model_executions": 0,
+      "passed": true,
+      "phone_operations": 0,
+      "plan": {
+        "bytes": 3518,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke-plans/54-tv.danmaku.bili.json",
+        "sha256": "726bddcdf6416efe838360af12c2ada5ec7b4a8466a500a97fa7aba2cd111b84"
+      },
+      "wrapper": {
+        "bytes": 32401,
+        "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+        "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+      }
+    }
+  ],
+  "wrappers": [
+    {
+      "bytes": 32194,
+      "path": "/home/qq/hepta-2817368e-business255-r1/notally255_batch.py",
+      "sha256": "160c961eb82f9bc1aea67328d22f16e1a41eab32affe2859255f5fee0e125372"
+    },
+    {
+      "bytes": 31197,
+      "path": "/home/qq/hepta-2817368e-business255-r1/calculator255_batch.py",
+      "sha256": "b21994f962a3a46a249a1a39d6601190fc81012cb476ec2391606a9abca8b886"
+    },
+    {
+      "bytes": 31070,
+      "path": "/home/qq/hepta-2817368e-business255-r1/ctrip255_batch.py",
+      "sha256": "811d06be811bddb6c5397f8c7f3904327dc6cf2c6440bb415a91389aef8952dc"
+    },
+    {
+      "bytes": 31065,
+      "path": "/home/qq/hepta-2817368e-business255-r1/shopping255_batch.py",
+      "sha256": "f344962c376ae09427b0d072115ff1364b853c63c04b1f8a3c68c3086d40daf6"
+    },
+    {
+      "bytes": 32401,
+      "path": "/home/qq/hepta-2817368e-business255-r1/smoke255_batch.py",
+      "sha256": "3f901537439eafa5ceef78cab69521d83c0b184f3ad40d63ebc239a1700bf928"
+    }
+  ]
+}

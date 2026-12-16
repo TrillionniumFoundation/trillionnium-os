@@ -1,0 +1,9 @@
+# Native context-budget failure diagnosis
+
+This host-only suite exercises a diagnostic for a task-owned request that exits with code 70 after the native fixed-context budget rejects the prompt, before generation begins. It preserves the caller cancellation fact separately from internal failure cleanup.
+
+The production helper binds the specific request, task, worker generation, PID and sequence, original prompt/system/grammar hashes, pinned runtime/model/compute configuration, and the rejected native arithmetic. It does not admit a prompt, retry inference, alter context capacity or reserve, qualify SDK cleanup, authorize an action, or change business completion. The rejected request has no published input-ID proof, so the audit explicitly records that no independent tokenization or input-ID verification was performed.
+
+The new tests cover mismatched identities and inputs, invalid budget arithmetic/types, accepted or unbound receipts, prior generation, timeout/signal/forced exits, caller cancellation, and the exact production failure-classification block. All 265 production Java files are compiled. The real production RuntimeGeneration type is used by the extracted RunHandle fixture; no replacement Android or runtime class is introduced. The pre-existing SDK-exception lifecycle suite and token-budget projection suite are also executed with their preserved fixtures and pinned dependencies. Original successful-request, SDK-failure and cancellation predicates are checked byte-for-byte against the frozen version 132 source.
+
+An optional private archive replay reads the original failed request and app receipt plus the original prompt/system/grammar. Archived exit/accounting facts replace live ownership in that host replay; it does not claim a fresh Android read, a newly observed process exit, model execution or a phone operation. No private phone logs are bundled with these tests.
