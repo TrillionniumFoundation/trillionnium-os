@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.native-search204.actual202-fixtures.v1",
+  "files": [
+    {
+      "original": "/home/qq/hepta-4b4b-sico202-comparison/task-originals/199a76712817465ea44f4e768637e965-r1/exact-task-originals/files/control-tasks/199a76712817465ea44f4e768637e965/956628024df443558b204b99f1099e40-native-search-planning.json",
+      "copy": "/home/qq/hepta-4b4b-release204/source/tests/native-search-prepared-file204/fixtures/956628024df443558b204b99f1099e40-native-search-planning.json",
+      "bytes": 122534,
+      "sha256": "81028f3486462f2c73295b487e49eefb39497a0269b9b998ee606d0d60adae45"
+    },
+    {
+      "original": "/home/qq/hepta-4b4b-sico202-comparison/task-originals/199a76712817465ea44f4e768637e965-r1/exact-task-originals/files/control-tasks/199a76712817465ea44f4e768637e965/956628024df443558b204b99f1099e40-native-search-planning-publication-replacement-1.json",
+      "copy": "/home/qq/hepta-4b4b-release204/source/tests/native-search-prepared-file204/fixtures/956628024df443558b204b99f1099e40-native-search-planning-publication-replacement-1.json",
+      "bytes": 122289,
+      "sha256": "f5d3df68b27371e326f0b5209e8d8df50bc175affcd9e30dca0216b451816e2d"
+    },
+    {
+      "original": "/home/qq/hepta-4b4b-sico202-comparison/task-originals/199a76712817465ea44f4e768637e965-r1/exact-task-originals/files/control-tasks/199a76712817465ea44f4e768637e965/956628024df443558b204b99f1099e40-failed-native-search-planning.json",
+      "copy": "/home/qq/hepta-4b4b-release204/source/tests/native-search-prepared-file204/fixtures/956628024df443558b204b99f1099e40-failed-native-search-planning.json",
+      "bytes": 136365,
+      "sha256": "80e571611ccfb52c0fca05c3b492b9af240229693f679ab4e4772f4f2b6be00b"
+    }
+  ],
+  "summary": [
+    {
+      "name": "956628024df443558b204b99f1099e40-native-search-planning.json",
+      "keys": [
+        "schema",
+        "capture_kind",
+        "observation_id",
+        "package",
+        "binding",
+        "timing",
+        "first",
+        "second",
+        "role",
+        "source_context",
+        "full_tree_equal",
+        "planning_only",
+        "screenshot_observed",
+        "screenshot_sha256",
+        "generic_action_authority",
+        "completion_authority"
+      ],
+      "timing": {
+        "request_started_elapsed_ms": 2423558158,
+        "request_deadline_elapsed_ms": 2423588158,
+        "first_read_started_elapsed_ms": 2423568908,
+        "first_read_completed_elapsed_ms": 2423569970,
+        "first_census_captured_elapsed_ms": 2423569953,
+        "second_read_started_elapsed_ms": 2423570154,
+        "second_read_completed_elapsed_ms": 2423571084,
+        "second_census_captured_elapsed_ms": 2423571067,
+        "sealed_elapsed_ms": 2423571091
+      },
+      "source_context_keys": [
+        "first_window_facts",
+        "second_window_facts",
+        "first_before",
+        "first_after",
+        "second_before",
+        "second_after",
+        "sealed",
+        "event_neutrality_claimed"
+      ]
+    },
+    {
+      "name": "956628024df443558b204b99f1099e40-native-search-planning-publication-replacement-1.json",
+      "keys": [
+        "schema",
+        "capture_kind",
+        "observation_id",
+        "package",
+        "binding",
+        "timing",
+        "first",
+        "second",
+        "role",
+        "source_context",
+        "full_tree_equal",
+        "planning_only",
+        "screenshot_observed",
+        "screenshot_sha256",
+        "generic_action_authority",
+        "completion_authority"
+      ],
+      "timing": {
+        "request_started_elapsed_ms": 2423558158,
+        "request_deadline_elapsed_ms": 2423588158,
+        "first_read_started_elapsed_ms": 2423577295,
+        "first_read_completed_elapsed_ms": 2423578340,
+        "first_census_captured_elapsed_ms": 2423578323,
+        "second_read_started_elapsed_ms": 2423578524,
+        "second_read_completed_elapsed_ms": 2423579395,
+        "second_census_captured_elapsed_ms": 2423579378,
+        "sealed_elapsed_ms": 2423579402
+      },
+      "source_context_keys": [
+        "first_window_facts",
+        "second_window_facts",
+        "first_before",
+        "first_after",
+        "second_before",
+        "second_after",
+        "sealed",
+        "event_neutrality_claimed"
+      ]
+    },
+    {
+      "name": "956628024df443558b204b99f1099e40-failed-native-search-planning.json",
+      "keys": [
+        "schema",
+        "task_id",
+        "request_id",
+        "session_binding",
+        "request_started_elapsed_ms",
+        "request_deadline_elapsed_ms",
+        "sampling_deadline_elapsed_ms",
+        "publication_producer_diagnostics",
+        "failed_elapsed_ms",
+        "failure_phase",
+        "diagnostic_writer_kind",
+        "read_worker_drained_before_write",
+        "diagnostic_successor_pending_at_write",
+        "failure_reason",
+        "last_sample_rejection",
+        "failure_watermark",
+        "graph_read_diagnostics",
+        "complete_pair_available",
+        "pair_omitted_for_budget",
+        "last_complete_pair",
+        "diagnostic_only",
+        "planning_published",
+        "image_modal_read_candidate",
+        "new_samples_taken_for_diagnostic",
+        "action_permission"
+      ],
+      "timing": null,
+      "source_context_keys": []
+    }
+  ],
+  "original_failure_unchanged": true,
+  "phone_operations": 0
+}

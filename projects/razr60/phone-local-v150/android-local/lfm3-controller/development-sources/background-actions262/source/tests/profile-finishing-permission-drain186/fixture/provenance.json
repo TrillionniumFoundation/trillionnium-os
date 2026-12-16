@@ -1,0 +1,10 @@
+{
+  "schema": "hepta.ctrip185-finishing-row-fixture.v1",
+  "source_path": "/home/qq/hepta-razr-803165-20261210/phone185-ctrip-r1/broker-originals/broker.bin",
+  "source_sha256": "a0b367184e1954b1fab274be7af54717470aa7baecf703c9ef50772bc07db9b4",
+  "rejected_raw_sha256": "eb28be9433ca4581b7aa39d71fa853647200eafa2b12fc819ca7c3d87345613c",
+  "owned_row_sha256": "b48178f4a005c8ad1746ea961be4d20c23af3728536b79daceb630299a68ea99",
+  "fixture_row_modified": false,
+  "test_runtime_transform": "Only Recent ordinal #0 becomes #3 in authored complete host census; actual owned row fields/Activities retained",
+  "serialized_evidence_is_authority": false
+}

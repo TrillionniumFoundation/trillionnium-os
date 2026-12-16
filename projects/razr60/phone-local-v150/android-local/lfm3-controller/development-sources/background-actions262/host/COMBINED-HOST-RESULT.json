@@ -1,0 +1,403 @@
+{
+  "actual_android_private_file_kernel_guards_proven": false,
+  "android_os_boundary_is_synthetic": true,
+  "android_os_shims": [
+    "android/os/Process.class",
+    "android/system/ErrnoException.class",
+    "android/system/Os$Held.class",
+    "android/system/Os.class",
+    "android/system/OsConstants.class",
+    "android/system/StructStat.class"
+  ],
+  "business_success": false,
+  "case_counts": {
+    "catalogue-decode-baseline": null,
+    "catalogue-decode-candidate": null,
+    "general-routing": 12,
+    "legacy-tools-baseline": null,
+    "legacy-tools-candidate": null,
+    "preparation-records": 32,
+    "profiles-baseline": null,
+    "profiles-candidate": null,
+    "qwen4-contract": 8,
+    "qwen4-profile-ui": 22,
+    "qwen4-tools-sidecars": 40
+  },
+  "closure": {
+    "bytes": 320883,
+    "path": "/home/qq/hepta-71b9-production262-r1/CLOSURE.json",
+    "sha256": "3c17a7b6ef90c63527d3c126a9255d9b43f3daf348693d2d181f81f0d097454f"
+  },
+  "compatibility": {
+    "catalogue-decode": {
+      "identical": true,
+      "sha256": "c2a64dd40c1ba4c6292622551f76bd026632b79e675f561fce5b079eb083904b"
+    },
+    "legacy-tools": {
+      "identical": true,
+      "sha256": "7e6c64a9b23a3daffa8f9df2209a49935e0835021bfe1dcb79a276adde7c112f"
+    },
+    "profiles": {
+      "identical": true,
+      "sha256": "34dcc3243cee1c5e14f9e8d6f61178cfcad6d2c1383564ef63ee7ced1d8cd2c2"
+    }
+  },
+  "elapsed_seconds": 4.5801841439679265,
+  "fixture_class_count": 31,
+  "host_sources": [
+    {
+      "bytes": 4441,
+      "relative_path": "source/qwen4/LegacyToolsSnapshot258HostTest.java",
+      "sha256": "faaaf8cc892b9767543ea45f49d64846d69332986367e4ea92d9feaf943c607b"
+    },
+    {
+      "bytes": 24279,
+      "relative_path": "source/qwen4/Qwen4ToolsSidecar258HostTest.java",
+      "sha256": "93116608cc7e13f61fe8b8aa6ea7d62f3e3899a455bcdd50f5d7bc15e0eb8155"
+    },
+    {
+      "bytes": 295,
+      "relative_path": "source/qwen4/android/os/Process.java",
+      "sha256": "0f966c9446c84d37a812859d55e69b1c33ce52732c39d5275869e8fb8766fbd5"
+    },
+    {
+      "bytes": 220,
+      "relative_path": "source/qwen4/android/system/ErrnoException.java",
+      "sha256": "777b7f85cc4f244f656519ed44c31dc6c2b5ffb10ea36242b2ff3f380c7d4a62"
+    },
+    {
+      "bytes": 5576,
+      "relative_path": "source/qwen4/android/system/Os.java",
+      "sha256": "e62e60e48d881fe1e16ff320061408230633a6316e9e6f98d777c4eee2585c42"
+    },
+    {
+      "bytes": 431,
+      "relative_path": "source/qwen4/android/system/OsConstants.java",
+      "sha256": "53ac15dc1629e06d99b6e7bd8c47f4c6187a3ebcf23740b0714213a251fbe69e"
+    },
+    {
+      "bytes": 486,
+      "relative_path": "source/qwen4/android/system/StructStat.java",
+      "sha256": "c2a0b59651d4a6a297176590afe6361acca398abc4488ee6d6b5dc4e69929a77"
+    },
+    {
+      "bytes": 10923,
+      "relative_path": "source/qwen4/profile_ui/Mobi054MiniCpmCompatibility258HostTest.java",
+      "sha256": "6db7a7bccb993c9e1bb80b01cd35fc12584a4896e98712c7066d641fe11df571"
+    },
+    {
+      "bytes": 18789,
+      "relative_path": "source/qwen4/profile_ui/Mobi054Qwen4Contract258HostTest.java",
+      "sha256": "42d7fb1eca63a28c34042d6c112d906a2b4968a797d00c8d97eb17859db98c23"
+    },
+    {
+      "bytes": 7216,
+      "relative_path": "source/qwen4/profile_ui/ProfileCompatibilitySnapshot258HostTest.java",
+      "sha256": "aecee1e2364874b8b8ba15da5c4635c2351cb2d6fb0f62dbc6d92d363fdb038e"
+    },
+    {
+      "bytes": 19941,
+      "relative_path": "source/qwen4/profile_ui/Qwen4ProfileUi258HostTest.java",
+      "sha256": "8a6ce85d2045e7dc9b2b7d0710cc89bbc61bf34465aceae4715244610deea7df"
+    },
+    {
+      "bytes": 22538,
+      "relative_path": "source/qwen4/profile_ui/RuntimeGeneralRouting258HostTest.java",
+      "sha256": "a2aba8ac37c74de4346c1b236957a0d88543aa720dc52818eee14266455ad845"
+    },
+    {
+      "bytes": 3548,
+      "relative_path": "source/preparation/CatalogueDecodeSnapshot259.java",
+      "sha256": "5354fb6a03ae5396bb777564544c7d7b174f2871f789bb4dbde4c825b39ee814"
+    },
+    {
+      "bytes": 16958,
+      "relative_path": "source/preparation/Preparation259HostTest.java",
+      "sha256": "1525477dd748b8b27e407fb733d38ad580feb0b80f122725eb8e94d93726149c"
+    }
+  ],
+  "input_sha256": "3df497a9c7601bca1a44c5246afb7aba6e67e3cc0894c4d7d69cef7eb3e7160c",
+  "inputs": {
+    "baseline": {
+      "bytes": 5341229,
+      "path": "/home/qq/hepta-71b9-production262-r1/reference258/compiled-app.jar",
+      "sha256": "9d2d91522cf4cd75f97872d965796382b6a597aeec66d8d6ce5c67cd2b748871"
+    },
+    "build_result": {
+      "bytes": 99435,
+      "path": "/home/qq/hepta-71b9-production262-r1/build-r1/RESULT.json",
+      "sha256": "7122a6105ab6d1d98e5314d7d262f9ad952537f12e6d32aa0aa4ad9e1bd93192"
+    },
+    "product": {
+      "bytes": 5380343,
+      "path": "/home/qq/hepta-71b9-production262-r1/build-r1/compiled-app.jar",
+      "sha256": "e2d27dd62fc9877206ead34eb2c3c2bb430313acd169d78ee293b645f1d6fcaf"
+    }
+  },
+  "installed": false,
+  "minicpm_original_contract_checks": 78,
+  "model_executions": 0,
+  "native_architecture_execution_proven": false,
+  "native_kernel_execution_proven": false,
+  "network_namespace_isolated": true,
+  "passed": true,
+  "phone_operations": 0,
+  "production_classes_shadowed": 0,
+  "production_modified": false,
+  "schema": "hepta.product262.actual-host.v1",
+  "signed": false,
+  "steps": [
+    {
+      "elapsed_seconds": 1.887311290949583,
+      "exit_code": 0,
+      "label": "compile-fixtures",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/compile-fixtures.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/compile-fixtures.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "elapsed_seconds": 0.10460176784545183,
+      "exit_code": 0,
+      "label": "qwen4-profile-ui",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/qwen4-profile-ui.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2549,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/qwen4-profile-ui.stdout",
+        "sha256": "4d269f00ec9e2c7eeed2a1cdb7df6e4934c72d3dd8368b1f569ae3b41f7ed130"
+      }
+    },
+    {
+      "elapsed_seconds": 0.25885957200080156,
+      "exit_code": 0,
+      "label": "qwen4-contract",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/qwen4-contract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1655,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/qwen4-contract.stdout",
+        "sha256": "512a584f5b4a23f2cd949cd0c6e8d4d1de9e6e28742a487184f9e48379a98268"
+      }
+    },
+    {
+      "elapsed_seconds": 0.12811461463570595,
+      "exit_code": 0,
+      "label": "general-routing",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/general-routing.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3238,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/general-routing.stdout",
+        "sha256": "bf0fe00bb33a76c0cedcb615ba0d0800da0eb0684924c60b0174940521768ae1"
+      }
+    },
+    {
+      "elapsed_seconds": 0.08736229222267866,
+      "exit_code": 0,
+      "label": "minicpm-compatibility",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/minicpm-compatibility.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 148,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/minicpm-compatibility.stdout",
+        "sha256": "b59e8b816614157c9d9758cf352c0ba6cf4dcbcbcd0066be7630d6f4e7e9b1dd"
+      }
+    },
+    {
+      "elapsed_seconds": 0.9980751592665911,
+      "exit_code": 0,
+      "label": "qwen4-tools-sidecars",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/qwen4-tools-sidecars.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3000,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/qwen4-tools-sidecars.stdout",
+        "sha256": "78b8bcf1404fa1535d72b25bcc7f4c502e3717cffbe3539e0f3fd33df5ed0ede"
+      }
+    },
+    {
+      "elapsed_seconds": 0.20958936121314764,
+      "exit_code": 0,
+      "label": "preparation-records",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/preparation-records.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2959,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/preparation-records.stdout",
+        "sha256": "93301204afde1c6fb4baee1cf4a05fac886ad5d3afb5d741582a4be398ad547a"
+      }
+    },
+    {
+      "elapsed_seconds": 0.09672337118536234,
+      "exit_code": 0,
+      "label": "profiles-baseline",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/profiles-baseline.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 528,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/profiles-baseline.stdout",
+        "sha256": "468dc286b0b1ef6a4d55e6b6d3f3b67be38a5c61d850ee99ec5da0c83f87d328"
+      }
+    },
+    {
+      "elapsed_seconds": 0.0964245805516839,
+      "exit_code": 0,
+      "label": "profiles-candidate",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/profiles-candidate.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 524,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/profiles-candidate.stdout",
+        "sha256": "20bcd4526cf3c78b7142479292d8eb1e2c6ed429a87c452570450085b6b9ad0a"
+      }
+    },
+    {
+      "elapsed_seconds": 0.1876175357028842,
+      "exit_code": 0,
+      "label": "legacy-tools-baseline",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/legacy-tools-baseline.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1784,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/legacy-tools-baseline.stdout",
+        "sha256": "5f0a7b0e6043d45ac5f5f170f2363fa6f082456c1ad2475fdfb90f45e7ef39cb"
+      }
+    },
+    {
+      "elapsed_seconds": 0.19038277305662632,
+      "exit_code": 0,
+      "label": "legacy-tools-candidate",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/legacy-tools-candidate.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1780,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/legacy-tools-candidate.stdout",
+        "sha256": "4d552210a8718d9c877fc4c499689e6f44ae122a062deb6d357f21f3da444478"
+      }
+    },
+    {
+      "elapsed_seconds": 0.0942939231172204,
+      "exit_code": 0,
+      "label": "catalogue-decode-baseline",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/catalogue-decode-baseline.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1173,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/catalogue-decode-baseline.stdout",
+        "sha256": "157434947be56f957ce2adadd7b4ce2fd913f88e7d556e6f7bcdfe431a675675"
+      }
+    },
+    {
+      "elapsed_seconds": 0.04534506518393755,
+      "exit_code": 0,
+      "label": "catalogue-decode-candidate",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/catalogue-decode-candidate.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1169,
+        "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/catalogue-decode-candidate.stdout",
+        "sha256": "7bd7b42f202ba604484a9e05382fedbb25031c76600a83ff39147c84369ba557"
+      }
+    }
+  ],
+  "test_results": {
+    "catalogue-decode-baseline": {
+      "bytes": 1210,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/catalogue-decode-baseline.json",
+      "sha256": "d5fce204686200e7829d71cb557a8fba6aace8f29bee8e482630c0044b7bc80f"
+    },
+    "catalogue-decode-candidate": {
+      "bytes": 1206,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/catalogue-decode-candidate.json",
+      "sha256": "aca4f58f66f08dd7588c5668ed3bf66c1d79fd8721febb6176dc75fc5da5309e"
+    },
+    "general-routing": {
+      "bytes": 3461,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/general-routing.json",
+      "sha256": "33078bab7456e5935356ead97add405163c2dfa91472c3fbe9391b077d8a14db"
+    },
+    "legacy-tools-baseline": {
+      "bytes": 1825,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/legacy-tools-baseline.json",
+      "sha256": "f6cc3f3ec57c33e4efd016efd702a5fe4de110aaf427166fee516d794c202626"
+    },
+    "legacy-tools-candidate": {
+      "bytes": 1821,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/legacy-tools-candidate.json",
+      "sha256": "f4c11f235c62dfafcedbe2d1d9461aad2984e91d42d674beead6b208287698c4"
+    },
+    "preparation-records": {
+      "bytes": 3232,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/preparation-records.json",
+      "sha256": "4d9dbc9dc0fc989b7fe35634f939a4564d972af97bc7f3f27b9a438fa898865d"
+    },
+    "profiles-baseline": {
+      "bytes": 577,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/profiles-baseline.json",
+      "sha256": "07d5e4014c4a5b7634e60907bb594f102694c591f2d78b7ec30290db2e55e98f"
+    },
+    "profiles-candidate": {
+      "bytes": 573,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/profiles-candidate.json",
+      "sha256": "34160cec7ecaf0ff7f83455ce49070860525f504f672ef12eb94f4b18fb3de9c"
+    },
+    "qwen4-contract": {
+      "bytes": 1790,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/qwen4-contract.json",
+      "sha256": "c1f6e53646e5013d7de45d1b1638e3b069b5428904559bb99b61272a56be1a24"
+    },
+    "qwen4-profile-ui": {
+      "bytes": 2792,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/qwen4-profile-ui.json",
+      "sha256": "543f19f3b33fccb1eb63321b2958a0b4a1f7753ab0900e26fcc43638733f45f0"
+    },
+    "qwen4-tools-sidecars": {
+      "bytes": 3335,
+      "path": "/home/qq/hepta-71b9-combined262-host-r1/run-r1/qwen4-tools-sidecars.json",
+      "sha256": "6161c62361c48daf5b46fc5a7db48698043d099fab14d74de3a85348dc4d5014"
+    }
+  }
+}

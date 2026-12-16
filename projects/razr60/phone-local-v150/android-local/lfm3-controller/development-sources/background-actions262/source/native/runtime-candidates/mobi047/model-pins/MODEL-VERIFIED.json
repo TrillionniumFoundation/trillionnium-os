@@ -1,0 +1,284 @@
+{
+  "schema": "hepta.moe-model-verified.v1",
+  "repo": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon",
+  "revision": "f125f5a71552e70ccc2d5b0061f77f311bee70c5",
+  "manifest_sha256": "83ccf0b0234649a692371f8d54155350e2b27b13bd8d4bbfa4d98ddb917de454",
+  "plan_sha256": "51e3f5a548c7914b795233cc07b28ab2b32434a37e7415f58752282830e9a02f",
+  "total_bytes": 19315173512,
+  "file_count": 45,
+  "elapsed_seconds": 3086.0673739910126,
+  "files": [
+    {
+      "path": "dspark-MiniCPM-V-4_7-q8_0.gguf",
+      "size": 424573248,
+      "sha256": "2fe5bc2ab5c699ab9d4188df649436bfeaa5305d9a0275f180654efae41b3046",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/dspark-MiniCPM-V-4_7-q8_0.gguf"
+    },
+    {
+      "path": "experts-htp-tiled/conversion.json",
+      "size": 88525,
+      "sha256": "496c542fba33d1970d4c7ebc63bb82038a2d279f43361eecadb4772139091b7c",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/conversion.json"
+    },
+    {
+      "path": "experts-htp-tiled/layer_000.bin",
+      "size": 402653184,
+      "sha256": "39bedf69993e9a75123e5121db5e23363b5cb5f9358df1916b45592d3be0148a",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_000.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_001.bin",
+      "size": 402653184,
+      "sha256": "ef776315f0c1c114570658600c72f37a0cfbb8855ec4dcc38f2e2ce3b4525f7b",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_001.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_002.bin",
+      "size": 402653184,
+      "sha256": "668153f5f6e571ffb123170bbeaa45887186eec6072fc86cf49f24a941bb5a42",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_002.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_003.bin",
+      "size": 402653184,
+      "sha256": "05ed42c976ada4c25dce8f91335669ed41038ff3fa6368bddfb229364be1d978",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_003.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_004.bin",
+      "size": 402653184,
+      "sha256": "fad96b2bf3c4da7e5137c5d884a93fa41b884a43852d7187bd253e6efc8d5381",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_004.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_005.bin",
+      "size": 402653184,
+      "sha256": "2fac188aacc70eeac620f40f08d3f4ba40322e00a9b36d03f6a7de4449a7a3f7",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_005.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_006.bin",
+      "size": 402653184,
+      "sha256": "549683799a925890eda918cfc40b5706ecd297f4196aec5796a836aacfef16ad",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_006.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_007.bin",
+      "size": 402653184,
+      "sha256": "164c4feaac4c8e893626bfa8f2eefbdd74ef26eccca5c985469ea6de7512c762",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_007.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_008.bin",
+      "size": 402653184,
+      "sha256": "e369209e2e3b667cf1b0f2f1915e391847ba947b3acc3452d47323c4a8ad1b64",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_008.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_009.bin",
+      "size": 402653184,
+      "sha256": "3324d81cb74dd9aef3e857d6577a6ec80772984e14796351b05c7525eb7d7e69",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_009.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_010.bin",
+      "size": 402653184,
+      "sha256": "dcd5700364c1c325f693a5f8076043675b63eddb83d1fe8622259befaf382471",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_010.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_011.bin",
+      "size": 402653184,
+      "sha256": "2bf59007354ebd602b1042b09c1c6a2ce0d61ec27f287c62a8eff0293ca28546",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_011.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_012.bin",
+      "size": 402653184,
+      "sha256": "80b85bcab2c0e4364d3719c3d62174aab6d8419ed60d9cff705bae161973694b",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_012.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_013.bin",
+      "size": 402653184,
+      "sha256": "314fe7f4b3577d9506481e649021af06580d3dc0d855bb48f2dbe53be470a3c2",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_013.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_014.bin",
+      "size": 402653184,
+      "sha256": "73735ea9bf860b6e4dbb53b92c959f114787b15e9584228c0030736c43188def",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_014.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_015.bin",
+      "size": 402653184,
+      "sha256": "95e28b6bbc7609596850fbd3d0d82a1b98c5d95c6ab7b5ac2c960e25ce14e93d",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_015.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_016.bin",
+      "size": 402653184,
+      "sha256": "8ec167850ebb0344a7327f9ed095593fb8346c389125a7116cbf4b9a48452d5e",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_016.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_017.bin",
+      "size": 402653184,
+      "sha256": "762b6339880266f28fe25e2cb5b10bafe1b61003e30b0612ecf5c906c97c0a59",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_017.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_018.bin",
+      "size": 402653184,
+      "sha256": "72da8498a5d4df73db3a711560a751cb5aed7cad1e573cf30eed6c8ac19b8b79",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_018.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_019.bin",
+      "size": 402653184,
+      "sha256": "0caacf1ba166fd464ffc13901f0f9dfca219e59c76bd3f1b75e223c4ca90412d",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_019.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_020.bin",
+      "size": 402653184,
+      "sha256": "622fdf8a0f001c1e85753845bf2d58d153e5516846b8c2fab12d8cbf69688011",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_020.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_021.bin",
+      "size": 402653184,
+      "sha256": "f52d022dfa9c70ba0cdaff594ef7ac6a766a7dc4b75cc511a648641c55089ab4",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_021.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_022.bin",
+      "size": 402653184,
+      "sha256": "0f17be99d8899d5d8e2b5a41b846c8ca9c1a681f5fb4938c03cae165a10939d1",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_022.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_023.bin",
+      "size": 402653184,
+      "sha256": "672038bf623fe9dcfc06d6dba42d8d85bab493847d8cf15599087e93c95f98be",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_023.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_024.bin",
+      "size": 402653184,
+      "sha256": "faf08cbbaf9dff141f4439a0a7fac85ab69db91e17e25c622abb7969e26379de",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_024.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_025.bin",
+      "size": 402653184,
+      "sha256": "74360adc82ceab0b2c3b84ab8a4d80d0efc79c38c001eec71d29bd2736b42685",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_025.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_026.bin",
+      "size": 402653184,
+      "sha256": "85e38dd77c2cde0d63429d3c5f6e970d1fc4bf0798bbd8af10e5fd1eef564a37",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_026.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_027.bin",
+      "size": 402653184,
+      "sha256": "7eea92793b1409a4a00a156343fa66b8b681651d19d23de9cefe0e67901b6459",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_027.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_028.bin",
+      "size": 402653184,
+      "sha256": "ca124171be244b6102816da8320dae2c94da04a807b91710d5b06e04f9181a6a",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_028.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_029.bin",
+      "size": 402653184,
+      "sha256": "8587de267bbef8135aa584f65ca0be0f19941be4a299c6bdc0ebd54e773fcca9",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_029.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_030.bin",
+      "size": 402653184,
+      "sha256": "86fc95e02706f57840d0d3abb195f527027af132504276e284c7239f109f6848",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_030.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_031.bin",
+      "size": 402653184,
+      "sha256": "a182e7163fd55fd21f36fcaff7557afa06f76e98b3ccfbe46cb9d2af7f5c51cb",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_031.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_032.bin",
+      "size": 402653184,
+      "sha256": "0b4965fd84250db058071415804a76e8417c243f311ab8c4bba5711a3dff4d1f",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_032.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_033.bin",
+      "size": 402653184,
+      "sha256": "3ea40d0564c5c721d82d64d5f281bfe1ca800026408bec624c5e5a87a0ad2992",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_033.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_034.bin",
+      "size": 402653184,
+      "sha256": "63251dcf0f5f886ee8736f4ab69aa466d6e848260f31dfcb5edf3eb2f10534b1",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_034.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_035.bin",
+      "size": 402653184,
+      "sha256": "c4d122211a47c9a3bb88c7f642aeeb7a46f9e06dd345f5735576d022e550e91c",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_035.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_036.bin",
+      "size": 402653184,
+      "sha256": "e64c4ac4310263cd448350666d8cdb0e1d6ccc51d444904886727a7a8fd53ef1",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_036.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_037.bin",
+      "size": 402653184,
+      "sha256": "42925fb3a5fe60d616d15f55ba3cf835bcbc0bb24fadd5aac925c645f6e303e0",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_037.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_038.bin",
+      "size": 402653184,
+      "sha256": "4261755d79789260b162756b0358b198be8fe6a7205bbd6bf8e46ab937fcb6bd",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_038.bin"
+    },
+    {
+      "path": "experts-htp-tiled/layer_039.bin",
+      "size": 402653184,
+      "sha256": "42c2f86ab712ab80515022159511799471a39631ac4e91630617b9256efdb6b6",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/layer_039.bin"
+    },
+    {
+      "path": "experts-htp-tiled/manifest.json",
+      "size": 83355,
+      "sha256": "d4feea25ede7712353b6cddb09e4ef5dc292a7e1a22238c633de4dc4bf0d2b2c",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/experts-htp-tiled/manifest.json"
+    },
+    {
+      "path": "minicpm47-les-hexagon.gguf",
+      "size": 1662732800,
+      "sha256": "a1e700ae07b0d46ccf06b3fc65da503ef3adaeaa149b741a3da04fb48d8f2f83",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/minicpm47-les-hexagon.gguf"
+    },
+    {
+      "path": "mmproj-MiniCPM-V-4_7-real-f16-pad4320.gguf",
+      "size": 1121568224,
+      "sha256": "84b1cac750e38b9b3c075c457c94fd124cbc308685804a255217a38c6ea2b674",
+      "url": "https://modelscope.cn/models/fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon/resolve/f125f5a71552e70ccc2d5b0061f77f311bee70c5/mmproj-MiniCPM-V-4_7-real-f16-pad4320.gguf"
+    }
+  ],
+  "phone_contacted": false,
+  "model_inference_performed": false
+}

@@ -1,0 +1,48 @@
+{
+  "added_count": 0,
+  "base_commit": "4ea304e88cfb8db5f76584f5611fd596e83b5b8c",
+  "base_source_tree": "7280187740098cd6a2fafbf140ba9632be29c659",
+  "changed_count": 4,
+  "full_source_members": 1595,
+  "published_exact_text_delta": [
+    {
+      "bytes": 4218,
+      "git_blob": "61e4b52bf2d194c20dd169315973f3e24c27e9b5",
+      "mode": "100644",
+      "path": "AndroidManifest.xml",
+      "previous_sha256": "5b1e11765adcba29936325d8e3f0f8266d0d700073e3e3b8ae0fa44d27353df5",
+      "sha256": "1e6a2479e091e4c530bbe9dad2fce2aa013b0af091036e9e62fd92fe108c5868"
+    },
+    {
+      "bytes": 298723,
+      "git_blob": "16730e820f1931af9f7242cbf340777f5e2b8d1d",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+      "previous_sha256": "79f08d4451fa2193997111dfc5c654bf8cd9a5a108a2cd289daadf6320e742a0",
+      "sha256": "024d4c7bbd82c58abf992364a2c2974c19d9c9af286fb0817b3e8310560da0d7"
+    },
+    {
+      "bytes": 85730,
+      "git_blob": "4b04fc4c73d235d1959cf4c204d441dba27acf50",
+      "mode": "100644",
+      "path": "src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+      "previous_sha256": "8370f4d0ca07b442dfc90f03efaf6a8032aa50e42b811643a03d56c8c84729d2",
+      "sha256": "d02a82f7a6de58b1606d7ef5b66144d3255b33cdfbbdf9277e4598e86e3e5562"
+    },
+    {
+      "bytes": 7502,
+      "git_blob": "7eb29e1cfe7d92fe976c835803a9cb3647c15ba3",
+      "mode": "100644",
+      "path": "tests/launch256-current-history/qualify_complete.py",
+      "previous_sha256": "6a8c6b36cbe4a040b5abd6469b2310780154b8c9c3f38262c6061e3e66fdeb06",
+      "sha256": "6ba6bcf14e80a6b31c1372f51877b63de3b25d0c7acf2cb1bf7aabebe5ea54b2"
+    }
+  ],
+  "removed": [],
+  "schema": "hepta262.exact-source-git-delta.v1",
+  "source_manifest": {
+    "bytes": 235126,
+    "sha256": "a130b49c021bb04a88b1b990fcae8866a9929ba91415c2a052bff2755babf72d"
+  },
+  "unchanged_count": 1591
+}
