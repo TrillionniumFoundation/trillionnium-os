@@ -1,0 +1,208 @@
+--- a/ProfileTaskFragments.java
++++ b/ProfileTaskFragments.java
+@@ -18,7 +18,7 @@
+ final class ProfileTaskFragments {
+     private static final int MAX=2*1024*1024;
+     private static final String END="\nActivityTaskSupervisor state:\n";
+-    private static final Pattern RECENT=Pattern.compile("TaskFragment\\{([0-9a-f]+) mode=(fullscreen)\\}|ActivityRecord\\{([0-9a-f]+) u([0-9]+) ([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+) t([0-9]+)\\}");
++    private static final Pattern RECENT=Pattern.compile("TaskFragment\\{([0-9a-f]+) mode=(fullscreen)\\}");
+     // Immutable regex programs only. Every call still creates its own Matcher and
+     // performs the complete fresh raw parse; no read, target, or deadline is cached.
+     private static final Pattern VISIBLE=Pattern.compile("(?:^| )visible=(true|false)(?= |$)",Pattern.MULTILINE);
+@@ -72,7 +72,6 @@
+         final List<Integer> children=new ArrayList<Integer>();
+         final List<String> direct=new ArrayList<String>();
+         final List<ProfileTargetForeground.Activity> directActivities=new ArrayList<ProfileTargetForeground.Activity>();
+-        final List<Child> orderedChildren=new ArrayList<Child>();
+     }
+     static final class Fragment {
+         final Task task;
+@@ -92,29 +91,10 @@
+     }
+     private static final class ObservedActivity {
+         final ProfileTargetForeground.Activity value;final int ordinal,level;final Fragment fragment;
+-        final StringBuilder body=new StringBuilder();boolean root;int pid=-1;String process;
++        final StringBuilder body=new StringBuilder();boolean root;int pid;String process;
+         ObservedActivity(ProfileTargetForeground.Activity value,int ordinal,int level,Fragment fragment){
+             this.value=value;this.ordinal=ordinal;this.level=level;this.fragment=fragment;
+         }
+-    }
+-    /** Complete container order only; neither a task nor an input capability. */
+-    private static final class Child {
+-        final Fragment fragment;final ObservedActivity activity;
+-        Child(Fragment fragment){this.fragment=fragment;activity=null;}
+-        Child(ObservedActivity activity){fragment=null;this.activity=activity;}
+-        String identity(){return fragment!=null?"fragment:"+fragment.token:activityIdentity(activity.value);}
+-    }
+-    private static String activityIdentity(ProfileTargetForeground.Activity activity){
+-        return "activity:"+activity.token+"|"+activity.user+"|"+activity.component+"|"+activity.task;
+-    }
+-    private static List<ObservedActivity> orderedActivities(Task task){
+-        List<ObservedActivity> out=new ArrayList<ObservedActivity>();
+-        for(int i=task.orderedChildren.size()-1;i>=0;i--){
+-            Child child=task.orderedChildren.get(i);
+-            if(child.fragment==null)out.add(child.activity);
+-            else for(int j=child.fragment.observed.size()-1;j>=0;j--)out.add(child.fragment.observed.get(j));
+-        }
+-        return out;
+     }
+     static final class Census {
+         final String rawSha256;
+@@ -327,16 +307,13 @@
+             String value=row.activityRecords;
+             need(value.startsWith("[")&&value.endsWith("]"),"FRAGMENT_RECENT_LIST");
+             String body=value.substring(1,value.length()-1);Matcher scan=RECENT.matcher(body);int at=0;
+-            List<String> children=new ArrayList<String>();Set<String> unique=new HashSet<String>();
++            List<String> tokens=new ArrayList<String>();Set<String> unique=new HashSet<String>();
+             while(scan.find()){
+-                String token=scan.group(1)!=null?scan.group(1):scan.group(3);
+-                need(scan.start()==at&&children.size()<ProfileTaskPolicy.MAX_LEAVES&&unique.add(token),"FRAGMENT_RECENT_LIST");
+-                if(scan.group(1)!=null)children.add("fragment:"+token);
+-                else children.add(activityIdentity(new ProfileTargetForeground.Activity(token,n(scan.group(4)),scan.group(5),n(scan.group(6)))));
+-                at=scan.end();
++                need(scan.start()==at&&tokens.size()<ProfileTaskPolicy.MAX_LEAVES&&unique.add(scan.group(1)),"FRAGMENT_RECENT_LIST");
++                tokens.add(scan.group(1));at=scan.end();
+                 if(at<body.length()){need(body.startsWith(", ",at)&&at+2<body.length(),"FRAGMENT_RECENT_LIST");at+=2;}
+             }
+-            need(!children.isEmpty()&&at==body.length(),"FRAGMENT_RECENT_LIST");
++            need(!tokens.isEmpty()&&at==body.length(),"FRAGMENT_RECENT_LIST");
+             Task task=live.tasks.get(row.task);
+             need(task!=null&&task.token.equals(row.token)&&task.user==row.user&&task.display==row.display
+                     &&task.affinity.equals(row.affinity)&&!task.fragments.isEmpty(),"FRAGMENT_RECENT_TASK_JOIN");
+@@ -345,21 +322,20 @@
+                 need(live.tasks.containsKey(root),"FRAGMENT_PARENT_MISSING");}
+             need(root==row.root,"FRAGMENT_RECENT_ROOT_JOIN");
+             List<ProfileTargetForeground.Activity> activities=new ArrayList<ProfileTargetForeground.Activity>();
+-            if(task.orderedChildren.size()!=children.size())changed.add(row.task);
+-            for(int i=0;i<task.orderedChildren.size();i++){
+-                Child child=task.orderedChildren.get(task.orderedChildren.size()-1-i);
+-                if(child.fragment!=null)need(child.fragment.organizerUid==row.uid,"FRAGMENT_RECENT_CHILD_JOIN");
+-                if(i>=children.size()||!children.get(i).equals(child.identity()))changed.add(row.task);
+-            }
+-            // Recents prints direct activities and fragments in one bottom-to-top
+-            // list. Keep that order and every attached activity, including an
+-            // INITIALIZING record whose process has not been attached yet.
+-            for(ObservedActivity observed:orderedActivities(task)){
+-                activities.add(observed.value);
+-                if(observed.root){
+-                    Matcher process=one(ROOT_PROCESS,row.rawBody,"FRAGMENT_RECENT_ROOT_PROCESS");
+-                    need(observed.pid>0&&n(process.group(1))==observed.pid&&process.group(2).equals(observed.process)
+-                            &&uid(process.group(3))==row.uid,"FRAGMENT_RECENT_ROOT_PROCESS");
++            if(task.fragments.size()!=tokens.size())changed.add(row.task);
++            for(int i=0;i<task.fragments.size();i++){
++                Fragment fragment=task.fragments.get(task.fragments.size()-1-i);
++                need(fragment.organizerUid==row.uid,"FRAGMENT_RECENT_CHILD_JOIN");
++                if(i>=tokens.size()||!tokens.get(i).equals(fragment.token))changed.add(row.task);
++                // Both dumps enumerate containers, while the Activity proof is
++                // bottom-to-top. Keep every child; do not invent one for an empty fragment.
++                for(int j=fragment.observed.size()-1;j>=0;j--){
++                    ObservedActivity observed=fragment.observed.get(j);activities.add(observed.value);
++                    if(observed.root){
++                        Matcher process=one(ROOT_PROCESS,row.rawBody,"FRAGMENT_RECENT_ROOT_PROCESS");
++                        need(n(process.group(1))==observed.pid&&process.group(2).equals(observed.process)&&uid(process.group(3))==row.uid,
++                                "FRAGMENT_RECENT_ROOT_PROCESS");
++                    }
+                 }
+             }
+             proofs.put(row.task,new Proof(row,live.rawSha256,activities));
+@@ -436,10 +412,10 @@
+         }
+     }
+     private static boolean matchesBinder(ProfileTaskPolicy.Root root,Task task){
+-        List<ObservedActivity> activities=orderedActivities(task);
+-        if(root.activities!=activities.size()||root.base==null||root.top==null)return false;
++        int count=0;for(Fragment f:task.fragments)count+=f.observed.size();
++        if(root.activities!=count||root.base==null||root.top==null)return false;
+         boolean base=false,top=false;
+-        for(ObservedActivity a:activities){
++        for(Fragment f:task.fragments)for(ObservedActivity a:f.observed){
+             base|=ProfileTargetForeground.component(root.base).equals(a.value.component);
+             top|=ProfileTargetForeground.component(root.top).equals(a.value.component);
+         }
+@@ -468,40 +444,21 @@
+     }
+     private static void finish(ObservedActivity current){
+         if(current==null||current.fragment==null)return;
+-        finishActivity(current,current.fragment);
+-        current.fragment.observed.add(current);
+-    }
+-    private static void finishActivity(ObservedActivity current,Fragment owner){
+-        Task task=owner.task;String body=current.body.toString();
++        Fragment fragment=current.fragment;Task task=fragment.task;String body=current.body.toString();
+         String prefix="^ {"+(current.level+2)+"}";
+         Matcher names=one(prefix+"packageName=([^ ]+) processName=([^\\r\\n]+)$",body,"FRAGMENT_ACTIVITY_PACKAGE_PROCESS");
+-        String declaredProcess=names.group(2);
+-        need(names.group(1).equals(owner.packageName)&&declaredProcess.matches("[A-Za-z0-9_.$]+(?::[A-Za-z0-9_.$]+)?")
+-                &&declaredProcess.split(":",2)[0].equals(owner.packageName)
+-                &&(current.fragment==null||declaredProcess.equals(owner.process)),"FRAGMENT_ACTIVITY_PACKAGE_PROCESS");
+-        String app=one(prefix+"app=([^\\r\\n]+)$",body,"FRAGMENT_ACTIVITY_PROCESS").group(1);
+-        if("null".equals(app)){
+-            // Android can retain a real, not-yet-launched ActivityRecord. It is
+-            // still present and must never be treated as an empty fragment.
+-            need(one(prefix+"state=([^ ]+) delayedResume=(true|false) finishing=(true|false)$",body,
+-                    "FRAGMENT_ACTIVITY_PROCESS_STATE").group(1).equals("INITIALIZING"),"FRAGMENT_ACTIVITY_PROCESS_STATE");
+-            need(one(prefix+"windows=(.*)$",body,"FRAGMENT_ACTIVITY_PROCESS_WINDOWS").group(1).equals("[]"),
+-                    "FRAGMENT_ACTIVITY_PROCESS_WINDOWS");
+-            current.pid=-1;current.process=null;
+-        }else{
+-            Matcher process=one("^ProcessRecord\\{[0-9a-f]+ ([0-9]+):([^/ ]+)/([^ }\\r\\n]+)\\}$",app,"FRAGMENT_ACTIVITY_PROCESS");
+-            current.pid=n(process.group(1));current.process=process.group(2);
+-            need(current.pid>0&&current.process.equals(declaredProcess)&&uid(process.group(3))==owner.organizerUid,"FRAGMENT_ACTIVITY_PROCESS_UID");
+-        }
++        need(names.group(1).equals(fragment.packageName)&&names.group(2).equals(fragment.process),"FRAGMENT_ACTIVITY_PACKAGE_PROCESS");
++        Matcher process=one(prefix+"app=ProcessRecord\\{[0-9a-f]+ ([0-9]+):([^/ ]+)/([^ }\\r\\n]+)\\}$",body,"FRAGMENT_ACTIVITY_PROCESS");
++        current.pid=n(process.group(1));current.process=process.group(2);
++        need(current.pid>0&&current.process.equals(fragment.process)&&uid(process.group(3))==fragment.organizerUid,"FRAGMENT_ACTIVITY_PROCESS_UID");
+         need(one(prefix+"taskAffinity=([^\\r\\n]+)$",body,"FRAGMENT_ACTIVITY_AFFINITY").group(1).equals(task.affinity),"FRAGMENT_ACTIVITY_AFFINITY");
+         need(ProfileTargetForeground.component(one(prefix+"mActivityComponent=([^\\r\\n]+)$",body,"FRAGMENT_ACTIVITY_COMPONENT").group(1))
+                 .equals(current.value.component),"FRAGMENT_ACTIVITY_COMPONENT");
+         Matcher root=one(prefix+"rootOfTask=(true|false) task=Task\\{([0-9a-f]+) #([0-9]+) ([^{}\\r\\n]+)\\}$",body,"FRAGMENT_ACTIVITY_PARENT");
+         need(root.group(2).equals(task.token)&&n(root.group(3))==task.id&&optional(AFFINITY,root.group(4)).equals(task.affinity),"FRAGMENT_ACTIVITY_PARENT");
+         need(one(prefix+"dataDir=([^\\r\\n]+)$",body,"FRAGMENT_ACTIVITY_DATA_DIRECTORY").group(1)
+-                .equals("/data/user/"+task.user+"/"+owner.packageName),"FRAGMENT_ACTIVITY_DATA_DIRECTORY");
+-        need(current.value.component.split("/",2)[0].equals(owner.packageName),"FRAGMENT_ACTIVITY_CROSS_PACKAGE");
+-        current.root="true".equals(root.group(1));
++                .equals("/data/user/"+task.user+"/"+fragment.packageName),"FRAGMENT_ACTIVITY_DATA_DIRECTORY");
++        current.root="true".equals(root.group(1));fragment.observed.add(current);
+     }
+     static Census parse(String raw){return parse(raw,false);}
+     static Census parseComplete(String raw){return parse(raw,true);}
+@@ -540,8 +497,7 @@
+                 need(fragments.size()<ProfileTaskPolicy.MAX_LEAVES&&!fragments.containsKey(m.group(2))&&fullUid/100000==task.user
+                         &&fullUid%100000>=10000&&fullUid%100000<90000&&task.affinity.equals(fullUid+":"+pkg)&&task.mode.equals(m.group(3)),"FRAGMENT_ORGANIZER_IDENTITY");
+                 Fragment fragment=new Fragment(task,line,m.group(2),m.group(3),fullUid,process,level);
+-                fragments.put(fragment.token,fragment);headers.put(line,fragment);task.fragments.add(fragment);
+-                task.orderedChildren.add(new Child(fragment));stack.add(new Container(task,fragment,level));continue;
++                fragments.put(fragment.token,fragment);headers.put(line,fragment);task.fragments.add(fragment);stack.add(new Container(task,fragment,level));continue;
+             }
+             if(TASK_LINE.matcher(line).matches()){
+                 finish(current);current=null;Matcher m=one(TASK_HEADER,line,"FRAGMENT_TASK_HEADER");
+@@ -566,9 +522,7 @@
+                 need(tokens.size()<ProfileTaskPolicy.MAX_LEAVES&&tokens.add(activity.token)&&activity.task==task.id&&activity.user==task.user,"FRAGMENT_ACTIVITY_IDENTITY");
+                 if(container.fragment==null){task.direct.add(activity.token);task.directActivities.add(activity);}
+                 else need(activity.component.split("/",2)[0].equals(container.fragment.packageName),"FRAGMENT_ACTIVITY_CROSS_PACKAGE");
+-                current=new ObservedActivity(activity,n(m.group(2)),level,container.fragment);
+-                if(container.fragment==null)task.orderedChildren.add(new Child(current));
+-                continue;
++                current=new ObservedActivity(activity,n(m.group(2)),level,container.fragment);continue;
+             }
+             need(!CONTAINER_LINE.matcher(line).matches(),"FRAGMENT_UNKNOWN_CONTAINER");
+             if(current!=null)current.body.append(line).append('\n');
+@@ -578,16 +532,7 @@
+             need(task.size==task.children.size()+task.direct.size()+task.fragments.size(),
+                     "FRAGMENT_COMPLETE_HIERARCHY_CHILDREN");
+         for(Task task:tasks.values())if(!task.fragments.isEmpty()){
+-            need(task.children.isEmpty()&&task.size==task.fragments.size()+task.direct.size()
+-                    &&task.orderedChildren.size()==task.size,"FRAGMENT_COMPLETE_TASK_CHILDREN");int roots=0,count=0;
+-            for(int i=0;i<task.orderedChildren.size();i++){
+-                Child child=task.orderedChildren.get(i);
+-                if(child.fragment==null){
+-                    finishActivity(child.activity,task.fragments.get(0));
+-                    need(child.activity.ordinal==task.orderedChildren.size()-1-i,"FRAGMENT_COMPLETE_ACTIVITY_CHILDREN");
+-                    if(child.activity.root)roots++;count++;
+-                }
+-            }
++            need(task.children.isEmpty()&&task.direct.isEmpty()&&task.size==task.fragments.size(),"FRAGMENT_COMPLETE_TASK_CHILDREN");int roots=0,count=0;
+             for(Fragment fragment:task.fragments){
+                 // Unfiltered Android dumps include empty containers and print
+                 // all direct Activity children in descending child-index order.

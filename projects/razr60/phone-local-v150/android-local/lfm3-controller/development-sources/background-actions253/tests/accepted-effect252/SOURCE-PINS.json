@@ -1,0 +1,24 @@
+{
+  "schema": "hepta252.accepted-effect-canonical-source.v1",
+  "base_version": 251,
+  "version": 252,
+  "before": {
+    "bytes": 57041,
+    "sha256": "4552f16b68a780ba64393b01f8892d9963a60218e3364d4ee8c7fc3fef918924"
+  },
+  "after": {
+    "bytes": 57889,
+    "sha256": "af3bf51c07f6ec1fb5e123277bb02c0e332d05d7594ea0652628673567c7dedc"
+  },
+  "production_changes": [
+    "One package-private accepted-effect writer reuses RuntimeConfigTransaction.contextFiles and MobiMindPrivateFiles.directory for existing runs.",
+    "Only original post-dispatch accepted-effect write call is redirected."
+  ],
+  "unchanged": [
+    "MobiMindPrivateFiles.writeNew",
+    "RuntimeConfigTransaction.contextFiles",
+    "dispatch/action/confirmation/round/cleanup",
+    "worker and LFM XML contract",
+    "HOST consumer and business success criteria"
+  ]
+}

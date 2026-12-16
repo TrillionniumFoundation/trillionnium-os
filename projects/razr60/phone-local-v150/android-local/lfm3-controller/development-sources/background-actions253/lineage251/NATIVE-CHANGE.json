@@ -1,0 +1,23 @@
+{
+  "SDK_and_other_native_payload_unchanged": true,
+  "after": {
+    "bytes": 110624,
+    "sha256": "e0f25ca2f2f9a5a78b207961c0472dbc33a7cabf7ae61487f55a81c0c28737ba"
+  },
+  "before": {
+    "bytes": 83024,
+    "sha256": "438c629ed630106b59368f45513cf51436c742c8ca27447af5564ded54e1621b"
+  },
+  "member": "lib/arm64-v8a/libhepta_local_runner.so",
+  "native_compile_API": 31,
+  "phone_operations": 0,
+  "previous_native_compile_API": 30,
+  "producer": {
+    "bytes": 21430,
+    "sha256": "b83863973609f82c73ce7e255dc8f0fd6a95a50ec6e3c16c95d210941084e56d"
+  },
+  "schema": "hepta251.exact-one-native-worker-change.v1",
+  "scoped_device_API": 36,
+  "source_worker": "/home/qq/hepta-2817368e-mobile251-closure-r1/native-artifact/libhepta_local_runner.so",
+  "unchanged_native_members": 43
+}

@@ -1,0 +1,15 @@
+{
+  "deleted_allocated_bytes": 648843264,
+  "deleted_apparent_bytes": 592770098,
+  "deleted_files": 22762,
+  "filesystem_available_after": 75122266112,
+  "filesystem_available_before": 74478661632,
+  "final_and_rollback_apks_deleted": false,
+  "models_deleted": false,
+  "observed_free_delta": 643604480,
+  "passed": true,
+  "phone_operations": 0,
+  "plan_sha256": "9e4bbf68e502d43fcc6f259ea5b14192b5f130f9d89fd42e8edd92d4f36790a1",
+  "schema": "hepta.redundant-generated-build-cleanup-result.v1",
+  "source_deleted": false
+}

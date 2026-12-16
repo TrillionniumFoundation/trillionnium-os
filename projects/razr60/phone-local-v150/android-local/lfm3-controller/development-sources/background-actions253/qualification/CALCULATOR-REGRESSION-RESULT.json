@@ -1,0 +1,88 @@
+{
+  "schema": "hepta253.calculator-arithmetic-product-regression.v1",
+  "passed": true,
+  "steps": [
+    {
+      "label": "fixture-javac",
+      "argv": [
+        "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/javac",
+        "--release",
+        "8",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "/home/qq/hepta-2817368e-integrated253-r1/build-r1/compiled-app.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/json-20240303.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/android.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/kotlin-stdlib-2.1.0.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/annotations-23.0.0.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/onnxruntime-android-1.21.1.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/compile-only-window-infos.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/ocr-dex-derived-host-only.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/opencv-dex-derived-host-only.jar",
+        "-d",
+        "/home/qq/hepta-2817368e-arithmetic253-r1/whole-product253-r1/tests",
+        "/home/qq/hepta-2817368e-arithmetic253-r1/test/CalculatorArithmetic253Regression.java"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "candidate",
+      "argv": [
+        "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/java",
+        "-cp",
+        "/home/qq/hepta-2817368e-arithmetic253-r1/whole-product253-r1/tests:/home/qq/hepta-2817368e-integrated253-r1/build-r1/compiled-app.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/json-20240303.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/android.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/kotlin-stdlib-2.1.0.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/annotations-23.0.0.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/onnxruntime-android-1.21.1.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/compile-only-window-infos.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/ocr-dex-derived-host-only.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/opencv-dex-derived-host-only.jar",
+        "org.trillionnium.hepta.local.CalculatorArithmetic253Regression",
+        "candidate",
+        "/home/qq/hepta-2817368e-integrated253-r1/build-r1/compiled-app.jar",
+        "/home/qq/hepta-2817368e-integrated253-r1/build-r1/compiled-app.jar",
+        "/home/qq/hepta-2817368e-ordinary251-r1/source/sessions/business251-2817368e-calculator-qwen-r1/entry-1797375811262403152-general-export/original-026-observation-33ed7d4f61854bb58566a5ab387c7347.json",
+        "/home/qq/hepta-2817368e-arithmetic253-r1/whole-product253-r1/candidate-RESULT.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "production_recompiled": false,
+  "production_sources_compiled": 0,
+  "shadowed_production_classes": false,
+  "phone_operations": 0,
+  "model_executions": 0,
+  "business_success_verified": false,
+  "product": {
+    "path": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/compiled-app.jar",
+    "bytes": 5232357,
+    "sha256": "a94bf2b960474a61c9814ba988b4a95a8a86d97d72ebc4e8ac2818f0de27c37b"
+  },
+  "original_fixture": {
+    "path": "/home/qq/hepta-2817368e-ordinary251-r1/source/sessions/business251-2817368e-calculator-qwen-r1/entry-1797375811262403152-general-export/original-026-observation-33ed7d4f61854bb58566a5ab387c7347.json",
+    "bytes": 18505,
+    "sha256": "38d1d2bfe4ee7f003465cebc63a635307e17f57ddb3d218495cbd3d669ec3073"
+  },
+  "test": {
+    "path": "/home/qq/hepta-2817368e-arithmetic253-r1/test/CalculatorArithmetic253Regression.java",
+    "bytes": 10398,
+    "sha256": "fc519849cd2e20e162d821eaaba90a2b43a33bb2956e9508c86feec1a68a3fe4"
+  },
+  "candidate": {
+    "schema": "hepta253.exact-calculator-arithmetic-host-regression.v1",
+    "product": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/compiled-app.jar",
+    "phone_operations": 0,
+    "cases": 9,
+    "Android_handles_created": false,
+    "baseline": false,
+    "helper_origin": "/home/qq/hepta-2817368e-integrated253-r1/build-r1/compiled-app.jar",
+    "names": [
+      "complete_original_AX_and_pinned_installation",
+      "old_two_pairs_stay_allowed",
+      "six_exact_observed_arithmetic_pairs_allowed",
+      "all_live_shape_and_click_only_boundaries",
+      "class_text_and_label_pairs_cannot_rebind",
+      "full_installation_identity_remains_exact",
+      "unknown_controls_editor_and_clear_receive_no_new_override",
+      "generic_financial_and_other_App_confirmation_stays_exact",
+      "actual_production_origins_are_exact"
+    ],
+    "negative_mutations_synthetic": true,
+    "saved_actual_Qwen251_AX": true,
+    "model_executions": 0,
+    "passed": true,
+    "assertions": 322,
+    "business_success_verified": false
+  }
+}

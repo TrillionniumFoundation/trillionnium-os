@@ -1,0 +1,1220 @@
+{
+  "actual_SDK_execution": false,
+  "generated_production_C": {
+    "bytes": 37606,
+    "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/generated-text/worker-appuid.c",
+    "sha256": "d2d853712a6181bd4c63668fcd803147fb62803d7696bd6b45f9cfef2a2e8d35"
+  },
+  "java_result": {
+    "bytes": 1147,
+    "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/java/JAVA-RESULT.json",
+    "sha256": "0c420743c99cc20e07faee816d92681f933f6db44eeef5e316625d5866e8c4e1"
+  },
+  "model_inference_performed": false,
+  "native_cases": [
+    {
+      "name": "native_empty",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "ec091cf07304dce811d1a9927f0723038ce21ecbc137d29da26e17b27a52a6de",
+          "dialogue_bytes": 3329,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_empty/tool-dialogue.txt",
+          "dialogue_sha256": "f47bc440654e3e16692f074d06ff40805f02b08afc6a826c3de485de36a7f487",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 59,
+          "formatted_prompt_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_empty/formatted-prompt.txt",
+          "formatted_prompt_sha256": "75084e0e130c633b793abd1edfc895894370113bc67c70d6e73f9b6f4c72f2e5",
+          "generation_prefix_verified": true,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": true,
+          "message_count": 2,
+          "observation_id": "00000000000000000000000000000002",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": {
+            "bytes": 243,
+            "file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_empty/tool-sdk-grammar.json",
+            "generation_prompt": null,
+            "generation_prompt_bytes": 0,
+            "generation_prompt_sha256": null,
+            "grammar_bytes": 0,
+            "grammar_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "grammar_type": 3,
+            "lazy": true,
+            "preserved_token_count": 2,
+            "sha256": "b08393f1ad71b526f588c18c7cdc97b065bfe8d89815ec0be7e70872ee80ff00",
+            "trigger_count": 2
+          },
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": "a05d996e11676936b5f9f7c1c7f9387c79f3a3743ebd063ea1651cd858b0f5c1",
+          "transport_grammar_sha256": "8bc0f78c9eed9c735aee8c97cf01111dabc296f119aab8fb97515a4891fecc2f"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": true,
+        "sdk_mock_calls": 1
+      }
+    },
+    {
+      "name": "native_history",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 1,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_history/tool-dialogue.txt",
+          "dialogue_sha256": "1682b2f85f6b721c6b205b12ca264c76f528ddc47daa5f3c8f11a2a0cd5d640b",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 59,
+          "formatted_prompt_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_history/formatted-prompt.txt",
+          "formatted_prompt_sha256": "75084e0e130c633b793abd1edfc895894370113bc67c70d6e73f9b6f4c72f2e5",
+          "generation_prefix_verified": true,
+          "history_entries": 1,
+          "history_omitted": 0,
+          "input_metadata_unchanged": true,
+          "message_count": 5,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": {
+            "bytes": 243,
+            "file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_history/tool-sdk-grammar.json",
+            "generation_prompt": null,
+            "generation_prompt_bytes": 0,
+            "generation_prompt_sha256": null,
+            "grammar_bytes": 0,
+            "grammar_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "grammar_type": 3,
+            "lazy": true,
+            "preserved_token_count": 2,
+            "sha256": "b08393f1ad71b526f588c18c7cdc97b065bfe8d89815ec0be7e70872ee80ff00",
+            "trigger_count": 2
+          },
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 2,
+          "tools_json_sha256": "c6cbf1e6fa2b98b8881f180690aefa375b5516fe9038af6e49590be643ef7d3c",
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": true,
+        "sdk_mock_calls": 1
+      }
+    },
+    {
+      "name": "native_missing_original_task",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": null,
+          "controller_grammar_sha256": null,
+          "dialogue_bytes": 0,
+          "dialogue_file": null,
+          "dialogue_sha256": null,
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": null,
+          "owner_sha256": null,
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": null,
+          "task_id": null,
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": null
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_foreign_task",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_foreign_task/tool-dialogue.txt",
+          "dialogue_sha256": "1682b2f85f6b721c6b205b12ca264c76f528ddc47daa5f3c8f11a2a0cd5d640b",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_missing_generation_prefix",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 1,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_missing_generation_prefix/tool-dialogue.txt",
+          "dialogue_sha256": "1682b2f85f6b721c6b205b12ca264c76f528ddc47daa5f3c8f11a2a0cd5d640b",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 1,
+          "history_omitted": 0,
+          "input_metadata_unchanged": true,
+          "message_count": 5,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 2,
+          "tools_json_sha256": "c6cbf1e6fa2b98b8881f180690aefa375b5516fe9038af6e49590be643ef7d3c",
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": true,
+        "sdk_mock_calls": 1
+      }
+    },
+    {
+      "name": "native_original_mutated_after_read",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 1,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_original_mutated_after_read/tool-dialogue.txt",
+          "dialogue_sha256": "1682b2f85f6b721c6b205b12ca264c76f528ddc47daa5f3c8f11a2a0cd5d640b",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 59,
+          "formatted_prompt_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_original_mutated_after_read/formatted-prompt.txt",
+          "formatted_prompt_sha256": "75084e0e130c633b793abd1edfc895894370113bc67c70d6e73f9b6f4c72f2e5",
+          "generation_prefix_verified": true,
+          "history_entries": 1,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 5,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": {
+            "bytes": 243,
+            "file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_original_mutated_after_read/tool-sdk-grammar.json",
+            "generation_prompt": null,
+            "generation_prompt_bytes": 0,
+            "generation_prompt_sha256": null,
+            "grammar_bytes": 0,
+            "grammar_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "grammar_type": 3,
+            "lazy": true,
+            "preserved_token_count": 2,
+            "sha256": "b08393f1ad71b526f588c18c7cdc97b065bfe8d89815ec0be7e70872ee80ff00",
+            "trigger_count": 2
+          },
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 2,
+          "tools_json_sha256": "c6cbf1e6fa2b98b8881f180690aefa375b5516fe9038af6e49590be643ef7d3c",
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": true,
+        "sdk_mock_calls": 1
+      }
+    },
+    {
+      "name": "native_create_only_metadata",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 1,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_create_only_metadata/tool-dialogue.txt",
+          "dialogue_sha256": "1682b2f85f6b721c6b205b12ca264c76f528ddc47daa5f3c8f11a2a0cd5d640b",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 59,
+          "formatted_prompt_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_create_only_metadata/formatted-prompt.txt",
+          "formatted_prompt_sha256": "75084e0e130c633b793abd1edfc895894370113bc67c70d6e73f9b6f4c72f2e5",
+          "generation_prefix_verified": true,
+          "history_entries": 1,
+          "history_omitted": 0,
+          "input_metadata_unchanged": true,
+          "message_count": 5,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": {
+            "bytes": 243,
+            "file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_create_only_metadata/tool-sdk-grammar.json",
+            "generation_prompt": null,
+            "generation_prompt_bytes": 0,
+            "generation_prompt_sha256": null,
+            "grammar_bytes": 0,
+            "grammar_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "grammar_type": 3,
+            "lazy": true,
+            "preserved_token_count": 2,
+            "sha256": "b08393f1ad71b526f588c18c7cdc97b065bfe8d89815ec0be7e70872ee80ff00",
+            "trigger_count": 2
+          },
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 2,
+          "tools_json_sha256": "c6cbf1e6fa2b98b8881f180690aefa375b5516fe9038af6e49590be643ef7d3c",
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": true,
+        "sdk_mock_calls": 1
+      }
+    },
+    {
+      "name": "native_changed_prompt",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_changed_prompt/tool-dialogue.txt",
+          "dialogue_sha256": "1682b2f85f6b721c6b205b12ca264c76f528ddc47daa5f3c8f11a2a0cd5d640b",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_changed_system",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_changed_system/tool-dialogue.txt",
+          "dialogue_sha256": "1682b2f85f6b721c6b205b12ca264c76f528ddc47daa5f3c8f11a2a0cd5d640b",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_changed_policy",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_changed_policy/tool-dialogue.txt",
+          "dialogue_sha256": "1682b2f85f6b721c6b205b12ca264c76f528ddc47daa5f3c8f11a2a0cd5d640b",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_trailing_wire",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 1,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4224,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_trailing_wire/tool-dialogue.txt",
+          "dialogue_sha256": "971e259eaf715d5aedc81a20c9a9b4b7731a6f455dd38802ca74881415fb43df",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 1,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": "c6cbf1e6fa2b98b8881f180690aefa375b5516fe9038af6e49590be643ef7d3c",
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_nonprivate_wire",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": null,
+          "controller_grammar_sha256": null,
+          "dialogue_bytes": 0,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_nonprivate_wire/tool-dialogue.txt",
+          "dialogue_sha256": null,
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": null,
+          "owner_sha256": null,
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": null,
+          "task_id": null,
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": null
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_symlink_wire",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": null,
+          "controller_grammar_sha256": null,
+          "dialogue_bytes": 0,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_symlink_wire/tool-dialogue.txt",
+          "dialogue_sha256": null,
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": null,
+          "owner_sha256": null,
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": null,
+          "task_id": null,
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": null
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_leading_zero",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": null,
+          "controller_grammar_sha256": null,
+          "dialogue_bytes": 4224,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_leading_zero/tool-dialogue.txt",
+          "dialogue_sha256": "15c85d27e52bbbec986c0be57321855b82066c52274ffad70687e97c9cf92a26",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": null,
+          "owner_sha256": null,
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": null,
+          "task_id": null,
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": null
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_invalid_UTF8",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": null,
+          "controller_grammar_sha256": null,
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_invalid_UTF8/tool-dialogue.txt",
+          "dialogue_sha256": null,
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": null,
+          "owner_sha256": null,
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": null,
+          "task_id": null,
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": null
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_NUL",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": null,
+          "controller_grammar_sha256": null,
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_NUL/tool-dialogue.txt",
+          "dialogue_sha256": null,
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": null,
+          "owner_sha256": null,
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": null,
+          "task_id": null,
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": null
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_missing_end",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 1,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4219,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_missing_end/tool-dialogue.txt",
+          "dialogue_sha256": "d46768b90622c076f33f2a40e15afd4798b5be9d29edd7d878dfdde34e3c8970",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 1,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": "c6cbf1e6fa2b98b8881f180690aefa375b5516fe9038af6e49590be643ef7d3c",
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_history_over_limit",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 0,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_history_over_limit/tool-dialogue.txt",
+          "dialogue_sha256": "e6880f441d89e23cb8f680a6d7167a9f3a91abb389694ab46f74acfb32634600",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 0,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_foreign_owner_hash",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 1,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_foreign_owner_hash/tool-dialogue.txt",
+          "dialogue_sha256": "8964dfba6656d0c8b2ebdcbf878b62030c8e4619629b2662141b869fb1f2da1b",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 1,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": null,
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_current_observation_reused",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 1,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4223,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_current_observation_reused/tool-dialogue.txt",
+          "dialogue_sha256": "c4986f13139bef4ebd41443b64f0663690c34d84cedeb993addac4ce6f07ae7f",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 1,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": "c6cbf1e6fa2b98b8881f180690aefa375b5516fe9038af6e49590be643ef7d3c",
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_invented_reasoning",
+      "result": {
+        "lfm3_tools": {
+          "assistant_tool_call_count": 1,
+          "background_generation": "12345678-1234-1234-1234-123456789abc",
+          "controller_grammar_sha256": "2ed1cf1ac78a0b6557d44c9e3fd6e1de3896bc41ac683d7e83897de861acaa3b",
+          "dialogue_bytes": 4255,
+          "dialogue_file": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_invented_reasoning/tool-dialogue.txt",
+          "dialogue_sha256": "00e162304073c890398f80c03d1c9a72dcd94d8fbf2d286207e3b0a2e56bddc6",
+          "enable_thinking": false,
+          "formatted_prompt_bytes": 0,
+          "formatted_prompt_file": null,
+          "formatted_prompt_sha256": null,
+          "generation_prefix_verified": false,
+          "history_entries": 1,
+          "history_omitted": 0,
+          "input_metadata_unchanged": false,
+          "message_count": 0,
+          "observation_id": "00000000000000000000000000000003",
+          "owner_sha256": "f0305093d421a30aa44cf9fb8c7d15b07dc957aacccaec401f4c022f5e9f9c02",
+          "parallel_tool_calls": false,
+          "sampler_grammar_source": "controller_xml_gbnf",
+          "schema": "hepta.lfm3-tools.native-template.v1",
+          "sdk_auto_grammar": null,
+          "target_sha256": "c0961e909b490d2d63757b7f2e7bef6006d0da0edc1631540c19e08add94481d",
+          "task_id": "00000000000000000000000000000001",
+          "tool_result_count": 0,
+          "tools_json_sha256": "c6cbf1e6fa2b98b8881f180690aefa375b5516fe9038af6e49590be643ef7d3c",
+          "transport_grammar_sha256": "529090b19eed6884a6a50ab397bbf5c9c1d309c09ffce013a1150cabf02e75aa"
+        },
+        "model_executions": 0,
+        "passed": true,
+        "prepared": false,
+        "sdk_mock_calls": 0
+      }
+    },
+    {
+      "name": "native_disabled_branch",
+      "result": {
+        "model_executions": 0,
+        "passed": true,
+        "prepared": true,
+        "sdk_mock_calls": 0
+      }
+    }
+  ],
+  "native_fixture": {
+    "bytes": 13532,
+    "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native-fixture.c",
+    "sha256": "8085340a75ad41431548d781def47a07176e0843b02ed3adb6fcca1cb7743d56"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "product": {
+    "bytes": 5230026,
+    "path": "/home/qq/hepta-2817368e-integrated251-r1/build-r1/compiled-app.jar",
+    "sha256": "53d3dcb645b934b39ff90f8362d5cd5ebe1accce9b851af1dad79f724f25cc89"
+  },
+  "production_Java_recompiled": false,
+  "schema": "hepta251.lfm-tools-combined-host-regression.v1",
+  "steps": [
+    {
+      "exit_code": 0,
+      "name": "compile-Java-fixture",
+      "stderr": {
+        "bytes": 88,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/compile-Java-fixture.stderr",
+        "sha256": "a3b1de55303279161eef96c187a0b73628b0af4395891624e7aa13652f63c5ef"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/compile-Java-fixture.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "Java-fixture",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/Java-fixture.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1039,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/Java-fixture.stdout",
+        "sha256": "7d7eb3011c6a75adc687ed6663c3f725d2342c76515332b58288e0931f31f022"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "compile-native-fixture",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/compile-native-fixture.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/compile-native-fixture.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_empty",
+      "stderr": {
+        "bytes": 90,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_empty.stderr",
+        "sha256": "59754a602eb4b1f329150e7c852b430065c4930105cc5db550dc0f93f5777ddd"
+      },
+      "stdout": {
+        "bytes": 1966,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_empty.stdout",
+        "sha256": "7db653da3eb184bcabb05ed83a81a7e4c2f26482716294cedc24540c8c4ffb33"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_history",
+      "stderr": {
+        "bytes": 90,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_history.stderr",
+        "sha256": "59754a602eb4b1f329150e7c852b430065c4930105cc5db550dc0f93f5777ddd"
+      },
+      "stdout": {
+        "bytes": 1972,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_history.stdout",
+        "sha256": "7824b09adaa7172435bfd96e94802270a737c8701df263a1c42f9c1c6daad337"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_missing_original_task",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_missing_original_task.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 782,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_missing_original_task.stdout",
+        "sha256": "1d4699047f1fe45a715c19321a27c6bc173aae3e4428fd21fc8718cdc68007b4"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_foreign_task",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_foreign_task.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1293,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_foreign_task.stdout",
+        "sha256": "4672b8e16a39b2c942d569199ce7146ed4efb73b5ed0fe5c5b79ae8724346650"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_missing_generation_prefix",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_missing_generation_prefix.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1366,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_missing_generation_prefix.stdout",
+        "sha256": "96a6feca6b9c7d8c8c4d037103ea0b726c4bb0f0ac6f23afbb2dd10896815d68"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_original_mutated_after_read",
+      "stderr": {
+        "bytes": 90,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_original_mutated_after_read.stderr",
+        "sha256": "59754a602eb4b1f329150e7c852b430065c4930105cc5db550dc0f93f5777ddd"
+      },
+      "stdout": {
+        "bytes": 2033,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_original_mutated_after_read.stdout",
+        "sha256": "7fc4ba70cc45c5549f378d166f8c4ef443d83d6a7016f13edabb3322b5e3f6fd"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_create_only_metadata",
+      "stderr": {
+        "bytes": 90,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_create_only_metadata.stderr",
+        "sha256": "59754a602eb4b1f329150e7c852b430065c4930105cc5db550dc0f93f5777ddd"
+      },
+      "stdout": {
+        "bytes": 2011,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_create_only_metadata.stdout",
+        "sha256": "ed8547865fc29e0434c4707099adfe0e8a500c56339633b743b32085101fed6a"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_changed_prompt",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_changed_prompt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1295,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_changed_prompt.stdout",
+        "sha256": "09bfa1dd61c838c4c78e1aa58a94a11586f7b397fda231623bdcafbbccee624c"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_changed_system",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_changed_system.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1295,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_changed_system.stdout",
+        "sha256": "97855c949255544eaeb9931bab1760ff98680a42c3d02a12240202d8971f7eb6"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_changed_policy",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_changed_policy.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1295,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_changed_policy.stdout",
+        "sha256": "01bf1bb1a1900eba4cca2624b4506e1e71aa3ef894842c0b37cb6ae127a35a11"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_trailing_wire",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_trailing_wire.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1356,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_trailing_wire.stdout",
+        "sha256": "59c1be552bb3721369e02a62f4f924b370cbd01276f6f370e5d87b18ab49e39a"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_nonprivate_wire",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_nonprivate_wire.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 889,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_nonprivate_wire.stdout",
+        "sha256": "3e8b9c6925188a2d960ebcb31cb12e7c4805d39224d602ce976835bd7c775971"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_symlink_wire",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_symlink_wire.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 886,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_symlink_wire.stdout",
+        "sha256": "281af792bfa1abc940c9daca7d8626660596e18e9e0d5163bba9bdfb81091dca"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_leading_zero",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_leading_zero.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 951,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_leading_zero.stdout",
+        "sha256": "d8da74e824ff042e1d0763f1986250cf023f618c284df99fe7c02032c9a77b6a"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_invalid_UTF8",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_invalid_UTF8.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 889,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_invalid_UTF8.stdout",
+        "sha256": "b74eb8dcef825c867d17427cd7c90cb7b9669c96f9c176ece1aab3b17feda586"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_NUL",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_NUL.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 880,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_NUL.stdout",
+        "sha256": "351c838f468d5eb030fc623cecd73f66174edbc168403bc535bdab684a2bd3b1"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_missing_end",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_missing_end.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1354,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_missing_end.stdout",
+        "sha256": "2ffa17529b0b788c1aaac6e05d02acd7cee2147f59b4d9bdafabed39f19b5740"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_history_over_limit",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_history_over_limit.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1299,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_history_over_limit.stdout",
+        "sha256": "fb29c7ca4c74165da9a019cbc5f5065addeb5bc550a1ab550dd6aec41890edb6"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_foreign_owner_hash",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_foreign_owner_hash.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1299,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_foreign_owner_hash.stdout",
+        "sha256": "00459ffbcdd416b1c5cbe2a2ad67022d1b8ec83bcf387d50fbf1ceed1b974c7d"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_current_observation_reused",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_current_observation_reused.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1369,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_current_observation_reused.stdout",
+        "sha256": "7e2291b1b01d8af54187e089956364af77c42c42e9cfb569053389dd597e3ce6"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_invented_reasoning",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_invented_reasoning.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1361,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_invented_reasoning.stdout",
+        "sha256": "d713395e0a8539696e326e9c6676f57f600505e7df2ae1fa4933f0305499040a"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "native_disabled_branch",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_disabled_branch.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-2817368e-mobile251-closure-r1/whole-product251-r1/lfm/native_disabled_branch.stdout",
+        "sha256": "448684102e032a3a22f7e6173fba3882799faab9b6203c74d916415d6d3ae6ff"
+      }
+    }
+  ]
+}
