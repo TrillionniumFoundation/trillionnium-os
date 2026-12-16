@@ -1,0 +1,141 @@
+{
+  "actual261_host_wrappers_validated": false,
+  "actual_product_qualified": false,
+  "actual_signer_source": {
+    "bytes": 62624,
+    "path": "/home/qq/hepta-71b9-signing261-r1/sign261.py",
+    "sha256": "96c35cbc3972b9e870d3cd803e488f9255c64ede2078789d39e2b4d7e508f333"
+  },
+  "assertions": 109,
+  "case_count": 30,
+  "cases": [
+    {
+      "name": "unfrozen_actual_pins_rejected_before_io",
+      "passed": true
+    },
+    {
+      "name": "verify_only_cannot_enter_sign_once",
+      "passed": true
+    },
+    {
+      "name": "changed_family_host_subset_mismatch_rejected",
+      "passed": true
+    },
+    {
+      "name": "synthetic_top_level_three_family_delta_accepts",
+      "passed": true
+    },
+    {
+      "name": "wrong_nested_from_frozen260_rejected",
+      "passed": true
+    },
+    {
+      "name": "unapproved_modelprofile_source_change_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_mechanical_manifest_change_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_reviewed_broker_sha_rejected",
+      "passed": true
+    },
+    {
+      "name": "new_source_member_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_baseline_jar_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_baseline_class_count_rejected",
+      "passed": true
+    },
+    {
+      "name": "removed_class_rejected",
+      "passed": true
+    },
+    {
+      "name": "unapproved_changed_family_rejected",
+      "passed": true
+    },
+    {
+      "name": "unapproved_added_family_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_changed_members_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_native_delta_count_rejected",
+      "passed": true
+    },
+    {
+      "name": "exact_frozen_delta_mutation_rejected",
+      "passed": true
+    },
+    {
+      "name": "synthetic44_plus_fixed054_worker_preserves45",
+      "passed": true
+    },
+    {
+      "name": "native_current_mutation_rejected",
+      "passed": true
+    },
+    {
+      "name": "native259_baseline_mutation_rejected",
+      "passed": true
+    },
+    {
+      "name": "native260_baseline_mutation_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_qwen054_worker_rejected_even_if45_agree",
+      "passed": true
+    },
+    {
+      "name": "old44_changed_despite_frozen45_agreement_rejected",
+      "passed": true
+    },
+    {
+      "name": "sign_once_ast_preserved_except_exact_package_version",
+      "passed": true
+    },
+    {
+      "name": "credential_helper_only_inside_sign_once",
+      "passed": true
+    },
+    {
+      "name": "single_signer_invocation_site_retained",
+      "passed": true
+    },
+    {
+      "name": "verify_only_branch_excludes_sign_once",
+      "passed": true
+    },
+    {
+      "name": "explicit261_roots_and_frozen_identity",
+      "passed": true
+    },
+    {
+      "name": "actual_preliminary_broker_wrapper_cannot_replace_final261",
+      "passed": true
+    },
+    {
+      "name": "relabeling_preliminary_broker_without_actual_final_mode_rejected",
+      "passed": true
+    }
+  ],
+  "credential_access_attempted": false,
+  "key_material_access_attempted": false,
+  "model_executions": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta261.signer.host-boundaries.v1",
+  "signer_invocations": 0,
+  "synthetic_metadata_and_mutations": true
+}

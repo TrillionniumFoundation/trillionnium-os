@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.sico-hashfence-combined-native-build.v1",
+  "passed": true,
+  "source_base_head": "5456dafb576a1c212904bdf03dda0e1792602f5c",
+  "worker": {
+    "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/libhepta_local_vlm_runner.so",
+    "bytes": 158128,
+    "sha256": "1bfe6d1d69aadf5debd410f1f8af258c760176284de0f4fb32b522cd34dff3a7"
+  },
+  "worker_cpp": {
+    "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/native/vlm-worker.cpp",
+    "bytes": 36848,
+    "sha256": "afff5707b6d2a646a43038b0781827d80e00bf1c0ccdb2bce6bfc54f1f0ec504"
+  },
+  "source_manifest": {
+    "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/SOURCE.json",
+    "bytes": 10697,
+    "sha256": "7569296268c9c70e5ea8bf348a933e4011be8c76f308915ab9588d2d40e737d1"
+  },
+  "build_receipt": {
+    "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/BUILD-RECEIPT.json",
+    "bytes": 9708,
+    "sha256": "427f8b9178508dda4eda291d8ad717cb0eacc52093a504ffd69f610b5ecb0b09"
+  },
+  "sico_profile": {
+    "id": "sico-gui-4b-q4_0",
+    "directory": "sico-gui-model",
+    "architecture": "qwen35",
+    "tokenizer_pre": "qwen35",
+    "tokenizer_model": "gpt2",
+    "template_bytes": 7756,
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "model": {
+      "name": "Sico-GUI-4B-Q4_0.gguf",
+      "bytes": 2634336864,
+      "sha256": "5038943f1ac81f928b3a99428bff791c9549200ff920a20d4bd98b93cb67cdc4"
+    },
+    "projector": {
+      "name": "mmproj-Sico-GUI-4B-f16.gguf",
+      "bytes": 672423552,
+      "sha256": "94a13556cfb9079d96a6e04787e587a18829cbb6b04f42e4831999e72b9777e3"
+    },
+    "application_mode": "explicit_tools",
+    "ordinary_app_runtime_qualified": false
+  },
+  "actual_GGUF_audit": {
+    "path": "/home/qq/hepta-razr-20261209-96bb/sico-profile-166/full-weights-audit-r2/Sico-GUI-4B-Q4_0.gguf.json",
+    "bytes": 66426,
+    "sha256": "6b5f4f51ff58b6c68c5f283c89113c0c44dbb85843897d39ff23d8ce0efe9423"
+  },
+  "actual_template": {
+    "path": "/home/qq/hepta-razr-20261209-96bb/sico-profile-166/full-weights-audit-r2/Sico-GUI-4B-Q4_0.gguf.chat_template.jinja",
+    "bytes": 7756,
+    "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+  },
+  "reviewed_four_line_profile_compiled": true,
+  "all_other_worker_bytes_equal_frozen167": true,
+  "HashFence_preserved": true,
+  "native_profile_strings_in_actual_binary": true,
+  "hash_fence_qualification": {
+    "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/hash-policy-host-r1/RESULT.json",
+    "bytes": 2747,
+    "sha256": "6a18a33460f1d7a1a3a4fbffd7317296e54a07ffcb6d50a559b05a9c642c4526"
+  },
+  "prior_separate_Sico_Java_qualification": {
+    "path": "/home/qq/hepta-razr-20261209-96bb/sico-profile-166/host-profile-r1/RESULT.json",
+    "bytes": 46247,
+    "sha256": "7af940846287a55fb8558cb1fad7f2cc81e153cf4448d506ad1c318c4f96180e"
+  },
+  "prior_qualification_is_not_combined168_execution": true,
+  "final168_complete_JAR_qualification_pending": true,
+  "phone_contacted": false,
+  "model_inference_performed": false,
+  "ordinary_app_runtime_qualified": false
+}

@@ -1,0 +1,30 @@
+{
+  "result.json": {
+    "sha256": "cd242e4daf23b49b36b0b7d7f62c0c7bcf930a31c44d445027bcef33507f20fb",
+    "bytes": 386838
+  },
+  "step-03-action.json": {
+    "sha256": "b5723665b2e9b1dfdb00610a57c5ba596c58d22f8b3760c2bf3a5df333ec5990",
+    "bytes": 143583
+  },
+  "native-calendar-input-attempt.json": {
+    "sha256": "267a6baa9951a50e2b4d0dcb6d063be574923c603fbe75f6aee9eb7977692ef5",
+    "bytes": 11057
+  },
+  "native-calendar-ocr-registration.json": {
+    "sha256": "411a78ff9d514b89fa175fb6ecb5d336b339f72ef99bb108d29fe3653cdc2913",
+    "bytes": 45716
+  },
+  "native-calendar-original-ocr-proposal.json": {
+    "sha256": "96ffc1721847aa34a8ed795a9cf868772f0378e81bad0a9fad7a3aa087fc013f",
+    "bytes": 18440
+  },
+  "failed-native-census.json": {
+    "sha256": "3b2a7c6725f7860d5340dc683fbefd8d0ed9cab46b79566ea6878d87dcdfec4f",
+    "bytes": 1447
+  },
+  "background-binding.json": {
+    "sha256": "8842c6a7424acf5bd361e871ce35f799f27421640c0b32e68ef5bada7e85d7c0",
+    "bytes": 8748
+  }
+}

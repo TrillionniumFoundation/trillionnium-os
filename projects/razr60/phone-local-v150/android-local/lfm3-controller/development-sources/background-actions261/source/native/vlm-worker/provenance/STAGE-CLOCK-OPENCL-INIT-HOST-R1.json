@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.vlm.stage-clock-host.v1",
+  "passed": true,
+  "sources": {
+    "native/stage-clock.h": {
+      "bytes": 1641,
+      "sha256": "c357de9b80631ff94e49fa22049776280b27f4626931d1788d1d50e5cf047ee4"
+    },
+    "tests/stage-clock-test.cpp": {
+      "bytes": 2097,
+      "sha256": "bf1ace95b662bc9950120d0c6e8f7e3f1638f4fa89a77de5087d2ad180dca238"
+    },
+    "tools/test_stage_clock.py": {
+      "bytes": 2430,
+      "sha256": "fcd2e74bc8a1b47f92a12f33e8ddbe8d2116033b42f14feb0cec210665c658c5"
+    }
+  },
+  "phone_contacted": false,
+  "model_inference_performed": false,
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/native",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/source-r4/tests/stage-clock-test.cpp",
+        "-o",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/stage-clock-r4/stage-clock-test"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "execute",
+      "argv": [
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/vlm-opencl-init-r1/stage-clock-r4/stage-clock-test"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "bytes": 85,
+        "sha256": "e89c447b4cb44ce97edf5e0cf892f26f53a39dbbaba1519627051b5d5b096546"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "result": {
+    "passed": true,
+    "checks": 6,
+    "phone_contacted": false,
+    "model_inference_performed": false
+  },
+  "sources_unchanged": true
+}

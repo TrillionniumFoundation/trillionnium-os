@@ -1,0 +1,23 @@
+{
+  "all_apps_qualified_claimed": false,
+  "budgets_guards_and_retry_policy_preserved": true,
+  "business_success_claimed": false,
+  "complete_jar_sha256": "3b0db0212b55b8d14489ba14977dc90f65cfe710030f09c102eb5b5ba65be384",
+  "publisher_phone_operations": 0,
+  "qwen4_minimum_available_memory_bytes": 8421225472,
+  "qwen4_phone_executed": false,
+  "qwen4_phone_imported": false,
+  "schema": "hepta261.public-status.v1",
+  "scope": "Installation/source publication snapshot; subsequent business outcomes are recorded independently.",
+  "signed_apk_sha256": "a1a7935660022c69a7a1fef87f7065e00e53f895e9a5f30b8a3d34a292bcaeaa",
+  "snapshot_row_rebind260_included": true,
+  "source_changes": [
+    "Current-history Snapshot row rebind",
+    "Fixed boot and typed profile-gate diagnostics",
+    "Seven bounded observation timing stages",
+    "General progress-reconciliation prompt"
+  ],
+  "state": "Built twice, qualified on the complete final JAR, same-certificate signed and preserve-data installed.",
+  "user_goal_complete_claimed": false,
+  "version_code": 261
+}
