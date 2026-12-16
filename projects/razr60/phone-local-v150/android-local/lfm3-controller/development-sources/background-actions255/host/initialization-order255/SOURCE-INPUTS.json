@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.helper-initialization-source-inputs.v1",
+  "files": [
+    {
+      "path": "ReorderInitialization.java",
+      "bytes": 10193,
+      "sha256": "a632cc6c6a640635ff134fa816396040aaa2bd20497ad25db9ddb3baa2c15cad"
+    },
+    {
+      "path": "InsertActivation.java",
+      "bytes": 11898,
+      "sha256": "b442d8d8a989e3c4772727176d19db6ab7fd51882b9fd57046c0962a636646f8"
+    },
+    {
+      "path": "TOOL-PINS.json",
+      "bytes": 3569,
+      "sha256": "7d47ea2930f2cb01a631eae47210a942f27184cf84af3312b50e60bfb4c58c86"
+    },
+    {
+      "path": "build_initialization.py",
+      "bytes": 4713,
+      "sha256": "d7ca257388a42cd05c1b5e78fedd73a1f66f1649fcd8a0e97b3685aa3ea3f887"
+    },
+    {
+      "path": "RETAINED-INPUTS.json",
+      "bytes": 289,
+      "sha256": "db211b3300bccbd31614c6081b7a7c36c4b6be1df72357bf49a329ed2fb1176d"
+    }
+  ]
+}
