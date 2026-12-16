@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.mobi047.prefill512.source-derivation.v1",
+  "passed": true,
+  "base_head": "8f09298c4d7081eba243b33bee43389f1dd31b39",
+  "base_root": "/home/alex/hepta-razr-phone083-root31de-20261128-model-r5/repo",
+  "candidate_root": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo",
+  "phone_operations": 0,
+  "model_or_accelerator_execution": false,
+  "parameters": {
+    "moe_slot_bank": 256,
+    "n_batch": 512,
+    "n_ubatch": 512,
+    "trained_top_k": 8,
+    "decode_window": 8,
+    "context_tokens": 8192,
+    "cache_prompt": false,
+    "speculative": false
+  },
+  "changes": [
+    {
+      "relative": "native/runtime-candidates/mobi047/controller-runtime.cpp",
+      "before": {
+        "path": "/home/alex/hepta-razr-phone083-root31de-20261128-model-r5/repo/native/runtime-candidates/mobi047/controller-runtime.cpp",
+        "bytes": 15853,
+        "sha256": "a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566"
+      },
+      "after": {
+        "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/native/runtime-candidates/mobi047/controller-runtime.cpp",
+        "bytes": 15853,
+        "sha256": "2ad2dca98a6c11075254b749543c3df530860390df1e6c026b132707227ab0c7"
+      },
+      "whole_inverse_equal": true,
+      "splices": [
+        {
+          "before": "    p.n_batch = 256;\n",
+          "after": "    p.n_batch = 512;\n"
+        },
+        {
+          "before": "    p.n_ubatch = 256;\n",
+          "after": "    p.n_ubatch = 512;\n"
+        }
+      ]
+    },
+    {
+      "relative": "native/runtime-candidates/mobi047/worker-protocol.h",
+      "before": {
+        "path": "/home/alex/hepta-razr-phone083-root31de-20261128-model-r5/repo/native/runtime-candidates/mobi047/worker-protocol.h",
+        "bytes": 5199,
+        "sha256": "22dc9120b757dd81bc1abd2ddb66bc1e550cd7eab9085f22504fc8f46fdb88b7"
+      },
+      "after": {
+        "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/native/runtime-candidates/mobi047/worker-protocol.h",
+        "bytes": 5210,
+        "sha256": "212f31ce59c536215efec02513a711931eb2022cf54f3b082c129869f85ef911"
+      },
+      "whole_inverse_equal": true,
+      "splices": [
+        {
+          "before": "constexpr const char * control_schema = \"hepta.mobi047.control.v1\";",
+          "after": "constexpr const char * control_schema = \"hepta.mobi047.prefill512.control.v1\";"
+        }
+      ]
+    },
+    {
+      "relative": "native/runtime-candidates/mobi047/mobi-worker.cpp",
+      "before": {
+        "path": "/home/alex/hepta-razr-phone083-root31de-20261128-model-r5/repo/native/runtime-candidates/mobi047/mobi-worker.cpp",
+        "bytes": 26221,
+        "sha256": "d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5"
+      },
+      "after": {
+        "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/native/runtime-candidates/mobi047/mobi-worker.cpp",
+        "bytes": 26259,
+        "sha256": "e50ed58df40a5a854931901624338f51ea949610e71bad43afa8b4cf244b6ced"
+      },
+      "whole_inverse_equal": true,
+      "splices": [
+        {
+          "before": "                      {\"ubatch\", 256}, {\"cache_slots\", 8}, {\"minimum_available_bytes\", memory_floor_bytes},",
+          "after": "                      {\"batch\", 512}, {\"ubatch\", 512}, {\"cache_slots\", 8}, {\"minimum_available_bytes\", memory_floor_bytes},"
+        },
+        {
+          "before": "receipt[\"schema\"] = \"hepta.mobi047.request.v1\";",
+          "after": "receipt[\"schema\"] = \"hepta.mobi047.prefill512.request.v1\";"
+        },
+        {
+          "before": "terminal[\"schema\"] = \"hepta.mobi047.task-terminal.v1\";",
+          "after": "terminal[\"schema\"] = \"hepta.mobi047.prefill512.task-terminal.v1\";"
+        }
+      ]
+    },
+    {
+      "relative": "src/org/trillionnium/hepta/local/Mobi047Contract.java",
+      "before": {
+        "path": "/home/alex/hepta-razr-phone083-root31de-20261128-model-r5/repo/src/org/trillionnium/hepta/local/Mobi047Contract.java",
+        "bytes": 15390,
+        "sha256": "1d40d3d9cd2e14d19867694116325fcd244b04bef35f342ebfc3e82de27677f7"
+      },
+      "after": {
+        "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/src/org/trillionnium/hepta/local/Mobi047Contract.java",
+        "bytes": 15455,
+        "sha256": "30c1385cff30488da7efb72dfd381321c0a9a78c723fcfc798652146658b1542"
+      },
+      "whole_inverse_equal": true,
+      "splices": [
+        {
+          "before": "public static final String CONTROL=\"hepta.mobi047.control.v1\",REQUEST=\"hepta.mobi047.request.v1\";",
+          "after": "public static final String CONTROL=\"hepta.mobi047.prefill512.control.v1\",REQUEST=\"hepta.mobi047.prefill512.request.v1\";"
+        },
+        {
+          "before": "runtime_manifest_sha256 trained_top_k bank ubatch cache_slots minimum_available_bytes scope_entered",
+          "after": "runtime_manifest_sha256 trained_top_k bank batch ubatch cache_slots minimum_available_bytes scope_entered"
+        },
+        {
+          "before": "number(value,\"trained_top_k\",8);number(value,\"bank\",256);number(value,\"ubatch\",256);number(value,\"cache_slots\",8);",
+          "after": "number(value,\"trained_top_k\",8);number(value,\"bank\",256);number(value,\"batch\",512);number(value,\"ubatch\",512);number(value,\"cache_slots\",8);"
+        },
+        {
+          "before": "task.common(value,\"hepta.mobi047.task-terminal.v1\");",
+          "after": "task.common(value,\"hepta.mobi047.prefill512.task-terminal.v1\");"
+        }
+      ]
+    }
+  ],
+  "unchanged_boundaries": [
+    {
+      "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/native/runtime-candidates/mobi047/controller-runtime.h",
+      "bytes": 2414,
+      "sha256": "e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/native/runtime-candidates/mobi047/controller-contract.h",
+      "bytes": 3132,
+      "sha256": "36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/native/runtime-candidates/mobi047/model-pins.h",
+      "bytes": 5347,
+      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/native/runtime-candidates/mobi047/runtime-dependencies.json",
+      "bytes": 1464,
+      "sha256": "928c2e45cd28d4ab48417695581cd0f76f3a5e0c8b0033038ba12ebea14f5856"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/native/runtime-candidates/mobi047/model-pins/SHA256SUMS",
+      "bytes": 4417,
+      "sha256": "83ccf0b0234649a692371f8d54155350e2b27b13bd8d4bbfa4d98ddb917de454"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/src/org/trillionnium/hepta/local/Mobi047Pins.java",
+      "bytes": 8848,
+      "sha256": "06caada1d124b31f60ef0d14bdcac1f41851ce29162baa011305fd0f3ed21ddc"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/src/org/trillionnium/hepta/local/Mobi047InferenceAdapter.java",
+      "bytes": 44289,
+      "sha256": "b901f9eea23a5117bfa0c5ec9c20ea96ac57dd10fc4336e9e11d4e606aa9b11d"
+    },
+    {
+      "path": "/home/alex/hepta-razr-mobi047-prefill512-20261128-sourceaudit-r1/repo/src/org/trillionnium/hepta/local/Mobi047ProcessSession.java",
+      "bytes": 11123,
+      "sha256": "3ef8cb60173c41df90865835dad78eaaa9fe7c9df843175b509ebdbfc2deb8a4"
+    }
+  ],
+  "initial_author_failure_preserved": "derive_sources.py mistakenly named Mobi047Process.java; actual Mobi047ProcessSession.java is now fully verified unchanged",
+  "worker_pin_pending_actual_build": true,
+  "apk_packaged": false,
+  "installed": false
+}
