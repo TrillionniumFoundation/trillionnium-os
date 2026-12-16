@@ -1,0 +1,21 @@
+{
+  "all_apps_qualified": false,
+  "business_success": false,
+  "complete_jar_sha256": "5e020d19b6657c31779265a2be8ec58c5d6c63c68703cbfff3a556ac6982516c",
+  "publisher_phone_operations": 0,
+  "qwen4_minimum_available_memory_bytes": 8421225472,
+  "qwen4_phone_executed": false,
+  "qwen4_phone_imported": false,
+  "schema": "hepta259.public-status.v1",
+  "signed_apk_sha256": "6a42de8cb09b34bcc0249d5cfeb90019338b82097fa23a926d8ff88217ee2eac",
+  "snapshot_row_rebind260_included": false,
+  "source_changes": [
+    "Post-intent fresh complete AX graph for input",
+    "Durable preparation terminal",
+    "Bounded actual launch diagnostics",
+    "Qwen4 fixed054 model profile and local tool protocol"
+  ],
+  "state": "Built, independently rebuilt, HOST qualified, signed, preserve-data installed.259 business validation is pending.",
+  "user_goal_complete": false,
+  "version_code": 259
+}

@@ -1,0 +1,177 @@
+{
+  "actual_signed_apk_materialization_executed_by_this_publication": false,
+  "added_qwen4_member_actual_signed_apk_equality_verified": true,
+  "apk": {
+    "bytes": 49800710,
+    "path": "/home/qq/hepta-71b9-production259-r2/sign-r1/hepta-local-0.259.0-local-qwen4-bg-actions.apk",
+    "sha256": "6a42de8cb09b34bcc0249d5cfeb90019338b82097fa23a926d8ff88217ee2eac"
+  },
+  "artifact_count": 23,
+  "files": [
+    {
+      "apk_member": "lib/arm64-v8a/libm048-base.so",
+      "bytes": 1170640,
+      "git_blob": "d7997c4dfd947938e4432e28aecbd88e29efc16c",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-base.so",
+      "sha256": "1fbfb62c8102f2300af28b08b80bdbd0f131d67976b04d46ba5e70448d05de85"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm048-cpu.so",
+      "bytes": 1456504,
+      "git_blob": "701f686ecd5a1b8aad26e131da9759a4c4d6a7e3",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-cpu.so",
+      "sha256": "98623bdcc279b7c7779426bfb7584858cab18bae12251586a2bf540839480615"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm048-hexagon.so",
+      "bytes": 1145440,
+      "git_blob": "99bf6ebd6fa727bd16fdd90487e2e21fbd6da958",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-hexagon.so",
+      "sha256": "28ea1340b0083005649f0cc16f50132d52f0d5d6cd072e8730bf2327ce5d7f38"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm048-htp-v79.so",
+      "bytes": 1003560,
+      "git_blob": "1fe035a315e2fabf4789f375cbd5a219f5d4ee44",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048-htp-v79.so",
+      "sha256": "b38dbb013dc58d7b9869c33c02941b6dbc478c1004337b82eaa15ba101d02214"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm048.so",
+      "bytes": 59096,
+      "git_blob": "4fd8ab658ba584ddc345c79f78c5880e206d0f21",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048.so",
+      "sha256": "bea329b55ddae3ed017aadfd0846df767d016c1f14b43b3484621c32219490b3"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm048a-common.so",
+      "bytes": 3671288,
+      "git_blob": "37524d99948733d93e7601376f627fa0333f4864",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a-common.so",
+      "sha256": "c549942a29bcd4ae90fc754287899452a25f36f192be9d516c600a98796469ff"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm048a.so",
+      "bytes": 3359496,
+      "git_blob": "cc361aa7a6448dcdc9b5907a6c848c9fdbcadecd",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048a.so",
+      "sha256": "7349bc22d899811602a329533567f4dec8e235c0c20732cf1879861e34e73a73"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm048infer.so",
+      "bytes": 2215504,
+      "git_blob": "c35f33c7ad115ee5c40486633d9555e188e4de53",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm048infer.so",
+      "sha256": "d7cfbad9f0aba499568f6b23688edfb8c59af8b200e658269e560539b8af6802"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm08o.so",
+      "bytes": 1235528,
+      "git_blob": "052314f5710a2eec708c97979d625166dea78353",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08o.so",
+      "sha256": "4a24d5bfc1de9ad1495dd0d85c8d1dbedba58b99da1a1313d8bee6c9545772e6"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm08t.so",
+      "bytes": 966000,
+      "git_blob": "2471b39c132eba95c6389d3b98b6f71ecc7d48b6",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm08t.so",
+      "sha256": "d261bc36caa565e615d76cd2b2198bb83b648702d179e70dd463e1139126d44d"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm48.so",
+      "bytes": 961440,
+      "git_blob": "431614bc7d4cc04137cc985064c661a5ff967b4d",
+      "path": "native/runtime-candidates/mobi048/lib/arm64-v8a/libm48.so",
+      "sha256": "33bf262606a7f9d3366c07a18bbea1c2520d358b9d49605728076768e7d95122"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libhepta_mobi054_runner.so",
+      "bytes": 1388256,
+      "git_blob": "9f1b35c0599f921d69d584eb51514d248cbf0fb2",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libhepta_mobi054_runner.so",
+      "sha256": "0a45a728d3cf2af597b919f94bff6475c24b376b5b36ed817f784117672ccd39"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm054-base.so",
+      "bytes": 1158328,
+      "git_blob": "33ac0ca9b1a752a3d89bb8a1b1826d03eddc9e8f",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm054-base.so",
+      "sha256": "deb022f10db6f1b5b714835f2fdfc095c49696b4ae3caecbb42ac6aec7d4e2e7"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm054-cpu.so",
+      "bytes": 1446768,
+      "git_blob": "9329875494d881200d88b6d80577ff13e5795e73",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm054-cpu.so",
+      "sha256": "024cb95541e966d8d12db2ae89fbc2c8f482cfea7e7f9f7b943437635cc82bef"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm054-hexagon.so",
+      "bytes": 1431080,
+      "git_blob": "8ea7f04b394bf5df6415f037c728bdaa185eb9e4",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm054-hexagon.so",
+      "sha256": "64a82f3b95e0fa795c249ee21bc1b0a7260a05631c1e6a8e231791a46c144cf4"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm054-htp-v79.so",
+      "bytes": 1374632,
+      "git_blob": "4e6a118a11c3d7469b0d60d6763a393fd423f300",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm054-htp-v79.so",
+      "sha256": "151a9ef9c33d55957fa4f90602766f055cfc3f32a740b39c706432b8d4df59cc"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm054.so",
+      "bytes": 58200,
+      "git_blob": "c0eb8debb183c66fe1e07a74471f664c39385d5a",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm054.so",
+      "sha256": "eb8ad35901327b8b5d15543e480067204ee11345780a80909f04e4a56c617d85"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm054a-common.so",
+      "bytes": 3873336,
+      "git_blob": "0eef58c89ccae95fe474747883e111f58b8336de",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm054a-common.so",
+      "sha256": "b6188a0cb6011854cd9e53617f5fb4f18f8cc5653f134b85d64d464bea617a91"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm054a.so",
+      "bytes": 4296184,
+      "git_blob": "a399135f45f605f3fd23123589f6b4f1261cf496",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm054a.so",
+      "sha256": "2c951f9d387236b33055e7ba25fb7d50f85b0a835cabbad8f95e01c6ca0892c3"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm05o.so",
+      "bytes": 1168896,
+      "git_blob": "4c1bfb38ea4f560c1537ddd901e5025649ea52f3",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm05o.so",
+      "sha256": "86f5f7fd370377a7108b62ab8ee00fbc3c17c3ef2bc4997e46cddcc379719c1d"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm05t.so",
+      "bytes": 972528,
+      "git_blob": "0925aadbbe58eda364ceaa30ba84c27344902982",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm05t.so",
+      "sha256": "b795aeca636950c7330d3bda513a43da2ac63312455a4456225782319fe34e89"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libm54.so",
+      "bytes": 1233712,
+      "git_blob": "87e4eb505dce40de138e632b5b36483cabc6d90f",
+      "path": "native/runtime-candidates/mobi054/lib/arm64-v8a/libm54.so",
+      "sha256": "ed3c509c0d8f26a5c5ecd0e1037a408cad9be357a351c480a95f26b967b2ab13"
+    },
+    {
+      "apk_member": "lib/arm64-v8a/libhepta_qwen4_054_runner.so",
+      "bytes": 1468840,
+      "git_blob": "59734693f8524b2a6710796a601de1f9fa46f3d2",
+      "path": "native/runtime-candidates/qwen4-mobi054/lib/arm64-v8a/libhepta_qwen4_054_runner.so",
+      "sha256": "68d7b6557baec82f4b419951d72764dcd67426863af1165409e5bc44de660281"
+    }
+  ],
+  "note": "23 generated native files are bound to the exact signed259 APK. The original four private provenance files remain hash-only; full source closure is not claimed.",
+  "original22_native_bytes_unchanged_from258": true,
+  "schema": "hepta259.retained-native-artifacts.v1",
+  "source_sha256_manifest": "SOURCE-MANIFEST.json"
+}
