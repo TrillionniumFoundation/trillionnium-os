@@ -1,0 +1,210 @@
+{
+  "component": "ui_venus",
+  "fa_select": 2,
+  "geniex_release_member": false,
+  "llama_commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
+  "llama_source_commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
+  "mm_fwht": 0,
+  "mm_select": 2,
+  "mmproj": {
+    "bytes": 918165664,
+    "name": "mmproj-UI-Venus-2-9B-f16.gguf",
+    "sha256": "6ef77c3bf87391664be7cd71c595352e7281dabe52f24e961e2deace550f3af2"
+  },
+  "model": {
+    "bytes": 5482832672,
+    "name": "UI-Venus-2-9B-Q4_0.gguf",
+    "sha256": "2e881d6e74899b47b1f0c9052abeeb0a7ff55913dfb18d942a3de3cadb3d1adb"
+  },
+  "model_profile": "ui-venus2-9b-q4_0-f16-mmproj",
+  "native_build_receipt": {
+    "bytes": 21821,
+    "path": "provenance/geniex013/NATIVE-BUILD.json",
+    "sha256": "74d8226f502c683ae547578c8fa42a1b8d25e318a15140d360722e9bf01db0e1"
+  },
+  "ordinary_app_runtime_qualified": false,
+  "phone_contacted": false,
+  "runtime": [
+    {
+      "bytes": 5191872,
+      "name": "libgeniex.so",
+      "sha256": "5f0f73a3f3e48a36dd0f8e77754121dfd74d68f13a7fa82ce59b55ff78c33b8c"
+    },
+    {
+      "bytes": 367776,
+      "name": "libgeniex_plugin_llama_cpp.so",
+      "sha256": "ff120065363d4166b826dcb21343adf0351ac30298b342d8527fecd114413e43"
+    },
+    {
+      "bytes": 1064976,
+      "name": "libggml-base.so",
+      "sha256": "4c13ee2d24b9783c95946944681976b6e0f074af16ff8276d26e90e33f1ff0ff"
+    },
+    {
+      "bytes": 898688,
+      "name": "libggml-cpu.so",
+      "sha256": "b4dcf0ef76f5cf7f9b912e0abb8de3538dbfa59bf04e6078d9d6c822ed137ead"
+    },
+    {
+      "bytes": 1177864,
+      "name": "libggml-hexagon.so",
+      "sha256": "fecd2378fe3cfb27c72fb0a87befe2233d3fb338623ec87d2fb664e76aba9c25"
+    },
+    {
+      "bytes": 1856564,
+      "name": "libggml-htp-v79.so",
+      "sha256": "6e833345dc8f7d324b1544dabb960b1d187b8ca0961e0d1a1fe31b61b25ee350"
+    },
+    {
+      "bytes": 4829432,
+      "name": "libggml-opencl.so",
+      "sha256": "28dd8cf3a83b1deade63734140dcbb76821dfa8f0240bc03e610bae1d60b7a8e"
+    },
+    {
+      "bytes": 30480,
+      "name": "libggml.so",
+      "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47"
+    },
+    {
+      "bytes": 4347192,
+      "name": "libllama-common.so",
+      "sha256": "d30c9ba96dac79cd8f21537215314452e07058a438b4dcce0366ded103d8a512"
+    },
+    {
+      "bytes": 4452696,
+      "name": "libllama.so",
+      "sha256": "5a023502fa2d897a52e8eac74aadb587320480ad91efb02abc4acdd0d289e7a0"
+    },
+    {
+      "bytes": 2080200,
+      "name": "libmtmd.so",
+      "sha256": "a9fb2999e0c44ec30c404de18ceea4f371021795db472788560c6d694f3a6cee"
+    }
+  ],
+  "schema": "hepta.geniex013.worker-packaging.v1",
+  "sdk_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+  "sdk_source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+  "sdk_version": "0.13.0",
+  "source_files": [
+    {
+      "bytes": 12192,
+      "path": "native/ui-venus012-worker/native/app-entry-guard.h",
+      "sha256": "f9d8d6d4cc29257990c9a1d85dda5550157a473511f199683d63b7aa45f24bf5"
+    },
+    {
+      "bytes": 3151,
+      "path": "native/ui-venus012-worker/native/geniex013-bootstrap.h",
+      "sha256": "6ea25c0761e7c6bcc94e560fd75b6a2591167651d405b16b50c631a60adaeb94"
+    },
+    {
+      "bytes": 292,
+      "path": "native/ui-venus012-worker/native/geniex013-selected.h",
+      "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf"
+    },
+    {
+      "bytes": 3630,
+      "path": "native/ui-venus012-worker/native/official-mobile.h",
+      "sha256": "9fa089893f13a1ed809227b38d79bc6600f518a1521aa0cefb30cafff6075c0b"
+    },
+    {
+      "bytes": 2096,
+      "path": "native/ui-venus012-worker/native/parent-death-guard.h",
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "bytes": 2899,
+      "path": "native/ui-venus012-worker/native/phase-timing.h",
+      "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
+    },
+    {
+      "bytes": 4006,
+      "path": "native/ui-venus012-worker/native/probe-worker.c",
+      "sha256": "75a424ca793298a34cea75933f48bc5b43459ad87478ad57f39e04fe59a1a69b"
+    },
+    {
+      "bytes": 1006,
+      "path": "native/ui-venus012-worker/native/publish-appuid.inc",
+      "sha256": "d8113d5b3242a5a9a4f8eb54c7e6ebaee03dedb9d770948145ef18c845cf5fe3"
+    },
+    {
+      "bytes": 7208,
+      "path": "native/ui-venus012-worker/native/sha256-dispatch.h",
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    {
+      "bytes": 50035,
+      "path": "native/ui-venus012-worker/native/vendor/geniex.h",
+      "sha256": "f5329c5c2f0cfb8f7dfccd3c421998f1869fc0aabb11ae40d196b61354e23223"
+    },
+    {
+      "bytes": 1078,
+      "path": "native/ui-venus012-worker/native/vendor/llama/LICENSE",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "bytes": 3362,
+      "path": "native/ui-venus012-worker/native/vendor/llama/PIN.json",
+      "sha256": "6188fe19366714c0e405de86e08142fc20dc38cba3afa70a8d9939a45853f6ff"
+    },
+    {
+      "bytes": 3689,
+      "path": "native/ui-venus012-worker/native/vendor/llama/ggml-alloc.h",
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "bytes": 29832,
+      "path": "native/ui-venus012-worker/native/vendor/llama/ggml-backend.h",
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
+    },
+    {
+      "bytes": 7753,
+      "path": "native/ui-venus012-worker/native/vendor/llama/ggml-cpu.h",
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "bytes": 14040,
+      "path": "native/ui-venus012-worker/native/vendor/llama/ggml-opt.h",
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "bytes": 114152,
+      "path": "native/ui-venus012-worker/native/vendor/llama/ggml.h",
+      "sha256": "b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1"
+    },
+    {
+      "bytes": 11428,
+      "path": "native/ui-venus012-worker/native/vendor/llama/gguf.h",
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
+    },
+    {
+      "bytes": 91980,
+      "path": "native/ui-venus012-worker/native/vendor/llama/llama.h",
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
+    },
+    {
+      "bytes": 14609,
+      "path": "native/ui-venus012-worker/native/venus-runtime.inc",
+      "sha256": "dded2523de145685c171fd3dfe56c9a2e101c00beff6e6c8d7560eb6977a46a9"
+    },
+    {
+      "bytes": 31720,
+      "path": "native/ui-venus012-worker/native/worker-venus.c",
+      "sha256": "470993749a728a988e2817c2b463ffd2e53fd4b2b9f1251fa0de791e84f53368"
+    }
+  ],
+  "worker": {
+    "apk_name": "libhepta_ui_venus_runner.so",
+    "bytes": 59200,
+    "needed": [
+      "libgeniex.so",
+      "libllama.so",
+      "libdl.so",
+      "libm.so",
+      "libc.so"
+    ],
+    "runpath": "$ORIGIN",
+    "sha256": "cbb0ab2776c38476291e125fe855b495c500246dd82072ca8e6283e03d03f189",
+    "source_name": "libhepta_ui_venus_runner.so"
+  },
+  "worker_build_qualified": true
+}

@@ -1,0 +1,223 @@
+{
+  "actual_final_jar_group_count": 16,
+  "full_product_jar": {
+    "bytes": 5432132,
+    "path": "/home/qq/hepta-71b9-production264-r1/build-r1/compiled-app.jar",
+    "sha256": "991047aea4dce4dadf76eb25d592d45872dfeb7f37b34d1fe62029f724e01d9f"
+  },
+  "groups": {
+    "combined": {
+      "original_counts": {},
+      "original_result": {
+        "bytes": 13565,
+        "path": "/home/qq/hepta-71b9-combined264-host-r1/run-r1/RESULT.json",
+        "sha256": "f0e3558d891dc983e1a8cf10ab5fccb5825a741a3196301e9a256e028dc37f78"
+      },
+      "passed": true
+    },
+    "compact": {
+      "original_counts": {},
+      "original_result": {
+        "bytes": 15163,
+        "path": "/home/qq/hepta-71b9-compact264-final-r1/run-r1/RESULT.json",
+        "sha256": "15368efb946e81fdd1cd194b954f62cca749f43aab10b3c9b37272f454f75c8a"
+      },
+      "passed": true
+    },
+    "completed_cleanup": {
+      "original_counts": {
+        "modes.candidate.fixtures.CompletedRecovery264HostTest.java.assertions": 296,
+        "modes.candidate.fixtures.CompletedRecovery264HostTest.java.case_count": 70,
+        "modes.candidate.fixtures.CompletedRecovery264LifecycleHostTest.java.assertions": 51,
+        "modes.candidate.fixtures.CompletedRecovery264LifecycleHostTest.java.case_count": 18
+      },
+      "original_result": {
+        "bytes": 11688,
+        "path": "/home/qq/hepta-71b9-clean-exit-recovery-next-r1/host-full264-r1/RESULT.json",
+        "sha256": "9071d97f052e0ab23c539c1f191eb8fa8e3059469104b8312685b6aa122d798e"
+      },
+      "passed": true
+    },
+    "diagnostics": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 316,
+        "actual_results.0.census.case_count": 21,
+        "actual_results.1.census.assertions": 210,
+        "actual_results.1.census.case_count": 20,
+        "actual_results.2.census.assertions": 234,
+        "actual_results.2.census.case_count": 31
+      },
+      "original_result": {
+        "bytes": 46611,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/diagnostics-r1/RESULT.json",
+        "sha256": "c5b07700c02aeff3204ad9d1c63d069358137bc13af80d5e18ac3bb20a04d770"
+      },
+      "passed": true
+    },
+    "general_permission": {
+      "original_counts": {
+        "tests.GeneralPermissionBindingHostTest.assertions": 54,
+        "tests.GeneralPermissionBindingHostTest.case_count": 10,
+        "tests.GeneralPermissionProtocolHostTest.assertions": 93,
+        "tests.GeneralPermissionProtocolHostTest.case_count": 33,
+        "tests.LegacyPermissionCoordinationHostRunner.assertions": 191,
+        "tests.LegacyPermissionCoordinationHostRunner.case_count": 30
+      },
+      "original_result": {
+        "bytes": 15600,
+        "path": "/home/qq/hepta-71b9-permission264-final-host-r1/host-full264-r1/RESULT.json",
+        "sha256": "c4407b85c84b9ff9c045006064687903c5babcf28a3f0235468f598b9181ec0c"
+      },
+      "passed": true
+    },
+    "generic": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 460,
+        "actual_results.0.census.case_count": 25
+      },
+      "original_result": {
+        "bytes": 27402,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/generic-r1/RESULT.json",
+        "sha256": "859f91bdfa528984722072ccffc5cfb600486da2c12309b77ca781f94197b109"
+      },
+      "passed": true
+    },
+    "launch": {
+      "original_counts": {
+        "assertions": 240,
+        "cases": 28
+      },
+      "original_result": {
+        "bytes": 11952,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/launch-r1/RESULT.json",
+        "sha256": "a8219a363b9a0d6a90ead90377b9d6b95a33c66d8a67f9d848f0442f0b2e51a1"
+      },
+      "passed": true
+    },
+    "observation": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 139,
+        "actual_results.0.census.case_count": 27
+      },
+      "original_result": {
+        "bytes": 31879,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/observation-r1/RESULT.json",
+        "sha256": "02e797c8a01ecc75f005322a40ca85c00f9137e8f4d0a280cc5c15f6a40de02e"
+      },
+      "passed": true
+    },
+    "ordering": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 87,
+        "actual_results.0.census.case_count": 26
+      },
+      "original_result": {
+        "bytes": 33093,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/ordering-r1/RESULT.json",
+        "sha256": "3021b5cb48e43a97472c66ecd3495073be63e6d31380bb740e6669ead3488660"
+      },
+      "passed": true
+    },
+    "permission": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 54,
+        "actual_results.0.census.cases": 21
+      },
+      "original_result": {
+        "bytes": 22049,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/permission-r1/RESULT.json",
+        "sha256": "3c86334195e87a668135e9d29e5a0021073bf5dc3b132fa3794401e031df6b60"
+      },
+      "passed": true
+    },
+    "recovery": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 24,
+        "actual_results.0.census.cases": 11
+      },
+      "original_result": {
+        "bytes": 19281,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/recovery-r1/RESULT.json",
+        "sha256": "049ab7c6668115850ec0d20102af53ee56a927c2ce751d7c9c61f6bf335341b1"
+      },
+      "passed": true
+    },
+    "snapshot": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 567,
+        "actual_results.0.census.case_count": 23,
+        "actual_results.1.census.assertions": 14,
+        "actual_results.2.census.assertions": 101,
+        "actual_results.2.census.cases": 23,
+        "actual_results.3.census.assertions": 26,
+        "actual_results.3.census.cases": 5
+      },
+      "original_result": {
+        "bytes": 48683,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/snapshot-r1/RESULT.json",
+        "sha256": "07012a3aa9129e5ab7fb3329b12c3ec75de8e87081b81e07a80f8450c4a85bb5"
+      },
+      "passed": true
+    },
+    "timing": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 128,
+        "actual_results.0.census.case_count": 13
+      },
+      "original_result": {
+        "bytes": 25155,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/timing-r1/RESULT.json",
+        "sha256": "3c0e0592e1ba87346e1217a38ae49760f990ce2fbc2e251aecfc3f148956ba94"
+      },
+      "passed": true
+    },
+    "trace": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 21,
+        "actual_results.0.census.case_count": 8,
+        "actual_results.1.census.assertions": 37,
+        "actual_results.1.census.case_count": 14
+      },
+      "original_result": {
+        "bytes": 39146,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/trace-r1/RESULT.json",
+        "sha256": "6475f33ec7fa28293045bfbd34b316f56d731d2391b9d0c85ba800120e5db1e9"
+      },
+      "passed": true
+    },
+    "vl": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 207,
+        "actual_results.0.census.case_count": 24,
+        "actual_results.1.census.case_count": 12,
+        "actual_results.2.census.assertions": 83,
+        "actual_results.2.census.case_count": 32
+      },
+      "original_result": {
+        "bytes": 52033,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/vl-r1/RESULT.json",
+        "sha256": "43ad01809f25be813c88ddf74b29eafb89002208be677aefefa400feb06de4ad"
+      },
+      "passed": true
+    },
+    "window": {
+      "original_counts": {
+        "actual_results.0.census.assertions": 134,
+        "actual_results.0.census.case_count": 22
+      },
+      "original_result": {
+        "bytes": 30528,
+        "path": "/home/qq/hepta-71b9-final264-existing-host-r1/window-r1/RESULT.json",
+        "sha256": "f39b5b52fb759c433800692a14619509fd3b4168e4bfe54b496c37cdca52340f"
+      },
+      "passed": true
+    }
+  },
+  "original_statuses": {
+    "bytes": 16202,
+    "path": "/home/qq/hepta-71b9-production264-inputs-r1/ACTUAL-JOB-STATUS.json",
+    "sha256": "7922408bb44f4cc8d6a324a0cddf606226490ea11ee4ede8c967f8301a9f3a7a"
+  },
+  "phone_operations": 0,
+  "schema": "hepta264.actual-host-summary.v1"
+}

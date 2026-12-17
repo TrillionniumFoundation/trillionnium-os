@@ -1,0 +1,80 @@
+{
+  "android_or_phone_execution_claimed": false,
+  "fixtures": {
+    "host/tests/completed_cleanup/CompletedRecovery264HostTest.java": {
+      "bytes": 24790,
+      "path": "/home/qq/hepta-71b9-clean-exit-recovery-next-r1/tests-r2/CompletedRecovery264HostTest.java",
+      "sha256": "b47e1ead8dbdef17326682c5444c2bee2e57ae9e501de95ccfc45e95bc97cf60"
+    },
+    "host/tests/completed_cleanup/CompletedRecovery264LegacyHostTest.java": {
+      "bytes": 10155,
+      "path": "/home/qq/hepta-71b9-clean-exit-recovery-next-r1/tests-r2/CompletedRecovery264LegacyHostTest.java",
+      "sha256": "2593b719dd1376467ab1aa0aff485869308183a9c6591812e224a088566dbbcf"
+    },
+    "host/tests/completed_cleanup/CompletedRecovery264LifecycleHostTest.java": {
+      "bytes": 12352,
+      "path": "/home/qq/hepta-71b9-clean-exit-recovery-next-r1/tests-r2/CompletedRecovery264LifecycleHostTest.java",
+      "sha256": "9d14284c8fc0e4625207a640a6b789779c484232d293c8359146336cc1cdc0f2"
+    },
+    "host/tests/completed_cleanup/ProfileSystemHomeHistoryHostTest.java": {
+      "bytes": 13458,
+      "path": "/home/qq/hepta-71b9-clean-exit-recovery-next-r1/tests-r2/ProfileSystemHomeHistoryHostTest.java",
+      "sha256": "e29009edb008e8f16731f78d118722d27b664ae856d0e3991812ec74d93af65a"
+    },
+    "host/tests/general_permission/GeneralPermissionBindingHostTest.java": {
+      "bytes": 12888,
+      "path": "/home/qq/hepta-71b9-general-permission-initialization-r1/host-r1/tests/GeneralPermissionBindingHostTest.java",
+      "sha256": "03661e79b4e5ad5d622364b2684b8469968161a1af0b78550228dd69fa73b2b7"
+    },
+    "host/tests/general_permission/GeneralPermissionProtocolHostTest.java": {
+      "bytes": 15382,
+      "path": "/home/qq/hepta-71b9-general-permission-initialization-r1/host-r1/tests/GeneralPermissionProtocolHostTest.java",
+      "sha256": "b67e75d5a8d17ec919ceb8cb254a1bafed1da0c0beab335fb5ab9a12eecc599a"
+    },
+    "host/tests/general_permission/LegacyPermissionCoordinationHostRunner.java": {
+      "bytes": 2791,
+      "path": "/home/qq/hepta-71b9-general-permission-initialization-r1/host-r1/tests/LegacyPermissionCoordinationHostRunner.java",
+      "sha256": "03a046a7ad2ae5e66e94ccdd445ae336b5ebfe99133cfc0589be41d215a0efa3"
+    },
+    "host/tests/general_permission/PermissionInitialWindowCoordinationHostTest.java": {
+      "bytes": 29136,
+      "path": "/home/qq/hepta-71b9-general-permission-initialization-r1/host-r1/tests/PermissionInitialWindowCoordinationHostTest.java",
+      "sha256": "51b35f39cbf2b7e2d11c646e5b6d08592c18e7f4b43d8627205bd1738dee54ae"
+    },
+    "host/tests/launch/GeneralLaunchPhase264HostTest.java": {
+      "bytes": 22551,
+      "path": "/home/qq/hepta-71b9-general-launch264-r3/tests/GeneralLaunchPhase264HostTest.java",
+      "sha256": "a9b4c52adadbc563185e4be6bc0efcdc378fad46bd964495afdae3e630574451"
+    },
+    "host/tests/launch/android/os/SystemClock.java": {
+      "bytes": 214,
+      "path": "/home/qq/hepta-71b9-general-launch264-r3/tests/android/os/SystemClock.java",
+      "sha256": "c8e2682e8e35e0d1b35098e8dd61ee774bbae37016cda4d1e16fc906db941f38"
+    }
+  },
+  "historical_private_android_originals_published": false,
+  "host_absolute_dependency_paths_retained": true,
+  "runners": {
+    "run_completed_cleanup264_final.py": {
+      "bytes": 10406,
+      "path": "/home/qq/hepta-71b9-clean-exit-recovery-next-r1/run_host_r2.py",
+      "sha256": "fa44b32a6b97709183440ccadd9e0af24b88a3de114b36a77bf4eecfa555129a"
+    },
+    "run_launch264_final.py": {
+      "bytes": 10973,
+      "path": "/home/qq/hepta-71b9-final264-existing-host-r1/run_launch264_final.py",
+      "sha256": "1fcf8866d018fcc08ccdbbe8d97ff882ecd5330bcb78752f138d59edccd72c76"
+    },
+    "run_permission264_final.py": {
+      "bytes": 6901,
+      "path": "/home/qq/hepta-71b9-permission264-final-host-r1/run_host.py",
+      "sha256": "8be12cb758b23aabf9f017727a887a45780256bf201dd6195b51eb900f2da71d"
+    },
+    "run_regression264_final_r2.py": {
+      "bytes": 15714,
+      "path": "/home/qq/hepta-71b9-final264-existing-host-r1/run_regression264_final_r2.py",
+      "sha256": "4d7dcdea0349bbade261d6de8ff97a20857a4b2992cbe08d2558e04ba929bb3d"
+    }
+  },
+  "schema": "hepta264.new-fixtures.v1"
+}

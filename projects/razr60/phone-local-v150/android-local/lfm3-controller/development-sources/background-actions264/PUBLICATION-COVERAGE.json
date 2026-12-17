@@ -1,0 +1,16 @@
+{
+  "all_unchanged_public_git_blobs_verified_against263": true,
+  "changed_or_added_source_members": 17,
+  "complete_host_source_members": 1602,
+  "complete_public_build_closure": false,
+  "new_java_sources": 3,
+  "omitted_generated_native_members": 24,
+  "omitted_private_provenance_members": 4,
+  "public_exact_source_members": 1574,
+  "schema": "hepta264.publication-coverage.v1",
+  "source_manifest": {
+    "bytes": 236105,
+    "path": "/home/qq/hepta-71b9-production264-r1/SOURCE-MANIFEST.json",
+    "sha256": "964a76e38a9814e51c3fd6d4c37acd4b4ee72690121aed9ea69b734a6714d8a3"
+  }
+}

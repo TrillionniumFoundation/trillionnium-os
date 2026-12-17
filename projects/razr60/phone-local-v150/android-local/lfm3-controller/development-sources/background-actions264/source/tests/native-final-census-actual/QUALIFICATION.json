@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.native-final-census.qualifications.v1",
+  "base": "e5ae98f249373b45b3b4cc28358dc52e50bf72e0",
+  "production_files": {
+    "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java": {
+      "baseline_sha256": "b14da2217f0bdbff89754e92af94f88e44cd19cc8a87589654e239e7ed05d931",
+      "candidate_sha256": "c4f87a21d50e775e45673b6bc39f5837a616406d745b751d8468340a1fbc675b"
+    },
+    "src/org/trillionnium/hepta/local/NativeActionSnapshotCheck.java": {
+      "baseline_sha256": "347ee42cced3c9b8940751619176bf5f5539498d99ce5e410f230e2494694712",
+      "candidate_sha256": "1ed345950c14451279f2b3d8879ef7c6e8a23c98aeb39529271b24eb539ea6d6"
+    }
+  },
+  "fixtures": {
+    "7a25e7610e364b9c885e0c08a4e73b85-form-history.json": "813732bf572b581aff69d9fbb5e1d1bbfe0e6417de985eb39733b823509f9e35",
+    "step-04-action.json": "0fa966a6ee041640a0e23ee7f924c4faf46858fd6122962863125b4d91a70813",
+    "result.json": "b0f7dfbd16c45d82bc05c9c8d66542172b421f7ff155bae5cf803902fb5edebd"
+  },
+  "method_scope_migration": {
+    "method": "readNativeActionGraph",
+    "prior_commit": "7164407b82e19adcbf1c8a788502f517362f48ca",
+    "original_whole_method_comparison_retained": true,
+    "required_qualification": "same final JAR native-pixel-census-retry.scope-prerequisite.v1",
+    "change": "single 121-byte PIXELS final-only prefix; original AX body exact; new policy qualification mandatory"
+  }
+}

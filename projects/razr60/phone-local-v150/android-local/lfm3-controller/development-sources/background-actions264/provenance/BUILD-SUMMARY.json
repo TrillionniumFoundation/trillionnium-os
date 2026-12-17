@@ -1,0 +1,61 @@
+{
+  "added_classes": 8,
+  "added_java": 3,
+  "business_success_claimed": false,
+  "closure": {
+    "bytes": 386754,
+    "path": "/home/qq/hepta-71b9-production264-r1/CLOSURE.json",
+    "sha256": "714d2e26698ab8173559beac3c65fd604cb917b36c3a0ba3edcc63730edcec96"
+  },
+  "compiled_app": {
+    "bytes": 5432132,
+    "path": "/home/qq/hepta-71b9-production264-r1/build-r1/compiled-app.jar",
+    "sha256": "991047aea4dce4dadf76eb25d592d45872dfeb7f37b34d1fe62029f724e01d9f"
+  },
+  "first_build": {
+    "bytes": 241645,
+    "path": "/home/qq/hepta-71b9-production264-r1/build-r1/RESULT.json",
+    "sha256": "c881e7df6ed80a3855c536d1e500de93d40cf3440f4312dff6d1a1efb8d47f72"
+  },
+  "independent_rebuild_equality": {
+    "all_69_payload_members_byte_identical": true,
+    "complete_java_sources_recompiled": 408,
+    "previous_result": {
+      "bytes": 241645,
+      "path": "/home/qq/hepta-71b9-production264-r1/build-r1/RESULT.json",
+      "sha256": "c881e7df6ed80a3855c536d1e500de93d40cf3440f4312dff6d1a1efb8d47f72"
+    },
+    "reused_compiler_objects": 0,
+    "whole_jar_byte_identical": true,
+    "whole_unsigned_apk_byte_identical": true
+  },
+  "java_classes": 1836,
+  "java_sources": 408,
+  "mobi056_included": false,
+  "native_members_preserved_from263": 45,
+  "no_internet_permission": true,
+  "passed": true,
+  "payload_members": 69,
+  "portable_to_16k_page_devices": false,
+  "schema": "hepta264.build-summary.v1",
+  "second_build": {
+    "bytes": 242073,
+    "path": "/home/qq/hepta-71b9-production264-r1/build-r2/RESULT.json",
+    "sha256": "08f5475ab335d980c8ea41e8cd6dc1d702bff205f53d83c2eba08836b386378f"
+  },
+  "source_manifest": {
+    "bytes": 236105,
+    "path": "/home/qq/hepta-71b9-production264-r1/SOURCE-MANIFEST.json",
+    "sha256": "964a76e38a9814e51c3fd6d4c37acd4b4ee72690121aed9ea69b734a6714d8a3"
+  },
+  "source_members": 1602,
+  "target_page_size_bytes": 4096,
+  "unchanged263_classes_byte_identical": 1742,
+  "unsigned_apk": {
+    "bytes": 49821214,
+    "path": "/home/qq/hepta-71b9-production264-r1/build-r1/current-unsigned.apk",
+    "sha256": "7f6a0a05a0b74112163b8410bf72e8ea222a5f531483a1a5b51530433795ab1f"
+  },
+  "version_code": 264,
+  "version_name": "0.264.0-local-bg-launch-cleanup"
+}

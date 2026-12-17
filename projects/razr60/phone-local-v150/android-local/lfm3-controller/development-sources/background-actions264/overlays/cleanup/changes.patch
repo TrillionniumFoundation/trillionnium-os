@@ -1,0 +1,633 @@
+--- a/src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java
++++ b/src/org/trillionnium/hepta/background/GeneralAppCompletedRecovery.java
+@@ -0,0 +1,248 @@
++package org.trillionnium.hepta.background;
++
++import java.nio.charset.StandardCharsets;
++import java.util.Arrays;
++import java.util.HashSet;
++import java.util.Set;
++import org.json.JSONArray;
++import org.json.JSONObject;
++
++/** A bounded completed-process origin can request a new read-only census.
++ * Neither serialized broker output nor this origin proves current absence.
++ * Only the original complete recovery sampler may produce the separate proof. */
++public final class GeneralAppCompletedRecovery {
++    public static final String ORIGIN_SCHEMA="hepta.general-app-completed-broker-origin.v1";
++    public static final String RECOVERY_SCHEMA="hepta.general-app-completed-current-absence.v1";
++    public static final int MAX_ORIGIN=16384,MAX_BROKER=2097152;
++    private static final String[] BASE_FILES={"RESULT.json","RESOURCE-RESULT.json","BROKER-DRAIN.json","broker-output-stream.txt"};
++    private static final String[] PERMISSION_FILES={"GENERAL-PERMISSION-START.json","GENERAL-PERMISSION-RESULT.json"};
++    private GeneralAppCompletedRecovery(){}
++    public interface Originals {byte[] read(String name,int maximum)throws Exception;}
++    public static final class Origin {
++        private final byte[] original;
++        public final String sha256,task,generation,runtimeGeneration,modelProfile;
++        public final long observed;
++        private Origin(byte[] bytes,JSONObject value)throws Exception{
++            original=bytes.clone();sha256=GeneralAppContract.sha(original);
++            task=s(value,"task_id");generation=s(value,"generation");runtimeGeneration=s(value,"runtime_generation");
++            modelProfile=s(value,"model_profile");observed=n(value,"observed_elapsed_ms");
++        }
++        public byte[] bytes(){return original.clone();}
++        public JSONObject json()throws Exception{return GeneralAppContract.object(original);}
++        public void requireLease(GeneralAppContract.Lease lease,int boot,long now)throws Exception{
++            JSONObject value=json();
++            need(lease!=null&&boot==lease.boot&&n(value,"boot_count")==boot&&now>=observed&&observed>=lease.created,
++                    "GENERAL_COMPLETED_BOOT_CLOCK");
++            need(task.equals(lease.task)&&generation.equals(lease.generation)&&n(value,"owner_uid")==lease.ownerUid
++                    &&s(value,"journal_sha256").equals(lease.journalSha256)&&s(value,"target_sha256").equals(lease.target.sha256)
++                    &&s(value,"scope_sha256").equals(lease.scope.sha256),"GENERAL_COMPLETED_LEASE_CHANGED");
++        }
++    }
++    /** Called only after the original Run retired and the owned Process has a
++     * nonblocking zero exit. Every supplied fact remains eligibility, not authority. */
++    public static Origin capture(GeneralAppContract.Lease lease,String runtime,String profile,int boot,long observed,
++            boolean retired,boolean cancellationDrained,boolean visualDrained,boolean permissionDrained,
++            boolean processExited,Integer exitCode,boolean eof,boolean overflow,boolean readFailed,
++            boolean drainWorkFinished,boolean permissionPresent,Originals originals)throws Exception{
++        need(lease!=null&&originals!=null&&runtime!=null&&runtime.matches("[0-9a-f]{32}")&&profile!=null
++                &&profile.length()>0&&profile.length()<=160,"GENERAL_COMPLETED_ARGUMENTS");
++        need(retired&&cancellationDrained&&visualDrained&&permissionDrained&&processExited
++                &&Integer.valueOf(0).equals(exitCode)&&eof&&!overflow&&!readFailed&&drainWorkFinished,
++                "GENERAL_COMPLETED_OWNED_WORK_NOT_FINISHED");
++        JSONObject files=new JSONObject();
++        for(String name:BASE_FILES)files.put(name,pin(originals.read(name,bound(name))));
++        if(permissionPresent)for(String name:PERMISSION_FILES)files.put(name,pin(originals.read(name,bound(name))));
++        JSONObject value=new JSONObject().put("schema",ORIGIN_SCHEMA).put("task_id",lease.task).put("generation",lease.generation)
++                .put("owner_uid",lease.ownerUid).put("target_sha256",lease.target.sha256).put("scope_sha256",lease.scope.sha256)
++                .put("journal_sha256",lease.journalSha256).put("runtime_generation",runtime).put("model_profile",profile)
++                .put("boot_count",boot).put("observed_elapsed_ms",observed).put("operation_retired",true)
++                .put("cancellation_worker_drained",true).put("visual_capture_drained",true).put("permission_worker_drained",true)
++                .put("process_exit_observed",true).put("exit_code",0).put("output_eof",true)
++                .put("output_overflow",false).put("output_read_failed",false).put("drain_work_finished",true)
++                .put("permission_preparation_present",permissionPresent).put("original_files",files)
++                .put("independent_current_absence_required",true).put("provides_cleanup_proof",false)
++                .put("historical_cleanup_rewritten",false).put("grants_action_authority",false);
++        return read(value.toString().getBytes(StandardCharsets.UTF_8),lease,boot,observed,originals);
++    }
++    public static Origin read(byte[] bytes,GeneralAppContract.Lease lease,int boot,long now,Originals originals)throws Exception{
++        need(bytes!=null&&bytes.length>0&&bytes.length<=MAX_ORIGIN&&originals!=null,"GENERAL_COMPLETED_ORIGIN_BOUND");
++        JSONObject v=GeneralAppContract.object(bytes);
++        GeneralAppContract.keys(v,"schema","task_id","generation","owner_uid","target_sha256","scope_sha256","journal_sha256",
++                "runtime_generation","model_profile","boot_count","observed_elapsed_ms","operation_retired","cancellation_worker_drained",
++                "visual_capture_drained","permission_worker_drained","process_exit_observed","exit_code","output_eof","output_overflow",
++                "output_read_failed","drain_work_finished","permission_preparation_present","original_files",
++                "independent_current_absence_required","provides_cleanup_proof","historical_cleanup_rewritten","grants_action_authority");
++        need(ORIGIN_SCHEMA.equals(s(v,"schema"))&&s(v,"runtime_generation").matches("[0-9a-f]{32}")
++                &&!s(v,"model_profile").isEmpty()&&s(v,"model_profile").length()<=160,"GENERAL_COMPLETED_ORIGIN_DOMAIN");
++        for(String key:Arrays.asList("operation_retired","cancellation_worker_drained","visual_capture_drained","permission_worker_drained",
++                "process_exit_observed","output_eof","drain_work_finished","independent_current_absence_required"))flag(v,key,true);
++        for(String key:Arrays.asList("output_overflow","output_read_failed","provides_cleanup_proof","historical_cleanup_rewritten","grants_action_authority"))flag(v,key,false);
++        need(n(v,"exit_code")==0&&v.get("permission_preparation_present") instanceof Boolean,"GENERAL_COMPLETED_ORIGIN_STATUS");
++        Origin origin=new Origin(bytes,v);origin.requireLease(lease,boot,now);
++        need("CLEANUP_UNKNOWN".equals(lease.state)&&lease.spawned&&lease.display>1,"GENERAL_COMPLETED_ORIGINAL_STATE");
++        JSONObject refs=v.getJSONObject("original_files");boolean permission=v.getBoolean("permission_preparation_present");
++        if(permission)GeneralAppContract.keys(refs,"RESULT.json","RESOURCE-RESULT.json","BROKER-DRAIN.json","broker-output-stream.txt",
++                "GENERAL-PERMISSION-START.json","GENERAL-PERMISSION-RESULT.json");
++        else GeneralAppContract.keys(refs,BASE_FILES);
++        JSONObject originalsRead=new JSONObject();byte[] broker=null;
++        for(String name:BASE_FILES){
++            byte[] data=checkedOriginal(refs,name,originals);
++            if(name.equals("broker-output-stream.txt"))broker=data;else originalsRead.put(name,GeneralAppContract.object(data));
++        }
++        requireTask(originalsRead.getJSONObject("RESULT.json"),lease,origin.runtimeGeneration,origin.modelProfile);
++        JSONObject resource=originalsRead.getJSONObject("RESOURCE-RESULT.json");
++        need("hepta.general-app-resource-terminal.v1".equals(s(resource,"schema")),"GENERAL_COMPLETED_RESOURCE_DOMAIN");
++        identity(resource,lease);flag(resource,"cleanup_known",false);flag(resource,"cancellation_worker_drained",true);
++        need(n(resource,"physical_input_count")==0,"GENERAL_COMPLETED_RESOURCE_PHYSICAL");
++        requireModel(resource.getJSONObject("model_cleanup"),lease);
++        need(PublicProfileBusinessAbsenceRecovery.same(resource.getJSONObject("model_cleanup"),
++                originalsRead.getJSONObject("RESULT.json").getJSONObject("model_cleanup"))
++                &&PublicProfileBusinessAbsenceRecovery.same(resource.getJSONObject("model_cleanup"),lease.json().getJSONObject("model_cleanup")),
++                "GENERAL_COMPLETED_MODEL_IDENTITY");
++        requireDrain(originalsRead.getJSONObject("BROKER-DRAIN.json"),lease,broker,origin.observed);
++        requireBroker(GeneralAppContract.object(broker),lease,origin.observed);
++        if(permission)requirePermission(GeneralAppContract.object(checkedOriginal(refs,PERMISSION_FILES[0],originals)),
++                GeneralAppContract.object(checkedOriginal(refs,PERMISSION_FILES[1],originals)),lease,origin.observed);
++        return origin;
++    }
++    private static byte[] checkedOriginal(JSONObject refs,String name,Originals originals)throws Exception{
++        JSONObject p=refs.getJSONObject(name);GeneralAppContract.keys(p,"bytes","sha256");
++        long size=n(p,"bytes");need(size>0&&size<=bound(name)&&ProfileIdentity.hash(s(p,"sha256")),"GENERAL_COMPLETED_ORIGINAL_PIN");
++        byte[] bytes=originals.read(name,bound(name));
++        need(bytes!=null&&bytes.length==size&&s(p,"sha256").equals(GeneralAppContract.sha(bytes)),"GENERAL_COMPLETED_ORIGINAL_CHANGED");return bytes;
++    }
++    private static JSONObject pin(byte[] bytes)throws Exception{
++        need(bytes!=null&&bytes.length>0,"GENERAL_COMPLETED_ORIGINAL_EMPTY");
++        return new JSONObject().put("bytes",bytes.length).put("sha256",GeneralAppContract.sha(bytes));
++    }
++    public static int bound(String name)throws Exception{
++        if("broker-output-stream.txt".equals(name))return MAX_BROKER;
++        need(Arrays.asList(BASE_FILES).contains(name)||Arrays.asList(PERMISSION_FILES).contains(name),"GENERAL_COMPLETED_ORIGINAL_NAME");
++        return GeneralAppContract.MAX_JOURNAL;
++    }
++    private static void identity(JSONObject v,GeneralAppContract.Lease l)throws Exception{
++        need(l.task.equals(s(v,"task_id"))&&l.generation.equals(s(v,"generation"))
++                &&l.target.sha256.equals(s(v,"target_sha256"))&&l.scope.sha256.equals(s(v,"scope_sha256")),
++                "GENERAL_COMPLETED_RECORD_IDENTITY");
++    }
++    private static void requireTask(JSONObject t,GeneralAppContract.Lease l,String runtime,String profile)throws Exception{
++        need("hepta.general-app-task-terminal.v1".equals(s(t,"schema"))&&l.task.equals(s(t,"task_id"))
++                &&l.generation.equals(s(t,"generation"))&&l.target.sha256.equals(s(t,"target_sha256"))
++                &&l.intent.ownerSha256.equals(s(t,"owner_sha256"))&&runtime.equals(s(t,"runtime_generation"))
++                &&profile.equals(s(t,"model_profile")),"GENERAL_COMPLETED_TASK_IDENTITY");
++        flag(t,"cleanup_known",false);flag(t,"cancellation_worker_drained",true);flag(t,"cancellation_worker_failed",false);
++        flag(t,"visual_capture_drained",true);flag(t,"external_model_used",false);
++        need(n(t,"physical_input_count")==0,"GENERAL_COMPLETED_TASK_PHYSICAL");
++        requireModel(t.getJSONObject("model_cleanup"),l);
++    }
++    private static void requireModel(JSONObject m,GeneralAppContract.Lease l)throws Exception{
++        GeneralAppContract.keys(m,"cleanup_known","process_started","process_exit_observed","exit_code","generation","task_id","receipt_valid","receipt_sha256");
++        flag(m,"cleanup_known",true);need(l.task.equals(s(m,"task_id"))&&m.get("process_started") instanceof Boolean
++                &&m.get("process_exit_observed") instanceof Boolean&&m.get("receipt_valid") instanceof Boolean,"GENERAL_COMPLETED_MODEL_DOMAIN");
++        if(m.getBoolean("process_started")){
++            flag(m,"process_exit_observed",true);GeneralAppContract.integer(m,"exit_code");
++        }else{flag(m,"process_exit_observed",false);need(m.get("exit_code")==JSONObject.NULL,"GENERAL_COMPLETED_MODEL_NO_PROCESS");}
++        Object generation=m.get("generation"),receipt=m.get("receipt_sha256");
++        need((generation==JSONObject.NULL||generation instanceof String)&&
++                (receipt==JSONObject.NULL||receipt instanceof String&&ProfileIdentity.hash((String)receipt)),"GENERAL_COMPLETED_MODEL_FIELDS");
++    }
++    private static void requireDrain(JSONObject d,GeneralAppContract.Lease l,byte[] broker,long observed)throws Exception{
++        GeneralAppContract.keys(d,"schema","task_id","generation","finished_elapsed_ms","captured_bytes","captured_sha256","output_eof",
++                "output_overflow","output_read_failed","stream","process_exit_observed","exit_code","exit_observation","diagnostic_only","provides_cleanup_proof");
++        need("hepta.general-app-broker-drain.v1".equals(s(d,"schema"))&&l.task.equals(s(d,"task_id"))
++                &&l.generation.equals(s(d,"generation"))&&n(d,"finished_elapsed_ms")>=l.created
++                &&n(d,"finished_elapsed_ms")<=observed&&n(d,"captured_bytes")==broker.length
++                &&s(d,"captured_sha256").equals(GeneralAppContract.sha(broker)),"GENERAL_COMPLETED_DRAIN_IDENTITY");
++        flag(d,"output_eof",true);flag(d,"output_overflow",false);flag(d,"output_read_failed",false);
++        flag(d,"process_exit_observed",true);flag(d,"diagnostic_only",true);flag(d,"provides_cleanup_proof",false);
++        need(n(d,"exit_code")==0&&"nonblocking_after_drain".equals(s(d,"exit_observation")),"GENERAL_COMPLETED_DRAIN_EXIT");
++        JSONObject stream=d.getJSONObject("stream");
++        GeneralAppContract.keys(stream,"schema","file","limit_bytes","opened","bytes_written","synced","closed",
++                "path_identity_checked_after_writes","drain_finished","persistence_failure","receipt_failure","diagnostic_only","provides_cleanup_proof");
++        need("hepta.general-app-broker-output-stream.v1".equals(s(stream,"schema"))&&"broker-output-stream.txt".equals(s(stream,"file"))
++                &&n(stream,"limit_bytes")==MAX_BROKER&&n(stream,"bytes_written")==broker.length
++                &&stream.get("persistence_failure")==JSONObject.NULL&&stream.get("receipt_failure")==JSONObject.NULL,
++                "GENERAL_COMPLETED_STREAM_IDENTITY");
++        for(String key:Arrays.asList("opened","synced","closed","path_identity_checked_after_writes","drain_finished","diagnostic_only"))flag(stream,key,true);
++        flag(stream,"provides_cleanup_proof",false);
++    }
++    /** Known ordinary profile cleanup shape only. Unknown/detached/retained
++     * variants keep the old manual recovery path, never a guessed conversion. */
++    private static void requireBroker(JSONObject b,GeneralAppContract.Lease l,long observed)throws Exception{
++        need("hepta.background-broker-terminal.v1".equals(s(b,"schema"))&&l.generation.equals(s(b,"generation"))
++                &&n(b,"display_id")==l.display&&"RELEASED".equals(s(b,"state"))
++                &&l.scope.sha256.equals(s(b,"display_scope_sha256")),"GENERAL_COMPLETED_BROKER_IDENTITY");
++        flag(b,"release_confirmed",true);flag(b,"profile_custody_retained",false);flag(b,"public_scope_admission_retired",true);
++        need(b.get("boot_count_read_retirement_failure")==JSONObject.NULL,"GENERAL_COMPLETED_BROKER_BOOT");
++        JSONObject p=b.getJSONObject("profile_cleanup");
++        need("hepta.profile-task-cleanup.v1".equals(s(p,"schema"))&&l.generation.equals(s(p,"generation"))
++                &&n(p,"display_id")==l.display&&l.target.sha256.equals(s(p,"target_sha256"))
++                &&n(p,"user_id")==l.target.profile.userId&&n(p,"user_serial")==l.target.profile.serial
++                &&n(p,"full_uid")==l.target.fullUid,"GENERAL_COMPLETED_PROFILE_IDENTITY");
++        for(String key:Arrays.asList("cleanup_known","live_tasks_absent","recents_tasks_absent"))flag(p,key,true);
++        flag(p,"foreign_tasks_present",false);flag(p,"identity_unknown",false);
++        JSONArray owned=p.getJSONArray("owned_tasks");need(owned.length()<=32&&(!l.launchAttempted||owned.length()>0),"GENERAL_COMPLETED_OWNED_BOUND");
++        Set<Integer> expected=new HashSet<Integer>(),leaves=new HashSet<Integer>();
++        for(int i=0;i<owned.length();i++){
++            JSONObject row=owned.getJSONObject(i);GeneralAppContract.keys(row,"task_id","parent_task_id","task_token_id","user_id","user_serial","full_uid","live_absent","recents_absent");
++            int leaf=GeneralAppContract.integer(row,"task_id"),parent=GeneralAppContract.integer(row,"parent_task_id");
++            need(leaf>0&&parent>0&&leaf!=parent&&leaves.add(leaf)&&ProfileIdentity.uuid(s(row,"task_token_id"))
++                    &&n(row,"user_id")==l.target.profile.userId&&n(row,"user_serial")==l.target.profile.serial
++                    &&n(row,"full_uid")==l.target.fullUid,"GENERAL_COMPLETED_OWNED_IDENTITY");
++            flag(row,"live_absent",true);flag(row,"recents_absent",true);expected.add(leaf);expected.add(parent);
++        }
++        JSONObject h=p.getJSONObject("public_foreign_recent_history");
++        GeneralAppContract.keys(h,"schema","target_sha256","foreign_dormant_history_preserved","nonphysical_history_preserved",
++                "history_refusal_latched","history_refusal_reason","history_preservation_scope","physical_history_frozen",
++                "unrelated_physical_history_changes_observed","recents_presentation_changes_observed","protected_history_sha256",
++                "current_protected_history_sha256","baseline_elapsed_ms","current_elapsed_ms","baseline_raw_sha256","current_raw_sha256",
++                "nonowned_history_sha256","baseline_task_ids","owned_task_ids","owned_target_absent","serialized_task_ids_grant_authority");
++        need("hepta.public-profile-history-custody.v2".equals(s(h,"schema"))&&l.target.sha256.equals(s(h,"target_sha256"))
++                &&"nonphysical_and_unresolved_recents".equals(s(h,"history_preservation_scope"))
++                &&h.get("history_refusal_reason")==JSONObject.NULL,"GENERAL_COMPLETED_HISTORY_DOMAIN");
++        for(String key:Arrays.asList("foreign_dormant_history_preserved","nonphysical_history_preserved","owned_target_absent"))flag(h,key,true);
++        for(String key:Arrays.asList("history_refusal_latched","physical_history_frozen","serialized_task_ids_grant_authority"))flag(h,key,false);
++        need(h.get("unrelated_physical_history_changes_observed") instanceof Boolean
++                &&h.get("recents_presentation_changes_observed") instanceof Boolean,"GENERAL_COMPLETED_HISTORY_FLAGS");
++        for(String key:Arrays.asList("protected_history_sha256","current_protected_history_sha256","baseline_raw_sha256","current_raw_sha256","nonowned_history_sha256"))
++            need(ProfileIdentity.hash(s(h,key)),"GENERAL_COMPLETED_HISTORY_DIGEST");
++        need(s(h,"protected_history_sha256").equals(s(h,"current_protected_history_sha256"))
++                &&n(h,"baseline_elapsed_ms")>=l.created&&n(h,"current_elapsed_ms")>=n(h,"baseline_elapsed_ms")
++                &&n(h,"current_elapsed_ms")<=observed,"GENERAL_COMPLETED_HISTORY_CHANGED");
++        Set<Integer> baseline=ids(h.getJSONArray("baseline_task_ids")),current=ids(h.getJSONArray("owned_task_ids"));
++        need(current.equals(expected)&&java.util.Collections.disjoint(baseline,current)
++                &&"owned_target_only_with_unrelated_physical_history_audited".equals(s(p,"recents_absence_scope")),"GENERAL_COMPLETED_HISTORY_MEMBERSHIP");
++    }
++    private static Set<Integer> ids(JSONArray rows)throws Exception{
++        need(rows.length()<=4096,"GENERAL_COMPLETED_HISTORY_BOUND");Set<Integer> out=new HashSet<Integer>();
++        for(int i=0;i<rows.length();i++){Object v=rows.get(i);need(v instanceof Integer||v instanceof Long,"GENERAL_COMPLETED_HISTORY_ID_TYPE");
++            long id=((Number)v).longValue();need(id>0&&id<=Integer.MAX_VALUE&&out.add((int)id),"GENERAL_COMPLETED_HISTORY_ID");}
++        return out;
++    }
++    private static void requirePermission(JSONObject start,JSONObject terminal,GeneralAppContract.Lease l,long observed)throws Exception{
++        need("hepta.general-app-permission-start.v1".equals(s(start,"schema"))
++                &&"hepta.general-app-permission-terminal.v1".equals(s(terminal,"schema")),"GENERAL_COMPLETED_PERMISSION_DOMAIN");
++        identity(start,l);identity(terminal,l);
++        for(String key:Arrays.asList("owner_sha256","authorization_sha256","owner_goal_sha256","preparation_id"))
++            need(s(start,key).equals(s(terminal,key)),"GENERAL_COMPLETED_PERMISSION_IDENTITY");
++        need(l.intent.ownerSha256.equals(s(start,"owner_sha256"))&&l.authorizationSha256.equals(s(start,"authorization_sha256"))
++                &&ProfileIdentity.hash(s(start,"owner_goal_sha256"))&&ProfileIdentity.uuid(s(start,"preparation_id")),
++                "GENERAL_COMPLETED_PERMISSION_OWNER");
++        long began=n(start,"started_elapsed_ms"),deadline=n(start,"deadline_elapsed_ms");
++        need(began>=l.created&&deadline>began&&deadline-began<=GeneralAppPermissionRequest.MAX_PREPARATION_MS&&deadline<=l.expires
++                &&n(terminal,"started_elapsed_ms")==began&&n(terminal,"deadline_elapsed_ms")==deadline
++                &&n(terminal,"finished_elapsed_ms")>=began&&n(terminal,"finished_elapsed_ms")<=observed,"GENERAL_COMPLETED_PERMISSION_CLOCK");
++        flag(terminal,"worker_drained",true);flag(terminal,"retired",true);
++        for(String key:Arrays.asList("permission_grant_supported","business_model_used","business_success_claimed","grants_action_authority"))flag(terminal,key,false);
++        flag(start,"permission_grant_supported",false);flag(start,"business_model_used",false);flag(start,"automatic_retry",false);
++        flag(start,"controller_locator_is_authority",false);
++    }
++    public static JSONObject requireRecovery(JSONObject proof,GeneralAppContract.Lease lease,Origin origin,String request,int boot,long started,long now)throws Exception{
++        need(origin!=null,"GENERAL_COMPLETED_ORIGIN_REQUIRED");origin.requireLease(lease,boot,started);
++        return GeneralAppContract.requireCompletedRecovery(proof,lease,origin,request,boot,started,now);
++    }
++    private static String s(JSONObject j,String k)throws Exception{return GeneralAppContract.string(j,k);}
++    private static long n(JSONObject j,String k)throws Exception{return GeneralAppContract.number(j,k);}
++    private static void flag(JSONObject j,String k,boolean expected)throws Exception{need(Boolean.valueOf(expected).equals(j.get(k)),"GENERAL_COMPLETED_FLAG_"+k.toUpperCase(java.util.Locale.ROOT));}
++    private static void need(boolean v,String code)throws java.io.IOException{GeneralAppContract.need(v,code);}
++}
+--- a/src/org/trillionnium/hepta/background/GeneralAppContract.java
++++ b/src/org/trillionnium/hepta/background/GeneralAppContract.java
+@@ -74,12 +74,25 @@
+     /** The authenticated root producer and the app both validate this new proof.
+      * It reports current absence only; a historical failed close is never changed. */
+     public static JSONObject requireRecovery(JSONObject proof,Lease lease,String request,int boot,long started,long now)throws Exception{
++        return requireRecoveryProof(proof,lease,null,request,boot,started,now);
++    }
++    static JSONObject requireCompletedRecovery(JSONObject proof,Lease lease,GeneralAppCompletedRecovery.Origin origin,
++            String request,int boot,long started,long now)throws Exception{
++        need(origin!=null,"GENERAL_COMPLETED_ORIGIN_REQUIRED");
++        return requireRecoveryProof(proof,lease,origin,request,boot,started,now);
++    }
++    private static JSONObject requireRecoveryProof(JSONObject proof,Lease lease,GeneralAppCompletedRecovery.Origin origin,
++            String request,int boot,long started,long now)throws Exception{
+         need(proof!=null&&lease!=null&&ProfileIdentity.uuid(request)&&started>=0&&now>=started,"GENERAL_RECOVERY_PROOF_ARGUMENTS");
+-        keys(proof,"schema","request_id","task_id","generation","owner_uid","journal_sha256","target_sha256","scope_sha256",
++        if(origin!=null)keys(proof,"schema","request_id","task_id","generation","owner_uid","journal_sha256","target_sha256","scope_sha256",
++                "current_boot_count","request_started_elapsed_ms","finished_elapsed_ms","deadline_elapsed_ms","before","after",
++                "current_controller","current_absence_verified","physical_device_identity_unchanged","historical_cleanup_rewritten",
++                "automatic_resume","grants_action_authority","cleanup_known","physical_presentation_deltas","completed_origin_sha256");
++        else keys(proof,"schema","request_id","task_id","generation","owner_uid","journal_sha256","target_sha256","scope_sha256",
+                 "current_boot_count","request_started_elapsed_ms","finished_elapsed_ms","deadline_elapsed_ms","before","after",
+                 "current_controller","current_absence_verified","physical_device_identity_unchanged","historical_cleanup_rewritten",
+                 "automatic_resume","grants_action_authority","cleanup_known","physical_presentation_deltas");
+-        need(RECOVERY_SCHEMA.equals(string(proof,"schema"))&&request.equals(string(proof,"request_id"))
++        need((origin==null?RECOVERY_SCHEMA:GeneralAppCompletedRecovery.RECOVERY_SCHEMA).equals(string(proof,"schema"))&&request.equals(string(proof,"request_id"))
+                 &&lease.task.equals(string(proof,"task_id"))&&lease.generation.equals(string(proof,"generation"))
+                 &&number(proof,"owner_uid")==lease.ownerUid&&lease.journalSha256.equals(string(proof,"journal_sha256"))
+                 &&lease.target.sha256.equals(string(proof,"target_sha256"))&&lease.scope.sha256.equals(string(proof,"scope_sha256")),
+@@ -88,7 +101,8 @@
+         need(number(proof,"current_boot_count")==boot&&number(proof,"request_started_elapsed_ms")==started
+                 &&number(proof,"deadline_elapsed_ms")==deadline&&finish>=started&&finish<=now&&finish<deadline,
+                 "GENERAL_RECOVERY_PROOF_CLOCK");
+-        lease.requireExpired(boot,started);
++        if(origin==null)lease.requireExpired(boot,started);
++        else{origin.requireLease(lease,boot,started);need(now<deadline&&origin.sha256.equals(string(proof,"completed_origin_sha256")),"GENERAL_COMPLETED_PROOF_ORIGIN");}
+         for(String key:Arrays.asList("current_absence_verified","physical_device_identity_unchanged","cleanup_known"))
+             need(Boolean.TRUE.equals(proof.get(key)),"GENERAL_RECOVERY_PROOF_FLAGS");
+         for(String key:Arrays.asList("historical_cleanup_rewritten","automatic_resume","grants_action_authority"))
+--- a/src/org/trillionnium/hepta/background/GeneralAppRecoveryMain.java
++++ b/src/org/trillionnium/hepta/background/GeneralAppRecoveryMain.java
+@@ -32,7 +32,9 @@
+         final AtomicBoolean emitted=new AtomicBoolean();final ProfileRecoveryBootCount bootReader=new ProfileRecoveryBootCount(SystemClock::elapsedRealtime);
+         String request=null;int exit=70;
+         try{
+-            need(args.length==10&&"--owner-uid".equals(args[0])&&"--journal-sha256".equals(args[2])&&"--request-id".equals(args[4])
++            boolean completedRequest=args.length==12;
++            need((args.length==10||completedRequest&&"--completed-origin-sha256".equals(args[10])&&ProfileIdentity.hash(args[11]))
++                    &&"--owner-uid".equals(args[0])&&"--journal-sha256".equals(args[2])&&"--request-id".equals(args[4])
+                     &&"--started".equals(args[6])&&"--boot".equals(args[8])&&android.os.Process.myUid()==0,"GENERAL_RECOVERY_ARGUMENTS");
+             int owner=Integer.parseInt(args[1]),requestBoot=Integer.parseInt(args[9]);request=args[5];String hash=args[3];
+             long started=Long.parseLong(args[7]),deadline=Math.addExact(started,GeneralAppContract.LIMIT_MS);
+@@ -52,7 +54,10 @@
+             File path=new File(root,GeneralAppContract.JOURNAL);byte[] original=privateFile(path,owner,deadline);
+             need(hash.equals(GeneralAppContract.sha(original)),"GENERAL_RECOVERY_ORIGINAL_CHANGED");
+             GeneralAppContract.Lease lease=new GeneralAppContract.Lease(original,owner);
+-            int boot=bootReader.read(deadline);need(boot==requestBoot,"GENERAL_RECOVERY_BOOT_CHANGED");lease.requireExpired(boot,SystemClock.elapsedRealtime());
++            int boot=bootReader.read(deadline);need(boot==requestBoot,"GENERAL_RECOVERY_BOOT_CHANGED");
++            GeneralAppCompletedRecovery.Origin completed=null;
++            if(completedRequest)completed=completedOrigin(root,lease,request,args[11],owner,boot,deadline);
++            else lease.requireExpired(boot,SystemClock.elapsedRealtime());
+             JSONObject controller=RecoveryControllerIdentity.read(shell,owner,deadline);
+             Object atm=Class.forName("android.app.ActivityTaskManager").getMethod("getService").invoke(null);
+             Object wm=Class.forName("android.view.WindowManagerGlobal").getMethod("getWindowManagerService").invoke(null);
+@@ -63,8 +68,9 @@
+             need(before.getJSONObject("physical").toString().equals(after.getJSONObject("physical").toString()),"GENERAL_RECOVERY_PHYSICAL_IDENTITY_CHANGED");
+             need(controller.toString().equals(RecoveryControllerIdentity.read(shell,owner,deadline).toString()),"GENERAL_RECOVERY_CONTROLLER_CHANGED");
+             need(Arrays.equals(original,privateFile(path,owner,deadline)),"GENERAL_RECOVERY_ORIGINAL_CHANGED");
++            if(completed!=null)need(completed.sha256.equals(completedOrigin(root,lease,request,args[11],owner,boot,deadline).sha256),"GENERAL_COMPLETED_ORIGIN_CHANGED");
+             need(bootReader.read(deadline)==boot&&SystemClock.elapsedRealtime()<deadline,"GENERAL_RECOVERY_FINAL_CLOCK");
+-            JSONObject proof=new JSONObject().put("schema",GeneralAppContract.RECOVERY_SCHEMA).put("request_id",request).put("task_id",lease.task)
++            JSONObject proof=new JSONObject().put("schema",completed==null?GeneralAppContract.RECOVERY_SCHEMA:GeneralAppCompletedRecovery.RECOVERY_SCHEMA).put("request_id",request).put("task_id",lease.task)
+                     .put("generation",lease.generation).put("owner_uid",owner).put("journal_sha256",hash).put("target_sha256",lease.target.sha256)
+                     .put("scope_sha256",lease.scope.sha256).put("current_boot_count",boot).put("request_started_elapsed_ms",started)
+                     .put("finished_elapsed_ms",SystemClock.elapsedRealtime()).put("deadline_elapsed_ms",deadline)
+@@ -72,7 +78,9 @@
+                     .put("physical_presentation_deltas",GeneralAppPhysicalObservation.between(before.getJSONObject("physical_observation"),after.getJSONObject("physical_observation")))
+                     .put("current_absence_verified",true).put("physical_device_identity_unchanged",true)
+                     .put("historical_cleanup_rewritten",false).put("automatic_resume",false).put("grants_action_authority",false).put("cleanup_known",true);
+-            GeneralAppContract.requireRecovery(proof,lease,request,boot,started,SystemClock.elapsedRealtime());
++            if(completed==null)GeneralAppContract.requireRecovery(proof,lease,request,boot,started,SystemClock.elapsedRealtime());
++            else{proof.put("completed_origin_sha256",completed.sha256);
++                GeneralAppCompletedRecovery.requireRecovery(proof,lease,completed,request,boot,started,SystemClock.elapsedRealtime());}
+             emit(emitted,proof);exit=0;
+         }catch(Throwable failure){String code=failure.getMessage();if(code==null||!code.matches("[A-Z0-9_]{1,96}"))code="GENERAL_RECOVERY_UNAVAILABLE";failure(emitted,request,code,failure);}
+         System.exit(exit);
+@@ -125,12 +133,30 @@
+         return new JSONObject().put("complete",true).put("include_disabled",true).put("count",rows.size()).put("exact_name_absent",true)
+                 .put("recorded_id_absent",true).put("snapshot_sha256",ProfileIdentity.sha(rows.toString()));
+     }
++    private static GeneralAppCompletedRecovery.Origin completedOrigin(File root,GeneralAppContract.Lease lease,String request,
++            String expected,int owner,int boot,long deadline)throws Exception{
++        File parent=privateDirectory(new File(root,"general-app-v1"),owner);
++        File task=privateDirectory(new File(parent,lease.task),owner);
++        File attempt=privateDirectory(new File(task,"recovery-"+request),owner);
++        byte[] bytes=privateFile(new File(attempt,"completed-broker-origin.json"),owner,deadline,GeneralAppCompletedRecovery.MAX_ORIGIN);
++        need(expected.equals(GeneralAppContract.sha(bytes)),"GENERAL_COMPLETED_ORIGIN_CHANGED");
++        return GeneralAppCompletedRecovery.read(bytes,lease,boot,SystemClock.elapsedRealtime(),
++                (name,max)->privateFile(new File(task,name),owner,deadline,max));
++    }
++    private static File privateDirectory(File path,int owner)throws Exception{
++        need(path.getCanonicalFile().equals(path),"GENERAL_COMPLETED_PRIVATE_DIRECTORY_PATH");StructStat stat=Os.lstat(path.getPath());
++        need(OsConstants.S_ISDIR(stat.st_mode)&&stat.st_uid==owner&&(stat.st_mode&0777)==0700,"GENERAL_COMPLETED_PRIVATE_DIRECTORY");return path;
++    }
+     private static byte[] privateFile(File path,int owner,long deadline)throws Exception{
++        return privateFile(path,owner,deadline,GeneralAppContract.MAX_JOURNAL);
++    }
++    private static byte[] privateFile(File path,int owner,long deadline,int maximum)throws Exception{
++        need(maximum>0&&maximum<=GeneralAppCompletedRecovery.MAX_BROKER,"GENERAL_RECOVERY_PRIVATE_LIMIT");
+         FileDescriptor fd=Os.open(path.getPath(),OsConstants.O_RDONLY|OsConstants.O_NOFOLLOW|OsConstants.O_CLOEXEC,0);Throwable primary=null;
+         try{StructStat a=Os.fstat(fd);need(OsConstants.S_ISREG(a.st_mode)&&a.st_uid==owner&&a.st_nlink==1&&(a.st_mode&0777)==0600
+-                    &&a.st_size>0&&a.st_size<=GeneralAppContract.MAX_JOURNAL,"GENERAL_RECOVERY_PRIVATE_FILE");
++                    &&a.st_size>0&&a.st_size<=maximum,"GENERAL_RECOVERY_PRIVATE_FILE");
+             ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] b=new byte[8192];int n;
+-            while((n=Os.read(fd,b,0,b.length))>0){need(SystemClock.elapsedRealtime()<deadline&&out.size()+n<=GeneralAppContract.MAX_JOURNAL,"GENERAL_RECOVERY_PRIVATE_BOUND");out.write(b,0,n);}
++            while((n=Os.read(fd,b,0,b.length))>0){need(SystemClock.elapsedRealtime()<deadline&&out.size()+n<=maximum,"GENERAL_RECOVERY_PRIVATE_BOUND");out.write(b,0,n);}
+             need(out.size()==a.st_size&&same(a,Os.fstat(fd))&&same(a,Os.lstat(path.getPath())),"GENERAL_RECOVERY_PRIVATE_CHANGED");return out.toByteArray();
+         }catch(Exception|Error e){primary=e;throw e;}finally{try{Os.close(fd);}catch(Exception|Error e){if(primary==null)throw e;primary.addSuppressed(e);}}
+     }
+--- a/src/org/trillionnium/hepta/local/GeneralAppRecoveryClient.java
++++ b/src/org/trillionnium/hepta/local/GeneralAppRecoveryClient.java
+@@ -21,6 +21,7 @@
+ import org.json.JSONObject;
+ import org.trillionnium.hepta.background.BrokerProtocol;
+ import org.trillionnium.hepta.background.GeneralAppContract;
++import org.trillionnium.hepta.background.GeneralAppCompletedRecovery;
+ import org.trillionnium.hepta.background.GeneralAppRetainedAbsence;
+ import org.trillionnium.hepta.background.GeneralAppPartialPrepareCleanup;
+ import org.trillionnium.hepta.background.PublicProfileAbsenceRecovery;
+@@ -37,23 +38,31 @@
+         QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(context);permit.requireCurrent(context);
+         GeneralAppContract.Lease lease=permit.lease;
+         int boot=Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT);
+-        lease.requireExpired(boot,SystemClock.elapsedRealtime());
++        if(permit.completed==null)lease.requireExpired(boot,SystemClock.elapsedRealtime());
++        else if(boot!=lease.boot)throw new IOException("GENERAL_COMPLETED_RECOVERY_BOOT_CHANGED");
+         File parent=MobiMindPrivateFiles.directory(new File(root.path,"general-app-v1"),false);
+         File task=MobiMindPrivateFiles.directory(new File(parent,lease.task),false);
+         String requestId=UUID.randomUUID().toString();File attempt=MobiMindPrivateFiles.directory(new File(task,"recovery-"+requestId),true);
+         MobiMindPrivateFiles.writeNew(new File(attempt,"original-journal.json"),lease.bytes());
+-        if(boot==lease.boot)cleanupOnce(context,root,task,attempt,permit);
++        final GeneralAppCompletedRecovery.Origin completed=permit.completed==null?null:permit.completed.completedOrigin(lease);
++        if(completed!=null){
++            MobiMindPrivateFiles.writeNew(new File(attempt,"completed-broker-origin.json"),completed.bytes());
++            write(new File(attempt,"cleanup-attempt.json"),new JSONObject().put("schema","hepta.general-app-completed-readonly-attempt.v1")
++                    .put("completed_origin_sha256",completed.sha256).put("request_bytes_attempted",false).put("request_replayed",false)
++                    .put("independent_current_absence_still_required",true).put("provides_cleanup_proof",false));
++        }else if(boot==lease.boot)cleanupOnce(context,root,task,attempt,permit);
+         else write(new File(attempt,"cleanup-attempt.json"),new JSONObject().put("schema","hepta.general-app-cleanup-client.v1")
+                 .put("boot_changed",true).put("request_bytes_attempted",false).put("request_replayed",false).put("independent_current_absence_still_required",true));
+         permit.requireCurrent(context);root.unchanged(context);
+         long started=SystemClock.elapsedRealtime(),deadline=started+GeneralAppContract.LIMIT_MS;
+-        lease.requireExpired(boot,started);
++        if(completed==null)lease.requireExpired(boot,started);else completed.requireLease(lease,boot,started);
+         JSONObject controller=RecoveryControllerIdentity.read(context,android.os.Process.myUid(),deadline);
+         File apk=new File(context.getApplicationInfo().sourceDir).getCanonicalFile();
+         if(!apk.isFile()||!apk.getPath().equals(GeneralAppContract.string(controller,"source_path")))throw new IOException("当前安装路径不能确认");
+         String command="CLASSPATH="+quote(apk.getPath())+" /system/bin/app_process / org.trillionnium.hepta.background.GeneralAppRecoveryMain"
+                 +" --owner-uid "+android.os.Process.myUid()+" --journal-sha256 "+quote(lease.journalSha256)+" --request-id "+quote(requestId)
+-                +" --started "+started+" --boot "+boot;
++                +" --started "+started+" --boot "+boot
++                +(completed==null?"":" --completed-origin-sha256 "+quote(completed.sha256));
+         Process process=new ProcessBuilder("su","-c",command).redirectErrorStream(true).start();
+         Capture capture=new Capture(process);Thread reader=new Thread(capture,"hepta-explicit-absence-output");reader.setDaemon(true);reader.start();
+         boolean exited=process.waitFor(Math.max(1,deadline-SystemClock.elapsedRealtime()+1500),TimeUnit.MILLISECONDS);
+@@ -66,15 +75,24 @@
+         JSONObject proof=null;String error=null;
+         try{
+             if(!exited||process.exitValue()!=0||!capture.eof||capture.overflow||capture.failed)throw new IOException("只读后台状态检查未完成");
+-            proof=GeneralAppContract.requireRecovery(GeneralAppContract.object(bytes),lease,requestId,boot,started,SystemClock.elapsedRealtime());
++            proof=completed==null?GeneralAppContract.requireRecovery(GeneralAppContract.object(bytes),lease,requestId,boot,started,SystemClock.elapsedRealtime()):
++                    GeneralAppCompletedRecovery.requireRecovery(GeneralAppContract.object(bytes),lease,completed,requestId,boot,started,SystemClock.elapsedRealtime());
+             if(!PublicProfileBusinessAbsenceRecovery.same(controller,proof.getJSONObject("current_controller")))throw new IOException("只读后台状态检查安装身份不一致");
+             if(Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT)!=boot)throw new IOException("清理期间设备启动身份变化");
+             permit.requireCurrent(context);root.unchanged(context);
++            if(completed!=null){
++                GeneralAppCompletedRecovery.Origin repeated=GeneralAppCompletedRecovery.read(
++                        MobiMindPrivateFiles.read(new File(attempt,"completed-broker-origin.json"),GeneralAppCompletedRecovery.MAX_ORIGIN,true).bytes,
++                        lease,boot,SystemClock.elapsedRealtime(),(name,max)->MobiMindPrivateFiles.read(new File(task,name),max,true).bytes);
++                if(!completed.sha256.equals(repeated.sha256))throw new IOException("GENERAL_COMPLETED_ORIGIN_CHANGED");
++                receipt.put("completed_origin_sha256",completed.sha256).put("original_business_result_rewritten",false);
++            }
+             receipt.put("current_absence_verified",true);
+             write(new File(attempt,"absence-proof.json"),proof);
+             write(new File(attempt,"before-retire.json"),receipt);
+             MobiMindPrivateFiles.syncDirectory(attempt);
+             permit.requireCurrent(context);
++            if(completed!=null&&SystemClock.elapsedRealtime()>=deadline)throw new IOException("GENERAL_COMPLETED_RECOVERY_FINAL_DEADLINE");
+             Os.remove(new File(root.path,GeneralAppContract.JOURNAL).getPath());MobiMindPrivateFiles.syncDirectory(root.path);
+             receipt.put("journal_retired",true);
+         }catch(Exception failure){error=HeptaAccessibilityService.message(failure);receipt.put("error",error);}
+--- a/src/org/trillionnium/hepta/local/GeneralAppResource.java
++++ b/src/org/trillionnium/hepta/local/GeneralAppResource.java
+@@ -30,7 +30,7 @@
+ /** Existing v4/v5 resource lifecycle beneath a separately authorized general
+  * App task. Original installation types remain distinct. No lifecycle RPC grants AX actions. */
+ final class GeneralAppResource {
+-    interface Owner {void requireCurrent();boolean cancelled();}
++    interface Owner {void requireCurrent();boolean cancelled();default void completedBrokerReady(GeneralAppResource resource){}}
+ 
+         final GeneralAppPreferences.Selection selected;
+         final String task,generation,nonce;
+@@ -52,6 +52,8 @@
+         final BrokerOutput output=new BrokerOutput();
+         volatile boolean outputStreamOpened,outputStreamSynced,outputStreamClosed,outputStreamIdentityChecked,outputDrainFinished;
+         volatile long outputStreamBytes;volatile String outputPersistenceFailure,drainReceiptFailure;
++        private volatile boolean taskTerminalPublished,taskTerminalKnown,drainFinalized;
++        private final java.util.concurrent.atomic.AtomicBoolean completionNotified=new java.util.concurrent.atomic.AtomicBoolean();
+         JSONObject firstCreateFailure;boolean firstCreateFailureSaved;String firstCreateFailureWriteFailure;
+         private volatile org.trillionnium.hepta.background.GeneralAppStartupTrace startupDiagnostic;
+         GeneralAppResource(LocalProbeApplication app,GeneralAppPreferences.Selection selected,String task,Owner owner,GeneralAppTaskIntent intent,String authorizationSha256)throws Exception{
+@@ -546,6 +548,8 @@
+                             .put("diagnostic_only",true).put("provides_cleanup_proof",false);
+                     MobiMindPrivateFiles.writeNew(new File(directory,"BROKER-DRAIN.json"),record.toString().getBytes(StandardCharsets.UTF_8));
+                 }catch(Exception failure){drainReceiptFailure=failure.getClass().getName();}
++                // All existing stream/receipt writes are over. A notification is not cleanup authority.
++                drainFinalized=true;notifyCompletedBroker();
+             }
+         }
+ 
+@@ -555,13 +559,40 @@
+                 ||terminal.getBoolean("cleanup_known")!=known||known&&(!"RELEASED".equals(state)||modelCleanup==null||!modelCleanup.cleanupKnown))
+             throw new IllegalStateException("所选应用任务终结记录归属不一致");
+         MobiMindPrivateFiles.writeNew(new File(directory,"RESULT.json"),terminal.toString().getBytes(StandardCharsets.UTF_8));
++        taskTerminalKnown=known;taskTerminalPublished=true;
+         if(known){
+             GeneralAppContract.Lease current=GeneralAppSession.pending(app);
+             if(!generation.equals(current.generation)||!task.equals(current.task)||!"RELEASED".equals(current.state))
+                 throw new IllegalStateException("所选应用终结记录不属于当前租约");
+             MobiMindPrivateFiles.writeNew(new File(directory,"final-journal.json"),current.bytes());
+             MobiMindPrivateFiles.syncDirectory(directory);Os.remove(journal.getPath());MobiMindPrivateFiles.syncDirectory(files.path);
+-        }
++        }else notifyCompletedBroker();
++    }
++    /** No wait or RPC. Only the original ended Run may request a separate census. */
++    private void notifyCompletedBroker(){
++        if(taskTerminalPublished&&!taskTerminalKnown&&drainFinalized&&completionNotified.compareAndSet(false,true))
++            try{owner.completedBrokerReady(this);}catch(Throwable unavailable){/* Original task evidence remains unchanged. */}
++    }
++    void requireCompletedOwner(GeneralAppContract.Lease lease)throws Exception{
++        if(lease==null||!task.equals(lease.task)||!generation.equals(lease.generation)||display!=lease.display
++                ||!scope.sha256.equals(lease.scope.sha256)||!target().sha256.equals(lease.target.sha256)
++                ||!closing||!"CLEANUP_UNKNOWN".equals(state)||!taskTerminalPublished||taskTerminalKnown||!drainFinalized
++                ||modelCleanup==null||!modelCleanup.cleanupKnown||broker==null||outputPersistenceFailure!=null||drainReceiptFailure!=null)
++            throw new IllegalStateException("GENERAL_COMPLETED_RESOURCE_NOT_READY");
++    }
++    org.trillionnium.hepta.background.GeneralAppCompletedRecovery.Origin completedOrigin(
++            GeneralAppContract.Lease lease,String runtime,String profile,boolean retired,boolean cancellationDrained,
++            boolean visualDrained,boolean permissionDrained)throws Exception{
++        requireCompletedOwner(lease);files.unchanged(app);
++        // This is the retained Process object, never a PID or a diagnostic receipt.
++        int code=broker.exitValue();BrokerOutput.Capture captured=output.capture(null);
++        int currentBoot=Settings.Global.getInt(app.getContentResolver(),Settings.Global.BOOT_COUNT);
++        org.trillionnium.hepta.background.GeneralAppCompletedRecovery.Origin result=
++                org.trillionnium.hepta.background.GeneralAppCompletedRecovery.capture(lease,runtime,profile,currentBoot,
++                        SystemClock.elapsedRealtime(),retired,cancellationDrained,visualDrained,permissionDrained,
++                        true,code,captured.eof,captured.overflow,captured.failed,drainFinalized,permissionBinding!=null,
++                        (name,max)->MobiMindPrivateFiles.read(new File(directory,name),max,true).bytes);
++        requireCompletedOwner(lease);files.unchanged(app);return result;
+     }
+     void modelBeginning()throws Exception{owner.requireCurrent();modelBeginAttempted=true;save(false);}
+     ProfileInstallation target(){return selected.target;}
+--- a/src/org/trillionnium/hepta/local/GeneralAppSession.java
++++ b/src/org/trillionnium/hepta/local/GeneralAppSession.java
+@@ -30,6 +30,7 @@
+     private volatile Operation active;
+     private volatile Operation retiredCancellation;
+     private volatile String lastFinishedTask;
++    private volatile Run completedRun;
+     private volatile String message="输入任务后，将解析明确的应用名称，或由本机模型选择工作资料应用；本机模型在独立后台空间操作。";
+     private static final ThreadLocal<Run> MODEL_CALL=new ThreadLocal<>();
+     private static final ThreadLocal<Run> PREPARING=new ThreadLocal<>();
+@@ -249,7 +250,16 @@
+     }
+     private synchronized void begin(Operation operation){if(active!=null||operation==null||operation.stopped())throw new IllegalStateException("所选应用任务尚未空闲");active=operation;}
+     private synchronized void require(Operation operation){if(active!=operation||operation.stopped())throw new IllegalStateException("所选应用任务已停止或归属已变化");}
+-    private synchronized void finish(Operation operation,String terminal){if(active!=operation)return;retiredCancellation=operation.cancelWorkerDrained()?null:operation;lastFinishedTask=operation instanceof Run?((Run)operation).task:null;active=null;message=operation.present(terminal);changed();}
++    private synchronized void finish(Operation operation,String terminal){if(active!=operation)return;retiredCancellation=operation.cancelWorkerDrained()?null:operation;lastFinishedTask=operation instanceof Run?((Run)operation).task:null;
++        completedRun=operation instanceof Run?(Run)operation:null;if(completedRun!=null)completedRun.finishedPresentation=terminal;
++        active=null;message=operation.present(terminal);changed();if(completedRun!=null)completedBrokerReady(completedRun);}
++    private void completedBrokerReady(Run run){
++        if(run==null||completedRun!=run||active!=null||!run.completedDrainReady||!run.completedHandoff.compareAndSet(false,true))return;
++        try{new Handler(Looper.getMainLooper()).post(()->{
++            try{run.requireCompletedRecovery();recover(run);}
++            catch(Exception unavailable){if(completedRun==run&&active==null){message=run.present(run.finishedPresentation+"\n独立退出核验未开始，原记录保留。");changed();}}
++        });}catch(Throwable unavailable){/* One handoff only; manual recovery remains available. */}
++    }
+     private void startWorker(Operation operation,String name){
+         try{new Thread(operation,name).start();}
+         catch(RuntimeException|Error failure){operation.stop();operation.beforeWorkerFailure();finish(operation,"所选应用任务工作线程未能开始。");throw failure;}
+@@ -264,6 +274,7 @@
+         }
+         private final AtomicReference<State> state=new AtomicReference<>(new State(false,null));
+         boolean stopped(){return state.get().stopped;}
++        boolean retiredAndDrained(){State value=state.get();return value.stopped&&value.claim==null;}
+         void stop(){for(;;){State old=state.get();if(old.stopped)return;
+             if(state.compareAndSet(old,new State(true,old.claim)))return;}}
+         DispatchClaim claim(String attempt){
+@@ -419,6 +430,25 @@
+         final LocalInference inference;
+         final Set<String> consumedAttempts=new HashSet<>();
+         volatile GeneralAppResource resource;volatile Round round;
++        private final AtomicBoolean completedHandoff=new AtomicBoolean();
++        private volatile boolean completedDrainReady,completionRetired;
++        private volatile String finishedPresentation;
++        @Override public void completedBrokerReady(GeneralAppResource observed){
++            if(observed!=resource||observed.owner!=this)return;completedDrainReady=true;session.completedBrokerReady(this);
++        }
++        private void requireCompletedRecovery(){
++            if(session.completedRun!=this||finishedPresentation==null||!completionRetired||!completedDrainReady
++                    ||resource==null||resource.owner!=this||!dispatchGate.retiredAndDrained()||!cancelWorkerDrained()||cancelWorkerFailed
++                    ||visualCapture!=null&&!visualCapture.drained()||permissionPreparation!=null&&!permissionPreparation.drained()
++                    ||inModelCall||service!=HeptaAccessibilityService.connected()||session.app.modelEngine().runtimeGeneration()!=runtime)
++                throw new IllegalStateException("GENERAL_COMPLETED_RUN_NOT_RETIRED");
++        }
++        org.trillionnium.hepta.background.GeneralAppCompletedRecovery.Origin completedOrigin(GeneralAppContract.Lease lease)throws Exception{
++            requireCompletedRecovery();org.trillionnium.hepta.background.GeneralAppCompletedRecovery.Origin origin=
++                    resource.completedOrigin(lease,runtime.id,runtime.configuration().profile.id,true,cancelWorkerDrained(),
++                            visualCapture==null||visualCapture.drained(),permissionPreparation==null||permissionPreparation.drained());
++            requireCompletedRecovery();return origin;
++        }
+         final GeneralAppPermissionPreparation.Start permissionStart;
+         volatile GeneralAppPermissionPreparation permissionPreparation;
+         private volatile GeneralAppVisualCapture.Pending visualCapture;
+@@ -745,7 +775,7 @@
+                             .put("error",failure==null?JSONObject.NULL:failure);
+                         resource.publishTaskTerminal(terminal,known);}
+                 }catch(Exception unknown){known=false;failure=HeptaAccessibilityService.message(unknown);}
+-                gate.retire();String terminal=reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
++                gate.retire();completionRetired=true;String terminal=reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
+                         known?"本次任务已结束，后台空间和模型已退出。":resource==null?
+                                 "本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。":
+                                 "本次任务退出尚未确认，原始记录保留，请先点击停止核验模型，再使用通用任务清理。";
+@@ -892,17 +922,31 @@
+         synchronized void retire(){retired=true;}
+     }
+     static final class RecoveryPermit {
+-        final GeneralAppContract.Lease lease;private RecoveryPermit(GeneralAppContract.Lease lease){this.lease=lease;}
+-        void requireCurrent(Context context)throws Exception{if(!lease.journalSha256.equals(pending(context).journalSha256))throw new IllegalStateException("所选应用任务原记录已变化");}
+-    }
+-    void recover(){
++        final GeneralAppContract.Lease lease;final Run completed;private Operation admitted;
++        private RecoveryPermit(GeneralAppContract.Lease lease){this(lease,null);}
++        private RecoveryPermit(GeneralAppContract.Lease lease,Run completed){this.lease=lease;this.completed=completed;}
++        void requireCurrent(Context context)throws Exception{
++            if(!lease.journalSha256.equals(pending(context).journalSha256))throw new IllegalStateException("所选应用任务原记录已变化");
++            if(completed!=null){completed.requireCompletedRecovery();completed.resource.requireCompletedOwner(lease);
++                if(!lease.task.equals(completed.task)||completed.session.active!=admitted)
++                    throw new IllegalStateException("GENERAL_COMPLETED_RECOVERY_OWNER_CHANGED");}
++        }
++        private void admitted(Operation operation){if(completed!=null){if(admitted!=null||completed.session.active!=operation)
++            throw new IllegalStateException("GENERAL_COMPLETED_RECOVERY_ADMISSION");admitted=operation;}}
++    }
++    void recover(){recover(null);}
++    private void recover(Run completed){
+         app.requireGeneralAppIdle(true);
+         try{
+-            RecoveryPermit permit=new RecoveryPermit(pending(app));permit.requireCurrent(app);
+-            int boot=Settings.Global.getInt(app.getContentResolver(),Settings.Global.BOOT_COUNT);permit.lease.requireExpired(boot,SystemClock.elapsedRealtime());
++            RecoveryPermit permit=new RecoveryPermit(pending(app),completed);permit.requireCurrent(app);
++            int boot=Settings.Global.getInt(app.getContentResolver(),Settings.Global.BOOT_COUNT);
++            if(completed==null)permit.lease.requireExpired(boot,SystemClock.elapsedRealtime());
++            else if(boot!=permit.lease.boot)throw new IllegalStateException("GENERAL_COMPLETED_RECOVERY_BOOT_CHANGED");
+             LocalModelEngine.ExternalRunLease lease=app.modelEngine().reserveGeneralAppRecovery(permit);
+             Operation operation=new Operation(this){
+-                @Override String present(String value){return taskMessage("原任务清理",permit.lease.task,permit.lease.target.packageName,permit.lease.choice.label,value);}
++                @Override String present(String value){return taskMessage(completed==null?"原任务清理":"原任务独立退出核验",permit.lease.task,
++                        permit.lease.target.packageName,permit.lease.choice.label,completed==null?value:
++                        completed.finishedPresentation+"\n\n原业务结果保留；独立退出核验："+value);}
+                 @Override void cancelOwned(){lease.cancel();}
+                 @Override void beforeWorkerFailure(){lease.releaseAfterTerminalPublication(true);}
+                 public void run(){boolean known=false;String failure=null;
+@@ -911,7 +955,7 @@
+                     finally{sealCancellation();known&=awaitCancellationDrain(SystemClock.elapsedRealtime()+5000);lease.releaseAfterTerminalPublication(true);finish(this,known?"所选应用任务和模型已实测不存在，可开始新任务。":"所选应用任务退出尚未确认。"+(failure==null?"":"\n"+failure));}
+                 }
+             };
+-            try{begin(operation);}catch(RuntimeException failure){lease.releaseAfterTerminalPublication(true);throw failure;}
++            try{begin(operation);permit.admitted(operation);}catch(RuntimeException failure){lease.releaseAfterTerminalPublication(true);throw failure;}
+             state(operation,"正在核验上一次所选应用任务的当前缺失状态……");startWorker(operation,"hepta-general-app-recovery");
+         }catch(Exception failure){throw new IllegalStateException(HeptaAccessibilityService.message(failure),failure);}
+     }
