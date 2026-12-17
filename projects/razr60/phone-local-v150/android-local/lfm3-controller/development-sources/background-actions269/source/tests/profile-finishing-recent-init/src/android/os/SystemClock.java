@@ -1,0 +1,1 @@
+package android.os; public final class SystemClock {public static java.util.function.LongSupplier clock=()->1000L; public static long elapsedRealtime(){return clock.getAsLong();} public static long uptimeMillis(){return elapsedRealtime();}}

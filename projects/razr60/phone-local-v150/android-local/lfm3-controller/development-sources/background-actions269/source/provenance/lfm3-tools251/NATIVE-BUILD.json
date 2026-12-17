@@ -1,0 +1,484 @@
+{
+  "actual_tools": [
+    {
+      "bytes": 135276024,
+      "path": "/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-19",
+      "sha256": "6156dd4e5e466333197a00b8d20bca72c292186643b749dcaaa3aa9164afb1de"
+    },
+    {
+      "bytes": 60914016,
+      "path": "/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld",
+      "sha256": "0bb0398c038e4c8b5e01e61061f6d9349961fb495efb4cbf2552e36058acf0be"
+    },
+    {
+      "bytes": 141168,
+      "path": "/usr/bin/llvm-nm",
+      "sha256": "b7b34e58c3c5c37bd9abe58d8bb9269f6bbe0a2ec6a16f8827315e90b9229ebd"
+    },
+    {
+      "bytes": 202200,
+      "path": "/usr/bin/llvm-strip",
+      "sha256": "0de5f7adbb648ed88aa04f2d91bd05c08306b99a27741540cc0473cbac0a0b40"
+    },
+    {
+      "bytes": 1941432,
+      "path": "/usr/bin/llvm-readelf",
+      "sha256": "35716d1eaa870ee4a723aa89c843df941d00645e734da803d797f230c31de50b"
+    }
+  ],
+  "adapter": {
+    "adapted_sha256": "d2d853712a6181bd4c63668fcd803147fb62803d7696bd6b45f9cfef2a2e8d35",
+    "compute_modes": [
+      "npu",
+      "gpu"
+    ],
+    "context_sizes": [
+      4096,
+      8192
+    ],
+    "controller_grammar": "optional fixed-schema per-observation GBNF; same private request directory and native SHA binding",
+    "errno_diagnostics": [
+      "write_all",
+      "file_fsync",
+      "renameat2_noreplace",
+      "directory_fsync"
+    ],
+    "fallback_overwriting_rename": false,
+    "full_model_read_every_one_shot_request": true,
+    "llama_source_commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
+    "mode": "llm",
+    "model_contract_sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+    "model_digest_cache": false,
+    "model_verification": "native full SHA256, exact filename/size/architecture, held descriptor, unchanged metadata",
+    "new_profile_exact_token_count": true,
+    "no_context_truncation": true,
+    "no_overwrite": true,
+    "phase_timing_clock": "CLOCK_MONOTONIC",
+    "phase_timing_diagnostic_only": true,
+    "phase_timing_schema": "hepta.native-phase-timing.v1",
+    "phase_timing_stages": [
+      "hash",
+      "vocab",
+      "create",
+      "template_tokenize",
+      "generate",
+      "destroy",
+      "deinit"
+    ],
+    "private_prompt_evidence": "create-only formatted bytes and actual direct input IDs; same private request directory",
+    "prompt_guard": "all pinned profiles including LFM3: exact same input_ids + output + reserve256",
+    "publication": "renameat2(RENAME_NOREPLACE)",
+    "runtime": "llama_cpp",
+    "sdk_exception_boundary": {
+      "actual_sdk_exception_phone_tested": false,
+      "automatic_retry": false,
+      "exception_failure_not_normalized_to_signal": true,
+      "production_cpp_link_required": true,
+      "scope": "serialized_llm_generate_cpp_exceptions",
+      "vendor_sdk_or_abi_changed": true
+    },
+    "sdk_source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+    "sdk_version": "0.13.0",
+    "sha256_dispatch": "runtime HWCAP_SHA2; target(sha2) function; exact upstream portable compression fallback",
+    "task_worker_mode": {
+      "hash_scope": "one_full_read_per_owned_generation",
+      "one_shot_contract_unchanged": true,
+      "reset_every_request": true,
+      "reuse_scope": "one_task",
+      "schema": "hepta.geniex-task-request.result.v1"
+    },
+    "upstream_sha256": "07cd434bea9d1214acef499a69ed204ecef879a6ac05c82f24d062160e2efb3e",
+    "warm_cancellation_policy": {
+      "control_epipe_does_not_skip_sdk_cleanup": true,
+      "eligible_syscalls_restart": true,
+      "sdk_or_phone_healthy_cancellation_verified": false,
+      "sigpipe_ignored_only_in_warm_process": true
+    }
+  },
+  "android_executed": false,
+  "base_product": {
+    "bytes": 5202685,
+    "path": "/home/qq/hepta-2817368e-integrated250-r1/build-r1/compiled-app.jar",
+    "sha256": "c1c63691096bfc682a0f8e8a39e5041a61671b871ecceccc468cab6e417d487e"
+  },
+  "candidate_product": {
+    "bytes": 5229269,
+    "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/candidate-overlay.jar",
+    "sha256": "60a84d588aa5b1bcb4c0945dd564b0ddaa07095625bb08187c42d513082bb8bf"
+  },
+  "candidate_source_manifest": {
+    "build-candidate.py": {
+      "bytes": 6802,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/build-candidate.py",
+      "sha256": "d0351e21994e86edde19334fafd9c02a6ad4a08fd663b6001901bbda364641d0"
+    },
+    "native/generate_adapter.py": {
+      "bytes": 16232,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/native/generate_adapter.py",
+      "sha256": "cba9848d16193fc72b4920814ba556edcd130cba8750eb847fd82c694c1c4864"
+    },
+    "native/lfm3-tools.inc": {
+      "bytes": 13411,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/native/lfm3-tools.inc",
+      "sha256": "41ded09a184602df735d2d048391e30e94918f65014742bb3d4e410fef822202"
+    },
+    "native/lfm_tools_adapter.py": {
+      "bytes": 2653,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/native/lfm_tools_adapter.py",
+      "sha256": "784c5538534e14314555d7d8e303f6ec1866cf3687745964976a970f3441da42"
+    },
+    "native/prompt-evidence.inc": {
+      "bytes": 6092,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/native/prompt-evidence.inc",
+      "sha256": "a582d33ab80f90c12f6e932c3d212a738460861f2fd53e6c3700e5478994d5cd"
+    },
+    "run-regression.py": {
+      "bytes": 8827,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/run-regression.py",
+      "sha256": "05b0285cb0f9f4e272150543d019e512cece775b37f2fb038c9302c5785a3d41"
+    },
+    "src/org/trillionnium/hepta/local/DecisionGrammar.java": {
+      "bytes": 64759,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/DecisionGrammar.java",
+      "sha256": "c56c885b6f15415d82c2cdd356917e6455a5226ff5e3c5d7655903afcff8a1aa"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
+      "bytes": 57041,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "sha256": "4552f16b68a780ba64393b01f8892d9963a60218e3364d4ee8c7fc3fef918924"
+    },
+    "src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java": {
+      "bytes": 22780,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java",
+      "sha256": "6932a7769331e3788b3cbd22c3fdeb8e4365908d5876c02fc02a1838a02a85ec"
+    },
+    "src/org/trillionnium/hepta/local/LocalModelEngine.java": {
+      "bytes": 117292,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "sha256": "71325d471044e5f0aabbc88ef26c038f4da1e1e03186f366846c0e4f41606878"
+    },
+    "test/LfmTools251Regression.java": {
+      "bytes": 15446,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/test/LfmTools251Regression.java",
+      "sha256": "3bfed8a773f5a5ea475f6a733d02b2d58b5d873977e68e1becbbc5d0961caa36"
+    },
+    "test/native-fixture.c": {
+      "bytes": 4638,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/test/native-fixture.c",
+      "sha256": "049952a579e55ecee78d0efb4591e3d62779d11f6cb76403ed0d6edf458a6d23"
+    }
+  },
+  "changed_classes": [
+    "org/trillionnium/hepta/local/DecisionGrammar.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$1.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$DispatchClaim.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$DispatchGate$State.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$DispatchGate.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Listener.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Operation.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$PlatformAction.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$RecoveryPermit.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Round$Authority.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Round.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Run$1.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Run$2.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Run$3.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Run$4.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Run$ModelCall.class",
+    "org/trillionnium/hepta/local/GeneralAppSession$Run.class",
+    "org/trillionnium/hepta/local/GeneralAppSession.class",
+    "org/trillionnium/hepta/local/GeneralLfmToolProtocol$Decoded.class",
+    "org/trillionnium/hepta/local/GeneralLfmToolProtocol$Entry.class",
+    "org/trillionnium/hepta/local/GeneralLfmToolProtocol$Exchange.class",
+    "org/trillionnium/hepta/local/GeneralLfmToolProtocol$History.class",
+    "org/trillionnium/hepta/local/GeneralLfmToolProtocol.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$1.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$1RetainedWarm.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$2.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$3.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$4.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$ExternalRunLease.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$Listener.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$RecoveryBarrier.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$RecoveryCloseListener.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$RecoveryReservation.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$Request.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$Result.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$RetainedTaskReconciliation.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$RunHandle.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$RuntimeGeneration.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$SettingsMemoryCheck.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$SettingsReservation.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$TaskExternalLease.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$TaskResidentLease.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$WarmSdkFailure.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$WarmTask.class",
+    "org/trillionnium/hepta/local/LocalModelEngine.class"
+  ],
+  "generated_worker": {
+    "bytes": 37606,
+    "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/generated-text/worker-appuid.c",
+    "sha256": "d2d853712a6181bd4c63668fcd803147fb62803d7696bd6b45f9cfef2a2e8d35"
+  },
+  "java_sources": [
+    {
+      "bytes": 64759,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/DecisionGrammar.java",
+      "sha256": "c56c885b6f15415d82c2cdd356917e6455a5226ff5e3c5d7655903afcff8a1aa"
+    },
+    {
+      "bytes": 57041,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "sha256": "4552f16b68a780ba64393b01f8892d9963a60218e3364d4ee8c7fc3fef918924"
+    },
+    {
+      "bytes": 22780,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java",
+      "sha256": "6932a7769331e3788b3cbd22c3fdeb8e4365908d5876c02fc02a1838a02a85ec"
+    },
+    {
+      "bytes": 117292,
+      "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "sha256": "71325d471044e5f0aabbc88ef26c038f4da1e1e03186f366846c0e4f41606878"
+    }
+  ],
+  "load_alignments": [
+    16384,
+    16384,
+    16384,
+    16384
+  ],
+  "model_inference_performed": false,
+  "native_compile_API": 31,
+  "native_dependencies": [
+    "libgeniex.so",
+    "libllama.so",
+    "libggml-base.so",
+    "libdl.so",
+    "libm.so",
+    "libc.so"
+  ],
+  "passed": true,
+  "phone_operations": 0,
+  "previous_native_compile_API": 30,
+  "runpath": [
+    "$ORIGIN"
+  ],
+  "scoped_device_API": 36,
+  "steps": [
+    {
+      "argv": [
+        "/home/qq/hepta-d930-retained218-r1/toolchain/jdk-17.0.21+9/bin/javac",
+        "-encoding",
+        "UTF-8",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-cp",
+        "/home/qq/hepta-2817368e-integrated250-r1/build-r1/compiled-app.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/json-20240303.jar:/home/qq/hepta-ede0-final226-unified-staging-r1/compiler-dependencies/android.jar",
+        "-d",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/classes",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/DecisionGrammar.java",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/src/org/trillionnium/hepta/local/LocalModelEngine.java"
+      ],
+      "exit_code": 0,
+      "label": "javac",
+      "stderr": {
+        "bytes": 88,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/javac.stderr",
+        "sha256": "a3b1de55303279161eef96c187a0b73628b0af4395891624e7aa13652f63c5ef"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/javac.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-19",
+        "--target=aarch64-linux-android31",
+        "--sysroot=/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "compiler-version",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/compiler-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 361,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/compiler-version.stdout",
+        "sha256": "e42c1ae9efbe8b002503cfd6924b502bb2f2b82c295a27a87e6eb66fc6c31fdb"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-19",
+        "--target=aarch64-linux-android31",
+        "--sysroot=/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "--driver-mode=g++",
+        "-std=c++11",
+        "-O2",
+        "-fPIC",
+        "-fexceptions",
+        "-Wall",
+        "-Wextra",
+        "-DHEPTA_SDK_EXCEPTION_BOUNDARY=1",
+        "-I/home/qq/hepta-2817368e-integrated250-r1/build-r1/source/native",
+        "-c",
+        "/home/qq/hepta-2817368e-integrated250-r1/build-r1/source/native/sdk-exception-boundary.cpp",
+        "-o",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/sdk-exception.o"
+      ],
+      "exit_code": 0,
+      "label": "compile-boundary",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/compile-boundary.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/compile-boundary.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-19",
+        "--target=aarch64-linux-android31",
+        "--sysroot=/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "-std=c11",
+        "-O2",
+        "-fPIE",
+        "-fexceptions",
+        "-Wall",
+        "-Wextra",
+        "-DHEPTA_SDK_EXCEPTION_BOUNDARY=1",
+        "-I/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/generated-text",
+        "-I/home/qq/hepta-2817368e-integrated250-r1/build-r1/source/native/vendor",
+        "-I/home/qq/hepta-2817368e-integrated250-r1/build-r1/source/native",
+        "-c",
+        "/home/qq/hepta-2817368e-integrated250-r1/build-r1/source/native/probe-worker.c",
+        "-o",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/worker-text.o"
+      ],
+      "exit_code": 0,
+      "label": "compile-text",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/compile-text.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/compile-text.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-19",
+        "--target=aarch64-linux-android31",
+        "--sysroot=/home/qq/hepta-91ae-general157d-ndk-r28c-r1/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "--driver-mode=g++",
+        "-fPIE",
+        "-pie",
+        "-nostdlib++",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/worker-text.o",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/sdk-exception.o",
+        "-L/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common",
+        "-lgeniex",
+        "-lllama",
+        "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libggml-base.so",
+        "-ldl",
+        "-lm",
+        "-Wl,-rpath,$ORIGIN",
+        "-Wl,-rpath-link,/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common",
+        "-Wl,-z,max-page-size=16384",
+        "-o",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/libhepta_local_runner.so"
+      ],
+      "exit_code": 0,
+      "label": "link-text",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/link-text.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/link-text.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-nm",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/libhepta_local_runner.so"
+      ],
+      "exit_code": 0,
+      "label": "symbols",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/symbols.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9822,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/symbols.stdout",
+        "sha256": "ed9dad53a93414d8ac1b4f793bf95b7ad56b3a4fc462276bc1ba8a8bc612982d"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-strip",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/libhepta_local_runner.so"
+      ],
+      "exit_code": 0,
+      "label": "strip",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/strip.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/strip.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/libhepta_local_runner.so"
+      ],
+      "exit_code": 0,
+      "label": "elf",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/elf.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4232,
+        "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/elf.stdout",
+        "sha256": "2103cfcc237dadd04230f233c87ca26cc66fc4497e4ada103a2ac7349b45aa7d"
+      }
+    }
+  ],
+  "worker": {
+    "bytes": 110624,
+    "path": "/home/qq/hepta-2817368e-mobile251-candidates-r3/lfm/compile-r1/libhepta_local_runner.so",
+    "sha256": "e0f25ca2f2f9a5a78b207961c0472dbc33a7cabf7ae61487f55a81c0c28737ba"
+  }
+}

@@ -1,0 +1,19 @@
+  * Recent #0: Task{cd0d2b0 #1000076 type=undefined A=1010367:ctrip.android.view nonResizable}
+    userId=10 effectiveUid=u10a367 mCallingUid=0 mUserSetupComplete=false mCallingPackage=com.android.shell mCallingFeatureId=null
+    affinity=1010367:ctrip.android.view
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x18000000 pkg=ctrip.android.view cmp=ctrip.android.view/ctrip.business.splash.CtripSplashActivity}
+    mActivityComponent=ctrip.android.view/ctrip.business.splash.CtripSplashActivity
+    autoRemoveRecents=false isPersistable=true activityType=1
+    rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+    Activities=[ActivityRecord{196495011 u10 ctrip.android.view/ctrip.android.publicproduct.home.view.CtripHomeActivity t1000076}, ActivityRecord{173885302 u10 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity t1000076 f}}]
+    mRootProcess=ProcessRecord{988020c 5099:ctrip.android.view/u10a367}
+    taskId=1000076 rootTaskId=2946
+    hasChildPipActivity=false
+    mHasBeenVisible=true
+    mScreenControlStartTime=2265651844    mResizeMode=RESIZE_MODE_UNRESIZEABLE mSupportsPictureInPicture=false isResizeable=false
+    isPerceptible=false
+    CurrentConfiguration={1.0 460mcc11mnc [zh_CN_#Hans] ldltr sw408dp w408dp h997dp 480dpi nrml long layoutCompatNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1224, 2992) mAppBounds=Rect(0, 0 - 1224, 2992) mMaxBounds=Rect(0, 0 - 1224, 2992) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.88 fontWeightAdjustment=0 spnnull gidnull}
+     mLastNonFullscreenBounds=Rect(362, 884 - 862, 2108)
+    lastActiveTime=2265652606 (inactive for 0s)
+    isTrimmable=true isForceHidden=false isForceExcludedFromRecents=false
+    lastDisplayId=311

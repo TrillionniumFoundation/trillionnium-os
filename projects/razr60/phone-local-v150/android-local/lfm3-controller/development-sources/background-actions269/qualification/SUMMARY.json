@@ -1,0 +1,169 @@
+{
+  "actual_final_jar": {
+    "bytes": 5528056,
+    "filename": "compiled-app.jar",
+    "sha256": "5fddce7a171b2b68ee147530538cf1c2172d5e1fe0d8b986c3ee55fec411a90a"
+  },
+  "actual_final_jar_runner": {
+    "bytes": 15554,
+    "sha256": "5ec9a9d872fa72079217eb0d830cde7cbde2900434f4ae1090a9b80e8c0b410f",
+    "source_path": "source/tests/integration269/qualify_final.py"
+  },
+  "actual_final_jar_steps": 25,
+  "all_final_jar_groups_passed": true,
+  "android_binder_input_or_capture_executed": false,
+  "device_business_acceptance_claimed": false,
+  "final_jar_group_count": 15,
+  "groups": [
+    {
+      "assertions": 93,
+      "cases": 16,
+      "checks": null,
+      "group": "GeneralSicoProtocolQualification",
+      "passed": true
+    },
+    {
+      "assertions": 93,
+      "cases": 16,
+      "checks": null,
+      "group": "GeneralSico2BProtocolQualification",
+      "passed": true
+    },
+    {
+      "assertions": 45,
+      "cases": 6,
+      "checks": null,
+      "group": "GeneralSico2BCohortQualification",
+      "passed": true
+    },
+    {
+      "assertions": 116,
+      "cases": 15,
+      "checks": null,
+      "group": "GeneralSicoVisualProtocolQualification",
+      "passed": true
+    },
+    {
+      "assertions": 34,
+      "cases": 4,
+      "checks": null,
+      "group": "VisualAxPolicyFloorHost",
+      "passed": true
+    },
+    {
+      "assertions": 110,
+      "cases": 8,
+      "checks": null,
+      "group": "GeneralVisualAppHost",
+      "passed": true
+    },
+    {
+      "assertions": 255,
+      "cases": 18,
+      "checks": null,
+      "group": "GeneralVisualHost",
+      "passed": true
+    },
+    {
+      "assertions": 58,
+      "cases": 14,
+      "checks": null,
+      "group": "monitor267",
+      "passed": true
+    },
+    {
+      "assertions": 119,
+      "cases": 16,
+      "checks": null,
+      "group": "NewPhysicalTaskHost",
+      "passed": true
+    },
+    {
+      "assertions": 54,
+      "cases": 9,
+      "checks": null,
+      "group": "KnownPhysicalPresentationHost",
+      "passed": true
+    },
+    {
+      "assertions": 85,
+      "cases": 35,
+      "checks": null,
+      "group": "app-clause266",
+      "passed": true
+    },
+    {
+      "assertions": null,
+      "cases": null,
+      "checks": 7,
+      "group": "prompt265",
+      "passed": true
+    },
+    {
+      "assertions": 43,
+      "cases": 20,
+      "checks": null,
+      "group": "vlm-preflight266",
+      "passed": true
+    },
+    {
+      "assertions": null,
+      "cases": 7,
+      "checks": null,
+      "group": "monitor-cadence265",
+      "passed": true
+    },
+    {
+      "assertions": 108,
+      "cases": 10,
+      "checks": null,
+      "group": "fixed-receive269",
+      "passed": true
+    }
+  ],
+  "host_ports_are_fixtures": true,
+  "model_inference_performed": false,
+  "native_pinset": {
+    "baseline": {
+      "assertions": 4,
+      "baseline_failure_reproduced": true,
+      "error": "complete resident runtime/model pin set required",
+      "fresh_pins": 11,
+      "passed": true,
+      "runtime_pins": 9
+    },
+    "candidate": {
+      "assertions": 32,
+      "case_names": [
+        "complete_real_manifest_cold_bind",
+        "complete_real_manifest_hot_bind",
+        "missing_runtime",
+        "missing_projector",
+        "extra_pin",
+        "duplicate_runtime",
+        "swapped_runtime_order",
+        "swapped_model_projector",
+        "wrong_full_sha",
+        "wrong_size",
+        "hot_same_sha_changed_inode",
+        "hot_old_held_fd_changed",
+        "hot_fresh_fd_changed",
+        "hot_same_digest_changed_path"
+      ],
+      "cases": 14,
+      "fresh_pins": 11,
+      "passed": true,
+      "runtime_pins": 9
+    },
+    "model_inference_performed": false,
+    "original_report": {
+      "bytes": 5333,
+      "file": "QUALIFICATION.json",
+      "sha256": "b28c756401b888588c987d0a8563010ba049bcc14eb19dc2bf7d42911da17e4f"
+    },
+    "phone_operations": 0,
+    "production_functions_compiled_verbatim": true
+  },
+  "native_worker_android_executed": false,
+  "schema": "hepta269.public-qualification-summary.v1"
+}

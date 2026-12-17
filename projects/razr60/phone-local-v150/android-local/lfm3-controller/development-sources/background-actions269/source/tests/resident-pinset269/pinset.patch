@@ -1,0 +1,29 @@
+--- qualified268/hepta-local-vlm-worker.cpp
++++ candidate269/hepta-local-vlm-worker.cpp
+@@ -863,8 +863,16 @@
+         if(backend){backend.reset();++backend_frees;}
+     }
+     void bind_pins(Request &r,const std::vector<Held *> &fresh){
++        const size_t runtime_count=sizeof(runtime_pins)/sizeof(runtime_pins[0]);
++        need(fresh.size()==runtime_count+2,"complete resident runtime/model pin set required");
++        for(size_t i=0;i<fresh.size();++i){
++            const Pin &pin=i<runtime_count?runtime_pins[i]:i==runtime_count?profile->model:profile->projector;
++            const std::string expected=(i<runtime_count?native_dir:files+"/"+profile->directory)+"/"+pin.name;
++            need(fresh[i]&&fresh[i]->path==expected
++                &&fresh[i]->input.before.st_size==static_cast<off_t>(pin.bytes)
++                &&!std::strcmp(fresh[i]->input.digest,pin.sha),"resident ordered runtime/model pin membership differs");
++        }
+         if(retained.empty()){
+-            need(fresh.size()==12,"complete resident runtime/model pin set required");
+             for(Held *value:fresh){
+                 auto found=std::find_if(r.held.begin(),r.held.end(),[&](const auto &p){return p.get()==value;});
+                 need(found!=r.held.end(),"original resident pin missing");
+@@ -882,7 +890,7 @@
+                     &&!std::strcmp(old.input.digest,now.input.digest),"resident full SHA no longer names held file");
+             }
+         }
+-        r.model=retained[10].get();r.projector=retained[11].get();r.check();check();
++        r.model=retained[runtime_count].get();r.projector=retained[runtime_count+1].get();r.check();check();
+     }
+ };
+ void configure_resident(ResidentSession &s,int argc,char **argv){
