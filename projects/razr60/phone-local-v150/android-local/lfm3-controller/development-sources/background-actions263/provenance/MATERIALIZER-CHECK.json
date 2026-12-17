@@ -1,0 +1,28 @@
+{
+  "schema": "hepta263.public-native-materializer-check.v1",
+  "passed": true,
+  "original_result": {
+    "path": "/home/qq/hepta-71b9-git263-r1/MATERIALIZER-RESULT.json",
+    "bytes": 251,
+    "sha256": "5881f46c7b92c7feb22ea34a278b7cefbd36db680d0075e60ee6a98fd9520a01"
+  },
+  "facts": {
+    "schema": "hepta263.native-artifact-materialization.v1",
+    "passed": true,
+    "checked_members": 24,
+    "created_files": 0,
+    "check_only": true,
+    "phone_operations": 0,
+    "full_source_closure_claimed": false,
+    "withheld_private_provenance_files_not_restored": 4
+  },
+  "source": {
+    "bytes": 4695,
+    "sha256": "d5d40260e5ba520212fa36f06bae3d02588b5bbf7b557911d639c9f204302477"
+  },
+  "signed_apk_sha256": "3a4fd9f3e9acfe804a6968392b54f2d62f76be5f36cb102756e3160fbf0d6a7d",
+  "original_job": "1a28149b10e-10ced-22ea5",
+  "actual_native_APK_members_checked": 24,
+  "created_native_files": 0,
+  "phone_operations": 0
+}

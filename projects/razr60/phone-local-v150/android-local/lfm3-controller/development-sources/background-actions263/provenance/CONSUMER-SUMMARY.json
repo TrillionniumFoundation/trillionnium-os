@@ -1,0 +1,34 @@
+{
+  "actual_host_java_c_component_originals": 47,
+  "actual_old_lfm_native_calls": 8,
+  "actual_old_qwen_native_calls": 5,
+  "assertions": 364,
+  "cases": 13,
+  "integration_requirement": "New business suites must bind these typed-v2 consumers while retaining v1 and VL evidence paths. Root owns installed-APK and ordinary-driver binding; this source checkpoint creates no phone plans.",
+  "original_host_result": {
+    "bytes": 1785,
+    "sha256": "d5d678a2ac55580cd5796bc787964ecfca8705be7d0c54f3a86e9c729a30d55b"
+  },
+  "original_overlay": {
+    "bytes": 1799,
+    "sha256": "781f5a1febc26b88dce3ba31e01aa80b330466e2b891348537bfb0dff051cd03"
+  },
+  "phone_operations": 0,
+  "phone_session_bindings_included": false,
+  "schema": "hepta263.public-compact-consumer-summary.v1",
+  "sources": {
+    "business_evidence228.py": {
+      "bytes": 79584,
+      "path": "/workspace/scratch/71b9cf57d7dc/work/qwen35_consumer263/candidate/business_evidence228.py",
+      "sha256": "0581f5a9274c05f2b183712c1e406166e04277a670b147ca7dc3d6e91400afb9"
+    },
+    "lfm3_evidence251.py": {
+      "bytes": 35610,
+      "path": "/workspace/scratch/71b9cf57d7dc/work/qwen35_consumer263/candidate/lfm3_evidence251.py",
+      "sha256": "b5e9efbf5969b2bdca2c50ab95e0b63788fde3150b82e03ae7642d13a2c450af"
+    }
+  },
+  "standalone_business_suite_published": false,
+  "v2_phone_receipts_claimed": false,
+  "v2_private_owner_envelope_is_synthetic": true
+}

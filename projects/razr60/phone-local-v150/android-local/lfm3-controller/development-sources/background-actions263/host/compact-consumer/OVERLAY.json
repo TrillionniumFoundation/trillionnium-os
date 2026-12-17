@@ -1,0 +1,45 @@
+{
+  "schema": "hepta263.compact-consumer-overlay.v1",
+  "frozen": true,
+  "phone_operations": 0,
+  "business_success_claimed": false,
+  "baseline": {
+    "business_evidence228.py": {
+      "path": "/workspace/scratch/71b9cf57d7dc/work/qwen35_consumer263/baseline/business_evidence228.py",
+      "bytes": 74495,
+      "sha256": "2dd9f72750fd5baf99cb4260aae1c436ecdc27c222ae74c2d076e80844d9d3d5"
+    },
+    "lfm3_evidence251.py": {
+      "path": "/workspace/scratch/71b9cf57d7dc/work/qwen35_consumer263/baseline/lfm3_evidence251.py",
+      "bytes": 25110,
+      "sha256": "c9eab1af0f3b66942ef5ff188b42d9e7bc48bfb4d21ffbfac0a5ebf9bb551630"
+    }
+  },
+  "sources": {
+    "business_evidence228.py": {
+      "path": "/workspace/scratch/71b9cf57d7dc/work/qwen35_consumer263/candidate/business_evidence228.py",
+      "bytes": 79584,
+      "sha256": "0581f5a9274c05f2b183712c1e406166e04277a670b147ca7dc3d6e91400afb9"
+    },
+    "lfm3_evidence251.py": {
+      "path": "/workspace/scratch/71b9cf57d7dc/work/qwen35_consumer263/candidate/lfm3_evidence251.py",
+      "bytes": 35610,
+      "sha256": "b5e9efbf5969b2bdca2c50ab95e0b63788fde3150b82e03ae7642d13a2c450af"
+    }
+  },
+  "qualification": {
+    "path": "/workspace/scratch/71b9cf57d7dc/work/qwen35_consumer263/HOST-RESULT.json",
+    "bytes": 1785,
+    "sha256": "d5d678a2ac55580cd5796bc787964ecfca8705be7d0c54f3a86e9c729a30d55b"
+  },
+  "test_runner": {
+    "path": "/workspace/scratch/71b9cf57d7dc/work/qwen35_consumer263/test_consumer.py",
+    "bytes": 16350,
+    "sha256": "2bf3ceda9ed513da606985967d07a6fc131bfdac95732fa9afd93da5eebb7615"
+  },
+  "patch": {
+    "path": "/workspace/scratch/71b9cf57d7dc/work/qwen35_consumer263/consumer-v2.patch",
+    "bytes": 28858,
+    "sha256": "1f53ba49c31053324b4a3c6b6c5a53735395fa066f1cd43485db8c0ed89a35ac"
+  }
+}

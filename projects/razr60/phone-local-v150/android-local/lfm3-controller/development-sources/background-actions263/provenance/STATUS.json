@@ -1,0 +1,29 @@
+{
+  "all_apps_qualified_claimed": false,
+  "android_speedup_proven": false,
+  "business_success_claimed": false,
+  "complete_jar_sha256": "6ed756ad6578faa69593a82fe69b4c705ce1beb2ed4f01518b6ee590c778110f",
+  "empty_ax_pixel_input_implemented": false,
+  "first_ax_cause_proven": false,
+  "general_permission_deny_initialization_implemented": false,
+  "installed_claimed": false,
+  "original_deadlines_and_physical_owner_guards_preserved": true,
+  "publisher_phone_operations": 0,
+  "qwen4_phone_executed": false,
+  "qwen4_phone_imported": false,
+  "retries_added": false,
+  "schema": "hepta263.public-status.v1",
+  "sdk_and_htp_vendor_libraries_unchanged": true,
+  "signed_apk_sha256": "3a4fd9f3e9acfe804a6968392b54f2d62f76be5f36cb102756e3160fbf0d6a7d",
+  "source_changes": [
+    "Qwen3.5 independently typed compact-v2 Java/C tool protocol with immutable policy normalization and v1 retained",
+    "Explicit-application automatic VL routing through the existing observed-node action boundary",
+    "Reuse complete foreign TaskFragment proof without acquiring foreign input or deletion authority",
+    "Recovery UI availability uses the unchanged native lease-expiry predicate",
+    "Bounded startup diagnostics copied from existing reads without additional device queries"
+  ],
+  "state": "Built twice, thirteen complete-JAR HOST gates passed, same-certificate signed once; installation not part of this checkpoint.",
+  "user_goal_complete_claimed": false,
+  "version_code": 263,
+  "version_name": "0.263.0-local-bg-compact-vl"
+}
