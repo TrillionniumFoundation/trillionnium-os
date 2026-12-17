@@ -1,0 +1,229 @@
+{
+  "schema": "hepta.ctrip204.form-seal-capacity-fixture.v1",
+  "actual203_task": "52c08ca0a4614b1e8e82817b5dd089a5",
+  "original_result_sha256": "64bbb3e5bd7f1c515fc574ba2a00d052bcce1a47d438ed130d96a97f8e530bc4",
+  "actual203_native_read": {
+    "schema": "hepta.ctrip-native-read-diagnostic.v1",
+    "frozen": true,
+    "outer_records": 0,
+    "first_outer": null,
+    "last_outer": null,
+    "last_precheck": null,
+    "helper_records": 14,
+    "first_helper": {
+      "stage": "sampling",
+      "at_ms": 2424650272,
+      "reason": "SAMPLE_TARGET_BOUND"
+    },
+    "last_helper": {
+      "stage": "final",
+      "reason": "CLASSIFIER_ACCEPTED",
+      "at_ms": 2424659152,
+      "deadline_ms": 2424668135,
+      "events": [
+        40,
+        0,
+        22,
+        18
+      ]
+    },
+    "last_helper_progress": {
+      "stage": "sampling",
+      "at_ms": 2424664105,
+      "reason": "SAMPLE_CANDIDATE_NOT_CURRENT"
+    },
+    "event_fields": "ordinal,elapsed_ms,type,display,window,captured_window,package_match,content_type,classification,unknown,request_events",
+    "event_classification": "0=legacy_untyped,1=owned_capture_or_complete_form_sample_content,2=boundary; historical counters unchanged",
+    "first_events": [
+      [
+        1,
+        2424651284,
+        2048,
+        390,
+        1812,
+        -1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2424651311,
+        2048,
+        390,
+        1812,
+        -1,
+        0,
+        1,
+        1,
+        0,
+        2
+      ]
+    ],
+    "last_events": [
+      [
+        60,
+        2424663547,
+        2048,
+        390,
+        1812,
+        -1,
+        0,
+        1,
+        1,
+        0,
+        60
+      ],
+      [
+        61,
+        2424663554,
+        4096,
+        390,
+        1812,
+        -1,
+        0,
+        1,
+        1,
+        0,
+        61
+      ]
+    ],
+    "event_records": 61,
+    "event_omitted": 57,
+    "record_rejections": 0,
+    "grants_action_authority": false
+  },
+  "HOST_actual_scale_carrier": {
+    "stage": "form_pair_seal_refused",
+    "at_ms": 2424659153,
+    "sampled_after_original_refusal": true,
+    "original_decision_predicates_reconstructed": false,
+    "calendar_selection": true,
+    "post_effect": false,
+    "capture": [
+      20,
+      0,
+      2,
+      18
+    ],
+    "pair_start": [
+      22,
+      0,
+      4,
+      18
+    ],
+    "pair_end": [
+      38,
+      0,
+      20,
+      18
+    ],
+    "refusal_observed": [
+      40,
+      0,
+      22,
+      18
+    ],
+    "original_pair_modes": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "counter_checks_after_refusal": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "counter_rejection_mask_after_refusal": 1,
+    "content_checks_after_refusal": [
+      true,
+      true,
+      true
+    ],
+    "original_clocks": [
+      2424648759,
+      2424668135,
+      2424656351,
+      2424657588,
+      2424657681,
+      2424657689,
+      2424657707,
+      2424659042
+    ],
+    "additional_platform_reads": 0,
+    "grants_action_authority": false,
+    "grants_publication": false,
+    "changes_deadline": false
+  },
+  "HOST_maximum_numeric_width_carrier": {
+    "stage": "form_pair_seal_refused",
+    "at_ms": 9223372036854775807,
+    "sampled_after_original_refusal": true,
+    "original_decision_predicates_reconstructed": false,
+    "calendar_selection": true,
+    "post_effect": false,
+    "capture": [
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "pair_start": [
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "pair_end": [
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "refusal_observed": [
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "original_pair_modes": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "counter_checks_after_refusal": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "counter_rejection_mask_after_refusal": 1,
+    "content_checks_after_refusal": [
+      true,
+      true,
+      true
+    ],
+    "original_clocks": [
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "additional_platform_reads": 0,
+    "grants_action_authority": false,
+    "grants_publication": false,
+    "changes_deadline": false
+  },
+  "original_missing_tuples_reconstructed": false,
+  "original_predicate_evaluation_replayed": false,
+  "inline_new_diagnostic_capture_executed": false
+}
