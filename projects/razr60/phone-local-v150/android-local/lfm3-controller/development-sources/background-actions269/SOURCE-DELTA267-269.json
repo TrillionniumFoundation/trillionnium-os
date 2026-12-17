@@ -1,0 +1,290 @@
+{
+  "AndroidManifest.xml": {
+    "after": "f07c098bb3e7dd93b44e4320f2c187e8b2149014f7eae06ec7f79320fbc8a964",
+    "before": "083985c1707458ef9211d8d11e3531ca50c2bed480d74e4689069355a995e9a8"
+  },
+  "native/local-vlm-runtime-pins.json": {
+    "after": "0d37c919ef1787c31e964d9621c4bbc830aeaaf2c5c0a876afd04a537b1b9e3a",
+    "before": "2dd51c736e3d6e5cafc5dd325ee2bac8d111837a08077816985edff0e782d4ea"
+  },
+  "native/vlm-worker/SOURCE.json": {
+    "after": "ba48590f44c970c56e71f82d26756c2b4c28277ed272d2439b50b39bb1802875",
+    "before": "7d049c2385719fd8b49f48474fb767305d7ad8dde5f9e6a9c683878f20477cab"
+  },
+  "native/vlm-worker/native/vlm-worker.cpp": {
+    "after": "210d82426603ba7df86c5f87508b1d3a1069051a8aabdfcb46abdecf8f87e670",
+    "before": "4d5b187bc8d1106ed61919a1135a16a4e6628b3eb05a75ebb4a64384a585d0a2"
+  },
+  "provenance/resident-pinset269/COMPONENT-BUILD.json": {
+    "after": "6f5b12065ae0be943f0fc04f7c8c20d319eacdcba947540ea2e6d60a58016645",
+    "before": null
+  },
+  "provenance/resident-pinset269/QUALIFICATION.json": {
+    "after": "b28c756401b888588c987d0a8563010ba049bcc14eb19dc2bf7d42911da17e4f",
+    "before": null
+  },
+  "provenance/resident-pinset269/VLM-BUILD.json": {
+    "after": "ebcadbb3b140a56e7f4f5901c80a263a7feee8aaa520588711b5e4ee28bdff45",
+    "before": null
+  },
+  "provenance/sico2b-general/COMPONENT-BUILD.json": {
+    "after": "41c4ba4e1926dc7b30b1c7d632c04f9bf3fa1c3aa7233417287934437e4e21f6",
+    "before": null
+  },
+  "provenance/sico2b-general/VLM-BUILD.json": {
+    "after": "8e9a8a54bd7a400280a7b9d75f141827990039ceef038872265b5b28af37e58f",
+    "before": null
+  },
+  "src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java": {
+    "after": "5a2b4fb9480cb2e08b203236251550c9d4c4fa5c90473caf32a8936fbbf5102c",
+    "before": "ebf2332c78c4066f8187360af4c012b494aedf3930ff975414ea659f588512f4"
+  },
+  "src/org/trillionnium/hepta/background/BrokerProtocol.java": {
+    "after": "f32ed27fdb26970dd969eed0170f8786b2ecb019812e0d01af7a333fb8d501d8",
+    "before": "faf945de1cb707b3408e3a8aad70823b6b9610dc43a794da0ad884d706d08e11"
+  },
+  "src/org/trillionnium/hepta/background/GeneralAppVisualChannels.java": {
+    "after": "eeb91a024dc3453a331f4098c8951ec7ddfdd85c11309ccf13771ff12fcce851",
+    "before": null
+  },
+  "src/org/trillionnium/hepta/background/GeneralAppVisualPreparation.java": {
+    "after": "d5dfd9a007d243a131e64adc9e7012d394fdd8f0dfe5159b4a8f24d289ead8c7",
+    "before": null
+  },
+  "src/org/trillionnium/hepta/background/GeneralAppVisualRequest.java": {
+    "after": "65cb4f1bc0349d1dec41ab56eb28fa9eef161a63ad7fef99352d2e7b2df4bd4d",
+    "before": null
+  },
+  "src/org/trillionnium/hepta/background/WindowInfosCapture.java": {
+    "after": "d25e4d9e8cdb10187c3bebad6a09eb532b096892dc719a66835d0e025df41bb4",
+    "before": "2463007f826571393b17243b53030990df8403f790d028a8cd116ac54da6b85d"
+  },
+  "src/org/trillionnium/hepta/local/ActionDecision.java": {
+    "after": "cf5ddca80f32e8a85e3ca1e6649cfa1767905f26d03037df7d85f26ddbaa3cc5",
+    "before": "0090a707b49bc6d0eaf89bcb989666c2fde529964d654a5f2cfbf3755c620cec"
+  },
+  "src/org/trillionnium/hepta/local/BackgroundSession.java": {
+    "after": "f67bbafc93bfe9b9981bf808cb4aea58e7cf68683a5a6fd9f0546685858ad113",
+    "before": "ccc01b2040062699504cdc094dcb7dfe6ef8213862f483aeb035535766052179"
+  },
+  "src/org/trillionnium/hepta/local/DecisionGrammar.java": {
+    "after": "8f0af2ab02985035fd193079a76f9b1a1e17bf99b2d386b6f52cafb574f33b98",
+    "before": "4a1af1abbf112e024e1b456d4e24ba2c24c6265cc0bde7471a84b288f3ef8f3b"
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppActionHistory.java": {
+    "after": "94317b374f85e6f75ad8635212ba01a9fe3f52b7ede21944c3f4160420d77dda",
+    "before": "ab0adcfc1fe527f3e5d1d83cef312c0f6db4937482a10c36a1b531268de56cc5"
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppConfirmation.java": {
+    "after": "de6f5b14e999b23d87f2d3218ed5f5b373361f465e304e007a93cfe68f66f76e",
+    "before": "85398f85cdd80ddc9479f67103883b41465b1505f2a4d91a4627ccb6228d8785"
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppConfirmationContext.java": {
+    "after": "30c100c0cdffce197ed78670d07fb844a69748f8cf9a6c996238883e6f70e4f1",
+    "before": "eb810f4000b4392abbbd52ef91175643cd733797f9ae06b684ecef982ad5a181"
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
+    "after": "f2be3154ccb732ecb747e16a9c9c90f10113c1a70f9c3dd8186b102e94f5ca8f",
+    "before": "384f9528b9ac9b3b01ac7ba9ffc74b8944c777492c8f3306395251832cd5b8ed"
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppResource.java": {
+    "after": "c7244dae702df447a3eefbaee2620b8249a68faf91a8bda02a27afee396c7174",
+    "before": "7f9204e6ccaf474a7f07953383f86244ae2fe514245e9fb6f1f7fa2f6293f12d"
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
+    "after": "20c101f219c7a816a5ad57cb05ae22016c8cd317f4ad21d9aa0484d2dac73222",
+    "before": "e238ecf2dca4191830c2d435619e37ec52a54cd706edd8722a13382900fe7b78"
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppVisualCapture.java": {
+    "after": "96ee1f21e30244bb4e4bd99166ac9fdc1d9a640e6f67606378d74aba4a74016f",
+    "before": "d74fbc1c18fa2e404d4a54d0a194c3867b5c00782c4f8dc2f74dc39591cffa86"
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppVisualPixels.java": {
+    "after": "7f95ff4cefc69150dbddb1c409e3b472f258a8153d253509b6bf37d1e09e105c",
+    "before": null
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppVisualReview.java": {
+    "after": "6f9ceafc65490f0a5e3349bc9ab6b59bbedb965597d39a74c596438ffdc98a20",
+    "before": null
+  },
+  "src/org/trillionnium/hepta/local/GeneralAppVisualSemantics.java": {
+    "after": "a32fa820bc41f5230402d510cc2732a803cc530c7583a78c42e129e2da35a778",
+    "before": null
+  },
+  "src/org/trillionnium/hepta/local/GeneralSicoToolProtocol.java": {
+    "after": "cfe59778829089542ebf794353f8b86b004d8cad3c8d67f8d51ba51be2220fc3",
+    "before": null
+  },
+  "src/org/trillionnium/hepta/local/LocalModelImportAsset.java": {
+    "after": "f0590a32e60a7c89d918223efa72175504375f371d64d35468d1ba42deefdde0",
+    "before": "62143f75649c6f0b0d803942b3752a59e76909a55f4ef608f9ddbd892c7eac34"
+  },
+  "src/org/trillionnium/hepta/local/LocalModelImportFile.java": {
+    "after": "7b71713c75a070b25cc59dacc6132b93eabc44fadbd2a3599f2831d41c09cfed",
+    "before": "6b62ba935c57f43139d0eff55cad03027cae38551fd9c25f5ce7af779eb8fed1"
+  },
+  "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java": {
+    "after": "8778bfd4a12deeac8a93f3a1e74f077e5cb9a2f094cc7004c2f54ac9047ef8d4",
+    "before": "4ac9a670ecc2b324c01e64a71a36d82bbf3ae0a2c2b15e879c30d8572de7a122"
+  },
+  "src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java": {
+    "after": "e52573c52e555c2c8e8d316a3432f6d6cc82905ad3c837e3a38be19e150d0185",
+    "before": "e2e5f666dd8caca62d17a9067d24528ec029db53bd97c887ac136eee02bf9a50"
+  },
+  "src/org/trillionnium/hepta/local/LocalModelSettings.java": {
+    "after": "097d5cb23cf2448363c4d19d27fffc1cd04dbdb1ed49a0c40c77846575c22f6d",
+    "before": "947ff6329655b92ba8b97549680a7e435e3289a983c2e44949143e8dfbba73ae"
+  },
+  "src/org/trillionnium/hepta/local/LocalModelStagedSource.java": {
+    "after": "61032e25aa297625ba33b12d11f1e7a49526be7b9f8d13ce2bb34bfcce9fd66f",
+    "before": "94631c5f849926cbd32eb81b46caf6da6abd78b17a0d9ea8588894e5de7cf5ac"
+  },
+  "src/org/trillionnium/hepta/local/LocalRuntimeConfig.java": {
+    "after": "03fafb4d5ed0fbd34da75ed716cfc91edd638a61d436b45569f77cb4e5bd9194",
+    "before": "028fa88e08a3c76159d4a4b00777f0d91175faec42aaee0443bfb7ddfc9798c0"
+  },
+  "src/org/trillionnium/hepta/local/LocalTaskController.java": {
+    "after": "1f1d40a0c51a889f178158ed7e2e786e39ac45ef07e1cebe1ddd98ff08c7b841",
+    "before": "878fce8e5e1eea0d9f6ad4fa9819fe1f2767244576dc9a224f29fdb7d48a8e0f"
+  },
+  "src/org/trillionnium/hepta/local/MainActivity.java": {
+    "after": "b649c7c7d19a8a87007226e3d31558242243b30260c05b2a5b804a32b0ac714c",
+    "before": "645c0a247b8b301430bfa0bd1212f8752b36ae7eb3663ec1a81671ee1db2eb55"
+  },
+  "src/org/trillionnium/hepta/local/ModelProfile.java": {
+    "after": "6f0b414b16be05c333e179b9a5cb60687af932b9fe422bd6cc5855f4e6ce399b",
+    "before": "e811886c56b661ac110db4fe2d45be1b149e4f5c24b53a5933a36a1ac26720f5"
+  },
+  "src/org/trillionnium/hepta/local/RuntimeConfigTransaction.java": {
+    "after": "382798bee125bf882c676921bb06cb6498bef3647bd44b30768df6247a045a63",
+    "before": "2b68282480480ba526a11a081b3e84e4ad388d276248e822308c5634bbb3a732"
+  },
+  "src/org/trillionnium/hepta/local/TaskStartReadiness.java": {
+    "after": "90fe9f17c19ff83a41c081ed383dd1b9d708db685c4f832996af3a22493062ba",
+    "before": "023fdf0c3ac0f42f0a29d4877d938276c785b1e09602e19534921becafad7bec"
+  },
+  "src/org/trillionnium/hepta/local/VlmInferenceAdapter.java": {
+    "after": "6b4c4699211f6aee29b70376ea35837add5dc2baf9d38e9de8f54c63e013f976",
+    "before": "9ccd5e6247d7d97fbd94d770ef772b759f564aed8a0ab6113970408b27d7fa4d"
+  },
+  "src/org/trillionnium/hepta/local/VlmPins.java": {
+    "after": "28228262b72d293a4284d90e8e1a33a7666b167d172a28b9137f0858c86a1c4e",
+    "before": "e50ac1087f7bdd75667f7e8fc8bc84caa01c5b9b3388c49769eada64120f9b27"
+  },
+  "src/org/trillionnium/hepta/local/VlmResultContract.java": {
+    "after": "bd8b11dd9182ebc7428424c69a53685a705b2cc53ddcb53072d5642a47edb9bf",
+    "before": "4595f121406e937ef963fbe26b1d50ca4604716b4ca5eb33a0e5e064b76015e6"
+  },
+  "tests/background267/KnownPhysicalPresentationHost.java": {
+    "after": "9d14f6b443a687f513c3b0ea5ec0d9625090f91c4d0b930d7171db9942072df9",
+    "before": null
+  },
+  "tests/background267/MonitorPrefixHost.java": {
+    "after": "687affa779874a6c3c209c6a9c8ff4b6298780dfc3e7c21eef568a2fa72acc8d",
+    "before": null
+  },
+  "tests/background267/MonitorReadHost.java": {
+    "after": "c874a676c380423879f1b9edb80dd3c479f93eef359482294a1a8ea4e1a8dee5",
+    "before": null
+  },
+  "tests/background267/NewPhysicalTaskHost.java": {
+    "after": "b36bc89dab69774f30f02d0928c5ac936ba265a55a182796fd17890ac4b5c6d8",
+    "before": null
+  },
+  "tests/background267/host-platform/android/os/SystemClock.java": {
+    "after": "7ba304cb4a4ae72af01b5be8f66dff11a4cf4bd9ab0cab0dfbe52c5b785a541b",
+    "before": null
+  },
+  "tests/fixed-receive269/LocalModelReceive269Host.java": {
+    "after": "87393b90180bdb889e15185596a4222615fdc1dde5d39cf430f03ebb473cbb93",
+    "before": null
+  },
+  "tests/integration268/qualify_final.py": {
+    "after": "aadd0dfd3caf43645c23f68d18ca973b0058edc0ed807370f9198bafd0d84361",
+    "before": null
+  },
+  "tests/integration269/qualify_final.py": {
+    "after": "5ec9a9d872fa72079217eb0d830cde7cbde2900434f4ae1090a9b80e8c0b410f",
+    "before": null
+  },
+  "tests/resident-pinset269/SOURCE.json": {
+    "after": "59d75a73f82cd36f9d22ff759c92a1895990d1437d09597a4f5671f24ad59b89",
+    "before": null
+  },
+  "tests/resident-pinset269/fixture-body.cpp": {
+    "after": "47b65e1bc421174738455c6b8de0a37ae37b3323147c562668ea2ef607afcfd0",
+    "before": null
+  },
+  "tests/resident-pinset269/pinset.patch": {
+    "after": "d6e075ce58031213ff01502d3b2115cbe0656258f40f6f14be439161538689fa",
+    "before": null
+  },
+  "tests/resident-pinset269/qualification-r1/ActualProductionPinset.cpp": {
+    "after": "bb1b2da6039ab003be213faeffed0093ebe9cb6037c9078c6631e24efb0590f4",
+    "before": null
+  },
+  "tests/resident-pinset269/qualification-r1/RESULT.json": {
+    "after": "b28c756401b888588c987d0a8563010ba049bcc14eb19dc2bf7d42911da17e4f",
+    "before": null
+  },
+  "tests/resident-pinset269/qualification-r1/baseline.stderr": {
+    "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": null
+  },
+  "tests/resident-pinset269/qualification-r1/baseline.stdout": {
+    "after": "3859b7d39c6c9be8a6f65dd89c19e2415e45b68b508f929b002b79f4a862cfb1",
+    "before": null
+  },
+  "tests/resident-pinset269/qualification-r1/candidate.stderr": {
+    "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": null
+  },
+  "tests/resident-pinset269/qualification-r1/candidate.stdout": {
+    "after": "b93592e82525907d6ba6a59a564731c821653b735aede9b14c9b85449037aba7",
+    "before": null
+  },
+  "tests/resident-pinset269/qualification-r1/compile.stderr": {
+    "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": null
+  },
+  "tests/resident-pinset269/qualification-r1/compile.stdout": {
+    "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": null
+  },
+  "tests/resident-pinset269/qualify.py": {
+    "after": "2addf8d67dd4ab1a26108a4917823b9a4a18b79ccfdd6f5b007359e7293aec0e",
+    "before": null
+  },
+  "tests/sico268/CodecNumberOrigin.java": {
+    "after": "6c103eacda1ce199ae3a3a9d30274e779c831e595f4e03eaa04d9cc311ec1db1",
+    "before": null
+  },
+  "tests/sico268/GeneralSico2BCohortQualification.java": {
+    "after": "e8053fb551bee4fb552d937ddf7b31bacb90388fe94660e6efcd79490b083a42",
+    "before": null
+  },
+  "tests/sico268/GeneralSico2BProtocolQualification.java": {
+    "after": "83a9f0e3cf5afecde11e48d6181a3ada71f8dea6b07910cb9ed974fc2727bee6",
+    "before": null
+  },
+  "tests/sico268/GeneralSicoProtocolQualification.java": {
+    "after": "e9a08f64f40b7eea19f22aa40e52ce5d2324603ffc2eb16e60ea45fd121241e0",
+    "before": null
+  },
+  "tests/sico268/GeneralSicoVisualProtocolQualification.java": {
+    "after": "98461b02545b9053f64bb7fb7b76d9f8a2e66e82952d9915b905432f2c7ccdef",
+    "before": null
+  },
+  "tests/sico268/GeneralVisualAppHost.java": {
+    "after": "0d7fb841f3cd257806c22c4530c3b6d4bf6394bd9a19c86a705225f20fadf4db",
+    "before": null
+  },
+  "tests/sico268/GeneralVisualHost.java": {
+    "after": "4d211acf946ea79ef03347240f5e8d2858c8e3633eec12add6d82bcc97b04df9",
+    "before": null
+  },
+  "tests/sico268/VisualAxPolicyFloorHost.java": {
+    "after": "7c2c2b9347de5dcbd8801b62cdd147886024e1d94c7f5f302f6a92f247427615",
+    "before": null
+  }
+}

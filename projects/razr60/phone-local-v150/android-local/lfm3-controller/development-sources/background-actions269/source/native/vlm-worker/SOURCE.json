@@ -1,0 +1,585 @@
+{
+  "actions_dispatched": false,
+  "candidate_change": {
+    "base_product": "0.265.0-local-bg-progress",
+    "maximum_output_tokens_unchanged": 256,
+    "only_marker": "# hepta.sico-gui-general-tools.v1\\n",
+    "other_profiles_unchanged": true,
+    "phone_contacted": false,
+    "runtime_pins_unchanged": true,
+    "schema": "hepta.sico-general-thinking-candidate.v1"
+  },
+  "files": [
+    {
+      "bytes": 669,
+      "path": "native/admission.h",
+      "sha256": "a5ff6f3de5c3932648cde762e177b9bb20fd89ccdd75e20ca0403fab45d22728"
+    },
+    {
+      "bytes": 5150,
+      "path": "native/generation-bridge.c",
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    {
+      "bytes": 1688,
+      "path": "native/geniex013-engine.h",
+      "sha256": "0c094d13b96a52ccdd6c69e5a5f897a7b116c15e3d1b231e8e3e17d2bcfbefd3"
+    },
+    {
+      "bytes": 292,
+      "path": "native/geniex013-selected.h",
+      "sha256": "caf1680c453e516e8c8fee718f530b10cb9c0488e1da353b7aaa64cf7f421caf"
+    },
+    {
+      "bytes": 983,
+      "path": "native/guard-io.h",
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    {
+      "bytes": 2496,
+      "path": "native/link-probe.cpp",
+      "sha256": "71fb7ced9634d7f869cc5fed3c69b32bbdc96e844df9bf01b39f6bac3bd52c4a"
+    },
+    {
+      "bytes": 1826,
+      "path": "native/linked-backends.h",
+      "sha256": "fa05d6bc14e288bcd9136f6e80b7c026d96751dba388da5da160546673dc74d2"
+    },
+    {
+      "bytes": 36777,
+      "path": "native/owned-generation.inc",
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "bytes": 2096,
+      "path": "native/parent-death-guard.h",
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "bytes": 8085,
+      "path": "native/private-io.inc",
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    {
+      "bytes": 7208,
+      "path": "native/sha256-dispatch.h",
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    {
+      "bytes": 1641,
+      "path": "native/stage-clock.h",
+      "sha256": "c357de9b80631ff94e49fa22049776280b27f4626931d1788d1d50e5cf047ee4"
+    },
+    {
+      "bytes": 91001,
+      "path": "native/vlm-worker.cpp",
+      "sha256": "210d82426603ba7df86c5f87508b1d3a1069051a8aabdfcb46abdecf8f87e670"
+    },
+    {
+      "bytes": 9378,
+      "path": "provenance/ANDROID-BUILD-GEMMA4-VL-R1.json",
+      "sha256": "900c1c4a9dea7b238bb2943e6c8f9d94fe5459ce485714c5b9e06ed876038691"
+    },
+    {
+      "bytes": 9131,
+      "path": "provenance/ANDROID-BUILD-GENIEX012-R1.json",
+      "sha256": "08b26f5d9e26fb0a569fd9b2ce32b4e71b0825d08d8df5f74facdbeac9188719"
+    },
+    {
+      "bytes": 9708,
+      "path": "provenance/ANDROID-BUILD-GENIEX0121-R1.json",
+      "sha256": "427f8b9178508dda4eda291d8ad717cb0eacc52093a504ffd69f610b5ecb0b09"
+    },
+    {
+      "bytes": 9234,
+      "path": "provenance/ANDROID-BUILD-LFM3-VL-R1.json",
+      "sha256": "69b3e7424a7c46f77aac6989722dcbcc5d68a0c5279bddda0287f6ffe51f2eed"
+    },
+    {
+      "bytes": 9370,
+      "path": "provenance/ANDROID-BUILD-OPENCL-INIT-R1.json",
+      "sha256": "c9ae008ebffe983c4a16adfea18f5b7acadb7c865c2f06b69580c53340fef49a"
+    },
+    {
+      "bytes": 8556,
+      "path": "provenance/ANDROID-BUILD-R4.json",
+      "sha256": "ee6b209b474f6027962b180d0c02023fa1f4d69616f50ee323e9162280a973a5"
+    },
+    {
+      "bytes": 9329,
+      "path": "provenance/ANDROID-BUILD-R5.json",
+      "sha256": "ad49234f27dc78bd8e7fcb8b68063cc24b62f2d7ca253a9a8cf979332d659eb9"
+    },
+    {
+      "bytes": 9342,
+      "path": "provenance/ANDROID-BUILD-R6.json",
+      "sha256": "58545b00b49adc784c933635e97cd3f8f7353e0cf5189b42f761af37d9d649f2"
+    },
+    {
+      "bytes": 9888,
+      "path": "provenance/ANDROID-BUILD-RESIDENT-V2-R1.json",
+      "sha256": "05a5fafa1fd7eb0f1ef83befe5a8468d430635f0130cf493dbf189298e68e0ee"
+    },
+    {
+      "bytes": 9087,
+      "path": "provenance/ANDROID-BUILD-RUNTIME-HARDLINK-R1.json",
+      "sha256": "85c53a6ca34034cd4c93a27bd66d94de9b11d06f18f92f4613fc3660e2fb931d"
+    },
+    {
+      "bytes": 8930,
+      "path": "provenance/GENIEX012-HEADERS.json",
+      "sha256": "c1544777ab7e4564570f77014ebd4670542266533cdd9235c2bafe9841251379"
+    },
+    {
+      "bytes": 2747,
+      "path": "provenance/HASH-FENCE-HOST-R1.json",
+      "sha256": "6a18a33460f1d7a1a3a4fbffd7317296e54a07ffcb6d50a559b05a9c642c4526"
+    },
+    {
+      "bytes": 122,
+      "path": "provenance/HOST-GUARDS.json",
+      "sha256": "f85bd21f2f58ac78d84aa36bc0845e72e8777ea47529247e196b6d0eb0b596e8"
+    },
+    {
+      "bytes": 4068,
+      "path": "provenance/LINK-PROBE.json",
+      "sha256": "dfcaacaba6c7e7bf48996e38468259d09171a4339aa0be11007e8f75667ee72e"
+    },
+    {
+      "bytes": 5799,
+      "path": "provenance/LINKED-BACKENDS-HOST-GEMMA4-VL-R1.json",
+      "sha256": "48753ea953af2c353be0a99c2000f589cb3c079f84cc0fdb8eef0eec8714a98b"
+    },
+    {
+      "bytes": 5825,
+      "path": "provenance/LINKED-BACKENDS-HOST-GENIEX012-R1.json",
+      "sha256": "a8db262e8438d39e9be74ff54d332a3b6718f07399c811f4b9e44912be4ca641"
+    },
+    {
+      "bytes": 5358,
+      "path": "provenance/LINKED-BACKENDS-HOST-GENIEX0121-R1.json",
+      "sha256": "8c6d442968761917cd1907a07c8d189cd0adda877b6c89a1f81043af19dacec3"
+    },
+    {
+      "bytes": 5772,
+      "path": "provenance/LINKED-BACKENDS-HOST-LFM3-VL-R1.json",
+      "sha256": "7db24984e22951b884ffbef5c379a698b0fcc75175704ce718372e7a3ce9abf6"
+    },
+    {
+      "bytes": 5791,
+      "path": "provenance/LINKED-BACKENDS-HOST-OPENCL-INIT-R1.json",
+      "sha256": "c61ee6ccea69046c9bad8ff5cb9e7d7e63a8c71ba17182b89b103d38dff00c80"
+    },
+    {
+      "bytes": 6078,
+      "path": "provenance/LINKED-BACKENDS-HOST-R5.json",
+      "sha256": "06df8558523a589087220c6c0818accf9bbf9a56842f666036e6ce9715959ef1"
+    },
+    {
+      "bytes": 5667,
+      "path": "provenance/LINKED-BACKENDS-HOST-R6.json",
+      "sha256": "eab88a7443acdb75f54a23ba2b5344c9e266f88c024b5c48f9a36a2a0efadce9"
+    },
+    {
+      "bytes": 5772,
+      "path": "provenance/LINKED-BACKENDS-HOST-RESIDENT-V2-R1.json",
+      "sha256": "028ee07618004cc17a297803c481b0d0e5a4c258ccff3a74c77a31bd50c53ec0"
+    },
+    {
+      "bytes": 5611,
+      "path": "provenance/LINKED-BACKENDS-HOST-RUNTIME-HARDLINK-R1.json",
+      "sha256": "00abb7082ed30bd80df92411d0acd91160600b17b05ffc330d95ec8959248224"
+    },
+    {
+      "bytes": 8176,
+      "path": "provenance/OPENCL-LIFECYCLE-HOST-GEMMA4-VL-R1.json",
+      "sha256": "67ab29dbb03fac3179cfce3713346a8335ea4a205fea07cfe745734cbd8f0630"
+    },
+    {
+      "bytes": 7802,
+      "path": "provenance/OPENCL-LIFECYCLE-HOST-GENIEX0121-R1.json",
+      "sha256": "0004484cccf74feda38e331d5c46dc5c97021baa5df5d38a34d8d6450c55327c"
+    },
+    {
+      "bytes": 8128,
+      "path": "provenance/OPENCL-LIFECYCLE-HOST-R1.json",
+      "sha256": "c2fdf3727d23de54488d3948d1f5ffdcea79acb00b24fb7507525da008e091e3"
+    },
+    {
+      "bytes": 8198,
+      "path": "provenance/OPENCL-LIFECYCLE-HOST-RESIDENT-V2-R1.json",
+      "sha256": "71746c183a183a258f62595222a682735e1ed393d8fcce6430ab089f147c8048"
+    },
+    {
+      "bytes": 663,
+      "path": "provenance/REPRODUCIBLE-R4.json",
+      "sha256": "2e84e431be18e6a0471481be690653f8e4bf3ab7220ad430d3df43bb5cc923f3"
+    },
+    {
+      "bytes": 4461,
+      "path": "provenance/RUNTIME-PINS-HASH-FENCE-HOST-R1.json",
+      "sha256": "a6d3dd475bbb9f150bcb64ebb7596e50d082d2731a7db9abbdf1649bc6dd0f56"
+    },
+    {
+      "bytes": 5948,
+      "path": "provenance/RUNTIME-PINS-HOST-R1.json",
+      "sha256": "9f3c33ea3d1a3cef103bfb96d465a6e2cb08c5e84c8e60132379ccc9c8c74d97"
+    },
+    {
+      "bytes": 3182,
+      "path": "provenance/SICO-COMBINED-NATIVE-R1.json",
+      "sha256": "7cc315e8d6fc7117731fd5f9103d4e0aba71d2d51914c2ff09d7f45cf3b30479"
+    },
+    {
+      "bytes": 2053,
+      "path": "provenance/STAGE-CLOCK-OPENCL-INIT-HOST-R1.json",
+      "sha256": "5ce727c1e77ab9e455ed8edc4750b3d4e0fdb1bee67043e1b7695c8527562c29"
+    },
+    {
+      "bytes": 7201,
+      "path": "provenance/VISION-INIT-ORDER-HOST-GEMMA4-VL-R1.json",
+      "sha256": "6efe2a2b6ee2d162cd0f1036576f0a958ed7249b6dd2bd73c67d79b05317b678"
+    },
+    {
+      "bytes": 7241,
+      "path": "provenance/VISION-INIT-ORDER-HOST-GENIEX012-R1.json",
+      "sha256": "b2872811fba8888aa465f34d2f10661a24981b2f88692c01db32579cbd0894df"
+    },
+    {
+      "bytes": 6827,
+      "path": "provenance/VISION-INIT-ORDER-HOST-GENIEX0121-R1.json",
+      "sha256": "36997af604dffcc02b75ca34f7c624ed98f0c21c12a17a00b6f37877378b10dd"
+    },
+    {
+      "bytes": 7155,
+      "path": "provenance/VISION-INIT-ORDER-HOST-LFM3-VL-R1.json",
+      "sha256": "b500549ecd4227916ee61ff3a077170d5ddf3de35eae08c39a8cd174773be6d3"
+    },
+    {
+      "bytes": 7153,
+      "path": "provenance/VISION-INIT-ORDER-HOST-OPENCL-INIT-R1.json",
+      "sha256": "5ce1b8e02d3d47a95c60f6178e8087d7bbceeb8c8c0348f0992216a44890608c"
+    },
+    {
+      "bytes": 7047,
+      "path": "provenance/VISION-INIT-ORDER-HOST-R6.json",
+      "sha256": "1a1088f39211eed098d632e2663c33632f3099c5296d49aaea7db98c94863e3c"
+    },
+    {
+      "bytes": 7223,
+      "path": "provenance/VISION-INIT-ORDER-HOST-RESIDENT-V2-R1.json",
+      "sha256": "d36d6aa444664b15edb8173ea615a20f5ad977247cdeaee79aeeef2fba8e70d7"
+    },
+    {
+      "bytes": 7001,
+      "path": "provenance/VISION-INIT-ORDER-HOST-RUNTIME-HARDLINK-R1.json",
+      "sha256": "4b7a33d8ab0568de15fe939cc9a7f16afb387afe553459bd8d133d3e86c3ed59"
+    },
+    {
+      "bytes": 1430,
+      "path": "provenance/fetched-headers.json",
+      "sha256": "222ff97f3e6920a84a60c66d893180f1c3deb984598454ffb7e243af31552202"
+    },
+    {
+      "bytes": 1122,
+      "path": "provenance/reused-sources.json",
+      "sha256": "6470371c02f0e5cc7f02cf4b7b5efa6c6a6548ad172a84195fd2b437e8a62e71"
+    },
+    {
+      "bytes": 5590,
+      "path": "provenance/runtime-symbols.json",
+      "sha256": "13d0a04913e261a48165205db47d646c4810b66092e6db8cacb5ee4df540e6df"
+    },
+    {
+      "bytes": 3008,
+      "path": "tests/guard-test.c",
+      "sha256": "6bd082a746cc30844ddc81a39019ee169be7d700bfa3c786e847e437e5cb491d"
+    },
+    {
+      "bytes": 5935,
+      "path": "tests/hash-fence-policy-fixture.cpp",
+      "sha256": "e666ccdb590c8672081e48ec7c7718fc3d5353ca419a859098efaa0c894ea3fb"
+    },
+    {
+      "bytes": 2043,
+      "path": "tests/linked-backends-fixture.cpp",
+      "sha256": "64d386b88fade541b741f1a6f0ad2681eee9a408839b2f4fb7af25d2ad3e2d7f"
+    },
+    {
+      "bytes": 2014,
+      "path": "tests/linked-backends-test.cpp",
+      "sha256": "241dda670ef4ac5ffa1227a7af362440674dd8b4cd2b8473378b56c65a336eaa"
+    },
+    {
+      "bytes": 10274,
+      "path": "tests/opencl-lifecycle-fixture.cpp",
+      "sha256": "a8ba8c89d157f4f27e512b25fa64c9af5b3ea97702e4d0277fb96e2d355219a1"
+    },
+    {
+      "bytes": 7229,
+      "path": "tests/resident-policy-fixture.cpp",
+      "sha256": "3376771e30db1b2f1f55061710a06f6a30a453dafc49ab94b86dd903fa2dc745"
+    },
+    {
+      "bytes": 11836,
+      "path": "tests/resident-resources-fixture.cpp",
+      "sha256": "ee3272cec710624e5c9c81eead41c956760df33e508aad6f01dd1898fe967dd8"
+    },
+    {
+      "bytes": 6376,
+      "path": "tests/runtime-pin-test.c",
+      "sha256": "1579fd248e900cbdd0acb2ec5aeb405192f6a50c9c1f99ff07f6ba7736e2a13b"
+    },
+    {
+      "bytes": 2333,
+      "path": "tests/runtime-pins/d125-installed-runtime-metadata.json",
+      "sha256": "7f652795640171ade2d057c84759948cf4cb1cd7e87079834dee1fb75c5c164e"
+    },
+    {
+      "bytes": 2097,
+      "path": "tests/stage-clock-test.cpp",
+      "sha256": "bf1ace95b662bc9950120d0c6e8f7e3f1638f4fa89a77de5087d2ad180dca238"
+    },
+    {
+      "bytes": 5643,
+      "path": "tests/vision-init-order-fixture.cpp",
+      "sha256": "9a9083296cb208c76767a61df47b73245fc3bcc0f6fe87c7e9bf0c32367de6d8"
+    },
+    {
+      "bytes": 11956,
+      "path": "tools/build_android.py",
+      "sha256": "be14cea89896a9b1f300df77a229adceef26b6c75ad0d6643f40c1a03a370e8d"
+    },
+    {
+      "bytes": 1143,
+      "path": "tools/freeze.py",
+      "sha256": "453cb5544c7a53464e8c52275620ea61eacf8392426cf5d5e589d96a8cfc7985"
+    },
+    {
+      "bytes": 3841,
+      "path": "tools/test_hash_fence.py",
+      "sha256": "59d38ab537949c2b6d64fcaafb340ab6bcb64961b2bf041b99211029ce114443"
+    },
+    {
+      "bytes": 4024,
+      "path": "tools/test_linked_backends.py",
+      "sha256": "fccfc533438ce86175e67ca06839bf2d01fe760b723945d109a26397836727af"
+    },
+    {
+      "bytes": 5433,
+      "path": "tools/test_opencl_lifecycle.py",
+      "sha256": "1350cf6ad8ee0b273b70aaa454f361613a0e5b80cf681a03ab5fefa021ae665f"
+    },
+    {
+      "bytes": 2987,
+      "path": "tools/test_resident_policy.py",
+      "sha256": "fe3a7b815b376282f4d0132615e86b0c0901a74c61bb74a3c31da4cf144f6a2d"
+    },
+    {
+      "bytes": 3789,
+      "path": "tools/test_resident_resources.py",
+      "sha256": "ee3a46840656589ec1d27ec24573a3b1bf126406fa3eadcea002970f273d1e88"
+    },
+    {
+      "bytes": 3926,
+      "path": "tools/test_runtime_pins.py",
+      "sha256": "053120ef81056270abc868527ee010654e5a415ab412a84690f510de4f0d7777"
+    },
+    {
+      "bytes": 2430,
+      "path": "tools/test_stage_clock.py",
+      "sha256": "fcd2e74bc8a1b47f92a12f33e8ddbe8d2116033b42f14feb0cec210665c658c5"
+    },
+    {
+      "bytes": 5639,
+      "path": "tools/test_vision_init_order.py",
+      "sha256": "3aa47f875984b023ba4ca6d6bd418411909cf40cfbb8e1741f88895631e69802"
+    },
+    {
+      "bytes": 1078,
+      "path": "vendor/llama/LICENSE",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "bytes": 10446,
+      "path": "vendor/llama/PIN.json",
+      "sha256": "074774e2f7034b38a2ea20d09d1b928db838275a378eb4683a2c6d8622752be2"
+    },
+    {
+      "bytes": 23635,
+      "path": "vendor/llama/common/chat.h",
+      "sha256": "03ed13cee4fe7e69fd6e4a8c878ab9ebc8a4b2e7a4957084d8974a9e29a3d531"
+    },
+    {
+      "bytes": 61010,
+      "path": "vendor/llama/common/common.h",
+      "sha256": "810c6c6ca4af978994205c0621a63a75439e5dad5c9779154c20e302f23b9d5f"
+    },
+    {
+      "bytes": 1297,
+      "path": "vendor/llama/common/jinja/caps.h",
+      "sha256": "937984a046e38c303aa1bc0077d9b29a825211859c06c92d595e629628dfb94c"
+    },
+    {
+      "bytes": 5445,
+      "path": "vendor/llama/common/jinja/lexer.h",
+      "sha256": "c6eac8d9adbcdf0b3bdecc4789a1eadd1c66ec1832fa77e87d430cb45f0d65f5"
+    },
+    {
+      "bytes": 533,
+      "path": "vendor/llama/common/jinja/parser.h",
+      "sha256": "6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316"
+    },
+    {
+      "bytes": 28289,
+      "path": "vendor/llama/common/jinja/runtime.h",
+      "sha256": "3bbcbd506c9b6efc373ded10942cfce538df25f9d02fb91a8acc952b8f63cf65"
+    },
+    {
+      "bytes": 2294,
+      "path": "vendor/llama/common/jinja/string.h",
+      "sha256": "9d2cd7d287fdb0246d4762c82a0ae7fe348d22de931ba0946cc6a3e0f0c060a3"
+    },
+    {
+      "bytes": 5189,
+      "path": "vendor/llama/common/jinja/utils.h",
+      "sha256": "a2172202e7378487c6b7eb44700cbcf0cb2e8bdf84f621f364a5272a0238a98d"
+    },
+    {
+      "bytes": 33570,
+      "path": "vendor/llama/common/jinja/value.h",
+      "sha256": "272067856d0d4a651c7c17d586783fcf89cfd2172a44e2740fc2f157109214a9"
+    },
+    {
+      "bytes": 6871,
+      "path": "vendor/llama/common/json-schema.h",
+      "sha256": "89ad0af2c2ccb023633dd1f68630334e7d263159b887dacc01e73ead0ba3c279"
+    },
+    {
+      "bytes": 13476,
+      "path": "vendor/llama/common/json.h",
+      "sha256": "a352f31307f1be2bdb34c027b876f42a1c5d1ea775cc8e4f11d703b16c40d22f"
+    },
+    {
+      "bytes": 25053,
+      "path": "vendor/llama/common/peg-parser.h",
+      "sha256": "707fac64d1766d21e9bea3a2e53931335505b71a2b18e2f4ad0c8b63c881bd09"
+    },
+    {
+      "bytes": 6443,
+      "path": "vendor/llama/common/sampling.h",
+      "sha256": "63faa4ccb76fd466d3b5d86b14bc84a890bafa1f972fc46f66230eeb3384ce29"
+    },
+    {
+      "bytes": 4002,
+      "path": "vendor/llama/common/trie.h",
+      "sha256": "4e17236571ca5b6e617e63519c502d6f0003a76fc5876cc182633f63cb701aa1"
+    },
+    {
+      "bytes": 1139,
+      "path": "vendor/llama/common/unicode.h",
+      "sha256": "219b9257ac567a3e6bcf0f552c9a9ddc01d46a15eb4d2829ae5e069e643f0ec5"
+    },
+    {
+      "bytes": 3689,
+      "path": "vendor/llama/ggml-alloc.h",
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "bytes": 29832,
+      "path": "vendor/llama/ggml-backend.h",
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
+    },
+    {
+      "bytes": 7753,
+      "path": "vendor/llama/ggml-cpu.h",
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e"
+    },
+    {
+      "bytes": 14040,
+      "path": "vendor/llama/ggml-opt.h",
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "bytes": 114152,
+      "path": "vendor/llama/ggml.h",
+      "sha256": "b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1"
+    },
+    {
+      "bytes": 11428,
+      "path": "vendor/llama/gguf.h",
+      "sha256": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
+    },
+    {
+      "bytes": 1102,
+      "path": "vendor/llama/llama-cpp.h",
+      "sha256": "26175c5711004432b5678d6b14ce711a79388ff96eeff46dab3c9f8a3694521d"
+    },
+    {
+      "bytes": 91980,
+      "path": "vendor/llama/llama.h",
+      "sha256": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0"
+    },
+    {
+      "bytes": 26453,
+      "path": "vendor/llama/mtmd-helper.h",
+      "sha256": "be910287889be06749c4b836acdac369473661421a15c0120d3cb018197c3d10"
+    },
+    {
+      "bytes": 33458,
+      "path": "vendor/llama/mtmd.h",
+      "sha256": "1dc938cd32f21e38c7c3f0b51ab7a70e5c6e0054590c814eb508bad4c5cc6da8"
+    }
+  ],
+  "geniex_source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+  "llama_source_commit": "56354d960f6da37d0de1d52f3cc5254b24298423",
+  "phone_contacted": false,
+  "runtime": [
+    {
+      "bytes": 4452696,
+      "name": "libllama.so",
+      "sha256": "5a023502fa2d897a52e8eac74aadb587320480ad91efb02abc4acdd0d289e7a0"
+    },
+    {
+      "bytes": 2080200,
+      "name": "libmtmd.so",
+      "sha256": "a9fb2999e0c44ec30c404de18ceea4f371021795db472788560c6d694f3a6cee"
+    },
+    {
+      "bytes": 4347192,
+      "name": "libllama-common.so",
+      "sha256": "d30c9ba96dac79cd8f21537215314452e07058a438b4dcce0366ded103d8a512"
+    },
+    {
+      "bytes": 30480,
+      "name": "libggml.so",
+      "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47"
+    },
+    {
+      "bytes": 1064976,
+      "name": "libggml-base.so",
+      "sha256": "4c13ee2d24b9783c95946944681976b6e0f074af16ff8276d26e90e33f1ff0ff"
+    },
+    {
+      "bytes": 898688,
+      "name": "libggml-cpu.so",
+      "sha256": "b4dcf0ef76f5cf7f9b912e0abb8de3538dbfa59bf04e6078d9d6c822ed137ead"
+    },
+    {
+      "bytes": 1177864,
+      "name": "libggml-hexagon.so",
+      "sha256": "fecd2378fe3cfb27c72fb0a87befe2233d3fb338623ec87d2fb664e76aba9c25"
+    },
+    {
+      "bytes": 1856564,
+      "name": "libggml-htp-v79.so",
+      "sha256": "6e833345dc8f7d324b1544dabb960b1d187b8ca0961e0d1a1fe31b61b25ee350"
+    },
+    {
+      "bytes": 4829432,
+      "name": "libggml-opencl.so",
+      "sha256": "28dd8cf3a83b1deade63734140dcbb76821dfa8f0240bc03e610bae1d60b7a8e"
+    }
+  ],
+  "schema": "hepta.vlm.source.v1"
+}

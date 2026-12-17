@@ -1,0 +1,223 @@
+{
+  "schema": "hepta.vlm.android-build.v1",
+  "commands": [
+    [
+      "/home/qq/hepta-ede0-mobi047-r28c-restore-r4/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android30-clang",
+      "-std=c11",
+      "-O2",
+      "-fPIE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fvisibility=hidden",
+      "-ffile-prefix-map=/home/qq/hepta-bff73-sico2b-candidate-r1/source-r2/native/vlm-worker=hepta-vlm-worker",
+      "-c",
+      "/home/qq/hepta-bff73-sico2b-candidate-r1/source-r2/native/vlm-worker/native/generation-bridge.c",
+      "-o",
+      "/home/qq/hepta-bff73-sico2b-candidate-r1/native-build-r2/generation-bridge.o"
+    ],
+    [
+      "/home/qq/hepta-ede0-mobi047-r28c-restore-r4/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android30-clang++",
+      "-std=c++17",
+      "-O2",
+      "-fPIE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fvisibility=hidden",
+      "-ffile-prefix-map=/home/qq/hepta-bff73-sico2b-candidate-r1/source-r2/native/vlm-worker=hepta-vlm-worker",
+      "-pie",
+      "-nostdlib++",
+      "-isystem/home/qq/hepta-bff73-sico2b-candidate-r1/source-r2/native/vlm-worker/vendor/llama",
+      "-isystem/home/qq/hepta-bff73-sico2b-candidate-r1/source-r2/native/vlm-worker/vendor/llama/common",
+      "/home/qq/hepta-bff73-sico2b-candidate-r1/source-r2/native/vlm-worker/native/vlm-worker.cpp",
+      "/home/qq/hepta-bff73-sico2b-candidate-r1/native-build-r2/generation-bridge.o",
+      "-L/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common",
+      "-lllama-common",
+      "-lmtmd",
+      "-lllama",
+      "-lggml",
+      "-lggml-base",
+      "-ldl",
+      "-lm",
+      "-Wl,-rpath,$ORIGIN",
+      "-Wl,-rpath-link,/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common",
+      "-Wl,-z,max-page-size=16384",
+      "-Wl,-z,now",
+      "-Wl,-z,relro",
+      "-Wl,--no-undefined",
+      "-o",
+      "/home/qq/hepta-bff73-sico2b-candidate-r1/native-build-r2/libhepta_local_vlm_runner.so"
+    ]
+  ],
+  "compiler_version": "Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)\nTarget: aarch64-unknown-linux-android30\nThread model: posix\nInstalledDir: /home/qq/hepta-ede0-mobi047-r28c-restore-r4/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin\n",
+  "compiler_path": "/home/qq/hepta-ede0-mobi047-r28c-restore-r4/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android30-clang++",
+  "compiler_wrapper_sha256": "662b264a3a4ecaa251c2eee4537000a69b5078211223a9eeb76b0c3a213a1ee4",
+  "source_properties_sha256": "c00aa236fdb205e9be9edd9e2169763e48aca52735efff4e16f34205d49783b5",
+  "source_manifest_sha256": "ad124acfdc7c2aa52617fa98af0ff142f8b6343ea98a7453e7038175deb0ceb1",
+  "runtime": [
+    {
+      "bytes": 4452696,
+      "name": "libllama.so",
+      "sha256": "5a023502fa2d897a52e8eac74aadb587320480ad91efb02abc4acdd0d289e7a0",
+      "path": "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libllama.so"
+    },
+    {
+      "bytes": 2080200,
+      "name": "libmtmd.so",
+      "sha256": "a9fb2999e0c44ec30c404de18ceea4f371021795db472788560c6d694f3a6cee",
+      "path": "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libmtmd.so"
+    },
+    {
+      "bytes": 4347192,
+      "name": "libllama-common.so",
+      "sha256": "d30c9ba96dac79cd8f21537215314452e07058a438b4dcce0366ded103d8a512",
+      "path": "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libllama-common.so"
+    },
+    {
+      "bytes": 30480,
+      "name": "libggml.so",
+      "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47",
+      "path": "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libggml.so"
+    },
+    {
+      "bytes": 1064976,
+      "name": "libggml-base.so",
+      "sha256": "4c13ee2d24b9783c95946944681976b6e0f074af16ff8276d26e90e33f1ff0ff",
+      "path": "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libggml-base.so"
+    },
+    {
+      "bytes": 898688,
+      "name": "libggml-cpu.so",
+      "sha256": "b4dcf0ef76f5cf7f9b912e0abb8de3538dbfa59bf04e6078d9d6c822ed137ead",
+      "path": "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libggml-cpu.so"
+    },
+    {
+      "bytes": 1177864,
+      "name": "libggml-hexagon.so",
+      "sha256": "fecd2378fe3cfb27c72fb0a87befe2233d3fb338623ec87d2fb664e76aba9c25",
+      "path": "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libggml-hexagon.so"
+    },
+    {
+      "bytes": 1856564,
+      "name": "libggml-htp-v79.so",
+      "sha256": "6e833345dc8f7d324b1544dabb960b1d187b8ca0961e0d1a1fe31b61b25ee350",
+      "path": "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libggml-htp-v79.so"
+    },
+    {
+      "bytes": 4829432,
+      "name": "libggml-opencl.so",
+      "sha256": "28dd8cf3a83b1deade63734140dcbb76821dfa8f0240bc03e610bae1d60b7a8e",
+      "path": "/home/qq/hepta-ede0-geniex013-candidate-r1/runtime013-integration-r1/runtime-common/libggml-opencl.so"
+    }
+  ],
+  "dt_needed": [
+    "libllama-common.so",
+    "libmtmd.so",
+    "libllama.so",
+    "libggml.so",
+    "libggml-base.so",
+    "libdl.so",
+    "libm.so",
+    "libc.so"
+  ],
+  "runpath": [
+    "$ORIGIN"
+  ],
+  "strong_undefined_closure_complete": false,
+  "sdk_cpp_undefined_closure_complete": true,
+  "vendor_needed": [
+    {
+      "from": "libggml-opencl.so",
+      "needed": "libOpenCL.so",
+      "device_namespace_verified": false
+    }
+  ],
+  "vendor_opencl_verification_pending": true,
+  "vendor_versioned_symbols": [
+    "clBuildProgram@OPENCL_1.0",
+    "clCreateBuffer@OPENCL_1.0",
+    "clCreateBufferWithProperties@OPENCL_3.0",
+    "clCreateCommandQueue@OPENCL_1.0",
+    "clCreateContext@OPENCL_1.0",
+    "clCreateImage@OPENCL_1.2",
+    "clCreateKernel@OPENCL_1.0",
+    "clCreateProgramWithBinary@OPENCL_1.0",
+    "clCreateProgramWithSource@OPENCL_1.0",
+    "clCreateSubBuffer@OPENCL_1.1",
+    "clEnqueueBarrierWithWaitList@OPENCL_1.2",
+    "clEnqueueCopyBuffer@OPENCL_1.0",
+    "clEnqueueFillBuffer@OPENCL_1.2",
+    "clEnqueueMapBuffer@OPENCL_1.0",
+    "clEnqueueMarkerWithWaitList@OPENCL_1.2",
+    "clEnqueueNDRangeKernel@OPENCL_1.0",
+    "clEnqueueReadBuffer@OPENCL_1.0",
+    "clEnqueueUnmapMemObject@OPENCL_1.0",
+    "clEnqueueWriteBuffer@OPENCL_1.0",
+    "clFinish@OPENCL_1.0",
+    "clFlush@OPENCL_1.0",
+    "clGetDeviceIDs@OPENCL_1.0",
+    "clGetDeviceInfo@OPENCL_1.0",
+    "clGetKernelSubGroupInfo@OPENCL_2.1",
+    "clGetKernelWorkGroupInfo@OPENCL_1.0",
+    "clGetPlatformIDs@OPENCL_1.0",
+    "clGetPlatformInfo@OPENCL_1.0",
+    "clGetProgramBuildInfo@OPENCL_1.0",
+    "clGetProgramInfo@OPENCL_1.0",
+    "clReleaseEvent@OPENCL_1.0",
+    "clReleaseKernel@OPENCL_1.0",
+    "clReleaseMemObject@OPENCL_1.0",
+    "clReleaseProgram@OPENCL_1.0",
+    "clSetKernelArg@OPENCL_1.0",
+    "clWaitForEvents@OPENCL_1.0"
+  ],
+  "new_cpp_runtime_added": false,
+  "symbol_closure_sha256": "05ebe2ba57e43d877c70035742622750d8db5a7f45518e597687a36fd22f8b60",
+  "required_api_imports": [
+    "mtmd_tokenize_from_parts",
+    "mtmd_helper_get_n_tokens",
+    "mtmd_helper_get_n_pos",
+    "mtmd_helper_eval_chunks",
+    "llama_sampler_init_grammar",
+    "llama_model_load_from_file",
+    "mtmd_init_from_file",
+    "ggml_backend_reg_by_name",
+    "ggml_backend_reg_name",
+    "ggml_backend_dev_backend_reg",
+    "ggml_backend_dev_init",
+    "ggml_backend_get_device",
+    "ggml_backend_free"
+  ],
+  "sha2_instruction_owners": {
+    "hepta_sha256_armv8_blocks": 56
+  },
+  "linked_backend_abi": {
+    "registration": "linked_GGML_BACKEND_DL_OFF",
+    "libraries": {
+      "libggml-cpu.so": "ggml_backend_cpu_reg",
+      "libggml-hexagon.so": "ggml_backend_hexagon_reg",
+      "libggml-opencl.so": "ggml_backend_opencl_reg"
+    },
+    "generic_plugin_entry_absent": true,
+    "phone_registration_executed": false
+  },
+  "linked_backend_host_checks": 23,
+  "linked_backend_host_receipt_sha256": "c57b5bb19c7be9967960020a25153dfeb97927e9db3d2bd59990a9d112c10c9c",
+  "vision_init_order_host_cases": 5,
+  "vision_init_order_host_checks": 23,
+  "vision_init_order_host_receipt_sha256": "e62d25bd481e9ab5b9c61f33e4ecd69e299b1d7f2ed1718e665a9d7f49a4c01b",
+  "opencl_lifecycle_host_cases": 13,
+  "opencl_lifecycle_host_checks": 169,
+  "opencl_lifecycle_host_receipt_sha256": "ec029677c7fdda8133a3accc5eceef105141aa690b36820e42d0243a6d90ecd0",
+  "worker": {
+    "path": "/home/qq/hepta-bff73-sico2b-candidate-r1/native-build-r2/libhepta_local_vlm_runner.so",
+    "bytes": 250152,
+    "sha256": "5c045de450b1118192972b611250909f8f4920a418b9c6779aea1bc87d98a439"
+  },
+  "elapsed_seconds": 3.046327030286193,
+  "android_executed": false,
+  "phone_contacted": false,
+  "model_inference_performed": false,
+  "ordinary_app_qualified": false,
+  "dispatcher_connected": false
+}

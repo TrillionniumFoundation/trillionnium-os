@@ -1,0 +1,147 @@
+{
+  "baseline267_build": {
+    "bytes": 21814,
+    "path": "/home/qq/hepta-bff73-final267-r1/build/RESULT.json",
+    "sha256": "2c4dfe8c7acf93a11587fb28265155e6912a788195e3d2f0efa35180b19b4ac4"
+  },
+  "baseline267_compiled_app": {
+    "bytes": 5447508,
+    "path": "/home/qq/hepta-bff73-final267-r1/build/compiled-app.jar",
+    "sha256": "8cbc8935c67f0f3d3d99dcaa085059e084042592c7e639ba6cf1f95fbbe3fc28"
+  },
+  "baseline267_source_manifest": {
+    "bytes": 237504,
+    "path": "/home/qq/hepta-bff73-final267-r1/build/SOURCE-MANIFEST.json",
+    "sha256": "e7ac127a6bf74b4f99262fc25851af534c1107204388f715fc9332da8617d5e8"
+  },
+  "baseline267_source_root": "/home/qq/hepta-bff73-final267-r1/source",
+  "baseline268_build": {
+    "bytes": 31280,
+    "path": "/home/qq/hepta-bff73-final268-r2/build/RESULT.json",
+    "sha256": "18416a92b03f0f9632e1fee6a30aece746653c46217b1de681102d980ffe8226"
+  },
+  "baseline268_compiled_app": {
+    "bytes": 5527581,
+    "path": "/home/qq/hepta-bff73-final268-r2/build/compiled-app.jar",
+    "sha256": "09ffabc350375b7b23e66ad4202268bac5fa0bf977ea4b9b890594343bc3bd51"
+  },
+  "baseline268_signed": {
+    "bytes": 21750,
+    "path": "/home/qq/hepta-bff73-final268-r2/sign-r1/RESULT.json",
+    "sha256": "bd75a912b6cd039152d451f60ae6027ccd96aa4a131d22d1d4b7d4c4831b0e70"
+  },
+  "baseline268_source_manifest": {
+    "bytes": 240382,
+    "path": "/home/qq/hepta-bff73-final268-r2/build/SOURCE-MANIFEST.json",
+    "sha256": "f7fcca231fd03810c6232d2393f2cc4a4a119133f96e11c4c9c026b2160b12e4"
+  },
+  "baseline268_source_root": "/home/qq/hepta-bff73-final268-r2/source",
+  "current_java_worker_pins": {
+    "bytes": 1243,
+    "path": "/home/qq/hepta-bff73-final269-r2/source/src/org/trillionnium/hepta/local/VlmPins.java",
+    "sha256": "28228262b72d293a4284d90e8e1a33a7666b167d172a28b9137f0858c86a1c4e"
+  },
+  "delta_from267": {
+    "bytes": 13869,
+    "path": "/home/qq/hepta-bff73-final269-r2/SOURCE-DELTA267-269.json",
+    "sha256": "f42eacf1afba00527e37df028fbf930a7f3d2c5bcb034dc171eeadbde7dd36d1"
+  },
+  "delta_from268": {
+    "bytes": 4515,
+    "path": "/home/qq/hepta-bff73-final269-r2/SOURCE-DELTA268-269.json",
+    "sha256": "8585813bccbbec0e44f02afae5f8a87841b713603668040f09afe76c674a121d"
+  },
+  "frozen_source_manifest": {
+    "bytes": 242483,
+    "path": "/home/qq/hepta-bff73-final269-r2/SOURCE-FROZEN269.json",
+    "sha256": "00034df5acbb0dbbb98d4ae9a923da94d49d155a3029c813317d02eb62766603"
+  },
+  "model_import_manifest": {
+    "bytes": 3244,
+    "path": "/home/qq/hepta-bff73-sico2b-candidate-r1/MODEL-IMPORT-MANIFEST-r1.json",
+    "sha256": "754e7d103d4abb4501a3b7042f8835245a6c7630605432595e31c3d66fdf0cab"
+  },
+  "native_build": {
+    "bytes": 8982,
+    "path": "/home/qq/hepta-bff73-final269-r2/native-build-r1/BUILD-RECEIPT.json",
+    "sha256": "ebcadbb3b140a56e7f4f5901c80a263a7feee8aaa520588711b5e4ee28bdff45"
+  },
+  "native_build_reused": true,
+  "native_pins": {
+    "bytes": 15226,
+    "path": "/home/qq/hepta-bff73-final269-r2/source/native/local-vlm-runtime-pins.json",
+    "sha256": "0d37c919ef1787c31e964d9621c4bbc830aeaaf2c5c0a876afd04a537b1b9e3a"
+  },
+  "original_failed_stage": {
+    "bytes": 1319,
+    "path": "/home/qq/hepta-bff73-final269-r2/STAGE-FAILURE.json",
+    "sha256": "0504c420569005de1ff30b90ad1ff3a0f65db8e1e2f41ad387f0fb50a01d3701"
+  },
+  "original_java_worker_pins": {
+    "bytes": 1243,
+    "path": "/home/qq/hepta-bff73-final269-r2/continuation-r1/VlmPins.before.java",
+    "sha256": "caa790a8ef446becfa7551fba52c3882d74fd623d3def61b5d206894bb86fa74"
+  },
+  "phone_operations": 0,
+  "pinset_qualification": {
+    "bytes": 5333,
+    "path": "/home/qq/hepta-bff73-final269-r2/source/provenance/resident-pinset269/QUALIFICATION.json",
+    "sha256": "b28c756401b888588c987d0a8563010ba049bcc14eb19dc2bf7d42911da17e4f"
+  },
+  "pinset_source": {
+    "bytes": 91001,
+    "path": "/home/qq/hepta-bff73-final269-r2/source/native/vlm-worker/native/vlm-worker.cpp",
+    "sha256": "210d82426603ba7df86c5f87508b1d3a1069051a8aabdfcb46abdecf8f87e670"
+  },
+  "qualified_sico_visual": {
+    "bytes": 28098,
+    "path": "/home/qq/hepta-bff73-sico2b-candidate-r1/visual-codec-r3/qualification/RESULT.json",
+    "sha256": "9b146c67e58a5dd29488e2c0dd4f9978041cded09553c2f64160cb3a3b8b7fba"
+  },
+  "receiver_qualification": {
+    "bytes": 15486,
+    "path": "/home/qq/hepta-bff73-sico2b-receiver269-r1/qualification-r2/RESULT.json",
+    "sha256": "db9f946c8eb2d6530b62cf9bc278bef34ed447c440a459d587311e8404510190"
+  },
+  "receiver_sources": [
+    {
+      "bytes": 21820,
+      "path": "/home/qq/hepta-bff73-sico2b-receiver269-r1/source/src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java",
+      "relative_path": "src/org/trillionnium/hepta/local/LocalModelReceiveProvider.java",
+      "sha256": "e52573c52e555c2c8e8d316a3432f6d6cc82905ad3c837e3a38be19e150d0185"
+    },
+    {
+      "bytes": 14271,
+      "path": "/home/qq/hepta-bff73-sico2b-receiver269-r1/source/src/org/trillionnium/hepta/local/LocalModelReceiveFile.java",
+      "relative_path": "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java",
+      "sha256": "8778bfd4a12deeac8a93f3a1e74f077e5cb9a2f094cc7004c2f54ac9047ef8d4"
+    },
+    {
+      "bytes": 19562,
+      "path": "/home/qq/hepta-bff73-sico2b-receiver269-r1/source/src/org/trillionnium/hepta/local/LocalModelStagedSource.java",
+      "relative_path": "src/org/trillionnium/hepta/local/LocalModelStagedSource.java",
+      "sha256": "61032e25aa297625ba33b12d11f1e7a49526be7b9f8d13ce2bb34bfcce9fd66f"
+    }
+  ],
+  "reviewed_native_and_provenance": [
+    "native/local-vlm-runtime-pins.json",
+    "native/vlm-worker/SOURCE.json",
+    "native/vlm-worker/native/vlm-worker.cpp",
+    "provenance/resident-pinset269/COMPONENT-BUILD.json",
+    "provenance/resident-pinset269/QUALIFICATION.json",
+    "provenance/resident-pinset269/VLM-BUILD.json",
+    "provenance/sico2b-general/COMPONENT-BUILD.json",
+    "provenance/sico2b-general/VLM-BUILD.json"
+  ],
+  "schema": "hepta.269.exact-source-native-admission.v1",
+  "unchanged_constant_consumer_source": {
+    "bytes": 125923,
+    "path": "/home/qq/hepta-bff73-final269-r2/source/src/org/trillionnium/hepta/local/VlmInferenceAdapter.java",
+    "sha256": "6b4c4699211f6aee29b70376ea35837add5dc2baf9d38e9de8f54c63e013f976"
+  },
+  "worker": {
+    "bytes": 250920,
+    "path": "/home/qq/hepta-bff73-final269-r2/native-payload/libhepta_local_vlm_runner.so",
+    "sha256": "5ba4d736fa6c1fb88c463e7fe57a8473319323e41070119ac7480e5443bf6150"
+  }
+}

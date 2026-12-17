@@ -1,0 +1,52 @@
+package org.trillionnium.hepta.mobi048;
+final class Qwen4PayloadPins {
+ static final String MANIFEST_SHA="fd56e36a54cfa9967386a15f6a54a27b0056442ff7f7e4733d2bb6c1fd938679";
+ static final long TOTAL_BYTES=31093443856L;
+ static final String TEMPLATE_SHA="fa5c7fb06ab489f810663114f507c0473460162d89721c3b6b85081a1b65da4f";
+ static final Qwen4Files.Pin[] FILES={
+  new Qwen4Files.Pin("models/qwen4-les-hexagon.gguf",13146825024L,"5812d42527eef0cda5d522c0d65a27bf31cd6b89b2257abcac78df829891da28"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_000.bin",469762048L,"51b2b3b2ec6f8d89afba97f0c61859c987aac6813a9dacc0aebabec1d6cb29c6"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_001.bin",469762048L,"66142248197dfa5dcfc24f89f949b2e64890f498eea210b6e3b3dddcff9b7500"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_002.bin",436207616L,"c4498f6779d601a5a4a63a64295d66b05f78e2500d416f68ff30b6370215d060"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_003.bin",436207616L,"35ecea0d3a8c62a9d5d9734784d1f7a864746d2d0faa258aa716ba3b0c6b9a36"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_004.bin",436207616L,"191a02d536de2e25c52e57316c048a2339cc2ff131ef3c7366cc38dd09eef967"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_005.bin",436207616L,"bc06795e05ea07405c5b12db6a69cc7cedfd638423d6fda5939665dfa7b2466f"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_006.bin",436207616L,"1587c6772289be9374dba498e77e212bec89cc384820dac0709868a55ddc2ee5"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_007.bin",436207616L,"e8826e7708e821e6ed68e61dfa5d4a473fafee07d351d459c383a6453d356398"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_008.bin",436207616L,"95943dc2f8d7ee697f3744cf54f6596fa55f6024b054de5a962456454e469ce9"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_009.bin",436207616L,"a133470f476aa84738fa941f5c156f043a70a412ae232ed0fef99684437c88b4"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_010.bin",436207616L,"036f3e377f215266b3c5a19a267733ba08bf7b5ada636a07deea60182da94e49"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_011.bin",436207616L,"22f3eff3fe7f9e24f72a0dc393977b0fb95a8ef39930968216a77c0d4c2b896a"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_012.bin",436207616L,"fdcfb4ddb33b6090fbec4cc5fae8ffc8f9ac8eab44905d33d517081b79c1e0d6"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_013.bin",436207616L,"a1eecc4a07c440ba354814829a3c79a0570b5e9591e1501088acf78867341b44"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_014.bin",436207616L,"650d8d847d972e56f2bc906a13b727e8faf157da188527ff67044aaafa01b330"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_015.bin",436207616L,"eb8e5328bc66df62d4ba3d972f8e374c366cf1414dff84979d41631af485ebeb"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_016.bin",436207616L,"f2f9a867e83e04226368af6d785eee7f8e5733e4701d4133cbfa0e6d3b9a1721"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_017.bin",436207616L,"52fabbc5c99a0dc7d71962fd08604babfe59e4510643953c59996ce6750225b2"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_018.bin",436207616L,"098dd59672ef4f4984309211f4e51af3b7e2c1eeeaf3527e4662086dc0b7ebe9"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_019.bin",436207616L,"8df2f34fe9bf497181f2f906359b2a01ba732ad957da36a46d77282e0d925fb6"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_020.bin",436207616L,"517f19c9897985312e1b77ae4c6fcaed504451595d22f214c24cb14f5dc01ead"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_021.bin",436207616L,"a3a229a0787f1618be55d0280e7b4d1a44092e46998277806b2d95cf8cc59b44"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_022.bin",436207616L,"2a27653ee6d843d8df1e20f9571581b6251e3858e1881aaf036ce272f974fe93"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_023.bin",436207616L,"1f37f246be80f735db4445a2a8161164c7c6339833d4582c7136ae43b06403af"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_024.bin",436207616L,"655d4b6f0157032eb55dbf75457180637cc1584c707da4aace3a429991c06179"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_025.bin",436207616L,"e04a8f8625d956f17179561851e18994a44dd485960bb74b3abf7a557f1de9b4"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_026.bin",436207616L,"3e702ee87c5143353384760870fbd087ba5d7b32940eab37f28b13b49a255ee4"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_027.bin",436207616L,"fb105f066d1e4b62ed8ecb53fdc579c148d52336fae169a274bed05e3c0bf86d"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_028.bin",436207616L,"70c828082aa3855808f71e2ac67c14f12b295f3e0f8f65b0295fde5b5e691d27"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_029.bin",436207616L,"9d5e8426be22a807f95aeaba2b4e6c0d88d5a6a3a42c9954fba503124367632e"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_030.bin",436207616L,"822639599625d869b06cfa0e2f486de54e705950f7c4b994e1be464ddd4cce60"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_031.bin",436207616L,"450d459418e45e4087cc88fb087d223b3ce091403b2eb3d3f659000e3dcb8d22"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_032.bin",436207616L,"fe77b0a71414433dc75849cc6e2e540fd61e73bab0839180ba7dd821be490d0a"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_033.bin",436207616L,"8ef940d4a7e33ec2582dcfc6f66eb58cf91c6a328cf8f03fa00195c190605cbb"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_034.bin",436207616L,"6d25c0c79de75b62461e9f07b3017caca00c2843323ba9727b233ef5f565b3d0"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_035.bin",436207616L,"b132749cca004e58d8b901f3b247524cd78541dc217fabba8f75f83c95ca46c0"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_036.bin",436207616L,"ddf68f5b7289c201b0c3b69ae3ee7499a7e024aabb2e6d332b6554723e0072b3"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_037.bin",436207616L,"0d2e7f32b297b577795a8daf8c138a5f307aa0cf3825a8e3cf4e10e960fb7c4a"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_038.bin",436207616L,"611a85dfe759076a8500a41b61e63435de727ac3da4cdda7f8fbf34fdbad78c0"),
+  new Qwen4Files.Pin("experts-htp-tiled/layer_039.bin",436207616L,"ee6c4c6823771e731c0a2b59ae9138e793403d4f840d8075dfc7bf61b0f9b7aa"),
+  new Qwen4Files.Pin("experts-htp-tiled/manifest.json",80720L,"ec78027c1635c5b3cfacd09e8a19c907f2b422b516483f2298d6795682156a13"),
+  new Qwen4Files.Pin("models/Qwen4-35B-A3B-Dflash2-Q8_0.gguf",431124608L,"80d1fb70b4f2cc7786656b3addcee8ed41cde9aafc96829719cd752a2fba6dfd"),
+ };
+ private Qwen4PayloadPins(){}
+}

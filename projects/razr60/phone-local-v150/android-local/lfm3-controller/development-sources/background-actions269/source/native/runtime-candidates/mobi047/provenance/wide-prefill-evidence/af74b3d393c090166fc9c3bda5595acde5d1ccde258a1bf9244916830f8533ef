@@ -1,0 +1,213 @@
+package org.trillionnium.hepta.local;
+import android.content.Context;import java.util.*;import java.util.concurrent.*;import java.util.concurrent.atomic.*;
+public final class LocalModelEngine implements AutoCloseable {
+ private final Context context;private final ExecutorService executor;private final LocalRuntimeConfig config;
+ public LocalModelEngine(Context context,LocalRuntimeConfig config,ExecutorService executor){
+  this.context=context;this.config=config;this.executor=executor;
+  runtime=new RuntimeGeneration(config,null,new ModelFileVerifier(),null);}
+ private static final class RuntimeConfigTransaction {static final class Snapshot{}}
+ public LocalRuntimeConfig configuration(){return config;}
+    private static final AtomicReference<RunHandle> PROCESS_ACTIVE = new AtomicReference<>();
+    private static final TaskCancellationQueue ACTIVE_CANCELLATION = TaskCancellationQueue.processQueue();
+    private static final Object PROCESS_ADMISSION = ACTIVE_CANCELLATION.admissionMonitor();
+    private final AtomicReference<RunHandle> active = new AtomicReference<>();
+    private final AtomicBoolean closed = new AtomicBoolean(false);
+    private volatile TaskCancellationQueue.Ticket lastCancellation;
+    private volatile RuntimeGeneration runtime;
+    private volatile boolean settingsBlocked;
+    public static final class RunHandle {
+        public final String runId;
+        private RunHandle(){this(UUID.randomUUID().toString().replace("-", ""));}
+        private RunHandle(String runId){this(runId,null);}
+        private RunHandle(String runId,RunHandle taskOwner){this.runId=runId;this.taskOwner=taskOwner;this.cancelTicket=TaskCancellationQueue.Ticket.forRun(this,runId);}
+        private final RunHandle taskOwner;
+        private RuntimeGeneration runtime;
+        private final TaskCancellationQueue.Ticket cancelTicket;
+        private final AtomicBoolean cancelRequested = new AtomicBoolean(false);
+        // A caller may be Stop, a deadline, or lifecycle shutdown. Internal failure cleanup is separate.
+        private final AtomicBoolean callerCancellationRequested = new AtomicBoolean(false);
+        private final AtomicReference<Process> child = new AtomicReference<>();
+        private volatile OwnedWorkerCancellation ownedCancellation;
+        private void requestCancellationOnly(){callerCancellationRequested.set(true);cancelRequested.set(true);if(taskOwner!=null)taskOwner.requestCancellationOnly();}
+        private void markCallerCancellation(){callerCancellationRequested.set(true);if(taskOwner!=null)taskOwner.markCallerCancellation();}
+        public void cancel() {markCallerCancellation();cancelForFailure();}
+        private void cancelForFailure() {
+            cancelRequested.set(true);
+            if(taskOwner!=null){taskOwner.cancelForFailure();return;}
+            OwnedWorkerCancellation owned=ownedCancellation;
+            if(owned!=null){owned.cancel();return;}
+            Process p = child.get();
+            if (p != null && p.isAlive()) p.destroy();
+        }
+        public boolean isCancellationRequested() { return cancelRequested.get()||(taskOwner!=null&&taskOwner.isCancellationRequested()); }
+        private boolean callerCancellationRequested(){return callerCancellationRequested.get()||(taskOwner!=null&&taskOwner.callerCancellationRequested());}
+    }
+
+
+    /** Retains the ordinary task's process slot across serial visual generations.
+     * Each child keeps its own cancellation clock and generation cleanup proof.
+     * Releasing a child never admits another task or diagnostic.
+     */
+    public final class TaskExternalLease {
+        public final String taskId;
+        private final RunHandle handle=new RunHandle();
+        private String childGeneration,childToken;
+        private OwnedWorkerCancellation cancellation;
+        private final Set<String> usedGenerations=new HashSet<>();
+        private boolean requestReserved,ending,released;
+        private TaskExternalLease(String taskId){this.taskId=taskId;}
+        public String generation(){return handle.runId;}
+        public boolean isCancellationRequested(){return handle.isCancellationRequested();}
+        public void cancel(){handle.cancel();}
+        public synchronized boolean current(){
+            return !released&&active.get()==handle&&PROCESS_ACTIVE.get()==handle;
+        }
+        public synchronized OwnedWorkerCancellation prepareRequest(String generation,String token){
+            if(!current()||ending||requestReserved||handle.child.get()!=null
+                    ||handle.isCancellationRequested()||!WarmProcessSession.validId(generation)
+                    ||!WarmProcessSession.validId(token)||generation.equals(handle.runId)
+                    ||usedGenerations.contains(generation))
+                throw new IllegalStateException("visual task is retired, cancelled or already owns a request");
+            childGeneration=generation;childToken=token;usedGenerations.add(generation);
+            cancellation=new OwnedWorkerCancellation(generation,taskId);
+            handle.ownedCancellation=cancellation;
+            requestReserved=true;
+            return cancellation;
+        }
+        public synchronized void attach(Process process,OwnedWorkerCancellation expected){
+            if(!current()||!requestReserved||process==null||expected!=cancellation
+                    ||!handle.child.compareAndSet(null,process))
+                throw new IllegalStateException("foreign visual child ownership");
+            cancellation.attach(process,childGeneration,taskId);
+            if(handle.isCancellationRequested())cancellation.cancel();
+        }
+        public synchronized boolean ownsRequest(String generation,String token,
+                                                OwnedWorkerCancellation expected,Process process){
+            return current()&&requestReserved&&generation.equals(childGeneration)&&token.equals(childToken)
+                    &&expected==cancellation&&handle.child.get()==process;
+        }
+        public synchronized void retireRequest(Process process,boolean directExitObserved,Integer exitCode,
+                                               OwnedGenerationScope.Cleanup proof,
+                                               boolean terminalPublished){
+            if(!current()||!requestReserved||!terminalPublished||handle.child.get()!=process)
+                throw new IllegalStateException("visual request terminal is not owned and published");
+            if(process==null){
+                if(directExitObserved||exitCode!=null||proof!=null||cancellation.snapshot().processBound)
+                    throw new IllegalStateException("a started visual child cannot be retired as unstarted");
+            }else if(!directExitObserved||exitCode==null||process.isAlive()||process.exitValue()!=exitCode.intValue()
+                    ||proof==null||!proof.known
+                    ||!taskId.equals(proof.evidence.optString("task_id"))
+                    ||!childGeneration.equals(proof.evidence.optString("worker_generation"))
+                    ||!childToken.equals(proof.evidence.optString("scope_token"))
+                    ||!proof.evidence.optBoolean("direct_process_exit_observed",false)
+                    ||!proof.evidence.optBoolean("cleanup_known",false))
+                throw new IllegalStateException("visual generation exit or absence remains unknown");
+            handle.child.set(null);handle.ownedCancellation=null;
+            cancellation=null;childGeneration=null;childToken=null;requestReserved=false;
+        }
+        public synchronized void endRequests(){
+            if(!current())throw new IllegalStateException("visual task slot is no longer current");
+            ending=true;
+        }
+        public synchronized boolean requestPending(){return requestReserved;}
+        public synchronized void releaseAfterTerminalPublication(boolean terminalPublished){
+            if(released)return;
+            if(!current()||!ending||requestReserved||handle.child.get()!=null||!terminalPublished)
+                throw new IllegalStateException("visual task terminal cannot release its process slot");
+            released=true;
+            active.compareAndSet(handle,null);PROCESS_ACTIVE.compareAndSet(handle,null);
+        }
+    }
+    public TaskExternalLease reserveTaskExternal(String taskId){
+        LocalProbeApplication.requirePermissionPreparationIdle(context);
+        if(closed.get()||!WarmProcessSession.validId(taskId))
+            throw new IllegalStateException("invalid external task reservation");
+        TaskExternalLease lease=new TaskExternalLease(taskId);
+        claimProcess(lease.handle,active);
+        if(closed.get())lease.cancel();
+        return lease;
+    }
+    Future<?> submitTaskExternal(TaskExternalLease lease,Runnable work){
+        if(lease==null||work==null||!lease.current()||closed.get())
+            throw new IllegalStateException("visual request has no current process slot");
+        return executor.submit(work);
+    }
+
+
+    /** Shares the existing single-model slot and visible Stop with a model-only native worker.
+     * The caller must durably reserve its own diagnostic session before attaching a child,
+     * and may release only after owned exit (or no start) and durable terminal publication.
+     */
+    public final class ExternalRunLease {
+        private final RunHandle handle;private boolean released;
+        private ExternalRunLease(RunHandle handle){this.handle=handle;}
+        public String requestId(){return handle.runId;}
+        public boolean isCancellationRequested(){return handle.isCancellationRequested();}
+        public void cancel(){handle.cancel();}
+        public synchronized void attach(Process process){
+            if(released||process==null||!handle.child.compareAndSet(null,process))throw new IllegalStateException("invalid external child ownership");
+            if(handle.isCancellationRequested()&&process.isAlive())process.destroy();
+        }
+        public synchronized void releaseAfterTerminalPublication(boolean cleanupKnown){
+            if(!cleanupKnown)return;
+            Process process=handle.child.get();if(process!=null&&process.isAlive())throw new IllegalStateException("external child still alive");
+            if(released)return;released=true;handle.child.set(null);
+            active.compareAndSet(handle,null);PROCESS_ACTIVE.compareAndSet(handle,null);
+        }
+    }
+    public ExternalRunLease reserveExternal(String requestId){
+        LocalProbeApplication.requirePermissionPreparationIdle(context);
+        if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper())throw new IllegalStateException("external reservation must run on main thread");
+        if(closed.get()||requestId==null||!requestId.matches("[0-9a-f]{32}"))throw new IllegalStateException("invalid external reservation");
+        RunHandle handle=new RunHandle(requestId);
+        claimProcess(handle,active);return new ExternalRunLease(handle);
+    }
+
+
+
+    private void claimProcess(RunHandle handle,AtomicReference<RunHandle> local){
+        synchronized(PROCESS_ADMISSION){
+            if(closed.get()||settingsBlocked||ACTIVE_CANCELLATION.pending()||!PROCESS_ACTIVE.compareAndSet(null,handle))
+                throw new IllegalStateException("local model, settings or captured cancellation still owns the process slot");
+            handle.runtime=runtime;local.set(handle);
+        }
+    }
+    public boolean isBusy() { return settingsBlocked||PROCESS_ACTIVE.get() != null||ACTIVE_CANCELLATION.pending()||LocalProbeApplication.permissionPreparationBlocks(context); }
+
+    static final class RuntimeGeneration {
+        final String id=UUID.randomUUID().toString().replace("-","");
+        final LocalRuntimeConfig config;
+        final RuntimeConfigTransaction.Snapshot source;
+        final ModelFileVerifier verifier;
+        final String error;
+        RuntimeGeneration(LocalRuntimeConfig config,RuntimeConfigTransaction.Snapshot source,
+                ModelFileVerifier verifier,String error){
+            this.config=config;this.source=source;this.verifier=verifier;this.error=error;
+        }
+        LocalRuntimeConfig configuration(){
+            if(error!=null)throw new IllegalStateException("本地运行参数无效："+error);
+            return config;
+        }
+    }
+
+    public void cancelActive() {
+        synchronized(PROCESS_ADMISSION){
+            final RunHandle captured=active.get();
+            if(captured==null||PROCESS_ACTIVE.get()!=captured)return;
+            captured.requestCancellationOnly();lastCancellation=captured.cancelTicket;
+            ACTIVE_CANCELLATION.request(captured.cancelTicket,new TaskCancellationQueue.Lease(){public boolean current(String runId){
+                return captured.runId.equals(runId)&&active.get()==captured&&PROCESS_ACTIVE.get()==captured;
+            }},new Runnable(){public void run(){captured.cancel();}});
+        }
+    }
+
+ static void fixtureReset(){if(ACTIVE_CANCELLATION.pending())throw new AssertionError("actual cancellation queue still running");
+  PROCESS_ACTIVE.set(null);}
+ public void fixtureAwaitCancel()throws Exception{
+  TaskCancellationQueue.Ticket value=lastCancellation;if(value!=null&&!value.awaitDrain(5000))throw new AssertionError("cancellation did not drain");}
+ static void fixtureShutdownCancellation()throws Exception{
+  java.lang.reflect.Field field=TaskCancellationQueue.class.getDeclaredField("executor");field.setAccessible(true);
+  java.util.concurrent.ExecutorService service=(java.util.concurrent.ExecutorService)field.get(ACTIVE_CANCELLATION);
+  service.shutdown();if(!service.awaitTermination(5,TimeUnit.SECONDS))throw new AssertionError("cancellation executor still active");}
+ public void close(){closed.set(true);executor.shutdown();}
+}
