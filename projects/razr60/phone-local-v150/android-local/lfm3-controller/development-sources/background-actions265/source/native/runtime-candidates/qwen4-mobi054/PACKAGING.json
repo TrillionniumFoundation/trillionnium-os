@@ -1,0 +1,73 @@
+{
+  "actual_native_build": {
+    "bytes": 34989,
+    "path": "/home/qq/hepta-2817368e-qwen4-native054-r1/RESULT.json",
+    "sha256": "bc1e35e56110a05c4ce3774730e8c923bd77ccb5d5d5c2087f922eeb43214f9e"
+  },
+  "business_success": false,
+  "draft_enabled": false,
+  "model_downloads_are_not_apk_payload": true,
+  "model_executions": 0,
+  "parent258_closure_sha256": "ec65ba86fe185d168e15ef265cdd47537be061dd57cc1d976a72d66014e75cbc",
+  "phone_operations": 0,
+  "schema": "hepta.qwen4.fixed054.packaging.v1",
+  "source_revision": "b0f7ffef3b2d3cd0f4a31302743143461c519a7b",
+  "unchanged_runtime_members": [
+    {
+      "bytes": 1158328,
+      "name": "libm054-base.so",
+      "sha256": "deb022f10db6f1b5b714835f2fdfc095c49696b4ae3caecbb42ac6aec7d4e2e7"
+    },
+    {
+      "bytes": 1446768,
+      "name": "libm054-cpu.so",
+      "sha256": "024cb95541e966d8d12db2ae89fbc2c8f482cfea7e7f9f7b943437635cc82bef"
+    },
+    {
+      "bytes": 1431080,
+      "name": "libm054-hexagon.so",
+      "sha256": "64a82f3b95e0fa795c249ee21bc1b0a7260a05631c1e6a8e231791a46c144cf4"
+    },
+    {
+      "bytes": 1374632,
+      "name": "libm054-htp-v79.so",
+      "sha256": "151a9ef9c33d55957fa4f90602766f055cfc3f32a740b39c706432b8d4df59cc"
+    },
+    {
+      "bytes": 58200,
+      "name": "libm054.so",
+      "sha256": "eb8ad35901327b8b5d15543e480067204ee11345780a80909f04e4a56c617d85"
+    },
+    {
+      "bytes": 3873336,
+      "name": "libm054a-common.so",
+      "sha256": "b6188a0cb6011854cd9e53617f5fb4f18f8cc5653f134b85d64d464bea617a91"
+    },
+    {
+      "bytes": 4296184,
+      "name": "libm054a.so",
+      "sha256": "2c951f9d387236b33055e7ba25fb7d50f85b0a835cabbad8f95e01c6ca0892c3"
+    },
+    {
+      "bytes": 1168896,
+      "name": "libm05o.so",
+      "sha256": "86f5f7fd370377a7108b62ab8ee00fbc3c17c3ef2bc4997e46cddcc379719c1d"
+    },
+    {
+      "bytes": 972528,
+      "name": "libm05t.so",
+      "sha256": "b795aeca636950c7330d3bda513a43da2ac63312455a4456225782319fe34e89"
+    },
+    {
+      "bytes": 1233712,
+      "name": "libm54.so",
+      "sha256": "ed3c509c0d8f26a5c5ecd0e1037a408cad9be357a351c480a95f26b967b2ab13"
+    }
+  ],
+  "vision_enabled": false,
+  "worker": {
+    "bytes": 1468840,
+    "path": "/home/qq/hepta-2817368e-qwen4-native054-r1/lib/libhepta_qwen4_054_runner.so",
+    "sha256": "68d7b6557baec82f4b419951d72764dcd67426863af1165409e5bc44de660281"
+  }
+}
