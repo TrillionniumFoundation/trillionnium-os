@@ -1,0 +1,673 @@
+package org.trillionnium.hepta.local;
+
+import android.content.Context;
+import android.hardware.display.DisplayManager;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.system.Os;
+import android.system.OsConstants;
+import android.system.StructStat;
+import android.view.Display;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileDescriptor;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import org.json.JSONObject;
+import org.trillionnium.hepta.background.BrokerProtocol;
+import org.trillionnium.hepta.background.ExplicitProfileTarget;
+import org.trillionnium.hepta.background.ProfileTarget;
+import org.trillionnium.hepta.background.ProfileInstallation;
+import org.trillionnium.hepta.background.GeneralAppContract;
+import org.trillionnium.hepta.background.GeneralAppTaskIntent;
+import org.trillionnium.hepta.background.PublicOwnGroupPolicy;
+import org.trillionnium.hepta.background.WindowOwnership;
+
+/** Existing v4/v5 resource lifecycle beneath a separately authorized general
+ * App task. Original installation types remain distinct. No lifecycle RPC grants AX actions. */
+final class GeneralAppResource {
+    interface Owner {void requireCurrent();boolean cancelled();default void completedBrokerReady(GeneralAppResource resource){}}
+
+        final GeneralAppPreferences.Selection selected;
+        final String task,generation,nonce;
+        final Owner owner;final GeneralAppTaskIntent intent;final String authorizationSha256;
+        final LocalProbeApplication app;boolean modelBeginAttempted;LocalInference.TaskCleanup modelCleanup;
+        final QualificationScopeConfig.FilesRoot files;
+        final File directory,journal;
+        final long created,expires;
+        final int boot;
+        final PublicOwnGroupPolicy.Scope scope;
+        final Object scopeOwner=new Object();final PublicOwnGroupPolicy.LiveLease live;
+        volatile String state="RESERVED";volatile int display=-1;volatile boolean spawned,launchAttempted,closing;
+        JSONObject last;Process broker;Thread drain;
+        private GeneralAppPermissionPreparation permissionBinding;
+        private volatile boolean permissionPreparing;
+        private final java.util.IdentityHashMap<org.trillionnium.hepta.background.PermissionWindowObservation,Boolean> permissionProofs=
+                new java.util.IdentityHashMap<org.trillionnium.hepta.background.PermissionWindowObservation,Boolean>();
+        private static final int BROKER_OUTPUT_LIMIT=2097152;
+        final BrokerOutput output=new BrokerOutput();
+        volatile boolean outputStreamOpened,outputStreamSynced,outputStreamClosed,outputStreamIdentityChecked,outputDrainFinished;
+        volatile long outputStreamBytes;volatile String outputPersistenceFailure,drainReceiptFailure;
+        private volatile boolean taskTerminalPublished,taskTerminalKnown,drainFinalized;
+        private final java.util.concurrent.atomic.AtomicBoolean completionNotified=new java.util.concurrent.atomic.AtomicBoolean();
+        JSONObject firstCreateFailure;boolean firstCreateFailureSaved;String firstCreateFailureWriteFailure;
+        private volatile org.trillionnium.hepta.background.GeneralAppStartupTrace startupDiagnostic;
+        GeneralAppResource(LocalProbeApplication app,GeneralAppPreferences.Selection selected,String task,Owner owner,GeneralAppTaskIntent intent,String authorizationSha256)throws Exception{
+            this.app=app;this.selected=selected;this.task=task;this.owner=owner;this.intent=intent;this.authorizationSha256=authorizationSha256;
+            files=new QualificationScopeConfig.FilesRoot(app);journal=new File(files.path,GeneralAppContract.JOURNAL);
+            if(MobiMindPrivateFiles.exists(journal))throw new IllegalStateException("上次所选应用会话仍未退出");
+            File parent=MobiMindPrivateFiles.directory(new File(files.path,"general-app-v1"),false);
+            directory=MobiMindPrivateFiles.directory(new File(parent,task),true);
+            generation=UUID.randomUUID().toString();created=SystemClock.elapsedRealtime();expires=created+GeneralAppContract.TTL_MS;
+            boot=Settings.Global.getInt(app.getContentResolver(),Settings.Global.BOOT_COUNT);
+            scope=new PublicOwnGroupPolicy.Scope(task,intent.ownerSha256,generation,android.os.Process.myUid(),selected.target,created,expires,boot);
+            live=new PublicOwnGroupPolicy.LiveLease(scopeOwner,scope);
+            byte[] random=new byte[32];new SecureRandom().nextBytes(random);StringBuilder n=new StringBuilder();for(byte b:random)n.append(String.format(java.util.Locale.ROOT,"%02x",b&255));nonce=n.toString();
+            MobiMindPrivateFiles.writeNew(new File(directory,"cleanup.key"),nonce.getBytes(StandardCharsets.US_ASCII));save(true);
+        }
+        JSONObject record()throws Exception{return new JSONObject().put("schema",GeneralAppContract.SCHEMA).put("capability",GeneralAppTaskIntent.CAPABILITY)
+                .put("task_id",task).put("generation",generation).put("owner_uid",android.os.Process.myUid()).put("boot_count",boot)
+                .put("created_elapsed_ms",created).put("expires_elapsed_ms",expires).put("choice_wire",selected.choice.wire())
+                .put("target_wire",selected.target.wire()).put("target_sha256",selected.target.sha256)
+                .put("scope_wire",scope.wire()).put("scope_sha256",scope.sha256).put("state",state)
+                .put("spawn_attempted",spawned).put("launch_attempted",launchAttempted).put("display_id",display)
+                .put("last_response",last==null?JSONObject.NULL:new JSONObject(last.toString()))
+                .put("owner_instruction",intent.owner).put("owner_sha256",intent.ownerSha256).put("intent_sha256",intent.sha256)
+                .put("authorization_sha256",authorizationSha256).put("model_begin_attempted",modelBeginAttempted)
+                .put("model_cleanup",modelCleanup==null?JSONObject.NULL:modelEvidence(modelCleanup))
+                .put("retained_nonce_sha256",GeneralAppContract.sha(nonce.getBytes(StandardCharsets.US_ASCII)));}
+        synchronized void save(boolean fresh)throws Exception{
+            files.unchanged(app);byte[] bytes=record().toString().getBytes(StandardCharsets.UTF_8);new GeneralAppContract.Lease(bytes,android.os.Process.myUid());
+            if(fresh){MobiMindPrivateFiles.writeNew(journal,bytes);return;}
+            GeneralAppContract.Lease before=GeneralAppSession.pending(app);if(!generation.equals(before.generation)||!task.equals(before.task))throw new IllegalStateException("所选应用会话归属已变化");
+            File tmp=new File(files.path,GeneralAppContract.JOURNAL+"."+UUID.randomUUID().toString()+".pending");
+            MobiMindPrivateFiles.writeNew(tmp,bytes);Os.rename(tmp.getPath(),journal.getPath());MobiMindPrivateFiles.syncDirectory(files.path);
+        }
+        void requireReadActive(){
+            owner.requireCurrent();
+            if(closing||!"ACTIVE".equals(state)||owner.cancelled()||SystemClock.elapsedRealtime()>=expires)
+                throw new IllegalStateException("所选应用会话已停止或过期");
+        }
+        void start()throws Exception{start(null);}
+        void start(GeneralAppPermissionPreparation permission)throws Exception{
+            owner.requireCurrent();
+            if(permission!=null){
+                if(permissionBinding!=null||permission.resource!=this)throw new IllegalStateException("GENERAL_PERMISSION_RESOURCE_CHANGED");
+                permissionBinding=permission;permission.begin();
+            }
+            File apk=new File(app.getApplicationInfo().sourceDir).getCanonicalFile();if(!apk.isFile())throw new IllegalStateException("当前安装不可核验");
+            String command="CLASSPATH="+quote(apk.getPath())+" /system/bin/app_process / org.trillionnium.hepta.background.BackgroundDisplayBroker"
+                    +" --socket "+quote("hepta-bg-"+generation)+" --owner-uid "+android.os.Process.myUid()+" --generation "+quote(generation)
+                    +" --allowed-packages "+quote(selected.target.packageName)+(selected.choice.known()?" --profile-target ":" --explicit-profile-target-v2 ")+quote(selected.target.wire())
+                    +" --public-own-group-scope "+quote(scope.wire())+" --general-app-lease-v1 "+quote(selected.choice.wire())+" --retained-cleanup-token-sha256 "+quote(GeneralAppContract.sha(nonce.getBytes(StandardCharsets.US_ASCII)))
+                    +" --ttl-ms "+GeneralAppContract.TTL_MS+" --expires-elapsed-ms "+expires;
+            owner.requireCurrent();
+            state="STARTING";spawned=true;save(false);owner.requireCurrent();
+            broker=new ProcessBuilder("su","-c",command).redirectErrorStream(true).start();
+            drain=new Thread(this::drainBrokerOutput,"hepta-general-app-broker-output");drain.setDaemon(true);drain.start();
+            long until=SystemClock.elapsedRealtime()+4500;
+            while(true){
+                if(owner.cancelled())throw new IllegalStateException("所选应用任务已停止");
+                try{rpc("create",-1,-1,Math.min(expires,SystemClock.elapsedRealtime()+7000),false);break;}
+                catch(BackgroundSession.ConnectionUnavailable noWrite){if(SystemClock.elapsedRealtime()>=until)throw noWrite;Thread.sleep(80);}
+            }
+            requireReadActive();save(false);launchAttempted=true;save(false);
+            beginStartupDiagnostics();
+            if(permission==null)rpc("launch",-1,-1,Math.min(expires,SystemClock.elapsedRealtime()+9500),false);
+            else{
+                permissionPreparing=true;
+                permissionRpc(permission,"prepare",-1,-1,owner::cancelled,Math.min(permission.deadline,SystemClock.elapsedRealtime()+9500));
+            }
+            save(false);
+        }
+        boolean permissionPreparing(GeneralAppPermissionPreparation expected){return permissionBinding==expected&&permissionPreparing;}
+        void requirePermissionPreparationActive(GeneralAppPermissionPreparation expected){
+            requireReadActive();
+            if(expected==null||permissionBinding!=expected||expected.resource!=this||!permissionPreparing||!launchAttempted
+                    ||!(selected.target instanceof ProfileTarget)||!ProfileTarget.CTRIP.equals(selected.target.packageName))
+                throw new IllegalStateException("GENERAL_PERMISSION_PREPARATION_NOT_ACTIVE");
+        }
+        private JSONObject permissionRpc(GeneralAppPermissionPreparation expected,String operation,int window,int taskId,
+                HeptaAccessibilityService.Cancellation cancellation,long originalDeadline)throws Exception{
+            requirePermissionPreparationActive(expected);expected.requireWorker();
+            long now=SystemClock.elapsedRealtime(),bound="prepare".equals(operation)?9500:7000;
+            if(cancellation==null||cancellation.isCancelled()||now>Long.MAX_VALUE-bound||originalDeadline<=now)
+                throw new IllegalStateException("GENERAL_PERMISSION_REQUEST_EXPIRED");
+            long deadline=Math.min(Math.min(expected.deadline,originalDeadline),Math.min(expires,now+bound));
+            JSONObject request=new JSONObject().put("version",org.trillionnium.hepta.background.GeneralAppPermissionRequest.VERSION)
+                    .put("op",operation).put("request_id",UUID.randomUUID().toString()).put("generation",generation)
+                    .put("deadline_elapsed_ms",deadline).put("package",selected.target.packageName)
+                    .put("target_sha256",selected.target.sha256).put("display_scope_sha256",scope.sha256)
+                    .put("owner_task_id",this.task).put("owner_sha256",intent.ownerSha256).put("authorization_sha256",authorizationSha256)
+                    .put("owner_goal_sha256",expected.goal.contractSha256).put("preparation_id",expected.id)
+                    .put("preparation_started_elapsed_ms",expected.started).put("preparation_deadline_elapsed_ms",expected.deadline);
+            if("prepare".equals(operation))request.put("controller_ui_locator",expected.locator.wire());
+            if("permission_window".equals(operation))request.put("window_id",window).put("task_id",taskId);
+            BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
+            BackgroundSession.RootRpcReply actual=BackgroundSession.exchangeGeneralPermissionWithPeer("hepta-bg-"+generation,generation,
+                    request,(int)Math.min(10000,deadline-now+500),cancellation,selected.choice);
+            JSONObject response=acceptResponse(actual,request,false);
+            requirePermissionPreparationActive(expected);expected.requireCurrent();
+            requireWindowReadReturn(SystemClock.elapsedRealtime(),deadline);
+            if(cancellation.isCancelled())throw new IllegalStateException("GENERAL_PERMISSION_REQUEST_CANCELLED");
+            BackgroundSession.requireControllerUiObservation(response,expected.locator,generation,scope,display,created);
+            if(!"prepare_done".equals(operation)&&!Boolean.TRUE.equals(response.get("profile_permission_preparing")))
+                throw new IllegalStateException("GENERAL_PERMISSION_STAGE_CHANGED");
+            return response;
+        }
+        String readPermissionPreparation(GeneralAppPermissionPreparation expected,HeptaAccessibilityService.Cancellation cancel,long originalDeadline)throws Exception{
+            String value=permissionRpc(expected,"prepare_state",-1,-1,cancel,originalDeadline).getString("profile_permission_preparation_state");
+            if(!java.util.Arrays.asList("APP_READY","PERMISSION_PENDING","WAITING").contains(value))
+                throw new IllegalStateException("GENERAL_PERMISSION_STATE_UNVERIFIED");return value;
+        }
+        String confirmPermissionPreparation(GeneralAppPermissionPreparation expected,HeptaAccessibilityService.Cancellation cancel,long originalDeadline)throws Exception{
+            JSONObject response=permissionRpc(expected,"prepare_done",-1,-1,cancel,originalDeadline);
+            String value=response.getString("profile_permission_preparation_state");
+            if(!Boolean.FALSE.equals(response.get("dispatched")))throw new IllegalStateException("GENERAL_PERMISSION_CONFIRMATION_NOT_READ_ONLY");
+            if(Boolean.TRUE.equals(response.get("profile_permission_preparing"))){
+                if(Boolean.TRUE.equals(response.get("profile_confirmation_deferred"))&&value.equals(response.getString("profile_confirmation_sample"))
+                        &&("WAITING".equals(value)||"PERMISSION_PENDING".equals(value)))return value;
+                throw new IllegalStateException("GENERAL_PERMISSION_CONFIRMATION_UNKNOWN");
+            }
+            if(!Boolean.FALSE.equals(response.get("profile_permission_preparing"))||!"COMPLETE".equals(value)
+                    ||!"APP_READY".equals(response.getString("profile_confirmation_sample")))
+                throw new IllegalStateException("GENERAL_PERMISSION_ORDINARY_APP_NOT_CONFIRMED");
+            permissionPreparing=false;synchronized(permissionProofs){permissionProofs.clear();}return value;
+        }
+        private PublicOwnGroupPolicy.Readback currentPermissionPolicy()throws Exception{
+            PublicOwnGroupPolicy.AppDisplay actual=appDisplay(display);
+            return live.current(scopeOwner,SystemClock.elapsedRealtime(),actual);
+        }
+        org.trillionnium.hepta.background.PermissionWindowObservation verifyPermissionWindow(GeneralAppPermissionPreparation expected,
+                int window,int taskId,HeptaAccessibilityService.Cancellation cancel,long originalDeadline)throws Exception{
+            requirePermissionPreparationActive(expected);long begun=SystemClock.elapsedRealtime();
+            if(begun>Long.MAX_VALUE-7000)throw new IllegalStateException("GENERAL_PERMISSION_WINDOW_CLOCK");
+            long deadline=Math.min(Math.min(expected.deadline,originalDeadline),Math.min(expires,begun+7000));
+            JSONObject response=permissionRpc(expected,"permission_window",window,taskId,cancel,deadline);
+            org.trillionnium.hepta.background.PermissionWindowObservation proof=
+                    org.trillionnium.hepta.background.PermissionWindowObservation.fromWire(response.getString("permission_window_wire"),selected.target);
+            PublicOwnGroupPolicy.Readback policy=currentPermissionPolicy();long now=SystemClock.elapsedRealtime();
+            requireWindowReadReturn(now,deadline);
+            proof.requireMatches(selected.target,generation,display,window,taskId,now);proof.requireMode(scope,policy,now);
+            if(proof.observedElapsedMs<begun||proof.expiresElapsedMs>deadline||cancel.isCancelled())
+                throw new IllegalStateException("GENERAL_PERMISSION_WINDOW_PROVENANCE");
+            synchronized(permissionProofs){
+                if(permissionProofs.size()>=BrokerProtocol.MAX_PROFILE_REQUEST_IDS)throw new IllegalStateException("GENERAL_PERMISSION_PROOF_LIMIT");
+                permissionProofs.put(proof,Boolean.TRUE);
+            }
+            return proof;
+        }
+        void requirePermissionWindow(GeneralAppPermissionPreparation expected,
+                org.trillionnium.hepta.background.PermissionWindowObservation proof,long observedNow){
+            requirePermissionPreparationActive(expected);
+            synchronized(permissionProofs){if(proof==null||!permissionProofs.containsKey(proof))
+                throw new IllegalStateException("GENERAL_PERMISSION_AUTHENTICATED_OBJECT_REQUIRED");}
+            try{
+                PublicOwnGroupPolicy.Readback policy=currentPermissionPolicy();long now=SystemClock.elapsedRealtime();
+                if(observedNow<0||observedNow>now||now>=expected.deadline)throw new IllegalStateException("GENERAL_PERMISSION_PROOF_CLOCK");
+                proof.requireMatches(selected.target,generation,display,proof.windowId,proof.taskId,now);proof.requireMode(scope,policy,now);
+            }catch(RuntimeException invalid){throw invalid;}catch(Exception invalid){throw new IllegalStateException("GENERAL_PERMISSION_POLICY_UNVERIFIED",invalid);}
+        }
+        void requirePermissionPolicyBeforeEffect(GeneralAppPermissionPreparation expected,
+                HeptaAccessibilityService.Cancellation cancel,long originalDeadline)throws Exception{
+            requirePermissionPreparationActive(expected);expected.requireWorker();
+            if(cancel==null||cancel.isCancelled())throw new IllegalStateException("GENERAL_PERMISSION_INPUT_RETIRED");
+            long now=SystemClock.elapsedRealtime();
+            if(now>Long.MAX_VALUE-7000)throw new IllegalStateException("GENERAL_PERMISSION_INPUT_CLOCK");
+            long deadline=Math.min(Math.min(expected.deadline,originalDeadline),Math.min(expires,now+7000));
+            rpc("display_policy",-1,-1,deadline,false);requireWindowReadReturn(SystemClock.elapsedRealtime(),deadline);
+            requirePermissionPreparationActive(expected);currentPermissionPolicy();expected.requireCurrent();
+            if(cancel.isCancelled())throw new IllegalStateException("GENERAL_PERMISSION_INPUT_RETIRED");
+        }
+        private void beginStartupDiagnostics(){
+            try{
+                if(startupDiagnostic!=null)return;
+                startupDiagnostic=new org.trillionnium.hepta.background.GeneralAppStartupTrace(
+                        this,task,generation,intent.ownerSha256,selected.target.sha256,selected.target.packageName,
+                        display,created,expires,SystemClock.elapsedRealtime(),SystemClock.uptimeMillis(),"app");
+            }catch(Throwable diagnosticUnavailable){/* No failure or wait is added to startup. */}
+        }
+        void noteStartupAccessibilityEvent(String expectedTask,int eventDisplay,int window,int type,String packageName,
+                long eventUptime,long receivedElapsed,long receivedUptime){
+            try{
+                org.trillionnium.hepta.background.GeneralAppStartupTrace trace=startupDiagnostic;
+                if(trace!=null)trace.sdkEvent(this,expectedTask,generation,eventDisplay,window,type,packageName,
+                        eventUptime,receivedElapsed,receivedUptime);
+            }catch(Throwable diagnosticUnavailable){/* The original SDK callback already ran unchanged. */}
+        }
+        private void stopStartupDiagnostics(String reason){
+            try{
+                org.trillionnium.hepta.background.GeneralAppStartupTrace trace=startupDiagnostic;
+                if(trace!=null)trace.finish(this,task,generation,display,SystemClock.elapsedRealtime(),reason);
+            }catch(Throwable diagnosticUnavailable){/* No lifecycle outcome is replaced. */}
+        }
+        void finishStartupDiagnostics(JSONObject initialWindow){
+            stopStartupDiagnostics("INITIAL_WINDOW_FINISHED");appendStartupDiagnostics(initialWindow);
+        }
+        private void appendStartupDiagnostics(JSONObject destination){
+            try{
+                org.trillionnium.hepta.background.GeneralAppStartupTrace trace=startupDiagnostic;
+                if(destination!=null&&trace!=null)destination.put("startup_trace",
+                        new JSONObject(trace.evidence(this,task,generation,display)));
+            }catch(Throwable diagnosticUnavailable){/* Original persistence and error handling remain decisive. */}
+        }
+        WindowOwnership window(int id,int task,long deadline)throws Exception{
+            requireReadActive();JSONObject reply=rpc("window",id,task,deadline,false);
+            WindowOwnership proof=WindowOwnership.fromWire(reply.getString("window_ownership_wire"),selected.target);
+            long returned=SystemClock.elapsedRealtime();requireWindowReadReturn(returned,deadline);
+            proof.requireMatches(selected.target,generation,display,id,task,returned);return proof;
+        }
+        static void requireWindowReadReturn(long returned,long originalDeadline){
+            if(returned<0||returned>=originalDeadline)throw new IllegalStateException("GENERAL_APP_WINDOW_READ_DEADLINE");
+        }
+        JSONObject rpc(String operation,int window,int task,long deadline,boolean closingCall)throws Exception{
+            if(!closingCall)owner.requireCurrent();
+            long now=SystemClock.elapsedRealtime();if(deadline<=now||deadline>now+10000)throw new IllegalStateException("所选应用请求截止时间不合法");
+            JSONObject request=new JSONObject().put("version",selected.choice.protocolVersion()).put("op",operation)
+                    .put("request_id",UUID.randomUUID().toString()).put("generation",generation).put("deadline_elapsed_ms",deadline)
+                    .put("target_sha256",selected.target.sha256).put("display_scope_sha256",scope.sha256);
+            if("launch".equals(operation)||"window".equals(operation))request.put("package",selected.target.packageName);
+            if("window".equals(operation))request.put("window_id",window).put("task_id",task);
+            BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
+            try{
+                BackgroundSession.RootRpcReply result=BackgroundSession.exchangeWithPeer("hepta-bg-"+generation,generation,request,
+                        (int)Math.min(10500,deadline-now+500),closingCall?null:owner::cancelled);
+                return acceptResponse(result,request,closingCall);
+            }catch(Exception failure){
+                if("create".equals(operation)&&!(failure instanceof BackgroundSession.ConnectionUnavailable))
+                    captureFirstCreateFailure(request,failure);
+                throw failure;
+            }
+        }
+        private JSONObject acceptResponse(BackgroundSession.RootRpcReply result,JSONObject request,boolean closingCall)throws Exception{
+            JSONObject reply=result.response;ProfileInstallation actual=selected.choice.known()?ProfileTarget.fromWire(reply.getString("profile_target_wire")):ExplicitProfileTarget.fromWire(reply.getString("profile_target_wire"));
+            if(!selected.target.same(actual))throw new IllegalStateException("所选应用响应安装身份发生变化");
+            int id=GeneralAppContract.integer(reply,"display_id");String next=reply.getString("state");
+            if(display>1&&id!=display)throw new IllegalStateException("所选应用响应屏幕身份发生变化");
+            if("ACTIVE".equals(next)&&Boolean.TRUE.equals(reply.get("ok"))){
+                if(id<=1||closing||closingCall||reply.getLong("expires_elapsed_ms")!=expires
+                        ||!Boolean.TRUE.equals(reply.get("profile_current_identity_verified"))
+                        ||!Boolean.FALSE.equals(reply.get("public_scope_admission_retired"))||!Boolean.FALSE.equals(reply.get("public_scope_closing")))
+                    throw new IllegalStateException("所选应用响应租约不可使用");
+                PublicOwnGroupPolicy.Readback proof=PublicOwnGroupPolicy.Readback.fromWire(reply.getString("public_own_group_readback_wire"),scope);
+                PublicOwnGroupPolicy.AppDisplay appDisplay=appDisplay(id);if(proof.display.displayId!=id)throw new IllegalStateException("所选应用实际屏幕不一致");
+                live.registerRootRpc(scopeOwner,proof,result.peerUid,request.getString("request_id"),result.began,SystemClock.elapsedRealtime(),appDisplay);
+            }
+            last=new JSONObject(reply.toString());state=next;if(id>1)display=id;
+            if(!closingCall&&!Boolean.TRUE.equals(reply.get("ok")))throw new IllegalStateException("后台所选应用请求未通过："+reply.optString("error"));
+            return reply;
+        }
+        PreparedBack prepareBack(WindowOwnership window,String attempt,String modelRun,String observation,
+                String graph,String windowSet,long originalDeadline)throws Exception{
+            requireReadActive();owner.requireCurrent();long now=SystemClock.elapsedRealtime();
+            window.requireMatches(selected.target,generation,display,window.windowId,window.taskId,now);
+            long deadline=preparedBackDeadline(now,expires,window.expiresElapsedMs,originalDeadline);
+            JSONObject request=new JSONObject().put("version",org.trillionnium.hepta.background.GeneralAppBackRequest.VERSION)
+                    .put("op",org.trillionnium.hepta.background.GeneralAppBackRequest.OP).put("request_id",UUID.randomUUID().toString())
+                    .put("generation",generation).put("deadline_elapsed_ms",deadline).put("package",selected.target.packageName)
+                    .put("target_sha256",selected.target.sha256).put("display_scope_sha256",scope.sha256).put("window_id",window.windowId).put("task_id",window.taskId)
+                    .put("owner_task_id",task).put("owner_sha256",intent.ownerSha256).put("model_run_id",modelRun).put("observation_id",observation)
+                    .put("graph_sha256",graph).put("window_set_sha256",windowSet).put("attempt_id",attempt).put("window_ownership_wire",window.wire());
+            BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
+            return new PreparedBack(window,request,attempt,modelRun,observation,graph,windowSet,now,deadline);
+        }
+        static long preparedBackDeadline(long now,long leaseDeadline,long proofDeadline,long originalDeadline){
+            if(now<0||now>Long.MAX_VALUE-9500)throw new IllegalStateException("通用返回的时钟无效，未派发。");
+            long deadline=Math.min(Math.min(leaseDeadline,proofDeadline),Math.min(originalDeadline,now+9500));
+            if(deadline-now<1500)throw new IllegalStateException("通用返回的原窗口证明即将过期，未派发。");
+            return deadline;
+        }
+        /** In-memory, same-thread prepared packet. It is neither a wire
+         * decoder nor an input capability; the one Run DispatchClaim sends it. */
+        final class PreparedBack {
+            private final WindowOwnership window;
+            private final JSONObject request;
+            private final String attempt,modelRun,observation,graph,windowSet;
+            private final long preparedAt,deadline;
+            private final Thread thread=Thread.currentThread();
+            private boolean entered;
+            private PreparedBack(WindowOwnership window,JSONObject request,String attempt,String modelRun,
+                    String observation,String graph,String windowSet,long preparedAt,long deadline){
+                this.window=window;this.request=request;this.attempt=attempt;this.modelRun=modelRun;
+                this.observation=observation;this.graph=graph;this.windowSet=windowSet;
+                this.preparedAt=preparedAt;this.deadline=deadline;
+            }
+            void requireReady()throws Exception{
+                if(Thread.currentThread()!=thread||entered)throw new IllegalStateException("通用返回准备不属于当前单次调用。");
+                requireReadActive();owner.requireCurrent();long now=SystemClock.elapsedRealtime();
+                if(now<preparedAt)throw new IllegalStateException("通用返回的准备时钟发生变化。");
+                window.requireMatches(selected.target,generation,display,window.windowId,window.taskId,now);
+                preparedBackDeadline(now,expires,window.expiresElapsedMs,deadline);
+            }
+            synchronized JSONObject send()throws Exception{
+                requireReady();entered=true;return sendBack(this);
+            }
+        }
+        private JSONObject sendBack(PreparedBack prepared)throws Exception{
+            final JSONObject request=prepared.request;
+            final String attempt=prepared.attempt,modelRun=prepared.modelRun,observation=prepared.observation,
+                    graph=prepared.graph,windowSet=prepared.windowSet;
+            final long deadline=prepared.deadline,now=SystemClock.elapsedRealtime();
+            BackgroundSession.RootRpcReply result=null;String failure=null;
+            try{
+                owner.requireCurrent();result=BackgroundSession.exchangeGeneralBackWithPeer("hepta-bg-"+generation,generation,request,
+                        (int)Math.min(10000,deadline-now+500),owner::cancelled,selected.choice);
+                JSONObject reply=acceptResponse(result,request,false);JSONObject input=reply.getJSONObject("general_app_back_input");
+                if(!intent.ownerSha256.equals(input.getString("owner_sha256"))||!graph.equals(input.getString("graph_sha256"))
+                        ||!windowSet.equals(input.getString("window_set_sha256"))||!modelRun.equals(input.getString("model_run_id"))
+                        ||!observation.equals(input.getString("observation_id"))||!Boolean.FALSE.equals(input.get("replay_allowed"))
+                        ||!Boolean.TRUE.equals(input.get("accepted")))throw new IllegalStateException("通用返回的真实输入回执不完整");
+                JSONObject pair=input.getJSONObject("key_pair");
+                if(!Boolean.TRUE.equals(pair.get("down_attempted"))||!Boolean.TRUE.equals(pair.get("down_returned"))||!Boolean.TRUE.equals(pair.get("down_accepted"))
+                        ||!Boolean.TRUE.equals(pair.get("up_attempted"))||!Boolean.TRUE.equals(pair.get("up_returned"))||!Boolean.TRUE.equals(pair.get("up_accepted")))
+                    throw new IllegalStateException("通用返回按键的实际结果未确认");
+                save(false);return reply;
+            }catch(Exception unknown){failure=HeptaAccessibilityService.message(unknown);throw unknown;}
+            finally{
+                JSONObject receipt=new JSONObject().put("schema","hepta.general-app-back-rpc.v1").put("task_id",task).put("generation",generation)
+                        .put("attempt_id",attempt).put("request",request).put("actual_root_peer_uid",result==null?JSONObject.NULL:result.peerUid)
+                        .put("response",result==null?JSONObject.NULL:result.response).put("error",failure==null?JSONObject.NULL:failure).put("replay_allowed",false);
+                MobiMindPrivateFiles.writeNew(new File(directory,"back-rpc-"+attempt+".json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+            }
+        }
+        PublicOwnGroupPolicy.AppDisplay appDisplay(int id)throws Exception{
+            long before=SystemClock.elapsedRealtime();DisplayManager m=(DisplayManager)app.getSystemService(Context.DISPLAY_SERVICE);Display d=m==null?null:m.getDisplay(id);
+            if(id<=1||d==null||!d.isValid()||d.getDisplayId()!=id||!("hepta-bg-"+generation).equals(d.getName()))throw new IllegalStateException("所选应用后台屏幕身份不一致");
+            return new PublicOwnGroupPolicy.AppDisplay(id,d.getName(),d.getFlags(),d.isValid(),before,SystemClock.elapsedRealtime());
+        }
+        boolean displayAbsent(){DisplayManager m=(DisplayManager)app.getSystemService(Context.DISPLAY_SERVICE);if(m==null)return false;
+            Display[] ds=m.getDisplays();if(ds==null)return false;for(Display d:ds)if(d==null||d.getDisplayId()==display||("hepta-bg-"+generation).equals(d.getName()))return false;return true;}
+        private boolean displayCleanupKnown,displayExit;
+        private JSONObject displayCleanup;
+        private String displayFailure,originalTaskFailure;
+        private BrokerCloseObservation brokerClose;
+        /** Retire action ownership and close the original VD before waiting on
+         * the possibly 44-second NPU shutdown grace. No lease is renewed. */
+        void closeDisplay(String failure)throws Exception{
+            closing=true;live.retire(scopeOwner);state="CLOSING";save(false);displayFailure=failure;originalTaskFailure=failure;
+            stopStartupDiagnostics("RESOURCE_CLOSING");
+            if(!spawned){displayCleanupKnown=true;displayExit=true;}
+            else{
+                brokerClose=BrokerCloseObservation.observe(broker,()->{
+                    JSONObject reply=last;
+                    if(reply==null||!"RELEASED".equals(reply.opt("state")))
+                        reply=rpc("close",-1,-1,Math.min(expires,SystemClock.elapsedRealtime()+7000),true);
+                    if(reply!=null&&Boolean.TRUE.equals(reply.get("ok"))&&"RELEASED".equals(reply.get("state"))&&displayAbsent()){
+                        displayCleanup=BackgroundSession.checkedProfileCleanup(reply,selected.target,scope,generation,display,launchAttempted);
+                        displayCleanupKnown=true;
+                    }
+                });
+                if(brokerClose.closeError!=null){displayCleanupKnown=false;displayFailure=HeptaAccessibilityService.message(brokerClose.closeError);}
+                if(brokerClose.exitError!=null){displayCleanupKnown=false;
+                    if(brokerClose.closeError==null)displayFailure=HeptaAccessibilityService.message(brokerClose.exitError);}
+                displayExit=brokerClose.exitObserved;
+                displayCleanupKnown&=displayExit;
+            }
+            state=displayCleanupKnown?"CLOSING":"CLEANUP_UNKNOWN";save(false);
+            JSONObject receipt=new JSONObject().put("schema","hepta.general-app-display-close.v1").put("task_id",task).put("generation",generation)
+                    .put("target_sha256",selected.target.sha256).put("scope_sha256",scope.sha256).put("display_id",display)
+                    .put("display_cleanup_known",displayCleanupKnown).put("broker_exit_observed",displayExit)
+                    .put("model_cleanup_still_required",true).put("cleanup",displayCleanup==null?JSONObject.NULL:displayCleanup)
+                    .put("error",displayFailure==null?JSONObject.NULL:displayFailure).put("finished_elapsed_ms",SystemClock.elapsedRealtime());
+            closeDiagnostics(receipt);
+            MobiMindPrivateFiles.writeNew(new File(directory,"DISPLAY-CLOSE.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+        }
+        boolean finishCleanup(JSONObject observed,String failure,LocalInference.TaskCleanup model,boolean goalVerified,int actions,boolean cancellationDrained)throws Exception{
+            modelCleanup=LocalInference.TaskCleanup.requireTask(task,model);
+            boolean known=closing&&displayCleanupKnown&&displayExit&&modelCleanup.cleanupKnown&&displayAbsent()&&cancellationDrained;
+            state=known?"RELEASED":"CLEANUP_UNKNOWN";save(false);
+            BrokerOutput.Capture captured=output.await(drain);byte[] brokerBytes=captured.bytes;
+            // Preserve the immutable snapshot; the bounded stream records late bytes separately.
+            persistFirstCreateFailure();
+            MobiMindPrivateFiles.writeNew(new File(directory,"broker-output.txt"),brokerBytes);
+            String error=failure==null?displayFailure:failure;
+            JSONObject terminal=new JSONObject().put("schema","hepta.general-app-resource-terminal.v1").put("task_id",task).put("generation",generation)
+                    .put("target_sha256",selected.target.sha256).put("scope_sha256",scope.sha256).put("cleanup_known",known)
+                    .put("display_cleanup_known",displayCleanupKnown).put("broker_exit_observed",displayExit)
+                    .put("broker_output_eof",captured.eof).put("broker_output_overflow",captured.overflow).put("broker_output_read_failed",captured.failed)
+                    .put("broker_output_bytes",brokerBytes.length).put("broker_output_drain_alive",captured.drainAlive)
+                    .put("broker_output_snapshot_complete",captured.complete()).put("broker_output_read_error",diagnosticError(captured.readError))
+                    .put("first_create_failure",firstCreateFailure==null?JSONObject.NULL:new JSONObject(firstCreateFailure.toString()))
+                    .put("first_create_failure_saved",firstCreateFailureSaved)
+                    .put("first_create_failure_write_failure",firstCreateFailureWriteFailure==null?JSONObject.NULL:firstCreateFailureWriteFailure)
+                    .put("broker_output_stream",streamEvidence())
+                    .put("broker_output_sha256",GeneralAppContract.sha(brokerBytes)).put("last_observation_saved",observed!=null)
+                    .put("model_cleanup",modelEvidence(modelCleanup)).put("business_goal_verified",goalVerified)
+                    .put("action_attempts",actions).put("cancellation_worker_drained",cancellationDrained).put("physical_input_count",0)
+                    .put("cleanup",displayCleanup==null?JSONObject.NULL:displayCleanup).put("error",error==null?JSONObject.NULL:error);
+            closeDiagnostics(terminal);appendStartupDiagnostics(terminal);
+            MobiMindPrivateFiles.writeNew(new File(directory,"RESOURCE-RESULT.json"),terminal.toString().getBytes(StandardCharsets.UTF_8));return known;
+        }
+
+        /** Capture in memory before cleanup; persistence follows the original cleanup path. */
+        private void captureFirstCreateFailure(JSONObject request,Exception failure){
+            if(firstCreateFailure!=null)return;
+            try{
+                JSONObject read=BackgroundSession.responseReadFailureMetadata(failure);
+                firstCreateFailure=new JSONObject().put("schema","hepta.general-app-create-failure.v1")
+                        .put("task_id",task).put("generation",generation).put("operation","create")
+                        .put("request_id",request.getString("request_id"))
+                        .put("request_deadline_elapsed_ms",request.getLong("deadline_elapsed_ms"))
+                        .put("observed_elapsed_ms",SystemClock.elapsedRealtime())
+                        .put("failure_class",failure.getClass().getName())
+                        .put("phase",read==null?"exchange_or_response_validation":"response_read")
+                        .put("request_flush_completed",read==null?JSONObject.NULL:Boolean.TRUE)
+                        .put("response_read",read==null?JSONObject.NULL:read)
+                        .put("diagnostic_only",true).put("provides_cleanup_proof",false);
+            }catch(Throwable ignored){/* Preserve the original failure and cleanup path. */}
+        }
+        private void persistFirstCreateFailure(){
+            if(firstCreateFailure==null||firstCreateFailureSaved)return;
+            try{MobiMindPrivateFiles.writeNew(new File(directory,"CREATE-FAILURE.json"),
+                    firstCreateFailure.toString().getBytes(StandardCharsets.UTF_8));firstCreateFailureSaved=true;}
+            catch(Exception failure){firstCreateFailureWriteFailure=failure.getClass().getName();}
+        }
+        /** One app-private, no-follow, exclusive file; only the existing drain thread writes it.
+         * It is explicitly incomplete until the separate immutable drain receipt says otherwise. */
+        private FileDescriptor openBrokerOutputStream()throws Exception{
+            File path=new File(directory,"broker-output-stream.txt");
+            if(!path.getAbsoluteFile().equals(path.getCanonicalFile()))throw new IOException("diagnostic path must be canonical");
+            FileDescriptor fd=Os.open(path.getPath(),OsConstants.O_WRONLY|OsConstants.O_CREAT|OsConstants.O_EXCL
+                    |OsConstants.O_NOFOLLOW|OsConstants.O_CLOEXEC,0600);
+            try{
+                StructStat held=Os.fstat(fd),named=Os.lstat(path.getPath());
+                if(!OsConstants.S_ISREG(held.st_mode)||held.st_uid!=android.os.Process.myUid()
+                        ||held.st_nlink!=1||(held.st_mode&0777)!=0600||held.st_size!=0
+                        ||held.st_dev!=named.st_dev||held.st_ino!=named.st_ino)
+                    throw new IOException("diagnostic file identity differs");
+                outputStreamOpened=true;return fd;
+            }catch(Exception failure){try{Os.close(fd);}catch(Exception ignored){}throw failure;}
+        }
+        private void outputPersistenceFailed(Exception failure){
+            if(outputPersistenceFailure==null)outputPersistenceFailure=failure.getClass().getName();
+        }
+        private JSONObject streamEvidence()throws Exception{
+            return new JSONObject().put("schema","hepta.general-app-broker-output-stream.v1")
+                    .put("file","broker-output-stream.txt").put("limit_bytes",BROKER_OUTPUT_LIMIT)
+                    .put("opened",outputStreamOpened).put("bytes_written",outputStreamBytes)
+                    .put("synced",outputStreamSynced).put("closed",outputStreamClosed)
+                    .put("path_identity_checked_after_writes",outputStreamIdentityChecked)
+                    .put("drain_finished",outputDrainFinished)
+                    .put("persistence_failure",outputPersistenceFailure==null?JSONObject.NULL:outputPersistenceFailure)
+                    .put("receipt_failure",drainReceiptFailure==null?JSONObject.NULL:drainReceiptFailure)
+                    .put("diagnostic_only",true).put("provides_cleanup_proof",false);
+        }
+        private void drainBrokerOutput(){
+            FileDescriptor stream=null;
+            try{
+                try{stream=openBrokerOutputStream();}catch(Exception failure){outputPersistenceFailed(failure);}
+                try(InputStream in=broker.getInputStream()){
+                    byte[] b=new byte[8192];int n;
+                    while((n=in.read(b))!=-1){
+                        int keep=output.append(b,n);
+                        if(stream!=null&&keep>0)try{
+                            int at=0;while(at<keep){
+                                int wrote=Os.write(stream,b,at,keep-at);
+                                if(wrote<=0)throw new IOException("short diagnostic stream write");
+                                at+=wrote;outputStreamBytes+=wrote;
+                            }
+                        }catch(Exception failure){
+                            outputPersistenceFailed(failure);
+                            try{Os.close(stream);outputStreamClosed=true;}catch(Exception closeFailure){outputPersistenceFailed(closeFailure);}
+                            stream=null;
+                        }
+                    }
+                    output.ended();
+                }
+            }catch(Exception failure){output.failed(failure);}
+            finally{
+                if(stream!=null){
+                    try{
+                        StructStat held=Os.fstat(stream),named=Os.lstat(new File(directory,"broker-output-stream.txt").getPath());
+                        if(!OsConstants.S_ISREG(held.st_mode)||held.st_uid!=android.os.Process.myUid()
+                                ||held.st_nlink!=1||(held.st_mode&0777)!=0600||held.st_size!=outputStreamBytes
+                                ||held.st_dev!=named.st_dev||held.st_ino!=named.st_ino)
+                            throw new IOException("diagnostic stream path changed");
+                        outputStreamIdentityChecked=true;Os.fsync(stream);outputStreamSynced=true;
+                    }catch(Exception failure){outputPersistenceFailed(failure);}
+                    try{Os.close(stream);outputStreamClosed=true;}catch(Exception failure){outputPersistenceFailed(failure);}
+                }
+                outputDrainFinished=true;
+                // A nonblocking late exit observation never updates cleanup authority.
+                Integer lateExit=null;try{lateExit=broker.exitValue();}catch(IllegalThreadStateException running){}
+                catch(Exception failure){/* An unavailable exit value remains unknown. */}
+                try{
+                    BrokerOutput.Capture captured=output.capture(null);byte[] bytes=captured.bytes;
+                    JSONObject record=new JSONObject().put("schema","hepta.general-app-broker-drain.v1")
+                            .put("task_id",task).put("generation",generation)
+                            .put("finished_elapsed_ms",SystemClock.elapsedRealtime())
+                            .put("captured_bytes",bytes.length).put("captured_sha256",GeneralAppContract.sha(bytes))
+                            .put("output_eof",captured.eof).put("output_overflow",captured.overflow).put("output_read_failed",captured.failed)
+                            .put("stream",streamEvidence()).put("process_exit_observed",lateExit!=null)
+                            .put("exit_code",lateExit==null?JSONObject.NULL:lateExit)
+                            .put("exit_observation","nonblocking_after_drain")
+                            .put("diagnostic_only",true).put("provides_cleanup_proof",false);
+                    MobiMindPrivateFiles.writeNew(new File(directory,"BROKER-DRAIN.json"),record.toString().getBytes(StandardCharsets.UTF_8));
+                }catch(Exception failure){drainReceiptFailure=failure.getClass().getName();}
+                // All existing stream/receipt writes are over. A notification is not cleanup authority.
+                drainFinalized=true;notifyCompletedBroker();
+            }
+        }
+
+    void publishTaskTerminal(JSONObject terminal,boolean known)throws Exception{
+        if(!"hepta.general-app-task-terminal.v1".equals(terminal.getString("schema"))
+                ||!task.equals(terminal.getString("task_id"))||!generation.equals(terminal.getString("generation"))
+                ||terminal.getBoolean("cleanup_known")!=known||known&&(!"RELEASED".equals(state)||modelCleanup==null||!modelCleanup.cleanupKnown))
+            throw new IllegalStateException("所选应用任务终结记录归属不一致");
+        MobiMindPrivateFiles.writeNew(new File(directory,"RESULT.json"),terminal.toString().getBytes(StandardCharsets.UTF_8));
+        taskTerminalKnown=known;taskTerminalPublished=true;
+        if(known){
+            GeneralAppContract.Lease current=GeneralAppSession.pending(app);
+            if(!generation.equals(current.generation)||!task.equals(current.task)||!"RELEASED".equals(current.state))
+                throw new IllegalStateException("所选应用终结记录不属于当前租约");
+            MobiMindPrivateFiles.writeNew(new File(directory,"final-journal.json"),current.bytes());
+            MobiMindPrivateFiles.syncDirectory(directory);Os.remove(journal.getPath());MobiMindPrivateFiles.syncDirectory(files.path);
+        }else notifyCompletedBroker();
+    }
+    /** No wait or RPC. Only the original ended Run may request a separate census. */
+    private void notifyCompletedBroker(){
+        if(taskTerminalPublished&&!taskTerminalKnown&&drainFinalized&&completionNotified.compareAndSet(false,true))
+            try{owner.completedBrokerReady(this);}catch(Throwable unavailable){/* Original task evidence remains unchanged. */}
+    }
+    void requireCompletedOwner(GeneralAppContract.Lease lease)throws Exception{
+        if(lease==null||!task.equals(lease.task)||!generation.equals(lease.generation)||display!=lease.display
+                ||!scope.sha256.equals(lease.scope.sha256)||!target().sha256.equals(lease.target.sha256)
+                ||!closing||!"CLEANUP_UNKNOWN".equals(state)||!taskTerminalPublished||taskTerminalKnown||!drainFinalized
+                ||modelCleanup==null||!modelCleanup.cleanupKnown||broker==null||outputPersistenceFailure!=null||drainReceiptFailure!=null)
+            throw new IllegalStateException("GENERAL_COMPLETED_RESOURCE_NOT_READY");
+    }
+    org.trillionnium.hepta.background.GeneralAppCompletedRecovery.Origin completedOrigin(
+            GeneralAppContract.Lease lease,String runtime,String profile,boolean retired,boolean cancellationDrained,
+            boolean visualDrained,boolean permissionDrained)throws Exception{
+        requireCompletedOwner(lease);files.unchanged(app);
+        // This is the retained Process object, never a PID or a diagnostic receipt.
+        int code=broker.exitValue();BrokerOutput.Capture captured=output.capture(null);
+        int currentBoot=Settings.Global.getInt(app.getContentResolver(),Settings.Global.BOOT_COUNT);
+        org.trillionnium.hepta.background.GeneralAppCompletedRecovery.Origin result=
+                org.trillionnium.hepta.background.GeneralAppCompletedRecovery.capture(lease,runtime,profile,currentBoot,
+                        SystemClock.elapsedRealtime(),retired,cancellationDrained,visualDrained,permissionDrained,
+                        true,code,captured.eof,captured.overflow,captured.failed,drainFinalized,permissionBinding!=null,
+                        (name,max)->MobiMindPrivateFiles.read(new File(directory,name),max,true).bytes);
+        requireCompletedOwner(lease);files.unchanged(app);return result;
+    }
+    void modelBeginning()throws Exception{owner.requireCurrent();modelBeginAttempted=true;save(false);}
+    ProfileInstallation target(){return selected.target;}
+    static JSONObject modelEvidence(LocalInference.TaskCleanup p)throws Exception{
+        return new JSONObject().put("cleanup_known",p.cleanupKnown).put("process_started",p.processStarted)
+                .put("process_exit_observed",p.processExitObserved).put("exit_code",p.exitCode==null?JSONObject.NULL:p.exitCode)
+                .put("generation",p.generation==null?JSONObject.NULL:p.generation).put("task_id",p.taskId)
+                .put("receipt_valid",p.receiptValid).put("receipt_sha256",p.receiptSha256==null?JSONObject.NULL:p.receiptSha256);
+    }
+    private void closeDiagnostics(JSONObject receipt)throws Exception{
+        receipt.put("original_task_error",originalTaskFailure==null?JSONObject.NULL:originalTaskFailure)
+                .put("display_close_error",diagnosticError(brokerClose==null?null:brokerClose.closeError))
+                .put("broker_exit_wait_attempted",brokerClose!=null&&brokerClose.waitAttempted)
+                .put("broker_exit_code",brokerClose==null||brokerClose.exitCode==null?JSONObject.NULL:brokerClose.exitCode)
+                .put("broker_exit_observation_failure",brokerClose==null||brokerClose.exitError==null?JSONObject.NULL:brokerClose.exitError.getClass().getName())
+                .put("broker_exit_observation_error",diagnosticError(brokerClose==null?null:brokerClose.exitError));
+    }
+    private static Object diagnosticError(Exception error){return error==null?JSONObject.NULL:error.toString();}
+
+    /** Observations of this resource's Process only. No signal, retry or cleanup proof. */
+    static final class BrokerCloseObservation {
+        interface CloseAttempt {void run()throws Exception;}
+        boolean waitAttempted,exitObserved;
+        Integer exitCode;
+        Exception closeError,exitError;
+        static BrokerCloseObservation observe(Process broker,CloseAttempt close){
+            BrokerCloseObservation value=new BrokerCloseObservation();
+            try{close.run();}catch(Exception error){value.closeError=error;}
+            if(broker!=null){
+                value.waitAttempted=true;
+                try{
+                    value.exitObserved=broker.waitFor(2000,TimeUnit.MILLISECONDS);
+                    if(value.exitObserved)value.exitCode=broker.exitValue();
+                }catch(Exception error){value.exitObserved=false;value.exitError=error;}
+            }
+            return value;
+        }
+    }
+
+    /** Snapshot flags and bytes together; a late EOF cannot describe earlier bytes. */
+    static final class BrokerOutput {
+        private final ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+        private boolean overflow,failed,eof;
+        private Exception readError;
+        void read(Process broker){
+            try(InputStream in=broker.getInputStream()){
+                byte[] b=new byte[8192];int n;
+                while((n=in.read(b))!=-1)append(b,n);
+            }catch(Exception error){failed(error);return;}
+            ended();
+        }
+        synchronized int append(byte[] value,int count){
+            int keep=Math.min(count,BROKER_OUTPUT_LIMIT-bytes.size());
+            if(keep>0)bytes.write(value,0,keep);if(keep<count)overflow=true;
+            return keep;
+        }
+        synchronized void ended(){eof=true;}
+        synchronized void failed(Exception error){failed=true;readError=error;}
+        Capture await(Thread drain)throws InterruptedException{
+            if(drain!=null)drain.join(200);
+            return capture(drain);
+        }
+        synchronized Capture capture(Thread drain){
+            return new Capture(bytes.toByteArray(),eof,overflow,failed,
+                    drain!=null&&drain.isAlive(),readError);
+        }
+        static final class Capture {
+            final byte[] bytes;final boolean eof,overflow,failed,drainAlive;final Exception readError;
+            Capture(byte[] bytes,boolean eof,boolean overflow,boolean failed,boolean drainAlive,Exception readError){
+                this.bytes=bytes;this.eof=eof;this.overflow=overflow;this.failed=failed;
+                this.drainAlive=drainAlive;this.readError=readError;
+            }
+            boolean complete(){return eof&&!overflow&&!failed&&!drainAlive;}
+        }
+    }
+    private static String quote(String value){return "'"+value.replace("'","'\\''")+"'";}
+}
+
