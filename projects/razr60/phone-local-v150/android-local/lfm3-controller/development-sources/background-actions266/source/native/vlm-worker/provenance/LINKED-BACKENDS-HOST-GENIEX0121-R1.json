@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.vlm.linked-backend-host-run.v1",
+  "sources": {
+    "native/linked-backends.h": {
+      "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/native/linked-backends.h",
+      "bytes": 1826,
+      "sha256": "fa05d6bc14e288bcd9136f6e80b7c026d96751dba388da5da160546673dc74d2"
+    },
+    "native/vlm-worker.cpp": {
+      "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/native/vlm-worker.cpp",
+      "bytes": 36848,
+      "sha256": "afff5707b6d2a646a43038b0781827d80e00bf1c0ccdb2bce6bfc54f1f0ec504"
+    },
+    "tests/linked-backends-fixture.cpp": {
+      "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/tests/linked-backends-fixture.cpp",
+      "bytes": 2043,
+      "sha256": "64d386b88fade541b741f1a6f0ad2681eee9a408839b2f4fb7af25d2ad3e2d7f"
+    },
+    "tests/linked-backends-test.cpp": {
+      "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/tests/linked-backends-test.cpp",
+      "bytes": 2014,
+      "sha256": "241dda670ef4ac5ffa1227a7af362440674dd8b4cd2b8473378b56c65a336eaa"
+    },
+    "vendor/llama/ggml-backend.h": {
+      "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/vendor/llama/ggml-backend.h",
+      "bytes": 29832,
+      "sha256": "31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052"
+    },
+    "tools/test_linked_backends.py": {
+      "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/tools/test_linked_backends.py",
+      "bytes": 4024,
+      "sha256": "fccfc533438ce86175e67ca06839bf2d01fe760b723945d109a26397836727af"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/vendor/llama",
+        "-I/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/native",
+        "-shared",
+        "-fPIC",
+        "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/tests/linked-backends-fixture.cpp",
+        "-o",
+        "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/liblinked-backend-fixture.so"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/compile-fixture.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/compile-fixture.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/vendor/llama",
+        "-I/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/native",
+        "/home/qq/hepta-razr-20261209-96bb/sico-hash168/source/native/vlm-worker/tests/linked-backends-test.cpp",
+        "-L/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host",
+        "-llinked-backend-fixture",
+        "-Wl,-rpath,$ORIGIN",
+        "-ldl",
+        "-o",
+        "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/linked-backends-test"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/compile-test.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/compile-test.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/linked-backends-test",
+        "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/liblinked-backend-fixture.so"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/execute-test.stdout",
+        "bytes": 177,
+        "sha256": "006c49c94a6fa86dbd7f9eb45822d1cdffa34256db16beb88609df7e699c7b30"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-20261209-96bb/sico-hash168/native-build-r1/linked-backends-host/execute-test.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "passed": true,
+  "phone_contacted": false,
+  "model_inference_performed": false,
+  "result": {
+    "schema": "hepta.vlm.linked-backend-host.v1",
+    "checks": 23,
+    "rejection_cases": 13,
+    "passed": true,
+    "plugin_init_absent": true,
+    "phone_contacted": false,
+    "model_inference_performed": false
+  },
+  "sources_unchanged": true
+}
