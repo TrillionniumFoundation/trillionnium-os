@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.qwen4.actual054-link-input-probe.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "model_operations": 0,
+  "refs": {
+    "build": {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/BUILD-RESULT.json",
+      "bytes": 148768,
+      "sha256": "1ce333dc468c7c012640159f28751d34ccd87d4762bc9aa4b9cf20586dcbe5a9"
+    },
+    "compile_commands": {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/compile_commands.json",
+      "bytes": 1138687,
+      "sha256": "89e3393fa78530e55f7890dc0d3de16b7ab3514f6b54e1ce24badf72ef2e2cb5"
+    },
+    "ninja": {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/build.ninja",
+      "bytes": 1425504,
+      "sha256": "1802c1091972db17c30a0914a6a4fd88671beffeb734c85e6bfcd843619eaa7c"
+    },
+    "manifest": {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/runtime-dependencies.json",
+      "bytes": 1927,
+      "sha256": "052bc509cdc7a451a288f46f8ee5840dcaa14a000a40bf8bd707609083e8db76"
+    },
+    "prepare": {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/PREPARE-RESULT.json",
+      "bytes": 10472,
+      "sha256": "b2f4510a842baf5628874f4398174c7442678dea444c4b4fe1816a4119df51c1"
+    }
+  },
+  "worker_compile_commands": [
+    {
+      "directory": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build",
+      "command": "/home/qq/hepta-2817368e-mobi054-inputs-r1/ndk/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/home/qq/hepta-2817368e-mobi054-inputs-r1/ndk/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DGGML_BACKEND_SHARED -DGGML_SHARED -DGGML_USE_CPU -DLLAMA_BUILD -DLLAMA_SHARED -D_GNU_SOURCE=1 -I/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054 -I/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/vlm-worker/native -I/home/qq/hepta-2817368e-mobi054-native-r4/generated -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/src -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/ggml/include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/ggml/src -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/vendor -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/common -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/server -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/mtmd -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/omni -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/omni/voxcpm2 -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/server/../mtmd -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/common/. -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/common/../vendor -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/src/../include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/ggml/src/../include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/omni/. -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/mtmd/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -ffunction-sections -fdata-sections -ffile-prefix-map=/home/qq/hepta-2817368e-mobi054-native-r4=/hepta/mobi054 -O3 -DNDEBUG  -fPIE -O2 -ffunction-sections -fdata-sections -pthread -fopenmp -o CMakeFiles/hepta_mobi054_runner.dir/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/controller-runtime.cpp.o -c /home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/controller-runtime.cpp",
+      "file": "/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/controller-runtime.cpp",
+      "output": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/CMakeFiles/hepta_mobi054_runner.dir/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/controller-runtime.cpp.o"
+    },
+    {
+      "directory": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build",
+      "command": "/home/qq/hepta-2817368e-mobi054-inputs-r1/ndk/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/home/qq/hepta-2817368e-mobi054-inputs-r1/ndk/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DGGML_BACKEND_SHARED -DGGML_SHARED -DGGML_USE_CPU -DLLAMA_BUILD -DLLAMA_SHARED -D_GNU_SOURCE=1 -I/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054 -I/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/vlm-worker/native -I/home/qq/hepta-2817368e-mobi054-native-r4/generated -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/src -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/ggml/include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/ggml/src -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/vendor -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/common -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/server -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/mtmd -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/omni -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/omni/voxcpm2 -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/server/../mtmd -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/common/. -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/common/../vendor -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/src/../include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/ggml/src/../include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/omni/. -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/mtmd/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -ffunction-sections -fdata-sections -ffile-prefix-map=/home/qq/hepta-2817368e-mobi054-native-r4=/hepta/mobi054 -O3 -DNDEBUG  -fPIE -O2 -ffunction-sections -fdata-sections -pthread -fopenmp -o CMakeFiles/hepta_mobi054_runner.dir/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/mobi-worker.cpp.o -c /home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/mobi-worker.cpp",
+      "file": "/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/mobi-worker.cpp",
+      "output": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/CMakeFiles/hepta_mobi054_runner.dir/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/mobi-worker.cpp.o"
+    },
+    {
+      "directory": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build",
+      "command": "/home/qq/hepta-2817368e-mobi054-inputs-r1/ndk/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/qq/hepta-2817368e-mobi054-inputs-r1/ndk/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DGGML_BACKEND_SHARED -DGGML_SHARED -DGGML_USE_CPU -DLLAMA_BUILD -DLLAMA_SHARED -D_GNU_SOURCE=1 -I/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054 -I/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/vlm-worker/native -I/home/qq/hepta-2817368e-mobi054-native-r4/generated -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/src -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/ggml/include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/ggml/src -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/vendor -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/common -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/server -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/mtmd -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/omni -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/omni/voxcpm2 -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/server/../mtmd -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/common/. -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/common/../vendor -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/src/../include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/ggml/src/../include -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/omni/. -I/home/qq/hepta-2817368e-mobi054-native-r4/upstream/tools/mtmd/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -O2 -ffunction-sections -fdata-sections -ffile-prefix-map=/home/qq/hepta-2817368e-mobi054-native-r4=/hepta/mobi054 -O3 -DNDEBUG  -fPIE -O2 -ffunction-sections -fdata-sections -pthread -o CMakeFiles/hepta_mobi054_runner.dir/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/vlm-worker/native/generation-bridge.c.o -c /home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/vlm-worker/native/generation-bridge.c",
+      "file": "/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/vlm-worker/native/generation-bridge.c",
+      "output": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/CMakeFiles/hepta_mobi054_runner.dir/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/vlm-worker/native/generation-bridge.c.o"
+    }
+  ],
+  "worker_link_command": ": && /home/qq/hepta-2817368e-mobi054-inputs-r1/ndk/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/home/qq/hepta-2817368e-mobi054-inputs-r1/ndk/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -ffunction-sections -fdata-sections -ffile-prefix-map=/home/qq/hepta-2817368e-mobi054-native-r4=/hepta/mobi054 -O3 -DNDEBUG -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,-z,max-page-size=16384 -Wl,--gc-sections  -pie -Wl,--no-undefined -Wl,--no-allow-shlib-undefined -Wl,--no-as-needed -Wl,--gc-sections -Wl,-z,max-page-size=16384 -Xlinker --dependency-file=CMakeFiles/hepta_mobi054_runner.dir/link.d CMakeFiles/hepta_mobi054_runner.dir/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/controller-runtime.cpp.o CMakeFiles/hepta_mobi054_runner.dir/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/runtime-candidates/mobi054/mobi-worker.cpp.o CMakeFiles/hepta_mobi054_runner.dir/home/qq/hepta-2817368e-mobi054-native-r4/hepta-source/native/vlm-worker/native/generation-bridge.c.o -o /home/qq/hepta-2817368e-mobi054-native-r4/lib/libhepta_mobi054_runner.so  tools/server/libserver-context.a  /home/qq/hepta-2817368e-mobi054-native-r4/lib/libm05o.so  /home/qq/hepta-2817368e-mobi054-native-r4/lib/libm05t.so  -ldl  -llog  -lm  tools/omni/libvoxcpm2_runtime.a  tools/omni/libvoxcpm2_llm.a  tools/omni/libvoxcpm2_fsq.a  tools/omni/libvoxcpm2_acoustic.a  /home/qq/hepta-2817368e-mobi054-native-r4/lib/libm054a-common.so  /home/qq/hepta-2817368e-mobi054-native-r4/lib/libm054a.so  common/libllama-common-base.a  /home/qq/hepta-2817368e-mobi054-native-r4/lib/libm054.so  /home/qq/hepta-2817368e-mobi054-native-r4/lib/libm054-cpu.so  /home/qq/hepta-2817368e-mobi054-native-r4/lib/libm054-hexagon.so  /home/qq/hepta-2817368e-mobi054-native-r4/lib/libm054-base.so  /home/qq/hepta-2817368e-mobi054-native-r4/lib/libm54.so  -pthread  -latomic -lm && :",
+  "static_archives": [
+    {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/tools/server/libserver-context.a",
+      "bytes": 54494696,
+      "sha256": "4ea1ec30b11b719aa5477c24885446e119318dc058bc8b2cf8815fdac8735985"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/tools/omni/libvoxcpm2_runtime.a",
+      "bytes": 2912570,
+      "sha256": "6c3cf52c0f2fe8b0bfedc628a60d8c8de5e15910ddac331d4f3e718ff83438ad"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/tools/omni/libvoxcpm2_llm.a",
+      "bytes": 133428,
+      "sha256": "a24173f2df3608ea847f028c5ec3c6b50afd3a076d401ebb4ad2cb9c443e94a3"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/tools/omni/libvoxcpm2_fsq.a",
+      "bytes": 522108,
+      "sha256": "c663a1b24d45e5c28f6f6ebce3bd193832af9bbea175a84b80c3de4e6aa8050a"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/tools/omni/libvoxcpm2_acoustic.a",
+      "bytes": 4136696,
+      "sha256": "b07ee67dc2f38881335176dd255b9c511b43d2c52a242bfb53977f0260e2a35c"
+    },
+    {
+      "path": "/home/qq/hepta-2817368e-mobi054-native-r4/cmake-build/common/libllama-common-base.a",
+      "bytes": 106092,
+      "sha256": "95bfbba5ac0571da38b4f835a192abcb70ecfc2392bfa8c77bafc715552c3dfe"
+    }
+  ],
+  "originals_modified": false
+}

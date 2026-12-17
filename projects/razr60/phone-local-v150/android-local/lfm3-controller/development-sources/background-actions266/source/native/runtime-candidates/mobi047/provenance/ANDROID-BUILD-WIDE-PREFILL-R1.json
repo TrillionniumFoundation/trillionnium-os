@@ -1,0 +1,2429 @@
+{
+  "schema": "hepta.mobi047.wide-prefill-worker-build.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "model_or_accelerator_execution": false,
+  "started_unix": 1795816853.8346891,
+  "records": [
+    {
+      "name": "compiler-version",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+        "--version"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.09658149999999999,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/compiler-version.stdout",
+        "bytes": 353,
+        "sha256": "2d2a9243a571e0b8c77d1b6dd850de0478e1c9209973180e8450a75b0e3bd29f"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/compiler-version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "server-server-queue",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+        "-std=c++17",
+        "-O2",
+        "-fPIC",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-D_GNU_SOURCE=1",
+        "-DLLAMA_SHARED",
+        "-DLLAMA_BUILD",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni/voxcpm2",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/generated",
+        "-MMD",
+        "-MF",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-queue.d",
+        "-c",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-queue.cpp",
+        "-o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-queue.o"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.639506584,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-queue.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-queue.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "server-server-chat",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+        "-std=c++17",
+        "-O2",
+        "-fPIC",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-D_GNU_SOURCE=1",
+        "-DLLAMA_SHARED",
+        "-DLLAMA_BUILD",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni/voxcpm2",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/generated",
+        "-MMD",
+        "-MF",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-chat.d",
+        "-c",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-chat.cpp",
+        "-o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-chat.o"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.241937917,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-chat.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-chat.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "server-server-common",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+        "-std=c++17",
+        "-O2",
+        "-fPIC",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-D_GNU_SOURCE=1",
+        "-DLLAMA_SHARED",
+        "-DLLAMA_BUILD",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni/voxcpm2",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/generated",
+        "-MMD",
+        "-MF",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-common.d",
+        "-c",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-common.cpp",
+        "-o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-common.o"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.576777792,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-common.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-common.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "hepta-controller-runtime",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+        "-std=c++17",
+        "-O2",
+        "-fPIC",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-D_GNU_SOURCE=1",
+        "-DLLAMA_SHARED",
+        "-DLLAMA_BUILD",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni/voxcpm2",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/generated",
+        "-MMD",
+        "-MF",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/hepta-controller-runtime.d",
+        "-c",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047/controller-runtime.cpp",
+        "-o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/hepta-controller-runtime.o"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.6311250830000001,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/hepta-controller-runtime.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/hepta-controller-runtime.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "compile-existing-generation-bridge",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang",
+        "-std=c11",
+        "-O2",
+        "-fPIC",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native",
+        "-MMD",
+        "-MF",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/generation-bridge.d",
+        "-c",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native/generation-bridge.c",
+        "-o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/generation-bridge.o"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.39059904099999976,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/compile-existing-generation-bridge.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/compile-existing-generation-bridge.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "hepta-mobi-worker",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+        "-std=c++17",
+        "-O2",
+        "-fPIC",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-D_GNU_SOURCE=1",
+        "-DLLAMA_SHARED",
+        "-DLLAMA_BUILD",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni/voxcpm2",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/generated",
+        "-MMD",
+        "-MF",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/hepta-mobi-worker.d",
+        "-c",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047/mobi-worker.cpp",
+        "-o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/hepta-mobi-worker.o"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.549644417,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/hepta-mobi-worker.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/hepta-mobi-worker.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "server-server-task",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+        "-std=c++17",
+        "-O2",
+        "-fPIC",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-D_GNU_SOURCE=1",
+        "-DLLAMA_SHARED",
+        "-DLLAMA_BUILD",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni/voxcpm2",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/generated",
+        "-MMD",
+        "-MF",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-task.d",
+        "-c",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-task.cpp",
+        "-o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-task.o"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.6658585,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-task.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-task.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "server-server-context",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+        "-std=c++17",
+        "-O2",
+        "-fPIC",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-D_GNU_SOURCE=1",
+        "-DLLAMA_SHARED",
+        "-DLLAMA_BUILD",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/omni/voxcpm2",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047",
+        "-I",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native",
+        "-I",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/generated",
+        "-MMD",
+        "-MF",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-context.d",
+        "-c",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-context.cpp",
+        "-o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-context.o"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.1912210420000005,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-context.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/server-server-context.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "link-app-uid-worker",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android30-clang++",
+        "-fPIE",
+        "-pie",
+        "-Wl,--no-undefined",
+        "-Wl,--gc-sections",
+        "-Wl,-z,max-page-size=16384",
+        "-Wl,-rpath,$ORIGIN",
+        "-L",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-chat.o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-task.o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-queue.o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-common.o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/server-server-context.o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/hepta-controller-runtime.o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/hepta-mobi-worker.o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/objects/generation-bridge.o",
+        "-lm047a-common",
+        "-lm047a",
+        "-lm04o",
+        "-lm04t",
+        "-lm047",
+        "-lm047-base",
+        "-lm047-cpu",
+        "-lm047-hexagon",
+        "-ldl",
+        "-llog",
+        "-lm",
+        "-pthread",
+        "-static-libstdc++",
+        "-o",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libhepta_mobi047_runner.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.12464658299999964,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/link-app-uid-worker.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/link-app-uid-worker.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "strip-app-uid-worker",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-strip",
+        "--strip-unneeded",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libhepta_mobi047_runner.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0316637919999998,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/strip-app-uid-worker.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/strip-app-uid-worker.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "linked-exports-libm047-cpu.so",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "--dyn-syms",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047-cpu.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.04000337499999951,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/linked-exports-libm047-cpu.so.stdout",
+        "bytes": 248419,
+        "sha256": "3cbb88d8229450508e2a7a0d75f8fd0905f199dfa59fd0e53199bf6e7334d844"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/linked-exports-libm047-cpu.so.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "linked-exports-libm047-hexagon.so",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "--dyn-syms",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047-hexagon.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.01801095800000052,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/linked-exports-libm047-hexagon.so.stdout",
+        "bytes": 242898,
+        "sha256": "7fe33f85c9e2ba828427bf7c14b3f754caa9fa0b7c13e20fb885027136f89da4"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/linked-exports-libm047-hexagon.so.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libhepta_mobi047_runner",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libhepta_mobi047_runner.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.008029542000000056,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libhepta_mobi047_runner.stdout",
+        "bytes": 4834,
+        "sha256": "612c5f14583ec78e129ca9643929aef5d400f8e3b2bbfa1172fd31e92cd01c06"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libhepta_mobi047_runner.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm047-base",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047-base.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.007011499999999948,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047-base.stdout",
+        "bytes": 3999,
+        "sha256": "1ead37b581a9ef922f5eac3168b74f2fe19619c3eb6676dc716c610dcecfe018"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047-base.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm047-cpu",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047-cpu.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.007181457999999807,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047-cpu.stdout",
+        "bytes": 4069,
+        "sha256": "16d5e32f66ebe860667ce0f0968ad9dda34f29eca37bb5af05b79efd03a97962"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047-cpu.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm047-hexagon",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047-hexagon.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.007010916999999672,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047-hexagon.stdout",
+        "bytes": 4073,
+        "sha256": "b9ff999d002c152fde677020475bdffbc036cb6a639ad421310533be957644bc"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047-hexagon.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm047-htp-v79",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047-htp-v79.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.007092708000000059,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047-htp-v79.stdout",
+        "bytes": 2611,
+        "sha256": "3ed3c810bd493b406867035ace854a91e728ea4baea86054c94438a5945d70e5"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047-htp-v79.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm047",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.006921084000000022,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047.stdout",
+        "bytes": 4120,
+        "sha256": "bd765196c7e51a5b58206560fe574d825f1706f003b8a056070165d470d8ff11"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm047a-common",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047a-common.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.00660874999999983,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047a-common.stdout",
+        "bytes": 4287,
+        "sha256": "3c907e3298340e956620fb2c173b6f709fdf75aa19d26283a448d4e614ee21ee"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047a-common.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm047a",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047a.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.006904667000000586,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047a.stdout",
+        "bytes": 4537,
+        "sha256": "7c5962054bde8bcba728b45b9c9083bbe9f49e9ac25c3a490c09e1c404a6a4ad"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm047a.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm04o",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm04o.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.006701374999999565,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm04o.stdout",
+        "bytes": 4344,
+        "sha256": "01cb844928f9367c0858c37f3eda3db53183ff7d5c37c2a704390763fc92a896"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm04o.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm04t",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm04t.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.006765249999999945,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm04t.stdout",
+        "bytes": 4267,
+        "sha256": "aef82a7a80ee68c0cc54b1b6d4be4a18821212932108bd46210e97bedec666f8"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm04t.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "elf-libm47",
+      "argv": [
+        "/Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf",
+        "-h",
+        "-l",
+        "-d",
+        "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm47.so"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.007089999999999819,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm47.stdout",
+        "bytes": 4095,
+        "sha256": "8471fb2b57e7ad3525bb893b0f0e948e39c53cb41dd402d2722af474318d3e1b"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/logs/elf-libm47.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "host_gate_source_mapping": [
+    {
+      "original": {
+        "path": "/home/alex/hepta-model-runtime-20261127-model-r1/json-20240303.jar",
+        "bytes": 78332,
+        "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed",
+        "bytes": 78332,
+        "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/app/ActivityManager.java",
+        "bytes": 362,
+        "sha256": "cebb1813f4819b3374e726d522126f1848345f31db8f2d634f12620284d489f6"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/cebb1813f4819b3374e726d522126f1848345f31db8f2d634f12620284d489f6",
+        "bytes": 362,
+        "sha256": "cebb1813f4819b3374e726d522126f1848345f31db8f2d634f12620284d489f6"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/Context.java",
+        "bytes": 948,
+        "sha256": "0dc0f32e05670c7be430a8316fb9837a5924d20d34b6214e0cacfe706ee1f2ca"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/0dc0f32e05670c7be430a8316fb9837a5924d20d34b6214e0cacfe706ee1f2ca",
+        "bytes": 948,
+        "sha256": "0dc0f32e05670c7be430a8316fb9837a5924d20d34b6214e0cacfe706ee1f2ca"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/pm/ApplicationInfo.java",
+        "bytes": 155,
+        "sha256": "82bbd2d62eba1d6ed400d32e2e6b36d63c61283d04376a35ee1750a24d1322fe"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/82bbd2d62eba1d6ed400d32e2e6b36d63c61283d04376a35ee1750a24d1322fe",
+        "bytes": 155,
+        "sha256": "82bbd2d62eba1d6ed400d32e2e6b36d63c61283d04376a35ee1750a24d1322fe"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/pm/PackageInfo.java",
+        "bytes": 113,
+        "sha256": "c5a0c7b96e33a25500c98f6aa1ea876ad6bee294dc20f10e796a34e054367506"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/c5a0c7b96e33a25500c98f6aa1ea876ad6bee294dc20f10e796a34e054367506",
+        "bytes": 113,
+        "sha256": "c5a0c7b96e33a25500c98f6aa1ea876ad6bee294dc20f10e796a34e054367506"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/content/pm/PackageManager.java",
+        "bytes": 230,
+        "sha256": "5b207f765acaf8a87c6af922b2f957dd0f971f135ad56e3669e8fb84f360e6dd"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/5b207f765acaf8a87c6af922b2f957dd0f971f135ad56e3669e8fb84f360e6dd",
+        "bytes": 230,
+        "sha256": "5b207f765acaf8a87c6af922b2f957dd0f971f135ad56e3669e8fb84f360e6dd"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/graphics/Bitmap.java",
+        "bytes": 600,
+        "sha256": "4cac076a18eccf01750e96cb122df362282c616b5e62e7bc78fbd70380e858fb"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/4cac076a18eccf01750e96cb122df362282c616b5e62e7bc78fbd70380e858fb",
+        "bytes": 600,
+        "sha256": "4cac076a18eccf01750e96cb122df362282c616b5e62e7bc78fbd70380e858fb"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/graphics/BitmapFactory.java",
+        "bytes": 722,
+        "sha256": "3e7f6adcd810f4cb77d46ede71df97571624bb14f38b2b1df3170d69d89ff5d1"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/3e7f6adcd810f4cb77d46ede71df97571624bb14f38b2b1df3170d69d89ff5d1",
+        "bytes": 722,
+        "sha256": "3e7f6adcd810f4cb77d46ede71df97571624bb14f38b2b1df3170d69d89ff5d1"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/Debug.java",
+        "bytes": 321,
+        "sha256": "3a80b4254e9ef0ae456b1a0facd272231e5aab23d80df343257fd2e42b55246b"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/3a80b4254e9ef0ae456b1a0facd272231e5aab23d80df343257fd2e42b55246b",
+        "bytes": 321,
+        "sha256": "3a80b4254e9ef0ae456b1a0facd272231e5aab23d80df343257fd2e42b55246b"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/Looper.java",
+        "bytes": 192,
+        "sha256": "6f0ea4833e540fc31c1988fd91e8ad03de468d18c74e518bb31d88a84d03791b"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/6f0ea4833e540fc31c1988fd91e8ad03de468d18c74e518bb31d88a84d03791b",
+        "bytes": 192,
+        "sha256": "6f0ea4833e540fc31c1988fd91e8ad03de468d18c74e518bb31d88a84d03791b"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/Process.java",
+        "bytes": 298,
+        "sha256": "e7793041fa551301a03db2b910f2952249d9c33eba7301e08bb052623588fea5"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e7793041fa551301a03db2b910f2952249d9c33eba7301e08bb052623588fea5",
+        "bytes": 298,
+        "sha256": "e7793041fa551301a03db2b910f2952249d9c33eba7301e08bb052623588fea5"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/os/SystemClock.java",
+        "bytes": 194,
+        "sha256": "c2f080f33947ce5228ab2ae431bca2eaf71e842cd1a80ad6e8ba6cb0e2f36090"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/c2f080f33947ce5228ab2ae431bca2eaf71e842cd1a80ad6e8ba6cb0e2f36090",
+        "bytes": 194,
+        "sha256": "c2f080f33947ce5228ab2ae431bca2eaf71e842cd1a80ad6e8ba6cb0e2f36090"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/ErrnoException.java",
+        "bytes": 232,
+        "sha256": "82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6",
+        "bytes": 232,
+        "sha256": "82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/Os.java",
+        "bytes": 3571,
+        "sha256": "d619faf4d890fb52ecb53410205cb4752b910a80e4512a4b9794a591b0cbe319"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/d619faf4d890fb52ecb53410205cb4752b910a80e4512a4b9794a591b0cbe319",
+        "bytes": 3571,
+        "sha256": "d619faf4d890fb52ecb53410205cb4752b910a80e4512a4b9794a591b0cbe319"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/OsConstants.java",
+        "bytes": 308,
+        "sha256": "5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de",
+        "bytes": 308,
+        "sha256": "5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/android/system/StructStat.java",
+        "bytes": 150,
+        "sha256": "94941e49098a0062ea4e0113703c31b69ee64be46acc030c06649c46eee6c1b8"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/94941e49098a0062ea4e0113703c31b69ee64be46acc030c06649c46eee6c1b8",
+        "bytes": 150,
+        "sha256": "94941e49098a0062ea4e0113703c31b69ee64be46acc030c06649c46eee6c1b8"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/DecisionGrammar.java",
+        "bytes": 1123,
+        "sha256": "0bd4df6eb843f301ac2f6c2236b96c746d2e274601040d37a3efb22380c21d15"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/0bd4df6eb843f301ac2f6c2236b96c746d2e274601040d37a3efb22380c21d15",
+        "bytes": 1123,
+        "sha256": "0bd4df6eb843f301ac2f6c2236b96c746d2e274601040d37a3efb22380c21d15"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/LocalModelEngine.java",
+        "bytes": 13790,
+        "sha256": "af74b3d393c090166fc9c3bda5595acde5d1ccde258a1bf9244916830f8533ef"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/af74b3d393c090166fc9c3bda5595acde5d1ccde258a1bf9244916830f8533ef",
+        "bytes": 13790,
+        "sha256": "af74b3d393c090166fc9c3bda5595acde5d1ccde258a1bf9244916830f8533ef"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/LocalProbeApplication.java",
+        "bytes": 375,
+        "sha256": "20e81266a1140a33c729c98aa7baac965318d007ebe14da8b7528eb60eed9d6b"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/20e81266a1140a33c729c98aa7baac965318d007ebe14da8b7528eb60eed9d6b",
+        "bytes": 375,
+        "sha256": "20e81266a1140a33c729c98aa7baac965318d007ebe14da8b7528eb60eed9d6b"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/OwnedGenerationScope.java",
+        "bytes": 4295,
+        "sha256": "3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef",
+        "bytes": 4295,
+        "sha256": "3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/java/fixture/org/trillionnium/hepta/local/RuntimeConfigTransaction.java",
+        "bytes": 1523,
+        "sha256": "aef0a507bb29011098b42b43eb76fd30a3c454990acde7a82c8994db9692b182"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/aef0a507bb29011098b42b43eb76fd30a3c454990acde7a82c8994db9692b182",
+        "bytes": 1523,
+        "sha256": "aef0a507bb29011098b42b43eb76fd30a3c454990acde7a82c8994db9692b182"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/native/runtime-candidates/mobi047/controller-runtime.cpp",
+        "bytes": 15853,
+        "sha256": "a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566",
+        "bytes": 15853,
+        "sha256": "a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/native/runtime-candidates/mobi047/mobi-worker.cpp",
+        "bytes": 26221,
+        "sha256": "d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5",
+        "bytes": 26221,
+        "sha256": "d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/ConservativeTokenBudget.java",
+        "bytes": 3861,
+        "sha256": "e4aa0a5e36c3676b0b2ee9912f5aaaa036ce7088a83645715800766f762cee14"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e4aa0a5e36c3676b0b2ee9912f5aaaa036ce7088a83645715800766f762cee14",
+        "bytes": 3861,
+        "sha256": "e4aa0a5e36c3676b0b2ee9912f5aaaa036ce7088a83645715800766f762cee14"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalInference.java",
+        "bytes": 11348,
+        "sha256": "0a1a61fa47969df19cb2a51d400bf75a08c50d3cb98c4002349736f2284704a3"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/0a1a61fa47969df19cb2a51d400bf75a08c50d3cb98c4002349736f2284704a3",
+        "bytes": 11348,
+        "sha256": "0a1a61fa47969df19cb2a51d400bf75a08c50d3cb98c4002349736f2284704a3"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalModelEngine.java",
+        "bytes": 91732,
+        "sha256": "1a8ba7a8a693a1c57ac13acf67f55912c6064a73524de8647bbc2032e61bbf17"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/1a8ba7a8a693a1c57ac13acf67f55912c6064a73524de8647bbc2032e61bbf17",
+        "bytes": 91732,
+        "sha256": "1a8ba7a8a693a1c57ac13acf67f55912c6064a73524de8647bbc2032e61bbf17"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalRuntimeConfig.java",
+        "bytes": 5544,
+        "sha256": "8a6cdfcdb9a9151640388629590cf1bd1b4d7f97f64033b53951c52498e9856a"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/8a6cdfcdb9a9151640388629590cf1bd1b4d7f97f64033b53951c52498e9856a",
+        "bytes": 5544,
+        "sha256": "8a6cdfcdb9a9151640388629590cf1bd1b4d7f97f64033b53951c52498e9856a"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/LocalTaskController.java",
+        "bytes": 326244,
+        "sha256": "9c34c594fec1b9f851477f48c9fb109db8149e35a24240f9e170f104c80974a3"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/9c34c594fec1b9f851477f48c9fb109db8149e35a24240f9e170f104c80974a3",
+        "bytes": 326244,
+        "sha256": "9c34c594fec1b9f851477f48c9fb109db8149e35a24240f9e170f104c80974a3"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MemoryAvailability.java",
+        "bytes": 4417,
+        "sha256": "bce1c5e23aba1febec3fab53794cf80c16d713df4bedf4a4d404d05e3c833003"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/bce1c5e23aba1febec3fab53794cf80c16d713df4bedf4a4d404d05e3c833003",
+        "bytes": 4417,
+        "sha256": "bce1c5e23aba1febec3fab53794cf80c16d713df4bedf4a4d404d05e3c833003"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047Assets.java",
+        "bytes": 2184,
+        "sha256": "a58b540c6329f29e420e6750f0d531f1d3d0f51a9b6a50b23db87c11b8e8c0a3"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/a58b540c6329f29e420e6750f0d531f1d3d0f51a9b6a50b23db87c11b8e8c0a3",
+        "bytes": 2184,
+        "sha256": "a58b540c6329f29e420e6750f0d531f1d3d0f51a9b6a50b23db87c11b8e8c0a3"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047Contract.java",
+        "bytes": 15390,
+        "sha256": "1d40d3d9cd2e14d19867694116325fcd244b04bef35f342ebfc3e82de27677f7"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/1d40d3d9cd2e14d19867694116325fcd244b04bef35f342ebfc3e82de27677f7",
+        "bytes": 15390,
+        "sha256": "1d40d3d9cd2e14d19867694116325fcd244b04bef35f342ebfc3e82de27677f7"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047InferenceAdapter.java",
+        "bytes": 43150,
+        "sha256": "6e82af10731e2e1c17dd5e4b9db58aba1df7ecda10fc00f4e01759a4f72c163c"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/6e82af10731e2e1c17dd5e4b9db58aba1df7ecda10fc00f4e01759a4f72c163c",
+        "bytes": 43150,
+        "sha256": "6e82af10731e2e1c17dd5e4b9db58aba1df7ecda10fc00f4e01759a4f72c163c"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047Pins.java",
+        "bytes": 8848,
+        "sha256": "707666a0916c2387c5d89134323ca70ea172c738f2d7145be93b529acdcc7bb0"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/707666a0916c2387c5d89134323ca70ea172c738f2d7145be93b529acdcc7bb0",
+        "bytes": 8848,
+        "sha256": "707666a0916c2387c5d89134323ca70ea172c738f2d7145be93b529acdcc7bb0"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/Mobi047ProcessSession.java",
+        "bytes": 10717,
+        "sha256": "2cf6eead2d90b997c2a07f7e15f628be7e09ed7e95014f150ca1a3d6e7ac8801"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/2cf6eead2d90b997c2a07f7e15f628be7e09ed7e95014f150ca1a3d6e7ac8801",
+        "bytes": 10717,
+        "sha256": "2cf6eead2d90b997c2a07f7e15f628be7e09ed7e95014f150ca1a3d6e7ac8801"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MobiMindContract.java",
+        "bytes": 15174,
+        "sha256": "f0cb174fd287ea2b20c857fdfa2eeda13d31ddfccac303d1fd34800c4272f14f"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/f0cb174fd287ea2b20c857fdfa2eeda13d31ddfccac303d1fd34800c4272f14f",
+        "bytes": 15174,
+        "sha256": "f0cb174fd287ea2b20c857fdfa2eeda13d31ddfccac303d1fd34800c4272f14f"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MobiMindPins.java",
+        "bytes": 2565,
+        "sha256": "2f7117fd3234d514775717eef9bf04a67e347f809a93a1f34623e62a8b7a552e"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/2f7117fd3234d514775717eef9bf04a67e347f809a93a1f34623e62a8b7a552e",
+        "bytes": 2565,
+        "sha256": "2f7117fd3234d514775717eef9bf04a67e347f809a93a1f34623e62a8b7a552e"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/MobiMindPrivateFiles.java",
+        "bytes": 11316,
+        "sha256": "26cddf1bbc11283468925aefe2a22fa98d3eaae67d49fd32be8372561775f004"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/26cddf1bbc11283468925aefe2a22fa98d3eaae67d49fd32be8372561775f004",
+        "bytes": 11316,
+        "sha256": "26cddf1bbc11283468925aefe2a22fa98d3eaae67d49fd32be8372561775f004"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/ModelFileVerifier.java",
+        "bytes": 3170,
+        "sha256": "4e23633436f181639ec271cacedc2fbb7175483bc8c123935bc9bf46e8d013f5"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/4e23633436f181639ec271cacedc2fbb7175483bc8c123935bc9bf46e8d013f5",
+        "bytes": 3170,
+        "sha256": "4e23633436f181639ec271cacedc2fbb7175483bc8c123935bc9bf46e8d013f5"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/ModelProfile.java",
+        "bytes": 9286,
+        "sha256": "956ca4755e679669abaab7c57f10466934aea25680805f86662055787f685dd3"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/956ca4755e679669abaab7c57f10466934aea25680805f86662055787f685dd3",
+        "bytes": 9286,
+        "sha256": "956ca4755e679669abaab7c57f10466934aea25680805f86662055787f685dd3"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/OwnedWorkerCancellation.java",
+        "bytes": 8922,
+        "sha256": "67671d017c7059121afafb2c1f986103f02c7fbece09ee6a1f3f8c6017639f2d"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/67671d017c7059121afafb2c1f986103f02c7fbece09ee6a1f3f8c6017639f2d",
+        "bytes": 8922,
+        "sha256": "67671d017c7059121afafb2c1f986103f02c7fbece09ee6a1f3f8c6017639f2d"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/RuntimeConfigTransaction.java",
+        "bytes": 26781,
+        "sha256": "c3932b896aa3f95131126f16411b1200b076ec05b63f0f5809be9e5c0b307b02"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/c3932b896aa3f95131126f16411b1200b076ec05b63f0f5809be9e5c0b307b02",
+        "bytes": 26781,
+        "sha256": "c3932b896aa3f95131126f16411b1200b076ec05b63f0f5809be9e5c0b307b02"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/TaskCancellationQueue.java",
+        "bytes": 8063,
+        "sha256": "fe9b0717a548735d0e576dfad675deb9b91b41f0c17b3adfd310ed453a664c7b"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/fe9b0717a548735d0e576dfad675deb9b91b41f0c17b3adfd310ed453a664c7b",
+        "bytes": 8063,
+        "sha256": "fe9b0717a548735d0e576dfad675deb9b91b41f0c17b3adfd310ed453a664c7b"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/WarmProcessSession.java",
+        "bytes": 9150,
+        "sha256": "b179a624d475cbf787964bfc17d628ed122d4ae14a08239ac0cb1ece5c58598a"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/b179a624d475cbf787964bfc17d628ed122d4ae14a08239ac0cb1ece5c58598a",
+        "bytes": 9150,
+        "sha256": "b179a624d475cbf787964bfc17d628ed122d4ae14a08239ac0cb1ece5c58598a"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/src/org/trillionnium/hepta/local/WorkerGenerationProof.java",
+        "bytes": 14413,
+        "sha256": "38dcc6d07d9d9dcbd49497f4974661df81f2acfc22f2e093c87fb6fed1a00e19"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/38dcc6d07d9d9dcbd49497f4974661df81f2acfc22f2e093c87fb6fed1a00e19",
+        "bytes": 14413,
+        "sha256": "38dcc6d07d9d9dcbd49497f4974661df81f2acfc22f2e093c87fb6fed1a00e19"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/Mobi047ContractHostTest.java",
+        "bytes": 11563,
+        "sha256": "1e0ce26eb4c55a5629d2d8c384d7b79e22811529c2cc69f39682469e37832275"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/1e0ce26eb4c55a5629d2d8c384d7b79e22811529c2cc69f39682469e37832275",
+        "bytes": 11563,
+        "sha256": "1e0ce26eb4c55a5629d2d8c384d7b79e22811529c2cc69f39682469e37832275"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047-prefill-profile/legacy_profile.py",
+        "bytes": 3010,
+        "sha256": "55e5b12897365f017309dd1707adb095bae2620b2b6d1d681a09b3610ac86364"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/55e5b12897365f017309dd1707adb095bae2620b2b6d1d681a09b3610ac86364",
+        "bytes": 3010,
+        "sha256": "55e5b12897365f017309dd1707adb095bae2620b2b6d1d681a09b3610ac86364"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047-prefill-profile/run_host.py",
+        "bytes": 10269,
+        "sha256": "9590733b50de0466104e5e5b80990c6cb995ecef3613aa62d3ac5ad0e39768ee"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/9590733b50de0466104e5e5b80990c6cb995ecef3613aa62d3ac5ad0e39768ee",
+        "bytes": 10269,
+        "sha256": "9590733b50de0466104e5e5b80990c6cb995ecef3613aa62d3ac5ad0e39768ee"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047-prefill-profile/upstream-qwen35moe.cpp.inc",
+        "bytes": 52485,
+        "sha256": "ec4fa0434ffda33c1977b53341e39dcc03b862ee15d6b914af3c86041ec069d9"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/ec4fa0434ffda33c1977b53341e39dcc03b862ee15d6b914af3c86041ec069d9",
+        "bytes": 52485,
+        "sha256": "ec4fa0434ffda33c1977b53341e39dcc03b862ee15d6b914af3c86041ec069d9"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047/Mobi047AdapterHostTest.java",
+        "bytes": 14327,
+        "sha256": "55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016",
+        "bytes": 14327,
+        "sha256": "55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047/Mobi047ProcessHostAssertions.java",
+        "bytes": 11080,
+        "sha256": "2d5514968158a2e0a99ae1a65878c8ce9e5c8743b3f2a1b317a77ef57e8623a8"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/2d5514968158a2e0a99ae1a65878c8ce9e5c8743b3f2a1b317a77ef57e8623a8",
+        "bytes": 11080,
+        "sha256": "2d5514968158a2e0a99ae1a65878c8ce9e5c8743b3f2a1b317a77ef57e8623a8"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/mobi047/run_adapter_host.py",
+        "bytes": 9446,
+        "sha256": "c97ce850362d8d484d7148a8e43937b127a639270e5ff1d3b94d65e6cc980b95"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/c97ce850362d8d484d7148a8e43937b127a639270e5ff1d3b94d65e6cc980b95",
+        "bytes": 9446,
+        "sha256": "c97ce850362d8d484d7148a8e43937b127a639270e5ff1d3b94d65e6cc980b95"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/qualification-scope/fixtures/android/system/ErrnoException.java",
+        "bytes": 232,
+        "sha256": "82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6",
+        "bytes": 232,
+        "sha256": "82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/qualification-scope/fixtures/android/system/Os.java",
+        "bytes": 3507,
+        "sha256": "69c90e501fe930ee9f533a815e4828f604d58e4ae50e610e3c069af2413fe266"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/69c90e501fe930ee9f533a815e4828f604d58e4ae50e610e3c069af2413fe266",
+        "bytes": 3507,
+        "sha256": "69c90e501fe930ee9f533a815e4828f604d58e4ae50e610e3c069af2413fe266"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/qualification-scope/fixtures/android/system/OsConstants.java",
+        "bytes": 308,
+        "sha256": "5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de",
+        "bytes": 308,
+        "sha256": "5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/qualification-scope/fixtures/android/system/StructStat.java",
+        "bytes": 143,
+        "sha256": "7bda01d378b4343f2afdd150647db95fb5f0f70c0a249c64742780e85e0c6fa5"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/7bda01d378b4343f2afdd150647db95fb5f0f70c0a249c64742780e85e0c6fa5",
+        "bytes": 143,
+        "sha256": "7bda01d378b4343f2afdd150647db95fb5f0f70c0a249c64742780e85e0c6fa5"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/vlm-adapter/GenerationScopeFixture.java.inc",
+        "bytes": 4295,
+        "sha256": "3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef",
+        "bytes": 4295,
+        "sha256": "3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/vlm-adapter/ObservationModeFixture.java.inc",
+        "bytes": 2868,
+        "sha256": "5b625af8f03834dae1b2768358d008495c13d612188083a3acb7c001f89bb718"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/5b625af8f03834dae1b2768358d008495c13d612188083a3acb7c001f89bb718",
+        "bytes": 2868,
+        "sha256": "5b625af8f03834dae1b2768358d008495c13d612188083a3acb7c001f89bb718"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/repo/tests/vlm-adapter/run_host.py",
+        "bytes": 20881,
+        "sha256": "8fa46ff3f0d11c4725664e1aeb11c66434f15ae3ae5e10e60283f217e90bb810"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/8fa46ff3f0d11c4725664e1aeb11c66434f15ae3ae5e10e60283f217e90bb810",
+        "bytes": 20881,
+        "sha256": "8fa46ff3f0d11c4725664e1aeb11c66434f15ae3ae5e10e60283f217e90bb810"
+      }
+    }
+  ],
+  "host_gate_artifact_mapping": [
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/compile-capacity.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/compile-capacity.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/capacity.stdout",
+        "bytes": 614,
+        "sha256": "dee1f3a5acf768d2efa311845746690057d457b32773b1316de385818960a2fd"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/dee1f3a5acf768d2efa311845746690057d457b32773b1316de385818960a2fd",
+        "bytes": 614,
+        "sha256": "dee1f3a5acf768d2efa311845746690057d457b32773b1316de385818960a2fd"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/capacity.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/compile-ready-contract.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/compile-ready-contract.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/actual-ready-contract.stdout",
+        "bytes": 123,
+        "sha256": "48744c38edd530532d35c2432f2578d1d164346a683f19ddad46a0aa4ec20aa9"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/48744c38edd530532d35c2432f2578d1d164346a683f19ddad46a0aa4ec20aa9",
+        "bytes": 123,
+        "sha256": "48744c38edd530532d35c2432f2578d1d164346a683f19ddad46a0aa4ec20aa9"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/actual-ready-contract.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "original": {
+        "path": "/home/alex/hepta-razr-mobi-prefill076-20261127-model-r1/prefill-host-r2/capacity.cpp",
+        "bytes": 2902,
+        "sha256": "7de9558b6076c1b2a3dde3f602b8f0c4444f2cc9e746a19d651335a90010d988"
+      },
+      "compiler_host_copy": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/7de9558b6076c1b2a3dde3f602b8f0c4444f2cc9e746a19d651335a90010d988",
+        "bytes": 2902,
+        "sha256": "7de9558b6076c1b2a3dde3f602b8f0c4444f2cc9e746a19d651335a90010d988"
+      }
+    }
+  ],
+  "host_gate_prebuild_java_snapshot": true,
+  "final_app_java_protocol_qualification": false,
+  "actual_linked_elf_exports": [
+    {
+      "library": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047-cpu.so",
+        "bytes": 1456504,
+        "sha256": "13e5793be8d7f80f17bbdd082542a8120e69c11508556483d70c90212159c184"
+      },
+      "linked_registry_symbol": "ggml_backend_cpu_reg",
+      "plugin_init_exported": false
+    },
+    {
+      "library": {
+        "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libm047-hexagon.so",
+        "bytes": 1145440,
+        "sha256": "12ad4307f8e5c9c1a18f24211512bd4d76307158ba4b5fcfda27d8fc4d06e402"
+      },
+      "linked_registry_symbol": "ggml_backend_hexagon_reg",
+      "plugin_init_exported": false
+    }
+  ],
+  "parent_build": {
+    "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-android-native-r3/ANDROID-BUILD-RESULT.json",
+    "bytes": 565618,
+    "sha256": "eb0467246cf420861a94328a568910d757534762048439938a5e5e028d642450"
+  },
+  "parent_worker_sha256": "a270dfb6408e3559ee7fc5649bf1d07e69e9213b382e7d4d89db4e8498215949",
+  "host_gate": {
+    "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/PREFILL-HOST-R2.json",
+    "bytes": 25697,
+    "sha256": "f684dffb8d4eddd17fcc3c2ebae5c4714fd409893be023d3674e860e05d655d1"
+  },
+  "runtime_manifest_sha256": "928c2e45cd28d4ab48417695581cd0f76f3a5e0c8b0033038ba12ebea14f5856",
+  "runtime_manifest": {
+    "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/runtime-dependencies.json",
+    "bytes": 1464,
+    "sha256": "928c2e45cd28d4ab48417695581cd0f76f3a5e0c8b0033038ba12ebea14f5856"
+  },
+  "members": [
+    {
+      "name": "libhepta_mobi047_runner.so",
+      "bytes": 1238856,
+      "sha256": "a85b4324709e8351eaab260ed0987fea76913c1d3a4fbddce85ca0a2e041e53c",
+      "needed": [
+        "libm047a-common.so",
+        "libm047a.so",
+        "libm04o.so",
+        "libm04t.so",
+        "libm047.so",
+        "libm047-base.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047-base.so",
+      "bytes": 1170640,
+      "sha256": "1073917a4316c197082ff337801e9fdc12248ef3439ef9b321d9afff9173b602",
+      "needed": [
+        "libm.so",
+        "libdl.so",
+        "libm47.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047-cpu.so",
+      "bytes": 1456504,
+      "sha256": "13e5793be8d7f80f17bbdd082542a8120e69c11508556483d70c90212159c184",
+      "needed": [
+        "libm047-base.so",
+        "libm47.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047-hexagon.so",
+      "bytes": 1145440,
+      "sha256": "12ad4307f8e5c9c1a18f24211512bd4d76307158ba4b5fcfda27d8fc4d06e402",
+      "needed": [
+        "liblog.so",
+        "libdl.so",
+        "libm047-base.so",
+        "libm.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047-htp-v79.so",
+      "bytes": 1003560,
+      "sha256": "d3c8ca11f3ad901d68135b857fe70ba2f7e1edd2d3b863e027c1f2ebda6f32dd",
+      "needed": [
+        "libc.so",
+        "libgcc.so"
+      ]
+    },
+    {
+      "name": "libm047.so",
+      "bytes": 59096,
+      "sha256": "c6949c1c16b9eb6b6bbd054f9ca3800e792588489339498cd6634ef141143d9e",
+      "needed": [
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libm047-base.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047a-common.so",
+      "bytes": 3669992,
+      "sha256": "02d7bc2e3d170211737a8d639c5452cd2bbcb179cb7d77313b6bc1059a723ab0",
+      "needed": [
+        "libm047a.so",
+        "libm047.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libm047-base.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm047a.so",
+      "bytes": 3081496,
+      "sha256": "e7e40e4297a77d35df3e028c600244222e2239339546e70aa0672ac41c97e6de",
+      "needed": [
+        "libm047.so",
+        "libm047-base.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm04o.so",
+      "bytes": 1235528,
+      "sha256": "9981750b47c0e5a89294b3497f65a266e059c327d6bb22723db122e10cbce2bd",
+      "needed": [
+        "libm047a-common.so",
+        "libm047a.so",
+        "libm047.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libm047-base.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm04t.so",
+      "bytes": 966000,
+      "sha256": "87f0f3f2282bff33c521b3252522d9f698e5ea5251573eff94f5cb298ec11680",
+      "needed": [
+        "libm047a.so",
+        "libm047.so",
+        "libm047-cpu.so",
+        "libm047-hexagon.so",
+        "libm047-base.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "libm47.so",
+      "bytes": 961440,
+      "sha256": "4d8dad03b065b4470ab83c7b62e24f0995523b9ca2fbc98e8b0bc4be9773537b",
+      "needed": [
+        "libdl.so",
+        "libc.so"
+      ]
+    }
+  ],
+  "reused_dependencies": 10,
+  "reused_dependency_bytes_unchanged": true,
+  "all_abi_consumers_use_mobi047": true,
+  "controller_translation_units_recompiled": 8,
+  "new_llama_compile": false,
+  "patched_llama_reused_by_exact_sha256": true,
+  "close_eof_worker_logic_preserved_by_whole_inverse": true,
+  "wide_prefill_parameters": {
+    "moe_slot_bank": 256,
+    "n_batch": 256,
+    "n_ubatch": 256
+  },
+  "trained_top_k": 8,
+  "decode_window": 8,
+  "complete_layer_experts_required": 256,
+  "packed_bank_delta_bytes": 301989888,
+  "wide_prefill_phone_execution_qualified": false,
+  "dynamic_backend_plugin_loads_removed": true,
+  "htp0_htp1_required_cpu_fallback_absent": true,
+  "compiler_version": "Android (13324770, +pgo, -bolt, +lto, -mlgo, based on r530567d) clang version 19.0.0 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)\nTarget: aarch64-unknown-linux-android30\nThread model: posix\nInstalledDir: /Users/qianqi/Library/Android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/darwin-x86_64/bin\n",
+  "worker": {
+    "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/lib/libhepta_mobi047_runner.so",
+    "bytes": 1238856,
+    "sha256": "a85b4324709e8351eaab260ed0987fea76913c1d3a4fbddce85ca0a2e041e53c"
+  },
+  "source_inputs": [
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/android-native-r1/generated/runtime-pins.h",
+      "bytes": 1165,
+      "sha256": "f81671e2f817abd15be13ececcfddeccbb1e36b79837504da37574141b029db0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047/build_prefill_worker.py",
+      "bytes": 15776,
+      "sha256": "c7d3a93cf00a349c8ff45257aef05aea554032dcfdd81acb8fbd5222f8fbf15b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047/controller-contract.h",
+      "bytes": 3132,
+      "sha256": "36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047/controller-runtime.cpp",
+      "bytes": 15853,
+      "sha256": "a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047/controller-runtime.h",
+      "bytes": 2414,
+      "sha256": "e908d60f3f8446433de9620f229c5837c2ed9c64a8eddaf13fd8a51d91242936"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047/mobi-worker.cpp",
+      "bytes": 26221,
+      "sha256": "d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047/model-pins.h",
+      "bytes": 5347,
+      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/app/native/runtime-candidates/mobi047/worker-protocol.h",
+      "bytes": 5199,
+      "sha256": "22dc9120b757dd81bc1abd2ddb66bc1e550cd7eab9085f22504fc8f46fdb88b7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/PREFILL-HOST-R2.json",
+      "bytes": 25697,
+      "sha256": "f684dffb8d4eddd17fcc3c2ebae5c4714fd409893be023d3674e860e05d655d1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/0a1a61fa47969df19cb2a51d400bf75a08c50d3cb98c4002349736f2284704a3",
+      "bytes": 11348,
+      "sha256": "0a1a61fa47969df19cb2a51d400bf75a08c50d3cb98c4002349736f2284704a3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/0bd4df6eb843f301ac2f6c2236b96c746d2e274601040d37a3efb22380c21d15",
+      "bytes": 1123,
+      "sha256": "0bd4df6eb843f301ac2f6c2236b96c746d2e274601040d37a3efb22380c21d15"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/0dc0f32e05670c7be430a8316fb9837a5924d20d34b6214e0cacfe706ee1f2ca",
+      "bytes": 948,
+      "sha256": "0dc0f32e05670c7be430a8316fb9837a5924d20d34b6214e0cacfe706ee1f2ca"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/1a8ba7a8a693a1c57ac13acf67f55912c6064a73524de8647bbc2032e61bbf17",
+      "bytes": 91732,
+      "sha256": "1a8ba7a8a693a1c57ac13acf67f55912c6064a73524de8647bbc2032e61bbf17"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/1d40d3d9cd2e14d19867694116325fcd244b04bef35f342ebfc3e82de27677f7",
+      "bytes": 15390,
+      "sha256": "1d40d3d9cd2e14d19867694116325fcd244b04bef35f342ebfc3e82de27677f7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/1e0ce26eb4c55a5629d2d8c384d7b79e22811529c2cc69f39682469e37832275",
+      "bytes": 11563,
+      "sha256": "1e0ce26eb4c55a5629d2d8c384d7b79e22811529c2cc69f39682469e37832275"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/20e81266a1140a33c729c98aa7baac965318d007ebe14da8b7528eb60eed9d6b",
+      "bytes": 375,
+      "sha256": "20e81266a1140a33c729c98aa7baac965318d007ebe14da8b7528eb60eed9d6b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/26cddf1bbc11283468925aefe2a22fa98d3eaae67d49fd32be8372561775f004",
+      "bytes": 11316,
+      "sha256": "26cddf1bbc11283468925aefe2a22fa98d3eaae67d49fd32be8372561775f004"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/2cf6eead2d90b997c2a07f7e15f628be7e09ed7e95014f150ca1a3d6e7ac8801",
+      "bytes": 10717,
+      "sha256": "2cf6eead2d90b997c2a07f7e15f628be7e09ed7e95014f150ca1a3d6e7ac8801"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/2d5514968158a2e0a99ae1a65878c8ce9e5c8743b3f2a1b317a77ef57e8623a8",
+      "bytes": 11080,
+      "sha256": "2d5514968158a2e0a99ae1a65878c8ce9e5c8743b3f2a1b317a77ef57e8623a8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/2f7117fd3234d514775717eef9bf04a67e347f809a93a1f34623e62a8b7a552e",
+      "bytes": 2565,
+      "sha256": "2f7117fd3234d514775717eef9bf04a67e347f809a93a1f34623e62a8b7a552e"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/38dcc6d07d9d9dcbd49497f4974661df81f2acfc22f2e093c87fb6fed1a00e19",
+      "bytes": 14413,
+      "sha256": "38dcc6d07d9d9dcbd49497f4974661df81f2acfc22f2e093c87fb6fed1a00e19"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/3a80b4254e9ef0ae456b1a0facd272231e5aab23d80df343257fd2e42b55246b",
+      "bytes": 321,
+      "sha256": "3a80b4254e9ef0ae456b1a0facd272231e5aab23d80df343257fd2e42b55246b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed",
+      "bytes": 78332,
+      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef",
+      "bytes": 4295,
+      "sha256": "3d48494226bc9ac662dd0220bda6736ace407d2d712d7c23330fc94dde2f74ef"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/3e7f6adcd810f4cb77d46ede71df97571624bb14f38b2b1df3170d69d89ff5d1",
+      "bytes": 722,
+      "sha256": "3e7f6adcd810f4cb77d46ede71df97571624bb14f38b2b1df3170d69d89ff5d1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/48744c38edd530532d35c2432f2578d1d164346a683f19ddad46a0aa4ec20aa9",
+      "bytes": 123,
+      "sha256": "48744c38edd530532d35c2432f2578d1d164346a683f19ddad46a0aa4ec20aa9"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/4cac076a18eccf01750e96cb122df362282c616b5e62e7bc78fbd70380e858fb",
+      "bytes": 600,
+      "sha256": "4cac076a18eccf01750e96cb122df362282c616b5e62e7bc78fbd70380e858fb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/4e23633436f181639ec271cacedc2fbb7175483bc8c123935bc9bf46e8d013f5",
+      "bytes": 3170,
+      "sha256": "4e23633436f181639ec271cacedc2fbb7175483bc8c123935bc9bf46e8d013f5"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016",
+      "bytes": 14327,
+      "sha256": "55d262d9d335bd5f27646bc2f56a11526094ea48570ffe6c037c5abe530d7016"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/55e5b12897365f017309dd1707adb095bae2620b2b6d1d681a09b3610ac86364",
+      "bytes": 3010,
+      "sha256": "55e5b12897365f017309dd1707adb095bae2620b2b6d1d681a09b3610ac86364"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/5b207f765acaf8a87c6af922b2f957dd0f971f135ad56e3669e8fb84f360e6dd",
+      "bytes": 230,
+      "sha256": "5b207f765acaf8a87c6af922b2f957dd0f971f135ad56e3669e8fb84f360e6dd"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/5b625af8f03834dae1b2768358d008495c13d612188083a3acb7c001f89bb718",
+      "bytes": 2868,
+      "sha256": "5b625af8f03834dae1b2768358d008495c13d612188083a3acb7c001f89bb718"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de",
+      "bytes": 308,
+      "sha256": "5bcaf8b3285e9f21b3521db7e624b03f30b77a8b4be5245f6364c6e5641246de"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/67671d017c7059121afafb2c1f986103f02c7fbece09ee6a1f3f8c6017639f2d",
+      "bytes": 8922,
+      "sha256": "67671d017c7059121afafb2c1f986103f02c7fbece09ee6a1f3f8c6017639f2d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/69c90e501fe930ee9f533a815e4828f604d58e4ae50e610e3c069af2413fe266",
+      "bytes": 3507,
+      "sha256": "69c90e501fe930ee9f533a815e4828f604d58e4ae50e610e3c069af2413fe266"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/6e82af10731e2e1c17dd5e4b9db58aba1df7ecda10fc00f4e01759a4f72c163c",
+      "bytes": 43150,
+      "sha256": "6e82af10731e2e1c17dd5e4b9db58aba1df7ecda10fc00f4e01759a4f72c163c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/6f0ea4833e540fc31c1988fd91e8ad03de468d18c74e518bb31d88a84d03791b",
+      "bytes": 192,
+      "sha256": "6f0ea4833e540fc31c1988fd91e8ad03de468d18c74e518bb31d88a84d03791b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/707666a0916c2387c5d89134323ca70ea172c738f2d7145be93b529acdcc7bb0",
+      "bytes": 8848,
+      "sha256": "707666a0916c2387c5d89134323ca70ea172c738f2d7145be93b529acdcc7bb0"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/7bda01d378b4343f2afdd150647db95fb5f0f70c0a249c64742780e85e0c6fa5",
+      "bytes": 143,
+      "sha256": "7bda01d378b4343f2afdd150647db95fb5f0f70c0a249c64742780e85e0c6fa5"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/7de9558b6076c1b2a3dde3f602b8f0c4444f2cc9e746a19d651335a90010d988",
+      "bytes": 2902,
+      "sha256": "7de9558b6076c1b2a3dde3f602b8f0c4444f2cc9e746a19d651335a90010d988"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6",
+      "bytes": 232,
+      "sha256": "82862a73196a107b7dc457f853c0462b93d6d158429779a69fe22ccc3fe12ee6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/82bbd2d62eba1d6ed400d32e2e6b36d63c61283d04376a35ee1750a24d1322fe",
+      "bytes": 155,
+      "sha256": "82bbd2d62eba1d6ed400d32e2e6b36d63c61283d04376a35ee1750a24d1322fe"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/8a6cdfcdb9a9151640388629590cf1bd1b4d7f97f64033b53951c52498e9856a",
+      "bytes": 5544,
+      "sha256": "8a6cdfcdb9a9151640388629590cf1bd1b4d7f97f64033b53951c52498e9856a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/8fa46ff3f0d11c4725664e1aeb11c66434f15ae3ae5e10e60283f217e90bb810",
+      "bytes": 20881,
+      "sha256": "8fa46ff3f0d11c4725664e1aeb11c66434f15ae3ae5e10e60283f217e90bb810"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/94941e49098a0062ea4e0113703c31b69ee64be46acc030c06649c46eee6c1b8",
+      "bytes": 150,
+      "sha256": "94941e49098a0062ea4e0113703c31b69ee64be46acc030c06649c46eee6c1b8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/956ca4755e679669abaab7c57f10466934aea25680805f86662055787f685dd3",
+      "bytes": 9286,
+      "sha256": "956ca4755e679669abaab7c57f10466934aea25680805f86662055787f685dd3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/9590733b50de0466104e5e5b80990c6cb995ecef3613aa62d3ac5ad0e39768ee",
+      "bytes": 10269,
+      "sha256": "9590733b50de0466104e5e5b80990c6cb995ecef3613aa62d3ac5ad0e39768ee"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/9c34c594fec1b9f851477f48c9fb109db8149e35a24240f9e170f104c80974a3",
+      "bytes": 326244,
+      "sha256": "9c34c594fec1b9f851477f48c9fb109db8149e35a24240f9e170f104c80974a3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/a58b540c6329f29e420e6750f0d531f1d3d0f51a9b6a50b23db87c11b8e8c0a3",
+      "bytes": 2184,
+      "sha256": "a58b540c6329f29e420e6750f0d531f1d3d0f51a9b6a50b23db87c11b8e8c0a3"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566",
+      "bytes": 15853,
+      "sha256": "a825c428aa3388209ab3909d736f14c789ac00adf68da9c70c5c5e25a32c1566"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/aef0a507bb29011098b42b43eb76fd30a3c454990acde7a82c8994db9692b182",
+      "bytes": 1523,
+      "sha256": "aef0a507bb29011098b42b43eb76fd30a3c454990acde7a82c8994db9692b182"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/af74b3d393c090166fc9c3bda5595acde5d1ccde258a1bf9244916830f8533ef",
+      "bytes": 13790,
+      "sha256": "af74b3d393c090166fc9c3bda5595acde5d1ccde258a1bf9244916830f8533ef"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/b179a624d475cbf787964bfc17d628ed122d4ae14a08239ac0cb1ece5c58598a",
+      "bytes": 9150,
+      "sha256": "b179a624d475cbf787964bfc17d628ed122d4ae14a08239ac0cb1ece5c58598a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/bce1c5e23aba1febec3fab53794cf80c16d713df4bedf4a4d404d05e3c833003",
+      "bytes": 4417,
+      "sha256": "bce1c5e23aba1febec3fab53794cf80c16d713df4bedf4a4d404d05e3c833003"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/c2f080f33947ce5228ab2ae431bca2eaf71e842cd1a80ad6e8ba6cb0e2f36090",
+      "bytes": 194,
+      "sha256": "c2f080f33947ce5228ab2ae431bca2eaf71e842cd1a80ad6e8ba6cb0e2f36090"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/c3932b896aa3f95131126f16411b1200b076ec05b63f0f5809be9e5c0b307b02",
+      "bytes": 26781,
+      "sha256": "c3932b896aa3f95131126f16411b1200b076ec05b63f0f5809be9e5c0b307b02"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/c5a0c7b96e33a25500c98f6aa1ea876ad6bee294dc20f10e796a34e054367506",
+      "bytes": 113,
+      "sha256": "c5a0c7b96e33a25500c98f6aa1ea876ad6bee294dc20f10e796a34e054367506"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/c97ce850362d8d484d7148a8e43937b127a639270e5ff1d3b94d65e6cc980b95",
+      "bytes": 9446,
+      "sha256": "c97ce850362d8d484d7148a8e43937b127a639270e5ff1d3b94d65e6cc980b95"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/cebb1813f4819b3374e726d522126f1848345f31db8f2d634f12620284d489f6",
+      "bytes": 362,
+      "sha256": "cebb1813f4819b3374e726d522126f1848345f31db8f2d634f12620284d489f6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/d619faf4d890fb52ecb53410205cb4752b910a80e4512a4b9794a591b0cbe319",
+      "bytes": 3571,
+      "sha256": "d619faf4d890fb52ecb53410205cb4752b910a80e4512a4b9794a591b0cbe319"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5",
+      "bytes": 26221,
+      "sha256": "d6a70ca9ec28713d236bf4598624e96b520fb65aa71ef96fbd82125c70dd51d5"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/dee1f3a5acf768d2efa311845746690057d457b32773b1316de385818960a2fd",
+      "bytes": 614,
+      "sha256": "dee1f3a5acf768d2efa311845746690057d457b32773b1316de385818960a2fd"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e4aa0a5e36c3676b0b2ee9912f5aaaa036ce7088a83645715800766f762cee14",
+      "bytes": 3861,
+      "sha256": "e4aa0a5e36c3676b0b2ee9912f5aaaa036ce7088a83645715800766f762cee14"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/e7793041fa551301a03db2b910f2952249d9c33eba7301e08bb052623588fea5",
+      "bytes": 298,
+      "sha256": "e7793041fa551301a03db2b910f2952249d9c33eba7301e08bb052623588fea5"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/ec4fa0434ffda33c1977b53341e39dcc03b862ee15d6b914af3c86041ec069d9",
+      "bytes": 52485,
+      "sha256": "ec4fa0434ffda33c1977b53341e39dcc03b862ee15d6b914af3c86041ec069d9"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/f0cb174fd287ea2b20c857fdfa2eeda13d31ddfccac303d1fd34800c4272f14f",
+      "bytes": 15174,
+      "sha256": "f0cb174fd287ea2b20c857fdfa2eeda13d31ddfccac303d1fd34800c4272f14f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-mobi-prefill076-20261127-model-r1/transfer-r1/evidence/fe9b0717a548735d0e576dfad675deb9b91b41f0c17b3adfd310ed453a664c7b",
+      "bytes": 8063,
+      "sha256": "fe9b0717a548735d0e576dfad675deb9b91b41f0c17b3adfd310ed453a664c7b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-android-native-r3/ANDROID-BUILD-RESULT.json",
+      "bytes": 565618,
+      "sha256": "eb0467246cf420861a94328a568910d757534762048439938a5e5e028d642450"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-android-native-r3/runtime-dependencies.json",
+      "bytes": 1464,
+      "sha256": "928c2e45cd28d4ab48417695581cd0f76f3a5e0c8b0033038ba12ebea14f5856"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native/generation-bridge.c",
+      "bytes": 5150,
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native/guard-io.h",
+      "bytes": 983,
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native/owned-generation.inc",
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native/parent-death-guard.h",
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native/private-io.inc",
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-app-native-r3/native/vlm-worker/native/sha256-dispatch.h",
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/base64.hpp",
+      "bytes": 12878,
+      "sha256": "57f595aa0a206c4dec9a84b90a3416028a242da4dd8f219afc0859a6ccb7efe7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/build-info.h",
+      "bytes": 226,
+      "sha256": "a255949ff4f726bef2dc3464188ad05a8af4465689a0939503940066eefbb393"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/chat.h",
+      "bytes": 13763,
+      "sha256": "a6c718f2f332ea0d9d9a3b0b671bb120ec9942535009794ed11d354bae79a257"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/common.h",
+      "bytes": 56959,
+      "sha256": "4f826ddb722af1e91266b64a5c415739007926337f5203dd125202ec6e81662b"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/download.h",
+      "bytes": 3950,
+      "sha256": "bed9ee3abf336df54addb5eb6b9d56623491a9193ac6e3f46169303e0ef1861f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/fit.h",
+      "bytes": 2786,
+      "sha256": "e5b42a39db77e33f054190f5dad098810299442b6d8d5782c44db9cc0ea5aaa2"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/caps.h",
+      "bytes": 737,
+      "sha256": "a0a79b4c22f4e73cca9eeeb89b093bd31387c5548086201c419e13df7db1bb69"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/lexer.h",
+      "bytes": 5354,
+      "sha256": "93aecd72cc952fab08f657aa2a70e9f58421672b19d3179f8bdf555e683a1cc7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/parser.h",
+      "bytes": 533,
+      "sha256": "6225eb759da910f3dd7753aed71c6938131cfa04c609d744e6f1390396422316"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/runtime.h",
+      "bytes": 21214,
+      "sha256": "f2066100fad6e2785b135f6e21492184e30defc4c9e2a0b08c7036afb72aa05d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/string.h",
+      "bytes": 1763,
+      "sha256": "4cbff76daf9c9e23da83310cf1b667b710777f074598277222e4650e055c8bd7"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/utils.h",
+      "bytes": 5154,
+      "sha256": "61ae8bc57a7a551bdfb294a23a0ef8b5ba8e3cf4d695389f0f0797e2d7689781"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/jinja/value.h",
+      "bytes": 29632,
+      "sha256": "1690f51b5948e72270016a2e087c56b572dcd925db2f15ab3264f606ce650b3c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/json-schema-to-grammar.h",
+      "bytes": 1434,
+      "sha256": "d6925f39089f10db6ec889caef0461e9b6f942b944c44191db801fc7ed43568c"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/log.h",
+      "bytes": 5583,
+      "sha256": "cd065a0799ffc9a8adcb96f5188f77aec139e2520cb76316bf091ca289bb5bcb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/peg-parser.h",
+      "bytes": 19527,
+      "sha256": "be6572602d0795e545ae5bf8c4871663c7d2acb7105234d80b0e2e72658e05e8"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/sampling.h",
+      "bytes": 5451,
+      "sha256": "95eb47f70865e2358b8d03d4dfd7f6d1b54965b1652f5fce5d2bb20b87a88508"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/common/speculative.h",
+      "bytes": 3850,
+      "sha256": "67ad63b44e8dae862edf781589d491dd849c5afa438a34d446f09d598d2efc92"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-alloc.h",
+      "bytes": 3689,
+      "sha256": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-backend.h",
+      "bytes": 25884,
+      "sha256": "9e01e3c7a2d953ac5d96629c5fbae25454525cb77cfa612f802d3dc1682efa5d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-cpu.h",
+      "bytes": 7696,
+      "sha256": "1aafe97e576ea38c0da57517fb2492955d0b69c1a799842481fc069d6d9d28ef"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml-opt.h",
+      "bytes": 14040,
+      "sha256": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/ggml.h",
+      "bytes": 109090,
+      "sha256": "2917a613a9f814480e0f7f16d48a4da15d8e43728b7a9ef7b28a6d655b44161a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/ggml/include/gguf.h",
+      "bytes": 11162,
+      "sha256": "2ddb276a5bece743433160ad863279473431c9d4c171d468bf860a3cda3fbf3f"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include/llama-cpp.h",
+      "bytes": 900,
+      "sha256": "c48fd31095d2403a3bf7cbe98333ba0e61a398ee6e83b56f9d8b7237143b9877"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/include/llama.h",
+      "bytes": 84972,
+      "sha256": "d275a2af5a0bea6f416fdee12d8722de24d1bc4518905bdf60c520c5877afb6a"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/src/llama-ext.h",
+      "bytes": 10643,
+      "sha256": "e0142475ef167335e77f9d27f00e55116f161a3b5d3e7472e9b52e56e362eb67"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd/mtmd-helper.h",
+      "bytes": 4529,
+      "sha256": "b5cbc1513e58f6ee0a6af71750ed28bc4d8f6a54f3e7fc911355680b40ba7f81"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/mtmd/mtmd.h",
+      "bytes": 15289,
+      "sha256": "1d2d9098ec54bbca998ff30b0634e13347cf87acb21e84b7f6a135bdde191dc1"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-chat.cpp",
+      "bytes": 26702,
+      "sha256": "3ab6474fbbbe3b120a99b332d0cdb1c1b26ce64892d91fb103513ffaabd331ff"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-chat.h",
+      "bytes": 906,
+      "sha256": "4372b4df8c73566790549cac0da35ceddfd7020d160c6835816eecd411255461"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-common.cpp",
+      "bytes": 55929,
+      "sha256": "885fa4e6fca167a7c78033c57c9341f16b9ede52716da1f92a429f952157c41d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-common.h",
+      "bytes": 13551,
+      "sha256": "ba92ff90b21488b002d6d8d92a1d94abc5c39bc388d738939b3e4b32aabcb120"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-context.cpp",
+      "bytes": 218933,
+      "sha256": "55d405818d666faa21f1129e567c80305733ba7b4d6c7a12f13f09b24b19dceb"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-context.h",
+      "bytes": 5364,
+      "sha256": "63c39377ee79c585a6237b812b4a1f9226d8eae016cb29a124b736e645f7d4b6"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-http.h",
+      "bytes": 3038,
+      "sha256": "165983c51e70d03baecf0f7f5d7a295b35d61aeeb2ae964ffa6b7b83a57fb2da"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-queue.cpp",
+      "bytes": 16458,
+      "sha256": "5fe0db85d8a4e5673ec07e6512f66ffb518cf2e1c5349faac22c0775280ee5f9"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-queue.h",
+      "bytes": 7259,
+      "sha256": "522782921280bc74b20b6bb0b58f11fbdd1de575de4a540c4c7744967e46ac44"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-task.cpp",
+      "bytes": 84209,
+      "sha256": "470579d9a4b6b1e8dd6dd393333fc9b02fac0d743749c2550d8abb8755c2d0ed"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/tools/server/server-task.h",
+      "bytes": 17930,
+      "sha256": "91e0e83f5298ec7a9b91bc55f1246fdc4eea8098c5ef53e2161f46ef1b4d649d"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor/nlohmann/json.hpp",
+      "bytes": 953436,
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    {
+      "path": "/Users/qianqi/hepta-model-runtime-20261127-model-r1/mobi047-source/vendor/nlohmann/json_fwd.hpp",
+      "bytes": 6656,
+      "sha256": "fb6aa70cbece087f37ab4685c182b287c53be54f785f981b9db9d30d2d028b37"
+    }
+  ],
+  "original_source_inputs_verified": 260,
+  "finished_unix": 1795816861.150048
+}

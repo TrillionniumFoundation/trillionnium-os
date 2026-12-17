@@ -1,0 +1,291 @@
+#include "controller-runtime.h"
+
+#include "chat.h"
+#include "common.h"
+#include "ggml-backend.h"
+#include "llama.h"
+#include "server-context.h"
+
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdlib>
+#include <limits>
+#include <mutex>
+#include <stdexcept>
+#include <thread>
+#include <unistd.h>
+
+namespace hepta_mobi {
+namespace {
+using Clock = std::chrono::steady_clock;
+constexpr size_t output_limit = 128 * 1024;
+
+void set_environment(const char * name, const char * value) {
+    if (setenv(name, value, 1) != 0) throw std::runtime_error("failed to set isolated runtime configuration");
+}
+
+void absolute_path(const std::string & value) {
+    if (value.empty() || value[0] != '/' || value.find('\0') != std::string::npos || value.find("/../") != std::string::npos)
+        throw std::invalid_argument("model/runtime path must be an admitted absolute path");
+}
+void clear_inherited_tuning() {
+    std::vector<std::string> names;
+    for (char ** entry = environ; entry && *entry; ++entry) {
+        const std::string item(*entry);
+        const auto equal = item.find('=');
+        const auto name = item.substr(0, equal);
+        if (name.rfind("LLAMA_", 0) == 0 || name.rfind("GGML_", 0) == 0 || name.rfind("GENIEX_", 0) == 0)
+            names.push_back(name);
+    }
+    for (const auto & name : names)
+        if (unsetenv(name.c_str()) != 0) throw std::runtime_error("cannot clear inherited runtime tuning");
+}
+} // namespace
+
+struct ControllerRuntime::Impl {
+    RequestGate gate;
+    const Options options;
+    common_params params;
+    std::unique_ptr<server_context> server;
+    common_chat_templates_ptr templates;
+    const llama_vocab * vocab = nullptr;
+    std::thread worker;
+    std::mutex owner_mutex;
+    std::mutex error_mutex;
+    std::string worker_error;
+    std::atomic<bool> cancel{false};
+    std::atomic<bool> worker_exited{false};
+    bool terminal = false;
+    int32_t actual_context_tokens = 0;
+
+    explicit Impl(const Options & value)
+        : gate(value.task_id, value.worker_generation, value.display_id, value.display_lease_sha256), options(value) {}
+
+    void stop() {
+        terminal = true;
+        gate.close();
+        if (server) server->terminate();
+        if (worker.joinable()) worker.join();
+        templates.reset();
+        vocab = nullptr;
+        server.reset();
+    }
+
+    ~Impl() { stop(); }
+
+    void check_worker() {
+        if (worker_exited.load()) {
+            std::lock_guard<std::mutex> lock(error_mutex);
+            throw std::runtime_error(worker_error.empty() ? "inference loop ended" : worker_error);
+        }
+    }
+};
+
+ControllerRuntime::ControllerRuntime(const Options & options) : impl_(new Impl(options)) {
+    if (options.expected_app_uid < 10000 || getuid() != options.expected_app_uid)
+        throw std::invalid_argument("controller must execute under the admitted Android App UID");
+    absolute_path(options.resident_gguf);
+    absolute_path(options.experts_manifest);
+    absolute_path(options.runtime_directory);
+    if (options.context_tokens != 8192)
+        throw std::invalid_argument("unreviewed context configuration");
+
+    // Process-global backend and expert settings require a dedicated process.
+    // This path never reads runtime.json and never enables vision or a draft.
+    clear_inherited_tuning();
+    set_environment("ADSP_LIBRARY_PATH", options.runtime_directory.c_str());
+    set_environment("GGML_HEXAGON_OPPOLL", "1");
+    set_environment("GGML_HEXAGON_MBUF", "256M,512M,4G");
+    set_environment("GGML_HEXAGON_PROFILE", "0");
+    set_environment("LLAMA_PROFILE_TARGET", "0");
+    set_environment("LLAMA_MOE_IO_POOL", "1");
+    set_environment("LLAMA_MOE_HTP_PACKED_DIR", options.experts_manifest.c_str());
+    set_environment("LLAMA_MOE_IO_THREADS", "8");
+    set_environment("LLAMA_MOE_DECODE_WINDOW", "8");
+    set_environment("LLAMA_MOE_LOOKAHEAD_PREFETCH", "0");
+    set_environment("LLAMA_MOE_PREFETCH_REFRESH", "0");
+    set_environment("LLAMA_MOE_EXPERT_READY", "0");
+    // The smallest trained top-8 window and a 64-slot bank reserve less memory
+    // than the earlier 21/256 standalone profile. This does not claim a peak;
+    // the outer worker and App monitor actual MemAvailable throughout loading.
+    set_environment("LLAMA_MOE_PHASE_REUSE", "1");
+    set_environment("LLAMA_MOE_LAYER_WINDOWS", "");
+    set_environment("LLAMA_MOE_PREWARM", "");
+    set_environment("GGML_HEXAGON_DEVICES", "2");
+    // Exact version-isolated names: never scan the flat APK directory and
+    // accidentally load GenieX's different GGML ABI.
+    if (!ggml_backend_load((options.runtime_directory + "/libm047-cpu.so").c_str()) ||
+        !ggml_backend_load((options.runtime_directory + "/libm047-hexagon.so").c_str()))
+        throw std::runtime_error("fixed MobiInfer backend could not be loaded");
+    auto htp0 = ggml_backend_dev_by_name("HTP0");
+    auto htp1 = ggml_backend_dev_by_name("HTP1");
+    if (!htp0 || !htp1) throw std::runtime_error("both pinned 8 Elite HTP logical sessions are required; no CPU fallback");
+    auto & p = impl_->params;
+    p.model.path = options.resident_gguf;
+    p.moe_experts = options.experts_manifest;
+    p.moe_slot_bank = 64;
+    p.n_ctx = options.context_tokens;
+    p.n_batch = 128;
+    p.n_ubatch = 8;
+    p.n_ctx_checkpoints = 1;
+    p.n_parallel = 1;
+    p.n_gpu_layers = 99;
+    p.devices = {htp0, htp1, nullptr};
+    p.split_mode = LLAMA_SPLIT_MODE_LAYER;
+    p.tensor_split[0] = p.tensor_split[1] = 1.0f;
+    p.cpuparams.n_threads = p.cpuparams_batch.n_threads = 4;
+    p.fit_params = false;
+    p.warmup = false;
+    p.ctx_shift = false;
+    p.enable_reasoning = 0;
+    p.speculative.types.clear();
+    p.speculative.draft.mparams.path.clear();
+    p.mmproj.path.clear();
+    p.sampling.temp = 0.0f;
+    p.sampling.top_k = 1;
+    p.sampling.top_p = 1.0f;
+    p.sampling.min_p = 0.0f;
+    p.sampling.penalty_repeat = 1.0f;
+    p.sampling.seed = 42;
+    p.sampling.no_perf = false;
+
+    impl_->server.reset(new server_context);
+    if (!impl_->server->load_model(p)) throw std::runtime_error("MobiInfer load failed; no automatic retry");
+    auto * context = impl_->server->get_llama_context();
+    if (!context) throw std::runtime_error("loaded runtime has no context");
+    const auto * model = llama_get_model(context);
+    char architecture[64] = {};
+    const auto arch_size = llama_model_meta_val_str(model, "general.architecture", architecture, sizeof(architecture));
+    if (arch_size <= 0 || arch_size >= static_cast<int>(sizeof(architecture)) || std::string(architecture) != "qwen35moe")
+        throw std::runtime_error("experimental controller admits only the fixed Qwen3.5-MoE-family bundle");
+    char expert_count[16] = {};
+    const auto expert_size = llama_model_meta_val_str(model, "qwen35moe.expert_used_count", expert_count, sizeof(expert_count));
+    if (expert_size != 1 || std::string(expert_count) != "8")
+        throw std::runtime_error("controller requires the trained top-8; expert pruning is not admitted");
+    impl_->vocab = llama_model_get_vocab(model);
+    impl_->templates = common_chat_templates_init(model, "");
+    impl_->actual_context_tokens = impl_->server->get_meta().slot_n_ctx;
+    if (impl_->actual_context_tokens != options.context_tokens)
+        throw std::runtime_error("runtime changed the requested context allocation");
+    Impl * const self = impl_.get();
+    impl_->worker = std::thread([self] {
+        try { self->server->start_loop(); }
+        catch (const std::exception & error) {
+            std::lock_guard<std::mutex> lock(self->error_mutex);
+            self->worker_error = error.what();
+        } catch (...) {
+            std::lock_guard<std::mutex> lock(self->error_mutex);
+            self->worker_error = "unknown native inference failure";
+        }
+        self->worker_exited.store(true);
+    });
+}
+
+ControllerRuntime::~ControllerRuntime() = default;
+
+bool ControllerRuntime::cancel_owned(const std::string & task, const std::string & generation) noexcept {
+    if (!impl_->gate.owns(task, generation)) return false;
+    impl_->cancel.store(true);
+    return true;
+}
+
+Result ControllerRuntime::generate(const Request & request, const std::function<void(int64_t)> & first_token) {
+    std::unique_lock<std::mutex> owner(impl_->owner_mutex, std::try_to_lock);
+    if (!owner.owns_lock()) throw std::runtime_error("another request owns this native session");
+    if (impl_->terminal) throw std::runtime_error("session is terminal");
+    const auto started = Clock::now();
+    if (request.timeout_ms < 1 || request.timeout_ms > 600000)
+        throw std::invalid_argument("invalid request deadline");
+    const auto deadline = started + std::chrono::milliseconds(request.timeout_ms);
+    auto should_stop = [&] { return impl_->cancel.load() || impl_->worker_exited.load() || Clock::now() >= deadline; };
+    std::unique_ptr<server_response_reader> reader;
+    try {
+        if (should_stop()) throw std::runtime_error("request cancelled or expired before generation");
+        if (request.system.empty() || request.prompt.empty() || request.observation_grammar.empty() ||
+            request.system.size() > 128 * 1024 || request.prompt.size() > 256 * 1024 || request.observation_grammar.size() > 256 * 1024 ||
+            request.system.find('\0') != std::string::npos || request.prompt.find('\0') != std::string::npos ||
+            request.observation_grammar.find('\0') != std::string::npos)
+            throw std::invalid_argument("missing or oversized controller input");
+        common_chat_templates_inputs inputs;
+        common_chat_msg system, user;
+        system.role = "system"; system.content = request.system;
+        user.role = "user"; user.content = request.prompt;
+        inputs.messages = {system, user};
+        inputs.use_jinja = true;
+        inputs.add_generation_prompt = true;
+        inputs.enable_thinking = false;
+        inputs.force_pure_content = true;
+        inputs.reasoning_format = COMMON_REASONING_FORMAT_NONE;
+        // Hepta supplies observation GBNF below; no XML/tool-call template grammar.
+        const auto formatted = common_chat_templates_apply(impl_->templates.get(), inputs);
+        const auto tokens = common_tokenize(impl_->vocab, formatted.prompt, true, true);
+        impl_->gate.admit(request.binding, tokens.size(), request.max_tokens, impl_->actual_context_tokens);
+        if (should_stop()) throw std::runtime_error("request cancelled or expired before dispatch");
+        Result result;
+        result.binding = request.binding;
+        result.formatted_prompt = formatted.prompt;
+        result.input_ids.assign(tokens.begin(), tokens.end());
+        reader.reset(new server_response_reader(impl_->server->get_response_reader()));
+        reader->polling_interval_seconds = 1;
+        server_task task(SERVER_TASK_TYPE_COMPLETION);
+        task.id = reader->get_new_id();
+        task.cli = false;
+        task.tokens = server_tokens(tokens, false);
+        task.params.n_predict = request.max_tokens;
+        task.params.stream = true;
+        task.params.cache_prompt = false;
+        task.params.n_cache_reuse = 0;
+        task.params.timings_per_token = true;
+        task.params.sampling = impl_->params.sampling;
+        task.params.sampling.grammar = common_grammar(COMMON_GRAMMAR_TYPE_USER, request.observation_grammar);
+        task.params.sampling.grammar_lazy = false;
+        task.params.sampling.grammar_triggers.clear();
+        task.params.sampling.generation_prompt.clear();
+        task.params.speculative.types.clear();
+        // Content-only parser: raw output returns to Hepta's strict DecisionParser.
+        task.params.chat_parser_params.format = COMMON_CHAT_FORMAT_CONTENT_ONLY;
+        reader->post_task(std::move(task));
+        while (reader->has_next()) {
+            if (should_stop()) throw std::runtime_error("request cancelled, expired or native loop failed");
+            auto response = reader->next(should_stop);
+            if (should_stop() || !response) throw std::runtime_error("request cancelled, expired or native loop failed");
+            if (response->is_error()) throw std::runtime_error("MobiInfer request failed; no automatic retry");
+            if (auto * partial = dynamic_cast<server_task_result_cmpl_partial *>(response.get())) {
+                if (partial->content.size() > output_limit - result.raw_text.size()) throw std::length_error("controller output limit");
+                if (!partial->content.empty() && result.first_nonempty_token_ms < 0) {
+                    result.first_nonempty_token_ms = std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - started).count();
+                    if (first_token) first_token(result.first_nonempty_token_ms);
+                }
+                result.raw_text += partial->content;
+            } else if (auto * final = dynamic_cast<server_task_result_cmpl_final *>(response.get())) {
+                if (final->truncated || final->stop != STOP_TYPE_EOS || final->n_prompt_tokens != static_cast<int32_t>(tokens.size()) ||
+                    final->n_prompt_tokens_cache != 0 || final->timings.prompt_n != static_cast<int32_t>(tokens.size()) ||
+                    final->n_decoded < 1 || final->n_decoded > request.max_tokens ||
+                    !std::isfinite(final->timings.prompt_ms) || final->timings.prompt_ms < 0 ||
+                    !std::isfinite(final->timings.predicted_ms) || final->timings.predicted_ms < 0 ||
+                    !final->content.empty() || result.raw_text.empty() || result.first_nonempty_token_ms < 0)
+                    throw std::runtime_error("incomplete, truncated, cached or mismatched controller generation");
+                result.generated_tokens = final->n_decoded;
+                result.prompt_tokens_evaluated = final->timings.prompt_n;
+                result.prompt_ms = final->timings.prompt_ms;
+                result.decode_ms = final->timings.predicted_ms;
+                if (should_stop()) throw std::runtime_error("cancelled result is not committable");
+                result.inference_complete = true;
+                reader.reset();
+                return result;
+            } else {
+                throw std::runtime_error("unexpected response type");
+            }
+        }
+        throw std::runtime_error("generation ended without a final EOS result");
+    } catch (...) {
+        // Reader destruction sends cancellation before terminate/join. Joining
+        // is essential: posting a cancel alone is not proof that HTP/I/O ended.
+        reader.reset();
+        impl_->stop();
+        throw;
+    }
+}
+
+} // namespace hepta_mobi

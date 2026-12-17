@@ -1,0 +1,34 @@
+{
+  "owner.json": {
+    "bytes": 11009,
+    "sha256": "374e2358304c5ee11f86cac8cb0adb4102b84533775c55ab00e1cb28e90c4e89"
+  },
+  "native-calendar-date-offer.json": {
+    "bytes": 29912,
+    "sha256": "58ff2453f711c2b28b59b0fab1f3a723fd3b018e4ef5cacac2bda4b39853d940"
+  },
+  "native-app-frame-42be41acbcf54e9ba9c43e56fd1cf9a2.json": {
+    "bytes": 55481,
+    "sha256": "865bc14985d11afce98d6f3af908ee77a9f11f4eb732557caad017d6ece0e875"
+  },
+  "step-04-calendar-ocr.json": {
+    "bytes": 9531,
+    "sha256": "6cbecf6e5b1ca0b5461067bfec3226f375f1e5a9d3fa83993134a69038dccd16"
+  },
+  "step-04-calendar-prompt.json": {
+    "bytes": 17743,
+    "sha256": "018ca702198aeb5def30e0b475dbaa2cdb1ae914ba75c29b5315f926ac360724"
+  },
+  "native-calendar-model-raw-da02e93e6750488e9bd3c4a4b44a31d7.json": {
+    "bytes": 3166,
+    "sha256": "bf9def3d5f8d991b9d86505d33b0ea1e9954f4af06d230c23b93e9ab2529a357"
+  },
+  "42be41acbcf54e9ba9c43e56fd1cf9a2.png": {
+    "bytes": 467165,
+    "sha256": "5272c1bc8148dee1ec13196399cc03f1bac89303c67c2a6c452290efe1acd454"
+  },
+  "native-calendar-model-42be41acbcf54e9ba9c43e56fd1cf9a2.png": {
+    "bytes": 80303,
+    "sha256": "5dfba288b831eff6ef37ed1f7a9d31cab73087077279ad4b6dd93780b4a949ff"
+  }
+}
