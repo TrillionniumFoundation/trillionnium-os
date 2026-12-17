@@ -1,0 +1,1002 @@
+--- frozen263/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java
++++ candidate/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java
+@@ -139,6 +139,7 @@
+     private volatile ProfilePackages.Readback profileReadback;
+     private volatile ProfileOwnedTask profileOwnedTask;
+     private volatile boolean profilePreparing;
++    private GeneralAppPermissionRequest.Sequence generalPermissionSequence;
+     private volatile String profilePreparationState="NOT_STARTED";
+     private boolean profileConfirmationDeferred;
+     private boolean profilePermissionWindowRequested;
+@@ -424,6 +425,12 @@
+                 return response(r, "RELEASED".equals(state), "RELEASED".equals(state) ? null : "CLEANUP_NOT_CONFIRMED", false);
+             }
+             guard(r, false);
++            if(r.generalPermission!=null){
++                if(generalPermissionSequence==null){
++                    if(profileOwnedTask!=null||profilePreparing)throw new BrokerProtocol.Refusal("GENERAL_PERMISSION_LAUNCH_ALREADY_ATTEMPTED");
++                    generalPermissionSequence=new GeneralAppPermissionRequest.Sequence(r.generalPermission,config,SystemClock.elapsedRealtime());
++                }else generalPermissionSequence.require(r.generalPermission,config,SystemClock.elapsedRealtime(),profilePreparing);
++            }
+             if(config.profileTarget!=null&&profilePreparing&&!java.util.Arrays.asList("prepare_state","permission_window","prepare_done").contains(r.operation)
+                     &&!(config.publicOwnGroupScope!=null&&"display_policy".equals(r.operation)))
+                 throw new BrokerProtocol.Refusal("PROFILE_PERMISSION_PREPARATION_ACTIVE");
+@@ -3107,6 +3114,8 @@
+         if(ownedSingleTask!=null)value.put("owned_single_task",new JSONObject(ownedSingleTask.evidence()));
+         if(publicNotesCustody!=null)value.put("personal_notes_cleanup",new JSONObject(publicNotesCustody.evidence()))
+                 .put("personal_notes_task_info_diagnostics",new JSONObject(publicNotesReadFailures.evidence()));
++        if(r!=null&&r.generalPermission!=null)
++            value.put("general_app_permission_preparation",new JSONObject(r.generalPermission.evidence()));
+         if(permissionControllerUi!=null)value.put("permission_controller_ui",new JSONObject(permissionControllerUi.evidence()));
+         if(config.publicOwnGroupScope!=null&&permissionProjectionBaseline!=null){
+             value.put("profile_initialization_physical_audit",new JSONObject().put("schema","hepta.public-profile-initialization-physical-audit.v1")
+--- frozen263/src/org/trillionnium/hepta/background/BrokerProtocol.java
++++ candidate/src/org/trillionnium/hepta/background/BrokerProtocol.java
+@@ -312,8 +312,9 @@
+         public final PublicPermissionControllerUi.Locator controllerUi;
+         public final CalendarDate calendarDate;
+         public final GeneralAppBackRequest generalBack;
+-        private Request(byte[] bytes, String id, String gen, String op, String pkg, long deadline,String payload,String attemptId,int targetUid,int version,String profileTargetSha256,String displayScopeSha256,int windowId,int observedTaskId,PublicPermissionControllerUi.Locator controllerUi,CalendarDate calendarDate,String notesComponentSha256,String notesTitle,GeneralAppBackRequest generalBack) {
+-            this.generalBack=generalBack;this.controllerUi=controllerUi;this.calendarDate=calendarDate;this.notesComponentSha256=notesComponentSha256;this.notesTitle=notesTitle;
++        public final GeneralAppPermissionRequest generalPermission;
++        private Request(byte[] bytes, String id, String gen, String op, String pkg, long deadline,String payload,String attemptId,int targetUid,int version,String profileTargetSha256,String displayScopeSha256,int windowId,int observedTaskId,PublicPermissionControllerUi.Locator controllerUi,CalendarDate calendarDate,String notesComponentSha256,String notesTitle,GeneralAppBackRequest generalBack,GeneralAppPermissionRequest generalPermission) {
++            this.generalPermission=generalPermission;this.generalBack=generalBack;this.controllerUi=controllerUi;this.calendarDate=calendarDate;this.notesComponentSha256=notesComponentSha256;this.notesTitle=notesTitle;
+             this.payload=payload;this.attemptId=attemptId;this.targetUid=targetUid;
+             this.version=version;this.profileTargetSha256=profileTargetSha256;this.displayScopeSha256=displayScopeSha256;this.windowId=windowId;this.observedTaskId=observedTaskId;
+             this.bytes = bytes.clone(); requestId = id; generation = gen; operation = op;
+@@ -330,7 +331,12 @@
+             if(number(map,"version")==GeneralAppBackRequest.VERSION){
+                 GeneralAppBackRequest b=GeneralAppBackRequest.fromFields(map);
+                 return new Request(input,b.requestId,b.generation,b.OP,b.packageName,b.deadline,null,b.attemptId,-1,
+-                        b.VERSION,b.targetSha256,b.scopeSha256,b.windowId,b.taskId,null,null,null,null,b);
++                        b.VERSION,b.targetSha256,b.scopeSha256,b.windowId,b.taskId,null,null,null,null,b,null);
++            }
++            if(number(map,"version")==GeneralAppPermissionRequest.VERSION){
++                GeneralAppPermissionRequest p=GeneralAppPermissionRequest.fromFields(map);
++                return new Request(input,p.requestId,p.generation,p.operation,p.packageName,p.deadline,null,null,-1,
++                        p.VERSION,p.targetSha256,p.scopeSha256,p.windowId,p.taskId,p.controllerUi,null,null,null,null,p);
+             }
+             // Named Notes adds exactly one fixed string key; full key closure below remains mandatory.
+             if(map.size()>10&&!"calendar_date".equals(map.get("op"))&&!"profile_notes_create".equals(map.get("op"))
+@@ -424,14 +430,15 @@
+             PublicPermissionControllerUi.Locator controller=null;
+             if(controllerUi){try{controller=PublicPermissionControllerUi.Locator.fromWire(string(map,"controller_ui_locator"));}
+                 catch(IllegalArgumentException invalid){throw new Refusal("CONTROLLER_UI_LOCATOR_INVALID");}}
+-            return new Request(input, id, gen, op, pkg, deadline,payload,attempt,targetUid,version,targetSha,scopeSha,windowId,taskId,controller,calendar,notesComponentSha,notesTitle,null);
++            return new Request(input, id, gen, op, pkg, deadline,payload,attempt,targetUid,version,targetSha,scopeSha,windowId,taskId,controller,calendar,notesComponentSha,notesTitle,null,null);
+         }
+         public void authenticate(Config config, int peerUid) throws Refusal {
+             if (peerUid != config.ownerUid) throw new Refusal("CALLER_UID_MISMATCH");
+             if (!generation.equals(config.generation)) throw new Refusal("GENERATION_MISMATCH");
+             if(generalBack!=null){generalBack.authenticate(config);}
++            else if(generalPermission!=null){generalPermission.authenticate(config);}
+             else if(version!=config.protocolVersion())throw new Refusal("PROFILE_SCOPE_MISMATCH");
+-            if(config.generalAppLease&&generalBack==null&&!Arrays.asList("create","launch","state","display_policy","window","close").contains(operation))
++            if(config.generalAppLease&&generalBack==null&&generalPermission==null&&!Arrays.asList("create","launch","state","display_policy","window","close").contains(operation))
+                 throw new Refusal("GENERAL_APP_LEGACY_INPUT_NOT_ALLOWED");
+             if(config.profileTarget==null){if(profileTargetSha256!=null)throw new Refusal("PROFILE_SCOPE_MISMATCH");}
+             else if(!config.profileTarget.sha256.equals(profileTargetSha256))throw new Refusal("PROFILE_SCOPE_MISMATCH");
+@@ -459,7 +466,7 @@
+         public synchronized byte[] replay(Request request) throws Refusal {
+             byte[][] row = records.get(request.requestId);
+             if (row == null) {
+-                int maximum = (isProfileVersion(request.version)||isPublicOwnGroupVersion(request.version)||request.version==GeneralAppBackRequest.VERSION) ? MAX_PROFILE_REQUEST_IDS : MAX_REQUEST_IDS;
++                int maximum = (isProfileVersion(request.version)||isPublicOwnGroupVersion(request.version)||request.version==GeneralAppBackRequest.VERSION||request.version==GeneralAppPermissionRequest.VERSION) ? MAX_PROFILE_REQUEST_IDS : MAX_REQUEST_IDS;
+                 int limit = "close".equals(request.operation) ? maximum : maximum - 1;
+                 if (records.size() >= limit) throw new Refusal("SESSION_REQUEST_LIMIT");
+                 return null;
+@@ -470,7 +477,7 @@
+         public synchronized void remember(Request request, byte[] response) throws Refusal {
+             if (response.length == 0 || response.length > MAX_RESPONSE) throw new Refusal("RESPONSE_SIZE");
+             if (records.containsKey(request.requestId)) throw new Refusal("REQUEST_ALREADY_RECORDED");
+-            int maximum = (isProfileVersion(request.version)||isPublicOwnGroupVersion(request.version)||request.version==GeneralAppBackRequest.VERSION) ? MAX_PROFILE_REQUEST_IDS : MAX_REQUEST_IDS;
++            int maximum = (isProfileVersion(request.version)||isPublicOwnGroupVersion(request.version)||request.version==GeneralAppBackRequest.VERSION||request.version==GeneralAppPermissionRequest.VERSION) ? MAX_PROFILE_REQUEST_IDS : MAX_REQUEST_IDS;
+             int limit = "close".equals(request.operation) ? maximum : maximum - 1;
+             if (records.size() >= limit) throw new Refusal("SESSION_REQUEST_LIMIT");
+             records.put(request.requestId, new byte[][] {request.bytes.clone(), response.clone()});
+--- frozen263/src/org/trillionnium/hepta/background/GeneralAppPermissionRequest.java
++++ candidate/src/org/trillionnium/hepta/background/GeneralAppPermissionRequest.java
+@@ -0,0 +1,117 @@
++package org.trillionnium.hepta.background;
++
++import java.util.Arrays;
++import java.util.Collections;
++import java.util.LinkedHashMap;
++import java.util.LinkedHashSet;
++import java.util.Map;
++import java.util.Set;
++
++/** A distinct, deny-only General preparation domain. A request is not node,
++ * permission-input, business-window or cleanup authority. The existing live
++ * PermissionController caller/resultTo/owned-leaf proof remains mandatory. */
++public final class GeneralAppPermissionRequest {
++    public static final int VERSION=7;
++    public static final long MAX_PREPARATION_MS=21500;
++    public static final String SCHEMA="hepta.general-app-permission-preparation.v1";
++    private static final Set<String> OPS=Collections.unmodifiableSet(new LinkedHashSet<String>(Arrays.asList(
++            "prepare","prepare_state","permission_window","prepare_done")));
++    public final String operation,requestId,generation,packageName,targetSha256,scopeSha256;
++    public final String ownerTask,ownerSha256,authorizationSha256,ownerGoalSha256,preparationId;
++    public final long deadline,started,preparationDeadline;
++    public final int windowId,taskId;
++    public final PublicPermissionControllerUi.Locator controllerUi;
++
++    private GeneralAppPermissionRequest(Map<String,Object> m)throws BrokerProtocol.Refusal{
++        operation=string(m,"op");
++        Set<String> fields=new LinkedHashSet<String>(Arrays.asList("version","op","request_id","generation",
++                "deadline_elapsed_ms","package","target_sha256","display_scope_sha256","owner_task_id","owner_sha256",
++                "authorization_sha256","owner_goal_sha256","preparation_id","preparation_started_elapsed_ms",
++                "preparation_deadline_elapsed_ms"));
++        if("prepare".equals(operation))fields.add("controller_ui_locator");
++        if("permission_window".equals(operation))fields.addAll(Arrays.asList("window_id","task_id"));
++        need(m.keySet().equals(fields)&&number(m,"version")==VERSION&&OPS.contains(operation),"GENERAL_PERMISSION_FIELDS");
++        requestId=string(m,"request_id");generation=string(m,"generation");packageName=string(m,"package");
++        targetSha256=string(m,"target_sha256");scopeSha256=string(m,"display_scope_sha256");
++        ownerTask=string(m,"owner_task_id");ownerSha256=string(m,"owner_sha256");authorizationSha256=string(m,"authorization_sha256");
++        ownerGoalSha256=string(m,"owner_goal_sha256");preparationId=string(m,"preparation_id");
++        deadline=number(m,"deadline_elapsed_ms");started=number(m,"preparation_started_elapsed_ms");
++        preparationDeadline=number(m,"preparation_deadline_elapsed_ms");
++        need(BrokerProtocol.uuid(requestId)&&BrokerProtocol.uuid(generation)&&BrokerProtocol.uuid(preparationId)
++                &&ownerTask.matches("[0-9a-f]{32}")&&ProfileTarget.CTRIP.equals(packageName)
++                &&ProfileIdentity.hash(targetSha256)&&ProfileIdentity.hash(scopeSha256)&&ProfileIdentity.hash(ownerSha256)
++                &&ProfileIdentity.hash(authorizationSha256)&&ProfileIdentity.hash(ownerGoalSha256),"GENERAL_PERMISSION_IDENTITY");
++        need(started>=0&&started<=Long.MAX_VALUE-MAX_PREPARATION_MS&&preparationDeadline>started
++                &&preparationDeadline-started<=MAX_PREPARATION_MS&&deadline>started&&deadline<=preparationDeadline,
++                "GENERAL_PERMISSION_DEADLINE");
++        if("permission_window".equals(operation)){
++            long w=number(m,"window_id"),t=number(m,"task_id");
++            need(w>=0&&w<=Integer.MAX_VALUE&&t>0&&t<=Integer.MAX_VALUE,"GENERAL_PERMISSION_WINDOW_IDENTITY");
++            windowId=(int)w;taskId=(int)t;
++        }else{windowId=-1;taskId=-1;}
++        if("prepare".equals(operation)){
++            try{controllerUi=PublicPermissionControllerUi.Locator.fromWire(string(m,"controller_ui_locator"));}
++            catch(IllegalArgumentException invalid){throw new BrokerProtocol.Refusal("GENERAL_PERMISSION_CONTROLLER_LOCATOR");}
++            need(controllerUi.ownerSha256.equals(ownerSha256),"GENERAL_PERMISSION_CONTROLLER_OWNER");
++        }else controllerUi=null;
++    }
++    static GeneralAppPermissionRequest fromFields(Map<String,Object> m)throws BrokerProtocol.Refusal{
++        need(m!=null,"GENERAL_PERMISSION_FIELDS");return new GeneralAppPermissionRequest(m);
++    }
++    void authenticate(BrokerProtocol.Config c)throws BrokerProtocol.Refusal{
++        need(c!=null&&c.generalAppLease&&c.profileTarget instanceof ProfileTarget&&c.publicOwnGroupScope!=null
++                &&c.profileTarget.profile.userId==10&&ProfileTarget.CTRIP.equals(c.profileTarget.packageName)
++                &&c.ttlMs==GeneralAppContract.TTL_MS&&generation.equals(c.generation)
++                &&targetSha256.equals(c.profileTarget.sha256)&&scopeSha256.equals(c.publicOwnGroupScope.sha256)
++                &&ownerTask.equals(c.publicOwnGroupScope.taskId)&&ownerSha256.equals(c.publicOwnGroupScope.ownerSha256)
++                &&started>=c.publicOwnGroupScope.createdElapsedMs&&preparationDeadline<=c.expiresElapsedMs-30000,
++                "GENERAL_PERMISSION_LEASE_MISMATCH");
++        if(controllerUi!=null)need(controllerUi.uid==c.ownerUid,"GENERAL_PERMISSION_CONTROLLER_UID");
++    }
++    /** Exact bounded sequence identity. This cannot renew an old preparation,
++     * replay a launch or manufacture a PermissionWindowObservation. */
++    static final class Sequence {
++        private final GeneralAppPermissionRequest first;
++        Sequence(GeneralAppPermissionRequest request,BrokerProtocol.Config config,long now)throws BrokerProtocol.Refusal{
++            need(request!=null&&"prepare".equals(request.operation),"GENERAL_PERMISSION_FIRST_REQUEST");
++            request.authenticate(config);current(request,now);first=request;
++        }
++        void require(GeneralAppPermissionRequest request,BrokerProtocol.Config config,long now,boolean preparing)throws BrokerProtocol.Refusal{
++            need(request!=null&&!"prepare".equals(request.operation)&&preparing,"GENERAL_PERMISSION_PREPARATION_RETIRED");
++            request.authenticate(config);current(request,now);
++            need(first.preparationId.equals(request.preparationId)&&first.ownerGoalSha256.equals(request.ownerGoalSha256)
++                    &&first.authorizationSha256.equals(request.authorizationSha256)&&first.started==request.started
++                    &&first.preparationDeadline==request.preparationDeadline,"GENERAL_PERMISSION_SEQUENCE_CHANGED");
++        }
++        private static void current(GeneralAppPermissionRequest request,long now)throws BrokerProtocol.Refusal{
++            need(now>=request.started&&now<request.deadline&&now<request.preparationDeadline,"GENERAL_PERMISSION_PREPARATION_EXPIRED");
++        }
++    }
++    public Map<String,Object> evidence(){
++        Map<String,Object> m=new LinkedHashMap<String,Object>();m.put("schema",SCHEMA);m.put("input_protocol_version",VERSION);
++        m.put("request_id",requestId);m.put("operation",operation);m.put("generation",generation);
++        m.put("owner_task_id",ownerTask);m.put("owner_sha256",ownerSha256);m.put("authorization_sha256",authorizationSha256);
++        m.put("owner_goal_sha256",ownerGoalSha256);m.put("preparation_id",preparationId);
++        m.put("preparation_started_elapsed_ms",started);m.put("preparation_deadline_elapsed_ms",preparationDeadline);
++        m.put("target_sha256",targetSha256);m.put("display_scope_sha256",scopeSha256);
++        m.put("permission_grant_supported",false);m.put("business_model_decision",false);
++        m.put("permission_input_authorized",false);m.put("serialized_evidence_is_authority",false);
++        return Collections.unmodifiableMap(m);
++    }
++    /** App-side comparison after the real authenticated root exchange. */
++    public void requireEvidence(Map<String,Object> actual)throws BrokerProtocol.Refusal{
++        Map<String,Object> expected=evidence();need(actual!=null&&actual.keySet().equals(expected.keySet()),"GENERAL_PERMISSION_RECEIPT_FIELDS");
++        for(String key:expected.keySet()){
++            Object a=actual.get(key),e=expected.get(key);
++            if(e instanceof Number)need((a instanceof Integer||a instanceof Long)&&((Number)a).longValue()==((Number)e).longValue(),"GENERAL_PERMISSION_RECEIPT_CHANGED");
++            else need(e.equals(a),"GENERAL_PERMISSION_RECEIPT_CHANGED");
++        }
++    }
++    private static String string(Map<String,Object> m,String key)throws BrokerProtocol.Refusal{
++        Object value=m==null?null:m.get(key);need(value instanceof String,"GENERAL_PERMISSION_FIELD_TYPE");return(String)value;
++    }
++    private static long number(Map<String,Object> m,String key)throws BrokerProtocol.Refusal{
++        Object value=m.get(key);need(value instanceof Long,"GENERAL_PERMISSION_FIELD_TYPE");return((Long)value).longValue();
++    }
++    private static void need(boolean ok,String code)throws BrokerProtocol.Refusal{if(!ok)throw new BrokerProtocol.Refusal(code);}
++}
+--- frozen263/src/org/trillionnium/hepta/local/BackgroundSession.java
++++ candidate/src/org/trillionnium/hepta/local/BackgroundSession.java
+@@ -922,7 +922,12 @@
+     }
+     private void requireControllerUiObservation(JSONObject response)throws Exception{
+         if(publicOwnGroupScope==null||selection.controllerUi==null)return;
+-        org.trillionnium.hepta.background.PublicPermissionControllerUi.Locator source=selection.controllerUi;
++        requireControllerUiObservation(response,selection.controllerUi,generation,publicOwnGroupScope,displayId,createdElapsed);
++    }
++    static void requireControllerUiObservation(JSONObject response,
++            org.trillionnium.hepta.background.PublicPermissionControllerUi.Locator source,String generation,
++            PublicOwnGroupPolicy.Scope publicOwnGroupScope,int displayId,long createdElapsed)throws Exception{
++        if(source==null||publicOwnGroupScope==null)throw new IOException("CONTROLLER_UI_OBSERVATION_UNBOUND");
+         JSONObject proof=response.getJSONObject("permission_controller_ui");
+         requireProfileFields(proof,"schema","generation","scope_sha256","locator_sha256","owner_uid","owner_pid",
+                 "task_id","display_id","owned_display_id","component","actual_task_token_retained","observed_elapsed_ms",
+@@ -1531,6 +1536,8 @@
+             HeptaAccessibilityService.Cancellation cancellation)throws Exception{
+         if(request.getInt("version")==org.trillionnium.hepta.background.GeneralAppBackRequest.VERSION)
+             throw new IOException("General Back needs its original selected-App transport binding");
++        if(request.getInt("version")==org.trillionnium.hepta.background.GeneralAppPermissionRequest.VERSION)
++            throw new IOException("General permission needs its original selected-App transport binding");
+         return exchangeTypedWithPeer(name,generation,request,timeout,cancellation,null);
+     }
+     static RootRpcReply exchangeGeneralBackWithPeer(String name,String generation,JSONObject request,int timeout,
+@@ -1541,8 +1548,22 @@
+             throw new IOException("General Back selected-App request differs");
+         return exchangeTypedWithPeer(name,generation,request,timeout,cancellation,choice);
+     }
++    static RootRpcReply exchangeGeneralPermissionWithPeer(String name,String generation,JSONObject request,int timeout,
++            HeptaAccessibilityService.Cancellation cancellation,org.trillionnium.hepta.background.GeneralAppTarget choice)throws Exception{
++        BrokerProtocol.Request parsed=BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
++        if(choice==null||!choice.known()||parsed.generalPermission==null
++                ||!choice.installation.sha256.equals(parsed.profileTargetSha256)
++                ||!choice.installation.packageName.equals(parsed.packageName))
++            throw new IOException("General permission selected-App request differs");
++        return exchangeTypedWithPeer(name,generation,request,timeout,cancellation,choice,parsed.generalPermission);
++    }
+     private static RootRpcReply exchangeTypedWithPeer(String name,String generation,JSONObject request,int timeout,
+             HeptaAccessibilityService.Cancellation cancellation,org.trillionnium.hepta.background.GeneralAppTarget general)throws Exception{
++        return exchangeTypedWithPeer(name,generation,request,timeout,cancellation,general,null);
++    }
++    private static RootRpcReply exchangeTypedWithPeer(String name,String generation,JSONObject request,int timeout,
++            HeptaAccessibilityService.Cancellation cancellation,org.trillionnium.hepta.background.GeneralAppTarget general,
++            org.trillionnium.hepta.background.GeneralAppPermissionRequest permission)throws Exception{
+         long began=SystemClock.elapsedRealtime();
+         boolean publicScope=general!=null||BrokerProtocol.isPublicOwnGroupVersion(request.getInt("version"));
+         int responseVersion=general==null?request.getInt("version"):general.protocolVersion();
+@@ -1586,13 +1607,22 @@
+             if(general!=null){
+                 org.trillionnium.hepta.background.ProfileInstallation actual=general.known()
+                         ?ProfileTarget.fromWire(result.getString("profile_target_wire")):ExplicitProfileTarget.fromWire(result.getString("profile_target_wire"));
+-                if(!general.installation.same(actual)||!org.trillionnium.hepta.background.GeneralAppBackRequest.OP.equals(result.getString("operation")))
+-                    throw new IOException("General Back response target or operation differs");
+-                JSONObject inputProof=result.getJSONObject("general_app_back_input");
+-                if(inputProof.getInt("input_protocol_version")!=org.trillionnium.hepta.background.GeneralAppBackRequest.VERSION
+-                        ||!request.getString("request_id").equals(inputProof.getString("request_id"))
+-                        ||!request.getString("attempt_id").equals(inputProof.getString("attempt_id")))
+-                    throw new IOException("General Back response lacks its original input-domain receipt");
++                if(permission!=null){
++                    if(!general.installation.same(actual)||!permission.operation.equals(result.getString("operation")))
++                        throw new IOException("General permission response target or operation differs");
++                    JSONObject proof=result.getJSONObject("general_app_permission_preparation");
++                    java.util.Map<String,Object> actualReceipt=new java.util.LinkedHashMap<String,Object>();
++                    java.util.Iterator<String> keys=proof.keys();while(keys.hasNext()){String key=keys.next();actualReceipt.put(key,proof.get(key));}
++                    permission.requireEvidence(actualReceipt);
++                }else{
++                    if(!general.installation.same(actual)||!org.trillionnium.hepta.background.GeneralAppBackRequest.OP.equals(result.getString("operation")))
++                        throw new IOException("General Back response target or operation differs");
++                    JSONObject inputProof=result.getJSONObject("general_app_back_input");
++                    if(inputProof.getInt("input_protocol_version")!=org.trillionnium.hepta.background.GeneralAppBackRequest.VERSION
++                            ||!request.getString("request_id").equals(inputProof.getString("request_id"))
++                            ||!request.getString("attempt_id").equals(inputProof.getString("attempt_id")))
++                        throw new IOException("General Back response lacks its original input-domain receipt");
++                }
+             }
+             String state=result.getString("state");
+             if(!java.util.Arrays.asList("INITIAL","ACTIVE","CLOSING","RELEASED","CLEANUP_UNKNOWN").contains(state))throw new IOException("后台响应状态未知");
+--- frozen263/src/org/trillionnium/hepta/local/GeneralAppPermissionPreparation.java
++++ candidate/src/org/trillionnium/hepta/local/GeneralAppPermissionPreparation.java
+@@ -0,0 +1,164 @@
++package org.trillionnium.hepta.local;
++
++import android.os.Looper;
++import android.os.SystemClock;
++import java.io.File;
++import java.nio.charset.StandardCharsets;
++import java.util.UUID;
++import org.json.JSONObject;
++import org.trillionnium.hepta.background.GeneralAppContract;
++import org.trillionnium.hepta.background.GeneralAppPermissionRequest;
++import org.trillionnium.hepta.background.PermissionWindowObservation;
++import org.trillionnium.hepta.background.ProfileTarget;
++import org.trillionnium.hepta.background.PublicPermissionControllerUi;
++
++/** Captured General-Run adapter for the already qualified Ctrip deny-only
++ * initializer. It is not a generic permission policy and never changes the
++ * business App set, original four-second AX readiness, or model tool grammar. */
++final class GeneralAppPermissionPreparation {
++    /** MainActivity supplies its original ordinary Start-button locator. Root
++     * still resolves the real controller task and authenticated socket peer. */
++    static final class Start {
++        final NativeAppGoal goal;
++        final PublicPermissionControllerUi.Locator locator;
++        private Start(NativeAppGoal goal,PublicPermissionControllerUi.Locator locator){
++            requireGoal(goal,goal==null?null:goal.immutableOwner);
++            need(locator!=null&&goal.ownerSha256.equals(locator.ownerSha256),"GENERAL_PERMISSION_START_OWNER");
++            this.goal=goal;this.locator=locator;
++        }
++        static Start fromOwnerButton(NativeAppGoal goal,PublicPermissionControllerUi.Locator locator){return new Start(goal,locator);}
++    }
++    static NativeAppGoal recognizedOwner(String owner){
++        NativeAppGoal goal=NativeAppGoal.parse(owner,ProfileTarget.CTRIP,NativeOwnerDateClock.forOwner(owner));
++        return supportedGoal(goal,owner)?goal:null;
++    }
++    private static boolean supportedGoal(NativeAppGoal goal,String owner){
++        return goal!=null&&owner!=null&&owner.equals(goal.immutableOwner)&&NativeAppGoal.FLIGHT_RESULTS.equals(goal.kind)
++                &&ProfileTarget.CTRIP.equals(goal.packageName)&&goal.fromCity!=null&&goal.toCity!=null
++                &&!goal.fromCity.equals(goal.toCity)&&goal.toolCeiling.contains("click")
++                &&goal.ownerSha256.equals(GeneralAppContract.sha(owner.getBytes(StandardCharsets.UTF_8)));
++    }
++    static void requireGoal(NativeAppGoal goal,String owner){need(supportedGoal(goal,owner),"GENERAL_PERMISSION_ORIGINAL_GOAL");}
++    static boolean eligible(Start start,String owner,org.trillionnium.hepta.background.ProfileInstallation target){
++        if(start==null||!(target instanceof ProfileTarget)||!ProfileTarget.CTRIP.equals(target.packageName))return false;
++        requireGoal(start.goal,owner);
++        need(start.goal.ownerSha256.equals(start.locator.ownerSha256),"GENERAL_PERMISSION_START_OWNER");return true;
++    }
++    static long preparationDeadline(long now,long workDeadline){
++        need(now>=0&&now<=Long.MAX_VALUE-GeneralAppPermissionRequest.MAX_PREPARATION_MS&&workDeadline>now,
++                "GENERAL_PERMISSION_PREPARATION_CLOCK");
++        return Math.min(workDeadline,now+GeneralAppPermissionRequest.MAX_PREPARATION_MS);
++    }
++    static long workerDeadline(long now,long originalDeadline){
++        need(now>=0&&now<=Long.MAX_VALUE-ProfilePermissionInitialization.MAX_SESSION_MS&&originalDeadline>now,
++                "GENERAL_PERMISSION_WORKER_CLOCK");
++        return Math.min(originalDeadline,now+ProfilePermissionInitialization.MAX_SESSION_MS);
++    }
++    final GeneralAppSession.Run run;
++    final GeneralAppResource resource;
++    final NativeAppGoal goal;
++    final TaskAuthorization.Gate authorization;
++    final HeptaAccessibilityService service;
++    final PublicPermissionControllerUi.Locator locator;
++    final String id=UUID.randomUUID().toString();
++    final long started,deadline;
++    private volatile boolean retired,workerAdmitted,workerDrained,preparationComplete;
++    private Object worker;
++    private boolean beginWritten,resultWritten;
++
++    GeneralAppPermissionPreparation(GeneralAppSession.Run run,Start start){
++        need(run!=null&&run.resource!=null&&eligible(start,run.intent.owner,run.resource.target()),"GENERAL_PERMISSION_RUN_REQUIRED");
++        this.run=run;resource=run.resource;goal=start.goal;locator=start.locator;authorization=run.gate;service=run.service;
++        started=SystemClock.elapsedRealtime();deadline=preparationDeadline(started,run.workDeadline());
++        run.requireCurrent();authorization.ready();
++        need(!service.actionWorkPending(),"GENERAL_PERMISSION_PRIOR_ACTION_PENDING");
++    }
++    /** Short identity/currentness only; every actual read also performs the
++     * resource's authenticated policy and current permission-window checks. */
++    boolean current(HeptaAccessibilityService expected){
++        try{requireCurrent();return expected==service;}catch(RuntimeException refused){return false;}
++    }
++    void requireCurrent(){
++        run.requireCurrent();long now=SystemClock.elapsedRealtime();
++        need(!retired&&now>=started&&now<deadline&&run.permissionPreparation==this
++                &&run.resource==resource&&resource.owner==run&&resource.selected==run.selected
++                &&run.gate==authorization&&run.service==service&&service==HeptaAccessibilityService.connected()
++                &&run.modelRounds==0&&run.actions==0&&run.round==null&&!run.inModelCall
++                &&run.intent.ownerSha256.equals(resource.intent.ownerSha256)
++                &&run.authorization.sha256.equals(resource.authorizationSha256)
++                &&goal.ownerSha256.equals(run.intent.ownerSha256)&&run.task.equals(authorization.taskId),
++                "GENERAL_PERMISSION_OWNER_RETIRED");
++        authorization.ready();
++        need(authorization.frame().allows("click")&&!service.observationReadWorkPending()&&!service.nativeCancellationWorkPending(),
++                "GENERAL_PERMISSION_OWNER_OR_PEER_NOT_READY");
++        NativeOwnerDateClock.requireCurrent(goal);
++    }
++    void requireWorker(){
++        need(Looper.myLooper()!=Looper.getMainLooper(),"GENERAL_PERMISSION_WORKER_REQUIRED");requireCurrent();
++    }
++    void requirePreparationActive(){requireWorker();resource.requirePermissionPreparationActive(this);}
++    void begin()throws Exception{
++        requireWorker();need(!beginWritten,"GENERAL_PERMISSION_BEGIN_ALREADY_WRITTEN");beginWritten=true;
++        JSONObject value=binding("hepta.general-app-permission-start.v1").put("owner_goal",new JSONObject(goal.evidence()))
++                .put("controller_ui_locator",locator.wire()).put("controller_locator_is_authority",false)
++                .put("business_model_used",false).put("permission_grant_supported",false).put("automatic_retry",false);
++        MobiMindPrivateFiles.writeNew(new File(resource.directory,"GENERAL-PERMISSION-START.json"),value.toString().getBytes(StandardCharsets.UTF_8));
++        requireCurrent();
++    }
++    void prepare()throws Exception{
++        requirePreparationActive();service.permissionUi().prepareGeneral(this);requireCurrent();
++        need(!resource.permissionPreparing(this)&&drained(),"GENERAL_PERMISSION_NOT_CONFIRMED_OR_DRAINED");preparationComplete=true;
++    }
++    synchronized void admitted(Object actualWorker){
++        need(actualWorker!=null&&!workerAdmitted&&!retired,"GENERAL_PERMISSION_WORKER_ADMISSION_CHANGED");
++        worker=actualWorker;workerAdmitted=true;workerDrained=false;
++    }
++    synchronized void drained(Object actualWorker){
++        need(workerAdmitted&&worker==actualWorker&&!workerDrained,"GENERAL_PERMISSION_WORKER_DRAIN_CHANGED");workerDrained=true;
++    }
++    boolean drained(){return !workerAdmitted||workerDrained;}
++    void retire(){retired=true;service.permissionUi().retire(run.task,"general_task_retired");}
++    boolean shown(ProfilePermissionUiSession.Presentation presentation){
++        return current(service)&&service.permissionUi().belongsToGeneral(presentation,this);
++    }
++    int displayId(){return resource.display;}
++    org.trillionnium.hepta.background.ProfileInstallation profileTarget(){return resource.target();}
++    String ownerSha256(){return run.intent.ownerSha256;}
++    String readPreparation(HeptaAccessibilityService.Cancellation cancellation,long originalDeadline)throws Exception{
++        requirePreparationActive();return resource.readPermissionPreparation(this,cancellation,originalDeadline);
++    }
++    String confirmPreparation(HeptaAccessibilityService.Cancellation cancellation,long originalDeadline)throws Exception{
++        requirePreparationActive();return resource.confirmPermissionPreparation(this,cancellation,originalDeadline);
++    }
++    PermissionWindowObservation verifyPermissionWindow(int window,int task,HeptaAccessibilityService.Cancellation cancellation,long originalDeadline)throws Exception{
++        requirePreparationActive();return resource.verifyPermissionWindow(this,window,task,cancellation,originalDeadline);
++    }
++    void requirePermissionWindow(PermissionWindowObservation observation,long now){
++        requirePreparationActive();resource.requirePermissionWindow(this,observation,now);
++    }
++    void requirePolicyBeforeEffect(HeptaAccessibilityService.Cancellation cancellation,long originalDeadline)throws Exception{
++        requirePreparationActive();resource.requirePermissionPolicyBeforeEffect(this,cancellation,originalDeadline);requireCurrent();
++    }
++    /** Written once by the original controller after its existing drain wait.
++     * Unknown is retained. This record is not a business-action/model receipt. */
++    void writeResult(String failure)throws Exception{
++        need(!resultWritten,"GENERAL_PERMISSION_RESULT_ALREADY_WRITTEN");resultWritten=true;
++        JSONObject workerEvidence=service.permissionUi().evidence(run.task);
++        JSONObject result=binding("hepta.general-app-permission-terminal.v1")
++                .put("preparation_completed",preparationComplete).put("worker_admitted",workerAdmitted)
++                .put("worker_drained",drained()).put("retired",retired)
++                .put("worker",workerEvidence==null?JSONObject.NULL:workerEvidence)
++                .put("permission_grant_supported",false).put("business_model_used",false)
++                .put("business_success_claimed",false).put("grants_action_authority",false)
++                .put("error",failure==null?JSONObject.NULL:failure).put("finished_elapsed_ms",SystemClock.elapsedRealtime());
++        MobiMindPrivateFiles.writeNew(new File(resource.directory,"GENERAL-PERMISSION-RESULT.json"),result.toString().getBytes(StandardCharsets.UTF_8));
++    }
++    private JSONObject binding(String schema)throws Exception{
++        return new JSONObject().put("schema",schema).put("task_id",run.task).put("generation",resource.generation)
++                .put("owner_sha256",run.intent.ownerSha256).put("authorization_sha256",run.authorization.sha256)
++                .put("owner_goal_sha256",goal.contractSha256).put("target_sha256",resource.target().sha256)
++                .put("scope_sha256",resource.scope.sha256).put("preparation_id",id)
++                .put("started_elapsed_ms",started).put("deadline_elapsed_ms",deadline);
++    }
++    private static void need(boolean value,String code){if(!value)throw new IllegalStateException(code);}
++}
+--- frozen263/src/org/trillionnium/hepta/local/GeneralAppResource.java
++++ candidate/src/org/trillionnium/hepta/local/GeneralAppResource.java
+@@ -44,6 +44,10 @@
+         final Object scopeOwner=new Object();final PublicOwnGroupPolicy.LiveLease live;
+         volatile String state="RESERVED";volatile int display=-1;volatile boolean spawned,launchAttempted,closing;
+         JSONObject last;Process broker;Thread drain;
++        private GeneralAppPermissionPreparation permissionBinding;
++        private volatile boolean permissionPreparing;
++        private final java.util.IdentityHashMap<org.trillionnium.hepta.background.PermissionWindowObservation,Boolean> permissionProofs=
++                new java.util.IdentityHashMap<org.trillionnium.hepta.background.PermissionWindowObservation,Boolean>();
+         private static final int BROKER_OUTPUT_LIMIT=2097152;
+         final BrokerOutput output=new BrokerOutput();
+         volatile boolean outputStreamOpened,outputStreamSynced,outputStreamClosed,outputStreamIdentityChecked,outputDrainFinished;
+@@ -86,8 +90,13 @@
+             if(closing||!"ACTIVE".equals(state)||owner.cancelled()||SystemClock.elapsedRealtime()>=expires)
+                 throw new IllegalStateException("所选应用会话已停止或过期");
+         }
+-        void start()throws Exception{
++        void start()throws Exception{start(null);}
++        void start(GeneralAppPermissionPreparation permission)throws Exception{
+             owner.requireCurrent();
++            if(permission!=null){
++                if(permissionBinding!=null||permission.resource!=this)throw new IllegalStateException("GENERAL_PERMISSION_RESOURCE_CHANGED");
++                permissionBinding=permission;permission.begin();
++            }
+             File apk=new File(app.getApplicationInfo().sourceDir).getCanonicalFile();if(!apk.isFile())throw new IllegalStateException("当前安装不可核验");
+             String command="CLASSPATH="+quote(apk.getPath())+" /system/bin/app_process / org.trillionnium.hepta.background.BackgroundDisplayBroker"
+                     +" --socket "+quote("hepta-bg-"+generation)+" --owner-uid "+android.os.Process.myUid()+" --generation "+quote(generation)
+@@ -106,7 +115,111 @@
+             }
+             requireReadActive();save(false);launchAttempted=true;save(false);
+             beginStartupDiagnostics();
+-            rpc("launch",-1,-1,Math.min(expires,SystemClock.elapsedRealtime()+9500),false);save(false);
++            if(permission==null)rpc("launch",-1,-1,Math.min(expires,SystemClock.elapsedRealtime()+9500),false);
++            else{
++                permissionPreparing=true;
++                permissionRpc(permission,"prepare",-1,-1,owner::cancelled,Math.min(permission.deadline,SystemClock.elapsedRealtime()+9500));
++            }
++            save(false);
++        }
++        boolean permissionPreparing(GeneralAppPermissionPreparation expected){return permissionBinding==expected&&permissionPreparing;}
++        void requirePermissionPreparationActive(GeneralAppPermissionPreparation expected){
++            requireReadActive();
++            if(expected==null||permissionBinding!=expected||expected.resource!=this||!permissionPreparing||!launchAttempted
++                    ||!(selected.target instanceof ProfileTarget)||!ProfileTarget.CTRIP.equals(selected.target.packageName))
++                throw new IllegalStateException("GENERAL_PERMISSION_PREPARATION_NOT_ACTIVE");
++        }
++        private JSONObject permissionRpc(GeneralAppPermissionPreparation expected,String operation,int window,int taskId,
++                HeptaAccessibilityService.Cancellation cancellation,long originalDeadline)throws Exception{
++            requirePermissionPreparationActive(expected);expected.requireWorker();
++            long now=SystemClock.elapsedRealtime(),bound="prepare".equals(operation)?9500:7000;
++            if(cancellation==null||cancellation.isCancelled()||now>Long.MAX_VALUE-bound||originalDeadline<=now)
++                throw new IllegalStateException("GENERAL_PERMISSION_REQUEST_EXPIRED");
++            long deadline=Math.min(Math.min(expected.deadline,originalDeadline),Math.min(expires,now+bound));
++            JSONObject request=new JSONObject().put("version",org.trillionnium.hepta.background.GeneralAppPermissionRequest.VERSION)
++                    .put("op",operation).put("request_id",UUID.randomUUID().toString()).put("generation",generation)
++                    .put("deadline_elapsed_ms",deadline).put("package",selected.target.packageName)
++                    .put("target_sha256",selected.target.sha256).put("display_scope_sha256",scope.sha256)
++                    .put("owner_task_id",this.task).put("owner_sha256",intent.ownerSha256).put("authorization_sha256",authorizationSha256)
++                    .put("owner_goal_sha256",expected.goal.contractSha256).put("preparation_id",expected.id)
++                    .put("preparation_started_elapsed_ms",expected.started).put("preparation_deadline_elapsed_ms",expected.deadline);
++            if("prepare".equals(operation))request.put("controller_ui_locator",expected.locator.wire());
++            if("permission_window".equals(operation))request.put("window_id",window).put("task_id",taskId);
++            BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
++            BackgroundSession.RootRpcReply actual=BackgroundSession.exchangeGeneralPermissionWithPeer("hepta-bg-"+generation,generation,
++                    request,(int)Math.min(10000,deadline-now+500),cancellation,selected.choice);
++            JSONObject response=acceptResponse(actual,request,false);
++            requirePermissionPreparationActive(expected);expected.requireCurrent();
++            requireWindowReadReturn(SystemClock.elapsedRealtime(),deadline);
++            if(cancellation.isCancelled())throw new IllegalStateException("GENERAL_PERMISSION_REQUEST_CANCELLED");
++            BackgroundSession.requireControllerUiObservation(response,expected.locator,generation,scope,display,created);
++            if(!"prepare_done".equals(operation)&&!Boolean.TRUE.equals(response.get("profile_permission_preparing")))
++                throw new IllegalStateException("GENERAL_PERMISSION_STAGE_CHANGED");
++            return response;
++        }
++        String readPermissionPreparation(GeneralAppPermissionPreparation expected,HeptaAccessibilityService.Cancellation cancel,long originalDeadline)throws Exception{
++            String value=permissionRpc(expected,"prepare_state",-1,-1,cancel,originalDeadline).getString("profile_permission_preparation_state");
++            if(!java.util.Arrays.asList("APP_READY","PERMISSION_PENDING","WAITING").contains(value))
++                throw new IllegalStateException("GENERAL_PERMISSION_STATE_UNVERIFIED");return value;
++        }
++        String confirmPermissionPreparation(GeneralAppPermissionPreparation expected,HeptaAccessibilityService.Cancellation cancel,long originalDeadline)throws Exception{
++            JSONObject response=permissionRpc(expected,"prepare_done",-1,-1,cancel,originalDeadline);
++            String value=response.getString("profile_permission_preparation_state");
++            if(!Boolean.FALSE.equals(response.get("dispatched")))throw new IllegalStateException("GENERAL_PERMISSION_CONFIRMATION_NOT_READ_ONLY");
++            if(Boolean.TRUE.equals(response.get("profile_permission_preparing"))){
++                if(Boolean.TRUE.equals(response.get("profile_confirmation_deferred"))&&value.equals(response.getString("profile_confirmation_sample"))
++                        &&("WAITING".equals(value)||"PERMISSION_PENDING".equals(value)))return value;
++                throw new IllegalStateException("GENERAL_PERMISSION_CONFIRMATION_UNKNOWN");
++            }
++            if(!Boolean.FALSE.equals(response.get("profile_permission_preparing"))||!"COMPLETE".equals(value)
++                    ||!"APP_READY".equals(response.getString("profile_confirmation_sample")))
++                throw new IllegalStateException("GENERAL_PERMISSION_ORDINARY_APP_NOT_CONFIRMED");
++            permissionPreparing=false;synchronized(permissionProofs){permissionProofs.clear();}return value;
++        }
++        private PublicOwnGroupPolicy.Readback currentPermissionPolicy()throws Exception{
++            PublicOwnGroupPolicy.AppDisplay actual=appDisplay(display);
++            return live.current(scopeOwner,SystemClock.elapsedRealtime(),actual);
++        }
++        org.trillionnium.hepta.background.PermissionWindowObservation verifyPermissionWindow(GeneralAppPermissionPreparation expected,
++                int window,int taskId,HeptaAccessibilityService.Cancellation cancel,long originalDeadline)throws Exception{
++            requirePermissionPreparationActive(expected);long begun=SystemClock.elapsedRealtime();
++            if(begun>Long.MAX_VALUE-7000)throw new IllegalStateException("GENERAL_PERMISSION_WINDOW_CLOCK");
++            long deadline=Math.min(Math.min(expected.deadline,originalDeadline),Math.min(expires,begun+7000));
++            JSONObject response=permissionRpc(expected,"permission_window",window,taskId,cancel,deadline);
++            org.trillionnium.hepta.background.PermissionWindowObservation proof=
++                    org.trillionnium.hepta.background.PermissionWindowObservation.fromWire(response.getString("permission_window_wire"),selected.target);
++            PublicOwnGroupPolicy.Readback policy=currentPermissionPolicy();long now=SystemClock.elapsedRealtime();
++            requireWindowReadReturn(now,deadline);
++            proof.requireMatches(selected.target,generation,display,window,taskId,now);proof.requireMode(scope,policy,now);
++            if(proof.observedElapsedMs<begun||proof.expiresElapsedMs>deadline||cancel.isCancelled())
++                throw new IllegalStateException("GENERAL_PERMISSION_WINDOW_PROVENANCE");
++            synchronized(permissionProofs){
++                if(permissionProofs.size()>=BrokerProtocol.MAX_PROFILE_REQUEST_IDS)throw new IllegalStateException("GENERAL_PERMISSION_PROOF_LIMIT");
++                permissionProofs.put(proof,Boolean.TRUE);
++            }
++            return proof;
++        }
++        void requirePermissionWindow(GeneralAppPermissionPreparation expected,
++                org.trillionnium.hepta.background.PermissionWindowObservation proof,long observedNow){
++            requirePermissionPreparationActive(expected);
++            synchronized(permissionProofs){if(proof==null||!permissionProofs.containsKey(proof))
++                throw new IllegalStateException("GENERAL_PERMISSION_AUTHENTICATED_OBJECT_REQUIRED");}
++            try{
++                PublicOwnGroupPolicy.Readback policy=currentPermissionPolicy();long now=SystemClock.elapsedRealtime();
++                if(observedNow<0||observedNow>now||now>=expected.deadline)throw new IllegalStateException("GENERAL_PERMISSION_PROOF_CLOCK");
++                proof.requireMatches(selected.target,generation,display,proof.windowId,proof.taskId,now);proof.requireMode(scope,policy,now);
++            }catch(RuntimeException invalid){throw invalid;}catch(Exception invalid){throw new IllegalStateException("GENERAL_PERMISSION_POLICY_UNVERIFIED",invalid);}
++        }
++        void requirePermissionPolicyBeforeEffect(GeneralAppPermissionPreparation expected,
++                HeptaAccessibilityService.Cancellation cancel,long originalDeadline)throws Exception{
++            requirePermissionPreparationActive(expected);expected.requireWorker();
++            if(cancel==null||cancel.isCancelled())throw new IllegalStateException("GENERAL_PERMISSION_INPUT_RETIRED");
++            long now=SystemClock.elapsedRealtime();
++            if(now>Long.MAX_VALUE-7000)throw new IllegalStateException("GENERAL_PERMISSION_INPUT_CLOCK");
++            long deadline=Math.min(Math.min(expected.deadline,originalDeadline),Math.min(expires,now+7000));
++            rpc("display_policy",-1,-1,deadline,false);requireWindowReadReturn(SystemClock.elapsedRealtime(),deadline);
++            requirePermissionPreparationActive(expected);currentPermissionPolicy();expected.requireCurrent();
++            if(cancel.isCancelled())throw new IllegalStateException("GENERAL_PERMISSION_INPUT_RETIRED");
+         }
+         private void beginStartupDiagnostics(){
+             try{
+--- frozen263/src/org/trillionnium/hepta/local/GeneralAppSession.java
++++ candidate/src/org/trillionnium/hepta/local/GeneralAppSession.java
+@@ -119,7 +119,12 @@
+         start(selected,owner,false);
+     }
+     void startAutomatic(String owner){start(null,owner,true);}
+-    private void start(GeneralAppPreferences.Selection selected,String owner,boolean automatic){
++    void start(GeneralAppPreferences.Selection selected,String owner,GeneralAppPermissionPreparation.Start permissionStart){
++        start(selected,owner,false,permissionStart);
++    }
++    void startAutomatic(String owner,GeneralAppPermissionPreparation.Start permissionStart){start(null,owner,true,permissionStart);}
++    private void start(GeneralAppPreferences.Selection selected,String owner,boolean automatic){start(selected,owner,automatic,null);}
++    private void start(GeneralAppPreferences.Selection selected,String owner,boolean automatic,GeneralAppPermissionPreparation.Start permissionStart){
+         app.requireGeneralAppIdle(false);
+         GeneralAppPreferences.requireMode(app,automatic);
+         GeneralAppTaskIntent intent=GeneralAppTaskIntent.parse(owner);TaskAuthorization authorization=TaskAuthorization.parse(owner);
+@@ -132,10 +137,15 @@
+             throw new IllegalStateException("按指令选择应用需要支持的本机工具模型；LFM3-VL tools 需在指令开头明确应用名称。");
+         requireGeneralOwner(config,intent.owner);
+         GeneralAppTextContract.requireKnownNoteText(intent.owner);
+-        Run run=new Run(this,selected,intent,authorization,automatic);begin(run);
++        Run run=new Run(this,selected,intent,authorization,automatic,permissionStart);begin(run);
+         state(run,automatic?"正在读取工作资料应用，解析本次指令的目标……":"正在核验所选应用，准备本机模型任务……");
+         try{GeneralAppForegroundService.request(app,run.task);startWorker(run,"hepta-general-app");}
+         catch(RuntimeException failure){run.stop();finish(run,"后台任务保持服务未开始："+HeptaAccessibilityService.message(failure));throw failure;}
++    }
++    boolean permissionUiCurrent(ProfilePermissionUiSession.Presentation presentation){
++        Operation current=active;if(!(current instanceof Run))return false;
++        GeneralAppPermissionPreparation permission=((Run)current).permissionPreparation;
++        return permission!=null&&permission.shown(presentation);
+     }
+     static boolean generalBoundTextToolsConfiguration(LocalRuntimeConfig config){
+         return config!=null&&(config.profile.mobi047()||config.profile.qwen4CompactV2())&&!config.visualObservationOnly
+@@ -409,6 +419,8 @@
+         final LocalInference inference;
+         final Set<String> consumedAttempts=new HashSet<>();
+         volatile GeneralAppResource resource;volatile Round round;
++        final GeneralAppPermissionPreparation.Start permissionStart;
++        volatile GeneralAppPermissionPreparation permissionPreparation;
+         private volatile GeneralAppVisualCapture.Pending visualCapture;
+         private final AtomicBoolean catalogueReadIssued=new AtomicBoolean();
+         volatile GeneralAppConfirmation confirmation;
+@@ -422,7 +434,13 @@
+         JSONObject firstGraphDifference;
+         JSONObject modelPreparation;
+         Run(GeneralAppSession session,GeneralAppPreferences.Selection selected,GeneralAppTaskIntent intent,TaskAuthorization authorization,boolean automatic){
++            this(session,selected,intent,authorization,automatic,null);
++        }
++        Run(GeneralAppSession session,GeneralAppPreferences.Selection selected,GeneralAppTaskIntent intent,TaskAuthorization authorization,
++                boolean automatic,GeneralAppPermissionPreparation.Start permissionStart){
+             super(session);this.selected=selected;this.intent=intent;this.authorization=authorization;gate=authorization.bind(task);notes=new GeneralAppNotes.Progress(intent);
++            this.permissionStart=permissionStart;
++            if(permissionStart!=null)GeneralAppPermissionPreparation.requireGoal(permissionStart.goal,intent.owner);
+             actionHistory=new GeneralAppActionHistory(task,intent.ownerSha256);
+             this.automatic=automatic;preparationCreated=SystemClock.elapsedRealtime();preparationDeadline=preparationCreated+90000;
+             service=HeptaAccessibilityService.connected();runtime=session.app.modelEngine().runtimeGeneration();
+@@ -580,7 +598,10 @@
+         void clearConfirmation(GeneralAppConfirmation expected){if(confirmation==expected){confirmation=null;session.changed();}}
+         long workDeadline(){return resource.expires-30000;}
+         public boolean cancelled(){return stopped()||session.active!=this;}
+-        @Override void cancelOwned(){GeneralAppConfirmation p=confirmation;if(p!=null)p.retire();Round r=round;if(r!=null)r.cancel();inference.cancelTask();}
++        @Override boolean cancelWorkerDrained(){GeneralAppPermissionPreparation permission=permissionPreparation;
++            return super.cancelWorkerDrained()&&(permission==null||permission.drained());}
++        @Override void cancelOwned(){GeneralAppPermissionPreparation permission=permissionPreparation;if(permission!=null)permission.retire();
++            GeneralAppConfirmation p=confirmation;if(p!=null)p.retire();Round r=round;if(r!=null)r.cancel();inference.cancelTask();}
+         DispatchClaim claimAction(String attempt){
+             if(stopped()||consumedAttempts.contains(attempt))return null;
+             DispatchClaim claim=dispatchGate.claim(attempt);
+@@ -619,7 +640,11 @@
+                         ||inference.acceptsObservedImage()!=runtime.configuration().profile.visual()
+                         ||inference.requiresObservedBinding()!=generalBoundTextToolsConfiguration(runtime.configuration())||!inference.modelOutputDispatchAllowed())
+                     throw new IllegalStateException("所选应用任务需要同一实际本机运行时及其明确的文本或视觉 tools 能力");
+-                resource.start();requireCurrent();
++                if(GeneralAppPermissionPreparation.eligible(permissionStart,intent.owner,resource.target()))
++                    permissionPreparation=new GeneralAppPermissionPreparation(this,permissionStart);
++                resource.start(permissionPreparation);requireCurrent();
++                if(permissionPreparation!=null)permissionPreparation.prepare();
++                requireCurrent();
+                 MobiMindPrivateFiles.writeNew(new File(resource.directory,"task-owner.json"),new JSONObject()
+                         .put("schema","hepta.general-app-task.v1").put("task_id",task).put("generation",resource.generation)
+                         .put("owner",intent.owner).put("owner_sha256",intent.ownerSha256).put("intent_sha256",intent.sha256)
+@@ -670,6 +695,7 @@
+             }catch(Exception error){failure=HeptaAccessibilityService.message(error);preparationFailure=error;catalogueFailure=ProfileCatalogueClient.failureEvidence(error);}
+             finally{
+                 sealCancellation();
++                if(permissionPreparation!=null)permissionPreparation.retire();
+                 GeneralAppConfirmation pending=confirmation;if(pending!=null){pending.retire();clearConfirmation(pending);}
+                 if(round!=null)round.cancel();
+                 if(resource!=null)try{resource.closeDisplay(failure);}catch(Exception closeFailure){failure=HeptaAccessibilityService.message(closeFailure);}
+@@ -680,6 +706,7 @@
+                 if(!cancellationDrained)failure="原任务取消工作仍未排空，暂不允许新任务。";
+                 if(!visualCaptureDrained)failure="原任务的系统截图回调尚未返回，保留原会话等待退出确认。";
+                 try{
++                    if(permissionPreparation!=null)permissionPreparation.writeResult(failure);
+                     known=resource==null?model.cleanupKnown&&!hasPending(session.app)&&cancellationDrained&&visualCaptureDrained:
+                             resource.finishCleanup(observed,failure,model,goal,actions,cancellationDrained&&visualCaptureDrained);
+                     if(preparation!=null&&!automaticOfferPublished)preparation.failed(SystemClock.elapsedRealtime(),resource!=null,
+--- frozen263/src/org/trillionnium/hepta/local/MainActivity.java
++++ candidate/src/org/trillionnium/hepta/local/MainActivity.java
+@@ -362,8 +362,7 @@
+                     ||!profilePermissionMessage.isShown())return;
+             HeptaAccessibilityService current=HeptaAccessibilityService.connected();
+             ProfilePermissionUiSession.Presentation captured=shownProfilePermission;
+-            if(current!=null&&current==profilePermissionService&&captured!=null&&tasks.isRunning()
+-                    &&captured.taskId.equals(tasks.taskId())){
++            if(current!=null&&current==profilePermissionService&&permissionUiTaskCurrent(captured)){
+                 current.permissionUi().ownerVisibility(this,captured,true);
+                 current.permissionUi().denyFromOwnerButton(captured,this);
+             }
+@@ -769,8 +768,11 @@
+             QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(this);
+             if(scopeLaunchError!=null||scopeLaunch.claim(owner)!=null||MobiMindPrivateFiles.exists(new File(root.path,QualificationScope.FILE_NAME)))
+                 throw new IllegalStateException("当前 qualification scope 尚未退出，普通通用任务未开始。");
+-            if(generalAutomaticMode())generalApp.startAutomatic(owner);
+-            else{GeneralAppPreferences.requireSaved(this,generalSelection);generalApp.start(generalSelection,owner);}
++            NativeAppGoal permissionGoal=GeneralAppPermissionPreparation.recognizedOwner(owner);
++            GeneralAppPermissionPreparation.Start permissionStart=permissionGoal==null?null:
++                    GeneralAppPermissionPreparation.Start.fromOwnerButton(permissionGoal,controllerUiFromOwnerButton(owner));
++            if(generalAutomaticMode())generalApp.startAutomatic(owner,permissionStart);
++            else{GeneralAppPreferences.requireSaved(this,generalSelection);generalApp.start(generalSelection,owner,permissionStart);}
+             generalFeedback=null;
+             InputMethodManager input=(InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
+             if(input!=null)input.hideSoftInputFromWindow(taskInput.getWindowToken(),0);
+@@ -1611,6 +1613,10 @@
+     private void refresh(){refresh(true);}
+     /** Display-only reattachment; never launches an Activity, grants a permission,
+      * restores an old input attempt or broadens the selected business App range. */
++    private boolean permissionUiTaskCurrent(ProfilePermissionUiSession.Presentation value){
++        return value!=null&&((tasks.isRunning()&&value.taskId.equals(tasks.taskId()))
++                ||generalApp!=null&&generalApp.permissionUiCurrent(value));
++    }
+     private void refreshProfilePermission(){
+         if(!controlUiCurrent()||profilePermissionCard==null)return;
+         HeptaAccessibilityService connected=HeptaAccessibilityService.connected();
+@@ -1637,10 +1643,10 @@
+             text.append("\n此处仅可选择拒绝；允许类选项仅作展示。");
+         }
+         profilePermissionMessage.setText(text.toString());profilePermissionCard.setVisibility(View.VISIBLE);
+-        denyProfilePermission.setEnabled(value.denyAvailable&&tasks.isRunning()&&value.taskId.equals(tasks.taskId()));
++        denyProfilePermission.setEnabled(value.denyAvailable&&permissionUiTaskCurrent(value));
+         profilePermissionService.permissionUi().ownerVisibility(this,value,accessibilityUiStarted&&hasWindowFocus()
+                 &&!isFinishing()&&!isDestroyed()&&profilePermissionCard.isShown()&&profilePermissionMessage.isShown()
+-                &&tasks.isRunning()&&value.taskId.equals(tasks.taskId()));
++                &&permissionUiTaskCurrent(value));
+     }
+     static boolean completeMobiModelFiles(File directory){
+         try{Mobi047Assets.requireBundleLayout(directory);return true;}
+--- frozen263/src/org/trillionnium/hepta/local/ProfilePermissionAndroidAdapter.java
++++ candidate/src/org/trillionnium/hepta/local/ProfilePermissionAndroidAdapter.java
+@@ -25,6 +25,7 @@
+     interface Guard { void check()throws Exception; void authority()throws Exception; }
+     private final HeptaAccessibilityService service;
+     private final BackgroundSession background;
++    private final GeneralAppPermissionPreparation general;
+     private final HeptaAccessibilityService.Cancellation cancellation;
+     private final long deadline;
+     private final Guard guard;
+@@ -35,13 +36,35 @@
+             HeptaAccessibilityService.Cancellation cancellation,long deadline,Guard guard){
+         if(service==null||background==null||background.profileTarget()==null||cancellation==null||guard==null)
+             throw new IllegalArgumentException("owned profile permission adapter inputs required");
+-        this.service=service;this.background=background;this.cancellation=cancellation;this.deadline=deadline;this.guard=guard;
++        this.service=service;this.background=background;this.general=null;this.cancellation=cancellation;this.deadline=deadline;this.guard=guard;
++    }
++    private ProfilePermissionAndroidAdapter(HeptaAccessibilityService service,GeneralAppPermissionPreparation general,
++            HeptaAccessibilityService.Cancellation cancellation,long deadline,Guard guard,boolean generalDomain){
++        if(!generalDomain||service==null||general==null||general.service!=service||cancellation==null||guard==null)
++            throw new IllegalArgumentException("captured General permission adapter required");
++        this.service=service;this.background=null;this.general=general;this.cancellation=cancellation;this.deadline=deadline;this.guard=guard;
++    }
++    static ProfilePermissionAndroidAdapter forGeneral(HeptaAccessibilityService service,GeneralAppPermissionPreparation general,
++            HeptaAccessibilityService.Cancellation cancellation,long deadline,Guard guard){
++        return new ProfilePermissionAndroidAdapter(service,general,cancellation,deadline,guard,true);
++    }
++    private int ownedDisplayId(){return general==null?background.displayId():general.displayId();}
++    private org.trillionnium.hepta.background.ProfileInstallation ownedTarget(){return general==null?background.profileTarget():general.profileTarget();}
++    private void ownedPreparationActive(){if(general==null)background.requirePermissionPreparationActive();else general.requirePreparationActive();}
++    private PermissionWindowObservation ownedPermissionWindow(int window,int task,HeptaAccessibilityService.Cancellation cancel,long until)throws Exception{
++        return general==null?background.verifyPermissionWindow(window,task,cancel,until):general.verifyPermissionWindow(window,task,cancel,until);
++    }
++    private void ownedRequirePermissionWindow(PermissionWindowObservation proof,long now){
++        if(general==null)background.requirePermissionWindow(proof,now);else general.requirePermissionWindow(proof,now);
++    }
++    private void ownedPolicyBeforeEffect(HeptaAccessibilityService.Cancellation cancel,long until)throws Exception{
++        if(general==null)background.requirePolicyBeforeEffect(cancel,until);else general.requirePolicyBeforeEffect(cancel,until);
+     }
+     private static void need(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
+     private void check()throws Exception{
+         need(Looper.myLooper()!=Looper.getMainLooper(),"permission Binder reads must stay off main");
+         need(!closed&&!cancellation.isCancelled()&&SystemClock.elapsedRealtime()<deadline,"permission read retired or expired");
+-        guard.check();background.requirePermissionPreparationActive();
++        guard.check();ownedPreparationActive();
+     }
+     private static String string(CharSequence value){return value==null?"":value.toString();}
+     private AccessibilityNodeInfo retain(AccessibilityNodeInfo value){
+@@ -61,7 +84,7 @@
+         private TargetOnlyWindowCensus(ProfilePermissionAndroidAdapter issuer,long started,long finished,
+                 List<ProfilePermissionInitialization.Window> windows){
+             super("owned PermissionController root unavailable");
+-            int task=targetOnlyTask(windows,issuer.background.displayId(),issuer.background.profileTarget().packageName);
++            int task=targetOnlyTask(windows,issuer.ownedDisplayId(),issuer.ownedTarget().packageName);
+             need(started>=0&&finished>=started&&finished<issuer.deadline,"target-only window read expired");
+             this.issuer=issuer;this.started=started;this.finished=finished;originalDeadline=issuer.deadline;
+             List<Map<String,Object>> rows=new ArrayList<Map<String,Object>>();
+@@ -121,7 +144,7 @@
+         List<AccessibilityWindowInfo> result=new ArrayList<AccessibilityWindowInfo>();boolean returned=false;
+         try{
+             check();need(all!=null,"complete permission display window census unavailable");
+-            List<AccessibilityWindowInfo> selected=all.get(background.displayId());
++            List<AccessibilityWindowInfo> selected=all.get(ownedDisplayId());
+             need(selected!=null&&!selected.isEmpty()&&selected.size()<=16,"permission window census empty or over bound");
+             for(AccessibilityWindowInfo window:selected){
+                 need(window!=null,"permission window census contains null");
+@@ -169,7 +192,7 @@
+             int task=-1;Set<Integer> ids=new HashSet<Integer>();boolean targetRootsVisible=true;
+             List<ProfilePermissionInitialization.Window> census=new ArrayList<ProfilePermissionInitialization.Window>();
+             for(AccessibilityWindowInfo window:windows){
+-                check();need(window.getDisplayId()==background.displayId()&&background.displayId()>1
++                check();need(window.getDisplayId()==ownedDisplayId()&&ownedDisplayId()>1
+                         &&window.getType()==AccessibilityWindowInfo.TYPE_APPLICATION&&ids.add(window.getId()),
+                         "permission window type/display/identity differs");
+                 int actualTask=HeptaAccessibilityService.actualProfileAccessibilityTaskId(window);
+@@ -177,7 +200,7 @@
+                 need(root.refresh(),"permission window root no longer live");check();
+                 need(root.getWindowId()==window.getId()&&!root.isPassword(),"permission root/window identity differs");
+                 String pkg=string(root.getPackageName());
+-                need(ProfilePermissionTransient.PACKAGE.equals(pkg)||background.profileTarget().packageName.equals(pkg),
++                need(ProfilePermissionTransient.PACKAGE.equals(pkg)||ownedTarget().packageName.equals(pkg),
+                         "foreign package on permission preparation display");
+                 census.add(new ProfilePermissionInitialization.Window(window.getId(),window.getDisplayId(),actualTask,
+                         window.getType(),window.getLayer(),pkg,window.isActive(),window.isFocused()));
+@@ -188,7 +211,7 @@
+             }
+             if(pc==null&&pcRoot==null){
+                 need(targetRootsVisible,"target-only application root is not visible");
+-                targetOnlyTask(census,background.displayId(),background.profileTarget().packageName);
++                targetOnlyTask(census,ownedDisplayId(),ownedTarget().packageName);
+                 requireSameWindowCensus(census,true);check();
+                 TargetOnlyWindowCensus absent=new TargetOnlyWindowCensus(this,started,SystemClock.elapsedRealtime(),census);
+                 // No permission snapshot retains these handles. Discard this
+@@ -196,11 +219,11 @@
+                 recycleReadHandles(retainedBefore);throw absent;
+             }
+             need(pc!=null&&pcRoot!=null,"owned PermissionController root unavailable");
+-            PermissionWindowObservation before=background.verifyPermissionWindow(pc.getId(),task,cancellation,deadline);
+-            check();background.requirePermissionWindow(before,SystemClock.elapsedRealtime());
++            PermissionWindowObservation before=ownedPermissionWindow(pc.getId(),task,cancellation,deadline);
++            check();ownedRequirePermissionWindow(before,SystemClock.elapsedRealtime());
+             // The public window fields and exact Android36 parcel task ID must
+             // agree with the authenticated broker's same owned root/leaf proof.
+-            need(before.displayId==background.displayId()&&before.windowId==pc.getId()&&before.taskId==task,
++            need(before.displayId==ownedDisplayId()&&before.windowId==pc.getId()&&before.taskId==task,
+                     "PermissionController window not in broker-owned profile task");
+             for(ProfilePermissionInitialization.Window window:census)
+                 need(window.task==task,"permission display includes another task");
+@@ -224,8 +247,8 @@
+                 for(int child=0;child<children;child++){check();queue.add(retain(node.getChild(child)));check();}
+                 need(children==node.getChildCount(),"permission child census changed during read");
+             }
+-            check();PermissionWindowObservation after=background.verifyPermissionWindow(pc.getId(),task,cancellation,deadline);
+-            check();background.requirePermissionWindow(after,SystemClock.elapsedRealtime());
++            check();PermissionWindowObservation after=ownedPermissionWindow(pc.getId(),task,cancellation,deadline);
++            check();ownedRequirePermissionWindow(after,SystemClock.elapsedRealtime());
+             need(before.sameRequest(after)&&before.samePhysicalScope(after),
+                     "permission or physical display identity changed while reading nodes");
+             requireSameWindowCensus(census);check();
+@@ -255,8 +278,8 @@
+                 &&!live.isPassword()&&live.getActionList()!=null
+                 &&live.getActionList().contains(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK),
+                 "ordinary permission deny target changed before ACTION_CLICK");
+-        guard.authority();background.requirePermissionWindow(immediatelyBefore.identity,SystemClock.elapsedRealtime());check();
+-        background.requirePolicyBeforeEffect(cancellation,deadline);
++        guard.authority();ownedRequirePermissionWindow(immediatelyBefore.identity,SystemClock.elapsedRealtime());check();
++        ownedPolicyBeforeEffect(cancellation,deadline);
+         // The final dispatch gate runs after all potentially blocking platform
+         // reads above. It rechecks live owner-choice provenance and cancellation.
+         need(dispatch.enter(immediatelyBefore)==allowed,"permission dispatch changed the verified deny node");
+--- frozen263/src/org/trillionnium/hepta/local/ProfilePermissionUiSession.java
++++ candidate/src/org/trillionnium/hepta/local/ProfilePermissionUiSession.java
+@@ -69,6 +69,27 @@
+     }
+     ProfilePermissionUiSession(HeptaAccessibilityService service){if(service==null)throw new NullPointerException("service");this.service=service;}
+     static boolean workPending(){return ACTIVE.get()!=null;}
++    boolean belongsToGeneral(Presentation shown,GeneralAppPermissionPreparation general){
++        Work work=ACTIVE.get();
++        return shown!=null&&shown==presentation&&work!=null&&shown.work==work&&work.owner==this
++                &&general!=null&&work.general==general&&general.current(service);
++    }
++    void prepareGeneral(GeneralAppPermissionPreparation general)throws Exception{
++        if(general==null||general.service!=service)throw new IllegalStateException("captured General permission owner required");
++        general.requirePreparationActive();
++        Work work=new Work(this,general,GeneralAppPermissionPreparation.workerDeadline(SystemClock.elapsedRealtime(),general.deadline));
++        if(!ACTIVE.compareAndSet(null,work))throw new IllegalStateException("previous permission work has not drained");
++        try{general.admitted(work);}catch(RuntimeException failed){ACTIVE.compareAndSet(work,null);work.done=true;throw failed;}
++        for(VisibleOwner visible:visibleOwners.clear())visible.current=false;
++        presentation=null;notifyUi();
++        try{
++            try{WORKER.execute(work);}
++            catch(java.util.concurrent.RejectedExecutionException rejected){
++                ACTIVE.compareAndSet(work,null);general.drained(work);work.done=true;throw rejected;
++            }
++            work.await();
++        }finally{if(!work.done)retire(general.run.task,"general_controller_wait_abandoned");}
++    }
+     void bind(Listener listener){if(listener==null)throw new NullPointerException("listener");listeners.add(listener);notifyUi();}
+     void unbind(Listener listener){listeners.remove(listener);}
+     Presentation current(){return presentation;}
+@@ -203,6 +224,7 @@
+         final TaskAuthorization.Gate authorization;
+         final QualificationScopeConfig.Bound scope;
+         final BackgroundSession background;
++        final GeneralAppPermissionPreparation general;
+         final File evidence;
+         final HeptaAccessibilityService.Cancellation cancellation;
+         final long deadline;
+@@ -224,16 +246,28 @@
+             if(taskId==null||!taskId.matches("[0-9a-f]{32}")||goal==null||authorization==null||scope==null
+                     ||background==null||evidence==null||cancellation==null)throw new IllegalArgumentException("captured permission task required");
+             this.owner=owner;this.taskId=taskId;this.goal=goal;this.authorization=authorization;this.scope=scope;
+-            this.background=background;this.evidence=evidence;this.cancellation=cancellation;this.deadline=deadline;
++            this.background=background;this.general=null;this.evidence=evidence;this.cancellation=cancellation;this.deadline=deadline;
++        }
++        Work(ProfilePermissionUiSession owner,GeneralAppPermissionPreparation general,long deadline){
++            if(owner==null||general==null||general.service!=owner.service)throw new IllegalArgumentException("captured General permission task required");
++            this.owner=owner;this.general=general;taskId=general.run.task;goal=general.goal;authorization=general.authorization;
++            scope=null;background=null;evidence=general.resource.directory;cancellation=general.run::cancelled;this.deadline=deadline;
++        }
++        private String originalOwnerSha(){return general==null?background.ownerSha256:general.ownerSha256();}
++        private void requireOwnedPermission(PermissionWindowObservation proof,long now){
++            if(general==null)background.requirePermissionWindow(proof,now);else general.requirePermissionWindow(proof,now);
+         }
+         public long now(){return SystemClock.elapsedRealtime();}
+         public boolean cancelled(){return retired||cancellation.isCancelled()
+-                ||!owner.service.permissionInitializationCurrent(taskId,scope,authorization,background);}
++                ||(general==null?!owner.service.permissionInitializationCurrent(taskId,scope,authorization,background):!general.current(owner.service));}
+         public void check()throws Exception{
+             if(cancelled()||now()>=deadline)throw new IllegalStateException("permission preparation cancelled, retired or expired");
+         }
+         public void authority()throws Exception{
+-            check();owner.service.requirePermissionInitializationCurrent(taskId,scope,authorization,background,cancellation,deadline);check();
++            check();
++            if(general==null)owner.service.requirePermissionInitializationCurrent(taskId,scope,authorization,background,cancellation,deadline);
++            else general.requirePreparationActive();
++            check();
+         }
+ 
+         public void requireInitialWindowRead()throws Exception{
+@@ -293,7 +327,7 @@
+             if(!attemptReserved||attemptCompleted)throw new IllegalStateException("permission result has no unique reserved attempt");
+             write("profile-permission-deny-result.json",result);attemptCompleted=true;
+         }
+-        private String state()throws Exception{authority();String state=background.readPreparation(cancellation,deadline);check();return state;}
++        private String state()throws Exception{authority();String state=general==null?background.readPreparation(cancellation,deadline):general.readPreparation(cancellation,deadline);check();return state;}
+         public void waitBriefly()throws Exception{synchronized(choice){check();choice.wait(Math.min(100,Math.max(1,deadline-now())));}check();}
+         public String readyOrPermission()throws Exception{
+             for(;;){String state=state();if(!"WAITING".equals(state))return state;waitBriefly();}
+@@ -301,7 +335,7 @@
+         public String confirmReady()throws Exception{
+             String current=state();
+             if(!"APP_READY".equals(current))return current;
+-            authority();String result=background.confirmPermissionPreparation(cancellation,deadline);check();return result;
++            authority();String result=general==null?background.confirmPermissionPreparation(cancellation,deadline):general.confirmPreparation(cancellation,deadline);check();return result;
+         }
+         private void requireComplete()throws Exception{
+             if(!"COMPLETE".equals(confirmReady()))throw new IllegalStateException("后台许可准备再次变化，未确认完成");
+@@ -309,8 +343,10 @@
+         @Override public void run(){
+             try{
+                 authority();
+-                adapter=new ProfilePermissionAndroidAdapter(owner.service,background,new HeptaAccessibilityService.Cancellation(){
+-                    public boolean isCancelled(){return Work.this.cancelled();}},deadline,this);
++                HeptaAccessibilityService.Cancellation actualCancel=new HeptaAccessibilityService.Cancellation(){
++                    public boolean isCancelled(){return Work.this.cancelled();}};
++                adapter=general==null?new ProfilePermissionAndroidAdapter(owner.service,background,actualCancel,deadline,this)
++                        :ProfilePermissionAndroidAdapter.forGeneral(owner.service,general,actualCancel,deadline,this);
+                 String initial=readyOrPermission();
+                 if("APP_READY".equals(initial)){
+                     String confirmation=confirmReady();
+@@ -325,10 +361,10 @@
+                 if(!"PERMISSION_PENDING".equals(initial))throw new IllegalStateException("unrecognized permission preparation state");
+                 ProfilePermissionInitialization.Snapshot first=firstPendingWindow(this);
+                 if(first==null)return; // Only authenticated prepare_done COMPLETE can return null.
+-                ProfilePermissionInitialization.Session session=new ProfilePermissionInitialization.Session(goal,background.ownerSha256,
++                ProfilePermissionInitialization.Session session=new ProfilePermissionInitialization.Session(goal,originalOwnerSha(),
+                         first.identity,first.physicalIdentities,now(),deadline,new ProfilePermissionInitialization.ReadProvenance(){
+                     public void require(PermissionWindowObservation observation,long now)throws Exception{
+-                        check();background.requirePermissionWindow(observation,now);
++                        check();requireOwnedPermission(observation,now);
+                     }
+                 });
+                 ProfilePermissionInitialization.Preview published=session.publish(first,this,this);
+@@ -362,6 +398,8 @@
+                     IllegalStateException changed=new IllegalStateException("permission worker slot identity changed");
+                     if(failure==null)failure=changed;else failure.addSuppressed(changed);
+                 }
++                if(general!=null)try{general.drained(this);}
++                catch(Throwable changed){if(failure==null)failure=changed;else failure.addSuppressed(changed);}
+                 synchronized(finished){done=true;finished.notifyAll();}
+                 owner.notifyUi();
+             }

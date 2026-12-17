@@ -1,0 +1,27 @@
+{
+  "claims_android_business_success": false,
+  "full_product_jar": {
+    "bytes": 5432132,
+    "path": "/home/qq/hepta-71b9-production264-r1/build-r1/compiled-app.jar",
+    "sha256": "991047aea4dce4dadf76eb25d592d45872dfeb7f37b34d1fe62029f724e01d9f"
+  },
+  "name": "snapshot",
+  "original_counts": {
+    "actual_results.0.census.assertions": 567,
+    "actual_results.0.census.case_count": 23,
+    "actual_results.1.census.assertions": 14,
+    "actual_results.2.census.assertions": 101,
+    "actual_results.2.census.cases": 23,
+    "actual_results.3.census.assertions": 26,
+    "actual_results.3.census.cases": 5
+  },
+  "original_result": {
+    "bytes": 48683,
+    "path": "/home/qq/hepta-71b9-final264-existing-host-r1/snapshot-r1/RESULT.json",
+    "sha256": "07012a3aa9129e5ab7fb3329b12c3ec75de8e87081b81e07a80f8450c4a85bb5"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "production_classes_shadowed": false,
+  "schema": "hepta264.actual-final-jar-summary.v1"
+}

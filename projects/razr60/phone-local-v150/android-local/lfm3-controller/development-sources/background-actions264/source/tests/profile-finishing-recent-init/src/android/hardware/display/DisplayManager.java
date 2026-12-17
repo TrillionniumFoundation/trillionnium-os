@@ -1,0 +1,1 @@
+package android.hardware.display;public class DisplayManager {public android.view.Display[] values;public android.view.Display[] getDisplays(){return values.clone();}public android.view.Display getDisplay(int id){for(android.view.Display d:values)if(d.getDisplayId()==id)return d;return null;}}

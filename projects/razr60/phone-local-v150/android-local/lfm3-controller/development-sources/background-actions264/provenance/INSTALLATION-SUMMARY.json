@@ -1,0 +1,32 @@
+{
+  "actual_result": {
+    "bytes": 4048,
+    "path": "/home/qq/hepta-71b9-install264-r1/RESULT.json",
+    "sha256": "f004c87c2772b39b27e41b14cf0531087ceef35ecdeb2e93681060a9d7b67876"
+  },
+  "all_task_and_recent_rows_unchanged_observed": true,
+  "business_verified": false,
+  "focus_unchanged_observed": true,
+  "general_journal_state": "ABSENT_BEFORE_AND_AFTER",
+  "installed_apk_sha256": "b21a0bb729e2209756f8f9577194b34cecd169895f8bac3e9c5b3f3ffe54e0c2",
+  "installed_current_original": {
+    "bytes": 378,
+    "path": "/home/qq/hepta-71b9-install264-r1/INSTALLED-CURRENT.json",
+    "sha256": "2dd60ce642ae515f6ddf3d9cd078dadb1f9c7661cf7546a8f8e11382ec016b63"
+  },
+  "installed_version_code": 264,
+  "installed_version_name": "0.264.0-local-bg-launch-cleanup",
+  "main_cover_input_commands": 0,
+  "model_executions": 0,
+  "model_inventory_members": 49,
+  "model_inventory_unchanged": true,
+  "original_owned_resources_absent_before_and_after": true,
+  "phone_inputs": 0,
+  "preserve_data": true,
+  "private_preferences_unchanged": true,
+  "raw_device_identifiers_published": false,
+  "root_operator_performed_install": true,
+  "runtime_config_unchanged": true,
+  "schema": "hepta264.installation-summary.v1",
+  "task_removal_or_movement_commands": 0
+}

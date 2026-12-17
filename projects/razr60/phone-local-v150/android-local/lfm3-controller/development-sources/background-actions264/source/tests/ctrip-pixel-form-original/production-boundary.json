@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.ctrip165-source-boundary.v1",
+  "passed": true,
+  "source_sha256": "50c93a313569bad03102b6de440eaf98bc591f8a1056f070f12f20332bef5a6e",
+  "baseline_service_sha256": "b14da2217f0bdbff89754e92af94f88e44cd19cc8a87589654e239e7ed05d931",
+  "original_retry_tail_byte_equal": true,
+  "original_retry_tail_sha256": "ca3ac6e6f73334781ac5ce089dbed125f5a7c81c625b4e3ba717cdf63cfaf5fd",
+  "all_other_service_bytes_equal": true,
+  "new_readonly_helper_sha256": "a44d2e433d3ee41875f5366499188e402f1818313526b8da325ce4fa21e9350e",
+  "changed_existing_methods": [
+    "readNativeActionGraph"
+  ],
+  "new_private_service_method": "nativePixelFormYearReadSource",
+  "original_typed_child_path_cancellation_one_retry_remaining_deadline_installed_and_final_input_gates_unchanged": true,
+  "Android_Service_executed": false
+}

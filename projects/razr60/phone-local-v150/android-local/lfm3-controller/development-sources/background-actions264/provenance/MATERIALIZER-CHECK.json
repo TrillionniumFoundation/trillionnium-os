@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "original_stdout": {
+    "check_only": true,
+    "checked_members": 24,
+    "created_files": 0,
+    "full_source_closure_claimed": false,
+    "passed": true,
+    "phone_operations": 0,
+    "schema": "hepta264.native-artifact-materialization.v1",
+    "withheld_private_provenance_files_not_restored": 4
+  },
+  "private_provenance_synthesized": false,
+  "schema": "hepta264.publication-check.v1",
+  "script": {
+    "bytes": 4695,
+    "path": "/home/qq/hepta-71b9-git264-r1/publication/materialize_native.py",
+    "sha256": "0e0cb4f8e0c43ab2e1fd54117ed3e9aee00dd252885f04e71504a8a18b40fda6"
+  },
+  "tested_against_complete_host_source": false
+}

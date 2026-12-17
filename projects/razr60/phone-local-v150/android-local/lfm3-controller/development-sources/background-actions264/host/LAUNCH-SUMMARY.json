@@ -1,0 +1,22 @@
+{
+  "claims_android_business_success": false,
+  "full_product_jar": {
+    "bytes": 5432132,
+    "path": "/home/qq/hepta-71b9-production264-r1/build-r1/compiled-app.jar",
+    "sha256": "991047aea4dce4dadf76eb25d592d45872dfeb7f37b34d1fe62029f724e01d9f"
+  },
+  "name": "launch",
+  "original_counts": {
+    "assertions": 240,
+    "cases": 28
+  },
+  "original_result": {
+    "bytes": 11952,
+    "path": "/home/qq/hepta-71b9-final264-existing-host-r1/launch-r1/RESULT.json",
+    "sha256": "a8219a363b9a0d6a90ead90377b9d6b95a33c66d8a67f9d848f0442f0b2e51a1"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "production_classes_shadowed": false,
+  "schema": "hepta264.actual-final-jar-summary.v1"
+}
