@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4439,
-      "sha256": "3083145ac2c4400b2d1e9214b485768074a9147095379d11eccbd38fa76fa87a"
+      "sha256": "808e37369512aa039659b509c226d5f65dcdfa4a1a715f89387be64b89dee936"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -1165,8 +1165,8 @@
       "sha256": "f0ff63312cbd4befdec8b0e987cccc0ecd58aea1dea197dd971484650fb4c651"
     },
     "src/org/trillionnium/hepta/local/GeneralAppAutoSelection.java": {
-      "bytes": 16577,
-      "sha256": "399a18449c17ac2e630e24393c3ab2ec93a8634eb8d969781e62a109ada34771"
+      "bytes": 17613,
+      "sha256": "b02d24b3b07976335147f87baf0ce45d8e30b6b11271a0e74981991430e94ae4"
     },
     "src/org/trillionnium/hepta/local/GeneralAppAutonomousClickMenu.java": {
       "bytes": 924,
@@ -1509,8 +1509,8 @@
       "sha256": "302593c1e96f95486b6b4957ee8c748fc65bbd184eba1869acfe7cf0bfa0d9d3"
     },
     "src/org/trillionnium/hepta/local/MainActivity.java": {
-      "bytes": 178015,
-      "sha256": "67f26a49385c583eb57ee3d5d86c77f5cf3cb73aaa2584adbc4953d605b36006"
+      "bytes": 178806,
+      "sha256": "9e94c28a9faa26451779d9ae2cc80e6c10a1e6787d7ac3fa4eb562d57afec711"
     },
     "src/org/trillionnium/hepta/local/MemoryAvailability.java": {
       "bytes": 4417,
@@ -2418,6 +2418,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 603,
-  "version_code": 402,
-  "version_name": "0.402.0-local-bg-litert"
+  "version_code": 403,
+  "version_name": "0.403.0-local-bg-litert"
 }

@@ -1,7 +1,7 @@
-# Hepta 402 source
+# Hepta 403 source
 
-This directory is the single current Android source for Hepta 402,
-`0.402.0-local-bg-litert`. `source/` contains the published production source
+This directory is the single current Android source for Hepta 403,
+`0.403.0-local-bg-litert`. `source/` contains the published production source
 projection. `PUBLIC-SOURCE-MANIFEST.json` records the exact members and hashes.
 
 The Android application accepts ordinary task text and uses its selected local
