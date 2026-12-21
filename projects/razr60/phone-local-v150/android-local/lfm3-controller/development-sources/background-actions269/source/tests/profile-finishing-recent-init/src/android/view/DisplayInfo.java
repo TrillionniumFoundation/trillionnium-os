@@ -1,1 +1,0 @@
-package android.view;public class DisplayInfo {public int displayId,type,flags,ownerUid,displayGroupId,removeMode,logicalWidth,logicalHeight,logicalDensityDpi;public String name,uniqueId,ownerPackageName;}

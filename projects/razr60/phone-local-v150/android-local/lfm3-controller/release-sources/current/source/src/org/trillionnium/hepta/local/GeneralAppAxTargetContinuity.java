@@ -1,0 +1,112 @@
+package org.trillionnium.hepta.local;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** Pure comparison of two complete AX inventories. It returns a current local
+ * ID, never an input permit. Production supplies the retained live
+ * AccessibilityNodeInfo objects as identities, not labels, resource IDs,
+ * coordinates or serialized source IDs. The caller separately retains the
+ * original run, selected UID/task, live window proof and dispatch deadline. */
+final class GeneralAppAxTargetContinuity {
+    private GeneralAppAxTargetContinuity(){}
+
+    static final class Entry {
+        final String id,parent,path,state,ancestorState;
+        final int children;
+        final Object identity;
+        Entry(String id,String parent,String path,int children,Object identity,
+                String state,String ancestorState){
+            this.id=id;this.parent=parent;this.path=path;this.children=children;
+            this.identity=identity;this.state=state;this.ancestorState=ancestorState;
+        }
+    }
+
+    static final class Changed extends Exception {
+        Changed(String code){super(code);}
+    }
+    private static void require(boolean condition,String code)throws Changed{
+        if(!condition)throw new Changed("GENERAL_APP_AX_CONTINUITY_"+code);
+    }
+
+    /** Generated IDs and child-index paths may change when an unrelated
+     * sibling is inserted. The actual target identity, its full subtree,
+     * bounds/content/actions and ordered ancestor identities must not change.
+     * Only an ancestor's child count may differ; all its other state remains
+     * exact. A same-looking replacement or an ambiguous identity is refused. */
+    static String currentTarget(Collection<Entry> before,Collection<Entry> current,
+            String originalId)throws Changed{
+        Inventory old=Inventory.checked(before),now=Inventory.checked(current);
+        Entry selected=old.ids.get(originalId);
+        require(selected!=null,"SOURCE_TARGET_MISSING");
+        Entry live=now.identities.get(selected.identity);
+        require(live!=null,"TARGET_REPLACED_OR_MISSING");
+
+        Entry a=old.parent(selected),b=now.parent(live);
+        while(a!=null||b!=null){
+            require(a!=null&&b!=null,"ANCESTOR_DEPTH_CHANGED");
+            require(a.identity.equals(b.identity),"ANCESTOR_IDENTITY_CHANGED");
+            require(a.ancestorState.equals(b.ancestorState),"ANCESTOR_STATE_CHANGED");
+            a=old.parent(a);b=now.parent(b);
+        }
+
+        int beforeCount=0,currentCount=0;
+        for(Entry entry:old.ids.values())if(within(selected,entry)){
+            beforeCount++;
+            String relative=entry.path.substring(selected.path.length());
+            Entry counterpart=now.paths.get(live.path+relative);
+            require(counterpart!=null&&entry.identity.equals(counterpart.identity),
+                    "TARGET_SUBTREE_IDENTITY_CHANGED");
+            require(entry.state.equals(counterpart.state),"TARGET_STATE_CHANGED");
+        }
+        for(Entry entry:now.ids.values())if(within(live,entry))currentCount++;
+        require(beforeCount==currentCount,"TARGET_SUBTREE_SIZE_CHANGED");
+        return live.id;
+    }
+
+    private static boolean within(Entry root,Entry entry){
+        return entry.path.equals(root.path)||entry.path.startsWith(root.path+"/");
+    }
+
+    private static final class Inventory {
+        final Map<String,Entry> ids=new LinkedHashMap<>(),paths=new HashMap<>();
+        final Map<Object,Entry> identities=new HashMap<>();
+        Entry parent(Entry entry){return entry.parent.isEmpty()?null:ids.get(entry.parent);}
+
+        static Inventory checked(Collection<Entry> entries)throws Changed{
+            require(entries!=null&&!entries.isEmpty()&&entries.size()<=512,"INVENTORY_BOUND");
+            Inventory value=new Inventory();
+            for(Entry entry:entries){
+                require(entry!=null&&entry.id!=null&&!entry.id.isEmpty()&&entry.parent!=null
+                        &&entry.path!=null&&!entry.path.isEmpty()&&entry.identity!=null
+                        &&entry.state!=null&&!entry.state.isEmpty()&&entry.ancestorState!=null
+                        &&!entry.ancestorState.isEmpty()&&entry.children>=0&&entry.children<=512,
+                        "INVENTORY_INCOMPLETE");
+                require(value.ids.put(entry.id,entry)==null,"DUPLICATE_ID");
+                require(value.paths.put(entry.path,entry)==null,"DUPLICATE_PATH");
+                require(value.identities.put(entry.identity,entry)==null,"AMBIGUOUS_IDENTITY");
+            }
+            Map<String,Integer> counts=new HashMap<>();int roots=0;
+            for(Entry entry:entries){
+                if(entry.parent.isEmpty()){
+                    roots++;require("0".equals(entry.path),"ROOT_PATH");
+                }else{
+                    Entry parent=value.ids.get(entry.parent);
+                    require(parent!=null&&entry.path.startsWith(parent.path+"/"),"PARENT_CHAIN");
+                    String index=entry.path.substring(parent.path.length()+1);
+                    require(index.matches("0|[1-9][0-9]{0,2}"),"CHILD_PATH");
+                    require(Integer.parseInt(index)<parent.children,"CHILD_INDEX");
+                    Integer count=counts.get(parent.id);counts.put(parent.id,count==null?1:count+1);
+                }
+            }
+            require(roots==1,"ROOT_COUNT");
+            for(Entry entry:entries){
+                Integer count=counts.get(entry.id);
+                require(entry.children==(count==null?0:count),"INCOMPLETE_SUBTREE");
+            }
+            return value;
+        }
+    }
+}

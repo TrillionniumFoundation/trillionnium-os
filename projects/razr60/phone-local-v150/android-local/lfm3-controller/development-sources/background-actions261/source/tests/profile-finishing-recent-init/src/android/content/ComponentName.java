@@ -1,1 +1,0 @@
-package android.content;public class ComponentName {private final String p,c;public ComponentName(String p,String c){this.p=p;this.c=c;}public String flattenToString(){return p+"/"+c;}public String flattenToShortString(){return flattenToString();}public String getPackageName(){return p;}public String getClassName(){return c;}}

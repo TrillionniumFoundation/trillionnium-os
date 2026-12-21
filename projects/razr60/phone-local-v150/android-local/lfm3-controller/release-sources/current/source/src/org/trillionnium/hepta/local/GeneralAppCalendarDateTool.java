@@ -1,0 +1,403 @@
+package org.trillionnium.hepta.local;
+
+import android.os.SystemClock;
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.trillionnium.hepta.background.GeneralAppContract;
+
+/** Bounded local date subtool called by the ordinary Run only after its
+ * actual search_flights proposal and a fresh complete correct-route FORM.
+ * It consumes two original history/input slots, then returns to normal query
+ * and result verification. No city setter, month scroll or second worker. */
+final class GeneralAppCalendarDateTool {
+    private GeneralAppCalendarDateTool() {}
+    static final long CTRIP_VERSION=1779;
+    static final String CTRIP_APK="666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa";
+
+    static JSONObject execute(GeneralAppSession.Run run,LocalInference.CurrentTask original,
+            LiteRtInferenceAdapter.SearchRequest request,LiteRtInferenceAdapter.SearchProposal proposal,
+            GeneralAppObservation originalForm,int firstStep)throws Exception {
+        need(run!=null&&run.searchOrigin!=null&&run.searchOrigin.originalTask==original,"ORIGINAL_LITERT_ORIGIN_REQUIRED");
+        run.searchOrigin.requireLiteRt(request,proposal);
+        return execute(run,run.searchOrigin,originalForm,firstStep);
+    }
+    static JSONObject execute(GeneralAppSession.Run run,GeneralAppSearchOrigin origin,
+            GeneralAppObservation originalForm,int firstStep)throws Exception {
+        GeneralAppCalendarReadGrant grant=GeneralAppCalendarReadGrant.begin(run,origin,originalForm,firstStep);
+        JSONObject terminal=null;Exception failure=null;
+        try {
+            write(grant,"plan",new JSONObject().put("schema","hepta.general-calendar-tool-plan.v1")
+                    .put("grant",grant.evidence()).put("original_model_output",grant.origin.rawText)
+                    .put("model_decisions",1).put("model_coordinates_used",false).put("maximum_input_attempts",2)
+                    .put("model_observed_image",false).put("external_model_used",false)
+                    .put("ordinary_session_loop_integration_enabled",true));
+            openCalendar(grant,originalForm);
+            pause(grant,200);
+            GeneralAppCalendarGeometry.Reading reading;
+            try(GeneralAppObservation calendar=GeneralAppObservation.captureCalendarTool(grant,grant.deadline,false)){
+                grant.requireCalendar(calendar);
+                GeneralAppVisualCapture full=calendar.captureCalendarImage(grant,grant.deadline);
+                long ocrDeadline=Math.min(grant.deadline,SystemClock.elapsedRealtime()+10000);
+                GeneralAppVisualSemantics semantics=GeneralAppVisualSemantics.read(calendar,full,ocrDeadline);
+                grant.requireOwnerThread();calendar.requireCalendarCurrent(grant,grant.deadline,true);
+                reading=GeneralAppCalendarGeometry.inspect(calendar.evidence.getJSONArray("nodes"),calendar.graph.window.id,
+                        full.frame.width,full.frame.height,grant.date,semantics.evidence.getJSONArray("boxes"));
+                write(grant,"reading",new JSONObject().put("grant",grant.evidence()).put("source",calendar.evidence)
+                        .put("visual",full.evidence).put("ocr",semantics.evidence).put("reading",reading.evidence())
+                        .put("input_authority_granted",false).put("historical_fixture_used",false));
+                Child select=new Child(grant,calendar,null,null,full,semantics,reading);
+                ActionDecision selected=ActionDecision.calendarWorkflowPoint(select,calendar.id,full.frame.imageSha256,reading.x,reading.y);
+                dispatch(select,selected,grant.firstStep+1);
+            }
+            pause(grant,200);
+            try(GeneralAppObservation after=GeneralAppObservation.captureCalendarTool(grant,grant.deadline,false)){
+                terminal=run.flight.acceptCalendarSelection(grant,after,reading);
+            }
+            return terminal;
+        } catch(Exception error){failure=error;throw error;}
+        finally {
+            try {
+                if(terminal==null)terminal=new JSONObject().put("schema","hepta.general-calendar-date-readback.v1")
+                        .put("grant",grant.evidence()).put("date_selected_and_read_back",false)
+                        .put("query_submitted",false).put("flight_search_completed",false).put("business_goal_verified",false)
+                        .put("error",failure==null?"UNKNOWN_TERMINAL":HeptaAccessibilityService.message(failure))
+                        .put("input_attempts",run.actions-grant.initialActions).put("automatic_retry",false).put("model_observed_image",false);
+                write(grant,"terminal",terminal);
+            } catch(Exception auditFailure){if(failure!=null)failure.addSuppressed(auditFailure);else throw auditFailure;}
+            finally {grant.retire();}
+        }
+    }
+    /** One fresh local plan is permitted only after the exact pre-claim frame gate.
+     * The retained model origin/grant and every original deadline stay fixed.
+     * No catch surrounds the replacement dispatch: a second stale terminates. */
+    private static void openCalendar(GeneralAppCalendarReadGrant grant,GeneralAppObservation originalForm)throws Exception {
+        try {dispatchOpen(grant,originalForm);}
+        catch(UnclaimedOpeningFrameChanged changed){
+            grant.requireUnclaimedOpening(changed.child);
+            try(GeneralAppObservation current=GeneralAppObservation.captureCalendarTool(grant,changed.preparationDeadline,false)){
+                grant.replanUnclaimedOpening(changed,current);
+                write(grant,"replan",grant.openingReplanEvidence());
+                dispatchOpen(grant,current);
+            }
+        }
+    }
+    private static void dispatchOpen(GeneralAppCalendarReadGrant grant,GeneralAppObservation form)throws Exception {
+        CtripFlightFields.Form planned=grant.openingForm(form);
+        String node=planned.date.id;
+        GeneralAppObservation.Node dateNode=form.graph.nodes.get(node);
+        need(dateNode!=null&&literalDateControl(dateNode.json(),planned.date.text),"ACTUAL_LITERAL_DATE_CONTROL");
+        String label=ObservedTargetLabels.project(dateNode.semantic(form.graph.nodes));
+        Child open=new Child(grant,form,node,label,null,null,null);
+        ActionDecision action=ActionDecision.calendarWorkflowNode(open,form.id,node,label);
+        dispatch(open,action,grant.firstStep);
+    }
+    /** Closed live witness. Only Child.changedBeforeClaim can create this after
+     * Observation's full-frame comparison and before UUID, claim or input. */
+    static final class UnclaimedOpeningFrameChanged extends java.io.IOException {
+        final Child child;
+        final long preparationStarted,preparationDeadline,failedAt;
+        final String rejectedObservation,rejectedGraph,rejectedWindowSet;
+        private boolean consumed;
+        private UnclaimedOpeningFrameChanged(Child child,GeneralAppObservation rejected,long began,long deadline,long now){
+            super("GENERAL_APP_FRAME_CHANGED_BEFORE_ACTION");this.child=child;
+            preparationStarted=began;preparationDeadline=deadline;failedAt=now;
+            rejectedObservation=rejected.id;rejectedGraph=rejected.graph.sha256;rejectedWindowSet=rejected.graph.window.set.sha256;
+        }
+        synchronized JSONObject consume(GeneralAppCalendarReadGrant grant,GeneralAppObservation current)throws Exception {
+            need(!consumed&&grant==child.grant&&child.preclaimStale==this&&child.finished&&!child.point,
+                    "ONE_ORIGINAL_UNCLAIMED_OPENING_WITNESS");
+            grant.requireUnclaimedOpening(child);
+            need(current!=child.view&&!current.id.equals(child.view.id)&&!current.id.equals(rejectedObservation)
+                    &&current.started>=failedAt&&current.completed<preparationDeadline
+                    &&SystemClock.elapsedRealtime()<preparationDeadline,"FRESH_REPLAN_WITHIN_ORIGINAL_PREPARATION");
+            JSONObject record=new JSONObject().put("schema","hepta.general-calendar-preinput-replan.v1")
+                    .put("grant_id",grant.id).put("task_id",grant.taskId).put("generation",grant.generation)
+                    .put("owner_sha256",grant.ownerSha).put("parent_model_run_id",grant.modelRun)
+                    .put("source_observation_id",child.view.id).put("source_graph_sha256",child.view.graph.sha256)
+                    .put("source_window_set_sha256",child.view.graph.window.set.sha256)
+                    .put("rejected_fresh_observation_id",rejectedObservation).put("rejected_graph_sha256",rejectedGraph)
+                    .put("rejected_window_set_sha256",rejectedWindowSet)
+                    .put("replanned_observation_id",current.id).put("replanned_graph_sha256",current.graph.sha256)
+                    .put("replanned_window_set_sha256",current.graph.window.set.sha256)
+                    .put("original_preparation_started_elapsed_ms",preparationStarted)
+                    .put("original_preparation_deadline_elapsed_ms",preparationDeadline).put("rejected_elapsed_ms",failedAt)
+                    .put("replanned_started_elapsed_ms",current.started).put("replanned_finished_elapsed_ms",current.completed)
+                    .put("original_action_attempts",grant.initialActions).put("action_attempts_at_replan",grant.run.actions)
+                    .put("error",getMessage()).put("open_attempt_id",JSONObject.NULL).put("date_attempt_id",JSONObject.NULL)
+                    .put("dispatch_claim_issued",false).put("input_attempted",false).put("input_replayed",false)
+                    .put("old_child_retired",true).put("read_only_reobservation_count",1)
+                    .put("original_deadlines_extended",false).put("serialized_record_grants_authority",false);
+            consumed=true;return record;
+        }
+    }
+    private static void dispatch(Child child,ActionDecision action,int ordinal)throws Exception {
+        child.bindAction(action);child.enterService(child.grant.taskId,child.grant.authorizationSha,
+                child.grant.modelRun,child.view.id);
+        JSONObject receipt=child.view.dispatch(action,child.grant.modelRun);
+        child.requireObservation(child.view,action,child.grant.modelRun);
+        // History validates the real returned action before any business progress.
+        recordAccepted(child.grant.run.actionHistory,child.grant.run.flight,ordinal,child.view.evidence,
+                action,child.grant.modelRun,receipt);
+        child.grant.returned(child,child.point,receipt);child.finished=true;
+    }
+    static void recordAccepted(GeneralAppActionHistory history,GeneralAppFlightResult.Progress progress,int ordinal,
+            JSONObject source,ActionDecision action,String modelRun,JSONObject actualReturn)throws Exception {
+        history.record(ordinal,source,action,modelRun,actualReturn);
+        progress.accepted(source,actualReturn);
+    }
+    private static void pause(GeneralAppCalendarReadGrant grant,long millis)throws Exception {
+        grant.requireOwnerThread();need(SystemClock.elapsedRealtime()+millis<grant.deadline,"ORIGINAL_TOOL_DEADLINE");
+        Thread.sleep(millis);grant.requireOwnerThread();
+    }
+    private static void write(GeneralAppCalendarReadGrant grant,String part,JSONObject object)throws Exception {
+        MobiMindPrivateFiles.writeNew(new File(grant.resource.directory,"calendar-tool-"+grant.id+"-"+part+".json"),
+                object.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** Closed concrete origin. Only this class, with an actual retained Run,
+     * can construct a child. There is no parser or public capability constructor. */
+    static final class Child implements ActionDecision.ToolChildOrigin {
+        final GeneralAppCalendarReadGrant grant;
+        final GeneralAppObservation view;
+        final boolean point;
+        final GeneralAppVisualCapture source;
+        final GeneralAppVisualSemantics semantics;
+        final GeneralAppCalendarGeometry.Reading reading;
+        private final String node,label,boxesSha;
+        private final GeneralAppCalendarOpenForm originalOpenForm;
+        private ActionDecision action;
+        private boolean entered,finished;
+        private UnclaimedOpeningFrameChanged preclaimStale;
+        private Child(GeneralAppCalendarReadGrant grant,GeneralAppObservation view,String node,String label,
+                GeneralAppVisualCapture source,GeneralAppVisualSemantics semantics,GeneralAppCalendarGeometry.Reading reading)throws Exception {
+            this.grant=grant;this.view=view;this.node=node;this.label=label;this.source=source;this.semantics=semantics;this.reading=reading;
+            point=source!=null;grant.requireOwnerThread();grant.requireObservation(view);
+            if(point){
+                need(node==null&&label==null&&semantics!=null&&reading!=null&&semantics.source==source
+                        &&source==view.calendarImage(grant)&&view.id.equals(source.frame.observationId)
+                        &&grant.date.equals(reading.date),"POINT_SOURCE_BINDING");
+                grant.requireCalendar(view);source.requireStoredImage();
+                GeneralAppCalendarGeometry.Reading actual=GeneralAppCalendarGeometry.inspect(view.evidence.getJSONArray("nodes"),
+                        view.graph.window.id,source.frame.width,source.frame.height,grant.date,boxes(semantics));
+                need(actual.sha256.equals(reading.sha256),"ORIGINAL_FULL_OCR_READING_BINDING");
+                boxesSha=hash(boxes(semantics).toString());originalOpenForm=null;
+            } else {
+                need(node!=null&&label!=null&&semantics==null&&reading==null&&grant.openingForm(view).date.id.equals(node),
+                        "OPEN_DATE_SOURCE_BINDING");
+                originalOpenForm=GeneralAppCalendarOpenForm.inspect(view.graph.json(),view.graph.window.id,node);
+                requireOpenTarget(view,view.graph.nodes.get(node));boxesSha=null;
+            }
+        }
+        private void bindAction(ActionDecision action){
+            need(this.action==null&&action!=null&&action.toolChildOrigin==this&&"click".equals(action.action)
+                    &&view.id.equals(action.observationId)&&CtripFlightFields.PACKAGE.equals(action.packageName)
+                    &&(point? action.calendarPoint()&&action.nodeId==null&&action.nodeLabel==null
+                        &&source.frame.imageSha256.equals(action.imageSha256)&&reading.x==action.x&&reading.y==action.y
+                        : !action.visualPoint()&&node.equals(action.nodeId)&&label.equals(action.nodeLabel)),"EXACT_CHILD_ACTION");
+            this.action=action;
+        }
+        public synchronized void enterService(String task,String authorizationSha,String modelRun,String observation){
+            try {
+                need(!entered&&!finished&&action!=null&&grant.taskId.equals(task)&&grant.authorizationSha.equals(authorizationSha)
+                        &&grant.modelRun.equals(modelRun)&&view.id.equals(observation),"CHILD_ENTRY_IDENTITY_OR_REPLAY");
+                grant.enterChild(this,point);entered=true;requireObservation(view,action,modelRun);
+            }catch(Exception error){throw new IllegalStateException("GENERAL_CALENDAR_CHILD_ENTRY_REFUSED",error);}
+        }
+        public synchronized void requireDispatch(String task,String authorizationSha,String modelRun,ActionDecision actual){
+            try {
+                need(entered&&!finished&&actual==action&&actual.toolChildOrigin==this&&grant.taskId.equals(task)
+                        &&grant.authorizationSha.equals(authorizationSha)&&grant.modelRun.equals(modelRun),"EXACT_ACTIVE_CHILD");
+                grant.requireChild(this,point);grant.requireObservation(view);
+                if(point){
+                    grant.requireCalendar(view);need(source==view.calendarImage(grant)&&semantics.source==source
+                            &&boxesSha.equals(hash(boxes(semantics).toString()))&&grant.date.equals(reading.date),"UNCHANGED_LOCAL_READING");
+                    source.requireStoredImage();
+                }
+            }catch(Exception error){throw new IllegalStateException("GENERAL_CALENDAR_CHILD_DISPATCH_REFUSED",error);}
+        }
+        void requireObservation(GeneralAppObservation actual,ActionDecision selected,String modelRun){
+            need(actual==view&&actual.run==grant.run,"ORIGINAL_CHILD_OBSERVATION");
+            requireDispatch(grant.taskId,grant.authorizationSha,modelRun,selected);
+        }
+        long openingPreparationDeadline(long proposed)throws Exception {
+            need(!point,"OPENING_DEADLINE_DOMAIN");requireObservation(view,action,grant.modelRun);
+            return grant.openingPreparationDeadline(view,proposed);
+        }
+        UnclaimedOpeningFrameChanged changedBeforeClaim(GeneralAppObservation original,ActionDecision selected,
+                String modelRun,GeneralAppObservation rejected,long began,long deadline)throws Exception {
+            requireObservation(original,selected,modelRun);grant.requireUnclaimedOpening(this);
+            grant.requireObservation(rejected);
+            long now=SystemClock.elapsedRealtime();
+            need(!point&&!finished&&preclaimStale==null&&original==view&&rejected!=view
+                    &&!rejected.id.equals(view.id)&&began>=view.completed&&rejected.started>=began
+                    &&rejected.completed<=now&&now<deadline&&deadline<=grant.deadline
+                    &&!view.graph.window.same(rejected.graph.window),
+                    "EXACT_PRECLAIM_FRAME_REJECTION");
+            preclaimStale=new UnclaimedOpeningFrameChanged(this,rejected,began,deadline,now);
+            finished=true;return preclaimStale;
+        }
+        /** Re-observation never replaces the original window or any node in
+         * the complete form. Only the rejected whole-window-set snapshot may
+         * differ; the new Child still performs the original fresh/final AX gates. */
+        void requireReplannedOpen(GeneralAppObservation current)throws Exception {
+            grant.requireUnclaimedOpening(this);grant.requireObservation(current);
+            need(!point&&finished&&preclaimStale!=null&&view.graph.window.id==current.graph.window.id,
+                    "REPLAN_ORIGINAL_WINDOW_REQUIRED");
+            GeneralAppCalendarOpenForm next=GeneralAppCalendarOpenForm.inspect(current.graph.json(),current.graph.window.id,node);
+            originalOpenForm.requireSame(next);
+            requireLiteralDate(current.graph,current.graph.nodes.get(node),next.form);
+        }
+        /** Exact control for date setting already requested in the complete OWNER.
+         * Only the original correct-route form and its same literal date field
+         * receive this interpretation; the model offered-node set is unchanged. */
+        void requireOpenTarget(GeneralAppObservation actual,GeneralAppObservation.Node target)throws Exception {
+            need(!point&&actual!=null&&target!=null&&target==actual.graph.nodes.get(node),"ACTUAL_DATE_NODE_REQUIRED");
+            grant.requireObservation(actual);
+            GeneralAppCalendarOpenForm.requireObservationPair(view.evidence,actual.evidence);
+            need(view.graph.window.same(actual.graph.window)
+                    &&view.after.taskTokenId.equals(actual.after.taskTokenId)&&view.after.parentTaskId==actual.after.parentTaskId,
+                    "OPEN_DATE_WINDOW_OR_TASK_CHANGED");
+            GeneralAppCalendarOpenForm current=GeneralAppCalendarOpenForm.inspect(actual.graph.json(),actual.graph.window.id,node);
+            if(actual==view)originalOpenForm.requireSame(current);
+            else{
+                GeneralAppObservation.requireCalendarOpenContinuity(view.graph,actual.graph,originalOpenForm.rootId,node);
+                originalOpenForm.requireSameAfterLiveContinuity(current);
+            }
+            requireLiteralDate(actual.graph,target,current.form);
+        }
+        private void requireLiteralDate(GeneralAppObservation.Graph graph,GeneralAppObservation.Node target,CtripFlightFields.Form form)throws Exception{
+            need(target==graph.nodes.get(node)&&grant.initialForm.sameValues(form)
+                    &&literalDateControl(target.json(),form.date.text)
+                    &&label.equals(ObservedTargetLabels.project(target.semantic(graph.nodes))),"SAME_COMPLETE_FORM_DATE_ROLE");
+        }
+        JSONObject openPreparation(GeneralAppObservation fresh)throws Exception{
+            requireOpenTarget(fresh,fresh.graph.nodes.get(node));grant.requireChild(this,false);
+            return new JSONObject().put("schema","hepta.general-calendar-open-binding.v1").put("grant_id",grant.id)
+                    .put("source_observation_id",view.id).put("fresh_observation_id",fresh.id)
+                    .put("source_graph_sha256",view.graph.sha256).put("fresh_graph_sha256",fresh.graph.sha256)
+                    .put("complete_form",GeneralAppCalendarOpenForm.inspect(fresh.graph.json(),fresh.graph.window.id,node).evidence())
+                    .put("source_and_fresh_complete_form_equal",true).put("live_form_identity_and_subtree_verified",true)
+                    .put("complete_form_comparison","same_live_AX_subtree_and_path_bound_state")
+                    .put("ordinary_deny_preserved",true).put("atomic_compare_and_dispatch",false)
+                    .put("serialized_record_grants_authority",false);
+        }
+        JSONObject requireFinalOpen(GeneralAppObservation prepared,GeneralAppObservation.Graph current,GeneralAppObservation.Node target)throws Exception{
+            grant.requireChild(this,false);requireOpenTarget(prepared,prepared.graph.nodes.get(node));
+            GeneralAppObservation.requireCalendarOpenContinuity(prepared.graph,current,originalOpenForm.rootId,node);
+            GeneralAppCalendarOpenForm finalForm=GeneralAppCalendarOpenForm.inspect(current.json(),current.window.id,node);
+            originalOpenForm.requireSameAfterLiveContinuity(finalForm);requireLiteralDate(current,target,finalForm.form);
+            return finalForm.evidence();
+        }
+        GeneralAppActionPolicy.Verdict openPolicy(GeneralAppObservation actual,GeneralAppObservation.Node target,
+                GeneralAppActionPolicy.Verdict ordinary)throws Exception {
+            requireOpenTarget(actual,target);
+            return ordinary==GeneralAppActionPolicy.Verdict.DENY?ordinary:GeneralAppActionPolicy.Verdict.ALLOW;
+        }
+        GeneralAppActionPolicy.Verdict pointAxPolicy(GeneralAppObservation.Node target,
+                GeneralAppActionPolicy.Verdict ordinary)throws Exception {
+            need(point&&target==view.graph.nodes.get(target.id),"ACTUAL_CALENDAR_AX_RESTRICTION");
+            if(ordinary==GeneralAppActionPolicy.Verdict.DENY)return ordinary;
+            JSONObject row=reading.evidence().getJSONArray("actual_week_rows").getJSONObject(reading.slot/7);
+            // Every other ancestor/control retains the original verdict. Only
+            // this exact empty leaf row has separately established day semantics.
+            return plainWeekRow(target.json(),row)?GeneralAppActionPolicy.Verdict.ALLOW:ordinary;
+        }
+        public Map<String,Object> evidence(){
+            try {
+                JSONObject record=new JSONObject().put("schema","hepta.general-calendar-child.v1").put("grant",grant.evidence())
+                        .put("kind",point?"select_observed_date":"open_observed_calendar")
+                        .put("source_observation_id",view.id).put("source_graph_sha256",view.graph.sha256)
+                        .put("source_window_set_sha256",view.graph.window.set.sha256).put("requested_date",grant.date.toString())
+                        .put("ordinal",grant.firstStep+(point?1:0)).put("local_step",point?2:1).put("actor_kind","local_calendar_tool").put("model_issued",false)
+                        .put("local_role",point?"strict_ocr_date_in_same_plain_week_row":"literal_date_in_same_complete_form")
+                        .put("model_coordinates_used",false).put("input_authority_from_serialized_record",false);
+                if(point)record.put("reading",reading.evidence()).put("reading_sha256",reading.sha256)
+                        .put("image_sha256",source.frame.imageSha256).put("pixels_sha256",source.pixelsSha256).put("ocr_boxes_sha256",boxesSha);
+                Map<String,Object> result=new LinkedHashMap<>();
+                for(Iterator<String> it=record.keys();it.hasNext();){String key=it.next();result.put(key,record.get(key));}
+                return Collections.unmodifiableMap(result);
+            }catch(Exception error){throw new IllegalStateException("GENERAL_CALENDAR_CHILD_EVIDENCE",error);}
+        }
+    }
+    static void requireDispatch(GeneralAppObservation source,ActionDecision action,String modelRun){
+        need(action!=null&&action.toolChildOrigin instanceof Child,"CLOSED_CHILD_REQUIRED");
+        ((Child)action.toolChildOrigin).requireObservation(source,action,modelRun);
+    }
+    static void stampClaim(JSONObject receipt,GeneralAppObservation source,ActionDecision action,String modelRun)throws Exception {
+        requireDispatch(source,action,modelRun);Child child=(Child)action.toolChildOrigin;
+        child.grant.auditAttempt(child,child.point,receipt);
+        receipt.put("actor_kind","tool_workflow").put("model_issued",false).put("parent_model_run_id",modelRun)
+                .put("tool_workflow",new JSONObject(child.evidence())).put("model_receipt_sha256",child.grant.modelReceiptSha)
+                .put("model_observed_image",false);
+    }
+    /** Data-only readiness; begin() still requires the original live objects.
+     * Other pages remain with normal model navigation and ordinary policy. */
+    static boolean ready(GeneralAppSession.Run run,GeneralAppObservation current)throws Exception {
+        if(!supports(run)||run.calendarReadGrant!=null||run.searchOrigin==null
+                ||run.round!=null||current==null||current.run!=run)return false;
+        run.requireCurrent();current.requireCalendarSource();run.searchOrigin.requireCurrent();
+        JSONObject fields=run.searchOrigin.fields();
+        if(!"search_flights".equals(fields.getString("tool")))return false;
+        CtripFlightFields.Page page=CtripFlightFields.inspect(current.evidence.getJSONArray("nodes"),current.graph.window.id);
+        if(!CtripFlightFields.FORM.equals(page.phase)||!matchingForm(page.form,fields))return false;
+        return !(current.flightResult.optBoolean("full_form_date_proven")
+                &&fields.getString("departure_date").equals(current.flightResult.optString("proved_form_date")));
+    }
+    static boolean matchingForm(CtripFlightFields.Form form,JSONObject fields)throws Exception {
+        return form!=null&&"search_flights".equals(fields.getString("tool"))
+                &&fields.getString("from").equals(form.from.text)&&fields.getString("to").equals(form.to.text)
+                &&"one_way".equals(fields.getString("trip"))&&"economy".equals(fields.getString("cabin"))
+                &&fields.getInt("adults")==1&&"1成人".equals(form.adults.text)
+                &&"0儿童".equals(form.children.text)&&"0婴儿".equals(form.infants.text)
+                &&form.trip.selected&&form.economy.selected;
+    }
+    static boolean supports(GeneralAppSession.Run run){
+        if(run==null||run.resource==null||run.runtime==null||run.inference==null)return false;
+        org.trillionnium.hepta.background.ProfileInstallation target=run.resource.target();LocalRuntimeConfig config=run.runtime.configuration();
+        return CtripFlightFields.PACKAGE.equals(target.packageName)&&target.profile.userId==10
+                &&target.versionCode==CTRIP_VERSION&&CTRIP_APK.equals(target.apkHashes.get("base"))
+                // Eligibility is separate from the closed live callback origin required by ready/begin.
+                &&(config.litert021TextToolsConfiguration()||GeneralAppNativeSearchProposal.configured(config))
+                &&!run.inference.acceptsObservedImage()
+                &&GeneralAppFlightResult.Spec.parse(run.intent.owner).supported();
+    }
+    /** Pure narrow role predicates. These do not own a grant; production calls
+     * them only after the closed Child proves the complete authorized form or
+     * full original calendar/geometry/OCR source. They are not a deny-word filter. */
+    static boolean literalDateControl(JSONObject node,String expected)throws Exception {
+        return node!=null&&expected!=null&&expected.matches("[0-9]{1,2}月[0-9]{1,2}日(?:今天|明天|后天|周[一二三四五六日天])")
+                &&(CtripFlightFields.PREFIX+"tv_depart_date").equals(node.getString("resource"))
+                &&"android.widget.TextView".equals(node.getString("class"))&&expected.equals(node.getString("text"))
+                &&node.getString("description").isEmpty()&&node.getString("hint").isEmpty()
+                &&node.getBoolean("visible")&&node.getBoolean("enabled")&&node.getBoolean("clickable")
+                &&!node.getBoolean("editable")&&!node.getBoolean("password")&&!node.getBoolean("scrollable")
+                &&!node.getBoolean("checkable")&&!node.getBoolean("checked")&&node.getInt("children")==0
+                &&hasAction(node.getJSONArray("actions"),16);
+    }
+    static boolean plainWeekRow(JSONObject node,JSONObject actualRow)throws Exception {
+        if(node==null||actualRow==null||!node.getString("id").equals(actualRow.getString("node_id"))
+                ||!node.getString("path").equals(actualRow.getString("node_path"))
+                ||!"android.view.View".equals(node.getString("class"))||!node.getString("resource").isEmpty()
+                ||!node.getString("text").isEmpty()||!node.getString("description").isEmpty()||!node.getString("hint").isEmpty()
+                ||!node.getBoolean("visible")||!node.getBoolean("enabled")||node.getBoolean("editable")||node.getBoolean("password")
+                ||node.getBoolean("scrollable")||node.getBoolean("checkable")||node.getBoolean("checked")||node.getBoolean("selected")
+                ||node.getInt("children")!=0)return false;
+        JSONArray a=node.getJSONArray("bounds"),b=actualRow.getJSONArray("bounds");
+        if(a.length()!=4||b.length()!=4)return false;for(int i=0;i<4;i++)if(a.getInt(i)!=b.getInt(i))return false;
+        return true;
+    }
+    private static boolean hasAction(JSONArray actions,int id)throws Exception {
+        for(int i=0;i<actions.length();i++)if(actions.getInt(i)==id)return true;return false;
+    }
+    private static JSONArray boxes(GeneralAppVisualSemantics semantics)throws Exception {
+        JSONArray out=new JSONArray();for(GeneralAppVisualSemantics.Box box:semantics.boxes)out.put(box.json());return out;
+    }
+    private static String hash(String text){return GeneralAppContract.sha(text.getBytes(StandardCharsets.UTF_8));}
+    private static void need(boolean value,String why){if(!value)throw new IllegalStateException("GENERAL_CALENDAR_TOOL_"+why);}
+}

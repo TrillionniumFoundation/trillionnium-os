@@ -1,1 +1,0 @@
-package android.system;public class ErrnoException extends Exception {public final int errno;public ErrnoException(String why,int n){super(why+":"+n);errno=n;}}
