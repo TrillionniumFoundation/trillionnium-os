@@ -1058,6 +1058,18 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     static String generalAppSelectionText(String selectionMessage,String modeMessage,String previousResult){
         return selectionMessage+modeMessage+(previousResult==null?"":"\n\n上次通用任务结果\n"+previousResult);
     }
+    /** Fixed-footer presentation only; full task identity and original result stay in the general history. */
+    static String generalAppTaskStateText(String currentMessage){
+        if(currentMessage==null)return "";
+        if(!(currentMessage.startsWith("任务 · ")||currentMessage.startsWith("原任务清理 · ")
+                ||currentMessage.startsWith("原任务独立退出核验 · ")))return currentMessage;
+        int task=currentMessage.indexOf("\n任务 ");
+        if(task<0)return currentMessage;
+        int value=currentMessage.indexOf('\n',task+1);
+        if(value<0||value+1>=currentMessage.length()
+                ||!currentMessage.substring(task+4,value).matches("[0-9a-f]{32}"))return currentMessage;
+        return currentMessage.substring(value+1);
+    }
     /** These are settings-event records, not claims about the current task's inference. */
     static String modelSettingsPresentation(String settingsPresentation,boolean automaticPresentation,boolean generalPresentation){
         if((automaticPresentation||generalPresentation)&&(settingsPresentation.startsWith("已保存本地模型配置。下一次请求使用 ")
@@ -1124,7 +1136,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             backgroundMode.setEnabled(false);automaticTargetMode.setEnabled(false);pickAutomaticTargets.setEnabled(false);pickAutomaticInstance.setEnabled(false);
             pickBackgroundApps.setEnabled(false);pickProfileTarget.setEnabled(false);initialBackgroundApp.setEnabled(false);
             independentProfileDisplay.setEnabled(false);independentPersonalDisplay.setEnabled(false);
-            if(generalApp.running())taskState.setText(generalApp.message());
+            taskState.setText(generalAppTaskStateText(generalApp.message()));
         }
         refreshGeneralConfirmation();
     }
