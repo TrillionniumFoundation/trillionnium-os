@@ -1,0 +1,396 @@
+package org.trillionnium.hepta.local;
+
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.trillionnium.hepta.background.GeneralAppContract;
+
+/** At most three search inputs and one explicitly scoped initial Back. Pure
+ * state machine: no Android input, process, network, file or model APIs. */
+final class ProductSearchWorkflow {
+    static final String SCHEMA="hepta.product-search-workflow.v1";
+    static final String PLAN_SCHEMA="hepta.product-search-plan.v1";
+    static final String CHILD_SCHEMA="hepta.product-search-child.v1";
+    static final String PACKAGE="com.xiaomi.shop";
+    static final long MAX_WORKFLOW_MS=120000,MAX_FRAME_AGE_MS=5000,TRANSITION_MS=10000;
+    static final int INPUTS=3,MAX_INITIAL_BACK_INPUTS=1,MAX_INPUTS_WITH_INITIAL_BACK=INPUTS+MAX_INITIAL_BACK_INPUTS,MAX_RAW_BYTES=16384,MAX_CAPTURES=12;
+    static final class Plan {
+        final String raw,query,sha;
+        private Plan(String raw,String query){this.raw=raw;this.query=query;sha=hash(raw);}
+        static Plan parse(String raw){
+            need(raw!=null&&bytes(raw)<=MAX_RAW_BYTES,"PLAN_SIZE");
+            Map<String,String> fields=new FlatStrings(raw).read();
+            need(fields.size()==2&&"search_products".equals(fields.get("tool"))&&fields.containsKey("query"),"PLAN_FIELDS");
+            String query=fields.get("query");text(query);
+            need(query.codePointCount(0,query.length())<=32&&GeneralAppTextContract.permitsTypeText(query),"PLAN_QUERY_BOUND");
+            return new Plan(raw,query);
+        }
+        void requireOwner(String owner){
+            NativeAppGoal goal=GeneralAppProductResult.recognize(owner,PACKAGE);
+            need(goal!=null&&GeneralAppProductResult.READ_ONLY_RECOGNITION.equals(goal.recognition)
+                    &&owner.substring(goal.modelStartUtf16,goal.modelEndUtf16).equals(query),
+                    "COMPLETE_READ_ONLY_OWNER_AND_LITERAL_QUERY_REQUIRED");
+            try{GeneralAppSearchProposal.Spec spec=GeneralAppSearchProposal.Spec.parse(owner,PACKAGE);
+                need(spec!=null&&spec.parseProposal(raw).getString("query").equals(query),"PLAN_DIFFERS_FROM_OWNER");
+            }catch(Exception invalid){throw new IllegalStateException("PRODUCT_SEARCH_WORKFLOW_PLAN_DIFFERS_FROM_OWNER",invalid);}
+        }
+        JSONObject evidence()throws Exception{
+            return new JSONObject().put("schema",PLAN_SCHEMA).put("tool","search_products")
+                    .put("raw_proposal_sha256",sha).put("query",query).put("query_sha256",hash(query))
+                    .put("query_utf8_bytes",bytes(query)).put("model_values_grant_authority",false);
+        }
+    }
+
+    /** Live object identity is authority; these strings only describe its subject. */
+    static final class Binding {
+        final Object authority;
+        final String task,owner,ownerSha,generation,targetSha,authorizationSha,runtimeGeneration,runtimeConfigSha;
+        final String modelRun,modelReceiptSha,requestObservation;
+        final int ownerUid,targetUid,displayId,parentActionBudget,maximumInputs;
+        final long workDeadline;
+        Binding(Object authority,String task,String owner,String generation,String targetSha,String authorizationSha,
+                String runtimeGeneration,String runtimeConfigSha,String modelRun,String modelReceiptSha,String requestObservation,
+                int ownerUid,int targetUid,int displayId,long workDeadline){
+            this(authority,task,owner,generation,targetSha,authorizationSha,runtimeGeneration,runtimeConfigSha,
+                    modelRun,modelReceiptSha,requestObservation,ownerUid,targetUid,displayId,workDeadline,INPUTS);
+        }
+        Binding(Object authority,String task,String owner,String generation,String targetSha,String authorizationSha,
+                String runtimeGeneration,String runtimeConfigSha,String modelRun,String modelReceiptSha,String requestObservation,
+                int ownerUid,int targetUid,int displayId,long workDeadline,int parentActionBudget){
+            need(parentActionBudget>=INPUTS,"PARENT_INPUT_BUDGET");
+            this.parentActionBudget=parentActionBudget;maximumInputs=Math.min(MAX_INPUTS_WITH_INITIAL_BACK,parentActionBudget);
+            need(authority!=null&&id(task)&&id(runtimeGeneration)&&id(modelRun)&&id(requestObservation)
+                    &&generation!=null&&generation.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")&&digest(targetSha)&&digest(modelReceiptSha)
+                    &&digest(authorizationSha)&&digest(runtimeConfigSha)&&owner!=null
+                    &&ownerUid>=10000&&ownerUid<90000&&targetUid/100000==10
+                    &&targetUid%100000>=10000&&targetUid%100000<90000&&displayId>1&&workDeadline>0,"BINDING");
+            this.authority=authority;this.task=task;this.owner=owner;ownerSha=hash(owner);this.generation=generation;
+            this.targetSha=targetSha;this.authorizationSha=authorizationSha;this.runtimeGeneration=runtimeGeneration;
+            this.runtimeConfigSha=runtimeConfigSha;this.modelRun=modelRun;this.modelReceiptSha=modelReceiptSha;this.requestObservation=requestObservation;
+            this.ownerUid=ownerUid;this.targetUid=targetUid;this.displayId=displayId;this.workDeadline=workDeadline;
+        }
+        JSONObject evidence()throws Exception{
+            return new JSONObject().put("task_id",task).put("owner_sha256",ownerSha).put("generation",generation)
+                    .put("target_sha256",targetSha).put("authorization_sha256",authorizationSha)
+                    .put("runtime_generation",runtimeGeneration).put("runtime_config_sha256",runtimeConfigSha)
+                    .put("parent_model_run_id",modelRun).put("model_receipt_sha256",modelReceiptSha).put("request_observation_id",requestObservation)
+                    .put("owner_uid",ownerUid).put("target_user",10).put("target_uid",targetUid)
+                    .put("target_package",PACKAGE).put("display_id",displayId).put("original_work_deadline",workDeadline)
+                    .put("parent_action_budget",parentActionBudget).put("maximum_input_budget",maximumInputs)
+                    .put("maximum_search_inputs",INPUTS).put("maximum_initial_scoped_back_inputs",MAX_INITIAL_BACK_INPUTS)
+                    .put("serialized_binding_grants_authority",false);
+        }
+    }
+
+
+    enum Role {OPEN_SEARCH,QUERY_FIELD,NORMAL_SEARCH,INITIAL_SCOPED_BACK}
+    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE}
+    static final class Choice {
+        final Role role;final String node,label;
+        Choice(Role role,String node,String label){
+            need(role!=null,"CHOICE");
+            if(role==Role.INITIAL_SCOPED_BACK)need(node==null&&label==null,"INITIAL_BACK_HAS_NO_AX_NODE");
+            else{
+                need(node!=null&&node.matches("n[0-9]{1,5}")&&label!=null&&!label.isEmpty(),"CHOICE");
+                ObservedTargetLabels.requireProjectedLabel(label);
+            }
+            this.role=role;this.node=node;this.label=label;
+        }
+    }
+    static abstract class Frame implements AutoCloseable {
+        final Binding binding;final String id,graphSha,windowSetSha,query;
+        final int windowId,androidTaskId;final long started,completed;
+        final Phase phase;final boolean independentVerified,queryVerified;
+        final List<Choice> choices;
+        Frame(Binding binding,String id,String graphSha,String windowSetSha,int windowId,int androidTaskId,
+                long started,long completed,Phase phase,String query,boolean verified,boolean queryVerified,List<Choice> choices){
+            need(binding!=null&&id(id)&&digest(graphSha)&&digest(windowSetSha)&&windowId>=0&&androidTaskId>0
+                    &&started>=0&&completed>=started&&phase!=null&&query!=null&&choices!=null,"FRAME_FIELDS");
+            this.binding=binding;this.id=id;this.graphSha=graphSha;this.windowSetSha=windowSetSha;
+            this.windowId=windowId;this.androidTaskId=androidTaskId;this.started=started;this.completed=completed;
+            this.phase=phase;this.query=query;independentVerified=verified;this.queryVerified=queryVerified;
+            this.choices=Collections.unmodifiableList(new ArrayList<Choice>(choices));
+        }
+        Choice one(Role role){
+            Choice only=null;int count=0;for(Choice choice:choices)if(choice.role==role){only=choice;count++;}
+            need(count==1,"ROLE_MISSING_OR_AMBIGUOUS_"+role);return only;
+        }
+        JSONObject evidence()throws Exception{
+            return new JSONObject().put("observation_id",id).put("graph_sha256",graphSha)
+                    .put("window_set_sha256",windowSetSha).put("window_id",windowId).put("task_id_android",androidTaskId)
+                    .put("started_elapsed_ms",started).put("completed_elapsed_ms",completed)
+                    .put("phase",phase.name()).put("query_sha256",hash(query))
+                    .put("independently_verified",independentVerified).put("this_task_submitted_query_verified",queryVerified);
+        }
+        public abstract void close()throws Exception;
+    }
+    interface IO {
+        long now();
+        void requireCurrent(Binding original)throws Exception;
+        Frame capture(Binding original,long originalReadDeadline)throws Exception;
+        void pause(long millis)throws Exception;
+        void publishClaim(Step original,Frame source)throws Exception;
+        Returned dispatch(Step original,Frame source)throws Exception;
+        void publishTerminal(JSONObject result)throws Exception;
+    }
+    static final class Returned {
+        final Step step;final JSONObject receipt;
+        Returned(Step step,JSONObject receipt){need(step!=null&&receipt!=null,"RETURN_REQUIRED");this.step=step;this.receipt=receipt;}
+    }
+    static final class Step {
+        private final ProductSearchWorkflow workflow;
+        final String id=UUID.randomUUID().toString().replace("-","");
+        final int ordinal;final Frame source;final String action,node,label,value,role;
+        private boolean entered,returned;
+        private Step(ProductSearchWorkflow owner,Frame source,String action,Choice choice,String value,String role){
+            workflow=owner;ordinal=owner.accepted+1;this.source=source;this.action=action;
+            node=choice.node;label=choice.label;this.value=value;this.role=role;
+        }
+        Binding binding(){return workflow.binding;}
+        boolean initialBack(){return workflow.initialBack&&ordinal==1&&"initial_scoped_back".equals(role)&&"back".equals(action);}
+        synchronized void enter(Frame actual)throws Exception{
+            need(!entered&&!returned&&source==actual,"CHILD_REPLAY_OR_FOREIGN_FRAME");requireCurrent();entered=true;
+        }
+        void requireCurrent()throws Exception{workflow.requireStep(this);}
+        synchronized void requireEntered()throws Exception{requireCurrent();need(entered&&!returned,"CHILD_NOT_IN_FLIGHT");}
+        JSONObject evidence()throws Exception{
+            return new JSONObject().put("schema",CHILD_SCHEMA).put("workflow_id",workflow.id).put("child_id",id)
+                    .put("child_index",ordinal).put("actor_kind","tool_workflow").put("model_issued",false)
+                    .put("parent_model_run_id",binding().modelRun).put("proposal_sha256",workflow.plan.sha)
+                    .put("source_observation_id",source.id).put("semantic_role",role).put("action",action)
+                    .put("node_id",node==null?JSONObject.NULL:node).put("value_sha256",value==null?JSONObject.NULL:hash(value))
+                    .put("original_workflow_deadline",workflow.deadline).put("replay_allowed",false)
+                    .put("serialized_record_grants_authority",false);
+        }
+    }
+    static final class Failure extends Exception {
+        final JSONObject result;
+        Failure(String code,Exception cause,JSONObject result){super(code,cause);this.result=result;}
+    }
+    final String id=UUID.randomUUID().toString().replace("-","");
+    final Binding binding;final Plan plan;final long began,deadline;
+    private final Thread thread=Thread.currentThread();
+    private final Set<String> observations=new HashSet<>();
+    private final JSONArray children=new JSONArray(),reads=new JSONArray();
+    private boolean used,retired,initialBack;private Step active;private IO io;
+    private int dispatched,accepted,captures;private long lastObserved;
+    ProductSearchWorkflow(Binding binding,Plan plan,long now){
+        need(binding!=null&&plan!=null&&now>=0&&now<binding.workDeadline&&now<=Long.MAX_VALUE-MAX_WORKFLOW_MS,"WORKFLOW_BUDGET");
+        plan.requireOwner(binding.owner);this.binding=binding;this.plan=plan;began=now;lastObserved=now;
+        deadline=Math.min(binding.workDeadline,now+MAX_WORKFLOW_MS);
+    }
+    JSONObject execute(IO runtime)throws Failure{
+        synchronized(this){need(!used&&!retired&&runtime!=null&&Thread.currentThread()==thread,"WORKFLOW_REPLAY_OR_THREAD");used=true;io=runtime;}
+        try{
+            requireCurrent();boolean enteredHome;
+            Frame initial=capture();
+            try{
+                if(initial.phase==Phase.UNAVAILABLE){
+                    need(!initialBack&&accepted==0&&dispatched==0&&active==null
+                            &&binding.maximumInputs>=MAX_INPUTS_WITH_INITIAL_BACK,"INITIAL_BACK_BUDGET_OR_REPLAY");
+                    Choice back=initial.one(Role.INITIAL_SCOPED_BACK);
+                    initialBack=true;
+                    dispatch(initial,"back",back,null,"initial_scoped_back");
+                    initial.close();initial=null;
+                    // Only one accepted Back. The next complete capture must
+                    // independently offer HOME or EDITOR; no further navigation.
+                    initial=capture();
+                    need(initial.phase==Phase.HOME||initial.phase==Phase.EDITOR,"AFTER_INITIAL_BACK_HOME_OR_EDITOR_REQUIRED");
+                }
+                enteredHome=initial.phase==Phase.HOME;
+                need(enteredHome||initial.phase==Phase.EDITOR,"INITIAL_HOME_OR_EDITOR_REQUIRED");
+                if(enteredHome)dispatch(initial,"click",initial.one(Role.OPEN_SEARCH),null,"open_search");
+                else dispatch(initial,"type",initial.one(Role.QUERY_FIELD),plan.query,"query_field");
+            }finally{if(initial!=null)initial.close();}
+            if(enteredHome)try(Frame editor=await(Phase.EDITOR,false)){
+                dispatch(editor,"type",editor.one(Role.QUERY_FIELD),plan.query,"query_field");
+            }
+            try(Frame readback=await(Phase.EDITOR,true)){
+                need(plan.query.equals(readback.query),"EXACT_TYPED_QUERY_READBACK_REQUIRED");
+                dispatch(readback,"click",readback.one(Role.NORMAL_SEARCH),null,"normal_search");
+            }
+            JSONObject result;
+            try(Frame finalFrame=await(Phase.RESULTS,false)){
+                int searchInputs=accepted-(initialBack?1:0);
+                need((searchInputs==2||searchInputs==3)&&finalFrame.independentVerified&&finalFrame.queryVerified,
+                        "THIS_TASK_QUERY_AND_FRESH_PRICE_PROOF_REQUIRED");
+                result=result(true,null).put("final_observation",finalFrame.evidence())
+                        .put("verification_scope","this task typed the actual model proposal, read back and submitted it; fresh owned search card displayed price")
+                        .put("detail_or_stock_or_checkout_claimed",false);
+            }
+            requireCurrent();runtime.publishTerminal(result);return result;
+        }catch(Exception failure){
+            JSONObject result;
+            try{result=result(false,code(failure));}catch(Exception evidenceFailure){failure.addSuppressed(evidenceFailure);result=new JSONObject();}
+            try{runtime.publishTerminal(result);}catch(Exception publication){failure.addSuppressed(publication);}
+            throw new Failure("PRODUCT_SEARCH_WORKFLOW_STOPPED_"+code(failure),failure,result);
+        }finally{retired=true;active=null;io=null;}
+    }
+    private Frame capture()throws Exception{return capture(deadline);}
+    private Frame capture(long originalReadDeadline)throws Exception{
+        requireCurrent();need(originalReadDeadline<=deadline&&io.now()<originalReadDeadline,"ORIGINAL_READ_DEADLINE");
+        need(captures<MAX_CAPTURES,"FRESH_CAPTURE_LIMIT");captures++;
+        Frame frame=io.capture(binding,originalReadDeadline);boolean returned=false;
+        try{requireFrame(frame);reads.put(frame.evidence());returned=true;return frame;}finally{if(!returned&&frame!=null)frame.close();}
+    }
+    private Frame await(Phase phase,boolean exactQuery)throws Exception{
+        final long end=Math.min(deadline,io.now()+TRANSITION_MS);
+        while(true){
+            requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");
+            Frame frame=capture(end);boolean selected=false;
+            try{
+                need(io.now()<end,"TRANSITION_DEADLINE");
+                if(frame.phase==phase){
+                    if(exactQuery)need(plan.query.equals(frame.query),"EXACT_TYPED_QUERY_READBACK_REQUIRED");
+                    selected=true;return frame;
+                }
+            }finally{if(!selected)frame.close();}
+            requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");io.pause(Math.min(100,end-io.now()));
+        }
+    }
+    private void dispatch(Frame source,String action,Choice choice,String value,String role)throws Exception{
+        int maximum=INPUTS+(initialBack?1:0);
+        need(accepted<maximum&&maximum<=binding.maximumInputs&&dispatched==accepted,"NO_REPLAY_OR_EXTRA_INPUT");
+        if("back".equals(action))need(initialBack&&accepted==0&&dispatched==0
+                &&source.phase==Phase.UNAVAILABLE&&choice.role==Role.INITIAL_SCOPED_BACK
+                &&choice.node==null&&choice.label==null&&value==null&&"initial_scoped_back".equals(role),"INITIAL_BACK_ONLY");
+        else need(choice.role!=Role.INITIAL_SCOPED_BACK,"INITIAL_BACK_ACTION_REQUIRED");
+        Step step=new Step(this,source,action,choice,value,role);active=step;
+        io.publishClaim(step,source);requireStep(step);dispatched++;
+        Returned response=io.dispatch(step,source);
+        need(response!=null&&response.step==step,"FOREIGN_CHILD_RETURN");step.requireEntered();
+        validateReturned(step,response.receipt);step.returned=true;accepted++;
+        lastObserved=Math.max(lastObserved,response.receipt.getLong("finished_elapsed_ms"));
+        children.put(new JSONObject().put("child",step.evidence()).put("source",source.evidence())
+                .put("returned_receipt_sha256",hash(response.receipt.toString())).put("returned_receipt",response.receipt));
+        active=null;
+    }
+    private void requireCurrent()throws Exception{
+        need(used&&!retired&&Thread.currentThread()==thread&&io!=null,"WORKFLOW_RETIRED");io.requireCurrent(binding);
+        long now=io.now();need(now>=began&&now<deadline,"WORKFLOW_DEADLINE");
+    }
+    private void requireFrame(Frame frame)throws Exception{
+        requireCurrent();long now=io.now();
+        need(frame!=null&&frame.binding==binding&&frame.started>=lastObserved&&frame.completed<=now
+                &&now-frame.completed<=MAX_FRAME_AGE_MS&&observations.add(frame.id),"FRAME_STALE_OR_FOREIGN");
+        lastObserved=frame.completed;
+    }
+    private void requireStep(Step step)throws Exception{
+        requireCurrent();need(step!=null&&step.workflow==this&&active==step&&!step.returned
+                &&step.ordinal==accepted+1&&step.ordinal<=INPUTS+(initialBack?1:0)
+                &&step.ordinal<=binding.maximumInputs&&step.source.binding==binding
+                &&io.now()>=step.source.completed&&io.now()-step.source.completed<=90000,"CHILD_RETIRED_OR_REPLAYED");
+    }
+    static void validateReturned(Step step,JSONObject value)throws Exception{
+        ProductSearchWorkflow w=step.workflow;Binding binding=w.binding;
+        need("hepta.general-app-action-attempt.v1".equals(value.getString("schema"))
+                &&binding.task.equals(value.getString("task_id"))&&binding.ownerSha.equals(value.getString("owner_sha256"))
+                &&binding.authorizationSha.equals(value.getString("authorization_sha256"))
+                &&binding.generation.equals(value.getString("generation"))&&binding.targetSha.equals(value.getString("target_sha256"))
+                &&binding.modelRun.equals(value.getString("model_run_id"))&&binding.modelReceiptSha.equals(value.getString("model_receipt_sha256"))
+                &&step.source.id.equals(value.getString("observation_id"))&&step.action.equals(value.getString("action"))
+                &&value.getInt("display_id")==binding.displayId&&Boolean.TRUE.equals(value.get("accepted"))
+                &&Boolean.TRUE.equals(value.get("dispatch_attempted"))&&Boolean.FALSE.equals(value.get("physical_input"))
+                &&Boolean.FALSE.equals(value.get("requires_human_confirmation"))&&!value.has("error")
+                &&"tool_workflow".equals(value.getString("actor_kind"))&&Boolean.FALSE.equals(value.get("model_issued"))
+                &&value.getLong("finished_elapsed_ms")>=step.source.completed,"CHILD_RETURN_NOT_ACCEPTED");
+        JSONObject child=value.getJSONObject("tool_workflow");
+        need(w.id.equals(child.getString("workflow_id"))&&step.id.equals(child.getString("child_id"))
+                &&step.ordinal==child.getInt("child_index")&&w.plan.sha.equals(child.getString("proposal_sha256"))
+                &&binding.modelRun.equals(child.getString("parent_model_run_id")),"CHILD_RETURN_PROVENANCE");
+        if(step.initialBack()){
+            need(step.source.graphSha.equals(value.getString("graph_sha256"))
+                    &&step.source.windowSetSha.equals(value.getString("window_set_sha256"))
+                    &&value.isNull("node_id")&&value.isNull("node_path")
+                    &&"general_app_back_v6".equals(value.getString("input_route"))
+                    &&Boolean.TRUE.equals(value.getJSONObject("root_back_receipt").get("ok"))
+                    &&value.has("product_initial_scoped_back")&&value.has("product_initial_scoped_back_final"),
+                    "INITIAL_BACK_RETURN_SOURCE");
+        }else{
+            boolean dynamic="same_live_ax_identity_and_subtree".equals(value.optString("target_continuity"));
+            need(step.source.graphSha.equals(value.getString(dynamic?"source_graph_sha256":"graph_sha256"))
+                    &&step.node.equals(value.getString(dynamic?"proposed_node_id":"node_id")),"CHILD_RETURN_SOURCE");
+        }
+        if(step.value!=null)need(hash(step.value).equals(value.getString("text_sha256"))
+                &&bytes(step.value)==value.getInt("text_utf8_bytes"),"CHILD_RETURN_TEXT");
+        // Production bridge additionally calls the real ActionHistory validator
+        // (including final-input-read continuity) before Progress.accepted.
+    }
+    private JSONObject result(boolean verified,String failure)throws Exception{
+        return new JSONObject().put("schema",SCHEMA).put("workflow_id",id).put("binding",binding.evidence()).put("plan",plan.evidence())
+                .put("actor_kind","tool_workflow").put("model_decisions",1).put("child_dispatch_calls",dispatched)
+                .put("accepted_child_inputs",accepted).put("maximum_inputs",INPUTS+(initialBack?1:0)).put("maximum_captures",MAX_CAPTURES)
+                .put("initial_scoped_back_selected",initialBack).put("maximum_initial_scoped_back_inputs",MAX_INITIAL_BACK_INPUTS)
+                .put("search_child_inputs",accepted-(initialBack&&accepted>0?1:0))
+                .put("children",children).put("fresh_observations",reads).put("goal_verified",verified).put("model_reported_complete",false)
+                .put("cleanup_known",false).put("cleanup_claimed",false).put("physical_input_count",0).put("external_model_used",false)
+                .put("began_elapsed_ms",began).put("deadline_elapsed_ms",deadline).put("effects_may_have_occurred",dispatched>0)
+                .put("automatic_retry",false).put("failure_code",nil(failure)).put("terminal_record_grants_authority",false);
+    }
+    private static final class FlatStrings {
+        private final String raw;private int pos;
+        FlatStrings(String raw){this.raw=raw;}
+        java.util.Map<String,String> read(){
+            java.util.Map<String,String> values=new java.util.LinkedHashMap<>();
+            ws();take('{');ws();
+            if(peek('}')){pos++;ws();need(pos==raw.length(),"PLAN_TRAILING_DATA");return values;}
+            while(true){
+                ws();String key=string();ws();take(':');ws();String value=string();
+                need(!values.containsKey(key),"PLAN_DUPLICATE_FIELD");values.put(key,value);
+                need(values.size()<=2,"PLAN_EXTRA_FIELD");ws();
+                if(peek('}')){pos++;break;}
+                take(',');
+            }
+            ws();need(pos==raw.length(),"PLAN_TRAILING_DATA");return values;
+        }
+        private String string(){
+            take('"');StringBuilder out=new StringBuilder();boolean ended=false;
+            while(pos<raw.length()){
+                char c=raw.charAt(pos++);
+                if(c=='"'){ended=true;break;}
+                need(c>=0x20,"PLAN_CONTROL_CHARACTER");
+                if(c=='\\'){
+                    need(pos<raw.length(),"PLAN_ESCAPE");char escaped=raw.charAt(pos++);
+                    switch(escaped){
+                        case '"':out.append('"');break;case '\\':out.append('\\');break;case '/':out.append('/');break;
+                        case 'b':out.append('\b');break;case 'f':out.append('\f');break;case 'n':out.append('\n');break;
+                        case 'r':out.append('\r');break;case 't':out.append('\t');break;
+                        case 'u':
+                            need(pos+4<=raw.length(),"PLAN_UNICODE_ESCAPE");int number=0;
+                            for(int i=0;i<4;i++){int n=Character.digit(raw.charAt(pos++),16);need(n>=0,"PLAN_UNICODE_ESCAPE");number=(number<<4)|n;}
+                            out.append((char)number);break;
+                        default:throw new IllegalStateException("PRODUCT_SEARCH_WORKFLOW_PLAN_ESCAPE");
+                    }
+                }else out.append(c);
+            }
+            need(ended,"PLAN_UNTERMINATED_STRING");String value=out.toString();unicode(value);return value;
+        }
+        private boolean peek(char c){return pos<raw.length()&&raw.charAt(pos)==c;}
+        private void take(char c){need(peek(c),"PLAN_JSON_SYNTAX");pos++;}
+        private void ws(){while(pos<raw.length()&&" \t\r\n".indexOf(raw.charAt(pos))>=0)pos++;}
+    }
+
+    static String hash(String value){return GeneralAppContract.sha(value.getBytes(StandardCharsets.UTF_8));}
+    private static int bytes(String value){return value.getBytes(StandardCharsets.UTF_8).length;}
+    private static boolean id(String value){return value!=null&&value.matches("[0-9a-f]{32}");}
+    private static boolean digest(String value){return value!=null&&value.matches("[0-9a-f]{64}");}
+    private static void text(String value){
+        need(value!=null&&!value.isEmpty()&&!value.trim().isEmpty()&&value.length()<=2048&&bytes(value)<=4096,"PLAN_TEXT_BOUND");
+        unicode(value);
+        for(int i=0;i<value.length();i++){char c=value.charAt(i);need(!Character.isISOControl(c)||c=='\r'||c=='\n'||c=='\t',"PLAN_TEXT_CONTROL");}
+    }
+    private static void unicode(String value){
+        for(int i=0;i<value.length();i++){
+            char c=value.charAt(i);
+            if(Character.isHighSurrogate(c)){need(i+1<value.length()&&Character.isLowSurrogate(value.charAt(i+1)),"PLAN_UNPAIRED_SURROGATE");i++;}
+            else need(!Character.isLowSurrogate(c),"PLAN_UNPAIRED_SURROGATE");
+        }
+    }
+    private static String code(Exception failure){
+        String message=failure.getMessage();
+        return message!=null&&message.matches("PRODUCT_SEARCH_WORKFLOW_[A-Z0-9_]{1,100}")?message:failure.getClass().getSimpleName();
+    }
+    private static Object nil(String value){return value==null?JSONObject.NULL:value;}
+    private static void need(boolean value,String code){if(!value)throw new IllegalStateException("PRODUCT_SEARCH_WORKFLOW_"+code);}
+}

@@ -1,1 +1,0 @@
-package android.os;public final class SystemClock {public static volatile long now=1000;public static long elapsedRealtime(){return now;}public static long elapsedRealtimeNanos(){return java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(now);}}

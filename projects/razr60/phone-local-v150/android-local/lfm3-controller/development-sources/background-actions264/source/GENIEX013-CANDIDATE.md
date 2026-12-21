@@ -1,9 +1,0 @@
-# GenieX 0.13 comparison candidate217
-
-This complete source is derived from the frozen216 source. Only the four Java runtime/worker identity owners change; all background display, ownership, tool routing and business logic remain byte exact216. This is a HOST-qualified unsigned comparison build, not a device or business qualification.
-
-The supported candidate entrypoint is `tools/build_geniex013.py qualify --freeze-result <FREEZE-RESULT.json> --out <fresh-output>`. It verifies the complete source, runs the production-helper regressions, compiles every Java source, verifies unrelated class-byte closure, generates the app DEX, and assembles the unsigned APK with exactly14 declared native replacements. The frozen216 `build_mac.py` and `assemble_pocket4.py` entrypoints refuse this candidate; their older release/signing workflow is not a candidate build path. Earlier native 0.12 metadata remains historical evidence. Current packaging uses the three `hepta.geniex013.worker-packaging.v1` pin files and the exact14-member native pack.
-
-The native build is reproducible through the delivered `geniex013_integrate_native.py` and its pinned HOST input paths. The11 runtime libraries come from the verified v0.13 AAR. The29 other native APK members, including libomp and separate Mobi/MNN runtimes, are preserved byte exact216 and are not represented as 0.13 SDK members. Matmul choice is explicit in the three identical selected headers and the version suffix; FWHT=0, FA=2 and sustained performance are fixed. Configuration readback is not accelerator execution proof.
-
-No signing, phone access, model inference or business execution is performed by these scripts. ROOT must compare real device initialization, HTP0/GPUOpenCL placement, total tokens, latency, memory/thermal behavior, cancellation and background-only tools before choosing a final engine.
