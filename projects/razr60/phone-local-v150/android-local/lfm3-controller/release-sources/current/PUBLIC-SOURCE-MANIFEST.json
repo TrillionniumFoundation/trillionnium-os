@@ -1,8 +1,8 @@
 {
   "files": {
     "AndroidManifest.xml": {
-      "bytes": 4439,
-      "sha256": "74f040781fa1363949a55ab4da3eb6a8128a50f7af28e7455b52804160361523"
+      "bytes": 4513,
+      "sha256": "55c89296672d68cadd898397305658d0516a41acdff35e0f471b2e584e0c8326"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -2470,6 +2470,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 616,
-  "version_code": 512,
-  "version_name": "0.512.0-local-bg-litert"
+  "version_code": 513,
+  "version_name": "0.513.0-local-bg-litert"
 }
