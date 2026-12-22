@@ -25,6 +25,7 @@ public final class ExplicitReadOnlyContract {
         public final ExplicitProfileChoice choice;
         public final ExplicitProfileTarget target;
         public final PublicOwnGroupPolicy.Scope scope;
+        public final ContactsReadOnlyPlan contactsPlan;
         public final boolean spawned,launchAttempted;
         private final byte[] original;
         public Lease(byte[] bytes,int expectedOwner)throws Exception{
@@ -50,11 +51,14 @@ public final class ExplicitReadOnlyContract {
             need(!launchAttempted||spawned&&display>1,"EXPLICIT_JOURNAL_LAUNCH_ORDER");
             need(ProfileIdentity.hash(string(j,"retained_nonce_sha256")),"EXPLICIT_JOURNAL_NONCE_COMMITMENT");
             Object response=j.get("last_response");need(response==JSONObject.NULL||response instanceof JSONObject,"EXPLICIT_JOURNAL_RESPONSE");
+            ContactsReadOnlyPlan declared=null;
             if(response instanceof JSONObject){JSONObject r=(JSONObject)response;
                 need(number(r,"version")==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION&&generation.equals(string(r,"generation"))
                         &&target.wire().equals(string(r,"profile_target_wire"))&&scope.sha256.equals(string(r,"display_scope_sha256"))
                         &&(display==-1||number(r,"display_id")==display),"EXPLICIT_JOURNAL_RESPONSE_DOMAIN");
+                if(r.has("readonly_launch_plan"))declared=ContactsReadOnlyPlan.fromEvidence(r.getJSONObject("readonly_launch_plan"),target);
             }
+            contactsPlan=declared;
             original=bytes.clone();journalSha256=ProfileIdentity.sha(original);
         }
         public byte[] bytes(){return original.clone();}
@@ -100,7 +104,8 @@ public final class ExplicitReadOnlyContract {
         return new JSONObject(proof.toString());
     }
     private static PublicProfileRecentHistory.HistoryContext sample(JSONObject sample,Lease lease,long started,long finish)throws Exception{
-        keys(sample,"started_elapsed_ms","finished_elapsed_ms","processes","displays","physical","live","recents");
+        if(lease.contactsPlan==null)keys(sample,"started_elapsed_ms","finished_elapsed_ms","processes","displays","physical","live","recents");
+        else keys(sample,"started_elapsed_ms","finished_elapsed_ms","processes","displays","physical","live","recents","declared_members_absence");
         long begin=number(sample,"started_elapsed_ms"),end=number(sample,"finished_elapsed_ms");
         need(begin>=started&&end>=begin&&end<=finish,"EXPLICIT_RECOVERY_SAMPLE_CLOCK");
         JSONObject p=sample.getJSONObject("processes");ProfilePrelaunchRecovery.processEvidenceKeys(p,false);
@@ -122,7 +127,8 @@ public final class ExplicitReadOnlyContract {
         PublicProfileRecentHistory.HistoryContext context=PublicProfileRecentHistory.recordedContext(sample,lease.target);
         need(context!=null,"EXPLICIT_RECOVERY_LIVE_MEMBERSHIP_MISSING");
         JSONObject recents=sample.getJSONObject("recents");
-        PublicProfileRecentHistory.verifiedRawText(recents,lease.target,context);
+        String raw=PublicProfileRecentHistory.verifiedRawText(recents,lease.target,context);
+        if(lease.contactsPlan!=null)ContactsReadOnlyAbsence.require(sample.getJSONObject("declared_members_absence"),lease.contactsPlan,live,raw);
         need(Boolean.TRUE.equals(recents.get("target_absent")),"EXPLICIT_RECOVERY_TARGET_HISTORY_PRESENT");
         return context;
     }

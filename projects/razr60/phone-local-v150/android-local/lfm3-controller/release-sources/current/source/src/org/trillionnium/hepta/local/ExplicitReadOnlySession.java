@@ -22,6 +22,8 @@ import org.trillionnium.hepta.background.ExplicitProfileTarget;
 import org.trillionnium.hepta.background.ExplicitReadOnlyContract;
 import org.trillionnium.hepta.background.PublicOwnGroupPolicy;
 import org.trillionnium.hepta.background.WindowOwnership;
+import org.trillionnium.hepta.background.ProfileInstallation;
+import org.trillionnium.hepta.background.ContactsReadOnlyPlan;
 
 /** Ordinary explicitly selected additional App: one launch, one read-only initial
  * view, one normal close. This path has no model or input dispatcher. A separate
@@ -127,6 +129,8 @@ final class ExplicitReadOnlySession {
     String taskId(){Run r=readRun();return r.task;}
     String generation(){return readRun().generation;}
     ExplicitProfileTarget target(){return readRun().selected.target;}
+    ProfileInstallation observedTarget(){Run r=readRun();return r.contactsPlan==null?r.selected.target:r.contactsPlan.logical;}
+    ContactsReadOnlyPlan contactsPlan(){return readRun().contactsPlan;}
     int displayId(){return readRun().display;}
     long expiresElapsed(){return readRun().expires;}
     void requireReadActive(){readRun().requireReadActive();}
@@ -180,7 +184,7 @@ final class ExplicitReadOnlySession {
         final PublicOwnGroupPolicy.Scope scope;
         final Object scopeOwner=new Object();final PublicOwnGroupPolicy.LiveLease live;
         volatile String state="RESERVED";volatile int display=-1;volatile boolean spawned,launchAttempted,closing;
-        JSONObject last;Process broker;Thread drain;
+        JSONObject last;ContactsReadOnlyPlan contactsPlan;Process broker;Thread drain;
         final ByteArrayOutputStream output=new ByteArrayOutputStream();volatile boolean overflow,outputFailed,outputEof;
         Run(ExplicitProfilePreferences.Selection selected,String task,LocalModelEngine.ExternalRunLease reservation)throws Exception{
             this.selected=selected;this.task=task;this.reservation=reservation;
@@ -240,8 +244,8 @@ final class ExplicitReadOnlySession {
         }
         WindowOwnership window(int id,int task,long deadline)throws Exception{
             requireReadActive();JSONObject reply=rpc("window",id,task,deadline,false);
-            WindowOwnership proof=WindowOwnership.fromWire(reply.getString("window_ownership_wire"),selected.target);
-            proof.requireMatches(selected.target,generation,display,id,task,SystemClock.elapsedRealtime());return proof;
+            WindowOwnership proof=WindowOwnership.fromWire(reply.getString("window_ownership_wire"),contactsPlan==null?selected.target:contactsPlan.logical);
+            proof.requireMatches(contactsPlan==null?selected.target:contactsPlan.logical,generation,display,id,task,SystemClock.elapsedRealtime());return proof;
         }
         JSONObject rpc(String operation,int window,int task,long deadline,boolean closingCall)throws Exception{
             if(!closingCall)requireCurrentReservation(reservation);
@@ -256,6 +260,12 @@ final class ExplicitReadOnlySession {
                     (int)Math.min(10500,deadline-now+500),closingCall?null:reservation::isCancellationRequested);
             JSONObject reply=result.response;ExplicitProfileTarget actual=ExplicitProfileTarget.fromWire(reply.getString("profile_target_wire"));
             if(!selected.target.same(actual))throw new IllegalStateException("只读响应安装身份发生变化");
+            if(reply.has("readonly_launch_plan")){
+                ContactsReadOnlyPlan declared=ContactsReadOnlyPlan.fromEvidence(reply.getJSONObject("readonly_launch_plan"),selected.target);
+                if(contactsPlan!=null&&!contactsPlan.sha256.equals(declared.sha256))throw new IllegalStateException("只读应用跳转声明已变化");
+                contactsPlan=declared;
+            }else if(contactsPlan!=null||ContactsReadOnlyPlan.applies(selected.target)&&Boolean.TRUE.equals(reply.get("ok"))&&"ACTIVE".equals(reply.get("state")))
+                throw new IllegalStateException("缺少原通讯录只读应用跳转声明");
             int id=ExplicitReadOnlyContract.integer(reply,"display_id");String next=reply.getString("state");
             if(display>1&&id!=display)throw new IllegalStateException("只读响应屏幕身份发生变化");
             if("ACTIVE".equals(next)&&Boolean.TRUE.equals(reply.get("ok"))){
@@ -286,7 +296,8 @@ final class ExplicitReadOnlySession {
                     JSONObject reply=last;
                     if(reply==null||!"RELEASED".equals(reply.opt("state")))reply=rpc("close",-1,-1,Math.min(expires,SystemClock.elapsedRealtime()+4000),true);
                     if(reply!=null&&Boolean.TRUE.equals(reply.get("ok"))&&"RELEASED".equals(reply.get("state"))&&displayAbsent()){
-                        cleanup=BackgroundSession.checkedProfileCleanup(reply,selected.target,scope,generation,display,launchAttempted);known=true;
+                        cleanup=contactsPlan==null?BackgroundSession.checkedProfileCleanup(reply,selected.target,scope,generation,display,launchAttempted)
+                                :BackgroundSession.checkedContactsReadOnlyCleanup(reply,contactsPlan,scope,generation,display,launchAttempted);known=true;
                     }
                     if(broker!=null)exit=broker.waitFor(2000,TimeUnit.MILLISECONDS);
                     known=known&&exit;

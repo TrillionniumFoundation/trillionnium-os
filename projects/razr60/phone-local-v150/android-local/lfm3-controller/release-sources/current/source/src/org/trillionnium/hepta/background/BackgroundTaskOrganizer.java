@@ -136,6 +136,32 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
                 ||copy.getLaunchDisplayId()!=display)throw new IOException("PROFILE_LAUNCH_OPTIONS_MISMATCH");
     }
 
+    /** Only a newly created, empty, retained explicit-readonly container may
+     * receive this per-display launch-root rule. No task is reparented. The
+     * returned Binder transaction is recorded separately from later observed
+     * containment; a returned transaction alone does not prove containment. */
+    void bindContactsLaunchRoot(BackgroundOwnedSingleTask.Task retained,Object rootCookie,Object launchCookie)throws Exception{
+        activeCheck.check();locationCheck.check();
+        List<BackgroundOwnedSingleTask.Task> before=roots();
+        if(retained==null||before.size()!=1||!sameEmptyContactsRoot(retained,before.get(0),rootCookie)
+                ||!children(retained.token).isEmpty())throw new IOException("CONTACTS_LAUNCH_ROOT_NOT_NEW_EMPTY");
+        Object tx=transactionType.getConstructor().newInstance();
+        Method setLaunchRoot=transactionType.getMethod("setLaunchRoot",Class.forName("android.window.WindowContainerToken"),int[].class,int[].class);
+        Object returned=setLaunchRoot.invoke(tx,wrapper(retained.token),new int[]{1},new int[]{1});
+        if(returned!=tx)throw new IOException("CONTACTS_LAUNCH_ROOT_TRANSACTION_CHANGED");
+        activeCheck.check();apply.invoke(windowOrganizer,tx);
+        List<BackgroundOwnedSingleTask.Task> after=roots();
+        if(after.size()!=1||!sameEmptyContactsRoot(retained,after.get(0),rootCookie)
+                ||!children(retained.token).isEmpty())throw new IOException("CONTACTS_LAUNCH_ROOT_CHANGED");
+        bindProfileRoot(retained.token,launchCookie);activeCheck.check();
+    }
+    private boolean sameEmptyContactsRoot(BackgroundOwnedSingleTask.Task a,BackgroundOwnedSingleTask.Task b,Object cookie){
+        return a.id==b.id&&a.display==display&&b.display==display&&a.user==0&&b.user==0&&a.parent==-1&&b.parent==-1
+                &&a.uid==b.uid&&a.token!=null&&a.token.equals(b.token)&&a.cookies.equals(b.cookies)&&b.cookie(cookie)
+                &&b.activities==0&&!b.running&&!b.visible&&b.topUid==-1&&b.intentComponent==null
+                &&b.base==null&&b.top==null&&b.real==null&&b.orig==null;
+    }
+
     /** Standard Notes editor within the retained profile root and original leaf only.
      * Android may fall through when a launchTaskId disappears; retaining the real
      * root token keeps root selection bound as well. The owner rechecks the leaf

@@ -120,7 +120,7 @@ final class ExplicitReadOnlyObservation {
             AccessibilityNodeInfo root=w.getRoot();need(root!=null,"EXPLICIT_OBSERVATION_ROOT_MISSING");
             AccessibilityWindowInfo copy=null;
             try{
-                need(root.refresh()&&session.target().packageName.contentEquals(root.getPackageName()==null?"":root.getPackageName())
+                need(root.refresh()&&session.observedTarget().packageName.contentEquals(root.getPackageName()==null?"":root.getPackageName())
                         &&root.getWindowId()==w.getId(),"EXPLICIT_OBSERVATION_ROOT_OWNER_CHANGED");
                 copy=AccessibilityWindowInfo.obtain(w);selected=new Window(copy,root);
                 // Ownership transfers as soon as construction succeeds. Later
@@ -178,7 +178,7 @@ final class ExplicitReadOnlyObservation {
                         AccessibilityNodeInfo node=queue.remove();
                         try{
                             if(!node.refresh()){complete=false;partial="node_refresh_unavailable";continue;}
-                            need(node.getWindowId()==before.id&&session.target().packageName.contentEquals(node.getPackageName()==null?"":node.getPackageName()),"EXPLICIT_AX_OWNER_CHANGED");
+                            need(node.getWindowId()==before.id&&session.observedTarget().packageName.contentEquals(node.getPackageName()==null?"":node.getPackageName()),"EXPLICIT_AX_OWNER_CHANGED");
                             Rect b=new Rect();node.getBoundsInScreen(b);
                             nodes.put(new JSONObject().put("text",text(node.getText(),300)).put("description",text(node.getContentDescription(),300))
                                     .put("class",text(node.getClassName(),160)).put("visible",node.isVisibleToUser())
@@ -209,6 +209,8 @@ final class ExplicitReadOnlyObservation {
                             .put("ax_partial_reason",partial==null?JSONObject.NULL:partial).put("image_captured",true)
                             .put("physical_input_count",0).put("model_inference_performed",false).put("grants_action_authority",false)
                             .put("business_goal_verified",false).put("home_semantics_verified",false);
+                    if(session.contactsPlan()!=null)result.put("readonly_launch_plan",new JSONObject(session.contactsPlan().evidence()))
+                            .put("observed_component_sha256",session.observedTarget().sha256);
                     MobiMindPrivateFiles.writeNew(new File(directory,"initial-view.png"),png);
                     MobiMindPrivateFiles.writeNew(new File(directory,"initial-view.json"),result.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));return result;
                 }

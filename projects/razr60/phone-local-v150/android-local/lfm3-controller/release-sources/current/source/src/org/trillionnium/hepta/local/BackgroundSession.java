@@ -1988,6 +1988,13 @@ final class BackgroundSession {
         if(publicScope!=null)checkedPublicProfileHistory(response,proof,publicScope,target,generation,display,ownedIds,releasedUndispatched);
         return new JSONObject(proof.toString());
     }
+    static JSONObject checkedContactsReadOnlyCleanup(JSONObject response,org.trillionnium.hepta.background.ContactsReadOnlyPlan plan,
+            PublicOwnGroupPolicy.Scope scope,String generation,int display,boolean launched)throws Exception{
+        Set<Integer> owned=org.trillionnium.hepta.background.ContactsReadOnlyEvidence.cleanup(response,plan,scope,generation,display,launched,SystemClock.elapsedRealtime());
+        JSONObject proof=response.getJSONObject("profile_cleanup");
+        checkedPublicProfileHistory(response,proof,scope,plan.selected,generation,display,owned,false);
+        return new JSONObject(proof.toString());
+    }
     /** Consume only the public broker's terminal custody projection. Serialized
      * task IDs do not become removal authority or an independent Binder census.
      * A refused business operation may still carry a confirmed RELEASED cleanup. */
@@ -1999,7 +2006,8 @@ final class BackgroundSession {
         // The unlaunched producer retains the original scope label while emitting
         // v2 history. This compatibility is reachable only after its entire
         // RELEASED/NOT_STARTED receipt passed the strict shared validator above.
-        String expectedScope=releasedUndispatched?"owned_target_only_with_foreign_history_preserved"
+        String expectedScope="hepta.contacts-readonly-cleanup.v1".equals(proof.getString("schema"))?"declared_contacts_readonly_members_only_with_foreign_history_preserved"
+                :releasedUndispatched?"owned_target_only_with_foreign_history_preserved"
                 :preserved?"owned_target_only_with_preserved_target_dormant_history"
                 :concurrent?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved";
         JSONObject historyFields=history;

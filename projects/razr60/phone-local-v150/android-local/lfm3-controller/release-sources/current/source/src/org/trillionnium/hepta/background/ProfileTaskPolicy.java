@@ -322,6 +322,31 @@ public final class ProfileTaskPolicy {
             if(leafId>0){Leaf leaf=leaves.get(leafId);need(leaf!=null&&leaf.user==target.profile.userId
                     &&leaf.parent==rootId&&leaf.display==display,"PROFILE_OWNED_LEAF_MISSING");}
         }
+        /** Closed explicit-readonly group. Every ID is independently joined
+         * to current child TaskInfo by ContactsReadOnlyGroup; this global check
+         * keeps the original foreign physical/history exemptions unchanged. */
+        void requireContactsGroup(ContactsReadOnlyPlan plan,int display,int rootId,Set<Integer> members)throws Refusal{
+            need(monitorScope==null&&plan!=null&&members!=null&&members.size()<=2,"CONTACTS_GLOBAL_SCOPE");
+            int count=0;
+            for(Root root:roots){
+                if(root.display==display){count++;need(root.id==rootId,"CONTACTS_FOREIGN_ROOT");}
+                need(root.user!=10||members.contains(root.id)||foreignPhysical(plan.selected,root.id)
+                        ||foreignRetained(plan.selected,root.id),"CONTACTS_FOREIGN_PROFILE_ROOT");
+                if(root.user==10&&(plan.containsComponent(root.base)||plan.containsComponent(root.top)))
+                    need(root.display==display&&root.id==rootId,"CONTACTS_DECLARED_MEMBER_ESCAPED");
+            }
+            need(count==1,"CONTACTS_ROOT_MISSING");
+            for(Leaf leaf:leaves.values()){
+                if(leaf.user==10&&(plan.containsComponent(leaf.name)||members.contains(leaf.id)))
+                    need(members.contains(leaf.id)&&leaf.parent==rootId&&leaf.display==display,"CONTACTS_DECLARED_MEMBER_ESCAPED");
+                if(leaf.user==10&&!foreignPhysical(plan.selected,leaf.id)&&!foreignRetained(plan.selected,leaf.id))
+                    need(members.contains(leaf.id)&&leaf.parent==rootId&&leaf.display==display,"CONTACTS_FOREIGN_PROFILE_LEAF");
+                if(leaf.display==display)need(members.contains(leaf.id)&&leaf.user==10&&leaf.parent==rootId
+                        ||members.isEmpty()&&leaf.id==rootId&&leaf.user==0,"CONTACTS_FOREIGN_DISPLAY_LEAF");
+            }
+            for(int id:members){Leaf leaf=leaves.get(id);need(leaf!=null&&leaf.user==10&&leaf.parent==rootId
+                    &&leaf.display==display,"CONTACTS_GLOBAL_CHILD_MISSING");}
+        }
         public Map<Integer,Leaf> personalTargets(ProfileInstallation target){
             Map<Integer,Leaf> result=new LinkedHashMap<Integer,Leaf>();
             for(Leaf leaf:leaves.values())if(leaf.user==0&&leaf.display==0&&inPackageName(leaf.name,target))result.put(leaf.id,leaf);

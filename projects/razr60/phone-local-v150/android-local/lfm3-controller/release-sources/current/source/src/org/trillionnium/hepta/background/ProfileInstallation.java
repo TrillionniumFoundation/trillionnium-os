@@ -34,11 +34,13 @@ public abstract class ProfileInstallation {
     ProfileInstallation(String schema,ProfileIdentity profile,int fullUid,String packageName,String component,
                          long versionCode,Map<String,String> apkHashes,Set<String> signerSha256) {
         boolean legacy=ProfileTarget.SCHEMA.equals(schema);
-        ProfileIdentity.need(legacy||ExplicitProfileTarget.SCHEMA.equals(schema),"PROFILE_TARGET_SCHEMA_INVALID");
+        ProfileIdentity.need(legacy||ExplicitProfileTarget.SCHEMA.equals(schema)||ContactsReadOnlyComponent.SCHEMA.equals(schema),"PROFILE_TARGET_SCHEMA_INVALID");
         this.schema=schema;
         ProfileIdentity.need(profile!=null&&fullUid>0&&fullUid/100000==profile.userId
                 &&fullUid%100000>=10000&&fullUid%100000<90000,"PROFILE_TARGET_UID_INVALID");
-        ProfileIdentity.need((legacy?ProfileTarget.supportsPackage(packageName):ExplicitProfileTarget.acceptsNewPackage(packageName))&&component!=null&&component.startsWith(packageName+"/")
+        ProfileIdentity.need((legacy?ProfileTarget.supportsPackage(packageName):ContactsReadOnlyComponent.SCHEMA.equals(schema)
+                        ?ContactsReadOnlyComponent.PACKAGE.equals(packageName)&&ContactsReadOnlyComponent.COMPONENT.equals(component)
+                        :ExplicitProfileTarget.acceptsNewPackage(packageName))&&component!=null&&component.startsWith(packageName+"/")
                 &&component.length()<=512&&component.substring(packageName.length()+1).matches("[A-Za-z_$][A-Za-z0-9_.$]*")
                 &&versionCode>0,"PROFILE_TARGET_COMPONENT_INVALID");
         ProfileIdentity.need(apkHashes!=null&&!apkHashes.isEmpty()&&apkHashes.size()<=32&&apkHashes.containsKey("base"),"PROFILE_TARGET_APK_SET_INVALID");

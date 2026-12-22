@@ -17,83 +17,83 @@
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$1.class": {
     "bytes": 3166,
-    "sha256": "6ea80a130571ba43aab36dde96bd4608d2afb0ff649f843023ae2a2405d4ed5e"
+    "sha256": "66f645ed6d99bd47bcc513408fe44c62bffbcfb3fc6da1e11e1fcef2ccda8767"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$10.class": {
     "bytes": 7510,
-    "sha256": "4775db285e0fcf19a973aeebf0da7255f14c25c16bb5f8f6981f47d32d46bca5"
+    "sha256": "3cdbf6b8b0b42bc0ffb7bd0b39b0c9cdd75037ec35be8980700cae199a11628e"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$2.class": {
     "bytes": 4205,
-    "sha256": "b5d134046f3f560340844d2923334955ba98c0b5a32be9180f89e28b9d296745"
+    "sha256": "855bfebe7f7c2d94f6f7737547a6b8cdab8538e560db64195dfc7b703aa66f22"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$3.class": {
     "bytes": 7358,
-    "sha256": "0b48a7a437ae319b2958a835993afe614d0c9260f2e4f1c02bfc21cfaa79e9bc"
+    "sha256": "cc3d74cc3e2446c095bbabdd802f2dc7f736b8ce52c4d8dd5d0b61d924e57d72"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$4.class": {
     "bytes": 1294,
-    "sha256": "c879be771c5b4ecfac16e7efe21ce8f1497f5b562358287c8564a5440e62d1da"
+    "sha256": "76b35ddbf0174cbee9937f5840082182818dd57c578d0de4b442da07211bde42"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$5.class": {
     "bytes": 4926,
-    "sha256": "a3598b5ab9ccb07e38ac4e685013feacb464915055b6f7e30f4e6a2c0cfb5aec"
+    "sha256": "fa18174c863dc14b9924da2c5ed8db3c66f99f7db474881faff27a2b4ff31cbb"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$6.class": {
     "bytes": 3416,
-    "sha256": "18a17a81753c34834b5fbfa1ded5f8752e00ad0b073c2fa69ac2f5c15a15785d"
+    "sha256": "c7d6d3d2e54bdb2e56f9762954bb16f8d1a9207dbe45d7774bd43d7b3db6eef4"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$7.class": {
     "bytes": 5826,
-    "sha256": "239a0caf485bacee2e2f71979c9497428f814fd975aa0e50ed82ac0e1b38fac9"
+    "sha256": "e687d2b9b159400753c785d3f603cf3afc70fd86b16b03651408d59e6ff123c6"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$8.class": {
     "bytes": 4861,
-    "sha256": "fa5faaae0010d08625109c0d629e7ec4ef88a441489d631dba521d37fb13b01b"
+    "sha256": "966293d1fdf69ed10592a470c49bb342160e777cc3b3ee76aec7fc400d4bf024"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$9.class": {
     "bytes": 9735,
-    "sha256": "85dfe49f5410c4e72dc15b9fd1f5d2379b4cd0ba1fd30c756ad65a42f639c2e9"
+    "sha256": "98f10e932e435613f9ed45222ec22dd0f85aeced7c9b929827d2e7a95fd94428"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$DisplayGeometry.class": {
     "bytes": 3714,
-    "sha256": "e4a5ec9a45650e19635592c2cfc1f3a79ed97c998e5ad93cc14cc4584d3dfc52"
+    "sha256": "52d7576efe08f82d5ba8128b9a6069179eb9fef61dd59962cf5abe7e7d3f9998"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$GeneralVisualRead.class": {
     "bytes": 1436,
-    "sha256": "13442d23264f170642aedc9d8026c6ea396eed16a627eae79144a185d403e978"
+    "sha256": "f79ecd3edbcedd7a07eb51973cfae655e0a10670cbc83047a92ee98c0d6a2c81"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$ProfileCleanupFailureAudit$Phase.class": {
     "bytes": 1950,
-    "sha256": "9e6135650a95a4a140a68fee8f80d30161f2f847a7b58f1d1f692e8f15de0223"
+    "sha256": "bfeb822bce1d9a571408bfca8b8df1f01041519eabc15f0a39c11ac1a0622fe9"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$ProfileCleanupFailureAudit.class": {
     "bytes": 2363,
-    "sha256": "a7eac59d87c277e457f518589ecc52cb53b481043021aea7eb6475bbc95674ab"
+    "sha256": "f2f46c03ec92df2d32989b57d737d7bf61a26922ad0ebfc5eca87a4297a1428b"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit$OperationPhase.class": {
     "bytes": 4688,
-    "sha256": "74f7d24c01db3a148a9c6ab1f85be8d65874efdeaa7124d7ca70929df84a0512"
+    "sha256": "31e524a85596fb84958f43c61df6cc3fb0783737d6846226d134d4540e44938e"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit$Phase.class": {
     "bytes": 1888,
-    "sha256": "6741e72b2e904fc19d7831f6511301d237ff712c784c9ef35cddbca000fadd2d"
+    "sha256": "a8c057039ba403faefb5f7c1126dd66ed9fe3caa8d6952d8db3e12f59d4a8224"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit.class": {
     "bytes": 36331,
-    "sha256": "dbc1e239aefc704157e36ddf77be7f6be062d1b396052fc71cdfdf3f24bb64c7"
+    "sha256": "4937c8c77b4192e488017d679df750d3ae1a044d9a6b3878ee5a0e8b9305759f"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$TaskRow.class": {
     "bytes": 719,
-    "sha256": "2d79b73f8aed6adc97feb3a1c5d8434250e76232d5450a02ac5868cb87416bf4"
+    "sha256": "9a318811d19ca16c9ade1d579beb10624221425b03a2c99ec50068aa1d7aa754"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker$TaskSnapshot.class": {
     "bytes": 1919,
-    "sha256": "fe1d930d4f8a1b89ac19b9abc37a11b725e49285c09c563106e5adfbf2f5ab6c"
+    "sha256": "31cf29594185a99bbbce7b61aa51837cb20c148d00fb3740ca8cfa4bf6a360c2"
   },
   "org/trillionnium/hepta/background/BackgroundDisplayBroker.class": {
-    "bytes": 202040,
-    "sha256": "7cafe7690ea2d3ce43204431fd04c4ce32b2b40a68aff43da3912d7dab301234"
+    "bytes": 207215,
+    "sha256": "ca80bc331fa3e7e3e4280690a1d0ef39ae892f47379670a9369649ebc4530c73"
   },
   "org/trillionnium/hepta/background/BackgroundOwnedSingleTask$Platform.class": {
     "bytes": 1359,
@@ -141,19 +141,19 @@
   },
   "org/trillionnium/hepta/background/BackgroundTaskOrganizer$PublicTaskRead$RetiredPrefix.class": {
     "bytes": 4178,
-    "sha256": "206822faab75fb8501215ff1468eb987105e011b266de813ba8a4b00615a4a15"
+    "sha256": "816e14e3b6abb885ab8a464eb909715256aee2b13a413be5b1fa1c404efbcaab"
   },
   "org/trillionnium/hepta/background/BackgroundTaskOrganizer$PublicTaskRead.class": {
     "bytes": 7859,
-    "sha256": "4455f97701b16a26b5b628f97f8da197484e66b01e4d7d2eeab1224d0da0a9b5"
+    "sha256": "47b744a52ec71ec56bc46ad4146cc6d0888971a4aa9a8027802ec80f6a612364"
   },
   "org/trillionnium/hepta/background/BackgroundTaskOrganizer$ReadOnlyRootCensus.class": {
     "bytes": 1363,
-    "sha256": "f6b02b70123833b3bc822eb47b46af0a652a9966c6f2b8e7ba5dbd5860ace9c7"
+    "sha256": "b8a88b24619f63e7a258526f31a541773522f381981915a28645ac6fc2c579de"
   },
   "org/trillionnium/hepta/background/BackgroundTaskOrganizer.class": {
-    "bytes": 34483,
-    "sha256": "c4e008ddef36b3855cb645820207bab1780441fc9bfde4aa9c2b6482924270a0"
+    "bytes": 35938,
+    "sha256": "a38120b152fe9eca765ea6ceee602486eb2f6990cf508cebc9114ff14305e0d6"
   },
   "org/trillionnium/hepta/background/BootstrapProfileAbsenceMain$AndroidProc.class": {
     "bytes": 5679,
@@ -247,6 +247,42 @@
     "bytes": 4564,
     "sha256": "1c475f4600cbcc464934231f58fa55db56f31446d9ec100daa37756e33c6d47d"
   },
+  "org/trillionnium/hepta/background/ContactsReadOnlyAbsence.class": {
+    "bytes": 9310,
+    "sha256": "053318448778a0217bb1ee79e577fed65d745b503b45d33e78b356e44ca3052e"
+  },
+  "org/trillionnium/hepta/background/ContactsReadOnlyComponent.class": {
+    "bytes": 3230,
+    "sha256": "20de450632b55cba2efc8e00a78e36e7435878362879e3c0fedc87f59a41066d"
+  },
+  "org/trillionnium/hepta/background/ContactsReadOnlyEvidence.class": {
+    "bytes": 8498,
+    "sha256": "5ca831ea3ff161297a85c21fa1be41fb6d79f2484996f9131be5a1b44b33b322"
+  },
+  "org/trillionnium/hepta/background/ContactsReadOnlyGroup$1.class": {
+    "bytes": 279,
+    "sha256": "9f060cdb4efabd47b408f3af7b895752eddaf5da5623bd69ff5ce68fff33399f"
+  },
+  "org/trillionnium/hepta/background/ContactsReadOnlyGroup$Member.class": {
+    "bytes": 1160,
+    "sha256": "a419bd2117e03624421174ae79e2e9be8143b1b4dc670563cf56011e3266dcf1"
+  },
+  "org/trillionnium/hepta/background/ContactsReadOnlyGroup$Platform.class": {
+    "bytes": 828,
+    "sha256": "98dd0546929005d571a85617e529f34a1f1f9eb48dca5bb10424fdbb4789186c"
+  },
+  "org/trillionnium/hepta/background/ContactsReadOnlyGroup$Read.class": {
+    "bytes": 13729,
+    "sha256": "937c997acd0594a79126b9f955f000b8f7a9e56fe6626ad58bd1cf8254230884"
+  },
+  "org/trillionnium/hepta/background/ContactsReadOnlyGroup.class": {
+    "bytes": 28685,
+    "sha256": "e179dcf03f0e1103713b27a3560b0fbea51a35cdae3bcb608bebc4311048b6c5"
+  },
+  "org/trillionnium/hepta/background/ContactsReadOnlyPlan.class": {
+    "bytes": 7261,
+    "sha256": "48850fe1e91a7dd9de33453b45123d01ffa55d8b370fb1a88b2bf05573e9b755"
+  },
   "org/trillionnium/hepta/background/DetachedForeignHiddenRead$1.class": {
     "bytes": 291,
     "sha256": "22599b430ffb2ad591c7ffa71f5f15b17cfbb4b6099a511a2ac4cf187e5a6b50"
@@ -288,20 +324,20 @@
     "sha256": "37d592bb312fad5537e890c4e391641eafc123648f6079fa52c7b17cfa402a6d"
   },
   "org/trillionnium/hepta/background/ExplicitReadOnlyContract$Lease.class": {
-    "bytes": 5563,
-    "sha256": "17949320ab5b8ad3784f8cb656bfe203da5a9e75d67e8705c4de95deb6c7edc9"
+    "bytes": 6043,
+    "sha256": "3ede3355c46d6e2d4b6061dc9724f9154ea3365dcf8fc13ceabcdf3f1db8023e"
   },
   "org/trillionnium/hepta/background/ExplicitReadOnlyContract.class": {
-    "bytes": 9626,
-    "sha256": "cc65c3b3360f2915a235ecf5b13fd95aa5b6ee7a7eaa7aa9781b724e49759387"
+    "bytes": 10055,
+    "sha256": "1c4761c71805e0b7e5a1d77f71e30dea74f771960621fc00fba89537d2439f4d"
   },
   "org/trillionnium/hepta/background/ExplicitReadOnlyRecoveryMain$AndroidProc.class": {
     "bytes": 4168,
-    "sha256": "6d63ce27584bb953de6e7c4a8797977366faa5c67a5ba5a9632e01f26588a080"
+    "sha256": "fb25793c23414e99e4e2c099930d64355202e8cd4d8c5264d441df426ef6cf1f"
   },
   "org/trillionnium/hepta/background/ExplicitReadOnlyRecoveryMain.class": {
-    "bytes": 19801,
-    "sha256": "438d59eaecab3b343ff25ca5bfc6c12cf842c72461c77f9069fd44debbb7ff9e"
+    "bytes": 20394,
+    "sha256": "2d3930e1aaefe9f1d6cbc88ba65b779c3efa66139540ea8ebbc821706cdc82cc"
   },
   "org/trillionnium/hepta/background/ExplicitReadTaskIntent.class": {
     "bytes": 4816,
@@ -728,8 +764,8 @@
     "sha256": "00c81b70cfe8b4ec6b2d552395e87b742e345b90a6158a9aa344cc28ad656990"
   },
   "org/trillionnium/hepta/background/ProfileInstallation.class": {
-    "bytes": 6316,
-    "sha256": "2c4e4069d446671412886c2fa43aea7e9e0596d84a01718e74cf0a3e9d58170b"
+    "bytes": 6563,
+    "sha256": "7df54c53b404aba35f360eadbc5addd02c092cdd77d978c026bd019543dcc6d6"
   },
   "org/trillionnium/hepta/background/ProfileNotesTarget.class": {
     "bytes": 6103,
@@ -888,8 +924,8 @@
     "sha256": "2fc484cfde79f1aa75ad62f29c87b32c00ccb8f087000e14530a8a8b74ebef98"
   },
   "org/trillionnium/hepta/background/ProfilePackages.class": {
-    "bytes": 29586,
-    "sha256": "f3739d545704a1c47bc2886e3a8f6a39eea42cdabb8447feed696aea9dd680b5"
+    "bytes": 31631,
+    "sha256": "4c98844b35af272d60ac25fd9141c5c762d32d062806b85c93e5d1d028a3eddf"
   },
   "org/trillionnium/hepta/background/ProfilePermissionPhysicalReader.class": {
     "bytes": 7298,
@@ -1120,8 +1156,8 @@
     "sha256": "e94145b525fe33afd6e0268298eb30db1efd0c5635f9fdd11fc966473ffcf9c1"
   },
   "org/trillionnium/hepta/background/ProfileTaskPlatform.class": {
-    "bytes": 24962,
-    "sha256": "0eada53cc8d2c5d5649d4c8ee5d48d216070bf7a896c1279639d18f4346b647e"
+    "bytes": 25795,
+    "sha256": "3b5a03478e0c293bfbdb78552f1860f55fffeb0cf8745c253416a75c2696e588"
   },
   "org/trillionnium/hepta/background/ProfileTaskPolicy$1.class": {
     "bytes": 267,
@@ -1129,7 +1165,7 @@
   },
   "org/trillionnium/hepta/background/ProfileTaskPolicy$Activity.class": {
     "bytes": 4642,
-    "sha256": "daef1bdfa4573fcab2a1b9b9b1c85df8f45a76ba2f4bf44338a5453c50b84be6"
+    "sha256": "9d811289f1825f42adc12077f8943c34aa5c63204ce378f29bf53bccf8137759"
   },
   "org/trillionnium/hepta/background/ProfileTaskPolicy$Leaf.class": {
     "bytes": 913,
@@ -1149,15 +1185,15 @@
   },
   "org/trillionnium/hepta/background/ProfileTaskPolicy$Recent.class": {
     "bytes": 446,
-    "sha256": "2fc35a901a03dd56f2da6846946b8afbb19f4a43213b0e90e616233d9c749ce8"
+    "sha256": "3b080145ae8e3bde12e0251c180b59e3f0a6a3d7b04a18312497474509cfa8a6"
   },
   "org/trillionnium/hepta/background/ProfileTaskPolicy$Recents$Observation.class": {
     "bytes": 2021,
-    "sha256": "8352067122067abc0f57cee83a765a9b9fd4a2f4116a3a24c6584018cf34d643"
+    "sha256": "2732bcf810e0225c2edd44cd1a400d1cc793f4350fcca7dbd10eae6c3717970b"
   },
   "org/trillionnium/hepta/background/ProfileTaskPolicy$Recents.class": {
     "bytes": 5639,
-    "sha256": "e411a10715c31be2c223dc8bc647c04295b86e0921365b8954eb98e63803b26b"
+    "sha256": "4e3853906290579f5cfa1a289b2342e93e2aae5b7af0fd6a8f7788779fa10e52"
   },
   "org/trillionnium/hepta/background/ProfileTaskPolicy$Refusal.class": {
     "bytes": 485,
@@ -1168,12 +1204,12 @@
     "sha256": "8ce6964355f3d5dbf8c5f4c5be4456ded1ae23183caa6baf64d7dcc9be539d36"
   },
   "org/trillionnium/hepta/background/ProfileTaskPolicy$Snapshot.class": {
-    "bytes": 16678,
-    "sha256": "4758694f90c13fc1a34b8ca157472171514fccc41bc777389b40c605baba4591"
+    "bytes": 18245,
+    "sha256": "b85dec06e29f309cd6aabf02ec629a231833a5cc3a27c5ade53e6244dff6289b"
   },
   "org/trillionnium/hepta/background/ProfileTaskPolicy.class": {
     "bytes": 2866,
-    "sha256": "6c6ea7ed8b083b491918ddcec265b7b20df37d7665329b74a95df8aa2d7c2cf4"
+    "sha256": "cf4c55c3eb258a3d36271b048431fd76285e2db5e2e128daed2c6aff77f99eb9"
   },
   "org/trillionnium/hepta/background/PublicDormantRecentRead$1.class": {
     "bytes": 2105,
@@ -1304,8 +1340,8 @@
     "sha256": "5f370066f185147f99128a57f286621e6ff91e81fddbe898b0a062f3feda7f29"
   },
   "org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.class": {
-    "bytes": 86690,
-    "sha256": "dddf8ebcddd091e55ded4943716d66f4688696d42d05c5786c783bff1e1e3ad6"
+    "bytes": 88343,
+    "sha256": "a55909c2f6c61ac43a62e7f50d4143de1eba116003609f2193f6de3ace1d8234"
   },
   "org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader$1.class": {
     "bytes": 300,
@@ -1672,44 +1708,44 @@
     "sha256": "2e6d3befcfd5a98fc2eb9b62be3682e4b38305f0c68230e4c762258ebaa906a0"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$Baseline.class": {
-    "bytes": 51000,
-    "sha256": "e6059143520353cf8edf0105df09bffb467acaa2f98d2cf3e9f579396b6de0ef"
+    "bytes": 58499,
+    "sha256": "6fab47ace5d3fee9589f17cf840d0d9d81542e31b42130a542df2969780c813f"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$CleanupHistory.class": {
     "bytes": 18702,
-    "sha256": "8937d8f887775b88a52c0c6be0bc5325ff27126cee5092021fbc707caf78352a"
+    "sha256": "6b53a59962e63bcd55e4f18fcf6414eba0040225ed81686bc16ecfd30162a6d0"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$DetachedObservation.class": {
     "bytes": 6296,
-    "sha256": "6797f76a98ee9372a76c7987a5646e0358c51258f31542829e726534878e2358"
+    "sha256": "a97efdb84471b18ceb864d2c413d80706e41c45991901d3c896b36c67526cb9a"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$EvidenceValidation.class": {
     "bytes": 5073,
-    "sha256": "42ba8ecc87953c8044fd96143096bb44146017a1db249ff0475fc9f3d6efbb48"
+    "sha256": "ac6b2096960bac9879bcfdccac67fda737ed3813b30825e54ff1295788b3eba9"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$HistoryContext.class": {
     "bytes": 6105,
-    "sha256": "59f412f8c1256c58ab133a83f2b01319d2fb048cd2128401227aa35369741dcc"
+    "sha256": "a4e9ac1fb034a13436949dbd83745549ddf55e12930e658cdc67fe5a831b37e7"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$PartialPrepareHistory.class": {
     "bytes": 5956,
-    "sha256": "c6585921d25fb190612446260cb5004365777eab311ec83723e737d33b0d88bd"
+    "sha256": "dc62ce0382b5e43c0e600046e42e395803e99957ed88a9034fd8771688d79365"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$RecoveryRead.class": {
     "bytes": 14927,
-    "sha256": "ddd49d23d0ef7c7af22037e16406821f6c6151c83e5db0312b1edd6b88bdf197"
+    "sha256": "33e06e955393555329e00c0e254306feae8d1fad1eb79ad89a71060c6cd9d5d8"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$Row.class": {
     "bytes": 6062,
     "sha256": "605cf8c6839bb30cb7e8e26f1307b5983124735cd61a79ee39963b3dfd396369"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$Snapshot.class": {
-    "bytes": 39014,
-    "sha256": "8dde3448a8f28990b96b4c68a7317cf5c51302bd8b24885629358375391abc69"
+    "bytes": 41757,
+    "sha256": "15bba16b0ac81f7291b8ba5e2c24281521ac79f30b46e66085cf4d81fcc768b6"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$VerifiedEvidence.class": {
     "bytes": 2887,
-    "sha256": "bcfbf50b210c3c2f50637cfb1173f807aefba44403bb10cfa86cf12801c092c7"
+    "sha256": "8fa530349bdb2523149620e691366fd5b74709a85cef6d50f9eb9888868b32d0"
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory$VisibleRow.class": {
     "bytes": 491,
@@ -1717,7 +1753,7 @@
   },
   "org/trillionnium/hepta/background/PublicProfileRecentHistory.class": {
     "bytes": 49185,
-    "sha256": "8ef7ae50bcfdc9b283098a3fb023cb2b8bd5289fa8a889f3a94d29c498557201"
+    "sha256": "f4a09b541209732ab5048799e501b320407321cf68d31eb9818d5dc4da243ab4"
   },
   "org/trillionnium/hepta/background/PublicProfileRecoveryMain$AndroidProc.class": {
     "bytes": 4706,
@@ -2113,7 +2149,7 @@
   },
   "org/trillionnium/hepta/local/BackgroundSession$BrokerOutput.class": {
     "bytes": 7674,
-    "sha256": "b1c8ec5817afe05dcc72334d2c518cd0c53a082120a34cee19a7cbf276e3b856"
+    "sha256": "12fdd615cf9812ccfd2756cf5e7a9323cf5fa7ddd398a4349b3190a517d08dc6"
   },
   "org/trillionnium/hepta/local/BackgroundSession$BusinessReconciliationCheck.class": {
     "bytes": 503,
@@ -2160,8 +2196,8 @@
     "sha256": "e4b18c8b890d4cc1106c4c05ac17398238290d07da13264b1c3a7fb0c42583d6"
   },
   "org/trillionnium/hepta/local/BackgroundSession.class": {
-    "bytes": 117597,
-    "sha256": "ef2881959afd0c6b154b45e5bf0fbd2cb7b400a72b37664f87463c8ea4bec792"
+    "bytes": 118478,
+    "sha256": "dc0c699f0449dfbf71758814226498abd1b8dcf774028bb88ae8256868e272cc"
   },
   "org/trillionnium/hepta/local/BackgroundTaskTarget$SelectionBinding.class": {
     "bytes": 354,
@@ -2516,8 +2552,8 @@
     "sha256": "add6bd6ef6767caa3256fb9c3033a2ba68d84b40c1a037a00f52fe4422001df5"
   },
   "org/trillionnium/hepta/local/ExplicitReadOnlyObservation.class": {
-    "bytes": 16234,
-    "sha256": "43c19d73406c4b06bf5886320f3d98d3430623514c99015df9374b2792f13524"
+    "bytes": 16647,
+    "sha256": "086982cd0ca4acb3dfa4e9d0ec77655ea6dd8c152012041df6327b5d3a9f6bb2"
   },
   "org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient$Capture.class": {
     "bytes": 1526,
@@ -2537,15 +2573,15 @@
   },
   "org/trillionnium/hepta/local/ExplicitReadOnlySession$RecoveryPermit.class": {
     "bytes": 1468,
-    "sha256": "2942e8fc82a51b183e2db7befe9a07b197817b175de37bb2e79bc565db8d811e"
+    "sha256": "01b66be25997e9b21d3005ee6d4f69779074218e7542c9889039691d1b0190dd"
   },
   "org/trillionnium/hepta/local/ExplicitReadOnlySession$Run.class": {
-    "bytes": 18952,
-    "sha256": "fed5a33dc0f5319837fdcfdec8315cc7386824b3e10db2b7b95882b2dd5276ee"
+    "bytes": 20237,
+    "sha256": "65ddcc2cbcf079f7416b03d09bf95531301d835c433b3c43e6bd041c68242f3a"
   },
   "org/trillionnium/hepta/local/ExplicitReadOnlySession.class": {
-    "bytes": 14682,
-    "sha256": "7bc3c9dfe9b1a805223b81b767f8eff78bcca643a5530434f657f79498592fb3"
+    "bytes": 15239,
+    "sha256": "9e87993fcb72978d2537e6e694e973be849600b18272ffd1c720ed7681ab27ac"
   },
   "org/trillionnium/hepta/local/FixedIntentAttemptGuard$1.class": {
     "bytes": 275,
@@ -5413,23 +5449,23 @@
   },
   "org/trillionnium/hepta/local/MainActivity$6.class": {
     "bytes": 769,
-    "sha256": "460aeb374f4430578af53e65767fd7dded7ace6a5a5d97586d89a11498962c09"
+    "sha256": "3968326522a4a64f08f47c4d7f39d2f5669df52d6c8eaa8c200761d86ee9647d"
   },
   "org/trillionnium/hepta/local/MainActivity$7.class": {
     "bytes": 757,
-    "sha256": "d2f7d00d04eb54e8be1cd91b911af9d6de2a80912e9e0b159894e0b653968679"
+    "sha256": "0c04af0bdc0c32bdb5ea1ef878b9623aef67126dea0e62e6ba7fd0e4a9f061e0"
   },
   "org/trillionnium/hepta/local/MainActivity$8.class": {
     "bytes": 2934,
-    "sha256": "175e5d8ecb10cf7b412566e33ce549a0653f110352f41243884d989f17188805"
+    "sha256": "74fecf4eb5e94a8a3b9816e32554645ace09bc0bd80d155eb604d987afc6562f"
   },
   "org/trillionnium/hepta/local/MainActivity$9.class": {
     "bytes": 1502,
-    "sha256": "ab6e8a7ffe370755f68765ac8030b6530c98e36c3004dc2c2d9ff4683e0022bd"
+    "sha256": "82d90192f18c8723d973bf84e005e50e09e0bf75473518d1f0a429c1e5766587"
   },
   "org/trillionnium/hepta/local/MainActivity.class": {
-    "bytes": 154485,
-    "sha256": "82aedc8d3018193ff15ac070e42a554722f84972baf005c1d794413e765cae3c"
+    "bytes": 154520,
+    "sha256": "d6d97e142b9f4d2214efde653707cd664b12893f05d01ba4d6d076ec1c4e7011"
   },
   "org/trillionnium/hepta/local/MemoryAvailability.class": {
     "bytes": 4658,

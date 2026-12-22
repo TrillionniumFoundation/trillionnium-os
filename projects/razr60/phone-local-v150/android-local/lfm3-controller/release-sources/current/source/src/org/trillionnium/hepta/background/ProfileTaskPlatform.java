@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.function.LongSupplier;
 
 /** Privileged, read-back driven adapter for the dedicated managed-profile coordinator. */
-final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
+final class ProfileTaskPlatform implements ProfileOwnedTask.Platform,ContactsReadOnlyGroup.Platform {
     private final Object activityTasks;
     private final ProfilePackages packages;
     private final ProfileInstallation expected;
@@ -261,6 +261,13 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform {
                 &&detachedOriginalBoot.equals(OwnedDetachedRecentScopeReader.boot(deadline.getAsLong())),
                 "OWNED_RECENT_BOOT_OR_PLATFORM_CHANGED");
         organizer.removeOwnedDetachedRecent(permit,this);
+    }
+    @Override public void requirePlan(ContactsReadOnlyPlan plan,boolean ready)throws Exception{
+        ProfileTaskPolicy.need(expected.same(plan.selected)&&publicForeground,"CONTACTS_PLATFORM_SCOPE");
+        packages.requireContactsPlan(plan,ready,deadline.getAsLong());recheck(ready);
+    }
+    @Override public void bindDeclaredRoot(BackgroundOwnedSingleTask.Task root,Object rootCookie,Object cookie)throws Exception{
+        organizer.bindContactsLaunchRoot(root,rootCookie,cookie);
     }
     @Override public void pause()throws Exception{Thread.sleep(20);}
 }

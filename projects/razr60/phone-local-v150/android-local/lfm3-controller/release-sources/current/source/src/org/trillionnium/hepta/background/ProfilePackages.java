@@ -70,7 +70,31 @@ final class ProfilePackages {
         return readInstallation(userId,packageName,null,requireReady,deadline);
     }
     private Readback readInstallation(int userId,String packageName,String explicitComponent,boolean requireReady,long deadline)throws Exception{
+        return readInstallation(userId,packageName,explicitComponent,requireReady,deadline,false);
+    }
+    /** Fixed read-only transit component. This is not a LAUNCHER resolution and
+     * never becomes a catalogue choice or a dispatched target. */
+    Readback readContactsComponent(long deadline,boolean ready)throws Exception{
+        return readInstallation(10,ContactsReadOnlyComponent.PACKAGE,ContactsReadOnlyComponent.COMPONENT,ready,deadline,true);
+    }
+    ContactsReadOnlyPlan contactsPlan(ExplicitProfileTarget selected,long deadline)throws Exception{
+        need(ContactsReadOnlyPlan.applies(selected),"CONTACTS_PLAN_SELECTED_TARGET");
+        Readback a=readExplicit(selected,true,deadline),b=readContactsComponent(deadline,true);
+        need(a.activity.targetActivity==null&&b.activity.targetActivity==null,"CONTACTS_PLAN_ALIAS_UNSUPPORTED");
+        ContactsReadOnlyPlan result=new ContactsReadOnlyPlan(selected,(ContactsReadOnlyComponent)b.target);
+        requireContactsPlan(result,true,deadline);return result;
+    }
+    void requireContactsPlan(ContactsReadOnlyPlan plan,boolean ready,long deadline)throws Exception{
+        need(plan!=null,"CONTACTS_PLAN_MISSING");Readback a=readExplicit(plan.selected,ready,deadline);
+        Readback b=readContactsComponent(deadline,ready);
+        need(plan.logical.same(b.target)&&a.activity.targetActivity==null&&b.activity.targetActivity==null,
+                "CONTACTS_PLAN_INSTALLATION_CHANGED");
+    }
+    private Readback readInstallation(int userId,String packageName,String explicitComponent,boolean requireReady,
+            long deadline,boolean declaredComponent)throws Exception{
         boolean explicit=explicitComponent!=null;
+        need(!declaredComponent||userId==10&&ContactsReadOnlyComponent.PACKAGE.equals(packageName)
+                &&ContactsReadOnlyComponent.COMPONENT.equals(explicitComponent),"CONTACTS_COMPONENT_DOMAIN");
         need(explicit?userId==10&&ExplicitProfileTarget.acceptsNewPackage(packageName):ProfileTarget.supportsPackage(packageName),
                 "PROFILE_PACKAGE_NOT_SUPPORTED");
         checkTime(deadline);requireParentCurrent();
@@ -91,7 +115,8 @@ final class ProfilePackages {
         if(explicit)need(explicitSoleUid(pm,app.uid,packageName),"EXPLICIT_SHARED_UID_UNSUPPORTED");
         boolean suspended=pm.isPackageSuspended(packageName);
         if(requireReady)need(app.enabled&&!suspended&&!pm.isInstantApp(packageName),"PROFILE_PACKAGE_UNAVAILABLE");
-        Intent launcher=explicit?explicitLauncher(pm,packageName,explicitComponent):pm.getLaunchIntentForPackage(packageName);
+        Intent launcher=declaredComponent?new Intent().setComponent(ComponentName.unflattenFromString(explicitComponent))
+                :explicit?explicitLauncher(pm,packageName,explicitComponent):pm.getLaunchIntentForPackage(packageName);
         need(launcher!=null&&launcher.getComponent()!=null
                 &&packageName.equals(launcher.getComponent().getPackageName()),"PROFILE_LAUNCHER_UNAVAILABLE");
         ComponentName launcherComponent=launcher.getComponent();
@@ -115,12 +140,15 @@ final class ProfilePackages {
         if(ProfileTarget.NOTES.equals(packageName))need(identity.userId==10&&identity.serial==10
                 &&hashes.size()==1&&ProfileNotesTarget.BASE_APK_SHA256.equals(hashes.get("base")),
                 "PROFILE_NOTES_INSTALLATION_UNSUPPORTED");
-        ProfileInstallation actual=explicit?new ExplicitProfileTarget(identity,app.uid,packageName,
+        ProfileInstallation actual=declaredComponent?new ContactsReadOnlyComponent(identity,app.uid,before.getLongVersionCode(),hashes,signers)
+                :explicit?new ExplicitProfileTarget(identity,app.uid,packageName,
                 component.getPackageName()+"/"+component.getClassName(),before.getLongVersionCode(),hashes,signers)
                 :new ProfileTarget(identity,app.uid,packageName,
                 component.getPackageName()+"/"+component.getClassName(),before.getLongVersionCode(),hashes,signers);
-        if(requireReady)facts.requireEligible(actual);
-        Intent finalLauncher=explicit?explicitLauncher(pm,packageName,explicitComponent):pm.getLaunchIntentForPackage(packageName);
+        if(requireReady){if(declaredComponent){facts.requireIdentity(actual);facts.requirePublicCapability(true);}
+            else facts.requireEligible(actual);}
+        Intent finalLauncher=declaredComponent?new Intent().setComponent(ComponentName.unflattenFromString(explicitComponent))
+                :explicit?explicitLauncher(pm,packageName,explicitComponent):pm.getLaunchIntentForPackage(packageName);
         need(finalLauncher!=null&&launcherComponent.equals(finalLauncher.getComponent()),"PROFILE_LAUNCHER_CHANGED_DURING_READ");
         if(ProfileTarget.XIAOMI.equals(packageName)){
             Intent finalHome=BackgroundTaskOrganizer.nativeHome(userContext,finalLauncher);
