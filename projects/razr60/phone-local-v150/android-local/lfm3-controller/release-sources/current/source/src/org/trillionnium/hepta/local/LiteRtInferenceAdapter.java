@@ -124,16 +124,60 @@ final class LiteRtInferenceAdapter implements LocalInference {
         return noteSystemForOwner(owner)+"\nJSON Schema:\n"+NOTE_SCHEMA;
     }
     static final String NOTE_SCHEMA="{\"type\":\"object\",\"properties\":{\"tool\":{\"const\":\"write_note\"},\"title\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":120},\"content\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":2048}},\"required\":[\"tool\",\"title\",\"content\"],\"additionalProperties\":false}";
+    static final String NOTE_OWNER_SCHEMA_CONTRACT="hepta.litert021.note-owner-exact-schema.v1";
+    /** Data-only restriction from the original parser; it creates no write authority. */
+    static String noteSchemaForOwner(String owner,String expectedTitle,String expectedContent)throws Exception{
+        GeneralAppNoteFields.Fields fields=GeneralAppNoteFields.parse(owner);
+        LiteRt021Contract.require(!fields.ambiguous&&GeneralAppNoteFields.writeRequested(fields)
+                &&!GeneralAppNoteFields.writeForbidden(fields),"complete original note owner required");
+        NoteFields.requireExpected(fields.title,fields.body);
+        LiteRt021Contract.require(fields.title.equals(expectedTitle)&&fields.body.equals(expectedContent),
+                "note schema fields differ from the complete original owner");
+        JSONObject schema=new JSONObject(NOTE_SCHEMA),properties=schema.getJSONObject("properties");
+        properties.getJSONObject("title").put("const",fields.title);
+        properties.getJSONObject("content").put("const",fields.body);
+        String wire=schema.toString();LiteRt021Contract.bytes(wire,65536);return wire;
+    }
+    interface NoteEvidenceSink { void record(String name,JSONObject value)throws Exception; }
+    /** Preserve returned data before accepting it. This record never grants a proposal or tool. */
+    static NoteFields recordedNoteFields(JSONObject response,String requestId,String systemSha,String promptSha,
+            String schemaSha,String expectedTitle,String expectedContent,NoteEvidenceSink evidence)throws Exception{
+        return recordedNoteFields(response,requestId,systemSha,promptSha,schemaSha,expectedTitle,expectedContent,evidence,null);
+    }
+    /** The validated diagnostic follows request identity checks and precedes owner-field acceptance. */
+    static NoteFields recordedNoteFields(JSONObject response,String requestId,String systemSha,String promptSha,
+            String schemaSha,String expectedTitle,String expectedContent,NoteEvidenceSink evidence,
+            NoteEvidenceSink validatedDiagnostic)throws Exception{
+        LiteRt021Contract.id(requestId);
+        String responseWire=response.toString();
+        byte[] responseBytes=LiteRt021Contract.bytes(responseWire,LiteRt021Contract.WIRE_LIMIT);
+        JSONObject unadmitted=new JSONObject().put("schema","hepta.litert021.note-generated-unadmitted.v1")
+                .put("request_id",requestId).put("proposal_admitted",false).put("business_success",false)
+                .put("model_output_executes_tools",false).put("serialized_record_grants_authority",false)
+                .put("response_payload_utf8_bytes",responseBytes.length)
+                .put("response_payload_sha256",LiteRt021Contract.sha(responseBytes))
+                .put("generated_response",new JSONObject(responseWire));
+        evidence.record("note-generated-unadmitted-"+requestId+".json",unadmitted);
+        JSONObject result=response.getJSONObject("body");LiteRt021Contract.successfulInference(result);
+        if(!requestId.equals(result.getString("request_id"))
+                ||!systemSha.equals(result.getString("system_sha256"))
+                ||!promptSha.equals(result.getString("prompt_sha256"))
+                ||!schemaSha.equals(result.getString("response_schema_sha256")))
+            throw new IOException("note inference receipt differs from the complete original request");
+        if(validatedDiagnostic!=null)validatedDiagnostic.record("note-response-"+requestId+".json",response);
+        return NoteFields.parse(result.getString("raw_text"),expectedTitle,expectedContent);
+    }
     static final class NoteRequest {
         final CurrentTask originalTask;
-        final String originalInstruction,expectedTitle,expectedContent,modelRunId,system,ownerFieldSourcesJson;
+        final String originalInstruction,expectedTitle,expectedContent,modelRunId,system,ownerFieldSourcesJson,schemaWire;
         private final LiteRtInferenceAdapter adapter;
         private final State originalState;
         private volatile boolean submitted;
         private NoteRequest(LiteRtInferenceAdapter adapter,State state,CurrentTask task,
-                String instruction,String title,String content){
+                String instruction,String title,String content)throws Exception{
             this.adapter=adapter;originalState=state;originalTask=task;originalInstruction=instruction;
             expectedTitle=title;expectedContent=content;modelRunId=id();system=noteSystemForOwner(instruction);
+            schemaWire=noteSchemaForOwner(instruction,title,content);
             java.util.Map<String,Object> sources=GeneralAppNoteFields.parse(instruction).sourceEvidence(instruction);
             ownerFieldSourcesJson=sources==null?null:new JSONObject(sources).toString();
         }
@@ -186,6 +230,8 @@ final class LiteRtInferenceAdapter implements LocalInference {
         if(task==null||task!=s.owner||!s.ready||!config.litert021TextToolsConfiguration())
             throw new IllegalArgumentException("original prepared CurrentTask and exact LiteRT profile configuration required");
         LiteRt021Contract.bytes(originalInstruction,65536);NoteFields.requireExpected(expectedTitle,expectedContent);
+        LiteRt021Contract.require(task.ownerSha256.equals(LiteRt021Contract.sha(originalInstruction.getBytes(StandardCharsets.UTF_8))),
+                "note instruction differs from the original prepared task owner");
         s.check(task::requireCurrent,task.taskDeadlineElapsedMillis);
         synchronized(s){
             if(s.noteRequest!=null||s.searchRequest!=null)throw new IllegalStateException("one high-level proposal request per original task");
@@ -211,7 +257,7 @@ final class LiteRtInferenceAdapter implements LocalInference {
         try{engine.submitTaskService(s.lease,new Runnable(){public void run(){
             try{
                 requireNoteRequest(request,false);s.check(task::requireCurrent,deadline);
-                JSONObject schema=new JSONObject(NOTE_SCHEMA);
+                JSONObject schema=new JSONObject(request.schemaWire);
                 String schemaWire=schema.toString();
                 String systemSha=LiteRt021Contract.sha(request.system.getBytes(StandardCharsets.UTF_8));
                 String promptSha=LiteRt021Contract.sha(request.originalInstruction.getBytes(StandardCharsets.UTF_8));
@@ -224,18 +270,28 @@ final class LiteRtInferenceAdapter implements LocalInference {
                         .put("max_output_tokens",256).put("request_deadline_elapsed_ms",deadline)
                         .put("owner_sha256",task.ownerSha256).put("display_id",task.displayId)
                         .put("display_lease_sha256",task.displayLeaseSha256).put("package",task.packageName)
-                        .put("proposal_contract","hepta.local-note-tool-proposal.v1").put("model_output_executes_tools",false);
+                        .put("proposal_contract","hepta.local-note-tool-proposal.v1").put("model_output_executes_tools",false)
+                        .put("note_schema_contract",NOTE_OWNER_SCHEMA_CONTRACT);
                 if(request.ownerFieldSourcesJson!=null)body.put("owner_field_sources",new JSONObject(request.ownerFieldSourcesJson));
                 s.record("note-request-"+request.modelRunId+".json",body);
                 JSONObject response=s.call(LiteRt021Contract.GENERATE,"generated",request.modelRunId,body,deadline,task::requireCurrent,false);
-                JSONObject result=response.getJSONObject("body");LiteRt021Contract.successfulInference(result);
-                if(!request.modelRunId.equals(result.getString("request_id"))
-                        ||!systemSha.equals(result.getString("system_sha256"))
-                        ||!promptSha.equals(result.getString("prompt_sha256"))
-                        ||!schemaSha.equals(result.getString("response_schema_sha256")))
-                    throw new IOException("note inference receipt differs from the complete original request");
-                String raw=result.getString("raw_text");
-                NoteFields fields=NoteFields.parse(raw,request.expectedTitle,request.expectedContent);
+                NoteFields fields=recordedNoteFields(response,request.modelRunId,systemSha,promptSha,schemaSha,
+                        request.expectedTitle,request.expectedContent,s::record,(diagnosticName,validatedResponse)->{
+                        String validatedRaw=validatedResponse.getJSONObject("body").getString("raw_text");
+                        // Preserve the validated local response even when strict owner fields reject it.
+                        // This diagnostic never substitutes for the accepted note-result below.
+                        s.record(diagnosticName,new JSONObject()
+                                .put("schema","hepta.litert021.note-response-diagnostic.v1")
+                                .put("task_id",task.taskId).put("worker_generation",s.worker())
+                                .put("runtime_generation",runtime.id).put("request_id",request.modelRunId)
+                                .put("owner_sha256",task.ownerSha256)
+                                .put("recorded_elapsed_ms",SystemClock.elapsedRealtime())
+                                .put("response_identity_validated",true).put("note_fields_checked",false)
+                                .put("business_accepted",false).put("grants_action_authority",false)
+                                .put("raw_text_sha256",LiteRt021Contract.sha(validatedRaw.getBytes(StandardCharsets.UTF_8)))
+                                .put("response",validatedResponse));
+                    });
+                String raw=response.getJSONObject("body").getString("raw_text");
                 requireNoteRequest(request,false);s.check(task::requireCurrent,deadline);
                 byte[] saved=s.record("note-result-"+request.modelRunId+".json",response);
                 NoteProposal proposal=new NoteProposal(request,fields,raw,LiteRt021Contract.sha(saved));

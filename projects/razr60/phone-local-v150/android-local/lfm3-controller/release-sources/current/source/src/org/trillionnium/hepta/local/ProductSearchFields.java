@@ -88,8 +88,67 @@ final class ProductSearchFields {
         if(bar!=null)return new ProductSearchFields(ProductSearchWorkflow.Phase.EDITOR,null,bar.field,bar.normal,bar.field.text);
         if(displayedSearchCard)return new ProductSearchFields(ProductSearchWorkflow.Phase.RESULTS,null,null,null,"");
         try{return home(rows,window);}catch(Exception unknown){
+            if(emptySelectedHome(rows,window))
+                return new ProductSearchFields(ProductSearchWorkflow.Phase.HOME_PENDING,null,null,null,"");
             return new ProductSearchFields(ProductSearchWorkflow.Phase.UNAVAILABLE,null,null,null,"");
         }
+    }
+    /** Complete observed homepage shell with an empty content pager. Readiness only, never an input role. */
+    static boolean emptySelectedHome(JSONArray rows,int window){
+        try{
+            need(window>=0&&rows!=null&&rows.length()==14,"PENDING_HOME_COMPLETE_SIZE");
+            CtripFlightFields.Tree tree=new CtripFlightFields.Tree(rows,window);
+            CtripFlightFields.Node root=tree.path("0"),pager=tree.path("0/0"),sliding=tree.byPath.get("0/1"),message=tree.path("0/2");
+            need(root.parent.isEmpty()&&root.children==13&&root.resource.isEmpty()&&root.text.isEmpty()&&root.description.isEmpty()
+                    &&"android.widget.FrameLayout".equals(root.clazz)&&root.left==0&&root.top==0
+                    &&root.right>0&&root.bottom>0&&root.usable()&&!root.clickable,"PENDING_HOME_ROOT");
+            for(int i=0;i<13;i++){
+                CtripFlightFields.Node child=tree.byPath.get("0/"+i);
+                need(child!=null&&child.parent.equals(root.id)&&child.children==0&&child.window==window,"PENDING_HOME_COMPLETE_CHILDREN");
+            }
+            need((PREFIX+"home_3_vp").equals(pager.resource)&&"androidx.viewpager.widget.ViewPager".equals(pager.clazz)
+                    &&pager.usable()&&!pager.clickable&&pager.text.isEmpty()&&pager.description.isEmpty()
+                    &&pager.left==root.left&&pager.top==root.top&&pager.right==root.right&&pager.bottom==root.bottom,
+                    "PENDING_HOME_EMPTY_PAGER");
+            need((PREFIX+"sliding_layout").equals(sliding.resource)&&"android.widget.HorizontalScrollView".equals(sliding.clazz)
+                    &&!raw(rows,sliding.id).getBoolean("visible")&&raw(rows,sliding.id).getBoolean("enabled")
+                    &&!sliding.clickable&&sliding.text.isEmpty()&&sliding.description.isEmpty()
+                    &&sliding.left==sliding.right&&sliding.left>=root.left&&sliding.right<=root.right
+                    &&sliding.top>=root.top&&sliding.bottom>=sliding.top&&sliding.bottom<=root.bottom,"PENDING_HOME_HIDDEN_TABS");
+            need((PREFIX+"msgLayout").equals(message.resource)&&"android.widget.RelativeLayout".equals(message.clazz)
+                    &&message.click()&&message.within(root)&&message.text.isEmpty()&&"消息".equals(message.description),"PENDING_HOME_MESSAGE");
+            String[] text={"首页","分类","服务","购物车","我的"};
+            String[] description={"首页","分类","星球","购物车","我的"};
+            String[] resource={"main_bottom_home","main_bottom_category","main_bottom_discovery","main_bottom_cart","main_bottom_mine"};
+            for(int i=0;i<5;i++){
+                CtripFlightFields.Node label=tree.path("0/"+(3+2*i)),button=tree.path("0/"+(4+2*i));
+                need((PREFIX+"main_view_nav_bar_text").equals(label.resource)&&"android.widget.TextView".equals(label.clazz)
+                        &&label.usable()&&!label.clickable&&text[i].equals(label.text)&&label.description.isEmpty()
+                        &&label.selected==(i==0)&&(PREFIX+resource[i]).equals(button.resource)
+                        &&"android.view.View".equals(button.clazz)&&button.click()&&button.text.isEmpty()
+                        &&description[i].equals(button.description)&&button.selected==(i==0)
+                        &&label.within(root)&&button.within(root)&&button.top>message.bottom
+                        &&label.left>=button.left&&label.top>=button.top&&label.right<=button.right&&label.bottom<=button.bottom,
+                        "PENDING_HOME_NAVIGATION");
+            }
+            for(CtripFlightFields.Node node:tree.nodes){
+                JSONObject raw=raw(rows,node.id);
+                need(raw.getBoolean("enabled")&&node.window==window&&"".equals(raw.getString("hint")),"PENDING_HOME_CURRENT_NODE");
+                for(String key:new String[]{"showing_hint_text","editable","password","scrollable","heading","collection","focused","checkable","checked"})
+                    need(!raw.getBoolean(key),"PENDING_HOME_NODE_STATE");
+                boolean homeSelected=node.path.equals("0/3")||node.path.equals("0/4");
+                need(node.selected==homeSelected,"PENDING_HOME_SELECTED_HOME_ONLY");
+                Set<Integer> actual=new TreeSet<>();JSONArray actions=raw.getJSONArray("actions");
+                for(int i=0;i<actions.length();i++)need(actual.add(actions.getInt(i)),"PENDING_HOME_DUPLICATE_ACTION");
+                Set<Integer> expected=new TreeSet<>(Arrays.asList(4,8,64,16908342));
+                if(!node.id.equals(root.id)&&!node.id.equals(pager.id)&&!node.id.equals(sliding.id))
+                    expected.addAll(Arrays.asList(256,512,131072));
+                if(node.clickable){expected.add(1);expected.add(16);}
+                else if(node.id.equals(pager.id)||node.id.equals(sliding.id))expected.add(1);
+                need(actual.equals(expected),"PENDING_HOME_ACTIONS");
+            }
+            return true;
+        }catch(Exception rejected){return false;}
     }
     private static ProductSearchFields home(JSONArray rows,int window)throws Exception{
         CtripFlightFields.Tree tree=new CtripFlightFields.Tree(rows,window);

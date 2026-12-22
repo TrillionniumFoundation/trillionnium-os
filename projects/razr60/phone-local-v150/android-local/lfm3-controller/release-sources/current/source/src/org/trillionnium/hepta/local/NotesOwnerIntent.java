@@ -146,6 +146,81 @@ public final class NotesOwnerIntent {
             + " 保存后回到(?:笔记)?列表[，,]再重新打开核对正文[。.]"
             + "只创建本次这条记录[，,]不修改或删除已有记录[，,]不分享[。.]?");
 
+
+    static final String GENERAL_NOTALLY_FORM = "general_named_notally_title_body.v1";
+    private static final String GENERAL_NOTALLY_NAME = "(?i:NotallyX|com\\.philkes\\.notallyx)";
+    private static final Pattern GENERAL_NOTALLY_PREFIX = Pattern.compile("\\A" + SPACE + POLITE
+            + "在" + SPACE + GENERAL_NOTALLY_NAME
+            + "(?=$|[ \\t，,。:：、/&+|]|里|中|新建|创建|写|和|与|及|以及|或)");
+    private static final String GENERAL_NOTALLY_HEAD = SPACE + POLITE + "在" + SPACE
+            + GENERAL_NOTALLY_NAME + SPACE + "(?:里|中)?" + SPACE
+            + "(?:新建|创建|写)(?:一条|一个|一则)?(?:测试)?(?:笔记|备忘录)[，,]" + SPACE
+            + "标题(?:(?:为|是)[：:]?|[：:])" + SPACE;
+    private static final String GENERAL_NOTALLY_BODY = "[，,]" + SPACE
+            + "(?:正文|内容)(?:(?:为|是)[：:]?|[：:])" + SPACE;
+    private static final String GENERAL_NOTALLY_REOPEN =
+            "(?:(?:保存后|保存[，,]" + SPACE + "(?:然后|随后)?)(?:返回|回到)(?:笔记|备忘录)?列表[，,]"
+            + SPACE + "(?:再|然后|随后)?(?:重新)?打开(?:这条(?:笔记|备忘录)|它)?"
+            + "(?:并)?(?:核对|检查)标题(?:和|与)(?:正文|内容)"
+            + "|保存后重新打开[，,]" + SPACE + "(?:核对|检查)标题(?:和|与)(?:正文|内容)"
+            + "|保存后离开编辑页，[ \\t]*再从笔记列表重新打开，[ \\t]*逐字核对标题和正文)";
+    private static final String GENERAL_PLAIN_TITLE = "([^\\r\\n，,；;“”‘’\\\"'「」『』]{1,94})";
+    private static final String GENERAL_PLAIN_BODY = "([^\\r\\n“”‘’\\\"'「」『』]{1,94})";
+    private static final String GENERAL_PLAIN_BODY_BEFORE_REOPEN = "([^\\r\\n“”‘’\\\"'「」『』]{1,93}?[。.!！])";
+    private static final Pattern GENERAL_DUPLICATE_FIELD = Pattern.compile("(?:标题|正文|内容)(?:为|是|[：:])");
+
+    /** Explicit immutable owner data only. This does not select or authorize an app.
+     * GeneralAppSession must check the actual manual or freshly resolved target
+     * with the existing pinned Notally installation contract before its resource starts.
+     * The global Moto/Notes parser below deliberately remains unchanged. */
+    static boolean requiresGeneralNotallyTarget(String owner) {
+        return owner != null && GENERAL_NOTALLY_PREFIX.matcher(owner).find()
+                && Pattern.compile("(?:新建|创建|写)(?:一条|一个|一则)?(?:测试)?(?:笔记|备忘录)").matcher(owner).find()
+                && Pattern.compile("标题(?:(?:为|是)[：:]?|[：:])").matcher(owner).find()
+                && Pattern.compile("(?:正文|内容)(?:(?:为|是)[：:]?|[：:])").matcher(owner).find();
+    }
+
+    static Result parseForGeneralApp(String owner) {
+        if (!requiresGeneralNotallyTarget(owner)) return parse(owner);
+        if (!validOwner(owner, false)) return refused(owner, false, "unsupported_named_notally_owner");
+        // Try the complete verification suffix before a terminal unquoted body;
+        // never consume that suffix as note data or truncate an extra action.
+        for (boolean workflow : new boolean[]{true, false}) {
+            for (int ti = -1; ti < QUOTES.length; ti++) {
+                for (int bi = -1; bi < QUOTES.length; bi++) {
+                    String title = ti < 0 ? GENERAL_PLAIN_TITLE : quotedSpan(QUOTES[ti]);
+                    String body = bi < 0 ? (workflow ? GENERAL_PLAIN_BODY_BEFORE_REOPEN : GENERAL_PLAIN_BODY)
+                            : quotedSpan(QUOTES[bi]);
+                    String suffix = workflow ? (bi < 0 ? SPACE : SPACE + "[。.!！，,]?" + SPACE)
+                            + GENERAL_NOTALLY_REOPEN + END : (bi < 0 ? SPACE : END);
+                    Matcher match = full(GENERAL_NOTALLY_HEAD + title + GENERAL_NOTALLY_BODY + body + suffix).matcher(owner);
+                    if (!match.matches()) continue;
+                    String exactTitle = owner.substring(match.start(1), match.end(1));
+                    String exactBody = owner.substring(match.start(2), match.end(2));
+                    if (exactTitle.length() > MAX_TITLE_UTF16 || exactBody.length() > MAX_BODY_UTF16)
+                        return refused(owner, false, "named_notally_native_text_bound");
+                    if (ti < 0 && (GENERAL_DUPLICATE_FIELD.matcher(exactTitle).find() || hasQuote(exactTitle)))
+                        return refused(owner, false, "ambiguous_unquoted_notally_title");
+                    if (bi < 0 && (AMBIGUOUS_COMMA_BODY.matcher(exactBody).find()
+                            || GENERAL_DUPLICATE_FIELD.matcher(exactBody).find() || hasQuote(exactBody)
+                            || exactBody.indexOf('。') >= 0 && exactBody.indexOf('。') != exactBody.length() - 1))
+                        return refused(owner, false, "ambiguous_unquoted_notally_body_or_extra_goal");
+                    try {
+                        FixedIntentTools.forAction("notes.create").validatePayload(exactTitle);
+                        FixedIntentTools.forAction("notes.create").validatePayload(exactBody);
+                    } catch (IllegalArgumentException invalid) {
+                        return refused(owner, false, "unsupported_named_notally_literal_fields");
+                    }
+                    return new Result(owner, true, exactBody, match.start(2), match.end(2),
+                            GENERAL_NOTALLY_FORM, false, bi >= 0,
+                            "exact_named_app_title_body_pending_actual_selected_target_validation",
+                            exactTitle, match.start(1), match.end(1));
+                }
+            }
+        }
+        return refused(owner, false, "no_complete_named_notally_title_body_request");
+    }
+
     private NotesOwnerIntent() { }
 
     public static final class Result {
@@ -217,6 +292,8 @@ public final class NotesOwnerIntent {
             }
             if (!masksOwnerBodyForAuthority()) return owner;
             char[] chars = owner.toCharArray();
+            if (GENERAL_NOTALLY_FORM.equals(recognition))
+                for (int i = titleStartUtf16; i < titleEndUtf16; i++) chars[i] = ' ';
             for (int i = bodyStartUtf16; i < bodyEndUtf16; i++) chars[i] = ' ';
             return new String(chars);
         }

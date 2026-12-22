@@ -5,13 +5,13 @@
   "installed": false,
   "native_runtime_members": 60,
   "native_runtime_rebuilt_from_source": false,
-  "note": "This records the public515 explicit-input unsigned rebuild. Owner signing, installed identity, local-model execution, background business completion and unplugged operation use separate actual receipts.",
+  "note": "This records the public519 explicit-input unsigned rebuild. Owner signing, installed identity, local-model execution, background business completion and unplugged operation use separate actual receipts.",
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
   "production_class_and_jar_bytes_equal": true,
   "public_source_verified": true,
   "schema": "hepta.public-current-status.v1",
   "signed": false,
-  "version_code": 515,
-  "version_name": "0.515.0-local-bg-litert"
+  "version_code": 519,
+  "version_name": "0.519.0-local-bg-litert"
 }

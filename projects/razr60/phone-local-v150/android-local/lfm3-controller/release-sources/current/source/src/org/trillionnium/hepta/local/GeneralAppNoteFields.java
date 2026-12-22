@@ -155,6 +155,14 @@ final class GeneralAppNoteFields {
 
     static Fields parse(String owner){
         if(owner==null)return new Fields(null,null,"",false);
+        if(NotesOwnerIntent.requiresGeneralNotallyTarget(owner)){
+            NotesOwnerIntent.Result named=NotesOwnerIntent.parseForGeneralApp(owner);
+            if(!named.supported||!NotesOwnerIntent.GENERAL_NOTALLY_FORM.equals(named.recognition))
+                return new Fields(null,null,owner,true);
+            // Literal field extraction is not a target selection. The real
+            // selected installation is checked before a General resource starts.
+            return new Fields(named.title,named.body,named.maskedOwnerForAuthority(owner),false,true);
+        }
         Fields closed=closedNotallyFields(owner);if(closed!=null)return closed;
         List<Field> lines=new ArrayList<>(),all=new ArrayList<>();
         Matcher line=LINE.matcher(owner);

@@ -385,7 +385,7 @@ final class GeneralAppResource {
             final GeneralAppVisualCapture source;final WindowOwnership window;
             final String id;final long preparedAt,inputDeadline,requestDeadline;
             private final JSONObject request;private final Thread thread=Thread.currentThread();
-            private boolean captureIssued,entered;
+            private boolean captureIssued,entered,discarded;
             private PreparedVisual(JSONObject request,JSONObject proof,GeneralAppVisualCapture source,WindowOwnership window)throws Exception {
                 this.request=new JSONObject(request.toString());this.source=source;this.window=window;
                 id=proof.getString("preparation_id");preparedAt=proof.getLong("prepared_elapsed_ms");
@@ -398,8 +398,9 @@ final class GeneralAppResource {
                     throw new IllegalStateException("GENERAL_VISUAL_PREPARATION_CLOCK_OR_OWNER");
             }
             void requireCaptureReady()throws Exception {
+                if(entered||discarded)throw new IllegalStateException("GENERAL_VISUAL_PREPARATION_EXPIRED_OR_USED");
                 requireReadActive();owner.requireCurrent();long now=SystemClock.elapsedRealtime();
-                if(entered||now<preparedAt||now>=inputDeadline||now>=requestDeadline)
+                if(now<preparedAt||now>=inputDeadline||now>=requestDeadline)
                     throw new IllegalStateException("GENERAL_VISUAL_PREPARATION_EXPIRED_OR_USED");
                 window.requireMatches(selected.target,generation,display,window.windowId,window.taskId,now);
                 appDisplay(display);
@@ -417,6 +418,14 @@ final class GeneralAppResource {
             }
             void beginCapture()throws Exception {
                 requireReady();if(captureIssued)throw new IllegalStateException("GENERAL_VISUAL_CAPTURE_ALREADY_ISSUED");captureIssued=true;
+            }
+            /** Local retirement only; it neither cancels nor renews the broker ticket.
+             * The broker retains its reservation until the original 1500ms expiry. */
+            void discardUnsentCapture(GeneralAppVisualCapture.UnsentPixelsChanged rejected,String attempt)throws Exception {
+                if(Thread.currentThread()!=thread||!captureIssued||entered||discarded
+                        ||!request.getString("attempt_id").equals(attempt))
+                    throw new IllegalStateException("GENERAL_VISUAL_DISCARD_REQUIRES_UNSENT_CAPTURE");
+                rejected.requireFor(source,this);requireReadActive();owner.requireCurrent();discarded=true;
             }
             JSONObject send(GeneralAppVisualCapture.Fresh fresh)throws Exception {
                 requireReady();if(!captureIssued||fresh==null)throw new IllegalStateException("GENERAL_VISUAL_NEW_CAPTURE_REQUIRED");

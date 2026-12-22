@@ -53,6 +53,9 @@ final class GeneralAppObservation implements AutoCloseable {
     private final ProductSearchFields productHomeEntry;
     private final GeneralAppShoppingTransaction.Page shoppingPage;
     private volatile boolean closed;
+    // A complete empty-home read may be held only by the Product readiness loop.
+    // This marker is irreversible: the frame can never become an input source.
+    private boolean productHomeReadOnlyPending;
     private GeneralAppVisualCapture visual;
     // Local-tool image is never returned by modelFrame or added to the model prompt.
     private GeneralAppCalendarReadGrant calendarRead;
@@ -595,6 +598,7 @@ final class GeneralAppObservation implements AutoCloseable {
             prompt.put("flight_progress",GeneralAppFlightResult.prompt(flightResult));
         if(run.readTask.matched())prompt.put("literal_read_task",GeneralAppReadTaskResult.prompt(readResult));
         if(run.shopping.matched())prompt.put("shopping_transaction",GeneralAppShoppingTransaction.prompt(shoppingResult));
+        if(run.lastGroundingRejection!=null)appendGroundingFeedback(prompt,run.lastGroundingRejection,evidence);
         GeneralAppTextContract.putPromptLimits(prompt,run.runtime.configuration());
         if(Boolean.TRUE.equals(productResult.get("supported")))prompt.put("read_only_product_result",new JSONObject(GeneralAppProductResult.prompt(productResult)));
         appendCompletionGuidance(prompt,goalProof,grammar());
@@ -845,10 +849,21 @@ final class GeneralAppObservation implements AutoCloseable {
                     }
                     return pending;
                 }
+                public boolean returnPendingContent(GeneralAppObservation value)throws Exception{
+                    if(modelInput||actionPreparation||!"GENERAL_PRODUCT_SEARCH_WORKFLOW".equals(preparationCode)
+                            ||run.productSearchGrant==null)return false;
+                    run.productSearchGrant.requireUnclaimedHomeReadiness(value,deadline);
+                    value.productHomeReadOnlyPending=true;
+                    audit.evidence.put("content_pending_handed_to_workflow",true)
+                            .put("pending_owner","original_product_search_workflow")
+                            .put("complete_graph_returned",true).put("content_ready",false)
+                            .put("pending_frame_grants_input_authority",false);
+                    return true;
+                }
                 public void rejected(StaleFrame failure,int count)throws Exception{audit.rejected(failure,count);}
                 public void pause(long millis)throws Exception{Thread.sleep(millis);}
             },deadline);
-            audit.ready=true;return result;
+            audit.ready=!result.productHomeReadOnlyPending;return result;
         }catch(Exception failure){audit.failed(failure);throw failure;}
         finally{audit.finish();}
     }
@@ -858,6 +873,9 @@ final class GeneralAppObservation implements AutoCloseable {
     interface Readiness<T extends AutoCloseable>{
         long now();void requireCurrent()throws Exception;T read()throws Exception;
         default boolean contentPending(T value)throws Exception{return false;}
+        // Default preserves the original settling behavior. A live tool owner may
+        // retain a pending read only as a read-only frame, under this same deadline.
+        default boolean returnPendingContent(T value)throws Exception{return false;}
         void rejected(StaleFrame failure,int count)throws Exception;void pause(long millis)throws Exception;
     }
     static <T extends AutoCloseable>T settleObservation(Readiness<T> reader,long originalDeadline)throws Exception{
@@ -887,7 +905,12 @@ final class GeneralAppObservation implements AutoCloseable {
                     }
                     if(value==null)throw new IllegalStateException("GENERAL_APP_OBSERVATION_RESULT_UNKNOWN");
                     loading=reader.contentPending(value);
-                    if(loading)throw new StaleFrame("GENERAL_APP_MODEL_LOADING_ONLY");
+                    if(loading){
+                        if(!reader.returnPendingContent(value))throw new StaleFrame("GENERAL_APP_MODEL_LOADING_ONLY");
+                        reader.requireCurrent();long handoffAt=reader.now();
+                        if(handoffAt<after)throw new IllegalStateException("GENERAL_APP_OBSERVATION_CLOCK_CHANGED");
+                        if(handoffAt>=originalDeadline)throw new StaleFrame("GENERAL_APP_OBSERVATION_SETTLE_DEADLINE");
+                    }
                     accepted=true;return value;
                 }finally{if(!accepted&&value!=null)value.close();}
             }
@@ -1266,6 +1289,7 @@ final class GeneralAppObservation implements AutoCloseable {
     /** The old frame is only a proposal. No coordinates or old live node handles
      * reach Android: this method captures a new complete observation first. */
     JSONObject dispatch(ActionDecision action,String modelRunId)throws Exception{
+        need(!productHomeReadOnlyPending,"GENERAL_PRODUCT_PENDING_FRAME_HAS_NO_INPUT_AUTHORITY");
         need(!closed&&ActionDecision.generalSchema(action.actionSchema)&&id.equals(action.observationId)
                 &&run.resource.target().packageName.equals(action.packageName),"GENERAL_APP_DECISION_DOMAIN");
         run.shopping.requireAction(action);
@@ -1304,6 +1328,14 @@ final class GeneralAppObservation implements AutoCloseable {
         GeneralAppActionPolicy.Verdict verdict=axPolicy(proposed,action.action);
         if(calendarNode!=null)verdict=calendarNode.openPolicy(this,proposed,verdict);
         need(verdict!=GeneralAppActionPolicy.Verdict.DENY,"GENERAL_APP_ACTION_POLICY_DENIED");
+        // Invalid grounding is not an approvable unknown operation. This is
+        // before confirmation, fresh input preparation, reservation or dispatch.
+        // Finite tool children and existing Notes/Shopping controllers keep their path.
+        if(calendarNode==null&&!notes.supported&&!run.shopping.matched()
+                &&GeneralAppActionPolicy.unlabelledUnknownClick(verdict,run.intent.owner,
+                    run.resource.target().packageName,action.action,proposed.semantic(graph.nodes),
+                    proposed.hint,proposed.resource,proposed.password,observedEntityRow(proposed)))
+            throw groundingRejection(evidence,action.nodeId,modelRunId);
         GeneralAppConfirmation approval=verdict==GeneralAppActionPolicy.Verdict.CONFIRM?
                 run.awaitConfirmation(this,action,modelRunId,proposed.semantic(graph.nodes)):null;
         // Confirmation, notes writes and the arithmetic verifier keep the
@@ -1453,7 +1485,14 @@ final class GeneralAppObservation implements AutoCloseable {
             receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
             MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
             run.shopping.returned(shoppingInput,receipt);
-            if(failure!=null){if(claim==null&&dispatchFailure instanceof StaleFrame)throw dispatchFailure;throw new IllegalStateException(failure);}need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");return receipt;
+            if(failure!=null){if(claim==null&&dispatchFailure instanceof StaleFrame)throw dispatchFailure;throw new IllegalStateException(failure);}need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");
+            GeneralAppNotes.Meaning returnedMeaning=fresh.notes.meaning(selected.id);
+            if(GeneralAppNotallyEditOrigin.miniConfiguration(run.runtime.configuration())&&action.toolChildOrigin==null
+                    &&fresh.notes.notally&&fresh.notes.home&&"click".equals(action.action)
+                    &&returnedMeaning!=null&&GeneralAppNotes.CREATE.equals(returnedMeaning.role))
+                run.notes.ordinaryNotallyCreate=GeneralAppNotallyEditOrigin.returned(run,run.notes,run.task,
+                        run.resource.generation,run.authorization.sha256,run.runtime.id,fresh.notes,action,claim,receipt);
+            return receipt;
         }
         }finally{if(approval!=null){approval.retire();run.clearConfirmation(approval);}}
     }
@@ -1461,16 +1500,27 @@ final class GeneralAppObservation implements AutoCloseable {
      * prepares current task/window ownership; only then does a different real
      * screenshot callback validate the complete source pixels. No model label,
      * stored JPEG/PNG, old AX handle, or new clock grants an input permit. */
+    /** Retain a real ordinary create return without forging a typed workflow child. */
+    private GeneralAppNotallyEditOrigin ordinaryNotallyOrigin(GeneralAppObservation fresh,ActionDecision action)throws Exception {
+        if(action.toolChildOrigin!=null)return null;
+        GeneralAppNotallyEditOrigin original=run.notes.ordinaryNotallyCreate;if(original==null)return null;
+        need(GeneralAppNotallyEditOrigin.miniConfiguration(run.runtime.configuration()),"NOTALLY_EDIT_COMMIT_ORDINARY_RUNTIME");
+        original.requireEdit(run,run.notes,run.task,run.resource.generation,run.authorization.sha256,run.runtime.id,
+                fresh.notes,action,new JSONObject(fresh.after.evidence()));
+        return original;
+    }
     /** Pinned Notally custom EditText compatibility. This remains one original
      * type claim, with every actual focus/stage/key subevent recorded. */
     private boolean dispatchNotallyTextCommit(GeneralAppObservation fresh,FinalInputRead finalRead,Node target,
             ActionDecision action,String modelRunId,String attempt,JSONObject receipt,long deadline)throws Exception {
         final Graph finalGraph=finalRead.graph;
         finalRead.requireReady();fresh.requireNotallyWorkflowSource();
-        need(action.toolChildOrigin instanceof GeneralAppNotallyWriteTool.Child
+        final GeneralAppNotallyEditOrigin ordinaryOrigin=ordinaryNotallyOrigin(fresh,action);
+        need((action.toolChildOrigin instanceof GeneralAppNotallyWriteTool.Child||ordinaryOrigin!=null)
                 &&fresh.notes.editor&&run.notes.created&&run.notes.newEditorObserved&&!run.notes.leftEditor
                 &&!run.notes.reopenAccepted&&fresh.notes.allows(fresh.notes.meaning(target.id),"type",action.text),
                 "NOTALLY_EDIT_COMMIT_ORIGINAL_NEW_NOTE_CHILD");
+        if(ordinaryOrigin!=null)receipt.put("ordinary_notally_create",ordinaryOrigin.evidence());
         boolean title=org.trillionnium.hepta.background.GeneralAppEditCommitRequest.TITLE.equals(target.resource);
         need(title?!run.notes.titleTyped:!run.notes.bodyTyped,"NOTALLY_EDIT_COMMIT_FIELD_ALREADY_ACCEPTED");
         final NotallyTextCommit.Plan plan=new NotallyTextCommit.Plan(target.resource,action.text);
@@ -1483,6 +1533,7 @@ final class GeneralAppObservation implements AutoCloseable {
         final NotallyTextCommit.Current current=()->{
             fresh.requireNotallyWorkflowSource();run.requireCurrent();
             GeneralAppToolWorkflowOrigins.requireDispatch(this,action,modelRunId);
+            if(ordinaryOrigin!=null)need(ordinaryNotallyOrigin(fresh,action)==ordinaryOrigin,"NOTALLY_EDIT_COMMIT_ORDINARY_ORIGIN_CHANGED");
             need(SystemClock.elapsedRealtime()<deadline&&deadline<=run.workDeadline()
                     &&deadline<=run.resource.expires,"NOTALLY_EDIT_COMMIT_ORIGINAL_DEADLINE");
         };
@@ -1703,8 +1754,9 @@ final class GeneralAppObservation implements AutoCloseable {
         GeneralAppConfirmation approval=verdict==GeneralAppActionPolicy.Verdict.CONFIRM?
                 run.awaitVisualConfirmation(this,action,modelRunId,GeneralAppVisualReview.create(this,visual,semantics,action)):null;
         try{
-            final long originalDeadline=backPreparationDeadline(SystemClock.elapsedRealtime(),started,
+            final long proposedDeadline=backPreparationDeadline(SystemClock.elapsedRealtime(),started,
                     calendar==null?run.workDeadline():calendar.grant.deadline,run.resource.expires);
+            final long originalDeadline=calendar==null?proposedDeadline:calendar.datePreparationDeadline(proposedDeadline);
             try(GeneralAppObservation fresh=capture(run,false,true,originalDeadline,"GENERAL_APP_VISUAL")){
                 if(calendar!=null)fresh.attachCalendarRead(calendar.grant);
                 freshNeed(graph.sha256.equals(fresh.graph.sha256)&&graph.window.same(fresh.graph.window)
@@ -1713,7 +1765,13 @@ final class GeneralAppObservation implements AutoCloseable {
                 final String attempt=UUID.randomUUID().toString();
                 GeneralAppResource.PreparedVisual prepared=run.resource.prepareVisual(fresh.after,attempt,modelRunId,
                         id,graph.sha256,graph.window.set.sha256,visual,action,originalDeadline);
-                GeneralAppVisualCapture.Fresh actual=visual.capturePrepared(fresh,prepared);
+                final GeneralAppVisualCapture.Fresh actual;
+                try{actual=visual.capturePrepared(fresh,prepared);}
+                catch(GeneralAppVisualCapture.UnsentPixelsChanged changed){
+                    if(calendar==null)throw changed;
+                    // This is before the claim file, stampClaim, claimAction and send.
+                    throw calendar.changedBeforeDateClaim(this,action,modelRunId,attempt,originalDeadline,changed);
+                }
                 JSONObject receipt=new JSONObject().put("schema","hepta.general-app-action-attempt.v1")
                         .put("attempt_id",attempt).put("task_id",run.task).put("generation",run.resource.generation).put("model_run_id",modelRunId)
                         .put("owner_sha256",run.intent.ownerSha256).put("authorization_sha256",run.authorization.sha256)
@@ -1997,6 +2055,70 @@ final class GeneralAppObservation implements AutoCloseable {
     static long finalWindowReadDeadline(boolean actionPreparation,long now,long originalDeadline){
         needUnchecked(now>=0&&now<originalDeadline&&now<=Long.MAX_VALUE-9500,"GENERAL_APP_WINDOW_READ_BUDGET");
         return Math.min(originalDeadline,now+9500);
+    }
+
+    /** One rejected original model proposal. It is not an action receipt or
+     * a stale-frame exception and cannot enter accepted tool history. */
+    static final class GroundingRejection extends IllegalArgumentException {
+        private final String original;
+        private GroundingRejection(JSONObject evidence){super("GENERAL_APP_CLICK_GROUNDING_REQUIRED");original=evidence.toString();}
+        JSONObject evidence()throws Exception{return new JSONObject(original);}
+    }
+    static JSONArray groundingNavigationNodes(JSONObject observation)throws Exception{
+        need("hepta.general-app-observation.v1".equals(observation.getString("schema"))
+                &&Boolean.TRUE.equals(observation.get("complete")),"GENERAL_GROUNDING_ORIGINAL_OBSERVATION");
+        JSONArray nodes=observation.getJSONArray("click_nodes");JSONObject policies=observation.getJSONObject("action_policy");
+        need(nodes.length()<=MAX_TARGETS,"GENERAL_GROUNDING_MENU_BOUND");
+        JSONArray available=new JSONArray();Set<String> seen=new java.util.HashSet<>();
+        for(int i=0;i<nodes.length();i++){
+            String node=nodes.getString(i);need(node.matches("n[0-9]{1,5}")&&seen.add(node),"GENERAL_GROUNDING_MENU_ID");
+            if("ordinary_local_navigation".equals(policies.getString(node)))available.put(node);
+        }
+        return available;
+    }
+    static GroundingRejection groundingRejection(JSONObject observation,String node,String model)throws Exception{
+        JSONArray available=groundingNavigationNodes(observation);
+        need(node!=null&&node.matches("n[0-9]{1,5}")&&model!=null&&model.matches("[0-9a-f]{32}")
+                &&"human_confirmation_required".equals(observation.getJSONObject("action_policy").getString(node)),
+                "GENERAL_GROUNDING_REJECTED_CLICK");
+        boolean offered=false;JSONArray clicks=observation.getJSONArray("click_nodes");
+        for(int i=0;i<clicks.length();i++)offered|=node.equals(clicks.getString(i));
+        need(offered,"GENERAL_GROUNDING_NOT_OFFERED");
+        JSONObject out=new JSONObject().put("schema","hepta.general-app-grounding-rejection.v1");
+        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256",
+                "observation_id","graph_sha256","package","display_id","window_id","task_id_android"})out.put(key,observation.get(key));
+        out.put("model_run_id",model).put("action","click").put("node_id",node)
+                .put("reason","UNKNOWN_CLICK_WITHOUT_OBSERVED_SEMANTICS").put("source_navigation_nodes",available)
+                .put("accepted",false).put("dispatch_attempted",false).put("input_claim_reserved",false)
+                .put("approval_created",false).put("phone_input",false).put("business_success_verified",false)
+                .put("original_budget_only",true).put("grants_action_authority",false);
+        return new GroundingRejection(out);
+    }
+    static JSONObject checkedGroundingRejection(GroundingRejection rejected,JSONObject observation,
+            ActionDecision action,String model)throws Exception{
+        need(rejected!=null&&action!=null&&"click".equals(action.action)&&!action.visualPoint()
+                &&action.toolChildOrigin==null,"GENERAL_GROUNDING_REJECTION_ORIGIN");
+        JSONObject value=rejected.evidence();
+        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256",
+                "observation_id","graph_sha256","package","display_id","window_id","task_id_android"})
+            need(observation.get(key).equals(value.get(key)),"GENERAL_GROUNDING_REJECTION_BINDING");
+        need(model.equals(value.getString("model_run_id"))&&action.nodeId.equals(value.getString("node_id"))
+                &&"hepta.general-app-grounding-rejection.v1".equals(value.getString("schema")),"GENERAL_GROUNDING_REJECTION_PROPOSAL");
+        for(String key:new String[]{"accepted","dispatch_attempted","input_claim_reserved","approval_created","phone_input",
+                "business_success_verified","grants_action_authority"})
+            need(Boolean.FALSE.equals(value.get(key)),"GENERAL_GROUNDING_REJECTION_EFFECT");
+        return value;
+    }
+    static void appendGroundingFeedback(JSONObject prompt,JSONObject rejected,JSONObject current)throws Exception{
+        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256","package"})
+            need(current.get(key).equals(rejected.get(key)),"GENERAL_GROUNDING_FEEDBACK_SCOPE");
+        need("hepta.general-app-grounding-rejection.v1".equals(rejected.getString("schema"))
+                &&Boolean.FALSE.equals(rejected.get("accepted"))&&Boolean.FALSE.equals(rejected.get("dispatch_attempted"))
+                &&current.getString("observation_id").equals(prompt.getString("observation_id")),"GENERAL_GROUNDING_FEEDBACK_ORIGIN");
+        prompt.put("tool_rejection",new JSONObject().put("reason",rejected.getString("reason"))
+                .put("previous_observation_id",rejected.getString("observation_id")).put("previous_node_id",rejected.getString("node_id"))
+                .put("input_sent",false).put("current_navigation_nodes",groundingNavigationNodes(current))
+                .put("replan","The previous click had no verifiable meaning and was not sent. Choose a currently offered semantic control or type directly in an offered field when the original task permits it. Old node IDs grant no current action. Confirmation for meaningful consequential actions is unchanged."));
     }
 
     static final class StaleFrame extends java.io.IOException {

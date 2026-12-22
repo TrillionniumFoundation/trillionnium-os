@@ -15,6 +15,7 @@ final class ProductSearchWorkflow {
     static final String PACKAGE="com.xiaomi.shop";
     static final long MAX_WORKFLOW_MS=120000,MAX_FRAME_AGE_MS=5000,TRANSITION_MS=10000;
     static final int INPUTS=3,MAX_INITIAL_BACK_INPUTS=1,MAX_INPUTS_WITH_INITIAL_BACK=INPUTS+MAX_INITIAL_BACK_INPUTS,MAX_RAW_BYTES=16384,MAX_CAPTURES=12;
+    static final int MAX_HOME_PENDING_CAPTURES=MAX_CAPTURES-4;
     static final class Plan {
         final String raw,query,sha;
         private Plan(String raw,String query){this.raw=raw;this.query=query;sha=hash(raw);}
@@ -84,7 +85,7 @@ final class ProductSearchWorkflow {
 
 
     enum Role {OPEN_SEARCH,QUERY_FIELD,NORMAL_SEARCH,INITIAL_SCOPED_BACK}
-    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE}
+    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE,HOME_PENDING}
     static final class Choice {
         final Role role;final String node,label;
         Choice(Role role,String node,String label){
@@ -228,6 +229,7 @@ final class ProductSearchWorkflow {
     private boolean used,retired,initialBack;private Step active;private IO io;
     private int dispatched,accepted,captures,homeReobservations;private long lastObserved;
     private UnclaimedHomePreparationChanged homeChange;
+    private JSONObject homeReadiness;
     ProductSearchWorkflow(Binding binding,Plan plan,long now){
         need(binding!=null&&plan!=null&&now>=0&&now<binding.workDeadline&&now<=Long.MAX_VALUE-MAX_WORKFLOW_MS,"WORKFLOW_BUDGET");
         plan.requireOwner(binding.owner);this.binding=binding;this.plan=plan;began=now;lastObserved=now;
@@ -239,6 +241,7 @@ final class ProductSearchWorkflow {
             requireCurrent();boolean enteredHome;
             Frame initial=capture();
             try{
+                if(initial.phase==Phase.HOME_PENDING){Frame pending=initial;initial=null;initial=awaitHomeContent(pending);}
                 if(initial.phase==Phase.UNAVAILABLE){
                     need(!initialBack&&accepted==0&&dispatched==0&&active==null
                             &&binding.maximumInputs>=MAX_INPUTS_WITH_INITIAL_BACK,"INITIAL_BACK_BUDGET_OR_REPLAY");
@@ -288,6 +291,42 @@ final class ProductSearchWorkflow {
             try{runtime.publishTerminal(result);}catch(Exception publication){failure.addSuppressed(publication);}
             throw new Failure("PRODUCT_SEARCH_WORKFLOW_STOPPED_"+code(failure),failure,result);
         }finally{retired=true;active=null;io=null;}
+    }
+    /** Before any claim only: discard complete empty-home frames, never replay model or input. */
+    private Frame awaitHomeContent(Frame first)throws Exception{
+        Frame current=first;boolean returned=false;JSONArray discarded=new JSONArray();
+        final long end=first.started+Math.min(deadline-first.started,TRANSITION_MS);
+        homeReadiness=new JSONObject().put("schema","hepta.product-home-content-readiness.v1")
+                .put("recognition","complete_empty_selected_home.v1").put("started_elapsed_ms",first.started)
+                .put("deadline_elapsed_ms",end).put("maximum_pending_captures",MAX_HOME_PENDING_CAPTURES)
+                .put("maximum_pause_ms",1000).put("discarded_observation_ids",discarded)
+                .put("ready",false).put("input_claims_created_during_readiness",0).put("model_or_input_replayed",false)
+                .put("original_deadlines_extended",false).put("grants_action_authority",false);
+        try{
+            while(true){
+                requireCurrent();need(io.now()<end,"INITIAL_HOME_CONTENT_DEADLINE");
+                need(current.windowId==first.windowId&&current.androidTaskId==first.androidTaskId
+                        &&current.windowSetSha.equals(first.windowSetSha),"INITIAL_HOME_CONTENT_SAME_OWNED_WINDOW");
+                need(!initialBack&&accepted==0&&dispatched==0&&active==null&&children.length()==0
+                        &&homeChange==null,"INITIAL_HOME_CONTENT_PRECLAIM_ONLY");
+                if(current.phase!=Phase.HOME_PENDING){
+                    need(current.phase==Phase.HOME||current.phase==Phase.EDITOR,"INITIAL_HOME_CONTENT_READY_PAGE_REQUIRED");
+                    need(captures<=MAX_HOME_PENDING_CAPTURES,"INITIAL_HOME_CONTENT_CAPTURE_RESERVE");
+                    homeReadiness.put("ready",true).put("ready_observation_id",current.id);
+                    returned=true;return current;
+                }
+                need(current.choices.isEmpty()&&current.query.isEmpty()&&!current.independentVerified&&!current.queryVerified,
+                        "INITIAL_HOME_CONTENT_NO_INPUT_ROLE");
+                discarded.put(current.id);current.close();current=null;
+                need(discarded.length()<MAX_HOME_PENDING_CAPTURES,"INITIAL_HOME_CONTENT_NOT_READY");
+                requireCurrent();need(io.now()<end,"INITIAL_HOME_CONTENT_DEADLINE");
+                io.pause(Math.min(1000,end-io.now()));requireCurrent();
+                need(io.now()<end,"INITIAL_HOME_CONTENT_DEADLINE");current=capture(end);
+            }
+        }finally{
+            if(!returned&&current!=null)current.close();
+            homeReadiness.put("finished_elapsed_ms",io.now());
+        }
     }
     private Frame reobserveHome(UnclaimedHomePreparationChanged changed)throws Exception{
         requireCurrent();
@@ -409,6 +448,7 @@ final class ProductSearchWorkflow {
                 .put("automatic_retry",false).put("failure_code",nil(failure)).put("terminal_record_grants_authority",false);
         if(homeChange!=null)value.put("preclaim_home_discard",homeChange.evidence())
                 .put("preclaim_home_reobservations",homeReobservations);
+        if(homeReadiness!=null)value.put("initial_home_readiness",homeReadiness);
         return value;
     }
     private static final class FlatStrings {

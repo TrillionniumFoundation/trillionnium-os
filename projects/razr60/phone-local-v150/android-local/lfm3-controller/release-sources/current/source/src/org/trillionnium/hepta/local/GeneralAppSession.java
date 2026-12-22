@@ -172,7 +172,8 @@ final class GeneralAppSession {
         if(attempt!=null){attempt.requireOwner(owner);attempt.stage("SESSION_ADMISSION_CHECKS");}
         app.requireGeneralAppIdle(false);
         GeneralAppPreferences.requireMode(app,automatic);
-        intent=GeneralAppTaskIntent.parse(owner,budget==null?GeneralAppBudget.STANDARD:budget);authorization=TaskAuthorization.parse(owner);
+        intent=GeneralAppTaskIntent.parse(owner,budget==null?GeneralAppBudget.STANDARD:budget);authorization=TaskAuthorization.parseForGeneralApp(owner);
+        if(!automatic)requireNamedNoteTarget(owner,selected==null?null:selected.target);
         if((!automatic&&selected==null)||!authorization.instructionSha256.equals(intent.ownerSha256))throw new IllegalArgumentException("需明确当前任务与应用选择方式。");
         if(authorization.requireFindAppBeforeOpen||!authorization.allows("open"))
             throw new IllegalStateException("当前指令的方法限制不允许直接打开已选应用；请明确在该应用中执行任务。");
@@ -236,6 +237,10 @@ final class GeneralAppSession {
     /** The real automatic Run uses this exact original Offer and task frame.
      * A visual route can only consume its unique explicit user App clause;
      * ambiguous or absent clauses stop before any visual task/model begins. */
+    static void requireNamedNoteTarget(String owner,org.trillionnium.hepta.background.ProfileInstallation target){
+        if(NotesOwnerIntent.requiresGeneralNotallyTarget(owner)&&!GeneralAppNotallyNotes.supports(target))
+            throw new IllegalArgumentException("本次指令明确指定 NotallyX；需核验实际工作资料 10 的对应已安装应用，不会改用其他应用或个人资料。");
+    }
     static GeneralAppAutoSelection.Entry consumeAutomaticExplicit(LocalRuntimeConfig config,LocalInference inference,
             GeneralAppAutoSelection.Offer offer,TaskAuthorization.Frame frame){
         if(!generalAutomaticToolsConfiguration(config)||inference==null||inference.configuration()!=config||offer==null
@@ -670,6 +675,8 @@ final class GeneralAppSession {
         volatile boolean inModelCall,effectAccepted,queryTyped;volatile String lastEffectGraphSha;int actions,modelRounds;
         final JSONArray stepEvidence=new JSONArray();
         final GeneralAppActionHistory actionHistory;
+        JSONObject lastGroundingRejection;
+        final JSONArray groundingRejections=new JSONArray();
         final GeneralAppReadTaskResult.Progress readTask;
         final GeneralAppShoppingTransaction.Progress shopping;
         final GeneralAppCalculatorResult.Progress calculator;
@@ -749,6 +756,7 @@ final class GeneralAppSession {
                     automaticOffer.requireDecisionSource(automaticCandidate,routingModelEvidence!=null);
                     selected=automaticOffer.resolve(session.app,automaticCandidate);
                 }else GeneralAppPreferences.requireCurrent(session.app,selected);
+                requireNamedNoteTarget(intent.owner,selected.target);
                 requireCataloguePreparationCurrent();
             }
             finally{PREPARING.remove();}
@@ -1021,8 +1029,8 @@ final class GeneralAppSession {
                 if(GeneralAppPermissionPreparation.eligible(permissionStart,intent.owner,resource.target()))
                     permissionPreparation=new GeneralAppPermissionPreparation(this,permissionStart);
                 resource.start(permissionPreparation);requireCurrent();
-                readTask.bind(resource.target().packageName,resource.generation,authorization.sha256,
-                        resource.target().sha256,resource.display,workDeadline());
+                readTask.bindSelected(selected.choice,resource.target(),resource.generation,authorization.sha256,
+                        resource.display,workDeadline());
                 shopping.bind(resource.target().packageName,resource.generation,authorization.sha256,
                         resource.target().sha256,resource.target().profile.userId,resource.display,workDeadline());
                 calculator.bind(resource.target().packageName,resource.generation,authorization.sha256,
@@ -1126,7 +1134,22 @@ final class GeneralAppSession {
                         if(generalGuiOwlAxImageToolsConfiguration(runtime.configuration())){
                             view.requireGuiOwlAxImage();if(action.visualPoint())throw new IllegalStateException("GENERAL_GUI_AX_PIXEL_INPUT_NOT_OFFERED");
                         }
-                        JSONObject effect=view.dispatch(action,reply.modelRunId);
+                        JSONObject effect;
+                        try{effect=view.dispatch(action,reply.modelRunId);}
+                        catch(GeneralAppObservation.GroundingRejection rejected){
+                            requireCurrent();
+                            JSONObject refusal=GeneralAppObservation.checkedGroundingRejection(rejected,view.evidence,action,reply.modelRunId)
+                                    .put("step",step+1).put("grammar_sha256",grammar.sha256)
+                                    .put("model_rounds_used",modelRounds).put("max_model_rounds",intent.budget.maxRounds)
+                                    .put("original_work_deadline_elapsed_ms",workDeadline());
+                            MobiMindPrivateFiles.writeNew(new File(resource.directory,"grounding-rejection-"+reply.modelRunId+".json"),
+                                    refusal.toString().getBytes(StandardCharsets.UTF_8));
+                            lastGroundingRejection=refusal;
+                            groundingRejections.put(refusal);
+                            session.state(this,"这次点击缺少可核实的控件语义，正在原任务剩余预算内重新判断……");
+                            continue;
+                        }
+                        lastGroundingRejection=null;
                         // Data-only completion clock: sampled only after the original synchronous wait returned.
                         final long acceptedWaitReturnedAt="wait".equals(action.action)?SystemClock.elapsedRealtime():-1;
                         boolean calculatorUnverified=GeneralAppCalculatorResult.continueUnverifiedSuccess(action.action,action.status,view.calculatorResult);
@@ -1208,6 +1231,9 @@ final class GeneralAppSession {
                 if(!cancellationDrained)failure="原任务取消工作仍未排空，暂不允许新任务。";
                 if(!visualCaptureDrained)failure="原任务的系统截图回调尚未返回，保留原会话等待退出确认。";
                 final LastObservation.Snapshot terminalObservation=lastObservation.snapshot();
+                final JSONObject productFailureDetails=XiaomiHomeReadOnlyContract.productFailureDetail(
+                        preparationFailure,productSearchWorkflowResult,observationReadiness,task,
+                        resource==null?null:resource.generation,resource==null?null:resource.target().sha256,actions);
                 try{
                     if(terminalObservation!=null)observed=terminalObservation.copy();
                     if(permissionPreparation!=null)permissionPreparation.writeResult(failure);
@@ -1234,7 +1260,7 @@ final class GeneralAppSession {
                             .put("task_id",task).put("generation",resource.generation).put("owner_sha256",intent.ownerSha256)
                             .put("intent_sha256",intent.sha256)
                             .put("target_sha256",resource.target().sha256).put("model_profile",runtime.configuration().profile.id)
-                            .put("runtime_generation",runtime.id).put("model_rounds",modelRounds).put("steps",stepEvidence)
+                            .put("runtime_generation",runtime.id).put("model_rounds",modelRounds).put("steps",stepEvidence).put("grounding_rejections",groundingRejections)
                             .put("application_selection",automaticSelectionEvidence==null?JSONObject.NULL:automaticSelectionEvidence)
                             .put("routing_model_requests",routingModelRequested?1:0)
                             .put("initial_window_readiness",initialWindowReadiness==null?JSONObject.NULL:initialWindowReadiness)
@@ -1260,6 +1286,7 @@ final class GeneralAppSession {
                             .put("visual_capture_drained",visualCaptureDrained)
                             .put("physical_input_count",0).put("external_model_used",false)
                             .put("error",failure==null?JSONObject.NULL:failure);
+                        if(productFailureDetails!=null)terminal.put("product_search_failure_detail",productFailureDetails);
                         if(shopping.matched())terminal.put("shopping_transaction",shopping.terminal(goal));
                         resource.publishTaskTerminal(terminal,known);}
                 }catch(Exception unknown){known=false;failure=HeptaAccessibilityService.message(unknown);}
@@ -1272,7 +1299,9 @@ final class GeneralAppSession {
                     terminal="本次任务已停止，原目录核验进程退出尚未确认。原句柄保留；请点击停止核验退出。";
                 if(independentProductSummary!=null)terminal+="\n独立读回："+independentProductSummary;
                 if(modelSummary!=null)terminal+="\n模型报告："+modelSummary;
-                if(failure!=null)terminal+="\n"+failure;session.finish(this,terminal);
+                if(failure!=null)terminal+="\n"+failure;
+                if(productFailureDetails!=null)terminal+="\n"+productFailureDetails.optString("user_message");
+                session.finish(this,terminal);
             }
         }
 

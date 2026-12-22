@@ -661,7 +661,9 @@ public final class LocalTaskController implements AutoCloseable {
                     ||backgroundSelection.profileTarget==null||!"preview_open_sku".equals(manualOwner.purpose)||!config.profile.visual()
                     ||!inference.acceptsObservedImage()||!inference.modelOutputDispatchAllowed()||config.visualObservationOnly))
                 throw new IllegalStateException("manual fixture currently requires the explicit visual-tools detail-to-SKU owner; later page routes are unbound");
-            requireLfm3VlToolsSelection(config,instruction,authorization.authorization,backgroundSelection,completion.nativeGoal());
+            if(XiaomiHomeReadOnlyContract.recognizes(instruction))
+                requireXiaomiHomeReadOnlySelection(taskId,instruction,authorization,backgroundSelection,deadline);
+            else requireLfm3VlToolsSelection(config,instruction,authorization.authorization,backgroundSelection,completion.nativeGoal());
             if(CALENDAR_WINDOW_PROBE_OWNER.equals(instruction))
                 requireCalendarWindowProbeSelection(taskId,instruction,authorization,backgroundSelection,deadline);
             boolean managedNotes=backgroundSelection!=null&&backgroundSelection.profileTarget!=null
@@ -733,6 +735,11 @@ public final class LocalTaskController implements AutoCloseable {
                 observation=runCalendarWindowProbeOnly(taskId,instruction,evidence,authorization,background,backgroundSelection,scope,deadline);
                 finalStatus="partial";summary="只读窗口通道诊断已完成；未启动模型或执行输入，未验证业务完成。";
                 return; // The unchanged finally owns actual lease/model-slot cleanup and clean terminal persistence.
+            }
+            if(XiaomiHomeReadOnlyContract.recognizes(instruction)){
+                observation=runXiaomiHomeReadOnly(taskId,instruction,evidence,authorization,background,backgroundSelection,scope,deadline);
+                finalStatus="partial";summary="已保存小米商城后台初始画面、完整无障碍观察及Activity任务归属；没有启动模型或执行商品查询。";
+                return; // Original finally closes this same lease and publishes the actual cleanup separately.
             }
             if(backgroundSelection!=null&&backgroundSelection.taskTarget.webHelper()){
                 activeWebTask=new WebFlightSession(service,taskId,instruction,authorization,background,filesRoot,evidence,completion,
@@ -1457,6 +1464,87 @@ public final class LocalTaskController implements AutoCloseable {
                     if(selected!=null&&listener==selected&&!running&&taskId.equals(currentTaskId))selected.onFinished(result);
                 }
             }});
+        }
+    }
+
+
+    private void requireXiaomiHomeReadOnlySelection(String id,String owner,TaskAuthorization.Gate authorization,
+            BackgroundSession.Selection selection,long taskDeadline)throws Exception{
+        checkActive(taskDeadline);
+        if(!XiaomiHomeReadOnlyContract.recognizes(owner)||!id.equals(currentTaskId)||selection==null
+                ||!selection.independentProfileDisplay||selection.independentPersonalDisplay||selection.controllerUi!=null
+                ||selection.profileTarget==null||!org.trillionnium.hepta.background.ProfileTarget.XIAOMI.equals(selection.initialPackage)
+                ||!selection.allowedPackages.equals(java.util.Collections.singletonList(org.trillionnium.hepta.background.ProfileTarget.XIAOMI))
+                ||selection.taskTarget==null||!selection.taskTarget.explicitSelection||selection.taskTarget.webHelper()
+                ||selection.taskTarget.nativeGoal!=null||selection.taskTarget.profileTarget!=selection.profileTarget
+                ||activeNativeTask!=null||activeNativeSearch!=null||activeWebTask!=null)
+            throw new IllegalStateException("小米只读诊断必须绑定唯一已选工作资料实例及原始固定请求");
+        XiaomiHomeReadOnlyContract.requireProfile(selection.profileTarget);
+        service.requireTaskAuthorization(id,authorization);authorization.ready();
+        authorization.authorization.requireOwner(owner);selection.requireTaskTarget(owner,authorization.authorization);
+        if(!authorization.authorization.allowedTools.equals(new java.util.TreeSet<String>(java.util.Arrays.asList("open","wait"))))
+            throw new IllegalStateException("小米只读诊断仅允许打开应用和等待");
+        synchronized(handleLock){if(activeInference!=null)throw new IllegalStateException("小米只读诊断不能复用活动模型请求");}
+    }
+
+    private PhoneObservation runXiaomiHomeReadOnly(final String id,String owner,File directory,
+            TaskAuthorization.Gate authorization,BackgroundSession background,BackgroundSession.Selection selection,
+            QualificationScopeConfig.Bound scope,long taskDeadline)throws Exception{
+        Exception first=null;
+        JSONObject diagnostic=new JSONObject().put("schema",XiaomiHomeReadOnlyContract.SCHEMA)
+                .put("task_id",id).put("owner",owner).put("owner_sha256",authorization.authorization.instructionSha256)
+                .put("task_authorization_sha256",authorization.authorization.sha256)
+                .put("source","original_owned_raw_observation").put("started_elapsed_ms",SystemClock.elapsedRealtime())
+                .put("original_task_deadline_elapsed_ms",taskDeadline).put("status","started")
+                .put("readonly_observation_verified",false).put("model_requested",false).put("native_model_requests",0)
+                .put("business_steps",0).put("target_app_touch_input_attempts",0).put("grants_dispatch",false)
+                .put("business_verified",false).put("homepage_semantics_verified",false).put("resumed_activity_observed",false)
+                .put("cleanup_claimed",false).put("automatic_resume",false);
+        try{
+            requireXiaomiHomeReadOnlySelection(id,owner,authorization,selection,taskDeadline);
+            JSONObject originalRequest=XiaomiHomeReadOnlyContract.currentRequest(service);
+            diagnostic.put("request",originalRequest);
+            if(scope==null||scope.restricted()||background==null||background.selection!=selection
+                    ||!background.usesExperimentalPublicOwnGroup()||!id.equals(background.taskId)
+                    ||!authorization.authorization.instructionSha256.equals(background.ownerSha256)
+                    ||background.profileTarget()!=selection.profileTarget||background.displayId()<=1)
+                throw new IllegalStateException("小米只读诊断缺少原始 owned 后台租约");
+            scope.verifyUnchanged();background.requireActive();background.verifyProfileInstallation();checkActive(taskDeadline);
+            diagnostic.put("profile_target_wire",background.profileTarget().wire())
+                    .put("target_sha256",background.profileTarget().sha256)
+                    .put("background_generation",background.generation).put("display_id",background.displayId());
+            // Exactly one original read entry. Its existing 512-node/15-second limits,
+            // callback currentness, whole-graph checks and screenshot ownership remain in force.
+            PhoneObservation observed=awaitObservationRaw(id,directory,authorization,taskDeadline);
+            requireXiaomiHomeReadOnlySelection(id,owner,authorization,selection,taskDeadline);
+            if(observed==null||observed.profileTarget==null||observed.profileWindow==null
+                    ||!background.profileTarget().same(observed.profileTarget)
+                    ||!background.generation.equals(observed.backgroundGeneration)
+                    ||observed.windowMetadata==null||observed.windowMetadata.displayId==null
+                    ||observed.windowMetadata.displayId.intValue()!=background.displayId()
+                    ||observed.screenshot==null||!observed.screenshot.getCanonicalFile().getParentFile().equals(directory.getCanonicalFile())
+                    ||service.observationReadWorkPending()||service.actionWorkPending()||service.nativeCancellationWorkPending())
+                throw new IllegalStateException("小米只读观察的同任务窗口、PNG或读取退出证明不完整");
+            service.requireScopeObservation(id,observed);service.requireBackgroundObservation(id,observed);
+            service.requireAuthorizationObservation(id,authorization,observed);scope.verifyUnchanged();
+            MobiMindPrivateFiles.Read png=MobiMindPrivateFiles.read(observed.screenshot,XiaomiHomeReadOnlyContract.MAX_PNG_BYTES,true);
+            diagnostic.put("observation",observed.toEvidenceJson())
+                    .put("window_ownership_wire",observed.profileWindow.wire())
+                    .put("activity_task_ownership",new JSONObject(observed.profileWindow.evidence()))
+                    .put("expected_launch_component",background.profileTarget().component)
+                    .put("screenshot",new JSONObject().put("file",observed.screenshot.getName()).put("bytes",png.bytes.length)
+                            .put("sha256",HeptaAccessibilityService.sha(png.bytes)).put("width",observed.width).put("height",observed.height));
+            diagnostic.put("capture_verified_elapsed_ms",SystemClock.elapsedRealtime());
+            JSONObject verified=XiaomiHomeReadOnlyContract.validateCapture(diagnostic,png.bytes);
+            requireXiaomiHomeReadOnlySelection(id,owner,authorization,selection,taskDeadline);
+            background.requireActive();background.verifyProfileInstallation();scope.verifyUnchanged();checkActive(taskDeadline);
+            diagnostic.put("verification",verified).put("readonly_observation_verified",true).put("status","observed");
+            return observed;
+        }catch(Exception error){first=error;diagnostic.put("status","failed")
+                .put("first_failure_class",error.getClass().getName()).put("first_failure",HeptaAccessibilityService.message(error));throw error;}
+        finally{
+            try{diagnostic.put("finished_elapsed_ms",SystemClock.elapsedRealtime());record(directory,XiaomiHomeReadOnlyContract.FILE,diagnostic);}
+            catch(Exception writeFailure){if(first!=null)first.addSuppressed(writeFailure);else throw writeFailure;}
         }
     }
 

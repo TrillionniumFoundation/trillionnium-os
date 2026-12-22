@@ -147,6 +147,29 @@ final class GeneralAppProductSearchTool {
                     &&plan.query.equals(proposal.fields().getString("query")),"ORIGINAL_MODEL_OWNER_CHANGED");
             plan.requireOwner(run.intent.owner);
         }
+        /** Only the entered original workflow may own a complete pending home read.
+         * No Child, claim, action, Back role or model request is created here. */
+        void requireUnclaimedHomeReadiness(GeneralAppObservation view,long originalReadDeadline)throws Exception{
+            requireCurrent();
+            need(entered&&!retired&&run.productSearchGrant==this&&run.actions==0
+                    &&run.consumedAttempts.isEmpty()&&run.modelRounds==1&&run.round==null
+                    &&view!=null&&view.run==run&&view.graph.run==run
+                    &&view.started>=workflow.began&&view.completed>=view.started
+                    &&originalReadDeadline<=workflow.deadline&&originalReadDeadline<=binding.workDeadline
+                    &&SystemClock.elapsedRealtime()<originalReadDeadline,"PENDING_HOME_ORIGINAL_UNCLAIMED_WORKFLOW");
+            view.requireProductSearchWorkflowSource();
+            JSONArray rows=view.graph.json();
+            need(ProductSearchFields.initialHomeContentPending(rows,view.graph.window.set.rows,
+                    view.graph.window.display,view.graph.window.id,view.graph.window.task)
+                    &&ProductSearchFields.emptySelectedHome(rows,view.graph.window.id),"PENDING_HOME_COMPLETE_PINNED_SHELL");
+            ProductSearchFields fields=ProductSearchFields.inspect(rows,view.graph.window.id,false);
+            need(fields.phase==ProductSearchWorkflow.Phase.HOME_PENDING
+                    &&fields.open==null&&fields.field==null&&fields.normal==null&&fields.query.isEmpty()
+                    &&!view.goalVerified&&!Boolean.TRUE.equals(view.productResult.get("verified"))
+                    &&!Boolean.TRUE.equals(view.productResult.get("this_task_submitted_query_verified")),
+                    "PENDING_HOME_HAS_NO_INPUT_OR_RESULT_ROLE");
+            requireCurrent();
+        }
         private JSONObject execute()throws Exception {
             synchronized(this){need(!entered&&!retired,"GRANT_REPLAYED");entered=true;}
             try{

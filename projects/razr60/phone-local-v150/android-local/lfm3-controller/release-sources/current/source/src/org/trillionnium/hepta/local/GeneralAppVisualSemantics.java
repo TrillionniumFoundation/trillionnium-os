@@ -30,6 +30,11 @@ final class GeneralAppVisualSemantics {
         this.source=source;this.boxes=Collections.unmodifiableList(new ArrayList<Box>(boxes));this.evidence=evidence;
     }
     static GeneralAppVisualSemantics read(GeneralAppObservation view,GeneralAppVisualCapture source,long deadline)throws Exception {
+        return read(view,source,deadline,null);
+    }
+    static GeneralAppVisualSemantics read(GeneralAppObservation view,GeneralAppVisualCapture source,long deadline,
+            GeneralAppCalendarDateTool.UnclaimedDatePixelsChanged reobserve)throws Exception {
+        if(reobserve!=null)reobserve.requireNewOcr(view,source,deadline);
         GeneralAppSession.Run run=view.run;run.requireCurrent();source.requireStoredImage();
         need(source.frame.observationId.equals(view.id)&&deadline>SystemClock.elapsedRealtime(),"GENERAL_VISUAL_OCR_SOURCE");
         final NativeCalendarOcrCancellation scope=new NativeCalendarOcrCancellation(run.cancelled);
@@ -57,7 +62,7 @@ final class GeneralAppVisualSemantics {
             List<Box> boxes=new ArrayList<Box>();int textBytes=0;JSONArray rows=new JSONArray();
             JSONArray rawRows=new JSONArray();int emptyTextRows=0;
             Exception rawAuditFailure=null;
-            try{persistRaw(view,source,output,started,returned,deadline);}
+            try{persistRaw(view,source,output,started,returned,deadline,reobserve!=null);}
             catch(Exception failure){rawAuditFailure=failure;}
             scope.requireHealthy();run.requireCurrent();held.unchangedPath();source.requireStoredImage();
             need(!scope.isCancelled()&&SystemClock.elapsedRealtime()<deadline,"GENERAL_VISUAL_OCR_RESULT_BINDING");
@@ -101,7 +106,8 @@ final class GeneralAppVisualSemantics {
     /** Diagnostic data only. Preserve the engine rows before the original box
      * gate; this record cannot supply geometry, policy or input authority. */
     private static void persistRaw(GeneralAppObservation view,GeneralAppVisualCapture source,
-            org.trillionnium.hepta.ocr.PpOcrTinyBridge.Output output,long started,long returned,long deadline)throws Exception {
+            org.trillionnium.hepta.ocr.PpOcrTinyBridge.Output output,long started,long returned,long deadline,
+            boolean reobservedCalendar)throws Exception {
         JSONArray rows=new JSONArray();int remaining=32768;boolean complete=true;int index=0;
         for(org.trillionnium.hepta.ocr.PpOcrTinyBridge.TextBox box:output.boxes){
             JSONObject row=rawBox(index++,box==null,box==null?null:box.text,box==null?0:box.score,
@@ -130,9 +136,17 @@ final class GeneralAppVisualSemantics {
         byte[] bytes=value.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
         need(bytes.length<=524288,"GENERAL_VISUAL_OCR_RAW_AUDIT_BOUND");
         String grant=source.evidence.optString("calendar_read_grant_id","");
-        need(grant.isEmpty()||grant.matches("[0-9a-f]{32}"),"GENERAL_VISUAL_OCR_RAW_GRANT");
-        String name=grant.isEmpty()?"visual-ocr-"+view.id+"-raw.json":"calendar-tool-"+grant+"-ocr-raw.json";
+        String name=rawAuditName(grant,view.id,reobservedCalendar);
         MobiMindPrivateFiles.writeNew(new java.io.File(view.run.resource.directory,name),bytes);
+    }
+    /** Naming only. The optional second name is selected above by a live
+     * pre-claim witness; repeating either write still fails writeNew. */
+    static String rawAuditName(String grant,String observation,boolean reobservedCalendar)throws Exception{
+        need(grant!=null&&(grant.isEmpty()||grant.matches("[0-9a-f]{32}"))
+                &&observation!=null&&observation.matches("[0-9a-f]{32}")
+                &&(!reobservedCalendar||!grant.isEmpty()),"GENERAL_VISUAL_OCR_RAW_GRANT");
+        return grant.isEmpty()?"visual-ocr-"+observation+"-raw.json"
+                :"calendar-tool-"+grant+(reobservedCalendar?"-ocr-reobserve-raw.json":"-ocr-raw.json");
     }
     /** Pure bounded serialization; non-finite scores use explicit text/bits,
      * never an invented finite confidence. Invalid bounds remain unchanged. */

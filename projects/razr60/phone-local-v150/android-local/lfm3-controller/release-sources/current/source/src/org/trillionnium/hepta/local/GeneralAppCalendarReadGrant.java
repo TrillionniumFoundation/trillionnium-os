@@ -38,6 +38,9 @@ final class GeneralAppCalendarReadGrant {
     private CtripFlightFields.Form openingForm;
     private long openingDeadline=Long.MAX_VALUE;
     private String openingReplan;
+    final GeneralAppCalendarDateTool.DateReadBudget dateReadBudget=new GeneralAppCalendarDateTool.DateReadBudget();
+    private GeneralAppCalendarDateTool.Child rejectedDateChild;
+    private String dateReplan;
 
     static GeneralAppCalendarReadGrant begin(GeneralAppSession.Run run,LocalInference.CurrentTask original,
             LiteRtInferenceAdapter.SearchRequest request,LiteRtInferenceAdapter.SearchProposal proposal,
@@ -155,6 +158,43 @@ final class GeneralAppCalendarReadGrant {
         // retired at the pre-claim gate; the same grant/origin stays consumed.
         activeChild=null;phase=0;
     }
+    long datePreparationDeadline(GeneralAppCalendarDateTool.Child child,long proposed)throws Exception {
+        requireChild(child,true);
+        need(proposed<=deadline,"DATE_PREPARATION_ORIGINAL_TOOL_DEADLINE");
+        return dateReadBudget.fix(proposed,SystemClock.elapsedRealtime());
+    }
+    static void requireUnclaimedDateFacts(int initial,int actual,String openAttempt,String dateAttempt,
+            long openReturned,long dateReturned,String openReceipt,String dateReceipt,
+            boolean readBackIssued,boolean selectedReading){
+        need(actual==initial+1&&openAttempt!=null&&dateAttempt==null&&openReturned>=0&&dateReturned<0
+                &&openReceipt!=null&&dateReceipt==null&&!readBackIssued&&!selectedReading,
+                "DATE_HAS_NO_CLAIM_SEND_OR_RETURN");
+    }
+    synchronized void requireUnclaimedDate(GeneralAppCalendarDateTool.Child child)throws Exception {
+        requireChild(child,true);
+        need(child.point,"DATE_POINT_CHILD_REQUIRED");
+        requireUnclaimedDateFacts(initialActions,run.actions,openAttempt,dateAttempt,openReturned,dateReturned,
+                openReceipt,dateReceipt,readBackIssued,selectedReading!=null);
+    }
+    synchronized void beginDateReobserve(GeneralAppCalendarDateTool.UnclaimedDatePixelsChanged changed)throws Exception {
+        need(changed!=null&&dateReplan==null&&rejectedDateChild==null,"ONE_DATE_PRECLAIM_REOBSERVATION");
+        requireUnclaimedDate(changed.child);changed.claim(this);
+        dateReadBudget.reject(changed.overall,changed.pixels.prepared.inputDeadline,SystemClock.elapsedRealtime());
+        rejectedDateChild=changed.child;dateReplan=changed.evidence().toString();
+    }
+    synchronized void finishDateReobserve(GeneralAppCalendarDateTool.UnclaimedDatePixelsChanged changed,
+            GeneralAppObservation current,GeneralAppVisualCapture full,GeneralAppVisualSemantics semantics,
+            GeneralAppCalendarGeometry.Reading reading)throws Exception {
+        requireUnclaimedDate(changed.child);
+        need(rejectedDateChild==changed.child&&dateReplan!=null,"ORIGINAL_REJECTED_DATE_CHILD");
+        requireCalendar(current);current.requireCalendarCurrent(this,dateReadBudget.original(),true);
+        dateReplan=changed.complete(this,current,full,semantics,reading).toString();
+        // The old Child is permanently finished; attempt/receipt/claim state is never cleared.
+        activeChild=null;phase=2;
+    }
+    JSONObject dateReplanEvidence()throws Exception {
+        requireOwnerThread();need(dateReplan!=null,"ACTUAL_DATE_REPLAN_REQUIRED");return new JSONObject(dateReplan);
+    }
     JSONObject openingReplanEvidence()throws Exception {
         requireOwnerThread();need(openingReplan!=null,"ACTUAL_PRECLAIM_REPLAN_REQUIRED");
         return new JSONObject(openingReplan);
@@ -233,6 +273,7 @@ final class GeneralAppCalendarReadGrant {
                 .put("open_attempt_id",openAttempt==null?JSONObject.NULL:openAttempt)
                 .put("date_attempt_id",dateAttempt==null?JSONObject.NULL:dateAttempt)
                 .put("opening_replan",openingReplan==null?JSONObject.NULL:new JSONObject(openingReplan))
+                .put("date_replan",dateReplan==null?JSONObject.NULL:new JSONObject(dateReplan))
                 .put("screenshot_purpose","local_calendar_ocr_only").put("model_observed_image",false)
                 .put("native_authority_created",false).put("deserialization_can_recreate_grant",false);
     }
