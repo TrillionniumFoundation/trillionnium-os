@@ -1,7 +1,7 @@
-# Hepta 509 source
+# Hepta 510 source
 
-This directory is the single current Android source for Hepta 509,
-`0.509.0-local-bg-litert`. `source/` contains the published production source
+This directory is the single current Android source for Hepta 510,
+`0.510.0-local-bg-litert`. `source/` contains the published production source
 projection. `PUBLIC-SOURCE-MANIFEST.json` records the exact members and hashes.
 
 The Android application accepts ordinary task text and uses its selected local

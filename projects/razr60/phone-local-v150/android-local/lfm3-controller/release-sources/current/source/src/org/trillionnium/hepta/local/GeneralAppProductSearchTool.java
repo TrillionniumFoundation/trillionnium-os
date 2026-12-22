@@ -464,6 +464,57 @@ final class GeneralAppProductSearchTool {
         need("open_search".equals(child.step.role)&&"click".equals(action.action)
                 &&child.frame.phase==ProductSearchWorkflow.Phase.HOME,"HOME_OPEN_CHILD_ONLY");
     }
+    static long homePreparationDeadline(GeneralAppObservation source,ActionDecision action,String modelRun,long proposed)throws Exception{
+        requireHomeChild(source,action,modelRun);
+        return ((Child)action.toolChildOrigin).step.homePreparationDeadline(proposed);
+    }
+    /** Called only by Observation's exact target-state rejection, before its
+     * attempt UUID/claim block. The original Child is retired before returning. */
+    static ProductSearchWorkflow.UnclaimedHomePreparationChanged homeChangedBeforeClaim(GeneralAppObservation source,
+            ActionDecision action,String modelRun,GeneralAppObservation rejected,long began,long deadline,
+            GeneralAppObservation.StaleFrame failure)throws Exception{
+        requireHomeChild(source,action,modelRun);Child child=(Child)action.toolChildOrigin;
+        Grant grant=child.grant;
+        need(GeneralAppObservation.targetStateChangedStale(failure)&&grant.run.actions==0
+                &&grant.run.consumedAttempts.isEmpty()&&child.step.ordinal==1&&!child.step.initialBack()
+                &&rejected!=null&&rejected!=source&&rejected.run==grant.run,
+                "EXACT_UNCLAIMED_HOME_REJECTION");
+        grant.requireCurrent();source.requireProductSearchWorkflowSource();rejected.requireProductSearchWorkflowSource();
+        need(source.graph.window.same(rejected.graph.window)
+                &&source.graph.window.set.sha256.equals(rejected.graph.window.set.sha256)
+                &&source.after.taskTokenId.equals(rejected.after.taskTokenId)
+                &&source.after.parentTaskId==rejected.after.parentTaskId,"PRECLAIM_HOME_OWNED_WINDOW_UNCHANGED");
+        ProductSearchFields before=ProductSearchFields.inspect(source.graph.json(),source.graph.window.id,false);
+        ProductSearchFields after=ProductSearchFields.inspect(rejected.graph.json(),rejected.graph.window.id,false);
+        need(before.phase==ProductSearchWorkflow.Phase.HOME&&after.phase==before.phase
+                &&before.open.id.equals(child.step.node)&&before.open.path.equals(after.open.path)
+                &&before.open.id.equals(after.open.id)&&!before.sameHome(after),
+                "TWO_COMPLETE_PINNED_HOME_GROUPS_REQUIRED");
+        // The stale content is never dispatched. Original live identities of
+        // the whole selected subtree and ordered ancestors must still exist.
+        Map<String,Object> originalIdentities=new LinkedHashMap<>(),rejectedIdentities=new LinkedHashMap<>();
+        for(GeneralAppObservation.Node n:source.graph.nodes.values())
+            need(originalIdentities.put(n.path,n.handle)==null,"PRECLAIM_HOME_AMBIGUOUS_PATH");
+        for(GeneralAppObservation.Node n:rejected.graph.nodes.values())
+            need(rejectedIdentities.put(n.path,n.handle)==null,"PRECLAIM_HOME_AMBIGUOUS_PATH");
+        requireHomeReobservationIdentities(originalIdentities,rejectedIdentities,before.open.path);
+        long now=SystemClock.elapsedRealtime();
+        ProductSearchWorkflow.UnclaimedHomePreparationChanged witness=child.step.changedBeforeClaim(rejected.id,
+                rejected.graph.sha256,rejected.graph.window.set.sha256,rejected.started,rejected.completed,
+                began,deadline,now,grant.run.actions,grant.run.consumedAttempts.size());
+        MobiMindPrivateFiles.writeNew(new File(grant.resource.directory,"product-search-child-"+child.step.id+".preclaim.json"),
+                witness.evidence().toString().getBytes(StandardCharsets.UTF_8));
+        return witness;
+    }
+    static void requireHomeReobservationIdentities(Map<String,Object> original,Map<String,Object> current,String targetPath){
+        need(original!=null&&current!=null&&targetPath!=null&&original.size()<=512&&current.size()<=512
+                &&original.get(targetPath)!=null&&current.get(targetPath)!=null,"PRECLAIM_HOME_IDENTITY_INVENTORIES");
+        for(Map.Entry<String,Object> row:original.entrySet()){
+            String path=row.getKey();need(path!=null&&row.getValue()!=null,"PRECLAIM_HOME_IDENTITY_ROW");
+            if(path.equals(targetPath)||path.startsWith(targetPath+"/")||targetPath.startsWith(path+"/"))
+                need(row.getValue().equals(current.get(path)),"PRECLAIM_HOME_LIVE_IDENTITY_CHANGED");
+        }
+    }
     static boolean supports(GeneralAppSession.Run run){
         if(run==null||run.resource==null)return false;
         org.trillionnium.hepta.background.ProfileInstallation t=run.resource.target();
