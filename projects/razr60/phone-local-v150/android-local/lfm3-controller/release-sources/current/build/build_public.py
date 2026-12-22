@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the public510 Java/DEX and unsigned diagnostic APK using explicit pinned inputs."""
+"""Build the public511 Java/DEX and unsigned diagnostic APK using explicit pinned inputs."""
 import argparse
 import importlib.util
 import hashlib
@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import struct
 import sys
 import time
 import zipfile
@@ -56,7 +57,7 @@ def put(z, name, raw):
     relative(name)
     item = zipfile.ZipInfo(name, FIXED_TIME)
     item.external_attr = 0o100644 << 16
-    z.writestr(item, raw, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    z.writestr(item, raw, compress_type=(zipfile.ZIP_STORED if name == "resources.arsc" else zipfile.ZIP_DEFLATED), compresslevel=9)
 
 
 def build(args):
@@ -64,7 +65,7 @@ def build(args):
     scope = verify(root)
     manifest = load(root / "PUBLIC-SOURCE-MANIFEST.json")
     lock = load(root / "EXTERNAL-INPUTS.json")
-    need(lock["schema"] == "hepta.public510.external-inputs.v1" and lock["version_code"] == 510, "external manifest version")
+    need(lock["schema"] == "hepta.public511.external-inputs.v1" and lock["version_code"] == 511, "external manifest version")
     config = load(args.config)
     need(set(config) == {"tools", "compiler_dependencies"} and set(config["tools"]) == set(lock["tools"]) == TOOLS, "closed tool set")
     need(set(config["compiler_dependencies"]) == set(lock["compiler_dependencies"]) == set(ORDER)
@@ -91,7 +92,7 @@ def build(args):
     need(not out.exists() and root not in out.parents and out not in root.parents, "fresh output outside source required")
     out.mkdir(parents=True, mode=0o700)
     (out / "tmp").mkdir()
-    report = {"schema": "hepta.public510.build.v1", "passed": False, "signed": False, "installed": False,
+    report = {"schema": "hepta.public511.build.v1", "passed": False, "signed": False, "installed": False,
               "model_executions": 0, "phone_operations": 0, "source_scope": scope, "steps": [],
               "private_qualification_assets_included": False, "owner_apk_reproduced": False}
     env = dict(os.environ)
@@ -121,7 +122,7 @@ def build(args):
         with zipfile.ZipFile(jar, "x") as z:
             for path in sorted(classes.rglob("*.class")):
                 put(z, path.relative_to(classes).as_posix(), path.read_bytes())
-        need(zmap(jar) == expected_classes, "actual510 production class members differ")
+        need(zmap(jar) == expected_classes, "actual511 production class members differ")
         dump(out / "APPLICATION-CLASSES.json", zmap(jar))
         dex = out / "dex"
         dex.mkdir()
@@ -130,18 +131,18 @@ def build(args):
             if name not in ("android.jar", "json-20240303.jar"):
                 argv += ["--classpath", deps[name]]
         run("d8", argv + [jar])
-        need(sorted(p.name for p in dex.iterdir()) == ["classes.dex"] and pin(dex / "classes.dex") == lock["expected_application_dex"], "actual510 application DEX differs")
+        need(sorted(p.name for p in dex.iterdir()) == ["classes.dex"] and pin(dex / "classes.dex") == lock["expected_application_dex"], "actual511 application DEX differs")
         run("aapt-compile", [tools["aapt2"], "compile", "--dir", source / "res", "-o", out / "resources.zip"])
         run("aapt-link", [tools["aapt2"], "link", "-I", deps["android.jar"], "--manifest", source / "AndroidManifest.xml", "-o", out / "resources.apk", "--debug-mode", out / "resources.zip"])
         resources = zmap(out / "resources.apk")
-        need(resources == lock["expected_resources"], "actual510 manifest/resource bytes differ")
+        need(resources == lock["expected_resources"], "actual511 manifest/resource bytes differ")
         identity_inputs = {n: row["sha256"] for n, row in manifest["files"].items()}
         for n, row in runtime.items():
             if n.startswith("assets/"):
                 need(n not in identity_inputs or identity_inputs[n] == row["sha256"], "source/runtime identity collision")
                 identity_inputs[n] = row["sha256"]
         source_inputs = [{"path": n, "sha256": digest} for n, digest in identity_inputs.items()]
-        identity = {"schema": "hepta.actual-build-inputs.v1", "version_code": 510,
+        identity = {"schema": "hepta.actual-build-inputs.v1", "version_code": 511,
             "source_inputs": sorted(source_inputs, key=lambda row: row["path"]),
             "build_configuration": {"variant": "diagnostic", "debuggable": True,
                 "manifest_source_sha256": manifest["files"]["AndroidManifest.xml"]["sha256"], "aapt2_link_flags": ["--debug-mode"]}}
@@ -155,14 +156,23 @@ def build(args):
                 put(z, name, checked(args.runtime_root / name, runtime[name]).read_bytes())
             put(z, "classes.dex", (dex / "classes.dex").read_bytes())
             put(z, "assets/hepta-build-identity.json", identity_raw)
-        apk = out / "hepta-local-0.510.0-local-bg-litert-public-unsigned.apk"
+        apk = out / "hepta-local-0.511.0-local-bg-litert-public-unsigned.apk"
         run("zipalign", [tools["zipalign"], "-p", "4", unaligned, apk])
         run("alignment", [tools["zipalign"], "-c", "-p", "4", apk])
+        with zipfile.ZipFile(apk) as packed, apk.open("rb") as stream:
+            resource = packed.getinfo("resources.arsc")
+            stream.seek(resource.header_offset)
+            header = stream.read(30)
+            need(len(header) == 30 and header[:4] == b"PK\x03\x04", "resource local ZIP header")
+            name_size, extra_size = struct.unpack_from("<HH", header, 26)
+            data_offset = resource.header_offset + 30 + name_size + extra_size
+            need(resource.compress_type == zipfile.ZIP_STORED and struct.unpack_from("<H", header, 8)[0] == 0
+                 and data_offset % 4 == 0, "R+ resource must be stored and 4-byte aligned")
         actual = zmap(apk)
         need(set(actual) == set(resources) | set(runtime) | {"classes.dex", "assets/hepta-build-identity.json"}, "unsigned public payload membership")
         need(all(actual[n] == row for n, row in runtime.items()) and all(actual[n] == row for n, row in resources.items()), "runtime/resource payload differs")
         badging = run("badging", [tools["aapt2"], "dump", "badging", apk]).decode()
-        need(re.findall(r"(?m)^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging) == [("org.trillionnium.hepta.local", "510", "0.510.0-local-bg-litert")], "APK version")
+        need(re.findall(r"(?m)^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging) == [("org.trillionnium.hepta.local", "511", "0.511.0-local-bg-litert")], "APK version")
         permissions = run("permissions", [tools["aapt2"], "dump", "permissions", apk])
         need(b"android.permission.INTERNET" not in permissions, "unexpected INTERNET permission")
         need(verify(root) == scope and pin(root / "PUBLIC-SOURCE-MANIFEST.json") == expected_public, "source changed during build")

@@ -1,0 +1,91 @@
+package org.trillionnium.hepta.local;
+
+import android.content.Context;
+import android.system.Os;
+import android.system.OsConstants;
+import android.system.StructStat;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+/** Bounded reads of this Hepta user's immutable records. Never opens another App's storage. */
+final class GeneralAppNoteResultStore {
+    private GeneralAppNoteResultStore(){}
+    static final int MAX_DIRECTORIES=256,MAX_TASKS=64,MAX_RESULTS=8,MAX_BYTES=16*1024*1024;
+    static final class Entry {
+        final GeneralAppVerifiedNote note;final long recordedWallMillis;
+        Entry(GeneralAppVerifiedNote note,long time){this.note=note;recordedWallMillis=time;}
+    }
+    static final class Listing {
+        final List<Entry> entries;final int inspected,unavailable;final boolean limited;
+        Listing(List<Entry> entries,int inspected,int unavailable,boolean limited){
+            this.entries=Collections.unmodifiableList(new ArrayList<Entry>(entries));this.inspected=inspected;this.unavailable=unavailable;this.limited=limited;
+        }
+    }
+    private static final class Candidate {
+        final File directory;final long modified;
+        Candidate(File directory,long modified){this.directory=directory;this.modified=modified;}
+    }
+    static Listing readRecent(Context context)throws Exception {
+        int uid=android.os.Process.myUid();if(uid<10000||uid>=90000)throw new IOException("当前资料中没有可展示的个人 Hepta 任务记录");
+        File files=context.getFilesDir().getCanonicalFile();Dir filesIdentity=new Dir(files,uid,false);
+        File root=new File(files,"general-app-v1");
+        if(!MobiMindPrivateFiles.exists(root)){filesIdentity.unchanged();return new Listing(Collections.<Entry>emptyList(),0,0,false);}
+        Dir rootIdentity=new Dir(root,uid,true);List<Candidate> candidates=new ArrayList<Candidate>();int seen=0;
+        try(DirectoryStream<Path> paths=Files.newDirectoryStream(root.toPath())){
+            for(Path path:paths){if(++seen>MAX_DIRECTORIES)throw new IOException("任务记录超过本次读取上限，请先保留归档后再查看");
+                File directory=path.toFile();if(!directory.getName().matches("[0-9a-f]{32}"))continue;
+                try{new Dir(directory,uid,true);File terminal=new File(directory,"RESULT.json");StructStat st=Os.lstat(terminal.getPath());
+                    if(OsConstants.S_ISREG(st.st_mode)&&st.st_uid==uid&&st.st_nlink==1&&(st.st_mode&0777)==0600)
+                        candidates.add(new Candidate(directory,st.st_mtime*1000L));
+                }catch(Exception unavailable){/* Partial/failed records are never relabelled as a saved note. */}
+            }
+        }
+        rootIdentity.unchanged();filesIdentity.unchanged();
+        Collections.sort(candidates,new Comparator<Candidate>(){public int compare(Candidate a,Candidate b){int time=Long.compare(b.modified,a.modified);return time!=0?time:a.directory.getName().compareTo(b.directory.getName());}});
+        List<Entry> results=new ArrayList<Entry>();int inspected=0,unavailable=0;long[] remaining={MAX_BYTES};boolean limited=false;
+        for(Candidate candidate:candidates){
+            if(inspected>=MAX_TASKS||results.size()>=MAX_RESULTS||remaining[0]<=0){limited=true;break;}
+            inspected++;
+            try{PrivateSource source=new PrivateSource(candidate.directory,uid,remaining);
+                GeneralAppVerifiedNote note=GeneralAppVerifiedNote.read(candidate.directory.getName(),uid,source);source.finish();
+                results.add(new Entry(note,candidate.modified));
+            }catch(Exception incomplete){unavailable++;}
+        }
+        return new Listing(results,inspected,unavailable,limited);
+    }
+    private static final class Dir {
+        final File path;final StructStat stat;
+        Dir(File path,int uid,boolean privateMode)throws Exception {
+            if(!path.getAbsoluteFile().equals(path.getCanonicalFile()))throw new IOException("note result directory is not canonical");
+            StructStat st=Os.lstat(path.getPath());if(!OsConstants.S_ISDIR(st.st_mode)||st.st_uid!=uid||(privateMode&&(st.st_mode&0777)!=0700))throw new IOException("note result directory identity");
+            this.path=path;stat=st;
+        }
+        void unchanged()throws Exception {
+            StructStat now=Os.lstat(path.getPath());
+            if(stat.st_dev!=now.st_dev||stat.st_ino!=now.st_ino||stat.st_uid!=now.st_uid||stat.st_mode!=now.st_mode
+                    ||!path.getAbsoluteFile().equals(path.getCanonicalFile()))throw new IOException("note result directory changed");
+        }
+    }
+    private static final class PrivateSource implements GeneralAppVerifiedNote.Source {
+        final Dir directory;final long[] remaining;final List<MobiMindPrivateFiles.Read> reads=new ArrayList<MobiMindPrivateFiles.Read>();
+        PrivateSource(File path,int uid,long[] remaining)throws Exception {directory=new Dir(path,uid,true);this.remaining=remaining;}
+        public byte[] read(String name,int maximum)throws Exception {
+            if(reads.size()>=11||maximum<1||maximum>1048576||!allowedName(name)||remaining[0]<=0)throw new IOException("note result read bound");
+            directory.unchanged();File path=new File(directory.path,name);if(!path.getParentFile().equals(directory.path))throw new IOException("note result path");
+            MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(path,(int)Math.min(maximum,remaining[0]),true);
+            remaining[0]-=read.bytes.length;reads.add(read);directory.unchanged();return read.bytes;
+        }
+        void finish()throws Exception {for(MobiMindPrivateFiles.Read read:reads)read.unchangedPath();directory.unchanged();}
+    }
+    static boolean allowedName(String name){return "task-owner.json".equals(name)||"RESULT.json".equals(name)
+            ||name!=null&&(name.matches("notally-(?:plan|workflow)-[0-9a-f]{32}\\.json")
+            ||name.matches("observation-[0-9a-f]{32}\\.json")
+            ||name.matches("attempt-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\\.result\\.json"));}
+}
