@@ -102,8 +102,21 @@ public final class TaskAuthorization {
     /** The service compiles its task phase from the same OWNER; never model or screen text. */
     String immutableOwner(){return immutableOwner;}
     public static TaskAuthorization parse(String owner){
+        return parseWithNoteData(owner,null);
+    }
+    /** General-only literal data compiler; target authority stays with the
+     * actual manual/automatic selection and resource checks. */
+    static TaskAuthorization parseForGeneralApp(String owner){
         validOwner(owner);
-        NotesOwnerIntent.Result note=NotesOwnerIntent.parse(owner);
+        NotesOwnerIntent.Result note=NotesOwnerIntent.parseForGeneralApp(owner);
+        if(NotesOwnerIntent.requiresGeneralNotallyTarget(owner)
+                &&(!note.supported||!NotesOwnerIntent.GENERAL_NOTALLY_FORM.equals(note.recognition)))
+            throw new IllegalArgumentException("NotallyX 笔记指令需清楚分开一个标题和一段正文；多应用、附加动作或歧义内容请拆开，正文也可用引号标明。");
+        return parseWithNoteData(owner,note);
+    }
+    private static TaskAuthorization parseWithNoteData(String owner,NotesOwnerIntent.Result provided){
+        validOwner(owner);
+        NotesOwnerIntent.Result note=provided==null?NotesOwnerIntent.parse(owner):provided;
         boolean maskBody=note.masksOwnerBodyForAuthority();
         String unquoted=withoutQuotedData(maskBody?note.maskedOwnerForAuthority(owner):owner);
         Set<String> allowed=new TreeSet<String>(TOOLS),denied=new TreeSet<String>(),granted=new TreeSet<String>();

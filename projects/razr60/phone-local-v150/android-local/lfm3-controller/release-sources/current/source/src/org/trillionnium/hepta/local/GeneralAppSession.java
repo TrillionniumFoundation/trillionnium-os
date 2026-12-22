@@ -172,7 +172,8 @@ final class GeneralAppSession {
         if(attempt!=null){attempt.requireOwner(owner);attempt.stage("SESSION_ADMISSION_CHECKS");}
         app.requireGeneralAppIdle(false);
         GeneralAppPreferences.requireMode(app,automatic);
-        intent=GeneralAppTaskIntent.parse(owner,budget==null?GeneralAppBudget.STANDARD:budget);authorization=TaskAuthorization.parse(owner);
+        intent=GeneralAppTaskIntent.parse(owner,budget==null?GeneralAppBudget.STANDARD:budget);authorization=TaskAuthorization.parseForGeneralApp(owner);
+        if(!automatic)requireNamedNoteTarget(owner,selected==null?null:selected.target);
         if((!automatic&&selected==null)||!authorization.instructionSha256.equals(intent.ownerSha256))throw new IllegalArgumentException("需明确当前任务与应用选择方式。");
         if(authorization.requireFindAppBeforeOpen||!authorization.allows("open"))
             throw new IllegalStateException("当前指令的方法限制不允许直接打开已选应用；请明确在该应用中执行任务。");
@@ -236,6 +237,10 @@ final class GeneralAppSession {
     /** The real automatic Run uses this exact original Offer and task frame.
      * A visual route can only consume its unique explicit user App clause;
      * ambiguous or absent clauses stop before any visual task/model begins. */
+    static void requireNamedNoteTarget(String owner,org.trillionnium.hepta.background.ProfileInstallation target){
+        if(NotesOwnerIntent.requiresGeneralNotallyTarget(owner)&&!GeneralAppNotallyNotes.supports(target))
+            throw new IllegalArgumentException("本次指令明确指定 NotallyX；需核验实际工作资料 10 的对应已安装应用，不会改用其他应用或个人资料。");
+    }
     static GeneralAppAutoSelection.Entry consumeAutomaticExplicit(LocalRuntimeConfig config,LocalInference inference,
             GeneralAppAutoSelection.Offer offer,TaskAuthorization.Frame frame){
         if(!generalAutomaticToolsConfiguration(config)||inference==null||inference.configuration()!=config||offer==null
@@ -751,6 +756,7 @@ final class GeneralAppSession {
                     automaticOffer.requireDecisionSource(automaticCandidate,routingModelEvidence!=null);
                     selected=automaticOffer.resolve(session.app,automaticCandidate);
                 }else GeneralAppPreferences.requireCurrent(session.app,selected);
+                requireNamedNoteTarget(intent.owner,selected.target);
                 requireCataloguePreparationCurrent();
             }
             finally{PREPARING.remove();}

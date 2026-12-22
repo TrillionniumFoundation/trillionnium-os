@@ -1,0 +1,52 @@
+# MobiInfer 0.5.10 native inputs
+
+The public application build imports the 11 new native files by the exact
+bytes and hashes in EXTERNAL-INPUTS.json. It does not compile or execute them.
+The other 45 packaged native libraries and four LiteRT asset libraries retain
+their existing pins.
+
+NATIVE-SOURCE-INPUTS.json records the 13 custom worker files, two upstream
+patches and upstream notices in external-sources/mobi0510. These are exact
+text copies from the native build inputs, separate from the application Java
+source projection. The runtime descriptor under source/native records the
+pinned upstream commit, official SDK archive, NDK archive and library outputs.
+
+## Original native build
+
+The upstream commit is b43cab0818e76515766c2df6ecce8fad8624301a. Its original
+source manifest covers 7,376 files; the retained NDK r28c manifest covers 8,449
+files and the KleidiAI v1.24.0 input covers 745 files. The original build used
+a separate writable build root, read-only NDK, disconnected fetches and an
+isolated network namespace. Native source reproduction requires these complete
+authorized inputs, not only the small custom-source directory.
+
+The seven host libraries and custom worker were built for Android arm64-v8a,
+API 30, with C++ static runtime, Release/O2, OpenMP and KleidiAI CPU support.
+The CPU target was armv8.6-a+dotprod+i8mm+fp16+bf16. Runtime backend discovery,
+Vulkan, OpenCL, CUDA and native Hexagon compilation were disabled.
+
+The official SDK's matching Hexagon host and v79 DSP binaries were imported
+together and renamed in a separate namespace. The NDK OpenMP library received
+the same namespace separation. These three inputs were not reconstructed from
+the custom worker source. The two published patches add the isolated build
+targets and preserve the backend API-version check.
+
+The build links the worker against the pinned host-library closure and generates
+runtime-pins.h from the final dependency hashes. It strips the final host
+libraries, checks their ELF dependency and symbol closure, and requires the
+dependency pins embedded in the worker to match the final packaged bytes.
+The recorded native producer SHA-256 is in NATIVE-SOURCE-INPUTS.json; the
+device-specific original build receipts are not distributed here.
+
+## Scope and licenses
+
+This runtime is pinned for a 4 KiB page-size target with Hexagon v79. It is not
+qualified for 16 KiB page-size devices. The integrated model descriptor is the
+43-file MiniCPM-V4.7 35B-A3B text package; vision/projector and draft paths are
+disabled. The public rebuild supplies neither model weights nor phone
+performance evidence.
+
+Retain the upstream LICENSE and THIRD_PARTY_NOTICES.md with the sources.
+SDK, NDK, model and third-party binaries remain subject to their own terms;
+their pins do not grant redistribution rights. No binary, signing key or
+private phone record is included in this public source directory.

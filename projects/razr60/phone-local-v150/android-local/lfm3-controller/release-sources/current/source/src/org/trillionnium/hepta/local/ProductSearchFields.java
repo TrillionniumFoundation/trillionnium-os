@@ -21,6 +21,68 @@ final class ProductSearchFields {
         this.phase=phase;this.open=open;this.field=field;this.normal=normal;this.query=query;
         this.openLabel=openLabel;this.homeProjection=projection;
     }
+
+    /** One actually recorded pinned homepage shell. Waiting grants no action,
+     * says nothing about pixels/network/resume, and never creates a Back role. */
+    static boolean initialHomeContentPending(JSONArray rows,JSONArray windows,int display,int window,int task){
+        try{
+            need(display>1&&window>=0&&task>0&&rows!=null&&rows.length()==14
+                    &&windows!=null&&windows.length()==1,"PENDING_HOME_SCOPE");
+            CtripFlightFields.Tree tree=new CtripFlightFields.Tree(rows,window);
+            CtripFlightFields.Node root=tree.path("0");
+            need(root.parent.isEmpty()&&root.children==13&&root.left==0&&root.top==0
+                    &&root.right>0&&root.right<=8192&&root.bottom>0&&root.bottom<=8192,
+                    "PENDING_HOME_ROOT");
+            String[] classes={"android.widget.FrameLayout","androidx.viewpager.widget.ViewPager",
+                    "android.widget.HorizontalScrollView","android.widget.RelativeLayout",
+                    "android.widget.TextView","android.view.View","android.widget.TextView","android.view.View",
+                    "android.widget.TextView","android.view.View","android.widget.TextView","android.view.View",
+                    "android.widget.TextView","android.view.View"};
+            String[] resources={"","home_3_vp","sliding_layout","msgLayout","main_view_nav_bar_text","main_bottom_home",
+                    "main_view_nav_bar_text","main_bottom_category","main_view_nav_bar_text","main_bottom_discovery",
+                    "main_view_nav_bar_text","main_bottom_cart","main_view_nav_bar_text","main_bottom_mine"};
+            String[] texts={"","","","","首页","","分类","","服务","","购物车","","我的",""};
+            String[] descriptions={"","","","消息","","首页","","分类","","星球","","购物车","","我的"};
+            for(int i=0;i<14;i++){
+                String path=i==0?"0":"0/"+(i-1);
+                CtripFlightFields.Node node=i==2?tree.byPath.get(path):tree.path(path);
+                need(node!=null,"PENDING_HOME_LITERAL_PATH");JSONObject raw=raw(rows,node.id);
+                boolean click=i==3||i>=5&&i%2==1,selected=i==4||i==5;
+                need((i==0?node.parent.isEmpty():root.id.equals(node.parent))&&node.children==(i==0?13:0)
+                        &&classes[i].equals(node.clazz)&&(i==0?"":PREFIX+resources[i]).equals(node.resource)
+                        &&texts[i].equals(node.text)&&descriptions[i].equals(node.description)
+                        &&node.clickable==click&&node.selected==selected&&node.visible==(i!=2)&&node.enabled,
+                        "PENDING_HOME_EXACT_ROLE");
+                need(raw.getString("hint").isEmpty(),"PENDING_HOME_HINT");
+                for(String field:new String[]{"showing_hint_text","editable","password","scrollable","heading",
+                        "collection","focused","checkable","checked"})need(!raw.getBoolean(field),"PENDING_HOME_STATE");
+                if(i==2)need(node.left==node.right&&node.left>=0&&node.left<=root.right
+                        &&node.top>=0&&node.bottom>node.top&&node.bottom<=root.bottom,
+                        "PENDING_HOME_HIDDEN_ZERO_WIDTH_LAYOUT");
+                else need(i==0||node.within(root),"PENDING_HOME_GEOMETRY");
+                if(i==1)need(node.left==0&&node.top==0&&node.right==root.right&&node.bottom==root.bottom,
+                        "PENDING_HOME_EMPTY_PAGER");
+                Set<Integer> actual=new TreeSet<>();JSONArray actions=raw.getJSONArray("actions");
+                for(int a=0;a<actions.length();a++)need(actual.add(actions.getInt(a)),"PENDING_HOME_DUPLICATE_ACTION");
+                Set<Integer> expected=new TreeSet<>(Arrays.asList(4,8,64,16908342));
+                if(i==1||i==2||click)expected.add(1);
+                if(click)expected.add(16);
+                if(i>=3)expected.addAll(Arrays.asList(256,512,131072));
+                need(actual.equals(expected),"PENDING_HOME_ACTION_SET");
+            }
+            JSONObject actualWindow=windows.getJSONObject(0);
+            need(actualWindow.getInt("display")==display&&actualWindow.getInt("id")==window
+                    &&actualWindow.getInt("task")==task&&actualWindow.getInt("type")==1&&actualWindow.getInt("layer")==0
+                    &&actualWindow.getBoolean("focused")&&actualWindow.getBoolean("root_refreshed")
+                    &&actualWindow.getInt("root_window")==window&&"小米商城".equals(actualWindow.getString("title"))
+                    &&ProductSearchWorkflow.PACKAGE.equals(actualWindow.getString("package"))
+                    &&("0 0 "+root.right+" "+root.bottom).equals(actualWindow.getString("bounds")),
+                    "PENDING_HOME_OWNED_WINDOW");
+            actualWindow.getBoolean("active");
+            return true;
+        }catch(Exception rejected){return false;}
+    }
+
     static ProductSearchFields inspect(JSONArray rows,int window,boolean displayedSearchCard){
         GeneralAppProductQuery.Toolbar bar=GeneralAppProductQuery.Toolbar.parse(rows,window);
         if(bar!=null)return new ProductSearchFields(ProductSearchWorkflow.Phase.EDITOR,null,bar.field,bar.normal,bar.field.text);

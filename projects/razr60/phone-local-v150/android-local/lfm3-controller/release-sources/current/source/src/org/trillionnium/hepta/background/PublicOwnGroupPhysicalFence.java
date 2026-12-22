@@ -758,8 +758,8 @@ public final class PublicOwnGroupPhysicalFence {
             // held TaskInfo reports its resolved component. Only the exact
             // current PM alias, original held leaf and full UID may align them.
             if(!topMatches&&target instanceof ExplicitProfileTarget&&launch!=null&&launch.alias)
-                topMatches=launch.target.same(target)&&target.component.equals(observed.top)
-                        &&launch.realComponent.equals(root.top)&&launch.realComponent.equals(leaf.top)
+                topMatches=ProfileTaskAffinity.globalTopActivity(launch,target,observed.top,root.top)
+                        &&launch.realComponent.equals(leaf.top)
                         &&root.topUid==target.fullUid&&leaf.topUid==target.fullUid;
             if(!(countMatches&&baseMatches&&topMatches)){
                 Map<String,Object> facts=new LinkedHashMap<String,Object>();

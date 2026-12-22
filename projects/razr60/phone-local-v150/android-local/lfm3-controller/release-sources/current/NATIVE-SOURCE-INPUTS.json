@@ -1,0 +1,95 @@
+{
+  "draft_enabled": false,
+  "files": {
+    "external-sources/mobi0510/hepta-source/native/runtime-candidates/mobi0510/adaptive-plan.h": {
+      "bytes": 10089,
+      "sha256": "7cdb6bf25b7283818a2d9b1836c4e7703b1379a79f3cf670aa316c8b95ff933c"
+    },
+    "external-sources/mobi0510/hepta-source/native/runtime-candidates/mobi0510/controller-contract.h": {
+      "bytes": 3132,
+      "sha256": "36e39bdece06512682bf934f9d4990ac7d993561beaf7d120658db3782f20791"
+    },
+    "external-sources/mobi0510/hepta-source/native/runtime-candidates/mobi0510/controller-runtime.cpp": {
+      "bytes": 23049,
+      "sha256": "2e7d265a5e283cfe037e55d479181be5b616d62144d9363229ef43f1953015e7"
+    },
+    "external-sources/mobi0510/hepta-source/native/runtime-candidates/mobi0510/controller-runtime.h": {
+      "bytes": 2492,
+      "sha256": "f8c2eaf13e6caa6123c9b64f7efd7698c3486ddb138ccc69cd360c99d476c9b5"
+    },
+    "external-sources/mobi0510/hepta-source/native/runtime-candidates/mobi0510/mobi-worker.cpp": {
+      "bytes": 27589,
+      "sha256": "141f2c41df2468bc1966f46d3ce2c67abca67052114b537f743c6f3116b45621"
+    },
+    "external-sources/mobi0510/hepta-source/native/runtime-candidates/mobi0510/model-pins.h": {
+      "bytes": 5347,
+      "sha256": "8e542f38786e8e3861968e573eb9b57badffa092f309b19aed9a7afd6c0b8a2f"
+    },
+    "external-sources/mobi0510/hepta-source/native/runtime-candidates/mobi0510/worker-protocol.h": {
+      "bytes": 5298,
+      "sha256": "578db06b6e89e919e8c0b96e5d0e12dacb4cc037d1d62e3a859900c14fc9eea6"
+    },
+    "external-sources/mobi0510/hepta-source/native/vlm-worker/native/generation-bridge.c": {
+      "bytes": 5150,
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    "external-sources/mobi0510/hepta-source/native/vlm-worker/native/guard-io.h": {
+      "bytes": 983,
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    "external-sources/mobi0510/hepta-source/native/vlm-worker/native/owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    "external-sources/mobi0510/hepta-source/native/vlm-worker/native/parent-death-guard.h": {
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    "external-sources/mobi0510/hepta-source/native/vlm-worker/native/private-io.inc": {
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    "external-sources/mobi0510/hepta-source/native/vlm-worker/native/sha256-dispatch.h": {
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    "external-sources/mobi0510/licenses/LICENSE": {
+      "bytes": 13859,
+      "sha256": "59b4207ba036df7992e6a7f9e9aeae54a7b1310c9397feb778fc02c01aaca7e8"
+    },
+    "external-sources/mobi0510/licenses/THIRD_PARTY_NOTICES.md": {
+      "bytes": 3125,
+      "sha256": "d59702cca5b714b2143a35d64c6904e5261595355364e7865e01bd55d2505959"
+    },
+    "external-sources/mobi0510/patches/CMakeLists.txt.patch": {
+      "bytes": 3977,
+      "sha256": "353e660a9908ae7a7bf28bd2f671f6eeb4d316adc211f601053c9e305bedc16a"
+    },
+    "external-sources/mobi0510/patches/ggml_src_ggml-backend-reg.cpp.patch": {
+      "bytes": 308,
+      "sha256": "dd9fc29a9aef6c0556a68cc09fe10204b60da7053295db6d4ec9d94a06a781e2"
+    }
+  },
+  "native_build_result_sha256": "f600056812832d782c53950a612b876654e6322c93340a16e7ac10d175d3b8f3",
+  "native_rebuilt_by_public_build": false,
+  "ndk_archive_sha256": "dfb20d396df28ca02a8c708314b814a4d961dc9074f9a161932746f815aa552f",
+  "official_apk": {
+    "bytes": 54121796,
+    "sha256": "1aab7ef55399bae41f795e4e118e4246b98c9906ceb2772541967b518b50b023"
+  },
+  "patch_count": 2,
+  "portable_to_16k_page_devices": false,
+  "producer_sha256": "575669699eab9c4d0d247c365deea0579ad5e85e9ef8a23b7e744fe789279af0",
+  "runtime_descriptor": {
+    "bytes": 1928,
+    "path": "source/native/runtime-candidates/mobi0510/runtime-dependencies.json",
+    "sha256": "cf2fe03c356938f297ed1e73c88d3ab778c0372b1488199b3f21dab4359c805b"
+  },
+  "schema": "hepta.public515.mobi0510-source-inputs.v1",
+  "target_page_size_bytes": 4096,
+  "upstream_commit": "b43cab0818e76515766c2df6ecce8fad8624301a",
+  "upstream_source_manifest_sha256": "716555ad7676ca95c29be84d02b49d17954b1f59b68d7c62ad5b5b7049ca24de",
+  "upstream_tree": "cadf1f0e3e14cb8a1f5ca03379ee1a21d65b957c",
+  "vision_enabled": false,
+  "worker_source_count": 13
+}

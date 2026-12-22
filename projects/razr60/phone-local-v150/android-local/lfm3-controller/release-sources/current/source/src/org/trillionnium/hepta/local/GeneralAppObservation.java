@@ -49,6 +49,7 @@ final class GeneralAppObservation implements AutoCloseable {
     final Node back;final boolean systemBack;final GeneralAppNotes.View notes;
     final boolean goalVerified;final JSONObject goalProof,calculatorResult,flightResult,readResult,shoppingResult;final Map<String,Object> productResult;
     private final GeneralAppCtripAdDismiss.Match ctripAdDismiss;
+    private final GeneralAppCtripQueryNavigation.Match ctripQueryNavigation;
     private final ProductSearchFields productHomeEntry;
     private final GeneralAppShoppingTransaction.Page shoppingPage;
     private volatile boolean closed;
@@ -66,6 +67,8 @@ final class GeneralAppObservation implements AutoCloseable {
                 graph.window.set.rows,graph.json(),graph.sha256,completed);
         org.trillionnium.hepta.background.ProfileInstallation flightTarget=run.resource.target();
         flightFormNavigation=FlightFormNavigation.inspect(run.intent.owner,flightTarget.packageName,
+                flightTarget.profile.userId,flightTarget.versionCode,flightTarget.apkHashes.get("base"),graph.json(),graph.window.id);
+        ctripQueryNavigation=GeneralAppCtripQueryNavigation.inspect(run.intent.owner,flightTarget.packageName,
                 flightTarget.profile.userId,flightTarget.versionCode,flightTarget.apkHashes.get("base"),graph.json(),graph.window.id);
         productHomeEntry=GeneralAppProductSearchTool.currentHomeFields(run,graph.json(),graph.window.id);
         shoppingPage=run.shopping.page(graph.json(),graph.window.id);
@@ -88,6 +91,7 @@ final class GeneralAppObservation implements AutoCloseable {
             String semantic=notes.label(node.id,node.semantic(graph.nodes));Map<String,Integer> directions=node.scrollActions();
             if(ctripAdDismiss!=null)semantic=ctripAdDismiss.label(node.id,semantic);
             semantic=flightFormNavigation.label(node.id,semantic);
+            if(ctripQueryNavigation!=null)semantic=ctripQueryNavigation.label(node.id,semantic);
             if(semantic.isEmpty())semantic=ObservedTargetLabels.fallbackSemantic(
                     node.editable,node.scrollable,node.resource,node.clazz);
             String label=ObservedTargetLabels.project(semantic);
@@ -110,6 +114,14 @@ final class GeneralAppObservation implements AutoCloseable {
                 clicks.remove(node.id);risks.remove(node.id);
                 if(!edits.containsKey(node.id)&&!scrolls.containsKey(node.id))projected.remove(node.id);
             }
+        }
+        // Narrow only the already bounded offers; no replacement node, new
+        // policy allowance or continuity exception is introduced.
+        if(ctripQueryNavigation!=null){
+            clicks.keySet().retainAll(Collections.singleton(ctripQueryNavigation.nodeId));
+            risks.keySet().retainAll(clicks.keySet());
+            edits.clear();scrollNodes.clear();scrolls.clear();
+            projected.keySet().retainAll(clicks.keySet());
         }
         back=run.shopping.inputsAvailable()&&backCount==1?backCandidate:null;
         labels=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,id,run.resource.target().packageName,projected);
@@ -574,6 +586,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("untrusted_screen_content",new JSONArray());
         JSONObject searchProposal=run.currentTypedSearchProposal();
         if(searchProposal!=null)prompt.put("read_only_search_proposal",searchProposal);
+        if(ctripQueryNavigation!=null)prompt.put("flight_navigation",ctripQueryNavigation.prompt(clicks.keySet()));
         // Unsupported note semantics remain in full evidence, not in another App's model prompt.
         if(!notes.supported){prompt.remove("local_note_progress");prompt.remove("local_note_readback_verified");}
         if(GeneralAppCalculatorResult.PACKAGE.equals(run.resource.target().packageName))
@@ -818,10 +831,20 @@ final class GeneralAppObservation implements AutoCloseable {
                 public void requireCurrent(){run.requireCurrent();run.resource.requireReadActive();}
                 public GeneralAppObservation read()throws Exception{audit.timing.beginRead();return captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
                 public boolean contentPending(GeneralAppObservation value)throws Exception{
-                    if(!modelInput)return false;
+                    boolean productInitial=!modelInput&&!actionPreparation
+                            &&"GENERAL_PRODUCT_SEARCH_WORKFLOW".equals(preparationCode)
+                            &&run.actions==0&&run.consumedAttempts.isEmpty()&&GeneralAppProductSearchTool.supports(run);
+                    if(!modelInput&&!productInitial)return false;
                     need(!value.closed&&value.run==run&&value.graph.run==run,"GENERAL_APP_MODEL_CONTENT_CUSTODY");
-                    boolean pending=modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id);
-                    if(pending)audit.loading(value);return pending;
+                    boolean pending=productInitial
+                            ?ProductSearchFields.initialHomeContentPending(value.graph.json(),value.graph.window.set.rows,
+                                    value.graph.window.display,value.graph.window.id,value.graph.window.task)
+                            :modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id);
+                    if(pending){
+                        if(productInitial)audit.evidence.put("content_pending_kind","pinned_product_empty_home_shell");
+                        audit.loading(value);
+                    }
+                    return pending;
                 }
                 public void rejected(StaleFrame failure,int count)throws Exception{audit.rejected(failure,count);}
                 public void pause(long millis)throws Exception{Thread.sleep(millis);}

@@ -1,51 +1,50 @@
-# Hepta 513 source
+# Hepta 515 source
 
-This directory contains the current Android source for Hepta 513,
-`0.513.0-local-bg-litert`. `PUBLIC-SOURCE-MANIFEST.json` records every published
-production source member and its hash. The application defaults to the local
-Qwen3.5 4B model on the NPU, context 8192 and 4 threads; existing runtime choices
-are preserved.
+This directory contains the current Android source for Hepta 515,
+0.515.0-local-bg-litert. PUBLIC-SOURCE-MANIFEST.json records every published
+production source member and its hash. The default local model remains Qwen3.5
+4B on the NPU, context 8192 and four threads. Existing runtime choices are
+preserved.
 
-The General agent uses its selected local model to observe an owned background
-work-profile window and propose accessibility actions. Calculator, notes, flights
-and product search have typed workflows with explicit result checks. A model's
-completion message alone does not verify an application's business result.
+The General agent observes its owned background work-profile window and asks
+the selected local model to propose accessibility actions. Typed workflows
+verify calculator, note, flight and product-query results independently of the
+model's completion message.
 
-## Changes in 513
+## Included changes
 
-The caller manifest declares the exact local Mobiinfer runtime carrier package
-in its existing `queries` element. This enables the supported PackageManager
-visibility relation needed to discover that componentless runtime. It adds no
-permission or executable code. All 2,217 application classes, the application JAR,
-main DEX and native runtime members are byte-identical to the 512 owner build.
-The runtime carrier's installation, metadata validation and model execution have
-their own live acceptance records.
+The source combines the verified note result card and start guidance,
+selected-App read-only instruction parsing, grounded click checks, bounded
+Xiaomi home loading and exact launcher-alias handling. Natural NotallyX
+instructions with explicit title and body retain their original values and
+are checked against the actual selected installation. Initial typed product
+search can wait for an empty home page within its original budget.
 
-The release includes the 512 selected-App instruction syntax: after resolving
-the actual work-profile installation, read-only tasks can retain its catalogue
-label or package in the original search or browse instruction, with bounded
-read-only restrictions. The complete original instruction hash, action policy,
-typed result checks and task budgets are preserved.
+Ctrip navigation uses its existing typed query scope. Shopping preparation,
+confirmation and result checks retain their narrow policy; source publication
+does not establish that arbitrary shopping navigation or order submission has
+completed. No order or payment is performed by the public build.
 
-It also includes the 511 start guidance, verified note result card,
-blank-confirmation rejection, bounded Xiaomi home loading wait, and exact
-package-manager-resolved launcher alias handling.
+MobiInfer 0.5.10 integration is specific to the MiniCPM-V4.7 35B-A3B text
+profile and its pinned runtime. Qwen3.5 4B retains its existing engine,
+the compact Qwen profile retains Mobi054, and the vision route remains
+separate. The new runtime does not imply that every model uses SDK 0.5.10.
+The manifest also retains the exact local runtime-carrier package query.
 
 ## Build and acceptance
 
-See [BUILD.md](BUILD.md), [STATUS.json](STATUS.json) and the recorded public build
-result. The explicit-input build recompiles all published production Java,
-compares the complete application classes and DEX with the 513 owner build,
-and validates stored, aligned Android resources. The public APK has its own
-source identity and omits private qualification assets.
+See BUILD.md, STATUS.json and PUBLIC-BUILD-RESULT.json. The explicit-input
+build recompiles all 501 published Java files and compares the complete
+2,253-class application JAR, primary DEX and resources with the actual owner
+build. Its unsigned diagnostic APK has a separate public source identity and
+omits private qualification assets.
 
-Background operation requires the installed application's device privileges,
-accessibility service, isolated work-profile target, model assets and available
-memory. Phone task completion, USB-disconnected operation and OEM lifecycle
-behavior each need live acceptance evidence. This source publication records
-the build scope only.
+Native runtimes, compiler dependencies and model weights are separately pinned
+inputs. NATIVE-SOURCES.md describes the additional native source, patch and
+license closure. The public build does not sign, install, execute a model or
+operate a phone. Ordinary phone task completion and device lifecycle behavior
+require their own live acceptance evidence.
 
-Compiler dependencies, native runtimes, model weights and signing material are
-separate pinned external inputs. Private device records, task data and captures
-are excluded. Historical source checkpoints remain in Git history rather than
-as alternate current build roots.
+Private task records, captures, credentials and device identifiers are excluded.
+Historical source checkpoints remain in Git history rather than alternate
+current source roots.

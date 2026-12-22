@@ -25,7 +25,8 @@ public final class RuntimeInferenceAdapter implements LocalInference {
     }
     private static Factory factory(final Context context,final LocalModelEngine engine){
         if(context==null||engine==null)throw new IllegalArgumentException("context and shared engine required");
-        return config->config.profile.litert021()?new LiteRtInferenceAdapter(context,engine):(config.profile.mobi047()||config.profile.qwen4CompactV2())?new Mobi054InferenceAdapter(context,engine,Mobi054ModelDescriptor.forProfile(config.profile)):
+        return config->config.profile.litert021()?new LiteRtInferenceAdapter(context,engine):config.profile.mobi047()?new Mobi0510InferenceAdapter(context,engine,Mobi0510ModelDescriptor.forProfile(config.profile)):
+                config.profile.qwen4CompactV2()?new Mobi054InferenceAdapter(context,engine,Mobi054ModelDescriptor.forProfile(config.profile)):
                 config.profile.visual()?new VlmInferenceAdapter(context,engine):new EngineInferenceAdapter(engine);
     }
     RuntimeInferenceAdapter(LocalModelEngine engine,Factory factory){
