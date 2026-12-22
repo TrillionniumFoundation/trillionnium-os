@@ -49,8 +49,8 @@
   },
   "expected_resources": {
     "AndroidManifest.xml": {
-      "bytes": 8732,
-      "sha256": "5fce75decd13a411790f88890554a51e90782c45bfaf5b7060232c2088e01c39"
+      "bytes": 8896,
+      "sha256": "a977137a3f8b3eb7574c803bc39cf7feccc798265f0c180cece09aab5498e2d1"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -343,7 +343,7 @@
       "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
     }
   },
-  "schema": "hepta.public512.external-inputs.v1",
+  "schema": "hepta.public513.external-inputs.v1",
   "tools": {
     "aapt2": {
       "bytes": 6076216,
@@ -366,5 +366,5 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 512
+  "version_code": 513
 }

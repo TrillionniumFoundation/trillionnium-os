@@ -13,8 +13,8 @@
   "phone_operations": 0,
   "private_qualification_assets_included": false,
   "production_classes_equal": true,
-  "public_identity_sha256": "c233edb9fb62e6c9d16c19ffd0dd8fd1a277a473903217bda6c678970bed8452",
-  "schema": "hepta.public512.build.v1",
+  "public_identity_sha256": "f8e4a3360a7587b7d2bb9a426ae6c9989db7ad8670515580fa2353426702223b",
+  "schema": "hepta.public513.build.v1",
   "signed": false,
   "source_scope": {
     "apk_built": false,
@@ -26,16 +26,16 @@
     "signed": false,
     "source_count": 616,
     "source_verified": true,
-    "version_code": 512
+    "version_code": 513
   },
   "steps": [
     {
       "exit_code": 0,
       "name": "javac",
-      "seconds": 4.950597291812301,
+      "seconds": 4.933759346604347,
       "stderr": {
         "bytes": 438,
-        "sha256": "a2cf28a45a3aa962b91a6aafc8410d6fed7facc7f84a3468289a19e8d370d16b"
+        "sha256": "b46e981a1e437757349dd5df8d8f62f66e04734e2c6647673caf12bd9b1578e7"
       },
       "stdout": {
         "bytes": 0,
@@ -45,7 +45,7 @@
     {
       "exit_code": 0,
       "name": "d8",
-      "seconds": 8.718497284688056,
+      "seconds": 9.06273818295449,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -58,7 +58,7 @@
     {
       "exit_code": 0,
       "name": "aapt-compile",
-      "seconds": 0.0019277390092611313,
+      "seconds": 0.006700512021780014,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -71,7 +71,7 @@
     {
       "exit_code": 0,
       "name": "aapt-link",
-      "seconds": 0.05484104994684458,
+      "seconds": 0.05370992515236139,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -84,7 +84,7 @@
     {
       "exit_code": 0,
       "name": "zipalign",
-      "seconds": 0.06171581149101257,
+      "seconds": 0.03259552922099829,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -97,7 +97,7 @@
     {
       "exit_code": 0,
       "name": "alignment",
-      "seconds": 0.0015346286818385124,
+      "seconds": 0.0009482121095061302,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -110,20 +110,20 @@
     {
       "exit_code": 0,
       "name": "badging",
-      "seconds": 0.05422058515250683,
+      "seconds": 0.021265442483127117,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 1673,
-        "sha256": "ec536a4b9f692d0d2d1b10370ad4ee7f3d9f43fd667b1c604228a1d273214383"
+        "sha256": "f50ecdd11fefc748dfc10a8f09b6778bb25b5440ac940ccee7e3dfb62ea68c53"
       }
     },
     {
       "exit_code": 0,
       "name": "permissions",
-      "seconds": 0.002688278444111347,
+      "seconds": 0.0017734188586473465,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -135,7 +135,7 @@
     }
   ],
   "unsigned_apk": {
-    "bytes": 63697450,
-    "sha256": "9499e3bf1cf24b9b48889735acc6bf1cdf03dccbb3788f46f36d7534bb246567"
+    "bytes": 63697484,
+    "sha256": "783d0c104b91512eddf2d9d27be14b0923dcdb562c0415fc12a15664cd67eca7"
   }
 }
