@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4439,
-      "sha256": "c20c24b61ad9d743dd34cde683d45ee6cc8e8aed3afa0304aaf3f9a4f7969e36"
+      "sha256": "74f040781fa1363949a55ab4da3eb6a8128a50f7af28e7455b52804160361523"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -601,8 +601,8 @@
       "sha256": "a80159aa6ae94b4aedaafd517d92424e9e6d50edc6db457a2cc9edc045b923a2"
     },
     "src/org/trillionnium/hepta/background/ExplicitReadTaskIntent.java": {
-      "bytes": 4133,
-      "sha256": "b92f679c0bc1eae3df06c4336d9f71163c7c395081dc92f8b5db7dba526adb72"
+      "bytes": 6906,
+      "sha256": "5b5a42937b37a147f7611cd7948fd0adca16d3221100cd1a96c67b10e490f117"
     },
     "src/org/trillionnium/hepta/background/ExplicitReadTaskResult.java": {
       "bytes": 5390,
@@ -1317,8 +1317,8 @@
       "sha256": "ef5cf70a89ff58997f30b4562bc93f727ac1e8c7b9f493044955d752dc74e78f"
     },
     "src/org/trillionnium/hepta/local/GeneralAppReadTaskResult.java": {
-      "bytes": 10703,
-      "sha256": "94455f0062ada46e97a5b44a0896dd076b638f456834c5d5691f50ee2e53fc9a"
+      "bytes": 11702,
+      "sha256": "09b956fabbab8d0ad3926e1ded2a34aaf8301f8bbc0f1e0e0b03f4604642bb44"
     },
     "src/org/trillionnium/hepta/local/GeneralAppRecoveryClient.java": {
       "bytes": 21336,
@@ -1345,8 +1345,8 @@
       "sha256": "03b849464390708d50135e7a9ce84578c1f87c603ca7b4148d434800eb16c86c"
     },
     "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
-      "bytes": 161054,
-      "sha256": "84da0f992111a4c18b1456587b191924d330e93e6279c0e85c55e37db9c20743"
+      "bytes": 161041,
+      "sha256": "ac2192095cefab16fbcece17bd991f394e2819edc7c51f6129ea8b106039b459"
     },
     "src/org/trillionnium/hepta/local/GeneralAppShoppingTransaction.java": {
       "bytes": 46649,
@@ -2470,6 +2470,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 616,
-  "version_code": 511,
-  "version_name": "0.511.0-local-bg-litert"
+  "version_code": 512,
+  "version_name": "0.512.0-local-bg-litert"
 }
