@@ -360,12 +360,16 @@ final class GeneralAppCalendarDateTool {
     static boolean supports(GeneralAppSession.Run run){
         if(run==null||run.resource==null||run.runtime==null||run.inference==null)return false;
         org.trillionnium.hepta.background.ProfileInstallation target=run.resource.target();LocalRuntimeConfig config=run.runtime.configuration();
-        return CtripFlightFields.PACKAGE.equals(target.packageName)&&target.profile.userId==10
-                &&target.versionCode==CTRIP_VERSION&&CTRIP_APK.equals(target.apkHashes.get("base"))
+        return supportsInstallation(target)
                 // Eligibility is separate from the closed live callback origin required by ready/begin.
                 &&(config.litert021TextToolsConfiguration()||GeneralAppNativeSearchProposal.configured(config))
                 &&!run.inference.acceptsObservedImage()
                 &&GeneralAppFlightResult.Spec.parse(run.intent.owner).supported();
+    }
+    /** Installation-only part of supports(); catalogue semantics grants no input. */
+    static boolean supportsInstallation(org.trillionnium.hepta.background.ProfileInstallation target){
+        return target!=null&&CtripFlightFields.PACKAGE.equals(target.packageName)&&target.profile.userId==10
+                &&target.versionCode==CTRIP_VERSION&&CTRIP_APK.equals(target.apkHashes.get("base"));
     }
     /** Pure narrow role predicates. These do not own a grant; production calls
      * them only after the closed Child proves the complete authorized form or

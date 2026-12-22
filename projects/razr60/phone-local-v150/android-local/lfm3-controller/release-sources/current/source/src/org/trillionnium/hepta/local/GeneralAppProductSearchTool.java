@@ -228,7 +228,8 @@ final class GeneralAppProductSearchTool {
         final Grant grant;final GeneralAppObservation view;final JSONObject initialBackWindow;private boolean closed;
         RuntimeFrame(Grant grant,GeneralAppObservation view)throws Exception {
             this(grant,view,ProductSearchFields.inspect(view.evidence.getJSONArray("nodes"),view.graph.window.id,
-                    Boolean.TRUE.equals(view.productResult.get("displayed_price_fact_verified"))));
+                    Boolean.TRUE.equals(view.productResult.get("displayed_price_fact_verified"))
+                            ||Boolean.TRUE.equals(view.productResult.get("search_result_fact_verified"))));
         }
         private RuntimeFrame(Grant grant,GeneralAppObservation view,ProductSearchFields fields)throws Exception {
             this(grant,view,fields,fields.phase==ProductSearchWorkflow.Phase.UNAVAILABLE
@@ -466,9 +467,13 @@ final class GeneralAppProductSearchTool {
     static boolean supports(GeneralAppSession.Run run){
         if(run==null||run.resource==null)return false;
         org.trillionnium.hepta.background.ProfileInstallation t=run.resource.target();
-        NativeAppGoal goal=GeneralAppProductResult.recognize(run.intent.owner,t.packageName);
-        return goal!=null&&GeneralAppProductResult.READ_ONLY_RECOGNITION.equals(goal.recognition)
-                &&t.profile.userId==10&&t.versionCode==GeneralAppProductResult.VERSION
+        ProductRequest goal=GeneralAppProductResult.request(run.intent.owner,t.packageName);
+        return goal!=null&&goal.readOnlyToolsEligible
+                &&supportsInstallation(t);
+    }
+    /** Installation-only part of supports(); the original owner goal is still required. */
+    static boolean supportsInstallation(org.trillionnium.hepta.background.ProfileInstallation t){
+        return t!=null&&t.profile.userId==10&&t.versionCode==GeneralAppProductResult.VERSION
                 &&GeneralAppProductResult.BASE_APK.equals(t.apkHashes.get("base"));
     }
     private static boolean digest(String value){return value!=null&&value.matches("[0-9a-f]{64}");}

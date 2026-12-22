@@ -296,8 +296,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         pickBackgroundApps.setOnClickListener(v -> chooseBackgroundApps());
         pickProfileTarget=button("选择隔离资料中的应用");page.addView(pickProfileTarget);
         pickProfileTarget.setOnClickListener(v -> chooseProfileTarget());
-        page.addView(text("其他工作资料应用 · 后台查看",16));
-        page.addView(text("明确选择已安装的应用，在独立后台空间读取初始画面后退出。这个入口仅查看画面。",12));
+        TextView explicitAppTitle=text("其他工作资料应用 · 后台查看",16);page.addView(explicitAppTitle);
+        TextView explicitAppHelp=text("明确选择已安装的应用，在独立后台空间读取初始画面后退出。这个入口仅查看画面。",12);page.addView(explicitAppHelp);
         chooseExplicitApp=button("选择其他工作资料应用");page.addView(chooseExplicitApp);
         viewExplicitApp=button("查看所选应用后台首页");page.addView(viewExplicitApp);
         recoverExplicitApp=button("清理所选应用后台空间");page.addView(recoverExplicitApp);
@@ -514,6 +514,13 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         diagnostics.addView(text("UI-Venus 私有图像诊断；只显示模型原始输出，不执行动作。",12));
         uiVenusProbeOutput=text("尚未收到已准备的私有诊断请求。",11);uiVenusProbeOutput.setTypeface(Typeface.MONOSPACE);uiVenusProbeOutput.setTextIsSelectable(true);
         uiVenusProbeOutput.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);diagnostics.addView(uiVenusProbeOutput);
+        // Keep the existing readonly entry on the ordinary page, next to the current app choice.
+        // Reorder the same views only: their labels, listeners, state and admission remain unchanged.
+        int explicitEntryIndex=page.indexOfChild(chooseGeneralApp)+1;
+        for(View control:new View[]{explicitAppTitle,explicitAppHelp,chooseExplicitApp,viewExplicitApp,
+                recoverExplicitApp,explicitAppState,runExplicitAgent,recoverExplicitAgent,explicitAgentState}){
+            page.removeView(control);page.addView(control,explicitEntryIndex++);
+        }
         setContentView(screen);screen.requestApplyInsets();tasks.bind(this);refresh();
         restoreBackgroundPreferences();
         if(state==null)handleIntent(getIntent());else{restoreScopeUi(state);restoreBackgroundUi(state);}

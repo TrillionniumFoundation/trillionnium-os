@@ -1,7 +1,7 @@
-# Hepta 403 source
+# Hepta 505 source
 
-This directory is the single current Android source for Hepta 403,
-`0.403.0-local-bg-litert`. `source/` contains the published production source
+This directory is the single current Android source for Hepta 505,
+`0.505.0-local-bg-litert`. `source/` contains the published production source
 projection. `PUBLIC-SOURCE-MANIFEST.json` records the exact members and hashes.
 
 The Android application accepts ordinary task text and uses its selected local

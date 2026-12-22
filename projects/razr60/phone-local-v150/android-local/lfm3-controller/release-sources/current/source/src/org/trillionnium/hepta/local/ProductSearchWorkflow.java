@@ -27,9 +27,8 @@ final class ProductSearchWorkflow {
             return new Plan(raw,query);
         }
         void requireOwner(String owner){
-            NativeAppGoal goal=GeneralAppProductResult.recognize(owner,PACKAGE);
-            need(goal!=null&&GeneralAppProductResult.READ_ONLY_RECOGNITION.equals(goal.recognition)
-                    &&owner.substring(goal.modelStartUtf16,goal.modelEndUtf16).equals(query),
+            ProductRequest goal=GeneralAppProductResult.request(owner,PACKAGE);
+            need(goal!=null&&goal.readOnlyToolsEligible&&goal.query.equals(query),
                     "COMPLETE_READ_ONLY_OWNER_AND_LITERAL_QUERY_REQUIRED");
             try{GeneralAppSearchProposal.Spec spec=GeneralAppSearchProposal.Spec.parse(owner,PACKAGE);
                 need(spec!=null&&spec.parseProposal(raw).getString("query").equals(query),"PLAN_DIFFERS_FROM_OWNER");
@@ -216,7 +215,9 @@ final class ProductSearchWorkflow {
                 need((searchInputs==2||searchInputs==3)&&finalFrame.independentVerified&&finalFrame.queryVerified,
                         "THIS_TASK_QUERY_AND_FRESH_PRICE_PROOF_REQUIRED");
                 result=result(true,null).put("final_observation",finalFrame.evidence())
-                        .put("verification_scope","this task typed the actual model proposal, read back and submitted it; fresh owned search card displayed price")
+                        .put("verification_scope",ProductRequest.parse(binding.owner,PACKAGE).legacy
+                                ?"this task typed the actual model proposal, read back and submitted it; fresh owned search card displayed price"
+                                :"this task typed the actual model proposal, read back and submitted it; current search-card titles and displayed prices or explicit empty results")
                         .put("detail_or_stock_or_checkout_claimed",false);
             }
             requireCurrent();runtime.publishTerminal(result);return result;

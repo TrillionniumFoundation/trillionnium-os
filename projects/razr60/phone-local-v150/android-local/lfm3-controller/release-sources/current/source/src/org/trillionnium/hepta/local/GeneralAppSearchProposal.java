@@ -11,19 +11,21 @@ import org.trillionnium.hepta.background.GeneralAppContract;
 final class GeneralAppSearchProposal {
     private GeneralAppSearchProposal(){}
     static final String SYSTEM="你是运行在手机本地的只读商品查询规划器。根据完整原始指令提出一次 search_products 工具调用。query 只表示原指令明确指定的商品型号字面片段，必须逐字保留大小写；不得包含应用名、搜索命令前缀、品牌、品类、外围引号或后续要求。所给 JSON Schema 将 query 限定为 App 从同一原指令独立解析的型号字面值。保留原指令的只查询限制，不补充商品，不得声称已经搜索、购买、提交订单或支付。只输出所给 JSON Schema 允许的两字段 JSON 对象 tool、query；App 操作和实际结果核对仍由同一后台任务完成。";
+    static final String PRODUCT_QUERY_SYSTEM="你是运行在手机本地的只读商品查询规划器。根据完整原始指令提出一次 search_products 工具调用。query 必须逐字等于原指令指定的完整搜索词，保留品牌、品类、空格、大小写和标点，不包含应用名、搜索命令前缀、外围引号或后续限制。所给 JSON Schema 将 query 限定为 App 从同一原指令独立解析的字面值。只查询当前搜索结果中的商品名称和页面展示价，或读回页面明确给出的空结果；不得声称已购买、下单、提交订单或支付。只输出所给 JSON Schema 允许的两字段 JSON 对象 tool、query；App 操作和实际结果核对仍由同一后台任务完成。";
     static final String FLIGHT_SYSTEM="你是运行在手机本地的只读航班查询规划器。根据完整原始指令提出一次 search_flights 工具调用。城市、绝对日期和单程必须逐字来自原指令，不能补充或更改；原文已指定的人数、舱位与所有限制必须保留。仅当人数或舱位未指定时，允许使用 App 契约记录的只查询默认值：1名成人、经济舱；实际页面仍须核对这些条件。默认值不构成订票、选择乘机人、提交订单或付款的授权。只输出所给 JSON Schema 允许的 JSON，不声称已查询或已执行。";
     static final class Spec {
         final String owner,ownerSha,packageName,tool,query,from,to,date;
         private final GeneralAppFlightResult.Spec flightSpec;
-        private Spec(String owner,String pkg,NativeAppGoal product,GeneralAppFlightResult.Spec flight){
-            this.owner=owner;ownerSha=sha(owner);packageName=pkg;flightSpec=flight;
+        private final ProductRequest productRequest;
+        private Spec(String owner,String pkg,ProductRequest product,GeneralAppFlightResult.Spec flight){
+            this.owner=owner;ownerSha=sha(owner);packageName=pkg;flightSpec=flight;productRequest=product;
             tool=product!=null?"search_products":"search_flights";
-            query=product==null?null:owner.substring(product.modelStartUtf16,product.modelEndUtf16);
+            query=product==null?null:product.query;
             from=flight==null?null:flight.from;to=flight==null?null:flight.to;date=flight==null?null:flight.date.toString();
         }
         static Spec parse(String owner,String pkg){
             if(owner==null||pkg==null)return null;
-            NativeAppGoal product=GeneralAppProductResult.recognize(owner,pkg);
+            ProductRequest product=GeneralAppProductResult.request(owner,pkg);
             if(product!=null)return new Spec(owner,pkg,product,null);
             if(CtripFlightFields.PACKAGE.equals(pkg)){
                 GeneralAppFlightResult.Spec f=GeneralAppFlightResult.Spec.parse(owner);
@@ -31,8 +33,9 @@ final class GeneralAppSearchProposal {
             }
             return null;
         }
-        String system(){return flightSpec==null?SYSTEM:FLIGHT_SYSTEM;}
-        JSONObject queryParameterSources()throws Exception{return flightSpec==null?null:flightSpec.parameterSources();}
+        boolean genericProduct(){return productRequest!=null&&!productRequest.legacy;}
+        String system(){return flightSpec!=null?FLIGHT_SYSTEM:genericProduct()?PRODUCT_QUERY_SYSTEM:SYSTEM;}
+        JSONObject queryParameterSources()throws Exception{return flightSpec!=null?flightSpec.parameterSources():genericProduct()?productRequest.json():null;}
         JSONObject schema()throws Exception{
             JSONObject properties=new JSONObject().put("tool",new JSONObject().put("const",tool));
             org.json.JSONArray required=new org.json.JSONArray().put("tool");

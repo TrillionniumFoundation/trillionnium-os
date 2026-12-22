@@ -20,6 +20,23 @@ final class GeneralAppQwenNoteProposal {
                 &&"npu".equals(c.compute)&&c.contextTokens==8192&&c.threads==4
                 &&!c.visualObservationOnly&&!c.modelOnlyQualification;
     }
+
+    /** Values come only from the existing complete immutable-owner parser. */
+    static String systemForOwner(String owner){
+        GeneralAppNoteFields.Fields fields=GeneralAppNoteFields.parse(owner);
+        if(fields.naturalOwner==null)return LiteRtInferenceAdapter.nativeNoteSystemForOwner(owner);
+        need(!fields.ambiguous&&GeneralAppNoteFields.writeRequested(fields)
+                &&!GeneralAppNoteFields.writeForbidden(fields),"ORIGINAL_NATURAL_OWNER_FIELDS");
+        LiteRtInferenceAdapter.NoteFields.requireExpected(fields.title,fields.body);
+        String schema="{\"type\":\"object\",\"properties\":{\"tool\":{\"const\":\"write_note\"},"
+                +"\"title\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":120,\"enum\":["
+                +DecisionGrammar.jsonText(fields.title)+"]},"
+                +"\"content\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":2048,\"enum\":["
+                +DecisionGrammar.jsonText(fields.body)+"]}},"
+                +"\"required\":[\"tool\",\"title\",\"content\"],\"additionalProperties\":false}";
+        return LiteRtInferenceAdapter.noteSystemForOwner(owner)+"\nJSON Schema:\n"+schema;
+    }
+
     interface Callback {
         void onProposal(Request exact,Proposal proposal);
         void onFailure(String error,boolean cleanupKnown);
@@ -61,7 +78,7 @@ final class GeneralAppQwenNoteProposal {
             this.files=files;
             need(files!=null&&files.isAbsolute()&&files.equals(files.getCanonicalFile()),"TRUSTED_FILES_ROOT");
             originalInstruction=run.intent.owner;expectedTitle=run.notes.title;expectedContent=run.notes.body;
-            system=LiteRtInferenceAdapter.nativeNoteSystemForOwner(originalInstruction);
+            system=systemForOwner(originalInstruction);
             java.util.Map<String,Object> sources=run.notes.ownerFields.sourceEvidence(originalInstruction);
             ownerFieldSourcesJson=sources==null?null:new JSONObject(sources).toString();
             LiteRtInferenceAdapter.NoteFields.requireExpected(expectedTitle,expectedContent);
@@ -135,6 +152,7 @@ final class GeneralAppQwenNoteProposal {
                         requireScope();need(SystemClock.elapsedRealtime()<responseDeadline,"LATE_NATIVE_CALLBACK");
                         LocalInference.TaskCleanup.requireTaskId(runId);
                         Receipt proof=readReceipt(runId,raw);
+                        recordReturnedInput(runId,proof,callbackElapsed);
                         NotallyWriteWorkflow.Plan plan=NotallyWriteWorkflow.Plan.parse(raw);
                         plan.requireOwner(originalInstruction);
                         need(expectedTitle.equals(plan.title)&&expectedContent.equals(plan.content),"MODEL_FIELDS_DIFFER_FROM_OWNER");
@@ -154,6 +172,38 @@ final class GeneralAppQwenNoteProposal {
             need(actual!=null,"NATIVE_HANDLE_MISSING");
             return new LocalInference.Handle(){public void cancel(){cancelled=true;actual.cancel();}};
         }
+
+        /** Immutable callback evidence only. Neither an accepted Plan nor a successful round. */
+        private void recordReturnedInput(String runId,Receipt proof,long callbackElapsed)throws Exception{
+            LocalInference.TaskCleanup.requireTaskId(proof.worker);
+            JSONObject value=new JSONObject().put("schema","hepta.qwen-note-returned-input.v1")
+                    .put("task_id",run.task).put("worker_generation",proof.worker).put("worker_pid",proof.workerPid)
+                    .put("model_run_id",runId).put("runtime_generation",runtime.id)
+                    .put("runtime_config_sha256",runtime.source.sha()).put("model_profile",config.profile.id)
+                    .put("owner_sha256",run.intent.ownerSha256).put("observation_id",observationId)
+                    .put("request_submitted",submitted).put("raw_proposal_returned",true)
+                    .put("recorded_before_strict_owner_validation",true)
+                    .put("business_proposal_accepted",JSONObject.NULL)
+                    .put("grants_input_authority",false).put("business_success_proven",false)
+                    .put("model_request_started_elapsed_ms",submittedElapsed).put("app_callback_elapsed_ms",callbackElapsed)
+                    .put("app_receipt_file",proof.appFile).put("app_receipt_sha256",proof.appSha)
+                    .put("app_receipt_bytes",proof.appBytes).put("raw_text_file",proof.rawFile)
+                    .put("raw_text_sha256",proof.rawSha).put("raw_text_bytes",proof.rawBytes)
+                    .put("system_sha256",hash(system.getBytes(StandardCharsets.UTF_8)))
+                    .put("grammar_sha256",grammar().sha256)
+                    .put("expected_title_sha256",hash(expectedTitle.getBytes(StandardCharsets.UTF_8)))
+                    .put("expected_content_sha256",hash(expectedContent.getBytes(StandardCharsets.UTF_8)));
+            if(ownerFieldSourcesJson!=null)value.put("owner_field_sources",new JSONObject(ownerFieldSourcesJson));
+            File directory=new File(new File(files,"runs"),proof.worker);
+            File record=new File(directory,"qwen-note-returned-"+runId+".json");
+            byte[] bytes=value.toString(2).getBytes(StandardCharsets.UTF_8);
+            need(bytes.length<=16384,"RETURNED_INPUT_AUDIT_BOUND");
+            MobiMindPrivateFiles.writeNew(record,bytes);
+            MobiMindPrivateFiles.Read saved=MobiMindPrivateFiles.read(record,16384,true);
+            need(Arrays.equals(bytes,saved.bytes),"RETURNED_INPUT_AUDIT_BYTES");
+            saved.unchangedPath();
+        }
+
         private Receipt readReceipt(String runId,String raw)throws Exception{
             File runDirectory=new File(new File(files,"runs"),runId);
             File appFile=new File(runDirectory,"app-receipt.json"),rawFile=new File(runDirectory,"raw-text.txt");
@@ -234,7 +284,7 @@ final class GeneralAppQwenNoteProposal {
                     &&uid>0&&pid>0&&rawFile!=null,"EXPECTED_IDENTITY");
             this.config=config;this.task=task;this.run=run;this.runtime=runtime;this.source=source;
             promptSha=hash(prompt.getBytes(StandardCharsets.UTF_8));grammarSha=grammar.sha256;
-            systemSha=hash(LiteRtInferenceAdapter.nativeNoteSystemForOwner(prompt).getBytes(StandardCharsets.UTF_8));
+            systemSha=hash(systemForOwner(prompt).getBytes(StandardCharsets.UTF_8));
             observation=grammar.observationId;pkg=grammar.currentPackage;this.rawFile=rawFile;this.uid=uid;this.pid=pid;
         }
     }
