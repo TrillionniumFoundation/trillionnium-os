@@ -6,10 +6,13 @@ The other 45 packaged native libraries and four LiteRT asset libraries retain
 their existing pins.
 
 NATIVE-SOURCE-INPUTS.json records the 13 custom worker files, two upstream
-patches and upstream notices in external-sources/mobi0510. These are exact
-text copies from the native build inputs, separate from the application Java
-source projection. The runtime descriptor under source/native records the
-pinned upstream commit, official SDK archive, NDK archive and library outputs.
+patches and upstream notices in external-sources/mobi0510. The worker files,
+patches and LICENSE are exact text copies from the native build inputs,
+separate from the application Java source projection. THIRD_PARTY_NOTICES.md
+retains all upstream attribution and license text; only links outside this
+projection point to the pinned upstream commit. Its local LICENSE link is
+unchanged. The runtime descriptor under source/native records the pinned
+upstream commit, official SDK archive, NDK archive and library outputs.
 
 ## Original native build
 

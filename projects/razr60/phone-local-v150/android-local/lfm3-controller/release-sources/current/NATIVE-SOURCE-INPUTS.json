@@ -58,8 +58,8 @@
       "sha256": "59b4207ba036df7992e6a7f9e9aeae54a7b1310c9397feb778fc02c01aaca7e8"
     },
     "external-sources/mobi0510/licenses/THIRD_PARTY_NOTICES.md": {
-      "bytes": 3125,
-      "sha256": "d59702cca5b714b2143a35d64c6904e5261595355364e7865e01bd55d2505959"
+      "bytes": 4241,
+      "sha256": "1eabbba86509ae742901b122b557b3113992393ffdd452cf5da9ed9bc41e91b2"
     },
     "external-sources/mobi0510/patches/CMakeLists.txt.patch": {
       "bytes": 3977,

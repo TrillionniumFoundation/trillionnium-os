@@ -10,7 +10,7 @@ original work of this repository's copyright holder, `Copyright 2026 Erhu Feng`,
 and do not alter, restrict, or revoke the license grants of any third-party
 component.
 
-The full text of each license is stored under [`licenses/`](licenses/) or
+The full text of each license is stored under [`licenses/`](https://github.com/IPADS-SAI/Mobiinfer-Android/tree/b43cab0818e76515766c2df6ecce8fad8624301a/licenses/) or
 alongside the component it covers.
 
 ---
@@ -19,14 +19,14 @@ alongside the component it covers.
 
 | Component | Upstream | License | License text |
 |---|---|---|---|
-| llama.cpp | https://github.com/ggml-org/llama.cpp | MIT | [licenses/LICENSE-llamacpp](licenses/LICENSE-llamacpp) |
-| llama.cpp-omni | https://github.com/OpenBMB/llama.cpp-omni | MIT | [licenses/LICENSE-llamacpp](licenses/LICENSE-llamacpp) |
-| ggml | https://github.com/ggml-org/ggml | MIT | [licenses/LICENSE-llamacpp](licenses/LICENSE-llamacpp) |
+| llama.cpp | https://github.com/ggml-org/llama.cpp | MIT | [licenses/LICENSE-llamacpp](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/licenses/LICENSE-llamacpp) |
+| llama.cpp-omni | https://github.com/OpenBMB/llama.cpp-omni | MIT | [licenses/LICENSE-llamacpp](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/licenses/LICENSE-llamacpp) |
+| ggml | https://github.com/ggml-org/ggml | MIT | [licenses/LICENSE-llamacpp](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/licenses/LICENSE-llamacpp) |
 
 The engine at the root of this repository (`src/`, `ggml/`, `common/`, `tools/`,
 `examples/`) is derived from llama.cpp and llama.cpp-omni. The MIT license
 requires the copyright and permission notices to be retained in all copies; they
-are reproduced in full in [licenses/LICENSE-llamacpp](licenses/LICENSE-llamacpp).
+are reproduced in full in [licenses/LICENSE-llamacpp](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/licenses/LICENSE-llamacpp).
 
     Copyright (c) 2023-2026 The ggml authors
 
@@ -34,11 +34,11 @@ are reproduced in full in [licenses/LICENSE-llamacpp](licenses/LICENSE-llamacpp)
 
 | Component | License | License text |
 |---|---|---|
-| cpp-httplib | MIT | [vendor/cpp-httplib/LICENSE](vendor/cpp-httplib/LICENSE) |
-| nlohmann/json | MIT | [licenses/LICENSE-jsonhpp](licenses/LICENSE-jsonhpp) |
-| libcurl | curl (MIT-like) | [licenses/LICENSE-curl](licenses/LICENSE-curl) |
-| linenoise | BSD-2-Clause | [licenses/LICENSE-linenoise](licenses/LICENSE-linenoise) |
-| SDCPP / ggml vendored tree | MIT and see below | [vendor/sdcpp-hexagon/LICENSE](vendor/sdcpp-hexagon/LICENSE) |
+| cpp-httplib | MIT | [vendor/cpp-httplib/LICENSE](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/vendor/cpp-httplib/LICENSE) |
+| nlohmann/json | MIT | [licenses/LICENSE-jsonhpp](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/licenses/LICENSE-jsonhpp) |
+| libcurl | curl (MIT-like) | [licenses/LICENSE-curl](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/licenses/LICENSE-curl) |
+| linenoise | BSD-2-Clause | [licenses/LICENSE-linenoise](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/licenses/LICENSE-linenoise) |
+| SDCPP / ggml vendored tree | MIT and see below | [vendor/sdcpp-hexagon/LICENSE](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/vendor/sdcpp-hexagon/LICENSE) |
 
 ### Vendored SDCPP tree
 
@@ -56,12 +56,12 @@ directory before redistribution:
 
 | Component | License | License text |
 |---|---|---|
-| gguf-py | MIT | [gguf-py/LICENSE](gguf-py/LICENSE) |
+| gguf-py | MIT | [gguf-py/LICENSE](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/gguf-py/LICENSE) |
 
 ## Android application
 
 `Android-App/` carries its own license file at
-[Android-App/LICENSE](Android-App/LICENSE), which points back to this file for
+[Android-App/LICENSE](https://github.com/IPADS-SAI/Mobiinfer-Android/blob/b43cab0818e76515766c2df6ecce8fad8624301a/Android-App/LICENSE), which points back to this file for
 third-party attributions.
 
 ---
