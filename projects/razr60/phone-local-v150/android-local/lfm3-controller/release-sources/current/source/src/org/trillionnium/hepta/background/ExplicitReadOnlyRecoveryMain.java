@@ -80,6 +80,7 @@ public final class ExplicitReadOnlyRecoveryMain {
             DisplayManager dm,long started,long deadline,boolean first)throws Exception{
         long began=SystemClock.elapsedRealtime();JSONObject processes=first?ProfileRecoveryProcesses.captureBusiness(proc,android.os.Process.myPid(),lease.ownerUid,lease.generation,started,deadline):null;
         ProfilePackages.Readback target=pm.readBound(lease.target,true,deadline);need(lease.target.same(target.target),"EXPLICIT_RECOVERY_TARGET_CHANGED");
+        if(lease.contactsPlan!=null)pm.requireContactsPlan(lease.contactsPlan,true,deadline);
         ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(atm,lease.target,()->deadline);live.requireDedicatedEmpty(lease.target);
         for(ProfileTaskPolicy.Root root:live.roots)need(root.display!=lease.display,"EXPLICIT_RECOVERY_OLD_DISPLAY_TASK_PRESENT");
         for(ProfileTaskPolicy.Leaf leaf:live.leaves.values())need(leaf.display!=lease.display,"EXPLICIT_RECOVERY_OLD_DISPLAY_TASK_PRESENT");
@@ -89,9 +90,17 @@ public final class ExplicitReadOnlyRecoveryMain {
         if(!first)processes=ProfileRecoveryProcesses.captureBusiness(proc,android.os.Process.myPid(),lease.ownerUid,lease.generation,started,deadline);
         need(SystemClock.elapsedRealtime()<deadline,"EXPLICIT_RECOVERY_DEADLINE");
         JSONObject devices=new JSONObject();devices.put("0",physical.get(0));devices.put("1",physical.get(1));
-        return new JSONObject().put("started_elapsed_ms",began).put("finished_elapsed_ms",SystemClock.elapsedRealtime())
+        JSONObject liveProof=liveEvidence(live,lease.target);
+        JSONObject proof=new JSONObject().put("started_elapsed_ms",began).put("finished_elapsed_ms",SystemClock.elapsedRealtime())
                 .put("processes",processes).put("displays",display).put("physical",devices)
-                .put("live",liveEvidence(live,lease.target)).put("recents",new JSONObject(history.evidence()));
+                .put("live",liveProof).put("recents",new JSONObject(history.evidence()));
+        if(lease.contactsPlan!=null){
+            pm.requireContactsPlan(lease.contactsPlan,true,deadline);
+            proof.put("declared_members_absence",ContactsReadOnlyAbsence.record(lease.contactsPlan,live,raw,liveProof));
+            proof.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
+            need(SystemClock.elapsedRealtime()<deadline,"EXPLICIT_RECOVERY_DEADLINE");
+        }
+        return proof;
     }
     private static JSONObject liveEvidence(ProfileTaskPolicy.Snapshot snapshot,ExplicitProfileTarget target)throws Exception{
         snapshot.requireDedicatedEmpty(target);TreeMap<Integer,String> roots=new TreeMap<Integer,String>(),leaves=new TreeMap<Integer,String>();

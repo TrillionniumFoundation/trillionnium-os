@@ -1151,33 +1151,35 @@ public final class PublicOwnGroupPhysicalFence {
         PublicProfileRecentHistory.dormantRecordEvidence(new RecentRecord(row));
         row.historyCandidate=true;return true;
     }
-    /** A restored persistable profile entry with no current display or Activity.
-     * This is provisional history only. The unchanged full-current-census join
-     * must still prove its task/root detached; every original row remains in
-     * all history/target checks and grants no ownership or cleanup capability. */
-    private static boolean omittedRestoredProfileHistoryCandidate(Recent row,int kind){
+    /** Complete unassigned persisted launcher history, observed after reboot.
+     * This is only a provisional row: the existing complete current Activity
+     * census must prove it detached. No Visible membership, target exemption,
+     * task ownership, input, removal or recovery authority is inferred. */
+    private static boolean omittedUnassignedHistoryCandidate(Recent row,int kind){
         if(row.user!=10||row.display!=-1||kind!=0)return false;
         String pkg=componentPackage(row.base);
         need(row.uid/100000==row.user&&row.uid%100000>=10000&&row.uid%100000<90000
                 &&row.task>0&&row.root==row.task&&row.token.matches("[0-9a-f]{1,32}")
                 &&!pkg.isEmpty()&&!CONTROLLER.equals(pkg)&&row.base.equals(row.activity)
-                &&"10200000".equals(row.flags)&&"[]".equals(row.activityRecords)
-                &&!row.visible&&!row.hasTask,"PHYSICAL_RESTORED_HISTORY_IDENTITY");
-        need(row.label.matches("Task\\{[0-9a-f]+ #[0-9]+ type=undefined A="+row.uid+":"+Pattern.quote(pkg)+"\\}")
                 &&row.affinity.equals(row.uid+":"+pkg)
-                &&row.affinity.equals(one("^    affinity=([^\\r\\n]+)$",row.rawBody,
-                        "PHYSICAL_RESTORED_HISTORY_AFFINITY").group(1)),"PHYSICAL_RESTORED_HISTORY_AFFINITY");
+                &&row.label.equals("Task{"+row.token+" #"+row.task+" type=undefined A="+row.affinity+"}")
+                &&"10200000".equals(row.flags)&&"[]".equals(row.activityRecords)
+                &&!row.visible&&!row.hasTask,"PHYSICAL_UNASSIGNED_HISTORY_IDENTITY");
+        need(row.affinity.equals(one("^    affinity=([^\\r\\n]+)$",row.rawBody,
+                        "PHYSICAL_UNASSIGNED_HISTORY_AFFINITY").group(1)),"PHYSICAL_UNASSIGNED_HISTORY_AFFINITY");
         Matcher intent=one("^    intent=\\{act=android\\.intent\\.action\\.MAIN cat=\\[android\\.intent\\.category\\.LAUNCHER\\] flg=0x10200000 cmp=([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+)\\}$",
-                row.rawBody,"PHYSICAL_RESTORED_HISTORY_INTENT");
-        need(component(intent.group(1)).equals(row.base)
-                &&"false isPersistable=true activityType=0".equals(one(
-                        "^    autoRemoveRecents=([^\\r\\n]+)$",row.rawBody,"PHYSICAL_RESTORED_HISTORY_TYPE").group(1))
+                row.rawBody,"PHYSICAL_UNASSIGNED_HISTORY_INTENT");
+        need(row.base.equals(component(intent.group(1)))
+                &&"false isPersistable=true activityType=0".equals(one("^    autoRemoveRecents=([^\\r\\n]+)$",
+                        row.rawBody,"PHYSICAL_UNASSIGNED_HISTORY_TYPE").group(1))
                 &&"false".equals(one("^    hasChildPipActivity=(true|false)$",row.rawBody,
-                        "PHYSICAL_RESTORED_HISTORY_PIP").group(1))
+                        "PHYSICAL_UNASSIGNED_HISTORY_PIP").group(1))
+                &&"false".equals(one("^    mHasBeenVisible=(true|false)$",row.rawBody,
+                        "PHYSICAL_UNASSIGNED_HISTORY_VISIBLE").group(1))
                 &&"false".equals(one("^    isPerceptible=(true|false)$",row.rawBody,
-                        "PHYSICAL_RESTORED_HISTORY_PERCEPTIBLE").group(1))
+                        "PHYSICAL_UNASSIGNED_HISTORY_PERCEPTIBLE").group(1))
                 &&!Pattern.compile("(?m)^\\s*mRootProcess\\b").matcher(row.rawBody).find(),
-                "PHYSICAL_RESTORED_HISTORY_NOT_DORMANT");
+                "PHYSICAL_UNASSIGNED_HISTORY_NOT_EMPTY");
         PublicProfileRecentHistory.dormantRecordEvidence(new RecentRecord(row));
         row.historyCandidate=true;return true;
     }
@@ -1226,11 +1228,16 @@ public final class PublicOwnGroupPhysicalFence {
      * Every internal/hidden ID and original byte remains in the census. These
      * labels never prove live attachment, ownership, release, or absence. */
     private static boolean omittedVisibleRow(Recent row,String body,OwnedPair owned,RetainedRecentIdentity retained,PublicDormantRecentRead dormant,boolean historyCandidates,
-            ProfileOwnedTask.DetachedRecentRead detached){
+            ProfileOwnedTask.DetachedRecentRead detached,ContactsReadOnlyGroup.Read contacts){
         for(String line:body.split("\\n",-1))need(line.trim().isEmpty()||line.startsWith("    "),
                 "PHYSICAL_OMITTED_VISIBLE_PARTIAL_SECTION");
         int kind=n(one("^    autoRemoveRecents=(?:true|false) isPersistable=(?:true|false) activityType=([0-9]+)$",
                 body,"PHYSICAL_OMITTED_VISIBLE_TYPE").group(1));
+        if(contacts!=null&&contacts.selects(row.task)){
+            need(kind==1,"CONTACTS_RECENT_ACTIVITY_TYPE");
+            try{contacts.requireRow(new RecentRecord(row));}catch(Exception refused){throw new IllegalArgumentException("CONTACTS_RECENT_READ_REFUSED",refused);}
+            return false;
+        }
         if(owned!=null&&row.task==owned.leaf.id){owned.requireRow(row,body,kind);return false;}
         if(detached!=null&&detached.selects(row.task)){
             try{detached.requireRecord(new RecentRecord(row));}
@@ -1239,9 +1246,9 @@ public final class PublicOwnGroupPhysicalFence {
         }
         if(retained!=null&&retained.selects(row.task)){retained.requireRecord(new RecentRecord(row));return false;}
         if(dormant!=null&&dormant.selects(new RecentRecord(row))){dormant.requireOmittedRow(new RecentRecord(row));return false;}
+        if(historyCandidates&&omittedUnassignedHistoryCandidate(row,kind))return false;
         if(historyCandidates&&omittedRetiredCandidate(row,kind))return false;
         if(historyCandidates&&omittedHistoryCandidate(row,kind))return false;
-        if(historyCandidates&&omittedRestoredProfileHistoryCandidate(row,kind))return false;
         if(kind==2){
             // Preserve the observed framework profile-HOME row as history.
             // Owned/retained/current-task checks above retain their precedence.
@@ -1595,9 +1602,21 @@ public final class PublicOwnGroupPhysicalFence {
         RecentCensus result=recents(raw,0,parsed,null,null,null,true,detached);
         detached.requireCensus(result);return result;
     }
+    static RecentCensus inspectContactsRecents(String raw,ProfileTaskPolicy.Recents.Observation parsed,ContactsReadOnlyGroup.Read read)throws Exception{
+        need(parsed!=null&&read!=null,"CONTACTS_CURRENT_RECENT_READ_MISSING");read.fresh();
+        RecentCensus value=recents(raw,0,parsed,null,null,null,true,null,read);
+        value.requireHistoryCandidatesDetached(read.global.allIds);return value;
+    }
     private static RecentCensus recents(String raw,int targetUser,ProfileTaskPolicy.Recents.Observation parsed,OwnedPair owned,
             RetainedRecentIdentity retained,PublicDormantRecentRead dormant,boolean historyCandidates,
             ProfileOwnedTask.DetachedRecentRead detached){
+        return recents(raw,targetUser,parsed,owned,retained,dormant,historyCandidates,detached,null);
+    }
+    private static RecentCensus recents(String raw,int targetUser,ProfileTaskPolicy.Recents.Observation parsed,OwnedPair owned,
+            RetainedRecentIdentity retained,PublicDormantRecentRead dormant,boolean historyCandidates,
+            ProfileOwnedTask.DetachedRecentRead detached,ContactsReadOnlyGroup.Read contacts){
+        need(contacts==null||targetUser==0&&parsed!=null&&owned==null&&retained==null&&dormant==null&&detached==null,
+                "CONTACTS_RECENT_PARSER_DOMAIN");
         need(detached==null||owned==null&&retained==null&&dormant==null,"OWNED_RECENT_PARSER_CONTEXT_CONFLICT");
         String text=checked(raw,"ACTIVITY MANAGER RECENT TASKS (dumpsys activity recents)");
         // The same complete membership proof remains mandatory. Only the exact
@@ -1629,7 +1648,7 @@ public final class PublicOwnGroupPhysicalFence {
             r.activity="null".equals(activity)?"null":component(activity);
             r.display=n(one("^    lastDisplayId=(-?[0-9]+)[ \\t\\r\\n]*\\z",body,"PHYSICAL_RECENT_DISPLAY_MISSING").group(1));
             String[] in=intent(one("^    intent=(\\{[^\\r\\n]*\\}|null)$",body,"PHYSICAL_RECENT_INTENT_MISSING").group(1));r.base=in[0];r.flags=in[1];
-            if(omitted&&omittedVisibleRow(r,body,owned,retained,dormant,historyCandidates,detached))need(++omittedControllers==1,"PHYSICAL_OMITTED_VISIBLE_MULTIPLE_CONTROLLERS");
+            if(omitted&&omittedVisibleRow(r,body,owned,retained,dormant,historyCandidates,detached,contacts))need(++omittedControllers==1,"PHYSICAL_OMITTED_VISIBLE_MULTIPLE_CONTROLLERS");
             need(rows.put(r.task,r)==null,"PHYSICAL_RECENT_DUPLICATE");if(targetUser==0||r.user!=targetUser){
                 String fact="internal|"+r.data();append(out,fact);facts.add(new RecentFact(r.task,fact));}
         }

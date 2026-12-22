@@ -521,6 +521,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 recoverExplicitApp,explicitAppState,runExplicitAgent,recoverExplicitAgent,explicitAgentState}){
             page.removeView(control);page.addView(control,explicitEntryIndex++);
         }
+        // Keep the existing pending readonly recovery above readiness and model settings.
+        page.removeView(recoverExplicitApp);
+        page.addView(recoverExplicitApp,page.indexOfChild(readinessCard));
         setContentView(screen);screen.requestApplyInsets();tasks.bind(this);refresh();
         restoreBackgroundPreferences();
         if(state==null)handleIntent(getIntent());else{restoreScopeUi(state);restoreBackgroundUi(state);}

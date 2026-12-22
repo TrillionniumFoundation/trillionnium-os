@@ -146,6 +146,8 @@ public final class BackgroundDisplayBroker {
     private volatile ProfilePackages profilePackages;
     private volatile ProfilePackages.Readback profileReadback;
     private volatile ProfileOwnedTask profileOwnedTask;
+    private volatile ContactsReadOnlyPlan contactsReadOnlyPlan;
+    private volatile ContactsReadOnlyGroup contactsReadOnlyGroup;
     private volatile boolean profilePreparing;
     private GeneralAppPermissionRequest.Sequence generalPermissionSequence;
     private volatile String profilePreparationState="NOT_STARTED";
@@ -447,6 +449,11 @@ public final class BackgroundDisplayBroker {
                 long now=SystemClock.elapsedRealtime();
                 long remaining=settling==null?0:Math.min(settling.watchdogDeadline(),r.deadline)-now;
                 if(settling!=null&&cleanupDone.getCount()!=0&&remaining>0)awaitCleanup(remaining);
+                ContactsReadOnlyGroup contacts=contactsReadOnlyGroup;
+                if(contacts!=null&&contacts.mayAwait(SystemClock.elapsedRealtime())&&cleanupDone.getCount()!=0){
+                    long left=Math.min(contacts.watchdogDeadline(),r.deadline)-SystemClock.elapsedRealtime();
+                    if(left>0)awaitCleanup(left);
+                }
                 // The original deadline is decisive, not the next 50 ms watchdog tick.
                 // A shorter request or a still-valid cleanup interval is not a failure decision.
                 if(config.publicOwnGroupScope!=null&&config.profileTarget!=null
@@ -528,9 +535,11 @@ public final class BackgroundDisplayBroker {
                 if ("ACTIVE".equals(state)) {
                     verifyDisplay();
                     if(config.profileTarget!=null){
-                        if(profileOwnedTask!=null&&!profileOwnedTask.observeStateUntil(Math.min(r.deadline,expires)-100))throw new BrokerProtocol.Refusal("PROFILE_TASK_NOT_OBSERVED");
+                        if(contactsReadOnlyGroup!=null){
+                            if(!contactsReadOnlyGroup.observeUntil(Math.min(r.deadline,expires)-100))throw new BrokerProtocol.Refusal("CONTACTS_TASK_NOT_OBSERVED");
+                        }else if(profileOwnedTask!=null&&!profileOwnedTask.observeStateUntil(Math.min(r.deadline,expires)-100))throw new BrokerProtocol.Refusal("PROFILE_TASK_NOT_OBSERVED");
                         else if(profileOwnedTask==null)requireUnlaunchedProfileEmpty();
-                        if(profileOwnedTask!=null)refreshProfileTaskEvidence();
+                        if(profileOwnedTask!=null||contactsReadOnlyGroup!=null)refreshProfileTaskEvidence();
                     } else {
                         verifyLaunchedLocations(snapshot());
                         if(ownedSingleTask!=null&&!ownedSingleTask.observe())throw new BrokerProtocol.Refusal("OWNED_TASK_NOT_OBSERVED");
@@ -647,8 +656,9 @@ public final class BackgroundDisplayBroker {
                 }
                 else{
                     guard(r,true);
-                    if(profileOwnedTask==null)throw new BrokerProtocol.Refusal("PROFILE_TASK_NOT_ACTIVE");
-                    profileWindow=profileOwnedTask.window(r.windowId,r.observedTaskId,Math.min(r.deadline,expires));
+                    if(contactsReadOnlyGroup!=null)profileWindow=contactsReadOnlyGroup.window(r.windowId,r.observedTaskId,Math.min(r.deadline,expires));
+                    else{if(profileOwnedTask==null)throw new BrokerProtocol.Refusal("PROFILE_TASK_NOT_ACTIVE");
+                        profileWindow=profileOwnedTask.window(r.windowId,r.observedTaskId,Math.min(r.deadline,expires));}
                 }
                 profileWindowRequest=r.requestId;
                 refreshProfileTaskEvidence();
@@ -871,6 +881,12 @@ public final class BackgroundDisplayBroker {
                         :PublicProfileRecentHistory.currentTargetHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime),
                 SystemClock.elapsedRealtime());
         else publicProfileHistory.requireCurrentTargetAbsent(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime);
+        if(config.protocolVersion()==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION&&ContactsReadOnlyPlan.applies(actual.target)){
+            if(config.generalAppLease)throw new BrokerProtocol.Refusal("CONTACTS_READONLY_DOMAIN_REQUIRED");
+            if(contactsReadOnlyPlan==null)contactsReadOnlyPlan=profilePackages.contactsPlan((ExplicitProfileTarget)actual.target,deadline);
+            else profilePackages.requireContactsPlan(contactsReadOnlyPlan,true,deadline);
+            ContactsReadOnlyPlan.requireAbsent(current,PublicOwnGroupPhysicalFence.inspectHistoryCandidates(raw),contactsReadOnlyPlan);
+        }
         // Both actual Binder samples still reject the selected target; unrelated
         // physical tasks require independent full UID/Recents identity joins.
         ProfileTaskPlatform.targetSnapshot(activityTasks,actual.target,actual.activity,()->deadline).requireDedicatedEmpty(actual.target);return actual;
@@ -880,6 +896,8 @@ public final class BackgroundDisplayBroker {
         if(retainedDeadline!=null)return retainedDeadline.longValue();
         ProfileOwnedTask.CleanupPhase normal=normalProfileCleanup;
         if(cleanupStarted.get()&&normal!=null)return normal.ioDeadline();
+        ContactsReadOnlyGroup contacts=contactsReadOnlyGroup;
+        if(cleanupStarted.get()&&contacts!=null&&contacts.hasClose())return contacts.ioDeadline();
         return cleanupStarted.get()?cleanupAt+cleanupBudgetMs()-100:
                 Math.min(expires,requestDeadline>0?requestDeadline:started+STARTUP_MS);
     }
@@ -899,6 +917,8 @@ public final class BackgroundDisplayBroker {
             ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
             publicProfileHistory.requireCurrentTargetAbsent(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime);
         }
+        if(contactsReadOnlyPlan!=null)
+            ContactsReadOnlyPlan.requireAbsent(snapshot,PublicOwnGroupPhysicalFence.inspectHistoryCandidates(raw),contactsReadOnlyPlan);
         for(ProfileTaskPolicy.Root root:snapshot.roots)if(root.display==displayId)
             throw new BrokerProtocol.Refusal("PROFILE_FOREIGN_ROOT_ON_DISPLAY");
     }
@@ -961,12 +981,17 @@ public final class BackgroundDisplayBroker {
         if(config.generalAppLease)generalProfileLaunchAttempted=true;
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_LAUNCH_GUARD);
         guard(r,true);
-        if(profileOwnedTask!=null)throw new BrokerProtocol.Refusal("PROFILE_LAUNCH_ALREADY_ATTEMPTED");
+        if(profileOwnedTask!=null||contactsReadOnlyGroup!=null)throw new BrokerProtocol.Refusal("PROFILE_LAUNCH_ALREADY_ATTEMPTED");
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_INTENT_AND_OPTIONS);
         final ProfileTaskPolicy.Activity initial=profileReadback.activity;
         initial.requireEligible(config.profileTarget);
         final Intent intent=ProfilePackages.launchIntent(profileReadback.target);
         final ActivityOptions options=ActivityOptions.makeBasic().setLaunchDisplayId(displayId);
+        if(contactsReadOnlyPlan!=null){
+            if(initialization||config.generalAppLease||config.protocolVersion()!=BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION)
+                throw new BrokerProtocol.Refusal("CONTACTS_READONLY_DOMAIN_REQUIRED");
+            return launchContactsReadOnly(r,initial,intent,options);
+        }
         synchronized(dispatchGate){
             try(PublicProfileReadGate.Permit ignored=config.publicOwnGroupScope==null?null:enterPublicProfileReadGate()){
             publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_EMPTY_TASK_GUARD);
@@ -1035,6 +1060,30 @@ public final class BackgroundDisplayBroker {
         publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PROFILE_REFRESH_EVIDENCE);
         refreshProfileTaskEvidence();
         return true;
+    }
+    private boolean launchContactsReadOnly(BrokerProtocol.Request r,ProfileTaskPolicy.Activity initial,Intent intent,ActivityOptions options)throws Exception{
+        synchronized(dispatchGate){
+            try(PublicProfileReadGate.Permit ignored=enterPublicProfileReadGate()){
+                guard(r,true);requireUnlaunchedProfileEmpty();
+                if(!initial.same(profileReadback.activity)||contactsReadOnlyGroup!=null||profileOwnedTask!=null)
+                    throw new BrokerProtocol.Refusal("CONTACTS_LAUNCH_BINDING_CHANGED");
+                profilePlatform=new ProfileTaskPlatform(activityTasks,options,displayId,profilePackages,
+                        config.profileTarget,()->profileActiveGuard(),()->profileDeadline(),true);
+                contactsReadOnlyGroup=new ContactsReadOnlyGroup(profilePlatform,contactsReadOnlyPlan,
+                        config.generation,r.requestId,displayId,publicProfileHistory);
+                effectInFlight=true;try{contactsReadOnlyGroup.prepare();}finally{effectInFlight=false;}
+                guard(r,true);contactsReadOnlyGroup.beforeDispatch();
+                profileRequestDispatched=true;effectInFlight=true;
+                try{
+                    Object result=startActivityAsUser.invoke(activityTasks,null,"com.android.shell",null,
+                            intent,null,null,null,0,0,null,options.toBundle(),config.profileTarget.profile.userId);
+                    if(!(result instanceof Integer))throw new BrokerProtocol.Refusal("PROFILE_START_RESULT_UNAVAILABLE");
+                    contactsReadOnlyGroup.accepted(((Integer)result).intValue());launched.add(r.packageName);
+                }finally{effectInFlight=false;}
+            }
+        }
+        if(!contactsReadOnlyGroup.observeUntil(Math.min(r.deadline,expires)-100))throw new BrokerProtocol.Refusal("CONTACTS_LAUNCH_NOT_OBSERVED");
+        refreshProfileTaskEvidence();return true;
     }
     /** Consolidate only the adjacent General launch pre-dispatch phase.
      * The owned method still invokes the real active broker guard before and
@@ -2483,11 +2532,13 @@ public final class BackgroundDisplayBroker {
     }
     private long cleanupReadDeadline(){
         ProfileOwnedTask.CleanupPhase normal=normalProfileCleanup;
-        return normal==null?cleanupAt+cleanupBudgetMs()-100:normal.readDeadline();
+        ContactsReadOnlyGroup contacts=contactsReadOnlyGroup;
+        return normal!=null?normal.readDeadline():contacts!=null&&contacts.hasClose()?contacts.readDeadline():cleanupAt+cleanupBudgetMs()-100;
     }
     private long cleanupWatchdogDeadline(){
         ProfileOwnedTask.CleanupPhase normal=normalProfileCleanup;
-        return normal==null?cleanupAt+cleanupBudgetMs():normal.watchdogDeadline();
+        ContactsReadOnlyGroup contacts=contactsReadOnlyGroup;
+        return normal!=null?normal.watchdogDeadline():contacts!=null&&contacts.hasClose()?contacts.watchdogDeadline():cleanupAt+cleanupBudgetMs();
     }
     private long preparationFailureCleanupDeadline(){
         return cleanupAt>0?cleanupWatchdogDeadline():0;
@@ -2693,6 +2744,7 @@ public final class BackgroundDisplayBroker {
     }
 
     private void beginProfileCleanup(){
+        if(contactsReadOnlyGroup!=null){beginContactsReadOnlyCleanup();return;}
         Thread cleanup=new Thread(()->{
             final ProfileOwnedTask tasks=profileOwnedTask;
             try{
@@ -2772,7 +2824,44 @@ public final class BackgroundDisplayBroker {
         },"HeptaProfileCleanup");
         cleanup.setDaemon(true);cleanup.start();
     }
+    private void beginContactsReadOnlyCleanup(){
+        final ContactsReadOnlyGroup tasks=contactsReadOnlyGroup;
+        Thread cleanup=new Thread(()->{
+            try{
+                if(tasks==null||config.generalAppLease||config.protocolVersion()!=BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION)
+                    throw new IOException("CONTACTS_CLEANUP_DOMAIN");
+                if("client_close".equals(terminalReason)&&authenticatedProfileClosePeer!=null&&authenticatedProfileClosePeer==connection)
+                    tasks.beginClose(cleanupAt,requestDeadline,()->profileCustody.normalCleanupAllowed());
+                synchronized(dispatchGate){
+                    if(tasks!=contactsReadOnlyGroup||!profileCustody.normalCleanupAllowed())throw new IOException("CONTACTS_CLEANUP_RETIRED");
+                    profileCleanupFailures.phase(ProfileCleanupFailureAudit.Phase.TASK_RETIRE);
+                    tasks.retire(cleanupReadDeadline());refreshProfileTaskEvidence();
+                    if(!tasks.cleanupKnown())throw new IOException("CONTACTS_CLEANUP_UNKNOWN");
+                    tasks.prepareDisplayRelease();profileCustody.tasksVerified();
+                    if(!profileCustody.mayRelease()||virtual==null||virtual!=publicCreateReturnedHandle||profileDisplayReleaseAttempted)
+                        throw new IOException("CONTACTS_DISPLAY_HANDLE_CHANGED");
+                    publicOwnGroupFramework.requireRetiredDestroyHandle(displayId,displayName);tasks.claimDisplay();
+                    profileDisplayReleaseAttempted=true;virtual.release();tasks.returnedDisplay();
+                    ImageReader reader=surfaceReader;if(reader!=null)reader.close();
+                    HandlerThread worker=displayThread;if(worker!=null)worker.quitSafely();
+                }
+                if(createInFlight||effectInFlight)throw new IOException("PROFILE_EFFECT_UNRESOLVED");
+                boolean absent=false;
+                while(SystemClock.elapsedRealtime()<cleanupReadDeadline()){
+                    DisplayManager dm=displays;if(dm==null)throw new IOException("CONTACTS_DISPLAY_SERVICE_MISSING");
+                    boolean present=dm.getDisplay(displayId)!=null;for(Display d:dm.getDisplays())present|=displayName.equals(d.getName());
+                    if(!present){absent=true;break;}Thread.sleep(25);
+                }
+                if(!absent)throw new IOException("CONTACTS_DISPLAY_ABSENCE_UNCONFIRMED");
+                tasks.finalAbsence();refreshProfileTaskEvidence();
+                synchronized(profileTerminalDecisionGate){profileCustody.displayVerifiedAbsent();state=releasedState();}
+            }catch(Throwable error){tasks.fail();refreshProfileTaskEvidence();quarantineProfile(code(error));}
+            finally{cleanupDone.countDown();}
+        },"HeptaContactsReadonlyCleanup");cleanup.setDaemon(true);cleanup.start();
+    }
     private void refreshProfileTaskEvidence(){
+        ContactsReadOnlyGroup contacts=contactsReadOnlyGroup;
+        if(contacts!=null){profileCleanupReadback=contacts.cleanupEvidence();profilePersonalAudit=contacts.personalAudit();return;}
         ProfileOwnedTask tasks=profileOwnedTask;
         if(tasks!=null){profileCleanupReadback=tasks.cleanupEvidence();profilePersonalAudit=tasks.personalAudit();}
     }
@@ -2799,6 +2888,7 @@ public final class BackgroundDisplayBroker {
             // A distinct retained cleanup keeps its original business UNKNOWN, too.
             if(profileCustody.known())return;
             ProfileOwnedTask.CleanupPhase normal=normalProfileCleanup;if(normal!=null)normal.fail();
+            ContactsReadOnlyGroup contacts=contactsReadOnlyGroup;if(contacts!=null)contacts.fail();
             // Keep the first cleanup refusal separate from the original close/Stop reason.
             // Diagnostics never change custody, deadlines, or the cleanup outcome.
             try{profileCleanupFailures.record(reason,cleanupAt,cleanupReadDeadline(),SystemClock.elapsedRealtime());}
@@ -3381,7 +3471,8 @@ public final class BackgroundDisplayBroker {
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.RESPONSE_RECENT_HISTORY);
                 long historyBegan=generalWindowRpcTiming.beginStage(GeneralAppWindowRpcTiming.RESPONSE_HISTORY);boolean historyReturned=false;
                 try{
-                    if(profileOwnedTask==null)requireUnlaunchedProfileEmpty();
+                    if(contactsReadOnlyGroup!=null)contactsReadOnlyGroup.verifyHistory();
+                    else if(profileOwnedTask==null)requireUnlaunchedProfileEmpty();
                     else if(initializationHistoryResampleAllowed(r.operation,profilePreparationState,profilePreparing,
                             profilePermissionWindowRequested,dispatched,profileRequestDispatched,effectInFlight))
                         profileOwnedTask.verifyPublicInitializationRecentHistory(Math.min(r.deadline,expires));
@@ -3472,6 +3563,7 @@ public final class BackgroundDisplayBroker {
                     .put("profile_personal_task_audit",profilePersonalAudit==null?JSONObject.NULL:new JSONObject(profilePersonalAudit))
                     .put("profile_cleanup_known",Boolean.TRUE.equals(cleanup.get("cleanup_known")))
                     .put("profile_custody_retained",closing.get()&&profileCustody.retain());
+            if(contactsReadOnlyPlan!=null)value.put("readonly_launch_plan",new JSONObject(contactsReadOnlyPlan.evidence()));
             if(profileOwnedTask!=null&&!profileOwnedTask.initializationTaskInfoReadDiagnostics().isEmpty())
                 value.put("profile_initialization_taskinfo_read_diagnostics",
                         new JSONObject(profileOwnedTask.initializationTaskInfoReadDiagnostics()));
@@ -3550,6 +3642,7 @@ public final class BackgroundDisplayBroker {
             .put("profile_permission_first_read_mismatch",profileOwnedTask==null?JSONObject.NULL:
                     new JSONObject(profileOwnedTask.firstPermissionReadMismatch()))
             .put("profile_custody_retained",config.profileTarget!=null&&profileCustody.retain());
+            if(contactsReadOnlyPlan!=null)terminal.put("readonly_launch_plan",new JSONObject(contactsReadOnlyPlan.evidence()));
             if(profileOwnedTask!=null&&!profileOwnedTask.initializationTaskInfoReadDiagnostics().isEmpty())
                 terminal.put("profile_initialization_taskinfo_read_diagnostics",
                         new JSONObject(profileOwnedTask.initializationTaskInfoReadDiagnostics()));

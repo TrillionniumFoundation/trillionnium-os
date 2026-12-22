@@ -228,6 +228,16 @@ public final class PublicProfileRecentHistory {
                 PublicDormantRecentRead current,ProfileTaskFragments.Read recorded,String recordedRecents,HistoryContext context,
                 ProfileOwnedTask.DetachedRecentRead detached,PublicOwnGroupPhysicalFence.RecentCensus rejection,Snapshot previous,
                 PublicRetiredForeignObservation.Read foreignRecorded)throws Exception{
+            this(raw,target,proof,owned,retained,current,recorded,recordedRecents,context,detached,rejection,previous,foreignRecorded,null);
+        }
+        private Snapshot(String raw,ProfileInstallation target,ProfileTaskPolicy.Recents.Observation proof,
+                PublicOwnGroupPhysicalFence.OwnedPair owned,RetainedRecentIdentity retained,
+                PublicDormantRecentRead current,ProfileTaskFragments.Read recorded,String recordedRecents,HistoryContext context,
+                ProfileOwnedTask.DetachedRecentRead detached,PublicOwnGroupPhysicalFence.RecentCensus rejection,Snapshot previous,
+                PublicRetiredForeignObservation.Read foreignRecorded,ContactsReadOnlyGroup.Read contacts)throws Exception{
+            need(contacts==null||target.same(contacts.plan().selected)&&proof!=null&&owned==null&&retained==null&&current==null
+                    &&recorded==null&&context==null&&detached==null&&rejection==null&&previous==null&&foreignRecorded==null,
+                    "CONTACTS_HISTORY_READ_DOMAIN");
             need(foreignRecorded==null||current==null&&proof==null&&owned==null&&retained==null&&detached==null&&rejection==null,
                     "PUBLIC_HISTORY_RETAINED_FOREIGN_CONTEXT");
             rejectedProjection=rejection!=null;
@@ -245,7 +255,8 @@ public final class PublicProfileRecentHistory {
             need(bytes!=null&&bytes.length>0&&bytes.length<=BackgroundOwnedSingleTask.MAX_DUMP_BYTES,"PUBLIC_HISTORY_RAW_BOUND");
             need(current==null||retained==null,"PUBLIC_HISTORY_CURRENT_AND_RETAINED_READ_CONFLICT");
             need(recorded==null||proof==null&&owned==null&&retained==null&&current==null,"PUBLIC_HISTORY_REPLAY_CONTEXT");
-            this.raw=raw;this.target=target;PublicOwnGroupPhysicalFence.RecentCensus parsedCensus=rejectedProjection?rejection:detached!=null
+            this.raw=raw;this.target=target;PublicOwnGroupPhysicalFence.RecentCensus parsedCensus=contacts!=null
+                    ?PublicOwnGroupPhysicalFence.inspectContactsRecents(raw,proof,contacts):rejectedProjection?rejection:detached!=null
                     ?PublicOwnGroupPhysicalFence.inspectOwnedDetachedRecents(raw,null,detached)
                     :current!=null?current.claim(raw,target,current.live)
                     :owned!=null&&retained!=null&&retained.preservesTargetHistory()?PublicOwnGroupPhysicalFence.inspectRetainedOwnedRecents(raw,proof,owned,retained)
@@ -1367,6 +1378,54 @@ public final class PublicProfileRecentHistory {
                 int display,long elapsed,ProfileTaskPolicy.Recents.Observation parsed,ProfileTaskPolicy.Snapshot global,
                 ProfilePermissionTransient.Proof permission,boolean initializationProbe)throws Exception{
             observe(raw,target,root,leaf,display,elapsed,parsed,global,permission,initializationProbe,-1,-1,null);
+        }
+        /** Same protected-history comparisons, with a separately closed two-
+         * installation owner. No additional ID can be supplied by JSON. */
+        synchronized void observeContacts(ContactsReadOnlyGroup.Read read)throws Exception{
+            Snapshot next=null;Set<Integer> own=read.ownedIds();long elapsed=read.began;
+            try{
+                read.fresh();requireCurrent(elapsed);need(first.target.same(read.plan().selected),"CONTACTS_HISTORY_SELECTED_TARGET");
+                try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(read.raw)){
+                    next=new Snapshot(read.raw,first.target,parsed,null,null,null,null,null,null,null,null,null,null,read);
+                }
+                PublicOwnGroupPhysicalFence.RecentCensus current=next.census;
+                ProfileTaskPolicy.Snapshot scoped=read.global;
+                if(ProfileTaskFragments.required(current)){
+                    String activities=read.global.readPhysicalActivities(read.until);
+                    current=ProfileTaskFragments.resolveCurrent(current,activities,first.target,read.began,read.until,read.owner.platform::now);
+                }
+                current.requireHistoryCandidatesDetached(read.global.allIds);
+                if(PublicRetiredForeignObservation.required(current,first.target)){
+                    need(read.global.hasRetainedReader(),"CONTACTS_HISTORY_RETAINED_READER");
+                    PublicRetiredForeignObservation.Read foreign=read.global.readRetained(current,first.target,read.began,read.until,
+                            read.owner.platform::now,raw->{
+                                try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
+                                    return PublicOwnGroupPhysicalFence.inspectContactsRecents(raw,parsed,read);
+                                }
+                            });
+                    need(foreign!=null,"CONTACTS_HISTORY_RETAINED_READ");foreign.requireSnapshot(read.global);
+                    for(BackgroundOwnedSingleTask.Task child:read.children.values())foreign.outsideOwned(read.currentRoot,child,read.display());
+                    current=current.withRetainedForeign(foreign);scoped=scoped.withRetainedForeign(foreign);
+                }
+                current.requireRetiredResolved();scoped=scoped.forCurrentTargetPhysical(first.target,current);
+                if(current!=next.census)next=new Snapshot(next,current);
+                read.finish(current,scoped);
+                for(Map.Entry<Integer,BackgroundOwnedSingleTask.Task> entry:read.retainedTasks().entrySet()){
+                    BackgroundOwnedSingleTask.Task t=entry.getValue();boolean leaf=t.parent>0;
+                    ProfileInstallation identity=leaf?read.plan().member(t.uid,t.intentComponent):first.target;
+                    claim(t,identity,leaf,read.display());
+                    String token=next.tokens.get(t.id);
+                    if(token!=null){need(!originalTokens.contains(token),"CONTACTS_HISTORY_TOKEN_PREEXISTED");
+                        String prior=ownedTokens.get(t.id);need(prior==null?next.census.records.containsKey(t.id):prior.equals(token),"CONTACTS_HISTORY_TOKEN_CHANGED");
+                        for(Map.Entry<Integer,String> old:ownedTokens.entrySet())need(old.getKey()==t.id||!old.getValue().equals(token),"CONTACTS_HISTORY_TOKEN_REUSED");
+                        ownedTokens.put(t.id,token);
+                    }
+                }
+                for(PublicOwnGroupPhysicalFence.RecentRecord row:current.records.values())if(!own.contains(row.task))
+                    need(row.display!=read.display()&&!own.contains(row.root)&&!ownedTokens.containsValue(row.token),"CONTACTS_HISTORY_FOREIGN_ON_DISPLAY");
+                next.requireForeign(own);elapsed=read.owner.platform.now();read.fresh();observeHistory(next,own,elapsed);
+            }catch(Exception error){latchFirstRefusal(error,read.raw,first.target,read.currentRoot,null,read.display(),elapsed,
+                    "contacts-readonly",next,own);throw error;}
         }
         private void observe(String raw,ProfileInstallation target,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
                 int display,long elapsed,ProfileTaskPolicy.Recents.Observation parsed,ProfileTaskPolicy.Snapshot global,

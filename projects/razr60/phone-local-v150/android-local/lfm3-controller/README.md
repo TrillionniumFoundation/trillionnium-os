@@ -2,7 +2,7 @@
 
 The single current source and build entry are in
 [release-sources/current](release-sources/current/README.md).
-That directory describes Hepta 505 and contains its exact public source
+That directory describes Hepta 509 and contains its exact public source
 manifest, explicit dependency contract and unsigned build instructions.
 
 See [PUBLIC-BUILD.md](PUBLIC-BUILD.md) for the entry point. Public source
