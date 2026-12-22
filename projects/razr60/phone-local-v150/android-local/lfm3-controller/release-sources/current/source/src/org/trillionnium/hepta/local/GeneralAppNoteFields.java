@@ -18,6 +18,12 @@ final class GeneralAppNoteFields {
     private static final Pattern QUOTED=Pattern.compile(
             "(?i)(?<![A-Za-z0-9_])("+NAMES+")[ \\t]*(?:(?:设置为|设为|改为|为|是|[:：=])[ \\t]*)?"
                     +"(?:“([^”]{1,2048})”|\"([^\"]{1,2048})\")");
+    // An unquoted title ends only at an explicit delimiter immediately
+    // followed by a quoted body field. The original substrings stay literal.
+    private static final Pattern INLINE_TITLE=Pattern.compile(
+            "(?i)(?<![A-Za-z0-9_])(标题|title)[ \\t]*(?:设置为|设为|改为|为|是|[:：=])[ \\t]*"
+                    +"([^\\r\\n，,；;“”‘’\"'「」『』]{1,2048})"
+                    +"(?=[，,；;][ \\t]*(?:正文|内容|body)[ \\t]*(?:(?:设置为|设为|改为|为|是|[:：=])[ \\t]*)?[“\"])");
     private static final Pattern LINE=Pattern.compile(
             "(?im)^[ \\t]*("+NAMES+")[ \\t]*[:：=][ \\t]*([^\\r\\n]*)$");
     private static final Pattern TERMINAL_BODY=Pattern.compile(
@@ -168,6 +174,18 @@ final class GeneralAppNoteFields {
             String value=quote.group(2)==null?quote.group(3):quote.group(2);
             all.add(new Field(quote.group(1),literal(value)?value:null,quote.start(1),quote.end(),quote.start(1),false));
         }
+        boolean inlineTitle=false;
+        Matcher inline=INLINE_TITLE.matcher(owner);
+        while(inline.find()){
+            boolean covered=false;
+            for(Field field:all)if(inline.start(1)>=field.start&&inline.start(1)<field.end){covered=true;break;}
+            if(covered||!fieldBoundary(owner,inline.start(1)))continue;
+            String value=inline.group(2);
+            boolean valid=literal(value)&&singleTerminalClause(value)&&value.codePointCount(0,value.length())<=120
+                    &&!OTHER_FIELD.matcher(value).find();
+            Field field=new Field(inline.group(1),valid?value:null,inline.start(1),inline.end(2),inline.start(2),true);
+            lines.add(field);all.add(field);inlineTitle=true;
+        }
         for(Field field:lines)if(!field.plain){
             boolean matched=false,insideValue=false;
             for(Field parsed:all)if(!parsed.plain){
@@ -209,8 +227,9 @@ final class GeneralAppNoteFields {
             if(!covered)ambiguous=true;
         }
         ambiguous|=titles>1||bodies>1;
-        Fields explicit=new Fields(titles==1?title:null,bodies==1?body:null,
-                commandText(owner,lines,all),ambiguous);
+        String command=commandText(owner,lines,all);
+        if(inlineTitle&&!inlineNewCreation(command))ambiguous=true;
+        Fields explicit=new Fields(titles==1?title:null,bodies==1?body:null,command,ambiguous);
         return naturalBodyFields(owner,explicit,titles);
     }
 
@@ -311,6 +330,16 @@ final class GeneralAppNoteFields {
         StringBuilder global=new StringBuilder(command);
         for(int i=existing.start();i<existing.end();i++)global.setCharAt(i,' ');
         return global.toString();
+    }
+    /** New inline spelling does not expand the existing write scope. Payload
+     * masking has already removed both literal values from this command view. */
+    private static boolean inlineNewCreation(String command){
+        if(UNCLEAR_CREATION_SCOPE.matcher(command).find())return false;
+        String scope=globalWriteCommand(new Fields(null,null,command,false));
+        Matcher prefix=NOTALLY_APP_PREFIX.matcher(scope);
+        String creation=prefix.find()?scope.substring(prefix.end()):scope;
+        return EXPLICIT_NEW_NOTE.matcher(creation).find()
+                &&!OTHER_NOTE_EFFECT.matcher(NOTALLY_REOPEN_NAVIGATION.matcher(creation).replaceAll(" ")).find();
     }
     static boolean writeForbidden(Fields fields){
         if(fields==null)return false;

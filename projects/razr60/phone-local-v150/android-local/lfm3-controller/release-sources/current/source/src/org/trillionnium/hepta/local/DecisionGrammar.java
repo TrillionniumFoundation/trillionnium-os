@@ -177,8 +177,13 @@ public final class DecisionGrammar {
         submitNodes=Collections.emptySet();fixedIntentTargets=Collections.emptyMap();
         doneStatuses=Collections.emptySet();pageFacts=Collections.emptyMap();successAllowed=false;
         StringBuilder rules=new StringBuilder();
-        rule(rules,"title-string",literal("\"")+" json-char{1,120} "+literal("\""));
-        rule(rules,"content-string",literal("\"")+" json-char{1,2048} "+literal("\""));
+        if(request.ownerFieldSourcesJson==null){
+            rule(rules,"title-string",literal("\"")+" json-char{1,120} "+literal("\""));
+            rule(rules,"content-string",literal("\"")+" json-char{1,2048} "+literal("\""));
+        }else{
+            rule(rules,"title-string",jsonValue(request.expectedTitle));
+            rule(rules,"content-string",jsonValue(request.expectedContent));
+        }
         rules.append("json-char ::= [^\"\\\\\\x00-\\x1F] | "+literal("\\")+" ([\"\\\\/bfnrt] | "+literal("u")+" [0-9a-fA-F]{4})\n");
         rule(rules,"ws","[ \\t\\n\\r]{0,8}");
         text="# "+schema+"\nroot ::= ws "+literal("{")+" ws "+field("tool",jsonValue("write_note"))
@@ -1001,7 +1006,8 @@ public final class DecisionGrammar {
         return join(pairs," | ");
     }
     private static String join(Iterable<String> values,String separator){StringBuilder out=new StringBuilder();for(String value:values){if(out.length()>0)out.append(separator);out.append(value);}return out.toString();}
-    private static String jsonValue(String value){
+    private static String jsonValue(String value){return literal(jsonText(value));}
+    static String jsonText(String value){
         StringBuilder out=new StringBuilder("\"");
         for(int i=0;i<value.length();i++){
             char c=value.charAt(i);
@@ -1012,7 +1018,7 @@ public final class DecisionGrammar {
                 default:if(c<32||c=='\u2028'||c=='\u2029')out.append(String.format(Locale.ROOT,"\\u%04x",(int)c));else out.append(c);
             }
         }
-        return literal(out.append('\"').toString());
+        return out.append('\"').toString();
     }
     private static String literal(String text){return "\""+text.replace("\\","\\\\").replace("\"","\\\"").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t")+"\"";}
 }

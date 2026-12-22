@@ -12,7 +12,7 @@ final class GeneralAppProductQuery {
     private GeneralAppProductQuery(){}
     static final class Progress {
         private final String task,owner,ownerSha;
-        private NativeAppGoal goal;
+        private ProductRequest goal;
         private String pkg,generation,authorization,target,literal,reason="THIS_TASK_QUERY_INPUT_REQUIRED";
         private int display=-1,androidTask=-1;
         private long deadline;
@@ -27,8 +27,8 @@ final class GeneralAppProductQuery {
         void bind(String pkg,String generation,String authorization,String target,int display,long deadline){
             need(!bound&&pkg!=null&&uuid(generation)&&hex(authorization,64)&&hex(target,64)&&display>1&&deadline>0,"PRODUCT_RESOURCE_BINDING");
             this.pkg=pkg;this.generation=generation;this.authorization=authorization;this.target=target;
-            this.display=display;this.deadline=deadline;goal=GeneralAppProductResult.recognize(owner,pkg);
-            literal=goal==null?null:owner.substring(goal.modelStartUtf16,goal.modelEndUtf16);bound=true;
+            this.display=display;this.deadline=deadline;goal=GeneralAppProductResult.request(owner,pkg);
+            literal=goal==null?null:goal.query;bound=true;
         }
         boolean supported(){return bound&&goal!=null;}
         String reason(){return reason;}

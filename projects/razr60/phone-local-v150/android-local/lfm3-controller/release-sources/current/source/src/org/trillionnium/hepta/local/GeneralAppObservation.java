@@ -210,7 +210,7 @@ final class GeneralAppObservation implements AutoCloseable {
      * Frame, screenshot, NodeRef, action, query transition or write permission. */
     private Map<String,Object> readOnlyProductResult()throws Exception{
         String pkg=run.resource.target().packageName;
-        if(GeneralAppProductResult.recognize(run.intent.owner,pkg)==null)
+        if(GeneralAppProductResult.request(run.intent.owner,pkg)==null)
             return GeneralAppProductResult.inspect(run.intent.owner,pkg,null,null);
         Map<String,Object> context=new LinkedHashMap<>();
         context.put("owner_sha256",run.intent.ownerSha256);context.put("package",pkg);
@@ -798,22 +798,48 @@ final class GeneralAppObservation implements AutoCloseable {
     }
     private static GeneralAppObservation capture(GeneralAppSession.Run run,boolean modelInput,
             boolean actionPreparation,long originalActionDeadline,String preparationCode)throws Exception{
+        return capture(run,modelInput,actionPreparation,originalActionDeadline,preparationCode,null);
+    }
+    private static GeneralAppObservation capture(GeneralAppSession.Run run,boolean modelInput,
+            boolean actionPreparation,long originalActionDeadline,String preparationCode,
+            final GeneralAppCalendarDateTool.Child calendarOpening)throws Exception{
         need(!actionPreparation||!modelInput,preparationCode+"_CAPTURE_DOMAIN");
+        if(calendarOpening!=null){
+            need(actionPreparation&&!modelInput&&"GENERAL_APP_ACTION".equals(preparationCode),
+                    "GENERAL_CALENDAR_OPENING_READ_DOMAIN");
+            requireCalendarOpeningRead(calendarOpening,run,originalActionDeadline);
+        }
         boolean image=modelInput&&run.inference.acceptsObservedImage();
         run.requireCurrent();long start=SystemClock.elapsedRealtime(),deadline=Math.min(Math.min(run.workDeadline(),start+(image?25000:16000)),originalActionDeadline);
-        final ObservationReadAudit audit=new ObservationReadAudit(run,start,deadline);
+        final ObservationReadAudit audit=new ObservationReadAudit(run,start,deadline,calendarOpening!=null);
         try{
-            GeneralAppObservation result=settleObservation(new Readiness<GeneralAppObservation>(){
+            Readiness<GeneralAppObservation> reader=new Readiness<GeneralAppObservation>(){
                 public long now(){return SystemClock.elapsedRealtime();}
-                public void requireCurrent(){run.requireCurrent();run.resource.requireReadActive();}
+                public void requireCurrent()throws Exception{
+                    run.requireCurrent();run.resource.requireReadActive();
+                    if(calendarOpening!=null)requireCalendarOpeningRead(calendarOpening,run,deadline);
+                }
                 public GeneralAppObservation read()throws Exception{audit.timing.beginRead();return captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
                 public void rejected(StaleFrame failure,int count)throws Exception{audit.rejected(failure,count);}
                 public void pause(long millis)throws Exception{Thread.sleep(millis);}
-            },deadline);
+            };
+            GeneralAppObservation result=calendarOpening==null?settleObservation(reader,deadline):
+                    settleCalendarOpeningObservation(reader,deadline);
             audit.ready=true;return result;
         }catch(Exception failure){audit.failed(failure);throw failure;}
         finally{audit.finish();}
     }
+    /** A retry budget is available only to the retained, entered opening Child
+     * before any UUID/claim/input. Every whole read rechecks the same live grant. */
+    private static void requireCalendarOpeningRead(GeneralAppCalendarDateTool.Child child,
+            GeneralAppSession.Run run,long originalDeadline)throws Exception{
+        need(child!=null&&!child.point&&child.view!=null&&child.grant!=null
+                &&child.view.run==run&&child.grant.run==run,"GENERAL_CALENDAR_OPENING_READ_DOMAIN");
+        child.grant.requireUnclaimedOpening(child);
+        need(child.openingPreparationDeadline(originalDeadline)==originalDeadline,
+                "GENERAL_CALENDAR_OPENING_READ_DEADLINE");
+    }
+
     /** Every retry starts a complete new two-graph read. This method contains no
      * action dispatch, model call, launch, lease extension or old-handle reuse. */
     interface Readiness<T extends AutoCloseable>{
@@ -821,17 +847,34 @@ final class GeneralAppObservation implements AutoCloseable {
         void rejected(StaleFrame failure,int count)throws Exception;void pause(long millis)throws Exception;
     }
     static <T extends AutoCloseable>T settleObservation(Readiness<T> reader,long originalDeadline)throws Exception{
+        return settleObservation(reader,originalDeadline,false);
+    }
+    /** Only the live pre-claim calendar-opening capture uses this policy.
+     * A node/root refresh failure may consume one additional complete read after
+     * the ordinary settle window, never after the original capture deadline. */
+    static <T extends AutoCloseable>T settleCalendarOpeningObservation(Readiness<T> reader,long originalDeadline)throws Exception{
+        return settleObservation(reader,originalDeadline,true);
+    }
+    private static boolean obsoleteAxRead(StaleFrame failure){
+        return failure!=null&&("GENERAL_APP_NODE_REFRESH_STALE".equals(failure.getMessage())
+                ||"GENERAL_APP_ROOT_REFRESH_STALE".equals(failure.getMessage()));
+    }
+    private static <T extends AutoCloseable>T settleObservation(Readiness<T> reader,long originalDeadline,
+            boolean calendarOpening)throws Exception{
         final long start=reader.now();
         if(start<0||originalDeadline<=start||start>Long.MAX_VALUE-4000)
             throw new IllegalStateException("GENERAL_APP_OBSERVATION_SETTLE_BUDGET");
         final long settleDeadline=Math.min(originalDeadline,start+4000);
-        int rejected=0;long previous=start;StaleFrame latest=null;
+        int rejected=0;long previous=start;StaleFrame latest=null;boolean postSettleReadUsed=false;
         for(;;){
             reader.requireCurrent();
             long before=reader.now();
             if(before<previous)throw new IllegalStateException("GENERAL_APP_OBSERVATION_CLOCK_CHANGED");
             if(before>=originalDeadline)throw new StaleFrame("GENERAL_APP_OBSERVATION_SETTLE_DEADLINE");
-            if(latest!=null&&before>=settleDeadline)throw latest;
+            if(latest!=null&&before>=settleDeadline){
+                if(!calendarOpening||postSettleReadUsed||!obsoleteAxRead(latest))throw latest;
+                postSettleReadUsed=true;
+            }
             try{
                 T value=reader.read();boolean accepted=false;
                 try{
@@ -846,22 +889,31 @@ final class GeneralAppObservation implements AutoCloseable {
                 reader.requireCurrent();long after=reader.now();
                 if(after<before)throw new IllegalStateException("GENERAL_APP_OBSERVATION_CLOCK_CHANGED");
                 reader.rejected(changed,++rejected);
+                if(after>=originalDeadline||rejected>=32||postSettleReadUsed)throw changed;
                 long remaining=settleDeadline-after;
-                if(remaining<=0||rejected>=32)throw changed;
+                if(remaining<=0){
+                    if(!calendarOpening||!obsoleteAxRead(changed))throw changed;
+                    remaining=originalDeadline-after;
+                }
                 previous=after;latest=changed;
                 reader.pause(Math.min(125,remaining));
             }
         }
     }
+
     private static final class ObservationReadAudit{
         final GeneralAppSession.Run run;final JSONObject evidence;final CaptureReadTiming timing;
         boolean recorded,ready;int rejected;
-        ObservationReadAudit(GeneralAppSession.Run run,long start,long deadline)throws Exception{
+        ObservationReadAudit(GeneralAppSession.Run run,long start,long deadline,boolean calendarOpening)throws Exception{
             this.run=run;timing=new CaptureReadTiming(start,deadline);evidence=new JSONObject().put("schema","hepta.general-app-observation-readiness.v1")
                     .put("started_elapsed_ms",start).put("original_capture_deadline_elapsed_ms",deadline)
                     .put("settle_deadline_elapsed_ms",Math.min(deadline,start+4000))
                     .put("maximum_stale_reads",32).put("read_only",true)
                     .put("model_or_input_replayed",false).put("grants_action_authority",false);
+            if(calendarOpening)evidence
+                    .put("settle_policy","calendar_open_preclaim_one_refresh_reread_within_original_deadline")
+                    .put("maximum_post_settle_refresh_reads",1)
+                    .put("post_settle_read_deadline_elapsed_ms",deadline);
         }
         void record(){
             if(recorded)return;recorded=true;
@@ -1177,7 +1229,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 calendarNode==null?run.workDeadline():calendarNode.grant.deadline,run.resource.expires);
         final long originalActionDeadline=calendarNode==null?ordinaryActionDeadline:
                 calendarNode.openingPreparationDeadline(ordinaryActionDeadline);
-        try(GeneralAppObservation fresh=capture(run,false,true,originalActionDeadline,"GENERAL_APP_ACTION")){
+        try(GeneralAppObservation fresh=capture(run,false,true,originalActionDeadline,"GENERAL_APP_ACTION",calendarNode)){
             if(!graph.window.same(fresh.graph.window)||!after.taskTokenId.equals(fresh.after.taskTokenId)
                     ||after.parentTaskId!=fresh.after.parentTaskId||(!targetBound&&!graph.sha256.equals(fresh.graph.sha256))){
                 if(calendarNode!=null)throw calendarNode.changedBeforeClaim(this,action,modelRunId,fresh,
@@ -1647,9 +1699,10 @@ final class GeneralAppObservation implements AutoCloseable {
         }
     }
 
-    /** The durable claim is already on disk. D is a single new complete live
-     * read, not a later timestamp on C. Keep the original ownership proof and
-     * every original deadline; no proof RPC, publication or retry occurs here. */
+    /** The durable claim is already on disk. D must return a complete new live
+     * read, not a later timestamp on C. Calendar opening may discard one failed
+     * node-refresh read within the same original proof and deadlines. No proof
+     * RPC, action claim or input is replayed here. */
     private FinalInputRead finalInputRead(long originalDeadline,String code,JSONObject receipt)throws Exception{
         return finalInputRead(originalDeadline,code,receipt,null,null);
     }
@@ -1683,7 +1736,14 @@ final class GeneralAppObservation implements AutoCloseable {
             final long began=SystemClock.elapsedRealtime();
             final long deadline=finalInputReadDeadline(began,originalDeadline,run.workDeadline(),resource.expires,after.expiresElapsedMs);
             audit.put("started_elapsed_ms",began).put("read_deadline_elapsed_ms",deadline).put("graph_reads",1);
-            current=prepared==null?Graph.read(run,deadline):Graph.readPreparedVisual(run,deadline,prepared);
+            if(prepared==null&&target!=null&&target.calendarOpen!=null){
+                final PreparedAxTarget retainedTarget=target;
+                current=readCalendarFinalGraph(new FinalGraphReadPort<Graph>(){
+                    public Graph read()throws Exception{return Graph.read(run,deadline);}
+                    public void requireCurrent()throws Exception{retainedTarget.requireCurrent();}
+                    public long now(){return SystemClock.elapsedRealtime();}
+                },began,deadline,code,audit);
+            }else current=prepared==null?Graph.read(run,deadline):Graph.readPreparedVisual(run,deadline,prepared);
             long ended=SystemClock.elapsedRealtime();
             audit.put("finished_elapsed_ms",ended).put("complete",true).put("graph_sha256",current.sha256)
                     .put("window_set_sha256",current.window.set.sha256).put("display_id",current.window.display)
@@ -1703,6 +1763,39 @@ final class GeneralAppObservation implements AutoCloseable {
         }finally{
             if(audit.isNull("finished_elapsed_ms"))audit.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
             if(current!=null)current.close();
+        }
+    }
+    /** Only the retained calendar-open AX preparation calls this port.
+     * Failed Graph.read recycled its entire graph and queued handles.
+     * The second complete read keeps D's original clock and all later gates. */
+    interface FinalGraphReadPort<T> {
+        T read()throws Exception;
+        void requireCurrent()throws Exception;
+        long now();
+    }
+    static <T>T readCalendarFinalGraph(FinalGraphReadPort<T> port,long began,long deadline,
+            String code,JSONObject audit)throws Exception{
+        port.requireCurrent();
+        try{return port.read();}
+        catch(StaleFrame discarded){
+            if(!discarded.finalNodeRefresh||discarded.initialRootRefresh
+                    ||!"GENERAL_APP_NODE_REFRESH_STALE".equals(discarded.getMessage()))throw discarded;
+            final long failedAt=port.now();
+            requireFinalInputTime(began,failedAt,failedAt,deadline,code);
+            port.requireCurrent();
+            final long replacementAt=port.now();
+            requireFinalInputTime(began,failedAt,replacementAt,deadline,code);
+            audit.put("discarded_final_graph",new JSONObject()
+                    .put("schema","hepta.general-calendar-final-read-discard.v1")
+                    .put("reason",discarded.getMessage()).put("failed_read_started_elapsed_ms",began)
+                    .put("failed_read_finished_elapsed_ms",failedAt).put("replacement_started_elapsed_ms",replacementAt)
+                    .put("original_deadline_elapsed_ms",deadline).put("maximum_graph_read_attempts",2)
+                    .put("failed_graph_returned",false).put("partial_graph_reused",false)
+                    .put("original_deadlines_extended",false).put("proof_renewed",false)
+                    .put("input_or_model_replayed",false).put("grants_action_authority",false))
+                    .put("graph_reads",2);
+            // No catch surrounds replacement; no claim, effect or proof is renewed.
+            return port.read();
         }
     }
     static long finalInputReadDeadline(long began,long originalDeadline,long workDeadline,long leaseDeadline,long proofDeadline){
@@ -1795,9 +1888,12 @@ final class GeneralAppObservation implements AutoCloseable {
     }
 
     static final class StaleFrame extends java.io.IOException {
-        private final boolean initialRootRefresh;
+        private final boolean initialRootRefresh,finalNodeRefresh;
         StaleFrame(String message){this(message,false);}
-        private StaleFrame(String message,boolean initialRootRefresh){super(message);this.initialRootRefresh=initialRootRefresh;}
+        private StaleFrame(String message,boolean initialRootRefresh){this(message,initialRootRefresh,false);}
+        private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh){
+            super(message);this.initialRootRefresh=initialRootRefresh;this.finalNodeRefresh=finalNodeRefresh;
+        }
     }
     /** Only the actual failed root refresh marks a disposable startup sample.
      * Error strings, missing roots and general graph staleness do not set it. */
@@ -1931,7 +2027,7 @@ final class GeneralAppObservation implements AutoCloseable {
         final Rect bounds=new Rect();final Set<Integer> actions=new TreeSet<>();final AccessibilityNodeInfo handle;
         Node(String id,String path,String parent,AccessibilityNodeInfo node,String pkg,int expectedWindow)throws Exception{
             this.id=id;this.path=path;this.parent=parent;handle=node;
-            freshNeed(node.refresh(),"GENERAL_APP_NODE_REFRESH_STALE");
+            if(!node.refresh())throw new StaleFrame("GENERAL_APP_NODE_REFRESH_STALE",false,true);
             need(expectedWindow==node.getWindowId()&&pkg.contentEquals(node.getPackageName()==null?"":node.getPackageName()),"GENERAL_APP_NODE_OWNER");
             window=node.getWindowId();text=text(node.getText(),4096);description=text(node.getContentDescription(),1024);
             hint=text(node.getHintText(),512);showingHintText=node.isShowingHintText();resource=text(node.getViewIdResourceName(),512);clazz=text(node.getClassName(),256);

@@ -15,6 +15,7 @@ final class GeneralAppNativeSearchProposal {
     static final int MAX_TOKENS=256;
     static final String SYSTEM=GeneralAppSearchProposal.FLIGHT_SYSTEM+"\n本次只输出 search_flights 的七字段 JSON 对象：tool、from、to、departure_date、adults、trip、cabin。不要输出 XML、Markdown、hepta_action 或执行结果。";
     static final String PRODUCT_SYSTEM=GeneralAppSearchProposal.SYSTEM+"\n本次只输出 search_products 的两字段 JSON 对象：tool、query。query 必须与所给约束中绑定的原指令型号字面值完全相同。不要输出 XML、Markdown、hepta_action 或执行结果。";
+    static final String PRODUCT_QUERY_SYSTEM=GeneralAppSearchProposal.PRODUCT_QUERY_SYSTEM+"\n本次只输出 search_products 的两字段 JSON 对象：tool、query。query 必须与所给约束中绑定的原指令完整搜索词字面值完全相同。不要输出 XML、Markdown、hepta_action 或执行结果。";
     private GeneralAppNativeSearchProposal() {}
     private static String schemaFor(GeneralAppSearchProposal.Spec spec){
         need(spec!=null,"EXACT_SEARCH_SPEC");
@@ -22,9 +23,9 @@ final class GeneralAppNativeSearchProposal {
         if("search_products".equals(spec.tool)&&ProductSearchWorkflow.PACKAGE.equals(spec.packageName))return PRODUCT_SCHEMA;
         throw new IllegalStateException("NATIVE_SEARCH_UNKNOWN_TOOL_PACKAGE");
     }
-    private static String systemFor(String schema){
+    private static String systemFor(String schema,GeneralAppSearchProposal.Spec spec){
         if(SCHEMA.equals(schema))return SYSTEM;
-        if(PRODUCT_SCHEMA.equals(schema))return PRODUCT_SYSTEM;
+        if(PRODUCT_SCHEMA.equals(schema))return spec.genericProduct()?PRODUCT_QUERY_SYSTEM:PRODUCT_SYSTEM;
         throw new IllegalStateException("NATIVE_SEARCH_UNKNOWN_SCHEMA");
     }
     static boolean supports(GeneralAppSession.Run run){
@@ -83,7 +84,7 @@ final class GeneralAppNativeSearchProposal {
             need(files!=null&&files.isAbsolute()&&files.equals(files.getCanonicalFile()),"TRUSTED_FILES_ROOT");
             originalInstruction=run.intent.owner;spec=GeneralAppSearchProposal.Spec.parse(originalInstruction,resource.target().packageName);
             need(spec!=null&&spec.ownerSha.equals(run.intent.ownerSha256),"EXACT_ORIGINAL_SEARCH_OWNER");
-            schema=schemaFor(spec);system=systemFor(schema);
+            schema=schemaFor(spec);system=systemFor(schema,spec);
             if(PRODUCT_SCHEMA.equals(schema))context.requireProductSearchWorkflowSource();
             else context.requireCalendarSource();
             targetSha=resource.target().sha256;authorizationSha=run.authorization.sha256;
@@ -111,7 +112,7 @@ final class GeneralAppNativeSearchProposal {
                     &&run.intent.owner.equals(originalInstruction)&&spec.owner.equals(originalInstruction)
                     &&spec.ownerSha.equals(run.intent.ownerSha256)&&targetSha.equals(resource.target().sha256)
                     &&authorizationSha.equals(run.authorization.sha256)&&supports(run)
-                    &&schema.equals(schemaFor(spec))&&system.equals(systemFor(schema)),
+                    &&schema.equals(schemaFor(spec))&&system.equals(systemFor(schema,spec)),
                     "REQUEST_RETIRED_OR_CHANGED");
             run.requireCurrent();run.gate.ready();binding.requireCurrent(run.task,config);resource.requireReadActive();
         }
@@ -253,7 +254,7 @@ final class GeneralAppNativeSearchProposal {
                 DecisionGrammar grammar,String rawFile,int uid,int pid){
             need(configured(config)&&grammar!=null,"EXPECTED_PROFILE_AND_SCHEMA");
             GeneralAppSearchProposal.Spec original=GeneralAppSearchProposal.Spec.parse(prompt,grammar.currentPackage);
-            schema=schemaFor(original);systemSha=hash(systemFor(schema).getBytes(StandardCharsets.UTF_8));
+            schema=schemaFor(original);systemSha=hash(systemFor(schema,original).getBytes(StandardCharsets.UTF_8));
             need(schema.equals(grammar.schema),"EXPECTED_TOOL_SCHEMA");
             LocalInference.TaskCleanup.requireTaskId(task);LocalInference.TaskCleanup.requireTaskId(run);
             need(runtime!=null&&runtime.matches("[0-9a-f]{32}")&&source!=null&&source.matches("[0-9a-f]{64}")

@@ -765,7 +765,7 @@ final class GeneralAppSession {
             PREPARING.set(this);
             try{
                 if(preparation==null||routingDirectory!=preparation.directory)throw new IllegalStateException("durable preparation request missing");
-                automaticOffer=preparation.readCatalogue(()->GeneralAppAutoSelection.prepare(task,intent.owner,runtime,gate,GeneralAppPreferences.catalogue(session.app)));
+                automaticOffer=preparation.readCatalogue(()->GeneralAppAutoSelection.prepare(session.app,task,intent.owner,runtime,gate,GeneralAppPreferences.catalogue(session.app)));
                 requireCataloguePreparationCurrent();
             }finally{PREPARING.remove();}
             MobiMindPrivateFiles.writeNew(new File(routingDirectory,"OFFER.json"),automaticOffer.evidence().toString().getBytes(StandardCharsets.UTF_8));automaticOfferPublished=true;
@@ -1243,7 +1243,7 @@ final class GeneralAppSession {
                         resource.publishTaskTerminal(terminal,known);}
                 }catch(Exception unknown){known=false;failure=HeptaAccessibilityService.message(unknown);}
                 gate.retire();completionRetired=true;String terminal=toolWorkflowComplete&&goal&&known&&failure==null?
-                        (calculatorWorkflowReference!=null?"本机模型提出 calculate 工具调用；后台逐键输入原请求算式并独立读回最终算式和结果，后台空间和模型已退出。":productSearchWorkflowResult!=null?"本机模型提出 search_products 工具调用；后台已输入、读回并提交本次查询，核对当前结果卡，后台空间和模型已退出。":"本机模型提出 write_note 工具调用；后台已保存、重新打开并逐字核验标题和正文，后台空间和模型已退出。"):reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
+                        (calculatorWorkflowReference!=null?"本机模型提出 calculate 工具调用；后台逐键输入原请求算式并独立读回最终算式和结果，后台空间和模型已退出。":productSearchWorkflowResult!=null?"本机模型提出 search_products 工具调用；后台已输入、读回并提交本次查询，核对当前搜索结果，后台空间和模型已退出。":"本机模型提出 write_note 工具调用；后台已保存、重新打开并逐字核验标题和正文，后台空间和模型已退出。"):reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
                         known?"本次任务已结束，后台空间和模型已退出。":resource==null?
                                 "本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。":
                                 "本次任务退出尚未确认，原始记录保留，请先点击停止核验模型，再使用通用任务清理。";

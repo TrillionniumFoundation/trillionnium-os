@@ -64,12 +64,55 @@ final class ExplicitReadOnlyObservation {
         Window(AccessibilityWindowInfo w,AccessibilityNodeInfo root){window=w;this.root=root;id=w.getId();display=w.getDisplayId();task=HeptaAccessibilityService.actualProfileAccessibilityTaskId(w);}
         public void close(){root.recycle();window.recycle();}
     }
-    private static Window selected(HeptaAccessibilityService service,ExplicitReadOnlySession session)throws Exception{
+    private static final long INITIAL_WAIT_MS=4000L,INITIAL_POLL_MS=100L;
+    private static String census(boolean initial,int display,int count){
+        return " phase="+(initial?"initial":"after_capture")+" display_id="+display
+                +" window_count="+(count==-2?"unknown":count==-1?"missing_display":Integer.toString(count));
+    }
+    /** Only an absent display entry or an explicitly empty initial census may
+     * wait. This private signal carries no window, token or action authority. */
+    private static final class InitialWindowsNotReady extends Exception {
+        final String diagnostic;
+        InitialWindowsNotReady(int display,int count){
+            super("EXPLICIT_OBSERVATION_REQUIRES_ONE_APP_WINDOW"+census(true,display,count));
+            diagnostic=census(true,display,count);
+        }
+    }
+    private static Window initialSelected(HeptaAccessibilityService service,ExplicitReadOnlySession session,long captureDeadline)throws Exception{
+        long started=SystemClock.elapsedRealtime();
+        String diagnostic=census(true,session.displayId(),-2);
+        need(started>=0&&started<captureDeadline&&started<=Long.MAX_VALUE-INITIAL_WAIT_MS,
+                "EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE"+diagnostic);
+        final long deadline=Math.min(captureDeadline,started+INITIAL_WAIT_MS);
+        long previous=started;
+        while(true){
+            session.requireReadActive();
+            need(service!=null&&service==HeptaAccessibilityService.connected(),"EXPLICIT_OBSERVATION_SERVICE_CHANGED"+diagnostic);
+            long before=SystemClock.elapsedRealtime();
+            need(before>=previous,"EXPLICIT_OBSERVATION_INITIAL_WINDOW_CLOCK_CHANGED"+diagnostic);
+            need(before<deadline,"EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE"+diagnostic);
+            Window ready=null;
+            try{
+                try{ready=selected(service,session,true);diagnostic=census(true,session.displayId(),1);}
+                catch(InitialWindowsNotReady pending){diagnostic=pending.diagnostic;}
+                session.requireReadActive();
+                need(service==HeptaAccessibilityService.connected(),"EXPLICIT_OBSERVATION_SERVICE_CHANGED"+diagnostic);
+                long after=SystemClock.elapsedRealtime();
+                need(after>=before,"EXPLICIT_OBSERVATION_INITIAL_WINDOW_CLOCK_CHANGED"+diagnostic);
+                need(after<deadline,"EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE"+diagnostic);
+                if(ready!=null){Window result=ready;ready=null;return result;}
+                previous=after;
+                SystemClock.sleep(Math.min(INITIAL_POLL_MS,deadline-after));
+            }finally{if(ready!=null)ready.close();}
+        }
+    }
+    private static Window selected(HeptaAccessibilityService service,ExplicitReadOnlySession session,boolean initial)throws Exception{
         session.requireReadActive();int display=session.displayId();need(display>1,"EXPLICIT_OBSERVATION_PHYSICAL_DISPLAY_REFUSED");
-        SparseArray<List<AccessibilityWindowInfo>> all=service.getWindowsOnAllDisplays();
-        need(all!=null,"EXPLICIT_OBSERVATION_WINDOW_CENSUS_UNKNOWN");
-        List<AccessibilityWindowInfo> rows=all.get(display);Window selected=null;
+        SparseArray<List<AccessibilityWindowInfo>> all=null;Window selected=null;int count=-2;
         try{
+            all=service.getWindowsOnAllDisplays();need(all!=null,"EXPLICIT_OBSERVATION_WINDOW_CENSUS_UNKNOWN");
+            List<AccessibilityWindowInfo> rows=all.get(display);count=rows==null?-1:rows.size();
+            if(initial&&(rows==null||rows.isEmpty()))throw new InitialWindowsNotReady(display,count);
             need(rows!=null&&rows.size()==1,"EXPLICIT_OBSERVATION_REQUIRES_ONE_APP_WINDOW");
             AccessibilityWindowInfo w=rows.get(0);
             need(w!=null&&w.getDisplayId()==display&&w.getType()==AccessibilityWindowInfo.TYPE_APPLICATION,
@@ -84,9 +127,13 @@ final class ExplicitReadOnlyObservation {
                 // validation failures are closed only through the Window owner.
                 copy=null;root=null;need(selected.task>0,"EXPLICIT_OBSERVATION_TASK_UNKNOWN");return selected;
             }finally{if(root!=null)root.recycle();if(copy!=null)copy.recycle();}
-        }catch(Exception failure){if(selected!=null)selected.close();throw failure;}
+        }catch(InitialWindowsNotReady pending){throw pending;}
+        catch(Exception failure){
+            if(selected!=null)selected.close();
+            throw new java.io.IOException(HeptaAccessibilityService.message(failure)+census(initial,display,count),failure);
+        }
         finally{
-            for(int n=0;n<all.size();n++){List<AccessibilityWindowInfo> values=all.valueAt(n);
+            for(int n=0;all!=null&&n<all.size();n++){List<AccessibilityWindowInfo> values=all.valueAt(n);
                 if(values!=null)for(AccessibilityWindowInfo w:values)if(w!=null)w.recycle();}
         }
     }
@@ -100,7 +147,7 @@ final class ExplicitReadOnlyObservation {
             public boolean mainThreadIdle(){return service.modelSettingsIdle();}
             public long now(){return SystemClock.elapsedRealtime();}
         },deadline);
-        try(Window before=selected(service,session)){
+        try(Window before=initialSelected(service,session,deadline)){
             WindowOwnership first=session.window(before.id,before.task,Math.min(deadline,SystemClock.elapsedRealtime()+7000));
             CountDownLatch done=new CountDownLatch(1);AtomicReference<Bitmap> image=new AtomicReference<Bitmap>();AtomicReference<String> error=new AtomicReference<String>();
             final Object transfer=new Object();final boolean[] accepted={false};final long[] captured={-1};
@@ -144,7 +191,7 @@ final class ExplicitReadOnlyObservation {
                         }finally{node.recycle();}
                     }
                 }finally{while(!queue.isEmpty())queue.remove().recycle();}
-                try(Window after=selected(service,session)){
+                try(Window after=selected(service,session,false)){
                     need(before.id==after.id&&before.task==after.task&&before.display==after.display,"EXPLICIT_OBSERVATION_WINDOW_CHANGED");
                     WindowOwnership last=session.window(after.id,after.task,Math.min(session.expiresElapsed(),SystemClock.elapsedRealtime()+4000));
                     need(first.taskTokenId.equals(last.taskTokenId)&&first.parentTaskId==last.parentTaskId&&captured[0]>=started,
