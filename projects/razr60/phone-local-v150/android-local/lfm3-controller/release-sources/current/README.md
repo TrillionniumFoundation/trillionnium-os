@@ -1,7 +1,7 @@
-# Hepta 505 source
+# Hepta 508 source
 
-This directory is the single current Android source for Hepta 505,
-`0.505.0-local-bg-litert`. `source/` contains the published production source
+This directory is the single current Android source for Hepta 508,
+`0.508.0-local-bg-litert`. `source/` contains the published production source
 projection. `PUBLIC-SOURCE-MANIFEST.json` records the exact members and hashes.
 
 The Android application accepts ordinary task text and uses its selected local
@@ -34,3 +34,15 @@ part of the public build or its metadata.
 Historical source checkpoints remain in Git history. They are not alternate
 current build roots. The pre-consolidation public snapshot is commit
 `8b7b27feb58a264a32b0b9a498e20cdfc6ade868`.
+
+## Verified508 increment
+
+New installations default to Qwen3.5 4B on the NPU, with context8192 and4
+threads. Existing runtime choices are preserved. Literal search completion
+requires an accepted action and the current owned result page. Restored
+work-profile history entries are checked against the full current task tree
+without deleting them or granting cleanup authority.
+
+The public source verifier and explicit-input Java/DEX rebuild passed.
+Live task completion and unplugged/OEM lifecycle behavior require separate
+phone acceptance evidence.

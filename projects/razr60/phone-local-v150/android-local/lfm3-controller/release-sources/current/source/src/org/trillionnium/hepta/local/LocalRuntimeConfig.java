@@ -82,7 +82,9 @@ public final class LocalRuntimeConfig {
         return new LocalRuntimeConfig(permit);
     }
 
-    public static LocalRuntimeConfig defaults() { return new LocalRuntimeConfig("npu", 8192, 4); }
+    /** Used only when no saved runtime configuration exists. Legacy constructors
+     * and v1/v2/v3 decoders continue to honor the owner's saved configuration. */
+    public static LocalRuntimeConfig defaults() { return new LocalRuntimeConfig(ModelProfile.QWEN35_4B, "npu", 8192, 4); }
     /** Explicit General-mode text model admission. This is routing capability,
      * not a claim of device, model-quality or business qualification. The
      * selected artifact, memory floor, runtime generation and native grammar

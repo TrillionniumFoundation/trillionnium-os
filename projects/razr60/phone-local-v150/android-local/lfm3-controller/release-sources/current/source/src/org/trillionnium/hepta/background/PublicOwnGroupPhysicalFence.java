@@ -1151,6 +1151,36 @@ public final class PublicOwnGroupPhysicalFence {
         PublicProfileRecentHistory.dormantRecordEvidence(new RecentRecord(row));
         row.historyCandidate=true;return true;
     }
+    /** A restored persistable profile entry with no current display or Activity.
+     * This is provisional history only. The unchanged full-current-census join
+     * must still prove its task/root detached; every original row remains in
+     * all history/target checks and grants no ownership or cleanup capability. */
+    private static boolean omittedRestoredProfileHistoryCandidate(Recent row,int kind){
+        if(row.user!=10||row.display!=-1||kind!=0)return false;
+        String pkg=componentPackage(row.base);
+        need(row.uid/100000==row.user&&row.uid%100000>=10000&&row.uid%100000<90000
+                &&row.task>0&&row.root==row.task&&row.token.matches("[0-9a-f]{1,32}")
+                &&!pkg.isEmpty()&&!CONTROLLER.equals(pkg)&&row.base.equals(row.activity)
+                &&"10200000".equals(row.flags)&&"[]".equals(row.activityRecords)
+                &&!row.visible&&!row.hasTask,"PHYSICAL_RESTORED_HISTORY_IDENTITY");
+        need(row.label.matches("Task\\{[0-9a-f]+ #[0-9]+ type=undefined A="+row.uid+":"+Pattern.quote(pkg)+"\\}")
+                &&row.affinity.equals(row.uid+":"+pkg)
+                &&row.affinity.equals(one("^    affinity=([^\\r\\n]+)$",row.rawBody,
+                        "PHYSICAL_RESTORED_HISTORY_AFFINITY").group(1)),"PHYSICAL_RESTORED_HISTORY_AFFINITY");
+        Matcher intent=one("^    intent=\\{act=android\\.intent\\.action\\.MAIN cat=\\[android\\.intent\\.category\\.LAUNCHER\\] flg=0x10200000 cmp=([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+)\\}$",
+                row.rawBody,"PHYSICAL_RESTORED_HISTORY_INTENT");
+        need(component(intent.group(1)).equals(row.base)
+                &&"false isPersistable=true activityType=0".equals(one(
+                        "^    autoRemoveRecents=([^\\r\\n]+)$",row.rawBody,"PHYSICAL_RESTORED_HISTORY_TYPE").group(1))
+                &&"false".equals(one("^    hasChildPipActivity=(true|false)$",row.rawBody,
+                        "PHYSICAL_RESTORED_HISTORY_PIP").group(1))
+                &&"false".equals(one("^    isPerceptible=(true|false)$",row.rawBody,
+                        "PHYSICAL_RESTORED_HISTORY_PERCEPTIBLE").group(1))
+                &&!Pattern.compile("(?m)^\\s*mRootProcess\\b").matcher(row.rawBody).find(),
+                "PHYSICAL_RESTORED_HISTORY_NOT_DORMANT");
+        PublicProfileRecentHistory.dormantRecordEvidence(new RecentRecord(row));
+        row.historyCandidate=true;return true;
+    }
     /** Three exact provisional shapes. None proves detachment by parsing:
      * an attached empty-fragment root, an empty process-referenced app history,
      * or a secondary-HOME obligation on the same independently checked display. */
@@ -1211,6 +1241,7 @@ public final class PublicOwnGroupPhysicalFence {
         if(dormant!=null&&dormant.selects(new RecentRecord(row))){dormant.requireOmittedRow(new RecentRecord(row));return false;}
         if(historyCandidates&&omittedRetiredCandidate(row,kind))return false;
         if(historyCandidates&&omittedHistoryCandidate(row,kind))return false;
+        if(historyCandidates&&omittedRestoredProfileHistoryCandidate(row,kind))return false;
         if(kind==2){
             // Preserve the observed framework profile-HOME row as history.
             // Owned/retained/current-task checks above retain their precedence.

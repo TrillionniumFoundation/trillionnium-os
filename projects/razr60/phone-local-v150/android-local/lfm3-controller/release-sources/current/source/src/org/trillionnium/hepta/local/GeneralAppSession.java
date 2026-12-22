@@ -670,6 +670,7 @@ final class GeneralAppSession {
         volatile boolean inModelCall,effectAccepted,queryTyped;volatile String lastEffectGraphSha;int actions,modelRounds;
         final JSONArray stepEvidence=new JSONArray();
         final GeneralAppActionHistory actionHistory;
+        final GeneralAppReadTaskResult.Progress readTask;
         final GeneralAppCalculatorResult.Progress calculator;
         final GeneralAppFlightResult.Progress flight;
         final GeneralAppProductQuery.Progress product;
@@ -688,6 +689,7 @@ final class GeneralAppSession {
             this.permissionStart=permissionStart;
             if(permissionStart!=null)GeneralAppPermissionPreparation.requireGoal(permissionStart.goal,intent.owner);
             actionHistory=new GeneralAppActionHistory(task,intent.ownerSha256,intent.budget.maxRounds);
+            readTask=new GeneralAppReadTaskResult.Progress(task,intent.owner,intent.ownerSha256);
             calculator=new GeneralAppCalculatorResult.Progress(task,intent.owner,intent.ownerSha256);
             flight=new GeneralAppFlightResult.Progress(task,intent.owner,intent.ownerSha256);
             product=new GeneralAppProductQuery.Progress(task,intent.owner,intent.ownerSha256);
@@ -1014,6 +1016,8 @@ final class GeneralAppSession {
                 if(GeneralAppPermissionPreparation.eligible(permissionStart,intent.owner,resource.target()))
                     permissionPreparation=new GeneralAppPermissionPreparation(this,permissionStart);
                 resource.start(permissionPreparation);requireCurrent();
+                readTask.bind(resource.target().packageName,resource.generation,authorization.sha256,
+                        resource.target().sha256,resource.display,workDeadline());
                 calculator.bind(resource.target().packageName,resource.generation,authorization.sha256,
                         resource.target().sha256,resource.display,workDeadline());
                 // No synthetic phone clock: absolute-date queries use actual calendar provenance.
@@ -1120,14 +1124,16 @@ final class GeneralAppSession {
                         final long acceptedWaitReturnedAt="wait".equals(action.action)?SystemClock.elapsedRealtime():-1;
                         boolean calculatorUnverified=GeneralAppCalculatorResult.continueUnverifiedSuccess(action.action,action.status,view.calculatorResult);
                         boolean flightUnverified=GeneralAppFlightResult.continueUnverifiedSuccess(action.action,action.status,view.flightResult);
-                        boolean completionUnverified=calculatorUnverified||flightUnverified;
+                        boolean readUnverified=GeneralAppReadTaskResult.continueUnverifiedSuccess(action.action,action.status,view.readResult);
+                        boolean completionUnverified=calculatorUnverified||flightUnverified||readUnverified;
                         if(completionUnverified)effect.put("completion_accepted",false).put("completion_feedback",
-                                (calculatorUnverified?view.calculatorResult:view.flightResult).optString("reason"));
+                                (calculatorUnverified?view.calculatorResult:flightUnverified?view.flightResult:view.readResult).optString("reason"));
                         stepEvidence.put(new JSONObject().put("step",step+1).put("observation_id",view.id)
                                 .put("model_run_id",reply.modelRunId).put("grammar_sha256",grammar.sha256).put("effect",effect));
                         if("wait".equals(action.action))actionHistory.recordSynchronousWait(
                                 step+1,view.evidence,action,reply.modelRunId,effect,acceptedWaitReturnedAt);
                         else actionHistory.record(step+1,view.evidence,action,reply.modelRunId,effect);
+                        readTask.accepted(view.evidence,effect,action.text);
                         calculator.accepted(view.evidence,effect,action.text);
                         flight.accepted(view.evidence,effect);
                         product.accepted(view.evidence,effect,action.text);
@@ -1156,6 +1162,9 @@ final class GeneralAppSession {
                     }
                 }
                 requireCurrent();try(GeneralAppObservation finalView=GeneralAppObservation.capture(this)){observed=finalView.evidence;goal=finalView.goalVerified;independentProductSummary=GeneralAppProductResult.verifiedDisplaySummary(finalView.productResult);
+                    if(finalView.readResult.optBoolean("verified"))independentProductSummary=finalView.readResult.getString("display_summary");
+                    if(readTask.matched()&&reportedComplete&&!goal)
+                        failure="模型报告完成，但本次原词目录/搜索结果尚未通过当前页面与已接受动作的独立核验："+finalView.readResult.optString("reason");
                     if(finalView.calculatorResult.optBoolean("verified"))independentProductSummary=finalView.calculatorResult.getString("display_summary");
                     if(finalView.flightResult.optBoolean("verified"))independentProductSummary=finalView.flightResult.getString("display_summary");
                     if(CtripFlightFields.PACKAGE.equals(resource.target().packageName)&&reportedComplete&&!goal)
@@ -1243,7 +1252,7 @@ final class GeneralAppSession {
                         resource.publishTaskTerminal(terminal,known);}
                 }catch(Exception unknown){known=false;failure=HeptaAccessibilityService.message(unknown);}
                 gate.retire();completionRetired=true;String terminal=toolWorkflowComplete&&goal&&known&&failure==null?
-                        (calculatorWorkflowReference!=null?"本机模型提出 calculate 工具调用；后台逐键输入原请求算式并独立读回最终算式和结果，后台空间和模型已退出。":productSearchWorkflowResult!=null?"本机模型提出 search_products 工具调用；后台已输入、读回并提交本次查询，核对当前搜索结果，后台空间和模型已退出。":"本机模型提出 write_note 工具调用；后台已保存、重新打开并逐字核验标题和正文，后台空间和模型已退出。"):reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
+                        (calculatorWorkflowReference!=null?"本机模型提出 calculate 工具调用；后台逐键输入原请求算式并独立读回最终算式和结果，后台空间和模型已退出。":productSearchWorkflowResult!=null?"本机模型提出 search_products 工具调用；后台已输入、读回并提交本次查询，核对当前搜索结果，后台空间和模型已退出。":"本机模型提出 write_note 工具调用；后台已保存、重新打开并逐字核验标题和正文，后台空间和模型已退出。"):readTask.matched()&&goal&&known&&failure==null?"本次原词目录/搜索已由当前页面与原已接受动作独立核验，后台空间和模型已退出。":reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
                         known?"本次任务已结束，后台空间和模型已退出。":resource==null?
                                 "本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。":
                                 "本次任务退出尚未确认，原始记录保留，请先点击停止核验模型，再使用通用任务清理。";
