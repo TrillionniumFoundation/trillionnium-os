@@ -34,7 +34,19 @@ final class GeneralAppVisualSemantics {
     }
     static GeneralAppVisualSemantics read(GeneralAppObservation view,GeneralAppVisualCapture source,long deadline,
             GeneralAppCalendarDateTool.UnclaimedDatePixelsChanged reobserve)throws Exception {
+        return read(view,source,deadline,reobserve,null);
+    }
+    static GeneralAppVisualSemantics readAfterOcclusion(GeneralAppObservation view,GeneralAppVisualCapture source,long deadline,
+            GeneralAppCalendarDateTool.UnclaimedCalendarOcclusion occlusion)throws Exception {
+        need(occlusion!=null,"GENERAL_VISUAL_LIVE_OCCLUSION_WITNESS");
+        return read(view,source,deadline,null,occlusion);
+    }
+    private static GeneralAppVisualSemantics read(GeneralAppObservation view,GeneralAppVisualCapture source,long deadline,
+            GeneralAppCalendarDateTool.UnclaimedDatePixelsChanged reobserve,
+            GeneralAppCalendarDateTool.UnclaimedCalendarOcclusion occlusion)throws Exception {
+        need(reobserve==null||occlusion==null,"GENERAL_VISUAL_ONE_REOBSERVATION_KIND");
         if(reobserve!=null)reobserve.requireNewOcr(view,source,deadline);
+        if(occlusion!=null)occlusion.requireNewOcr(view,source,deadline);
         GeneralAppSession.Run run=view.run;run.requireCurrent();source.requireStoredImage();
         need(source.frame.observationId.equals(view.id)&&deadline>SystemClock.elapsedRealtime(),"GENERAL_VISUAL_OCR_SOURCE");
         final NativeCalendarOcrCancellation scope=new NativeCalendarOcrCancellation(run.cancelled);
@@ -62,7 +74,7 @@ final class GeneralAppVisualSemantics {
             List<Box> boxes=new ArrayList<Box>();int textBytes=0;JSONArray rows=new JSONArray();
             JSONArray rawRows=new JSONArray();int emptyTextRows=0;
             Exception rawAuditFailure=null;
-            try{persistRaw(view,source,output,started,returned,deadline,reobserve!=null);}
+            try{persistRaw(view,source,output,started,returned,deadline,reobserve!=null,occlusion!=null);}
             catch(Exception failure){rawAuditFailure=failure;}
             scope.requireHealthy();run.requireCurrent();held.unchangedPath();source.requireStoredImage();
             need(!scope.isCancelled()&&SystemClock.elapsedRealtime()<deadline,"GENERAL_VISUAL_OCR_RESULT_BINDING");
@@ -107,7 +119,7 @@ final class GeneralAppVisualSemantics {
      * gate; this record cannot supply geometry, policy or input authority. */
     private static void persistRaw(GeneralAppObservation view,GeneralAppVisualCapture source,
             org.trillionnium.hepta.ocr.PpOcrTinyBridge.Output output,long started,long returned,long deadline,
-            boolean reobservedCalendar)throws Exception {
+            boolean reobservedCalendar,boolean reobservedOcclusion)throws Exception {
         JSONArray rows=new JSONArray();int remaining=32768;boolean complete=true;int index=0;
         for(org.trillionnium.hepta.ocr.PpOcrTinyBridge.TextBox box:output.boxes){
             JSONObject row=rawBox(index++,box==null,box==null?null:box.text,box==null?0:box.score,
@@ -136,7 +148,8 @@ final class GeneralAppVisualSemantics {
         byte[] bytes=value.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
         need(bytes.length<=524288,"GENERAL_VISUAL_OCR_RAW_AUDIT_BOUND");
         String grant=source.evidence.optString("calendar_read_grant_id","");
-        String name=rawAuditName(grant,view.id,reobservedCalendar);
+        need(!reobservedCalendar||!reobservedOcclusion,"GENERAL_VISUAL_ONE_RAW_REOBSERVATION_KIND");
+        String name=reobservedOcclusion?rawOcclusionAuditName(grant,view.id):rawAuditName(grant,view.id,reobservedCalendar);
         MobiMindPrivateFiles.writeNew(new java.io.File(view.run.resource.directory,name),bytes);
     }
     /** Naming only. The optional second name is selected above by a live
@@ -147,6 +160,11 @@ final class GeneralAppVisualSemantics {
                 &&(!reobservedCalendar||!grant.isEmpty()),"GENERAL_VISUAL_OCR_RAW_GRANT");
         return grant.isEmpty()?"visual-ocr-"+observation+"-raw.json"
                 :"calendar-tool-"+grant+(reobservedCalendar?"-ocr-reobserve-raw.json":"-ocr-raw.json");
+    }
+    static String rawOcclusionAuditName(String grant,String observation)throws Exception {
+        need(grant!=null&&grant.matches("[0-9a-f]{32}")&&observation!=null&&observation.matches("[0-9a-f]{32}"),
+                "GENERAL_VISUAL_OCR_RAW_OCCLUSION_GRANT");
+        return "calendar-tool-"+grant+"-ocr-occlusion-reobserve-raw.json";
     }
     /** Pure bounded serialization; non-finite scores use explicit text/bits,
      * never an invented finite confidence. Invalid bounds remain unchanged. */

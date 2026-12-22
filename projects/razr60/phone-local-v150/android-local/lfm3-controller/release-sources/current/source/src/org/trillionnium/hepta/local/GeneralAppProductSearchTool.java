@@ -99,7 +99,7 @@ final class GeneralAppProductSearchTool {
         final Thread thread=Thread.currentThread();
         final ProductSearchWorkflow workflow;
         final File planFile,terminalFile;
-        private boolean entered,retired;
+        private boolean entered;private volatile boolean retired;
         private Grant(GeneralAppSession.Run run,OriginalProposal proposal,
                 GeneralAppObservation original)throws Exception {
             need(run!=null&&proposal!=null&&proposal.run==run&&original!=null
@@ -170,6 +170,20 @@ final class GeneralAppProductSearchTool {
                     "PENDING_HOME_HAS_NO_INPUT_OR_RESULT_ROLE");
             requireCurrent();
         }
+        /** Screenshot callback read gate. It deliberately grants no input and
+         * does not require the worker thread: Android invokes it on the main executor. */
+        void requireHomeDiagnosticWindow(GeneralAppObservation view)throws Exception{
+            synchronized(this){
+                need(entered&&!retired&&run.productSearchGrant==this&&run.resource==resource
+                        &&resource.owner==run&&run.runtime==runtime&&run.inference==inference
+                        &&run.actions==0&&run.consumedAttempts.isEmpty()&&run.modelRounds==1&&run.round==null
+                        &&view!=null&&view.run==run&&view.graph.run==run
+                        &&!view.evidence.optBoolean("image_captured")&&resource.display==binding.displayId
+                        &&resource.target().sha256.equals(binding.targetSha)
+                        &&resource.target().fullUid==binding.targetUid,"HOME_DIAGNOSTIC_ORIGINAL_READ_ONLY_OWNER");
+            }
+            view.requireProductSearchWorkflowSource();view.graph.requireWindowCurrent();
+        }
         private JSONObject execute()throws Exception {
             synchronized(this){need(!entered&&!retired,"GRANT_REPLAYED");entered=true;}
             try{
@@ -191,7 +205,7 @@ final class GeneralAppProductSearchTool {
     }
 
     private static final class RuntimeIO implements ProductSearchWorkflow.IO {
-        final Grant grant;
+        final Grant grant;private boolean diagnosticStarted;
         RuntimeIO(Grant grant){this.grant=grant;}
         public long now(){return SystemClock.elapsedRealtime();}
         public void pause(long millis)throws Exception{grant.requireCurrent();Thread.sleep(millis);grant.requireCurrent();}
@@ -207,6 +221,13 @@ final class GeneralAppProductSearchTool {
                 requireCurrent(original);view.requireProductSearchWorkflowSource();
                 RuntimeFrame frame=new RuntimeFrame(grant,view);returned=true;return frame;
             }finally{if(!returned)view.close();}
+        }
+        public JSONObject diagnosePendingHome(ProductSearchWorkflow.Binding original,ProductSearchWorkflow.Frame source,
+                long originalStartupDeadline)throws Exception{
+            requireCurrent(original);RuntimeFrame actual=frame(source);actual.requireOpen();
+            need(!diagnosticStarted,"HOME_DIAGNOSTIC_ONCE");diagnosticStarted=true;
+            grant.requireUnclaimedHomeReadiness(actual.view,originalStartupDeadline);
+            return GeneralAppVisualCapture.captureProductHomeDiagnostic(actual.view,grant,originalStartupDeadline);
         }
         public void publishClaim(ProductSearchWorkflow.Step step,ProductSearchWorkflow.Frame frame)throws Exception{
             RuntimeFrame actual=frame(frame);requireCurrent(step.binding());actual.requireOpen();

@@ -31,6 +31,16 @@ final class GeneralAppCalendarGeometry {
         JSONObject evidence()throws Exception{return new JSONObject(record);}
     }
 
+    /** A rejected reading, never a date or input capability. */
+    static final class OccludedTargetRow extends IllegalStateException {
+        private final String record;
+        private OccludedTargetRow(JSONObject evidence)throws Exception {
+            super("GENERAL_CALENDAR_READING_COMPLETE_SEVEN_ACTUAL_TARGET_ROW_DIGITS");
+            record=evidence.toString();
+        }
+        JSONObject evidence()throws Exception{return new JSONObject(record);}
+    }
+
     private static final class Rect {
         final int l,t,r,b;
         Rect(int l,int t,int r,int b){need(l>=0&&t>=0&&r>l&&b>t,"BOUNDED_RECT");this.l=l;this.t=t;this.r=r;this.b=b;}
@@ -123,6 +133,8 @@ final class GeneralAppCalendarGeometry {
             priorDay=days[i];priorSlot=i;
         }
         int row=target/7,rowHeight=first.bottom-first.top,maxTop=-1,minBottom=Integer.MAX_VALUE,maxHeight=0;
+        OccludedTargetRow occluded=priceUpdateOcclusion(boxes,rows.get(row),row,days,indices,requested);
+        if(occluded!=null)throw occluded;
         for(int column=0;column<7;column++){
             int cell=row*7+column;need(days[cell]>0&&indices[cell]>=0,"COMPLETE_SEVEN_ACTUAL_TARGET_ROW_DIGITS");
             Box value=boxes.get(indices[cell]);int h=value.rect.b-value.rect.t;
@@ -161,6 +173,38 @@ final class GeneralAppCalendarGeometry {
                 .put("serialized_record_can_create_live_grant",false);
         return new Reading(requested,x,y,target,targetReading,record);
     }
+    /** Only a known status text crossing missing cells in the actual target
+     * week can request another complete read. It supplies no missing digit. */
+    private static OccludedTargetRow priceUpdateOcclusion(List<Box> boxes,CtripFlightFields.Node week,
+            int row,int[] days,int[] indices,LocalDate requested)throws Exception {
+        JSONArray missing=new JSONArray(),literal=new JSONArray();int present=0,bandTop=-1,bandBottom=Integer.MAX_VALUE;
+        for(int column=0;column<7;column++){
+            int cell=row*7+column;literal.put(days[cell]);
+            if(days[cell]<=0||indices[cell]<0)missing.put(column);
+            else {present++;Rect digit=boxes.get(indices[cell]).rect;bandTop=Math.max(bandTop,digit.t);bandBottom=Math.min(bandBottom,digit.b);}
+        }
+        if(missing.length()<2||present<2||bandTop>=bandBottom)return null;
+        Box toast=null;int matches=0;
+        for(Box box:boxes)if("价格已根据您的筛选条件更新".equals(box.text)&&rect(week).intersects(box.rect)){
+            matches++;toast=box;
+        }
+        if(matches!=1||toast.score<ROW_FLOOR||!rect(week).contains(toast.rect)
+                ||2L*(toast.rect.b-toast.rect.t)>week.bottom-week.top
+                ||7L*(toast.rect.r-toast.rect.l)<2L*(week.right-week.left)
+                ||toast.rect.b<=bandTop||toast.rect.t>=bandBottom)return null;
+        for(int i=0;i<missing.length();i++)
+            if(!cellCover(week,missing.getInt(i)).intersects(toast.rect))return null;
+        JSONObject evidence=new JSONObject().put("schema","hepta.general-calendar-price-update-occlusion.v1")
+                .put("requested_date",requested.toString()).put("target_row",row).put("actual_week_row",week.fact("text"))
+                .put("actual_literal_days_in_row",literal).put("missing_columns",missing)
+                .put("original_toast_reading_index",toast.index).put("original_toast_reading",
+                        new JSONObject().put("text",toast.text).put("score",toast.score).put("bounds_ltrb",toast.rect.json()))
+                .put("toast_confidence_floor",ROW_FLOOR).put("missing_digits_inferred",false)
+                .put("reading_accepted",false).put("target_point_created",false).put("screen_text_is_untrusted",true)
+                .put("may_only_request_complete_reobservation",true).put("grants_input_authority",false);
+        return new OccludedTargetRow(evidence);
+    }
+
     private static int slot(Rect box,List<CtripFlightFields.Node> rows){
         int found=-1;
         for(int i=0;i<rows.size();i++){

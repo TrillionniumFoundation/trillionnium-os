@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4513,
-      "sha256": "13d8d09d0c47c5837002b59eacfad139216ad7e840fdf2384849f22ddcc0575e"
+      "sha256": "9dcb4151fd47197b2d442a12834e8ab48d5f7cae8ba7155128212cdd9a2bddcc"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -869,8 +869,8 @@
       "sha256": "6b565cde8d0983ee6ebed13e7f1c2f53264729c7d2da84f856a14966c6aded7a"
     },
     "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java": {
-      "bytes": 157462,
-      "sha256": "bb2e14cd74e75f750d10cd97205fe80c43c083387627de856a294279983c2b0f"
+      "bytes": 158317,
+      "sha256": "651943ca57c34515b42595683ced046c8bc83b6339f8f0d47cda1b6bd25ad1f2"
     },
     "src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader.java": {
       "bytes": 36955,
@@ -1217,20 +1217,20 @@
       "sha256": "dffadb709a9216bbf1e1354d62c1b868505ce77d173f96ba00da917df9136b95"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarDateTool.java": {
-      "bytes": 41878,
-      "sha256": "7c8ab8fbd201a0cb56abca3597e5c6b109b3e46550fb3965f8b12a8f4dd2d7ae"
+      "bytes": 49923,
+      "sha256": "cd3c7039075aeaa9b9bc3b7ab86c2e9be3e92ae74f2a745cacb5d4b4d80efbdf"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarGeometry.java": {
-      "bytes": 12438,
-      "sha256": "dc93b38c57ee2fc0543165a5f3fabc4878f6a41f7d51cc465383ea88ab45926a"
+      "bytes": 15476,
+      "sha256": "b4f4cb39c3655471c65003886676c4b25188d11dcd17a829a3bb0976cbbae9ff"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarOpenForm.java": {
       "bytes": 8129,
       "sha256": "01656286e0967417b351355240c0e7102f773f59f939d51cd28cbfdc2d0c2c69"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarReadGrant.java": {
-      "bytes": 22497,
-      "sha256": "6e85465268c6d4bf3cf47a06d7551ba13863305672663f066fe85517680eb21c"
+      "bytes": 22905,
+      "sha256": "8447d9abbba3400d7c01d674f78a6ae7a034d9af673eaa598fb71f8dbab4069b"
     },
     "src/org/trillionnium/hepta/local/GeneralAppConfirmation.java": {
       "bytes": 3630,
@@ -1317,8 +1317,8 @@
       "sha256": "a6393df983507d4cc4bba42344b40b0fd6e6ed6f07ab2992565e74626327cbca"
     },
     "src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java": {
-      "bytes": 42688,
-      "sha256": "cbe0d068eea2b82de610cabb4b910de5a258953ac106cf05e03ebb7dad92ee81"
+      "bytes": 44391,
+      "sha256": "8d2bf4ec5313c3c02726758ea15407e3c3e44316eec7f91f6168878302489cb9"
     },
     "src/org/trillionnium/hepta/local/GeneralAppQwenNoteProposal.java": {
       "bytes": 25623,
@@ -1389,8 +1389,8 @@
       "sha256": "7006daf0209b7aba73bff58aaf9a8659ab022dab95f623a4ea045e1478530157"
     },
     "src/org/trillionnium/hepta/local/GeneralAppVisualCapture.java": {
-      "bytes": 30183,
-      "sha256": "1bbd48e59ab0808381eb03cecfd726b6ce040f6e9ffb9cd2b09d80912e636b2f"
+      "bytes": 45689,
+      "sha256": "1659ae2301ed47ed5ff8c72c7016b3639a2ba502eb542efe08ab833bbad8b917"
     },
     "src/org/trillionnium/hepta/local/GeneralAppVisualPixels.java": {
       "bytes": 1635,
@@ -1401,8 +1401,8 @@
       "sha256": "6f9ceafc65490f0a5e3349bc9ab6b59bbedb965597d39a74c596438ffdc98a20"
     },
     "src/org/trillionnium/hepta/local/GeneralAppVisualSemantics.java": {
-      "bytes": 17461,
-      "sha256": "cf20717a3f963d68d15542c9e0c52ca101212a46cd661e05ee855aaeeff2b3f8"
+      "bytes": 18887,
+      "sha256": "7658e2b24630de6a2ff2cfe31f6e1589a18cc7527f8b6168dcf18ef1ca7eb74f"
     },
     "src/org/trillionnium/hepta/local/GeneralAppWindowSet.java": {
       "bytes": 2909,
@@ -2041,8 +2041,8 @@
       "sha256": "f779ef4d50208773371645dfcb1d3cbc8587276e20ba43204cca614ba7c5b514"
     },
     "src/org/trillionnium/hepta/local/ProductSearchWorkflow.java": {
-      "bytes": 37781,
-      "sha256": "e117d67a3103bccd27f1d9e82edf81dad0f44191b62f9ad527a9e973e94e4835"
+      "bytes": 40337,
+      "sha256": "699b2c532518207bd4b6b47bef4034d1ebee91b1961999dd698aa1a3e1d9a375"
     },
     "src/org/trillionnium/hepta/local/ProfileCatalogueClient.java": {
       "bytes": 12047,
@@ -2518,6 +2518,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 628,
-  "version_code": 518,
-  "version_name": "0.518.0-local-bg-litert"
+  "version_code": 519,
+  "version_name": "0.519.0-local-bg-litert"
 }

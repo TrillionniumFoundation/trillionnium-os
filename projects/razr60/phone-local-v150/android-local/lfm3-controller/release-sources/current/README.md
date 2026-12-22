@@ -1,7 +1,7 @@
-# Hepta 518 source
+# Hepta 519 source
 
-This directory contains the current Android source for Hepta 518,
-0.518.0-local-bg-litert. PUBLIC-SOURCE-MANIFEST.json records every published
+This directory contains the current Android source for Hepta 519,
+0.519.0-local-bg-litert. PUBLIC-SOURCE-MANIFEST.json records every published
 production source member and its hash. The default local model remains Qwen3.5
 4B on the NPU, context 8192 and four threads. Existing runtime choices are
 preserved.
@@ -35,7 +35,7 @@ The manifest also retains the exact local runtime-carrier package query.
 
 See BUILD.md, STATUS.json and PUBLIC-BUILD-RESULT.json. The explicit-input
 build recompiles all 501 published Java files and compares the complete
-2,253-class application JAR, primary DEX and resources with the actual owner
+2,263-class application JAR, primary DEX and resources with the actual owner
 build. Its unsigned diagnostic APK has a separate public source identity and
 omits private qualification assets.
 
@@ -58,3 +58,7 @@ Version 517 permits one complete date re-observation when the original full scre
 LiteRT note responses are now retained after response identity validation and before strict title/body validation. A retained response is diagnostic evidence and does not authorize an edit or mark the note complete. Model and native runtime files are unchanged.
 
 Version 518 integrates the complete pending-home read into the original product-search readiness budget. A pending frame remains read-only and cannot authorize an input. Calendar re-observation and validated LiteRT response diagnostics remain in the same complete build.
+
+Version 519 adds one bounded complete calendar re-observation for the precisely identified price-update toast, without relaxing date-row or input checks. Product startup can collect actual read-only AX and screenshot diagnostics within a 30-second home-readiness budget; pending content cannot authorize an action. Owned recent-task checks accept only the already validated launcher alias and held real activity under the original profile and full-UID gates.
+
+The complete public rebuild is recorded separately below. Final 519 HOST qualification and phone acceptance are not asserted by this export; STATUS.json keeps those evidence fields unbound until an explicit reviewed update. No order, payment, message send or consent action is performed by the build.

@@ -1,16 +1,19 @@
 {
   "application_dex_equal": true,
   "explicit_input_public_rebuild_passed": true,
+  "final_phone_acceptance_status": "pending",
+  "final_phone_acceptance_summary": null,
   "git_publication_performed": false,
+  "host_qualification_status": "not_bound",
   "installed": false,
   "native_runtime_rebuilt_from_source": false,
-  "note": "518 unifies read-only product-home readiness, one pre-input calendar re-observation and validated LiteRT response diagnostics. This source rebuild is distinct from HOST qualification and live phone acceptance.",
+  "note": "519 contains bounded calendar-toast re-observation, read-only product startup diagnostics and exact owned recent-task alias validation. Public reconstruction is separate from HOST qualification and final phone acceptance.",
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
   "production_class_and_jar_bytes_equal": true,
   "public_source_verified": true,
   "schema": "hepta.public-current-status.v1",
   "signed": false,
-  "version_code": 518,
-  "version_name": "0.518.0-local-bg-litert"
+  "version_code": 519,
+  "version_name": "0.519.0-local-bg-litert"
 }

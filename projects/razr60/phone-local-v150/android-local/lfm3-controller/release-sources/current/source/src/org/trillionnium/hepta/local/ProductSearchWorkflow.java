@@ -16,6 +16,7 @@ final class ProductSearchWorkflow {
     static final long MAX_WORKFLOW_MS=120000,MAX_FRAME_AGE_MS=5000,TRANSITION_MS=10000;
     static final int INPUTS=3,MAX_INITIAL_BACK_INPUTS=1,MAX_INPUTS_WITH_INITIAL_BACK=INPUTS+MAX_INITIAL_BACK_INPUTS,MAX_RAW_BYTES=16384,MAX_CAPTURES=12;
     static final int MAX_HOME_PENDING_CAPTURES=MAX_CAPTURES-4;
+    static final long HOME_STARTUP_MS=30000,HOME_PAUSE_MS=4000,HOME_DIAGNOSTIC_MS=8000;
     static final class Plan {
         final String raw,query,sha;
         private Plan(String raw,String query){this.raw=raw;this.query=query;sha=hash(raw);}
@@ -129,6 +130,9 @@ final class ProductSearchWorkflow {
         long now();
         void requireCurrent(Binding original)throws Exception;
         Frame capture(Binding original,long originalReadDeadline)throws Exception;
+        default JSONObject diagnosePendingHome(Binding original,Frame source,long originalStartupDeadline)throws Exception{
+            throw new IllegalStateException("PRODUCT_SEARCH_WORKFLOW_HOME_DIAGNOSTIC_UNAVAILABLE");
+        }
         void pause(long millis)throws Exception;
         void publishClaim(Step original,Frame source)throws Exception;
         Returned dispatch(Step original,Frame source)throws Exception;
@@ -295,11 +299,13 @@ final class ProductSearchWorkflow {
     /** Before any claim only: discard complete empty-home frames, never replay model or input. */
     private Frame awaitHomeContent(Frame first)throws Exception{
         Frame current=first;boolean returned=false;JSONArray discarded=new JSONArray();
-        final long end=first.started+Math.min(deadline-first.started,TRANSITION_MS);
-        homeReadiness=new JSONObject().put("schema","hepta.product-home-content-readiness.v1")
+        final long end=first.started+Math.min(deadline-first.started,HOME_STARTUP_MS);
+        homeReadiness=new JSONObject().put("schema","hepta.product-home-content-readiness.v2")
                 .put("recognition","complete_empty_selected_home.v1").put("started_elapsed_ms",first.started)
                 .put("deadline_elapsed_ms",end).put("maximum_pending_captures",MAX_HOME_PENDING_CAPTURES)
-                .put("maximum_pause_ms",1000).put("discarded_observation_ids",discarded)
+                .put("maximum_pause_ms",HOME_PAUSE_MS).put("maximum_startup_observation_ms",HOME_STARTUP_MS)
+                .put("maximum_diagnostic_images",1).put("diagnostic_attempted",false).put("diagnostic",JSONObject.NULL)
+                .put("discarded_observation_ids",discarded)
                 .put("ready",false).put("input_claims_created_during_readiness",0).put("model_or_input_replayed",false)
                 .put("original_deadlines_extended",false).put("grants_action_authority",false);
         try{
@@ -317,16 +323,42 @@ final class ProductSearchWorkflow {
                 }
                 need(current.choices.isEmpty()&&current.query.isEmpty()&&!current.independentVerified&&!current.queryVerified,
                         "INITIAL_HOME_CONTENT_NO_INPUT_ROLE");
+                if(!homeReadiness.getBoolean("diagnostic_attempted")){
+                    homeReadiness.put("diagnostic_attempted",true);
+                    JSONObject diagnostic=io.diagnosePendingHome(binding,current,end);
+                    need(diagnostic!=null,"INITIAL_HOME_DIAGNOSTIC_RECORD_REQUIRED");
+                    homeReadiness.put("diagnostic",diagnostic);
+                    requireDiagnosticContinuation(diagnostic);
+                    requireCurrent();need(io.now()<end,"INITIAL_HOME_CONTENT_DEADLINE");
+                }
                 discarded.put(current.id);current.close();current=null;
                 need(discarded.length()<MAX_HOME_PENDING_CAPTURES,"INITIAL_HOME_CONTENT_NOT_READY");
                 requireCurrent();need(io.now()<end,"INITIAL_HOME_CONTENT_DEADLINE");
-                io.pause(Math.min(1000,end-io.now()));requireCurrent();
-                need(io.now()<end,"INITIAL_HOME_CONTENT_DEADLINE");current=capture(end);
+                io.pause(Math.min(HOME_PAUSE_MS,end-io.now()));requireCurrent();
+                need(io.now()<end,"INITIAL_HOME_CONTENT_DEADLINE");
+                // Graph.read has a strict 1000 ms reserve. Do not begin a
+                // complete read when this original startup window cannot admit it.
+                need(end-io.now()>1000,"INITIAL_HOME_CONTENT_DEADLINE_CAPTURE_RESERVE");
+                current=capture(end);
             }
         }finally{
             if(!returned&&current!=null)current.close();
             homeReadiness.put("finished_elapsed_ms",io.now());
         }
+    }
+    /** Optional diagnostic bytes never grant an input. Uncertain custody/drain
+     * still stops; an explicitly unavailable image requires a fresh AX read. */
+    static void requireDiagnosticContinuation(JSONObject value)throws Exception{
+        need(value!=null&&"hepta.product-empty-home-diagnostic-reference.v2".equals(value.optString("schema"))
+                &&value.optBoolean("continuation_allowed")&&value.optBoolean("capture_callback_drained")
+                &&value.optBoolean("ownership_revalidated"),"INITIAL_HOME_DIAGNOSTIC_UNSAFE");
+        boolean complete=value.getBoolean("complete"),record=value.getBoolean("record_available");
+        String failure=value.isNull("availability_error")?null:value.getString("availability_error");
+        need(complete?record&&failure==null:("SCREENSHOT_UNAVAILABLE".equals(failure)
+                ||"ENCODING_UNAVAILABLE".equals(failure)||"STORAGE_UNAVAILABLE".equals(failure)
+                ||"DIAGNOSTIC_DEADLINE".equals(failure)),"INITIAL_HOME_DIAGNOSTIC_OUTCOME");
+        need(record?value.getInt("bytes")>0&&digest(value.getString("sha256")):
+                value.isNull("bytes")&&value.isNull("sha256"),"INITIAL_HOME_DIAGNOSTIC_RECORD");
     }
     private Frame reobserveHome(UnclaimedHomePreparationChanged changed)throws Exception{
         requireCurrent();

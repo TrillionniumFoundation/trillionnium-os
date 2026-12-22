@@ -58,6 +58,200 @@ final class GeneralAppVisualCapture {
                 .put("calendar_read_grant_id",calendarRead.id).put("calendar_read_grant",calendarRead.evidence());
     }
 
+    /** One diagnostic-only, uncropped image of the original empty owned home.
+     * It is not assigned to view.visual, never creates CurrentFrame and cannot
+     * become model input, a fresh AX target, an input permit or success proof. */
+    static JSONObject captureProductHomeDiagnostic(final GeneralAppObservation view,
+            final GeneralAppProductSearchTool.Grant grant,final long startupDeadline)throws Exception{
+        final GeneralAppSession.Run run=view.run;
+        final long started=SystemClock.elapsedRealtime();
+        final long deadline=Math.min(startupDeadline,started+ProductSearchWorkflow.HOME_DIAGNOSTIC_MS);
+        final String stem="product-home-diagnostic-"+grant.workflow.id;
+        final JSONObject audit=new JSONObject().put("schema","hepta.product-empty-home-diagnostic.v1")
+                .put("binding",grant.binding.evidence()).put("workflow_id",grant.workflow.id)
+                .put("source_observation_id",view.id).put("source_graph_sha256",view.graph.sha256)
+                .put("source_window_set_sha256",view.graph.window.set.sha256)
+                .put("display_id",view.graph.window.display).put("window_id",view.graph.window.id)
+                .put("task_id_android",view.graph.window.task)
+                .put("source_ax_started_elapsed_ms",view.started).put("source_ax_finished_elapsed_ms",view.completed)
+                .put("started_elapsed_ms",started).put("original_startup_deadline_elapsed_ms",startupDeadline)
+                .put("diagnostic_deadline_elapsed_ms",deadline).put("source_ax",JSONObject.NULL).put("image",JSONObject.NULL)
+                .put("window_set",view.graph.window.set.rows).put("window_before",new JSONObject(view.after.evidence()))
+                .put("window_after",JSONObject.NULL).put("display_state_before",JSONObject.NULL).put("display_state_after",JSONObject.NULL)
+                .put("activity_lifecycle_observed",false).put("activity_resumed",JSONObject.NULL)
+                .put("activity_lifecycle","unknown").put("window_focus_is_lifecycle_proof",false)
+                .put("ax_png_same_instant_or_graph_verified",false).put("image_sent_to_model",false)
+                .put("grants_input_authority",false).put("business_completion_verified",false).put("physical_input_count",0)
+                .put("complete",false).put("error_class",JSONObject.NULL).put("error",JSONObject.NULL);
+        final Pending pending=new Pending(Math.min(deadline,started+5000));
+        Bitmap bitmap=null;boolean registered=false;Exception fatal=null;
+        String unavailable=null;Geometry geometry=null;
+        final java.util.concurrent.atomic.AtomicReference<Exception> callbackSafetyFailure=new java.util.concurrent.atomic.AtomicReference<>();
+        try{
+            grant.requireUnclaimedHomeReadiness(view,startupDeadline);
+            if(view.evidence.optBoolean("image_captured")||started<view.completed||started-view.completed>=ProductSearchWorkflow.MAX_FRAME_AGE_MS
+                    )throw new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_SOURCE_OR_BUDGET");
+            if(deadline-started<=1000)throw new HomeDiagnosticUnavailable("DIAGNOSTIC_DEADLINE",null);
+            geometry=Geometry.read(run);final Geometry originalGeometry=geometry;
+            audit.put("display_state_before",productDiagnosticDisplayState(run,geometry));
+            final File sourcePath=new File(run.resource.directory,"observation-"+view.id+".json");
+            final MobiMindPrivateFiles.Read source=diagnosticRead(sourcePath,1024*1024);
+            final JSONObject original=new JSONObject(new String(source.bytes,StandardCharsets.UTF_8));
+            if(!view.id.equals(original.optString("observation_id"))||!run.task.equals(original.optString("task_id"))
+                    ||!view.graph.sha256.equals(original.optString("graph_sha256"))
+                    ||!view.graph.window.set.sha256.equals(original.optString("window_set_sha256"))
+                    ||!original.optBoolean("complete")||original.optBoolean("image_captured"))
+                throw new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_ORIGINAL_AX_CHANGED");
+            source.unchangedPath();
+            audit.put("source_ax",new JSONObject().put("name",sourcePath.getName()).put("bytes",source.bytes.length)
+                    .put("sha256",GeneralAppContract.sha(source.bytes)));
+            grant.requireHomeDiagnosticWindow(view);run.registerVisualCapture(pending);registered=true;
+            run.service.getMainExecutor().execute(new Runnable(){public void run(){
+                try{
+                    grant.requireHomeDiagnosticWindow(view);originalGeometry.requireSame(Geometry.read(run));
+                }catch(Exception failure){callbackSafetyFailure.set(failure);pending.submissionFailure(failure);return;}
+                if(!pending.begin(SystemClock.elapsedRealtime()))return;
+                try{
+                    run.service.takeScreenshot(originalGeometry.display,run.service.getMainExecutor(),new AccessibilityService.TakeScreenshotCallback(){
+                        public void onSuccess(AccessibilityService.ScreenshotResult result){pending.success(result,SystemClock.elapsedRealtime());}
+                        public void onFailure(int code){pending.failure(new HomeDiagnosticUnavailable("SCREENSHOT_UNAVAILABLE",
+                                new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_SCREENSHOT_"+code)));}
+                    });
+                }catch(Exception failure){pending.submissionFailure(new HomeDiagnosticUnavailable("SCREENSHOT_UNAVAILABLE",failure));}
+            }});
+            while(!pending.done.await(100,TimeUnit.MILLISECONDS)){
+                grant.requireCurrent();
+                if(SystemClock.elapsedRealtime()>=pending.deadline)
+                    throw new HomeDiagnosticUnavailable("DIAGNOSTIC_DEADLINE",null);
+            }
+            grant.requireCurrent();AccessibilityService.ScreenshotResult result;
+            try{result=pending.take(SystemClock.elapsedRealtime());}
+            catch(Exception failure){
+                if(callbackSafetyFailure.get()!=null)throw callbackSafetyFailure.get();
+                throw new HomeDiagnosticUnavailable("SCREENSHOT_UNAVAILABLE",failure);
+            }
+            long timestamp;HardwareBuffer delivered=result.getHardwareBuffer();
+            try{timestamp=result.getTimestamp();
+                try{bitmap=HeptaAccessibilityService.copyGeneralAppScreenshot(result);}
+                catch(Exception failure){throw new HomeDiagnosticUnavailable("ENCODING_UNAVAILABLE",failure);}
+            }
+            finally{
+                boolean released=false;
+                try{if(!delivered.isClosed())delivered.close();released=delivered.isClosed();}
+                finally{pending.transferComplete(released);}
+            }
+            if(!pending.drained()||bitmap.getWidth()!=geometry.width||bitmap.getHeight()!=geometry.height)
+                throw new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_BUFFER_OR_GEOMETRY");
+            geometry.requireSame(Geometry.read(run));grant.requireCurrent();
+            DiagnosticPng bytes=new DiagnosticPng();
+            try{
+                if(!bitmap.compress(Bitmap.CompressFormat.PNG,100,bytes))
+                    throw new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_ENCODING");
+            }catch(Exception failure){throw new HomeDiagnosticUnavailable("ENCODING_UNAVAILABLE",failure);}
+            if(SystemClock.elapsedRealtime()>=deadline)throw new HomeDiagnosticUnavailable("DIAGNOSTIC_DEADLINE",null);
+            byte[] png=bytes.toByteArray();String sha=GeneralAppContract.sha(png);
+            File path=new File(run.resource.directory,stem+".png");diagnosticWrite(path,png);
+            MobiMindPrivateFiles.Read actual=diagnosticRead(path,4*1024*1024);
+            if(actual.bytes.length!=png.length||!sha.equals(GeneralAppContract.sha(actual.bytes)))
+                throw new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_PNG_CHANGED");
+            actual.unchangedPath();
+            audit.put("image",new JSONObject().put("name",path.getName()).put("bytes",png.length).put("sha256",sha)
+                    .put("width",geometry.width).put("height",geometry.height).put("rotation",geometry.rotation)
+                    .put("display_id",geometry.display).put("capture_requested_elapsed_ms",pending.requested)
+                    .put("callback_elapsed_ms",pending.callback).put("persisted_elapsed_ms",SystemClock.elapsedRealtime())
+                    .put("system_screenshot_timestamp",timestamp).put("system_timestamp_used_as_elapsed_freshness",false)
+                    .put("capture_api","AccessibilityService.takeScreenshot(owned_display_id)")
+                    .put("full_display_image",true).put("cropped",false).put("resized",false));
+            grant.requireHomeDiagnosticWindow(view);
+            org.trillionnium.hepta.background.WindowOwnership current=run.resource.window(view.graph.window.id,view.graph.window.task,
+                    Math.min(deadline,SystemClock.elapsedRealtime()+4000));
+            current.requireMatches(run.resource.target(),run.resource.generation,geometry.display,
+                    view.graph.window.id,view.graph.window.task,SystemClock.elapsedRealtime());
+            if(!view.after.taskTokenId.equals(current.taskTokenId)||view.after.parentTaskId!=current.parentTaskId)
+                throw new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_OWNED_TASK_CHANGED");
+            grant.requireHomeDiagnosticWindow(view);geometry.requireSame(Geometry.read(run));source.unchangedPath();actual.unchangedPath();
+            audit.put("window_after",new JSONObject(current.evidence()))
+                    .put("display_state_after",productDiagnosticDisplayState(run,geometry));
+            grant.requireCurrent();
+            if(SystemClock.elapsedRealtime()>=deadline)throw new HomeDiagnosticUnavailable("DIAGNOSTIC_DEADLINE",null);
+            audit.put("complete",true);
+        }catch(Exception failure){
+            if(failure instanceof HomeDiagnosticUnavailable)unavailable=((HomeDiagnosticUnavailable)failure).code;
+            else fatal=failure;
+            diagnosticError(audit,failure);
+        }finally{
+            pending.retire();if(bitmap!=null)bitmap.recycle();
+            if(!pending.drained()){
+                fatal=new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_CALLBACK_DRAIN_UNKNOWN");
+                audit.put("complete",false);diagnosticError(audit,fatal);
+            }
+            audit.put("capture_registered",registered).put("capture_callback_drained",pending.drained());
+        }
+        boolean ownershipRevalidated=false;
+        if(fatal==null)try{
+            // On the original worker, even an unavailable diagnostic must leave
+            // custody intact. The next workflow read is a new complete AX capture.
+            grant.requireCurrent();grant.requireHomeDiagnosticWindow(view);
+            if(geometry!=null)geometry.requireSame(Geometry.read(run));
+            ownershipRevalidated=true;
+        }catch(Exception failure){fatal=failure;audit.put("complete",false);diagnosticError(audit,failure);}
+        audit.put("ownership_revalidated",ownershipRevalidated).put("continuation_allowed",fatal==null)
+                .put("availability_error",unavailable==null?JSONObject.NULL:unavailable)
+                .put("finished_elapsed_ms",SystemClock.elapsedRealtime());
+        File record=new File(run.resource.directory,stem+".json");String sha=null;int size=0;boolean recorded=false;
+        try{
+            byte[] raw=audit.toString().getBytes(StandardCharsets.UTF_8);diagnosticWrite(record,raw);
+            MobiMindPrivateFiles.Read saved=diagnosticRead(record,1024*1024);sha=GeneralAppContract.sha(raw);
+            if(saved.bytes.length!=raw.length||!sha.equals(GeneralAppContract.sha(saved.bytes)))
+                throw new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_RECORD_CHANGED");
+            saved.unchangedPath();size=raw.length;recorded=true;
+        }catch(HomeDiagnosticUnavailable failure){unavailable="STORAGE_UNAVAILABLE";audit.put("complete",false);}
+        if(fatal!=null)throw fatal;
+        return new JSONObject().put("schema","hepta.product-empty-home-diagnostic-reference.v2")
+                .put("name",record.getName()).put("record_available",recorded)
+                .put("bytes",recorded?size:JSONObject.NULL).put("sha256",recorded?sha:JSONObject.NULL)
+                .put("complete",recorded&&audit.getBoolean("complete")).put("continuation_allowed",true)
+                .put("availability_error",unavailable==null?JSONObject.NULL:unavailable)
+                .put("capture_callback_drained",true).put("ownership_revalidated",ownershipRevalidated);
+    }
+    private static final class HomeDiagnosticUnavailable extends Exception{
+        final String code;HomeDiagnosticUnavailable(String code,Throwable cause){super(code,cause);this.code=code;}
+    }
+    private static void diagnosticError(JSONObject audit,Exception failure)throws Exception{
+        String message=String.valueOf(failure.getMessage());
+        audit.put("error_class",failure.getClass().getName()).put("error",message.substring(0,Math.min(message.length(),256)));
+    }
+    /** Only storage capacity/device errors are optional. Path, ownership,
+     * changed bytes, duplicate files and unknown errors retain fail-closed behavior. */
+    private static boolean diagnosticStorageUnavailable(Exception failure){
+        if(!(failure instanceof android.system.ErrnoException))return false;
+        int n=((android.system.ErrnoException)failure).errno;
+        return n==android.system.OsConstants.ENOSPC||n==android.system.OsConstants.EDQUOT
+                ||n==android.system.OsConstants.EIO||n==android.system.OsConstants.EROFS;
+    }
+    private static void diagnosticWrite(File path,byte[] bytes)throws Exception{
+        try{MobiMindPrivateFiles.writeNew(path,bytes);}
+        catch(Exception failure){if(diagnosticStorageUnavailable(failure))throw new HomeDiagnosticUnavailable("STORAGE_UNAVAILABLE",failure);throw failure;}
+    }
+    private static MobiMindPrivateFiles.Read diagnosticRead(File path,int maximum)throws Exception{
+        try{return MobiMindPrivateFiles.read(path,maximum,true);}
+        catch(Exception failure){if(diagnosticStorageUnavailable(failure))throw new HomeDiagnosticUnavailable("STORAGE_UNAVAILABLE",failure);throw failure;}
+    }
+    private static int productDiagnosticDisplayState(GeneralAppSession.Run run,Geometry geometry)throws Exception{
+        DisplayManager manager=(DisplayManager)run.service.getSystemService(Context.DISPLAY_SERVICE);
+        Display actual=manager==null?null:manager.getDisplay(geometry.display);
+        if(actual==null||!actual.isValid()||actual.getDisplayId()!=geometry.display
+                ||!("hepta-bg-"+run.resource.generation).equals(actual.getName()))
+            throw new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_DISPLAY_CHANGED");
+        return actual.getState();
+    }
+    private static final class DiagnosticPng extends ByteArrayOutputStream {
+        @Override public synchronized void write(int value){bound(1);super.write(value);}
+        @Override public synchronized void write(byte[] value,int offset,int length){bound(length);super.write(value,offset,length);}
+        private void bound(int extra){if(extra<0||count>4*1024*1024-extra)
+            throw new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_PNG_BOUND");}
+    }
+
     static GeneralAppVisualCapture capture(final GeneralAppObservation view,final long deadline)throws Exception{
         return capture(view,deadline,null,null);
     }

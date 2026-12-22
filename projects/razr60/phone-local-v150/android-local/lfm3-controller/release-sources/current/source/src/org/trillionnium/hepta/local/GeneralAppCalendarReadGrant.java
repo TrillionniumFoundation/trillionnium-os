@@ -170,6 +170,12 @@ final class GeneralAppCalendarReadGrant {
                 &&openReceipt!=null&&dateReceipt==null&&!readBackIssued&&!selectedReading,
                 "DATE_HAS_NO_CLAIM_SEND_OR_RETURN");
     }
+    synchronized void requireUnclaimedDateRead()throws Exception {
+        requireOwnerThread();
+        need(phase==2&&activeChild==null&&dateReplan==null&&rejectedDateChild==null,"DATE_READING_HAS_NO_CHILD");
+        requireUnclaimedDateFacts(initialActions,run.actions,openAttempt,dateAttempt,openReturned,dateReturned,
+                openReceipt,dateReceipt,readBackIssued,selectedReading!=null);
+    }
     synchronized void requireUnclaimedDate(GeneralAppCalendarDateTool.Child child)throws Exception {
         requireChild(child,true);
         need(child.point,"DATE_POINT_CHILD_REQUIRED");
