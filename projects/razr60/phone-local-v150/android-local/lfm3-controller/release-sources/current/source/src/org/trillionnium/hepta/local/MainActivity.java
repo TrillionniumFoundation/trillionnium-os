@@ -106,6 +106,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private ExplicitReadOnlySession explicitReadOnly;
     private ExplicitAgentSession explicitAgent;
     private GeneralAppSession generalApp;
+    private GeneralAppNoteResultUi noteResults;
     private GeneralAppPreferences.Selection generalSelection;
     private CheckBox generalAppMode;
     private Button chooseGeneralApp,recoverGeneralApp,chooseGeneralBudget,showGeneralAppHistory;
@@ -150,6 +151,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private TextView startReadinessTitle,startReadinessMessage;
     private Button showStartReadiness;
     private TaskStartReadiness startReadiness;
+    private View generalReadinessTarget;
+    private boolean generalReadinessDiagnostics;
     private String lastShownProbeId;
     private QualificationScope.Launch scopeLaunch=QualificationScope.Launch.normal();
     private String scopeLaunchError;
@@ -249,14 +252,16 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             getSharedPreferences("general-app-ui-v1",MODE_PRIVATE).edit().putBoolean("enabled",enabled).apply();
             automaticInputChanged();if(startTask!=null)refresh(false);
         });
-        taskInput=new EditText(this);taskInput.setHint("你想让手机完成什么？");
+        taskInput=new EditText(this);taskInput.setHint(GeneralAppStartPresentation.TASK_HINT);
         String pendingAutomaticOwner=automaticStarts==null?null:automaticStarts.owner();
-        taskInput.setText(pendingAutomaticOwner==null?"记一下，明天下午3点看牙，带上检查资料。":pendingAutomaticOwner);
+        taskInput.setText(GeneralAppStartPresentation.initialOwner(pendingAutomaticOwner));
         // Keep the composer above status/history without changing its initialization or Start binding.
         page.addView(text("本次任务指令",14),page.indexOfChild(readinessCard));
         taskInput.setMinLines(3);page.addView(taskInput,page.indexOfChild(readinessCard));
         // Keep the owner recovery control reachable above long task status.
         page.addView(recoverGeneralApp,page.indexOfChild(readinessCard));
+        noteResults=new GeneralAppNoteResultUi(this,()->controlUiCurrent(),()->generalUiIdle(false,false));
+        page.addView(noteResults.view(),page.indexOfChild(modelInfo)+1);
         taskAuthorizationInfo=text("",12);
         taskInput.addTextChangedListener(new android.text.TextWatcher(){
             public void beforeTextChanged(CharSequence s,int start,int count,int after){}
@@ -414,7 +419,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         progress.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(150)));
         taskLog=text("",12);taskLog.setTypeface(Typeface.MONOSPACE);taskLog.setTextIsSelectable(true);progress.addView(taskLog);
         taskResult=text("",13);taskResult.setTextIsSelectable(true);taskResult.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);page.addView(taskResult);
-        Button showDiagnostics=button("高级诊断");page.addView(showDiagnostics,2);
+        Button showDiagnostics=button("高级诊断");page.addView(showDiagnostics);
         diagnostics=new LinearLayout(this);diagnostics.setOrientation(LinearLayout.VERTICAL);diagnostics.setVisibility(View.GONE);page.addView(diagnostics);
         showDiagnostics.setOnClickListener(v -> {
             diagnostics.setVisibility(diagnostics.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE);
@@ -846,6 +851,12 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     private boolean beginTask(String owner,String source,String nonceSha){
         if(recoveryOnlyMode||!controlUiCurrent())return false;
+        if(!GeneralAppStartPresentation.hasTask(owner)){
+            if(startReadinessTitle!=null)startReadinessTitle.setText("请输入本次任务");
+            if(startReadinessMessage!=null)startReadinessMessage.setText(GeneralAppStartPresentation.EMPTY_TASK);
+            if(taskState!=null)taskState.setText(GeneralAppStartPresentation.EMPTY_TASK);
+            return false;
+        }
         if(GuiOwlModelOnlySession.blocksWork(this)){refresh(false);taskState.setText("本地只读资格仍在运行或清理未确认；普通任务未开始。");return false;}
         if(generalMode())return beginGeneralTask(owner,source);
         try{
@@ -1090,8 +1101,46 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             return "上次模型设置记录："+settingsPresentation.replace("未启动任何推理","该次设置未启动推理");
         return settingsPresentation;
     }
+    /** Read already initialized Main-thread state; never reserve, recover or start anything. */
+    private GeneralAppStartPresentation.Issue generalIdlePresentation(boolean pending,String recoveryWait,boolean qualificationBusy){
+        GeneralAppStartPresentation.Idle value=new GeneralAppStartPresentation.Idle();
+        value.generalCancellation=generalApp.cancellationPending();value.generalCatalogueCleanup=generalApp.catalogueCleanupPending();
+        value.generalPending=pending;value.generalRecoveryWait=recoveryWait;value.generalRecoveryAvailable=recoverGeneralApp.isEnabled();
+        value.taskRunning=tasks.isRunning();value.automaticPreparing=automaticStartPending();
+        value.taskRecovering=tasks.isRecovering();value.taskBlocked=tasks.isBlocked();value.backgroundLease=tasks.hasBackgroundLease();
+        value.readonlyRunning=explicitReadOnly!=null&&explicitReadOnly.running();
+        value.readonlyPending=recoverExplicitApp!=null&&recoverExplicitApp.getVisibility()==View.VISIBLE;
+        value.readonlyRecoveryAvailable=recoverExplicitApp!=null&&recoverExplicitApp.isEnabled();
+        value.agentRunning=explicitAgent!=null&&explicitAgent.running();
+        value.agentPending=recoverExplicitAgent!=null&&recoverExplicitAgent.getVisibility()==View.VISIBLE;
+        value.agentRecoveryAvailable=recoverExplicitAgent!=null&&recoverExplicitAgent.isEnabled();
+        value.catalogueLoading=profileCatalogueLoading;value.permissionBusy=backgroundPermission.blocksOtherWork();
+        value.settingsBusy=modelSettings.isBusy();value.importBusy=modelImport.isBusy();
+        value.diagnosticBusy=qualificationBusy||mobi048Diagnostic.isBusy()||mobi048Diagnostic.isBlocked()
+                ||qwen4Diagnostic.isBusy()||qwen4Diagnostic.isBlocked()||visualDiagnostic.isBusy()||visualDiagnostic.isBlocked()
+                ||uiVenusDiagnostic.isBusy()||uiVenusDiagnostic.isBlocked();
+        value.modelBusy=engine.isBusy();
+        return GeneralAppStartPresentation.idle(value);
+    }
+    /** Select an existing visible control only; the owner still invokes its unchanged listener. */
+    private void generalIdleTarget(GeneralAppStartPresentation.Target target){
+        switch(target){
+            case GENERAL_RECOVERY:generalReadinessTarget=recoverGeneralApp;break;
+            case READONLY_RECOVERY:generalReadinessTarget=recoverExplicitApp;break;
+            case AGENT_RECOVERY:generalReadinessTarget=recoverExplicitAgent;break;
+            case BACKGROUND_RECOVERY:generalReadinessTarget=recoveryCard;break;
+            case STOP:generalReadinessTarget=stopTask;break;
+            case PERMISSION:generalReadinessTarget=backgroundPermissionState;break;
+            case MODEL_SETTINGS:generalReadinessTarget=localModelSettingsState;break;
+            case MODEL_IMPORT:generalReadinessTarget=localModelImportState;break;
+            case MODEL_STATUS:generalReadinessTarget=modelInfo;break;
+            case DIAGNOSTICS:generalReadinessTarget=diagnostics;generalReadinessDiagnostics=true;break;
+            default:generalReadinessTarget=null;
+        }
+    }
     private void refreshGeneralApp(boolean accessibilityReady,boolean configReady,boolean busy,LocalRuntimeConfig runtime){
         if(generalApp==null||generalAppMode==null)return;
+        generalReadinessTarget=null;generalReadinessDiagnostics=false;
         boolean selected=generalSelection!=null,automatic=generalAutomaticMode();
         GeneralAppBudget budget=null;try{budget=selectedGeneralBudget();}catch(IllegalArgumentException invalid){}
         if(generalStartAttempt!=null&&(!generalStartAttempt.current(this,engine.runtimeGeneration(),taskInput.getText().toString(),
@@ -1131,17 +1180,31 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             boolean modelReady=configReady&&cachedModelFilePresent&&GeneralAppSession.generalToolsConfiguration(runtime)
                     &&(!automatic||GeneralAppSession.generalAutomaticToolsConfiguration(runtime));
             boolean ready=accessibilityReady&&(automatic||selected)&&modelReady&&budget!=null&&!generalBudgetWriteFailed&&generalUiIdle(false,false);
-            startTask.setEnabled(ready&&!GuiOwlModelOnlySession.blocksWork(this));startReadiness=null;showStartReadiness.setVisibility(View.GONE);
-            // Presentation only: keep the original button/input admission conditions.
+            boolean qualificationBusy=GuiOwlModelOnlySession.blocksWork(this);
+            boolean hasTask=GeneralAppStartPresentation.hasTask(taskInput.getText().toString());
+            startTask.setEnabled(GeneralAppStartPresentation.enabled(ready&&!qualificationBusy,taskInput.getText().toString()));startReadiness=null;
+            // Keep the original admission, with an additional empty-task refusal.
             // A later explicit click takes a new sample; rejection never becomes a permanent lock.
-            startReadinessTitle.setText(GeneralAppStartAttempt.readinessTitle(generalApp.running(),ready,currentStartRefusal));
+            startReadinessTitle.setText(ready&&!qualificationBusy&&!hasTask?"请输入本次任务":
+                    GeneralAppStartAttempt.readinessTitle(generalApp.running(),ready&&!qualificationBusy&&hasTask,currentStartRefusal));
+            GeneralAppStartPresentation.Issue idleIssue=!ready||qualificationBusy?generalIdlePresentation(pending,recoveryWait,qualificationBusy):null;
             String message=generalApp.running()?generalApp.message():budget==null||generalBudgetWriteFailed?"请重新选择并保存本次任务时限。":!accessibilityReady?"请先启用 Hepta 无障碍服务。":!automatic&&!selected?
-                    "点击“选择本次通用任务应用”，明确选择工作资料中的一个应用。":!modelReady?
-                    (automatic?"按指令选择应用需要导入并选择支持的本机文本工具模型，或 LFM3-VL 的 tools 模式；视觉模式需明确应用名称。":"选择并导入本机文本工具模型，或明确选择本机视觉模型的 tools 模式。"):!ready?"请先结束其他任务或核验待清理的后台空间。":
+                    "点击“选择本次通用任务应用”，明确选择工作资料中的一个应用。":!configReady?"本地模型配置需要修正，请查看模型状态。":!cachedModelFilePresent?"当前模型文件尚未准备齐全，请选择或导入本地模型。":!modelReady?
+                    (automatic?"按指令选择应用需要导入并选择支持的本机文本工具模型，或 LFM3-VL 的 tools 模式；视觉模式需明确应用名称。":"选择并导入本机文本工具模型，或明确选择本机视觉模型的 tools 模式。"):idleIssue!=null?idleIssue.message:!hasTask?GeneralAppStartPresentation.EMPTY_TASK:
                     explicitVisual&&automatic?"请在指令开头明确应用名称，或手动选择应用；视觉模型会在该应用的后台空间读取页面并推理。任务时限："+budget.label()+"。":
                     boundText&&automatic?"请在指令开头明确应用名称，或手动选择应用；专家流式模型将在该应用的后台空间读取页面后推理。任务时限："+budget.label()+"。":
                     "输入普通指令并点击开始。任务时限："+budget.label()+"。";
-            startReadinessMessage.setText(generalFeedback==null?message:generalFeedback);
+            startReadinessMessage.setText(generalFeedback==null?message:generalFeedback
+                    +(!generalApp.running()&&idleIssue!=null&&!generalFeedback.equals(message)?"\n"+message:""));
+            if(!generalApp.running()){
+                if(budget==null||generalBudgetWriteFailed)generalReadinessTarget=chooseGeneralBudget;
+                else if(!accessibilityReady)generalReadinessTarget=accessibility;
+                else if(!automatic&&!selected)generalReadinessTarget=chooseGeneralApp;
+                else if(!modelReady)generalReadinessTarget=chooseLocalModel;
+                else if(idleIssue!=null)generalIdleTarget(idleIssue.target);
+                else if(!hasTask)generalReadinessTarget=taskInput;
+            }
+            showStartReadiness.setVisibility(generalReadinessTarget==null?View.GONE:View.VISIBLE);
             backgroundSummary.setText(automatic?(boundText||explicitVisual?"仅在指令明确指定应用的独立后台屏幕执行任务。":"本机模型选择工作资料应用后，仅在该应用的独立后台屏幕执行任务。"):"通用模式仅操作已选工作资料应用的独立后台屏幕；旧版应用范围设置不用于本次任务。");
             backgroundMode.setEnabled(false);automaticTargetMode.setEnabled(false);pickAutomaticTargets.setEnabled(false);pickAutomaticInstance.setEnabled(false);
             pickBackgroundApps.setEnabled(false);pickProfileTarget.setEnabled(false);initialBackgroundApp.setEnabled(false);
@@ -1150,7 +1213,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         }
         refreshGeneralConfirmation();
     }
-    @Override public void onGeneralAppChanged(){if(controlUiCurrent())refresh(false);}
+    @Override public void onGeneralAppChanged(){if(controlUiCurrent()){refresh(false);if(noteResults!=null)noteResults.changed(generalApp.lastTaskResult());}}
     boolean generalConfirmationUiCurrent(){
         boolean dialogFocused=generalConfirmationDialog!=null&&generalConfirmationDialog.isShowing()
                 &&generalConfirmationDialog.getWindow()!=null&&generalConfirmationDialog.getWindow().getDecorView().hasWindowFocus();
@@ -2113,17 +2176,26 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             new TaskStartReadiness.Diagnostic(uiVenusDiagnostic.isBlocked(),"UI-Venus",uiVenusDiagnostic.recoveryMessage(),
                     "查看 UI-Venus 诊断记录；原进程退出与清理未确认前不能开始新任务。",TaskStartReadiness.Target.UI_VENUS)};
         startReadiness=TaskStartReadiness.from(value);
-        startTask.setEnabled(startReadiness.canStart&&!GuiOwlModelOnlySession.blocksWork(this));
-        startReadinessTitle.setText(startReadiness.title());startReadinessMessage.setText(startReadiness.message());
-        showStartReadiness.setVisibility(startReadiness.target==TaskStartReadiness.Target.NONE?View.GONE:View.VISIBLE);
+        startTask.setEnabled(GeneralAppStartPresentation.enabled(startReadiness.canStart&&!GuiOwlModelOnlySession.blocksWork(this),taskInput.getText().toString()));
+        boolean emptyTask=startReadiness.canStart&&!GeneralAppStartPresentation.hasTask(taskInput.getText().toString());
+        startReadinessTitle.setText(emptyTask?"请输入本次任务":startReadiness.title());
+        startReadinessMessage.setText(emptyTask?GeneralAppStartPresentation.EMPTY_TASK:startReadiness.message());
+        showStartReadiness.setVisibility(emptyTask||startReadiness.target!=TaskStartReadiness.Target.NONE?View.VISIBLE:View.GONE);
         String automaticState=automaticStarts==null?null:automaticStarts.presentation();
         taskState.setText(startReadiness.footer(TaskDisplayText.forStatus(automaticState==null?tasks.state():automaticState),automaticStartFeedback));
     }
     /** Scroll/expand this Activity only. Never invoke the target button or a permission action. */
     private void revealStartReadiness(){
-        if(startReadiness==null||!controlUiCurrent())return;
+        if(!controlUiCurrent())return;
         View target;
-        switch(startReadiness.target){
+        if(generalMode()){
+            if(generalReadinessTarget==null)return;
+            if(generalReadinessDiagnostics)diagnostics.setVisibility(View.VISIBLE);
+            target=generalReadinessTarget;
+        }else{
+            if(startReadiness==null)return;
+            if(startReadiness.canStart&&!GeneralAppStartPresentation.hasTask(taskInput.getText().toString()))target=taskInput;
+            else switch(startReadiness.target){
             case ACCESSIBILITY:target=accessibility;break;
             case MODEL:target=chooseLocalModel;break;
             case BACKGROUND_MODE:target=backgroundMode;break;
@@ -2139,6 +2211,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             case UI_VENUS:diagnostics.setVisibility(View.VISIBLE);target=uiVenusProbeOutput;break;
             case DIAGNOSTICS:diagnostics.setVisibility(View.VISIBLE);target=diagnostics;break;
             default:return;
+            }
         }
         target.post(() -> {
             if(accessibilityUiStarted&&hasWindowFocus()&&!isFinishing()&&!isDestroyed())
@@ -2197,7 +2270,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     @Override protected void onResume(){super.onResume();
         if(recoveryOnlyMode){if(recoveryOnlyUi!=null)recoveryOnlyUi.refresh();return;}
-        if(!controlUiCurrent())return;if(tasks!=null){recheckBackgroundChoice();refresh();}}
+        if(!controlUiCurrent())return;if(tasks!=null){recheckBackgroundChoice();refresh();}
+        if(noteResults!=null)noteResults.resume(generalApp==null?null:generalApp.lastTaskResult());}
     @Override public void onWindowFocusChanged(boolean focused){
         super.onWindowFocusChanged(focused);
         if(recoveryOnlyMode){if(recoveryOnlyUi!=null)recoveryOnlyUi.refresh();return;}
@@ -2213,6 +2287,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         if(recoveryOnlyMode){if(recoveryOnlyUi!=null)recoveryOnlyUi.destroy();super.onDestroy();return;}
         automaticUiDetached();detachControlUi();super.onDestroy();}
     private void detachControlUi(){
+        if(noteResults!=null)noteResults.detach();
         if(liteRtQualification!=null)liteRtQualification.cancel();
         if(guiOwlModelOnly!=null)guiOwlModelOnly.ownerDetached(this);
         if(recoverGeneralApp!=null)recoverGeneralApp.removeCallbacks(generalRecoveryExpiryRefresh);

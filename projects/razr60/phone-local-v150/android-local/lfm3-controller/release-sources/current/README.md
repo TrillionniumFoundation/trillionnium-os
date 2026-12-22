@@ -1,48 +1,43 @@
-# Hepta 510 source
+# Hepta 511 source
 
-This directory is the single current Android source for Hepta 510,
-`0.510.0-local-bg-litert`. `source/` contains the published production source
-projection. `PUBLIC-SOURCE-MANIFEST.json` records the exact members and hashes.
+This directory contains the current Android source for Hepta 511,
+`0.511.0-local-bg-litert`. `PUBLIC-SOURCE-MANIFEST.json` records every published
+production source member and its hash. The application defaults to the local
+Qwen3.5 4B model on the NPU, context 8192 and 4 threads; existing runtime choices
+are preserved.
 
-The Android application accepts ordinary task text and uses its selected local
-model. The General loop can observe an owned work-profile window, propose an
-accessibility click or text edit, scroll, go back, wait and finish. Calculator,
-notes, flights and product search also have typed workflows with stronger
-completion evidence. A model's `done` output is not proof of an arbitrary
-application's business result.
+The General agent uses its selected local model to observe an owned background
+work-profile window and propose accessibility actions. Calculator, notes, flights
+and product search have typed workflows with explicit result checks. A model's
+completion message alone does not verify an application's business result.
 
-Background operation requires the application's actual device privileges,
-accessibility service, work-profile target, selected model assets and available
-memory. The virtual display and task guards remain in the production source.
-Leaving MainActivity does not itself cancel an accepted General task. This
-source statement does not establish survival after USB disconnection, OEM
-process management, or absence of foreground latency.
+## Changes in 511
 
-## Build and review
+An empty task field now explains the start requirements. A successful verified
+note can present its checked title, body and destination in a result card.
+Blank semantic confirmation targets are rejected before an action is claimed,
+and the model receives fresh observation feedback. The known Xiaomi home loading
+skeleton receives a bounded wait within the original workflow time budget.
 
-See [BUILD.md](BUILD.md) for the explicit-input unsigned build and
-[STATUS.json](STATUS.json) for the scope of the current publication.
-`build/verify_public_source.py` checks the complete public source projection.
-It does not load a model or operate a phone.
+The physical-screen fence handles an exact package-manager-resolved launcher
+alias when Android reports the alias for a root task and the actual activity for
+the owned leaf. Existing task, UID, generation and display checks remain active.
 
-Native libraries, compiler JARs, DEX files, APKs, model weights and signing
-material are not distributed in this tree. The pinned external input list is
-separate from the source manifest. Native regeneration is not implied by the
-Java/DEX build. The original private device fixtures and task records are not
-part of the public build or its metadata.
+## Build and acceptance
 
-Historical source checkpoints remain in Git history. They are not alternate
-current build roots. The pre-consolidation public snapshot is commit
-`8b7b27feb58a264a32b0b9a498e20cdfc6ade868`.
+See [BUILD.md](BUILD.md), [STATUS.json](STATUS.json) and the recorded public build
+result. The explicit-input build recompiles all published production Java,
+compares the complete application classes and DEX with the 511 owner build,
+and validates stored, aligned Android resources. The public APK has its own
+source identity and omits private qualification assets.
 
-## Verified508 increment
+Background operation requires the installed application's device privileges,
+accessibility service, isolated work-profile target, model assets and available
+memory. Phone task completion, USB-disconnected operation and OEM lifecycle
+behavior each need live acceptance evidence. This source publication records
+the build scope only.
 
-New installations default to Qwen3.5 4B on the NPU, with context8192 and4
-threads. Existing runtime choices are preserved. Literal search completion
-requires an accepted action and the current owned result page. Restored
-work-profile history entries are checked against the full current task tree
-without deleting them or granting cleanup authority.
-
-The public source verifier and explicit-input Java/DEX rebuild passed.
-Live task completion and unplugged/OEM lifecycle behavior require separate
-phone acceptance evidence.
+Compiler dependencies, native runtimes, model weights and signing material are
+separate pinned external inputs. Private device records, task data and captures
+are excluded. Historical source checkpoints remain in Git history rather than
+as alternate current build roots.

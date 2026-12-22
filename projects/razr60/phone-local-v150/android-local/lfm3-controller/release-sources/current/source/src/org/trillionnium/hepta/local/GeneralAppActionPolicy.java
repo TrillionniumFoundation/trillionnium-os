@@ -30,7 +30,7 @@ final class GeneralAppActionPolicy {
         }
         if(!"click".equals(action))return Verdict.DENY;
         if(s.matches("(?:取消|返回|关闭|稍后|不了|不同意|cancel|back|close|not now|navigate up)"))return Verdict.ALLOW;
-        if(details.matches(".*(?:支付|付款|下单|提交订单|确认订单|购买|结算|订购|预订|预约|提交|确认|确定|领取|转账|汇款|发送|发布|删除|清空|格式化|卸载|分享|上传|授权|同意|允许|登录|登陆|注册|订阅|绑定|解绑|退出账号|退出登录|payment|pay now|buy now|purchase|checkout|place order|submit order|transfer|send|publish|delete|remove|erase|format|uninstall|share|upload|grant|allow|agree|sign.?in|log.?in|sign.?up|subscribe|sign.?out|log.?out).*"))return Verdict.CONFIRM;
+        if(confirmationDetails(details))return Verdict.CONFIRM;
         if(s.matches("(?:确定|确认|提交|继续|完成|保存|confirm|submit|continue|done|save|ok)")){
             boolean localNote=noteWrite&&s.matches("(?:完成|保存|done|save)");
             return localNote?Verdict.ALLOW:Verdict.CONFIRM;
@@ -48,5 +48,20 @@ final class GeneralAppActionPolicy {
         if(observedEntityRow&&label!=null&&label.length()>=2&&label.length()<=160&&owner!=null&&owner.contains(label))return Verdict.ALLOW;
         return Verdict.CONFIRM;
     }
+    /** A refusal to dispatch, never an input permit. A resource name alone is
+     * not reviewable click meaning. Explicit consequential/consent resources
+     * and the existing note-mutation confirmation keep their original path. */
+    static boolean unlabelledUnknownClick(Verdict effective,String owner,String pkg,String action,
+            String label,String hint,String resource,boolean password,boolean observedEntityRow){
+        if(effective!=Verdict.CONFIRM||!"click".equals(action)||password
+                ||label==null||hint==null||resource==null
+                ||!normalize(label).isEmpty()||!normalize(hint).isEmpty())return false;
+        String details=normalize(label+" "+hint+" "+resource);
+        if(confirmationDetails(details)||confirmationDetails(details.replace('_',' ').replace('-',' ')))return false;
+        if("com.motorola.stylus".equals(pkg)&&(details.contains("com.motorola.stylus:id/fab")
+                ||details.contains("com.motorola.stylus:id/title")))return false;
+        return classify(owner,pkg,action,label,hint,resource,password,observedEntityRow)==Verdict.CONFIRM;
+    }
+    private static boolean confirmationDetails(String details){return details.matches(".*(?:支付|付款|下单|提交订单|确认订单|购买|结算|订购|预订|预约|提交|确认|确定|领取|转账|汇款|发送|发布|删除|清空|格式化|卸载|分享|上传|授权|同意|允许|登录|登陆|注册|订阅|绑定|解绑|退出账号|退出登录|payment|pay now|buy now|purchase|checkout|place order|submit order|transfer|send|publish|delete|remove|erase|format|uninstall|share|upload|grant|allow|agree|sign.?in|log.?in|sign.?up|subscribe|sign.?out|log.?out).*");}
     static String normalize(String text){return text==null?"":text.trim().replaceAll("\\s+"," ").toLowerCase(Locale.ROOT);}
 }
