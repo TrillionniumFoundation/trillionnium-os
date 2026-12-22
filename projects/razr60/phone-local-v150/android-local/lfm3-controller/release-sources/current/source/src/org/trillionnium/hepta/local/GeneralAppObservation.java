@@ -47,9 +47,10 @@ final class GeneralAppObservation implements AutoCloseable {
     final ObservedTargetLabels labels;
     final ObservedAppLabels apps;
     final Node back;final boolean systemBack;final GeneralAppNotes.View notes;
-    final boolean goalVerified;final JSONObject goalProof,calculatorResult,flightResult,readResult;final Map<String,Object> productResult;
+    final boolean goalVerified;final JSONObject goalProof,calculatorResult,flightResult,readResult,shoppingResult;final Map<String,Object> productResult;
     private final GeneralAppCtripAdDismiss.Match ctripAdDismiss;
     private final ProductSearchFields productHomeEntry;
+    private final GeneralAppShoppingTransaction.Page shoppingPage;
     private volatile boolean closed;
     private GeneralAppVisualCapture visual;
     // Local-tool image is never returned by modelFrame or added to the model prompt.
@@ -67,7 +68,8 @@ final class GeneralAppObservation implements AutoCloseable {
         flightFormNavigation=FlightFormNavigation.inspect(run.intent.owner,flightTarget.packageName,
                 flightTarget.profile.userId,flightTarget.versionCode,flightTarget.apkHashes.get("base"),graph.json(),graph.window.id);
         productHomeEntry=GeneralAppProductSearchTool.currentHomeFields(run,graph.json(),graph.window.id);
-        systemBack=!(notes.supported&&notes.home);
+        shoppingPage=run.shopping.page(graph.json(),graph.window.id);
+        systemBack=!(notes.supported&&notes.home)&&run.shopping.inputsAvailable();
         Map<String,String> projected=new TreeMap<>();Node backCandidate=null;int backCount=0;
         for(Node node:graph.nodes.values()){
             if(!node.visible||!node.enabled||node.password)continue;
@@ -89,7 +91,7 @@ final class GeneralAppObservation implements AutoCloseable {
             if(semantic.isEmpty())semantic=ObservedTargetLabels.fallbackSemantic(
                     node.editable,node.scrollable,node.resource,node.clazz);
             String label=ObservedTargetLabels.project(semantic);
-            GeneralAppActionPolicy.Verdict click=axPolicy(node,"click"),edit=policy(node,"type");
+            GeneralAppActionPolicy.Verdict click=axPolicy(node,"click"),edit=axPolicy(node,"type");
             if(!GeneralAppCalculatorResult.displayField(run.resource.target().packageName,node.resource)
                     &&node.clickable&&node.actions.contains(AccessibilityNodeInfo.ACTION_CLICK)&&offerClick(click,confirmationText)
                     &&flightFormNavigation.offersClick(node.id)){
@@ -97,7 +99,7 @@ final class GeneralAppObservation implements AutoCloseable {
             }
             if(!GeneralAppCalculatorResult.displayField(run.resource.target().packageName,node.resource)
                     &&node.editable&&node.actions.contains(AccessibilityNodeInfo.ACTION_SET_TEXT)&&edit==GeneralAppActionPolicy.Verdict.ALLOW)edits.put(node.id,node);
-            if(node.scrollable&&!directions.isEmpty()){scrollNodes.put(node.id,node);scrolls.put(node.id,ObservedScrollActions.observed(directions.keySet()));}
+            if(run.shopping.inputsAvailable()&&node.scrollable&&!directions.isEmpty()){scrollNodes.put(node.id,node);scrolls.put(node.id,ObservedScrollActions.observed(directions.keySet()));}
             if(clicks.containsKey(node.id)||edits.containsKey(node.id)||scrolls.containsKey(node.id))projected.put(node.id,label);
         }
         // Filter only after the original bounded menu is filled: no replacement
@@ -109,7 +111,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 if(!edits.containsKey(node.id)&&!scrolls.containsKey(node.id))projected.remove(node.id);
             }
         }
-        back=backCount==1?backCandidate:null;
+        back=run.shopping.inputsAvailable()&&backCount==1?backCandidate:null;
         labels=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,id,run.resource.target().packageName,projected);
         apps=ObservedAppLabels.create(ObservedAppLabels.SCHEMA,id,run.resource.target().packageName,Collections.<String,String>emptyMap());
         productResult=readOnlyProductResult();
@@ -130,8 +132,10 @@ final class GeneralAppObservation implements AutoCloseable {
         flightResult=run.flight.inspect(evidence,SystemClock.elapsedRealtime(),run.cancelled());
         readResult=run.readTask.inspect(evidence,SystemClock.elapsedRealtime(),run.cancelled());
         evidence.put("literal_read_result",readResult);
-        goalVerified=run.readTask.matched()?readResult.optBoolean("verified"):notes.verified()||Boolean.TRUE.equals(productResult.get("verified"))||calculatorResult.optBoolean("verified")||flightResult.optBoolean("verified");
-        goalProof=run.readTask.matched()?readResult:CtripFlightFields.PACKAGE.equals(run.resource.target().packageName)?flightResult:
+        shoppingResult=run.shopping.inspect(evidence,SystemClock.elapsedRealtime(),run.cancelled());
+        if(run.shopping.matched())evidence.put("shopping_transaction",shoppingResult);
+        goalVerified=run.shopping.matched()?shoppingResult.optBoolean("verified"):run.readTask.matched()?readResult.optBoolean("verified"):notes.verified()||Boolean.TRUE.equals(productResult.get("verified"))||calculatorResult.optBoolean("verified")||flightResult.optBoolean("verified");
+        goalProof=run.shopping.matched()?shoppingResult:run.readTask.matched()?readResult:CtripFlightFields.PACKAGE.equals(run.resource.target().packageName)?flightResult:
                 GeneralAppCalculatorResult.PACKAGE.equals(run.resource.target().packageName)?calculatorResult:
                 notes.supported&&run.notes.exactTask()?notes.result():Boolean.TRUE.equals(productResult.get("supported"))?new JSONObject(productResult):new JSONObject().put("schema","hepta.general-app-result-evidence.v1").put("verified",false)
                 .put("verification_scope","AX observations and action receipts; business completion requires task-specific evidence")
@@ -249,7 +253,8 @@ final class GeneralAppObservation implements AutoCloseable {
     private GeneralAppActionPolicy.Verdict axPolicy(Node node,String action){
         GeneralAppActionPolicy.Verdict ordinary=policy(node,action);
         if(ctripAdDismiss!=null)ordinary=ctripAdDismiss.policy(node.id,action,ordinary);
-        return productHomeEntry==null?ordinary:productHomeEntry.homePolicy(node.id,action,ordinary);
+        ordinary=productHomeEntry==null?ordinary:productHomeEntry.homePolicy(node.id,action,ordinary);
+        return run.shopping.policy(shoppingPage,action,node.id,node.semantic(graph.nodes),node.hint,node.resource,ordinary);
     }
     private GeneralAppActionPolicy.Verdict policy(Node node,String action){
         if(node.password)return GeneralAppActionPolicy.Verdict.DENY;
@@ -345,7 +350,7 @@ final class GeneralAppObservation implements AutoCloseable {
         // joins this protocol; the other Sico transport keeps its AX domain.
         LocalRuntimeConfig config=run.runtime.configuration();
         boolean sico=config.profile==ModelProfile.SICO_GUI_4B||config.profile==ModelProfile.SICO_GUI_2B;
-        DecisionGrammar result=visual!=null&&(!sico||GeneralSicoToolProtocol.supportsVisualCoordinates(config))?
+        DecisionGrammar result=!run.shopping.matched()&&visual!=null&&(!sico||GeneralSicoToolProtocol.supportsVisualCoordinates(config))?
                 ax.forGeneralVisual(visual.frame.imageSha256,visual.frame.width,visual.frame.height):ax;
         return compactVisualGrammar(config,result);
     }
@@ -367,7 +372,7 @@ final class GeneralAppObservation implements AutoCloseable {
             throw new IllegalArgumentException("GENERAL_APP_COMPLETION_PROOF_INVALID");
         Object schema=proof.opt("schema");
         if(GeneralAppCalculatorResult.SCHEMA.equals(schema)||GeneralAppFlightResult.SCHEMA.equals(schema)
-                ||GeneralAppProductResult.SCHEMA.equals(schema)||GeneralAppReadTaskResult.SCHEMA.equals(schema))
+                ||GeneralAppProductResult.SCHEMA.equals(schema)||GeneralAppReadTaskResult.SCHEMA.equals(schema)||GeneralAppShoppingTransaction.SCHEMA.equals(schema))
             return Boolean.TRUE.equals(proof.opt("supported"))&&Boolean.TRUE.equals(proof.opt("verified"));
         if("hepta.general-notes-saved-reopened-ax.v1".equals(schema))
             return !proof.has("supported")&&Boolean.TRUE.equals(proof.opt("verified"));
@@ -576,6 +581,7 @@ final class GeneralAppObservation implements AutoCloseable {
         if(CtripFlightFields.PACKAGE.equals(run.resource.target().packageName))
             prompt.put("flight_progress",GeneralAppFlightResult.prompt(flightResult));
         if(run.readTask.matched())prompt.put("literal_read_task",GeneralAppReadTaskResult.prompt(readResult));
+        if(run.shopping.matched())prompt.put("shopping_transaction",GeneralAppShoppingTransaction.prompt(shoppingResult));
         GeneralAppTextContract.putPromptLimits(prompt,run.runtime.configuration());
         if(Boolean.TRUE.equals(productResult.get("supported")))prompt.put("read_only_product_result",new JSONObject(GeneralAppProductResult.prompt(productResult)));
         appendCompletionGuidance(prompt,goalProof,grammar());
@@ -810,6 +816,12 @@ final class GeneralAppObservation implements AutoCloseable {
                 public long now(){return SystemClock.elapsedRealtime();}
                 public void requireCurrent(){run.requireCurrent();run.resource.requireReadActive();}
                 public GeneralAppObservation read()throws Exception{audit.timing.beginRead();return captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
+                public boolean contentPending(GeneralAppObservation value)throws Exception{
+                    if(!modelInput)return false;
+                    need(!value.closed&&value.run==run&&value.graph.run==run,"GENERAL_APP_MODEL_CONTENT_CUSTODY");
+                    boolean pending=modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id);
+                    if(pending)audit.loading(value);return pending;
+                }
                 public void rejected(StaleFrame failure,int count)throws Exception{audit.rejected(failure,count);}
                 public void pause(long millis)throws Exception{Thread.sleep(millis);}
             },deadline);
@@ -822,6 +834,7 @@ final class GeneralAppObservation implements AutoCloseable {
      * No action dispatch, model call, launch, lease extension or old handle is reused. */
     interface Readiness<T extends AutoCloseable>{
         long now();void requireCurrent()throws Exception;T read()throws Exception;
+        default boolean contentPending(T value)throws Exception{return false;}
         void rejected(StaleFrame failure,int count)throws Exception;void pause(long millis)throws Exception;
     }
     static <T extends AutoCloseable>T settleObservation(Readiness<T> reader,long originalDeadline)throws Exception{
@@ -829,20 +842,29 @@ final class GeneralAppObservation implements AutoCloseable {
         if(start<0||originalDeadline<=start||start>Long.MAX_VALUE-4000)
             throw new IllegalStateException("GENERAL_APP_OBSERVATION_SETTLE_BUDGET");
         final long settleDeadline=originalDeadline;
-        int rejected=0;long previous=start;StaleFrame latest=null;
+        int rejected=0;long previous=start;StaleFrame latest=null;boolean latestLoading=false;
         for(;;){
             reader.requireCurrent();
             long before=reader.now();
             if(before<previous)throw new IllegalStateException("GENERAL_APP_OBSERVATION_CLOCK_CHANGED");
-            if(before>=originalDeadline)throw new StaleFrame("GENERAL_APP_OBSERVATION_SETTLE_DEADLINE");
+            if(before>=originalDeadline){
+                if(latestLoading)throw new IllegalStateException("GENERAL_APP_MODEL_CONTENT_NOT_READY",latest);
+                throw new StaleFrame("GENERAL_APP_OBSERVATION_SETTLE_DEADLINE");
+            }
             if(latest!=null&&before>=settleDeadline)throw latest;
+            boolean loading=false;
             try{
                 T value=reader.read();boolean accepted=false;
                 try{
                     reader.requireCurrent();long after=reader.now();
                     if(after<before)throw new IllegalStateException("GENERAL_APP_OBSERVATION_CLOCK_CHANGED");
-                    if(after>=originalDeadline)throw new StaleFrame("GENERAL_APP_OBSERVATION_SETTLE_DEADLINE");
+                    if(after>=originalDeadline){
+                        if(latestLoading)throw new IllegalStateException("GENERAL_APP_MODEL_CONTENT_NOT_READY",latest);
+                        throw new StaleFrame("GENERAL_APP_OBSERVATION_SETTLE_DEADLINE");
+                    }
                     if(value==null)throw new IllegalStateException("GENERAL_APP_OBSERVATION_RESULT_UNKNOWN");
+                    loading=reader.contentPending(value);
+                    if(loading)throw new StaleFrame("GENERAL_APP_MODEL_LOADING_ONLY");
                     accepted=true;return value;
                 }finally{if(!accepted&&value!=null)value.close();}
             }
@@ -851,15 +873,97 @@ final class GeneralAppObservation implements AutoCloseable {
                 if(after<before)throw new IllegalStateException("GENERAL_APP_OBSERVATION_CLOCK_CHANGED");
                 reader.rejected(changed,++rejected);
                 long remaining=settleDeadline-after;
-                if(remaining<=0||rejected>=32)throw changed;
-                previous=after;latest=changed;
+                if(remaining<=0||rejected>=32){
+                    if(loading)throw new IllegalStateException("GENERAL_APP_MODEL_CONTENT_NOT_READY",changed);
+                    throw changed;
+                }
+                previous=after;latest=changed;latestLoading=loading;
                 reader.pause(Math.min(125,remaining));
             }
         }
     }
+    /**
+     * Complete graph content classifier only. It grants no action or identity.
+     * A loading label alone is insufficient: every row must belong to one complete
+     * structural tree, with no editor, list, button, choice or other page content.
+     */
+    static boolean modelLoadingOnly(JSONArray rows,int display,int window)throws Exception{
+        if(rows==null||rows.length()==0||rows.length()>MAX_NODES||display<=1||window<0)return false;
+        Map<String,JSONObject> paths=new TreeMap<>();Set<String> ids=new java.util.HashSet<>();
+        Set<String> indicators=new java.util.HashSet<>();boolean visibleIndicator=false,visibleProgress=false;
+        for(int i=0;i<rows.length();i++){
+            JSONObject row=rows.getJSONObject(i);
+            for(String field:new String[]{"id","path","parent","text","description","hint","resource","class"})
+                if(!(row.opt(field) instanceof String))return false;
+            for(String field:new String[]{"visible","enabled","clickable","editable","password","scrollable",
+                    "heading","collection","focused","selected","checkable","checked","showing_hint_text"})
+                if(!(row.opt(field) instanceof Boolean))return false;
+            if(!(row.opt("children") instanceof Integer)||!(row.opt("window") instanceof Integer))return false;
+            String id=row.getString("id"),path=row.getString("path"),clazz=row.getString("class");
+            if(!id.matches("n[1-9][0-9]*")||!path.matches("0(?:/[0-9]+)*")
+                    ||!ids.add(id)||paths.put(path,row)!=null||row.getInt("window")!=window
+                    ||row.getInt("children")<0||row.getInt("children")>MAX_NODES)return false;
+            if(!("android.view.View".equals(clazz)||"android.view.ViewGroup".equals(clazz)
+                    ||"android.widget.FrameLayout".equals(clazz)||"android.widget.LinearLayout".equals(clazz)
+                    ||"android.widget.RelativeLayout".equals(clazz)||"android.widget.TextView".equals(clazz)
+                    ||"android.widget.ProgressBar".equals(clazz)||"android.webkit.WebView".equals(clazz)))return false;
+            if(row.getBoolean("editable")||row.getBoolean("password")||row.getBoolean("scrollable")
+                    ||row.getBoolean("heading")||row.getBoolean("collection")||row.getBoolean("selected")
+                    ||row.getBoolean("checkable")||row.getBoolean("checked")||row.getBoolean("showing_hint_text"))return false;
+            boolean indicator="android.widget.ProgressBar".equals(clazz);
+            for(String field:new String[]{"text","description","hint"}){
+                String text=row.getString(field);
+                if(!text.trim().isEmpty()){if(!loadingLabel(text))return false;indicator=true;}
+            }
+            if(indicator){indicators.add(path);if(row.getBoolean("visible"))visibleIndicator=true;}
+            if("android.widget.ProgressBar".equals(clazz)&&row.getBoolean("visible"))visibleProgress=true;
+            Object boundsValue=row.opt("bounds"),actionsValue=row.opt("actions");
+            if(!(boundsValue instanceof JSONArray)||!(actionsValue instanceof JSONArray))return false;
+            JSONArray bounds=(JSONArray)boundsValue,actions=(JSONArray)actionsValue;
+            if(bounds.length()!=4||actions.length()>128)return false;
+            for(int n=0;n<4;n++)if(!(bounds.get(n) instanceof Integer))return false;
+            if(row.getBoolean("visible")&&(bounds.getInt(2)<=bounds.getInt(0)||bounds.getInt(3)<=bounds.getInt(1)))return false;
+            Set<Integer> seenActions=new java.util.HashSet<>();
+            for(int n=0;n<actions.length();n++){
+                if(!(actions.get(n) instanceof Integer))return false;
+                int action=actions.getInt(n);if(!seenActions.add(action))return false;
+                // Focus, selection, click and show-on-screen metadata only; no scroll,
+                // text setting, long click or custom semantic action can be held here.
+                if(action!=1&&action!=2&&action!=4&&action!=8&&action!=16&&action!=64
+                        &&action!=128&&action!=16908342
+                        &&!("android.widget.TextView".equals(clazz)&&(action==256||action==512||action==131072)))return false;
+            }
+        }
+        if(!visibleIndicator||!visibleProgress||!paths.containsKey("0"))return false;
+        for(Map.Entry<String,JSONObject> e:paths.entrySet()){
+            String path=e.getKey();JSONObject row=e.getValue();
+            if("0".equals(path)){if(!row.getString("parent").isEmpty())return false;}
+            else{
+                int slash=path.lastIndexOf('/');JSONObject parent=paths.get(path.substring(0,slash));
+                if(parent==null||!row.getString("parent").equals(parent.getString("id")))return false;
+                String index=path.substring(slash+1);
+                if(!index.matches("0|[1-9][0-9]*")||index.length()>4
+                        ||Integer.parseInt(index)>=parent.getInt("children"))return false;
+            }
+            for(int n=0;n<row.getInt("children");n++)if(!paths.containsKey(path+"/"+n))return false;
+            if(row.getBoolean("visible")&&row.getBoolean("clickable")){
+                boolean onlyIndicator=false;
+                for(String child:indicators)if(child.equals(path)||child.startsWith(path+"/")){onlyIndicator=true;break;}
+                if(!onlyIndicator)return false;
+            }
+        }
+        return true;
+    }
+    private static boolean loadingLabel(String text){
+        String value=text.trim().toLowerCase(java.util.Locale.ROOT).replaceFirst("[.。…]+$","").trim();
+        return value.equals("即将呈现")||value.equals("加载中")||value.equals("正在加载")
+                ||value.equals("请稍候")||value.equals("请稍等")||value.equals("loading")
+                ||value.equals("please wait")||value.equals("loading please wait");
+    }
+
     private static final class ObservationReadAudit{
         final GeneralAppSession.Run run;final JSONObject evidence;final CaptureReadTiming timing;
-        boolean recorded,ready;int rejected;
+        boolean recorded,ready;int rejected,loadingOnly;
         ObservationReadAudit(GeneralAppSession.Run run,long start,long deadline)throws Exception{
             this.run=run;timing=new CaptureReadTiming(start,deadline);evidence=new JSONObject().put("schema","hepta.general-app-observation-readiness.v1")
                     .put("started_elapsed_ms",start).put("original_capture_deadline_elapsed_ms",deadline)
@@ -874,7 +978,11 @@ final class GeneralAppObservation implements AutoCloseable {
             if(run.observationReadiness.length()<64)run.observationReadiness.put(evidence);
             else run.observationReadinessDropped++;
         }
+        void loading(GeneralAppObservation value)throws Exception{
+            evidence.put("last_loading_observation_id",value.id).put("last_loading_graph_sha256",value.graph.sha256);
+        }
         void rejected(StaleFrame failure,int count)throws Exception{
+            if("GENERAL_APP_MODEL_LOADING_ONLY".equals(failure.getMessage()))loadingOnly++;
             rejected=count;failed(failure);
         }
         void failed(Exception failure)throws Exception{
@@ -885,12 +993,12 @@ final class GeneralAppObservation implements AutoCloseable {
             if(recorded){
                 addTiming();
                 evidence.put("finished_elapsed_ms",SystemClock.elapsedRealtime())
-                        .put("stale_reads_discarded",rejected).put("ready",ready);
+                        .put("stale_reads_discarded",rejected-loadingOnly).put("loading_only_observations_discarded",loadingOnly).put("ready",ready);
             }else{
                 // Successful reads use the same bounded audit. Diagnostics must
                 // not turn a successful observation into a failure.
                 try{record();evidence.put("finished_elapsed_ms",SystemClock.elapsedRealtime())
-                        .put("stale_reads_discarded",rejected).put("ready",ready);addTiming();}
+                        .put("stale_reads_discarded",rejected-loadingOnly).put("loading_only_observations_discarded",loadingOnly).put("ready",ready);addTiming();}
                 catch(Throwable diagnosticUnavailable){}
             }
         }
@@ -1043,7 +1151,10 @@ final class GeneralAppObservation implements AutoCloseable {
         try{
             String id=GeneralAppAxTargetContinuity.currentTarget(expected.continuityEntries(),current.continuityEntries(),selected.id);
             Node live=current.nodes.get(id);need(live!=null&&live!=selected,"GENERAL_APP_AX_CURRENT_TARGET_CUSTODY");return live;
-        }catch(GeneralAppAxTargetContinuity.Changed changed){throw new StaleFrame(code+"_"+changed.getMessage());}
+        }catch(GeneralAppAxTargetContinuity.Changed changed){
+            throw new StaleFrame(code+"_"+changed.getMessage(),false,false,
+                    "GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED".equals(changed.getMessage()));
+        }
     }
 
     /** Validation only: the closed calendar Child retains the real original
@@ -1134,6 +1245,7 @@ final class GeneralAppObservation implements AutoCloseable {
     JSONObject dispatch(ActionDecision action,String modelRunId)throws Exception{
         need(!closed&&ActionDecision.generalSchema(action.actionSchema)&&id.equals(action.observationId)
                 &&run.resource.target().packageName.equals(action.packageName),"GENERAL_APP_DECISION_DOMAIN");
+        run.shopping.requireAction(action);
         if(GeneralAppSession.generalGuiOwlAxImageToolsConfiguration(run.runtime.configuration()))requireGuiOwlAxDecision(action);
         GeneralAppToolWorkflowOrigins.requireDispatch(this,action,modelRunId);
         if(action.calendarPoint()){
@@ -1181,8 +1293,9 @@ final class GeneralAppObservation implements AutoCloseable {
         final long originalActionPreparationStarted=SystemClock.elapsedRealtime();
         final long ordinaryActionDeadline=actionPreparationDeadline(originalActionPreparationStarted,started,
                 calendarNode==null?run.workDeadline():calendarNode.grant.deadline,run.resource.expires);
-        final long originalActionDeadline=calendarNode==null?ordinaryActionDeadline:
-                calendarNode.openingPreparationDeadline(ordinaryActionDeadline);
+        final long originalActionDeadline=calendarNode!=null?calendarNode.openingPreparationDeadline(ordinaryActionDeadline):
+                productHomeOpen?GeneralAppProductSearchTool.homePreparationDeadline(this,action,modelRunId,ordinaryActionDeadline):
+                ordinaryActionDeadline;
         try(GeneralAppObservation fresh=capture(run,false,true,originalActionDeadline,"GENERAL_APP_ACTION")){
             if(!graph.window.same(fresh.graph.window)||!after.taskTokenId.equals(fresh.after.taskTokenId)
                     ||after.parentTaskId!=fresh.after.parentTaskId||(!targetBound&&!graph.sha256.equals(fresh.graph.sha256))){
@@ -1191,7 +1304,14 @@ final class GeneralAppObservation implements AutoCloseable {
                 throw new StaleFrame("GENERAL_APP_FRAME_CHANGED_BEFORE_ACTION");
             }
             freshNeed(!targetBound||!fresh.notes.supported,"GENERAL_APP_ACTION_NOTES_DOMAIN_CHANGED");
-            Node continuous=targetBound?currentAxTarget(graph,fresh.graph,proposed,"GENERAL_APP_ACTION"):null;
+            Node continuous=null;
+            if(targetBound)try{continuous=currentAxTarget(graph,fresh.graph,proposed,"GENERAL_APP_ACTION");}
+            catch(StaleFrame changed){
+                if(productHomeOpen&&targetStateChangedStale(changed))
+                    throw GeneralAppProductSearchTool.homeChangedBeforeClaim(this,action,modelRunId,fresh,
+                            originalActionPreparationStarted,originalActionDeadline,changed);
+                throw changed;
+            }
             Node selected;int operation;Bundle args=null;
             if("back".equals(action.action)){
                 need(back!=null&&fresh.back!=null&&(targetBound?continuous==fresh.back:back.id.equals(fresh.back.id)),"GENERAL_APP_BACK_NOT_OBSERVED");selected=fresh.back;operation=AccessibilityNodeInfo.ACTION_CLICK;
@@ -1241,10 +1361,14 @@ final class GeneralAppObservation implements AutoCloseable {
                     .put("confirmation_nonce",approval==null?JSONObject.NULL:approval.nonce)
                     .put("text_utf8_bytes",action.text==null?0:action.text.getBytes(StandardCharsets.UTF_8).length)
                     .put("text_sha256",action.text==null?JSONObject.NULL:GeneralAppContract.sha(action.text.getBytes(StandardCharsets.UTF_8)));
+            final GeneralAppShoppingTransaction.Context shoppingInput=run.shopping.prepare(this.evidence,fresh.evidence,
+                    action,modelRunId,attempt,approval,SystemClock.elapsedRealtime(),originalActionDeadline);
+            if(shoppingInput!=null)receipt.put("shopping_preparation",shoppingInput.preparation);
             if(adDismiss)receipt.put("ctrip_ad_dismiss",fresh.ctripAdDismiss.evidence());
             if(calendarNode!=null)receipt.put("calendar_open_binding",calendarNode.openPreparation(fresh));
             GeneralAppToolWorkflowOrigins.stampClaim(receipt,this,action,modelRunId);
             MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".claim.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+            run.shopping.claimWritten(shoppingInput,receipt);
             boolean accepted=false;String failure=null;Exception dispatchFailure=null;GeneralAppSession.DispatchClaim claim=null;
             try(FinalInputRead finalRead=preparedAx==null?fresh.finalInputRead(originalActionDeadline,"GENERAL_APP_ACTION",receipt):fresh.finalInputRead(preparedAx,receipt)){
                 final Node target=preparedAx==null?finalInputNode(fresh.graph,finalRead.graph,selected,"GENERAL_APP_ACTION"):finalRead.boundNode;
@@ -1260,6 +1384,9 @@ final class GeneralAppObservation implements AutoCloseable {
                             finalRead.graph.window.set.rows,finalRead.graph.window.set.sha256,finalRead.graph.window.display,
                             finalRead.graph.window.id,finalRead.graph.window.task,target.id,SystemClock.elapsedRealtime()));
                 }catch(GeneralAppProductQuery.InputChanged changed){throw new StaleFrame(changed.getMessage());}
+                if(shoppingInput!=null)receipt.put("shopping_input_context",shoppingInput.finish(
+                        finalRead.graph.json(),finalRead.graph.sha256,finalRead.graph.window.set.rows,finalRead.graph.window.set.sha256,
+                        finalRead.graph.window.display,finalRead.graph.window.id,finalRead.graph.window.task,target.id,SystemClock.elapsedRealtime()));
                 if(productHomeOpen){
                     GeneralAppProductSearchTool.requireHomeChild(this,action,modelRunId);
                     ProductSearchFields finalHome=GeneralAppProductSearchTool.currentHomeFields(run,finalRead.graph.json(),finalRead.graph.window.id);
@@ -1278,16 +1405,23 @@ final class GeneralAppObservation implements AutoCloseable {
                             .put("original_preparation_deadline_elapsed_ms",originalActionDeadline)
                             .put("grants_action_authority",false).put("input_or_model_replayed",false));
                 }
-                if(approval!=null)need(approval.consume(run.task,run.resource.generation,run.resource.target().sha256,id,
-                        fresh.graph.sha256,fresh.graph.window.meta,modelRunId,action,SystemClock.elapsedRealtime()),"GENERAL_APP_CONFIRMATION_NOT_CURRENT");
+                if(approval!=null){
+                    final long confirmationConsumedAt=SystemClock.elapsedRealtime();
+                    need(approval.consume(run.task,run.resource.generation,run.resource.target().sha256,id,
+                            fresh.graph.sha256,fresh.graph.window.meta,modelRunId,action,confirmationConsumedAt),"GENERAL_APP_CONFIRMATION_NOT_CURRENT");
+                    if(shoppingInput!=null)shoppingInput.recordConsumed(approval,receipt.getJSONObject("shopping_input_context"),confirmationConsumedAt);
+                }
                 finalRead.requireReady();
                 claim=run.claimAction(attempt);need(claim!=null,"GENERAL_APP_ATTEMPT_STOPPED_OR_CONSUMED");
                 final int platformAction=operation;final Bundle platformArguments=args;
                 GeneralAppToolWorkflowOrigins.requireDispatch(this,action,modelRunId);
                 finalRead.requireReady();
-                accepted=claim.invoke(()->"type".equals(action.action)&&GeneralAppNotallyNotes.supports(run.resource.target())
+                accepted=claim.invoke(()->{
+                    run.shopping.entering(shoppingInput,approval,SystemClock.elapsedRealtime());
+                    return "type".equals(action.action)&&GeneralAppNotallyNotes.supports(run.resource.target())
                         ?dispatchNotallyTextCommit(fresh,finalRead,target,action,modelRunId,attempt,receipt,originalActionDeadline)
-                        :target.handle.performAction(platformAction,platformArguments));
+                        :target.handle.performAction(platformAction,platformArguments);
+                });
                 if(accepted)run.notes.accepted(fresh.notes,fresh.notes.meaning(selected.id),action.action,action.text);
                 run.actionReturned(action,accepted,graph.sha256);
             }catch(Exception refused){dispatchFailure=refused;failure=HeptaAccessibilityService.message(refused);receipt.put("error",failure);}
@@ -1295,6 +1429,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 receipt.put("accepted",claim.accepted==null?JSONObject.NULL:claim.accepted);}
             receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
             MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+            run.shopping.returned(shoppingInput,receipt);
             if(failure!=null){if(claim==null&&dispatchFailure instanceof StaleFrame)throw dispatchFailure;throw new IllegalStateException(failure);}need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");return receipt;
         }
         }finally{if(approval!=null){approval.retire();run.clearConfirmation(approval);}}
@@ -1842,17 +1977,24 @@ final class GeneralAppObservation implements AutoCloseable {
     }
 
     static final class StaleFrame extends java.io.IOException {
-        private final boolean initialRootRefresh,finalNodeRefresh;
+        private final boolean initialRootRefresh,finalNodeRefresh,targetStateChanged;
         StaleFrame(String message){this(message,false);}
         private StaleFrame(String message,boolean initialRootRefresh){this(message,initialRootRefresh,false);}
         private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh){
+            this(message,initialRootRefresh,finalNodeRefresh,false);
+        }
+        private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh,boolean targetStateChanged){
             super(message);this.initialRootRefresh=initialRootRefresh;this.finalNodeRefresh=finalNodeRefresh;
+            this.targetStateChanged=targetStateChanged;
         }
     }
     /** Only the actual failed root refresh marks a disposable startup sample.
      * Error strings, missing roots and general graph staleness do not set it. */
     static boolean initialRootRefreshStale(Throwable failure){
         return failure instanceof StaleFrame&&((StaleFrame)failure).initialRootRefresh;
+    }
+    static boolean targetStateChangedStale(Throwable failure){
+        return failure instanceof StaleFrame&&((StaleFrame)failure).targetStateChanged;
     }
     String windowBinding(){return graph.window.meta;}
     static boolean stale(Throwable failure){return failure instanceof StaleFrame;}

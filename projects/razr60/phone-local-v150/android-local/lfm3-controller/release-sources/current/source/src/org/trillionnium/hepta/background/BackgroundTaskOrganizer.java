@@ -616,8 +616,18 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
         if(!(profileTarget instanceof ExplicitProfileTarget))return false;
         if(current==null||!current.isAlias())return false;
         current.requireIdentity(profileTarget);
-        return current.realComponent().equals(top)
-                &&current.sameDeclared(ProfilePackages.activityFacts(info,current.forbiddenMask));
+        if(!current.realComponent().equals(top))return false;
+        ProfileTaskPolicy.Activity observed=ProfilePackages.activityFacts(info,current.forbiddenMask);
+        if(current.sameDeclared(observed))return true;
+        // ActivityRecord qualifies a runtime alias affinity with its full UID.
+        // Only that exact namespace is equivalent; all other declaration facts
+        // still pass the original complete comparison. Neither source is mutated.
+        if(current.affinity==null||observed.affinity==null
+                ||!ProfileTaskAffinity.normalize(current.uid,current.affinity).equals(observed.affinity))return false;
+        return current.sameDeclared(new ProfileTaskPolicy.Activity(observed.packageName,observed.component,
+                observed.uid,observed.launchMode,observed.documentMode,observed.flags,observed.forbiddenMask,
+                observed.enabled,observed.applicationEnabled,observed.exported,observed.targetActivity,
+                observed.permission,observed.sourceDir,current.affinity));
     }
     private static Object field(Object row,String name) throws Exception {return row.getClass().getField(name).get(row);}
     private static int integer(Object row,String name) throws Exception {Object value=field(row,name);if(!(value instanceof Integer))throw new IOException("OWNED_TASK_FIELD_NOT_INTEGER");return (Integer)value;}

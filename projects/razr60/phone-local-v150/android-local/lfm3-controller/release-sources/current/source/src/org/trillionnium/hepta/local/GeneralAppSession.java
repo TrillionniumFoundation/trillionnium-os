@@ -671,6 +671,7 @@ final class GeneralAppSession {
         final JSONArray stepEvidence=new JSONArray();
         final GeneralAppActionHistory actionHistory;
         final GeneralAppReadTaskResult.Progress readTask;
+        final GeneralAppShoppingTransaction.Progress shopping;
         final GeneralAppCalculatorResult.Progress calculator;
         final GeneralAppFlightResult.Progress flight;
         final GeneralAppProductQuery.Progress product;
@@ -690,6 +691,7 @@ final class GeneralAppSession {
             if(permissionStart!=null)GeneralAppPermissionPreparation.requireGoal(permissionStart.goal,intent.owner);
             actionHistory=new GeneralAppActionHistory(task,intent.ownerSha256,intent.budget.maxRounds);
             readTask=new GeneralAppReadTaskResult.Progress(task,intent.owner,intent.ownerSha256);
+            shopping=new GeneralAppShoppingTransaction.Progress(task,intent.owner,intent.ownerSha256);
             calculator=new GeneralAppCalculatorResult.Progress(task,intent.owner,intent.ownerSha256);
             flight=new GeneralAppFlightResult.Progress(task,intent.owner,intent.ownerSha256);
             product=new GeneralAppProductQuery.Progress(task,intent.owner,intent.ownerSha256);
@@ -838,10 +840,13 @@ final class GeneralAppSession {
         }
         GeneralAppConfirmation awaitConfirmation(GeneralAppObservation view,ActionDecision action,String modelRunId,String label)throws Exception{
             requireCurrent();if(confirmation!=null)throw new IllegalStateException("上一动作仍在等待确认");
+            String description=GeneralAppConfirmationContext.describe(intent.owner,selected.label(),action,label,view.id,
+                    view.graph.sha256,view.windowBinding(),view.graph.json().toString())
+                    +shopping.review(view.evidence,action,SystemClock.elapsedRealtime());
+            if(description.getBytes(StandardCharsets.UTF_8).length>GeneralAppConfirmationContext.MAX_REVIEW_UTF8)
+                throw new IllegalArgumentException("SHOPPING_CONFIRMATION_REVIEW_BOUND");
             GeneralAppConfirmation pending=new GeneralAppConfirmation(task,resource.generation,resource.target().sha256,view.id,
-                    view.graph.sha256,view.windowBinding(),modelRunId,action,
-                    GeneralAppConfirmationContext.describe(intent.owner,selected.label(),action,label,view.id,
-                            view.graph.sha256,view.windowBinding(),view.graph.json().toString()),
+                    view.graph.sha256,view.windowBinding(),modelRunId,action,description,
                     Math.min(workDeadline()-5000,SystemClock.elapsedRealtime()+90000));
             confirmation=pending;session.state(this,"等待你在 Hepta 中确认这个具体动作；当前后台页面保持原位。");
             try{
@@ -1018,6 +1023,8 @@ final class GeneralAppSession {
                 resource.start(permissionPreparation);requireCurrent();
                 readTask.bind(resource.target().packageName,resource.generation,authorization.sha256,
                         resource.target().sha256,resource.display,workDeadline());
+                shopping.bind(resource.target().packageName,resource.generation,authorization.sha256,
+                        resource.target().sha256,resource.target().profile.userId,resource.display,workDeadline());
                 calculator.bind(resource.target().packageName,resource.generation,authorization.sha256,
                         resource.target().sha256,resource.display,workDeadline());
                 // No synthetic phone clock: absolute-date queries use actual calendar provenance.
@@ -1125,9 +1132,10 @@ final class GeneralAppSession {
                         boolean calculatorUnverified=GeneralAppCalculatorResult.continueUnverifiedSuccess(action.action,action.status,view.calculatorResult);
                         boolean flightUnverified=GeneralAppFlightResult.continueUnverifiedSuccess(action.action,action.status,view.flightResult);
                         boolean readUnverified=GeneralAppReadTaskResult.continueUnverifiedSuccess(action.action,action.status,view.readResult);
-                        boolean completionUnverified=calculatorUnverified||flightUnverified||readUnverified;
+                        boolean shoppingUnverified=GeneralAppShoppingTransaction.continueUnverifiedSuccess(action.action,action.status,view.shoppingResult);
+                        boolean completionUnverified=calculatorUnverified||flightUnverified||readUnverified||shoppingUnverified;
                         if(completionUnverified)effect.put("completion_accepted",false).put("completion_feedback",
-                                (calculatorUnverified?view.calculatorResult:flightUnverified?view.flightResult:view.readResult).optString("reason"));
+                                (calculatorUnverified?view.calculatorResult:flightUnverified?view.flightResult:shoppingUnverified?view.shoppingResult:view.readResult).optString("reason"));
                         stepEvidence.put(new JSONObject().put("step",step+1).put("observation_id",view.id)
                                 .put("model_run_id",reply.modelRunId).put("grammar_sha256",grammar.sha256).put("effect",effect));
                         if("wait".equals(action.action))actionHistory.recordSynchronousWait(
@@ -1163,6 +1171,9 @@ final class GeneralAppSession {
                 }
                 requireCurrent();try(GeneralAppObservation finalView=GeneralAppObservation.capture(this)){observed=finalView.evidence;goal=finalView.goalVerified;independentProductSummary=GeneralAppProductResult.verifiedDisplaySummary(finalView.productResult);
                     if(finalView.readResult.optBoolean("verified"))independentProductSummary=finalView.readResult.getString("display_summary");
+                    if(finalView.shoppingResult.optBoolean("verified"))independentProductSummary=finalView.shoppingResult.getString("display_summary");
+                    if(shopping.matched()&&reportedComplete&&!goal)
+                        failure="订单结果尚未通过当前订单号、状态及完整要素的独立回读；不自动重新提交："+finalView.shoppingResult.optString("reason");
                     if(readTask.matched()&&reportedComplete&&!goal)
                         failure="模型报告完成，但本次原词目录/搜索结果尚未通过当前页面与已接受动作的独立核验："+finalView.readResult.optString("reason");
                     if(finalView.calculatorResult.optBoolean("verified"))independentProductSummary=finalView.calculatorResult.getString("display_summary");
@@ -1249,10 +1260,11 @@ final class GeneralAppSession {
                             .put("visual_capture_drained",visualCaptureDrained)
                             .put("physical_input_count",0).put("external_model_used",false)
                             .put("error",failure==null?JSONObject.NULL:failure);
+                        if(shopping.matched())terminal.put("shopping_transaction",shopping.terminal(goal));
                         resource.publishTaskTerminal(terminal,known);}
                 }catch(Exception unknown){known=false;failure=HeptaAccessibilityService.message(unknown);}
                 gate.retire();completionRetired=true;String terminal=toolWorkflowComplete&&goal&&known&&failure==null?
-                        (calculatorWorkflowReference!=null?"本机模型提出 calculate 工具调用；后台逐键输入原请求算式并独立读回最终算式和结果，后台空间和模型已退出。":productSearchWorkflowResult!=null?"本机模型提出 search_products 工具调用；后台已输入、读回并提交本次查询，核对当前搜索结果，后台空间和模型已退出。":"本机模型提出 write_note 工具调用；后台已保存、重新打开并逐字核验标题和正文，后台空间和模型已退出。"):readTask.matched()&&goal&&known&&failure==null?"本次原词目录/搜索已由当前页面与原已接受动作独立核验，后台空间和模型已退出。":reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
+                        (calculatorWorkflowReference!=null?"本机模型提出 calculate 工具调用；后台逐键输入原请求算式并独立读回最终算式和结果，后台空间和模型已退出。":productSearchWorkflowResult!=null?"本机模型提出 search_products 工具调用；后台已输入、读回并提交本次查询，核对当前搜索结果，后台空间和模型已退出。":"本机模型提出 write_note 工具调用；后台已保存、重新打开并逐字核验标题和正文，后台空间和模型已退出。"):shopping.matched()&&goal&&known&&failure==null?"已独立回读本次订单号、未付款状态及全部订单要素，后台空间和模型已退出；未执行支付。":readTask.matched()&&goal&&known&&failure==null?"本次原词目录/搜索已由当前页面与原已接受动作独立核验，后台空间和模型已退出。":reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
                         known?"本次任务已结束，后台空间和模型已退出。":resource==null?
                                 "本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。":
                                 "本次任务退出尚未确认，原始记录保留，请先点击停止核验模型，再使用通用任务清理。";

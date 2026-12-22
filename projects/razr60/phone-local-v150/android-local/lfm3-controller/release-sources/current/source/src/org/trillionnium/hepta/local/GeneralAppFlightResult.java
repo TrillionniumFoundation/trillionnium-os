@@ -59,8 +59,8 @@ final class GeneralAppFlightResult {
                 +"(?:(?<year>[0-9]{4})年(?<month>[0-9]{1,2})月(?<day>[0-9]{1,2})日|(?<iso>[0-9]{4}-[0-9]{2}-[0-9]{2}))"
                 +SPACE+"(?:从)?(?<from>[\\p{IsHan}]{2,12}?)到(?<to>[\\p{IsHan}]{2,12}?)(?:的)?单程(?:机票|航班)[，,]"+SPACE
                 +"(?:(?<options>(?:(?:1|一)(?:位|名)?成人)(?:[，,]"+SPACE+"经济舱)?|经济舱(?:[，,]"+SPACE+"(?:1|一)(?:位|名)?成人)?)[，,。.]"+SPACE+")?"
-                +"(?:查看|看一下)(?:航班(?:和|及|与)价格)[。.]"+SPACE
-                +"(?:不要(?:订票|预订)(?:或|和)付款|只查询[，,、]不(?:预订|订票)[，,、]不提交订单[，,、]不付款)[。.]?");
+                +"(?:查看|看一下|读取)(?:真实)?航班(?:和|及|与)(?:价格|票价)[。.]"+SPACE
+                +"(?:不要(?:订票|预订)(?:或|和)付款|只查询[，,、]不(?:预订|订票)[，,、]不提交订单[，,、]不(?:付款|支付))[。.]?");
         static Spec parse(String owner){
             if(owner==null||owner.length()>4096)return new Spec(null,null,null,0,"OWNER_NOT_SUPPORTED");
             Matcher m=OWNER.matcher(owner);boolean natural=false,shortQuery=false;

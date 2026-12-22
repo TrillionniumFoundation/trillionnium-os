@@ -141,7 +141,7 @@ final class ProductSearchWorkflow {
         private final ProductSearchWorkflow workflow;
         final String id=UUID.randomUUID().toString().replace("-","");
         final int ordinal;final Frame source;final String action,node,label,value,role;
-        private boolean entered,returned;
+        private boolean entered,returned,discarded;
         private Step(ProductSearchWorkflow owner,Frame source,String action,Choice choice,String value,String role){
             workflow=owner;ordinal=owner.accepted+1;this.source=source;this.action=action;
             node=choice.node;label=choice.label;this.value=value;this.role=role;
@@ -153,6 +153,32 @@ final class ProductSearchWorkflow {
         }
         void requireCurrent()throws Exception{workflow.requireStep(this);}
         synchronized void requireEntered()throws Exception{requireCurrent();need(entered&&!returned,"CHILD_NOT_IN_FLIGHT");}
+        long homePreparationDeadline(long proposed)throws Exception{
+            requireEntered();need("open_search".equals(role)&&"click".equals(action)&&source.phase==Phase.HOME,
+                    "HOME_PREPARATION_ROLE");
+            long limit=Math.min(proposed,workflow.deadline);
+            if(workflow.homeChange!=null)limit=Math.min(limit,workflow.homeChange.preparationDeadline);
+            need(workflow.io.now()<limit,"HOME_PREPARATION_DEADLINE");return limit;
+        }
+        UnclaimedHomePreparationChanged changedBeforeClaim(String rejectedId,String rejectedGraph,String rejectedWindowSet,
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
+                int actionClaims,int consumedAttempts)throws Exception{
+            requireEntered();
+            need(!workflow.initialBack&&ordinal==1&&workflow.accepted==0&&workflow.dispatched==1
+                    &&workflow.homeChange==null&&!discarded&&"click".equals(action)&&"open_search".equals(role)
+                    &&source.phase==Phase.HOME&&actionClaims==0&&consumedAttempts==0,
+                    "FIRST_HOME_WITHOUT_ANY_INPUT_CLAIM_REQUIRED");
+            need(id(rejectedId)&&!source.id.equals(rejectedId)&&!binding().requestObservation.equals(rejectedId)
+                    &&digest(rejectedGraph)&&!source.graphSha.equals(rejectedGraph)
+                    &&source.windowSetSha.equals(rejectedWindowSet)
+                    &&preparationStarted>=source.completed&&readStarted>=preparationStarted
+                    &&readCompleted>=readStarted&&failedAt>=readCompleted&&failedAt<=workflow.io.now()
+                    &&failedAt<preparationDeadline&&preparationDeadline<=workflow.deadline,
+                    "EXACT_PRECLAIM_PREPARATION_READ");
+            UnclaimedHomePreparationChanged changed=new UnclaimedHomePreparationChanged(this,rejectedId,rejectedGraph,
+                    rejectedWindowSet,readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt);
+            discarded=true;workflow.homeChange=changed;return changed;
+        }
         JSONObject evidence()throws Exception{
             return new JSONObject().put("schema",CHILD_SCHEMA).put("workflow_id",workflow.id).put("child_id",id)
                     .put("child_index",ordinal).put("actor_kind","tool_workflow").put("model_issued",false)
@@ -161,6 +187,33 @@ final class ProductSearchWorkflow {
                     .put("node_id",node==null?JSONObject.NULL:node).put("value_sha256",value==null?JSONObject.NULL:hash(value))
                     .put("original_workflow_deadline",workflow.deadline).put("replay_allowed",false)
                     .put("serialized_record_grants_authority",false);
+        }
+    }
+    /** In-process pre-claim witness. No serialized value can construct one. */
+    static final class UnclaimedHomePreparationChanged extends Exception {
+        final Step step;final String rejectedId,rejectedGraph,rejectedWindowSet;
+        final long readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt;
+        private boolean consumed;
+        private UnclaimedHomePreparationChanged(Step step,String rejectedId,String rejectedGraph,String rejectedWindowSet,
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt){
+            super("PRODUCT_SEARCH_WORKFLOW_HOME_PRECLAIM_READ_CHANGED");this.step=step;this.rejectedId=rejectedId;
+            this.rejectedGraph=rejectedGraph;this.rejectedWindowSet=rejectedWindowSet;this.readStarted=readStarted;
+            this.readCompleted=readCompleted;this.preparationStarted=preparationStarted;
+            this.preparationDeadline=preparationDeadline;this.failedAt=failedAt;
+        }
+        JSONObject evidence()throws Exception{
+            return new JSONObject().put("schema","hepta.product-home-preclaim-discard.v1")
+                    .put("binding",step.binding().evidence()).put("child",step.evidence()).put("source",step.source.evidence())
+                    .put("rejected_observation_id",rejectedId).put("rejected_graph_sha256",rejectedGraph)
+                    .put("window_set_sha256",rejectedWindowSet).put("rejected_started_elapsed_ms",readStarted)
+                    .put("rejected_finished_elapsed_ms",readCompleted).put("rejected_elapsed_ms",failedAt)
+                    .put("original_preparation_started_elapsed_ms",preparationStarted)
+                    .put("original_preparation_deadline_elapsed_ms",preparationDeadline)
+                    .put("reason","target_subtree_state_changed").put("action_claims",0).put("consumed_attempts",0)
+                    .put("general_attempt_id",JSONObject.NULL).put("dispatch_claim_issued",false)
+                    .put("platform_input_attempted",false).put("old_child_retired",true).put("input_replayed",false)
+                    .put("model_redecision",false).put("maximum_fresh_reobservations",1)
+                    .put("original_deadlines_extended",false).put("serialized_record_grants_authority",false);
         }
     }
     static final class Failure extends Exception {
@@ -173,7 +226,8 @@ final class ProductSearchWorkflow {
     private final Set<String> observations=new HashSet<>();
     private final JSONArray children=new JSONArray(),reads=new JSONArray();
     private boolean used,retired,initialBack;private Step active;private IO io;
-    private int dispatched,accepted,captures;private long lastObserved;
+    private int dispatched,accepted,captures,homeReobservations;private long lastObserved;
+    private UnclaimedHomePreparationChanged homeChange;
     ProductSearchWorkflow(Binding binding,Plan plan,long now){
         need(binding!=null&&plan!=null&&now>=0&&now<binding.workDeadline&&now<=Long.MAX_VALUE-MAX_WORKFLOW_MS,"WORKFLOW_BUDGET");
         plan.requireOwner(binding.owner);this.binding=binding;this.plan=plan;began=now;lastObserved=now;
@@ -199,7 +253,14 @@ final class ProductSearchWorkflow {
                 }
                 enteredHome=initial.phase==Phase.HOME;
                 need(enteredHome||initial.phase==Phase.EDITOR,"INITIAL_HOME_OR_EDITOR_REQUIRED");
-                if(enteredHome)dispatch(initial,"click",initial.one(Role.OPEN_SEARCH),null,"open_search");
+                if(enteredHome){
+                    try{dispatch(initial,"click",initial.one(Role.OPEN_SEARCH),null,"open_search");}
+                    catch(UnclaimedHomePreparationChanged changed){
+                        Frame prior=initial;initial=null;prior.close();
+                        initial=reobserveHome(changed);
+                        dispatch(initial,"click",initial.one(Role.OPEN_SEARCH),null,"open_search");
+                    }
+                }
                 else dispatch(initial,"type",initial.one(Role.QUERY_FIELD),plan.query,"query_field");
             }finally{if(initial!=null)initial.close();}
             if(enteredHome)try(Frame editor=await(Phase.EDITOR,false)){
@@ -228,6 +289,24 @@ final class ProductSearchWorkflow {
             throw new Failure("PRODUCT_SEARCH_WORKFLOW_STOPPED_"+code(failure),failure,result);
         }finally{retired=true;active=null;io=null;}
     }
+    private Frame reobserveHome(UnclaimedHomePreparationChanged changed)throws Exception{
+        requireCurrent();
+        need(changed!=null&&homeChange==changed&&!changed.consumed&&active==changed.step
+                &&active.discarded&&accepted==0&&dispatched==1&&!initialBack&&homeReobservations==0
+                &&io.now()>=changed.failedAt&&io.now()<changed.preparationDeadline,
+                "ONE_ORIGINAL_UNCLAIMED_HOME_REOBSERVATION");
+        changed.consumed=true;active=null;homeReobservations=1;
+        lastObserved=Math.max(lastObserved,changed.failedAt);
+        Frame fresh=capture(changed.preparationDeadline);boolean returned=false;
+        try{
+            need(io.now()<changed.preparationDeadline&&fresh.phase==Phase.HOME
+                    &&fresh.windowId==changed.step.source.windowId&&fresh.androidTaskId==changed.step.source.androidTaskId
+                    &&fresh.windowSetSha.equals(changed.rejectedWindowSet)&&!fresh.id.equals(changed.rejectedId)
+                    &&fresh.started>=changed.failedAt&&fresh.completed<changed.preparationDeadline,
+                    "FRESH_SAME_OWNED_HOME_WITHIN_ORIGINAL_PREPARATION");
+            fresh.one(Role.OPEN_SEARCH);returned=true;return fresh;
+        }finally{if(!returned)fresh.close();}
+    }
     private Frame capture()throws Exception{return capture(deadline);}
     private Frame capture(long originalReadDeadline)throws Exception{
         requireCurrent();need(originalReadDeadline<=deadline&&io.now()<originalReadDeadline,"ORIGINAL_READ_DEADLINE");
@@ -252,7 +331,7 @@ final class ProductSearchWorkflow {
     }
     private void dispatch(Frame source,String action,Choice choice,String value,String role)throws Exception{
         int maximum=INPUTS+(initialBack?1:0);
-        need(accepted<maximum&&maximum<=binding.maximumInputs&&dispatched==accepted,"NO_REPLAY_OR_EXTRA_INPUT");
+        need(accepted<maximum&&maximum<=binding.maximumInputs&&dispatched==accepted+(homeChange==null?0:1),"NO_REPLAY_OR_EXTRA_INPUT");
         if("back".equals(action))need(initialBack&&accepted==0&&dispatched==0
                 &&source.phase==Phase.UNAVAILABLE&&choice.role==Role.INITIAL_SCOPED_BACK
                 &&choice.node==null&&choice.label==null&&value==null&&"initial_scoped_back".equals(role),"INITIAL_BACK_ONLY");
@@ -278,7 +357,7 @@ final class ProductSearchWorkflow {
         lastObserved=frame.completed;
     }
     private void requireStep(Step step)throws Exception{
-        requireCurrent();need(step!=null&&step.workflow==this&&active==step&&!step.returned
+        requireCurrent();need(step!=null&&step.workflow==this&&active==step&&!step.returned&&!step.discarded
                 &&step.ordinal==accepted+1&&step.ordinal<=INPUTS+(initialBack?1:0)
                 &&step.ordinal<=binding.maximumInputs&&step.source.binding==binding
                 &&io.now()>=step.source.completed&&io.now()-step.source.completed<=90000,"CHILD_RETIRED_OR_REPLAYED");
@@ -319,7 +398,7 @@ final class ProductSearchWorkflow {
         // (including final-input-read continuity) before Progress.accepted.
     }
     private JSONObject result(boolean verified,String failure)throws Exception{
-        return new JSONObject().put("schema",SCHEMA).put("workflow_id",id).put("binding",binding.evidence()).put("plan",plan.evidence())
+        JSONObject value=new JSONObject().put("schema",SCHEMA).put("workflow_id",id).put("binding",binding.evidence()).put("plan",plan.evidence())
                 .put("actor_kind","tool_workflow").put("model_decisions",1).put("child_dispatch_calls",dispatched)
                 .put("accepted_child_inputs",accepted).put("maximum_inputs",INPUTS+(initialBack?1:0)).put("maximum_captures",MAX_CAPTURES)
                 .put("initial_scoped_back_selected",initialBack).put("maximum_initial_scoped_back_inputs",MAX_INITIAL_BACK_INPUTS)
@@ -328,6 +407,9 @@ final class ProductSearchWorkflow {
                 .put("cleanup_known",false).put("cleanup_claimed",false).put("physical_input_count",0).put("external_model_used",false)
                 .put("began_elapsed_ms",began).put("deadline_elapsed_ms",deadline).put("effects_may_have_occurred",dispatched>0)
                 .put("automatic_retry",false).put("failure_code",nil(failure)).put("terminal_record_grants_authority",false);
+        if(homeChange!=null)value.put("preclaim_home_discard",homeChange.evidence())
+                .put("preclaim_home_reobservations",homeReobservations);
+        return value;
     }
     private static final class FlatStrings {
         private final String raw;private int pos;
