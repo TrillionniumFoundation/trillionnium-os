@@ -5568,8 +5568,8 @@
     "sha256": "d7a4435b9662c83dc9caa14b2d6c2640c9f3a196a7212d57c0c80df82e56c679"
   },
   "org/trillionnium/hepta/local/MainActivity.class": {
-    "bytes": 159217,
-    "sha256": "be1e9db1097798591c4ead10f33789cfaf964c8c311c2b07c13d796cb94172ba"
+    "bytes": 159252,
+    "sha256": "66ba3927e3df535c16a368026d43fd375d16a6bb579a58be75d0d7ba941bf402"
   },
   "org/trillionnium/hepta/local/MemoryAvailability.class": {
     "bytes": 4658,

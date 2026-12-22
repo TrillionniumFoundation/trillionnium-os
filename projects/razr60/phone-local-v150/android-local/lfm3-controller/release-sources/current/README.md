@@ -1,7 +1,7 @@
-# Hepta 515 source
+# Hepta 516 source
 
-This directory contains the current Android source for Hepta 515,
-0.515.0-local-bg-litert. PUBLIC-SOURCE-MANIFEST.json records every published
+This directory contains the current Android source for Hepta 516,
+0.516.0-local-bg-litert. PUBLIC-SOURCE-MANIFEST.json records every published
 production source member and its hash. The default local model remains Qwen3.5
 4B on the NPU, context 8192 and four threads. Existing runtime choices are
 preserved.
@@ -48,3 +48,7 @@ require their own live acceptance evidence.
 Private task records, captures, credentials and device identifiers are excluded.
 Historical source checkpoints remain in Git history rather than alternate
 current source roots.
+
+The first application-selector entry now describes the existing named-App
+requirement for bound-text runtimes. This changes its label only; the click
+handler, task admission and local-model routing are unchanged.

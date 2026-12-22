@@ -1005,7 +1005,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 LocalRuntimeConfig pickerRuntime=null;
                 try{pickerRuntime=engine.configuration();}
                 catch(IllegalStateException unavailable){/* Picker text only; readiness and Start still reject invalid configuration. */}
-                String[] labels=new String[candidates.size()+1];labels[0]=GeneralAppSession.generalExplicitVisualToolsConfiguration(pickerRuntime)
+                String[] labels=new String[candidates.size()+1];labels[0]=GeneralAppSession.generalBoundTextToolsConfiguration(pickerRuntime)||GeneralAppSession.generalExplicitVisualToolsConfiguration(pickerRuntime)
                         ?"按指令开头的应用名称选择（需唯一匹配）":"由本机模型根据指令自动选择";
                 for(int n=0;n<candidates.size();n++)labels[n+1]=candidates.get(n).label();
                 new AlertDialog.Builder(this).setTitle("选择工作资料应用的方式")
