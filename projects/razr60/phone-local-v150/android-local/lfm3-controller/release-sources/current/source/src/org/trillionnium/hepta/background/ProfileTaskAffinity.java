@@ -70,6 +70,18 @@ final class ProfileTaskAffinity {
         return current!=null&&current.alias&&current.target.same(target)
                 &&target.component.equals(taskInfo)&&current.realComponent.equals(record);
     }
+    /** Global RootTaskInfo may retain the launch alias as topActivity while
+     * organizer TaskInfo reports its real Activity. Permit only that exact
+     * directional pair from this snapshot's current PM alias binding. The
+     * caller still verifies the root/leaf identity, UID, display and original
+     * alias task components; neither serialized target data nor package-name
+     * equality alone establishes this correspondence. */
+    static boolean globalTopActivity(ProfileTaskAffinity current,ProfileInstallation target,
+            String globalTop,String taskInfoTop){
+        if(java.util.Objects.equals(globalTop,taskInfoTop))return true;
+        return current!=null&&current.alias&&current.target.same(target)
+                &&target.component.equals(globalTop)&&current.realComponent.equals(taskInfoTop);
+    }
     boolean originalTask(ProfileInstallation expected,BackgroundOwnedSingleTask.Task task){
         need(target.same(expected),"PROFILE_AFFINITY_INSTALLATION_CHANGED");
         return !alias||task!=null&&target.component.equals(task.intentComponent)

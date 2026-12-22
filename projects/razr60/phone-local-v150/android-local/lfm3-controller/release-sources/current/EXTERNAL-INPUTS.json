@@ -44,13 +44,13 @@
     "opencv-dex-derived-host-only.jar"
   ],
   "expected_application_dex": {
-    "bytes": 6975644,
-    "sha256": "30f1c7a99193552d6e231479f568b884c42430b5258ad6b7444142b89124e097"
+    "bytes": 7042540,
+    "sha256": "6c1927a87bfd7641315ccca10564622617c9646c61d54ecec2319cea4d75741b"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
-      "bytes": 8896,
-      "sha256": "a977137a3f8b3eb7574c803bc39cf7feccc798265f0c180cece09aab5498e2d1"
+      "bytes": 8732,
+      "sha256": "39429d546fb467d1f695748fe52535849dc5b871e0ac66f2a7190df5f5323673"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -210,6 +210,10 @@
       "bytes": 263520,
       "sha256": "752988467859a1a000a43b66e90bcc9316e905ae476d628fb288517c1a41a434"
     },
+    "lib/arm64-v8a/libhepta_mobi0510_runner.so": {
+      "bytes": 1520472,
+      "sha256": "1aad782553fb57bc44cc3616e19c07a9eaac62feb6aac957a1cfa62842a11745"
+    },
     "lib/arm64-v8a/libhepta_mobi054_runner.so": {
       "bytes": 1388256,
       "sha256": "0a45a728d3cf2af597b919f94bff6475c24b376b5b36ed817f784117672ccd39"
@@ -318,6 +322,46 @@
       "bytes": 961440,
       "sha256": "33bf262606a7f9d3366c07a18bbea1c2520d358b9d49605728076768e7d95122"
     },
+    "lib/arm64-v8a/libm51.so": {
+      "bytes": 1233712,
+      "sha256": "41083864aea8badbb57ddacdba106db4b18fc8d3e3a7dc6863552d9376bcef33"
+    },
+    "lib/arm64-v8a/libm510-base.so": {
+      "bytes": 1158664,
+      "sha256": "d3d145f72faef58e5328b6b04915f4425c85e8d886c64027ea3e686cbc6dfd8f"
+    },
+    "lib/arm64-v8a/libm510-cpu.so": {
+      "bytes": 1450720,
+      "sha256": "5fb06c41acbcdd3f9136f41ba0b782914d7c85ddcfbfc5dadb655282a80cf6bb"
+    },
+    "lib/arm64-v8a/libm510-hexagon.so": {
+      "bytes": 1485688,
+      "sha256": "d8b72d0d4042e688890310c6fddb47e4d6e84cc1c62da450f4394abc12ac2521"
+    },
+    "lib/arm64-v8a/libm510-htp-v79.so": {
+      "bytes": 1436328,
+      "sha256": "b6be5de43c38e3c8f5205b3187afb375655c90dcad5971e923e6357a5c3323ad"
+    },
+    "lib/arm64-v8a/libm510.so": {
+      "bytes": 58328,
+      "sha256": "b770c7a78da165a55902eef16d90450d14928cd5e1bdd1def55ab151d746b011"
+    },
+    "lib/arm64-v8a/libm510a-common.so": {
+      "bytes": 3909904,
+      "sha256": "f84c66862dda018022b4336e56f477e1f360a00de9fa436f978c09235773786b"
+    },
+    "lib/arm64-v8a/libm510a.so": {
+      "bytes": 4976656,
+      "sha256": "41f07b9b0d7096397b0de12f2e3231e214f3a6979d194f5300e216869966b1d8"
+    },
+    "lib/arm64-v8a/libm51o.so": {
+      "bytes": 1168928,
+      "sha256": "f734b1646190b2c7d357ccb675ff51854081df6084e408c74ae38aa86b0cba9f"
+    },
+    "lib/arm64-v8a/libm51t.so": {
+      "bytes": 972536,
+      "sha256": "48acc45eaaab354c401902780fe8661c00f3d812f059810756720d407879fbb6"
+    },
     "lib/arm64-v8a/libm54.so": {
       "bytes": 1233712,
       "sha256": "ed3c509c0d8f26a5c5ecd0e1037a408cad9be357a351c480a95f26b967b2ab13"
@@ -343,7 +387,7 @@
       "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
     }
   },
-  "schema": "hepta.public513.external-inputs.v1",
+  "schema": "hepta.public515.external-inputs.v1",
   "tools": {
     "aapt2": {
       "bytes": 6076216,
@@ -366,5 +410,5 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 513
+  "version_code": 515
 }

@@ -1,7 +1,7 @@
-# Build the public 513 source
+# Build the public 515 source
 
 The public entry point compiles every Java file in the public source manifest,
-compares every produced class with the final 513 application class inventory,
+compares every produced class with the final 515 application class inventory,
 runs D8, builds the manifest and resources, and packages an unsigned diagnostic
 APK from the explicitly pinned runtime inputs. It does not sign or install.
 
@@ -16,7 +16,7 @@ python3 -B build/verify_public_source.py
 python3 -B build/build_public.py \
   --config /absolute/path/to/build-config.json \
   --runtime-root /absolute/path/to/authorized-runtime \
-  --out /absolute/path/to/new-public513-build
+  --out /absolute/path/to/new-public515-build
 ```
 
 Use complete working tool installations, not isolated executable launchers.
@@ -25,7 +25,8 @@ The compiler dependencies are JSON 20240303, Android SDK API 36, Kotlin stdlib
 specified WindowInfos/OCR/OpenCV compile declarations. Compile declarations
 are not packaged in the application DEX.
 
-The runtime lock covers the retained native cohort, dependency DEX, Kotlin
+The runtime lock covers exactly 56 lib members and 4 LiteRT asset libraries,
+dependency DEX, Kotlin
 resources, OCR assets and LiteRT module assets. Obtain them from authorized
 upstream distributions or a retained authorized build cache under their
 respective terms. This entry point performs no download and does not confer
@@ -40,7 +41,7 @@ boundaries explicitly.
 
 Public CI verifies the public source projection and publication boundary. A
 full explicit-input rebuild has a separate result; neither check is an Android
-business test. Do not substitute an older version's CI run for 513 qualification.
+business test. Do not substitute an older version's CI run for 515 qualification.
 
 The exact public source manifest, external-input lock and actual rebuild result
 are published with this source. See STATUS.json for the recorded build, signing

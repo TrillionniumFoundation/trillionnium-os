@@ -670,8 +670,6 @@ final class GeneralAppSession {
         volatile boolean inModelCall,effectAccepted,queryTyped;volatile String lastEffectGraphSha;int actions,modelRounds;
         final JSONArray stepEvidence=new JSONArray();
         final GeneralAppActionHistory actionHistory;
-        JSONObject lastGroundingRejection;
-        final JSONArray groundingRejections=new JSONArray();
         final GeneralAppReadTaskResult.Progress readTask;
         final GeneralAppShoppingTransaction.Progress shopping;
         final GeneralAppCalculatorResult.Progress calculator;
@@ -1023,8 +1021,8 @@ final class GeneralAppSession {
                 if(GeneralAppPermissionPreparation.eligible(permissionStart,intent.owner,resource.target()))
                     permissionPreparation=new GeneralAppPermissionPreparation(this,permissionStart);
                 resource.start(permissionPreparation);requireCurrent();
-                readTask.bindSelected(selected.choice,resource.target(),resource.generation,authorization.sha256,
-                        resource.display,workDeadline());
+                readTask.bind(resource.target().packageName,resource.generation,authorization.sha256,
+                        resource.target().sha256,resource.display,workDeadline());
                 shopping.bind(resource.target().packageName,resource.generation,authorization.sha256,
                         resource.target().sha256,resource.target().profile.userId,resource.display,workDeadline());
                 calculator.bind(resource.target().packageName,resource.generation,authorization.sha256,
@@ -1128,22 +1126,7 @@ final class GeneralAppSession {
                         if(generalGuiOwlAxImageToolsConfiguration(runtime.configuration())){
                             view.requireGuiOwlAxImage();if(action.visualPoint())throw new IllegalStateException("GENERAL_GUI_AX_PIXEL_INPUT_NOT_OFFERED");
                         }
-                        JSONObject effect;
-                        try{effect=view.dispatch(action,reply.modelRunId);}
-                        catch(GeneralAppObservation.GroundingRejection rejected){
-                            requireCurrent();
-                            JSONObject refusal=GeneralAppObservation.checkedGroundingRejection(rejected,view.evidence,action,reply.modelRunId)
-                                    .put("step",step+1).put("grammar_sha256",grammar.sha256)
-                                    .put("model_rounds_used",modelRounds).put("max_model_rounds",intent.budget.maxRounds)
-                                    .put("original_work_deadline_elapsed_ms",workDeadline());
-                            MobiMindPrivateFiles.writeNew(new File(resource.directory,"grounding-rejection-"+reply.modelRunId+".json"),
-                                    refusal.toString().getBytes(StandardCharsets.UTF_8));
-                            lastGroundingRejection=refusal;
-                            groundingRejections.put(refusal);
-                            session.state(this,"这次点击缺少可核实的控件语义，正在原任务剩余预算内重新判断……");
-                            continue;
-                        }
-                        lastGroundingRejection=null;
+                        JSONObject effect=view.dispatch(action,reply.modelRunId);
                         // Data-only completion clock: sampled only after the original synchronous wait returned.
                         final long acceptedWaitReturnedAt="wait".equals(action.action)?SystemClock.elapsedRealtime():-1;
                         boolean calculatorUnverified=GeneralAppCalculatorResult.continueUnverifiedSuccess(action.action,action.status,view.calculatorResult);
@@ -1251,7 +1234,7 @@ final class GeneralAppSession {
                             .put("task_id",task).put("generation",resource.generation).put("owner_sha256",intent.ownerSha256)
                             .put("intent_sha256",intent.sha256)
                             .put("target_sha256",resource.target().sha256).put("model_profile",runtime.configuration().profile.id)
-                            .put("runtime_generation",runtime.id).put("model_rounds",modelRounds).put("steps",stepEvidence).put("grounding_rejections",groundingRejections)
+                            .put("runtime_generation",runtime.id).put("model_rounds",modelRounds).put("steps",stepEvidence)
                             .put("application_selection",automaticSelectionEvidence==null?JSONObject.NULL:automaticSelectionEvidence)
                             .put("routing_model_requests",routingModelRequested?1:0)
                             .put("initial_window_readiness",initialWindowReadiness==null?JSONObject.NULL:initialWindowReadiness)

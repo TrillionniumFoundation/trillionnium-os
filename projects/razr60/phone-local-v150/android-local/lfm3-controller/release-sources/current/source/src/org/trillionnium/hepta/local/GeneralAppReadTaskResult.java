@@ -15,8 +15,7 @@ final class GeneralAppReadTaskResult {
     private GeneralAppReadTaskResult(){}
     static final class Progress {
         final String task,owner;
-        private final String originalOwner;
-        private ExplicitReadTaskIntent intent;
+        final ExplicitReadTaskIntent intent;
         private String generation,authorization,target,pkg;
         private int display;
         private long deadline,lastReturned=-1;
@@ -24,7 +23,7 @@ final class GeneralAppReadTaskResult {
         private final Set<String> attempts=new LinkedHashSet<>();
         Progress(String task,String originalOwner,String ownerSha){
             need(id(task)&&hash(ownerSha)&&ownerSha.equals(sha(originalOwner)),"GENERAL_READ_ORIGINAL_OWNER");
-            this.task=task;owner=ownerSha;this.originalOwner=originalOwner;
+            this.task=task;owner=ownerSha;
             ExplicitReadTaskIntent parsed=null;
             try{parsed=ExplicitReadTaskIntent.parse(originalOwner);}catch(IllegalArgumentException unsupported){/* Original closed grammar only. */}
             intent=parsed;
@@ -34,18 +33,6 @@ final class GeneralAppReadTaskResult {
                     &&hash(target)&&display>1&&deadline>0,"GENERAL_READ_BINDING");
             this.pkg=pkg;this.generation=generation;this.authorization=authorization;this.target=target;
             this.display=display;this.deadline=deadline;
-        }
-        /** Called only after automatic/manual selection and the original resource start.
-         * A catalogue label alone cannot bind a read result to another installation. */
-        void bindSelected(org.trillionnium.hepta.background.GeneralAppTarget selected,
-                org.trillionnium.hepta.background.ProfileInstallation actual,String generation,
-                String authorization,int display,long deadline){
-            need(selected!=null&&actual!=null&&selected.installation.same(actual),"GENERAL_READ_SELECTED_TARGET");
-            ExplicitReadTaskIntent parsed=intent;
-            if(parsed==null)try{parsed=ExplicitReadTaskIntent.parseSelected(originalOwner,selected);}
-                catch(IllegalArgumentException outsideReadDomain){/* No read-result claim. */}
-            bind(actual.packageName,generation,authorization,actual.sha256,display,deadline);
-            intent=parsed;
         }
         boolean matched(){return intent!=null;}
         /** Only after durable dispatch return and original ActionHistory checks. */

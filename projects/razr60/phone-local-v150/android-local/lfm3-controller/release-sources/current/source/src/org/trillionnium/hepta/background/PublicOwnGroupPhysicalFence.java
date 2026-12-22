@@ -753,14 +753,7 @@ public final class PublicOwnGroupPhysicalFence {
                     "PHYSICAL_OWNED_RECENT_GLOBAL_PAIR");
             boolean countMatches=observed.activities==root.activities,
                     baseMatches=java.util.Objects.equals(observed.base,root.base),
-                    topMatches=java.util.Objects.equals(observed.top,root.top);
-            // RootTaskInfo reports the top ActivityRecord's original intent;
-            // held TaskInfo reports its resolved component. Only the exact
-            // current PM alias, original held leaf and full UID may align them.
-            if(!topMatches&&target instanceof ExplicitProfileTarget&&launch!=null&&launch.alias)
-                topMatches=launch.target.same(target)&&target.component.equals(observed.top)
-                        &&launch.realComponent.equals(root.top)&&launch.realComponent.equals(leaf.top)
-                        &&root.topUid==target.fullUid&&leaf.topUid==target.fullUid;
+                    topMatches=ProfileTaskAffinity.globalTopActivity(launch,target,observed.top,root.top);
             if(!(countMatches&&baseMatches&&topMatches)){
                 Map<String,Object> facts=new LinkedHashMap<String,Object>();
                 facts.put("schema","hepta.initialization-owned-global-pair-rejected-sample.v1");

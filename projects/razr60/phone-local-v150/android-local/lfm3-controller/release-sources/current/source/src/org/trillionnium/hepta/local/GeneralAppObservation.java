@@ -49,6 +49,7 @@ final class GeneralAppObservation implements AutoCloseable {
     final Node back;final boolean systemBack;final GeneralAppNotes.View notes;
     final boolean goalVerified;final JSONObject goalProof,calculatorResult,flightResult,readResult,shoppingResult;final Map<String,Object> productResult;
     private final GeneralAppCtripAdDismiss.Match ctripAdDismiss;
+    private final GeneralAppCtripQueryNavigation.Match ctripQueryNavigation;
     private final ProductSearchFields productHomeEntry;
     private final GeneralAppShoppingTransaction.Page shoppingPage;
     private volatile boolean closed;
@@ -66,6 +67,8 @@ final class GeneralAppObservation implements AutoCloseable {
                 graph.window.set.rows,graph.json(),graph.sha256,completed);
         org.trillionnium.hepta.background.ProfileInstallation flightTarget=run.resource.target();
         flightFormNavigation=FlightFormNavigation.inspect(run.intent.owner,flightTarget.packageName,
+                flightTarget.profile.userId,flightTarget.versionCode,flightTarget.apkHashes.get("base"),graph.json(),graph.window.id);
+        ctripQueryNavigation=GeneralAppCtripQueryNavigation.inspect(run.intent.owner,flightTarget.packageName,
                 flightTarget.profile.userId,flightTarget.versionCode,flightTarget.apkHashes.get("base"),graph.json(),graph.window.id);
         productHomeEntry=GeneralAppProductSearchTool.currentHomeFields(run,graph.json(),graph.window.id);
         shoppingPage=run.shopping.page(graph.json(),graph.window.id);
@@ -88,6 +91,7 @@ final class GeneralAppObservation implements AutoCloseable {
             String semantic=notes.label(node.id,node.semantic(graph.nodes));Map<String,Integer> directions=node.scrollActions();
             if(ctripAdDismiss!=null)semantic=ctripAdDismiss.label(node.id,semantic);
             semantic=flightFormNavigation.label(node.id,semantic);
+            if(ctripQueryNavigation!=null)semantic=ctripQueryNavigation.label(node.id,semantic);
             if(semantic.isEmpty())semantic=ObservedTargetLabels.fallbackSemantic(
                     node.editable,node.scrollable,node.resource,node.clazz);
             String label=ObservedTargetLabels.project(semantic);
@@ -110,6 +114,14 @@ final class GeneralAppObservation implements AutoCloseable {
                 clicks.remove(node.id);risks.remove(node.id);
                 if(!edits.containsKey(node.id)&&!scrolls.containsKey(node.id))projected.remove(node.id);
             }
+        }
+        // Narrow only the already bounded offers; no replacement node, new
+        // policy allowance or continuity exception is introduced.
+        if(ctripQueryNavigation!=null){
+            clicks.keySet().retainAll(Collections.singleton(ctripQueryNavigation.nodeId));
+            risks.keySet().retainAll(clicks.keySet());
+            edits.clear();scrollNodes.clear();scrolls.clear();
+            projected.keySet().retainAll(clicks.keySet());
         }
         back=run.shopping.inputsAvailable()&&backCount==1?backCandidate:null;
         labels=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,id,run.resource.target().packageName,projected);
@@ -574,6 +586,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("untrusted_screen_content",new JSONArray());
         JSONObject searchProposal=run.currentTypedSearchProposal();
         if(searchProposal!=null)prompt.put("read_only_search_proposal",searchProposal);
+        if(ctripQueryNavigation!=null)prompt.put("flight_navigation",ctripQueryNavigation.prompt(clicks.keySet()));
         // Unsupported note semantics remain in full evidence, not in another App's model prompt.
         if(!notes.supported){prompt.remove("local_note_progress");prompt.remove("local_note_readback_verified");}
         if(GeneralAppCalculatorResult.PACKAGE.equals(run.resource.target().packageName))
@@ -582,7 +595,6 @@ final class GeneralAppObservation implements AutoCloseable {
             prompt.put("flight_progress",GeneralAppFlightResult.prompt(flightResult));
         if(run.readTask.matched())prompt.put("literal_read_task",GeneralAppReadTaskResult.prompt(readResult));
         if(run.shopping.matched())prompt.put("shopping_transaction",GeneralAppShoppingTransaction.prompt(shoppingResult));
-        if(run.lastGroundingRejection!=null)appendGroundingFeedback(prompt,run.lastGroundingRejection,evidence);
         GeneralAppTextContract.putPromptLimits(prompt,run.runtime.configuration());
         if(Boolean.TRUE.equals(productResult.get("supported")))prompt.put("read_only_product_result",new JSONObject(GeneralAppProductResult.prompt(productResult)));
         appendCompletionGuidance(prompt,goalProof,grammar());
@@ -818,10 +830,20 @@ final class GeneralAppObservation implements AutoCloseable {
                 public void requireCurrent(){run.requireCurrent();run.resource.requireReadActive();}
                 public GeneralAppObservation read()throws Exception{audit.timing.beginRead();return captureOnce(run,image,start,deadline,actionPreparation,preparationCode,audit.timing);}
                 public boolean contentPending(GeneralAppObservation value)throws Exception{
-                    if(!modelInput)return false;
+                    boolean productInitial=!modelInput&&!actionPreparation
+                            &&"GENERAL_PRODUCT_SEARCH_WORKFLOW".equals(preparationCode)
+                            &&run.actions==0&&run.consumedAttempts.isEmpty()&&GeneralAppProductSearchTool.supports(run);
+                    if(!modelInput&&!productInitial)return false;
                     need(!value.closed&&value.run==run&&value.graph.run==run,"GENERAL_APP_MODEL_CONTENT_CUSTODY");
-                    boolean pending=modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id);
-                    if(pending)audit.loading(value);return pending;
+                    boolean pending=productInitial
+                            ?ProductSearchFields.initialHomeContentPending(value.graph.json(),value.graph.window.set.rows,
+                                    value.graph.window.display,value.graph.window.id,value.graph.window.task)
+                            :modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id);
+                    if(pending){
+                        if(productInitial)audit.evidence.put("content_pending_kind","pinned_product_empty_home_shell");
+                        audit.loading(value);
+                    }
+                    return pending;
                 }
                 public void rejected(StaleFrame failure,int count)throws Exception{audit.rejected(failure,count);}
                 public void pause(long millis)throws Exception{Thread.sleep(millis);}
@@ -1282,14 +1304,6 @@ final class GeneralAppObservation implements AutoCloseable {
         GeneralAppActionPolicy.Verdict verdict=axPolicy(proposed,action.action);
         if(calendarNode!=null)verdict=calendarNode.openPolicy(this,proposed,verdict);
         need(verdict!=GeneralAppActionPolicy.Verdict.DENY,"GENERAL_APP_ACTION_POLICY_DENIED");
-        // Invalid grounding is not an approvable unknown operation. This is
-        // before confirmation, fresh input preparation, reservation or dispatch.
-        // Finite tool children and existing Notes/Shopping controllers keep their path.
-        if(calendarNode==null&&!notes.supported&&!run.shopping.matched()
-                &&GeneralAppActionPolicy.unlabelledUnknownClick(verdict,run.intent.owner,
-                    run.resource.target().packageName,action.action,proposed.semantic(graph.nodes),
-                    proposed.hint,proposed.resource,proposed.password,observedEntityRow(proposed)))
-            throw groundingRejection(evidence,action.nodeId,modelRunId);
         GeneralAppConfirmation approval=verdict==GeneralAppActionPolicy.Verdict.CONFIRM?
                 run.awaitConfirmation(this,action,modelRunId,proposed.semantic(graph.nodes)):null;
         // Confirmation, notes writes and the arithmetic verifier keep the
@@ -1983,70 +1997,6 @@ final class GeneralAppObservation implements AutoCloseable {
     static long finalWindowReadDeadline(boolean actionPreparation,long now,long originalDeadline){
         needUnchecked(now>=0&&now<originalDeadline&&now<=Long.MAX_VALUE-9500,"GENERAL_APP_WINDOW_READ_BUDGET");
         return Math.min(originalDeadline,now+9500);
-    }
-
-    /** One rejected original model proposal. It is not an action receipt or
-     * a stale-frame exception and cannot enter accepted tool history. */
-    static final class GroundingRejection extends IllegalArgumentException {
-        private final String original;
-        private GroundingRejection(JSONObject evidence){super("GENERAL_APP_CLICK_GROUNDING_REQUIRED");original=evidence.toString();}
-        JSONObject evidence()throws Exception{return new JSONObject(original);}
-    }
-    static JSONArray groundingNavigationNodes(JSONObject observation)throws Exception{
-        need("hepta.general-app-observation.v1".equals(observation.getString("schema"))
-                &&Boolean.TRUE.equals(observation.get("complete")),"GENERAL_GROUNDING_ORIGINAL_OBSERVATION");
-        JSONArray nodes=observation.getJSONArray("click_nodes");JSONObject policies=observation.getJSONObject("action_policy");
-        need(nodes.length()<=MAX_TARGETS,"GENERAL_GROUNDING_MENU_BOUND");
-        JSONArray available=new JSONArray();Set<String> seen=new java.util.HashSet<>();
-        for(int i=0;i<nodes.length();i++){
-            String node=nodes.getString(i);need(node.matches("n[0-9]{1,5}")&&seen.add(node),"GENERAL_GROUNDING_MENU_ID");
-            if("ordinary_local_navigation".equals(policies.getString(node)))available.put(node);
-        }
-        return available;
-    }
-    static GroundingRejection groundingRejection(JSONObject observation,String node,String model)throws Exception{
-        JSONArray available=groundingNavigationNodes(observation);
-        need(node!=null&&node.matches("n[0-9]{1,5}")&&model!=null&&model.matches("[0-9a-f]{32}")
-                &&"human_confirmation_required".equals(observation.getJSONObject("action_policy").getString(node)),
-                "GENERAL_GROUNDING_REJECTED_CLICK");
-        boolean offered=false;JSONArray clicks=observation.getJSONArray("click_nodes");
-        for(int i=0;i<clicks.length();i++)offered|=node.equals(clicks.getString(i));
-        need(offered,"GENERAL_GROUNDING_NOT_OFFERED");
-        JSONObject out=new JSONObject().put("schema","hepta.general-app-grounding-rejection.v1");
-        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256",
-                "observation_id","graph_sha256","package","display_id","window_id","task_id_android"})out.put(key,observation.get(key));
-        out.put("model_run_id",model).put("action","click").put("node_id",node)
-                .put("reason","UNKNOWN_CLICK_WITHOUT_OBSERVED_SEMANTICS").put("source_navigation_nodes",available)
-                .put("accepted",false).put("dispatch_attempted",false).put("input_claim_reserved",false)
-                .put("approval_created",false).put("phone_input",false).put("business_success_verified",false)
-                .put("original_budget_only",true).put("grants_action_authority",false);
-        return new GroundingRejection(out);
-    }
-    static JSONObject checkedGroundingRejection(GroundingRejection rejected,JSONObject observation,
-            ActionDecision action,String model)throws Exception{
-        need(rejected!=null&&action!=null&&"click".equals(action.action)&&!action.visualPoint()
-                &&action.toolChildOrigin==null,"GENERAL_GROUNDING_REJECTION_ORIGIN");
-        JSONObject value=rejected.evidence();
-        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256",
-                "observation_id","graph_sha256","package","display_id","window_id","task_id_android"})
-            need(observation.get(key).equals(value.get(key)),"GENERAL_GROUNDING_REJECTION_BINDING");
-        need(model.equals(value.getString("model_run_id"))&&action.nodeId.equals(value.getString("node_id"))
-                &&"hepta.general-app-grounding-rejection.v1".equals(value.getString("schema")),"GENERAL_GROUNDING_REJECTION_PROPOSAL");
-        for(String key:new String[]{"accepted","dispatch_attempted","input_claim_reserved","approval_created","phone_input",
-                "business_success_verified","grants_action_authority"})
-            need(Boolean.FALSE.equals(value.get(key)),"GENERAL_GROUNDING_REJECTION_EFFECT");
-        return value;
-    }
-    static void appendGroundingFeedback(JSONObject prompt,JSONObject rejected,JSONObject current)throws Exception{
-        for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256","package"})
-            need(current.get(key).equals(rejected.get(key)),"GENERAL_GROUNDING_FEEDBACK_SCOPE");
-        need("hepta.general-app-grounding-rejection.v1".equals(rejected.getString("schema"))
-                &&Boolean.FALSE.equals(rejected.get("accepted"))&&Boolean.FALSE.equals(rejected.get("dispatch_attempted"))
-                &&current.getString("observation_id").equals(prompt.getString("observation_id")),"GENERAL_GROUNDING_FEEDBACK_ORIGIN");
-        prompt.put("tool_rejection",new JSONObject().put("reason",rejected.getString("reason"))
-                .put("previous_observation_id",rejected.getString("observation_id")).put("previous_node_id",rejected.getString("node_id"))
-                .put("input_sent",false).put("current_navigation_nodes",groundingNavigationNodes(current))
-                .put("replan","The previous click had no verifiable meaning and was not sent. Choose a currently offered semantic control or type directly in an offered field when the original task permits it. Old node IDs grant no current action. Confirmation for meaningful consequential actions is unchanged."));
     }
 
     static final class StaleFrame extends java.io.IOException {

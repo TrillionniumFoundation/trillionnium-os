@@ -1,51 +1,48 @@
-# Hepta 513 source
+# Hepta 515 source
 
-This directory contains the current Android source for Hepta 513,
-`0.513.0-local-bg-litert`. `PUBLIC-SOURCE-MANIFEST.json` records every published
-production source member and its hash. The application defaults to the local
-Qwen3.5 4B model on the NPU, context 8192 and 4 threads; existing runtime choices
-are preserved.
+This directory is the public production-source projection for Hepta 515,
+`0.515.0-local-bg-litert`. Its 501 Java sources are rebuilt against explicit,
+pinned compiler dependencies; the resulting complete application class set,
+application JAR and primary DEX are compared with the qualified 515 owner build.
 
-The General agent uses its selected local model to observe an owned background
-work-profile window and propose accessibility actions. Calculator, notes, flights
-and product search have typed workflows with explicit result checks. A model's
-completion message alone does not verify an application's business result.
+## Application scope
 
-## Changes in 513
+The application defaults to local Qwen3.5 4B NPU inference with context 8192 and
+4 threads on a fresh configuration. Existing runtime choices are preserved.
+Selecting the MiniCPM 4.7 profile uses the packaged Mobi0510 adaptive worker and
+its exact memory-plan, request and terminal contracts. The computed plan is a
+budget estimate, not evidence of measured peak memory or phone execution.
 
-The caller manifest declares the exact local Mobiinfer runtime carrier package
-in its existing `queries` element. This enables the supported PackageManager
-visibility relation needed to discover that componentless runtime. It adds no
-permission or executable code. All 2,217 application classes, the application JAR,
-main DEX and native runtime members are byte-identical to the 512 owner build.
-The runtime carrier's installation, metadata validation and model execution have
-their own live acceptance records.
+The General agent observes one owned background work-profile window and
+proposes accessibility actions. Calculator, notes, flights, product search and
+shopping preparation retain typed policies and result checks. A model's
+completion message does not by itself verify an application's business result.
+The Xiaomi empty-home observation can wait within the existing bounded loading
+budget. The UI retains start guidance, blank-instruction rejection, verified
+note result cards and exact package-manager launcher-alias checks.
 
-The release includes the 512 selected-App instruction syntax: after resolving
-the actual work-profile installation, read-only tasks can retain its catalogue
-label or package in the original search or browse instruction, with bounded
-read-only restrictions. The complete original instruction hash, action policy,
-typed result checks and task budgets are preserved.
+The package uses its own pinned runtime inputs. This build does not declare a
+separate componentless runtime-carrier package or include the catalogue-label
+extension for ordinary selected-App read-only commands. These are distinct
+source variants, not implied capabilities of this exact build.
 
-It also includes the 511 start guidance, verified note result card,
-blank-confirmation rejection, bounded Xiaomi home loading wait, and exact
-package-manager-resolved launcher alias handling.
+## Build and evidence boundary
 
-## Build and acceptance
+See [BUILD.md](BUILD.md), [STATUS.json](STATUS.json) and
+[PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json). The public unsigned APK has
+its own source identity and omits private qualification assets. Matching all
+production classes and primary DEX does not make the whole public APK identical
+to the separately signed owner artifact.
 
-See [BUILD.md](BUILD.md), [STATUS.json](STATUS.json) and the recorded public build
-result. The explicit-input build recompiles all published production Java,
-compares the complete application classes and DEX with the 513 owner build,
-and validates stored, aligned Android resources. The public APK has its own
-source identity and omits private qualification assets.
+This source projection records a HOST build. Background operation still
+requires device privileges, accessibility, the isolated target installation,
+model assets and sufficient memory. Phone business completion, USB-disconnected
+operation, GPU/NPU execution and OEM lifecycle behavior require their own live
+evidence. A verified-note UI card is a narrow typed Notally receipt view, not a
+cross-model acceptance result.
 
-Background operation requires the installed application's device privileges,
-accessibility service, isolated work-profile target, model assets and available
-memory. Phone task completion, USB-disconnected operation and OEM lifecycle
-behavior each need live acceptance evidence. This source publication records
-the build scope only.
-
-Compiler dependencies, native runtimes, model weights and signing material are
-separate pinned external inputs. Private device records, task data and captures
-are excluded. Historical source checkpoints remain in Git history rather than
-as alternate current build roots.
+Compiler tools, compiler declarations, the 60-member native runtime cohort,
+model weights and signing material are separate external inputs. The public
+entry point performs no download and grants no redistribution rights.
+No private device records, task data, captures, fixtures, model weights,
+runtime binaries or signing credentials are published in this directory.
