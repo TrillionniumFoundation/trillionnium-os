@@ -53,6 +53,9 @@ final class GeneralAppObservation implements AutoCloseable {
     private final ProductSearchFields productHomeEntry;
     private final GeneralAppShoppingTransaction.Page shoppingPage;
     private volatile boolean closed;
+    // A complete empty-home read may be held only by the Product readiness loop.
+    // This marker is irreversible: the frame can never become an input source.
+    private boolean productHomeReadOnlyPending;
     private GeneralAppVisualCapture visual;
     // Local-tool image is never returned by modelFrame or added to the model prompt.
     private GeneralAppCalendarReadGrant calendarRead;
@@ -846,10 +849,21 @@ final class GeneralAppObservation implements AutoCloseable {
                     }
                     return pending;
                 }
+                public boolean returnPendingContent(GeneralAppObservation value)throws Exception{
+                    if(modelInput||actionPreparation||!"GENERAL_PRODUCT_SEARCH_WORKFLOW".equals(preparationCode)
+                            ||run.productSearchGrant==null)return false;
+                    run.productSearchGrant.requireUnclaimedHomeReadiness(value,deadline);
+                    value.productHomeReadOnlyPending=true;
+                    audit.evidence.put("content_pending_handed_to_workflow",true)
+                            .put("pending_owner","original_product_search_workflow")
+                            .put("complete_graph_returned",true).put("content_ready",false)
+                            .put("pending_frame_grants_input_authority",false);
+                    return true;
+                }
                 public void rejected(StaleFrame failure,int count)throws Exception{audit.rejected(failure,count);}
                 public void pause(long millis)throws Exception{Thread.sleep(millis);}
             },deadline);
-            audit.ready=true;return result;
+            audit.ready=!result.productHomeReadOnlyPending;return result;
         }catch(Exception failure){audit.failed(failure);throw failure;}
         finally{audit.finish();}
     }
@@ -859,6 +873,9 @@ final class GeneralAppObservation implements AutoCloseable {
     interface Readiness<T extends AutoCloseable>{
         long now();void requireCurrent()throws Exception;T read()throws Exception;
         default boolean contentPending(T value)throws Exception{return false;}
+        // Default preserves the original settling behavior. A live tool owner may
+        // retain a pending read only as a read-only frame, under this same deadline.
+        default boolean returnPendingContent(T value)throws Exception{return false;}
         void rejected(StaleFrame failure,int count)throws Exception;void pause(long millis)throws Exception;
     }
     static <T extends AutoCloseable>T settleObservation(Readiness<T> reader,long originalDeadline)throws Exception{
@@ -888,7 +905,12 @@ final class GeneralAppObservation implements AutoCloseable {
                     }
                     if(value==null)throw new IllegalStateException("GENERAL_APP_OBSERVATION_RESULT_UNKNOWN");
                     loading=reader.contentPending(value);
-                    if(loading)throw new StaleFrame("GENERAL_APP_MODEL_LOADING_ONLY");
+                    if(loading){
+                        if(!reader.returnPendingContent(value))throw new StaleFrame("GENERAL_APP_MODEL_LOADING_ONLY");
+                        reader.requireCurrent();long handoffAt=reader.now();
+                        if(handoffAt<after)throw new IllegalStateException("GENERAL_APP_OBSERVATION_CLOCK_CHANGED");
+                        if(handoffAt>=originalDeadline)throw new StaleFrame("GENERAL_APP_OBSERVATION_SETTLE_DEADLINE");
+                    }
                     accepted=true;return value;
                 }finally{if(!accepted&&value!=null)value.close();}
             }
@@ -1267,6 +1289,7 @@ final class GeneralAppObservation implements AutoCloseable {
     /** The old frame is only a proposal. No coordinates or old live node handles
      * reach Android: this method captures a new complete observation first. */
     JSONObject dispatch(ActionDecision action,String modelRunId)throws Exception{
+        need(!productHomeReadOnlyPending,"GENERAL_PRODUCT_PENDING_FRAME_HAS_NO_INPUT_AUTHORITY");
         need(!closed&&ActionDecision.generalSchema(action.actionSchema)&&id.equals(action.observationId)
                 &&run.resource.target().packageName.equals(action.packageName),"GENERAL_APP_DECISION_DOMAIN");
         run.shopping.requireAction(action);
@@ -1712,8 +1735,9 @@ final class GeneralAppObservation implements AutoCloseable {
         GeneralAppConfirmation approval=verdict==GeneralAppActionPolicy.Verdict.CONFIRM?
                 run.awaitVisualConfirmation(this,action,modelRunId,GeneralAppVisualReview.create(this,visual,semantics,action)):null;
         try{
-            final long originalDeadline=backPreparationDeadline(SystemClock.elapsedRealtime(),started,
+            final long proposedDeadline=backPreparationDeadline(SystemClock.elapsedRealtime(),started,
                     calendar==null?run.workDeadline():calendar.grant.deadline,run.resource.expires);
+            final long originalDeadline=calendar==null?proposedDeadline:calendar.datePreparationDeadline(proposedDeadline);
             try(GeneralAppObservation fresh=capture(run,false,true,originalDeadline,"GENERAL_APP_VISUAL")){
                 if(calendar!=null)fresh.attachCalendarRead(calendar.grant);
                 freshNeed(graph.sha256.equals(fresh.graph.sha256)&&graph.window.same(fresh.graph.window)
@@ -1722,7 +1746,13 @@ final class GeneralAppObservation implements AutoCloseable {
                 final String attempt=UUID.randomUUID().toString();
                 GeneralAppResource.PreparedVisual prepared=run.resource.prepareVisual(fresh.after,attempt,modelRunId,
                         id,graph.sha256,graph.window.set.sha256,visual,action,originalDeadline);
-                GeneralAppVisualCapture.Fresh actual=visual.capturePrepared(fresh,prepared);
+                final GeneralAppVisualCapture.Fresh actual;
+                try{actual=visual.capturePrepared(fresh,prepared);}
+                catch(GeneralAppVisualCapture.UnsentPixelsChanged changed){
+                    if(calendar==null)throw changed;
+                    // This is before the claim file, stampClaim, claimAction and send.
+                    throw calendar.changedBeforeDateClaim(this,action,modelRunId,attempt,originalDeadline,changed);
+                }
                 JSONObject receipt=new JSONObject().put("schema","hepta.general-app-action-attempt.v1")
                         .put("attempt_id",attempt).put("task_id",run.task).put("generation",run.resource.generation).put("model_run_id",modelRunId)
                         .put("owner_sha256",run.intent.ownerSha256).put("authorization_sha256",run.authorization.sha256)

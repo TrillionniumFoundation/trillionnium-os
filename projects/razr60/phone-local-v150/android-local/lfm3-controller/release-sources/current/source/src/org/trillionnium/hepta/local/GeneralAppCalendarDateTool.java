@@ -39,22 +39,7 @@ final class GeneralAppCalendarDateTool {
                     .put("ordinary_session_loop_integration_enabled",true));
             openCalendar(grant,originalForm);
             pause(grant,200);
-            GeneralAppCalendarGeometry.Reading reading;
-            try(GeneralAppObservation calendar=GeneralAppObservation.captureCalendarTool(grant,grant.deadline,false)){
-                grant.requireCalendar(calendar);
-                GeneralAppVisualCapture full=calendar.captureCalendarImage(grant,grant.deadline);
-                long ocrDeadline=Math.min(grant.deadline,SystemClock.elapsedRealtime()+10000);
-                GeneralAppVisualSemantics semantics=GeneralAppVisualSemantics.read(calendar,full,ocrDeadline);
-                grant.requireOwnerThread();calendar.requireCalendarCurrent(grant,grant.deadline,true);
-                reading=GeneralAppCalendarGeometry.inspect(calendar.evidence.getJSONArray("nodes"),calendar.graph.window.id,
-                        full.frame.width,full.frame.height,grant.date,semantics.evidence.getJSONArray("boxes"));
-                write(grant,"reading",new JSONObject().put("grant",grant.evidence()).put("source",calendar.evidence)
-                        .put("visual",full.evidence).put("ocr",semantics.evidence).put("reading",reading.evidence())
-                        .put("input_authority_granted",false).put("historical_fixture_used",false));
-                Child select=new Child(grant,calendar,null,null,full,semantics,reading);
-                ActionDecision selected=ActionDecision.calendarWorkflowPoint(select,calendar.id,full.frame.imageSha256,reading.x,reading.y);
-                dispatch(select,selected,grant.firstStep+1);
-            }
+            GeneralAppCalendarGeometry.Reading reading=selectDate(grant);
             pause(grant,200);
             try(GeneralAppObservation after=GeneralAppObservation.captureCalendarTool(grant,grant.deadline,false)){
                 terminal=run.flight.acceptCalendarSelection(grant,after,reading);
@@ -71,6 +56,157 @@ final class GeneralAppCalendarDateTool {
                 write(grant,"terminal",terminal);
             } catch(Exception auditFailure){if(failure!=null)failure.addSuppressed(auditFailure);else throw auditFailure;}
             finally {grant.retire();}
+        }
+    }
+    /** A second complete local date reading is allowed only by the sealed
+     * pre-claim pixel witness. The replacement call is outside the catch. */
+    interface DateSelectionRead {
+        GeneralAppCalendarGeometry.Reading read(UnclaimedDatePixelsChanged changed)throws Exception;
+        void reobserve(UnclaimedDatePixelsChanged changed)throws Exception;
+    }
+    /** The one-shot control flow used by the real Calendar path. Ports perform
+     * full observation/OCR and private grant validation; this adds no authority. */
+    static GeneralAppCalendarGeometry.Reading onceMoreAfterPixels(DateSelectionRead read)throws Exception {
+        try{return read.read(null);}
+        catch(UnclaimedDatePixelsChanged changed){
+            read.reobserve(changed);
+            return read.read(changed);
+        }
+    }
+    private static GeneralAppCalendarGeometry.Reading selectDate(final GeneralAppCalendarReadGrant grant)throws Exception {
+        return onceMoreAfterPixels(new DateSelectionRead(){
+            public GeneralAppCalendarGeometry.Reading read(UnclaimedDatePixelsChanged changed)throws Exception {
+                return readAndSelectDate(grant,changed);
+            }
+            public void reobserve(UnclaimedDatePixelsChanged changed)throws Exception {
+                grant.beginDateReobserve(changed);
+                write(grant,"date-rejected",grant.dateReplanEvidence());
+                long waitStarted=SystemClock.elapsedRealtime();
+                while(true){
+                    grant.requireOwnerThread();
+                    long pause=grant.dateReadBudget.waitMillis(SystemClock.elapsedRealtime());
+                    if(pause==0)break;
+                    Thread.sleep(pause);
+                }
+                changed.waitStarted=waitStarted;changed.waitFinished=SystemClock.elapsedRealtime();
+            }
+        });
+    }
+    private static GeneralAppCalendarGeometry.Reading readAndSelectDate(GeneralAppCalendarReadGrant grant,
+            UnclaimedDatePixelsChanged changed)throws Exception {
+        final long deadline=changed==null?grant.deadline:grant.dateReadBudget.replacementDeadline(SystemClock.elapsedRealtime());
+        try(GeneralAppObservation calendar=GeneralAppObservation.captureCalendarTool(grant,deadline,false)){
+            grant.requireCalendar(calendar);
+            GeneralAppVisualCapture full=calendar.captureCalendarImage(grant,deadline);
+            long ocrDeadline=Math.min(deadline,SystemClock.elapsedRealtime()+10000);
+            GeneralAppVisualSemantics semantics=changed==null
+                    ?GeneralAppVisualSemantics.read(calendar,full,ocrDeadline)
+                    :GeneralAppVisualSemantics.read(calendar,full,ocrDeadline,changed);
+            grant.requireOwnerThread();calendar.requireCalendarCurrent(grant,deadline,true);
+            GeneralAppCalendarGeometry.Reading reading=GeneralAppCalendarGeometry.inspect(
+                    calendar.evidence.getJSONArray("nodes"),calendar.graph.window.id,
+                    full.frame.width,full.frame.height,grant.date,semantics.evidence.getJSONArray("boxes"));
+            if(changed!=null){
+                grant.finishDateReobserve(changed,calendar,full,semantics,reading);
+                write(grant,"date-replan",grant.dateReplanEvidence());
+            }
+            write(grant,changed==null?"reading":"reading-reobserve",
+                    new JSONObject().put("grant",grant.evidence()).put("source",calendar.evidence)
+                    .put("visual",full.evidence).put("ocr",semantics.evidence).put("reading",reading.evidence())
+                    .put("input_authority_granted",false).put("historical_fixture_used",false));
+            Child select=new Child(grant,calendar,null,null,full,semantics,reading);
+            ActionDecision selected=ActionDecision.calendarWorkflowPoint(select,calendar.id,full.frame.imageSha256,reading.x,reading.y);
+            dispatch(select,selected,grant.firstStep+1);
+            return reading;
+        }
+    }
+    /** Budget data only. This object cannot construct a Child, ticket or claim. */
+    static final class DateReadBudget {
+        private long overall=-1,notBefore=-1;private boolean rejected;
+        long fix(long proposed,long now){
+            need(now>=0&&proposed>now,"DATE_OVERALL_DEADLINE");
+            if(overall<0)overall=proposed;
+            long result=Math.min(overall,proposed);
+            need(result-now>=1500,"DATE_ORIGINAL_OVERALL_EXHAUSTED");return result;
+        }
+        void reject(long expectedOverall,long ticketDeadline,long now){
+            need(!rejected&&overall==expectedOverall&&now>=0&&now<overall
+                    &&ticketDeadline>0&&ticketDeadline<overall,"ONE_DATE_REOBSERVATION_WITHIN_ORIGINAL_OVERALL");
+            rejected=true;notBefore=ticketDeadline;
+        }
+        long waitMillis(long now){
+            need(rejected&&now>=0&&now<overall,"DATE_REOBSERVATION_ORIGINAL_DEADLINE");
+            return now>=notBefore?0:Math.min(25,notBefore-now);
+        }
+        long replacementDeadline(long now){
+            need(rejected&&now>=notBefore&&overall-now>=1500,"DATE_REOBSERVATION_BUDGET");
+            return overall;
+        }
+        long original(){return overall;}
+    }
+    /** An immutable live rejection; serialized records cannot recreate it. */
+    static final class UnclaimedDatePixelsChanged extends java.io.IOException {
+        final Child child;final GeneralAppVisualCapture.UnsentPixelsChanged pixels;
+        final String attempt;final long overall;private boolean claimed,completed;
+        long waitStarted=-1,waitFinished=-1;
+        private UnclaimedDatePixelsChanged(Child child,String attempt,long overall,
+                GeneralAppVisualCapture.UnsentPixelsChanged pixels){
+            super("GENERAL_VISUAL_FULL_IMAGE_PIXELS_CHANGED");
+            this.child=child;this.attempt=attempt;this.overall=overall;this.pixels=pixels;
+        }
+        void claim(GeneralAppCalendarReadGrant grant)throws Exception{
+            need(!claimed&&!completed&&grant==child.grant&&child.finished&&child.point&&child.datePixelsStale==this,
+                    "ONE_DATE_PIXEL_WITNESS");pixels.requireFor(child.source,pixels.prepared);claimed=true;
+        }
+        JSONObject evidence()throws Exception{
+            GeneralAppCalendarReadGrant g=child.grant;
+            return new JSONObject().put("schema","hepta.general-calendar-date-preinput-reobserve.v1")
+                    .put("phase","rejected_before_claim").put("grant_id",g.id).put("task_id",g.taskId)
+                    .put("generation",g.generation).put("owner_sha256",g.ownerSha).put("target_sha256",g.targetSha)
+                    .put("parent_model_run_id",g.modelRun).put("source_observation_id",child.view.id)
+                    .put("source_graph_sha256",child.view.graph.sha256).put("source_window_set_sha256",child.view.graph.window.set.sha256)
+                    .put("rejected_fresh_observation_id",pixels.fresh.id).put("rejected_graph_sha256",pixels.fresh.graph.sha256)
+                    .put("rejected_window_set_sha256",pixels.fresh.graph.window.set.sha256)
+                    .put("rejected_prepare_attempt_id",attempt).put("pixel_rejection",pixels.evidence())
+                    .put("original_planning_started_elapsed_ms",child.view.started)
+                    .put("original_overall_deadline_elapsed_ms",overall)
+                    .put("original_action_attempts",g.initialActions).put("action_attempts_at_rejection",g.run.actions)
+                    .put("open_attempt_id",g.evidence().get("open_attempt_id")).put("date_attempt_id",JSONObject.NULL)
+                    .put("dispatch_claim_issued",false).put("input_attempted",false).put("input_replayed",false)
+                    .put("old_child_retired",true).put("old_app_preparation_discarded",true)
+                    .put("old_broker_ticket_cancelled_or_renewed",false).put("read_only_reobservation_count",1)
+                    .put("original_deadlines_extended",false).put("serialized_record_grants_authority",false);
+        }
+        /** The second OCR may only name a new audit file for this live witness.
+         * This check creates no input authority and keeps the first raw original. */
+        void requireNewOcr(GeneralAppObservation current,GeneralAppVisualCapture full,long deadline)throws Exception {
+            GeneralAppCalendarReadGrant grant=child.grant;
+            grant.requireUnclaimedDate(child);grant.requireCalendar(current);
+            need(claimed&&!completed&&current!=child.view&&current!=pixels.fresh
+                    &&!current.id.equals(child.view.id)&&!current.id.equals(pixels.fresh.id)
+                    &&current.graph.window.id==child.view.graph.window.id&&current.started>=pixels.failedAt
+                    &&current.completed<overall&&deadline<=overall&&SystemClock.elapsedRealtime()<deadline
+                    &&waitStarted>=pixels.failedAt&&waitFinished>=waitStarted
+                    &&waitFinished>=pixels.prepared.inputDeadline&&current.started>=waitFinished,
+                    "COMPLETE_FRESH_DATE_REOBSERVATION");
+            need(full!=child.source&&full==current.calendarImage(grant)
+                    &&current.id.equals(full.frame.observationId),"NEW_DATE_IMAGE_FOR_OCR");
+        }
+        JSONObject complete(GeneralAppCalendarReadGrant grant,GeneralAppObservation current,
+                GeneralAppVisualCapture full,GeneralAppVisualSemantics semantics,
+                GeneralAppCalendarGeometry.Reading reading)throws Exception {
+            need(grant==child.grant,"ORIGINAL_DATE_REOBSERVATION_GRANT");
+            requireNewOcr(current,full,overall);
+            need(semantics.source==full&&reading!=child.reading&&grant.date.equals(reading.date),
+                    "NEW_DATE_IMAGE_OCR_AND_GROUNDING");
+            JSONObject record=evidence().put("phase","reobserved_before_claim")
+                    .put("wait_started_elapsed_ms",waitStarted).put("wait_finished_elapsed_ms",waitFinished)
+                    .put("replanned_observation_id",current.id).put("replanned_graph_sha256",current.graph.sha256)
+                    .put("replanned_window_set_sha256",current.graph.window.set.sha256)
+                    .put("replanned_started_elapsed_ms",current.started).put("replanned_finished_elapsed_ms",current.completed)
+                    .put("replanned_image_sha256",full.frame.imageSha256).put("replanned_pixels_sha256",full.pixelsSha256)
+                    .put("replanned_reading_sha256",reading.sha256);
+            completed=true;return record;
         }
     }
     /** One fresh local plan is permitted only after the exact pre-claim frame gate.
@@ -174,6 +310,7 @@ final class GeneralAppCalendarDateTool {
         private ActionDecision action;
         private boolean entered,finished;
         private UnclaimedOpeningFrameChanged preclaimStale;
+        private UnclaimedDatePixelsChanged datePixelsStale;
         private Child(GeneralAppCalendarReadGrant grant,GeneralAppObservation view,String node,String label,
                 GeneralAppVisualCapture source,GeneralAppVisualSemantics semantics,GeneralAppCalendarGeometry.Reading reading)throws Exception {
             this.grant=grant;this.view=view;this.node=node;this.label=label;this.source=source;this.semantics=semantics;this.reading=reading;
@@ -224,6 +361,23 @@ final class GeneralAppCalendarDateTool {
         void requireObservation(GeneralAppObservation actual,ActionDecision selected,String modelRun){
             need(actual==view&&actual.run==grant.run,"ORIGINAL_CHILD_OBSERVATION");
             requireDispatch(grant.taskId,grant.authorizationSha,modelRun,selected);
+        }
+        long datePreparationDeadline(long proposed)throws Exception {
+            need(point,"DATE_DEADLINE_DOMAIN");requireObservation(view,action,grant.modelRun);
+            return grant.datePreparationDeadline(this,proposed);
+        }
+        UnclaimedDatePixelsChanged changedBeforeDateClaim(GeneralAppObservation original,ActionDecision selected,
+                String modelRun,String attempt,long overall,GeneralAppVisualCapture.UnsentPixelsChanged changed)throws Exception {
+            requireObservation(original,selected,modelRun);grant.requireUnclaimedDate(this);
+            changed.requireFor(source,changed.prepared);
+            need(point&&!finished&&datePixelsStale==null&&original==view&&changed.source==source
+                    &&changed.fresh.run==grant.run&&overall==grant.dateReadBudget.original()
+                    &&SystemClock.elapsedRealtime()<overall
+                    &&attempt.matches("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"),
+                    "EXACT_UNCLAIMED_DATE_PIXEL_REJECTION");
+            changed.prepared.discardUnsentCapture(changed,attempt);
+            datePixelsStale=new UnclaimedDatePixelsChanged(this,attempt,overall,changed);finished=true;
+            return datePixelsStale;
         }
         long openingPreparationDeadline(long proposed)throws Exception {
             need(!point,"OPENING_DEADLINE_DOMAIN");requireObservation(view,action,grant.modelRun);

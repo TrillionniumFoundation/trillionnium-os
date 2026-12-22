@@ -215,7 +215,18 @@ final class GeneralAppVisualCapture {
             BoundedPng bytes=new BoundedPng();if(!bitmap.compress(Bitmap.CompressFormat.PNG,100,bytes))
                 throw new IllegalStateException("GENERAL_VISUAL_FRESH_PNG_ENCODING");
             byte[] png=bytes.toByteArray();String sha=GeneralAppContract.sha(png),pixelSha=pixels(png,geometry,run);
-            if(!pixelsSha256.equals(pixelSha))throw new GeneralAppObservation.StaleFrame("GENERAL_VISUAL_FULL_IMAGE_PIXELS_CHANGED");
+            if(!pixelsSha256.equals(pixelSha)){
+                if(calendarRead==null)throw new GeneralAppObservation.StaleFrame("GENERAL_VISUAL_FULL_IMAGE_PIXELS_CHANGED");
+                // Preserve the rejected complete image. It is never an input target.
+                File rejected=new File(run.resource.directory,"visual-rejected-"+captureId+".png");
+                MobiMindPrivateFiles.writeNew(rejected,png);
+                MobiMindPrivateFiles.Read held=MobiMindPrivateFiles.read(rejected,VlmPins.IMAGE_BYTES_LIMIT,true);
+                if(!sha.equals(GeneralAppContract.sha(held.bytes))||held.bytes.length!=png.length)
+                    throw new IllegalStateException("GENERAL_VISUAL_REJECTED_PERSISTENCE_CHANGED");
+                held.unchangedPath();
+                throw new UnsentPixelsChanged(this,fresh,prepared,pending,captureId,rejected,sha,pixelSha,
+                        SystemClock.elapsedRealtime());
+            }
             prepared.requireReady();File path=new File(run.resource.directory,"visual-fresh-"+captureId+".png");
             MobiMindPrivateFiles.writeNew(path,png);MobiMindPrivateFiles.Read actual=MobiMindPrivateFiles.read(path,VlmPins.IMAGE_BYTES_LIMIT,true);
             if(!sha.equals(GeneralAppContract.sha(actual.bytes))||actual.bytes.length!=png.length)
@@ -225,6 +236,45 @@ final class GeneralAppVisualCapture {
             Fresh value=new Fresh(this,fresh,prepared,captureId,path,sha,pixelSha,pending.requested,
                     pending.callback,SystemClock.elapsedRealtime(),platformTimestamp);value.requireFor(this,prepared);return value;
         } finally {pending.retire();if(bitmap!=null)bitmap.recycle();}
+    }
+    /** Only the actual full-pixel comparison above constructs this witness.
+     * No claim or Fresh input object has been constructed at this call site. */
+    static final class UnsentPixelsChanged extends java.io.IOException {
+        final GeneralAppVisualCapture source;final GeneralAppObservation fresh;
+        final GeneralAppResource.PreparedVisual prepared;final String captureId,imageSha,pixelsSha;
+        final File image;final long failedAt,requested,callback;
+        private final Pending pending;
+        private UnsentPixelsChanged(GeneralAppVisualCapture source,GeneralAppObservation fresh,
+                GeneralAppResource.PreparedVisual prepared,Pending pending,String id,File path,
+                String imageSha,String pixelsSha,long failedAt)throws Exception {
+            super("GENERAL_VISUAL_FULL_IMAGE_PIXELS_CHANGED");
+            this.source=source;this.fresh=fresh;this.prepared=prepared;this.pending=pending;
+            captureId=id;image=path;this.imageSha=imageSha;this.pixelsSha=pixelsSha;this.failedAt=failedAt;
+            requested=pending.requested;callback=pending.callback;requireFor(source,prepared);
+        }
+        void requireFor(GeneralAppVisualCapture expected,GeneralAppResource.PreparedVisual ticket)throws Exception {
+            if(source!=expected||prepared!=ticket||ticket.source!=source||source.calendarRead==null
+                    ||fresh==source.view||fresh.run!=source.view.run||!pending.drained()
+                    ||requested<ticket.preparedAt||callback<requested||callback>=ticket.inputDeadline
+                    ||failedAt<callback||source.pixelsSha256.equals(pixelsSha))
+                throw new IllegalStateException("GENERAL_CALENDAR_UNSENT_PIXELS_WITNESS");
+            MobiMindPrivateFiles.Read held=MobiMindPrivateFiles.read(image,VlmPins.IMAGE_BYTES_LIMIT,true);
+            if(!imageSha.equals(GeneralAppContract.sha(held.bytes)))
+                throw new IllegalStateException("GENERAL_VISUAL_REJECTED_IMAGE_CHANGED");
+            held.unchangedPath();
+        }
+        JSONObject evidence()throws Exception {
+            requireFor(source,prepared);
+            return new JSONObject().put("source_image_sha256",source.frame.imageSha256)
+                    .put("source_pixels_sha256",source.pixelsSha256).put("rejected_capture_id",captureId)
+                    .put("rejected_image_path",image.getPath()).put("rejected_image_sha256",imageSha)
+                    .put("rejected_pixels_sha256",pixelsSha).put("capture_requested_elapsed_ms",requested)
+                    .put("callback_elapsed_ms",callback).put("failed_elapsed_ms",failedAt)
+                    .put("preparation_id",prepared.id).put("prepared_elapsed_ms",prepared.preparedAt)
+                    .put("old_ticket_deadline_elapsed_ms",prepared.inputDeadline)
+                    .put("old_rpc_deadline_elapsed_ms",prepared.requestDeadline)
+                    .put("capture_drained",pending.drained()).put("full_image_pixels_equal",false);
+        }
     }
     private void requirePreparedGraph(GeneralAppObservation view,GeneralAppResource.PreparedVisual prepared)throws Exception {
         prepared.requireReady();

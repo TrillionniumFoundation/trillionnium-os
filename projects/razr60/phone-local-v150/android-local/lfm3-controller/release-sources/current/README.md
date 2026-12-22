@@ -1,7 +1,7 @@
-# Hepta 516 source
+# Hepta 518 source
 
-This directory contains the current Android source for Hepta 516,
-0.516.0-local-bg-litert. PUBLIC-SOURCE-MANIFEST.json records every published
+This directory contains the current Android source for Hepta 518,
+0.518.0-local-bg-litert. PUBLIC-SOURCE-MANIFEST.json records every published
 production source member and its hash. The default local model remains Qwen3.5
 4B on the NPU, context 8192 and four threads. Existing runtime choices are
 preserved.
@@ -52,3 +52,9 @@ current source roots.
 The first application-selector entry now describes the existing named-App
 requirement for bound-text runtimes. This changes its label only; the click
 handler, task admission and local-model routing are unchanged.
+
+Version 517 permits one complete date re-observation when the original full screenshot changes before any date input is claimed. The replacement uses new AX, window identity, screenshot, OCR and date grounding within the original deadline; a second change stops the task.
+
+LiteRT note responses are now retained after response identity validation and before strict title/body validation. A retained response is diagnostic evidence and does not authorize an edit or mark the note complete. Model and native runtime files are unchanged.
+
+Version 518 integrates the complete pending-home read into the original product-search readiness budget. A pending frame remains read-only and cannot authorize an input. Calendar re-observation and validated LiteRT response diagnostics remain in the same complete build.

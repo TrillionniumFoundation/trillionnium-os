@@ -235,6 +235,18 @@ final class LiteRtInferenceAdapter implements LocalInference {
                         ||!schemaSha.equals(result.getString("response_schema_sha256")))
                     throw new IOException("note inference receipt differs from the complete original request");
                 String raw=result.getString("raw_text");
+                // Preserve the validated local response even when strict owner fields reject it.
+                // This diagnostic never substitutes for the accepted note-result below.
+                s.record("note-response-"+request.modelRunId+".json",new JSONObject()
+                        .put("schema","hepta.litert021.note-response-diagnostic.v1")
+                        .put("task_id",task.taskId).put("worker_generation",s.worker())
+                        .put("runtime_generation",runtime.id).put("request_id",request.modelRunId)
+                        .put("owner_sha256",task.ownerSha256)
+                        .put("recorded_elapsed_ms",SystemClock.elapsedRealtime())
+                        .put("response_identity_validated",true).put("note_fields_checked",false)
+                        .put("business_accepted",false).put("grants_action_authority",false)
+                        .put("raw_text_sha256",LiteRt021Contract.sha(raw.getBytes(StandardCharsets.UTF_8)))
+                        .put("response",response));
                 NoteFields fields=NoteFields.parse(raw,request.expectedTitle,request.expectedContent);
                 requireNoteRequest(request,false);s.check(task::requireCurrent,deadline);
                 byte[] saved=s.record("note-result-"+request.modelRunId+".json",response);
