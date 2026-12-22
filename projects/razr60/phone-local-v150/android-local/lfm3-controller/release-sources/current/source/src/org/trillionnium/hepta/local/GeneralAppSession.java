@@ -1023,8 +1023,8 @@ final class GeneralAppSession {
                 if(GeneralAppPermissionPreparation.eligible(permissionStart,intent.owner,resource.target()))
                     permissionPreparation=new GeneralAppPermissionPreparation(this,permissionStart);
                 resource.start(permissionPreparation);requireCurrent();
-                readTask.bind(resource.target().packageName,resource.generation,authorization.sha256,
-                        resource.target().sha256,resource.display,workDeadline());
+                readTask.bindSelected(selected.choice,resource.target(),resource.generation,authorization.sha256,
+                        resource.display,workDeadline());
                 shopping.bind(resource.target().packageName,resource.generation,authorization.sha256,
                         resource.target().sha256,resource.target().profile.userId,resource.display,workDeadline());
                 calculator.bind(resource.target().packageName,resource.generation,authorization.sha256,

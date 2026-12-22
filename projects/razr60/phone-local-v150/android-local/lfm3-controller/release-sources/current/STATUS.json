@@ -4,13 +4,13 @@
   "git_publication_performed": false,
   "installed": false,
   "native_runtime_rebuilt_from_source": false,
-  "note": "Public511 publication records an explicit-input source rebuild. The separately signed owner release and live phone acceptance have independent receipts.",
+  "note": "Public512 publication records an explicit-input source rebuild. The separately signed owner release and live phone acceptance have independent receipts.",
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
   "production_class_and_jar_bytes_equal": true,
   "public_source_verified": true,
   "schema": "hepta.public-current-status.v1",
   "signed": false,
-  "version_code": 511,
-  "version_name": "0.511.0-local-bg-litert"
+  "version_code": 512,
+  "version_name": "0.512.0-local-bg-litert"
 }
