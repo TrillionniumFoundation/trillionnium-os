@@ -150,8 +150,8 @@ public final class DecisionGrammar {
         submitNodes=Collections.emptySet();fixedIntentTargets=Collections.emptyMap();
         doneStatuses=Collections.emptySet();pageFacts=Collections.emptyMap();successAllowed=false;
         StringBuilder rules=new StringBuilder();
-        rule(rules,"title-string",literal("\"")+" json-char{1,120} "+literal("\""));
-        rule(rules,"content-string",literal("\"")+" json-char{1,2048} "+literal("\""));
+        rule(rules,"title-string",jsonValue(request.expectedTitle));
+        rule(rules,"content-string",jsonValue(request.expectedContent));
         rules.append("json-char ::= [^\"\\\\\\x00-\\x1F] | "+literal("\\")+" ([\"\\\\/bfnrt] | "+literal("u")+" [0-9a-fA-F]{4})\n");
         rule(rules,"ws","[ \\t\\n\\r]{0,8}");
         text="# "+schema+"\nroot ::= ws "+literal("{")+" ws "+field("tool",jsonValue("write_note"))
@@ -193,6 +193,38 @@ public final class DecisionGrammar {
     }
     static DecisionGrammar createQwenNoteProposal(GeneralAppQwenNoteProposal.Request request,TaskAuthorization.Frame frame)throws Exception{
         if(request==null||frame==null)throw new IllegalArgumentException("original Qwen note request and gate required");
+        request.claimGrammar(frame);
+        DecisionGrammar result=new DecisionGrammar(request,frame);
+        request.bindGrammar(result);return result;
+    }
+
+    /** A fixed planning-only Mobi note request has no ordinary AX or done domain. */
+    private DecisionGrammar(GeneralAppMobiNoteProposal.Request request,TaskAuthorization.Frame frame){
+        lfm3Tools=null;visualImageSha256=null;visualWidth=0;visualHeight=0;
+        schema=GeneralAppMobiNoteProposal.SCHEMA;authorization=frame;appLabels=null;
+        observationId=request.observationId;currentPackage=request.originalTask.packageName;
+        targets=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,observationId,currentPackage,
+                Collections.<String,String>emptyMap());
+        actions=Collections.singletonList("write_note");scrollDirections=Collections.emptyMap();
+        submitNodes=Collections.emptySet();fixedIntentTargets=Collections.emptyMap();
+        doneStatuses=Collections.emptySet();pageFacts=Collections.emptyMap();successAllowed=false;
+        StringBuilder rules=new StringBuilder();
+        if(request.ownerFieldSourcesJson==null){
+            rule(rules,"title-string",literal("\"")+" json-char{1,120} "+literal("\""));
+            rule(rules,"content-string",literal("\"")+" json-char{1,2048} "+literal("\""));
+        }else{
+            rule(rules,"title-string",jsonValue(request.expectedTitle));
+            rule(rules,"content-string",jsonValue(request.expectedContent));
+        }
+        rules.append("json-char ::= [^\"\\\\\\x00-\\x1F] | "+literal("\\")+" ([\"\\\\/bfnrt] | "+literal("u")+" [0-9a-fA-F]{4})\n");
+        rule(rules,"ws","[ \\t\\n\\r]{0,8}");
+        text="# "+schema+"\nroot ::= ws "+literal("{")+" ws "+field("tool",jsonValue("write_note"))
+                +comma()+field("title","title-string")+comma()+field("content","content-string")
+                +" ws "+literal("}")+" ws\n"+rules;
+        sha256=MobiMindContract.sha(text.getBytes(StandardCharsets.UTF_8));
+    }
+    static DecisionGrammar createMobiNoteProposal(GeneralAppMobiNoteProposal.Request request,TaskAuthorization.Frame frame)throws Exception{
+        if(request==null||frame==null)throw new IllegalArgumentException("original Mobi note request and gate required");
         request.claimGrammar(frame);
         DecisionGrammar result=new DecisionGrammar(request,frame);
         request.bindGrammar(result);return result;

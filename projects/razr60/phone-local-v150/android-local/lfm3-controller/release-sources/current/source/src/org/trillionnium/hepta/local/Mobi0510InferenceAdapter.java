@@ -142,7 +142,7 @@ public final class Mobi0510InferenceAdapter implements LocalInference {
         final CurrentObservation observation;final DecisionGrammar grammar;final Callback callback;
         final byte[] prompt,system,grammarBytes;final File directory;
         final List<Stamp> inputs=new ArrayList<Stamp>(),outputs=new ArrayList<Stamp>();
-        Mobi0510Contract.Request request;Stamp receipt,delivery,acceptedEffect;volatile boolean finished,accepted;
+        Mobi0510Contract.Request request;Stamp receipt,delivery,acceptedEffect;volatile boolean finished,accepted;boolean noteResponseClaimed;
         final Qwen4GeneralTools.RequestEvidence tools;Qwen4GeneralTools.Validated validatedTools;
         Round(Task task,CurrentObservation observation,DecisionGrammar grammar,byte[] prompt,byte[] system,
                 int maximum,long timeout,Callback callback,Qwen4GeneralTools.RequestEvidence tools){
@@ -324,6 +324,115 @@ public final class Mobi0510InferenceAdapter implements LocalInference {
         }
         return new Handle(){public void cancel(){value.beginFinish();value.lease.cancel();Mobi0510ProcessSession s=value.session;if(s!=null)s.cancel();}};
     }
+    interface NoteCallback {
+        void onResponse(NoteResponse response);
+        void onFailure(String error,boolean cleanupKnown);
+    }
+    /** One accepted live round. No JSON constructor or Android input authority. */
+    static final class NoteResponse {
+        private final Mobi0510InferenceAdapter adapter;
+        private final Task task;
+        private final Round round;
+        private final CurrentTask originalTask;
+        final String modelRunId,rawText,appReceiptSha256;
+        private NoteResponse(Mobi0510InferenceAdapter adapter,Task task,Round round,CurrentTask originalTask)throws Exception{
+            this.adapter=adapter;this.task=task;this.round=round;this.originalTask=originalTask;
+            modelRunId=round.id;rawText=MobiMindContract.utf8(round.outputs.get(1).read.bytes);
+            appReceiptSha256=round.receipt.sha;
+        }
+        void requireCurrent(CurrentTask sameTask,CurrentObservation observation,DecisionGrammar grammar,
+                String originalPrompt,String originalSystem)throws Exception{
+            need(sameTask==originalTask&&observation==round.observation&&grammar==round.grammar,
+                    "original Mini note task/observation/grammar object differs");
+            adapter.requireNoteTask(originalTask);originalTask.requireCurrent();
+            synchronized(task){
+                need(adapter.task==task&&task.rounds.size()==1&&task.rounds.get(0)==round
+                        &&task.current==null&&task.preparing==null&&task.accepted==1&&round.sequence==1
+                        &&round.finished&&round.accepted&&round.noteResponseClaimed&&round.tools==null
+                        &&round.request!=null&&round.receipt!=null&&round.delivery!=null
+                        &&round.outputs.size()==4&&round.inputs.size()==8
+                        &&round.maximum==GeneralAppMobiNoteProposal.MAX_TOKENS
+                        &&GeneralAppMobiNoteProposal.SCHEMA.equals(grammar.schema)
+                        &&originalPrompt!=null&&originalSystem!=null
+                        &&Arrays.equals(round.prompt,originalPrompt.getBytes(StandardCharsets.UTF_8))
+                        &&Arrays.equals(round.system,originalSystem.getBytes(StandardCharsets.UTF_8))
+                        &&Arrays.equals(round.grammarBytes,grammar.text.getBytes(StandardCharsets.UTF_8)),
+                        "original accepted first Mini note round differs");
+            }
+            // Historical model-input binding, not a claim that the old AX remains fresh.
+            bind(task,observation,grammar);
+            for(Stamp stamp:round.inputs)stamp.verify();for(Stamp stamp:round.outputs)stamp.verify();
+            round.receipt.verify();round.delivery.verify();
+            Mobi0510Contract.receipt(round.outputs.get(0).read.bytes,round.request,task.identity.leaderPid,
+                    round.outputs.get(1).read.bytes,round.outputs.get(2).read.bytes,round.outputs.get(3).read.bytes);
+            need(rawText.equals(MobiMindContract.utf8(round.outputs.get(1).read.bytes))
+                    &&modelRunId.equals(round.id)&&appReceiptSha256.equals(round.receipt.sha),"Mini note response bytes changed");
+            task.parent.verify();verifyAssets(task);verifyLiveChild(task);adapter.requireNoteTask(originalTask);
+        }
+        JSONObject evidence(){
+            return new JSONObject().put("model_run_id",modelRunId).put("worker_generation",task.generation)
+                    .put("worker_pid",task.identity.leaderPid).put("app_uid",task.parent.uid)
+                    .put("request_sequence",round.sequence).put("model_maximum_tokens",round.maximum)
+                    .put("app_receipt",new JSONObject(round.receipt.ref())).put("app_delivery",new JSONObject(round.delivery.ref()))
+                    .put("native_receipt",new JSONObject(round.outputs.get(0).ref()))
+                    .put("native_raw",new JSONObject(round.outputs.get(1).ref()))
+                    .put("native_formatted_prompt",new JSONObject(round.outputs.get(2).ref()))
+                    .put("native_input_ids",new JSONObject(round.outputs.get(3).ref()))
+                    .put("original_inputs",new org.json.JSONArray(references(round.inputs)))
+                    .put("native_contract_valid",true).put("native_done_validated_before_live_callback",true)
+                    .put("first_accepted_model_round",true).put("worker_retained_for_same_task",true)
+                    .put("serialized_response_is_authority",false).put("grants_current_input_authority",false);
+        }
+    }
+
+    void requireNoteTask(CurrentTask original)throws Exception{
+        Task value=task;
+        need(GeneralAppMobiNoteProposal.configured(config)&&descriptor==Mobi0510ModelDescriptor.MINICPM47_35B
+                &&original!=null&&value!=null&&value.originalPreparation!=null
+                &&value.originalPreparation.binding==original&&value.originalPreparation.finished&&value.prepared
+                &&value.preparing==null&&!value.failed&&!value.ending&&!value.finishExpired&&!value.publicationFailed
+                &&value.lease.current()&&!value.lease.isCancellationRequested()&&engine.configuration()==config
+                &&value.session!=null&&value.identity!=null&&value.process!=null&&value.process.isAlive()
+                &&value.lease.ownsRequest(value.generation,value.token,value.cancellation,value.process)
+                &&SystemClock.elapsedRealtime()<value.taskDeadlineElapsed,"original prepared Mini note task retired");
+        original.requireCurrent();
+        bindTask(value,original.taskId,original.ownerSha256,original.backgroundGeneration,original.packageName,
+                original.displayId,original.taskDeadlineElapsedMillis,original.displayLeaseSha256,
+                original.taskOwnerEvidence(),original.displayLeaseEvidence());
+    }
+    Handle generateNoteBound(final CurrentTask original,String prompt,String system,
+            final CurrentObservation observation,final DecisionGrammar grammar,int maximum,long timeout,
+            final NoteCallback callback)throws Exception{
+        requireNoteTask(original);final Task value=task;
+        need(callback!=null&&observation!=null&&grammar!=null&&GeneralAppMobiNoteProposal.SCHEMA.equals(grammar.schema)
+                &&maximum==GeneralAppMobiNoteProposal.MAX_TOKENS&&timeout>=1000&&timeout<=85000,
+                "bounded original Mini note request required");
+        synchronized(value){need(value.rounds.isEmpty()&&value.current==null&&value.accepted==0,
+                "Mini note proposal must be the original first model request");}
+        original.requireCurrent();observation.requireCurrent();
+        return generateBound(prompt,system,observation,grammar,maximum,timeout,new Callback(){
+            public void onSuccess(String raw,String id){
+                try{
+                    requireNoteTask(original);final Round accepted;
+                    synchronized(value){
+                        need(task==value&&value.rounds.size()==1&&value.current==null&&value.accepted==1,
+                                "Mini note original round count changed");
+                        accepted=value.rounds.get(0);
+                        need(accepted.finished&&accepted.accepted&&!accepted.noteResponseClaimed
+                                &&accepted.id.equals(id)&&accepted.observation==observation&&accepted.grammar==grammar
+                                &&accepted.outputs.size()==4&&accepted.receipt!=null&&accepted.delivery!=null,
+                                "Mini note callback is not the original accepted round");
+                        accepted.noteResponseClaimed=true;
+                    }
+                    NoteResponse response=new NoteResponse(Mobi0510InferenceAdapter.this,value,accepted,original);
+                    need(response.rawText.equals(raw),"Mini note callback differs from original native raw bytes");
+                    response.requireCurrent(original,observation,grammar,prompt,system);callback.onResponse(response);
+                }catch(Exception failure){callback.onFailure(error(failure),false);}
+            }
+            public void onFailure(String error,boolean cleanupKnown){callback.onFailure(error,cleanupKnown);}
+        });
+    }
+
     private static void bind(Task task,CurrentObservation observation,DecisionGrammar grammar)throws Exception{
         need(task.taskId.equals(observation.taskId)&&grammar.authorization!=null&&task.taskId.equals(grammar.authorization.taskId)
                 &&observation.observationId.equals(grammar.observationId)&&observation.packageName.equals(grammar.currentPackage)

@@ -512,12 +512,168 @@ final class GeneralAppProductSearchTool {
         requireHomeChild(source,action,modelRun);
         return ((Child)action.toolChildOrigin).step.homePreparationDeadline(proposed);
     }
+
+    /** Retains only the actual first Child and already-written failed intent.
+     * This object is not created by model JSON, stored IDs or a successful input. */
+    static final class UnclaimedFinalRead {
+        private final GeneralAppObservation source,prepared;
+        private final ActionDecision action;private final String modelRun,record;
+        private final Child child;private final Thread thread;
+        private final long began,deadline;
+        private final GeneralAppObservation.StaleFrame failure;
+        private boolean used;
+        private UnclaimedFinalRead(GeneralAppObservation source,ActionDecision action,String modelRun,
+                GeneralAppObservation prepared,long began,long deadline,GeneralAppObservation.StaleFrame failure,
+                JSONObject record){
+            this.source=source;this.action=action;this.modelRun=modelRun;this.prepared=prepared;
+            this.began=began;this.deadline=deadline;this.failure=failure;this.record=record.toString();
+            this.child=(Child)action.toolChildOrigin;this.thread=Thread.currentThread();
+        }
+        private void require(GeneralAppObservation source,ActionDecision action,String modelRun,
+                long began,long deadline,GeneralAppObservation.StaleFrame failure)throws Exception{
+            need(!used&&Thread.currentThread()==thread&&this.source==source&&this.action==action
+                    &&this.modelRun.equals(modelRun)&&this.began==began&&this.deadline==deadline
+                    &&this.failure==failure&&action.toolChildOrigin==child,"FINAL_UNCLAIMED_LIVE_CUSTODY");
+            requireHomeChild(source,action,modelRun);child.grant.requireCurrent();
+            source.requireProductSearchWorkflowSource();prepared.requireProductSearchWorkflowSource();
+            need(source.run==prepared.run&&source.run.resource==prepared.run.resource
+                    &&child.grant.run.actions==0&&child.grant.run.consumedAttempts.isEmpty()
+                    &&SystemClock.elapsedRealtime()<deadline,"FINAL_UNCLAIMED_NO_ACTION_OR_RENEWAL");
+        }
+    }
+    /** Called after writeNew(attempt.result) returned, while DispatchClaim is null. */
+    static UnclaimedFinalRead unclaimedFinalRead(GeneralAppObservation source,ActionDecision action,String modelRun,
+            GeneralAppObservation prepared,long began,long deadline,String attempt,byte[] claimBytes,byte[] resultBytes,
+            GeneralAppObservation.StaleFrame failure)throws Exception{
+        requireHomeChild(source,action,modelRun);Child child=(Child)action.toolChildOrigin;
+        child.grant.requireCurrent();
+        need(child.grant.run.actions==0&&child.grant.run.consumedAttempts.isEmpty()
+                &&child.step.ordinal==1&&!child.step.initialBack()&&source!=prepared
+                &&source.run==prepared.run&&source.run.resource==prepared.run.resource,
+                "FINAL_UNCLAIMED_FIRST_HOME_ONLY");
+        source.requireProductSearchWorkflowSource();prepared.requireProductSearchWorkflowSource();
+        need(GeneralAppObservation.targetStateChangedStale(failure)
+                ||GeneralAppObservation.targetSubtreeIdentityChangedStale(failure),"FINAL_UNCLAIMED_TYPED_CAUSE");
+        JSONObject record=unclaimedFinalReadRecord(child.step.binding().evidence(),child.step.evidence(),
+                source.evidence,prepared.evidence,attempt,claimBytes,resultBytes,began,deadline,failure.getMessage());
+        UnclaimedFinalRead result=new UnclaimedFinalRead(source,action,modelRun,prepared,began,deadline,failure,record);
+        result.require(source,action,modelRun,began,deadline,failure);return result;
+    }
+    /** Pure verification of already-returned bytes, not an input capability. */
+    static JSONObject unclaimedFinalReadRecord(JSONObject binding,JSONObject child,JSONObject source,JSONObject prepared,
+            String attempt,byte[] claimBytes,byte[] resultBytes,long began,long deadline,String refusal)throws Exception{
+        need(attempt!=null&&attempt.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+                &&claimBytes!=null&&resultBytes!=null&&claimBytes.length>0&&resultBytes.length>0
+                &&claimBytes.length<=262144&&resultBytes.length<=262144,"FINAL_UNCLAIMED_RECORD_BOUND");
+        need("GENERAL_APP_ACTION_AFTER_INTENT_GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED".equals(refusal)
+                ||"GENERAL_APP_ACTION_AFTER_INTENT_GENERAL_APP_AX_CONTINUITY_TARGET_SUBTREE_IDENTITY_CHANGED".equals(refusal),
+                "FINAL_UNCLAIMED_EXACT_REFUSAL");
+        JSONObject claim=new JSONObject(new String(claimBytes,StandardCharsets.UTF_8));
+        JSONObject result=new JSONObject(new String(resultBytes,StandardCharsets.UTF_8));
+        for(Iterator<String> keys=claim.keys();keys.hasNext();){String key=keys.next();
+            need(result.has(key)&&sameUnclaimedJson(claim.get(key),result.get(key)),"FINAL_UNCLAIMED_RESULT_CHANGED_INTENT");}
+        for(JSONObject row:new JSONObject[]{claim,result}){
+            need("hepta.general-app-action-attempt.v1".equals(row.getString("schema"))
+                    &&attempt.equals(row.getString("attempt_id"))&&"click".equals(row.getString("action"))
+                    &&"tool_workflow".equals(row.getString("actor_kind"))&&Boolean.FALSE.equals(row.get("model_issued"))
+                    &&Boolean.FALSE.equals(row.get("dispatch_attempted"))&&row.isNull("accepted")
+                    &&Boolean.FALSE.equals(row.get("physical_input"))&&Boolean.FALSE.equals(row.get("requires_human_confirmation"))
+                    &&row.isNull("confirmation_nonce")&&unclaimedLong(row,"text_utf8_bytes")==0
+                    &&row.isNull("text_sha256")&&!row.has("input_route"),"FINAL_UNCLAIMED_NO_INPUT");
+            for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256"})
+                need(binding.getString(key).equals(row.getString(key)),"FINAL_UNCLAIMED_BINDING");
+            need(binding.getString("parent_model_run_id").equals(row.getString("model_run_id"))
+                    &&binding.getString("parent_model_run_id").equals(row.getString("parent_model_run_id"))
+                    &&sameUnclaimedJson(child,row.getJSONObject("tool_workflow")),"FINAL_UNCLAIMED_CHILD");
+            need(source.getString("observation_id").equals(row.getString("observation_id"))
+                    &&prepared.getString("observation_id").equals(row.getString("fresh_observation_id"))
+                    &&source.getString("graph_sha256").equals(row.getString("source_graph_sha256"))
+                    &&prepared.getString("graph_sha256").equals(row.getString("graph_sha256"))
+                    &&source.getString("window_set_sha256").equals(row.getString("source_window_set_sha256"))
+                    &&"same_live_ax_identity_and_subtree".equals(row.getString("target_continuity")),"FINAL_UNCLAIMED_SOURCE_PREPARATION");
+            for(String key:new String[]{"display_id","window_id","task_id_android"})
+                need(unclaimedLong(source,key)==unclaimedLong(prepared,key)
+                        &&unclaimedLong(prepared,key)==unclaimedLong(row,key),"FINAL_UNCLAIMED_OWNED_WINDOW");
+        }
+        need(!claim.has("error")&&!claim.has("finished_elapsed_ms")&&!claim.has("final_input_read")
+                &&refusal.equals(result.getString("error")),"FINAL_UNCLAIMED_FAILED_RETURN_ONLY");
+        JSONObject last=result.getJSONObject("final_input_read");
+        need("hepta.general-app-final-input-read.v1".equals(last.getString("schema"))
+                &&Boolean.FALSE.equals(last.get("complete"))&&Boolean.FALSE.equals(last.get("proof_renewed"))
+                &&Boolean.FALSE.equals(last.get("input_or_model_replayed"))
+                &&Boolean.FALSE.equals(last.get("complete_graph_equality_required"))
+                &&"same_live_ax_identity_and_subtree".equals(last.getString("target_continuity"))
+                &&prepared.getString("graph_sha256").equals(last.getString("expected_graph_sha256"))
+                &&prepared.getString("window_set_sha256").equals(last.getString("expected_window_set_sha256"))
+                &&claim.getString("node_id").equals(last.getString("prepared_node_id")),"FINAL_UNCLAIMED_ORIGINAL_FINAL_READ");
+        long start=unclaimedLong(last,"started_elapsed_ms"),end=unclaimedLong(last,"finished_elapsed_ms");
+        long readLimit=unclaimedLong(last,"read_deadline_elapsed_ms"),finished=unclaimedLong(result,"finished_elapsed_ms");
+        need(unclaimedLong(source,"finished_elapsed_ms")<=began&&began<=unclaimedLong(prepared,"started_elapsed_ms")
+                &&unclaimedLong(prepared,"finished_elapsed_ms")<=start&&start<=end&&end<=finished
+                &&finished<readLimit&&readLimit<=deadline&&end-start<=2500
+                &&unclaimedLong(last,"original_observation_finished_elapsed_ms")==unclaimedLong(prepared,"finished_elapsed_ms")
+                &&unclaimedLong(last,"original_preparation_deadline_elapsed_ms")==deadline,
+                "FINAL_UNCLAIMED_ORIGINAL_CLOCKS");
+        JSONArray passes=last.getJSONArray("product_final_ax_passes");int count=passes.length();
+        need((count==1||count==2)&&unclaimedLong(last,"graph_reads")==count
+                &&unclaimedLong(last,"maximum_complete_reads")==2
+                &&unclaimedLong(last,"original_started_elapsed_ms")==start
+                &&unclaimedLong(last,"original_deadline_elapsed_ms")==readLimit
+                &&Boolean.FALSE.equals(last.get("original_deadlines_extended"))
+                &&Boolean.FALSE.equals(last.get("grants_action_authority")),"FINAL_UNCLAIMED_BOUNDED_FINAL_READ");
+        JSONObject pass=passes.getJSONObject(count-1);
+        need(unclaimedLong(pass,"ordinal")==count&&Boolean.TRUE.equals(pass.get("complete_graph"))
+                &&Boolean.FALSE.equals(pass.get("target_and_path_verified"))&&Boolean.FALSE.equals(pass.get("retained"))
+                &&Boolean.TRUE.equals(pass.get("returned_graph_closed"))&&"target_and_path".equals(pass.getString("phase"))
+                &&refusal.equals(pass.getString("failure_code"))
+                &&start<=unclaimedLong(pass,"started_elapsed_ms")
+                &&unclaimedLong(pass,"started_elapsed_ms")<=unclaimedLong(pass,"graph_finished_elapsed_ms")
+                &&unclaimedLong(pass,"graph_finished_elapsed_ms")<=unclaimedLong(pass,"finished_elapsed_ms")
+                &&unclaimedLong(pass,"finished_elapsed_ms")<=end,"FINAL_UNCLAIMED_COMPLETE_REJECTED_READ");
+        return new JSONObject().put("schema","hepta.product-home-unclaimed-final-read.v1")
+                .put("attempt_id",attempt).put("prepared_observation_id",prepared.getString("observation_id"))
+                .put("claim_name","attempt-"+attempt+".claim.json").put("claim_bytes",claimBytes.length)
+                .put("claim_sha256",GeneralAppContract.sha(claimBytes))
+                .put("result_name","attempt-"+attempt+".result.json").put("result_bytes",resultBytes.length)
+                .put("result_sha256",GeneralAppContract.sha(resultBytes)).put("refusal_code",refusal)
+                .put("original_preparation_started_elapsed_ms",began).put("original_preparation_deadline_elapsed_ms",deadline)
+                .put("final_read_started_elapsed_ms",start).put("final_read_finished_elapsed_ms",end)
+                .put("final_read_deadline_elapsed_ms",readLimit).put("attempt_finished_elapsed_ms",finished)
+                .put("durable_intent_written",true).put("failed_result_written",true)
+                .put("dispatch_claim_issued",false).put("platform_input_attempted",false)
+                .put("input_replayed",false).put("original_deadlines_extended",false).put("grants_action_authority",false);
+    }
+    private static long unclaimedLong(JSONObject row,String key)throws Exception{
+        Object value=row.get(key);need(value instanceof Integer||value instanceof Long,"FINAL_UNCLAIMED_INTEGER");
+        return ((Number)value).longValue();
+    }
+    private static boolean sameUnclaimedJson(Object a,Object b)throws Exception{
+        if(a instanceof JSONObject&&b instanceof JSONObject){JSONObject x=(JSONObject)a,y=(JSONObject)b;
+            if(x.length()!=y.length())return false;
+            for(Iterator<String> keys=x.keys();keys.hasNext();){String key=keys.next();if(!y.has(key)||!sameUnclaimedJson(x.get(key),y.get(key)))return false;}return true;}
+        if(a instanceof JSONArray&&b instanceof JSONArray){JSONArray x=(JSONArray)a,y=(JSONArray)b;
+            if(x.length()!=y.length())return false;for(int i=0;i<x.length();i++)if(!sameUnclaimedJson(x.get(i),y.get(i)))return false;return true;}
+        return a.equals(b);
+    }
+
     /** Called only by Observation's private live-comparator classification,
      * before its attempt UUID/claim block. The old Child is retired first.
      * Rebuilt homepage hints require their own closed, complete-graph proof. */
     static ProductSearchWorkflow.UnclaimedHomePreparationChanged homeChangedBeforeClaim(GeneralAppObservation source,
             ActionDecision action,String modelRun,GeneralAppObservation rejected,long began,long deadline,
             GeneralAppObservation.StaleFrame failure)throws Exception{
+        return homeChangedBeforeClaim(source,action,modelRun,rejected,began,deadline,failure,null);
+    }
+    static ProductSearchWorkflow.UnclaimedHomePreparationChanged homeChangedAfterUnclaimedFinalRead(
+            GeneralAppObservation source,ActionDecision action,String modelRun,GeneralAppObservation rejected,
+            long began,long deadline,GeneralAppObservation.StaleFrame failure,UnclaimedFinalRead intent)throws Exception{
+        need(intent!=null,"FINAL_UNCLAIMED_LIVE_INTENT_REQUIRED");
+        intent.require(source,action,modelRun,began,deadline,failure);
+        return homeChangedBeforeClaim(source,action,modelRun,rejected,began,deadline,failure,intent);
+    }
+    private static ProductSearchWorkflow.UnclaimedHomePreparationChanged homeChangedBeforeClaim(
+            GeneralAppObservation source,ActionDecision action,String modelRun,GeneralAppObservation rejected,
+            long began,long deadline,GeneralAppObservation.StaleFrame failure,UnclaimedFinalRead intent)throws Exception{
         requireHomeChild(source,action,modelRun);Child child=(Child)action.toolChildOrigin;
         Grant grant=child.grant;
         boolean hintRebuilt=GeneralAppObservation.targetSubtreeIdentityChangedStale(failure);
@@ -548,8 +704,11 @@ final class GeneralAppProductSearchTool {
             requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);
         }else requireHomeReobservationIdentities(originalIdentities,rejectedIdentities,before.open.path);
         long now=SystemClock.elapsedRealtime();
-        ProductSearchWorkflow.UnclaimedHomePreparationChanged witness=hintRebuilt
-                ?child.step.changedHintSubtreeBeforeClaim(rejected.id,rejected.graph.sha256,
+        ProductSearchWorkflow.UnclaimedHomePreparationChanged witness=intent!=null
+                ?child.step.changedFinalReadBeforeClaim(rejected.id,rejected.graph.sha256,rejected.graph.window.set.sha256,
+                    rejected.started,rejected.completed,began,deadline,now,grant.run.actions,grant.run.consumedAttempts.size(),
+                    hintRebuilt?"target_hint_subtree_rebuilt":"target_subtree_state_changed",new JSONObject(intent.record))
+                :hintRebuilt?child.step.changedHintSubtreeBeforeClaim(rejected.id,rejected.graph.sha256,
                     rejected.graph.window.set.sha256,rejected.started,rejected.completed,began,deadline,now,
                     grant.run.actions,grant.run.consumedAttempts.size())
                 :child.step.changedBeforeClaim(rejected.id,rejected.graph.sha256,
@@ -557,6 +716,7 @@ final class GeneralAppProductSearchTool {
                     grant.run.actions,grant.run.consumedAttempts.size());
         MobiMindPrivateFiles.writeNew(new File(grant.resource.directory,"product-search-child-"+child.step.id+".preclaim.json"),
                 witness.evidence().toString().getBytes(StandardCharsets.UTF_8));
+        if(intent!=null)intent.used=true;
         return witness;
     }
     static void requireHomeReobservationIdentities(Map<String,Object> original,Map<String,Object> current,String targetPath){

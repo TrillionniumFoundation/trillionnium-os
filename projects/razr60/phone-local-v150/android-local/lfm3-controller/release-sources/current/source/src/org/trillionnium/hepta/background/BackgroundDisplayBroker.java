@@ -1517,7 +1517,8 @@ public final class BackgroundDisplayBroker {
                 ||(observation?!"window".equals(r.operation):
                     !((r.generalBack!=null&&GeneralAppBackRequest.OP.equals(r.operation))
                         ||(r.generalEditCommit!=null&&GeneralAppEditCommitRequest.OP.equals(r.operation))
-                        ||(r.generalVisual!=null&&!r.generalVisual.commit()&&GeneralAppVisualRequest.PREPARE.equals(r.operation)))))
+                        ||(r.generalVisual!=null&&!r.generalVisual.commit()
+                            &&(GeneralAppVisualRequest.PREPARE.equals(r.operation)||GeneralAppVisualRequest.PANEL_PREPARE.equals(r.operation))))))
             throw new BrokerProtocol.Refusal("GENERAL_WINDOW_REQUEST_BINDING_CHANGED");
         r.checkDeadline(SystemClock.elapsedRealtime(),expires);
         if(closing.get())throw new BrokerProtocol.Refusal("SESSION_CLOSING");
@@ -1631,7 +1632,12 @@ public final class BackgroundDisplayBroker {
         final java.util.Map<String,Object> proof=new java.util.LinkedHashMap<String,Object>(visual.evidence());
         proof.put("phase","commit_consumed");proof.put("prepared_read",new JSONObject(prepared.evidence()));
         proof.put("attempt_consumed",true);proof.put("physical_input",false);proof.put("replay_allowed",false);
-        proof.put("atomic_compare_and_dispatch",false);proof.put("source_pixels_full_image_equality",true);
+        proof.put("atomic_compare_and_dispatch",false);
+        proof.put("source_pixels_full_image_equality",visual.pixelsSha256.equals(visual.freshPixelsSha256));
+        if(visual.calendarPanel()){
+            proof.put("calendar_panel_pixels_equal",visual.calendarPixelsSha256.equals(visual.freshCalendarPixelsSha256));
+            proof.put("pixel_freshness_scope",GeneralAppVisualRequest.PANEL_SCOPE);
+        }
         generalVisualRequestId=r.requestId;generalVisualEvidence=new JSONObject(proof);
         WindowInfosCapture capture=null;MotionEvent down=null,up=null;Throwable failure=null;boolean accepted=false;
         final GeneralAppVisualRequest.Attempt attempt=new GeneralAppVisualRequest.Attempt(visual);
@@ -1653,7 +1659,7 @@ public final class BackgroundDisplayBroker {
                 requireGeneralVisualPrepared(r,prepared,listener);
                 GeneralAppVisualChannels.Expected expected=new GeneralAppVisualChannels.Expected(config.profileTarget,
                         prepared.window,prepared.namespaceToken,prepared.namespaceUser,
-                        visual.width,visual.height,visual.rotation,visual.x,visual.y);
+                        visual.width,visual.height,visual.rotation,visual.x,visual.y,visual.calendarTop);
                 final GeneralAppVisualChannels.Match first=listener.bindGeneralVisual(expected,prepared.deadline);
                 if(!(first.target.inputToken instanceof IBinder)||!((IBinder)first.target.inputToken).isBinderAlive())
                     throw new BrokerProtocol.Refusal("GENERAL_VISUAL_TARGET_CHANNEL_DEAD");

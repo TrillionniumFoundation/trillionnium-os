@@ -1,0 +1,72 @@
+{
+  "actual_complete_owner_JAR_tests": {
+    "calendar": {
+      "cases": 132,
+      "checks": 399
+    },
+    "lfm": {
+      "cases": 34,
+      "checks": 147
+    },
+    "mini": {
+      "cases": 48,
+      "checks": 251
+    },
+    "note_consumer": {
+      "cases": 11,
+      "checks": 78
+    },
+    "product": {
+      "cases": 106,
+      "checks": 534
+    }
+  },
+  "actual_targeted_cases": 331,
+  "actual_targeted_checks": 1409,
+  "application_classes": 2305,
+  "class_scope": {
+    "added": 17,
+    "changed_existing": 109,
+    "unchanged": 2179
+  },
+  "compiled_app": {
+    "bytes": 6734865,
+    "sha256": "72b55a51f7a2cb5a8494d91458002547adf66be84e5d3ded98b3ac007fdf9cdc"
+  },
+  "evidence_scope": {
+    "LFM_native_sampling_tested": false,
+    "Mini_live_native_note_callback_tested": false,
+    "app47_device_matrix_executed": false,
+    "inherited_Java_suites_reexecuted_on535": false,
+    "model_executions": 0,
+    "original_failed_D_graph_available": false,
+    "parent533_qualification_reverified": true,
+    "phone_acceptance_not_inferred": true,
+    "phone_operations": 0,
+    "private_fixture_or_qualification_records_distributed": false,
+    "production_overlay": false,
+    "tests_reexecuted_by_public_export": false
+  },
+  "historical_reports_relabelled": false,
+  "java_sources": 510,
+  "live_business_qualified": false,
+  "passed": true,
+  "public_source_files": 637,
+  "public_source_manifest": {
+    "bytes": 115104,
+    "sha256": "b7db158312487541bdec44aeea56f095c11dd7dc503b79026eb8fc0648f7f644"
+  },
+  "runtime_scope": {
+    "members_unchanged": 81,
+    "native_members_unchanged": 60,
+    "native_rebuilt": false
+  },
+  "schema": "hepta.public535.host-qualification.v1",
+  "source_parent_version_code": 533,
+  "source_scope": {
+    "added": 2,
+    "changed_existing": 18,
+    "removed": 0
+  },
+  "version_code": 535
+}

@@ -636,6 +636,7 @@ final class GeneralAppSession {
         volatile LocalInference.CurrentTask originalBoundModelTask;
         volatile GeneralAppLfmNoteProposal.Request lfmNoteRequest;
         volatile GeneralAppQwenNoteProposal.Request qwenNoteRequest;
+        volatile GeneralAppMobiNoteProposal.Request mobiNoteRequest;
         GeneralAppNotallyWriteTool.Grant notallyWriteGrant;
         GeneralAppProductSearchTool.Grant productSearchGrant;
         GeneralAppCalculatorTool.Grant calculatorToolGrant;
@@ -1506,11 +1507,12 @@ final class GeneralAppSession {
 
         private boolean wantsNotallyWriteWorkflow(){
             LocalRuntimeConfig config=runtime.configuration();
-            return (config.litert021TextToolsConfiguration()||((GeneralAppLfmNoteProposal.configured(config)||GeneralAppQwenNoteProposal.configured(config))
+            return (config.litert021TextToolsConfiguration()||((GeneralAppLfmNoteProposal.configured(config)||GeneralAppQwenNoteProposal.configured(config)||GeneralAppMobiNoteProposal.configured(config))
                     &&notes.exactTask()&&!notes.writeForbidden))
                     &&resource!=null&&NotallyWriteWorkflow.PACKAGE.equals(resource.target().packageName);
         }
         private JSONObject executeNotallyWrite(GeneralAppObservation context)throws Exception{
+            if(GeneralAppMobiNoteProposal.configured(runtime.configuration()))return executeMobiNotallyWrite(context);
             if(GeneralAppLfmNoteProposal.configured(runtime.configuration()))return executeLfmNotallyWrite(context);
             if(GeneralAppQwenNoteProposal.configured(runtime.configuration()))return executeQwenNotallyWrite(context);
             requireCurrent();context.requireNotallyWorkflowSource();
@@ -1712,6 +1714,78 @@ final class GeneralAppSession {
                     .put("image_captured",false).put("image_sha256",JSONObject.NULL)
                     .put("model_maximum_tokens",GeneralAppQwenNoteProposal.MAX_TOKENS).put("model_profile",runtime.configuration().profile.id)
                     .put("raw",proposal.rawText).put("qwen35_tools",JSONObject.NULL).put("qwen_note_proposal",proposal.evidence())
+                    .put("context_observation_used_as_model_input",false).put("external_model_used",false)
+                    .toString().getBytes(StandardCharsets.UTF_8));
+            proposal.requireCurrent(original,request);
+            session.state(this,"本机 write_note 提案已核对原指令，正在后台创建、保存并重新打开逐字核验……");
+            return GeneralAppNotallyWriteTool.execute(this,original,request,proposal,context);
+        }
+
+        /** One original Mobi NPU callback issues the proposal; existing children execute it. */
+        private JSONObject executeMobiNotallyWrite(GeneralAppObservation context)throws Exception{
+            requireCurrent();context.requireNotallyWorkflowSource();
+            if(!wantsNotallyWriteWorkflow()||!GeneralAppMobiNoteProposal.configured(runtime.configuration())
+                    ||!notes.exactTask()||notes.writeForbidden||mobiNoteRequest!=null||originalBoundModelTask==null
+                    ||notallyWriteGrant!=null||round!=null||modelRounds!=0||actions!=0
+                    ||!(inference instanceof RuntimeInferenceAdapter))
+                throw new IllegalStateException("GENERAL_MOBI_NOTALLY_ORIGINAL_PROPOSAL_REQUIRED");
+            final GeneralAppMobiNoteProposal.Request request=GeneralAppMobiNoteProposal.create(
+                    this,context);
+            mobiNoteRequest=request;request.requireScope();
+            final LocalInference.CurrentTask original=request.originalTask;
+            final DecisionGrammar grammar=DecisionGrammar.createMobiNoteProposal(request,request.frame);
+            final long began=SystemClock.elapsedRealtime(),grace=inference.requestCompletionGraceMillis();
+            final long timeout=Math.min(generalRequestTimeout(runtime.configuration(),began,context.started,workDeadline(),grace),
+                    workDeadline()-began-grace);
+            if(timeout<5000)throw new IllegalStateException("GENERAL_MOBI_NOTALLY_ORIGINAL_PROPOSAL_BUDGET");
+            final long nativeDeadline=began+timeout;
+            final Round pending=new Round(new Round.Authority(){
+                public void requireCurrent(){Run.this.requireCurrent();}
+                public boolean cancelled(){return Run.this.cancelled();}
+                public boolean owns(Round value){return round==value;}
+            },context.id,Math.min(workDeadline(),nativeDeadline+grace));
+            final AtomicReference<GeneralAppMobiNoteProposal.Proposal> accepted=new AtomicReference<>();
+            round=pending;boolean returned=false;GeneralAppMobiNoteProposal.Proposal proposal;
+            try{
+                session.state(this,"本机 NPU 模型正在把原指令转换为一次 write_note 工具提案……");
+                pending.publishHandle(modelCall(()->request.submit(pending,nativeDeadline,pending.deadline,
+                        new GeneralAppMobiNoteProposal.Callback(){
+                    public void onProposal(GeneralAppMobiNoteProposal.Request exact,GeneralAppMobiNoteProposal.Proposal value){
+                        synchronized(pending){
+                            try{
+                                if(exact!=request||value==null)throw new IllegalStateException("GENERAL_MOBI_NOTALLY_FOREIGN_CALLBACK");
+                                value.requireCurrent(original,request);
+                                if(!accepted.compareAndSet(null,value))return;
+                                pending.success(value.rawText,value.modelRunId,SystemClock.elapsedRealtime());
+                            }catch(Exception failure){pending.failure(HeptaAccessibilityService.message(failure),SystemClock.elapsedRealtime());}
+                        }
+                    }
+                    public void onFailure(String error,boolean cleanupKnown){pending.failure(error,SystemClock.elapsedRealtime());}
+                })));
+                if(cancelled())pending.cancel();
+                while(!pending.done.await(100,TimeUnit.MILLISECONDS)){
+                    requireCurrent();
+                    if(SystemClock.elapsedRealtime()>=pending.deadline){
+                        pending.cancel();throw new IllegalStateException("GENERAL_MOBI_NOTALLY_PROPOSAL_EXPIRED");
+                    }
+                }
+                requireCurrent();pending.requireAccepted();proposal=accepted.get();
+                if(proposal==null||!proposal.rawText.equals(pending.raw)||!proposal.modelRunId.equals(pending.modelRunId))
+                    throw new IllegalStateException("GENERAL_MOBI_NOTALLY_ACCEPTED_PROPOSAL_CHANGED");
+                proposal.requireCurrent(original,request);returned=true;
+            }finally{if(returned)pending.retire();else pending.cancel();if(round==pending)round=null;}
+            requireCurrent();modelRounds++;
+            MobiMindPrivateFiles.writeNew(new File(resource.directory,"model-"+proposal.modelRunId+".json"),new JSONObject()
+                    .put("schema","hepta.general-app-model-response.v1").put("task_id",task).put("observation_id",context.id)
+                    .put("model_run_id",proposal.modelRunId).put("runtime_generation",runtime.id).put("grammar_schema",grammar.schema)
+                    .put("model_request_started_elapsed_ms",began).put("original_model_deadline_elapsed_ms",nativeDeadline)
+                    .put("original_round_deadline_elapsed_ms",pending.deadline).put("app_callback_elapsed_ms",pending.acceptedElapsedMs)
+                    .put("app_model_record_elapsed_ms",SystemClock.elapsedRealtime())
+                    .put("grammar_sha256",grammar.sha256).put("prompt_utf8_bytes",intent.owner.getBytes(StandardCharsets.UTF_8).length)
+                    .put("prompt_sha256",GeneralAppContract.sha(intent.owner.getBytes(StandardCharsets.UTF_8)))
+                    .put("image_captured",false).put("image_sha256",JSONObject.NULL)
+                    .put("model_maximum_tokens",GeneralAppMobiNoteProposal.MAX_TOKENS).put("model_profile",runtime.configuration().profile.id)
+                    .put("raw",proposal.rawText).put("qwen35_tools",JSONObject.NULL).put("mobi_note_proposal",proposal.evidence())
                     .put("context_observation_used_as_model_input",false).put("external_model_used",false)
                     .toString().getBytes(StandardCharsets.UTF_8));
             proposal.requireCurrent(original,request);

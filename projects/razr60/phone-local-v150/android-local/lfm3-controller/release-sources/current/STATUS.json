@@ -1,59 +1,34 @@
 {
   "application_dex_equal": true,
-  "candidate_kind": "complete-reviewed532-to533-source",
-  "complete_application_classes": 2288,
+  "complete_application_classes": 2305,
   "explicit_input_public_rebuild_passed": true,
   "final_phone_acceptance_status": "not_claimed_by_export",
-  "full_actual533_host_qualification_pending": false,
+  "formal_HOST_qualification_bound": true,
   "git_publication_performed": false,
-  "historical_installed_predecessor_version_code": 531,
-  "historical_report_versions": {
-    "CTRIP-HOST-TEST-RESULT.json": 530,
-    "HOST-QUALIFICATION531.json": 531,
-    "HOST-QUALIFICATION532.json": 532,
-    "NOTALLY-ORIGIN-HOST-TEST-RESULT.json": 525,
-    "NOTE-OWNER-HOST-TEST-RESULT.json": 525,
-    "ROUTING-HOST-TEST-RESULT.json": 527,
-    "UI-ENTRY-HOST-TEST-RESULT.json": 524
-  },
-  "historical_reports_are_current533_qualification": false,
+  "historical_installed_predecessor_version_code": 533,
+  "historical_reports_are_current535_qualification": false,
   "host_qualification_passed": true,
   "host_qualification_report": {
-    "bytes": 6529,
-    "sha256": "c0a314c1445fd3c66bff0c7f62a4b51fe161df5f8b0ef5a911aadc2cee0e9513"
+    "bytes": 1839,
+    "sha256": "df0eb972634c4345058a16478c178e4217690072a1934b56449fedb87614d9d0"
   },
   "installed": false,
   "native_runtime_rebuilt_from_source": false,
-  "note": "Exact public533 unsigned reconstruction and adopted HOST qualification. A separately signed peer533 artifact has been independently verified without signing again. Historical qualification reports retain their original snapshots. This export does not install, execute a model or operate a phone. Device acceptance is recorded separately.",
-  "owner_signed": true,
-  "owner_signing": {
-    "owner_installation_status": "not_inferred_by_export",
-    "owner_signature_adoption_checks": 4,
-    "owner_signed_APK_distributed": false,
-    "owner_signed_apk": {
-      "bytes": 71945315,
-      "sha256": "7b102d3d9b5bd126ee74d030400918e5205a65c175efa5facc55d959e18735f2"
-    },
-    "owner_signed_artifact_verified": true,
-    "owner_signing_repeated": false,
-    "owner_signing_source": "existing_peer_signature",
-    "signer_invocations_by_public_export": 0
-  },
+  "note": "Unsigned public reconstruction and HOST source qualification only. Historical reports retain their original scope. Actual signed installation and phone business acceptance are separate.",
+  "owner_full_build_passed": true,
   "owner_signing_and_installation_status_not_inferred": true,
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
   "production_class_and_jar_bytes_equal": true,
-  "public_base_version_code": 532,
-  "public_reconstruction_installed": false,
-  "public_reconstruction_signed": false,
+  "public_base_version_code": 533,
   "public_source_verified": true,
   "resources_equal": true,
   "runtime_members_changed": 0,
   "runtime_members_unchanged": 81,
   "schema": "hepta.public-current-status.v1",
   "signed": false,
-  "source_parent_version_code": 532,
+  "source_parent_version_code": 533,
   "status_domain": "public_unsigned_reconstruction_and_HOST_qualification",
-  "version_code": 533,
-  "version_name": "0.533.0-local-bg-litert"
+  "version_code": 535,
+  "version_name": "0.535.0-local-bg-litert"
 }

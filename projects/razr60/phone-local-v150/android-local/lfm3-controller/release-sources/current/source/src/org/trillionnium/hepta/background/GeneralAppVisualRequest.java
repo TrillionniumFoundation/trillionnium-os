@@ -14,29 +14,44 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class GeneralAppVisualRequest {
     public static final int VERSION=8;
     public static final String PREPARE="general_app_visual_prepare",CLICK="general_app_visual_click";
+    public static final String PANEL_PREPARE="general_app_calendar_panel_prepare",PANEL_CLICK="general_app_calendar_panel_click";
+    public static final String PANEL_SCHEMA="hepta.general-app-calendar-panel-input.v1";
+    public static final String PANEL_SCOPE="ctrip1779_complete_modal_calendar_v1";
+    public static boolean operation(String value){
+        return PREPARE.equals(value)||CLICK.equals(value)||PANEL_PREPARE.equals(value)||PANEL_CLICK.equals(value);
+    }
     public static final String SCHEMA="hepta.general-app-visual-input.v1";
     private static final Set<String> BASE=Collections.unmodifiableSet(new LinkedHashSet<String>(Arrays.asList(
             "version","op","request_id","generation","deadline_elapsed_ms","package","target_sha256",
             "display_scope_sha256","window_id","task_id","owner_task_id","owner_sha256","model_run_id",
             "observation_id","graph_sha256","window_set_sha256","attempt_id","window_ownership_wire",
             "image_sha256","pixels_sha256","width","height","rotation","x","y")));
-    private static final Set<String> COMMIT;
+    private static final Set<String> COMMIT,PANEL_BASE,PANEL_COMMIT;
     static {
         Set<String> fields=new LinkedHashSet<String>(BASE);
         fields.addAll(Arrays.asList("preparation_id","fresh_observation_id","fresh_capture_started_elapsed_ms",
                 "fresh_capture_finished_elapsed_ms","fresh_image_sha256","fresh_pixels_sha256"));
         COMMIT=Collections.unmodifiableSet(fields);
+        Set<String> panel=new LinkedHashSet<String>(BASE);
+        panel.addAll(Arrays.asList("calendar_grant_id","calendar_date","calendar_reading_sha256",
+                "calendar_panel_layout_sha256","calendar_panel_top","calendar_panel_pixels_sha256"));
+        PANEL_BASE=Collections.unmodifiableSet(panel);
+        panel=new LinkedHashSet<String>(COMMIT);panel.addAll(PANEL_BASE);
+        panel.add("fresh_calendar_panel_pixels_sha256");PANEL_COMMIT=Collections.unmodifiableSet(panel);
     }
     public final String operation,requestId,generation,packageName,targetSha256,scopeSha256,ownerTask,ownerSha256;
     public final String modelRun,observation,graphSha256,windowSetSha256,attemptId,windowWire,imageSha256,pixelsSha256;
     public final String preparationId,freshObservation,freshImageSha256,freshPixelsSha256;
     public final int windowId,taskId,width,height,rotation,x,y;
     public final long deadline,freshStarted,freshFinished;
+    public final String calendarGrant,calendarDate,calendarReadingSha256,calendarLayoutSha256,calendarPixelsSha256,freshCalendarPixelsSha256;
+    public final int calendarTop;
 
     private GeneralAppVisualRequest(Map<String,Object> m)throws BrokerProtocol.Refusal {
         operation=string(m,"op");
-        need(number(m,"version")==VERSION&&(PREPARE.equals(operation)||CLICK.equals(operation))
-                &&m.keySet().equals(CLICK.equals(operation)?COMMIT:BASE),"GENERAL_VISUAL_FIELDS");
+        need(number(m,"version")==VERSION&&operation(operation)
+                &&m.keySet().equals(calendarPanel()?(commit()?PANEL_COMMIT:PANEL_BASE):(commit()?COMMIT:BASE)),
+                "GENERAL_VISUAL_FIELDS");
         requestId=string(m,"request_id");generation=string(m,"generation");packageName=string(m,"package");
         targetSha256=string(m,"target_sha256");scopeSha256=string(m,"display_scope_sha256");
         ownerTask=string(m,"owner_task_id");ownerSha256=string(m,"owner_sha256");modelRun=string(m,"model_run_id");
@@ -54,7 +69,22 @@ public final class GeneralAppVisualRequest {
                 &&ProfileIdentity.hash(imageSha256)&&ProfileIdentity.hash(pixelsSha256)&&deadline>0
                 &&windowWire.length()<=GeneralAppBackRequest.MAX_WINDOW_WIRE_CHARS&&windowWire.matches("[A-Za-z0-9_-]+"),
                 "GENERAL_VISUAL_IDENTITY");
-        if(CLICK.equals(operation)) {
+        if(calendarPanel()){
+            calendarGrant=string(m,"calendar_grant_id");calendarDate=string(m,"calendar_date");
+            calendarReadingSha256=string(m,"calendar_reading_sha256");calendarLayoutSha256=string(m,"calendar_panel_layout_sha256");
+            calendarPixelsSha256=string(m,"calendar_panel_pixels_sha256");calendarTop=integer(m,"calendar_panel_top",1,height-1);
+            need("ctrip.android.view".equals(packageName)&&hex32(calendarGrant)&&calendarDate.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")
+                    &&ProfileIdentity.hash(calendarReadingSha256)&&ProfileIdentity.hash(calendarLayoutSha256)
+                    &&ProfileIdentity.hash(calendarPixelsSha256)&&4L*calendarTop<=height&&y>=calendarTop,
+                    "GENERAL_CALENDAR_PANEL_SCOPE");
+            try{java.time.LocalDate.parse(calendarDate);}catch(RuntimeException invalid){throw new BrokerProtocol.Refusal("GENERAL_CALENDAR_PANEL_DATE");}
+            freshCalendarPixelsSha256=commit()?string(m,"fresh_calendar_panel_pixels_sha256"):null;
+            if(commit())need(ProfileIdentity.hash(freshCalendarPixelsSha256),"GENERAL_CALENDAR_PANEL_FRESH_DIGEST");
+        }else{
+            calendarGrant=null;calendarDate=null;calendarReadingSha256=null;calendarLayoutSha256=null;
+            calendarPixelsSha256=null;freshCalendarPixelsSha256=null;calendarTop=-1;
+        }
+        if(commit()) {
             preparationId=string(m,"preparation_id");freshObservation=string(m,"fresh_observation_id");
             freshImageSha256=string(m,"fresh_image_sha256");freshPixelsSha256=string(m,"fresh_pixels_sha256");
             freshStarted=number(m,"fresh_capture_started_elapsed_ms");freshFinished=number(m,"fresh_capture_finished_elapsed_ms");
@@ -68,7 +98,9 @@ public final class GeneralAppVisualRequest {
         }
     }
     static GeneralAppVisualRequest fromFields(Map<String,Object> m)throws BrokerProtocol.Refusal{return new GeneralAppVisualRequest(m);}
-    public boolean commit(){return CLICK.equals(operation);}
+    public boolean commit(){return CLICK.equals(operation)||PANEL_CLICK.equals(operation);}
+    public boolean calendarPanel(){return PANEL_PREPARE.equals(operation)||PANEL_CLICK.equals(operation);}
+    boolean equalFreshPixels(){return calendarPanel()?calendarPixelsSha256.equals(freshCalendarPixelsSha256):pixelsSha256.equals(freshPixelsSha256);}
     void authenticate(BrokerProtocol.Config config)throws BrokerProtocol.Refusal {
         need(config!=null&&config.generalAppLease&&config.profileTarget!=null&&config.publicOwnGroupScope!=null
                 &&config.profileTarget.profile.userId==10&&GeneralAppBudget.allowedTtl(config.ttlMs)
@@ -77,6 +109,9 @@ public final class GeneralAppVisualRequest {
                 &&targetSha256.equals(config.profileTarget.sha256)&&scopeSha256.equals(config.publicOwnGroupScope.sha256)
                 &&ownerTask.equals(config.publicOwnGroupScope.taskId)&&ownerSha256.equals(config.publicOwnGroupScope.ownerSha256),
                 "GENERAL_VISUAL_LEASE_MISMATCH");
+        if(calendarPanel())need(config.profileTarget.versionCode==1779&&config.profileTarget.apkHashes.size()==1
+                &&"666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa".equals(config.profileTarget.apkHashes.get("base")),
+                "GENERAL_CALENDAR_PANEL_INSTALLED_SCOPE");
         observed(config.profileTarget,config.generation,-1,-1);
     }
     WindowOwnership observed(ProfileInstallation target,String generation,int display,long now)throws BrokerProtocol.Refusal {
@@ -103,7 +138,11 @@ public final class GeneralAppVisualRequest {
                 &&graphSha256.equals(p.graphSha256)&&windowSetSha256.equals(p.windowSetSha256)
                 &&attemptId.equals(p.attemptId)&&windowWire.equals(p.windowWire)&&imageSha256.equals(p.imageSha256)
                 &&pixelsSha256.equals(p.pixelsSha256)&&windowId==p.windowId&&taskId==p.taskId
-                &&width==p.width&&height==p.height&&rotation==p.rotation&&x==p.x&&y==p.y&&deadline==p.deadline;
+                &&width==p.width&&height==p.height&&rotation==p.rotation&&x==p.x&&y==p.y&&deadline==p.deadline
+                &&calendarPanel()==p.calendarPanel()&&(!calendarPanel()||(calendarGrant.equals(p.calendarGrant)
+                    &&calendarDate.equals(p.calendarDate)&&calendarReadingSha256.equals(p.calendarReadingSha256)
+                    &&calendarLayoutSha256.equals(p.calendarLayoutSha256)&&calendarTop==p.calendarTop
+                    &&calendarPixelsSha256.equals(p.calendarPixelsSha256)));
     }
     public Map<String,Object> evidence() {
         Map<String,Object> m=new LinkedHashMap<String,Object>();m.put("schema",SCHEMA);m.put("input_protocol_version",VERSION);
@@ -116,6 +155,13 @@ public final class GeneralAppVisualRequest {
         m.put("fresh_observation_id",freshObservation);m.put("fresh_image_sha256",freshImageSha256);
         m.put("fresh_pixels_sha256",freshPixelsSha256);m.put("fresh_capture_started_elapsed_ms",freshStarted);
         m.put("fresh_capture_finished_elapsed_ms",freshFinished);m.put("serialized_fields_grant_authority",false);
+        if(calendarPanel()){
+            m.put("schema",PANEL_SCHEMA);m.put("pixel_freshness_scope",PANEL_SCOPE);
+            m.put("calendar_grant_id",calendarGrant);m.put("calendar_date",calendarDate);
+            m.put("calendar_reading_sha256",calendarReadingSha256);m.put("calendar_panel_layout_sha256",calendarLayoutSha256);
+            m.put("calendar_panel_top",calendarTop);m.put("calendar_panel_pixels_sha256",calendarPixelsSha256);
+            m.put("fresh_calendar_panel_pixels_sha256",freshCalendarPixelsSha256);
+        }
         return Collections.unmodifiableMap(m);
     }
     interface Current {void requireCurrent()throws Exception;}

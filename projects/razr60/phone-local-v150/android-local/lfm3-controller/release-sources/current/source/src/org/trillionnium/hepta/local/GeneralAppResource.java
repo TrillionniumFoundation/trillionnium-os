@@ -331,9 +331,20 @@ final class GeneralAppResource {
                     ||!generation.equals(source.frame.backgroundGeneration)||!selected.target.packageName.equals(action.packageName))
                 throw new IllegalStateException("GENERAL_VISUAL_SOURCE_BINDING_CHANGED");
             source.requireStoredImage();window.requireMatches(selected.target,generation,display,window.windowId,window.taskId,now);
+            final GeneralAppCalendarDateTool.Child typedCalendarChild=action.calendarPoint()
+                    &&action.toolChildOrigin instanceof GeneralAppCalendarDateTool.Child
+                    ?(GeneralAppCalendarDateTool.Child)action.toolChildOrigin:null;
+            if(action.calendarPoint()&&typedCalendarChild==null)
+                throw new IllegalStateException("GENERAL_CALENDAR_PANEL_LIVE_CHILD_REQUIRED");
+            // A valid typed date with an unsupported pure layout keeps the original
+            // whole-image protocol. There is no downgrade after a panel ticket exists.
+            final GeneralAppCalendarDateTool.Child calendarChild=typedCalendarChild!=null
+                    &&typedCalendarChild.panel!=null?typedCalendarChild:null;
+            if(calendarChild!=null)calendarChild.requirePanel(calendarChild.view,source);
             long deadline=preparedBackDeadline(now,expires,window.expiresElapsedMs,originalDeadline);
             JSONObject request=new JSONObject().put("version",org.trillionnium.hepta.background.GeneralAppVisualRequest.VERSION)
-                    .put("op",org.trillionnium.hepta.background.GeneralAppVisualRequest.PREPARE).put("request_id",UUID.randomUUID().toString())
+                    .put("op",calendarChild==null?org.trillionnium.hepta.background.GeneralAppVisualRequest.PREPARE:
+                            org.trillionnium.hepta.background.GeneralAppVisualRequest.PANEL_PREPARE).put("request_id",UUID.randomUUID().toString())
                     .put("generation",generation).put("deadline_elapsed_ms",deadline).put("package",selected.target.packageName)
                     .put("target_sha256",selected.target.sha256).put("display_scope_sha256",scope.sha256)
                     .put("window_id",window.windowId).put("task_id",window.taskId).put("owner_task_id",task).put("owner_sha256",intent.ownerSha256)
@@ -341,6 +352,12 @@ final class GeneralAppResource {
                     .put("attempt_id",attempt).put("window_ownership_wire",window.wire()).put("image_sha256",source.frame.imageSha256)
                     .put("pixels_sha256",source.pixelsSha256).put("width",source.frame.width).put("height",source.frame.height)
                     .put("rotation",source.frame.rotation).put("x",action.x).put("y",action.y);
+            if(calendarChild!=null)request.put("calendar_grant_id",calendarChild.grant.id)
+                    .put("calendar_date",calendarChild.grant.date.toString())
+                    .put("calendar_reading_sha256",calendarChild.reading.sha256)
+                    .put("calendar_panel_layout_sha256",calendarChild.panel.sha256)
+                    .put("calendar_panel_top",calendarChild.panel.top)
+                    .put("calendar_panel_pixels_sha256",calendarChild.panelPixelsSha256);
             BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
             BackgroundSession.RootRpcReply actual=null;String failure=null;
             try {
@@ -355,7 +372,7 @@ final class GeneralAppResource {
                 fresh.requireMatches(selected.target,generation,display,window.windowId,window.taskId,SystemClock.elapsedRealtime());
                 if(fresh.parentTaskId!=window.parentTaskId||!fresh.taskTokenId.equals(window.taskTokenId))
                     throw new IllegalStateException("GENERAL_VISUAL_PREPARATION_TASK_CHANGED");
-                PreparedVisual prepared=new PreparedVisual(request,proof,source,fresh);
+                PreparedVisual prepared=new PreparedVisual(request,proof,source,fresh,calendarChild);
                 prepared.requireReady();return prepared;
             } catch(Exception error){failure=HeptaAccessibilityService.message(error);throw error;}
             finally {writeVisualRpc(request,actual,failure,"prepare");}
@@ -363,6 +380,15 @@ final class GeneralAppResource {
         private void requireVisualReceiptBinding(JSONObject request,JSONObject input)throws Exception {
             if(input.getInt("input_protocol_version")!=org.trillionnium.hepta.background.GeneralAppVisualRequest.VERSION)
                 throw new IllegalStateException("GENERAL_VISUAL_RECEIPT_PROTOCOL");
+            if(request.has("calendar_grant_id")){
+                for(String field:new String[]{"calendar_grant_id","calendar_date","calendar_reading_sha256",
+                        "calendar_panel_layout_sha256","calendar_panel_pixels_sha256"})
+                    if(!request.getString(field).equals(input.getString(field)))
+                        throw new IllegalStateException("GENERAL_CALENDAR_PANEL_RECEIPT_"+field);
+                if(request.getInt("calendar_panel_top")!=input.getInt("calendar_panel_top")
+                        ||!GeneralAppCalendarPanel.REVISION.equals(input.getString("pixel_freshness_scope")))
+                    throw new IllegalStateException("GENERAL_CALENDAR_PANEL_RECEIPT_SCOPE");
+            }
             for(String field:new String[]{"request_id","generation","attempt_id","owner_task_id","owner_sha256","model_run_id",
                     "observation_id","graph_sha256","window_set_sha256","target_sha256","display_scope_sha256","image_sha256","pixels_sha256"})
                 if(!request.getString(field).equals(input.getString(field)))throw new IllegalStateException("GENERAL_VISUAL_RECEIPT_BINDING_"+field);
@@ -383,11 +409,15 @@ final class GeneralAppResource {
          * object. Wire fields cannot construct it or renew its input deadline. */
         final class PreparedVisual {
             final GeneralAppVisualCapture source;final WindowOwnership window;
+            final GeneralAppCalendarDateTool.Child calendarChild;
             final String id;final long preparedAt,inputDeadline,requestDeadline;
             private final JSONObject request;private final Thread thread=Thread.currentThread();
             private boolean captureIssued,entered,discarded;
-            private PreparedVisual(JSONObject request,JSONObject proof,GeneralAppVisualCapture source,WindowOwnership window)throws Exception {
-                this.request=new JSONObject(request.toString());this.source=source;this.window=window;
+            private PreparedVisual(JSONObject request,JSONObject proof,GeneralAppVisualCapture source,WindowOwnership window,
+                    GeneralAppCalendarDateTool.Child calendarChild)throws Exception {
+                this.request=new JSONObject(request.toString());this.source=source;this.window=window;this.calendarChild=calendarChild;
+                if((calendarChild!=null)!=request.has("calendar_grant_id"))
+                    throw new IllegalStateException("GENERAL_CALENDAR_PANEL_PRIVATE_REQUEST_SCOPE");
                 id=proof.getString("preparation_id");preparedAt=proof.getLong("prepared_elapsed_ms");
                 inputDeadline=proof.getLong("input_deadline_elapsed_ms");requestDeadline=request.getLong("deadline_elapsed_ms");
                 long now=SystemClock.elapsedRealtime();
@@ -419,6 +449,14 @@ final class GeneralAppResource {
             void beginCapture()throws Exception {
                 requireReady();if(captureIssued)throw new IllegalStateException("GENERAL_VISUAL_CAPTURE_ALREADY_ISSUED");captureIssued=true;
             }
+            void requirePixelScope(GeneralAppObservation view)throws Exception{
+                requireReady();
+                if(calendarChild!=null)calendarChild.requirePanel(view,source);
+            }
+            boolean matchesPixels(String full,String panel){
+                return calendarChild==null?source.pixelsSha256.equals(full)
+                        :calendarChild.panelPixelsSha256.equals(panel);
+            }
             /** Local retirement only; it neither cancels nor renews the broker ticket.
              * The broker retains its reservation until the original 1500ms expiry. */
             void discardUnsentCapture(GeneralAppVisualCapture.UnsentPixelsChanged rejected,String attempt)throws Exception {
@@ -430,11 +468,14 @@ final class GeneralAppResource {
             JSONObject send(GeneralAppVisualCapture.Fresh fresh)throws Exception {
                 requireReady();if(!captureIssued||fresh==null)throw new IllegalStateException("GENERAL_VISUAL_NEW_CAPTURE_REQUIRED");
                 fresh.requireFor(source,this);entered=true;
-                JSONObject commit=new JSONObject(request.toString()).put("op",org.trillionnium.hepta.background.GeneralAppVisualRequest.CLICK)
+                JSONObject commit=new JSONObject(request.toString()).put("op",calendarChild==null?
+                        org.trillionnium.hepta.background.GeneralAppVisualRequest.CLICK:
+                        org.trillionnium.hepta.background.GeneralAppVisualRequest.PANEL_CLICK)
                         .put("request_id",UUID.randomUUID().toString()).put("preparation_id",id)
                         .put("fresh_observation_id",fresh.id).put("fresh_capture_started_elapsed_ms",fresh.requested)
                         .put("fresh_capture_finished_elapsed_ms",fresh.finished).put("fresh_image_sha256",fresh.sha256)
                         .put("fresh_pixels_sha256",fresh.pixelsSha256);
+                if(calendarChild!=null)commit.put("fresh_calendar_panel_pixels_sha256",fresh.panelPixelsSha256);
                 BrokerProtocol.Request.parse(commit.toString().getBytes(StandardCharsets.UTF_8));
                 BackgroundSession.RootRpcReply actual=null;String failure=null;
                 try {
@@ -444,6 +485,8 @@ final class GeneralAppResource {
                             (int)Math.min(10000,requestDeadline-now+500),owner::cancelled,selected.choice);
                     JSONObject reply=acceptResponse(actual,commit,false);JSONObject input=reply.getJSONObject("general_app_visual_input");
                     requireVisualReceiptBinding(commit,input);
+                    if(calendarChild!=null&&!fresh.panelPixelsSha256.equals(input.getString("fresh_calendar_panel_pixels_sha256")))
+                        throw new IllegalStateException("GENERAL_CALENDAR_PANEL_FRESH_RECEIPT");
                     if(!id.equals(input.getString("preparation_id"))||!fresh.id.equals(input.getString("fresh_observation_id"))
                             ||!fresh.sha256.equals(input.getString("fresh_image_sha256"))
                             ||!fresh.pixelsSha256.equals(input.getString("fresh_pixels_sha256"))

@@ -561,7 +561,7 @@ public final class BrokerProtocol {
                 else { int start = p; while (p < text.length() && Character.isDigit(text.charAt(p))) p++;
                     value = Long.valueOf(decimal(text.substring(start, p))); }
                 if (result.containsKey(key)) throw new Refusal("DUPLICATE_FIELD");
-                result.put(key, value); if (result.size() > 32) throw new Refusal("REQUEST_FIELDS");
+                result.put(key, value); if (result.size() > 39) throw new Refusal("REQUEST_FIELDS");
                 ws(); if (p < text.length() && text.charAt(p) == '}') { p++; break; }
                 take(',');
             }
@@ -569,7 +569,10 @@ public final class BrokerProtocol {
             // The larger key count and window scalar are closed to the exact
             // v8 visual domain; all prior domains retain their original limits.
             boolean visual=Long.valueOf(GeneralAppVisualRequest.VERSION).equals(result.get("version"))
-                    &&(GeneralAppVisualRequest.PREPARE.equals(result.get("op"))||GeneralAppVisualRequest.CLICK.equals(result.get("op")));
+                    &&result.get("op") instanceof String&&GeneralAppVisualRequest.operation((String)result.get("op"));
+            boolean panel=visual&&(GeneralAppVisualRequest.PANEL_PREPARE.equals(result.get("op"))
+                    ||GeneralAppVisualRequest.PANEL_CLICK.equals(result.get("op")));
+            if(result.size()>32&&!panel)throw new Refusal("REQUEST_FIELDS");
             boolean edit=Long.valueOf(GeneralAppEditCommitRequest.VERSION).equals(result.get("version"))
                     &&GeneralAppEditCommitRequest.OP.equals(result.get("op"));
             if(result.size()>24&&!visual&&!edit)throw new Refusal("REQUEST_FIELDS");

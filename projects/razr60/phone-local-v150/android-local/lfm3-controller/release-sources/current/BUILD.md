@@ -1,58 +1,40 @@
-# Build the public 533 source candidate
+# Reconstruct the public Hepta 535 application
 
-The public entry point compiles every Java file in the public source manifest,
-compares every produced class with the final 533 application class inventory,
-runs D8, builds the manifest and resources, and packages an unsigned diagnostic
-APK from the explicitly pinned runtime inputs. It does not sign or install.
+The public source manifest covers 637 text files, including all 510 production
+Java sources. Verify it without a phone, model, Android SDK or network:
 
-The configuration supplies canonical local paths for five tools and eight
-compiler dependencies. `EXTERNAL-INPUTS.json` fixes their bytes, SHA-256 values
-and classpath order. `CONFIG.example.json` contains placeholders only; keep the
-real configuration outside the checkout. Runtime files go in an authorized
-local directory with the exact APK-relative layout listed in the same lock.
-
-```bash
-python3 -B build/verify_public_source.py
-python3 -B build/build_public.py \
-  --config /absolute/path/to/build-config.json \
-  --runtime-root /absolute/path/to/authorized-runtime \
-  --out /absolute/path/to/new-public533-build
+```sh
+python3 -I -B build/verify_public_source.py --root .
 ```
 
-Use complete working tool installations, not isolated executable launchers.
-The compiler dependencies are JSON 20240303, Android SDK API 36, Kotlin stdlib
-2.1.0, JetBrains annotations 23.0.0, ONNX Runtime Android 1.21.1, and the three
-specified WindowInfos/OCR/OpenCV compile declarations. Compile declarations
-are not packaged in the application DEX.
+For the complete unsigned reconstruction, provide the five tools and eight
+compiler dependencies described by `EXTERNAL-INPUTS.json`, plus the 81 exact
+runtime files listed there. Supply their local locations through a private
+configuration file; this capsule does not distribute or download them. The
+runtime inventory includes 60 native libraries and is reused without rebuilding
+or modifying those binaries. See `build/build_public.py --help` for arguments.
 
-The runtime lock covers the retained native cohort, dependency DEX, Kotlin
-resources, OCR assets and LiteRT module assets. Obtain them from authorized
-upstream distributions or a retained authorized build cache under their
-respective terms. This entry point performs no download and does not confer
-redistribution rights. The lock does not include private device fixtures or
-their hashes.
+```sh
+python3 -I -B build/build_public.py \
+  --config /absolute/path/to/private-build-config.json \
+  --runtime-root /absolute/path/to/authorized-runtime \
+  --out /absolute/path/to/new-public-build
+```
 
-The public APK's build identity describes its own published source and explicit
-inputs. Private model-qualification assets are omitted. Consequently, equality
-of production classes and primary DEX does not mean that the entire public APK
-equals the separately signed owner artifact. Its `RESULT.json` reports these
-boundaries explicitly.
+The output directory must be new. The recipe compiles the complete source,
+checks all 2,305 application classes against `EXPECTED-APPLICATION-CLASSES.json`,
+generates the application DEX and resources, and verifies them against the fixed
+expected bytes. It retains the original deterministic epoch and dependency DEX
+recipe. The complete JAR is compared with the actual 535 owner build separately.
 
-Public CI verifies the public source projection and publication boundary. A
-full explicit-input rebuild has a separate result; neither check is an Android
-business test. Do not substitute an older version's CI run for 533 qualification.
+`PUBLIC-BUILD-RESULT.json` describes the actual public rebuild. The public APK
+is unsigned and does not claim byte identity with a separately signed owner APK.
+`STATUS.json` distinguishes source verification, reconstruction and HOST
+qualification from signing, installation and phone business acceptance.
 
-The exact public source manifest, external-input lock and actual rebuild result
-are published with this source. See STATUS.json for the recorded build, signing
-and phone acceptance status; source publication does not imply device acceptance.
+The direct source parent is 533. Its original reports are historical; they are
+not relabelled as new 535 executions. The exact current HOST test scope is in
+`HOST-QUALIFICATION535.json` after final qualification is bound.
 
-The runtime lock contains 81 files, including 56 libraries under lib/ and four
-LiteRT libraries under assets/. The 11-library MobiInfer 0.5.10 addition is
-pinned separately from the retained runtime. Its custom worker sources,
-upstream patches and notices are in external-sources/mobi0510; see
-[NATIVE-SOURCES.md](NATIVE-SOURCES.md). This Java/APK build imports their
-existing bytes and does not rebuild or execute native code.
-
-This export reconstructs the frozen 533 application. Its direct source parent is 532 and its public Git baseline is 532. It adds the reviewed Notes owner-scope, General action field-order, product banner and returned Calendar-child fixes. OCR min320 and all 81 runtime members are inherited unchanged. Historical reports retain their original versions; HOST-QUALIFICATION533.json records the separate adopted 533 evidence.
-Its public reconstruction and host regression and offline OCR reproduction checks do not establish phone
-or business acceptance. Keep signing and installation separate.
+The build entry does not invoke ADB, access a phone, request signing credentials,
+run a model, download an artifact or perform a business operation.

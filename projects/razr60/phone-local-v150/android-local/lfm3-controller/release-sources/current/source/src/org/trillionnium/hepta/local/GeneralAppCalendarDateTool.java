@@ -53,6 +53,8 @@ final class GeneralAppCalendarDateTool {
                         .put("query_submitted",false).put("flight_search_completed",false).put("business_goal_verified",false)
                         .put("error",failure==null?"UNKNOWN_TERMINAL":HeptaAccessibilityService.message(failure))
                         .put("input_attempts",run.actions-grant.initialActions).put("automatic_retry",false).put("model_observed_image",false);
+                if(failure instanceof UnclaimedDatePixelsChanged)
+                    terminal.put("terminal_pixel_rejection",((UnclaimedDatePixelsChanged)failure).evidence());
                 write(grant,"terminal",terminal);
             } catch(Exception auditFailure){if(failure!=null)failure.addSuppressed(auditFailure);else throw auditFailure;}
             finally {grant.retire();}
@@ -258,7 +260,7 @@ final class GeneralAppCalendarDateTool {
         long waitStarted=-1,waitFinished=-1;
         private UnclaimedDatePixelsChanged(Child child,String attempt,long overall,
                 GeneralAppVisualCapture.UnsentPixelsChanged pixels){
-            super("GENERAL_VISUAL_FULL_IMAGE_PIXELS_CHANGED");
+            super(pixels.getMessage());
             this.child=child;this.attempt=attempt;this.overall=overall;this.pixels=pixels;
         }
         void claim(GeneralAppCalendarReadGrant grant)throws Exception{
@@ -412,6 +414,8 @@ final class GeneralAppCalendarDateTool {
         final GeneralAppVisualCapture source;
         final GeneralAppVisualSemantics semantics;
         final GeneralAppCalendarGeometry.Reading reading;
+        final GeneralAppCalendarPanel panel;
+        final String panelPixelsSha256;
         private final String node,label,boxesSha;
         private final GeneralAppCalendarOpenForm originalOpenForm;
         private ActionDecision action;
@@ -431,12 +435,37 @@ final class GeneralAppCalendarDateTool {
                         view.graph.window.id,source.frame.width,source.frame.height,grant.date,boxes(semantics));
                 need(actual.sha256.equals(reading.sha256),"ORIGINAL_FULL_OCR_READING_BINDING");
                 boxesSha=hash(boxes(semantics).toString());originalOpenForm=null;
+                GeneralAppCalendarPanel eligible=null;
+                if(view.graph.window.set.rows.length()==1){
+                    try {
+                        eligible=GeneralAppCalendarPanel.inspect(view.evidence.getJSONArray("nodes"),view.graph.window.id,
+                                source.frame.width,source.frame.height,grant.date,reading);
+                    }catch(GeneralAppCalendarPanel.Unsupported unsupported){
+                        // Pure unsupported layout only, before any scope/ticket exists.
+                        // Owner, grant, original Reading, JSON types, image and time failures escape.
+                    }
+                }
+                panel=eligible;
+                panelPixelsSha256=panel==null?null:source.panelPixels(panel);
             } else {
                 need(node!=null&&label!=null&&semantics==null&&reading==null&&grant.openingForm(view).date.id.equals(node),
                         "OPEN_DATE_SOURCE_BINDING");
                 originalOpenForm=GeneralAppCalendarOpenForm.inspect(view.graph.json(),view.graph.window.id,node);
-                requireOpenTarget(view,view.graph.nodes.get(node));boxesSha=null;
+                requireOpenTarget(view,view.graph.nodes.get(node));boxesSha=null;panel=null;panelPixelsSha256=null;
             }
+        }
+        /** Only this live typed date Child owns the derived scope. A wire
+         * rectangle or saved evidence cannot construct or renew this object. */
+        void requirePanel(GeneralAppObservation current,GeneralAppVisualCapture expected)throws Exception{
+            need(point&&panel!=null&&source==expected&&current!=null&&current.run==grant.run,"PANEL_PRIVATE_CHILD");
+            requireDispatch(grant.taskId,grant.authorizationSha,grant.modelRun,action);
+            grant.requireCalendar(current);
+            need(current.graph.window.set.rows.length()==1&&current.graph.sha256.equals(view.graph.sha256)
+                    &&current.graph.window.same(view.graph.window)
+                    &&current.after.taskTokenId.equals(view.after.taskTokenId)
+                    &&current.after.parentTaskId==view.after.parentTaskId,"PANEL_COMPLETE_WINDOW_GRAPH");
+            panel.requireSame(GeneralAppCalendarPanel.inspect(current.evidence.getJSONArray("nodes"),current.graph.window.id,
+                    source.frame.width,source.frame.height,grant.date,reading));
         }
         private void bindAction(ActionDecision action){
             need(this.action==null&&action!=null&&action.toolChildOrigin==this&&"click".equals(action.action)

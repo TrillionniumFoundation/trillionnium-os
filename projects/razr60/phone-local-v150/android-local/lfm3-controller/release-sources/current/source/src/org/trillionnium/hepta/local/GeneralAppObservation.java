@@ -1465,7 +1465,8 @@ final class GeneralAppObservation implements AutoCloseable {
             if(adDismiss)receipt.put("ctrip_ad_dismiss",fresh.ctripAdDismiss.evidence());
             if(calendarNode!=null)receipt.put("calendar_open_binding",calendarNode.openPreparation(fresh,selected));
             GeneralAppToolWorkflowOrigins.stampClaim(receipt,this,action,modelRunId);
-            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".claim.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+            final byte[] writtenClaim=receipt.toString().getBytes(StandardCharsets.UTF_8);
+            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".claim.json"),writtenClaim);
             run.shopping.claimWritten(shoppingInput,receipt);
             boolean accepted=false;String failure=null;Exception dispatchFailure=null;GeneralAppSession.DispatchClaim claim=null;
             try(FinalInputRead finalRead=preparedAx==null?fresh.finalInputRead(originalActionDeadline,"GENERAL_APP_ACTION",receipt):fresh.finalInputRead(preparedAx,receipt)){
@@ -1526,9 +1527,31 @@ final class GeneralAppObservation implements AutoCloseable {
             if(claim!=null){receipt.put("dispatch_attempted",claim.dispatchAttempted);
                 receipt.put("accepted",claim.accepted==null?JSONObject.NULL:claim.accepted);}
             receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
-            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+            final byte[] writtenResult=receipt.toString().getBytes(StandardCharsets.UTF_8);
+            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),writtenResult);
             run.shopping.returned(shoppingInput,receipt);
-            if(failure!=null){if(claim==null&&dispatchFailure instanceof StaleFrame)throw dispatchFailure;throw new IllegalStateException(failure);}need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");
+            if(failure!=null){
+                if(productHomeOpen&&claim==null&&dispatchFailure instanceof StaleFrame
+                        &&(targetStateChangedStale((StaleFrame)dispatchFailure)
+                            ||targetSubtreeIdentityChangedStale((StaleFrame)dispatchFailure))){
+                    // A durable intent is not a DispatchClaim. Preserve its failed
+                    // return before one bounded, read-only HOME qualification.
+                    // The old D graph is never reused and no input is replayed.
+                    try{
+                        GeneralAppProductSearchTool.UnclaimedFinalRead unclaimed=GeneralAppProductSearchTool.unclaimedFinalRead(
+                                this,action,modelRunId,fresh,originalActionPreparationStarted,originalActionDeadline,
+                                attempt,writtenClaim,writtenResult,(StaleFrame)dispatchFailure);
+                        try(GeneralAppObservation rejected=capture(run,false,true,originalActionDeadline,"GENERAL_APP_ACTION")){
+                            throw GeneralAppProductSearchTool.homeChangedAfterUnclaimedFinalRead(this,action,modelRunId,rejected,
+                                    originalActionPreparationStarted,originalActionDeadline,(StaleFrame)dispatchFailure,unclaimed);
+                        }
+                    }catch(ProductSearchWorkflow.UnclaimedHomePreparationChanged witnessed){throw witnessed;}
+                    catch(Exception notQualified){dispatchFailure.addSuppressed(notQualified);}
+                }
+                if(claim==null&&dispatchFailure instanceof StaleFrame)throw dispatchFailure;
+                throw new IllegalStateException(failure);
+            }
+            need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");
             GeneralAppNotes.Meaning returnedMeaning=fresh.notes.meaning(selected.id);
             if(GeneralAppNotallyEditOrigin.miniConfiguration(run.runtime.configuration())&&action.toolChildOrigin==null
                     &&fresh.notes.notally&&fresh.notes.home&&"click".equals(action.action)

@@ -113,7 +113,7 @@ final class GeneralAppVisualPreparation {
         need(request!=null&&request.commit()&&proposal.sameProposal(request)&&id.equals(request.preparationId)
                 &&request.freshStarted>=prepared&&request.freshFinished>=request.freshStarted
                 &&request.freshFinished<=now&&now<deadline
-                &&now-request.freshStarted<=MAX_AGE_MS&&request.pixelsSha256.equals(request.freshPixelsSha256),
+                &&now-request.freshStarted<=MAX_AGE_MS&&request.equalFreshPixels(),
                 "GENERAL_VISUAL_FRESH_PIXELS_CHANGED_OR_STALE");
     }
     Map<String,Object> evidence() {
