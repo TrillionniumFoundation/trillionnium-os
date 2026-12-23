@@ -26,8 +26,6 @@ final class GeneralAppNoteFields {
                     +"(?=[，,；;][ \\t]*(?:正文|内容|body)[ \\t]*(?:(?:设置为|设为|改为|为|是|[:：=])[ \\t]*)?[“\"])");
     private static final Pattern LINE=Pattern.compile(
             "(?im)^[ \\t]*("+NAMES+")[ \\t]*[:：=][ \\t]*([^\\r\\n]*)$");
-    private static final Pattern TERMINAL_BODY=Pattern.compile(
-            "(?i)(?<![A-Za-z0-9_])(正文|内容|body)[ \\t]*(?:设置为|设为|改为|为|是|[:：=])[ \\t]*([^\\r\\n]*)\\z");
     private static final Pattern OTHER_FIELD=Pattern.compile(
             "(?i)(?<![A-Za-z0-9_])(?:"+NAMES+")[ \\t]*(?:[:：=]|设置为|设为|改为|为|是)");
     private static final Pattern NEXT_FIELD=Pattern.compile(
@@ -40,16 +38,6 @@ final class GeneralAppNoteFields {
     // different scope from this Run's explicit new-note creation. Match only
     // this closed form; mixed objects, later clauses and conditional scope
     // keep the original global write prohibition below.
-    private static final Pattern EXISTING_NOTES_ONLY_TAIL=Pattern.compile(
-            "(?:\\A|(?<=[\\r\\n。.!！?？;；,，]))[ \\t]*(?:请[ \\t]*)?"
-                    +"(?:不要|不得|禁止|不能|不允许|不可|勿|别|不)[ \\t]*"
-                    +"(?:修改|更改|编辑|删除)(?:[ \\t]*(?:或|和|以及|、)[ \\t]*(?:修改|更改|编辑|删除)){0,2}[ \\t]*"
-                    +"(?:已有|现有|原有|其他|其它)(?:的)?[ \\t]*(?:笔记|备忘录)[ \\t]*[。.!！;；]?[ \\t\\r\\n]*\\z");
-    private static final Pattern EXPLICIT_NEW_NOTE=Pattern.compile(
-            "(?is)\\A[ \\t]*(?:(?:(?:Moto[ \\t]*笔记|笔记|备忘录)[：:][ \\t]*)?(?:请[ \\t]*)?(?:帮我[ \\t]*)?"
-                    +"(?:新建|创建|新增|添加)[ \\t]*(?:一[ \\t]*)?(?:条|个|则|篇|份)?[ \\t]*(?:测试)?(?:笔记|备忘录)"
-                    +"|(?:please[ \\t]+)?(?:create|add)[ \\t]+(?:(?:a|one|new|test)[ \\t]+){0,3}(?:note|memo)s?)"
-                    +"(?=[ \\t]*(?:[，,。.!！;；:：]|\\z))");
     // Closed NotallyX owner App clauses only. Do not obtain write authority
     // from an arbitrary catalogue label, screen text or a model proposal.
     private static final String NOTALLY_NAME="(?i:NotallyX|Notally|com\\.philkes\\.notallyx)";
@@ -57,8 +45,6 @@ final class GeneralAppNoteFields {
             "\\A(?:"+NOTALLY_NAME+"(?:APP|App|app|应用)?[ \\t]{0,8}[：:][ \\t]{0,8}"
                     +"|(?:请)?(?:帮我)?(?:在|用|使用|打开)[ \\t]{0,8}"+NOTALLY_NAME
                     +"(?:APP|App|app|应用)?[ \\t]{0,8}(?:(?:里|中|上)[ \\t]{0,8})?(?:[，,:：][ \\t]{0,8})?)");
-    private static final Pattern NOTALLY_CREATE_START=Pattern.compile(
-            "(?is)\\A[ \\t]*(?:(?:请[ \\t]*)?(?:帮我[ \\t]*)?(?:新建|创建|新增|添加)|(?:please[ \\t]+)?(?:create|add)[ \\t]+)");
 
     // A complete recognized navigation clause is not an instruction to edit
     // existing records. This view is used only by the Notally new-note scope
@@ -206,15 +192,15 @@ final class GeneralAppNoteFields {
         // "新建一条备忘录，内容是明天带上资料。". Accept only a terminal
         // single clause; later sentences or fields remain ambiguous. Never
         // turn the body itself into write authority or trim its punctuation.
-        Matcher terminal=TERMINAL_BODY.matcher(owner);
-        while(terminal.find()){
+        Field terminal=terminalBody(owner);
+        if(terminal!=null){
             boolean covered=false;
-            for(Field field:all)if(terminal.start(1)>=field.start&&terminal.start(1)<field.end){covered=true;break;}
-            String value=terminal.group(2);
-            if(covered||!fieldBoundary(owner,terminal.start(1))||!literal(value)
-                    ||OTHER_FIELD.matcher(value).find()||!singleTerminalClause(value))continue;
-            Field field=new Field(terminal.group(1),value,terminal.start(1),terminal.end(),terminal.start(2),true);
-            lines.add(field);all.add(field);
+            for(Field field:all)if(terminal.start>=field.start&&terminal.start<field.end){covered=true;break;}
+            String value=terminal.value;
+            if(!covered&&fieldBoundary(owner,terminal.start)&&literal(value)
+                    &&!OTHER_FIELD.matcher(value).find()&&singleTerminalClause(value)){
+                lines.add(terminal);all.add(terminal);
+            }
         }
         String title=null,body=null;int titles=0,bodies=0;boolean ambiguous=false;
         for(Field field:all){
@@ -319,11 +305,11 @@ final class GeneralAppNoteFields {
      * record mutation or consequential effects. Actual installation and newly
      * created blank-editor/accepted-input/reopen bindings remain mandatory. */
     private static boolean creationBeforeExistingRestriction(String command){
-        if(EXPLICIT_NEW_NOTE.matcher(command).find())return true;
+        if(explicitNewNote(command))return true;
         Matcher prefix=NOTALLY_APP_PREFIX.matcher(command);
         if(!prefix.find())return false;
         String creation=command.substring(prefix.end());
-        return NOTALLY_CREATE_START.matcher(creation).find()&&EXPLICIT_NEW_NOTE.matcher(creation).find()
+        return notallyCreateStart(creation)&&explicitNewNote(creation)
                 &&!OTHER_NOTE_EFFECT.matcher(NOTALLY_REOPEN_NAVIGATION.matcher(creation).replaceAll(" ")).find();
     }
     /** Preserve the original command and its existing-record restriction.
@@ -333,10 +319,10 @@ final class GeneralAppNoteFields {
     private static String globalWriteCommand(Fields fields){
         String command=fields.command;
         if(fields.ambiguous||UNCLEAR_CREATION_SCOPE.matcher(command).find())return command;
-        Matcher existing=EXISTING_NOTES_ONLY_TAIL.matcher(command);
-        if(!existing.find()||!creationBeforeExistingRestriction(command.substring(0,existing.start())))return command;
+        int existing=existingNotesTail(command);
+        if(existing<0||!creationBeforeExistingRestriction(command.substring(0,existing)))return command;
         StringBuilder global=new StringBuilder(command);
-        for(int i=existing.start();i<existing.end();i++)global.setCharAt(i,' ');
+        for(int i=existing;i<command.length();i++)global.setCharAt(i,' ');
         return global.toString();
     }
     /** New inline spelling does not expand the existing write scope. Payload
@@ -346,8 +332,133 @@ final class GeneralAppNoteFields {
         String scope=globalWriteCommand(new Fields(null,null,command,false));
         Matcher prefix=NOTALLY_APP_PREFIX.matcher(scope);
         String creation=prefix.find()?scope.substring(prefix.end()):scope;
-        return EXPLICIT_NEW_NOTE.matcher(creation).find()
+        return explicitNewNote(creation)
                 &&!OTHER_NOTE_EFFECT.matcher(NOTALLY_REOPEN_NAVIGATION.matcher(creation).replaceAll(" ")).find();
+    }
+    // The removed patterns used only ASCII case folding and [ \t] spaces.
+    // These scanners keep UTF-16 offsets into the unchanged owner/command.
+    private static int horizontalEnd(String text,int at){
+        while(at<text.length()&&(text.charAt(at)==' '||text.charAt(at)=='\t'))at++;
+        return at;
+    }
+    private static boolean asciiWord(char c){
+        return c>='a'&&c<='z'||c>='A'&&c<='Z'||c>='0'&&c<='9'||c=='_';
+    }
+    private static int tokenEnd(String text,int at,String... tokens){
+        for(String token:tokens){
+            if(at<0||at+token.length()>text.length())continue;
+            boolean same=true;
+            for(int i=0;i<token.length();i++){
+                char a=text.charAt(at+i),b=token.charAt(i);
+                if(a>='A'&&a<='Z')a=(char)(a+('a'-'A'));
+                if(b>='A'&&b<='Z')b=(char)(b+('a'-'A'));
+                if(a!=b){same=false;break;}
+            }
+            if(same)return at+token.length();
+        }
+        return -1;
+    }
+    private static Field terminalBody(String owner){
+        int line=Math.max(owner.lastIndexOf('\r'),owner.lastIndexOf('\n'))+1;
+        for(int at=line;at<owner.length();at++){
+            if(at>0&&asciiWord(owner.charAt(at-1)))continue;
+            int nameEnd=tokenEnd(owner,at,"正文","内容","body");
+            if(nameEnd<0)continue;
+            int separator=tokenEnd(owner,horizontalEnd(owner,nameEnd),"设置为","设为","改为","为","是",":","：","=");
+            if(separator<0)continue;
+            int valueStart=horizontalEnd(owner,separator);
+            return new Field(owner.substring(at,nameEnd),owner.substring(valueStart),
+                    at,owner.length(),valueStart,true);
+        }
+        return null;
+    }
+    private static int chineseCreationVerbEnd(String text,int at){
+        int end=tokenEnd(text,at,"请");
+        if(end>=0)at=horizontalEnd(text,end);
+        end=tokenEnd(text,at,"帮我");
+        if(end>=0)at=horizontalEnd(text,end);
+        return tokenEnd(text,at,"新建","创建","新增","添加");
+    }
+    private static int englishCreationVerbEnd(String text,int at){
+        int end=tokenEnd(text,at,"please");
+        if(end>=0){
+            int space=horizontalEnd(text,end);if(space==end)return -1;at=space;
+        }
+        end=tokenEnd(text,at,"create","add");
+        if(end<0)return -1;
+        int space=horizontalEnd(text,end);
+        return space==end?-1:space;
+    }
+    private static boolean creationDelimiter(String text,int at){
+        if(at<0)return false;
+        at=horizontalEnd(text,at);
+        return at==text.length()||"，,。.!！;；:：".indexOf(text.charAt(at))>=0;
+    }
+    private static boolean explicitNewNote(String text){
+        int start=horizontalEnd(text,0),at=start;
+        int header=tokenEnd(text,at,"Moto");
+        if(header>=0)header=tokenEnd(text,horizontalEnd(text,header),"笔记");
+        else header=tokenEnd(text,at,"笔记","备忘录");
+        if(header>=0&&header<text.length()&&"：:".indexOf(text.charAt(header))>=0)
+            at=horizontalEnd(text,header+1);
+        int verb=chineseCreationVerbEnd(text,at);
+        if(verb>=0){
+            at=horizontalEnd(text,verb);
+            int one=tokenEnd(text,at,"一");if(one>=0)at=horizontalEnd(text,one);
+            if(at<text.length()&&"条个则篇份".indexOf(text.charAt(at))>=0)at++;
+            at=horizontalEnd(text,at);
+            int test=tokenEnd(text,at,"测试");if(test>=0)at=test;
+            int noun=tokenEnd(text,at,"笔记","备忘录");
+            if(creationDelimiter(text,noun))return true;
+        }
+        at=englishCreationVerbEnd(text,start);
+        if(at<0)return false;
+        for(int i=0;i<3;i++){
+            int word=tokenEnd(text,at,"a","one","new","test");
+            if(word<0)break;
+            int space=horizontalEnd(text,word);if(space==word)break;
+            at=space;
+        }
+        int noun=tokenEnd(text,at,"note","memo");
+        if(noun<0)return false;
+        if(noun<text.length()&&(text.charAt(noun)=='s'||text.charAt(noun)=='S'))noun++;
+        return creationDelimiter(text,noun);
+    }
+    private static boolean notallyCreateStart(String text){
+        int at=horizontalEnd(text,0);
+        return chineseCreationVerbEnd(text,at)>=0||englishCreationVerbEnd(text,at)>=0;
+    }
+    private static boolean existingNotesTailAt(String text,int start){
+        int at=horizontalEnd(text,start),end=tokenEnd(text,at,"请");
+        if(end>=0)at=horizontalEnd(text,end);
+        end=tokenEnd(text,at,"不要","不得","禁止","不能","不允许","不可","勿","别","不");
+        if(end<0)return false;
+        at=horizontalEnd(text,end);
+        end=tokenEnd(text,at,"修改","更改","编辑","删除");
+        if(end<0)return false;at=end;
+        for(int i=0;i<2;i++){
+            int separator=tokenEnd(text,horizontalEnd(text,at),"或","和","以及","、");
+            if(separator<0)break;
+            end=tokenEnd(text,horizontalEnd(text,separator),"修改","更改","编辑","删除");
+            if(end<0)return false;at=end;
+        }
+        end=tokenEnd(text,horizontalEnd(text,at),"已有","现有","原有","其他","其它");
+        if(end<0)return false;at=end;
+        if(at<text.length()&&text.charAt(at)=='的')at++;
+        end=tokenEnd(text,horizontalEnd(text,at),"笔记","备忘录");
+        if(end<0)return false;
+        at=horizontalEnd(text,end);
+        if(at<text.length()&&"。.!！;；".indexOf(text.charAt(at))>=0)at++;
+        while(at<text.length()&&" \t\r\n".indexOf(text.charAt(at))>=0)at++;
+        return at==text.length();
+    }
+    private static int existingNotesTail(String text){
+        // A start is possible only at zero or after a sentence delimiter.
+        // No delimiter occurs inside the fixed clause before its final tail.
+        for(int at=0;at<text.length();at++)
+            if((at==0||"\r\n。.!！?？;；,，".indexOf(text.charAt(at-1))>=0)
+                    &&existingNotesTailAt(text,at))return at;
+        return -1;
     }
     static boolean writeForbidden(Fields fields){
         if(fields==null)return false;

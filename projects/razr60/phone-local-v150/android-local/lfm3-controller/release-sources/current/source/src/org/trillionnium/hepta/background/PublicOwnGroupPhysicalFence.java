@@ -804,6 +804,11 @@ public final class PublicOwnGroupPhysicalFence {
             need(hasRejectedGlobalRead(),"PHYSICAL_OWNED_GLOBAL_REJECTION_MISSING");
             return new OwnedGlobalPairReadChanged(root,leaf,rejectedGlobalFacts);
         }
+        boolean hasRejectedChainRead(){return !rejectedChainFacts.isEmpty();}
+        OwnedRecentChainMismatch rejectedHistoryChainRead(){
+            need(hasRejectedChainRead(),"PHYSICAL_OWNED_CHAIN_REJECTION_MISSING");
+            return new OwnedRecentChainMismatch(this);
+        }
         private static boolean targetComponent(ProfileInstallation target,String value){
             return value!=null&&value.matches("[A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+")
                     &&value.startsWith(target.packageName+"/");
@@ -906,16 +911,19 @@ public final class PublicOwnGroupPhysicalFence {
                     &&ProfileTaskAffinity.real(global.launchAffinity(target),target,component(leaf.real))
                     &&(baseMatches||ProfileTaskAffinity.real(global.launchAffinity(target),target,component(leaf.base))
                         ||target.component.equals(component(leaf.base)))&&targetComponent(target,base);
-            if(!(countMatches&&baseMatches&&topMatches)&&initializationChainProbe
-                    &&(permissionActivity==null||permissionPairReadChanged)
-                    &&(allSuffixesAbsent||finishingLaunchReadChanged)&&live>0&&base!=null&&top!=null){
+            if(!(countMatches&&baseMatches&&topMatches)){
                 Map<String,Object> facts=new LinkedHashMap<String,Object>();
                 facts.put("schema","hepta.initialization-owned-chain-rejected-sample.v1");
                 facts.put("recent_record_count",count);facts.put("recent_live_count",live);
                 facts.put("task_info_activity_count",leaf.activities);
                 facts.put("count_matches",countMatches);facts.put("base_matches",baseMatches);facts.put("top_matches",topMatches);
-                facts.put("recent_base_sha256",ProfileIdentity.sha(base.getBytes(StandardCharsets.UTF_8)));
-                facts.put("recent_top_sha256",ProfileIdentity.sha(top.getBytes(StandardCharsets.UTF_8)));
+                facts.put("recent_base",base);facts.put("recent_top",top);
+                facts.put("task_info_base",component(leaf.base));facts.put("task_info_top",component(leaf.top));
+                facts.put("root_task_id",root.id);facts.put("leaf_task_id",leaf.id);facts.put("display_id",display);
+                facts.put("user_id",leaf.user);facts.put("full_uid",leaf.uid);facts.put("observed_elapsed_ms",observedElapsedMs);
+                facts.put("discarded_sample_accepted",false);facts.put("allows_input_or_cleanup",false);
+                facts.put("recent_base_sha256",base==null?null:ProfileIdentity.sha(base.getBytes(StandardCharsets.UTF_8)));
+                facts.put("recent_top_sha256",top==null?null:ProfileIdentity.sha(top.getBytes(StandardCharsets.UTF_8)));
                 facts.put("task_info_base_sha256",ProfileIdentity.sha(component(leaf.base).getBytes(StandardCharsets.UTF_8)));
                 facts.put("task_info_top_sha256",ProfileIdentity.sha(component(leaf.top).getBytes(StandardCharsets.UTF_8)));
                 facts.put("complete_owned_row",true);facts.put("same_target_user_task_uid",true);
@@ -930,7 +938,10 @@ public final class PublicOwnGroupPhysicalFence {
                     facts.put("permission_activities_sha256",permissionActivitiesSha);
                 }
                 rejectedChainFacts=Collections.unmodifiableMap(facts);
-            }else need(countMatches&&baseMatches&&topMatches,"PHYSICAL_OWNED_RECENT_ACTIVITY_CHAIN");
+                if(!(initializationChainProbe&&(permissionActivity==null||permissionPairReadChanged)
+                        &&(allSuffixesAbsent||finishingLaunchReadChanged)&&live>0&&base!=null&&top!=null))
+                    throw new OwnedRecentChainMismatch(this);
+            }
             // A rejected chain cannot become an accepted permission census.
             // captureCurrentHistory must finish all other guards and then throw
             // its typed refusal; the owner alone may request a fresh full read.
@@ -1021,6 +1032,21 @@ public final class PublicOwnGroupPhysicalFence {
             this.facts=Collections.unmodifiableMap(new LinkedHashMap<String,Object>(facts));
         }
     }
+    /** Exact same-read count/base/top mismatch. This refusal grants no retry:
+     * history initialization must finish all foreign/protected-history checks
+     * before the original live owner can spend its existing one-read budget. */
+    static final class OwnedRecentChainMismatch extends IllegalArgumentException {
+        private static final long serialVersionUID=1L;
+        final BackgroundOwnedSingleTask.Task root,leaf;
+        final Map<String,Object> facts;
+        private OwnedRecentChainMismatch(OwnedPair pair){
+            super("PHYSICAL_OWNED_RECENT_ACTIVITY_CHAIN");root=pair.root;leaf=pair.leaf;
+            Map<String,Object> out=new LinkedHashMap<String,Object>(pair.rejectedChainFacts);
+            if(pair.hasRejectedGlobalRead())out.put("additional_global_pair_disagreement",pair.rejectedGlobalFacts);
+            out.put("serialized_evidence_is_authority",false);
+            facts=Collections.unmodifiableMap(out);
+        }
+    }
     /** Only a complete, otherwise accepted initialization audit creates this
      * refusal. The retained TaskInfo/Binder objects are private process memory;
      * diagnostic hashes and task numbers cannot recreate a right to read. */
@@ -1075,11 +1101,15 @@ public final class PublicOwnGroupPhysicalFence {
         // Only the live owner may spend its existing one-read budget.
         pair.initializationFinishingChainProbe=true;return pair;
     }
-    /** History initialization only; a bound finishing chain is discarded, never accepted. */
+    /** History initialization only; a mismatched chain is discarded, never accepted. */
     static OwnedPair ownedInitializationHistoryPair(ProfileInstallation target,ProfileTaskPolicy.Snapshot global,
             BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,int display,
             ProfilePermissionTransient.Proof permission,long now)throws Exception{
         OwnedPair pair=new OwnedPair(target,global,root,leaf,display,permission,null,now,true);
+        // Ctrip launch-to-home may settle between the held TaskInfo and Recents
+        // reads. The history caller must still reject the entire mixed sample.
+        pair.initializationChainProbe=target instanceof ProfileTarget&&ProfileTarget.CTRIP.equals(target.packageName)
+                &&permission==null;
         pair.initializationFinishingChainProbe=true;return pair;
     }
     static OwnedPair recoveryOwnedPair(ProfileInstallation target,ProfileTaskPolicy.Snapshot global,

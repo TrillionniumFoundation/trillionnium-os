@@ -1,17 +1,23 @@
 {
   "application_dex_equal": true,
+  "codeql_scanner_executed": false,
   "explicit_input_public_rebuild_passed": true,
   "git_publication_performed": false,
   "installed": false,
   "native_runtime_members": 60,
   "native_runtime_rebuilt_from_source": false,
-  "note": "This records the public525 explicit-input unsigned HOST rebuild. Signing, installation, hardware execution, phone business, and unplugged operation require separate actual evidence.",
+  "note": "This records the public529 explicit-input unsigned HOST rebuild. Signing, installation, hardware execution, phone business, and unplugged operation require separate actual evidence.",
+  "owner_actual_test_groups": 30,
+  "owner_exact_inherited_groups_not_rerun": 4,
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
   "production_class_and_jar_bytes_equal": true,
   "public_source_verified": true,
   "schema": "hepta.public-current-status.v1",
+  "separate_owner_host_qualification_passed": true,
+  "separate_owner_standard_signing_observed": true,
   "signed": false,
-  "version_code": 525,
-  "version_name": "0.525.0-local-bg-litert"
+  "version529_phone_acceptance": "pending",
+  "version_code": 529,
+  "version_name": "0.529.0-local-bg-litert"
 }

@@ -410,8 +410,43 @@ final class GeneralAppCalculatorResult {
         return out.append(normalized.substring(end)).toString();
     }
     private static String symbols(String value) {
-        return Normalizer.normalize(value,Normalizer.Form.NFKC).replace('\u2212','-').replace('×','*').replace('÷','/')
-                .replaceAll("(?<=[0-9)])\\s*[xX]\\s*(?=[0-9(])","*");
+        String normalized=Normalizer.normalize(value,Normalizer.Form.NFKC).replace('\u2212','-').replace('×','*').replace('÷','/');
+        StringBuilder out=new StringBuilder(normalized.length());
+        for(int i=0;i<normalized.length();) {
+            char left=normalized.charAt(i++);out.append(left);
+            if((left>='0'&&left<='9')||left==')') {
+                int op=i;
+                while(op<normalized.length()&&asciiSpace(normalized.charAt(op)))op++;
+                if(op<normalized.length()&&(normalized.charAt(op)=='x'||normalized.charAt(op)=='X')) {
+                    int right=op+1;
+                    while(right<normalized.length()&&asciiSpace(normalized.charAt(right)))right++;
+                    if(right<normalized.length()&&((normalized.charAt(right)>='0'&&normalized.charAt(right)<='9')
+                            ||normalized.charAt(right)=='(')) {
+                        out.append('*');i=right;
+                    }
+                }
+            }
+        }
+        return out.toString();
+    }
+    // Preserve Java Pattern's default ASCII \s, not Character.isWhitespace.
+    private static boolean asciiSpace(char value) {
+        return value==' '||(value>='\t'&&value<='\r');
+    }
+    private static String trimCandidate(String value) {
+        int first=0,last=value.length();
+        while(first<last&&(value.charAt(first)==','||asciiSpace(value.charAt(first))))first++;
+        while(last>first&&(value.charAt(last-1)==','||asciiSpace(value.charAt(last-1))))last--;
+        // Java $ also matches before one final non-ASCII line terminator.
+        if(last==value.length()&&last>first) {
+            char end=value.charAt(last-1);
+            if(end=='\u0085'||end=='\u2028'||end=='\u2029') {
+                int trim=last-1;
+                while(trim>first&&(value.charAt(trim-1)==','||asciiSpace(value.charAt(trim-1))))trim--;
+                return value.substring(first,trim)+end;
+            }
+        }
+        return value.substring(first,last);
     }
     private static BigDecimal parseNumber(String raw) {
         String text=symbols(raw.replace('\u00a0',',').replace('\u2009',',').replace('\u202f',',')).trim();
@@ -441,7 +476,7 @@ final class GeneralAppCalculatorResult {
             while(candidates.find()) {
                 // Sentence commas may border an expression; only numeric commas
                 // inside the expression are grouping separators and must parse.
-                String expression=candidates.group().replaceAll("^[\\s,]+|[\\s,]+$","");
+                String expression=trimCandidate(candidates.group());
                 if(expression.length()>160)return new Spec(null,null,"EXPRESSION_BOUND");
                 if(!expression.matches("(?s).*[0-9].*")||!expression.matches("(?s).*[+*/-].*"))continue;
                 Value value;

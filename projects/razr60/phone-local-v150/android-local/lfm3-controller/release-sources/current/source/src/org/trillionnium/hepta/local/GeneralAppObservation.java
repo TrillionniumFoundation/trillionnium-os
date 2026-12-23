@@ -39,6 +39,7 @@ final class GeneralAppObservation implements AutoCloseable {
     final long started,completed;
     final Graph graph;
     final WindowOwnership before,after;
+    final GeneralAppPageReadResult.Offer singleReadOffer;
     final FlightFormNavigation flightFormNavigation;
     final JSONObject evidence;
     final Map<String,Node> clicks=new TreeMap<>(),edits=new TreeMap<>(),scrollNodes=new TreeMap<>();
@@ -149,13 +150,17 @@ final class GeneralAppObservation implements AutoCloseable {
         evidence.put("literal_read_result",readResult);
         shoppingResult=run.shopping.inspect(evidence,SystemClock.elapsedRealtime(),run.cancelled());
         if(run.shopping.matched())evidence.put("shopping_transaction",shoppingResult);
-        goalVerified=run.shopping.matched()?shoppingResult.optBoolean("verified"):run.readTask.matched()?readResult.optBoolean("verified"):notes.verified()||Boolean.TRUE.equals(productResult.get("verified"))||calculatorResult.optBoolean("verified")||flightResult.optBoolean("verified");
-        goalProof=run.shopping.matched()?shoppingResult:run.readTask.matched()?readResult:CtripFlightFields.PACKAGE.equals(run.resource.target().packageName)?flightResult:
+        goalVerified=!run.pageRead.matched()&&(run.shopping.matched()?shoppingResult.optBoolean("verified"):run.readTask.matched()?readResult.optBoolean("verified"):notes.verified()||Boolean.TRUE.equals(productResult.get("verified"))||calculatorResult.optBoolean("verified")||flightResult.optBoolean("verified"));
+        goalProof=run.pageRead.matched()?new JSONObject().put("schema","hepta.general-app-result-evidence.v1").put("verified",false)
+                .put("verification_scope","AX observations and action receipts; business completion requires task-specific evidence")
+                .put("model_report_is_proof",false):run.shopping.matched()?shoppingResult:run.readTask.matched()?readResult:CtripFlightFields.PACKAGE.equals(run.resource.target().packageName)?flightResult:
                 GeneralAppCalculatorResult.PACKAGE.equals(run.resource.target().packageName)?calculatorResult:
                 notes.supported&&run.notes.exactTask()?notes.result():Boolean.TRUE.equals(productResult.get("supported"))?new JSONObject(productResult):new JSONObject().put("schema","hepta.general-app-result-evidence.v1").put("verified",false)
                 .put("verification_scope","AX observations and action receipts; business completion requires task-specific evidence")
                 .put("model_report_is_proof",false);
         evidence.put("goal_verified",goalVerified).put("goal_proof",goalProof);
+        singleReadOffer=run.pageRead.offer(this);
+        if(singleReadOffer!=null)evidence.put("single_ax_read_offer",singleReadOffer.evidence());
         if(GeneralAppCalculatorResult.PACKAGE.equals(run.resource.target().packageName))evidence.put("calculator_result",calculatorResult);
         if(CtripFlightFields.PACKAGE.equals(run.resource.target().packageName))evidence.put("flight_result",flightResult);
     }
@@ -359,6 +364,7 @@ final class GeneralAppObservation implements AutoCloseable {
         return false;
     }
     DecisionGrammar grammar(){
+        if(singleReadOffer!=null)return singleReadOffer.grammar;
         DecisionGrammar ax=DecisionGrammar.createGeneralApp(id,run.resource.target().packageName,clicks.keySet(),edits.keySet(),scrolls,
                 labels,apps,run.gate.frame(),back!=null||systemBack,completionSuccessEligible(goalProof));
         // Only the Sico profile with a checked same-frame image-point adapter
@@ -578,6 +584,7 @@ final class GeneralAppObservation implements AutoCloseable {
         run.requireCurrent();need(SystemClock.elapsedRealtime()<deadline,"GENERAL_APP_VISUAL_OBSERVATION_EXPIRED");
     }
     String prompt()throws Exception{
+        if(singleReadOffer!=null)return run.pageRead.prompt(singleReadOffer);
         JSONObject prompt=new JSONObject().put("task_schema","hepta.general-app-task.v1").put("owner",run.intent.owner)
                 .put("observation_id",id).put("package",run.resource.target().packageName).put("target_labels",new JSONObject(labels.labels))
                 .put("allowed_click",new JSONArray(clicks.keySet())).put("editable_nodes",new JSONArray(edits.keySet()))
@@ -1308,9 +1315,20 @@ final class GeneralAppObservation implements AutoCloseable {
         if("type".equals(action.action))need(GeneralAppTextContract.permitsTypeText(action.text),"GENERAL_APP_TEXT_BOUND");
         if("scroll".equals(action.action))need(offered.allowsScroll(action.nodeId,action.direction),"GENERAL_APP_SCROLL_NOT_OFFERED");
     }
+    /** Read-only observation binding. The new goal never acquires an input claim. */
+    void requireSingleReadOpen()throws Exception{
+        need(!closed&&!productHomeReadOnlyPending&&visual==null&&graph!=null&&!graph.closed
+                &&graph.run==run&&run.pageRead.matched(),"GENERAL_SINGLE_READ_OBSERVATION_CUSTODY");
+    }
+    Node requireSingleReadCurrent(GeneralAppObservation current,Node original)throws Exception{
+        requireSingleReadOpen();current.requireSingleReadOpen();
+        need(current!=this&&current.run==run,"GENERAL_SINGLE_READ_NEW_GRAPH_CUSTODY");
+        return currentAxTarget(graph,current.graph,original,"GENERAL_SINGLE_READ_CONTINUITY");
+    }
     /** The old frame is only a proposal. No coordinates or old live node handles
      * reach Android: this method captures a new complete observation first. */
     JSONObject dispatch(ActionDecision action,String modelRunId)throws Exception{
+        if(singleReadOffer!=null)return run.pageRead.dispatch(this,action,modelRunId);
         need(!productHomeReadOnlyPending,"GENERAL_PRODUCT_PENDING_FRAME_HAS_NO_INPUT_AUTHORITY");
         need(!closed&&ActionDecision.generalSchema(action.actionSchema)&&id.equals(action.observationId)
                 &&run.resource.target().packageName.equals(action.packageName),"GENERAL_APP_DECISION_DOMAIN");

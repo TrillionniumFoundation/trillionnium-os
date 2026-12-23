@@ -74,8 +74,7 @@ final class GeneralAppFlightResult {
             try{
                 LocalDate date=m.group("iso")==null?LocalDate.of(Integer.parseInt(m.group("year")),Integer.parseInt(m.group("month")),Integer.parseInt(m.group("day"))):LocalDate.parse(m.group("iso"));
                 String from=m.group("from"),to=m.group("to");
-                String qualifier=".*(?:单程|往返|经济舱|商务舱|成人|儿童|婴儿|最低|最便宜|直飞|经停).*";
-                if(from.equals(to)||from.matches(qualifier)||to.matches(qualifier)||date.getYear()<1970)return new Spec(null,null,null,0,"AMBIGUOUS_ROUTE_OR_DATE");
+                if(from.equals(to)||containsRouteQualifier(from)||containsRouteQualifier(to)||date.getYear()<1970)return new Spec(null,null,null,0,"AMBIGUOUS_ROUTE_OR_DATE");
                 if(shortQuery){
                     String options=m.group("options");
                     return new Spec(from,to,date,3,0,false,null,true,
@@ -85,6 +84,12 @@ final class GeneralAppFlightResult {
                 int minimum=natural&&m.group("atMost")==null?maximum:0;
                 return new Spec(from,to,date,maximum,minimum,natural,null);
             }catch(RuntimeException invalid){return new Spec(null,null,null,0,"INVALID_LITERAL_DATE");}
+        }
+        private static boolean containsRouteQualifier(String city) {
+            // Cities already match the original 2..12 Han-only OWNER groups.
+            for(String token:new String[]{"单程","往返","经济舱","商务舱","成人","儿童","婴儿","最低","最便宜","直飞","经停"})
+                if(city.contains(token))return true;
+            return false;
         }
         boolean supported(){return reason==null;}
         String visibleRequirement(int completeCards,boolean selectedPricesExplicitlyTaxInclusive){

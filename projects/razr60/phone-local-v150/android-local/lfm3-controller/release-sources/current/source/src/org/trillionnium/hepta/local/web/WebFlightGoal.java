@@ -99,8 +99,10 @@ public final class WebFlightGoal {
         }catch(DateTimeException|NumberFormatException invalid){return null;}
     }
     private static boolean singleCity(String city){
-        return city.matches("[\\p{IsHan}]{2,12}")
-                &&!city.matches(".*(?:或者|以及|然后|打开|查询|搜索|预订|下单|支付|删除|提醒|闹钟|成人|儿童|婴儿).*");
+        if(!city.matches("[\\p{IsHan}]{2,12}"))return false;
+        for(String token:new String[]{"或者","以及","然后","打开","查询","搜索","预订","下单","支付","删除","提醒","闹钟","成人","儿童","婴儿"})
+            if(city.contains(token))return false;
+        return true;
     }
     /** A recognized public-query purpose permits considering the compiled entry;
      * the real OWNER tool mask and selected background helper must also allow it.

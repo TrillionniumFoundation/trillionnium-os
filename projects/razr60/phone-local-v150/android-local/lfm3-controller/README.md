@@ -2,7 +2,7 @@
 
 The current source capsule and unsigned HOST rebuild entry are in
 [release-sources/current](release-sources/current/README.md).
-That directory describes Hepta 525 with an exact source manifest, application
+That directory describes Hepta 529 with an exact source manifest, application
 class inventory, explicit dependency contract, and actual public rebuild
 result.
 

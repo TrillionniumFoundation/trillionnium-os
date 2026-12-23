@@ -5,6 +5,13 @@ final class GeneralAppStartPresentation {
     static final String EMPTY_TASK="请输入本次任务内容。";
     static final String TASK_HINT="你想让手机完成什么？\n例如：记一下，明天下午3点看牙，带上检查资料。";
 
+    static final String AUTOMATIC_TASK_HINT="请在指令开头写明工作资料中的 App 名称。\n例如：在 NotallyX 新建一条笔记，标题为看牙，正文为“明天下午3点看牙，带上检查资料。”。";
+    static final String SELECTED_TASK_HINT="输入要在所选应用中完成的任务，并写清具体内容和核对要求。";
+
+    static String taskHint(boolean general,boolean automatic){
+        return !general?TASK_HINT:automatic?AUTOMATIC_TASK_HINT:SELECTED_TASK_HINT;
+    }
+
     private GeneralAppStartPresentation(){}
 
     static String initialOwner(String pendingOwner){return pendingOwner==null?"":pendingOwner;}

@@ -39,6 +39,7 @@ final class GeneralAppAutoSelection {
         final String id,packageName,label,component,identity,structuredTools,capabilityInstallation;
         final GeneralAppPreferences.Candidate candidate;
         final int uid;final long version;
+        private final boolean registeredNotallyAlias;
         Entry(GeneralAppPreferences.Candidate candidate,int index,Context context,LocalRuntimeConfig config)throws Exception{
             this.candidate=candidate;
             int user=candidate.known==null?candidate.additional.profile.userId:candidate.known.profile.userId;
@@ -57,7 +58,12 @@ final class GeneralAppAutoSelection {
             if(installed==null&&registeredAdditional(packageName,component,version))
                 installed=candidate.resolve(context).target;
             capabilityInstallation=installed==null?null:installed.sha256;
+            registeredNotallyAlias=GeneralAppNotallyNotes.supports(installed);
             structuredTools=installationTools(installed,config).toString();
+        }
+        private boolean explicitlyNamed(String owner){
+            return namesAtStart(owner,label)||namesAtStart(owner,packageName)
+                    ||registeredNotallyAlias&&namesAtStart(owner,"Notally");
         }
         JSONObject json()throws Exception{return new JSONObject().put("candidate_id",id).put("label",label)
                 .put("package",packageName).put("user_id",10).put("component",component).put("uid",uid)
@@ -94,11 +100,15 @@ final class GeneralAppAutoSelection {
         final int totalCount;
         final List<String> candidateIds;
         PromptCatalogue(String owner,String fullCatalogue)throws Exception{
+            this(owner,fullCatalogue,Collections.<String>emptySet());
+        }
+        private PromptCatalogue(String owner,String fullCatalogue,Set<String> registeredNotallyAliases)throws Exception{
             JSONArray all=new JSONArray(fullCatalogue);totalCount=all.length();
             Set<String> namedPackages=new HashSet<>();
             for(int i=0;i<all.length();i++){
                 JSONObject row=all.getJSONObject(i);
-                if(namesAtStart(owner,row.getString("label"))||namesAtStart(owner,row.getString("package")))
+                if(namesAtStart(owner,row.getString("label"))||namesAtStart(owner,row.getString("package"))
+                        ||registeredNotallyAliases.contains(row.getString("candidate_id"))&&namesAtStart(owner,"Notally"))
                     namedPackages.add(row.getString("package"));
             }
             scope=namedPackages.isEmpty()?"complete_catalogue":"explicit_app_prefix";
@@ -145,14 +155,18 @@ final class GeneralAppAutoSelection {
             List<GeneralAppPreferences.Candidate> sorted=new ArrayList<>(candidates);
             Collections.sort(sorted,Comparator.comparing(GeneralAppPreferences.Candidate::label));
             List<Entry> rows=new ArrayList<>();Set<String> seen=new HashSet<>();JSONArray json=new JSONArray();
+            Set<String> registeredNotallyAliases=new HashSet<>();
             for(GeneralAppPreferences.Candidate candidate:sorted){
                 Entry entry=new Entry(candidate,rows.size(),context,runtime.configuration());
                 if(!seen.add(entry.packageName+"/"+entry.component))throw new IllegalArgumentException("工作资料应用目录重复，任务未开始。");
                 rows.add(entry);json.put(entry.json());
+                // A known Note owner spelling may name only the existing fully
+                // pinned NotallyX installation, never a similar launcher label.
+                if(entry.registeredNotallyAlias)registeredNotallyAliases.add(entry.id);
             }
             entries=Collections.unmodifiableList(rows);catalogue=json.toString();
             catalogueSha256=GeneralAppContract.sha(catalogue.getBytes(StandardCharsets.UTF_8));
-            promptCatalogue=new PromptCatalogue(owner,catalogue);
+            promptCatalogue=new PromptCatalogue(owner,catalogue,registeredNotallyAliases);
             if(prompt().getBytes(StandardCharsets.UTF_8).length>32768)
                 throw new IllegalArgumentException("完整应用目录与指令超出本机选择预算；不会截断或暗中改选。");
         }
@@ -178,7 +192,7 @@ final class GeneralAppAutoSelection {
             if(!"explicit_app_prefix".equals(promptCatalogue.scope)||promptCatalogue.candidateIds.size()!=1)return null;
             Entry chosen=null;String id=promptCatalogue.candidateIds.get(0);
             for(Entry entry:entries)if(entry.id.equals(id))chosen=entry;
-            if(chosen==null||!(namesAtStart(owner,chosen.label)||namesAtStart(owner,chosen.packageName)))
+            if(chosen==null||!chosen.explicitlyNamed(owner))
                 throw new IllegalStateException("明确应用解析与完整原始目录不一致。");
             decisionConsumed=true;explicitDecision=true;decisionEntry=chosen;return chosen;
         }
@@ -219,7 +233,7 @@ final class GeneralAppAutoSelection {
                 throw new IllegalArgumentException("本机模型选择了本次提供的候选之外的应用。");
             // An exact leading user App clause is a rejection guard only. It
             // never chooses an App, substitutes for inference, or scans note data.
-            for(Entry entry:entries)if(namesAtStart(owner,entry.label)||namesAtStart(owner,entry.packageName))
+            for(Entry entry:entries)if(entry.explicitlyNamed(owner))
                 if(!entry.packageName.equals(chosen.packageName))throw new IllegalStateException("模型所选应用与指令明确指定的应用不一致，任务未开始。");
             decisionEntry=chosen;return chosen;
         }

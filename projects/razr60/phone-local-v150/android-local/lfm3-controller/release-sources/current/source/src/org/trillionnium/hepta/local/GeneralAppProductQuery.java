@@ -204,7 +204,7 @@ final class GeneralAppProductQuery {
                 need(count==n.children,"COMPLETE_DIRECT_CHILDREN");
                 for(int i=0;i<n.children;i++)need(tree.byPath.containsKey(n.path+"/"+i),"CONTIGUOUS_CHILD_PATHS");
             }
-            need("android.widget.FrameLayout".equals(root.clazz)&&root.parent.isEmpty()&&root.usable()&&(root.children==6||root.children==7)
+            need("android.widget.FrameLayout".equals(root.clazz)&&root.parent.isEmpty()&&root.usable()&&(root.children==5||root.children==6||root.children==7)
                     &&root.text.isEmpty()&&root.description.isEmpty()&&root.resource.isEmpty()&&!root.clickable,"DIRECT_EDITOR_ROOT");
             field=tree.path("0/1");boolean filled=!field.text.isEmpty();
             need((filled||root.children==7)&&"android.widget.EditText".equals(field.clazz)&&"android.widget.FrameLayout".equals(tree.parentClass(field))
@@ -216,10 +216,34 @@ final class GeneralAppProductQuery {
             CtripFlightFields.Node toggle=tree.path("0/0");normal=tree.path(filled?"0/2":"0/4");button(toggle);button(normal);
             need(toggle.right<normal.left&&toggle.left<=field.left&&normal.right>=field.right&&toggle.top>=field.top&&normal.top>=field.top
                     &&Math.min(toggle.bottom,normal.bottom)>Math.max(toggle.top,normal.top),"NORMAL_SEARCH_NOT_MODE_TOGGLE");
+            if(root.children==5)requireFilledFiveChildEditor(root,field,toggle,normal);
             JSONObject values=new JSONObject().put("query_field",semantic(field)).put("normal_search",semantic(normal))
                     .put("normal_search_label",semantic(tree.path(normal.path+"/0"))).put("mode_toggle",semantic(toggle))
                     .put("mode_toggle_label",semantic(tree.path(toggle.path+"/0"))).put("root_children",root.children);
             semantics=values.toString();
+        }
+        /** Actual filled editor: the two promotional placeholder siblings are
+         * absent. This only recognizes the same query/search controls; it adds
+         * no Back/history input role and never infers a query from the owner. */
+        private void requireFilledFiveChildEditor(CtripFlightFields.Node root,CtripFlightFields.Node query,
+                CtripFlightFields.Node toggle,CtripFlightFields.Node search)throws Exception{
+            need(!query.text.isEmpty()&&query.within(root),"FILLED_FIVE_EDITOR_QUERY");
+            CtripFlightFields.Node back=tree.path("0/3"),history=tree.path("0/4"),heading=tree.path("0/4/0");
+            need(back.parent.equals(root.id)&&"android.view.ViewGroup".equals(back.clazz)&&back.children==0
+                    &&back.click()&&!back.editable&&!back.scrollable&&!back.selected&&!back.checkable&&!back.checked
+                    &&back.text.isEmpty()&&back.description.isEmpty()&&back.resource.isEmpty()&&back.within(root)
+                    &&back.right<=query.left&&back.top>=query.top&&back.bottom<=query.bottom,
+                    "FILLED_FIVE_EDITOR_BACK_ANCHOR");
+            need(history.parent.equals(root.id)&&"android.widget.ScrollView".equals(history.clazz)
+                    &&history.usable()&&!history.clickable&&!history.editable&&!history.selected&&!history.checkable&&!history.checked
+                    &&history.children>0&&history.text.isEmpty()&&history.description.isEmpty()&&history.resource.isEmpty()
+                    &&history.within(root)&&history.top>Math.max(toggle.bottom,search.bottom),
+                    "FILLED_FIVE_EDITOR_HISTORY_REGION");
+            need(heading.parent.equals(history.id)&&"android.widget.TextView".equals(heading.clazz)
+                    &&heading.usable()&&heading.children==0&&"搜索历史".equals(heading.text)
+                    &&heading.description.isEmpty()&&heading.resource.isEmpty()&&!heading.clickable&&!heading.editable
+                    &&!heading.scrollable&&!heading.selected&&!heading.checkable&&!heading.checked&&heading.within(history),
+                    "FILLED_FIVE_EDITOR_HISTORY_HEADING");
         }
         private void button(CtripFlightFields.Node n)throws Exception{
             CtripFlightFields.Node label=tree.path(n.path+"/0");
