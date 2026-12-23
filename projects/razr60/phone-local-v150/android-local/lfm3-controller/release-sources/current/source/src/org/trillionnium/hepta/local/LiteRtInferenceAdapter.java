@@ -301,6 +301,27 @@ final class LiteRtInferenceAdapter implements LocalInference {
         return new Handle(){public void cancel(){s.lease.cancel();}};
     }
 
+    interface SearchEvidenceSink { void record(String name,JSONObject value)throws Exception; }
+    /** Retain the original generated response even if its owner fields fail.
+     * This immutable diagnostic is never an accepted proposal or tool permit. */
+    static JSONObject recordedSearchFields(JSONObject response,String requestId,String systemSha,String promptSha,
+            String schemaSha,GeneralAppSearchProposal.Spec spec,SearchEvidenceSink evidence)throws Exception{
+        LiteRt021Contract.id(requestId);
+        if(response==null||spec==null||evidence==null)throw new IllegalArgumentException("original search response and evidence sink required");
+        String wire=response.toString();byte[] bytes=LiteRt021Contract.bytes(wire,LiteRt021Contract.WIRE_LIMIT);
+        JSONObject unadmitted=new JSONObject().put("schema","hepta.litert021.search-generated-unadmitted.v1")
+                .put("request_id",requestId).put("owner_sha256",spec.ownerSha).put("tool",spec.tool)
+                .put("proposal_admitted",false).put("business_success",false)
+                .put("model_output_executes_tools",false).put("serialized_record_grants_authority",false)
+                .put("response_payload_utf8_bytes",bytes.length).put("response_payload_sha256",LiteRt021Contract.sha(bytes))
+                .put("generated_response",new JSONObject(wire));
+        evidence.record("search-generated-unadmitted-"+requestId+".json",unadmitted);
+        JSONObject result=response.getJSONObject("body");LiteRt021Contract.successfulInference(result);
+        if(!requestId.equals(result.getString("request_id"))||!systemSha.equals(result.getString("system_sha256"))
+                ||!promptSha.equals(result.getString("prompt_sha256"))||!schemaSha.equals(result.getString("response_schema_sha256")))
+            throw new IOException("search inference receipt differs from the complete original request");
+        return spec.parseProposal(result.getString("raw_text"));
+    }
     /** One real high-level search proposal on the already prepared worker. */
     static final class SearchRequest {
         final CurrentTask originalTask;final GeneralAppSearchProposal.Spec spec;final String modelRunId;
@@ -368,11 +389,9 @@ final class LiteRtInferenceAdapter implements LocalInference {
                         .put("model_output_executes_tools",false);
                 s.record("search-request-"+request.modelRunId+".json",body);
                 JSONObject response=s.call(LiteRt021Contract.GENERATE,"generated",request.modelRunId,body,deadline,task::requireCurrent,false);
-                JSONObject result=response.getJSONObject("body");LiteRt021Contract.successfulInference(result);
-                if(!request.modelRunId.equals(result.getString("request_id"))||!systemSha.equals(result.getString("system_sha256"))
-                        ||!promptSha.equals(result.getString("prompt_sha256"))||!schemaSha.equals(result.getString("response_schema_sha256")))
-                    throw new IOException("search inference receipt differs from the complete original request");
-                String raw=result.getString("raw_text");JSONObject fields=request.spec.parseProposal(raw);
+                JSONObject fields=recordedSearchFields(response,request.modelRunId,systemSha,promptSha,schemaSha,request.spec,
+                        new SearchEvidenceSink(){public void record(String name,JSONObject value)throws Exception{s.record(name,value);}});
+                String raw=response.getJSONObject("body").getString("raw_text");
                 requireSearchRequest(request,false);s.check(task::requireCurrent,deadline);
                 byte[] saved=s.record("search-result-"+request.modelRunId+".json",response);
                 SearchProposal proposal=new SearchProposal(request,fields,raw,LiteRt021Contract.sha(saved));

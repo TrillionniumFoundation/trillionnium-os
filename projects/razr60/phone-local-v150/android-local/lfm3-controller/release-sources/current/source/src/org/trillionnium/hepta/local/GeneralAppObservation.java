@@ -1199,7 +1199,8 @@ final class GeneralAppObservation implements AutoCloseable {
             Node live=current.nodes.get(id);need(live!=null&&live!=selected,"GENERAL_APP_AX_CURRENT_TARGET_CUSTODY");return live;
         }catch(GeneralAppAxTargetContinuity.Changed changed){
             throw new StaleFrame(code+"_"+changed.getMessage(),false,false,
-                    "GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED".equals(changed.getMessage()));
+                    "GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED".equals(changed.getMessage()),
+                    "GENERAL_APP_AX_CONTINUITY_TARGET_SUBTREE_IDENTITY_CHANGED".equals(changed.getMessage()));
         }
     }
 
@@ -1384,7 +1385,7 @@ final class GeneralAppObservation implements AutoCloseable {
             Node continuous=null;
             if(targetBound)try{continuous=currentAxTarget(graph,fresh.graph,proposed,"GENERAL_APP_ACTION");}
             catch(StaleFrame changed){
-                if(productHomeOpen&&targetStateChangedStale(changed))
+                if(productHomeOpen&&(targetStateChangedStale(changed)||targetSubtreeIdentityChangedStale(changed)))
                     throw GeneralAppProductSearchTool.homeChangedBeforeClaim(this,action,modelRunId,fresh,
                             originalActionPreparationStarted,originalActionDeadline,changed);
                 throw changed;
@@ -2299,15 +2300,19 @@ final class GeneralAppObservation implements AutoCloseable {
     }
 
     static final class StaleFrame extends java.io.IOException {
-        private final boolean initialRootRefresh,finalNodeRefresh,targetStateChanged;
+        private final boolean initialRootRefresh,finalNodeRefresh,targetStateChanged,targetSubtreeIdentityChanged;
         StaleFrame(String message){this(message,false);}
         private StaleFrame(String message,boolean initialRootRefresh){this(message,initialRootRefresh,false);}
         private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh){
             this(message,initialRootRefresh,finalNodeRefresh,false);
         }
         private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh,boolean targetStateChanged){
+            this(message,initialRootRefresh,finalNodeRefresh,targetStateChanged,false);
+        }
+        private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh,boolean targetStateChanged,
+                boolean targetSubtreeIdentityChanged){
             super(message);this.initialRootRefresh=initialRootRefresh;this.finalNodeRefresh=finalNodeRefresh;
-            this.targetStateChanged=targetStateChanged;
+            this.targetStateChanged=targetStateChanged;this.targetSubtreeIdentityChanged=targetSubtreeIdentityChanged;
         }
     }
     /** Only the actual failed root refresh marks a disposable startup sample.
@@ -2317,6 +2322,13 @@ final class GeneralAppObservation implements AutoCloseable {
     }
     static boolean targetStateChangedStale(Throwable failure){
         return failure instanceof StaleFrame&&((StaleFrame)failure).targetStateChanged;
+    }
+    /** Only the actual live comparator sets this flag. The private typed HOME
+     * child must separately prove its two non-input hint roles, unchanged live
+     * target/ancestors and unclaimed original clock before any reobservation.
+     * A text-equivalent StaleFrame or a final-read failure grants no retry. */
+    static boolean targetSubtreeIdentityChangedStale(Throwable failure){
+        return failure instanceof StaleFrame&&((StaleFrame)failure).targetSubtreeIdentityChanged;
     }
     String windowBinding(){return graph.window.meta;}
     static boolean stale(Throwable failure){return failure instanceof StaleFrame;}

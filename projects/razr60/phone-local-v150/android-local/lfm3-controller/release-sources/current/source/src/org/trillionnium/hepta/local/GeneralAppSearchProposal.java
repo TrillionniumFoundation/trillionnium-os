@@ -42,9 +42,13 @@ final class GeneralAppSearchProposal {
             if(query!=null){
                 properties.put("query",string(1,32).put("const",query));required.put("query");
             }else{
-                properties.put("from",string(2,12)).put("to",string(2,12)).put("departure_date",string(10,10))
-                        .put("adults",new JSONObject().put("type","integer").put("minimum",1).put("maximum",9))
-                        .put("trip",string(1,20)).put("cabin",string(1,20));
+                // The generation grammar and the unchanged acceptance parser
+                // bind the same complete original query. These constants are
+                // request data, not fabricated model output or input authority.
+                properties.put("from",string(2,12).put("const",from)).put("to",string(2,12).put("const",to))
+                        .put("departure_date",string(10,10).put("const",date))
+                        .put("adults",new JSONObject().put("type","integer").put("minimum",1).put("maximum",9).put("const",1))
+                        .put("trip",string(1,20).put("const","one_way")).put("cabin",string(1,20).put("const","economy"));
                 for(String k:new String[]{"from","to","departure_date","adults","trip","cabin"})required.put(k);
             }
             return new JSONObject().put("type","object").put("properties",properties).put("required",required).put("additionalProperties",false);

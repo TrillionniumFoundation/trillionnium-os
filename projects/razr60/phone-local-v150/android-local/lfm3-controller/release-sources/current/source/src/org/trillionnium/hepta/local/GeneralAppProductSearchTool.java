@@ -512,14 +512,16 @@ final class GeneralAppProductSearchTool {
         requireHomeChild(source,action,modelRun);
         return ((Child)action.toolChildOrigin).step.homePreparationDeadline(proposed);
     }
-    /** Called only by Observation's exact target-state rejection, before its
-     * attempt UUID/claim block. The original Child is retired before returning. */
+    /** Called only by Observation's private live-comparator classification,
+     * before its attempt UUID/claim block. The old Child is retired first.
+     * Rebuilt homepage hints require their own closed, complete-graph proof. */
     static ProductSearchWorkflow.UnclaimedHomePreparationChanged homeChangedBeforeClaim(GeneralAppObservation source,
             ActionDecision action,String modelRun,GeneralAppObservation rejected,long began,long deadline,
             GeneralAppObservation.StaleFrame failure)throws Exception{
         requireHomeChild(source,action,modelRun);Child child=(Child)action.toolChildOrigin;
         Grant grant=child.grant;
-        need(GeneralAppObservation.targetStateChangedStale(failure)&&grant.run.actions==0
+        boolean hintRebuilt=GeneralAppObservation.targetSubtreeIdentityChangedStale(failure);
+        need((GeneralAppObservation.targetStateChangedStale(failure)||hintRebuilt)&&grant.run.actions==0
                 &&grant.run.consumedAttempts.isEmpty()&&child.step.ordinal==1&&!child.step.initialBack()
                 &&rejected!=null&&rejected!=source&&rejected.run==grant.run,
                 "EXACT_UNCLAIMED_HOME_REJECTION");
@@ -541,11 +543,18 @@ final class GeneralAppProductSearchTool {
             need(originalIdentities.put(n.path,n.handle)==null,"PRECLAIM_HOME_AMBIGUOUS_PATH");
         for(GeneralAppObservation.Node n:rejected.graph.nodes.values())
             need(rejectedIdentities.put(n.path,n.handle)==null,"PRECLAIM_HOME_AMBIGUOUS_PATH");
-        requireHomeReobservationIdentities(originalIdentities,rejectedIdentities,before.open.path);
+        if(hintRebuilt){
+            requireHomeHintRebuildRows(source.graph.json(),rejected.graph.json(),source.graph.window.id,before.open.path);
+            requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);
+        }else requireHomeReobservationIdentities(originalIdentities,rejectedIdentities,before.open.path);
         long now=SystemClock.elapsedRealtime();
-        ProductSearchWorkflow.UnclaimedHomePreparationChanged witness=child.step.changedBeforeClaim(rejected.id,
-                rejected.graph.sha256,rejected.graph.window.set.sha256,rejected.started,rejected.completed,
-                began,deadline,now,grant.run.actions,grant.run.consumedAttempts.size());
+        ProductSearchWorkflow.UnclaimedHomePreparationChanged witness=hintRebuilt
+                ?child.step.changedHintSubtreeBeforeClaim(rejected.id,rejected.graph.sha256,
+                    rejected.graph.window.set.sha256,rejected.started,rejected.completed,began,deadline,now,
+                    grant.run.actions,grant.run.consumedAttempts.size())
+                :child.step.changedBeforeClaim(rejected.id,rejected.graph.sha256,
+                    rejected.graph.window.set.sha256,rejected.started,rejected.completed,began,deadline,now,
+                    grant.run.actions,grant.run.consumedAttempts.size());
         MobiMindPrivateFiles.writeNew(new File(grant.resource.directory,"product-search-child-"+child.step.id+".preclaim.json"),
                 witness.evidence().toString().getBytes(StandardCharsets.UTF_8));
         return witness;
@@ -558,6 +567,74 @@ final class GeneralAppProductSearchTool {
             if(path.equals(targetPath)||path.startsWith(targetPath+"/")||targetPath.startsWith(path+"/"))
                 need(row.getValue().equals(current.get(path)),"PRECLAIM_HOME_LIVE_IDENTITY_CHANGED");
         }
+    }
+    /** Pure closed-domain checks for the two non-input rotating hint nodes.
+     * They never return a target or dispatch permission. A later fresh capture,
+     * original deadline and complete final input proof remain mandatory. */
+    static void requireHomeHintRebuildRows(JSONArray original,JSONArray current,int window,String targetPath)throws Exception{
+        ProductSearchFields before=ProductSearchFields.inspect(original,window,false);
+        ProductSearchFields after=ProductSearchFields.inspect(current,window,false);
+        need(before.phase==ProductSearchWorkflow.Phase.HOME&&after.phase==before.phase
+                &&before.open.path.equals(targetPath)&&after.open.path.equals(targetPath)
+                &&before.open.id.equals(after.open.id)&&!before.sameHome(after),"HINT_REBUILD_TWO_COMPLETE_HOME_GROUPS");
+        Map<String,JSONObject> old=homeRowsByPath(original),now=homeRowsByPath(current);
+        need(old.keySet().equals(now.keySet()),"HINT_REBUILD_COMPLETE_PATHS_CHANGED");
+        String hint=targetPath+"/0",term=hint+"/0";
+        need(old.containsKey(hint)&&old.containsKey(term),"HINT_REBUILD_ROLES_REQUIRED");
+        need(!old.get(hint).getString("description").equals(now.get(hint).getString("description"))
+                &&!old.get(term).getString("text").equals(now.get(term).getString("text")),"HINT_REBUILD_LITERAL_CHANGE_REQUIRED");
+        for(String path:old.keySet()){
+            JSONObject a=old.get(path),b=now.get(path);
+            need(homeKeys(a).equals(homeKeys(b)),"HINT_REBUILD_NODE_FIELDS_CHANGED");
+            for(String key:homeKeys(a)){
+                if(path.equals(hint)&&key.equals("description"))continue;
+                if(path.equals(term)&&key.equals("text"))continue;
+                if(path.equals(term)&&key.equals("bounds")){
+                    JSONArray x=a.getJSONArray(key),y=b.getJSONArray(key);
+                    need(x.length()==4&&y.length()==4,"HINT_REBUILD_TERM_BOUNDS");
+                    for(int i:new int[]{0,1,3})need(sameHomeLiteral(x.get(i),y.get(i)),"HINT_REBUILD_TERM_ORIGIN_CHANGED");
+                }else need(sameHomeLiteral(a.get(key),b.get(key)),"HINT_REBUILD_UNRELATED_STATE_CHANGED");
+            }
+        }
+    }
+    private static Map<String,JSONObject> homeRowsByPath(JSONArray rows)throws Exception{
+        need(rows!=null&&rows.length()>0&&rows.length()<=512,"HINT_REBUILD_COMPLETE_ROWS_REQUIRED");
+        Map<String,JSONObject> result=new LinkedHashMap<>();
+        for(int i=0;i<rows.length();i++){
+            JSONObject row=rows.getJSONObject(i);String path=row.getString("path");
+            need(result.put(path,row)==null,"HINT_REBUILD_DUPLICATE_PATH");
+        }return result;
+    }
+    private static Set<String> homeKeys(JSONObject value){
+        Set<String> keys=new TreeSet<>();for(Iterator<String> it=value.keys();it.hasNext();)keys.add(it.next());return keys;
+    }
+    private static boolean sameHomeLiteral(Object a,Object b)throws Exception{
+        if(a instanceof JSONArray&&b instanceof JSONArray){
+            JSONArray x=(JSONArray)a,y=(JSONArray)b;if(x.length()!=y.length())return false;
+            for(int i=0;i<x.length();i++)if(!sameHomeLiteral(x.get(i),y.get(i)))return false;return true;
+        }
+        if(a instanceof JSONObject&&b instanceof JSONObject){
+            JSONObject x=(JSONObject)a,y=(JSONObject)b;if(!homeKeys(x).equals(homeKeys(y)))return false;
+            for(String key:homeKeys(x))if(!sameHomeLiteral(x.get(key),y.get(key)))return false;return true;
+        }
+        if(a instanceof Number&&b instanceof Number)return a.toString().equals(b.toString());
+        return a==b||(a!=null&&a.equals(b));
+    }
+    static void requireHomeHintRebuildIdentities(Map<String,Object> original,Map<String,Object> current,String targetPath){
+        need(original!=null&&current!=null&&targetPath!=null&&!original.isEmpty()&&original.size()<=512
+                &&original.keySet().equals(current.keySet())&&original.containsKey(targetPath),"HINT_REBUILD_IDENTITY_INVENTORIES");
+        String hint=targetPath+"/0",term=hint+"/0";Set<String> allowed=new HashSet<>(Arrays.asList(hint,term));
+        need(original.keySet().containsAll(allowed),"HINT_REBUILD_IDENTITY_ROLES");
+        Set<Object> oldHandles=new HashSet<>(),newHandles=new HashSet<>();int changed=0;
+        for(String path:original.keySet()){
+            Object a=original.get(path),b=current.get(path);
+            need(path!=null&&a!=null&&b!=null&&oldHandles.add(a)&&newHandles.add(b),"HINT_REBUILD_AMBIGUOUS_IDENTITY");
+            if(!a.equals(b)){
+                need(allowed.contains(path),"HINT_REBUILD_NON_HINT_IDENTITY_CHANGED");changed++;
+                need(!original.containsValue(b),"HINT_REBUILD_OLD_IDENTITY_REASSIGNED");
+            }
+        }
+        need(changed>0,"HINT_REBUILD_REPLACEMENT_REQUIRED");
     }
     static boolean supports(GeneralAppSession.Run run){
         if(run==null||run.resource==null)return false;

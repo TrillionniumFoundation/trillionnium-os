@@ -98,7 +98,7 @@ final class GeneralAppAutoSelection {
             Set<String> namedPackages=new HashSet<>();
             for(int i=0;i<all.length();i++){
                 JSONObject row=all.getJSONObject(i);
-                if(namesAtStart(owner,row.getString("label"))||namesAtStart(owner,row.getString("package")))
+                if(namesCandidateAtStart(owner,row.getString("label"),row.getString("package")))
                     namedPackages.add(row.getString("package"));
             }
             scope=namedPackages.isEmpty()?"complete_catalogue":"explicit_app_prefix";
@@ -178,7 +178,7 @@ final class GeneralAppAutoSelection {
             if(!"explicit_app_prefix".equals(promptCatalogue.scope)||promptCatalogue.candidateIds.size()!=1)return null;
             Entry chosen=null;String id=promptCatalogue.candidateIds.get(0);
             for(Entry entry:entries)if(entry.id.equals(id))chosen=entry;
-            if(chosen==null||!(namesAtStart(owner,chosen.label)||namesAtStart(owner,chosen.packageName)))
+            if(chosen==null||!namesCandidateAtStart(owner,chosen.label,chosen.packageName))
                 throw new IllegalStateException("明确应用解析与完整原始目录不一致。");
             decisionConsumed=true;explicitDecision=true;decisionEntry=chosen;return chosen;
         }
@@ -219,7 +219,7 @@ final class GeneralAppAutoSelection {
                 throw new IllegalArgumentException("本机模型选择了本次提供的候选之外的应用。");
             // An exact leading user App clause is a rejection guard only. It
             // never chooses an App, substitutes for inference, or scans note data.
-            for(Entry entry:entries)if(namesAtStart(owner,entry.label)||namesAtStart(owner,entry.packageName))
+            for(Entry entry:entries)if(namesCandidateAtStart(owner,entry.label,entry.packageName))
                 if(!entry.packageName.equals(chosen.packageName))throw new IllegalStateException("模型所选应用与指令明确指定的应用不一致，任务未开始。");
             decisionEntry=chosen;return chosen;
         }
@@ -237,15 +237,28 @@ final class GeneralAppAutoSelection {
                          TaskAuthorization.Gate gate,List<GeneralAppPreferences.Candidate> candidates)throws Exception{
         return new Offer(context,task,owner,runtime,gate,candidates);
     }
+    /** Registered aliases identify only the pinned Notally package. They do
+     * not change the leading-clause boundary, choose a catalogue row, or treat
+     * names in note data as targets. Every consumer uses the same rule. */
+    static boolean namesCandidateAtStart(String owner,String label,String packageName){
+        if(namesAtStart(owner,label)||namesAtStart(owner,packageName))return true;
+        if(!GeneralAppNotallyNotes.PACKAGE.equals(packageName))return false;
+        int flags=java.util.regex.Pattern.CASE_INSENSITIVE;
+        return namesAtStart(owner,"Notally",flags)||namesAtStart(owner,"NotallyX",flags)
+                ||namesAtStart(owner,GeneralAppNotallyNotes.PACKAGE,flags);
+    }
     static boolean namesAtStart(String owner,String label){
+        return namesAtStart(owner,label,0);
+    }
+    private static boolean namesAtStart(String owner,String label,int flags){
         if(owner==null||label==null||label.isEmpty())return false;
         // A label followed by a colon is an explicit App clause as displayed in
         // the task UI. Match only the original instruction's beginning; the
         // complete catalogue still decides uniqueness in consumeExplicit.
         if(java.util.regex.Pattern.compile("^"+java.util.regex.Pattern.quote(label)
-                +"(?:APP|App|app|应用)?[ \\t]{0,8}[：:]").matcher(owner).find())return true;
+                +"(?:APP|App|app|应用)?[ \\t]{0,8}[：:]",flags).matcher(owner).find())return true;
         return java.util.regex.Pattern.compile("^(?:请)?(?:帮我)?(?:在|用|使用|打开)[ \\t]{0,8}"+java.util.regex.Pattern.quote(label)
-                +"(?:APP|App|app|应用)?(?=$|[\\s，,。；;：:]|里|中|上|查|搜|看|记|写|计|新|添|打|购|买|保|阅|读|选|预|订)").matcher(owner).find();
+                +"(?:APP|App|app|应用)?(?=$|[\\s，,。；;：:]|里|中|上|查|搜|看|记|写|计|新|添|打|购|买|保|阅|读|选|预|订)",flags).matcher(owner).find();
     }
     private GeneralAppAutoSelection(){}
 }

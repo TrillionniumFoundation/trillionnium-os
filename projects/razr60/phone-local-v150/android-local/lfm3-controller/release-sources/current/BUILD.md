@@ -1,7 +1,7 @@
-# Build the public 525 source candidate
+# Build the public 527 source candidate
 
 The public entry point compiles every Java file in the public source manifest,
-compares every produced class with the final 525 application class inventory,
+compares every produced class with the final 527 application class inventory,
 runs D8, builds the manifest and resources, and packages an unsigned diagnostic
 APK from the explicitly pinned runtime inputs. It does not sign or install.
 
@@ -16,7 +16,7 @@ python3 -B build/verify_public_source.py
 python3 -B build/build_public.py \
   --config /absolute/path/to/build-config.json \
   --runtime-root /absolute/path/to/authorized-runtime \
-  --out /absolute/path/to/new-public525-build
+  --out /absolute/path/to/new-public527-build
 ```
 
 Use complete working tool installations, not isolated executable launchers.
@@ -40,7 +40,7 @@ boundaries explicitly.
 
 Public CI verifies the public source projection and publication boundary. A
 full explicit-input rebuild has a separate result; neither check is an Android
-business test. Do not substitute an older version's CI run for 525 qualification.
+business test. Do not substitute an older version's CI run for 527 qualification.
 
 The exact public source manifest, external-input lock and actual rebuild result
 are published with this source. See STATUS.json for the recorded build, signing
@@ -53,6 +53,6 @@ upstream patches and notices are in external-sources/mobi0510; see
 [NATIVE-SOURCES.md](NATIVE-SOURCES.md). This Java/APK build imports their
 existing bytes and does not rebuild or execute native code.
 
-This export is an unsigned 525 reconstruction with the Xiaomi 524 source parent and the merged Notally grammar. OCR min320 and all81 runtime members are inherited unchanged; see STATUS.json.
+This export is an unsigned 527 reconstruction with source parent 526 and a separately recorded historical installed predecessor 525. It includes the Notally routing correction. OCR min320 and all 81 runtime members are inherited unchanged; see STATUS.json.
 Its public reconstruction and host regression and offline OCR reproduction checks do not establish phone
 or business acceptance. Keep signing and installation separate.
