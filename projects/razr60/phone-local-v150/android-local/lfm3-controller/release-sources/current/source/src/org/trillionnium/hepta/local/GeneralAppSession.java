@@ -89,6 +89,8 @@ final class GeneralAppSession {
         String recovered=app.modelEngine().warmRecoveryPresentation(lastFinishedTask);
         return recovered==null?message:message+"\n"+recovered;
     }
+    /** In-memory presentation only; no model refresh, journal read or recovery request. */
+    String recoveryPageMessage(){return message;}
     String lastTaskResult(){return lastTaskResult;}
     void addListener(Listener listener){listeners.addIfAbsent(listener);}
     void removeListener(Listener listener){listeners.remove(listener);}
@@ -678,6 +680,7 @@ final class GeneralAppSession {
         JSONObject lastGroundingRejection;
         final JSONArray groundingRejections=new JSONArray();
         final GeneralAppReadTaskResult.Progress readTask;
+        final GeneralAppPageReadResult.Progress pageRead;
         final GeneralAppShoppingTransaction.Progress shopping;
         final GeneralAppCalculatorResult.Progress calculator;
         final GeneralAppFlightResult.Progress flight;
@@ -698,6 +701,7 @@ final class GeneralAppSession {
             if(permissionStart!=null)GeneralAppPermissionPreparation.requireGoal(permissionStart.goal,intent.owner);
             actionHistory=new GeneralAppActionHistory(task,intent.ownerSha256,intent.budget.maxRounds);
             readTask=new GeneralAppReadTaskResult.Progress(task,intent.owner,intent.ownerSha256);
+            pageRead=new GeneralAppPageReadResult.Progress(task,intent.owner,intent.ownerSha256);
             shopping=new GeneralAppShoppingTransaction.Progress(task,intent.owner,intent.ownerSha256);
             calculator=new GeneralAppCalculatorResult.Progress(task,intent.owner,intent.ownerSha256);
             flight=new GeneralAppFlightResult.Progress(task,intent.owner,intent.ownerSha256);
@@ -1029,6 +1033,7 @@ final class GeneralAppSession {
                 if(GeneralAppPermissionPreparation.eligible(permissionStart,intent.owner,resource.target()))
                     permissionPreparation=new GeneralAppPermissionPreparation(this,permissionStart);
                 resource.start(permissionPreparation);requireCurrent();
+                pageRead.bind(this);
                 readTask.bindSelected(selected.choice,resource.target(),resource.generation,authorization.sha256,
                         resource.display,workDeadline());
                 shopping.bind(resource.target().packageName,resource.generation,authorization.sha256,
@@ -1181,7 +1186,7 @@ final class GeneralAppSession {
                             modelSummary=action.summary;
                             if(completionUnverified){reportedComplete=false;session.state(this,"结果尚未独立核验，正在原任务剩余预算内继续观察和操作……");continue;}
                             reportedComplete="success".equals(action.status);
-                            if(!reportedComplete)failure="模型报告任务尚未完成："+action.summary;
+                            if(!reportedComplete&&!pageRead.accepted())failure="模型报告任务尚未完成："+action.summary;
                             break;
                         }
                     }catch(Exception changed){
@@ -1193,6 +1198,7 @@ final class GeneralAppSession {
                     }
                 }
                 requireCurrent();try(GeneralAppObservation finalView=GeneralAppObservation.capture(this)){observed=finalView.evidence;goal=finalView.goalVerified;independentProductSummary=GeneralAppProductResult.verifiedDisplaySummary(finalView.productResult);
+                    pageRead.finalObservation(finalView);
                     if(finalView.readResult.optBoolean("verified"))independentProductSummary=finalView.readResult.getString("display_summary");
                     if(finalView.shoppingResult.optBoolean("verified"))independentProductSummary=finalView.shoppingResult.getString("display_summary");
                     if(shopping.matched()&&reportedComplete&&!goal)
@@ -1207,10 +1213,11 @@ final class GeneralAppSession {
                         failure="模型报告完成，但当前计算器操作链和原始页面结果尚未通过独立核验："+finalView.calculatorResult.optString("reason");}
                 if(notes.exactTask()&&(reportedComplete||toolWorkflowComplete)&&!goal)failure="尚无保存后重开笔记并读回标题和正文的当前完整证据。";
                 if(productSearchWorkflowResult!=null&&toolWorkflowComplete&&!goal)failure="商品查询动作已返回，但最终新鲜搜索卡结果未通过独立核验。";
-                if(!reportedComplete&&!toolWorkflowComplete&&failure==null)failure="已达到本次任务的轮数预算；请查看最后观察和动作记录。";
+                if(!reportedComplete&&!toolWorkflowComplete&&!pageRead.accepted()&&failure==null)failure="已达到本次任务的轮数预算；请查看最后观察和动作记录。";
             }catch(Exception error){failure=HeptaAccessibilityService.message(error);preparationFailure=error;catalogueFailure=ProfileCatalogueClient.failureEvidence(error);
                 if(catalogueFailure!=null)catalogueRetirement=new CatalogueRetirement(error);}
             finally{
+                pageRead.close();
                 sealCancellation();
                 if(catalogueRetirement!=null)try{
                     catalogueCleanup=saveCatalogueInitialCleanup(catalogueRetirement.settleInitial(SystemClock.elapsedRealtime()+5000));
@@ -1286,6 +1293,12 @@ final class GeneralAppSession {
                             .put("visual_capture_drained",visualCaptureDrained)
                             .put("physical_input_count",0).put("external_model_used",false)
                             .put("error",failure==null?JSONObject.NULL:failure);
+                        if(pageRead.requested){
+                            JSONObject singleRead=pageRead.terminal(model,known,cancelled.get()||session.active!=this||cancelWorkerFailed,
+                                    cancellationDrained,visualCaptureDrained,failure,actions,modelRounds);
+                            terminal.put("single_ax_read_result",singleRead)
+                                    .put("single_ax_read_goal_verified",singleRead.getBoolean("single_ax_read_goal_verified"));
+                        }
                         if(productFailureDetails!=null)terminal.put("product_search_failure_detail",productFailureDetails);
                         if(shopping.matched())terminal.put("shopping_transaction",shopping.terminal(goal));
                         resource.publishTaskTerminal(terminal,known);}
@@ -1297,6 +1310,7 @@ final class GeneralAppSession {
                                 "本次任务退出尚未确认，原始记录保留，请先点击停止核验模型，再使用通用任务清理。";
                 if(catalogueRetirement!=null&&catalogueRetirement.pending())
                     terminal="本次任务已停止，原目录核验进程退出尚未确认。原句柄保留；请点击停止核验退出。";
+                if(pageRead.successful()&&known&&failure==null)terminal=pageRead.displaySummary();
                 if(independentProductSummary!=null)terminal+="\n独立读回："+independentProductSummary;
                 if(modelSummary!=null)terminal+="\n模型报告："+modelSummary;
                 if(failure!=null)terminal+="\n"+failure;
@@ -1803,6 +1817,7 @@ final class GeneralAppSession {
                         .put("gui_owl_general_tools",request.guiOwlCall==null?null:new JSONObject(request.guiOwlCall.metadata))
                         .put("raw",request.raw).put(request.lfm3Call==null?"lfm3_tools":request.lfm3Call.metadataKey(),request.lfm3Call==null?null:request.lfm3Call.evidence()).put("external_model_used",false)
                         .toString().getBytes(StandardCharsets.UTF_8));
+                pageRead.modelAccepted(view,grammar,request,originalPrompt,prompt,nativeGrammar,began);
                 if(calculate!=null)calculate.acceptCurrentRound(view,grammar,request);
                 returned=true;return request;
             }finally{if(returned)request.retire();else request.cancel();if(round==request)round=null;}

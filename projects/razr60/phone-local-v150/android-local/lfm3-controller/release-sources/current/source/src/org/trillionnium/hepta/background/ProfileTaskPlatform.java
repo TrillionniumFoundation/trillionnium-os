@@ -232,6 +232,15 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform,ContactsRea
     @Override public boolean deleteRoot(Object token,ProfileOwnedTask.CleanupEffectCheck check)throws Exception{
         return organizer.deleteOwnedContainer(token,()->check.check());
     }
+    @Override public OwnedProcesslessRecentScope processlessRecentScope(ProfileOwnedTask.DetachedRecentRead read)throws Exception{
+        read.requireCurrent(expected,SystemClock.elapsedRealtime());
+        ProfileTaskPolicy.need(read.processless&&read.retained&&!read.backDeparture&&publicForeground&&detachedOriginalBoot!=null,
+                "PROCESSLESS_RECENT_PLATFORM_DOMAIN");
+        recheck(false);long until=Math.min(read.deadline,deadline.getAsLong());
+        OwnedProcesslessRecentScope.Raw raw=OwnedDetachedRecentScopeReader.readProcesslessTarget(until);
+        recheck(false);read.requireCurrent(expected,SystemClock.elapsedRealtime());
+        return OwnedProcesslessRecentScope.verify(expected,detachedOriginalBoot,raw,read.started,SystemClock.elapsedRealtime(),read.deadline);
+    }
     @Override public OwnedBackRecentScope detachedBackRecentScope(ProfileOwnedTask.DetachedRecentRead read)throws Exception{
         read.requireCurrent(expected,SystemClock.elapsedRealtime());
         ProfileTaskPolicy.need(read.backDeparture&&detachedOriginalBoot!=null&&publicForeground,"OWNED_BACK_PLATFORM_DOMAIN");

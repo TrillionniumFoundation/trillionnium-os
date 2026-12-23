@@ -258,7 +258,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             getSharedPreferences("general-app-ui-v1",MODE_PRIVATE).edit().putBoolean("enabled",enabled).apply();
             automaticInputChanged();if(startTask!=null)refresh(false);
         });
-        taskInput=new EditText(this);taskInput.setHint(GeneralAppStartPresentation.TASK_HINT);
+        taskInput=new EditText(this);taskInput.setHint(GeneralAppStartPresentation.taskHint(generalMode(),generalAutomaticMode()));
         String pendingAutomaticOwner=automaticStarts==null?null:automaticStarts.owner();
         taskInput.setText(GeneralAppStartPresentation.initialOwner(pendingAutomaticOwner));
         // Keep the composer above status/history without changing its initialization or Start binding.
@@ -1159,6 +1159,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         if(generalApp==null||generalAppMode==null)return;
         generalReadinessTarget=null;generalReadinessDiagnostics=false;
         boolean selected=generalSelection!=null,automatic=generalAutomaticMode();
+        taskInput.setHint(GeneralAppStartPresentation.taskHint(generalMode(),automatic));
         GeneralAppBudget budget=null;try{budget=selectedGeneralBudget();}catch(IllegalArgumentException invalid){}
         if(generalStartAttempt!=null&&(!generalStartAttempt.current(this,engine.runtimeGeneration(),taskInput.getText().toString(),
                 automatic,GeneralAppStartAttempt.selectionKey(generalSelection),budget==null?null:budget.id)

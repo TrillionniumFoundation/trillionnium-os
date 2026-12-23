@@ -48,6 +48,18 @@ final class OwnedDetachedRecentScopeReader {
         byte[] last=optionalStat(pid,deadline);String after=boot(deadline);fresh(deadline);
         return new OwnedBackRecentScope.Raw(before,after,ps,processes,services,providers,first,last);
     }
+    /** No selected PID exists in this domain. Both full ps inventories must
+     * independently exclude target-user work and agree with the full AMS map. */
+    static OwnedProcesslessRecentScope.Raw readProcesslessTarget(long deadline)throws Exception{
+        OwnedDetachedRecentScope.need(android.os.Build.VERSION.SDK_INT==36&&android.os.Process.myUid()==0,
+                "PROCESSLESS_RECENT_SCOPE_PLATFORM");
+        fresh(deadline);String before=boot(deadline);byte[] first=ps(deadline);
+        byte[] processes=dump("processes",OwnedDetachedRecentScope.TEXT_LIMIT,deadline);
+        byte[] services=dump("services",OwnedDetachedRecentScope.TEXT_LIMIT,deadline);
+        byte[] providers=dump("providers",OwnedDetachedRecentScope.TEXT_LIMIT,deadline);
+        byte[] last=ps(deadline);String after=boot(deadline);fresh(deadline);
+        return new OwnedProcesslessRecentScope.Raw(before,after,first,processes,services,providers,last);
+    }
     private static byte[] optionalStat(int pid,long deadline)throws Exception{
         fresh(deadline);
         try{return readFile(Paths.get("/proc",Integer.toString(pid),"stat"),8192,deadline);}

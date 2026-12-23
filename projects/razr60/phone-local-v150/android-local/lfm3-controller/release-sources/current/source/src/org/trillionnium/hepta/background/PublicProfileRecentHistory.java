@@ -1460,6 +1460,8 @@ public final class PublicProfileRecentHistory {
             if(initializationProbe&&pair!=null&&(pair.hasRejectedGlobalRead()||pair.hasRejectedChainRead())){
                 diagnosticStage="INITIALIZATION_PAIR_READ_CHECK";
                 requireInitializationPairSample(next,target,root,leaf,display,elapsed,own);
+                if(pair.hasRejectedChainRead()&&clock!=null)need(clock.getAsLong()>=elapsed&&clock.getAsLong()-began<1500
+                        &&clock.getAsLong()<deadline,"PUBLIC_HISTORY_INITIALIZATION_LAUNCH_READ_STALE");
                 diagnosticStage="INITIALIZATION_PAIR_SAMPLE_CHECKED";
                 if(pair.hasRejectedChainRead())throw pair.rejectedHistoryChainRead();
                 throw pair.rejectedGlobalRead();
