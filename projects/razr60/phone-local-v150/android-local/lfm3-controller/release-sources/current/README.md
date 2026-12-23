@@ -1,86 +1,85 @@
-# Hepta 527 source candidate
+# Hepta 530 source candidate
 
-This source projection joins the qualified 526 product and flight changes with
-the named Notally routing correction. The source parent is 526. The last
-confirmed installed predecessor used by the private upgrade evidence is 525;
-those are separate identities. Relative to the published 525 projection,
-six Java sources and the Android version fields change.
+This projection retains the complete qualified 527 source and adds two
+Ctrip initialization-chain corrections. Its source parent is 527. The last
+confirmed installed predecessor used by the separate upgrade evidence is 525.
+The public change from 527 is limited to two Java sources and Android version
+fields, with the build identity and reproducibility records updated accordingly.
 
-## Named Notally routing
+## Ctrip initialization-chain handling
 
-The launcher catalogue, explicit target consumption and the owner-name check
-after model selection use the same package-bound name matcher. For the pinned
-Notally package, it accepts Notally, NotallyX and the full package alias without
-ASCII case sensitivity. The existing leading-app position and name boundaries
-are retained. Duplicate labels or components still cannot select a unique app.
-An alias inside a quoted note body does not name the target application.
+The owned-task and recent-history checks recognize one narrowly typed
+initialization mismatch when no permission activity is involved. The retained
+root and leaf identity, complete protected history and foreign history must
+still match. Only that eligible initialization read can request one strict
+replacement, using the existing shared one-shot budget and original deadline.
+A rejected observation is not committed. The ordinary read and recovery paths
+keep their existing refusal rules, and there is no third read.
 
-The original owner text, exact title/body spans, task authorization and
-installation identity checks remain in place. A name match does not grant
-writing authority. The new-note-only restrictions and refusal of global
-no-write requests, mixed applications, conditions and destructive suffixes
-remain part of the existing parser and tool admission.
+An accepted replacement still passes the unchanged complete physical-display,
+window, focus, IME and topology checks. Diagnostic mismatch facts retain the
+observed activity count and base/top values. They do not infer state from a
+calendar page or a task number. This source change grants no authority to
+remove historical recent tasks or clear a previous task's active marker.
 
-## Retained 526 product and flight changes
+## Retained application behavior
 
-The product workflow retains the qualified finite final-AX read replacement
-and bounded home-hint subtree rebuild handling. It retains the original child,
-owner, profile, UID, display, window, graph, ancestor and deadline checks.
-The input claim and action dispatch are not retried after an uncertain action.
-Matching text alone cannot authorize an old coordinate or a different node.
+The package-bound Notally routing correction from 527 remains byte-identical.
+The launcher catalogue, explicit target consumption and final owner-name check
+use the same alias matcher while retaining original owner spans, uniqueness,
+installation identity and write authorization checks.
 
-The flight search proposal and local inference path retain the qualified 526
-contract and diagnostic changes. A generated proposal must pass the strict
-business parser before it can authorize tools. Bounded unadmitted generation
-evidence stays in private application storage. That evidence is diagnostic;
-it is not a successful business result. The public projection includes the
-production writer code, but no generated text, private fixtures or phone logs.
+The 526 product and flight changes retained in 527 also remain byte-identical:
+bounded final-AX replacement and home-hint handling keep the original identity
+and freshness gates, and flight proposals must satisfy the parsed owner's exact
+query contract. Bounded unadmitted generation evidence stays in private
+application storage. This export includes that production code, but no generated
+text, phone logs, private images or device qualification fixtures.
 
-The corresponding private controller update includes the product consumer,
-flight collector, task driver and final-AX transport. Publishing this Android
-source does not deploy or bind that controller.
+The corresponding private controller has a separate binding and publication
+lifecycle. Publishing this Android source does not deploy that controller.
 
 ## Rebuild and runtime boundary
 
 The public projection contains 632 production files and 505 Java sources.
-The explicit-input reconstruction reproduces all 2,278 application classes,
+The explicit-input reconstruction reproduces all 2,279 application classes,
 the complete application JAR, primary DEX and compiled resources of the
-qualified 527 owner artifact. Its unsigned APK has its own public build identity
+qualified 530 owner artifact. Its unsigned APK has its own public build identity
 and omits private qualification assets, so the whole public APK differs from
-the separately signed owner artifact.
+the separately produced owner artifact.
 
-All 81 runtime members retain their published 525 bytes, including classes2.dex
-and all 60 shared libraries. The retained 523 OCR minimum-width-320 recipe is
-unchanged. This release changes no native binary or model weight. Runtime files
-may be supplied from the same authorized pinned directory used for 525; this
-rebuild does not require another copy or a download.
+All 81 runtime members retain their published 525/527 bytes, including
+classes2.dex and all 60 shared libraries. The retained 523 OCR minimum-width-320
+recipe is unchanged. No native binary or model weight changes. The same
+authorized pinned runtime directory can be reused; the reconstruction does not
+download runtime inputs or make another copy of them.
 
 ## Qualification scope
 
-The new routing result executes 29 cases and 146 checks against the complete
-527 JAR with no production-source overlay. Its fixture supplies immutable
-catalogue and adapter-configuration metadata. The production session eligibility,
-explicit target consumption, authorization, target predicate and note fields run.
-Android catalogue resolution, a fresh phone installation read, model generation
-and phone business operations do not run in this HOST qualification.
-ROUTING-HOST-TEST-RESULT.json records this bounded result.
+The new Ctrip qualification runs 178 cases and 1,762 checks against the complete
+530 JAR, without a production-source overlay. It covers 68 initialization cases
+and 110 retained legacy cases. Its Android I/O ports are authored HOST fixtures;
+the retained original legacy raw is used only within that bounded HOST scope.
+The actual original rejected same-read Ctrip count/base/top raw was unavailable
+in the examined saved records. These tests do not claim replay of that missing
+phone observation or a successful phone workflow. CTRIP-HOST-TEST-RESULT.json
+records the actual 530 result and those limits.
 
-The 526 complete qualification was reverified in its original retained location.
-Only the three GeneralAppAutoSelection class members differ between the 526
-and 527 JARs; the other 2,275 class members are byte-identical. This transfers
-the parent's unchanged-code evidence; it does not mean that its Java suites
-were rerun on 527.
+The original complete 527 qualification was reverified in its retained location.
+Relative to 527, eleven existing application class members change and one
+exception class is added; the other 2,267 classes are byte-identical. This carries
+forward unchanged-code evidence, and does not claim that the parent's Java
+suites were rerun on 530.
 
-The published numeric Notally and note-owner reports retain their original
-525 identities, including the 33 checks and the 44-case plus four-case grammar
-results. The menu report remains the original 524 54-check result. The OCR
-recipe and geometry report retain their original historical identities.
-Their relevant production families or runtime bytes are unchanged; no new
-527 run is claimed by those retained reports. Private tests and image fixtures
-are not distributed in this export.
+The published routing report remains the original 527 29-case, 146-check result.
+Numeric Notally and note-owner reports retain their original 525 identities,
+including the 33 checks and the 44-case plus four-case grammar results. The menu
+report remains the original 524 54-check result. The OCR recipe and geometry
+report also keep their historical identities. Their relevant production families
+or runtime bytes are unchanged. Private harnesses and images are not distributed.
 
-This projection does not sign, install, run a model or operate a phone.
-The source rebuild and HOST checks do not establish current display ownership,
+This projection does not sign, install, run a model or operate a phone. The
+source rebuild and HOST checks do not establish current display ownership,
 dynamic main-screen isolation, hardware inference performance, or completed
-shopping, flight or note workflows. Those require separate actual-device
-records. STATUS.json states only the scope of this public export.
+shopping, flight or note workflows. Those need separate actual-device records.
+STATUS.json states only the scope of this public source export.

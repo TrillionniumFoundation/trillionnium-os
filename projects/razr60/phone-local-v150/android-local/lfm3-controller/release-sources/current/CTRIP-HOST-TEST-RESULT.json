@@ -1,0 +1,41 @@
+{
+  "actual_failed_same_read_raw_available": false,
+  "business_acceptance": false,
+  "cases": 178,
+  "checks": 1762,
+  "compiled_app": {
+    "bytes": 6642401,
+    "sha256": "916acc89db51e47d806a0fa6af01c5c37dbf80a72291ff9dae5908cd27f1ea33"
+  },
+  "groups": [
+    {
+      "cases": 68,
+      "checks": 724,
+      "name": "candidate-initialization"
+    },
+    {
+      "cases": 38,
+      "checks": 450,
+      "name": "candidate-FinishingRecentHostTest"
+    },
+    {
+      "cases": 33,
+      "checks": 58,
+      "name": "candidate-PermissionPairRecentHostTest"
+    },
+    {
+      "cases": 39,
+      "checks": 530,
+      "name": "candidate-FinishingPermissionDrain186HostTest"
+    }
+  ],
+  "model_generations": 0,
+  "parent_Java_suites_reexecuted_on530": false,
+  "passed": true,
+  "phone_operations": 0,
+  "private_fixtures_distributed": false,
+  "production_overlay": false,
+  "production_sources_compiled": false,
+  "schema": "hepta.ctrip-initialization530.public-host-summary.v1",
+  "scope": "Authored HOST Android I/O ports and retained legacy raw; complete530 JAR; typed initialization replacement and retained legacy refusals. Not a replay of unavailable original525 same-read failure raw or a phone workflow."
+}

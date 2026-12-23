@@ -1457,10 +1457,11 @@ public final class PublicProfileRecentHistory {
                         :PublicOwnGroupPhysicalFence.ownedPair(target,global,root,leaf,display,permission,elapsed);
                 next=new Snapshot(raw,target,parsed,pair);
             }
-            if(initializationProbe&&pair!=null&&pair.hasRejectedGlobalRead()){
+            if(initializationProbe&&pair!=null&&(pair.hasRejectedGlobalRead()||pair.hasRejectedChainRead())){
                 diagnosticStage="INITIALIZATION_PAIR_READ_CHECK";
                 requireInitializationPairSample(next,target,root,leaf,display,elapsed,own);
                 diagnosticStage="INITIALIZATION_PAIR_SAMPLE_CHECKED";
+                if(pair.hasRejectedChainRead())throw pair.rejectedHistoryChainRead();
                 throw pair.rejectedGlobalRead();
             }
             diagnosticStage="OWNED_CLAIM";
@@ -1500,6 +1501,15 @@ public final class PublicProfileRecentHistory {
                         &&firstInitializationReadDiagnostic==null&&"INITIALIZATION_PAIR_SAMPLE_CHECKED".equals(diagnosticStage)){
                     PublicOwnGroupPhysicalFence.OwnedGlobalPairReadChanged changed=
                             (PublicOwnGroupPhysicalFence.OwnedGlobalPairReadChanged)error;
+                    need(changed.root==root&&changed.leaf==leaf,"PUBLIC_HISTORY_INITIALIZATION_PAIR_CHANGED");
+                    captureInitializationRead(error,raw,target,root,leaf,display,elapsed,null,changed.facts);
+                    if(firstInitializationReadDiagnostic!=null)
+                        throw new ProfileOwnedTask.InitializationRecentReadChanged(root,leaf,error);
+                }
+                if(initializationProbe&&error instanceof PublicOwnGroupPhysicalFence.OwnedRecentChainMismatch
+                        &&firstInitializationReadDiagnostic==null&&"INITIALIZATION_PAIR_SAMPLE_CHECKED".equals(diagnosticStage)){
+                    PublicOwnGroupPhysicalFence.OwnedRecentChainMismatch changed=
+                            (PublicOwnGroupPhysicalFence.OwnedRecentChainMismatch)error;
                     need(changed.root==root&&changed.leaf==leaf,"PUBLIC_HISTORY_INITIALIZATION_PAIR_CHANGED");
                     captureInitializationRead(error,raw,target,root,leaf,display,elapsed,null,changed.facts);
                     if(firstInitializationReadDiagnostic!=null)
@@ -1680,7 +1690,8 @@ public final class PublicProfileRecentHistory {
                         .put("old_baseline_reset",false).put("provides_cleanup_proof",false)
                         .put("allows_input_or_model_resumption",false).put("raw_text_model_input",false)
                         .put("raw_pair_complete",false).put("diagnostic_capture_complete",false);
-                if(pairMismatch!=null)value.put("owned_global_pair_mismatch",new JSONObject(pairMismatch));
+                if(pairMismatch!=null)value.put(error instanceof PublicOwnGroupPhysicalFence.OwnedRecentChainMismatch
+                        ?"owned_recent_chain_mismatch":"owned_global_pair_mismatch",new JSONObject(pairMismatch));
                 firstInitializationReadDiagnostic=value.toString();
                 Set<Integer> own=new LinkedHashSet<Integer>();own.add(root.id);own.add(leaf.id);
                 value.put("rejected_census",diagnosticCensus(raw,null,own))
@@ -1726,6 +1737,9 @@ public final class PublicProfileRecentHistory {
                 if(error instanceof PublicOwnGroupPhysicalFence.OwnedGlobalPairReadChanged)
                     value.put("owned_global_pair_mismatch",new JSONObject(
                             ((PublicOwnGroupPhysicalFence.OwnedGlobalPairReadChanged)error).facts));
+                if(error instanceof PublicOwnGroupPhysicalFence.OwnedRecentChainMismatch)
+                    value.put("owned_recent_chain_mismatch",new JSONObject(
+                            ((PublicOwnGroupPhysicalFence.OwnedRecentChainMismatch)error).facts));
                 String role="BASELINE_COMPARE".equals(diagnosticStage)?"baseline":"last_successful";
                 Snapshot compared="baseline".equals(role)?first:last;
                 value.put("comparison_before_role",role)
