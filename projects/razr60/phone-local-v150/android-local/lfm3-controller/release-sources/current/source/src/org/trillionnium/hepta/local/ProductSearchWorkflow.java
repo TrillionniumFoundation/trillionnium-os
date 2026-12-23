@@ -168,6 +168,18 @@ final class ProductSearchWorkflow {
         UnclaimedHomePreparationChanged changedBeforeClaim(String rejectedId,String rejectedGraph,String rejectedWindowSet,
                 long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
                 int actionClaims,int consumedAttempts)throws Exception{
+            return changedBeforeClaimReason(rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,
+                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,"target_subtree_state_changed");
+        }
+        UnclaimedHomePreparationChanged changedHintSubtreeBeforeClaim(String rejectedId,String rejectedGraph,String rejectedWindowSet,
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
+                int actionClaims,int consumedAttempts)throws Exception{
+            return changedBeforeClaimReason(rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,
+                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,"target_hint_subtree_rebuilt");
+        }
+        private UnclaimedHomePreparationChanged changedBeforeClaimReason(String rejectedId,String rejectedGraph,String rejectedWindowSet,
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
+                int actionClaims,int consumedAttempts,String reason)throws Exception{
             requireEntered();
             need(!workflow.initialBack&&ordinal==1&&workflow.accepted==0&&workflow.dispatched==1
                     &&workflow.homeChange==null&&!discarded&&"click".equals(action)&&"open_search".equals(role)
@@ -181,7 +193,7 @@ final class ProductSearchWorkflow {
                     &&failedAt<preparationDeadline&&preparationDeadline<=workflow.deadline,
                     "EXACT_PRECLAIM_PREPARATION_READ");
             UnclaimedHomePreparationChanged changed=new UnclaimedHomePreparationChanged(this,rejectedId,rejectedGraph,
-                    rejectedWindowSet,readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt);
+                    rejectedWindowSet,readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt,reason);
             discarded=true;workflow.homeChange=changed;return changed;
         }
         JSONObject evidence()throws Exception{
@@ -196,12 +208,14 @@ final class ProductSearchWorkflow {
     }
     /** In-process pre-claim witness. No serialized value can construct one. */
     static final class UnclaimedHomePreparationChanged extends Exception {
-        final Step step;final String rejectedId,rejectedGraph,rejectedWindowSet;
+        final Step step;final String rejectedId,rejectedGraph,rejectedWindowSet,reason;
         final long readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt;
         private boolean consumed;
         private UnclaimedHomePreparationChanged(Step step,String rejectedId,String rejectedGraph,String rejectedWindowSet,
-                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt){
-            super("PRODUCT_SEARCH_WORKFLOW_HOME_PRECLAIM_READ_CHANGED");this.step=step;this.rejectedId=rejectedId;
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,String reason){
+            super("PRODUCT_SEARCH_WORKFLOW_HOME_PRECLAIM_READ_CHANGED");
+            need("target_subtree_state_changed".equals(reason)||"target_hint_subtree_rebuilt".equals(reason),"PRECLAIM_REASON");
+            this.reason=reason;this.step=step;this.rejectedId=rejectedId;
             this.rejectedGraph=rejectedGraph;this.rejectedWindowSet=rejectedWindowSet;this.readStarted=readStarted;
             this.readCompleted=readCompleted;this.preparationStarted=preparationStarted;
             this.preparationDeadline=preparationDeadline;this.failedAt=failedAt;
@@ -214,7 +228,7 @@ final class ProductSearchWorkflow {
                     .put("rejected_finished_elapsed_ms",readCompleted).put("rejected_elapsed_ms",failedAt)
                     .put("original_preparation_started_elapsed_ms",preparationStarted)
                     .put("original_preparation_deadline_elapsed_ms",preparationDeadline)
-                    .put("reason","target_subtree_state_changed").put("action_claims",0).put("consumed_attempts",0)
+                    .put("reason",reason).put("action_claims",0).put("consumed_attempts",0)
                     .put("general_attempt_id",JSONObject.NULL).put("dispatch_claim_issued",false)
                     .put("platform_input_attempted",false).put("old_child_retired",true).put("input_replayed",false)
                     .put("model_redecision",false).put("maximum_fresh_reobservations",1)

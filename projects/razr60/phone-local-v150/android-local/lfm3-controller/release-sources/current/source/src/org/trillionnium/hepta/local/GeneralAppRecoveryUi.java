@@ -89,7 +89,9 @@ final class GeneralAppRecoveryUi implements GeneralAppSession.Listener {
         status.removeCallbacks(refreshTick);
         recover.setEnabled(false);
         if(click.consumed()){
-            status.setText(feedback==null?"此页的恢复请求已消费。请核对原任务的独立清理记录；此页不会重复请求。":feedback);return;
+            String submitted=feedback==null?"此页的恢复请求已消费。请核对原任务的独立清理记录；此页不会重复请求。":feedback;
+            String current=session.recoveryPageMessage();
+            status.setText(submitted+(current==null?"":"\n\n当前执行状态：\n"+current));return;
         }
         try{
             currentLease();

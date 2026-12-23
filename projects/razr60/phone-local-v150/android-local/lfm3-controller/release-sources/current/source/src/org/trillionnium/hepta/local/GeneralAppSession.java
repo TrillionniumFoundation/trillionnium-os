@@ -89,6 +89,8 @@ final class GeneralAppSession {
         String recovered=app.modelEngine().warmRecoveryPresentation(lastFinishedTask);
         return recovered==null?message:message+"\n"+recovered;
     }
+    /** In-memory presentation only; no model refresh, journal read or recovery request. */
+    String recoveryPageMessage(){return message;}
     String lastTaskResult(){return lastTaskResult;}
     void addListener(Listener listener){listeners.addIfAbsent(listener);}
     void removeListener(Listener listener){listeners.remove(listener);}

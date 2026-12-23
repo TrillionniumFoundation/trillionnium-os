@@ -42,6 +42,9 @@ public final class ProfileOwnedTask {
         default void removeLeaf(Object token,CleanupEffectCheck check)throws Exception{check.check();removeLeaf(token);}
         default boolean deleteRoot(Object token,CleanupEffectCheck check)throws Exception{check.check();return deleteRoot(token);}
         void pause()throws Exception;
+        default OwnedProcesslessRecentScope processlessRecentScope(DetachedRecentRead read)throws Exception{
+            throw new IllegalStateException("PROCESSLESS_RECENT_PLATFORM_UNAVAILABLE");
+        }
         default OwnedBackRecentScope detachedBackRecentScope(DetachedRecentRead read)throws Exception{
             throw new IllegalStateException("OWNED_BACK_SCOPE_PLATFORM_UNAVAILABLE");
         }
@@ -1604,7 +1607,7 @@ public final class ProfileOwnedTask {
         final String raw;
         final long started,deadline;
         final RetainedRecentIdentity original;
-        final boolean present,retained,backDeparture;
+        final boolean present,retained,backDeparture,processless;
         final Thread thread=Thread.currentThread();
         private boolean active=true,physicalComplete;
         private final DetachedRecentRead anchor;
@@ -1613,25 +1616,28 @@ public final class ProfileOwnedTask {
         private int permissionPid=-1;
         private OwnedDetachedRecentScope scope;
         private OwnedBackRecentScope backScope;
+        private OwnedProcesslessRecentScope processlessScope;
         private PublicProfileRecentHistory.DetachedObservation observation;
         private List<List<?>> outside;
         private DetachedRecentRead(ProfileOwnedTask owner,String raw,long started,long deadline,
-                boolean present,DetachedRecentRead anchor,ProfileTaskPolicy.Snapshot live)throws Exception{
+                boolean present,DetachedRecentRead anchor,ProfileTaskPolicy.Snapshot live,boolean processless)throws Exception{
             need(owner!=null&&owner.detachedRecentRead==null&&raw!=null,"OWNED_RECENT_READ_OVERLAP");
-            owner.requireDetachedOwner();
+            if(processless)owner.requireProcesslessRetainedOwner();else owner.requireDetachedOwner();
             this.owner=owner;this.target=owner.target;this.raw=raw;this.started=started;this.deadline=deadline;
-            this.present=present;this.retained=owner.identityUnknown;this.anchor=anchor;
+            this.present=present;this.retained=owner.identityUnknown;this.anchor=anchor;this.processless=processless;
             this.backDeparture=owner.returnedBackCleanupDomain();
+            need(!processless||retained&&!backDeparture,"PROCESSLESS_RECENT_READ_DOMAIN");
             need(live!=null,"OWNED_RECENT_AFFINITY_CURRENT_READ");affinity=live.launchAffinity(target);
             if(anchor!=null)need(affinity==null?anchor.affinity==null:affinity.same(anchor.affinity),
                     "OWNED_RECENT_AFFINITY_CHANGED");
             if(anchor==null){
                 need(present&&!owner.detachedRecentEffectAttempted,"OWNED_RECENT_EFFECT_REPLAY");
-                original=backDeparture?owner.generalBackDeparture.original:
+                RetainedRecentIdentity recorded=backDeparture?owner.generalBackDeparture.original:
                         owner.publicHistory.originalOwnedDetachedIdentity(target,owner.root,owner.leaf,owner.display);
-                need(original!=null&&!original.preservesTargetHistory(),"OWNED_RECENT_ORIGINAL_DUMP_IDENTITY");
+                need(recorded!=null&&!recorded.preservesTargetHistory(),"OWNED_RECENT_ORIGINAL_DUMP_IDENTITY");
+                original=processless?recorded.withCurrentAffinity(live):recorded;
             }else{
-                need(anchor.owner==owner&&anchor.retained==retained&&anchor.backDeparture==backDeparture&&!present
+                need(anchor.owner==owner&&anchor.retained==retained&&anchor.backDeparture==backDeparture&&anchor.processless==processless&&!present
                         &&owner.detachedRecentPermit!=null&&owner.detachedRecentPermit.accepted,
                         "OWNED_RECENT_ABSENCE_READ_UNBOUND");
                 original=anchor.original;stableSelected=anchor.stableSelected;
@@ -1645,7 +1651,7 @@ public final class ProfileOwnedTask {
             need(active&&owner.detachedRecentRead==this&&thread==Thread.currentThread()
                     &&target.same(expected)&&now>=started&&now<deadline&&now-started<1500,
                     "OWNED_RECENT_READ_STALE_OR_RETIRED");
-            owner.requireDetachedOwner();
+            if(processless)owner.requireProcesslessRetainedOwner();else owner.requireDetachedOwner();
             need(retained==owner.identityUnknown,"OWNED_RECENT_READ_DOMAIN_CHANGED");
             if(retained)need(owner.retainedCleanupClaimed&&!owner.retainedEmptyDisplayClaimed,
                     "OWNED_RECENT_RETAINED_INTERVAL_UNBOUND");
@@ -1672,6 +1678,16 @@ public final class ProfileOwnedTask {
                     &&"false".equals(one("^    hasChildPipActivity=(true|false)$",row.rawBody))
                     &&"false".equals(one("^    isPerceptible=(true|false)$",row.rawBody)),
                     "OWNED_RECENT_NOT_EMPTY_DETACHED");
+            if(processless){
+                original.requireRecord(row);
+                need(!java.util.regex.Pattern.compile("(?m)^\\s*mRootProcess\\s*=").matcher(row.rawBody).find(),
+                        "PROCESSLESS_RECENT_ROOT_PROCESS_PRESENT");
+                String stable=row.label+"\n"+row.rawBody.replaceAll(
+                        "(?m)^(    lastActiveTime=[0-9]+) \\(inactive for [0-9]+s\\)$","$1 (inactive for 0s)");
+                String digest=ProfileIdentity.sha(stable);
+                need(stableSelected==null||stableSelected.equals(digest),"PROCESSLESS_RECENT_SELECTED_CHANGED");
+                stableSelected=digest;return;
+            }
             String process=one("^    mRootProcess=(ProcessRecord\\{[^{}\\r\\n]+\\})$",row.rawBody);
             String referencedName=backDeparture?target.packageName:ProfilePermissionTransient.PACKAGE;
             String referencedUser=backDeparture?"u"+target.profile.userId+"a"+(target.fullUid%100000-10000):"u10a335";
@@ -1722,34 +1738,44 @@ public final class ProfileOwnedTask {
             return OwnedBackRecentScope.verify(target,boot,permissionPid(),permissionToken(),original.leaf,raw,
                     started,now,deadline,present,anchor==null?null:anchor.backScope);
         }
+        void bindProcesslessScope(OwnedProcesslessRecentScope actual)throws Exception{
+            requireCurrent(target,owner.platform.now());
+            need(processless&&!backDeparture&&processlessScope==null&&scope==null&&backScope==null&&actual!=null
+                    &&actual.targetSha256.equals(target.sha256)&&actual.user==target.profile.userId&&actual.fullUid==target.fullUid
+                    &&actual.started==started&&actual.deadline==deadline,"PROCESSLESS_RECENT_SCOPE_BINDING");
+            if(anchor!=null)need(anchor.processlessScope!=null&&anchor.processlessScope.boot.equals(actual.boot),
+                    "PROCESSLESS_RECENT_SCOPE_BOOT_CHANGED");
+            processlessScope=actual;
+        }
         void bindBackScope(OwnedBackRecentScope actual)throws Exception{
             requireCurrent(target,owner.platform.now());
-            need(backDeparture&&backScope==null&&scope==null&&actual!=null&&actual.targetSha256.equals(target.sha256)
+            need(backDeparture&&!processless&&processlessScope==null&&backScope==null&&scope==null&&actual!=null&&actual.targetSha256.equals(target.sha256)
                     &&actual.started==started&&actual.deadline==deadline&&actual.pid==permissionPid()
                     &&actual.processRecordToken.equals(processRecordToken),"OWNED_BACK_SCOPE_BINDING");
             backScope=actual;
         }
         void bindScope(OwnedDetachedRecentScope actual)throws Exception{
             requireCurrent(target,owner.platform.now());
-            need(!backDeparture&&scope==null&&backScope==null&&actual!=null&&actual.targetSha256.equals(target.sha256)
+            need(!backDeparture&&!processless&&processlessScope==null&&scope==null&&backScope==null&&actual!=null&&actual.targetSha256.equals(target.sha256)
                     &&actual.started==started&&actual.deadline==deadline&&actual.permission.pid==permissionPid()
                     &&actual.processRecordToken.equals(processRecordToken),"OWNED_RECENT_SCOPE_READ_BINDING");
             if(anchor!=null)anchor.scope.requireSamePermission(actual);scope=actual;
         }
         void requireComplete()throws Exception{
             requireCurrent(target,owner.platform.now());
-            need((backDeparture?backScope!=null&&scope==null:scope!=null&&backScope==null)
+            need((processless?processlessScope!=null&&scope==null&&backScope==null:
+                    processlessScope==null&&(backDeparture?backScope!=null&&scope==null:scope!=null&&backScope==null))
                     &&observation!=null&&outside!=null&&physicalComplete,"OWNED_RECENT_COMPLETE_SAMPLE_REQUIRED");
         }
         Map<String,Object> evidence()throws Exception{
             requireComplete();Map<String,Object> out=new LinkedHashMap<String,Object>();
-            out.put("schema","hepta.owned-detached-recent-observation.v1");
+            out.put("schema",processless?"hepta.owned-processless-recent-observation.v1":"hepta.owned-detached-recent-observation.v1");
             out.put("started_elapsed_ms",started);out.put("finished_elapsed_ms",owner.platform.now());
             out.put("deadline_elapsed_ms",deadline);out.put("raw_recents_sha256",ProfileIdentity.sha(raw));
             out.put("selected_recent_present",present);out.put("selected_stable_sha256",stableSelected);
             out.put("complete_physical_audit",true);out.put("owned_leaf_live_absent",true);
             out.put("original_empty_root_preserved",true);out.put("protected_history_sha256",observation.protectedSha256());
-            out.put("scope",backDeparture?backScope.evidence():scope.evidence());out.put("serialized_observation_grants_removal",false);
+            out.put("scope",processless?processlessScope.evidence():backDeparture?backScope.evidence():scope.evidence());out.put("serialized_observation_grants_removal",false);
             return Collections.unmodifiableMap(out);
         }
         private static String one(String regex,String raw)throws Exception{
@@ -1804,6 +1830,20 @@ public final class ProfileOwnedTask {
                 ||retainedLeafRemovalReturnedAt>=0,"OWNED_RECENT_ORIGINAL_LEAF_RETURN_UNPROVEN");
         if(identityUnknown)need(retainedCleanupClaimed&&!retainedEmptyDisplayClaimed,"OWNED_RECENT_RETAINED_INTERVAL_UNBOUND");
     }
+    /** Separate retained-only admission. The old returned-leaf and Back gates
+     * above remain unchanged; no missing leaf return is manufactured here. */
+    private void requireProcesslessRetainedOwner()throws Exception{
+        need(target instanceof ProfileTarget&&ProfileTarget.CTRIP.equals(target.packageName)&&target.profile.userId==10
+                &&target.profile.parentUserId==0&&publicHistory!=null&&prepared&&dispatchMarked&&startAccepted&&retiring
+                &&identityUnknown&&!cleanupKnown&&!foreignTasks&&retainedCleanupClaimed&&!retainedEmptyDisplayClaimed
+                &&!retainedReleaseChecked&&root!=null&&leaf!=null&&root.token!=null&&leaf.token!=null
+                &&!Objects.equals(root.token,leaf.token)&&root.id!=leaf.id&&!beforeIds.contains(root.id)&&!beforeIds.contains(leaf.id)
+                &&root.user==0&&root.parent==-1&&root.cookies.contains(rootCookie)&&leaf.cookies.contains(launchCookie)
+                &&leaf.parent==root.id&&leaf.user==target.profile.userId&&leaf.uid==target.fullUid
+                &&root.display==display&&leaf.display==display&&display>1&&!rootDeleteAttempted&&!leafRemoveAttempted
+                &&!leafRemoved&&retainedLeafRemovalReturnedAt<0&&!returnedBackCleanupDomain(),
+                "PROCESSLESS_RECENT_ORIGINAL_OWNER_UNAVAILABLE");
+    }
     private static boolean processBearingRecent(String raw,int id){
         java.util.regex.Matcher h=java.util.regex.Pattern.compile(
                 "(?m)^  \\* Recent #[0-9]+: Task\\{[0-9a-f]+ #"+id+" [^{}\\r\\n]+\\}$").matcher(raw);
@@ -1831,8 +1871,8 @@ public final class ProfileOwnedTask {
         read.requireCurrent(target,platform.now());
     }
     private DetachedRecentRead detachedSample(String raw,ProfileTaskPolicy.Snapshot all,long began,long deadline,
-            boolean present,DetachedRecentRead anchor,RetiredDisplay handle)throws Exception{
-        DetachedRecentRead read=new DetachedRecentRead(this,raw,began,deadline,present,anchor,all);
+            boolean present,DetachedRecentRead anchor,RetiredDisplay handle,boolean processless)throws Exception{
+        DetachedRecentRead read=new DetachedRecentRead(this,raw,began,deadline,present,anchor,all,processless);
         try{
             all.requireDedicatedEmpty(target);all.requireOnlyOwned(target,display,root.id,-1);
             need(!all.allIds.contains(leaf.id),"OWNED_RECENT_LEAF_NOT_DETACHED");
@@ -1841,7 +1881,8 @@ public final class ProfileOwnedTask {
             need(checked(platform.children(root.token)).isEmpty(),"OWNED_RECENT_ORIGINAL_ROOT_NOT_EMPTY");
             read.observation=PublicProfileRecentHistory.ownedDetachedObservation(read);
             read.outside=read.observation.outside(all,root.id);
-            if(read.backDeparture)read.bindBackScope(platform.detachedBackRecentScope(read));
+            if(read.processless)read.bindProcesslessScope(platform.processlessRecentScope(read));
+            else if(read.backDeparture)read.bindBackScope(platform.detachedBackRecentScope(read));
             else read.bindScope(platform.detachedRecentScope(read));
             try(RetainedPhysicalRead physical=new RetainedPhysicalRead(this,read)){
                 if(handle==null)platform.auditDetachedRecentPhysical(physical,deadline);
@@ -1860,12 +1901,25 @@ public final class ProfileOwnedTask {
         if(leaf==null||root==null||!leafRemoveAttempted||!processBearingRecent(raw,leaf.id))return false;
         return removeDetachedRecent(raw,all,began,deadline,handle,false);
     }
+    private boolean removeProcesslessRetainedRecent(String raw,ProfileTaskPolicy.Snapshot all,long began,long deadline,
+            RetiredDisplay handle)throws Exception{
+        if(leaf==null||root==null||leafRemoveAttempted||processBearingRecent(raw,leaf.id))return false;
+        PublicOwnGroupPhysicalFence.RecentCensus current=PublicOwnGroupPhysicalFence.inspectHistoryCandidates(raw);
+        if(!current.allIds.contains(leaf.id))return false;
+        requireProcesslessRetainedOwner();
+        return removeDetachedRecent(raw,all,began,deadline,handle,false,true);
+    }
     private boolean removeDetachedRecent(String raw,ProfileTaskPolicy.Snapshot all,long began,long deadline,
             RetiredDisplay handle,boolean fromBack)throws Exception{
-        need(fromBack==returnedBackCleanupDomain(),"OWNED_RECENT_DEPARTURE_DOMAIN");
-        requireDetachedOwner();need(!detachedRecentEffectAttempted,"OWNED_RECENT_EFFECT_REPLAY");
+        return removeDetachedRecent(raw,all,began,deadline,handle,fromBack,false);
+    }
+    private boolean removeDetachedRecent(String raw,ProfileTaskPolicy.Snapshot all,long began,long deadline,
+            RetiredDisplay handle,boolean fromBack,boolean processless)throws Exception{
+        need(fromBack==returnedBackCleanupDomain()&&(!processless||!fromBack),"OWNED_RECENT_DEPARTURE_DOMAIN");
+        if(processless)requireProcesslessRetainedOwner();else requireDetachedOwner();
+        need(!detachedRecentEffectAttempted,"OWNED_RECENT_EFFECT_REPLAY");
         Map<String,Object> historical=new LinkedHashMap<String,Object>(publicHistory.evidence());
-        final DetachedRecentRead before=detachedSample(raw,all,began,Math.min(deadline,began+1500),true,null,handle);
+        final DetachedRecentRead before=detachedSample(raw,all,began,Math.min(deadline,began+1500),true,null,handle,processless);
         final Map<String,Object> first;
         try{
             first=before.evidence();
@@ -1882,26 +1936,36 @@ public final class ProfileOwnedTask {
                 beginNormalRead();if(returnedLeafRetirementRead!=null)returnedLeafRetirementRead.beginRead(this);
             }
             actual(false);ProfileTaskPolicy.Snapshot live=platform.snapshot();String current=platform.publicRecentsDump();
-            try(DetachedRecentRead read=detachedSample(current,live,at,Math.min(deadline,at+1500),false,before,handle)){
+            try(DetachedRecentRead read=detachedSample(current,live,at,Math.min(deadline,at+1500),false,before,handle,processless)){
                 after.add(read.evidence());
             }
         }
         need(historical.equals(publicHistory.evidence()),"OWNED_RECENT_ORIGINAL_HISTORY_CHANGED");
         Map<String,Object> proof=new LinkedHashMap<String,Object>();
-        proof.put("schema",fromBack?"hepta.general-back-detached-recent-removal.v1":"hepta.owned-detached-recent-removal.v1");proof.put("generation",generation);
+        proof.put("schema",processless?OwnedProcesslessRecentEvidence.EFFECT:fromBack?"hepta.general-back-detached-recent-removal.v1":"hepta.owned-detached-recent-removal.v1");proof.put("generation",generation);
         proof.put("target_sha256",target.sha256);proof.put("target_package",target.packageName);proof.put("base_component",target.component);
         proof.put("user_id",target.profile.userId);proof.put("full_uid",target.fullUid);
         proof.put("root_task_id",root.id);proof.put("leaf_task_id",leaf.id);proof.put("display_id",display);
-        proof.put("original_dump_token",before.original.token);proof.put("phone_boot",fromBack?before.backScope.boot:before.scope.boot);
+        proof.put("original_dump_token",before.original.token);proof.put("phone_boot",processless?before.processlessScope.boot:fromBack?before.backScope.boot:before.scope.boot);
         proof.put("original_deadline_elapsed_ms",deadline);proof.put("effect_entered_elapsed_ms",detachedRecentPermit.entered);
         proof.put("effect_returned_elapsed_ms",detachedRecentPermit.returned);proof.put("normal_iatm_returned_true",true);
-        proof.put("normal_iatm_call_count",1);proof.put("original_leaf_call_returned",!fromBack);
-        if(fromBack)proof.put("original_general_back",generalBackDeparture.evidence());
-        else proof.put("original_leaf_returned_elapsed_ms",retainedLeafRemovalReturnedAt>=0?retainedLeafRemovalReturnedAt
-                :normalCleanupPhase!=null?normalCleanupPhase.leafReturned:returnedLeafRetirementRead.returned);
+        proof.put("normal_iatm_call_count",1);
+        if(processless){
+            proof.put("original_start_accepted",true);proof.put("original_owner_retained",true);
+            proof.put("original_live_binder_retained",true);proof.put("original_leaf_remove_attempted",false);
+            proof.put("original_root_delete_attempted",false);
+        }else{
+            proof.put("original_leaf_call_returned",!fromBack);
+            if(fromBack)proof.put("original_general_back",generalBackDeparture.evidence());
+            else proof.put("original_leaf_returned_elapsed_ms",retainedLeafRemovalReturnedAt>=0?retainedLeafRemovalReturnedAt
+                    :normalCleanupPhase!=null?normalCleanupPhase.leafReturned:returnedLeafRetirementRead.returned);
+        }
         proof.put("before",first);proof.put("after",Collections.unmodifiableList(after));
         proof.put("current_owned_recent_absent",true);
-        if(fromBack)proof.put("normal_api_target_process_exit_permitted",true);
+        if(processless){
+            proof.put("target_work_absent_before_and_after",true);proof.put("normal_api_may_cleanup_target_services",true);
+            proof.put("normal_api_may_kill_target_processes",true);
+        }else if(fromBack)proof.put("normal_api_target_process_exit_permitted",true);
         else proof.put("permission_process_preserved",true);
         proof.put("original_empty_root_preserved",true);proof.put("only_owned_recent_removed",true);
         proof.put("atomic_task_id_cas_claimed",false);proof.put("serialized_evidence_grants_removal",false);
@@ -2154,7 +2218,8 @@ public final class ProfileOwnedTask {
         Map<String,Object> facts=new LinkedHashMap<String,Object>();
         boolean preserved=fresh.preservedTargetHistory(),liveOnly=current.leafRecent||preserved;
         need(detachedRecentProof==null||!liveOnly&&!preserved,"OWNED_RECENT_FULL_ABSENCE_REQUIRED");
-        facts.put("schema",detachedRecentProof!=null?"hepta.retained-profile-cleanup-interval.v6"
+        facts.put("schema",detachedRecentProof!=null?(OwnedProcesslessRecentEvidence.EFFECT.equals(detachedRecentProof.get("schema"))
+                ?OwnedProcesslessRecentEvidence.INTERVAL:"hepta.retained-profile-cleanup-interval.v6")
                 :fresh.monotonicPreservedHistory()?"hepta.retained-profile-cleanup-interval.v5":preserved?"hepta.retained-profile-cleanup-interval.v4"
                 :liveOnly?"hepta.retained-profile-cleanup-interval.v3":"hepta.retained-profile-cleanup-interval.v2");
         if(liveOnly){facts.put("live_resources_absent",true);facts.put("dormant_recent_retained",current.leafRecent);
@@ -2469,7 +2534,8 @@ public final class ProfileOwnedTask {
         }
         String raw=platform.publicRecentsDump();long observed=platform.now();requireRetainedFresh(began,deadline);
         if(beforeRelease&&rootLive&&!leafLive
-                &&removeReturnedDetachedRecent(raw,all,began,deadline,handle))
+                &&(removeReturnedDetachedRecent(raw,all,began,deadline,handle)
+                        ||removeProcesslessRetainedRecent(raw,all,began,deadline,handle)))
             return retainedCleanupSampleOnce(history,baseline,deadline,handle,true,false);
         if(history==null){
             need((beforeRelease||releasedHistoryStart)&&baseline==null,"PROFILE_RETAINED_HISTORY_START_SCOPE");

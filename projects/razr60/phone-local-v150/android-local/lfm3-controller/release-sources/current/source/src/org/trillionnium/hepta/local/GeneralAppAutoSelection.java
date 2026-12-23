@@ -62,8 +62,7 @@ final class GeneralAppAutoSelection {
             structuredTools=installationTools(installed,config).toString();
         }
         private boolean explicitlyNamed(String owner){
-            return namesAtStart(owner,label)||namesAtStart(owner,packageName)
-                    ||registeredNotallyAlias&&namesAtStart(owner,"Notally");
+            return namesCandidateAtStart(owner,label,packageName,registeredNotallyAlias);
         }
         JSONObject json()throws Exception{return new JSONObject().put("candidate_id",id).put("label",label)
                 .put("package",packageName).put("user_id",10).put("component",component).put("uid",uid)
@@ -107,8 +106,8 @@ final class GeneralAppAutoSelection {
             Set<String> namedPackages=new HashSet<>();
             for(int i=0;i<all.length();i++){
                 JSONObject row=all.getJSONObject(i);
-                if(namesAtStart(owner,row.getString("label"))||namesAtStart(owner,row.getString("package"))
-                        ||registeredNotallyAliases.contains(row.getString("candidate_id"))&&namesAtStart(owner,"Notally"))
+                if(namesCandidateAtStart(owner,row.getString("label"),row.getString("package"),
+                        registeredNotallyAliases.contains(row.getString("candidate_id"))))
                     namedPackages.add(row.getString("package"));
             }
             scope=namedPackages.isEmpty()?"complete_catalogue":"explicit_app_prefix";
@@ -251,15 +250,28 @@ final class GeneralAppAutoSelection {
                          TaskAuthorization.Gate gate,List<GeneralAppPreferences.Candidate> candidates)throws Exception{
         return new Offer(context,task,owner,runtime,gate,candidates);
     }
+    /** Aliases require the current registered Notally installation. They do
+     * not change the leading-clause boundary, choose a catalogue row, or treat
+     * names in note data as targets. Every consumer uses the same rule. */
+    static boolean namesCandidateAtStart(String owner,String label,String packageName,boolean registeredNotallyAlias){
+        if(namesAtStart(owner,label)||namesAtStart(owner,packageName))return true;
+        if(!registeredNotallyAlias||!GeneralAppNotallyNotes.PACKAGE.equals(packageName))return false;
+        int flags=java.util.regex.Pattern.CASE_INSENSITIVE;
+        return namesAtStart(owner,"Notally",flags)||namesAtStart(owner,"NotallyX",flags)
+                ||namesAtStart(owner,GeneralAppNotallyNotes.PACKAGE,flags);
+    }
     static boolean namesAtStart(String owner,String label){
+        return namesAtStart(owner,label,0);
+    }
+    private static boolean namesAtStart(String owner,String label,int flags){
         if(owner==null||label==null||label.isEmpty())return false;
         // A label followed by a colon is an explicit App clause as displayed in
         // the task UI. Match only the original instruction's beginning; the
         // complete catalogue still decides uniqueness in consumeExplicit.
         if(java.util.regex.Pattern.compile("^"+java.util.regex.Pattern.quote(label)
-                +"(?:APP|App|app|应用)?[ \\t]{0,8}[：:]").matcher(owner).find())return true;
+                +"(?:APP|App|app|应用)?[ \\t]{0,8}[：:]",flags).matcher(owner).find())return true;
         return java.util.regex.Pattern.compile("^(?:请)?(?:帮我)?(?:在|用|使用|打开)[ \\t]{0,8}"+java.util.regex.Pattern.quote(label)
-                +"(?:APP|App|app|应用)?(?=$|[\\s，,。；;：:]|里|中|上|查|搜|看|记|写|计|新|添|打|购|买|保|阅|读|选|预|订)").matcher(owner).find();
+                +"(?:APP|App|app|应用)?(?=$|[\\s，,。；;：:]|里|中|上|查|搜|看|记|写|计|新|添|打|购|买|保|阅|读|选|预|订)",flags).matcher(owner).find();
     }
     private GeneralAppAutoSelection(){}
 }

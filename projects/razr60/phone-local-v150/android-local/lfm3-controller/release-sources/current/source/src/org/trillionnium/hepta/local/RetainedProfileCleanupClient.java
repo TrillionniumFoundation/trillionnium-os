@@ -330,7 +330,8 @@ final class RetainedProfileCleanupClient {
             throw new IOException("独立清理失败: "+failure);
         }
         JSONObject interval=value.getJSONObject("interval");
-        if(org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.INTERVAL.equals(string(interval,"schema")))
+        if(org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.INTERVAL.equals(string(interval,"schema"))
+                ||org.trillionnium.hepta.background.OwnedProcesslessRecentEvidence.INTERVAL.equals(string(interval,"schema")))
             org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.requireTarget(
                     interval.getJSONObject("owned_detached_recent_removal"),prior.target);
         requireIntervalHistory(interval);
@@ -347,10 +348,13 @@ final class RetainedProfileCleanupClient {
      * presentation changes and requires the narrower protected-history facts. */
     private static void requireIntervalHistory(JSONObject interval)throws Exception{
         String schema=string(interval,"schema");
-        if(org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.INTERVAL.equals(schema)){
-            org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.requireInterval(interval);
+        if(org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.INTERVAL.equals(schema)
+                ||org.trillionnium.hepta.background.OwnedProcesslessRecentEvidence.INTERVAL.equals(schema)){
+            if(org.trillionnium.hepta.background.OwnedProcesslessRecentEvidence.INTERVAL.equals(schema))
+                org.trillionnium.hepta.background.OwnedProcesslessRecentEvidence.requireInterval(interval);
+            else org.trillionnium.hepta.background.OwnedDetachedRecentEvidence.requireInterval(interval);
             // Only after the new effect proof passed, reuse the unchanged old
-            // physical/history tuple validator. The original v6 reply is kept.
+            // physical/history tuple validator. The original versioned reply is kept.
             JSONObject common=new JSONObject(interval.toString());
             common.put("schema","hepta.retained-profile-cleanup-interval.v2");
             common.put("detached_recent_task_removal_supported",false);
