@@ -1231,6 +1231,9 @@ final class GeneralAppSession {
                 if(!cancellationDrained)failure="原任务取消工作仍未排空，暂不允许新任务。";
                 if(!visualCaptureDrained)failure="原任务的系统截图回调尚未返回，保留原会话等待退出确认。";
                 final LastObservation.Snapshot terminalObservation=lastObservation.snapshot();
+                final JSONObject productFailureDetails=XiaomiHomeReadOnlyContract.productFailureDetail(
+                        preparationFailure,productSearchWorkflowResult,observationReadiness,task,
+                        resource==null?null:resource.generation,resource==null?null:resource.target().sha256,actions);
                 try{
                     if(terminalObservation!=null)observed=terminalObservation.copy();
                     if(permissionPreparation!=null)permissionPreparation.writeResult(failure);
@@ -1283,6 +1286,7 @@ final class GeneralAppSession {
                             .put("visual_capture_drained",visualCaptureDrained)
                             .put("physical_input_count",0).put("external_model_used",false)
                             .put("error",failure==null?JSONObject.NULL:failure);
+                        if(productFailureDetails!=null)terminal.put("product_search_failure_detail",productFailureDetails);
                         if(shopping.matched())terminal.put("shopping_transaction",shopping.terminal(goal));
                         resource.publishTaskTerminal(terminal,known);}
                 }catch(Exception unknown){known=false;failure=HeptaAccessibilityService.message(unknown);}
@@ -1295,7 +1299,9 @@ final class GeneralAppSession {
                     terminal="本次任务已停止，原目录核验进程退出尚未确认。原句柄保留；请点击停止核验退出。";
                 if(independentProductSummary!=null)terminal+="\n独立读回："+independentProductSummary;
                 if(modelSummary!=null)terminal+="\n模型报告："+modelSummary;
-                if(failure!=null)terminal+="\n"+failure;session.finish(this,terminal);
+                if(failure!=null)terminal+="\n"+failure;
+                if(productFailureDetails!=null)terminal+="\n"+productFailureDetails.optString("user_message");
+                session.finish(this,terminal);
             }
         }
 

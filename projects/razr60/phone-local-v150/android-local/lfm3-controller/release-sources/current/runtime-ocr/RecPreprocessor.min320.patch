@@ -1,0 +1,16 @@
+--- a/com/paddle/ocr/preprocess/RecPreprocessor.smali
++++ b/com/paddle/ocr/preprocess/RecPreprocessor.smali
+@@ -390,6 +390,13 @@
+     :cond_f6
+     move v2, v3
+ 
++    # Hepta: honor [3,48,320] recognizer minimum canvas width.
++    const/16 v6, 0x140
++
++    invoke-static {v2, v6}, Ljava/lang/Math;->max(II)I
++
++    move-result v2
++
+     .line 65
+     .local v2, "maxW":I
+     invoke-interface {v1}, Ljava/util/List;->size()I

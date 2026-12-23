@@ -126,6 +126,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private TextView explicitAgentState;
     private ExplicitProfilePreferences.Selection explicitSelection;
     private Button chooseExplicitApp,viewExplicitApp,recoverExplicitApp;
+    private Button viewXiaomiHome;private long xiaomiHomeRequestEpoch;
     private TextView explicitAppState;
     private long explicitChoiceEpoch;
     private String explicitChoiceFeedback;
@@ -209,6 +210,11 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         readinessCard.addView(startReadinessTitle);readinessCard.addView(startReadinessMessage);
         showStartReadiness=button("查看下一步");readinessCard.addView(showStartReadiness);
         showStartReadiness.setOnClickListener(v -> revealStartReadiness());page.addView(readinessCard);
+        LinearLayout setupCard=new LinearLayout(this);setupCard.setOrientation(LinearLayout.VERTICAL);
+        setupCard.setPadding(dp(12),dp(8),dp(12),dp(8));
+        setupCard.addView(text("后台运行准备",16));
+        setupCard.addView(text("Hepta 需要本机后台权限。通用任务使用工作资料中的应用，请保持工作资料启用，并在该资料内登录需要使用的应用。开始任务时会检查当前条件。",12));
+        page.addView(setupCard);
         recoveryCard=new LinearLayout(this);recoveryCard.setOrientation(LinearLayout.VERTICAL);
         recoveryCard.setPadding(dp(12),dp(10),dp(12),dp(10));recoveryCard.setBackgroundColor(0xfffff3df);
         recoveryTitle=text("",17);recoveryMessage=text("",13);
@@ -275,7 +281,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         automaticTargetMode=checkBox();automaticTargetMode.setText("根据任务自动选择已保存的目标与模型");page.addView(automaticTargetMode);
         pickAutomaticTargets=button("管理自动目标与首选模型");page.addView(pickAutomaticTargets);
         pickAutomaticInstance=button("选择本次应用实例");page.addView(pickAutomaticInstance);pickAutomaticInstance.setVisibility(View.GONE);
-        backgroundPermissionState=text("",12);page.addView(backgroundPermissionState);
+        backgroundPermissionState=text("",12);setupCard.addView(backgroundPermissionState);
         backgroundSummary=text("",12);page.addView(backgroundSummary);
         backgroundChoiceState=text("",12);page.addView(backgroundChoiceState);
         Button showBackgroundPermission=button("后台权限与高级设置（展开）");
@@ -288,9 +294,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             showBackgroundPermission.setText(expanded?"后台权限与高级设置（收起）":"后台权限与高级设置（展开）");
         });
         backgroundPermissionDetails.addView(text("后台操作需要本机 root 权限。Magisk 31.1 及以上不再弹出授权请求：请在管理器的「超级用户」页点「+」，添加并允许 Hepta（org.trillionnium.hepta.local，UID "+android.os.Process.myUid()+"），然后返回核验。其它版本请按管理器界面操作。",12));
-        openRootManager=button("打开 Magisk 管理器");backgroundPermissionDetails.addView(openRootManager);
+        openRootManager=button("打开 Magisk 管理器");setupCard.addView(openRootManager);
         openRootManager.setOnClickListener(v -> openRootManagerFromOwnerButton());
-        prepareBackgroundPermission=button("核验后台执行权限");page.addView(prepareBackgroundPermission);
+        prepareBackgroundPermission=button("核验后台执行权限");setupCard.addView(prepareBackgroundPermission);
         prepareBackgroundPermission.setOnClickListener(v -> {
             if(!hasWindowFocus()||isFinishing()||isDestroyed())return;
             try{app.prepareBackgroundPermissionFromOwnerButton();refresh();}
@@ -305,6 +311,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         TextView explicitAppHelp=text("明确选择已安装的应用，在独立后台空间读取初始画面后退出。这个入口仅查看画面。",12);page.addView(explicitAppHelp);
         chooseExplicitApp=button("选择其他工作资料应用");page.addView(chooseExplicitApp);
         viewExplicitApp=button("查看所选应用后台首页");page.addView(viewExplicitApp);
+        viewXiaomiHome=button("只读查看小米商城后台首页");page.addView(viewXiaomiHome);
+        viewXiaomiHome.setOnClickListener(v->beginXiaomiHomeReadOnly());
         recoverExplicitApp=button("清理所选应用后台空间");page.addView(recoverExplicitApp);
         explicitAppState=text("",12);page.addView(explicitAppState);
         runExplicitAgent=button("用本机模型执行所选应用只读任务");page.addView(runExplicitAgent);
@@ -523,7 +531,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         // Reorder the same views only: their labels, listeners, state and admission remain unchanged.
         int explicitEntryIndex=page.indexOfChild(chooseGeneralApp)+1;
         for(View control:new View[]{explicitAppTitle,explicitAppHelp,chooseExplicitApp,viewExplicitApp,
-                recoverExplicitApp,explicitAppState,runExplicitAgent,recoverExplicitAgent,explicitAgentState}){
+                recoverExplicitApp,explicitAppState,viewXiaomiHome,runExplicitAgent,recoverExplicitAgent,explicitAgentState}){
             page.removeView(control);page.addView(control,explicitEntryIndex++);
         }
         // Keep the existing pending readonly recovery above readiness and model settings.
@@ -779,6 +787,15 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 ModelProfile.GUI_OWL_4B,ModelProfile.LFM3_VL_2B,ModelProfile.QWEN35_4B,ModelProfile.QWEN35_4B,ModelProfile.LFM3_VL_2B,ModelProfile.MOBI047_35B,ModelProfile.GEMMA4_E2B_VL,ModelProfile.QWEN35_4B_FRAQTL_V2,ModelProfile.SICO_GUI_4B,ModelProfile.SICO_GUI_4B,ModelProfile.QWEN4_Q3_V2,ModelProfile.SICO_GUI_2B,ModelProfile.SICO_GUI_2B,ModelProfile.GUI_OWL_2B_Q8,ModelProfile.GEMMA4_E2B_LITERT021,ModelProfile.GEMMA4_E2B_LITERT021_2K};
         final String[] computes={"npu","gpu","npu","gpu","npu","npu","npu","gpu","npu","npu","npu","npu","npu","npu","npu","npu","npu","npu","gpu","gpu"};
         final boolean[] observationOnly={false,false,false,false,false,true,false,false,false,false,false,false,true,false,false,true,false,false,false,false};
+        java.util.Map<ModelProfile,LocalModelMenuAvailability.Result> modelFiles=new java.util.IdentityHashMap<>();
+        for(int i=0;i<profiles.length;i++){
+            LocalModelMenuAvailability.Result availability=modelFiles.get(profiles[i]);
+            if(availability==null){
+                availability=LocalModelMenuAvailability.inspect(getFilesDir(),profiles[i]);
+                modelFiles.put(profiles[i],availability);
+            }
+            labels[i]+="\n"+availability.label();
+        }
         int current=0;
         try{LocalRuntimeConfig config=engine.configuration();
             for(int i=0;i<profiles.length;i++)if(config.profile==profiles[i]&&config.compute.equals(computes[i])
@@ -1162,7 +1179,10 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         boolean pending=GeneralAppSession.hasPending(this);
         boolean showGeneralState=generalMode()||generalApp.running()||pending;
         chooseGeneralApp.setVisibility(generalMode()?View.VISIBLE:View.GONE);
-        generalAppHelp.setVisibility(generalMode()?View.VISIBLE:View.GONE);
+        generalAppHelp.setVisibility(View.VISIBLE);
+        generalAppHelp.setText(generalMode()
+                ?"输入任务并点击开始，本机模型会选择已安装的工作资料应用，在独立后台屏幕操作；也可手动选择应用。支付、提交订单、发送、删除及含义不明确的按钮会等待本人逐次确认。"
+                :"通用任务已关闭，开始按钮将使用旧版任务设置。要让本机模型在独立后台屏幕操作工作资料应用，请启用上方“通用任务”；若开关暂不可用，请先等待当前任务结束并完成退出核验。");
         recoverGeneralApp.setVisibility(pending?View.VISIBLE:View.GONE);String recoveryWait=refreshGeneralRecovery(pending);
         String selectionMessage=automatic?(boundText||explicitVisual?"将解析指令明确指定的工作资料应用":"将解析明确的应用名称，或由本机模型选择工作资料应用"):selected?"当前选择："+generalSelection.label():"尚未选择通用任务应用";
         String modeMessage=!generalMode()?"\n通用任务开关已关闭。启用后输入指令并点击开始，才会使用当前选择方式。":"";
@@ -1350,6 +1370,64 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             });
         },"hepta-explicit-app-identity").start();
     }
+
+    private void beginXiaomiHomeReadOnly(){
+        if(recoveryOnlyMode||!generalUiIdle(false,true)||viewXiaomiHome==null
+                ||!viewXiaomiHome.isShown()||!viewXiaomiHome.isEnabled())return;
+        final XiaomiHomeReadOnlyContract.Request request;
+        try{request=XiaomiHomeReadOnlyContract.beginRequest(this);}
+        catch(Exception error){taskState.setText("小米后台查看未开始："+HeptaAccessibilityService.message(error));return;}
+        final long epoch=++xiaomiHomeRequestEpoch;
+        profileCatalogueLoading=true;taskState.setText("正在核验小米商城的工作资料实例；不会启动模型或执行商品操作。");refresh(false);
+        try{new Thread(()->{
+            java.util.List<org.trillionnium.hepta.background.ProfileTarget> found=null;String failed=null;
+            try{found=ProfileCatalogueClient.load(getApplicationContext());}catch(Exception error){failed=HeptaAccessibilityService.message(error);}
+            final java.util.List<org.trillionnium.hepta.background.ProfileTarget> targets=found;final String failure=failed;
+            runOnUiThread(()->{
+                profileCatalogueLoading=false;
+                if(epoch!=xiaomiHomeRequestEpoch||!generalUiIdle(false,true)||!viewXiaomiHome.isShown()){
+                    try{request.notStarted(this,"原后台页面或空闲状态已改变",false);}catch(Exception error){taskState.setText("诊断准备结果未确认："+HeptaAccessibilityService.message(error));}
+                    refresh(false);return;
+                }
+                try{
+                    if(failure!=null)throw new IllegalStateException(failure);
+                    org.trillionnium.hepta.background.ProfileTarget selected=null;
+                    if(targets!=null)for(org.trillionnium.hepta.background.ProfileTarget target:targets){
+                        if(!org.trillionnium.hepta.background.ProfileTarget.XIAOMI.equals(target.packageName))continue;
+                        XiaomiHomeReadOnlyContract.requireProfile(target);
+                        if(selected!=null)throw new IllegalStateException("小米商城工作资料实例不唯一");selected=target;
+                    }
+                    if(selected==null)throw new IllegalStateException("未找到已解锁工作资料中的小米商城");
+                    final String owner=XiaomiHomeReadOnlyContract.OWNER;
+                    QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(this);
+                    if(scopeLaunchError!=null||scopeLaunch.claim(owner)!=null
+                            ||MobiMindPrivateFiles.exists(new File(root.path,QualificationScope.FILE_NAME)))
+                        throw new IllegalStateException("当前 qualification scope 尚未退出，只读诊断未开始");
+                    BackgroundTaskTarget target=BackgroundTaskTarget.resolveExplicitSelection(owner,selected.packageName,
+                            java.util.Collections.singleton(selected.packageName),selected);
+                    BackgroundSession.Selection selection=new BackgroundSession.Selection(target,true,false,null);
+                    TaskAuthorization authorization=TaskAuthorization.parse(owner).forExecutionSelection(selection);
+                    selection.requireTaskTarget(owner,authorization);
+                    request.submitting(this);
+                    if(!tasks.schedule(owner,"user_button",request.nonceSha256,null,authorization,selection,500)){
+                        request.notStarted(this,"只读诊断未能取得原唯一任务会话",true);
+                        taskState.setText("小米后台查看未开始：原唯一任务会话未接纳。");refresh(false);return;
+                    }
+                    request.submitted(this);
+                    scopeLaunch=scopeLaunch.accepted();
+                    taskState.setText("正在只读采集小米商城后台初始画面；采集后将关闭本次后台空间。");
+                }catch(Exception error){
+                    try{request.failed(this,HeptaAccessibilityService.message(error));}catch(Exception journalFailure){error.addSuppressed(journalFailure);}
+                    taskState.setText("小米后台查看准备失败；已提交的任务仍按原记录核对："+HeptaAccessibilityService.message(error));
+                }
+                refresh(false);
+            });
+        },"hepta-xiaomi-home-readonly").start();}catch(RuntimeException failed){
+            profileCatalogueLoading=false;try{request.notStarted(this,HeptaAccessibilityService.message(failed),false);}catch(Exception journalFailure){failed.addSuppressed(journalFailure);}
+            taskState.setText("小米后台查看未开始："+HeptaAccessibilityService.message(failed));refresh(false);
+        }
+    }
+
     private void chooseProfileTarget(){
         if(profileCatalogueLoading||!hasWindowFocus()||isFinishing()||isDestroyed()
                 ||tasks.isRunning()||engine.isBusy()||tasks.isBlocked()||tasks.isRecovering()
@@ -2024,6 +2102,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             explicitAppState.setText(label+"\n"+(explicitChoiceFeedback==null?explicitReadOnly.message():explicitChoiceFeedback)
                     +(pending&&!explicitReadOnly.running()?"\n上一次后台空间尚未确认退出；原记录会保留到清理核验通过。":""));
         }
+        viewXiaomiHome.setEnabled(!recoveryOnlyMode&&generalUiIdle(false,false));
         importLocalModel.setEnabled(pendingImportAsset==null&&!profileCatalogueLoading&&modelApp.canImportLocalModel());
         importStagedModel.setEnabled(pendingImportAsset==null&&!profileCatalogueLoading&&modelApp.canImportLocalModel());
         cancelModelImport.setVisibility(modelImport.isBusy()?View.VISIBLE:View.GONE);

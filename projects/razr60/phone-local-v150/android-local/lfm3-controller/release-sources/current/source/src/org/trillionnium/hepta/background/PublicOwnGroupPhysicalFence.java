@@ -869,17 +869,20 @@ public final class PublicOwnGroupPhysicalFence {
             boolean countMatches=live==leaf.activities,baseMatches=ProfileTaskAffinity.baseActivity(
                     global.launchAffinity(target),target,component(leaf.base),base),
                     topMatches=component(leaf.top).equals(top);
-            // ActivityRecord may retain the exact launch alias while the held
-            // TaskInfo reports its current PM-bound real Activity. This is the
-            // same directional mapping as the global-root join, after the
-            // original alias/real, held-token, display, parent and UID gates.
-            ProfileTaskAffinity launch=global.launchAffinity(target);
-            if(target instanceof ExplicitProfileTarget&&launch!=null&&launch.alias
-                    &&root.topUid==target.fullUid&&leaf.topUid==target.fullUid){
-                if(!baseMatches)baseMatches=ProfileTaskAffinity.globalTopActivity(
-                        launch,target,base,component(leaf.base));
-                if(!topMatches)topMatches=ProfileTaskAffinity.globalTopActivity(
-                        launch,target,top,component(leaf.top));
+            // Recent ActivityRecord may retain the selected launch alias while
+            // TaskInfo reports its real component. This direction is limited to
+            // one non-finishing original record and the same current PM binding.
+            if(countMatches&&count==1&&live==1&&allSuffixesAbsent&&permissionActivity==null
+                    &&target instanceof ExplicitProfileTarget
+                    &&target.component.equals(base)&&target.component.equals(top)){
+                ProfileTaskAffinity launch=global.launchAffinity(target);
+                if(launch!=null&&launch.alias&&launch.originalTask(target,leaf)
+                        &&root.topUid==target.fullUid&&leaf.topUid==target.fullUid){
+                    baseMatches=baseMatches||ProfileTaskAffinity.globalTopActivity(
+                            launch,target,base,component(leaf.base));
+                    topMatches=topMatches||ProfileTaskAffinity.globalTopActivity(
+                            launch,target,top,component(leaf.top));
+                }
             }
             if(!(countMatches&&baseMatches&&topMatches)&&initializationFinishingChainProbe
                     &&finishingPermissionProof!=null&&permissionActivity!=null

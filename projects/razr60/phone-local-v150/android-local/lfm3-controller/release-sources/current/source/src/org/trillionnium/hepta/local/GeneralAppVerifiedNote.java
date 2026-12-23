@@ -14,7 +14,12 @@ import org.trillionnium.hepta.background.GeneralAppContract;
 
 /** Reads an immutable, completed note's original proof. Creates no task or authority. */
 final class GeneralAppVerifiedNote {
-    interface Source { byte[] read(String name,int maximum)throws Exception; }
+    interface Source {
+        byte[] read(String name,int maximum)throws Exception;
+        default byte[] readLiteRtTerminal(String task,String receiptSha,int maximum)throws Exception {
+            throw new java.io.IOException("original LiteRT note cleanup record unavailable");
+        }
+    }
     final String task,generation,workflow,title,body,terminalSha,workflowSha,planSha;
     final ExplicitProfileTarget target;
     private GeneralAppVerifiedNote(String task,String generation,String workflow,NotallyWriteWorkflow.Plan plan,
@@ -36,7 +41,8 @@ final class GeneralAppVerifiedNote {
         for(String key:new String[]{"model_reported_complete","external_model_used","cancellation_worker_failed"})no(terminal,key);
         nil(terminal,"error");number(terminal,"physical_input_count",0);number(terminal,"model_rounds",1);number(terminal,"action_attempts",5);
         JSONObject modelCleanup=terminal.getJSONObject("model_cleanup");yes(modelCleanup,"cleanup_known");
-        yes(modelCleanup,"process_exit_observed");yes(modelCleanup,"receipt_valid");number(modelCleanup,"exit_code",0);eq(task,modelCleanup,"task_id");
+        yes(modelCleanup,"process_exit_observed");yes(modelCleanup,"receipt_valid");eq(task,modelCleanup,"task_id");
+        GeneralAppNoteModelCleanup.verify(task,ownerUid,owner,terminal,source);
         ExplicitProfileTarget target=ExplicitProfileTarget.fromWire(string(owner,"target_wire"));
         need(GeneralAppNotallyNotes.supports(target)&&target.profile.userId==10&&target.profile.parentUserId==0,"TARGET");
         eq(target.sha256,terminal,"target_sha256");

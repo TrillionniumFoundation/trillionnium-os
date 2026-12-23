@@ -1,64 +1,46 @@
-# Hepta 519 source
+# Hepta 523 source candidate
 
-This directory contains the current Android source for Hepta 519,
-0.519.0-local-bg-litert. PUBLIC-SOURCE-MANIFEST.json records every published
-production source member and its hash. The default local model remains Qwen3.5
-4B on the NPU, context 8192 and four threads. Existing runtime choices are
-preserved.
+This unsigned, uninstalled candidate preserves the complete source parent 522,
+including calendar AX role rebinding, relative forms and note-model terminal
+cleanup. It adds ordinary-entry guidance, model-asset menu hints, strict
+Notally integral ownership comparison and the OCR min320 runtime patch.
 
-The General agent observes its owned background work-profile window and asks
-the selected local model to propose accessibility actions. Typed workflows
-verify calculator, note, flight and product-query results independently of the
-model's completion message.
+## Behavior
 
-## Included changes
+The ordinary entry exposes existing background permission and manager controls.
+Model selection reports expected asset presence and length without loading
+weights. Existing full save-time model validation remains required. Help stays
+visible when General mode is off and explains the existing legacy Start route.
 
-The source combines the verified note result card and start guidance,
-selected-App read-only instruction parsing, grounded click checks, bounded
-Xiaomi home loading and exact launcher-alias handling. Natural NotallyX
-instructions with explicit title and body retain their original values and
-are checked against the actual selected installation. Initial typed product
-search can wait for an empty home page within its original budget.
+Notally accepts identical Integer and Long ownership values after a JSON round
+trip. Truncation, non-integral representations, changed tasks, tokens, profiles,
+display ownership and live runs remain rejected.
 
-Ctrip navigation uses its existing typed query scope. Shopping preparation,
-confirmation and result checks retain their narrow policy; source publication
-does not establish that arbitrary shopping navigation or order submission has
-completed. No order or payment is performed by the public build.
+Only the OCR RecPreprocessor preprocessBatch method changes: its normalized
+recognition canvas has a minimum width of 320. Pixel resize widths, normalized
+zero padding, the width cap, confidence thresholds and calendar guards remain
+unchanged. The model assets are unchanged.
 
-MobiInfer 0.5.10 integration is specific to the MiniCPM-V4.7 35B-A3B text
-profile and its pinned runtime. Qwen3.5 4B retains its existing engine,
-the compact Qwen profile retains Mobi054, and the vision route remains
-separate. The new runtime does not imply that every model uses SDK 0.5.10.
-The manifest also retains the exact local runtime-carrier package query.
+## Build and regression results
 
-## Build and acceptance
+The public manifest lists 632 production files and 505 Java sources. The
+explicit-input reconstruction matches all 2,272 application classes, the full
+application JAR, primary DEX and resources of the owner candidate. Of the 81
+runtime members, 80 retain their previous bytes and classes2.dex uses the new
+pinned value. All 56 native libraries are unchanged.
 
-See BUILD.md, STATUS.json and PUBLIC-BUILD-RESULT.json. The explicit-input
-build recompiles all 501 published Java files and compares the complete
-2,263-class application JAR, primary DEX and resources with the actual owner
-build. Its unsigned diagnostic APK has a separate public source identity and
-omits private qualification assets.
+The public runtime recipe independently reproduces the exact OCR DEX. Canonical
+comparison verifies all 1,234 other classes and all other methods of the one
+changed class. See runtime-ocr and OCR-RUNTIME-RESULT.json.
 
-Native runtimes, compiler dependencies and model weights are separately pinned
-inputs. NATIVE-SOURCES.md describes the additional native source, patch and
-license closure. The public build does not sign, install, execute a model or
-operate a phone. Ordinary phone task completion and device lifecycle behavior
-require their own live acceptance evidence.
+The final public production JAR passes 54 filesystem menu checks and 33 Notally
+ownership checks without production stubs. Test sources and pinned results are
+included. Sparse files are removed; no model weights or phone actions are used
+by these regression tests.
 
-Private task records, captures, credentials and device identifiers are excluded.
-Historical source checkpoints remain in Git history rather than alternate
-current source roots.
-
-The first application-selector entry now describes the existing named-App
-requirement for bound-text runtimes. This changes its label only; the click
-handler, task admission and local-model routing are unchanged.
-
-Version 517 permits one complete date re-observation when the original full screenshot changes before any date input is claimed. The replacement uses new AX, window identity, screenshot, OCR and date grounding within the original deadline; a second change stops the task.
-
-LiteRT note responses are now retained after response identity validation and before strict title/body validation. A retained response is diagnostic evidence and does not authorize an edit or mark the note complete. Model and native runtime files are unchanged.
-
-Version 518 integrates the complete pending-home read into the original product-search readiness budget. A pending frame remains read-only and cannot authorize an input. Calendar re-observation and validated LiteRT response diagnostics remain in the same complete build.
-
-Version 519 adds one bounded complete calendar re-observation for the precisely identified price-update toast, without relaxing date-row or input checks. Product startup can collect actual read-only AX and screenshot diagnostics within a 30-second home-readiness budget; pending content cannot authorize an action. Owned recent-task checks accept only the already validated launcher alias and held real activity under the original profile and full-UID gates.
-
-The complete public rebuild is recorded separately below. Final 519 HOST qualification and phone acceptance are not asserted by this export; STATUS.json keeps those evidence fields unbound until an explicit reviewed update. No order, payment, message send or consent action is performed by the build.
+The public APK carries a separate source identity and excludes private
+qualification members, so its whole APK hash differs from the owner build.
+These receipts establish build consistency, bounded Java behavior and offline
+runtime reproducibility. Signing, installation, controller admission, phone
+OCR and business acceptance are separate. STATUS.json records that boundary.
+Private captures, task records, credentials and device identifiers are excluded.

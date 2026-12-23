@@ -44,13 +44,13 @@
     "opencv-dex-derived-host-only.jar"
   ],
   "expected_application_dex": {
-    "bytes": 7087648,
-    "sha256": "bc622577b5efe386494e9e6a4020c1255c3ef1adf44bfd806d2640daa7e1e067"
+    "bytes": 7135080,
+    "sha256": "8dfe866c1d8b165f6a7fc7e9d1f7b03282468f396a2f0725353723651950475b"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 8896,
-      "sha256": "da8b3ac9ca2aaa171e2b8707fca4ef287db5b722faf3b89edfdbdb74855d423f"
+      "sha256": "db4d7b79a2aab1a715275146da2d12d37b9181c09f89fcff1eba165e74108ebc"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -131,8 +131,8 @@
       "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
     },
     "classes2.dex": {
-      "bytes": 2743172,
-      "sha256": "25ae31e8123117bbf7aa061be4ea0cb4319dd8349da9599d18a2a14605924b48"
+      "bytes": 2733668,
+      "sha256": "1f87970b9094980b6111cbc4482f093ed76adacc3280fd9d954c1db798ff98f6"
     },
     "kotlin/annotation/annotation.kotlin_builtins": {
       "bytes": 865,
@@ -387,7 +387,30 @@
       "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
     }
   },
-  "schema": "hepta.public519.external-inputs.v1",
+  "runtime_provenance": {
+    "classes2.dex": {
+      "donor": {
+        "bytes": 2743172,
+        "sha256": "25ae31e8123117bbf7aa061be4ea0cb4319dd8349da9599d18a2a14605924b48"
+      },
+      "recipe": "runtime-ocr/rebuild_runtime.py",
+      "recipe_pin": {
+        "bytes": 7522,
+        "sha256": "1e1d57ed548a1dc4670f138980311a39b6e5fbe3aaf440ca036782afd695de96"
+      },
+      "result": "OCR-RUNTIME-RESULT.json",
+      "result_pin": {
+        "bytes": 1898,
+        "sha256": "a0e9f9a4e46f2b6a9d9561a8987bf4a398b379ab3fae7581894456656662d8dd"
+      },
+      "tool_lock": "runtime-ocr/TOOLS.lock.json",
+      "tool_lock_pin": {
+        "bytes": 3433,
+        "sha256": "dfdf94aeaf7f63f44af6b46d25463a058993fe4d357134cfbb82f04613876dc9"
+      }
+    }
+  },
+  "schema": "hepta.public523.external-inputs.v1",
   "tools": {
     "aapt2": {
       "bytes": 6076216,
@@ -410,5 +433,5 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 519
+  "version_code": 523
 }

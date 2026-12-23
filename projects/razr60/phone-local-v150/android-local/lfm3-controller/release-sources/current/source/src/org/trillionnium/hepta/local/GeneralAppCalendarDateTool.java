@@ -518,42 +518,57 @@ final class GeneralAppCalendarDateTool {
          * Only the original correct-route form and its same literal date field
          * receive this interpretation; the model offered-node set is unchanged. */
         void requireOpenTarget(GeneralAppObservation actual,GeneralAppObservation.Node target)throws Exception {
-            need(!point&&actual!=null&&target!=null&&target==actual.graph.nodes.get(node),"ACTUAL_DATE_NODE_REQUIRED");
+            openTargetForm(actual,target);
+        }
+        private GeneralAppCalendarOpenForm openTargetForm(GeneralAppObservation actual,
+                GeneralAppObservation.Node target)throws Exception {
+            need(!point&&actual!=null&&target!=null&&target==actual.graph.nodes.get(target.id),"ACTUAL_DATE_NODE_REQUIRED");
             grant.requireObservation(actual);
             GeneralAppCalendarOpenForm.requireObservationPair(view.evidence,actual.evidence);
             need(view.graph.window.same(actual.graph.window)
                     &&view.after.taskTokenId.equals(actual.after.taskTokenId)&&view.after.parentTaskId==actual.after.parentTaskId,
                     "OPEN_DATE_WINDOW_OR_TASK_CHANGED");
-            GeneralAppCalendarOpenForm current=GeneralAppCalendarOpenForm.inspect(actual.graph.json(),actual.graph.window.id,node);
-            if(actual==view)originalOpenForm.requireSame(current);
-            else{
-                GeneralAppObservation.requireCalendarOpenContinuity(view.graph,actual.graph,originalOpenForm.rootId,node);
+            final GeneralAppCalendarOpenForm current;
+            if(actual==view){
+                need(target==view.graph.nodes.get(node),"ORIGINAL_DATE_NODE_REQUIRED");
+                current=GeneralAppCalendarOpenForm.inspect(actual.graph.json(),actual.graph.window.id,node);
+                originalOpenForm.requireSame(current);
+            }else{
+                GeneralAppObservation.CalendarOpenRoles roles=GeneralAppObservation.requireCalendarOpenContinuity(
+                        view.graph,actual.graph,originalOpenForm.rootId,node);
+                roles.requireFor(view.graph,actual.graph,target);
+                current=GeneralAppCalendarOpenForm.inspect(actual.graph.json(),actual.graph.window.id,roles.date.id);
+                roles.requireProjection(current);
                 originalOpenForm.requireSameAfterLiveContinuity(current);
             }
-            requireLiteralDate(actual.graph,target,current.form);
+            requireLiteralDate(actual.graph,target,current.form);return current;
         }
         private void requireLiteralDate(GeneralAppObservation.Graph graph,GeneralAppObservation.Node target,CtripFlightFields.Form form)throws Exception{
-            need(target==graph.nodes.get(node)&&grant.initialForm.sameValues(form)
-                    &&literalDateControl(target.json(),form.date.text)
+            need(target!=null&&target==graph.nodes.get(form.date.id)&&target.path.equals(form.date.path)
+                    &&grant.initialForm.sameValues(form)&&literalDateControl(target.json(),form.date.text)
                     &&label.equals(ObservedTargetLabels.project(target.semantic(graph.nodes))),"SAME_COMPLETE_FORM_DATE_ROLE");
         }
-        JSONObject openPreparation(GeneralAppObservation fresh)throws Exception{
-            requireOpenTarget(fresh,fresh.graph.nodes.get(node));grant.requireChild(this,false);
+        JSONObject openPreparation(GeneralAppObservation fresh,GeneralAppObservation.Node selected)throws Exception{
+            GeneralAppCalendarOpenForm current=openTargetForm(fresh,selected);grant.requireChild(this,false);
             return new JSONObject().put("schema","hepta.general-calendar-open-binding.v1").put("grant_id",grant.id)
                     .put("source_observation_id",view.id).put("fresh_observation_id",fresh.id)
                     .put("source_graph_sha256",view.graph.sha256).put("fresh_graph_sha256",fresh.graph.sha256)
-                    .put("complete_form",GeneralAppCalendarOpenForm.inspect(fresh.graph.json(),fresh.graph.window.id,node).evidence())
+                    .put("complete_form",current.liveContinuityEvidence(fresh.graph.json(),fresh.graph.window.id))
                     .put("source_and_fresh_complete_form_equal",true).put("live_form_identity_and_subtree_verified",true)
-                    .put("complete_form_comparison","same_live_AX_subtree_and_path_bound_state")
+                    .put("complete_form_comparison","same_live_AX_subtree_and_relative_form_state")
                     .put("ordinary_deny_preserved",true).put("atomic_compare_and_dispatch",false)
                     .put("serialized_record_grants_authority",false);
         }
-        JSONObject requireFinalOpen(GeneralAppObservation prepared,GeneralAppObservation.Graph current,GeneralAppObservation.Node target)throws Exception{
-            grant.requireChild(this,false);requireOpenTarget(prepared,prepared.graph.nodes.get(node));
-            GeneralAppObservation.requireCalendarOpenContinuity(prepared.graph,current,originalOpenForm.rootId,node);
-            GeneralAppCalendarOpenForm finalForm=GeneralAppCalendarOpenForm.inspect(current.json(),current.window.id,node);
+        JSONObject requireFinalOpen(GeneralAppObservation prepared,GeneralAppObservation.Graph current,
+                GeneralAppObservation.Node preparedTarget,GeneralAppObservation.Node target)throws Exception{
+            grant.requireChild(this,false);GeneralAppCalendarOpenForm preparedForm=openTargetForm(prepared,preparedTarget);
+            GeneralAppObservation.CalendarOpenRoles roles=GeneralAppObservation.requireCalendarOpenContinuity(
+                    prepared.graph,current,preparedForm.rootId,preparedForm.dateId);
+            roles.requireFor(prepared.graph,current,target);
+            GeneralAppCalendarOpenForm finalForm=GeneralAppCalendarOpenForm.inspect(current.json(),current.window.id,roles.date.id);
+            roles.requireProjection(finalForm);
             originalOpenForm.requireSameAfterLiveContinuity(finalForm);requireLiteralDate(current,target,finalForm.form);
-            return finalForm.evidence();
+            return finalForm.liveContinuityEvidence(current.json(),current.window.id);
         }
         GeneralAppActionPolicy.Verdict openPolicy(GeneralAppObservation actual,GeneralAppObservation.Node target,
                 GeneralAppActionPolicy.Verdict ordinary)throws Exception {

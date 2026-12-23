@@ -1203,15 +1203,37 @@ final class GeneralAppObservation implements AutoCloseable {
         }
     }
 
-    /** Validation only: the closed calendar Child retains the real original
-     * grant and graphs. No serialized projection creates an input capability. */
-    static void requireCalendarOpenContinuity(Graph original,Graph current,String formRootId,String dateId)throws Exception{
+    /** Both roles are rebound only by the existing complete live AX comparison.
+     * The returned object retains these exact graphs and handles; serialized
+     * IDs or a form projection cannot construct it or select another target. */
+    static CalendarOpenRoles requireCalendarOpenContinuity(Graph original,Graph current,String formRootId,String dateId)throws Exception{
         Node root=original.nodes.get(formRootId),date=original.nodes.get(dateId);
         need(root!=null&&date!=null&&date.path.startsWith(root.path+"/"),"GENERAL_CALENDAR_OPEN_LIVE_FORM_CUSTODY");
         Node liveRoot=currentAxTarget(original,current,root,"GENERAL_CALENDAR_OPEN_COMPLETE_FORM");
         Node liveDate=currentAxTarget(original,current,date,"GENERAL_CALENDAR_OPEN_DATE_CONTROL");
-        freshNeed(formRootId.equals(liveRoot.id)&&dateId.equals(liveDate.id)
-                &&liveDate.path.startsWith(liveRoot.path+"/"),"GENERAL_CALENDAR_OPEN_ROLE_ID_CHANGED");
+        freshNeed(liveDate.path.startsWith(liveRoot.path+"/")
+                &&date.path.substring(root.path.length()).equals(liveDate.path.substring(liveRoot.path.length())),
+                "GENERAL_CALENDAR_OPEN_ROLE_RELATION_CHANGED");
+        return new CalendarOpenRoles(original,current,root,date,liveRoot,liveDate);
+    }
+    static final class CalendarOpenRoles {
+        private final Graph original,current;private final Node originalRoot,originalDate;
+        final Node root,date;
+        private CalendarOpenRoles(Graph original,Graph current,Node originalRoot,Node originalDate,Node root,Node date){
+            this.original=original;this.current=current;this.originalRoot=originalRoot;this.originalDate=originalDate;
+            this.root=root;this.date=date;
+        }
+        void requireFor(Graph before,Graph after,Node selected)throws Exception{
+            need(before==original&&after==current&&before!=after&&!before.closed&&!after.closed
+                    &&before.run==after.run&&before.nodes.get(originalRoot.id)==originalRoot
+                    &&before.nodes.get(originalDate.id)==originalDate&&after.nodes.get(root.id)==root
+                    &&after.nodes.get(date.id)==date&&selected==date,"GENERAL_CALENDAR_OPEN_LIVE_ROLE_CUSTODY");
+        }
+        void requireProjection(GeneralAppCalendarOpenForm form)throws Exception{
+            requireFor(original,current,date);
+            need(form!=null&&root.id.equals(form.rootId)&&root.path.equals(form.rootPath)
+                    &&date.id.equals(form.dateId)&&date.path.equals(form.datePath),"GENERAL_CALENDAR_OPEN_LIVE_ROLE_PROJECTION");
+        }
     }
 
     /** Describe the first changing pair from its actual complete AX graphs.
@@ -1420,7 +1442,7 @@ final class GeneralAppObservation implements AutoCloseable {
                     action,modelRunId,attempt,approval,SystemClock.elapsedRealtime(),originalActionDeadline);
             if(shoppingInput!=null)receipt.put("shopping_preparation",shoppingInput.preparation);
             if(adDismiss)receipt.put("ctrip_ad_dismiss",fresh.ctripAdDismiss.evidence());
-            if(calendarNode!=null)receipt.put("calendar_open_binding",calendarNode.openPreparation(fresh));
+            if(calendarNode!=null)receipt.put("calendar_open_binding",calendarNode.openPreparation(fresh,selected));
             GeneralAppToolWorkflowOrigins.stampClaim(receipt,this,action,modelRunId);
             MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".claim.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
             run.shopping.claimWritten(shoppingInput,receipt);
@@ -1485,7 +1507,14 @@ final class GeneralAppObservation implements AutoCloseable {
             receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
             MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
             run.shopping.returned(shoppingInput,receipt);
-            if(failure!=null){if(claim==null&&dispatchFailure instanceof StaleFrame)throw dispatchFailure;throw new IllegalStateException(failure);}need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");return receipt;
+            if(failure!=null){if(claim==null&&dispatchFailure instanceof StaleFrame)throw dispatchFailure;throw new IllegalStateException(failure);}need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");
+            GeneralAppNotes.Meaning returnedMeaning=fresh.notes.meaning(selected.id);
+            if(GeneralAppNotallyEditOrigin.miniConfiguration(run.runtime.configuration())&&action.toolChildOrigin==null
+                    &&fresh.notes.notally&&fresh.notes.home&&"click".equals(action.action)
+                    &&returnedMeaning!=null&&GeneralAppNotes.CREATE.equals(returnedMeaning.role))
+                run.notes.ordinaryNotallyCreate=GeneralAppNotallyEditOrigin.returned(run,run.notes,run.task,
+                        run.resource.generation,run.authorization.sha256,run.runtime.id,fresh.notes,action,claim,receipt);
+            return receipt;
         }
         }finally{if(approval!=null){approval.retire();run.clearConfirmation(approval);}}
     }
@@ -1493,16 +1522,27 @@ final class GeneralAppObservation implements AutoCloseable {
      * prepares current task/window ownership; only then does a different real
      * screenshot callback validate the complete source pixels. No model label,
      * stored JPEG/PNG, old AX handle, or new clock grants an input permit. */
+    /** Retain a real ordinary create return without forging a typed workflow child. */
+    private GeneralAppNotallyEditOrigin ordinaryNotallyOrigin(GeneralAppObservation fresh,ActionDecision action)throws Exception {
+        if(action.toolChildOrigin!=null)return null;
+        GeneralAppNotallyEditOrigin original=run.notes.ordinaryNotallyCreate;if(original==null)return null;
+        need(GeneralAppNotallyEditOrigin.miniConfiguration(run.runtime.configuration()),"NOTALLY_EDIT_COMMIT_ORDINARY_RUNTIME");
+        original.requireEdit(run,run.notes,run.task,run.resource.generation,run.authorization.sha256,run.runtime.id,
+                fresh.notes,action,new JSONObject(fresh.after.evidence()));
+        return original;
+    }
     /** Pinned Notally custom EditText compatibility. This remains one original
      * type claim, with every actual focus/stage/key subevent recorded. */
     private boolean dispatchNotallyTextCommit(GeneralAppObservation fresh,FinalInputRead finalRead,Node target,
             ActionDecision action,String modelRunId,String attempt,JSONObject receipt,long deadline)throws Exception {
         final Graph finalGraph=finalRead.graph;
         finalRead.requireReady();fresh.requireNotallyWorkflowSource();
-        need(action.toolChildOrigin instanceof GeneralAppNotallyWriteTool.Child
+        final GeneralAppNotallyEditOrigin ordinaryOrigin=ordinaryNotallyOrigin(fresh,action);
+        need((action.toolChildOrigin instanceof GeneralAppNotallyWriteTool.Child||ordinaryOrigin!=null)
                 &&fresh.notes.editor&&run.notes.created&&run.notes.newEditorObserved&&!run.notes.leftEditor
                 &&!run.notes.reopenAccepted&&fresh.notes.allows(fresh.notes.meaning(target.id),"type",action.text),
                 "NOTALLY_EDIT_COMMIT_ORIGINAL_NEW_NOTE_CHILD");
+        if(ordinaryOrigin!=null)receipt.put("ordinary_notally_create",ordinaryOrigin.evidence());
         boolean title=org.trillionnium.hepta.background.GeneralAppEditCommitRequest.TITLE.equals(target.resource);
         need(title?!run.notes.titleTyped:!run.notes.bodyTyped,"NOTALLY_EDIT_COMMIT_FIELD_ALREADY_ACCEPTED");
         final NotallyTextCommit.Plan plan=new NotallyTextCommit.Plan(target.resource,action.text);
@@ -1515,6 +1555,7 @@ final class GeneralAppObservation implements AutoCloseable {
         final NotallyTextCommit.Current current=()->{
             fresh.requireNotallyWorkflowSource();run.requireCurrent();
             GeneralAppToolWorkflowOrigins.requireDispatch(this,action,modelRunId);
+            if(ordinaryOrigin!=null)need(ordinaryNotallyOrigin(fresh,action)==ordinaryOrigin,"NOTALLY_EDIT_COMMIT_ORDINARY_ORIGIN_CHANGED");
             need(SystemClock.elapsedRealtime()<deadline&&deadline<=run.workDeadline()
                     &&deadline<=run.resource.expires,"NOTALLY_EDIT_COMMIT_ORIGINAL_DEADLINE");
         };
@@ -1905,7 +1946,7 @@ final class GeneralAppObservation implements AutoCloseable {
                 target.requireCurrent();boundNode=currentAxTarget(graph,current,target.selected,code+"_AFTER_INTENT");
                 audit.put("current_node_id",boundNode.id).put("current_node_path",boundNode.path);
                 if(target.calendarOpen!=null){
-                    audit.put("calendar_open_form",target.calendarOpen.requireFinalOpen(this,current,boundNode))
+                    audit.put("calendar_open_form",target.calendarOpen.requireFinalOpen(this,current,target.selected,boundNode))
                             .put("calendar_open_form_live_identity_verified",true);
                 }
             }

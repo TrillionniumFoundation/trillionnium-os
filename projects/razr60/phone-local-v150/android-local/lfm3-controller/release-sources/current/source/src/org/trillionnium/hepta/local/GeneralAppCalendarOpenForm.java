@@ -37,13 +37,13 @@ final class GeneralAppCalendarOpenForm {
         }
         need(rootId!=null&&!rootId.equals(expectedDateId)&&ordered.size()>1,"ACTUAL_FORM_CONTAINER");
         JSONArray rows=new JSONArray();for(JSONObject n:ordered.values())rows.put(new JSONObject(n.toString()));
-        return new GeneralAppCalendarOpenForm(rootId,root,f,rows,pathRows(complete,rows));
+        return new GeneralAppCalendarOpenForm(rootId,root,f,rows,pathRows(complete,rows,root));
     }
-    /** Generated nXXX and parent IDs are local to one breadth-first capture.
-     * Normalize only those references, after checking this capture's unique
-     * IDs/paths and every form row's exact immediate parent. Raw evidence is
-     * retained separately. This projection is never a live identity witness. */
-    private static JSONArray pathRows(JSONArray complete,JSONArray rows)throws Exception{
+    /** IDs and absolute child-index paths are local to one complete capture.
+     * Normalize only id/parent/path relative to this form's actual root, after
+     * validating unique capture IDs/paths and exact immediate parents. Raw form
+     * and ancestor rows remain unchanged evidence, never a live AX witness. */
+    private static JSONArray pathRows(JSONArray complete,JSONArray rows,String root)throws Exception{
         Map<String,String> idPaths=new TreeMap<>(),pathIds=new TreeMap<>();
         for(int i=0;i<complete.length();i++){
             JSONObject n=complete.getJSONObject(i);String id=n.getString("id"),path=n.getString("path");
@@ -55,9 +55,35 @@ final class GeneralAppCalendarOpenForm {
             JSONObject n=rows.getJSONObject(i);String path=n.getString("path"),parent=idPaths.get(n.getString("parent"));
             need(parent!=null&&path.lastIndexOf('/')>0&&path.substring(0,path.lastIndexOf('/')).equals(parent),
                     "EXACT_FORM_PARENT_PATH");
-            normalized.put(new JSONObject(n.toString()).put("id",path).put("parent",parent));
+            need(path.equals(root)||path.startsWith(root+"/"),"FORM_RELATIVE_PATH");
+            need(path.equals(root)||parent.equals(root)||parent.startsWith(root+"/"),"FORM_RELATIVE_PARENT");
+            String relative="."+path.substring(root.length());
+            String relativeParent=path.equals(root)?"..":"."+parent.substring(root.length());
+            normalized.put(new JSONObject(n.toString()).put("id",relative).put("parent",relativeParent).put("path",relative));
         }
         return normalized;
+    }
+    /** Actual ancestor rows from this same capture, immediate parent first.
+     * These bounded records avoid combining a final form with stale outside
+     * rows when an unrelated sibling changed the form's absolute path. */
+    private static JSONArray ancestorRows(JSONArray complete,String rootId)throws Exception{
+        Map<String,JSONObject> byId=new TreeMap<>();
+        for(int i=0;i<complete.length();i++){
+            JSONObject n=complete.getJSONObject(i);
+            need(byId.put(n.getString("id"),n)==null,"UNIQUE_CAPTURE_ID_AND_PATH");
+        }
+        JSONObject current=byId.get(rootId);need(current!=null,"ACTUAL_FORM_CONTAINER");
+        JSONArray ancestors=new JSONArray();Map<String,Boolean> seen=new TreeMap<>();
+        while(!current.getString("parent").isEmpty()){
+            String parentId=current.getString("parent");JSONObject parent=byId.get(parentId);
+            String path=current.getString("path");
+            need(parent!=null&&seen.put(parentId,Boolean.TRUE)==null&&ancestors.length()<512
+                    &&path.lastIndexOf('/')>0&&path.substring(0,path.lastIndexOf('/')).equals(parent.getString("path")),
+                    "EXACT_FORM_ANCESTOR_PATH");
+            ancestors.put(new JSONObject(parent.toString()));current=parent;
+        }
+        need(ancestors.length()>0&&"0".equals(current.getString("path")),"COMPLETE_FORM_ANCESTOR_CHAIN");
+        return ancestors;
     }
     static void requireObservationPair(JSONObject original,JSONObject current)throws Exception{
         need(original!=null&&current!=null&&"hepta.general-app-observation.v1".equals(original.getString("schema"))
@@ -85,14 +111,23 @@ final class GeneralAppCalendarOpenForm {
                 &&form.sameValues(current.form)&&same(new JSONArray(rowsWire),new JSONArray(current.rowsWire)),
                 "COMPLETE_FORM_STATE_CHANGED");
     }
-    /** Only the closed Child calls this after the original full live AX
-     * subtree continuity gate. Source/self/replan comparison remains strict.
-     * Root/date IDs, all paths, structure, fields and control state stay exact. */
+    /** Only the closed Child uses this after both retained live AX roles,
+     * their complete subtrees and ordered ancestors pass continuity. The date's
+     * relative position and every non-reference field remain exact; source,
+     * self and unclaimed replan comparison still use strict raw requireSame. */
     void requireSameAfterLiveContinuity(GeneralAppCalendarOpenForm current)throws Exception{
-        need(current!=null&&rootId.equals(current.rootId)&&rootPath.equals(current.rootPath)
-                &&dateId.equals(current.dateId)&&datePath.equals(current.datePath)&&count==current.count
+        need(current!=null&&count==current.count
+                &&datePath.substring(rootPath.length()).equals(current.datePath.substring(current.rootPath.length()))
                 &&form.sameValues(current.form)&&same(new JSONArray(pathRowsWire),new JSONArray(current.pathRowsWire)),
                 "COMPLETE_FORM_STATE_CHANGED");
+    }
+    /** New-mode data only. Legacy evidence remains the original eight keys.
+     * The supplied complete rows must contain this exact raw form; ancestors
+     * are then copied from those same current rows, never an older graph. */
+    JSONObject liveContinuityEvidence(JSONArray complete,int window)throws Exception{
+        requireSame(inspect(complete,window,dateId));
+        return evidence().put("form_ancestor_rows",ancestorRows(complete,rootId))
+                .put("form_ancestor_order","parent_to_ax_root");
     }
     JSONObject evidence()throws Exception{
         return new JSONObject().put("schema","hepta.general-calendar-open-form.v1")

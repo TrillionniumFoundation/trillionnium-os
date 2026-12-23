@@ -32,6 +32,7 @@ final class GeneralAppNotes {
         final GeneralAppNoteFields.Fields ownerFields;
         boolean created,newEditorObserved,titleTyped,bodyTyped,titleDialogRequested,titleCommitted,leftEditor,reopenAccepted;
         int editorWindow=-1;String createGraph,titleGraph,bodyGraph,leftGraph,reopenGraph;
+        GeneralAppNotallyEditOrigin ordinaryNotallyCreate;
         private final Set<String> visualAttempts=new HashSet<>();
         Progress(GeneralAppTaskIntent intent){this.intent=intent;GeneralAppNoteFields.Fields fields=GeneralAppNoteFields.parse(intent.owner);ownerFields=fields;title=fields.title;body=fields.body;
             writeForbidden=GeneralAppNoteFields.writeForbidden(fields);localWrite=GeneralAppNoteFields.writeRequested(fields);}

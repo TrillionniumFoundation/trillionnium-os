@@ -1,7 +1,7 @@
-# Build the public 519 source
+# Build the public 523 source candidate
 
 The public entry point compiles every Java file in the public source manifest,
-compares every produced class with the final 519 application class inventory,
+compares every produced class with the final 523 application class inventory,
 runs D8, builds the manifest and resources, and packages an unsigned diagnostic
 APK from the explicitly pinned runtime inputs. It does not sign or install.
 
@@ -16,7 +16,7 @@ python3 -B build/verify_public_source.py
 python3 -B build/build_public.py \
   --config /absolute/path/to/build-config.json \
   --runtime-root /absolute/path/to/authorized-runtime \
-  --out /absolute/path/to/new-public519-build
+  --out /absolute/path/to/new-public523-build
 ```
 
 Use complete working tool installations, not isolated executable launchers.
@@ -40,7 +40,7 @@ boundaries explicitly.
 
 Public CI verifies the public source projection and publication boundary. A
 full explicit-input rebuild has a separate result; neither check is an Android
-business test. Do not substitute an older version's CI run for 519 qualification.
+business test. Do not substitute an older version's CI run for 523 qualification.
 
 The exact public source manifest, external-input lock and actual rebuild result
 are published with this source. See STATUS.json for the recorded build, signing
@@ -52,3 +52,7 @@ pinned separately from the retained runtime. Its custom worker sources,
 upstream patches and notices are in external-sources/mobi0510; see
 [NATIVE-SOURCES.md](NATIVE-SOURCES.md). This Java/APK build imports their
 existing bytes and does not rebuild or execute native code.
+
+This export is the uninstalled 523 candidate with source parent 522 and pinned OCR min320 described in STATUS.json.
+Its public reconstruction and host regression and offline OCR reproduction checks do not establish phone
+or business acceptance. Keep signing and installation separate.

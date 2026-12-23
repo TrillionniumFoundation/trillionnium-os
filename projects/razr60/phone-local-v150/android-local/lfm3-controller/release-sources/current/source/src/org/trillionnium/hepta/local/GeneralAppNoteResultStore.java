@@ -53,7 +53,7 @@ final class GeneralAppNoteResultStore {
         for(Candidate candidate:candidates){
             if(inspected>=MAX_TASKS||results.size()>=MAX_RESULTS||remaining[0]<=0){limited=true;break;}
             inspected++;
-            try{PrivateSource source=new PrivateSource(candidate.directory,uid,remaining);
+            try{PrivateSource source=new PrivateSource(candidate.directory,uid,remaining,files);
                 GeneralAppVerifiedNote note=GeneralAppVerifiedNote.read(candidate.directory.getName(),uid,source);source.finish();
                 results.add(new Entry(note,candidate.modified));
             }catch(Exception incomplete){unavailable++;}
@@ -74,16 +74,55 @@ final class GeneralAppNoteResultStore {
         }
     }
     private static final class PrivateSource implements GeneralAppVerifiedNote.Source {
-        final Dir directory;final long[] remaining;final List<MobiMindPrivateFiles.Read> reads=new ArrayList<MobiMindPrivateFiles.Read>();
-        PrivateSource(File path,int uid,long[] remaining)throws Exception {directory=new Dir(path,uid,true);this.remaining=remaining;}
+        final Dir directory,filesRoot;final int uid;final long[] remaining;
+        final List<MobiMindPrivateFiles.Read> reads=new ArrayList<MobiMindPrivateFiles.Read>();
+        final List<Dir> modelDirectories=new ArrayList<Dir>();
+        private int recordReads;private boolean modelReadStarted;
+        PrivateSource(File path,int uid,long[] remaining,File files)throws Exception {
+            directory=new Dir(path,uid,true);filesRoot=new Dir(files,uid,false);this.uid=uid;this.remaining=remaining;
+            if(!directory.path.getParentFile().getParentFile().equals(filesRoot.path))throw new IOException("note files root changed");
+        }
         public byte[] read(String name,int maximum)throws Exception {
-            if(reads.size()>=11||maximum<1||maximum>1048576||!allowedName(name)||remaining[0]<=0)throw new IOException("note result read bound");
+            if(recordReads++>=11||maximum<1||maximum>1048576||!allowedName(name)||remaining[0]<=0)throw new IOException("note result read bound");
             directory.unchanged();File path=new File(directory.path,name);if(!path.getParentFile().equals(directory.path))throw new IOException("note result path");
             MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(path,(int)Math.min(maximum,remaining[0]),true);
             remaining[0]-=read.bytes.length;reads.add(read);directory.unchanged();return read.bytes;
         }
-        void finish()throws Exception {for(MobiMindPrivateFiles.Read read:reads)read.unchangedPath();directory.unchanged();}
+        public byte[] readLiteRtTerminal(String task,String receiptSha,int maximum)throws Exception {
+            if(modelReadStarted||task==null||!task.matches("[0-9a-f]{32}")||!task.equals(directory.path.getName())
+                    ||receiptSha==null||!receiptSha.matches("[0-9a-f]{64}")
+                    ||maximum!=GeneralAppNoteModelCleanup.MAX_TERMINAL_BYTES)
+                throw new IOException("exact current note model record required");
+            modelReadStarted=true;directory.unchanged();filesRoot.unchanged();
+            // LiteRT's original writer uses mkdirs; require canonical App ownership,
+            // without mutating historical directory permissions.
+            Dir models=new Dir(new File(filesRoot.path,"litert021-runs"),uid,false);
+            Dir run=new Dir(new File(models.path,task),uid,false);
+            modelDirectories.add(models);modelDirectories.add(run);
+            byte[] matched=null;int entries=0,terminals=0;
+            try(DirectoryStream<Path> paths=Files.newDirectoryStream(run.path.toPath())){
+                for(Path path:paths){
+                    if(++entries>64)throw new IOException("note model directory read bound");
+                    if(!allowedLiteRtTerminalName(path.getFileName().toString()))continue;
+                    if(++terminals>4||remaining[0]<=0)throw new IOException("note model terminal read bound");
+                    directory.unchanged();filesRoot.unchanged();models.unchanged();run.unchanged();
+                    MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(path.toFile(),(int)Math.min(maximum,remaining[0]),true);
+                    remaining[0]-=read.bytes.length;reads.add(read);
+                    if(receiptSha.equals(GeneralAppVerifiedNote.sha(read.bytes))){
+                        if(matched!=null)throw new IOException("ambiguous original note model terminal");
+                        matched=read.bytes;
+                    }
+                }
+            }
+            directory.unchanged();filesRoot.unchanged();models.unchanged();run.unchanged();
+            if(matched==null)throw new IOException("original note model terminal not found");
+            return matched;
+        }
+        void finish()throws Exception {for(MobiMindPrivateFiles.Read read:reads)read.unchangedPath();
+            for(Dir model:modelDirectories)model.unchanged();directory.unchanged();filesRoot.unchanged();}
+
     }
+    static boolean allowedLiteRtTerminalName(String name){return name!=null&&name.matches("terminal-[0-9a-f]{32}\\.json");}
     static boolean allowedName(String name){return "task-owner.json".equals(name)||"RESULT.json".equals(name)
             ||name!=null&&(name.matches("notally-(?:plan|workflow)-[0-9a-f]{32}\\.json")
             ||name.matches("observation-[0-9a-f]{32}\\.json")

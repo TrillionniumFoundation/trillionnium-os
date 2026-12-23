@@ -2,8 +2,10 @@
 
 The single current source and build entry are in
 [release-sources/current](release-sources/current/README.md).
-That directory describes Hepta 519 and contains its exact public source
-manifest, explicit dependency contract and unsigned build instructions.
+That directory describes the unsigned, uninstalled Hepta 523 source candidate with pinned OCR min320.
+It contains the exact public source manifest, dependency contract, public
+reconstruction result and 87 host regression checks. Phone acceptance remains
+separate and pending.
 
 See [PUBLIC-BUILD.md](PUBLIC-BUILD.md) for the entry point. Public source
 verification, full explicit-input reconstruction, signing, installation and
