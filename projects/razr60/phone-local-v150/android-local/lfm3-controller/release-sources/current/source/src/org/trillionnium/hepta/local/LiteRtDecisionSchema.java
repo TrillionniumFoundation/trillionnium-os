@@ -38,6 +38,13 @@ final class LiteRtDecisionSchema {
             LiteRt021Contract.require(requires(a,"action")&&requires(b,"action"),"action discriminator must be required");
             String aa=ap.getJSONObject("action").getString("const"),ba=bp.getJSONObject("action").getString("const");
             if(aa.equals(ba)){
+                if("done".equals(aa)){
+                    LiteRt021Contract.require(requires(a,"status")&&requires(b,"status"),"done split requires status discriminator");
+                    String as=ap.getJSONObject("status").getString("const"),bs=bp.getJSONObject("status").getString("const");
+                    LiteRt021Contract.require(new TreeSet<String>(Arrays.asList(as,bs)).equals(
+                            new TreeSet<String>(Arrays.asList("partial","failure"))),"done split must be disjoint partial/failure");
+                    continue;
+                }
                 LiteRt021Contract.require(requires(a,"node_id")&&requires(b,"node_id")
                         &&!ap.getJSONObject("node_id").getString("const").equals(bp.getJSONObject("node_id").getString("const")),
                         "same-action branches must have distinct required node IDs");
@@ -68,10 +75,18 @@ final class LiteRtDecisionSchema {
                 else if("wait".equals(action)){
                     branches.put(branch(common(g,action).put("duration_ms",new JSONObject().put("type","integer").put("minimum",100).put("maximum",2000)),"duration_ms"));
                 }else if("done".equals(action)){
-                    JSONObject summary=string().put("minLength",1).put("maxLength",1024);
-                    if(!g.singleAxSummaries().isEmpty())summary.put("enum",new JSONArray(g.singleAxSummaries()));
-                    branches.put(branch(common(g,action).put("status",string().put("enum",new JSONArray(g.doneStatuses)))
-                            .put("summary",summary),"status","summary"));
+                    if(g.singleAxReadPartialSummaries().isEmpty()){
+                        branches.put(branch(common(g,action).put("status",string().put("enum",new JSONArray(g.doneStatuses)))
+                                .put("summary",string().put("minLength",1).put("maxLength",1024)),"status","summary"));
+                    }else{
+                        LiteRt021Contract.require(g.doneStatuses.equals(new TreeSet<String>(Arrays.asList("partial","failure"))),
+                                "single AX read cannot add a completion status");
+                        branches.put(branch(common(g,action).put("status",exact("partial"))
+                                .put("summary",string().put("minLength",1).put("maxLength",1024)
+                                        .put("enum",new JSONArray(g.singleAxReadPartialSummaries()))),"status","summary"));
+                        branches.put(branch(common(g,action).put("status",exact("failure"))
+                                .put("summary",string().put("minLength",1).put("maxLength",1024)),"status","summary"));
+                    }
                 }else throw new IllegalArgumentException("unsupported LiteRT action domain: "+action);
             }
             LiteRt021Contract.require(branches.length()>0,"empty current action domain");

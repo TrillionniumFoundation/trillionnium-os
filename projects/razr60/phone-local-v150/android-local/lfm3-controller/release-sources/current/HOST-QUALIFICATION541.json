@@ -1,0 +1,229 @@
+{
+  "compiled_app": {
+    "bytes": 6895463,
+    "sha256": "dcf4a39d138a47745907cc845069c1bf019355d7e5280f8fdc1403e951e84f15"
+  },
+  "evidence_scope": {
+    "actual_complete_541_JAR": true,
+    "authored_public_test_data": true,
+    "installation_inferred": false,
+    "model_executions": 0,
+    "native_worker_cross_compile_repeated_by_export": false,
+    "phone_acceptance_inferred": false,
+    "phone_operations": 0,
+    "private_phone_fixtures_distributed": false,
+    "production_overlay": false,
+    "real_Binder_or_input_channel_by_public_tests": false,
+    "real_model_generation_by_public_tests": false,
+    "saved_phone_trace_replayed_by_public_tests": false,
+    "source_qualification_verifier_reexecuted_by_export": false
+  },
+  "historical_reports": {
+    "CTRIP-HOST-TEST-RESULT.json": {
+      "executed_as_current541": false,
+      "original_version_code": 530,
+      "report": {
+        "bytes": 1215,
+        "sha256": "c379f55a644092e14a669751c1c0599109dda39f263c622e0b68f5ca699fe4d5"
+      }
+    },
+    "HOST-QUALIFICATION531.json": {
+      "executed_as_current541": false,
+      "original_version_code": 531,
+      "report": {
+        "bytes": 7855,
+        "sha256": "16e4bd23238761846b114128d420ed98183ef52796f1c27d76ef1e4101c0d85e"
+      }
+    },
+    "HOST-QUALIFICATION532.json": {
+      "executed_as_current541": false,
+      "original_version_code": 532,
+      "report": {
+        "bytes": 3020,
+        "sha256": "0499e5b24a540e608cee8a7debd2e39e13f60c05ec3440c0d3a771cf1600f408"
+      }
+    },
+    "HOST-QUALIFICATION533.json": {
+      "executed_as_current541": false,
+      "original_version_code": 533,
+      "report": {
+        "bytes": 6529,
+        "sha256": "c0a314c1445fd3c66bff0c7f62a4b51fe161df5f8b0ef5a911aadc2cee0e9513"
+      }
+    },
+    "HOST-QUALIFICATION535.json": {
+      "executed_as_current541": false,
+      "original_version_code": 535,
+      "report": {
+        "bytes": 1839,
+        "sha256": "df0eb972634c4345058a16478c178e4217690072a1934b56449fedb87614d9d0"
+      }
+    },
+    "HOST-QUALIFICATION538.json": {
+      "executed_as_current541": false,
+      "original_version_code": 538,
+      "report": {
+        "bytes": 11312,
+        "sha256": "c1b8e4a97429d78b3832d974bb1db0a67322d13cfcd01fbfb2b59bdadbd5059e"
+      }
+    },
+    "NOTALLY-ORIGIN-HOST-TEST-RESULT.json": {
+      "executed_as_current541": false,
+      "original_version_code": 525,
+      "report": {
+        "bytes": 911,
+        "sha256": "642f1dda0be629816a32306c82949e0e8b0e2b95a9f8a858b6a6846e261785f4"
+      }
+    },
+    "NOTE-OWNER-HOST-TEST-RESULT.json": {
+      "executed_as_current541": false,
+      "original_version_code": 525,
+      "report": {
+        "bytes": 943,
+        "sha256": "34aff03c4f2f1b18ad74566b10b9c0eabe68b1cdaf4879cfe8017fbefcdbfc6a"
+      }
+    },
+    "ROUTING-HOST-TEST-RESULT.json": {
+      "executed_as_current541": false,
+      "original_version_code": 527,
+      "report": {
+        "bytes": 972,
+        "sha256": "5a5e09fa36e5e7c53d873c8886d05bc98b7bb940f6bc2ba2b1cad0d56351ab6f"
+      }
+    },
+    "UI-ENTRY-HOST-TEST-RESULT.json": {
+      "executed_as_current541": false,
+      "original_version_code": 524,
+      "report": {
+        "bytes": 963,
+        "sha256": "5b2f9d7277eaeb1cad1c2dfffcb00ed23c28299c3ba98a518b2af1f67a5e051d"
+      }
+    }
+  },
+  "native_original_report_and_postcheck_separate": true,
+  "owner_HOST_summary": {
+    "actual540_source_additions": 77,
+    "actual540_source_changes": 28,
+    "actual_JAR_groups": {
+      "aosp_pair": {},
+      "initial_focus": {
+        "cases": 52,
+        "checks": 166
+      },
+      "mini_native_replay": {
+        "saved_phone_trace": false,
+        "synthetic_protocol_records": true
+      },
+      "mini_note": {
+        "cases": 48,
+        "checks": 251,
+        "grammar_checks": 36,
+        "grammar_domains": 8
+      },
+      "peer540_preinput": {
+        "actual_handle_path_unknown": true,
+        "cases": 113,
+        "checks": 58
+      },
+      "product_identity": {
+        "cases": 50,
+        "checks": 61
+      },
+      "product_peer_diagnostic": {
+        "cases": 20,
+        "checks": 68
+      },
+      "product_preclaim": {
+        "cases": 106,
+        "checks": 534,
+        "original_failed_D_graph_available": false
+      },
+      "single_ax": {
+        "canonical_cases": 33,
+        "canonical_checks": 81,
+        "closed_checks": 52,
+        "closed_profiles": 5
+      }
+    },
+    "actual_preinstall_version_expected": 540,
+    "added_native_count": 11,
+    "changed_classes_from538": 18,
+    "final_native_loader_negative_and_unbound_cases": 11,
+    "final_native_loader_pair_passed": true,
+    "full_source_build": true,
+    "functional_base_sources_unchanged_from538": 22,
+    "functional_source_count": 26,
+    "inline_native_pin_only_classes": 3,
+    "java_classes": 2359,
+    "java_sources": 526,
+    "legacy_functional_mini_installed_identity_not_activated": true,
+    "live_business_qualified": false,
+    "math21_bytes_equal_qualified538": true,
+    "math_tests_repeated": false,
+    "mini_core_positive_cases": 2,
+    "mini_core_rejection_cases": 6,
+    "model_executions": 0,
+    "native_69_equal_source538": true,
+    "native_asset_count": 4,
+    "native_count": 71,
+    "native_lib_count": 67,
+    "new_native_hardware_qualified": false,
+    "new_native_parser_replayed_on_actual541_JAR": true,
+    "no_internet_permission": true,
+    "original538_full_qualification_replayed": true,
+    "phone_operations": 0,
+    "production_overlay": false,
+    "replaced_native_count": 2,
+    "retained_native_count": 58,
+    "source_changes_from538": 13,
+    "source_files": 1854,
+    "source_parent_version_code": 538,
+    "source_parent_was_installed": false,
+    "unchanged_classes_from538": 2341,
+    "version_code": 541,
+    "version_name": "0.541.0-local-bg-litert"
+  },
+  "passed": true,
+  "public_authored_regressions": {
+    "canonical": {
+      "cases": 32,
+      "checks": 78,
+      "passed": true,
+      "phone_operations": 0
+    },
+    "focus": {
+      "cases": 52,
+      "checks": 166,
+      "mode": "candidate",
+      "passed": true
+    },
+    "mini": {
+      "checks": 36,
+      "grammars": 8,
+      "passed": true
+    },
+    "product": {
+      "cases": 14,
+      "checks": 13,
+      "full_HOME_or_live_guard_executed": false,
+      "identity_objects": "synthetic",
+      "passed": true,
+      "phone_operations": 0
+    }
+  },
+  "public_source_manifest": {
+    "bytes": 131147,
+    "sha256": "d41837e2c3294b72a03dbebe0cd405d2d231218530374f7519a87073a4e4b5b6"
+  },
+  "public_test_result": {
+    "bytes": 11894,
+    "sha256": "8f9bf13f7dc6a9a6e3b073be9acd0fe505d5ea114e13d1e8037ba58df5c88057"
+  },
+  "qualification_receipt": {
+    "bytes": 24120,
+    "sha256": "965d927efe7dbcfc2f6654d242420cab41a29551cde41238ba0747a25159b299"
+  },
+  "schema": "hepta.public541.host-qualification.v1",
+  "standard_signature_is_separate": true,
+  "version_code": 541
+}

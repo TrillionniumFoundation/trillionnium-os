@@ -702,8 +702,12 @@ final class GeneralAppProductSearchTool {
         for(GeneralAppObservation.Node n:rejected.graph.nodes.values())
             need(rejectedIdentities.put(n.path,n.handle)==null,"PRECLAIM_HOME_AMBIGUOUS_PATH");
         if(hintRebuilt){
-            requireHomeHintRebuildRows(source.graph.json(),rejected.graph.json(),source.graph.window.id,before.open.path);
-            try{requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);}
+            if(intent!=null)requireHomeHintRebuildRows(source.graph.json(),rejected.graph.json(),source.graph.window.id,before.open.path);
+            try{
+                if(intent==null)requireHomeHintPreclaimReobservation(source.graph.json(),rejected.graph.json(),
+                        source.graph.window.id,before.open.path,originalIdentities,rejectedIdentities);
+                else requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);
+            }
             catch(IllegalStateException refusal){
                 recordHomeIdentityRefusal(grant,child,source,rejected,originalIdentities,rejectedIdentities,
                         before.open.path,began,deadline,refusal);
@@ -892,7 +896,7 @@ final class GeneralAppProductSearchTool {
     /** Only discard eligibility: an unchanged, known recommendation carousel
      * may clip its banner children horizontally while the hint rotates.
      * No target or authority is returned. Full paths, every other row field,
-     * all non-hint live identities and the original fresh-read deadline remain. */
+     * target/ordered-ancestor live identities and the original deadline remain. */
     private static boolean homeBannerHorizontalClip(Map<String,JSONObject> old,Map<String,JSONObject> now,
             String path,String targetPath)throws Exception{
         JSONObject a=old.get(path),b=now.get(path);
@@ -1004,6 +1008,47 @@ final class GeneralAppProductSearchTool {
         if(a instanceof Number&&b instanceof Number)return a.toString().equals(b.toString());
         return a==b||(a!=null&&a.equals(b));
     }
+    /**
+     * Read-discard eligibility only, used exclusively before an attempt UUID or
+     * DispatchClaim exists. The original target and ordered ancestors remain the
+     * same live objects. Equal-state nodes outside that target may have been
+     * rebuilt while the two fixed hint nodes rotate; they are never input
+     * targets. This returns no node or authority. The old child is then retired
+     * and the existing one-read workflow must capture and validate a new child.
+     */
+    static void requireHomeHintPreclaimReobservation(JSONArray originalRows,JSONArray currentRows,
+            int window,String targetPath,Map<String,Object> original,Map<String,Object> current)throws Exception{
+        requireHomeHintRebuildRows(originalRows,currentRows,window,targetPath);
+        Set<String> paths=homeRowsByPath(originalRows).keySet();
+        need(original!=null&&current!=null&&!original.isEmpty()&&original.size()<=512
+                &&paths.equals(original.keySet())&&paths.equals(current.keySet())
+                &&original.containsKey(targetPath),"HINT_REBUILD_IDENTITY_INVENTORIES");
+        String hint=targetPath+"/0",term=hint+"/0";
+        Set<String> rotating=new HashSet<>(Arrays.asList(hint,term));
+        need(paths.containsAll(rotating),"HINT_REBUILD_IDENTITY_ROLES");
+        Set<Object> oldHandles=new HashSet<>(),newHandles=new HashSet<>();int changedHints=0;
+        for(String path:paths){
+            Object a=original.get(path),b=current.get(path);
+            need(path!=null&&a!=null&&b!=null&&oldHandles.add(a)&&newHandles.add(b),
+                    "HINT_REBUILD_AMBIGUOUS_IDENTITY");
+            if(!a.equals(b)){
+                boolean selectedChain=path.equals(targetPath)||targetPath.startsWith(path+"/")
+                        ||path.startsWith(targetPath+"/");
+                need(!selectedChain||rotating.contains(path),"HINT_REBUILD_NON_HINT_IDENTITY_CHANGED");
+                need(!original.containsValue(b),"HINT_REBUILD_OLD_IDENTITY_REASSIGNED");
+                if(rotating.contains(path))changedHints++;
+            }
+        }
+        need(changedHints>0,"HINT_REBUILD_REPLACEMENT_REQUIRED");
+    }
+
+    /** Read-only discard qualification after the complete HOME row check.
+     * Target, ordered ancestors and all other target descendants retain their
+     * live identity. The two closed non-input hint roles may be rebuilt.
+     * Outside that dependency scope, an object with already-qualified state
+     * may have a new identity, but no old identity may move to another path.
+     * This returns no target or input authority: the old child is discarded,
+     * and the original once-only fresh-read and dispatch gates still apply. */
     static void requireHomeHintRebuildIdentities(Map<String,Object> original,Map<String,Object> current,String targetPath){
         need(original!=null&&current!=null&&targetPath!=null&&!original.isEmpty()&&original.size()<=512
                 &&original.keySet().equals(current.keySet())&&original.containsKey(targetPath),"HINT_REBUILD_IDENTITY_INVENTORIES");
@@ -1014,8 +1059,11 @@ final class GeneralAppProductSearchTool {
             Object a=original.get(path),b=current.get(path);
             need(path!=null&&a!=null&&b!=null&&oldHandles.add(a)&&newHandles.add(b),"HINT_REBUILD_AMBIGUOUS_IDENTITY");
             if(!a.equals(b)){
-                need(allowed.contains(path),"HINT_REBUILD_NON_HINT_IDENTITY_CHANGED");changed++;
+                boolean targetDependency=path.equals(targetPath)||targetPath.startsWith(path+"/")
+                        ||path.startsWith(targetPath+"/");
+                need(!targetDependency||allowed.contains(path),"HINT_REBUILD_NON_HINT_IDENTITY_CHANGED");
                 need(!original.containsValue(b),"HINT_REBUILD_OLD_IDENTITY_REASSIGNED");
+                if(allowed.contains(path))changed++;
             }
         }
         need(changed>0,"HINT_REBUILD_REPLACEMENT_REQUIRED");

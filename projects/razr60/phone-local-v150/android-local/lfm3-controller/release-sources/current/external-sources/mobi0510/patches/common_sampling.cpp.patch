@@ -1,0 +1,17 @@
+--- before/sampling.cpp
++++ candidate/sampling.cpp
+@@ -553,6 +553,14 @@
+                  grmr = llama_sampler_init_grammar(vocab, grammar_str.c_str(), "root");
+              }
+         }
++    }
++
++    // A supplied grammar is mandatory. An initialization failure must never
++    // turn this request into unconstrained generation. The server reports this
++    // exception through its existing invalid-request path before token work.
++    if (!grammar_str.empty() && !grmr) {
++        llama_sampler_free(chain);
++        throw std::runtime_error("non-empty grammar initialization failed; unconstrained generation refused");
+     }
+ 
+     // Compute prefill tokens from the generation prompt

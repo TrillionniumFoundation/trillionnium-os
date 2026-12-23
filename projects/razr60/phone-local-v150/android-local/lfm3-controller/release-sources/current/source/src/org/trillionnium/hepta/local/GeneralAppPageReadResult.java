@@ -110,6 +110,18 @@ final class GeneralAppPageReadResult {
                 "GENERAL_SINGLE_READ_GRAMMAR_CEILING");
         return value;
     }
+    /** Bind sampling and post-parse checks to the same actual complete Graph choices. */
+    static DecisionGrammar closedGrammar(String observation,String pkg,TaskAuthorization.Frame owner,Map<String,Choice> choices){
+        need(choices!=null&&!choices.isEmpty()&&choices.size()<=MAX_FIELDS,"GENERAL_SINGLE_READ_NO_UNIQUE_FIELDS");
+        List<String> values=new ArrayList<>();
+        for(Map.Entry<String,Choice> entry:choices.entrySet()){
+            Choice choice=entry.getValue();
+            need(choice!=null&&observation.equals(choice.observation)&&entry.getKey().equals(choice.canonical),
+                    "GENERAL_SINGLE_READ_ORIGINAL_CHOICE_DOMAIN");
+            values.add(choice.canonical);
+        }
+        return grammar(observation,pkg,owner).forSingleAxReadSummaries(values);
+    }
     static Choice selected(ActionDecision action,DecisionGrammar grammar,Map<String,Choice> choices)throws Exception{
         need(action!=null&&grammar!=null&&ActionDecision.GENERAL_APP_ACTION_SCHEMA.equals(action.actionSchema)
                 &&grammar.schema.equals(action.actionSchema)&&grammar.observationId.equals(action.observationId)
@@ -165,7 +177,7 @@ final class GeneralAppPageReadResult {
         Offer(Progress progress,GeneralAppObservation source)throws Exception{
             this.source=source;snapshot=progress.snapshot(source);
             choices=choices(source.id,source.graph.window.id,source.graph.json());
-            grammar=grammar(source.id,progress.target.packageName,progress.run.gate.frame()).forSingleAxChoices(choices);
+            grammar=closedGrammar(source.id,progress.target.packageName,progress.run.gate.frame(),choices);
         }
         JSONObject evidence()throws Exception{
             JSONArray fields=new JSONArray();for(Choice choice:choices.values())fields.put(choice.evidence());

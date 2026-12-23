@@ -1,9 +1,10 @@
 # MobiInfer 0.5.10 native inputs
 
-The public application build imports the 11 new native files by the exact
-bytes and hashes in EXTERNAL-INPUTS.json. It does not compile or execute them.
-The other 45 packaged native libraries and four LiteRT asset libraries retain
-their existing pins.
+The original MobiInfer integration added eleven native files. Public541 now
+imports the exact complete 71-member native map from EXTERNAL-INPUTS.json:
+58 original members are retained, two Mini4.7 members are replaced, and the
+separate MiniCPM5 eleven-member addition is retained. The public application
+builder neither compiles nor executes these native binaries.
 
 NATIVE-SOURCE-INPUTS.json records the 13 custom worker files, two upstream
 patches and upstream notices in external-sources/mobi0510. The worker files,
@@ -53,3 +54,29 @@ Retain the upstream LICENSE and THIRD_PARTY_NOTICES.md with the sources.
 SDK, NDK, model and third-party binaries remain subject to their own terms;
 their pins do not grant redistribution rights. No binary, signing key or
 private phone record is included in this public source directory.
+
+## 541 mandatory grammar patch
+
+The new 692-byte patch is external-sources/mobi0510/patches/common_sampling.cpp.patch.
+Apply it to common/sampling.cpp at upstream commit
+b43cab0818e76515766c2df6ecce8fad8624301a after the existing two build patches.
+For this patch's before/sampling.cpp and candidate/sampling.cpp headers,
+run git apply -p1 --directory=common /absolute/path/common_sampling.cpp.patch
+from the upstream root. The exact before/after lengths and SHA-256 hashes are
+recorded in NATIVE-SOURCE-INPUTS.json. The patch makes a nonempty grammar
+initialization failure an error before token generation, using the existing
+server error path. It does not strip output fences or accept unconstrained output.
+
+The common library and worker were rebuilt together; runtime-pins.h was generated
+from the final dependency hashes before compiling the worker. The source, NDK,
+link-input and ABI closures were checked. All 72 compiler/archive/link/strip
+commands succeeded. The first report still records its subsequent link.d reader
+failure; a corrected read-only postcheck passed without recompilation. Both
+original report pins remain in the public index. This is HOST build evidence,
+not a device or model acceptance claim.
+
+The original producer/build-result fields above describe the historical native
+cohort. targeted_rebuild541 and mandatory_grammar_patch separately identify
+the current two replacements. Existing worker source and license bytes remain
+unchanged. The application public build consumes their fixed output pins and
+does not independently reproduce the native cross-compile.

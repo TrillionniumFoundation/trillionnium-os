@@ -15,8 +15,8 @@ import java.util.TreeSet;
 public final class DecisionGrammar {
     public static final String SCHEMA=ObservedTargetLabels.ACTION_SCHEMA;
     private LiteRtDecisionSchema.Domain liteRtDomain;
-    private Set<String> singleAxSummaries=Collections.emptySet();
-    Set<String> singleAxSummaries(){return singleAxSummaries;}
+    private List<String> singleAxReadPartialSummaries=Collections.emptyList();
+    List<String> singleAxReadPartialSummaries(){return singleAxReadPartialSummaries;}
     String liteRtJsonSchema(){return LiteRtDecisionSchema.create(this,liteRtDomain);}
     public final String observationId, currentPackage, text, sha256;
     public final List<String> actions;
@@ -211,13 +211,10 @@ public final class DecisionGrammar {
         submitNodes=Collections.emptySet();fixedIntentTargets=Collections.emptyMap();
         doneStatuses=Collections.emptySet();pageFacts=Collections.emptyMap();successAllowed=false;
         StringBuilder rules=new StringBuilder();
-        if(request.ownerFieldSourcesJson==null){
-            rule(rules,"title-string",literal("\"")+" json-char{1,120} "+literal("\""));
-            rule(rules,"content-string",literal("\"")+" json-char{1,2048} "+literal("\""));
-        }else{
-            rule(rules,"title-string",jsonValue(request.expectedTitle));
-            rule(rules,"content-string",jsonValue(request.expectedContent));
-        }
+        // Both legacy and span-backed owners already carry the same validated exact fields.
+        // A bounded JSON-string repetition is not an owner contract and can exceed native limits.
+        rule(rules,"title-string",jsonValue(request.expectedTitle));
+        rule(rules,"content-string",jsonValue(request.expectedContent));
         rules.append("json-char ::= [^\"\\\\\\x00-\\x1F] | "+literal("\\")+" ([\"\\\\/bfnrt] | "+literal("u")+" [0-9a-fA-F]{4})\n");
         rule(rules,"ws","[ \\t\\n\\r]{0,8}");
         text="# "+schema+"\nroot ::= ws "+literal("{")+" ws "+field("tool",jsonValue("write_note"))
@@ -416,9 +413,9 @@ public final class DecisionGrammar {
             GeneralLfmToolProtocol.Exchange tools,String imageSha,int width,int height){
         this.visualImageSha256=imageSha;this.visualWidth=width;this.visualHeight=height;
         this.lfm3Tools=tools;
+        this.singleAxReadPartialSummaries=original.singleAxReadPartialSummaries;
         this.observationId=original.observationId;this.currentPackage=original.currentPackage;
         this.schema=resultSchema;this.targets=original.targets;this.appLabels=original.appLabels;
-        this.singleAxSummaries=original.singleAxSummaries;
         this.authorization=original.authorization;this.pageFacts=facts;
         boolean resultOnly=ActionDecision.OBSERVED_FACT_ACTION_SCHEMA.equals(resultSchema);
         if(ActionDecision.GENERAL_APP_VISUAL_ACTION_SCHEMA.equals(resultSchema)&&imageSha!=null&&authorization.allows("click")){
@@ -439,33 +436,6 @@ public final class DecisionGrammar {
             for(byte value:MessageDigest.getInstance("SHA-256").digest(bytes))hash.append(String.format(Locale.ROOT,"%02x",value&255));
             this.sha256=hash.toString();
         }catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
-    }
-
-    /** Narrow only the real SingleAX offer. The original strings and new-Graph
-     * verifier still own reporting; sampling gains no input or success right. */
-    DecisionGrammar forSingleAxChoices(Map<String,GeneralAppPageReadResult.Choice> actual){
-        if(!ActionDecision.GENERAL_APP_ACTION_SCHEMA.equals(schema)||authorization==null
-                ||lfm3Tools!=null||visualImageSha256!=null||!pageFacts.isEmpty()||!singleAxSummaries.isEmpty()
-                ||successAllowed||!doneStatuses.contains("partial")||!actions.contains("done")
-                ||!new java.util.HashSet<String>(java.util.Arrays.asList("wait","done")).containsAll(actions)
-                ||!NaturalPageReadIntent.TOOL_CEILING.containsAll(authorization.authorization.allowedTools)
-                ||actual==null||actual.isEmpty()||actual.size()>GeneralAppPageReadResult.MAX_FIELDS)
-            throw new IllegalArgumentException("original read-only SingleAX offer required");
-        Set<String> copy=new java.util.LinkedHashSet<String>();
-        for(Map.Entry<String,GeneralAppPageReadResult.Choice> row:actual.entrySet()){
-            GeneralAppPageReadResult.Choice choice=row.getValue();
-            if(choice==null||!observationId.equals(choice.observation)||!choice.canonical.equals(row.getKey())
-                    ||choice.canonical.isEmpty()||choice.canonical.codePointCount(0,choice.canonical.length())>1024
-                    ||!copy.add(choice.canonical))
-                throw new IllegalArgumentException("original same-observation canonical choice required");
-        }
-        String before="summary-string ::= "+literal("\"")+" json-char{1,1024} "+literal("\"")+"\n";
-        if(text.indexOf(before)<0||text.indexOf(before)!=text.lastIndexOf(before))
-            throw new IllegalStateException("exact original summary rule required");
-        DecisionGrammar narrowed=new DecisionGrammar(this,text.replace(before,"summary-string ::= "+alternatives(copy)+"\n"));
-        narrowed.singleAxSummaries=Collections.unmodifiableSet(copy);
-        narrowed.liteRtDomain=new LiteRtDecisionSchema.Domain(narrowed,Collections.<String>emptySet(),Collections.<String>emptySet());
-        return narrowed;
     }
 
     /** Narrow an existing OWNER-bound domain to wait/terminal reporting. Source
@@ -757,6 +727,41 @@ public final class DecisionGrammar {
         return result;
     }
 
+    /** Narrow only a current read-only single-field Offer. The strings are
+     * the exact immutable Choice keys; they never authorize an input or success. */
+    DecisionGrammar forSingleAxReadSummaries(List<String> canonical){
+        if(!ActionDecision.GENERAL_APP_ACTION_SCHEMA.equals(schema)||authorization==null||lfm3Tools!=null
+                ||!pageFacts.isEmpty()||successAllowed||!singleAxReadPartialSummaries.isEmpty()
+                ||!actions.contains("done")||!new TreeSet<String>(java.util.Arrays.asList("wait","done")).containsAll(actions)
+                ||!doneStatuses.equals(new TreeSet<String>(java.util.Arrays.asList("partial","failure")))
+                ||canonical==null||canonical.isEmpty()||canonical.size()>GeneralAppPageReadResult.MAX_FIELDS)
+            throw new IllegalArgumentException("same current single AX reporting Offer required");
+        List<String> values=new ArrayList<String>();Set<String> unique=new TreeSet<String>();int bytes=0;
+        for(String value:canonical){
+            if(value==null||value.isEmpty()||value.codePointCount(0,value.length())>1024||value.indexOf('\0')>=0
+                    ||!unique.add(value))throw new IllegalArgumentException("exact bounded unique single AX choices required");
+            bytes+=org.json.JSONObject.quote(value).getBytes(StandardCharsets.UTF_8).length+1;
+            if(bytes>GeneralAppPageReadResult.MAX_CHOICE_BYTES)throw new IllegalArgumentException("single AX choices exceed original prompt bound");
+            values.add(value);
+        }
+        StringBuilder oldRule=new StringBuilder();
+        rule(oldRule,"done",prefix("done",observationId)+field("package",jsonValue(currentPackage))+comma()
+                +field("status","status")+comma()+field("summary","summary-string")+ending());
+        String old=oldRule.toString();int at=text.indexOf(old);
+        if(at<0||at!=text.lastIndexOf(old))throw new IllegalArgumentException("original General done production changed");
+        StringBuilder replacement=new StringBuilder();
+        rule(replacement,"done",prefix("done",observationId)+field("package",jsonValue(currentPackage))+comma()+"single-ax-terminal"+ending());
+        StringBuilder closed=new StringBuilder();
+        rule(closed,"single-ax-terminal","single-ax-partial | single-ax-failure");
+        rule(closed,"single-ax-partial",field("status",jsonValue("partial"))+comma()+field("summary","single-ax-summary"));
+        rule(closed,"single-ax-failure",field("status",jsonValue("failure"))+comma()+field("summary","summary-string"));
+        rule(closed,"single-ax-summary",alternatives(values));
+        DecisionGrammar result=new DecisionGrammar(this,text.substring(0,at)+replacement+text.substring(at+old.length())+closed);
+        result.singleAxReadPartialSummaries=Collections.unmodifiableList(values);
+        result.liteRtDomain=new LiteRtDecisionSchema.Domain(result,Collections.<String>emptySet(),Collections.<String>emptySet());
+        return result;
+    }
+
     /** Image proposal grammar only. The controller still binds the actual
      * source capture, action policy, new pixels and private broker preparation. */
     DecisionGrammar forGeneralVisual(String imageSha,int width,int height){
@@ -960,6 +965,9 @@ public final class DecisionGrammar {
     public void requireCompletionStatus(ActionDecision action)throws ActionDecision.InvalidActionException{
         if("done".equals(action.action)&&!doneStatuses.contains(action.status))
             throw new ActionDecision.InvalidActionException("当前观察允许的 done 状态为 "+doneStatuses);
+        if(!singleAxReadPartialSummaries.isEmpty()&&"done".equals(action.action)&&"partial".equals(action.status)
+                &&!singleAxReadPartialSummaries.contains(action.summary))
+            throw new ActionDecision.InvalidActionException("GENERAL_SINGLE_READ_PARTIAL_OUTSIDE_ORIGINAL_CHOICES");
         if(ActionDecision.OBSERVED_FACT_ACTION_SCHEMA.equals(schema)){
             if(!schema.equals(action.actionSchema)||!("done".equals(action.action)||"wait".equals(action.action)))
                 throw new ActionDecision.InvalidActionException("Page-fact domain cannot grant other actions");

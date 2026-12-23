@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4513,
-      "sha256": "b03365d0880f4963d49e8cbff13c174ba778a7017822218e1ee9518f7c3d7204"
+      "sha256": "38b0e2d2f89e8f7f8b74271bdb6200524b557bd0819edfe7bf191162fafc99b0"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -394,7 +394,7 @@
     },
     "native/runtime-candidates/mobi0510/runtime-dependencies.json": {
       "bytes": 1928,
-      "sha256": "cf2fe03c356938f297ed1e73c88d3ab778c0372b1488199b3f21dab4359c805b"
+      "sha256": "da4026d547201736e459cbe4329f169865309d82ec4b907e6811d10e69f8a6e6"
     },
     "native/runtime-candidates/mobi054/controller-contract.h": {
       "bytes": 3132,
@@ -1385,8 +1385,8 @@
       "sha256": "a7703c88ec70049eac3a453e7cc5f69336ae0de945f41dcb6a7c22a77241904a"
     },
     "src/org/trillionnium/hepta/local/DecisionGrammar.java": {
-      "bytes": 88690,
-      "sha256": "f9c16343cee5a70e08eece8ef4e4ac942f9cc187fe10d13a1e59a65739921850"
+      "bytes": 89774,
+      "sha256": "32df313e06ffb7b56c6b9fadd65937c4eccaa2043d2e7be707a4e005e7572372"
     },
     "src/org/trillionnium/hepta/local/DiagnosticStartupGate.java": {
       "bytes": 904,
@@ -1521,8 +1521,8 @@
       "sha256": "1f25d1d6e2dccc9ac5982a8a62ad9a9d5e8dcdb2fafcddbfd4e5cba2d8c0b34d"
     },
     "src/org/trillionnium/hepta/local/GeneralAppInitialWindowReadiness.java": {
-      "bytes": 2491,
-      "sha256": "73fbace33a098417e0883b9ac86dd4e0dfabcdbd095b7fa544e42ec401c43640"
+      "bytes": 3481,
+      "sha256": "91c332ff3d9d393c34110d0d282c64ec4505c5e680d5197d370393c0b2a6875d"
     },
     "src/org/trillionnium/hepta/local/GeneralAppLfmNoteProposal.java": {
       "bytes": 20851,
@@ -1569,12 +1569,12 @@
       "sha256": "6eda559732a194ad48d7f999dc5e6640fbfbb4f2757c80f3c8bd9907df8c5bb6"
     },
     "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
-      "bytes": 218774,
-      "sha256": "1aa297566d002a0bfba23accc5cda93194af3d1ca34350bc7de0afb162812e1b"
+      "bytes": 219075,
+      "sha256": "f77e0292fe5c648d8dca8f72d84dc3a72839a7133dbc8f0dfe2284b5013f6f1c"
     },
     "src/org/trillionnium/hepta/local/GeneralAppPageReadResult.java": {
-      "bytes": 32922,
-      "sha256": "7e27ce381702802acd65b3095323276b04479b9932dbaeb0e27cf0347eccfc8b"
+      "bytes": 33716,
+      "sha256": "d576d314ac8ab23354fc9893e9f2e86b6e910a144e44b9078ff77faba67ad54e"
     },
     "src/org/trillionnium/hepta/local/GeneralAppPermissionPreparation.java": {
       "bytes": 11212,
@@ -1593,8 +1593,8 @@
       "sha256": "a6393df983507d4cc4bba42344b40b0fd6e6ed6f07ab2992565e74626327cbca"
     },
     "src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java": {
-      "bytes": 80435,
-      "sha256": "95517de0866adb94caeab31381c230969b867998c89745cd9563cd6082caab09"
+      "bytes": 83627,
+      "sha256": "2484ee942d4c518970b056b1521809c135f969f10ac8f8f731bf4f73a866cb8e"
     },
     "src/org/trillionnium/hepta/local/GeneralAppQwenNoteProposal.java": {
       "bytes": 25623,
@@ -1705,8 +1705,8 @@
       "sha256": "b240d2bf090bb9ffe516489b0b4fa846c4f884f9aac52349a2fbe45beffff6f0"
     },
     "src/org/trillionnium/hepta/local/GeneralLfmToolProtocol.java": {
-      "bytes": 29067,
-      "sha256": "5872ad8e4ddb8f9a5702aeb6c2b4dcc3a6f6f9b0a44243eab5e1341a3d4bc021"
+      "bytes": 29775,
+      "sha256": "d3be2698894f98b5d3ac3496cbd1550452a231b7009ecf0de5f3c70d26c8be99"
     },
     "src/org/trillionnium/hepta/local/GeneralSicoToolProtocol.java": {
       "bytes": 27437,
@@ -1785,8 +1785,8 @@
       "sha256": "feb0ca99ed820f88afc8eee258bc2121335c4cc556cddba37490d0f4c31a455b"
     },
     "src/org/trillionnium/hepta/local/LiteRtDecisionSchema.java": {
-      "bytes": 5993,
-      "sha256": "56d8d172f3483f00a2d05745a740e8c12ee2a8a8dd403f616249ee1ec20719d5"
+      "bytes": 7269,
+      "sha256": "4022c325d2b83fe3ac2e91707185a9f1586d9f78e1a1d6dab49235827e9c33e7"
     },
     "src/org/trillionnium/hepta/local/LiteRtInferenceAdapter.java": {
       "bytes": 49382,
@@ -1998,7 +1998,7 @@
     },
     "src/org/trillionnium/hepta/local/Mobi0510Pins.java": {
       "bytes": 9274,
-      "sha256": "4a0ff51fb1b803f286958049199d381ada04e9b298d9bd88a7bf24289f19d0e7"
+      "sha256": "31c73de3a7f12c82d5c751edb0cebe8f08e7ed6f5a019f68e19fe7cf3aeb45cc"
     },
     "src/org/trillionnium/hepta/local/Mobi0510ProcessSession.java": {
       "bytes": 13848,
@@ -2866,6 +2866,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 715,
-  "version_code": 538,
-  "version_name": "0.538.0-local-bg-litert"
+  "version_code": 541,
+  "version_name": "0.541.0-local-bg-litert"
 }
