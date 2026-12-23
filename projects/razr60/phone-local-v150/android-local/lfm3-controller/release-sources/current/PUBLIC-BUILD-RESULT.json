@@ -1,0 +1,143 @@
+{
+  "application_dex_equal": true,
+  "compiled_app": {
+    "bytes": 6636519,
+    "sha256": "7448932d8abd256411da09927b9f450b38ecfd4c1a2bb3c9feb303fc7a0c9780"
+  },
+  "dependency_dex_equal": true,
+  "installed": false,
+  "model_executions": 0,
+  "native_asset_member_count": 4,
+  "native_lib_member_count": 56,
+  "native_member_count": 60,
+  "owner_apk_reproduced": false,
+  "passed": true,
+  "phone_operations": 0,
+  "private_qualification_assets_included": false,
+  "production_classes_equal": true,
+  "public_identity_sha256": "71a57f1d4f2047016092f4fca884b2094b911d0825076714474fa9a994f09024",
+  "schema": "hepta.public525.build.v1",
+  "signed": false,
+  "source_scope": {
+    "apk_built": false,
+    "installed": false,
+    "java_source_count": 505,
+    "model_executions": 0,
+    "phone_operations": 0,
+    "schema": "hepta.public-source-verification.v1",
+    "signed": false,
+    "source_count": 631,
+    "source_verified": true,
+    "version_code": 525
+  },
+  "steps": [
+    {
+      "exit_code": 0,
+      "name": "javac",
+      "seconds": 6.041998011991382,
+      "stderr": {
+        "bytes": 358,
+        "sha256": "4ae3da6e7f216f8923d1cf2d53bfbee8bb44b454f5fad9deb3d8dafb592f506d"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "d8",
+      "seconds": 11.949477807618678,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-compile",
+      "seconds": 0.01846318319439888,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "aapt-link",
+      "seconds": 0.15299018658697605,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "zipalign",
+      "seconds": 0.23656763322651386,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "alignment",
+      "seconds": 0.002540837973356247,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "badging",
+      "seconds": 0.022558913566172123,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1673,
+        "sha256": "2d3e573c582eb4b2f3c5d789ae5fe3a1008cacb476b93654743db3ea57de9979"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "permissions",
+      "seconds": 0.003291546367108822,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 256,
+        "sha256": "4b709877c113415cb562d7ff2aca381c18bd9799160e392793034be1da3db3d0"
+      }
+    }
+  ],
+  "unsigned_apk": {
+    "bytes": 71680801,
+    "sha256": "9423147f35a2689ed24cf8bc4865afeae80cfba16af9628cfa24cea64132a14f"
+  }
+}
