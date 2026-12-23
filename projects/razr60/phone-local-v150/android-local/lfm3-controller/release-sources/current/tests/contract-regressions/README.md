@@ -37,3 +37,10 @@ Three additional authored HOST sources are included: `ProductPreviewOwnerHost.ja
 Run `run_owner_parsers.py` as shown in BUILD.md. Expected focused results are Product 66 cases / 434 checks, Notes 50 cases / 251 checks, and six exact owner parser cases. Product/Notes negative cases cover changed restrictions, extra actions, whole-input matching, literal spans, quoted command text as data, Unicode/length limits, malformed model proposals and unavailable live authority. The flight case uses its actual GeneralAppFlightResult.Spec; a null optional NativeAppGoal does not mean the General flight request is invalid.
 
 The six older Java test sources above are preserved unchanged and are not rerun just for this export. Their historical counts remain historical. The new checks perform no model inference, phone calls, inputs, signing, installation or business completion verification.
+
+
+## 549 reproduction binding
+
+All nine existing Java harnesses and OWNER-PARSER-CASES546.json are retained byte-for-byte. run_owner_parsers549.py binds the actual 549 complete JAR and leaves the three harnesses, six authored owners, class-origin checks and no-shadow rule unchanged. The older runner and reports retain their historical scope.
+
+The actual 549 JAR passed Notes 50 cases / 251 checks, Product owner 66 / 434, all six owner parser cases, and Flight loading 58 / 249, plus Product reader 290 / 418 and Flight reader 24 cases. Original accepted receipts are summarized separately; the export does not repeat unrelated suites. Flight authored readiness/custody fixtures are not phone business evidence. No model call, phone input or installation is performed by this projection.

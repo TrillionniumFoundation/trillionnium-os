@@ -306,6 +306,16 @@ final class GeneralAppFlightResult {
                     .put("flight_year_proof_sha256",sha(proof.toString()));
         }
 
+        /** Called only by the original bounded observation settle loop. A
+         * serialized query_proof or a calendar fare cannot create this state. */
+        boolean resultLoading(JSONObject current,long now,boolean cancelled)throws Exception{
+            if(!supported()||query==null||currentError(current,now,cancelled)!=null
+                    ||!later(current,query.observation,query.returned))return false;
+            CtripFlightFields.Page p=CtripFlightFields.inspect(current.getJSONArray("nodes"),current.getInt("window_id"));
+            return p.loadingResults()&&spec.from.equals(p.from.text)&&spec.to.equals(p.to.text)
+                    &&query.date.equals(spec.date)&&p.requestedDate(query.date);
+        }
+
         JSONObject inspect(JSONObject current,long now,boolean cancelled)throws Exception {
             JSONObject out=base();if(!supported())return out;String error=currentError(current,now,cancelled);if(error!=null)return out.put("reason",error);
             CtripFlightFields.Page p=CtripFlightFields.inspect(current.getJSONArray("nodes"),current.getInt("window_id"));

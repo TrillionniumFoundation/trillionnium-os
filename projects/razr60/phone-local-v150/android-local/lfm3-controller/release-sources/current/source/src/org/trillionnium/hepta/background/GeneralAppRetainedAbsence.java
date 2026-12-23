@@ -133,7 +133,7 @@ public final class GeneralAppRetainedAbsence {
                 &&(lease.display==-1||number(interval,"recorded_display_id")==lease.display),
                 "GENERAL_ABSENCE_ATTEMPT_DISPLAY_OR_CLOCK");
     }
-    static void requireInterval(JSONObject p,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,
+    private static void requireInterval(JSONObject p,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,
             String token,BrokerProtocol.RetainedCleanupRequest r,long now)throws Exception{
         GeneralAppContract.keys(p,"schema","task_id","generation","owner_uid","boot_count","target_sha256","scope_sha256",
                 "token_sha256","request_id","request_started_elapsed_ms","deadline_elapsed_ms","started_elapsed_ms",

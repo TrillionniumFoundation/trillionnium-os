@@ -38,6 +38,7 @@ final class CtripFlightFields {
         Node(JSONObject n,int expectedWindow)throws Exception {
             id=n.getString("id");path=n.getString("path");parent=n.getString("parent");
             resource=n.getString("resource");clazz=n.getString("class");text=n.getString("text");description=n.getString("description");
+            need(n.opt("visible") instanceof Boolean,"NODE_VISIBILITY_TYPE");
             visible=n.getBoolean("visible");enabled=n.getBoolean("enabled");clickable=n.getBoolean("clickable");
             editable=n.getBoolean("editable");password=n.getBoolean("password");scrollable=n.getBoolean("scrollable");
             selected=n.getBoolean("selected");checkable=n.getBoolean("checkable");checked=n.getBoolean("checked");
@@ -75,6 +76,7 @@ final class CtripFlightFields {
             need(found==null&&n.usable(),"UNIQUE_USABLE_RESOURCE:"+resource);found=n;}need(found!=null,"MISSING_RESOURCE:"+resource);return found;}
         Node role(String role){Node n=id(role);need(role.equals(n.description),"ROLE_LITERAL_MISMATCH");return n;}
         boolean has(String resource){for(Node n:nodes)if(resource.equals(n.resource))return true;return false;}
+        boolean hasVisible(String resource){for(Node n:nodes)if(resource.equals(n.resource)&&n.visible)return true;return false;}
         Node description(String value,String clazz){Node found=null;for(Node n:nodes)if(value.equals(n.description)&&clazz.equals(n.clazz)){
             need(found==null&&n.usable(),"UNIQUE_USABLE_DESCRIPTION");found=n;}need(found!=null,"MISSING_DESCRIPTION:"+value);return found;}
         String parentClass(Node n){Node p=byId.get(n.parent);return p==null?"":p.clazz;}
@@ -246,6 +248,31 @@ final class CtripFlightFields {
     static final class Page {
         String phase=UNAVAILABLE,reason="UNRECOGNIZED_LAYOUT";Tree tree;Form form;Calendar calendar;Node root,from,to;
         final List<DateCell> dates=new ArrayList<>();final List<Quote> quotes=new ArrayList<>();final JSONArray rejectedCards=new JSONArray();
+        /** Read-only pending content, never a result or input grant. The route
+         * and date strip must first pass the unchanged result-page mapper. */
+        boolean loadingResults(){
+            if(!RESULTS.equals(phase)||tree==null||root==null||!quotes.isEmpty()||rejectedCards.length()!=0
+                    ||!tree.byPath.containsKey("0"))return false;
+            Node indicator=null;
+            for(Node n:tree.nodes){
+                if(n.children<0||n.children>512)return false;
+                if("0".equals(n.path)){if(!n.parent.isEmpty())return false;}
+                else{
+                    Node parent=tree.byId.get(n.parent);
+                    int slot=Integer.parseInt(n.path.substring(n.path.lastIndexOf('/')+1));
+                    if(parent==null||slot>=parent.children)return false;
+                }
+                for(int i=0;i<n.children;i++)if(!tree.byPath.containsKey(n.path+"/"+i))return false;
+                if(n.visible&&(n.editable||n.password))return false;
+                if(!n.visible||!"正在为您搜索全网低价航班".equals(n.text))continue;
+                if(indicator!=null||!n.within(root)||!root.id.equals(n.parent)
+                        ||!"android.widget.TextView".equals(n.clazz)||!n.resource.isEmpty()||!n.description.isEmpty()
+                        ||n.children!=0||n.clickable||n.editable||n.password||n.scrollable||n.selected||n.checkable||n.checked
+                        ||n.actions.contains(16)||n.actions.contains(32)||n.actions.contains(2097152))return false;
+                indicator=n;
+            }
+            return indicator!=null;
+        }
         boolean requestedDate(LocalDate queryDate){
             if(queryDate==null||!RESULTS.equals(phase)||dates.size()<3)return false;int anchor=-1;
             for(int i=0;i<dates.size();i++)if(dates.get(i).full){if(anchor>=0)return false;anchor=i;}
@@ -263,7 +290,7 @@ final class CtripFlightFields {
         Page p=new Page();try{
             Tree t=new Tree(actualNodes,window);p.tree=t;
             for(String overlay:Arrays.asList("列表页头部重新搜索","单程TripSwitcherCity","单程TripSwitcherDate",PREFIX+"sdk_dis_ad_close",
-                    PREFIX+"common_boot_permission_content_tv"))if(t.has(overlay)){p.reason="OVERLAY_OR_PROMOTION";return p;}
+                    PREFIX+"common_boot_permission_content_tv"))if(t.hasVisible(overlay)){p.reason="OVERLAY_OR_PROMOTION";return p;}
             if(t.has(PREFIX+"bt_submit_inquire")){p.form=new Form(t);p.phase=FORM;p.reason=null;return p;}
             if(t.has(PREFIX+"calendar_month_title_left_tv")){p.calendar=new Calendar(t);p.phase=CALENDAR;p.reason=null;return p;}
             if(!t.has("单程列表页"))return p;

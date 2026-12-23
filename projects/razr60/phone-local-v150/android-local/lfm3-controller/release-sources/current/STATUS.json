@@ -1,16 +1,101 @@
 {
-  "actual_installed_predecessor_reference": 544,
+  "actual_installed_predecessor_reference": 547,
+  "affected_original549_results": {
+    "flight_loading": {
+      "actual_loading_snapshot": true,
+      "cases": 58,
+      "checks": 249,
+      "old_reader_cases": 24,
+      "result": {
+        "bytes": 20681,
+        "sha256": "d6d42dcaac35e61b726967cc38ed8866287cdc0c7dfb5006c6f3fb532819c3c0"
+      },
+      "synthetic_complete_card": true
+    },
+    "flight_query": {
+      "actual_failed_pairs_available": false,
+      "cases": 41,
+      "checks": 517,
+      "live_handles_tested": false,
+      "result": {
+        "bytes": 6517,
+        "sha256": "69b418e3fa252cb6aed4e8d4508530e8e31ba2ff51712c43c57d33756d7643ae"
+      }
+    },
+    "owners": {
+      "counts": {
+        "notes": [
+          50,
+          251
+        ],
+        "original_six_owner_rows": 6,
+        "product": [
+          66,
+          434
+        ]
+      },
+      "live_business_qualified": false,
+      "result": {
+        "bytes": 115035,
+        "sha256": "cae812d99543140dbc3f6491878a4bafd25ba6cc910b228548c6c6dd37fbbaf2"
+      }
+    },
+    "product": {
+      "Android_Binder_executed": false,
+      "groups": {
+        "after-back": {
+          "cases": 103,
+          "checks": 1070
+        },
+        "after-back-reader83": {
+          "cases": 83,
+          "checks": null
+        },
+        "carousel-reader38": {
+          "cases": 38,
+          "checks": 41
+        },
+        "carousel54": {
+          "cases": 54,
+          "checks": 99
+        },
+        "old-unclaimed106": {
+          "cases": 106,
+          "checks": 534
+        }
+      },
+      "result": {
+        "bytes": 27906,
+        "sha256": "d2f5ae3ae9b12f542b7ebc3d7d28f36d9f1e6fefd80e80785f874b451f73bcad"
+      }
+    },
+    "reader_pairs": {
+      "counts": {
+        "flight_loading_reader_cases": 24,
+        "product_owner": [
+          290,
+          418
+        ]
+      },
+      "java_reexecuted": false,
+      "result": {
+        "bytes": 11055,
+        "sha256": "49f51d1bfd729c5c24a9eb1f7011c5d61b7632794d600c1c405094bdbe7808b9"
+      }
+    }
+  },
+  "affected_suites_reexecuted_by_export": false,
   "application_dex_equal": true,
-  "complete_application_classes": 2372,
-  "current546_installation_pending": true,
-  "current546_phone_acceptance_pending": true,
+  "complete_application_classes": 2373,
+  "current549_installation_pending": true,
+  "current549_phone_acceptance_pending": true,
   "current_native_added": 0,
   "current_native_replaced": 0,
   "current_native_retained": 71,
   "dependency_dex_equal": true,
   "explicit_input_public_rebuild_passed": true,
-  "formal546_qualification_passed": true,
-  "formal546_qualification_status": "passed_original_receipt",
+  "formal549_qualification_passed": true,
+  "formal549_qualification_status": "passed_original_receipt",
   "git_publication_performed_by_export_preparation": false,
   "historical_native_origin": {
     "added": 11,
@@ -27,70 +112,49 @@
     "HOST-QUALIFICATION541.json": 541,
     "HOST-QUALIFICATION544.json": 544,
     "HOST-QUALIFICATION545.json": 545,
+    "HOST-QUALIFICATION546.json": 546,
     "NOTALLY-ORIGIN-HOST-TEST-RESULT.json": 525,
     "NOTE-OWNER-HOST-TEST-RESULT.json": 525,
     "ROUTING-HOST-TEST-RESULT.json": 527,
     "UI-ENTRY-HOST-TEST-RESULT.json": 524
   },
-  "historical_reports_are_current546_qualification": false,
+  "historical_reports_are_current549_qualification": false,
   "host_qualification_passed": true,
   "host_qualification_report": {
-    "bytes": 10570,
-    "sha256": "3d03851f897402088d8d3c7833362e39f5f3b83f034b02bdc72634fb52bd4397"
+    "bytes": 10503,
+    "sha256": "292ae5388beb72f987a1cb8c41ff4f2b31cbfa7c0432026dc9d3c05ac29d1435"
   },
-  "inherited_public_authored_tests_executed_as546": false,
   "java_sources": 527,
   "native_members": 71,
-  "new_authored_parser_sources": 3,
-  "new_authored_parser_test_groups": {
-    "notes": {
-      "cases": 50,
-      "checks": 251,
-      "passed": true,
-      "production_origins_verified": true
-    },
-    "product": {
-      "cases": 66,
-      "checks": 434,
-      "passed": true,
-      "production_origins_verified": true
-    },
-    "six-owner": {
-      "cases": 6,
-      "checks": null,
-      "passed": true,
-      "production_origins_verified": true
-    }
-  },
-  "note": "Actual complete546 build, original HOST qualification and production signature have separate receipts. Public reconstruction remains unsigned and uninstalled. No546 business acceptance is claimed; older version phone successes are historical.",
-  "owner_installation_status": "546_installation_pending_not_inferred_by_export",
+  "note": "Actual complete549 build, original HOST qualification and production signature have separate receipts. Public reconstruction remains unsigned/uninstalled. No549 business acceptance is claimed; older phone successes remain historical.",
+  "owner_installation_status": "549_installation_pending_not_inferred_by_export",
   "owner_signature": {
     "all_commands_succeeded": true,
     "automatic_retry": false,
     "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
-    "expected_installed_predecessor_version": 544,
+    "expected_installed_predecessor_version": 547,
     "no_internet_permission": true,
     "original_product_payload_unchanged": true,
     "passed": true,
     "signed": true,
     "signed_apk": {
-      "bytes": 80121760,
-      "sha256": "ba31053f87e78109585f7371d297763fd40f1308b40e74b8e5aa7d815a422b37"
+      "bytes": 80125856,
+      "sha256": "314c55a7c548df62a7f3477a0c6492fb0af3a421e16ce542c26bfdf7a2a1b310"
     },
     "signer_invocations": 1,
     "signing_receipt": {
       "bytes": 4916,
-      "sha256": "a62b874c825a1f572831e3caf9007bd186fc02e3cebf3c422c30becef46c6e2a"
+      "sha256": "5292019ddd993056345e56051a7e44294c157b6615fc8f3b5d9048f163dabcbc"
     },
     "standard_commands": 7,
-    "version_code": 546
+    "version_code": 549
   },
   "owner_signature_status": "actual_standard_signature_passed",
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
   "production_classes_equal": true,
-  "public_authored_test_sources_preserved": 6,
-  "public_base_version_code": 545,
+  "public_authored_test_sources_preserved": 9,
+  "public_base_version_code": 546,
   "public_reconstruction_installed": false,
   "public_reconstruction_signed": false,
   "public_source_verified": true,
@@ -98,9 +162,9 @@
   "runtime_members": 92,
   "schema": "hepta.public-current-status.v1",
   "source_files": 720,
-  "source_parent_version_code": 544,
-  "source_publication_identity": "The commit containing this file identifies source publication. The export-stage field does not assert the state of the separate Git update.",
-  "version_code": 546,
-  "version_name": "0.546.0-local-bg-litert",
+  "source_parent_version_code": 547,
+  "source_publication_identity": "The commit containing this file identifies publication. The export-stage field does not assert a separate Git ref update.",
+  "version_code": 549,
+  "version_name": "0.549.0-local-bg-litert",
   "whole_application_JAR_equal": true
 }

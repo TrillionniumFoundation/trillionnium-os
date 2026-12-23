@@ -90,3 +90,7 @@ This export has not repeated the native cross-compile or established arbitrary-p
 ## 546 retained native closure
 
 All 71 native payload members and all 92 runtime members are unchanged from the published 545 export and actual 544 source baseline. The fixed 58-retained, 2-rebuilt, 11-added decomposition is historical origin evidence, not a current 544-to-546 binary delta. The four exact failclosed source/provenance leaves and five-location external recipe introduced by public545 remain byte-for-byte unchanged. No native cross-compile or model download was performed by this export.
+
+## 549 retained native closure
+
+All 71 native payload members and all 92 runtime members remain byte-identical to published546 and the actual547 source parent. Five native source/provenance leaves absent from the 547 source tree were restored without rebuilding binaries. The exact public source capsule and parameterized recipe remain unchanged. The 58/2/11 decomposition is historical origin, not a current native delta. This export performs no model download or native cross-compile.

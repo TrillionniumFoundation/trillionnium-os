@@ -3,9 +3,9 @@
   "exact_projected_source_files": 720,
   "model_weights_included": false,
   "new_public_production_files": {
-    "src/org/trillionnium/hepta/background/GeneralAppUnlaunchedDisplayRetirement.java": {
-      "bytes": 17950,
-      "sha256": "42fc2af6e2e0cc4c63de12dca41afe3c42c793d9bc909c0b3316b4fb62e63530"
+    "src/org/trillionnium/hepta/background/GeneralAppUnlaunchedDisplayCleanup.java": {
+      "bytes": 21734,
+      "sha256": "ce4fbd474bde8b23f2de4be48958dc87425a25e6350b1247ac4db3523a9c9b3d"
     }
   },
   "original_complete_private_source_files": 1860,
@@ -13,8 +13,14 @@
   "private_source_exclusions_unchanged": true,
   "production_java_sources": 527,
   "production_source_files_rewritten": 0,
-  "production_source_parent_version_code": 544,
-  "public_base_version_code": 545,
+  "production_source_parent_version_code": 547,
+  "public_base_version_code": 546,
+  "replaced_public_production_files": {
+    "src/org/trillionnium/hepta/background/GeneralAppUnlaunchedDisplayRetirement.java": {
+      "bytes": 17950,
+      "sha256": "42fc2af6e2e0cc4c63de12dca41afe3c42c793d9bc909c0b3316b4fb62e63530"
+    }
+  },
   "retained_public545_native_source_capsule": {
     "historical_SOURCE_json_builder_reference": "Identifies the original private-location recipe, not the separately parameterized public copy.",
     "new_exact_native_source_files": {
@@ -58,6 +64,6 @@
       "whole_inverse_exact": true
     }
   },
-  "schema": "hepta.public546.source-boundary.v1",
-  "version_code": 546
+  "schema": "hepta.public549.source-boundary.v1",
+  "version_code": 549
 }

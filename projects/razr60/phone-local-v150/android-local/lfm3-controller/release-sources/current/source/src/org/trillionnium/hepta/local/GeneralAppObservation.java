@@ -894,7 +894,8 @@ final class GeneralAppObservation implements AutoCloseable {
                     boolean pending=productInitial
                             ?ProductSearchFields.initialHomeContentPending(value.graph.json(),value.graph.window.set.rows,
                                     value.graph.window.display,value.graph.window.id,value.graph.window.task)
-                            :modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id);
+                            :modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id)
+                                    ||run.flight.resultLoading(value.evidence,SystemClock.elapsedRealtime(),run.cancelled());
                     if(pending){
                         if(productInitial)audit.evidence.put("content_pending_kind","pinned_product_empty_home_shell");
                         audit.loading(value);

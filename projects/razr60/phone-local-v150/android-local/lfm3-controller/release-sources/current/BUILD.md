@@ -1,55 +1,41 @@
-# Rebuilding the public 546 application
+# Rebuilding the public 549 application
 
-The public builder takes explicit pinned inputs and makes no network or phone calls. Its result is an unsigned diagnostic APK.
+The builder takes explicit pinned inputs and makes no network or phone calls. Its output is an unsigned diagnostic APK.
 
-## Verify the exact source projection
+## Verify and build
+
+PUBLIC-SOURCE-MANIFEST.json covers 720 exact source files, including all 527 production Java files, copied without rewriting from the frozen 549 source. The obsolete retirement class is omitted because the current production tree uses the retained 547 cleanup implementation. Historical source remains in the preceding Git commit.
 
 ```sh
 python3 -I -B build/verify_public_source.py --root .
-```
 
-`PUBLIC-SOURCE-MANIFEST.json` covers 720 exact source files, including every one of the 527 production Java files. They are copied from the frozen 546 source without rewriting. The 545 native source/provenance capsule and parameterized external recipe are preserved. The original private-location recipe remains an explicit exclusion; its hash, the separate public derivative and the five-location adaptation remain recorded in `PUBLIC-SOURCE-BOUNDARY.json`.
-
-## Supply fixed external inputs
-
-`EXTERNAL-INPUTS.json` pins the Java/Android tools, eight compiler dependencies and all 92 runtime files. Supply your local paths through the exact `tools` and `compiler_dependencies` mappings in `CONFIG.example.json`.
-
-The 71 native members comprise 67 libraries and four LiteRT asset libraries. The builder retains the exact original 60-member provenance, 58 unchanged members, two reviewed Mini4.7 common/worker replacements and the independent eleven-member MiniCPM5 addition. That decomposition describes historical origin. The current 544-to-546 native delta is 71 retained, zero replaced and zero added.
-
-Binary SDK/toolchain inputs, model weights and credentials are supplied separately under their own licenses. No native cross-compile is repeated by this public Java/APK reconstruction.
-
-## Build once with explicit inputs
-
-Use a fresh output directory outside the public source directory:
-
-```sh
 python3 -I -B build/build_public.py \
   --config /absolute/path/public-build-config.json \
-  --runtime-root /absolute/path/runtime546 \
-  --out /absolute/path/public-build546
+  --runtime-root /absolute/path/runtime549 \
+  --out /absolute/path/public-build549
 ```
 
-The builder compiles all production Java files, packages a deterministic JAR, runs D8, compiles/links Android resources, assembles the exact runtime set, and checks alignment, version identity and absence of the INTERNET permission.
+EXTERNAL-INPUTS.json pins five Java/Android tools, eight compiler dependencies and 92 runtime files. Supply local paths through CONFIG.example.json. The 71 native members comprise 67 libraries and four LiteRT asset libraries. All are retained from the actual547 source parent. The 58/2/11 split describes historical origin. Binary SDK/toolchain inputs and model weights remain separately licensed inputs.
 
-All 2,372 class members must match `EXPECTED-APPLICATION-CLASSES.json`. The complete production JAR SHA-256 is `ce2ea1a3abb5b3df4e16eaa367531f107fd0537aed541230dded9ed7061e6daa`. The primary DEX, dependency DEX and resource maps are checked separately. `PUBLIC-BUILD-RESULT.json` records the actual reconstruction.
+The build compiles all Java, packages a deterministic JAR, runs D8, compiles/links resources, then verifies payload membership, alignment, version and absence of INTERNET permission. All 2,373 classes must match EXPECTED-APPLICATION-CLASSES.json. The complete production JAR SHA-256 is 00b2f827422c10a3c5ca65c97fb5f66f19d03bf1c2f119320bc6399b2a42fd80. Primary DEX, dependency DEX and Android resource maps are checked separately.
 
-The public identity describes only exported source/runtime inputs. Private qualification assets are omitted. Whole public APK equality with the production package, production signing and phone installation are not implied.
+PUBLIC-BUILD-RESULT.json records the reconstruction. The public identity describes exported inputs only; private qualification assets are omitted. Whole production APK equality, signing, installation and business success remain separate claims.
 
-## Reproduce the new authored parser checks
+## Reproduce the affected authored parser checks
 
 ```sh
-python3 -I -B tests/contract-regressions/run_owner_parsers.py \
+python3 -I -B tests/contract-regressions/run_owner_parsers549.py \
   --config /absolute/path/public-build-config.json \
-  --jar /absolute/path/public-build546/compiled-app.jar \
-  --out /absolute/path/public-parser-tests546
+  --jar /absolute/path/public-build549/compiled-app.jar \
+  --out /absolute/path/public-parser-tests549
 ```
 
-This compiles three test classes separately with the complete production JAR first on the class path. It rejects production-class shadowing and checks each loaded production class origin. The six owner cases are authored instructions with original text/hash/length retained; they contain no captured phone data.
+The 549 runner differs from the retained 546 runner only in the fixed JAR and report/version labels. It uses the same three authored harnesses and six unchanged owner cases, compiles only test classes, forbids production shadowing, and checks loaded production JAR origins. Fixture titles keep their original 546 labels; they are authored strings, not device-version observations.
 
-Inherited tests retain their original version scope. Do not interpret a HOST parser pass as a model decision, live input authorization, successful business task or cleanup proof.
+The actual affected 549 production checks are indexed separately. The export does not rerun already accepted suites solely because the same JAR was reconstructed. Older test reports remain historical. Private Flight images, AX/OCR and model transcripts are omitted.
 
-## Retained native recipe
+## Native source and external recipe
 
-The exact modified sampling source and generated dependency header remain under `source/native/runtime-candidates/mobi0510/failclosed-source/`. The public recipe is `external-sources/mobi0510/failclosed/REBUILD_ARM_R3.py`. Its source, location example and README are unchanged from published545. Original native command results and the separate postcheck retain their original meaning; this export does not claim an independent native rebuild or arbitrary-location portability.
+Exact failclosed sampling source, generated header and notes remain under source/native/runtime-candidates/mobi0510/failclosed-source/. The five-location recipe at external-sources/mobi0510/failclosed/REBUILD_ARM_R3.py is unchanged from public545/546. The private-location original remains an explicit exclusion with exact provenance.
 
-The MiniCPM5 source/license capsule remains under `source/native/runtime-candidates/minicpm5_moe15b/`. Preserve all licenses and upstream notices. Hash verification does not grant redistribution rights.
+This public build performs no native cross-compile, arbitrary-location native qualification, model load or model download. Preserve all upstream licenses and notices, including the separate MiniCPM5 source capsule. File hashes do not grant redistribution rights.
