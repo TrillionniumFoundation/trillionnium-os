@@ -2564,6 +2564,9 @@ final class GeneralAppObservation implements AutoCloseable {
                             .put("bounds",b.flattenToString()).put("title",text(w.getTitle(),512)).put("package",text(root.getPackageName(),512))
                             .put("root_refreshed",true).put("root_window",root.getWindowId()));
                 }
+                if(audit!=null&&GeneralAppInitialWindowReadiness.singleApplicationAwaitingFocus(
+                        raw,run.resource.display,run.resource.target().packageName))
+                    throw new InitialWindowPending(GeneralAppInitialWindowReadiness.Sample.APPLICATION_FOCUS_PENDING);
                 GeneralAppWindowSet checked=GeneralAppWindowSet.checked(raw,run.resource.display,run.resource.target().packageName);
                 AccessibilityWindowInfo chosen=null;for(AccessibilityWindowInfo w:rows)if(w.getId()==checked.selectedId)chosen=w;
                 need(chosen!=null,"GENERAL_APP_SELECTED_WINDOW_GONE");copy=AccessibilityWindowInfo.obtain(chosen);

@@ -1,18 +1,18 @@
 {
   "expected_application_classes": 2306,
   "expected_compiled_app": {
-    "bytes": 6739592,
-    "sha256": "717012de0cdc0244715048834cff9c2c91cc01b86f6830634bf45777db615dee"
+    "bytes": 6740579,
+    "sha256": "8bed154f237ad90d92e3cb996f96990054c5a891efdbfbc7eff3d80c78d1b905"
   },
   "installed": false,
   "model_executions": 0,
-  "note": "The public537 recipe is present and source-verified but was not executed during this source publication. No historical rebuild is relabeled as537.",
+  "note": "The public540 recipe is prepared from the actual owner build. This mapping operation did not execute a public rebuild; no historical rebuild is relabeled as540.",
   "owner_complete_build_passed": true,
   "parent_projection_status": {
     "bytes": 962,
-    "sha256": "3111bc63b35201974868272e9179a726a01109bcb88482f885e2ee87fbd48c37"
+    "sha256": "b26529a3e4caa0bed76520cee18eb64e364a973f47cfd1b183593e599884ddcc"
   },
-  "parent_projection_version": 536,
+  "parent_projection_version": 537,
   "parent_public_rebuild_result": {
     "bytes": 4016,
     "sha256": "5d16eda95240508808b7575ad62858080db920aa2f29946d91cb8833f61cdc6a"
@@ -21,7 +21,7 @@
   "passed": null,
   "phone_operations": 0,
   "public_rebuild_executed": false,
-  "schema": "hepta.public537.build-status.v1",
+  "schema": "hepta.public540.build-status.v1",
   "signed": false,
   "source_projection_verified": true
 }
