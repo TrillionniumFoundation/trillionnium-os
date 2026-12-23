@@ -586,7 +586,9 @@ final class GeneralAppProductSearchTool {
         for(String path:old.keySet()){
             JSONObject a=old.get(path),b=now.get(path);
             need(homeKeys(a).equals(homeKeys(b)),"HINT_REBUILD_NODE_FIELDS_CHANGED");
+            boolean bannerClip=homeBannerHorizontalClip(old,now,path,targetPath);
             for(String key:homeKeys(a)){
+                if(bannerClip&&(key.equals("bounds")||key.equals("visible")))continue;
                 if(path.equals(hint)&&key.equals("description"))continue;
                 if(path.equals(term)&&key.equals("text"))continue;
                 if(path.equals(term)&&key.equals("bounds")){
@@ -596,6 +598,98 @@ final class GeneralAppProductSearchTool {
                 }else need(sameHomeLiteral(a.get(key),b.get(key)),"HINT_REBUILD_UNRELATED_STATE_CHANGED");
             }
         }
+    }
+    /** Only discard eligibility: an unchanged, known recommendation carousel
+     * may clip its banner children horizontally while the hint rotates.
+     * No target or authority is returned. Full paths, every other row field,
+     * all non-hint live identities and the original fresh-read deadline remain. */
+    private static boolean homeBannerHorizontalClip(Map<String,JSONObject> old,Map<String,JSONObject> now,
+            String path,String targetPath)throws Exception{
+        JSONObject a=old.get(path),b=now.get(path);
+        if(sameHomeLiteral(a.get("bounds"),b.get("bounds"))
+                &&sameHomeLiteral(a.get("visible"),b.get("visible")))return false;
+        boolean image="com.xiaomi.shop:id/banner_image".equals(a.getString("resource"))
+                &&"android.widget.ImageView".equals(a.getString("class"));
+        boolean card="com.xiaomi.shop.plugin.homepage:id/banner_container".equals(a.getString("resource"))
+                &&"android.widget.FrameLayout".equals(a.getString("class"));
+        if(!image&&!card)return false;
+        String cardPath=image?homeParentPath(path):path,carouselPath=homeParentPath(cardPath);
+        String holderPath=homeParentPath(carouselPath),listPath=homeParentPath(holderPath),pagerPath=homeParentPath(listPath);
+        need(!cardPath.equals(targetPath)&&!cardPath.startsWith(targetPath+"/")
+                &&!targetPath.startsWith(cardPath+"/"),"HINT_REBUILD_BANNER_OUTSIDE_TARGET");
+        JSONObject banner=old.get(cardPath);
+        need(banner!=null&&"com.xiaomi.shop.plugin.homepage:id/banner_container".equals(banner.getString("resource"))
+                &&"android.widget.FrameLayout".equals(banner.getString("class"))&&banner.getInt("children")==1,
+                "HINT_REBUILD_BANNER_CARD");
+        if(image)need(path.equals(cardPath+"/0")&&a.getString("parent").equals(banner.getString("id"))
+                &&a.getInt("children")==0,"HINT_REBUILD_BANNER_IMAGE");
+        int window=old.get(targetPath).getInt("window");
+        JSONObject carousel=homeFixedBannerAncestor(old,now,carouselPath,"com.xiaomi.shop:id/recycle_view",
+                "androidx.recyclerview.widget.RecyclerView",window);
+        JSONObject holder=homeFixedBannerAncestor(old,now,holderPath,"","android.widget.FrameLayout",window);
+        JSONObject list=homeFixedBannerAncestor(old,now,listPath,"com.xiaomi.shop:id/recyclerView",
+                "androidx.recyclerview.widget.RecyclerView",window);
+        JSONObject pager=homeFixedBannerAncestor(old,now,pagerPath,ProductSearchFields.PREFIX+"home_3_vp",
+                "androidx.viewpager.widget.ViewPager",window);
+        need(banner.getString("parent").equals(carousel.getString("id"))
+                &&carousel.getString("parent").equals(holder.getString("id"))
+                &&holder.getString("parent").equals(list.getString("id"))
+                &&list.getString("parent").equals(pager.getString("id"))
+                &&targetPath.startsWith(pagerPath+"/")&&holder.getInt("children")==1,
+                "HINT_REBUILD_BANNER_PARENT_CHAIN");
+        need(carousel.getInt("children")>0&&carousel.getInt("children")<=16
+                &&carousel.getBoolean("scrollable")&&carousel.getBoolean("collection")
+                &&!carousel.getBoolean("clickable")&&!carousel.getBoolean("editable")
+                &&!carousel.getBoolean("password"),"HINT_REBUILD_BANNER_VIEWPORT_ROLE");
+        JSONObject home=null,icon=null;
+        for(JSONObject row:old.values()){
+            if((ProductSearchFields.PREFIX+"main_view_nav_bar_text").equals(row.getString("resource"))
+                    &&"首页".equals(row.getString("text"))&&row.getBoolean("selected")){
+                need(home==null,"HINT_REBUILD_BANNER_HOME_AMBIGUOUS");home=row;
+            }
+            if((ProductSearchFields.PREFIX+"searchIcon").equals(row.getString("resource"))){
+                need(icon==null,"HINT_REBUILD_BANNER_ICON_AMBIGUOUS");icon=row;
+            }
+        }
+        need(home!=null&&icon!=null&&sameHomeLiteral(home,now.get(home.getString("path")))
+                &&sameHomeLiteral(icon,now.get(icon.getString("path")))
+                &&sameHomeLiteral(old.get(targetPath),now.get(targetPath)),"HINT_REBUILD_BANNER_SEARCH_ROLES_CHANGED");
+        int[] viewport=homeBannerBox(carousel),entry=homeBannerBox(old.get(targetPath)),searchIcon=homeBannerBox(icon);
+        int[] homeBox=homeBannerBox(home),pagerBox=homeBannerBox(pager);
+        long width=(long)viewport[2]-viewport[0];
+        need(width>0&&width<=8192&&viewport[3]>viewport[1]
+                &&viewport[0]>=pagerBox[0]&&viewport[2]<=pagerBox[2]
+                &&viewport[1]>=Math.max(entry[3],searchIcon[3])&&viewport[3]<=homeBox[1],
+                "HINT_REBUILD_BANNER_DISJOINT_FROM_SEARCH");
+        for(JSONObject row:Arrays.asList(a,b)){
+            int[] box=homeBannerBox(row);
+            need(row.get("visible") instanceof Boolean&&box[1]==viewport[1]&&box[3]==viewport[3]
+                    &&box[0]>=viewport[0]&&box[2]<=viewport[2]
+                    &&(long)box[0]<=viewport[2]+width&&(long)box[2]>=viewport[0]-width
+                    &&row.getBoolean("visible")==(box[2]>box[0]),"HINT_REBUILD_BANNER_HORIZONTAL_CLIPPING_ONLY");
+        }
+        return true;
+    }
+    private static JSONObject homeFixedBannerAncestor(Map<String,JSONObject> old,Map<String,JSONObject> now,
+            String path,String resource,String clazz,int window)throws Exception{
+        JSONObject a=old.get(path),b=now.get(path);
+        need(a!=null&&b!=null&&sameHomeLiteral(a,b)&&resource.equals(a.getString("resource"))
+                &&clazz.equals(a.getString("class"))&&a.getInt("window")==window
+                &&a.getBoolean("visible")&&a.getBoolean("enabled"),"HINT_REBUILD_BANNER_ANCESTOR_CHANGED");
+        return a;
+    }
+    private static String homeParentPath(String path){
+        int slash=path.lastIndexOf('/');need(slash>0,"HINT_REBUILD_BANNER_PATH");return path.substring(0,slash);
+    }
+    private static int[] homeBannerBox(JSONObject row)throws Exception{
+        JSONArray box=row.getJSONArray("bounds");need(box.length()==4,"HINT_REBUILD_BANNER_BOUNDS");
+        int[] values=new int[4];
+        for(int i=0;i<4;i++){
+            Object value=box.get(i);need(value instanceof Integer||value instanceof Long,"HINT_REBUILD_BANNER_INTEGER_BOUNDS");
+            long n=((Number)value).longValue();need(n>=Integer.MIN_VALUE&&n<=Integer.MAX_VALUE,"HINT_REBUILD_BANNER_INTEGER_RANGE");
+            values[i]=(int)n;
+        }
+        return values;
     }
     private static Map<String,JSONObject> homeRowsByPath(JSONArray rows)throws Exception{
         need(rows!=null&&rows.length()>0&&rows.length()<=512,"HINT_REBUILD_COMPLETE_ROWS_REQUIRED");

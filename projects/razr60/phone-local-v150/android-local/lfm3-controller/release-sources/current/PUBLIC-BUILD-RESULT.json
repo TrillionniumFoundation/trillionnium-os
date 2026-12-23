@@ -1,13 +1,18 @@
 {
   "expected_application_classes": 2288,
   "expected_compiled_app": {
-    "bytes": 6684271,
-    "sha256": "c6c5b7b770f8a7acc8b5db94dd30f3b2ff078ed0fc5250b5af534a4215c9fc91"
+    "bytes": 6688219,
+    "sha256": "99febd2228b07d6463ff4c4bad3aa48b03e8d62de515b0231e695545988c932e"
   },
   "installed": false,
   "model_executions": 0,
-  "note": "The public531 recipe is present and source-verified but was not executed during this source publication. No historical rebuild is relabeled as531.",
+  "note": "The public533 recipe is present and source-verified but was not executed during this source publication. No historical rebuild is relabeled as533.",
   "owner_complete_build_passed": true,
+  "parent_projection_status": {
+    "bytes": 790,
+    "sha256": "aced0d5fc834039e63f570891dcda45442385161059af4ee240aeff2e25bc519"
+  },
+  "parent_projection_version": 531,
   "parent_public_rebuild_result": {
     "bytes": 4016,
     "sha256": "5d16eda95240508808b7575ad62858080db920aa2f29946d91cb8833f61cdc6a"
@@ -16,7 +21,7 @@
   "passed": null,
   "phone_operations": 0,
   "public_rebuild_executed": false,
-  "schema": "hepta.public531.build-status.v1",
+  "schema": "hepta.public533.build-status.v1",
   "signed": false,
   "source_projection_verified": true
 }

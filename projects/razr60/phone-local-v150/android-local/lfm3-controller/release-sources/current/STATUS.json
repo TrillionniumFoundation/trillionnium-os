@@ -1,16 +1,39 @@
 {
   "codeql_scanner_executed_by_this_publication": false,
-  "existing_signature_independently_verified": true,
+  "direct_source_parent_version": 532,
+  "existing_signature_independently_verified": false,
   "expected_class_inventory_from_actual_full_build": true,
   "explicit_input_public_rebuild_passed": null,
+  "historical_device_observation": {
+    "backend": "HTP0",
+    "backend_selected": true,
+    "business_workflow_passed": false,
+    "derived_tokens_per_second": 16.203,
+    "fallback": false,
+    "generated_tokens": 139,
+    "generation_interval_ms": 8578.659,
+    "model": "Qwen",
+    "observation": "Q02",
+    "single_ax_verified": true,
+    "time_to_first_token_ms": 3264.87,
+    "version_code": 531
+  },
+  "inherited_Java_execution_version": 531,
   "installed": false,
   "native_runtime_members": 60,
   "native_runtime_rebuilt_from_source": false,
   "note": "HOST source verification, owner qualification and signature verification do not establish current installed identity or device business acceptance.",
   "original_qualification_replay_passed": true,
   "owner_full_build_passed": true,
+  "owner_signature_validation_scope": "standard signer verification",
+  "owner_signed_apk": {
+    "bytes": 71945315,
+    "sha256": "7b102d3d9b5bd126ee74d030400918e5205a65c175efa5facc55d959e18735f2"
+  },
+  "owner_standard_signing_passed": true,
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
+  "public_projection_parent_version": 531,
   "public_rebuild_executed": false,
   "public_signing_performed": false,
   "public_source_verified": true,
@@ -19,7 +42,7 @@
   "separate_owner_host_qualification_passed": true,
   "separate_owner_standard_signing_observed": true,
   "signed": false,
-  "version531_phone_acceptance": "pending",
-  "version_code": 531,
-  "version_name": "0.531.0-local-bg-litert"
+  "version533_phone_acceptance": "pending",
+  "version_code": 533,
+  "version_name": "0.533.0-local-bg-litert"
 }

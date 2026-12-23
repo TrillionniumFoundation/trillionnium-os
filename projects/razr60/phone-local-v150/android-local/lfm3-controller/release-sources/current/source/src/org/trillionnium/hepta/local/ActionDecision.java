@@ -277,7 +277,7 @@ public final class ActionDecision {
             case "click":
                 if (fields.containsKey("node_id")) {
                     requireFields(fields, "package", "node_label", "node_id");
-                    nodeLabel = nodeLabel(fields);
+                    nodeLabel = nodeLabel(fields, !generalApp);
                     nodeId = node(fields);
                 } else if(generalVisual) {
                     requireFields(fields,"package","image_sha256","x","y");
@@ -292,7 +292,7 @@ public final class ActionDecision {
                 break;
             case "type":
                 requireFields(fields, "package", "node_label", "node_id", "text");
-                nodeLabel = nodeLabel(fields);
+                nodeLabel = nodeLabel(fields, !generalApp);
                 nodeId = node(fields);
                 text = string(fields, "text");
                 require(text.indexOf('\0') < 0, "text contains NUL");
@@ -312,7 +312,7 @@ public final class ActionDecision {
                 break;
             case "scroll":
                 requireFields(fields, "package", "node_label", "node_id", "direction");
-                nodeLabel = nodeLabel(fields);
+                nodeLabel = nodeLabel(fields, !generalApp);
                 nodeId = node(fields);
                 direction = string(fields, "direction");
                 require(oneOf(direction, "forward", "backward", "up", "down", "left", "right"),
@@ -383,6 +383,7 @@ public final class ActionDecision {
     public static String schemaGuide(String schema) throws InvalidActionException {
         if(generalSchema(schema))return "Return one strict flat JSON action from the supplied current grammar. "
                 +"Copy observation_id and package. AX click/type/scroll require the offered node_label and node_id pair. "
+                +"JSON object member order is not significant; the exact label/ID/action binding is still required. "
                 +"Only the explicit v2 image grammar additionally offers click with the exact image_sha256 and integer x,y in original image pixels. "
                 +"No coordinate form exists in General v1. A proposal does not authorize input; follow the current offered domain and original user task.";
         if(OBSERVED_FACT_ACTION_SCHEMA.equals(schema))return "Return one strict flat JSON object. Only wait or done is permitted. "
@@ -426,9 +427,16 @@ public final class ActionDecision {
     }
 
     private static String nodeLabel(Map<String, Object> fields) throws InvalidActionException {
+        return nodeLabel(fields, true);
+    }
+
+    /** General JSON Schema binds the exact label/ID pair, not object member order.
+     * Legacy label-first GBNF protocols retain their explicit wire-order rule. */
+    private static String nodeLabel(Map<String, Object> fields, boolean labelFirst) throws InvalidActionException {
         String label = string(fields, "node_label");
         try { ObservedTargetLabels.requireProjectedLabel(label); }
         catch (IllegalArgumentException error) { throw new InvalidActionException(error.getMessage()); }
+        if (!labelFirst) return label;
         for (String key : fields.keySet()) {
             if ("node_label".equals(key)) return label;
             require(!"node_id".equals(key), "node_label must precede node_id");
