@@ -886,7 +886,9 @@ public final class BackgroundDisplayBroker {
                 .withResolvedActivity(actual.target,actual.activity);
         if(publicProfileHistory==null)publicProfileHistory=new PublicProfileRecentHistory.Baseline(
                 actual.target instanceof ExplicitProfileTarget
-                        ?PublicProfileRecentHistory.currentAbsence(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime)
+                        ?(!config.generalAppLease&&config.protocolVersion()==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION
+                            ?PublicProfileRecentHistory.currentReadOnlyHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime)
+                            :PublicProfileRecentHistory.currentAbsence(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime))
                         :PublicProfileRecentHistory.currentTargetHistory(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime),
                 SystemClock.elapsedRealtime());
         else publicProfileHistory.requireCurrentTargetAbsent(raw,actual.target,current,began,deadline,SystemClock::elapsedRealtime);
@@ -924,6 +926,10 @@ public final class BackgroundDisplayBroker {
         else{
             if(publicProfileHistory==null)throw new BrokerProtocol.Refusal("PUBLIC_HISTORY_BASELINE_UNAVAILABLE");
             ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+            if(publicProfileHistory.currentUnassignedHistory()){
+                recheckProfile(false,deadline);
+                current=current.withResolvedActivity(config.profileTarget,profileReadback.activity);
+            }
             publicProfileHistory.requireCurrentTargetAbsent(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime);
         }
         if(contactsReadOnlyPlan!=null)
@@ -2824,6 +2830,8 @@ public final class BackgroundDisplayBroker {
                     long began=SystemClock.elapsedRealtime(),deadline=profileDeadline();
                     String finalRecents=BackgroundTaskOrganizer.profileRecents(()->deadline);
                     ProfileTaskPolicy.Snapshot finalGlobal=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
+                    if(publicProfileHistory.currentUnassignedHistory())
+                        finalGlobal=finalGlobal.withResolvedActivity(config.profileTarget,profileReadback.activity);
                     publicProfileHistory.requireCurrentTargetAbsent(finalRecents,config.profileTarget,finalGlobal,
                             began,deadline,SystemClock::elapsedRealtime);
                     if(normal!=null)normal.requireFresh(tasks);
@@ -2890,7 +2898,8 @@ public final class BackgroundDisplayBroker {
         out.put("foreign_tasks_present",false);out.put("identity_unknown",!known);
         out.put("owned_tasks",java.util.Collections.emptyList());
         if(publicProfileHistory!=null){out.put("public_foreign_recent_history",publicProfileHistory.evidence());
-            out.put("recents_absence_scope",publicProfileHistory.currentDormantHistory()
+            out.put("recents_absence_scope",publicProfileHistory.currentUnassignedHistory()
+                    ?"owned_target_only_with_preserved_selected_unassigned_history":publicProfileHistory.currentDormantHistory()
                     ?"owned_target_only_with_preserved_target_dormant_history":"owned_target_only_with_foreign_history_preserved");}
         return java.util.Collections.unmodifiableMap(out);
     }
@@ -2947,9 +2956,12 @@ public final class BackgroundDisplayBroker {
                         else if(!publicOwnedDisplayAbsent())throw new IOException("PROFILE_RETAINED_DISPLAY_STILL_PRESENT");
                         long began=SystemClock.elapsedRealtime();String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
                         ProfileTaskPolicy.Snapshot current=BackgroundTaskOrganizer.profileSnapshot(activityTasks);
-                        PublicProfileRecentHistory.Snapshot actual=publicProfileHistory.currentDormantHistory()
-                                ?PublicProfileRecentHistory.currentTargetHistory(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime)
-                                :PublicProfileRecentHistory.currentAbsence(raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime);
+                        if(publicProfileHistory.currentUnassignedHistory()){
+                            recheckProfile(false,deadline);
+                            current=current.withResolvedActivity(config.profileTarget,profileReadback.activity);
+                        }
+                        PublicProfileRecentHistory.Snapshot actual=publicProfileHistory.currentPreservedOrAbsent(
+                                raw,config.profileTarget,current,began,deadline,SystemClock::elapsedRealtime);
                         long now=SystemClock.elapsedRealtime();
                         if(first==null){first=actual;initial=now;}else first.requireSame(actual,(now-initial)/1000+2);
                     }

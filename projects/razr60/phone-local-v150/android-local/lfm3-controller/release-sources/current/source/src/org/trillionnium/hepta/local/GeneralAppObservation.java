@@ -869,6 +869,13 @@ final class GeneralAppObservation implements AutoCloseable {
         }
     }
 
+    /** Exact installed target plus live query state; no serialized action grant. */
+    static boolean flightResultContentPending(String pkg,int user,long version,String apk,
+            GeneralAppFlightResult.Progress flight,JSONObject current,long now,boolean cancelled)throws Exception{
+        return CtripFlightFields.PACKAGE.equals(pkg)&&user==10&&version==1779&&FlightFormNavigation.APK.equals(apk)
+                &&flight!=null&&flight.resultContentPending(current,now,cancelled);
+    }
+
     static GeneralAppObservation capture(GeneralAppSession.Run run)throws Exception{return capture(run,false);}
     static GeneralAppObservation captureForModel(GeneralAppSession.Run run)throws Exception{return capture(run,true);}
     private static GeneralAppObservation capture(GeneralAppSession.Run run,boolean modelInput)throws Exception{
@@ -891,13 +898,17 @@ final class GeneralAppObservation implements AutoCloseable {
                             &&run.actions==0&&run.consumedAttempts.isEmpty()&&GeneralAppProductSearchTool.supports(run);
                     if(!modelInput&&!productInitial)return false;
                     need(!value.closed&&value.run==run&&value.graph.run==run,"GENERAL_APP_MODEL_CONTENT_CUSTODY");
+                    org.trillionnium.hepta.background.ProfileInstallation target=run.resource.target();
+                    boolean flightLoading=modelInput&&flightResultContentPending(target.packageName,target.profile.userId,
+                            target.versionCode,target.apkHashes.get("base"),run.flight,value.evidence,
+                            SystemClock.elapsedRealtime(),run.cancelled());
                     boolean pending=productInitial
                             ?ProductSearchFields.initialHomeContentPending(value.graph.json(),value.graph.window.set.rows,
                                     value.graph.window.display,value.graph.window.id,value.graph.window.task)
-                            :modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id)
-                                    ||run.flight.resultLoading(value.evidence,SystemClock.elapsedRealtime(),run.cancelled());
+                            :flightLoading||modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id);
                     if(pending){
                         if(productInitial)audit.evidence.put("content_pending_kind","pinned_product_empty_home_shell");
+                        if(flightLoading)audit.evidence.put("content_pending_kind","pinned_flight_accepted_query_loading_shell");
                         audit.loading(value);
                     }
                     return pending;

@@ -1,0 +1,280 @@
+{
+  "compiled_app": {
+    "bytes": 6964597,
+    "sha256": "a2c17757059d4fa99f704d6864245a4a05a415acf6bb1f8727f32659992f0494"
+  },
+  "complete_production_HOST_summary": {
+    "actual_preinstall_version_expected": 547,
+    "business_success_claimed": false,
+    "current_idle_inferred": false,
+    "functional_sources": 27,
+    "groups": [
+      {
+        "cases": 156,
+        "checks": 528,
+        "current_jar_execution": false,
+        "name": "flight",
+        "scope": "byte-identical-production-scope-inherited",
+        "verified_production_classes": 33
+      },
+      {
+        "cases": 348,
+        "checks": null,
+        "current_jar_execution": false,
+        "name": "product",
+        "scope": "byte-identical-production-scope-inherited",
+        "verified_production_classes": 12
+      },
+      {
+        "cases": 41,
+        "checks": 517,
+        "current_jar_execution": false,
+        "name": "query",
+        "scope": "byte-identical-production-scope-inherited",
+        "verified_production_classes": 40
+      },
+      {
+        "cases": 317,
+        "checks": 1169,
+        "current_jar_execution": false,
+        "name": "typed_returned_owner",
+        "scope": "byte-identical-production-scope-inherited",
+        "verified_production_classes": 102
+      },
+      {
+        "cases": 114,
+        "checks": 6811,
+        "current_jar_execution": true,
+        "name": "mini5_note_origin_and_original44",
+        "scope": "actual-target-jar",
+        "verified_production_classes": 17
+      },
+      {
+        "cases": 171,
+        "checks": 344,
+        "current_jar_execution": false,
+        "name": "explicit_reader_pair_actual550",
+        "scope": "HOST-consumer-no-production-execution"
+      }
+    ],
+    "inherited_tests_counted_as_new": false,
+    "installation_admitted": false,
+    "java_classes": 2377,
+    "java_sources": 528,
+    "loader_cases": 17,
+    "loader_checks": 51,
+    "model_executions": 0,
+    "native_added": 0,
+    "native_members_preserved": 71,
+    "native_replaced": 0,
+    "original547_matrix_current_execution": false,
+    "parent_counts_added_to_current": false,
+    "parent_matrix_groups": 37,
+    "passed": true,
+    "phone_operations": 0,
+    "runtime_members_preserved": 92,
+    "schema": "hepta.actual-successor.host-matrix-summary.v1",
+    "source_additions": 6,
+    "source_files": 1861,
+    "source_modifications": 21,
+    "source_parent_version_code": 547,
+    "version_code": 551,
+    "version_name": "0.551.0-local-bg-litert"
+  },
+  "current551_installation_pending": true,
+  "current551_phone_acceptance_pending": true,
+  "evidence_scope": {
+    "actual_current_JAR_group": "mini5_note_origin_and_original44",
+    "formal_qualification_reexecuted_by_export": false,
+    "inherited550_groups_are_current551_execution": false,
+    "model_executions": 0,
+    "native_worker_cross_compile_repeated_by_export": false,
+    "original547_matrix_groups_reexecuted": false,
+    "phone_acceptance_inferred": false,
+    "phone_operations": 0,
+    "private_phone_fixtures_distributed": false,
+    "production_overlay": false,
+    "real_Binder_or_input_channel_by_export": false,
+    "real_model_generation_by_export": false
+  },
+  "historical_reports_executed_as551": false,
+  "original_qualification_snapshot": {
+    "actual_preinstall_version_expected": 547,
+    "current_installation_claimed": false,
+    "receipt": {
+      "bytes": 92579,
+      "sha256": "9c12b47b9d0949c316bca5ee726e1da0c58d3664460041d8975026f2d2a61f17"
+    },
+    "source_parent_version_code": 547
+  },
+  "passed": true,
+  "public_historical_files": {
+    "CTRIP-HOST-TEST-RESULT.json": {
+      "bytes": 1215,
+      "sha256": "c379f55a644092e14a669751c1c0599109dda39f263c622e0b68f5ca699fe4d5"
+    },
+    "HOST-QUALIFICATION531.json": {
+      "bytes": 7855,
+      "sha256": "16e4bd23238761846b114128d420ed98183ef52796f1c27d76ef1e4101c0d85e"
+    },
+    "HOST-QUALIFICATION532.json": {
+      "bytes": 3020,
+      "sha256": "0499e5b24a540e608cee8a7debd2e39e13f60c05ec3440c0d3a771cf1600f408"
+    },
+    "HOST-QUALIFICATION533.json": {
+      "bytes": 6529,
+      "sha256": "c0a314c1445fd3c66bff0c7f62a4b51fe161df5f8b0ef5a911aadc2cee0e9513"
+    },
+    "HOST-QUALIFICATION535.json": {
+      "bytes": 1839,
+      "sha256": "df0eb972634c4345058a16478c178e4217690072a1934b56449fedb87614d9d0"
+    },
+    "HOST-QUALIFICATION538.json": {
+      "bytes": 11312,
+      "sha256": "c1b8e4a97429d78b3832d974bb1db0a67322d13cfcd01fbfb2b59bdadbd5059e"
+    },
+    "HOST-QUALIFICATION541.json": {
+      "bytes": 6913,
+      "sha256": "9f944030acd23a8916d542efa1e5a2285af92a76f76d398f2f307e39efbaf5f5"
+    },
+    "HOST-QUALIFICATION544.json": {
+      "bytes": 9753,
+      "sha256": "8e35fe7d7698b8d1be70fb54fa717d743bf3c3c87542890de1887fe90bc01404"
+    },
+    "HOST-QUALIFICATION545.json": {
+      "bytes": 10159,
+      "sha256": "ce7fabec7d2099c6866f5243aafcaddc1909061b48fc606d62ba3db7780b207f"
+    },
+    "HOST-QUALIFICATION546.json": {
+      "bytes": 10570,
+      "sha256": "3d03851f897402088d8d3c7833362e39f5f3b83f034b02bdc72634fb52bd4397"
+    },
+    "HOST-QUALIFICATION549.json": {
+      "bytes": 10503,
+      "sha256": "292ae5388beb72f987a1cb8c41ff4f2b31cbfa7c0432026dc9d3c05ac29d1435"
+    },
+    "NOTALLY-ORIGIN-HOST-TEST-RESULT.json": {
+      "bytes": 911,
+      "sha256": "642f1dda0be629816a32306c82949e0e8b0e2b95a9f8a858b6a6846e261785f4"
+    },
+    "NOTE-OWNER-HOST-TEST-RESULT.json": {
+      "bytes": 943,
+      "sha256": "34aff03c4f2f1b18ad74566b10b9c0eabe68b1cdaf4879cfe8017fbefcdbfc6a"
+    },
+    "ROUTING-HOST-TEST-RESULT.json": {
+      "bytes": 972,
+      "sha256": "5a5e09fa36e5e7c53d873c8886d05bc98b7bb940f6bc2ba2b1cad0d56351ab6f"
+    },
+    "UI-ENTRY-HOST-TEST-RESULT.json": {
+      "bytes": 963,
+      "sha256": "5b2f9d7277eaeb1cad1c2dfffcb00ed23c28299c3ba98a518b2af1f67a5e051d"
+    },
+    "tests/contract-regressions/HOST-OWNER-PARSER546-RESULT.json": {
+      "bytes": 3171,
+      "sha256": "31484139e4715ebc5010bea4b78197b22a322301d11abcfefff86b08a37a80a6"
+    },
+    "tests/contract-regressions/HOST-OWNER-PARSER549-RESULT.json": {
+      "bytes": 959,
+      "sha256": "58f4173bb95b4c02e12fcc0d4f13c7b496ab80ab2bbd054252fe7dd07b936d17"
+    },
+    "tests/contract-regressions/InitialFocusHostTest.java": {
+      "bytes": 13470,
+      "sha256": "14c64d056565bbad6ac8f56868fd0f717b65f818a6469011fb6dbe932c898142"
+    },
+    "tests/contract-regressions/NoteNavigation544Host.java": {
+      "bytes": 8399,
+      "sha256": "22c9274d7f0dccbc5837363625faad6bdb9389299db65a6dd960f390722c319b"
+    },
+    "tests/contract-regressions/OWNER-PARSER-CASES546.json": {
+      "bytes": 3169,
+      "sha256": "71fb4f971fcabae7d9964b6981c20b4f78daa09aae52788ea9848171e3cdce30"
+    },
+    "tests/contract-regressions/Product546SixPlanHost.java": {
+      "bytes": 3947,
+      "sha256": "a4d3423a10eea2887c5d8dff5e7de44758273c27d2e43edd8a79150335275945"
+    },
+    "tests/contract-regressions/ProductPreviewOwnerHost.java": {
+      "bytes": 11159,
+      "sha256": "0e24adb9b6dbb785fd93629b211813b400a83edfebd1a8c41f2b8f0f581c7400"
+    },
+    "tests/contract-regressions/PublicCalendarDateOnlyV2Test.java": {
+      "bytes": 21407,
+      "sha256": "7bf2207d8252fa0fa52b119efa9b254288a73ecc70724dac3442b6610a989fdc"
+    },
+    "tests/contract-regressions/PublicMiniGrammarTest.java": {
+      "bytes": 6714,
+      "sha256": "d299eff568897e7740dcb444b3f3c02d1617c6a9b41f1bc1c269eee55ba501fb"
+    },
+    "tests/contract-regressions/PublicProductIdentityTest.java": {
+      "bytes": 2634,
+      "sha256": "bb23693bf0605f2389ce2c3eb6ec1abfa057e3d0e64770f5955e5ff242f31976"
+    },
+    "tests/contract-regressions/PublicSingleAxProtocolTest.java": {
+      "bytes": 10150,
+      "sha256": "49e4616076f13eb459b19503dd582950170344856d08aa0221476d7e9525c435"
+    },
+    "tests/contract-regressions/PublicTaskPresentationTest.java": {
+      "bytes": 15478,
+      "sha256": "e5da081d394a7c990728798b1e0cab3ba1fabf4f78c19ce9b40997492ea518c7"
+    },
+    "tests/contract-regressions/README.md": {
+      "bytes": 5758,
+      "sha256": "923932209c4c521af2afc564cfd1b0b419d302df0c74e772b136227994943e55"
+    },
+    "tests/contract-regressions/run_owner_parsers.py": {
+      "bytes": 5841,
+      "sha256": "47803bc247035765a0caeaaacd7ecd290ca18225af395edc1eb8e1c49b523691"
+    },
+    "tests/contract-regressions/run_owner_parsers549.py": {
+      "bytes": 5841,
+      "sha256": "ffbea4377f42b45baee73e60b20ec41630735acc1df6fa2db2796ddfcc037687"
+    },
+    "tests/notally-origin/README.md": {
+      "bytes": 1080,
+      "sha256": "da6ae4b5e830947d2c101adff033ec93521e14c68186142998bb2ea16f5ff988"
+    },
+    "tests/notally-origin/src/org/trillionnium/hepta/local/NotallyOriginIntegerIdentityTest.java": {
+      "bytes": 8700,
+      "sha256": "57a7918739a5174c9e193868604473ebdaa4e06161dc59ae5be0c78bba9dec29"
+    },
+    "tests/ui-entry/README.md": {
+      "bytes": 1187,
+      "sha256": "9df9c187c5acce45d3c6a1976637b8cc90f985da9008bd169028ebad16dd6b5e"
+    },
+    "tests/ui-entry/src/org/trillionnium/hepta/local/LocalModelMenuAvailabilityTest.java": {
+      "bytes": 10927,
+      "sha256": "0d98f2280ed80236386610cdce1131a8d1b722f7f105c0ccab4a3cdb48c01032"
+    }
+  },
+  "public_source_manifest": {
+    "bytes": 132308,
+    "sha256": "1e9b31b161c8adf3fbe5c9894d936ada01bc3c78e3524c1575cffa0b11d89e86"
+  },
+  "qualification_receipt": {
+    "bytes": 92579,
+    "sha256": "9c12b47b9d0949c316bca5ee726e1da0c58d3664460041d8975026f2d2a61f17"
+  },
+  "schema": "hepta.public551.host-qualification.v1",
+  "subsequent_actual_signature": {
+    "all_commands_succeeded": true,
+    "automatic_retry": false,
+    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "no_internet_permission": true,
+    "original_product_payload_unchanged": true,
+    "passed": true,
+    "signed": true,
+    "signed_apk": {
+      "bytes": 80158624,
+      "sha256": "e0b8d7d1d3aa4d80c4e9cbbb2fae5deaf28d6d81b14e9a3941a1c8d38d090163"
+    },
+    "signer_invocations": 1,
+    "signing_historical_predecessor_version": 547,
+    "signing_receipt": {
+      "bytes": 4952,
+      "sha256": "b02110aa3049f3d7060cb5f943212412f4c07c27c2f0e50799095ec33f26faf9"
+    },
+    "standard_commands": 7,
+    "version_code": 551
+  },
+  "version_code": 551
+}

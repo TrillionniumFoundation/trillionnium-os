@@ -15,6 +15,7 @@ public final class ExplicitReadOnlyContract {
     public static final String JOURNAL="explicit-readonly.active.v2.json";
     public static final String SCHEMA="hepta.explicit-readonly-session.v2";
     public static final String RECOVERY_SCHEMA="hepta.explicit-readonly-current-absence.v2";
+    public static final String SELECTED_RECOVERY_SCHEMA="hepta.explicit-readonly-selected-unassigned-absence.v1";
     public static final int MAX_JOURNAL=196608,MAX_RECOVERY_OUTPUT=8388608;
     public static final long TTL_MS=90000,LIMIT_MS=12000;
     private ExplicitReadOnlyContract(){}
@@ -73,6 +74,9 @@ public final class ExplicitReadOnlyContract {
      * It reports current absence only; a historical failed close is never changed. */
     public static JSONObject requireRecovery(JSONObject proof,Lease lease,String request,int boot,long started,long now)throws Exception{
         need(proof!=null&&lease!=null&&ProfileIdentity.uuid(request)&&started>=0&&now>=started,"EXPLICIT_RECOVERY_PROOF_ARGUMENTS");
+        SelectedUnassignedRecents.Original selected=SelectedUnassignedRecents.original(lease);
+        if(selected!=null||SELECTED_RECOVERY_SCHEMA.equals(proof.optString("schema")))
+            return requireSelectedRecovery(proof,lease,request,boot,started,now,selected);
         keys(proof,"schema","request_id","task_id","generation","owner_uid","journal_sha256","target_sha256","scope_sha256",
                 "current_boot_count","request_started_elapsed_ms","finished_elapsed_ms","deadline_elapsed_ms","before","after",
                 "current_controller","current_absence_verified","physical_device_identity_unchanged","historical_cleanup_rewritten",
@@ -131,6 +135,69 @@ public final class ExplicitReadOnlyContract {
         if(lease.contactsPlan!=null)ContactsReadOnlyAbsence.require(sample.getJSONObject("declared_members_absence"),lease.contactsPlan,live,raw);
         need(Boolean.TRUE.equals(recents.get("target_absent")),"EXPLICIT_RECOVERY_TARGET_HISTORY_PRESENT");
         return context;
+    }
+    private static JSONObject requireSelectedRecovery(JSONObject proof,Lease lease,String request,int boot,long started,long now,
+            SelectedUnassignedRecents.Original selected)throws Exception{
+        need(proof!=null&&lease!=null&&ProfileIdentity.uuid(request)&&started>=0&&now>=started,"EXPLICIT_RECOVERY_PROOF_ARGUMENTS");
+        need(selected!=null,"UNASSIGNED_RECOVERY_ORIGINAL_REQUIRED");
+        selected.requireClock(lease,boot,started);
+        keys(proof,"schema","request_id","task_id","generation","owner_uid","journal_sha256","target_sha256","scope_sha256",
+                "current_boot_count","request_started_elapsed_ms","finished_elapsed_ms","deadline_elapsed_ms","before","after",
+                "current_controller","current_owned_absence_verified","preserved_selected_history_verified","physical_device_identity_unchanged","historical_cleanup_rewritten",
+                "automatic_resume","grants_action_authority","cleanup_known");
+        need(SELECTED_RECOVERY_SCHEMA.equals(string(proof,"schema"))&&request.equals(string(proof,"request_id"))
+                &&lease.task.equals(string(proof,"task_id"))&&lease.generation.equals(string(proof,"generation"))
+                &&number(proof,"owner_uid")==lease.ownerUid&&lease.journalSha256.equals(string(proof,"journal_sha256"))
+                &&lease.target.sha256.equals(string(proof,"target_sha256"))&&lease.scope.sha256.equals(string(proof,"scope_sha256")),
+                "EXPLICIT_RECOVERY_PROOF_DOMAIN");
+        long finish=number(proof,"finished_elapsed_ms"),deadline=Math.addExact(started,LIMIT_MS);
+        need(number(proof,"current_boot_count")==boot&&number(proof,"request_started_elapsed_ms")==started
+                &&number(proof,"deadline_elapsed_ms")==deadline&&finish>=started&&finish<=now&&finish<deadline,
+                "EXPLICIT_RECOVERY_PROOF_CLOCK");
+        lease.requireExpired(boot,started);
+        for(String key:Arrays.asList("current_owned_absence_verified","preserved_selected_history_verified","physical_device_identity_unchanged","cleanup_known"))
+            need(Boolean.TRUE.equals(proof.get(key)),"EXPLICIT_RECOVERY_PROOF_FLAGS");
+        for(String key:Arrays.asList("historical_cleanup_rewritten","automatic_resume","grants_action_authority"))
+            need(Boolean.FALSE.equals(proof.get(key)),"EXPLICIT_RECOVERY_PROOF_AUTHORITY");
+        PublicProfileAbsenceRecovery.requireController(proof.getJSONObject("current_controller"),lease.ownerUid);
+        JSONObject first=proof.getJSONObject("before"),last=proof.getJSONObject("after");
+        PublicProfileRecentHistory.Snapshot a=selectedSample(first,lease,started,finish,deadline,selected),
+                b=selectedSample(last,lease,started,finish,deadline,selected);
+        need(number(first,"finished_elapsed_ms")<=number(last,"started_elapsed_ms"),"EXPLICIT_RECOVERY_SAMPLE_ORDER");
+        JSONObject fp=first.getJSONObject("processes"),lp=last.getJSONObject("processes");
+        need(number(fp,"finished_elapsed_ms")<=number(lp,"started_elapsed_ms")&&number(fp,"self_pid")==number(lp,"self_pid")
+                &&number(fp,"self_start_ticks")==number(lp,"self_start_ticks"),"EXPLICIT_RECOVERY_PROCESS_BRACKET");
+        need(first.getJSONObject("physical").toString().equals(last.getJSONObject("physical").toString()),"EXPLICIT_RECOVERY_PHYSICAL_CHANGED");
+        PublicProfileRecentHistory.requireSameSelectedRecovery(a,b,(finish-started)/1000+2);
+        return new JSONObject(proof.toString());
+    }
+    private static PublicProfileRecentHistory.Snapshot selectedSample(JSONObject sample,Lease lease,long started,long finish,
+            long deadline,SelectedUnassignedRecents.Original selected)throws Exception{
+        need(lease.contactsPlan==null,"UNASSIGNED_RECOVERY_CONTACTS_DOMAIN");
+        keys(sample,"started_elapsed_ms","finished_elapsed_ms","processes","displays","physical","live","recents");
+        long begin=number(sample,"started_elapsed_ms"),end=number(sample,"finished_elapsed_ms");
+        need(begin>=started&&end>=begin&&end<=finish,"EXPLICIT_RECOVERY_SAMPLE_CLOCK");
+        JSONObject p=sample.getJSONObject("processes");ProfilePrelaunchRecovery.processEvidenceKeys(p,false);
+        need(Boolean.TRUE.equals(p.get("complete"))&&Boolean.TRUE.equals(p.get("old_creator_absent"))
+                &&number(p,"started_elapsed_ms")>=begin&&number(p,"finished_elapsed_ms")>=number(p,"started_elapsed_ms")
+                &&number(p,"finished_elapsed_ms")<=end&&number(p,"self_pid")>0&&number(p,"self_start_ticks")>0
+                &&number(p,"process_count")>0&&number(p,"process_count")<=65536&&number(p,"inspected_count")>0
+                &&number(p,"inspected_count")<=number(p,"process_count")&&ProfileIdentity.hash(string(p,"inventory_sha256")),
+                "EXPLICIT_RECOVERY_PROCESS_INCOMPLETE");
+        JSONObject d=sample.getJSONObject("displays");keys(d,"complete","include_disabled","count","exact_name_absent","recorded_id_absent","snapshot_sha256");
+        need(Boolean.TRUE.equals(d.get("complete"))&&Boolean.TRUE.equals(d.get("include_disabled"))&&number(d,"count")>=2&&number(d,"count")<=256
+                &&Boolean.TRUE.equals(d.get("exact_name_absent"))&&Boolean.TRUE.equals(d.get("recorded_id_absent"))
+                &&ProfileIdentity.hash(string(d,"snapshot_sha256")),"EXPLICIT_RECOVERY_DISPLAY_INCOMPLETE");
+        JSONObject physical=sample.getJSONObject("physical");keys(physical,"0","1");
+        need(ProfileIdentity.hash(string(physical,"0"))&&ProfileIdentity.hash(string(physical,"1")),"EXPLICIT_RECOVERY_PHYSICAL_INCOMPLETE");
+        JSONObject live=sample.getJSONObject("live");keys(live,"complete","root_count","leaf_count","snapshot_sha256","target_user_id",
+                "target_task_ids","all_task_ids","recorded_display_empty");
+        need(Boolean.TRUE.equals(live.get("recorded_display_empty")),"EXPLICIT_RECOVERY_LIVE_DISPLAY_PRESENT");
+        PublicProfileRecentHistory.HistoryContext context=PublicProfileRecentHistory.recordedContext(sample,lease.target);
+        need(context!=null,"EXPLICIT_RECOVERY_LIVE_MEMBERSHIP_MISSING");
+        need(Boolean.FALSE.equals(sample.getJSONObject("recents").get("target_absent")),
+                "UNASSIGNED_RECOVERY_MUST_NOT_CLAIM_TARGET_ABSENCE");
+        return PublicProfileRecentHistory.replaySelectedRecovery(sample,lease.target,context,deadline,selected);
     }
     public static String sha(byte[] bytes){return ProfileIdentity.sha(bytes);}
     public static JSONObject object(byte[] bytes)throws Exception{

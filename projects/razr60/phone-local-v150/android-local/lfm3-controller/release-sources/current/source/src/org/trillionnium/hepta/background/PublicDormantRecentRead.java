@@ -16,6 +16,7 @@ import java.util.regex.Pattern;
 final class PublicDormantRecentRead implements AutoCloseable {
     final ProfileInstallation target;
     final ProfileTaskPolicy.Snapshot live;
+    final SelectedUnassignedRecents selectedUnassigned;
     PublicOwnGroupPhysicalFence.OwnedPair pair;
     private final BackgroundOwnedSingleTask.Task root,leaf;
     private final ProfilePermissionTransient.Proof permission;
@@ -65,6 +66,49 @@ final class PublicDormantRecentRead implements AutoCloseable {
             read.initialParsed=read.census;read.finish();read.requireFresh();return read;
         }catch(Exception error){read.close();throw error;}
     }
+    static PublicDormantRecentRead readSelected(String raw,ProfileTaskPolicy.Recents.Observation parsed,
+            ProfileInstallation target,ProfileTaskPolicy.Snapshot live,BackgroundOwnedSingleTask.Task root,
+            BackgroundOwnedSingleTask.Task leaf,ProfilePermissionTransient.Proof permission,int display,
+            long began,long deadline,LongSupplier clock,boolean initialization,boolean physical,
+            SelectedUnassignedRecents selected)throws Exception{
+        need(selected!=null,"UNASSIGNED_RECENT_CURRENT_BINDING_REQUIRED");
+        PublicDormantRecentRead read=new PublicDormantRecentRead(raw,target,live,root,leaf,permission,display,
+                began,deadline,clock,false,initialization,physical,null,selected);
+        try{
+            need(parsed!=null,"DORMANT_RECENT_MEMBERSHIP_REQUIRED");
+            read.census=PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,read);
+            read.initialParsed=read.census;read.finish();read.requireFresh();return read;
+        }catch(Exception error){read.close();throw error;}
+    }
+    static PublicDormantRecentRead readPhysicalSelectedIfPresent(String raw,ProfileTaskPolicy.Recents.Observation parsed,
+            ProfileInstallation target,ProfileTaskPolicy.Snapshot live,BackgroundOwnedSingleTask.Task root,
+            BackgroundOwnedSingleTask.Task leaf,ProfilePermissionTransient.Proof permission,int display,
+            long began,long deadline,LongSupplier clock)throws Exception{
+        SelectedUnassignedRecents selected=SelectedUnassignedRecents.detect(raw,target,live);
+        return selected==null?readPhysical(raw,parsed,target,live,root,leaf,permission,display,began,deadline,clock)
+                :readSelected(raw,parsed,target,live,root,leaf,permission,display,began,deadline,clock,true,true,selected);
+    }
+    static PublicDormantRecentRead readSelectedIfPresent(String raw,ProfileTaskPolicy.Recents.Observation parsed,
+            ProfileInstallation target,ProfileTaskPolicy.Snapshot live,BackgroundOwnedSingleTask.Task root,
+            BackgroundOwnedSingleTask.Task leaf,ProfilePermissionTransient.Proof permission,int display,
+            long began,long deadline,LongSupplier clock)throws Exception{
+        SelectedUnassignedRecents selected=SelectedUnassignedRecents.detect(raw,target,live);
+        return selected==null?read(raw,parsed,target,live,root,leaf,permission,display,began,deadline,clock)
+                :readSelected(raw,parsed,target,live,root,leaf,permission,display,began,deadline,clock,false,false,selected);
+    }
+    static ProfileTaskPolicy.Snapshot physicalScopeSelectedIfPresent(String raw,ProfileInstallation target,
+            ProfileTaskPolicy.Snapshot live,long began,long deadline,LongSupplier clock,
+            ProfileTaskPolicy.MonitorRead.Scope monitor)throws Exception{
+        SelectedUnassignedRecents selected=SelectedUnassignedRecents.detect(raw,target,live);
+        if(selected==null)return physicalScope(raw,target,live,began,deadline,clock,monitor);
+        try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw);
+                PublicDormantRecentRead read=new PublicDormantRecentRead(raw,target,live,null,null,null,-1,began,deadline,
+                        clock,true,false,false,monitor,selected)){
+            read.census=PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,read);
+            read.initialParsed=read.census;read.finish();read.requireFresh();
+            return monitor==null?read.scoped:read.scoped.monitorOnly(monitor);
+        }
+    }
     /** Scope-only parsing never exempts a selected target or supplies a normal
      * history read. All selected live tasks remain in the returned global tree;
      * requireDedicatedEmpty/requireOnlyOwned still decides admission. */
@@ -93,6 +137,14 @@ final class PublicDormantRecentRead implements AutoCloseable {
             ProfilePermissionTransient.Proof permission,int display,
             long started,long deadline,LongSupplier clock,boolean scopeOnly,boolean initializationProbe,boolean physicalInitialization,
             ProfileTaskPolicy.MonitorRead.Scope monitorScope)throws Exception{
+        this(raw,target,live,root,leaf,permission,display,started,deadline,clock,scopeOnly,initializationProbe,physicalInitialization,monitorScope,null);
+    }
+    private PublicDormantRecentRead(String raw,ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
+            BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+            ProfilePermissionTransient.Proof permission,int display,long started,long deadline,LongSupplier clock,
+            boolean scopeOnly,boolean initializationProbe,boolean physicalInitialization,
+            ProfileTaskPolicy.MonitorRead.Scope monitorScope,SelectedUnassignedRecents selected)throws Exception{
+        selectedUnassigned=selected;if(selected!=null)selected.requireCurrent(target,live);
         need(monitorScope==null||scopeOnly&&!initializationProbe&&!physicalInitialization&&root==null&&leaf==null&&permission==null,
                 "DORMANT_MONITOR_OBSERVATION_ONLY");
         this.monitorScope=monitorScope;
@@ -162,7 +214,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
         requireFresh();
         if(scopeOnly&&live.allIds.contains(row.task)){requireScopeLiveRow(row);return;}
         if(!scopeOnly&&leaf!=null&&row.task==leaf.id&&live.allIds.contains(leaf.id))return;
-        requireDormant(row);
+        requireSelectedHistory(row);
     }
     private void requireScopeLiveRow(PublicOwnGroupPhysicalFence.RecentRecord row){
         need(scopeOnly&&selects(row)&&live.allIds.contains(row.task),"DORMANT_RECENT_SCOPE_LIVE_BINDING");
@@ -179,6 +231,20 @@ final class PublicDormantRecentRead implements AutoCloseable {
     }
     boolean selects(PublicOwnGroupPhysicalFence.RecentRecord row){
         requireFresh();return row.user==target.profile.userId&&row.uid==target.fullUid;
+    }
+    private void requireSelectedHistory(PublicOwnGroupPhysicalFence.RecentRecord row){
+        if(selectedUnassigned==null){requireDormant(row);return;}
+        requireFresh();
+        try{selectedUnassigned.requireRow(row,live);}
+        catch(RuntimeException error){throw error;}
+        catch(Exception error){throw new IllegalArgumentException("UNASSIGNED_RECENT_CURRENT_PM_CHANGED",error);}
+        PublicOwnGroupPhysicalFence.RecentRecord prior=dormant.get(row.task);
+        need(prior==null||prior.identity.equals(row.identity)&&prior.rawBody.equals(row.rawBody),
+                "UNASSIGNED_RECENT_CURRENT_ROW_CHANGED");
+        for(PublicOwnGroupPhysicalFence.RecentRecord other:dormant.values())
+            need(other.task==row.task||!other.token.equals(row.token),"UNASSIGNED_RECENT_TOKEN_REUSED");
+        need(prior!=null||dormant.size()<SelectedUnassignedRecents.MAX_SELECTED_ROWS,"UNASSIGNED_RECENT_CENSUS_BOUND");
+        dormant.put(row.task,row);
     }
     void requireDormant(PublicOwnGroupPhysicalFence.RecentRecord row){
         requireFresh();
@@ -213,7 +279,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
                     catch(Throwable diagnosticUnavailable){/* Preserve the original guard failure. */}
                     throw refused;
                 }
-            }else requireDormant(row);
+            }else requireSelectedHistory(row);
         }
         for(Map.Entry<Integer,String> h:census.hiddenLabels.entrySet())if(!census.records.containsKey(h.getKey())){
             Matcher m=Pattern.compile("(?:^| )A=([0-9]+):([^ }]+)").matcher(h.getValue());
@@ -261,10 +327,12 @@ final class PublicDormantRecentRead implements AutoCloseable {
     Map<String,Object> evidence(){
         requireFresh();need(claimed&&census!=null,"DORMANT_RECENT_READ_NOT_CLAIMED");
         Map<String,Object> out=new LinkedHashMap<String,Object>();
-        out.put("schema","hepta.current-target-dormant-recent.draft.v1");
+        out.put("schema",selectedUnassigned==null?"hepta.current-target-dormant-recent.draft.v1":SelectedUnassignedRecents.CURRENT);
+        if(selectedUnassigned!=null)out.put("selected_unassigned_launch_activity",selectedUnassigned.evidence());
         out.put("target_sha256",target.sha256);out.put("user_id",target.profile.userId);out.put("full_uid",target.fullUid);
         out.put("census_sha256",census.rawSha256);out.put("read_started_elapsed_ms",started);
-        out.put("normal_operation_deadline_elapsed_ms",deadline);out.put("dormant_count",dormant.size());
+        if(selectedUnassigned!=null)out.put("read_observed_elapsed_ms",clock.getAsLong());
+        out.put("normal_operation_deadline_elapsed_ms",deadline);out.put(selectedUnassigned==null?"dormant_count":"selected_unassigned_count",dormant.size());
         List<Map<String,Object>> records=new ArrayList<Map<String,Object>>();
         for(PublicOwnGroupPhysicalFence.RecentRecord row:dormant.values()){
             Map<String,Object> record=new LinkedHashMap<String,Object>();
@@ -272,7 +340,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
             record.put("last_display_id",row.display);record.put("raw_body_sha256",ProfileIdentity.sha(row.rawBody));
             records.add(Collections.unmodifiableMap(record));
         }
-        out.put("dormant_records",Collections.unmodifiableList(records));
+        out.put(selectedUnassigned==null?"dormant_records":"selected_unassigned_records",Collections.unmodifiableList(records));
         out.put("history_excluded",false);out.put("task_adoption_or_removal_authority",false);
         out.put("same_app_launch_admitted",false);out.put("historical_receipt_used_as_authority",false);
         out.put("old_cleanup_known_changed",false);out.put("atomic_new_instance_guaranteed",false);

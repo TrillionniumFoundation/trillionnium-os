@@ -27,7 +27,8 @@ final class GeneralAppNotallyEditOrigin {
         receiptSha=org.trillionnium.hepta.background.GeneralAppContract.sha(returned.toString().getBytes(StandardCharsets.UTF_8));
     }
     static boolean miniConfiguration(LocalRuntimeConfig config){
-        return config!=null&&config.profile==ModelProfile.MOBI047_35B&&!config.visualObservationOnly
+        return config!=null&&(config.profile==ModelProfile.MOBI047_35B
+                ||config.profile==ModelProfile.MINICPM5_MOE_15B_Q3_COMPACT)&&!config.visualObservationOnly
                 &&!config.modelOnlyQualification&&"npu".equals(config.compute)
                 &&config.contextTokens==8192&&config.threads==4;
     }

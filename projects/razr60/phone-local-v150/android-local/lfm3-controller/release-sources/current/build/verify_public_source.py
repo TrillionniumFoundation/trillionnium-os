@@ -44,8 +44,8 @@ def verify(root):
     root = Path(root).resolve(strict=True)
     manifest = load(root / "PUBLIC-SOURCE-MANIFEST.json")
     need(set(manifest) == {"schema", "version_code", "version_name", "package", "files", "java_source_count", "source_count", "private_inputs_distributed"}, "manifest fields")
-    need(manifest["schema"] == "hepta.public-source.v1" and manifest["version_code"] == 549
-         and manifest["version_name"] == "0.549.0-local-bg-litert" and manifest["package"] == "org.trillionnium.hepta.local"
+    need(manifest["schema"] == "hepta.public-source.v1" and manifest["version_code"] == 551
+         and manifest["version_name"] == "0.551.0-local-bg-litert" and manifest["package"] == "org.trillionnium.hepta.local"
          and manifest["private_inputs_distributed"] is False, "public version/domain")
     source = root / "source"
     files = manifest["files"]

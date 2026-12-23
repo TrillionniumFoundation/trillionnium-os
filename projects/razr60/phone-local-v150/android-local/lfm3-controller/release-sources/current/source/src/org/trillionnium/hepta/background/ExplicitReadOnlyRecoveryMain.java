@@ -17,6 +17,7 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import org.json.JSONObject;
 import org.json.JSONArray;
 
@@ -29,7 +30,9 @@ public final class ExplicitReadOnlyRecoveryMain {
     private ExplicitReadOnlyRecoveryMain(){}
     private static void need(boolean b,String code)throws Exception{ExplicitReadOnlyContract.need(b,code);}
     public static void main(String[] args){
-        final AtomicBoolean emitted=new AtomicBoolean();final ProfileRecoveryBootCount bootReader=new ProfileRecoveryBootCount(SystemClock::elapsedRealtime);
+        final AtomicBoolean emitted=new AtomicBoolean();
+        final AtomicReference<String> recoverySchema=new AtomicReference<String>(ExplicitReadOnlyContract.RECOVERY_SCHEMA);
+        final ProfileRecoveryBootCount bootReader=new ProfileRecoveryBootCount(SystemClock::elapsedRealtime);
         String request=null;int exit=70;
         try{
             need(args.length==10&&"--owner-uid".equals(args[0])&&"--journal-sha256".equals(args[2])&&"--request-id".equals(args[4])
@@ -41,7 +44,7 @@ public final class ExplicitReadOnlyRecoveryMain {
             final String requestId=request;
             Thread watchdog=new Thread(()->{
                 while(SystemClock.elapsedRealtime()<deadline){try{Thread.sleep(Math.max(1,Math.min(100,deadline-SystemClock.elapsedRealtime())));}catch(InterruptedException ignored){}}
-                try{bootReader.abortForDeadline();}finally{failure(emitted,requestId,"EXPLICIT_RECOVERY_DEADLINE");Runtime.getRuntime().halt(70);}
+                try{bootReader.abortForDeadline();}finally{failure(emitted,requestId,"EXPLICIT_RECOVERY_DEADLINE",recoverySchema.get());Runtime.getRuntime().halt(70);}
             },"HeptaExplicitAbsenceDeadline");watchdog.setDaemon(true);watchdog.start();
             if(Looper.getMainLooper()==null)Looper.prepareMainLooper();Object thread=Class.forName("android.app.ActivityThread").getMethod("systemMain").invoke(null);
             Context system=(Context)thread.getClass().getMethod("getSystemContext").invoke(thread);Context shell=system.createPackageContext("com.android.shell",0);
@@ -52,41 +55,55 @@ public final class ExplicitReadOnlyRecoveryMain {
             File path=new File(root,ExplicitReadOnlyContract.JOURNAL);byte[] original=privateFile(path,owner,deadline);
             need(hash.equals(ExplicitReadOnlyContract.sha(original)),"EXPLICIT_RECOVERY_ORIGINAL_CHANGED");
             ExplicitReadOnlyContract.Lease lease=new ExplicitReadOnlyContract.Lease(original,owner);
+            SelectedUnassignedRecents.Original selected=SelectedUnassignedRecents.original(lease);
+            if(selected!=null)recoverySchema.set(ExplicitReadOnlyContract.SELECTED_RECOVERY_SCHEMA);
             int boot=bootReader.read(deadline);need(boot==requestBoot,"EXPLICIT_RECOVERY_BOOT_CHANGED");lease.requireExpired(boot,SystemClock.elapsedRealtime());
+            if(selected!=null)selected.requireClock(lease,boot,started);
             JSONObject controller=RecoveryControllerIdentity.read(shell,owner,deadline);
             Object atm=Class.forName("android.app.ActivityTaskManager").getMethod("getService").invoke(null);
             Object wm=Class.forName("android.view.WindowManagerGlobal").getMethod("getWindowManagerService").invoke(null);
             DisplayManager dm=(DisplayManager)shell.getSystemService(Context.DISPLAY_SERVICE);need(atm!=null&&wm!=null&&dm!=null,"EXPLICIT_RECOVERY_SERVICES");
             ProfilePackages packages=new ProfilePackages(shell);AndroidProc proc=new AndroidProc(started,deadline);
-            JSONObject before=sample(lease,packages,proc,atm,wm,dm,started,deadline,true);
-            JSONObject after=sample(lease,packages,proc,atm,wm,dm,started,deadline,false);
+            JSONObject before=sample(lease,packages,proc,atm,wm,dm,started,deadline,true,selected);
+            JSONObject after=sample(lease,packages,proc,atm,wm,dm,started,deadline,false,selected);
             need(before.getJSONObject("physical").toString().equals(after.getJSONObject("physical").toString()),"EXPLICIT_RECOVERY_PHYSICAL_IDENTITY_CHANGED");
             need(controller.toString().equals(RecoveryControllerIdentity.read(shell,owner,deadline).toString()),"EXPLICIT_RECOVERY_CONTROLLER_CHANGED");
             need(Arrays.equals(original,privateFile(path,owner,deadline)),"EXPLICIT_RECOVERY_ORIGINAL_CHANGED");
             need(bootReader.read(deadline)==boot&&SystemClock.elapsedRealtime()<deadline,"EXPLICIT_RECOVERY_FINAL_CLOCK");
-            JSONObject proof=new JSONObject().put("schema",ExplicitReadOnlyContract.RECOVERY_SCHEMA).put("request_id",request).put("task_id",lease.task)
+            JSONObject proof=new JSONObject().put("schema",recoverySchema.get()).put("request_id",request).put("task_id",lease.task)
                     .put("generation",lease.generation).put("owner_uid",owner).put("journal_sha256",hash).put("target_sha256",lease.target.sha256)
                     .put("scope_sha256",lease.scope.sha256).put("current_boot_count",boot).put("request_started_elapsed_ms",started)
                     .put("finished_elapsed_ms",SystemClock.elapsedRealtime()).put("deadline_elapsed_ms",deadline)
                     .put("before",before).put("after",after).put("current_controller",controller)
-                    .put("current_absence_verified",true).put("physical_device_identity_unchanged",true)
+                    .put(selected==null?"current_absence_verified":"current_owned_absence_verified",true).put("physical_device_identity_unchanged",true)
                     .put("historical_cleanup_rewritten",false).put("automatic_resume",false).put("grants_action_authority",false).put("cleanup_known",true);
+            if(selected!=null)proof.put("preserved_selected_history_verified",true);
             ExplicitReadOnlyContract.requireRecovery(proof,lease,request,boot,started,SystemClock.elapsedRealtime());
             emit(emitted,proof);exit=0;
-        }catch(Throwable failure){String code=failure.getMessage();if(code==null||!code.matches("[A-Z0-9_]{1,96}"))code="EXPLICIT_RECOVERY_UNAVAILABLE";failure(emitted,request,code);}
+        }catch(Throwable failure){String code=failure.getMessage();if(code==null||!code.matches("[A-Z0-9_]{1,96}"))code="EXPLICIT_RECOVERY_UNAVAILABLE";failure(emitted,request,code,recoverySchema.get());}
         System.exit(exit);
     }
     private static JSONObject sample(ExplicitReadOnlyContract.Lease lease,ProfilePackages pm,AndroidProc proc,Object atm,Object wm,
-            DisplayManager dm,long started,long deadline,boolean first)throws Exception{
+            DisplayManager dm,long started,long deadline,boolean first,SelectedUnassignedRecents.Original selected)throws Exception{
         long began=SystemClock.elapsedRealtime();JSONObject processes=first?ProfileRecoveryProcesses.captureBusiness(proc,android.os.Process.myPid(),lease.ownerUid,lease.generation,started,deadline):null;
         ProfilePackages.Readback target=pm.readBound(lease.target,true,deadline);need(lease.target.same(target.target),"EXPLICIT_RECOVERY_TARGET_CHANGED");
         if(lease.contactsPlan!=null)pm.requireContactsPlan(lease.contactsPlan,true,deadline);
-        ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(atm,lease.target,()->deadline);live.requireDedicatedEmpty(lease.target);
+        ProfileTaskPolicy.Snapshot live=selected==null?ProfileTaskPlatform.targetSnapshot(atm,lease.target,()->deadline)
+                :ProfileTaskPlatform.targetSnapshot(atm,lease.target,target.activity,()->deadline);
+        live.requireDedicatedEmpty(lease.target);
         for(ProfileTaskPolicy.Root root:live.roots)need(root.display!=lease.display,"EXPLICIT_RECOVERY_OLD_DISPLAY_TASK_PRESENT");
         for(ProfileTaskPolicy.Leaf leaf:live.leaves.values())need(leaf.display!=lease.display,"EXPLICIT_RECOVERY_OLD_DISPLAY_TASK_PRESENT");
         long recentAt=SystemClock.elapsedRealtime();String raw=BackgroundTaskOrganizer.profileRecents(()->deadline);
-        PublicProfileRecentHistory.Snapshot history=PublicProfileRecentHistory.currentAbsence(raw,lease.target,live,recentAt,deadline,SystemClock::elapsedRealtime);
-        JSONObject display=displays(lease);Map<Integer,String> physical=PublicOwnGroupPhysicalReader.readExplicitReadOnlyAbsence(wm,dm,lease.target,()->deadline);
+        PublicProfileRecentHistory.Snapshot history=selected==null
+                ?PublicProfileRecentHistory.currentAbsence(raw,lease.target,live,recentAt,deadline,SystemClock::elapsedRealtime)
+                :PublicProfileRecentHistory.currentSelectedRecovery(raw,lease.target,live,recentAt,deadline,SystemClock::elapsedRealtime,selected);
+        JSONObject display=displays(lease);Map<Integer,String> physical=selected==null
+                ?PublicOwnGroupPhysicalReader.readExplicitReadOnlyAbsence(wm,dm,lease.target,()->deadline)
+                :PublicOwnGroupPhysicalReader.readExplicitSelectedHistory(atm,wm,dm,lease.target,target.activity,selected,()->deadline);
+        if(selected!=null){
+            ProfilePackages.Readback after=pm.readBound(lease.target,true,deadline);
+            need(target.target.same(after.target)&&target.activity.same(after.activity),"UNASSIGNED_RECOVERY_PM_BRACKET_CHANGED");
+        }
         if(!first)processes=ProfileRecoveryProcesses.captureBusiness(proc,android.os.Process.myPid(),lease.ownerUid,lease.generation,started,deadline);
         need(SystemClock.elapsedRealtime()<deadline,"EXPLICIT_RECOVERY_DEADLINE");
         JSONObject devices=new JSONObject();devices.put("0",physical.get(0));devices.put("1",physical.get(1));
@@ -147,7 +164,7 @@ public final class ExplicitReadOnlyRecoveryMain {
         need(seconds instanceof Long&&nanos instanceof Long&&(Long)nanos>=0&&(Long)nanos<1000000000L,"EXPLICIT_RECOVERY_STAT_UNKNOWN");
         return seconds+":"+nanos;
     }
-    private static void failure(AtomicBoolean emitted,String request,String code){try{emit(emitted,new JSONObject().put("schema",ExplicitReadOnlyContract.RECOVERY_SCHEMA)
+    private static void failure(AtomicBoolean emitted,String request,String code,String schema){try{emit(emitted,new JSONObject().put("schema",schema)
             .put("request_id",request==null?JSONObject.NULL:request).put("cleanup_known",false).put("error",code));}catch(Throwable ignored){}}
     private static void emit(AtomicBoolean emitted,JSONObject value){if(emitted.compareAndSet(false,true)){System.out.println(value);System.out.flush();}}
 

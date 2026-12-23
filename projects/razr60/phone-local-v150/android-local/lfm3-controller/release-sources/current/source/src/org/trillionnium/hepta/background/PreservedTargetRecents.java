@@ -19,6 +19,7 @@ final class PreservedTargetRecents {
     final long observedAt;
     private final Map<Integer,String> rows;
     private final boolean monotonic;
+    private final SelectedUnassignedRecents selected;
     private final Set<Integer> requiredAbsent;
     private final Observation observation;
     /** A current read binding is in-process only. Archived membership can seed
@@ -39,15 +40,21 @@ final class PreservedTargetRecents {
         }
     }
     private PreservedTargetRecents(PreservedTargetRecents original,Set<Integer> absent,Observation observation){
-        target=original.target;observedAt=original.observedAt;rows=original.rows;monotonic=true;
+        target=original.target;observedAt=original.observedAt;rows=original.rows;monotonic=true;selected=original.selected;
         need(absent!=null&&rows.keySet().containsAll(absent),"PRESERVED_RECENTS_ABSENT_SCOPE");
         requiredAbsent=Collections.unmodifiableSet(new java.util.TreeSet<Integer>(absent));this.observation=observation;
     }
     private PreservedTargetRecents(ProfileInstallation target,JSONArray records,Set<Integer> baseline,
             Set<Integer> owned,int display,long observedAt)throws Exception{
+        this(target,records,baseline,owned,display,observedAt,null);
+    }
+    private PreservedTargetRecents(ProfileInstallation target,JSONArray records,Set<Integer> baseline,
+            Set<Integer> owned,int display,long observedAt,SelectedUnassignedRecents selected)throws Exception{
         need(target!=null&&observedAt>=0,"PRESERVED_RECENTS_SCOPE");
-        Map<Integer,JSONObject> checked=PublicProfileRecentHistory.terminalDormantRecords(
-                records,target,baseline,owned,display);
+        this.selected=selected;
+        need(selected==null||selected.target.same(target),"UNASSIGNED_PRESERVED_TARGET_CHANGED");
+        Map<Integer,JSONObject> checked=selected==null?PublicProfileRecentHistory.terminalDormantRecords(
+                records,target,baseline,owned,display):SelectedUnassignedRecents.terminalRecords(records,target,baseline,owned,display);
         Map<Integer,String> copy=new LinkedHashMap<Integer,String>();
         for(Map.Entry<Integer,JSONObject> row:checked.entrySet())
             copy.put(row.getKey(),canonical(row.getValue()));
@@ -65,6 +72,14 @@ final class PreservedTargetRecents {
         return new PreservedTargetRecents(recorded(target,records,baseline,owned,display,observedAt),
                 Collections.<Integer>emptySet(),null);
     }
+    static PreservedTargetRecents retirementUnassigned(ProfileInstallation target,JSONArray records,Set<Integer> baseline,
+            Set<Integer> owned,int display,long observedAt,SelectedUnassignedRecents selected)throws Exception{
+        need(selected!=null,"UNASSIGNED_ORIGINAL_PM_BINDING_REQUIRED");
+        return new PreservedTargetRecents(new PreservedTargetRecents(target,records,baseline,owned,display,observedAt,selected),
+                Collections.<Integer>emptySet(),null);
+    }
+    boolean unassigned(){return selected!=null;}
+    Map<String,Object> selectedLaunchEvidence(){return selected==null?Collections.<String,Object>emptyMap():selected.evidence();}
     boolean monotonic(){return monotonic;}
     Set<Integer> absentIds(){
         return observation!=null&&observation.absent!=null?observation.absent:requiredAbsent;
@@ -89,6 +104,8 @@ final class PreservedTargetRecents {
     }
     void requireNoLive(ProfileTaskPolicy.Snapshot live){
         need(live!=null,"PRESERVED_RECENTS_LIVE_CENSUS_MISSING");requireNoAttached(live.allIds);
+        if(selected!=null)try{selected.requireCurrent(target,live);}
+        catch(Exception invalid){throw new IllegalArgumentException("UNASSIGNED_PRESERVED_CURRENT_PM_CHANGED",invalid);}
     }
     void requireNoAttached(Set<Integer> ids){
         need(ids!=null,"PRESERVED_RECENTS_ACTIVITY_CENSUS_MISSING");
@@ -121,6 +138,7 @@ final class PreservedTargetRecents {
         if(monotonic&&row!=null)need(!requiredAbsent.contains(row.task),"PRESERVED_RECENTS_REAPPEARED");
         need(row!=null&&rows.containsKey(row.task)&&!row.visible&&!row.hasTask
                 &&"[]".equals(row.activityRecords),"PRESERVED_RECENTS_UNBOUND_OR_ACTIVE");
+        if(selected!=null)SelectedUnassignedRecents.requireShape(row,target);
         JSONObject before=object(rows.get(row.task));
         JSONObject current=new JSONObject(currentRecordEvidence(row));
         long oldAge=number(before,"inactive_seconds"),
@@ -137,7 +155,7 @@ final class PreservedTargetRecents {
         long budget=(now-observedAt)/1000+2;
         for(Map.Entry<Integer,String> expected:rows.entrySet()){
             PublicOwnGroupPhysicalFence.RecentRecord row=census.records.get(expected.getKey());
-            if(monotonic&&row==null){
+            if(monotonic&&selected==null&&row==null){
                 need(!census.allIds.contains(expected.getKey())&&!observation.liveIds.contains(expected.getKey()),
                         "PRESERVED_RECENTS_MISSING_ID_STILL_PRESENT");
                 missing.add(expected.getKey());continue;
@@ -171,7 +189,7 @@ final class PreservedTargetRecents {
         List<Map<String,Object>> out=new ArrayList<Map<String,Object>>();
         for(int id:rows.keySet()){
             PublicOwnGroupPhysicalFence.RecentRecord row=census.records.get(id);
-            if(monotonic&&row==null){need(absentIds().contains(id),"PRESERVED_RECENTS_MISSING_UNPROVED");continue;}
+            if(monotonic&&selected==null&&row==null){need(absentIds().contains(id),"PRESERVED_RECENTS_MISSING_UNPROVED");continue;}
             requireRecord(row);
             out.add(currentRecordEvidence(row));
         }
@@ -179,7 +197,7 @@ final class PreservedTargetRecents {
     }
     Map<String,Object> evidence(PublicOwnGroupPhysicalFence.RecentCensus census,long now){
         requireCensus(census,now);Map<String,Object> out=new LinkedHashMap<String,Object>();
-        out.put("schema",monotonic?"hepta.preserved-target-dormant-history.v2":"hepta.preserved-target-dormant-history.v1");out.put("target_sha256",target.sha256);
+        out.put("schema",selected!=null?SelectedUnassignedRecents.PRESERVED:monotonic?"hepta.preserved-target-dormant-history.v2":"hepta.preserved-target-dormant-history.v1");out.put("target_sha256",target.sha256);
         out.put("target_user_id",target.profile.userId);out.put("target_full_uid",target.fullUid);
         out.put("baseline_elapsed_ms",observedAt);out.put("current_elapsed_ms",now);
         List<Map<String,Object>> old=new ArrayList<Map<String,Object>>();
@@ -188,8 +206,9 @@ final class PreservedTargetRecents {
             java.util.Iterator<String> keys=row.keys();while(keys.hasNext()){String key=keys.next();copy.put(key,value(row,key));}
             old.add(Collections.unmodifiableMap(copy));
         }
-        out.put("preserved_target_dormant_records",Collections.unmodifiableList(old));
-        out.put("current_preserved_target_dormant_records",currentEvidence(census));
+        out.put(selected==null?"preserved_target_dormant_records":"preserved_selected_unassigned_records",Collections.unmodifiableList(old));
+        out.put(selected==null?"current_preserved_target_dormant_records":"current_preserved_selected_unassigned_records",currentEvidence(census));
+        if(selected!=null)out.put("selected_unassigned_launch_activity",selected.evidence());
         if(monotonic){
             Map<String,Object> read=new LinkedHashMap<String,Object>();
             read.put("schema","hepta.preserved-target-current-observation.v1");
@@ -269,6 +288,7 @@ final class PreservedTargetRecents {
     static void requireMonotonic(PreservedTargetRecents before,PreservedTargetRecents after){
         need(before!=null&&after!=null&&before.monotonic&&after.monotonic&&before.target.same(after.target)
                 &&before.observedAt==after.observedAt&&before.rows.equals(after.rows)
+                &&before.selectedLaunchEvidence().equals(after.selectedLaunchEvidence())
                 &&after.absentIds().containsAll(before.absentIds()),"PRESERVED_RECENTS_REAPPEARED");
     }
     private static JSONObject object(String raw){

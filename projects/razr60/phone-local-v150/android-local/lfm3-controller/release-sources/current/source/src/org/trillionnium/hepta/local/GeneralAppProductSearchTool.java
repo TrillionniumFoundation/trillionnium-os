@@ -699,8 +699,7 @@ final class GeneralAppProductSearchTool {
         ProductSearchFields after=ProductSearchFields.inspect(rejected.graph.json(),rejected.graph.window.id,false);
         need(before.phase==ProductSearchWorkflow.Phase.HOME&&after.phase==before.phase
                 &&before.open.id.equals(child.step.node)&&before.open.path.equals(after.open.path)
-                &&before.open.id.equals(after.open.id)
-                &&(!before.sameHome(after)||(hintRebuilt&&intent==null)),
+                &&before.open.id.equals(after.open.id)&&(!before.sameHome(after)||hintRebuilt),
                 "TWO_COMPLETE_PINNED_HOME_GROUPS_REQUIRED");
         // The stale content is never dispatched. Original live identities of
         // the whole selected subtree and ordered ancestors must still exist.
@@ -710,9 +709,12 @@ final class GeneralAppProductSearchTool {
         for(GeneralAppObservation.Node n:rejected.graph.nodes.values())
             need(rejectedIdentities.put(n.path,n.handle)==null,"PRECLAIM_HOME_AMBIGUOUS_PATH");
         if(hintRebuilt){
-            if(intent!=null)requireHomeHintRebuildRows(source.graph.json(),rejected.graph.json(),source.graph.window.id,before.open.path);
+            boolean sameContent=before.sameHome(after);
+            if(sameContent)requireSameContentHomeHintRebuildRows(source.graph.json(),rejected.graph.json(),source.graph.window.id,before.open.path);
+            else if(intent!=null)requireHomeHintRebuildRows(source.graph.json(),rejected.graph.json(),source.graph.window.id,before.open.path);
             try{
-                if(intent==null)requireHomeHintPreclaimReobservation(source.graph.json(),rejected.graph.json(),
+                if(sameContent)requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);
+                else if(intent==null)requireHomeHintPreclaimReobservation(source.graph.json(),rejected.graph.json(),
                         source.graph.window.id,before.open.path,originalIdentities,rejectedIdentities);
                 else requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);
             }
@@ -870,92 +872,30 @@ final class GeneralAppProductSearchTool {
                 need(row.getValue().equals(current.get(path)),"PRECLAIM_HOME_LIVE_IDENTITY_CHANGED");
         }
     }
-    /** A visually unchanged search group can still contain newly allocated
-     * non-input hint nodes. Only the recorded background banner ViewPager may
-     * clip its existing leaf pages horizontally. This is discard eligibility,
-     * never a target lookup or input permit; every other row stays exact. */
-    static void requireUnchangedHomeHintRebuildRows(JSONArray original,JSONArray current,
-            int window,String targetPath)throws Exception{
-        ProductSearchFields before=ProductSearchFields.inspect(original,window,false);
-        ProductSearchFields after=ProductSearchFields.inspect(current,window,false);
-        need(before.phase==ProductSearchWorkflow.Phase.HOME&&before.sameHome(after)
-                &&before.open.path.equals(targetPath)&&after.open.path.equals(targetPath)
-                &&before.open.id.equals(after.open.id),"UNCHANGED_HINT_COMPLETE_HOME_GROUPS");
-        Map<String,JSONObject> old=homeRowsByPath(original),now=homeRowsByPath(current);
-        need(old.keySet().equals(now.keySet()),"UNCHANGED_HINT_COMPLETE_PATHS");
-        JSONObject found=null;
-        for(JSONObject row:old.values())if("com.xiaomi.shop:id/bannerViewPager".equals(row.getString("resource"))){
-            need(found==null,"UNCHANGED_HINT_BANNER_AMBIGUOUS");found=row;
-        }
-        need(found!=null,"UNCHANGED_HINT_BANNER_REQUIRED");
-        String bannerPath=found.getString("path"),holderPath=homeParentPath(bannerPath);
-        String listPath=homeParentPath(holderPath),pagerPath=homeParentPath(listPath);
-        JSONObject banner=homeFixedBannerAncestor(old,now,bannerPath,"com.xiaomi.shop:id/bannerViewPager",
-                "androidx.viewpager.widget.ViewPager",window);
-        JSONObject holder=homeFixedBannerAncestor(old,now,holderPath,"","android.widget.FrameLayout",window);
-        JSONObject list=homeFixedBannerAncestor(old,now,listPath,"com.xiaomi.shop:id/recyclerView",
-                "androidx.recyclerview.widget.RecyclerView",window);
-        JSONObject pager=homeFixedBannerAncestor(old,now,pagerPath,ProductSearchFields.PREFIX+"home_3_vp",
-                "androidx.viewpager.widget.ViewPager",window);
-        need(banner.getString("parent").equals(holder.getString("id"))
-                &&holder.getString("parent").equals(list.getString("id"))
-                &&list.getString("parent").equals(pager.getString("id"))
-                &&old.get(targetPath).getString("parent").equals(pager.getString("id"))
-                &&holder.getInt("children")==1&&!targetPath.startsWith(listPath+"/")
-                &&!listPath.startsWith(targetPath+"/"),"UNCHANGED_HINT_BANNER_SEPARATE_BRANCH");
-        int count=banner.getInt("children");
-        need(count>=2&&count<=16&&Boolean.TRUE.equals(banner.get("scrollable"))
-                &&Boolean.FALSE.equals(banner.get("clickable"))&&Boolean.FALSE.equals(banner.get("collection"))
-                &&banner.getString("text").isEmpty()&&banner.getString("description").isEmpty()
-                &&banner.getString("hint").isEmpty(),"UNCHANGED_HINT_BANNER_ROLE");
-        for(String flag:new String[]{"editable","password","showing_hint_text","heading","selected","checkable","checked","focused"})
-            need(Boolean.FALSE.equals(banner.get(flag)),"UNCHANGED_HINT_BANNER_STATE");
-        int[] viewport=homeBannerBox(banner),bounds=homeBannerBox(pager);long width=(long)viewport[2]-viewport[0];
-        need(width>0&&width<=8192&&viewport[3]>viewport[1]&&viewport[0]>=bounds[0]&&viewport[2]<=bounds[2]
-                &&viewport[1]>=bounds[1]&&viewport[3]<=bounds[3],"UNCHANGED_HINT_BANNER_VIEWPORT");
-        Set<String> pages=new HashSet<>();
-        for(int i=0;i<count;i++)pages.add(bannerPath+"/"+i);
-        need(old.keySet().containsAll(pages),"UNCHANGED_HINT_BANNER_COMPLETE_PAGES");
-        int changed=0;
-        for(String path:old.keySet()){
-            JSONObject a=old.get(path),b=now.get(path);
-            need(homeKeys(a).equals(homeKeys(b)),"UNCHANGED_HINT_NODE_FIELDS");
-            if(!pages.contains(path)){need(sameHomeLiteral(a,b),"UNCHANGED_HINT_OUTSIDE_BANNER_CHANGED");continue;}
-            need(a.getString("parent").equals(banner.getString("id"))&&a.getInt("children")==0
-                    &&"android.widget.FrameLayout".equals(a.getString("class"))&&a.getString("resource").isEmpty()
-                    &&a.getString("text").isEmpty()&&a.getString("description").isEmpty()&&a.getString("hint").isEmpty()
-                    &&a.getInt("window")==window&&Boolean.TRUE.equals(a.get("enabled"))
-                    &&Boolean.TRUE.equals(a.get("clickable")),"UNCHANGED_HINT_BANNER_LEAF_ROLE");
-            for(String flag:new String[]{"editable","password","scrollable","showing_hint_text","heading","collection",
-                    "selected","checkable","checked","focused"})
-                need(Boolean.FALSE.equals(a.get(flag)),"UNCHANGED_HINT_BANNER_LEAF_STATE");
-            for(String key:homeKeys(a))if(!key.equals("bounds")&&!key.equals("visible"))
-                need(sameHomeLiteral(a.get(key),b.get(key)),"UNCHANGED_HINT_BANNER_LITERAL_CHANGED");
-            if(!sameHomeLiteral(a,b))changed++;
-        }
-        need(changed>0,"UNCHANGED_HINT_BANNER_CHANGE_REQUIRED");
-        for(Map<String,JSONObject> frame:Arrays.asList(old,now)){
-            long priorLeft=Long.MIN_VALUE,priorRight=Long.MIN_VALUE;int visibleRight=viewport[0],visibleCount=0;
-            for(int i=0;i<count;i++){
-                JSONObject page=frame.get(bannerPath+"/"+i);int[] box=homeBannerBox(page);
-                need(page.get("visible") instanceof Boolean&&box[1]==viewport[1]&&box[3]==viewport[3]
-                        &&box[0]>=viewport[0]&&box[2]<=viewport[2]
-                        &&(long)box[0]<=viewport[2]+count*width&&(long)box[2]>=viewport[0]-count*width
-                        &&box[0]>=priorLeft&&box[2]>=priorRight
-                        &&page.getBoolean("visible")==(box[2]>box[0]),"UNCHANGED_HINT_HORIZONTAL_CLIP_ONLY");
-                if(page.getBoolean("visible")){
-                    need(box[0]==visibleRight,"UNCHANGED_HINT_VISIBLE_PAGES_OVERLAP_OR_GAP");
-                    visibleRight=box[2];visibleCount++;
-                }
-                priorLeft=box[0];priorRight=box[2];
-            }
-            need(visibleCount>0&&visibleRight==viewport[2],"UNCHANGED_HINT_COMPLETE_VISIBLE_VIEWPORT");
-        }
-    }
-
     /** Pure closed-domain checks for the two non-input rotating hint nodes.
      * They never return a target or dispatch permission. A later fresh capture,
      * original deadline and complete final input proof remain mandatory. */
+    /** Same-content hint recreation is a separate read-discard domain.
+     * It still requires a real typed identity failure and a replacement of a
+     * non-input hint handle at the caller. Literal equality grants no input. */
+    static void requireSameContentHomeHintRebuildRows(JSONArray original,JSONArray current,int window,String targetPath)throws Exception{
+        ProductSearchFields before=ProductSearchFields.inspect(original,window,false);
+        ProductSearchFields after=ProductSearchFields.inspect(current,window,false);
+        need(before.sameHome(after)&&before.open.path.equals(targetPath)&&after.open.path.equals(targetPath)
+                &&before.open.id.equals(after.open.id),"SAME_CONTENT_HINT_COMPLETE_HOME_GROUPS");
+        Map<String,JSONObject> old=homeRowsByPath(original),now=homeRowsByPath(current);
+        need(old.keySet().equals(now.keySet()),"HINT_REBUILD_COMPLETE_PATHS_CHANGED");
+        for(String path:old.keySet()){
+            JSONObject a=old.get(path),b=now.get(path);
+            need(homeKeys(a).equals(homeKeys(b)),"HINT_REBUILD_NODE_FIELDS_CHANGED");
+            boolean bannerClip=homeBannerHorizontalClip(old,now,path,targetPath);
+            for(String key:homeKeys(a)){
+                if(bannerClip&&(key.equals("bounds")||key.equals("visible")))continue;
+                need(sameHomeLiteral(a.get(key),b.get(key)),"SAME_CONTENT_HINT_UNRELATED_STATE_CHANGED");
+            }
+        }
+    }
+
     static void requireHomeHintRebuildRows(JSONArray original,JSONArray current,int window,String targetPath)throws Exception{
         ProductSearchFields before=ProductSearchFields.inspect(original,window,false);
         ProductSearchFields after=ProductSearchFields.inspect(current,window,false);
@@ -997,7 +937,7 @@ final class GeneralAppProductSearchTool {
                 &&"android.widget.ImageView".equals(a.getString("class"));
         boolean card="com.xiaomi.shop.plugin.homepage:id/banner_container".equals(a.getString("resource"))
                 &&"android.widget.FrameLayout".equals(a.getString("class"));
-        if(!image&&!card)return false;
+        if(!image&&!card)return homeViewPagerHorizontalClip(old,now,path,targetPath);
         String cardPath=image?homeParentPath(path):path,carouselPath=homeParentPath(cardPath);
         String holderPath=homeParentPath(carouselPath),listPath=homeParentPath(holderPath),pagerPath=homeParentPath(listPath);
         need(!cardPath.equals(targetPath)&&!cardPath.startsWith(targetPath+"/")
@@ -1055,6 +995,69 @@ final class GeneralAppProductSearchTool {
         }
         return true;
     }
+    /** Discard eligibility for the pinned top-banner ViewPager only. Its
+     * unlabelled leaf cards may be horizontally clipped, including Android's
+     * empty offscreen bounds. No banner is selected or given an input role. */
+    private static boolean homeViewPagerHorizontalClip(Map<String,JSONObject> old,Map<String,JSONObject> now,
+            String path,String targetPath)throws Exception{
+        JSONObject a=old.get(path),b=now.get(path);
+        if(sameHomeLiteral(a.get("bounds"),b.get("bounds"))
+                &&sameHomeLiteral(a.get("visible"),b.get("visible")))return false;
+        if(!"android.widget.FrameLayout".equals(a.getString("class"))||!a.getString("resource").isEmpty())return false;
+        String viewportPath=homeParentPath(path);JSONObject probe=old.get(viewportPath);
+        if(probe==null||!"com.xiaomi.shop:id/bannerViewPager".equals(probe.getString("resource")))return false;
+        need(!path.equals(targetPath)&&!path.startsWith(targetPath+"/")&&!targetPath.startsWith(path+"/"),
+                "HINT_REBUILD_VIEWPAGER_OUTSIDE_TARGET");
+        int window=old.get(targetPath).getInt("window");
+        JSONObject viewport=homeFixedBannerAncestor(old,now,viewportPath,"com.xiaomi.shop:id/bannerViewPager",
+                "androidx.viewpager.widget.ViewPager",window);
+        String holderPath=homeParentPath(viewportPath),listPath=homeParentPath(holderPath),pagerPath=homeParentPath(listPath);
+        JSONObject holder=homeFixedBannerAncestor(old,now,holderPath,"","android.widget.FrameLayout",window);
+        JSONObject list=homeFixedBannerAncestor(old,now,listPath,"com.xiaomi.shop:id/recyclerView",
+                "androidx.recyclerview.widget.RecyclerView",window);
+        JSONObject pager=homeFixedBannerAncestor(old,now,pagerPath,ProductSearchFields.PREFIX+"home_3_vp",
+                "androidx.viewpager.widget.ViewPager",window);
+        need(viewport.getString("parent").equals(holder.getString("id"))
+                &&holder.getString("parent").equals(list.getString("id"))
+                &&list.getString("parent").equals(pager.getString("id"))&&holder.getInt("children")==1
+                &&targetPath.startsWith(pagerPath+"/")
+                &&sameHomeLiteral(old.get(targetPath),now.get(targetPath)),"HINT_REBUILD_VIEWPAGER_PARENT_CHAIN");
+        int count=viewport.getInt("children");
+        need(count>1&&count<=16&&viewport.getBoolean("scrollable")&&!viewport.getBoolean("collection")
+                &&!viewport.getBoolean("clickable")&&!viewport.getBoolean("editable")&&!viewport.getBoolean("password"),
+                "HINT_REBUILD_VIEWPAGER_ROLE");
+        int[] box=homeBannerBox(viewport),outer=homeBannerBox(pager),holderBox=homeBannerBox(holder);
+        long width=(long)box[2]-box[0],overscan=width*count;
+        need(width>0&&width<=8192&&box[3]>box[1]&&box[0]>=outer[0]&&box[2]<=outer[2]
+                &&box[1]>=outer[1]&&box[3]<=outer[3]&&Arrays.equals(box,holderBox),
+                "HINT_REBUILD_VIEWPAGER_VIEWPORT");
+        for(int i=0;i<count;i++){
+            String childPath=viewportPath+"/"+i;JSONObject x=old.get(childPath),y=now.get(childPath);
+            need(x!=null&&y!=null&&x.getString("parent").equals(viewport.getString("id"))
+                    &&y.getString("parent").equals(viewport.getString("id")),"HINT_REBUILD_VIEWPAGER_COMPLETE_CARDS");
+            for(JSONObject row:Arrays.asList(x,y)){
+                need("android.widget.FrameLayout".equals(row.getString("class"))&&row.getInt("children")==0
+                        &&row.getInt("window")==window&&row.getBoolean("enabled")&&row.getBoolean("clickable"),
+                        "HINT_REBUILD_VIEWPAGER_CARD_ROLE");
+                for(String key:new String[]{"resource","text","description","hint"})
+                    need(row.getString(key).isEmpty(),"HINT_REBUILD_VIEWPAGER_UNLABELLED_CARD");
+                for(String key:new String[]{"showing_hint_text","editable","password","scrollable","heading",
+                        "collection","focused","selected","checkable","checked"})
+                    need(!row.getBoolean(key),"HINT_REBUILD_VIEWPAGER_CARD_STATE");
+                Set<Integer> actions=new TreeSet<>();JSONArray offered=row.getJSONArray("actions");
+                for(int n=0;n<offered.length();n++)need(actions.add(offered.getInt(n)),"HINT_REBUILD_VIEWPAGER_CARD_ACTIONS");
+                need(actions.equals(new TreeSet<>(Arrays.asList(1,4,8,16,64,16908342))),
+                        "HINT_REBUILD_VIEWPAGER_CARD_ACTIONS");
+                int[] card=homeBannerBox(row);
+                need(row.get("visible") instanceof Boolean&&card[1]==box[1]&&card[3]==box[3]
+                        &&card[0]>=box[0]&&(long)card[0]<=box[2]+overscan
+                        &&card[2]<=box[2]&&(long)card[2]>=box[0]-overscan
+                        &&row.getBoolean("visible")==(card[2]>card[0]),"HINT_REBUILD_VIEWPAGER_HORIZONTAL_CLIP");
+            }
+        }
+        return true;
+    }
+
     private static JSONObject homeFixedBannerAncestor(Map<String,JSONObject> old,Map<String,JSONObject> now,
             String path,String resource,String clazz,int window)throws Exception{
         JSONObject a=old.get(path),b=now.get(path);
@@ -1109,10 +1112,7 @@ final class GeneralAppProductSearchTool {
      */
     static void requireHomeHintPreclaimReobservation(JSONArray originalRows,JSONArray currentRows,
             int window,String targetPath,Map<String,Object> original,Map<String,Object> current)throws Exception{
-        ProductSearchFields before=ProductSearchFields.inspect(originalRows,window,false);
-        ProductSearchFields after=ProductSearchFields.inspect(currentRows,window,false);
-        if(before.sameHome(after))requireUnchangedHomeHintRebuildRows(originalRows,currentRows,window,targetPath);
-        else requireHomeHintRebuildRows(originalRows,currentRows,window,targetPath);
+        requireHomeHintRebuildRows(originalRows,currentRows,window,targetPath);
         Set<String> paths=homeRowsByPath(originalRows).keySet();
         need(original!=null&&current!=null&&!original.isEmpty()&&original.size()<=512
                 &&paths.equals(original.keySet())&&paths.equals(current.keySet())

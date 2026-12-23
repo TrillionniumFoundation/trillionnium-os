@@ -1880,7 +1880,8 @@ final class BackgroundSession {
             int discarded=strictInt(read,"discarded_sample_count");
             if(discarded<0||(discarded==0&&!read.isNull("last_discarded_reason"))
                     ||(discarded>0&&!("same_owned_empty_taskinfo".equals(read.get("last_discarded_reason"))
-                        ||"global_leaf_precedes_empty_children".equals(read.get("last_discarded_reason")))))
+                        ||"global_leaf_precedes_empty_children".equals(read.get("last_discarded_reason"))
+                        ||"same_owned_post_remove_cleared_presentation".equals(read.get("last_discarded_reason")))))
                 throw new IOException("profile returned-leaf discarded-read diagnostic differs");
             // This diagnostic cannot establish cleanup. Its surrounding authenticated
             // reply must still pass all original scope, identity, history and absence
@@ -2038,20 +2039,25 @@ final class BackgroundSession {
     private static void checkedPublicProfileHistory(JSONObject response,JSONObject proof,PublicOwnGroupPolicy.Scope scope,
             ProfileInstallation target,String generation,int display,Set<Integer> ownedIds,boolean releasedUndispatched)throws Exception{
         JSONObject history=proof.getJSONObject("public_foreign_recent_history");
+        boolean unassigned=org.trillionnium.hepta.background.SelectedUnassignedRecents.CUSTODY.equals(history.getString("schema"));
         boolean preserved="hepta.public-profile-history-custody.v3".equals(history.getString("schema"));
-        boolean concurrent=preserved||"hepta.public-profile-history-custody.v2".equals(history.getString("schema"));
+        boolean concurrent=unassigned||preserved||"hepta.public-profile-history-custody.v2".equals(history.getString("schema"));
         // The unlaunched producer retains the original scope label while emitting
         // v2 history. This compatibility is reachable only after its entire
         // RELEASED/NOT_STARTED receipt passed the strict shared validator above.
         String expectedScope="hepta.contacts-readonly-cleanup.v1".equals(proof.getString("schema"))?"declared_contacts_readonly_members_only_with_foreign_history_preserved"
+                :unassigned?"owned_target_only_with_preserved_selected_unassigned_history"
                 :releasedUndispatched?"owned_target_only_with_foreign_history_preserved"
                 :preserved?"owned_target_only_with_preserved_target_dormant_history"
                 :concurrent?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved";
         JSONObject historyFields=history;
-        if(preserved){
+        if(preserved||unassigned){
             historyFields=new JSONObject(history.toString());
-            for(String key:new String[]{"target_full_uid","target_user_id","preserved_target_dormant_records",
-                    "current_preserved_target_dormant_records","target_recents_absent","serialized_history_grants_admission"}){
+            String[] extra=unassigned?new String[]{"target_full_uid","target_user_id","preserved_selected_unassigned_records",
+                    "current_preserved_selected_unassigned_records","selected_unassigned_launch_activity","target_recents_absent","serialized_history_grants_admission"}
+                    :new String[]{"target_full_uid","target_user_id","preserved_target_dormant_records",
+                    "current_preserved_target_dormant_records","target_recents_absent","serialized_history_grants_admission"};
+            for(String key:extra){
                 if(!history.has(key))throw new IOException("public profile dormant history field missing");
                 historyFields.remove(key);
             }
@@ -2099,7 +2105,9 @@ final class BackgroundSession {
         Set<Integer> retained=checkedProfileTaskIds(history.getJSONArray("owned_task_ids"));
         if(!retained.equals(ownedIds)||!Collections.disjoint(baseline,retained))
             throw new IOException("public profile history task binding differs");
-        if(preserved)org.trillionnium.hepta.background.PublicProfileRecentHistory.requirePreservedTargetHistory(
+        if(unassigned)org.trillionnium.hepta.background.SelectedUnassignedRecents.requireCustody(
+                history,target,baseline,retained,display,before,after);
+        else if(preserved)org.trillionnium.hepta.background.PublicProfileRecentHistory.requirePreservedTargetHistory(
                 history,target,baseline,retained,display,before,after);
     }
     private static Set<Integer> checkedProfileTaskIds(JSONArray values)throws Exception{
