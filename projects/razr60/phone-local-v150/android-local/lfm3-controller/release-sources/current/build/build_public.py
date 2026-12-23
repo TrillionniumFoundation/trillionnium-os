@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the public535 Java/DEX and unsigned diagnostic APK using explicit pinned inputs."""
+"""Build the public538 Java/DEX and unsigned diagnostic APK using explicit pinned inputs."""
 import argparse
 import importlib.util
 import hashlib
@@ -65,7 +65,7 @@ def build(args):
     scope = verify(root)
     manifest = load(root / "PUBLIC-SOURCE-MANIFEST.json")
     lock = load(root / "EXTERNAL-INPUTS.json")
-    need(lock["schema"] == "hepta.public535.external-inputs.v1" and lock["version_code"] == 535, "external manifest version")
+    need(lock["schema"] == "hepta.public538.external-inputs.v1" and lock["version_code"] == 538, "external manifest version")
     config = load(args.config)
     need(set(config) == {"tools", "compiler_dependencies"} and set(config["tools"]) == set(lock["tools"]) == TOOLS, "closed tool set")
     need(set(config["compiler_dependencies"]) == set(lock["compiler_dependencies"]) == set(ORDER)
@@ -80,7 +80,13 @@ def build(args):
              and not name.startswith(("META-INF/", "res/", "assets/litert021-qualification/"))
              and not {"sessions", "fixtures", "provenance", "screenshots"}.intersection(Path(name).parts), "runtime cannot replace production or import private fixtures")
         checked(args.runtime_root / name, row)
-    need(sum(n.startswith("lib/") and n.endswith(".so") for n in runtime) == 56, "complete native cohort")
+    native = {n: p for n, p in runtime.items() if n.endswith(".so")}
+    retained, added = lock["retained_native_members"], lock["added_native_members"]
+    need(native == lock["native_members"] and len(native) == 71
+         and sum(n.startswith("lib/") for n in native) == 67
+         and sum(n.startswith("assets/") for n in native) == 4, "exact71 native cohort")
+    need(len(retained) == 60 and len(added) == 11 and not set(retained).intersection(added)
+         and dict(retained, **added) == native, "exact retained60 plus approved11 native members")
     expected_classes = load(root / "EXPECTED-APPLICATION-CLASSES.json")
     need(expected_classes and all(n.endswith(".class") for n in expected_classes), "class-only expected inventory")
     expected_public = pin(root / "PUBLIC-SOURCE-MANIFEST.json")
@@ -92,7 +98,7 @@ def build(args):
     need(not out.exists() and root not in out.parents and out not in root.parents, "fresh output outside source required")
     out.mkdir(parents=True, mode=0o700)
     (out / "tmp").mkdir()
-    report = {"schema": "hepta.public535.build.v1", "passed": False, "signed": False, "installed": False,
+    report = {"schema": "hepta.public538.build.v1", "passed": False, "signed": False, "installed": False,
               "model_executions": 0, "phone_operations": 0, "source_scope": scope, "steps": [],
               "private_qualification_assets_included": False, "owner_apk_reproduced": False}
     env = dict(os.environ)
@@ -122,7 +128,7 @@ def build(args):
         with zipfile.ZipFile(jar, "x") as z:
             for path in sorted(classes.rglob("*.class")):
                 put(z, path.relative_to(classes).as_posix(), path.read_bytes())
-        need(zmap(jar) == expected_classes, "actual535 production class members differ")
+        need(zmap(jar) == expected_classes, "actual538 production class members differ")
         dump(out / "APPLICATION-CLASSES.json", zmap(jar))
         dex = out / "dex"
         dex.mkdir()
@@ -131,18 +137,18 @@ def build(args):
             if name not in ("android.jar", "json-20240303.jar"):
                 argv += ["--classpath", deps[name]]
         run("d8", argv + [jar])
-        need(sorted(p.name for p in dex.iterdir()) == ["classes.dex"] and pin(dex / "classes.dex") == lock["expected_application_dex"], "actual535 application DEX differs")
+        need(sorted(p.name for p in dex.iterdir()) == ["classes.dex"] and pin(dex / "classes.dex") == lock["expected_application_dex"], "actual538 application DEX differs")
         run("aapt-compile", [tools["aapt2"], "compile", "--dir", source / "res", "-o", out / "resources.zip"])
         run("aapt-link", [tools["aapt2"], "link", "-I", deps["android.jar"], "--manifest", source / "AndroidManifest.xml", "-o", out / "resources.apk", "--debug-mode", out / "resources.zip"])
         resources = zmap(out / "resources.apk")
-        need(resources == lock["expected_resources"], "actual535 manifest/resource bytes differ")
+        need(resources == lock["expected_resources"], "actual538 manifest/resource bytes differ")
         identity_inputs = {n: row["sha256"] for n, row in manifest["files"].items()}
         for n, row in runtime.items():
             if n.startswith("assets/"):
                 need(n not in identity_inputs or identity_inputs[n] == row["sha256"], "source/runtime identity collision")
                 identity_inputs[n] = row["sha256"]
         source_inputs = [{"path": n, "sha256": digest} for n, digest in identity_inputs.items()]
-        identity = {"schema": "hepta.actual-build-inputs.v1", "version_code": 535,
+        identity = {"schema": "hepta.actual-build-inputs.v1", "version_code": 538,
             "source_inputs": sorted(source_inputs, key=lambda row: row["path"]),
             "build_configuration": {"variant": "diagnostic", "debuggable": True,
                 "manifest_source_sha256": manifest["files"]["AndroidManifest.xml"]["sha256"], "aapt2_link_flags": ["--debug-mode"]}}
@@ -156,7 +162,7 @@ def build(args):
                 put(z, name, checked(args.runtime_root / name, runtime[name]).read_bytes())
             put(z, "classes.dex", (dex / "classes.dex").read_bytes())
             put(z, "assets/hepta-build-identity.json", identity_raw)
-        apk = out / "hepta-local-0.535.0-local-bg-litert-public-unsigned.apk"
+        apk = out / "hepta-local-0.538.0-local-bg-litert-public-unsigned.apk"
         run("zipalign", [tools["zipalign"], "-p", "4", unaligned, apk])
         run("alignment", [tools["zipalign"], "-c", "-p", "4", apk])
         with zipfile.ZipFile(apk) as packed, apk.open("rb") as stream:
@@ -172,14 +178,15 @@ def build(args):
         need(set(actual) == set(resources) | set(runtime) | {"classes.dex", "assets/hepta-build-identity.json"}, "unsigned public payload membership")
         need(all(actual[n] == row for n, row in runtime.items()) and all(actual[n] == row for n, row in resources.items()), "runtime/resource payload differs")
         badging = run("badging", [tools["aapt2"], "dump", "badging", apk]).decode()
-        need(re.findall(r"(?m)^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging) == [("org.trillionnium.hepta.local", "535", "0.535.0-local-bg-litert")], "APK version")
+        need(re.findall(r"(?m)^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging) == [("org.trillionnium.hepta.local", "538", "0.538.0-local-bg-litert")], "APK version")
         permissions = run("permissions", [tools["aapt2"], "dump", "permissions", apk])
         need(b"android.permission.INTERNET" not in permissions, "unexpected INTERNET permission")
         need(verify(root) == scope and pin(root / "PUBLIC-SOURCE-MANIFEST.json") == expected_public, "source changed during build")
         need(all(pin(Path(path)) == row for path, row in input_refs.items()), "external input changed during build")
         report.update(passed=True, production_classes_equal=True, application_dex_equal=True,
                       compiled_app=pin(jar), unsigned_apk=pin(apk), public_identity_sha256=hashlib.sha256(identity_raw).hexdigest(),
-                      native_member_count=56, dependency_dex_equal=True)
+                      native_member_count=71, native_lib_member_count=67, native_asset_member_count=4,
+                      retained_native_member_count=60, added_native_member_count=11, dependency_dex_equal=True)
     except Exception as exc:
         report["error"] = type(exc).__name__ + ": " + str(exc)
     dump(out / "RESULT.json", report)

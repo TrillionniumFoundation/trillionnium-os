@@ -165,7 +165,7 @@ final class GeneralAppPageReadResult {
         Offer(Progress progress,GeneralAppObservation source)throws Exception{
             this.source=source;snapshot=progress.snapshot(source);
             choices=choices(source.id,source.graph.window.id,source.graph.json());
-            grammar=grammar(source.id,progress.target.packageName,progress.run.gate.frame());
+            grammar=grammar(source.id,progress.target.packageName,progress.run.gate.frame()).forSingleAxChoices(choices);
         }
         JSONObject evidence()throws Exception{
             JSONArray fields=new JSONArray();for(Choice choice:choices.values())fields.put(choice.evidence());

@@ -53,12 +53,38 @@ final class GeneralAppCalendarDateTool {
                         .put("query_submitted",false).put("flight_search_completed",false).put("business_goal_verified",false)
                         .put("error",failure==null?"UNKNOWN_TERMINAL":HeptaAccessibilityService.message(failure))
                         .put("input_attempts",run.actions-grant.initialActions).put("automatic_retry",false).put("model_observed_image",false);
-                if(failure instanceof UnclaimedDatePixelsChanged)
-                    terminal.put("terminal_pixel_rejection",((UnclaimedDatePixelsChanged)failure).evidence());
+                if(failure!=null)try{
+                    JSONObject rejected=terminalDatePixelEvidence(grant,failure);
+                    if(rejected!=null){
+                        terminal.put("unclaimed_date_pixel_failure",rejected);
+                        terminal.put("terminal_pixel_rejection",rejected.getJSONObject("rejection"));
+                    }
+                }catch(Exception diagnosticFailure){
+                    failure.addSuppressed(diagnosticFailure);
+                    terminal.put("unclaimed_date_pixel_diagnostic_error",HeptaAccessibilityService.message(diagnosticFailure));
+                }
                 write(grant,"terminal",terminal);
             } catch(Exception auditFailure){if(failure!=null)failure.addSuppressed(auditFailure);else throw auditFailure;}
             finally {grant.retire();}
         }
+    }
+    /** Preserve an already saved sealed rejection for diagnosis only. This
+     * never renews a budget, creates a capture/claim or changes the failed result. */
+    static JSONObject terminalDatePixelEvidence(GeneralAppCalendarReadGrant grant,Exception failure)throws Exception {
+        UnclaimedDatePixelsChanged rejected=failure instanceof UnclaimedDatePixelsChanged
+                ?(UnclaimedDatePixelsChanged)failure:null;
+        for(Throwable other:failure.getSuppressed())if(other instanceof UnclaimedDatePixelsChanged){
+            need(rejected==null,"ONE_TERMINAL_DATE_PIXEL_WITNESS");rejected=(UnclaimedDatePixelsChanged)other;
+        }
+        if(rejected==null)return null;
+        Child child=rejected.child;JSONObject current=grant.evidence();
+        need(child.grant==grant&&child.point&&child.finished&&child.datePixelsStale==rejected
+                &&current.isNull("date_attempt_id")&&!current.isNull("open_attempt_id")
+                &&grant.run.actions==grant.initialActions+1,"TERMINAL_DATE_PIXELS_NO_INPUT");
+        return new JSONObject().put("schema","hepta.general-calendar-terminal-pixel-rejection.v1")
+                .put("rejection",rejected.evidence()).put("diagnostic_only",true)
+                .put("new_capture_created",false).put("additional_reobserve_granted",false)
+                .put("business_goal_verified",false).put("serialized_record_grants_authority",false);
     }
     /** A second complete local date reading is allowed only by the sealed
      * pre-claim pixel witness. The replacement call is outside the catch. */
@@ -71,7 +97,8 @@ final class GeneralAppCalendarDateTool {
     static GeneralAppCalendarGeometry.Reading onceMoreAfterPixels(DateSelectionRead read)throws Exception {
         try{return read.read(null);}
         catch(UnclaimedDatePixelsChanged changed){
-            read.reobserve(changed);
+            try{read.reobserve(changed);}
+            catch(Exception refused){refused.addSuppressed(changed);throw refused;}
             return read.read(changed);
         }
     }
@@ -128,11 +155,14 @@ final class GeneralAppCalendarDateTool {
             grant.requireOwnerThread();calendar.requireCalendarCurrent(grant,deadline,true);
             GeneralAppCalendarGeometry.Reading reading;
             try {
-                reading=GeneralAppCalendarGeometry.inspect(calendar.evidence.getJSONArray("nodes"),calendar.graph.window.id,
+                reading=inspectReadyDateOnly(calendar.evidence.getJSONArray("nodes"),calendar.graph.window.id,
                         full.frame.width,full.frame.height,grant.date,semantics.evidence.getJSONArray("boxes"));
+            } catch(GeneralAppCalendarGeometry.PriceUpdateToastPresent rejected){
+                if(changed!=null||blocked!=null)throw rejected;
+                throw new UnclaimedCalendarOcclusion(grant,calendar,full,semantics,null,rejected);
             } catch(GeneralAppCalendarGeometry.OccludedTargetRow rejected){
                 if(changed!=null||blocked!=null)throw rejected;
-                throw new UnclaimedCalendarOcclusion(grant,calendar,full,semantics,rejected);
+                throw new UnclaimedCalendarOcclusion(grant,calendar,full,semantics,rejected,null);
             }
             JSONObject occlusion=blocked==null?null:blocked.complete(calendar,full,semantics,reading);
             if(occlusion!=null)write(grant,"occlusion-replan",occlusion);
@@ -150,6 +180,18 @@ final class GeneralAppCalendarDateTool {
             dispatch(select,selected,grant.firstStep+1);
             return reading;
         }
+    }
+    /** Data-only pre-Child readiness, followed by every original date/price gate. */
+    static GeneralAppCalendarGeometry.Reading inspectReadyDate(JSONArray nodes,int window,int width,int height,
+            java.time.LocalDate date,JSONArray boxes)throws Exception {
+        GeneralAppCalendarGeometry.requireNoPriceUpdateToast(nodes,window,width,height,date,boxes);
+        return GeneralAppCalendarGeometry.inspect(nodes,window,width,height,date,boxes);
+    }
+    /** Same original readiness/budget, with an explicit date-only data contract. */
+    static GeneralAppCalendarGeometry.Reading inspectReadyDateOnly(JSONArray nodes,int window,int width,int height,
+            java.time.LocalDate date,JSONArray boxes)throws Exception {
+        GeneralAppCalendarGeometry.requireNoPriceUpdateToast(nodes,window,width,height,date,boxes);
+        return GeneralAppCalendarGeometry.inspectDateOnly(nodes,window,width,height,date,boxes);
     }
     /** Budget data only. This object cannot construct a Child, ticket or claim. */
     static final class DateReadBudget {
@@ -188,14 +230,18 @@ final class GeneralAppCalendarDateTool {
         final GeneralAppVisualCapture source;
         final GeneralAppVisualSemantics semantics;
         final GeneralAppCalendarGeometry.OccludedTargetRow refusal;
+        final GeneralAppCalendarGeometry.PriceUpdateToastPresent toast;
         final long failedAt,overall;
         private boolean claimed,completed;
         long waitStarted=-1,waitFinished=-1;
         private UnclaimedCalendarOcclusion(GeneralAppCalendarReadGrant grant,GeneralAppObservation view,
                 GeneralAppVisualCapture source,GeneralAppVisualSemantics semantics,
-                GeneralAppCalendarGeometry.OccludedTargetRow refusal)throws Exception {
-            super("GENERAL_CALENDAR_PRICE_UPDATE_OCCLUDED_BEFORE_CHILD");
-            this.grant=grant;this.view=view;this.source=source;this.semantics=semantics;this.refusal=refusal;
+                GeneralAppCalendarGeometry.OccludedTargetRow refusal,
+                GeneralAppCalendarGeometry.PriceUpdateToastPresent toast)throws Exception {
+            super(toast==null?"GENERAL_CALENDAR_PRICE_UPDATE_OCCLUDED_BEFORE_CHILD"
+                    :"GENERAL_CALENDAR_PRICE_UPDATE_PRESENT_BEFORE_CHILD");
+            need((refusal==null)!=(toast==null),"ONE_TYPED_PRECHILD_PRICE_UPDATE_REFUSAL");
+            this.grant=grant;this.view=view;this.source=source;this.semantics=semantics;this.refusal=refusal;this.toast=toast;
             grant.requireUnclaimedDateRead();grant.requireCalendar(view);
             need(source==view.calendarImage(grant)&&semantics.source==source
                     &&view.id.equals(source.frame.observationId),"OCCLUSION_ORIGINAL_IMAGE_OCR");
@@ -220,7 +266,8 @@ final class GeneralAppCalendarDateTool {
                     &&!source.frame.imageSha256.equals(full.frame.imageSha256),"NEW_UNMASKED_OCCLUSION_IMAGE");
         }
         JSONObject evidence()throws Exception {
-            return new JSONObject().put("schema","hepta.general-calendar-prechild-occlusion-reobserve.v1")
+            return new JSONObject().put("schema",toast==null?"hepta.general-calendar-prechild-occlusion-reobserve.v1"
+                    :"hepta.general-calendar-prechild-toast-reobserve.v1")
                     .put("phase","rejected_before_child").put("grant_id",grant.id).put("task_id",grant.taskId)
                     .put("generation",grant.generation).put("owner_sha256",grant.ownerSha).put("target_sha256",grant.targetSha)
                     .put("parent_model_run_id",grant.modelRun).put("source_observation_id",view.id)
@@ -228,7 +275,7 @@ final class GeneralAppCalendarDateTool {
                     .put("source_image_sha256",source.frame.imageSha256).put("source_pixels_sha256",source.pixelsSha256)
                     .put("source_ocr_boxes_sha256",hash(semantics.evidence.getJSONArray("boxes").toString()))
                     .put("source_ocr_raw_name","calendar-tool-"+grant.id+"-ocr-raw.json")
-                    .put("source_reading_refusal",refusal.evidence()).put("failed_elapsed_ms",failedAt)
+                    .put("source_reading_refusal",toast==null?refusal.evidence():toast.evidence()).put("failed_elapsed_ms",failedAt)
                     .put("original_planning_started_elapsed_ms",view.started).put("original_overall_deadline_elapsed_ms",overall)
                     .put("original_action_attempts",grant.initialActions).put("action_attempts_at_rejection",grant.run.actions)
                     .put("open_attempt_id",grant.evidence().get("open_attempt_id")).put("date_attempt_id",JSONObject.NULL)
@@ -431,7 +478,7 @@ final class GeneralAppCalendarDateTool {
                         &&source==view.calendarImage(grant)&&view.id.equals(source.frame.observationId)
                         &&grant.date.equals(reading.date),"POINT_SOURCE_BINDING");
                 grant.requireCalendar(view);source.requireStoredImage();
-                GeneralAppCalendarGeometry.Reading actual=GeneralAppCalendarGeometry.inspect(view.evidence.getJSONArray("nodes"),
+                GeneralAppCalendarGeometry.Reading actual=GeneralAppCalendarGeometry.inspectDateOnly(view.evidence.getJSONArray("nodes"),
                         view.graph.window.id,source.frame.width,source.frame.height,grant.date,boxes(semantics));
                 need(actual.sha256.equals(reading.sha256),"ORIGINAL_FULL_OCR_READING_BINDING");
                 boxesSha=hash(boxes(semantics).toString());originalOpenForm=null;

@@ -100,6 +100,7 @@ final class GeneralAppProductSearchTool {
         final ProductSearchWorkflow workflow;
         final File planFile,terminalFile;
         private boolean entered;private volatile boolean retired;
+        private JSONObject homeIdentityRefusal;
         private Grant(GeneralAppSession.Run run,OriginalProposal proposal,
                 GeneralAppObservation original)throws Exception {
             need(run!=null&&proposal!=null&&proposal.run==run&&original!=null
@@ -260,6 +261,7 @@ final class GeneralAppProductSearchTool {
             // Stop/failure must remain recordable after action authority retires.
             // This is the original private resource directory, not a new session.
             need(value!=null&&grant.workflow.id.equals(value.optString("workflow_id")),"TERMINAL_IDENTITY");
+            attachHomeIdentityRefusal(value,grant.homeIdentityRefusal);
             MobiMindPrivateFiles.writeNew(grant.terminalFile,value.toString().getBytes(StandardCharsets.UTF_8));
         }
         private RuntimeFrame frame(ProductSearchWorkflow.Frame source){
@@ -701,7 +703,12 @@ final class GeneralAppProductSearchTool {
             need(rejectedIdentities.put(n.path,n.handle)==null,"PRECLAIM_HOME_AMBIGUOUS_PATH");
         if(hintRebuilt){
             requireHomeHintRebuildRows(source.graph.json(),rejected.graph.json(),source.graph.window.id,before.open.path);
-            requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);
+            try{requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);}
+            catch(IllegalStateException refusal){
+                recordHomeIdentityRefusal(grant,child,source,rejected,originalIdentities,rejectedIdentities,
+                        before.open.path,began,deadline,refusal);
+                throw refusal;
+            }
         }else requireHomeReobservationIdentities(originalIdentities,rejectedIdentities,before.open.path);
         long now=SystemClock.elapsedRealtime();
         ProductSearchWorkflow.UnclaimedHomePreparationChanged witness=intent!=null
@@ -718,6 +725,129 @@ final class GeneralAppProductSearchTool {
                 witness.evidence().toString().getBytes(StandardCharsets.UTF_8));
         if(intent!=null)intent.used=true;
         return witness;
+    }
+
+    /** Keep two copies in the existing General terminal comfortably below
+     * its unchanged 262144-byte reader cap. No input outcome is changed. */
+    static void attachHomeIdentityRefusal(JSONObject terminal,JSONObject diagnostic)throws Exception{
+        if(diagnostic==null)return;
+        int originalBytes=terminal.toString().getBytes(StandardCharsets.UTF_8).length;
+        int diagnosticBytes=diagnostic.toString().getBytes(StandardCharsets.UTF_8).length;
+        JSONObject selected=diagnostic;
+        if(diagnosticBytes>49152||originalBytes+diagnosticBytes+32>65536)
+            selected=new JSONObject().put("schema","hepta.product-home-live-identity-refusal.v1")
+                    .put("refusal_code","PRODUCT_SEARCH_TOOL_HINT_REBUILD_NON_HINT_IDENTITY_CHANGED")
+                    .put("complete",false).put("diagnostic_error_class","RecordBudgetExceeded")
+                    .put("grants_action_authority",false).put("input_or_model_replayed",false)
+                    .put("original_deadlines_extended",false).put("business_success_claimed",false)
+                    .put("node_identity_material_exported",false);
+        if(originalBytes+selected.toString().getBytes(StandardCharsets.UTF_8).length+32<=65536)
+            terminal.put("home_identity_refusal",selected);
+    }
+
+    /** Invoked only after the unchanged identity guard has already rejected.
+     * Reads retained in-memory objects only; no refresh, capture, input, claim,
+     * reobservation witness or deadline extension can be obtained here. */
+    private static void recordHomeIdentityRefusal(Grant grant,Child child,
+            GeneralAppObservation source,GeneralAppObservation rejected,
+            Map<String,Object> original,Map<String,Object> current,String targetPath,
+            long began,long deadline,IllegalStateException refusal){
+        if(!"PRODUCT_SEARCH_TOOL_HINT_REBUILD_NON_HINT_IDENTITY_CHANGED".equals(refusal.getMessage()))return;
+        try{
+            JSONObject value=homeIdentityRefusalDiagnostic(original,current,source.graph.json(),rejected.graph.json(),
+                    targetPath,source.graph.closed,rejected.graph.closed,
+                    source.graph.window.root!=null,rejected.graph.window.root!=null,
+                    source.graph.window.info!=null,rejected.graph.window.info!=null,
+                    began,deadline,SystemClock.elapsedRealtime());
+            value.put("binding",grant.binding.evidence()).put("child",child.step.evidence())
+                    .put("source_observation_id",source.id).put("current_observation_id",rejected.id)
+                    .put("source_graph_sha256",source.graph.sha256).put("current_graph_sha256",rejected.graph.sha256)
+                    .put("window_set_sha256",source.graph.window.set.sha256)
+                    .put("window_id",source.graph.window.id).put("task_id_android",source.graph.window.task)
+                    .put("source_started_elapsed_ms",source.started).put("source_finished_elapsed_ms",source.completed)
+                    .put("current_started_elapsed_ms",rejected.started).put("current_finished_elapsed_ms",rejected.completed)
+                    .put("action_claims_observed",grant.run.actions)
+                    .put("consumed_attempts_observed",grant.run.consumedAttempts.size());
+            need(value.toString().getBytes(StandardCharsets.UTF_8).length<=49152,"IDENTITY_REFUSAL_DIAGNOSTIC_BOUND");
+            grant.homeIdentityRefusal=value;
+        }catch(Exception diagnosticFailure){
+            // Recording availability cannot replace the original rejection.
+            try{grant.homeIdentityRefusal=new JSONObject()
+                    .put("schema","hepta.product-home-live-identity-refusal.v1")
+                    .put("refusal_code","PRODUCT_SEARCH_TOOL_HINT_REBUILD_NON_HINT_IDENTITY_CHANGED")
+                    .put("complete",false).put("diagnostic_error_class",diagnosticFailure.getClass().getSimpleName())
+                    .put("grants_action_authority",false).put("input_or_model_replayed",false)
+                    .put("original_deadlines_extended",false).put("business_success_claimed",false)
+                    .put("node_identity_material_exported",false);
+            }catch(Exception ignored){/* the original refusal still propagates unchanged */}
+        }
+    }
+
+    /** Pure serializer for complete failed comparisons. Handles never leave
+     * this method: only equals() results, graph custody flags and UI roles do.
+     * HOST carriers can exercise serialization, not Android handle authority. */
+    static JSONObject homeIdentityRefusalDiagnostic(Map<String,Object> original,Map<String,Object> current,
+            JSONArray sourceRows,JSONArray currentRows,String targetPath,
+            boolean sourceClosed,boolean currentClosed,boolean sourceRootHeld,boolean currentRootHeld,
+            boolean sourceWindowHeld,boolean currentWindowHeld,long began,long deadline,long observed)throws Exception{
+        need(original!=null&&current!=null&&targetPath!=null&&!original.isEmpty()&&original.size()<=512
+                &&original.keySet().equals(current.keySet())&&original.containsKey(targetPath)
+                &&began>=0&&deadline>began&&observed>=began,"IDENTITY_REFUSAL_DIAGNOSTIC_INPUT");
+        Map<String,JSONObject> old=homeRowsByPath(sourceRows),now=homeRowsByPath(currentRows);
+        need(old.keySet().equals(original.keySet())&&now.keySet().equals(current.keySet()),
+                "IDENTITY_REFUSAL_DIAGNOSTIC_PATHS");
+        JSONArray changed=new JSONArray();int nonHint=0;
+        for(String path:original.keySet()){
+            Object a=original.get(path),b=current.get(path);
+            need(path!=null&&path.length()<=4096&&path.matches("0(?:/(?:0|[1-9][0-9]{0,2}))*")
+                    &&a!=null&&b!=null,"IDENTITY_REFUSAL_DIAGNOSTIC_ROW");
+            if(!a.equals(b)){
+                String relation=homeIdentityPathRole(path,targetPath);
+                if(!relation.equals("hint")&&!relation.equals("term"))nonHint++;
+                changed.put(new JSONObject().put("path",path).put("relation_to_target",relation)
+                        .put("source_role",homeIdentityNodeRole(old.get(path)))
+                        .put("current_role",homeIdentityNodeRole(now.get(path))));
+            }
+        }
+        need(nonHint>0,"IDENTITY_REFUSAL_DIAGNOSTIC_NON_HINT_REQUIRED");
+        JSONObject value=new JSONObject().put("schema","hepta.product-home-live-identity-refusal.v1")
+                .put("refusal_code","PRODUCT_SEARCH_TOOL_HINT_REBUILD_NON_HINT_IDENTITY_CHANGED")
+                .put("complete",true).put("comparison","AccessibilityNodeInfo.equals")
+                .put("target_path",targetPath).put("compared_node_count",original.size())
+                .put("changed_count",changed.length()).put("changed_non_hint_count",nonHint).put("changed_paths",changed)
+                .put("source_graph_closed",sourceClosed).put("current_graph_closed",currentClosed)
+                .put("source_root_held",sourceRootHeld).put("current_root_held",currentRootHeld)
+                .put("source_window_info_held",sourceWindowHeld).put("current_window_info_held",currentWindowHeld)
+                .put("individual_handle_recycle_state_known",false)
+                .put("original_preparation_started_elapsed_ms",began)
+                .put("original_preparation_deadline_elapsed_ms",deadline)
+                .put("diagnostic_observed_elapsed_ms",observed)
+                .put("preparation_deadline_expired_at_diagnostic",observed>=deadline)
+                .put("serialized_node_values_prove_live_identity",false).put("node_identity_material_exported",false)
+                .put("grants_action_authority",false).put("input_or_model_replayed",false)
+                .put("original_deadlines_extended",false).put("business_success_claimed",false);
+        need(value.toString().getBytes(StandardCharsets.UTF_8).length<=49152,"IDENTITY_REFUSAL_DIAGNOSTIC_BOUND");
+        return value;
+    }
+    private static String homeIdentityPathRole(String path,String target){
+        if(path.equals(target))return "target";
+        if(path.equals(target+"/0"))return "hint";
+        if(path.equals(target+"/0/0"))return "term";
+        if(target.startsWith(path+"/"))return "ancestor";
+        if(path.startsWith(target+"/"))return "descendant";
+        return "outside_target";
+    }
+    private static JSONObject homeIdentityNodeRole(JSONObject row)throws Exception{
+        JSONObject role=new JSONObject();
+        for(String key:new String[]{"resource","class"}){
+            String value=row.getString(key);need(value.length()<=(key.equals("resource")?512:256),
+                    "IDENTITY_REFUSAL_DIAGNOSTIC_ROLE_BOUND");role.put(key,value);
+        }
+        for(String key:new String[]{"visible","enabled","clickable","editable","password","scrollable","collection"}){
+            Object value=row.get(key);need(value instanceof Boolean,"IDENTITY_REFUSAL_DIAGNOSTIC_ROLE_TYPE");role.put(key,value);
+        }
+        int children=row.getInt("children");need(children>=0&&children<=512,"IDENTITY_REFUSAL_DIAGNOSTIC_CHILD_BOUND");
+        return role.put("children",children);
     }
     static void requireHomeReobservationIdentities(Map<String,Object> original,Map<String,Object> current,String targetPath){
         need(original!=null&&current!=null&&targetPath!=null&&original.size()<=512&&current.size()<=512

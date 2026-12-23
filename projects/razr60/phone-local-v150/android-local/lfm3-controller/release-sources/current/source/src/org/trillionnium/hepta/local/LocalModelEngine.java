@@ -174,6 +174,7 @@ public final class LocalModelEngine implements AutoCloseable {
         if(!WarmProcessSession.validId(taskId)||closed.get())throw new IllegalStateException("invalid or closed task model session");
         synchronized(PROCESS_ADMISSION){
             RuntimeGeneration snapshot=runtime;snapshot.configuration();
+            if(snapshot.configuration().profile.mini5Moe())throw new IllegalStateException("Mini5 MoE requires its owned background task adapter");
             if(snapshot.configuration().profile.mobi047())throw new IllegalStateException("Mobi047 requires its owned background task adapter");
             if(snapshot.configuration().profile.litert021())throw new IllegalStateException("LiteRT requires its private service adapter");
             if(snapshot.configuration().profile.qwen4CompactV2())throw new IllegalStateException("Qwen4 Compact v2 requires its owned General-mode task adapter");
@@ -1095,6 +1096,7 @@ public final class LocalModelEngine implements AutoCloseable {
         LocalProbeApplication.requirePermissionPreparationIdle(context);
         if (request == null || listener == null) throw new IllegalArgumentException("request and listener required");
         if (closed.get()) throw new IllegalStateException("engine is closed");
+        if(configuration().profile.mini5Moe())throw new IllegalStateException("Mini5 MoE requires the real bound background controller task");
         if(configuration().profile.mobi047())throw new IllegalStateException("Mobi047 requires the real bound background controller task");
         if(configuration().profile.litert021())throw new IllegalStateException("LiteRT requires the real bound General-mode controller task");
         if(configuration().profile.qwen4CompactV2())throw new IllegalStateException("Qwen4 Compact v2 requires the real bound General-mode controller task");
@@ -1157,7 +1159,7 @@ public final class LocalModelEngine implements AutoCloseable {
     JSONObject cancellationEvidence(){TaskCancellationQueue.Ticket value=lastCancellation;return value==null?null:new JSONObject(value.evidence());}
     public File modelDirectory() { return modelDirectory(configuration()); }
     public File modelFile() { return modelFile(configuration()); }
-    private File modelDirectory(LocalRuntimeConfig config){return new File(files,config.profile.qwen4CompactV2()?Qwen4GeneralAssets.modelDirectory():config.profile.mobi047()?"mobi047-model":config.profile.visual()?config.profile.visualDirectory():"model");}
+    private File modelDirectory(LocalRuntimeConfig config){return new File(files,config.profile.mini5Moe()?Mini5MoePins.MODEL_DIRECTORY:config.profile.qwen4CompactV2()?Qwen4GeneralAssets.modelDirectory():config.profile.mobi047()?"mobi047-model":config.profile.visual()?config.profile.visualDirectory():"model");}
     private File modelFile(LocalRuntimeConfig config){return new File(modelDirectory(config),config.profile.fileName);}
     public LocalRuntimeConfig configuration() { return runtime.configuration(); }
     /** Read-only identity for a service-owned router; no runtime refresh or publication. */
@@ -1224,7 +1226,7 @@ public final class LocalModelEngine implements AutoCloseable {
         if(!memory.admits(selected.profile.minimumAvailableBytes))
             throw new ModelSettingsMemoryRefusal(selected,memory);
         File directory=modelDirectory(selected).getCanonicalFile(),model=modelFile(selected).getCanonicalFile();
-        String directoryName=selected.profile.qwen4CompactV2()?Qwen4GeneralAssets.modelDirectory():selected.profile.mobi047()?"mobi047-model":selected.profile.visual()?selected.profile.visualDirectory():"model";
+        String directoryName=selected.profile.mini5Moe()?Mini5MoePins.MODEL_DIRECTORY:selected.profile.qwen4CompactV2()?Qwen4GeneralAssets.modelDirectory():selected.profile.mobi047()?"mobi047-model":selected.profile.visual()?selected.profile.visualDirectory():"model";
         if(!directory.equals(new File(files.getCanonicalFile(),directoryName))||!directory.isDirectory()
                 ||!model.getParentFile().equals(directory)||!model.getName().equals(selected.profile.fileName))
             throw new IOException("selected model is not the pinned app-private GGUF");
@@ -1237,6 +1239,7 @@ public final class LocalModelEngine implements AutoCloseable {
         if(projector!=null)new ModelFileVerifier().verifyPinned(projector,selected.profile.id+"/projector",
                 visual.projectorFilename,visual.projectorBytes,visual.projectorSha256,()->closed.get());
         if(selected.profile.mobi047())Mobi047Assets.requireBundleLayout(directory);
+        if(selected.profile.mini5Moe())Mini5MoeAssets.requireBundleLayout(directory);
         if(selected.profile.qwen4CompactV2())Qwen4GeneralAssets.requireModelsDirectory(directory);
         settingsFileUnchanged(model,before);
         if(projector!=null)settingsFileUnchanged(projector,projectorBefore);

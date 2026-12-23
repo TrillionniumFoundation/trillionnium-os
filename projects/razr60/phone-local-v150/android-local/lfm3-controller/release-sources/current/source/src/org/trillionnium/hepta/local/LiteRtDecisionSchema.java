@@ -68,8 +68,10 @@ final class LiteRtDecisionSchema {
                 else if("wait".equals(action)){
                     branches.put(branch(common(g,action).put("duration_ms",new JSONObject().put("type","integer").put("minimum",100).put("maximum",2000)),"duration_ms"));
                 }else if("done".equals(action)){
+                    JSONObject summary=string().put("minLength",1).put("maxLength",1024);
+                    if(!g.singleAxSummaries().isEmpty())summary.put("enum",new JSONArray(g.singleAxSummaries()));
                     branches.put(branch(common(g,action).put("status",string().put("enum",new JSONArray(g.doneStatuses)))
-                            .put("summary",string().put("minLength",1).put("maxLength",1024)),"status","summary"));
+                            .put("summary",summary),"status","summary"));
                 }else throw new IllegalArgumentException("unsupported LiteRT action domain: "+action);
             }
             LiteRt021Contract.require(branches.length()>0,"empty current action domain");

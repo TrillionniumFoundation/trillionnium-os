@@ -15,6 +15,8 @@ import java.util.TreeSet;
 public final class DecisionGrammar {
     public static final String SCHEMA=ObservedTargetLabels.ACTION_SCHEMA;
     private LiteRtDecisionSchema.Domain liteRtDomain;
+    private Set<String> singleAxSummaries=Collections.emptySet();
+    Set<String> singleAxSummaries(){return singleAxSummaries;}
     String liteRtJsonSchema(){return LiteRtDecisionSchema.create(this,liteRtDomain);}
     public final String observationId, currentPackage, text, sha256;
     public final List<String> actions;
@@ -416,6 +418,7 @@ public final class DecisionGrammar {
         this.lfm3Tools=tools;
         this.observationId=original.observationId;this.currentPackage=original.currentPackage;
         this.schema=resultSchema;this.targets=original.targets;this.appLabels=original.appLabels;
+        this.singleAxSummaries=original.singleAxSummaries;
         this.authorization=original.authorization;this.pageFacts=facts;
         boolean resultOnly=ActionDecision.OBSERVED_FACT_ACTION_SCHEMA.equals(resultSchema);
         if(ActionDecision.GENERAL_APP_VISUAL_ACTION_SCHEMA.equals(resultSchema)&&imageSha!=null&&authorization.allows("click")){
@@ -436,6 +439,33 @@ public final class DecisionGrammar {
             for(byte value:MessageDigest.getInstance("SHA-256").digest(bytes))hash.append(String.format(Locale.ROOT,"%02x",value&255));
             this.sha256=hash.toString();
         }catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
+    }
+
+    /** Narrow only the real SingleAX offer. The original strings and new-Graph
+     * verifier still own reporting; sampling gains no input or success right. */
+    DecisionGrammar forSingleAxChoices(Map<String,GeneralAppPageReadResult.Choice> actual){
+        if(!ActionDecision.GENERAL_APP_ACTION_SCHEMA.equals(schema)||authorization==null
+                ||lfm3Tools!=null||visualImageSha256!=null||!pageFacts.isEmpty()||!singleAxSummaries.isEmpty()
+                ||successAllowed||!doneStatuses.contains("partial")||!actions.contains("done")
+                ||!new java.util.HashSet<String>(java.util.Arrays.asList("wait","done")).containsAll(actions)
+                ||!NaturalPageReadIntent.TOOL_CEILING.containsAll(authorization.authorization.allowedTools)
+                ||actual==null||actual.isEmpty()||actual.size()>GeneralAppPageReadResult.MAX_FIELDS)
+            throw new IllegalArgumentException("original read-only SingleAX offer required");
+        Set<String> copy=new java.util.LinkedHashSet<String>();
+        for(Map.Entry<String,GeneralAppPageReadResult.Choice> row:actual.entrySet()){
+            GeneralAppPageReadResult.Choice choice=row.getValue();
+            if(choice==null||!observationId.equals(choice.observation)||!choice.canonical.equals(row.getKey())
+                    ||choice.canonical.isEmpty()||choice.canonical.codePointCount(0,choice.canonical.length())>1024
+                    ||!copy.add(choice.canonical))
+                throw new IllegalArgumentException("original same-observation canonical choice required");
+        }
+        String before="summary-string ::= "+literal("\"")+" json-char{1,1024} "+literal("\"")+"\n";
+        if(text.indexOf(before)<0||text.indexOf(before)!=text.lastIndexOf(before))
+            throw new IllegalStateException("exact original summary rule required");
+        DecisionGrammar narrowed=new DecisionGrammar(this,text.replace(before,"summary-string ::= "+alternatives(copy)+"\n"));
+        narrowed.singleAxSummaries=Collections.unmodifiableSet(copy);
+        narrowed.liteRtDomain=new LiteRtDecisionSchema.Domain(narrowed,Collections.<String>emptySet(),Collections.<String>emptySet());
+        return narrowed;
     }
 
     /** Narrow an existing OWNER-bound domain to wait/terminal reporting. Source

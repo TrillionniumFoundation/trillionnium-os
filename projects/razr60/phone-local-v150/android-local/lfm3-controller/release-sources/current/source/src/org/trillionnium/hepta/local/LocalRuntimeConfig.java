@@ -51,6 +51,8 @@ public final class LocalRuntimeConfig {
         if(profile.visual()&&(!"npu".equals(compute)
                 ||contextTokens!=(profile==ModelProfile.GUI_OWL_2B_Q8?GUI_OWL_GENERAL_CONTEXT_TOKENS:8192)||threads!=4))
             throw new IllegalArgumentException("visual profile requires HTP0, its fixed context (GUI-Owl2B 4096; other profiles 8192) and four threads");
+        if(profile.mini5Moe()&&(!"npu".equals(compute)||contextTokens!=8192||threads!=4||visualObservationOnly))
+            throw new IllegalArgumentException("Mini5 MoE requires its exact text-only owned worker configuration");
         if(profile.mobi047()&&(!"npu".equals(compute)||contextTokens!=8192||threads!=4))
             throw new IllegalArgumentException("Mobi047 requires explicit Hexagon, context 8192 and four threads");
         if(profile.qwen4CompactV2()&&(!"npu".equals(compute)||contextTokens!=8192||threads!=4))

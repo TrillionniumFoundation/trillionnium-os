@@ -123,7 +123,7 @@ final class RuntimeConfigTransaction {
     }
     static void requireText(LocalRuntimeConfig config)throws IOException{
         if(config==null||(config.profile!=ModelProfile.LFM3&&config.profile!=ModelProfile.LFM25_8B_A1B
-                &&config.profile!=ModelProfile.GEMMA4_E2B_LITERT021&&config.profile!=ModelProfile.GEMMA4_E2B_LITERT021_2K&&config.profile!=ModelProfile.QWEN35_4B&&config.profile!=ModelProfile.QWEN35_4B_FRAQTL_V2&&config.profile!=ModelProfile.MOBI047_35B&&config.profile!=ModelProfile.QWEN4_Q3_V2)
+                &&config.profile!=ModelProfile.GEMMA4_E2B_LITERT021&&config.profile!=ModelProfile.GEMMA4_E2B_LITERT021_2K&&config.profile!=ModelProfile.QWEN35_4B&&config.profile!=ModelProfile.QWEN35_4B_FRAQTL_V2&&config.profile!=ModelProfile.MOBI047_35B&&config.profile!=ModelProfile.MINICPM5_MOE_15B_Q3_COMPACT&&config.profile!=ModelProfile.QWEN4_Q3_V2)
                 ||config.visualObservationOnly||(!"npu".equals(config.compute)&&!"gpu".equals(config.compute)))
             throw new IOException("settings require one pinned text model and its explicit admitted compute");
     }

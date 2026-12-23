@@ -121,6 +121,9 @@ public final class ModelProfile {
             org.trillionnium.hepta.mobi048.Qwen4CompactV2Pins.REVISION,"qwen4-les-hexagon.gguf",
             org.trillionnium.hepta.mobi048.Qwen4CompactV2Pins.MODEL_BYTES,
             org.trillionnium.hepta.mobi048.Qwen4CompactV2Pins.MODEL_SHA,"qwen4exp",true,8421225472L);
+    // Independent pending identity; neither dense2B nor MiniCPM4.7 is rebound.
+    public static final ModelProfile MINICPM5_MOE_15B_Q3_COMPACT=new ModelProfile(
+            Mini5MoeModelDescriptor.MODEL_ID,"MiniCPM5 15B-A2.5B（候选）",Mini5MoePins.ADMISSION_AVAILABLE_BYTES);
     public final String id,displayName,repository,revision,fileName,sha256,architecture;
     public final long bytes,minimumAvailableBytes;
     public final boolean exactTokenizationRequired;
@@ -150,7 +153,17 @@ public final class ModelProfile {
         this.minimumAvailableBytes=LiteRt021LowMemoryCandidate.MINIMUM_AVAILABLE_BYTES;
         this.runtimeAdmissionAvailable=LiteRt021LowMemoryCandidate.EXPLICIT_TRIAL_ADMISSION_AVAILABLE;
     }
+    private ModelProfile(String id,String displayName,long floor){
+        if(!Mini5MoeModelDescriptor.MODEL_ID.equals(id)||floor!=Mini5MoePins.ADMISSION_AVAILABLE_BYTES)
+            throw new IllegalArgumentException("only the fixed independent Mini5 candidate is allowed");
+        this.id=id;this.displayName=displayName;this.repository=Mini5MoeModelDescriptor.REPOSITORY;
+        this.revision=Mini5MoeModelDescriptor.MODEL_REVISION;this.fileName=Mini5MoeModelDescriptor.BASE_FILE;
+        this.bytes=Mini5MoeModelDescriptor.BASE_BYTES;this.sha256=Mini5MoeModelDescriptor.BASE_SHA256;
+        this.architecture=Mini5MoeModelDescriptor.ARCH;this.exactTokenizationRequired=true;
+        this.minimumAvailableBytes=floor;this.runtimeAdmissionAvailable=Mini5MoeModelDescriptor.RUNTIME_ADMISSION_AVAILABLE;
+    }
     public static ModelProfile named(String id){
+        if(MINICPM5_MOE_15B_Q3_COMPACT.id.equals(id))return MINICPM5_MOE_15B_Q3_COMPACT;
         if(GEMMA4_E2B_LITERT021.id.equals(id))return GEMMA4_E2B_LITERT021;
         if(GEMMA4_E2B_LITERT021_2K.id.equals(id))return GEMMA4_E2B_LITERT021_2K;
         if(LFM3.id.equals(id))return LFM3;
@@ -183,6 +196,7 @@ public final class ModelProfile {
         throw new IllegalArgumentException("fixed LiteRT profile required");
     }
     public boolean mobi047(){return this==MOBI047_35B;}
+    public boolean mini5Moe(){return this==MINICPM5_MOE_15B_Q3_COMPACT;}
     public boolean qwen4CompactV2(){return this==QWEN4_Q3_V2;}
     public boolean visual(){return this==GUI_OWL_2B_Q8||this==GUI_OWL_4B||this==LFM3_VL_2B||this==GEMMA4_E2B_VL||this==SICO_GUI_4B||this==SICO_GUI_2B;}
     /** Closed private directories; a profile ID never becomes a filesystem path. */

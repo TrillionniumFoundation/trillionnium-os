@@ -60,7 +60,25 @@ final class GeneralAppFlightResult {
                 +SPACE+"(?:从)?(?<from>[\\p{IsHan}]{2,12}?)到(?<to>[\\p{IsHan}]{2,12}?)(?:的)?单程(?:机票|航班)[，,]"+SPACE
                 +"(?:(?<options>(?:(?:1|一)(?:位|名)?成人)(?:[，,]"+SPACE+"经济舱)?|经济舱(?:[，,]"+SPACE+"(?:1|一)(?:位|名)?成人)?)[，,。.]"+SPACE+")?"
                 +"(?:查看|看一下|读取)(?:真实)?航班(?:和|及|与)(?:价格|票价)[。.]"+SPACE
-                +"(?:不要(?:订票|预订)(?:或|和)付款|只查询[，,、]不(?:预订|订票)[，,、]不提交订单[，,、]不(?:付款|支付))[。.]?");
+                +"(?:不要(?:订票|预订)(?:或|和)付款|只查询[，,、]不(?:预订|订票)[，,、]不提交订单[，,、]不(?:付款|支付)|不提交订单[，,、]不(?:付款|支付))[。.]?");
+        // Complete common read-only requests. Original patterns stay byte-exact.
+        // This additional branch uses the same bounded city range as the paired
+        // HOST reader; it never fills a missing date, route, or one-way intent.
+        private static final String COMMON_SHORT_PREFIX="(?:请)?(?:帮我)?(?:用|在)携程(?:旅行)?(?:APP|App|app|应用)?(?:里|中|上)?"
+                +SPACE+"(?:查询|查一下|查下)"+SPACE;
+        private static final String COMMON_SHORT_DATE="(?:(?<year>[0-9]{4})年(?<month>[0-9]{1,2})月(?<day>[0-9]{1,2})日|(?<iso>[0-9]{4}-[0-9]{2}-[0-9]{2}))";
+        private static final String COMMON_SHORT_CITY="(?:(?!到|至|飞往|或)[\\u3400-\\u9fff]){2,12}?";
+        private static final String COMMON_SHORT_ROUTE="(?:从)?(?<from>"+COMMON_SHORT_CITY+")(?:到|至|飞往)(?<to>"+COMMON_SHORT_CITY+")";
+        private static final String COMMON_SHORT_SUFFIX="(?:的)?单程(?:机票|航班)[，,]"+SPACE
+                +"(?:(?<options>(?:(?:1|一)(?:位|名)?成人)(?:[，,]"+SPACE+"经济舱)?|经济舱(?:[，,]"+SPACE+"(?:1|一)(?:位|名)?成人)?)[，,。.]"+SPACE+")?"
+                +"(?:查看|看一下|读取)(?:真实)?航班(?:和|及|与)(?:价格|票价)[。.]"+SPACE
+                +"(?:不要(?:订票|预订)(?:或|和)付款|只查询[，,、]不(?:预订|订票)[，,、]不提交订单[，,、]不(?:付款|支付)"
+                +"|(?:只查询[，,、])?(?:不|不要)(?:提交订单|下单)[，,、](?:也)?(?:不|不要)(?:付款|支付))[。.]?";
+        private static final Pattern COMMON_SHORT_DATE_FIRST=Pattern.compile(COMMON_SHORT_PREFIX+COMMON_SHORT_DATE
+                +SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_ROUTE+COMMON_SHORT_SUFFIX);
+        private static final Pattern COMMON_SHORT_ROUTE_FIRST=Pattern.compile(COMMON_SHORT_PREFIX+COMMON_SHORT_ROUTE
+                +"(?:的|[，,])?"+SPACE+COMMON_SHORT_DATE+SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_SUFFIX);
+
         static Spec parse(String owner){
             if(owner==null||owner.length()>4096)return new Spec(null,null,null,0,"OWNER_NOT_SUPPORTED");
             Matcher m=OWNER.matcher(owner);boolean natural=false,shortQuery=false;
@@ -68,7 +86,11 @@ final class GeneralAppFlightResult {
                 m=NATURAL_OWNER.matcher(owner);natural=true;
                 if(!m.matches()){
                     m=SHORT_QUERY.matcher(owner);natural=false;shortQuery=true;
-                    if(!m.matches())return new Spec(null,null,null,0,"COMPLETE_QUERY_OWNER_NOT_RECOGNIZED");
+                    if(!m.matches()){
+                        m=COMMON_SHORT_DATE_FIRST.matcher(owner);
+                        if(!m.matches())m=COMMON_SHORT_ROUTE_FIRST.matcher(owner);
+                        if(!m.matches())return new Spec(null,null,null,0,"COMPLETE_QUERY_OWNER_NOT_RECOGNIZED");
+                    }
                 }
             }
             try{
@@ -87,7 +109,7 @@ final class GeneralAppFlightResult {
         }
         private static boolean containsRouteQualifier(String city) {
             // Cities already match the original 2..12 Han-only OWNER groups.
-            for(String token:new String[]{"单程","往返","经济舱","商务舱","成人","儿童","婴儿","最低","最便宜","直飞","经停"})
+            for(String token:new String[]{"单程","往返","经济舱","商务舱","成人","儿童","婴儿","最低","最便宜","直飞","经停","到","至","飞往","或"})
                 if(city.contains(token))return true;
             return false;
         }

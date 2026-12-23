@@ -5703,7 +5703,12 @@ return null;}
             calendarForm.claimCapture(this,request,identity,token);
         }
         watchCapture(request,lastScreenshotAt+5000);
-        try{takeScreenshot(identity.displayId,getMainExecutor(),new TakeScreenshotCallback(){
+        try{AccessibilityScreenshotCapture.request(this,identity.displayId,
+                Math.min(request.deadline,lastScreenshotAt+5000),
+                ()->!request.finished&&activeObservation==request&&capturePending&&captureSerial==token&&request.shotPending,
+                ()->observationActive(request),
+                now->!request.finished&&activeObservation==request&&capturePending&&captureSerial==token&&request.shotPending,
+                new TakeScreenshotCallback(){
             @Override public void onFailure(int code){
                 if(request.finished||activeObservation!=request||captureSerial!=token)return;
                 capturePending=false;captureSerial++;request.shotPending=false;
@@ -5720,6 +5725,9 @@ return null;}
                 if(!observationActive(request)){result.getHardwareBuffer().close();return;}
                 request.note(ObservationDiagnostics.Event.CAPTURE_CALLBACK_OK);processScreenshot(request,identity,result);
             }
+        },error->{
+            if(!request.finished&&activeObservation==request&&captureSerial==token)
+                failObservation(request,"系统截图不可用："+message(error));
         });}catch(Exception error){failObservation(request,"系统截图不可用："+message(error));}
     }
     /** A new complete graph read after this PNG was persisted. This private
@@ -14029,7 +14037,13 @@ return null;}
         main.postDelayed(new Runnable(){public void run(){
             if(capturePending&&captureSerial==token){capturePending=false;captureSerial++;callback.onResult(new ActionOutcome(false,false,true,"stale:点击前截图回调超时"));}
         }},5000);
-        try { takeScreenshot(Display.DEFAULT_DISPLAY,getMainExecutor(),new TakeScreenshotCallback(){
+        try { AccessibilityScreenshotCapture.request(this,Display.DEFAULT_DISPLAY,lastScreenshotAt+5000,
+                ()->capturePending&&captureSerial==token,
+                ()->{
+                    if(cancel.isCancelled()||!owns(taskId)||backgroundFor(taskId)!=null)
+                        throw new IllegalStateException("original foreground screenshot owner retired");
+                    return true;
+                },now->capturePending&&captureSerial==token,new TakeScreenshotCallback(){
             @Override public void onFailure(int code){
                 if(captureSerial!=token)return;capturePending=false;captureSerial++;
                 callback.onResult(new ActionOutcome(false,false,true,"stale:点击前截图校验失败，代码 "+code));}
@@ -14054,6 +14068,8 @@ return null;}
                 }catch(Exception e){callback.onResult(new ActionOutcome(false,false,false,message(e)));}
                 finally{if(fresh!=null)fresh.recycle();}
             }
+        },error->{
+            if(captureSerial==token){capturePending=false;captureSerial++;callback.onResult(new ActionOutcome(false,false,false,"点击前截图不可用："+message(error)));}
         }); } catch(Exception error){
             if(captureSerial==token){capturePending=false;captureSerial++;callback.onResult(new ActionOutcome(false,false,false,"点击前截图不可用："+message(error)));}
         }

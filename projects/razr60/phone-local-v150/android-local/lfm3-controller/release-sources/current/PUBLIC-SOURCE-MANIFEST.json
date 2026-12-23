@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4513,
-      "sha256": "88d75308a318b0c1ae8b08bff6da046df6e83ddf6867d3ed6eff08a6fa2e2f3e"
+      "sha256": "b03365d0880f4963d49e8cbff13c174ba778a7017822218e1ee9518f7c3d7204"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -107,6 +107,250 @@
     "native/runtime-candidates/geniex012/vendor/llama/llama.h": {
       "bytes": 91177,
       "sha256": "a806cb05ff2f218945acefc0d5e49681f41d76af5d7ef7613d954fc18c81fe2a"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/CAPSULE-MANIFEST.json": {
+      "bytes": 10369,
+      "sha256": "d73520ee99246940e541875e51674e4c8247917c7b0d6ae36e726918816bb912"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/LICENSE-INDEX.json": {
+      "bytes": 8345,
+      "sha256": "55f44a85b375bda73c29f5702630d4723fc56801e28b1c8dd7123a5c284164a1"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/README.md": {
+      "bytes": 3719,
+      "sha256": "3137fc4158b3ce4d9b70da58b37de65ac869f40993d7e4748ff227d85ecb37fb"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/generated/runtime-pins.h": {
+      "bytes": 1168,
+      "sha256": "89b69c10da1d0d715cad240631017635e768c38bee76528b32a8fd9ec2031a3c"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/runtime-candidates/minicpm5-moe15b/adaptive-plan.h": {
+      "bytes": 10668,
+      "sha256": "27f673b9d2d06e5c84fa56bed115134f5a8851e38132af91d1568835286808df"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/runtime-candidates/minicpm5-moe15b/controller-contract.h": {
+      "bytes": 3134,
+      "sha256": "dee49bea2e26acb65b0cb0eb668d5a7da13a84a488cc594b3aae0097780f2035"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/runtime-candidates/minicpm5-moe15b/controller-runtime.cpp": {
+      "bytes": 20251,
+      "sha256": "bad99c62c4d9d03b2bd77a07446d61d98aaf319c54560d00e211960b0377d63d"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/runtime-candidates/minicpm5-moe15b/controller-runtime.h": {
+      "bytes": 2620,
+      "sha256": "4fb3bd41e8636202140336f8b008bc2cc61c6a970b52ad196c0a582a79449552"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/runtime-candidates/minicpm5-moe15b/mini5-worker.cpp": {
+      "bytes": 27803,
+      "sha256": "b04c56b08a40982d2a51b9b8b60af93c7ecae68a0c4edd3bca7f7021476f9671"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/runtime-candidates/minicpm5-moe15b/model-descriptor.h": {
+      "bytes": 2411,
+      "sha256": "7c410a687079b76ccb2819ee9b015f133eeb292eee48d211397a781cc2c79421"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/runtime-candidates/minicpm5-moe15b/model-pins.h": {
+      "bytes": 3758,
+      "sha256": "f9ede37c3439e7c2b71420475f21eb33a3ca5d53f65e515bbb7a1be30a3cd84b"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/runtime-candidates/minicpm5-moe15b/runtime-plan.h": {
+      "bytes": 7831,
+      "sha256": "47a74cd9d27b12b2850c377fdf5a1ba2af8a395502566759bdbdce84d8614774"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/runtime-candidates/minicpm5-moe15b/worker-protocol.h": {
+      "bytes": 5090,
+      "sha256": "46d9560f5c076bf187aa5535980252d6b16626592920fed14cfca29d6f879880"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/vlm-worker/native/generation-bridge.c": {
+      "bytes": 5150,
+      "sha256": "40af0d1aaee6dacc347e1abbfcec6320dd45ef27c05e7421fb31042661cd32b4"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/vlm-worker/native/guard-io.h": {
+      "bytes": 983,
+      "sha256": "3d078ffd79765ec27e9485a5c7ce1bede84536b3052de9e54346f71a06ee89ba"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/vlm-worker/native/owned-generation.inc": {
+      "bytes": 36777,
+      "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/vlm-worker/native/parent-death-guard.h": {
+      "bytes": 2096,
+      "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/vlm-worker/native/private-io.inc": {
+      "bytes": 8085,
+      "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/hepta-source/native/vlm-worker/native/sha256-dispatch.h": {
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/inputs/APPROVED-NATIVE-OUTPUTS.json": {
+      "bytes": 1606,
+      "sha256": "4711d86cb721ae7a9d799a9c838be5073b8988c2dbfa11dd76e2b60aa048a7ba"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/inputs/KLEIDIAI-SOURCE-MANIFEST.json": {
+      "bytes": 143927,
+      "sha256": "ec5b5642d9e81d4c0b9cab8184eb89d696e330d73725e34e23f192437d864be8"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/inputs/NDK-SUBSET-MANIFEST.json": {
+      "bytes": 654005,
+      "sha256": "756298482ea61da1c9d1420df325683f06bb6c442dacf43f899563563872e809"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/inputs/REBUILD-INPUTS.json": {
+      "bytes": 2674,
+      "sha256": "549a57fe7ad73afc7a1b0a0b662006ca834f7afd45dd2d00699d7672059d3625"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/inputs/UPSTREAM-SOURCE-MANIFEST.json": {
+      "bytes": 1518947,
+      "sha256": "c648426a3e3fde2cd49194be2d2bd065b9f72bff1cbe26fe55d670d569c852cc"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/inputs/experts-manifest.json": {
+      "bytes": 148393,
+      "sha256": "eb5663e3e414b495edfbe570f3fff7969f4da447d4ec62403a85a8e40e22e839"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/kleidiai/kleidiai-v1.24.0/CMakePresets.json.license": {
+      "bytes": 148,
+      "sha256": "1f2a394f776826f867184c1629b45a9251971a058bd50f9ac69ae34668c0a603"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/kleidiai/kleidiai-v1.24.0/LICENSES/Apache-2.0.txt": {
+      "bytes": 10280,
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/kleidiai/kleidiai-v1.24.0/LICENSES/BSD-3-Clause.txt": {
+      "bytes": 1460,
+      "sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/kleidiai/kleidiai-v1.24.0/docs/imatmul/imgs/lhs_igemm.png.license": {
+      "bytes": 143,
+      "sha256": "90c6e5c513e9e416d112303c83362b2643aa92ff4f141af6d33f1ec4d886718a"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/kleidiai/kleidiai-v1.24.0/docs/imgs/kai_rhs_packing_pattern_1.png.license": {
+      "bytes": 143,
+      "sha256": "48b1cb48b1e086ad13e184df769cb2cb901a88bd40c2eee6a0e2d4cc69cdf2fb"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/kleidiai/kleidiai-v1.24.0/docs/imgs/kai_rhs_packing_pattern_2.png.license": {
+      "bytes": 143,
+      "sha256": "48b1cb48b1e086ad13e184df769cb2cb901a88bd40c2eee6a0e2d4cc69cdf2fb"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/kleidiai/kleidiai-v1.24.0/docs/matmul_qsi4cx/imgs/int4_matmul_per_channel.png.license": {
+      "bytes": 144,
+      "sha256": "b41265d4c2e9ccb628d61a584fba716ff1d6d67ad82b7efa4ed8c40971e05f2f"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/kleidiai/kleidiai-v1.24.0/third_party/benchmark-v1.9.4.zip.license": {
+      "bytes": 76,
+      "sha256": "efac7aad245879379d004bfe17e45481bc49933f12035acffda7dc81f6e3f726"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/kleidiai/kleidiai-v1.24.0/third_party/googletest-v1.17.0.zip.license": {
+      "bytes": 78,
+      "sha256": "5dc961af20400ae19cd794d53dd7bcf93c6b1819e92d02243cf96550246eb2a6"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/ndk-r28c/NOTICE": {
+      "bytes": 516438,
+      "sha256": "faf0dc52cf6ce9ab09a04b0c074a378dd2565ee1ed9bc1179d83793bcdba012e"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/ndk-r28c/NOTICE.toolchain": {
+      "bytes": 799639,
+      "sha256": "789714a9076571c580cf531bdcebec776a4d889c12c3c1108adafc6e4338710a"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/ndk-r28c/source.properties": {
+      "bytes": 108,
+      "sha256": "c00aa236fdb205e9be9edd9e2169763e48aca52735efff4e16f34205d49783b5"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/NOTICE": {
+      "bytes": 130424,
+      "sha256": "f96f763beb66a7ba7a667647fc64c0226ace875e590c831fdd9579ec1c1d91e1"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/Android-App/LICENSE": {
+      "bytes": 2994,
+      "sha256": "95d211f72b22bc863a4ba348754dc595da30686620d126732f4551ad3ec964c9"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/LICENSE": {
+      "bytes": 13859,
+      "sha256": "59b4207ba036df7992e6a7f9e9aeae54a7b1310c9397feb778fc02c01aaca7e8"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/THIRD_PARTY_NOTICES.md": {
+      "bytes": 3125,
+      "sha256": "d59702cca5b714b2143a35d64c6904e5261595355364e7865e01bd55d2505959"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/cmake/license.cmake": {
+      "bytes": 1445,
+      "sha256": "083515dff8a9b8696e348c7c616934e53941a7db30e1b3f092576632e9a2d1d4"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/gguf-py/LICENSE": {
+      "bytes": 1072,
+      "sha256": "ef78c7e6659e34c798194f0d344e807c722de70cbca1359ef54772661e11ca38"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/licenses/LICENSE-curl": {
+      "bytes": 1053,
+      "sha256": "55467d323c2e3de4eb87ab345799b25e6f0967a8cfae0b70f36c2a42c0cfc931"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/licenses/LICENSE-httplib": {
+      "bytes": 1074,
+      "sha256": "f8c53951438545b8ed61176d9071bd1039e81502f9ec9590b85ccd5c71a08473"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/licenses/LICENSE-jsonhpp": {
+      "bytes": 1075,
+      "sha256": "c0d068392ea65358b798b8c165103560f06e9e3b38c4ab4e2d8810a7b931af86"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/licenses/LICENSE-linenoise": {
+      "bytes": 1472,
+      "sha256": "211358a422262efacbd4618154d97ab2e28aea15265aaebf1d58ffb3a775b1af"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/licenses/LICENSE-llamacpp": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/vendor/cpp-httplib/LICENSE": {
+      "bytes": 1075,
+      "sha256": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/vendor/sdcpp-hexagon/LICENSE": {
+      "bytes": 1062,
+      "sha256": "b53fa08f515cb5a6fff7b9fd8fcd0961a4b80df29d74372d25e1f9171aa042ee"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/vendor/sdcpp-hexagon/ggml/LICENSE": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/vendor/sdcpp-hexagon/ggml/src/ggml-cuda/sageattention/LICENSE": {
+      "bytes": 11357,
+      "sha256": "178f46f58127373d449565589a32c2b5b60c082934618c17b7ce6890c61ef394"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/vendor/sdcpp-hexagon/thirdparty/LICENSE.darts_clone.txt": {
+      "bytes": 1481,
+      "sha256": "155f59997298ee336602c49f9c1110f268ac394ca2197eb02647a3555935ad52"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/vendor/sdcpp-hexagon/thirdparty/oniguruma/COPYING": {
+      "bytes": 1366,
+      "sha256": "0dff717fb611b9c9bd9776a5df9c4e029030f8dbc023b77f3678cf495495b933"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/licenses/upstream/vendor/sdcpp-hexagon/thirdparty/utf8proc/LICENSE.md": {
+      "bytes": 5218,
+      "sha256": "767edbcafb23016d7f203aaf2cbdef5690ad58bcede52ee241427dcb816cd644"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/patches/CMakeLists.txt.patch": {
+      "bytes": 4054,
+      "sha256": "4154974215c2de9068565324a113980d27bf40e212b5c2e6294e7f8c60f33719"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/patches/ggml_src_ggml-backend-reg.cpp.patch": {
+      "bytes": 308,
+      "sha256": "dd9fc29a9aef6c0556a68cc09fe10204b60da7053295db6d4ec9d94a06a781e2"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/planner-host/plan-host.cpp": {
+      "bytes": 6070,
+      "sha256": "04df0e87fd5a4f8c4deef258d9a43a41449a0049ccd710d1826595a21261d04d"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/producer/build_hybrid.py": {
+      "bytes": 24470,
+      "sha256": "0b11f7fd84fb064e1ddda7aa21d4260a713e66add396060a88c666329932a04a"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/producer/elf_audit.py": {
+      "bytes": 6105,
+      "sha256": "82153dd17982e7571e5d631e8b4f4bb41eff23ab9b96f9d4de01fde4ced590c7"
+    },
+    "native/runtime-candidates/minicpm5_moe15b/producer/hepta-hybrid.cmake": {
+      "bytes": 3749,
+      "sha256": "74298fca877c085f5dfbd425555907cd8378e14c9a316a3a883294414489177e"
     },
     "native/runtime-candidates/mobi047/controller-contract.h": {
       "bytes": 3132,
@@ -1036,6 +1280,10 @@
       "bytes": 5847,
       "sha256": "b2fef7bb97966ff2ba14afc1b1892cf16caa674e91707162ddf0766210e69c9a"
     },
+    "src/org/trillionnium/hepta/local/AccessibilityScreenshotCapture.java": {
+      "bytes": 2954,
+      "sha256": "7be910ba6d6b502fbdc49702091c8805a70d0961cde563c88717fe88f473f365"
+    },
     "src/org/trillionnium/hepta/local/ActionDecision.java": {
       "bytes": 39232,
       "sha256": "55fbe4aa30bdd79895aad99b802f511ed0e40c27d9a02cdec24c601e62b2dece"
@@ -1137,8 +1385,8 @@
       "sha256": "a7703c88ec70049eac3a453e7cc5f69336ae0de945f41dcb6a7c22a77241904a"
     },
     "src/org/trillionnium/hepta/local/DecisionGrammar.java": {
-      "bytes": 86296,
-      "sha256": "4d3e526bea478f697b38960086c13d20f47d335b126e21f297d4e95d7112cd7d"
+      "bytes": 88690,
+      "sha256": "f9c16343cee5a70e08eece8ef4e4ac942f9cc187fe10d13a1e59a65739921850"
     },
     "src/org/trillionnium/hepta/local/DiagnosticStartupGate.java": {
       "bytes": 904,
@@ -1173,8 +1421,8 @@
       "sha256": "c7dd02795fff124323eae41b8fd5ecb30047c174387f9f29de974aba91ec71a3"
     },
     "src/org/trillionnium/hepta/local/ExplicitReadOnlyObservation.java": {
-      "bytes": 16750,
-      "sha256": "e894696fc343f5ff8fc6987ad14e50b975842342e8325cbc37dd22ea98e144a9"
+      "bytes": 18107,
+      "sha256": "08d1a7e088f29bc2326792c5adf250316ebf194456ae65e9748d21679e15cfc7"
     },
     "src/org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient.java": {
       "bytes": 15737,
@@ -1225,12 +1473,12 @@
       "sha256": "dffadb709a9216bbf1e1354d62c1b868505ce77d173f96ba00da917df9136b95"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarDateTool.java": {
-      "bytes": 57497,
-      "sha256": "80680c39d59197086337d02d2a55ddb0bf0b9302f98f33f1984c6d426425e4e7"
+      "bytes": 61095,
+      "sha256": "25404f541a2da2956b298ca3c979a03456835be256d5e624d7d733cba03304ec"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarGeometry.java": {
-      "bytes": 15476,
-      "sha256": "b4f4cb39c3655471c65003886676c4b25188d11dcd17a829a3bb0976cbbae9ff"
+      "bytes": 27891,
+      "sha256": "3305854a7c7c74be8610fff5636b815445d32b51f3ad979fed2d9869035640e8"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarOpenForm.java": {
       "bytes": 10540,
@@ -1265,8 +1513,8 @@
       "sha256": "ee69e3b255c94b5227c871ce8931c588705cc5cb0aca930529f8297f3e9424d9"
     },
     "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java": {
-      "bytes": 49241,
-      "sha256": "a0a4e75f2b504038af70768318cf9c06386319d133e0e51e20937852fe48b0cd"
+      "bytes": 51493,
+      "sha256": "8125e6bb748ca19e95548aab28b76da88f28d70a34c7bf8ef132c4676d64a7ee"
     },
     "src/org/trillionnium/hepta/local/GeneralAppForegroundService.java": {
       "bytes": 6184,
@@ -1321,12 +1569,12 @@
       "sha256": "6eda559732a194ad48d7f999dc5e6640fbfbb4f2757c80f3c8bd9907df8c5bb6"
     },
     "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
-      "bytes": 207280,
-      "sha256": "8ee4cb4bf24be6693a9ca7d294b63fd4beeb6c1cc36e27de8a68570035ab845c"
+      "bytes": 218774,
+      "sha256": "1aa297566d002a0bfba23accc5cda93194af3d1ca34350bc7de0afb162812e1b"
     },
     "src/org/trillionnium/hepta/local/GeneralAppPageReadResult.java": {
-      "bytes": 32894,
-      "sha256": "1c2814515a1587489a270778be594294180891691aa4c7cbd1fec884a87a72cd"
+      "bytes": 32922,
+      "sha256": "7e27ce381702802acd65b3095323276b04479b9932dbaeb0e27cf0347eccfc8b"
     },
     "src/org/trillionnium/hepta/local/GeneralAppPermissionPreparation.java": {
       "bytes": 11212,
@@ -1345,8 +1593,8 @@
       "sha256": "a6393df983507d4cc4bba42344b40b0fd6e6ed6f07ab2992565e74626327cbca"
     },
     "src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java": {
-      "bytes": 70858,
-      "sha256": "3469e8bfe2cd76f759c370cbc912e479913c68049ac0b3467ef29998f5732517"
+      "bytes": 80435,
+      "sha256": "95517de0866adb94caeab31381c230969b867998c89745cd9563cd6082caab09"
     },
     "src/org/trillionnium/hepta/local/GeneralAppQwenNoteProposal.java": {
       "bytes": 25623,
@@ -1381,8 +1629,24 @@
       "sha256": "3f3e32e13f8501e9db7ed454d21b3e3ec46f4bc1dbaa22c546a485813d1d9311"
     },
     "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
-      "bytes": 169760,
-      "sha256": "3821b72d26e18d96b50671a16d75f4b72e5b0e2242f12124f71e2a7122315ac0"
+      "bytes": 171233,
+      "sha256": "38bc3f2cba99ed087de30307a790bbfb0ea614790dc4c8a91fd06ebc8518a0cf"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppShoppingConfirmationPreview.java": {
+      "bytes": 11135,
+      "sha256": "7c1c7a323bc8d80bafd6ed82fa31a054cc0e5c46365073d7184fe796c7d7b048"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppShoppingPreview.java": {
+      "bytes": 49639,
+      "sha256": "2b563478121290f862e002f6abbc422f80a7bd0188f48ff3b2499c5a1c76a211"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppShoppingSkuPixels.java": {
+      "bytes": 9432,
+      "sha256": "feb82ec22d095ef03119fe024f287b81baaa629b457a254f4ec7dd3c148ce40e"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppShoppingSkuRead.java": {
+      "bytes": 7183,
+      "sha256": "d6aa693a765dd513222e3fc4a798d003cd344c1cc31ef7eb69fe91cc95809b50"
     },
     "src/org/trillionnium/hepta/local/GeneralAppShoppingTransaction.java": {
       "bytes": 46649,
@@ -1417,8 +1681,8 @@
       "sha256": "7006daf0209b7aba73bff58aaf9a8659ab022dab95f623a4ea045e1478530157"
     },
     "src/org/trillionnium/hepta/local/GeneralAppVisualCapture.java": {
-      "bytes": 48810,
-      "sha256": "9e8ba87eeeab12e4b028ea8c759a5fb55cf7c2ad5793202c4d78e118a7d6b036"
+      "bytes": 56405,
+      "sha256": "5672b6902ab7c1a5f832623db6a256435bcb398247df9cdae9d8cb25ac73dbed"
     },
     "src/org/trillionnium/hepta/local/GeneralAppVisualPixels.java": {
       "bytes": 3058,
@@ -1461,12 +1725,12 @@
       "sha256": "a3d566d936efe0b5f029665bbdcae64eddd39568db29d66da8171da476559b20"
     },
     "src/org/trillionnium/hepta/local/GuiOwlOwnedControlFrame.java": {
-      "bytes": 13604,
-      "sha256": "ed5e5f220f3407463a2dd87b6c57ba6f48af772606d3cf19a927fcacacc5b7bf"
+      "bytes": 13482,
+      "sha256": "901a6e83338b472d9be2a315e5fb5f3c051db0fe8fc6107debe8300444ea6b37"
     },
     "src/org/trillionnium/hepta/local/HeptaAccessibilityService.java": {
-      "bytes": 1324875,
-      "sha256": "2416e058d41846043dd79ff93ea8b10a86c523ca24a265476dd9e5ccdb8313c8"
+      "bytes": 1326054,
+      "sha256": "b6edfae56bf3ee795a18058441a99a14acde88fcf38153024a1372498dac758f"
     },
     "src/org/trillionnium/hepta/local/ImeVisibility.java": {
       "bytes": 711,
@@ -1521,8 +1785,8 @@
       "sha256": "feb0ca99ed820f88afc8eee258bc2121335c4cc556cddba37490d0f4c31a455b"
     },
     "src/org/trillionnium/hepta/local/LiteRtDecisionSchema.java": {
-      "bytes": 5831,
-      "sha256": "c4c46ecbe7b63d61578275d1c45e407a6980a896cdc7bdb663f86c25b642c9a9"
+      "bytes": 5993,
+      "sha256": "56d8d172f3483f00a2d05745a740e8c12ee2a8a8dd403f616249ee1ec20719d5"
     },
     "src/org/trillionnium/hepta/local/LiteRtInferenceAdapter.java": {
       "bytes": 49382,
@@ -1533,8 +1797,8 @@
       "sha256": "bd10e176e848cb74096eb9f64167e3bfff584f6d2720f6b65252e9f2c532010a"
     },
     "src/org/trillionnium/hepta/local/LocalModelEngine.java": {
-      "bytes": 126494,
-      "sha256": "c583ab379fa8f505da2cafd2bfeca3ad466d2d28d80f0ea77915f11a7319078f"
+      "bytes": 126983,
+      "sha256": "f5f903f0c5c9be134a7c53d1162f9bff2e2ff8da6c705e48e40d7898cf9eba3c"
     },
     "src/org/trillionnium/hepta/local/LocalModelImport.java": {
       "bytes": 11418,
@@ -1553,8 +1817,8 @@
       "sha256": "495ef67ed085353611112ff6abe216f02626cd159b124c6963f078af7f78a8f5"
     },
     "src/org/trillionnium/hepta/local/LocalModelMenuAvailability.java": {
-      "bytes": 4709,
-      "sha256": "474f9c306e9272379011071fa72196682b047048179752c76a7e24a61f8b3f44"
+      "bytes": 4914,
+      "sha256": "ef9aebc8262a30a8d41908eda5916c0441d3cc9d41bf6dd26c3a6b1da55135d6"
     },
     "src/org/trillionnium/hepta/local/LocalModelReceiveFile.java": {
       "bytes": 14504,
@@ -1577,8 +1841,8 @@
       "sha256": "003f1ba592f61a3ccf1f259197b38ebabf50d5789ad6fdf6678ec62ff31ec07e"
     },
     "src/org/trillionnium/hepta/local/LocalRuntimeConfig.java": {
-      "bytes": 10856,
-      "sha256": "af54ff021ef078615b2094792da9fa9f0ef5835de43d885a2f9c993fb74012d5"
+      "bytes": 11086,
+      "sha256": "e059a4038c3f550cd517e12c985806529d14cb93f9915302500b65e5b04950ed"
     },
     "src/org/trillionnium/hepta/local/LocalTaskController.java": {
       "bytes": 428951,
@@ -1593,8 +1857,8 @@
       "sha256": "302593c1e96f95486b6b4957ee8c748fc65bbd184eba1869acfe7cf0bfa0d9d3"
     },
     "src/org/trillionnium/hepta/local/MainActivity.java": {
-      "bytes": 192667,
-      "sha256": "ddf05fbde38e5f0e8e0528bee99222a7d925804d3c41535f5e870ebc58c14bbf"
+      "bytes": 193089,
+      "sha256": "0bd8311ca2178dc63589d84dafee9b03af4ff84aaa34208e4595bd0711185e5d"
     },
     "src/org/trillionnium/hepta/local/MemoryAvailability.java": {
       "bytes": 4417,
@@ -1603,6 +1867,46 @@
     "src/org/trillionnium/hepta/local/MiPublicProductPage.java": {
       "bytes": 17440,
       "sha256": "aaddee9837555083ec1d796b67a2cfc37a280b023b12b2dbd4e474d47586ac8b"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeAssets.java": {
+      "bytes": 2202,
+      "sha256": "4ca80489bb4740e4ab34480f5d388bb7523a7c8f731da20ea7fbe96e6fa94c2d"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeContract.java": {
+      "bytes": 18994,
+      "sha256": "c5cb7e9b6001c56703a195489d22b0817780cf2de98d65cd8685724582eb3446"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeControlPipe.java": {
+      "bytes": 5395,
+      "sha256": "80932ba3901cfbd45ee24a182df86781edb776b50f990af5d6c5d9362578135e"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeInferenceAdapter.java": {
+      "bytes": 71558,
+      "sha256": "f1a4e87375e360ee2b4e8826e53571eebe3995a116b40f7b5dff117f740fd1ef"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeLateRecovery.java": {
+      "bytes": 15045,
+      "sha256": "2c8f4a90951e1de802de3770e2a408b531ee0c324d6746a8fe5b29ed0e419261"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeModelDescriptor.java": {
+      "bytes": 2096,
+      "sha256": "8264971821fc2d9a196b0c83e6bf187a97aaafa4aca666107b9dc90aa87ddb09"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoePins.java": {
+      "bytes": 6796,
+      "sha256": "8a66e4e2b9ff4dcbde5e661554a04836cf87287617a28189719743ed9b9f5417"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeProcessSession.java": {
+      "bytes": 14999,
+      "sha256": "76f58dc24a2604bd9916b083a1058d2bdfdec82ab27d1dbfd9b44d10e606dead"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeRuntimePlan.java": {
+      "bytes": 7253,
+      "sha256": "a3829d9bc633630f52e6b210881f481177c50c187e023c4bcdd1d240279062b0"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeWorkerDescriptor.java": {
+      "bytes": 1856,
+      "sha256": "ad67e31c2d2afb26aa3e1179605db2033a53a438ff960a9407087c85cda68806"
     },
     "src/org/trillionnium/hepta/local/Mobi047Assets.java": {
       "bytes": 2184,
@@ -1777,8 +2081,8 @@
       "sha256": "17f59a7df0d823d0518becaf27dec199025885c3b1d537fee5c8e4820556c9ea"
     },
     "src/org/trillionnium/hepta/local/ModelProfile.java": {
-      "bytes": 16793,
-      "sha256": "69304cfedc6c3393cb6dd19f4f284676d027ad5cff11a19009e6e2603c47e00c"
+      "bytes": 18049,
+      "sha256": "d8ccaf6a63515a70265754485645112b5c3bc6a4120914caba89c38bce6ab38d"
     },
     "src/org/trillionnium/hepta/local/ModelReceiveState.java": {
       "bytes": 3621,
@@ -2201,16 +2505,20 @@
       "sha256": "1eb1b3d716772a490ccc9892325775f973b2be54a2ac5e8597a2026878d8492a"
     },
     "src/org/trillionnium/hepta/local/RuntimeConfigTransaction.java": {
-      "bytes": 28010,
-      "sha256": "4ab9938ba1b6b5f51d244ba15039e39b04d6ee0f8476a71a6b640e9c85303f08"
+      "bytes": 28068,
+      "sha256": "234981dea1ba3a159edfa7fce8801fb5ce12c542df56d8265cbfba0bda050441"
     },
     "src/org/trillionnium/hepta/local/RuntimeInferenceAdapter.java": {
-      "bytes": 20185,
-      "sha256": "2974d220aa6e5886f62e646d4a17b7d426489c2b6251f8048b528cdba4436c74"
+      "bytes": 20448,
+      "sha256": "aa7eac8802b15383bd89985194000416f414afe9e3f24ea898361988405a8693"
     },
     "src/org/trillionnium/hepta/local/SameStateNoEffectGuard.java": {
       "bytes": 8446,
       "sha256": "c4de5fc3d60876eeeba8f11801e47d99965e943962d0e203d8404268dd7ddeb1"
+    },
+    "src/org/trillionnium/hepta/local/ScreenshotCooldown.java": {
+      "bytes": 5207,
+      "sha256": "0b96b6b1b2e4f7c831d1bf35239f402a847a7b7054c79b43b81f6211c6d02da7"
     },
     "src/org/trillionnium/hepta/local/SdkExceptionFailure.java": {
       "bytes": 16536,
@@ -2547,13 +2855,17 @@
     "src/org/trillionnium/hepta/webprotocol/WebTaskPurpose.java": {
       "bytes": 6731,
       "sha256": "92303867e09343ebcbb3620b9a5850bce683c1d94988d1e534dd272dcaea8647"
+    },
+    "tools/build_identity.py": {
+      "bytes": 9820,
+      "sha256": "07d298df969319635107bde1b33f09afe3072494c60e48d1cac89d99e42e5a8b"
     }
   },
-  "java_source_count": 510,
+  "java_source_count": 526,
   "package": "org.trillionnium.hepta.local",
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
-  "source_count": 637,
-  "version_code": 535,
-  "version_name": "0.535.0-local-bg-litert"
+  "source_count": 715,
+  "version_code": 538,
+  "version_name": "0.538.0-local-bg-litert"
 }
