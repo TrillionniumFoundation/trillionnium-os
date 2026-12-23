@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4513,
-      "sha256": "585dd8a418b68a1b288e6c9efbb68ca71fc9c5e8690792a501bc9f94839b1d5b"
+      "sha256": "3c98d94d7d87f1a44efdb3041aad5c80aa1e0b12a1142f7751e3814a7cce0db7"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -1261,8 +1261,8 @@
       "sha256": "ee69e3b255c94b5227c871ce8931c588705cc5cb0aca930529f8297f3e9424d9"
     },
     "src/org/trillionnium/hepta/local/GeneralAppFlightResult.java": {
-      "bytes": 49241,
-      "sha256": "a0a4e75f2b504038af70768318cf9c06386319d133e0e51e20937852fe48b0cd"
+      "bytes": 51421,
+      "sha256": "b4df4da457c8fafe32c566e0084f0ccac411f8a62c1c34e4c07b2778ce3b3d6d"
     },
     "src/org/trillionnium/hepta/local/GeneralAppForegroundService.java": {
       "bytes": 6184,
@@ -2550,6 +2550,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 636,
-  "version_code": 536,
-  "version_name": "0.536.0-local-bg-litert"
+  "version_code": 537,
+  "version_name": "0.537.0-local-bg-litert"
 }

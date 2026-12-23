@@ -1,18 +1,18 @@
 {
   "expected_application_classes": 2306,
   "expected_compiled_app": {
-    "bytes": 6739269,
-    "sha256": "0c4aa86ab6437fe9c57d4a2f2e7e8dd02038b2f564757f64df171bbc8d0211c6"
+    "bytes": 6739592,
+    "sha256": "717012de0cdc0244715048834cff9c2c91cc01b86f6830634bf45777db615dee"
   },
   "installed": false,
   "model_executions": 0,
-  "note": "The public536 recipe is present and source-verified but was not executed during this source publication. No historical rebuild is relabeled as536.",
+  "note": "The public537 recipe is present and source-verified but was not executed during this source publication. No historical rebuild is relabeled as537.",
   "owner_complete_build_passed": true,
   "parent_projection_status": {
     "bytes": 962,
-    "sha256": "0a6a972be2438ce12bc652b453cc80e0b12827c1e198ac6fac30786486f4238c"
+    "sha256": "3111bc63b35201974868272e9179a726a01109bcb88482f885e2ee87fbd48c37"
   },
-  "parent_projection_version": 533,
+  "parent_projection_version": 536,
   "parent_public_rebuild_result": {
     "bytes": 4016,
     "sha256": "5d16eda95240508808b7575ad62858080db920aa2f29946d91cb8833f61cdc6a"
@@ -21,7 +21,7 @@
   "passed": null,
   "phone_operations": 0,
   "public_rebuild_executed": false,
-  "schema": "hepta.public536.build-status.v1",
+  "schema": "hepta.public537.build-status.v1",
   "signed": false,
   "source_projection_verified": true
 }

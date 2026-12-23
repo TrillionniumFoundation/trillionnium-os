@@ -1,7 +1,7 @@
-# Build the public 536 source
+# Build the public 537 source
 
 The public entry point compiles every Java file in the public source manifest,
-compares every produced class with the final 536 application class inventory,
+compares every produced class with the final 537 application class inventory,
 runs D8, builds the manifest and resources, and packages an unsigned diagnostic
 APK from the explicitly pinned runtime inputs. It does not sign or install.
 
@@ -16,7 +16,7 @@ python3 -B build/verify_public_source.py
 python3 -B build/build_public.py \
   --config /absolute/path/to/build-config.json \
   --runtime-root /absolute/path/to/authorized-runtime \
-  --out /absolute/path/to/new-public536-build
+  --out /absolute/path/to/new-public537-build
 ```
 
 Use complete working tool installations, not isolated executable launchers.
@@ -41,9 +41,9 @@ boundaries explicitly.
 
 Public CI verifies the public source projection and publication boundary. A
 full explicit-input rebuild has a separate result; neither check is an Android
-business test. Do not substitute an older version's CI run for 536 qualification.
+business test. Do not substitute an older version's CI run for 537 qualification.
 
 The exact public source manifest, external-input lock and current rebuild status
-are published with this source. The separate public536 rebuild has not been run;
+are published with this source. The separate public537 rebuild has not been run;
 its expected class, DEX and resource pins come from the completed owner build. See STATUS.json for the recorded build, signing
 and phone acceptance status; source publication does not imply device acceptance.

@@ -1,9 +1,19 @@
 {
+  "actual_existing_matrix_execution_version": 537,
+  "all_existing_matrix_reexecuted": true,
   "codeql_scanner_executed_by_this_publication": false,
-  "direct_source_parent_version": 535,
+  "direct_source_parent_version": 536,
   "existing_signature_independently_verified": false,
   "expected_class_inventory_from_actual_full_build": true,
   "explicit_input_public_rebuild_passed": null,
+  "historical_comparison_or_fixture_versions": [
+    525,
+    531,
+    532,
+    533,
+    535,
+    536
+  ],
   "historical_device_observations": [
     {
       "backend": "HTP0",
@@ -36,17 +46,13 @@
       "physical_input_count": 0,
       "prefill_ms": 488.794,
       "prompt_tokens": 203,
-      "scope": "one retained note task; not536 acceptance or a sustained benchmark",
+      "scope": "one retained 533 note task; not 537 acceptance or a sustained benchmark",
       "time_to_first_token_ms": 580.347,
       "version_code": 533
     }
   ],
-  "historical_installed_predecessor_version": 533,
-  "inherited_Java_execution_versions": [
-    531,
-    533,
-    535
-  ],
+  "historical_installed_predecessor_version": 535,
+  "inherited_Java_execution_versions": [],
   "installed": false,
   "native_runtime_members": 60,
   "native_runtime_rebuilt_from_source": false,
@@ -55,13 +61,13 @@
   "owner_full_build_passed": true,
   "owner_signature_validation_scope": "standard signer verification",
   "owner_signed_apk": {
-    "bytes": 71965795,
-    "sha256": "6a9c951ff10e00884204b1521ec03931b820ce651918efd18cf8a1e6edeb3f50"
+    "bytes": 71969891,
+    "sha256": "8e617dc0898e10a849cb3337b9bd34c1a2dbdb79a81daf2a4719bcab10feb5b1"
   },
   "owner_standard_signing_passed": true,
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
-  "public_projection_parent_version": 533,
+  "public_projection_parent_version": 536,
   "public_rebuild_executed": false,
   "public_signing_performed": false,
   "public_source_verified": true,
@@ -70,7 +76,7 @@
   "separate_owner_host_qualification_passed": true,
   "separate_owner_standard_signing_observed": true,
   "signed": false,
-  "version536_phone_acceptance": "pending",
-  "version_code": 536,
-  "version_name": "0.536.0-local-bg-litert"
+  "version537_phone_acceptance": "pending",
+  "version_code": 537,
+  "version_name": "0.537.0-local-bg-litert"
 }
