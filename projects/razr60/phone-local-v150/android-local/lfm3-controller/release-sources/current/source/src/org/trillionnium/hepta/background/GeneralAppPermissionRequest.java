@@ -14,6 +14,8 @@ public final class GeneralAppPermissionRequest {
     public static final int VERSION=7;
     public static final long MAX_PREPARATION_MS=21500;
     public static final String SCHEMA="hepta.general-app-permission-preparation.v1";
+    public static final String RUNTIME_HANDOFF="same-owner-after-visible-bind.v1";
+    public static final String RUNTIME_SCHEMA="hepta.general-app-permission-preparation.runtime-handoff.v1";
     private static final Set<String> OPS=Collections.unmodifiableSet(new LinkedHashSet<String>(Arrays.asList(
             "prepare","prepare_state","permission_window","prepare_done")));
     public final String operation,requestId,generation,packageName,targetSha256,scopeSha256;
@@ -21,6 +23,7 @@ public final class GeneralAppPermissionRequest {
     public final long deadline,started,preparationDeadline;
     public final int windowId,taskId;
     public final PublicPermissionControllerUi.Locator controllerUi;
+    public final boolean runtimeHandoff;
 
     private GeneralAppPermissionRequest(Map<String,Object> m)throws BrokerProtocol.Refusal{
         operation=string(m,"op");
@@ -28,6 +31,11 @@ public final class GeneralAppPermissionRequest {
                 "deadline_elapsed_ms","package","target_sha256","display_scope_sha256","owner_task_id","owner_sha256",
                 "authorization_sha256","owner_goal_sha256","preparation_id","preparation_started_elapsed_ms",
                 "preparation_deadline_elapsed_ms"));
+        runtimeHandoff=m.containsKey("controller_runtime_handoff");
+        if(runtimeHandoff){
+            fields.add("controller_runtime_handoff");
+            need(RUNTIME_HANDOFF.equals(string(m,"controller_runtime_handoff")),"GENERAL_PERMISSION_HANDOFF_DOMAIN");
+        }
         if("prepare".equals(operation))fields.add("controller_ui_locator");
         if("permission_window".equals(operation))fields.addAll(Arrays.asList("window_id","task_id"));
         need(m.keySet().equals(fields)&&number(m,"version")==VERSION&&OPS.contains(operation),"GENERAL_PERMISSION_FIELDS");
@@ -73,28 +81,57 @@ public final class GeneralAppPermissionRequest {
      * replay a launch or manufacture a PermissionWindowObservation. */
     static final class Sequence {
         private final GeneralAppPermissionRequest first;
+        private final BrokerProtocol.Config admittedConfig;
+        private boolean runtimeHandoffIssued;
         Sequence(GeneralAppPermissionRequest request,BrokerProtocol.Config config,long now)throws BrokerProtocol.Refusal{
             need(request!=null&&"prepare".equals(request.operation),"GENERAL_PERMISSION_FIRST_REQUEST");
-            request.authenticate(config);current(request,now);first=request;
+            request.authenticate(config);current(request,now);first=request;admittedConfig=config;
         }
         void require(GeneralAppPermissionRequest request,BrokerProtocol.Config config,long now,boolean preparing)throws BrokerProtocol.Refusal{
             need(request!=null&&!"prepare".equals(request.operation)&&preparing,"GENERAL_PERMISSION_PREPARATION_RETIRED");
             request.authenticate(config);current(request,now);
             need(first.preparationId.equals(request.preparationId)&&first.ownerGoalSha256.equals(request.ownerGoalSha256)
                     &&first.authorizationSha256.equals(request.authorizationSha256)&&first.started==request.started
-                    &&first.preparationDeadline==request.preparationDeadline,"GENERAL_PERMISSION_SEQUENCE_CHANGED");
+                    &&first.preparationDeadline==request.preparationDeadline&&first.runtimeHandoff==request.runtimeHandoff,
+                    "GENERAL_PERMISSION_SEQUENCE_CHANGED");
+        }
+        synchronized RuntimeHandoff handoff(GeneralAppPermissionRequest request,BrokerProtocol.Config config,long now)throws BrokerProtocol.Refusal{
+            need(request==first&&config==admittedConfig&&first.runtimeHandoff&&!runtimeHandoffIssued,
+                    "GENERAL_PERMISSION_HANDOFF_SEQUENCE");
+            request.authenticate(config);current(request,now);
+            runtimeHandoffIssued=true;
+            return new RuntimeHandoff(this);
         }
         private static void current(GeneralAppPermissionRequest request,long now)throws BrokerProtocol.Refusal{
             need(now>=request.started&&now<request.deadline&&now<request.preparationDeadline,"GENERAL_PERMISSION_PREPARATION_EXPIRED");
         }
     }
+    /** No deserializer or public constructor: only Sequence.handoff creates it. */
+    static final class RuntimeHandoff {
+        private final Sequence sequence;
+        private boolean consumed;
+        private RuntimeHandoff(Sequence sequence){this.sequence=sequence;}
+        synchronized void claim(PublicPermissionControllerUi.Session scope,PublicPermissionControllerUi.Locator locator,long now){
+            GeneralAppPermissionRequest first=sequence.first;
+            if(consumed||!sequence.runtimeHandoffIssued||!first.runtimeHandoff||first.controllerUi!=locator
+                    ||scope==null||!first.generation.equals(scope.generation)||!first.scopeSha256.equals(scope.sha256)
+                    ||!first.ownerSha256.equals(scope.ownerSha256)||scope.appUid!=locator.uid||scope.targetUserId!=10
+                    ||first.started<scope.createdElapsedMs||first.preparationDeadline>scope.expiresElapsedMs-30000
+                    ||now<first.started||now>=first.deadline||now>=first.preparationDeadline)
+                throw new IllegalArgumentException("CONTROLLER_UI_HANDOFF_SEQUENCE");
+            consumed=true;
+        }
+        String preparationId(){return sequence.first.preparationId;}
+        long deadline(){return sequence.first.preparationDeadline;}
+    }
     public Map<String,Object> evidence(){
-        Map<String,Object> m=new LinkedHashMap<String,Object>();m.put("schema",SCHEMA);m.put("input_protocol_version",VERSION);
+        Map<String,Object> m=new LinkedHashMap<String,Object>();m.put("schema",runtimeHandoff?RUNTIME_SCHEMA:SCHEMA);m.put("input_protocol_version",VERSION);
         m.put("request_id",requestId);m.put("operation",operation);m.put("generation",generation);
         m.put("owner_task_id",ownerTask);m.put("owner_sha256",ownerSha256);m.put("authorization_sha256",authorizationSha256);
         m.put("owner_goal_sha256",ownerGoalSha256);m.put("preparation_id",preparationId);
         m.put("preparation_started_elapsed_ms",started);m.put("preparation_deadline_elapsed_ms",preparationDeadline);
         m.put("target_sha256",targetSha256);m.put("display_scope_sha256",scopeSha256);
+        if(runtimeHandoff)m.put("controller_runtime_handoff",RUNTIME_HANDOFF);
         m.put("permission_grant_supported",false);m.put("business_model_decision",false);
         m.put("permission_input_authorized",false);m.put("serialized_evidence_is_authority",false);
         return Collections.unmodifiableMap(m);

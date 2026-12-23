@@ -80,3 +80,9 @@ cohort. targeted_rebuild541 and mandatory_grammar_patch separately identify
 the current two replacements. Existing worker source and license bytes remain
 unchanged. The application public build consumes their fixed output pins and
 does not independently reproduce the native cross-compile.
+
+## 545 complete source and retained recipe
+
+The exact modified sampling.cpp, generated runtime-pins.h and original source/build notes are now in source/native/runtime-candidates/mobi0510/failclosed-source/. The corresponding public recipe is external-sources/mobi0510/failclosed/REBUILD_ARM_R3.py. Its five location assignments are explicit arguments; every original function body and native check is retained. PUBLIC-SOURCE-BOUNDARY.json records the private-location original and separate derivative hashes. The retained SOURCE.json builder reference describes that historical original, not the derivative.
+
+This export has not repeated the native cross-compile or established arbitrary-path portability of the complete historical compilation database. The exact external source, compiler, build metadata and link-input cohorts remain prerequisites. The original 72 successful native commands and later failed summary are retained alongside the separate successful read-only postcheck. All 71 packaged native bytes equal public544 and qualified541.

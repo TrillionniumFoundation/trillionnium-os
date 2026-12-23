@@ -1,19 +1,23 @@
-# Hepta local Android — 0.544.0-local-bg-litert
+# Hepta local Android — 0.545.0-local-bg-litert
 
-This source export preserves the complete 541 application and incorporates the reviewed 543 product preparation and task presentation changes. It contains the same 715-file public source projection, including all 526 production Java sources. The complete source parent is 541; the separately observed installed predecessor used by normal upgrade preparation is 543.
+This export contains all 526 production Java sources and the exact 719-file public source projection of the frozen 545 build. It updates the published 544 tree while retaining its product preparation and task presentation work. The production source parent is 543; the public comparison base is 544. Those source identities do not establish the version currently installed on a phone.
 
-## Changes in 544
+## Changes in 545
 
-- The explicit calendar date-only v2 contract derives a date point from the observed month, all seven literal dates in the target row, their geometry and the original target glyph. A lower currency annotation is optional audit data. It does not establish or report a fare. Present annotations still undergo bounded-box, non-overlap and ambiguity checks; missing dates, low-confidence date digits, unexpected text and the fixed update toast still refuse the reading. The historical price and date-only v1 contracts remain separate.
-- Product preparation distinguishes an accepted initial Back from a later unclaimed search proposal. Its bounded fresh observation and discard paths preserve the original owner, final input checks, deadline and one-use claims. An unknown dispatched input does not become a retry.
-- The task view distinguishes the current input, a running original task, a previous result and pending cleanup. It retains complete error details, separates display creation from business completion, and does not treat recovery as a successful business run.
+- General task initialization can use a one-use runtime handoff after the original strictly visible controller binding succeeds. The handoff retains the original UID, display, task, live peer, ownership and expiry checks. Leaving before that initial binding still has no handoff; permission prompts and other operations requiring a visible owner retain that requirement. A historical JSON receipt never grants input or cleanup authority.
+- Calendar date-only readings retain complete month and seven-day geometry, date confidence and original graph checks. An absent or low-confidence price annotation does not certify or block a date merely as a fare. Present auxiliary geometry still has bounded, non-overlap and ambiguity checks. Actual fares remain governed by the separate results-page contract. The current reader is paired to the exact 545 fields; older date-only records remain explicitly historical.
+- Complete queries without an app name can enter the typed flight contract after the existing installed-app selection has bound Ctrip. Absolute date, route, one-way intent and explicit no-order/no-payment limits remain required. The owner text is preserved; routes and dates are not guessed.
+- The accepted-initial-Back product workflow and task presentation from 544 remain intact. Successful native input, a fresh observation and business completion remain separate facts.
+- The complete Mini4.7 mandatory-grammar `common/sampling.cpp` and generated `runtime-pins.h` are now included, with a parameterized copy of the original native rebuild recipe. All 71 native payload members remain byte-for-byte equal to 544 and qualified 541.
 
-The 71 native members, dependency DEX and all other runtime files are unchanged from 541. This includes the two Mini4.7 grammar fail-closed replacements and the separate MiniCPM5 eleven-library addition. The source does not restore the older 60-library runtime.
+The existing MiniCPM5 15B-A2.5B candidate remains a separate runtime. Its source, licenses, original eleven-member addition and cleanup contracts are retained. This export contains no model weights.
 
 ## Evidence and limits
 
-STATUS.json describes source verification, unsigned public reconstruction and HOST qualification separately. The public reconstruction is neither signed nor installed. This export does not claim a phone business pass, current device configuration or independent hardware execution.
+`HOST-QUALIFICATION545.json` records the original complete production-JAR qualification and the supplemental Xiaomi runtime check as separate evidence. It distinguishes new execution from inherited qualification. Main handoff, calendar/flight, product and reader checks use HOST fixtures; the Main physical-screen lifecycle and real Binder transfer have not been established by those tests.
 
-The four public regression sources from 541 remain byte-for-byte unchanged. Two additional test sources use authored calendar nodes/OCR boxes and authored task envelopes. They do not distribute original phone observations or perform Android input, capture, OCR or model inference. The formal qualification retains its own private evidence and prior failed records; public tests do not replace it.
+`STATUS.json` separates source publication, independent unsigned reconstruction, production signing, installation and phone business acceptance. A source publication or a HOST pass is not a phone acceptance result. Historical numbered reports retain their original values, including failures and pending fields.
 
-See BUILD.md, tests/contract-regressions/README.md and NATIVE-SOURCES.md. External binaries, SDKs, model weights, credentials, phone records and screenshots are not included. Historical numbered reports keep their original version and scope.
+All six public authored regression sources inherited from 544 are preserved. Their own version scopes are described in `tests/contract-regressions/README.md`; they were not rerun merely to publish 545. Private original phone observations, raw OCR, screenshots, task files and account information remain outside Git.
+
+See `BUILD.md`, `NATIVE-SOURCES.md` and `PUBLIC-SOURCE-BOUNDARY.json` for exact source and reconstruction boundaries. External binaries, SDKs and credentials are supplied separately under their own terms.

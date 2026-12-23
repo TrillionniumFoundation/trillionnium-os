@@ -214,9 +214,12 @@ final class GeneralAppSession {
         // the no-business-dispatch rejection domain, even if they throw.
         if(attempt!=null)attempt.handoff();
         Run run=new Run(this,selected,intent,authorization,automatic,permissionStart);
+        if(permissionStart!=null)permissionStart.bindRun(run,attempt,app);
         GeneralAppStartMemory.requireSame(runtime,run.runtime);
         if(attempt==null)begin(run);else beginWithStartEvidence(run,attempt);
-        state(run,automatic?"正在读取工作资料应用，解析本次指令的目标……":"正在核验所选应用，准备本机模型任务……");
+        state(run,permissionStart!=null&&permissionStart.runtimeHandoff
+                ?"正在准备本次任务；后台身份交接完成前请保持此控制页可见。"
+                :automatic?"正在读取工作资料应用，解析本次指令的目标……":"正在核验所选应用，准备本机模型任务……");
         try{GeneralAppForegroundService.request(app,run.task);startWorker(run,"hepta-general-app");}
         catch(RuntimeException failure){run.stop();finish(run,"后台任务保持服务未开始："+HeptaAccessibilityService.message(failure));throw failure;}
     }
@@ -1052,7 +1055,14 @@ final class GeneralAppSession {
                     throw new IllegalStateException("所选应用任务需要同一实际本机运行时及其明确的文本或视觉 tools 能力");
                 if(GeneralAppPermissionPreparation.eligible(permissionStart,intent.owner,resource.target()))
                     permissionPreparation=new GeneralAppPermissionPreparation(this,permissionStart);
+                if(permissionPreparation!=null&&permissionPreparation.runtimeHandoffRequested())
+                    session.state(this,"正在核验本次启动身份；后台交接完成前请保持此控制页可见。");
                 resource.start(permissionPreparation);requireCurrent();
+                if(permissionPreparation!=null&&permissionPreparation.runtimeHandoffRequested()){
+                    if(!permissionPreparation.runtimeHandoffObserved())
+                        throw new IllegalStateException("GENERAL_PERMISSION_RUNTIME_HANDOFF_NOT_ACKNOWLEDGED");
+                    session.state(this,"后台启动身份已交接，可以切换主屏应用。若需要权限选择或操作确认，请返回 Hepta 处理原请求。");
+                }
                 pageRead.bind(this);
                 readTask.bindSelected(selected.choice,resource.target(),resource.generation,authorization.sha256,
                         resource.display,workDeadline());

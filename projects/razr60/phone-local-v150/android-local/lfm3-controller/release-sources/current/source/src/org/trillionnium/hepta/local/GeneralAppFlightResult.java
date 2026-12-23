@@ -79,6 +79,15 @@ final class GeneralAppFlightResult {
         private static final Pattern COMMON_SHORT_ROUTE_FIRST=Pattern.compile(COMMON_SHORT_PREFIX+COMMON_SHORT_ROUTE
                 +"(?:的|[，,])?"+SPACE+COMMON_SHORT_DATE+SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_SUFFIX);
 
+        // App selection is a separate local-model step. A complete unnamed
+        // query keeps the original owner bytes; the existing bound-package
+        // check still limits flight execution to the selected Ctrip resource.
+        private static final String UNNAMED_SHORT_PREFIX="(?:请)?(?:帮我)?"+SPACE+"(?:查询|查一下|查下|查)"+SPACE;
+        private static final Pattern UNNAMED_SHORT_DATE_FIRST=Pattern.compile(UNNAMED_SHORT_PREFIX+COMMON_SHORT_DATE
+                +SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_ROUTE+COMMON_SHORT_SUFFIX);
+        private static final Pattern UNNAMED_SHORT_ROUTE_FIRST=Pattern.compile(UNNAMED_SHORT_PREFIX+COMMON_SHORT_ROUTE
+                +"(?:的|[，,])?"+SPACE+COMMON_SHORT_DATE+SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_SUFFIX);
+
         static Spec parse(String owner){
             if(owner==null||owner.length()>4096)return new Spec(null,null,null,0,"OWNER_NOT_SUPPORTED");
             Matcher m=OWNER.matcher(owner);boolean natural=false,shortQuery=false;
@@ -89,6 +98,8 @@ final class GeneralAppFlightResult {
                     if(!m.matches()){
                         m=COMMON_SHORT_DATE_FIRST.matcher(owner);
                         if(!m.matches())m=COMMON_SHORT_ROUTE_FIRST.matcher(owner);
+                        if(!m.matches())m=UNNAMED_SHORT_DATE_FIRST.matcher(owner);
+                        if(!m.matches())m=UNNAMED_SHORT_ROUTE_FIRST.matcher(owner);
                         if(!m.matches())return new Spec(null,null,null,0,"COMPLETE_QUERY_OWNER_NOT_RECOGNIZED");
                     }
                 }

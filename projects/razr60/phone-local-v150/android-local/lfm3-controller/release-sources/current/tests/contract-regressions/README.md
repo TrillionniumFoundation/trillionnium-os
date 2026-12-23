@@ -25,3 +25,7 @@ PublicCalendarDateOnlyV2Test uses a newly authored 19-node calendar tree and syn
 PublicTaskPresentationTest preserves the qualified task-view checks with fixed synthetic task IDs and an authored instruction. It does not claim to render or interact with Android. No original device task ID is distributed.
 
 Compile these two sources using Java 17 --release 17 and the same complete-JAR/dependency classpath. Run org.trillionnium.hepta.local.PublicCalendarDateOnlyV2Test with the complete JAR and a fresh output JSON path; run org.trillionnium.hepta.local.PublicTaskPresentationTest with the complete JAR. Both production origins must be the complete JAR, with no production overlay.
+
+## Version scope in public 545
+
+All six source files above are preserved byte-for-byte from public544. This export has not rerun them and does not relabel their historical results as 545 execution. In particular, PublicCalendarDateOnlyV2Test belongs to the 544 field dialect; use its original 544 JAR to reproduce that historical result. The 545 paired reading keeps a distinct current nullable-auxiliary contract. Its actual complete-JAR legacy/current/date/flight qualification is summarized in HOST-QUALIFICATION545.json. Private original phone fixtures remain excluded, and no old expectation was edited to manufacture a new pass.

@@ -195,10 +195,10 @@ public final class PublicOwnGroupPhysicalFence {
         // Complete observed task tuples, not Binder ownership or action rights.
         final Map<Integer,String[]> tasks=new LinkedHashMap<Integer,String[]>();
     }
-    private static Hierarchy activities(String raw,int targetUser,PublicPermissionControllerUi.Bound controller,PersonalMain personal){
+    private static Hierarchy activities(String raw,int targetUser,PublicPermissionControllerUi.Observation controller,PersonalMain personal){
         return activities(raw,targetUser,controller,personal,null);
     }
-    private static Hierarchy activities(String raw,int targetUser,PublicPermissionControllerUi.Bound controller,PersonalMain personal,SelectedPhysical selected){
+    private static Hierarchy activities(String raw,int targetUser,PublicPermissionControllerUi.Observation controller,PersonalMain personal,SelectedPhysical selected){
         String text=checked(raw,"ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)");
         ProfileTaskFragments.Census fragments=ProfileTaskFragments.parse(raw);
         String end="\nActivityTaskSupervisor state:\n";need(text.indexOf(end)>=0&&text.indexOf(end)==text.lastIndexOf(end),"PHYSICAL_HIERARCHY_END_MISSING");
@@ -417,15 +417,15 @@ public final class PublicOwnGroupPhysicalFence {
         }
     }
     private static Map<Integer,String> windows(String raw,Hierarchy hierarchy,Map<Integer,DisplayFacts> displays,int targetUser,
-            PublicPermissionControllerUi.Bound controller,PersonalMain personal){
+            PublicPermissionControllerUi.Observation controller,PersonalMain personal){
         return windows(raw,hierarchy,displays,targetUser,controller,personal,null);
     }
     private static Map<Integer,String> windows(String raw,Hierarchy hierarchy,Map<Integer,DisplayFacts> displays,int targetUser,
-            PublicPermissionControllerUi.Bound controller,PersonalMain personal,SelectedPhysical selected){
+            PublicPermissionControllerUi.Observation controller,PersonalMain personal,SelectedPhysical selected){
         return windows(raw,hierarchy,displays,targetUser,controller,personal,selected,null);
     }
     private static Map<Integer,String> windows(String raw,Hierarchy hierarchy,Map<Integer,DisplayFacts> displays,int targetUser,
-            PublicPermissionControllerUi.Bound controller,PersonalMain personal,SelectedPhysical selected,InitializationFocusProbe probe){
+            PublicPermissionControllerUi.Observation controller,PersonalMain personal,SelectedPhysical selected,InitializationFocusProbe probe){
         String text=checked(raw,"WINDOW MANAGER DISPLAY CONTENTS (dumpsys window displays)");
         List<Matcher> heads=matches("^  Display: mDisplayId=([0-9]+)\\b[^\\r\\n]*$",text);Set<Integer> seen=new HashSet<Integer>();
         Map<Integer,String> out=new LinkedHashMap<Integer,String>();
@@ -1851,7 +1851,7 @@ public final class PublicOwnGroupPhysicalFence {
     /** The ordinary physical parser stays strict. Only the current broker owner
      * may supply this in-memory validated pair for a single initialization read. */
     static Map<Integer,String> captureOwnedInitialization(String activities,String windows,String recent,
-            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Bound controller,
+            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Observation controller,
             OwnedPair owned)throws Exception{
         need(owned!=null&&target!=null&&owned.target.same(target)&&owned.display>1,
                 "PHYSICAL_INITIALIZATION_OWNED_PROOF_REQUIRED");
@@ -1869,7 +1869,7 @@ public final class PublicOwnGroupPhysicalFence {
     /** Current normal public read: complete current census, old dormant history,
      * and the original physical hierarchy/window joins share one bounded read. */
     static Map<Integer,String> captureCurrentHistory(String activities,String windows,String recent,
-            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Bound controller,
+            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Observation controller,
             PublicDormantRecentRead current)throws Exception{
         return captureCurrentHistory(activities,windows,recent,displays,target,controller,current,false);
     }
@@ -1877,7 +1877,7 @@ public final class PublicOwnGroupPhysicalFence {
      * unrelated personal-task page change from the target's admission facts.
      * The strict audit/recovery entries and unknown joins remain unchanged. */
     static Map<Integer,String> captureCurrentInitializationPresentation(String activities,String windows,String recent,
-            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Bound controller,
+            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Observation controller,
             PublicDormantRecentRead current)throws Exception{
         need(current!=null&&current.pair!=null&&current.pair.initializationChainProbe
                 &&target!=null&&current.pair.target.same(target)&&current.pair.display>1,
@@ -1885,7 +1885,7 @@ public final class PublicOwnGroupPhysicalFence {
         return captureCurrentHistory(activities,windows,recent,displays,target,controller,current,true);
     }
     private static Map<Integer,String> captureCurrentHistory(String activities,String windows,String recent,
-            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Bound controller,
+            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Observation controller,
             PublicDormantRecentRead current,boolean observeKnownPhysicalPresentation)throws Exception{
         need(current!=null&&target!=null&&current.target.same(target),"PHYSICAL_CURRENT_HISTORY_READ_REQUIRED");
         RecentCensus census=current.claim(recent,target,current.live);
@@ -1989,24 +1989,24 @@ public final class PublicOwnGroupPhysicalFence {
      * in the projection. This never suppresses an owned/background task or
      * changes strict capture(), which remains the recovery/diagnostic entry. */
     static Map<Integer,String> captureControllerInitialization(String activities,String windows,String recents,
-            Map<Integer,DisplayFacts> displays,int targetUser,PublicPermissionControllerUi.Bound controller){
+            Map<Integer,DisplayFacts> displays,int targetUser,PublicPermissionControllerUi.Observation controller){
         return captureControllerInitialization(activities,windows,recents,displays,targetUser,controller,null);
     }
     static Map<Integer,String> captureControllerInitialization(String activities,String windows,String recents,
-            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Bound controller){
+            Map<Integer,DisplayFacts> displays,ProfileInstallation target,PublicPermissionControllerUi.Observation controller){
         need(target!=null&&target.profile.userId==10,"PHYSICAL_TARGET_SCOPE_REQUIRED");
         return captureControllerInitialization(activities,windows,recents,displays,target.profile.userId,controller,target);
     }
     private static Map<Integer,String> captureControllerInitialization(String activities,String windows,String recents,
-            Map<Integer,DisplayFacts> displays,int targetUser,PublicPermissionControllerUi.Bound controller,ProfileInstallation target){
+            Map<Integer,DisplayFacts> displays,int targetUser,PublicPermissionControllerUi.Observation controller,ProfileInstallation target){
         return captureControllerInitialization(activities,windows,recents,displays,targetUser,controller,target,null);
     }
     private static Map<Integer,String> captureControllerInitialization(String activities,String windows,String recents,
-            Map<Integer,DisplayFacts> displays,int targetUser,PublicPermissionControllerUi.Bound controller,ProfileInstallation target,RecentCensus reviewed){
+            Map<Integer,DisplayFacts> displays,int targetUser,PublicPermissionControllerUi.Observation controller,ProfileInstallation target,RecentCensus reviewed){
         return captureControllerInitialization(activities,windows,recents,displays,targetUser,controller,target,reviewed,null);
     }
     private static Map<Integer,String> captureControllerInitialization(String activities,String windows,String recents,
-            Map<Integer,DisplayFacts> displays,int targetUser,PublicPermissionControllerUi.Bound controller,ProfileInstallation target,RecentCensus reviewed,
+            Map<Integer,DisplayFacts> displays,int targetUser,PublicPermissionControllerUi.Observation controller,ProfileInstallation target,RecentCensus reviewed,
             InitializationFocusProbe probe){
         need(targetUser==10&&controller!=null&&displays!=null&&displays.size()==2&&displays.containsKey(0)&&displays.containsKey(1)
                 &&displays.get(0).id==0&&displays.get(1).id==1&&!displays.get(0).uniqueId.equals(displays.get(1).uniqueId),

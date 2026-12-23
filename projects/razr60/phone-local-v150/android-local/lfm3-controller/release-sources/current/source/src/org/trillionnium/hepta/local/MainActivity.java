@@ -1007,7 +1007,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             final GeneralAppBudget budget=selectedGeneralBudget();
             NativeAppGoal permissionGoal=GeneralAppPermissionPreparation.recognizedOwner(owner);
             GeneralAppPermissionPreparation.Start permissionStart=permissionGoal==null?null:
-                    GeneralAppPermissionPreparation.Start.fromOwnerButton(permissionGoal,controllerUiFromOwnerButton(owner));
+                    GeneralAppPermissionPreparation.Start.fromOwnerButtonWithRuntimeHandoff(this,permissionGoal,controllerUiFromOwnerButton(owner),attempt);
             if(!automatic)GeneralAppPreferences.requireSaved(this,generalSelection);
             // All following exceptions belong to Session's own recorded boundary
             // or to an admitted/unknown handoff, never to this UI preparation catch.

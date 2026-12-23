@@ -120,7 +120,7 @@ public final class BackgroundDisplayBroker {
     // Only the object actually returned by this session's create API. Never reconstructed from an id or wire.
     private volatile VirtualDisplay publicCreateReturnedHandle;
     private volatile PublicOwnGroupTaskFence publicTaskFence;
-    private volatile PublicPermissionControllerUi.Bound permissionControllerUi;
+    private volatile PublicPermissionControllerUi.Observation permissionControllerUi;
     private int activeRequestPeerPid=-1;
     private volatile PublicPersonalNotesCustody publicNotesCustody;
     private volatile PublicPersonalNotesReader publicNotesReader;
@@ -556,9 +556,15 @@ public final class BackgroundDisplayBroker {
                     PublicOwnGroupPolicy.Scope scope=config.publicOwnGroupScope;
                     PublicPermissionControllerUi.Session originScope=new PublicPermissionControllerUi.Session(scope.sha256,scope.generation,
                             scope.ownerSha256,scope.appUid,scope.targetUserId,scope.createdElapsedMs,scope.expiresElapsedMs);
-                    permissionControllerUi=PublicPermissionControllerUi.bind(r.controllerUi,originScope,
+                    PublicPermissionControllerUi.Bound visibleStart=PublicPermissionControllerUi.bind(r.controllerUi,originScope,
                             config.ownerUid,activeRequestPeerPid,BackgroundTaskOrganizer.readOnlyControllerTask(
                             activityTasks,displays,r.controllerUi.task,r.controllerUi.display,()->Math.min(r.deadline,expires)),displayId,SystemClock.elapsedRealtime());
+                    // Strict visible bind precedes the only private runtime
+                    // handoff; all old non-General/legacy paths retain Bound.
+                    permissionControllerUi=r.generalPermission!=null&&r.generalPermission.runtimeHandoff
+                            ?visibleStart.handoff(originScope,generalPermissionSequence.handoff(r.generalPermission,config,SystemClock.elapsedRealtime()),
+                                    config.ownerUid,activeRequestPeerPid,SystemClock.elapsedRealtime())
+                            :visibleStart;
                 }
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_PHYSICAL_BASELINE);
                 permissionPhysicalBaseline=permissionPhysicalFence(r);permissionProjectionBaseline=permissionProjectionCurrent;profilePreparing=true;

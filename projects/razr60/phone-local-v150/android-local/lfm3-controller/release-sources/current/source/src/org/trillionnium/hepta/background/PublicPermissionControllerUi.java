@@ -138,13 +138,32 @@ public final class PublicPermissionControllerUi {
         }
     }
 
-    public static final class Bound {
+    /** Closed broker-side observation hierarchy. No wire constructor, external
+     * implementation or effect method exists. The original Bound stays strict. */
+    public abstract static class Observation {
+        private Observation(){}
+        public abstract void requirePeer(int uid,int pid);
+        public abstract void recheck(Task actual,long now);
+        abstract int task();
+        abstract int display();
+        abstract String component();
+        abstract int uid();
+        abstract int rootTask();
+        abstract int ownedDisplay();
+        abstract void requireValid();
+        abstract boolean taskRow(int display,int task,int user,String affinity,String intent);
+        abstract boolean activityRow(int display,int task,int user,String component);
+        public abstract Map<String,Object> evidence();
+    }
+
+    public static final class Bound extends Observation {
         private final Locator locator;
         private final Session scope;
         private final Task original;
         private final int ownedDisplay;
         private long observed;
         private boolean refused;
+        private boolean runtimeHandedOff;
         private Bound(Locator locator,Session scope,int peerUid,int peerPid,
                 Task actual,int ownedDisplay,long now){
             need(locator!=null&&scope!=null&&scope.targetUserId==10&&ownedDisplay>1
@@ -180,6 +199,21 @@ public final class PublicPermissionControllerUi {
                 observed=now;
             }catch(RuntimeException invalid){refused=true;throw invalid;}
         }
+        /** Only the exact admitted General sequence can consume the already
+         * visible, framework-bound start. No serialized evidence enters here. */
+        synchronized RuntimeIdentity handoff(Session expected,GeneralAppPermissionRequest.RuntimeHandoff grant,
+                int peerUid,int peerPid,long now){
+            try{
+                need(!refused&&!runtimeHandedOff&&expected==scope&&grant!=null,
+                        "CONTROLLER_UI_HANDOFF_OWNER");
+                requirePeer(peerUid,peerPid);
+                need(now>=observed&&now-locator.captured<=MAX_START_AGE_MS&&now<scope.expiresElapsedMs,
+                        "CONTROLLER_UI_HANDOFF_CLOCK");
+                grant.claim(scope,locator,now);
+                runtimeHandedOff=true;
+                return new RuntimeIdentity(this,grant,now);
+            }catch(RuntimeException invalid){refused=true;throw invalid;}
+        }
         int task(){return locator.task;}
         int display(){return locator.display;}
         String component(){return locator.component;}
@@ -203,6 +237,73 @@ public final class PublicPermissionControllerUi {
             out.put("component",locator.component);out.put("actual_task_token_retained",true);out.put("observed_elapsed_ms",observed);
             out.put("observation_valid",!refused);
             out.put("serialized_locator_grants_authority",false);out.put("physical_input_authorized",false);
+            return Collections.unmodifiableMap(out);
+        }
+    }
+
+    /** Runtime identity derived once from an actual visible Bound and the
+     * original authenticated General preparation. It is never a VisibleOwner,
+     * OwnerChoice, input permit or cleanup permit. Visibility is observation
+     * after handoff; all other original TaskInfo identity remains mandatory. */
+    public static final class RuntimeIdentity extends Observation {
+        private final Bound start;
+        private final GeneralAppPermissionRequest.RuntimeHandoff grant;
+        private final long visibleObserved,handoff;
+        private long observed;
+        private boolean visible=true;
+        private RuntimeIdentity(Bound start,GeneralAppPermissionRequest.RuntimeHandoff grant,long now){
+            this.start=start;this.grant=grant;visibleObserved=start.observed;handoff=now;observed=now;
+        }
+        public synchronized void requirePeer(int uid,int pid){start.requirePeer(uid,pid);}
+        public synchronized void recheck(Task actual,long now){
+            synchronized(start){
+                try{
+                    need(!start.refused&&start.runtimeHandedOff&&now>=observed
+                            &&now<start.scope.expiresElapsedMs&&now<grant.deadline(),
+                            "CONTROLLER_RUNTIME_LEASE_OR_CLOCK");
+                    Locator locator=start.locator;
+                    need(actual!=null&&actual.id==locator.task&&actual.display==locator.display
+                            &&actual.display!=start.ownedDisplay&&actual.user==0&&actual.uid==locator.uid
+                            &&actual.topUid==locator.uid&&actual.token!=null&&actual.running&&actual.activities==1
+                            &&locator.component.equals(actual.intentComponent)&&locator.component.equals(actual.base)
+                            &&locator.component.equals(actual.top)&&locator.component.equals(actual.real)
+                            &&(actual.orig==null||locator.component.equals(actual.orig)),
+                            "CONTROLLER_RUNTIME_ACTUAL_TASK_INVALID");
+                    if(locator.background){
+                        need(actual.parent<0&&actual.backgroundState!=null,"CONTROLLER_UI_BACKGROUND_STATE_MISSING");
+                        actual.backgroundState.require(locator);
+                    }
+                    need(actual.parent==start.original.parent&&Objects.equals(actual.token,start.original.token),
+                            "CONTROLLER_UI_TOKEN_OR_PARENT_CHANGED");
+                    observed=now;visible=actual.visible;
+                }catch(RuntimeException invalid){start.refused=true;throw invalid;}
+            }
+        }
+        int task(){return start.task();}
+        int display(){return start.display();}
+        String component(){return start.component();}
+        int uid(){return start.uid();}
+        int rootTask(){return start.rootTask();}
+        int ownedDisplay(){return start.ownedDisplay();}
+        synchronized void requireValid(){start.requireValid();}
+        boolean taskRow(int display,int task,int user,String affinity,String intent){
+            return start.taskRow(display,task,user,affinity,intent);
+        }
+        boolean activityRow(int display,int task,int user,String component){
+            return start.activityRow(display,task,user,component);
+        }
+        public synchronized Map<String,Object> evidence(){
+            Map<String,Object> out=new LinkedHashMap<String,Object>(start.evidence());
+            out.put("schema","hepta.permission-controller-runtime-observation.v1");
+            out.put("observed_elapsed_ms",observed);
+            out.put("start_visible_observed_elapsed_ms",visibleObserved);
+            out.put("handoff_elapsed_ms",handoff);
+            out.put("preparation_id",grant.preparationId());
+            out.put("preparation_deadline_elapsed_ms",grant.deadline());
+            out.put("controller_runtime_handoff",GeneralAppPermissionRequest.RUNTIME_HANDOFF);
+            out.put("start_visibility_required",true);out.put("runtime_visibility_required",false);
+            out.put("controller_currently_visible",visible);out.put("handoff_one_use",true);
+            out.put("user_permission_choice_authorized",false);out.put("serialized_evidence_is_authority",false);
             return Collections.unmodifiableMap(out);
         }
     }
