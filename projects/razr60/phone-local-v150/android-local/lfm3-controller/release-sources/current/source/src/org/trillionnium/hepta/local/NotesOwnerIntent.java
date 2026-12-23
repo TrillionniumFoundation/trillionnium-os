@@ -148,7 +148,7 @@ public final class NotesOwnerIntent {
 
 
     static final String GENERAL_NOTALLY_FORM = "general_named_notally_title_body.v1";
-    private static final String GENERAL_NOTALLY_NAME = "(?i:NotallyX|com\\.philkes\\.notallyx)";
+    private static final String GENERAL_NOTALLY_NAME = "(?i:NotallyX|Notally|com\\.philkes\\.notallyx)";
     private static final Pattern GENERAL_NOTALLY_PREFIX = Pattern.compile("\\A" + SPACE + POLITE
             + "在" + SPACE + GENERAL_NOTALLY_NAME
             + "(?=$|[ \\t，,。:：、/&+|]|里|中|新建|创建|写|和|与|及|以及|或)");
@@ -164,6 +164,12 @@ public final class NotesOwnerIntent {
             + "(?:并)?(?:核对|检查)标题(?:和|与)(?:正文|内容)"
             + "|保存后重新打开[，,]" + SPACE + "(?:核对|检查)标题(?:和|与)(?:正文|内容)"
             + "|保存后离开编辑页，[ \\t]*再从笔记列表重新打开，[ \\t]*逐字核对标题和正文)";
+    // A complete new-note-only restriction is part of the immutable OWNER.
+    // It adds no second action and does not remove a global write prohibition.
+    private static final String GENERAL_NOTALLY_NEW_ONLY_LIMIT =
+            "(?:[。.!！]" + SPACE
+                    + "只创建这条(?:测试)?(?:笔记|备忘录)[，,]" + SPACE
+                    + "不修改已有(?:笔记|备忘录))?";
     private static final String GENERAL_PLAIN_TITLE = "([^\\r\\n，,；;“”‘’\\\"'「」『』]{1,94})";
     private static final String GENERAL_PLAIN_BODY = "([^\\r\\n“”‘’\\\"'「」『』]{1,94})";
     private static final String GENERAL_PLAIN_BODY_BEFORE_REOPEN = "([^\\r\\n“”‘’\\\"'「」『』]{1,93}?[。.!！])";
@@ -192,7 +198,7 @@ public final class NotesOwnerIntent {
                     String body = bi < 0 ? (workflow ? GENERAL_PLAIN_BODY_BEFORE_REOPEN : GENERAL_PLAIN_BODY)
                             : quotedSpan(QUOTES[bi]);
                     String suffix = workflow ? (bi < 0 ? SPACE : SPACE + "[。.!！，,]?" + SPACE)
-                            + GENERAL_NOTALLY_REOPEN + END : (bi < 0 ? SPACE : END);
+                            + GENERAL_NOTALLY_REOPEN + GENERAL_NOTALLY_NEW_ONLY_LIMIT + END : (bi < 0 ? SPACE : END);
                     Matcher match = full(GENERAL_NOTALLY_HEAD + title + GENERAL_NOTALLY_BODY + body + suffix).matcher(owner);
                     if (!match.matches()) continue;
                     String exactTitle = owner.substring(match.start(1), match.end(1));

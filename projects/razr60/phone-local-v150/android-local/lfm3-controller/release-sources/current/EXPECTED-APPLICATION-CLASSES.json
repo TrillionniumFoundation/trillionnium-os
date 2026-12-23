@@ -3024,8 +3024,8 @@
     "sha256": "327735404d0308ac21550bf437e078eeedac237f353b6b4040a58a21621daf47"
   },
   "org/trillionnium/hepta/local/GeneralAppNoteFields.class": {
-    "bytes": 17198,
-    "sha256": "07228039ab27eaba3aaa80eccedb145cf6028859ab8b186b85ed7105b0edd0d8"
+    "bytes": 17238,
+    "sha256": "5c63f39b07bc5bc2a1175f4df67a5195b400d9e456ea974204300f8d1fe2dde6"
   },
   "org/trillionnium/hepta/local/GeneralAppNoteModelCleanup.class": {
     "bytes": 6846,
@@ -7033,11 +7033,11 @@
   },
   "org/trillionnium/hepta/local/NotesOwnerIntent$Result.class": {
     "bytes": 3178,
-    "sha256": "128e8698dbf681ceec2f1e6f79ee50334145264cc5d5537dd4592a90627de2dd"
+    "sha256": "26a1ad115431e06989d19eefc15e00f231b9ceb9e9cae5c1f24c478bd6004d89"
   },
   "org/trillionnium/hepta/local/NotesOwnerIntent.class": {
-    "bytes": 22036,
-    "sha256": "37fce73d4dece045600646dcc7b3a6e7067712979c1d6c958b3553efa3c5c907"
+    "bytes": 22235,
+    "sha256": "90fcf175743322bfb23922f4be94e46422c9f87954fdf8164c581b269522c3ae"
   },
   "org/trillionnium/hepta/local/NotesTaskPhaseGuard$1.class": {
     "bytes": 263,

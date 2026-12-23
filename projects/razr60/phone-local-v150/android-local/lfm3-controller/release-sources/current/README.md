@@ -1,46 +1,52 @@
-# Hepta 523 source candidate
+# Hepta 524 source candidate
 
-This unsigned, uninstalled candidate preserves the complete source parent 522,
-including calendar AX role rebinding, relative forms and note-model terminal
-cleanup. It adds ordinary-entry guidance, model-asset menu hints, strict
-Notally integral ownership comparison and the OCR min320 runtime patch.
+This candidate inherits the complete 523 production source and runtime. Its
+production changes are confined to two note-owner parsers and the Android
+version fields.
 
-## Behavior
+## Note request behavior
 
-The ordinary entry exposes existing background permission and manager controls.
-Model selection reports expected asset presence and length without loading
-weights. Existing full save-time model validation remains required. Help stays
-visible when General mode is off and explains the existing legacy Start route.
+The named Notally request grammar now accepts Notally, NotallyX and
+com.philkes.notallyx. A complete new-note request may end with the bounded
+restriction “只创建这条测试备忘录，不修改已有笔记。” after its save, reopen
+and verify workflow. The equivalent supported note/备忘录 variants are
+defined by the checked source grammar.
 
-Notally accepts identical Integer and Long ownership values after a JSON round
-trip. Truncation, non-integral representations, changed tasks, tokens, profiles,
-display ownership and live runs remain rejected.
+Title and body are read from the exact original owner string and retain their
+UTF-16 spans. The restriction applies to the new note; it does not become a
+global write prohibition. Global no-write requests, unknown application
+names, conditional requests, mixed deletion actions and quoted data that
+contains instruction-like text remain rejected. Parsing alone grants no tool
+authority. Current task, profile, display and origin guards remain required.
 
-Only the OCR RecPreprocessor preprocessBatch method changes: its normalized
-recognition canvas has a minimum width of 320. Pixel resize widths, normalized
-zero padding, the width cap, confidence thresholds and calendar guards remain
-unchanged. The model assets are unchanged.
+The 523 ordinary entry, model-menu guidance, numeric ownership checks,
+calendar observation logic and local model selection are retained. There is
+no change to model weights, model authority, networking permission, display
+isolation or cleanup behavior.
 
-## Build and regression results
+## Build and bounded regression evidence
 
-The public manifest lists 632 production files and 505 Java sources. The
-explicit-input reconstruction matches all 2,272 application classes, the full
-application JAR, primary DEX and resources of the owner candidate. Of the 81
-runtime members, 80 retain their previous bytes and classes2.dex uses the new
-pinned value. All 56 native libraries are unchanged.
+The public projection contains 632 production files and 505 Java sources.
+The explicit-input rebuild must reproduce all 2,272 application classes,
+the complete application JAR, primary DEX and compiled resources of the
+524 owner candidate. The public APK has a distinct source identity and omits
+private qualification assets, so its whole-file hash differs.
 
-The public runtime recipe independently reproduces the exact OCR DEX. Canonical
-comparison verifies all 1,234 other classes and all other methods of the one
-changed class. See runtime-ocr and OCR-RUNTIME-RESULT.json.
+All 81 runtime members are byte-identical to 523, including classes2.dex and
+all 60 shared libraries (56 under lib/arm64-v8a and four in LiteRT assets).
+The minimum OCR canvas width of 320 is inherited unchanged. The historical
+523 OCR recipe and receipt are retained as runtime provenance; they are not
+a new runtime modification or a phone result for 524.
 
-The final public production JAR passes 54 filesystem menu checks and 33 Notally
-ownership checks without production stubs. Test sources and pinned results are
-included. Sparse files are removed; no model weights or phone actions are used
-by these regression tests.
+The complete 524 JAR is qualified with 33 numeric Notally-origin checks,
+54 model-menu filesystem checks, 26 note-owner grammar cases with 185
+assertions, and 10 private original-image geometry cases with 1,371 checks.
+The geometry and grammar qualification sources and private records remain in
+the owner's retained build evidence. The public 33- and 54-check test sources
+are retained. No production stubs, model inference or phone operation is
+used by these host checks.
 
-The public APK carries a separate source identity and excludes private
-qualification members, so its whole APK hash differs from the owner build.
-These receipts establish build consistency, bounded Java behavior and offline
-runtime reproducibility. Signing, installation, controller admission, phone
-OCR and business acceptance are separate. STATUS.json records that boundary.
-Private captures, task records, credentials and device identifiers are excluded.
+Signing, installation, controller admission and actual phone business
+acceptance remain separate. STATUS.json reports this export's scope.
+Private screenshots, task records, credentials and device identifiers are
+not distributed.

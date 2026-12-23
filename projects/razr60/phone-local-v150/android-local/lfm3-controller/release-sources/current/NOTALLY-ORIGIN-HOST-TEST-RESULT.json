@@ -2,8 +2,8 @@
   "android_operations": 0,
   "checks": 33,
   "compiled_app": {
-    "bytes": 6629216,
-    "sha256": "46b14a654f8307a1385d1fe307758d7229cf1234b458c67b9054ed5123580c6e"
+    "bytes": 6629285,
+    "sha256": "c5c97918fecb385e55a91149c7dc575f2f345172d3c2ef03e9ab1bdafd066028"
   },
   "failures": 0,
   "installed": false,
@@ -11,7 +11,7 @@
   "passed": true,
   "phone_operations": 0,
   "production_stubs": false,
-  "schema": "hepta.notally-origin523.host-test.v1",
+  "schema": "hepta.notally-origin524.host-test.v1",
   "scope": "Real requireEdit with synthetic identity evidence; strict integral comparisons, rejection of truncation, non-integral identity values and changed ownership.",
   "signed": false,
   "stderr": {

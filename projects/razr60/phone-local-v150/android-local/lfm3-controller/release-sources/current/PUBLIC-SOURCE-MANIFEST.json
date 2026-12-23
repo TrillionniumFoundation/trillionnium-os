@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4513,
-      "sha256": "39ff5621e04996b3ce4c87bfd2fe9c56ec30dbe3258f89caf0d73fa682ef2efe"
+      "sha256": "67cd381d8594fdc4285a09e9389e871a7b038523a8eba6c0d21a940d4d39cb54"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -1285,8 +1285,8 @@
       "sha256": "0fa552698a488e04ad632ceda1449650796a3aa6c0acde742660f36a014a2d28"
     },
     "src/org/trillionnium/hepta/local/GeneralAppNoteFields.java": {
-      "bytes": 27409,
-      "sha256": "6e8fcfe653ef550b7442d9345907db35c590b9df3754ce5283fd650dd91bcfc2"
+      "bytes": 27417,
+      "sha256": "9ad0a722790f5312f68d29a1b816dbd2e318fdea4c285ece53c1acd4c10fc0a3"
     },
     "src/org/trillionnium/hepta/local/GeneralAppNoteModelCleanup.java": {
       "bytes": 7002,
@@ -1945,8 +1945,8 @@
       "sha256": "de9f83675565015e98519f78c21565b37bd1ce8e4ec0fd92897e65e8afac6b2b"
     },
     "src/org/trillionnium/hepta/local/NotesOwnerIntent.java": {
-      "bytes": 35027,
-      "sha256": "6f0c54db1b022ecb9973f43887217351e9267afd74d6762bf7e84cac7ec1e748"
+      "bytes": 35473,
+      "sha256": "bb44be1cc6b550b2f0aeb90954768bcf0a88b266d548e1c9f44147505d17ad79"
     },
     "src/org/trillionnium/hepta/local/NotesTaskPhaseGuard.java": {
       "bytes": 19949,
@@ -2534,6 +2534,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 632,
-  "version_code": 523,
-  "version_name": "0.523.0-local-bg-litert"
+  "version_code": 524,
+  "version_name": "0.524.0-local-bg-litert"
 }

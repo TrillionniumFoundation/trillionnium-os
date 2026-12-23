@@ -52,7 +52,7 @@ final class GeneralAppNoteFields {
                     +"(?=[ \\t]*(?:[，,。.!！;；:：]|\\z))");
     // Closed NotallyX owner App clauses only. Do not obtain write authority
     // from an arbitrary catalogue label, screen text or a model proposal.
-    private static final String NOTALLY_NAME="(?:NotallyX|com\\.philkes\\.notallyx)";
+    private static final String NOTALLY_NAME="(?:NotallyX|Notally|com\\.philkes\\.notallyx)";
     private static final Pattern NOTALLY_APP_PREFIX=Pattern.compile(
             "\\A(?:"+NOTALLY_NAME+"(?:APP|App|app|应用)?[ \\t]{0,8}[：:][ \\t]{0,8}"
                     +"|(?:请)?(?:帮我)?(?:在|用|使用|打开)[ \\t]{0,8}"+NOTALLY_NAME
