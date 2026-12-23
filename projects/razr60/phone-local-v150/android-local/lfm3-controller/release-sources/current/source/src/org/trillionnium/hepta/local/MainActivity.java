@@ -116,6 +116,10 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         if(accessibilityUiStarted&&controlUiCurrent()&&!isFinishing()&&!isDestroyed())refresh(false);
     };
     private TextView generalAppState,generalAppHelp,generalAppSelection;
+    private LinearLayout generalTaskCard;
+    private TextView generalTaskTitle,generalTaskSummary,generalTaskContext;
+    private Button generalTaskDetails;
+    private String generalTaskDetailText;
     private long generalChoiceEpoch;
     private String generalFeedback;
     private GeneralAppStartAttempt generalStartAttempt;
@@ -262,10 +266,23 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         String pendingAutomaticOwner=automaticStarts==null?null:automaticStarts.owner();
         taskInput.setText(GeneralAppStartPresentation.initialOwner(pendingAutomaticOwner));
         // Keep the composer above status/history without changing its initialization or Start binding.
-        page.addView(text("本次任务指令",14),page.indexOfChild(readinessCard));
+        page.addView(text("指令输入（点击开始后执行）",14),page.indexOfChild(readinessCard));
         taskInput.setMinLines(3);page.addView(taskInput,page.indexOfChild(readinessCard));
         // Keep the owner recovery control reachable above long task status.
         page.addView(recoverGeneralApp,page.indexOfChild(readinessCard));
+        generalTaskCard=new LinearLayout(this);generalTaskCard.setOrientation(LinearLayout.VERTICAL);
+        generalTaskCard.setPadding(dp(12),dp(10),dp(12),dp(10));generalTaskCard.setBackgroundColor(0xffeef5f9);
+        generalTaskTitle=text("",17);generalTaskSummary=text("",14);generalTaskContext=text("",12);
+        generalTaskSummary.setTextIsSelectable(true);generalTaskContext.setTextIsSelectable(true);
+        generalTaskCard.addView(generalTaskTitle);generalTaskCard.addView(generalTaskSummary);generalTaskCard.addView(generalTaskContext);
+        generalTaskDetails=button("查看原始任务详情");generalTaskCard.addView(generalTaskDetails);
+        generalTaskDetails.setOnClickListener(v->{
+            if(!controlUiCurrent()||isFinishing()||isDestroyed()||generalTaskDetailText==null||generalTaskDetailText.isEmpty())return;
+            TextView details=text(generalTaskDetailText,13);details.setTextIsSelectable(true);
+            ScrollView scroll=new ScrollView(this);scroll.setPadding(dp(12),dp(8),dp(12),dp(8));scroll.addView(details);
+            new AlertDialog.Builder(this).setTitle("原始任务详情").setView(scroll).setNegativeButton("关闭",null).show();
+        });
+        page.addView(generalTaskCard,page.indexOfChild(readinessCard)+1);
         noteResults=new GeneralAppNoteResultUi(this,()->controlUiCurrent(),()->generalUiIdle(false,false));
         page.addView(noteResults.view(),page.indexOfChild(modelInfo)+1);
         taskAuthorizationInfo=text("",12);
@@ -1199,6 +1216,13 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         generalAppState.setVisibility(showGeneralState&&(!historyOnly||generalAppHistoryExpanded)?View.VISIBLE:View.GONE);
         generalAppState.setText(selectionMessage+"\n"+(generalFeedback==null?generalApp.message():generalFeedback)
                 +(recoveryWait==null?"":"\n"+recoveryWait)+modeMessage);
+        GeneralAppStartPresentation.TaskView taskView=GeneralAppStartPresentation.taskView(
+                generalApp.uiTaskState(),taskInput.getText().toString(),generalFeedback,currentStartRefusal,
+                pending||generalApp.cancellationPending());
+        generalTaskCard.setVisibility(showGeneralState?View.VISIBLE:View.GONE);
+        generalTaskTitle.setText(taskView.title);generalTaskSummary.setText(taskView.summary);generalTaskContext.setText(taskView.context);
+        generalTaskDetailText=taskView.details;generalTaskDetails.setVisibility(taskView.details.isEmpty()?View.GONE:View.VISIBLE);
+
         if(generalMode()){
             boolean modelReady=configReady&&cachedModelFilePresent&&GeneralAppSession.generalToolsConfiguration(runtime)
                     &&(!automatic||GeneralAppSession.generalAutomaticToolsConfiguration(runtime));
@@ -1232,7 +1256,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             backgroundMode.setEnabled(false);automaticTargetMode.setEnabled(false);pickAutomaticTargets.setEnabled(false);pickAutomaticInstance.setEnabled(false);
             pickBackgroundApps.setEnabled(false);pickProfileTarget.setEnabled(false);initialBackgroundApp.setEnabled(false);
             independentProfileDisplay.setEnabled(false);independentPersonalDisplay.setEnabled(false);
-            taskState.setText(generalAppTaskStateText(generalApp.message()));
+            taskState.setText(taskView.footer);
         }
         refreshGeneralConfirmation();
     }
@@ -2118,7 +2142,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         taskState.setText(TaskDisplayText.forStatus(automaticState==null?tasks.state():automaticState));taskLog.setText(tasks.log());
         boolean busy=GuiOwlModelOnlySession.blocksWork(this)||tasks.isRunning()||engine.isBusy()||profileCatalogueLoading||automaticStartPending()
                 ||explicitReadOnly!=null&&explicitReadOnly.running()||explicitAgent!=null&&explicitAgent.running()||generalApp!=null&&(generalApp.running()||generalApp.catalogueCleanupPending());
-        backgroundPermissionState.setText(backgroundPermission.state());
+        backgroundPermissionState.setText("独立 root 权限核验记录\n"+backgroundPermission.state());
         boolean recoveryAvailable=tasks.canAcknowledgeInterruption();
         BackgroundRecoveryPresentation recovery=BackgroundRecoveryPresentation.from(tasks.isRunning(),tasks.isRecovering(),
                 tasks.hasBackgroundLease(),tasks.isBlocked(),recoveryAvailable,

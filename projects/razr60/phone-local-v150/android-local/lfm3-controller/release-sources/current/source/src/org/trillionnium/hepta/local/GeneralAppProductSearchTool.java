@@ -539,8 +539,8 @@ final class GeneralAppProductSearchTool {
             requireHomeChild(source,action,modelRun);child.grant.requireCurrent();
             source.requireProductSearchWorkflowSource();prepared.requireProductSearchWorkflowSource();
             need(source.run==prepared.run&&source.run.resource==prepared.run.resource
-                    &&child.grant.run.actions==0&&child.grant.run.consumedAttempts.isEmpty()
                     &&SystemClock.elapsedRealtime()<deadline,"FINAL_UNCLAIMED_NO_ACTION_OR_RENEWAL");
+            requireUnclaimedHomeInputPrefix(child,failure);
         }
     }
     /** Called after writeNew(attempt.result) returned, while DispatchClaim is null. */
@@ -549,10 +549,9 @@ final class GeneralAppProductSearchTool {
             GeneralAppObservation.StaleFrame failure)throws Exception{
         requireHomeChild(source,action,modelRun);Child child=(Child)action.toolChildOrigin;
         child.grant.requireCurrent();
-        need(child.grant.run.actions==0&&child.grant.run.consumedAttempts.isEmpty()
-                &&child.step.ordinal==1&&!child.step.initialBack()&&source!=prepared
-                &&source.run==prepared.run&&source.run.resource==prepared.run.resource,
+        need(source!=prepared&&source.run==prepared.run&&source.run.resource==prepared.run.resource,
                 "FINAL_UNCLAIMED_FIRST_HOME_ONLY");
+        requireUnclaimedHomeInputPrefix(child,failure);
         source.requireProductSearchWorkflowSource();prepared.requireProductSearchWorkflowSource();
         need(GeneralAppObservation.targetStateChangedStale(failure)
                 ||GeneralAppObservation.targetSubtreeIdentityChangedStale(failure),"FINAL_UNCLAIMED_TYPED_CAUSE");
@@ -560,6 +559,10 @@ final class GeneralAppProductSearchTool {
                 source.evidence,prepared.evidence,attempt,claimBytes,resultBytes,began,deadline,failure.getMessage());
         UnclaimedFinalRead result=new UnclaimedFinalRead(source,action,modelRun,prepared,began,deadline,failure,record);
         result.require(source,action,modelRun,began,deadline,failure);return result;
+    }
+    private static void requireUnclaimedHomeInputPrefix(Child child,GeneralAppObservation.StaleFrame failure)throws Exception{
+        String prior=child.step.requireUnclaimedHomeInputPrefix(child.grant.run.actions,child.grant.run.consumedAttempts);
+        need(prior==null||GeneralAppObservation.targetStateChangedStale(failure),"INITIAL_BACK_FINAL_TARGET_STATE_ONLY");
     }
     /** Pure verification of already-returned bytes, not an input capability. */
     static JSONObject unclaimedFinalReadRecord(JSONObject binding,JSONObject child,JSONObject source,JSONObject prepared,
@@ -655,6 +658,8 @@ final class GeneralAppProductSearchTool {
             for(Iterator<String> keys=x.keys();keys.hasNext();){String key=keys.next();if(!y.has(key)||!sameUnclaimedJson(x.get(key),y.get(key)))return false;}return true;}
         if(a instanceof JSONArray&&b instanceof JSONArray){JSONArray x=(JSONArray)a,y=(JSONArray)b;
             if(x.length()!=y.length())return false;for(int i=0;i<x.length();i++)if(!sameUnclaimedJson(x.get(i),y.get(i)))return false;return true;}
+        if(a instanceof Integer||a instanceof Long)
+            return (b instanceof Integer||b instanceof Long)&&((Number)a).longValue()==((Number)b).longValue();
         return a.equals(b);
     }
 
@@ -679,10 +684,12 @@ final class GeneralAppProductSearchTool {
         requireHomeChild(source,action,modelRun);Child child=(Child)action.toolChildOrigin;
         Grant grant=child.grant;
         boolean hintRebuilt=GeneralAppObservation.targetSubtreeIdentityChangedStale(failure);
-        need((GeneralAppObservation.targetStateChangedStale(failure)||hintRebuilt)&&grant.run.actions==0
-                &&grant.run.consumedAttempts.isEmpty()&&child.step.ordinal==1&&!child.step.initialBack()
+        need((GeneralAppObservation.targetStateChangedStale(failure)||hintRebuilt)
                 &&rejected!=null&&rejected!=source&&rejected.run==grant.run,
                 "EXACT_UNCLAIMED_HOME_REJECTION");
+        if(intent==null)need(grant.run.actions==0&&grant.run.consumedAttempts.isEmpty()
+                &&child.step.ordinal==1&&!child.step.initialBack(),"EXACT_UNCLAIMED_HOME_REJECTION");
+        else requireUnclaimedHomeInputPrefix(child,failure);
         grant.requireCurrent();source.requireProductSearchWorkflowSource();rejected.requireProductSearchWorkflowSource();
         need(source.graph.window.same(rejected.graph.window)
                 &&source.graph.window.set.sha256.equals(rejected.graph.window.set.sha256)
@@ -716,8 +723,8 @@ final class GeneralAppProductSearchTool {
         }else requireHomeReobservationIdentities(originalIdentities,rejectedIdentities,before.open.path);
         long now=SystemClock.elapsedRealtime();
         ProductSearchWorkflow.UnclaimedHomePreparationChanged witness=intent!=null
-                ?child.step.changedFinalReadBeforeClaim(rejected.id,rejected.graph.sha256,rejected.graph.window.set.sha256,
-                    rejected.started,rejected.completed,began,deadline,now,grant.run.actions,grant.run.consumedAttempts.size(),
+                ?child.step.changedFinalReadAfterInputPrefix(rejected.id,rejected.graph.sha256,rejected.graph.window.set.sha256,
+                    rejected.started,rejected.completed,began,deadline,now,grant.run.actions,grant.run.consumedAttempts,
                     hintRebuilt?"target_hint_subtree_rebuilt":"target_subtree_state_changed",new JSONObject(intent.record))
                 :hintRebuilt?child.step.changedHintSubtreeBeforeClaim(rejected.id,rejected.graph.sha256,
                     rejected.graph.window.set.sha256,rejected.started,rejected.completed,began,deadline,now,

@@ -92,6 +92,23 @@ final class GeneralAppSession {
     /** In-memory presentation only; no model refresh, journal read or recovery request. */
     String recoveryPageMessage(){return message;}
     String lastTaskResult(){return lastTaskResult;}
+    /** Display-only snapshot. No file read, gate, model call, permission or lifecycle action. */
+    synchronized GeneralAppStartPresentation.TaskState uiTaskState(){
+        Operation current=active;
+        Run run=current instanceof Run?(Run)current:current==null?completedRun:null;
+        if(run==null){
+            if(current==null&&lastTaskResult!=null)return GeneralAppStartPresentation.TaskState.history(lastTaskResult);
+            return new GeneralAppStartPresentation.TaskState(current!=null,
+                    current!=null&&current.stopped(),current!=null,null,null,null,null,false,message);
+        }
+        GeneralAppPreferences.Selection selected=run.selected;
+        GeneralAppResource owned=run.resource;
+        boolean created=owned!=null&&owned.owner==run&&run.task.equals(owned.task)
+                &&owned.spawned&&owned.launchAttempted&&owned.display>1;
+        return new GeneralAppStartPresentation.TaskState(current==run,current==run&&run.stopped(),false,
+                run.task,run.intent.owner,selected==null?null:selected.choice.label,
+                selected==null?null:selected.target.packageName,created,message);
+    }
     void addListener(Listener listener){listeners.addIfAbsent(listener);}
     void removeListener(Listener listener){listeners.remove(listener);}
     private void changed(){new Handler(Looper.getMainLooper()).post(()->{for(Listener l:listeners)l.onGeneralAppChanged();});}

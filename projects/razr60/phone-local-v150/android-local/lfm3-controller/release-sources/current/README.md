@@ -1,24 +1,19 @@
-# Hepta local Android — 0.541.0-local-bg-litert
+# Hepta local Android — 0.544.0-local-bg-litert
 
-This release preserves the complete 538 feature set and includes the separately developed 540 startup-focus and product pre-input changes. The public projection retains 715 source files, all 526 production Java sources, and the existing MiniCPM5 15B-A2.5B native source and license capsule.
+This source export preserves the complete 541 application and incorporates the reviewed 543 product preparation and task presentation changes. It contains the same 715-file public source projection, including all 526 production Java sources. The complete source parent is 541; the separately observed installed predecessor used by normal upgrade preparation is 543.
 
-The complete source parent is 538. The observed installed predecessor used by normal upgrade preparation is 540. These are separate provenance relationships.
+## Changes in 544
 
-## Changes in 541
+- The explicit calendar date-only v2 contract derives a date point from the observed month, all seven literal dates in the target row, their geometry and the original target glyph. A lower currency annotation is optional audit data. It does not establish or report a fare. Present annotations still undergo bounded-box, non-overlap and ambiguity checks; missing dates, low-confidence date digits, unexpected text and the fixed update toast still refuse the reading. The historical price and date-only v1 contracts remain separate.
+- Product preparation distinguishes an accepted initial Back from a later unclaimed search proposal. Its bounded fresh observation and discard paths preserve the original owner, final input checks, deadline and one-use claims. An unknown dispatched input does not become a retry.
+- The task view distinguishes the current input, a running original task, a previous result and pending cleanup. It retains complete error details, separates display creation from business completion, and does not treat recovery as a successful business run.
 
-- Product HOME preparation may discard a still-unclaimed child after a qualified hint change and unrelated object-handle rebuild. The complete serialized rows, target, ancestors and other target descendants remain checked. Original live final-read, ownership, one-use and deadline guards still apply.
-- Single-page reading derives partial summaries from the current complete observation's exact canonical choices. GBNF, LiteRT schemas, native tool descriptions and HOST consumers carry the same finite values. Failure text and bounded wait retain their separate behavior. Malformed summaries are rejected without trimming or repair.
-- Initial-window preparation can wait for a single correctly owned application window to acquire focus within the original four-second budget. Foreign, ambiguous, stale and wrong-task windows remain refused.
-- MiniCPM-V4.7 note grammar uses the owner's exact title and content in both metadata variants. Native grammar initialization failure stops the request before token generation through the existing server error path.
-- The Mini4.7 common library and worker were rebuilt as a pair. The 71 native members consist of 58 unchanged members, two replacements and the unchanged separate MiniCPM5 eleven-member addition.
-- The complete 538 MiniCPM5 worker, shopping preview, date-only calendar domain, screenshot scheduling and returned-child behavior remain present.
+The 71 native members, dependency DEX and all other runtime files are unchanged from 541. This includes the two Mini4.7 grammar fail-closed replacements and the separate MiniCPM5 eleven-library addition. The source does not restore the older 60-library runtime.
 
-## Evidence and scope
+## Evidence and limits
 
-HOST-QUALIFICATION541.json distinguishes tests run on the actual complete 541 JAR from inherited evidence. Public regression sources use authored data, object identities and clocks. They do not contain saved phone frames or establish live model, Binder or phone business success.
+STATUS.json describes source verification, unsigned public reconstruction and HOST qualification separately. The public reconstruction is neither signed nor installed. This export does not claim a phone business pass, current device configuration or independent hardware execution.
 
-STATUS.json distinguishes source verification, independent unsigned reconstruction, HOST qualification and any later separately recorded production signature. The export does not infer a current installation, hardware execution or business pass.
+The four public regression sources from 541 remain byte-for-byte unchanged. Two additional test sources use authored calendar nodes/OCR boxes and authored task envelopes. They do not distribute original phone observations or perform Android input, capture, OCR or model inference. The formal qualification retains its own private evidence and prior failed records; public tests do not replace it.
 
-See BUILD.md, tests/contract-regressions/README.md and NATIVE-SOURCES.md for build inputs and the new Mini4.7 fail-closed patch. The MiniCPM5 native instructions remain under source/native/runtime-candidates/minicpm5_moe15b/.
-
-The public build uses explicit pinned external inputs. Private device identifiers, task fixtures, account data, screenshots, credentials, signed APKs, SDK binaries and model weights are excluded. Existing auxiliary files and historical numbered reports retain their original versions.
+See BUILD.md, tests/contract-regressions/README.md and NATIVE-SOURCES.md. External binaries, SDKs, model weights, credentials, phone records and screenshots are not included. Historical numbered reports keep their original version and scope.

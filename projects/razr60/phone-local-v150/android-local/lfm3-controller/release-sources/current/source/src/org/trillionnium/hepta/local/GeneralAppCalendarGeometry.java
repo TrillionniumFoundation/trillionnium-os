@@ -19,6 +19,7 @@ final class GeneralAppCalendarGeometry {
     private GeneralAppCalendarGeometry() {}
     static final String SCHEMA="hepta.general-calendar-local-date-reading.v1";
     static final String DATE_ONLY_SCHEMA="hepta.general-calendar-date-only-reading.v1";
+    static final String DATE_ONLY_SCHEMA_V2="hepta.general-calendar-date-only-reading.v2";
     static final double DATE_FLOOR=0.99,ROW_FLOOR=0.95,PRICE_FLOOR=0.90;
 
     static final class Reading {
@@ -332,6 +333,127 @@ final class GeneralAppCalendarGeometry {
                 .put("auxiliary_geometry",new JSONObject().put("original_reading_index",auxiliary.index)
                         .put("bounds_ltrb",auxiliary.rect.json()).put("one_lower_currency_shaped_detection",true)
                         .put("recognizer_text_is_amount_proof",false))
+                .put("target_row_all_seven_dates_directly_read",true).put("date_auxiliary_overlap_accepted",false)
+                .put("date_confidence_floor",DATE_FLOOR).put("row_confidence_floor",ROW_FLOOR)
+                .put("reading_purpose","select_original_owner_date_only")
+                .put("calendar_price_verified",false).put("calendar_price_reported",false)
+                .put("calendar_price_required_for_date_selection",false).put("auxiliary_recognition_confidence_used",false)
+                .put("x",x).put("y",y).put("point_source","center_of_complete_original_target_date_glyph")
+                .put("missing_digits_inferred",false).put("weekday_origin_used",false)
+                .put("score_is_correctness_proof",false).put("grants_input_authority",false)
+                .put("serialized_record_can_create_live_grant",false);
+        return new Reading(requested,x,y,target,targetReading,record);
+    }
+    /** Date-only v2 also permits the complete original target cell to contain
+     * no lower fare annotation. Every present detection still passes the same
+     * type, cell, uniqueness and non-overlap gates. Absence is explicit data,
+     * never inferred digits, a verified fare, or authority to dispatch. */
+    static Reading inspectDateOnlyV2(JSONArray originalNodes,int window,int width,int height,LocalDate requested,
+            JSONArray originalFullImageBoxes)throws Exception {
+        need(width>0&&height>0&&width<=8192&&height<=8192&&(long)width*height<=24000000L
+                &&requested!=null&&originalFullImageBoxes!=null&&originalFullImageBoxes.length()<=256,
+                "BOUNDED_INPUT");
+        CtripFlightFields.Page page=CtripFlightFields.inspect(originalNodes,window);
+        need(CtripFlightFields.CALENDAR.equals(page.phase)&&page.calendar!=null
+                &&"same_list_viewport_titles".equals(page.calendar.layout),"ACTUAL_SUPPORTED_CALENDAR_LAYOUT");
+        CtripFlightFields.Tree tree=page.tree;
+        CtripFlightFields.Node list=tree.id(CtripFlightFields.PREFIX+"calendar_list");
+        Rect canvas=new Rect(0,0,width,height);need(canvas.contains(rect(list)),"FULL_CANVAS_CONTAINS_LIST");
+        CtripFlightFields.Node title=null;
+        for(CtripFlightFields.Node header:page.calendar.allHeaders)
+            if(page.calendar.yearSources.contains(header.id)&&month(header).equals(requested.withDayOfMonth(1))){
+                need(title==null,"UNIQUE_TARGET_MONTH");title=header;
+            }
+        need(title!=null,"TARGET_MONTH_NOT_CURRENTLY_VISIBLE");
+        CtripFlightFields.Node titleLayout=tree.byId.get(title.parent);
+        need(titleLayout!=null&&title.within(titleLayout)&&rect(list).contains(rect(titleLayout)),"COMPLETE_TARGET_MONTH_TITLE");
+        int top=titleLayout.bottom,bottom=list.bottom;
+        for(CtripFlightFields.Node header:page.calendar.allHeaders){
+            if(month(header).isAfter(requested.withDayOfMonth(1))){
+                CtripFlightFields.Node layout=tree.byId.get(header.parent);
+                need(layout!=null&&layout.top>=top,"LATER_MONTH_LAYOUT");bottom=Math.min(bottom,layout.top);
+            }
+        }
+        Rect region=new Rect(list.left,top,list.right,bottom);
+        List<CtripFlightFields.Node> rows=new ArrayList<>();
+        String prefix=list.path+"/";
+        for(CtripFlightFields.Node node:tree.nodes){
+            if(!node.path.startsWith(prefix)||node.path.substring(prefix.length()).indexOf('/')>=0
+                    ||node.right<=node.left||node.bottom<=node.top||!region.contains(rect(node)))continue;
+            need(node.usable()&&"android.view.View".equals(node.clazz)
+                    &&"android.widget.ListView".equals(tree.parentClass(node))&&node.resource.isEmpty()
+                    &&node.text.isEmpty()&&node.description.isEmpty()&&!node.editable&&!node.password&&!node.scrollable
+                    &&!node.checkable&&!node.checked&&!node.selected&&node.children==0,"ACTUAL_PLAIN_WEEK_ROW");
+            for(CtripFlightFields.Node child:tree.nodes)need(!child.path.startsWith(node.path+"/"),"ACTUAL_WEEK_ROW_LEAF");
+            need(node.right-node.left>=7,"POSITIVE_SEVEN_COLUMNS");rows.add(node);
+        }
+        need(!rows.isEmpty()&&rows.size()<=6,"BOUNDED_COMPLETE_WEEK_ROWS");
+        rows.sort(Comparator.comparingInt(n->n.top));CtripFlightFields.Node first=rows.get(0),previous=null;
+        JSONArray rowFacts=new JSONArray();
+        for(CtripFlightFields.Node row:rows){
+            need(row.left==first.left&&row.right==first.right&&row.bottom-row.top==first.bottom-first.top
+                    &&(previous==null||row.top>=previous.bottom),"CONSISTENT_NONOVERLAPPING_WEEK_GRID");
+            rowFacts.put(row.fact("text"));previous=row;
+        }
+        List<Box> boxes=new ArrayList<>();int textBytes=0;
+        int[] slots=new int[originalFullImageBoxes.length()];Arrays.fill(slots,-1);
+        int[] days=new int[rows.size()*7],indices=new int[rows.size()*7];Arrays.fill(indices,-1);
+        boolean[] seen=new boolean[32];int target=-1,targetReading=-1;
+        for(int i=0;i<originalFullImageBoxes.length();i++){
+            Box box=new Box(originalFullImageBoxes.getJSONObject(i),i,width,height);boxes.add(box);
+            textBytes=Math.addExact(textBytes,box.text.getBytes(StandardCharsets.UTF_8).length);
+            need(textBytes<=32768,"OCR_TEXT_BOUND");
+            if(!region.intersects(box.rect))continue;
+            int slot=slot(box.rect,rows);slots[i]=slot;
+            if(box.text.matches("[1-9]|[12][0-9]|3[01]")){
+                int day=Integer.parseInt(box.text);
+                need(slot>=0&&days[slot]==0&&!seen[day]&&day<=requested.lengthOfMonth(),"UNIQUE_LITERAL_DAY_IN_ONE_CELL");
+                days[slot]=day;indices[slot]=i;seen[day]=true;
+                if(day==requested.getDayOfMonth()){target=slot;targetReading=i;}
+            }
+        }
+        need(target>=0&&targetReading>=0,"REQUESTED_DATE_NOT_READ");
+        int priorDay=0,priorSlot=-1;
+        for(int i=0;i<days.length;i++)if(days[i]!=0){
+            need(days[i]>priorDay&&(priorSlot<0||days[i]-priorDay==i-priorSlot),"CONFLICTING_LITERAL_DATE_SPACING");
+            priorDay=days[i];priorSlot=i;
+        }
+        int row=target/7,rowHeight=first.bottom-first.top,maxTop=-1,minBottom=Integer.MAX_VALUE,maxHeight=0;
+        OccludedTargetRow occluded=priceUpdateOcclusion(boxes,rows.get(row),row,days,indices,requested);
+        if(occluded!=null)throw occluded;
+        for(int column=0;column<7;column++){
+            int cell=row*7+column;need(days[cell]>0&&indices[cell]>=0,"COMPLETE_SEVEN_ACTUAL_TARGET_ROW_DIGITS");
+            Box value=boxes.get(indices[cell]);int h=value.rect.b-value.rect.t;
+            need(value.score>=ROW_FLOOR&&2L*h<=rowHeight,"TARGET_ROW_NUMERAL_CONFIDENCE_AND_SCALE");
+            maxTop=Math.max(maxTop,value.rect.t);minBottom=Math.min(minBottom,value.rect.b);maxHeight=Math.max(maxHeight,h);
+        }
+        need(4L*maxHeight>=rowHeight&&2L*(minBottom-maxTop)>=maxHeight,"COMMON_ACTUAL_DATE_TEXT_BAND");
+        Box date=boxes.get(targetReading);need(date.score>=DATE_FLOOR,"TARGET_DATE_CONFIDENCE");
+        Box auxiliary=null;
+        Rect targetCell=cellCover(rows.get(row),target%7);
+        for(int i=0;i<boxes.size();i++){
+            if(i==targetReading)continue;Box value=boxes.get(i);
+            if(!targetCell.intersects(value.rect))continue;
+            need(slots[i]==target&&value.text.matches("[\u00a5\uffe5][0-9]{1,6}(\\.[0-9]{1,2})?")
+                    &&auxiliary==null&&value.rect.b-value.rect.t<=rowHeight/3,"ONLY_ONE_SEPARATE_TARGET_AUXILIARY");
+            auxiliary=value;
+        }
+        // No overlap relaxation, pixel-gap approximation, OCR correction or
+        // narrower comparison region exists in this General subset.
+        if(auxiliary!=null)need(auxiliary.rect.t>=date.rect.b,"DATE_AUXILIARY_OVERLAP_UNSUPPORTED");
+        int x=date.rect.l+(date.rect.r-date.rect.l)/2,y=date.rect.t+(date.rect.b-date.rect.t)/2;
+        need(x>=date.rect.l&&x<date.rect.r&&y>=date.rect.t&&y<date.rect.b,"POINT_INSIDE_ACTUAL_DATE_GLYPH");
+        JSONObject record=new JSONObject().put("schema",DATE_ONLY_SCHEMA_V2).put("requested_date",requested.toString())
+                .put("observed_month_title",title.fact("text")).put("month_region",region.json())
+                .put("actual_week_rows",rowFacts).put("columns_per_week",7)
+                .put("source_coordinate_space","full_display_pixels").put("width",width).put("height",height)
+                .put("target_slot",target).put("target_row",row).put("actual_literal_days",new JSONArray(days))
+                .put("original_target_reading_index",targetReading).put("original_target_reading",originalFullImageBoxes.getJSONObject(targetReading))
+                .put("auxiliary_geometry",auxiliary==null?JSONObject.NULL:new JSONObject().put("original_reading_index",auxiliary.index)
+                        .put("bounds_ltrb",auxiliary.rect.json()).put("one_lower_currency_shaped_detection",true)
+                        .put("recognizer_text_is_amount_proof",false))
+                .put("original_auxiliary_reading",auxiliary==null?JSONObject.NULL:originalFullImageBoxes.getJSONObject(auxiliary.index))
+                .put("auxiliary_detection_required",false)
                 .put("target_row_all_seven_dates_directly_read",true).put("date_auxiliary_overlap_accepted",false)
                 .put("date_confidence_floor",DATE_FLOOR).put("row_confidence_floor",ROW_FLOOR)
                 .put("reading_purpose","select_original_owner_date_only")

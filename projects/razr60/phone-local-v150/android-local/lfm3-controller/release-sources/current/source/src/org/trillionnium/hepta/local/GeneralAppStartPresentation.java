@@ -95,4 +95,123 @@ final class GeneralAppStartPresentation {
             return new Issue("本地模型正在运行或等待退出核验，请等待当前请求结束。",Target.MODEL_STATUS);
         return new Issue("当前任务、模型或后台空间尚未满足空闲条件，请查看任务与清理状态。",Target.NONE);
     }
+
+    /** Immutable display-only facts from one original Session operation. */
+    static final class TaskState {
+        final boolean running,stopping,recovering,backgroundCreated,recordedHistory;
+        final String taskId,owner,label,packageName,message;
+        TaskState(boolean running,boolean stopping,boolean recovering,String taskId,String owner,
+                String label,String packageName,boolean backgroundCreated,String message){
+            this(running,stopping,recovering,taskId,owner,label,packageName,backgroundCreated,message,false);
+        }
+        private TaskState(boolean running,boolean stopping,boolean recovering,String taskId,String owner,
+                String label,String packageName,boolean backgroundCreated,String message,boolean recordedHistory){
+            this.running=running;this.stopping=stopping;this.recovering=recovering;
+            this.taskId=taskId;this.owner=owner;this.label=label;this.packageName=packageName;
+            this.backgroundCreated=backgroundCreated;this.message=message==null?"":message;this.recordedHistory=recordedHistory;
+        }
+        static TaskState history(String original){return new TaskState(false,false,false,null,null,null,null,false,original,true);}
+        boolean hasTask(){return taskId!=null&&taskId.matches("[0-9a-f]{32}")&&owner!=null&&!owner.isEmpty();}
+    }
+    static final class TaskView {
+        final String title,summary,context,details,footer;
+        final boolean hasTask;
+        TaskView(String title,String summary,String context,String details,String footer,boolean hasTask){
+            this.title=title;this.summary=summary;this.context=context;this.details=details;this.footer=footer;this.hasTask=hasTask;
+        }
+    }
+    /** Text only: these facts never authorize Start, input, permission or cleanup. */
+    static TaskView taskView(TaskState state,String enteredOwner,String feedback,boolean startRefused,boolean exitPending){
+        if(state==null)state=new TaskState(false,false,false,null,null,null,null,false,"");
+        boolean hasTask=state.hasTask(),sameInput=hasTask&&state.owner.equals(enteredOwner);
+        String label=state.label==null||state.label.isEmpty()?"应用尚未确定":state.label;
+        String raw=state.message;
+        String details=hasTask?"任务："+state.taskId+"\n目标："+label
+                +(state.packageName==null?"":"\n应用："+state.packageName)
+                +"\n原指令："+state.owner+"\n\n原始状态（完整保留）：\n"+raw:raw;
+        if(startRefused&&!state.running){
+            String explanation=feedback==null?"本次开始未获接纳，请查看原始详情。":feedback;
+            String prior=hasTask?"\n\n上一次任务记录（不是本次未派发输入）：\n"+details:"";
+            return new TaskView("当前输入尚未开始",explanation,
+                    "本次指令尚未开始。请处理上方提示后重试。",
+                    explanation+prior,"当前输入未开始，请查看任务结果卡片。",hasTask);
+        }
+        if(state.recovering){
+            return new TaskView("正在核验上一任务退出",body(raw),
+                    "退出核验不会重新执行原业务。输入框中的新指令尚未开始。",
+                    details,"正在核验退出；新指令尚未开始。",false);
+        }
+        if(state.running){
+            String title=state.stopping?"正在停止原任务":"正在运行原任务";
+            String context=hasTask?"原指令："+state.owner+"\n":"";
+            context+=sameInput?"输入框与原指令相同；不会额外启动第二个任务。":"输入框内容不改变这个已开始的任务；新内容尚未执行。";
+            context+="\n"+backgroundText(state,hasTask,false);
+            return new TaskView(title+" · "+label,body(raw),context,details,
+                    title+" · "+label+"。详情见任务结果卡片。",hasTask);
+        }
+        if(exitPending){
+            return new TaskView("上一任务退出状态待核验",body(raw),
+                    "请按现有停止或清理提示完成退出核验；不会自动重新开始。\n"+backgroundText(state,hasTask,true),
+                    details,"上一任务退出状态待核验，请查看任务与清理提示。",hasTask);
+        }
+        if(!hasTask&&state.recordedHistory){
+            String original=body(raw),friendly=failureExplanation(original);
+            return new TaskView("上一次任务记录（当前输入尚未开始）",
+                    friendly==null?firstLine(original):friendly,
+                    "上次任务记录；当前输入尚未执行。",
+                    details,"上一次任务结果见卡片；当前输入尚未开始。",false);
+        }
+        if(!hasTask){
+            return new TaskView("尚未开始新的任务","输入框中的指令只有点击“开始任务”后才会执行。",
+                    "选择应用并填写指令后，点击“开始任务”。",
+                    feedback==null?"":feedback,"当前输入尚未开始。",false);
+        }
+        String association=sameInput?"这是该指令最近一次执行的结果；没有自动重新开始。"
+                :"这是上一次已开始任务的结果；输入框中的当前指令尚未开始。";
+        String original=body(raw),friendly=failureExplanation(original);
+        String summary=friendly==null?firstLine(original):friendly;
+        if(summary.isEmpty())summary="任务已结束，完成情况尚待核对；请查看原始详情。";
+        return new TaskView((sameInput?"该指令上一次任务已结束":"上一次任务已结束")+" · "+label,
+                summary,association+"\n"+backgroundText(state,true,true),details,
+                "上一次 "+label+" 任务已结束。当前输入不会自动执行；结果见上方卡片。",true);
+    }
+    private static String backgroundText(TaskState state,boolean hasTask,boolean historical){
+        if(hasTask&&state.backgroundCreated)return historical?"任务使用了独立后台空间。":"后台运行空间已就绪。";
+        return "后台运行空间尚未确认就绪。";
+    }
+    private static String firstLine(String text){
+        int at=text.indexOf('\n');return at<0?text:text.substring(0,at);
+    }
+    /** Strip only the original immutable task envelope; keep the raw envelope in details. */
+    private static String body(String raw){
+        if(raw==null)return "";
+        if(!(raw.startsWith("任务 · ")||raw.startsWith("原任务清理 · ")||raw.startsWith("原任务独立退出核验 · ")))return raw;
+        int task=raw.indexOf("\n任务 ");if(task<0)return raw;
+        int end=raw.indexOf('\n',task+1);
+        if(end<0||end+1>=raw.length()||!raw.substring(task+4,end).matches("[0-9a-f]{32}"))return raw;
+        return raw.substring(end+1);
+    }
+    /** Only the exact original terminal error slot is translated, never quoted model text. */
+    static String failureExplanation(String terminalBody){
+        if(terminalBody==null)return null;
+        String[] lines=terminalBody.split("\n",-1);
+        if(lines.length<2||!(lines[0].equals("本次任务已结束，后台空间和模型已退出。")
+                ||lines[0].equals("本次任务退出尚未确认，原始记录保留，请先点击停止核验模型，再使用通用任务清理。")
+                ||lines[0].equals("本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。")))return null;
+        String reason=lines[1];
+        if("GENERAL_CALENDAR_READING_TARGET_PRICE_CONFIDENCE".equals(reason))
+            return "目标日期旁的票价未能可靠识别，本次机票查询未得到已核验结果。请查看原始详情，或在携程手动核对；确认退出完成后，再决定是否重新查询。";
+        if("GENERAL_APP_FOCUSED_WINDOW_AMBIGUOUS".equals(reason))
+            return "无法唯一确认目标应用的当前窗口，任务已停止。请查看原始详情和应用状态；确认退出完成后再决定是否重新开始。";
+        if("PRODUCT_SEARCH_WORKFLOW_STOPPED_StaleFrame".equals(reason))
+            return "商品页面在核验期间发生变化，查询流程已停止，最终商品结果尚未确认。请先核对已有操作和原始详情；确认退出完成后再决定是否重新查询。";
+        if("PRODUCT_SEARCH_WORKFLOW_STOPPED_IllegalStateException".equals(reason))
+            return "商品查询未通过原流程的一致性核验，最终商品结果尚未确认。请查看原始详情和已有操作；确认退出完成后再决定是否重新查询。";
+        if("操作确认已到期，本次任务停止。".equals(reason))
+            return "等待本人确认的动作已到期，任务已经停止，没有代替你批准该动作。请核对已有结果与原始详情，再决定下一步。";
+        if(reason.matches("[A-Z][A-Za-z0-9_]+"))
+            return "任务已停止，具体原因尚未归类。请展开原始详情核对停止原因和已有操作；系统不会自动重试。";
+        return null;
+    }
+
 }

@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4513,
-      "sha256": "38b0e2d2f89e8f7f8b74271bdb6200524b557bd0819edfe7bf191162fafc99b0"
+      "sha256": "dc61228bf28cdd9ff2d006744a7e60eb3406ee7714c0abc3c9bf776b4efcd837"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -1473,12 +1473,12 @@
       "sha256": "dffadb709a9216bbf1e1354d62c1b868505ce77d173f96ba00da917df9136b95"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarDateTool.java": {
-      "bytes": 61095,
-      "sha256": "25404f541a2da2956b298ca3c979a03456835be256d5e624d7d733cba03304ec"
+      "bytes": 61584,
+      "sha256": "1ae9a9144e0c7076a8fab96591082e08f92c4d65101845b1ad0c3b76c0193878"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarGeometry.java": {
-      "bytes": 27891,
-      "sha256": "3305854a7c7c74be8610fff5636b815445d32b51f3ad979fed2d9869035640e8"
+      "bytes": 37268,
+      "sha256": "5ae85536d45b86f11b206ea659bd395d28bd31c7315c196f008498a871801ebd"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarOpenForm.java": {
       "bytes": 10540,
@@ -1561,8 +1561,8 @@
       "sha256": "60708400ec673deb34efc3d63e994f1f53e9ecc1d0c466913c380922dec2b131"
     },
     "src/org/trillionnium/hepta/local/GeneralAppNoteResultUi.java": {
-      "bytes": 10191,
-      "sha256": "f51ea4f78de81af47a16f60d8d088bea703116e41da5d7e48adc74735fd11578"
+      "bytes": 10425,
+      "sha256": "089fbee0b9d65a6ea115440a5f52d71115656c1d4a0c1999b07d3b2861be07c1"
     },
     "src/org/trillionnium/hepta/local/GeneralAppNotes.java": {
       "bytes": 19946,
@@ -1593,8 +1593,8 @@
       "sha256": "a6393df983507d4cc4bba42344b40b0fd6e6ed6f07ab2992565e74626327cbca"
     },
     "src/org/trillionnium/hepta/local/GeneralAppProductSearchTool.java": {
-      "bytes": 83627,
-      "sha256": "2484ee942d4c518970b056b1521809c135f969f10ac8f8f731bf4f73a866cb8e"
+      "bytes": 84158,
+      "sha256": "304566eca7643f3d54a2cbc59b9d3a36137115cdaaee454bc7be8962bcff3810"
     },
     "src/org/trillionnium/hepta/local/GeneralAppQwenNoteProposal.java": {
       "bytes": 25623,
@@ -1629,8 +1629,8 @@
       "sha256": "3f3e32e13f8501e9db7ed454d21b3e3ec46f4bc1dbaa22c546a485813d1d9311"
     },
     "src/org/trillionnium/hepta/local/GeneralAppSession.java": {
-      "bytes": 171233,
-      "sha256": "38bc3f2cba99ed087de30307a790bbfb0ea614790dc4c8a91fd06ebc8518a0cf"
+      "bytes": 172397,
+      "sha256": "c6c9708238bdef67ea734a09d32bf2e424a7e0c565207c760a3af48fdb16aa16"
     },
     "src/org/trillionnium/hepta/local/GeneralAppShoppingConfirmationPreview.java": {
       "bytes": 11135,
@@ -1661,8 +1661,8 @@
       "sha256": "9c11681c029e5935a079df51f1ee58adad86f098533d2217b0e04e44eda1deee"
     },
     "src/org/trillionnium/hepta/local/GeneralAppStartPresentation.java": {
-      "bytes": 6412,
-      "sha256": "d103b3abe6867b7e9e36fc21303169c54438aa7e4c44496dc195971c90baee6e"
+      "bytes": 15616,
+      "sha256": "6e7b92aff47e991a50d55f6ae90e5a001d61972eb07ec59246cf0fa346d6d0ac"
     },
     "src/org/trillionnium/hepta/local/GeneralAppTextContract.java": {
       "bytes": 2259,
@@ -1857,8 +1857,8 @@
       "sha256": "302593c1e96f95486b6b4957ee8c748fc65bbd184eba1869acfe7cf0bfa0d9d3"
     },
     "src/org/trillionnium/hepta/local/MainActivity.java": {
-      "bytes": 193089,
-      "sha256": "0bd8311ca2178dc63589d84dafee9b03af4ff84aaa34208e4595bd0711185e5d"
+      "bytes": 195206,
+      "sha256": "3140652adaae0053c28b8782d7051fc4bd5c764794af50cd98f0b26cd43e0873"
     },
     "src/org/trillionnium/hepta/local/MemoryAvailability.java": {
       "bytes": 4417,
@@ -2377,8 +2377,8 @@
       "sha256": "f779ef4d50208773371645dfcb1d3cbc8587276e20ba43204cca614ba7c5b514"
     },
     "src/org/trillionnium/hepta/local/ProductSearchWorkflow.java": {
-      "bytes": 44435,
-      "sha256": "83ffdf83dae65df78f916dacae670a5119b8eeb767fe7b132b00472eda2cc38f"
+      "bytes": 50997,
+      "sha256": "3f2ce82eb00aab97a7460b0d8cff9104112fd8203440ed6052adb7278c459089"
     },
     "src/org/trillionnium/hepta/local/ProfileCatalogueClient.java": {
       "bytes": 12047,
@@ -2866,6 +2866,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 715,
-  "version_code": 541,
-  "version_name": "0.541.0-local-bg-litert"
+  "version_code": 544,
+  "version_name": "0.544.0-local-bg-litert"
 }

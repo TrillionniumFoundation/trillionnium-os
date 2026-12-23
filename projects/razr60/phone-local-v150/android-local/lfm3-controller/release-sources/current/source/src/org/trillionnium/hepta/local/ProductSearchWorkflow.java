@@ -165,6 +165,24 @@ final class ProductSearchWorkflow {
             if(workflow.homeChange!=null)limit=Math.min(limit,workflow.homeChange.preparationDeadline);
             need(workflow.io.now()<limit,"HOME_PREPARATION_DEADLINE");return limit;
         }
+        /** Read-only prefix check. The only earlier action may be this workflow's
+         * already-returned initial Back; no serialized receipt creates custody. */
+        String requireUnclaimedHomeInputPrefix(int actionClaims,Set<String> consumedAttempts)throws Exception{
+            requireEntered();
+            need(consumedAttempts!=null&&workflow.homeChange==null&&!discarded
+                    &&"click".equals(action)&&"open_search".equals(role)&&source.phase==Phase.HOME,
+                    "FIRST_HOME_INPUT_PREFIX");
+            if(!workflow.initialBack){
+                need(ordinal==1&&workflow.accepted==0&&workflow.dispatched==1
+                        &&actionClaims==0&&consumedAttempts.isEmpty(),"FIRST_HOME_WITHOUT_ANY_INPUT_CLAIM_REQUIRED");
+                return null;
+            }
+            String prior=workflow.acceptedInitialBackPrefix(this);
+            JSONObject back=new JSONObject(prior);
+            need(actionClaims==1&&consumedAttempts.size()==1
+                    &&consumedAttempts.contains(back.getString("attempt_id")),"ONLY_ORIGINAL_INITIAL_BACK_CONSUMED");
+            return prior;
+        }
         UnclaimedHomePreparationChanged changedBeforeClaim(String rejectedId,String rejectedGraph,String rejectedWindowSet,
                 long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
                 int actionClaims,int consumedAttempts)throws Exception{
@@ -180,6 +198,20 @@ final class ProductSearchWorkflow {
         UnclaimedHomePreparationChanged changedFinalReadBeforeClaim(String rejectedId,String rejectedGraph,String rejectedWindowSet,
                 long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
                 int actionClaims,int consumedAttempts,String reason,JSONObject intent)throws Exception{
+            return changedFinalReadBeforeClaim(rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,
+                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,reason,intent,null);
+        }
+        UnclaimedHomePreparationChanged changedFinalReadAfterInputPrefix(String rejectedId,String rejectedGraph,String rejectedWindowSet,
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
+                int actionClaims,Set<String> consumedAttempts,String reason,JSONObject intent)throws Exception{
+            String prior=requireUnclaimedHomeInputPrefix(actionClaims,consumedAttempts);
+            need(prior==null||"target_subtree_state_changed".equals(reason),"INITIAL_BACK_FINAL_TARGET_STATE_ONLY");
+            return changedFinalReadBeforeClaim(rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,
+                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts.size(),reason,intent,prior);
+        }
+        private UnclaimedHomePreparationChanged changedFinalReadBeforeClaim(String rejectedId,String rejectedGraph,String rejectedWindowSet,
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
+                int actionClaims,int consumedAttempts,String reason,JSONObject intent,String priorInitialBack)throws Exception{
             requireEntered();
             need(intent!=null&&"hepta.product-home-unclaimed-final-read.v1".equals(intent.getString("schema"))
                     &&intent.getString("attempt_id").matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
@@ -192,22 +224,26 @@ final class ProductSearchWorkflow {
                     &&intent.getLong("attempt_finished_elapsed_ms")<=readStarted,
                     "WRITTEN_UNCLAIMED_FINAL_READ_BEFORE_NEW_COMPLETE_CAPTURE");
             return changedBeforeClaimReason(rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,
-                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,reason,intent.toString());
+                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,reason,intent.toString(),priorInitialBack);
         }
         private UnclaimedHomePreparationChanged changedBeforeClaimReason(String rejectedId,String rejectedGraph,String rejectedWindowSet,
                 long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
                 int actionClaims,int consumedAttempts,String reason)throws Exception{
             return changedBeforeClaimReason(rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,
-                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,reason,null);
+                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,reason,null,null);
         }
         private UnclaimedHomePreparationChanged changedBeforeClaimReason(String rejectedId,String rejectedGraph,String rejectedWindowSet,
                 long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
-                int actionClaims,int consumedAttempts,String reason,String unclaimedIntent)throws Exception{
+                int actionClaims,int consumedAttempts,String reason,String unclaimedIntent,String priorInitialBack)throws Exception{
             requireEntered();
-            need(!workflow.initialBack&&ordinal==1&&workflow.accepted==0&&workflow.dispatched==1
-                    &&workflow.homeChange==null&&!discarded&&"click".equals(action)&&"open_search".equals(role)
-                    &&source.phase==Phase.HOME&&actionClaims==0&&consumedAttempts==0,
-                    "FIRST_HOME_WITHOUT_ANY_INPUT_CLAIM_REQUIRED");
+            boolean untouched=!workflow.initialBack&&ordinal==1&&workflow.accepted==0&&workflow.dispatched==1
+                    &&actionClaims==0&&consumedAttempts==0&&priorInitialBack==null;
+            boolean afterBack=priorInitialBack!=null&&unclaimedIntent!=null&&actionClaims==1&&consumedAttempts==1
+                    &&"target_subtree_state_changed".equals(reason)
+                    &&priorInitialBack.equals(workflow.acceptedInitialBackPrefix(this));
+            need((untouched||afterBack)&&workflow.homeChange==null&&!discarded
+                    &&"click".equals(action)&&"open_search".equals(role)&&source.phase==Phase.HOME,
+                    "FIRST_HOME_WITHOUT_ANY_UNACCOUNTED_INPUT_CLAIM");
             need(id(rejectedId)&&!source.id.equals(rejectedId)&&!binding().requestObservation.equals(rejectedId)
                     &&digest(rejectedGraph)&&!source.graphSha.equals(rejectedGraph)
                     &&source.windowSetSha.equals(rejectedWindowSet)
@@ -216,7 +252,7 @@ final class ProductSearchWorkflow {
                     &&failedAt<preparationDeadline&&preparationDeadline<=workflow.deadline,
                     "EXACT_PRECLAIM_PREPARATION_READ");
             UnclaimedHomePreparationChanged changed=new UnclaimedHomePreparationChanged(this,rejectedId,rejectedGraph,
-                    rejectedWindowSet,readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt,reason,unclaimedIntent);
+                    rejectedWindowSet,readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt,reason,unclaimedIntent,priorInitialBack);
             discarded=true;workflow.homeChange=changed;return changed;
         }
         JSONObject evidence()throws Exception{
@@ -233,12 +269,12 @@ final class ProductSearchWorkflow {
     static final class UnclaimedHomePreparationChanged extends Exception {
         final Step step;final String rejectedId,rejectedGraph,rejectedWindowSet,reason;
         final long readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt;
-        private final String unclaimedIntent;
+        private final String unclaimedIntent,priorInitialBack;
         private boolean consumed;
         private UnclaimedHomePreparationChanged(Step step,String rejectedId,String rejectedGraph,String rejectedWindowSet,
-                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,String reason,String unclaimedIntent){
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,String reason,String unclaimedIntent,String priorInitialBack){
             super("PRODUCT_SEARCH_WORKFLOW_HOME_PRECLAIM_READ_CHANGED");
-            this.unclaimedIntent=unclaimedIntent;
+            this.unclaimedIntent=unclaimedIntent;this.priorInitialBack=priorInitialBack;
             need("target_subtree_state_changed".equals(reason)||"target_hint_subtree_rebuilt".equals(reason),"PRECLAIM_REASON");
             this.reason=reason;this.step=step;this.rejectedId=rejectedId;
             this.rejectedGraph=rejectedGraph;this.rejectedWindowSet=rejectedWindowSet;this.readStarted=readStarted;
@@ -247,19 +283,21 @@ final class ProductSearchWorkflow {
         }
         JSONObject evidence()throws Exception{
             JSONObject intent=unclaimedIntent==null?null:new JSONObject(unclaimedIntent);
-            JSONObject value=new JSONObject().put("schema",intent==null?"hepta.product-home-preclaim-discard.v1":"hepta.product-home-preclaim-discard.v2")
+            JSONObject value=new JSONObject().put("schema",priorInitialBack!=null?"hepta.product-home-preclaim-discard.v3":
+                    intent==null?"hepta.product-home-preclaim-discard.v1":"hepta.product-home-preclaim-discard.v2")
                     .put("binding",step.binding().evidence()).put("child",step.evidence()).put("source",step.source.evidence())
                     .put("rejected_observation_id",rejectedId).put("rejected_graph_sha256",rejectedGraph)
                     .put("window_set_sha256",rejectedWindowSet).put("rejected_started_elapsed_ms",readStarted)
                     .put("rejected_finished_elapsed_ms",readCompleted).put("rejected_elapsed_ms",failedAt)
                     .put("original_preparation_started_elapsed_ms",preparationStarted)
                     .put("original_preparation_deadline_elapsed_ms",preparationDeadline)
-                    .put("reason",reason).put("action_claims",0).put("consumed_attempts",0)
+                    .put("reason",reason).put("action_claims",priorInitialBack==null?0:1).put("consumed_attempts",priorInitialBack==null?0:1)
                     .put("general_attempt_id",intent==null?JSONObject.NULL:intent.getString("attempt_id")).put("dispatch_claim_issued",false)
                     .put("platform_input_attempted",false).put("old_child_retired",true).put("input_replayed",false)
                     .put("model_redecision",false).put("maximum_fresh_reobservations",1)
                     .put("original_deadlines_extended",false).put("serialized_record_grants_authority",false);
             if(intent!=null)value.put("unclaimed_final_read",intent);
+            if(priorInitialBack!=null)value.put("prior_initial_scoped_back",new JSONObject(priorInitialBack));
             return value;
         }
     }
@@ -275,6 +313,8 @@ final class ProductSearchWorkflow {
     private boolean used,retired,initialBack;private Step active;private IO io;
     private int dispatched,accepted,captures,homeReobservations;private long lastObserved;
     private UnclaimedHomePreparationChanged homeChange;
+    private Step acceptedInitialBack;
+    private String acceptedInitialBackReceipt;
     private JSONObject homeReadiness;
     ProductSearchWorkflow(Binding binding,Plan plan,long now){
         need(binding!=null&&plan!=null&&now>=0&&now<binding.workDeadline&&now<=Long.MAX_VALUE-MAX_WORKFLOW_MS,"WORKFLOW_BUDGET");
@@ -405,9 +445,13 @@ final class ProductSearchWorkflow {
     private Frame reobserveHome(UnclaimedHomePreparationChanged changed)throws Exception{
         requireCurrent();
         need(changed!=null&&homeChange==changed&&!changed.consumed&&active==changed.step
-                &&active.discarded&&accepted==0&&dispatched==1&&!initialBack&&homeReobservations==0
+                &&active.discarded&&homeReobservations==0
                 &&io.now()>=changed.failedAt&&io.now()<changed.preparationDeadline,
                 "ONE_ORIGINAL_UNCLAIMED_HOME_REOBSERVATION");
+        need((!initialBack&&accepted==0&&dispatched==1&&changed.priorInitialBack==null)
+                ||(changed.priorInitialBack!=null&&changed.unclaimedIntent!=null
+                    &&changed.priorInitialBack.equals(acceptedInitialBackPrefix(changed.step))),
+                "UNCHANGED_ACCEPTED_INPUT_PREFIX");
         changed.consumed=true;active=null;homeReobservations=1;
         lastObserved=Math.max(lastObserved,changed.failedAt);
         Frame fresh=capture(changed.preparationDeadline);boolean returned=false;
@@ -454,10 +498,46 @@ final class ProductSearchWorkflow {
         Returned response=io.dispatch(step,source);
         need(response!=null&&response.step==step,"FOREIGN_CHILD_RETURN");step.requireEntered();
         validateReturned(step,response.receipt);step.returned=true;accepted++;
+        if(step.initialBack()){
+            need(acceptedInitialBack==null&&acceptedInitialBackReceipt==null,"INITIAL_BACK_RETURN_ONCE");
+            acceptedInitialBack=step;acceptedInitialBackReceipt=response.receipt.toString();
+        }
         lastObserved=Math.max(lastObserved,response.receipt.getLong("finished_elapsed_ms"));
         children.put(new JSONObject().put("child",step.evidence()).put("source",source.evidence())
                 .put("returned_receipt_sha256",hash(response.receipt.toString())).put("returned_receipt",response.receipt));
         active=null;
+    }
+    /** Retained live Step plus the immutable bytes returned through the original
+     * RuntimeIO history validator. This summary is evidence, not input authority. */
+    private String acceptedInitialBackPrefix(Step home)throws Exception{
+        Step back=acceptedInitialBack;
+        need(initialBack&&accepted==1&&dispatched==2&&children.length()==1
+                &&back!=null&&acceptedInitialBackReceipt!=null&&back.workflow==this
+                &&back.returned&&!back.discarded&&back.initialBack()&&back.ordinal==1
+                &&back.source.phase==Phase.UNAVAILABLE&&back.source.binding==binding
+                &&home==active&&home.workflow==this&&home.ordinal==2&&!home.returned
+                &&home.source.binding==binding&&home.source.phase==Phase.HOME
+                &&"click".equals(home.action)&&"open_search".equals(home.role),
+                "EXACT_RETURNED_INITIAL_BACK_THEN_FIRST_HOME");
+        JSONObject receipt=new JSONObject(acceptedInitialBackReceipt);
+        validateReturned(back,receipt);
+        String attempt=receipt.getString("attempt_id");
+        need(attempt.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+                &&receipt.getLong("finished_elapsed_ms")<=home.source.started
+                &&receipt.getInt("task_id_android")==back.source.androidTaskId
+                &&back.source.androidTaskId==home.source.androidTaskId
+                &&children.getJSONObject(0).getJSONObject("child").getString("child_id").equals(back.id)
+                &&children.getJSONObject(0).getString("returned_receipt_sha256").equals(hash(acceptedInitialBackReceipt))
+                &&hash(children.getJSONObject(0).getJSONObject("returned_receipt").toString()).equals(hash(acceptedInitialBackReceipt)),
+                "ORIGINAL_INITIAL_BACK_RECEIPT_AND_FRESH_HOME");
+        return new JSONObject().put("schema","hepta.product-home-prior-initial-back.v1")
+                .put("child_id",back.id).put("child_index",1).put("attempt_id",attempt)
+                .put("source_observation_id",back.source.id).put("source_graph_sha256",back.source.graphSha)
+                .put("window_set_sha256",back.source.windowSetSha).put("task_id_android",back.source.androidTaskId)
+                .put("display_id",binding.displayId).put("returned_receipt_sha256",hash(acceptedInitialBackReceipt))
+                .put("finished_elapsed_ms",receipt.getLong("finished_elapsed_ms"))
+                .put("accepted",true).put("dispatch_attempted",true).put("input_replayed",false)
+                .put("serialized_record_grants_authority",false).toString();
     }
     private void requireCurrent()throws Exception{
         need(used&&!retired&&Thread.currentThread()==thread&&io!=null,"WORKFLOW_RETIRED");io.requireCurrent(binding);
