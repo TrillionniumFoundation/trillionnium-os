@@ -1,16 +1,16 @@
 # Hepta current Android source
 
-The current source capsule and unsigned HOST rebuild entry are in
+The current source capsule and unsigned HOST build entry are in
 [release-sources/current](release-sources/current/README.md).
-That directory describes Hepta 533 with all production Java sources, an exact
-source manifest, the complete application class inventory, and explicit inputs.
+It describes Hepta 536 with all 510 production Java sources, an exact manifest,
+the full application class inventory and explicit build inputs.
 
-The complete owner build and focused full-JAR HOST qualification have passed.
-The public source projection is checked. Separate public rebuild, signing,
-installed identity, and phone business results are recorded independently in
-STATUS.json and VALIDATION.md; source publication does not establish them.
+The owner build, targeted full-JAR HOST qualification and standard signature
+passed. Version 536 phone business acceptance has not been run. A retained
+successful 533 Qwen note trial keeps its original version. STATUS.json and
+VALIDATION.md distinguish these results from public rebuild and installation.
 
 See [PUBLIC-BUILD.md](PUBLIC-BUILD.md) for the build entry and
-[COMPATIBILITY.md](release-sources/current/COMPATIBILITY.md) for repository
-module boundaries. The capsule is outside the default Cargo product profile.
-Earlier revisions remain in Git history, not as current fallback inputs.
+[COMPATIBILITY.md](release-sources/current/COMPATIBILITY.md) for integration
+boundaries. This capsule is outside the default Cargo profile. Earlier
+revisions remain in Git history.

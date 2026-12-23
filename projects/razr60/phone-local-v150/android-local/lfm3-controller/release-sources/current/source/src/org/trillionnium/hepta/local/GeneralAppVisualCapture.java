@@ -357,6 +357,24 @@ final class GeneralAppVisualCapture {
         actual.unchangedPath();
     }
     private static String pixels(byte[] png,Geometry geometry,GeneralAppSession.Run run)throws Exception {
+        return pixelRead(png,geometry,run,null).full;
+    }
+    private static final class PixelRead {
+        final String full,panel;
+        PixelRead(String full,String panel){this.full=full;this.panel=panel;}
+    }
+    String panelPixels(GeneralAppCalendarPanel panel)throws Exception{
+        if(calendarRead==null||panel==null||panel.width!=geometry.width||panel.height!=geometry.height)
+            throw new IllegalStateException("GENERAL_CALENDAR_PANEL_SOURCE");
+        requireStoredImage();
+        MobiMindPrivateFiles.Read held=MobiMindPrivateFiles.read(frame.image,VlmPins.IMAGE_BYTES_LIMIT,true);
+        if(!frame.imageSha256.equals(GeneralAppContract.sha(held.bytes)))
+            throw new IllegalStateException("GENERAL_CALENDAR_PANEL_SOURCE_BYTES");
+        PixelRead value=pixelRead(held.bytes,geometry,view.run,panel);held.unchangedPath();
+        if(!pixelsSha256.equals(value.full))throw new IllegalStateException("GENERAL_CALENDAR_PANEL_SOURCE_PIXELS");
+        return value.panel;
+    }
+    private static PixelRead pixelRead(byte[] png,Geometry geometry,GeneralAppSession.Run run,GeneralAppCalendarPanel panel)throws Exception {
         int[] size=UiVenusInputContract.png(png);Bitmap decoded=null;
         if(size[0]!=geometry.width||size[1]!=geometry.height)throw new IllegalStateException("GENERAL_VISUAL_PNG_GEOMETRY_CHANGED");
         try {
@@ -367,7 +385,11 @@ final class GeneralAppVisualCapture {
                 throw new IllegalStateException("GENERAL_VISUAL_PNG_DECODE_GEOMETRY");
             int[] argb=new int[Math.multiplyExact(geometry.width,geometry.height)];
             decoded.getPixels(argb,0,geometry.width,0,0,geometry.width,geometry.height);
-            return GeneralAppVisualPixels.sha(geometry.width,geometry.height,argb,run::requireCurrent);
+            String full=GeneralAppVisualPixels.sha(geometry.width,geometry.height,argb,run::requireCurrent);
+            if(panel!=null&&(panel.width!=geometry.width||panel.height!=geometry.height))
+                throw new IllegalStateException("GENERAL_CALENDAR_PANEL_GEOMETRY");
+            return new PixelRead(full,panel==null?null:GeneralAppVisualPixels.panelSha(
+                    geometry.width,geometry.height,panel.top,argb,run::requireCurrent));
         } finally {if(decoded!=null)decoded.recycle();}
     }
     /** A different actual takeScreenshot callback, requested after the private
@@ -380,6 +402,7 @@ final class GeneralAppVisualCapture {
                 ||!view.after.taskTokenId.equals(fresh.after.taskTokenId)||view.after.parentTaskId!=fresh.after.parentTaskId)
             throw new GeneralAppObservation.StaleFrame("GENERAL_VISUAL_SOURCE_WINDOW_OR_TASK_CHANGED");
         prepared.beginCapture();requireStoredImage();requirePreparedGraph(fresh,prepared);
+        prepared.requirePixelScope(fresh);
         geometry.requireSame(Geometry.read(run));
         final String captureId=java.util.UUID.randomUUID().toString().replace("-","");
         final Pending pending=new Pending(prepared.inputDeadline);run.registerVisualCapture(pending);
@@ -408,8 +431,10 @@ final class GeneralAppVisualCapture {
             prepared.requireReady();geometry.requireSame(Geometry.read(run));
             BoundedPng bytes=new BoundedPng();if(!bitmap.compress(Bitmap.CompressFormat.PNG,100,bytes))
                 throw new IllegalStateException("GENERAL_VISUAL_FRESH_PNG_ENCODING");
-            byte[] png=bytes.toByteArray();String sha=GeneralAppContract.sha(png),pixelSha=pixels(png,geometry,run);
-            if(!pixelsSha256.equals(pixelSha)){
+            byte[] png=bytes.toByteArray();String sha=GeneralAppContract.sha(png);
+            PixelRead decoded=pixelRead(png,geometry,run,prepared.calendarChild==null?null:prepared.calendarChild.panel);
+            String pixelSha=decoded.full,panelSha=decoded.panel;
+            if(!prepared.matchesPixels(pixelSha,panelSha)){
                 if(calendarRead==null)throw new GeneralAppObservation.StaleFrame("GENERAL_VISUAL_FULL_IMAGE_PIXELS_CHANGED");
                 // Preserve the rejected complete image. It is never an input target.
                 File rejected=new File(run.resource.directory,"visual-rejected-"+captureId+".png");
@@ -418,7 +443,7 @@ final class GeneralAppVisualCapture {
                 if(!sha.equals(GeneralAppContract.sha(held.bytes))||held.bytes.length!=png.length)
                     throw new IllegalStateException("GENERAL_VISUAL_REJECTED_PERSISTENCE_CHANGED");
                 held.unchangedPath();
-                throw new UnsentPixelsChanged(this,fresh,prepared,pending,captureId,rejected,sha,pixelSha,
+                throw new UnsentPixelsChanged(this,fresh,prepared,pending,captureId,rejected,sha,pixelSha,panelSha,
                         SystemClock.elapsedRealtime());
             }
             prepared.requireReady();File path=new File(run.resource.directory,"visual-fresh-"+captureId+".png");
@@ -426,8 +451,8 @@ final class GeneralAppVisualCapture {
             if(!sha.equals(GeneralAppContract.sha(actual.bytes))||actual.bytes.length!=png.length)
                 throw new IllegalStateException("GENERAL_VISUAL_FRESH_PERSISTENCE_CHANGED");
             actual.unchangedPath();requirePreparedGraph(fresh,prepared);geometry.requireSame(Geometry.read(run));
-            requireStoredImage();prepared.requireReady();
-            Fresh value=new Fresh(this,fresh,prepared,captureId,path,sha,pixelSha,pending.requested,
+            requireStoredImage();prepared.requireReady();prepared.requirePixelScope(fresh);
+            Fresh value=new Fresh(this,fresh,prepared,captureId,path,sha,pixelSha,panelSha,pending.requested,
                     pending.callback,SystemClock.elapsedRealtime(),platformTimestamp);value.requireFor(this,prepared);return value;
         } finally {pending.retire();if(bitmap!=null)bitmap.recycle();}
     }
@@ -435,22 +460,22 @@ final class GeneralAppVisualCapture {
      * No claim or Fresh input object has been constructed at this call site. */
     static final class UnsentPixelsChanged extends java.io.IOException {
         final GeneralAppVisualCapture source;final GeneralAppObservation fresh;
-        final GeneralAppResource.PreparedVisual prepared;final String captureId,imageSha,pixelsSha;
+        final GeneralAppResource.PreparedVisual prepared;final String captureId,imageSha,pixelsSha,panelSha;
         final File image;final long failedAt,requested,callback;
         private final Pending pending;
         private UnsentPixelsChanged(GeneralAppVisualCapture source,GeneralAppObservation fresh,
                 GeneralAppResource.PreparedVisual prepared,Pending pending,String id,File path,
-                String imageSha,String pixelsSha,long failedAt)throws Exception {
-            super("GENERAL_VISUAL_FULL_IMAGE_PIXELS_CHANGED");
+                String imageSha,String pixelsSha,String panelSha,long failedAt)throws Exception {
+            super(prepared.calendarChild==null?"GENERAL_VISUAL_FULL_IMAGE_PIXELS_CHANGED":"GENERAL_CALENDAR_PANEL_PIXELS_CHANGED");
             this.source=source;this.fresh=fresh;this.prepared=prepared;this.pending=pending;
-            captureId=id;image=path;this.imageSha=imageSha;this.pixelsSha=pixelsSha;this.failedAt=failedAt;
+            captureId=id;image=path;this.imageSha=imageSha;this.pixelsSha=pixelsSha;this.panelSha=panelSha;this.failedAt=failedAt;
             requested=pending.requested;callback=pending.callback;requireFor(source,prepared);
         }
         void requireFor(GeneralAppVisualCapture expected,GeneralAppResource.PreparedVisual ticket)throws Exception {
             if(source!=expected||prepared!=ticket||ticket.source!=source||source.calendarRead==null
                     ||fresh==source.view||fresh.run!=source.view.run||!pending.drained()
                     ||requested<ticket.preparedAt||callback<requested||callback>=ticket.inputDeadline
-                    ||failedAt<callback||source.pixelsSha256.equals(pixelsSha))
+                    ||failedAt<callback||prepared.matchesPixels(pixelsSha,panelSha))
                 throw new IllegalStateException("GENERAL_CALENDAR_UNSENT_PIXELS_WITNESS");
             MobiMindPrivateFiles.Read held=MobiMindPrivateFiles.read(image,VlmPins.IMAGE_BYTES_LIMIT,true);
             if(!imageSha.equals(GeneralAppContract.sha(held.bytes)))
@@ -459,7 +484,7 @@ final class GeneralAppVisualCapture {
         }
         JSONObject evidence()throws Exception {
             requireFor(source,prepared);
-            return new JSONObject().put("source_image_sha256",source.frame.imageSha256)
+            JSONObject out=new JSONObject().put("source_image_sha256",source.frame.imageSha256)
                     .put("source_pixels_sha256",source.pixelsSha256).put("rejected_capture_id",captureId)
                     .put("rejected_image_path",image.getPath()).put("rejected_image_sha256",imageSha)
                     .put("rejected_pixels_sha256",pixelsSha).put("capture_requested_elapsed_ms",requested)
@@ -467,7 +492,12 @@ final class GeneralAppVisualCapture {
                     .put("preparation_id",prepared.id).put("prepared_elapsed_ms",prepared.preparedAt)
                     .put("old_ticket_deadline_elapsed_ms",prepared.inputDeadline)
                     .put("old_rpc_deadline_elapsed_ms",prepared.requestDeadline)
-                    .put("capture_drained",pending.drained()).put("full_image_pixels_equal",false);
+                    .put("capture_drained",pending.drained()).put("full_image_pixels_equal",source.pixelsSha256.equals(pixelsSha));
+            if(prepared.calendarChild!=null)out.put("pixel_freshness_scope",GeneralAppCalendarPanel.REVISION)
+                    .put("calendar_panel",prepared.calendarChild.panel.evidence())
+                    .put("source_calendar_panel_pixels_sha256",prepared.calendarChild.panelPixelsSha256)
+                    .put("rejected_calendar_panel_pixels_sha256",panelSha);
+            return out;
         }
     }
     private void requirePreparedGraph(GeneralAppObservation view,GeneralAppResource.PreparedVisual prepared)throws Exception {
@@ -480,12 +510,12 @@ final class GeneralAppVisualCapture {
         prepared.requireReady();
     }
     static final class Fresh {
-        final String id,sha256,pixelsSha256;final File path;final long requested,callback,finished,platformTimestamp;
+        final String id,sha256,pixelsSha256,panelPixelsSha256;final File path;final long requested,callback,finished,platformTimestamp;
         private final GeneralAppVisualCapture source;private final GeneralAppObservation view;
         private final GeneralAppResource.PreparedVisual prepared;
         private Fresh(GeneralAppVisualCapture source,GeneralAppObservation view,GeneralAppResource.PreparedVisual prepared,
-                String id,File path,String sha,String pixels,long requested,long callback,long finished,long platformTimestamp) {
-            this.source=source;this.view=view;this.prepared=prepared;this.id=id;this.path=path;sha256=sha;pixelsSha256=pixels;
+                String id,File path,String sha,String pixels,String panelPixels,long requested,long callback,long finished,long platformTimestamp) {
+            this.source=source;this.view=view;this.prepared=prepared;this.id=id;this.path=path;sha256=sha;pixelsSha256=pixels;panelPixelsSha256=panelPixels;
             this.requested=requested;this.callback=callback;this.finished=finished;this.platformTimestamp=platformTimestamp;
         }
         void requireFor(GeneralAppVisualCapture expected,GeneralAppResource.PreparedVisual ticket)throws Exception {
@@ -493,14 +523,15 @@ final class GeneralAppVisualCapture {
             if(source!=expected||prepared!=ticket||ticket.source!=expected||view.run!=expected.view.run
                     ||id.equals(expected.frame.observationId)||path.equals(expected.frame.image)
                     ||requested<ticket.preparedAt||callback<requested||finished<callback||now<finished||now>=ticket.inputDeadline
-                    ||!pixelsSha256.equals(expected.pixelsSha256))
+                    ||!ticket.matchesPixels(pixelsSha256,panelPixelsSha256))
                 throw new IllegalStateException("GENERAL_VISUAL_FRESH_PRIVATE_BINDING_CHANGED");
             MobiMindPrivateFiles.Read held=MobiMindPrivateFiles.read(path,VlmPins.IMAGE_BYTES_LIMIT,true);
             if(!sha256.equals(GeneralAppContract.sha(held.bytes)))throw new IllegalStateException("GENERAL_VISUAL_FRESH_PNG_CHANGED");
-            held.unchangedPath();ticket.requireReady();
+            held.unchangedPath();ticket.requireReady();ticket.requirePixelScope(view);
         }
         JSONObject evidence()throws Exception {
-            return new JSONObject().put("schema","hepta.general-app-fresh-visual-input.v1")
+            JSONObject out=new JSONObject().put("schema",prepared.calendarChild==null?
+                    "hepta.general-app-fresh-visual-input.v1":"hepta.general-app-fresh-calendar-panel-input.v1")
                     .put("source_observation_id",source.frame.observationId).put("source_image_sha256",source.frame.imageSha256)
                     .put("source_pixels_sha256",source.pixelsSha256).put("fresh_observation_id",id).put("fresh_image_path",path.getPath())
                     .put("fresh_image_sha256",sha256).put("fresh_pixels_sha256",pixelsSha256).put("preparation_id",prepared.id)
@@ -508,7 +539,14 @@ final class GeneralAppVisualCapture {
                     .put("system_screenshot_timestamp",platformTimestamp).put("system_timestamp_used_as_elapsed_freshness",false)
                     .put("display_id",source.frame.displayId).put("window_id",source.frame.windowId)
                     .put("width",source.frame.width).put("height",source.frame.height).put("rotation",source.frame.rotation)
-                    .put("different_real_capture",true).put("full_image_pixels_equal",true).put("atomic_compare_and_dispatch",false);
+                    .put("different_real_capture",true).put("full_image_pixels_equal",source.pixelsSha256.equals(pixelsSha256))
+                    .put("atomic_compare_and_dispatch",false);
+            if(prepared.calendarChild!=null)out.put("pixel_freshness_scope",GeneralAppCalendarPanel.REVISION)
+                    .put("calendar_panel",prepared.calendarChild.panel.evidence())
+                    .put("source_calendar_panel_pixels_sha256",prepared.calendarChild.panelPixelsSha256)
+                    .put("fresh_calendar_panel_pixels_sha256",panelPixelsSha256)
+                    .put("calendar_panel_pixels_equal",prepared.matchesPixels(pixelsSha256,panelPixelsSha256));
+            return out;
         }
     }
 

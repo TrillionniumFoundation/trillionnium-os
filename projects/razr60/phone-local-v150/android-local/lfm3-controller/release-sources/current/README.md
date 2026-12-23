@@ -1,57 +1,27 @@
-# Hepta 533 source capsule
+# Hepta 536 source capsule
 
-This directory contains all 508 production Java sources and 126 supporting
-text files in the Android application's public source projection. Its source
-manifest and 2,288-class expected inventory bind to the actual complete 533
-build. The build entry uses explicit, pinned tools and external runtime inputs.
+This directory contains all 510 production Java sources and 126 supporting text files. Its source manifest and 2,306-class inventory bind to the actual complete 536 build. The separate owner APK passed standard signing. **Version 536 phone business acceptance has not been run.**
 
-Start with [BUILD.md](BUILD.md). [STATUS.json](STATUS.json) separates source
-verification and HOST qualification from public rebuild, signing, installation,
-and phone business acceptance. [VALIDATION.md](VALIDATION.md) reports test
-scope and device observations without publishing private records.
+Start with [BUILD.md](BUILD.md), [STATUS.json](STATUS.json) and [VALIDATION.md](VALIDATION.md). These separate source verification, owner build, HOST qualification, signing, installation and device acceptance.
 
-## Changes from the public 531 source
+## Source changes
 
-Four Java files and the Android manifest change; no source is added or removed.
+Relative to the published 533 source, 19 files change and two Java files are added, with no removals. The direct source parent is 535, whose typed Mini note proposal, LFM owner grammar, product HOME handling and calendar panel/protocol changes are preserved.
 
-- Action-decision parsing preserves the reviewed JSON field-order handling.
-- Product search preserves the reviewed bounded carousel/hint transition handling.
-- Note-field parsing recognizes the closed create-note instruction's comma-led
-  save/leave/reopen suffix while retaining exact literal spans and restrictions
-  on modifying existing notes.
-- Calendar date dispatch validates the returned receipt against the same child,
-  action, task, source and window identity before consuming it. The existing
-  checks before input, one-use authority and independent fresh date read remain.
+The new note rejection checks actual Undo/Redo semantics against this task's completed new-note fields before requesting confirmation. Rejection uses the existing observation/model loop; it does not relabel a control or authorize another action.
 
-The direct source parent is version 532, whose action/product changes are
-preserved. That source ancestry is distinct from the historical installed
-predecessor, version 531. A normal installation must inspect the actual current
-identity and satisfy its original locked admission checks.
+The first product final AX read may consume the existing second read only for a precisely classified pre-claim transient. Both reads share the original deadline. The prepared target, owner, window and complete subtree checks still apply.
 
-The prior bounded single-field accessibility read, exact app selection, linear
-parsers, product editor recognition, initialization checks, recovery display
-and narrowly scoped processless retained-task retirement remain in the source.
-These capabilities do not imply completion of arbitrary application tasks.
+A recognized calendar price-update toast can consume the existing one-time readiness reobservation before a child or ticket is created. Pixel, date, owner and deadline checks remain in force. Diagnostic references do not grant input authority.
 
-## Build and acceptance boundaries
+The previous bounded AX read, exact app selection, linear parsers, closed note-owner scope, returned-child receipt validation and retained-task recovery remain in the source. These capabilities do not establish arbitrary task completion.
 
-The recipe takes five pinned tools, eight compiler dependencies and 81
-authorized runtime files, including 60 native libraries. Those runtime files
-are unchanged and are not rebuilt by this entry. The source verifier has run
-for this projection. A separate public 533 rebuild has not been executed here;
-expected classes, application DEX and resources come from the actual owner
-build. The successful public 529 rebuild remains historical.
+## Build and acceptance
 
-The actual complete 533 JAR passed focused HOST qualification. Unchanged 531
-components are explicitly identified as inherited evidence, not new 533 test
-executions. Version 533 phone business acceptance remains pending. A historical
-531 Qwen observation verified a single AX field; its workflow/business result
-was not successful. Its timings are reported separately in VALIDATION.md.
+The explicit-input recipe uses five pinned tools, eight compiler dependencies and 81 authorized runtime files, including 60 native libraries. Runtime bytes and dependency DEX are unchanged. The public entry does not download, sign, install, access a device or run a model.
 
-No model weights, runtime binaries, private configuration, device identifiers,
-signing material, screenshots or task histories are distributed here.
-The public build does not download, sign, install, access a device or run a model.
+The actual full 536 JAR passed 537 targeted Java cases and 44,109 checks. Matching consumers were checked separately. Unchanged earlier evidence is labeled as inherited. A separate public 536 rebuild has not been run; expected artifacts come from the owner build. The successful public 529 rebuild remains historical.
 
-This capsule is outside the repository's default Cargo product profile.
-See [COMPATIBILITY.md](COMPATIBILITY.md) for integration boundaries. Earlier
-revisions remain in Git history and are not fallback inputs for this manifest.
+A retained 533 Qwen note trial saved, left and reopened a note with exact title/body readback. It is historical 533 evidence, not 536 acceptance. Timings and limitations are in VALIDATION.md.
+
+Private configuration, device identifiers, task contents, signing material, screenshots, runtime binaries and model weights are excluded. See [COMPATIBILITY.md](COMPATIBILITY.md) for repository boundaries. The capsule is outside the default Cargo profile; earlier source revisions remain in Git history.

@@ -1,114 +1,63 @@
-# Validation scope for 533
+# Validation scope for 536
 
-## Source and build
+## Source, build and signature
 
-The public source verifier checks 634 text files, including all 508 production
-Java files, against exact hashes. It also checks the manifest version and
-absence of an INTERNET permission. The expected inventory contains every
-one of the 2,288 classes from the actual owner JAR. The explicit-input builder
-requires class, primary DEX, resource and external runtime equality.
+The public projection contains 636 source text files, including all 510 production Java files. The actual owner JAR has 2,306 classes, 6,739,269 bytes and SHA-256 `0c4aa86ab6437fe9c57d4a2f2e7e8dd02038b2f564757f64df171bbc8d0211c6`.
 
-The owner JAR is 6,688,219 bytes with SHA-256
-`99febd2228b07d6463ff4c4bad3aa48b03e8d62de515b0231e695545988c932e`.
-The 60 native libraries and dependency DEX preserve their existing bytes.
-There are three changed source files relative to direct parent 532 and five
-relative to public/installed predecessor 531, including the manifest.
-No source file is added or removed.
+Relative to source parent 535, the manifest and four Java files change with no additions or removals. Relative to public 533, 19 files change and two Java files are added. All 60 native libraries and the dependency DEX remain unchanged.
 
-[PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) records that a separate
-public 533 rebuild has not been run. It is not a failed build or a relabeled
-older result. [BUILD.md](BUILD.md) gives the recipe for authorized inputs.
-The successful public 529 rebuild is retained in Git history.
+The owner APK passed the original seven-command signing flow once, including certificate and alignment verification. Its product payload is unchanged and it has no INTERNET permission. Signed APK: 71,965,795 bytes, SHA-256 `6a9c951ff10e00884204b1521ec03931b820ce651918efd18cf8a1e6edeb3f50`.
 
-## Actual complete-533-JAR HOST executions
+This publication reads existing records without repeating build, Java, qualification replay or signing. The separate public 536 rebuild has not been run. Its explicit-input recipe is source-verified and pins expected owner classes, primary DEX and resources. Public 529's successful rebuild remains historical.
 
-Each group below binds the actual complete 533 JAR, original command exits and
-CodeSource checks. No production-class overlay substitutes for this JAR.
+## Actual complete-536-JAR HOST executions
 
-| Area | Actual 533 HOST result |
-| --- | --- |
-| Action decisions | 38 cases, 91 checks |
-| Product search | 67 cases, 273 checks |
-| Calculator/flight comparison | 774 inputs, 791 checks |
-| Gemma adapter | 27 cases, 262 checks; matching consumer 21 cases, 53 checks |
-| Main/model UI and verified notes | Main 47/174 and Note 41/63; original 11-file note replay retained |
-| Closed note-owner scope | 126 cases across the original 44, new 60, policy 14 and plan-negative 8 groups; 3,432 reported checks |
-| Matching note consumer | 104 cases, 570 checks: original 44/150 and new 60/420, including literal mutation checks |
-| Returned calendar child | 58 cases, 218 checks |
-| Sealed calendar grant | 12 cases, 82 checks |
-| Calendar opening and flight | Opening 20/225 plus Flight 30/139; matching flight pairs retained |
-| Calendar toast reobservation | 35 cases, 424 checks |
+Every production class in these groups resolves to the actual complete 536 JAR, without a production overlay.
 
-The four calendar groups total 155 cases and 1,088 checks. These counts are not
-phone task counts. Counts of inputs, assertions, Java executions and consumer
-pairs are kept distinct.
+| Java group | Cases | Checks |
+| --- | ---: | ---: |
+| Completed-note Undo/Redo rejection | 57 | 339 |
+| Existing grounding rejection | 39 | 85 |
+| Product subtree transient handling | 58 | 26,657 |
+| Product final AX read | 69 | 15,507 |
+| Preserved product HOME behavior | 106 | 534 |
+| Calendar toast | 35 | 424 |
+| Sealed calendar cases | 10 | 70 |
+| Calendar readiness | 31 | 94 |
+| Calendar panel | 28 | 67 |
+| Calendar protocol | 36 | 96 |
+| Calendar composition | 10 | 18 |
+| Returned calendar child | 58 | 218 |
+| Total | 537 | 44,109 |
 
-The opening HOST fixture initially omitted receipt schema/window/task/ownership
-fields required by the production validator. Its isolated fixture port now
-supplies those fields from the same fixture's graph and retained target, as the
-original device receipt does. The production validator and original assertions
-did not change. That original failed wrapper record remains retained.
-Other preparation and aggregation failures also remain in private provenance;
-they are not counted as successful executions.
+The matching product consumer passed 173 cases, calendar/Flight readers 116, and Mini grounding 182 (35 positive, 147 rejecting). These are separate consumer cases, not additional Java cases or phone tasks.
 
-## Explicitly inherited evidence
+Toast complete-reader positive fixtures exercise the full-image domain. Panel pixel, protocol, return and diagnostic gates are checked separately; these results do not establish a device toast-plus-panel workflow. Missing original complete AX/native evidence is not synthesized into historical success. Graph, clock, process, transport and Binder fixtures retain their explicit HOST scope.
 
-The existing 531 qualification was replayed as a HOST pin/gate check. Its Java
-suites were not rerun. The 24 functional controller sources and loader results,
-single-AX producer/protocol/reader groups, processless-retained cleanup group,
-and Xiaomi read-only diagnostic replay remain labeled with their original 531
-execution version. Their reviewed source/class relationships support the
-inheritance; this publication does not relabel them as 533 executions.
+## Inherited evidence
 
-All 41 Mini class members and the existing receipt helper are byte-identical.
-The calculator helper was compiled against the actual 533 JAR and retains its
-original bytes. Nineteen of its 21 producer classes are unchanged; the two
-action-decision classes changed and are covered by the actual 533 groups above.
-No claim is made that all 21 producer classes are unchanged.
+The 535 qualification and its ancestors were replayed for exact input/result validation; their Java suites were not rerun under a new version label. All 51 Mini producer members are byte-identical to 535. Its 48-case producer and native protocol replay remain 535 evidence. The 34-case LFM and 11-case note-consumer results are also inherited. The Mini native replay uses retained synthetic transport records, not a new live callback.
 
-## Signature status
+All 21 calculator producer classes remain byte-identical to actual 533, so its tested helper remains applicable without recompilation. Earlier SingleAX producer/protocol/reader and processless-retained cleanup results retain their 531 execution version. The Xiaomi read-only replay retains its 535 version. Existing shared-loader/caller checks are inherited where their exact source/class members are unchanged.
 
-The separate owner 533 APK passed the original seven-command standard signing
-flow, with the original certificate, no INTERNET permission and unchanged
-product payload. The signed artifact is 71,945,315 bytes with SHA-256
-`7b102d3d9b5bd126ee74d030400918e5205a65c175efa5facc55d959e18735f2`.
+The six matching HOST consumers are fixed as a single cohort. Their checks do not broaden device action authority or equate cleanup-only observations with business completion. Preparation and fixture failures remain in private provenance and are not counted as passing executions.
 
-This projection reads the retained successful signing result. It does not
-re-sign or rerun signing commands. The public build entry remains unsigned,
-and this signature does not establish phone business acceptance.
+## Device observations
 
-## Device observations and remaining acceptance
+**536 phone business acceptance has not been run.** The following is a retained 533 Qwen note trial: one model call produced a typed note workflow with five accepted child actions, followed by exact title/body readback after leaving and reopening the note. Goal, runtime, target and cleanup verification passed. No external model or physical-screen input was used.
 
-Version 533 phone business acceptance is pending. The source and HOST work
-reported here do not execute a phone task or model. Actual installation and
-model comparisons must be reported against their own observed version.
+| Recorded 533 metric | Value |
+| --- | ---: |
+| Prompt tokens | 203 |
+| Output tokens | 43 |
+| Time to first token | 580.347 ms |
+| Prefill | 488.794 ms |
+| Decode | 2,552.919 ms |
+| Decode rate | 16.843464 tokens/s |
+| Generation stage | 3,042.050 ms |
 
-A retained version 531 Qwen Q02 device observation reported:
+The model was Qwen3.5-4B Q4_0 with NPU requested and HTP0 selected, fallback false. Hardware execution was not independently proven. These first-worker timing components exclude model hashing/creation and are not a sustained or same-prompt cross-model benchmark.
 
-| Measurement | Observed value |
-| --- | --- |
-| Time to first token | 3,264.870 ms |
-| Generated tokens | 139 |
-| Generation interval | 8,578.659 ms |
-| Tokens divided by that interval | approximately 16.203 tokens/s |
-| Backend | HTP0 selected |
-| Fallback | false |
-| Single AX verification | passed |
-| Business/workflow completion | not passed |
+A separate historical 531 Qwen observation verified one AX field but did not complete its business workflow. It reported TTFT 3,264.870 ms, 139 output tokens over 8,578.659 ms (approximately 16.203 tokens/s), HTP0 selected and fallback false. It remains a single historical observation.
 
-This is one historical observation, not a model benchmark or 533 acceptance.
-The throughput is the stated token count divided by the stated interval; it
-does not include all application startup and tool time. Successful verification
-of one AX field does not establish completion of the requested workflow.
-
-The retained 531 note trial did not reach the typed note workflow, and its
-calendar trial accepted child inputs before failing returned-child validation.
-Those original failures motivated the two current fixes. They remain failures
-of their original trials; HOST regression does not convert them into phone
-successes. Earlier 525 and 530 results likewise keep their original versions.
-
-HOST synthetic Graph, clock, process and Binder fixtures do not prove Android
-execution. No new CodeQL scan, USB-unplug trial, network capture, physical-screen
-concurrency trial or hardware benchmark is claimed by this source projection.
-Target applications may have their own network permissions; this inference
-application has no INTERNET permission. Private device records are not public.
+Earlier failed note, product and calendar trials retain their original outcomes and versions. A HOST regression or successful cleanup does not convert them into business success. No new CodeQL run, USB-disconnection trial, network capture, physical-screen concurrency trial or hardware benchmark is claimed by this publication. Target applications may independently use network permissions; this inference application has no INTERNET permission. Private device records and task contents are not published.

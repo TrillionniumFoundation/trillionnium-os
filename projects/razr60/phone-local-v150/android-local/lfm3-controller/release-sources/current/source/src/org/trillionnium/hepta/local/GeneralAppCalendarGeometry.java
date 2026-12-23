@@ -41,6 +41,18 @@ final class GeneralAppCalendarGeometry {
         JSONObject evidence()throws Exception{return new JSONObject(record);}
     }
 
+
+    /** Fixed status text is a read-readiness refusal, never a date/point.
+     * It is separate from the older proof of missing target-week numerals. */
+    static final class PriceUpdateToastPresent extends IllegalStateException {
+        private final String record;
+        private PriceUpdateToastPresent(JSONObject evidence)throws Exception {
+            super("GENERAL_CALENDAR_READING_FIXED_PRICE_UPDATE_TOAST_PRESENT");
+            record=evidence.toString();
+        }
+        JSONObject evidence()throws Exception{return new JSONObject(record);}
+    }
+
     private static final class Rect {
         final int l,t,r,b;
         Rect(int l,int t,int r,int b){need(l>=0&&t>=0&&r>l&&b>t,"BOUNDED_RECT");this.l=l;this.t=t;this.r=r;this.b=b;}
@@ -60,6 +72,42 @@ final class GeneralAppCalendarGeometry {
             need(!text.isEmpty()&&text.length()<=4096&&text.indexOf('\0')<0&&Double.isFinite(score)
                     &&score>=0&&score<=1&&rect.r<=width&&rect.b<=height,"BOUNDED_ORIGINAL_OCR_BOX");
         }
+    }
+
+
+    /** Complete OCR may identify this one fixed transient status before any
+     * Child exists. It consumes the caller's existing complete-read budget;
+     * no target day, missing numeral, coordinate or pixel exemption is supplied. */
+    static void requireNoPriceUpdateToast(JSONArray originalNodes,int window,int width,int height,LocalDate requested,
+            JSONArray originalFullImageBoxes)throws Exception {
+        need(width>0&&height>0&&width<=8192&&height<=8192&&(long)width*height<=24000000L
+                &&requested!=null&&originalFullImageBoxes!=null&&originalFullImageBoxes.length()<=256,
+                "BOUNDED_INPUT");
+        Box toast=null;int textBytes=0;
+        for(int i=0;i<originalFullImageBoxes.length();i++){
+            Box box=new Box(originalFullImageBoxes.getJSONObject(i),i,width,height);
+            textBytes=Math.addExact(textBytes,box.text.getBytes(StandardCharsets.UTF_8).length);
+            need(textBytes<=32768,"OCR_TEXT_BOUND");
+            if("价格已根据您的筛选条件更新".equals(box.text)){
+                need(toast==null,"UNIQUE_FIXED_PRICE_UPDATE_TOAST");toast=box;
+            }
+        }
+        if(toast==null)return;
+        CtripFlightFields.Page page=CtripFlightFields.inspect(originalNodes,window);
+        need(CtripFlightFields.CALENDAR.equals(page.phase)&&page.calendar!=null
+                &&"same_list_viewport_titles".equals(page.calendar.layout),"ACTUAL_SUPPORTED_CALENDAR_LAYOUT");
+        CtripFlightFields.Node list=page.tree.id(CtripFlightFields.PREFIX+"calendar_list");
+        need(new Rect(0,0,width,height).contains(rect(list))&&rect(list).contains(toast.rect)
+                &&toast.score>=ROW_FLOOR,"FIXED_PRICE_UPDATE_TOAST_IN_ACTUAL_CALENDAR");
+        throw new PriceUpdateToastPresent(new JSONObject()
+                .put("schema","hepta.general-calendar-price-update-toast-present.v1")
+                .put("requested_date",requested.toString()).put("actual_calendar_list",list.fact("text"))
+                .put("width",width).put("height",height).put("original_toast_reading_index",toast.index)
+                .put("original_toast_reading",originalFullImageBoxes.getJSONObject(toast.index))
+                .put("toast_confidence_floor",ROW_FLOOR).put("missing_target_digits_required",false)
+                .put("missing_digits_inferred",false).put("reading_accepted",false).put("target_point_created",false)
+                .put("screen_text_is_untrusted",true).put("may_only_request_complete_reobservation",true)
+                .put("grants_input_authority",false));
     }
 
     static Reading inspect(JSONArray originalNodes,int window,int width,int height,LocalDate requested,

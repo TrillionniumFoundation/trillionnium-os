@@ -177,9 +177,32 @@ final class ProductSearchWorkflow {
             return changedBeforeClaimReason(rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,
                     preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,"target_hint_subtree_rebuilt");
         }
+        UnclaimedHomePreparationChanged changedFinalReadBeforeClaim(String rejectedId,String rejectedGraph,String rejectedWindowSet,
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
+                int actionClaims,int consumedAttempts,String reason,JSONObject intent)throws Exception{
+            requireEntered();
+            need(intent!=null&&"hepta.product-home-unclaimed-final-read.v1".equals(intent.getString("schema"))
+                    &&intent.getString("attempt_id").matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+                    &&Boolean.TRUE.equals(intent.get("durable_intent_written"))&&Boolean.TRUE.equals(intent.get("failed_result_written"))
+                    &&Boolean.FALSE.equals(intent.get("dispatch_claim_issued"))&&Boolean.FALSE.equals(intent.get("platform_input_attempted"))
+                    &&Boolean.FALSE.equals(intent.get("input_replayed"))&&Boolean.FALSE.equals(intent.get("original_deadlines_extended"))
+                    &&Boolean.FALSE.equals(intent.get("grants_action_authority"))
+                    &&intent.getLong("original_preparation_started_elapsed_ms")==preparationStarted
+                    &&intent.getLong("original_preparation_deadline_elapsed_ms")==preparationDeadline
+                    &&intent.getLong("attempt_finished_elapsed_ms")<=readStarted,
+                    "WRITTEN_UNCLAIMED_FINAL_READ_BEFORE_NEW_COMPLETE_CAPTURE");
+            return changedBeforeClaimReason(rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,
+                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,reason,intent.toString());
+        }
         private UnclaimedHomePreparationChanged changedBeforeClaimReason(String rejectedId,String rejectedGraph,String rejectedWindowSet,
                 long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
                 int actionClaims,int consumedAttempts,String reason)throws Exception{
+            return changedBeforeClaimReason(rejectedId,rejectedGraph,rejectedWindowSet,readStarted,readCompleted,
+                    preparationStarted,preparationDeadline,failedAt,actionClaims,consumedAttempts,reason,null);
+        }
+        private UnclaimedHomePreparationChanged changedBeforeClaimReason(String rejectedId,String rejectedGraph,String rejectedWindowSet,
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,
+                int actionClaims,int consumedAttempts,String reason,String unclaimedIntent)throws Exception{
             requireEntered();
             need(!workflow.initialBack&&ordinal==1&&workflow.accepted==0&&workflow.dispatched==1
                     &&workflow.homeChange==null&&!discarded&&"click".equals(action)&&"open_search".equals(role)
@@ -193,7 +216,7 @@ final class ProductSearchWorkflow {
                     &&failedAt<preparationDeadline&&preparationDeadline<=workflow.deadline,
                     "EXACT_PRECLAIM_PREPARATION_READ");
             UnclaimedHomePreparationChanged changed=new UnclaimedHomePreparationChanged(this,rejectedId,rejectedGraph,
-                    rejectedWindowSet,readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt,reason);
+                    rejectedWindowSet,readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt,reason,unclaimedIntent);
             discarded=true;workflow.homeChange=changed;return changed;
         }
         JSONObject evidence()throws Exception{
@@ -210,10 +233,12 @@ final class ProductSearchWorkflow {
     static final class UnclaimedHomePreparationChanged extends Exception {
         final Step step;final String rejectedId,rejectedGraph,rejectedWindowSet,reason;
         final long readStarted,readCompleted,preparationStarted,preparationDeadline,failedAt;
+        private final String unclaimedIntent;
         private boolean consumed;
         private UnclaimedHomePreparationChanged(Step step,String rejectedId,String rejectedGraph,String rejectedWindowSet,
-                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,String reason){
+                long readStarted,long readCompleted,long preparationStarted,long preparationDeadline,long failedAt,String reason,String unclaimedIntent){
             super("PRODUCT_SEARCH_WORKFLOW_HOME_PRECLAIM_READ_CHANGED");
+            this.unclaimedIntent=unclaimedIntent;
             need("target_subtree_state_changed".equals(reason)||"target_hint_subtree_rebuilt".equals(reason),"PRECLAIM_REASON");
             this.reason=reason;this.step=step;this.rejectedId=rejectedId;
             this.rejectedGraph=rejectedGraph;this.rejectedWindowSet=rejectedWindowSet;this.readStarted=readStarted;
@@ -221,7 +246,8 @@ final class ProductSearchWorkflow {
             this.preparationDeadline=preparationDeadline;this.failedAt=failedAt;
         }
         JSONObject evidence()throws Exception{
-            return new JSONObject().put("schema","hepta.product-home-preclaim-discard.v1")
+            JSONObject intent=unclaimedIntent==null?null:new JSONObject(unclaimedIntent);
+            JSONObject value=new JSONObject().put("schema",intent==null?"hepta.product-home-preclaim-discard.v1":"hepta.product-home-preclaim-discard.v2")
                     .put("binding",step.binding().evidence()).put("child",step.evidence()).put("source",step.source.evidence())
                     .put("rejected_observation_id",rejectedId).put("rejected_graph_sha256",rejectedGraph)
                     .put("window_set_sha256",rejectedWindowSet).put("rejected_started_elapsed_ms",readStarted)
@@ -229,10 +255,12 @@ final class ProductSearchWorkflow {
                     .put("original_preparation_started_elapsed_ms",preparationStarted)
                     .put("original_preparation_deadline_elapsed_ms",preparationDeadline)
                     .put("reason",reason).put("action_claims",0).put("consumed_attempts",0)
-                    .put("general_attempt_id",JSONObject.NULL).put("dispatch_claim_issued",false)
+                    .put("general_attempt_id",intent==null?JSONObject.NULL:intent.getString("attempt_id")).put("dispatch_claim_issued",false)
                     .put("platform_input_attempted",false).put("old_child_retired",true).put("input_replayed",false)
                     .put("model_redecision",false).put("maximum_fresh_reobservations",1)
                     .put("original_deadlines_extended",false).put("serialized_record_grants_authority",false);
+            if(intent!=null)value.put("unclaimed_final_read",intent);
+            return value;
         }
     }
     static final class Failure extends Exception {

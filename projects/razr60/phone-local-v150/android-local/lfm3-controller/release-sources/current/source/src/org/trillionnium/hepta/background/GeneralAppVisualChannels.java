@@ -14,18 +14,23 @@ import java.util.Map;
 final class GeneralAppVisualChannels {
     static final class Expected {
         final ProfileInstallation target;final WindowOwnership owned;final Object token;
-        final int namespace,width,height,rotation,x,y;
+        final int namespace,width,height,rotation,x,y,panelTop;
         Expected(ProfileInstallation target,WindowOwnership owned,Object token,int namespace,
                 int width,int height,int rotation,int x,int y)throws BrokerProtocol.Refusal {
+            this(target,owned,token,namespace,width,height,rotation,x,y,-1);
+        }
+        Expected(ProfileInstallation target,WindowOwnership owned,Object token,int namespace,
+                int width,int height,int rotation,int x,int y,int panelTop)throws BrokerProtocol.Refusal {
             need(target!=null&&owned!=null&&token!=null&&target.profile.userId==10&&owned.displayId>1
                     &&target.fullUid==owned.fullUid&&target.sha256.equals(owned.targetSha256)
                     &&target.profile.userId==owned.userId&&target.profile.serial==owned.userSerial
                     &&namespace==target.profile.parentUserId&&namespace!=target.profile.userId
                     &&width>0&&height>0&&width<=8192&&height<=8192&&(long)width*height<=16777216L
-                    &&rotation>=0&&rotation<=3&&x>=0&&x<width&&y>=0&&y<height,
+                    &&rotation>=0&&rotation<=3&&x>=0&&x<width&&y>=0&&y<height
+                    &&(panelTop==-1||(panelTop>0&&4L*panelTop<=height&&y>=panelTop)),
                     "GENERAL_VISUAL_CHANNEL_EXPECTED");
             this.target=target;this.owned=owned;this.token=token;this.namespace=namespace;
-            this.width=width;this.height=height;this.rotation=rotation;this.x=x;this.y=y;
+            this.width=width;this.height=height;this.rotation=rotation;this.x=x;this.y=y;this.panelTop=panelTop;
         }
     }
     static final class Match {
@@ -55,6 +60,10 @@ final class GeneralAppVisualChannels {
             m.put("complete_census",true);m.put("omitted_windows",0);m.put("input_config_constants",census.flags.values);
             m.put("framework_order",InputChannelIsolation.Census.FRAMEWORK_ORDER_SOURCE);
             m.put("atomic_compare_and_dispatch",false);m.put("grants_dispatch",false);
+            if(expected.panelTop>=0){
+                m.put("calendar_panel_top",expected.panelTop);m.put("calendar_panel_full_width",true);
+                m.put("calendar_panel_bottom",expected.height);m.put("complete_panel_visible_occlusion_checked",true);
+            }
             return Collections.unmodifiableMap(m);
         }
     }
@@ -92,6 +101,8 @@ final class GeneralAppVisualChannels {
         need(target.alpha>0&&hitRegion(target,display,e.x,e.y),"GENERAL_VISUAL_POINT_OUTSIDE_TOUCHABLE_REGION");
         double[] targetFrame=mapRect(display.transform(),target.frame());
         need(hit(targetFrame,e.x,e.y),"GENERAL_VISUAL_POINT_OUTSIDE_TARGET_FRAME");
+        if(e.panelTop>=0)need(targetFrame[0]<=0&&targetFrame[1]<=e.panelTop
+                &&targetFrame[2]>=e.width&&targetFrame[3]>=e.height,"GENERAL_CALENDAR_PANEL_OUTSIDE_TARGET_FRAME");
         for(int i=0;i<owned.size();i++) {
             InputChannelIsolation.WindowFacts w=owned.get(i);if(w==target)continue;
             // Android 16 findOutsideTargets visits every row above the touched
@@ -107,6 +118,8 @@ final class GeneralAppVisualChannels {
                 if(w.alpha>0){
                     int[] raw=w.frame();need(raw[0]<raw[2]&&raw[1]<raw[3],"GENERAL_VISUAL_OCCLUDER_GEOMETRY_UNKNOWN");
                     rectilinear(w.transform());
+                    if(e.panelTop>=0)need(!overlapsPanel(mapRect(display.transform(),raw),e),
+                            "GENERAL_CALENDAR_PANEL_OCCLUDED");
                     need(!overlapsPixel(mapRect(display.transform(),raw),e.x,e.y),"GENERAL_VISUAL_POINT_OCCLUDED");
                 }
                 if(touchable){
@@ -186,6 +199,7 @@ final class GeneralAppVisualChannels {
      * transformed boundaries. The narrower interior test is only for granting
      * the target point, never for proving absence of another recipient. */
     private static boolean overlapsPixel(double[] r,int x,int y){return r[0]<x+1.0&&r[2]>x&&r[1]<y+1.0&&r[3]>y;}
+    private static boolean overlapsPanel(double[] r,Expected e){return r[0]<e.width&&r[2]>0&&r[1]<e.height&&r[3]>e.panelTop;}
     private static boolean hit(double[] r,int x,int y){return x>=Math.ceil(r[0])&&y>=Math.ceil(r[1])&&x<Math.floor(r[2])&&y<Math.floor(r[3]);}
     private static void rectilinear(float[] v)throws BrokerProtocol.Refusal {
         need(v.length==9&&v[6]==0&&v[7]==0&&v[8]==1,"GENERAL_VISUAL_TRANSFORM_PERSPECTIVE");

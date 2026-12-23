@@ -1377,6 +1377,9 @@ final class GeneralAppObservation implements AutoCloseable {
                     run.resource.target().packageName,action.action,proposed.semantic(graph.nodes),
                     proposed.hint,proposed.resource,proposed.password,observedEntityRow(proposed)))
             throw groundingRejection(evidence,action.nodeId,modelRunId);
+        GroundingRejection noteConflict=calendarNode==null?notallyEditHistoryRejection(
+                run.resource.target(),run.notes,notes,evidence,action,modelRunId,run.task,run.resource.generation,verdict):null;
+        if(noteConflict!=null)throw noteConflict;
         GeneralAppConfirmation approval=verdict==GeneralAppActionPolicy.Verdict.CONFIRM?
                 run.awaitConfirmation(this,action,modelRunId,proposed.semantic(graph.nodes)):null;
         // Confirmation, notes writes and the arithmetic verifier keep the
@@ -1465,7 +1468,8 @@ final class GeneralAppObservation implements AutoCloseable {
             if(adDismiss)receipt.put("ctrip_ad_dismiss",fresh.ctripAdDismiss.evidence());
             if(calendarNode!=null)receipt.put("calendar_open_binding",calendarNode.openPreparation(fresh,selected));
             GeneralAppToolWorkflowOrigins.stampClaim(receipt,this,action,modelRunId);
-            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".claim.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+            final byte[] writtenClaim=receipt.toString().getBytes(StandardCharsets.UTF_8);
+            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".claim.json"),writtenClaim);
             run.shopping.claimWritten(shoppingInput,receipt);
             boolean accepted=false;String failure=null;Exception dispatchFailure=null;GeneralAppSession.DispatchClaim claim=null;
             try(FinalInputRead finalRead=preparedAx==null?fresh.finalInputRead(originalActionDeadline,"GENERAL_APP_ACTION",receipt):fresh.finalInputRead(preparedAx,receipt)){
@@ -1526,9 +1530,31 @@ final class GeneralAppObservation implements AutoCloseable {
             if(claim!=null){receipt.put("dispatch_attempted",claim.dispatchAttempted);
                 receipt.put("accepted",claim.accepted==null?JSONObject.NULL:claim.accepted);}
             receipt.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
-            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),receipt.toString().getBytes(StandardCharsets.UTF_8));
+            final byte[] writtenResult=receipt.toString().getBytes(StandardCharsets.UTF_8);
+            MobiMindPrivateFiles.writeNew(new File(run.resource.directory,"attempt-"+attempt+".result.json"),writtenResult);
             run.shopping.returned(shoppingInput,receipt);
-            if(failure!=null){if(claim==null&&dispatchFailure instanceof StaleFrame)throw dispatchFailure;throw new IllegalStateException(failure);}need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");
+            if(failure!=null){
+                if(productHomeOpen&&claim==null&&dispatchFailure instanceof StaleFrame
+                        &&(targetStateChangedStale((StaleFrame)dispatchFailure)
+                            ||targetSubtreeIdentityChangedStale((StaleFrame)dispatchFailure))){
+                    // A durable intent is not a DispatchClaim. Preserve its failed
+                    // return before one bounded, read-only HOME qualification.
+                    // The old D graph is never reused and no input is replayed.
+                    try{
+                        GeneralAppProductSearchTool.UnclaimedFinalRead unclaimed=GeneralAppProductSearchTool.unclaimedFinalRead(
+                                this,action,modelRunId,fresh,originalActionPreparationStarted,originalActionDeadline,
+                                attempt,writtenClaim,writtenResult,(StaleFrame)dispatchFailure);
+                        try(GeneralAppObservation rejected=capture(run,false,true,originalActionDeadline,"GENERAL_APP_ACTION")){
+                            throw GeneralAppProductSearchTool.homeChangedAfterUnclaimedFinalRead(this,action,modelRunId,rejected,
+                                    originalActionPreparationStarted,originalActionDeadline,(StaleFrame)dispatchFailure,unclaimed);
+                        }
+                    }catch(ProductSearchWorkflow.UnclaimedHomePreparationChanged witnessed){throw witnessed;}
+                    catch(Exception notQualified){dispatchFailure.addSuppressed(notQualified);}
+                }
+                if(claim==null&&dispatchFailure instanceof StaleFrame)throw dispatchFailure;
+                throw new IllegalStateException(failure);
+            }
+            need(accepted,"GENERAL_APP_ACTION_NOT_ACCEPTED");
             GeneralAppNotes.Meaning returnedMeaning=fresh.notes.meaning(selected.id);
             if(GeneralAppNotallyEditOrigin.miniConfiguration(run.runtime.configuration())&&action.toolChildOrigin==null
                     &&fresh.notes.notally&&fresh.notes.home&&"click".equals(action.action)
@@ -2010,7 +2036,8 @@ final class GeneralAppObservation implements AutoCloseable {
      * read() returns a complete graph or recycles every partial handle.
      * validate() rebinds the original prepared target/ancestors/subtree and
      * validates the current AX path, without claiming or issuing any input.
-     * Both possible refresh failures share one original clock and one retry. */
+     * The first failed refresh or privately classified complete-target read
+     * may use the same one retry; the original target is never rebound. */
     interface ProductFinalAxReadPort<T extends AutoCloseable> {
         T read()throws Exception;
         void validate(T current)throws Exception;
@@ -2048,8 +2075,16 @@ final class GeneralAppObservation implements AutoCloseable {
                 retained=true;return current;
             }catch(StaleFrame failure){
                 pass.put("failure_code",failure.getMessage());
-                if(index!=0||!failure.finalNodeRefresh||failure.initialRootRefresh
-                        ||!"GENERAL_APP_NODE_REFRESH_STALE".equals(failure.getMessage()))throw failure;
+                boolean nodeRefresh=failure.finalNodeRefresh&&!failure.initialRootRefresh
+                        &&"GENERAL_APP_NODE_REFRESH_STALE".equals(failure.getMessage());
+                boolean subtreeIdentity=current!=null&&pass.getBoolean("complete_graph")
+                        &&"target_and_path".equals(pass.getString("phase"))
+                        &&failure.targetSubtreeIdentityChanged&&!failure.targetStateChanged
+                        &&!failure.initialRootRefresh&&!failure.finalNodeRefresh
+                        &&"GENERAL_APP_ACTION".equals(code)
+                        &&"GENERAL_APP_ACTION_AFTER_INTENT_GENERAL_APP_AX_CONTINUITY_TARGET_SUBTREE_IDENTITY_CHANGED"
+                                .equals(failure.getMessage());
+                if(index!=0||!(nodeRefresh||subtreeIdentity))throw failure;
                 discarded=failure;
             }finally{
                 if(!retained&&current!=null){
@@ -2253,6 +2288,68 @@ final class GeneralAppObservation implements AutoCloseable {
         return Math.min(originalDeadline,now+9500);
     }
 
+    static final String NOTALLY_EDIT_HISTORY_CONFLICT="NOTALLY_EDIT_HISTORY_CONFLICTS_WITH_SAVE_REOPEN_GOAL";
+    /** Reject a goal-conflicting proposal before confirmation. The existing
+     * pinned installation, live Run progress and complete observed owner data
+     * must agree. This never turns a model reason or an Undo label into Back. */
+    static GroundingRejection notallyEditHistoryRejection(
+            org.trillionnium.hepta.background.ProfileInstallation target,
+            GeneralAppNotes.Progress expected,GeneralAppNotes.View view,JSONObject observed,
+            ActionDecision action,String model,String task,String generation,
+            GeneralAppActionPolicy.Verdict verdict)throws Exception{
+        if(verdict!=GeneralAppActionPolicy.Verdict.CONFIRM||action==null
+                ||!"click".equals(action.action)||action.visualPoint()||action.toolChildOrigin!=null
+                ||expected==null||view==null||view.progress!=expected
+                ||!GeneralAppNotallyNotes.supports(target)||!view.supported||!view.notally||!view.editor
+                ||!expected.exactTask()||!expected.localWrite||expected.writeForbidden
+                ||!expected.created||!expected.newEditorObserved||!expected.titleTyped||!expected.bodyTyped
+                ||!expected.titleCommitted||expected.titleDialogRequested||expected.leftEditor||expected.reopenAccepted
+                ||view.titleHintInterpreted||view.bodyHintInterpreted
+                ||!expected.title.equals(view.titleText)||!expected.body.equals(view.bodyText))return null;
+        NotesOwnerIntent.Result owner=NotesOwnerIntent.parseForGeneralApp(expected.intent.owner);
+        if(!owner.supported||!owner.saveAndReopenRequested||owner.draftOnly
+                ||!expected.title.equals(owner.title)||!expected.body.equals(owner.body))return null;
+        owner.maskedOwnerForAuthority(expected.intent.owner);
+        JSONObject node=view.nodes.get(action.nodeId);
+        if(node==null||!node.getBoolean("visible")||!node.getBoolean("enabled")
+                ||!node.getBoolean("clickable")||node.getBoolean("editable")||node.getBoolean("password"))return null;
+        String text=node.getString("text"),description=node.getString("description");
+        String semantic=description.isEmpty()?text:description;
+        if(!editHistoryLabel(semantic)||!ObservedTargetLabels.project(semantic).equals(action.nodeLabel)
+                ||!text.isEmpty()&&!editHistoryLabel(text)
+                ||!node.getString("hint").isEmpty()
+                ||!node.getString("resource").isEmpty()&&!node.getString("resource").startsWith(GeneralAppNotallyNotes.PREFIX)
+                ||GeneralAppNotes.danger(text+" "+description+" "+node.getString("resource")))return null;
+        boolean click=false;JSONArray actions=node.getJSONArray("actions");
+        for(int i=0;i<actions.length();i++)click|=actions.getInt(i)==AccessibilityNodeInfo.ACTION_CLICK;
+        if(!click)return null;
+        need("hepta.general-app-observation.v1".equals(observed.getString("schema"))
+                &&Boolean.TRUE.equals(observed.get("complete"))
+                &&task.equals(observed.getString("task_id"))&&generation.equals(observed.getString("generation"))
+                &&expected.intent.ownerSha256.equals(observed.getString("owner_sha256"))
+                &&target.sha256.equals(view.target)&&target.sha256.equals(observed.getString("target_sha256"))
+                &&target.packageName.equals(action.packageName)&&target.packageName.equals(observed.getString("package"))
+                &&action.observationId.equals(observed.getString("observation_id"))
+                &&view.graph.equals(observed.getString("graph_sha256"))
+                &&view.windowSet.equals(observed.getString("window_set_sha256"))
+                &&view.window==observed.getInt("window_id")&&view.window==node.getInt("window")
+                &&action.nodeId.equals(node.getString("id")),"GENERAL_NOTALLY_GOAL_CONFLICT_SCOPE");
+        JSONObject refusal=groundingRejection(observed,action.nodeId,model).evidence();
+        refusal.put("reason",NOTALLY_EDIT_HISTORY_CONFLICT);
+        return new GroundingRejection(refusal);
+    }
+    private static boolean editHistoryLabel(String label){
+        String value=GeneralAppActionPolicy.normalize(label);
+        return "撤销".equals(value)||"重做".equals(value)||"undo".equals(value)||"redo".equals(value);
+    }
+    static String groundingRejectionStatus(JSONObject refusal)throws Exception{
+        String reason=refusal.getString("reason");
+        if(NOTALLY_EDIT_HISTORY_CONFLICT.equals(reason))
+            return "本次点击会撤销或重做已核对的笔记内容，不能用于保存退出；正在原任务剩余预算内重新判断……";
+        need("UNKNOWN_CLICK_WITHOUT_OBSERVED_SEMANTICS".equals(reason),"GENERAL_GROUNDING_REJECTION_REASON");
+        return "这次点击缺少可核实的控件语义，正在原任务剩余预算内重新判断……";
+    }
+
     /** One rejected original model proposal. It is not an action receipt or
      * a stale-frame exception and cannot enter accepted tool history. */
     static final class GroundingRejection extends IllegalArgumentException {
@@ -2295,6 +2392,8 @@ final class GeneralAppObservation implements AutoCloseable {
         need(rejected!=null&&action!=null&&"click".equals(action.action)&&!action.visualPoint()
                 &&action.toolChildOrigin==null,"GENERAL_GROUNDING_REJECTION_ORIGIN");
         JSONObject value=rejected.evidence();
+        need("UNKNOWN_CLICK_WITHOUT_OBSERVED_SEMANTICS".equals(value.getString("reason"))
+                ||NOTALLY_EDIT_HISTORY_CONFLICT.equals(value.getString("reason")),"GENERAL_GROUNDING_REJECTION_REASON");
         for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256",
                 "observation_id","graph_sha256","package","display_id","window_id","task_id_android"})
             need(observation.get(key).equals(value.get(key)),"GENERAL_GROUNDING_REJECTION_BINDING");
@@ -2311,10 +2410,16 @@ final class GeneralAppObservation implements AutoCloseable {
         need("hepta.general-app-grounding-rejection.v1".equals(rejected.getString("schema"))
                 &&Boolean.FALSE.equals(rejected.get("accepted"))&&Boolean.FALSE.equals(rejected.get("dispatch_attempted"))
                 &&current.getString("observation_id").equals(prompt.getString("observation_id")),"GENERAL_GROUNDING_FEEDBACK_ORIGIN");
-        prompt.put("tool_rejection",new JSONObject().put("reason",rejected.getString("reason"))
+        String reason=rejected.getString("reason");
+        need("UNKNOWN_CLICK_WITHOUT_OBSERVED_SEMANTICS".equals(reason)||NOTALLY_EDIT_HISTORY_CONFLICT.equals(reason),
+                "GENERAL_GROUNDING_REJECTION_REASON");
+        String replan=NOTALLY_EDIT_HISTORY_CONFLICT.equals(reason)?
+                "Undo/Redo changes edit history; it does not mean save or Back. This goal-conflicting click was not sent and created no approval. Re-observe the currently offered controls and follow the original save/reopen goal within the original budget. Old node IDs and model reasons grant no new action.":
+                "The previous click had no verifiable meaning and was not sent. Choose a currently offered semantic control or type directly in an offered field when the original task permits it. Old node IDs grant no current action. Confirmation for meaningful consequential actions is unchanged.";
+        prompt.put("tool_rejection",new JSONObject().put("reason",reason)
                 .put("previous_observation_id",rejected.getString("observation_id")).put("previous_node_id",rejected.getString("node_id"))
                 .put("input_sent",false).put("current_navigation_nodes",groundingNavigationNodes(current))
-                .put("replan","The previous click had no verifiable meaning and was not sent. Choose a currently offered semantic control or type directly in an offered field when the original task permits it. Old node IDs grant no current action. Confirmation for meaningful consequential actions is unchanged."));
+                .put("replan",replan));
     }
 
     static final class StaleFrame extends java.io.IOException {
@@ -2344,7 +2449,9 @@ final class GeneralAppObservation implements AutoCloseable {
     /** Only the actual live comparator sets this flag. The private typed HOME
      * child must separately prove its two non-input hint roles, unchanged live
      * target/ancestors and unclaimed original clock before any reobservation.
-     * A text-equivalent StaleFrame or a final-read failure grants no retry. */
+     * A text-equivalent StaleFrame grants no retry. The typed final-read path
+     * may discard its first complete graph under its original two-read bound;
+     * its second graph still must match every original live identity/state. */
     static boolean targetSubtreeIdentityChangedStale(Throwable failure){
         return failure instanceof StaleFrame&&((StaleFrame)failure).targetSubtreeIdentityChanged;
     }

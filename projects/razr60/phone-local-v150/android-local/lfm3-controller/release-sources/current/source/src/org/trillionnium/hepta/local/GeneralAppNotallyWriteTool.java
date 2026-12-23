@@ -35,6 +35,11 @@ final class GeneralAppNotallyWriteTool {
             GeneralAppObservation proposalContext)throws Exception {
         return executeOriginal(run,originalTask,new ModelOrigin(originalRequest,proposal),proposalContext);
     }
+    static JSONObject execute(GeneralAppSession.Run run,LocalInference.CurrentTask originalTask,
+            GeneralAppMobiNoteProposal.Request originalRequest,GeneralAppMobiNoteProposal.Proposal proposal,
+            GeneralAppObservation proposalContext)throws Exception {
+        return executeOriginal(run,originalTask,new ModelOrigin(originalRequest,proposal),proposalContext);
+    }
     private static JSONObject executeOriginal(GeneralAppSession.Run run,LocalInference.CurrentTask originalTask,
             ModelOrigin proposal,GeneralAppObservation proposalContext)throws Exception {
         final Grant grant;
@@ -48,7 +53,7 @@ final class GeneralAppNotallyWriteTool {
     }
 
     /** Closed live origin: either the unchanged LiteRT State/request/callback,
-     * or one callback of the original LFM/Qwen warm task. Data cannot select a branch. */
+     * or one callback of the original LFM/Qwen warm task or prepared Mini task. Data cannot select a branch. */
     private static final class ModelOrigin {
         final LocalInference.CurrentTask originalTask;
         final String originalInstruction,expectedTitle,expectedContent,requestModelRunId;
@@ -59,9 +64,11 @@ final class GeneralAppNotallyWriteTool {
         private final GeneralAppLfmNoteProposal.Proposal lfmProposal;
         private final GeneralAppQwenNoteProposal.Request qwenRequest;
         private final GeneralAppQwenNoteProposal.Proposal qwenProposal;
+        private final GeneralAppMobiNoteProposal.Request mobiRequest;
+        private final GeneralAppMobiNoteProposal.Proposal mobiProposal;
         private ModelOrigin(LiteRtInferenceAdapter.NoteRequest request,LiteRtInferenceAdapter.NoteProposal proposal){
             need(request!=null&&proposal!=null,"ORIGINAL_LITERT_PROPOSAL");
-            liteRequest=request;liteProposal=proposal;lfmRequest=null;lfmProposal=null;qwenRequest=null;qwenProposal=null;
+            liteRequest=request;liteProposal=proposal;lfmRequest=null;lfmProposal=null;qwenRequest=null;qwenProposal=null;mobiRequest=null;mobiProposal=null;
             originalTask=request.originalTask;originalInstruction=request.originalInstruction;
             expectedTitle=request.expectedTitle;expectedContent=request.expectedContent;requestModelRunId=request.modelRunId;
             tool=proposal.tool;title=proposal.title;content=proposal.content;rawText=proposal.rawText;
@@ -69,7 +76,7 @@ final class GeneralAppNotallyWriteTool {
         }
         private ModelOrigin(GeneralAppLfmNoteProposal.Request request,GeneralAppLfmNoteProposal.Proposal proposal){
             need(request!=null&&proposal!=null,"ORIGINAL_LFM_PROPOSAL");
-            liteRequest=null;liteProposal=null;lfmRequest=request;lfmProposal=proposal;qwenRequest=null;qwenProposal=null;
+            liteRequest=null;liteProposal=null;lfmRequest=request;lfmProposal=proposal;qwenRequest=null;qwenProposal=null;mobiRequest=null;mobiProposal=null;
             originalTask=request.originalTask;originalInstruction=request.originalInstruction;
             expectedTitle=request.expectedTitle;expectedContent=request.expectedContent;
             // The original engine allocates this identity; the model never supplies it.
@@ -79,7 +86,17 @@ final class GeneralAppNotallyWriteTool {
         }
         private ModelOrigin(GeneralAppQwenNoteProposal.Request request,GeneralAppQwenNoteProposal.Proposal proposal){
             need(request!=null&&proposal!=null,"ORIGINAL_QWEN_PROPOSAL");
-            liteRequest=null;liteProposal=null;lfmRequest=null;lfmProposal=null;qwenRequest=request;qwenProposal=proposal;
+            liteRequest=null;liteProposal=null;lfmRequest=null;lfmProposal=null;qwenRequest=request;qwenProposal=proposal;mobiRequest=null;mobiProposal=null;
+            originalTask=request.originalTask;originalInstruction=request.originalInstruction;
+            expectedTitle=request.expectedTitle;expectedContent=request.expectedContent;
+            // The original engine allocates this identity; the model never supplies it.
+            requestModelRunId=proposal.modelRunId;tool=proposal.tool;title=proposal.title;content=proposal.content;
+            rawText=proposal.rawText;rawTextSha256=proposal.rawTextSha256;
+            modelRunId=proposal.modelRunId;modelReceiptSha256=proposal.modelReceiptSha256;
+        }
+        private ModelOrigin(GeneralAppMobiNoteProposal.Request request,GeneralAppMobiNoteProposal.Proposal proposal){
+            need(request!=null&&proposal!=null,"ORIGINAL_MOBI_PROPOSAL");
+            liteRequest=null;liteProposal=null;lfmRequest=null;lfmProposal=null;mobiRequest=request;mobiProposal=proposal;qwenRequest=null;qwenProposal=null;
             originalTask=request.originalTask;originalInstruction=request.originalInstruction;
             expectedTitle=request.expectedTitle;expectedContent=request.expectedContent;
             // The original engine allocates this identity; the model never supplies it.
@@ -90,13 +107,15 @@ final class GeneralAppNotallyWriteTool {
         boolean originalTask(GeneralAppSession.Run run,LocalInference.CurrentTask task){
             return originalTask==task&&(liteRequest!=null?run.originalBoundModelTask==task:
                     lfmRequest!=null?run.lfmNoteRequest==lfmRequest&&lfmRequest.originalTask==task:
-                    qwenRequest!=null&&run.qwenNoteRequest==qwenRequest&&qwenRequest.originalTask==task);
+                    qwenRequest!=null?run.qwenNoteRequest==qwenRequest&&qwenRequest.originalTask==task:
+                    mobiRequest!=null&&run.mobiNoteRequest==mobiRequest&&run.originalBoundModelTask==task&&mobiRequest.originalTask==task);
         }
         void requireCurrent(GeneralAppSession.Run run,LocalInference.CurrentTask task)throws Exception{
             need(originalTask(run,task),"ORIGINAL_MODEL_ORIGIN");
             if(liteRequest!=null)liteProposal.requireCurrent(task,liteRequest);
             else if(lfmRequest!=null)lfmProposal.requireCurrent(task,lfmRequest);
-            else qwenProposal.requireCurrent(task,qwenRequest);
+            else if(qwenRequest!=null)qwenProposal.requireCurrent(task,qwenRequest);
+            else mobiProposal.requireCurrent(task,mobiRequest);
         }
     }
 
@@ -183,6 +202,7 @@ final class GeneralAppNotallyWriteTool {
                         .put("external_model_used",false).put("physical_input_count",0);
                 if(proposal.lfmProposal!=null)proof.put("lfm_note_proposal",proposal.lfmProposal.evidence());
                 if(proposal.qwenProposal!=null)proof.put("qwen_note_proposal",proposal.qwenProposal.evidence());
+                if(proposal.mobiProposal!=null)proof.put("mobi_note_proposal",proposal.mobiProposal.evidence());
                 MobiMindPrivateFiles.writeNew(planFile,proof.toString().getBytes(StandardCharsets.UTF_8));
                 return workflow.execute(new RuntimeIO(this));
             }finally{retired=true;}
