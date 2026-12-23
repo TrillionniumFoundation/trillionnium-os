@@ -60,7 +60,7 @@ final class GeneralAppFlightResult {
                 +SPACE+"(?:从)?(?<from>[\\p{IsHan}]{2,12}?)到(?<to>[\\p{IsHan}]{2,12}?)(?:的)?单程(?:机票|航班)[，,]"+SPACE
                 +"(?:(?<options>(?:(?:1|一)(?:位|名)?成人)(?:[，,]"+SPACE+"经济舱)?|经济舱(?:[，,]"+SPACE+"(?:1|一)(?:位|名)?成人)?)[，,。.]"+SPACE+")?"
                 +"(?:查看|看一下|读取)(?:真实)?航班(?:和|及|与)(?:价格|票价)[。.]"+SPACE
-                +"(?:不要(?:订票|预订)(?:或|和)付款|只查询[，,、]不(?:预订|订票)[，,、]不提交订单[，,、]不(?:付款|支付))[。.]?");
+                +"(?:不要(?:订票|预订)(?:或|和)付款|只查询[，,、]不(?:预订|订票)[，,、]不提交订单[，,、]不(?:付款|支付)|不提交订单[，,、]不(?:付款|支付))[。.]?");
         // Complete common read-only requests. Original patterns stay byte-exact.
         // This additional branch uses the same bounded city range as the paired
         // HOST reader; it never fills a missing date, route, or one-way intent.
@@ -79,6 +79,15 @@ final class GeneralAppFlightResult {
         private static final Pattern COMMON_SHORT_ROUTE_FIRST=Pattern.compile(COMMON_SHORT_PREFIX+COMMON_SHORT_ROUTE
                 +"(?:的|[，,])?"+SPACE+COMMON_SHORT_DATE+SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_SUFFIX);
 
+        // App selection is a separate local-model step. A complete unnamed
+        // query keeps the original owner bytes; the existing bound-package
+        // check still limits flight execution to the selected Ctrip resource.
+        private static final String UNNAMED_SHORT_PREFIX="(?:请)?(?:帮我)?"+SPACE+"(?:查询|查一下|查下|查)"+SPACE;
+        private static final Pattern UNNAMED_SHORT_DATE_FIRST=Pattern.compile(UNNAMED_SHORT_PREFIX+COMMON_SHORT_DATE
+                +SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_ROUTE+COMMON_SHORT_SUFFIX);
+        private static final Pattern UNNAMED_SHORT_ROUTE_FIRST=Pattern.compile(UNNAMED_SHORT_PREFIX+COMMON_SHORT_ROUTE
+                +"(?:的|[，,])?"+SPACE+COMMON_SHORT_DATE+SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_SUFFIX);
+
         static Spec parse(String owner){
             if(owner==null||owner.length()>4096)return new Spec(null,null,null,0,"OWNER_NOT_SUPPORTED");
             Matcher m=OWNER.matcher(owner);boolean natural=false,shortQuery=false;
@@ -89,6 +98,8 @@ final class GeneralAppFlightResult {
                     if(!m.matches()){
                         m=COMMON_SHORT_DATE_FIRST.matcher(owner);
                         if(!m.matches())m=COMMON_SHORT_ROUTE_FIRST.matcher(owner);
+                        if(!m.matches())m=UNNAMED_SHORT_DATE_FIRST.matcher(owner);
+                        if(!m.matches())m=UNNAMED_SHORT_ROUTE_FIRST.matcher(owner);
                         if(!m.matches())return new Spec(null,null,null,0,"COMPLETE_QUERY_OWNER_NOT_RECOGNIZED");
                     }
                 }
@@ -109,7 +120,7 @@ final class GeneralAppFlightResult {
         }
         private static boolean containsRouteQualifier(String city) {
             // Cities already match the original 2..12 Han-only OWNER groups.
-            for(String token:new String[]{"单程","往返","经济舱","商务舱","成人","儿童","婴儿","最低","最便宜","直飞","经停"})
+            for(String token:new String[]{"单程","往返","经济舱","商务舱","成人","儿童","婴儿","最低","最便宜","直飞","经停","到","至","飞往","或"})
                 if(city.contains(token))return true;
             return false;
         }
@@ -282,6 +293,16 @@ final class GeneralAppFlightResult {
             lastReason="MATCHING_FORM_QUERY_REQUIRED";
             return readback.put("existing_flight_progress_year_proof_updated",true)
                     .put("flight_year_proof_sha256",sha(proof.toString()));
+        }
+
+        /** Called only by the original bounded observation settle loop. A
+         * serialized query_proof or a calendar fare cannot create this state. */
+        boolean resultLoading(JSONObject current,long now,boolean cancelled)throws Exception{
+            if(!supported()||query==null||currentError(current,now,cancelled)!=null
+                    ||!later(current,query.observation,query.returned))return false;
+            CtripFlightFields.Page p=CtripFlightFields.inspect(current.getJSONArray("nodes"),current.getInt("window_id"));
+            return p.loadingResults()&&spec.from.equals(p.from.text)&&spec.to.equals(p.to.text)
+                    &&query.date.equals(spec.date)&&p.requestedDate(query.date);
         }
 
         JSONObject inspect(JSONObject current,long now,boolean cancelled)throws Exception {

@@ -33,8 +33,8 @@ final class GeneralAppNoteResultUi {
     GeneralAppNoteResultUi(Activity activity,BooleanSupplier current,BooleanSupplier ordinaryIdle){
         this.activity=activity;this.current=current;this.ordinaryIdle=ordinaryIdle;
         card=new LinearLayout(activity);card.setOrientation(LinearLayout.VERTICAL);int pad=dp(10);card.setPadding(pad,pad,pad,pad);card.setBackgroundColor(0xffedf6f0);
-        TextView label=text("已保存的笔记",16);card.addView(label);
-        preview=text("正在读取已完成任务的笔记。",13);card.addView(preview);
+        TextView label=text("历史已保存的笔记",16);card.addView(label);
+        preview=text("正在读取以往已完成任务的笔记；这不是当前输入的执行结果。",13);card.addView(preview);
         LinearLayout buttons=new LinearLayout(activity);card.addView(buttons);
         open=button("查看笔记");open.setEnabled(false);buttons.addView(open);open.setOnClickListener(v->{if(gesture(v))chooseResult();});
         refresh=button("刷新笔记");buttons.addView(refresh);refresh.setOnClickListener(v->{if(gesture(v))request();});
@@ -57,9 +57,9 @@ final class GeneralAppNoteResultUi {
                 boolean repeat=reloadPending;reloadPending=false;if(repeat){request();return;}
                 open.setEnabled(result!=null&&!result.entries.isEmpty());
                 if(failure!=null){preview.setText(failure);return;}
-                if(result.entries.isEmpty()){preview.setText("还没有已确认保存的笔记。"+(result.limited?" 本次只读取最近的任务记录。":""));return;}
+                if(result.entries.isEmpty()){preview.setText("还没有已确认保存的历史笔记。"+(result.limited?" 本次只读取最近的任务记录。":""));return;}
                 GeneralAppVerifiedNote latest=result.entries.get(0).note;
-                preview.setText("最近保存："+latest.title+"\n保存在工作资料中的 Notally\n标题和正文已回读确认。"+(result.limited?"\n显示最近保存的笔记。":""));
+                preview.setText("历史记录："+latest.title+"\n保存在工作资料中的 Notally\n当时的标题和正文已回读确认。\n这条历史记录不代表当前输入或当前任务已经完成。"+(result.limited?"\n显示最近保存的笔记。":""));
             });
         },"hepta-note-result-reader").start();
     }
@@ -70,14 +70,14 @@ final class GeneralAppNoteResultUi {
         String[] labels=new String[expected.entries.size()];for(int i=0;i<labels.length;i++){
             GeneralAppNoteResultStore.Entry entry=expected.entries.get(i);labels[i]=entry.note.title+"\n"+android.text.format.DateFormat.format("yyyy-MM-dd HH:mm",entry.recordedWallMillis)+" · 工作资料中的 Notally";
         }
-        dialog=new AlertDialog.Builder(activity).setTitle("选择已保存的笔记").setItems(labels,(d,index)->{
+        dialog=new AlertDialog.Builder(activity).setTitle("选择历史已保存的笔记").setItems(labels,(d,index)->{
             if(alive()&&listing==expected&&index>=0&&index<expected.entries.size())show(expected.entries.get(index).note);
         }).setNegativeButton("关闭",null).show();
     }
     private void show(final GeneralAppVerifiedNote note){
         if(!alive())return;if(dialog!=null)dialog.dismiss();
         LinearLayout content=new LinearLayout(activity);content.setOrientation(LinearLayout.VERTICAL);int pad=dp(16);content.setPadding(pad,pad,pad,pad);
-        content.addView(text("保存在工作资料中的 Notally。\n这里展示保存时的内容；后续修改请在 Notally 中查看。",13));
+        content.addView(text("这是以往任务保存在工作资料 Notally 中的历史结果。\n这里展示当时保存的内容；不代表当前输入或当前任务已经完成。后续修改请在 Notally 中查看。",13));
         TextView title=text(note.title,19),body=text(note.body,16);title.setTextIsSelectable(true);body.setTextIsSelectable(true);content.addView(title);content.addView(body);
         TextView explanation=text("可以复制文字，或打开 Notally 后按标题查找。",12);content.addView(explanation);
         Button copy=button("复制标题和正文");content.addView(copy);
@@ -99,7 +99,7 @@ final class GeneralAppNoteResultUi {
             catch(Exception unavailable){explanation.setText("暂时无法打开 Notally。请从手机的工作资料应用列表打开；笔记文字仍可在此查看。");}
         });
         ScrollView scroll=new ScrollView(activity);scroll.addView(content);
-        dialog=new AlertDialog.Builder(activity).setTitle("已保存的笔记").setView(scroll).setNegativeButton("关闭",null).show();
+        dialog=new AlertDialog.Builder(activity).setTitle("历史已保存的笔记").setView(scroll).setNegativeButton("关闭",null).show();
     }
     private boolean normalForeground(){return alive()&&activity.getDisplay()!=null&&activity.getDisplay().getDisplayId()==Display.DEFAULT_DISPLAY&&android.os.Process.myUid()/100000==0;}
     private void openProfileApplication(GeneralAppVerifiedNote note)throws Exception {

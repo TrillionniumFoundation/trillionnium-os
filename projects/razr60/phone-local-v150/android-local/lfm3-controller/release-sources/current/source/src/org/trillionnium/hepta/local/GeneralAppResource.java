@@ -154,6 +154,8 @@ final class GeneralAppResource {
                     .put("owner_task_id",this.task).put("owner_sha256",intent.ownerSha256).put("authorization_sha256",authorizationSha256)
                     .put("owner_goal_sha256",expected.goal.contractSha256).put("preparation_id",expected.id)
                     .put("preparation_started_elapsed_ms",expected.started).put("preparation_deadline_elapsed_ms",expected.deadline);
+            if(expected.runtimeHandoffRequested())request.put("controller_runtime_handoff",
+                    org.trillionnium.hepta.background.GeneralAppPermissionRequest.RUNTIME_HANDOFF);
             if("prepare".equals(operation))request.put("controller_ui_locator",expected.locator.wire());
             if("permission_window".equals(operation))request.put("window_id",window).put("task_id",taskId);
             BrokerProtocol.Request.parse(request.toString().getBytes(StandardCharsets.UTF_8));
@@ -163,7 +165,11 @@ final class GeneralAppResource {
             requirePermissionPreparationActive(expected);expected.requireCurrent();
             requireWindowReadReturn(SystemClock.elapsedRealtime(),deadline);
             if(cancellation.isCancelled())throw new IllegalStateException("GENERAL_PERMISSION_REQUEST_CANCELLED");
-            BackgroundSession.requireControllerUiObservation(response,expected.locator,generation,scope,display,created);
+            if(expected.runtimeHandoffRequested()){
+                JSONObject handoff=BackgroundSession.requireControllerRuntimeObservation(response,expected.locator,generation,scope,
+                        display,created,expected.id,expected.deadline);
+                expected.observeRuntimeHandoff(handoff,"prepare".equals(operation));
+            }else BackgroundSession.requireControllerUiObservation(response,expected.locator,generation,scope,display,created);
             if(!"prepare_done".equals(operation)&&!Boolean.TRUE.equals(response.get("profile_permission_preparing")))
                 throw new IllegalStateException("GENERAL_PERMISSION_STAGE_CHANGED");
             return response;

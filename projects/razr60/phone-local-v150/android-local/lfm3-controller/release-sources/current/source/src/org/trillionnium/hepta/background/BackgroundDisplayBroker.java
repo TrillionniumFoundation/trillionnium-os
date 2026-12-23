@@ -120,7 +120,7 @@ public final class BackgroundDisplayBroker {
     // Only the object actually returned by this session's create API. Never reconstructed from an id or wire.
     private volatile VirtualDisplay publicCreateReturnedHandle;
     private volatile PublicOwnGroupTaskFence publicTaskFence;
-    private volatile PublicPermissionControllerUi.Bound permissionControllerUi;
+    private volatile PublicPermissionControllerUi.Observation permissionControllerUi;
     private int activeRequestPeerPid=-1;
     private volatile PublicPersonalNotesCustody publicNotesCustody;
     private volatile PublicPersonalNotesReader publicNotesReader;
@@ -174,6 +174,7 @@ public final class BackgroundDisplayBroker {
     private final RetainedProfileCleanupAttempt retainedCleanupAttempt;
     private final RetainedEmptyDisplayAttempt retainedEmptyDisplayAttempt;
     private final GeneralAppRetainedAbsence generalRetainedAbsence;
+    private final GeneralAppUnlaunchedDisplayCleanup generalUnlaunchedDisplayCleanup;
     // Monotonic: receiving a General launch can never qualify as never-launched.
     private volatile boolean generalProfileLaunchAttempted;
     private final GeneralAppLaunchBudget.BrokerState generalLaunchBudget;
@@ -190,6 +191,8 @@ public final class BackgroundDisplayBroker {
         retainedEmptyDisplayAttempt=new RetainedEmptyDisplayAttempt(config,SystemClock::elapsedRealtime,retainedCleanupAttempt);
         generalRetainedAbsence=config.generalAppLease&&config.retainedCleanupTokenSha256!=null
                 ?new GeneralAppRetainedAbsence(config,profileCustody,SystemClock::elapsedRealtime):null;
+        generalUnlaunchedDisplayCleanup=generalRetainedAbsence==null?null:
+                new GeneralAppUnlaunchedDisplayCleanup(config,profileCustody,SystemClock::elapsedRealtime);
         if (config.expiresElapsedMs <= started) throw new BrokerProtocol.Refusal("START_EXPIRED");
         if(config.publicOwnGroupScope!=null&&config.publicOwnGroupScope.createdElapsedMs>started)
             throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_CREATED_IN_FUTURE");
@@ -556,9 +559,15 @@ public final class BackgroundDisplayBroker {
                     PublicOwnGroupPolicy.Scope scope=config.publicOwnGroupScope;
                     PublicPermissionControllerUi.Session originScope=new PublicPermissionControllerUi.Session(scope.sha256,scope.generation,
                             scope.ownerSha256,scope.appUid,scope.targetUserId,scope.createdElapsedMs,scope.expiresElapsedMs);
-                    permissionControllerUi=PublicPermissionControllerUi.bind(r.controllerUi,originScope,
+                    PublicPermissionControllerUi.Bound visibleStart=PublicPermissionControllerUi.bind(r.controllerUi,originScope,
                             config.ownerUid,activeRequestPeerPid,BackgroundTaskOrganizer.readOnlyControllerTask(
                             activityTasks,displays,r.controllerUi.task,r.controllerUi.display,()->Math.min(r.deadline,expires)),displayId,SystemClock.elapsedRealtime());
+                    // Strict visible bind precedes the only private runtime
+                    // handoff; all old non-General/legacy paths retain Bound.
+                    permissionControllerUi=r.generalPermission!=null&&r.generalPermission.runtimeHandoff
+                            ?visibleStart.handoff(originScope,generalPermissionSequence.handoff(r.generalPermission,config,SystemClock.elapsedRealtime()),
+                                    config.ownerUid,activeRequestPeerPid,SystemClock.elapsedRealtime())
+                            :visibleStart;
                 }
                 publicPolicyFailures.operationPhase(PublicPolicyFailureAudit.OperationPhase.PREPARE_PHYSICAL_BASELINE);
                 permissionPhysicalBaseline=permissionPhysicalFence(r);permissionProjectionBaseline=permissionProjectionCurrent;profilePreparing=true;
@@ -3034,10 +3043,13 @@ public final class BackgroundDisplayBroker {
                         // It never rewrites the already captured two-line original broker output.
                         final boolean generalUnlaunched=generalRetainedAbsence!=null&&!generalProfileLaunchAttempted
                                 &&profileOwnedTask==null&&profilePlatform==null;
+                        final boolean unlaunchedDisplay=generalUnlaunched&&generalUnlaunchedDisplayCleanup!=null
+                                &&virtual!=null&&virtual==publicCreateReturnedHandle&&!profileDisplayReleaseAttempted;
                         final boolean partialPrepare=!generalUnlaunched&&generalPartialPrepareRetainedCandidate();
                         JSONObject priorDiagnostic=generalUnlaunched||partialPrepare?null:retainedProfileLateDiagnostic();
                         try{
-                            if(generalUnlaunched)retainedCleanupAttempt.runGeneral(this::confirmGeneralUnlaunchedAbsence);
+                            if(unlaunchedDisplay)retainedCleanupAttempt.runUnlaunched(generalUnlaunchedDisplayCleanup,this::cleanupGeneralUnlaunchedDisplay);
+                            else if(generalUnlaunched)retainedCleanupAttempt.runGeneral(this::confirmGeneralUnlaunchedAbsence);
                             else if(partialPrepare)retainedCleanupAttempt.runPartialPrepare(this::cleanupRetainedPartialPrepare);
                             else retainedCleanupAttempt.run(this::cleanupRetainedProfile);
                         }catch(Throwable refused){/* The independent reply records failure. No second attempt. */}
@@ -3057,6 +3069,8 @@ public final class BackgroundDisplayBroker {
                             if(proof!=null)profileCustody.retainedCleanupObservedAbsent(original,proof);
                             GeneralAppRetainedAbsence.Proof generalProof=retainedCleanupAttempt.completedGeneralProof();
                             if(generalProof!=null)profileCustody.retainedGeneralObservedAbsent(generalRetainedAbsence,generalProof);
+                            GeneralAppUnlaunchedDisplayCleanup.Proof unlaunchedProof=retainedCleanupAttempt.completedUnlaunchedProof();
+                            if(unlaunchedProof!=null)profileCustody.retainedUnlaunchedDisplayObservedAbsent(generalUnlaunchedDisplayCleanup,unlaunchedProof);
                             ProfileOwnedTask.PartialPrepareProof partialProof=retainedCleanupAttempt.completedPartialPrepareProof();
                             if(partialProof!=null)profileCustody.retainedPartialPrepareObservedAbsent(original,partialProof);
                         }
@@ -3065,6 +3079,184 @@ public final class BackgroundDisplayBroker {
             }catch(Exception unavailable){/* No fallback socket, no loss of live custody. */}
         },"HeptaRetainedCleanupOnly");thread.setDaemon(true);thread.start();
     }
+    /** Distinct effectful cleanup of a never-launched General lease. No old
+     * history baseline or business result is advanced by this interval. */
+    private GeneralAppUnlaunchedDisplayCleanup.State generalUnlaunchedCleanupState(){
+        return new GeneralAppUnlaunchedDisplayCleanup.State(generalUnlaunchedState(),
+                retainedWatchdogHoldPublished,publicSurfaceRetirement.originalDetachCompleted(),
+                publicOwnGroupFramework!=null&&publicOwnGroupFramework.hasFrozenIdentity(),
+                virtual!=null&&virtual==publicCreateReturnedHandle);
+    }
+    private GeneralAppUnlaunchedDisplayCleanup.Proof cleanupGeneralUnlaunchedDisplay(
+            final BrokerProtocol.RetainedCleanupRequest request)throws Exception{
+        if(generalUnlaunchedDisplayCleanup==null)throw new IOException("UNLAUNCHED_CLEANUP_DOMAIN_REQUIRED");
+        retainedReadDeadline.set(request.deadline);
+        try{
+            synchronized(dispatchGate){
+                final VirtualDisplay exact=virtual;
+                final PublicOwnGroupFramework framework=publicOwnGroupFramework;
+                final PublicProfileRecentHistory.Baseline originalHistory=publicProfileHistory;
+                final int originalDisplay=displayId;final String originalName=displayName;
+                final PublicProfileRecentHistory.Snapshot[] histories=new PublicProfileRecentHistory.Snapshot[4];
+                final int[] observed={0};
+                return generalUnlaunchedDisplayCleanup.cleanup(request,new GeneralAppUnlaunchedDisplayCleanup.Probe(){
+                    public GeneralAppUnlaunchedDisplayCleanup.State state()throws Exception{
+                        if(exact==null||exact!=virtual||exact!=publicCreateReturnedHandle
+                                ||framework==null||framework!=publicOwnGroupFramework
+                                ||originalHistory==null||originalHistory!=publicProfileHistory
+                                ||displayId!=originalDisplay||!originalName.equals(displayName))
+                            throw new IOException("UNLAUNCHED_CLEANUP_ORIGINAL_OBJECT_CHANGED");
+                        return generalUnlaunchedCleanupState();
+                    }
+                    public String originalHistorySha256()throws Exception{
+                        return ProfileIdentity.sha(PublicProfileBusinessAbsenceRecovery.canonical(
+                                new JSONObject(originalHistory.evidence())));
+                    }
+                    public JSONObject sample(long deadline,boolean after)throws Exception{
+                        if(observed[0]>=histories.length||after!=(observed[0]>=2))
+                            throw new IOException("UNLAUNCHED_CLEANUP_SAMPLE_REPLAY");
+                        JSONObject out=generalUnlaunchedCleanupSample(deadline,histories,observed[0],after);
+                        observed[0]++;return out;
+                    }
+                    public void requireCurrentHistoryPair(int first,int last,long age)throws Exception{
+                        if(first!=0||last<1||last>=observed[0]||histories[first]==null||histories[last]==null)
+                            throw new IOException("UNLAUNCHED_CLEANUP_CURRENT_HISTORY_PAIR");
+                        PublicProfileRecentHistory.Baseline.requireUnlaunchedCurrentPair(histories[first],histories[last],age);
+                    }
+                    public void releaseOriginalHandle(long sampleStarted,long deadline,
+                            GeneralAppUnlaunchedDisplayCleanup.ApiEntry entry)throws Exception{
+                        if(deadline!=request.deadline||entry==null)throw new IOException("UNLAUNCHED_CLEANUP_RELEASE_CONTEXT");
+                        state().require(false,false);framework.requireRetiredDestroyHandle(originalDisplay,originalName);
+                        state().require(false,false);
+                        long now=SystemClock.elapsedRealtime();
+                        if(now<sampleStarted||now-sampleStarted>=1500||now>=deadline)
+                            throw new IOException("UNLAUNCHED_CLEANUP_FINAL_CENSUS_STALE");
+                        entry.beforeCall();
+                        profileDisplayReleaseAttempted=true;exact.release();entry.returned();
+                        if(surfaceReader!=null)surfaceReader.close();
+                        if(displayThread!=null)displayThread.quitSafely();
+                    }
+                    public void sealAfterCurrentDisplayAbsence(long deadline)throws Exception{
+                        while(true){
+                            state().require(profileDisplayReleaseAttempted,false);
+                            JSONObject census=generalUnlaunchedCleanupDisplayCensus(deadline);
+                            if(!census.getBoolean("present"))break;
+                            if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_STILL_PRESENT");
+                            Thread.sleep(20);
+                        }
+                        state().require(profileDisplayReleaseAttempted,false);
+                        publicSurfaceRetirement.sealGeneralAbsence();
+                        state().require(profileDisplayReleaseAttempted,true);
+                    }
+                    public void pause()throws Exception{Thread.sleep(20);}
+                });
+            }
+        }finally{retainedReadDeadline.remove();}
+    }
+    /** Current complete reads, joined within one original 1500 ms interval.
+     * The failed original history is not used as current absence evidence. */
+    private JSONObject generalUnlaunchedCleanupSample(long deadline,PublicProfileRecentHistory.Snapshot[] histories,
+            int index,boolean after)throws Exception{
+        final long began=SystemClock.elapsedRealtime(),until=Math.min(deadline,began+1500);
+        if(profilePackages==null||activityTasks==null||windowManager==null||displays==null||began>=deadline)
+            throw new IOException("UNLAUNCHED_CLEANUP_PLATFORM_UNAVAILABLE");
+        publicOwnGroupFramework.requireRetiredPhysicalDevices();
+        ProfilePackages.Readback installed=profilePackages.readBound(config.profileTarget,true,until);
+        if(!config.profileTarget.same(installed.target))throw new IOException("UNLAUNCHED_CLEANUP_INSTALLATION_CHANGED");
+        ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(activityTasks,config.profileTarget,()->until);
+        requireUnlaunchedCleanupEmpty(live);
+        long historyBegan=SystemClock.elapsedRealtime();
+        String raw=BackgroundTaskOrganizer.profileRecents(()->until);
+        PublicProfileRecentHistory.Snapshot current=PublicProfileRecentHistory.currentAbsence(
+                raw,config.profileTarget,live,historyBegan,until,SystemClock::elapsedRealtime);
+        JSONObject display=generalUnlaunchedCleanupDisplayCensus(until);
+        if(after&&display.getBoolean("present"))throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_STILL_PRESENT");
+        GeneralAppPhysicalObservation physical=PublicOwnGroupPhysicalReader.readGeneralAppRecoveryObservation(
+                windowManager,displays,config.profileTarget,()->until);
+        ProfileTaskPolicy.Snapshot ending=ProfileTaskPlatform.targetSnapshot(activityTasks,config.profileTarget,()->until);
+        requireUnlaunchedCleanupEmpty(ending);
+        String firstLive=new org.json.JSONArray(live.excludingRoot(-1)).toString();
+        String lastLive=new org.json.JSONArray(ending.excludingRoot(-1)).toString();
+        if(!firstLive.equals(lastLive))throw new IOException("UNLAUNCHED_CLEANUP_LIVE_CENSUS_CHANGED_DURING_READ");
+        ProfilePackages.Readback installedAfter=profilePackages.readBound(config.profileTarget,true,until);
+        if(!installed.target.same(installedAfter.target)||!config.profileTarget.same(installedAfter.target))
+            throw new IOException("UNLAUNCHED_CLEANUP_INSTALLATION_CHANGED");
+        publicOwnGroupFramework.requireRetiredPhysicalDevices();
+        java.util.Map<Integer,String> devices=physical.deviceIdentities();
+        long ended=SystemClock.elapsedRealtime();
+        if(ended<began||ended>=until)throw new IOException("UNLAUNCHED_CLEANUP_SAMPLE_STALE");
+        histories[index]=current;
+        return new JSONObject().put("started_elapsed_ms",began).put("finished_elapsed_ms",ended).put("complete",true)
+                .put("target_sha256",installedAfter.target.sha256).put("target_user_id",installedAfter.target.profile.userId)
+                .put("target_full_uid",installedAfter.target.fullUid).put("display_id",displayId)
+                .put("installation_before_after_same",true).put("target_tasks_absent",true).put("target_recents_absent",true)
+                .put("recorded_display_empty",true).put("physical_target_windows_absent",true)
+                .put("live_root_count",live.roots.size()).put("live_leaf_count",live.leaves.size())
+                .put("live_sha256",ProfileIdentity.sha(firstLive)).put("outside_live_sha256",ProfileIdentity.sha(firstLive))
+                .put("recents_sha256",ProfileIdentity.sha(raw)).put("current_history_validated",true)
+                .put("display_count",display.get("count")).put("display_sha256",display.get("sha256"))
+                .put("outside_display_sha256",display.get("outside_sha256")).put("include_disabled_displays",true)
+                .put("original_display_present",display.get("present"))
+                .put("original_display_identity_sha256",display.get("identity_sha256"))
+                .put("physical",new JSONObject().put("0",devices.get(0)).put("1",devices.get(1)))
+                .put("physical_observation",physical.evidence());
+    }
+    private void requireUnlaunchedCleanupEmpty(ProfileTaskPolicy.Snapshot current)throws Exception{
+        current.requireDedicatedEmpty(config.profileTarget);
+        for(ProfileTaskPolicy.Root row:current.roots)if(row.display==displayId)
+            throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_ROOT_PRESENT");
+        for(ProfileTaskPolicy.Leaf row:current.leaves.values())if(row.display==displayId)
+            throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_LEAF_PRESENT");
+    }
+    /** Direct include-disabled census. Only an observed original handle may be
+     * present; no numeric display id is ever converted into release authority. */
+    private JSONObject generalUnlaunchedCleanupDisplayCensus(long deadline)throws Exception{
+        if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_DEADLINE");
+        Object binder=Class.forName("android.os.ServiceManager").getMethod("getService",String.class).invoke(null,"display");
+        if(!(binder instanceof IBinder))throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_SERVICE");
+        Class<?> api=Class.forName("android.hardware.display.IDisplayManager"),info=Class.forName("android.view.DisplayInfo");
+        Object service=Class.forName("android.hardware.display.IDisplayManager$Stub").getMethod("asInterface",IBinder.class).invoke(null,binder);
+        Method ids=api.getMethod("getDisplayIds",boolean.class),get=api.getMethod("getDisplayInfo",int.class);
+        Object all=ids.invoke(service,true);
+        if(!(all instanceof int[]))throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_CENSUS");
+        int[] values=(int[])all;
+        if(values.length<2||values.length>256)throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_BOUND");
+        java.util.Map<Integer,String> rows=new java.util.TreeMap<Integer,String>(),outside=new java.util.TreeMap<Integer,String>();
+        java.util.Set<String> uniqueIds=new java.util.HashSet<String>();
+        String owned=null;
+        for(int id:values){
+            if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_DEADLINE");
+            Object d=get.invoke(service,id);
+            if(id<0||!info.isInstance(d)||info.getField("displayId").getInt(d)!=id)
+                throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_UNKNOWN");
+            String name=(String)info.getField("name").get(d),unique=(String)info.getField("uniqueId").get(d);
+            int type=info.getField("type").getInt(d),group=info.getField("displayGroupId").getInt(d);
+            Object owner=info.getField("ownerPackageName").get(d);
+            if(name==null||unique==null||name.isEmpty()||unique.isEmpty()||name.length()>512||unique.length()>1024
+                    ||!uniqueIds.add(unique)||group<0||type!=(id==0||id==1?1:5)||(owner!=null&&!(owner instanceof String)))
+                throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_IDENTITY");
+            String row=new JSONObject().put("id",id).put("name",name).put("unique_id",unique).put("type",type)
+                    .put("group",group).put("flags",info.getField("flags").getInt(d))
+                    .put("owner_uid",info.getField("ownerUid").getInt(d))
+                    .put("owner_package",owner==null?JSONObject.NULL:owner)
+                    .put("remove_mode",info.getField("removeMode").getInt(d)).toString();
+            if(rows.put(id,row)!=null)throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_DUPLICATE");
+            if(id==displayId||displayName.equals(name)){
+                if(id!=displayId||!displayName.equals(name)||owned!=null)
+                    throw new IOException("UNLAUNCHED_CLEANUP_ORIGINAL_DISPLAY_REBOUND");
+                publicOwnGroupFramework.requireRetiredDestroyHandle(displayId,displayName);owned=row;
+            }else outside.put(id,row);
+        }
+        Object end=ids.invoke(service,true);
+        if(!rows.containsKey(0)||!rows.containsKey(1)||!(end instanceof int[])
+                ||!java.util.Arrays.equals(values,(int[])end)||SystemClock.elapsedRealtime()>=deadline)
+            throw new IOException("UNLAUNCHED_CLEANUP_DISPLAY_CENSUS_CHANGED");
+        publicOwnGroupFramework.requireRetiredPhysicalDevices();
+        return new JSONObject().put("count",rows.size()).put("sha256",ProfileIdentity.sha(rows.toString()))
+                .put("outside_sha256",ProfileIdentity.sha(outside.toString())).put("present",owned!=null)
+                .put("identity_sha256",owned==null?JSONObject.NULL:ProfileIdentity.sha(owned));
+    }
+
     private GeneralAppRetainedAbsence.State generalUnlaunchedState(){
         return new GeneralAppRetainedAbsence.State(publicAdmissionRetired.get(),closing.get(),serve,createInFlight,
                 effectInFlight,cleanupStarted.get()&&cleanupDone.getCount()==0,profileOwnedTask==null,

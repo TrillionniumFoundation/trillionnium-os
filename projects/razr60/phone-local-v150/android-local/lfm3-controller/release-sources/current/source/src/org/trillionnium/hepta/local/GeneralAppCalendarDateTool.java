@@ -155,7 +155,7 @@ final class GeneralAppCalendarDateTool {
             grant.requireOwnerThread();calendar.requireCalendarCurrent(grant,deadline,true);
             GeneralAppCalendarGeometry.Reading reading;
             try {
-                reading=inspectReadyDate(calendar.evidence.getJSONArray("nodes"),calendar.graph.window.id,
+                reading=inspectReadyDateOnlyV2(calendar.evidence.getJSONArray("nodes"),calendar.graph.window.id,
                         full.frame.width,full.frame.height,grant.date,semantics.evidence.getJSONArray("boxes"));
             } catch(GeneralAppCalendarGeometry.PriceUpdateToastPresent rejected){
                 if(changed!=null||blocked!=null)throw rejected;
@@ -186,6 +186,18 @@ final class GeneralAppCalendarDateTool {
             java.time.LocalDate date,JSONArray boxes)throws Exception {
         GeneralAppCalendarGeometry.requireNoPriceUpdateToast(nodes,window,width,height,date,boxes);
         return GeneralAppCalendarGeometry.inspect(nodes,window,width,height,date,boxes);
+    }
+    /** Same original readiness/budget, with an explicit date-only data contract. */
+    static GeneralAppCalendarGeometry.Reading inspectReadyDateOnly(JSONArray nodes,int window,int width,int height,
+            java.time.LocalDate date,JSONArray boxes)throws Exception {
+        GeneralAppCalendarGeometry.requireNoPriceUpdateToast(nodes,window,width,height,date,boxes);
+        return GeneralAppCalendarGeometry.inspectDateOnly(nodes,window,width,height,date,boxes);
+    }
+    /** Current contract preserves the same toast refusal and complete-read budget. */
+    static GeneralAppCalendarGeometry.Reading inspectReadyDateOnlyV2(JSONArray nodes,int window,int width,int height,
+            java.time.LocalDate date,JSONArray boxes)throws Exception {
+        GeneralAppCalendarGeometry.requireNoPriceUpdateToast(nodes,window,width,height,date,boxes);
+        return GeneralAppCalendarGeometry.inspectDateOnlyV2(nodes,window,width,height,date,boxes);
     }
     /** Budget data only. This object cannot construct a Child, ticket or claim. */
     static final class DateReadBudget {
@@ -472,7 +484,7 @@ final class GeneralAppCalendarDateTool {
                         &&source==view.calendarImage(grant)&&view.id.equals(source.frame.observationId)
                         &&grant.date.equals(reading.date),"POINT_SOURCE_BINDING");
                 grant.requireCalendar(view);source.requireStoredImage();
-                GeneralAppCalendarGeometry.Reading actual=GeneralAppCalendarGeometry.inspect(view.evidence.getJSONArray("nodes"),
+                GeneralAppCalendarGeometry.Reading actual=GeneralAppCalendarGeometry.inspectDateOnlyV2(view.evidence.getJSONArray("nodes"),
                         view.graph.window.id,source.frame.width,source.frame.height,grant.date,boxes(semantics));
                 need(actual.sha256.equals(reading.sha256),"ORIGINAL_FULL_OCR_READING_BINDING");
                 boxesSha=hash(boxes(semantics).toString());originalOpenForm=null;

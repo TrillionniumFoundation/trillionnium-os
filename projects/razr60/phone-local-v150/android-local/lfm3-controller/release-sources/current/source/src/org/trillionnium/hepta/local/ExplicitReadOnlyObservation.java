@@ -151,7 +151,17 @@ final class ExplicitReadOnlyObservation {
             WindowOwnership first=session.window(before.id,before.task,Math.min(deadline,SystemClock.elapsedRealtime()+7000));
             CountDownLatch done=new CountDownLatch(1);AtomicReference<Bitmap> image=new AtomicReference<Bitmap>();AtomicReference<String> error=new AtomicReference<String>();
             final Object transfer=new Object();final boolean[] accepted={false};final long[] captured={-1};
-            service.takeScreenshot(before.display,service.getMainExecutor(),new AccessibilityService.TakeScreenshotCallback(){
+            final long screenshotDeadline=Math.min(deadline,SystemClock.elapsedRealtime()+5000);
+            AccessibilityScreenshotCapture.request(service,before.display,screenshotDeadline,
+                    ()->{synchronized(transfer){return !accepted[0];}},()->{
+                        session.requireReadActive();need(service==HeptaAccessibilityService.connected(),"EXPLICIT_OBSERVATION_SERVICE_CHANGED");
+                        need(service.modelSettingsIdle(),"EXPLICIT_OBSERVATION_SERVICE_BUSY");
+                        try(Window current=selected(service,session,false)){
+                            need(before.id==current.id&&before.task==current.task&&before.display==current.display,
+                                    "EXPLICIT_OBSERVATION_WINDOW_CHANGED");
+                        }
+                        return true;
+                    },now->{synchronized(transfer){return !accepted[0];}},new AccessibilityService.TakeScreenshotCallback(){
                 public void onFailure(int code){error.set("EXPLICIT_SCREENSHOT_FAILED_"+code);done.countDown();}
                 public void onSuccess(AccessibilityService.ScreenshotResult value){
                     HardwareBuffer buffer=value.getHardwareBuffer();Bitmap hardware=null,copy=null;
@@ -160,12 +170,20 @@ final class ExplicitReadOnlyObservation {
                         if(hardware==null||hardware.getWidth()<1||hardware.getHeight()<1||(long)hardware.getWidth()*hardware.getHeight()>16000000L)
                             throw new IllegalStateException("EXPLICIT_SCREENSHOT_GEOMETRY");
                         copy=hardware.copy(Bitmap.Config.ARGB_8888,false);if(copy==null)throw new IllegalStateException("EXPLICIT_SCREENSHOT_COPY");
-                        synchronized(transfer){if(!accepted[0]&&SystemClock.elapsedRealtime()<deadline){image.set(copy);copy=null;captured[0]=SystemClock.elapsedRealtime();}}
+                        synchronized(transfer){if(!accepted[0]&&SystemClock.elapsedRealtime()<screenshotDeadline){image.set(copy);copy=null;captured[0]=SystemClock.elapsedRealtime();}}
                     }catch(Exception unavailable){error.set(HeptaAccessibilityService.message(unavailable));}
                     finally{if(copy!=null)copy.recycle();if(hardware!=null)hardware.recycle();buffer.close();done.countDown();}
                 }
+            },failure->{
+                synchronized(transfer){accepted[0]=true;Bitmap abandoned=image.getAndSet(null);if(abandoned!=null)abandoned.recycle();}
+                error.set(HeptaAccessibilityService.message(failure));done.countDown();
             });
-            boolean returned=done.await(Math.max(1,Math.min(5000,deadline-SystemClock.elapsedRealtime())),TimeUnit.MILLISECONDS);
+            boolean returned;
+            try{returned=done.await(Math.max(1,screenshotDeadline-SystemClock.elapsedRealtime()),TimeUnit.MILLISECONDS);}
+            catch(InterruptedException interrupted){
+                synchronized(transfer){accepted[0]=true;Bitmap abandoned=image.getAndSet(null);if(abandoned!=null)abandoned.recycle();}
+                throw interrupted;
+            }
             Bitmap bitmap;
             synchronized(transfer){accepted[0]=true;bitmap=image.getAndSet(null);}
             if(!returned||bitmap==null){if(bitmap!=null)bitmap.recycle();throw new IllegalStateException(error.get()==null?"EXPLICIT_SCREENSHOT_NOT_RETURNED":error.get());}

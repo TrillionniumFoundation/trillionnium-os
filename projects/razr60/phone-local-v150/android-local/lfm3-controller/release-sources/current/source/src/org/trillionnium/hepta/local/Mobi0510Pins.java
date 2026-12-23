@@ -12,8 +12,8 @@ public final class Mobi0510Pins {
     public static final String WORKER="libhepta_mobi0510_runner.so";
     // Actual Android build pins; host compilation does not establish device qualification.
     public static final long WORKER_BYTES=1520472L;
-    public static final String WORKER_SHA256="1aad782553fb57bc44cc3616e19c07a9eaac62feb6aac957a1cfa62842a11745";
-    public static final String RUNTIME_MANIFEST_SHA256="cf2fe03c356938f297ed1e73c88d3ab778c0372b1488199b3f21dab4359c805b";
+    public static final String WORKER_SHA256="7748369fa2879d6e8f7caa5ed531ca23ae686794584a0f1b548e788102d161a1";
+    public static final String RUNTIME_MANIFEST_SHA256="da4026d547201736e459cbe4329f169865309d82ec4b907e6811d10e69f8a6e6";
     public static final long ADMISSION_AVAILABLE_BYTES=5L<<30;
     public static final long RUNTIME_AVAILABLE_BYTES=1610612736L;
     public static final int CONTEXT_TOKENS=8192,TRAINED_TOP_K=8,BANK=256,BATCH=512,UBATCH=128,CACHE_SLOTS=8,PROMPT_CACHE_RAM_MIB=0;
@@ -75,7 +75,7 @@ public final class Mobi0510Pins {
         new FilePin("libm510-hexagon.so",1485688L,"d8b72d0d4042e688890310c6fddb47e4d6e84cc1c62da450f4394abc12ac2521"),
         new FilePin("libm510-htp-v79.so",1436328L,"b6be5de43c38e3c8f5205b3187afb375655c90dcad5971e923e6357a5c3323ad"),
         new FilePin("libm510.so",58328L,"b770c7a78da165a55902eef16d90450d14928cd5e1bdd1def55ab151d746b011"),
-        new FilePin("libm510a-common.so",3909904L,"f84c66862dda018022b4336e56f477e1f360a00de9fa436f978c09235773786b"),
+        new FilePin("libm510a-common.so",3910224L,"50bd60b649b2ed03c5539460b54870657604904f96a4580c082f08381b503145"),
         new FilePin("libm510a.so",4976656L,"41f07b9b0d7096397b0de12f2e3231e214f3a6979d194f5300e216869966b1d8"),
         new FilePin("libm51o.so",1168928L,"f734b1646190b2c7d357ccb675ff51854081df6084e408c74ae38aa86b0cba9f"),
         new FilePin("libm51t.so",972536L,"48acc45eaaab354c401902780fe8661c00f3d812f059810756720d407879fbb6")

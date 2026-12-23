@@ -1,69 +1,57 @@
-# Validation scope for 537
+# Hepta 548 validation and remaining acceptance
 
-## Source, build and signature
+## Completed for 548
 
-The public projection contains 636 source text files, including all 510 production Java files. The actual owner JAR has 2,306 classes, 6,739,592 bytes and SHA-256 `717012de0cdc0244715048834cff9c2c91cc01b86f6830634bf45777db615dee`.
+The canonical application was built from 1,855 source inputs, including all 527 Java sources. Its complete JAR contains 2,373 application classes. The source change from 547 is limited to four reviewed Java files and the version manifest. The two reader changes accompany their producers; the existing input, ownership, confirmation and deadline rules remain.
 
-Relative to source parent 536, only the manifest and flight-owner parser change. Six class members change within the flight-result family; no class is added or removed. Relative to the historical installed 535 source, six source files change, with no additions or removals. All 60 native libraries and the dependency DEX remain unchanged.
-
-The owner APK passed signing once: 71,969,891 bytes, SHA-256 `8e617dc0898e10a849cb3337b9bd34c1a2dbdb79a81daf2a4719bcab10feb5b1`. The exact signing result is recorded separately in STATUS.json. The standard flow uses the original certificate and seven commands, including certificate and alignment verification; it does not alter the product payload or add INTERNET permission.
-
-This publication reads existing records without repeating production build, Java tests, qualification replay or signing. A separate public 537 rebuild was not run. Its explicit-input recipe is source-verified and pins expected owner classes, primary DEX and resources. Public 529's successful rebuild remains historical.
-
-## Actual complete-537-JAR HOST executions
-
-The existing regression matrix was rerun with the actual complete 537 JAR. Production classes resolve to that JAR without a production overlay. Independently held auxiliary baseline JARs in differential tests are historical comparisons, not additional 537 executions.
-
-| Group | Actual scope |
+| Actual execution on the complete 548 JAR | Cases and checks |
 | --- | --- |
-| Natural flight-owner parser | 103 cases, 378 candidate Java checks and corresponding Python checks |
-| Notally and product | 329 Java cases, 43,122 checks |
-| Calendar and Flight Java | 284 cases, 1,610 checks |
-| Calendar and Flight consumers | 323 cases |
-| Product consumer | 173 cases |
-| Mini grounding consumer | 182 cases: 35 positive and 147 rejecting |
-| SingleAX reader | 88 cases, 200 checks |
-| Current consumer loaders | 14 loaders, 24 source files |
+| Flight result loading and visible-overlay reader | 58 Java cases / 249 checks; 24 Python cases |
+| Product stable-home carousel and existing affected regressions | 263 Java cases / 1,703 checks; 121 Python cases |
+| Total newly executed affected groups | 321 Java cases / 1,952 checks; 145 Python cases |
 
-The 329-case group contains existing grounding rejection, completed-note Undo/Redo rejection, preserved product HOME behavior, product final AX reads and exact subtree transient handling. Calendar and Flight counts de-duplicate the existing toast, sealed, opening, registry, returned-child, panel and protocol cases. Consumer counts include fullchain, occlusion, contract, early and legacy cases. Toast complete-reader positive fixtures exercise the full-image domain; panel pixel, protocol, return and diagnostic gates were exercised separately. This does not establish a device toast-plus-panel workflow.
+Both groups used the same complete JAR, with no production-class overlay. Its SHA-256 is f397eb2db027cef1133d1cec96bf4e00d74949506cf51d4fcbba19576670a363. The complete 547 matrix has 37 completed result groups; it remains historical evidence and is not counted as a new 548 full-matrix run. Unchanged Mini/math class families and the 71 native members retain exact byte lineage, without claiming new model or hardware execution.
 
-The remaining existing matrix also ran on the same JAR:
+The first 548 build completed Java, DEX and resources but stopped because the copied HOST zipalign tool lacked libc++. That failure remains recorded. The exact original library was added to the independent tool directory, then packaging continued from the completed JAR/DEX/resources. Production was not recompiled to replace that failed attempt.
 
-- Calculator/Flight/WebFlight comparison: 774 finite inputs and 791 checks.
-- Gemma proposal and validated diagnostics; Main 47, Note 41 and the original N13 assertions.
-- Role remap, note cleanup, named loading, model cleanup, integer and numeric compatibility.
-- Retained processless cleanup: all three existing groups, 133 cases.
-- Existing profile/history/initialization routing: 175 cases and 1,581 checks.
-- Original G03/G05, product 37, product carousel 67 and the six existing affected groups.
-- SingleAX producer 126 cases, protocol 37 checks, linear note/read comparison, closed note-owner scope and action protocol 38 cases.
-- Mini producer 48 cases, LFM producer 34 cases and strict Note consumer 11-case pairing.
-- Product five-child 50 cases, Xiaomi read-only 44 cases/55 checks and the original Mini native receipt parser replay.
-- Shared-loader and caller checks with the six matching HOST consumers.
+## Actual independent public rebuild
 
-The Mini 51-class and calculator 21-class comparisons are compatibility proofs, not extra test executions. Their relevant Java/native and calculator suites above were independently rerun for 537. Original assertions and production guards were retained. Corrected HOST attempts remain separate from failures: a SingleAX fixture's historical version was aligned with its already fixed reader, and a non-Mini disabled test port gained its missing false-valued Mini method. Neither changed production logic or relaxed a business assertion. An earlier unobserved dispatch remains unknown and fenced, not reported as passed.
+A separate run passed using only this public source directory and one explicit offline input bundle. It did not read an earlier application source tree, donor APK/JAR, qualification tree, device record or model weight. All eight build steps exited successfully. It verified all 2,373 application classes, the application and dependency DEX, Android resources, 92 runtime members including 71 native libraries, and the exact public build identity.
 
-## Evidence limits
+[PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) is the actual original receipt. The public unsigned APK is 79,886,090 bytes, SHA-256 8c49244c49d7662db8687e7afad0b86ebe7d5a4234e87cbb27f44864fd90ec2d. It uses a public identity and excludes three private historical qualification assets; it is not represented as byte-identical to the complete signed owner APK.
 
-Graph, clock, process, transport, Binder and GPU callback fixtures retain their explicit HOST scope. Mini receipt replay uses synthetic transport records, not a new live hardware callback. Missing original AX/native captures are not synthesized into historical successes. Captured failure fixtures retain their versions and outcomes. Consumer success does not broaden device action authority or equate cleanup-only observations with business completion.
+The original seven standard signing commands completed once with the existing certificate. The signed owner APK is 80,146,336 bytes, SHA-256 430bbcf273ea7682c332e37a21284897b61fb6d4ccf6b7a8458bfae709037729. The normal 547-to-548 installer passed its original HOST check. Actual installation and preservation of the phone's then-current histories, settings and model assets remain pending.
 
-No Java suite is labeled inherited in place of the actual existing-matrix replay. Historical baseline data, fixture identities and compatible compiled helpers remain separately identified. Full private logs and device evidence are not distributed with this public capsule.
+## Versioned phone observations
 
-## Device observations
+| Version and scope | Actual state |
+| --- | --- |
+| 547 Notally / Qwen | PASS: one model round, five accepted actions, save / leave / reopen / exact readback |
+| 547 Notally / Gemma | PASS: same goal and equal-length unique content; one round, five accepted actions |
+| 547 Notally / LFM3 | PASS: same goal, one round, five accepted actions |
+| 547 Ctrip | FAIL: accepted query reached the correct list, then a loading-page click proposed by the model waited for confirmation and expired |
+| 547 Xiaomi | FAIL: complete stable-home carousel changes caused the existing pre-input qualification to refuse |
+| 547 Mini15 assets | 29 files / 6,825,993,673 bytes imported and fully checked in the app's private directory; no model task success inferred |
+| 548 three workflows and four-model comparison | Pending actual phone results |
+| 47 SingleAX targets, full picker and remaining targets | Pending; one-field success would not be complete business success |
+| USB-unplugged operation and reboot continuation | Not separately tested |
 
-**537 phone business acceptance has not been run.** A retained 533 Qwen note trial completed one typed note workflow with five accepted child actions and exact title/body readback after leaving and reopening the note. Goal, runtime, target and cleanup verification passed. No external model or physical-screen input was used.
+The three successful 547 Note tasks and their outer scopes were released. Their once-only timing and backend limitations are recorded in [MODELS.zh.md](MODELS.zh.md). Mini15 lacks a completed Note outcome in this report; a scope refusal before Start is not a model failure. No final default is selected from the three Note timings alone.
 
-| Recorded 533 metric | Value |
-| --- | ---: |
-| Prompt tokens | 203 |
-| Output tokens | 43 |
-| Time to first token | 580.347 ms |
-| Prefill | 488.794 ms |
-| Decode | 2,552.919 ms |
-| Decode rate | 16.843464 tokens/s |
-| Generation stage | 3,042.050 ms |
+## What the two 548 changes address
 
-The model was Qwen3.5-4B Q4_0 with NPU requested and HTP0 selected, fallback false. Hardware execution was not independently proven. These timing components exclude model hashing/creation and are not a sustained or same-prompt cross-model benchmark.
+Flight loading now waits and reobserves only after the query was accepted and the same authorized owner, target, route and date still match. Original bounds and deadlines remain. Only explicitly hidden overlays are ignored; visible or malformed overlays still refuse. Calendar minimum prices do not become flight result cards.
 
-A historical 531 Qwen observation verified one AX field but did not complete its business workflow. It reported TTFT 3,264.870 ms, 139 output tokens over 8,578.659 ms (approximately 16.203 tokens/s), HTP0 selected and fallback false. It remains a single historical observation.
+Product home handling may retire an old unclaimed child when the complete home projection is unchanged and only the identified carousel leaf geometry/visibility changes. The target and its ancestors, one-time fresh observation and later input checks remain strict. HOST fixtures reproduce the relevant failures and retain negative cases; they do not establish a successful 548 phone workflow.
 
-Earlier failed trials retain their outcomes and versions. HOST regression or cleanup does not convert them into business success. This publication claims no new CodeQL run, USB-disconnection trial, network capture, physical-screen concurrency trial or hardware benchmark. Target applications may independently use network permissions; the inference application has no INTERNET permission. Private device records and task contents are not published.
+## Historical evidence and remaining limits
+
+The complete 547 HOST matrix covered Flight/Calendar (586 Java cases / 4,371 checks and 560 Python cases), never-launched display cleanup (119 / 984), the controller handoff (66 / 218), Mini consumers, SingleAX, and other original suites. These retain their original version and provenance; synthetic transport, Binder substitutes and historical identities are labelled.
+
+Earlier 537 and 540 Qwen Note workflows passed. Their flight and product failures remain failures. An initial 543 flight attempt stopped before model or target launch after the outer display census raced with inner-display creation. Recovery used targeted operator intervention followed by the original independent absence checker; the original business failure was unchanged. That recovery is not phone coverage of the later production cleanup branch or proof of unattended recovery.
+
+The saved 543 user-10 launcher census had 61 packages / 62 components: 53 target apps and eight helpers. Targets comprise 47 ordinary survey cases, three specialists, and Camera/Lark/WeChat. Catalogue presence does not prove execution, login or business success.
+
+The ordinary GUI, model worker and broker run on the phone. Hepta has no INTERNET permission; target apps may need their own network. HOST orchestration was used for acceptance, so unplugging and reboot claims remain separate. Ambiguous or high-impact proposals keep phone-side confirmation or refusal. Specialist results prove bounded goals, not arbitrary app automation.
+
+The source manifest, class inventory, external-input lock and public build result agree on 548. Private journals, account data, task/nonces, device identifiers, screenshots, signing material and model weights are excluded. The optional helper still needs its declared baseline DEX. This source delivery does not claim all-app PASS, unrestricted autonomy, or a completed phone production qualification.

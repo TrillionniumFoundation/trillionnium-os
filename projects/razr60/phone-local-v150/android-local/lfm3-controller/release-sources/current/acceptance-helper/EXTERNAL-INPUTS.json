@@ -1,0 +1,77 @@
+{
+  "baseline_dex": {
+    "bytes": 109736,
+    "sha256": "310da171a5904e82aa8647f28936e38bef647f70edb647b70060073bc72dc576"
+  },
+  "complete_java_installation_required": true,
+  "expected_output": {
+    "bytes": 111940,
+    "sha256": "c418464c4b9ed7ac55c9d444ca6428c0e7a3cc22bb05a238d6ea447cc377a489"
+  },
+  "libraries": {
+    "android.jar": {
+      "bytes": 27768026,
+      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+    },
+    "baksmali-2.5.2.jar": {
+      "bytes": 123309,
+      "sha256": "1ed236266d7dc4907aade0b19a34f77efac25342b63c8ace52e579039941b389"
+    },
+    "dexlib2-2.5.2.jar": {
+      "bytes": 1103473,
+      "sha256": "5a5c8982d8bd7d6e3bb1a0713049e3c78b719ec32b20f6b619885cec30a0dd61"
+    },
+    "error_prone_annotations-2.2.0.jar": {
+      "bytes": 13694,
+      "sha256": "6ebd22ca1b9d8ec06d41de8d64e0596981d9607b42035f9ed374f9de271a481a"
+    },
+    "failureaccess-1.0.1.jar": {
+      "bytes": 4617,
+      "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26"
+    },
+    "guava-27.1-android.jar": {
+      "bytes": 2603938,
+      "sha256": "686404f2d1d4d221911f96bd627ff60dac2226a5dfa6fb8ba517073eb97ec0ef"
+    },
+    "j2objc-annotations-1.1.jar": {
+      "bytes": 8782,
+      "sha256": "2994a7eb78f2710bd3d3bfb639b2c94e219cedac0d4d084d516e78c16dddecf6"
+    },
+    "jcommander-1.64.jar": {
+      "bytes": 65585,
+      "sha256": "156be736199c990321d9ff77090b199629cfc9865e2d6c13f7cd291bb1641817"
+    },
+    "json-20240303.jar": {
+      "bytes": 78332,
+      "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+    },
+    "jsr305-3.0.2.jar": {
+      "bytes": 19936,
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    },
+    "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar": {
+      "bytes": 2199,
+      "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+    },
+    "util-2.5.2.jar": {
+      "bytes": 27118,
+      "sha256": "4f580a9cff3ebb83cb3fd20bec88e37e4f183796ca652732992611620282daea"
+    }
+  },
+  "original_java_reconstructed": false,
+  "schema": "hepta.public-helper.explicit-inputs.v1",
+  "tools": {
+    "d8": {
+      "bytes": 17650417,
+      "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+    },
+    "java": {
+      "bytes": 16320,
+      "sha256": "a2195ae9f8a91b82f53df7e1d1b9a650937ebbabbf67d0240c6378b4fbd9990b"
+    },
+    "javac": {
+      "bytes": 16368,
+      "sha256": "1f0ccaede1af2ff0d3cbc6eda708080fa073237bb53a7b2340bbccc378db523f"
+    }
+  }
+}

@@ -25,6 +25,7 @@ import org.trillionnium.hepta.background.GeneralAppCompletedRecovery;
 import org.trillionnium.hepta.background.GeneralAppNeverEffectiveOrigin;
 import org.trillionnium.hepta.background.GeneralAppNeverEffectiveRecovery;
 import org.trillionnium.hepta.background.GeneralAppRetainedAbsence;
+import org.trillionnium.hepta.background.GeneralAppUnlaunchedDisplayCleanup;
 import org.trillionnium.hepta.background.GeneralAppPartialPrepareCleanup;
 import org.trillionnium.hepta.background.PublicProfileAbsenceRecovery;
 import org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;
@@ -180,11 +181,12 @@ final class GeneralAppRecoveryClient {
             timeout(socket,deadline);DataInputStream input=new DataInputStream(socket.getInputStream());int size=input.readInt();
             if(size<=0||size>BrokerProtocol.MAX_RESPONSE)throw new IOException("只读清理回复长度无效");
             byte[] reply=new byte[size];input.readFully(reply);timeout(socket,deadline);response=GeneralAppContract.object(reply);
-            // A cleanup receipt is observation only. The separate checker below
+            // A cleanup receipt is not journal-retirement proof. The separate checker below
             // reparses full live/history/process evidence before any retirement.
             String schema=GeneralAppContract.string(response,"schema");
             if(!(schema.matches("hepta\\.retained-profile-cleanup-attempt\\.v[1-4]")||GeneralAppRetainedAbsence.ATTEMPT_SCHEMA.equals(schema)
-                    ||GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema))
+                    ||GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema)
+                    ||GeneralAppUnlaunchedDisplayCleanup.ATTEMPT_SCHEMA.equals(schema))
                     ||!PublicProfileBusinessAbsenceRecovery.same(response.getJSONObject("request"),new JSONObject(request.evidence()))
                     ||!Boolean.TRUE.equals(response.get("claimed"))||!Boolean.TRUE.equals(response.get("entered"))||!Boolean.TRUE.equals(response.get("finished"))
                     ||!Boolean.FALSE.equals(response.get("business_admission_restored"))||!Boolean.FALSE.equals(response.get("business_deadline_extended"))
@@ -193,6 +195,8 @@ final class GeneralAppRecoveryClient {
                 throw new IOException("只读清理回复身份或终态无效");
             if(GeneralAppRetainedAbsence.ATTEMPT_SCHEMA.equals(schema))
                 GeneralAppRetainedAbsence.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
+            if(GeneralAppUnlaunchedDisplayCleanup.ATTEMPT_SCHEMA.equals(schema))
+                GeneralAppUnlaunchedDisplayCleanup.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
             if(GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema))
                 GeneralAppPartialPrepareCleanup.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
         }catch(Exception error){failure=HeptaAccessibilityService.message(error);}

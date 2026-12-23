@@ -10,6 +10,7 @@ import java.util.function.LongSupplier;
 final class RetainedProfileCleanupAttempt {
     interface Work {ProfileOwnedTask.RetainedCleanupProof run(long deadline)throws Exception;}
     interface GeneralWork {GeneralAppRetainedAbsence.Proof run(BrokerProtocol.RetainedCleanupRequest request)throws Exception;}
+    interface UnlaunchedWork {GeneralAppUnlaunchedDisplayCleanup.Proof run(BrokerProtocol.RetainedCleanupRequest request)throws Exception;}
     interface PartialPrepareWork {ProfileOwnedTask.PartialPrepareProof run(BrokerProtocol.RetainedCleanupRequest request)throws Exception;}
     private ProfileOwnedTask.PartialPrepareProof partialPrepareProof;
     private boolean partialPrepareAttempt;
@@ -18,7 +19,9 @@ final class RetainedProfileCleanupAttempt {
     private BrokerProtocol.RetainedCleanupRequest request;
     private ProfileOwnedTask.RetainedCleanupProof proof;
     private GeneralAppRetainedAbsence.Proof generalProof;
-    private boolean generalAttempt;
+    private boolean generalAttempt,unlaunchedAttempt;
+    private GeneralAppUnlaunchedDisplayCleanup unlaunchedOwner;
+    private GeneralAppUnlaunchedDisplayCleanup.Proof unlaunchedProof;
     private boolean entered,finished;
     private String failure;
     private long finishedAt;
@@ -33,7 +36,7 @@ final class RetainedProfileCleanupAttempt {
     }
     synchronized boolean claimed(){return request!=null;}
     synchronized void requireFailedRequest(String id)throws BrokerProtocol.Refusal{
-        if(generalAttempt||partialPrepareAttempt||request==null||!request.requestId.equals(id)||!entered||!finished||proof!=null||failure==null)
+        if(generalAttempt||partialPrepareAttempt||unlaunchedAttempt||request==null||!request.requestId.equals(id)||!entered||!finished||proof!=null||failure==null)
             throw new BrokerProtocol.Refusal("RETAINED_EMPTY_PRIOR_FAILURE_REQUIRED");
     }
     void run(Work work)throws Exception{
@@ -71,6 +74,48 @@ final class RetainedProfileCleanupAttempt {
         finally{synchronized(this){if(!finished){finishedAt=clock.getAsLong();finished=true;}}}
     }
     synchronized GeneralAppRetainedAbsence.Proof completedGeneralProof(){return finished?generalProof:null;}
+
+    void runUnlaunched(GeneralAppUnlaunchedDisplayCleanup owner,UnlaunchedWork work)throws Exception{
+        final BrokerProtocol.RetainedCleanupRequest exact;
+        synchronized(this){
+            if(request==null||entered||work==null||owner==null)
+                throw new BrokerProtocol.Refusal("RETAINED_CLEANUP_ALREADY_ENTERED");
+            entered=true;unlaunchedAttempt=true;unlaunchedOwner=owner;exact=request;
+        }
+        try{
+            if(clock.getAsLong()>=exact.deadline)throw new BrokerProtocol.Refusal("RETAINED_CLEANUP_DEADLINE");
+            GeneralAppUnlaunchedDisplayCleanup.Proof result=work.run(exact);
+            if(result==null)throw new BrokerProtocol.Refusal("UNLAUNCHED_CLEANUP_PROOF_MISSING");
+            result.requireRequest(exact);
+            synchronized(this){
+                long completedAt=clock.getAsLong();
+                if(completedAt>=exact.deadline)throw new BrokerProtocol.Refusal("UNLAUNCHED_CLEANUP_PROOF_LATE");
+                unlaunchedProof=result;finishedAt=completedAt;finished=true;
+            }
+        }catch(Exception error){
+            synchronized(this){failure=error.getMessage()==null?error.getClass().getSimpleName():error.getMessage();}
+            throw error;
+        }finally{synchronized(this){if(!finished){finishedAt=clock.getAsLong();finished=true;}}}
+    }
+    synchronized GeneralAppUnlaunchedDisplayCleanup.Proof completedUnlaunchedProof(){
+        return finished?unlaunchedProof:null;
+    }
+    private Map<String,Object> unlaunchedEvidence(){
+        Map<String,Object> value=new LinkedHashMap<String,Object>();
+        value.put("schema",GeneralAppUnlaunchedDisplayCleanup.ATTEMPT_SCHEMA);
+        value.put("request",request==null?null:request.evidence());value.put("claimed",request!=null);
+        value.put("entered",entered);value.put("finished",finished);value.put("finished_elapsed_ms",finishedAt);
+        value.put("current_absence_verified",finished&&unlaunchedProof!=null);
+        value.put("failure",failure==null?org.json.JSONObject.NULL:failure);
+        try{value.put("interval",unlaunchedProof==null?org.json.JSONObject.NULL:unlaunchedProof.evidence());}
+        catch(Exception impossible){throw new IllegalStateException("UNLAUNCHED_CLEANUP_PROOF_SERIALIZATION",impossible);}
+        value.put("business_admission_restored",false);value.put("business_deadline_extended",false);
+        value.put("old_failure_rewritten",false);value.put("request_replayed",false);
+        // Read the consumed API-entry state even when no Proof was returned.
+        value.put("retirement_effects_attempted",unlaunchedOwner.releaseAttempted());
+        value.put("display_release_returned",unlaunchedOwner.releaseReturned());
+        return Collections.unmodifiableMap(value);
+    }
 
     void runPartialPrepare(PartialPrepareWork work)throws Exception{
         final BrokerProtocol.RetainedCleanupRequest exact;
@@ -114,6 +159,7 @@ final class RetainedProfileCleanupAttempt {
     }
 
     synchronized Map<String,Object> evidence(){
+        if(unlaunchedAttempt)return unlaunchedEvidence();
         if(partialPrepareAttempt)return partialPrepareEvidence();
         if(generalAttempt){
             Map<String,Object> value=new LinkedHashMap<String,Object>();

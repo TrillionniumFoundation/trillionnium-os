@@ -1,0 +1,23 @@
+{
+  "actual_complete_jar": {
+    "bytes": 6938354,
+    "sha256": "f397eb2db027cef1133d1cec96bf4e00d74949506cf51d4fcbba19576670a363"
+  },
+  "business_success_claimed": false,
+  "current_groups": [
+    "flight-loading",
+    "product-stable-home-carousel"
+  ],
+  "inherited_full_matrix": {
+    "counted_as_new": false,
+    "result_groups": 37,
+    "version_code": 547
+  },
+  "java_cases": 321,
+  "java_checks": 1952,
+  "model_executions": 0,
+  "phone_operations": 0,
+  "python_cases": 145,
+  "schema": "hepta.public-host-validation.v1",
+  "version_code": 548
+}

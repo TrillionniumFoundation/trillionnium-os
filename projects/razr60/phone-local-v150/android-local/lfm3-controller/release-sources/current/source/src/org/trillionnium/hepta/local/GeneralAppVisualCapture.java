@@ -106,19 +106,18 @@ final class GeneralAppVisualCapture {
             audit.put("source_ax",new JSONObject().put("name",sourcePath.getName()).put("bytes",source.bytes.length)
                     .put("sha256",GeneralAppContract.sha(source.bytes)));
             grant.requireHomeDiagnosticWindow(view);run.registerVisualCapture(pending);registered=true;
-            run.service.getMainExecutor().execute(new Runnable(){public void run(){
-                try{
-                    grant.requireHomeDiagnosticWindow(view);originalGeometry.requireSame(Geometry.read(run));
-                }catch(Exception failure){callbackSafetyFailure.set(failure);pending.submissionFailure(failure);return;}
-                if(!pending.begin(SystemClock.elapsedRealtime()))return;
-                try{
-                    run.service.takeScreenshot(originalGeometry.display,run.service.getMainExecutor(),new AccessibilityService.TakeScreenshotCallback(){
+            AccessibilityScreenshotCapture.request(run.service,originalGeometry.display,pending.deadline,
+                    pending::waiting,()->{
+                        try{grant.requireHomeDiagnosticWindow(view);originalGeometry.requireSame(Geometry.read(run));return true;}
+                        catch(Exception failure){callbackSafetyFailure.set(failure);throw failure;}
+                    },pending::begin,new AccessibilityService.TakeScreenshotCallback(){
                         public void onSuccess(AccessibilityService.ScreenshotResult result){pending.success(result,SystemClock.elapsedRealtime());}
                         public void onFailure(int code){pending.failure(new HomeDiagnosticUnavailable("SCREENSHOT_UNAVAILABLE",
                                 new IllegalStateException("PRODUCT_HOME_DIAGNOSTIC_SCREENSHOT_"+code)));}
+                    },failure->{
+                        if(callbackSafetyFailure.get()!=null)pending.submissionFailure(callbackSafetyFailure.get());
+                        else pending.submissionFailure(new HomeDiagnosticUnavailable("SCREENSHOT_UNAVAILABLE",failure));
                     });
-                }catch(Exception failure){pending.submissionFailure(new HomeDiagnosticUnavailable("SCREENSHOT_UNAVAILABLE",failure));}
-            }});
             while(!pending.done.await(100,TimeUnit.MILLISECONDS)){
                 grant.requireCurrent();
                 if(SystemClock.elapsedRealtime()>=pending.deadline)
@@ -280,24 +279,20 @@ final class GeneralAppVisualCapture {
         run.registerVisualCapture(pending);
         Bitmap bitmap=null;
         try{
-            run.service.getMainExecutor().execute(new Runnable(){public void run(){
-                try{
-                    // These are live read checks; neither the image nor a copied
-                    // JSON record may supply the original task/window authority.
-                    run.requireCurrent();run.resource.requireReadActive();
-                    if(calendarRead==null)view.requireVisualWindow();else view.requireCalendarWindow(calendarRead);
-                    geometry.requireSame(Geometry.read(run));
-                    if(!pending.begin(SystemClock.elapsedRealtime()))return;
-                    run.service.takeScreenshot(geometry.display,run.service.getMainExecutor(),new AccessibilityService.TakeScreenshotCallback(){
+            AccessibilityScreenshotCapture.request(run.service,geometry.display,pending.deadline,
+                    pending::waiting,()->{
+                        // Repeat the original live checks after any service-wide cooldown.
+                        run.requireCurrent();run.resource.requireReadActive();
+                        if(calendarRead==null)view.requireVisualWindow();else view.requireCalendarWindow(calendarRead);
+                        geometry.requireSame(Geometry.read(run));return true;
+                    },pending::begin,new AccessibilityService.TakeScreenshotCallback(){
                         public void onSuccess(AccessibilityService.ScreenshotResult result){
                             pending.success(result,SystemClock.elapsedRealtime());
                         }
                         public void onFailure(int code){
                             pending.failure(new IllegalStateException("GENERAL_APP_SCREENSHOT_FAILED_"+code));
                         }
-                    });
-                }catch(Exception failure){pending.submissionFailure(failure);}
-            }});
+                    },pending::submissionFailure);
             while(!pending.done.await(100,TimeUnit.MILLISECONDS)){
                 run.requireCurrent();run.resource.requireReadActive();
                 if(SystemClock.elapsedRealtime()>=pending.deadline)
@@ -408,18 +403,15 @@ final class GeneralAppVisualCapture {
         final Pending pending=new Pending(prepared.inputDeadline);run.registerVisualCapture(pending);
         Bitmap bitmap=null;
         try {
-            run.service.getMainExecutor().execute(()->{
-                try {
-                    prepared.requireCaptureReady();
-                    if(calendarRead==null)fresh.requireVisualWindow();else fresh.requireCalendarWindow(calendarRead);
-                    geometry.requireSame(Geometry.read(run));
-                    if(!pending.begin(SystemClock.elapsedRealtime()))return;
-                    run.service.takeScreenshot(geometry.display,run.service.getMainExecutor(),new AccessibilityService.TakeScreenshotCallback(){
+            AccessibilityScreenshotCapture.request(run.service,geometry.display,pending.deadline,
+                    pending::waiting,()->{
+                        prepared.requireCaptureReady();
+                        if(calendarRead==null)fresh.requireVisualWindow();else fresh.requireCalendarWindow(calendarRead);
+                        geometry.requireSame(Geometry.read(run));return true;
+                    },pending::begin,new AccessibilityService.TakeScreenshotCallback(){
                         public void onSuccess(AccessibilityService.ScreenshotResult result){pending.success(result,SystemClock.elapsedRealtime());}
                         public void onFailure(int code){pending.failure(new IllegalStateException("GENERAL_VISUAL_FRESH_SCREENSHOT_FAILED_"+code));}
-                    });
-                } catch(Exception error){pending.submissionFailure(error);}
-            });
+                    },pending::submissionFailure);
             while(!pending.done.await(20,TimeUnit.MILLISECONDS))prepared.requireReady();
             prepared.requireReady();AccessibilityService.ScreenshotResult result=pending.take(SystemClock.elapsedRealtime());
             HardwareBuffer buffer=result.getHardwareBuffer();long platformTimestamp;
@@ -560,6 +552,7 @@ final class GeneralAppVisualCapture {
         private int releasing;private T value;private Exception failure;
         long requested,callback;
         Handoff(long deadline,Release<T> release){if(deadline<=0||release==null)throw new IllegalArgumentException("capture handoff required");this.deadline=deadline;this.release=release;}
+        synchronized boolean waiting(){return !retired&&!issued&&!completed;}
         synchronized boolean begin(long now){
             if(retired||issued||completed)return false;
             if(now<=0||now>=deadline){failure=new IllegalStateException("GENERAL_APP_SCREENSHOT_START_DEADLINE");completed=true;done.countDown();return false;}
@@ -631,4 +624,93 @@ final class GeneralAppVisualCapture {
         void requireSame(Geometry other){if(other==null||display!=other.display||width!=other.width||height!=other.height||rotation!=other.rotation)
             throw new IllegalStateException("GENERAL_APP_SCREENSHOT_DISPLAY_OR_ROTATION_CHANGED");}
     }
+
+    /** Separate local SKU reader. It creates no CurrentFrame and cannot enter
+     * model input or coordinate dispatch. The caller retains its live General
+     * Run and the same original read/action deadline across every callback. */
+    static final class ShoppingImage {
+        final int width,height;final long requested,callback,persisted;final JSONObject evidence;
+        private final int[] argb;private final File file;private final String sha;
+        private final GeneralAppShoppingSkuRead reader;
+        private ShoppingImage(GeneralAppShoppingSkuRead reader,Geometry g,File path,String sha,String pixelsSha,
+                int[] argb,Pending pending,long persisted,long platformTimestamp)throws Exception{
+            this.reader=reader;width=g.width;height=g.height;file=path;this.sha=sha;this.argb=argb.clone();
+            requested=pending.requested;callback=pending.callback;this.persisted=persisted;
+            GeneralAppObservation view=reader.view;
+            evidence=new JSONObject().put("schema","hepta.general-shopping-owned-png.v1")
+                    .put("task_id",reader.task).put("generation",reader.generation).put("owner_sha256",reader.owner)
+                    .put("target_sha256",reader.target).put("authorization_sha256",reader.authorization)
+                    .put("observation_id",view.id).put("display_id",g.display).put("window_id",view.graph.window.id)
+                    .put("task_id_android",view.graph.window.task).put("width",width).put("height",height).put("rotation",g.rotation)
+                    .put("graph_sha256",view.graph.sha256).put("window_set_sha256",view.graph.window.set.sha256)
+                    .put("purpose",reader.purpose).put("image_path",path.getPath()).put("image_bytes",path.length())
+                    .put("image_sha256",sha).put("pixels_sha256",pixelsSha)
+                    .put("capture_requested_elapsed_ms",requested).put("callback_elapsed_ms",callback).put("persisted_elapsed_ms",persisted)
+                    .put("system_screenshot_timestamp",platformTimestamp).put("system_timestamp_used_as_elapsed_freshness",false)
+                    .put("original_read_deadline_elapsed_ms",reader.captureDeadline)
+                    .put("capture_api","AccessibilityService.takeScreenshot(owned_display_id)").put("capture_callback_drained",pending.drained())
+                    .put("full_display_image",true).put("cropped",false).put("resized",false)
+                    .put("complete_graph_rechecked_after_png",true).put("window_owner_rechecked_after_png",true)
+                    .put("image_sent_to_model",false).put("current_frame_created",false).put("native_frame_or_receipt_claimed",false)
+                    .put("grants_input_authority",false).put("physical_input",false);
+        }
+        int[] copyArgb()throws Exception{requireStored();return argb.clone();}
+        void requireStored()throws Exception{
+            reader.requireCurrent();MobiMindPrivateFiles.Read actual=MobiMindPrivateFiles.read(file,VlmPins.IMAGE_BYTES_LIMIT,true);
+            if(!sha.equals(GeneralAppContract.sha(actual.bytes)))throw new IllegalStateException("GENERAL_SHOPPING_PNG_CHANGED");
+            actual.unchangedPath();
+        }
+    }
+    static ShoppingImage captureShoppingSku(final GeneralAppObservation view,final long deadline,
+            final GeneralAppShoppingSkuRead reader)throws Exception{
+        reader.requireOwnerThread();reader.requireRead(view,deadline);view.requireShoppingSkuCurrent(reader,deadline,true);
+        final GeneralAppSession.Run run=view.run;final Geometry geometry=Geometry.read(run);
+        final Pending pending=new Pending(Math.min(deadline,SystemClock.elapsedRealtime()+5000));
+        run.registerVisualCapture(pending);Bitmap bitmap=null,decoded=null;
+        try{
+            AccessibilityScreenshotCapture.request(run.service,geometry.display,pending.deadline,
+                    pending::waiting,()->{
+                        run.requireCurrent();run.resource.requireReadActive();view.requireShoppingSkuWindow(reader);
+                        geometry.requireSame(Geometry.read(run));return true;
+                    },pending::begin,new AccessibilityService.TakeScreenshotCallback(){
+                        public void onSuccess(AccessibilityService.ScreenshotResult result){pending.success(result,SystemClock.elapsedRealtime());}
+                        public void onFailure(int code){pending.failure(new IllegalStateException("GENERAL_SHOPPING_SCREENSHOT_FAILED_"+code));}
+                    },pending::submissionFailure);
+            while(!pending.done.await(20,TimeUnit.MILLISECONDS)){
+                reader.requireCurrent();if(SystemClock.elapsedRealtime()>=pending.deadline)
+                    throw new IllegalStateException("GENERAL_SHOPPING_SCREENSHOT_CALLBACK_DEADLINE");
+            }
+            reader.requireCurrent();AccessibilityService.ScreenshotResult result=pending.take(SystemClock.elapsedRealtime());
+            HardwareBuffer buffer=result.getHardwareBuffer();long timestamp;
+            try{timestamp=result.getTimestamp();bitmap=HeptaAccessibilityService.copyGeneralAppScreenshot(result);}
+            finally{boolean released=false;try{if(!buffer.isClosed())buffer.close();released=buffer.isClosed();}
+                finally{pending.transferComplete(released);}}
+            if(!pending.drained()||bitmap.getWidth()!=geometry.width||bitmap.getHeight()!=geometry.height)
+                throw new IllegalStateException("GENERAL_SHOPPING_SCREENSHOT_GEOMETRY_OR_DRAIN");
+            reader.requireCurrent();geometry.requireSame(Geometry.read(run));
+            BoundedPng bytes=new BoundedPng();if(!bitmap.compress(Bitmap.CompressFormat.PNG,100,bytes))
+                throw new IllegalStateException("GENERAL_SHOPPING_SCREENSHOT_ENCODING");
+            byte[] png=bytes.toByteArray();String sha=GeneralAppContract.sha(png);
+            File file=new File(run.resource.directory,"shopping-"+reader.purpose+"-"+view.id+".png");
+            MobiMindPrivateFiles.writeNew(file,png);
+            MobiMindPrivateFiles.Read actual=MobiMindPrivateFiles.read(file,VlmPins.IMAGE_BYTES_LIMIT,true);
+            if(actual.bytes.length!=png.length||!sha.equals(GeneralAppContract.sha(actual.bytes)))
+                throw new IllegalStateException("GENERAL_SHOPPING_PNG_PERSISTENCE");
+            actual.unchangedPath();long persisted=SystemClock.elapsedRealtime();
+            int[] size=UiVenusInputContract.png(actual.bytes);
+            if(size[0]!=geometry.width||size[1]!=geometry.height||(long)size[0]*size[1]>16777216L)
+                throw new IllegalStateException("GENERAL_SHOPPING_PNG_GEOMETRY");
+            android.graphics.BitmapFactory.Options options=new android.graphics.BitmapFactory.Options();
+            options.inScaled=false;options.inPremultiplied=false;options.inPreferredConfig=Bitmap.Config.ARGB_8888;
+            decoded=android.graphics.BitmapFactory.decodeByteArray(actual.bytes,0,actual.bytes.length,options);
+            if(decoded==null||decoded.getWidth()!=geometry.width||decoded.getHeight()!=geometry.height)
+                throw new IllegalStateException("GENERAL_SHOPPING_PNG_DECODE");
+            int[] argb=new int[Math.multiplyExact(geometry.width,geometry.height)];
+            decoded.getPixels(argb,0,geometry.width,0,0,geometry.width,geometry.height);
+            String pixels=GeneralAppVisualPixels.sha(geometry.width,geometry.height,argb,run::requireCurrent);
+            view.requireShoppingSkuCurrent(reader,deadline,true);geometry.requireSame(Geometry.read(run));actual.unchangedPath();
+            reader.requireOwnerThread();return new ShoppingImage(reader,geometry,file,sha,pixels,argb,pending,persisted,timestamp);
+        }finally{pending.retire();if(bitmap!=null)bitmap.recycle();if(decoded!=null)decoded.recycle();}
+    }
+
 }

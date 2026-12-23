@@ -43,32 +43,32 @@ final class PublicOwnGroupPhysicalReader {
      * Strict recovery/diagnostic reads below retain their original semantics. */
     static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
-            PublicPermissionControllerUi.Bound controller,LongSupplier deadline)throws Exception{
+            PublicPermissionControllerUi.Observation controller,LongSupplier deadline)throws Exception{
         return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,controller,null,deadline);
     }
     static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
-            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,LongSupplier deadline)throws Exception{
+            PublicPermissionControllerUi.Observation controller,ProfileOwnedTask owned,LongSupplier deadline)throws Exception{
         return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,
                 controller,owned,false,deadline);
     }
     static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
-            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
+            PublicPermissionControllerUi.Observation controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
             LongSupplier deadline)throws Exception{
         return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,
                 controller,owned,permissionExitRetryAllowed,false,deadline);
     }
     static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
-            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
+            PublicPermissionControllerUi.Observation controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
             boolean taskInfoRetryAllowed,LongSupplier deadline)throws Exception{
         return readInitialization(windowManager,displays,activityTasks,framework,scope,target,ownedDisplay,ownedName,
                 controller,owned,permissionExitRetryAllowed,taskInfoRetryAllowed,null,deadline);
     }
     static InitializationRead readInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
-            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
+            PublicPermissionControllerUi.Observation controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
             boolean taskInfoRetryAllowed,ProfileTaskPolicy.Activity activity,LongSupplier deadline)throws Exception{
         final long originalDeadline=deadline.getAsLong();
         final LongSupplier bounded=()->Math.min(originalDeadline,deadline.getAsLong());
@@ -84,7 +84,7 @@ final class PublicOwnGroupPhysicalReader {
     }
     private static InitializationRead readInitializationOnce(Object windowManager,DisplayManager displays,Object activityTasks,
             PublicOwnGroupFramework framework,PublicOwnGroupPolicy.Scope scope,ProfileInstallation target,int ownedDisplay,String ownedName,
-            PublicPermissionControllerUi.Bound controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
+            PublicPermissionControllerUi.Observation controller,ProfileOwnedTask owned,boolean permissionExitRetryAllowed,
             boolean taskInfoRetryAllowed,ProfileTaskPolicy.Activity activity,LongSupplier deadline)throws Exception{
         if(android.os.Build.VERSION.SDK_INT!=36||framework==null||scope==null||target==null
                 ||scope.targetUserId!=target.profile.userId||!scope.targetSha256.equals(target.sha256)||ownedDisplay<=1)
@@ -366,16 +366,16 @@ final class PublicOwnGroupPhysicalReader {
     /** A live broker-held owner token brackets the complete, unchanged raw
      * observations. No serialized task identifier alone enters this path. */
     static Map<Integer,String> readControllerInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
-            int targetUser,PublicPermissionControllerUi.Bound controller,LongSupplier deadline)throws Exception{
+            int targetUser,PublicPermissionControllerUi.Observation controller,LongSupplier deadline)throws Exception{
         return readControllerInitialization(windowManager,displays,activityTasks,targetUser,null,controller,deadline);
     }
     static Map<Integer,String> readControllerInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
-            ProfileInstallation target,PublicPermissionControllerUi.Bound controller,LongSupplier deadline)throws Exception{
+            ProfileInstallation target,PublicPermissionControllerUi.Observation controller,LongSupplier deadline)throws Exception{
         if(target==null||target.profile.userId!=10)throw new IOException("PUBLIC_AUDIT_TARGET_SCOPE_INVALID");
         return readControllerInitialization(windowManager,displays,activityTasks,target.profile.userId,target,controller,deadline);
     }
     private static Map<Integer,String> readControllerInitialization(Object windowManager,DisplayManager displays,Object activityTasks,
-            int targetUser,ProfileInstallation target,PublicPermissionControllerUi.Bound controller,LongSupplier deadline)throws Exception{
+            int targetUser,ProfileInstallation target,PublicPermissionControllerUi.Observation controller,LongSupplier deadline)throws Exception{
         if(android.os.Build.VERSION.SDK_INT!=36||targetUser!=10||controller==null)
             throw new IOException("CONTROLLER_UI_PHYSICAL_PLATFORM_UNSUPPORTED");
         controller.recheck(BackgroundTaskOrganizer.readOnlyControllerTask(activityTasks,displays,controller.task(),controller.display(),deadline),SystemClock.elapsedRealtime());

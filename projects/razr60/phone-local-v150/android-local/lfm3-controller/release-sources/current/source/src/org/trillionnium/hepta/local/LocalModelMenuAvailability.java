@@ -41,7 +41,10 @@ final class LocalModelMenuAvailability {
     static List<RequiredFile> requiredFiles(ModelProfile profile){
         if(profile==null)throw new IllegalArgumentException("model profile required");
         List<RequiredFile> result=new ArrayList<>();
-        if(profile.mobi047()){
+        if(profile.mini5Moe()){
+            for(Mini5MoePins.FilePin pin:Mini5MoePins.modelFiles())
+                result.add(new RequiredFile(Mini5MoePins.MODEL_DIRECTORY+"/"+pin.path,pin.bytes));
+        }else if(profile.mobi047()){
             for(Mobi047Pins.FilePin pin:Mobi047Pins.modelFiles())
                 result.add(new RequiredFile(Mobi047Pins.MODEL_DIRECTORY+"/"+pin.path,pin.bytes));
         }else if(profile.qwen4CompactV2()){

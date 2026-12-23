@@ -1,25 +1,35 @@
-# Hepta 537 source capsule
+# Hepta 548 source capsule
 
-This directory contains all 510 production Java sources and 126 supporting text files. The source manifest and 2,306-class inventory bind to the actual complete 537 build. The separate owner APK passed standard signing. **Version 537 phone business acceptance has not been run.**
+This directory contains the complete public application source for version 548, its fixed build inputs, and the separately scoped acceptance-helper source material.
 
-Start with [BUILD.md](BUILD.md), [STATUS.json](STATUS.json) and [VALIDATION.md](VALIDATION.md). Source verification, owner build, HOST qualification, signing, installation and device acceptance are separate results.
+The owner build has completed. On its complete application JAR, the two affected HOST groups passed 321 Java cases with 1,952 checks and 145 Python reader cases. The complete 37-group version-547 matrix remains historical evidence and is not counted as a new version-548 run. Version-548 signing completed using the existing certificate. Version-548 installation, phone workflows, model comparisons, and app-cohort acceptance remain pending.
 
-## Source change
+## Changes in this version
 
-The direct source parent and previous public projection are 536. Only the Android version manifest and the flight-owner parser change, with no additions or removals. The parser accepts an additional complete, bounded natural-language query form with an explicit no-order/no-payment tail. It preserves the original patterns and all input, submit, permission, identity, deadline and confirmation checks.
+- Flight result loading: after an accepted query, the same authorized route and date can wait and reobserve within the existing bounds while the complete flight list is loading. Calendar minimum prices never become flight results. Only explicitly hidden overlay nodes are ignored; visible or malformed overlay state still refuses.
+- Product home carousel: before an input claim, an unchanged complete home page may discard a stale child when the only changes are the already identified carousel leaves. The original one-time fresh observation, target and ancestor identity checks, deadline, and later dispatch checks remain.
 
-All 536 note, product and calendar fixes remain. The 535 typed Mini note proposal, LFM grammar, product HOME behavior and calendar panel/protocol support also remain. Relative to the historical installed 535 source, six files change and none are added or removed.
+## Build without an old release tree
 
-## Local use
+The public build uses this source directory plus one explicit offline tool, compiler-library, and runtime bundle. It does not read a parent APK, parent JAR, old qualification tree, phone record, or model weight.
 
-Open Hepta, select the installed local model and intended work-profile app, and enter the instruction in General mode. Automatic app selection requires an unambiguous supported app name in the instruction. Once the required on-device service permissions are available, the app runs its local worker and background broker on the phone. The HOST tools used to inspect these tests do not supply the inference response or individual tool decisions. A cable-disconnection test has not been performed.
+```sh
+python3 -I -B build/build_public.py \
+  --config /path/to/offline/build-config.json \
+  --runtime-root /path/to/offline/runtime \
+  --out /path/to/new-output
+```
 
-Actions classified as requiring confirmation still wait for the phone's confirmation UI. Typed note, product and flight workflows retain their existing narrow authorization checks; neither a read-only result nor cleanup establishes arbitrary instruction completion. Model settings are stored on the phone. A task does not download an external model or grant access to an unavailable profile.
+The inputs include the complete JDK, the five declared tool entries, eight compiler libraries, 92 runtime members containing 71 native libraries, and the exact HOST `lib64/libc++.so` beside `zipalign`. The latter is a build-host dependency and is not an Android application library.
 
-## Build and validation
+One independent run of this recipe has now passed using the single offline input bundle. Its original receipt is [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json).
 
-The explicit-input recipe uses five pinned tools, eight compiler dependencies and 81 authorized runtime files, including 60 native libraries. Runtime bytes and dependency DEX are unchanged. The public entry does not download, sign, install, access a device or run a model.
+The recipe verifies all 2,373 application class members, the application DEX, Android resources, every runtime member, and the exact public build identity. The public identity describes only distributed source and declared assets. The three private historical qualification assets are excluded, so the public APK is not represented as byte-identical to the private signed owner APK. Signing uses the operator's own certificate and is outside this unsigned recipe.
 
-The existing HOST regression matrix was rerun against the actual complete 537 JAR, including the changed flight parser and matching consumers. Production classes use that JAR without an overlay; auxiliary historical fixtures and comparison baselines keep their original identities. See VALIDATION.md for group counts and limits. A separate public 537 rebuild was not run; expected artifacts come from the owner build.
+## Phone-local use and boundaries
 
-The successful 533 Qwen note trial remains historical 533 evidence, not 537 acceptance. Private configuration, device identifiers, task contents, signing material, screenshots, runtime binaries and model weights are excluded. Earlier revisions remain in Git history.
+The ordinary application UI starts the on-phone model and privileged background broker itself. A computer or external inference service is not required for each model decision or tool action. Root access, connected accessibility, installed model files, and the target app in the work profile remain prerequisites. Work-profile login and app data are separate from the personal profile; background notes do not automatically appear in the personal-profile copy of the app.
+
+HOST-controlled acceptance is distinct from an unplugged-USB or reboot-resumption test. Those tests have not been established here. A finite workflow succeeding also does not establish every installed app or every model as production-ready.
+
+See `USER-GUIDE_ZH.md`, `MODELS.zh.md`, `DEPENDENCIES.zh.md`, and the version-labelled validation records for detailed usage and historical evidence. Historical results keep their original version labels.

@@ -61,16 +61,13 @@ final class GuiOwlOwnedControlFrame {
         final GeneralAppVisualCapture.Pending pending=new GeneralAppVisualCapture.Pending(captureDeadline);run.capture=pending;
         Bitmap bitmap=null;
         try{
-            run.service.getMainExecutor().execute(()->{
-                try{
-                    permit.requireLiveOwner();window.requireSame(observe(run));
-                    if(!pending.begin(SystemClock.elapsedRealtime()))return;
-                    run.service.takeScreenshot(run.controller.display,run.service.getMainExecutor(),new AccessibilityService.TakeScreenshotCallback(){
+            AccessibilityScreenshotCapture.request(run.service,run.controller.display,pending.deadline,
+                    pending::waiting,()->{
+                        permit.requireLiveOwner();window.requireSame(observe(run));return true;
+                    },pending::begin,new AccessibilityService.TakeScreenshotCallback(){
                         public void onSuccess(AccessibilityService.ScreenshotResult result){pending.success(result,SystemClock.elapsedRealtime());}
                         public void onFailure(int code){pending.failure(new IllegalStateException("MODEL_ONLY_SCREENSHOT_FAILED_"+code));}
-                    });
-                }catch(Exception refused){pending.submissionFailure(refused);}
-            });
+                    },pending::submissionFailure);
             while(!pending.done.await(100,TimeUnit.MILLISECONDS)){
                 permit.requireLiveOwner();GuiOwlModelOnlySession.need(SystemClock.elapsedRealtime()<pending.deadline,"original screenshot callback deadline");
             }

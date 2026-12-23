@@ -100,6 +100,7 @@ final class GeneralAppProductSearchTool {
         final ProductSearchWorkflow workflow;
         final File planFile,terminalFile;
         private boolean entered;private volatile boolean retired;
+        private JSONObject homeIdentityRefusal;
         private Grant(GeneralAppSession.Run run,OriginalProposal proposal,
                 GeneralAppObservation original)throws Exception {
             need(run!=null&&proposal!=null&&proposal.run==run&&original!=null
@@ -260,6 +261,7 @@ final class GeneralAppProductSearchTool {
             // Stop/failure must remain recordable after action authority retires.
             // This is the original private resource directory, not a new session.
             need(value!=null&&grant.workflow.id.equals(value.optString("workflow_id")),"TERMINAL_IDENTITY");
+            attachHomeIdentityRefusal(value,grant.homeIdentityRefusal);
             MobiMindPrivateFiles.writeNew(grant.terminalFile,value.toString().getBytes(StandardCharsets.UTF_8));
         }
         private RuntimeFrame frame(ProductSearchWorkflow.Frame source){
@@ -537,8 +539,8 @@ final class GeneralAppProductSearchTool {
             requireHomeChild(source,action,modelRun);child.grant.requireCurrent();
             source.requireProductSearchWorkflowSource();prepared.requireProductSearchWorkflowSource();
             need(source.run==prepared.run&&source.run.resource==prepared.run.resource
-                    &&child.grant.run.actions==0&&child.grant.run.consumedAttempts.isEmpty()
                     &&SystemClock.elapsedRealtime()<deadline,"FINAL_UNCLAIMED_NO_ACTION_OR_RENEWAL");
+            requireUnclaimedHomeInputPrefix(child,failure);
         }
     }
     /** Called after writeNew(attempt.result) returned, while DispatchClaim is null. */
@@ -547,10 +549,9 @@ final class GeneralAppProductSearchTool {
             GeneralAppObservation.StaleFrame failure)throws Exception{
         requireHomeChild(source,action,modelRun);Child child=(Child)action.toolChildOrigin;
         child.grant.requireCurrent();
-        need(child.grant.run.actions==0&&child.grant.run.consumedAttempts.isEmpty()
-                &&child.step.ordinal==1&&!child.step.initialBack()&&source!=prepared
-                &&source.run==prepared.run&&source.run.resource==prepared.run.resource,
+        need(source!=prepared&&source.run==prepared.run&&source.run.resource==prepared.run.resource,
                 "FINAL_UNCLAIMED_FIRST_HOME_ONLY");
+        requireUnclaimedHomeInputPrefix(child,failure);
         source.requireProductSearchWorkflowSource();prepared.requireProductSearchWorkflowSource();
         need(GeneralAppObservation.targetStateChangedStale(failure)
                 ||GeneralAppObservation.targetSubtreeIdentityChangedStale(failure),"FINAL_UNCLAIMED_TYPED_CAUSE");
@@ -558,6 +559,10 @@ final class GeneralAppProductSearchTool {
                 source.evidence,prepared.evidence,attempt,claimBytes,resultBytes,began,deadline,failure.getMessage());
         UnclaimedFinalRead result=new UnclaimedFinalRead(source,action,modelRun,prepared,began,deadline,failure,record);
         result.require(source,action,modelRun,began,deadline,failure);return result;
+    }
+    private static void requireUnclaimedHomeInputPrefix(Child child,GeneralAppObservation.StaleFrame failure)throws Exception{
+        String prior=child.step.requireUnclaimedHomeInputPrefix(child.grant.run.actions,child.grant.run.consumedAttempts);
+        need(prior==null||GeneralAppObservation.targetStateChangedStale(failure),"INITIAL_BACK_FINAL_TARGET_STATE_ONLY");
     }
     /** Pure verification of already-returned bytes, not an input capability. */
     static JSONObject unclaimedFinalReadRecord(JSONObject binding,JSONObject child,JSONObject source,JSONObject prepared,
@@ -653,6 +658,8 @@ final class GeneralAppProductSearchTool {
             for(Iterator<String> keys=x.keys();keys.hasNext();){String key=keys.next();if(!y.has(key)||!sameUnclaimedJson(x.get(key),y.get(key)))return false;}return true;}
         if(a instanceof JSONArray&&b instanceof JSONArray){JSONArray x=(JSONArray)a,y=(JSONArray)b;
             if(x.length()!=y.length())return false;for(int i=0;i<x.length();i++)if(!sameUnclaimedJson(x.get(i),y.get(i)))return false;return true;}
+        if(a instanceof Integer||a instanceof Long)
+            return (b instanceof Integer||b instanceof Long)&&((Number)a).longValue()==((Number)b).longValue();
         return a.equals(b);
     }
 
@@ -677,10 +684,12 @@ final class GeneralAppProductSearchTool {
         requireHomeChild(source,action,modelRun);Child child=(Child)action.toolChildOrigin;
         Grant grant=child.grant;
         boolean hintRebuilt=GeneralAppObservation.targetSubtreeIdentityChangedStale(failure);
-        need((GeneralAppObservation.targetStateChangedStale(failure)||hintRebuilt)&&grant.run.actions==0
-                &&grant.run.consumedAttempts.isEmpty()&&child.step.ordinal==1&&!child.step.initialBack()
+        need((GeneralAppObservation.targetStateChangedStale(failure)||hintRebuilt)
                 &&rejected!=null&&rejected!=source&&rejected.run==grant.run,
                 "EXACT_UNCLAIMED_HOME_REJECTION");
+        if(intent==null)need(grant.run.actions==0&&grant.run.consumedAttempts.isEmpty()
+                &&child.step.ordinal==1&&!child.step.initialBack(),"EXACT_UNCLAIMED_HOME_REJECTION");
+        else requireUnclaimedHomeInputPrefix(child,failure);
         grant.requireCurrent();source.requireProductSearchWorkflowSource();rejected.requireProductSearchWorkflowSource();
         need(source.graph.window.same(rejected.graph.window)
                 &&source.graph.window.set.sha256.equals(rejected.graph.window.set.sha256)
@@ -690,7 +699,8 @@ final class GeneralAppProductSearchTool {
         ProductSearchFields after=ProductSearchFields.inspect(rejected.graph.json(),rejected.graph.window.id,false);
         need(before.phase==ProductSearchWorkflow.Phase.HOME&&after.phase==before.phase
                 &&before.open.id.equals(child.step.node)&&before.open.path.equals(after.open.path)
-                &&before.open.id.equals(after.open.id)&&!before.sameHome(after),
+                &&before.open.id.equals(after.open.id)
+                &&(!before.sameHome(after)||(hintRebuilt&&intent==null)),
                 "TWO_COMPLETE_PINNED_HOME_GROUPS_REQUIRED");
         // The stale content is never dispatched. Original live identities of
         // the whole selected subtree and ordered ancestors must still exist.
@@ -700,17 +710,22 @@ final class GeneralAppProductSearchTool {
         for(GeneralAppObservation.Node n:rejected.graph.nodes.values())
             need(rejectedIdentities.put(n.path,n.handle)==null,"PRECLAIM_HOME_AMBIGUOUS_PATH");
         if(hintRebuilt){
-            if(intent==null)requireHomeHintPreclaimReobservation(source.graph.json(),rejected.graph.json(),
-                    source.graph.window.id,before.open.path,originalIdentities,rejectedIdentities);
-            else{
-                requireHomeHintRebuildRows(source.graph.json(),rejected.graph.json(),source.graph.window.id,before.open.path);
-                requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);
+            if(intent!=null)requireHomeHintRebuildRows(source.graph.json(),rejected.graph.json(),source.graph.window.id,before.open.path);
+            try{
+                if(intent==null)requireHomeHintPreclaimReobservation(source.graph.json(),rejected.graph.json(),
+                        source.graph.window.id,before.open.path,originalIdentities,rejectedIdentities);
+                else requireHomeHintRebuildIdentities(originalIdentities,rejectedIdentities,before.open.path);
+            }
+            catch(IllegalStateException refusal){
+                recordHomeIdentityRefusal(grant,child,source,rejected,originalIdentities,rejectedIdentities,
+                        before.open.path,began,deadline,refusal);
+                throw refusal;
             }
         }else requireHomeReobservationIdentities(originalIdentities,rejectedIdentities,before.open.path);
         long now=SystemClock.elapsedRealtime();
         ProductSearchWorkflow.UnclaimedHomePreparationChanged witness=intent!=null
-                ?child.step.changedFinalReadBeforeClaim(rejected.id,rejected.graph.sha256,rejected.graph.window.set.sha256,
-                    rejected.started,rejected.completed,began,deadline,now,grant.run.actions,grant.run.consumedAttempts.size(),
+                ?child.step.changedFinalReadAfterInputPrefix(rejected.id,rejected.graph.sha256,rejected.graph.window.set.sha256,
+                    rejected.started,rejected.completed,began,deadline,now,grant.run.actions,grant.run.consumedAttempts,
                     hintRebuilt?"target_hint_subtree_rebuilt":"target_subtree_state_changed",new JSONObject(intent.record))
                 :hintRebuilt?child.step.changedHintSubtreeBeforeClaim(rejected.id,rejected.graph.sha256,
                     rejected.graph.window.set.sha256,rejected.started,rejected.completed,began,deadline,now,
@@ -723,6 +738,129 @@ final class GeneralAppProductSearchTool {
         if(intent!=null)intent.used=true;
         return witness;
     }
+
+    /** Keep two copies in the existing General terminal comfortably below
+     * its unchanged 262144-byte reader cap. No input outcome is changed. */
+    static void attachHomeIdentityRefusal(JSONObject terminal,JSONObject diagnostic)throws Exception{
+        if(diagnostic==null)return;
+        int originalBytes=terminal.toString().getBytes(StandardCharsets.UTF_8).length;
+        int diagnosticBytes=diagnostic.toString().getBytes(StandardCharsets.UTF_8).length;
+        JSONObject selected=diagnostic;
+        if(diagnosticBytes>49152||originalBytes+diagnosticBytes+32>65536)
+            selected=new JSONObject().put("schema","hepta.product-home-live-identity-refusal.v1")
+                    .put("refusal_code","PRODUCT_SEARCH_TOOL_HINT_REBUILD_NON_HINT_IDENTITY_CHANGED")
+                    .put("complete",false).put("diagnostic_error_class","RecordBudgetExceeded")
+                    .put("grants_action_authority",false).put("input_or_model_replayed",false)
+                    .put("original_deadlines_extended",false).put("business_success_claimed",false)
+                    .put("node_identity_material_exported",false);
+        if(originalBytes+selected.toString().getBytes(StandardCharsets.UTF_8).length+32<=65536)
+            terminal.put("home_identity_refusal",selected);
+    }
+
+    /** Invoked only after the unchanged identity guard has already rejected.
+     * Reads retained in-memory objects only; no refresh, capture, input, claim,
+     * reobservation witness or deadline extension can be obtained here. */
+    private static void recordHomeIdentityRefusal(Grant grant,Child child,
+            GeneralAppObservation source,GeneralAppObservation rejected,
+            Map<String,Object> original,Map<String,Object> current,String targetPath,
+            long began,long deadline,IllegalStateException refusal){
+        if(!"PRODUCT_SEARCH_TOOL_HINT_REBUILD_NON_HINT_IDENTITY_CHANGED".equals(refusal.getMessage()))return;
+        try{
+            JSONObject value=homeIdentityRefusalDiagnostic(original,current,source.graph.json(),rejected.graph.json(),
+                    targetPath,source.graph.closed,rejected.graph.closed,
+                    source.graph.window.root!=null,rejected.graph.window.root!=null,
+                    source.graph.window.info!=null,rejected.graph.window.info!=null,
+                    began,deadline,SystemClock.elapsedRealtime());
+            value.put("binding",grant.binding.evidence()).put("child",child.step.evidence())
+                    .put("source_observation_id",source.id).put("current_observation_id",rejected.id)
+                    .put("source_graph_sha256",source.graph.sha256).put("current_graph_sha256",rejected.graph.sha256)
+                    .put("window_set_sha256",source.graph.window.set.sha256)
+                    .put("window_id",source.graph.window.id).put("task_id_android",source.graph.window.task)
+                    .put("source_started_elapsed_ms",source.started).put("source_finished_elapsed_ms",source.completed)
+                    .put("current_started_elapsed_ms",rejected.started).put("current_finished_elapsed_ms",rejected.completed)
+                    .put("action_claims_observed",grant.run.actions)
+                    .put("consumed_attempts_observed",grant.run.consumedAttempts.size());
+            need(value.toString().getBytes(StandardCharsets.UTF_8).length<=49152,"IDENTITY_REFUSAL_DIAGNOSTIC_BOUND");
+            grant.homeIdentityRefusal=value;
+        }catch(Exception diagnosticFailure){
+            // Recording availability cannot replace the original rejection.
+            try{grant.homeIdentityRefusal=new JSONObject()
+                    .put("schema","hepta.product-home-live-identity-refusal.v1")
+                    .put("refusal_code","PRODUCT_SEARCH_TOOL_HINT_REBUILD_NON_HINT_IDENTITY_CHANGED")
+                    .put("complete",false).put("diagnostic_error_class",diagnosticFailure.getClass().getSimpleName())
+                    .put("grants_action_authority",false).put("input_or_model_replayed",false)
+                    .put("original_deadlines_extended",false).put("business_success_claimed",false)
+                    .put("node_identity_material_exported",false);
+            }catch(Exception ignored){/* the original refusal still propagates unchanged */}
+        }
+    }
+
+    /** Pure serializer for complete failed comparisons. Handles never leave
+     * this method: only equals() results, graph custody flags and UI roles do.
+     * HOST carriers can exercise serialization, not Android handle authority. */
+    static JSONObject homeIdentityRefusalDiagnostic(Map<String,Object> original,Map<String,Object> current,
+            JSONArray sourceRows,JSONArray currentRows,String targetPath,
+            boolean sourceClosed,boolean currentClosed,boolean sourceRootHeld,boolean currentRootHeld,
+            boolean sourceWindowHeld,boolean currentWindowHeld,long began,long deadline,long observed)throws Exception{
+        need(original!=null&&current!=null&&targetPath!=null&&!original.isEmpty()&&original.size()<=512
+                &&original.keySet().equals(current.keySet())&&original.containsKey(targetPath)
+                &&began>=0&&deadline>began&&observed>=began,"IDENTITY_REFUSAL_DIAGNOSTIC_INPUT");
+        Map<String,JSONObject> old=homeRowsByPath(sourceRows),now=homeRowsByPath(currentRows);
+        need(old.keySet().equals(original.keySet())&&now.keySet().equals(current.keySet()),
+                "IDENTITY_REFUSAL_DIAGNOSTIC_PATHS");
+        JSONArray changed=new JSONArray();int nonHint=0;
+        for(String path:original.keySet()){
+            Object a=original.get(path),b=current.get(path);
+            need(path!=null&&path.length()<=4096&&path.matches("0(?:/(?:0|[1-9][0-9]{0,2}))*")
+                    &&a!=null&&b!=null,"IDENTITY_REFUSAL_DIAGNOSTIC_ROW");
+            if(!a.equals(b)){
+                String relation=homeIdentityPathRole(path,targetPath);
+                if(!relation.equals("hint")&&!relation.equals("term"))nonHint++;
+                changed.put(new JSONObject().put("path",path).put("relation_to_target",relation)
+                        .put("source_role",homeIdentityNodeRole(old.get(path)))
+                        .put("current_role",homeIdentityNodeRole(now.get(path))));
+            }
+        }
+        need(nonHint>0,"IDENTITY_REFUSAL_DIAGNOSTIC_NON_HINT_REQUIRED");
+        JSONObject value=new JSONObject().put("schema","hepta.product-home-live-identity-refusal.v1")
+                .put("refusal_code","PRODUCT_SEARCH_TOOL_HINT_REBUILD_NON_HINT_IDENTITY_CHANGED")
+                .put("complete",true).put("comparison","AccessibilityNodeInfo.equals")
+                .put("target_path",targetPath).put("compared_node_count",original.size())
+                .put("changed_count",changed.length()).put("changed_non_hint_count",nonHint).put("changed_paths",changed)
+                .put("source_graph_closed",sourceClosed).put("current_graph_closed",currentClosed)
+                .put("source_root_held",sourceRootHeld).put("current_root_held",currentRootHeld)
+                .put("source_window_info_held",sourceWindowHeld).put("current_window_info_held",currentWindowHeld)
+                .put("individual_handle_recycle_state_known",false)
+                .put("original_preparation_started_elapsed_ms",began)
+                .put("original_preparation_deadline_elapsed_ms",deadline)
+                .put("diagnostic_observed_elapsed_ms",observed)
+                .put("preparation_deadline_expired_at_diagnostic",observed>=deadline)
+                .put("serialized_node_values_prove_live_identity",false).put("node_identity_material_exported",false)
+                .put("grants_action_authority",false).put("input_or_model_replayed",false)
+                .put("original_deadlines_extended",false).put("business_success_claimed",false);
+        need(value.toString().getBytes(StandardCharsets.UTF_8).length<=49152,"IDENTITY_REFUSAL_DIAGNOSTIC_BOUND");
+        return value;
+    }
+    private static String homeIdentityPathRole(String path,String target){
+        if(path.equals(target))return "target";
+        if(path.equals(target+"/0"))return "hint";
+        if(path.equals(target+"/0/0"))return "term";
+        if(target.startsWith(path+"/"))return "ancestor";
+        if(path.startsWith(target+"/"))return "descendant";
+        return "outside_target";
+    }
+    private static JSONObject homeIdentityNodeRole(JSONObject row)throws Exception{
+        JSONObject role=new JSONObject();
+        for(String key:new String[]{"resource","class"}){
+            String value=row.getString(key);need(value.length()<=(key.equals("resource")?512:256),
+                    "IDENTITY_REFUSAL_DIAGNOSTIC_ROLE_BOUND");role.put(key,value);
+        }
+        for(String key:new String[]{"visible","enabled","clickable","editable","password","scrollable","collection"}){
+            Object value=row.get(key);need(value instanceof Boolean,"IDENTITY_REFUSAL_DIAGNOSTIC_ROLE_TYPE");role.put(key,value);
+        }
+        int children=row.getInt("children");need(children>=0&&children<=512,"IDENTITY_REFUSAL_DIAGNOSTIC_CHILD_BOUND");
+        return role.put("children",children);
+    }
     static void requireHomeReobservationIdentities(Map<String,Object> original,Map<String,Object> current,String targetPath){
         need(original!=null&&current!=null&&targetPath!=null&&original.size()<=512&&current.size()<=512
                 &&original.get(targetPath)!=null&&current.get(targetPath)!=null,"PRECLAIM_HOME_IDENTITY_INVENTORIES");
@@ -732,6 +870,89 @@ final class GeneralAppProductSearchTool {
                 need(row.getValue().equals(current.get(path)),"PRECLAIM_HOME_LIVE_IDENTITY_CHANGED");
         }
     }
+    /** A visually unchanged search group can still contain newly allocated
+     * non-input hint nodes. Only the recorded background banner ViewPager may
+     * clip its existing leaf pages horizontally. This is discard eligibility,
+     * never a target lookup or input permit; every other row stays exact. */
+    static void requireUnchangedHomeHintRebuildRows(JSONArray original,JSONArray current,
+            int window,String targetPath)throws Exception{
+        ProductSearchFields before=ProductSearchFields.inspect(original,window,false);
+        ProductSearchFields after=ProductSearchFields.inspect(current,window,false);
+        need(before.phase==ProductSearchWorkflow.Phase.HOME&&before.sameHome(after)
+                &&before.open.path.equals(targetPath)&&after.open.path.equals(targetPath)
+                &&before.open.id.equals(after.open.id),"UNCHANGED_HINT_COMPLETE_HOME_GROUPS");
+        Map<String,JSONObject> old=homeRowsByPath(original),now=homeRowsByPath(current);
+        need(old.keySet().equals(now.keySet()),"UNCHANGED_HINT_COMPLETE_PATHS");
+        JSONObject found=null;
+        for(JSONObject row:old.values())if("com.xiaomi.shop:id/bannerViewPager".equals(row.getString("resource"))){
+            need(found==null,"UNCHANGED_HINT_BANNER_AMBIGUOUS");found=row;
+        }
+        need(found!=null,"UNCHANGED_HINT_BANNER_REQUIRED");
+        String bannerPath=found.getString("path"),holderPath=homeParentPath(bannerPath);
+        String listPath=homeParentPath(holderPath),pagerPath=homeParentPath(listPath);
+        JSONObject banner=homeFixedBannerAncestor(old,now,bannerPath,"com.xiaomi.shop:id/bannerViewPager",
+                "androidx.viewpager.widget.ViewPager",window);
+        JSONObject holder=homeFixedBannerAncestor(old,now,holderPath,"","android.widget.FrameLayout",window);
+        JSONObject list=homeFixedBannerAncestor(old,now,listPath,"com.xiaomi.shop:id/recyclerView",
+                "androidx.recyclerview.widget.RecyclerView",window);
+        JSONObject pager=homeFixedBannerAncestor(old,now,pagerPath,ProductSearchFields.PREFIX+"home_3_vp",
+                "androidx.viewpager.widget.ViewPager",window);
+        need(banner.getString("parent").equals(holder.getString("id"))
+                &&holder.getString("parent").equals(list.getString("id"))
+                &&list.getString("parent").equals(pager.getString("id"))
+                &&old.get(targetPath).getString("parent").equals(pager.getString("id"))
+                &&holder.getInt("children")==1&&!targetPath.startsWith(listPath+"/")
+                &&!listPath.startsWith(targetPath+"/"),"UNCHANGED_HINT_BANNER_SEPARATE_BRANCH");
+        int count=banner.getInt("children");
+        need(count>=2&&count<=16&&Boolean.TRUE.equals(banner.get("scrollable"))
+                &&Boolean.FALSE.equals(banner.get("clickable"))&&Boolean.FALSE.equals(banner.get("collection"))
+                &&banner.getString("text").isEmpty()&&banner.getString("description").isEmpty()
+                &&banner.getString("hint").isEmpty(),"UNCHANGED_HINT_BANNER_ROLE");
+        for(String flag:new String[]{"editable","password","showing_hint_text","heading","selected","checkable","checked","focused"})
+            need(Boolean.FALSE.equals(banner.get(flag)),"UNCHANGED_HINT_BANNER_STATE");
+        int[] viewport=homeBannerBox(banner),bounds=homeBannerBox(pager);long width=(long)viewport[2]-viewport[0];
+        need(width>0&&width<=8192&&viewport[3]>viewport[1]&&viewport[0]>=bounds[0]&&viewport[2]<=bounds[2]
+                &&viewport[1]>=bounds[1]&&viewport[3]<=bounds[3],"UNCHANGED_HINT_BANNER_VIEWPORT");
+        Set<String> pages=new HashSet<>();
+        for(int i=0;i<count;i++)pages.add(bannerPath+"/"+i);
+        need(old.keySet().containsAll(pages),"UNCHANGED_HINT_BANNER_COMPLETE_PAGES");
+        int changed=0;
+        for(String path:old.keySet()){
+            JSONObject a=old.get(path),b=now.get(path);
+            need(homeKeys(a).equals(homeKeys(b)),"UNCHANGED_HINT_NODE_FIELDS");
+            if(!pages.contains(path)){need(sameHomeLiteral(a,b),"UNCHANGED_HINT_OUTSIDE_BANNER_CHANGED");continue;}
+            need(a.getString("parent").equals(banner.getString("id"))&&a.getInt("children")==0
+                    &&"android.widget.FrameLayout".equals(a.getString("class"))&&a.getString("resource").isEmpty()
+                    &&a.getString("text").isEmpty()&&a.getString("description").isEmpty()&&a.getString("hint").isEmpty()
+                    &&a.getInt("window")==window&&Boolean.TRUE.equals(a.get("enabled"))
+                    &&Boolean.TRUE.equals(a.get("clickable")),"UNCHANGED_HINT_BANNER_LEAF_ROLE");
+            for(String flag:new String[]{"editable","password","scrollable","showing_hint_text","heading","collection",
+                    "selected","checkable","checked","focused"})
+                need(Boolean.FALSE.equals(a.get(flag)),"UNCHANGED_HINT_BANNER_LEAF_STATE");
+            for(String key:homeKeys(a))if(!key.equals("bounds")&&!key.equals("visible"))
+                need(sameHomeLiteral(a.get(key),b.get(key)),"UNCHANGED_HINT_BANNER_LITERAL_CHANGED");
+            if(!sameHomeLiteral(a,b))changed++;
+        }
+        need(changed>0,"UNCHANGED_HINT_BANNER_CHANGE_REQUIRED");
+        for(Map<String,JSONObject> frame:Arrays.asList(old,now)){
+            long priorLeft=Long.MIN_VALUE,priorRight=Long.MIN_VALUE;int visibleRight=viewport[0],visibleCount=0;
+            for(int i=0;i<count;i++){
+                JSONObject page=frame.get(bannerPath+"/"+i);int[] box=homeBannerBox(page);
+                need(page.get("visible") instanceof Boolean&&box[1]==viewport[1]&&box[3]==viewport[3]
+                        &&box[0]>=viewport[0]&&box[2]<=viewport[2]
+                        &&(long)box[0]<=viewport[2]+count*width&&(long)box[2]>=viewport[0]-count*width
+                        &&box[0]>=priorLeft&&box[2]>=priorRight
+                        &&page.getBoolean("visible")==(box[2]>box[0]),"UNCHANGED_HINT_HORIZONTAL_CLIP_ONLY");
+                if(page.getBoolean("visible")){
+                    need(box[0]==visibleRight,"UNCHANGED_HINT_VISIBLE_PAGES_OVERLAP_OR_GAP");
+                    visibleRight=box[2];visibleCount++;
+                }
+                priorLeft=box[0];priorRight=box[2];
+            }
+            need(visibleCount>0&&visibleRight==viewport[2],"UNCHANGED_HINT_COMPLETE_VISIBLE_VIEWPORT");
+        }
+    }
+
     /** Pure closed-domain checks for the two non-input rotating hint nodes.
      * They never return a target or dispatch permission. A later fresh capture,
      * original deadline and complete final input proof remain mandatory. */
@@ -766,7 +987,7 @@ final class GeneralAppProductSearchTool {
     /** Only discard eligibility: an unchanged, known recommendation carousel
      * may clip its banner children horizontally while the hint rotates.
      * No target or authority is returned. Full paths, every other row field,
-     * all non-hint live identities and the original fresh-read deadline remain. */
+     * target/ordered-ancestor live identities and the original deadline remain. */
     private static boolean homeBannerHorizontalClip(Map<String,JSONObject> old,Map<String,JSONObject> now,
             String path,String targetPath)throws Exception{
         JSONObject a=old.get(path),b=now.get(path);
@@ -888,7 +1109,10 @@ final class GeneralAppProductSearchTool {
      */
     static void requireHomeHintPreclaimReobservation(JSONArray originalRows,JSONArray currentRows,
             int window,String targetPath,Map<String,Object> original,Map<String,Object> current)throws Exception{
-        requireHomeHintRebuildRows(originalRows,currentRows,window,targetPath);
+        ProductSearchFields before=ProductSearchFields.inspect(originalRows,window,false);
+        ProductSearchFields after=ProductSearchFields.inspect(currentRows,window,false);
+        if(before.sameHome(after))requireUnchangedHomeHintRebuildRows(originalRows,currentRows,window,targetPath);
+        else requireHomeHintRebuildRows(originalRows,currentRows,window,targetPath);
         Set<String> paths=homeRowsByPath(originalRows).keySet();
         need(original!=null&&current!=null&&!original.isEmpty()&&original.size()<=512
                 &&paths.equals(original.keySet())&&paths.equals(current.keySet())
@@ -912,6 +1136,13 @@ final class GeneralAppProductSearchTool {
         need(changedHints>0,"HINT_REBUILD_REPLACEMENT_REQUIRED");
     }
 
+    /** Read-only discard qualification after the complete HOME row check.
+     * Target, ordered ancestors and all other target descendants retain their
+     * live identity. The two closed non-input hint roles may be rebuilt.
+     * Outside that dependency scope, an object with already-qualified state
+     * may have a new identity, but no old identity may move to another path.
+     * This returns no target or input authority: the old child is discarded,
+     * and the original once-only fresh-read and dispatch gates still apply. */
     static void requireHomeHintRebuildIdentities(Map<String,Object> original,Map<String,Object> current,String targetPath){
         need(original!=null&&current!=null&&targetPath!=null&&!original.isEmpty()&&original.size()<=512
                 &&original.keySet().equals(current.keySet())&&original.containsKey(targetPath),"HINT_REBUILD_IDENTITY_INVENTORIES");
@@ -922,8 +1153,11 @@ final class GeneralAppProductSearchTool {
             Object a=original.get(path),b=current.get(path);
             need(path!=null&&a!=null&&b!=null&&oldHandles.add(a)&&newHandles.add(b),"HINT_REBUILD_AMBIGUOUS_IDENTITY");
             if(!a.equals(b)){
-                need(allowed.contains(path),"HINT_REBUILD_NON_HINT_IDENTITY_CHANGED");changed++;
+                boolean targetDependency=path.equals(targetPath)||targetPath.startsWith(path+"/")
+                        ||path.startsWith(targetPath+"/");
+                need(!targetDependency||allowed.contains(path),"HINT_REBUILD_NON_HINT_IDENTITY_CHANGED");
                 need(!original.containsValue(b),"HINT_REBUILD_OLD_IDENTITY_REASSIGNED");
+                if(allowed.contains(path))changed++;
             }
         }
         need(changed>0,"HINT_REBUILD_REPLACEMENT_REQUIRED");

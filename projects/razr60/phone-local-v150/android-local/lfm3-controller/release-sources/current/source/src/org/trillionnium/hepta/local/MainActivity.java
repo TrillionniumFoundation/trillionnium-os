@@ -116,6 +116,10 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         if(accessibilityUiStarted&&controlUiCurrent()&&!isFinishing()&&!isDestroyed())refresh(false);
     };
     private TextView generalAppState,generalAppHelp,generalAppSelection;
+    private LinearLayout generalTaskCard;
+    private TextView generalTaskTitle,generalTaskSummary,generalTaskContext;
+    private Button generalTaskDetails;
+    private String generalTaskDetailText;
     private long generalChoiceEpoch;
     private String generalFeedback;
     private GeneralAppStartAttempt generalStartAttempt;
@@ -262,10 +266,23 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         String pendingAutomaticOwner=automaticStarts==null?null:automaticStarts.owner();
         taskInput.setText(GeneralAppStartPresentation.initialOwner(pendingAutomaticOwner));
         // Keep the composer above status/history without changing its initialization or Start binding.
-        page.addView(text("本次任务指令",14),page.indexOfChild(readinessCard));
+        page.addView(text("指令输入（点击开始后执行）",14),page.indexOfChild(readinessCard));
         taskInput.setMinLines(3);page.addView(taskInput,page.indexOfChild(readinessCard));
         // Keep the owner recovery control reachable above long task status.
         page.addView(recoverGeneralApp,page.indexOfChild(readinessCard));
+        generalTaskCard=new LinearLayout(this);generalTaskCard.setOrientation(LinearLayout.VERTICAL);
+        generalTaskCard.setPadding(dp(12),dp(10),dp(12),dp(10));generalTaskCard.setBackgroundColor(0xffeef5f9);
+        generalTaskTitle=text("",17);generalTaskSummary=text("",14);generalTaskContext=text("",12);
+        generalTaskSummary.setTextIsSelectable(true);generalTaskContext.setTextIsSelectable(true);
+        generalTaskCard.addView(generalTaskTitle);generalTaskCard.addView(generalTaskSummary);generalTaskCard.addView(generalTaskContext);
+        generalTaskDetails=button("查看原始任务详情");generalTaskCard.addView(generalTaskDetails);
+        generalTaskDetails.setOnClickListener(v->{
+            if(!controlUiCurrent()||isFinishing()||isDestroyed()||generalTaskDetailText==null||generalTaskDetailText.isEmpty())return;
+            TextView details=text(generalTaskDetailText,13);details.setTextIsSelectable(true);
+            ScrollView scroll=new ScrollView(this);scroll.setPadding(dp(12),dp(8),dp(12),dp(8));scroll.addView(details);
+            new AlertDialog.Builder(this).setTitle("原始任务详情").setView(scroll).setNegativeButton("关闭",null).show();
+        });
+        page.addView(generalTaskCard,page.indexOfChild(readinessCard)+1);
         noteResults=new GeneralAppNoteResultUi(this,()->controlUiCurrent(),()->generalUiIdle(false,false));
         page.addView(noteResults.view(),page.indexOfChild(modelInfo)+1);
         taskAuthorizationInfo=text("",12);
@@ -782,11 +799,11 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             "Qwen4 35B-A3B · Q3 Compact v2（文本实验）\n通用后台工具 · 完整43文件模型包 · 可用内存门槛约7.85 GiB",
             "Sico-GUI 2B · 语言 NPU + 图像 GPU（仅观察，待实测）\nQ4_K_M + F16 视觉投影 · 可用内存门槛 4.5 GiB",
             "Sico-GUI 2B · 图像工具（通用后台任务，实验）\nQ4_K_M + F16 视觉投影 · 可用内存门槛 4.5 GiB",
-            "GUI-Owl 1.5 2B · 图像辅助界面工具（4K上下文，实验）\nQ4_0 + Q8 视觉投影 · 冷启动可用内存门槛 4.5 GiB","Gemma 4 E2B · GPU（4K 工具调用候选）\n应用任务效果待验收；按本次资格固定内存门槛","Gemma 4 E2B · GPU（2K 工具调用候选）\n启动可用内存门槛 3.25 GiB；应用任务效果待验收"};
+            "GUI-Owl 1.5 2B · 图像辅助界面工具（4K上下文，实验）\nQ4_0 + Q8 视觉投影 · 冷启动可用内存门槛 4.5 GiB","Gemma 4 E2B · GPU（4K 工具调用候选）\n应用任务效果待验收；按本次资格固定内存门槛","Gemma 4 E2B · GPU（2K 工具调用候选）\n启动可用内存门槛 3.25 GiB；应用任务效果待验收","MiniCPM5 15B-A2.5B · Hexagon NPU（独立候选）\n完整29文件包 · 启动可用内存至少6.5 GiB · 尚待本机推理验收"};
         final ModelProfile[] profiles={ModelProfile.LFM3,ModelProfile.LFM3,ModelProfile.LFM25_8B_A1B,ModelProfile.LFM25_8B_A1B,
-                ModelProfile.GUI_OWL_4B,ModelProfile.LFM3_VL_2B,ModelProfile.QWEN35_4B,ModelProfile.QWEN35_4B,ModelProfile.LFM3_VL_2B,ModelProfile.MOBI047_35B,ModelProfile.GEMMA4_E2B_VL,ModelProfile.QWEN35_4B_FRAQTL_V2,ModelProfile.SICO_GUI_4B,ModelProfile.SICO_GUI_4B,ModelProfile.QWEN4_Q3_V2,ModelProfile.SICO_GUI_2B,ModelProfile.SICO_GUI_2B,ModelProfile.GUI_OWL_2B_Q8,ModelProfile.GEMMA4_E2B_LITERT021,ModelProfile.GEMMA4_E2B_LITERT021_2K};
-        final String[] computes={"npu","gpu","npu","gpu","npu","npu","npu","gpu","npu","npu","npu","npu","npu","npu","npu","npu","npu","npu","gpu","gpu"};
-        final boolean[] observationOnly={false,false,false,false,false,true,false,false,false,false,false,false,true,false,false,true,false,false,false,false};
+                ModelProfile.GUI_OWL_4B,ModelProfile.LFM3_VL_2B,ModelProfile.QWEN35_4B,ModelProfile.QWEN35_4B,ModelProfile.LFM3_VL_2B,ModelProfile.MOBI047_35B,ModelProfile.GEMMA4_E2B_VL,ModelProfile.QWEN35_4B_FRAQTL_V2,ModelProfile.SICO_GUI_4B,ModelProfile.SICO_GUI_4B,ModelProfile.QWEN4_Q3_V2,ModelProfile.SICO_GUI_2B,ModelProfile.SICO_GUI_2B,ModelProfile.GUI_OWL_2B_Q8,ModelProfile.GEMMA4_E2B_LITERT021,ModelProfile.GEMMA4_E2B_LITERT021_2K,ModelProfile.MINICPM5_MOE_15B_Q3_COMPACT};
+        final String[] computes={"npu","gpu","npu","gpu","npu","npu","npu","gpu","npu","npu","npu","npu","npu","npu","npu","npu","npu","npu","gpu","gpu","npu"};
+        final boolean[] observationOnly={false,false,false,false,false,true,false,false,false,false,false,false,true,false,false,true,false,false,false,false,false};
         java.util.Map<ModelProfile,LocalModelMenuAvailability.Result> modelFiles=new java.util.IdentityHashMap<>();
         for(int i=0;i<profiles.length;i++){
             LocalModelMenuAvailability.Result availability=modelFiles.get(profiles[i]);
@@ -810,6 +827,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                     try{
                         if(choice<0||choice>=labels.length||profileCatalogueLoading||!app.canChangeLocalModelSettings(false))
                             throw new IllegalStateException("设置范围或当前空闲状态已变化");
+                        if(profiles[choice].mini5Moe()&&!profiles[choice].runtimeAdmissionAvailable)
+                            throw new IllegalStateException("MiniCPM5 15B-A2.5B 本机推理验收尚未完成，配置未更改");
                         if(profiles[choice].visual()&&!observationOnly[choice])modelSettings.startVisualTools(profiles[choice].id,computes[choice]);
                         else modelSettings.start(profiles[choice].id,computes[choice],false);
                         refresh();
@@ -988,7 +1007,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             final GeneralAppBudget budget=selectedGeneralBudget();
             NativeAppGoal permissionGoal=GeneralAppPermissionPreparation.recognizedOwner(owner);
             GeneralAppPermissionPreparation.Start permissionStart=permissionGoal==null?null:
-                    GeneralAppPermissionPreparation.Start.fromOwnerButton(permissionGoal,controllerUiFromOwnerButton(owner));
+                    GeneralAppPermissionPreparation.Start.fromOwnerButtonWithRuntimeHandoff(this,permissionGoal,controllerUiFromOwnerButton(owner),attempt);
             if(!automatic)GeneralAppPreferences.requireSaved(this,generalSelection);
             // All following exceptions belong to Session's own recorded boundary
             // or to an admitted/unknown handoff, never to this UI preparation catch.
@@ -1197,6 +1216,13 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         generalAppState.setVisibility(showGeneralState&&(!historyOnly||generalAppHistoryExpanded)?View.VISIBLE:View.GONE);
         generalAppState.setText(selectionMessage+"\n"+(generalFeedback==null?generalApp.message():generalFeedback)
                 +(recoveryWait==null?"":"\n"+recoveryWait)+modeMessage);
+        GeneralAppStartPresentation.TaskView taskView=GeneralAppStartPresentation.taskView(
+                generalApp.uiTaskState(),taskInput.getText().toString(),generalFeedback,currentStartRefusal,
+                pending||generalApp.cancellationPending());
+        generalTaskCard.setVisibility(showGeneralState?View.VISIBLE:View.GONE);
+        generalTaskTitle.setText(taskView.title);generalTaskSummary.setText(taskView.summary);generalTaskContext.setText(taskView.context);
+        generalTaskDetailText=taskView.details;generalTaskDetails.setVisibility(taskView.details.isEmpty()?View.GONE:View.VISIBLE);
+
         if(generalMode()){
             boolean modelReady=configReady&&cachedModelFilePresent&&GeneralAppSession.generalToolsConfiguration(runtime)
                     &&(!automatic||GeneralAppSession.generalAutomaticToolsConfiguration(runtime));
@@ -1230,7 +1256,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             backgroundMode.setEnabled(false);automaticTargetMode.setEnabled(false);pickAutomaticTargets.setEnabled(false);pickAutomaticInstance.setEnabled(false);
             pickBackgroundApps.setEnabled(false);pickProfileTarget.setEnabled(false);initialBackgroundApp.setEnabled(false);
             independentProfileDisplay.setEnabled(false);independentPersonalDisplay.setEnabled(false);
-            taskState.setText(generalAppTaskStateText(generalApp.message()));
+            taskState.setText(taskView.footer);
         }
         refreshGeneralConfirmation();
     }
@@ -2116,7 +2142,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         taskState.setText(TaskDisplayText.forStatus(automaticState==null?tasks.state():automaticState));taskLog.setText(tasks.log());
         boolean busy=GuiOwlModelOnlySession.blocksWork(this)||tasks.isRunning()||engine.isBusy()||profileCatalogueLoading||automaticStartPending()
                 ||explicitReadOnly!=null&&explicitReadOnly.running()||explicitAgent!=null&&explicitAgent.running()||generalApp!=null&&(generalApp.running()||generalApp.catalogueCleanupPending());
-        backgroundPermissionState.setText(backgroundPermission.state());
+        backgroundPermissionState.setText("独立 root 权限核验记录\n"+backgroundPermission.state());
         boolean recoveryAvailable=tasks.canAcknowledgeInterruption();
         BackgroundRecoveryPresentation recovery=BackgroundRecoveryPresentation.from(tasks.isRunning(),tasks.isRecovering(),
                 tasks.hasBackgroundLease(),tasks.isBlocked(),recoveryAvailable,

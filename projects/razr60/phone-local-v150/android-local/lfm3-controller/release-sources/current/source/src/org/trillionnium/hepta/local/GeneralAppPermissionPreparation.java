@@ -21,12 +21,67 @@ final class GeneralAppPermissionPreparation {
     static final class Start {
         final NativeAppGoal goal;
         final PublicPermissionControllerUi.Locator locator;
+        final boolean runtimeHandoff;
+        private final MainActivity controller;
+        private final GeneralAppStartAttempt originalAttempt;
+        private GeneralAppSession.Run boundRun;
+        private LocalModelEngine.RuntimeGeneration boundRuntime;
+        private HeptaAccessibilityService boundService;
+        private boolean consumed,retired;
         private Start(NativeAppGoal goal,PublicPermissionControllerUi.Locator locator){
+            this(goal,locator,null,null);
+        }
+        private Start(NativeAppGoal goal,PublicPermissionControllerUi.Locator locator,
+                MainActivity controller,GeneralAppStartAttempt attempt){
             requireGoal(goal,goal==null?null:goal.immutableOwner);
             need(locator!=null&&goal.ownerSha256.equals(locator.ownerSha256),"GENERAL_PERMISSION_START_OWNER");
-            this.goal=goal;this.locator=locator;
+            need((controller==null)==(attempt==null),"GENERAL_PERMISSION_START_CAPABILITY");
+            this.goal=goal;this.locator=locator;this.controller=controller;originalAttempt=attempt;
+            runtimeHandoff=controller!=null;
         }
         static Start fromOwnerButton(NativeAppGoal goal,PublicPermissionControllerUi.Locator locator){return new Start(goal,locator);}
+        /** Captured on the original real owner button; not reconstructible from
+         * the Start evidence file, locator wire or a model response. */
+        static Start fromOwnerButtonWithRuntimeHandoff(MainActivity activity,NativeAppGoal goal,
+                PublicPermissionControllerUi.Locator locator,GeneralAppStartAttempt attempt){
+            need(Looper.myLooper()==Looper.getMainLooper()&&activity!=null&&attempt!=null&&locator!=null
+                    &&(activity.getClass()==MainActivity.class||activity.getClass()==BackgroundControlActivity.class)
+                    &&!activity.isFinishing()&&!activity.isDestroyed()&&activity.hasWindowFocus()
+                    &&activity.getWindow()!=null&&activity.getWindow().getDecorView().isShown()
+                    &&activity.getDisplay()!=null&&activity.getDisplay().isValid()
+                    &&activity.getTaskId()==locator.task&&activity.getDisplay().getDisplayId()==locator.display
+                    &&locator.uid==android.os.Process.myUid()&&locator.pid==android.os.Process.myPid()
+                    &&activity.getApplicationInfo().uid==locator.uid
+                    &&(locator.background==(activity.getClass()==BackgroundControlActivity.class)),
+                    "GENERAL_PERMISSION_START_VISIBLE_OWNER");
+            attempt.requireOwner(goal==null?null:goal.immutableOwner);
+            return new Start(goal,locator,activity,attempt);
+        }
+        synchronized void bindRun(GeneralAppSession.Run run,GeneralAppStartAttempt attempt,LocalProbeApplication application){
+            if(!runtimeHandoff)return;
+            need(!consumed&&!retired&&run!=null&&attempt==originalAttempt
+                    &&attempt.phase()==GeneralAppStartAttempt.Phase.HANDOFF_STARTED
+                    &&application!=null&&application==controller.getApplication()&&run.runtime!=null&&run.service!=null
+                    &&attempt.current(controller,run.runtime,run.intent.owner,run.automatic,
+                            GeneralAppStartAttempt.selectionKey(run.selected),run.intent.budget.id)
+                    &&goal.ownerSha256.equals(run.intent.ownerSha256)
+                    &&SystemClock.elapsedRealtime()>=locator.captured,
+                    "GENERAL_PERMISSION_START_RUN_CHANGED");
+            consumed=true;boundRun=run;boundRuntime=run.runtime;boundService=run.service;
+        }
+        synchronized void requireBound(GeneralAppSession.Run run){
+            if(!runtimeHandoff)return;
+            need(consumed&&!retired&&boundRun==run&&run.permissionStart==this
+                    &&run.runtime==boundRuntime&&run.service==boundService
+                    &&goal.ownerSha256.equals(run.intent.ownerSha256)
+                    &&SystemClock.elapsedRealtime()>=locator.captured,
+                    "GENERAL_PERMISSION_START_RUN_RETIRED");
+        }
+        synchronized void retire(GeneralAppSession.Run run){
+            if(runtimeHandoff&&boundRun==run)retired=true;
+        }
+        String attemptId(){return originalAttempt==null?null:originalAttempt.id;}
+        String attemptSha256(){return originalAttempt==null?null:originalAttempt.requestSha256;}
     }
     static NativeAppGoal recognizedOwner(String owner){
         NativeAppGoal goal=NativeAppGoal.parse(owner,ProfileTarget.CTRIP,NativeOwnerDateClock.forOwner(owner));
@@ -60,6 +115,8 @@ final class GeneralAppPermissionPreparation {
     final TaskAuthorization.Gate authorization;
     final HeptaAccessibilityService service;
     final PublicPermissionControllerUi.Locator locator;
+    private final Start start;
+    private JSONObject runtimeHandoffInitial,runtimeHandoffLatest;
     final String id=UUID.randomUUID().toString();
     final long started,deadline;
     private volatile boolean retired,workerAdmitted,workerDrained,preparationComplete;
@@ -68,7 +125,7 @@ final class GeneralAppPermissionPreparation {
 
     GeneralAppPermissionPreparation(GeneralAppSession.Run run,Start start){
         need(run!=null&&run.resource!=null&&eligible(start,run.intent.owner,run.resource.target()),"GENERAL_PERMISSION_RUN_REQUIRED");
-        this.run=run;resource=run.resource;goal=start.goal;locator=start.locator;authorization=run.gate;service=run.service;
+        this.run=run;this.start=start;start.requireBound(run);resource=run.resource;goal=start.goal;locator=start.locator;authorization=run.gate;service=run.service;
         started=SystemClock.elapsedRealtime();deadline=preparationDeadline(started,run.workDeadline());
         run.requireCurrent();authorization.ready();
         need(!service.actionWorkPending(),"GENERAL_PERMISSION_PRIOR_ACTION_PENDING");
@@ -79,7 +136,7 @@ final class GeneralAppPermissionPreparation {
         try{requireCurrent();return expected==service;}catch(RuntimeException refused){return false;}
     }
     void requireCurrent(){
-        run.requireCurrent();long now=SystemClock.elapsedRealtime();
+        run.requireCurrent();start.requireBound(run);long now=SystemClock.elapsedRealtime();
         need(!retired&&now>=started&&now<deadline&&run.permissionPreparation==this
                 &&run.resource==resource&&resource.owner==run&&resource.selected==run.selected
                 &&run.gate==authorization&&run.service==service&&service==HeptaAccessibilityService.connected()
@@ -99,9 +156,13 @@ final class GeneralAppPermissionPreparation {
     void requirePreparationActive(){requireWorker();resource.requirePermissionPreparationActive(this);}
     void begin()throws Exception{
         requireWorker();need(!beginWritten,"GENERAL_PERMISSION_BEGIN_ALREADY_WRITTEN");beginWritten=true;
-        JSONObject value=binding("hepta.general-app-permission-start.v1").put("owner_goal",new JSONObject(goal.evidence()))
+        JSONObject value=binding(start.runtimeHandoff?"hepta.general-app-permission-start.runtime-handoff.v1":"hepta.general-app-permission-start.v1").put("owner_goal",new JSONObject(goal.evidence()))
                 .put("controller_ui_locator",locator.wire()).put("controller_locator_is_authority",false)
                 .put("business_model_used",false).put("permission_grant_supported",false).put("automatic_retry",false);
+        if(start.runtimeHandoff)value.put("controller_runtime_handoff",GeneralAppPermissionRequest.RUNTIME_HANDOFF)
+                .put("start_attempt_id",start.attemptId()).put("start_attempt_request_sha256",start.attemptSha256())
+                .put("runtime_handoff_observed",false).put("root_handoff_is_pending",true)
+                .put("serialized_evidence_is_authority",false);
         MobiMindPrivateFiles.writeNew(new File(resource.directory,"GENERAL-PERMISSION-START.json"),value.toString().getBytes(StandardCharsets.UTF_8));
         requireCurrent();
     }
@@ -117,7 +178,27 @@ final class GeneralAppPermissionPreparation {
         need(workerAdmitted&&worker==actualWorker&&!workerDrained,"GENERAL_PERMISSION_WORKER_DRAIN_CHANGED");workerDrained=true;
     }
     boolean drained(){return !workerAdmitted||workerDrained;}
-    void retire(){retired=true;service.permissionUi().retire(run.task,"general_task_retired");}
+    void retire(){retired=true;start.retire(run);service.permissionUi().retire(run.task,"general_task_retired");}
+    boolean runtimeHandoffRequested(){return start.runtimeHandoff;}
+    synchronized boolean runtimeHandoffObserved(){return runtimeHandoffInitial!=null;}
+    /** Called only after the exact authenticated RootRpcReply and strict runtime
+     * observation reader succeeded. The copied JSON remains diagnostic only. */
+    synchronized void observeRuntimeHandoff(JSONObject proof,boolean initial)throws Exception{
+        requireCurrent();need(start.runtimeHandoff&&proof!=null,"GENERAL_PERMISSION_RUNTIME_HANDOFF_UNEXPECTED");
+        if(initial){
+            need(runtimeHandoffInitial==null,"GENERAL_PERMISSION_RUNTIME_HANDOFF_REPLAY");
+            runtimeHandoffInitial=new JSONObject(proof.toString());
+        }else{
+            need(runtimeHandoffInitial!=null&&runtimeHandoffLatest!=null,"GENERAL_PERMISSION_RUNTIME_HANDOFF_MISSING");
+            for(String key:new String[]{"generation","scope_sha256","locator_sha256","owner_uid","owner_pid","task_id","display_id",
+                    "owned_display_id","component","start_visible_observed_elapsed_ms","handoff_elapsed_ms","preparation_id",
+                    "preparation_deadline_elapsed_ms","controller_runtime_handoff"})
+                need(runtimeHandoffInitial.get(key).equals(proof.get(key)),"GENERAL_PERMISSION_RUNTIME_HANDOFF_CHANGED");
+            need(proof.getLong("observed_elapsed_ms")>=runtimeHandoffLatest.getLong("observed_elapsed_ms"),
+                    "GENERAL_PERMISSION_RUNTIME_HANDOFF_CLOCK");
+        }
+        runtimeHandoffLatest=new JSONObject(proof.toString());
+    }
     boolean shown(ProfilePermissionUiSession.Presentation presentation){
         return current(service)&&service.permissionUi().belongsToGeneral(presentation,this);
     }
@@ -144,13 +225,19 @@ final class GeneralAppPermissionPreparation {
     void writeResult(String failure)throws Exception{
         need(!resultWritten,"GENERAL_PERMISSION_RESULT_ALREADY_WRITTEN");resultWritten=true;
         JSONObject workerEvidence=service.permissionUi().evidence(run.task);
-        JSONObject result=binding("hepta.general-app-permission-terminal.v1")
+        JSONObject result=binding(start.runtimeHandoff?"hepta.general-app-permission-terminal.runtime-handoff.v1":"hepta.general-app-permission-terminal.v1")
                 .put("preparation_completed",preparationComplete).put("worker_admitted",workerAdmitted)
                 .put("worker_drained",drained()).put("retired",retired)
                 .put("worker",workerEvidence==null?JSONObject.NULL:workerEvidence)
                 .put("permission_grant_supported",false).put("business_model_used",false)
                 .put("business_success_claimed",false).put("grants_action_authority",false)
                 .put("error",failure==null?JSONObject.NULL:failure).put("finished_elapsed_ms",SystemClock.elapsedRealtime());
+        if(start.runtimeHandoff)result.put("controller_runtime_handoff",GeneralAppPermissionRequest.RUNTIME_HANDOFF)
+                .put("start_attempt_id",start.attemptId()).put("start_attempt_request_sha256",start.attemptSha256())
+                .put("runtime_handoff_observed",runtimeHandoffInitial!=null)
+                .put("runtime_handoff_initial",runtimeHandoffInitial==null?JSONObject.NULL:new JSONObject(runtimeHandoffInitial.toString()))
+                .put("runtime_handoff_latest",runtimeHandoffLatest==null?JSONObject.NULL:new JSONObject(runtimeHandoffLatest.toString()))
+                .put("serialized_evidence_is_authority",false);
         MobiMindPrivateFiles.writeNew(new File(resource.directory,"GENERAL-PERMISSION-RESULT.json"),result.toString().getBytes(StandardCharsets.UTF_8));
     }
     private JSONObject binding(String schema)throws Exception{

@@ -945,6 +945,43 @@ final class BackgroundSession {
                 ||strictLong(proof,"observed_elapsed_ms")<createdElapsed||strictLong(proof,"observed_elapsed_ms")>SystemClock.elapsedRealtime())
             throw new IOException("CONTROLLER_UI_OBSERVATION_UNBOUND");
     }
+    /** Read-only verification after the original authenticated RootRpcReply.
+     * This does not create a runtime capability, VisibleOwner or OwnerChoice. */
+    static JSONObject requireControllerRuntimeObservation(JSONObject response,
+            org.trillionnium.hepta.background.PublicPermissionControllerUi.Locator source,String generation,
+            PublicOwnGroupPolicy.Scope publicOwnGroupScope,int displayId,long createdElapsed,
+            String preparationId,long preparationDeadline)throws Exception{
+        if(source==null||publicOwnGroupScope==null||preparationId==null)
+            throw new IOException("CONTROLLER_RUNTIME_OBSERVATION_UNBOUND");
+        JSONObject proof=response.getJSONObject("permission_controller_ui");
+        requireProfileFields(proof,"schema","generation","scope_sha256","locator_sha256","owner_uid","owner_pid",
+                "task_id","display_id","owned_display_id","component","actual_task_token_retained","observed_elapsed_ms",
+                "serialized_locator_grants_authority","physical_input_authorized","observation_valid",
+                "start_visible_observed_elapsed_ms","handoff_elapsed_ms","preparation_id","preparation_deadline_elapsed_ms",
+                "controller_runtime_handoff","start_visibility_required","runtime_visibility_required",
+                "controller_currently_visible","handoff_one_use","user_permission_choice_authorized","serialized_evidence_is_authority");
+        long visibleAt=strictLong(proof,"start_visible_observed_elapsed_ms"),handoffAt=strictLong(proof,"handoff_elapsed_ms"),
+                observed=strictLong(proof,"observed_elapsed_ms"),now=SystemClock.elapsedRealtime();
+        if(!"hepta.permission-controller-runtime-observation.v1".equals(proof.getString("schema"))
+                ||!generation.equals(proof.getString("generation"))||!publicOwnGroupScope.sha256.equals(proof.getString("scope_sha256"))
+                ||!HeptaAccessibilityService.sha(source.wire().getBytes(StandardCharsets.UTF_8)).equals(proof.getString("locator_sha256"))
+                ||strictInt(proof,"owner_uid")!=source.uid||strictInt(proof,"owner_pid")!=source.pid
+                ||strictInt(proof,"task_id")!=source.task||strictInt(proof,"display_id")!=source.display
+                ||strictInt(proof,"owned_display_id")!=displayId||!source.component.equals(proof.getString("component"))
+                ||!preparationId.equals(proof.getString("preparation_id"))||strictLong(proof,"preparation_deadline_elapsed_ms")!=preparationDeadline
+                ||!org.trillionnium.hepta.background.GeneralAppPermissionRequest.RUNTIME_HANDOFF.equals(proof.getString("controller_runtime_handoff"))
+                ||!Boolean.TRUE.equals(proof.get("actual_task_token_retained"))||!Boolean.TRUE.equals(proof.get("observation_valid"))
+                ||!Boolean.TRUE.equals(proof.get("start_visibility_required"))||!Boolean.TRUE.equals(proof.get("handoff_one_use"))
+                ||!Boolean.FALSE.equals(proof.get("runtime_visibility_required"))||!Boolean.FALSE.equals(proof.get("user_permission_choice_authorized"))
+                ||!Boolean.FALSE.equals(proof.get("serialized_locator_grants_authority"))||!Boolean.FALSE.equals(proof.get("serialized_evidence_is_authority"))
+                ||!Boolean.FALSE.equals(proof.get("physical_input_authorized"))
+                ||!(proof.get("controller_currently_visible") instanceof Boolean)
+                ||visibleAt<createdElapsed||visibleAt<source.captured||visibleAt-source.captured>15000
+                ||handoffAt<visibleAt||handoffAt-source.captured>15000
+                ||observed<handoffAt||observed>=preparationDeadline||observed>now||now>=preparationDeadline)
+            throw new IOException("CONTROLLER_RUNTIME_OBSERVATION_UNBOUND");
+        return new JSONObject(proof.toString());
+    }
     /** No model-issued action can change the immutable package/display binding. */
     JSONObject action(String operation,String pkg,HeptaAccessibilityService.Cancellation cancellation)throws Exception{
         return action(operation,pkg,cancellation,Long.MAX_VALUE);

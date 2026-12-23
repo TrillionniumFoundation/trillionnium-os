@@ -300,6 +300,13 @@ final class GeneralLfmToolProtocol {
             if("wait".equals(action)){properties.put("duration_ms",new JSONObject().put("type","integer").put("minimum",100).put("maximum",2000));required.put("duration_ms");}
             if("done".equals(action)){properties.put("status",string().put("enum",new JSONArray(policy.doneStatuses)))
                     .put("summary",string().put("maxLength",1024));required.put("status").put("summary");}
+            if("done".equals(action)&&!policy.singleAxReadPartialSummaries().isEmpty()){
+                need(policy.doneStatuses.equals(new java.util.TreeSet<String>(Arrays.asList("partial","failure"))));
+                JSONObject partial=new JSONObject(properties.toString()).put("status",string().put("const","partial"))
+                        .put("summary",string().put("maxLength",1024).put("enum",new JSONArray(policy.singleAxReadPartialSummaries())));
+                alternatives.put(new JSONObject().put("type","object").put("properties",partial).put("required",required).put("additionalProperties",false));
+                properties.put("status",string().put("const","failure"));
+            }
             alternatives.put(new JSONObject().put("type","object").put("properties",properties).put("required",required).put("additionalProperties",false));
         }
         JSONObject parameters=new JSONObject().put("type","object").put("properties",new JSONObject().put("decision",new JSONObject().put("type","object").put("oneOf",alternatives)))

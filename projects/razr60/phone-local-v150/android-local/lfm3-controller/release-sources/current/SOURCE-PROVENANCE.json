@@ -1,0 +1,29 @@
+{
+  "host_runtime_supplement": {
+    "lib64/libc++.so": {
+      "bytes": 1058992,
+      "sha256": "2942f62ca6c514aa645a145580872218eac71e859a7b39f38051fc69b99032d8"
+    }
+  },
+  "model_weights_included": false,
+  "owner_apk_redistributed": false,
+  "owner_compiled_classes": {
+    "bytes": 424413,
+    "sha256": "f6d035abee7e91e263e5ecd18a1c36ac6c2331f7100ce56785c0e36e6a6713c2"
+  },
+  "owner_private_qualification_assets_included": false,
+  "owner_source_manifest": {
+    "bytes": 344342,
+    "sha256": "0cb5a3f8530b86f3cf0140cb53e43c0b714f22848397db74c61e63e6f359eb8f"
+  },
+  "private_records_included": false,
+  "public_identity_scope": "Exact public source and declared asset inputs; distinct from private owner identity.",
+  "public_independent_build_pending": false,
+  "schema": "hepta.public-source-provenance.v1",
+  "source_parent_version": 547,
+  "version_code": 548,
+  "public_independent_build_result": {
+    "bytes": 4025,
+    "sha256": "db8982d5e58f07f90ad15138956fc334b80d79221a6a6ec998f173081797b817"
+  }
+}

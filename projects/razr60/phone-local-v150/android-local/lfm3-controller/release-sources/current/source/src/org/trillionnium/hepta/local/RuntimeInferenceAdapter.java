@@ -25,7 +25,7 @@ public final class RuntimeInferenceAdapter implements LocalInference {
     }
     private static Factory factory(final Context context,final LocalModelEngine engine){
         if(context==null||engine==null)throw new IllegalArgumentException("context and shared engine required");
-        return config->config.profile.litert021()?new LiteRtInferenceAdapter(context,engine):config.profile.mobi047()?new Mobi0510InferenceAdapter(context,engine,Mobi0510ModelDescriptor.forProfile(config.profile)):
+        return config->config.profile.mini5Moe()?new Mini5MoeInferenceAdapter(context,engine,Mini5MoeWorkerDescriptor.forProfile(config.profile)):config.profile.litert021()?new LiteRtInferenceAdapter(context,engine):config.profile.mobi047()?new Mobi0510InferenceAdapter(context,engine,Mobi0510ModelDescriptor.forProfile(config.profile)):
                 config.profile.qwen4CompactV2()?new Mobi054InferenceAdapter(context,engine,Mobi054ModelDescriptor.forProfile(config.profile)):
                 config.profile.visual()?new VlmInferenceAdapter(context,engine):new EngineInferenceAdapter(engine);
     }
@@ -38,14 +38,14 @@ public final class RuntimeInferenceAdapter implements LocalInference {
         return value==null?engine.configuration():value.runtime.configuration();
     }
     @Override public boolean acceptsObservedImage(){return configuration().profile.visual();}
-    @Override public boolean requiresObservedBinding(){return (configuration().profile.mobi047()||configuration().profile.qwen4CompactV2()||configuration().profile.litert021());}
+    @Override public boolean requiresObservedBinding(){return (configuration().profile.mobi047()||configuration().profile.mini5Moe()||configuration().profile.qwen4CompactV2()||configuration().profile.litert021());}
     @Override public boolean modelOutputDispatchAllowed(){return !configuration().visualObservationOnly;}
     @Override public long requestCompletionGraceMillis(){
         Binding value=binding;
         if(value!=null)return value.delegate.requestCompletionGraceMillis();
         LocalRuntimeConfig config=configuration();
         if(config.profile.litert021())return LiteRt021Contract.CLEANUP_MILLIS;
-        return config.profile.visual()||(config.profile.mobi047()||config.profile.qwen4CompactV2())?VlmPins.COMPLETION_GRACE_MILLIS:
+        return config.profile.visual()||(config.profile.mobi047()||config.profile.mini5Moe()||config.profile.qwen4CompactV2())?VlmPins.COMPLETION_GRACE_MILLIS:
                 OwnedWorkerCancellation.requestCompletionGraceMillis("npu".equals(config.compute));
     }
     @Override public synchronized void beginTask(String taskId){
@@ -55,7 +55,7 @@ public final class RuntimeInferenceAdapter implements LocalInference {
         LocalRuntimeConfig config=runtime.configuration();
         LocalInference delegate=factory.create(config);
         if(delegate==null||delegate.configuration()!=config||delegate.acceptsObservedImage()!=config.profile.visual()
-                ||delegate.requiresObservedBinding()!=(config.profile.mobi047()||config.profile.qwen4CompactV2()||config.profile.litert021())
+                ||delegate.requiresObservedBinding()!=(config.profile.mobi047()||config.profile.mini5Moe()||config.profile.qwen4CompactV2()||config.profile.litert021())
                 ||delegate.modelOutputDispatchAllowed()==config.visualObservationOnly
                 ||engine.runtimeGeneration()!=runtime)
             throw new IllegalStateException("inference adapter differs from the captured runtime generation");
@@ -281,7 +281,7 @@ public final class RuntimeInferenceAdapter implements LocalInference {
 
     @Override public Handle prepareTask(CurrentTask task,long deadline,PreparationCallback callback){
         Binding value=current();
-        if(task==null||!value.taskId.equals(task.taskId)||!(value.runtime.configuration().profile.mobi047()||value.runtime.configuration().profile.qwen4CompactV2()||value.runtime.configuration().profile.litert021())
+        if(task==null||!value.taskId.equals(task.taskId)||!(value.runtime.configuration().profile.mobi047()||value.runtime.configuration().profile.mini5Moe()||value.runtime.configuration().profile.qwen4CompactV2()||value.runtime.configuration().profile.litert021())
                 ||!value.delegate.requiresObservedBinding()||value.delegate.acceptsObservedImage()
                 ||!value.delegate.modelOutputDispatchAllowed())
             throw new IllegalArgumentException("preparation belongs to another or unsupported task");

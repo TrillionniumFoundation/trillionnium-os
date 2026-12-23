@@ -43,14 +43,19 @@
     "ocr-dex-derived-host-only.jar",
     "opencv-dex-derived-host-only.jar"
   ],
+  "complete_owner_build_bound": true,
   "expected_application_dex": {
-    "bytes": 7250580,
-    "sha256": "0c3f19fb7e300f6ecbfeb1f5f1fcebc1e086e8acaef35d65978cd1db8bd364b1"
+    "bytes": 7456216,
+    "sha256": "8c74fa7e49851297a0e885816dc91eb137ba543b3741019136a910f944caa629"
+  },
+  "expected_public_identity": {
+    "bytes": 108388,
+    "sha256": "d90da12114c3b60f997dad09040ebe9db8e48427663bdec46eb4ec34a0e9db51"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 8896,
-      "sha256": "e789b9129a3fea2c89738348d3d2b1a48ffbc1e70daad037ed5ea0cf0599cf81"
+      "sha256": "fab3912b576e03c0d6f52c446b7b12691d92ae6e1ea7d3fb3484dc066f5adcca"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -210,9 +215,13 @@
       "bytes": 263520,
       "sha256": "752988467859a1a000a43b66e90bcc9316e905ae476d628fb288517c1a41a434"
     },
+    "lib/arm64-v8a/libhepta_minicpm5_moe15b_runner.so": {
+      "bytes": 1543824,
+      "sha256": "dc115da6112a1bed57e092ddd741d819cde95deb29686e4e22a970eea289f1b9"
+    },
     "lib/arm64-v8a/libhepta_mobi0510_runner.so": {
       "bytes": 1520472,
-      "sha256": "1aad782553fb57bc44cc3616e19c07a9eaac62feb6aac957a1cfa62842a11745"
+      "sha256": "7748369fa2879d6e8f7caa5ed531ca23ae686794584a0f1b548e788102d161a1"
     },
     "lib/arm64-v8a/libhepta_mobi054_runner.so": {
       "bytes": 1388256,
@@ -347,12 +356,48 @@
       "sha256": "b770c7a78da165a55902eef16d90450d14928cd5e1bdd1def55ab151d746b011"
     },
     "lib/arm64-v8a/libm510a-common.so": {
-      "bytes": 3909904,
-      "sha256": "f84c66862dda018022b4336e56f477e1f360a00de9fa436f978c09235773786b"
+      "bytes": 3910224,
+      "sha256": "50bd60b649b2ed03c5539460b54870657604904f96a4580c082f08381b503145"
     },
     "lib/arm64-v8a/libm510a.so": {
       "bytes": 4976656,
       "sha256": "41f07b9b0d7096397b0de12f2e3231e214f3a6979d194f5300e216869966b1d8"
+    },
+    "lib/arm64-v8a/libm511-base.so": {
+      "bytes": 1161064,
+      "sha256": "71a94e00336a3a70fc210c7cc4636b16952e3251a5e3b5d12d25cb25c3a111a8"
+    },
+    "lib/arm64-v8a/libm511-cpu.so": {
+      "bytes": 1450832,
+      "sha256": "ee591c96e151a00a3424598c40fb5df4003daa13f2f9fa8fd974c0c690920db0"
+    },
+    "lib/arm64-v8a/libm511-hexagon.so": {
+      "bytes": 1505672,
+      "sha256": "9faf0e2f55a9aceb52cfe330de4e5811f54aad233fb2ffc24b16afe86b7f3a0c"
+    },
+    "lib/arm64-v8a/libm511-htp-v79.so": {
+      "bytes": 1504328,
+      "sha256": "e605f3a8284940357256c216aafe4c4dff974ac7dec296b25deed2ec271d5316"
+    },
+    "lib/arm64-v8a/libm511.so": {
+      "bytes": 58344,
+      "sha256": "e83721e8808baa6a332ad64c1bf0089591b49c7c652b8be14e3bd01d9f5f936e"
+    },
+    "lib/arm64-v8a/libm511a-common.so": {
+      "bytes": 3967264,
+      "sha256": "bb973d9fc7478c2b4bab754a02c60a986b4ed67477ed898c5ab1db59b0e03f37"
+    },
+    "lib/arm64-v8a/libm511a.so": {
+      "bytes": 5135512,
+      "sha256": "cb904fd44d75882c80bd9ca251f6b3bb2d129221fa614e45b48057863aa49472"
+    },
+    "lib/arm64-v8a/libm511o.so": {
+      "bytes": 1168928,
+      "sha256": "d556525f6d2a160a62adbe313a7fedf8ae742299d1b988faf6f5bf318bd036d5"
+    },
+    "lib/arm64-v8a/libm511t.so": {
+      "bytes": 972760,
+      "sha256": "7ff890ef32239404933a6a888a097f1583d340393b649b93257368ef740d367c"
     },
     "lib/arm64-v8a/libm51o.so": {
       "bytes": 1168928,
@@ -365,6 +410,10 @@
     "lib/arm64-v8a/libm54.so": {
       "bytes": 1233712,
       "sha256": "ed3c509c0d8f26a5c5ecd0e1037a408cad9be357a351c480a95f26b967b2ab13"
+    },
+    "lib/arm64-v8a/libm55.so": {
+      "bytes": 1233712,
+      "sha256": "9593d3bb70ebbd3560b7d0950e5f15118529a55e13a3e60e46d12ec1a36a3466"
     },
     "lib/arm64-v8a/libmtmd.so": {
       "bytes": 2080200,
@@ -387,7 +436,14 @@
       "sha256": "c998cb131be1da82f611e2663c45133a690c76ca0bcd8b9040bc0633a1b39a1b"
     }
   },
-  "schema": "hepta.public540.external-inputs.v1",
+  "schema": "hepta.public-successor.external-inputs.v1",
+  "source_parent_version": 547,
+  "tool_runtime_libraries": {
+    "lib64/libc++.so": {
+      "bytes": 1058992,
+      "sha256": "2942f62ca6c514aa645a145580872218eac71e859a7b39f38051fc69b99032d8"
+    }
+  },
   "tools": {
     "aapt2": {
       "bytes": 6076216,
@@ -410,5 +466,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 540
+  "version_code": 548,
+  "version_name": "0.548.0-local-bg-litert"
 }
