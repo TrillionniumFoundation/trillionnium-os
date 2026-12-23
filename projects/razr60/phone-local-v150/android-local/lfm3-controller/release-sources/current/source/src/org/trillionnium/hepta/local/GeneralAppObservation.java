@@ -1423,7 +1423,9 @@ final class GeneralAppObservation implements AutoCloseable {
             try{productInput=targetBound&&calendarNode==null?run.product.prepareInputContext(this.evidence,fresh.evidence,
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
             catch(GeneralAppProductQuery.InputChanged changed){throw new StaleFrame(changed.getMessage());}
-            final PreparedAxTarget preparedAx=targetBound?new PreparedAxTarget(fresh,selected,originalActionDeadline,calendarNode):null;
+            final ProductHomeFinalInput productHome=productHomeOpen?new ProductHomeFinalInput(this,action,modelRunId):null;
+            final PreparedAxTarget preparedAx=targetBound?new PreparedAxTarget(fresh,selected,originalActionDeadline,calendarNode,productHome):null;
+            need(productHome==null||preparedAx!=null,"GENERAL_PRODUCT_FINAL_HOME_AX_REQUIRED");
             String attempt=UUID.randomUUID().toString();JSONObject receipt=new JSONObject().put("schema","hepta.general-app-action-attempt.v1")
                     .put("attempt_id",attempt).put("task_id",run.task).put("generation",run.resource.generation).put("model_run_id",modelRunId)
                     .put("owner_sha256",run.intent.ownerSha256).put("authorization_sha256",run.authorization.sha256)
@@ -1450,7 +1452,7 @@ final class GeneralAppObservation implements AutoCloseable {
             try(FinalInputRead finalRead=preparedAx==null?fresh.finalInputRead(originalActionDeadline,"GENERAL_APP_ACTION",receipt):fresh.finalInputRead(preparedAx,receipt)){
                 final Node target=preparedAx==null?finalInputNode(fresh.graph,finalRead.graph,selected,"GENERAL_APP_ACTION"):finalRead.boundNode;
                 need(target!=null,"GENERAL_APP_FINAL_AX_TARGET_MISSING");
-                finalRead.graph.requireNodeCurrent(target);run.requireCurrent();
+                finalRead.requireNodeCurrent(target);run.requireCurrent();
                 if(flightInput!=null)try{
                     receipt.put("flight_input_context",flightInput.finish(finalRead.graph.json(),finalRead.graph.sha256,
                             finalRead.graph.window.set.rows,finalRead.graph.window.set.sha256,finalRead.graph.window.display,
@@ -1923,12 +1925,33 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("graph_sha256",JSONObject.NULL).put("window_set_sha256",JSONObject.NULL)
                 .put("original_window_ownership",new JSONObject(after.evidence()))
                 .put("proof_renewed",false).put("graph_reads",0).put("input_or_model_replayed",false);
-        receipt.put("final_input_read",audit);Graph current=null;
+        receipt.put("final_input_read",audit);Graph current=null;ProductFinalAxReadProof productProof=null;
         try{
             final long began=SystemClock.elapsedRealtime();
             final long deadline=finalInputReadDeadline(began,originalDeadline,run.workDeadline(),resource.expires,after.expiresElapsedMs);
             audit.put("started_elapsed_ms",began).put("read_deadline_elapsed_ms",deadline).put("graph_reads",1);
-            if(prepared==null&&target!=null&&target.calendarOpen!=null){
+            if(prepared==null&&target!=null&&target.productHome!=null){
+                final PreparedAxTarget retainedTarget=target;
+                final ProductFinalAxReadProof[] checked=new ProductFinalAxReadProof[1];
+                current=readProductFinalAx(new ProductFinalAxReadPort<Graph>(){
+                    public Graph read()throws Exception{
+                        checked[0]=null;return Graph.read(run,deadline);
+                    }
+                    public void validate(Graph complete)throws Exception{
+                        retainedTarget.requireCurrent();
+                        Node live=currentAxTarget(graph,complete,retainedTarget.selected,code+"_AFTER_INTENT");
+                        complete.requireNodeCurrent(live);
+                        retainedTarget.productHome.requireCurrent(GeneralAppObservation.this);
+                        ProductSearchFields currentHome=GeneralAppProductSearchTool.currentHomeFields(run,complete.json(),complete.window.id);
+                        freshNeed(productHomeEntry.sameHome(currentHome)&&currentHome.open.id.equals(live.id),
+                                "GENERAL_PRODUCT_HOME_ENTRY_CHANGED_AT_INPUT");
+                        checked[0]=new ProductFinalAxReadProof(retainedTarget,complete,live);
+                    }
+                    public void requireCurrent()throws Exception{retainedTarget.requireCurrent();}
+                    public long now(){return SystemClock.elapsedRealtime();}
+                },began,deadline,code,audit);
+                productProof=checked[0];need(productProof!=null,"GENERAL_PRODUCT_FINAL_AX_PROOF_MISSING");
+            }else if(prepared==null&&target!=null&&target.calendarOpen!=null){
                 final PreparedAxTarget retainedTarget=target;
                 current=readCalendarFinalGraph(new FinalGraphReadPort<Graph>(){
                     public Graph read()throws Exception{return Graph.read(run,deadline);}
@@ -1945,18 +1968,143 @@ final class GeneralAppObservation implements AutoCloseable {
             else{
                 target.requireCurrent();boundNode=currentAxTarget(graph,current,target.selected,code+"_AFTER_INTENT");
                 audit.put("current_node_id",boundNode.id).put("current_node_path",boundNode.path);
+                if(target.productHome!=null){
+                    need(productProof!=null,"GENERAL_PRODUCT_FINAL_AX_PROOF_MISSING");
+                    productProof.requireCurrent(target,current,boundNode);
+                    audit.put("product_final_node_path_verified",true)
+                            .put("product_final_node_path_checked_within_original_read",true)
+                            .put("product_original_prepared_observation_id",target.observed.id);
+                }
                 if(target.calendarOpen!=null){
                     audit.put("calendar_open_form",target.calendarOpen.requireFinalOpen(this,current,target.selected,boundNode))
                             .put("calendar_open_form_live_identity_verified",true);
                 }
             }
-            FinalInputRead result=new FinalInputRead(this,resource,current,began,ended,deadline,code,target,boundNode);
+            FinalInputRead result=new FinalInputRead(this,resource,current,began,ended,deadline,code,target,boundNode,productProof);
             result.requireReady();current=null;return result;
         }finally{
             if(audit.isNull("finished_elapsed_ms"))audit.put("finished_elapsed_ms",SystemClock.elapsedRealtime());
             if(current!=null)current.close();
         }
     }
+    /** Only the retained typed product OPEN_SEARCH preparation calls this port.
+     * read() returns a complete graph or recycles every partial handle.
+     * validate() rebinds the original prepared target/ancestors/subtree and
+     * validates the current AX path, without claiming or issuing any input.
+     * Both possible refresh failures share one original clock and one retry. */
+    interface ProductFinalAxReadPort<T extends AutoCloseable> {
+        T read()throws Exception;
+        void validate(T current)throws Exception;
+        void requireCurrent()throws Exception;
+        long now();
+    }
+
+    static <T extends AutoCloseable>T readProductFinalAx(
+            ProductFinalAxReadPort<T> port,long began,long deadline,
+            String code,JSONObject audit)throws Exception{
+        need(port!=null&&audit!=null,"GENERAL_PRODUCT_FINAL_AX_PORT_REQUIRED");
+        JSONArray passes=new JSONArray();audit.put("product_final_ax_passes",passes)
+                .put("original_started_elapsed_ms",began).put("original_deadline_elapsed_ms",deadline)
+                .put("maximum_complete_reads",2).put("input_or_model_replayed",false)
+                .put("original_deadlines_extended",false).put("grants_action_authority",false);
+        for(int index=0;index<2;index++){
+            port.requireCurrent();long passStarted=port.now();
+            requireFinalInputTime(began,began,passStarted,deadline,code);
+            audit.put("graph_reads",index+1);
+            JSONObject pass=new JSONObject().put("ordinal",index+1)
+                    .put("started_elapsed_ms",passStarted).put("complete_graph",false)
+                    .put("target_and_path_verified",false).put("retained",false)
+                    .put("phase","complete_graph");passes.put(pass);
+            T current=null;boolean retained=false;StaleFrame discarded=null;long lastObserved=passStarted;
+            try{
+                current=port.read();need(current!=null,"GENERAL_PRODUCT_FINAL_AX_GRAPH_UNKNOWN");
+                pass.put("complete_graph",true).put("phase","target_and_path");
+                port.requireCurrent();long graphFinished=port.now();
+                requireFinalInputTime(began,lastObserved,graphFinished,deadline,code);lastObserved=graphFinished;
+                pass.put("graph_finished_elapsed_ms",graphFinished);
+                port.validate(current);pass.put("target_and_path_verified",true);
+                port.requireCurrent();long finished=port.now();
+                requireFinalInputTime(began,lastObserved,finished,deadline,code);lastObserved=finished;
+                pass.put("finished_elapsed_ms",finished).put("retained",true);
+                retained=true;return current;
+            }catch(StaleFrame failure){
+                pass.put("failure_code",failure.getMessage());
+                if(index!=0||!failure.finalNodeRefresh||failure.initialRootRefresh
+                        ||!"GENERAL_APP_NODE_REFRESH_STALE".equals(failure.getMessage()))throw failure;
+                discarded=failure;
+            }finally{
+                if(!retained&&current!=null){
+                    try{current.close();pass.put("returned_graph_closed",true);}
+                    catch(Exception cleanup){throw new IllegalStateException("GENERAL_PRODUCT_FINAL_AX_CLOSE_UNKNOWN",cleanup);}
+                }
+                if(!pass.has("finished_elapsed_ms"))pass.put("finished_elapsed_ms",port.now());
+            }
+            need(discarded!=null,"GENERAL_PRODUCT_FINAL_AX_DISCARD_UNKNOWN");
+            long failedAt=port.now();requireFinalInputTime(began,lastObserved,failedAt,deadline,code);
+            port.requireCurrent();long replacementAt=port.now();
+            requireFinalInputTime(began,failedAt,replacementAt,deadline,code);
+            audit.put("discarded_final_ax_read",new JSONObject()
+                    .put("schema","hepta.product-final-ax-read-discard.v1")
+                    .put("reason",discarded.getMessage()).put("phase",pass.getString("phase"))
+                    .put("first_complete_graph",pass.getBoolean("complete_graph"))
+                    .put("failed_read_finished_elapsed_ms",failedAt)
+                    .put("replacement_started_elapsed_ms",replacementAt)
+                    .put("original_started_elapsed_ms",began).put("original_deadline_elapsed_ms",deadline)
+                    .put("partial_graph_reused",false).put("input_or_model_replayed",false)
+                    .put("original_deadlines_extended",false).put("proof_renewed",false)
+                    .put("grants_action_authority",false));
+        }
+        throw new IllegalStateException("GENERAL_PRODUCT_FINAL_AX_ATTEMPT_BOUND");
+    }
+
+
+    /** Private live custody for the original typed OPEN_SEARCH child.
+     * No model field, receipt, saved node ID or pathname constructs this. */
+    private static final class ProductHomeFinalInput {
+        private final GeneralAppObservation source;
+        private final ActionDecision action;
+        private final String modelRun;
+        private final GeneralAppProductSearchTool.Child child;
+        private final Thread thread;
+        private ProductHomeFinalInput(GeneralAppObservation source,ActionDecision action,String modelRun)throws Exception{
+            GeneralAppProductSearchTool.requireHomeChild(source,action,modelRun);
+            this.source=source;this.action=action;this.modelRun=modelRun;
+            this.child=(GeneralAppProductSearchTool.Child)action.toolChildOrigin;
+            this.thread=Thread.currentThread();
+        }
+        private void requireCurrent(GeneralAppObservation prepared)throws Exception{
+            need(Thread.currentThread()==thread&&prepared!=null&&source!=prepared
+                    &&source.run==prepared.run&&source.run.resource==prepared.run.resource
+                    &&action.toolChildOrigin==child,"GENERAL_PRODUCT_FINAL_HOME_CUSTODY");
+            source.requireProductSearchWorkflowSource();prepared.requireProductSearchWorkflowSource();
+            GeneralAppProductSearchTool.requireHomeChild(source,action,modelRun);
+            need(source.productHomeEntry!=null&&prepared.productHomeEntry!=null
+                    &&source.productHomeEntry.sameHome(prepared.productHomeEntry),
+                    "GENERAL_PRODUCT_FINAL_HOME_PREPARATION_CHANGED");
+        }
+    }
+
+    /** This object is created only after the complete returned graph's original
+     * target, ancestor path and pinned home group have all been checked.
+     * It binds the exact graph/node objects, and grants no DispatchClaim. */
+    private static final class ProductFinalAxReadProof {
+        private final PreparedAxTarget target;
+        private final Graph graph;
+        private final Node node;
+        private ProductFinalAxReadProof(PreparedAxTarget target,Graph graph,Node node)throws Exception{
+            need(target!=null&&target.productHome!=null&&graph!=null&&node!=null,
+                    "GENERAL_PRODUCT_FINAL_AX_PROOF_CUSTODY");
+            this.target=target;this.graph=graph;this.node=node;requireCurrent(target,graph,node);
+        }
+        private void requireCurrent(PreparedAxTarget actual,Graph current,Node selected)throws Exception{
+            need(target==actual&&graph==current&&node==selected&&!graph.closed
+                    &&graph.run==target.observed.run&&graph.nodes.get(node.id)==node,
+                    "GENERAL_PRODUCT_FINAL_AX_PROOF_REBOUND_OR_RETIRED");
+            target.requireCurrent();
+        }
+    }
+
+
     /** Only the retained calendar-open AX preparation calls this port.
      * Failed Graph.read recycled its entire graph and queued handles.
      * The second complete read keeps D's original clock and all later gates. */
@@ -2018,10 +2166,11 @@ final class GeneralAppObservation implements AutoCloseable {
     private static final class PreparedAxTarget {
         final GeneralAppObservation observed;final GeneralAppResource resource;final Node selected;
         final long deadline;final Thread thread;private boolean readIssued;
-        final GeneralAppCalendarDateTool.Child calendarOpen;
-        private PreparedAxTarget(GeneralAppObservation observed,Node selected,long deadline,GeneralAppCalendarDateTool.Child calendarOpen)throws Exception{
+        final GeneralAppCalendarDateTool.Child calendarOpen;final ProductHomeFinalInput productHome;
+        private PreparedAxTarget(GeneralAppObservation observed,Node selected,long deadline,GeneralAppCalendarDateTool.Child calendarOpen,ProductHomeFinalInput productHome)throws Exception{
             this.observed=observed;this.resource=observed.run.resource;this.selected=selected;
-            this.deadline=deadline;this.thread=Thread.currentThread();this.calendarOpen=calendarOpen;requireCurrent();
+            this.deadline=deadline;this.thread=Thread.currentThread();this.calendarOpen=calendarOpen;this.productHome=productHome;
+            need(calendarOpen==null||productHome==null,"GENERAL_APP_AX_PREPARATION_DOMAIN");requireCurrent();
         }
         void requireCurrent()throws Exception{
             observed.run.requireCurrent();
@@ -2032,6 +2181,7 @@ final class GeneralAppObservation implements AutoCloseable {
                     "GENERAL_APP_AX_PREPARATION_CUSTODY");
             long now=SystemClock.elapsedRealtime();need(now<deadline,"GENERAL_APP_AX_PREPARATION_EXPIRED");
             if(calendarOpen!=null)calendarOpen.grant.requireChild(calendarOpen,false);
+            if(productHome!=null)productHome.requireCurrent(observed);
             observed.after.requireMatches(resource.target(),resource.generation,observed.graph.window.display,
                     observed.graph.window.id,observed.graph.window.task,now);
         }
@@ -2041,10 +2191,10 @@ final class GeneralAppObservation implements AutoCloseable {
     }
     private static final class FinalInputRead implements AutoCloseable{
         final GeneralAppObservation observed;final GeneralAppResource resource;final Graph graph;
-        final long began,ended,deadline;final String code;final PreparedAxTarget target;final Node boundNode;
-        FinalInputRead(GeneralAppObservation observed,GeneralAppResource resource,Graph graph,long began,long ended,long deadline,String code,PreparedAxTarget target,Node boundNode){
+        final long began,ended,deadline;final String code;final PreparedAxTarget target;final Node boundNode;final ProductFinalAxReadProof productProof;
+        FinalInputRead(GeneralAppObservation observed,GeneralAppResource resource,Graph graph,long began,long ended,long deadline,String code,PreparedAxTarget target,Node boundNode,ProductFinalAxReadProof productProof){
             this.observed=observed;this.resource=resource;this.graph=graph;this.began=began;this.ended=ended;this.deadline=deadline;this.code=code;
-            this.target=target;this.boundNode=boundNode;
+            this.target=target;this.boundNode=boundNode;this.productProof=productProof;
         }
         void requireReady()throws Exception{
             observed.run.requireCurrent();
@@ -2053,6 +2203,11 @@ final class GeneralAppObservation implements AutoCloseable {
             long now=SystemClock.elapsedRealtime();requireFinalInputTime(began,ended,now,deadline,code);
             observed.after.requireMatches(resource.target(),resource.generation,graph.window.display,graph.window.id,graph.window.task,now);
             if(target!=null){target.requireCurrent();need(target.observed==observed&&boundNode!=null&&graph.nodes.get(boundNode.id)==boundNode,"GENERAL_APP_FINAL_AX_TARGET_CUSTODY");}
+            if(productProof!=null)productProof.requireCurrent(target,graph,boundNode);
+        }
+        void requireNodeCurrent(Node selected)throws Exception{
+            if(productProof==null){graph.requireNodeCurrent(selected);return;}
+            requireReady();productProof.requireCurrent(target,graph,selected);
         }
         public void close(){graph.close();}
     }

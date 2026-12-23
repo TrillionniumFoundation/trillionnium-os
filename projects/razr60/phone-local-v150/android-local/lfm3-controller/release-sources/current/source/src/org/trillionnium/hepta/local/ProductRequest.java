@@ -15,11 +15,12 @@ final class ProductRequest {
     static final String SCHEMA="hepta.product-search-request.v1";
     static final String RECOGNITION="complete_literal_xiaomi_read_only_query.v1";
     static final int MAX_QUERY_UTF16=32;
-    private static final String PREFIX="(?:请)?(?:帮我)?(?:在|用)小米商城(?:APP|App|app|应用)?(?:里|中|上)?(?:搜索|查询|查找)(?:一下)?[ ]*";
+    private static final String PREFIX="(?:请)?(?:帮我)?(?:(?:在|用)小米商城(?:APP|App|app|应用)?(?:里|中|上)?|打开小米商城(?:APP|App|app|应用)?[，,]?[ ]*)(?:搜索|查询|查找)(?:一下)?[ ]*";
     private static final String RESTRICTIONS="只查询[，,]不购买[、，,]不提交订单[、，,]不支付[。.]?";
     private static final String SUFFIX="(?:[。.]|[，,][ ]*"+RESTRICTIONS
             +"|[，,][ ]*查看当前搜索结果[。.][ ]*"+RESTRICTIONS
-            +"|[，,][ ]*读取实际商品页面显示的当前(?:售价|价格)并说明商品名称[。.][ ]*"+RESTRICTIONS+")?";
+            +"|[，,][ ]*读取实际商品页面显示的当前(?:售价|价格)并说明商品名称[。.][ ]*"+RESTRICTIONS
+            +"|[，,][ ]*列出(?:当前)?搜索结果中的商品名称和(?:显示)?价格(?:[。.]|[。.][ ]*"+RESTRICTIONS+")?)?";
     private static final Pattern OWNER=Pattern.compile(PREFIX+"(?:“([^”\\r\\n]+)”|\"([^\"\\r\\n]+)\"|([^“”\"，,。；;\\r\\n]+?))"+SUFFIX);
     final String owner,ownerSha256,packageName,query,recognition,contractSha256;
     final int queryStartUtf16,queryEndUtf16;

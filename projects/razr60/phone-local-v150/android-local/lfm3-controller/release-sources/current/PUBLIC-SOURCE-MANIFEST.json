@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4513,
-      "sha256": "67cd381d8594fdc4285a09e9389e871a7b038523a8eba6c0d21a940d4d39cb54"
+      "sha256": "39151248dbd00ef00bfa2d1dbc96c0b1b91775e3d8a7c5637ff8cf0634446d3b"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -1285,8 +1285,8 @@
       "sha256": "0fa552698a488e04ad632ceda1449650796a3aa6c0acde742660f36a014a2d28"
     },
     "src/org/trillionnium/hepta/local/GeneralAppNoteFields.java": {
-      "bytes": 27417,
-      "sha256": "9ad0a722790f5312f68d29a1b816dbd2e318fdea4c285ece53c1acd4c10fc0a3"
+      "bytes": 27418,
+      "sha256": "de7953b1d8fd32b53c8a9d5bb716a921ad33bc3b638fb842044df7e3818b5df7"
     },
     "src/org/trillionnium/hepta/local/GeneralAppNoteModelCleanup.java": {
       "bytes": 7002,
@@ -1305,8 +1305,8 @@
       "sha256": "6eda559732a194ad48d7f999dc5e6640fbfbb4f2757c80f3c8bd9907df8c5bb6"
     },
     "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
-      "bytes": 192550,
-      "sha256": "469e5ce921d55e14263a4b6f06548bb23be91f1927313d8198d129ee566213a6"
+      "bytes": 203130,
+      "sha256": "87bebe1210de994755accdbf1a3725e50824c1c307433d6f0a1e74fe42344c31"
     },
     "src/org/trillionnium/hepta/local/GeneralAppPermissionPreparation.java": {
       "bytes": 11212,
@@ -1945,8 +1945,8 @@
       "sha256": "de9f83675565015e98519f78c21565b37bd1ce8e4ec0fd92897e65e8afac6b2b"
     },
     "src/org/trillionnium/hepta/local/NotesOwnerIntent.java": {
-      "bytes": 35473,
-      "sha256": "bb44be1cc6b550b2f0aeb90954768bcf0a88b266d548e1c9f44147505d17ad79"
+      "bytes": 35556,
+      "sha256": "3cbf475b54cb1945ec08e3ffb3218fb3f38d93a3701a332f686466efa6841f93"
     },
     "src/org/trillionnium/hepta/local/NotesTaskPhaseGuard.java": {
       "bytes": 19949,
@@ -2045,8 +2045,8 @@
       "sha256": "e26ea7ba9b8b96d41958102df5f2888954be7f213159c8cc64d6cab4df663c38"
     },
     "src/org/trillionnium/hepta/local/ProductRequest.java": {
-      "bytes": 4727,
-      "sha256": "7d44fe3e58f11cba28c6eb36d5956821d1984c83e9a204b7ec3ae9b1b8e8be14"
+      "bytes": 4913,
+      "sha256": "0a29ef8c8edafd3494f57296fc9ab6c6546bf897725801feee4ba8012c92689d"
     },
     "src/org/trillionnium/hepta/local/ProductSearchFields.java": {
       "bytes": 24142,
@@ -2534,6 +2534,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 632,
-  "version_code": 524,
-  "version_name": "0.524.0-local-bg-litert"
+  "version_code": 525,
+  "version_name": "0.525.0-local-bg-litert"
 }

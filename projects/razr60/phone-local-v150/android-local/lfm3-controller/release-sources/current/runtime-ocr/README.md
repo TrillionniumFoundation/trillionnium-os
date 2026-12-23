@@ -1,4 +1,4 @@
-This is the retained 523 runtime recipe. Version 524 preserves these bytes; the following describes the original 523 change.
+This is the retained 523 runtime recipe. Version 525 preserves these bytes; the following describes the original 523 change.
 
 # OCR minimum recognition canvas
 

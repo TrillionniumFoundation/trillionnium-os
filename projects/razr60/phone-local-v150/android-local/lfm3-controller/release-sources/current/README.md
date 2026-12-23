@@ -1,52 +1,75 @@
-# Hepta 524 source candidate
+# Hepta 525 source candidate
 
-This candidate inherits the complete 523 production source and runtime. Its
-production changes are confined to two note-owner parsers and the Android
-version fields.
+This public projection combines the 524 typed Xiaomi search preparation and
+read-only request grammar with the complete named Notally new-note grammar.
+The owner source parent is the Xiaomi 524 variant. Relative to the previously
+published Notally 524 commit, four Java files and the Android version fields
+change.
 
-## Note request behavior
+## Typed Xiaomi search preparation
 
-The named Notally request grammar now accepts Notally, NotallyX and
-com.philkes.notallyx. A complete new-note request may end with the bounded
-restriction “只创建这条测试备忘录，不修改已有笔记。” after its save, reopen
-and verify workflow. The equivalent supported note/备忘录 variants are
-defined by the checked source grammar.
+Only an existing live typed OPEN_SEARCH child can use the final AX read
+replacement. A failed node refresh during the complete graph read or the
+subsequent target path validation may discard one entire read and obtain a
+new complete graph. The original start time, 2.5-second freshness bound and
+action, workflow, lease and ownership-proof deadlines are retained.
 
-Title and body are read from the exact original owner string and retain their
-UTF-16 spans. The restriction applies to the new note; it does not become a
-global write prohibition. Global no-write requests, unknown application
-names, conditional requests, mixed deletion actions and quoted data that
-contains instruction-like text remain rejected. Parsing alone grants no tool
-authority. Current task, profile, display and origin guards remain required.
+The replacement must satisfy the existing live node identity, ordered
+ancestor path, target subtree, window set and pinned home search-group
+checks. A matching label or resource ID cannot select another node. Initial window-root
+refresh failures, changed ownership, changed identity or meaning, expired
+time, uncertain cleanup and a second failed refresh stop the action.
+There is still one action claim and one possible input dispatch. A valid
+initial scoped Back may precede the typed OPEN_SEARCH; it is never replayed.
+Ordinary model clicks and other input domains keep their previous behavior.
 
-The 523 ordinary entry, model-menu guidance, numeric ownership checks,
-calendar observation logic and local model selection are retained. There is
-no change to model weights, model authority, networking permission, display
-isolation or cleanup behavior.
+The data-only product request grammar also accepts the complete
+“打开小米商城…搜索” form and a bounded request to list search-result names
+and displayed prices. Exact original query spans, the 32 UTF-16-unit limit,
+package matching and rejection of unquoted compound business actions remain.
+These parsed parameters do not grant Android input authority.
 
-## Build and bounded regression evidence
+## Named Notally new notes
 
-The public projection contains 632 production files and 505 Java sources.
-The explicit-input rebuild must reproduce all 2,272 application classes,
+Notally, NotallyX and the pinned package alias are recognized without ASCII
+case sensitivity. A complete new-note save, reopen and verify instruction may
+end with the existing-note-only restriction. The optional preceding clause
+may say “只创建这条…” or “只创建本次这条…”.
+
+Title and body retain their exact original UTF-16 spans. Global no-write,
+unknown application prefixes, conditions, multiple notes/apps, additional
+modification or deletion, and later actions remain refused. Instruction-like
+text inside a quoted body remains data. Parsing alone grants no tool authority;
+the original task and current app, profile, display and origin guards remain.
+
+## Rebuild and evidence boundary
+
+The public source projection has 632 production files and 505 Java sources.
+The explicit-input reconstruction reproduces all 2,276 application classes,
 the complete application JAR, primary DEX and compiled resources of the
-524 owner candidate. The public APK has a distinct source identity and omits
-private qualification assets, so its whole-file hash differs.
+qualified 525 owner artifact. Its unsigned diagnostic APK uses a different
+public build identity and omits private qualification assets, so it is not
+the separately signed owner APK.
 
-All 81 runtime members are byte-identical to 523, including classes2.dex and
-all 60 shared libraries (56 under lib/arm64-v8a and four in LiteRT assets).
-The minimum OCR canvas width of 320 is inherited unchanged. The historical
-523 OCR recipe and receipt are retained as runtime provenance; they are not
-a new runtime modification or a phone result for 524.
+All 81 runtime members retain their published 524 bytes, including classes2.dex
+and all 60 shared libraries. The historical 523 OCR minimum-width-320 recipe
+is inherited unchanged. This release changes no native binary or model weight.
 
-The complete 524 JAR is qualified with 33 numeric Notally-origin checks,
-54 model-menu filesystem checks, 26 note-owner grammar cases with 185
-assertions, and 10 private original-image geometry cases with 1,371 checks.
-The geometry and grammar qualification sources and private records remain in
-the owner's retained build evidence. The public 33- and 54-check test sources
-are retained. No production stubs, model inference or phone operation is
-used by these host checks.
+The existing complete 525 JAR results include 69 final-AX read cases with
+15,507 assertions, 39 product-request cases with 186 assertions, 44 scoped
+Notally cases with 1,118 assertions, and 33 numeric Notally-origin checks.
+A focused four-case supplement adds 165 assertions for the new “本次” branch.
+The 44-case Notally producer/consumer pairing and 30 literal-mutation negatives
+are separately retained in the owner's evidence.
 
-Signing, installation, controller admission and actual phone business
-acceptance remain separate. STATUS.json reports this export's scope.
-Private screenshots, task records, credentials and device identifiers are
-not distributed.
+The final-AX tests execute the production read helper with synthetic identity,
+clock and custody ports and retained AX rows. They do not execute Android
+Graph.read, Node.refresh, or the private producer wiring. The retained
+54-check menu report is the original 524 result, not a claimed 525 rerun;
+its production menu classes are byte-identical. Original-image geometry
+qualification is retained from the unchanged relevant 524 classes. Private
+fixtures and qualification records are not included in this source export.
+
+This projection does not sign, install, run a model or operate a phone.
+Controller admission, dynamic main-screen isolation and actual business
+acceptance require separate records. STATUS.json states the export's scope.

@@ -1,20 +1,34 @@
 {
   "android_operations": 0,
-  "assertions": 185,
+  "assertions": 1283,
   "business_acceptance": false,
-  "cases": 26,
+  "cases": 48,
   "compiled_app": {
-    "bytes": 6629285,
-    "sha256": "c5c97918fecb385e55a91149c7dc575f2f345172d3c2ef03e9ab1bdafd066028"
+    "bytes": 6636519,
+    "sha256": "7448932d8abd256411da09927b9f450b38ecfd4c1a2bb3c9feb303fc7a0c9780"
   },
+  "groups": [
+    {
+      "assertions": 1118,
+      "cases": 44,
+      "negative_cases": 29,
+      "positive_cases": 15
+    },
+    {
+      "assertions": 165,
+      "cases": 4,
+      "negative_cases": 2,
+      "positive_cases": 2
+    }
+  ],
   "model_executions": 0,
-  "negative_cases": 15,
+  "negative_cases": 31,
   "passed": true,
   "phone_operations": 0,
-  "positive_cases": 11,
+  "positive_cases": 17,
   "private_fixtures_distributed": false,
   "production_overlay": false,
   "production_stubs": false,
-  "schema": "hepta.notally524.public-owner-grammar-qualification.v1",
-  "scope": "Complete production JAR parser intent, literal UTF-16 fields and rejection cases; original qualified owner fixtures remain in private retained evidence. This result does not grant tool authority."
+  "schema": "hepta.notally525.public-owner-grammar-qualification.v1",
+  "scope": "Original full-JAR named-owner grammar and a four-case supplement for the new benci restriction; exact UTF-16 spans and rejection scope. Parsing does not grant tool authority."
 }
