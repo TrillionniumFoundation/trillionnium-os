@@ -1,41 +1,33 @@
 {
   "application_dex_equal": true,
-  "candidate_kind": "complete-actual525-to531-source-union",
+  "candidate_kind": "two-reviewed-fixes-on-complete531",
   "complete_application_classes": 2288,
   "explicit_input_public_rebuild_passed": true,
   "final_phone_acceptance_status": "not_claimed_by_export",
-  "full_actual531_host_qualification_pending": false,
   "git_publication_performed": false,
-  "historical_installed_predecessor_version_code": 525,
-  "historical_report_versions": {
-    "CTRIP-HOST-TEST-RESULT.json": 530,
-    "NOTALLY-ORIGIN-HOST-TEST-RESULT.json": 525,
-    "NOTE-OWNER-HOST-TEST-RESULT.json": 525,
-    "ROUTING-HOST-TEST-RESULT.json": 527,
-    "UI-ENTRY-HOST-TEST-RESULT.json": 524
-  },
-  "historical_reports_are_current531_qualification": false,
+  "historical_installed_predecessor_version_code": 531,
+  "historical_reports_are_current532_qualification": false,
   "host_qualification_passed": true,
   "host_qualification_report": {
-    "bytes": 7855,
-    "sha256": "16e4bd23238761846b114128d420ed98183ef52796f1c27d76ef1e4101c0d85e"
+    "bytes": 3020,
+    "sha256": "0499e5b24a540e608cee8a7debd2e39e13f60c05ec3440c0d3a771cf1600f408"
   },
   "installed": false,
   "native_runtime_rebuilt_from_source": false,
-  "note": "Exact public531 reconstruction and separately verified full-JAR HOST qualification. This export does not sign, install, execute a model or operate a phone. Device acceptance is recorded separately.",
+  "note": "Unsigned public reconstruction and HOST source qualification only; actual signed installation and phone business acceptance are separate.",
   "owner_signing_and_installation_status_not_inferred": true,
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
   "production_class_and_jar_bytes_equal": true,
-  "public_base_version_code": 530,
+  "public_base_version_code": 531,
   "public_source_verified": true,
   "resources_equal": true,
   "runtime_members_changed": 0,
   "runtime_members_unchanged": 81,
   "schema": "hepta.public-current-status.v1",
   "signed": false,
-  "source_parent_version_code": 525,
+  "source_parent_version_code": 531,
   "status_domain": "public_unsigned_reconstruction_and_HOST_qualification",
-  "version_code": 531,
-  "version_name": "0.531.0-local-bg-litert"
+  "version_code": 532,
+  "version_name": "0.532.0-local-bg-litert"
 }
