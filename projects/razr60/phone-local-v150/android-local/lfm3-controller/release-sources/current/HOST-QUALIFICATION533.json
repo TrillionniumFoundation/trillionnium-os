@@ -1,0 +1,199 @@
+{
+  "application_classes": 2288,
+  "compiled_app": {
+    "bytes": 6688219,
+    "sha256": "99febd2228b07d6463ff4c4bad3aa48b03e8d62de515b0231e695545988c932e"
+  },
+  "evidence_scope": {
+    "all_numbered_cases_are_HOST_boundaries": true,
+    "current_Gemma_consumer_is_model_subcontract_only": true,
+    "current_complete_JAR_groups_and_inherited_groups_distinguished": true,
+    "model_executions": 0,
+    "phone_operations": 0,
+    "private_fixture_or_qualification_record_pins_distributed": false,
+    "production_overlay": false,
+    "read_only_verifier_reexecuted_by_public_export": false,
+    "real_Android_Binder_identity_not_supplied_by_HOST_ports": true,
+    "signed_or_installed_phone_acceptance_not_inferred": true,
+    "tests_reexecuted_by_public_export": false
+  },
+  "historical_OCR_reports_remain_historical": true,
+  "historical_reports": {
+    "CTRIP-HOST-TEST-RESULT.json": {
+      "current533_execution": false,
+      "original_version_code": 530,
+      "report": {
+        "bytes": 1215,
+        "sha256": "c379f55a644092e14a669751c1c0599109dda39f263c622e0b68f5ca699fe4d5"
+      }
+    },
+    "HOST-QUALIFICATION531.json": {
+      "current533_execution": false,
+      "original_version_code": 531,
+      "report": {
+        "bytes": 7855,
+        "sha256": "16e4bd23238761846b114128d420ed98183ef52796f1c27d76ef1e4101c0d85e"
+      }
+    },
+    "HOST-QUALIFICATION532.json": {
+      "current533_execution": false,
+      "original_version_code": 532,
+      "report": {
+        "bytes": 3020,
+        "sha256": "0499e5b24a540e608cee8a7debd2e39e13f60c05ec3440c0d3a771cf1600f408"
+      }
+    },
+    "NOTALLY-ORIGIN-HOST-TEST-RESULT.json": {
+      "current533_execution": false,
+      "original_version_code": 525,
+      "report": {
+        "bytes": 911,
+        "sha256": "642f1dda0be629816a32306c82949e0e8b0e2b95a9f8a858b6a6846e261785f4"
+      }
+    },
+    "NOTE-OWNER-HOST-TEST-RESULT.json": {
+      "current533_execution": false,
+      "original_version_code": 525,
+      "report": {
+        "bytes": 943,
+        "sha256": "34aff03c4f2f1b18ad74566b10b9c0eabe68b1cdaf4879cfe8017fbefcdbfc6a"
+      }
+    },
+    "ROUTING-HOST-TEST-RESULT.json": {
+      "current533_execution": false,
+      "original_version_code": 527,
+      "report": {
+        "bytes": 972,
+        "sha256": "5a5e09fa36e5e7c53d873c8886d05bc98b7bb940f6bc2ba2b1cad0d56351ab6f"
+      }
+    },
+    "UI-ENTRY-HOST-TEST-RESULT.json": {
+      "current533_execution": false,
+      "original_version_code": 524,
+      "report": {
+        "bytes": 963,
+        "sha256": "5b2f9d7277eaeb1cad1c2dfffcb00ed23c28299c3ba98a518b2af1f67a5e051d"
+      }
+    }
+  },
+  "java_sources": 508,
+  "owner_HOST_summary": {
+    "Calendar_live_window_execution": false,
+    "Calendar_preinput_and_fresh_after_input_guards_unchanged": true,
+    "Calendar_return_cases": 58,
+    "Calendar_return_checks": 218,
+    "Mini41_inherited_class_bytes_equal": true,
+    "Mini_signed_and_installed_binding_pending": true,
+    "Notes_consumer_reexecuted": false,
+    "actual_full_jar_classes": 2288,
+    "actual_preinstall_version_expected": 531,
+    "all60_native_bytes_equal_actual531": true,
+    "app47_device_matrix_executed": false,
+    "asset_native_so": 4,
+    "changed_classes_from_qualified534": 2,
+    "changed_source_files_from_installed531": 5,
+    "changed_source_files_from_source532": 3,
+    "complete_source_build": true,
+    "current_Gemma_consumer_checks": 53,
+    "current_Gemma_consumer_pairs": 21,
+    "current_JAR_cases": 255,
+    "current_JAR_checks": 3967,
+    "current_JAR_group_metrics": {
+      "calendar_returned_child": [
+        58,
+        218
+      ],
+      "gemma_owner_subcontract_producer": [
+        27,
+        262
+      ],
+      "notes_closed_policy_plan_legacy": [
+        126,
+        3432
+      ],
+      "xiaomi_home_contract": [
+        44,
+        55
+      ]
+    },
+    "current_idle_inferred": false,
+    "dependency_classes2_dex_unchanged": true,
+    "dynamic_main_screen_parallel_use_tested": false,
+    "fresh_locked_admission_required": true,
+    "functional_controller_deployment_qualified": false,
+    "historical531_three_censuses_and_six_archives_reverified": true,
+    "inherited_534_action_product_metrics": {
+      "action": [
+        38,
+        91
+      ],
+      "product": [
+        67,
+        273
+      ]
+    },
+    "inherited_534_legacy_notes_checks": 150,
+    "inherited_534_legacy_notes_pairs": 44,
+    "inherited_534_notes_consumer_checks": 477,
+    "inherited_534_notes_consumer_pairs": 60,
+    "inherited_math532_metrics": {
+      "linear": [
+        774,
+        791
+      ],
+      "stdin": [
+        25,
+        32
+      ]
+    },
+    "installed": false,
+    "java_sources": 508,
+    "lib_native_so": 56,
+    "live_business_qualified": false,
+    "mathematical_classes_equal_qualified532": 21,
+    "mathematical_tests_reexecuted": false,
+    "model_executions": 0,
+    "native_hardware_execution_independently_verified": false,
+    "native_runtime_tests_reexecuted": false,
+    "no_internet_permission": true,
+    "original_Q03_receipt_files": 6,
+    "passed": true,
+    "phone_operations": 0,
+    "production_overlay": false,
+    "qualified534_and_complete531_evidence_reverified": true,
+    "requires_original_owner_phone_retest": true,
+    "same_current533_Notes_rows_as_paired534": true,
+    "shopping_preview_or_v2_included": false,
+    "signed": false,
+    "source_files": 1775,
+    "source_parent_installed_inferred": false,
+    "source_parent_version_code": 532,
+    "strict_superset_of_qualified534": true,
+    "total_native_so": 60,
+    "unchanged_classes_from_qualified534": 2286,
+    "version_code": 533,
+    "version_name": "0.533.0-local-bg-litert"
+  },
+  "owner_HOST_summary_deployment_fields_are_qualification_snapshot": true,
+  "passed": true,
+  "public_source_files": 635,
+  "public_source_manifest": {
+    "bytes": 114735,
+    "sha256": "cbd44a577b376c3ac466825f4b7c8357408c2f4a97631f22b41cb5f1822957a5"
+  },
+  "schema": "hepta.public533.host-qualification.v1",
+  "subsequent_owner_signature_observation": {
+    "owner_installation_status": "not_inferred_by_export",
+    "owner_signature_adoption_checks": 4,
+    "owner_signed_APK_distributed": false,
+    "owner_signed_apk": {
+      "bytes": 71945315,
+      "sha256": "7b102d3d9b5bd126ee74d030400918e5205a65c175efa5facc55d959e18735f2"
+    },
+    "owner_signed_artifact_verified": true,
+    "owner_signing_repeated": false,
+    "owner_signing_source": "existing_peer_signature",
+    "signer_invocations_by_public_export": 0
+  },
+  "version_code": 533
+}

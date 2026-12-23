@@ -383,7 +383,7 @@ final class GeneralAppCalendarDateTool {
         child.bindAction(action);child.enterService(child.grant.taskId,child.grant.authorizationSha,
                 child.grant.modelRun,child.view.id);
         JSONObject receipt=child.view.dispatch(action,child.grant.modelRun);
-        child.requireObservation(child.view,action,child.grant.modelRun);
+        child.requireReturned(child.view,action,child.grant.modelRun,receipt);
         // History validates the real returned action before any business progress.
         recordAccepted(child.grant.run.actionHistory,child.grant.run.flight,ordinal,child.view.evidence,
                 action,child.grant.modelRun,receipt);
@@ -468,6 +468,61 @@ final class GeneralAppCalendarDateTool {
         void requireObservation(GeneralAppObservation actual,ActionDecision selected,String modelRun){
             need(actual==view&&actual.run==grant.run,"ORIGINAL_CHILD_OBSERVATION");
             requireDispatch(grant.taskId,grant.authorizationSha,modelRun,selected);
+        }
+        /** A returned input may have closed its source window. Retain the live
+         * owner/child and immutable source, but never re-authorize that input by
+         * reading the old window after the effect. New business proof still
+         * requires the separate full-form capture in acceptCalendarSelection. */
+        private void requireReturned(GeneralAppObservation actual,ActionDecision selected,
+                String modelRun,JSONObject receipt)throws Exception {
+            consumeReturned(actual,selected,modelRun,receipt,SystemClock.elapsedRealtime());
+            grant.requireChild(this,point);grant.requireObservation(view);
+            if(point){
+                grant.requireCalendar(view);
+                need(source!=null&&semantics.source==source
+                        &&view.id.equals(source.frame.observationId)
+                        &&boxesSha.equals(hash(boxes(semantics).toString()))&&grant.date.equals(reading.date),
+                        "RETURNED_ORIGINAL_LOCAL_READING");
+                source.requireStoredImage();
+            }
+        }
+        /** Same synchronous Child only. Consumption precedes receipt validation:
+         * a malformed/unknown return never makes the spent child reusable.
+         * This checks returned data; it cannot dispatch or prove the new page. */
+        private synchronized void consumeReturned(GeneralAppObservation actual,ActionDecision selected,
+                String modelRun,JSONObject receipt,long now)throws Exception {
+            need(actual==view&&actual.run==grant.run&&entered&&!finished&&selected==action
+                    &&selected!=null&&selected.toolChildOrigin==this&&grant.modelRun.equals(modelRun),
+                    "EXACT_RETURNED_CHILD");
+            finished=true;
+            need(receipt!=null&&"hepta.general-app-action-attempt.v1".equals(receipt.getString("schema"))
+                    &&"click".equals(receipt.getString("action"))&&Boolean.TRUE.equals(receipt.get("dispatch_attempted"))
+                    &&Boolean.TRUE.equals(receipt.get("accepted"))&&Boolean.FALSE.equals(receipt.get("physical_input"))
+                    &&!receipt.has("error"),"ACTUAL_ACCEPTED_CHILD_RETURN");
+            JSONObject expected=grant.evidence(),before=view.evidence;
+            String attempt=expected.getString(point?"date_attempt_id":"open_attempt_id");
+            need(attempt.matches("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+                    &&attempt.equals(receipt.getString("attempt_id")),"RETURNED_ORIGINAL_ATTEMPT");
+            for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256"})
+                need(expected.getString(key).equals(before.getString(key))
+                        &&expected.getString(key).equals(receipt.getString(key)),"RETURNED_CHILD_"+key);
+            need(view.id.equals(receipt.getString("observation_id"))&&view.id.equals(selected.observationId)
+                    &&modelRun.equals(receipt.getString("model_run_id"))
+                    &&modelRun.equals(receipt.getString("parent_model_run_id"))
+                    &&grant.modelReceiptSha.equals(receipt.getString("model_receipt_sha256"))
+                    &&grant.id.equals(receipt.getJSONObject("tool_workflow").getJSONObject("grant").getString("grant_id")),
+                    "RETURNED_CHILD_ORIGIN");
+            for(String key:new String[]{"display_id","window_id","task_id_android"})
+                need(before.getInt(key)==receipt.getInt(key),"RETURNED_CHILD_"+key);
+            JSONObject window=receipt.getJSONObject("window_ownership");
+            need(window.getInt("display_id")==grant.displayId&&window.getInt("task_id")==grant.androidTask
+                    &&window.getInt("parent_task_id")==grant.parentTask&&window.getInt("full_uid")==grant.targetUid
+                    &&window.getInt("user_id")==10&&grant.taskToken.equals(window.getString("task_token_id")),
+                    "RETURNED_CHILD_WINDOW_OWNER");
+            long ended=receipt.getLong("finished_elapsed_ms");
+            need(ended>=view.completed&&ended<=now&&now<grant.deadline,"RETURNED_CHILD_ORIGINAL_CLOCK");
+            if(point)GeneralAppActionHistory.requireCalendarImageReceipt(before,receipt,view.id,
+                    source.frame.imageSha256,reading.x,reading.y,modelRun);
         }
         long datePreparationDeadline(long proposed)throws Exception {
             need(point,"DATE_DEADLINE_DOMAIN");requireObservation(view,action,grant.modelRun);

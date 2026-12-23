@@ -320,7 +320,13 @@ final class GeneralAppNoteFields {
         String command=fields.command;
         if(fields.ambiguous||UNCLEAR_CREATION_SCOPE.matcher(command).find())return command;
         int existing=existingNotesTail(command);
-        if(existing<0||!creationBeforeExistingRestriction(command.substring(0,existing)))return command;
+        // A private, complete original-owner match already established one
+        // explicit new-note request and its exact literal spans. Its recognized
+        // reopen navigation is not an instruction to edit existing records.
+        // Only the complete final existing-note restriction is scoped here;
+        // the original owner, command and all action gates remain unchanged.
+        if(existing<0||(!fields.closedNotallyCreation
+                &&!creationBeforeExistingRestriction(command.substring(0,existing))))return command;
         StringBuilder global=new StringBuilder(command);
         for(int i=existing;i<command.length();i++)global.setCharAt(i,' ');
         return global.toString();

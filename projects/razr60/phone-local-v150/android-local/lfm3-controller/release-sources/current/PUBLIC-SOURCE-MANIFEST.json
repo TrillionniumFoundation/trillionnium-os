@@ -2,7 +2,7 @@
   "files": {
     "AndroidManifest.xml": {
       "bytes": 4513,
-      "sha256": "ccdcab97e398acbac109e3bd26c36c63b4b74d2bc0b37ee985722ed94a4f5aed"
+      "sha256": "485cc7652e018f6c725543b1e01975b19d8039af71ca12ba650bf0c9b866271e"
     },
     "assets/mobi048-notices/Android-App/LICENSE": {
       "bytes": 2994,
@@ -1225,8 +1225,8 @@
       "sha256": "dffadb709a9216bbf1e1354d62c1b868505ce77d173f96ba00da917df9136b95"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarDateTool.java": {
-      "bytes": 51008,
-      "sha256": "a2322fd12ddbbd5eb717edc472b73d64adc86b5adf408bd8bc6c59fd0cefe18f"
+      "bytes": 55361,
+      "sha256": "f6ffc0615c8a3888222cd8b030cb3f6aeddeb5d1a86a38673c991add6f225779"
     },
     "src/org/trillionnium/hepta/local/GeneralAppCalendarGeometry.java": {
       "bytes": 15476,
@@ -1293,8 +1293,8 @@
       "sha256": "0fa552698a488e04ad632ceda1449650796a3aa6c0acde742660f36a014a2d28"
     },
     "src/org/trillionnium/hepta/local/GeneralAppNoteFields.java": {
-      "bytes": 31778,
-      "sha256": "485d221db0ae75e167a70b79a3755398bbff8c0f738bbbf07ba90c08b4dd3085"
+      "bytes": 32217,
+      "sha256": "437ed066f36b87a59968a02eb4bfbc642ead46d3d96cc8a06cad76fe5b94a01f"
     },
     "src/org/trillionnium/hepta/local/GeneralAppNoteModelCleanup.java": {
       "bytes": 7002,
@@ -2546,6 +2546,6 @@
   "private_inputs_distributed": false,
   "schema": "hepta.public-source.v1",
   "source_count": 635,
-  "version_code": 532,
-  "version_name": "0.532.0-local-bg-litert"
+  "version_code": 533,
+  "version_name": "0.533.0-local-bg-litert"
 }
