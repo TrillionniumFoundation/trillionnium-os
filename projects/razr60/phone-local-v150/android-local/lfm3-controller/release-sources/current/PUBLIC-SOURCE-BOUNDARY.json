@@ -1,54 +1,63 @@
 {
   "credentials_included": false,
-  "exact_projected_source_files": 719,
-  "historical_SOURCE_json_builder_reference": "Identifies the original private-location recipe, not the separately parameterized public copy.",
+  "exact_projected_source_files": 720,
   "model_weights_included": false,
-  "new_exact_native_source_files": {
-    "source/native/runtime-candidates/mobi0510/failclosed-source/REBUILD-NOTES.json": {
-      "bytes": 1897,
-      "sha256": "0642de41d24f976f1007b578f33fcc3aec6b163af2118940c11455e328812d2c"
-    },
-    "source/native/runtime-candidates/mobi0510/failclosed-source/SOURCE.json": {
-      "bytes": 1475,
-      "sha256": "e6aeaadddd9827bac7413fffee5954bf607e9e0b741cedb8002e179364d748a3"
-    },
-    "source/native/runtime-candidates/mobi0510/failclosed-source/common/sampling.cpp": {
-      "bytes": 51186,
-      "sha256": "efc8acab118b0474111019604420f18f2f220e621dec35d8cc9f3ae18d91f44c"
-    },
-    "source/native/runtime-candidates/mobi0510/failclosed-source/generated/runtime-pins.h": {
-      "bytes": 1166,
-      "sha256": "4ac697d0317ef90d84d77caba28a2bd2d7ac3d6dd29135a2689dcdb69270171a"
+  "new_public_production_files": {
+    "src/org/trillionnium/hepta/background/GeneralAppUnlaunchedDisplayRetirement.java": {
+      "bytes": 17950,
+      "sha256": "42fc2af6e2e0cc4c63de12dca41afe3c42c793d9bc909c0b3316b4fb62e63530"
     }
   },
-  "new_private_source_exclusion": {
-    "bytes": 19176,
-    "reason": "Original recipe contains private absolute HOST locations; exact source/header are included and a five-location derivative is supplied separately.",
-    "relative": "native/runtime-candidates/mobi0510/failclosed-source/producer/REBUILD_ARM_R3.py",
-    "sha256": "29bd58198ef929b5701f9170062f49c2726be0eb564e39e3ebe1c571375c9a61"
-  },
-  "original_complete_private_source_files": 1859,
-  "parameterized_recipe": {
-    "all_original_function_bodies_unchanged": true,
-    "arbitrary_path_portability_verified": false,
-    "bytes": 19579,
-    "compiled_or_executed_by_export": false,
-    "fixed_source_tool_and_dependency_checks_unchanged": true,
-    "location_assignments_replaced": 5,
-    "original": {
+  "original_complete_private_source_files": 1860,
+  "private_phone_fixtures_included": false,
+  "private_source_exclusions_unchanged": true,
+  "production_java_sources": 527,
+  "production_source_files_rewritten": 0,
+  "production_source_parent_version_code": 544,
+  "public_base_version_code": 545,
+  "retained_public545_native_source_capsule": {
+    "historical_SOURCE_json_builder_reference": "Identifies the original private-location recipe, not the separately parameterized public copy.",
+    "new_exact_native_source_files": {
+      "source/native/runtime-candidates/mobi0510/failclosed-source/REBUILD-NOTES.json": {
+        "bytes": 1897,
+        "sha256": "0642de41d24f976f1007b578f33fcc3aec6b163af2118940c11455e328812d2c"
+      },
+      "source/native/runtime-candidates/mobi0510/failclosed-source/SOURCE.json": {
+        "bytes": 1475,
+        "sha256": "e6aeaadddd9827bac7413fffee5954bf607e9e0b741cedb8002e179364d748a3"
+      },
+      "source/native/runtime-candidates/mobi0510/failclosed-source/common/sampling.cpp": {
+        "bytes": 51186,
+        "sha256": "efc8acab118b0474111019604420f18f2f220e621dec35d8cc9f3ae18d91f44c"
+      },
+      "source/native/runtime-candidates/mobi0510/failclosed-source/generated/runtime-pins.h": {
+        "bytes": 1166,
+        "sha256": "4ac697d0317ef90d84d77caba28a2bd2d7ac3d6dd29135a2689dcdb69270171a"
+      }
+    },
+    "new_private_source_exclusion": {
       "bytes": 19176,
+      "reason": "Original recipe contains private absolute HOST locations; exact source/header are included and a five-location derivative is supplied separately.",
+      "relative": "native/runtime-candidates/mobi0510/failclosed-source/producer/REBUILD_ARM_R3.py",
       "sha256": "29bd58198ef929b5701f9170062f49c2726be0eb564e39e3ebe1c571375c9a61"
     },
-    "path": "external-sources/mobi0510/failclosed/REBUILD_ARM_R3.py",
-    "requires_complete_original_external_input_cohorts": true,
-    "sha256": "4b43a2da9e51556e7a7ec5633c74d7bd497ac0ac55580edeea22ef1edee32bc0",
-    "whole_inverse_exact": true
+    "parameterized_recipe": {
+      "all_original_function_bodies_unchanged": true,
+      "arbitrary_path_portability_verified": false,
+      "bytes": 19579,
+      "compiled_or_executed_by_export": false,
+      "fixed_source_tool_and_dependency_checks_unchanged": true,
+      "location_assignments_replaced": 5,
+      "original": {
+        "bytes": 19176,
+        "sha256": "29bd58198ef929b5701f9170062f49c2726be0eb564e39e3ebe1c571375c9a61"
+      },
+      "path": "external-sources/mobi0510/failclosed/REBUILD_ARM_R3.py",
+      "requires_complete_original_external_input_cohorts": true,
+      "sha256": "4b43a2da9e51556e7a7ec5633c74d7bd497ac0ac55580edeea22ef1edee32bc0",
+      "whole_inverse_exact": true
+    }
   },
-  "private_phone_fixtures_included": false,
-  "production_java_sources": 526,
-  "production_source_files_rewritten": 0,
-  "production_source_parent_version_code": 543,
-  "public_base_version_code": 544,
-  "schema": "hepta.public545.source-boundary.v1",
-  "version_code": 545
+  "schema": "hepta.public546.source-boundary.v1",
+  "version_code": 546
 }

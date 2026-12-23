@@ -1,0 +1,117 @@
+{
+  "groups": {
+    "notes": {
+      "cases": 50,
+      "checks": 251,
+      "passed": true,
+      "production_origins_verified": true
+    },
+    "product": {
+      "cases": 66,
+      "checks": 434,
+      "passed": true,
+      "production_origins_verified": true
+    },
+    "six-owner": {
+      "cases": 6,
+      "checks": null,
+      "passed": true,
+      "production_origins_verified": true
+    }
+  },
+  "inputs_unchanged": true,
+  "model_calls": 0,
+  "owner_cases": {
+    "bytes": 3169,
+    "sha256": "71fb4f971fcabae7d9964b6981c20b4f78daa09aae52788ea9848171e3cdce30"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "production_jar": {
+    "bytes": 6934428,
+    "sha256": "ce2ea1a3abb5b3df4e16eaa367531f107fd0537aed541230dded9ed7061e6daa"
+  },
+  "production_overlay": false,
+  "schema": "hepta.public546.owner-parser-tests.v1",
+  "scope": "authored HOST parser/proposal/authorization tests; no live resource, model or business proof",
+  "source_verified": {
+    "apk_built": false,
+    "installed": false,
+    "java_source_count": 527,
+    "model_executions": 0,
+    "phone_operations": 0,
+    "schema": "hepta.public-source-verification.v1",
+    "signed": false,
+    "source_count": 720,
+    "source_verified": true,
+    "version_code": 546
+  },
+  "steps": [
+    {
+      "exit": 0,
+      "label": "compile",
+      "seconds": 1.057420744560659,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "product",
+      "seconds": 0.2708392534404993,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 73159,
+        "sha256": "3e1d4f571395df211ec12fdc9391eb2e68be41dcc4653b68597e2eb5820e75db"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "six-owner",
+      "seconds": 0.24972210824489594,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4772,
+        "sha256": "d1e3482b9ec04516c25b82043075a28f6dc59fa6d741a73c5e700b415fcaafa5"
+      }
+    },
+    {
+      "exit": 0,
+      "label": "notes",
+      "seconds": 0.453567486256361,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4454,
+        "sha256": "4edbcc0125a6792f627feaf7ea340d3b257b2853aec49ff1e9e7682deedf9d64"
+      }
+    }
+  ],
+  "test_sources": {
+    "NoteNavigation544Host.java": {
+      "bytes": 8399,
+      "sha256": "22c9274d7f0dccbc5837363625faad6bdb9389299db65a6dd960f390722c319b"
+    },
+    "Product546SixPlanHost.java": {
+      "bytes": 3947,
+      "sha256": "a4d3423a10eea2887c5d8dff5e7de44758273c27d2e43edd8a79150335275945"
+    },
+    "ProductPreviewOwnerHost.java": {
+      "bytes": 11159,
+      "sha256": "0e24adb9b6dbb785fd93629b211813b400a83edfebd1a8c41f2b8f0f581c7400"
+    }
+  }
+}

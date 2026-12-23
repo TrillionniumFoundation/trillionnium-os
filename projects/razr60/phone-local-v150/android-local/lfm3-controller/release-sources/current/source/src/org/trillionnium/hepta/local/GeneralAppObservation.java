@@ -369,6 +369,25 @@ final class GeneralAppObservation implements AutoCloseable {
             JSONArray actions=node.getJSONArray("actions");
             for(int i=0;i<actions.length();i++)if(actions.getInt(i)==16)return true;return false;
         }
+        boolean offersQuery(String id){return active&&"查询机票".equals(labels.get(id));}
+        /** A data-only form projection. It never substitutes for the live
+         * root/query identities checked at both subsequent input reads. */
+        static GeneralAppCalendarOpenForm queryForm(JSONArray rows,int window,String queryId)throws Exception{
+            CtripFlightFields.Page page=CtripFlightFields.inspect(rows,window);
+            freshNeed(CtripFlightFields.FORM.equals(page.phase)&&page.form!=null
+                    &&page.form.query.id.equals(queryId)&&literalQueryControl(row(rows,queryId)),
+                    "GENERAL_FLIGHT_QUERY_COMPLETE_FORM_REQUIRED");
+            GeneralAppCalendarOpenForm form=GeneralAppCalendarOpenForm.inspect(rows,window,page.form.date.id);
+            CtripFlightFields.Node query=page.form.query;
+            // No coordinate input is authorized. An unrelated visible row
+            // covering this actual query control makes its AX action uncertain.
+            for(CtripFlightFields.Node n:page.tree.nodes)
+                if(n.visible&&!n.path.equals(form.rootPath)&&!n.path.startsWith(form.rootPath+"/")
+                        &&!form.rootPath.startsWith(n.path+"/")
+                        &&n.left<query.right&&n.right>query.left&&n.top<query.bottom&&n.bottom>query.top)
+                    throw new StaleFrame("GENERAL_FLIGHT_QUERY_OUTSIDE_OVERLAY");
+            return form;
+        }
         boolean offersClick(String id){return !active||labels.containsKey(id);}
         String label(String id,String original){return labels.containsKey(id)?labels.get(id):original;}
         boolean requiresWholeGraph(String id){return active&&labels.containsKey(id);}
@@ -1242,6 +1261,27 @@ final class GeneralAppObservation implements AutoCloseable {
         }
     }
 
+    /** A query keeps every actual form node, ordered ancestor and the
+     * selected query handle, not merely matching business strings. The same
+     * check runs before the intent and on the final full read before claim. */
+    private static void requireFlightQueryContinuity(Graph original,Graph current,
+            GeneralAppCalendarOpenForm source,GeneralAppCalendarOpenForm fresh,Node query,Node liveQuery)throws Exception{
+        need(source!=null&&fresh!=null&&query!=null&&liveQuery!=null
+                &&original.nodes.get(query.id)==query&&current.nodes.get(liveQuery.id)==liveQuery,
+                "GENERAL_FLIGHT_QUERY_LIVE_CUSTODY");
+        Node root=original.nodes.get(source.rootId);
+        need(root!=null&&root.path.equals(source.rootPath)&&query.path.startsWith(root.path+"/"),
+                "GENERAL_FLIGHT_QUERY_FORM_CUSTODY");
+        Node liveRoot=currentAxTarget(original,current,root,"GENERAL_FLIGHT_QUERY_COMPLETE_FORM");
+        Node target=currentAxTarget(original,current,query,"GENERAL_FLIGHT_QUERY_CONTROL");
+        freshNeed(source.rootPath.equals(fresh.rootPath)&&query.path.equals(liveQuery.path)
+                &&target==liveQuery&&liveRoot.id.equals(fresh.rootId)&&liveRoot.path.equals(fresh.rootPath)
+                &&liveQuery.path.startsWith(liveRoot.path+"/")
+                &&query.path.substring(root.path.length()).equals(liveQuery.path.substring(liveRoot.path.length())),
+                "GENERAL_FLIGHT_QUERY_ROLE_RELATION_CHANGED");
+        source.requireSameAfterLiveContinuity(fresh);
+    }
+
     /** Both roles are rebound only by the existing complete live AX comparison.
      * The returned object retains these exact graphs and handles; serialized
      * IDs or a form projection cannot construct it or select another target. */
@@ -1417,7 +1457,16 @@ final class GeneralAppObservation implements AutoCloseable {
         // Confirmation, notes writes and the arithmetic verifier keep the
         // complete graph binding. Other already-allowed AX actions may use a
         // live identity match; a label/resource ID cannot select a new node.
-        final boolean targetBound=(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
+        // Only an original offered query with independent full-date proof
+        // may use the complete live form instead of unrelated page rows.
+        // The ordinary whole-graph predicate itself remains unchanged.
+        final GeneralAppCalendarOpenForm flightQueryForm="click".equals(action.action)&&calendarNode==null
+                &&!adDismiss&&approval==null&&!notes.supported&&!run.calculator.requiresWholeGraphInput()
+                &&!run.shopping.matched()&&!run.shoppingPreview.matched()
+                &&verdict==GeneralAppActionPolicy.Verdict.ALLOW&&flightFormNavigation.offersQuery(proposed.id)
+                &&run.flight.queryPreparationReady(evidence,proposed.id,SystemClock.elapsedRealtime())
+                ?FlightFormNavigation.queryForm(graph.json(),graph.window.id,proposed.id):null;
+        final boolean targetBound=flightQueryForm!=null||(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
                 &&!run.calculator.requiresWholeGraphInput()&&!flightFormNavigation.requiresWholeGraph(proposed.id)
                 &&!run.shoppingPreview.matched()&&verdict==GeneralAppActionPolicy.Verdict.ALLOW);
         try{
@@ -1469,10 +1518,19 @@ final class GeneralAppObservation implements AutoCloseable {
             if(productHomeOpen)freshNeed(productHomeEntry.sameHome(fresh.productHomeEntry),"GENERAL_PRODUCT_HOME_ENTRY_CHANGED");
             if(calendarNode!=null)freshVerdict=calendarNode.openPolicy(fresh,selected,freshVerdict);
             freshNeed(freshVerdict==verdict,"GENERAL_APP_ACTION_SEMANTICS_CHANGED");
+            final GeneralAppCalendarOpenForm preparedFlightQueryForm;
+            if(flightQueryForm!=null){
+                freshNeed(fresh.flightFormNavigation.offersQuery(selected.id)
+                        &&run.flight.queryPreparationReady(fresh.evidence,selected.id,SystemClock.elapsedRealtime()),
+                        "GENERAL_FLIGHT_QUERY_CURRENT_FULL_DATE_REQUIRED");
+                preparedFlightQueryForm=FlightFormNavigation.queryForm(fresh.graph.json(),fresh.graph.window.id,selected.id);
+                requireFlightQueryContinuity(graph,fresh.graph,flightQueryForm,preparedFlightQueryForm,proposed,selected);
+            }else preparedFlightQueryForm=null;
             final GeneralAppFlightResult.InputContext flightInput;
             try{flightInput=targetBound?run.flight.prepareInputContext(this.evidence,fresh.evidence,
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
             catch(GeneralAppFlightResult.InputChanged changed){throw new StaleFrame(changed.getMessage());}
+            need(flightQueryForm==null||flightInput!=null,"GENERAL_FLIGHT_QUERY_LIVE_INPUT_CONTEXT_REQUIRED");
             final GeneralAppProductQuery.InputContext productInput;
             try{productInput=targetBound&&calendarNode==null?run.product.prepareInputContext(this.evidence,fresh.evidence,
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
@@ -1512,6 +1570,11 @@ final class GeneralAppObservation implements AutoCloseable {
                 final Node target=preparedAx==null?finalInputNode(fresh.graph,finalRead.graph,selected,"GENERAL_APP_ACTION"):finalRead.boundNode;
                 need(target!=null,"GENERAL_APP_FINAL_AX_TARGET_MISSING");
                 finalRead.requireNodeCurrent(target);run.requireCurrent();
+                if(preparedFlightQueryForm!=null){
+                    GeneralAppCalendarOpenForm finalForm=FlightFormNavigation.queryForm(
+                            finalRead.graph.json(),finalRead.graph.window.id,target.id);
+                    requireFlightQueryContinuity(fresh.graph,finalRead.graph,preparedFlightQueryForm,finalForm,selected,target);
+                }
                 if(flightInput!=null)try{
                     receipt.put("flight_input_context",flightInput.finish(finalRead.graph.json(),finalRead.graph.sha256,
                             finalRead.graph.window.set.rows,finalRead.graph.window.set.sha256,finalRead.graph.window.display,

@@ -18,6 +18,7 @@ final class ProductRequest {
     private static final String PREFIX="(?:请)?(?:帮我)?(?:(?:在|用)小米商城(?:APP|App|app|应用)?(?:里|中|上)?|打开小米商城(?:APP|App|app|应用)?[，,]?[ ]*)(?:搜索|查询|查找)(?:一下)?[ ]*";
     private static final String RESTRICTIONS="只查询[，,]不购买[、，,]不提交订单[、，,]不支付[。.]?";
     private static final String SUFFIX="(?:[。.]|[，,][ ]*"+RESTRICTIONS
+            +"|，查看搜索结果和商品信息。只做搜索与预览，不加购物车、不下单、不支付。"
             +"|[，,][ ]*查看当前搜索结果[。.][ ]*"+RESTRICTIONS
             +"|[，,][ ]*读取实际商品页面显示的当前(?:售价|价格)并说明商品名称[。.][ ]*"+RESTRICTIONS
             +"|[，,][ ]*列出(?:当前)?搜索结果中的商品名称和(?:显示)?价格(?:[。.]|[。.][ ]*"+RESTRICTIONS+")?)?";

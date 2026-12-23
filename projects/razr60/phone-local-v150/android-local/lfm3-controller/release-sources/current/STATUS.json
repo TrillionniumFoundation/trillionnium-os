@@ -1,14 +1,22 @@
 {
-  "added_native_members": 11,
+  "actual_installed_predecessor_reference": 544,
   "application_dex_equal": true,
-  "complete_application_classes": 2365,
-  "current545_installation_pending": true,
-  "current545_phone_acceptance_pending": true,
+  "complete_application_classes": 2372,
+  "current546_installation_pending": true,
+  "current546_phone_acceptance_pending": true,
+  "current_native_added": 0,
+  "current_native_replaced": 0,
+  "current_native_retained": 71,
   "dependency_dex_equal": true,
   "explicit_input_public_rebuild_passed": true,
-  "formal545_qualification_passed": true,
+  "formal546_qualification_passed": true,
+  "formal546_qualification_status": "passed_original_receipt",
   "git_publication_performed_by_export_preparation": false,
-  "git_publication_receipt_scope": "Branch publication is a separate compare-and-swap operation; this field describes only export preparation.",
+  "historical_native_origin": {
+    "added": 11,
+    "replaced": 2,
+    "retained": 58
+  },
   "historical_report_versions": {
     "CTRIP-HOST-TEST-RESULT.json": 530,
     "HOST-QUALIFICATION531.json": 531,
@@ -18,75 +26,81 @@
     "HOST-QUALIFICATION538.json": 538,
     "HOST-QUALIFICATION541.json": 541,
     "HOST-QUALIFICATION544.json": 544,
+    "HOST-QUALIFICATION545.json": 545,
     "NOTALLY-ORIGIN-HOST-TEST-RESULT.json": 525,
     "NOTE-OWNER-HOST-TEST-RESULT.json": 525,
     "ROUTING-HOST-TEST-RESULT.json": 527,
     "UI-ENTRY-HOST-TEST-RESULT.json": 524
   },
-  "historical_reports_are_current545_qualification": false,
-  "historical_signing_predecessor_version_code": 543,
+  "historical_reports_are_current546_qualification": false,
   "host_qualification_passed": true,
   "host_qualification_report": {
-    "bytes": 10159,
-    "sha256": "ce7fabec7d2099c6866f5243aafcaddc1909061b48fc606d62ba3db7780b207f"
+    "bytes": 10570,
+    "sha256": "3d03851f897402088d8d3c7833362e39f5f3b83f034b02bdc72634fb52bd4397"
   },
-  "java_sources": 526,
-  "last_verified_installed_cohort": {
-    "current_controller_publication_inferred": false,
-    "current_idle_inferred": false,
-    "original_installed_cohort_verified": true,
-    "original_receipt_replay": {
-      "bytes": 82275,
-      "sha256": "9d93a74ed525ed90c51b0c02c35e17208a15a260f24dcd33b62094b68d42e2ba"
-    },
-    "target545_installation_inferred": false,
-    "version_code": 544
-  },
-  "native_bytes_equal544": true,
+  "inherited_public_authored_tests_executed_as546": false,
+  "java_sources": 527,
   "native_members": 71,
-  "note": "The complete production 545 JAR, public unsigned reconstruction, original HOST qualification and actual standard production signature are verified separately. No 545 phone installation or business acceptance is claimed. Historical reports retain their original version, failures and pending fields.",
-  "owner_installation_status": "545_not_installed_by_this_export; last_verified_installed_cohort_544",
+  "new_authored_parser_sources": 3,
+  "new_authored_parser_test_groups": {
+    "notes": {
+      "cases": 50,
+      "checks": 251,
+      "passed": true,
+      "production_origins_verified": true
+    },
+    "product": {
+      "cases": 66,
+      "checks": 434,
+      "passed": true,
+      "production_origins_verified": true
+    },
+    "six-owner": {
+      "cases": 6,
+      "checks": null,
+      "passed": true,
+      "production_origins_verified": true
+    }
+  },
+  "note": "Actual complete546 build, original HOST qualification and production signature have separate receipts. Public reconstruction remains unsigned and uninstalled. No546 business acceptance is claimed; older version phone successes are historical.",
+  "owner_installation_status": "546_installation_pending_not_inferred_by_export",
   "owner_signature": {
     "all_commands_succeeded": true,
     "automatic_retry": false,
     "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+    "expected_installed_predecessor_version": 544,
     "no_internet_permission": true,
     "original_product_payload_unchanged": true,
     "passed": true,
     "signed": true,
     "signed_apk": {
-      "bytes": 80113568,
-      "sha256": "b72384d0f48ebfc33d91cb7101070ec927b1638e5f7f867acd8056606c3aaea6"
+      "bytes": 80121760,
+      "sha256": "ba31053f87e78109585f7371d297763fd40f1308b40e74b8e5aa7d815a422b37"
     },
     "signer_invocations": 1,
-    "signing_historical_predecessor_version": 543,
     "signing_receipt": {
-      "bytes": 4953,
-      "sha256": "a73c952a1915b5b8be2d12369721ad2e690b8ee6a25cf5ee9e42c1c12da2eda8"
+      "bytes": 4916,
+      "sha256": "a62b874c825a1f572831e3caf9007bd186fc02e3cebf3c422c30becef46c6e2a"
     },
     "standard_commands": 7,
-    "version_code": 545
+    "version_code": 546
   },
   "owner_signature_status": "actual_standard_signature_passed",
   "phone_acceptance_claimed_by_export": false,
   "private_device_qualification_distributed": false,
   "production_classes_equal": true,
   "public_authored_test_sources_preserved": 6,
-  "public_authored_tests_executed_as545": false,
-  "public_base_version_code": 544,
+  "public_base_version_code": 545,
   "public_reconstruction_installed": false,
   "public_reconstruction_signed": false,
   "public_source_verified": true,
-  "replaced_native_members": 2,
   "resources_equal": true,
-  "retained_native_members": 58,
   "runtime_members": 92,
   "schema": "hepta.public-current-status.v1",
-  "source_files": 719,
-  "source_parent_version_code": 543,
-  "source_publication_identity": "The Git commit containing this STATUS.json identifies the published source tree. The export-preparation flag is not the state of that Git publication.",
-  "status_domain": "public_source_reconstruction_and_original_production_HOST_signature_evidence",
-  "version_code": 545,
-  "version_name": "0.545.0-local-bg-litert",
+  "source_files": 720,
+  "source_parent_version_code": 544,
+  "source_publication_identity": "The commit containing this file identifies source publication. The export-stage field does not assert the state of the separate Git update.",
+  "version_code": 546,
+  "version_name": "0.546.0-local-bg-litert",
   "whole_application_JAR_equal": true
 }

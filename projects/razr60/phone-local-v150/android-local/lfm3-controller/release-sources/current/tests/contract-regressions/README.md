@@ -29,3 +29,11 @@ Compile these two sources using Java 17 --release 17 and the same complete-JAR/d
 ## Version scope in public 545
 
 All six source files above are preserved byte-for-byte from public544. This export has not rerun them and does not relabel their historical results as 545 execution. In particular, PublicCalendarDateOnlyV2Test belongs to the 544 field dialect; use its original 544 JAR to reproduce that historical result. The 545 paired reading keeps a distinct current nullable-auxiliary contract. Its actual complete-JAR legacy/current/date/flight qualification is summarized in HOST-QUALIFICATION545.json. Private original phone fixtures remain excluded, and no old expectation was edited to manufacture a new pass.
+
+## New 546 owner parser contracts
+
+Three additional authored HOST sources are included: `ProductPreviewOwnerHost.java`, `Product546SixPlanHost.java` and `NoteNavigation544Host.java`. The last name reflects its original development case; it executes against the complete 546 JAR and the explicit 546 owner case file here. The input contains authored instructions, not a captured phone session.
+
+Run `run_owner_parsers.py` as shown in BUILD.md. Expected focused results are Product 66 cases / 434 checks, Notes 50 cases / 251 checks, and six exact owner parser cases. Product/Notes negative cases cover changed restrictions, extra actions, whole-input matching, literal spans, quoted command text as data, Unicode/length limits, malformed model proposals and unavailable live authority. The flight case uses its actual GeneralAppFlightResult.Spec; a null optional NativeAppGoal does not mean the General flight request is invalid.
+
+The six older Java test sources above are preserved unchanged and are not rerun just for this export. Their historical counts remain historical. The new checks perform no model inference, phone calls, inputs, signing, installation or business completion verification.

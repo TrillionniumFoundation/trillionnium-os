@@ -174,6 +174,7 @@ public final class BackgroundDisplayBroker {
     private final RetainedProfileCleanupAttempt retainedCleanupAttempt;
     private final RetainedEmptyDisplayAttempt retainedEmptyDisplayAttempt;
     private final GeneralAppRetainedAbsence generalRetainedAbsence;
+    private final GeneralAppUnlaunchedDisplayRetirement generalUnlaunchedRetirement;
     // Monotonic: receiving a General launch can never qualify as never-launched.
     private volatile boolean generalProfileLaunchAttempted;
     private final GeneralAppLaunchBudget.BrokerState generalLaunchBudget;
@@ -190,6 +191,8 @@ public final class BackgroundDisplayBroker {
         retainedEmptyDisplayAttempt=new RetainedEmptyDisplayAttempt(config,SystemClock::elapsedRealtime,retainedCleanupAttempt);
         generalRetainedAbsence=config.generalAppLease&&config.retainedCleanupTokenSha256!=null
                 ?new GeneralAppRetainedAbsence(config,profileCustody,SystemClock::elapsedRealtime):null;
+        generalUnlaunchedRetirement=generalRetainedAbsence==null?null:
+                new GeneralAppUnlaunchedDisplayRetirement(config,profileCustody,generalRetainedAbsence,SystemClock::elapsedRealtime);
         if (config.expiresElapsedMs <= started) throw new BrokerProtocol.Refusal("START_EXPIRED");
         if(config.publicOwnGroupScope!=null&&config.publicOwnGroupScope.createdElapsedMs>started)
             throw new BrokerProtocol.Refusal("PUBLIC_SCOPE_CREATED_IN_FUTURE");
@@ -3043,7 +3046,10 @@ public final class BackgroundDisplayBroker {
                         final boolean partialPrepare=!generalUnlaunched&&generalPartialPrepareRetainedCandidate();
                         JSONObject priorDiagnostic=generalUnlaunched||partialPrepare?null:retainedProfileLateDiagnostic();
                         try{
-                            if(generalUnlaunched)retainedCleanupAttempt.runGeneral(this::confirmGeneralUnlaunchedAbsence);
+                            if(generalUnlaunched&&generalUnlaunchedReturnedHandleCandidate()
+                                    &&generalUnlaunchedDisplayPresentHint(deadline))
+                                retainedCleanupAttempt.runUnlaunchedRetirement(generalUnlaunchedRetirement,this::retireGeneralUnlaunchedDisplay);
+                            else if(generalUnlaunched)retainedCleanupAttempt.runGeneral(this::confirmGeneralUnlaunchedAbsence);
                             else if(partialPrepare)retainedCleanupAttempt.runPartialPrepare(this::cleanupRetainedPartialPrepare);
                             else retainedCleanupAttempt.run(this::cleanupRetainedProfile);
                         }catch(Throwable refused){/* The independent reply records failure. No second attempt. */}
@@ -3071,6 +3077,184 @@ public final class BackgroundDisplayBroker {
             }catch(Exception unavailable){/* No fallback socket, no loss of live custody. */}
         },"HeptaRetainedCleanupOnly");thread.setDaemon(true);thread.start();
     }
+
+    /** A new retirement domain for an actual returned/frozen VD before any
+     * target launch was requested. A prior release is observation-only. */
+    private boolean generalUnlaunchedReturnedHandleCandidate(){
+        return generalUnlaunchedRetainedReady()&&generalUnlaunchedRetirement!=null
+                &&displayId>1&&virtual!=null&&virtual==publicCreateReturnedHandle
+                &&!profileDisplayReleaseAttempted&&retainedWatchdogHoldPublished
+                &&publicSurfaceRetirement.originalDetachCompleted()
+                &&publicOwnGroupFramework!=null&&publicOwnGroupFramework.hasFrozenIdentity();
+    }
+    /** This selects a domain only. It never supplies release authority.
+     * A complete fresh pre-release census is required twice inside that domain. */
+    private boolean generalUnlaunchedDisplayPresentHint(long deadline)throws Exception{
+        try{generalUnlaunchedDisplayAbsence(deadline);return false;}
+        catch(IOException unavailable){
+            if("GENERAL_ABSENCE_DISPLAY_PRESENT".equals(unavailable.getMessage()))return true;
+            throw unavailable;
+        }
+    }
+    private GeneralAppUnlaunchedDisplayRetirement.Proof retireGeneralUnlaunchedDisplay(
+            final BrokerProtocol.RetainedCleanupRequest request)throws Exception{
+        retainedReadDeadline.set(request.deadline);
+        try{
+            synchronized(dispatchGate){
+                if(!generalUnlaunchedReturnedHandleCandidate())
+                    throw new IOException("UNLAUNCHED_RETIREMENT_ORIGINAL_CUSTODY_UNAVAILABLE");
+                final VirtualDisplay exact=virtual;
+                final PublicOwnGroupFramework framework=publicOwnGroupFramework;
+                final PublicProfileRecentHistory.Baseline history=publicProfileHistory;
+                final int originalDisplay=displayId;final String originalName=displayName;
+                final PublicProfileRecentHistory.Snapshot[] before=new PublicProfileRecentHistory.Snapshot[2];
+                final int[] count={0};
+                return generalUnlaunchedRetirement.retire(request,new GeneralAppUnlaunchedDisplayRetirement.Probe(){
+                    public GeneralAppRetainedAbsence.State state()throws Exception{return generalUnlaunchedState();}
+                    private void original(boolean beforeRelease)throws Exception{
+                        long now=SystemClock.elapsedRealtime();
+                        if(now<request.started||now>=request.deadline||!config.generalAppLease
+                                ||!retainedWatchdogHoldPublished||!cleanupStarted.get()||cleanupDone.getCount()!=0
+                                ||generalProfileLaunchAttempted||profileRequestDispatched||profilePreparing
+                                ||profileOwnedTask!=null||profilePlatform!=null
+                                ||exact==null||exact!=virtual||exact!=publicCreateReturnedHandle
+                                ||framework==null||framework!=publicOwnGroupFramework||!framework.hasFrozenIdentity()
+                                ||history==null||history!=publicProfileHistory
+                                ||originalDisplay<=1||displayId!=originalDisplay||originalName==null||!originalName.equals(displayName)
+                                ||!publicSurfaceRetirement.originalDetachCompleted()
+                                ||!publicSurfaceRetirement.generalAbsenceMaySeal()
+                                ||profileDisplayReleaseAttempted==beforeRelease)
+                            throw new IOException("UNLAUNCHED_RETIREMENT_ORIGINAL_CUSTODY_CHANGED");
+                        state().require(false);
+                    }
+                    public void requireOriginal(boolean beforeRelease)throws Exception{
+                        original(beforeRelease);
+                        if(beforeRelease)framework.requireRetiredDestroyHandle(originalDisplay,originalName);
+                        else framework.requireRetiredPhysicalDevices();
+                        original(beforeRelease);
+                    }
+                    public String originalHistorySha256()throws Exception{
+                        if(history!=publicProfileHistory)throw new IOException("UNLAUNCHED_RETIREMENT_HISTORY_CHANGED");
+                        return ProfileIdentity.sha(PublicProfileBusinessAbsenceRecovery.canonical(new JSONObject(history.evidence())));
+                    }
+                    public JSONObject sampleBefore(long deadline)throws Exception{
+                        requireOriginal(true);
+                        if(count[0]>=before.length)throw new IOException("UNLAUNCHED_RETIREMENT_BEFORE_REPLAY");
+                        JSONObject value=generalUnlaunchedPresentSample(deadline,history,before,count[0]);
+                        count[0]++;requireOriginal(true);return value;
+                    }
+                    public void requireSameBeforeHistory()throws Exception{
+                        if(count[0]!=2||before[0]==null||before[1]==null)
+                            throw new IOException("UNLAUNCHED_RETIREMENT_BEFORE_PAIR_MISSING");
+                        PublicProfileRecentHistory.Baseline.requireUnlaunchedCurrentPair(before[0],before[1],
+                                (SystemClock.elapsedRealtime()-request.started)/1000+2);
+                    }
+                    public void pause()throws Exception{Thread.sleep(20);}
+                    public void releaseOriginalHandle(long observedStarted,long deadline,
+                            GeneralAppUnlaunchedDisplayRetirement.ApiEntry entry)throws Exception{
+                        if(deadline!=request.deadline)throw new IOException("UNLAUNCHED_RETIREMENT_DEADLINE_CHANGED");
+                        requireOriginal(true);
+                        // The entry callback repeats the final original-state and
+                        // <1500ms check after this last blocking framework read.
+                        entry.beforeCall();
+                        profileDisplayReleaseAttempted=true;
+                        exact.release();
+                        entry.returned();
+                        if(surfaceReader!=null)surfaceReader.close();
+                        if(displayThread!=null)displayThread.quitSafely();
+                    }
+                    public GeneralAppRetainedAbsence.Proof observeAfter(BrokerProtocol.RetainedCleanupRequest exactRequest)throws Exception{
+                        if(exactRequest!=request)throw new IOException("UNLAUNCHED_RETIREMENT_REQUEST_CHANGED");
+                        while(true){
+                            original(false);
+                            if(publicOwnedDisplayAbsent())break;
+                            Thread.sleep(20);
+                        }
+                        // The original no-effect protocol seals the actual drained
+                        // surface, independently rereads every absence twice and
+                        // preserves the failed history baseline without advancing it.
+                        return confirmGeneralUnlaunchedAbsence(request);
+                    }
+                });
+            }
+        }finally{retainedReadDeadline.remove();}
+    }
+    /** Same complete installation/live/history/physical readers as the original
+     * absence domain, while the exact frozen display is still present and empty. */
+    private JSONObject generalUnlaunchedPresentSample(long deadline,PublicProfileRecentHistory.Baseline original,
+            PublicProfileRecentHistory.Snapshot[] histories,int index)throws Exception{
+        final long began=SystemClock.elapsedRealtime(),until=Math.min(deadline,began+1500);
+        if(profilePackages==null||activityTasks==null||windowManager==null||displays==null||began>=deadline)
+            throw new IOException("UNLAUNCHED_RETIREMENT_PLATFORM_UNAVAILABLE");
+        ProfilePackages.Readback installed=profilePackages.readBound(config.profileTarget,true,until);
+        if(!config.profileTarget.same(installed.target))throw new IOException("UNLAUNCHED_RETIREMENT_INSTALLATION_CHANGED");
+        ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(activityTasks,config.profileTarget,()->until);
+        live.requireDedicatedEmpty(config.profileTarget);
+        for(ProfileTaskPolicy.Root row:live.roots)if(row.display==displayId)
+            throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_TASK_PRESENT");
+        for(ProfileTaskPolicy.Leaf row:live.leaves.values())if(row.display==displayId)
+            throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_TASK_PRESENT");
+        long historyBegan=SystemClock.elapsedRealtime();
+        String raw=BackgroundTaskOrganizer.profileRecents(()->until);
+        PublicProfileRecentHistory.Snapshot current=PublicProfileRecentHistory.currentAbsence(
+                raw,config.profileTarget,live,historyBegan,until,SystemClock::elapsedRealtime);
+        original.requireUnlaunchedRetiredAbsence(current,config.profileTarget,SystemClock.elapsedRealtime());
+        JSONObject display=generalUnlaunchedDisplayPresence(until);
+        java.util.Map<Integer,String> physical=PublicOwnGroupPhysicalReader.readGeneralAppAbsence(
+                windowManager,displays,config.profileTarget,()->until);
+        ProfilePackages.Readback installedAfter=profilePackages.readBound(config.profileTarget,true,until);
+        if(!installed.target.same(installedAfter.target)||!config.profileTarget.same(installedAfter.target))
+            throw new IOException("UNLAUNCHED_RETIREMENT_INSTALLATION_CHANGED");
+        java.util.TreeMap<Integer,String> roots=new java.util.TreeMap<Integer,String>(),leaves=new java.util.TreeMap<Integer,String>();
+        for(ProfileTaskPolicy.Root row:live.roots)roots.put(row.id,row.id+":"+row.display+":"+row.user+":"+row.activities+":"+row.visible+":"+row.base+":"+row.top);
+        for(ProfileTaskPolicy.Leaf row:live.leaves.values())leaves.put(row.id,row.id+":"+row.parent+":"+row.display+":"+row.user+":"+row.name);
+        StringBuilder canonical=new StringBuilder("roots\n");
+        for(String row:roots.values())canonical.append(row).append('\n');canonical.append("leaves\n");
+        for(String row:leaves.values())canonical.append(row).append('\n');
+        long ended=SystemClock.elapsedRealtime();
+        if(ended<began||ended>=until)throw new IOException("UNLAUNCHED_RETIREMENT_SAMPLE_STALE");
+        histories[index]=current;
+        return new JSONObject().put("started_elapsed_ms",began).put("finished_elapsed_ms",ended)
+                .put("complete",true).put("target_sha256",installedAfter.target.sha256)
+                .put("target_user_id",installedAfter.target.profile.userId).put("target_full_uid",installedAfter.target.fullUid)
+                .put("installation_before_after_same",true).put("live_root_count",roots.size()).put("live_leaf_count",leaves.size())
+                .put("live_sha256",ProfileIdentity.sha(canonical.toString())).put("target_tasks_absent",true)
+                .put("recents_sha256",ProfileIdentity.sha(raw)).put("target_recents_absent",true).put("original_history_preserved",true)
+                .put("display_count",display.get("count")).put("display_sha256",display.get("sha256")).put("include_disabled_displays",true)
+                .put("display_id",displayId).put("current_owned_display_present",true).put("owned_display_tasks_absent",true)
+                .put("physical_target_windows_absent",true).put("physical",new JSONObject().put("0",physical.get(0)).put("1",physical.get(1)));
+    }
+    private JSONObject generalUnlaunchedDisplayPresence(long deadline)throws Exception{
+        if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_DEADLINE");
+        Object binder=Class.forName("android.os.ServiceManager").getMethod("getService",String.class).invoke(null,"display");
+        if(!(binder instanceof IBinder))throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_SERVICE");
+        Class<?> api=Class.forName("android.hardware.display.IDisplayManager"),info=Class.forName("android.view.DisplayInfo");
+        Object service=Class.forName("android.hardware.display.IDisplayManager$Stub").getMethod("asInterface",IBinder.class).invoke(null,binder);
+        Method ids=api.getMethod("getDisplayIds",boolean.class),get=api.getMethod("getDisplayInfo",int.class);
+        Object all=ids.invoke(service,true);
+        if(!(all instanceof int[]))throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_CENSUS");
+        int[] values=(int[])all;
+        if(values.length<3||values.length>256)throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_BOUND");
+        java.util.Map<Integer,String> rows=new java.util.TreeMap<Integer,String>();boolean found=false;
+        for(int id:values){
+            if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_DEADLINE");
+            Object d=get.invoke(service,id);
+            if(id<0||!info.isInstance(d)||info.getField("displayId").getInt(d)!=id)
+                throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_UNKNOWN");
+            String name=(String)info.getField("name").get(d),unique=(String)info.getField("uniqueId").get(d);
+            if(name==null||unique==null||name.length()>512||unique.length()>1024
+                    ||rows.put(id,id+":"+name+":"+unique)!=null)
+                throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_IDENTITY");
+            if(id==displayId){
+                if(!displayName.equals(name))throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_IDENTITY");
+                found=true;
+            }else if(displayName.equals(name))throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_NAME_COLLISION");
+        }
+        if(!found||!rows.containsKey(0)||!rows.containsKey(1)||!java.util.Arrays.equals(values,(int[])ids.invoke(service,true))
+                ||SystemClock.elapsedRealtime()>=deadline)throw new IOException("UNLAUNCHED_RETIREMENT_DISPLAY_CENSUS_CHANGED");
+        return new JSONObject().put("count",rows.size()).put("sha256",ProfileIdentity.sha(rows.toString()));
+    }
+
     private GeneralAppRetainedAbsence.State generalUnlaunchedState(){
         return new GeneralAppRetainedAbsence.State(publicAdmissionRetired.get(),closing.get(),serve,createInFlight,
                 effectInFlight,cleanupStarted.get()&&cleanupDone.getCount()==0,profileOwnedTask==null,

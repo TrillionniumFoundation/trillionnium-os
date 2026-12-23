@@ -25,6 +25,7 @@ import org.trillionnium.hepta.background.GeneralAppCompletedRecovery;
 import org.trillionnium.hepta.background.GeneralAppNeverEffectiveOrigin;
 import org.trillionnium.hepta.background.GeneralAppNeverEffectiveRecovery;
 import org.trillionnium.hepta.background.GeneralAppRetainedAbsence;
+import org.trillionnium.hepta.background.GeneralAppUnlaunchedDisplayRetirement;
 import org.trillionnium.hepta.background.GeneralAppPartialPrepareCleanup;
 import org.trillionnium.hepta.background.PublicProfileAbsenceRecovery;
 import org.trillionnium.hepta.background.PublicProfileBusinessAbsenceRecovery;
@@ -184,7 +185,8 @@ final class GeneralAppRecoveryClient {
             // reparses full live/history/process evidence before any retirement.
             String schema=GeneralAppContract.string(response,"schema");
             if(!(schema.matches("hepta\\.retained-profile-cleanup-attempt\\.v[1-4]")||GeneralAppRetainedAbsence.ATTEMPT_SCHEMA.equals(schema)
-                    ||GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema))
+                    ||GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema)
+                    ||GeneralAppUnlaunchedDisplayRetirement.ATTEMPT_SCHEMA.equals(schema))
                     ||!PublicProfileBusinessAbsenceRecovery.same(response.getJSONObject("request"),new JSONObject(request.evidence()))
                     ||!Boolean.TRUE.equals(response.get("claimed"))||!Boolean.TRUE.equals(response.get("entered"))||!Boolean.TRUE.equals(response.get("finished"))
                     ||!Boolean.FALSE.equals(response.get("business_admission_restored"))||!Boolean.FALSE.equals(response.get("business_deadline_extended"))
@@ -195,6 +197,8 @@ final class GeneralAppRecoveryClient {
                 GeneralAppRetainedAbsence.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
             if(GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema))
                 GeneralAppPartialPrepareCleanup.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
+            if(GeneralAppUnlaunchedDisplayRetirement.ATTEMPT_SCHEMA.equals(schema))
+                GeneralAppUnlaunchedDisplayRetirement.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
         }catch(Exception error){failure=HeptaAccessibilityService.message(error);}
         finally{
             done.set(true);Arrays.fill(bytes,(byte)0);Arrays.fill(key.bytes,(byte)0);

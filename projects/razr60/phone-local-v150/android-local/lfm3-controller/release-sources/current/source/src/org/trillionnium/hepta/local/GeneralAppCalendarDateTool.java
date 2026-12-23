@@ -193,7 +193,7 @@ final class GeneralAppCalendarDateTool {
         GeneralAppCalendarGeometry.requireNoPriceUpdateToast(nodes,window,width,height,date,boxes);
         return GeneralAppCalendarGeometry.inspectDateOnly(nodes,window,width,height,date,boxes);
     }
-    /** Current contract preserves the same toast refusal and complete-read budget. */
+    /** Same original readiness/budget; v2 permits an actually absent fare annotation. */
     static GeneralAppCalendarGeometry.Reading inspectReadyDateOnlyV2(JSONArray nodes,int window,int width,int height,
             java.time.LocalDate date,JSONArray boxes)throws Exception {
         GeneralAppCalendarGeometry.requireNoPriceUpdateToast(nodes,window,width,height,date,boxes);
