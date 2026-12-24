@@ -190,3 +190,8 @@ E5的实际547消费者回放包含182 grounding、7 shared-loader、11 caller�
 后续仅将实际554的固定配置、原始 terminal/native/model receipt、目标核验、动作、冷/热状态和清理结果补入本文件。推荐或实际选用 Qwen 不等于速度冠军；缺失字段保持未知，未执行业务保持pending。最终验收与保留方案生效前，不执行候选权重清理。
 
 [E8] 554已有Note事实摘要：72,675 B，SHA-256 `0223983ebc3b329deeeed6523fadffe2712c4b969a935ddfd0da71be4b0cee9f`；原捕获索引75,903 B，SHA-256 `b11ba24832bb85f531d7dab1544f3bfc3e3cb5ebe4f3d5fcace8cb6754e9869e`。Qwen业务时点controller proof为28,584 B / `d5c74afccd8ff44fa5616d66dc34d02a1a545afc1cba291e5df1e57711c560fb`。公开摘要不分发设备、任务、笔记内容或会话标识。
+
+
+## 较大 MoE：当前新增的固定源码研究
+
+同为 SM8750 的作者设备已有 Qwen4 闪存流式 MoE 运行记录。三条实现的芯片、权重驻留、原始速度、MTP 验证和温控专家裁剪已经分别核对，详见 [MOBILE-MOE-RESEARCH.zh.md](MOBILE-MOE-RESEARCH.zh.md)。该研究没有在 Razr 上新增模型执行；当前默认仍是本机已完成一次完整笔记闭环的 Qwen3.5-4B NPU 配置。后续替换依据是同任务正确性、持续资源占用和总完成时间。

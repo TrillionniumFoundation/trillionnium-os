@@ -1,0 +1,68 @@
+# Qwen4 闪存流式 MoE 引擎：作者原件核查
+
+## 结论与本机定位
+
+afsozer 的实现值得列为本机 SM8750/v79 的后续候选：作者明确在同芯片的 Honor Magic7 Pro 上报告过运行，公开代码也包含 Android App、JNI、Hexagon HVX 和本机工具调用接口。MrOplus 的实现展示了另一条 CPU、HVX 与 Vulkan 同时工作的路线，但公开实测设备是 8 Gen 3 和 8 Elite Gen 5。两者都不能直接替换当前 Hepta 的 Qwen3.5-4B profile；本轮没有下载权重、构建引擎、运行手机或取得本机 Qwen4 业务成功证据。[A_README](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/README.md) [H_README](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/README.md)
+
+当前 4B 方案已有真实554新建笔记、保存离开、重开精确读回的完整证据。该事实与作者的 Qwen4 文本生成速度分别记账，不将较大模型、作者短跑速度或接口存在当成更好的工具任务成功率。本轮新发现的关键质量边界是：**afsozer 当前服务代码会在特定性能/热状态下改变专家路由，必须把实际参数与质量记录一起看；“lossless MTP”不能覆盖这些改变。**
+
+本报告冻结的是已读取的三个 Git 快照；每个来源链接固定到具体 commit。只保存研究结论和来源链接，模型与第三方实现按各自原项目取得。
+
+## 1. 硬件、速度和存储口径
+
+| 路线 | 作者测量对象 | 可引用的作者结果 | 不可混用的边界 |
+|---|---|---|---|
+| afsozer/hexagon-qwen4 | Honor Magic7 Pro，SM8750，12GB RAM，UFS 4.0 | README 的动态 MTP 140-token chat 为冷却状态11.60、降频10.06 token/s；另一个 v1.3 CLI/采样配置报告10.97及11.28–12.61 token/s | 这些是不同模式、提示和热状态。不是 Razr 实测，也不是本项目任务总耗时 |
+| MrOplus/hexqwen | Galaxy S24 Ultra：8 Gen 3；Galaxy S26 Ultra：8 Elite Gen 5 | 原 S24 3GB expert cache 一轮128 token/14.28s，日志8.90 token/s；S26原三轮8.66/9.64/10.33，256-token两轮9.86/7.76 | 不能把 S26 Gen5 当 SM8750；原日志的吞吐字段与总 token/墙钟简单相除略异，保留原字段 |
+| yuichi31 的 S25 分支 | 脚本自述Galaxy S25+；结果未嵌入完整设备身份链 | valid sweep 四组48 token，服务端字段4.49/5.70/5.95/5.43 token/s；HTTP墙钟12.549/10.651/10.250/11.020s | 分支 README 与 upstream README Git blob 完全相同，其9–12 token/s表仍是 Honor；分支另有真实形状的运行JSON，应单列，不能抹掉也不能升级为独立硬件认证 |
+
+表中来源分别为 [A_README](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/README.md)、[H_S24](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/metrics/s24_cache.txt)、[H_S26](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/metrics/s26_first.txt)、[Y_SWEEP](https://github.com/yuichi31/hexagon-qwen4-s25/blob/1343248b4d34fa6f859b9bf1e6acea25e38d9918/results/baseline_sweep_valid.json)。S25脚本有 warmup，随后发48-token测量请求；`tok_s`取 SSE完成事件，`wall_s`包住HTTP请求与读取。两者不是同一个计时端点。原结果有进程RSS/HWM及系统MemAvailable，未给DSP完整归属峰值。[Y_SCRIPT](https://github.com/yuichi31/hexagon-qwen4-s25/blob/1343248b4d34fa6f859b9bf1e6acea25e38d9918/scripts/baseline_sweep.py)
+
+### 权重、激活参数和内存不能相互替代
+
+afsozer 的作者口径为35B MoE加20B Engram，共约55B存储参数；“A3B”描述每token激活规模，不表示只有3B权重需要落盘。打包器明确针对名为 `Qwen4-35B-A3B-OBLITERATED-oQ4e-mtp` 的发行，主文件约为dense2.35GB、experts18.12GB、Engram12.80GB、embedding0.54GB；MTP、视觉或可选BF16表是额外配置。打包器搬运已量化张量，不能据此证明它与官方原始检查点的逐tensor等值。[A_PACK](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/scripts/pack_qwen4.py)
+
+MrOplus README使用另一个命名发行 `Qwen4-35B-A3B-GSQ-RCO-IQ2_S`，约13.4GB模型文件加21.8GB n-gram表。作者列的RAM组成是CPU dense约0.6GB、NPU tiles1.34GB、expert cache3GB；这不是完整的峰值PSS或DSP测量。[H_README](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/README.md)
+
+流式读取降低的是同时驻留量，仍消耗闪存带宽、缓存和电量。原S24 3GB-cache日志在128-token一轮读了13.29GB expert数据；6GB-cache实验反而出现0.13/0.11 token/s和明显热/调度恶化。不能由“本机总RAM较多”推导扩大缓存一定更快，也不能把一次请求结束后的MemAvailable当峰值。[H_S24](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/metrics/s24_cache.txt)
+
+## 2. 数值与“完整模型质量”的实际边界
+
+### afsozer：区分正常验证、可选近似和自动热策略
+
+- 主模型输出验证与MTP草稿不同。代码及README说明65,536 shortlist用于草稿加速，主验证对248,320词表做CPU/HVX分片。greedy MTP实际调用主模型逐位置比较；不能把草稿词表缩小误写成最终输出只允许65K。有限token一致性是实现检查，不是全任务质量评估。[A_MTP](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/src/qwen4_mtp.h) [A_README](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/README.md)
+- 默认全8专家、router bias 0、nucleus 1。CLI同时存在减少专家数、加缓存偏置或剪低权重冷专家的可选开关；它们改变前向计算，不是单纯调度。[A_ENGINE](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/src/qwen4_engine.c)
+- **当前服务的明确例外**：`srv_q4_apply_profile_tunables_locked` 在cool模式，或balanced且thermal status≥2时，将nucleus设为0.90、冷专家最小权重0.035；cool模式另把缓存路由偏置抬到至少0.16。实际batch代码会保留至少4专家和RAM命中，剪去部分低权重冷缺页专家，再按条件重归一化。因此“当前App在所有热状态下都按原top8执行”不成立。只读审阅没有证明这些模式维持任务质量。[A_SERVE](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/src/qwen4_serve.h) [A_BATCH](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/src/qwen4_batch.h)
+- 可选recurrent sidecar会重复核心层并混合hidden state；即便主权重文件不修改，前向函数已经改变。Off、Auto和3x结果应分别评估。[A_LOOP](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/src/qwen4_loop.h)
+
+QSA也要分层理解：模型本身包含稀疏索引结构，不能把一切稀疏都叫偷工减料；本实现还有INT8索引、量化KV、block选择及不同数值kernel。作者的短样本“bit exact”只证明其注明的局部对照，不自动覆盖原始BF16模型、所有上下文或工具质量。[A_ENGINE](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/src/qwen4_engine.c)
+
+### MrOplus：同名架构也有数值模式差别
+
+生产代码默认启用模型的QSA选择，超过相关阈值才使用稀疏cell；`HQ_QSA=0`为另一个dense模式。额外的HC重数量化是显式选项，源码注明会改变数值。[H_MODEL](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/src/model.c)
+
+作者PROGRESS记录过FP32输入与旧Q8输入的logit差异；也记录过HC Q4的KL增大、top token排序变化，因而没有把该选项作为默认。其layer0/小kernel误差和短greedy MTP一致性，均不能替代完整长文本、中文指令、工具参数和保存重开业务评估。不同GSQ/RCO/IQ2发行与afsozer的oQ4e发行更不能只按token/s直接比较质量。[H_PROGRESS](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/docs/PROGRESS.md)
+
+## 3. 工具调用与本机接入的真实差距
+
+afsozer有实际的本机OpenAI兼容handler。代码把tools定义加入提示，接受JSON或XML工具调用形式并转为tool_calls；它还提供取消标志和忙状态拒绝。**已读Qwen handler没有本项目那套节点白名单、受约束动作grammar、task/owner/generation身份和once证明**；OpenAI形状不等于可直接把输出交给Android执行。当前handler也未提供本项目请求级native receipt/清理证明格式。[A_OAI](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/src/qwen4_openai.h)
+
+其服务只绑定localhost；停止请求设atomic abort，空闲watchdog在300s后卸载。这证明它有手机本地服务设计，不能代替本项目任务结束后原严格退出、RPC drain、原owned PID双absence和期限条件。[A_SERVE](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/src/qwen4_serve.h)
+
+MrOplus已读入口是CLI和交互式文本。当前参数处理没有JSON schema/grammar或OpenAI服务入口；MTP在交互模式或非零温度下会被禁用。不能把“有chat模板”写成“现成Hepta工具适配器”。[H_MAIN](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/src/main.c)
+
+若后续要验证，两条路线都应作为独立且固定模型身份的新适配器：先锁定文件与构建、明确不改变专家/热策略的对照配置、只生成短工具计划，再验证取消/真实native请求/内存和最终业务。该段是**后续设计建议**，本轮没有执行，也没有授权模型输出新增Android权限。现有GenieX0.13或Mini15 v0.5.11库不会因架构名字相似而自动具备这些自有packed/gguf、KV、专家缓存、FastRPC接口。
+
+## 4. 与当前真实554结果的关系
+
+本机已有Qwen3.5-4B Note成功原件：1模型请求、5接受动作、独立重开精确读回，任务创建至最终goal AX为25.239s；App native receipt为14.827s，generation TTFT568.833ms，decode16.597870 token/s。新进程首请求是process-cold，文件页缓存冷度未知。原hardware_execution_independently_verified=false保留。上述数值来自本机已封存的业务原件，**与作者Qwen4不同模型、提示、token数、热状态和计时端点，不作性能排行榜**。
+
+同一次封存还记录了现有Mini15 Note：6个native请求均完成并接受，但模型后续点到搜索栏、没有可靠离开重开，最终goal=false。较大模型可推理与工具闭环成功是两件分别核验的事实；它不构成本轮Qwen4实现质量结论。
+
+本机结果的公开范围、实际配置及验证记录见 [VALIDATION.md](VALIDATION.md) 和 [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json)。原始私人设备记录继续保存在设备工作区，公开文档仅提供摘要与固定摘要值。
+
+## 5. 证据等级与未完成项
+
+本轮完成：作者仓库固定快照、原始文本指标、关键前向/工具接口静态阅读，以及与本机已存在事实的口径区分。未完成：Razr上的Qwen4加载、DSP兼容、峰值内存、持续温度/电耗、完整模型质量与三业务工具成功率。这些保持unknown，不能由作者同芯片运行推定PASS。
+
+优先级判断：**afsozer为同芯片且已有App/工具API的研究候选；MrOplus为异芯片实测的混合执行候选；当前4B仍有本机实际成功证据。** 是否更换默认应由同一业务的真实正确性和总耗时决定，而不是模型参数量或局部吞吐。
