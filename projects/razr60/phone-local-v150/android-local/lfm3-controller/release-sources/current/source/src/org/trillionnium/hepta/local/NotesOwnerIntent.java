@@ -154,15 +154,15 @@ public final class NotesOwnerIntent {
             + "(?=$|[ \\t，,。:：、/&+|]|里|中|新建|创建|写|和|与|及|以及|或)");
     private static final String GENERAL_NOTALLY_HEAD = SPACE + POLITE + "在" + SPACE
             + GENERAL_NOTALLY_NAME + SPACE + "(?:里|中)?" + SPACE
-            + "(?:新建|创建|写)(?:一条|一个|一则)?(?:测试)?(?:笔记|备忘录)[，,]" + SPACE
+            + "(?:新建并保存|新建|创建|写)(?:一条|一个|一则)?(?:测试)?(?:笔记|备忘录)[，,]" + SPACE
             + "标题(?:(?:为|是)[：:]?|[：:])" + SPACE;
     private static final String GENERAL_NOTALLY_BODY = "[，,]" + SPACE
             + "(?:正文|内容)(?:(?:为|是)[：:]?|[：:])" + SPACE;
     private static final String GENERAL_NOTALLY_REOPEN =
             "(?:(?:保存后|保存[，,]" + SPACE + "(?:然后|随后)?)(?:返回|回到)(?:笔记|备忘录)?列表[，,]"
-            + SPACE + "(?:再|然后|随后)?(?:重新)?打开(?:这条(?:笔记|备忘录)|它)?"
-            + "(?:并)?(?:核对|检查)标题(?:和|与)(?:正文|内容)"
-            + "|保存后重新打开[，,]" + SPACE + "(?:核对|检查)标题(?:和|与)(?:正文|内容)"
+            + SPACE + "(?:再|然后|随后)?(?:重新)?打开(?:这条(?:笔记|备忘录)|该备忘录|它)?"
+            + "(?:并)?(?:核对|检查|确认)标题(?:和|与)(?:正文|内容)"
+            + "|保存后重新打开[，,]" + SPACE + "(?:核对|检查|确认)标题(?:和|与)(?:正文|内容)"
             // Complete save/list/reopen/readback only; no suffix stripping or added action.
             + "|保存后从列表重新打开[，,]" + SPACE + "核对标题和正文"
             + "|保存后离开编辑页，[ \\t]*再从笔记列表重新打开，[ \\t]*逐字核对标题和正文)";
@@ -191,7 +191,12 @@ public final class NotesOwnerIntent {
 
     static Result parseForGeneralApp(String owner) {
         Result completeSave = parseGeneralSaveTitleBody(owner);
-        if (completeSave != null) return completeSave;
+        // Keep the complete save/reopen form first. Only its exact no-match result
+        // for an explicit named target may reach the existing named full-match grammar.
+        if (completeSave != null && (completeSave.supported
+                || !requiresGeneralNotallyTarget(owner)
+                || !"no_complete_explicit_save_title_body_reopen_request".equals(completeSave.reason)))
+            return completeSave;
         if (!requiresGeneralNotallyTarget(owner)) return parse(owner);
         if (!validOwner(owner, false)) return refused(owner, false, "unsupported_named_notally_owner");
         // Try the complete verification suffix before a terminal unquoted body;

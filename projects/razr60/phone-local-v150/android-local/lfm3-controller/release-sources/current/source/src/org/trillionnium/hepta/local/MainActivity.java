@@ -1140,7 +1140,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             try{
                 org.trillionnium.hepta.background.GeneralAppContract.Lease original=GeneralAppSession.pending(this);
                 int boot=Settings.Global.getInt(getContentResolver(),Settings.Global.BOOT_COUNT);
-                wait=generalRecoveryWaitMillis(original,boot,android.os.SystemClock.elapsedRealtime());
+                wait=generalApp.canRecoverRetiredOwner(original)?0:generalRecoveryWaitMillis(original,boot,android.os.SystemClock.elapsedRealtime());
                 if(wait>0)blocked=generalRecoveryWaitMessage(wait);
             }catch(Exception unknown){blocked="无法核验上一次任务的原租约和启动时钟，暂不能清理。";}
         }

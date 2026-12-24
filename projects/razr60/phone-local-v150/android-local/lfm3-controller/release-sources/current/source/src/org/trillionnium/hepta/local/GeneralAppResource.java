@@ -871,6 +871,34 @@ final class GeneralAppResource {
         if(taskTerminalPublished&&!taskTerminalKnown&&drainFinalized&&completionNotified.compareAndSet(false,true))
             try{owner.completedBrokerReady(this);}catch(Throwable unavailable){/* Original task evidence remains unchanged. */}
     }
+    void requireRetiredOwner(GeneralAppContract.Lease lease)throws Exception{
+        if(lease==null||!task.equals(lease.task)||!generation.equals(lease.generation)||display!=lease.display
+                ||!scope.sha256.equals(lease.scope.sha256)||!target().sha256.equals(lease.target.sha256)
+                ||!closing||!"CLEANUP_UNKNOWN".equals(state)||!taskTerminalPublished||taskTerminalKnown
+                ||!spawned||!launchAttempted||display<=1||broker==null||modelCleanup==null||!modelCleanup.cleanupKnown
+                ||!task.equals(modelCleanup.taskId)||boot!=lease.boot||created!=lease.created||expires!=lease.expires)
+            throw new IllegalStateException("GENERAL_RETIRED_OWNER_RESOURCE_NOT_READY");
+    }
+    org.trillionnium.hepta.background.GeneralAppRetiredOwnerRecovery.Origin retiredOwnerOrigin(
+            GeneralAppContract.Lease lease,String runtime,String profile,boolean requested,boolean retired,
+            boolean cancellationDrained,boolean visualDrained,boolean permissionDrained)throws Exception{
+        requireRetiredOwner(lease);files.unchanged(app);
+        int currentBoot=Settings.Global.getInt(app.getContentResolver(),Settings.Global.BOOT_COUNT);
+        org.trillionnium.hepta.background.GeneralAppRetiredOwnerRecovery.Origin result=
+                org.trillionnium.hepta.background.GeneralAppRetiredOwnerRecovery.capture(lease,runtime,profile,currentBoot,
+                        SystemClock.elapsedRealtime(),requested,retired,cancellationDrained,visualDrained,permissionDrained,
+                        modelCleanup.cleanupKnown,permissionBinding!=null,
+                        (name,max)->MobiMindPrivateFiles.read(new File(directory,name),max,true).bytes);
+        requireRetiredOwner(lease);files.unchanged(app);return result;
+    }
+    /** Wait only on this retained Process, inside the already running cleanup interval. */
+    void awaitRetiredOwnerBrokerExit(GeneralAppContract.Lease lease,long originalCleanupDeadline)throws Exception{
+        requireRetiredOwner(lease);Process original=broker;
+        long remaining=originalCleanupDeadline-SystemClock.elapsedRealtime();
+        if(remaining>0)original.waitFor(remaining,TimeUnit.MILLISECONDS);
+        if(broker!=original)throw new IllegalStateException("GENERAL_RETIRED_OWNER_PROCESS_CHANGED");
+        // Exit code/EOF are not cleanup proof. The independent checker still samples everything.
+    }
     void requireCompletedOwner(GeneralAppContract.Lease lease)throws Exception{
         if(lease==null||!task.equals(lease.task)||!generation.equals(lease.generation)||display!=lease.display
                 ||!scope.sha256.equals(lease.scope.sha256)||!target().sha256.equals(lease.target.sha256)

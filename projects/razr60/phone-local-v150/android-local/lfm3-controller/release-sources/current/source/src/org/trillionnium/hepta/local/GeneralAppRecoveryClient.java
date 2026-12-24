@@ -22,6 +22,7 @@ import org.json.JSONObject;
 import org.trillionnium.hepta.background.BrokerProtocol;
 import org.trillionnium.hepta.background.GeneralAppContract;
 import org.trillionnium.hepta.background.GeneralAppCompletedRecovery;
+import org.trillionnium.hepta.background.GeneralAppRetiredOwnerRecovery;
 import org.trillionnium.hepta.background.GeneralAppNeverEffectiveOrigin;
 import org.trillionnium.hepta.background.GeneralAppNeverEffectiveRecovery;
 import org.trillionnium.hepta.background.GeneralAppRetainedAbsence;
@@ -41,15 +42,19 @@ final class GeneralAppRecoveryClient {
         QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(context);permit.requireCurrent(context);
         GeneralAppContract.Lease lease=permit.lease;
         int boot=Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT);
-        if(permit.completed==null)lease.requireExpired(boot,SystemClock.elapsedRealtime());
+        if(permit.completed==null&&permit.retiredOwner==null)lease.requireExpired(boot,SystemClock.elapsedRealtime());
         else if(boot!=lease.boot)throw new IOException("GENERAL_COMPLETED_RECOVERY_BOOT_CHANGED");
         File parent=MobiMindPrivateFiles.directory(new File(root.path,"general-app-v1"),false);
         File task=MobiMindPrivateFiles.directory(new File(parent,lease.task),false);
         String requestId=UUID.randomUUID().toString();File attempt=MobiMindPrivateFiles.directory(new File(task,"recovery-"+requestId),true);
         MobiMindPrivateFiles.writeNew(new File(attempt,"original-journal.json"),lease.bytes());
         final GeneralAppCompletedRecovery.Origin completed=permit.completed==null?null:permit.completed.completedOrigin(lease);
-        final GeneralAppNeverEffectiveOrigin never=completed==null&&boot==lease.boot?neverOrigin(task,lease,boot):null;
-        if(never!=null){
+        final GeneralAppRetiredOwnerRecovery.Origin retired=permit.retiredOwner==null?null:permit.retiredOwner.retiredOwnerOrigin(lease);
+        final GeneralAppNeverEffectiveOrigin never=completed==null&&retired==null&&boot==lease.boot?neverOrigin(task,lease,boot):null;
+        if(retired!=null){
+            MobiMindPrivateFiles.writeNew(new File(attempt,"retired-owner-origin.json"),retired.bytes());
+            cleanupOnce(context,root,task,attempt,permit,retired);
+        }else if(never!=null){
             MobiMindPrivateFiles.writeNew(new File(attempt,"never-effective-origin.json"),never.bytes());
             write(new File(attempt,"cleanup-attempt.json"),new JSONObject().put("schema","hepta.general-app-never-effective-readonly-attempt.v1")
                     .put("never_effective_origin_sha256",never.sha256).put("request_bytes_attempted",false).put("request_replayed",false)
@@ -64,14 +69,16 @@ final class GeneralAppRecoveryClient {
                 .put("boot_changed",true).put("request_bytes_attempted",false).put("request_replayed",false).put("independent_current_absence_still_required",true));
         permit.requireCurrent(context);root.unchanged(context);
         long started=SystemClock.elapsedRealtime(),deadline=started+GeneralAppContract.LIMIT_MS;
-        if(completed==null)lease.requireExpired(boot,started);else completed.requireLease(lease,boot,started);
+        if(retired!=null)retired.requireLease(lease,boot,started);
+        else if(completed==null)lease.requireExpired(boot,started);else completed.requireLease(lease,boot,started);
         JSONObject controller=RecoveryControllerIdentity.read(context,android.os.Process.myUid(),deadline);
         File apk=new File(context.getApplicationInfo().sourceDir).getCanonicalFile();
         if(!apk.isFile()||!apk.getPath().equals(GeneralAppContract.string(controller,"source_path")))throw new IOException("当前安装路径不能确认");
         String command="CLASSPATH="+quote(apk.getPath())+" /system/bin/app_process / org.trillionnium.hepta.background.GeneralAppRecoveryMain"
                 +" --owner-uid "+android.os.Process.myUid()+" --journal-sha256 "+quote(lease.journalSha256)+" --request-id "+quote(requestId)
                 +" --started "+started+" --boot "+boot
-                +(never!=null?" --never-effective-origin-sha256 "+quote(never.sha256):
+                +(retired!=null?" --retired-owner-origin-sha256 "+quote(retired.sha256):
+                    never!=null?" --never-effective-origin-sha256 "+quote(never.sha256):
                     completed==null?"":" --completed-origin-sha256 "+quote(completed.sha256));
         Process process=new ProcessBuilder("su","-c",command).redirectErrorStream(true).start();
         Capture capture=new Capture(process);Thread reader=new Thread(capture,"hepta-explicit-absence-output");reader.setDaemon(true);reader.start();
@@ -85,12 +92,20 @@ final class GeneralAppRecoveryClient {
         JSONObject proof=null;String error=null;
         try{
             if(!exited||process.exitValue()!=0||!capture.eof||capture.overflow||capture.failed)throw new IOException("只读后台状态检查未完成");
-            proof=never!=null?GeneralAppNeverEffectiveRecovery.requireRecovery(GeneralAppContract.object(bytes),lease,never,requestId,boot,started,SystemClock.elapsedRealtime()):
+            proof=retired!=null?GeneralAppRetiredOwnerRecovery.requireRecovery(GeneralAppContract.object(bytes),lease,retired,requestId,boot,started,SystemClock.elapsedRealtime()):
+                    never!=null?GeneralAppNeverEffectiveRecovery.requireRecovery(GeneralAppContract.object(bytes),lease,never,requestId,boot,started,SystemClock.elapsedRealtime()):
                     completed==null?GeneralAppContract.requireRecovery(GeneralAppContract.object(bytes),lease,requestId,boot,started,SystemClock.elapsedRealtime()):
                     GeneralAppCompletedRecovery.requireRecovery(GeneralAppContract.object(bytes),lease,completed,requestId,boot,started,SystemClock.elapsedRealtime());
             if(!PublicProfileBusinessAbsenceRecovery.same(controller,proof.getJSONObject("current_controller")))throw new IOException("只读后台状态检查安装身份不一致");
             if(Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT)!=boot)throw new IOException("清理期间设备启动身份变化");
             permit.requireCurrent(context);root.unchanged(context);
+            if(retired!=null){
+                GeneralAppRetiredOwnerRecovery.Origin repeated=GeneralAppRetiredOwnerRecovery.read(
+                        MobiMindPrivateFiles.read(new File(attempt,"retired-owner-origin.json"),GeneralAppRetiredOwnerRecovery.MAX_ORIGIN,true).bytes,
+                        lease,boot,SystemClock.elapsedRealtime(),(name,max)->MobiMindPrivateFiles.read(new File(task,name),max,true).bytes);
+                if(!retired.sha256.equals(repeated.sha256))throw new IOException("GENERAL_RETIRED_OWNER_ORIGIN_CHANGED");
+                receipt.put("retired_owner_origin_sha256",retired.sha256).put("original_business_result_rewritten",false);
+            }
             if(completed!=null){
                 GeneralAppCompletedRecovery.Origin repeated=GeneralAppCompletedRecovery.read(
                         MobiMindPrivateFiles.read(new File(attempt,"completed-broker-origin.json"),GeneralAppCompletedRecovery.MAX_ORIGIN,true).bytes,
@@ -110,7 +125,7 @@ final class GeneralAppRecoveryClient {
             write(new File(attempt,"before-retire.json"),receipt);
             MobiMindPrivateFiles.syncDirectory(attempt);
             permit.requireCurrent(context);
-            if((completed!=null||never!=null)&&SystemClock.elapsedRealtime()>=deadline)throw new IOException("GENERAL_COMPLETED_RECOVERY_FINAL_DEADLINE");
+            if((completed!=null||never!=null||retired!=null)&&SystemClock.elapsedRealtime()>=deadline)throw new IOException("GENERAL_COMPLETED_RECOVERY_FINAL_DEADLINE");
             Os.remove(new File(root.path,GeneralAppContract.JOURNAL).getPath());MobiMindPrivateFiles.syncDirectory(root.path);
             receipt.put("journal_retired",true);
         }catch(Exception failure){error=HeptaAccessibilityService.message(failure);receipt.put("error",error);}
@@ -132,6 +147,10 @@ final class GeneralAppRecoveryClient {
     }
     private static void cleanupOnce(Context context,QualificationScopeConfig.FilesRoot root,File task,File attempt,
             GeneralAppSession.RecoveryPermit permit)throws Exception{
+        cleanupOnce(context,root,task,attempt,permit,null);
+    }
+    private static void cleanupOnce(Context context,QualificationScopeConfig.FilesRoot root,File task,File attempt,
+            GeneralAppSession.RecoveryPermit permit,GeneralAppRetiredOwnerRecovery.Origin retired)throws Exception{
         GeneralAppContract.Lease lease=permit.lease;File claimPath=new File(task,"retained-cleanup.claim.agent.v1.json");
         JSONObject old=lease.json();String commitment=GeneralAppContract.string(old,"retained_nonce_sha256");
         if(MobiMindPrivateFiles.exists(claimPath)){
@@ -143,21 +162,26 @@ final class GeneralAppRecoveryClient {
             write(new File(attempt,"cleanup-attempt.json"),new JSONObject().put("schema","hepta.general-app-cleanup-client.v1")
                     .put("consumed_request_id",GeneralAppContract.string(claim,"request_id")).put("request_bytes_attempted",false)
                     .put("request_replayed",false).put("prior_claim_preserved",true).put("independent_current_absence_still_required",true));
-            GeneralAppEmptyFinalizer.once(context,root,task,attempt,permit,originalClaim,claim);
+            if(retired==null)GeneralAppEmptyFinalizer.once(context,root,task,attempt,permit,originalClaim,claim);
             return;
         }
         MobiMindPrivateFiles.Read key=MobiMindPrivateFiles.read(new File(task,"cleanup.key"),64,true);
         String nonce=new String(key.bytes,StandardCharsets.US_ASCII);
         if(!nonce.matches("[0-9a-f]{64}")||!commitment.equals(GeneralAppContract.sha(key.bytes)))throw new IOException("只读清理凭据身份不一致");
-        long began=SystemClock.elapsedRealtime(),deadline=began+BrokerProtocol.RetainedCleanupRequest.LIMIT_MS;lease.requireExpired(lease.boot,began);
+        long began=SystemClock.elapsedRealtime(),deadline=began+BrokerProtocol.RetainedCleanupRequest.LIMIT_MS;
+        if(retired==null)lease.requireExpired(lease.boot,began);else retired.requireLease(lease,lease.boot,began);
         String id=UUID.randomUUID().toString();
         JSONObject wire=new JSONObject().put("version",lease.choice.known()?1:2).put("op",lease.choice.known()?"cleanup_retained_profile":"cleanup_retained_explicit_readonly").put("request_id",id)
                 .put("generation",lease.generation).put("task_id",lease.task).put("display_scope_sha256",lease.scope.sha256)
                 .put("profile_target_sha256",lease.target.sha256).put("nonce",nonce).put("started_elapsed_ms",began).put("deadline_elapsed_ms",deadline);
+        if(retired!=null)wire.put("version",lease.choice.known()?3:4)
+                .put("op",lease.choice.known()?BrokerProtocol.RetiredOwnerCleanupRequest.PROFILE_OPERATION:BrokerProtocol.RetiredOwnerCleanupRequest.EXPLICIT_OPERATION)
+                .put("retired_owner_origin_sha256",retired.sha256);
         byte[] bytes=wire.toString().getBytes(StandardCharsets.UTF_8);
-        BrokerProtocol.RetainedCleanupRequest request=BrokerProtocol.RetainedCleanupRequest.parse(bytes);
-        JSONObject requestRecord=new JSONObject().put("schema","hepta.general-app-cleanup-request.v1")
-                .put("request",new JSONObject(request.evidence())).put("request_sha256",GeneralAppContract.sha(bytes))
+        BrokerProtocol.RetiredOwnerCleanupRequest retiredRequest=retired==null?null:BrokerProtocol.RetiredOwnerCleanupRequest.parse(bytes);
+        BrokerProtocol.RetainedCleanupRequest request=retiredRequest==null?BrokerProtocol.RetainedCleanupRequest.parse(bytes):retiredRequest.original;
+        JSONObject requestRecord=new JSONObject().put("schema",retired==null?"hepta.general-app-cleanup-request.v1":"hepta.general-app-retired-owner-cleanup-request.v1")
+                .put("request",new JSONObject(retiredRequest==null?request.evidence():retiredRequest.evidence())).put("request_sha256",GeneralAppContract.sha(bytes))
                 .put("journal_sha256",lease.journalSha256).put("secret_archived",false);
         byte[] record=requestRecord.toString().getBytes(StandardCharsets.UTF_8);MobiMindPrivateFiles.writeNew(new File(attempt,"cleanup-request.json"),record);
         boolean attempted=false,connected=false;int peerPid=-1;JSONObject response=null;String failure=null;
@@ -183,6 +207,10 @@ final class GeneralAppRecoveryClient {
             byte[] reply=new byte[size];input.readFully(reply);timeout(socket,deadline);response=GeneralAppContract.object(reply);
             // A cleanup receipt is not journal-retirement proof. The separate checker below
             // reparses full live/history/process evidence before any retirement.
+            if(retired!=null){
+                GeneralAppRetiredOwnerRecovery.requireAttempt(response,lease,retired,retiredRequest,SystemClock.elapsedRealtime());
+                permit.retiredOwner.resource.awaitRetiredOwnerBrokerExit(lease,deadline);
+            }else{
             String schema=GeneralAppContract.string(response,"schema");
             if(!(schema.matches("hepta\\.retained-profile-cleanup-attempt\\.v[1-4]")||GeneralAppRetainedAbsence.ATTEMPT_SCHEMA.equals(schema)
                     ||GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema)
@@ -199,6 +227,7 @@ final class GeneralAppRecoveryClient {
                 GeneralAppUnlaunchedDisplayCleanup.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
             if(GeneralAppPartialPrepareCleanup.ATTEMPT_SCHEMA.equals(schema))
                 GeneralAppPartialPrepareCleanup.requireAttempt(response,lease,request,SystemClock.elapsedRealtime());
+            }
         }catch(Exception error){failure=HeptaAccessibilityService.message(error);}
         finally{
             done.set(true);Arrays.fill(bytes,(byte)0);Arrays.fill(key.bytes,(byte)0);

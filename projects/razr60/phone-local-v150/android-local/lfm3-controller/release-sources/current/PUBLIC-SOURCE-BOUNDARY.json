@@ -1,64 +1,60 @@
 {
-  "all_production_java_included": true,
-  "build_time_recorded_installed_predecessor_version": 566,
-  "complete_private_manifest": {
-    "bytes": 347969,
-    "sha256": "2edb262d85e5a768c8fc4195cf8ff434dbb3332cc898c565911e2432604927ba"
+  "additional_host_only_source_exclusions": [
+    "native/runtime-candidates/mini47_retirement/producer/BUILD_ANDROID_r4.py"
+  ],
+  "application_classes": 2438,
+  "business_results_bound": false,
+  "complete579_notes_parser_and_fields_retained": true,
+  "complete_private_source_files": 1884,
+  "credentials_included": false,
+  "current_native_scope": {
+    "added": 2,
+    "assets": 4,
+    "lib": 69,
+    "removed": 0,
+    "replaced": 0,
+    "retained": 71,
+    "total": 73
   },
-  "complete_source_count": 1875,
-  "existing_remote_only_files_preserved_at_publication": true,
-  "expected_full_application_jar": {
-    "bytes": 7184001,
-    "sha256": "cbff4116128e15a132198e784c53778d1af924887aceea6a2cf41ea13b41a1c4"
+  "exact_projected_source_files": 743,
+  "git_base_bound": false,
+  "git_publication_comparison_parent_version": 579,
+  "git_publication_expected_parent": "7a09729f6fb3f6c0955a38baeb9eca93cc694087",
+  "historical_business_results_are_not580_results": true,
+  "historical_native71_origin": {
+    "added": 11,
+    "replaced": 2,
+    "retained": 58
   },
-  "full_application_class_count": 2434,
-  "model_executions": 0,
-  "model_weights_distributed": false,
-  "native_members": 71,
-  "native_recompiled_for_this_release": false,
-  "phone_operations": 0,
-  "private_excluded_member_count": 1140,
-  "private_fixture_exclusions_unchanged_from_public569": true,
-  "private_phone_captures_distributed": false,
-  "private_qualification_assets_distributed": false,
-  "production_sources_rewritten": false,
-  "public569_to_public579": {
-    "added": [],
-    "changed": [
-      "AndroidManifest.xml",
-      "src/org/trillionnium/hepta/background/PublicDormantRecentRead.java",
-      "src/org/trillionnium/hepta/local/GeneralAppNoteFields.java",
-      "src/org/trillionnium/hepta/local/MainActivity.java",
-      "src/org/trillionnium/hepta/local/NotesOwnerIntent.java"
-    ],
-    "removed_from_current_compile": [],
-    "unchanged": 730
+  "incorporated_current_predecessor_version_code": 579,
+  "installation_bound": false,
+  "model_weights_in_public_source": false,
+  "named580_notes_aliases_retained": true,
+  "native_compiled_by_public_builder": false,
+  "native_inputs_are_fixed_external_artifacts": true,
+  "old_r2_public_build_is_historical_reference": true,
+  "original_private_exclusion_count": 1140,
+  "original_private_exclusions_byte_unchanged": true,
+  "private_phone_fixtures_included": false,
+  "production_java_sources": 543,
+  "production_source_files_rewritten": false,
+  "production_source_parent_version_code": 570,
+  "production_source_parent_was_installed": true,
+  "public_projection_parent_version": 566,
+  "public_source_delta_from566": {
+    "added": 8,
+    "changed": 19,
+    "removed": 0,
+    "unchanged": 716
   },
-  "public_base_source_version": 569,
-  "public_git_parent_late_bound_at_fresh_CAS": true,
-  "public_java_source_count": 542,
-  "public_projection_source_bytes_match_actual_build": true,
-  "public_rebuild_scope": {
-    "application_dex": "exact classes.dex bytes",
-    "application_jar": "exact full JAR SHA256",
-    "application_java_classes": "exact full application class map",
-    "compiled_manifest_resources": "exact resource member bytes",
-    "device_acceptance": "separate original installation and business receipts required",
-    "runtime_and_native": "exact externally provided pinned 92 runtime members including all 71 native members",
-    "signing": "not performed by public build",
-    "unsigned_apk": "public diagnostic APK; private qualification assets omitted and build identity explicitly projected",
-    "whole_private_apk_reproduction_claimed": false
+  "public_source_delta_from579": {
+    "added": 8,
+    "changed": 14,
+    "removed": 0,
+    "unchanged": 721
   },
-  "public_source_count": 735,
-  "recorded_installation_is_not_fresh_admission": true,
-  "recorded_installed_predecessor_version": 570,
-  "removed_production_files_remain_in_git_history": true,
-  "runtime_bytes_match_actual579": true,
-  "runtime_members": 92,
-  "runtime_payloads_distributed": false,
-  "schema": "hepta.public579.source-boundary.v1",
-  "signing_credentials_distributed": false,
-  "source_parent_version_code": 570,
-  "source_parent_was_installed_at_build": false,
-  "version_code": 579
+  "schema": "hepta.public580.source-boundary.v1",
+  "signature_bound": false,
+  "strict_named_short_request_fallback_reviewed": true,
+  "version_code": 580
 }

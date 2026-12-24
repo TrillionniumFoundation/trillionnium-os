@@ -120,12 +120,12 @@ public final class GeneralAppCompletedRecovery {
         need(Arrays.asList(BASE_FILES).contains(name)||Arrays.asList(PERMISSION_FILES).contains(name),"GENERAL_COMPLETED_ORIGINAL_NAME");
         return GeneralAppContract.MAX_JOURNAL;
     }
-    private static void identity(JSONObject v,GeneralAppContract.Lease l)throws Exception{
+    static void identity(JSONObject v,GeneralAppContract.Lease l)throws Exception{
         need(l.task.equals(s(v,"task_id"))&&l.generation.equals(s(v,"generation"))
                 &&l.target.sha256.equals(s(v,"target_sha256"))&&l.scope.sha256.equals(s(v,"scope_sha256")),
                 "GENERAL_COMPLETED_RECORD_IDENTITY");
     }
-    private static void requireTask(JSONObject t,GeneralAppContract.Lease l,String runtime,String profile)throws Exception{
+    static void requireTask(JSONObject t,GeneralAppContract.Lease l,String runtime,String profile)throws Exception{
         need("hepta.general-app-task-terminal.v1".equals(s(t,"schema"))&&l.task.equals(s(t,"task_id"))
                 &&l.generation.equals(s(t,"generation"))&&l.target.sha256.equals(s(t,"target_sha256"))
                 &&l.intent.ownerSha256.equals(s(t,"owner_sha256"))&&runtime.equals(s(t,"runtime_generation"))
@@ -135,7 +135,7 @@ public final class GeneralAppCompletedRecovery {
         need(n(t,"physical_input_count")==0,"GENERAL_COMPLETED_TASK_PHYSICAL");
         requireModel(t.getJSONObject("model_cleanup"),l);
     }
-    private static void requireModel(JSONObject m,GeneralAppContract.Lease l)throws Exception{
+    static void requireModel(JSONObject m,GeneralAppContract.Lease l)throws Exception{
         GeneralAppContract.keys(m,"cleanup_known","process_started","process_exit_observed","exit_code","generation","task_id","receipt_valid","receipt_sha256");
         flag(m,"cleanup_known",true);need(l.task.equals(s(m,"task_id"))&&m.get("process_started") instanceof Boolean
                 &&m.get("process_exit_observed") instanceof Boolean&&m.get("receipt_valid") instanceof Boolean,"GENERAL_COMPLETED_MODEL_DOMAIN");
@@ -219,7 +219,7 @@ public final class GeneralAppCompletedRecovery {
             long id=((Number)v).longValue();need(id>0&&id<=Integer.MAX_VALUE&&out.add((int)id),"GENERAL_COMPLETED_HISTORY_ID");}
         return out;
     }
-    private static void requirePermission(JSONObject start,JSONObject terminal,GeneralAppContract.Lease l,long observed)throws Exception{
+    static void requirePermission(JSONObject start,JSONObject terminal,GeneralAppContract.Lease l,long observed)throws Exception{
         need("hepta.general-app-permission-start.v1".equals(s(start,"schema"))
                 &&"hepta.general-app-permission-terminal.v1".equals(s(terminal,"schema")),"GENERAL_COMPLETED_PERMISSION_DOMAIN");
         identity(start,l);identity(terminal,l);

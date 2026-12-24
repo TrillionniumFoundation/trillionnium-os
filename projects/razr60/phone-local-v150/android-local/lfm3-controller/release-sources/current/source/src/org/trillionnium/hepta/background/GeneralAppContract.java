@@ -89,18 +89,29 @@ public final class GeneralAppContract {
         need(origin!=null,"GENERAL_COMPLETED_ORIGIN_REQUIRED");
         return requireRecoveryProof(proof,lease,origin,request,boot,started,now);
     }
+    static JSONObject requireRetiredOwnerRecovery(JSONObject proof,Lease lease,GeneralAppRetiredOwnerRecovery.Origin origin,
+            String request,int boot,long started,long now)throws Exception{
+        need(origin!=null,"GENERAL_RETIRED_OWNER_ORIGIN_REQUIRED");
+        return requireRecoveryProof(proof,lease,null,origin,request,boot,started,now);
+    }
     private static JSONObject requireRecoveryProof(JSONObject proof,Lease lease,GeneralAppCompletedRecovery.Origin origin,
             String request,int boot,long started,long now)throws Exception{
+        return requireRecoveryProof(proof,lease,origin,null,request,boot,started,now);
+    }
+    private static JSONObject requireRecoveryProof(JSONObject proof,Lease lease,GeneralAppCompletedRecovery.Origin origin,
+            GeneralAppRetiredOwnerRecovery.Origin retired,String request,int boot,long started,long now)throws Exception{
+        need(origin==null||retired==null,"GENERAL_RECOVERY_ORIGIN_DOMAIN");
+        final String originKey=retired==null?"completed_origin_sha256":"retired_owner_origin_sha256";
         need(proof!=null&&lease!=null&&ProfileIdentity.uuid(request)&&started>=0&&now>=started,"GENERAL_RECOVERY_PROOF_ARGUMENTS");
-        if(origin!=null)keys(proof,"schema","request_id","task_id","generation","owner_uid","journal_sha256","target_sha256","scope_sha256",
+        if(origin!=null||retired!=null)keys(proof,"schema","request_id","task_id","generation","owner_uid","journal_sha256","target_sha256","scope_sha256",
                 "current_boot_count","request_started_elapsed_ms","finished_elapsed_ms","deadline_elapsed_ms","before","after",
                 "current_controller","current_absence_verified","physical_device_identity_unchanged","historical_cleanup_rewritten",
-                "automatic_resume","grants_action_authority","cleanup_known","physical_presentation_deltas","completed_origin_sha256");
+                "automatic_resume","grants_action_authority","cleanup_known","physical_presentation_deltas",originKey);
         else keys(proof,"schema","request_id","task_id","generation","owner_uid","journal_sha256","target_sha256","scope_sha256",
                 "current_boot_count","request_started_elapsed_ms","finished_elapsed_ms","deadline_elapsed_ms","before","after",
                 "current_controller","current_absence_verified","physical_device_identity_unchanged","historical_cleanup_rewritten",
                 "automatic_resume","grants_action_authority","cleanup_known","physical_presentation_deltas");
-        need((origin==null?RECOVERY_SCHEMA:GeneralAppCompletedRecovery.RECOVERY_SCHEMA).equals(string(proof,"schema"))&&request.equals(string(proof,"request_id"))
+        need((retired!=null?GeneralAppRetiredOwnerRecovery.RECOVERY_SCHEMA:origin==null?RECOVERY_SCHEMA:GeneralAppCompletedRecovery.RECOVERY_SCHEMA).equals(string(proof,"schema"))&&request.equals(string(proof,"request_id"))
                 &&lease.task.equals(string(proof,"task_id"))&&lease.generation.equals(string(proof,"generation"))
                 &&number(proof,"owner_uid")==lease.ownerUid&&lease.journalSha256.equals(string(proof,"journal_sha256"))
                 &&lease.target.sha256.equals(string(proof,"target_sha256"))&&lease.scope.sha256.equals(string(proof,"scope_sha256")),
@@ -109,7 +120,9 @@ public final class GeneralAppContract {
         need(number(proof,"current_boot_count")==boot&&number(proof,"request_started_elapsed_ms")==started
                 &&number(proof,"deadline_elapsed_ms")==deadline&&finish>=started&&finish<=now&&finish<deadline,
                 "GENERAL_RECOVERY_PROOF_CLOCK");
-        if(origin==null)lease.requireExpired(boot,started);
+        if(retired!=null){retired.requireLease(lease,boot,started);
+            need(now<deadline&&retired.sha256.equals(string(proof,"retired_owner_origin_sha256")),"GENERAL_RETIRED_OWNER_PROOF_ORIGIN");}
+        else if(origin==null)lease.requireExpired(boot,started);
         else{origin.requireLease(lease,boot,started);need(now<deadline&&origin.sha256.equals(string(proof,"completed_origin_sha256")),"GENERAL_COMPLETED_PROOF_ORIGIN");}
         for(String key:Arrays.asList("current_absence_verified","physical_device_identity_unchanged","cleanup_known"))
             need(Boolean.TRUE.equals(proof.get(key)),"GENERAL_RECOVERY_PROOF_FLAGS");

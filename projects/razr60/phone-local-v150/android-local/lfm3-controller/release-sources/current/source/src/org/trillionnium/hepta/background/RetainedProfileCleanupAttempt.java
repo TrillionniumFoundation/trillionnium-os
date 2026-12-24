@@ -17,6 +17,7 @@ final class RetainedProfileCleanupAttempt {
     private final BrokerProtocol.Config config;
     private final LongSupplier clock;
     private BrokerProtocol.RetainedCleanupRequest request;
+    private BrokerProtocol.RetiredOwnerCleanupRequest retiredOwnerRequest;
     private ProfileOwnedTask.RetainedCleanupProof proof;
     private GeneralAppRetainedAbsence.Proof generalProof;
     private boolean generalAttempt,unlaunchedAttempt;
@@ -34,9 +35,20 @@ final class RetainedProfileCleanupAttempt {
         if(request!=null)throw new BrokerProtocol.Refusal("RETAINED_CLEANUP_ALREADY_CLAIMED");
         request=next;
     }
+    synchronized void claimRetiredOwner(BrokerProtocol.RetiredOwnerCleanupRequest next,int peerUid)throws Exception{
+        next.authenticate(config,peerUid,clock.getAsLong());
+        if(request!=null)throw new BrokerProtocol.Refusal("RETAINED_CLEANUP_ALREADY_CLAIMED");
+        request=next.original;retiredOwnerRequest=next;
+    }
+    static boolean retiredOwnerReady(boolean general,boolean token,boolean scoped,boolean target,boolean admissionRetired,
+            boolean closing,boolean serving,boolean creating,boolean effect,boolean cleanupDone,boolean detached,
+            boolean retained,boolean originalTask,boolean exactHandle,boolean frozen,boolean launched,boolean contacts){
+        return general&&token&&scoped&&target&&admissionRetired&&closing&&!serving&&!creating&&!effect&&cleanupDone
+                &&detached&&retained&&originalTask&&exactHandle&&frozen&&launched&&!contacts;
+    }
     synchronized boolean claimed(){return request!=null;}
     synchronized void requireFailedRequest(String id)throws BrokerProtocol.Refusal{
-        if(generalAttempt||partialPrepareAttempt||unlaunchedAttempt||request==null||!request.requestId.equals(id)||!entered||!finished||proof!=null||failure==null)
+        if(retiredOwnerRequest!=null||generalAttempt||partialPrepareAttempt||unlaunchedAttempt||request==null||!request.requestId.equals(id)||!entered||!finished||proof!=null||failure==null)
             throw new BrokerProtocol.Refusal("RETAINED_EMPTY_PRIOR_FAILURE_REQUIRED");
     }
     void run(Work work)throws Exception{
@@ -159,6 +171,15 @@ final class RetainedProfileCleanupAttempt {
     }
 
     synchronized Map<String,Object> evidence(){
+        Map<String,Object> original=originalEvidence();
+        if(retiredOwnerRequest==null)return original;
+        Map<String,Object> value=new LinkedHashMap<String,Object>(original);
+        value.put("schema","hepta.retired-general-owner-cleanup-attempt.v1");
+        value.put("request",retiredOwnerRequest.evidence());
+        value.put("original_retained_attempt",original);
+        return Collections.unmodifiableMap(value);
+    }
+    private Map<String,Object> originalEvidence(){
         if(unlaunchedAttempt)return unlaunchedEvidence();
         if(partialPrepareAttempt)return partialPrepareEvidence();
         if(generalAttempt){

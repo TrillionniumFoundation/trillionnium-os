@@ -3014,12 +3014,21 @@ public final class BackgroundDisplayBroker {
             try{Thread.sleep(250);}catch(InterruptedException ignored){}
         }
     }
+    private boolean generalRetiredOwnerReady(){
+        return RetainedProfileCleanupAttempt.retiredOwnerReady(config.generalAppLease,config.retainedCleanupTokenSha256!=null,
+                config.publicOwnGroupScope!=null,config.profileTarget!=null,publicAdmissionRetired.get(),
+                closing.get(),serve,createInFlight,effectInFlight,cleanupDone.getCount()==0,
+                publicSurfaceRetirement.originalDetachCompleted(),profileCustody.retain(),profileOwnedTask!=null,
+                virtual!=null&&virtual==publicCreateReturnedHandle,
+                publicOwnGroupFramework!=null&&publicOwnGroupFramework.hasFrozenIdentity(),
+                generalProfileLaunchAttempted,contactsReadOnlyGroup!=null);
+    }
     /** A distinct retired-state endpoint. It never sets serve, clears closing,
      * reopens the business socket, resets expiry, or prints another old terminal. */
     private void startRetainedCleanupServer(){
         // The original postlaunch gate is unchanged. Only the separate General
         // no-effect branch may observe an already absent or never-returned VD.
-        if(!generalUnlaunchedRetainedReady()){
+        if(!generalUnlaunchedRetainedReady()&&!generalRetiredOwnerReady()){
         if(config.retainedCleanupTokenSha256==null||config.publicOwnGroupScope==null||config.profileTarget==null
                 ||!publicAdmissionRetired.get()||!closing.get()||serve||createInFlight||effectInFlight
                 ||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished||(profileDisplayReleaseAttempted&&!config.generalAppLease)
@@ -3039,9 +3048,20 @@ public final class BackgroundDisplayBroker {
                             serveRetainedEmptyDisplay(peer,credentials.getUid(),requestBytes);continue;
                         }
                         BrokerProtocol.RetainedCleanupRequest request;
+                        BrokerProtocol.RetiredOwnerCleanupRequest retiredOwner=null;
                         try{
-                            request=BrokerProtocol.RetainedCleanupRequest.parse(requestBytes);
-                            retainedCleanupAttempt.claim(request,credentials.getUid());
+                            try{retiredOwner=BrokerProtocol.RetiredOwnerCleanupRequest.parse(requestBytes);}
+                            catch(BrokerProtocol.Refusal otherDomain){/* The unchanged legacy parser must accept it separately. */}
+                            if(retiredOwner!=null){
+                                synchronized(dispatchGate){
+                                    if(!generalRetiredOwnerReady())throw new IOException("RETIRED_OWNER_CUSTODY_NOT_READY");
+                                    retainedCleanupAttempt.claimRetiredOwner(retiredOwner,credentials.getUid());
+                                }
+                                request=retiredOwner.original;
+                            }else{
+                                request=BrokerProtocol.RetainedCleanupRequest.parse(requestBytes);
+                                retainedCleanupAttempt.claim(request,credentials.getUid());
+                            }
                         }catch(Exception invalid){continue;}
                         final LocalSocket exactPeer=peer;final long deadline=request.deadline;final AtomicBoolean replyDone=new AtomicBoolean();
                         Thread closer=new Thread(()->{
@@ -3061,7 +3081,8 @@ public final class BackgroundDisplayBroker {
                         final boolean partialPrepare=!generalUnlaunched&&generalPartialPrepareRetainedCandidate();
                         JSONObject priorDiagnostic=generalUnlaunched||partialPrepare?null:retainedProfileLateDiagnostic();
                         try{
-                            if(unlaunchedDisplay)retainedCleanupAttempt.runUnlaunched(generalUnlaunchedDisplayCleanup,this::cleanupGeneralUnlaunchedDisplay);
+                            if(retiredOwner!=null)retainedCleanupAttempt.run(this::cleanupRetiredGeneralOwner);
+                            else if(unlaunchedDisplay)retainedCleanupAttempt.runUnlaunched(generalUnlaunchedDisplayCleanup,this::cleanupGeneralUnlaunchedDisplay);
                             else if(generalUnlaunched)retainedCleanupAttempt.runGeneral(this::confirmGeneralUnlaunchedAbsence);
                             else if(partialPrepare)retainedCleanupAttempt.runPartialPrepare(this::cleanupRetainedPartialPrepare);
                             else retainedCleanupAttempt.run(this::cleanupRetainedProfile);
@@ -3071,7 +3092,7 @@ public final class BackgroundDisplayBroker {
                             if(remaining<=0)throw new IOException("RETAINED_CLEANUP_REPLY_DEADLINE");
                             peer.setSoTimeout((int)Math.min(SOCKET_MS,remaining));
                             JSONObject evidence=new JSONObject(retainedCleanupAttempt.evidence());
-                            BrokerProtocol.writeFrame(peer.getOutputStream(),generalUnlaunched||partialPrepare
+                            BrokerProtocol.writeFrame(peer.getOutputStream(),generalUnlaunched||partialPrepare||retiredOwner!=null
                                     ?evidence.toString().getBytes(StandardCharsets.UTF_8):retainedCleanupReply(evidence,priorDiagnostic));
                         }finally{
                             // Flush/close precedes custody exit, so main's original
@@ -3501,6 +3522,22 @@ public final class BackgroundDisplayBroker {
                 // Independent config authentication is repeated inside the same
                 // original owner, before its once-only interval is claimed.
                 return original.cleanupRetainedPartialPrepare(config,request,handle);
+            }
+        }finally{retainedReadDeadline.remove();}
+    }
+
+    /** Same held-task cleanup, admitted only after this original General owner has retired. */
+    private ProfileOwnedTask.RetainedCleanupProof cleanupRetiredGeneralOwner(final long deadline)throws Exception{
+        retainedReadDeadline.set(deadline);
+        try{
+            synchronized(dispatchGate){
+                final ProfileOwnedTask original=profileOwnedTask;final VirtualDisplay exact=virtual;
+                if(!generalRetiredOwnerReady()||original==null||exact==null||exact!=publicCreateReturnedHandle
+                        ||SystemClock.elapsedRealtime()>=deadline)
+                    throw new IOException("RETIRED_OWNER_ORIGINAL_CUSTODY_UNAVAILABLE");
+                ProfileOwnedTask.RetiredDisplay handle=retainedDisplayHandle(original,exact,deadline);
+                return profileDisplayReleaseAttempted?original.confirmRetainedReleased(deadline,handle):
+                        original.cleanupRetained(deadline,handle);
             }
         }finally{retainedReadDeadline.remove();}
     }

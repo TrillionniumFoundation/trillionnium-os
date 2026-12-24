@@ -1878,6 +1878,7 @@ public final class PublicProfileRecentHistory {
                         .put("baseline_census",diagnosticCensus(first.raw,first,own))
                         .put("last_successful_census",diagnosticCensus(last.raw,last,own))
                         .put("rejected_census",diagnosticCensus(raw,next,own));
+                appendProtectedRecordDiagnostics(value,compared,next,own);
                 JSONObject texts=new JSONObject();value.put("raw_texts",texts);
                 putDiagnosticRaw(value,texts,"rejected",raw);
                 putDiagnosticRaw(value,texts,"comparison_before",compared.raw);
@@ -1891,6 +1892,146 @@ public final class PublicProfileRecentHistory {
                     firstRefusalDiagnostic=value.toString();
             }catch(Throwable ignored){/* The original first refusal remains latched and is rethrown. */}
         }
+
+        /** Private diagnostics from the two already captured Snapshots only.
+         * Does not parse a new census, advance history, or grant any authority. */
+        private static void appendProtectedRecordDiagnostics(JSONObject value,Snapshot before,Snapshot after,Set<Integer> own){
+            try{
+                value.put("protected_record_changes",protectedRecordDiagnostics(before,after,own));
+            }catch(Throwable ignored){/* Original raw diagnostics and refusal remain decisive. */}
+        }
+        private static JSONObject protectedRecordDiagnostics(Snapshot before,Snapshot after,Set<Integer> own)throws Exception{
+            final int limit=8192,maxRecords=4;
+            JSONObject out=new JSONObject().put("schema","hepta.public-profile-history-record-changes.v1")
+                    .put("diagnostic_only",true).put("uses_existing_snapshots_only",true)
+                    .put("serialized_task_ids_grant_authority",false).put("provides_cleanup_proof",false)
+                    .put("allows_input_or_model_resumption",false).put("serialized_limit_bytes",limit)
+                    .put("record_limit",maxRecords).put("row_prefix_limit_bytes",4096).put("available",false);
+            if(before==null||after==null||own==null)return out.put("unavailable_reason","compared_snapshot_unavailable");
+            if(before.raw.length()>FIRST_REFUSAL_SCAN_LIMIT||after.raw.length()>FIRST_REFUSAL_SCAN_LIMIT
+                    ||before.raw.getBytes(StandardCharsets.UTF_8).length>FIRST_REFUSAL_SCAN_LIMIT
+                    ||after.raw.getBytes(StandardCharsets.UTF_8).length>FIRST_REFUSAL_SCAN_LIMIT)
+                return out.put("unavailable_reason","original_raw_scan_bound");
+            Set<Integer> bx=before.runtimeExcluded(own),ax=after.runtimeExcluded(own);
+            LinkedHashSet<Integer> ids=new LinkedHashSet<Integer>();
+            ids.addAll(before.rows.keySet());ids.addAll(before.census.hiddenLabels.keySet());
+            ids.addAll(after.rows.keySet());ids.addAll(after.census.hiddenLabels.keySet());
+            for(VisibleRow row:before.visible)ids.add(row.id);
+            for(VisibleRow row:after.visible)ids.add(row.id);
+            List<Integer> removed=new ArrayList<Integer>(),changed=new ArrayList<Integer>(),added=new ArrayList<Integer>();
+            for(int id:ids){
+                String a=diagnosticRecordProjection(before,id,bx),b=diagnosticRecordProjection(after,id,ax);
+                if(a.equals(b))continue;
+                if(!a.isEmpty()&&b.isEmpty())removed.add(id);
+                else if(a.isEmpty())added.add(id);
+                else changed.add(id);
+            }
+            List<Integer> ordered=new ArrayList<Integer>();ordered.addAll(removed);ordered.addAll(changed);ordered.addAll(added);
+            String bp=diagnosticPreamble(before),ap=diagnosticPreamble(after);
+            String bo=diagnosticRecordOrder(before,bx),ao=diagnosticRecordOrder(after,ax);
+            out.put("available",true)
+                    .put("protected_projection_equal",before.protectedHistory(own).equals(after.protectedHistory(own)))
+                    .put("protected_preamble_changed",!bp.equals(ap))
+                    .put("protected_preamble_before_sha256",ProfileIdentity.sha(bp))
+                    .put("protected_preamble_after_sha256",ProfileIdentity.sha(ap))
+                    .put("protected_record_order_changed",!bo.equals(ao))
+                    .put("protected_order_before_sha256",ProfileIdentity.sha(bo))
+                    .put("protected_order_after_sha256",ProfileIdentity.sha(ao))
+                    .put("changed_record_count",ordered.size()).put("recorded_count",0)
+                    .put("omitted_count",ordered.size()).put("record_list_complete",ordered.isEmpty());
+            JSONArray records=new JSONArray();out.put("records",records);
+            List<Integer> kept=new ArrayList<Integer>();
+            for(int id:ordered){
+                if(records.length()>=maxRecords)break;
+                JSONObject record=new JSONObject().put("task_id",id)
+                        .put("projection_change",removed.contains(id)?"removed":added.contains(id)?"added":"changed")
+                        .put("before",diagnosticRecordSide(before,id,bx))
+                        .put("after",diagnosticRecordSide(after,id,ax));
+                records.put(record);
+                if(out.toString().getBytes(StandardCharsets.UTF_8).length>limit){records.remove(records.length()-1);continue;}
+                kept.add(id);
+            }
+            out.put("recorded_count",records.length()).put("omitted_count",ordered.size()-records.length())
+                    .put("record_list_complete",records.length()==ordered.size());
+            if(records.length()!=ordered.size())out.put("record_omission_reason","record_count_or_serialized_bound");
+            // Preserve all admitted identities before using the remaining budget for original row bodies.
+            for(int side=0;side<2;side++)for(int i=0;i<kept.size();i++){
+                Snapshot snapshot=side==0?before:after;Row row=snapshot.rows.get(kept.get(i));
+                if(row==null)continue;
+                JSONObject entry=records.getJSONObject(i).getJSONObject(side==0?"before":"after");
+                int cap=Math.min(4096,row.body.getBytes(StandardCharsets.UTF_8).length);
+                boolean stored=false;
+                while(cap>=0){
+                    String prefix=diagnosticUtf8Prefix(row.body,cap);
+                    boolean complete=prefix.length()==row.body.length();
+                    entry.put("row_body_prefix",prefix).put("row_body_prefix_bytes",prefix.getBytes(StandardCharsets.UTF_8).length)
+                            .put("row_body_complete",complete);
+                    if(complete)entry.remove("row_body_omission_reason");
+                    else entry.put("row_body_omission_reason",cap==4096?"row_prefix_bound":"serialized_record_budget");
+                    if(out.toString().getBytes(StandardCharsets.UTF_8).length<=limit){stored=true;break;}
+                    entry.remove("row_body_prefix");entry.remove("row_body_prefix_bytes");
+                    entry.put("row_body_complete",false).put("row_body_omission_reason","serialized_record_budget");
+                    if(cap==0)break;cap/=2;
+                }
+                if(!stored){entry.remove("row_body_prefix");entry.remove("row_body_prefix_bytes");}
+            }
+            // Optional diagnostics never replace the fixed first-refusal record if even metadata cannot fit.
+            if(out.toString().getBytes(StandardCharsets.UTF_8).length>limit)
+                return new JSONObject().put("schema","hepta.public-profile-history-record-changes.v1")
+                        .put("diagnostic_only",true).put("available",false)
+                        .put("unavailable_reason","serialized_record_metadata_bound").put("serialized_limit_bytes",limit)
+                        .put("serialized_task_ids_grant_authority",false).put("provides_cleanup_proof",false)
+                        .put("allows_input_or_model_resumption",false);
+            return out;
+        }
+        private static JSONObject diagnosticRecordSide(Snapshot snapshot,int id,Set<Integer> excluded)throws Exception{
+            Row row=snapshot.rows.get(id);String projection=diagnosticRecordProjection(snapshot,id,excluded);
+            JSONObject out=new JSONObject().put("internal_row_present",row!=null)
+                    .put("in_protected_projection",!projection.isEmpty())
+                    .put("protected_record_sha256",ProfileIdentity.sha(projection));
+            String hidden=snapshot.census.hiddenLabels.get(id);
+            out.put("hidden_label_present",hidden!=null)
+                    .put("hidden_label_sha256",hidden==null?JSONObject.NULL:ProfileIdentity.sha(hidden));
+            if(row==null)return out.put("row_body_complete",false).put("row_body_omission_reason","internal_row_absent");
+            PublicOwnGroupPhysicalFence.RecentRecord f=row.fact;
+            return out.put("task_id",f.task).put("task_token",f.token).put("user_id",f.user).put("full_uid",f.uid)
+                    .put("root_task_id",f.root).put("last_display_id",f.display)
+                    .put("task_label",f.label).put("base_component",f.base).put("activity_component",f.activity)
+                    .put("visible_recent",row.visible).put("visible_has_task",row.visible?Boolean.valueOf(row.hasTask):JSONObject.NULL)
+                    .put("last_active_time",row.lastActive).put("inactive_seconds",row.age)
+                    .put("row_body_bytes",row.body.getBytes(StandardCharsets.UTF_8).length)
+                    .put("row_body_sha256",ProfileIdentity.sha(row.body))
+                    .put("stable_body_sha256",ProfileIdentity.sha(row.stable))
+                    .put("row_body_complete",false).put("row_body_omission_reason","serialized_record_budget");
+        }
+        private static String diagnosticRecordProjection(Snapshot snapshot,int id,Set<Integer> excluded){
+            if(excluded.contains(id))return "";
+            StringBuilder out=new StringBuilder();Row row=snapshot.rows.get(id);
+            if(row!=null){append(out,"internal|"+row.fact.label);append(out,row.stable);}
+            for(VisibleRow value:snapshot.visible)if(value.id==id){append(out,"visible|"+value.id);append(out,value.stable);}
+            String hidden=snapshot.census.hiddenLabels.get(id);if(hidden!=null)append(out,"hidden|"+hidden);
+            return out.toString();
+        }
+        private static String diagnosticPreamble(Snapshot snapshot){
+            return snapshot.preamble.replaceAll("(?m)^(mFreezeTaskListReordering(?:PendingTimeout)?)=(?:true|false)$","$1=false");
+        }
+        private static String diagnosticRecordOrder(Snapshot snapshot,Set<Integer> excluded){
+            StringBuilder out=new StringBuilder();
+            for(int id:snapshot.rows.keySet())if(!excluded.contains(id))append(out,"internal|"+id);
+            for(VisibleRow row:snapshot.visible)if(!excluded.contains(row.id))append(out,"visible|"+row.id);
+            for(int id:snapshot.census.hiddenLabels.keySet())if(!excluded.contains(id))append(out,"hidden|"+id);
+            return out.toString();
+        }
+        private static String diagnosticUtf8Prefix(String raw,int limit){
+            int end=0,bytes=0;
+            while(end<raw.length()){
+                int next=end+Character.charCount(raw.codePointAt(end));
+                int n=raw.substring(end,next).getBytes(StandardCharsets.UTF_8).length;
+                if(bytes+n>limit)break;bytes+=n;end=next;
+            }
+            return raw.substring(0,end);
+        }
+
         private static JSONObject diagnosticCensus(String raw,Snapshot snapshot,Set<Integer> own)throws Exception{
             JSONObject value=new JSONObject().put("raw_present",raw!=null)
                     .put("raw_char_count",raw==null?JSONObject.NULL:raw.length())

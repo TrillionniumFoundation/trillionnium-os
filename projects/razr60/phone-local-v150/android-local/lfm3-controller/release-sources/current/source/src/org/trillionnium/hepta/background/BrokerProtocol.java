@@ -222,6 +222,55 @@ public final class BrokerProtocol {
         }
     }
 
+    /** Separate authenticated cleanup request from the same retired General owner.
+     * It is neither a business request nor an expired-recovery request.
+     * Broker-local retired/drained/held-object admission is independently required. */
+    public static final class RetiredOwnerCleanupRequest {
+        public static final String PROFILE_OPERATION="cleanup_retired_general_profile";
+        public static final String EXPLICIT_OPERATION="cleanup_retired_general_explicit";
+        public final RetainedCleanupRequest original;
+        public final String originSha256;
+        private RetiredOwnerCleanupRequest(Map<String,Object> m)throws Refusal{
+            if(!m.keySet().equals(new LinkedHashSet<String>(Arrays.asList("version","op","request_id","generation",
+                    "task_id","display_scope_sha256","profile_target_sha256","nonce","started_elapsed_ms","deadline_elapsed_ms",
+                    "retired_owner_origin_sha256"))))throw new Refusal("RETIRED_OWNER_CLEANUP_FIELDS");
+            long version=number(m,"version");String op=string(m,"op");
+            boolean explicit=version==4&&EXPLICIT_OPERATION.equals(op);
+            if(!explicit&&(version!=3||!PROFILE_OPERATION.equals(op)))throw new Refusal("RETIRED_OWNER_CLEANUP_OPERATION");
+            originSha256=string(m,"retired_owner_origin_sha256");
+            if(!ProfileIdentity.hash(originSha256))throw new Refusal("RETIRED_OWNER_CLEANUP_ORIGIN");
+            Map<String,Object> normalized=new LinkedHashMap<String,Object>(m);
+            normalized.remove("retired_owner_origin_sha256");normalized.put("version",explicit?2L:1L);
+            normalized.put("op",explicit?"cleanup_retained_explicit_readonly":"cleanup_retained_profile");
+            original=new RetainedCleanupRequest(normalized);
+        }
+        public static RetiredOwnerCleanupRequest parse(byte[] bytes)throws Refusal{
+            if(bytes==null||bytes.length==0||bytes.length>4096)throw new Refusal("RETIRED_OWNER_CLEANUP_SIZE");
+            try{return new RetiredOwnerCleanupRequest(new FlatJson(StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(bytes)).toString()).parse());}
+            catch(CharacterCodingException bad){throw new Refusal("INVALID_UTF8");}
+        }
+        public void authenticate(Config config,int peerUid,long now)throws Refusal{
+            RetainedCleanupRequest r=original;
+            if(config==null||!config.generalAppLease||config.retainedCleanupTokenSha256==null
+                    ||config.publicOwnGroupScope==null||config.profileTarget==null
+                    ||r.explicitReadOnly!=(config.profileTarget instanceof ExplicitProfileTarget)
+                    ||peerUid!=config.ownerUid||!r.generation.equals(config.generation)||!r.taskId.equals(config.publicOwnGroupScope.taskId)
+                    ||!r.scopeSha256.equals(config.publicOwnGroupScope.sha256)||!r.targetSha256.equals(config.profileTarget.sha256)
+                    ||!java.security.MessageDigest.isEqual(ProfileIdentity.sha(r.nonce).getBytes(StandardCharsets.US_ASCII),
+                            config.retainedCleanupTokenSha256.getBytes(StandardCharsets.US_ASCII)))
+                throw new Refusal("RETIRED_OWNER_CLEANUP_AUTHENTICATION_FAILED");
+            if(now<r.started||now>=r.deadline||r.started<config.publicOwnGroupScope.createdElapsedMs)
+                throw new Refusal("RETIRED_OWNER_CLEANUP_DEADLINE");
+        }
+        public Map<String,Object> evidence(){
+            Map<String,Object> value=new LinkedHashMap<String,Object>(original.evidence());
+            value.put("operation",original.explicitReadOnly?EXPLICIT_OPERATION:PROFILE_OPERATION);
+            value.put("retired_owner_origin_sha256",originSha256);return Collections.unmodifiableMap(value);
+        }
+    }
+
     /** A distinct post-failure operation. It never parses as a business request
      * or as a replay of the original retained cleanup operation. */
     public static final class RetainedEmptyDisplayRequest {
