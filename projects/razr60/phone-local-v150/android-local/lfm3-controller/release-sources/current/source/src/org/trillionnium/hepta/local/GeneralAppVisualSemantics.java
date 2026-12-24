@@ -41,9 +41,22 @@ final class GeneralAppVisualSemantics {
         need(occlusion!=null,"GENERAL_VISUAL_LIVE_OCCLUSION_WITNESS");
         return read(view,source,deadline,null,occlusion);
     }
+    static GeneralAppVisualSemantics readSequence(GeneralAppObservation view,GeneralAppVisualCapture source,long deadline,
+            GeneralAppCalendarDateTool.DateReadSequence sequence)throws Exception {
+        need(sequence!=null,"GENERAL_VISUAL_LIVE_DATE_READ_SEQUENCE");
+        return read(view,source,deadline,null,null,sequence);
+    }
     private static GeneralAppVisualSemantics read(GeneralAppObservation view,GeneralAppVisualCapture source,long deadline,
             GeneralAppCalendarDateTool.UnclaimedDatePixelsChanged reobserve,
             GeneralAppCalendarDateTool.UnclaimedCalendarOcclusion occlusion)throws Exception {
+        return read(view,source,deadline,reobserve,occlusion,null);
+    }
+    private static GeneralAppVisualSemantics read(GeneralAppObservation view,GeneralAppVisualCapture source,long deadline,
+            GeneralAppCalendarDateTool.UnclaimedDatePixelsChanged reobserve,
+            GeneralAppCalendarDateTool.UnclaimedCalendarOcclusion occlusion,
+            GeneralAppCalendarDateTool.DateReadSequence sequence)throws Exception {
+        need(sequence==null||(reobserve==null&&occlusion==null),"GENERAL_VISUAL_DISTINCT_READ_PROTOCOL");
+        if(sequence!=null)sequence.requireOcr(view,source,deadline);
         need(reobserve==null||occlusion==null,"GENERAL_VISUAL_ONE_REOBSERVATION_KIND");
         if(reobserve!=null)reobserve.requireNewOcr(view,source,deadline);
         if(occlusion!=null)occlusion.requireNewOcr(view,source,deadline);
@@ -74,7 +87,7 @@ final class GeneralAppVisualSemantics {
             List<Box> boxes=new ArrayList<Box>();int textBytes=0;JSONArray rows=new JSONArray();
             JSONArray rawRows=new JSONArray();int emptyTextRows=0;
             Exception rawAuditFailure=null;
-            try{persistRaw(view,source,output,started,returned,deadline,reobserve!=null,occlusion!=null);}
+            try{persistRaw(view,source,output,started,returned,deadline,reobserve!=null,occlusion!=null,sequence);}
             catch(Exception failure){rawAuditFailure=failure;}
             scope.requireHealthy();run.requireCurrent();held.unchangedPath();source.requireStoredImage();
             need(!scope.isCancelled()&&SystemClock.elapsedRealtime()<deadline,"GENERAL_VISUAL_OCR_RESULT_BINDING");
@@ -119,7 +132,7 @@ final class GeneralAppVisualSemantics {
      * gate; this record cannot supply geometry, policy or input authority. */
     private static void persistRaw(GeneralAppObservation view,GeneralAppVisualCapture source,
             org.trillionnium.hepta.ocr.PpOcrTinyBridge.Output output,long started,long returned,long deadline,
-            boolean reobservedCalendar,boolean reobservedOcclusion)throws Exception {
+            boolean reobservedCalendar,boolean reobservedOcclusion,GeneralAppCalendarDateTool.DateReadSequence sequence)throws Exception {
         JSONArray rows=new JSONArray();int remaining=32768;boolean complete=true;int index=0;
         for(org.trillionnium.hepta.ocr.PpOcrTinyBridge.TextBox box:output.boxes){
             JSONObject row=rawBox(index++,box==null,box==null?null:box.text,box==null?0:box.score,
@@ -149,7 +162,8 @@ final class GeneralAppVisualSemantics {
         need(bytes.length<=524288,"GENERAL_VISUAL_OCR_RAW_AUDIT_BOUND");
         String grant=source.evidence.optString("calendar_read_grant_id","");
         need(!reobservedCalendar||!reobservedOcclusion,"GENERAL_VISUAL_ONE_RAW_REOBSERVATION_KIND");
-        String name=reobservedOcclusion?rawOcclusionAuditName(grant,view.id):rawAuditName(grant,view.id,reobservedCalendar);
+        String name=sequence!=null?sequence.rawName(view,source,deadline)
+                :reobservedOcclusion?rawOcclusionAuditName(grant,view.id):rawAuditName(grant,view.id,reobservedCalendar);
         MobiMindPrivateFiles.writeNew(new java.io.File(view.run.resource.directory,name),bytes);
     }
     /** Naming only. The optional second name is selected above by a live

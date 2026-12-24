@@ -797,6 +797,11 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         }catch(Exception failure){localModelImportState.setText("导入未开始："+HeptaAccessibilityService.message(failure));}
     }
     @Override public void onLocalModelImportChanged(){refresh();}
+    private void requireLocalModelFilesPresent(ModelProfile profile){
+        LocalModelMenuAvailability.Result availability=LocalModelMenuAvailability.inspect(getFilesDir(),profile);
+        if(!availability.filesPresent())
+            throw new IllegalStateException(availability.label()+"，请先导入完整模型文件。");
+    }
     private void chooseLocalModelFromOwnerButton(){
         if(recoveryOnlyMode)return;
         invalidateAutomaticStart();
@@ -843,13 +848,24 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         catch(Exception unavailable){/* The actual apply still rejects an unreadable prior configuration. */}
         final int[] selected={current};
         new AlertDialog.Builder(this).setTitle("选择本地模型 · Gemma GPU 2048 / 4096 · GUI-Owl2B 4096 · 其余 8192 · 4 线程")
-                .setSingleChoiceItems(labels,current,(dialog,which)->{if(controlUiCurrent())selected[0]=which;})
+                .setSingleChoiceItems(labels,current,(dialog,which)->{
+                    if(!controlUiCurrent())return;
+                    try{
+                        if(which<0||which>=profiles.length)throw new IllegalArgumentException("模型选项已变化");
+                        requireLocalModelFilesPresent(profiles[which]);selected[0]=which;
+                    }catch(Exception unavailable){
+                        android.widget.ListView choices=((AlertDialog)dialog).getListView();
+                        choices.clearChoices();choices.setItemChecked(selected[0],true);
+                        localModelSettingsState.setText("未更改选择："+HeptaAccessibilityService.message(unavailable));
+                    }
+                })
                 .setNegativeButton("取消",null).setPositiveButton("保存",(dialog,which)->{
                     if(!controlUiCurrent())return;
                     int choice=selected[0];
                     try{
                         if(choice<0||choice>=labels.length||profileCatalogueLoading||!app.canChangeLocalModelSettings(false))
                             throw new IllegalStateException("设置范围或当前空闲状态已变化");
+                        requireLocalModelFilesPresent(profiles[choice]);
                         if(profiles[choice].mini5Moe()&&!profiles[choice].runtimeAdmissionAvailable)
                             throw new IllegalStateException("MiniCPM5 15B-A2.5B 本机推理验收尚未完成，配置未更改");
                         if(profiles[choice].visual()&&!observationOnly[choice])modelSettings.startVisualTools(profiles[choice].id,computes[choice]);
@@ -1792,12 +1808,22 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 for(int i=0;i<candidates.size();i++){
                     BackgroundAutoTargetPreferences.Entry item=candidates.get(i),saved=previous.entry(item.instanceKey);
                     checked[i]=saved!=null&&saved.identitySha256.equals(item.identitySha256);if(checked[i])chosen.add(item.identitySha256);
-                    labels[i]=item.label()+"\n"+item.modelLabel()+" · "+(item.independentProfile()?"工作资料独立后台显示":"个人空间独立后台显示");
+                    labels[i]=item.label()+"\n"+item.modelLabel()+" · "+(item.independentProfile()?"工作资料独立后台显示":"个人空间独立后台显示")
+                            +"\n"+LocalModelMenuAvailability.inspect(getFilesDir(),ModelProfile.named(item.modelProfile)).label();
                 }
                 new AlertDialog.Builder(this).setTitle("自动目标与模型（最多 6 个应用实例，每个选一项）")
                         .setMultiChoiceItems(labels,checked,(dialog,index,enabled)->{
                     if(!controlUiCurrent())return;
                             BackgroundAutoTargetPreferences.Entry item=candidates.get(index);
+                            if(enabled){
+                                try{requireLocalModelFilesPresent(ModelProfile.named(item.modelProfile));}
+                                catch(Exception unavailable){
+                                    // The dialog may have updated its boolean array before this callback.
+                                    checked[index]=chosen.contains(item.identitySha256);
+                                    ((AlertDialog)dialog).getListView().setItemChecked(index,checked[index]);
+                                    taskState.setText("未更改选择："+HeptaAccessibilityService.message(unavailable));return;
+                                }
+                            }
                             checked[index]=enabled;
                             if(!enabled){chosen.remove(item.identitySha256);return;}
                             chosen.add(item.identitySha256);
@@ -1816,7 +1842,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                                 if(epoch!=automaticUiEpoch||!automaticWorkIdle())throw new IllegalStateException("界面或空闲状态已变化");
                                 if(automaticTargets!=null)BackgroundAutoTargetPreferences.requireSame(this,previous);
                                 java.util.List<BackgroundAutoTargetPreferences.Entry> selected=new java.util.ArrayList<BackgroundAutoTargetPreferences.Entry>();
-                                for(BackgroundAutoTargetPreferences.Entry item:candidates)if(chosen.contains(item.identitySha256))selected.add(item);
+                                for(BackgroundAutoTargetPreferences.Entry item:candidates)if(chosen.contains(item.identitySha256)){
+                                    requireLocalModelFilesPresent(ModelProfile.named(item.modelProfile));selected.add(item);
+                                }
                                 BackgroundAutoTargetPreferences.Snapshot next=new BackgroundAutoTargetPreferences.Snapshot(previous.automatic,selected);
                                 BackgroundAutoTargetPreferences.save(this,next);automaticTargets=next;automaticTargetsError=null;
                                 automaticTargetMode.setChecked(next.automatic);automaticInputChanged();
@@ -1856,7 +1884,10 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         if(!automaticMode())return null;
         if(backgroundModePreferenceError!=null)return backgroundModePreferenceError;
         if(!backgroundMode.isChecked())return "自动目标需要启用后台空间操作。";
-        try{currentAutomaticResolution().choose(automaticInstanceChoice);return null;}
+        try{
+            BackgroundAutoTargetPreferences.Entry entry=currentAutomaticResolution().choose(automaticInstanceChoice);
+            requireLocalModelFilesPresent(ModelProfile.named(entry.modelProfile));return null;
+        }
         catch(Exception error){return HeptaAccessibilityService.message(error);}
     }
     private void refreshAutomaticTargetPreview(){
@@ -1864,6 +1895,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         try{
             BackgroundAutoTargetResolver.Resolution resolution=currentAutomaticResolution();matches=resolution.matches.size();
             BackgroundAutoTargetPreferences.Entry item=resolution.choose(automaticInstanceChoice);
+            requireLocalModelFilesPresent(ModelProfile.named(item.modelProfile));
             preferredModel=item.modelLabel();
             message="本次使用："+item.label()+"；首选 "+preferredModel+"。手动起始应用保持不变。";
             String normalized=resolution.normalizedGoalPreview(item);if(!normalized.isEmpty())message+="\n"+normalized;
@@ -1886,6 +1918,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         BackgroundAutoTargetResolver.Resolution resolution=currentAutomaticResolution();
         BackgroundAutoTargetPreferences.Entry entry=resolution.choose(automaticInstanceChoice);
         BackgroundAutoTargetPreferences.requireSame(this,resolution.snapshot);entry.requireCurrent(this);
+        requireLocalModelFilesPresent(ModelProfile.named(entry.modelProfile));
         resolution.requireDeviceDateCurrent(NativeOwnerDateClock.forOwner(owner));
         if(backgroundModePreferenceError!=null||!BackgroundUiPreferences.mode(this))
             throw new IllegalStateException("后台操作模式未保存或已变化");

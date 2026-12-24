@@ -20,7 +20,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
     PublicOwnGroupPhysicalFence.OwnedPair pair;
     private final BackgroundOwnedSingleTask.Task root,leaf;
     private final ProfilePermissionTransient.Proof permission;
-    private final boolean scopeOnly,initializationProbe,physicalInitialization;
+    private final boolean scopeOnly,initializationProbe,physicalInitialization,discoveryOnly;
     private ProfileTaskPolicy.Snapshot scoped;
     private final String raw;
     private final Thread thread=Thread.currentThread();
@@ -84,7 +84,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
             ProfileInstallation target,ProfileTaskPolicy.Snapshot live,BackgroundOwnedSingleTask.Task root,
             BackgroundOwnedSingleTask.Task leaf,ProfilePermissionTransient.Proof permission,int display,
             long began,long deadline,LongSupplier clock)throws Exception{
-        SelectedUnassignedRecents selected=SelectedUnassignedRecents.detect(raw,target,live);
+        SelectedUnassignedRecents selected=detectSelectedForRead(raw,target,live,root,leaf,permission,display,began,deadline,clock,true);
         return selected==null?readPhysical(raw,parsed,target,live,root,leaf,permission,display,began,deadline,clock)
                 :readSelected(raw,parsed,target,live,root,leaf,permission,display,began,deadline,clock,true,true,selected);
     }
@@ -92,9 +92,32 @@ final class PublicDormantRecentRead implements AutoCloseable {
             ProfileInstallation target,ProfileTaskPolicy.Snapshot live,BackgroundOwnedSingleTask.Task root,
             BackgroundOwnedSingleTask.Task leaf,ProfilePermissionTransient.Proof permission,int display,
             long began,long deadline,LongSupplier clock)throws Exception{
-        SelectedUnassignedRecents selected=SelectedUnassignedRecents.detect(raw,target,live);
+        SelectedUnassignedRecents selected=detectSelectedForRead(raw,target,live,root,leaf,permission,display,began,deadline,clock,false);
         return selected==null?read(raw,parsed,target,live,root,leaf,permission,display,began,deadline,clock)
                 :readSelected(raw,parsed,target,live,root,leaf,permission,display,began,deadline,clock,false,false,selected);
+    }
+    /** Same-read discovery has only the existing provisional owned-row
+     * classifier. It must not construct OwnedPair before finish() has resolved
+     * foreign physical/retained rows from the complete current census.
+     * No census or claim capability escapes this temporary discovery read. */
+    private static SelectedUnassignedRecents detectSelectedForRead(String raw,ProfileInstallation target,
+            ProfileTaskPolicy.Snapshot live,BackgroundOwnedSingleTask.Task root,
+            BackgroundOwnedSingleTask.Task leaf,ProfilePermissionTransient.Proof permission,int display,
+            long began,long deadline,LongSupplier clock,boolean physical)throws Exception{
+        if(!(target instanceof ExplicitProfileTarget)||ContactsReadOnlyPlan.applies(target)
+                ||live==null||leaf==null||!live.allIds.contains(leaf.id))
+            return SelectedUnassignedRecents.detect(raw,target,live);
+        try(PublicDormantRecentRead discovery=new PublicDormantRecentRead(raw,target,live,root,leaf,permission,
+                display,began,deadline,clock,false,physical,physical,null,null,true);
+                ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
+            PublicOwnGroupPhysicalFence.RecentCensus census=
+                    PublicOwnGroupPhysicalFence.inspectCurrentDormantRecents(raw,parsed,discovery);
+            discovery.requireFresh();
+            for(PublicOwnGroupPhysicalFence.RecentRecord row:census.records.values())
+                if(row.user==target.profile.userId&&row.uid==target.fullUid&&row.display==-1)
+                    return SelectedUnassignedRecents.current(target,live);
+            return null;
+        }
     }
     static ProfileTaskPolicy.Snapshot physicalScopeSelectedIfPresent(String raw,ProfileInstallation target,
             ProfileTaskPolicy.Snapshot live,long began,long deadline,LongSupplier clock,
@@ -144,6 +167,15 @@ final class PublicDormantRecentRead implements AutoCloseable {
             ProfilePermissionTransient.Proof permission,int display,long started,long deadline,LongSupplier clock,
             boolean scopeOnly,boolean initializationProbe,boolean physicalInitialization,
             ProfileTaskPolicy.MonitorRead.Scope monitorScope,SelectedUnassignedRecents selected)throws Exception{
+        this(raw,target,live,root,leaf,permission,display,started,deadline,clock,scopeOnly,
+                initializationProbe,physicalInitialization,monitorScope,selected,false);
+    }
+    private PublicDormantRecentRead(String raw,ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
+            BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
+            ProfilePermissionTransient.Proof permission,int display,long started,long deadline,LongSupplier clock,
+            boolean scopeOnly,boolean initializationProbe,boolean physicalInitialization,
+            ProfileTaskPolicy.MonitorRead.Scope monitorScope,SelectedUnassignedRecents selected,boolean discoveryOnly)throws Exception{
+        this.discoveryOnly=discoveryOnly;
         selectedUnassigned=selected;if(selected!=null)selected.requireCurrent(target,live);
         need(monitorScope==null||scopeOnly&&!initializationProbe&&!physicalInitialization&&root==null&&leaf==null&&permission==null,
                 "DORMANT_MONITOR_OBSERVATION_ONLY");
@@ -208,7 +240,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
         }
         requireCensus();
     }
-    /** Provisional parsing of this held explicit launcher leaf. finish() still
+    /** Provisional parsing of this held read-only leaf only. finish() still
      * constructs the complete OwnedPair and requires the full census before
      * claim() can return it; this method grants no action or cleanup authority. */
     boolean provisionalExplicitOwnedRow(PublicOwnGroupPhysicalFence.RecentRecord row){
@@ -254,6 +286,13 @@ final class PublicDormantRecentRead implements AutoCloseable {
         requireFresh();return row.user==target.profile.userId&&row.uid==target.fullUid;
     }
     private void requireSelectedHistory(PublicOwnGroupPhysicalFence.RecentRecord row){
+        if(discoveryOnly&&row.display==-1){
+            requireFresh();
+            try{SelectedUnassignedRecents.current(target,live).requireRow(row,live);}
+            catch(RuntimeException error){throw error;}
+            catch(Exception error){throw new IllegalArgumentException("UNASSIGNED_RECENT_CURRENT_PM_CHANGED",error);}
+            return;
+        }
         if(selectedUnassigned==null){requireDormant(row);return;}
         requireFresh();
         try{selectedUnassigned.requireRow(row,live);}
@@ -326,7 +365,7 @@ final class PublicDormantRecentRead implements AutoCloseable {
     PublicOwnGroupPhysicalFence.RecentCensus claim(String currentRaw,ProfileInstallation currentTarget,
             ProfileTaskPolicy.Snapshot currentLive)throws Exception{
         requireFresh();
-        need(!scopeOnly&&!claimed&&census!=null&&raw==currentRaw&&target.same(currentTarget)&&live==currentLive,
+        need(!scopeOnly&&!discoveryOnly&&!claimed&&census!=null&&raw==currentRaw&&target.same(currentTarget)&&live==currentLive,
                 "DORMANT_RECENT_READ_REPLAY_OR_REBOUND");
         claimed=true;return census;
     }

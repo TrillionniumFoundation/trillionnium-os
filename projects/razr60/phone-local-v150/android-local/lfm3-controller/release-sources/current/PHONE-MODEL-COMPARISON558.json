@@ -1,5 +1,5 @@
 {
-  "business_scope": "Notally create, save, leave list and reopen exact title/body only; no all-App claim",
+  "business_scope": "NotallyX create, save, leave list and reopen exact title/body only; no all-App claim",
   "controlled_cross_model_benchmark": false,
   "installed_apk_sha256": "185f0a0b71a28a9d353723280a93201cd12f87cb1657edc8c99d68cf0a1f27c5",
   "memory_interpretation": "System MemAvailable samples and child PSS are not complete model residency, DSP allocation or peak RAM measurements.",
@@ -110,5 +110,7 @@
   },
   "private_task_identifiers_included": false,
   "private_paths_included": false,
-  "note_text_included": false
+  "note_text_included": false,
+  "actual_target_package": "com.philkes.notallyx",
+  "package_identity_checked_against_both_original_full_captures": true
 }

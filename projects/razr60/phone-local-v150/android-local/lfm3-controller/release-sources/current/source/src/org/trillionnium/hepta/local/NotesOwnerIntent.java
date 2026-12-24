@@ -184,12 +184,14 @@ public final class NotesOwnerIntent {
      * The global Moto/Notes parser below deliberately remains unchanged. */
     static boolean requiresGeneralNotallyTarget(String owner) {
         return owner != null && GENERAL_NOTALLY_PREFIX.matcher(owner).find()
-                && Pattern.compile("(?:新建|创建|写)(?:一条|一个|一则)?(?:测试)?(?:笔记|备忘录)").matcher(owner).find()
+                && Pattern.compile("(?:(?:新建|创建)(?:并保存)?|写)(?:一条|一个|一则)?(?:测试)?(?:笔记|备忘录)").matcher(owner).find()
                 && Pattern.compile("标题(?:(?:为|是)[：:]?|[：:])").matcher(owner).find()
                 && Pattern.compile("(?:正文|内容)(?:(?:为|是)[：:]?|[：:])").matcher(owner).find();
     }
 
     static Result parseForGeneralApp(String owner) {
+        Result completeSave = parseGeneralSaveTitleBody(owner);
+        if (completeSave != null) return completeSave;
         if (!requiresGeneralNotallyTarget(owner)) return parse(owner);
         if (!validOwner(owner, false)) return refused(owner, false, "unsupported_named_notally_owner");
         // Try the complete verification suffix before a terminal unquoted body;
@@ -228,6 +230,68 @@ public final class NotesOwnerIntent {
             }
         }
         return refused(owner, false, "no_complete_named_notally_title_body_request");
+    }
+
+    static final String GENERAL_SAVE_TITLE_BODY_FORM = "general_new_title_body_save_reopen.v1";
+    private static final String GENERAL_SAVE_CREATE =
+            "(?:新建|创建)并保存(?:一条|一个|一则)?(?:测试)?(?:笔记|备忘录)" + SPACE + "[，,]" + SPACE
+            + "标题(?:(?:为|是)[：:]?|[：:])" + SPACE;
+    private static final String GENERAL_SAVE_REOPEN =
+            "(?:保存后|保存[，,]" + SPACE + "(?:然后|随后)?)"
+            + "(?:返回|回到)(?:笔记|备忘录)?列表[，,]" + SPACE
+            + "(?:再|然后|随后)(?:重新)?打开(?:这条(?:笔记|备忘录)|该(?:条)?(?:笔记|备忘录)|它)?"
+            + "[，,]?" + SPACE + "(?:并)?(?:核对|检查|确认)标题(?:和|与)(?:正文|内容)";
+    private static final Pattern GENERAL_SAVE_CLASSIFIER = Pattern.compile(
+            "(?:新建|创建)并保存(?:一条|一个|一则)?(?:测试)?(?:笔记|备忘录)");
+
+    /** One completely consumed original-user creation, two explicit literal
+     * fields and the requested save/list/reopen verification. Classification
+     * only prevents malformed/conditional forms falling back to looser fields.
+     * It neither selects an App nor grants any tool or live resource. */
+    static Result parseGeneralSaveTitleBody(String owner) {
+        if (owner == null) return null;
+        String outside = outsideQuotedText(owner);
+        if (!GENERAL_SAVE_CLASSIFIER.matcher(outside).find()
+                || !Pattern.compile("标题(?:(?:为|是)[：:]?|[：:])").matcher(outside).find()
+                || !Pattern.compile("(?:正文|内容)(?:(?:为|是)[：:]?|[：:])").matcher(outside).find())
+            return null;
+        if (!validOwner(owner, false)) return refused(owner, false, "unsupported_explicit_save_title_body_owner");
+        boolean named = GENERAL_NOTALLY_PREFIX.matcher(owner).find();
+        String head = SPACE + POLITE + (named ? "在" + SPACE + GENERAL_NOTALLY_NAME
+                + SPACE + "(?:里|中)?" + SPACE : "") + GENERAL_SAVE_CREATE;
+        for (int ti = -1; ti < QUOTES.length; ti++) {
+            for (int bi = -1; bi < QUOTES.length; bi++) {
+                String title = ti < 0 ? GENERAL_PLAIN_TITLE : quotedSpan(QUOTES[ti]);
+                String body = bi < 0 ? GENERAL_PLAIN_BODY_BEFORE_REOPEN : quotedSpan(QUOTES[bi]);
+                String suffix = (bi < 0 ? SPACE : SPACE + "[。.!！，,]?" + SPACE)
+                        + GENERAL_SAVE_REOPEN + GENERAL_NOTALLY_EXISTING_ONLY + END;
+                Matcher match = full(head + title + GENERAL_NOTALLY_BODY + body + suffix).matcher(owner);
+                if (!match.matches()) continue;
+                String exactTitle = owner.substring(match.start(1), match.end(1));
+                String exactBody = owner.substring(match.start(2), match.end(2));
+                if (exactTitle.length() > MAX_TITLE_UTF16 || exactBody.length() > MAX_BODY_UTF16)
+                    return refused(owner, false, "explicit_save_title_body_native_text_bound");
+                if (ti < 0 && (GENERAL_DUPLICATE_FIELD.matcher(exactTitle).find()
+                        || AMBIGUOUS_COMMA_BODY.matcher(exactTitle).find() || hasQuote(exactTitle)))
+                    return refused(owner, false, "ambiguous_unquoted_explicit_title");
+                if (bi < 0 && (AMBIGUOUS_COMMA_BODY.matcher(exactBody).find()
+                        || DRAFT_ONLY.matcher(exactBody).find() || GENERAL_DUPLICATE_FIELD.matcher(exactBody).find()
+                        || hasQuote(exactBody) || exactBody.indexOf('。') >= 0
+                        && exactBody.indexOf('。') != exactBody.length() - 1))
+                    return refused(owner, false, "ambiguous_unquoted_explicit_body_or_extra_goal");
+                try {
+                    FixedIntentTools.forAction("notes.create").validatePayload(exactTitle);
+                    FixedIntentTools.forAction("notes.create").validatePayload(exactBody);
+                } catch (IllegalArgumentException invalid) {
+                    return refused(owner, false, "unsupported_explicit_save_literal_fields");
+                }
+                return new Result(owner, true, exactBody, match.start(2), match.end(2),
+                        named ? GENERAL_NOTALLY_FORM : GENERAL_SAVE_TITLE_BODY_FORM, false, bi >= 0,
+                        "exact_original_title_body_spans_pending_actual_selected_target_validation",
+                        exactTitle, match.start(1), match.end(1));
+            }
+        }
+        return refused(owner, false, "no_complete_explicit_save_title_body_reopen_request");
     }
 
     private NotesOwnerIntent() { }
@@ -301,7 +365,7 @@ public final class NotesOwnerIntent {
             }
             if (!masksOwnerBodyForAuthority()) return owner;
             char[] chars = owner.toCharArray();
-            if (GENERAL_NOTALLY_FORM.equals(recognition))
+            if (GENERAL_NOTALLY_FORM.equals(recognition) || GENERAL_SAVE_TITLE_BODY_FORM.equals(recognition))
                 for (int i = titleStartUtf16; i < titleEndUtf16; i++) chars[i] = ' ';
             for (int i = bodyStartUtf16; i < bodyEndUtf16; i++) chars[i] = ' ';
             return new String(chars);

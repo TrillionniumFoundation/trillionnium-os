@@ -8,6 +8,8 @@
 
 Qualcomm 的 8 Elite 官方资料提供相对上一代 NPU 性能提升 45%、每瓦性能提升 45%，以及 INT4、INT8、INT16、FP16 支持。这不是“45 TOPS”的说明。应用中的真实速度还取决于模型算子、内存带宽、上下文、量化方式、热状态及初始化开销。
 
+同 SoC 的公开测量论文在 OnePlus 13T 上列出 6 个 HVX 单元、1 个 HMX 单元与 8 MiB VTCM；它们是他机研究依据，不是本 razr 的独立硬件计数。论文中旧 GenieX 0.7 的 softmax/HMX 时间也不能当当前 0.13 的本机 benchmark。参见 [移动 NPU 测量论文](https://borowiecki.dev/pdf/2610.40039)。
+
 - 官方产品页：https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform
 - 官方 GenieX 芯片支持：https://geniex.aihub.qualcomm.com/en/get-started/platforms
 
@@ -18,9 +20,11 @@ Qualcomm 的 8 Elite 官方资料提供相对上一代 NPU 性能提升 45%、�
 | Hexagon NPU | Qwen3.5-4B Q4_0 / GenieX 0.13.0 / HTP0 | 中文指令与短结构化工具调用基线；看正确完成、冷启动总时间、内存以及任务结束后释放。 |
 | Hexagon NPU 轻量路线 | LFM3-1.7B QAD Q4_0 / GenieX 0.13.0 / HTP0 | 简短明确的工具任务；本机已完成备忘录创建和重新打开，复杂多步能力需独立验证。 |
 | Adreno GPU | Gemma 4 E2B / LiteRT-LM 0.21.0 / 4K | 同类任务的 GPU 对照；模型准备时间必须计入冷启动，不能只比较生成阶段。 |
-| 更大稀疏模型 | MiniCPM5 15B-A2.5B / Q3K compact / MobiInfer 0.5.11 隔离 worker | 15B 总参数、约 2.5B 激活参数；检验手机上的实际载入、工具选择、多轮状态、内存与完整任务。 |
+| 更大稀疏模型 | MiniCPM5 15B-A2.5B / Q3K compact / 本次固定的 MobiInfer 隔离 worker | 15B 总参数、约 2.5B 激活参数；检验手机上的实际载入、工具选择、多轮状态、内存与完整任务。 |
 
 模型“能加载”“生成了 JSON”“业务完成”是不同验收项。默认模型应优先通过真实本地任务与后台隔离，再比较延迟和资源。多轮通用工具任务与单次模型提出 typed tool、由手机执行器完成动作的任务，协议不同；速度结果必须附任务轮数。
+
+当前建议配置为 Qwen3.5-4B Q4_0、NPU/HTP0、8192 context、4 threads，temperature 0、top_p 1、top_k 1、seed 42，关闭额外思考输出。固定权重为 2,583,221,408 B，SHA-256 298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb。该配置在真实 570 升级中保全，不能由此推断 579 已运行。
 
 单 token 解码速度不等于用户等待时间。应记录模型文件校验、引擎创建、首 token、prefill、decode、模型总时间、工具执行和最终结果重新读取时间。MemAvailable 的前后值不是内存峰值，也不是 NPU 专属占用。
 
@@ -44,13 +48,21 @@ MiniCPM5 的稀疏路由降低每 token 计算量，但没有消除全部专家�
 
 本轮 compact 方案包含 29 个文件，总计 6,825,993,673 字节，约 6.36 GiB。完整模型仍需持久保存；运行时通过专家缓存和调度控制工作集。dense 权重、KV cache、模型运行库、Android、目标 App、虚拟屏以及临时 buffer 都需另计，不能只拿“2.5B 激活参数”计算内存。8K FP16 KV 的静态预算约 224 MiB；实际峰值与专家缓存命中应由手机测试给出。
 
-更大的 35B 稀疏模型可以采用专家流式读取，但文件超过可管理物理内存时，存储延迟、缓存抖动和多轮首次访问会成为风险。本轮已有旧 35B 包约 16.55 GiB，因此不能因为激活参数少就认定它比 4B 模型更适合日常手机操作。
+更大的 35B 稀疏模型可以采用专家流式读取，但文件超过可管理物理内存时，存储延迟、缓存抖动和多轮首次访问会成为风险。历史曾有旧 35B 包约 16.55 GiB，因此不能因为激活参数少就认定它比 4B 模型更适合日常手机操作。
 
 OpenBMB 的官方 MiniCPM5 15B LiteRT 包是另一条路线：官方文档明确面向桌面/服务器，而非手机。这些包的 INT4、mixed、INT8 大小分别约 7.58、8.28、15.08 GB；报告中的 Apple M5 GPU 速度不能转述为本机 Adreno 速度。LiteRT INT4 的官方质量结果也只适用于该量化转换，不能直接当作本轮 GGUF Q3K 的质量测量。
 
 - 模型卡：https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT
 - 官方桌面部署边界：https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/litert.md
 - Android 运行时源：https://github.com/IPADS-SAI/Mobiinfer-Android
+
+### 有实测报告的闪存专家路线
+
+[hexqwen 状态页](https://github.com/MrOplus/hexqwen/blob/main/docs/STATUS.md) 标为 2026-12-10：Qwen4-35B-A3B IQ2_S 为 13.4 GB 权重加 21.8 GB n-gram 表，以 LRU、O_DIRECT 和跨层预取安排工作集。作者的 S24 Ultra 冷却后 128-token 生成约 9 token/s，256-token 持续约 7.4；S26 Ultra / Elite Gen 5 约 9.6/8.8。CPU、NPU、GPU 分工及散热条件不可省略；这是作者设备的结果，不是 razr。其 MTP 在手机反而较慢（约 6–7.6），说明推测解码并非必然收益。架构见 [作者 README](https://github.com/MrOplus/hexqwen/blob/main/README.md)。
+
+[BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge) 作者报告 12 GB Android 设备上 35B 约 5–6、125B 约 2–4、284B 约 1 token/s，后两者磁盘约 80/91 GB。该页手机架构图明确是设计预览，不可用图证明实际 NPU 执行。本轮没有下载或复现这些模型。
+
+Qwen4 官方模型卡的核心约 35B，另有约 20B PLE/n-gram 和约 2B MTP，总量约 57B，不能只按 3B 活跃量计算持久存储。参见 [官方模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)。
 
 ## 5. 后台隔离和携程任务复用
 
@@ -84,7 +96,7 @@ OpenBMB 的官方 MiniCPM5 15B LiteRT 包是另一条路线：官方文档明确
 
 ## 7. 547 历史手机记录与选择依据
 
-以下记录来自实际安装的 547 版，保留其原版本与测量范围。551 随后已安装、发布控制器并保存过模型设置，但没有业务 Start；554、557、558 的任务分别记录。本次公开源码为 561，已完成正式签名，手机阶段见 PHONE-RESULTS.md。下表速度、准备时间、任务轮数和输入长度不同，不能据此构造统一性能排名。
+以下记录来自实际安装的 547 版，保留其原版本与测量范围。551 随后已安装、发布控制器并保存过模型设置，但没有业务 Start；554、557、558 的任务分别记录。本次公开源码为 579，已完成正式签名；579 已有普通升级成功原件，控制器与新版业务阶段见 STATUS.json。下表速度、准备时间、任务轮数和输入长度不同，不能据此构造统一性能排名。
 
 | 模型和路径 | 已观测业务结果 | 原生生成记录 | 范围 |
 | --- | --- | --- | --- |
@@ -133,7 +145,7 @@ Tandem 作者在 OnePlus 13T / SM8750 / v79 上使用其微调 Qwen3.5-4B Q4_K_M
 
 当前已核的本机 GenieX 0.13 worker 在每回合调用 geniex_llm_reset。保存的 first-token checkpoint 用于测量，不是跨回合推理状态复用。C ABI 已有 speculative 及 KV 接口，但实际 worker 的配置没有启用该路径。模型/词表可在同一个拥有者任务内复用；完整权重核对按拥有者 generation 进行，不能把优化误描述成“删掉每轮完整 hash”。
 
-因此需要分别实现状态保存/回滚、draft 配置与一致性验证，并核对实际 HTP/GGML 内核。不能直接给 C API worker 填入 llama-server 命令行参数，也不能把预编译库字符串中找不到某个选项当作缺少全部优化的证明。当前 561 保留实际 558 的全部 71 个 native 库，尚无 Tandem 收益证明。
+因此需要分别实现状态保存/回滚、draft 配置与一致性验证，并核对实际 HTP/GGML 内核。不能直接给 C API worker 填入 llama-server 命令行参数，也不能把预编译库字符串中找不到某个选项当作缺少全部优化的证明。当前 579 保留与实际 566/570 相同的全部 71 个 native 库，尚无本机 Tandem 收益证明。
 
 当前 Qwen 集成是文本/AX profile，没有准入视觉 projector。作者的截图任务收益不能直接套到此模式。
 
@@ -143,7 +155,7 @@ Tandem 作者在 OnePlus 13T / SM8750 / v79 上使用其微调 Qwen3.5-4B Q4_K_M
 
 Microsoft Sico-GUI-4B 基于 Qwen3.5-4B，官方报告 AndroidWorld 的 116 任务、三次评测平均 54.3%，对应基线 37.4%。这是官方基准范围，不是这台 razr 或中国原生 App 的实测。它需要模型规定的视觉输入、projector、提示和 0–1000 坐标映射；不能通过替换文本权重文件获得完整视觉操作能力。
 
-实际 558 与本次 561 源码的 ModelProfile 和协议已有 Sico-GUI 4B/2B、GUI-Owl 4B/2B 接入；尚无本机完整业务验收，不能说已经通过，也不能说完全未集成。AX 读取不代表任意 Canvas、图片或未暴露可访问性节点的界面已可操作。
+实际 558 与本次 579 源码的 ModelProfile 和协议已有 Sico-GUI 4B/2B、GUI-Owl 4B/2B 接入；尚无本机完整业务验收，不能说已经通过，也不能说完全未集成。AX 读取不代表任意 Canvas、图片或未暴露可访问性节点的界面已可操作。
 
 - Sico-GUI-4B：https://huggingface.co/microsoft/Sico-GUI-4B
 - GUI-Owl-1.5-4B：https://huggingface.co/mPLUG/GUI-Owl-1.5-4B-Instruct
@@ -166,11 +178,11 @@ GPT-OSS-20B 约 21B 总参数、3.6B 活跃，官方 MXFP4 的通用 16 GB 部�
 
 本机已有更直接的 15B 和 35B MoE 运行记录。下一步判断应比较当前真实业务完成率、端到端延迟、前台响应、存储读取、热状态和资源回收；小模型一次正确完成工具任务可能优于更大模型多次试错。
 
-## 10. 当前源码 561 与本次选择
+## 10. 当前源码 579 与本次选择
 
-561 已完成完整构建、公开重建和正式签名；手机安装及新业务结果见 [PHONE-RESULTS.md](PHONE-RESULTS.md)。最近完整核实的已安装版本为 558，其 Qwen 和 Mini5 笔记均通过，数值在下一节列出。实际 554 Qwen 的历史记录继续保留：1 模型回合、5 typed 子动作、206 入 / 49 出，native 约 14.803858 秒、decode 16.59787 token/s，App 约 14.827 秒。HTP0/no-fallback 声明与独立硬件证明仍分开。Qwen 是本机有完整任务依据的建议基线，不是全球模型排名。
+579 已完成完整构建、公开重建和一次正式签名；手机阶段见 [STATUS.json](STATUS.json)，完整范围见 [APP-COVERAGE.md](APP-COVERAGE.md)。579 已取得普通升级成功原件，控制器已发布，业务仍待实际回执。558 的 Qwen 和 Mini5 笔记属于独立历史通过，数值在下一节列出。实际 554 Qwen 的历史记录继续保留：1 模型回合、5 typed 子动作、206 入 / 49 出，native 约 14.803858 秒、decode 16.59787 token/s，App 约 14.827 秒。HTP0/no-fallback 声明与独立硬件证明仍分开。Qwen 是本机有完整任务依据的建议基线，不是全球模型排名。
 
-556 航班已执行日期和查询，当前原生路径停在验证码登录页，任务未完成；游客入口待实测，不能由这一帧推出所有携程搜索强制登录。557 增加识别后的 AUTHENTICATION_REQUIRED 停止，真实任务停止与清理已记录，不提高预算或代填认证。558 的计算器已经完成 731 × 29 并从 App 独立读得 21,199；商品搜索已完成三次输入，但后续读取额度耗尽，561 的分阶段预算修复仍待本版手机验收。新通讯录模型读取也不以 HOST 合同通过替代手机业务。
+556 航班已执行日期和查询，当前原生路径停在验证码登录页，任务未完成；游客入口待实测，不能由这一帧推出所有携程搜索强制登录。557 增加识别后的 AUTHENTICATION_REQUIRED 停止，真实任务停止与清理已记录，不提高预算或代填认证。558 的计算器已经完成 731 × 29 并从 App 独立读得 21,199；商品搜索已完成三次输入，但后续读取额度耗尽，579 保留分阶段预算与原时限内采样，仍待本版手机验收。新通讯录模型读取也不以 HOST 合同通过替代手机业务。
 
 ### 后端与较大模型最新边界
 
@@ -186,12 +198,14 @@ LFM2.5-8B-A1B 官方卡标注 8.3B 总参数、1.5B 激活、128K，是 text-onl
 - MobiInfer 上游：https://github.com/IPADS-SAI/Mobiinfer-Android
 - GenieX 发布：https://github.com/qualcomm/GenieX/releases/tag/v0.14.0
 
+上游出现晚于用户日期 2026-12-22 的发布条目时，不用它解释当前安装或触发换库；MobiInfer 路线按已固定的实际 worker/原生清单记账。
+
 此次文档核对没有下载模型、编译后端或新增手机试验。继续比较时应先看同一真实任务的正确完成与完整收尾，再报告延迟、内存和前台影响。
 
 
 ## 11. 实际 558：Qwen 与 Mini5 的同类笔记结果
 
-原件来自同一已安装 558 APK。两个独立任务均为 **1 次真实模型决策、5 次 accepted 工具输入**，完成保存、离开列表、重新打开及标题/正文精确核对；没有使用外部模型或物理屏输入，两个模型进程退出均有原记录。笔记正文相同，标题不同。每个模型只取一次，提示、tokenizer 和生成上限并不相同，不能算受控性能排名。
+原件来自同一已安装 558 APK，目标笔记包实际为 **com.philkes.notallyx（NotallyX）**。两个独立任务均为 **1 次真实模型决策、5 次 accepted 工具输入**，完成保存、离开列表、重新打开及标题/正文精确核对；没有使用外部模型或物理屏输入，两个模型进程退出均有原记录。笔记正文相同，标题不同。每个模型只取一次，提示、tokenizer 和生成上限并不相同，不能算受控性能排名。
 
 | 指标 | Qwen3.5-4B Q4_0 / HTP0 | Mini5 15B-A2.5B compact / NPU MoE |
 |---|---:|---:|
@@ -211,10 +225,32 @@ Mini5 的 57 个系统采样中最低 MemAvailable 为 2,739,036,160 B。子进�
 
 去标识原件映射见 [PHONE-MODEL-COMPARISON558.json](PHONE-MODEL-COMPARISON558.json)，其来源报告为 4,575 字节 / dbe4898c6e167d3eab306f6b64d38972efba53fcef23eb02992ba3154d200d68。这里只发布数值、范围和 SHA，不发布手机私有路径、任务 ID 或笔记原文。
 
+### 本地执行证据与尚未测量的边界
+
+554 的原 App 收据记录直接启动本地 runner，使用上述固定 GGUF、HTP0 和本地 stdin/stdout RUN/CLOSE 协议；RuntimeInferenceAdapter→EngineInferenceAdapter→LocalModelEngine 调用链没有云 provider 切换。原请求完成、自动 CPU fallback=false，模型和资源生命周期有自己的收据。这是该历史任务的本地执行证据，不是新的 579 模型测试。
+
+原 native 内容嵌入 App 收据，本次没有把它冒充独立读取的另一原件；hardware_execution_independently_verified=false 仍保留。没有全流量抓包或覆盖全部 root worker 的网络隔离证明，APK 无 INTERNET 权限只作附加证据，不推出整台手机绝无外发。购物、航班目标 App 自身仍需正常联网。
+
+去标识证据汇总为 18,144 B / 17ea916cb809161092e91789bca35b2a8862f85d887338fe66fda6f28c31e9cd；554 原 App 收据为 14,204 B / 84dfb776fe2c36b4139786f206488e1c729530be846b3d2557a63cd302b25e67。只公开统计和散列，不公开随机安装路径、原 task/request 或进程标识。
+
+### 后续修复所依据的真实失败
+
+558 的航班任务停在日期输入前：Toast 与圆角区域变化先后使用了共享复读位，query 未接受；不能说这次已经到登录页，也不能据此要求关闭用户主屏携程。后续阶段复读与固定圆角域保留完整 AX/OCR、年份、日期、价格和按钮检查；输入次数与原总时限不增加。
+
+566 的未加引号笔记请求中，模型正确选择新建，但共享解析器未识别完整标题/正文写入。579 的两源修复已用原 owner、原 AX 与完整生产 JAR 回放，实际手机结果仍待验。另一条 566 笔记任务的历史变化失败不能据缺少完整 baseline 的摘要归因到某一任务；其资源恢复与业务失败分开保存。
+
 ### 已完成的 HOST 清理
 
-已按固定依赖和活跃进程检查删除 74,334 个旧 classes/cache 文件及 404 个空目录：核验 inode 分配量 672,563,200 B，文件系统 available 实增 609,918,976 B，二者口径分别报告。
+| 原实际范围 | 原件报告的分配量 | 原件范围 |
+| --- | ---: | --- |
+| 36 组旧 classes/cache | 672,563,200 B | 74,334 文件、404 空目录 |
+| 不采用的 HOST Mini5 权重 | 6,825,967,616 B | 56 个 alias、28 个物理 inode；manifest/源码/原生库保留 |
+| 559/560 四组派生构建 | 204,271,616 B | 4,850 文件、24 空目录；JAR、aligned APK 与源保留 |
+| 556/557/567/569 八组裸 classes/dex | 117,559,296 B | 9,639 文件、52 空目录；canonical JAR/APK、源和 fixture 保留 |
+| NDK 冗余压缩包及失败提取 | 854,720,512 B | 4 文件、6 空目录；实际最小工具链与六项保留件核验 |
 
-不用的 HOST Mini5 权重共 56 个 alias、28 个物理 inode 已精确删除；核验 inode 分配量 6,825,967,616 B，文件系统 available 实增 6,825,910,272 B。模型 manifest、源码、原生库及结果保留。这两次是 HOST 清理，不代表手机模型已删除，也不将更早已缺失的文件计作本轮释放。
+按各原回执口径累计 8,675,082,240 B；不同时间的文件系统 available 增量合计 8,576,413,696 B。两者分列，均不是排他物理 extent 测量，available 还可包含并行写入影响。此前已缺失的旧 35B 权重不计作本轮释放。
 
-缓存清理原回执 1,134 字节 / edee5f04bdea839887034865b8f9f71e556b6d9ff5ecc811af231d12a5de18bd；HOST 权重清理原回执 1,258 字节 / d140ccb11b26f9b88bfab0e9f19d8b190414170effdad491b69057857e30596b。未以这些空间数值替代排他 extent 或手机内存测量。
+完整索引为 14,985 B / 35f4e21b720e4d4036601a6436a952c667031a6ea21696aae1bf2a5410b6c99b，包含五份真实执行回执。手机其他模型删除仍是计划、未执行；不能把 HOST 释放量写成手机释放量。
+
+最后还须按实际 controller 运行读取集合收敛依赖。保留最终源码、独立构建入口、必要工具/运行库、采用中的模型与小型原回执；在证明入口不再读取之前，不以“旧目录”之名删除必要 verifier、helper 或资格输入。真实失败记录也不因清理改成通过。

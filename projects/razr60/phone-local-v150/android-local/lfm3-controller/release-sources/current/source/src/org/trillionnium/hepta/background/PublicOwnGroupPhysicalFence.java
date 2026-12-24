@@ -686,9 +686,11 @@ public final class PublicOwnGroupPhysicalFence {
         long out=(long)n(m.group(1))*100000+("a".equals(m.group(2))?10000:"ai".equals(m.group(2))?90000:"i".equals(m.group(2))?99000:0)+n(m.group(3));
         need(out<=Integer.MAX_VALUE,"PHYSICAL_RECENT_UID_INVALID");return (int)out;
     }
-    /** Compatibility for the fixed launcher plus EXCLUDE_FROM_RECENTS record
-     * of a complete current owned pair. ExplicitProfileTarget is not authority.
-     * Missing metadata stays missing; the full pair and census remain required. */
+    /** This is only the observed current read-only launch shape. Missing dump
+     * metadata stays missing; it is not rewritten to an activityType value.
+     * GeneralAppTarget.additional retains this same ExplicitProfileTarget type.
+     * The caller must still complete the in-memory pair and census checks;
+     * this observation grants no launch, input, removal or cleanup authority. */
     static boolean explicitReadonlyTypeOmitted(RecentRecord row,ProfileInstallation target){
         if(!(target instanceof ExplicitProfileTarget)||row==null||!"18800000".equals(row.flags))return false;
         String body=row.rawBody;
@@ -705,13 +707,11 @@ public final class PublicOwnGroupPhysicalFence {
         requireExplicitOwnedLauncherIntent(row,target);
         return true;
     }
-    /** ExplicitProfileTarget is also used by GeneralAppTarget. Only this exact
-     * fixed broker launcher shape is admitted; this read grants no action. */
+    /** Exact original launcher intent for every currently owned 18800000 row,
+     * including complete type-1 metadata. This is not an authority constructor. */
     private static void requireExplicitOwnedLauncherIntent(RecentRecord row,ProfileInstallation target){
-        need(target instanceof ExplicitProfileTarget&&"18800000".equals(row.flags),
-                "PHYSICAL_EXPLICIT_OWNED_READONLY_INTENT");
         String body=row.rawBody;
-        Matcher launch=one("^    intent=\\{act=android.intent.action.MAIN cat=\\[android.intent.category.LAUNCHER\\]"
+        Matcher launch=one("^    intent=\\{act=android\\.intent\\.action\\.MAIN cat=\\[android\\.intent\\.category\\.LAUNCHER\\]"
                         +" flg=0x18800000 pkg=([A-Za-z0-9_.$]+) cmp=([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+)\\}$",
                 body,"PHYSICAL_EXPLICIT_OWNED_READONLY_INTENT");
         need(target.packageName.equals(launch.group(1))&&component(launch.group(2)).equals(row.base),

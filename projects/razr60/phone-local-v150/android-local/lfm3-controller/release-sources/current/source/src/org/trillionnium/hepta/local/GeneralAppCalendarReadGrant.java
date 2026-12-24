@@ -41,6 +41,7 @@ final class GeneralAppCalendarReadGrant {
     final GeneralAppCalendarDateTool.DateReadBudget dateReadBudget=new GeneralAppCalendarDateTool.DateReadBudget();
     private GeneralAppCalendarDateTool.Child rejectedDateChild;
     private String dateReplan;
+    final GeneralAppCalendarDateTool.DateReadSequence readSequence=new GeneralAppCalendarDateTool.DateReadSequence(this);
 
     static GeneralAppCalendarReadGrant begin(GeneralAppSession.Run run,LocalInference.CurrentTask original,
             LiteRtInferenceAdapter.SearchRequest request,LiteRtInferenceAdapter.SearchProposal proposal,
@@ -198,6 +199,12 @@ final class GeneralAppCalendarReadGrant {
         // The old Child is permanently finished; attempt/receipt/claim state is never cleared.
         activeChild=null;phase=2;
     }
+    synchronized void retireSequenceDateChild(GeneralAppCalendarDateTool.UnclaimedDatePixelsChanged changed)throws Exception {
+        need(changed!=null,"SEQUENCE_RETIRED_CHILD_REQUIRED");requireUnclaimedDate(changed.child);
+        changed.requireSequenceRetirement(this);
+        // Only the rejected private Child is retired; no claim, receipt, counter or deadline is cleared.
+        activeChild=null;phase=2;
+    }
     JSONObject dateReplanEvidence()throws Exception {
         requireOwnerThread();need(dateReplan!=null,"ACTUAL_DATE_REPLAN_REQUIRED");return new JSONObject(dateReplan);
     }
@@ -264,7 +271,8 @@ final class GeneralAppCalendarReadGrant {
         readBackIssued=true;return result;
     }
     JSONObject evidence()throws Exception {
-        return new JSONObject().put("schema","hepta.general-calendar-read-grant-evidence.v1").put("grant_id",id)
+        return new JSONObject().put("schema",GeneralAppCalendarDateTool.READ_GRANT_V3)
+                .put("date_read_policy",GeneralAppCalendarDateTool.sharedReadPolicy()).put("grant_id",id)
                 .put("task_id",taskId).put("owner",owner).put("owner_sha256",ownerSha).put("generation",generation)
                 .put("target_sha256",targetSha).put("authorization_sha256",authorizationSha)
                 .put("runtime_generation",runtimeId).put("runtime_config_sha256",runtimeConfigSha)
