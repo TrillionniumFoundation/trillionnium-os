@@ -212,7 +212,7 @@ final class ExplicitReadOnlyObservation {
                 try(Window after=selected(service,session,false)){
                     need(before.id==after.id&&before.task==after.task&&before.display==after.display,"EXPLICIT_OBSERVATION_WINDOW_CHANGED");
                     WindowOwnership last=session.window(after.id,after.task,Math.min(session.expiresElapsed(),SystemClock.elapsedRealtime()+4000));
-                    need(first.taskTokenId.equals(last.taskTokenId)&&first.parentTaskId==last.parentTaskId&&captured[0]>=started,
+                    need(first.taskTokenId.equals(last.taskTokenId)&&first.parentTaskId==last.parentTaskId&&first.sameDomain(last)&&captured[0]>=started,
                             "EXPLICIT_OBSERVATION_TASK_GENERATION_CHANGED");
                     ByteArrayOutputStream out=new ByteArrayOutputStream();need(bitmap.compress(Bitmap.CompressFormat.PNG,100,out),"EXPLICIT_SCREENSHOT_ENCODING_FAILED");
                     byte[] png=out.toByteArray();need(png.length>0&&png.length<=MAX_PNG,"EXPLICIT_SCREENSHOT_BYTE_BOUND");

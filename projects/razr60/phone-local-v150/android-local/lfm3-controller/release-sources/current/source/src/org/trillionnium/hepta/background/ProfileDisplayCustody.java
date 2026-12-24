@@ -24,6 +24,12 @@ final class ProfileDisplayCustody {
         // after a distinct cleanup interval has proved current absence.
         retainedObservedAbsent=true;
     }
+    synchronized void retainedContactsObservedAbsent(ContactsReadOnlyGroup original,ContactsReadOnlyGroup.RetainedCleanupProof proof){
+        if(!attempted||!unknown||original==null||!original.ownsRetainedCleanupProof(proof))
+            throw new IllegalStateException("CONTACTS_RETAINED_ORIGINAL_CUSTODY_PROOF_MISSING");
+        // End only live custody. The original unknown/business result remains.
+        retainedObservedAbsent=true;
+    }
     synchronized void retainedEmptyDisplayObservedAbsent(ProfileOwnedTask original,ProfileOwnedTask.RetainedEmptyDisplayProof proof){
         if(!attempted||!unknown||original==null||!original.ownsRetainedEmptyDisplayProof(proof))
             throw new IllegalStateException("RETAINED_EMPTY_FINAL_PROOF_MISSING");

@@ -175,7 +175,8 @@ final class ContactsModelReadResource implements ContactsModelObservation.Source
     }
     public WindowOwnership window(int id,int task,long deadline)throws Exception{
         requireReadActive();JSONObject reply=rpc("window",id,task,deadline,false);
-        WindowOwnership proof=WindowOwnership.fromWire(reply.getString("window_ownership_wire"),contactsPlan==null?selected.target:contactsPlan.logical);
+        WindowOwnership proof=contactsPlan==null?WindowOwnership.fromWire(reply.getString("window_ownership_wire"),selected.target):
+                    WindowOwnership.fromContactsWire(reply.getString("window_ownership_wire"),contactsPlan,scope);
         proof.requireMatches(contactsPlan==null?selected.target:contactsPlan.logical,generation,display,id,task,SystemClock.elapsedRealtime());return proof;
     }
     JSONObject rpc(String operation,int window,int task,long deadline,boolean closingCall)throws Exception{

@@ -31,7 +31,8 @@ public final class ContactsReadOnlyEvidence {
         ExplicitReadOnlyContract.keys(value,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid",
                 "cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","readonly_launch_plan",
                 "owned_tasks","public_foreign_recent_history","recents_absence_scope","launch_root","normal_cleanup_phase");
-        need("hepta.contacts-readonly-cleanup.v1".equals(value.getString("schema"))&&generation.equals(value.getString("generation"))
+        String schema=value.getString("schema");boolean twoRoots="hepta.contacts-readonly-cleanup.v2".equals(schema);
+        need(("hepta.contacts-readonly-cleanup.v1".equals(schema)||twoRoots)&&generation.equals(value.getString("generation"))
                 &&display==integer(value,"display_id")&&plan.selected.sha256.equals(value.getString("target_sha256"))
                 &&integer(value,"user_id")==10&&number(value,"user_serial")==plan.selected.profile.serial
                 &&integer(value,"full_uid")==plan.selected.fullUid
@@ -41,8 +42,14 @@ public final class ContactsReadOnlyEvidence {
         for(String key:new String[]{"cleanup_known","live_tasks_absent","recents_tasks_absent"})need(Boolean.TRUE.equals(value.get(key)),"CONTACTS_CLEANUP_ABSENCE");
         for(String key:new String[]{"foreign_tasks_present","identity_unknown"})need(Boolean.FALSE.equals(value.get(key)),"CONTACTS_CLEANUP_UNKNOWN");
         JSONObject launch=value.getJSONObject("launch_root");
-        ExplicitReadOnlyContract.keys(launch,"root_task_id","registration_attempted","registration_call_returned","registration_server_readback",
+        if(twoRoots)ExplicitReadOnlyContract.keys(launch,"root_task_id","registration_attempted","registration_call_returned","registration_server_readback",
+                "windowing_modes","activity_types","preexisting_task_reparented","anchor_root_token_id","logical_root_proof","cookie_handoff_observed");
+        else ExplicitReadOnlyContract.keys(launch,"root_task_id","registration_attempted","registration_call_returned","registration_server_readback",
                 "windowing_modes","activity_types","preexisting_task_reparented");
+        String anchorToken=twoRoots?launch.getString("anchor_root_token_id"):null;
+        if(twoRoots)need(launched&&ProfileIdentity.uuid(anchorToken)
+                &&"original_launch_cookie_with_complete_caller_and_current_two_root_census".equals(launch.getString("logical_root_proof"))
+                &&launch.get("cookie_handoff_observed") instanceof Boolean,"CONTACTS_TWO_ROOT_LAUNCH_PROOF");
         int root=integer(launch,"root_task_id");need(root>0&&Boolean.TRUE.equals(launch.get("registration_attempted"))
                 &&Boolean.TRUE.equals(launch.get("registration_call_returned"))&&Boolean.FALSE.equals(launch.get("registration_server_readback"))
                 &&Boolean.FALSE.equals(launch.get("preexisting_task_reparented")),"CONTACTS_LAUNCH_ROOT_PROOF");
@@ -50,16 +57,29 @@ public final class ContactsReadOnlyEvidence {
             need(a.length()==1&&(a.get(0) instanceof Integer||a.get(0) instanceof Long)&&((Number)a.get(0)).longValue()==1,"CONTACTS_LAUNCH_ROOT_DOMAIN");}
         JSONArray tasks=value.getJSONArray("owned_tasks");need(tasks.length()<=2&&(!launched||tasks.length()>0),"CONTACTS_CLEANUP_TASK_BOUND");
         Set<Integer> ids=new HashSet<Integer>(),uids=new HashSet<Integer>(),owned=new HashSet<Integer>();Set<String> tokens=new HashSet<String>();owned.add(root);
+        int logicalRoots=0;
         for(int n=0;n<tasks.length();n++){
-            JSONObject task=tasks.getJSONObject(n);ExplicitReadOnlyContract.keys(task,"task_id","parent_task_id","task_token_id","user_id","user_serial",
+            JSONObject task=tasks.getJSONObject(n);
+            if(twoRoots)ExplicitReadOnlyContract.keys(task,"task_id","parent_task_id","task_token_id","user_id","user_serial",
+                    "full_uid","member_target_sha256","component","live_absent","recents_absent","member_role","anchor_root_task_id","anchor_root_token_id");
+            else ExplicitReadOnlyContract.keys(task,"task_id","parent_task_id","task_token_id","user_id","user_serial",
                     "full_uid","member_target_sha256","component","live_absent","recents_absent");
             int id=integer(task,"task_id"),uid=integer(task,"full_uid");ProfileInstallation member=plan.member(uid,task.getString("component"));
             String token=task.getString("task_token_id");
-            need(id>0&&id!=root&&integer(task,"parent_task_id")==root&&ids.add(id)&&uids.add(uid)&&tokens.add(token)&&ProfileIdentity.uuid(token)
+            int parent=integer(task,"parent_task_id");boolean location=parent==root;
+            if(twoRoots){
+                String role=task.getString("member_role");boolean logical="DECLARED_LOGICAL_ROOT".equals(role);
+                location=logical?parent==-1&&member.same(plan.logical):"SELECTED_CHILD".equals(role)&&parent==root&&member.same(plan.selected);
+                if(logical)logicalRoots++;
+                need(integer(task,"anchor_root_task_id")==root&&anchorToken.equals(task.getString("anchor_root_token_id"))
+                        &&!anchorToken.equals(token),"CONTACTS_TWO_ROOT_ANCHOR_BINDING");
+            }
+            need(id>0&&id!=root&&location&&ids.add(id)&&uids.add(uid)&&tokens.add(token)&&ProfileIdentity.uuid(token)
                     &&integer(task,"user_id")==10&&number(task,"user_serial")==member.profile.serial
                     &&member.sha256.equals(task.getString("member_target_sha256"))
                     &&Boolean.TRUE.equals(task.get("live_absent"))&&Boolean.TRUE.equals(task.get("recents_absent")),"CONTACTS_CLEANUP_MEMBER");owned.add(id);
         }
+        need(!twoRoots||logicalRoots==1,"CONTACTS_TWO_ROOT_ROLE_COVERAGE");
         phase(value.getJSONObject("normal_cleanup_phase"),ids,scope,number(value.getJSONObject("public_foreign_recent_history"),"current_elapsed_ms"),now);
         return java.util.Collections.unmodifiableSet(owned);
     }

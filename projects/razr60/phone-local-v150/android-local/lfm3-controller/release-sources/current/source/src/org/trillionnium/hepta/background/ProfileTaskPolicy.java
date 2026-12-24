@@ -347,6 +347,45 @@ public final class ProfileTaskPolicy {
             for(int id:members){Leaf leaf=leaves.get(id);need(leaf!=null&&leaf.user==10&&leaf.parent==rootId
                     &&leaf.display==display,"CONTACTS_GLOBAL_CHILD_MISSING");}
         }
+        /** The original Contacts anchor and one independently proven logical
+         * leaf-root. This does not accept a second arbitrary root or reparent it. */
+        void requireContactsTwoRoots(ContactsReadOnlyPlan plan,int display,int anchor,int logical,Set<Integer> children)throws Refusal{
+            need(monitorScope==null&&plan!=null&&display>1&&anchor>0&&logical>0&&anchor!=logical
+                    &&children!=null&&children.size()<=1&&!children.contains(anchor)&&!children.contains(logical),
+                    "CONTACTS_TWO_ROOT_SCOPE");
+            Set<Integer> members=new LinkedHashSet<Integer>(children);members.add(logical);int count=0;
+            for(Root root:roots){
+                if(root.display==display){
+                    count++;need(root.id==anchor||root.id==logical,"CONTACTS_TWO_ROOT_FOREIGN");
+                    if(root.id==logical)need(root.user==10&&root.childIds.length==1&&root.childIds[0]==logical
+                            &&root.childUsers[0]==10&&inPackageName(root.childNames[0],plan.logical),
+                            "CONTACTS_LOGICAL_ROOT_NOT_SELF_LEAF");
+                    else{
+                        need(root.user==0,"CONTACTS_ANCHOR_USER_CHANGED");
+                        Set<Integer> ids=new LinkedHashSet<Integer>();for(int id:root.childIds)ids.add(id);
+                        need(ids.equals(children)||children.isEmpty()&&(ids.isEmpty()||ids.equals(Collections.singleton(anchor))),
+                                "CONTACTS_ANCHOR_CHILDREN_CHANGED");
+                    }
+                }
+                need(root.user!=10||root.id==logical||foreignPhysical(plan.selected,root.id)
+                        ||foreignRetained(plan.selected,root.id),"CONTACTS_FOREIGN_PROFILE_ROOT");
+                if(root.user==10&&(plan.containsComponent(root.base)||plan.containsComponent(root.top)))
+                    need(root.display==display&&root.id==logical,"CONTACTS_DECLARED_ROOT_ESCAPED");
+            }
+            need(count==2,"CONTACTS_TWO_ROOT_MISSING");
+            for(Leaf leaf:leaves.values()){
+                boolean owned=members.contains(leaf.id)&&leaf.user==10&&leaf.display==display
+                        &&leaf.parent==(leaf.id==logical?logical:anchor);
+                if(leaf.user==10&&(plan.containsComponent(leaf.name)||members.contains(leaf.id)))
+                    need(owned,"CONTACTS_DECLARED_MEMBER_ESCAPED");
+                if(leaf.user==10&&!foreignPhysical(plan.selected,leaf.id)&&!foreignRetained(plan.selected,leaf.id))
+                    need(owned,"CONTACTS_FOREIGN_PROFILE_LEAF");
+                if(leaf.display==display)need(owned||children.isEmpty()&&leaf.id==anchor&&leaf.parent==anchor&&leaf.user==0,
+                        "CONTACTS_FOREIGN_DISPLAY_LEAF");
+            }
+            for(int id:members){Leaf leaf=leaves.get(id);need(leaf!=null&&leaf.user==10&&leaf.display==display
+                    &&leaf.parent==(id==logical?logical:anchor),"CONTACTS_GLOBAL_MEMBER_MISSING");}
+        }
         public Map<Integer,Leaf> personalTargets(ProfileInstallation target){
             Map<Integer,Leaf> result=new LinkedHashMap<Integer,Leaf>();
             for(Leaf leaf:leaves.values())if(leaf.user==0&&leaf.display==0&&inPackageName(leaf.name,target))result.put(leaf.id,leaf);

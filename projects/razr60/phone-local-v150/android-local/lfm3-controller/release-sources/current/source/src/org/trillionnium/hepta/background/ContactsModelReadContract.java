@@ -68,7 +68,11 @@ public final class ContactsModelReadContract {
             need(!modelRequestAttempted||launchAttempted,"CONTACTS_MODEL_REQUEST_REQUIRES_LAUNCH_RECORD");
             contactsPlan=plan;
             Object model=j.get("model_cleanup");need(model==JSONObject.NULL||model instanceof JSONObject,"CONTACTS_MODEL_JOURNAL_MODEL");
-            if(model instanceof JSONObject)requireModelCleanup((JSONObject)model,task);
+            if(model instanceof JSONObject){
+                JSONObject cleanup=(JSONObject)model;requireModelCleanup(cleanup,task);
+                if(bool(cleanup,"cleanup_known")&&!bool(cleanup,"process_started")&&!cleanup.isNull("generation"))
+                    need(modelReservationAttempted&&modelBeginReturned,"CONTACTS_MODEL_CLEANUP_RESERVED_NO_CHILD");
+            }
             original=bytes.clone();journalSha256=ProfileIdentity.sha(bytes);
         }
         public byte[] bytes(){return original.clone();}
@@ -85,14 +89,11 @@ public final class ContactsModelReadContract {
             if(known)need(exited&&(v.opt("exit_code") instanceof Integer||v.opt("exit_code") instanceof Long),"CONTACTS_MODEL_CLEANUP_STARTED");
             if(valid)need(v.opt("receipt_sha256") instanceof String&&ProfileIdentity.hash(text(v,"receipt_sha256")),"CONTACTS_MODEL_CLEANUP_RECEIPT");
         }else if(known){
-            // An unreserved empty sentinel has no generation or receipt.
-            // A reserved task may finish before its first process is created:
-            // finishWarmOwned persists that exact task's not_started receipt.
+            need(!exited&&valid&&v.isNull("exit_code"),"CONTACTS_MODEL_CLEANUP_EMPTY");
             boolean empty=v.isNull("generation")&&v.isNull("receipt_sha256");
-            boolean reserved=v.opt("generation") instanceof String
-                    &&text(v,"generation").matches("[0-9a-f]{32}")
+            boolean reserved=v.opt("generation") instanceof String&&text(v,"generation").matches("[0-9a-f]{32}")
                     &&v.opt("receipt_sha256") instanceof String&&ProfileIdentity.hash(text(v,"receipt_sha256"));
-            need(!exited&&valid&&v.isNull("exit_code")&&(empty||reserved),"CONTACTS_MODEL_CLEANUP_EMPTY");
+            need(empty||reserved,"CONTACTS_MODEL_CLEANUP_NO_CHILD_IDENTITY");
         }
     }
     public static JSONObject requireRecovery(JSONObject proof,Lease lease,String request,int boot,long started,long now)throws Exception{

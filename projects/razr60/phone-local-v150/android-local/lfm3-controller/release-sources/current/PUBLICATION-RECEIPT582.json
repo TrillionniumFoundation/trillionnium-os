@@ -1,0 +1,87 @@
+{
+  "all_original_public581_source_git_blobs_verified": true,
+  "application_classes": 2445,
+  "application_jar": {
+    "bytes": 7237585,
+    "sha256": "d8e5486482092701e5f12f960044368fcd5c91d3e8e3ef3a1e19ffcb83fd180a"
+  },
+  "business_acceptance_pending": true,
+  "existing_external_sources_runtime_ocr_tests_preserved": true,
+  "existing_historical_version_reports_preserved": true,
+  "expected_base_commit": "95be0420e0d6b5c80a1e0dc1d6d3d7c6ca579143",
+  "expected_base_tree": "3f7d00f2cf676ffdc7b132a7e292d4d429fe1cfc",
+  "fresh_root_CAS_required": true,
+  "git_mutations": 0,
+  "host_qualification": {
+    "bytes": 277670,
+    "sha256": "20e5d36ef41fc8ad500657ecc9457b64b6b0e73275c628fb6eae5bdedaf39b8b"
+  },
+  "installation": {
+    "bytes": 44476250,
+    "sha256": "284c1218412c2c8c450bac83576f303c4f20f7f94fa4a2194bf75c8e7064e736"
+  },
+  "java_sources": 543,
+  "original_controller_binding": {
+    "bytes": 844785,
+    "sha256": "6432532982b0cb6c14c4db403e0b66efa6434036a074c97f5ad152e417c6e96e"
+  },
+  "private_originals_distributed": false,
+  "public_installation_summary": {
+    "bytes": 2342,
+    "sha256": "778168de127dd19747a777df69ee914480f9d065d615aca6eb56a22277ffcdfe"
+  },
+  "public_metadata": {
+    "EXPECTED-APPLICATION-CLASSES.json": {
+      "bytes": 437482,
+      "sha256": "c039bc50bf897f4c84a4fe922c2a9a211c530c05006e4add4383b4ce0787ecda"
+    },
+    "EXTERNAL-INPUTS.json": {
+      "bytes": 50265,
+      "sha256": "704eea09677de247c18b91564049d120376f0053d94a3ec97ddebd414e2ea08d"
+    },
+    "PUBLIC-SOURCE-BOUNDARY.json": {
+      "bytes": 3084,
+      "sha256": "f8f4332860604b4553fe279b613ff35bae3e9ff8e7fa450931ebe3fd115dd9b9"
+    },
+    "PUBLIC-SOURCE-MANIFEST.json": {
+      "bytes": 136455,
+      "sha256": "f38ed23b640205d4156b75ff4ef7bb0b96ccb37bd975187b81d67f09abc942c4"
+    },
+    "build/build_public.py": {
+      "bytes": 14667,
+      "sha256": "afd4774e372ddff1b7295759927f146e42f8b7244455f02980ca2a0b73fcea44"
+    },
+    "build/verify_public_source.py": {
+      "bytes": 4316,
+      "sha256": "99c7658cc57a24d9f3b03db2bd3ab27cff276bfe1333f3190e4e50e68b68366c"
+    }
+  },
+  "public_qualification_summary": {
+    "bytes": 4026,
+    "sha256": "444489622c2e608b330e23fe442fb3dc1d6e39fbaef96b9d290d3c163ec17e30"
+  },
+  "public_rebuild_result": {
+    "bytes": 4209,
+    "sha256": "8c4de1bf637c140753065970af12e16bb8c3f41f9b31ce0a17914dd96bf3ff0c"
+  },
+  "published_by_this_preparation": false,
+  "schema": "hepta.public582.publication-candidate-receipt.v1",
+  "signed_apk": {
+    "bytes": 80318543,
+    "sha256": "2cbf23b936c54da3b29044b8f74b4d5f172eb381eb618d5fe82227f21c1d7678"
+  },
+  "source_bundle_scope": "all 743 text sources, exact public build inputs and build tools; no runtime binaries or model weights",
+  "source_count": 743,
+  "source_delta_from_public581": {
+    "added": 0,
+    "changed": 18,
+    "removed": 0,
+    "unchanged": 725
+  },
+  "status": {
+    "bytes": 4869,
+    "sha256": "5d700d2316a911a2a37c3385fcd5750ed0e41f7915d79bea166a46fd1c686bf0"
+  },
+  "unchanged_peer_source_files_preserved": true,
+  "version_code": 582
+}

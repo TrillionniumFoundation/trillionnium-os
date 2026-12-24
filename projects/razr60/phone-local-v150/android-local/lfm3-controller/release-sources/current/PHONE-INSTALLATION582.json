@@ -1,0 +1,73 @@
+{
+  "automatic_retry": false,
+  "business_actions": 0,
+  "business_pass_claimed": false,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "controller": {
+    "binding": {
+      "bytes": 844785,
+      "sha256": "6432532982b0cb6c14c4db403e0b66efa6434036a074c97f5ad152e417c6e96e"
+    },
+    "loader_count": 18,
+    "original_publication_result": {
+      "bytes": 1545,
+      "sha256": "e4635cf348141d293e698aabd00bafa98cd9cfe62f6f1b1bacd5d7c644504790"
+    },
+    "published": true,
+    "source_count": 28
+  },
+  "current_live_idle_claimed": false,
+  "data_clear_requested": false,
+  "device_identifiers_distributed": false,
+  "global_idle_at_original_postcheck": true,
+  "install_attempted": true,
+  "installed": true,
+  "installed_predecessor_version": 579,
+  "installed_version_and_apk_verified": true,
+  "maintenance_execution_permission_inferred": false,
+  "model_imported": false,
+  "native": {
+    "added": 2,
+    "preserved": 71,
+    "replaced": 0,
+    "total": 73
+  },
+  "old_business_failures_rewritten": false,
+  "original_result": {
+    "bytes": 44476250,
+    "sha256": "284c1218412c2c8c450bac83576f303c4f20f7f94fa4a2194bf75c8e7064e736"
+  },
+  "passed": true,
+  "phone_cover_inputs": 0,
+  "phone_main_inputs": 0,
+  "preservation": {
+    "accessibility_setting_preserved": true,
+    "active_model_before_verified": true,
+    "active_model_preserved": true,
+    "complete_archives_preserved": true,
+    "display_listing_before_after_equal": true,
+    "history_preserved": true,
+    "no_extra_virtual_displays_before_after": true,
+    "physical_hardware_identity_preserved": true,
+    "preferences_preserved": true,
+    "preflight_passed": true,
+    "runtime_preserved": true
+  },
+  "private_originals_distributed": false,
+  "private_paths_distributed": false,
+  "same_version_business_acceptance": "pending",
+  "schema": "hepta.public582.ordinary-installation-summary.v1",
+  "signature_invocations": 1,
+  "signature_result": {
+    "bytes": 4908,
+    "sha256": "4cb31cca8343feb993e6bd0afd9eb75066a5597c289d12e5b3e0781f71fbcf4a"
+  },
+  "signed_apk": {
+    "bytes": 80318543,
+    "sha256": "2cbf23b936c54da3b29044b8f74b4d5f172eb381eb618d5fe82227f21c1d7678"
+  },
+  "signed_payload_unchanged": true,
+  "source_parent_version": 580,
+  "source_parent_was_installed": false,
+  "version_code": 582
+}
