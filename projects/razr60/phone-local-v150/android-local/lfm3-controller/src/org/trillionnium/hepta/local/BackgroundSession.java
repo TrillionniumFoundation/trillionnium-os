@@ -1891,6 +1891,10 @@ final class BackgroundSession {
         if(RetainedProfileCleanupClient.configured(old)){
             PublicProfileBusinessRecoveryClient.PreparedRetainedCleanup prepared=
                     PublicProfileBusinessRecoveryClient.prepareRetainedCleanup(context,original,check);
+            // A fully bound RELEASED-before-model terminal with an unobserved parent exit
+            // has no retained socket effect authority. Preserve all old records and
+            // proceed directly to the full fresh absence checker below.
+            if(!prepared.request.releasedPreparationExitUnknown){
             RetainedProfileCleanupClient.cleanupIfConfigured(context,original,check,prepared);
             // The live App may now observe the old broker's nonzero exit. Preserve
             // the pre-effect archive and validate the resulting records afresh;
@@ -1908,6 +1912,7 @@ final class BackgroundSession {
             if(!originalFailureState.equals(next.getString("state"))||!Boolean.TRUE.equals(next.get("profile_launch_attempted")))
                 throw new IOException("独立清理不能把旧租约改写为正常释放");
             original=fresh;
+            }
         }
         PublicProfileBusinessRecoveryClient.Receipt receipt=PublicProfileBusinessRecoveryClient.collect(context,original,check);
         receipt.persist();PublicProfileBusinessRecoveryClient.LiveReceipt liveReceipt=receipt.liveReceipt();

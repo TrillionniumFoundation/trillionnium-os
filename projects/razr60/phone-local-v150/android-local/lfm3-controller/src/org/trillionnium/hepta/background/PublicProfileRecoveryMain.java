@@ -81,8 +81,9 @@ public final class PublicProfileRecoveryMain {
         ProfilePackages.Readback installation=pm.read(r.target.profile.userId,r.target.packageName,true,r.deadline);
         need(r.target.same(installation.target),"PUBLIC_RECOVERY_TARGET_INSTALLATION_CHANGED");
         ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(atm,r.target,()->r.deadline);live.requireDedicatedEmpty(r.target);r.requireRecordedLiveAbsent(live);
-        String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
-        PublicProfileRecentHistory.Snapshot recents=PublicProfileRecentHistory.absence(recentRaw,r.target);r.requireRecordedRecentsAbsent(recentRaw);
+        long recentBegan=SystemClock.elapsedRealtime();String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
+        PublicProfileRecentHistory.Snapshot recents=PublicProfileRecentHistory.currentAbsence(recentRaw,r.target,live,
+                recentBegan,r.deadline,SystemClock::elapsedRealtime);r.requireRecordedRecentsAbsent(recentRaw);
         JSONObject displays=displays(dm,r);
         Map<Integer,String> physical=PublicOwnGroupPhysicalReader.read(wm,dm,r.target,()->r.deadline);
         if(!first)processes=processes(proc,r);

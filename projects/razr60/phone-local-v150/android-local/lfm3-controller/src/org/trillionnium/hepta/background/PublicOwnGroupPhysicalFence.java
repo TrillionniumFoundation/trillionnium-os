@@ -200,6 +200,7 @@ public final class PublicOwnGroupPhysicalFence {
     }
     private static Hierarchy activities(String raw,int targetUser,PublicPermissionControllerUi.Bound controller,PersonalMain personal,SelectedPhysical selected){
         String text=checked(raw,"ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)");
+        ProfileTaskFragments.Census fragments=ProfileTaskFragments.parse(raw);
         String end="\nActivityTaskSupervisor state:\n";need(text.indexOf(end)>=0&&text.indexOf(end)==text.lastIndexOf(end),"PHYSICAL_HIERARCHY_END_MISSING");
         Hierarchy result=new Hierarchy();Set<Integer> ids=new HashSet<Integer>();List<int[]> stack=new ArrayList<int[]>();int display=-1;
         for(String line:text.substring(0,text.indexOf(end)).split("\n")){
@@ -207,6 +208,11 @@ public final class PublicOwnGroupPhysicalFence {
                 Matcher m=one("^Display #([0-9]+) \\(activities from top to bottom\\):$",line,"PHYSICAL_ACTIVITY_DISPLAY_INVALID");
                 display=n(m.group(1));need(!result.rows.containsKey(display),"PHYSICAL_ACTIVITY_DISPLAY_DUPLICATE");
                 result.rows.put(display,new StringBuilder());result.activities.put(display,new ArrayList<Activity>());stack.clear();
+            }else if(line.matches("\\s*\\* TaskFragment.*")){
+                ProfileTaskFragments.Fragment fragment=fragments.byHeader.get(line);
+                need(fragment!=null&&!stack.isEmpty()&&fragment.parent(display,stack.get(stack.size()-1)[1],stack.get(stack.size()-1)[2]),
+                        "PHYSICAL_FRAGMENT_PARENT_INVALID");
+                append(result.rows.get(display),"task_fragment|"+fragment.data());
             }else if(line.matches("\\s*\\* Task.*")){
                 Matcher m=one("^( +)\\* Task\\{([0-9a-f]+) #([0-9]+) ([^{}\\r\\n]+)\\}$",line,"PHYSICAL_TASK_INVALID");
                 need(display>=0,"PHYSICAL_TASK_OUTSIDE_DISPLAY");int level=m.group(1).length(),task=n(m.group(3));String body=m.group(4);
@@ -296,10 +302,18 @@ public final class PublicOwnGroupPhysicalFence {
         public final String token,affinity,activity,base,flags,label,identity,activityRecords,rawBody;
         public final boolean visible,hasTask;
         private final boolean omittedPersonal;
+        final ProfileTaskFragments.Proof fragmentProof;
         private RecentRecord(Recent row){task=row.task;user=row.user;uid=row.uid;root=row.root;display=row.display;
             token=row.token;affinity=row.affinity;activity=row.activity;base=row.base;flags=row.flags;label=row.label;activityRecords=row.activityRecords;
             rawBody=row.rawBody;visible=row.visible;hasTask=row.hasTask;omittedPersonal=row.omittedPersonal;
-            identity=row.data()+"|"+label;}
+            identity=row.data()+"|"+label;fragmentProof=null;}
+        private RecentRecord(RecentRecord row,ProfileTaskFragments.Proof proof){
+            task=row.task;user=row.user;uid=row.uid;root=row.root;display=row.display;
+            token=row.token;affinity=row.affinity;activity=row.activity;base=row.base;flags=row.flags;label=row.label;
+            identity=row.identity;activityRecords=row.activityRecords;rawBody=row.rawBody;visible=row.visible;hasTask=row.hasTask;
+            omittedPersonal=row.omittedPersonal;fragmentProof=proof;
+            if(proof!=null)proof.activities(this);
+        }
     }
     private static final class RecentFact {
         final int task;final String value;
@@ -310,6 +324,7 @@ public final class PublicOwnGroupPhysicalFence {
         public final Map<Integer,String> hiddenLabels;
         public final Set<Integer> allIds;
         public final String rawSha256;
+        final ProfileTaskFragments.Read fragmentRead;
         private final String projection;
         private final List<RecentFact> facts;
         private RecentCensus(String projection,Map<Integer,Recent> rows,Map<Integer,String> hidden,List<RecentFact> facts,String raw){
@@ -318,8 +333,22 @@ public final class PublicOwnGroupPhysicalFence {
             records=Collections.unmodifiableMap(copy);hiddenLabels=Collections.unmodifiableMap(new LinkedHashMap<Integer,String>(hidden));
             Set<Integer> ids=new java.util.LinkedHashSet<Integer>(rows.keySet());ids.addAll(hidden.keySet());allIds=Collections.unmodifiableSet(ids);
             this.facts=Collections.unmodifiableList(new ArrayList<RecentFact>(facts));
-            rawSha256=ProfileIdentity.sha(raw.getBytes(StandardCharsets.UTF_8));
+            rawSha256=ProfileIdentity.sha(raw.getBytes(StandardCharsets.UTF_8));fragmentRead=null;
         }
+        private RecentCensus(RecentCensus source,Map<Integer,ProfileTaskFragments.Proof> proofs){
+            projection=source.projection;facts=source.facts;hiddenLabels=source.hiddenLabels;allIds=source.allIds;rawSha256=source.rawSha256;fragmentRead=null;
+            Map<Integer,RecentRecord> copy=new LinkedHashMap<Integer,RecentRecord>();
+            for(Map.Entry<Integer,RecentRecord> entry:source.records.entrySet())
+                copy.put(entry.getKey(),new RecentRecord(entry.getValue(),proofs.get(entry.getKey())));
+            records=Collections.unmodifiableMap(copy);
+        }
+        RecentCensus withTaskFragments(Map<Integer,ProfileTaskFragments.Proof> proofs){return new RecentCensus(this,proofs);}
+        private RecentCensus(RecentCensus source,ProfileTaskFragments.Read read){
+            need(source.fragmentRead==null&&read!=null&&read.recentsSha256.equals(source.rawSha256),"PHYSICAL_FRAGMENT_READ_BINDING");
+            projection=source.projection;facts=source.facts;hiddenLabels=source.hiddenLabels;allIds=source.allIds;
+            rawSha256=source.rawSha256;records=source.records;fragmentRead=read;
+        }
+        RecentCensus withFragmentRead(ProfileTaskFragments.Read read){return new RecentCensus(this,read);}
         String historyExcept(Set<Integer> owned){
             need(owned!=null,"RECENT_HISTORY_OWNED_IDS_MISSING");StringBuilder out=new StringBuilder();
             for(RecentFact fact:facts)if(!owned.contains(fact.task))append(out,fact.value);
@@ -860,6 +889,7 @@ public final class PublicOwnGroupPhysicalFence {
                 &&!displays.get(0).uniqueId.equals(displays.get(1).uniqueId),"PHYSICAL_DISPLAY_CENSUS_INCOMPLETE");
         RecentCensus census=retained==null?recents(recentRaw,0):inspectRetainedRecents(recentRaw,null,retained.recent);
         PersonalMain personal=new PersonalMain(census);
+        census=ProfileTaskFragments.resolve(census,activityRaw);
         SelectedPhysical selected=new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activityRaw,target.profile.userId,null,personal,selected);
         businessRecoveryWindows(windowRaw,displays,target.profile.userId,personal,selected);
@@ -880,6 +910,7 @@ public final class PublicOwnGroupPhysicalFence {
                 &&displays.containsKey(0)&&displays.containsKey(1)&&displays.get(0).id==0&&displays.get(1).id==1
                 &&!displays.get(0).uniqueId.equals(displays.get(1).uniqueId),"PHYSICAL_DISPLAY_CENSUS_INCOMPLETE");
         RecentCensus census=read.physicalCensus(activityRaw,recentRaw,target,now);PersonalMain personal=new PersonalMain(census);
+        census=ProfileTaskFragments.resolve(census,activityRaw);
         SelectedPhysical selected=new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activityRaw,target.profile.userId,null,personal,selected);
         businessRecoveryWindows(windowRaw,displays,target.profile.userId,personal,selected);
@@ -957,6 +988,7 @@ public final class PublicOwnGroupPhysicalFence {
         RecentCensus census=current.claim(recent,target,current.live);
         // Reuse the complete original parsing logic for the same bytes, then
         // explicitly reject any old dormant ID attached in the actual dump.
+        census=ProfileTaskFragments.resolve(census,activities);
         PersonalMain personal=new PersonalMain(census);SelectedPhysical selected=new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activities,target.profile.userId,controller,personal,selected);
         current.requirePhysicalHistoryAbsent(hierarchy.tasks.keySet());
@@ -996,6 +1028,7 @@ public final class PublicOwnGroupPhysicalFence {
             }else need(!census.allIds.contains(owned.leaf.id),"PHYSICAL_RETAINED_UNRESOLVED_HIDDEN_LEAF");
             projection=census.historyExcept(Collections.singleton(owned.leaf.id));
         }
+        census=ProfileTaskFragments.resolve(census,activityRaw);
         PersonalMain personal=new PersonalMain(census);SelectedPhysical selected=new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activityRaw,target.profile.userId,null,personal,selected);
         Map<Integer,String> focused=windows(windowRaw,hierarchy,displays,target.profile.userId,null,personal,selected);
@@ -1022,6 +1055,7 @@ public final class PublicOwnGroupPhysicalFence {
         need(targetUser>=0&&displays!=null&&displays.size()==2&&displays.containsKey(0)&&displays.containsKey(1)
                 &&displays.get(0).id==0&&displays.get(1).id==1&&!displays.get(0).uniqueId.equals(displays.get(1).uniqueId),"PHYSICAL_DISPLAY_CENSUS_INCOMPLETE");
         RecentCensus census=reviewed==null?recents(recents,target==null?targetUser:0):reviewed;PersonalMain personal=new PersonalMain(census);
+        census=ProfileTaskFragments.resolve(census,activities);
         SelectedPhysical selected=target==null?null:new SelectedPhysical(target,census);
         Hierarchy hierarchy=activities(activities,targetUser,null,personal,selected);Map<Integer,String> focused=windows(windows,hierarchy,displays,targetUser,null,personal,selected);
         requireOmittedPersonalJoin(census,hierarchy,windows);
@@ -1054,6 +1088,7 @@ public final class PublicOwnGroupPhysicalFence {
                 "CONTROLLER_UI_PHYSICAL_CENSUS_INVALID");
         controller.requireValid();Map<String,Object> owner=controller.evidence();
         RecentCensus recentCensus=reviewed==null?recents(recents,target==null?targetUser:0):reviewed;PersonalMain personal=new PersonalMain(recentCensus);
+        recentCensus=ProfileTaskFragments.resolve(recentCensus,activities);
         SelectedPhysical selected=target==null?null:new SelectedPhysical(target,recentCensus);
         Hierarchy hierarchy=activities(activities,targetUser,controller,personal,selected);
         int matches=0;for(Activity row:hierarchy.activities.get(controller.display()))

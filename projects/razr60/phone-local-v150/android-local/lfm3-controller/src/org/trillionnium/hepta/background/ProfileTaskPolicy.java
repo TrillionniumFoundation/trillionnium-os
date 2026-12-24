@@ -22,6 +22,39 @@ public final class ProfileTaskPolicy {
         public Refusal(String code){super(code);this.code=code;}
     }
     public static void need(boolean value,String code)throws Refusal {if(!value)throw new Refusal(code);}
+    /** A single observational monitor tick. It cannot borrow the completed
+     * startup budget or refresh its deadline while reading a full census.
+     * The previous successful check, current authenticated request (if any),
+     * and absolute lease all remain upper bounds. No mutation authority. */
+    static final class MonitorRead {
+        final long started,previousCheck,leaseDeadline,requestAtStart,deadline;
+        private final Thread thread;
+        MonitorRead(long now,long previous,long lease,long request,boolean frameworkReady)throws Refusal{
+            need(frameworkReady,"PROFILE_MONITOR_NOT_READY");
+            need(now>=0&&previous>=0&&now>=previous&&previous<=Long.MAX_VALUE-1500
+                    &&lease>0&&request>=0,"PROFILE_MONITOR_CLOCK_INVALID");
+            started=now;previousCheck=previous;leaseDeadline=lease;requestAtStart=request;
+            deadline=Math.min(lease,Math.min(previous+1500,request==0?Long.MAX_VALUE:request));
+            thread=Thread.currentThread();
+            requireFresh(now,lease,request,false);
+        }
+        long deadline(){return deadline;}
+        void requireFresh(long now,long lease,long request,boolean retired)throws Refusal{
+            need(Thread.currentThread()==thread,"PROFILE_MONITOR_THREAD_CHANGED");
+            need(lease==leaseDeadline&&!retired,"PROFILE_MONITOR_LIFETIME_CHANGED");
+            need(now>=started&&now<deadline&&request>=0&&(request==0||now<request),
+                    "PROFILE_MONITOR_READ_DEADLINE");
+        }
+        Map<String,Object> evidence(){
+            Map<String,Object> row=new LinkedHashMap<String,Object>();
+            row.put("schema","hepta.profile-policy-monitor-read.v1");
+            row.put("started_elapsed_ms",started);row.put("previous_check_elapsed_ms",previousCheck);
+            row.put("fixed_deadline_elapsed_ms",deadline);row.put("lease_deadline_elapsed_ms",leaseDeadline);
+            row.put("authenticated_request_deadline_at_start",requestAtStart);
+            row.put("deadline_refreshed",false);row.put("grants_action_or_cleanup_authority",false);
+            return Collections.unmodifiableMap(row);
+        }
+    }
     /** Actual framework fields. Child users must never be copied from root.userId. */
     public static final class Root {
         public final int id,display,user,activities;
@@ -57,13 +90,25 @@ public final class ProfileTaskPolicy {
         Leaf(Root root,int index){id=root.childIds[index];parent=root.id;display=root.display;
             user=root.childUsers[index];name=root.childNames[index];}
     }
+    interface PhysicalActivityReader {String read(long deadline)throws Exception;}
     public static final class Snapshot {
         public final List<Root> roots;
         public final Map<Integer,Leaf> leaves;
         public final Set<Integer> allIds;
         private final ProfileTargetForeground.Scope foreground;
+        private final PhysicalActivityReader physicalActivityReader;
         private Snapshot(Snapshot source,ProfileTargetForeground.Scope scope){
             roots=source.roots;leaves=source.leaves;allIds=source.allIds;foreground=scope;
+            physicalActivityReader=source.physicalActivityReader;
+        }
+        private Snapshot(Snapshot source,PhysicalActivityReader reader){
+            roots=source.roots;leaves=source.leaves;allIds=source.allIds;foreground=source.foreground;physicalActivityReader=reader;
+        }
+        Snapshot withPhysicalActivityReader(PhysicalActivityReader reader)throws Refusal{
+            need(reader!=null&&physicalActivityReader==null,"PROFILE_PHYSICAL_READER_BINDING");return new Snapshot(this,reader);
+        }
+        String readPhysicalActivities(long deadline)throws Exception{
+            need(physicalActivityReader!=null,"PROFILE_PHYSICAL_ACTIVITY_SOURCE_REQUIRED");return physicalActivityReader.read(deadline);
         }
         /** Explicit current public-target scope; legacy snapshots stay strict. */
         public Snapshot forTargetPhysical(ProfileTarget target,String completeRecents)throws Exception{
@@ -79,7 +124,7 @@ public final class ProfileTaskPolicy {
         }
         boolean foreignPhysical(ProfileTarget target,int task){return foreground!=null&&foreground.exempts(target,task);}
         public Snapshot(List<Root> input)throws Refusal{
-            foreground=null;
+            foreground=null;physicalActivityReader=null;
             need(input!=null&&!input.isEmpty()&&input.size()<=MAX_ROOTS,"PROFILE_GLOBAL_ROOT_QUERY_INCOMPLETE");
             List<Root> copy=new ArrayList<Root>();Map<Integer,Leaf> children=new LinkedHashMap<Integer,Leaf>();
             Set<Integer> rootIds=new HashSet<Integer>(),ids=new LinkedHashSet<Integer>();

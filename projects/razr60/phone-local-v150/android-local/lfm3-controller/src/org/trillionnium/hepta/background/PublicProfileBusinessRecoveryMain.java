@@ -127,9 +127,10 @@ public final class PublicProfileBusinessRecoveryMain {
         ProfilePackages.Readback installation=pm.read(r.target.profile.userId,r.target.packageName,true,r.deadline);
         need(r.target.same(installation.target),"PUBLIC_RECOVERY_TARGET_INSTALLATION_CHANGED");
         ProfileTaskPolicy.Snapshot live=ProfileTaskPlatform.targetSnapshot(atm,r.target,()->r.deadline);live.requireDedicatedEmpty(r.target);r.requireRecordedLiveAbsent(live);
-        String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
+        long recentBegan=SystemClock.elapsedRealtime();String recentRaw=BackgroundTaskOrganizer.profileRecents(()->r.deadline);
         JSONObject recents;
-        if(r.retainedLive==null){recents=new JSONObject(PublicProfileRecentHistory.absence(recentRaw,r.target).evidence());r.requireRecordedRecentsAbsent(recentRaw);}
+        if(r.retainedLive==null){recents=new JSONObject(PublicProfileRecentHistory.currentAbsence(recentRaw,r.target,live,
+                recentBegan,r.deadline,SystemClock::elapsedRealtime).evidence());r.requireRecordedRecentsAbsent(recentRaw);}
         else recents=PublicProfileRecentHistory.retainedRecoveryEvidence(recentRaw,r.retainedLive,SystemClock.elapsedRealtime());
         JSONObject displays=displays(dm,r);
         Map<Integer,String> physical=PublicOwnGroupPhysicalReader.readBusinessRecovery(wm,dm,r,()->r.deadline);
