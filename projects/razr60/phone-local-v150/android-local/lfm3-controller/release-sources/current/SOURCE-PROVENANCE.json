@@ -1,5 +1,5 @@
 {
-  "documentation_base_commit": "a9824f6d8d6fee50b4f722788cdd5e88dc668f18",
+  "documentation_base_commit": "b4252a5ddad761f45da2934ae824d6fd98e29411",
   "final_host_qualification": {
     "bytes": 29213,
     "sha256": "f8f5476e70d789f1c529b0da06852cf96ce96ed19fb4ab475c204e89285a520d"
@@ -161,7 +161,7 @@
       "sha256": "2942f62ca6c514aa645a145580872218eac71e859a7b39f38051fc69b99032d8"
     }
   },
-  "last_published_public_version": 554,
+  "last_published_public_version": 557,
   "model_weights_included": false,
   "owner_apk_redistributed": false,
   "owner_build_result": {
@@ -313,10 +313,11 @@
       }
     }
   },
-  "latest_completed_note_version": 556,
+  "latest_completed_note_version": 557,
   "latest_completed_note_summary": {
-    "bytes": 15399,
-    "sha256": "61f1cd3e4b7e1c9faabe296f8bd9ff0c62e7d61a4fec07b5c0a5c47267959f1d"
+    "bytes": 216605,
+    "sha256": "1d57fa57daccb8bc6473ea385b78329f6c11c1b2439a38bb0ff8e203605d7022",
+    "scope": "Original version557 App terminal; deidentified summary in NOTE557-QWEN-FACTS.json"
   },
   "research_update_fixed_sources": [
     {
@@ -340,5 +341,13 @@
       "git_blob_sha": "99981df8901f641e34c1cedaa3bb695e07090156",
       "url": "https://github.com/Jimesarrice/Qwen4-Android-Stream/blob/e5eb87ced23fcab6655c6543424ccee54768da61/README.md"
     }
-  ]
+  ],
+  "historical_556_note_summary": {
+    "bytes": 15399,
+    "sha256": "61f1cd3e4b7e1c9faabe296f8bd9ff0c62e7d61a4fec07b5c0a5c47267959f1d"
+  },
+  "latest_completed_note_summary_file": "NOTE557-QWEN-FACTS.json",
+  "phone_business_acceptance_scope": "Partial: one actual557 Qwen Note passed; Flight login stop and Product expiry retained; full catalogue and core acceptance incomplete.",
+  "phone_business_evidence_file": "PHONE557-BUSINESS-FACTS.json",
+  "documentation_changes_do_not_modify_frozen_qualification": true
 }

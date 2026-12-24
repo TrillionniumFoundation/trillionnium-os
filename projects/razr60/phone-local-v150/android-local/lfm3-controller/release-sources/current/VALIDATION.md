@@ -36,7 +36,7 @@ A later HOST supplement adds the strict collection path for a second ordinary Qw
 
 The supplement completed **52 cases / 98 checks**, using the complete fixed 557 HOST fixture through origin, consume, finish and the unchanged product reader. It leaves the APK/JAR and Product reader unchanged. Its final 27-source group has three changes / 24 unchanged against the same predecessor; relative to the formal qualification's group, only the native receipt reader and the driver's fixed pin differ, and every driver function remains byte-identical. The original failure and one corrected test expectation remain recorded; no 53-case claim is made.
 
-The supplement result is 32,777 bytes / `431532101b1a6e329847254180116023df851b72dd4ce21920ef0cc91aa1c1ea`; its composition is 49,925 bytes / `08dcf48addea53c890c1e35c54ddcdf56e7363d555fcb6fc5bc62213d2a4c54e`. This is a separate post-qualification HOST proof, not a rewritten signed qualification, new model execution or phone business result. The supplemented controller has now been bound to the actual installed APK and published; its original HOST bind/check/stage/publish and supervisor validation completed successfully without phone operations. The publication receipt is 1,543 bytes / `6d0c5bd17bc3b914551423c40fc4a58472292cd9000ec7935271613c7480229f`; the complete controller delivery is 9,047 bytes / `a1291c5a53dbd96235fb617367e20f09a5631ec93e8c1d13c2d2a80a029754f4`. Subsequent 557 business results remain separate and pending.
+The supplement result is 32,777 bytes / `431532101b1a6e329847254180116023df851b72dd4ce21920ef0cc91aa1c1ea`; its composition is 49,925 bytes / `08dcf48addea53c890c1e35c54ddcdf56e7363d555fcb6fc5bc62213d2a4c54e`. This is a separate post-qualification HOST proof, not a rewritten signed qualification, new model execution or phone business result. The supplemented controller has now been bound to the actual installed APK and published; its original HOST bind/check/stage/publish and supervisor validation completed successfully without phone operations. The publication receipt is 1,543 bytes / `6d0c5bd17bc3b914551423c40fc4a58472292cd9000ec7935271613c7480229f`; the complete controller delivery is 9,047 bytes / `a1291c5a53dbd96235fb617367e20f09a5631ec93e8c1d13c2d2a80a029754f4`. Subsequent 557 phone results are recorded separately below; they do not change the original signed HOST qualification.
 
 ## Public rebuild
 
@@ -58,9 +58,37 @@ The original seven-command signing workflow completed once with all commands suc
 
 The original normal 556→557 installation completed successfully. Its authoritative job completed durably, and the installed version/package, saved Qwen NPU / 8192 / 4 configuration, model/runtime, history, preferences and complete archives were preserved. The original receipt is 42,082,834 bytes / `ae265572a9b583c6b590588fc87029776dac413b3bccd18adbbd1b110ea520b2`. Physical-display input was zero. The recorded installation state is not a claim that the phone remains idle at a later time.
 
-**557 phone business acceptance is still pending.** Installation and HOST qualification do not fill the Flight, Product, Note, full app-catalogue or performance acceptance fields. The following completed Note belongs to 556.
+**557 acceptance is partial.** A real Qwen Note passed save/leave/reopen/exact-readback and cleanup. Flight stopped for work-profile login, Product refused an expired action before input, and the listed Calculator/Calendar/Clock samples only prove a single-field AX read. These records do not establish all-app or all-core-business success.
 
-## Latest completed 556 Qwen Note
+## Actual 557 phone evidence
+
+The successful Note used deterministic explicit app selection, **zero routing-model requests**, **one typed model decision**, and **five accepted App tool children**. Four virtual edit-key events are part of those children, not four additional model actions. `model_reported_complete=false` remains unchanged: success is established by the App's fresh saved/reopened AX and the independent original consumer. Model/resource cleanup and the owned outer release both passed. HOST Start and later evidence collection were used; unplugged phone-only initiation was not tested. HOST `business_app_inputs=0` does not erase the App's five actions. [NOTE557-QWEN-FACTS.json](NOTE557-QWEN-FACTS.json)
+
+| 557 measurement | Value | Scope |
+| --- | ---: | --- |
+| Resource creation → independent final AX | 24.005 s | Same phone elapsed clock; excludes later HOST capture and outer release |
+| App / embedded native request | 13.949 s / 13.925095 s | First request of a new worker |
+| Model creation / generation | 6.823132 s / 3.248995 s | Original native phase timing, not whole task duration |
+| Generation TTFT | 570.573 ms | Excludes cold initialization; not Start-to-first-token |
+| Prompt / generated tokens | 204 / 46 | One actual request |
+| Prefill / decode | 420.280599 / 16.646492 token/s | Original per-request profiling |
+| System MemAvailable | 9,335,861,248 → 5,560,066,048 bytes | Difference −3,775,795,200 bytes; not model RSS/PSS or peak |
+
+The native receipt is embedded in the original App receipt. Both `native_result_file_independently_read=false` and `hardware_execution_independently_verified=false` remain false. The five native files were not independently collected for this sample. CPU work exists; PMU, foreground FPS, cold-cache control, a warm follow-up, USB unplugging and reboot continuation were not measured.
+
+### Other recorded 557 outcomes
+
+| App / task | Observed outcome | Claim boundary |
+| --- | --- | --- |
+| Flight query | Stopped with the explicit work-profile login prerequisite; owned release passed | No verified flight cards or fares; no credential submission; not a main-screen task conflict |
+| Product search/detail | Input validation expired before dispatch | Complete final AX 1,478 ms, subsequent context 958 ms; refusal 2,626 ms from final-read start against 2,500 ms. No input was sent; the candidate latency optimization is not an installed fix |
+| Calculator | One original single-field AX read and owned release passed | Input count zero; no arithmetic workflow or whole-page business claim |
+| Calendar | One original single-field AX read and owned release passed | Input count zero; no event creation/editing or whole-page business claim |
+| Clock | One original single-field AX read and owned release passed | Input count zero; no alarm creation/editing or whole-page business claim |
+
+The three read-only samples are a fixed evidence subset, not a total of the live catalogue or a claim that all 47/53 apps passed. The Clock request took 17.415 s at the App layer, with 17.338549 s in native generation, 4,004 prompt tokens and 138 generated tokens. Its generation TTFT was 8,450.668 ms and decode 15.5314438 token/s; these are single-field request metrics, not whole-task or alarm-workflow timing. Later matrix cases retain their own receipts. The Flight and Product outcomes remain recorded failures/prerequisites alongside the Note success. [PHONE557-BUSINESS-FACTS.json](PHONE557-BUSINESS-FACTS.json)
+
+## Historical completed 556 Qwen Note
 
 A new worker's first request completed a real create/save/leave/reopen/exact-readback task. The original model did not report completion; the App's final AX and independent HOST consumer established success. One local model decision produced five accepted App tool children. HOST clicked Start once; the App planned and dispatched the business children itself. Model, broker and owned outer cleanup completed; physical-display inputs and external model use were zero. [NOTE556-QWEN-FACTS.json](NOTE556-QWEN-FACTS.json)
 

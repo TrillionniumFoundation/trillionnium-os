@@ -4,7 +4,7 @@
 
 afsozer 的实现值得列为本机 SM8750/v79 的后续候选：作者明确在同芯片的 Honor Magic7 Pro 上报告过运行，公开代码也包含 Android App、JNI、Hexagon HVX 和本机工具调用接口。MrOplus 的实现展示了另一条 CPU、HVX 与 Vulkan 同时工作的路线，但公开实测设备是 8 Gen 3 和 8 Elite Gen 5。两者都不能直接替换当前 Hepta 的 Qwen3.5-4B profile；本轮没有下载权重、构建引擎、运行手机或取得本机 Qwen4 业务成功证据。[A_README](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/README.md) [H_README](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/README.md)
 
-当前 4B 方案已有真实554及新增556的新建笔记、保存离开、重开精确读回证据；557业务仍待实测。该事实与作者的 Qwen4 文本生成速度分别记账，不将较大模型、作者短跑速度或接口存在当成更好的工具任务成功率。本轮新发现的关键质量边界是：**afsozer 当前服务代码会在特定性能/热状态下改变专家路由，必须把实际参数与质量记录一起看；“lossless MTP”不能覆盖这些改变。**
+当前4B方案已有554、556及557分别封存的新建笔记、保存离开、重开精确读回证据；557的其他核心业务仍未全部通过。该事实与作者的 Qwen4 文本生成速度分别记账，不将较大模型、作者短跑速度或接口存在当成更好的工具任务成功率。本轮新发现的关键质量边界是：**afsozer 当前服务代码会在特定性能/热状态下改变专家路由，必须把实际参数与质量记录一起看；“lossless MTP”不能覆盖这些改变。**
 
 本报告保留先前三个 Git 快照的研究，并在第6节追加本轮独立读取的三个固定源码版本；每个新增来源链接都固定到可解析的完整 commit。只保存研究结论和来源链接，模型与第三方实现按各自原项目取得。
 
@@ -57,7 +57,9 @@ MrOplus已读入口是CLI和交互式文本。当前参数处理没有JSON schem
 
 本机已有Qwen3.5-4B Note成功原件：1模型请求、5接受动作、独立重开精确读回，任务创建至最终goal AX为25.239s；App native receipt为14.827s，generation TTFT568.833ms，decode16.597870 token/s。新进程首请求是process-cold，文件页缓存冷度未知。原hardware_execution_independently_verified=false保留。上述数值来自本机已封存的业务原件，**与作者Qwen4不同模型、提示、token数、热状态和计时端点，不作性能排行榜**。
 
-新增556 Qwen Note另有独立单样本：1轮模型、5个接受子动作，保存离开重开和清理通过；业务资源至独立最终AX为25.008s，App请求14.833s，generation TTFT581.027ms，decode16.458674 token/s。系统MemAvailable下降约3.405GiB并非RSS或峰值；硬件独立验证与native-result文件独立读取标志仍false。完整口径见[NOTE556-QWEN-FACTS.json](NOTE556-QWEN-FACTS.json)。该样本既不替代上面的554原值，也不是557结果。
+新增557原件另记录24.005s资源至最终AX、13.949s App请求、570.573ms generation TTFT和16.646492 token/s decode，详见[NOTE557-QWEN-FACTS.json](NOTE557-QWEN-FACTS.json)。它不是外部作者Qwen4跑分，也不是跨模型受控对比；硬件与native-file独立验证仍false。
+
+历史556 Qwen Note另有独立单样本：1轮模型、5个接受子动作，保存离开重开和清理通过；业务资源至独立最终AX为25.008s，App请求14.833s，generation TTFT581.027ms，decode16.458674 token/s。系统MemAvailable下降约3.405GiB并非RSS或峰值；硬件独立验证与native-result文件独立读取标志仍false。完整口径见[NOTE556-QWEN-FACTS.json](NOTE556-QWEN-FACTS.json)。该样本既不替代上面的554原值，也不是557结果。
 
 同一次封存还记录了现有Mini15 Note：6个native请求均完成并接受，但模型后续点到搜索栏、没有可靠离开重开，最终goal=false。较大模型可推理与工具闭环成功是两件分别核验的事实；它不构成本轮Qwen4实现质量结论。
 

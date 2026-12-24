@@ -1,0 +1,173 @@
+{
+  "schema": "hepta.public-note-sample.v1",
+  "version_code": 557,
+  "model_profile": "qwen3.5-4b-q4_0",
+  "compute_requested": "npu",
+  "device_resolved": "HTP0",
+  "context_tokens": 8192,
+  "threads": 4,
+  "business": {
+    "goal_verified": true,
+    "runtime_verified": true,
+    "target_verified": true,
+    "tool_workflow_complete": true,
+    "model_reported_complete": false,
+    "routing_model_requests": 0,
+    "routing_mode": "deterministic_explicit_target",
+    "model_decisions": 1,
+    "accepted_tool_children": 5,
+    "actual_edit_virtual_key_events_accepted": 4,
+    "exact_saved_left_reopened_AX_verified": true,
+    "database_byte_equality_claimed": false,
+    "physical_input_count": 0,
+    "external_model_used": false,
+    "model_cleanup_verified": true,
+    "resource_cleanup_verified": true,
+    "owned_outer_release_verified": true,
+    "HOST_start_and_later_evidence_collection_used": true,
+    "phone_App_planned_and_dispatched_business_children": true
+  },
+  "original_receipts": {
+    "note_capture_state": {
+      "bytes": 28459,
+      "sha256": "7b9389a5db61bf396fd7ec7c78dc795ba66c2fedb2a0575c0c1d4d1ad53af41f"
+    },
+    "note_release_state": {
+      "bytes": 22613,
+      "sha256": "913c676f6b5d74207e496fedc292c5c5371cbb3ce6b62343c6d85dc2f58ec2e5"
+    },
+    "note_original_terminal": {
+      "bytes": 216605,
+      "sha256": "1d57fa57daccb8bc6473ea385b78329f6c11c1b2439a38bb0ff8e203605d7022"
+    },
+    "note_resource": {
+      "bytes": 5403,
+      "sha256": "3e5e8f89920226e5f283ce7041965882cf6dd587dbd1057fa21c2d72fc6287d0"
+    },
+    "note_routing_terminal": {
+      "bytes": 2876,
+      "sha256": "42978becaee6c990337f79f891eef8c618f17e1eb282430fbbec667ce84467d3"
+    },
+    "note_owner": {
+      "bytes": 3922,
+      "sha256": "6a35429f2e664a51942622a617af9c24b0de4cd1d590935586611197d3ddf970"
+    },
+    "note_model_proposal": {
+      "bytes": 3607,
+      "sha256": "12370c8803db11de5566f6b6417173c1e34219b9b093cfde11fe4939820df9e6"
+    },
+    "note_model_record": {
+      "bytes": 2398,
+      "sha256": "3a44f6e4db6b01929b644c451f45a21bf81b7e8c3abf607f4b5d0dbd51c2c5ed"
+    },
+    "note_app_receipt": {
+      "bytes": 14205,
+      "sha256": "300f2507d982fa013cdf85fe18a3a4a05e6fbdbf0b68cdbd2562a265b92beee2"
+    },
+    "note_final_ax": {
+      "bytes": 16974,
+      "sha256": "3b39e393feb43cdd7959e12a76ac8bc428bdca37f2e92f206a33ebfdf6b386e0"
+    },
+    "note_release": {
+      "bytes": 5311,
+      "sha256": "bd52eeb1c94bd577352d69ce429a7ac8b8afb062a724a22f934c96ee7ffc8722"
+    }
+  },
+  "timing": {
+    "resource_creation_to_independent_final_AX_ms": 24005,
+    "endpoint_scope": "Same phone elapsed clock: resource creation to final independent AX; excludes later HOST capture and outer release.",
+    "app_request_elapsed_ms": 13949,
+    "native_request_elapsed_ms": 13925.095,
+    "native_phase_timing": {
+      "schema": "hepta.native-phase-timing.v1",
+      "clock": "CLOCK_MONOTONIC",
+      "unit": "ms",
+      "stages": {
+        "hash": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 3268.952
+        },
+        "vocab": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 557.369
+        },
+        "create": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 6823.132
+        },
+        "template_tokenize": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 16.386
+        },
+        "generate": {
+          "started": true,
+          "ended": true,
+          "clock_valid": true,
+          "elapsed_ms": 3248.995
+        },
+        "destroy": {
+          "started": false,
+          "ended": false,
+          "clock_valid": false,
+          "elapsed_ms": null
+        },
+        "deinit": {
+          "started": false,
+          "ended": false,
+          "clock_valid": false,
+          "elapsed_ms": null
+        }
+      }
+    },
+    "profile": {
+      "ttft_us": 570573,
+      "media_time_us": 0,
+      "prompt_time_us": 485390,
+      "decode_time_us": 2763345,
+      "total_prompt_tokens": 204,
+      "prompt_tokens": 204,
+      "generated_tokens": 46,
+      "draft_n_total": 0,
+      "draft_n_accepted": 0,
+      "prefill_tokens_per_second": 420.28059910587365,
+      "decode_tokens_per_second": 16.646491842314298
+    },
+    "generation_TTFT_includes_cold_initialization": false,
+    "worker_started_this_request": true,
+    "request_sequence": 1,
+    "cold_filesystem_cache_controlled": false,
+    "warm_followup_measured": false
+  },
+  "memory": {
+    "source": "kernel MemAvailable, system-wide two snapshots",
+    "before_bytes": 9335861248,
+    "after_bytes": 5560066048,
+    "change_bytes": -3775795200,
+    "is_model_RSS_or_PSS": false,
+    "peak_measured": false
+  },
+  "native_evidence": {
+    "native_receipt_embedded_in_original_app_receipt": true,
+    "native_result_file_independently_read": false,
+    "hardware_execution_independently_verified": false,
+    "independent_five_fixed_native_files_claimed": false,
+    "zero_CPU_claimed": false,
+    "recorded_model_hash_backend": "armv8-sha2",
+    "PMU_cycles_measured": false,
+    "main_screen_FPS_measured": false
+  },
+  "limits": [
+    "One observed task, not a controlled model comparison or success-rate estimate.",
+    "HOST Start and later evidence collection were used; unplugged initiation was not demonstrated.",
+    "Cleanup-only release observations do not reevaluate business proof and do not override the successful capture.",
+    "No 554, 555 or 556 timing or success value is substituted for this sample."
+  ]
+}

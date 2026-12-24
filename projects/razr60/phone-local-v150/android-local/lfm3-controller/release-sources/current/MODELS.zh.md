@@ -2,11 +2,27 @@
 
 ## 状态与使用范围
 
-默认保持 **Qwen3.5-4B Q4_0，NPU / 8192 context / 4 threads**。557 已完成完整构建、有限影响组资格、原证书签名和正常安装；安装保留了这一配置、模型及原用户数据。**557 的真实业务与性能尚待实测，本节新增的成功样本属于 556。** 当前选择基于既有工具覆盖和已完成 Note，不宣称所有任务的速度冠军。[VALIDATION.md](VALIDATION.md)
+默认保持 **Qwen3.5-4B Q4_0，NPU / 8192 context / 4 threads**。557 已完成完整构建、有限影响组资格、原证书签名和正常安装；安装保留了这一配置、模型及原用户数据。**557 已取得一项完整 Qwen Note 成功及本次性能回执；航班登录前置、商城时效拒绝与其余业务验收仍分别保留。** 当前选择基于既有工具覆盖和已完成 Note，不宣称所有任务的速度冠军。[VALIDATION.md](VALIDATION.md)
 
 554 的 Qwen Note 成功、Mini15 未核验重开，以及 Flight / Product 确认到期失败继续保留。独立555研究分支的 Mini15 typed-Note 扩展未并入557，不能借它的资格补557业务。四模型研究仍按原版本和任务记录；本轮没有下载模型、改变默认或执行权重清理。
 
-## 新增：556 本次完整 Qwen Note
+## 新增：557 已闭合 Qwen Note
+
+此记录来自557本次原任务：显式应用匹配没有发起模型路由请求；1次本地typed提案带动5个接受的App子动作，完成新建、编辑、保存离开、重新打开及标题正文逐字读回。原 `model_reported_complete=false` 保留；成功由最终AX和独立consumer证明，模型、资源和外层均已清理。[NOTE557-QWEN-FACTS.json](NOTE557-QWEN-FACTS.json)
+
+| 本次557口径 | 实际值 | 解释 |
+| --- | ---: | --- |
+| 资源创建 → 独立最终AX | **24.005 s** | 不含后续HOST采集及外层释放 |
+| App / 内嵌native请求 | **13.949 s / 13.925095 s** | 新worker第一请求；未控制文件缓存 |
+| 模型create / generate | 6.823132 s / 3.248995 s | 单阶段，不能当完整任务延迟 |
+| generation TTFT | **570.573 ms** | 不含冷初始化，不是Start到首字 |
+| prompt / output | 204 / 46 token | 单次原profiling |
+| prefill / decode | 420.280599 / **16.646492 token/s** | 不跨任务拼成受控比较 |
+| MemAvailable | 9,335,861,248 → 5,560,066,048 B | 系统变化−3,775,795,200 B，非模型RSS/PSS/峰值 |
+
+原native回执嵌在App原件中，独立native-result文件与硬件执行验证仍为false；未补五固定文件、PMU、主屏FPS、热请求、拔线或重启测试。HOST用于Start及取证，不能写成已验证无主机启动。556和554原值继续保留，不被本次替换。航班在工作资料登录前停止，商城在输入前因2.5s时效拒绝；均不计为当前Qwen三业务全过。
+
+## 历史：556 本次完整 Qwen Note
 
 本次原任务用1轮本地模型和5个 App 工具子动作完成新建、标题、正文、返回列表、重新打开，并由原始 AX 逐字核验标题正文。App 最终观察、独立 HOST consumer、模型/资源及外层清理均通过。模型自身的 `model_reported_complete=false` 不被改成 true；成功来自独立结果。HOST 通过普通 UI 点击一次 Start，业务子动作由手机 App 自行派发，主屏/外屏输入和外部模型使用均为0。[E9]
 
@@ -103,7 +119,7 @@ Mini15 第4次动作点击了编辑页搜索、第5次点击搜索输入框，�
 
 | 候选 / 普通配置 | 固定资产与后端 | 已有证据 | 本轮状态 |
 |---|---|---|---|
-| Qwen 3.5 4B；NPU / 8192 / 4 | Q4_0 GGUF 2,583,221,408 B（2.406 GiB）；GenieX .13 / EngineInferenceAdapter | 547 Notally：1模型请求、5接受动作、保存离开重开逐字读回PASS；三项业务不据此全过 | 556新增本次Note成功；557已安装，业务待实测；554失败记录保留 |
+| Qwen 3.5 4B；NPU / 8192 / 4 | Q4_0 GGUF 2,583,221,408 B（2.406 GiB）；GenieX .13 / EngineInferenceAdapter | 547 Notally：1模型请求、5接受动作、保存离开重开逐字读回PASS；三项业务不据此全过 | 556及557各有独立Note成功；557航班登录前停止、商城输入时效拒绝；554失败记录保留 |
 | Gemma 4 E2B；GPU / 4096 / 4 | gemma4-e2b-litert021-gpu-text；2,481,831,936 B（2.311 GiB）；LiteRT-LM .21 | 547同任务Notally：1轮5接受动作、保存重开逐字读回PASS | KEEP；独立冷准备与生成分开计时，2K配置未混记 |
 | MiniCPM5 15B-A2.5B；NPU / 8192 / 4 | minicpm5-moe15b-q3k-compact-r1；29件6,825,993,673 B（6.357 GiB）；libm511 / Mobi .5.11 | 547已实际完成App私有29文件全哈希与目录发布；549闭合任务1轮/0动作、目标失败 | 554普通循环6轮/5动作，未核验保存重开；555独立typed候选不属于557 |
 | LFM3 1.7B；NPU / 8192 / 4 | lfm3-1.7b-qad-q4_0；1,049,615,680 B（0.978 GiB）；GenieX .13 | 547同任务Notally：1轮5接受动作、保存重开逐字读回PASS；typed Flight提案入口未启用 | KEEP；Note单次较快不能替代三业务同规格结论 |
@@ -216,6 +232,6 @@ E5的实际547消费者回放包含182 grounding、7 shared-loader、11 caller�
 
 ## 较大 MoE：当前新增的固定源码研究
 
-同为 SM8750 的作者设备已有 Qwen4 闪存流式 MoE 运行记录。先前三条实现的芯片、权重驻留、原始速度、MTP 验证和温控专家裁剪保留原研究结论；本轮另独立读取 Robinheqd 的 SM8750 HVX 引擎、MNN 官方 direct-Hexagon 后端文档，以及 Jimesarrice 的 SM8850 流式引擎固定版本，详见 [MOBILE-MOE-RESEARCH.zh.md](MOBILE-MOE-RESEARCH.zh.md)。该研究没有在 Razr 上新增模型执行；当前默认仍是本机已有554及新增556完整笔记闭环证据的 Qwen3.5-4B NPU 配置。后续替换依据是同任务正确性、持续资源占用和总完成时间。
+同为 SM8750 的作者设备已有 Qwen4 闪存流式 MoE 运行记录。先前三条实现的芯片、权重驻留、原始速度、MTP 验证和温控专家裁剪保留原研究结论；本轮另独立读取 Robinheqd 的 SM8750 HVX 引擎、MNN 官方 direct-Hexagon 后端文档，以及 Jimesarrice 的 SM8850 流式引擎固定版本，详见 [MOBILE-MOE-RESEARCH.zh.md](MOBILE-MOE-RESEARCH.zh.md)。该研究没有在 Razr 上新增模型执行；当前默认仍是本机已有554、556及557各自完整笔记闭环证据的 Qwen3.5-4B NPU 配置。后续替换依据是同任务正确性、持续资源占用和总完成时间。
 
 [E9] 本次556独立事实：15,399 B / SHA-256 `61f1cd3e4b7e1c9faabe296f8bd9ff0c62e7d61a4fec07b5c0a5c47267959f1d`；脱敏字段见 [NOTE556-QWEN-FACTS.json](NOTE556-QWEN-FACTS.json)。原值保留，公开副本不含设备、任务、会话、笔记内容或私有文件路径。
