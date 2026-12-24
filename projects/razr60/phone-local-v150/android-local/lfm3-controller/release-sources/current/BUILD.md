@@ -1,6 +1,6 @@
-# Build Hepta 554 from explicit inputs
+# Build Hepta 557 from explicit inputs
 
-This entry compiles all **530 production Java files** in this directory. It has no device, ADB, signing, model-download, or network command. It does not read an earlier source tree, donor APK/JAR, or private qualification record.
+This entry compiles all **532 production Java files** in this directory. It has no device, ADB, signing, model-download, or network command. It does not read an earlier source tree, donor APK/JAR, or private qualification record.
 
 ## Required inputs
 
@@ -26,13 +26,15 @@ python3 -I -B build/build_public.py \
 
 Output must be absent and outside the source directory. The builder rejects source/hash changes, altered external inputs, unexpected classes, DEX/resource mismatches, and an INTERNET permission, and checks inputs again before success.
 
-Both public scripts retain the exact implementation independently exercised for 548 and 552. Version 554 comes from current source and external-input manifests, not a changed build algorithm.
+Both public scripts retain the exact implementation independently exercised for 548 and 552. Version 557 comes from current source and external-input manifests, not a changed build algorithm.
 
 ## Exact comparison scope
 
-The lock is bound to the complete 554 owner build and its 2,380 class entries. Application DEX and resources are current; all 92 runtime inputs remain unchanged.
+The lock is bound to the complete 557 owner build and its 2,388 class entries. Application DEX and resources are current; all 92 runtime inputs remain unchanged.
 
-One independent run of this exact public 554 recipe passed all eight steps. Its 2,380 classes and complete JAR, application/dependency DEX, resources, 92 runtime members, and public identity matched their locks. [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) is the unchanged actual receipt. Canonical qualification and phone acceptance remain separate.
+The independent public 557 rebuild passed all eight original steps. All 2,388 application classes and the complete JAR, application/dependency DEX, Android resources, 92 runtime members, 71 native payloads and public identity matched. [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) preserves the unchanged actual receipt. This is independent compilation, not aggregate release qualification, signing, installation or phone business acceptance.
+
+The canonical complete-source build, affected HOST qualification, original-certificate signing and normal installation have passed. Phone business acceptance for 557 remains pending. The independent public build remains a separate unsigned artifact; it does not inherit a phone result. Versioned receipts and the separate HOST collector supplement are in [VALIDATION.md](VALIDATION.md). The published 554 independent-build receipt remains unchanged in [history/PUBLIC-BUILD-RESULT554.json](history/PUBLIC-BUILD-RESULT554.json).
 
 The output is an **unsigned diagnostic APK**. The original aapt2 command uses `--debug-mode`. Its identity describes public source and declared assets and excludes private qualification assets. Equal classes, DEX, resources, and runtime do not imply equality with the complete signed owner APK. Signing/installation require their own certificate and current device checks.
 

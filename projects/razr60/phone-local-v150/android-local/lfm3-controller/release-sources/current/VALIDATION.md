@@ -1,6 +1,96 @@
-# Hepta 554 validation and remaining acceptance
+# Hepta 557 build and acceptance boundary
 
-## Canonical build and affected qualification
+## Actual complete 557 source build
+
+The actual owner build used 1,865 source inputs, all 532 production Java files, and produced 2,388 application classes without a production overlay. The complete JAR is 7,035,085 bytes, SHA-256 `0b8d21bf72dfca725468f67affe993ac5002643d4c387dbdc0c73439c554eb57`. The canonical unsigned APK is 80,183,914 bytes, SHA-256 `105243e95d652a34438610d1252dffe113d978a74a437410844149859fa53ce8`.
+
+The current production source parent is 556. Relative to the last published 554 public source, nine files change (the manifest and eight Java files), two Java files are added, and none is deleted. The public projection contains all 532 Java files and 719 source/audit texts. Its 92 runtime members / 71 native libraries are byte-identical to the public 554 locks as well as to the actual 557 APK.
+
+The owner build receipt is 3,956 bytes, SHA-256 `b1affa88e3789da989fd53c96e81822d37bcc1cef6ed9627c06d95dd27ff92d5`. It records source unchanged, complete compilation, no INTERNET permission, no signing and no installation. The later signing receipt independently establishes the signed owner APK; the build receipt itself remains an unsigned-build record.
+
+## Actual 557 HOST qualification
+
+The issued affected full-JAR qualification passed. Its saved results cover the following nine groups on the complete 557 JAR; this document reads the records and does not rerun them.
+
+| Group | Java cases / reported checks | Python cases | Scope |
+| --- | ---: | ---: | --- |
+| Flight authentication prerequisite | 39 / 44 | 0 | Exact native verification-page stop; no login input |
+| Calculator routing | 11 / 55 | 0 | Literal field read versus arithmetic; separate original 549 data replay |
+| Flight empty shell and target gate | 77 / 365 | 0 | Original 70 cases and 7 target-gate cases |
+| Mini15 ordinary Note origin/history | 61 / 138 | 42 | Ordinary chain and legacy bridge; no separate 555 typed implementation |
+| Natural flight owner and native entry | 281 / 3,267 | 248 | 248 owner cases plus 33 native-entry cases; eligibility is not business success |
+| Product read-only detail | 136 / 126 | 108 | 92 Java detail cases plus 44 owner cases without a check counter; authored HOST transport |
+| Original Product regressions | 336 / 1,797 | 183 | Earlier same-557 leaf executions reused once; unchanged behavior assertions |
+| Original query | 41 / 517 | 0 | Original query assertions |
+| Shared General / SingleAX | 131 / 211 | 0 | Does not include the missing original Action38 group |
+
+The qualification totals are **1,113 Java cases / 6,520 reported Java checks and 581 Python cases**. Python check totals are incomplete across groups; its 1,147 reported checks are not a complete check count. Java and Python often validate two sides of one scenario, so their case counts are not summed into unique scenarios. The separately recorded 556 routing baseline of 11 / 55 and the original 549 calculator-data replay are not new 557 phone executions. [HOST-VALIDATION.json](HOST-VALIDATION.json)
+
+The original 38-case / 91-check action group could not be replayed because its exact historical capture is absent. It is not counted as passed and was not reconstructed. The old 37-group matrix is historical, not a new full 557 execution claim. The 21 Math, 51 Mini and 26 Xiaomi producer-class closures are byte-identical through their recorded lineage; those inheritances are not reruns. The 14 background families / 114 classes likewise retain the original 550 200-case / 972-check evidence.
+
+The formal qualification is 29,213 bytes, SHA-256 `f8f5476e70d789f1c529b0da06852cf96ce96ed19fb4ab475c204e89285a520d`. Its functional group contains 27 sources, with two changed and 25 unchanged relative to its predecessor. That original scope is retained.
+
+### Separate second-request native collector supplement
+
+A later HOST supplement adds the strict collection path for a second ordinary Qwen product-card click after the typed search. It validates original task/owner/target, the two original AX observations, worker and adjacent request sequence, the fixed five-file receipt set, budget, original action and final independent product readback. It grants no input permission.
+
+The supplement completed **52 cases / 98 checks**, using the complete fixed 557 HOST fixture through origin, consume, finish and the unchanged product reader. It leaves the APK/JAR and Product reader unchanged. Its final 27-source group has three changes / 24 unchanged against the same predecessor; relative to the formal qualification's group, only the native receipt reader and the driver's fixed pin differ, and every driver function remains byte-identical. The original failure and one corrected test expectation remain recorded; no 53-case claim is made.
+
+The supplement result is 32,777 bytes / `431532101b1a6e329847254180116023df851b72dd4ce21920ef0cc91aa1c1ea`; its composition is 49,925 bytes / `08dcf48addea53c890c1e35c54ddcdf56e7363d555fcb6fc5bc62213d2a4c54e`. This is a separate post-qualification HOST proof, not a rewritten signed qualification, new model execution or phone business result. The supplemented controller has now been bound to the actual installed APK and published; its original HOST bind/check/stage/publish and supervisor validation completed successfully without phone operations. The publication receipt is 1,543 bytes / `6d0c5bd17bc3b914551423c40fc4a58472292cd9000ec7935271613c7480229f`; the complete controller delivery is 9,047 bytes / `a1291c5a53dbd96235fb617367e20f09a5631ec93e8c1d13c2d2a80a029754f4`. Subsequent 557 business results remain separate and pending.
+
+## Public rebuild
+
+The independent public 557 rebuild passed all eight original steps. All 2,388 application classes and the complete JAR, application/dependency DEX, Android resources, 92 runtime members, 71 native payloads and public identity matched. [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) preserves the unchanged actual receipt. This is independent compilation, not aggregate release qualification, signing, installation or phone business acceptance.
+
+The unchanged public recipe must compare all application classes, application and dependency DEX, Android resources, 92 runtime members, 71 native payloads and public identity. Its output is unsigned and uses the original diagnostic build flags. Three historical private qualification JSON assets are deliberately excluded, and the public build identity describes the public input set. Whole-APK byte identity is not promised.
+
+## Actual 557 unsigned-APK comparison
+
+The canonical unsigned APK has 100 members; the public unsigned APK has 97. The public set omits exactly the three historical JSON files under `assets/litert021-qualification/` (case-01-initial, case-02-after-clear, case-03-rejected-completion). Of the 97 common members, 96 have identical uncompressed bytes; only `assets/hepta-build-identity.json` differs, describing the smaller public input set.
+
+The public unsigned APK is 79,939,374 bytes, SHA-256 `f417e3febcc431767ddfda59c9b3eafc988af3ec91e91ad824489e99e160599a`. The owner identity is 220,344 bytes; the public identity is 109,153 bytes.
+
+ZIP metadata differs for 1 common compression methods, 82 compressed lengths, 58 external attributes, 3 creator-system fields, 0 timestamps, 0 general-purpose flags and 0 extra fields. Common entry order differs. The net unsigned APK size difference is 244,540 bytes. Deliberate payload differences and container differences are reported separately; these APKs are not bit-identical. Application/dependency DEX, Android resources, all 92 runtime members, and all 71 native payloads remain equal.
+
+## Signed APK and actual installation
+
+The original seven-command signing workflow completed once with all commands successful, the existing certificate, no INTERNET permission and unchanged unsigned payload. The signed owner APK is **80,199,584 bytes**, SHA-256 `56484a31f38e3a8387ae1bd2ad23602c73d70eb145d21c143b602f1a3926089b`. The signing receipt is 4,951 bytes / `89ffd0008a6f25c8056180946e3a8e90219c4372c4f48e24900c900b1775282a`.
+
+The original normal 556→557 installation completed successfully. Its authoritative job completed durably, and the installed version/package, saved Qwen NPU / 8192 / 4 configuration, model/runtime, history, preferences and complete archives were preserved. The original receipt is 42,082,834 bytes / `ae265572a9b583c6b590588fc87029776dac413b3bccd18adbbd1b110ea520b2`. Physical-display input was zero. The recorded installation state is not a claim that the phone remains idle at a later time.
+
+**557 phone business acceptance is still pending.** Installation and HOST qualification do not fill the Flight, Product, Note, full app-catalogue or performance acceptance fields. The following completed Note belongs to 556.
+
+## Latest completed 556 Qwen Note
+
+A new worker's first request completed a real create/save/leave/reopen/exact-readback task. The original model did not report completion; the App's final AX and independent HOST consumer established success. One local model decision produced five accepted App tool children. HOST clicked Start once; the App planned and dispatched the business children itself. Model, broker and owned outer cleanup completed; physical-display inputs and external model use were zero. [NOTE556-QWEN-FACTS.json](NOTE556-QWEN-FACTS.json)
+
+| Timing or measurement | Actual 556 value | Endpoint / limit |
+| --- | ---: | --- |
+| Business resource creation → independent final AX | 25.008 s | Excludes HOST wait, later capture and outer-release delays |
+| Preparation request creation → same final AX | 29.732 s | A wider App preparation endpoint |
+| App request | 14.833 s | One request, not the whole task |
+| Native receipt request / generate phase | 14.809461 s / 3.585321 s | Embedded original native receipt |
+| Generation TTFT | 581.027 ms | Excludes cold initialization; not Start-to-first-token |
+| Prompt / generated tokens | 208 / 51 | Original per-request counters |
+| Reported prefill / decode | 427.662352 / 16.458674 token/s | One sample, no warm repeat |
+| Hash + vocab + create + template preparation | 11.214587 s | Included in the request, not added again |
+| System MemAvailable before / after | 9,417,023,488 / 5,760,946,176 B | Two system samples; not model RSS/PSS or peak |
+
+The request's preparation phases were hash 3.225127 s, vocabulary 0.551715 s, model creation 7.413545 s and template/tokenization 0.024200 s. Worker start and sequence one establish process-cold status; file-cache coldness was not measured.
+
+All 29 collected original JSON files and hashes were checked. Within the native file domain, only this request's App receipt was independently collected; it embeds the native receipt. `native_result_file_independently_read=false` remains unchanged. The separate five fixed native files and worker stderr were not independently read for this Note. `hardware_execution_independently_verified=false` also remains unchanged.
+
+HTP0 selection and disabled automatic CPU fallback do not establish zero CPU work. App control, AX, tool dispatch and ARMv8 model hashing still use CPU. CPU utilization, per-operator PMU/cycles, main-screen FPS, a hot repeat, unplugged USB and reboot continuation were not measured.
+
+Two earlier setup attempts did not Start a model or business workflow; they are not a model-success denominator. The budget-mismatch attempt refused before input and was normally released; its failed record is retained. The successful later attempt does not erase it. The exact deidentified facts and original receipt hashes are in [NOTE556-QWEN-FACTS.json](NOTE556-QWEN-FACTS.json); its private full summary is 15,399 bytes / `61f1cd3e4b7e1c9faabe296f8bd9ff0c62e7d61a4fec07b5c0a5c47267959f1d`.
+
+## Preserved published 554 evidence
+
+The following record preserves the latest published 554 facts and limits from the Git baseline. Every version, test count, success, failure and “pending” item in this historical section belongs to that 554 record. It is not a 557 aggregate result or a current-device statement. Its public-build receipt links point to the preserved 554 receipt. The model documents retain earlier versioned measurements and add the separately labeled 556 sample and fixed-source external research.
+
+## Hepta 554 validation and remaining acceptance
+
+### Canonical build and affected qualification
 
 The canonical build used 1,863 complete owner source inputs, including all 530 Java sources, and produced a complete JAR with 2,380 application classes. Relative to the actual 551 source parent, nine files changed (the manifest and eight Java files) and two Java files were added, with no deletion. Forty-five existing class entries changed, three were added, and 2,332 remained byte-identical.
 
@@ -14,7 +104,7 @@ The complete JAR is 6,999,694 bytes, SHA-256 `2133a85a970c0daee5385bd15f7f2dc253
 
 The current groups total **474 Java cases / 2,300 checks and 225 Python cases**. They perform no phone action or new model generation. Mini Java/Python checks remain distinct layers.
 
-## Expanded original HOST regression on 554
+### Expanded original HOST regression on 554
 
 The saved 37-group execution review is complete as an audit, while **complete_matrix_passed=false**. Its deduplicated totals include the three original affected groups: 3,045 Java cases / 62,832 reported Java checks, plus 868 Python or paired HOST cases. A further 29 Java producer-export checks have no Java case count and are listed separately. Java and Python often verify opposite sides of one scenario, so their counts are not added into a unique-case total.
 
@@ -31,7 +121,7 @@ Calendar query74 failed compilation because its old harness calls a removed quer
 
 All counted Java cases used the same complete 554 JAR without a production-class overlay. The review summary is 77,413 bytes, SHA-256 `0400d74be76822bf61e681ef7319471722e4ad77883b272667c7fadb9f64692c`. It preserves 51 actual leaf-result references and the remaining gaps. Successor preflights and phone tasks are outside these counts.
 
-## Explicitly inherited evidence
+### Explicitly inherited evidence
 
 | Inherited qualification | Exact current-byte link and limit |
 | --- | --- |
@@ -43,15 +133,15 @@ All counted Java cases used the same complete 554 JAR without a production-class
 
 All 71 native members and 92 packaged runtime inputs remain byte-identical to the actual 551 parent. The complete 552 qualification was read as historical evidence, not rerun as a full matrix. Pre-sign HOST fixtures use the pinned historical 549 activation identity and the qualified functional composition. Final installed-controller identity is a separate post-sign binding; no placeholder APK hash claims a device run.
 
-## Public rebuild and signing
+### Public rebuild and signing
 
-The independent public 554 rebuild passed all eight steps using only the public tree and explicit offline inputs. All 2,380 classes, the complete JAR, application/dependency DEX, resources, 92 runtime inputs, and public identity matched. The unchanged receipt is [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json). The unsigned public APK is 79,922,994 bytes, SHA-256 `0917b71d10c8cc41f65c6c296e69c7741eb8135646ed48af4e174820b8742dcd`. The earlier 548 and 552 builds remain historical provenance.
+The independent public 554 rebuild passed all eight steps using only the public tree and explicit offline inputs. All 2,380 classes, the complete JAR, application/dependency DEX, resources, 92 runtime inputs, and public identity matched. The unchanged receipt is [PUBLIC-BUILD-RESULT.json](history/PUBLIC-BUILD-RESULT554.json). The unsigned public APK is 79,922,994 bytes, SHA-256 `0917b71d10c8cc41f65c6c296e69c7741eb8135646ed48af4e174820b8742dcd`. The earlier 548 and 552 builds remain historical provenance.
 
 The existing certificate signed the canonical 554 owner APK through the original seven-command workflow. It is 80,183,200 bytes, SHA-256 `4be27df63d6b0efbe0f35dc1d81d8bf5d452da308773ad8fe4bc791da8f13240`. Signing does not establish installation, runtime preservation, a phone workflow, or all-app acceptance.
 
 The public recipe produces a separate unsigned diagnostic APK with a public identity. It excludes three private historical qualification assets and does not reproduce the entire owner APK byte-for-byte. It reproduces the declared classes, DEX, resources, and runtime members when all checks pass. The following comparison reports the actual member differences and ZIP differences separately.
 
-## Versioned phone evidence
+### Versioned phone evidence
 
 | Version and scope | Recorded result and limit |
 | --- | --- |
@@ -76,13 +166,13 @@ The successful 554 Qwen Note reached its independent final goal AX in 25.239 s, 
 
 Earlier 547 Qwen, Gemma, and LFM3 Note tasks each succeeded once with fixed configurations. Measurements remain in [MODELS.zh.md](MODELS.zh.md). Qwen is the recommended primary candidate based on broader observed tool coverage; a later saved-configuration readback also confirms it was selected after installation. No fastest-model claim is made. Historical outcomes do not complete a four-model 554 comparison.
 
-## Actual 554 installation and subsequent saved configuration
+### Actual 554 installation and subsequent saved configuration
 
 The original normal-installation receipt is 40,074,946 bytes, SHA-256 `9f0f7d41581bb1fa5dc588fa6e2727da912b1d0a5cc164dd0e03a7edd8f07127`. It reports installation passed, `model_ready_for_qualification=true`, active-model/runtime preservation, complete-archive/history/preferences/accessibility-setting preservation, physical hardware identity preservation, and final global idle. It records zero main-display inputs, zero cover-display inputs, and zero business actions. No app-data clear or model import was requested.
 
 Its saved runtime is Mini15 (`minicpm5-moe15b-q3k-compact-r1`), requested NPU / 8192 context / 4 threads. The later original pre-create runtime file is 140 bytes, SHA-256 `bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7`, and records Qwen (`qwen3.5-4b-q4_0`), requested NPU / 8192 / 4 after ordinary-UI saving. This later configuration must not be substituted into the installation's earlier preservation evidence. Configuration and model-file readiness do not prove a new model request, hardware offload, goal completion, or the app cohort.
 
-## Repair and background boundaries
+### Repair and background boundaries
 
 Flight recognizes a precise empty shell under the accepted query and original bounded wait. It does not relax visible overlays, change confirmation, extend the task budget, invent flight cards, or use calendar prices as fares. The retained 551 target gate checks the target package, user, version, and APK before entering the current flow.
 
@@ -108,7 +198,7 @@ The UI, model worker, and broker execute on the phone. Hepta has no INTERNET per
 
 Private captures, account data, device identifiers, local workspace paths, and credentials are excluded. Hash-only public summaries retain the relevant versioned evidence without publishing those records.
 
-## Exact public versus canonical unsigned APK difference
+### Exact public versus canonical unsigned APK difference
 
 The canonical unsigned APK has 100 members; the public unsigned APK has 97. The public set omits exactly the three historical JSON files under `assets/litert021-qualification/` (case-01-initial, case-02-after-clear, case-03-rejected-completion). Of the 97 common members, 96 have identical uncompressed bytes; only `assets/hepta-build-identity.json` differs, describing the smaller public input set. The owner identity is 220,045 bytes; the public identity is 108,854 bytes.
 

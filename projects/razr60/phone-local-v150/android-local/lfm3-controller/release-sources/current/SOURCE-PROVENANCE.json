@@ -1,8 +1,159 @@
 {
-  "documentation_base_commit": "f7821687124f39c4bbaa849f9e4f5d191aa966c9",
-  "historical549_closed_models": {
-    "bytes": 7495,
-    "sha256": "e23dbfab386b741bbdbe1055b8ac2073168fd8c39bc400184b64991791e8d951"
+  "documentation_base_commit": "a9824f6d8d6fee50b4f722788cdd5e88dc668f18",
+  "final_host_qualification": {
+    "bytes": 29213,
+    "sha256": "f8f5476e70d789f1c529b0da06852cf96ce96ed19fb4ab475c204e89285a520d"
+  },
+  "final_host_verification": {
+    "bytes": 17732,
+    "sha256": "0a6eb13e35cff2fe760a8a20a38876853b01ce5519b426ae09a6a0926ec925eb"
+  },
+  "final_release_qualification_pending": false,
+  "historical_554": {
+    "current554_closed_notes_summary": {
+      "bytes": 72675,
+      "sha256": "0223983ebc3b329deeeed6523fadffe2712c4b969a935ddfd0da71be4b0cee9f"
+    },
+    "current554_full_host_matrix_summary": {
+      "bytes": 77413,
+      "complete_matrix_passed": false,
+      "sha256": "0400d74be76822bf61e681ef7319471722e4ad77883b272667c7fadb9f64692c"
+    },
+    "current554_product_terminal_result": {
+      "bytes": 26892,
+      "cleanup_known": true,
+      "goal_verified": false,
+      "sha256": "ef268ac60a017c9733204e7e1309bd5a71a547e324929101814deafa8b270cbb"
+    },
+    "current554_qwen_note_business_state": {
+      "accepted_tool_children": 5,
+      "bytes": 28584,
+      "goal_verified": true,
+      "model_decisions": 1,
+      "sha256": "d5c74afccd8ff44fa5616d66dc34d02a1a545afc1cba291e5df1e57711c560fb",
+      "tool_workflow_complete": true
+    },
+    "documentation_base_commit": "f7821687124f39c4bbaa849f9e4f5d191aa966c9",
+    "flight_terminal_consumer_state": {
+      "bytes": 21819,
+      "cleanup_known": true,
+      "goal_verified": false,
+      "outer_released": true,
+      "sha256": "b9dd1dcb0b9c567d7cb24e3bd6416ffb87a7b3c1359e28109b9114974b058e6a",
+      "tool_workflow_complete": false
+    },
+    "historical549_closed_models": {
+      "bytes": 7495,
+      "sha256": "e23dbfab386b741bbdbe1055b8ac2073168fd8c39bc400184b64991791e8d951"
+    },
+    "host_runtime_supplement": {
+      "lib64/libc++.so": {
+        "bytes": 1058992,
+        "sha256": "2942f62ca6c514aa645a145580872218eac71e859a7b39f38051fc69b99032d8"
+      }
+    },
+    "installation_summary": {
+      "business_actions": 0,
+      "data_preserved": true,
+      "global_idle": true,
+      "installed": true,
+      "model_ready_for_qualification": true,
+      "passed": true,
+      "phone_cover_inputs": 0,
+      "phone_main_inputs": 0,
+      "predecessor_version": 551,
+      "runtime_preserved": true,
+      "version_code": 554
+    },
+    "last_published_public_version": 554,
+    "model_weights_included": false,
+    "owner_apk_redistributed": false,
+    "owner_build_result": {
+      "bytes": 3871,
+      "sha256": "c58d75a036cb163581e13ddfec701cf182489345b974bfe9c54ce94373f75dd9"
+    },
+    "owner_compiled_classes": {
+      "bytes": 425681,
+      "sha256": "2bc7f29d8a0722c4790e9804a26a6649c0b609877a040d66f2978f3fbcd5816e"
+    },
+    "owner_install_result": {
+      "bytes": 40074946,
+      "sha256": "9f0f7d41581bb1fa5dc588fa6e2727da912b1d0a5cc164dd0e03a7edd8f07127"
+    },
+    "owner_private_qualification_assets_included": false,
+    "owner_sign_result": {
+      "bytes": 4915,
+      "sha256": "8e8114b4905f4a04e1bad91fe32832b4565d015ec74fcdcb317e7c05ce177264"
+    },
+    "owner_signed_apk": {
+      "bytes": 80183200,
+      "sha256": "4be27df63d6b0efbe0f35dc1d81d8bf5d452da308773ad8fe4bc791da8f13240"
+    },
+    "owner_source_manifest": {
+      "bytes": 345817,
+      "sha256": "8ff1e456ca3d2f1a630566605c4b9cbaf0807f1641abac1d3170eeebbb9afb77"
+    },
+    "phone_business_acceptance_pending": true,
+    "private_records_included": false,
+    "public_identity_scope": "Exact public source and declared asset inputs; distinct from private owner identity.",
+    "public_independent_build_pending": false,
+    "public_independent_build_result": {
+      "bytes": 4026,
+      "sha256": "224b6792b73c8c4aea1b9d419728e89fc296a85038be23da353a7e99f7bd0a26"
+    },
+    "public_projection_parent_version": 552,
+    "saved_configuration_at_installation": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "minicpm5-moe15b-q3k-compact-r1",
+      "threads": 4
+    },
+    "schema": "hepta.public-source-provenance.v1",
+    "source_parent_version": 551,
+    "subsequent_saved_configuration": {
+      "compute": "npu",
+      "context_tokens": 8192,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "threads": 4
+    },
+    "subsequent_saved_configuration_evidence": {
+      "bytes": 140,
+      "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+    },
+    "successor_isolated_java_preflight": {
+      "apk_created": false,
+      "bytes": 84116,
+      "java_classes": 2400,
+      "java_sources": 532,
+      "release_qualification_issued": false,
+      "sha256": "43a9205e47fb54606acd07709da28341017b8248e6edaaea0cd3ee9b77139a91"
+    },
+    "successor_original_product_regression": {
+      "bytes": 13035,
+      "java_cases": 312,
+      "java_checks": 1727,
+      "phone_operations": 0,
+      "sha256": "4fd7a09b21964b80de70d82c492fab52e2550d7858bf095aa7805af2f30ddea4"
+    },
+    "unsigned_apk_comparison": {
+      "changed_payload": [
+        "assets/hepta-build-identity.json"
+      ],
+      "common_payload_equal": 96,
+      "excluded_historical_assets": [
+        "assets/litert021-qualification/case-01-initial.json",
+        "assets/litert021-qualification/case-02-after-clear.json",
+        "assets/litert021-qualification/case-03-rejected-completion.json"
+      ],
+      "owner_members": 100,
+      "private_comparison_receipt": {
+        "bytes": 8690,
+        "sha256": "0807236a0ebdfbe17e184d0dd5d6837a680bcc2dc91e10f811a60d68b68cd70d"
+      },
+      "public_members": 97,
+      "whole_apk_byte_equal": false
+    },
+    "version_code": 554
   },
   "host_runtime_supplement": {
     "lib64/libc++.so": {
@@ -10,74 +161,50 @@
       "sha256": "2942f62ca6c514aa645a145580872218eac71e859a7b39f38051fc69b99032d8"
     }
   },
-  "installation_summary": {
-    "business_actions": 0,
-    "data_preserved": true,
-    "global_idle": true,
-    "installed": true,
-    "model_ready_for_qualification": true,
-    "passed": true,
-    "phone_cover_inputs": 0,
-    "phone_main_inputs": 0,
-    "predecessor_version": 551,
-    "runtime_preserved": true,
-    "version_code": 554
-  },
   "last_published_public_version": 554,
   "model_weights_included": false,
   "owner_apk_redistributed": false,
   "owner_build_result": {
-    "bytes": 3871,
-    "sha256": "c58d75a036cb163581e13ddfec701cf182489345b974bfe9c54ce94373f75dd9"
+    "bytes": 3956,
+    "sha256": "b1affa88e3789da989fd53c96e81822d37bcc1cef6ed9627c06d95dd27ff92d5"
+  },
+  "owner_compiled_app": {
+    "bytes": 7035085,
+    "sha256": "0b8d21bf72dfca725468f67affe993ac5002643d4c387dbdc0c73439c554eb57"
   },
   "owner_compiled_classes": {
-    "bytes": 425681,
-    "sha256": "2bc7f29d8a0722c4790e9804a26a6649c0b609877a040d66f2978f3fbcd5816e"
-  },
-  "owner_install_result": {
-    "bytes": 40074946,
-    "sha256": "9f0f7d41581bb1fa5dc588fa6e2727da912b1d0a5cc164dd0e03a7edd8f07127"
+    "bytes": 427086,
+    "sha256": "b5ff8f33e62826d259ccb3c71060155dc3bd25b7bcf795f9fab09f424368b0a5"
   },
   "owner_private_qualification_assets_included": false,
   "owner_sign_result": {
-    "bytes": 4915,
-    "sha256": "8e8114b4905f4a04e1bad91fe32832b4565d015ec74fcdcb317e7c05ce177264"
+    "bytes": 4951,
+    "sha256": "89ffd0008a6f25c8056180946e3a8e90219c4372c4f48e24900c900b1775282a"
   },
   "owner_signed_apk": {
-    "bytes": 80183200,
-    "sha256": "4be27df63d6b0efbe0f35dc1d81d8bf5d452da308773ad8fe4bc791da8f13240"
+    "bytes": 80199584,
+    "sha256": "56484a31f38e3a8387ae1bd2ad23602c73d70eb145d21c143b602f1a3926089b"
   },
   "owner_source_manifest": {
-    "bytes": 345817,
-    "sha256": "8ff1e456ca3d2f1a630566605c4b9cbaf0807f1641abac1d3170eeebbb9afb77"
+    "bytes": 346168,
+    "sha256": "6550f18854ca0bb47c90641d85ca0e8e6f423b133fb8028009076dce71b815de"
   },
-  "phone_business_acceptance_pending": true,
+  "owner_unsigned_apk": {
+    "bytes": 80183914,
+    "sha256": "105243e95d652a34438610d1252dffe113d978a74a437410844149859fa53ce8"
+  },
   "private_records_included": false,
   "public_identity_scope": "Exact public source and declared asset inputs; distinct from private owner identity.",
   "public_independent_build_pending": false,
   "public_independent_build_result": {
-    "bytes": 4026,
-    "sha256": "224b6792b73c8c4aea1b9d419728e89fc296a85038be23da353a7e99f7bd0a26"
+    "bytes": 4027,
+    "sha256": "d4a15c469df4455012fac36379325facf57404c3f046119d6b6dc0ed855d0b14"
   },
-  "public_projection_parent_version": 552,
-  "saved_configuration_at_installation": {
-    "compute": "npu",
-    "context_tokens": 8192,
-    "model_profile": "minicpm5-moe15b-q3k-compact-r1",
-    "threads": 4
-  },
+  "public_projection_parent_version": 554,
+  "recorded_actual_predecessor_version": 556,
   "schema": "hepta.public-source-provenance.v1",
-  "source_parent_version": 551,
-  "subsequent_saved_configuration": {
-    "compute": "npu",
-    "context_tokens": 8192,
-    "model_profile": "qwen3.5-4b-q4_0",
-    "threads": 4
-  },
-  "subsequent_saved_configuration_evidence": {
-    "bytes": 140,
-    "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
-  },
+  "source_parent_version": 556,
+  "source_parent_was_installed": true,
   "unsigned_apk_comparison": {
     "changed_payload": [
       "assets/hepta-build-identity.json"
@@ -90,57 +217,128 @@
     ],
     "owner_members": 100,
     "private_comparison_receipt": {
-      "bytes": 8690,
-      "sha256": "0807236a0ebdfbe17e184d0dd5d6837a680bcc2dc91e10f811a60d68b68cd70d"
+      "bytes": 8697,
+      "sha256": "4b56dcc92a1f28ac67da9e9352512c440a093ca257dfae4d8a1ea3b01e5f0927"
     },
     "public_members": 97,
     "whole_apk_byte_equal": false
   },
-  "version_code": 554,
-  "flight_terminal_consumer_state": {
-    "bytes": 21819,
-    "sha256": "b9dd1dcb0b9c567d7cb24e3bd6416ffb87a7b3c1359e28109b9114974b058e6a",
-    "goal_verified": false,
-    "tool_workflow_complete": false,
-    "cleanup_known": true,
-    "outer_released": true
+  "version_code": 557,
+  "owner_install_result": {
+    "bytes": 42082834,
+    "sha256": "ae265572a9b583c6b590588fc87029776dac413b3bccd18adbbd1b110ea520b2"
   },
-  "current554_full_host_matrix_summary": {
-    "bytes": 77413,
-    "sha256": "0400d74be76822bf61e681ef7319471722e4ad77883b272667c7fadb9f64692c",
-    "complete_matrix_passed": false
+  "installation_summary": {
+    "passed": true,
+    "installed": true,
+    "version_code": 557,
+    "predecessor_version": 556,
+    "model_ready_for_qualification": true,
+    "runtime_preserved": true,
+    "active_model_preserved": true,
+    "history_preserved": true,
+    "preferences_preserved": true,
+    "accessibility_setting_preserved": true,
+    "complete_archives_preserved": true,
+    "physical_hardware_identity_preserved": true,
+    "phone_main_inputs": 0,
+    "phone_cover_inputs": 0,
+    "business_actions": 0,
+    "global_idle_at_installation_completion": true,
+    "current_idle_inferred_from_historical_receipt": false,
+    "authoritative_job_completed_durably_verified_by_release_owner": true
   },
-  "current554_closed_notes_summary": {
-    "bytes": 72675,
-    "sha256": "0223983ebc3b329deeeed6523fadffe2712c4b969a935ddfd0da71be4b0cee9f"
+  "saved_configuration_at_installation": {
+    "model_profile": "qwen3.5-4b-q4_0",
+    "compute": "npu",
+    "context_tokens": 8192,
+    "threads": 4
   },
-  "current554_qwen_note_business_state": {
-    "bytes": 28584,
-    "sha256": "d5c74afccd8ff44fa5616d66dc34d02a1a545afc1cba291e5df1e57711c560fb",
-    "goal_verified": true,
-    "tool_workflow_complete": true,
-    "model_decisions": 1,
-    "accepted_tool_children": 5
+  "phone_business_acceptance_pending": true,
+  "collector_supplement": {
+    "scope": "Separate HOST supplement; not part of original signed Q functional group",
+    "cases": 52,
+    "checks": 98,
+    "java_tests_executed": 0,
+    "model_executions": 0,
+    "phone_operations": 0,
+    "passed": true,
+    "fixture_scope": "Fixed full557 HOST producer fixture; no new phone result",
+    "qualified_result": {
+      "bytes": 32777,
+      "sha256": "431532101b1a6e329847254180116023df851b72dd4ce21920ef0cc91aa1c1ea"
+    },
+    "qualified_composition": {
+      "bytes": 49925,
+      "sha256": "08dcf48addea53c890c1e35c54ddcdf56e7363d555fcb6fc5bc62213d2a4c54e"
+    },
+    "formal_parent_composition": {
+      "bytes": 47958,
+      "sha256": "42048959015047cc2134d0dbb230a9b6941076fa739e5239750ba454555a2d92"
+    },
+    "source_count": 27,
+    "changed_against_predecessor": 3,
+    "unchanged_against_predecessor": 24,
+    "changed_relative_to_formal_group": [
+      "native receipt reader",
+      "driver fixed reader pin"
+    ],
+    "driver_functions_unchanged": true,
+    "APK_JAR_and_product_reader_unchanged": true,
+    "controller_publication": {
+      "published": true,
+      "phone_operations": 0,
+      "business_tested_here": false,
+      "business_qualified": false,
+      "original_signed_qualification_unchanged": true,
+      "publication_result": {
+        "bytes": 1543,
+        "sha256": "6d0c5bd17bc3b914551423c40fc4a58472292cd9000ec7935271613c7480229f"
+      },
+      "delivery": {
+        "bytes": 9047,
+        "sha256": "a1291c5a53dbd96235fb617367e20f09a5631ec93e8c1d13c2d2a80a029754f4"
+      },
+      "binding": {
+        "bytes": 345419,
+        "sha256": "79d4f66b6c411328456913815a510586ee138098039c189d620daeebde653a52"
+      },
+      "freeze": {
+        "bytes": 8092,
+        "sha256": "edfa23fc56ec54d23dbd5c325a5272a2b10c85ffcd2788769c40c026c6e8adc8"
+      },
+      "supervisor_delivery": {
+        "bytes": 1326,
+        "sha256": "aa7bd8f558a13ba4c05392f741a8a0fb08bcdca72bdecd2f186343206fc9f4bb"
+      }
+    }
   },
-  "current554_product_terminal_result": {
-    "bytes": 26892,
-    "sha256": "ef268ac60a017c9733204e7e1309bd5a71a547e324929101814deafa8b270cbb",
-    "goal_verified": false,
-    "cleanup_known": true
+  "latest_completed_note_version": 556,
+  "latest_completed_note_summary": {
+    "bytes": 15399,
+    "sha256": "61f1cd3e4b7e1c9faabe296f8bd9ff0c62e7d61a4fec07b5c0a5c47267959f1d"
   },
-  "successor_isolated_java_preflight": {
-    "bytes": 84116,
-    "sha256": "43a9205e47fb54606acd07709da28341017b8248e6edaaea0cd3ee9b77139a91",
-    "java_sources": 532,
-    "java_classes": 2400,
-    "apk_created": false,
-    "release_qualification_issued": false
-  },
-  "successor_original_product_regression": {
-    "bytes": 13035,
-    "sha256": "4fd7a09b21964b80de70d82c492fab52e2550d7858bf095aa7805af2f30ddea4",
-    "java_cases": 312,
-    "java_checks": 1727,
-    "phone_operations": 0
-  }
+  "research_update_fixed_sources": [
+    {
+      "repository": "Robinheqd/qwen4-hvx-cdsp-engine",
+      "commit": "634ba28c814e94dde919fc1bc4f67d55e1533e9c",
+      "path": "README.md",
+      "git_blob_sha": "9e47bafd7fb4695434b50d400ca48c4d9d7ad408",
+      "url": "https://github.com/Robinheqd/qwen4-hvx-cdsp-engine/blob/634ba28c814e94dde919fc1bc4f67d55e1533e9c/README.md"
+    },
+    {
+      "repository": "alibaba/MNN",
+      "commit": "24563667d4c923a6f67591a0132141a84b1e2ebb",
+      "path": "docs/inference/npu.md",
+      "git_blob_sha": "61ac4deacce9d430193fc043f9f0dc438587a0dd",
+      "url": "https://github.com/alibaba/MNN/blob/24563667d4c923a6f67591a0132141a84b1e2ebb/docs/inference/npu.md"
+    },
+    {
+      "repository": "Jimesarrice/Qwen4-Android-Stream",
+      "commit": "e5eb87ced23fcab6655c6543424ccee54768da61",
+      "path": "README.md",
+      "git_blob_sha": "99981df8901f641e34c1cedaa3bb695e07090156",
+      "url": "https://github.com/Jimesarrice/Qwen4-Android-Stream/blob/e5eb87ced23fcab6655c6543424ccee54768da61/README.md"
+    }
+  ]
 }

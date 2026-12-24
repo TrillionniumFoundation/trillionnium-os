@@ -16,7 +16,7 @@ final class GeneralAppCalculatorTool {
                 &&config.contextTokens==8192&&config.threads==4&&!config.visualObservationOnly&&!config.modelOnlyQualification;
     }
     static boolean eligible(GeneralAppSession.Run run){
-        return run!=null&&run.resource!=null&&run.runtime!=null&&configured(run.runtime.configuration())
+        return run!=null&&!run.pageRead.requested&&run.resource!=null&&run.runtime!=null&&configured(run.runtime.configuration())
                 &&GeneralAppCalculatorKeys.supported(run.resource.target())&&run.lfmToolsHistory!=null
                 &&run.originalBoundModelTask==null&&run.inference instanceof RuntimeInferenceAdapter
                 &&!run.inference.requiresObservedBinding()&&!run.inference.acceptsObservedImage()

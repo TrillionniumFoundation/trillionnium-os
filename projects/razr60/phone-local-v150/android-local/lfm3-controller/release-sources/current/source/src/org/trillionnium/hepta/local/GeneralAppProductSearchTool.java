@@ -101,6 +101,7 @@ final class GeneralAppProductSearchTool {
         final File planFile,terminalFile;
         private boolean entered;private volatile boolean retired;
         private JSONObject homeIdentityRefusal;
+        private JSONObject detailCompletion;
         private Grant(GeneralAppSession.Run run,OriginalProposal proposal,
                 GeneralAppObservation original)throws Exception {
             need(run!=null&&proposal!=null&&proposal.run==run&&original!=null
@@ -147,6 +148,12 @@ final class GeneralAppProductSearchTool {
                     &&proposal.modelReceiptSha256.equals(binding.modelReceiptSha)
                     &&plan.query.equals(proposal.fields().getString("query")),"ORIGINAL_MODEL_OWNER_CHANGED");
             plan.requireOwner(run.intent.owner);
+        }
+        void requireDetailCompletion(GeneralAppProductDetail.Progress original,JSONObject terminal)throws Exception{
+            requireCurrent();
+            need(entered&&original==run.productDetail&&original.matched()&&terminal==detailCompletion
+                    &&terminal!=null&&Boolean.TRUE.equals(terminal.opt("goal_verified"))
+                    &&workflow.id.equals(terminal.optString("workflow_id")),"ORIGINAL_RETURNED_DETAIL_SEARCH_REQUIRED");
         }
         /** Only the entered original workflow may own a complete pending home read.
          * No Child, claim, action, Back role or model request is created here. */
@@ -200,7 +207,12 @@ final class GeneralAppProductSearchTool {
                 if(proposal.nativeProposal!=null)proof.put("provider","original_qwen_npu_warm_task")
                         .put("native_search_proposal",proposal.nativeProposal.evidence());
                 MobiMindPrivateFiles.writeNew(planFile,proof.toString().getBytes(StandardCharsets.UTF_8));
-                return workflow.execute(new RuntimeIO(this));
+                JSONObject result=workflow.execute(new RuntimeIO(this));
+                if(run.productDetail.matched()){
+                    detailCompletion=result;
+                    run.productDetail.searchReturned(this,result,SystemClock.elapsedRealtime());
+                }
+                return result;
             }finally{retired=true;}
         }
     }
@@ -289,7 +301,7 @@ final class GeneralAppProductSearchTool {
         private RuntimeFrame(Grant grant,GeneralAppObservation view,ProductSearchFields fields,JSONObject initialBackWindow)throws Exception {
             super(grant.binding,view.id,view.graph.sha256,view.graph.window.set.sha256,view.graph.window.id,view.graph.window.task,
                     view.started,view.completed,fields.phase,fields.query,
-                    Boolean.TRUE.equals(view.productResult.get("verified"))&&view.goalVerified,
+                    Boolean.TRUE.equals(view.productResult.get("verified"))&&(view.goalVerified||grant.run.productDetail.matched()),
                     Boolean.TRUE.equals(view.productResult.get("this_task_submitted_query_verified")),choices(grant,view,fields,initialBackWindow));
             this.grant=grant;this.view=view;this.initialBackWindow=initialBackWindow;
             need(view.run==grant.run&&view.graph.window.display==grant.binding.displayId,"FRAME_NOT_ORIGINAL_PRODUCT");

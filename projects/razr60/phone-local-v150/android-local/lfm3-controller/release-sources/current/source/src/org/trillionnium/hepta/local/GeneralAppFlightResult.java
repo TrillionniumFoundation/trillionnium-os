@@ -17,6 +17,15 @@ final class GeneralAppFlightResult {
     static final String SCHEMA="hepta.general-flight-result.v1";
     private GeneralAppFlightResult(){}
 
+    /** Stop only this task; never grant login, retry or account-transfer authority. */
+    static void requireNoAuthentication(JSONObject result){
+        if(result!=null&&SCHEMA.equals(result.optString("schema"))
+                &&CtripFlightFields.PACKAGE.equals(result.optString("package"))
+                &&Boolean.TRUE.equals(result.opt("supported"))&&!result.optBoolean("verified")
+                &&"AUTHENTICATION_REQUIRED".equals(result.optString("reason")))
+            throw new IllegalStateException("携程后台工作资料需要登录：请先在该工作资料内完成登录，再重新发起查询。当前任务已停止，尚未读回航班和票价。");
+    }
+
     static final class Spec {
         final String from,to,reason;final LocalDate date;final int maximum,minimum;
         final boolean explicitTaxRequired,shortQuery,adultsDefaulted,cabinDefaulted;
@@ -88,6 +97,21 @@ final class GeneralAppFlightResult {
         private static final Pattern UNNAMED_SHORT_ROUTE_FIRST=Pattern.compile(UNNAMED_SHORT_PREFIX+COMMON_SHORT_ROUTE
                 +"(?:的|[，,])?"+SPACE+COMMON_SHORT_DATE+SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_SUFFIX);
 
+        // Complete report of flight times and prices; all original patterns remain unchanged.
+        private static final String TIME_REPORT_SHORT_SUFFIX="(?:的)?单程(?:机票|航班)[，,]"+SPACE
+                +"(?:(?<options>(?:(?:1|一)(?:位|名)?成人)(?:[，,]"+SPACE+"经济舱)?|经济舱(?:[，,]"+SPACE+"(?:1|一)(?:位|名)?成人)?)[，,。.]"+SPACE+")?"
+                +"(?:查看|看一下|读取)(?:真实)?航班[、，,](?:起降时间|出发和到达时间)(?:和|及|与)(?:价格|票价)[。.]"+SPACE
+                +"(?:不要(?:订票|预订)(?:或|和)付款|只查询[，,、]不(?:预订|订票)[，,、]不提交订单[，,、]不(?:付款|支付)"
+                +"|(?:只查询[，,、])?(?:不|不要)(?:提交订单|下单)[，,、](?:也)?(?:不|不要)(?:付款|支付))[。.]?";
+        private static final Pattern TIME_REPORT_NAMED_DATE_FIRST=Pattern.compile(COMMON_SHORT_PREFIX+COMMON_SHORT_DATE
+                +SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_ROUTE+TIME_REPORT_SHORT_SUFFIX);
+        private static final Pattern TIME_REPORT_NAMED_ROUTE_FIRST=Pattern.compile(COMMON_SHORT_PREFIX+COMMON_SHORT_ROUTE
+                +"(?:的|[，,])?"+SPACE+COMMON_SHORT_DATE+SPACE+"(?:[，,]"+SPACE+")?"+TIME_REPORT_SHORT_SUFFIX);
+        private static final Pattern TIME_REPORT_UNNAMED_DATE_FIRST=Pattern.compile(UNNAMED_SHORT_PREFIX+COMMON_SHORT_DATE
+                +SPACE+"(?:[，,]"+SPACE+")?"+COMMON_SHORT_ROUTE+TIME_REPORT_SHORT_SUFFIX);
+        private static final Pattern TIME_REPORT_UNNAMED_ROUTE_FIRST=Pattern.compile(UNNAMED_SHORT_PREFIX+COMMON_SHORT_ROUTE
+                +"(?:的|[，,])?"+SPACE+COMMON_SHORT_DATE+SPACE+"(?:[，,]"+SPACE+")?"+TIME_REPORT_SHORT_SUFFIX);
+
         static Spec parse(String owner){
             if(owner==null||owner.length()>4096)return new Spec(null,null,null,0,"OWNER_NOT_SUPPORTED");
             Matcher m=OWNER.matcher(owner);boolean natural=false,shortQuery=false;
@@ -100,6 +124,10 @@ final class GeneralAppFlightResult {
                         if(!m.matches())m=COMMON_SHORT_ROUTE_FIRST.matcher(owner);
                         if(!m.matches())m=UNNAMED_SHORT_DATE_FIRST.matcher(owner);
                         if(!m.matches())m=UNNAMED_SHORT_ROUTE_FIRST.matcher(owner);
+                        if(!m.matches())m=TIME_REPORT_NAMED_DATE_FIRST.matcher(owner);
+                        if(!m.matches())m=TIME_REPORT_NAMED_ROUTE_FIRST.matcher(owner);
+                        if(!m.matches())m=TIME_REPORT_UNNAMED_DATE_FIRST.matcher(owner);
+                        if(!m.matches())m=TIME_REPORT_UNNAMED_ROUTE_FIRST.matcher(owner);
                         if(!m.matches())return new Spec(null,null,null,0,"COMPLETE_QUERY_OWNER_NOT_RECOGNIZED");
                     }
                 }

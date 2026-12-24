@@ -4,9 +4,9 @@
 
 afsozer 的实现值得列为本机 SM8750/v79 的后续候选：作者明确在同芯片的 Honor Magic7 Pro 上报告过运行，公开代码也包含 Android App、JNI、Hexagon HVX 和本机工具调用接口。MrOplus 的实现展示了另一条 CPU、HVX 与 Vulkan 同时工作的路线，但公开实测设备是 8 Gen 3 和 8 Elite Gen 5。两者都不能直接替换当前 Hepta 的 Qwen3.5-4B profile；本轮没有下载权重、构建引擎、运行手机或取得本机 Qwen4 业务成功证据。[A_README](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/README.md) [H_README](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/README.md)
 
-当前 4B 方案已有真实554新建笔记、保存离开、重开精确读回的完整证据。该事实与作者的 Qwen4 文本生成速度分别记账，不将较大模型、作者短跑速度或接口存在当成更好的工具任务成功率。本轮新发现的关键质量边界是：**afsozer 当前服务代码会在特定性能/热状态下改变专家路由，必须把实际参数与质量记录一起看；“lossless MTP”不能覆盖这些改变。**
+当前 4B 方案已有真实554及新增556的新建笔记、保存离开、重开精确读回证据；557业务仍待实测。该事实与作者的 Qwen4 文本生成速度分别记账，不将较大模型、作者短跑速度或接口存在当成更好的工具任务成功率。本轮新发现的关键质量边界是：**afsozer 当前服务代码会在特定性能/热状态下改变专家路由，必须把实际参数与质量记录一起看；“lossless MTP”不能覆盖这些改变。**
 
-本报告冻结的是已读取的三个 Git 快照；每个来源链接固定到具体 commit。只保存研究结论和来源链接，模型与第三方实现按各自原项目取得。
+本报告保留先前三个 Git 快照的研究，并在第6节追加本轮独立读取的三个固定源码版本；每个新增来源链接都固定到可解析的完整 commit。只保存研究结论和来源链接，模型与第三方实现按各自原项目取得。
 
 ## 1. 硬件、速度和存储口径
 
@@ -53,9 +53,11 @@ MrOplus已读入口是CLI和交互式文本。当前参数处理没有JSON schem
 
 若后续要验证，两条路线都应作为独立且固定模型身份的新适配器：先锁定文件与构建、明确不改变专家/热策略的对照配置、只生成短工具计划，再验证取消/真实native请求/内存和最终业务。该段是**后续设计建议**，本轮没有执行，也没有授权模型输出新增Android权限。现有GenieX0.13或Mini15 v0.5.11库不会因架构名字相似而自动具备这些自有packed/gguf、KV、专家缓存、FastRPC接口。
 
-## 4. 与当前真实554结果的关系
+## 4. 与本机版本化结果的关系
 
 本机已有Qwen3.5-4B Note成功原件：1模型请求、5接受动作、独立重开精确读回，任务创建至最终goal AX为25.239s；App native receipt为14.827s，generation TTFT568.833ms，decode16.597870 token/s。新进程首请求是process-cold，文件页缓存冷度未知。原hardware_execution_independently_verified=false保留。上述数值来自本机已封存的业务原件，**与作者Qwen4不同模型、提示、token数、热状态和计时端点，不作性能排行榜**。
+
+新增556 Qwen Note另有独立单样本：1轮模型、5个接受子动作，保存离开重开和清理通过；业务资源至独立最终AX为25.008s，App请求14.833s，generation TTFT581.027ms，decode16.458674 token/s。系统MemAvailable下降约3.405GiB并非RSS或峰值；硬件独立验证与native-result文件独立读取标志仍false。完整口径见[NOTE556-QWEN-FACTS.json](NOTE556-QWEN-FACTS.json)。该样本既不替代上面的554原值，也不是557结果。
 
 同一次封存还记录了现有Mini15 Note：6个native请求均完成并接受，但模型后续点到搜索栏、没有可靠离开重开，最终goal=false。较大模型可推理与工具闭环成功是两件分别核验的事实；它不构成本轮Qwen4实现质量结论。
 
@@ -66,3 +68,33 @@ MrOplus已读入口是CLI和交互式文本。当前参数处理没有JSON schem
 本轮完成：作者仓库固定快照、原始文本指标、关键前向/工具接口静态阅读，以及与本机已存在事实的口径区分。未完成：Razr上的Qwen4加载、DSP兼容、峰值内存、持续温度/电耗、完整模型质量与三业务工具成功率。这些保持unknown，不能由作者同芯片运行推定PASS。
 
 优先级判断：**afsozer为同芯片且已有App/工具API的研究候选；MrOplus为异芯片实测的混合执行候选；当前4B仍有本机实际成功证据。** 是否更换默认应由同一业务的真实正确性和总耗时决定，而不是模型参数量或局部吞吐。
+
+## 6. 新增三项固定源码核查
+
+本节仅核对公开第一方材料，没有下载权重、构建第三方引擎或新增手机执行。作者测量、框架能力和本机业务证据分别列示；这些结果不改变默认 Qwen3.5-4B 配置。
+
+| 来源 | 原件可支持的事实 | 本机适用边界 |
+| --- | --- | --- |
+| Robinheqd/qwen4-hvx-cdsp-engine | 作者 Galaxy S25 Ultra / SM8750 / v79；42-token prompt、128-token输出，默认 persistent-doorbell 的2.57 token/s、TTFT18.60s；MTP K=2为1.19 token/s、17.81s | 同芯片作者样本，非Razr运行；2.86GiB为默认DMA-BUF映射量，不是总RAM或峰值RSS |
+| alibaba/MNN 官方文档 | MNN_HEXAGON为独立后端，用HVX/HMX算子和FastRPC直接运行cDSP；明确列出SM8750/v79 | 框架支持说明，没有本机Hepta模型或业务成绩；不支持算子或缺失stub可回退CPU |
+| Jimesarrice/Qwen4-Android-Stream | 作者REDMI K90 Pro Max / SM8850 / 16GB / Android16；两个短提示平均decode26.40与21.08 token/s；完整32K输入平均decode7.40 token/s、prefill1,141.29s | SM8850不是本机SM8750；短提示与32K长输入的构建、草稿设置、token数和计时均不同 |
+
+### Robinheqd：2.86 GiB 映射量与 MoE I/O
+
+[固定README](https://github.com/Robinheqd/qwen4-hvx-cdsp-engine/blob/634ba28c814e94dde919fc1bc4f67d55e1533e9c/README.md)记录默认128-token样本墙钟68.42s；MTP K=2样本为125.75s，其DMA映射量为2.89GiB。不能只因MTP首字略早就认定整轮更快。默认2.86GiB涵盖固定映射和工作窗口，另外还有Linux页缓存、ARM主机及系统资源，不是整个模型进程的峰值内存。作者报告的零CPU scalar fallback也不等于手机总CPU使用为零。短样本的内核对照不代替中文工具计划、取消和保存重开业务验证。[R1]
+
+### MNN：direct Hexagon 不意味着所有算子都在DSP
+
+[固定官方npu.md](https://github.com/alibaba/MNN/blob/24563667d4c923a6f67591a0132141a84b1e2ebb/docs/inference/npu.md)区分QNN构图与MNN自带的Hexagon算子库，并列出v79专用skel。它要求对应硬件与构建，不能跨架构借用产物。文档明确说明不支持的算子会走backup backend，stub缺席时也可能整体回退CPU。因此菜单选择、App能生成文本都不能证明全算子DSP执行。当前Hepta的GenieX原回执不能被换名成MNN实测；这只是另一条已文档化的后端路线。[R2]
+
+### Qwen4-Android-Stream：短提示与32K分别计量
+
+[固定README](https://github.com/Jimesarrice/Qwen4-Android-Stream/blob/e5eb87ced23fcab6655c6543424ccee54768da61/README.md)的两个短任务为84/77输入token、各128输出token，使用DFlash2草稿，各四轮等权均值。32K组为32,768输入、32输出token、三轮不同构建，使用Q8 KV且关闭草稿；输入是合成文本。首个输出token计入prefill，decode按剩余token计，prefill不含模型加载和部署。因此1,141.29s不能省略，也不能把26.40/21.08当整个任务每秒完成量。未据该作者的SM8850短跑结果推断Razr持续温控、峰值内存或工具正确性。[R3]
+
+### 固定来源
+
+- R1 — Robinheqd，完整commit `634ba28c814e94dde919fc1bc4f67d55e1533e9c`：[README](https://github.com/Robinheqd/qwen4-hvx-cdsp-engine/blob/634ba28c814e94dde919fc1bc4f67d55e1533e9c/README.md)。
+- R2 — Alibaba MNN，完整commit `24563667d4c923a6f67591a0132141a84b1e2ebb`：[官方NPU/Hexagon文档](https://github.com/alibaba/MNN/blob/24563667d4c923a6f67591a0132141a84b1e2ebb/docs/inference/npu.md)。
+- R3 — Jimesarrice，完整commit `e5eb87ced23fcab6655c6543424ccee54768da61`：[README](https://github.com/Jimesarrice/Qwen4-Android-Stream/blob/e5eb87ced23fcab6655c6543424ccee54768da61/README.md)。
+
+本轮核对的是固定版本文档及其作者声明，没有独立重做作者跑分、硬件审计或模型质量测量。不同检查点、量化、草稿、热状态和prompt会影响结果，不能直接把这张表排成默认模型优劣榜。当前默认仍以本机已核闭环为依据。
