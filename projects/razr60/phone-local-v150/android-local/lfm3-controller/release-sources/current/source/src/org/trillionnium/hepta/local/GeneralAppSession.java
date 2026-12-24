@@ -707,6 +707,7 @@ final class GeneralAppSession {
         final GeneralAppCalculatorResult.Progress calculator;
         final GeneralAppFlightResult.Progress flight;
         final GeneralAppProductQuery.Progress product;
+        final GeneralAppProductDetail.Progress productDetail;
         final GeneralLfmToolProtocol.History lfmToolsHistory;
         JSONObject initialWindowReadiness;
         final JSONArray observationReadiness=new JSONArray();int observationReadinessDropped;
@@ -729,6 +730,7 @@ final class GeneralAppSession {
             calculator=new GeneralAppCalculatorResult.Progress(task,intent.owner,intent.ownerSha256);
             flight=new GeneralAppFlightResult.Progress(task,intent.owner,intent.ownerSha256);
             product=new GeneralAppProductQuery.Progress(task,intent.owner,intent.ownerSha256);
+            productDetail=new GeneralAppProductDetail.Progress(task,intent.owner,intent.ownerSha256);
             this.automatic=automatic;preparationCreated=SystemClock.elapsedRealtime();preparationDeadline=preparationCreated+90000;
             service=HeptaAccessibilityService.connected();runtime=session.app.modelEngine().runtimeGeneration();
             lfmToolsHistory=GeneralLfmToolProtocol.enabled(runtime.configuration())?new GeneralLfmToolProtocol.History(task,intent.ownerSha256,intent.owner,runtime.configuration(),intent.budget.maxRounds):null;
@@ -1078,6 +1080,26 @@ final class GeneralAppSession {
                         resource.target().sha256,resource.display,workDeadline(),null);
                 product.bind(resource.target().packageName,resource.generation,authorization.sha256,
                         resource.target().sha256,resource.display,workDeadline());
+                productDetail.bind(resource.target().packageName,resource.generation,authorization.sha256,
+                        resource.target().sha256,resource.target().profile.userId,resource.target().profile.serial,
+                        resource.target().fullUid,resource.display,resource.target().versionCode,
+                        resource.target().apkHashes.get("base"),workDeadline(),new GeneralAppProductDetail.Authority(){
+                            public void requireCurrent(GeneralAppProductDetail.Progress original)throws Exception{
+                                if(original!=productDetail||resource==null||resource.owner!=Run.this)
+                                    throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_ORIGINAL_RUN_REQUIRED");
+                                Run.this.requireCurrent();resource.requireReadActive();
+                            }
+                            public void requireOriginalSearch(GeneralAppProductDetail.Progress original,Object grant,JSONObject terminal)throws Exception{
+                                requireCurrent(original);
+                                if(grant!=productSearchGrant||!(grant instanceof GeneralAppProductSearchTool.Grant))
+                                    throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_ORIGINAL_SEARCH_GRANT_REQUIRED");
+                                ((GeneralAppProductSearchTool.Grant)grant).requireDetailCompletion(original,terminal);
+                            }
+                        });
+                if(productDetail.matched()){
+                    productDetail.requireAvailable();
+                    if(!wantsProductSearchWorkflow())throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_REQUIRES_ORIGINAL_TYPED_SEARCH_RUNTIME");
+                }
                 if(permissionPreparation!=null)permissionPreparation.prepare();
                 requireCurrent();
                 MobiMindPrivateFiles.writeNew(new File(resource.directory,"task-owner.json"),new JSONObject()
@@ -1095,7 +1117,7 @@ final class GeneralAppSession {
                 finally{resource.finishStartupDiagnostics(initialWindowReadiness);}
                 requireCurrent();
                 if(wantsTypedSearchProposal())try(GeneralAppObservation context=GeneralAppObservation.capture(this)){
-                    observed=context.evidence;executeTypedSearchProposal(context);
+                    observed=context.evidence;GeneralAppFlightResult.requireNoAuthentication(context.flightResult);executeTypedSearchProposal(context);
                 }else if(wantsNativeSearchProposal())try(GeneralAppObservation context=GeneralAppObservation.capture(this)){
                     observed=context.evidence;executeNativeSearchProposal(context);
                 }
@@ -1114,6 +1136,10 @@ final class GeneralAppSession {
                                     .put("actor_kind","tool_workflow").put("model_issued",false)
                                     .put("workflow",productSearchWorkflowResult));
                         }
+                    }
+                    if(productDetail.matched()){
+                        if(!toolWorkflowComplete)throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_SEARCH_COMPONENT_NOT_VERIFIED");
+                        toolWorkflowComplete=executeProductReadonlyDetail();
                     }
                 }else if(wantsNotallyWriteWorkflow()){
                     try(GeneralAppObservation context=GeneralAppObservation.capture(this)){
@@ -1152,6 +1178,7 @@ final class GeneralAppSession {
                     boolean calendarToolAttempted=false;
                     try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
                         observed=view.evidence;
+                        GeneralAppFlightResult.requireNoAuthentication(view.flightResult);
                         if(GeneralAppCalendarDateTool.ready(this,view)){
                             calendarToolAttempted=true;
                             session.state(this,"正在本机读取当前日历并核对指定日期……");
@@ -1233,6 +1260,11 @@ final class GeneralAppSession {
                 }
                 requireCurrent();try(GeneralAppObservation finalView=GeneralAppObservation.capture(this)){observed=finalView.evidence;goal=finalView.goalVerified;independentProductSummary=GeneralAppProductResult.verifiedDisplaySummary(finalView.productResult);
                     pageRead.finalObservation(finalView);
+                    if(productDetail.matched()){
+                        toolWorkflowComplete=goal;
+                        if(goal)independentProductSummary=finalView.productDetailResult.getString("display_summary");
+                        else failure="本次搜索已保留；所选商品的同任务新鲜详情名称、展示价及说明尚未通过独立核验。未加入购物车、未下单、未支付："+finalView.productDetailResult.optString("reason");
+                    }
                     if(finalView.readResult.optBoolean("verified"))independentProductSummary=finalView.readResult.getString("display_summary");
                     if(finalView.shoppingResult.optBoolean("verified"))independentProductSummary=finalView.shoppingResult.getString("display_summary");
                     if(finalView.shoppingPreviewResult.optBoolean("verified"))independentProductSummary=finalView.shoppingPreviewResult.getString("display_summary");
@@ -1249,7 +1281,7 @@ final class GeneralAppSession {
                     if(GeneralAppCalculatorResult.PACKAGE.equals(resource.target().packageName)&&reportedComplete&&!goal)
                         failure="模型报告完成，但当前计算器操作链和原始页面结果尚未通过独立核验："+finalView.calculatorResult.optString("reason");}
                 if(notes.exactTask()&&(reportedComplete||toolWorkflowComplete)&&!goal)failure="尚无保存后重开笔记并读回标题和正文的当前完整证据。";
-                if(productSearchWorkflowResult!=null&&toolWorkflowComplete&&!goal)failure="商品查询动作已返回，但最终新鲜搜索卡结果未通过独立核验。";
+                if(!productDetail.matched()&&productSearchWorkflowResult!=null&&toolWorkflowComplete&&!goal)failure="商品查询动作已返回，但最终新鲜搜索卡结果未通过独立核验。";
                 if(!reportedComplete&&!toolWorkflowComplete&&!pageRead.accepted()&&failure==null)failure="已达到本次任务的轮数预算；请查看最后观察和动作记录。";
             }catch(Exception error){failure=HeptaAccessibilityService.message(error);preparationFailure=error;catalogueFailure=ProfileCatalogueClient.failureEvidence(error);
                 if(catalogueFailure!=null)catalogueRetirement=new CatalogueRetirement(error);}
@@ -1339,9 +1371,11 @@ final class GeneralAppSession {
                         if(productFailureDetails!=null)terminal.put("product_search_failure_detail",productFailureDetails);
                         if(shopping.matched())terminal.put("shopping_transaction",shopping.terminal(goal));
                         if(shoppingPreview.matched())terminal.put("shopping_preview",shoppingPreview.terminal(goal));
+                        if(productDetail.matched())terminal.put("product_readonly_detail",productDetail.terminal(goal));
                         resource.publishTaskTerminal(terminal,known);}
                 }catch(Exception unknown){known=false;failure=HeptaAccessibilityService.message(unknown);}
-                gate.retire();completionRetired=true;String terminal=toolWorkflowComplete&&goal&&known&&failure==null?
+                gate.retire();completionRetired=true;String terminal=productDetail.matched()&&toolWorkflowComplete&&goal&&known&&failure==null?
+                        "本机模型已选择本次搜索的当前商品卡；同一后台任务已打开并独立读回名称、展示价和可见商品详情，原后台空间和模型已退出。未加入购物车、未下单、未支付。":toolWorkflowComplete&&goal&&known&&failure==null?
                         (calculatorWorkflowReference!=null?"本机模型提出 calculate 工具调用；后台逐键输入原请求算式并独立读回最终算式和结果，后台空间和模型已退出。":productSearchWorkflowResult!=null?"本机模型提出 search_products 工具调用；后台已输入、读回并提交本次查询，核对当前搜索结果，后台空间和模型已退出。":"本机模型提出 write_note 工具调用；后台已保存、重新打开并逐字核验标题和正文，后台空间和模型已退出。"):shoppingPreview.matched()&&goal&&known&&failure==null?"已在后台核对规格，并两次读回订单确认页的商品、数量与展示总额；未提交订单、未填写地址、未执行支付。":shopping.matched()&&goal&&known&&failure==null?"已独立回读本次订单号、未付款状态及全部订单要素，后台空间和模型已退出；未执行支付。":readTask.matched()&&goal&&known&&failure==null?"本次原词目录/搜索已由当前页面与原已接受动作独立核验，后台空间和模型已退出。":reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
                         known?"本次任务已结束，后台空间和模型已退出。":resource==null?
                                 "本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。":
@@ -1355,6 +1389,49 @@ final class GeneralAppSession {
                 if(productFailureDetails!=null)terminal+="\n"+productFailureDetails.optString("user_message");
                 session.finish(this,terminal);
             }
+        }
+
+        /** One real model card choice, one original General input, then reads only.
+         * The search workflow's goal flag is only a component in this domain. */
+        private boolean executeProductReadonlyDetail()throws Exception{
+            productDetail.requireAvailable();requireCurrent();
+            if(!productDetail.controlsOffers()||actions>=intent.budget.maxRounds||modelRounds>=intent.budget.maxRounds)
+                throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_ORIGINAL_REMAINING_BUDGET");
+            final int step=actions+1;
+            try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
+                if(view.clicks.isEmpty())throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_NO_CURRENT_OFFERED_MATCHING_CARD");
+                DecisionGrammar grammar=view.grammar();
+                Round reply=generate(view,grammar);modelRounds++;
+                ActionDecision action=ActionDecision.parse(reply.guiOwlCall!=null?reply.guiOwlCall.normalized:
+                        reply.sicoCall!=null?reply.sicoCall.normalized:reply.lfm3Call==null?reply.raw:reply.lfm3Call.normalized,grammar.schema);
+                if(!"click".equals(action.action)||action.visualPoint()||action.toolChildOrigin!=null)
+                    throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_MODEL_DID_NOT_SELECT_ONE_CURRENT_CARD");
+                productDetail.modelSelected(view.evidence,action,reply.modelRunId,grammar.sha256,SystemClock.elapsedRealtime());
+                JSONObject effect=view.dispatch(action,reply.modelRunId);
+                stepEvidence.put(new JSONObject().put("step",step).put("observation_id",view.id)
+                        .put("model_run_id",reply.modelRunId).put("grammar_sha256",grammar.sha256).put("effect",effect));
+                actionHistory.record(step,view.evidence,action,reply.modelRunId,effect);
+                product.accepted(view.evidence,effect,action.text);
+                if(reply.lfm3Call!=null){
+                    if(runtime.configuration().profile.qwen4CompactV2()){
+                        modelCall(()->{inference.recordAcceptedEffect(task,reply.modelRunId,effect.toString().getBytes(StandardCharsets.UTF_8));return null;});
+                        lfmToolsHistory.record(step,reply.lfm3Call,effect);
+                    }else{
+                        lfmToolsHistory.record(step,reply.lfm3Call,effect);
+                        writeAcceptedEffect(session.app,reply.modelRunId,effect);
+                    }
+                }
+            }
+            final long readDeadline=Math.min(workDeadline(),SystemClock.elapsedRealtime()+5000);
+            for(int read=0;read<4&&SystemClock.elapsedRealtime()<readDeadline;read++){
+                requireCurrent();
+                try(GeneralAppObservation view=GeneralAppObservation.captureProductReadonlyDetail(this,readDeadline)){
+                    if(view.productDetailResult.optBoolean("verified"))return true;
+                }
+                long remaining=readDeadline-SystemClock.elapsedRealtime();
+                if(remaining>0&&read<3)Thread.sleep(Math.min(150,remaining));
+            }
+            return false;
         }
 
         private boolean wantsProductSearchWorkflow(){

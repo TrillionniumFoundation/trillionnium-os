@@ -16,6 +16,10 @@ import org.trillionnium.hepta.background.GeneralAppContract;
 final class GeneralAppVerifiedNote {
     interface Source {
         byte[] read(String name,int maximum)throws Exception;
+        default byte[] readOrdinary(String name,int maximum)throws Exception {return read(name,maximum);}
+        default byte[] readMini15(String worker,String name,int maximum)throws Exception {
+            throw new java.io.IOException("original Mini15 note model record unavailable");
+        }
         default byte[] readLiteRtTerminal(String task,String receiptSha,int maximum)throws Exception {
             throw new java.io.IOException("original LiteRT note cleanup record unavailable");
         }
@@ -27,6 +31,16 @@ final class GeneralAppVerifiedNote {
         this.task=task;this.generation=generation;this.workflow=workflow;this.title=plan.title;this.body=plan.content;
         this.target=target;terminalSha=sha(terminal);workflowSha=sha(workflowBytes);planSha=sha(planBytes);
     }
+    /** Ordinary model rounds stay ordinary; there is no fabricated typed plan or child workflow. */
+    static GeneralAppVerifiedNote ordinary(String task,String generation,String title,String body,
+            ExplicitProfileTarget target,byte[] terminal){
+        return new GeneralAppVerifiedNote(task,generation,title,body,target,terminal);
+    }
+    private GeneralAppVerifiedNote(String task,String generation,String title,String body,
+            ExplicitProfileTarget target,byte[] terminal){
+        this.task=task;this.generation=generation;this.title=title;this.body=body;this.target=target;
+        workflow=null;workflowSha=null;planSha=null;terminalSha=sha(terminal);
+    }
     static GeneralAppVerifiedNote read(String task,int ownerUid,Source source)throws Exception {
         need(id(task)&&ownerUid>=10000&&ownerUid<90000&&source!=null,"SUBJECT");
         byte[] ownerBytes=source.read("task-owner.json",32768),terminalBytes=source.read("RESULT.json",1048576);
@@ -37,6 +51,8 @@ final class GeneralAppVerifiedNote {
         need(generation.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"),"GENERATION");
         eq(ownerSha,owner,"owner_sha256");eq(ownerSha,terminal,"owner_sha256");eq(generation,terminal,"generation");
         eq(digest(owner,"intent_sha256"),terminal,"intent_sha256");
+        if(GeneralAppMini15NoteHistory.applies(owner))
+            return GeneralAppMini15NoteHistory.read(task,ownerUid,source,ownerBytes,terminalBytes);
         for(String key:new String[]{"goal_verified","tool_workflow_complete","cleanup_known","cancellation_worker_drained","visual_capture_drained"})yes(terminal,key);
         for(String key:new String[]{"model_reported_complete","external_model_used","cancellation_worker_failed"})no(terminal,key);
         nil(terminal,"error");number(terminal,"physical_input_count",0);number(terminal,"model_rounds",1);number(terminal,"action_attempts",5);

@@ -338,9 +338,49 @@ final class CtripFlightFields {
             return new JSONObject().put("cells",cells).put("relative_role_name_used_as_selection",false).put("year_observed_in_strip",false);}
     }
 
+    /** Observed native login is a blocking prerequisite. This mapper neither
+     * copies account data nor authorizes login, navigation or business success. */
+    private static boolean authenticationRequired(Tree tree){
+        try{
+            if(tree.has(PREFIX+"bt_submit_inquire")||tree.has(PREFIX+"calendar_month_title_left_tv")
+                    ||tree.has("单程列表页"))return false;
+            Node container=tree.id(PREFIX+"llLogin"),title=tree.id(PREFIX+"tvLoginTitle");
+            if(!"android.widget.LinearLayout".equals(container.clazz)
+                    ||!"android.widget.FrameLayout".equals(tree.parentClass(container))
+                    ||!title.within(container)||!"android.widget.TextView".equals(title.clazz)
+                    ||!"手机验证码登录".equals(title.text)||title.clickable||title.editable||title.password
+                    ||title.scrollable||title.children!=0)return false;
+            Node submit=null,phone=null;
+            for(Node node:tree.nodes){
+                if(node.children<0||node.children>512)return false;
+                if("0".equals(node.path)){if(!node.parent.isEmpty())return false;}
+                else{
+                    Node parent=tree.byId.get(node.parent);
+                    int slot=Integer.parseInt(node.path.substring(node.path.lastIndexOf('/')+1));
+                    if(parent==null||slot>=parent.children)return false;
+                }
+                for(int i=0;i<node.children;i++)if(!tree.byPath.containsKey(node.path+"/"+i))return false;
+                if((PREFIX+"tvDoLogin").equals(node.resource)){
+                    if(submit!=null||!node.visible||!"android.widget.TextView".equals(node.clazz)
+                            ||!"获取验证码".equals(node.text)||!node.clickable||node.editable||node.password
+                            ||node.scrollable||node.children!=0||!node.path.startsWith(container.path+"/")
+                            ||node.left<container.left||node.top<container.top||node.right>container.right
+                            ||node.bottom>container.bottom||node.left>=node.right||node.top>=node.bottom)return false;
+                    submit=node;
+                }
+                if(node.within(container)&&"android.widget.EditText".equals(node.clazz)&&node.editable){
+                    if(phone!=null||node.password||node.scrollable||node.children!=0)return false;
+                    phone=node;
+                }
+            }
+            return submit!=null&&phone!=null;
+        }catch(Exception incomplete){return false;}
+    }
+
     static Page inspect(JSONArray actualNodes,int window){
         Page p=new Page();try{
             Tree t=new Tree(actualNodes,window);p.tree=t;
+            if(authenticationRequired(t)){p.reason="AUTHENTICATION_REQUIRED";return p;}
             for(String overlay:Arrays.asList("列表页头部重新搜索","单程TripSwitcherCity","单程TripSwitcherDate",PREFIX+"sdk_dis_ad_close",
                     PREFIX+"common_boot_permission_content_tv"))if(t.hasVisible(overlay)){p.reason="OVERLAY_OR_PROMOTION";return p;}
             if(t.has(PREFIX+"bt_submit_inquire")){p.form=new Form(t);p.phase=FORM;p.reason=null;return p;}

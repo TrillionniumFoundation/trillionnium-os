@@ -82,9 +82,9 @@ OpenBMB 的官方 MiniCPM5 15B LiteRT 包是另一条路线：官方文档明确
 真实订单、支付、验证码、登录和系统权限请求有各自的当前状态及用户授权边界，不能靠跳过确认把测试写成成功。清理应在最终方案和依赖清单明确后执行：保留最终源码、必要运行库/工具链及所选模型的一份物理副本；删除经核验无活跃依赖的派生构建和失败实验。
 
 
-## 7. 本轮实际手机记录与选择依据
+## 7. 547 历史手机记录与选择依据
 
-以下记录来自实际安装的 547 版。551 已完成完整构建、源码重建和原证书签名；551 的真机安装及业务结果单独记录。表中的生成速度、准备时间、任务轮数和输入长度不同，不能据此构造统一性能排名。
+以下记录来自实际安装的 547 版，保留其原版本与测量范围。551 随后已实际安装、发布控制器并保存过本地模型设置，但没有业务 Start；554 随后完成了独立 Qwen 笔记任务；当前 557 已实际安装，本版本业务验收另行记录。表中的生成速度、准备时间、任务轮数和输入长度不同，不能据此构造统一性能排名。
 
 | 模型和路径 | 已观测业务结果 | 原生生成记录 | 范围 |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ Mini5 的 29 个文件已完成手机私有目录校验。实际 worker 完成�
 
 Mini5 运行时报告 Hexagon v79、两个HTP会话、120个专家缓存槽和12个预取槽；其内存规划估算为6,717,949,824字节。App取样的最低内核可用内存约2.808 GB，native独立取样最低可用约2.812 GB。子进程PSS不包含全部DSP内存，映射记录也不等于分配量，所以这些值不是完整RAM峰值测量。这里确认的是本地执行与记录到的运行配置，未把配置选择等同于独立硬件计数器验证。
 
-选择默认模型应先看完整任务通过率。当前证据支持保留Qwen路线作为中文工具任务的基线、LFM作为轻量任务候选，Mini5作为已实际运行的更大MoE路线；最终默认值以551的业务复测为准。不会因为模型总参数更大，就自动取代已经完成任务的较小模型。
+选择默认模型应先看完整任务通过率。当前证据支持保留Qwen路线作为中文工具任务的基线、LFM作为轻量任务候选，Mini5作为已实际运行的更大MoE路线；最终默认值以实际最终安装版本的业务复测为准。不会因为模型总参数更大，就自动取代已经完成任务的较小模型。
 
 ### 更新到本次检索的模型卡
 
@@ -106,3 +106,84 @@ Mini5 运行时报告 Hexagon v79、两个HTP会话、120个专家缓存槽和12
 - Gemma 4 E2B 属于面向手机的密集架构，E2B是有效规模名称，不能将它描述成2B总权重或MoE：https://huggingface.co/google/gemma-4-E2B-it
 - MiniCPM5 的15B总参数、2.5B激活参数、160专家/选16及共享专家来自官方模型卡：https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B
 - Qwen4-35B-A3B 的llama.cpp官方转换包含额外PLE表，Q4_K_M约32.9 GB；约1.09 GB的MTP文件只是草稿侧文件，不是完整语言模型。PLE懒加载能减少驻留，但不消除主模型、专家和存储需求；本机尚未验证这条路线：https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF
+
+## 8. 549 的独立历史对照
+
+这组记录不是上述 547 的续接，也不替代后续版本的独立验收。每行使用各自原 task、owner、模型事件和独立读回；提示长度、运行时和缓存状态不同，不能当作统一性能排名。
+
+| 模型 / 路径 | 原任务结果 | 原计时范围 |
+| --- | --- | --- |
+| Qwen3.5-4B Q4_0 / NPU，R2 | 1 次模型回合、5 动作；App、工作流及 HOST 最终读回通过 | native 16.689 s，其中创建 8.723 s、核对 3.583 s、生成 3.720 s；200 入 / 54 出；TTFT 0.580 s；decode 16.697 token/s；任务到最终读回 26.784 s |
+| LFM3-1.7B / NPU | 1 回合、5 动作；App 与 HOST 通过 | native 5.056 s，创建 2.685 s、核对 0.828 s、生成 1.279 s；203 / 44 token；TTFT 0.194 s；decode 40.536 token/s |
+| Gemma 4 E2B / LiteRT GPU，4096 / 4 | App 与 HOST 通过；退出依据真实 Binder 生命周期，exit_code 为 null | 准备 9.806 s；模块 total 6.555 s；推理 1.989 s；实际 native 135 / 52 token；28.168 output token/s |
+| MiniCPM-V 4.7 35B-A3B / LES | App 原终态有 5 动作和目标成功；HOST 因当时安装身份不匹配拒绝，因此不算完整业务验收 | 准备 31.560 s、推理回调 10.898 s，合计 42.859 s；1.66 GB base GGUF 不是完整模型包 |
+| MiniCPM5 15B-A2.5B / NPU MoE | 推理完成；1 回合、0 动作、partial，目标未完成；模型误读权限/进度字段 | 准备 12.304 s；2121 / 134 token；TTFT 15.279 s；prompt 15.256 s、decode 8.019 s |
+
+Qwen R1 的 App 目标成功但 HOST owner 校验拒绝，不能与 R2 拼成一次成功记录。Qwen、LFM 的 runtime 声明 HTP0 / automatic_cpu_fallback=false，不等于独立硬件计数器已经证明全算子 NPU 执行。Gemma 的 RSS 不是 GPU 独占显存或完整峰值。MiniCPM-V 4.7 未取得完整 native 原始正文的字段仍保持未知，不用其它模型的数值补齐。
+
+554 新增 Mini15 Note 历史、保存及回读核对；其第一轮笔记 prompt 与 551 相同。实际 554 Mini5 后续为 6 轮、5 个 generic 输入：创建、标题、正文进度为真，离开和重开为假，业务未完成。模型自述“已保存”不是保存证据；cleanup 已通过。
+
+默认选择仍先看当前版本的业务成功。Qwen 的中文结构化工具任务、LFM 的较短等待和 Gemma 的现有 GPU 路径各有依据；Mini5 已真实完成本地推理，但该历史失败不能被模型参数量或 native inference_complete 掩盖。
+
+## 9. 最新技术：可研究的收益与尚未集成的部分
+
+### Tandem 的 v79 优化
+
+Tandem 作者在 OnePlus 13T / SM8750 / v79 上使用其微调 Qwen3.5-4B Q4_K_M 和指定 agent 轨迹，报告文本延迟降低约 30%、图像约 16%、能耗约 33%。这些是作者设备、模型与轨迹的结果，尚不是本机测量。其路径包括可回滚的 recurrent state、agent 轨迹 checkpoint、推测验证、裁剪 MTP、DMA/内核及功耗管理。
+
+当前已核的本机 GenieX 0.13 worker 在每回合调用 geniex_llm_reset。保存的 first-token checkpoint 用于测量，不是跨回合推理状态复用。C ABI 已有 speculative 及 KV 接口，但实际 worker 的配置没有启用该路径。模型/词表可在同一个拥有者任务内复用；完整权重核对按拥有者 generation 进行，不能把优化误描述成“删掉每轮完整 hash”。
+
+因此需要分别实现状态保存/回滚、draft 配置与一致性验证，并核对实际 HTP/GGML 内核。不能直接给 C API worker 填入 llama-server 命令行参数，也不能把预编译库字符串中找不到某个选项当作缺少全部优化的证明。当前 557 保留实际 554/556 的 71 个 native 库，尚无 Tandem 收益证明。
+
+当前 Qwen 集成是文本/AX profile，没有准入视觉 projector。作者的截图任务收益不能直接套到此模式。
+
+- 作者论文及实现：https://github.com/flyingdoog/tandem
+
+### 截图 GUI 模型
+
+Microsoft Sico-GUI-4B 基于 Qwen3.5-4B，官方报告 AndroidWorld 的 116 任务、三次评测平均 54.3%，对应基线 37.4%。这是官方基准范围，不是这台 razr 或中国原生 App 的实测。它需要模型规定的视觉输入、projector、提示和 0–1000 坐标映射；不能通过替换文本权重文件获得完整视觉操作能力。
+
+实际 554/556/557 的 ModelProfile 和协议已有 Sico-GUI 4B/2B、GUI-Owl 4B/2B 接入；尚无本机完整业务验收，不能说已经通过，也不能说完全未集成。AX 读取不代表任意 Canvas、图片或未暴露可访问性节点的界面已可操作。
+
+- Sico-GUI-4B：https://huggingface.co/microsoft/Sico-GUI-4B
+- GUI-Owl-1.5-4B：https://huggingface.co/mPLUG/GUI-Owl-1.5-4B-Instruct
+
+### API 优先的端侧 agent
+
+Qualcomm Device API Agent / FireAnt 使用 Qwen3-4B LoRA 与 GenieX NPU 展示 API 优先工具路线，可减少一些 GUI 往返。公开实验硬件是 SM8850 / 8 Elite Gen 5，不能作为 SM8750 的性能数字。其 Portable Action Layer 面向明确可用的 Android/官方 API，不授予第三方应用任意内部接口。
+
+对本机可采用的原则是：已存在且有明确调用权限的系统或应用接口优先；其它动作继续依靠真实 UI、精确目标和结果回读。不能把官方 API 示例当作所有第三方 App 都能直接调用的证明。
+
+- 官方项目：https://qualcomm-ai-research.github.io/device-api-agent/
+
+### 其它较大 MoE
+
+GPT-OSS-20B 约 21B 总参数、3.6B 活跃，官方 MXFP4 的通用 16 GB 部署说明不等于本机当时约 9.5 GB 可用内存已经够用，还涉及 Harmony、后端和 KV 工作区。GLM-4.7-Flash 为 30B-A3B，活跃参数同样不会消除完整权重、专家读取和后端成本。两条路线尚无本机完整任务验收，不用于替换当前候选。
+
+- GPT-OSS 官方说明：https://openai.com/index/introducing-gpt-oss/
+- GPT-OSS-20B 模型卡：https://huggingface.co/openai/gpt-oss-20b
+- GLM-4.7-Flash 模型卡：https://huggingface.co/zai-org/GLM-4.7-Flash/blob/main/README.md
+
+本机已有更直接的 15B 和 35B MoE 运行记录。下一步判断应比较当前真实业务完成率、端到端延迟、前台响应、存储读取、热状态和资源回收；小模型一次正确完成工具任务可能优于更大模型多次试错。
+
+## 10. 当前 557 与本次选择
+
+557 已完成完整构建、正式签名和正常安装，本版本业务见 [PHONE-RESULTS.md](PHONE-RESULTS.md)。实际 554 Qwen 笔记为 1 模型回合、5 typed 子动作，保存、离开、重开核对通过：206 入 / 49 出，native 约 14.803858 秒、decode 16.59787 token/s，App 约 14.827 秒。HTP0/no-fallback 声明保留，独立硬件证明仍为 false。Qwen 是本机有完整任务证据的选择，不是全球模型排名。
+
+556 航班已执行日期和查询，工作资料副本要求验证码登录，任务未完成。557 对已识别登录页增加 AUTHENTICATION_REQUIRED 停止，不提高预算或代填认证。商品详情和计算器只读分流已通过 HOST 回归，实际任务待验。
+
+### 后端与较大模型最新边界
+
+实际 GenieX 仍是 0.13 与显式 MM2。0.14.0 的 DFlash 草稿载入、PLE 移出 HTP host buffer、大模型 IQ8 跨四 HTP sessions、SA8797P 默认四 NSP 是上游新能力，不代表本机已升级。Q4_0 存储、MM2 FP16 HMX 计算和最新默认 MM3/W8A8 是不同维度。
+
+Qwen 官方目录列出 Qwen4-35B-A3B，含 PLE 总规模约 57B，不能由此推出同系列小 4B 新版。MobiInfer 当前上游的较大 MoE 包随量化显著变化，例如 Qwen3.5-35B 的 Q2_K、Q3_K_M、Q4_K_M 约 14.9、20.2、24.9 GB。上游支持不代表当前固定运行库和本机业务资格已采用。
+
+LFM2.5-8B-A1B 官方卡标注 8.3B 总参数、1.5B 激活、128K，是 text-only reasoning 模型。型号 A1B 不是精确 1.0B 激活量。未来接入须保留 reasoning→tool 分段，不能直接套用 Qwen no-thinking JSON 流；作者 DSpark328M 约 2.5 倍是其 SGLang 结果，非本机 NPU。该模型尚无本机完整验收。
+
+- Qwen 官方目录：https://huggingface.co/Qwen/models
+- Liquid 模型卡：https://huggingface.co/LiquidAI/LFM2.5-8B-A1B
+- Liquid 发布：https://www.liquid.ai/blog/lfm2-5-8b-a1b
+- MobiInfer 上游：https://github.com/IPADS-SAI/Mobiinfer-Android
+- GenieX 发布：https://github.com/qualcomm/GenieX/releases/tag/v0.14.0
+
+此次文档核对没有下载模型、编译后端或新增手机试验。继续比较时应先看同一真实任务的正确完成与完整收尾，再报告延迟、内存和前台影响。

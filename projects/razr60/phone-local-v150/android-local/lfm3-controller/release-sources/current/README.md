@@ -1,44 +1,50 @@
-# Hepta 本地助手 — 553 源码快照
+# Hepta 本地助手 — 557 源码与当前状态
 
-553 的完整 App 构建、HOST 资格检查、公开源码重建和正式签名均已完成。本快照尚未记录 553 的手机安装或业务验收。549 的实际手机结果单列于 [PHONE-ACCEPTANCE549.md](PHONE-ACCEPTANCE549.md)，不计入 553 的成绩。
+557 已完成完整构建、HOST 回归、公开源码重建、正式签名和手机正常升级。原安装回执的 installed、model_ready_for_qualification、runtime_preserved 均为 true。**557 的业务验收仍待本版本任务回执，不据安装或 HOST 测试宣称通过。**
 
-## 版本与源码边界
+普通入口见 [USER-GUIDE.md](USER-GUIDE.md)，实际成绩和已知阻挡见 [PHONE-RESULTS.md](PHONE-RESULTS.md)。[STATUS.json](STATUS.json) 分列构建、签名、安装和业务阶段；历史任务不计入新版本成绩。
+
+## 本次变化
+
+相对实际 556，557 新增只读商品详情闭环：保留搜索校验，再由真实模型从当前候选选择商品，以新的目标、观察和动作来源读取详情并最终复读。不授予加入购物车、提交订单或付款权限。完整 JAR 与 HOST consumer 配对通过，手机详情任务尚待验收。
+
+携程遇到已识别的验证码登录页时，以 AUTHENTICATION_REQUIRED 停止继续查询；不增加任务预算、不填写手机号或验证码。556 已支持完整自然查询指令，但实际任务因工作资料内未登录而未完成。
+
+计算器只读页面请求不再进入需要 click 权限的 typed 计算分支。原点击、资源和授权校验保持；新分流已完成真实 556/557 类的有限 A/B 回归。
+
+## 版本与边界
 
 | 项目 | 本快照事实 |
 |---|---|
-| App 版本 | 0.553.0-local-bg-litert |
-| 生产源码与安装准备前驱 | 549 |
-| 公开 Git 基线 | 551；提交 b5b3aa64927babd0385ee1eafcccd48482e66371 |
-| 完整生产源码 | 1,862 个文件、529 个 Java 源文件 |
-| 公开源码投影 | 722 个文件，包含全部 529 个生产 Java 源文件 |
-| 完整生产 JAR | 2,380 个类；6,980,528 字节 |
-| JAR SHA-256 | c04182abff7297db5e3256be9359083bd8003f862aad46737f98bacf480d100c |
-| 当前原生库变化 | 71 个成员全部继承；替换 0、新增 0 |
-| 完整运行时输入 | 92 个固定成员 |
-| 本次公开构建 | 8 个原步骤退出码均为 0；完整类、主 DEX 和依赖 DEX 与生产记录一致 |
+| App | 0.557.0-local-bg-litert |
+| 生产源码父版本 / 实际升级前驱 | 556 / 556 |
+| 公开 Git 父快照 | 553，36acaa9b7d4b437ac2f575bd24c489e851679969 |
+| 完整生产源码 | 1,865 文件、532 Java |
+| 公开投影 | 725 文件，含全部 532 生产 Java |
+| 完整 JAR | 2,388 类、7,035,085 字节 |
+| JAR SHA-256 | 0b8d21bf72dfca725468f67affe993ac5002643d4c387dbdc0c73439c554eb57 |
+| 556→557 生产差分 | 9 改、2 增、0 删 |
+| 553→557 公开差分 | 14 改、4 增、1 项退出当前编译 |
+| 当前原生差分 / 完整运行时 | 71 保留、0 替换、0 新增 / 92 固定成员 |
 
-相对公开 551，生产源码投影为 8 项修改、1 项新增、0 项删除。新增 ProductHomeControlContinuity；商品输入继续要求原 owner、目标、已接受输入及完整动作来源。航班结果页只在已接受查询且 route/date 一致的封闭空结果壳上进入原有有界只读等待，完整航班卡片和人工确认判据继续独立执行。GeneralAppProductSearchTool 与 GeneralAppFlightResult 恢复为已审的实际 549 权限实现，未将并行候选的额外变化作为既成事实。
-
-实际生产源码相对 549 为 20 项修改、2 项新增。上述两个差分的比较基线不同。包含的 selected/unassigned、returned 及 Mini5 origin 资格见 [HOST-QUALIFICATION553.json](HOST-QUALIFICATION553.json)。Mini5 新的独立 typed-note 研究候选没有纳入本版本；不得据此承诺 Mini5 已完成笔记业务。
+公开 553 的 ProductHomeControlContinuity 已由实际当前实现替代，仅退出当前编译投影；Git 历史、已有测试、历史报告和其他非生产文件保留。生产父与公开父不同，差分不能混用。
 
 ## 构建与资格
 
-[BUILD.md](BUILD.md) 给出显式工具链和运行时输入的重建方式。公开重建得到的完整 JAR 与生产 JAR 逐字一致；APK 刻意不含私有设备资格资产，因此其完整文件散列与生产 APK 不同。公开流程不携带签名密钥，不执行手机操作。
+[BUILD.md](BUILD.md) 给出显式依赖和命令。真实公开重建 8 步全退出 0，完整 JAR 与生产逐字相同，类、主 DEX、依赖 DEX、资源一致。公开 APK 排除私有设备资格资产且未签名，不能以它的完整散列冒充正式包。
 
-[PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) 保留真实原报告。[HOST-QUALIFICATION553.json](HOST-QUALIFICATION553.json) 是正式资格原件的脱敏摘要，区分本次实际执行、原记录继承和 authored HOST fixtures。旧测试文件及 35 个历史测试/报告按原字节保留，未改标为本次重跑。原报告的 58 / 2 / 11 原生库数字描述历史来源；本次 549→553 为 71 / 0 / 0。
+[HOST-QUALIFICATION557.json](HOST-QUALIFICATION557.json) 记录 9 组实际完整 JAR 结果：1,113 Java 用例、6,520 检查及 581 Python 用例；44 个 Java owner 用例没有独立 check 计数。Action 38 因原输入缺失未复跑，不计通过。继承类域、历史资格和 HOST authored 的 SDK/OS/Binder 载体另列，不当作手机执行。
 
-正式签名包 SHA-256：
-a01d7a600be65eefbbbdf97db7fc5c7d9e5ccd8573350d6a51abf19dd21590a1。
-签名保留全部未签名 payload，仅添加实际三个签名成员；原证书一致。签名成功不代表手机安装或业务完成。
+正式包：80,199,584 字节，SHA-256 56484a31f38e3a8387ae1bd2ad23602c73d70eb145d21c143b602f1a3926089b。标准签名一次，证书和产品 payload 保持，无 INTERNET 权限。安装原回执：42,082,834 字节 / ae265572a9b583c6b590588fc87029776dac413b3bccd18adbbd1b110ea520b2；这里只公开散列引用。
 
-## 手机能力与证据范围
+## 使用范围
 
-模型推理与经授权的动作在手机端执行，HOST 工具用于构建、证据核验及受控验收。运行需要已经授予的本机 root、可访问性权限、目标工作资料及固定模型资产；这份源码发布不替代这些前提。AX 文本和专用的受限像素工具不能保证任意自绘、被遮挡或安全窗口均可操作。
+手机执行本地推理和获准动作。普通界面可选择工作资料应用并开始任务；HOST 的构建与验收脚手架不等于日常任务必须依赖几十代旧实验文件。直接后台路径需要手机 root 后台权限、无障碍、已建立且解锁的工作资料以及完整本地模型资产。
 
-549 的 Qwen、Gemma、LFM 已有实际 Notally 保存后重开核对；Mini4.7 由原手机业务记录加终态只读补证完成独立 HOST 验证，原控制器拒绝记录仍保留。Mini5 与 Moto 笔记的未完成情况也完整列出。它们均不等于“所有 App 已验收”，也不等于 553 业务已经通过。
+当前 Qwen 使用文本/AX，没有准入视觉 projector。Sico-GUI 与 GUI-Owl 4B/2B profile 和协议已有接入，但无本机业务验收。AX 不能保证任意 Canvas、遮挡或安全窗口可操作。
 
-保留的 [MOBILE-MODEL-RESEARCH.md](MOBILE-MODEL-RESEARCH.md) 为公开 551 的研究原件。它与既有模型能力、当前安装资产、实测成绩分别记录；本次没有下载或发布模型权重。
+554 Qwen 笔记已实际完成保存、离开、重开核对；554 Mini5 未完成，556 航班被登录要求阻挡。Contacts 普通 General 模型路由仍不支持双 UID 转发，无模型首页读取不计模型成功。全部 App、拔线续跑、重启恢复均未证明。选型依据见 [MOBILE-MODEL-RESEARCH.md](MOBILE-MODEL-RESEARCH.md)，当前 Qwen 是本机有成功证据的基线，不是全球最佳结论。
 
-## 发布与隐私
+## 隐私与历史
 
-此目录只包含源代码、显式输入清单及可公开的报告；不包含模型、APK/DEX/JAR/原生二进制、设备身份、任务 ID、私有手机记录或凭据。原证据通过字节数与 SHA-256 引用。Git 中包含本文件的提交标识公开发布；导出器不推送 Git，不授予安装或动作权限。最新阶段以 [STATUS.json](STATUS.json) 为准。
+发布代码、显式输入清单、去标识汇总和原件散列。不上传模型、APK/DEX/JAR/原生二进制、账号、联系人或短信 AX 原文、截图、私有归档和凭据。[HOST-QUALIFICATION553.json](HOST-QUALIFICATION553.json)、[PHONE-ACCEPTANCE549.md](PHONE-ACCEPTANCE549.md) 及已有测试保持历史版本含义。

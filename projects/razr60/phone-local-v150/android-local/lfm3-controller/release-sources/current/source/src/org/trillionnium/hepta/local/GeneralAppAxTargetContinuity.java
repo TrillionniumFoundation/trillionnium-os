@@ -66,37 +66,6 @@ final class GeneralAppAxTargetContinuity {
         return live.id;
     }
 
-
-    /** Closed typed HOME domain. Inventory validation and the ordinary subtree
-     * comparator remain unchanged. Only two independently checked readonly hint
-     * positions may change identity; their old handles cannot move elsewhere. */
-    static String currentProductHomeTarget(Collection<Entry> before,Collection<Entry> current,
-            String originalId,ProductHomeControlContinuity.Frame source,
-            ProductHomeControlContinuity.Frame prepared)throws Exception{
-        Inventory old=Inventory.checked(before),now=Inventory.checked(current);
-        require(source!=null&&prepared!=null&&source.sameControl(prepared),"PRODUCT_HOME_CONTROL_CHANGED");
-        require(old.ids.size()==source.count&&now.ids.size()==prepared.count,"PRODUCT_HOME_COMPLETE_INVENTORIES");
-        for(Entry e:old.ids.values())require(source.entryMatches(e),"PRODUCT_HOME_SOURCE_ROWS");
-        for(Entry e:now.ids.values())require(prepared.entryMatches(e),"PRODUCT_HOME_CURRENT_ROWS");
-        Entry selected=old.ids.get(originalId),live=now.ids.get(prepared.targetId);
-        require(selected!=null&&live!=null&&source.targetId.equals(originalId)
-                &&source.targetPath.equals(selected.path)&&source.targetPath.equals(live.path)
-                &&selected.identity.equals(live.identity),"PRODUCT_HOME_TARGET_IDENTITY");
-        for(String path:source.fixedPaths()){
-            Entry a=old.paths.get(path),b=now.paths.get(path);
-            require(a!=null&&b!=null&&a.identity.equals(b.identity),"PRODUCT_HOME_CONTROL_IDENTITY");
-            require(a.state.equals(b.state),"PRODUCT_HOME_CONTROL_STATE");
-        }
-        for(String path:source.hintPaths()){
-            Entry a=old.paths.get(path),b=now.paths.get(path);
-            require(a!=null&&b!=null,"PRODUCT_HOME_HINT_PATH");
-            if(!a.identity.equals(b.identity))
-                require(!old.identities.containsKey(b.identity)&&!now.identities.containsKey(a.identity),
-                        "PRODUCT_HOME_HINT_IDENTITY_REUSED");
-        }
-        return live.id;
-    }
-
     private static boolean within(Entry root,Entry entry){
         return entry.path.equals(root.path)||entry.path.startsWith(root.path+"/");
     }
