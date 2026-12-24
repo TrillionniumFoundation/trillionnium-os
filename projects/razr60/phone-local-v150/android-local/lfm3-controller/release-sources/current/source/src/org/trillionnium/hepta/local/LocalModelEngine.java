@@ -932,6 +932,15 @@ public final class LocalModelEngine implements AutoCloseable {
         RunHandle handle=new RunHandle(permit.lease.task);claimProcess(handle,active);return new ExternalRunLease(handle);
     }
 
+    /** This new no-child slot never proves exit of the historical model worker. */
+    ExternalRunLease reserveContactsModelReadRecovery(ContactsModelReadSession.RecoveryPermit permit)throws Exception{
+        if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()||permit==null
+                ||!(context instanceof LocalProbeApplication))throw new IllegalStateException("invalid Contacts model-read recovery admission");
+        ((LocalProbeApplication)context).requireContactsModelReadIdle(true);permit.requireCurrent(context);
+        if(closed.get())throw new IllegalStateException("model capacity reservation is closed");
+        RunHandle handle=new RunHandle(permit.lease.task);claimProcess(handle,active);return new ExternalRunLease(handle);
+    }
+
 
     /** Independent new task recovery permit; no legacy barrier is bypassed. */
     ExternalRunLease reserveExplicitAgentRecovery(ExplicitAgentSession.RecoveryPermit permit)throws Exception{

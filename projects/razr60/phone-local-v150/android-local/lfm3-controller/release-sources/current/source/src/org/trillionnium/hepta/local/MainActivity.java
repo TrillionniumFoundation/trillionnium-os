@@ -19,7 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 /** Visible owner task UI, application-owned session, and explicit local model diagnostics. */
-public class MainActivity extends Activity implements LocalTaskSession.Listener,BackgroundPermissionSession.Listener,LocalModelSettings.Listener,LocalModelImport.Listener,ExplicitAgentSession.Listener,ExplicitReadOnlySession.Listener,GeneralAppSession.Listener {
+public class MainActivity extends Activity implements LocalTaskSession.Listener,BackgroundPermissionSession.Listener,LocalModelSettings.Listener,LocalModelImport.Listener,ExplicitAgentSession.Listener,ExplicitReadOnlySession.Listener,GeneralAppSession.Listener,ContactsModelReadSession.Listener {
     private boolean controlUiReady;
     private boolean recoveryOnlyMode;
     private GeneralAppRecoveryUi recoveryOnlyUi;
@@ -104,6 +104,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private Button pickBackgroundApps,pickProfileTarget,cleanupBackground;
     private boolean profileCatalogueLoading;
     private ExplicitReadOnlySession explicitReadOnly;
+    private ContactsModelReadSession contactsModelRead;
+    private Button runContactsModelRead,recoverContactsModelRead;
+    private TextView contactsModelReadState;
     private ExplicitAgentSession explicitAgent;
     private GeneralAppSession generalApp;
     private GeneralAppNoteResultUi noteResults;
@@ -188,6 +191,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         qwen4Diagnostic=app.qwen4Diagnostic();
         guiOwlModelOnly=app.guiOwlModelOnly();
         explicitReadOnly=app.explicitReadOnlySession();explicitAgent=app.explicitAgentSession();generalApp=app.generalAppSession();
+        contactsModelRead=app.contactsModelReadSession();
         try{generalSelection=GeneralAppPreferences.load(this);}catch(Exception invalid){generalFeedback="请重新选择通用任务的工作资料应用。";}
         try{explicitSelection=ExplicitProfilePreferences.load(this);}catch(Exception invalid){explicitChoiceFeedback="请重新选择工作资料应用。";}
         pendingImportAsset=state==null?null:state.getString("pending_model_import_asset");
@@ -360,6 +364,24 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             catch(Exception error){explicitChoiceFeedback="后台清理未开始："+HeptaAccessibilityService.message(error);}
             refresh();
         });
+        runContactsModelRead=button("用本机模型只读通讯录");page.addView(runContactsModelRead);
+        recoverContactsModelRead=button("清理通讯录模型任务");page.addView(recoverContactsModelRead);
+        contactsModelReadState=text("",12);page.addView(contactsModelReadState);
+        runContactsModelRead.setOnClickListener(v->{
+            if(!contactsModelUiIdle(false,true))return;
+            try{
+                explicitSelection=ExplicitProfilePreferences.load(this);
+                contactsModelRead.start(explicitSelection,taskInput.getText().toString());
+                explicitChoiceFeedback=null;
+            }catch(Exception failed){explicitChoiceFeedback="通讯录模型读取未开始："+HeptaAccessibilityService.message(failed);}
+            refresh();
+        });
+        recoverContactsModelRead.setOnClickListener(v->{
+            if(!contactsModelUiIdle(true,true))return;
+            try{contactsModelRead.recover();explicitChoiceFeedback=null;}
+            catch(Exception failed){explicitChoiceFeedback="通讯录模型清理未开始："+HeptaAccessibilityService.message(failed);}
+            refresh();
+        });
         independentProfileDisplay=checkBox();
         independentProfileDisplay.setText("独立后台显示（无锁屏密码设备的隔离资料应用）");
         page.addView(independentProfileDisplay);
@@ -402,7 +424,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         stopTask.setOnClickListener(v -> {
             if(cancelAutomaticStart())return;
             // Controlled tasks cancel their captured task/handle. A diagnostic cancels one captured engine run.
-            if(generalApp!=null&&(generalApp.running()||generalApp.catalogueCleanupPending()))generalApp.stop();
+            if(contactsModelRead!=null&&contactsModelRead.running())contactsModelRead.stop();
+            else if(generalApp!=null&&(generalApp.running()||generalApp.catalogueCleanupPending()))generalApp.stop();
             else if(explicitAgent!=null&&explicitAgent.running())explicitAgent.stop();
             else if(explicitReadOnly!=null&&explicitReadOnly.running())explicitReadOnly.stop();
             else{boolean controlled=tasks.isRunning();tasks.stop();if(!controlled)engine.cancelActiveFromUser(tasks::modelRecoveryPresentationChanged);}
@@ -1144,9 +1167,9 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         value.generalPending=pending;value.generalRecoveryWait=recoveryWait;value.generalRecoveryAvailable=recoverGeneralApp.isEnabled();
         value.taskRunning=tasks.isRunning();value.automaticPreparing=automaticStartPending();
         value.taskRecovering=tasks.isRecovering();value.taskBlocked=tasks.isBlocked();value.backgroundLease=tasks.hasBackgroundLease();
-        value.readonlyRunning=explicitReadOnly!=null&&explicitReadOnly.running();
-        value.readonlyPending=recoverExplicitApp!=null&&recoverExplicitApp.getVisibility()==View.VISIBLE;
-        value.readonlyRecoveryAvailable=recoverExplicitApp!=null&&recoverExplicitApp.isEnabled();
+        value.readonlyRunning=explicitReadOnly!=null&&explicitReadOnly.running()||contactsModelRead!=null&&contactsModelRead.running();
+        value.readonlyPending=recoverExplicitApp!=null&&recoverExplicitApp.getVisibility()==View.VISIBLE||recoverContactsModelRead!=null&&recoverContactsModelRead.getVisibility()==View.VISIBLE;
+        value.readonlyRecoveryAvailable=recoverExplicitApp!=null&&recoverExplicitApp.isEnabled()||recoverContactsModelRead!=null&&recoverContactsModelRead.isEnabled();
         value.agentRunning=explicitAgent!=null&&explicitAgent.running();
         value.agentPending=recoverExplicitAgent!=null&&recoverExplicitAgent.getVisibility()==View.VISIBLE;
         value.agentRecoveryAvailable=recoverExplicitAgent!=null&&recoverExplicitAgent.isEnabled();
@@ -1162,7 +1185,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private void generalIdleTarget(GeneralAppStartPresentation.Target target){
         switch(target){
             case GENERAL_RECOVERY:generalReadinessTarget=recoverGeneralApp;break;
-            case READONLY_RECOVERY:generalReadinessTarget=recoverExplicitApp;break;
+            case READONLY_RECOVERY:generalReadinessTarget=recoverContactsModelRead!=null&&recoverContactsModelRead.getVisibility()==View.VISIBLE?recoverContactsModelRead:recoverExplicitApp;break;
             case AGENT_RECOVERY:generalReadinessTarget=recoverExplicitAgent;break;
             case BACKGROUND_RECOVERY:generalReadinessTarget=recoveryCard;break;
             case STOP:generalReadinessTarget=stopTask;break;
@@ -1348,6 +1371,14 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
                 &&((LocalProbeApplication)getApplication()).canUseExplicitAgent(recovery);
     }
     @Override public void onExplicitAgentChanged(){if(controlUiCurrent())refresh(false);}
+    private boolean contactsModelUiIdle(boolean recovery,boolean focused){
+        return controlUiCurrent()&&!isFinishing()&&!isDestroyed()&&(!focused||hasWindowFocus())
+                &&!profileCatalogueLoading&&!automaticStartPending()
+                &&((LocalProbeApplication)getApplication()).canUseContactsModelRead(recovery);
+    }
+    @Override public void onContactsModelReadChanged(){
+        if(accessibilityUiStarted&&!isFinishing()&&!isDestroyed()&&controlUiCurrent())refresh(false);
+    }
     @Override public void onExplicitReadOnlyChanged(){
         if(accessibilityUiStarted&&!isFinishing()&&!isDestroyed()&&controlUiCurrent())refresh(false);
     }
@@ -2129,6 +2160,16 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             explicitAppState.setText(label+"\n"+(explicitChoiceFeedback==null?explicitReadOnly.message():explicitChoiceFeedback)
                     +(pending&&!explicitReadOnly.running()?"\n上一次后台空间尚未确认退出；原记录会保留到清理核验通过。":""));
         }
+        if(contactsModelRead!=null){
+            boolean selectedContacts=explicitSelection!=null&&org.trillionnium.hepta.background.ContactsReadOnlyPlan.applies(explicitSelection.target);
+            runContactsModelRead.setEnabled(selectedContacts&&contactsModelUiIdle(false,false));
+            boolean pending=ContactsModelReadSession.hasPending(this);
+            recoverContactsModelRead.setVisibility(pending?View.VISIBLE:View.GONE);
+            recoverContactsModelRead.setEnabled(contactsModelUiIdle(true,false));
+            String example=selectedContacts?"\n只读指令示例：在"+explicitSelection.choice.label+GeneralAppPageReadResult.SUFFIX:"\n请先选择其他工作资料应用中的通讯录。";
+            contactsModelReadState.setText(contactsModelRead.message()+example
+                    +(explicitChoiceFeedback==null?"":"\n"+explicitChoiceFeedback));
+        }
         viewXiaomiHome.setEnabled(!recoveryOnlyMode&&generalUiIdle(false,false));
         importLocalModel.setEnabled(pendingImportAsset==null&&!profileCatalogueLoading&&modelApp.canImportLocalModel());
         importStagedModel.setEnabled(pendingImportAsset==null&&!profileCatalogueLoading&&modelApp.canImportLocalModel());
@@ -2140,7 +2181,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         localModelSettingsState.setText(settingsPresentation+"\n设置只使用本机文件；不自动回退 CPU。内存门槛不是实测峰值。"
                 +(automaticStartDiagnostics==null?"":"\n自动任务准备："+automaticStartDiagnostics));
         taskState.setText(TaskDisplayText.forStatus(automaticState==null?tasks.state():automaticState));taskLog.setText(tasks.log());
-        boolean busy=GuiOwlModelOnlySession.blocksWork(this)||tasks.isRunning()||engine.isBusy()||profileCatalogueLoading||automaticStartPending()
+        boolean busy=ContactsModelReadSession.blocksWork(this)||GuiOwlModelOnlySession.blocksWork(this)||tasks.isRunning()||engine.isBusy()||profileCatalogueLoading||automaticStartPending()
                 ||explicitReadOnly!=null&&explicitReadOnly.running()||explicitAgent!=null&&explicitAgent.running()||generalApp!=null&&(generalApp.running()||generalApp.catalogueCleanupPending());
         backgroundPermissionState.setText("独立 root 权限核验记录\n"+backgroundPermission.state());
         boolean recoveryAvailable=tasks.canAcknowledgeInterruption();
@@ -2369,6 +2410,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         if(!controlUiCurrent())return;if(tasks!=null)tasks.bind(this);if(backgroundPermission!=null)backgroundPermission.bind(this);if(modelSettings!=null)modelSettings.bind(this);if(modelImport!=null)modelImport.bind(this);
         if(explicitAgent!=null)explicitAgent.addListener(this);
         if(explicitReadOnly!=null)explicitReadOnly.addListener(this);
+        if(contactsModelRead!=null)contactsModelRead.addListener(this);
         if(generalApp!=null)generalApp.addListener(this);
         accessibilityUiStarted=true;HeptaAccessibilityService.addConnectionListener(accessibilityConnectionChanged);
         if(profilePermissionService!=null)profilePermissionService.permissionUi().bind(profilePermissionChanged);
@@ -2400,6 +2442,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         generalChoiceEpoch++;
         if(generalApp!=null)generalApp.removeListener(this);
         if(explicitReadOnly!=null)explicitReadOnly.removeListener(this);
+        if(contactsModelRead!=null)contactsModelRead.removeListener(this);
         if(generalConfirmationDialog!=null){generalConfirmationDialog.dismiss();generalConfirmationDialog=null;shownGeneralConfirmation=null;}
         if(explicitAgent!=null)explicitAgent.removeListener(this);accessibilityUiStarted=false;HeptaAccessibilityService.removeConnectionListener(accessibilityConnectionChanged);
         if(profilePermissionService!=null){

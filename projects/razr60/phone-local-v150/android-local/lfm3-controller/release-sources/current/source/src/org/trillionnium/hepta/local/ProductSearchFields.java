@@ -12,14 +12,19 @@ final class ProductSearchFields {
     final CtripFlightFields.Node open,field,normal;
     final String query,openLabel;
     private final String homeProjection;
+    final boolean existingResults;
     private ProductSearchFields(ProductSearchWorkflow.Phase phase,CtripFlightFields.Node open,
             CtripFlightFields.Node field,CtripFlightFields.Node normal,String query){
         this(phase,open,field,normal,query,"","");
     }
     private ProductSearchFields(ProductSearchWorkflow.Phase phase,CtripFlightFields.Node open,
             CtripFlightFields.Node field,CtripFlightFields.Node normal,String query,String openLabel,String projection){
+        this(phase,open,field,normal,query,openLabel,projection,false);
+    }
+    private ProductSearchFields(ProductSearchWorkflow.Phase phase,CtripFlightFields.Node open,
+            CtripFlightFields.Node field,CtripFlightFields.Node normal,String query,String openLabel,String projection,boolean existingResults){
         this.phase=phase;this.open=open;this.field=field;this.normal=normal;this.query=query;
-        this.openLabel=openLabel;this.homeProjection=projection;
+        this.openLabel=openLabel;this.homeProjection=projection;this.existingResults=existingResults;
     }
 
     /** One actually recorded pinned homepage shell. Waiting grants no action,
@@ -201,9 +206,24 @@ final class ProductSearchFields {
         return new ProductSearchFields(ProductSearchWorkflow.Phase.HOME,entry,null,null,"",
                 ObservedTargetLabels.project(hint.description),projection.toString());
     }
+    /** Independent existing-results header domain; not a HOME frame.
+     * The evidence explicitly names an existing results page, never a homepage
+     * or this task's submitted query. Final live graph/target checks are shared. */
+    static ProductSearchFields existingResultsEntry(JSONArray rows,int window){
+        try{
+            Map<String,Object> facts=GeneralAppProductDetail.existingResults(rows,window);
+            if(facts==null)return null;
+            CtripFlightFields.Tree tree=new CtripFlightFields.Tree(rows,window);
+            CtripFlightFields.Node entry=tree.path("0/0/0/0/0"),term=tree.path("0/0/0/0/0/0");
+            JSONArray projection=new JSONArray();
+            for(String path:new TreeSet<String>(tree.byPath.keySet()))projection.put(project(rows,tree.path(path)));
+            return new ProductSearchFields(ProductSearchWorkflow.Phase.RESULTS_ENTRY,entry,null,null,"",
+                    ObservedTargetLabels.project(term.text),projection.toString(),true);
+        }catch(Exception unsupported){return null;}
+    }
     /** Data-only exact role; the caller must retain the original live tool grant. */
     boolean homeClick(String nodeId,String action){
-        return phase==ProductSearchWorkflow.Phase.HOME&&open!=null&&open.id.equals(nodeId)&&"click".equals(action);
+        return (phase==ProductSearchWorkflow.Phase.HOME||phase==ProductSearchWorkflow.Phase.RESULTS_ENTRY)&&open!=null&&open.id.equals(nodeId)&&"click".equals(action);
     }
     GeneralAppActionPolicy.Verdict homePolicy(String nodeId,String action,GeneralAppActionPolicy.Verdict ordinary){
         return homeClick(nodeId,action)&&ordinary==GeneralAppActionPolicy.Verdict.CONFIRM
@@ -218,12 +238,17 @@ final class ProductSearchFields {
         return observed;
     }
     boolean sameHome(ProductSearchFields other){
-        return phase==ProductSearchWorkflow.Phase.HOME&&other!=null&&other.phase==phase
-                &&openLabel.equals(other.openLabel)&&homeProjection.equals(other.homeProjection);
+        return (phase==ProductSearchWorkflow.Phase.HOME||phase==ProductSearchWorkflow.Phase.RESULTS_ENTRY)&&other!=null&&other.phase==phase
+                &&existingResults==other.existingResults&&openLabel.equals(other.openLabel)&&homeProjection.equals(other.homeProjection);
     }
 
     JSONObject homeEvidence()throws Exception{
-        need(phase==ProductSearchWorkflow.Phase.HOME&&open!=null,"HOME_EVIDENCE");
+        need((phase==ProductSearchWorkflow.Phase.HOME||phase==ProductSearchWorkflow.Phase.RESULTS_ENTRY)&&open!=null,"HOME_EVIDENCE");
+        if(existingResults)return new JSONObject().put("schema","hepta.product-existing-results-entry.v1")
+                .put("semantic_role","open_search").put("node_id",open.id).put("node_path",open.path)
+                .put("original_observed_label",openLabel).put("source","complete_existing_results_search_header")
+                .put("projection",new JSONArray(homeProjection)).put("original_live_product_grant_required",true)
+                .put("grants_action_authority",false).put("existing_query_is_owner_query",false).put("next_live_editor_required",true);
         return new JSONObject().put("schema","hepta.product-home-entry.v1").put("semantic_role","open_search")
                 .put("node_id",open.id).put("node_path",open.path).put("original_observed_label",openLabel)
                 .put("source","complete_pinned_home_search_group").put("projection",new JSONArray(homeProjection))

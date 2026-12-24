@@ -1,19 +1,46 @@
 {
-  "schema": "hepta.public557.rebuild-summary.v1",
-  "version_code": 557,
-  "original_receipt": {
-    "bytes": 7908,
-    "sha256": "9a5524dacae087cc5afdcd1446324d44199bd2f10316e429e67dee84f70b3d34"
+  "added_native_member_count": 11,
+  "application_dex_equal": true,
+  "compiled_app": {
+    "bytes": 7164390,
+    "sha256": "5ce91281b059fe2de050c2f31dc668ce86c399970ca525d12d79213d1b51267b"
   },
+  "dependency_dex_equal": true,
+  "installed": false,
+  "model_executions": 0,
+  "native_asset_member_count": 4,
+  "native_lib_member_count": 67,
+  "native_member_count": 71,
+  "owner_apk_reproduced": false,
   "passed": true,
-  "actual_build_commands": [
+  "phone_operations": 0,
+  "private_qualification_assets_included": false,
+  "production_classes_equal": true,
+  "public_identity_sha256": "5fe65988e2a0f4537d1f103bd87014df0b33cdf67bef3f6f3218a3cdef956877",
+  "replaced_native_member_count": 2,
+  "retained_native_member_count": 58,
+  "schema": "hepta.public561.build.v1",
+  "signed": false,
+  "source_scope": {
+    "apk_built": false,
+    "installed": false,
+    "java_source_count": 541,
+    "model_executions": 0,
+    "phone_operations": 0,
+    "schema": "hepta.public-source-verification.v1",
+    "signed": false,
+    "source_count": 734,
+    "source_verified": true,
+    "version_code": 561
+  },
+  "steps": [
     {
       "exit_code": 0,
       "name": "javac",
-      "seconds": 11.131437408737838,
+      "seconds": 8.631035216152668,
       "stderr": {
         "bytes": 344,
-        "sha256": "374b665d521454b76390fe1a3872c05b95b29b2e9d820342c7d7ac109a2ea543"
+        "sha256": "a7cfca46260968cac5ef5f2052b1599ad947567c60fe71502110e5e5d270ffb9"
       },
       "stdout": {
         "bytes": 0,
@@ -23,7 +50,7 @@
     {
       "exit_code": 0,
       "name": "d8",
-      "seconds": 15.336718611419201,
+      "seconds": 15.534335273317993,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -36,7 +63,7 @@
     {
       "exit_code": 0,
       "name": "aapt-compile",
-      "seconds": 0.05291764345020056,
+      "seconds": 0.01922281365841627,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -49,7 +76,7 @@
     {
       "exit_code": 0,
       "name": "aapt-link",
-      "seconds": 0.43856362998485565,
+      "seconds": 0.1126851961016655,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -62,7 +89,7 @@
     {
       "exit_code": 0,
       "name": "zipalign",
-      "seconds": 0.08852726873010397,
+      "seconds": 0.03387562744319439,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -75,7 +102,7 @@
     {
       "exit_code": 0,
       "name": "alignment",
-      "seconds": 0.002878516912460327,
+      "seconds": 0.002054419368505478,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -88,20 +115,20 @@
     {
       "exit_code": 0,
       "name": "badging",
-      "seconds": 0.012085138820111752,
+      "seconds": 0.003818678669631481,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
-        "bytes": 1673,
-        "sha256": "18b4b92d12375964d7aa850b5e9b3e7e17a32775401d0c6ed85034d276eb141c"
+        "bytes": 1858,
+        "sha256": "fd11d08e963169af4a81e31932b2f14ba8a6a900d59f69bf45124266a8e6a125"
       }
     },
     {
       "exit_code": 0,
       "name": "permissions",
-      "seconds": 0.0033484725281596184,
+      "seconds": 0.0033561140298843384,
       "stderr": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -112,66 +139,25 @@
       }
     }
   ],
-  "compiled_app": {
-    "bytes": 7035085,
-    "sha256": "0b8d21bf72dfca725468f67affe993ac5002643d4c387dbdc0c73439c554eb57"
+  "unsigned_apk": {
+    "bytes": 79991903,
+    "sha256": "df19759aa2498caa1ee2c5f7ea5f91f0838f41f75994e55fe369b030450dbfe1"
   },
-  "owner_compiled_app": {
-    "bytes": 7035085,
-    "sha256": "0b8d21bf72dfca725468f67affe993ac5002643d4c387dbdc0c73439c554eb57"
+  "original_receipt": {
+    "bytes": 4123,
+    "sha256": "de45f38be2a05f2a0817d8c3186f4bcf81e834e7127b6a58b02fd71012d1a40c"
   },
-  "public_unsigned_apk": {
-    "bytes": 79939704,
-    "sha256": "1f1945ed7c58e484ac6a29e16cf331728440b25c3ea68beb346a24172543b0d7"
-  },
-  "public_source_manifest": {
-    "bytes": 133054,
-    "sha256": "ef61d51fda20beba98edbf5ecabd32c9d4f30d64d2c64d8bccadeac764a11d1c"
-  },
-  "public_source_files": 725,
-  "java_sources": 532,
-  "application_classes": 2388,
-  "whole_application_jar_equal": true,
-  "production_classes_equal": true,
-  "primary_dex_equal": true,
-  "dependency_dex_equal": true,
-  "resources_equal": true,
-  "owner_apk_reproduced": false,
-  "private_qualification_assets_included": false,
-  "public_unsigned_artifact_signed": false,
-  "native_members": 71,
-  "native_lib_members": 67,
-  "native_asset_members": 4,
-  "runtime_members": 92,
-  "current_native_delta_from556": {
-    "added": 0,
+  "current_native_delta_from558": {
+    "retained": 71,
     "replaced": 0,
-    "retained": 71
+    "added": 0
   },
-  "historical_native_origin": {
-    "added": 11,
+  "historical_native_origin_only": {
+    "retained": 58,
     "replaced": 2,
-    "retained": 58
+    "added": 11
   },
-  "original_javac_warnings_retained": {
-    "bytes": 344,
-    "sha256": "374b665d521454b76390fe1a3872c05b95b29b2e9d820342c7d7ac109a2ea543"
-  },
-  "native_cross_compile_repeated": false,
-  "phone_operations": 0,
-  "model_executions": 0,
-  "source_delta_from_local556": {
-    "added": 2,
-    "changed": 9,
-    "removed": 0,
-    "unchanged": 714
-  },
-  "public_source_delta_from553": {
-    "added": 4,
-    "changed": 14,
-    "removed_from_current_compile": 1,
-    "unchanged": 707
-  },
-  "source_publication_identity": "Git commit containing this file",
-  "business_acceptance_reference": "PHONE-RESULTS.md"
+  "current_runtime_count": 92,
+  "resources_equal": true,
+  "complete_private_apk_reproduced": false
 }

@@ -16,6 +16,7 @@ final class GeneralAppNativeSearchProposal {
     static final String SYSTEM=GeneralAppSearchProposal.FLIGHT_SYSTEM+"\n本次只输出 search_flights 的七字段 JSON 对象：tool、from、to、departure_date、adults、trip、cabin。不要输出 XML、Markdown、hepta_action 或执行结果。";
     static final String PRODUCT_SYSTEM=GeneralAppSearchProposal.SYSTEM+"\n本次只输出 search_products 的两字段 JSON 对象：tool、query。query 必须与所给约束中绑定的原指令型号字面值完全相同。不要输出 XML、Markdown、hepta_action 或执行结果。";
     static final String PRODUCT_QUERY_SYSTEM=GeneralAppSearchProposal.PRODUCT_QUERY_SYSTEM+"\n本次只输出 search_products 的两字段 JSON 对象：tool、query。query 必须与所给约束中绑定的原指令完整搜索词字面值完全相同。不要输出 XML、Markdown、hepta_action 或执行结果。";
+    static final String PRODUCT_DETAIL_QUERY_SYSTEM=GeneralAppSearchProposal.PRODUCT_DETAIL_QUERY_SYSTEM+"\n本次只输出 search_products 的两字段 JSON 对象：tool、query。query 必须与所给约束中绑定的原指令完整搜索词字面值完全相同。不要输出 XML、Markdown、hepta_action 或执行结果。";
     private GeneralAppNativeSearchProposal() {}
     private static String schemaFor(GeneralAppSearchProposal.Spec spec){
         need(spec!=null,"EXACT_SEARCH_SPEC");
@@ -25,7 +26,7 @@ final class GeneralAppNativeSearchProposal {
     }
     private static String systemFor(String schema,GeneralAppSearchProposal.Spec spec){
         if(SCHEMA.equals(schema))return SYSTEM;
-        if(PRODUCT_SCHEMA.equals(schema))return spec.genericProduct()?PRODUCT_QUERY_SYSTEM:PRODUCT_SYSTEM;
+        if(PRODUCT_SCHEMA.equals(schema))return GeneralAppSearchProposal.PRODUCT_DETAIL_QUERY_SYSTEM.equals(spec.system())?PRODUCT_DETAIL_QUERY_SYSTEM:spec.genericProduct()?PRODUCT_QUERY_SYSTEM:PRODUCT_SYSTEM;
         throw new IllegalStateException("NATIVE_SEARCH_UNKNOWN_SCHEMA");
     }
     static boolean supports(GeneralAppSession.Run run){

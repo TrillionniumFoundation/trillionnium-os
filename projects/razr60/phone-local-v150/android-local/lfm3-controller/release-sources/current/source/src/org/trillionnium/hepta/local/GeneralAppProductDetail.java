@@ -2,383 +2,703 @@ package org.trillionnium.hepta.local;
 
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.trillionnium.hepta.background.GeneralAppContract;
 
-/** Read-only continuation after this task's original typed Product search.
- * No serialized object restores authority. One original model action may open
- * one current search card through General's unchanged claim/final-read path.
- * Subsequent reads can prove only the same-task visible product detail.
- * This class has no Android input, NativeFrame, purchase, retry, lease or clock API. */
+/** Read-only detail facts and live, one-selection progress. No deserializer,
+ * Android dispatcher, replacement target, payment or SKU authority is exposed. */
 final class GeneralAppProductDetail {
-    static final String SCHEMA="hepta.general-product-readonly-detail.v1";
-    static final String PREPARATION="hepta.product-readonly-detail-preparation.v1";
-    static final String INPUT="hepta.product-readonly-detail-input.v1";
-    static final String PACKAGE="com.xiaomi.shop";
+    static final String SCHEMA="hepta.general-product-detail-workflow.v1";
+    static final String FACTS="hepta.xiaomi-selected-product-detail-facts.v1";
+    static final int MAX_READS=12;
+    static final long READ_MS=10000;
+    private static final String VIEW="android.view.ViewGroup",TEXT="android.widget.TextView";
+    private static final String MONEY="(?:0|[1-9][0-9]{0,7})(?:\\.[0-9]{1,2})?";
+    private static final Pattern PRICE=Pattern.compile("("+MONEY+")元(?:划线价("+MONEY+")元)?");
     private GeneralAppProductDetail(){}
-
-    /** Installed only by the original Run. HOST harnesses may supply an
-     * explicitly authored carrier; that does not assert any Android authority. */
+    /** Issued by the original Run; never restored from an evidence record. */
     interface Authority {
         void requireCurrent(Progress original)throws Exception;
         void requireOriginalSearch(Progress original,Object grant,JSONObject terminal)throws Exception;
     }
 
-    static final class Progress {
-        final String task,ownerText,owner;final ProductRequest request;
-        private String pkg,generation,authorization,target,apk;private int display,user,uid;
-        private long serial,version,deadline;private boolean installed;
-        private Thread thread;private Authority authority;
-        private JSONObject search,selection,selectedCard,last;private ActionDecision originalAction;
-        private String selectedModel,selectedGrammar;private int androidTask=-1,sourceWindow=-1;
-        private String taskToken;private long parentTask=-1,searchReturned=-1,opened=-1;
-        private Context pending;private boolean claimed,blocked;private JSONObject accepted;
-        Progress(String task,String text,String ownerSha){
-            need(id(task)&&hash(ownerSha)&&sha(text).equals(ownerSha),"OWNER_IDENTITY");
-            this.task=task;ownerText=text;owner=ownerSha;
-            ProductRequest parsed=ProductRequest.parse(text,PACKAGE);
-            request=parsed!=null&&parsed.detailRequired?parsed:null;
+    static final class Offer {
+        final Map<String,Map<String,Object>> cards;
+        Offer(Map<String,Map<String,Object>> values){cards=Collections.unmodifiableMap(values);}
+        boolean contains(String id){return cards.containsKey(id);}
+        String label(String id,String other){
+            Map<String,Object> c=cards.get(id);
+            return c==null?other:ObservedTargetLabels.project((String)c.get("product_title"));
         }
-        boolean matched(){return request!=null;}
-        boolean controlsOffers(){return matched()&&search!=null;}
+    }
+    private static final Offer EMPTY=new Offer(Collections.<String,Map<String,Object>>emptyMap());
+
+    static final class Progress {
+        final String task,owner,ownerSha;
+        final ProductRequest request;
+        private String generation,authorization,target,workflow,searchModel,packageName,detailModel,modelObservation,modelGrammar;
+        private int display=-1,searchInputs,androidTask=-1;
+        private long deadline,began,readDeadline=-1;
+        private boolean bound,begun,claimed,accepted;
+        private JSONObject selected,receipt,source;
+        private SelectionInput pending;
+        private Authority authority;private Thread originalThread;
+        private JSONObject originalSearch;private ActionDecision originalAction;
+        private int profileUser=-1,fullUid=-1,searchWindow=-1;private long profileSerial=-1,installationVersion=-1,searchReturnedAt=-1,parentTask=-1;
+        private String installationApk,taskToken,lastObservation,lastGraph,lastWindows;
+        private boolean installed,blocked,lastDetailVerified;private long lastObservedFinished=-1;
+        private final JSONArray reads=new JSONArray();
+        Progress(String task,String owner,String ownerSha){
+            need(id(task)&&owner!=null&&sha(owner).equals(ownerSha),"OWNER");
+            this.task=task;this.owner=owner;this.ownerSha=ownerSha;
+            request=ProductRequest.parse(owner,NativeAppGoal.XIAOMI_PACKAGE);
+        }
         void bind(String pkg,String generation,String authorization,String target,int user,long serial,int uid,
                 int display,long version,String apk,long deadline,Authority authority){
-            need(this.generation==null&&uuid(generation)&&hash(authorization)&&hash(target)&&display>1
-                    &&deadline>0&&authority!=null,"BINDING");
-            this.pkg=pkg;this.generation=generation;this.authorization=authorization;this.target=target;
-            this.user=user;this.serial=serial;this.uid=uid;this.display=display;
-            this.version=version;this.apk=apk;this.deadline=deadline;this.authority=authority;
-            thread=Thread.currentThread();
-            installed=PACKAGE.equals(pkg)&&user==10&&serial==10&&uid/100000==10&&uid%100000>=10000&&uid%100000<90000
+            need(!bound&&pkg!=null&&uuid(generation)&&digest(authorization)&&digest(target)&&display>1&&deadline>0
+                    &&authority!=null,"BIND");
+            packageName=pkg;this.generation=generation;this.authorization=authorization;this.target=target;this.display=display;this.deadline=deadline;
+            profileUser=user;profileSerial=serial;fullUid=uid;installationVersion=version;installationApk=apk;
+            installed=NativeAppGoal.XIAOMI_PACKAGE.equals(pkg)&&user==10&&serial==10&&uid/100000==10
+                    &&uid%100000>=10000&&uid%100000<90000
                     &&version==GeneralAppProductResult.VERSION&&GeneralAppProductResult.BASE_APK.equals(apk);
+            this.authority=authority;originalThread=Thread.currentThread();bound=true;
         }
         private void current()throws Exception{
-            need(thread==Thread.currentThread()&&generation!=null&&authority!=null,"ORIGINAL_THREAD");
+            need(bound&&originalThread==Thread.currentThread()&&authority!=null,"ORIGINAL_RUN_THREAD");
             authority.requireCurrent(this);
         }
         void requireAvailable()throws Exception{
-            current();need(matched()&&installed&&!blocked,"EXACT_OWNER_AND_REVIEWED_INSTALLATION");
+            current();need(required()&&installed&&!blocked,"REVIEWED_ORIGINAL_INSTALLATION");
         }
-        /** Called before the original Grant retires, with its exact returned object. */
-        void searchReturned(Object grant,JSONObject result,long now)throws Exception{
-            if(!matched())return;requireAvailable();
-            need(search==null&&selection==null&&!claimed&&opened<0&&now>=0&&now<deadline,"ONE_ORIGINAL_SEARCH");
-            authority.requireOriginalSearch(this,grant,result);
-            JSONObject binding=result.getJSONObject("binding");same(binding);
-            need(ProductSearchWorkflow.SCHEMA.equals(s(result,"schema"))&&id(s(result,"workflow_id"))
-                    &&bool(result,"goal_verified")&&!bool(result,"model_reported_complete")&&result.isNull("failure_code")
-                    &&!bool(result,"automatic_retry")&&!bool(result,"external_model_used")
-                    &&!bool(result,"terminal_record_grants_authority")&&n(result,"physical_input_count")==0
-                    &&n(result,"model_decisions")==1&&n(binding,"original_work_deadline")==deadline
-                    &&n(binding,"target_uid")==uid&&n(binding,"target_user")==user&&pkg.equals(s(binding,"target_package")),
-                    "ORIGINAL_SUCCESSFUL_TYPED_SEARCH");
-            long searchInputs=n(result,"search_child_inputs"),extra=bool(result,"initial_scoped_back_selected")?1:0;
-            // The original workflow has already validated its single no-input
-            // home discard. Preserve that recorded dispatch call separately.
-            long discarded=result.has("preclaim_home_discard")?1:0;
-            need(discarded==0||result.get("preclaim_home_discard") instanceof JSONObject
-                    &&n(result,"preclaim_home_reobservations")==1,"ORIGINAL_HOME_PRECLAIM_RECORD");
-            need((searchInputs==2||searchInputs==3)&&n(result,"accepted_child_inputs")==searchInputs+extra
-                    &&n(result,"child_dispatch_calls")==searchInputs+extra+discarded,"ORIGINAL_SEARCH_INPUT_COUNTS");
-            JSONObject finalRead=result.getJSONObject("final_observation");
-            need("RESULTS".equals(s(finalRead,"phase"))&&bool(finalRead,"independently_verified")
-                    &&bool(finalRead,"this_task_submitted_query_verified")
-                    &&sha("").equals(s(finalRead,"query_sha256"))
-                    &&n(finalRead,"started_elapsed_ms")>=n(result,"began_elapsed_ms")
-                    &&n(finalRead,"completed_elapsed_ms")>=n(finalRead,"started_elapsed_ms")
-                    &&n(finalRead,"completed_elapsed_ms")<=now,"ORIGINAL_SEARCH_FINAL_READ");
-            androidTask=(int)n(finalRead,"task_id_android");sourceWindow=(int)n(finalRead,"window_id");
-            need(androidTask>0&&sourceWindow>=0,"ORIGINAL_SEARCH_TASK");
-            search=new JSONObject().put("schema","hepta.product-readonly-detail-search-return.v1")
-                    .put("workflow_id",s(result,"workflow_id")).put("workflow_sha256",sha(result.toString()))
-                    .put("parent_model_run_id",s(binding,"parent_model_run_id"))
-                    .put("model_receipt_sha256",s(binding,"model_receipt_sha256"))
-                    .put("search_child_inputs",searchInputs).put("accepted_child_inputs",searchInputs+extra)
-                    .put("initial_scoped_back_selected",extra==1).put("unclaimed_home_dispatch_calls",discarded)
-                    .put("final_observation",copy(finalRead))
-                    .put("returned_elapsed_ms",now).put("grants_action_authority",false);
-            searchReturned=now;
+        /** Capture the original returned object while its original Grant is live. */
+        void searchReturned(Object grant,JSONObject work,long now)throws Exception{
+            if(!required())return;requireAvailable();
+            need(originalSearch==null&&!begun&&!claimed&&!accepted&&now>=0&&now<deadline,"ONE_ORIGINAL_SEARCH_RETURN");
+            authority.requireOriginalSearch(this,grant,work);
+            JSONObject f=work.getJSONObject("final_observation");
+            need("RESULTS".equals(f.get("phase"))&&Boolean.TRUE.equals(f.get("independently_verified"))
+                    &&Boolean.TRUE.equals(f.get("this_task_submitted_query_verified"))
+                    &&exactLong(f,"completed_elapsed_ms")<=now,"ORIGINAL_SEARCH_RETURN_FINAL");
+            long window=exactLong(f,"window_id");
+            need(window>=0&&window<=Integer.MAX_VALUE,"ORIGINAL_SEARCH_RETURN_WINDOW");searchWindow=(int)window;
+            originalSearch=work;searchReturnedAt=now;
         }
-        JSONObject page(JSONArray rows,int window)throws Exception{
-            if(!controlsOffers())return null;current();
-            if(blocked||claimed||opened>=0)return unavailable("detail_navigation_already_consumed");
-            try{return XiaomiProductDetailFacts.searchCards(rows,window,request.query);}
-            catch(IllegalArgumentException missing){return unavailable(missing.getMessage());}
+        boolean required(){return request!=null&&request.detailRequired&&(!bound||NativeAppGoal.XIAOMI_PACKAGE.equals(packageName));}
+        boolean active(){return required()&&begun;}
+        boolean hasAccepted(){return accepted;}
+        long readDeadline(){need(accepted,"ACCEPTED_REQUIRED");return readDeadline;}
+        void begin(JSONObject work,int actions,int models,long now)throws Exception{
+            requireAvailable();need(work==originalSearch&&originalSearch!=null&&now>=searchReturnedAt,"ORIGINAL_RETURN_OBJECT");
+            need(required()&&bound&&!begun&&!claimed&&!accepted&&now>=0&&now<deadline,"BEGIN_ONCE");
+            JSONObject b=work.getJSONObject("binding");
+            need("hepta.product-search-workflow.v1".equals(work.getString("schema"))
+                    &&Boolean.TRUE.equals(work.get("goal_verified"))&&work.isNull("failure_code")
+                    &&Boolean.FALSE.equals(work.get("detail_or_stock_or_checkout_claimed"))
+                    &&models==1&&actions==work.getInt("accepted_child_inputs")&&actions>=2&&actions<=4,
+                    "ORIGINAL_COMPLETED_SEARCH_COMPONENT");
+            for(String[] p:new String[][]{{"task_id",task},{"owner_sha256",ownerSha},{"generation",generation},
+                    {"authorization_sha256",authorization},{"target_sha256",target}})
+                need(p[1].equals(b.get(p[0])),"SEARCH_BINDING_"+p[0]);
+            need(b.getInt("display_id")==display&&b.getLong("original_work_deadline")==deadline
+                    &&b.getInt("parent_action_budget")>actions,"UNCHANGED_PARENT_BUDGET");
+            workflow=work.getString("workflow_id");searchModel=b.getString("parent_model_run_id");
+            need(id(workflow)&&id(searchModel),"SEARCH_IDS");
+            JSONObject last=work.getJSONObject("final_observation");
+            need(Boolean.TRUE.equals(last.get("independently_verified"))
+                    &&Boolean.TRUE.equals(last.get("this_task_submitted_query_verified"))
+                    &&last.getLong("completed_elapsed_ms")<=now,"SEARCH_CURRENT_FINAL");
+            androidTask=last.getInt("task_id_android");searchInputs=actions;began=now;begun=true;
         }
-        private static JSONObject unavailable(String reason)throws Exception{
-            return new JSONObject().put("schema","hepta.xiaomi-readonly-detail-card-offer.v1")
-                    .put("cards",new JSONArray()).put("reason",reason).put("model_selection_required",true)
-                    .put("default_card_selected",false).put("grants_action_authority",false);
+        Offer offer(JSONArray rows,int window,Map<String,Object> proof)throws Exception{
+            if(!active()||accepted)return EMPTY;
+            requireAvailable();
+            need(scope(proof)&&Boolean.TRUE.equals(proof.get("search_component_verified"))
+                    &&Boolean.FALSE.equals(proof.get("verified"))
+                    &&Boolean.TRUE.equals(proof.get("this_task_submitted_query_verified")),"OFFER_CURRENT_QUERY");
+            if(number(proof,"started_elapsed_ms")<began)return EMPTY;
+            Object value=proof.get("result_fields");
+            need(value instanceof Map,"OFFER_FACTS");Map<?,?> facts=(Map<?,?>)value;
+            need(XiaomiProductSearchResults.SCHEMA.equals(facts.get("schema"))
+                    &&request.query.equals(facts.get("query_literal")),"OFFER_QUERY");
+            if(!"search_cards".equals(facts.get("page_kind")))return EMPTY;
+            GeneralAppShoppingPreview.Tree tree=new GeneralAppShoppingPreview.Tree(rows,window);
+            CtripFlightFields.Node root=tree.path("0");
+            Map<String,Object> again=XiaomiProductSearchResults.inspect(tree.neutralRows(),request.packageName,window,
+                    new int[]{root.left,root.top,root.right,root.bottom},request.query);
+            need(again!=null&&same(facts,again),"OFFER_INDEPENDENT_COMPLETE_CARDS");
+            Map<String,Map<String,Object>> offered=new LinkedHashMap<>();
+            Set<String> literalTitles=new HashSet<>();
+            for(Object item:(List<?>)facts.get("cards")){
+                need(item instanceof Map,"OFFER_CARD");Map<String,Object> c=cast(item);
+                String path=(String)c.get("card_path"),title=(String)c.get("product_title");
+                CtripFlightFields.Node n=tree.path(path);
+                need(n!=null&&n.click()&&VIEW.equals(n.clazz)&&title!=null&&!title.isEmpty(),"REAL_CARD");
+                if(!readOnlyCard(tree,n)||!literalText(title)||!title.contains(request.query))continue;
+                need(literalTitles.add(title),"UNIQUE_LITERAL_QUERY_TITLE");
+                if(claimed&&(!path.equals(selected.getString("card_path"))||!title.equals(selected.getString("product_title"))))continue;
+                offered.put(n.id,Collections.unmodifiableMap(new LinkedHashMap<>(c)));
+            }
+            need(offered.size()<=12,"CARD_BOUND");return new Offer(offered);
         }
-        boolean offered(JSONObject page,String node){
-            if(page==null||node==null)return false;
-            JSONArray cards=page.optJSONArray("cards");if(cards==null)return false;
-            for(int i=0;i<cards.length();i++)if(node.equals(cards.optJSONObject(i).optString("node_id")))return true;
-            return false;
+        void modelObserved(String model,String observation,String grammar)throws Exception{
+            requireAvailable();
+            need(active()&&detailModel==null&&!claimed&&id(model)&&!model.equals(searchModel)&&id(observation)&&digest(grammar),"ONE_DETAIL_MODEL");
+            detailModel=model;modelObservation=observation;modelGrammar=grammar;
         }
-        GeneralAppActionPolicy.Verdict policy(JSONObject page,String action,String node,GeneralAppActionPolicy.Verdict ordinary){
-            if(!controlsOffers())return ordinary;
-            try{current();}catch(RuntimeException failure){throw failure;}
-            catch(Exception failure){throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_CURRENT_POLICY_REQUIRED",failure);}
-            if(!installed||blocked||claimed||opened>=0||ordinary==GeneralAppActionPolicy.Verdict.DENY
-                    ||!"click".equals(action)||!offered(page,node))return GeneralAppActionPolicy.Verdict.DENY;
-            // A proved current search-card navigation is the entire new allowance.
-            // Cart/checkout controls are never in this typed page's offered set.
-            return GeneralAppActionPolicy.Verdict.ALLOW;
-        }
-        void requireAction(ActionDecision action)throws Exception{
-            if(!controlsOffers())return;current();
-            need(action!=null&&!blocked&&!claimed&&opened<0&&selection!=null&&originalAction==action
-                    &&"click".equals(action.action)&&!action.visualPoint()&&action.toolChildOrigin==null,
-                    "ONE_ORIGINAL_MODEL_CARD_ACTION");
-        }
-        void modelSelected(JSONObject source,ActionDecision action,String model,String grammar,long now)throws Exception{
-            requireAvailable();need(search!=null&&selection==null&&!claimed&&!blocked&&opened<0
-                    &&id(model)&&hash(grammar)&&action!=null,"ONE_ACTUAL_MODEL_SELECTION");
-            observation(source,now,false);
-            need("click".equals(action.action)&&!action.visualPoint()&&action.toolChildOrigin==null
-                    &&s(source,"observation_id").equals(action.observationId)&&pkg.equals(action.packageName),
-                    "MODEL_CURRENT_CARD_CLICK_ONLY");
-            JSONObject offer=XiaomiProductDetailFacts.searchCards(source.getJSONArray("nodes"),(int)n(source,"window_id"),request.query);
-            JSONObject card=XiaomiProductDetailFacts.card(offer,action.nodeId);
-            need(contains(source.getJSONArray("click_nodes"),action.nodeId)
-                    &&"ordinary_local_navigation".equals(s(source.getJSONObject("action_policy"),action.nodeId)),
-                    "MODEL_SELECTED_ORIGINAL_OFFERED_CARD");
-            selectedCard=copy(card);originalAction=action;selectedModel=model;selectedGrammar=grammar;
-            selection=new JSONObject().put("schema","hepta.product-readonly-detail-model-selection.v1")
+        void claim(JSONObject observed,Offer offer,ActionDecision action,String model,String grammar,long now)throws Exception{
+            requireAvailable();observation(observed,now,false);
+            need(active()&&!claimed&&!accepted&&now>=began&&now<deadline&&id(model)&&!model.equals(searchModel)&&digest(grammar),
+                    "ONE_MODEL_SELECTION");
+            need(model.equals(detailModel)&&grammar.equals(modelGrammar)&&observed.getString("observation_id").equals(modelObservation),"ORIGINAL_DETAIL_MODEL");
+            need(action!=null&&"click".equals(action.action)&&!action.visualPoint()&&action.toolChildOrigin==null
+                    &&observed.getString("observation_id").equals(action.observationId)
+                    &&request.packageName.equals(action.packageName)&&offer.contains(action.nodeId)
+                    &&offer.label(action.nodeId,"").equals(action.nodeLabel),"MODEL_EXACT_CARD");
+            Map<String,Object> p=cast(toValue(observed.getJSONObject("product_result")));
+            need(scope(p)&&Boolean.TRUE.equals(p.get("search_component_verified"))
+                    &&Boolean.FALSE.equals(p.get("verified"))&&number(p,"completed_elapsed_ms")<=now,"SELECTION_CURRENT_SEARCH");
+            Map<String,Object> card=offer.cards.get(action.nodeId);
+            selected=new JSONObject().put("schema","hepta.general-product-detail-selection.v1")
+                    .put("task_id",task).put("owner_sha256",ownerSha).put("generation",generation)
+                    .put("authorization_sha256",authorization).put("target_sha256",target)
+                    .put("display_id",display).put("task_id_android",androidTask)
+                    .put("search_workflow_id",workflow).put("search_model_run_id",searchModel)
                     .put("model_run_id",model).put("grammar_sha256",grammar)
-                    .put("observation_id",s(source,"observation_id")).put("graph_sha256",s(source,"graph_sha256"))
-                    .put("window_set_sha256",s(source,"window_set_sha256")).put("card",copy(card))
-                    .put("action_sha256",GeneralAppConfirmation.actionHash(action))
-                    .put("accepted_elapsed_ms",now).put("default_card_selected",false)
-                    .put("model_report_is_detail_proof",false).put("grants_action_authority",false);
+                    .put("source_observation_id",observed.getString("observation_id"))
+                    .put("source_graph_sha256",observed.getString("graph_sha256"))
+                    .put("source_window_set_sha256",observed.getString("window_set_sha256"))
+                    .put("node_id",action.nodeId).put("node_label",action.nodeLabel)
+                    .put("card_path",card.get("card_path")).put("product_title",card.get("product_title"))
+                    .put("selected_card",new JSONObject(card)).put("query_provenance",observed.getJSONObject("product_result").getJSONObject("query_provenance"))
+                    .put("original_work_deadline_elapsed_ms",deadline).put("maximum_detail_inputs",1)
+                    .put("query_relevance_verified",false).put("query_title_literal_matched",true).put("model_report_is_proof",false)
+                    .put("serialized_record_grants_authority",false);
+            source=new JSONObject(observed.toString());originalAction=action;claimed=true;
         }
-        Context prepare(JSONObject source,JSONObject fresh,ActionDecision action,String model,String attempt,
-                GeneralAppConfirmation approval,long now,long actionDeadline)throws Exception{
-            if(!controlsOffers())return null;current();requireAction(action);
-            need(approval==null&&selectedModel.equals(model)&&uuid(attempt)&&pending==null
-                    &&actionDeadline>now&&actionDeadline<=deadline,"NO_APPROVAL_REPLAY_OR_DEADLINE_EXTENSION");
-            observation(source,now,false);observation(fresh,now,true);
-            need(s(selection,"observation_id").equals(s(source,"observation_id"))
-                    &&s(selection,"graph_sha256").equals(s(source,"graph_sha256"))
-                    &&s(selection,"action_sha256").equals(GeneralAppConfirmation.actionHash(action))
-                    &&!s(source,"observation_id").equals(s(fresh,"observation_id"))
-                    &&n(fresh,"started_elapsed_ms")>=n(source,"finished_elapsed_ms")
-                    &&s(source,"graph_sha256").equals(s(fresh,"graph_sha256"))
-                    &&s(source,"window_set_sha256").equals(s(fresh,"window_set_sha256")),"SAME_FRESH_COMPLETE_SEARCH_CARD");
-            JSONObject card=XiaomiProductDetailFacts.card(XiaomiProductDetailFacts.searchCards(
-                    fresh.getJSONArray("nodes"),(int)n(fresh,"window_id"),request.query),action.nodeId);
-            need(card.toString().equals(selectedCard.toString()),"PREPARED_MODEL_CARD_UNCHANGED");
-            return new Context(this,source,fresh,action,model,attempt,card,actionDeadline);
+        SelectionInput prepare(JSONObject original,JSONObject fresh,ActionDecision action,String proposed,String current,
+                String model,String attempt,GeneralAppConfirmation approval,long now,long actionDeadline)throws Exception{
+            if(!active())return null;requireAvailable();
+            need(claimed&&!accepted&&pending==null&&action==originalAction&&"click".equals(action.action)
+                    &&action.toolChildOrigin==null&&!action.visualPoint()&&same(source,original)&&now<deadline
+                    &&selected.getString("node_id").equals(proposed)&&detailModel.equals(model)&&uuid(attempt)
+                    &&approval==null&&actionDeadline>now&&actionDeadline<=deadline,"LIVE_SELECTION_PREPARATION_ONCE");
+            observation(original,now,false);observation(fresh,now,true);
+            need(!original.getString("observation_id").equals(fresh.getString("observation_id"))
+                    &&source.getString("graph_sha256").equals(fresh.getString("graph_sha256")),
+                    "SOURCE_PREPARED_COMPLETE_GRAPH");
+            Map<String,Object> proof=cast(toValue(fresh.getJSONObject("product_result")));
+            Offer actual=offer(fresh.getJSONArray("nodes"),fresh.getInt("window_id"),proof);
+            need(actual.contains(current)&&selected.getString("card_path").equals(actual.cards.get(current).get("card_path"))
+                    &&same(source.getJSONObject("product_result").getJSONObject("result_fields"),
+                            fresh.getJSONObject("product_result").getJSONObject("result_fields"))
+                    &&fresh.getLong("started_elapsed_ms")>=source.getLong("finished_elapsed_ms")
+                    &&fresh.getInt("window_id")==source.getInt("window_id")
+                    &&fresh.getInt("task_id_android")==androidTask
+                    &&fresh.getString("window_set_sha256").equals(source.getString("window_set_sha256")),"SAME_COMPLETE_QUERY_CARD");
+            pending=new SelectionInput(this,original,fresh,current,model,attempt,now,actionDeadline);return pending;
         }
-        void claimWritten(Context c,JSONObject receipt)throws Exception{
-            if(c==null)return;current();same(receipt);
-            need(c.owner==this&&pending==null&&!claimed&&c.attempt.equals(s(receipt,"attempt_id"))
-                    &&c.preparation.toString().equals(receipt.getJSONObject("product_detail_preparation").toString())
-                    &&!bool(receipt,"dispatch_attempted")&&receipt.isNull("accepted"),"ORIGINAL_DURABLE_CARD_CLAIM");
-            claimed=true;pending=c;
+        void claimWritten(SelectionInput c,JSONObject value)throws Exception{
+            if(c==null)return;requireAvailable();sameScope(value);
+            need(pending==c&&claimed&&!c.durable&&!c.issued&&!c.entered&&!c.returned
+                    &&c.attempt.equals(value.get("attempt_id"))&&c.model.equals(value.get("model_run_id"))
+                    &&same(c.preparation,value.getJSONObject("product_detail_preparation"))
+                    &&Boolean.FALSE.equals(value.get("dispatch_attempted"))&&value.isNull("accepted"),
+                    "ORIGINAL_DURABLE_DETAIL_INTENT");
+            c.durable=true;
         }
-        void entering(Context c,long now)throws Exception{
-            if(c==null)return;current();
-            need(pending==c&&claimed&&!c.entered&&c.finished&&!blocked
-                    &&now>=c.finalFinished&&now<c.deadline&&now<deadline,"ONE_FINAL_CURRENT_CARD_ENTRY");
+        void entering(SelectionInput c,long now)throws Exception{
+            if(c==null)return;requireAvailable();
+            need(pending==c&&claimed&&c.durable&&c.issued&&!c.entered&&!c.returned
+                    &&now>=c.finalFinished&&now<c.actionDeadline&&now<deadline,"ONE_ORIGINAL_DETAIL_DISPATCH_ENTRY");
             c.entered=true;
         }
-        void returned(Context c,JSONObject receipt)throws Exception{
-            if(c==null)return;current();same(receipt);need(pending==c&&!c.returned,"ONE_CARD_RETURN");c.returned=true;
-            long at=n(receipt,"finished_elapsed_ms");
-            need(c.attempt.equals(s(receipt,"attempt_id"))&&c.modelRun.equals(s(receipt,"model_run_id"))
-                    &&at>=c.preparedFinished,"ORIGINAL_CARD_RETURN_SCOPE");
-            boolean ok=c.entered&&c.finished&&bool(receipt,"dispatch_attempted")
-                    &&Boolean.TRUE.equals(receipt.opt("accepted"))&&!receipt.has("error");
-            if(!ok){blocked=true;return;}
-            need(at>=c.finalFinished&&at<c.deadline&&at<deadline
-                    &&c.input.toString().equals(receipt.getJSONObject("product_detail_input").toString()),
-                    "ORIGINAL_CARD_FINAL_INPUT_RETURN");
-            accepted=new JSONObject().put("attempt_id",c.attempt).put("model_run_id",c.modelRun)
-                    .put("source_observation_id",c.sourceId).put("prepared_observation_id",c.freshId)
-                    .put("source_graph_sha256",c.graph).put("node_id",c.nodeId)
-                    .put("returned_elapsed_ms",at).put("receipt_sha256",sha(receipt.toString()))
-                    .put("dispatch_attempted",true).put("accepted",true).put("grants_action_authority",false);
-            opened=at;pending=null;
+        void returned(SelectionInput c,JSONObject value)throws Exception{
+            if(c==null)return;current();
+            need(pending==c&&claimed&&!c.returned,"ONE_ORIGINAL_DETAIL_RETURN");c.returned=true;
+            try{
+                sameScope(value);
+                need(c.attempt.equals(value.get("attempt_id"))&&c.model.equals(value.get("model_run_id")),
+                        "ORIGINAL_DETAIL_RETURN_IDENTITY");
+                if(!c.durable||!c.issued||!c.entered||!Boolean.TRUE.equals(value.opt("dispatch_attempted"))
+                        ||!Boolean.TRUE.equals(value.opt("accepted"))||value.has("error")){blocked=true;return;}
+                long at=exactLong(value,"finished_elapsed_ms");
+                need(at>=c.finalFinished&&at<c.actionDeadline&&at<deadline
+                        &&same(c.proof,value.getJSONObject("product_detail_input_context")),"ORIGINAL_FINAL_DETAIL_RETURN");
+            }catch(Exception failure){blocked=true;throw failure;}
         }
-
-        JSONObject inspect(JSONObject obs,long now,boolean cancelled)throws Exception{
-            if(!matched())return new JSONObject().put("schema",SCHEMA).put("supported",false).put("verified",false);
-            current();
-            JSONObject facts=null;String reason;
-            if(!installed)reason="reviewed_literal_detail_installation_required";
-            else{
-                observation(obs,now,true);
-                if(cancelled)reason="original_task_cancelled";
-                else if(blocked||pending!=null)reason="claimed_card_navigation_not_known_complete_no_replay";
-                else if(search==null)reason="original_typed_search_must_complete_first";
-                else if(selection==null)reason="actual_model_must_select_one_current_search_card";
-                else if(opened<0)reason="selected_card_has_no_accepted_original_navigation";
-                else{
-                    need(n(obs,"started_elapsed_ms")>=opened&&!s(obs,"observation_id").equals(s(selection,"observation_id"))
-                            &&now-n(obs,"finished_elapsed_ms")<2500,"FRESH_DETAIL_AFTER_ACCEPTED_NAVIGATION");
-                    if(s(obs,"graph_sha256").equals(s(selection,"graph_sha256")))reason="accepted_card_navigation_awaiting_new_detail_graph";
-                    else try{facts=XiaomiProductDetailFacts.inspect(obs.getJSONArray("nodes"),(int)n(obs,"window_id"),selectedCard,request.query);
-                        reason="same_task_selected_product_current_detail_title_price_and_text_verified";
-                    }catch(IllegalArgumentException unsupported){reason=unsupported.getMessage();}
-                }
-            }
-            boolean verified=facts!=null&&!cancelled&&!blocked&&pending==null;
-            JSONObject read=facts==null?null:observationRef(obs).put("facts",facts);
-            last=base().put("schema",SCHEMA).put("supported",true).put("request",new JSONObject(request.evidence()))
-                    .put("verified",verified).put("reason",reason).put("current_observation_id",s(obs,"observation_id"))
-                    .put("search_component_verified",search!=null).put("search",nullable(search))
-                    .put("model_selection",nullable(selection)).put("accepted_detail_navigation",nullable(accepted))
-                    .put("current_detail_read",nullable(read)).put("detail_page_verified",verified)
-                    .put("blocked",blocked||pending!=null).put("maximum_detail_navigation_inputs",1)
-                    .put("detail_navigation_claimed",claimed).put("detail_navigation_accepted",opened>=0)
-                    .put("evaluated_elapsed_ms",now).put("original_deadline_elapsed_ms",deadline)
-                    .put("verification_scope","current same-task selected product title, displayed price and visible description only")
-                    .put("selected_sku_verified",false).put("stock_verified",false).put("checkout_price_verified",false)
-                    .put("native_capture_claimed",false).put("model_report_is_proof",false)
-                    .put("search_card_is_detail_proof",false).put("order_submission_attempted",false)
-                    .put("cart_input_attempted",false).put("payment_execution_attempted",false)
-                    .put("automatic_replay_allowed",false).put("grants_action_authority",false);
-            if(verified){
-                JSONArray rows=facts.getJSONArray("visible_detail_texts");StringBuilder detail=new StringBuilder();
-                for(int i=0;i<rows.length();i++){if(i>0)detail.append("；");detail.append(rows.getJSONObject(i).getString("raw"));}
-                last.put("display_summary","小米商城当前商品详情页："+s(facts,"product_title")+"，页面展示价人民币 "
-                        +s(facts,"amount")+" 元。当前可见详情："+detail+"。未加入购物车、未下单、未支付；未核验所选规格、库存或结算价。");
-            }
-            return copy(last);
+        void accepted(JSONObject observed,JSONObject effect,String model,long now)throws Exception{
+            requireAvailable();
+            need(active()&&claimed&&!accepted&&source!=null&&same(source,observed)&&now<deadline,"RETURN_ONCE");
+            need("hepta.general-app-action-attempt.v1".equals(effect.optString("schema"))
+                    &&Boolean.TRUE.equals(effect.opt("accepted"))&&Boolean.TRUE.equals(effect.opt("dispatch_attempted"))
+                    &&Boolean.FALSE.equals(effect.opt("physical_input"))&&!effect.has("error")
+                    &&"click".equals(effect.optString("action"))&&!effect.has("actor_kind")&&!effect.has("tool_workflow")
+                    &&Boolean.FALSE.equals(effect.opt("requires_human_confirmation"))&&effect.isNull("confirmation_nonce"),
+                    "ORIGINAL_ACCEPTED_MODEL_CLICK");
+            for(String k:new String[]{"task_id","owner_sha256","generation","authorization_sha256","target_sha256","observation_id"})
+                need(observed.get(k).equals(effect.get(k)),"RETURN_"+k);
+            for(String k:new String[]{"display_id","window_id","task_id_android"})
+                need(same(observed.get(k),effect.get(k)),"RETURN_"+k);
+            need(model.equals(selected.getString("model_run_id"))&&model.equals(effect.getString("model_run_id"))
+                    &&selected.getString("node_id").equals(effect.getString("proposed_node_id"))
+                    &&selected.getString("card_path").equals(effect.getString("node_path"))
+                    &&selected.getString("source_graph_sha256").equals(effect.getString("source_graph_sha256"))
+                    &&selected.getString("source_window_set_sha256").equals(effect.getString("source_window_set_sha256"))
+                    &&uuid(effect.getString("attempt_id"))
+                    &&id(effect.getString("fresh_observation_id"))
+                    &&!effect.getString("fresh_observation_id").equals(observed.getString("observation_id"))
+                    &&"same_live_ax_identity_and_subtree".equals(effect.getString("target_continuity")),"RETURN_CARD_LINEAGE");
+            JSONObject last=effect.getJSONObject("final_input_read");
+            need(Boolean.TRUE.equals(last.get("complete"))&&Boolean.FALSE.equals(last.get("proof_renewed"))
+                    &&Boolean.FALSE.equals(last.get("input_or_model_replayed"))&&last.getInt("graph_reads")==1
+                    &&"same_live_ax_identity_and_subtree".equals(last.getString("target_continuity"))
+                    &&selected.getString("card_path").equals(last.getString("current_node_path"))
+                    &&last.getLong("finished_elapsed_ms")<=effect.getLong("finished_elapsed_ms"),"ORIGINAL_FINAL_READ");
+            long at=effect.getLong("finished_elapsed_ms");
+            need(at>=observed.getLong("finished_elapsed_ms")&&at<=now&&at<deadline,"RETURN_TIME");
+            need(pending!=null,"LIVE_SELECTION_INPUT_REQUIRED");pending.consume(effect);pending=null;
+            receipt=new JSONObject(effect.toString());accepted=true;readDeadline=Math.min(deadline,at+READ_MS);
         }
-        JSONObject terminal(boolean goal)throws Exception{
-            need(!matched()||!goal||last!=null&&bool(last,"verified"),"DETAIL_REQUIRES_ITS_OWN_CURRENT_PROOF");
-            if(last!=null)return copy(last);
-            return base().put("schema",SCHEMA).put("supported",matched()).put("verified",false)
-                    .put("request",request==null?JSONObject.NULL:new JSONObject(request.evidence()))
-                    .put("reason","no_complete_current_detail_observation").put("search",nullable(search))
-                    .put("model_selection",nullable(selection)).put("accepted_detail_navigation",nullable(accepted))
-                    .put("current_detail_read",JSONObject.NULL).put("grants_action_authority",false);
+        Map<String,Object> facts(Map<String,Object> context,List<?> rows,long now,boolean cancelled){
+            if(!active()||!accepted||blocked||cancelled||now<0||now>=deadline||!scope(context)
+                    ||number(context,"started_elapsed_ms")<receipt.optLong("finished_elapsed_ms")
+                    ||number(context,"completed_elapsed_ms")>now
+                    ||selected.optString("source_observation_id").equals(context.get("observation_id"))
+                    ||receipt.optString("fresh_observation_id").equals(context.get("observation_id")))return null;
+            try{current();return detailFacts(rows,(String)selected.get("product_title"),request.packageName,
+                    (int)number(context,"window_id"),(List<?>)context.get("window_bounds"));}
+            catch(Exception invalid){return null;}
         }
-        JSONObject base()throws Exception{
-            return new JSONObject().put("task_id",task).put("generation",generation).put("owner_sha256",owner)
-                    .put("authorization_sha256",authorization).put("target_sha256",target).put("package",pkg)
-                    .put("display_id",display).put("profile_user_id",user).put("profile_user_serial",serial).put("full_uid",uid)
-                    .put("installation_version_code",version).put("installation_base_apk_sha256",apk);
+        Map<String,Object> proof(){need(accepted,"RETURN_REQUIRED");Map<String,Object> v=cast(toValue(selected));
+            v.put("returned_receipt",toValue(receipt));return Collections.unmodifiableMap(v);}
+        Map<String,Object> query(){need(accepted,"RETURN_REQUIRED");return cast(toValue(selected.optJSONObject("query_provenance")));}
+        void read(JSONObject observed,long now)throws Exception{
+            requireAvailable();observation(observed,now,true);
+            need(accepted&&reads.length()<MAX_READS&&now<readDeadline&&now<deadline
+                    &&observed.getLong("finished_elapsed_ms")<=now
+                    &&observed.getLong("started_elapsed_ms")>=receipt.getLong("finished_elapsed_ms"),"BOUNDED_READ");
+            String oid=observed.getString("observation_id");
+            for(int i=0;i<reads.length();i++)need(!oid.equals(reads.getJSONObject(i).getString("observation_id")),"NEW_READ");
+            reads.put(new JSONObject().put("observation_id",oid).put("graph_sha256",observed.getString("graph_sha256"))
+                    .put("started_elapsed_ms",observed.getLong("started_elapsed_ms")).put("finished_elapsed_ms",observed.getLong("finished_elapsed_ms"))
+                    .put("detail_verified",Boolean.TRUE.equals(observed.getJSONObject("product_result").get("verified"))));
         }
-        private void same(JSONObject v)throws Exception{
-            need(task.equals(s(v,"task_id"))&&generation.equals(s(v,"generation"))&&owner.equals(s(v,"owner_sha256"))
-                    &&authorization.equals(s(v,"authorization_sha256"))&&target.equals(s(v,"target_sha256"))
-                    &&display==n(v,"display_id"),"ORIGINAL_SCOPE");
+        JSONObject evidence(boolean verified)throws Exception{
+            need(!verified||accepted&&!blocked&&lastDetailVerified&&lastObservation!=null,"OWN_LAST_CURRENT_DETAIL_PROOF");
+            return new JSONObject().put("schema",SCHEMA).put("task_id",task).put("owner_sha256",ownerSha)
+                    .put("search_workflow_id",workflow).put("search_model_run_id",searchModel)
+                    .put("model_run_id",detailModel==null?JSONObject.NULL:detailModel)
+                    .put("model_observation_id",modelObservation==null?JSONObject.NULL:modelObservation)
+                    .put("grammar_sha256",modelGrammar==null?JSONObject.NULL:modelGrammar)
+                    .put("began_elapsed_ms",began).put("original_work_deadline_elapsed_ms",deadline)
+                    .put("read_deadline_elapsed_ms",readDeadline<0?JSONObject.NULL:readDeadline)
+                    .put("maximum_detail_inputs",1).put("maximum_detail_model_requests",1).put("maximum_read_captures",MAX_READS)
+                    .put("read_budget_ms",READ_MS).put("search_input_count",searchInputs)
+                    .put("selection",selected==null?JSONObject.NULL:new JSONObject(selected.toString()))
+                    .put("returned_receipt",receipt==null?JSONObject.NULL:new JSONObject(receipt.toString()))
+                    .put("fresh_observations",new JSONArray(reads.toString()))
+                    .put("accepted_detail_inputs",accepted?1:0).put("goal_verified",verified)
+                    .put("physical_input_count",0).put("automatic_retry",false).put("query_relevance_verified",false)
+                    .put("query_title_literal_matched",selected!=null&&selected.optBoolean("query_title_literal_matched"))
+                    .put("blocked",blocked||pending!=null).put("live_scope_schema","hepta.general-product-detail-live-scope.v2")
+                    .put("profile_user_id",profileUser).put("profile_user_serial",profileSerial).put("full_uid",fullUid)
+                    .put("installation_version_code",installationVersion).put("installation_base_apk_sha256",installationApk)
+                    .put("task_token_id",taskToken==null?JSONObject.NULL:taskToken).put("parent_task_id",parentTask)
+                    .put("last_detail_observation_id",lastObservation==null?JSONObject.NULL:lastObservation)
+                    .put("last_detail_observation_finished_elapsed_ms",lastObservedFinished)
+                    .put("serialized_record_grants_authority",false).put("cleanup_claimed",false);
         }
-        private void observation(JSONObject v,long now,boolean fresh)throws Exception{
-            same(v);long start=n(v,"started_elapsed_ms"),end=n(v,"finished_elapsed_ms");
-            need("hepta.general-app-observation.v1".equals(s(v,"schema"))&&bool(v,"complete")&&pkg.equals(s(v,"package"))
-                    &&id(s(v,"observation_id"))&&hash(s(v,"graph_sha256"))&&start>=0&&end>=start&&end-start<16000
-                    &&now>=end&&now<deadline&&(!fresh||now-end<2500),"CURRENT_COMPLETE_OBSERVATION");
-            GeneralAppWindowSet set=GeneralAppWindowSet.checked(v.getJSONArray("window_set"),display,pkg);
-            need(set.selectedId==n(v,"window_id")&&set.task==n(v,"task_id_android")
-                    &&set.sha256.equals(s(v,"window_set_sha256"))
-                    &&sha(set.canonical+"\n"+v.getJSONArray("nodes").toString()).equals(s(v,"graph_sha256")),"ACTUAL_COMPLETE_GRAPH");
-            JSONObject before=v.getJSONObject("window_before"),after=v.getJSONObject("window_after");
-            window(before,v,start,end,now,fresh);window(after,v,start,end,now,fresh);
-            need(s(before,"task_token_id").equals(s(after,"task_token_id"))
-                    &&n(before,"parent_task_id")==n(after,"parent_task_id")
-                    &&n(before,"observed_elapsed_ms")<=n(after,"observed_elapsed_ms"),"SAME_BRACKETED_TASK");
-            if(search!=null){
-                need(start>=searchReturned&&n(v,"task_id_android")==androidTask
-                        &&(opened>=0||n(v,"window_id")==sourceWindow),"ORIGINAL_SEARCH_TASK_AFTER_RETURN");
-                if(taskToken==null){taskToken=s(after,"task_token_id");parentTask=n(after,"parent_task_id");}
-                need(taskToken.equals(s(after,"task_token_id"))&&parentTask==n(after,"parent_task_id"),"DETAIL_SAME_ORIGINAL_TASK_PARENT_AND_TOKEN");
-            }
+        /** Every offered/read frame keeps the original observed task token and parent. */
+        void observed(JSONObject value,long now)throws Exception{
+            if(!active())return;requireAvailable();observation(value,now,true);
+            lastObservation=value.getString("observation_id");lastGraph=value.getString("graph_sha256");
+            lastWindows=value.getString("window_set_sha256");lastObservedFinished=exactLong(value,"finished_elapsed_ms");
+            JSONObject result=value.getJSONObject("product_result");
+            lastDetailVerified=accepted&&pending==null&&Boolean.TRUE.equals(result.opt("verified"))
+                    &&Boolean.TRUE.equals(result.opt("detail_page_verified"))
+                    &&Boolean.TRUE.equals(result.opt("this_task_submitted_query_verified"));
         }
-        private void window(JSONObject w,JSONObject obs,long start,long end,long now,boolean fresh)throws Exception{
-            need("hepta.profile-window-ownership.v1".equals(s(w,"schema"))
-                    &&"observed_accessibility_task_id_and_fresh_privileged_leaf".equals(s(w,"source"))
-                    &&!bool(w,"grants_action_authority")&&!bool(w,"serialized_token_is_authority")
-                    &&generation.equals(s(w,"generation"))&&target.equals(s(w,"target_identity_sha256"))
-                    &&uuid(s(w,"task_token_id"))&&uuid(s(w,"proof_id"))&&hash(s(w,"proof_sha256"))
-                    &&n(w,"display_id")==display&&n(w,"window_id")==n(obs,"window_id")
-                    &&n(w,"task_id")==n(obs,"task_id_android")&&n(w,"user_id")==user
-                    &&n(w,"user_serial")==serial&&n(w,"full_uid")==uid
-                    &&n(w,"parent_task_id")>0&&n(w,"parent_task_id")!=n(obs,"task_id_android")
-                    &&n(w,"observed_elapsed_ms")>=start&&n(w,"observed_elapsed_ms")<=end
-                    &&n(w,"expires_elapsed_ms")>end&&n(w,"expires_elapsed_ms")-n(w,"observed_elapsed_ms")<=10000
-                    &&(!fresh||n(w,"expires_elapsed_ms")>now),"ORIGINAL_CURRENT_WINDOW_PROOF");
+        /** The Session calls this on its independent final capture, never on a saved JSON receipt. */
+        void requireTerminal(JSONObject value,boolean goal,long now)throws Exception{
+            if(!required())return;requireAvailable();observation(value,now,true);
+            if(goal)need(accepted&&pending==null&&!blocked&&lastDetailVerified
+                    &&value.getString("observation_id").equals(lastObservation)
+                    &&value.getString("graph_sha256").equals(lastGraph)
+                    &&value.getString("window_set_sha256").equals(lastWindows)
+                    &&exactLong(value,"finished_elapsed_ms")==lastObservedFinished,
+                    "FINAL_INDEPENDENT_CURRENT_DETAIL_REQUIRED");
+        }
+        private void sameScope(JSONObject value)throws Exception{
+            need(task.equals(value.get("task_id"))&&ownerSha.equals(value.get("owner_sha256"))
+                    &&generation.equals(value.get("generation"))&&authorization.equals(value.get("authorization_sha256"))
+                    &&target.equals(value.get("target_sha256"))&&exactLong(value,"display_id")==display,
+                    "ORIGINAL_DETAIL_SCOPE");
+        }
+        private void observation(JSONObject value,long now,boolean fresh)throws Exception{
+            sameScope(value);long start=exactLong(value,"started_elapsed_ms"),end=exactLong(value,"finished_elapsed_ms");
+            need("hepta.general-app-observation.v1".equals(value.get("schema"))
+                    &&Boolean.TRUE.equals(value.get("complete"))&&packageName.equals(value.get("package"))
+                    &&id(value.getString("observation_id"))&&digest(value.getString("graph_sha256"))
+                    &&start>=0&&end>=start&&end-start<16000&&now>=end&&now<deadline&&(!fresh||now-end<2500),
+                    "CURRENT_COMPLETE_DETAIL_OBSERVATION");
+            GeneralAppWindowSet windows=GeneralAppWindowSet.checked(value.getJSONArray("window_set"),display,packageName);
+            need(windows.selectedId==exactLong(value,"window_id")&&windows.task==exactLong(value,"task_id_android")
+                    &&windows.sha256.equals(value.get("window_set_sha256"))
+                    &&sha(windows.canonical+"\n"+value.getJSONArray("nodes").toString()).equals(value.get("graph_sha256")),
+                    "ACTUAL_COMPLETE_DETAIL_GRAPH");
+            JSONObject before=value.getJSONObject("window_before"),after=value.getJSONObject("window_after");
+            window(before,value,start,end,now,fresh);window(after,value,start,end,now,fresh);
+            need(before.get("task_token_id").equals(after.get("task_token_id"))
+                    &&exactLong(before,"parent_task_id")==exactLong(after,"parent_task_id")
+                    &&exactLong(before,"observed_elapsed_ms")<=exactLong(after,"observed_elapsed_ms"),
+                    "SAME_BRACKETED_DETAIL_TASK");
+            need(originalSearch!=null&&start>=searchReturnedAt&&exactLong(value,"task_id_android")==androidTask
+                    &&(accepted||exactLong(value,"window_id")==searchWindow),"ORIGINAL_SEARCH_TASK_AFTER_RETURN");
+            if(taskToken==null){taskToken=after.getString("task_token_id");parentTask=exactLong(after,"parent_task_id");}
+            need(taskToken.equals(after.get("task_token_id"))&&parentTask==exactLong(after,"parent_task_id"),
+                    "SAME_ORIGINAL_DETAIL_TASK_TOKEN_AND_PARENT");
+        }
+        private void window(JSONObject value,JSONObject observation,long start,long end,long now,boolean fresh)throws Exception{
+            need("hepta.profile-window-ownership.v1".equals(value.get("schema"))
+                    &&"observed_accessibility_task_id_and_fresh_privileged_leaf".equals(value.get("source"))
+                    &&Boolean.FALSE.equals(value.get("grants_action_authority"))
+                    &&Boolean.FALSE.equals(value.get("serialized_token_is_authority"))
+                    &&generation.equals(value.get("generation"))&&target.equals(value.get("target_identity_sha256"))
+                    &&uuid(value.getString("task_token_id"))&&uuid(value.getString("proof_id"))&&digest(value.getString("proof_sha256"))
+                    &&exactLong(value,"display_id")==display&&exactLong(value,"window_id")==exactLong(observation,"window_id")
+                    &&exactLong(value,"task_id")==exactLong(observation,"task_id_android")
+                    &&exactLong(value,"user_id")==profileUser&&exactLong(value,"user_serial")==profileSerial
+                    &&exactLong(value,"full_uid")==fullUid&&exactLong(value,"parent_task_id")>0
+                    &&exactLong(value,"parent_task_id")!=exactLong(observation,"task_id_android")
+                    &&exactLong(value,"observed_elapsed_ms")>=start&&exactLong(value,"observed_elapsed_ms")<=end
+                    &&exactLong(value,"expires_elapsed_ms")>end
+                    &&exactLong(value,"expires_elapsed_ms")-exactLong(value,"observed_elapsed_ms")<=10000
+                    &&(!fresh||exactLong(value,"expires_elapsed_ms")>now),"ORIGINAL_CURRENT_DETAIL_WINDOW_PROOF");
+        }
+        private boolean scope(Map<String,Object> p){
+            if(p==null)return false;
+            for(String[] pair:new String[][]{{"task_id",task},{"owner_sha256",ownerSha},{"generation",generation},
+                    {"authorization_sha256",authorization},{"target_sha256",target}})
+                if(!pair[1].equals(p.get(pair[0])))return false;
+            return number(p,"display_id")==display&&number(p,"task_id_android")==androidTask;
         }
     }
 
-    /** Live one-use final-input context. JSON below is evidence only. */
-    static final class Context {
-        final Progress owner;final String modelRun,attempt,sourceId,freshId,graph,windows,nodeId;
-        final int window,task;final long deadline,preparedFinished;final JSONObject card,preparation;
-        private JSONObject input;private boolean finished,entered,returned;private long finalFinished=-1;
-        private Context(Progress p,JSONObject source,JSONObject fresh,ActionDecision action,String model,String attempt,
-                JSONObject card,long deadline)throws Exception{
-            owner=p;modelRun=model;this.attempt=attempt;this.card=copy(card);this.deadline=deadline;
-            sourceId=s(source,"observation_id");freshId=s(fresh,"observation_id");graph=s(fresh,"graph_sha256");
-            windows=s(fresh,"window_set_sha256");nodeId=action.nodeId;window=(int)n(fresh,"window_id");task=(int)n(fresh,"task_id_android");
-            preparedFinished=n(fresh,"finished_elapsed_ms");
-            preparation=p.base().put("schema",PREPARATION).put("request",new JSONObject(p.request.evidence()))
-                    .put("attempt_id",attempt).put("model_run_id",model).put("grammar_sha256",p.selectedGrammar)
-                    .put("action_sha256",GeneralAppConfirmation.actionHash(action))
-                    .put("source_observation_id",sourceId).put("prepared_observation_id",freshId).put("node_id",nodeId)
-                    .put("source_graph_sha256",s(source,"graph_sha256")).put("prepared_graph_sha256",graph)
-                    .put("window_set_sha256",windows).put("window_id",window).put("task_id_android",task)
-                    .put("selected_card",copy(card)).put("prepared_finished_elapsed_ms",preparedFinished)
-                    .put("original_action_deadline_elapsed_ms",deadline).put("cart_input_authorized",false)
-                    .put("order_submission_authorized",false).put("payment_authorized",false).put("grants_action_authority",false);
+    /** One live context on the existing General claim, never a serialized capability. */
+    static final class SelectionInput {
+        private final Progress owner;private final Thread thread;
+        private final JSONObject source,prepared,preparation;private final String currentId,model,attempt;
+        private final long began,actionDeadline;private long finalFinished=-1;private JSONObject proof;
+        private boolean durable,issued,entered,returned,consumed;
+        private SelectionInput(Progress owner,JSONObject source,JSONObject prepared,String currentId,String model,
+                String attempt,long now,long actionDeadline)throws Exception{
+            this.owner=owner;this.source=new JSONObject(source.toString());this.prepared=new JSONObject(prepared.toString());
+            this.currentId=currentId;this.model=model;this.attempt=attempt;began=now;this.actionDeadline=actionDeadline;thread=Thread.currentThread();
+            preparation=scope().put("schema","hepta.general-product-detail-preparation.v2")
+                    .put("request",new JSONObject(owner.request.evidence())).put("grammar_sha256",owner.modelGrammar)
+                    .put("action_sha256",GeneralAppConfirmation.actionHash(owner.originalAction))
+                    .put("source_observation_id",source.getString("observation_id"))
+                    .put("prepared_observation_id",prepared.getString("observation_id"))
+                    .put("source_graph_sha256",source.getString("graph_sha256"))
+                    .put("prepared_graph_sha256",prepared.getString("graph_sha256"))
+                    .put("window_set_sha256",prepared.getString("window_set_sha256"))
+                    .put("window_id",exactLong(prepared,"window_id")).put("task_id_android",owner.androidTask)
+                    .put("proposed_node_id",owner.selected.getString("node_id")).put("prepared_node_id",currentId)
+                    .put("selected_card",new JSONObject(owner.selected.getJSONObject("selected_card").toString()))
+                    .put("prepared_finished_elapsed_ms",exactLong(prepared,"finished_elapsed_ms"))
+                    .put("original_action_deadline_elapsed_ms",actionDeadline)
+                    .put("original_work_deadline_elapsed_ms",owner.deadline)
+                    .put("cart_input_authorized",false).put("order_submission_authorized",false).put("payment_authorized",false)
+                    .put("serialized_record_grants_authority",false);
         }
-        JSONObject finish(JSONArray nodes,String graph,JSONArray windows,String windowsSha,int display,int window,int task,
-                String selected,long now)throws Exception{
-            owner.current();need(owner.pending==this&&owner.claimed&&!finished&&!owner.blocked
-                    &&now>=preparedFinished&&now<deadline&&now<owner.deadline,"ORIGINAL_FINAL_DEADLINE");
-            GeneralAppWindowSet set=GeneralAppWindowSet.checked(windows,owner.display,owner.pkg);
-            need(display==owner.display&&window==this.window&&task==this.task&&set.selectedId==window&&set.task==task
-                    &&set.sha256.equals(windowsSha)&&this.windows.equals(windowsSha)&&this.graph.equals(graph)
-                    &&sha(set.canonical+"\n"+nodes.toString()).equals(graph)&&nodeId.equals(selected),"FINAL_COMPLETE_GRAPH_AND_CARD");
-            JSONObject finalCard=XiaomiProductDetailFacts.card(XiaomiProductDetailFacts.searchCards(nodes,window,owner.request.query),nodeId);
-            need(finalCard.toString().equals(card.toString()),"FINAL_MODEL_SELECTED_CARD_UNCHANGED");
-            input=owner.base().put("schema",INPUT).put("attempt_id",attempt).put("model_run_id",modelRun)
-                    .put("source_observation_id",sourceId).put("prepared_observation_id",freshId).put("node_id",nodeId)
-                    .put("prepared_graph_sha256",this.graph).put("final_graph_sha256",graph).put("window_set_sha256",windowsSha)
-                    .put("window_id",window).put("task_id_android",task).put("selected_card",copy(finalCard))
-                    .put("finished_elapsed_ms",now).put("original_action_deadline_elapsed_ms",deadline)
-                    .put("cart_input_authorized",false).put("order_submission_authorized",false)
-                    .put("payment_authorized",false).put("grants_action_authority",false);
-            finished=true;finalFinished=now;return copy(input);
+        JSONObject preparation()throws Exception{return new JSONObject(preparation.toString());}
+        private JSONObject scope()throws Exception{
+            return new JSONObject().put("task_id",owner.task).put("owner_sha256",owner.ownerSha)
+                    .put("generation",owner.generation).put("authorization_sha256",owner.authorization).put("target_sha256",owner.target)
+                    .put("package",owner.packageName).put("display_id",owner.display)
+                    .put("profile_user_id",owner.profileUser).put("profile_user_serial",owner.profileSerial).put("full_uid",owner.fullUid)
+                    .put("installation_version_code",owner.installationVersion).put("installation_base_apk_sha256",owner.installationApk)
+                    .put("task_token_id",owner.taskToken).put("parent_task_id",owner.parentTask)
+                    .put("attempt_id",attempt).put("model_run_id",model);
+        }
+        JSONObject finish(JSONArray rows,String graph,JSONArray windows,String set,int display,int window,int task,String target,long now)throws Exception{
+            owner.requireAvailable();
+            need(owner.pending==this&&durable&&!issued&&!entered&&!returned&&!consumed&&thread==Thread.currentThread()
+                    &&owner.claimed&&!owner.accepted&&now>=began&&now>=exactLong(prepared,"finished_elapsed_ms")
+                    &&now<actionDeadline&&now<owner.deadline,"FINAL_LIVE_CUSTODY");issued=true;
+            GeneralAppWindowSet actual=GeneralAppWindowSet.checked(windows,owner.display,owner.packageName);
+            need(digest(graph)&&set.equals(prepared.getString("window_set_sha256"))&&actual.sha256.equals(set)
+                    &&actual.selectedId==window&&actual.task==task
+                    &&display==owner.display&&window==exactLong(prepared,"window_id")&&task==owner.androidTask
+                    &&windows.length()==1&&same(windows,prepared.getJSONArray("window_set"))
+                    &&sha(actual.canonical+"\n"+rows.toString()).equals(graph)
+                    &&graph.equals(prepared.getString("graph_sha256"))&&graph.equals(source.getString("graph_sha256"))
+                    &&exactLong(prepared.getJSONObject("window_before"),"expires_elapsed_ms")>now
+                    &&exactLong(prepared.getJSONObject("window_after"),"expires_elapsed_ms")>now,
+                    "FINAL_CURRENT_COMPLETE_GRAPH_AND_WINDOW");
+            GeneralAppShoppingPreview.Tree tree=new GeneralAppShoppingPreview.Tree(rows,window);
+            CtripFlightFields.Node root=tree.path("0"),node=tree.id(target);
+            need(node!=null&&node.click()&&node.id.equals(currentId)&&node.path.equals(owner.selected.getString("card_path")),
+                    "FINAL_CURRENT_CARD_HANDLE");
+            Map<String,Object> facts=XiaomiProductSearchResults.inspect(tree.neutralRows(),owner.request.packageName,window,
+                    new int[]{root.left,root.top,root.right,root.bottom},owner.request.query);
+            need(facts!=null&&same(facts,prepared.getJSONObject("product_result").getJSONObject("result_fields"))
+                    &&same(facts,source.getJSONObject("product_result").getJSONObject("result_fields")),"FINAL_COMPLETE_QUERY_CARD_FACTS");
+            proof=scope().put("schema","hepta.general-product-detail-input.v2")
+                    .put("source_observation_id",source.getString("observation_id"))
+                    .put("prepared_observation_id",prepared.getString("observation_id"))
+                    .put("source_graph_sha256",source.getString("graph_sha256"))
+                    .put("prepared_graph_sha256",prepared.getString("graph_sha256")).put("final_graph_sha256",graph)
+                    .put("window_set_sha256",set).put("window_id",window).put("task_id_android",task)
+                    .put("proposed_node_id",owner.selected.getString("node_id")).put("prepared_node_id",currentId)
+                    .put("final_node_id",target).put("card_path",node.path).put("query_literal",owner.request.query)
+                    .put("current_search_facts",new JSONObject(facts)).put("finished_elapsed_ms",now)
+                    .put("original_action_deadline_elapsed_ms",actionDeadline).put("original_work_deadline_elapsed_ms",owner.deadline)
+                    .put("complete_graph_equal",true).put("complete_result_facts_equal",true).put("live_target_identity_required",true)
+                    .put("cart_input_authorized",false).put("order_submission_authorized",false).put("payment_authorized",false)
+                    .put("input_or_model_replayed",false).put("serialized_record_grants_authority",false);
+            finalFinished=now;return new JSONObject(proof.toString());
+        }
+        void consume(JSONObject effect)throws Exception{
+            owner.requireAvailable();
+            need(owner.pending==this&&thread==Thread.currentThread()&&durable&&issued&&entered&&returned&&!consumed&&proof!=null
+                    &&attempt.equals(effect.get("attempt_id"))&&model.equals(effect.get("model_run_id"))
+                    &&same(preparation,effect.getJSONObject("product_detail_preparation"))
+                    &&same(proof,effect.getJSONObject("product_detail_input_context"))
+                    &&proof.getString("prepared_observation_id").equals(effect.getString("fresh_observation_id"))
+                    &&proof.getString("final_graph_sha256").equals(effect.getJSONObject("final_input_read").getString("graph_sha256"))
+                    &&finalFinished==exactLong(proof,"finished_elapsed_ms")
+                    &&finalFinished<=exactLong(effect,"finished_elapsed_ms"),"ONE_ORIGINAL_FINAL_CONTEXT");
+            consumed=true;
         }
     }
-    static JSONObject prompt(JSONObject proof,JSONObject offer,Set<String> offeredIds)throws Exception{
-        JSONObject out=new JSONObject().put("schema",SCHEMA).put("whole_task_requires_current_detail",true)
-                .put("search_completion_is_only_a_component",true)
-                .put("rule","Select one currently offered search card for the literal requested product. Use its original node ID. Do not open cart, purchase, SKU, checkout or payment controls. After that one navigation the runtime reads the same task's current detail title, displayed price and visible description; a search card or model summary cannot prove detail completion.")
-                .put("detail_independently_verified",proof!=null&&Boolean.TRUE.equals(proof.opt("verified")))
-                .put("cards",new JSONArray()).put("default_card_selected",false);
-        if(proof!=null)out.put("reason",proof.optString("reason"));
-        if(offer!=null){JSONArray cards=offer.getJSONArray("cards"),shown=out.getJSONArray("cards");
-            for(int i=0;i<cards.length();i++){JSONObject card=cards.getJSONObject(i);
-                if(offeredIds.contains(s(card,"node_id")))shown.put(new JSONObject()
-                        .put("node_id",s(card,"node_id")).put("product_title",s(card,"product_title"))
-                        .put("displayed_search_amount",s(card,"amount")).put("currency","CNY"));}}
-        return out;
+
+    /** Complete General AX records only. Never calls the AX3000T Native Frame
+     * parser. A unique selected title and complete price description must be
+     * direct members of one native ScrollView product block; footer controls
+     * are read solely as page-kind evidence and never become offered actions. */
+    static Map<String,Object> detailFacts(List<?> nodes,String selectedTitle,String pkg,int window,List<?> bounds){
+        if(nodes==null||nodes.isEmpty()||nodes.size()>512||!NativeAppGoal.XIAOMI_PACKAGE.equals(pkg)
+                ||selectedTitle==null||selectedTitle.isEmpty()||selectedTitle.length()>256
+                ||bounds==null||bounds.size()!=4||window<0)return null;
+        Map<String,Map<?,?>> raw=new LinkedHashMap<>();
+        for(Object value:nodes){
+            if(!(value instanceof Map))return null;Map<?,?> r=(Map<?,?>)value;
+            Object path=r.get("path");
+            if(!(path instanceof String)||!((String)path).matches("0(?:/(?:0|[1-9][0-9]{0,2}))*")
+                    ||raw.put((String)path,r)!=null||!pkg.equals(r.get("package"))||!eq(r,"window_id",window)
+                    ||XiaomiSearchCardFacts.sealedBounds(r)==null)return null;
+            for(String k:new String[]{"text","description","view_id","class","parent_class"})if(!(r.get(k) instanceof String))return null;
+            for(String k:new String[]{"visible","enabled","password","editable","focused","selected","checkable","checked","clickable","action_click","scrollable"})
+                if(!(r.get(k) instanceof Boolean))return null;
+            if(!(r.get("children") instanceof Integer||r.get("children") instanceof Long))return null;
+            long count=((Number)r.get("children")).longValue();if(count<0||count>512)return null;
+        }
+        Map<?,?> root=raw.get("0"),block=raw.get("0/0");
+        for(Object b:bounds)if(!(b instanceof Integer||b instanceof Long))return null;
+        if(!XiaomiSearchCardFacts.sealedBox(root,((Number)bounds.get(0)).intValue(),((Number)bounds.get(1)).intValue(),
+                ((Number)bounds.get(2)).intValue(),((Number)bounds.get(3)).intValue())
+                ||!passive(root,"android.widget.FrameLayout",false,false)||!empty(root)
+                ||!(passive(block,"android.widget.ScrollView",false,true)||passive(block,"android.widget.ScrollView",false,false))
+                ||!empty(block)||!inside(block,root))return null;
+        if(edge(root,0)!=0||edge(root,1)!=0||edge(root,2)>8192||edge(root,3)>8192)return null;
+        Map<?,?> title=null,price=null,mirror=null,cartButton=null,buyButton=null;int titleCount=0,footerCart=0,footerBuy=0;
+        List<Map<?,?>> descriptions=new ArrayList<>();
+        for(Map.Entry<String,Map<?,?>> entry:raw.entrySet()){
+            String p=entry.getKey();Map<?,?> r=entry.getValue();int count=((Number)r.get("children")).intValue();
+            for(int i=0;i<count;i++)if(!raw.containsKey(p+"/"+i))return null;
+            if(!"0".equals(p)){
+                Map<?,?> parent=raw.get(parent(p));int ordinal=index(p);
+                if(parent==null||ordinal<0||number(parent,"children")<=ordinal||!parent.get("class").equals(r.get("parent_class")))return null;
+            }
+            if(!Boolean.TRUE.equals(r.get("visible")))continue;
+            if(!inside(r,root)||Boolean.TRUE.equals(r.get("password"))||Boolean.TRUE.equals(r.get("editable"))
+                    ||((String)r.get("class")).matches(".*(?:Dialog|EditText|WebView).*"))return null;
+            String text=(String)r.get("text"),description=(String)r.get("description");
+            if((text+"\n"+description).matches("(?s).*(?:提交订单|确认订单|订单支付|确认支付|选择配送地址|新增收货地址|小米账号登录).*"))return null;
+            if(selectedTitle.equals(text)){
+                titleCount++;title=r;
+                if(!plainText(r)||!"0/0".equals(parent(p))||!inside(r,block))return null;
+            }
+            if(PRICE.matcher(description).matches()){
+                descriptions.add(r);
+                if("0/0".equals(parent(p))){if(price!=null)return null;price=r;}
+            }else if(description.matches("(?s).*(?:[¥￥][0-9]|[0-9]元).*"))return null;
+            if("加入购物车".equals(text)||"立即购买".equals(text)){
+                Map<?,?> parent=raw.get(parent(p));
+                if(!plainText(r)||!passive(parent,VIEW,true,false)||!empty(parent)||!eq(parent,"children",1)
+                        ||!"0".equals(parent((String)parent.get("path")))||!inside(r,parent)
+                        ||edge(parent,1)<edge(block,3))return null;
+                if("加入购物车".equals(text)){footerCart++;cartButton=parent;}else{footerBuy++;buyButton=parent;}
+            }
+        }
+        if(cartButton==null||buyButton==null||edge(cartButton,2)>edge(buyButton,0)
+                ||Math.min(edge(cartButton,3),edge(buyButton,3))<=Math.max(edge(cartButton,1),edge(buyButton,1)))return null;
+        if(titleCount!=1||price==null||footerCart!=1||footerBuy!=1||!passive(price,VIEW,false,false)
+                ||!"".equals(price.get("text"))||!"".equals(price.get("view_id"))||!inside(price,block)
+                ||edge(price,3)>=edge(title,1)||index((String)price.get("path"))>=index((String)title.get("path")))return null;
+        String pricePath=(String)price.get("path"),description=(String)price.get("description");
+        Matcher money=PRICE.matcher(description);
+        if(!money.matches()||new java.math.BigDecimal(money.group(1)).signum()<=0
+                ||money.group(2)!=null&&new java.math.BigDecimal(money.group(2)).signum()<=0)return null;
+        if(descriptions.size()==2){
+            mirror=descriptions.get(0)==price?descriptions.get(1):descriptions.get(0);
+            if(!pricePath.equals(parent((String)mirror.get("path")))||!passive(mirror,VIEW,false,false)
+                    ||!"".equals(mirror.get("text"))||!"".equals(mirror.get("view_id"))
+                    ||!description.equals(mirror.get("description"))||!inside(mirror,price))return null;
+        }else if(descriptions.size()!=1)return null;
+        // No second title/amount association is admitted between this price
+        // and title. Promotions are preserved as text, never used as price.
+        int pi=index(pricePath),ti=index((String)title.get("path"));
+        if(ti-pi>8)return null;
+        for(int i=pi+1;i<ti;i++){
+            Map<?,?> r=raw.get("0/0/"+i);
+            if(r==null||!Boolean.TRUE.equals(r.get("visible"))||!inside(r,block)||edge(r,1)<edge(price,3)
+                    ||edge(r,3)>edge(title,1)||((String)r.get("text")).matches("(?s).*[¥￥][0-9].*"))return null;
+        }
+        List<Map<String,Object>> features=new ArrayList<>();
+        int previous=edge(title,3),children=(int)number(block,"children");
+        for(int i=ti+1;i<children;i++){
+            Map<?,?> r=raw.get("0/0/"+i);
+            if(r==null)return null;
+            if(!plainText(r)||!inside(r,block)||edge(r,1)<previous)break;
+            String text=(String)r.get("text");
+            if(text.isEmpty())continue;
+            if(!literalText(text)||text.matches("(?s).*(?:已选|配送|收货|购物车|立即购买|提交|支付|[¥￥][0-9]).*"))break;
+            if(features.size()>=12)return null;features.add(fact(r,"text"));previous=edge(r,3);
+        }
+        if(features.isEmpty())return null;
+        Map<String,Object> out=new LinkedHashMap<>();
+        out.put("schema",FACTS);out.put("page_kind","selected_native_detail");out.put("product_title",selectedTitle);
+        out.put("amount",money.group(1));out.put("currency","CNY");
+        out.put("comparison_amount",money.group(2));out.put("comparison_kind",money.group(2)==null?null:"observed_strikethrough_price_description");
+        out.put("product_block_path","0/0");out.put("complete_raw_nodes",raw.size());
+        out.put("title_source",fact(title,"text"));out.put("price_source",fact(price,"description"));
+        out.put("mirror_price_source",mirror==null?null:fact(mirror,"description"));out.put("detail_sources",Collections.unmodifiableList(features));
+        out.put("price_read_from_complete_description",true);out.put("merged_rich_text_used_as_amount",false);
+        out.put("query_relevance_verified",false);out.put("selected_sku_verified",false);out.put("stock_verified",false);
+        out.put("checkout_price_verified",false);out.put("order_or_payment_verified",false);
+        out.put("creates_node_reference",false);out.put("grants_action_authority",false);
+        return Collections.unmodifiableMap(out);
     }
-    private static JSONObject observationRef(JSONObject obs)throws Exception{
-        return new JSONObject().put("observation_id",s(obs,"observation_id")).put("graph_sha256",s(obs,"graph_sha256"))
-                .put("window_set_sha256",s(obs,"window_set_sha256")).put("window_id",n(obs,"window_id"))
-                .put("task_id_android",n(obs,"task_id_android")).put("task_token_id",s(obs.getJSONObject("window_after"),"task_token_id"))
-                .put("parent_task_id",n(obs.getJSONObject("window_after"),"parent_task_id"))
-                .put("started_elapsed_ms",n(obs,"started_elapsed_ms")).put("finished_elapsed_ms",n(obs,"finished_elapsed_ms"));
+
+    /** Initial-page recognition only. It never asserts that this is the
+     * requested product or grants a Back; the original live Grant does that. */
+    static Map<String,Object> initialDetail(JSONArray rows,int window){
+        try{
+            GeneralAppShoppingPreview.Tree tree=new GeneralAppShoppingPreview.Tree(rows,window);
+            CtripFlightFields.Node root=tree.path("0");
+            if(root.left!=0||root.top!=0||root.right<=0||root.bottom<=0||root.right>8192||root.bottom>8192)return null;
+            List<?> neutral=tree.neutralRows();Map<String,Object> found=null;int firstTitle=Integer.MAX_VALUE;
+            for(CtripFlightFields.Node n:tree.tree.nodes){
+                if(!"0/0".equals(parent(n.path))||!TEXT.equals(n.clazz)||n.text.isEmpty())continue;
+                Map<String,Object> f=detailFacts(neutral,n.text,NativeAppGoal.XIAOMI_PACKAGE,window,
+                        Arrays.asList(root.left,root.top,root.right,root.bottom));
+                if(f!=null&&index(n.path)<firstTitle){found=f;firstTitle=index(n.path);}
+            }
+            return found;
+        }catch(Exception unsupported){return null;}
     }
-    private static boolean contains(JSONArray values,String target)throws Exception{
-        for(int i=0;i<values.length();i++)if(target.equals(values.get(i)))return true;return false;
+    static JSONObject initialDetailBackWindow(JSONArray rows,JSONArray windows,int display,int window,int task,
+            int width,int height,int rotation){
+        try{
+            need(display>1&&window>=0&&task>0&&width>0&&height>0&&width<=8192&&height<=8192
+                    &&(long)width*height<=24000000L&&rotation>=0&&rotation<=3,"INITIAL_DETAIL_DISPLAY");
+            Map<String,Object> facts=initialDetail(rows,window);
+            need(facts!=null&&windows!=null&&windows.length()==1&&rows.toString().getBytes(StandardCharsets.UTF_8).length<=65536,
+                    "INITIAL_COMPLETE_NATIVE_DETAIL");
+            GeneralAppShoppingPreview.Tree tree=new GeneralAppShoppingPreview.Tree(rows,window);
+            CtripFlightFields.Node root=tree.path("0");
+            need(root.left==0&&root.top==0&&root.right==width&&root.bottom==height,"INITIAL_DETAIL_FULL_WINDOW");
+            JSONObject w=windows.getJSONObject(0);
+            need(w.getInt("id")==window&&w.getInt("display")==display&&w.getInt("task")==task
+                    &&w.getInt("type")==1&&w.getInt("layer")==0&&w.getBoolean("focused")
+                    &&NativeAppGoal.XIAOMI_PACKAGE.equals(w.getString("package"))
+                    &&"小米商城".equals(w.getString("title"))&&w.getBoolean("root_refreshed")
+                    &&w.getInt("root_window")==window&&("0 0 "+width+" "+height).equals(w.getString("bounds")),
+                    "INITIAL_DETAIL_WINDOW_METADATA");
+            w.getBoolean("active");
+            return new JSONObject().put("schema","hepta.product-initial-detail-back-window.v1")
+                    .put("display_id",display).put("width",width).put("height",height).put("rotation",rotation)
+                    .put("window_id",window).put("task_id_android",task).put("bounds",new JSONArray().put(0).put(0).put(width).put(height))
+                    .put("complete_native_detail_window",true).put("detail_facts",new JSONObject(facts))
+                    .put("requested_product_match_claimed",false).put("semantic_overlay_classification",JSONObject.NULL)
+                    .put("serialized_evidence_grants_authority",false);
+        }catch(Exception unsupported){return null;}
     }
-    static String sha(String text){return GeneralAppContract.sha(text.getBytes(StandardCharsets.UTF_8));}
-    static JSONObject copy(JSONObject v)throws Exception{return new JSONObject(v.toString());}
-    static Object nullable(JSONObject v)throws Exception{return v==null?JSONObject.NULL:copy(v);}
-    static String s(JSONObject v,String key)throws Exception{Object out=v.get(key);need(out instanceof String,"STRING_"+key);return (String)out;}
-    static long n(JSONObject v,String key)throws Exception{Object out=v.get(key);need(out instanceof Integer||out instanceof Long,"INTEGER_"+key);return ((Number)out).longValue();}
-    static boolean bool(JSONObject v,String key)throws Exception{Object out=v.get(key);need(out instanceof Boolean,"BOOLEAN_"+key);return Boolean.TRUE.equals(out);}
-    static boolean id(String s){return s!=null&&s.matches("[0-9a-f]{32}");}
-    static boolean hash(String s){return s!=null&&s.matches("[0-9a-f]{64}");}
-    static boolean uuid(String s){return s!=null&&s.matches("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}");}
-    static void need(boolean value,String code){if(!value)throw new IllegalStateException("GENERAL_PRODUCT_READONLY_DETAIL_"+code);}
+    static Map<String,Object> existingResults(JSONArray rows,int window){
+        try{
+            GeneralAppShoppingPreview.Tree tree=new GeneralAppShoppingPreview.Tree(rows,window);
+            CtripFlightFields.Node root=tree.path("0"),header=tree.path("0/0/0/0/0"),text=tree.path("0/0/0/0/0/0");
+            need(root.left==0&&root.top==0&&root.right<=8192&&root.bottom<=8192
+                    &&readOnlyCard(tree,header),"EXISTING_RESULTS_HEADER");
+            return XiaomiProductSearchResults.inspect(tree.neutralRows(),NativeAppGoal.XIAOMI_PACKAGE,window,
+                    new int[]{root.left,root.top,root.right,root.bottom},text.text);
+        }catch(Exception unsupported){return null;}
+    }
+    static String summary(Map<?,?> facts,String query){
+        if(facts==null||!FACTS.equals(facts.get("schema"))||!(facts.get("detail_sources") instanceof List))return null;
+        StringBuilder s=new StringBuilder("小米商城搜索“").append(query).append("”后，本次选择的商品详情页显示：")
+                .append(facts.get("product_title")).append("，人民币 ").append(facts.get("amount")).append(" 元。页面可见详情：");
+        List<?> rows=(List<?>)facts.get("detail_sources");
+        if(rows.isEmpty()||rows.size()>12)return null;
+        for(int i=0;i<rows.size();i++){if(!(rows.get(i) instanceof Map))return null;if(i>0)s.append("；");s.append(((Map<?,?>)rows.get(i)).get("value"));}
+        return s.append("。此为当前详情展示信息，未核验商品匹配、库存、所选规格或结算价；未加购、下单或支付。").toString();
+    }
+    private static boolean readOnlyCard(GeneralAppShoppingPreview.Tree tree,CtripFlightFields.Node card){
+        for(CtripFlightFields.Node n:tree.tree.nodes)if(n==card||n.path.startsWith(card.path+"/")){
+            JSONObject raw=tree.raw.get(n.id);
+            if(raw==null||!raw.optString("hint").isEmpty()||!n.resource.isEmpty())return false;
+            String text=GeneralAppActionPolicy.normalize(n.text+" "+n.description);
+            if(text.matches(".*(?:支付|付款|下单|提交订单|确认订单|购买|结算|订购|预订|预约|提交|确认|确定|领取|转账|汇款|发送|发布|删除|清空|格式化|卸载|分享|上传|授权|同意|允许|登录|登陆|注册|订阅|绑定|解绑|退出账号|退出登录|payment|pay now|buy now|purchase|checkout|place order|submit order|transfer|send|publish|delete|remove|erase|format|uninstall|share|upload|grant|allow|agree|sign.?in|log.?in|sign.?up|subscribe|sign.?out|log.?out).*"))return false;
+        }
+        return true;
+    }
+    private static boolean literalText(String s){return s!=null&&!s.isEmpty()&&s.length()<=512&&!s.contains("…")
+            &&GeneralAppTextContract.permitsTypeText(s)&&!s.matches("(?s).*[\\x00-\\x1f\\x7f].*");}
+    private static boolean plainText(Map<?,?> r){return passive(r,TEXT,false,false)&&eq(r,"children",0)
+            &&"".equals(r.get("description"))&&"".equals(r.get("view_id"));}
+    private static boolean passive(Map<?,?> r,String c,boolean click,boolean scroll){return XiaomiSearchCardFacts.sealedPassive(r,c,click,scroll);}
+    private static boolean eq(Map<?,?> r,String k,long value){return XiaomiSearchCardFacts.sealedInteger(r,k,value);}
+    private static boolean inside(Map<?,?> r,Map<?,?> p){return XiaomiSearchCardFacts.sealedInside(r,p);}
+    private static boolean empty(Map<?,?> r){return r!=null&&"".equals(r.get("text"))&&"".equals(r.get("description"))&&"".equals(r.get("view_id"));}
+    private static int edge(Map<?,?> r,int i){return XiaomiSearchCardFacts.sealedCoordinate(XiaomiSearchCardFacts.sealedBounds(r),i);}
+    private static String parent(String p){int i=p.lastIndexOf('/');return i<0?"":p.substring(0,i);}
+    private static int index(String p){try{return Integer.parseInt(p.substring(p.lastIndexOf('/')+1));}catch(NumberFormatException e){return -1;}}
+    private static Map<String,Object> fact(Map<?,?> r,String field){Map<String,Object> v=new LinkedHashMap<>();
+        v.put("path",r.get("path"));v.put("field",field);v.put("value",r.get(field));
+        v.put("bounds",Collections.unmodifiableList(new ArrayList<Object>((List<?>)r.get("bounds"))));return Collections.unmodifiableMap(v);}
+    private static boolean id(String s){return s!=null&&s.matches("[0-9a-f]{32}");}
+    private static boolean digest(String s){return s!=null&&s.matches("[0-9a-f]{64}");}
+    private static boolean uuid(String s){return s!=null&&s.matches("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}");}
+    private static long number(Map<?,?> v,String k){Object n=v==null?null:v.get(k);return n instanceof Integer||n instanceof Long?((Number)n).longValue():Long.MIN_VALUE;}
+    private static String sha(String s){return GeneralAppContract.sha(s.getBytes(StandardCharsets.UTF_8));}
+    private static void need(boolean yes,String why){if(!yes)throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_"+why);}
+    @SuppressWarnings("unchecked") private static Map<String,Object> cast(Object x){return (Map<String,Object>)x;}
+    private static Object toValue(Object x){
+        if(x==null||x==JSONObject.NULL)return null;
+        if(x instanceof JSONObject){Map<String,Object> v=new LinkedHashMap<>();JSONObject j=(JSONObject)x;
+            Iterator<String> keys=j.keys();while(keys.hasNext()){String k=keys.next();v.put(k,toValue(j.opt(k)));}return v;}
+        if(x instanceof JSONArray){List<Object> v=new ArrayList<>();JSONArray a=(JSONArray)x;for(int i=0;i<a.length();i++)v.add(toValue(a.opt(i)));return v;}
+        return x;
+    }
+    private static long exactLong(JSONObject value,String key)throws Exception{
+        Object result=value.get(key);need(result instanceof Integer||result instanceof Long,"INTEGER_"+key);
+        return ((Number)result).longValue();
+    }
+    private static boolean same(Object a,Object b){
+        a=toValue(a);b=toValue(b);
+        if(a==null||b==null)return a==b;
+        if(a instanceof Map&&b instanceof Map){Map<?,?> x=(Map<?,?>)a,y=(Map<?,?>)b;
+            if(!x.keySet().equals(y.keySet()))return false;for(Object k:x.keySet())if(!same(x.get(k),y.get(k)))return false;return true;}
+        if(a instanceof List&&b instanceof List){List<?> x=(List<?>)a,y=(List<?>)b;
+            if(x.size()!=y.size())return false;for(int i=0;i<x.size();i++)if(!same(x.get(i),y.get(i)))return false;return true;}
+        if((a instanceof Integer||a instanceof Long)&&(b instanceof Integer||b instanceof Long))return ((Number)a).longValue()==((Number)b).longValue();
+        return a.equals(b);
+    }
+
 }

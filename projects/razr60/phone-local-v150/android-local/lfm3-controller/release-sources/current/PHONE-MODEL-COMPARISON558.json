@@ -1,0 +1,114 @@
+{
+  "business_scope": "Notally create, save, leave list and reopen exact title/body only; no all-App claim",
+  "controlled_cross_model_benchmark": false,
+  "installed_apk_sha256": "185f0a0b71a28a9d353723280a93201cd12f87cb1657edc8c99d68cf0a1f27c5",
+  "memory_interpretation": "System MemAvailable samples and child PSS are not complete model residency, DSP allocation or peak RAM measurements.",
+  "new_model_runs": 0,
+  "new_phone_operations": 0,
+  "prompts_tokenizers_and_generation_limits_differ": true,
+  "reason": "Broader currently verified tool domains, less storage and observed system memory pressure, shorter first token latency in these two original trials; not a universal model-quality ranking.",
+  "recommended_default": "qwen3.5-4b-q4_0",
+  "results": {
+    "mini5": {
+      "accepted_tool_inputs": 5,
+      "available_memory_samples": [
+        {
+          "kernel_available_bytes": 9461923840,
+          "phase": "before_launch"
+        },
+        {
+          "kernel_available_bytes": 3076874240,
+          "phase": "ready"
+        },
+        {
+          "kernel_available_bytes": 3084853248,
+          "phase": "before_run"
+        },
+        {
+          "kernel_available_bytes": 2995027968,
+          "phase": "after_run"
+        }
+      ],
+      "business_goal_verified": true,
+      "child_pss_maximum_bytes": 209458176,
+      "complete_ram_peak_measured": false,
+      "decode_ms": 2354.999,
+      "decode_tokens_per_second_calculated": 17.83440247745328,
+      "dsp_attributed_bytes_measured": false,
+      "external_model_used": false,
+      "generated_tokens": 42,
+      "model_decisions": 1,
+      "model_exit_code": 0,
+      "model_process_exit_observed": true,
+      "model_profile": "minicpm5-moe15b-q3k-compact-r1",
+      "native_receipt": {
+        "bytes": 1791,
+        "sha256": "d103c907df8395921d620b1cd46c5cf467d621dab00df5c5a603ec7549f686d8"
+      },
+      "native_terminal": {
+        "bytes": 1200,
+        "sha256": "e1048cb9bf604902e8f51c227578bf0f54d813bbbd433dde4ca7813442c2cfa9"
+      },
+      "original_app": {
+        "bytes": 211963,
+        "sha256": "a22be68d946d1fa0bc6cea1062c1e675018182fa3ef3006bb94253d701a54362"
+      },
+      "original_capture": {
+        "bytes": 2183990,
+        "sha256": "a4ce77645f98ffa442fbe27975fe68aa52534184a559b30da74aab64df861412"
+      },
+      "physical_inputs": 0,
+      "prepare_elapsed_ms": 12439,
+      "prompt_ms": 3115.952,
+      "prompt_tokens": 240,
+      "system_memory_sample_count": 57,
+      "system_minimum_available_bytes": 2739036160,
+      "ttft_ms": 3122
+    },
+    "qwen": {
+      "accepted_tool_inputs": 5,
+      "app_request_elapsed_ms": 17412,
+      "available_memory_after_bytes": 5680496640,
+      "available_memory_before_bytes": 9385807872,
+      "business_goal_verified": true,
+      "complete_ram_peak_measured": false,
+      "decode_tokens_per_second_reported": 16.406759584949,
+      "external_model_used": false,
+      "generated_tokens": 41,
+      "hardware_execution_independently_verified": false,
+      "model_decisions": 1,
+      "model_exit_code": 0,
+      "model_process_exit_observed": true,
+      "model_profile": "qwen3.5-4b-q4_0",
+      "native_receipt_container": {
+        "bytes": 14201,
+        "sha256": "5875b67588009c35a6ae17e51ccc8cb3164a8b48b73af412f64803a79bcfa556"
+      },
+      "original_app": {
+        "bytes": 217266,
+        "sha256": "e5dd23bd622b59d639f3ab29066197296e664382bdded364b7a30555a7fcbb01"
+      },
+      "original_capture": {
+        "bytes": 1940326,
+        "sha256": "71d775d8d7e240ca04d582bbbec04eb279550deae2ea206482444cd211d4392c"
+      },
+      "physical_inputs": 0,
+      "prompt_prefill_tokens_per_second_reported": 436.9424644780069,
+      "prompt_tokens": 214,
+      "resolved_device": "HTP0",
+      "ttft_ms": 576.948
+    }
+  },
+  "same_note_body": true,
+  "same_note_title": false,
+  "schema": "hepta.public.actual558.phone-model-comparison.v1",
+  "trials_per_model": 1,
+  "version_tested": 558,
+  "original_summary": {
+    "bytes": 4575,
+    "sha256": "dbe4898c6e167d3eab306f6b64d38972efba53fcef23eb02992ba3154d200d68"
+  },
+  "private_task_identifiers_included": false,
+  "private_paths_included": false,
+  "note_text_included": false
+}

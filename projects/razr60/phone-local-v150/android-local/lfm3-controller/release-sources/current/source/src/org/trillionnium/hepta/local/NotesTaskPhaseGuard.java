@@ -38,6 +38,10 @@ public final class NotesTaskPhaseGuard {
             if(facts!=null&&facts.domainValid){
                 if(!facts.launchProved){
                     if(ownerTitleUnsupported(facts))phase="named_title_adapter_unavailable";
+                    else if(motoWelcomeTitle(frame)){
+                        item=motoWelcomeContinue(frame);
+                        phase=item==null?"notes_setup_observation_required":"initialize_text_notes_welcome";
+                    }
                     else{phase="create_required";create=true;}
                 }
                 else if(facts.opaqueExit(frame))phase="leave_opaque_created_editor_once";
@@ -50,6 +54,54 @@ public final class NotesTaskPhaseGuard {
             }
         }
         return new Projection(this,frame,phase,create,item,facts);
+    }
+    /** Read-only recognition of the exact complete first-use notice from the
+     * installed work-profile Moto package. This is not system-permission consent,
+     * a cloud-backup grant, an editor proof, or an automatically executed click. */
+    private static boolean motoWelcomeTitle(NotesCompletionEvidence.Frame frame){
+        if(frame==null||frame.profileTarget==null||!NotesCompletionEvidence.NOTES.equals(frame.packageName))return false;
+        try{org.trillionnium.hepta.background.ProfileNotesTarget.requireTarget(frame.profileTarget);}
+        catch(RuntimeException foreign){return false;}
+        if(frame.nodes==null)return false;
+        for(NotesCompletionEvidence.Node node:frame.nodes)
+            if(node!=null&&NotesCompletionEvidence.NOTES.equals(node.packageName)
+                    &&"android.widget.TextView".equals(node.className)&&"android:id/title".equals(node.viewId)
+                    &&"欢迎使用 Moto 笔记".equals(node.text))return true;
+        return false;
+    }
+    private static final String[][] MOTO_WELCOME_ROWS={
+        {"欢迎使用 Moto 笔记","android:id/title","android.widget.TextView","0/0"},
+        {"","com.motorola.stylus:id/message_scroller","android.widget.ScrollView","0/1"},
+        {"* 点击“同意并继续”，表示您已了解并同意上述权限的使用及授予说明，并开始使用应用。","com.motorola.stylus:id/button_message","android.widget.TextView","0/2"},
+        {"不同意","android:id/button2","android.widget.Button","0/3"},
+        {"同意并继续","android:id/button1","android.widget.Button","0/4"},
+        {"您可以使用本应用记录文字、图片、语音等笔记。我们非常重视您的个人信息安全。您可以通过阅读 《 Moto 笔记隐私政策》 了解本应用对您个人信息的收集、使用或传输详情。","com.motorola.stylus:id/privacy_agreement","android.widget.TextView","0/1/0"},
+        {"本应用需要联网以及您的授权获取个人信息，以提供完整的功能及服务，具体内容如下：","","android.widget.TextView","0/1/1"},
+        {"联网","com.motorola.stylus:id/permission_title","android.widget.TextView","0/1/2"},
+        {"用于备份和恢复您的笔记。联网将会将您的个人笔记备份到云端，在需要的时候通过网络下载到 Moto 设备上。所有的数据仅用于笔记的备份和恢复，不会用做其他用途。","com.motorola.stylus:id/permission_desc","android.widget.TextView","0/1/3"},
+        {"打开摄像头","com.motorola.stylus:id/permission_title","android.widget.TextView","0/1/4"},
+        {"用于向笔记中添加照片","com.motorola.stylus:id/permission_desc","android.widget.TextView","0/1/5"},
+        {"开启本地录音","com.motorola.stylus:id/permission_title","android.widget.TextView","0/1/6"},
+        {"用于录制录音笔记","com.motorola.stylus:id/permission_desc","android.widget.TextView","0/1/7"},
+        {"读写音频文件","com.motorola.stylus:id/permission_title","android.widget.TextView","0/1/8"},
+        {"用于录制录音笔记","com.motorola.stylus:id/permission_desc","android.widget.TextView","0/1/9"},
+        {"读写照片和视频","com.motorola.stylus:id/permission_title","android.widget.TextView","0/1/10"},
+        {"用于将手机中的图片添加到笔记中","com.motorola.stylus:id/permission_desc","android.widget.TextView","0/1/11"}
+    };
+    private static String motoWelcomeContinue(NotesCompletionEvidence.Frame frame){
+        if(!motoWelcomeTitle(frame)||!frame.metadataObserved||frame.windowType!=1||frame.displayId<=1
+                ||frame.nodesTruncated||frame.nodes.size()!=MOTO_WELCOME_ROWS.length)return null;
+        Set<String> ids=new java.util.HashSet<String>();
+        for(int i=0;i<MOTO_WELCOME_ROWS.length;i++){
+            NotesCompletionEvidence.Node node=frame.nodes.get(i);String[] expected=MOTO_WELCOME_ROWS[i];
+            if(node==null||node.id==null||node.id.isEmpty()||!ids.add(node.id)
+                    ||!NotesCompletionEvidence.NOTES.equals(node.packageName)
+                    ||!java.util.Objects.equals(expected[0],node.text)||!java.util.Objects.equals(expected[1],node.viewId)
+                    ||!java.util.Objects.equals(expected[2],node.className)||!java.util.Objects.equals(expected[3],node.nativeTreePath)
+                    ||!node.enabled||node.password||node.editable||node.clickable!=(i==3||i==4)||node.scrollable!=(i==1)
+                    ||node.left<0||node.top<0||node.right<=node.left||node.bottom<=node.top)return null;
+        }
+        return frame.nodes.get(4).id;
     }
     private boolean ownerTitleUnsupported(TaskCompletionGate.NotesPhase facts){
         return contract.title!=null&&!facts.namedTitleIntentSupported;
@@ -101,7 +153,9 @@ public final class NotesTaskPhaseGuard {
          * or list narrows this task only; no action or target is added. */
         public Set<String> toolMask(){
             if("verify_reopened_editor".equals(phase))return Collections.singleton("done");
-            if("await_created_editor".equals(phase)||"await_created_title".equals(phase)||"named_title_adapter_unavailable".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
+            if("initialize_text_notes_welcome".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
+                    java.util.Arrays.asList("click","wait","done")));
+            if("notes_setup_observation_required".equals(phase)||"await_created_editor".equals(phase)||"await_created_title".equals(phase)||"named_title_adapter_unavailable".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
                     java.util.Arrays.asList("wait","done")));
             if("leave_created_editor".equals(phase)||"leave_opaque_created_editor_once".equals(phase))return Collections.unmodifiableSet(new TreeSet<String>(
                     java.util.Arrays.asList("back","wait","done")));
@@ -120,7 +174,7 @@ public final class NotesTaskPhaseGuard {
         public Set<String> clicks(Set<String> supplied){
             Set<String> out=new TreeSet<String>(supplied);
             if(!owner.supported())return out;
-            if("reopen_saved_item".equals(phase)||"reopen_newly_inserted_item".equals(phase))out.retainAll(Collections.singleton(listItem));else out.clear();
+            if("initialize_text_notes_welcome".equals(phase)||"reopen_saved_item".equals(phase)||"reopen_newly_inserted_item".equals(phase))out.retainAll(Collections.singleton(listItem));else out.clear();
             return out;
         }
         /** This literal-body contract supplies its entire text once through
@@ -188,10 +242,17 @@ public final class NotesTaskPhaseGuard {
                 o.put("task_tool_filter",toolMask());
                 o.put("direct_text_replacement_allowed",false);o.put("notes_create_expected_text",createAllowed?owner.contract.body:null);
                 o.put("next_goal",nextGoal());
+                if("initialize_text_notes_welcome".equals(phase)){
+                    o.put("initialization_scope","exact_moto_text_notes_first_use_notice");o.put("initialization_continue_node_id",listItem);
+                    o.put("model_selection_required",true);o.put("grants_system_permission_authority",false);
+                    o.put("grants_cloud_backup_or_login_authority",false);o.put("provides_editor_or_completion_proof",false);
+                }
             }
             return o;
         }
         private String nextGoal(){
+            if("initialize_text_notes_welcome".equals(phase))return "当前为已完整核对的 Moto 笔记首次使用说明页。可由本地模型选择当前AX中的唯一“同意并继续”控件，作为本次文本笔记的必要初始化；没有自动点击。此说明确认不等于系统权限已授予、云备份已开启或编辑器已可写。继续后必须重新观察；不得开启云同步、登录，或授予本次文本笔记不需要的摄像、录音、音频和照片权限。不得在此页发出 notes.create；未知条款或其他App不能使用此准入。";
+            if("notes_setup_observation_required".equals(phase))return "发现 Moto 笔记欢迎页，但完整说明或唯一继续控件没有通过核对。只能重新观察或如实结束；不能自动同意未知条款、授权权限或发出 notes.create。";
             if(owner.contract.title!=null&&"create_required".equals(phase))return "由模型选择 notes.create，text 逐字传入 OWNER 正文。同一固定 Intent 将按完整 OWNER 独立附送已核验的标题，不能把标题合入正文或增加 JSON 字段。后续仍须观察保存列表并重新打开核对两项。";
             if("await_created_title".equals(phase))return "本次新建已派发且正文可见，但独立标题尚未逐字匹配。只能重新观察或如实结束，不能重发创建、修改其它笔记或把正文当作标题。";
             if("named_title_adapter_unavailable".equals(phase))return "当前安装身份没有已核验的独立标题入口；不得丢弃标题、改写正文或使用主屏幕。";

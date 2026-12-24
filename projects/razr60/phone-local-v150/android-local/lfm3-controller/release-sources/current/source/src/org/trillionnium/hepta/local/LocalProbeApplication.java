@@ -15,6 +15,7 @@ public final class LocalProbeApplication extends Application {
     private GuiOwlModelOnlySession guiOwlModelOnly;
     private volatile BackgroundPermissionSession backgroundPermission;
     private ExplicitReadOnlySession explicitReadOnly;
+    private ContactsModelReadSession contactsModelRead;
     private ExplicitAgentSession explicitAgent;
     private GeneralAppSession generalApp;
     private volatile boolean permissionInitialized;
@@ -57,6 +58,22 @@ public final class LocalProbeApplication extends Application {
     public synchronized Mobi048AppModelEngine mobi048Diagnostic(){initializeSessions();return mobi048Diagnostic;}
     public synchronized BackgroundPermissionSession backgroundPermissionPreparation(){initializeSessions();return backgroundPermission;}
     synchronized ExplicitReadOnlySession explicitReadOnlySession(){initializeSessions();return explicitReadOnly;}
+    synchronized ContactsModelReadSession contactsModelReadSession(){initializeSessions();return contactsModelRead;}
+    ContactsModelReadSession contactsModelReadWithoutInitialize(){return contactsModelRead;}
+    void requireContactsModelReadIdle(boolean recovering){
+        recoveryMainThread();initializeSessions();HeptaAccessibilityService service=HeptaAccessibilityService.connected();
+        if((!recovering&&service==null)||(service!=null&&!service.modelSettingsIdle())
+                ||tasks.isRunning()||tasks.isBlocked()||tasks.isRecovering()||tasks.hasBackgroundLease()
+                ||!otherDiagnosticsCleanWithoutExplicit()||modelSettings.isBusy()||modelImport.isBusy()
+                ||recoveryBarrier!=null||controlRecoveryAttempt!=null||controlRecoveryCallbackFailed
+                ||backgroundRecoveryAttempt!=null||backgroundRecoveryCloseFailed
+                ||explicitReadOnly.running()||ExplicitReadOnlySession.hasPending(this)
+                ||explicitAgent.running()||ExplicitAgentSession.hasPending(this)||GeneralAppSession.blocksWork(this)
+                ||contactsModelRead.running()||!model.settingsAdmissionAvailable(false)
+                ||recovering!=ContactsModelReadSession.hasPending(this))
+            throw new IllegalStateException("原任务、模型或后台空间尚未退出；通讯录模型只读未开始");
+    }
+    boolean canUseContactsModelRead(boolean recovering){try{requireContactsModelReadIdle(recovering);return true;}catch(RuntimeException refused){return false;}}
     synchronized ExplicitAgentSession explicitAgentSession(){initializeSessions();return explicitAgent;}
     ExplicitAgentSession explicitAgentWithoutInitialize(){return explicitAgent;}
     synchronized GeneralAppSession generalAppSession(){initializeSessions();return generalApp;}
@@ -70,7 +87,7 @@ public final class LocalProbeApplication extends Application {
                 ||backgroundRecoveryAttempt!=null||backgroundRecoveryCloseFailed
                 ||explicitReadOnly.running()||ExplicitReadOnlySession.hasPending(this)
                 ||explicitAgent.running()||ExplicitAgentSession.hasPending(this)||generalApp.running()||generalApp.cancellationPending()
-                ||!model.settingsAdmissionAvailable(false)||recovering!=GeneralAppSession.hasPending(this))
+                ||ContactsModelReadSession.blocksWork(this)||!model.settingsAdmissionAvailable(false)||recovering!=GeneralAppSession.hasPending(this))
             throw new IllegalStateException("任务、模型、权限或其他后台空间尚未空闲");
     }
     boolean canUseGeneralApp(boolean recovering){try{requireGeneralAppIdle(recovering);return true;}catch(RuntimeException refused){return false;}}
@@ -83,7 +100,7 @@ public final class LocalProbeApplication extends Application {
                 ||recoveryBarrier!=null||controlRecoveryAttempt!=null||controlRecoveryCallbackFailed
                 ||backgroundRecoveryAttempt!=null||backgroundRecoveryCloseFailed||explicitReadOnly.running()
                 ||ExplicitReadOnlySession.hasPending(this)||explicitAgent.running()
-                ||GeneralAppSession.blocksWork(this)||!model.settingsAdmissionAvailable(false)||recovering!=ExplicitAgentSession.hasPending(this))
+                ||GeneralAppSession.blocksWork(this)||ContactsModelReadSession.blocksWork(this)||!model.settingsAdmissionAvailable(false)||recovering!=ExplicitAgentSession.hasPending(this))
             throw new IllegalStateException("任务、模型、权限或其他后台空间尚未空闲");
     }
     boolean canUseExplicitAgent(boolean recovering){try{requireExplicitAgentIdle(recovering);return true;}catch(RuntimeException refused){return false;}}
@@ -97,7 +114,7 @@ public final class LocalProbeApplication extends Application {
                 ||recoveryBarrier!=null||controlRecoveryAttempt!=null||controlRecoveryCallbackFailed
                 ||backgroundRecoveryAttempt!=null||backgroundRecoveryCloseFailed||explicitReadOnly.running()
                 ||explicitAgent!=null&&explicitAgent.running()||ExplicitAgentSession.hasPending(this)
-                ||GeneralAppSession.blocksWork(this)||!model.settingsAdmissionAvailable(false)||recovering!=ExplicitReadOnlySession.hasPending(this))
+                ||GeneralAppSession.blocksWork(this)||ContactsModelReadSession.blocksWork(this)||!model.settingsAdmissionAvailable(false)||recovering!=ExplicitReadOnlySession.hasPending(this))
             throw new IllegalStateException("任务、模型、权限或其他后台空间尚未空闲");
     }
     boolean canUseExplicitReadOnly(boolean recovering){
@@ -202,7 +219,8 @@ public final class LocalProbeApplication extends Application {
                 ||ExplicitReadOnlySession.hasPending(app)
                 ||ExplicitAgentSession.blocksWork(app)&&!ExplicitAgentSession.modelCallAllowed(app)
                 ||GeneralAppSession.blocksWork(app)&&!GeneralAppSession.modelCallAllowed(app)&&!GeneralAppSession.preparationCallAllowed(app)
-                ||GuiOwlModelOnlySession.blocksWork(app)&&!GuiOwlModelOnlySession.modelCallAllowed(app);
+                ||GuiOwlModelOnlySession.blocksWork(app)&&!GuiOwlModelOnlySession.modelCallAllowed(app)
+                ||ContactsModelReadSession.blocksWork(app)&&!ContactsModelReadSession.modelCallAllowed(app)&&!ContactsModelReadSession.preparationCallAllowed(app);
     }
     static void requirePermissionPreparationIdle(android.content.Context context){
         if(permissionPreparationBlocks(context))throw new IllegalStateException("后台权限准备仍在运行或其进程退出未确认");
@@ -216,7 +234,7 @@ public final class LocalProbeApplication extends Application {
         android.content.Context app=context==null?null:context.getApplicationContext();
         if(!(app instanceof LocalProbeApplication)||scope==null
                 ||((LocalProbeApplication)app).permissionPreparationBlocksWork()
-                ||ExplicitReadOnlySession.hasPending(app)||ExplicitAgentSession.hasPending(app)||GeneralAppSession.blocksWork(app))
+                ||ExplicitReadOnlySession.hasPending(app)||ExplicitAgentSession.hasPending(app)||GeneralAppSession.blocksWork(app)||ContactsModelReadSession.blocksWork(app))
             throw new IllegalStateException("后台权限准备或原后台记录尚未空闲");
         scope.requireCurrent(app,choice,target);
     }
@@ -267,7 +285,8 @@ public final class LocalProbeApplication extends Application {
         return otherDiagnosticsCleanWithoutExplicit()&&!ExplicitReadOnlySession.hasPending(this)
                 &&(explicitReadOnly==null||!explicitReadOnly.running())
                 &&!ExplicitAgentSession.hasPending(this)&&(explicitAgent==null||!explicitAgent.running())
-                &&!GeneralAppSession.hasPending(this)&&(generalApp==null||!generalApp.running()&&!generalApp.cancellationPending());
+                &&!GeneralAppSession.hasPending(this)&&(generalApp==null||!generalApp.running()&&!generalApp.cancellationPending())
+                &&!ContactsModelReadSession.blocksWork(this);
     }
     private boolean otherDiagnosticsCleanWithoutExplicit(){
         return !GuiOwlModelOnlySession.blocksWork(this)&&mobi048RecoveryAttempt==null&&!mobi048RecoveryCloseFailed&&!permissionPreparationBlocksWork()&&!visualDiagnostic.isBlocked()&&!visualDiagnostic.isBusy()
@@ -620,6 +639,7 @@ public final class LocalProbeApplication extends Application {
         guiOwlModelOnly = new GuiOwlModelOnlySession(this,model);
         backgroundPermission = new BackgroundPermissionSession(this,model);
         explicitReadOnly = new ExplicitReadOnlySession(this);
+        contactsModelRead = new ContactsModelReadSession(this);
         explicitAgent = new ExplicitAgentSession(this);
         generalApp = new GeneralAppSession(this);
         permissionInitialized = true;

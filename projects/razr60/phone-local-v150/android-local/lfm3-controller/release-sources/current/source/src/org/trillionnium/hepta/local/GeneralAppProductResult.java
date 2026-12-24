@@ -37,11 +37,16 @@ final class GeneralAppProductResult {
     }
     static Map<String,Object> inspect(String owner,String pkg,Map<String,Object> context,List<?> nodes,
             GeneralAppProductQuery.Progress progress,long now,boolean cancelled){
+        return inspect(owner,pkg,context,nodes,progress,null,now,cancelled);
+    }
+    static Map<String,Object> inspect(String owner,String pkg,Map<String,Object> context,List<?> nodes,
+            GeneralAppProductQuery.Progress progress,GeneralAppProductDetail.Progress detail,long now,boolean cancelled){
         ProductRequest goal=request(owner,pkg);
         Map<String,Object> result=base(goal!=null);
         if(goal==null)return finish(result,"no_complete_supported_price_request");
         result.put("owner_sha256",goal.ownerSha256);result.put("goal_contract_sha256",goal.contractSha256);
         result.put("recognition",goal.recognition);
+        if(goal.detailRequired){result.put("detail_required",true);result.put("search_component_verified",false);}
         if(!goal.legacy){result.put("query_parameter_sources",goal.evidence());result.put("search_result_fact_verified",false);
             result.put("verification_scope","this task typed, read back and submitted the literal query; current search-card titles and displayed prices or explicit empty results");}
         if(!validContext(goal,context))return finish(result,"current_general_window_binding_required");
@@ -51,6 +56,16 @@ final class GeneralAppProductResult {
             result.put(key,context.get(key));
         List<?> box=(List<?>)context.get("window_bounds");int[] bounds=new int[4];
         for(int i=0;i<4;i++)bounds[i]=((Number)box.get(i)).intValue();
+        if(goal.detailRequired&&detail!=null&&detail.hasAccepted()){
+            Map<String,Object> actual=detail.facts(context,nodes,now,cancelled);
+            if(actual==null)return finish(result,"selected_current_detail_title_price_and_text_required");
+            result.put("result_fields",actual);result.put("observed_apk_version",VERSION);result.put("observed_base_apk_sha256",BASE_APK);
+            result.put("displayed_price_fact_verified",true);result.put("this_task_submitted_query_verified",true);
+            result.put("search_component_verified",true);result.put("detail_page_verified",true);
+            result.put("detail_selection",detail.proof());result.put("query_provenance",detail.query());
+            result.put("verification_scope","this task submitted the literal query; one model-selected result card; current same-title detail display price and visible detail text");
+            result.put("verified",true);return finish(result,"this_task_selected_current_detail_independently_verified");
+        }
         Map<String,Object> facts=goal.legacy?XiaomiSearchCardFacts.inspect(nodes,pkg,number(context,"window_id").intValue(),bounds)
                 :XiaomiProductSearchResults.inspect(nodes,pkg,number(context,"window_id").intValue(),bounds,goal.query);
         if(facts==null)return finish(result,"complete_unique_current_search_card_required");
@@ -60,6 +75,11 @@ final class GeneralAppProductResult {
         Map<String,Object> query=progress==null?null:progress.resultProof(context,now,cancelled);
         if(query==null)return finish(result,progress==null?"this_task_type_readback_and_query_required":progress.reason());
         result.put("this_task_submitted_query_verified",true);result.put("query_provenance",query);
+        if(goal.detailRequired){
+            result.put("search_component_verified",true);
+            result.put("verification_scope","search component only; current selected product detail is still required");
+            return finish(result,"search_component_verified_selected_detail_required");
+        }
         result.put("verified",true);result.put("reason",goal.legacy?"this_task_query_and_fresh_search_card_displayed_price_verified"
                 :"this_task_query_and_fresh_search_results_verified");
         return Collections.unmodifiableMap(result);
@@ -82,10 +102,15 @@ final class GeneralAppProductResult {
         value.put("supported",result.get("supported"));value.put("independently_verified",result.get("verified"));
         value.put("scope",result.get("verification_scope"));value.put("reason",result.get("reason"));
         value.put("this_task_submitted_query_verified",result.get("this_task_submitted_query_verified"));
-        value.put("query_rule",ProductRequest.RECOGNITION.equals(result.get("recognition"))
+        value.put("query_rule",(ProductRequest.RECOGNITION.equals(result.get("recognition"))
+                ||ProductRequest.DETAIL_RECOGNITION.equals(result.get("recognition")))
                 ?"Type the exact original query into the offered search editor, reobserve its text, then use the normal search control (not the mode toggle). A preexisting result card is not proof of this task."
                 :"Type the exact original model into the offered search editor, reobserve its text, then use the normal search control (not the mode toggle). A preexisting result card is not proof of this task.");
-        if(Boolean.TRUE.equals(result.get("verified"))){
+        if(Boolean.TRUE.equals(result.get("detail_required"))){
+            value.put("detail_required",true);value.put("detail_page_verified",result.get("detail_page_verified"));
+            value.put("next_requirement","The search component alone is incomplete. Choose one actual offered result card whose title contains the exact original query literal. Only that card can be opened. No address, SKU, cart, order or payment action is offered; current detail facts must be independently read after the accepted click.");
+        }
+        if(Boolean.TRUE.equals(result.get("verified"))||Boolean.TRUE.equals(result.get("search_component_verified"))){
             Map<?,?> facts=(Map<?,?>)result.get("result_fields");
             for(String key:new String[]{"product_title","amount","currency","page_kind"})value.put(key,facts.get(key));
             if(XiaomiProductSearchResults.SCHEMA.equals(facts.get("schema"))){value.put("query_literal",facts.get("query_literal"));
@@ -97,6 +122,10 @@ final class GeneralAppProductResult {
     static String verifiedDisplaySummary(Map<String,Object> result){
         if(result==null||!SCHEMA.equals(result.get("schema"))||!Boolean.TRUE.equals(result.get("verified"))||!Boolean.TRUE.equals(result.get("this_task_submitted_query_verified")))return null;
         Object value=result.get("result_fields");if(!(value instanceof Map))return null;Map<?,?> facts=(Map<?,?>)value;
+        if(GeneralAppProductDetail.FACTS.equals(facts.get("schema"))){
+            Object parameters=result.get("query_parameter_sources");
+            return parameters instanceof Map?GeneralAppProductDetail.summary(facts,(String)((Map<?,?>)parameters).get("query_literal")):null;
+        }
         if(XiaomiProductSearchResults.SCHEMA.equals(facts.get("schema")))return XiaomiProductSearchResults.summary(facts);
         if(!"search_card".equals(facts.get("page_kind"))||!XiaomiSearchCardFacts.TITLE.equals(facts.get("product_title"))
                 ||!"CNY".equals(facts.get("currency"))||!(facts.get("amount") instanceof String))return null;

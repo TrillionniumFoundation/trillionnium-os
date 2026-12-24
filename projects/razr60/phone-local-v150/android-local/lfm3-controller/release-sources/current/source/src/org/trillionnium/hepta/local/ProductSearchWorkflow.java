@@ -14,8 +14,12 @@ final class ProductSearchWorkflow {
     static final String CHILD_SCHEMA="hepta.product-search-child.v1";
     static final String PACKAGE="com.xiaomi.shop";
     static final long MAX_WORKFLOW_MS=120000,MAX_FRAME_AGE_MS=5000,TRANSITION_MS=10000;
-    static final int INPUTS=3,MAX_INITIAL_BACK_INPUTS=1,MAX_INPUTS_WITH_INITIAL_BACK=INPUTS+MAX_INITIAL_BACK_INPUTS,MAX_RAW_BYTES=16384,MAX_CAPTURES=12;
-    static final int MAX_HOME_PENDING_CAPTURES=MAX_CAPTURES-4;
+    static final int INPUTS=3,MAX_INITIAL_BACK_INPUTS=1,MAX_INPUTS_WITH_INITIAL_BACK=INPUTS+MAX_INITIAL_BACK_INPUTS,MAX_RAW_BYTES=16384;
+    // Reserve the original eight home reads, one preclaim reobservation, and
+    // twelve complete reads for each of the three independent transitions.
+    // The original transition/workflow deadlines and input budgets still apply.
+    static final int MAX_HOME_PENDING_CAPTURES=8,MAX_TRANSITION_CAPTURES=12;
+    static final int MAX_CAPTURES=MAX_HOME_PENDING_CAPTURES+1+3*MAX_TRANSITION_CAPTURES;
     static final long HOME_STARTUP_MS=30000,HOME_PAUSE_MS=4000,HOME_DIAGNOSTIC_MS=8000;
     static final class Plan {
         final String raw,query,sha;
@@ -86,7 +90,7 @@ final class ProductSearchWorkflow {
 
 
     enum Role {OPEN_SEARCH,QUERY_FIELD,NORMAL_SEARCH,INITIAL_SCOPED_BACK}
-    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE,HOME_PENDING}
+    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE,HOME_PENDING,RESULTS_ENTRY}
     static final class Choice {
         final Role role;final String node,label;
         Choice(Role role,String node,String label){
@@ -159,7 +163,7 @@ final class ProductSearchWorkflow {
         void requireCurrent()throws Exception{workflow.requireStep(this);}
         synchronized void requireEntered()throws Exception{requireCurrent();need(entered&&!returned,"CHILD_NOT_IN_FLIGHT");}
         long homePreparationDeadline(long proposed)throws Exception{
-            requireEntered();need("open_search".equals(role)&&"click".equals(action)&&source.phase==Phase.HOME,
+            requireEntered();need("open_search".equals(role)&&"click".equals(action)&&(source.phase==Phase.HOME||source.phase==Phase.RESULTS_ENTRY),
                     "HOME_PREPARATION_ROLE");
             long limit=Math.min(proposed,workflow.deadline);
             if(workflow.homeChange!=null)limit=Math.min(limit,workflow.homeChange.preparationDeadline);
@@ -309,7 +313,7 @@ final class ProductSearchWorkflow {
     final Binding binding;final Plan plan;final long began,deadline;
     private final Thread thread=Thread.currentThread();
     private final Set<String> observations=new HashSet<>();
-    private final JSONArray children=new JSONArray(),reads=new JSONArray();
+    private final JSONArray children=new JSONArray(),reads=new JSONArray(),transitions=new JSONArray();
     private boolean used,retired,initialBack;private Step active;private IO io;
     private int dispatched,accepted,captures,homeReobservations;private long lastObserved;
     private UnclaimedHomePreparationChanged homeChange;
@@ -336,11 +340,11 @@ final class ProductSearchWorkflow {
                     dispatch(initial,"back",back,null,"initial_scoped_back");
                     initial.close();initial=null;
                     // Only one accepted Back. The next complete capture must
-                    // independently offer HOME or EDITOR; no further navigation.
+                    // independently offer HOME, the exact existing-results search header, or EDITOR; no further Back.
                     initial=capture();
-                    need(initial.phase==Phase.HOME||initial.phase==Phase.EDITOR,"AFTER_INITIAL_BACK_HOME_OR_EDITOR_REQUIRED");
+                    need(initial.phase==Phase.HOME||initial.phase==Phase.EDITOR||initial.phase==Phase.RESULTS_ENTRY,"AFTER_INITIAL_BACK_HOME_OR_EDITOR_REQUIRED");
                 }
-                enteredHome=initial.phase==Phase.HOME;
+                enteredHome=initial.phase==Phase.HOME||initial.phase==Phase.RESULTS_ENTRY;
                 need(enteredHome||initial.phase==Phase.EDITOR,"INITIAL_HOME_OR_EDITOR_REQUIRED");
                 if(enteredHome){
                     try{dispatch(initial,"click",initial.one(Role.OPEN_SEARCH),null,"open_search");}
@@ -472,19 +476,30 @@ final class ProductSearchWorkflow {
         try{requireFrame(frame);reads.put(frame.evidence());returned=true;return frame;}finally{if(!returned&&frame!=null)frame.close();}
     }
     private Frame await(Phase phase,boolean exactQuery)throws Exception{
-        final long end=Math.min(deadline,io.now()+TRANSITION_MS);
-        while(true){
-            requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");
-            Frame frame=capture(end);boolean selected=false;
-            try{
-                need(io.now()<end,"TRANSITION_DEADLINE");
-                if(frame.phase==phase){
-                    if(exactQuery)need(plan.query.equals(frame.query),"EXACT_TYPED_QUERY_READBACK_REQUIRED");
-                    selected=true;return frame;
-                }
-            }finally{if(!selected)frame.close();}
-            requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");io.pause(Math.min(100,end-io.now()));
-        }
+        final long started=io.now(),end=Math.min(deadline,started+TRANSITION_MS);
+        int transitionCaptures=0;
+        JSONObject transition=new JSONObject().put("phase",phase.name()).put("exact_query_required",exactQuery)
+                .put("started_elapsed_ms",started).put("original_deadline_elapsed_ms",end)
+                .put("maximum_captures",MAX_TRANSITION_CAPTURES).put("capture_calls",0)
+                .put("selected",false).put("grants_action_authority",false);
+        transitions.put(transition);
+        try{
+            while(true){
+                requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");
+                need(transitionCaptures<MAX_TRANSITION_CAPTURES,"TRANSITION_CAPTURE_LIMIT");
+                transition.put("capture_calls",++transitionCaptures);
+                Frame frame=capture(end);boolean selected=false;
+                try{
+                    need(io.now()<end,"TRANSITION_DEADLINE");
+                    if(frame.phase==phase){
+                        if(exactQuery)need(plan.query.equals(frame.query),"EXACT_TYPED_QUERY_READBACK_REQUIRED");
+                        transition.put("selected",true).put("selected_observation_id",frame.id);
+                        selected=true;return frame;
+                    }
+                }finally{if(!selected)frame.close();}
+                requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");io.pause(Math.min(100,end-io.now()));
+            }
+        }finally{transition.put("finished_elapsed_ms",io.now());}
     }
     private void dispatch(Frame source,String action,Choice choice,String value,String role)throws Exception{
         int maximum=INPUTS+(initialBack?1:0);
@@ -581,14 +596,11 @@ final class ProductSearchWorkflow {
                     &&value.has("product_initial_scoped_back")&&value.has("product_initial_scoped_back_final"),
                     "INITIAL_BACK_RETURN_SOURCE");
         }else{
-            boolean typedHome=GeneralAppProductHomeContinuity.MODE.equals(value.optString("target_continuity"));
-            if(typedHome){
-                need("open_search".equals(step.role)&&step.source.phase==Phase.HOME,"TYPED_HOME_RETURN_ROLE");
-                GeneralAppProductHomeContinuity.requireKind(value);
-                need(GeneralAppProductHomeContinuity.SCHEMA.equals(
-                        value.getJSONObject("product_home_entry_context").getString("schema")),"TYPED_HOME_RETURN_SCHEMA");
-            }
-            boolean dynamic=typedHome||"same_live_ax_identity_and_subtree".equals(value.optString("target_continuity"));
+            boolean productHome=ProductHomeControlContinuity.CONTINUITY.equals(value.optString("target_continuity"));
+            if(productHome)need("open_search".equals(step.role)&&"click".equals(step.action)
+                    &&step.source.phase==Phase.HOME&&ProductHomeControlContinuity.CONTEXT.equals(
+                        value.getJSONObject("product_home_entry_context").getString("schema")),"HOME_CONTROL_RETURN_DOMAIN");
+            boolean dynamic=productHome||"same_live_ax_identity_and_subtree".equals(value.optString("target_continuity"));
             need(step.source.graphSha.equals(value.getString(dynamic?"source_graph_sha256":"graph_sha256"))
                     &&step.node.equals(value.getString(dynamic?"proposed_node_id":"node_id")),"CHILD_RETURN_SOURCE");
         }
@@ -603,7 +615,8 @@ final class ProductSearchWorkflow {
                 .put("accepted_child_inputs",accepted).put("maximum_inputs",INPUTS+(initialBack?1:0)).put("maximum_captures",MAX_CAPTURES)
                 .put("initial_scoped_back_selected",initialBack).put("maximum_initial_scoped_back_inputs",MAX_INITIAL_BACK_INPUTS)
                 .put("search_child_inputs",accepted-(initialBack&&accepted>0?1:0))
-                .put("children",children).put("fresh_observations",reads).put("goal_verified",verified).put("model_reported_complete",false)
+                .put("children",children).put("fresh_observations",reads).put("transitions",transitions)
+                .put("maximum_captures_per_transition",MAX_TRANSITION_CAPTURES).put("goal_verified",verified).put("model_reported_complete",false)
                 .put("cleanup_known",false).put("cleanup_claimed",false).put("physical_input_count",0).put("external_model_used",false)
                 .put("began_elapsed_ms",began).put("deadline_elapsed_ms",deadline).put("effects_may_have_occurred",dispatched>0)
                 .put("automatic_retry",false).put("failure_code",nil(failure)).put("terminal_record_grants_authority",false);

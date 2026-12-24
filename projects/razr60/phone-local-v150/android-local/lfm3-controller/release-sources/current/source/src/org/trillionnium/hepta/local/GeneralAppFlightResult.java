@@ -80,7 +80,7 @@ final class GeneralAppFlightResult {
         private static final String COMMON_SHORT_ROUTE="(?:从)?(?<from>"+COMMON_SHORT_CITY+")(?:到|至|飞往)(?<to>"+COMMON_SHORT_CITY+")";
         private static final String COMMON_SHORT_SUFFIX="(?:的)?单程(?:机票|航班)[，,]"+SPACE
                 +"(?:(?<options>(?:(?:1|一)(?:位|名)?成人)(?:[，,]"+SPACE+"经济舱)?|经济舱(?:[，,]"+SPACE+"(?:1|一)(?:位|名)?成人)?)[，,。.]"+SPACE+")?"
-                +"(?:查看|看一下|读取)(?:真实)?航班(?:和|及|与)(?:价格|票价)[。.]"+SPACE
+                +"(?:(?:查看|看一下|读取)(?:真实)?航班(?:和|及|与)(?:价格|票价)|查看真实航班、起降时间和票价)[。.]"+SPACE
                 +"(?:不要(?:订票|预订)(?:或|和)付款|只查询[，,、]不(?:预订|订票)[，,、]不提交订单[，,、]不(?:付款|支付)"
                 +"|(?:只查询[，,、])?(?:不|不要)(?:提交订单|下单)[，,、](?:也)?(?:不|不要)(?:付款|支付))[。.]?";
         private static final Pattern COMMON_SHORT_DATE_FIRST=Pattern.compile(COMMON_SHORT_PREFIX+COMMON_SHORT_DATE

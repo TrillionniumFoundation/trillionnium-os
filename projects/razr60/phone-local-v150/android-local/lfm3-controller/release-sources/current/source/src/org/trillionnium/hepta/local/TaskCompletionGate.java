@@ -936,7 +936,7 @@ public final class TaskCompletionGate {
         return (contract.title==null?"hepta.profile-notes-fixed-intent.v1":org.trillionnium.hepta.background.FixedIntentTools.NAMED_PROFILE_SCHEMA).equals(proof.get("schema"))
                 &&org.trillionnium.hepta.background.FixedIntentTools.titleEvidenceMatches(proof,contract.title)&&"notes.create".equals(proof.get("action"))
                 &&Objects.equals(proof.get("attempt_id"),fixed.get("attempt_id"))&&Objects.equals(proof.get("payload_sha256"),fixed.get("payload_sha256"))
-                &&Objects.equals(proof.get("target"),target)&&Objects.equals(proof.get("generation"),generation)
+                &&sameManagedFixedTarget(proof.get("target"),target)&&Objects.equals(proof.get("generation"),generation)
                 &&number(proof.get("display_id"),displayId)&&Boolean.TRUE.equals(proof.get("attempt_consumed"))
                 &&Boolean.FALSE.equals(proof.get("saved_note_verified"))&&"text/plain".equals(proof.get("resolved_type"))
                 &&"hepta.profile-notes-same-leaf.v1".equals(same.get("schema"))&&Boolean.TRUE.equals(same.get("same_original_leaf_confirmed"))
@@ -946,6 +946,26 @@ public final class TaskCompletionGate {
                 &&Objects.equals(same.get("task_token_id"),notesProfileAnchor.taskTokenId)&&number(same.get("task_id"),notesProfileAnchor.taskId)
                 &&number(same.get("parent_task_id"),notesProfileAnchor.parentTaskId)&&number(same.get("target_uid"),installed.uid)
                 &&Boolean.FALSE.equals(same.get("new_leaf_allowed"))&&Boolean.FALSE.equals(same.get("serialized_task_id_is_authority"));
+    }
+    /** Exact managed-target structure across the Java producer and broker JSON.
+     * Only Integer/Long representations may differ; all keys and values stay exact. */
+    private static boolean sameManagedFixedTarget(Object actual,Object expected){
+        if(expected==null)return actual==null;
+        if(expected instanceof Map<?,?>){
+            if(!(actual instanceof Map<?,?>))return false;
+            Map<?,?> a=(Map<?,?>)actual,e=(Map<?,?>)expected;
+            if(!a.keySet().equals(e.keySet()))return false;
+            for(Object key:e.keySet())if(!(key instanceof String)||!sameManagedFixedTarget(a.get(key),e.get(key)))return false;
+            return true;
+        }
+        if(expected instanceof Integer||expected instanceof Long){
+            if(!(actual instanceof Integer||actual instanceof Long))return false;
+            long a=actual instanceof Integer?((Integer)actual).longValue():((Long)actual).longValue();
+            long e=expected instanceof Integer?((Integer)expected).longValue():((Long)expected).longValue();
+            return a==e;
+        }
+        return (expected instanceof String||expected instanceof Boolean)
+                &&expected.getClass()==(actual==null?null:actual.getClass())&&expected.equals(actual);
     }
     private static Map<String,Object> proof(String kind,int step,String run,NotesCompletionEvidence.Frame before,NotesCompletionEvidence.Frame after){
         Map<String,Object> o=new LinkedHashMap<String,Object>();o.put("kind",kind);o.put("step",step);o.put("model_run_id",run);

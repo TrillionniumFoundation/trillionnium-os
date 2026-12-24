@@ -194,8 +194,10 @@ final class GeneralAppSession {
         intent=GeneralAppTaskIntent.parse(owner,budget==null?GeneralAppBudget.STANDARD:budget);authorization=TaskAuthorization.parseForGeneralApp(owner);
         if(!automatic)requireNamedNoteTarget(owner,selected==null?null:selected.target);
         if((!automatic&&selected==null)||!authorization.instructionSha256.equals(intent.ownerSha256))throw new IllegalArgumentException("需明确当前任务与应用选择方式。");
+        if(!automatic)requireGeneralAppLaunchDomain(selected.target);
         if(authorization.requireFindAppBeforeOpen||!authorization.allows("open"))
             throw new IllegalStateException("当前指令的方法限制不允许直接打开已选应用；请明确在该应用中执行任务。");
+        if(!automatic)GeneralAppContactsRouting.requireOrdinaryTarget(selected.target);
         LocalModelEngine engine=app.modelEngine();
         runtime=engine.runtimeGeneration();
         if(attempt!=null){attempt.stage("RUNTIME_CONFIGURATION");attempt.requireRuntime(runtime);}
@@ -222,6 +224,10 @@ final class GeneralAppSession {
                 :automatic?"正在读取工作资料应用，解析本次指令的目标……":"正在核验所选应用，准备本机模型任务……");
         try{GeneralAppForegroundService.request(app,run.task);startWorker(run,"hepta-general-app");}
         catch(RuntimeException failure){run.stop();finish(run,"后台任务保持服务未开始："+HeptaAccessibilityService.message(failure));throw failure;}
+    }
+    private static void requireGeneralAppLaunchDomain(org.trillionnium.hepta.background.ProfileInstallation target){
+        if(org.trillionnium.hepta.background.ContactsReadOnlyPlan.applies(target))
+            throw new IllegalStateException("CONTACTS_READONLY_DOMAIN_REQUIRED: 通讯录此入口仅允许只读查看。请在“选择其他工作资料应用”中选择通讯录，再点“查看所选应用后台首页”。");
     }
     boolean permissionUiCurrent(ProfilePermissionUiSession.Presentation presentation){
         Operation current=active;if(!(current instanceof Run))return false;
@@ -657,6 +663,7 @@ final class GeneralAppSession {
         volatile GeneralAppLfmNoteProposal.Request lfmNoteRequest;
         volatile GeneralAppQwenNoteProposal.Request qwenNoteRequest;
         volatile GeneralAppMobiNoteProposal.Request mobiNoteRequest;
+        volatile GeneralAppMini5NoteProposal.Request mini5NoteRequest;
         GeneralAppNotallyWriteTool.Grant notallyWriteGrant;
         GeneralAppProductSearchTool.Grant productSearchGrant;
         GeneralAppCalculatorTool.Grant calculatorToolGrant;
@@ -786,6 +793,7 @@ final class GeneralAppSession {
                     selected=automaticOffer.resolve(session.app,automaticCandidate);
                 }else GeneralAppPreferences.requireCurrent(session.app,selected);
                 requireNamedNoteTarget(intent.owner,selected.target);
+                requireGeneralAppLaunchDomain(selected.target);
                 requireCataloguePreparationCurrent();
             }
             finally{PREPARING.remove();}
@@ -1029,7 +1037,7 @@ final class GeneralAppSession {
 
         @Override public void run(){
             boolean goal=false,known=false,reportedComplete=false,toolWorkflowComplete=false;
-            JSONObject notallyWorkflowResult=null,productSearchWorkflowResult=null,calendarDateWorkflowResult=null;
+            JSONObject notallyWorkflowResult=null,productSearchWorkflowResult=null,productDetailWorkflowResult=null,calendarDateWorkflowResult=null;
             String modelSummary=null,independentProductSummary=null;String failure=null;JSONObject observed=null;LocalInference.TaskCleanup model=null;
             Throwable preparationFailure=null;JSONObject catalogueFailure=null,catalogueCleanup=null;
             try{
@@ -1046,6 +1054,7 @@ final class GeneralAppSession {
                     requireCurrent();selectAutomaticApp();
                 }else recheckCatalogue();
                 requireCurrent();
+                GeneralAppContactsRouting.requireOrdinaryTarget(selected.target);
                 resource=new GeneralAppResource(session.app,selected,task,this,intent,authorization.sha256);resource.modelBeginning();
                 if(!automatic||generalExplicitVisualToolsConfiguration(runtime.configuration()))
                     modelCall(()->{modelTaskBeginIssued=true;inference.beginTask(task);return null;});
@@ -1096,7 +1105,7 @@ final class GeneralAppSession {
                                 ((GeneralAppProductSearchTool.Grant)grant).requireDetailCompletion(original,terminal);
                             }
                         });
-                if(productDetail.matched()){
+                if(productDetail.required()){
                     productDetail.requireAvailable();
                     if(!wantsProductSearchWorkflow())throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_REQUIRES_ORIGINAL_TYPED_SEARCH_RUNTIME");
                 }
@@ -1137,9 +1146,14 @@ final class GeneralAppSession {
                                     .put("workflow",productSearchWorkflowResult));
                         }
                     }
-                    if(productDetail.matched()){
-                        if(!toolWorkflowComplete)throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_SEARCH_COMPONENT_NOT_VERIFIED");
-                        toolWorkflowComplete=executeProductReadonlyDetail();
+                    if(productDetail.required()){
+                        toolWorkflowComplete=false;
+                        try{
+                            productDetailWorkflowResult=executeProductDetail(productSearchWorkflowResult);
+                            toolWorkflowComplete=productDetailWorkflowResult.getBoolean("goal_verified");
+                        }finally{
+                            if(productDetail.active()&&productDetailWorkflowResult==null)productDetailWorkflowResult=productDetail.evidence(false);
+                        }
                     }
                 }else if(wantsNotallyWriteWorkflow()){
                     try(GeneralAppObservation context=GeneralAppObservation.capture(this)){
@@ -1260,11 +1274,7 @@ final class GeneralAppSession {
                 }
                 requireCurrent();try(GeneralAppObservation finalView=GeneralAppObservation.capture(this)){observed=finalView.evidence;goal=finalView.goalVerified;independentProductSummary=GeneralAppProductResult.verifiedDisplaySummary(finalView.productResult);
                     pageRead.finalObservation(finalView);
-                    if(productDetail.matched()){
-                        toolWorkflowComplete=goal;
-                        if(goal)independentProductSummary=finalView.productDetailResult.getString("display_summary");
-                        else failure="本次搜索已保留；所选商品的同任务新鲜详情名称、展示价及说明尚未通过独立核验。未加入购物车、未下单、未支付："+finalView.productDetailResult.optString("reason");
-                    }
+                    productDetail.requireTerminal(finalView.evidence,goal,SystemClock.elapsedRealtime());
                     if(finalView.readResult.optBoolean("verified"))independentProductSummary=finalView.readResult.getString("display_summary");
                     if(finalView.shoppingResult.optBoolean("verified"))independentProductSummary=finalView.shoppingResult.getString("display_summary");
                     if(finalView.shoppingPreviewResult.optBoolean("verified"))independentProductSummary=finalView.shoppingPreviewResult.getString("display_summary");
@@ -1281,7 +1291,7 @@ final class GeneralAppSession {
                     if(GeneralAppCalculatorResult.PACKAGE.equals(resource.target().packageName)&&reportedComplete&&!goal)
                         failure="模型报告完成，但当前计算器操作链和原始页面结果尚未通过独立核验："+finalView.calculatorResult.optString("reason");}
                 if(notes.exactTask()&&(reportedComplete||toolWorkflowComplete)&&!goal)failure="尚无保存后重开笔记并读回标题和正文的当前完整证据。";
-                if(!productDetail.matched()&&productSearchWorkflowResult!=null&&toolWorkflowComplete&&!goal)failure="商品查询动作已返回，但最终新鲜搜索卡结果未通过独立核验。";
+                if(productSearchWorkflowResult!=null&&toolWorkflowComplete&&!goal)failure=productDetail.required()?"商品详情读取尚未通过最后一份新鲜同商品名称、独立价格和详情文字核验。":"商品查询动作已返回，但最终新鲜搜索卡结果未通过独立核验。";
                 if(!reportedComplete&&!toolWorkflowComplete&&!pageRead.accepted()&&failure==null)failure="已达到本次任务的轮数预算；请查看最后观察和动作记录。";
             }catch(Exception error){failure=HeptaAccessibilityService.message(error);preparationFailure=error;catalogueFailure=ProfileCatalogueClient.failureEvidence(error);
                 if(catalogueFailure!=null)catalogueRetirement=new CatalogueRetirement(error);}
@@ -1353,6 +1363,7 @@ final class GeneralAppSession {
                             .put("calculator_tool_workflow",calculatorWorkflowReference==null?JSONObject.NULL:calculatorWorkflowReference)
                             .put("notally_tool_workflow",notallyWorkflowResult==null?JSONObject.NULL:notallyWorkflowResult)
                             .put("product_search_tool_workflow",productSearchWorkflowResult==null?JSONObject.NULL:productSearchWorkflowResult)
+                            .put("product_detail_tool_workflow",productDetailWorkflowResult==null?JSONObject.NULL:productDetailWorkflowResult)
                             .put("calendar_date_tool",calendarDateWorkflowResult==null?JSONObject.NULL:calendarDateWorkflowResult)
                             .put("calendar_read_grant",calendarReadGrant==null?JSONObject.NULL:calendarReadGrant.evidence())
                             .put("model_summary",modelSummary==null?JSONObject.NULL:modelSummary)
@@ -1371,11 +1382,9 @@ final class GeneralAppSession {
                         if(productFailureDetails!=null)terminal.put("product_search_failure_detail",productFailureDetails);
                         if(shopping.matched())terminal.put("shopping_transaction",shopping.terminal(goal));
                         if(shoppingPreview.matched())terminal.put("shopping_preview",shoppingPreview.terminal(goal));
-                        if(productDetail.matched())terminal.put("product_readonly_detail",productDetail.terminal(goal));
                         resource.publishTaskTerminal(terminal,known);}
                 }catch(Exception unknown){known=false;failure=HeptaAccessibilityService.message(unknown);}
-                gate.retire();completionRetired=true;String terminal=productDetail.matched()&&toolWorkflowComplete&&goal&&known&&failure==null?
-                        "本机模型已选择本次搜索的当前商品卡；同一后台任务已打开并独立读回名称、展示价和可见商品详情，原后台空间和模型已退出。未加入购物车、未下单、未支付。":toolWorkflowComplete&&goal&&known&&failure==null?
+                gate.retire();completionRetired=true;String terminal=toolWorkflowComplete&&goal&&known&&failure==null?
                         (calculatorWorkflowReference!=null?"本机模型提出 calculate 工具调用；后台逐键输入原请求算式并独立读回最终算式和结果，后台空间和模型已退出。":productSearchWorkflowResult!=null?"本机模型提出 search_products 工具调用；后台已输入、读回并提交本次查询，核对当前搜索结果，后台空间和模型已退出。":"本机模型提出 write_note 工具调用；后台已保存、重新打开并逐字核验标题和正文，后台空间和模型已退出。"):shoppingPreview.matched()&&goal&&known&&failure==null?"已在后台核对规格，并两次读回订单确认页的商品、数量与展示总额；未提交订单、未填写地址、未执行支付。":shopping.matched()&&goal&&known&&failure==null?"已独立回读本次订单号、未付款状态及全部订单要素，后台空间和模型已退出；未执行支付。":readTask.matched()&&goal&&known&&failure==null?"本次原词目录/搜索已由当前页面与原已接受动作独立核验，后台空间和模型已退出。":reportedComplete&&known&&failure==null?"本机模型报告任务完成，后台空间和模型已退出。请核对所选应用中的实际结果。":
                         known?"本次任务已结束，后台空间和模型已退出。":resource==null?
                                 "本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。":
@@ -1389,49 +1398,6 @@ final class GeneralAppSession {
                 if(productFailureDetails!=null)terminal+="\n"+productFailureDetails.optString("user_message");
                 session.finish(this,terminal);
             }
-        }
-
-        /** One real model card choice, one original General input, then reads only.
-         * The search workflow's goal flag is only a component in this domain. */
-        private boolean executeProductReadonlyDetail()throws Exception{
-            productDetail.requireAvailable();requireCurrent();
-            if(!productDetail.controlsOffers()||actions>=intent.budget.maxRounds||modelRounds>=intent.budget.maxRounds)
-                throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_ORIGINAL_REMAINING_BUDGET");
-            final int step=actions+1;
-            try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
-                if(view.clicks.isEmpty())throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_NO_CURRENT_OFFERED_MATCHING_CARD");
-                DecisionGrammar grammar=view.grammar();
-                Round reply=generate(view,grammar);modelRounds++;
-                ActionDecision action=ActionDecision.parse(reply.guiOwlCall!=null?reply.guiOwlCall.normalized:
-                        reply.sicoCall!=null?reply.sicoCall.normalized:reply.lfm3Call==null?reply.raw:reply.lfm3Call.normalized,grammar.schema);
-                if(!"click".equals(action.action)||action.visualPoint()||action.toolChildOrigin!=null)
-                    throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_MODEL_DID_NOT_SELECT_ONE_CURRENT_CARD");
-                productDetail.modelSelected(view.evidence,action,reply.modelRunId,grammar.sha256,SystemClock.elapsedRealtime());
-                JSONObject effect=view.dispatch(action,reply.modelRunId);
-                stepEvidence.put(new JSONObject().put("step",step).put("observation_id",view.id)
-                        .put("model_run_id",reply.modelRunId).put("grammar_sha256",grammar.sha256).put("effect",effect));
-                actionHistory.record(step,view.evidence,action,reply.modelRunId,effect);
-                product.accepted(view.evidence,effect,action.text);
-                if(reply.lfm3Call!=null){
-                    if(runtime.configuration().profile.qwen4CompactV2()){
-                        modelCall(()->{inference.recordAcceptedEffect(task,reply.modelRunId,effect.toString().getBytes(StandardCharsets.UTF_8));return null;});
-                        lfmToolsHistory.record(step,reply.lfm3Call,effect);
-                    }else{
-                        lfmToolsHistory.record(step,reply.lfm3Call,effect);
-                        writeAcceptedEffect(session.app,reply.modelRunId,effect);
-                    }
-                }
-            }
-            final long readDeadline=Math.min(workDeadline(),SystemClock.elapsedRealtime()+5000);
-            for(int read=0;read<4&&SystemClock.elapsedRealtime()<readDeadline;read++){
-                requireCurrent();
-                try(GeneralAppObservation view=GeneralAppObservation.captureProductReadonlyDetail(this,readDeadline)){
-                    if(view.productDetailResult.optBoolean("verified"))return true;
-                }
-                long remaining=readDeadline-SystemClock.elapsedRealtime();
-                if(remaining>0&&read<3)Thread.sleep(Math.min(150,remaining));
-            }
-            return false;
         }
 
         private boolean wantsProductSearchWorkflow(){
@@ -1621,11 +1587,12 @@ final class GeneralAppSession {
 
         private boolean wantsNotallyWriteWorkflow(){
             LocalRuntimeConfig config=runtime.configuration();
-            return (config.litert021TextToolsConfiguration()||((GeneralAppLfmNoteProposal.configured(config)||GeneralAppQwenNoteProposal.configured(config)||GeneralAppMobiNoteProposal.configured(config))
+            return (config.litert021TextToolsConfiguration()||((GeneralAppLfmNoteProposal.configured(config)||GeneralAppQwenNoteProposal.configured(config)||GeneralAppMobiNoteProposal.configured(config)||GeneralAppMini5NoteProposal.configured(config))
                     &&notes.exactTask()&&!notes.writeForbidden))
                     &&resource!=null&&NotallyWriteWorkflow.PACKAGE.equals(resource.target().packageName);
         }
         private JSONObject executeNotallyWrite(GeneralAppObservation context)throws Exception{
+            if(GeneralAppMini5NoteProposal.configured(runtime.configuration()))return executeMini5NotallyWrite(context);
             if(GeneralAppMobiNoteProposal.configured(runtime.configuration()))return executeMobiNotallyWrite(context);
             if(GeneralAppLfmNoteProposal.configured(runtime.configuration()))return executeLfmNotallyWrite(context);
             if(GeneralAppQwenNoteProposal.configured(runtime.configuration()))return executeQwenNotallyWrite(context);
@@ -1907,6 +1874,78 @@ final class GeneralAppSession {
             return GeneralAppNotallyWriteTool.execute(this,original,request,proposal,context);
         }
 
+        /** One original Mini5 NPU callback issues the proposal; existing children execute it. */
+        private JSONObject executeMini5NotallyWrite(GeneralAppObservation context)throws Exception{
+            requireCurrent();context.requireNotallyWorkflowSource();
+            if(!wantsNotallyWriteWorkflow()||!GeneralAppMini5NoteProposal.configured(runtime.configuration())
+                    ||!notes.exactTask()||notes.writeForbidden||mini5NoteRequest!=null||originalBoundModelTask==null
+                    ||notallyWriteGrant!=null||round!=null||modelRounds!=0||actions!=0
+                    ||!(inference instanceof RuntimeInferenceAdapter))
+                throw new IllegalStateException("GENERAL_MINI5_NOTALLY_ORIGINAL_PROPOSAL_REQUIRED");
+            final GeneralAppMini5NoteProposal.Request request=GeneralAppMini5NoteProposal.create(
+                    this,context);
+            mini5NoteRequest=request;request.requireScope();
+            final LocalInference.CurrentTask original=request.originalTask;
+            final DecisionGrammar grammar=DecisionGrammar.createMini5NoteProposal(request,request.frame);
+            final long began=SystemClock.elapsedRealtime(),grace=inference.requestCompletionGraceMillis();
+            final long timeout=Math.min(generalRequestTimeout(runtime.configuration(),began,context.started,workDeadline(),grace),
+                    workDeadline()-began-grace);
+            if(timeout<5000)throw new IllegalStateException("GENERAL_MINI5_NOTALLY_ORIGINAL_PROPOSAL_BUDGET");
+            final long nativeDeadline=began+timeout;
+            final Round pending=new Round(new Round.Authority(){
+                public void requireCurrent(){Run.this.requireCurrent();}
+                public boolean cancelled(){return Run.this.cancelled();}
+                public boolean owns(Round value){return round==value;}
+            },context.id,Math.min(workDeadline(),nativeDeadline+grace));
+            final AtomicReference<GeneralAppMini5NoteProposal.Proposal> accepted=new AtomicReference<>();
+            round=pending;boolean returned=false;GeneralAppMini5NoteProposal.Proposal proposal;
+            try{
+                session.state(this,"本机 NPU 模型正在把原指令转换为一次 write_note 工具提案……");
+                pending.publishHandle(modelCall(()->request.submit(pending,nativeDeadline,pending.deadline,
+                        new GeneralAppMini5NoteProposal.Callback(){
+                    public void onProposal(GeneralAppMini5NoteProposal.Request exact,GeneralAppMini5NoteProposal.Proposal value){
+                        synchronized(pending){
+                            try{
+                                if(exact!=request||value==null)throw new IllegalStateException("GENERAL_MINI5_NOTALLY_FOREIGN_CALLBACK");
+                                value.requireCurrent(original,request);
+                                if(!accepted.compareAndSet(null,value))return;
+                                pending.success(value.rawText,value.modelRunId,SystemClock.elapsedRealtime());
+                            }catch(Exception failure){pending.failure(HeptaAccessibilityService.message(failure),SystemClock.elapsedRealtime());}
+                        }
+                    }
+                    public void onFailure(String error,boolean cleanupKnown){pending.failure(error,SystemClock.elapsedRealtime());}
+                })));
+                if(cancelled())pending.cancel();
+                while(!pending.done.await(100,TimeUnit.MILLISECONDS)){
+                    requireCurrent();
+                    if(SystemClock.elapsedRealtime()>=pending.deadline){
+                        pending.cancel();throw new IllegalStateException("GENERAL_MINI5_NOTALLY_PROPOSAL_EXPIRED");
+                    }
+                }
+                requireCurrent();pending.requireAccepted();proposal=accepted.get();
+                if(proposal==null||!proposal.rawText.equals(pending.raw)||!proposal.modelRunId.equals(pending.modelRunId))
+                    throw new IllegalStateException("GENERAL_MINI5_NOTALLY_ACCEPTED_PROPOSAL_CHANGED");
+                proposal.requireCurrent(original,request);returned=true;
+            }finally{if(returned)pending.retire();else pending.cancel();if(round==pending)round=null;}
+            requireCurrent();modelRounds++;
+            MobiMindPrivateFiles.writeNew(new File(resource.directory,"model-"+proposal.modelRunId+".json"),new JSONObject()
+                    .put("schema","hepta.general-app-model-response.v1").put("task_id",task).put("observation_id",context.id)
+                    .put("model_run_id",proposal.modelRunId).put("runtime_generation",runtime.id).put("grammar_schema",grammar.schema)
+                    .put("model_request_started_elapsed_ms",began).put("original_model_deadline_elapsed_ms",nativeDeadline)
+                    .put("original_round_deadline_elapsed_ms",pending.deadline).put("app_callback_elapsed_ms",pending.acceptedElapsedMs)
+                    .put("app_model_record_elapsed_ms",SystemClock.elapsedRealtime())
+                    .put("grammar_sha256",grammar.sha256).put("prompt_utf8_bytes",intent.owner.getBytes(StandardCharsets.UTF_8).length)
+                    .put("prompt_sha256",GeneralAppContract.sha(intent.owner.getBytes(StandardCharsets.UTF_8)))
+                    .put("image_captured",false).put("image_sha256",JSONObject.NULL)
+                    .put("model_maximum_tokens",GeneralAppMini5NoteProposal.MAX_TOKENS).put("model_profile",runtime.configuration().profile.id)
+                    .put("raw",proposal.rawText).put("qwen35_tools",JSONObject.NULL).put("mini5_note_proposal",proposal.evidence())
+                    .put("context_observation_used_as_model_input",false).put("external_model_used",false)
+                    .toString().getBytes(StandardCharsets.UTF_8));
+            proposal.requireCurrent(original,request);
+            session.state(this,"本机 write_note 提案已核对原指令，正在后台创建、保存并重新打开逐字核验……");
+            return GeneralAppNotallyWriteTool.execute(this,original,request,proposal,context);
+        }
+
         private void prepareBoundModel()throws Exception{
             requireCurrent();final GeneralAppResource owned=resource;final long work=workDeadline();
             if(owned==null||round!=null||modelRounds!=0||actions!=0||originalBoundModelTask!=null)
@@ -1948,6 +1987,55 @@ final class GeneralAppSession {
                 originalBoundModelTask=original;accepted=true;
             }finally{if(accepted)pending.retire();else pending.cancel();}
         }
+        private JSONObject executeProductDetail(JSONObject work)throws Exception{
+            requireCurrent();
+            if(!productDetail.required()||inference.acceptsObservedImage()||modelRounds!=1
+                    ||modelRounds>=intent.budget.maxRounds||actions>=intent.budget.maxRounds)
+                throw new IllegalStateException("GENERAL_PRODUCT_DETAIL_ORIGINAL_TASK_BUDGET");
+            productDetail.begin(work,actions,modelRounds,SystemClock.elapsedRealtime());
+            try(GeneralAppObservation view=GeneralAppObservation.captureForModel(this)){
+                if(view.clicks.isEmpty())throw new IllegalStateException("本次查询没有可独立绑定的商品卡片，尚未完成详情读取。");
+                DecisionGrammar grammar=view.grammar();Round reply=generate(view,grammar);modelRounds++;
+                productDetail.modelObserved(reply.modelRunId,view.id,grammar.sha256);
+                ActionDecision action=ActionDecision.parse(reply.guiOwlCall!=null?reply.guiOwlCall.normalized:reply.sicoCall!=null?reply.sicoCall.normalized:
+                        reply.lfm3Call==null?reply.raw:reply.lfm3Call.normalized,grammar.schema);
+                // A wait/done refusal is preserved as a model response, never
+                // transformed into a card click or a second request.
+                if(!"click".equals(action.action)||action.visualPoint())
+                    throw new IllegalStateException("模型未选择当前完整结果卡；商品详情尚未完成。");
+                productDetail.claim(view.evidence,view.productDetailOffer,action,reply.modelRunId,grammar.sha256,SystemClock.elapsedRealtime());
+                final int ordinal=actions+1;
+                JSONObject effect=view.dispatch(action,reply.modelRunId);
+                stepEvidence.put(new JSONObject().put("step",ordinal).put("observation_id",view.id)
+                        .put("model_run_id",reply.modelRunId).put("grammar_sha256",grammar.sha256)
+                        .put("product_detail_selection",true).put("effect",effect));
+                actionHistory.record(ordinal,view.evidence,action,reply.modelRunId,effect);
+                productDetail.accepted(view.evidence,effect,reply.modelRunId,SystemClock.elapsedRealtime());
+                product.accepted(view.evidence,effect,action.text);
+                if(reply.lfm3Call!=null){
+                    if(runtime.configuration().profile.qwen4CompactV2()){
+                        modelCall(()->{inference.recordAcceptedEffect(task,reply.modelRunId,effect.toString().getBytes(StandardCharsets.UTF_8));return null;});
+                        lfmToolsHistory.record(ordinal,reply.lfm3Call,effect);
+                    }else{
+                        lfmToolsHistory.record(ordinal,reply.lfm3Call,effect);
+                        writeAcceptedEffect(session.app,reply.modelRunId,effect);
+                    }
+                }
+            }
+            for(int i=0;i<GeneralAppProductDetail.MAX_READS;i++){
+                requireCurrent();
+                if(SystemClock.elapsedRealtime()>=productDetail.readDeadline())break;
+                try(GeneralAppObservation view=GeneralAppObservation.captureProductSearchWorkflow(this,productDetail.readDeadline())){
+                    productDetail.read(view.evidence,SystemClock.elapsedRealtime());
+                    if(view.goalVerified&&Boolean.TRUE.equals(view.productResult.get("detail_page_verified")))
+                        return productDetail.evidence(true);
+                }
+                long left=productDetail.readDeadline()-SystemClock.elapsedRealtime();
+                if(left<=0)break;Thread.sleep(Math.min(250,left));
+            }
+            throw new IllegalStateException("已打开本次所选结果卡，但在原有界读取预算内未核验同商品详情名称、独立价格描述和详情文字；未继续导航。");
+        }
+
         private Round generate(GeneralAppObservation view,DecisionGrammar grammar)throws Exception{
             return generate(view,grammar,null);
         }

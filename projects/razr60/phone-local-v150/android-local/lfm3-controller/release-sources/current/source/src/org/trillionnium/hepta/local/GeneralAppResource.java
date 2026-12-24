@@ -58,6 +58,7 @@ final class GeneralAppResource {
         JSONObject firstCreateFailure;boolean firstCreateFailureSaved;String firstCreateFailureWriteFailure;
         private volatile org.trillionnium.hepta.background.GeneralAppStartupTrace startupDiagnostic;
         GeneralAppResource(LocalProbeApplication app,GeneralAppPreferences.Selection selected,String task,Owner owner,GeneralAppTaskIntent intent,String authorizationSha256)throws Exception{
+            GeneralAppContactsRouting.requireOrdinaryTarget(selected==null?null:selected.target);
             this.app=app;this.selected=selected;this.task=task;this.owner=owner;this.intent=intent;this.authorizationSha256=authorizationSha256;
             files=new QualificationScopeConfig.FilesRoot(app);journal=new File(files.path,GeneralAppContract.JOURNAL);
             if(MobiMindPrivateFiles.exists(journal))throw new IllegalStateException("上次所选应用会话仍未退出");
