@@ -1,0 +1,22 @@
+{
+  "schema": "public-evidence-redaction.v1",
+  "scope": "Public evidence view only; historical run results and original SHA256 identify original privately retained byte streams. Redacted files are derivatives, not exact raw originals.",
+  "source_backup_verified": true,
+  "source_ref": "b1d4dfa0e09c0f30c9369a60de4ede76e6b5a5f3",
+  "redactions": [
+    {
+      "path": "android-integration/manifest/CAPTURE.txt",
+      "source_sha256": "4e3da969b3f79581a5df9f48b6367b795ad7becae591c700732e7cf2259bbe7b",
+      "redacted_sha256": "4ce17a87c3060c77219e56b6ee5f8dab46f6a3046183d6cf441cafa38441c170",
+      "source_bytes": 280,
+      "redacted_bytes": 267,
+      "redactions": {
+        "path": 1,
+        "ip": 0
+      },
+      "backup_verified": true,
+      "json_shape_preserved": false
+    }
+  ],
+  "limitations": "Historical Git commits, tags, PR refs, archives and caches may retain original content; normal ref update does not purge history."
+}
