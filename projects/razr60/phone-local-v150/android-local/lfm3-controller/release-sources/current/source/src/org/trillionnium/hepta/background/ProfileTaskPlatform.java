@@ -88,7 +88,7 @@ final class ProfileTaskPlatform implements ProfileOwnedTask.Platform,ContactsRea
         for(ProfileTaskPolicy.Leaf row:live.leaves.values())physical|=row.user==target.profile.userId&&(row.display==0||row.display==1);
         if(!physical&&!PublicRetiredForeignObservation.possible(live,target))return live;
         String raw=BackgroundTaskOrganizer.profileRecents(deadline);
-        ProfileTaskPolicy.Snapshot scoped=PublicDormantRecentRead.physicalScope(raw,target,live,began,
+        ProfileTaskPolicy.Snapshot scoped=PublicDormantRecentRead.physicalScopeSelectedIfPresent(raw,target,live,began,
                 deadline.getAsLong(),SystemClock::elapsedRealtime,monitor);
         ProfileTaskPolicy.need(SystemClock.elapsedRealtime()<deadline.getAsLong(),"PROFILE_FOREGROUND_READ_DEADLINE");return scoped;
     }

@@ -77,7 +77,7 @@ final class GeneralAppNoteResultStore {
         final Dir directory,filesRoot;final int uid;final long[] remaining;
         final List<MobiMindPrivateFiles.Read> reads=new ArrayList<MobiMindPrivateFiles.Read>();
         final List<Dir> modelDirectories=new ArrayList<Dir>();
-        private int recordReads;private boolean modelReadStarted;
+        private int recordReads,ordinaryReads,mini15Reads;private boolean modelReadStarted;
         PrivateSource(File path,int uid,long[] remaining,File files)throws Exception {
             directory=new Dir(path,uid,true);filesRoot=new Dir(files,uid,false);this.uid=uid;this.remaining=remaining;
             if(!directory.path.getParentFile().getParentFile().equals(filesRoot.path))throw new IOException("note files root changed");
@@ -87,6 +87,33 @@ final class GeneralAppNoteResultStore {
             directory.unchanged();File path=new File(directory.path,name);if(!path.getParentFile().equals(directory.path))throw new IOException("note result path");
             MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(path,(int)Math.min(maximum,remaining[0]),true);
             remaining[0]-=read.bytes.length;reads.add(read);directory.unchanged();return read.bytes;
+        }
+        public byte[] readOrdinary(String name,int maximum)throws Exception {
+            if(ordinaryReads++>=244||maximum<1||maximum>1048576||!allowedOrdinaryName(name)||remaining[0]<=0)
+                throw new IOException("ordinary note read bound");
+            directory.unchanged();File path=new File(directory.path,name);
+            if(!path.getParentFile().equals(directory.path))throw new IOException("ordinary note path");
+            MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(path,(int)Math.min(maximum,remaining[0]),true);
+            remaining[0]-=read.bytes.length;reads.add(read);directory.unchanged();return read.bytes;
+        }
+        public byte[] readMini15(String worker,String name,int maximum)throws Exception {
+            if(mini15Reads++>=600||worker==null||!worker.matches("[0-9a-f]{32}")||!allowedMini15Name(name)
+                    ||maximum<1||maximum>1048576||remaining[0]<=0)throw new IOException("Mini15 note model read bound");
+            directory.unchanged();filesRoot.unchanged();
+            Dir runs=new Dir(new File(filesRoot.path,"runs"),uid,false);
+            Dir run=new Dir(new File(runs.path,worker),uid,true);
+            modelDirectories.add(runs);modelDirectories.add(run);
+            File parent=run.path;String leaf=name;
+            if(name.startsWith("requests/")){
+                String[] parts=name.split("/",-1);Dir requests=new Dir(new File(run.path,"requests"),uid,true);
+                Dir request=new Dir(new File(requests.path,parts[1]),uid,true);
+                modelDirectories.add(requests);modelDirectories.add(request);parent=request.path;leaf=parts[2];
+            }
+            File path=new File(parent,leaf);
+            if(!path.getParentFile().equals(parent))throw new IOException("Mini15 exact model file path");
+            MobiMindPrivateFiles.Read read=MobiMindPrivateFiles.read(path,(int)Math.min(maximum,remaining[0]),true);
+            remaining[0]-=read.bytes.length;reads.add(read);
+            directory.unchanged();filesRoot.unchanged();runs.unchanged();run.unchanged();return read.bytes;
         }
         public byte[] readLiteRtTerminal(String task,String receiptSha,int maximum)throws Exception {
             if(modelReadStarted||task==null||!task.matches("[0-9a-f]{32}")||!task.equals(directory.path.getName())
@@ -122,6 +149,16 @@ final class GeneralAppNoteResultStore {
             for(Dir model:modelDirectories)model.unchanged();directory.unchanged();filesRoot.unchanged();}
 
     }
+    static boolean allowedOrdinaryName(String name){return name!=null&&(
+            "RESOURCE-RESULT.json".equals(name)||"final-journal.json".equals(name)
+            ||name.matches("(?:observation|model|grounding-rejection)-[0-9a-f]{32}\\.json")
+            ||name.matches("attempt-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\\.(?:claim|result)\\.json")
+            ||name.matches("edit-rpc-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\\.json"));}
+    static boolean allowedMini15Name(String name){return name!=null&&(
+            name.matches("(?:minicpm5-moe15b-(?:task-pending|task-terminal|worker-terminal|terminal)|native-ready-frame)\\.json")
+            ||"app-launch.json".equals(name)||"worker-generation.identity".equals(name)||"control.ndjson".equals(name)
+            ||name.matches("generation-cleanup-[0-9a-f]{32}\\.json")
+            ||name.matches("requests/[0-9a-f]{32}/(?:app-receipt\\.json|app-delivery\\.json|app-pending\\.json|app-run\\.json|receipt\\.json|raw\\.txt|formatted-prompt\\.txt|input-ids\\.json|prompt\\.txt|system\\.txt|grammar\\.gbnf|observation\\.json|owner\\.txt|display-lease\\.txt)"));}
     static boolean allowedLiteRtTerminalName(String name){return name!=null&&name.matches("terminal-[0-9a-f]{32}\\.json");}
     static boolean allowedName(String name){return "task-owner.json".equals(name)||"RESULT.json".equals(name)
             ||name!=null&&(name.matches("notally-(?:plan|workflow)-[0-9a-f]{32}\\.json")

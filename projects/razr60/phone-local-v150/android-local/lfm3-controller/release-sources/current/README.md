@@ -1,35 +1,40 @@
-# Hepta 548 source capsule
+# Hepta 554 source capsule
 
-This directory contains the complete public application source for version 548, its fixed build inputs, and the separately scoped acceptance-helper source material.
+This directory contains all **530 production Java sources** for version 554, the public native/source audit projection, fixed build locks, and the separately scoped acceptance helper.
 
-The owner build has completed. On its complete application JAR, the two affected HOST groups passed 321 Java cases with 1,952 checks and 145 Python reader cases. The complete 37-group version-547 matrix remains historical evidence and is not counted as a new version-548 run. Version-548 signing completed using the existing certificate. Version-548 installation, phone workflows, model comparisons, and app-cohort acceptance remain pending.
+The canonical complete-source build and three affected HOST result groups have passed: **474 Java cases / 2,300 checks and 225 Python cases**. Version 554 combines the actual 551 background source with the flight, product, and Mini15 Note repairs qualified in 552, and retains the explicit target package/user/version/APK check. Current phone installation evidence is for 551. **Version-554 installation, phone workflows, model comparison, and the app cohort remain pending.** The existing certificate signed the canonical owner APK; the independent public rebuild has also passed.
 
-## Changes in this version
+## Included changes and their limits
 
-- Flight result loading: after an accepted query, the same authorized route and date can wait and reobserve within the existing bounds while the complete flight list is loading. Calendar minimum prices never become flight results. Only explicitly hidden overlay nodes are ignored; visible or malformed overlay state still refuses.
-- Product home carousel: before an input claim, an unchanged complete home page may discard a stale child when the only changes are the already identified carousel leaves. The original one-time fresh observation, target and ancestor identity checks, deadline, and later dispatch checks remain.
+- Flight: a precisely recognized empty result shell after the accepted query remains in the original bounded read-only loading wait. Route/date, visible-overlay, and exact target identity checks remain; calendar minimum prices are not flight results, and confirmation rules are unchanged.
+- Product: the private typed `OPEN_SEARCH` child compares the specifically identified home search switcher semantically. Only its authorized hint description, term text, and term right boundary may normalize; complete home state, target/ancestor live identities, deadline, input claim, and returned-page proof remain checked. Ordinary v1 actions keep their contract.
+- Mini15 Note: ordinary-action origin and phone-local history can prove a new note's save, leave, reopen, and exact readback. The added proof does not turn a model's “done” into success, invent missing native evidence, or replace the strict typed-note path.
+- Background: the 551 selected-unassigned Recents implementation is retained in its explicit read-only, non-GeneralApp branch. Its 14 class families / 114 classes are byte-identical to 551; the historical 550 qualification was 200 cases / 972 checks. This does not widen ordinary GeneralApp launch admission or establish a new phone result.
 
-## Build without an old release tree
+Calculator's 21-class closure, Xiaomi's 26-class closure, and the Mini producer's 51-class closure match their qualified 552 bytes. Their earlier results are inherited, not counted in the three current groups.
 
-The public build uses this source directory plus one explicit offline tool, compiler-library, and runtime bundle. It does not read a parent APK, parent JAR, old qualification tree, phone record, or model weight.
+Qwen remains the selected default because its existing tool-path coverage is broader, not because it is claimed to be the fastest model. Historical 549 Gemma and LFM3 Note runs each passed with one model round and five action attempts; the closed Mini15 run failed with one model round and zero action attempts. These were not a controlled 554 A/B comparison.
+
+## Rebuild from explicit offline inputs
 
 ```sh
+python3 -I -B build/verify_public_source.py
 python3 -I -B build/build_public.py \
   --config /path/to/offline/build-config.json \
   --runtime-root /path/to/offline/runtime \
   --out /path/to/new-output
 ```
 
-The inputs include the complete JDK, the five declared tool entries, eight compiler libraries, 92 runtime members containing 71 native libraries, and the exact HOST `lib64/libc++.so` beside `zipalign`. The latter is a build-host dependency and is not an Android application library.
+The recipe uses this source directory and one explicit offline bundle: a complete JDK, five declared tool entries, eight compiler libraries, 92 runtime members including 71 native libraries, and the adjacent HOST `lib64/libc++.so` required by zipalign. It does not read an earlier application tree, donor APK/JAR, private qualification tree, phone record, model weight, or signing key. The two public build scripts are unchanged from the independently rebuilt public 548 and 552 recipe.
 
-One independent run of this recipe has now passed using the single offline input bundle. Its original receipt is [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json).
+The locks bind all 2,380 application classes, application DEX, resources, runtime members, and public identity to the actual complete 554 build. The independent public 554 build passed all eight original steps using only this source directory and the explicit offline input bundle. The unchanged receipt is [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json).
 
-The recipe verifies all 2,373 application class members, the application DEX, Android resources, every runtime member, and the exact public build identity. The public identity describes only distributed source and declared assets. The three private historical qualification assets are excluded, so the public APK is not represented as byte-identical to the private signed owner APK. Signing uses the operator's own certificate and is outside this unsigned recipe.
+The public identity covers distributed source and declared assets. Three private historical qualification assets are excluded, so the public unsigned APK is not represented as byte-identical to the owner APK. The actual member-level comparison in [VALIDATION.md](VALIDATION.md) distinguishes intentional payload differences from ZIP representation differences.
 
-## Phone-local use and boundaries
+## Ordinary phone use
 
-The ordinary application UI starts the on-phone model and privileged background broker itself. A computer or external inference service is not required for each model decision or tool action. Root access, connected accessibility, installed model files, and the target app in the work profile remain prerequisites. Work-profile login and app data are separate from the personal profile; background notes do not automatically appear in the personal-profile copy of the app.
+The normal app UI starts the on-phone model and privileged background broker. It does not require a computer to provide each model decision or tool action. Root/su access, accessibility, complete model files, and the target app in the work profile remain prerequisites. Work-profile login and data are separate from the personal profile; a background note does not automatically appear in the personal-profile copy.
 
-HOST-controlled acceptance is distinct from an unplugged-USB or reboot-resumption test. Those tests have not been established here. A finite workflow succeeding also does not establish every installed app or every model as production-ready.
+HOST-controlled acceptance is separate from an unplugged-USB or reboot-resumption test. Those tests have not been established here. A successful finite workflow does not establish every installed app, every model, or all background operations as working.
 
-See `USER-GUIDE_ZH.md`, `MODELS.zh.md`, `DEPENDENCIES.zh.md`, and the version-labelled validation records for detailed usage and historical evidence. Historical results keep their original version labels.
+See [USER-GUIDE_ZH.md](USER-GUIDE_ZH.md), [MODELS.zh.md](MODELS.zh.md), [BUILD.md](BUILD.md), [DEPENDENCIES.zh.md](DEPENDENCIES.zh.md), and [VALIDATION.md](VALIDATION.md).

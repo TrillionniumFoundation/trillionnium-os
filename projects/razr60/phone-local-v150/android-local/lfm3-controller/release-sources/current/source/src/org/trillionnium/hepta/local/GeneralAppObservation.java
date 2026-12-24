@@ -322,10 +322,10 @@ final class GeneralAppObservation implements AutoCloseable {
      * This only narrows the model-visible click subset on this exact form. */
     static final class FlightFormNavigation {
         private static final String APK="666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa";
-        private static final FlightFormNavigation INACTIVE=new FlightFormNavigation(false,Collections.<String,String>emptyMap(),null);
-        final boolean active;final Map<String,String> labels;private final String queryId;
-        private FlightFormNavigation(boolean active,Map<String,String> labels,String queryId){
-            this.active=active;this.labels=Collections.unmodifiableMap(new TreeMap<String,String>(labels));this.queryId=queryId;
+        private static final FlightFormNavigation INACTIVE=new FlightFormNavigation(false,Collections.<String,String>emptyMap());
+        final boolean active;final Map<String,String> labels;
+        private FlightFormNavigation(boolean active,Map<String,String> labels){
+            this.active=active;this.labels=Collections.unmodifiableMap(new TreeMap<String,String>(labels));
         }
         static FlightFormNavigation inspect(String owner,String pkg,int user,long version,String apk,
                 JSONArray actualRows,int window){
@@ -347,11 +347,9 @@ final class GeneralAppObservation implements AutoCloseable {
                     labels.put(form.date.id,"出发日期："+form.date.text);
                 // Month/day equality is only an offer bound. The unchanged
                 // FlightResult still requires independent full-year and actual-query proof.
-                String queryId=null;
-                if(form.matches(spec.from,spec.to,spec.date)&&literalQueryControl(query)){
-                    queryId=form.query.id;labels.put(queryId,"查询机票");
-                }
-                return new FlightFormNavigation(true,labels,queryId);
+                if(form.matches(spec.from,spec.to,spec.date)&&literalQueryControl(query))
+                    labels.put(form.query.id,"查询机票");
+                return new FlightFormNavigation(true,labels);
             }catch(Exception unsupported){return INACTIVE;}
         }
         private static JSONObject row(JSONArray rows,String id)throws Exception{
@@ -371,13 +369,28 @@ final class GeneralAppObservation implements AutoCloseable {
             JSONArray actions=node.getJSONArray("actions");
             for(int i=0;i<actions.length();i++)if(actions.getInt(i)==16)return true;return false;
         }
+        boolean offersQuery(String id){return active&&"查询机票".equals(labels.get(id));}
+        /** A data-only form projection. It never substitutes for the live
+         * root/query identities checked at both subsequent input reads. */
+        static GeneralAppCalendarOpenForm queryForm(JSONArray rows,int window,String queryId)throws Exception{
+            CtripFlightFields.Page page=CtripFlightFields.inspect(rows,window);
+            freshNeed(CtripFlightFields.FORM.equals(page.phase)&&page.form!=null
+                    &&page.form.query.id.equals(queryId)&&literalQueryControl(row(rows,queryId)),
+                    "GENERAL_FLIGHT_QUERY_COMPLETE_FORM_REQUIRED");
+            GeneralAppCalendarOpenForm form=GeneralAppCalendarOpenForm.inspect(rows,window,page.form.date.id);
+            CtripFlightFields.Node query=page.form.query;
+            // No coordinate input is authorized. An unrelated visible row
+            // covering this actual query control makes its AX action uncertain.
+            for(CtripFlightFields.Node n:page.tree.nodes)
+                if(n.visible&&!n.path.equals(form.rootPath)&&!n.path.startsWith(form.rootPath+"/")
+                        &&!form.rootPath.startsWith(n.path+"/")
+                        &&n.left<query.right&&n.right>query.left&&n.top<query.bottom&&n.bottom>query.top)
+                    throw new StaleFrame("GENERAL_FLIGHT_QUERY_OUTSIDE_OVERLAY");
+            return form;
+        }
         boolean offersClick(String id){return !active||labels.containsKey(id);}
         String label(String id,String original){return labels.containsKey(id)?labels.get(id):original;}
         boolean requiresWholeGraph(String id){return active&&labels.containsKey(id);}
-        // Only this already offered, pinned literal query control may use the
-        // ordinary live-target path. The complete form is rechecked by the
-        // existing FlightResult InputContext before claim and at final input.
-        boolean queryClick(String id,String action){return active&&queryId!=null&&queryId.equals(id)&&"click".equals(action);}
         GeneralAppActionPolicy.Verdict policy(String id,String action,GeneralAppActionPolicy.Verdict original){
             return active&&"click".equals(action)&&labels.containsKey(id)&&original!=GeneralAppActionPolicy.Verdict.DENY
                     ?GeneralAppActionPolicy.Verdict.ALLOW:original;
@@ -856,6 +869,13 @@ final class GeneralAppObservation implements AutoCloseable {
         }
     }
 
+    /** Exact installed target plus live query state; no serialized action grant. */
+    static boolean flightResultContentPending(String pkg,int user,long version,String apk,
+            GeneralAppFlightResult.Progress flight,JSONObject current,long now,boolean cancelled)throws Exception{
+        return CtripFlightFields.PACKAGE.equals(pkg)&&user==10&&version==1779&&FlightFormNavigation.APK.equals(apk)
+                &&flight!=null&&flight.resultLoading(current,now,cancelled);
+    }
+
     static GeneralAppObservation capture(GeneralAppSession.Run run)throws Exception{return capture(run,false);}
     static GeneralAppObservation captureForModel(GeneralAppSession.Run run)throws Exception{return capture(run,true);}
     private static GeneralAppObservation capture(GeneralAppSession.Run run,boolean modelInput)throws Exception{
@@ -878,13 +898,18 @@ final class GeneralAppObservation implements AutoCloseable {
                             &&run.actions==0&&run.consumedAttempts.isEmpty()&&GeneralAppProductSearchTool.supports(run);
                     if(!modelInput&&!productInitial)return false;
                     need(!value.closed&&value.run==run&&value.graph.run==run,"GENERAL_APP_MODEL_CONTENT_CUSTODY");
+                    org.trillionnium.hepta.background.ProfileInstallation target=run.resource.target();
+                    boolean flightLoading=modelInput&&flightResultContentPending(target.packageName,target.profile.userId,
+                            target.versionCode,target.apkHashes.get("base"),run.flight,value.evidence,
+                            SystemClock.elapsedRealtime(),run.cancelled());
                     boolean pending=productInitial
                             ?ProductSearchFields.initialHomeContentPending(value.graph.json(),value.graph.window.set.rows,
                                     value.graph.window.display,value.graph.window.id,value.graph.window.task)
                             :modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id)
-                                    ||run.flight.resultLoading(value.evidence,SystemClock.elapsedRealtime(),run.cancelled());
+                                    ||flightLoading;
                     if(pending){
                         if(productInitial)audit.evidence.put("content_pending_kind","pinned_product_empty_home_shell");
+                        if(flightLoading)audit.evidence.put("content_pending_kind","pinned_flight_accepted_query_loading_shell");
                         audit.loading(value);
                     }
                     return pending;
@@ -1249,6 +1274,27 @@ final class GeneralAppObservation implements AutoCloseable {
         }
     }
 
+    /** A query keeps every actual form node, ordered ancestor and the
+     * selected query handle, not merely matching business strings. The same
+     * check runs before the intent and on the final full read before claim. */
+    private static void requireFlightQueryContinuity(Graph original,Graph current,
+            GeneralAppCalendarOpenForm source,GeneralAppCalendarOpenForm fresh,Node query,Node liveQuery)throws Exception{
+        need(source!=null&&fresh!=null&&query!=null&&liveQuery!=null
+                &&original.nodes.get(query.id)==query&&current.nodes.get(liveQuery.id)==liveQuery,
+                "GENERAL_FLIGHT_QUERY_LIVE_CUSTODY");
+        Node root=original.nodes.get(source.rootId);
+        need(root!=null&&root.path.equals(source.rootPath)&&query.path.startsWith(root.path+"/"),
+                "GENERAL_FLIGHT_QUERY_FORM_CUSTODY");
+        Node liveRoot=currentAxTarget(original,current,root,"GENERAL_FLIGHT_QUERY_COMPLETE_FORM");
+        Node target=currentAxTarget(original,current,query,"GENERAL_FLIGHT_QUERY_CONTROL");
+        freshNeed(source.rootPath.equals(fresh.rootPath)&&query.path.equals(liveQuery.path)
+                &&target==liveQuery&&liveRoot.id.equals(fresh.rootId)&&liveRoot.path.equals(fresh.rootPath)
+                &&liveQuery.path.startsWith(liveRoot.path+"/")
+                &&query.path.substring(root.path.length()).equals(liveQuery.path.substring(liveRoot.path.length())),
+                "GENERAL_FLIGHT_QUERY_ROLE_RELATION_CHANGED");
+        source.requireSameAfterLiveContinuity(fresh);
+    }
+
     /** Both roles are rebound only by the existing complete live AX comparison.
      * The returned object retains these exact graphs and handles; serialized
      * IDs or a form projection cannot construct it or select another target. */
@@ -1424,10 +1470,17 @@ final class GeneralAppObservation implements AutoCloseable {
         // Confirmation, notes writes and the arithmetic verifier keep the
         // complete graph binding. Other already-allowed AX actions may use a
         // live identity match; a label/resource ID cannot select a new node.
-        final boolean flightQuery=calendarNode==null&&approval==null&&verdict==GeneralAppActionPolicy.Verdict.ALLOW
-                &&flightFormNavigation.queryClick(proposed.id,action.action);
-        final boolean targetBound=(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
-                &&!run.calculator.requiresWholeGraphInput()&&(!flightFormNavigation.requiresWholeGraph(proposed.id)||flightQuery)
+        // Only an original offered query with independent full-date proof
+        // may use the complete live form instead of unrelated page rows.
+        // The ordinary whole-graph predicate itself remains unchanged.
+        final GeneralAppCalendarOpenForm flightQueryForm="click".equals(action.action)&&calendarNode==null
+                &&!adDismiss&&approval==null&&!notes.supported&&!run.calculator.requiresWholeGraphInput()
+                &&!run.shopping.matched()&&!run.shoppingPreview.matched()
+                &&verdict==GeneralAppActionPolicy.Verdict.ALLOW&&flightFormNavigation.offersQuery(proposed.id)
+                &&run.flight.queryPreparationReady(evidence,proposed.id,SystemClock.elapsedRealtime())
+                ?FlightFormNavigation.queryForm(graph.json(),graph.window.id,proposed.id):null;
+        final boolean targetBound=flightQueryForm!=null||(calendarNode!=null&&!calendarNode.point&&!adDismiss&&approval==null)||(!adDismiss&&calendarNode==null&&approval==null&&!notes.supported
+                &&!run.calculator.requiresWholeGraphInput()&&!flightFormNavigation.requiresWholeGraph(proposed.id)
                 &&!run.shoppingPreview.matched()&&verdict==GeneralAppActionPolicy.Verdict.ALLOW);
         try{
         final long originalActionPreparationStarted=SystemClock.elapsedRealtime();
@@ -1436,6 +1489,8 @@ final class GeneralAppObservation implements AutoCloseable {
         final long originalActionDeadline=calendarNode!=null?calendarNode.openingPreparationDeadline(ordinaryActionDeadline):
                 productHomeOpen?GeneralAppProductSearchTool.homePreparationDeadline(this,action,modelRunId,ordinaryActionDeadline):
                 ordinaryActionDeadline;
+        final ProductHomeFinalInput productHome=productHomeOpen?new ProductHomeFinalInput(this,action,modelRunId):null;
+        need(productHome==null||targetBound,"GENERAL_PRODUCT_FINAL_HOME_AX_REQUIRED");
         try(GeneralAppObservation fresh=capture(run,false,true,originalActionDeadline,"GENERAL_APP_ACTION")){
             if(!graph.window.same(fresh.graph.window)||!after.taskTokenId.equals(fresh.after.taskTokenId)
                     ||after.parentTaskId!=fresh.after.parentTaskId||(!targetBound&&!graph.sha256.equals(fresh.graph.sha256))){
@@ -1445,7 +1500,8 @@ final class GeneralAppObservation implements AutoCloseable {
             }
             freshNeed(!targetBound||!fresh.notes.supported,"GENERAL_APP_ACTION_NOTES_DOMAIN_CHANGED");
             Node continuous=null;
-            if(targetBound)try{continuous=currentAxTarget(graph,fresh.graph,proposed,"GENERAL_APP_ACTION");}
+            if(targetBound)try{continuous=productHome==null?currentAxTarget(graph,fresh.graph,proposed,"GENERAL_APP_ACTION"):
+                    productHome.currentTarget(graph,fresh.graph,proposed,"GENERAL_APP_ACTION");}
             catch(StaleFrame changed){
                 if(productHomeOpen&&(targetStateChangedStale(changed)||targetSubtreeIdentityChangedStale(changed)))
                     throw GeneralAppProductSearchTool.homeChangedBeforeClaim(this,action,modelRunId,fresh,
@@ -1475,20 +1531,26 @@ final class GeneralAppObservation implements AutoCloseable {
             }
             GeneralAppActionPolicy.Verdict freshVerdict=fresh.axPolicy(selected,action.action);
             if(adDismiss)freshNeed(ctripAdDismiss.same(fresh.ctripAdDismiss),"GENERAL_CTRIP_AD_DISMISS_LAYOUT_CHANGED");
-            if(productHomeOpen)freshNeed(productHomeEntry.sameHome(fresh.productHomeEntry),"GENERAL_PRODUCT_HOME_ENTRY_CHANGED");
+            if(productHome!=null)productHome.requireCurrent(fresh);
             if(calendarNode!=null)freshVerdict=calendarNode.openPolicy(fresh,selected,freshVerdict);
             freshNeed(freshVerdict==verdict,"GENERAL_APP_ACTION_SEMANTICS_CHANGED");
-            freshNeed(!flightQuery||fresh.flightFormNavigation.queryClick(selected.id,action.action),"GENERAL_FLIGHT_QUERY_ROLE_CHANGED");
+            final GeneralAppCalendarOpenForm preparedFlightQueryForm;
+            if(flightQueryForm!=null){
+                freshNeed(fresh.flightFormNavigation.offersQuery(selected.id)
+                        &&run.flight.queryPreparationReady(fresh.evidence,selected.id,SystemClock.elapsedRealtime()),
+                        "GENERAL_FLIGHT_QUERY_CURRENT_FULL_DATE_REQUIRED");
+                preparedFlightQueryForm=FlightFormNavigation.queryForm(fresh.graph.json(),fresh.graph.window.id,selected.id);
+                requireFlightQueryContinuity(graph,fresh.graph,flightQueryForm,preparedFlightQueryForm,proposed,selected);
+            }else preparedFlightQueryForm=null;
             final GeneralAppFlightResult.InputContext flightInput;
             try{flightInput=targetBound?run.flight.prepareInputContext(this.evidence,fresh.evidence,
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
             catch(GeneralAppFlightResult.InputChanged changed){throw new StaleFrame(changed.getMessage());}
-            need(!flightQuery||targetBound&&flightInput!=null,"GENERAL_FLIGHT_QUERY_INPUT_CONTEXT_REQUIRED");
+            need(flightQueryForm==null||flightInput!=null,"GENERAL_FLIGHT_QUERY_LIVE_INPUT_CONTEXT_REQUIRED");
             final GeneralAppProductQuery.InputContext productInput;
             try{productInput=targetBound&&calendarNode==null?run.product.prepareInputContext(this.evidence,fresh.evidence,
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
             catch(GeneralAppProductQuery.InputChanged changed){throw new StaleFrame(changed.getMessage());}
-            final ProductHomeFinalInput productHome=productHomeOpen?new ProductHomeFinalInput(this,action,modelRunId):null;
             final PreparedAxTarget preparedAx=targetBound?new PreparedAxTarget(fresh,selected,originalActionDeadline,calendarNode,productHome):null;
             need(productHome==null||preparedAx!=null,"GENERAL_PRODUCT_FINAL_HOME_AX_REQUIRED");
             String attempt=UUID.randomUUID().toString();JSONObject receipt=new JSONObject().put("schema","hepta.general-app-action-attempt.v1")
@@ -1497,7 +1559,8 @@ final class GeneralAppObservation implements AutoCloseable {
                     .put("target_sha256",run.resource.target().sha256).put("observation_id",id).put("fresh_observation_id",fresh.id)
                     .put("graph_sha256",fresh.graph.sha256).put("action",action.action).put("node_id",selected.id)
                     .put("source_graph_sha256",graph.sha256).put("source_window_set_sha256",graph.window.set.sha256)
-                    .put("proposed_node_id",proposed.id).put("target_continuity",targetBound?"same_live_ax_identity_and_subtree":"unchanged_complete_graph")
+                    .put("proposed_node_id",proposed.id).put("target_continuity",productHome!=null?GeneralAppProductHomeContinuity.MODE:
+                            targetBound?"same_live_ax_identity_and_subtree":"unchanged_complete_graph")
                     .put("node_path",selected.path).put("display_id",fresh.graph.window.display).put("window_id",fresh.graph.window.id)
                     .put("task_id_android",fresh.graph.window.task).put("window_ownership",new JSONObject(fresh.after.evidence()))
                     .put("dispatch_attempted",false).put("accepted",JSONObject.NULL).put("physical_input",false)
@@ -1523,6 +1586,11 @@ final class GeneralAppObservation implements AutoCloseable {
                 final Node target=preparedAx==null?finalInputNode(fresh.graph,finalRead.graph,selected,"GENERAL_APP_ACTION"):finalRead.boundNode;
                 need(target!=null,"GENERAL_APP_FINAL_AX_TARGET_MISSING");
                 finalRead.requireNodeCurrent(target);run.requireCurrent();
+                if(preparedFlightQueryForm!=null){
+                    GeneralAppCalendarOpenForm finalForm=FlightFormNavigation.queryForm(
+                            finalRead.graph.json(),finalRead.graph.window.id,target.id);
+                    requireFlightQueryContinuity(fresh.graph,finalRead.graph,preparedFlightQueryForm,finalForm,selected,target);
+                }
                 if(flightInput!=null)try{
                     receipt.put("flight_input_context",flightInput.finish(finalRead.graph.json(),finalRead.graph.sha256,
                             finalRead.graph.window.set.rows,finalRead.graph.window.set.sha256,finalRead.graph.window.display,
@@ -1550,9 +1618,10 @@ final class GeneralAppObservation implements AutoCloseable {
                 if(productHomeOpen){
                     GeneralAppProductSearchTool.requireHomeChild(this,action,modelRunId);
                     ProductSearchFields finalHome=GeneralAppProductSearchTool.currentHomeFields(run,finalRead.graph.json(),finalRead.graph.window.id);
-                    freshNeed(fresh.productHomeEntry.sameHome(finalHome)&&finalHome.open.id.equals(target.id),
-                            "GENERAL_PRODUCT_HOME_ENTRY_CHANGED_AT_INPUT");
-                    receipt.put("product_home_entry_context",new JSONObject().put("schema","hepta.product-home-entry-input.v1")
+                    productHome.requireCurrent(fresh);
+                    GeneralAppProductHomeContinuity.requirePair(fresh.graph.json(),finalRead.graph.json(),finalRead.graph.window.id);
+                    freshNeed(finalHome.open.id.equals(target.id),"GENERAL_PRODUCT_HOME_ENTRY_CHANGED_AT_INPUT");
+                    JSONObject productHomeContext=new JSONObject().put("schema",GeneralAppProductHomeContinuity.SCHEMA)
                             .put("task_id",run.task).put("generation",run.resource.generation)
                             .put("owner_sha256",run.intent.ownerSha256).put("target_sha256",run.resource.target().sha256)
                             .put("parent_model_run_id",modelRunId).put("source_observation_id",id).put("prepared_observation_id",fresh.id)
@@ -1563,7 +1632,9 @@ final class GeneralAppObservation implements AutoCloseable {
                             .put("source",productHomeEntry.homeEvidence()).put("prepared",fresh.productHomeEntry.homeEvidence())
                             .put("final",finalHome.homeEvidence()).put("finished_elapsed_ms",SystemClock.elapsedRealtime())
                             .put("original_preparation_deadline_elapsed_ms",originalActionDeadline)
-                            .put("grants_action_authority",false).put("input_or_model_replayed",false));
+                            .put("grants_action_authority",false).put("input_or_model_replayed",false);
+                    GeneralAppProductHomeContinuity.attachFinal(productHomeContext,finalRead.graph.json(),finalRead.graph.window.meta);
+                    receipt.put("product_home_entry_context",productHomeContext);
                 }
                 if(approval!=null){
                     final long confirmationConsumedAt=SystemClock.elapsedRealtime();
@@ -2025,7 +2096,8 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("read_deadline_elapsed_ms",JSONObject.NULL).put("freshness_ms",2500).put("freshness_origin","actual_final_read_start")
                 .put("expected_graph_sha256",graph.sha256).put("expected_window_set_sha256",graph.window.set.sha256)
                 .put("complete_graph_equality_required",target==null)
-                .put("target_continuity",target==null?"unchanged_complete_graph":"same_live_ax_identity_and_subtree")
+                .put("target_continuity",target==null?"unchanged_complete_graph":target.productHome!=null?
+                        GeneralAppProductHomeContinuity.MODE:"same_live_ax_identity_and_subtree")
                 .put("prepared_node_id",target==null?JSONObject.NULL:target.selected.id)
                 .put("graph_sha256",JSONObject.NULL).put("window_set_sha256",JSONObject.NULL)
                 .put("original_window_ownership",new JSONObject(after.evidence()))
@@ -2044,12 +2116,12 @@ final class GeneralAppObservation implements AutoCloseable {
                     }
                     public void validate(Graph complete)throws Exception{
                         retainedTarget.requireCurrent();
-                        Node live=currentAxTarget(graph,complete,retainedTarget.selected,code+"_AFTER_INTENT");
+                        Node live=retainedTarget.productHome.currentTarget(graph,complete,retainedTarget.selected,code+"_AFTER_INTENT");
                         complete.requireNodeCurrent(live);
                         retainedTarget.productHome.requireCurrent(GeneralAppObservation.this);
                         ProductSearchFields currentHome=GeneralAppProductSearchTool.currentHomeFields(run,complete.json(),complete.window.id);
-                        freshNeed(productHomeEntry.sameHome(currentHome)&&currentHome.open.id.equals(live.id),
-                                "GENERAL_PRODUCT_HOME_ENTRY_CHANGED_AT_INPUT");
+                        GeneralAppProductHomeContinuity.requirePair(graph.json(),complete.json(),complete.window.id);
+                        freshNeed(currentHome.open.id.equals(live.id),"GENERAL_PRODUCT_HOME_ENTRY_CHANGED_AT_INPUT");
                         checked[0]=new ProductFinalAxReadProof(retainedTarget,complete,live);
                     }
                     public void requireCurrent()throws Exception{retainedTarget.requireCurrent();}
@@ -2071,7 +2143,8 @@ final class GeneralAppObservation implements AutoCloseable {
             Node boundNode=null;
             if(target==null)requireFinalInputGraph(graph,current,code);
             else{
-                target.requireCurrent();boundNode=currentAxTarget(graph,current,target.selected,code+"_AFTER_INTENT");
+                target.requireCurrent();boundNode=target.productHome==null?currentAxTarget(graph,current,target.selected,code+"_AFTER_INTENT"):
+                        target.productHome.currentTarget(graph,current,target.selected,code+"_AFTER_INTENT");
                 audit.put("current_node_id",boundNode.id).put("current_node_path",boundNode.path);
                 if(target.productHome!=null){
                     need(productProof!=null,"GENERAL_PRODUCT_FINAL_AX_PROOF_MISSING");
@@ -2192,9 +2265,28 @@ final class GeneralAppObservation implements AutoCloseable {
                     &&action.toolChildOrigin==child,"GENERAL_PRODUCT_FINAL_HOME_CUSTODY");
             source.requireProductSearchWorkflowSource();prepared.requireProductSearchWorkflowSource();
             GeneralAppProductSearchTool.requireHomeChild(source,action,modelRun);
-            need(source.productHomeEntry!=null&&prepared.productHomeEntry!=null
-                    &&source.productHomeEntry.sameHome(prepared.productHomeEntry),
+            need(source.productHomeEntry!=null&&prepared.productHomeEntry!=null,
                     "GENERAL_PRODUCT_FINAL_HOME_PREPARATION_CHANGED");
+            GeneralAppProductHomeContinuity.requirePair(source.graph.json(),prepared.graph.json(),source.graph.window.id);
+        }
+        private Node currentTarget(Graph expected,Graph current,Node selected,String code)throws Exception{
+            need(Thread.currentThread()==thread&&action.toolChildOrigin==child
+                    &&expected!=null&&current!=null&&expected.run==source.run&&current.run==source.run,
+                    "GENERAL_PRODUCT_FINAL_HOME_CUSTODY");
+            source.requireProductSearchWorkflowSource();
+            GeneralAppProductSearchTool.requireHomeChild(source,action,modelRun);
+            requireAxWindowContinuity(expected,current,code+"_WINDOW_CHANGED");
+            need(selected!=null&&expected.nodes.get(selected.id)==selected,"GENERAL_APP_AX_TARGET_CUSTODY");
+            try{
+                String id=GeneralAppProductHomeContinuity.currentTarget(expected.json(),expected.continuityEntries(),
+                        current.json(),current.continuityEntries(),expected.window.id,selected.id);
+                Node live=current.nodes.get(id);need(live!=null&&live!=selected,"GENERAL_APP_AX_CURRENT_TARGET_CUSTODY");
+                return live;
+            }catch(GeneralAppAxTargetContinuity.Changed changed){
+                throw new StaleFrame(code+"_"+changed.getMessage(),false,false,
+                        "GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED".equals(changed.getMessage()),
+                        "GENERAL_APP_AX_CONTINUITY_TARGET_SUBTREE_IDENTITY_CHANGED".equals(changed.getMessage()));
+            }
         }
     }
 

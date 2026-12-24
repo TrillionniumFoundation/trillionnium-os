@@ -1,15 +1,18 @@
 {
   "affected_host_qualification_passed": true,
   "all_app_business_success_claimed": false,
+  "default_selection_reason": "broader observed tool coverage, not a fastest-model claim",
+  "last_verified_phone_version": 551,
   "model_ab_complete": false,
   "owner_build_passed": true,
+  "owner_signed": true,
   "phone_business_success_claimed": false,
-  "phone_version548_installed": false,
+  "phone_version554_installed": false,
   "public_independent_build_executed": true,
+  "public_independent_build_passed": true,
   "schema": "hepta.public-source-status.v1",
+  "selected_default_profile": "qwen3.5-4b-q4_0",
   "source_complete": true,
   "usb_unplug_tested": false,
-  "version_code": 548,
-  "public_independent_build_passed": true,
-  "owner_signed": true
+  "version_code": 554
 }

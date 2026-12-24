@@ -575,6 +575,7 @@ final class GeneralAppProductSearchTool {
                 "FINAL_UNCLAIMED_EXACT_REFUSAL");
         JSONObject claim=new JSONObject(new String(claimBytes,StandardCharsets.UTF_8));
         JSONObject result=new JSONObject(new String(resultBytes,StandardCharsets.UTF_8));
+        final String continuity=GeneralAppProductHomeContinuity.continuityForIntent(claim,source,prepared);
         for(Iterator<String> keys=claim.keys();keys.hasNext();){String key=keys.next();
             need(result.has(key)&&sameUnclaimedJson(claim.get(key),result.get(key)),"FINAL_UNCLAIMED_RESULT_CHANGED_INTENT");}
         for(JSONObject row:new JSONObject[]{claim,result}){
@@ -595,7 +596,7 @@ final class GeneralAppProductSearchTool {
                     &&source.getString("graph_sha256").equals(row.getString("source_graph_sha256"))
                     &&prepared.getString("graph_sha256").equals(row.getString("graph_sha256"))
                     &&source.getString("window_set_sha256").equals(row.getString("source_window_set_sha256"))
-                    &&"same_live_ax_identity_and_subtree".equals(row.getString("target_continuity")),"FINAL_UNCLAIMED_SOURCE_PREPARATION");
+                    &&continuity.equals(row.getString("target_continuity")),"FINAL_UNCLAIMED_SOURCE_PREPARATION");
             for(String key:new String[]{"display_id","window_id","task_id_android"})
                 need(unclaimedLong(source,key)==unclaimedLong(prepared,key)
                         &&unclaimedLong(prepared,key)==unclaimedLong(row,key),"FINAL_UNCLAIMED_OWNED_WINDOW");
@@ -607,7 +608,7 @@ final class GeneralAppProductSearchTool {
                 &&Boolean.FALSE.equals(last.get("complete"))&&Boolean.FALSE.equals(last.get("proof_renewed"))
                 &&Boolean.FALSE.equals(last.get("input_or_model_replayed"))
                 &&Boolean.FALSE.equals(last.get("complete_graph_equality_required"))
-                &&"same_live_ax_identity_and_subtree".equals(last.getString("target_continuity"))
+                &&continuity.equals(last.getString("target_continuity"))
                 &&prepared.getString("graph_sha256").equals(last.getString("expected_graph_sha256"))
                 &&prepared.getString("window_set_sha256").equals(last.getString("expected_window_set_sha256"))
                 &&claim.getString("node_id").equals(last.getString("prepared_node_id")),"FINAL_UNCLAIMED_ORIGINAL_FINAL_READ");

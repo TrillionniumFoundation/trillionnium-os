@@ -182,6 +182,17 @@ final class GeneralAppFlightResult {
         }
         boolean supported(){return bound&&CtripFlightFields.PACKAGE.equals(pkg)&&spec.supported();}
 
+        /** Eligibility only: the original owner, current complete form and an
+         * independent full-year proof must already agree before live query
+         * continuity is considered. No observation/model field creates proof. */
+        boolean queryPreparationReady(JSONObject source,String queryId,long now)throws Exception{
+            if(!supported()||query!=null||currentError(source,now,false)!=null)return false;
+            CtripFlightFields.Page actual=page(source.getJSONArray("nodes"),source.getInt("window_id"));
+            return CtripFlightFields.FORM.equals(actual.phase)&&actual.form.query.id.equals(queryId)
+                    &&actual.form.matches(spec.from,spec.to,spec.date)
+                    &&spec.date.equals(provenDate(actual.form,source));
+        }
+
         /** Called only after the ordinary AX controller has matched the same
          * live target. This checks business fields, never grants input authority. */
         InputContext prepareInputContext(JSONObject source,JSONObject prepared,String action,

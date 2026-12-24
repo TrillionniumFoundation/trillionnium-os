@@ -581,7 +581,14 @@ final class ProductSearchWorkflow {
                     &&value.has("product_initial_scoped_back")&&value.has("product_initial_scoped_back_final"),
                     "INITIAL_BACK_RETURN_SOURCE");
         }else{
-            boolean dynamic="same_live_ax_identity_and_subtree".equals(value.optString("target_continuity"));
+            boolean typedHome=GeneralAppProductHomeContinuity.MODE.equals(value.optString("target_continuity"));
+            if(typedHome){
+                need("open_search".equals(step.role)&&step.source.phase==Phase.HOME,"TYPED_HOME_RETURN_ROLE");
+                GeneralAppProductHomeContinuity.requireKind(value);
+                need(GeneralAppProductHomeContinuity.SCHEMA.equals(
+                        value.getJSONObject("product_home_entry_context").getString("schema")),"TYPED_HOME_RETURN_SCHEMA");
+            }
+            boolean dynamic=typedHome||"same_live_ax_identity_and_subtree".equals(value.optString("target_continuity"));
             need(step.source.graphSha.equals(value.getString(dynamic?"source_graph_sha256":"graph_sha256"))
                     &&step.node.equals(value.getString(dynamic?"proposed_node_id":"node_id")),"CHILD_RETURN_SOURCE");
         }

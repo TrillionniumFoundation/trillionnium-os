@@ -1,29 +1,65 @@
 {
+  "historical549_closed_models": {
+    "bytes": 7495,
+    "sha256": "e23dbfab386b741bbdbe1055b8ac2073168fd8c39bc400184b64991791e8d951"
+  },
   "host_runtime_supplement": {
     "lib64/libc++.so": {
       "bytes": 1058992,
       "sha256": "2942f62ca6c514aa645a145580872218eac71e859a7b39f38051fc69b99032d8"
     }
   },
+  "last_published_public_version": 548,
   "model_weights_included": false,
   "owner_apk_redistributed": false,
+  "owner_build_result": {
+    "bytes": 3871,
+    "sha256": "c58d75a036cb163581e13ddfec701cf182489345b974bfe9c54ce94373f75dd9"
+  },
   "owner_compiled_classes": {
-    "bytes": 424413,
-    "sha256": "f6d035abee7e91e263e5ecd18a1c36ac6c2331f7100ce56785c0e36e6a6713c2"
+    "bytes": 425681,
+    "sha256": "2bc7f29d8a0722c4790e9804a26a6649c0b609877a040d66f2978f3fbcd5816e"
   },
   "owner_private_qualification_assets_included": false,
+  "owner_sign_result": {
+    "bytes": 4915,
+    "sha256": "8e8114b4905f4a04e1bad91fe32832b4565d015ec74fcdcb317e7c05ce177264"
+  },
+  "owner_signed_apk": {
+    "bytes": 80183200,
+    "sha256": "4be27df63d6b0efbe0f35dc1d81d8bf5d452da308773ad8fe4bc791da8f13240"
+  },
   "owner_source_manifest": {
-    "bytes": 344342,
-    "sha256": "0cb5a3f8530b86f3cf0140cb53e43c0b714f22848397db74c61e63e6f359eb8f"
+    "bytes": 345817,
+    "sha256": "8ff1e456ca3d2f1a630566605c4b9cbaf0807f1641abac1d3170eeebbb9afb77"
   },
   "private_records_included": false,
   "public_identity_scope": "Exact public source and declared asset inputs; distinct from private owner identity.",
   "public_independent_build_pending": false,
-  "schema": "hepta.public-source-provenance.v1",
-  "source_parent_version": 547,
-  "version_code": 548,
   "public_independent_build_result": {
-    "bytes": 4025,
-    "sha256": "db8982d5e58f07f90ad15138956fc334b80d79221a6a6ec998f173081797b817"
-  }
+    "bytes": 4026,
+    "sha256": "224b6792b73c8c4aea1b9d419728e89fc296a85038be23da353a7e99f7bd0a26"
+  },
+  "public_projection_parent_version": 552,
+  "schema": "hepta.public-source-provenance.v1",
+  "source_parent_version": 551,
+  "unsigned_apk_comparison": {
+    "changed_payload": [
+      "assets/hepta-build-identity.json"
+    ],
+    "common_payload_equal": 96,
+    "excluded_historical_assets": [
+      "assets/litert021-qualification/case-01-initial.json",
+      "assets/litert021-qualification/case-02-after-clear.json",
+      "assets/litert021-qualification/case-03-rejected-completion.json"
+    ],
+    "owner_members": 100,
+    "private_comparison_receipt": {
+      "bytes": 8690,
+      "sha256": "0807236a0ebdfbe17e184d0dd5d6837a680bcc2dc91e10f811a60d68b68cd70d"
+    },
+    "public_members": 97,
+    "whole_apk_byte_equal": false
+  },
+  "version_code": 554
 }

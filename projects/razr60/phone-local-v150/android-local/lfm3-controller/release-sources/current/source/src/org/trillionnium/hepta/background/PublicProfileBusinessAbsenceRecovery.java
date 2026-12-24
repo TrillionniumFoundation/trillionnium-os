@@ -2253,7 +2253,8 @@ public final class PublicProfileBusinessAbsenceRecovery {
             need(read.getBoolean("leaf_call_return_observed")== (returned>=0),"BUSINESS_RETURNED_LEAF_RETURN_FLAG");
             Object reason=read.get("last_discarded_reason"),failure=read.get("failure_code"),type=read.get("failure_exception_class");
             need(count==0?reason==JSONObject.NULL
-                    :"same_owned_empty_taskinfo".equals(reason)||"global_leaf_precedes_empty_children".equals(reason),
+                    :"same_owned_empty_taskinfo".equals(reason)||"global_leaf_precedes_empty_children".equals(reason)
+                    ||"same_owned_post_remove_cleared_presentation".equals(reason),
                     "BUSINESS_RETURNED_LEAF_DISCARD_REASON");
             if(failure==JSONObject.NULL)need(type==JSONObject.NULL,"BUSINESS_RETURNED_LEAF_FAILURE_CLASS");
             else{

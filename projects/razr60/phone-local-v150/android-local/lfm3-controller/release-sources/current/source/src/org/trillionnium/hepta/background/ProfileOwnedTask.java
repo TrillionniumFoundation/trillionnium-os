@@ -506,8 +506,9 @@ public final class ProfileOwnedTask {
      * no dependency on public recents/JSON adapters and retains its strict gate. */
     interface PublicRecentHistory {
         default boolean currentDormantHistory(){return false;}
+        default boolean currentUnassignedHistory(){return false;}
         /** Read selection is distinct from permission to preserve selected dormant history. */
-        default boolean requiresCurrentRead(){return currentDormantHistory();}
+        default boolean requiresCurrentRead(){return currentDormantHistory()||currentUnassignedHistory();}
         default void observeCurrentParsed(String raw,ProfileTaskPolicy.Recents.Observation parsed,
                 ProfileInstallation target,BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,
                 ProfileTaskPolicy.Snapshot global,ProfilePermissionTransient.Proof permission,int display,
@@ -588,6 +589,7 @@ public final class ProfileOwnedTask {
         default Map<String,Object> dormantRecentEvidence(){return Collections.emptyMap();}
         default boolean preservedTargetHistory(){return false;}
         default boolean monotonicPreservedHistory(){return false;}
+        default boolean unassignedPreservedHistory(){return false;}
         default void requireProtectedNoLive(ProfileTaskPolicy.Snapshot live)throws Exception{}
         default Map<String,Object> preservedTargetEvidence(){return Collections.emptyMap();}
     }
@@ -2054,7 +2056,8 @@ public final class ProfileOwnedTask {
             this.owner=owner;this.facts=Collections.unmodifiableMap(new LinkedHashMap<String,Object>(facts));
         }
         Map<String,Object> evidence(){return facts;}
-        boolean preservedTargetHistory(){return "hepta.retained-profile-cleanup-interval.v4".equals(facts.get("schema"))||monotonicPreservedHistory();}
+        boolean unassignedPreservedHistory(){return SelectedUnassignedRecents.INTERVAL.equals(facts.get("schema"));}
+        boolean preservedTargetHistory(){return unassignedPreservedHistory()||"hepta.retained-profile-cleanup-interval.v4".equals(facts.get("schema"))||monotonicPreservedHistory();}
         boolean monotonicPreservedHistory(){return "hepta.retained-profile-cleanup-interval.v5".equals(facts.get("schema"));}
         boolean liveOnly(){return preservedTargetHistory()||Boolean.TRUE.equals(facts.get("dormant_recent_retained"));}
     }
@@ -2220,7 +2223,7 @@ public final class ProfileOwnedTask {
         need(detachedRecentProof==null||!liveOnly&&!preserved,"OWNED_RECENT_FULL_ABSENCE_REQUIRED");
         facts.put("schema",detachedRecentProof!=null?(OwnedProcesslessRecentEvidence.EFFECT.equals(detachedRecentProof.get("schema"))
                 ?OwnedProcesslessRecentEvidence.INTERVAL:"hepta.retained-profile-cleanup-interval.v6")
-                :fresh.monotonicPreservedHistory()?"hepta.retained-profile-cleanup-interval.v5":preserved?"hepta.retained-profile-cleanup-interval.v4"
+                :fresh.unassignedPreservedHistory()?SelectedUnassignedRecents.INTERVAL:fresh.monotonicPreservedHistory()?"hepta.retained-profile-cleanup-interval.v5":preserved?"hepta.retained-profile-cleanup-interval.v4"
                 :liveOnly?"hepta.retained-profile-cleanup-interval.v3":"hepta.retained-profile-cleanup-interval.v2");
         if(liveOnly){facts.put("live_resources_absent",true);facts.put("dormant_recent_retained",current.leafRecent);
             facts.put("recent_history_removed",false);facts.put("same_app_launch_admitted",false);
@@ -2650,7 +2653,9 @@ public final class ProfileOwnedTask {
         if(normalCleanupPhase!=null)out.put("normal_cleanup_phase",normalCleanupPhase.evidence());
         if(returnedLeafRetirementRead!=null)out.put("returned_leaf_retirement_read",returnedLeafRetirementRead.evidence());
         if(publicHistory!=null){Map<String,Object> history=publicHistory.evidence();out.put("public_foreign_recent_history",history);
-            out.put("recents_absence_scope","hepta.public-profile-history-custody.v3".equals(history.get("schema"))
+            out.put("recents_absence_scope",SelectedUnassignedRecents.CUSTODY.equals(history.get("schema"))
+                    ?"owned_target_only_with_preserved_selected_unassigned_history"
+                    :"hepta.public-profile-history-custody.v3".equals(history.get("schema"))
                     ?"owned_target_only_with_preserved_target_dormant_history"
                     :"hepta.public-profile-history-custody.v2".equals(history.get("schema"))
                     ?"owned_target_only_with_unrelated_physical_history_audited":"owned_target_only_with_foreign_history_preserved");}

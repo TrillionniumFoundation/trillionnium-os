@@ -177,6 +177,9 @@ public final class PublicProfileRecentHistory {
         private final Map<Integer,String> tokens;
         private final Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> dormant;
         private final Map<String,Object> currentReadEvidence;
+        private final SelectedUnassignedRecents selectedUnassigned;
+        private final boolean recordedSelected;
+        private final Map<String,Object> selectedLaunchEvidence;
         private Snapshot(String raw,ProfileInstallation target)throws Exception{this(raw,target,null);}
         private Snapshot(String raw,ProfileInstallation target,ProfileTaskPolicy.Recents.Observation proof)throws Exception{
             this(raw,target,proof,null);
@@ -235,6 +238,17 @@ public final class PublicProfileRecentHistory {
                 PublicDormantRecentRead current,ProfileTaskFragments.Read recorded,String recordedRecents,HistoryContext context,
                 ProfileOwnedTask.DetachedRecentRead detached,PublicOwnGroupPhysicalFence.RecentCensus rejection,Snapshot previous,
                 PublicRetiredForeignObservation.Read foreignRecorded,ContactsReadOnlyGroup.Read contacts)throws Exception{
+            this(raw,target,proof,owned,retained,current,recorded,recordedRecents,context,detached,rejection,previous,foreignRecorded,contacts,null);
+        }
+        private Snapshot(String raw,ProfileInstallation target,ProfileTaskPolicy.Recents.Observation proof,
+                PublicOwnGroupPhysicalFence.OwnedPair owned,RetainedRecentIdentity retained,
+                PublicDormantRecentRead current,ProfileTaskFragments.Read recorded,String recordedRecents,HistoryContext context,
+                ProfileOwnedTask.DetachedRecentRead detached,PublicOwnGroupPhysicalFence.RecentCensus rejection,Snapshot previous,
+                PublicRetiredForeignObservation.Read foreignRecorded,ContactsReadOnlyGroup.Read contacts,
+                SelectedUnassignedRecents.Recorded archive)throws Exception{
+            recordedSelected=archive!=null;
+            need(archive==null||context!=null&&proof==null&&owned==null&&retained==null&&current==null
+                    &&detached==null&&rejection==null&&previous==null&&contacts==null,"UNASSIGNED_REPLAY_ISOLATED_DOMAIN");
             need(contacts==null||target.same(contacts.plan().selected)&&proof!=null&&owned==null&&retained==null&&current==null
                     &&recorded==null&&context==null&&detached==null&&rejection==null&&previous==null&&foreignRecorded==null,
                     "CONTACTS_HISTORY_READ_DOMAIN");
@@ -255,7 +269,12 @@ public final class PublicProfileRecentHistory {
             need(bytes!=null&&bytes.length>0&&bytes.length<=BackgroundOwnedSingleTask.MAX_DUMP_BYTES,"PUBLIC_HISTORY_RAW_BOUND");
             need(current==null||retained==null,"PUBLIC_HISTORY_CURRENT_AND_RETAINED_READ_CONFLICT");
             need(recorded==null||proof==null&&owned==null&&retained==null&&current==null,"PUBLIC_HISTORY_REPLAY_CONTEXT");
-            this.raw=raw;this.target=target;PublicOwnGroupPhysicalFence.RecentCensus parsedCensus=contacts!=null
+            this.raw=raw;this.target=target;
+            selectedUnassigned=current!=null?current.selectedUnassigned:previous!=null?previous.selectedUnassigned:null;
+            selectedLaunchEvidence=archive!=null?archive.launch:selectedUnassigned!=null?selectedUnassigned.evidence()
+                    :retained!=null&&retained.preservesTargetHistory()?retained.preserved.selectedLaunchEvidence()
+                    :Collections.<String,Object>emptyMap();
+            PublicOwnGroupPhysicalFence.RecentCensus parsedCensus=contacts!=null
                     ?PublicOwnGroupPhysicalFence.inspectContactsRecents(raw,proof,contacts):rejectedProjection?rejection:detached!=null
                     ?PublicOwnGroupPhysicalFence.inspectOwnedDetachedRecents(raw,null,detached)
                     :current!=null?current.claim(raw,target,current.live)
@@ -283,6 +302,7 @@ public final class PublicProfileRecentHistory {
                 }
                 dormant=Collections.unmodifiableMap(observed);
             }else if(current!=null)dormant=current.dormantRecords();
+            else if(archive!=null)dormant=archive.records(census,target);
             else if(retained!=null&&retained.preservesTargetHistory()){
                 Map<Integer,PublicOwnGroupPhysicalFence.RecentRecord> records=new LinkedHashMap<Integer,PublicOwnGroupPhysicalFence.RecentRecord>();
                 for(int id:retained.preserved.ids()){
@@ -294,7 +314,8 @@ public final class PublicProfileRecentHistory {
                 }
                 dormant=Collections.unmodifiableMap(records);
             }else dormant=Collections.<Integer,PublicOwnGroupPhysicalFence.RecentRecord>emptyMap();
-            currentReadEvidence=current==null?Collections.<String,Object>emptyMap():current.evidence();
+            if(!selectedLaunchEvidence.isEmpty())need(!dormant.isEmpty(),"UNASSIGNED_RECENT_HISTORY_DISAPPEARED");
+            currentReadEvidence=archive!=null?archive.read:current==null?Collections.<String,Object>emptyMap():current.evidence();
             int begin=raw.indexOf(INTERNAL),end=raw.indexOf(VISIBLE);boolean omitted=end<0;
             // The full census above has already validated the narrow omitted-Visible shape.
             need(begin>=0&&begin==raw.lastIndexOf(INTERNAL)&&(omitted||end>begin&&end==raw.lastIndexOf(VISIBLE)),"PUBLIC_HISTORY_SECTIONS");
@@ -310,7 +331,8 @@ public final class PublicProfileRecentHistory {
                 String body=internal.substring(h.end(),i+1<heads.size()?heads.get(i+1).start():internal.length());
                 Row row=new Row(f,body);
                 if(dormant.containsKey(id)){
-                    if(current!=null&&current.live.launchAffinity(target)!=null)
+                    if(archive!=null)row.resolvedAffinityEvidence=archive.affinity(id);
+                    else if(current!=null&&current.live.launchAffinity(target)!=null)
                         row.resolvedAffinityEvidence=current.live.launchAffinity(target).evidence();
                     else if(retained!=null&&retained.preservesTargetHistory())
                         row.resolvedAffinityEvidence=retained.preserved.affinityEvidence(id);
@@ -361,6 +383,8 @@ public final class PublicProfileRecentHistory {
             hiddenField=source.hiddenField;rejectedProjection=false;target=source.target;census=current;
             rows=Collections.unmodifiableMap(rebound);visible=source.visible;tokens=source.tokens;
             dormant=Collections.unmodifiableMap(retained);currentReadEvidence=source.currentReadEvidence;
+            selectedUnassigned=source.selectedUnassigned;selectedLaunchEvidence=source.selectedLaunchEvidence;
+            recordedSelected=source.recordedSelected;
         }
         private void requireForeign(Set<Integer> owned){
             census.requireRetiredResolved();
@@ -401,9 +425,14 @@ public final class PublicProfileRecentHistory {
         /** Same target and untouched raw carriers only. The retained Read is
          * rechecked at its original clock/thread, never re-timestamped. */
         PublicOwnGroupPhysicalFence.RecentCensus physicalCensus(String recent,String activities,ProfileInstallation expected){
-            need(expected!=null&&target.same(expected)&&raw.equals(recent)
+            need(!recordedSelected&&expected!=null&&target.same(expected)&&raw.equals(recent)
                     &&census.rawSha256.equals(ProfileIdentity.sha(recent)),"PUBLIC_HISTORY_PHYSICAL_CENSUS_BINDING");
             requireForeign(NONE);
+            if(!selectedLaunchEvidence.isEmpty()){
+                Set<Integer> attached=PublicOwnGroupPhysicalFence.currentActivityTaskIds(activities,census,target);
+                census.requireHistoryCandidatesDetached(attached);
+                for(int id:dormant.keySet())need(!attached.contains(id),"UNASSIGNED_RECOVERY_PHYSICAL_ROW_ATTACHED");
+            }
             if(census.retainedForeign!=null)census.retainedForeign.requireActivities(activities);
             else need(!census.requiresRetiredRead(),"PUBLIC_HISTORY_PHYSICAL_RETIRED_READ_REQUIRED");
             return census;
@@ -438,6 +467,7 @@ public final class PublicProfileRecentHistory {
         }
         private void sameProtectedHistory(Snapshot after,Set<Integer> own,long maxAgeAdvance){
             need(maxAgeAdvance>=0&&after!=null&&target.same(after.target),"PUBLIC_HISTORY_RUNTIME_SCOPE");
+            need(selectedLaunchEvidence.equals(after.selectedLaunchEvidence),"UNASSIGNED_RECENT_HISTORY_DOMAIN_CHANGED");
             sameRetained(after);
             census.requirePhysicalIdentities(after.census,own,target);
             need(protectedHistory(own).equals(after.protectedHistory(own)),"PUBLIC_HISTORY_PROTECTED_CHANGED");
@@ -453,11 +483,13 @@ public final class PublicProfileRecentHistory {
         }
         public void requireSame(Snapshot after,long maxAgeAdvance){need(!rejectedProjection&&after!=null&&!after.rejectedProjection,"PUBLIC_HISTORY_REJECTED_PROJECTION_NOT_ADMISSION");requireForeign(NONE);after.requireForeign(NONE);sameHistory(after,NONE,maxAgeAdvance);}
         public Map<String,Object> evidence(){need(!rejectedProjection,"PUBLIC_HISTORY_REJECTED_PROJECTION_NOT_ADMISSION");requireForeign(NONE);Map<String,Object> out=new LinkedHashMap<String,Object>();
-            out.put("schema",dormant.isEmpty()?SCHEMA:"hepta.public-profile-preserved-recents.v3");
+            out.put("schema",!selectedLaunchEvidence.isEmpty()?SelectedUnassignedRecents.SNAPSHOT
+                    :dormant.isEmpty()?SCHEMA:"hepta.public-profile-preserved-recents.v3");
             out.put("complete",true);out.put("target_sha256",target.sha256);out.put("target_user_id",target.profile.userId);
             out.put("target_full_uid",target.fullUid);out.put("target_absent",dormant.isEmpty());out.put("foreign_dormant_history_preserved",true);
             if(!dormant.isEmpty()){
-                out.put("preserved_target_dormant_records",dormantEvidence());
+                out.put(selectedLaunchEvidence.isEmpty()?"preserved_target_dormant_records":"preserved_selected_unassigned_records",dormantEvidence());
+                if(!selectedLaunchEvidence.isEmpty())out.put("selected_unassigned_launch_activity",selectedLaunchEvidence);
                 out.put("current_read",currentReadEvidence);out.put("serialized_history_grants_admission",false);
             }
             List<Map<String,Object>> dormant=new ArrayList<Map<String,Object>>(),physical=new ArrayList<Map<String,Object>>(),retained=new ArrayList<Map<String,Object>>();
@@ -494,6 +526,26 @@ public final class PublicProfileRecentHistory {
                 PublicDormantRecentRead read=PublicDormantRecentRead.read(raw,parsed,target,global,null,null,null,
                         -1,began,deadline,clock)){
             Snapshot result=new Snapshot(raw,target,null,null,null,read);result.requireForeign(NONE);return result;
+        }
+    }
+    /** Only the explicit readonly-home preflight calls this factory. General
+     * and all legacy absence factories keep their original rejecting domain. */
+    static Snapshot currentReadOnlyHistory(String raw,ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
+            long began,long deadline,java.util.function.LongSupplier clock)throws Exception{
+        SelectedUnassignedRecents selected=SelectedUnassignedRecents.detect(raw,target,live);
+        return selected==null?currentAbsence(raw,target,live,began,deadline,clock)
+                :currentSelectedHistory(raw,target,live,began,deadline,clock,selected);
+    }
+    private static Snapshot currentSelectedHistory(String raw,ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
+            long began,long deadline,java.util.function.LongSupplier clock,SelectedUnassignedRecents selected)throws Exception{
+        need(selected!=null,"UNASSIGNED_RECENT_ORIGINAL_CURRENT_BINDING");
+        selected.requireCurrent(target,live);
+        try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw);
+                PublicDormantRecentRead read=PublicDormantRecentRead.readSelected(raw,parsed,target,live,null,null,null,
+                        -1,began,deadline,clock,false,false,selected)){
+            Snapshot result=new Snapshot(raw,target,null,null,null,read);
+            need(!result.dormant.isEmpty(),"UNASSIGNED_RECENT_HISTORY_DISAPPEARED");
+            result.requireForeign(NONE);read.requireFresh();return result;
         }
     }
     /** App-side terminal data validation only. This projection cannot mint a
@@ -981,6 +1033,59 @@ public final class PublicProfileRecentHistory {
         }
     }
     static EvidenceValidation evidenceValidation(ProfileInstallation target){return new EvidenceValidation(target);}
+    /** Current recovery observation made with real fresh PM and full live
+     * census. The original journal may only restrict it, never grant a task. */
+    static Snapshot currentSelectedRecovery(String raw,ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
+            long began,long deadline,java.util.function.LongSupplier clock,SelectedUnassignedRecents.Original original)throws Exception{
+        need(original!=null&&original.target.same(target),"UNASSIGNED_RECOVERY_ORIGINAL_REQUIRED");
+        SelectedUnassignedRecents current=SelectedUnassignedRecents.current(target,live);
+        original.requireCurrentLaunch(current);
+        Snapshot out=currentSelectedHistory(raw,target,live,began,deadline,clock,current);
+        long observed=((Number)out.currentReadEvidence.get("read_observed_elapsed_ms")).longValue();
+        requireSelectedOriginal(out,original,live.allIds,observed);return out;
+    }
+    private static void requireSelectedOriginal(Snapshot out,SelectedUnassignedRecents.Original original,
+            Set<Integer> attached,long observed)throws Exception{
+        need(original!=null&&out.target.same(original.target)&&!out.dormant.isEmpty()
+                &&Collections.disjoint(original.owned,attached)&&Collections.disjoint(original.owned,out.census.allIds),
+                "UNASSIGNED_RECOVERY_OWNED_ID_PRESENT");
+        original.requireCurrent(new JSONObject(out.evidence()),observed);
+        need(original.protectedHash.equals(ProfileIdentity.sha(out.protectedHistory(original.owned))),
+                "UNASSIGNED_RECOVERY_ORIGINAL_HISTORY_CHANGED");
+    }
+    /** Full recorded sample replay. This result is explicitly barred from live
+     * Baseline and physical admission; both old absence entry points stay strict. */
+    static Snapshot replaySelectedRecovery(JSONObject sample,ProfileInstallation target,HistoryContext context,
+            long deadline,SelectedUnassignedRecents.Original original)throws Exception{
+        need(sample!=null&&context!=null&&original!=null,"UNASSIGNED_REPLAY_CONTEXT_REQUIRED");
+        JSONObject value=sample.getJSONObject("recents");context.requireEvidence(value,target);
+        String raw=rawEvidence(value);
+        SelectedUnassignedRecents.Recorded selected=SelectedUnassignedRecents.recorded(value,target,raw,context.attached,
+                fragmentNumber(sample,"started_elapsed_ms"),fragmentNumber(sample,"finished_elapsed_ms"),deadline);
+        ProfileTaskFragments.Read fragments=null;PublicRetiredForeignObservation.Read retired=null;String encoded=null;
+        if(value.has("fragment_activity_read")){
+            JSONObject f=value.getJSONObject("fragment_activity_read");Object activities=f.get("raw_deflate_base64");
+            need(activities instanceof String,"PUBLIC_HISTORY_FRAGMENT_RAW_TYPE");
+            fragments=ProfileTaskFragments.recorded((String)activities,ProfileIdentity.sha(raw),target,
+                    fragmentNumber(f,"read_started_elapsed_ms"),fragmentNumber(f,"read_finished_elapsed_ms"),
+                    fragmentNumber(f,"operation_deadline_elapsed_ms"));
+            need(canonical(f).equals(canonical(new JSONObject(fragments.evidence()))),"PUBLIC_HISTORY_FRAGMENT_EVIDENCE_DIFFERS");
+            if(value.has("foreign_retained_read")){
+                PublicOwnGroupPhysicalFence.RecentCensus parsed=ProfileTaskFragments.replay(context.census(raw,target),fragments,target);
+                retired=PublicRetiredForeignObservation.recorded(value.getJSONObject("foreign_retained_read"),target,parsed);
+            }
+            encoded=value.getString("raw_deflate_base64");
+        }
+        Snapshot out=new Snapshot(raw,target,null,null,null,null,fragments,encoded,context,null,null,null,retired,null,selected);
+        out.requireForeign(NONE);
+        need(canonical(value).equals(canonical(new JSONObject(out.evidence()))),"UNASSIGNED_REPLAY_EVIDENCE_DIFFERS");
+        requireSelectedOriginal(out,original,context.attached,selected.observed);return out;
+    }
+    static void requireSameSelectedRecovery(Snapshot first,Snapshot last,long maxAge){
+        need(first!=null&&last!=null&&first.recordedSelected&&last.recordedSelected,"UNASSIGNED_REPLAY_PAIR_REQUIRED");
+        first.sameProtectedHistory(last,NONE,maxAge);
+    }
+
     /** Reconstruct every fragment/Activity/process identity from both complete
      * raw dumps. Supplied flags/hashes cannot construct a trusted classification. */
     private static Snapshot replayAbsence(JSONObject value,ProfileInstallation target)throws Exception{
@@ -1163,11 +1268,21 @@ public final class PublicProfileRecentHistory {
         private ProfileOwnedTask.PhysicalPresentationReadChanged physicalPending,physicalOffer;
         private boolean physicalReadOffered,physicalReplacementEntered;
         private Map<String,Object> physicalReadDiagnostic=Collections.emptyMap();
-        public Baseline(Snapshot admitted,long elapsed){need(admitted!=null&&!admitted.rejectedProjection&&elapsed>=0,"PUBLIC_HISTORY_BASELINE_MISSING");
+        public Baseline(Snapshot admitted,long elapsed){need(admitted!=null&&!admitted.rejectedProjection&&!admitted.recordedSelected&&elapsed>=0,"PUBLIC_HISTORY_BASELINE_MISSING");
             need(admitted.census.historyCandidateIds().isEmpty()&&!admitted.census.requiresRetiredRead()||!admitted.currentReadEvidence.isEmpty(),"PUBLIC_HISTORY_CURRENT_CANDIDATE_READ_REQUIRED");admitted.requireForeign(NONE);first=admitted;last=admitted;firstAt=lastAt=elapsed;
+            need(admitted.selectedLaunchEvidence.isEmpty()||admitted.census.allIds.size()<=SelectedUnassignedRecents.MAX_BASELINE_IDS,
+                    "UNASSIGNED_RECENT_BASELINE_ID_BOUND");
             originalIds=Collections.unmodifiableSet(new LinkedHashSet<Integer>(admitted.census.allIds));originalTokens=Collections.unmodifiableSet(new HashSet<String>(admitted.tokens.values()));}
-        @Override public synchronized boolean currentDormantHistory(){return !first.dormant.isEmpty();}
-        @Override public synchronized boolean requiresCurrentRead(){return currentDormantHistory()||first.census.fragmentRead!=null||!first.census.historyCandidateIds().isEmpty()||first.census.requiresRetiredRead();}
+        @Override public synchronized boolean currentDormantHistory(){return first.selectedLaunchEvidence.isEmpty()&&!first.dormant.isEmpty();}
+        @Override public synchronized boolean currentUnassignedHistory(){return !first.selectedLaunchEvidence.isEmpty();}
+        private boolean preservedSelectedHistory(){return currentDormantHistory()||currentUnassignedHistory();}
+        synchronized Snapshot currentPreservedOrAbsent(String raw,ProfileInstallation target,ProfileTaskPolicy.Snapshot live,
+                long began,long deadline,java.util.function.LongSupplier clock)throws Exception{
+            return currentUnassignedHistory()?currentSelectedHistory(raw,target,live,began,deadline,clock,first.selectedUnassigned)
+                    :currentDormantHistory()?currentTargetHistory(raw,target,live,began,deadline,clock)
+                    :currentAbsence(raw,target,live,began,deadline,clock);
+        }
+        @Override public synchronized boolean requiresCurrentRead(){return preservedSelectedHistory()||first.census.fragmentRead!=null||!first.census.historyCandidateIds().isEmpty()||first.census.requiresRetiredRead();}
         public synchronized Set<Integer> originalIds(){return originalIds;}
         /** Read-only comparison for a never-launched General custodian. Unlike
          * normal observation this cannot clear/advance a failed baseline or
@@ -1188,7 +1303,7 @@ public final class PublicProfileRecentHistory {
         @Override public synchronized RetainedRecentIdentity originalGeneralBackIdentity(ProfileInstallation target,
                 BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,int display)throws Exception{
             need(first.target.same(target)&&target.profile.userId==10&&target.profile.parentUserId==0
-                    &&!currentDormantHistory()&&root!=null&&leaf!=null&&display>1
+                    &&!preservedSelectedHistory()&&root!=null&&leaf!=null&&display>1
                     &&!originalIds.contains(root.id)&&!originalIds.contains(leaf.id),"OWNED_BACK_ORIGINAL_HISTORY_SCOPE");
             for(BackgroundOwnedSingleTask.Task current:new BackgroundOwnedSingleTask.Task[]{root,leaf}){
                 BackgroundOwnedSingleTask.Task saved=retained.get(current.id);
@@ -1201,7 +1316,7 @@ public final class PublicProfileRecentHistory {
         @Override public synchronized RetainedRecentIdentity originalOwnedDetachedIdentity(ProfileInstallation target,
                 BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,int display)throws Exception{
             need(first.target.same(target)&&target instanceof ProfileTarget&&ProfileTarget.CTRIP.equals(target.packageName)
-                    &&!currentDormantHistory()&&root!=null&&leaf!=null&&display>1
+                    &&!preservedSelectedHistory()&&root!=null&&leaf!=null&&display>1
                     &&!originalIds.contains(root.id)&&!originalIds.contains(leaf.id),"OWNED_RECENT_ORIGINAL_HISTORY_SCOPE");
             for(BackgroundOwnedSingleTask.Task current:new BackgroundOwnedSingleTask.Task[]{root,leaf}){
                 BackgroundOwnedSingleTask.Task saved=retained.get(current.id);
@@ -1231,6 +1346,7 @@ public final class PublicProfileRecentHistory {
         @Override public synchronized ProfileOwnedTask.RetainedRecentHistory beginRetainedCleanup(String raw,ProfileInstallation target,
                 BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,int display,long elapsed,
                 PublicOwnGroupPhysicalFence.OwnedPair owned)throws Exception{
+            need(!currentUnassignedHistory(),"UNASSIGNED_RETAINED_COMPLETE_CURRENT_READ_REQUIRED");
             need(first.target.same(target)&&root!=null&&leaf!=null&&display>1&&elapsed>=lastAt,"PUBLIC_RETAINED_HISTORY_SCOPE");
             // Read-only access to the original admissions. Neither failed nor the
             // old baseline/current observations are cleared or advanced here.
@@ -1255,7 +1371,9 @@ public final class PublicProfileRecentHistory {
                 need(pinned!=null&&pinned.user==task.user&&pinned.uid==task.uid&&pinned.parent==task.parent
                         &&pinned.display==display&&Objects.equals(pinned.token,task.token),"PUBLIC_RETAINED_ORIGINAL_BINDER_MISSING");
             }
-            PreservedTargetRecents preserved=currentDormantHistory()?PreservedTargetRecents.retirement(target,
+            PreservedTargetRecents preserved=currentUnassignedHistory()?PreservedTargetRecents.retirementUnassigned(target,
+                    new JSONArray(first.dormantEvidence()),originalIds,new LinkedHashSet<Integer>(Arrays.asList(root.id,leaf.id)),
+                    display,firstAt,first.selectedUnassigned):currentDormantHistory()?PreservedTargetRecents.retirement(target,
                     new JSONArray(first.dormantEvidence()),originalIds,new LinkedHashSet<Integer>(Arrays.asList(root.id,leaf.id)),
                     display,firstAt):null;
             return new CleanupHistory(raw,target,root,leaf,display,elapsed,ownedTokens,owned,preserved,live,began,deadline);
@@ -1293,7 +1411,13 @@ public final class PublicProfileRecentHistory {
             // joins before any label or cleanup authority leaves this method.
             final Snapshot current;
             try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
-                current=new Snapshot(raw,target,parsed,owned);
+                if(currentUnassignedHistory()){
+                    try(PublicDormantRecentRead read=PublicDormantRecentRead.readSelected(raw,parsed,target,live,
+                            owned==null?null:root,owned==null?null:leaf,null,owned==null?-1:display,
+                            began,deadline,()->elapsed,false,false,first.selectedUnassigned)){
+                        current=new Snapshot(raw,target,parsed,owned,null,read);read.requireFresh();
+                    }
+                }else current=new Snapshot(raw,target,parsed,owned);
             }
             Map<Integer,String> intervalTokens=new LinkedHashMap<Integer,String>(ownedTokens);
             for(BackgroundOwnedSingleTask.Task task:new BackgroundOwnedSingleTask.Task[]{root,leaf}){
@@ -1315,7 +1439,9 @@ public final class PublicProfileRecentHistory {
                     intervalTokens.put(task.id,token);
                 }
             }
-            PreservedTargetRecents preserved=currentDormantHistory()?PreservedTargetRecents.retirement(target,
+            PreservedTargetRecents preserved=currentUnassignedHistory()?PreservedTargetRecents.retirementUnassigned(target,
+                    new JSONArray(first.dormantEvidence()),originalIds,ids,display,firstAt,first.selectedUnassigned)
+                    :currentDormantHistory()?PreservedTargetRecents.retirement(target,
                     new JSONArray(first.dormantEvidence()),originalIds,ids,display,firstAt):null;
             // CleanupHistory repeats the full tuple/foreign/recents validation
             // and pins these labels for every following sample and effect.
@@ -1333,7 +1459,8 @@ public final class PublicProfileRecentHistory {
                 long began,long deadline,java.util.function.LongSupplier clock)throws Exception{
             Snapshot next=null;long elapsed=clock.getAsLong();
             try{need(physicalPending==null,"PUBLIC_HISTORY_PHYSICAL_REPLACEMENT_PENDING");diagnosticStage="CURRENT";requireCurrent(elapsed);diagnosticStage="CURRENT_DORMANT_ABSENCE_CENSUS";
-                next=currentTargetHistory(raw,target,global,began,deadline,clock);
+                next=currentUnassignedHistory()?currentSelectedHistory(raw,target,global,began,deadline,clock,first.selectedUnassigned)
+                        :currentTargetHistory(raw,target,global,began,deadline,clock);
                 for(int id:retained.keySet())need(!next.census.allIds.contains(id),"PUBLIC_HISTORY_OWNED_TARGET_RECENT_REMAINS");
                 elapsed=clock.getAsLong();observeHistory(next,NONE,elapsed);
             }catch(Exception error){latchFirstRefusal(error,raw,target,null,null,-1,elapsed,"require_current_target_absent",next,NONE);throw error;}
@@ -1445,10 +1572,13 @@ public final class PublicProfileRecentHistory {
             PublicOwnGroupPhysicalFence.OwnedPair pair;
             if(requiresCurrentRead()){
                 need(clock!=null&&global!=null&&began>=0&&deadline>began,"PUBLIC_HISTORY_CURRENT_READ_UNBOUND");
-                try(PublicDormantRecentRead current=PublicDormantRecentRead.read(raw,parsed,target,global,root,leaf,
-                        permission,display,began,deadline,clock,initializationProbe)){
+                try(PublicDormantRecentRead current=currentUnassignedHistory()
+                        ?PublicDormantRecentRead.readSelected(raw,parsed,target,global,root,leaf,permission,display,
+                                began,deadline,clock,initializationProbe,false,first.selectedUnassigned)
+                        :PublicDormantRecentRead.read(raw,parsed,target,global,root,leaf,
+                                permission,display,began,deadline,clock,initializationProbe)){
                     pair=current.pair;next=new Snapshot(raw,target,null,null,null,current);
-                    if(!currentDormantHistory())need(next.dormant.isEmpty(),"PUBLIC_HISTORY_TARGET_RECENT_PRESENT");
+                    if(!preservedSelectedHistory())need(next.dormant.isEmpty(),"PUBLIC_HISTORY_TARGET_RECENT_PRESENT");
                 }
             }else{
                 pair=global==null||raw.contains(VISIBLE)?null
@@ -1808,12 +1938,14 @@ public final class PublicProfileRecentHistory {
         }
         public synchronized boolean ownedAbsent(){if(failed||physicalPending!=null)return false;for(int id:retained.keySet())if(last.census.allIds.contains(id))return false;return true;}
         public synchronized Map<String,Object> evidence(){Map<String,Object> out=new LinkedHashMap<String,Object>();
-            out.put("schema",currentDormantHistory()?"hepta.public-profile-history-custody.v3":"hepta.public-profile-history-custody.v2");
+            out.put("schema",currentUnassignedHistory()?SelectedUnassignedRecents.CUSTODY
+                    :currentDormantHistory()?"hepta.public-profile-history-custody.v3":"hepta.public-profile-history-custody.v2");
             out.put("target_sha256",first.target.sha256);
-            if(currentDormantHistory()){
+            if(preservedSelectedHistory()){
                 out.put("target_full_uid",first.target.fullUid);out.put("target_user_id",first.target.profile.userId);
-                out.put("preserved_target_dormant_records",first.dormantEvidence());
-                out.put("current_preserved_target_dormant_records",last.dormantEvidence());
+                out.put(currentUnassignedHistory()?"preserved_selected_unassigned_records":"preserved_target_dormant_records",first.dormantEvidence());
+                out.put(currentUnassignedHistory()?"current_preserved_selected_unassigned_records":"current_preserved_target_dormant_records",last.dormantEvidence());
+                if(currentUnassignedHistory())out.put("selected_unassigned_launch_activity",first.selectedLaunchEvidence);
                 out.put("target_recents_absent",false);out.put("serialized_history_grants_admission",false);
             }
             out.put("foreign_dormant_history_preserved",!failed&&!physicalHistoryChanged&&!presentationChanged);
@@ -1905,6 +2037,7 @@ public final class PublicProfileRecentHistory {
                 ProfileTaskPolicy.Snapshot live,long began,long deadline)throws Exception{
             if(preserved!=null&&preserved.monotonic()){
                 need(live!=null,"PUBLIC_RETAINED_CURRENT_LIVE_REQUIRED");
+                if(preserved.unassigned())preserved.requireNoLive(live);
                 preserved=preserved.currentRead(raw,live.allIds,began,now,deadline);
                 retainedRecent=RetainedRecentIdentity.recorded(target,retainedRecent.root,retainedRecent.leaf,display,retainedRecent.token,preserved);
             }
@@ -1956,6 +2089,7 @@ public final class PublicProfileRecentHistory {
         @Override public PublicRetiredForeignObservation.Read retainedForeignRead(){return last.census.retainedForeign;}
         @Override public boolean preservedTargetHistory(){return preserved!=null;}
         @Override public boolean monotonicPreservedHistory(){return preserved!=null&&preserved.monotonic();}
+        @Override public boolean unassignedPreservedHistory(){return preserved!=null&&preserved.unassigned();}
         @Override public void requireProtectedNoLive(ProfileTaskPolicy.Snapshot live){
             need(live!=null,"PUBLIC_RETAINED_CURRENT_CENSUS_REQUIRED");
             last.census.requireHistoryCandidatesDetached(live.allIds);
@@ -1994,7 +2128,7 @@ public final class PublicProfileRecentHistory {
         }
         @Override public Map<String,Object> evidence(){
             Map<String,Object> value=new LinkedHashMap<String,Object>();
-            value.put("schema",monotonicPreservedHistory()?"hepta.retained-profile-fresh-history.v5":preserved!=null?"hepta.retained-profile-fresh-history.v4"
+            value.put("schema",unassignedPreservedHistory()?SelectedUnassignedRecents.FRESH:monotonicPreservedHistory()?"hepta.retained-profile-fresh-history.v5":preserved!=null?"hepta.retained-profile-fresh-history.v4"
                     :dormantRecentRetained()?"hepta.retained-profile-fresh-history.v3":"hepta.retained-profile-fresh-history.v2");
             if(preserved!=null){
                 value.put("preserved_target_history",preservedTargetEvidence());

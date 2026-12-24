@@ -1,23 +1,146 @@
 {
   "actual_complete_jar": {
-    "bytes": 6938354,
-    "sha256": "f397eb2db027cef1133d1cec96bf4e00d74949506cf51d4fcbba19576670a363"
+    "bytes": 6999694,
+    "sha256": "2133a85a970c0daee5385bd15f7f2dc25382606887dfa3d160be519fd0fa667e"
   },
   "business_success_claimed": false,
-  "current_groups": [
-    "flight-loading",
-    "product-stable-home-carousel"
-  ],
+  "current_groups": {
+    "flight_empty_shell": {
+      "actual_empty_shell": true,
+      "java_cases": 77,
+      "java_checks": 365,
+      "original70_result": {
+        "bytes": 15929,
+        "sha256": "34e28439082d4b1a2157fba76227237fb7331caf5fc66579542886084aa8eea3"
+      },
+      "python_cases": 0,
+      "result": {
+        "bytes": 8703,
+        "sha256": "a3b6a94a7fd88eceb47491f37d2ad57320786b46d67ee3075392fc9fe18d89c9"
+      },
+      "synthetic_calendar_and_ready_card": true,
+      "target_gate_cases": 7,
+      "target_gate_checks": 32
+    },
+    "mini15_note": {
+      "driver_legacy_cases": 9,
+      "historical_synthetic_activation_version": 549,
+      "java_cases": 61,
+      "java_checks": 138,
+      "origin_cases": 28,
+      "paired_cases": 33,
+      "post_sign_controller_identity_not_admitted": true,
+      "python_cases": 42,
+      "result": {
+        "bytes": 14234,
+        "sha256": "e52d1f539025d52645882729dbf9e520b8cabe569315c9b00bf059b6c1144bef"
+      }
+    },
+    "product_typed_home": {
+      "final_D_and_return_synthetic": true,
+      "java_cases": 336,
+      "java_checks": 1797,
+      "python_cases": 183,
+      "result": {
+        "bytes": 4069,
+        "sha256": "d354192cfe3f8cbb698483bfc03c85a4a2d9d1e259ddb4d44d3816c1b0f64faa"
+      },
+      "source_prepared_pair": "actual549 13 -> 14"
+    }
+  },
+  "historical_business_qualification": {
+    "bytes": 19379,
+    "sha256": "f8af456fe13a24b3a0b525d8084112a816061b4519f36bfb3b1e49d33170ac47"
+  },
+  "historical_fixture_activation_version": 549,
+  "inherited_background": {
+    "all87_codesource_bytes_identical": true,
+    "all_byte_identical": true,
+    "family_count": 14,
+    "historical_codesource_classes": 87,
+    "historical_executed_version": 550,
+    "historical_java_cases": 200,
+    "historical_java_checks": 972,
+    "historical_qualification": {
+      "bytes": 47693,
+      "sha256": "b3b9cd0a2681f573876f05cc822c986f4602a32143836c2ec1c88d3d255738f7"
+    },
+    "member_count": 114,
+    "phone_operations": 0,
+    "result": {
+      "bytes": 99661,
+      "sha256": "7b103f35eb21fdaec497850268e26d2571ed900e95d75b7394900d202a9301ff"
+    },
+    "source_parent_version": 551,
+    "source_result": {
+      "bytes": 27419,
+      "sha256": "8d0fd8e9dc336c308d7ff56aff22b56589b147e45788af50f13b915f27578683"
+    },
+    "tests_rerun": false
+  },
   "inherited_full_matrix": {
     "counted_as_new": false,
     "result_groups": 37,
     "version_code": 547
   },
-  "java_cases": 321,
-  "java_checks": 1952,
+  "inherited_producer_closures": {
+    "math": {
+      "all_byte_identical": true,
+      "historical_qualification_version": 552,
+      "member_count": 21,
+      "result": {
+        "bytes": 8842,
+        "sha256": "1f624949aa69ff3506debeada3f7580e412cdf6d430fe3cd0b28e0d084dfc9c6"
+      },
+      "source_result": {
+        "bytes": 24368,
+        "sha256": "998fd35f7ebfb49c45fc200efe13ff5abf53c7b2956d8071369b439efea70c8b"
+      },
+      "tests_rerun": false
+    },
+    "mini": {
+      "all_byte_identical": true,
+      "historical_qualification_version": 552,
+      "member_count": 51,
+      "result": {
+        "bytes": 19783,
+        "sha256": "6393a5dbb2e7a259026ae8f194a740eedba7ed67adbb33e33e7df6a66cc8f21a"
+      },
+      "source_result": {
+        "bytes": 20888,
+        "sha256": "160e3c318fe8e931fd8ba324c24aee5cd371ecb8aec54b39177505079568ecb4"
+      },
+      "tests_rerun": false
+    },
+    "xiaomi": {
+      "all_byte_identical": true,
+      "historical_qualification_version": 552,
+      "member_count": 26,
+      "result": {
+        "bytes": 10566,
+        "sha256": "0c95bc05210f1bc273c7d996285af1ee7f622c1ae79b34e7234b1ea042924742"
+      },
+      "source_result": {
+        "bytes": 27773,
+        "sha256": "9fa08323c7c14ca2f23ebbcda1f4a6aceaf02e3918abbc4827ac68249ab81272"
+      },
+      "tests_rerun": false
+    }
+  },
+  "java_cases": 474,
+  "java_checks": 2300,
   "model_executions": 0,
   "phone_operations": 0,
-  "python_cases": 145,
+  "production_overlay": false,
+  "python_cases": 225,
+  "qualification": {
+    "bytes": 22401,
+    "sha256": "266fb75b156b392e1a295850ff9ec01e230594f704bee2b73c6cd0f4db8c226d"
+  },
   "schema": "hepta.public-host-validation.v1",
-  "version_code": 548
+  "verification": {
+    "bytes": 8348,
+    "sha256": "edc653353f1b480200d27dfeb11cc25b6dd2951e441b9fdd3675c8db35775e3f"
+  },
+  "version_code": 554
 }

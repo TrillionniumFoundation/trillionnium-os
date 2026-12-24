@@ -163,6 +163,8 @@ public final class NotesOwnerIntent {
             + SPACE + "(?:再|然后|随后)?(?:重新)?打开(?:这条(?:笔记|备忘录)|它)?"
             + "(?:并)?(?:核对|检查)标题(?:和|与)(?:正文|内容)"
             + "|保存后重新打开[，,]" + SPACE + "(?:核对|检查)标题(?:和|与)(?:正文|内容)"
+            // Complete save/list/reopen/readback only; no suffix stripping or added action.
+            + "|保存后从列表重新打开[，,]" + SPACE + "核对标题和正文"
             + "|保存后离开编辑页，[ \\t]*再从笔记列表重新打开，[ \\t]*逐字核对标题和正文)";
     // A final, fully consumed restriction on existing records does not forbid
     // this explicit new-note task. It stays in immutable OWNER and its source

@@ -175,7 +175,7 @@ final class RetainedProfileCleanupAttempt {
         }
         boolean liveOnly=finished&&proof!=null&&proof.liveOnly(),preserved=liveOnly&&proof.preservedTargetHistory();
         Map<String,Object> value=new LinkedHashMap<String,Object>();
-        value.put("schema",preserved&&proof.monotonicPreservedHistory()?"hepta.retained-profile-cleanup-attempt.v4":preserved?"hepta.retained-profile-cleanup-attempt.v3"
+        value.put("schema",preserved&&proof.unassignedPreservedHistory()?SelectedUnassignedRecents.ATTEMPT:preserved&&proof.monotonicPreservedHistory()?"hepta.retained-profile-cleanup-attempt.v4":preserved?"hepta.retained-profile-cleanup-attempt.v3"
                 :liveOnly?"hepta.retained-profile-cleanup-attempt.v2":"hepta.retained-profile-cleanup-attempt.v1");
         if(liveOnly){value.put("current_live_absence_verified",true);value.put("recent_history_retained",true);}
         if(preserved){value.put("current_owned_absence_verified",proof.evidence().get("current_owned_tasks_absent"));

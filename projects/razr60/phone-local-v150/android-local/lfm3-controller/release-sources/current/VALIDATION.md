@@ -1,57 +1,76 @@
-# Hepta 548 validation and remaining acceptance
+# Hepta 554 validation and remaining acceptance
 
-## Completed for 548
+## Canonical build and affected qualification
 
-The canonical application was built from 1,855 source inputs, including all 527 Java sources. Its complete JAR contains 2,373 application classes. The source change from 547 is limited to four reviewed Java files and the version manifest. The two reader changes accompany their producers; the existing input, ownership, confirmation and deadline rules remain.
+The canonical build used 1,863 complete owner source inputs, including all 530 Java sources, and produced a complete JAR with 2,380 application classes. Relative to the actual 551 source parent, nine files changed (the manifest and eight Java files) and two Java files were added, with no deletion. Forty-five existing class entries changed, three were added, and 2,332 remained byte-identical.
 
-| Actual execution on the complete 548 JAR | Cases and checks |
+The complete JAR is 6,999,694 bytes, SHA-256 `2133a85a970c0daee5385bd15f7f2dc25382606887dfa3d160be519fd0fa667e`. Every current group below used that JAR without a production overlay.
+
+| Actual 554 HOST execution | Scope and result |
 | --- | --- |
-| Flight result loading and visible-overlay reader | 58 Java cases / 249 checks; 24 Python cases |
-| Product stable-home carousel and existing affected regressions | 263 Java cases / 1,703 checks; 121 Python cases |
-| Total newly executed affected groups | 321 Java cases / 1,952 checks; 145 Python cases |
+| Flight empty result shell and exact target gate | 77 Java cases / 365 checks: the original 70 / 333 once plus 7 / 32 target-gate cases. Actual 549 exported leaves and explicitly synthetic carriers/ready states remain distinguished |
+| Product typed HOME continuity and affected regressions | 336 Java cases / 1,797 checks, plus 183 Python cases; the real pre-input pair is separate from the synthetic successful final/returned state |
+| Mini15 ordinary note origin/history and legacy readers | 61 Java cases / 138 checks and 42 Python cases: 28 origin / 96 checks, 33 paired cases with 42 Java / 35 Python checks, and 9 collector/legacy cases including the original 549 typed note and 20 original native files |
 
-Both groups used the same complete JAR, with no production-class overlay. Its SHA-256 is f397eb2db027cef1133d1cec96bf4e00d74949506cf51d4fcbba19576670a363. The complete 547 matrix has 37 completed result groups; it remains historical evidence and is not counted as a new 548 full-matrix run. Unchanged Mini/math class families and the 71 native members retain exact byte lineage, without claiming new model or hardware execution.
+The current groups total **474 Java cases / 2,300 checks and 225 Python cases**. They perform no phone action or new model generation. Mini Java/Python checks remain distinct layers.
 
-The first 548 build completed Java, DEX and resources but stopped because the copied HOST zipalign tool lacked libc++. That failure remains recorded. The exact original library was added to the independent tool directory, then packaging continued from the completed JAR/DEX/resources. Production was not recompiled to replace that failed attempt.
+## Explicitly inherited evidence
 
-## Actual independent public rebuild
-
-A separate run passed using only this public source directory and one explicit offline input bundle. It did not read an earlier application source tree, donor APK/JAR, qualification tree, device record or model weight. All eight build steps exited successfully. It verified all 2,373 application classes, the application and dependency DEX, Android resources, 92 runtime members including 71 native libraries, and the exact public build identity.
-
-[PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) is the actual original receipt. The public unsigned APK is 79,886,090 bytes, SHA-256 8c49244c49d7662db8687e7afad0b86ebe7d5a4234e87cbb27f44864fd90ec2d. It uses a public identity and excludes three private historical qualification assets; it is not represented as byte-identical to the complete signed owner APK.
-
-The original seven standard signing commands completed once with the existing certificate. The signed owner APK is 80,146,336 bytes, SHA-256 430bbcf273ea7682c332e37a21284897b61fb6d4ccf6b7a8458bfae709037729. The normal 547-to-548 installer passed its original HOST check. Actual installation and preservation of the phone's then-current histories, settings and model assets remain pending.
-
-## Versioned phone observations
-
-| Version and scope | Actual state |
+| Inherited qualification | Exact current-byte link and limit |
 | --- | --- |
-| 547 Notally / Qwen | PASS: one model round, five accepted actions, save / leave / reopen / exact readback |
-| 547 Notally / Gemma | PASS: same goal and equal-length unique content; one round, five accepted actions |
-| 547 Notally / LFM3 | PASS: same goal, one round, five accepted actions |
-| 547 Ctrip | FAIL: accepted query reached the correct list, then a loading-page click proposed by the model waited for confirmation and expired |
-| 547 Xiaomi | FAIL: complete stable-home carousel changes caused the existing pre-input qualification to refuse |
-| 547 Mini15 assets | 29 files / 6,825,993,673 bytes imported and fully checked in the app's private directory; no model task success inferred |
-| 548 three workflows and four-model comparison | Pending actual phone results |
-| 47 SingleAX targets, full picker and remaining targets | Pending; one-field success would not be complete business success |
-| USB-unplugged operation and reboot continuation | Not separately tested |
+| Xiaomi 552 compatibility | All 26 producer class members are byte-identical to qualified 552. Its original 44 cases / 55 checks were executed on 552, not rerun on 554 |
+| Calculator 552 compatibility | All 21 production closure members are byte-identical to qualified 552. The earlier helper compile and original successful 549 payload replay are ABI/data compatibility, not 21 cases or a new phone calculation |
+| Mini producer lineage | All 51 producer class members match 552. This lineage is separate from the current Mini15 ordinary-Note tests |
+| 551 background source | 14 families / 114 classes match 551. The linked 550 execution was 200 cases / 972 checks; all 87 production classes recorded by that execution have equal bytes through 551 to 554. Fourteen is a family count, not a case count |
+| Earlier matrices | The original 547 matrix of 37 groups and later parent qualifications keep their original version labels and are not counted as current 554 executions |
 
-The three successful 547 Note tasks and their outer scopes were released. Their once-only timing and backend limitations are recorded in [MODELS.zh.md](MODELS.zh.md). Mini15 lacks a completed Note outcome in this report; a scope refusal before Start is not a model failure. No final default is selected from the three Note timings alone.
+All 71 native members and 92 packaged runtime inputs remain byte-identical to the actual 551 parent. The complete 552 qualification was read as historical evidence, not rerun as a full matrix. Pre-sign HOST fixtures use the pinned historical 549 activation identity and the qualified functional composition. Final installed-controller identity is a separate post-sign binding; no placeholder APK hash claims a device run.
 
-## What the two 548 changes address
+## Public rebuild and signing
 
-Flight loading now waits and reobserves only after the query was accepted and the same authorized owner, target, route and date still match. Original bounds and deadlines remain. Only explicitly hidden overlays are ignored; visible or malformed overlays still refuse. Calendar minimum prices do not become flight result cards.
+The independent public 554 rebuild passed all eight steps using only the public tree and explicit offline inputs. All 2,380 classes, the complete JAR, application/dependency DEX, resources, 92 runtime inputs, and public identity matched. The unchanged receipt is [PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json). The unsigned public APK is 79,922,994 bytes, SHA-256 `0917b71d10c8cc41f65c6c296e69c7741eb8135646ed48af4e174820b8742dcd`. The earlier 548 and 552 builds remain historical provenance.
 
-Product home handling may retire an old unclaimed child when the complete home projection is unchanged and only the identified carousel leaf geometry/visibility changes. The target and its ancestors, one-time fresh observation and later input checks remain strict. HOST fixtures reproduce the relevant failures and retain negative cases; they do not establish a successful 548 phone workflow.
+The existing certificate signed the canonical 554 owner APK through the original seven-command workflow. It is 80,183,200 bytes, SHA-256 `4be27df63d6b0efbe0f35dc1d81d8bf5d452da308773ad8fe4bc791da8f13240`. Signing does not establish installation, runtime preservation, a phone workflow, or all-app acceptance.
 
-## Historical evidence and remaining limits
+The public recipe produces a separate unsigned diagnostic APK with a public identity. It excludes three private historical qualification assets and does not reproduce the entire owner APK byte-for-byte. It reproduces the declared classes, DEX, resources, and runtime members when all checks pass. The following comparison reports the actual member differences and ZIP differences separately.
 
-The complete 547 HOST matrix covered Flight/Calendar (586 Java cases / 4,371 checks and 560 Python cases), never-launched display cleanup (119 / 984), the controller handoff (66 / 218), Mini consumers, SingleAX, and other original suites. These retain their original version and provenance; synthetic transport, Binder substitutes and historical identities are labelled.
+## Versioned phone evidence
 
-Earlier 537 and 540 Qwen Note workflows passed. Their flight and product failures remain failures. An initial 543 flight attempt stopped before model or target launch after the outer display census raced with inner-display creation. Recovery used targeted operator intervention followed by the original independent absence checker; the original business failure was unchanged. That recovery is not phone coverage of the later production cleanup branch or proof of unattended recovery.
+| Version and scope | Recorded result and limit |
+| --- | --- |
+| 549 Notally / typed Qwen | The closed task saved, left, reopened, and exactly read back its note. A bounded read-only export recovered 20 original native files; a supplementary HOST proof validated the original task without rewriting its capture or earlier failed collector result |
+| 549 Notally / Gemma and LFM3 | Each closed task reports goal/workflow/runtime/target verified, one model round, five action attempts, known cleanup, no external model, and zero physical inputs. No latency is inferred from missing timing fields |
+| 549 Notally / Mini15 | The closed task reports goal/workflow false, runtime/target verified, one model round, zero action attempts, known cleanup, no external model, and zero physical inputs. The reported note was not accepted/verified. This is distinct from the earlier 547 origin refusal |
+| 549 Calculator / Qwen | The original 11-key calculation `1234 + 3998 = 5,232` succeeded. The 552 HOST data replay is compatibility evidence, not another phone execution |
+| 549 Flight | The accepted query reached an empty result shell. The final proposal clicked the weekday/date/lowest-price header and waited for confirmation, which expired. No confirmation was fabricated; the business remains failed |
+| 549 Product | The typed HOME attempt refused on search hint/state continuity. The repaired proof addresses that domain; a new phone outcome is still required |
+| 551 installation | Actual normal-installation evidence is available. It does not establish 554 installation or business acceptance |
+| 554 Flight, Product, Note, four-model comparison | Pending actual installed-version results |
+| 47 SingleAX targets, full picker, remaining targets | Pending; one-field success is not complete business operation |
+| USB-unplugged use and reboot continuation | Not separately tested |
 
-The saved 543 user-10 launcher census had 61 packages / 62 components: 53 target apps and eight helpers. Targets comprise 47 ordinary survey cases, three specialists, and Camera/Lark/WeChat. Catalogue presence does not prove execution, login or business success.
+Earlier 547 Qwen, Gemma, and LFM3 Note tasks each succeeded once with fixed configurations. Measurements remain in [MODELS.zh.md](MODELS.zh.md). Qwen remains the selected default based on broader observed tool coverage; no fastest-model claim is made. Historical outcomes do not complete a four-model 554 comparison.
 
-The ordinary GUI, model worker and broker run on the phone. Hepta has no INTERNET permission; target apps may need their own network. HOST orchestration was used for acceptance, so unplugging and reboot claims remain separate. Ambiguous or high-impact proposals keep phone-side confirmation or refusal. Specialist results prove bounded goals, not arbitrary app automation.
+## Repair and background boundaries
 
-The source manifest, class inventory, external-input lock and public build result agree on 548. Private journals, account data, task/nonces, device identifiers, screenshots, signing material and model weights are excluded. The optional helper still needs its declared baseline DEX. This source delivery does not claim all-app PASS, unrestricted autonomy, or a completed phone production qualification.
+Flight recognizes a precise empty shell under the accepted query and original bounded wait. It does not relax visible overlays, change confirmation, extend the task budget, invent flight cards, or use calendar prices as fares. The retained 551 target gate checks the target package, user, version, and APK before entering the current flow.
+
+Typed product continuity normalizes only three identified search-switcher fields. Complete HOME structure, live target/ancestor identity, original claim/once/deadline, fresh observation, and returned proof remain required. The ordinary-action route is unchanged.
+
+Mini15 success requires phone-local provenance and an independently checked history/readback chain. The original typed workflow still checks model/native source, five child operations, RPC, and cleanup. Missing evidence remains missing.
+
+The selected-unassigned Recents branch applies only to explicit profile read-only tasks outside a GeneralApp lease. Its narrow retained task/owner/identity checks do not replace ordinary GeneralApp current-absence checks or establish all-app startup success.
+
+The historical work-profile launcher census contained 61 packages / 62 components: 53 target apps and eight helpers. Inventory is not business success and is not a current 554 census. SingleAX reads one original field, not login, deep workflows, or whole-page correctness.
+
+The UI, model worker, and broker execute on the phone. Hepta has no INTERNET permission; target apps may need their own network. HOST setup/observation was used for acceptance. Absence of per-step external inference does not prove unplugged operation or reboot resumption.
+
+Private captures, account data, device identifiers, local workspace paths, and credentials are excluded. Hash-only public summaries retain the relevant versioned evidence without publishing those records.
+
+## Exact public versus canonical unsigned APK difference
+
+The canonical unsigned APK has 100 members; the public unsigned APK has 97. The public set omits exactly the three historical JSON files under `assets/litert021-qualification/` (case-01-initial, case-02-after-clear, case-03-rejected-completion). Of the 97 common members, 96 have identical uncompressed bytes; only `assets/hepta-build-identity.json` differs, describing the smaller public input set. The owner identity is 220,045 bytes; the public identity is 108,854 bytes.
+
+ZIP metadata differs for 1 common compression methods, 82 compressed lengths, 58 external attributes, 3 creator-system fields, 0 timestamps, and 0 general-purpose flags. Common entry order differs. The net unsigned APK size difference is 244,536 bytes. Both deliberate payload differences and container differences exist; these APKs are not bit-identical. Application/dependency DEX, Android resources, all 92 runtime members, and all 71 native payloads remain equal.
+
+Planned media-app acceptance is limited to non-playing directory, identity, background-isolation and text-read observations. It does not start music or video playback, and a SingleAX field result is not full business acceptance.

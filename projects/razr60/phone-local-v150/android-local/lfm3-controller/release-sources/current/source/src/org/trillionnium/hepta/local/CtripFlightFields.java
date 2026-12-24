@@ -271,7 +271,59 @@ final class CtripFlightFields {
                         ||n.actions.contains(16)||n.actions.contains(32)||n.actions.contains(2097152))return false;
                 indicator=n;
             }
-            return indicator!=null;
+            return indicator!=null||emptyResultShell();
+        }
+        /** The observed empty list shell is pending content, not proof that a
+         * network request is loading or that there are no flights. It only
+         * withholds a model frame inside the existing bounded read-only settle.
+         * Progress still requires a live accepted same-owner/route/date query. */
+        private boolean emptyResultShell(){
+            if(!"0/0".equals(root.path)||tree.nodes.size()!=18+4*dates.size())return false;
+            if(!shellNode("0","android.widget.FrameLayout","","","",1,true,false,false)
+                    ||!shellNode("0/0","android.view.ViewGroup","单程列表页","单程列表页","",6,true,false,false)
+                    ||!shellNode("0/0/0","android.widget.HorizontalScrollView","","","",dates.size(),true,false,true)
+                    ||!shellNode("0/0/1","android.widget.ImageView","","","",0,true,false,false)
+                    ||!shellNode("0/0/2","android.view.ViewGroup","","低价日历, 低价日历箭头","",2,true,true,false)
+                    ||!shellNode("0/0/2/0","android.widget.TextView","低价日历","低价日历",null,0,true,false,false)
+                    ||!shellNode("0/0/2/1","android.widget.TextView","低价日历箭头","低价日历箭头",null,0,true,false,false)
+                    ||!shellNode("0/0/3","android.view.ViewGroup","列表页左上角返回箭头","列表页左上角返回箭头","",2,true,true,false)
+                    ||!shellNode("0/0/3/0","android.widget.TextView","","",null,0,true,false,false)
+                    ||!shellNode("0/0/3/1","android.widget.TextView","","",null,0,false,false,false)
+                    ||!shellNode("0/0/4","android.view.ViewGroup","list_header_search_box","list_header_search_box","",2,true,true,false)
+                    ||!shellNode("0/0/4/0","android.view.ViewGroup","头部信息:"+from.text+"到"+to.text,
+                            "头部信息:"+from.text+"到"+to.text,"",4,true,false,false)
+                    ||!shellNode("0/0/4/0/0","android.widget.TextView","列表页头部出发城市","列表页头部出发城市",from.text,0,true,false,false)
+                    ||!shellNode("0/0/4/0/1","android.view.ViewGroup","列表页头部单向箭头","列表页头部单向箭头","",0,true,false,false)
+                    ||!shellNode("0/0/4/0/2","android.widget.TextView","列表页头部到达城市","列表页头部到达城市",to.text,0,true,false,false)
+                    ||!shellNode("0/0/4/0/3","android.widget.TextView","","",null,0,true,false,false)
+                    ||!shellNode("0/0/4/1","android.widget.TextView","列表页头部重新搜索","列表页头部重新搜索","重新搜索",0,false,false,false)
+                    ||!shellNode("0/0/5","android.widget.TextView","","","机票价格非固定，会实时变动哦",0,true,false,false))return false;
+            for(int i=0;i<dates.size();i++){
+                DateCell d=dates.get(i);String path="0/0/0/"+i;
+                String prefix="前一天时间".equals(d.control.description)?"前一天":
+                        "当天时间".equals(d.control.description)?"当天":"后一天时间".equals(d.control.description)?"后一天":"";
+                Node week=tree.byPath.get(path+"/0"),price=tree.byPath.get(path+"/2");
+                if(!path.equals(d.control.path)||!(path+"/1").equals(d.date.path)||week==null||price==null
+                        ||!week.text.matches("周[一二三四五六日天]")||!price.text.matches("[¥￥][0-9]{1,7}(?:\\.[0-9]{1,2})? *")
+                        ||!shellNode(path,"android.view.ViewGroup",prefix.isEmpty()?"":prefix+"时间",
+                                prefix.isEmpty()?"星期, 日期, 最低价":prefix+"时间","",3,true,true,false)
+                        ||!shellNode(path+"/0","android.widget.TextView",prefix+"星期",prefix+"星期",week.text,0,true,false,false)
+                        ||!shellNode(path+"/1","android.widget.TextView",prefix+"日期",prefix+"日期",d.date.text,0,true,false,false)
+                        ||!shellNode(path+"/2","android.widget.TextView",prefix+"最低价",prefix+"最低价",price.text,0,true,false,false))return false;
+            }
+            return true;
+        }
+        private boolean shellNode(String path,String clazz,String resource,String description,String text,
+                int children,boolean visible,boolean clickable,boolean scrollable){
+            Node n=tree.byPath.get(path);
+            if(n==null||!clazz.equals(n.clazz)||!resource.equals(n.resource)||!description.equals(n.description)
+                    ||n.children!=children||n.visible!=visible||!n.enabled||n.clickable!=clickable||n.scrollable!=scrollable
+                    ||n.editable||n.password||n.selected||n.checkable||n.checked
+                    ||n.actions.contains(16)!=clickable||n.actions.contains(32)||n.actions.contains(2097152)
+                    ||!scrollable&&(n.actions.contains(4096)||n.actions.contains(8192))
+                    ||n.left<root.left||n.top<root.top||n.right>root.right||n.bottom>root.bottom
+                    ||n.left>=n.right||n.top>=n.bottom)return false;
+            return text==null?n.text.length()==1&&n.text.charAt(0)>='\uE000'&&n.text.charAt(0)<='\uF8FF':text.equals(n.text);
         }
         boolean requestedDate(LocalDate queryDate){
             if(queryDate==null||!RESULTS.equals(phase)||dates.size()<3)return false;int anchor=-1;

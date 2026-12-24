@@ -11,6 +11,7 @@ final class ProfileTaskAffinity {
     private static final String SCHEMA="hepta.resolved-launch-affinity.v1";
     private static final String ALIAS_SCHEMA="hepta.resolved-launch-alias-affinity.v1";
     final ProfileInstallation target;
+    final ProfileTaskPolicy.Activity activity;
     final String declared,resolved,realComponent;
     final boolean alias;
     private ProfileTaskAffinity(ProfileInstallation target,ProfileTaskPolicy.Activity actual){
@@ -22,7 +23,7 @@ final class ProfileTaskAffinity {
         try{actual.requireIdentity(target);}catch(ProfileTaskPolicy.Refusal rejected){
             throw new IllegalArgumentException("PROFILE_AFFINITY_ACTIVITY_IDENTITY",rejected);
         }
-        this.target=target;declared=actual.affinity;resolved=normalize(target.fullUid,declared);
+        this.target=target;activity=actual;declared=actual.affinity;resolved=normalize(target.fullUid,declared);
         alias=actual.isAlias();realComponent=actual.realComponent();
     }
     static ProfileTaskAffinity current(ProfileInstallation target,ProfileTaskPolicy.Activity actual){

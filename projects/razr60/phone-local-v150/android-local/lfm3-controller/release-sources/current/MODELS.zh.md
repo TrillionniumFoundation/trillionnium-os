@@ -1,10 +1,19 @@
-# 548 本地模型能力与版本化实测
+# 554 本地模型能力与版本化实测
 
 ## 状态与使用范围
 
-本文件以548公开源码为交付，模型定义和71个native成员沿用547原字节。以下明确区分543历史请求、547同任务真机比较与548待测业务。**四个核心候选是 Qwen 3.5 4B、Gemma 4 E2B LiteRT GPU、MiniCPM5 15B-A2.5B compact Q3_K、LFM3 1.7B。547同任务Notally中Qwen、Gemma和LFM3各实际成功一次；Mini15已完整导入，任务终态仍待取得。四者比较尚未完成，最终默认模型未由这份研究选定。** 源码能力、模型资产导入和业务通过分别记录；本报告不授权下载、切换、导入或清理。
+本文件随 554 公开源码交付，模型定义、71 个 native 和 92 个 runtime 成员保持实际 551 父本字节；未借本次 Java 修复新增或替换模型运行时。四个核心模型为 Qwen 3.5 4B、Gemma 4 E2B LiteRT GPU、MiniCPM5 15B-A2.5B compact Q3_K、LFM3 1.7B。**Qwen 继续作为默认模型，依据是已有实际工具链覆盖更广，不宣称它最快或所有任务最优。554 的完整构建、原证书签名及三组 HOST 资格已完成；当前已核手机安装为 551，554 手机业务仍待验收。**
 
-已测 Qwen 可作为比较基准，但不能根据一条生成速度或跨版本旧成绩宣称全局最优。Gemma、LFM3 和 Mini15 在实际比较完成前保持 KEEP；旧“只保留 Qwen”的清理结论不适用于当前待比较阶段。其它 GUI 模型暂不扩大为新的下载实验。
+以下 543/547 测量保留原版本和原口径。新增已闭合 549 结果见下表，来自对已保存终态的 HOST 提取；不是本方控制条件一致的四模型 A/B，也没有重新调用模型。Gemma/LFM3/Mini15 的设备运行来源与业务结果分开，缺少计时字段不补推速度。四模型权重在最终保留方案执行前保持不动，本文件不授权下载、切换、导入或清理。
+
+| 549 已闭合笔记任务 | 模型轮数 / 动作尝试 | 目标与工具链 | 清理、输入与外部模型 |
+|---|---:|---|---|
+| Qwen typed Note | 按原完整链核验 | 保存、离开、重开和逐字读回通过；20 件原 native 文件的补充证明通过 | 保留原终态，不改写旧采集失败 |
+| Gemma LiteRT GPU | 1 / 5 | goal/workflow/runtime/target 均通过 | cleanup_known=true；physical_input=0；external_model=false |
+| LFM3 NPU | 1 / 5 | goal/workflow/runtime/target 均通过 | cleanup_known=true；physical_input=0；external_model=false |
+| Mini15 NPU | 1 / 0 | goal/workflow=false；runtime/target=true；本地笔记写入未接受/未核验 | cleanup_known=true；physical_input=0；external_model=false |
+
+后三项来源为已封存 549 结果摘要（7,495 B，SHA-256 `e23dbfab386b741bbdbe1055b8ac2073168fd8c39bc400184b64991791e8d951`）；公开文本省略任务、会话、设备和笔记内容。Mini15 此次失败与早期 547 origin 阻断不同，不能把已闭合失败仍写成 pending。552 的普通 Note 来源/历史链修复已保留在 554，当前 HOST 配对通过，但尚无 554 实机成功证明。
 
 ## 1. 本机硬件、内存与计算后端
 
@@ -55,9 +64,9 @@
 
 | 候选 / 普通配置 | 固定资产与后端 | 已有证据 | 本轮状态 |
 |---|---|---|---|
-| Qwen 3.5 4B；NPU / 8192 / 4 | Q4_0 GGUF 2,583,221,408 B（2.406 GiB）；GenieX .13 / EngineInferenceAdapter | 547 Notally：1模型请求、5接受动作、保存离开重开逐字读回PASS；三项业务不据此全过 | 547 Note实测基准；548业务待测 |
+| Qwen 3.5 4B；NPU / 8192 / 4 | Q4_0 GGUF 2,583,221,408 B（2.406 GiB）；GenieX .13 / EngineInferenceAdapter | 547 Notally：1模型请求、5接受动作、保存离开重开逐字读回PASS；三项业务不据此全过 | 547 Note历史基准；554业务待测 |
 | Gemma 4 E2B；GPU / 4096 / 4 | gemma4-e2b-litert021-gpu-text；2,481,831,936 B（2.311 GiB）；LiteRT-LM .21 | 547同任务Notally：1轮5接受动作、保存重开逐字读回PASS | KEEP；独立冷准备与生成分开计时，2K配置未混记 |
-| MiniCPM5 15B-A2.5B；NPU / 8192 / 4 | minicpm5-moe15b-q3k-compact-r1；29件6,825,993,673 B（6.357 GiB）；libm511 / Mobi .5.11 | 547已实际完成App私有29文件全哈希与目录发布；尚无本轮模型任务终态 | KEEP；实际生成、工具闭环和取消清理仍待测 |
+| MiniCPM5 15B-A2.5B；NPU / 8192 / 4 | minicpm5-moe15b-q3k-compact-r1；29件6,825,993,673 B（6.357 GiB）；libm511 / Mobi .5.11 | 547已实际完成App私有29文件全哈希与目录发布；549闭合任务1轮/0动作、目标失败 | KEEP；549已有闭合失败记录，554新业务与工具闭环待测 |
 | LFM3 1.7B；NPU / 8192 / 4 | lfm3-1.7b-qad-q4_0；1,049,615,680 B（0.978 GiB）；GenieX .13 | 547同任务Notally：1轮5接受动作、保存重开逐字读回PASS；typed Flight提案入口未启用 | KEEP；Note单次较快不能替代三业务同规格结论 |
 
 四者使用各自已经固定的合法 profile 配置，不为了速度临时改时限、线程、上下文或 fallback。不同 tokenizer 的 tokens/s 不宜单独跨模型排名。第一判断是同一用户目标是否真正完成、是否正确保存/重开、是否有未知效果或清理问题；再比较冷启动到任务终态的时间、首 token、模型调用次数、accepted actions，以及有原件支持的内存。
@@ -73,11 +82,11 @@
 | Qwen | 22.402 s | App请求12.402 s | 576.473 ms | decode16.171349 tokens/s |
 | Gemma | 25.676 s | 独立prepare9.106 s＋生成请求6.130 s | 原件未记录 | SDK output28.008972 tokens/s |
 | LFM3 | 15.803 s | App请求5.745 s | 196.836 ms | decode42.456998 tokens/s |
-| Mini15 | 待实际终态 | 已完成29件资产导入，尚不据此填推理时间 | 未测 | 未测 |
+| Mini15（原547测量表） | 当时未取得终态；新增549已闭合失败见开头 | 29件资产导入不等于业务通过，不据此填推理时间 | 未测 | 未测 |
 
 端到端时间不包含配置页面操作和外层释放。Gemma两段之和15.236 s不是完整业务时长，也不能只取6.130 s与其它模型完整App请求比较。每项仅一次，热状态、执行顺序和温度未受控，tokenizer/输出schema及context设置不同；没有第二次warm请求，也没有独立硬件计数确认。当前LFM3只支持其实际通过的Note结论，不能凭较快Note推断其未开放typed Flight的任务能力。
 
-Qwen和Gemma具有当前专用航班参数/日期链的已审入口；LFM3与Mini15可用普通受约束工具，但没有同等typed Flight提案入口。全部候选仍需以各自真正可达的工具链说明能力，不能用四模型笔记A/B自动宣称三业务同规格或最终默认已选。
+Qwen和Gemma具有当前专用航班参数/日期链的已审入口；LFM3与Mini15可用普通受约束工具，但没有同等typed Flight提案入口。全部候选仍需以各自真正可达的工具链说明能力，不能用四模型笔记结果自动宣称三业务同规格或速度优胜；当前默认Qwen来自更广工具覆盖。
 
 ## 4. Mini15 的真实集成与 MoE 内存
 
@@ -95,7 +104,9 @@ App 使用自身 UID 的独立 worker，并通过任务/观察/grammar 绑定接
 
 ### LiteRT 15B 路线为何不直接替代
 
-官方 Mini15 LiteRT 包使用27个自定义稀疏 `moe` 算子，最低 runtime 版本 .20；int4 / mixed / int8 文件分别约7.58 / 8.28 / 15.08 GB。官方部署指南明确这批包面向桌面/服务器，手机不是其目标；已列 GPU 测量主要是 Apple Metal，不能据此保证当前 Android Adreno 或已集成的 .21 Gemma adapter 可加载相同算子图。版本号达到最低要求不等于相同内核、量化布局、内存和 tokenizer 合同已通过。本轮采用已有 compact GGUF/Mobi 生产路线，不额外下载桌面 LiteRT 包。[M4–M5]
+官方 Mini15 LiteRT 已提供 GPU / CPU 稀疏 MoE 包，要求 LiteRT-LM 0.20.0 或更新版本；int4 / mixed / int8 约 7.58 / 8.28 / 15.08 GB，默认上下文 4096。包保留 27 个 `moe` custom ops，官方列出 XNNPACK（CPU）及 WebGPU（Metal / Vulkan）执行路径。[M4]
+
+这不是针对 Hexagon 编译并已在本机通过的包。官方 WebGPU 路线与当前 Gemma Android adapter 的 OpenCL / OpenGL 运行库不同，达到最低版本不能替代算子图、量化、tokenizer、内存和设备验证。本版保留 compact GGUF / Mobi 生产路线，没有新增 LiteRT 权重下载、导入、profile 或实机测试。
 
 ## 5. 其它已登记候选：保留研究，不扩大本轮实验
 
@@ -120,15 +131,15 @@ Mobiinfer 官方 README 中同为 8 Elite 的行是 MiniCPM-V4.7 Q3 tiled / LES+
 
 ## 7. 证据范围与源码入口
 
-以下索引区分历史实机测量、当前HOST测试和当前生产源码。原始运行记录留在私有验收资料中，本目录只公开脱敏汇总，不分发设备、任务、会话、账户或nonce标识。历史和547数据不自动成为548的当前业务结果。
+以下索引区分历史实机测量、当前HOST测试和当前生产源码。原始运行记录留在私有验收资料中，本目录只公开脱敏汇总，不分发设备、任务、会话、账户或nonce标识。历史543/547/549数据不自动成为554的当前业务结果。
 
 | 编号 | 公开阅读入口 / 范围 |
 | --- | --- |
 | E1 | 已保存的目标机硬件基线；第1节只披露机型和平台能力，不披露设备唯一标识 |
 | E2 | 已保存的543 Qwen原请求；第2节列精确测量与未验证范围，该携程业务整体未通过 |
 | E3 | 历史模型库存；只能支持当时文件存在和大小，不代替当前导入与完整哈希 |
-| E4 | 547实际Mini15导入：29件6,825,993,673 B完整手机哈希/私有发布；模型运行与任务清理另待结果 |
-| E5 | [VALIDATION.md](VALIDATION.md)中的547历史矩阵与548新执行组，二者分别计数 |
+| E4 | 547实际Mini15导入：29件6,825,993,673 B完整手机哈希/私有发布；这是资产证明。新增549已闭合任务结果见开头，554业务另待验收 |
+| E5 | [VALIDATION.md](VALIDATION.md)中的554实际完整JAR三组、552兼容继承、550背景历史资格、549历史业务与547历史矩阵，分别计数 |
 | E6 | 547同任务Notally事实摘要：Qwen SHA256 b8e45bfff54fbfcd7fa782f471abeb65df3d7ffbc56d132cb1997d8c5fbb4199；Gemma 617187588e6c8c63cee3ebea271525cee8cd50fc3af20a2d76a5ad802c1d4a03；LFM3 98da33aceb32bbb3021cdab3581842790b42f49522c212043bf9cc382d33224e。只公开脱敏测量 |
 | E7 | 547独立NPU日志结论摘要SHA256 15f8f1e54f1858a9f0aec914f55d54ff704751672e879742b6bb0fa04ea175a6；非逐算子独立测量 |
 | S0 | [PUBLIC-SOURCE-MANIFEST.json](PUBLIC-SOURCE-MANIFEST.json)，当前公开源码精确清单 |
@@ -148,7 +159,7 @@ E5的实际547消费者回放包含182 grounding、7 shared-loader、11 caller�
 - M2 — Mobiinfer v0.5.11 发布说明、XML工具修复与内核优化：https://github.com/IPADS-SAI/Mobiinfer-Android/releases/tag/v0.5.11
 - M3 — OpenBMB MiniCPM5-15B-A2.5B 原模型卡：https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B
 - M4 — Mini15 LiteRT 文件、量化与转换说明：https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT
-- M5 — Mini15 LiteRT 官方桌面/服务器部署与平台限制：https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/litert.md
+- M5 — Mini15 LiteRT 官方部署与平台说明：https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/litert.md
 - M6 — LiquidAI LFM3 官方介绍：https://huggingface.co/blog/liquidai/lfm3 ；Qualcomm GenieX平台与npu/hybrid区别：https://geniex.aihub.qualcomm.com/en/get-started/platforms ；当前SDK发布：https://github.com/qualcomm/GenieX/releases/tag/v0.13.0
 - M7 — OpenBMB MiniCPM5-2B 标准Llama架构与XML工具调用：https://huggingface.co/openbmb/MiniCPM5-2B
 - M8 — Microsoft Sico-GUI4B 官方模型卡：https://huggingface.co/microsoft/Sico-GUI-4B
@@ -159,4 +170,4 @@ E5的实际547消费者回放包含182 grounding、7 shared-loader、11 caller�
 
 ## 后续结果填写
 
-后续将实际547（或最终实际安装版本）每个模型的固定配置、原始 terminal/native/model receipt、业务目标核验、accepted actions、冷/热状态与真实清理结果补入此唯一文件。未知保持pending；四模型和实际业务范围收口前，不宣布全局默认胜者，不执行候选权重清理。
+后续仅将实际554的固定配置、原始 terminal/native/model receipt、目标核验、动作、冷/热状态和清理结果补入本文件。当前默认Qwen不等于速度冠军；缺失字段保持未知，未执行业务保持pending。最终验收与保留方案生效前，不执行候选权重清理。
