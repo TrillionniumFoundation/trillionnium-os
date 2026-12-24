@@ -344,6 +344,7 @@ final class CtripFlightFields {
         try{
             if(tree.has(PREFIX+"bt_submit_inquire")||tree.has(PREFIX+"calendar_month_title_left_tv")
                     ||tree.has("单程列表页"))return false;
+            if(personalizedAuthenticationRequired(tree))return true;
             Node container=tree.id(PREFIX+"llLogin"),title=tree.id(PREFIX+"tvLoginTitle");
             if(!"android.widget.LinearLayout".equals(container.clazz)
                     ||!"android.widget.FrameLayout".equals(tree.parentClass(container))
@@ -375,6 +376,47 @@ final class CtripFlightFields {
             }
             return submit!=null&&phone!=null;
         }catch(Exception incomplete){return false;}
+    }
+
+    /** The captured carrier one-click login screen is a prerequisite, never a
+     * login grant. Account values are checked in place and are not copied out. */
+    private static boolean personalizedAuthenticationRequired(Tree tree){
+        if(tree.nodes.size()!=18)return false;
+        String[] paths={"0","0/0","0/0/0","0/0/1","0/0/2","0/0/3","0/0/4","0/0/5","0/0/6","0/0/7","0/0/8","0/0/9","0/0/10","0/0/11","0/0/12","0/0/13","0/0/14","0/0/7/0"};
+        String[] resources={"","ctrip.android.view:id/login_scroll_layout","ctrip.android.view:id/ivTitleBarLeftBtn","ctrip.android.view:id/tvTitleBarRightBtn","ctrip.android.view:id/ivPersonalizedHeadPortrait","ctrip.android.view:id/tvPersonalizedUsername","ctrip.android.view:id/tvPersonalizedSubtitle","ctrip.android.view:id/bLoginBtn","ctrip.android.view:id/tvLoginMiddle","ctrip.android.view:id/rlSelectIcon","ctrip.android.view:id/tvServiceProtocolRemark","ctrip.android.view:id/tvServiceProtocol","","ctrip.android.view:id/tvServicePolicy","","ctrip.android.view:id/tvCarrierServicePolicy","","ctrip.android.view:id/ivSelectIcon"};
+        String[] classes={"android.widget.FrameLayout","android.widget.ScrollView","android.widget.ImageView","android.widget.TextView","android.widget.ImageView","android.widget.TextView","android.widget.TextView","android.widget.Button","android.widget.TextView","android.widget.RelativeLayout","android.widget.TextView","android.widget.TextView","android.widget.TextView","android.widget.TextView","android.widget.TextView","android.widget.TextView","android.widget.TextView","android.widget.ImageView"};
+        String[] texts={"","","","","",null,"账号安全，放心登录","本机号码一键登录","其他登录方式","","阅读并同意携程的","《服务协议》","和","《个人信息保护指引》","以及","《中国电信认证服务条款》","，未注册手机号将自动注册",""};
+        String[] descriptions={"","","返回","","",null,"","","","","阅读并同意携程的，服务协议和个人信息保护指引，以及《中国电信认证服务条款》，未注册手机号将自动注册","","","","","","","勾选服务协议和个人信息保护指引"};
+        int[] children={1,15,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0};
+        boolean[] visible={true,true,true,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true};
+        boolean[] enabled={true,true,true,true,false,true,true,true,true,true,true,true,true,true,true,true,true,true};
+        boolean[] clickable={false,false,true,false,false,false,false,true,true,true,false,true,false,true,false,true,false,false};
+        for(int i=0;i<paths.length;i++){
+            Node node=tree.byPath.get(paths[i]);
+            if(node==null||!resources[i].equals(node.resource)||!classes[i].equals(node.clazz)
+                    ||node.children!=children[i]||node.visible!=visible[i]||node.enabled!=enabled[i]
+                    ||node.clickable!=clickable[i]||node.editable||node.password||node.scrollable
+                    ||node.selected||node.checkable||node.checked||node.actions.contains(16)!=clickable[i]
+                    ||node.actions.contains(32)||node.actions.contains(2097152)
+                    ||node.actions.contains(4096)||node.actions.contains(8192))return false;
+            if(texts[i]==null){
+                if(!node.text.matches("1[3-9][0-9]\\*{4}[0-9]{4}")
+                        ||!("手机号"+node.text.substring(0,3)+"，尾号"+node.text.substring(7)).equals(node.description))return false;
+            }else if(!texts[i].equals(node.text)||!descriptions[i].equals(node.description))return false;
+            if("0".equals(node.path)){
+                if(!node.parent.isEmpty()||!node.usable())return false;
+            }else{
+                Node parent=tree.byId.get(node.parent);
+                if(parent==null||!parent.path.equals(parent(node.path))
+                        ||node.left<parent.left||node.top<parent.top||node.right>parent.right||node.bottom>parent.bottom
+                        ||node.left>node.right||node.top>=node.bottom)return false;
+                if(node.visible&&node.left==node.right)return false;
+                if(!node.visible&&node.left!=node.right)return false;
+            }
+            for(int slot=0;slot<node.children;slot++)
+                if(!tree.byPath.containsKey(node.path+"/"+slot))return false;
+        }
+        return true;
     }
 
     static Page inspect(JSONArray actualNodes,int window){

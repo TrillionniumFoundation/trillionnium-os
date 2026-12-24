@@ -571,7 +571,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         // Reorder the same views only: their labels, listeners, state and admission remain unchanged.
         int explicitEntryIndex=page.indexOfChild(chooseGeneralApp)+1;
         for(View control:new View[]{explicitAppTitle,explicitAppHelp,chooseExplicitApp,viewExplicitApp,
-                recoverExplicitApp,explicitAppState,viewXiaomiHome,runExplicitAgent,recoverExplicitAgent,explicitAgentState}){
+                recoverExplicitApp,explicitAppState,viewXiaomiHome,runExplicitAgent,recoverExplicitAgent,explicitAgentState,
+                runContactsModelRead,recoverContactsModelRead,contactsModelReadState}){
             page.removeView(control);page.addView(control,explicitEntryIndex++);
         }
         // Keep the existing pending readonly recovery above readiness and model settings.

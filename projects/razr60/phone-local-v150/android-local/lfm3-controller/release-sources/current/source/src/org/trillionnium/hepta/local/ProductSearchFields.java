@@ -92,12 +92,71 @@ final class ProductSearchFields {
         GeneralAppProductQuery.Toolbar bar=GeneralAppProductQuery.Toolbar.parse(rows,window);
         if(bar!=null)return new ProductSearchFields(ProductSearchWorkflow.Phase.EDITOR,null,bar.field,bar.normal,bar.field.text);
         if(displayedSearchCard)return new ProductSearchFields(ProductSearchWorkflow.Phase.RESULTS,null,null,null,"");
+        ProductSearchFields pending=resultsPending(rows,window);if(pending!=null)return pending;
         try{return home(rows,window);}catch(Exception unknown){
             if(emptySelectedHome(rows,window))
                 return new ProductSearchFields(ProductSearchWorkflow.Phase.HOME_PENDING,null,null,null,"");
             return new ProductSearchFields(ProductSearchWorkflow.Phase.UNAVAILABLE,null,null,null,"");
         }
     }
+    /** The complete observed loading editor is a read-only state. The original
+     * accepted query and all live task/window custody are required separately.
+     * None of its visible controls becomes an input role through this mapper. */
+    static ProductSearchFields resultsPending(JSONArray rows,int window){
+        try{
+            need(rows!=null&&rows.length()==14&&window>=0,"RESULTS_PENDING_COMPLETE_SIZE");
+            CtripFlightFields.Tree tree=new CtripFlightFields.Tree(rows,window);
+            String[] paths={"0","0/0","0/1","0/2","0/3","0/4","0/5",
+                    "0/1/0","0/3/0","0/5/0","0/5/1","0/5/2","0/5/1/0","0/5/2/0"};
+            String[] classes={"android.widget.FrameLayout","android.widget.ProgressBar",
+                    "android.view.ViewGroup","android.widget.EditText","android.view.ViewGroup",
+                    "android.view.ViewGroup","android.widget.ScrollView","android.widget.TextView",
+                    "android.widget.TextView","android.widget.TextView","android.view.ViewGroup",
+                    "android.view.ViewGroup","android.widget.TextView","android.widget.TextView"};
+            int[] childCounts={6,0,1,0,1,0,3,0,0,0,1,1,0,0};
+            CtripFlightFields.Node root=tree.path("0"),progress=tree.path("0/0"),
+                    toggle=tree.path("0/1"),query=tree.path("0/2"),normal=tree.path("0/3"),
+                    back=tree.path("0/4"),history=tree.path("0/5");
+            need(root.parent.isEmpty()&&root.left==0&&root.top==0&&root.right>0&&root.right<=8192
+                    &&root.bottom>0&&root.bottom<=8192&&(long)root.right*root.bottom<=24000000L,
+                    "RESULTS_PENDING_ROOT");
+            need(ProductRequest.literal(query.text),"RESULTS_PENDING_LITERAL_QUERY");
+            for(int i=0;i<paths.length;i++){
+                CtripFlightFields.Node node=tree.path(paths[i]);JSONObject raw=raw(rows,node.id);
+                boolean click=i==2||i==3||i==4||i==5||i==10||i==11;
+                need(classes[i].equals(node.clazz)&&node.children==childCounts[i]&&node.usable()
+                        &&node.resource.isEmpty()&&node.description.isEmpty()&&raw.getString("hint").isEmpty()
+                        &&node.clickable==click&&node.editable==(i==3),"RESULTS_PENDING_EXACT_ROLE");
+                for(String flag:new String[]{"showing_hint_text","password","scrollable","heading","collection",
+                        "focused","selected","checkable","checked"})need(!raw.getBoolean(flag),"RESULTS_PENDING_STATE");
+                int count=0;for(CtripFlightFields.Node child:tree.nodes)if(node.id.equals(child.parent))count++;
+                need(count==node.children,"RESULTS_PENDING_COMPLETE_CHILDREN");
+                for(int n=0;n<node.children;n++)need(tree.byPath.containsKey(node.path+"/"+n),"RESULTS_PENDING_CONTIGUOUS_CHILDREN");
+                if(i>0){CtripFlightFields.Node parent=tree.byId.get(node.parent);need(node.within(parent),"RESULTS_PENDING_PARENT_BOUNDS");}
+                if(i==3)need(node.text.equals(query.text),"RESULTS_PENDING_QUERY_FIELD");
+                else if(i==7||i==8)need("搜索".equals(node.text),"RESULTS_PENDING_SEARCH_LABEL");
+                else if(i==9)need("搜索历史".equals(node.text),"RESULTS_PENDING_HISTORY_HEADING");
+                else if(i==12||i==13)need(ProductRequest.literal(node.text),"RESULTS_PENDING_HISTORY_LITERAL");
+                else need(node.text.isEmpty(),"RESULTS_PENDING_UNLABELLED_ROLE");
+                Set<Integer> actual=new TreeSet<>();JSONArray actions=raw.getJSONArray("actions");
+                for(int a=0;a<actions.length();a++)need(actual.add(actions.getInt(a)),"RESULTS_PENDING_DUPLICATE_ACTION");
+                Set<Integer> expected=new TreeSet<>(Arrays.asList(4,8,64,16908342));
+                if(click||i==6)expected.add(1);
+                if(click)expected.add(16);
+                if(i==3){expected.add(32);expected.add(2097152);}
+                if(i==3||i==7||i==8||i==9||i==12||i==13)expected.addAll(Arrays.asList(256,512,131072));
+                need(actual.equals(expected),"RESULTS_PENDING_ACTION_SET");
+            }
+            need(toggle.right<normal.left&&toggle.left<=query.left&&normal.right>=query.right
+                    &&toggle.top>=query.top&&normal.top>=query.top
+                    &&Math.min(toggle.bottom,normal.bottom)>Math.max(toggle.top,normal.top)
+                    &&back.right<=query.left&&back.top>=query.top&&back.bottom<=query.bottom
+                    &&history.top>Math.max(toggle.bottom,normal.bottom)
+                    &&progress.top>Math.max(toggle.bottom,normal.bottom),"RESULTS_PENDING_LAYOUT");
+            return new ProductSearchFields(ProductSearchWorkflow.Phase.RESULTS_PENDING,null,null,null,query.text);
+        }catch(Exception unsupported){return null;}
+    }
+
     /** Complete observed homepage shell with an empty content pager. Readiness only, never an input role. */
     static boolean emptySelectedHome(JSONArray rows,int window){
         try{

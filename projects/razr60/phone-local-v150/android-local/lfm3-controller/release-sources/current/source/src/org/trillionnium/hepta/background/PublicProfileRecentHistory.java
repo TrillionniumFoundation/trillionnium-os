@@ -1832,6 +1832,7 @@ public final class PublicProfileRecentHistory {
                 putDiagnosticRaw(value,texts,"rejected",raw);putDiagnosticRaw(value,texts,"comparison_before",last.raw);
                 value.put("raw_pair_complete",texts.has("rejected")&&texts.has("comparison_before"))
                         .put("diagnostic_capture_complete",true);
+                preserveDiagnosticRawPair(value,last.raw,raw);
                 for(String name:new String[]{"comparison_before","rejected"})
                     if(value.toString().getBytes(StandardCharsets.UTF_8).length>FIRST_REFUSAL_DIAGNOSTIC_LIMIT)
                         discardFirstRefusalRaw(value,name,"serialized_diagnostic_bound");
@@ -1884,6 +1885,7 @@ public final class PublicProfileRecentHistory {
                 putDiagnosticRaw(value,texts,"comparison_before",compared.raw);
                 value.put("raw_pair_complete",texts.has("rejected")&&texts.has("comparison_before"))
                         .put("diagnostic_capture_complete",true);
+                preserveDiagnosticRawPair(value,compared.raw,raw);
                 if(value.toString().getBytes(StandardCharsets.UTF_8).length>FIRST_REFUSAL_DIAGNOSTIC_LIMIT)
                     discardFirstRefusalRaw(value,"comparison_before","serialized_diagnostic_bound");
                 if(value.toString().getBytes(StandardCharsets.UTF_8).length>FIRST_REFUSAL_DIAGNOSTIC_LIMIT)
@@ -2032,6 +2034,47 @@ public final class PublicProfileRecentHistory {
             return raw.substring(0,end);
         }
 
+        /** Lossless diagnostic copy of the original comparison pair. This optional
+         * archive is never an input, admission, recovery, or history replacement.
+         * Inline raw flags keep their original meaning and original wire bounds. */
+        static void preserveDiagnosticRawPair(JSONObject value,String before,String rejected)throws Exception{
+            value.put("raw_pair_archive_complete",false);
+            if(before==null||rejected==null){
+                value.put("raw_pair_archive_omission_reason","raw_missing");return;
+            }
+            String[] names={"comparison_before","rejected"},raws={before,rejected};
+            JSONObject archive=new JSONObject().put("schema","hepta.public-profile-history-raw-archive.v1")
+                    .put("codec","zlib-deflate-base64.v1").put("diagnostic_only",true)
+                    .put("raw_text_model_input",false).put("provides_cleanup_proof",false)
+                    .put("allows_input_or_model_resumption",false)
+                    .put("raw_limit_bytes_per_text",FIRST_REFUSAL_SCAN_LIMIT)
+                    .put("archive_limit_bytes",8192);
+            try{
+                for(int i=0;i<raws.length;i++){
+                    String raw=raws[i];
+                    if(raw.isEmpty()||raw.length()>FIRST_REFUSAL_SCAN_LIMIT){
+                        value.put("raw_pair_archive_omission_reason","raw_scan_bound");return;
+                    }
+                    byte[] bytes=raw.getBytes(StandardCharsets.UTF_8);
+                    if(bytes.length>FIRST_REFUSAL_SCAN_LIMIT
+                            ||!raw.equals(new String(bytes,StandardCharsets.UTF_8))){
+                        value.put("raw_pair_archive_omission_reason","raw_utf8_or_scan_bound");return;
+                    }
+                    String encoded=ProfileTaskFragments.encode(raw);
+                    archive.put(names[i],new JSONObject().put("raw_bytes",bytes.length)
+                            .put("raw_sha256",ProfileIdentity.sha(bytes))
+                            .put("raw_deflate_base64",encoded));
+                }
+                if(archive.toString().getBytes(StandardCharsets.UTF_8).length>8192){
+                    value.put("raw_pair_archive_omission_reason","serialized_archive_bound");return;
+                }
+                value.put("raw_pair_archive",archive).put("raw_pair_archive_complete",true);
+            }catch(Exception unavailable){
+                value.remove("raw_pair_archive");
+                value.put("raw_pair_archive_complete",false)
+                        .put("raw_pair_archive_omission_reason","lossless_archive_unavailable");
+            }
+        }
         private static JSONObject diagnosticCensus(String raw,Snapshot snapshot,Set<Integer> own)throws Exception{
             JSONObject value=new JSONObject().put("raw_present",raw!=null)
                     .put("raw_char_count",raw==null?JSONObject.NULL:raw.length())
