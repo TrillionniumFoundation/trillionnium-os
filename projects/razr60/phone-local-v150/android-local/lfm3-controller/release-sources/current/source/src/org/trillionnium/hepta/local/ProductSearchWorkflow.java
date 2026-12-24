@@ -21,6 +21,8 @@ final class ProductSearchWorkflow {
     static final int MAX_HOME_PENDING_CAPTURES=8,MAX_TRANSITION_CAPTURES=12;
     static final int MAX_CAPTURES=MAX_HOME_PENDING_CAPTURES+1+3*MAX_TRANSITION_CAPTURES;
     static final long HOME_STARTUP_MS=30000,HOME_PAUSE_MS=4000,HOME_DIAGNOSTIC_MS=8000;
+    static final long RESULTS_WAIT_MS=30000;
+    static final int MAX_RESULTS_CAPTURES=36;
     static final class Plan {
         final String raw,query,sha;
         private Plan(String raw,String query){this.raw=raw;this.query=query;sha=hash(raw);}
@@ -90,7 +92,7 @@ final class ProductSearchWorkflow {
 
 
     enum Role {OPEN_SEARCH,QUERY_FIELD,NORMAL_SEARCH,INITIAL_SCOPED_BACK}
-    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE,HOME_PENDING,RESULTS_ENTRY}
+    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE,HOME_PENDING,RESULTS_ENTRY,RESULTS_PENDING}
     static final class Choice {
         final Role role;final String node,label;
         Choice(Role role,String node,String label){
@@ -320,6 +322,9 @@ final class ProductSearchWorkflow {
     private Step acceptedInitialBack;
     private String acceptedInitialBackReceipt;
     private JSONObject homeReadiness;
+    private Step acceptedNormalSearch;
+    private String acceptedNormalSearchReceipt;
+    private JSONObject resultsWait;
     ProductSearchWorkflow(Binding binding,Plan plan,long now){
         need(binding!=null&&plan!=null&&now>=0&&now<binding.workDeadline&&now<=Long.MAX_VALUE-MAX_WORKFLOW_MS,"WORKFLOW_BUDGET");
         plan.requireOwner(binding.owner);this.binding=binding;this.plan=plan;began=now;lastObserved=now;
@@ -364,7 +369,7 @@ final class ProductSearchWorkflow {
                 dispatch(readback,"click",readback.one(Role.NORMAL_SEARCH),null,"normal_search");
             }
             JSONObject result;
-            try(Frame finalFrame=await(Phase.RESULTS,false)){
+            try(Frame finalFrame=awaitResults()){
                 int searchInputs=accepted-(initialBack?1:0);
                 need((searchInputs==2||searchInputs==3)&&finalFrame.independentVerified&&finalFrame.queryVerified,
                         "THIS_TASK_QUERY_AND_FRESH_PRICE_PROOF_REQUIRED");
@@ -475,6 +480,100 @@ final class ProductSearchWorkflow {
         Frame frame=io.capture(binding,originalReadDeadline);boolean returned=false;
         try{requireFrame(frame);reads.put(frame.evidence());returned=true;return frame;}finally{if(!returned&&frame!=null)frame.close();}
     }
+    /** A distinct, finite read-only result wait anchored to the one accepted
+     * normal-search return. The twelve-read editor transitions are unchanged.
+     * Recognized loading may use at most thirty seconds and thirty-six total
+     * result reads, within the original forty-five/workflow/task bounds. */
+    private Frame awaitResults()throws Exception{
+        requireCurrent();Step submittedStep=acceptedNormalSearch;
+        need(submittedStep!=null&&acceptedNormalSearchReceipt!=null&&submittedStep.workflow==this
+                &&submittedStep.returned&&!submittedStep.discarded&&submittedStep.source.binding==binding
+                &&submittedStep.source.phase==Phase.EDITOR&&plan.query.equals(submittedStep.source.query)
+                &&"normal_search".equals(submittedStep.role)&&"click".equals(submittedStep.action)
+                &&active==null&&accepted-(initialBack?1:0)>=2&&accepted-(initialBack?1:0)<=3
+                &&children.length()==accepted,"RESULTS_ACCEPTED_NORMAL_SEARCH_REQUIRED");
+        JSONObject returned=new JSONObject(acceptedNormalSearchReceipt);
+        validateReturned(submittedStep,returned);
+        JSONObject lastChild=children.getJSONObject(children.length()-1);
+        need(lastChild.getJSONObject("child").getString("child_id").equals(submittedStep.id)
+                &&lastChild.getString("returned_receipt_sha256").equals(hash(acceptedNormalSearchReceipt))
+                &&hash(lastChild.getJSONObject("returned_receipt").toString()).equals(hash(acceptedNormalSearchReceipt))
+                &&returned.getInt("task_id_android")==submittedStep.source.androidTaskId
+                &&returned.getString("attempt_id").matches("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"),
+                "RESULTS_ORIGINAL_ACCEPTED_RETURN");
+        final long submitted=returned.getLong("finished_elapsed_ms"),started=io.now();
+        need(submitted>=submittedStep.source.completed&&submitted<=started&&submitted<=Long.MAX_VALUE-RESULTS_WAIT_MS,
+                "RESULTS_ORIGINAL_SUBMIT_TIME");
+        final long ordinaryEnd=Math.min(deadline,submitted+TRANSITION_MS),pendingEnd=Math.min(deadline,submitted+RESULTS_WAIT_MS);
+        final int stageBudget=Math.min(MAX_RESULTS_CAPTURES,MAX_CAPTURES-captures);
+        final int ordinaryBudget=Math.min(MAX_TRANSITION_CAPTURES,stageBudget);
+        need(stageBudget>0,"FRESH_CAPTURE_LIMIT");
+        JSONArray pendingIds=new JSONArray();
+        resultsWait=new JSONObject().put("schema","hepta.product-submitted-results-wait.v1")
+                .put("child_id",submittedStep.id).put("attempt_id",returned.getString("attempt_id"))
+                .put("source_observation_id",submittedStep.source.id)
+                .put("returned_receipt_sha256",hash(acceptedNormalSearchReceipt))
+                .put("submitted_elapsed_ms",submitted).put("ordinary_deadline_elapsed_ms",ordinaryEnd)
+                .put("pending_deadline_elapsed_ms",pendingEnd).put("maximum_wait_ms",RESULTS_WAIT_MS)
+                .put("maximum_captures",MAX_RESULTS_CAPTURES).put("maximum_total_captures",MAX_CAPTURES)
+                .put("query_sha256",hash(plan.query)).put("source_window_id",submittedStep.source.windowId)
+                .put("source_window_set_sha256",submittedStep.source.windowSetSha)
+                .put("task_id_android",submittedStep.source.androidTaskId)
+                .put("pending_observation_ids",pendingIds).put("input_or_model_replayed",false)
+                .put("workflow_or_task_deadline_extended",false).put("grants_action_authority",false);
+        JSONObject transition=new JSONObject().put("phase",Phase.RESULTS.name()).put("exact_query_required",false)
+                .put("started_elapsed_ms",started).put("original_deadline_elapsed_ms",ordinaryEnd)
+                .put("maximum_captures",MAX_TRANSITION_CAPTURES).put("capture_calls",0)
+                .put("selected",false).put("grants_action_authority",false);
+        transitions.put(transition);
+        boolean pending=false;int transitionCaptures=0;
+        try{
+            for(int sample=0;sample<stageBudget;sample++){
+                if(!pending&&sample>=ordinaryBudget)throw new IllegalStateException("PRODUCT_SEARCH_WORKFLOW_RESULTS_PAGE_UNKNOWN_CAPTURE_LIMIT");
+                final long end=pending?pendingEnd:ordinaryEnd;
+                final int slots=pending?stageBudget:ordinaryBudget;
+                final long span=Math.max(0,end-started-2000);
+                final long due=started+(slots<=1?0:span*sample/(slots-1));
+                while(true){
+                    requireCurrent();long now=io.now();
+                    need(now<end,pending?"RESULTS_PENDING_DEADLINE":"RESULTS_PAGE_UNKNOWN_DEADLINE");
+                    if(now>=due)break;
+                    io.pause(Math.min(100,due-now));
+                }
+                requireCurrent();need(end-io.now()>1000,
+                        pending?"RESULTS_PENDING_DEADLINE_CAPTURE_RESERVE":"RESULTS_PAGE_UNKNOWN_DEADLINE_CAPTURE_RESERVE");
+                need(transitionCaptures<MAX_RESULTS_CAPTURES,"RESULTS_PENDING_CAPTURE_LIMIT");
+                transition.put("capture_calls",++transitionCaptures);
+                Frame frame=capture(end);boolean selected=false;
+                try{
+                    need(io.now()<end,pending?"RESULTS_PENDING_DEADLINE":"RESULTS_PAGE_UNKNOWN_DEADLINE");
+                    need(frame.started>=submitted&&frame.androidTaskId==submittedStep.source.androidTaskId,
+                            "RESULTS_SAME_SUBMITTED_TASK_REQUIRED");
+                    if(frame.phase==Phase.RESULTS){
+                        transition.put("selected",true).put("selected_observation_id",frame.id);
+                        selected=true;return frame;
+                    }
+                    if(frame.phase==Phase.RESULTS_PENDING){
+                        need(plan.query.equals(frame.query),"RESULTS_PENDING_QUERY_CHANGED");
+                        need(frame.windowId==submittedStep.source.windowId
+                                &&frame.windowSetSha.equals(submittedStep.source.windowSetSha)
+                                &&frame.choices.isEmpty()&&!frame.independentVerified&&!frame.queryVerified,
+                                "RESULTS_PENDING_SAME_WINDOW_NO_INPUT_ROLE");
+                        pendingIds.put(frame.id);pending=true;
+                        transition.put("original_deadline_elapsed_ms",pendingEnd)
+                                .put("maximum_captures",MAX_RESULTS_CAPTURES);
+                    }else{
+                        if(frame.phase==Phase.EDITOR)need(plan.query.equals(frame.query),"RESULTS_QUERY_CHANGED");
+                        need(!pending,"RESULTS_PENDING_PAGE_UNKNOWN");
+                    }
+                }finally{if(!selected)frame.close();}
+            }
+            need(captures<MAX_CAPTURES,"FRESH_CAPTURE_LIMIT");
+            throw new IllegalStateException(pending?"PRODUCT_SEARCH_WORKFLOW_RESULTS_PENDING_CAPTURE_LIMIT":
+                    "PRODUCT_SEARCH_WORKFLOW_RESULTS_PAGE_UNKNOWN_CAPTURE_LIMIT");
+        }finally{transition.put("finished_elapsed_ms",io.now());}
+    }
+
     private Frame await(Phase phase,boolean exactQuery)throws Exception{
         final long started=io.now(),end=Math.min(deadline,started+TRANSITION_MS);
         // Keep the peer's independent twelve-read stage cap and total forty-five.
@@ -527,6 +626,10 @@ final class ProductSearchWorkflow {
         if(step.initialBack()){
             need(acceptedInitialBack==null&&acceptedInitialBackReceipt==null,"INITIAL_BACK_RETURN_ONCE");
             acceptedInitialBack=step;acceptedInitialBackReceipt=response.receipt.toString();
+        }
+        if("normal_search".equals(role)){
+            need(acceptedNormalSearch==null&&acceptedNormalSearchReceipt==null,"ONE_ACCEPTED_NORMAL_SEARCH");
+            acceptedNormalSearch=step;acceptedNormalSearchReceipt=response.receipt.toString();
         }
         lastObserved=Math.max(lastObserved,response.receipt.getLong("finished_elapsed_ms"));
         children.put(new JSONObject().put("child",step.evidence()).put("source",source.evidence())
@@ -631,6 +734,7 @@ final class ProductSearchWorkflow {
                 .put("cleanup_known",false).put("cleanup_claimed",false).put("physical_input_count",0).put("external_model_used",false)
                 .put("began_elapsed_ms",began).put("deadline_elapsed_ms",deadline).put("effects_may_have_occurred",dispatched>0)
                 .put("automatic_retry",false).put("failure_code",nil(failure)).put("terminal_record_grants_authority",false);
+        if(resultsWait!=null)value.put("results_wait",resultsWait);
         if(homeChange!=null)value.put("preclaim_home_discard",homeChange.evidence())
                 .put("preclaim_home_reobservations",homeReobservations);
         if(homeReadiness!=null)value.put("initial_home_readiness",homeReadiness);

@@ -147,7 +147,10 @@ final class BackgroundTaskOrganizer implements BackgroundOwnedSingleTask.Platfor
                 ||!children(retained.token).isEmpty())throw new IOException("CONTACTS_LAUNCH_ROOT_NOT_NEW_EMPTY");
         Object tx=transactionType.getConstructor().newInstance();
         Method setLaunchRoot=transactionType.getMethod("setLaunchRoot",Class.forName("android.window.WindowContainerToken"),int[].class,int[].class);
-        Object returned=setLaunchRoot.invoke(tx,wrapper(retained.token),new int[]{1},new int[]{1});
+        // New standard tasks may inherit fullscreen as WINDOWING_MODE_UNDEFINED.
+        // This per-display rule still targets only the retained newly empty root;
+        // the existing post-launch Binder, UID, caller and containment checks remain required.
+        Object returned=setLaunchRoot.invoke(tx,wrapper(retained.token),new int[]{0,1},new int[]{1});
         if(returned!=tx)throw new IOException("CONTACTS_LAUNCH_ROOT_TRANSACTION_CHANGED");
         activeCheck.check();apply.invoke(windowOrganizer,tx);
         List<BackgroundOwnedSingleTask.Task> after=roots();

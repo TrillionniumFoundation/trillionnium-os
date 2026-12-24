@@ -29,12 +29,14 @@ final class GeneralAppPageReadResult {
     private GeneralAppPageReadResult(){}
 
     static boolean requested(String owner){
-        return owner!=null&&owner.startsWith("在")&&owner.endsWith(SUFFIX)
-                &&owner.length()>1+SUFFIX.length()&&NaturalPageReadIntent.matches(owner);
+        return owner!=null&&((owner.startsWith("在")&&owner.length()>1+SUFFIX.length())
+                ||(owner.startsWith("请在")&&owner.length()>2+SUFFIX.length()))
+                &&owner.endsWith(SUFFIX)&&NaturalPageReadIntent.matches(owner);
     }
     static void requireOwner(String owner,String actualLabel,TaskAuthorization authorization){
         need(requested(owner)&&actualLabel!=null&&!actualLabel.isEmpty()
-                &&owner.equals("在"+actualLabel+SUFFIX),"GENERAL_SINGLE_READ_SELECTED_LABEL");
+                &&(owner.equals("在"+actualLabel+SUFFIX)||owner.equals("请在"+actualLabel+SUFFIX)),
+                "GENERAL_SINGLE_READ_SELECTED_LABEL");
         need(authorization!=null&&owner.equals(authorization.immutableOwner())
                 &&NaturalPageReadIntent.TOOL_CEILING.containsAll(authorization.allowedTools)
                 &&authorization.allowedTools.contains("done"),"GENERAL_SINGLE_READ_OWNER_CEILING");

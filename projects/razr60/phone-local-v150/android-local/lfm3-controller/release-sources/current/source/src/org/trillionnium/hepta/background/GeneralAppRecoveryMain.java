@@ -33,8 +33,9 @@ public final class GeneralAppRecoveryMain {
         String request=null;int exit=70;
         try{
             boolean completedRequest=args.length==12&&"--completed-origin-sha256".equals(args[10]);
+            boolean retiredRequest=args.length==12&&"--retired-owner-origin-sha256".equals(args[10]);
             boolean neverRequest=args.length==12&&"--never-effective-origin-sha256".equals(args[10]);
-            need((args.length==10||(completedRequest||neverRequest)&&ProfileIdentity.hash(args[11]))
+            need((args.length==10||(completedRequest||neverRequest||retiredRequest)&&ProfileIdentity.hash(args[11]))
                     &&"--owner-uid".equals(args[0])&&"--journal-sha256".equals(args[2])&&"--request-id".equals(args[4])
                     &&"--started".equals(args[6])&&"--boot".equals(args[8])&&android.os.Process.myUid()==0,"GENERAL_RECOVERY_ARGUMENTS");
             int owner=Integer.parseInt(args[1]),requestBoot=Integer.parseInt(args[9]);request=args[5];String hash=args[3];
@@ -57,7 +58,9 @@ public final class GeneralAppRecoveryMain {
             GeneralAppContract.Lease lease=new GeneralAppContract.Lease(original,owner);
             int boot=bootReader.read(deadline);need(boot==requestBoot,"GENERAL_RECOVERY_BOOT_CHANGED");
             GeneralAppCompletedRecovery.Origin completed=null;GeneralAppNeverEffectiveOrigin never=null;
-            if(completedRequest)completed=completedOrigin(root,lease,request,args[11],owner,boot,deadline);
+            GeneralAppRetiredOwnerRecovery.Origin retired=null;
+            if(retiredRequest)retired=retiredOwnerOrigin(root,lease,request,args[11],owner,boot,deadline);
+            else if(completedRequest)completed=completedOrigin(root,lease,request,args[11],owner,boot,deadline);
             else{
                 lease.requireExpired(boot,SystemClock.elapsedRealtime());
                 if(neverRequest)never=neverOrigin(root,lease,request,args[11],owner,boot,deadline);
@@ -75,6 +78,7 @@ public final class GeneralAppRecoveryMain {
             need(controller.toString().equals(RecoveryControllerIdentity.read(shell,owner,deadline).toString()),"GENERAL_RECOVERY_CONTROLLER_CHANGED");
             need(Arrays.equals(original,privateFile(path,owner,deadline)),"GENERAL_RECOVERY_ORIGINAL_CHANGED");
             if(completed!=null)need(completed.sha256.equals(completedOrigin(root,lease,request,args[11],owner,boot,deadline).sha256),"GENERAL_COMPLETED_ORIGIN_CHANGED");
+            if(retired!=null)need(retired.sha256.equals(retiredOwnerOrigin(root,lease,request,args[11],owner,boot,deadline).sha256),"GENERAL_RETIRED_OWNER_ORIGIN_CHANGED");
             if(never!=null)need(never.sha256.equals(neverOrigin(root,lease,request,args[11],owner,boot,deadline).sha256),"GENERAL_NEVER_EFFECTIVE_ORIGIN_CHANGED");
             need(bootReader.read(deadline)==boot&&SystemClock.elapsedRealtime()<deadline,"GENERAL_RECOVERY_FINAL_CLOCK");
             JSONObject proof;
@@ -91,7 +95,7 @@ public final class GeneralAppRecoveryMain {
                         .put("historical_cleanup_rewritten",false).put("automatic_resume",false).put("grants_action_authority",false);
                 GeneralAppNeverEffectiveRecovery.requireRecovery(proof,lease,never,request,boot,started,SystemClock.elapsedRealtime());
             }else{
-            proof=new JSONObject().put("schema",completed==null?GeneralAppContract.RECOVERY_SCHEMA:GeneralAppCompletedRecovery.RECOVERY_SCHEMA).put("request_id",request).put("task_id",lease.task)
+            proof=new JSONObject().put("schema",retired!=null?GeneralAppRetiredOwnerRecovery.RECOVERY_SCHEMA:completed==null?GeneralAppContract.RECOVERY_SCHEMA:GeneralAppCompletedRecovery.RECOVERY_SCHEMA).put("request_id",request).put("task_id",lease.task)
                     .put("generation",lease.generation).put("owner_uid",owner).put("journal_sha256",hash).put("target_sha256",lease.target.sha256)
                     .put("scope_sha256",lease.scope.sha256).put("current_boot_count",boot).put("request_started_elapsed_ms",started)
                     .put("finished_elapsed_ms",SystemClock.elapsedRealtime()).put("deadline_elapsed_ms",deadline)
@@ -99,7 +103,9 @@ public final class GeneralAppRecoveryMain {
                     .put("physical_presentation_deltas",GeneralAppPhysicalObservation.between(before.getJSONObject("physical_observation"),after.getJSONObject("physical_observation")))
                     .put("current_absence_verified",true).put("physical_device_identity_unchanged",true)
                     .put("historical_cleanup_rewritten",false).put("automatic_resume",false).put("grants_action_authority",false).put("cleanup_known",true);
-            if(completed==null)GeneralAppContract.requireRecovery(proof,lease,request,boot,started,SystemClock.elapsedRealtime());
+            if(retired!=null){proof.put("retired_owner_origin_sha256",retired.sha256);
+                GeneralAppRetiredOwnerRecovery.requireRecovery(proof,lease,retired,request,boot,started,SystemClock.elapsedRealtime());}
+            else if(completed==null)GeneralAppContract.requireRecovery(proof,lease,request,boot,started,SystemClock.elapsedRealtime());
             else{proof.put("completed_origin_sha256",completed.sha256);
                 GeneralAppCompletedRecovery.requireRecovery(proof,lease,completed,request,boot,started,SystemClock.elapsedRealtime());}
             }
@@ -174,6 +180,16 @@ public final class GeneralAppRecoveryMain {
         need(rows.containsKey(0)&&rows.containsKey(1)&&Arrays.equals(values,(int[])ids.invoke(service,true)),"GENERAL_RECOVERY_DISPLAY_CENSUS_CHANGED");
         return new JSONObject().put("complete",true).put("include_disabled",true).put("count",rows.size()).put("exact_name_absent",true)
                 .put("recorded_id_absent",true).put("snapshot_sha256",ProfileIdentity.sha(rows.toString()));
+    }
+    private static GeneralAppRetiredOwnerRecovery.Origin retiredOwnerOrigin(File root,GeneralAppContract.Lease lease,String request,
+            String expected,int owner,int boot,long deadline)throws Exception{
+        File parent=privateDirectory(new File(root,"general-app-v1"),owner);
+        File task=privateDirectory(new File(parent,lease.task),owner);
+        File attempt=privateDirectory(new File(task,"recovery-"+request),owner);
+        byte[] bytes=privateFile(new File(attempt,"retired-owner-origin.json"),owner,deadline,GeneralAppRetiredOwnerRecovery.MAX_ORIGIN);
+        need(expected.equals(GeneralAppContract.sha(bytes)),"GENERAL_RETIRED_OWNER_ORIGIN_CHANGED");
+        return GeneralAppRetiredOwnerRecovery.read(bytes,lease,boot,SystemClock.elapsedRealtime(),
+                (name,max)->privateFile(new File(task,name),owner,deadline,max));
     }
     private static GeneralAppNeverEffectiveOrigin neverOrigin(File root,GeneralAppContract.Lease lease,String request,
             String expected,int owner,int boot,long deadline)throws Exception{

@@ -31,7 +31,8 @@ public final class ContactsReadOnlyEvidence {
         ExplicitReadOnlyContract.keys(value,"schema","generation","display_id","target_sha256","user_id","user_serial","full_uid",
                 "cleanup_known","live_tasks_absent","recents_tasks_absent","foreign_tasks_present","identity_unknown","readonly_launch_plan",
                 "owned_tasks","public_foreign_recent_history","recents_absence_scope","launch_root","normal_cleanup_phase");
-        need("hepta.contacts-readonly-cleanup.v1".equals(value.getString("schema"))&&generation.equals(value.getString("generation"))
+        String schema=value.getString("schema");boolean inherited="hepta.contacts-readonly-cleanup.v2".equals(schema);
+        need((inherited||"hepta.contacts-readonly-cleanup.v1".equals(schema))&&generation.equals(value.getString("generation"))
                 &&display==integer(value,"display_id")&&plan.selected.sha256.equals(value.getString("target_sha256"))
                 &&integer(value,"user_id")==10&&number(value,"user_serial")==plan.selected.profile.serial
                 &&integer(value,"full_uid")==plan.selected.fullUid
@@ -46,8 +47,8 @@ public final class ContactsReadOnlyEvidence {
         int root=integer(launch,"root_task_id");need(root>0&&Boolean.TRUE.equals(launch.get("registration_attempted"))
                 &&Boolean.TRUE.equals(launch.get("registration_call_returned"))&&Boolean.FALSE.equals(launch.get("registration_server_readback"))
                 &&Boolean.FALSE.equals(launch.get("preexisting_task_reparented")),"CONTACTS_LAUNCH_ROOT_PROOF");
-        for(String key:new String[]{"windowing_modes","activity_types"}){JSONArray a=launch.getJSONArray(key);
-            need(a.length()==1&&(a.get(0) instanceof Integer||a.get(0) instanceof Long)&&((Number)a.get(0)).longValue()==1,"CONTACTS_LAUNCH_ROOT_DOMAIN");}
+        requireLaunchModes(launch.getJSONArray("windowing_modes"),inherited?new int[]{0,1}:new int[]{1});
+        requireLaunchModes(launch.getJSONArray("activity_types"),new int[]{1});
         JSONArray tasks=value.getJSONArray("owned_tasks");need(tasks.length()<=2&&(!launched||tasks.length()>0),"CONTACTS_CLEANUP_TASK_BOUND");
         Set<Integer> ids=new HashSet<Integer>(),uids=new HashSet<Integer>(),owned=new HashSet<Integer>();Set<String> tokens=new HashSet<String>();owned.add(root);
         for(int n=0;n<tasks.length();n++){
@@ -62,6 +63,11 @@ public final class ContactsReadOnlyEvidence {
         }
         phase(value.getJSONObject("normal_cleanup_phase"),ids,scope,number(value.getJSONObject("public_foreign_recent_history"),"current_elapsed_ms"),now);
         return java.util.Collections.unmodifiableSet(owned);
+    }
+    private static void requireLaunchModes(JSONArray actual,int[] expected)throws Exception{
+        need(actual.length()==expected.length,"CONTACTS_LAUNCH_ROOT_DOMAIN");
+        for(int i=0;i<expected.length;i++)need((actual.get(i) instanceof Integer||actual.get(i) instanceof Long)
+                &&((Number)actual.get(i)).longValue()==expected[i],"CONTACTS_LAUNCH_ROOT_DOMAIN");
     }
     private static void phase(JSONObject p,Set<Integer> ids,PublicOwnGroupPolicy.Scope scope,long observed,long now)throws Exception{
         ExplicitReadOnlyContract.keys(p,"schema","started_elapsed_ms","first_effect_deadline_elapsed_ms","fixed_total_deadline_elapsed_ms",

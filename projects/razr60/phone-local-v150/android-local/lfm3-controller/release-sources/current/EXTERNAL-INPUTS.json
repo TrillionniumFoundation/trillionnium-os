@@ -45,17 +45,17 @@
   ],
   "complete_owner_build_bound": true,
   "expected_application_dex": {
-    "bytes": 7706644,
-    "sha256": "df5f3a68e9efa924fa42da158d112d7e108e6489435255e581b3e9a15841815e"
+    "bytes": 7751164,
+    "sha256": "4d1a5e74dd9d5a5314bee5cca5e11079f4af0aae9e9876b15e7c6a3cde3ddab3"
   },
   "expected_public_identity": {
-    "bytes": 111593,
-    "sha256": "17d0b468fdb3122ebee0319997c7ea70bd150a08c5c3886d53413e2d6c6b578c"
+    "bytes": 113002,
+    "sha256": "0a3e943e68aa28ea44c20b8f8604cc1b351b626fa84b385cd4c4399e3124753f"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "972dd11a86be647db714ef8c8b66601a04eb7655e215d1b63ad48e87b75047c8"
+      "sha256": "0c7048f20fe77b98eab91937f0881ea19f58a10dd077525469fa6af87e7b07c3"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -214,6 +214,14 @@
     "lib/arm64-v8a/libhepta_local_vlm_runner.so": {
       "bytes": 263520,
       "sha256": "752988467859a1a000a43b66e90bcc9316e905ae476d628fb288517c1a41a434"
+    },
+    "lib/arm64-v8a/libhepta_mini47_lease_probe.so": {
+      "bytes": 33480,
+      "sha256": "147653ad86bc17314d093e9d78a860893867d231f79b77ddc95b500909eb7c34"
+    },
+    "lib/arm64-v8a/libhepta_mini47_retire.so": {
+      "bytes": 64656,
+      "sha256": "5d3071d10245e63121242ef8f1c94b5174a848561fcbfe3d18442d53e0233a2b"
     },
     "lib/arm64-v8a/libhepta_minicpm5_moe15b_runner.so": {
       "bytes": 1543824,
@@ -437,7 +445,9 @@
     }
   },
   "schema": "hepta.public-successor.external-inputs.v1",
-  "source_parent_version": 570,
+  "source_parent_revision": 2,
+  "source_parent_version": 581,
+  "source_revision": 3,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
       "bytes": 1058992,
@@ -466,6 +476,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 579,
-  "version_name": "0.579.0-local-bg-litert"
+  "version_code": 581,
+  "version_name": "0.581.0-local-bg-litert"
 }

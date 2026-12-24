@@ -142,7 +142,9 @@ final class GeneralAppNoteFields {
     static Fields parse(String owner){
         if(owner==null)return new Fields(null,null,"",false);
         NotesOwnerIntent.Result completeSave=NotesOwnerIntent.parseGeneralSaveTitleBody(owner);
-        if(completeSave!=null){
+        if(completeSave!=null&&(completeSave.supported
+                ||!NotesOwnerIntent.requiresGeneralNotallyTarget(owner)
+                ||!"no_complete_explicit_save_title_body_reopen_request".equals(completeSave.reason))){
             if(!completeSave.supported)return new Fields(null,null,owner,true);
             return new Fields(completeSave.title,completeSave.body,
                     completeSave.maskedOwnerForAuthority(owner),false,true);

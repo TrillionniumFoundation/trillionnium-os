@@ -1,0 +1,74 @@
+{
+  "app_public_build_uses_locked_native_binaries": true,
+  "maintenance_execution_admitted": false,
+  "native_binary_execution": false,
+  "native_members": 73,
+  "native_source_files": {
+    "native/runtime-candidates/mini47_retirement/source/M47_IO.h": {
+      "bytes": 16044,
+      "sha256": "e248543ea48c69d96b529f45eede707a79bdf3ab7cc2fcef2d3296d93b7f41ec"
+    },
+    "native/runtime-candidates/mini47_retirement/source/MINI47_PINS.h": {
+      "bytes": 5840,
+      "sha256": "716bd3245ca600cc262179904e1c1fd8a72ef774860a428a6699551ee6699309"
+    },
+    "native/runtime-candidates/mini47_retirement/source/RETIRE_MEMBER.review.c": {
+      "bytes": 11106,
+      "sha256": "e58078c10cd179859e59d170f0b52c6cbdb07100be81b7f4b69f3cf241854b42"
+    },
+    "native/runtime-candidates/mini47_retirement/source/SHA_SAME_FD.review.c": {
+      "bytes": 4107,
+      "sha256": "6a3044c207071475cd5a803409511e31832956b9d0000fa145019684e09a99fa"
+    },
+    "native/runtime-candidates/mini47_retirement/source/mini47_lease_probe.c": {
+      "bytes": 16046,
+      "sha256": "0088424bd4a5949bee74651ae4df5973dbeb3245cfae6c0bcf79e3e31ae820e5"
+    },
+    "native/runtime-candidates/mini47_retirement/source/mini47_retire.c": {
+      "bytes": 29163,
+      "sha256": "2267854f45bdb2703312ebcc96d0981a1900f324af4983b664cc849b73470c61"
+    },
+    "native/runtime-candidates/mini47_retirement/source/sha256-dispatch.h": {
+      "bytes": 7208,
+      "sha256": "b614c97accb36faeda582918cbbbd7acd378285197e2def1557e4e3839379b1a"
+    }
+  },
+  "original579_native_members_preserved": 71,
+  "original_native_closure": {
+    "bytes": 27078,
+    "sha256": "0aed5cf9cb3207ab5036d5fb9a080f0ad52cba0b2fca69fcc4a748febede5e11"
+  },
+  "passive_additions": {
+    "lib/arm64-v8a/libhepta_mini47_lease_probe.so": {
+      "bytes": 33480,
+      "sha256": "147653ad86bc17314d093e9d78a860893867d231f79b77ddc95b500909eb7c34"
+    },
+    "lib/arm64-v8a/libhepta_mini47_retire.so": {
+      "bytes": 64656,
+      "sha256": "5d3071d10245e63121242ef8f1c94b5174a848561fcbfe3d18442d53e0233a2b"
+    }
+  },
+  "producer": {
+    "all_original_function_asts_identical": true,
+    "all_original_function_bodies_byte_identical": true,
+    "function_count": 10,
+    "native_cross_build_executed_for_this_public_capsule": false,
+    "original": {
+      "bytes": 15288,
+      "sha256": "0ef9bca29d02184005813c287f5dbacee54e3336e39b92f24d49b70ec4245abe"
+    },
+    "path": "native/runtime-candidates/mini47_retirement/producer/BUILD_ANDROID_r4.py",
+    "private_host_paths_replaced_by_explicit_configuration": true,
+    "private_job_identifier_replaced_by_provenance_label": true,
+    "public": {
+      "bytes": 15268,
+      "sha256": "632b6f657fa54a3370795ecfaedb2ebe2363a0baab4027a5378de4fe79afeba9"
+    },
+    "recovery_receipt_is_an_explicit_external_pin": true,
+    "source_tool_and_seven_link_member_content_pins_unchanged": true
+  },
+  "retirement_eligible": false,
+  "schema": "hepta.public581.native-provenance.v1",
+  "sdk_distributed": false,
+  "weights_distributed": false
+}

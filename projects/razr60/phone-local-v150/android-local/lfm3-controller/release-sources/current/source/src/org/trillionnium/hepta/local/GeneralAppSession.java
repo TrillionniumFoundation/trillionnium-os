@@ -361,8 +361,26 @@ final class GeneralAppSession {
             pendingCatalogueRun=completedRun;
         active=null;message=operation.present(terminal);
         if(completedRun!=null)lastTaskResult=message;
-        changed();if(completedRun!=null)completedBrokerReady(completedRun);}
+        changed();if(completedRun!=null){retiredOwnerReady(completedRun);completedBrokerReady(completedRun);}}
+    private void retiredOwnerReady(Run run){
+        if(run==null||completedRun!=run||active!=null||!run.ownerCleanupRequested)return;
+        try{run.requireRetiredRecovery(true);run.resource.requireRetiredOwner(pending(app));}
+        catch(Exception notReady){return;}
+        if(!run.retiredOwnerHandoff.compareAndSet(false,true))return;
+        try{new Handler(Looper.getMainLooper()).post(()->{
+            try{run.requireRetiredRecovery(true);recover(null,null,run);}
+            catch(Exception unavailable){if(completedRun==run&&active==null){
+                message=run.present(run.finishedPresentation+"\n原任务清理未开始，原记录保留。");changed();}}
+        });}catch(Throwable unavailable){/* One handoff only; the ordinary cleanup button remains separate. */}
+    }
+    boolean canRecoverRetiredOwner(GeneralAppContract.Lease lease){
+        Run run=completedRun;
+        if(run==null||active!=null||pendingCatalogueRun!=null)return false;
+        try{run.requireRetiredRecovery(false);run.resource.requireRetiredOwner(lease);return true;}
+        catch(Exception unavailable){return false;}
+    }
     private void completedBrokerReady(Run run){
+        retiredOwnerReady(run);if(run!=null&&run.retiredOwnerHandoff.get())return;
         if(run==null||completedRun!=run||active!=null||!run.completedDrainReady||!run.completedHandoff.compareAndSet(false,true))return;
         try{new Handler(Looper.getMainLooper()).post(()->{
             try{run.requireCompletedRecovery();recover(run);}
@@ -374,8 +392,10 @@ final class GeneralAppSession {
         catch(RuntimeException|Error failure){operation.stop();operation.beforeWorkerFailure();finish(operation,"所选应用任务工作线程未能开始。");throw failure;}
     }
     void stop(){Operation operation=active;
-        if(operation!=null){operation.stop();state(operation,"正在停止所选应用任务并核验后台退出……");}
-        else{Run retained=pendingCatalogueRun;if(retained!=null)retained.settleCatalogueFromOwnerStop();}
+        if(operation!=null){if(operation instanceof Run)((Run)operation).ownerCleanupRequested=true;
+            operation.stop();state(operation,"正在停止所选应用任务并核验后台退出……");}
+        else{Run retained=pendingCatalogueRun;if(retained!=null)retained.settleCatalogueFromOwnerStop();
+            else{Run ended=completedRun;if(ended!=null){ended.ownerCleanupRequested=true;retiredOwnerReady(ended);}}}
     }
     /** Stop and action claim share one CAS state. No Android or model call is
      * made while changing it; once stopped it can never admit another claim. */
@@ -441,7 +461,7 @@ final class GeneralAppSession {
             // Operation and never execute or wait for that call on the UI looper.
             if(queue)try{
                 Thread worker=new Thread(()->{try{cancelOwned();}catch(RuntimeException|Error failure){cancelWorkerFailed=true;}
-                    finally{cancelWorkerFinished=true;session.changed();}},"hepta-general-app-cancel");
+                    finally{cancelWorkerFinished=true;session.changed();if(this instanceof Run)session.retiredOwnerReady((Run)this);}},"hepta-general-app-cancel");
                 worker.setDaemon(true);worker.start();
             }catch(RuntimeException|Error unavailable){cancelWorkerFailed=true;cancelWorkerFinished=true;}
         }
@@ -677,11 +697,28 @@ final class GeneralAppSession {
         GeneralAppSearchOrigin searchOrigin;
         final Set<String> consumedAttempts=new HashSet<>();
         volatile GeneralAppResource resource;volatile Round round;
-        private final AtomicBoolean completedHandoff=new AtomicBoolean();
+        private final AtomicBoolean completedHandoff=new AtomicBoolean(),retiredOwnerHandoff=new AtomicBoolean();
+        private volatile boolean ownerCleanupRequested;
         private volatile boolean completedDrainReady,completionRetired;
         private volatile String finishedPresentation;
         @Override public void completedBrokerReady(GeneralAppResource observed){
             if(observed!=resource||observed.owner!=this)return;completedDrainReady=true;session.completedBrokerReady(this);
+        }
+        private void requireRetiredRecovery(boolean requireRequest){
+            if(session.completedRun!=this||finishedPresentation==null||!completionRetired||requireRequest&&!ownerCleanupRequested
+                    ||resource==null||resource.owner!=this||!dispatchGate.retiredAndDrained()||!cancelWorkerDrained()||cancelWorkerFailed
+                    ||visualCapture!=null&&!visualCapture.drained()||permissionPreparation!=null&&!permissionPreparation.drained()
+                    ||inModelCall||round!=null||visualOcr!=null||service!=HeptaAccessibilityService.connected()
+                    ||session.app.modelEngine().runtimeGeneration()!=runtime)
+                throw new IllegalStateException("GENERAL_RETIRED_OWNER_RUN_NOT_RETIRED");
+        }
+        org.trillionnium.hepta.background.GeneralAppRetiredOwnerRecovery.Origin retiredOwnerOrigin(GeneralAppContract.Lease lease)throws Exception{
+            requireRetiredRecovery(true);
+            org.trillionnium.hepta.background.GeneralAppRetiredOwnerRecovery.Origin origin=
+                    resource.retiredOwnerOrigin(lease,runtime.id,runtime.configuration().profile.id,ownerCleanupRequested,true,
+                            cancelWorkerDrained(),visualCapture==null||visualCapture.drained(),
+                            permissionPreparation==null||permissionPreparation.drained());
+            requireRetiredRecovery(true);return origin;
         }
         private void requireCompletedRecovery(){
             if(session.completedRun!=this||finishedPresentation==null||!completionRetired||!completedDrainReady
@@ -2156,17 +2193,27 @@ final class GeneralAppSession {
         synchronized void retire(){retired=true;}
     }
     static final class RecoveryPermit {
-        final GeneralAppContract.Lease lease;final Run completed;private Operation admitted;
-        private RecoveryPermit(GeneralAppContract.Lease lease){this(lease,null);}
-        private RecoveryPermit(GeneralAppContract.Lease lease,Run completed){this.lease=lease;this.completed=completed;}
+        final GeneralAppContract.Lease lease;final Run completed,retiredOwner;private Operation admitted;
+        private RecoveryPermit(GeneralAppContract.Lease lease){this(lease,null,null);}
+        private RecoveryPermit(GeneralAppContract.Lease lease,Run completed){this(lease,completed,null);}
+        private RecoveryPermit(GeneralAppContract.Lease lease,Run completed,Run retiredOwner){
+            if(completed!=null&&retiredOwner!=null)throw new IllegalStateException("GENERAL_RECOVERY_ORIGIN_DOMAIN");
+            this.lease=lease;this.completed=completed;this.retiredOwner=retiredOwner;
+        }
         void requireCurrent(Context context)throws Exception{
             if(!lease.journalSha256.equals(pending(context).journalSha256))throw new IllegalStateException("所选应用任务原记录已变化");
             if(completed!=null){completed.requireCompletedRecovery();completed.resource.requireCompletedOwner(lease);
                 if(!lease.task.equals(completed.task)||completed.session.active!=admitted)
                     throw new IllegalStateException("GENERAL_COMPLETED_RECOVERY_OWNER_CHANGED");}
+            if(retiredOwner!=null){retiredOwner.requireRetiredRecovery(true);retiredOwner.resource.requireRetiredOwner(lease);
+                if(!lease.task.equals(retiredOwner.task)||retiredOwner.session.active!=admitted)
+                    throw new IllegalStateException("GENERAL_RETIRED_OWNER_RECOVERY_OWNER_CHANGED");}
         }
-        private void admitted(Operation operation){if(completed!=null){if(admitted!=null||completed.session.active!=operation)
-            throw new IllegalStateException("GENERAL_COMPLETED_RECOVERY_ADMISSION");admitted=operation;}}
+        private void admitted(Operation operation){
+            Run origin=retiredOwner==null?completed:retiredOwner;
+            if(origin!=null){if(admitted!=null||origin.session.active!=operation)
+                throw new IllegalStateException("GENERAL_COMPLETED_RECOVERY_ADMISSION");admitted=operation;}
+        }
     }
     void recover(){recover(null,null);}
     void recoverExpected(GeneralAppRecoverySubject expected){
@@ -2175,14 +2222,23 @@ final class GeneralAppSession {
         recover(null,expected);
     }
     private void recover(Run completed){recover(completed,null);}
-    private void recover(Run completed,GeneralAppRecoverySubject expected){
+    private void recover(Run completed,GeneralAppRecoverySubject expected){recover(completed,expected,null);}
+    private void recover(Run completed,GeneralAppRecoverySubject expected,Run requestedRetiredOwner){
         app.requireGeneralAppIdle(true);
         try{
             GeneralAppContract.Lease original=pending(app);
             if(expected!=null)expected.requireLease(original,android.os.Process.myUid());
-            RecoveryPermit permit=new RecoveryPermit(original,completed);permit.requireCurrent(app);
+            final Run retiredOwner;
+            if(requestedRetiredOwner!=null){
+                if(completed!=null||expected!=null||completedRun!=requestedRetiredOwner)
+                    throw new IllegalStateException("GENERAL_RETIRED_OWNER_RECOVERY_DOMAIN");
+                retiredOwner=requestedRetiredOwner;
+            }else if(completed==null&&expected==null&&canRecoverRetiredOwner(original)){
+                retiredOwner=completedRun;retiredOwner.ownerCleanupRequested=true;
+            }else retiredOwner=null;
+            RecoveryPermit permit=new RecoveryPermit(original,completed,retiredOwner);permit.requireCurrent(app);
             int boot=Settings.Global.getInt(app.getContentResolver(),Settings.Global.BOOT_COUNT);
-            if(completed==null)permit.lease.requireExpired(boot,SystemClock.elapsedRealtime());
+            if(completed==null&&retiredOwner==null)permit.lease.requireExpired(boot,SystemClock.elapsedRealtime());
             else if(boot!=permit.lease.boot)throw new IllegalStateException("GENERAL_COMPLETED_RECOVERY_BOOT_CHANGED");
             LocalModelEngine.ExternalRunLease lease=app.modelEngine().reserveGeneralAppRecovery(permit);
             Operation operation=new Operation(this){

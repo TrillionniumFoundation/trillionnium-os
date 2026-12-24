@@ -2,7 +2,7 @@ package org.trillionnium.hepta.background;
 
 /** Monotonic lifecycle gate shared by normal cleanup, watchdog, main and shutdown hook. */
 final class ProfileDisplayCustody {
-    private boolean attempted,tasksClear,displayAbsent,unknown,retainedObservedAbsent,generalObservedAbsent,partialPrepareObservedAbsent,unlaunchedDisplayObservedAbsent;
+    private boolean attempted,tasksClear,displayAbsent,unknown,retainedObservedAbsent,generalObservedAbsent,partialPrepareObservedAbsent,unlaunchedDisplayObservedAbsent,contactsObservedAbsent;
     synchronized void beforeCreate(){attempted=true;}
     synchronized void tasksVerified(){if(!unknown)tasksClear=true;}
     synchronized boolean mayRelease(){return tasksClear&&!unknown;}
@@ -29,8 +29,8 @@ final class ProfileDisplayCustody {
             throw new IllegalStateException("RETAINED_EMPTY_FINAL_PROOF_MISSING");
         retainedObservedAbsent=true;
     }
-    synchronized boolean retain(){return attempted&&!displayAbsent&&!retainedObservedAbsent&&!generalObservedAbsent&&!partialPrepareObservedAbsent&&!unlaunchedDisplayObservedAbsent;}
-    synchronized boolean unknownRetained(){return attempted&&unknown&&!displayAbsent&&!retainedObservedAbsent&&!generalObservedAbsent&&!partialPrepareObservedAbsent&&!unlaunchedDisplayObservedAbsent;}
+    synchronized boolean retain(){return attempted&&!displayAbsent&&!retainedObservedAbsent&&!generalObservedAbsent&&!partialPrepareObservedAbsent&&!unlaunchedDisplayObservedAbsent&&!contactsObservedAbsent;}
+    synchronized boolean unknownRetained(){return attempted&&unknown&&!displayAbsent&&!retainedObservedAbsent&&!generalObservedAbsent&&!partialPrepareObservedAbsent&&!unlaunchedDisplayObservedAbsent&&!contactsObservedAbsent;}
     synchronized void retainedGeneralObservedAbsent(GeneralAppRetainedAbsence original,GeneralAppRetainedAbsence.Proof proof){
         if(!unknownRetained()||original==null||!original.owns(this,proof))
             throw new IllegalStateException("GENERAL_ABSENCE_ORIGINAL_CUSTODY_PROOF_MISSING");
@@ -50,6 +50,12 @@ final class ProfileDisplayCustody {
             throw new IllegalStateException("UNLAUNCHED_CLEANUP_ORIGINAL_CUSTODY_PROOF_MISSING");
         // End live custody only; failed business/history remain UNKNOWN.
         unlaunchedDisplayObservedAbsent=true;
+    }
+    synchronized void retainedContactsObservedAbsent(ContactsReadOnlyGroup original,ContactsReadOnlyGroup.RetainedCleanupProof proof){
+        if(!unknownRetained()||original==null||!original.ownsRetainedCleanupProof(proof))
+            throw new IllegalStateException("CONTACTS_RETAINED_ORIGINAL_CUSTODY_PROOF_MISSING");
+        // End only live custody. Historical normal failure/unknown stays unchanged.
+        contactsObservedAbsent=true;
     }
     synchronized boolean known(){return (tasksClear&&displayAbsent&&!unknown)||retainedObservedAbsent;}
 }

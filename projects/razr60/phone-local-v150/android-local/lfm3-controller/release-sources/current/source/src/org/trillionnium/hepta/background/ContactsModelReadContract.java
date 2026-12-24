@@ -84,7 +84,16 @@ public final class ContactsModelReadContract {
         if(started){need(v.opt("generation") instanceof String&&text(v,"generation").matches("[0-9a-f]{32}"),"CONTACTS_MODEL_CLEANUP_GENERATION");
             if(known)need(exited&&(v.opt("exit_code") instanceof Integer||v.opt("exit_code") instanceof Long),"CONTACTS_MODEL_CLEANUP_STARTED");
             if(valid)need(v.opt("receipt_sha256") instanceof String&&ProfileIdentity.hash(text(v,"receipt_sha256")),"CONTACTS_MODEL_CLEANUP_RECEIPT");
-        }else if(known)need(!exited&&valid&&v.isNull("exit_code")&&v.isNull("receipt_sha256"),"CONTACTS_MODEL_CLEANUP_EMPTY");
+        }else if(known){
+            // An unreserved empty sentinel has no generation or receipt.
+            // A reserved task may finish before its first process is created:
+            // finishWarmOwned persists that exact task's not_started receipt.
+            boolean empty=v.isNull("generation")&&v.isNull("receipt_sha256");
+            boolean reserved=v.opt("generation") instanceof String
+                    &&text(v,"generation").matches("[0-9a-f]{32}")
+                    &&v.opt("receipt_sha256") instanceof String&&ProfileIdentity.hash(text(v,"receipt_sha256"));
+            need(!exited&&valid&&v.isNull("exit_code")&&(empty||reserved),"CONTACTS_MODEL_CLEANUP_EMPTY");
+        }
     }
     public static JSONObject requireRecovery(JSONObject proof,Lease lease,String request,int boot,long started,long now)throws Exception{
         need(proof!=null&&lease!=null&&ProfileIdentity.uuid(request)&&started>=0&&now>=started,"EXPLICIT_RECOVERY_PROOF_ARGUMENTS");

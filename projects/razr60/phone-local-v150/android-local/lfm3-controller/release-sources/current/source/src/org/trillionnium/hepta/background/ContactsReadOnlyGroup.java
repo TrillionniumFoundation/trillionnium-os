@@ -40,6 +40,122 @@ final class ContactsReadOnlyGroup {
     private BooleanSupplier normalAllowed;
     private Read activeRead;
     private String lastRecentSha,firstRecentSha;
+    private ContactsReadOnlyGroup retainedOriginal;
+    private ProfileOwnedTask.RetiredDisplay retainedDisplay;
+    private RetainedPermit retainedPermit;
+    private boolean retainedAttempted,retainedDisplayReleased;
+    private RetainedCleanupProof retainedProof;
+
+    /** Private, same-thread interval capability. A request/JSON/task ID cannot
+     * recreate the original group's Binder tokens, cookies or history owner. */
+    static final class RetainedPermit {
+        private final ContactsReadOnlyGroup owner;
+        final BrokerProtocol.RetainedCleanupRequest request;
+        private final Thread thread=Thread.currentThread();
+        private RetainedPermit(ContactsReadOnlyGroup owner,BrokerProtocol.RetainedCleanupRequest request){
+            this.owner=owner;this.request=request;
+        }
+        void require(PublicProfileRecentHistory.Baseline original,ProfileInstallation selected)throws Exception{
+            need(Thread.currentThread()==thread&&Thread.holdsLock(owner)&&owner.retainedPermit==this
+                    &&owner.retainedAttempted&&owner.retainedProof==null&&owner.history==original
+                    &&owner.plan.selected.same(selected)&&owner.platform.now()>=request.started
+                    &&owner.platform.now()<request.deadline,"CONTACTS_RETAINED_HISTORY_CAPABILITY");
+        }
+    }
+    static final class RetainedCleanupProof {
+        private final ContactsReadOnlyGroup owner;
+        private final BrokerProtocol.RetainedCleanupRequest request;
+        private final Map<String,Object> facts;
+        private RetainedCleanupProof(ContactsReadOnlyGroup owner,BrokerProtocol.RetainedCleanupRequest request,Map<String,Object> facts){
+            this.owner=owner;this.request=request;this.facts=Collections.unmodifiableMap(new LinkedHashMap<String,Object>(facts));
+        }
+        void requireRequest(BrokerProtocol.RetainedCleanupRequest exact)throws Exception{
+            need(exact==request&&owner.retainedProof==this,"CONTACTS_RETAINED_PROOF_REQUEST");
+        }
+        Map<String,Object> evidence(){return facts;}
+    }
+    synchronized boolean ownsRetainedCleanupProof(RetainedCleanupProof proof){
+        return proof!=null&&proof==retainedProof&&proof.owner==this&&retainedAttempted;
+    }
+    /** A new cleanup-only view of the same live capabilities. It never changes
+     * the original unknown result, effect flags, history or failure diagnostics. */
+    private ContactsReadOnlyGroup(ContactsReadOnlyGroup original,RetainedPermit permit,
+            ProfileOwnedTask.RetiredDisplay handle,boolean released)throws Exception{
+        platform=original.platform;plan=original.plan;generation=original.generation;requestId=original.requestId;display=original.display;
+        rootCookie=original.rootCookie;launchCookie=original.launchCookie;root=original.root;
+        personal=original.personal;beforeIds.addAll(original.beforeIds);
+        history=original.history.contactsRetainedCopy(permit);retainedOriginal=original;retainedDisplay=handle;
+        retainedDisplayReleased=released;rootAttempted=original.rootAttempted;registrationAttempted=original.registrationAttempted;
+        registrationReturned=original.registrationReturned;prepared=original.prepared;dispatched=original.dispatched;accepted=original.accepted;
+        // If a root deletion was entered earlier, absence must now be proved.
+        // A present root cannot be removed a second time, even after lost ACK.
+        rootRemoved=original.rootRemoveAttempted;
+        for(Member old:original.retained.values()){Member current=new Member(old.identity,old.first);
+            current.recentToken=old.recentToken;retained.put(old.first.id,current);}
+        closeStarted=permit.request.started;firstDeadline=totalDeadline=permit.request.deadline;
+        normalAllowed=()->original.retainedPermit==permit&&original.retainedProof==null
+                &&Thread.currentThread()==permit.thread&&platform.now()>=closeStarted&&platform.now()<totalDeadline;
+    }
+    synchronized RetainedCleanupProof cleanupRetained(BrokerProtocol.RetainedCleanupRequest request,
+            ProfileOwnedTask.RetiredDisplay handle,boolean displayAlreadyAttempted)throws Exception{
+        need(request!=null&&handle!=null&&!retainedAttempted&&retainedOriginal==null&&unknown
+                &&activeRead==null&&root!=null&&rootAttempted
+                &&generation.equals(request.generation)&&plan.selected.sha256.equals(request.targetSha256)
+                &&platform.now()>=request.started&&platform.now()<request.deadline
+                &&request.deadline-request.started<=BrokerProtocol.RetainedCleanupRequest.LIMIT_MS,
+                "CONTACTS_RETAINED_ORIGINAL_NOT_ELIGIBLE");
+        retainedAttempted=true;retainedPermit=new RetainedPermit(this,request);
+        final Map<String,Object> oldEvidence=new LinkedHashMap<String,Object>(cleanupEvidence());
+        final ContactsReadOnlyGroup view=new ContactsReadOnlyGroup(this,retainedPermit,handle,displayAlreadyAttempted);
+        synchronized(view){
+            // Two complete current reads precede any new effect. A previous
+            // effect entry on a still-present member is never replayed.
+            for(int wave=0;wave<2;wave++){
+                try(Read read=view.read(true)){
+                    for(Member old:retained.values())if(old.removeAttempted)
+                        need(!read.children.containsKey(old.first.id)&&!read.global.allIds.contains(old.first.id)
+                                &&!read.tokens.containsKey(old.first.id),"CONTACTS_RETAINED_PRIOR_EFFECT_STILL_PRESENT");
+                    if(displayAlreadyAttempted)need(read.currentRoot==null&&read.children.isEmpty()&&read.tokens.isEmpty(),
+                            "CONTACTS_RETAINED_RELEASE_UNKNOWN");
+                }
+                if(wave==0)platform.pause();
+            }
+            if(view.rootRemoved){
+                try(Read read=view.read(false)){need(read.currentRoot==null&&read.tokens.isEmpty()&&view.history.ownedAbsent(),
+                        "CONTACTS_RETAINED_PRIOR_ROOT_NOT_ABSENT");}
+                view.cleanupKnown=true;
+            }else{
+                need(!displayAlreadyAttempted,"CONTACTS_RETAINED_RELEASE_UNKNOWN");
+                view.retire(request.deadline);
+            }
+            need(view.cleanupKnown(),"CONTACTS_RETAINED_TASKS_NOT_ABSENT");
+            if(!displayAlreadyAttempted){
+                view.prepareDisplayRelease();view.claimDisplay();
+                handle.releaseOriginalHandle(view.sampleStarted,request.deadline);
+                view.retainedDisplayReleased=true;handle.awaitAbsent();view.returnedDisplay();
+            }
+            for(int wave=0;wave<2;wave++){
+                platform.pause();
+                try(Read read=view.read(false)){need(read.currentRoot==null&&read.children.isEmpty()
+                        &&read.tokens.isEmpty()&&view.history.ownedAbsent(),"CONTACTS_RETAINED_FINAL_ABSENCE");}
+            }
+            retainedPermit.require(history,plan.selected);
+            need(oldEvidence.equals(cleanupEvidence()),"CONTACTS_RETAINED_ORIGINAL_CHANGED");
+            Map<String,Object> facts=new LinkedHashMap<String,Object>();
+            facts.put("schema","hepta.contacts-retained-cleanup-interval.v1");facts.put("request",request.evidence());
+            facts.put("generation",generation);facts.put("display_id",display);facts.put("root_task_id",root.id);
+            facts.put("readonly_launch_plan",plan.evidence());facts.put("started_elapsed_ms",request.started);
+            facts.put("finished_elapsed_ms",platform.now());facts.put("deadline_elapsed_ms",request.deadline);
+            facts.put("maximum_census_to_effect_age_ms",1500);facts.put("current_live_tasks_absent",true);
+            facts.put("current_recents_tasks_absent",true);facts.put("current_display_absent",true);
+            facts.put("original_failure_unchanged",true);facts.put("old_failure_rewritten",false);
+            facts.put("request_replayed",false);facts.put("business_admission_restored",false);
+            facts.put("business_deadline_extended",false);facts.put("display_already_attempted",displayAlreadyAttempted);
+            facts.put("interval_effects",view.phase());facts.put("retained_interval_history",view.history.evidence());
+            facts.put("original_history",history.evidence());
+            retainedProof=new RetainedCleanupProof(this,request,facts);return retainedProof;
+        }
+    }
 
     private static final class Member {
         final ProfileInstallation identity;
@@ -160,7 +276,10 @@ final class ContactsReadOnlyGroup {
     }
     private Read read(boolean claim)throws Exception{
         need(activeRead==null&&!unknown&&root!=null,"CONTACTS_READ_STATE");
-        long began=platform.now();sampleStarted=began;platform.requirePlan(plan,!retiring);
+        long began=platform.now();sampleStarted=began;
+        if(retainedDisplay!=null){retainedDisplay.beginFreshSample(began,Math.min(deadline(),began+1500));
+            retainedDisplay.requireState(!retainedDisplayReleased);}
+        platform.requirePlan(plan,!retiring&&retainedOriginal==null);
         ProfileTaskPolicy.Snapshot live=platform.currentHistorySnapshot();
         List<BackgroundOwnedSingleTask.Task> roots=checked(platform.roots());
         if(rootRemoved){need(roots.isEmpty()&&!live.allIds.contains(root.id),"CONTACTS_ROOT_NOT_ABSENT");}
@@ -188,7 +307,7 @@ final class ContactsReadOnlyGroup {
         Read read=new Read(this,currentRoot,children,live,began,Math.min(deadline(),began+1500));activeRead=read;
         try{
             String raw=platform.publicRecentsDump();read.raw=raw;
-            history.observeContacts(read);platform.requirePlan(plan,!retiring);clock(began);
+            history.observeContacts(read);platform.requirePlan(plan,!retiring&&retainedOriginal==null);clock(began);
             if(claim)for(BackgroundOwnedSingleTask.Task item:children.values()){
                 Member old=retained.get(item.id);if(old==null){old=new Member(plan.member(item.uid,item.intentComponent),item);retained.put(item.id,old);}
                 String token=read.tokens.get(item.id);need(token!=null,"CONTACTS_RECENT_IDENTITY_MISSING");
@@ -295,9 +414,13 @@ final class ContactsReadOnlyGroup {
                     BackgroundOwnedSingleTask.Task current=read.children.get(member.first.id);
                     if(current==null){need(!read.global.allIds.contains(member.first.id)&&!read.tokens.containsKey(member.first.id),"CONTACTS_NATURAL_EXIT_NOT_ABSENT");continue;}
                     need(!member.removeAttempted&&platform.now()<firstDeadline&&normalAllowed.getAsBoolean(),"CONTACTS_MEMBER_REMOVE_ONCE_OR_LATE");
+                    if(retainedOriginal!=null){Member old=retainedOriginal.retained.get(member.first.id);
+                        need(old==null||!old.removeAttempted,"CONTACTS_RETAINED_MEMBER_EFFECT_ALREADY_ENTERED");}
                     Object token=member.first.token;
                     platform.removeLeaf(token,()->{
                         read.fresh();need(normalAllowed.getAsBoolean()&&!member.removeAttempted&&platform.now()<firstDeadline,"CONTACTS_MEMBER_REMOVE_RETIRED");
+                        if(retainedOriginal!=null){Member old=retainedOriginal.retained.get(member.first.id);
+                            need(old==null||!old.removeAttempted,"CONTACTS_RETAINED_MEMBER_EFFECT_ALREADY_ENTERED");}
                         requireFinalTasks(read);member.removeAttempted=true;member.entered=platform.now();
                     });
                     need(member.removeAttempted&&platform.now()<firstDeadline,"CONTACTS_MEMBER_REMOVE_RETURN_LATE");
@@ -310,7 +433,9 @@ final class ContactsReadOnlyGroup {
                     empty=read.children.isEmpty()&&read.tokens.isEmpty();
                     if(empty){requireFinalTasks(read);need(!rootRemoveAttempted&&normalAllowed.getAsBoolean(),"CONTACTS_ROOT_REMOVE_ONCE");
                         boolean removed=platform.deleteRoot(root.token,()->{read.fresh();requireFinalTasks(read);
-                            need(normalAllowed.getAsBoolean()&&!rootRemoveAttempted,"CONTACTS_ROOT_REMOVE_RETIRED");rootRemoveAttempted=true;rootEntered=platform.now();});
+                            need(normalAllowed.getAsBoolean()&&!rootRemoveAttempted,"CONTACTS_ROOT_REMOVE_RETIRED");
+                            need(retainedOriginal==null||!retainedOriginal.rootRemoveAttempted,"CONTACTS_RETAINED_ROOT_EFFECT_ALREADY_ENTERED");
+                            rootRemoveAttempted=true;rootEntered=platform.now();});
                         need(removed&&rootRemoveAttempted,"CONTACTS_ROOT_REMOVE_RETURN");rootRemoved=true;rootReturned=platform.now();
                     }
                 }
@@ -322,7 +447,9 @@ final class ContactsReadOnlyGroup {
         }catch(Exception failure){unknown=true;cleanupKnown=false;throw failure;}
     }
     private void requireFinalTasks(Read read)throws Exception{
-        read.fresh();platform.requirePlan(plan,false);
+        read.fresh();
+        if(retainedDisplay!=null)retainedDisplay.requireState(true);
+        platform.requirePlan(plan,false);
         ProfileTaskPolicy.Snapshot global=platform.currentHistorySnapshot();
         for(ProfileTaskPolicy.Root r:global.roots)if(r.display==display)need(r.id==root.id,"CONTACTS_EFFECT_FOREIGN_ROOT");
         for(ProfileTaskPolicy.Leaf l:global.leaves.values())if(l.display==display)need(read.children.containsKey(l.id)
@@ -350,7 +477,7 @@ final class ContactsReadOnlyGroup {
     synchronized boolean cleanupKnown(){return cleanupKnown&&!unknown;}
     synchronized Map<String,Object> personalAudit(){return personalAudit;}
     synchronized Map<String,Object> cleanupEvidence(){
-        Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("schema","hepta.contacts-readonly-cleanup.v1");
+        Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("schema","hepta.contacts-readonly-cleanup.v2");
         out.put("generation",generation);out.put("display_id",display);out.put("target_sha256",plan.selected.sha256);
         out.put("user_id",10);out.put("user_serial",plan.selected.profile.serial);out.put("full_uid",plan.selected.fullUid);
         out.put("cleanup_known",cleanupKnown());out.put("live_tasks_absent",cleanupKnown());out.put("recents_tasks_absent",cleanupKnown());
@@ -365,7 +492,7 @@ final class ContactsReadOnlyGroup {
         out.put("recents_absence_scope","declared_contacts_readonly_members_only_with_foreign_history_preserved");
         Map<String,Object> launch=new LinkedHashMap<String,Object>();launch.put("root_task_id",root==null?null:root.id);
         launch.put("registration_attempted",registrationAttempted);launch.put("registration_call_returned",registrationReturned);
-        launch.put("registration_server_readback",false);launch.put("windowing_modes",Collections.singletonList(1));
+        launch.put("registration_server_readback",false);launch.put("windowing_modes",java.util.Arrays.asList(0,1));
         launch.put("activity_types",Collections.singletonList(1));launch.put("preexisting_task_reparented",false);
         out.put("launch_root",launch);out.put("normal_cleanup_phase",phase());return Collections.unmodifiableMap(out);
     }

@@ -571,7 +571,8 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         // Reorder the same views only: their labels, listeners, state and admission remain unchanged.
         int explicitEntryIndex=page.indexOfChild(chooseGeneralApp)+1;
         for(View control:new View[]{explicitAppTitle,explicitAppHelp,chooseExplicitApp,viewExplicitApp,
-                recoverExplicitApp,explicitAppState,viewXiaomiHome,runExplicitAgent,recoverExplicitAgent,explicitAgentState}){
+                recoverExplicitApp,explicitAppState,viewXiaomiHome,runExplicitAgent,recoverExplicitAgent,explicitAgentState,
+                runContactsModelRead,recoverContactsModelRead,contactsModelReadState}){
             page.removeView(control);page.addView(control,explicitEntryIndex++);
         }
         // Keep the existing pending readonly recovery above readiness and model settings.
@@ -1140,7 +1141,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             try{
                 org.trillionnium.hepta.background.GeneralAppContract.Lease original=GeneralAppSession.pending(this);
                 int boot=Settings.Global.getInt(getContentResolver(),Settings.Global.BOOT_COUNT);
-                wait=generalRecoveryWaitMillis(original,boot,android.os.SystemClock.elapsedRealtime());
+                wait=generalApp.canRecoverRetiredOwner(original)?0:generalRecoveryWaitMillis(original,boot,android.os.SystemClock.elapsedRealtime());
                 if(wait>0)blocked=generalRecoveryWaitMessage(wait);
             }catch(Exception unknown){blocked="无法核验上一次任务的原租约和启动时钟，暂不能清理。";}
         }
