@@ -2,7 +2,7 @@
 
 本目录是 **586 revision 1 的公开源码候选**：752 件源码文本，包含全部 550 件生产 Java；对应完整 owner 构建的 2,471 个应用类。完整 owner 源集为 1,892 件输入，APK 保留 73 个 native 成员。当前源码候选以已记录安装的 582 为生产父本，不能把中间版本或历史成功当作 586 真机结果。
 
-**586 的完整 HOST 资格聚合与原证书一次签名已通过，安装及真机业务验收仍为 pending。** 七个标准签名命令成功，原载荷不变且无 INTERNET 权限；本版独立公开重建已实际完成一次原八步，完整 JAR、2,471 类、DEX、资源及 94 项共用 runtime 逐字相等；结果见 [STATUS.json](STATUS.json)、[构建结果](PUBLIC-BUILD-RESULT.json)及[成员比较](PUBLIC-BUILD-COMPARISON.json)。公开 unsigned 与私有签名包分别记账，见 [签名事实](SIGNING586-FACTS.json)。这里不发布 APK、模型权重或运行时二进制。
+**586 的完整 HOST 资格聚合、原证书一次签名及手机保留数据升级均已通过；本版业务验收正在进行。** 实际升级从已安装的 585 到 586，当前模型与配置、两用户设置、无障碍、历史和完整归档均保留，主屏及外屏输入为零。[本次安装事实](INSTALLATION586-FACTS.json) 七个标准签名命令成功，原载荷不变且无 INTERNET 权限；本版独立公开重建已实际完成一次原八步，完整 JAR、2,471 类、DEX、资源及 94 项共用 runtime 逐字相等；结果见 [STATUS.json](STATUS.json)、[构建结果](PUBLIC-BUILD-RESULT.json)及[成员比较](PUBLIC-BUILD-COMPARISON.json)。公开 unsigned 与私有签名包分别记账，见 [签名事实](SIGNING586-FACTS.json)。这里不发布 APK、模型权重或运行时二进制。
 
 ## 用户入口与实际能力
 

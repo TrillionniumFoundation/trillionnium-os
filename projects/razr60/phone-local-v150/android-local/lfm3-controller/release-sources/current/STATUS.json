@@ -3,7 +3,11 @@
   "all_core_business_success_claimed": false,
   "benchmark_32_request_phone_result": null,
   "complete_jar_equal_owner": true,
-  "current_phone_identity": null,
+  "current_phone_identity": {
+    "version_code": 586,
+    "version_name": "0.586.0-local-bg-litert",
+    "apk_sha256": "2d9d31f71af496cb0c340d2cf5607a478dfd23e9779137d78597e143803e8081"
+  },
   "final_host_cleanup_completed": null,
   "final_model_cleanup_completed": null,
   "historical_business_ledger": "HISTORICAL-BUSINESS-SUMMARY.json",
@@ -16,7 +20,7 @@
   "main_screen_manual_concurrent_acceptance": null,
   "owner_aggregate_qualification_passed": true,
   "owner_build_passed": true,
-  "owner_installed": null,
+  "owner_installed": true,
   "owner_qualification": {
     "bytes": 345171,
     "sha256": "f19b0a3c475098f16701688eccd8d3779494b1c91593658881eda1205cdebf3e"
@@ -24,7 +28,7 @@
   "owner_signature_applied_to_public_unsigned": false,
   "owner_signed": true,
   "owner_signing_fact_file": "SIGNING586-FACTS.json",
-  "phone_acceptance": "pending",
+  "phone_acceptance": "installed_business_acceptance_pending",
   "phone_operations_by_public_projection": 0,
   "private_public_member_differences_accounted_for": true,
   "public_build_comparison": {
@@ -43,7 +47,7 @@
     "bytes": 80119710,
     "sha256": "5d77e3bb36cfc05cb980c350cba3655c42a9e89086cca579a3be0529fc171bb5"
   },
-  "published": false,
+  "published": true,
   "revision": 1,
   "schema": "hepta.public586.candidate-status.v1",
   "signer_invocations_by_public_projection": 0,
@@ -53,5 +57,13 @@
   "source_parent_version": 582,
   "thermal_tested": false,
   "unplugged_operation_tested": false,
-  "version_code": 586
+  "version_code": 586,
+  "installed_from_version_code": 585,
+  "installation_fact_file": "INSTALLATION586-FACTS.json",
+  "installation_original": {
+    "bytes": 45095799,
+    "sha256": "6dd51066905ffd8c5e58f79ba6dfab267b898c5adbd2522627d521a7348053c2"
+  },
+  "status_checked_client_date": "2026-12-22",
+  "source_publication_commit": "b2e51536bf023bedf70c5bcb64b7d3738d60dec7"
 }
