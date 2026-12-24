@@ -65,6 +65,100 @@ final class ExplicitReadOnlyObservation {
         public void close(){root.recycle();window.recycle();}
     }
     private static final long INITIAL_WAIT_MS=4000L,INITIAL_POLL_MS=100L;
+
+    /** A tuple and a rejection record carry no input or window authority. */
+    static final class WindowTuple {
+        final int display,task,window;
+        WindowTuple(int display,int task,int window){this.display=display;this.task=task;this.window=window;}
+        boolean same(WindowTuple other){return other!=null&&display==other.display&&task==other.task&&window==other.window;}
+        String diagnostic(){return "(display="+display+",task="+task+",window="+window+")";}
+    }
+    static final class WindowChanged extends Exception {
+        final int round;final String stage;final WindowTuple before,after;final WindowOwnership first;
+        WindowChanged(int round,String stage,WindowTuple before,WindowTuple after,WindowOwnership first){
+            super("EXPLICIT_OBSERVATION_WINDOW_CHANGED round="+round+" gate="+stage
+                    +" before="+before.diagnostic()+" after="+after.diagnostic());
+            this.round=round;this.stage=stage;this.before=before;this.after=after;this.first=first;
+        }
+    }
+    /** Two complete read rounds at most. A rejected round cannot contribute
+     * pixels or nodes to its successor. Only a fresh broker proof may bind the
+     * successor to exactly the same retained task, target and scope. */
+    static final class ReadRounds {
+        final long started,deadline,initialStarted,initialDeadline;
+        int round;long previous;String stage="initial_window";
+        WindowTuple before,after;WindowChanged restart;boolean pending,finished;
+        String rejections="";
+        ReadRounds(long started,long deadline,long initialStarted)throws Exception{
+            need(started>=0&&started<=Long.MAX_VALUE-15000&&deadline>started
+                    &&deadline<=started+15000&&initialStarted>=started&&initialStarted<deadline
+                    &&initialStarted<=Long.MAX_VALUE-INITIAL_WAIT_MS,"EXPLICIT_OBSERVATION_DEADLINE");
+            this.started=started;this.deadline=deadline;this.initialStarted=initialStarted;
+            initialDeadline=Math.min(deadline,initialStarted+INITIAL_WAIT_MS);previous=initialStarted;
+        }
+        private void current(long now)throws Exception{
+            need(!finished&&now>=previous&&now<deadline,"EXPLICIT_OBSERVATION_ROUND_CLOCK_OR_DEADLINE");
+            previous=now;
+        }
+        void begin(long now)throws Exception{
+            current(now);need(round==0||(round==1&&pending),"EXPLICIT_OBSERVATION_ROUND_LIMIT");
+            if(round!=0)need(now<initialDeadline,"EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE");
+            pending=false;round++;before=after=null;stage="initial_window";
+        }
+        private static void matches(WindowOwnership proof,WindowTuple tuple,long now)throws Exception{
+            need(proof!=null&&tuple!=null&&tuple.display>1&&tuple.task>0&&tuple.window>=0
+                    &&proof.displayId==tuple.display&&proof.taskId==tuple.task&&proof.windowId==tuple.window
+                    &&proof.observedElapsedMs<=now&&now<proof.expiresElapsedMs,
+                    "EXPLICIT_OBSERVATION_RESTART_PROOF_STALE_OR_DIFFERENT");
+        }
+        private static void sameRetainedTask(WindowOwnership a,WindowOwnership b)throws Exception{
+            need(a!=null&&b!=null&&a.generation.equals(b.generation)&&a.targetSha256.equals(b.targetSha256)
+                    &&a.taskTokenId.equals(b.taskTokenId)&&a.taskId==b.taskId&&a.parentTaskId==b.parentTaskId
+                    &&a.displayId==b.displayId&&a.displayId>1&&a.userId==b.userId&&a.userSerial==b.userSerial
+                    &&a.fullUid==b.fullUid&&a.sameDomain(b),
+                    "EXPLICIT_OBSERVATION_RESTART_RETAINED_TASK_CHANGED");
+        }
+        void first(WindowTuple tuple,WindowOwnership proof,long now)throws Exception{
+            current(now);need(round==1||round==2,"EXPLICIT_OBSERVATION_ROUND_LIMIT");
+            before=tuple;stage="fresh_ownership";matches(proof,tuple,now);
+            need(proof.observedElapsedMs>=started,"EXPLICIT_OBSERVATION_RESTART_PROOF_PREDATES_CAPTURE");
+            if(round==2){
+                need(restart!=null&&tuple.same(restart.after)&&now<initialDeadline,
+                        "EXPLICIT_OBSERVATION_RESTART_WINDOW_OR_DEADLINE_CHANGED");
+                matches(restart.first,restart.before,now);sameRetainedTask(restart.first,proof);
+                need(proof.observedElapsedMs>=restart.first.observedElapsedMs,
+                        "EXPLICIT_OBSERVATION_RESTART_PROOF_CLOCK_CHANGED");
+            }
+            stage="before_capture";
+        }
+        void rejected(WindowChanged change,long now)throws Exception{
+            before=change.before;after=change.after;stage=change.stage;
+            rejections+=(rejections.isEmpty()?"":";")+change.getMessage();
+            current(now);
+            need(change.round==round&&round==1&&restart==null&&!pending,
+                    "EXPLICIT_OBSERVATION_ROUND_LIMIT");
+            need(("before_capture".equals(change.stage)||"after_ax".equals(change.stage))
+                    &&change.before.display==change.after.display&&change.before.task==change.after.task
+                    &&change.before.window!=change.after.window&&change.after.window>=0,
+                    "EXPLICIT_OBSERVATION_RESTART_ONLY_SAME_TASK_WINDOW");
+            need(now<initialDeadline,"EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE");
+            matches(change.first,change.before,now);
+            restart=change;pending=true;
+        }
+        void complete(long now)throws Exception{current(now);need(round>=1&&round<=2&&!pending,"EXPLICIT_OBSERVATION_ROUND_LIMIT");finished=true;stage="publish";}
+        String failure(Exception failure){
+            return HeptaAccessibilityService.message(failure)+" round="+round+" gate="+stage
+                    +" before="+(before==null?"unknown":before.diagnostic())
+                    +" after="+(after==null?"unknown":after.diagnostic())
+                    +(rejections.isEmpty()?"":" rejected_rounds=["+rejections+"]");
+        }
+    }
+    private static WindowTuple tuple(Window window){return new WindowTuple(window.display,window.task,window.id);}
+    private static void sameWindow(int round,String stage,Window before,Window after,WindowOwnership first)throws WindowChanged{
+        if(before.id!=after.id||before.task!=after.task||before.display!=after.display)
+            throw new WindowChanged(round,stage,tuple(before),tuple(after),first);
+    }
+
     private static String census(boolean initial,int display,int count){
         return " phase="+(initial?"initial":"after_capture")+" display_id="+display
                 +" window_count="+(count==-2?"unknown":count==-1?"missing_display":Integer.toString(count));
@@ -78,12 +172,10 @@ final class ExplicitReadOnlyObservation {
             diagnostic=census(true,display,count);
         }
     }
-    private static Window initialSelected(HeptaAccessibilityService service,ExplicitReadOnlySession session,long captureDeadline)throws Exception{
-        long started=SystemClock.elapsedRealtime();
+    private static Window initialSelected(HeptaAccessibilityService service,ExplicitReadOnlySession session,long started,long deadline)throws Exception{
         String diagnostic=census(true,session.displayId(),-2);
-        need(started>=0&&started<captureDeadline&&started<=Long.MAX_VALUE-INITIAL_WAIT_MS,
+        need(started>=0&&started<deadline&&deadline-started<=INITIAL_WAIT_MS,
                 "EXPLICIT_OBSERVATION_INITIAL_WINDOW_DEADLINE"+diagnostic);
-        final long deadline=Math.min(captureDeadline,started+INITIAL_WAIT_MS);
         long previous=started;
         while(true){
             session.requireReadActive();
@@ -147,9 +239,28 @@ final class ExplicitReadOnlyObservation {
             public boolean mainThreadIdle(){return service.modelSettingsIdle();}
             public long now(){return SystemClock.elapsedRealtime();}
         },deadline);
-        try(Window before=initialSelected(service,session,deadline)){
+        ReadRounds rounds=new ReadRounds(started,deadline,SystemClock.elapsedRealtime());
+        for(int attempt=0;attempt<2;attempt++){
+            try{
+                rounds.begin(SystemClock.elapsedRealtime());
+                return captureRound(service,session,directory,rounds);
+            }catch(WindowChanged changed){
+                try{rounds.rejected(changed,SystemClock.elapsedRealtime());}
+                catch(Exception refused){throw new java.io.IOException(rounds.failure(refused),refused);}
+            }catch(Exception failure){throw new java.io.IOException(rounds.failure(failure),failure);}
+        }
+        throw new IllegalStateException("EXPLICIT_OBSERVATION_ROUND_LIMIT");
+    }
+    private static JSONObject captureRound(HeptaAccessibilityService service,ExplicitReadOnlySession session,
+            File directory,ReadRounds rounds)throws Exception{
+        final long started=rounds.started,deadline=rounds.deadline;
+        try(Window before=initialSelected(service,session,rounds.initialStarted,rounds.initialDeadline)){
+            rounds.before=tuple(before);rounds.stage="fresh_ownership";
             WindowOwnership first=session.window(before.id,before.task,Math.min(deadline,SystemClock.elapsedRealtime()+7000));
+            rounds.first(tuple(before),first,SystemClock.elapsedRealtime());
+            final int round=rounds.round;
             CountDownLatch done=new CountDownLatch(1);AtomicReference<Bitmap> image=new AtomicReference<Bitmap>();AtomicReference<String> error=new AtomicReference<String>();
+            AtomicReference<WindowChanged> changedWindow=new AtomicReference<WindowChanged>();
             final Object transfer=new Object();final boolean[] accepted={false};final long[] captured={-1};
             final long screenshotDeadline=Math.min(deadline,SystemClock.elapsedRealtime()+5000);
             AccessibilityScreenshotCapture.request(service,before.display,screenshotDeadline,
@@ -157,8 +268,7 @@ final class ExplicitReadOnlyObservation {
                         session.requireReadActive();need(service==HeptaAccessibilityService.connected(),"EXPLICIT_OBSERVATION_SERVICE_CHANGED");
                         need(service.modelSettingsIdle(),"EXPLICIT_OBSERVATION_SERVICE_BUSY");
                         try(Window current=selected(service,session,false)){
-                            need(before.id==current.id&&before.task==current.task&&before.display==current.display,
-                                    "EXPLICIT_OBSERVATION_WINDOW_CHANGED");
+                            sameWindow(round,"before_capture",before,current,first);
                         }
                         return true;
                     },now->{synchronized(transfer){return !accepted[0];}},new AccessibilityService.TakeScreenshotCallback(){
@@ -176,6 +286,7 @@ final class ExplicitReadOnlyObservation {
                 }
             },failure->{
                 synchronized(transfer){accepted[0]=true;Bitmap abandoned=image.getAndSet(null);if(abandoned!=null)abandoned.recycle();}
+                if(failure instanceof WindowChanged)changedWindow.set((WindowChanged)failure);
                 error.set(HeptaAccessibilityService.message(failure));done.countDown();
             });
             boolean returned;
@@ -186,8 +297,13 @@ final class ExplicitReadOnlyObservation {
             }
             Bitmap bitmap;
             synchronized(transfer){accepted[0]=true;bitmap=image.getAndSet(null);}
-            if(!returned||bitmap==null){if(bitmap!=null)bitmap.recycle();throw new IllegalStateException(error.get()==null?"EXPLICIT_SCREENSHOT_NOT_RETURNED":error.get());}
+            if(!returned||bitmap==null){
+                if(bitmap!=null)bitmap.recycle();
+                if(returned&&changedWindow.get()!=null)throw changedWindow.get();
+                throw new IllegalStateException(error.get()==null?"EXPLICIT_SCREENSHOT_NOT_RETURNED":error.get());
+            }
             try{
+                rounds.stage="ax_read";
                 session.requireReadActive();JSONArray nodes=new JSONArray();boolean complete=true;String partial=null;
                 ArrayDeque<AccessibilityNodeInfo> queue=new ArrayDeque<AccessibilityNodeInfo>();queue.add(AccessibilityNodeInfo.obtain(before.root));
                 try{
@@ -210,13 +326,15 @@ final class ExplicitReadOnlyObservation {
                     }
                 }finally{while(!queue.isEmpty())queue.remove().recycle();}
                 try(Window after=selected(service,session,false)){
-                    need(before.id==after.id&&before.task==after.task&&before.display==after.display,"EXPLICIT_OBSERVATION_WINDOW_CHANGED");
+                    rounds.stage="after_ax";rounds.after=tuple(after);
+                    sameWindow(round,"after_ax",before,after,first);
                     WindowOwnership last=session.window(after.id,after.task,Math.min(session.expiresElapsed(),SystemClock.elapsedRealtime()+4000));
-                    need(first.taskTokenId.equals(last.taskTokenId)&&first.parentTaskId==last.parentTaskId&&captured[0]>=started,
+                    need(first.taskTokenId.equals(last.taskTokenId)&&first.parentTaskId==last.parentTaskId&&first.sameDomain(last)&&captured[0]>=started,
                             "EXPLICIT_OBSERVATION_TASK_GENERATION_CHANGED");
                     ByteArrayOutputStream out=new ByteArrayOutputStream();need(bitmap.compress(Bitmap.CompressFormat.PNG,100,out),"EXPLICIT_SCREENSHOT_ENCODING_FAILED");
                     byte[] png=out.toByteArray();need(png.length>0&&png.length<=MAX_PNG,"EXPLICIT_SCREENSHOT_BYTE_BOUND");
                     session.requireReadActive();need(SystemClock.elapsedRealtime()<deadline,"EXPLICIT_OBSERVATION_DEADLINE");
+                    rounds.complete(SystemClock.elapsedRealtime());
                     JSONObject result=new JSONObject().put("schema","hepta.explicit-readonly-initial-view.v2").put("task_id",session.taskId())
                             .put("generation",session.generation()).put("target_sha256",session.target().sha256)
                             .put("display_id",before.display).put("window_id",before.id).put("task_id_android",before.task)

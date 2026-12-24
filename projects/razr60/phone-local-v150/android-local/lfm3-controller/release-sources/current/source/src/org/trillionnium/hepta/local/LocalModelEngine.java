@@ -1126,6 +1126,7 @@ public final class LocalModelEngine implements AutoCloseable {
             if(closed.get()||settingsBlocked||ACTIVE_CANCELLATION.pending()||!PROCESS_ACTIVE.compareAndSet(null,handle))
                 throw new IllegalStateException("local model, settings or captured cancellation still owns the process slot");
             handle.runtime=runtime;local.set(handle);
+            LocalToolBenchmarkSession.modelSlotClaimed(this,handle);
         }
     }
     public boolean isBusy() { return settingsBlocked||PROCESS_ACTIVE.get() != null||ACTIVE_CANCELLATION.pending()||LocalProbeApplication.permissionPreparationBlocks(context); }
@@ -1165,6 +1166,96 @@ public final class LocalModelEngine implements AutoCloseable {
             }
         }});}catch(java.util.concurrent.RejectedExecutionException rejected){captured.retainedReconciliationQueued.set(false);}
     }
+
+    /** Private reference captured by this App-owned diagnostic at the existing admission point.
+     * It is not reconstructed from a PID, JSON record or old task identifier. */
+    final class BenchmarkSlot {
+        private final RunHandle original;
+        private final RuntimeGeneration originalRuntime;
+        private final LocalToolBenchmarkSession.Permit originalPermit;
+        private boolean currentAbsenceRetired;
+        private BenchmarkSlot(RunHandle original,LocalToolBenchmarkSession.Permit permit){
+            this.original=original;originalRuntime=original.runtime;originalPermit=permit;
+        }
+        String generation(){return original.runId;}
+        String taskId(){return originalPermit.taskId;}
+        void cancelOriginal(LocalToolBenchmarkSession.RecoveryPermit permit){
+            permit.requireOriginalSlot(this);
+            synchronized(PROCESS_ADMISSION){
+                if(currentAbsenceRetired)return;
+                if(active.get()!=original||PROCESS_ACTIVE.get()!=original)
+                    throw new IllegalStateException("benchmark original model slot is no longer held");
+                // Same original cancellation object/policy; no PID or replacement Process.
+                cancelActive(true,null);
+            }
+        }
+        boolean stillHeld(LocalToolBenchmarkSession.RecoveryPermit permit){
+            permit.requireOriginalSlot(this);
+            synchronized(PROCESS_ADMISSION){
+                if(currentAbsenceRetired)return false;
+                if(active.get()==original&&PROCESS_ACTIVE.get()==original)return true;
+                if(active.get()==null&&PROCESS_ACTIVE.get()==null&&warmActive.get()==null)return false;
+                throw new IllegalStateException("a different model slot cannot be borrowed by diagnostic recovery");
+            }
+        }
+        java.util.Map<String,Object> requireQuiet(LocalToolBenchmarkSession.RecoveryPermit permit){
+            permit.requireOriginalSlot(this);
+            synchronized(PROCESS_ADMISSION){
+                if(currentAbsenceRetired||closed.get()||runtime!=originalRuntime
+                        ||active.get()!=original||PROCESS_ACTIVE.get()!=original||settingsReservation!=null
+                        ||ACTIVE_CANCELLATION.pending()||!executorIdle()||original.retainedReconciliationQueued.get()
+                        ||original.serviceCancellation!=null)
+                    throw new IllegalStateException("benchmark original model work has not actually drained");
+                WarmTask warm=warmActive.get();
+                if(warm!=null&&(warm.owner!=original||!warm.taskId.equals(taskId())||warm.runtime!=originalRuntime
+                        ||warm.request.get()!=null||warm.finisher!=null&&!warm.finisher.isDone()))
+                    throw new IllegalStateException("benchmark warm worker/callback is not drained");
+                Process child=original.child.get();Integer exit=null;
+                if(child!=null){
+                    if(child.isAlive())throw new IllegalStateException("original model Process is still alive");
+                    exit=child.exitValue();
+                }
+                java.util.Map<String,Object> out=new java.util.LinkedHashMap<>();
+                out.put("schema","hepta.local-tool-benchmark.original-slot-drain.v1");
+                out.put("logical_run_id",original.runId);out.put("task_id",taskId());
+                out.put("original_runtime_generation",originalRuntime.id);out.put("original_slot_reference_held",true);
+                out.put("executor_and_cancellation_drained",true);out.put("process_handle_present",child!=null);
+                out.put("direct_process_exit_observed",child!=null);out.put("actual_exit_code",exit);
+                out.put("native_sdk_cleanup_inferred",false);out.put("current_absence_still_required",true);
+                return out;
+            }
+        }
+        void retireCurrentAbsence(LocalToolBenchmarkSession.RecoveryPermit permit,LocalToolBenchmarkRecoveryClient.Verified proof){
+            permit.requireVerified(proof);requireQuiet(permit);
+            synchronized(PROCESS_ADMISSION){
+                permit.requireOriginalSlot(this);
+                if(active.get()!=original||PROCESS_ACTIVE.get()!=original||!executorIdle()
+                        ||ACTIVE_CANCELLATION.pending()||original.retainedReconciliationQueued.get())
+                    throw new IllegalStateException("original model slot changed before current absence commit");
+                Process child=original.child.get();
+                if(child!=null&&child.isAlive())throw new IllegalStateException("old worker became live");
+                WarmTask warm=warmActive.get();
+                if(warm!=null&&(warm.owner!=original||warm.request.get()!=null
+                        ||warm.finisher!=null&&!warm.finisher.isDone()||!warmActive.compareAndSet(warm,null)))
+                    throw new IllegalStateException("original warm slot changed before current absence commit");
+                // The complete original failure/SDK receipt stays unchanged. This new,
+                // independently verified current-absence receipt releases only these references.
+                if(!active.compareAndSet(original,null)||!PROCESS_ACTIVE.compareAndSet(original,null))
+                    throw new IllegalStateException("original diagnostic slot ownership changed at commit");
+                currentAbsenceRetired=true;
+            }
+        }
+    }
+    BenchmarkSlot captureBenchmarkSlot(RunHandle original,LocalToolBenchmarkSession.Permit permit){
+        permit.requireEngineAdmission(this);
+        synchronized(PROCESS_ADMISSION){
+            if(original==null||active.get()!=original||PROCESS_ACTIVE.get()!=original
+                    ||original.runtime!=runtime||runtime!=permit.run.runtime)
+                throw new IllegalStateException("diagnostic did not capture its actual newly claimed model slot");
+            return new BenchmarkSlot(original,permit);
+        }
+    }
+
     JSONObject cancellationEvidence(){TaskCancellationQueue.Ticket value=lastCancellation;return value==null?null:new JSONObject(value.evidence());}
     public File modelDirectory() { return modelDirectory(configuration()); }
     public File modelFile() { return modelFile(configuration()); }

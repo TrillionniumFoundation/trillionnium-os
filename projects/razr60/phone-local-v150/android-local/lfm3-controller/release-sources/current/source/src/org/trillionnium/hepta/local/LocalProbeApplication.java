@@ -13,6 +13,7 @@ public final class LocalProbeApplication extends Application {
     private Mobi048AppModelEngine mobi048Diagnostic;
     private Qwen4AppModelEngine qwen4Diagnostic;
     private GuiOwlModelOnlySession guiOwlModelOnly;
+    private LocalToolBenchmarkSession localToolBenchmark;
     private volatile BackgroundPermissionSession backgroundPermission;
     private ExplicitReadOnlySession explicitReadOnly;
     private ContactsModelReadSession contactsModelRead;
@@ -159,6 +160,37 @@ public final class LocalProbeApplication extends Application {
     }
     public synchronized Qwen4AppModelEngine qwen4Diagnostic(){initializeSessions();return qwen4Diagnostic;}
     synchronized GuiOwlModelOnlySession guiOwlModelOnly(){initializeSessions();return guiOwlModelOnly;}
+    synchronized LocalToolBenchmarkSession localToolBenchmark(){initializeSessions();return localToolBenchmark;}
+    void requireLocalToolBenchmarkIdle(){
+        requireGeneralAppIdle(false);
+        if(localToolBenchmark==null||localToolBenchmark.isBusy()||localToolBenchmark.isBlocked()||model.isBusy())
+            throw new IllegalStateException("原任务、模型或比较记录尚未空闲");
+        LocalToolBenchmarkContract.requireConfiguration(model.configuration());
+    }
+    boolean canStartLocalToolBenchmark(){try{requireLocalToolBenchmarkIdle();return true;}catch(RuntimeException refused){return false;}}
+    void requireLocalToolBenchmarkRecoveryPeersIdle(){
+        recoveryMainThread();initializeSessions();HeptaAccessibilityService service=HeptaAccessibilityService.connected();
+        if(service==null||!service.modelSettingsIdle()||tasks.isRunning()||tasks.isBlocked()||tasks.isRecovering()||tasks.hasBackgroundLease()
+                ||permissionPreparationBlocksWork()||visualDiagnostic.isBlocked()||visualDiagnostic.isBusy()
+                ||uiVenusDiagnostic.isBlocked()||uiVenusDiagnostic.isBusy()
+                ||mobi048Diagnostic.isBlocked()||mobi048Diagnostic.isBusy()||mobi048RecoveryAttempt!=null||mobi048RecoveryCloseFailed
+                ||qwen4Diagnostic.isBlocked()||qwen4Diagnostic.isBusy()||qwen4RecoveryAttempt!=null||qwen4RecoveryCloseFailed
+                ||GuiOwlModelOnlySession.blocksWork(this)||modelSettings.isBusy()||modelImport.isBusy()
+                ||recoveryBarrier!=null||controlRecoveryAttempt!=null||controlRecoveryCallbackFailed
+                ||backgroundRecoveryAttempt!=null||backgroundRecoveryCloseFailed
+                ||explicitReadOnly.running()||ExplicitReadOnlySession.hasPending(this)
+                ||explicitAgent.running()||ExplicitAgentSession.hasPending(this)
+                ||generalApp.running()||generalApp.cancellationPending()||GeneralAppSession.hasPending(this)
+                ||ContactsModelReadSession.blocksWork(this)||localToolBenchmark==null
+                ||localToolBenchmark.coordinatorBusy()||!LocalToolBenchmarkSession.blocksWork(this))
+            throw new IllegalStateException("原比较协调线程、任务、设置或其他后台域尚未空闲");
+    }
+    boolean canRecoverLocalToolBenchmark(){
+        try{requireLocalToolBenchmarkRecoveryPeersIdle();return localToolBenchmark.recoveryAvailable();}
+        catch(RuntimeException refused){return false;}
+    }
+
+
     void requireGuiOwlModelOnlyIdle(){
         requireGeneralAppIdle(false);
         if(guiOwlModelOnly==null||guiOwlModelOnly.isBusy()||guiOwlModelOnly.isBlocked()||model.isBusy())
@@ -220,6 +252,7 @@ public final class LocalProbeApplication extends Application {
                 ||ExplicitAgentSession.blocksWork(app)&&!ExplicitAgentSession.modelCallAllowed(app)
                 ||GeneralAppSession.blocksWork(app)&&!GeneralAppSession.modelCallAllowed(app)&&!GeneralAppSession.preparationCallAllowed(app)
                 ||GuiOwlModelOnlySession.blocksWork(app)&&!GuiOwlModelOnlySession.modelCallAllowed(app)
+                ||LocalToolBenchmarkSession.blocksWork(app)&&!LocalToolBenchmarkSession.modelCallAllowed(app)&&!LocalToolBenchmarkSession.recoveryCallAllowed(app)
                 ||ContactsModelReadSession.blocksWork(app)&&!ContactsModelReadSession.modelCallAllowed(app)&&!ContactsModelReadSession.preparationCallAllowed(app);
     }
     static void requirePermissionPreparationIdle(android.content.Context context){
@@ -234,7 +267,7 @@ public final class LocalProbeApplication extends Application {
         android.content.Context app=context==null?null:context.getApplicationContext();
         if(!(app instanceof LocalProbeApplication)||scope==null
                 ||((LocalProbeApplication)app).permissionPreparationBlocksWork()
-                ||ExplicitReadOnlySession.hasPending(app)||ExplicitAgentSession.hasPending(app)||GeneralAppSession.blocksWork(app)||ContactsModelReadSession.blocksWork(app))
+                ||ExplicitReadOnlySession.hasPending(app)||ExplicitAgentSession.hasPending(app)||GeneralAppSession.blocksWork(app)||ContactsModelReadSession.blocksWork(app)||LocalToolBenchmarkSession.blocksWork(app))
             throw new IllegalStateException("后台权限准备或原后台记录尚未空闲");
         scope.requireCurrent(app,choice,target);
     }
@@ -289,7 +322,7 @@ public final class LocalProbeApplication extends Application {
                 &&!ContactsModelReadSession.blocksWork(this);
     }
     private boolean otherDiagnosticsCleanWithoutExplicit(){
-        return !GuiOwlModelOnlySession.blocksWork(this)&&mobi048RecoveryAttempt==null&&!mobi048RecoveryCloseFailed&&!permissionPreparationBlocksWork()&&!visualDiagnostic.isBlocked()&&!visualDiagnostic.isBusy()
+        return !LocalToolBenchmarkSession.blocksWork(this)&&!GuiOwlModelOnlySession.blocksWork(this)&&mobi048RecoveryAttempt==null&&!mobi048RecoveryCloseFailed&&!permissionPreparationBlocksWork()&&!visualDiagnostic.isBlocked()&&!visualDiagnostic.isBusy()
                 &&!uiVenusDiagnostic.isBlocked()&&!uiVenusDiagnostic.isBusy()
                 &&!mobi048Diagnostic.isBlocked()&&!mobi048Diagnostic.isBusy()
                 &&qwen4RecoveryAttempt==null&&!qwen4RecoveryCloseFailed&&!qwen4Diagnostic.isBlocked()&&!qwen4Diagnostic.isBusy();
@@ -637,6 +670,7 @@ public final class LocalProbeApplication extends Application {
         mobi048Diagnostic = new Mobi048AppModelEngine(this,model);
         qwen4Diagnostic = new Qwen4AppModelEngine(this,model);
         guiOwlModelOnly = new GuiOwlModelOnlySession(this,model);
+        localToolBenchmark = new LocalToolBenchmarkSession(this,model);
         backgroundPermission = new BackgroundPermissionSession(this,model);
         explicitReadOnly = new ExplicitReadOnlySession(this);
         contactsModelRead = new ContactsModelReadSession(this);

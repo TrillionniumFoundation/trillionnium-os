@@ -1,37 +1,80 @@
 {
-  "additional_passive_native_inputs": 2,
-  "all_543_production_java_files_byte_equal_owner": true,
-  "all_7_new_native_implementation_files_byte_equal_owner": true,
-  "classes": 2442,
-  "explicit_public_producer_adaptations": 1,
-  "java_sources": 543,
-  "original_offline_regular_inputs": 350,
-  "owner_build": {
-    "bytes": 5661,
-    "sha256": "38cfd87f7f4ff4dcc5cb439c1470d7ea7ab5d70ea23d9204b35512f96964b403"
+  "all_550_production_java_files_byte_equal_owner": true,
+  "all_7_native_implementation_files_byte_equal_owner": true,
+  "classes": 2471,
+  "complete_public_jar_equal_owner": true,
+  "independent_public_build": {
+    "bytes": 4028,
+    "sha256": "0951293c24319903304aa42b437f1edc307120829975736a695bf4cf7d7d6adf"
   },
-  "owner_changes_from579": {
-    "added": 9,
-    "modified": 26,
-    "removed": 0
+  "java_sources": 550,
+  "native_members": 73,
+  "no_business_HOST_reexecution_here": true,
+  "owner_build": {
+    "bytes": 11604,
+    "sha256": "3592b8c3c9d81d315f6455c5ebf851c6e0d2ace14cf00b6092410bb4921ea351"
   },
   "owner_compiled_app": {
-    "bytes": 7219388,
-    "sha256": "c5177947c56fb7f7d003e90a5941de64113b106fedc7c60380eec565a4cac593"
+    "bytes": 7328757,
+    "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
   },
-  "owner_source_count": 1884,
+  "owner_source_count": 1892,
   "owner_source_manifest": {
-    "bytes": 349609,
-    "sha256": "96e3d861ed6126c5171c9edf0f0ebff21052321235c59f8ce28057ab9cdfc55f"
+    "bytes": 351030,
+    "sha256": "973aae596f3f4fda0bc9ce6a7392b8e5e1cc09319a01fc26f0fcd4b2c8ea2465"
   },
+  "owner_source_parent_not_fresh_phone_identity": true,
   "phone_operations": 0,
-  "public_source_count": 744,
-  "public_source_files_byte_equal_owner": 743,
-  "published": true,
-  "revision": 3,
-  "schema": "hepta.public581.source-provenance.v1",
-  "source_parent_revision": 2,
-  "source_parent_version": 581,
-  "source_parent_was_installed": false,
-  "version_code": 581
+  "public_builder_invocations": 1,
+  "public_builder_unchanged_from_published581": {
+    "bytes": 14011,
+    "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
+  },
+  "public_payload_comparison": {
+    "bytes": 3501,
+    "sha256": "93c111e169197bf4277f6e013b933543826f69d6ee5afba86ed3b6e5f84cc583"
+  },
+  "public_projection_adaptations": [
+    {
+      "all_original_function_asts_and_bodies_unchanged": true,
+      "kind": "previously_reviewed_host_path_parameterization",
+      "original": {
+        "bytes": 15288,
+        "sha256": "0ef9bca29d02184005813c287f5dbacee54e3336e39b92f24d49b70ec4245abe"
+      },
+      "path": "native/runtime-candidates/mini47_retirement/producer/BUILD_ANDROID_r4.py",
+      "producer_executed_here": false,
+      "public": {
+        "bytes": 15268,
+        "sha256": "632b6f657fa54a3370795ecfaedb2ebe2363a0baab4027a5378de4fe79afeba9"
+      }
+    },
+    {
+      "kind": "authorized_public_synthetic_substitution",
+      "path": "assets/local-tool-benchmark/corpus.json",
+      "private_corpus_published": false,
+      "private_gold_published": false,
+      "public": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    }
+  ],
+  "public_source_count": 752,
+  "public_source_delta_from_published581": {
+    "added": 8,
+    "modified": 29,
+    "removed": 0
+  },
+  "public_source_files_byte_equal_owner": 750,
+  "published": false,
+  "revision": 1,
+  "schema": "hepta.public586.source-provenance.v1",
+  "shared_runtime_members": 94,
+  "source_parent_version": 582,
+  "source_verifier_unchanged": {
+    "bytes": 4398,
+    "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
+  },
+  "version_code": 586
 }

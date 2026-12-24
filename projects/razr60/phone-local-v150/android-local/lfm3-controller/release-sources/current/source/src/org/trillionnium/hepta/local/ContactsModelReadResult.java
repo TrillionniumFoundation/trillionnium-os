@@ -105,11 +105,12 @@ final class ContactsModelReadResult {
                     "CONTACTS_MODEL_OBSERVATION_CLOCK");
             need(before.displayId>1&&before.displayId==after.displayId
                     &&before.windowId==after.windowId&&before.taskId==after.taskId
-                    &&before.parentTaskId==after.parentTaskId&&before.taskTokenId.equals(after.taskTokenId)
+                    &&before.parentTaskId==after.parentTaskId&&before.taskTokenId.equals(after.taskTokenId)&&before.sameDomain(after)
                     &&!before.proofId.equals(after.proofId)
                     &&before.observedElapsedMs>=started&&before.observedElapsedMs<=after.observedElapsedMs
                     &&after.observedElapsedMs<=finished,
                     "CONTACTS_MODEL_LOGICAL_WINDOW_CONTINUITY");
+            before.requireContactsDomain(identity.plan,identity.scope);after.requireContactsDomain(identity.plan,identity.scope);
             before.requireMatches(identity.plan.logical,identity.scope.generation,before.displayId,
                     before.windowId,before.taskId,before.observedElapsedMs);
             after.requireMatches(identity.plan.logical,identity.scope.generation,after.displayId,

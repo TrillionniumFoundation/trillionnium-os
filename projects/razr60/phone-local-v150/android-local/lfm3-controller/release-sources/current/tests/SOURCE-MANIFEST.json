@@ -1,0 +1,62 @@
+{
+  "app_build_compiles_test_sources": false,
+  "files": {
+    "tests/src/android/os/SystemClock.java": {
+      "bytes": 312,
+      "original_source_unchanged": true,
+      "production_source": false,
+      "sha256": "f5063fce2205c145c846e638d6def2d65ca4b962afbcbe997b557aa432d699fb"
+    },
+    "tests/src/org/trillionnium/hepta/background/ContactsCrossRootPairHost.java": {
+      "bytes": 4177,
+      "original_source_unchanged": true,
+      "production_source": false,
+      "sha256": "412a12b6762d05ba2ea0444d93b8722e10725c245477d18ce3aee4721e9554ac"
+    },
+    "tests/src/org/trillionnium/hepta/background/ContactsReadFixture.java": {
+      "bytes": 622,
+      "original_source_unchanged": true,
+      "production_source": false,
+      "sha256": "6003a5b7e2a6660e7bab3287440b4f1f01a5b797248164acd2b9901d2a90daf9"
+    },
+    "tests/src/org/trillionnium/hepta/background/ContactsReleasedAbsenceHost.java": {
+      "bytes": 16182,
+      "original_source_unchanged": true,
+      "production_source": false,
+      "sha256": "dfe93f035e4aacda88a17737df3bc08dd56e3958dde17bcb218d6e4d163afd74"
+    },
+    "tests/src/org/trillionnium/hepta/background/ContactsTwoRootLifecycleHost.java": {
+      "bytes": 20776,
+      "original_source_unchanged": true,
+      "production_source": false,
+      "sha256": "5d0c75afbb06f3024ecbda86f3487b52542a29d835012831c0da244f4124e910"
+    },
+    "tests/src/org/trillionnium/hepta/local/Contacts582AppCleanupHost.java": {
+      "bytes": 6005,
+      "original_source_unchanged": true,
+      "production_source": false,
+      "sha256": "8a3fdc5166b7597a9622b479495df818d75e68dcc50e54d4a07a6185ba6030a3"
+    },
+    "tests/src/org/trillionnium/hepta/local/ContactsCrossRootLocalPair.java": {
+      "bytes": 2182,
+      "original_source_unchanged": true,
+      "production_source": false,
+      "sha256": "d7981554d9410fdb56610a2f4bb65a4689fd47f098028a9ef38a349b4586db99"
+    },
+    "tests/src/org/trillionnium/hepta/local/ExplicitWindowConvergenceHost.java": {
+      "bytes": 11196,
+      "original_source_unchanged": true,
+      "production_source": false,
+      "sha256": "a24b1df8be72e501595e9656b519d5f38f07fcfd2965a7554c4eed7e33678b79"
+    }
+  },
+  "full_jar_required": {
+    "bytes": 7328757,
+    "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
+  },
+  "new_test_execution_here": false,
+  "private_fixtures_included": false,
+  "schema": "hepta.public586.existing-host-test-sources.v1",
+  "test_source_bytes_equal_original": true,
+  "test_source_count": 8
+}

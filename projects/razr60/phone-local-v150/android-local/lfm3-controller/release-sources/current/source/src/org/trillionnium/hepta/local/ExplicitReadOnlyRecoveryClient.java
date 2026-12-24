@@ -132,8 +132,9 @@ final class ExplicitReadOnlyRecoveryClient {
             // A cleanup receipt is observation only. The separate checker below
             // reparses full live/history/process evidence before any retirement.
             String schema=ExplicitReadOnlyContract.string(response,"schema");
-            if(!(schema.matches("hepta\\.retained-profile-cleanup-attempt\\.v[1-4]")
-                    ||"hepta.contacts-retained-cleanup-attempt.v1".equals(schema))
+            boolean contactsReceipt="hepta.contacts-retained-cleanup-attempt.v1".equals(schema)&&lease.contactsPlan!=null
+                    &&lease.contactsPlan.sha256.equals(response.optString("plan_sha256",""));
+            if(!(schema.matches("hepta\\.retained-profile-cleanup-attempt\\.v[1-4]")||contactsReceipt)
                     ||!PublicProfileBusinessAbsenceRecovery.same(response.getJSONObject("request"),new JSONObject(request.evidence()))
                     ||!Boolean.TRUE.equals(response.get("claimed"))||!Boolean.TRUE.equals(response.get("entered"))||!Boolean.TRUE.equals(response.get("finished"))
                     ||!Boolean.FALSE.equals(response.get("business_admission_restored"))||!Boolean.FALSE.equals(response.get("business_deadline_extended"))

@@ -89,6 +89,7 @@ final class ProductSearchFields {
     }
 
     static ProductSearchFields inspect(JSONArray rows,int window,boolean displayedSearchCard){
+        if(appDataError(rows,window))return new ProductSearchFields(ProductSearchWorkflow.Phase.APP_DATA_ERROR,null,null,null,"");
         GeneralAppProductQuery.Toolbar bar=GeneralAppProductQuery.Toolbar.parse(rows,window);
         if(bar!=null)return new ProductSearchFields(ProductSearchWorkflow.Phase.EDITOR,null,bar.field,bar.normal,bar.field.text);
         if(displayedSearchCard)return new ProductSearchFields(ProductSearchWorkflow.Phase.RESULTS,null,null,null,"");
@@ -99,6 +100,38 @@ final class ProductSearchFields {
             return new ProductSearchFields(ProductSearchWorkflow.Phase.UNAVAILABLE,null,null,null,"");
         }
     }
+    /** An owned complete application error dialog is a terminal data state.
+     * This mapping creates no input role and does not diagnose backend reachability. */
+    static boolean appDataError(JSONArray rows,int window){
+        try{
+            need(rows!=null&&rows.length()==2&&window>=0,"APP_DATA_ERROR_COMPLETE_SIZE");
+            CtripFlightFields.Tree tree=new CtripFlightFields.Tree(rows,window);
+            CtripFlightFields.Node root=tree.path("0"),message=tree.path("0/0");
+            need(root.parent.isEmpty()&&root.children==1&&root.text.isEmpty()
+                    &&root.resource.isEmpty()&&"android.widget.FrameLayout".equals(root.clazz)
+                    &&message.parent.equals(root.id)&&message.children==0
+                    &&"android.widget.TextView".equals(message.clazz)
+                    &&"com.xiaomi.shop:id/title".equals(message.resource)
+                    &&"数据错误，请检查网络是否正常".equals(message.text)
+                    &&root.left>=0&&root.top>=0&&root.right<=8192&&root.bottom<=8192
+                    &&message.within(root),"APP_DATA_ERROR_LITERAL_DIALOG");
+            for(CtripFlightFields.Node node:new CtripFlightFields.Node[]{root,message}){
+                JSONObject value=raw(rows,node.id);
+                need(node.usable()&&node.description.isEmpty()&&value.getString("hint").isEmpty(),
+                        "APP_DATA_ERROR_VISIBLE_LABEL");
+                for(String flag:new String[]{"showing_hint_text","clickable","editable","password","scrollable",
+                        "heading","collection","focused","selected","checkable","checked"})
+                    need(!value.getBoolean(flag),"APP_DATA_ERROR_NONINTERACTIVE");
+                Set<Integer> actual=new TreeSet<>();JSONArray actions=value.getJSONArray("actions");
+                for(int i=0;i<actions.length();i++)need(actual.add(actions.getInt(i)),"APP_DATA_ERROR_DUPLICATE_ACTION");
+                Set<Integer> expected=new TreeSet<>(Arrays.asList(4,8,64,16908342));
+                if(node==message)expected.addAll(Arrays.asList(256,512,131072));
+                need(actual.equals(expected),"APP_DATA_ERROR_ACTIONS");
+            }
+            return true;
+        }catch(Exception unsupported){return false;}
+    }
+
     /** The complete observed loading editor is a read-only state. The original
      * accepted query and all live task/window custody are required separately.
      * None of its visible controls becomes an input role through this mapper. */

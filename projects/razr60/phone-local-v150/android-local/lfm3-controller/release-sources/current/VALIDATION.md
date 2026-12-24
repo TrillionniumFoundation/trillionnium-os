@@ -1,3 +1,24 @@
+# Hepta 586 验收状态
+
+本版完整 owner 构建、完整 HOST 资格聚合和原证书一次签名已有真实通过原件。独立公开构建单独执行与记账；586 安装和 Phone 业务仍 pending。下面历史版本的 PASS 不迁移到 586。
+
+| 范围 | 已有原件 / 本轮边界 |
+| --- | --- |
+| 完整 586 owner 构建 | 550 件生产 Java，2,471 类，73 native；完整构建通过 |
+| 完整 HOST 资格 | qualification-r5 真实聚合通过；按实际叶分组记账，旧失败保留，不汇造去重总数 |
+| Contacts Group / retained absence | 原 21 案 / 9,102 检查及新增 20 案 / 275 检查在完整 586 JAR 上通过；另有 1,635 authored fixture 检查，不重复算独立案 |
+| Contacts App cleanup consumer | 原 9 案，3 正 / 6 负；生产类来自同一完整 JAR，无 overlay |
+| DeviceShield 窗口收敛 | 原核心 12 案 / 38 检查、paired reader 3 案通过；没有 Android 截图或真实窗口切换执行 |
+| 原证书签名 | 一次 signer、七个标准命令成功；payload 未变、无 INTERNET；私有签名 APK 与公开 unsigned 分开 |
+| 公开重建 | 本次原八步全部 exit 0；完整 JAR、2,471 类、DEX、资源及 94 项共用载荷相等；第95项是授权 synthetic 语料，整包差异已逐项核对 |
+| 历史手机业务 | 579 Note / Calculator 及后续 582 Notes Qwen / Mini 分版本保留；Product 数据错误、Ctrip 认证停止及 DeviceShield 观测拒绝保持失败 |
+| 本版 Phone / 32 请求基准 | pending，没有借用 foreign scope 或把 HOST 资格当业务通过 |
+| 主屏体验与独立运行 | 没有本版 jank、热、主屏人工并行操作或拔 USB 现场结论；零物理输入不等于零资源影响 |
+
+详细小件见 HOST-VALIDATION.json、SIGNING586-FACTS.json、HISTORICAL-BUSINESS-SUMMARY.json 和 tests/README.md。公开 tests 只含既有测试源；私有 raw fixture、账号/AX/截图、benchmark corpus 和 gold 不分发。本轮没有再次执行业务 HOST 测试，也没有把失败旧记录改写成成功。
+
+## 保留的原发布记录（历史版本，不代表 586）
+
 # Hepta 581 revision 3 构建与验收
 
 ## 当前状态

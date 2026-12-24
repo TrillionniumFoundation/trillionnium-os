@@ -1,7 +1,14 @@
 {
+  "all73_members_byte_equal_owner": true,
   "app_public_build_uses_locked_native_binaries": true,
+  "current_native_closure": {
+    "bytes": 27242,
+    "sha256": "ff1650bc53bce4768b9239db48b48d4ec83880b32fd9ecc907474abbc5b12952"
+  },
+  "inherited_public_producer_unchanged": true,
   "maintenance_execution_admitted": false,
   "native_binary_execution": false,
+  "native_cross_build_executed_for_this_public_capsule": false,
   "native_members": 73,
   "native_source_files": {
     "native/runtime-candidates/mini47_retirement/source/M47_IO.h": {
@@ -68,7 +75,8 @@
     "source_tool_and_seven_link_member_content_pins_unchanged": true
   },
   "retirement_eligible": false,
-  "schema": "hepta.public581.native-provenance.v1",
+  "schema": "hepta.public586.native-provenance.v1",
   "sdk_distributed": false,
+  "version_code": 586,
   "weights_distributed": false
 }

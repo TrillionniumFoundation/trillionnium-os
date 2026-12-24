@@ -92,7 +92,7 @@ final class ProductSearchWorkflow {
 
 
     enum Role {OPEN_SEARCH,QUERY_FIELD,NORMAL_SEARCH,INITIAL_SCOPED_BACK}
-    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE,HOME_PENDING,RESULTS_ENTRY,RESULTS_PENDING}
+    enum Phase {HOME,EDITOR,RESULTS,UNAVAILABLE,HOME_PENDING,RESULTS_ENTRY,RESULTS_PENDING,APP_DATA_ERROR}
     static final class Choice {
         final Role role;final String node,label;
         Choice(Role role,String node,String label){
@@ -478,7 +478,7 @@ final class ProductSearchWorkflow {
         requireCurrent();need(originalReadDeadline<=deadline&&io.now()<originalReadDeadline,"ORIGINAL_READ_DEADLINE");
         need(captures<MAX_CAPTURES,"FRESH_CAPTURE_LIMIT");captures++;
         Frame frame=io.capture(binding,originalReadDeadline);boolean returned=false;
-        try{requireFrame(frame);reads.put(frame.evidence());returned=true;return frame;}finally{if(!returned&&frame!=null)frame.close();}
+        try{requireFrame(frame);reads.put(frame.evidence());need(frame.phase!=Phase.APP_DATA_ERROR,"APP_REPORTED_DATA_ERROR");returned=true;return frame;}finally{if(!returned&&frame!=null)frame.close();}
     }
     /** A distinct, finite read-only result wait anchored to the one accepted
      * normal-search return. The twelve-read editor transitions are unchanged.

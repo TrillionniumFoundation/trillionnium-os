@@ -123,7 +123,7 @@ def source_inputs(root):
     paths.update(root / "tools" / name for name in ("build_geniex013.py", "geniex013_integrate_native.py"))
     paths.update(root / "compile-only/window-infos" / name for name in (
         "android/view/InputWindowHandle.java", "android/window/WindowInfosListener.java"))
-    paths.update(p for family in ("litert021", "litert021-qualification")
+    paths.update(p for family in ("litert021", "litert021-qualification", "local-tool-benchmark")
                  for p in (root / "assets" / family).rglob("*") if p.is_file())
     paths.update((root / "src").rglob("*.java"))
     paths.update((root / "res").rglob("*.xml"))

@@ -1,51 +1,34 @@
-# Hepta 581 revision 3 的构建与运行依赖
+# Hepta 586 的构建与运行依赖
 
-本目录保留最终源码、显式依赖锁和独立重建方法。完整生产构建、HOST资格及独立公开重建已通过；签名、安装和业务状态分别以 [STATUS.json](STATUS.json) 为准。
+公开源码共 752 件文本，其中 550 件生产 Java；完整 owner 源集为 1,892 件。独立公开构建使用原八步配方，当前实际结果以 PUBLIC-BUILD-RESULT.json 为准。手机签名、安装和业务验收分别记账。
 
 | 用途 | 必要内容 |
 | --- | --- |
-| 手机普通使用 | 已安装的签名 APK、选定模型的完整文件、现有系统权限及工作资料应用/账号 |
-| 公开源码重建 | 744件文本源码，其中543件Java；完整JDK、5个工具入口、8个编译库和94个runtime文件 |
-| 可选HOST验收 | 已绑定实际安装身份的控制器、监督器和helper |
-| 历史审计 | 脱敏事实、原始资格及安装记录；这些与普通手机每步推理的依赖不同 |
+| 手机原生使用 | 签名 APK、所选模型完整文件、已有 Root/无障碍能力、工作资料中的应用与所需账号 |
+| 公开离线重建 | 完整锁定 JDK、5 个工具入口、8 个编译库、HOST libc++、95 个 runtime 成员 |
+| HOST 自动验收 | 针对实际安装身份发布的 controller/supervisor/helper；这是测试控制页依赖 |
+| 历史审计 | 分版本脱敏事实与原始私有证据；不能用历史配置或旧收据替代当前准入 |
 
-公开配方只读取当前源码、显式config与runtime-root。本次581公开独立重建实际一次通过原八步；完整JAR、2,442类、DEX、资源及94项runtime均与owner逐字相等，详见PUBLIC-BUILD-RESULT.json及PUBLIC-BUILD-COMPARISON.json。它不读取旧生产树、donor APK/JAR、模型、私有资格或签名密钥。[构建结果](PUBLIC-BUILD-RESULT.json)
+## 离线闭包
 
-## 离线输入
+原 350 件显式工具/编译/runtime 普通文件加上两项被动 native，形成 352 件既有外部输入闭包。完整 JDK 包含其原相对符号链接，不能只复制两个启动程序。第 95 个 runtime 成员是本仓的 1,060 字节 synthetic corpus；它是公开文本，而非第 353 件下载的二进制输入。
 
-现有完整离线构建输入包含350个普通文件、569,299,547字节，以及完整JDK内部的208个相对符号链接。350件是349件初始输入加HOST zipalign所需的1,058,992字节 `lib64/libc++.so`。该HOST库不计入App的73个native成员。
+runtime 合计 181,901,591 字节，包括 73 个 native 成员、依赖 DEX、OCR/ONNX、LiteRT 模块、许可证和 synthetic corpus。原 94 个成员合计 181,900,531 字节保持逐字一致；不把构建目录再计为手机额外模型内存。逐成员值见 EXTERNAL-INPUTS.json。
 
-94件runtime合计181,900,531字节，8个编译库合计29,789,914字节；5个锁定工具文件合计24,026,641字节，后者不包含完整JDK的其它文件。逐文件值以 [EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 为准。runtime已经进入APK，重建目录的大小不能再计为手机额外模型内存。
+八个编译库依次为 json-20240303.jar、android.jar、kotlin-stdlib-2.1.0.jar、annotations-23.0.0.jar、onnxruntime-android-1.21.1.jar、compile-only-window-infos.jar、ocr-dex-derived-host-only.jar、opencv-dex-derived-host-only.jar。后三件是固定声明或派生编译输入，不应按名字猜作通用 Maven 下载件；Android JSON 行为也不能以桌面实现推定。
 
-需要完整JDK17.0.21+9、R8/D8 8.7.18、aapt2和zipalign；相同主版本或两个Java启动程序不能替代完整锁定输入。Git不分发这些二进制，重建者须取得合法且匹配锁值的输入。
+## 本地模型与服务
 
-## 八个有序编译库
+当前推荐配置沿已验证的 Qwen3.5-4B Q4_0、Hexagon NPU、8192 上下文及 4 个 CPU 侧线程。文件缺失时 UI 和运行前检查会拒绝，不应通过改标签绕过。模型权重不在 Git 或公开 runtime 包中；其它模型与当前选中模型的保留/退休必须用最新完整库存、占用与配置证明。
 
-1. json-20240303.jar
-2. android.jar
-3. kotlin-stdlib-2.1.0.jar
-4. annotations-23.0.0.jar
-5. onnxruntime-android-1.21.1.jar
-6. compile-only-window-infos.jar
-7. ocr-dex-derived-host-only.jar
-8. opencv-dex-derived-host-only.jar
+App 的业务线程、Root 启动的本地 broker 和模型 worker 属于手机运行路径。HOST outer helper 只提供自动验收控制页，不能替代 App 业务虚拟显示的生命周期。实现不等于拔 USB、后台长期存活、重启后自动恢复或无资源影响已经真机通过。
 
-后三件是固定声明或派生的编译输入，大小为1,477、9,651、102,121字节；其名称不表示可直接下载的Maven工件，也不替代APK中的OCR/OpenCV实现。HOST测试涉及Android JSON语义时须使用对应Android实现，不能以桌面JSONObject的null处理推定设备行为。
+## native 与可选工具
 
-## Runtime、native与helper
+73 个 native 成员中含两项固定的被动维护执行文件；本次只核字节和打包，不运行维护。其七件 C/H 源码与 owner 相同，公共 producer 保留十个原函数，HOST 路径通过显式配置传入。详见 NATIVE-PROVENANCE.json 及 build/MINI47-PRODUCER.md。
 
-runtime-root使用APK相对路径，包含73个.so、依赖DEX、OCR配置/ONNX、LiteRT模块及许可证数据。构建器只打包锁内成员；runtime目录不能替换主应用DEX、manifest、resources或build identity。
-
-本配方打包固定native字节；从NDK和所有上游源重编每个native库属于另一范围。公开输出是unsigned diagnostic APK，使用公开build identity并排除三件私有资格资产，与签名owner包分别记账。
-
-可选 [acceptance-helper](acceptance-helper/README.md) 仍需其固定baseline和十个DEX工具库。六件组合源码不等于原helper全部Java。普通手机GUI运行不依赖HOST验收helper。
+acceptance-helper/ 保留原有兼容来源和依赖要求，不代表已发布适用于 586 的 Phone controller。新的 controller、实际安装身份、签名与业务结果必须单独绑定；源码构建不产生这些权限。
 
 ## 保留与清理
 
-最终运行、独立重建、签名支持和原始验收记录的引用须在清理前分别核对。某文件不被公开配方读取，并不代表现行控制器不再引用它。
-
-当前默认Qwen的完整资产必须保留。候选权重只有在确认未选中、无活动请求或文件映射、且不属于最终保留集合后，才能按精确清单退休。模型权重、APK native、构建输入和小型历史记录属于不同对象。任何清理结果均区分逻辑大小、实际分配块与文件系统净可用空间变化；库存大小本身不计为已释放空间。
-
-## 581的两项额外被动native输入
-
-原350件离线输入保持；增加两件固定native可执行文件，共98,136字节，构成352件显式闭包。旧71项native逐字保留，新2项只作为固定载荷打包；本次没有执行或重新编译它们。7件C/H实现与owner逐字一致，历史producer仅把私有路径/本地作业标记换为显式外部配置，全部原函数及编译参数不变。详见NATIVE-PROVENANCE.json与build/MINI47-PRODUCER.md。
+源码、编译依赖、native SDK、模型、历史证据和实际运行文件属于不同对象。某项不被公开配方读取，不代表当前控制器不再引用。公开历史清理事实保持原版本；当前候选与逻辑大小不得当作已经释放的空间。

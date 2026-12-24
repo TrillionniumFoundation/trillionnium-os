@@ -1273,23 +1273,6 @@ public final class PublicProfileRecentHistory {
             need(admitted.selectedLaunchEvidence.isEmpty()||admitted.census.allIds.size()<=SelectedUnassignedRecents.MAX_BASELINE_IDS,
                     "UNASSIGNED_RECENT_BASELINE_ID_BOUND");
             originalIds=Collections.unmodifiableSet(new LinkedHashSet<Integer>(admitted.census.allIds));originalTokens=Collections.unmodifiableSet(new HashSet<String>(admitted.tokens.values()));}
-        /** Separate cleanup interval, admitted only by the original group's
-         * private live permit. Original first/last protected history and all
-         * original Binder/token exclusions stay intact; no old field is reset. */
-        synchronized Baseline contactsRetainedCopy(ContactsReadOnlyGroup.RetainedPermit permit)throws Exception{
-            need(permit!=null&&physicalPending==null&&physicalOffer==null&&!preservedSelectedHistory(),
-                    "CONTACTS_RETAINED_HISTORY_UNRESOLVED");
-            permit.require(this,first.target);return new Baseline(this,permit);
-        }
-        private Baseline(Baseline original,ContactsReadOnlyGroup.RetainedPermit permit)throws Exception{
-            permit.require(original,original.first.target);
-            first=original.first;last=original.last;firstAt=original.firstAt;lastAt=original.lastAt;
-            originalIds=original.originalIds;originalTokens=original.originalTokens;
-            ownedTokens.putAll(original.ownedTokens);retained.putAll(original.retained);
-            physicalHistoryChanged=original.physicalHistoryChanged;presentationChanged=original.presentationChanged;
-            // This fresh cleanup view must pass the same original protected
-            // comparisons again. The failed business Baseline is never changed.
-        }
         @Override public synchronized boolean currentDormantHistory(){return first.selectedLaunchEvidence.isEmpty()&&!first.dormant.isEmpty();}
         @Override public synchronized boolean currentUnassignedHistory(){return !first.selectedLaunchEvidence.isEmpty();}
         private boolean preservedSelectedHistory(){return currentDormantHistory()||currentUnassignedHistory();}
@@ -1356,6 +1339,10 @@ public final class PublicProfileRecentHistory {
             return complete;
         }
         public synchronized Set<Integer> observedIds(){return Collections.unmodifiableSet(new LinkedHashSet<Integer>(last.census.allIds));}
+        synchronized ContactsCleanupHistory beginContactsCleanup(ContactsReadOnlyGroup.Read read)throws Exception{
+            read.requireRetirement(this);need(first.target.same(read.plan().selected),"CONTACTS_RETAINED_HISTORY_SELECTED_TARGET");
+            return new ContactsCleanupHistory(this,read);
+        }
         @Override public synchronized ProfileOwnedTask.RetainedRecentHistory beginRetainedCleanup(String raw,ProfileInstallation target,
                 BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,int display,long elapsed)throws Exception{
             return beginRetainedCleanup(raw,target,root,leaf,display,elapsed,null);
@@ -1529,33 +1516,9 @@ public final class PublicProfileRecentHistory {
             Snapshot next=null;Set<Integer> own=read.ownedIds();long elapsed=read.began;
             try{
                 read.fresh();requireCurrent(elapsed);need(first.target.same(read.plan().selected),"CONTACTS_HISTORY_SELECTED_TARGET");
-                try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(read.raw)){
-                    next=new Snapshot(read.raw,first.target,parsed,null,null,null,null,null,null,null,null,null,null,read);
-                }
-                PublicOwnGroupPhysicalFence.RecentCensus current=next.census;
-                ProfileTaskPolicy.Snapshot scoped=read.global;
-                if(ProfileTaskFragments.required(current)){
-                    String activities=read.global.readPhysicalActivities(read.until);
-                    current=ProfileTaskFragments.resolveCurrent(current,activities,first.target,read.began,read.until,read.owner.platform::now);
-                }
-                current.requireHistoryCandidatesDetached(read.global.allIds);
-                if(PublicRetiredForeignObservation.required(current,first.target)){
-                    need(read.global.hasRetainedReader(),"CONTACTS_HISTORY_RETAINED_READER");
-                    PublicRetiredForeignObservation.Read foreign=read.global.readRetained(current,first.target,read.began,read.until,
-                            read.owner.platform::now,raw->{
-                                try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
-                                    return PublicOwnGroupPhysicalFence.inspectContactsRecents(raw,parsed,read);
-                                }
-                            });
-                    need(foreign!=null,"CONTACTS_HISTORY_RETAINED_READ");foreign.requireSnapshot(read.global);
-                    for(BackgroundOwnedSingleTask.Task child:read.children.values())foreign.outsideOwned(read.currentRoot,child,read.display());
-                    current=current.withRetainedForeign(foreign);scoped=scoped.withRetainedForeign(foreign);
-                }
-                current.requireRetiredResolved();scoped=scoped.forCurrentTargetPhysical(first.target,current);
-                if(current!=next.census)next=new Snapshot(next,current);
-                read.finish(current,scoped);
+                next=contactsSnapshot(read);PublicOwnGroupPhysicalFence.RecentCensus current=next.census;
                 for(Map.Entry<Integer,BackgroundOwnedSingleTask.Task> entry:read.retainedTasks().entrySet()){
-                    BackgroundOwnedSingleTask.Task t=entry.getValue();boolean leaf=t.parent>0;
+                    BackgroundOwnedSingleTask.Task t=entry.getValue();boolean leaf=read.isMember(t.id);
                     ProfileInstallation identity=leaf?read.plan().member(t.uid,t.intentComponent):first.target;
                     claim(t,identity,leaf,read.display());
                     String token=next.tokens.get(t.id);
@@ -2204,6 +2167,124 @@ public final class PublicProfileRecentHistory {
     /** Independent cleanup interval. Fully identified unrelated physical
      * presentation may advance; nonphysical and unresolved history remains
      * protected. The original business refusal is never reset. */
+    /** One complete Contacts read, shared by normal observation and the
+     * distinct retained interval. It never supplies a serialized authority. */
+    private static Snapshot contactsSnapshot(ContactsReadOnlyGroup.Read read)throws Exception{
+        read.fresh();ProfileInstallation target=read.plan().selected;Snapshot next;
+        try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(read.raw)){
+            next=new Snapshot(read.raw,target,parsed,null,null,null,null,null,null,null,null,null,null,read);
+        }
+        PublicOwnGroupPhysicalFence.RecentCensus current=next.census;ProfileTaskPolicy.Snapshot scoped=read.global;
+        if(ProfileTaskFragments.required(current)){
+            current=ProfileTaskFragments.resolveCurrent(current,read.fullActivities(),target,read.began,read.until,read.owner.platform::now);
+        }
+        current.requireHistoryCandidatesDetached(read.global.allIds);
+        if(PublicRetiredForeignObservation.required(current,target)){
+            need(read.global.hasRetainedReader(),"CONTACTS_HISTORY_RETAINED_READER");
+            PublicRetiredForeignObservation.Read foreign=read.global.readRetained(current,target,read.began,read.until,
+                    read.owner.platform::now,raw->{
+                        try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
+                            return PublicOwnGroupPhysicalFence.inspectContactsRecents(raw,parsed,read);
+                        }
+                    });
+            need(foreign!=null,"CONTACTS_HISTORY_RETAINED_READ");foreign.requireSnapshot(read.global);
+            for(BackgroundOwnedSingleTask.Task member:read.members.values())foreign.outsideOwned(read.currentRoot,member,read.display());
+            if(read.members.isEmpty())foreign.outsideOwned(read.currentRoot,null,read.display());
+            current=current.withRetainedForeign(foreign);scoped=scoped.withRetainedForeign(foreign);
+        }
+        current.requireRetiredResolved();scoped=scoped.forCurrentTargetPhysical(target,current);
+        if(current!=next.census)next=new Snapshot(next,current);read.finish(current,scoped);return next;
+    }
+    /** Current foreign history for a single original Group retirement. The
+     * failed normal Baseline is read only: no clear/advance/repair operation. */
+    static final class ContactsCleanupHistory {
+        private final Baseline original;
+        private final ContactsReadOnlyGroup owner;
+        private final Set<Integer> ids;
+        private final Map<Integer,BackgroundOwnedSingleTask.Task> originals;
+        private final Map<Integer,String> tokens=new LinkedHashMap<Integer,String>();
+        private final Snapshot first;
+        private Snapshot last;
+        private final long firstAt;
+        private long lastAt;
+        private int samples;
+        private boolean failed,physicalChanged,presentationChanged;
+        private final boolean oldFailed;
+        private final String oldEvidence;
+        ContactsCleanupHistory(Baseline original,ContactsReadOnlyGroup.Read read)throws Exception{
+            read.requireRetirement(original);this.original=original;owner=read.owner;oldFailed=original.failed;
+            oldEvidence=new JSONObject(original.evidence()).toString();
+            ids=Collections.unmodifiableSet(new LinkedHashSet<Integer>(read.ownedIds()));
+            originals=Collections.unmodifiableMap(new LinkedHashMap<Integer,BackgroundOwnedSingleTask.Task>(read.retainedTasks()));
+            need(ids.equals(originals.keySet())&&ids.size()>=1&&ids.size()<=3,"CONTACTS_RETAINED_OWNER_SET");
+            for(BackgroundOwnedSingleTask.Task task:originals.values()){
+                need(!original.originalIds.contains(task.id)&&task.token!=null&&task.display==read.display(),"CONTACTS_RETAINED_PREEXISTED");
+                BackgroundOwnedSingleTask.Task old=original.retained.get(task.id);
+                need(old==null||old.user==task.user&&old.uid==task.uid&&old.parent==task.parent&&old.display==task.display
+                        &&Objects.equals(old.token,task.token),"CONTACTS_RETAINED_ORIGINAL_BINDER_CHANGED");
+                String token=original.ownedTokens.get(task.id);if(token!=null)tokens.put(task.id,token);
+            }
+            firstAt=lastAt=read.began;first=checked(read);last=first;samples=1;requireOldUnchanged();
+        }
+        private void requireOldUnchanged(){
+            need(original.failed==oldFailed&&oldEvidence.equals(new JSONObject(original.evidence()).toString()),
+                    "CONTACTS_RETAINED_OLD_HISTORY_CHANGED");
+        }
+        private Snapshot checked(ContactsReadOnlyGroup.Read read)throws Exception{
+            read.requireRetirement(original);need(read.owner==owner&&!failed&&ids.equals(read.ownedIds()),
+                    "CONTACTS_RETAINED_INTERVAL_REBOUND");
+            for(Map.Entry<Integer,BackgroundOwnedSingleTask.Task> entry:read.retainedTasks().entrySet()){
+                BackgroundOwnedSingleTask.Task first=originals.get(entry.getKey()),now=entry.getValue();
+                need(first!=null&&first.user==now.user&&first.uid==now.uid&&first.parent==now.parent
+                        &&first.display==now.display&&Objects.equals(first.token,now.token),"CONTACTS_RETAINED_BINDER_CHANGED");
+            }
+            Snapshot next=contactsSnapshot(read);
+            for(Map.Entry<Integer,String> entry:next.tokens.entrySet()){
+                int id=entry.getKey();String token=entry.getValue();
+                if(ids.contains(id)){
+                    need(!original.originalTokens.contains(token),"CONTACTS_RETAINED_TOKEN_PREEXISTED");
+                    String old=tokens.get(id);need(old==null||old.equals(token),"CONTACTS_RETAINED_TOKEN_CHANGED");
+                    for(Map.Entry<Integer,String> other:tokens.entrySet())need(other.getKey()==id||!other.getValue().equals(token),
+                            "CONTACTS_RETAINED_TOKEN_REUSED");
+                    tokens.put(id,token);
+                }else need(!tokens.containsValue(token),"CONTACTS_RETAINED_FOREIGN_TOKEN_COLLISION");
+            }
+            for(PublicOwnGroupPhysicalFence.RecentRecord row:next.census.records.values())if(!ids.contains(row.task))
+                need(row.display!=read.display()&&!ids.contains(row.root),"CONTACTS_RETAINED_FOREIGN_DISPLAY");
+            next.requireForeign(ids);read.fresh();requireOldUnchanged();return next;
+        }
+        void observe(ContactsReadOnlyGroup.Read read)throws Exception{
+            try{
+                need(read.began>=lastAt,"CONTACTS_RETAINED_CLOCK_REVERSED");Snapshot next=checked(read);
+                long now=read.owner.platform.now();read.fresh();
+                first.sameProtectedHistory(next,ids,(now-firstAt)/1000+2);
+                last.sameProtectedHistory(next,ids,(now-lastAt)/1000+2);
+                physicalChanged|=!last.physicalHistory(ids).equals(next.physicalHistory(ids));
+                presentationChanged|=!last.census.recentsPresentation().equals(next.census.recentsPresentation())||last.hiddenField!=next.hiddenField;
+                last=next;lastAt=now;samples++;requireOldUnchanged();
+            }catch(Exception error){failed=true;throw error;}
+        }
+        boolean absent(ContactsReadOnlyGroup.Read read)throws Exception{
+            read.requireRetirement(original);requireOldUnchanged();
+            if(failed||read.owner!=owner||samples<2)return false;
+            for(int id:ids)if(last.census.allIds.contains(id)||read.global.allIds.contains(id))return false;
+            return true;
+        }
+        Map<String,Object> evidence(){
+            requireOldUnchanged();Map<String,Object> out=new LinkedHashMap<String,Object>();
+            out.put("schema","hepta.contacts-retained-history.v1");out.put("plan_sha256",owner.plan.sha256);
+            out.put("original_history_refusal_latched",oldFailed);out.put("original_history_unchanged",true);
+            out.put("original_history_evidence_sha256",ProfileIdentity.sha(oldEvidence));
+            out.put("started_elapsed_ms",firstAt);out.put("finished_elapsed_ms",lastAt);out.put("samples",samples);
+            out.put("baseline_raw_sha256",first.census.rawSha256);out.put("current_raw_sha256",last.census.rawSha256);
+            out.put("protected_history_sha256",ProfileIdentity.sha(first.protectedHistory(ids)));
+            out.put("current_protected_history_sha256",ProfileIdentity.sha(last.protectedHistory(ids)));
+            out.put("owned_task_ids",new ArrayList<Integer>(ids));out.put("nonphysical_history_preserved",!failed);
+            out.put("physical_history_frozen",false);out.put("unrelated_physical_history_changes_observed",physicalChanged);
+            out.put("recents_presentation_changes_observed",presentationChanged);out.put("serialized_task_ids_grant_authority",false);
+            return Collections.unmodifiableMap(out);
+        }
+    }
     private static final class CleanupHistory implements ProfileOwnedTask.RetainedRecentHistory {
         private final ProfileInstallation target;private final int display;
         private final BackgroundOwnedSingleTask.Task root,leaf;

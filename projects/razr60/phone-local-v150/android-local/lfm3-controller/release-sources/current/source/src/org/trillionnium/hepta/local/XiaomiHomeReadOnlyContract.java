@@ -233,5 +233,112 @@ final class XiaomiHomeReadOnlyContract {
             return detail.put("user_message",user);
         }catch(Exception unavailable){return null;} // Optional diagnostics never replace the original exception.
     }
+
+    /** Optional presentation from this Run's already-persisted terminal snapshot.
+     * It never reclassifies a workflow phase or creates a retry/input permission. */
+    static JSONObject productFailureDetail(Throwable original,JSONObject workflow,JSONArray readiness,
+            String task,String generation,String targetSha,int actions,
+            GeneralAppSession.LastObservation.Snapshot terminalObservation){
+        JSONObject previous=productFailureDetail(original,workflow,readiness,task,generation,targetSha,actions);
+        if(previous==null||terminalObservation==null)return previous;
+        try{
+            String code="PRODUCT_SEARCH_WORKFLOW_RESULTS_PENDING_PAGE_UNKNOWN";
+            if(!code.equals(previous.optString("deepest_code"))||!previous.getBoolean("cause_chain_complete")
+                    ||!code.equals(workflow.getString("failure_code")))return previous;
+            JSONObject binding=workflow.getJSONObject("binding"),observed=terminalObservation.copy();
+            need(ProductSearchWorkflow.SCHEMA.equals(workflow.getString("schema"))
+                    &&ProductSearchWorkflow.PACKAGE.equals(binding.getString("target_package"))
+                    &&ProductSearchWorkflow.PACKAGE.equals(observed.getString("package"))
+                    &&!workflow.getBoolean("goal_verified")&&!observed.getBoolean("goal_verified")
+                    &&!workflow.getBoolean("automatic_retry")&&!workflow.getBoolean("terminal_record_grants_authority")
+                    &&observed.getBoolean("complete")&&!observed.getBoolean("observation_alone_grants_input")
+                    &&"complete_unchanged_graph".equals(observed.getString("graph_consistency"))
+                    &&workflow.getInt("physical_input_count")==0&&observed.getInt("physical_input_count")==0,
+                    "ERROR_PRESENTATION_SCOPE");
+            for(String key:new String[]{"task_id","generation","owner_sha256","authorization_sha256","target_sha256"})
+                need(binding.getString(key).equals(observed.getString(key)),"ERROR_PRESENTATION_IDENTITY");
+            JSONArray reads=workflow.getJSONArray("fresh_observations"),children=workflow.getJSONArray("children");
+            JSONObject last=reads.getJSONObject(reads.length()-1),prior=reads.getJSONObject(reads.length()-2);
+            need(reads.length()<=ProductSearchWorkflow.MAX_CAPTURES&&actions==children.length()
+                    &&actions==workflow.getInt("child_dispatch_calls")&&actions==workflow.getInt("accepted_child_inputs")
+                    &&actions>=ProductSearchWorkflow.INPUTS&&actions<=ProductSearchWorkflow.MAX_INPUTS_WITH_INITIAL_BACK
+                    &&"RESULTS_PENDING".equals(prior.getString("phase"))&&"UNAVAILABLE".equals(last.getString("phase"))
+                    &&!last.getBoolean("independently_verified")&&!last.getBoolean("this_task_submitted_query_verified"),
+                    "ERROR_PRESENTATION_LAST_FAILED_READ");
+            for(String key:new String[]{"observation_id","graph_sha256","window_set_sha256"})
+                need(last.getString(key).equals(observed.getString(key)),"ERROR_PRESENTATION_READ_MATCH");
+            int display=observed.getInt("display_id"),window=observed.getInt("window_id"),androidTask=observed.getInt("task_id_android");
+            long started=observed.getLong("started_elapsed_ms"),finished=observed.getLong("finished_elapsed_ms");
+            need(display>1&&display==binding.getInt("display_id")&&window>=0&&window==last.getInt("window_id")
+                    &&androidTask>0&&androidTask==last.getInt("task_id_android")
+                    &&started==last.getLong("started_elapsed_ms")&&finished==last.getLong("completed_elapsed_ms")
+                    &&terminalObservation.id.equals(last.getString("observation_id"))&&terminalObservation.finished==finished
+                    &&finished>=started&&finished-started<=ProductSearchWorkflow.MAX_FRAME_AGE_MS,
+                    "ERROR_PRESENTATION_RECORDED_FRAME");
+            JSONObject wait=workflow.getJSONObject("results_wait");
+            JSONArray pending=wait.getJSONArray("pending_observation_ids");
+            need("hepta.product-submitted-results-wait.v1".equals(wait.getString("schema"))
+                    &&pending.length()>0&&pending.getString(pending.length()-1).equals(prior.getString("observation_id"))
+                    &&wait.getInt("task_id_android")==androidTask&&!wait.getBoolean("input_or_model_replayed")
+                    &&!wait.getBoolean("workflow_or_task_deadline_extended")&&!wait.getBoolean("grants_action_authority")
+                    &&started>=wait.getLong("submitted_elapsed_ms")&&finished<=wait.getLong("pending_deadline_elapsed_ms")
+                    &&finished<=workflow.getLong("deadline_elapsed_ms")&&finished<binding.getLong("original_work_deadline"),
+                    "ERROR_PRESENTATION_ORIGINAL_WAIT");
+            JSONObject before=observed.getJSONObject("window_before"),after=observed.getJSONObject("window_after");
+            for(JSONObject ownership:new JSONObject[]{before,after})
+                need(generation.equals(ownership.getString("generation"))&&targetSha.equals(ownership.getString("target_identity_sha256"))
+                        &&ownership.getInt("display_id")==display&&ownership.getInt("window_id")==window
+                        &&ownership.getInt("task_id")==androidTask&&ownership.getInt("parent_task_id")>0
+                        &&ownership.getInt("full_uid")==binding.getInt("target_uid")
+                        &&ownership.getLong("observed_elapsed_ms")>=started&&ownership.getLong("observed_elapsed_ms")<=finished
+                        &&ownership.getLong("expires_elapsed_ms")>finished,"ERROR_PRESENTATION_RECORDED_OWNERSHIP");
+            need(before.getString("task_token_id").equals(after.getString("task_token_id"))
+                    &&before.getInt("parent_task_id")==after.getInt("parent_task_id"),"ERROR_PRESENTATION_SAME_RECORDED_TASK");
+            String message=exactRecordedDataError(observed,display,window,androidTask);
+            JSONObject detail=new JSONObject(previous.toString());
+            detail.put("app_error_observation",new JSONObject().put("schema","hepta.product-app-error-observation.v1")
+                    .put("kind","xiaomi_data_error_dialog").put("package",ProductSearchWorkflow.PACKAGE).put("message",message)
+                    .put("observation_id",terminalObservation.id).put("observation_sha256",terminalObservation.sha256)
+                    .put("graph_sha256",observed.getString("graph_sha256")).put("window_set_sha256",observed.getString("window_set_sha256"))
+                    .put("display_id",display).put("window_id",window).put("task_id_android",androidTask)
+                    .put("finished_elapsed_ms",finished).put("display_only",true).put("grants_action_authority",false)
+                    .put("business_verified",false).put("network_cause_verified",false).put("automatic_retry",false));
+            return detail.put("user_message","小米商城显示“"+message+"”。本次查询未取得可核验的商品结果；具体网络或服务原因尚未确认，原始错误与清理状态保留。");
+        }catch(Exception unavailable){return previous;}
+    }
+    private static String exactRecordedDataError(JSONObject observed,int display,int window,int task)throws Exception{
+        JSONArray rows=observed.getJSONArray("nodes"),windows=observed.getJSONArray("window_set");
+        need(rows.length()==2&&windows.length()==1&&observed.getJSONArray("click_nodes").length()==0
+                &&observed.getJSONArray("editable_nodes").length()==0&&observed.getJSONObject("action_policy").length()==0,
+                "ERROR_PRESENTATION_EXACT_DIALOG");
+        CtripFlightFields.Tree tree=new CtripFlightFields.Tree(rows,window);
+        CtripFlightFields.Node root=tree.path("0"),message=tree.path("0/0");
+        need(root.parent.isEmpty()&&root.children==1&&root.resource.isEmpty()&&root.text.isEmpty()
+                &&"android.widget.FrameLayout".equals(root.clazz)&&root.left>=0&&root.top>=0
+                &&root.right>root.left&&root.right<=8192&&root.bottom>root.top&&root.bottom<=8192
+                &&root.id.equals(message.parent)&&message.children==0&&message.within(root)
+                &&"android.widget.TextView".equals(message.clazz)&&"com.xiaomi.shop:id/title".equals(message.resource)
+                &&"数据错误，请检查网络是否正常".equals(message.text),"ERROR_PRESENTATION_LITERAL_DIALOG");
+        int[][] expected={{4,8,64,16908342},{4,8,64,256,512,131072,16908342}};
+        for(int i=0;i<2;i++){
+            JSONObject raw=rows.getJSONObject(i);
+            need((i==0?root.id:message.id).equals(raw.getString("id"))&&raw.getBoolean("visible")
+                    &&raw.getBoolean("enabled")&&raw.getString("description").isEmpty()&&raw.getString("hint").isEmpty(),
+                    "ERROR_PRESENTATION_VISIBLE_LITERAL");
+            for(String field:new String[]{"showing_hint_text","clickable","editable","password","scrollable",
+                    "heading","collection","focused","selected","checkable","checked"})
+                need(!raw.getBoolean(field),"ERROR_PRESENTATION_NON_INTERACTIVE");
+            JSONArray actions=raw.getJSONArray("actions");need(actions.length()==expected[i].length,"ERROR_PRESENTATION_ACTIONS");
+            for(int j=0;j<expected[i].length;j++)need(actions.getInt(j)==expected[i][j],"ERROR_PRESENTATION_ACTIONS");
+        }
+        JSONObject w=windows.getJSONObject(0);
+        need(w.getInt("display")==display&&w.getInt("id")==window&&w.getInt("task")==task
+                &&w.getInt("type")==1&&w.getInt("layer")==0&&w.getInt("root_window")==window
+                &&w.getBoolean("focused")&&w.getBoolean("root_refreshed")&&w.getString("title").isEmpty()
+                &&ProductSearchWorkflow.PACKAGE.equals(w.getString("package"))
+                &&(root.left+" "+root.top+" "+root.right+" "+root.bottom).equals(w.getString("bounds")),
+                "ERROR_PRESENTATION_RECORDED_WINDOW");
+        w.getBoolean("active");return message.text;
+    }
     private static void need(boolean value,String reason){if(!value)throw new IllegalArgumentException("XIAOMI_HOME_READONLY_"+reason);}
 }

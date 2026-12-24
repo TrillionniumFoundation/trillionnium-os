@@ -199,10 +199,17 @@ final class GeneralAppStartPresentation {
                 ||lines[0].equals("本次任务退出尚未确认，原始记录保留，请先点击停止核验模型，再使用通用任务清理。")
                 ||lines[0].equals("本次任务在创建应用空间前结束，原模型退出尚未确认。原记录保留；请点击停止核验原模型清理。")))return null;
         String reason=lines[1];
+        // This exact third line is emitted only by the bounded Product failure diagnostic.
+        // Keep the original machine error and cleanup facts in the complete details.
+        if(lines.length==3&&"本次任务已结束，后台空间和模型已退出。".equals(lines[0])
+                &&"PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_RESULTS_PENDING_PAGE_UNKNOWN".equals(reason)
+                &&"小米商城显示“数据错误，请检查网络是否正常”。本次查询未取得可核验的商品结果；具体网络或服务原因尚未确认，原始错误与清理状态保留。".equals(lines[2]))return lines[2];
         if("GENERAL_CALENDAR_READING_TARGET_PRICE_CONFIDENCE".equals(reason))
             return "目标日期旁的票价未能可靠识别，本次机票查询未得到已核验结果。请查看原始详情，或在携程手动核对；确认退出完成后，再决定是否重新查询。";
         if("GENERAL_APP_FOCUSED_WINDOW_AMBIGUOUS".equals(reason))
             return "无法唯一确认目标应用的当前窗口，任务已停止。请查看原始详情和应用状态；确认退出完成后再决定是否重新开始。";
+        if("PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_APP_REPORTED_DATA_ERROR".equals(reason))
+            return "应用报告数据错误，并提示检查网络。本次商品查询已停止，最终商品结果尚未确认。建议检查网络及应用状态；确认退出完成后再决定是否重新查询，系统不会自动重试。";
         if("PRODUCT_SEARCH_WORKFLOW_STOPPED_StaleFrame".equals(reason))
             return "商品页面在核验期间发生变化，查询流程已停止，最终商品结果尚未确认。请先核对已有操作和原始详情；确认退出完成后再决定是否重新查询。";
         if("PRODUCT_SEARCH_WORKFLOW_STOPPED_IllegalStateException".equals(reason))

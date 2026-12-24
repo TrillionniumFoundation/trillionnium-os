@@ -10,8 +10,9 @@ import java.util.function.LongSupplier;
 final class RetainedProfileCleanupAttempt {
     interface Work {ProfileOwnedTask.RetainedCleanupProof run(long deadline)throws Exception;}
     interface ContactsWork {ContactsReadOnlyGroup.RetainedCleanupProof run(BrokerProtocol.RetainedCleanupRequest request)throws Exception;}
-    private ContactsReadOnlyGroup.RetainedCleanupProof contactsProof;
     private boolean contactsAttempt;
+    private ContactsReadOnlyGroup contactsOwner;
+    private ContactsReadOnlyGroup.RetainedCleanupProof contactsProof;
     interface GeneralWork {GeneralAppRetainedAbsence.Proof run(BrokerProtocol.RetainedCleanupRequest request)throws Exception;}
     interface UnlaunchedWork {GeneralAppUnlaunchedDisplayCleanup.Proof run(BrokerProtocol.RetainedCleanupRequest request)throws Exception;}
     interface PartialPrepareWork {ProfileOwnedTask.PartialPrepareProof run(BrokerProtocol.RetainedCleanupRequest request)throws Exception;}
@@ -69,35 +70,38 @@ final class RetainedProfileCleanupAttempt {
         finally{synchronized(this){finishedAt=clock.getAsLong();finished=true;}}
     }
     synchronized ProfileOwnedTask.RetainedCleanupProof completedProof(){return finished?proof:null;}
-    void runContacts(ContactsWork work)throws Exception{
+    void runContacts(ContactsReadOnlyGroup owner,ContactsWork work)throws Exception{
         final BrokerProtocol.RetainedCleanupRequest exact;
         synchronized(this){
-            if(request==null||entered||work==null||retiredOwnerRequest!=null)throw new BrokerProtocol.Refusal("RETAINED_CLEANUP_ALREADY_ENTERED");
-            entered=true;contactsAttempt=true;exact=request;
+            if(request==null||retiredOwnerRequest!=null||entered||work==null||owner==null||config.generalAppLease
+                    ||config.protocolVersion()!=BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION)
+                throw new BrokerProtocol.Refusal("CONTACTS_RETAINED_CLEANUP_ALREADY_ENTERED_OR_DOMAIN");
+            entered=true;contactsAttempt=true;contactsOwner=owner;exact=request;
         }
         try{
             if(clock.getAsLong()>=exact.deadline)throw new BrokerProtocol.Refusal("RETAINED_CLEANUP_DEADLINE");
             ContactsReadOnlyGroup.RetainedCleanupProof result=work.run(exact);
-            if(result==null)throw new BrokerProtocol.Refusal("CONTACTS_RETAINED_PROOF_MISSING");
+            if(result==null||!owner.ownsRetainedCleanupProof(result))throw new BrokerProtocol.Refusal("CONTACTS_RETAINED_ORIGINAL_PROOF");
             result.requireRequest(exact);
             synchronized(this){
-                long completedAt=clock.getAsLong();
-                if(completedAt>=exact.deadline)throw new BrokerProtocol.Refusal("CONTACTS_RETAINED_PROOF_LATE");
-                contactsProof=result;finishedAt=completedAt;finished=true;
+                long at=clock.getAsLong();if(at>=exact.deadline)throw new BrokerProtocol.Refusal("CONTACTS_RETAINED_PROOF_LATE");
+                contactsProof=result;finishedAt=at;finished=true;
             }
         }catch(Exception error){synchronized(this){failure=error.getMessage()==null?error.getClass().getSimpleName():error.getMessage();}throw error;}
         finally{synchronized(this){if(!finished){finishedAt=clock.getAsLong();finished=true;}}}
     }
     synchronized ContactsReadOnlyGroup.RetainedCleanupProof completedContactsProof(){return finished?contactsProof:null;}
     private Map<String,Object> contactsEvidence(){
-        Map<String,Object> out=new LinkedHashMap<String,Object>();
-        out.put("schema","hepta.contacts-retained-cleanup-attempt.v1");out.put("request",request.evidence());
-        out.put("claimed",true);out.put("entered",entered);out.put("finished",finished);out.put("finished_elapsed_ms",finishedAt);
-        out.put("current_absence_verified",finished&&contactsProof!=null);out.put("failure",failure==null?org.json.JSONObject.NULL:failure);
-        out.put("interval",contactsProof==null?org.json.JSONObject.NULL:contactsProof.evidence());
-        out.put("business_admission_restored",false);out.put("business_deadline_extended",false);
-        out.put("old_failure_rewritten",false);out.put("request_replayed",false);
-        return Collections.unmodifiableMap(out);
+        Map<String,Object> value=new LinkedHashMap<String,Object>();
+        value.put("schema","hepta.contacts-retained-cleanup-attempt.v1");value.put("request",request==null?null:request.evidence());
+        value.put("plan_sha256",contactsOwner.plan.sha256);value.put("claimed",request!=null);value.put("entered",entered);
+        value.put("finished",finished);value.put("finished_elapsed_ms",finishedAt);
+        value.put("current_absence_verified",finished&&contactsProof!=null);
+        value.put("failure",failure==null?org.json.JSONObject.NULL:failure);
+        value.put("interval",contactsProof==null?org.json.JSONObject.NULL:contactsProof.evidence());
+        value.put("business_admission_restored",false);value.put("business_deadline_extended",false);
+        value.put("old_failure_rewritten",false);value.put("request_replayed",false);
+        return Collections.unmodifiableMap(value);
     }
     void runGeneral(GeneralWork work)throws Exception{
         final BrokerProtocol.RetainedCleanupRequest exact;

@@ -62,6 +62,10 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     private String lastShownMobi048ProbeId;
     private Qwen4AppModelEngine qwen4Diagnostic;
     private GuiOwlModelOnlySession guiOwlModelOnly;
+    private LocalToolBenchmarkSession localToolBenchmark;
+    private Button runLocalToolBenchmark,runLocalToolBenchmarkReverse,stopLocalToolBenchmark,recoverLocalToolBenchmark;
+    private TextView localToolBenchmarkState;
+    private String localToolBenchmarkFeedback;
     private Button runGuiOwlModelOnly,stopGuiOwlModelOnly;
     private TextView guiOwlModelOnlyState;
     private String guiOwlModelOnlyFeedback;
@@ -190,6 +194,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         mobi048Diagnostic=app.mobi048Diagnostic();
         qwen4Diagnostic=app.qwen4Diagnostic();
         guiOwlModelOnly=app.guiOwlModelOnly();
+        localToolBenchmark=app.localToolBenchmark();
         explicitReadOnly=app.explicitReadOnlySession();explicitAgent=app.explicitAgentSession();generalApp=app.generalAppSession();
         contactsModelRead=app.contactsModelReadSession();
         try{generalSelection=GeneralAppPreferences.load(this);}catch(Exception invalid){generalFeedback="请重新选择通用任务的工作资料应用。";}
@@ -508,6 +513,19 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         acknowledgeMobi048=button("确认048诊断中断");diagnostics.addView(acknowledgeMobi048);
         acknowledgeMobi048.setOnClickListener(v -> confirmMobi048Recovery());
         if(getClass()==BackgroundControlActivity.class){
+            runLocalToolBenchmark=button("本地工具模型比较 · 正序");diagnostics.addView(runLocalToolBenchmark);
+            runLocalToolBenchmarkReverse=button("本地工具模型比较 · 反序");diagnostics.addView(runLocalToolBenchmarkReverse);
+            localToolBenchmarkState=text(localToolBenchmark.presentation(),12);diagnostics.addView(localToolBenchmarkState);
+            stopLocalToolBenchmark=button("停止本次模型比较");diagnostics.addView(stopLocalToolBenchmark);
+            recoverLocalToolBenchmark=button("核对并收尾原模型比较");diagnostics.addView(recoverLocalToolBenchmark);
+            recoverLocalToolBenchmark.setOnClickListener(v->recoverLocalToolBenchmarkFromOwner());
+            runLocalToolBenchmark.setOnClickListener(v->startLocalToolBenchmark(runLocalToolBenchmark,false));
+            runLocalToolBenchmarkReverse.setOnClickListener(v->startLocalToolBenchmark(runLocalToolBenchmarkReverse,true));
+            stopLocalToolBenchmark.setOnClickListener(v->{
+                if(controlUiCurrent()&&hasWindowFocus()&&stopLocalToolBenchmark.isShown()&&stopLocalToolBenchmark.isEnabled())
+                    localToolBenchmark.stopFromOwner((BackgroundControlActivity)this);
+                refresh(false);
+            });
             runGuiOwlModelOnly=button("GUI-Owl2B 8192 v2 只读资格");diagnostics.addView(runGuiOwlModelOnly);
             guiOwlModelOnlyState=text(guiOwlModelOnly.presentation(),12);diagnostics.addView(guiOwlModelOnlyState);
             stopGuiOwlModelOnly=button("停止 GUI-Owl2B 只读资格");diagnostics.addView(stopGuiOwlModelOnly);
@@ -610,6 +628,24 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         stopLiteRtQualification.setEnabled(owner&&LiteRt021ModelOnlyQualification.running());
         String retained=LiteRt021ModelOnlyQualification.currentStatus();
         liteRtQualificationState.setText(liteRtQualificationFeedback+(retained.isEmpty()?"":"\n"+retained));
+    }
+    private void recoverLocalToolBenchmarkFromOwner(){
+        if(getClass()!=BackgroundControlActivity.class||!controlUiCurrent()||!hasWindowFocus()
+                ||recoverLocalToolBenchmark==null||!recoverLocalToolBenchmark.isShown()||!recoverLocalToolBenchmark.isEnabled())return;
+        localToolBenchmarkFeedback=null;
+        try{localToolBenchmark.recoverFromOwnerButton((BackgroundControlActivity)this,()->{
+            if(!isFinishing()&&!isDestroyed())refresh(false);
+        });}catch(Exception refused){localToolBenchmarkFeedback=HeptaAccessibilityService.message(refused);}
+        refresh(false);
+    }
+    private void startLocalToolBenchmark(Button clicked,boolean reverse){
+        if(getClass()!=BackgroundControlActivity.class||!controlUiCurrent()||!hasWindowFocus()
+                ||clicked==null||!clicked.isShown()||!clicked.isEnabled())return;
+        localToolBenchmarkFeedback=null;
+        try{localToolBenchmark.startFromOwnerButton((BackgroundControlActivity)this,reverse,()->{
+            if(!isFinishing()&&!isDestroyed())refresh(false);
+        });}catch(Exception refused){localToolBenchmarkFeedback=HeptaAccessibilityService.message(refused);}
+        refresh(false);
     }
     private int dp(int value){return Math.round(value*getResources().getDisplayMetrics().density);}
     private TextView text(String value,int size){TextView view=new TextView(this);view.setText(value);view.setTextSize(size);view.setPadding(0,dp(5),0,dp(5));return view;}
@@ -933,7 +969,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             if(taskState!=null)taskState.setText(GeneralAppStartPresentation.EMPTY_TASK);
             return false;
         }
-        if(GuiOwlModelOnlySession.blocksWork(this)){refresh(false);taskState.setText("本地只读资格仍在运行或清理未确认；普通任务未开始。");return false;}
+        if((GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this))){refresh(false);taskState.setText("本地只读资格仍在运行或清理未确认；普通任务未开始。");return false;}
         if(generalMode())return beginGeneralTask(owner,source);
         try{
             if(tasks.isRunning()||tasks.isBlocked()||engine.isBusy())throw new IllegalStateException("已有本地请求正在运行或退出状态待确认");
@@ -1267,7 +1303,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             boolean modelReady=configReady&&cachedModelFilePresent&&GeneralAppSession.generalToolsConfiguration(runtime)
                     &&(!automatic||GeneralAppSession.generalAutomaticToolsConfiguration(runtime));
             boolean ready=accessibilityReady&&(automatic||selected)&&modelReady&&budget!=null&&!generalBudgetWriteFailed&&generalUiIdle(false,false);
-            boolean qualificationBusy=GuiOwlModelOnlySession.blocksWork(this);
+            boolean qualificationBusy=(GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this));
             boolean hasTask=GeneralAppStartPresentation.hasTask(taskInput.getText().toString());
             startTask.setEnabled(GeneralAppStartPresentation.enabled(ready&&!qualificationBusy,taskInput.getText().toString()));startReadiness=null;
             // Keep the original admission, with an additional empty-task refusal.
@@ -2139,6 +2175,13 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
     }
     private void refresh(boolean inspectModelFile){
         if(recoveryOnlyMode){if(recoveryOnlyUi!=null)recoveryOnlyUi.refresh();return;}
+        if(runLocalToolBenchmark!=null&&localToolBenchmark!=null){
+            boolean diagnosticIdle=((LocalProbeApplication)getApplication()).canStartLocalToolBenchmark();
+            runLocalToolBenchmark.setEnabled(diagnosticIdle);runLocalToolBenchmarkReverse.setEnabled(diagnosticIdle);
+            stopLocalToolBenchmark.setEnabled(localToolBenchmark.coordinatorBusy());
+            recoverLocalToolBenchmark.setEnabled(((LocalProbeApplication)getApplication()).canRecoverLocalToolBenchmark());
+            localToolBenchmarkState.setText(localToolBenchmarkFeedback==null?localToolBenchmark.presentation():localToolBenchmarkFeedback);
+        }
         if(runGuiOwlModelOnly!=null&&guiOwlModelOnly!=null){
             runGuiOwlModelOnly.setEnabled(((LocalProbeApplication)getApplication()).canStartGuiOwlModelOnly());
             stopGuiOwlModelOnly.setEnabled(guiOwlModelOnly.isBusy());
@@ -2215,7 +2258,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         localModelSettingsState.setText(settingsPresentation+"\n设置只使用本机文件；不自动回退 CPU。内存门槛不是实测峰值。"
                 +(automaticStartDiagnostics==null?"":"\n自动任务准备："+automaticStartDiagnostics));
         taskState.setText(TaskDisplayText.forStatus(automaticState==null?tasks.state():automaticState));taskLog.setText(tasks.log());
-        boolean busy=ContactsModelReadSession.blocksWork(this)||GuiOwlModelOnlySession.blocksWork(this)||tasks.isRunning()||engine.isBusy()||profileCatalogueLoading||automaticStartPending()
+        boolean busy=ContactsModelReadSession.blocksWork(this)||(GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this))||tasks.isRunning()||engine.isBusy()||profileCatalogueLoading||automaticStartPending()
                 ||explicitReadOnly!=null&&explicitReadOnly.running()||explicitAgent!=null&&explicitAgent.running()||generalApp!=null&&(generalApp.running()||generalApp.catalogueCleanupPending());
         backgroundPermissionState.setText("独立 root 权限核验记录\n"+backgroundPermission.state());
         boolean recoveryAvailable=tasks.canAcknowledgeInterruption();
@@ -2257,7 +2300,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         pickBackgroundApps.setText(backgroundError==null
                 ?(backgroundPackages.isEmpty()?"选择后台应用范围":"后台范围："+backgroundPackages.size()+" 个应用（更改）")
                 :"后台应用范围（需重新确认）");
-        stopTask.setEnabled(!GuiOwlModelOnlySession.blocksWork(this)&&(automaticStartPending()||(busy&&!modelSettings.isBusy()&&!modelImport.isBusy())));
+        stopTask.setEnabled(!(GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this))&&(automaticStartPending()||(busy&&!modelSettings.isBusy()&&!modelImport.isBusy())));
         runText.setEnabled(configurationReady&&!visualProfile&&!busy&&!tasks.isBlocked());
         runMobi048.setEnabled(!busy&&!profileCatalogueLoading&&!automaticStartPending()&&modelApp.canStartMobi048Diagnostic());
         acknowledgeMobi048.setVisibility(mobi048Diagnostic.isBlocked()?View.VISIBLE:View.GONE);
@@ -2357,7 +2400,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             new TaskStartReadiness.Diagnostic(uiVenusDiagnostic.isBlocked(),"UI-Venus",uiVenusDiagnostic.recoveryMessage(),
                     "查看 UI-Venus 诊断记录；原进程退出与清理未确认前不能开始新任务。",TaskStartReadiness.Target.UI_VENUS)};
         startReadiness=TaskStartReadiness.from(value);
-        startTask.setEnabled(GeneralAppStartPresentation.enabled(startReadiness.canStart&&!GuiOwlModelOnlySession.blocksWork(this),taskInput.getText().toString()));
+        startTask.setEnabled(GeneralAppStartPresentation.enabled(startReadiness.canStart&&!(GuiOwlModelOnlySession.blocksWork(this)||LocalToolBenchmarkSession.blocksWork(this)),taskInput.getText().toString()));
         boolean emptyTask=startReadiness.canStart&&!GeneralAppStartPresentation.hasTask(taskInput.getText().toString());
         startReadinessTitle.setText(emptyTask?"请输入本次任务":startReadiness.title());
         startReadinessMessage.setText(emptyTask?GeneralAppStartPresentation.EMPTY_TASK:startReadiness.message());
@@ -2472,6 +2515,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
         if(noteResults!=null)noteResults.detach();
         if(liteRtQualification!=null)liteRtQualification.cancel();
         if(guiOwlModelOnly!=null)guiOwlModelOnly.ownerDetached(this);
+        if(localToolBenchmark!=null)localToolBenchmark.ownerDetached(this);
         if(recoverGeneralApp!=null)recoverGeneralApp.removeCallbacks(generalRecoveryExpiryRefresh);
         generalChoiceEpoch++;
         if(generalApp!=null)generalApp.removeListener(this);

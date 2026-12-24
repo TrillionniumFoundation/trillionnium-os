@@ -1085,7 +1085,7 @@ public final class BackgroundDisplayBroker {
                 profilePlatform=new ProfileTaskPlatform(activityTasks,options,displayId,profilePackages,
                         config.profileTarget,()->profileActiveGuard(),()->profileDeadline(),true);
                 contactsReadOnlyGroup=new ContactsReadOnlyGroup(profilePlatform,contactsReadOnlyPlan,
-                        config.generation,r.requestId,displayId,publicProfileHistory);
+                        config.generation,r.requestId,displayId,publicProfileHistory,config.publicOwnGroupScope.sha256);
                 effectInFlight=true;try{contactsReadOnlyGroup.prepare();}finally{effectInFlight=false;}
                 guard(r,true);contactsReadOnlyGroup.beforeDispatch();
                 profileRequestDispatched=true;effectInFlight=true;
@@ -3023,15 +3023,30 @@ public final class BackgroundDisplayBroker {
                 publicOwnGroupFramework!=null&&publicOwnGroupFramework.hasFrozenIdentity(),
                 generalProfileLaunchAttempted,contactsReadOnlyGroup!=null);
     }
+    /** Only the exact retired Contacts owner may confirm a previously
+     * entered display release. It grants no replay and no business admission. */
+    private boolean contactsReleasedRetainedReady(){
+        final ContactsReadOnlyGroup original=contactsReadOnlyGroup;
+        return !config.generalAppLease&&config.protocolVersion()==BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION
+                &&config.retainedCleanupTokenSha256!=null&&config.publicOwnGroupScope!=null&&config.profileTarget!=null
+                &&contactsReadOnlyPlan!=null&&profileOwnedTask==null&&original!=null&&original.display==displayId
+                &&original.plan.sha256.equals(contactsReadOnlyPlan.sha256)&&original.plan.selected.same(config.profileTarget)
+                &&original.releasedRetainedReady()&&profileDisplayReleaseAttempted
+                &&publicAdmissionRetired.get()&&closing.get()&&!serve&&!createInFlight&&!effectInFlight
+                &&cleanupDone.getCount()==0&&retainedWatchdogHoldPublished
+                &&publicSurfaceRetirement.originalDetachCompleted()&&profileCustody.unknownRetained()
+                &&virtual!=null&&virtual==publicCreateReturnedHandle
+                &&publicOwnGroupFramework!=null&&publicOwnGroupFramework.hasFrozenIdentity();
+    }
     /** A distinct retired-state endpoint. It never sets serve, clears closing,
      * reopens the business socket, resets expiry, or prints another old terminal. */
     private void startRetainedCleanupServer(){
-        // The original postlaunch gate is unchanged. Only the separate General
-        // no-effect branch may observe an already absent or never-returned VD.
-        if(!generalUnlaunchedRetainedReady()&&!generalRetiredOwnerReady()){
+        // The original postlaunch gate is unchanged. Separate cleanup-only
+        // owners may confirm absence without repeating an earlier VD release.
+        if(!generalUnlaunchedRetainedReady()&&!generalRetiredOwnerReady()&&!contactsReleasedRetainedReady()){
         if(config.retainedCleanupTokenSha256==null||config.publicOwnGroupScope==null||config.profileTarget==null
                 ||!publicAdmissionRetired.get()||!closing.get()||serve||createInFlight||effectInFlight
-                ||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished||(profileDisplayReleaseAttempted&&!config.generalAppLease&&contactsReadOnlyGroup==null)
+                ||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished||(profileDisplayReleaseAttempted&&!config.generalAppLease)
                 ||!publicSurfaceRetirement.originalDetachCompleted()||!profileCustody.retain())return;
         }
         if(!retainedCleanupServerStarted.compareAndSet(false,true))return;
@@ -3071,7 +3086,8 @@ public final class BackgroundDisplayBroker {
                             }
                             if(!replyDone.get())try{exactPeer.close();}catch(IOException ignored){}
                         },"HeptaRetainedCleanupReplyDeadline");closer.setDaemon(true);closer.start();
-                        ProfileOwnedTask original=profileOwnedTask;final ContactsReadOnlyGroup contactsOriginal=contactsReadOnlyGroup;
+                        ProfileOwnedTask original=profileOwnedTask;
+                        final ContactsReadOnlyGroup originalContacts=contactsReadOnlyGroup;
                         // This separate interval can archive late normal-worker observations.
                         // It never rewrites the already captured two-line original broker output.
                         final boolean generalUnlaunched=generalRetainedAbsence!=null&&!generalProfileLaunchAttempted
@@ -3079,13 +3095,13 @@ public final class BackgroundDisplayBroker {
                         final boolean unlaunchedDisplay=generalUnlaunched&&generalUnlaunchedDisplayCleanup!=null
                                 &&virtual!=null&&virtual==publicCreateReturnedHandle&&!profileDisplayReleaseAttempted;
                         final boolean partialPrepare=!generalUnlaunched&&generalPartialPrepareRetainedCandidate();
-                        JSONObject priorDiagnostic=generalUnlaunched||partialPrepare||contactsOriginal!=null?null:retainedProfileLateDiagnostic();
+                        JSONObject priorDiagnostic=generalUnlaunched||partialPrepare||originalContacts!=null?null:retainedProfileLateDiagnostic();
                         try{
                             if(retiredOwner!=null)retainedCleanupAttempt.run(this::cleanupRetiredGeneralOwner);
                             else if(unlaunchedDisplay)retainedCleanupAttempt.runUnlaunched(generalUnlaunchedDisplayCleanup,this::cleanupGeneralUnlaunchedDisplay);
                             else if(generalUnlaunched)retainedCleanupAttempt.runGeneral(this::confirmGeneralUnlaunchedAbsence);
                             else if(partialPrepare)retainedCleanupAttempt.runPartialPrepare(this::cleanupRetainedPartialPrepare);
-                            else if(contactsOriginal!=null)retainedCleanupAttempt.runContacts(this::cleanupRetainedContacts);
+                            else if(originalContacts!=null)retainedCleanupAttempt.runContacts(originalContacts,this::cleanupRetainedContacts);
                             else retainedCleanupAttempt.run(this::cleanupRetainedProfile);
                         }catch(Throwable refused){/* The independent reply records failure. No second attempt. */}
                         try{
@@ -3093,7 +3109,7 @@ public final class BackgroundDisplayBroker {
                             if(remaining<=0)throw new IOException("RETAINED_CLEANUP_REPLY_DEADLINE");
                             peer.setSoTimeout((int)Math.min(SOCKET_MS,remaining));
                             JSONObject evidence=new JSONObject(retainedCleanupAttempt.evidence());
-                            BrokerProtocol.writeFrame(peer.getOutputStream(),generalUnlaunched||partialPrepare||retiredOwner!=null||contactsOriginal!=null
+                            BrokerProtocol.writeFrame(peer.getOutputStream(),generalUnlaunched||partialPrepare||retiredOwner!=null||originalContacts!=null
                                     ?evidence.toString().getBytes(StandardCharsets.UTF_8):retainedCleanupReply(evidence,priorDiagnostic));
                         }finally{
                             // Flush/close precedes custody exit, so main's original
@@ -3103,7 +3119,7 @@ public final class BackgroundDisplayBroker {
                             ProfileOwnedTask.RetainedCleanupProof proof=retainedCleanupAttempt.completedProof();
                             if(proof!=null)profileCustody.retainedCleanupObservedAbsent(original,proof);
                             ContactsReadOnlyGroup.RetainedCleanupProof contactsProof=retainedCleanupAttempt.completedContactsProof();
-                            if(contactsProof!=null)profileCustody.retainedContactsObservedAbsent(contactsOriginal,contactsProof);
+                            if(contactsProof!=null)profileCustody.retainedContactsObservedAbsent(originalContacts,contactsProof);
                             GeneralAppRetainedAbsence.Proof generalProof=retainedCleanupAttempt.completedGeneralProof();
                             if(generalProof!=null)profileCustody.retainedGeneralObservedAbsent(generalRetainedAbsence,generalProof);
                             GeneralAppUnlaunchedDisplayCleanup.Proof unlaunchedProof=retainedCleanupAttempt.completedUnlaunchedProof();
@@ -3545,74 +3561,6 @@ public final class BackgroundDisplayBroker {
         }finally{retainedReadDeadline.remove();}
     }
 
-    /** Same original Contacts group only; never synthesize a ProfileOwnedTask
-     * or replace the selected Contacts UID with its logical Dialer member. */
-    private ContactsReadOnlyGroup.RetainedCleanupProof cleanupRetainedContacts(
-            final BrokerProtocol.RetainedCleanupRequest request)throws Exception{
-        retainedReadDeadline.set(request.deadline);
-        try{synchronized(dispatchGate){
-            final ContactsReadOnlyGroup original=contactsReadOnlyGroup;final ProfileTaskPlatform originalPlatform=profilePlatform;
-            final VirtualDisplay exact=virtual;final PublicOwnGroupFramework framework=publicOwnGroupFramework;
-            final int originalDisplay=displayId;final String originalName=displayName;
-            final boolean alreadyAttempted=profileDisplayReleaseAttempted;
-            if(original==null||profileOwnedTask!=null||originalPlatform==null||config.generalAppLease
-                    ||config.protocolVersion()!=BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION
-                    ||contactsReadOnlyPlan==null||!original.plan.sha256.equals(contactsReadOnlyPlan.sha256)
-                    ||exact==null||exact!=publicCreateReturnedHandle||framework==null)
-                throw new IOException("CONTACTS_RETAINED_ORIGINAL_CUSTODY_UNAVAILABLE");
-            request.authenticate(config,config.ownerUid,SystemClock.elapsedRealtime());
-            ProfileOwnedTask.RetiredDisplay handle=new ProfileOwnedTask.RetiredDisplay(){
-                private boolean released=alreadyAttempted,physicalChanged;
-                private java.util.Map<Integer,String> selectedPhysical,logicalPhysical;
-                private void originalState()throws Exception{
-                    long now=SystemClock.elapsedRealtime();
-                    if(now<request.started||now>=request.deadline||original!=contactsReadOnlyGroup||profileOwnedTask!=null
-                            ||originalPlatform!=profilePlatform||original.plan!=contactsReadOnlyPlan
-                            ||exact!=virtual||exact!=publicCreateReturnedHandle||framework!=publicOwnGroupFramework
-                            ||displayId!=originalDisplay||originalName==null||!originalName.equals(displayName)
-                            ||!publicAdmissionRetired.get()||!closing.get()||serve||createInFlight||effectInFlight
-                            ||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished
-                            ||!publicSurfaceRetirement.originalDetachCompleted()||!profileCustody.unknownRetained()
-                            ||!framework.hasFrozenIdentity()||profileDisplayReleaseAttempted!=released)
-                        throw new IOException("CONTACTS_RETAINED_OWNER_CHANGED");
-                }
-                public void beginFreshSample(long began,long deadline)throws Exception{
-                    originalState();long now=SystemClock.elapsedRealtime();
-                    if(now<began||now>=deadline||deadline>request.deadline||deadline-began>1500)
-                        throw new IOException("CONTACTS_RETAINED_SAMPLE_DEADLINE");
-                    retainedReadDeadline.set(deadline);
-                }
-                public boolean physicalPresentationChanged(){return physicalChanged;}
-                public void requireState(boolean before)throws Exception{
-                    originalState();
-                    if(before){if(released)throw new IOException("CONTACTS_RETAINED_DISPLAY_ALREADY_ATTEMPTED");
-                        framework.requireRetiredDestroyHandle(originalDisplay,originalName);}
-                    else{if(!released)throw new IOException("CONTACTS_RETAINED_DISPLAY_RELEASE_UNCLAIMED");
-                        framework.requireRetiredPhysicalDevices();
-                        if(!publicOwnedDisplayAbsent())throw new IOException("CONTACTS_RETAINED_DISPLAY_PRESENT");}
-                    final long deadline=Math.min(request.deadline,profileDeadline());
-                    java.util.Map<Integer,String> a=PublicOwnGroupPhysicalReader.read(windowManager,displays,original.plan.selected,()->deadline);
-                    java.util.Map<Integer,String> z=PublicOwnGroupPhysicalReader.read(windowManager,displays,original.plan.logical,()->deadline);
-                    if(selectedPhysical!=null&&!selectedPhysical.equals(a)||logicalPhysical!=null&&!logicalPhysical.equals(z))physicalChanged=true;
-                    selectedPhysical=a;logicalPhysical=z;originalState();
-                }
-                public void releaseOriginalHandle()throws Exception{throw new IOException("CONTACTS_RETAINED_CENSUS_START_REQUIRED");}
-                public void releaseOriginalHandle(long began,long deadline)throws Exception{
-                    requireState(true);
-                    if(deadline!=request.deadline)throw new IOException("CONTACTS_RETAINED_RELEASE_DEADLINE");
-                    originalState();long now=SystemClock.elapsedRealtime();
-                    if(now<began||now-began>=1500||now>=deadline)throw new IOException("CONTACTS_RETAINED_CENSUS_STALE");
-                    released=true;profileDisplayReleaseAttempted=true;exact.release();
-                    if(surfaceReader!=null)surfaceReader.close();if(displayThread!=null)displayThread.quitSafely();
-                }
-                public void awaitAbsent()throws Exception{
-                    while(true){originalState();if(publicOwnedDisplayAbsent()){originalState();return;}Thread.sleep(20);}
-                }
-            };
-            return original.cleanupRetained(request,handle,alreadyAttempted);
-        }}finally{retainedReadDeadline.remove();}
-    }
-
     private ProfileOwnedTask.RetainedCleanupProof cleanupRetainedProfile(final long deadline)throws Exception{
         retainedReadDeadline.set(deadline);
         try{
@@ -3633,6 +3581,76 @@ public final class BackgroundDisplayBroker {
         }finally{retainedReadDeadline.remove();}
     }
 
+    /** Contacts retains its original group, not a fabricated ProfileOwnedTask.
+     * The old expiry/authentication, stopped state and one claim remain intact. */
+    private ContactsReadOnlyGroup.RetainedCleanupProof cleanupRetainedContacts(
+            final BrokerProtocol.RetainedCleanupRequest request)throws Exception{
+        final long deadline=request.deadline;retainedReadDeadline.set(deadline);
+        try{
+            synchronized(dispatchGate){
+                final ContactsReadOnlyGroup original=contactsReadOnlyGroup;final VirtualDisplay exact=virtual;
+                if(config.generalAppLease||config.protocolVersion()!=BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION
+                        ||config.publicOwnGroupScope==null||contactsReadOnlyPlan==null||profileOwnedTask!=null
+                        ||original==null||!original.plan.sha256.equals(contactsReadOnlyPlan.sha256)
+                        ||!publicAdmissionRetired.get()||!closing.get()||serve||createInFlight||effectInFlight
+                        ||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished||!profileCustody.unknownRetained()
+                        ||!publicSurfaceRetirement.originalDetachCompleted()
+                        ||profileDisplayReleaseAttempted&&!contactsReleasedRetainedReady()
+                        ||exact==null||exact!=publicCreateReturnedHandle||publicOwnGroupFramework==null
+                        ||!publicOwnGroupFramework.hasFrozenIdentity()||SystemClock.elapsedRealtime()>=deadline)
+                    throw new IOException("CONTACTS_RETAINED_ORIGINAL_CUSTODY_UNAVAILABLE");
+                ContactsReadOnlyGroup.RetiredDisplay handle=retainedContactsDisplayHandle(original,exact,deadline);
+                return profileDisplayReleaseAttempted?original.confirmRetainedReleased(config,request,handle):
+                        original.cleanupRetained(config,request,handle);
+            }
+        }finally{retainedReadDeadline.remove();}
+    }
+    private ContactsReadOnlyGroup.RetiredDisplay retainedContactsDisplayHandle(final ContactsReadOnlyGroup original,
+            final VirtualDisplay exact,final long deadline){
+        return new ContactsReadOnlyGroup.RetiredDisplay(){
+            private java.util.Map<Integer,String> physical;private boolean changed;
+            public boolean physicalPresentationChanged(){return changed;}
+            public void beginFreshSample(long began,long sampleDeadline)throws Exception{
+                long now=SystemClock.elapsedRealtime();
+                if(now<began||now>=sampleDeadline||sampleDeadline>deadline||sampleDeadline-began>1500)
+                    throw new IOException("CONTACTS_RETAINED_SAMPLE_DEADLINE");
+                retainedReadDeadline.set(sampleDeadline);
+            }
+            public void requireState(boolean before)throws Exception{
+                if(SystemClock.elapsedRealtime()>=deadline||original!=contactsReadOnlyGroup||profileOwnedTask!=null
+                        ||config.generalAppLease||config.protocolVersion()!=BrokerProtocol.EXPLICIT_PROFILE_READONLY_VERSION
+                        ||exact!=virtual||exact!=publicCreateReturnedHandle||!publicAdmissionRetired.get()||!closing.get()
+                        ||serve||createInFlight||effectInFlight||cleanupDone.getCount()!=0||!retainedWatchdogHoldPublished
+                        ||!publicSurfaceRetirement.originalDetachCompleted()||!profileCustody.unknownRetained())
+                    throw new IOException("CONTACTS_RETAINED_OWNER_CHANGED");
+                if(before)publicOwnGroupFramework.requireRetiredDestroyHandle(displayId,displayName);
+                else{
+                    publicOwnGroupFramework.requireRetiredPhysicalDevices();
+                    if(!publicOwnedDisplayAbsent())throw new IOException("CONTACTS_RETAINED_DISPLAY_PRESENT");
+                }
+                long until=Math.min(deadline,profileDeadline());profilePackages.requireContactsPlan(original.plan,false,until);
+                java.util.Map<Integer,String> actual=PublicOwnGroupPhysicalReader.read(windowManager,displays,config.profileTarget,()->until);
+                if(physical!=null&&!physical.equals(actual))changed=true;physical=actual;
+                if(SystemClock.elapsedRealtime()>=until)throw new IOException("CONTACTS_RETAINED_SAMPLE_DEADLINE");
+            }
+            public void releaseOriginalHandle(long observedStarted,long expectedDeadline)throws Exception{
+                if(profileDisplayReleaseAttempted||original!=contactsReadOnlyGroup||exact!=virtual
+                        ||exact!=publicCreateReturnedHandle||createInFlight||effectInFlight||expectedDeadline!=deadline
+                        ||SystemClock.elapsedRealtime()>=deadline)throw new IOException("CONTACTS_RETAINED_RELEASE_ALREADY_ATTEMPTED");
+                publicOwnGroupFramework.requireRetiredDestroyHandle(displayId,displayName);
+                long now=SystemClock.elapsedRealtime();
+                if(now<observedStarted||now-observedStarted>=1500||now>=deadline)throw new IOException("CONTACTS_RETAINED_CENSUS_STALE");
+                profileDisplayReleaseAttempted=true;exact.release();
+                if(surfaceReader!=null)surfaceReader.close();if(displayThread!=null)displayThread.quitSafely();
+            }
+            public void awaitAbsent()throws Exception{
+                while(!publicOwnedDisplayAbsent()){
+                    if(SystemClock.elapsedRealtime()>=deadline)throw new IOException("CONTACTS_RETAINED_DISPLAY_PRESENT");
+                    Thread.sleep(20);
+                }
+            }
+        };
+    }
     private void serveRetainedEmptyDisplay(LocalSocket peer,int peerUid,byte[] bytes)throws Exception{
         BrokerProtocol.RetainedEmptyDisplayRequest request=BrokerProtocol.RetainedEmptyDisplayRequest.parse(bytes);
         retainedEmptyDisplayAttempt.claim(request,peerUid);
