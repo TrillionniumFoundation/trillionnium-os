@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
@@ -72,6 +73,8 @@ public final class SessionJournalHost {
     static final class Session implements AutoCloseable {
         final Handler main=new Handler();final ExecutorService io=Executors.newSingleThreadExecutor();
         final SessionJournalQueue journalQueue=new SessionJournalQueue(io,main);
+        final TaskForegroundOwner foreground;
+        boolean foregroundControllerAdmitted,foregroundTerminalJournaled;
         final LocalModelEngine engine=new LocalModelEngine();
         final List<String> written=Collections.synchronizedList(new ArrayList<String>());
         LocalTaskController controller;HeptaAccessibilityService controllerService;Runnable pendingStart;
@@ -81,7 +84,24 @@ public final class SessionJournalHost {
         volatile boolean blockWrites,failWrites,unreleased,cachedLeaseUnreleased;
         final CountDownLatch writeEntered=new CountDownLatch(1),releaseWrite=new CountDownLatch(1);
         int publications;
-        Session(){HeptaAccessibilityService.live=new HeptaAccessibilityService();}
+        Session(){
+            HeptaAccessibilityService.live=new HeptaAccessibilityService();
+            // Actual pure Owner; successful Android promotion is a synchronous IO port.
+            // This journal fixture retains its original publication counter, so it does
+            // not execute Session keepalive reconciliation or the Android Service.
+            final TaskForegroundOwner[] owner=new TaskForegroundOwner[1];
+            final TaskForegroundOwner.ServiceHandle service=new TaskForegroundOwner.ServiceHandle(){
+                public void describe(TaskForegroundOwner.Lease lease,TaskForegroundOwner.State state){}
+                public void close(TaskForegroundOwner.Lease lease){}
+            };
+            owner[0]=new TaskForegroundOwner(new TaskForegroundOwner.Starter(){
+                public void start(TaskForegroundOwner.Lease lease){owner[0].promoted(lease.generation,lease.token,service);}
+            },new TaskForegroundOwner.Cancellation(){
+                public void stop(TaskForegroundOwner.Lease lease,String reason){
+                    if(owner[0].isCurrent(lease)&&lease.generation==generation)Session.this.stop();
+                }
+            });foreground=owner[0];
+        }
         boolean isRunning(){return pending||(controller!=null&&controller.isRunning());}
         boolean isBlocked(){return blocked||journalQueue.pending()||journalQueue.failed()||cachedLeaseUnreleased;}
         void publish(){publications++;}
