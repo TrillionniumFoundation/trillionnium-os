@@ -290,6 +290,8 @@ public final class LocalModelEngine implements AutoCloseable {
             put(receipt,"generation_cleanup_known",generationKnown);
             put(receipt,"generation_unforced",process==null||generationCleanup!=null&&generationCleanup.unforced());
             put(receipt,"worker_generation_cleanup",generationCleanup==null?JSONObject.NULL:generationCleanup.evidence);
+            JSONObject leaderForce=task.generationScope==null?null:task.generationScope.leaderForceEvidence();
+            if(leaderForce!=null)put(receipt,"leader_force",leaderForce);
             put(receipt,"native_session_receipt",nativeClose);put(receipt,"cancel_requested",task.owner.isCancellationRequested());
             put(receipt,"cancellation_sdk_cleanup_binding_valid",cancelledSdkCleanup);
             put(receipt,"cleanup_classification",process==null?"not_started":!observed?"exit_unobserved":
@@ -543,6 +545,12 @@ public final class LocalModelEngine implements AutoCloseable {
         put(evidence,"force_observation_ms",OwnedWorkerCancellation.FORCE_OBSERVATION_MILLIS);
         put(evidence,"term_destroy_attempts",s.termAttempts);put(evidence,"term_destroy_returned",s.termReturned);
         put(evidence,"force_destroy_attempts",s.forceAttempts);put(evidence,"force_destroy_returned",s.forceReturned);
+        if(s.forceAttempts>0){
+            put(evidence,"force_mechanism",s.forceMechanism);
+            put(evidence,"force_signal_delivery_known",s.forceSignalKnown);
+            put(evidence,"force_signal_delivered",s.forceSignalKnown?Boolean.valueOf(s.forceSignalDelivered):JSONObject.NULL);
+            put(evidence,"java_destroy_forcibly_invoked","java_destroy_forcibly_unverified".equals(s.forceMechanism));
+        }
         put(evidence,"signal_error",s.signalError==null?JSONObject.NULL:s.signalError);
         put(evidence,"process_exit_observed",s.exitObserved);put(evidence,"exit_code",s.exitCode==null?JSONObject.NULL:s.exitCode);
         put(evidence,"sdk_cleanup_proven_by_this_object",false);put(receipt,"owned_worker_cancellation",evidence);
@@ -1566,6 +1574,7 @@ public final class LocalModelEngine implements AutoCloseable {
                 if(task.session==null){
                     process=builder.start();task.owner.child.set(process);
                     task.cancellation.attach(process,task.generation(),task.taskId);
+                    task.generationScope.bindLeaderForce(process,task.cancellation);
                     task.session=new WarmProcessSession(process,task.generation(),task.taskId,task.cancellation);
                 }else process=task.owner.child.get();
                 h.child.set(process);

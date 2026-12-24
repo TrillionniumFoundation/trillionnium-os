@@ -1,35 +1,38 @@
 {
-  "schema": "hepta.public586.source-boundary.v1",
-  "version_code": 586,
-  "complete_owner_source_inputs": 1892,
-  "public_source_files": 752,
-  "production_java_files": 550,
-  "application_classes": 2471,
   "all_production_java_byte_equal_owner": true,
+  "application_classes": 2472,
+  "complete_owner_source_inputs": 1895,
+  "installation_facts": "INSTALLATION588-FACTS.json",
+  "member_comparison": "PUBLIC-BUILD-COMPARISON588.json",
+  "models_or_runtime_binaries_distributed": false,
   "native_members": 73,
-  "shared_runtime_members": 94,
-  "public_source_tree_git_sha": "ad79ac19fc88445a8010b126be65af3496c78258",
-  "source_provenance": "SOURCE-PROVENANCE.json",
-  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
-  "member_comparison": "PUBLIC-BUILD-COMPARISON.json",
-  "public_projection_changes": [
-    "reviewed path-parameterized optional native producer",
-    "authorized synthetic benchmark corpus"
-  ],
+  "previous_boundary_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "private_corpus_distributed": false,
+  "private_gold_distributed": false,
+  "private_owner_installed": true,
+  "production_java_files": 550,
+  "public_complete_jar": {
+    "bytes": 7334771,
+    "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
+  },
   "public_corpus": {
     "bytes": 1060,
     "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
   },
-  "public_complete_jar": {
-    "bytes": 7328757,
-    "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
-  },
+  "public_projection_changes": [
+    "reviewed path-parameterized optional Mini47 native producer retained",
+    "authorized synthetic benchmark corpus retained",
+    "private build provenance and binaries are referenced by hashes rather than published"
+  ],
+  "public_runtime_members": 95,
   "public_signed_or_installed": false,
-  "private_owner_installed": true,
-  "whole_private_apk_reproduced": false,
-  "private_corpus_distributed": false,
-  "private_gold_distributed": false,
+  "public_source_files": 755,
+  "public_synthetic_runtime_members": 1,
   "raw_phone_evidence_distributed": false,
-  "models_or_runtime_binaries_distributed": false,
-  "previous_boundary_commit": "577ce0dc5fa02963836abe71dc48cccc8ac1aee5"
+  "schema": "hepta.public588.source-boundary.v1",
+  "shared_runtime_members": 94,
+  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "source_provenance": "SOURCE-PROVENANCE.json",
+  "version_code": 588,
+  "whole_private_apk_reproduced": false
 }

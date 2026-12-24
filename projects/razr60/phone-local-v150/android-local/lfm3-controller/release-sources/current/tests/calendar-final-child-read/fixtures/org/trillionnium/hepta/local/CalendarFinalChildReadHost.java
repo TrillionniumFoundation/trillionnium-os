@@ -18,7 +18,7 @@ public final class CalendarFinalChildReadHost {
     static Exception graphMissing()throws Exception {
         AccessibilityNodeInfo parent=new AccessibilityNodeInfo();
         if(!fixed)return raised(()->GeneralAppObservation.requireCurrentChild(parent,0,"GENERAL_APP_CHILD_UNAVAILABLE"));
-        Method method=GeneralAppObservation.class.getDeclaredMethod("requireGraphChild",AccessibilityNodeInfo.class,int.class);
+        Method method=GeneralAppObservation.class.getDeclaredMethod("requireCompleteGraphChild",AccessibilityNodeInfo.class,int.class);
         check(Modifier.isPrivate(method.getModifiers())&&Modifier.isStatic(method.getModifiers()),"graph origin must remain private/static");
         method.setAccessible(true);
         Exception result=raised(()->{
@@ -30,7 +30,7 @@ public final class CalendarFinalChildReadHost {
             }
         });
         check(parent.childReads==1,"one actual child lookup");
-        Field flag=GeneralAppObservation.StaleFrame.class.getDeclaredField("finalGraphChildMissing");
+        Field flag=GeneralAppObservation.StaleFrame.class.getDeclaredField("completeGraphChildUnavailable");
         check(Modifier.isPrivate(flag.getModifiers())&&Modifier.isFinal(flag.getModifiers()),"private/final typed flag");
         flag.setAccessible(true);check(flag.getBoolean(result),"actual child lookup alone set typed origin");
         return result;

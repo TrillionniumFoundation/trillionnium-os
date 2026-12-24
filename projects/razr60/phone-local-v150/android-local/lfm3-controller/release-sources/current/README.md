@@ -1,25 +1,45 @@
-# Hepta 586：已安装基线与日历源码修复
+# Hepta 588：日历完整重读与本地模型退出修复
 
-**本次提交加入一个尚未装机的日历最终图读取修复。手机仍运行原已安装的 586；没有新 APK、签名或安装。** 当前源码只在 `GeneralAppObservation.java` 上增加六处已审改动，Manifest、其余 549 件 Java、native 和模型素材均不变。
+**588 已完成完整 HOST 资格、原证书一次签名和从 586 保留数据升级。588 的新业务验收仍待进行，完整业务 PASS 暂为 0。** 安装保持当前模型与配置、两用户设置、无障碍、历史和完整归档，安装期间主屏与外屏输入均为 0。[安装事实](INSTALLATION588-FACTS.json) 与 [签名事实](SIGNING588-FACTS.json) 分别记录原件散列，不公开手机身份或私有路径。
 
-## 本次修复与验证范围
+## 588 的范围
 
-实际 586 的日历动作曾在最终完整图遍历中遇到 `GENERAL_APP_CHILD_UNAVAILABLE`，该次输入没有派发。新实现仅把**完整图构造中的 child 缺失**标为私有类型，并接入原有的最多一次完整重读。动作路径 child 消失仍拒绝；不能靠相同错误文字获得重读。原有目标与子树一致性、年份证明、2,500 ms 新鲜度及读取、工作、租期截止均保留，不复用半张图、不续证明、不重放输入或模型请求。
+本版直接继承完整实际 586 源树，保留当前分支 `2e5d8c6e4ef697497117434eb6eefdf2c34a5174` 的日历修复和其它贡献。
 
-已经完成的 HOST 验证使用全部 550 件生产 Java 构建完整 JAR：2,471 类中恰 10 个 `GeneralAppObservation` 同族类变化，其余 2,461 类逐字相同。三份原合成 fixture 从这个完整 JAR 读取生产类，实际 **22 cases / 239 checks 通过**，没有 production overlay。此次 Git 发布没有重跑这些测试。
+- 日历最终完整图读取保留原最多一次重读，仅允许 `GENERAL_APP_ACTION` 中由完整图构造产生的 typed child 缺失。目标、子树、年份证明、2,500 ms 新鲜度以及原读取、工作和租期截止不变；动作路径缺失仍拒绝，不复用半张图或重放输入。公开 fixture 仅同步两个反射私有名称，原案例与断言保留。
+- 本地 warm worker 的共享强制退出路径改为核验原 generation 身份后的 pidfd 操作；不把平台 `Process.destroyForcibly()` 返回等同于 SIGKILL 或已退出。原有限取消期限与真实退出证明继续作为清理门槛。
+- native warm 正常收尾在完成既定 SDK 清理和持久回执后明确退出；General 卡片区分已完成的业务目标与尚未闭合的模型退出，并保留有限恢复入口。
 
-- [六跨度补丁与三份固定 fixture、可运行命令](tests/calendar-final-child-read/README.md)
-- [完整 JAR 和原验证结果的精确摘要](CALENDAR-FINAL-CHILD-HOST-SUMMARY.json)
-- [当前状态及安装基线的明确分层](STATUS.json)
-- [当前构建边界](BUILD.md)
+这些是已完成的源码与 HOST 资格范围。新关闭链、日历收敛和整体业务仍需 588 真机验收，不能以架构、编译或旧版本成功替代。
 
-公开故障输入只有错误码、未派发状态、图读取计数和三个数字时钟等八个叶字段。原 Phone 日志、AX、任务内容、设备标识和签名材料留在本机。原 fixture 原样保留；这份最小输入投影在此次发布中没有另行执行。
+## 当前产物与可复现边界
 
-## 当前实际状态
+| 范围 | 已核事实 |
+|---|---|
+| 完整 owner 源集 | 1,895 件输入；550 Java；2,472 类 |
+| 相对实际 586 | 12 件源修改、3 件增加；74 类修改、1 类增加、2,397 类相同 |
+| 公开 source | 755 件文本；550 件生产 Java 与 owner 逐字相同 |
+| 当前 native | 73 件；72 件保持，只替换 `libhepta_local_runner.so`，两件 Mini47 helper 本轮未新增 |
+| 独立公开构建 | 原八步全部退出 0；完整 JAR、应用与依赖 DEX、资源及共用 runtime 均匹配 |
+| 公开 APK | 未签名、未安装；使用公开 synthetic corpus，与私有 owner APK 分别记账 |
 
-原 586 已安装 APK 的 SHA256 仍为 `2d9d31f71af496cb0c340d2cf5607a478dfd23e9779137d78597e143803e8081`。新日历源码尚未产生 DEX 或 APK；旧八步公开 APK 构建结果继续按原基线保存。源码清单、候选类清单与公开 build identity 已同步；原 APK 构建器代码不改，`EXTERNAL-INPUTS.json` 明确令完整 APK 绑定为 pending，防止将旧 DEX pin 用作新源码的成功证明。当前 JAR 与 fixture 的复现入口见上面的测试说明。
+完整 JAR 为 7,334,771 B，SHA256 `81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90`。实际已安装私有签名 APK 为 80,392,356 B，SHA256 `bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305`。公开 unsigned 为 80,128,185 B，SHA256 `d56f1bc70118833c655b967c0e0d056c24253b11facc965cd1b8b5df0f2a444e`。
 
-实际 586 的一条独立 Note 任务已有保存、重开读回及五个 accepted inputs 的目标证据，但模型进程退出和清理仍未知，因此不能算整任务通过。固定 32 请求 ABBA 比较仍是 **0 个已验请求**；这条 Note、导航和 HOST 资格均不计入比较。当前不声称全局空闲或新日历真机成功。
+公开包的 100 个成员与 owner 的 103 个成员分别比较：98 项共同成员全同，两项变化是公开 build identity 和 1,060 B synthetic corpus，三件历史私有资格资产排除。因此不声称私有整 APK 复现，也不发布模型、runtime 二进制、密钥、私有 corpus 或原始 Phone 日志。
+
+[构建配方](BUILD.md) · [公开构建结果](PUBLIC-BUILD-RESULT588.json) · [逐成员比较](PUBLIC-BUILD-COMPARISON588.json) · [来源与边界](SOURCE-PROVENANCE.json) · [native 来源](NATIVE-PROVENANCE.json)
+
+## 已有资格与下一步
+
+实际完整 588 JAR 已通过原日历 22/197、新完整重读 30/370、reader 配对 39/75、force/native 到 Java 配对 14/37、恢复 UI 7/13。各组有重叠，不汇总为唯一案例总数。原 native 12/114 作为已完成输入继承，未重跑；一处 authored fixture 误用 action 实参的原失败保留，随后仅修实参。此次公开构建没有重跑业务套件。[资格摘要](HOST-QUALIFICATION588.json)
+
+保留同伴的历史日历 22/239 结果，其原 JAR 与本版分开；公开反射 fixture 的两处名称同步见 [适配说明](CALENDAR588-PUBLIC-FIXTURE.json) 和 [复现命令](tests/calendar-final-child-read/README.md)。
+
+当前 Qwen NPU 配置保持。588 新业务、首页、模型退出、物理主屏并行体验、拔 USB 后运行及固定 32 请求比较仍分别待验。586 的 Notes 五步目标完成与当时退出未知、携程读图失败，以及 582 的四项完整案例，继续保留原版本事实，不计入 588 PASS。[当前状态](STATUS.json) · [使用说明](USER-GUIDE.md) · [真机记录](PHONE-RESULTS.md)
+
+## 历史 586 与此前接续
+
+以下内容保留此前已安装 586 的原说明；其中“当前”“本版”按原 586 记录理解。完整日历源码候选原文另存 [历史快照](history/published586-calendar-candidate/README-history.md)，原构建报告和资格均未改标签。
 
 ## 原已安装 586 说明
 

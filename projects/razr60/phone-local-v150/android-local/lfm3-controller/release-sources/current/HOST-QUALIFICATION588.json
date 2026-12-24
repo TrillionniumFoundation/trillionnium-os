@@ -1,0 +1,101 @@
+{
+  "complete_production_jar": {
+    "bytes": 7334771,
+    "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
+  },
+  "evidence": {
+    "calendar_action_code_host": {
+      "bytes": 18722,
+      "sha256": "de4ff2fa57196cadd07ae09118a359fba68b64d83f40a12c942f957da40a4cea"
+    },
+    "calendar_first_failure": {
+      "bytes": 20544,
+      "sha256": "2c95c5f3c35e3fecb2d940359ddbafe0d8837dd1aa91c873e0a87f668ef29cf2"
+    },
+    "calendar_fixture_delivery": {
+      "bytes": 1678,
+      "sha256": "fe34c8f095b66fea9415b834107dd5856d54c453cdd98e487d0ab2a9d515b058"
+    },
+    "calendar_full_jar": {
+      "bytes": 43018,
+      "sha256": "e4a133e4d68b162bda6aea4d3a6d8008660a5358e8492cece803c5d7d2f7a53e"
+    },
+    "calendar_reader_pair": {
+      "bytes": 10790,
+      "sha256": "4821a23eb9591305311d1f9cd118e821358fd022206ccd0889b462070b9de38b"
+    },
+    "force_ui_full_jar": {
+      "bytes": 30421,
+      "sha256": "b44782afaddeda47af54fb93a1841a78cb6d9fafe15bc534ebf30172bd587020"
+    },
+    "native_qualification": {
+      "bytes": 2546,
+      "sha256": "e900e34fd020c9d5401c9c8646b9f0ea40a579adc2f6f8ee49a8a0f89afd89e0"
+    }
+  },
+  "fixture_fix": "One authored call argument now supplies the real GENERAL_APP_ACTION; the production action guard and separate non-ACTION refusal remain.",
+  "group_counts_are_not_a_global_unique_total": true,
+  "new_publication_business_suites": 0,
+  "original_failed_fixture_preserved": true,
+  "owner_qualification": {
+    "bytes": 64484,
+    "sha256": "de0b95d34451a476f5855cb3d1d91ae15f1bcec6e8c3c854e29a866fcf475da6"
+  },
+  "passed": true,
+  "peer_fixture_historical_result": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
+  "phone_business_pass_claimed": false,
+  "private_records_distributed": false,
+  "production_overlay": false,
+  "public_fixture_adaptation": "CALENDAR588-PUBLIC-FIXTURE.json",
+  "schema": "hepta.public588.host-qualification.v1",
+  "source_parent_version": 586,
+  "summary": {
+    "archive_roots": 7,
+    "business_success_claimed": false,
+    "calendar_fresh_read_cases": 30,
+    "calendar_fresh_read_checks": 370,
+    "calendar_original_cases": 22,
+    "calendar_original_checks": 197,
+    "calendar_reader_cases": 39,
+    "calendar_reader_checks": 75,
+    "classes_added": 1,
+    "classes_modified": 74,
+    "classes_removed": 0,
+    "classes_unchanged": 2397,
+    "current_idle_inferred": false,
+    "force_cases": 14,
+    "force_checks": 37,
+    "global_unique_case_total_claimed": false,
+    "historical_archive_marker_qualification_count": 8,
+    "inherited_tests_counted_as_new": false,
+    "installation_admitted": false,
+    "java_classes": 2472,
+    "java_sources": 550,
+    "live_idle_marker_count": 10,
+    "native_count": 73,
+    "native_members_added": 0,
+    "native_members_replaced": 1,
+    "native_members_retained": 72,
+    "native_original_cases": 12,
+    "native_original_checks": 114,
+    "native_suite_reexecuted": false,
+    "non_action_candidate_cases": 1,
+    "non_action_candidate_checks": 7,
+    "parent_qualification_reexecuted": false,
+    "passed": true,
+    "phone_operations": 0,
+    "private_corpus_preserved": true,
+    "recorded_current_version": 586,
+    "revision": 1,
+    "schema": "hepta.final588.qualification-summary.v1",
+    "source_added": 3,
+    "source_count": 1895,
+    "source_modified": 12,
+    "source_parent_version": 586,
+    "source_removed": 0,
+    "ui_cases": 7,
+    "ui_checks": 13,
+    "version_code": 588
+  },
+  "version_code": 588
+}

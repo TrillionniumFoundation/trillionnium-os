@@ -1,23 +1,78 @@
 {
-  "schema": "hepta.public586.calendar-source-candidate-provenance.v1",
-  "baseline_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
-  "installed586_baseline_provenance_file": "history/published586-pre-calendar/SOURCE-PROVENANCE.json",
-  "source_candidate_summary": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
-  "public_source_count": 752,
+  "all_550_java_sources_byte_equal_complete_owner_source": true,
+  "classes": 2472,
+  "complete_owner_source_inputs": 1895,
+  "current_full_apk_independent_public_rebuild_executed": true,
+  "current_full_apk_owner_build_bound": true,
+  "direct_owner_source_parent_version": 586,
+  "git_base_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "historical_calendar_candidate_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "historical_calendar_candidate_result": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
+  "historical_full_public_build_result_scope": "PUBLIC-BUILD-RESULT.json and PUBLIC-BUILD-COMPARISON.json remain unchanged586-baseline reports.",
   "java_sources": 550,
-  "classes": 2471,
-  "source_changed": 1,
-  "source_added": 0,
-  "source_removed": 0,
-  "all_550_java_sources_byte_equal_complete_candidate_source": true,
-  "unchanged_java_sources_from_installed586": 549,
-  "complete_candidate_jar": {
-    "bytes": 7329027,
-    "sha256": "688bd0c072453d937250d3f99ed5e45c906ffaacaadfd0074d70b90b1b1c041c"
+  "new_java_builds_in_publication": 1,
+  "new_test_runs_in_publication": 0,
+  "owner_class_delta_from_actual586": {
+    "added": 1,
+    "modified": 74,
+    "removed": 0,
+    "unchanged": 2397
   },
-  "expected_classes_scope": "Already compiled complete candidate JAR; ten changed family classes, 2461 unchanged.",
-  "native_members": 73,
-  "native_source_and_locked_runtime_changed": false,
+  "owner_originals": {
+    "build": {
+      "bytes": 100890,
+      "sha256": "eac8e76d188f4f34b4231e71a772d490056294ef15c8d8545897472c193c9587"
+    },
+    "build_delivery": {
+      "bytes": 7803,
+      "sha256": "3dbd22a9b4740fd28c6d369f043c56b493cc1af70b00f31b64978557ff53cb8b"
+    },
+    "class_delta": {
+      "bytes": 27060,
+      "sha256": "c3cf36c583b8d967b15d36bc13d3be5676a3d4dfee05b11749c7606dc2848bbe"
+    },
+    "jar": {
+      "bytes": 7334771,
+      "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
+    },
+    "manifest": {
+      "bytes": 351534,
+      "sha256": "c9f0e7ac010b6ac8c1ecbe7ba6c41f7f609168adf4a4440b903726594bd09cce"
+    },
+    "native_closure": {
+      "bytes": 28440,
+      "sha256": "288c6bedb31a45cf0db7d685ce6f401b1cd3f391647dc8e0d4bcd80c19de90bb"
+    },
+    "qualification": {
+      "bytes": 64484,
+      "sha256": "de0b95d34451a476f5855cb3d1d91ae15f1bcec6e8c3c854e29a866fcf475da6"
+    },
+    "source_delta": {
+      "bytes": 4416,
+      "sha256": "ad31b44c48b7b36e691d6b0e0996c3a8cf5687b897628f95b11d617d4ab4627c"
+    },
+    "unsigned": {
+      "bytes": 80374088,
+      "sha256": "7f749d90de559262513cc18d1674f2d2a2ecf3cc225bc771bc9c00e0f524d13c"
+    }
+  },
+  "owner_source_delta_from_actual586": {
+    "added": 3,
+    "modified": 12,
+    "removed": 0
+  },
+  "peer_calendar_functionality_preserved": true,
+  "peer_general_app_action_guard_preserved": true,
+  "phone_operations": 0,
+  "private_benchmark_corpus_published": false,
+  "private_gold_published": false,
+  "private_phone_logs_published": false,
+  "public_build_result_file": "PUBLIC-BUILD-RESULT588.json",
+  "public_builder_unchanged_from_published581": {
+    "bytes": 14011,
+    "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
+  },
+  "public_member_comparison_file": "PUBLIC-BUILD-COMPARISON588.json",
   "public_projection_adaptations": [
     {
       "all_original_function_asts_and_bodies_unchanged": true,
@@ -44,23 +99,18 @@
       }
     }
   ],
-  "public_builder_unchanged_from_published581": {
-    "bytes": 14011,
-    "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
+  "public_source_count": 755,
+  "public_source_delta_from_git": {
+    "added": 3,
+    "modified": 10,
+    "removed": 0
   },
+  "reflection_fixture_only_two_private_names_adapted": true,
+  "schema": "hepta.public588.source-provenance.v1",
+  "signer_invocations": 0,
   "source_verifier_unchanged": {
     "bytes": 4398,
     "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
   },
-  "current_full_apk_owner_build_bound": false,
-  "current_full_apk_independent_public_rebuild_executed": false,
-  "historical_full_public_build_result_scope": "PUBLIC-BUILD-RESULT.json and PUBLIC-BUILD-COMPARISON.json remain exact installed586-baseline reports at baseline_commit.",
-  "expected_application_dex_scope": "EXTERNAL-INPUTS retains the old 586 DEX as historical metadata only; complete_owner_build_bound=false rejects APK construction for this source candidate.",
-  "phone_operations": 0,
-  "signer_invocations": 0,
-  "new_java_builds_in_publication": 0,
-  "new_test_runs_in_publication": 0,
-  "private_phone_logs_published": false,
-  "private_benchmark_corpus_published": false,
-  "private_gold_published": false
+  "version_code": 588
 }

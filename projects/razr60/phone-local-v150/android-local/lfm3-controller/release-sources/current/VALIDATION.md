@@ -1,4 +1,25 @@
-# Hepta 586 验收状态
+# Hepta 588 构建、安装与待验状态
+
+## 588 当前资格
+
+完整 owner 源集 1,895 件、550 Java、2,472 类已经构建；原证书一次签名、从 586 保数据安装均已通过。公开 App 构建独立执行原八步，完整 JAR 与 owner 全字节同；公开 unsigned 未签装且与私有 APK 分别记账。
+
+| 资格域 | 原实际结果 | 范围 |
+|---|---|---|
+| 原日历 | 22 cases / 197 checks | 完整 588 JAR |
+| 日历完整重读 | 30 / 370 | 完整 588 JAR，真实 action 实参 |
+| 成对 reader | 39 / 75 | 原 reader 与完整 588 Java 配对 |
+| force/native → Java | 14 / 37 | 完整 588 JAR，原真实 native 回执输入 |
+| 恢复 UI | 7 / 13 | 完整 588 JAR |
+| 原 native | 12 / 114 | 已完成结果继承，本次未重跑 |
+
+各组不相加为唯一案例总数。最初 authored 日历 fixture 的错误 action 实参失败保留，之后仅修实参；非 ACTION 拒绝门保持。同伴原 22/239 fixture 属其历史候选，公开只同步两个反射名称，没有把旧结果改标签。
+
+[HOST-QUALIFICATION588.json](HOST-QUALIFICATION588.json) · [PUBLIC-BUILD-RESULT588.json](PUBLIC-BUILD-RESULT588.json) · [PUBLIC-BUILD-COMPARISON588.json](PUBLIC-BUILD-COMPARISON588.json) · [INSTALLATION588-FACTS.json](INSTALLATION588-FACTS.json)
+
+588 新业务、日历收敛、模型回收、首页及断线体验仍待验，完整业务 PASS 为 0。安装中的 idle 证明仅属于原安装时段。下列历史业务、失败和清理原件保留各自版本。
+
+## 以下为 586 及更早版本的保留记录
 
 本版完整 owner 构建、完整 HOST 资格聚合和原证书一次签名已有真实通过原件。独立公开构建单独执行与记账；原证书签名的 586 已从实际 585 成功保留数据升级，当前模型和配置、用户设置与无障碍、历史和完整归档均保持，主屏及外屏输入为零。[本次安装事实](INSTALLATION586-FACTS.json)。本版 Phone 业务仍在验收。下面历史版本的 PASS 不迁移到 586。
 

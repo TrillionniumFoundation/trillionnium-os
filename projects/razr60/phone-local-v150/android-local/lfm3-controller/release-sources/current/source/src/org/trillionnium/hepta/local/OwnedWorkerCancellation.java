@@ -37,6 +37,10 @@ public final class OwnedWorkerCancellation {
     private long terminationAt,closeAt;
     private Integer observedExit;
     private String signalError;
+    interface ForceAction { boolean send(Process actual,long originalDeadlineNanos)throws Exception; }
+    private ForceAction forceAction;
+    private String forceMechanism="not_attempted";
+    private boolean forceSignalKnown,forceSignalDelivered;
 
     public static final class Exit {
         public final boolean observed,forceSent;
@@ -44,13 +48,15 @@ public final class OwnedWorkerCancellation {
         private Exit(boolean observed,Integer code,boolean forceSent){this.observed=observed;this.code=code;this.forceSent=forceSent;}
     }
     public static final class Snapshot {
-        public final String generation,taskId,signalError,policy;
+        public final String generation,taskId,signalError,policy,forceMechanism;
+        public final boolean forceSignalKnown,forceSignalDelivered;
         public final long cooperativeGraceMillis,finishFutureMillis;
         public final boolean requested,processBound,terminationStarted,termReturned,forceReturned,exitObserved;
         public final int termAttempts,forceAttempts;
         public final Integer exitCode;
         private Snapshot(OwnedWorkerCancellation value){
             generation=value.generation;taskId=value.taskId;signalError=value.signalError;
+            forceMechanism=value.forceMechanism;forceSignalKnown=value.forceSignalKnown;forceSignalDelivered=value.forceSignalDelivered;
             policy=value.policy;cooperativeGraceMillis=value.cooperativeGraceMillis;finishFutureMillis=value.finishFutureMillis();
             requested=value.requested.get();processBound=value.process!=null;terminationStarted=value.terminationStarted;
             termAttempts=value.termAttempted?1:0;forceAttempts=value.forceAttempted?1:0;
@@ -87,6 +93,14 @@ public final class OwnedWorkerCancellation {
         process=actual;
         if(requested.get())signalOnce();
     }
+    /** A package-owned exact generation may replace only its own escalation.
+     * The default legacy Process path remains unverified, not a SIGKILL proof. */
+    synchronized void bindForceAction(Process actual,String actualGeneration,String actualTask,ForceAction action){
+        if(actual==null||actual!=process||action==null||forceAction!=null||forceAttempted
+                ||!generation.equals(actualGeneration)||!taskId.equals(actualTask))
+            throw new IllegalArgumentException("foreign or repeated force capability");
+        forceAction=action;
+    }
     public boolean isCancellationRequested(){return requested.get();}
     public void cancel(){
         requested.set(true); // Never wait for SDK progress before preventing another request/tool.
@@ -103,7 +117,8 @@ public final class OwnedWorkerCancellation {
         if(process==null)throw new IllegalStateException("no actual worker attached");
         return process;
     }
-    private synchronized Exit result(){return new Exit(observedExit!=null,observedExit,forceReturned);}
+    private synchronized Exit result(){return new Exit(observedExit!=null,observedExit,
+            forceAction==null?forceReturned:forceSignalKnown&&forceSignalDelivered);}
     private synchronized long elapsed(){return clock.nanoTime()-terminationAt;}
     private boolean waitObserved(Process actual,long nanos)throws InterruptedException{
         if(actual.waitFor(Math.max(0,nanos),TimeUnit.NANOSECONDS)){
@@ -118,13 +133,27 @@ public final class OwnedWorkerCancellation {
         return false;
     }
     private void forceOnce(Process actual){
+        final ForceAction action;final long deadline;
         synchronized(this){
             if(process!=actual)throw new IllegalStateException("foreign worker");
             if(observedExit!=null||forceAttempted||!actual.isAlive())return;
             if(!terminationStarted||elapsed()<graceNanos)throw new IllegalStateException("force before shared grace deadline");
-            forceAttempted=true;
-            try{actual.destroyForcibly();forceReturned=true;}
-            catch(RuntimeException error){signalError=error.getClass().getName()+": "+String.valueOf(error.getMessage());}
+            forceAttempted=true;action=forceAction;deadline=terminationAt+totalNanos;
+            forceMechanism=action==null?"java_destroy_forcibly_unverified":"held_generation_pidfd_sigkill";
+        }
+        // No cancellation monitor is held while an owned helper is observed.
+        // Duplicate callers still spend the same first-attempt flag/deadline.
+        try{
+            boolean delivered=false;
+            if(action==null)actual.destroyForcibly();
+            else delivered=action.send(actual,deadline);
+            synchronized(this){
+                if(process!=actual)throw new IllegalStateException("force Process binding changed");
+                forceReturned=true;forceSignalKnown=action!=null;forceSignalDelivered=delivered;
+                if(action!=null&&!delivered)signalError="owned pidfd SIGKILL was not delivered; see bound native audit";
+            }
+        }catch(Exception error){
+            synchronized(this){signalError=error.getClass().getName()+": "+String.valueOf(error.getMessage());}
         }
     }
     /** Duplicate callers reuse the first signal's deadline and never resend a signal. */

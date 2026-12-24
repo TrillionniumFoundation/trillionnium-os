@@ -1,14 +1,16 @@
 # Calendar final-child read: fixed HOST regression
 
-This directory preserves the three original authored Java fixture sources byte-for-byte. It exercises the complete production JAR; it does not compile a patched production class over an old JAR.
+The two authored Android carriers remain byte-identical. The Java fixture retains every case and assertion; only two reflected private names are adapted to the actual588 production class: `requireGraphChild` becomes `requireCompleteGraphChild`, and `finalGraphChildMissing` becomes `completeGraphChildUnavailable`. Reversing these two string replacements reproduces the entire original fixture.
 
-## Change and accepted result
+## Change and evidence scopes
 
-Only a private, typed child miss originating in complete graph construction can use the existing one-time calendar final graph reread. Action-path disappearance still rejects. Root/target/subtree changes, the original 2,500 ms freshness bound, read/work/lease deadlines and year-proof validation remain unchanged. The second graph is a complete new read; no partial graph, proof renewal, input or model request is replayed.
+Only a private typed child miss from complete graph construction may enter the existing one-time calendar final reread. The real `GENERAL_APP_ACTION` guard, target and subtree identity, year proof, 2,500 ms freshness and all read/work/lease deadlines remain. Action-path disappearance still rejects. No partial graph, renewed proof, input replay or new model request is introduced.
 
-The already completed verification built all 550 production Java sources, yielding 2,471 classes. Exactly 10 GeneralAppObservation family classes changed, 2,461 remained byte-identical, and no class was added or removed. The complete candidate JAR is 7,329,027 bytes, SHA256 `688bd0c072453d937250d3f99ed5e45c906ffaacaadfd0074d70b90b1b1c041c`. The unchanged fixtures then passed **22 cases / 239 checks**, with all four checked production CodeSources belonging to that JAR. No production overlay was used. The historical unmodified 586 check remains 3 cases / 53 checks with its original refusal preserved.
+The peer's original complete candidate JAR and **22 cases / 239 checks** remain historical in [the original summary](../../CALENDAR-FINAL-CHILD-HOST-SUMMARY.json). Its [six source operations](SOURCE-OPERATIONS.json) and [patch](SOURCE.patch) are preserved. They are not relabelled as588 results.
 
-See [the public result summary](../../CALENDAR-FINAL-CHILD-HOST-SUMMARY.json), [the exact six operations](SOURCE-OPERATIONS.json) and [the source patch](SOURCE.patch). This publication does not rerun those tests, produce an APK, sign, install or use a Phone.
+The actual588 complete JAR is 7,334,771 bytes, SHA256 `81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90`, with 2,472 classes. The independently rebuilt public JAR is byte-identical. Existing actual588 calendar22/197, fresh-read30/370 and paired-reader39/75 results are recorded separately in [HOST-QUALIFICATION588.json](../../HOST-QUALIFICATION588.json).
+
+This publication has not rerun this peer22/239 fixture. [CALENDAR588-PUBLIC-FIXTURE.json](../../CALENDAR588-PUBLIC-FIXTURE.json) pins the adapted sources and actual588 JAR, preserves the original expected counts, and explicitly records that boundary. The command below is a reproduction recipe, not a claim of an additional test execution.
 
 ## Public input boundary
 
@@ -20,7 +22,7 @@ The Android Rect and AccessibilityNodeInfo classes are explicit HOST-only carrie
 
 Work from the capsule's `current` directory. Fill an external copy of `CONFIG.example.json` with the exact locked full JDK and eight ordered compiler dependencies. Choose an absolute, nonexistent output directory outside this source tree. No model weights or private Phone records are needed for this HOST-only check.
 
-The following command reuses the existing public builder's checked-input and deterministic archive functions. It compiles **all 550 production sources first**, verifies the entire candidate class map and JAR SHA, then compiles only the three fixtures into a different directory. It does not call the APK builder, bypass its pending DEX gate, invoke D8, or include fixture classes in the production JAR. Keep the original stdout/stderr files if a step fails.
+The following command reuses the existing public builder's checked-input and deterministic archive functions. It compiles **all 550 production sources first**, verifies the entire candidate class map and JAR SHA, then compiles only the three fixtures into a different directory. It does not call the APK builder or D8, and it does not include fixture classes in the production JAR. Keep the original stdout/stderr files if a step fails.
 
 ```sh
 python3 -I -B - /absolute/calendar-build-config.json /absolute/new-calendar-host-run <<'PY'
@@ -42,7 +44,7 @@ assert lock["compiler_order"] == b.ORDER
 tool = {n: b.checked(cfg["tools"][n], lock["tools"][n]) for n in ("java", "javac")}
 deps = [b.checked(cfg["compiler_dependencies"][n], lock["compiler_dependencies"][n]) for n in b.ORDER]
 expected = b.load(root / "EXPECTED-APPLICATION-CLASSES.json")
-summary = b.load(root / "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json")
+summary = b.load(root / "CALENDAR588-PUBLIC-FIXTURE.json")
 out.mkdir(mode=0o700)
 (out / "tmp").mkdir()
 env = dict(os.environ)
@@ -74,7 +76,7 @@ jar = out / "compiled-app.jar"
 with zipfile.ZipFile(jar, "x") as z:
     for p in sorted(classes.rglob("*.class")):
         b.put(z, p.relative_to(classes).as_posix(), p.read_bytes())
-assert b.zmap(jar) == expected and len(expected) == 2471
+assert b.zmap(jar) == expected and len(expected) == 2472
 assert b.pin(jar) == summary["complete_production_jar"]
 
 fixture_sources = [b.checked(root / r["path"], {"bytes": r["bytes"], "sha256": r["sha256"]})
@@ -99,4 +101,4 @@ print(json.dumps({"passed": True, "cases": 22, "checks": 239,
 PY
 ```
 
-The expected complete JAR and class-map comparison are required; a test-only production directory is not an acceptable substitute. The original compilation warnings are retained in the published result summary. Passing this HOST fixture does not establish successful Phone navigation, authentication, calendar selection or cleanup. Installed 586 remains the unmodified baseline until a separately qualified APK is built, signed and installed.
+The expected complete JAR and class-map comparison are required; a test-only production directory is not an acceptable substitute. The original compilation warnings are retained in the published result summary. Passing this HOST fixture does not establish successful Phone navigation, authentication, calendar selection or cleanup. Private588 has separately been signed and installed; successful588 calendar navigation and shutdown remain pending. The public unsigned APK has not been signed or installed.

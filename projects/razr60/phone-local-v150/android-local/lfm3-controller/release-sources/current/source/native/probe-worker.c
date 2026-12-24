@@ -56,8 +56,11 @@ static int probe_bootstrap(void) {
 #undef main
 #include "warm-protocol.inc"
 #include "owned-generation.inc"
+#include "owned-leader-force.inc"
 
 int main(int argc, char **argv) {
+    if(argc>1&&!strcmp(argv[1],"--hepta-owned-leader-force-v1"))
+        _exit(hepta_owned_leader_force(argc,argv));
     if(argc>1&&!strcmp(argv[1],"--hepta-owned-generation-cleanup-v1"))
         return hepta_owned_generation_cleanup(argc,argv);
     if (argc == 2 && !strcmp(argv[1], "--help")) return upstream_worker_main(argc, argv);

@@ -1,152 +1,43 @@
 {
-  "schema": "hepta.public586.calendar-source-candidate-status.v1",
-  "status_checked_client_date": "2026-12-22",
-  "timezone": "America/New_York",
-  "prior_branch_head": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
-  "version_code": 586,
-  "source_count": 752,
-  "java_sources": 550,
-  "java_classes": 2471,
-  "live_marker_count": 10,
-  "current_phone_identity": {
-    "version_code": 586,
-    "version_name": "0.586.0-local-bg-litert",
-    "apk_sha256": "2d9d31f71af496cb0c340d2cf5607a478dfd23e9779137d78597e143803e8081"
-  },
-  "installed586_baseline": {
-    "status_file": "history/published586-pre-calendar/STATUS.json",
-    "provenance_file": "history/published586-pre-calendar/SOURCE-PROVENANCE.json",
-    "owner_build_passed": true,
-    "owner_aggregate_qualification_passed": true,
-    "owner_signed": true,
-    "owner_installed": true,
-    "independent_public_rebuild_passed": true,
-    "public_unsigned_signed_or_installed": false,
-    "installation_fact_file": "INSTALLATION586-FACTS.json",
-    "signing_fact_file": "SIGNING586-FACTS.json",
-    "public_build_result_file": "PUBLIC-BUILD-RESULT.json",
-    "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON.json",
-    "compiled_app": {
-      "bytes": 7328757,
-      "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
-    },
-    "historical_reports_apply_to_current_candidate": false,
-    "phone_acceptance": "installed_ctrip_failure_notes_goal_verified_cleanup_unresolved_zero_complete_passes"
-  },
-  "current_source_candidate": {
-    "name": "calendar-final-child-read",
-    "source_operations": 6,
-    "changed_production_java": 1,
-    "unchanged_production_java": 549,
-    "manifest_changed": false,
-    "source_added": 0,
-    "source_removed": 0,
-    "candidate_source": {
-      "bytes": 233030,
-      "sha256": "3b250241ed3259f1d5fdab54132720a16b4f2faa6a0dfbe3c9315bce93a858d8"
-    },
-    "complete_java_build_passed": true,
-    "complete_jar": {
-      "bytes": 7329027,
-      "sha256": "688bd0c072453d937250d3f99ed5e45c906ffaacaadfd0074d70b90b1b1c041c"
-    },
-    "host_qualification": {
-      "passed": true,
-      "cases": 22,
-      "checks": 239,
-      "production_overlay": false,
-      "production_code_sources": 4,
-      "all_production_code_sources_from_complete_jar": true,
-      "production_recompiled_in_harness": false
-    },
-    "summary_file": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
-    "changed_class_count": 10,
-    "unchanged_class_count": 2461,
-    "added_classes": 0,
-    "removed_classes": 0,
-    "dex_produced": false,
-    "apk_built": false,
-    "aggregate_release_qualification": false,
-    "signed": false,
-    "installed": false,
-    "independent_public_apk_rebuild_executed": false,
-    "complete_apk_builder_bound": false,
-    "apk_builder_pending_reason": "No candidate DEX/APK was produced. EXTERNAL-INPUTS.complete_owner_build_bound=false preserves the original builder gate; its retained DEX pin describes the installed586 baseline.",
-    "installed_version_not_changed": true,
-    "calendar_phone_success_claimed": false
-  },
-  "benchmark": {
-    "planned_requests": 32,
-    "validated_actual_requests": 0,
-    "matched_comparison_passed": false,
-    "cross_model_ranking_claimed": false,
-    "order": [
-      "qwen_forward8",
-      "mini5_forward8",
-      "mini5_reverse8",
-      "qwen_reverse8"
-    ],
-    "consumer_and_scorer_unchanged": true,
-    "outputs_dispatched_to_business_apps": false
-  },
-  "actual586_notally": {
-    "saved_and_reopened": true,
-    "accepted_inputs": 5,
-    "model_requests": 1,
-    "cleanup_known": false,
-    "model_process_exit_observed": false,
-    "whole_task_passed": false,
-    "benchmark_sample": false,
-    "raw_phone_records_published": false
-  },
-  "current_resource_state": {
-    "fresh_global_idle_claimed": false,
-    "peer_note_model_cleanup": "unknown"
-  },
-  "all_app_success_claimed": false,
-  "all_core_business_success_claimed": false,
-  "phone_operations_by_this_publication": 0,
-  "model_requests_by_this_publication": 0,
-  "signer_invocations_by_this_publication": 0,
-  "new_java_builds_by_this_publication": 0,
-  "new_tests_by_this_publication": 0,
-  "public_fault_fixture": {
-    "fields": 8,
-    "raw_ax_included": false,
-    "task_or_device_identity_included": false,
-    "synthetic_ports": true,
-    "redacted_input_reexecuted_here": false
-  },
-  "public_corpus": {
-    "bytes": 1060,
-    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8",
-    "changed": false,
-    "private_corpus_published": false,
-    "private_gold_published": false
-  },
-  "history_preserved": {
-    "previous_installed_branch_status_file": "STATUS585-BASE.json",
-    "installed586_baseline_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
-    "prior_source_publication_commit": "b2e51536bf023bedf70c5bcb64b7d3738d60dec7",
-    "historical_business_ledger": "HISTORICAL-BUSINESS-SUMMARY.json",
-    "host_cleanup_summary": "HOST-CLEANUP586.json",
-    "phone_model_files_deleted_by_this_publication": 0,
-    "baseline_controller_snapshot": "history/published586-pre-calendar/STATUS.json#/controller"
-  },
-  "remaining_phone_acceptance": [
-    "Calendar candidate is not installed.",
-    "The 32-request ABBA comparison has no validated requests.",
-    "Note goal evidence does not close model cleanup.",
-    "Main-screen concurrent interaction, thermal and unplugged execution remain separately unverified."
-  ],
-  "facts_supplement_base_commit": "277d02d6ce8bc772d95b3a9af7aebe6ea24ee9bf",
   "actual586_business": {
-    "failed_cases": 1,
-    "complete_passes": 0,
+    "business_goal_verified_cases": 1,
     "cases": [
       {
+        "actual_click_role": "flight_entry",
         "app": "ctrip.android.view",
-        "scenario": "flight_query_stopped_before_calendar_date_input",
+        "broker_exit_code_reported": 0,
+        "calendar_input_attempts": 0,
+        "counted_as_complete_business_pass": false,
+        "cover_screen_inputs": 0,
+        "date_click_dispatched": false,
+        "effective_reobservation_budget_claimed": false,
+        "error": "GENERAL_APP_CHILD_UNAVAILABLE",
+        "evidence": {
+          "calendar_terminal": {
+            "bytes": 2989,
+            "sha256": "46e8be43fcbe579c1cfb10c3d67c078d246c20a22ffcce695d732929d6a078b5"
+          },
+          "final_input_read": {
+            "bytes": 24434,
+            "sha256": "dfbfac6129cf0e81139f094b32a947a790652a5b4c60d4e6c6f181c49eb09be9"
+          },
+          "first_app_native_receipt": {
+            "bytes": 14206,
+            "sha256": "b5f210822a1989101ac1c8375550a82104ee210c378fc41a04e87cd1181490ad"
+          },
+          "own_outer_release": {
+            "bytes": 5318,
+            "sha256": "0d566e76cfe698d8c93b151749194cee7a2b44d002e7eb8ef1aa9ed6b1f7e0db"
+          },
+          "resource_terminal": {
+            "bytes": 5916,
+            "sha256": "606d8229186c289d96c5d0cacb5f5f9414aa2f119e69871abaff27a6d98cfc67"
+          },
+          "task_terminal": {
+            "bytes": 38888,
+            "sha256": "f83b0547ab1c42444506c29b78f1b50dca93f19d8d791bc8eadbf8abb2d3bc4b"
+          }
+        },
         "execution_controller": {
           "binding": {
             "bytes": 878489,
@@ -160,113 +51,73 @@
           "published": true,
           "source_count": 28
         },
-        "model_profile": "qwen3.5-4b-q4_0",
-        "model_rounds": 2,
-        "routing_model_requests": 0,
-        "successful_business_clicks": 1,
-        "actual_click_role": "flight_entry",
-        "typed_query_fields_correct": true,
-        "query": {
-          "origin": "北京",
-          "destination": "上海",
-          "date": "2027-01-20",
-          "adults": 1,
-          "trip": "oneway",
-          "cabin": "economy"
-        },
-        "error": "GENERAL_APP_CHILD_UNAVAILABLE",
         "failed_phase": "calendar_final_input_read",
         "failed_read_ms_approx": 400,
-        "date_click_dispatched": false,
-        "calendar_input_attempts": 0,
-        "query_submitted": false,
         "goal_verified": false,
-        "counted_as_complete_business_pass": false,
+        "inner_live_task_and_recents_absent": true,
+        "main_screen_inputs": 0,
         "model_cleanup_reported_known": true,
         "model_exit_code_reported": 0,
-        "broker_exit_code_reported": 0,
-        "inner_live_task_and_recents_absent": true,
-        "own_outer_release_verified": true,
-        "other_tasks_modified": false,
-        "main_screen_inputs": 0,
-        "cover_screen_inputs": 0,
+        "model_profile": "qwen3.5-4b-q4_0",
+        "model_rounds": 2,
         "native_evidence_scope": {
+          "all_native_receipts_independently_reread_claimed": false,
+          "exit_status_source": "original task/resource cleanup reports",
           "first_request_app_native_receipt_captured": true,
           "second_request_full_native_receipt_in_capture": false,
-          "whole_worker_exit_native_receipt_in_capture": false,
-          "exit_status_source": "original task/resource cleanup reports",
-          "all_native_receipts_independently_reread_claimed": false
+          "whole_worker_exit_native_receipt_in_capture": false
         },
-        "evidence": {
-          "task_terminal": {
-            "bytes": 38888,
-            "sha256": "f83b0547ab1c42444506c29b78f1b50dca93f19d8d791bc8eadbf8abb2d3bc4b"
-          },
-          "resource_terminal": {
-            "bytes": 5916,
-            "sha256": "606d8229186c289d96c5d0cacb5f5f9414aa2f119e69871abaff27a6d98cfc67"
-          },
-          "calendar_terminal": {
-            "bytes": 2989,
-            "sha256": "46e8be43fcbe579c1cfb10c3d67c078d246c20a22ffcce695d732929d6a078b5"
-          },
-          "final_input_read": {
-            "bytes": 24434,
-            "sha256": "dfbfac6129cf0e81139f094b32a947a790652a5b4c60d4e6c6f181c49eb09be9"
-          },
-          "own_outer_release": {
-            "bytes": 5318,
-            "sha256": "0d566e76cfe698d8c93b151749194cee7a2b44d002e7eb8ef1aa9ed6b1f7e0db"
-          },
-          "first_app_native_receipt": {
-            "bytes": 14206,
-            "sha256": "b5f210822a1989101ac1c8375550a82104ee210c378fc41a04e87cd1181490ad"
-          }
-        },
-        "remaining_proof_local_deadline_ms_approx": 8072,
         "original_freshness_window_ms": 2500,
+        "other_tasks_modified": false,
+        "own_outer_release_verified": true,
+        "query": {
+          "adults": 1,
+          "cabin": "economy",
+          "date": "2027-01-20",
+          "destination": "上海",
+          "origin": "北京",
+          "trip": "oneway"
+        },
+        "query_submitted": false,
         "remaining_original_freshness_ms_approx": 2100,
-        "effective_reobservation_budget_claimed": false
+        "remaining_proof_local_deadline_ms_approx": 8072,
+        "routing_model_requests": 0,
+        "scenario": "flight_query_stopped_before_calendar_date_input",
+        "successful_business_clicks": 1,
+        "typed_query_fields_correct": true
       },
       {
-        "app": "com.philkes.notallyx",
-        "scenario": "notes_business_goal_verified_cleanup_unresolved",
-        "execution_controller_binding": {
-          "bytes": 879201,
-          "sha256": "88b65ff9601b98dba3966a5f5b1e21a9b920f2fdf7daaeafd5f5b29021a73831"
-        },
-        "phone_creation_completed": true,
-        "start_inputs": 1,
-        "business_started": true,
-        "observed_state": "CLEANUP_UNKNOWN",
-        "complete_business_pass": false,
-        "business_outcome": "original business goal and five-step workflow verified; retained worker exit prevents overall completion",
-        "inner_app_resources_released": true,
-        "model_process_exit_verified": false,
-        "model_slot_release_verified": false,
-        "finite_stop_inputs": 2,
-        "last_finite_stop_tap_returned": true,
-        "last_finite_stop_exit_code": 0,
-        "following_capture_exit_code": 0,
+        "accepted_tool_inputs": 5,
         "active_journal_unchanged_after_finite_stops": true,
-        "original_task_deadline_expired": true,
-        "outer_lease_expired": true,
-        "own_outer_release_verified": false,
-        "outer_release_blocked_by_idle_gate": true,
-        "original_receipt_absence_claimed": false,
+        "app": "com.philkes.notallyx",
+        "broker_eof_observed": true,
+        "broker_exit_code": 0,
+        "broker_output_overflow": false,
+        "business_failed": false,
+        "business_outcome": "original business goal and five-step workflow verified; retained worker exit prevents overall completion",
+        "business_started": true,
         "collector_task_details_deferred": true,
+        "complete_business_pass": false,
         "evidence": {
           "active_journal": {
             "bytes": 13477,
             "sha256": "f9ae95e8aac69bb60cbdb0a26cff2fbbb222000d102161af3a40b2f2bd69352c"
           },
-          "last_finite_stop_original_stdout": {
-            "bytes": 117707,
-            "sha256": "a4261eafb9218374b033f257fba17b3fb976d7648689c63b19fe7e82cfb2ac2b"
+          "app_session_receipt": {
+            "bytes": 2776,
+            "sha256": "91a4c413402cf2a81ac01dad8f1f4fe23c91620ccfadda582d9aceae7021e294"
           },
           "following_capture_original_stdout": {
             "bytes": 117510,
             "sha256": "fdd7bb0a6602c1665b147e393890b5d9d3a3215ec843064fdcde2dd9c7893e64"
+          },
+          "last_finite_stop_original_stdout": {
+            "bytes": 117707,
+            "sha256": "a4261eafb9218374b033f257fba17b3fb976d7648689c63b19fe7e82cfb2ac2b"
+          },
+          "native_session_receipt": {
+            "bytes": 854,
+            "sha256": "92aa2da3beec1290a6e51ed169e666ab631024e70028001141a06ec5a085a1fa"
           },
           "original_general_result": {
             "bytes": 216623,
@@ -275,74 +126,240 @@
           "original_resource_result": {
             "bytes": 5410,
             "sha256": "4ae4dac2f9e2c303fd6cc44b941ea8256aece454332bdf152441c69a3670df92"
-          },
-          "native_session_receipt": {
-            "bytes": 854,
-            "sha256": "92aa2da3beec1290a6e51ed169e666ab631024e70028001141a06ec5a085a1fa"
-          },
-          "app_session_receipt": {
-            "bytes": 2776,
-            "sha256": "91a4c413402cf2a81ac01dad8f1f4fe23c91620ccfadda582d9aceae7021e294"
           }
         },
-        "model_requests": 1,
-        "accepted_tool_inputs": 5,
-        "goal_verified": true,
-        "tool_workflow_complete": true,
-        "save_list_unique_reopen_and_exact_readback_verified": true,
-        "business_failed": false,
-        "overall_task_success": false,
-        "subsequent_readonly_diagnostic_obtained_original_task_resource_and_native_receipts": true,
-        "original_worker_alive_in_readonly_diagnostic": true,
-        "worker_threads_observed": 4,
-        "worker_state_observed": "S",
+        "execution_controller_binding": {
+          "bytes": 879201,
+          "sha256": "88b65ff9601b98dba3966a5f5b1e21a9b920f2fdf7daaeafd5f5b29021a73831"
+        },
+        "finite_stop_inputs": 2,
+        "following_capture_exit_code": 0,
         "futex_wait_observed": true,
-        "broker_exit_code": 0,
-        "broker_eof_observed": true,
-        "broker_output_overflow": false,
+        "goal_verified": true,
+        "inner_app_resources_released": true,
+        "last_finite_stop_exit_code": 0,
+        "last_finite_stop_tap_returned": true,
+        "model_process_exit_verified": false,
+        "model_requests": 1,
+        "model_slot_release_verified": false,
         "native_close_received": true,
-        "native_requests_completed": 1,
-        "native_destroy_rc": 0,
         "native_deinit_rc": 0,
+        "native_destroy_rc": 0,
         "native_receipt_used_as_process_exit_proof": false,
+        "native_requests_completed": 1,
+        "observed_state": "CLEANUP_UNKNOWN",
+        "original_receipt_absence_claimed": false,
+        "original_task_deadline_expired": true,
+        "original_worker_alive_in_readonly_diagnostic": true,
+        "outer_lease_expired": true,
+        "outer_release_blocked_by_idle_gate": true,
+        "overall_task_success": false,
+        "own_outer_release_verified": false,
+        "phone_creation_completed": true,
+        "save_list_unique_reopen_and_exact_readback_verified": true,
+        "scenario": "notes_business_goal_verified_cleanup_unresolved",
         "shutdown_fix_status": "HOST investigation and candidate preparation; not installed or phone-qualified",
-        "shutdown_root_cause_claimed": false
+        "shutdown_root_cause_claimed": false,
+        "start_inputs": 1,
+        "subsequent_readonly_diagnostic_obtained_original_task_resource_and_native_receipts": true,
+        "tool_workflow_complete": true,
+        "worker_state_observed": "S",
+        "worker_threads_observed": 4
       }
     ],
-    "other_business_and_home_matrix_pending": true,
+    "cleanup_unresolved_cases": 1,
+    "complete_passes": 0,
+    "failed_cases": 1,
     "following_notes_create": {
+      "business_started": false,
+      "exact_result_pin_not_available_in_this_summary": true,
+      "original_outcome_verified_by_root": true,
       "phase": "HOST canonical lock before Phone",
       "phone_creations": 0,
-      "start_inputs": 0,
-      "business_started": false,
-      "original_outcome_verified_by_root": true,
-      "exact_result_pin_not_available_in_this_summary": true,
-      "record_role": "earlier_lock_refused_attempt_only"
+      "record_role": "earlier_lock_refused_attempt_only",
+      "start_inputs": 0
     },
-    "started_cases": 2,
-    "cleanup_unresolved_cases": 1,
-    "business_goal_verified_cases": 1
+    "other_business_and_home_matrix_pending": true,
+    "record_scope": "Historical586 business and recovery observations; not588 acceptance.",
+    "started_cases": 2
+  },
+  "actual586_notally": {
+    "accepted_inputs": 5,
+    "benchmark_sample": false,
+    "cleanup_known": false,
+    "model_process_exit_observed": false,
+    "model_requests": 1,
+    "raw_phone_records_published": false,
+    "record_scope": "Historical586 diagnostic recorded before588 installation; original result remains unchanged.",
+    "saved_and_reopened": true,
+    "whole_task_passed": false
   },
   "additional_published_controller": {
-    "published": true,
-    "source_count": 28,
-    "loader_api_count": 18,
-    "original_publication": {
-      "bytes": 1545,
-      "sha256": "ed4fc79776d1358c852c890d4f47da082fed60ac0e828e60168d6d4e01716062"
-    },
+    "app_apk_unchanged": true,
     "binding": {
       "bytes": 879201,
       "sha256": "88b65ff9601b98dba3966a5f5b1e21a9b920f2fdf7daaeafd5f5b29021a73831"
     },
-    "revision_scope": "HOST Mini current-native73 metadata and exact read capacities",
-    "app_apk_unchanged": true,
-    "used_for_recorded_ctrip_case": false,
     "business_success_inferred_from_publication": false,
+    "loader_api_count": 18,
     "nonexclusive_record": true,
-    "other_existing_controller_record_unchanged": true
+    "original_publication": {
+      "bytes": 1545,
+      "sha256": "ed4fc79776d1358c852c890d4f47da082fed60ac0e828e60168d6d4e01716062"
+    },
+    "other_existing_controller_record_unchanged": true,
+    "published": true,
+    "revision_scope": "HOST Mini current-native73 metadata and exact read capacities",
+    "source_count": 28,
+    "used_for_recorded_ctrip_case": false
+  },
+  "all_app_success_claimed": false,
+  "all_core_business_success_claimed": false,
+  "benchmark": {
+    "consumer_and_scorer_unchanged": true,
+    "cross_model_ranking_claimed": false,
+    "matched_comparison_passed": false,
+    "order": [
+      "qwen_forward8",
+      "mini5_forward8",
+      "mini5_reverse8",
+      "qwen_reverse8"
+    ],
+    "outputs_dispatched_to_business_apps": false,
+    "planned_requests": 32,
+    "validated_actual_requests": 0
+  },
+  "concurrent_base_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "current588_business": {
+    "benchmark_results_promoted_from_host": false,
+    "complete_passes": 0,
+    "historical_results_promoted_to588": false,
+    "new_business_acceptance": "pending"
+  },
+  "current_phone_identity": {
+    "apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
+    "identity_scope": "Verified original installation result; later tasks require fresh identity.",
+    "version_code": 588,
+    "version_name": "0.588.0-local-bg-litert"
+  },
+  "current_resource_state": {
+    "fresh_global_idle_claimed": false,
+    "installation_before_after_idle_observed": true,
+    "installation_facts": "INSTALLATION588-FACTS.json",
+    "scope": "This installation observation is not a later task admission."
+  },
+  "current_source_candidate": {
+    "added_classes": 1,
+    "aggregate_release_qualification": true,
+    "apk_built": true,
+    "calendar_phone_success_claimed": false,
+    "changed_class_count": 74,
+    "complete_apk_builder_bound": true,
+    "complete_jar": {
+      "bytes": 7334771,
+      "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
+    },
+    "complete_java_build_passed": true,
+    "dex_produced": true,
+    "direct_source_parent_version": 586,
+    "independent_public_apk_rebuild_executed": true,
+    "installation_fact_file": "INSTALLATION588-FACTS.json",
+    "installed": true,
+    "java_sources_modified": 8,
+    "name": "calendar-and-owned-warm-shutdown588",
+    "public_unsigned_signed_or_installed": false,
+    "qualification_file": "HOST-QUALIFICATION588.json",
+    "removed_classes": 0,
+    "signed": true,
+    "signing_fact_file": "SIGNING588-FACTS.json",
+    "source_added": 3,
+    "source_count": 1895,
+    "source_modified": 12,
+    "source_removed": 0,
+    "unchanged_class_count": 2397,
+    "warm_shutdown_phone_success_claimed": false
+  },
+  "documentation_revision": 7,
+  "facts_supplement_base_commit": "277d02d6ce8bc772d95b3a9af7aebe6ea24ee9bf",
+  "historical582_case_breakdown": {
+    "calculator": 1,
+    "notes": 3
+  },
+  "historical582_completed_app_count": 2,
+  "historical582_completed_case_count": 4,
+  "historical585_controller_revision2_followup": {
+    "historical_version_preserved": 585,
+    "publication": {
+      "bytes": 1546,
+      "sha256": "1cb2e41c2e82f45b4915afe3d62698ca2d4737f515caa70eb4b51a9eb3e3f3b7"
+    },
+    "subsequent_create": {
+      "exact_ref_not_available_in_this_summary": true,
+      "phase": "HOST external normal-install lock",
+      "phone_creations": 0,
+      "root_observed": true,
+      "start_inputs": 0
+    }
+  },
+  "historical586_resource_state": {
+    "fresh_global_idle_claimed": false,
+    "peer_note_model_cleanup": "unknown"
+  },
+  "historical_peer_calendar_source_candidate": {
+    "added_classes": 0,
+    "aggregate_release_qualification": false,
+    "apk_builder_pending_reason": "No candidate DEX/APK was produced. EXTERNAL-INPUTS.complete_owner_build_bound=false preserves the original builder gate; its retained DEX pin describes the installed586 baseline.",
+    "apk_built": false,
+    "calendar_phone_success_claimed": false,
+    "candidate_source": {
+      "bytes": 233030,
+      "sha256": "3b250241ed3259f1d5fdab54132720a16b4f2faa6a0dfbe3c9315bce93a858d8"
+    },
+    "changed_class_count": 10,
+    "changed_production_java": 1,
+    "complete_apk_builder_bound": false,
+    "complete_jar": {
+      "bytes": 7329027,
+      "sha256": "688bd0c072453d937250d3f99ed5e45c906ffaacaadfd0074d70b90b1b1c041c"
+    },
+    "complete_java_build_passed": true,
+    "dex_produced": false,
+    "host_qualification": {
+      "all_production_code_sources_from_complete_jar": true,
+      "cases": 22,
+      "checks": 239,
+      "passed": true,
+      "production_code_sources": 4,
+      "production_overlay": false,
+      "production_recompiled_in_harness": false
+    },
+    "independent_public_apk_rebuild_executed": false,
+    "installed": false,
+    "installed_version_not_changed": true,
+    "manifest_changed": false,
+    "name": "calendar-final-child-read",
+    "removed_classes": 0,
+    "signed": false,
+    "source_added": 0,
+    "source_operations": 6,
+    "source_removed": 0,
+    "summary_file": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
+    "unchanged_class_count": 2461,
+    "unchanged_production_java": 549
+  },
+  "history_preserved": {
+    "baseline_controller_snapshot": "history/published586-pre-calendar/STATUS.json#/controller",
+    "historical_business_ledger": "HISTORICAL-BUSINESS-SUMMARY.json",
+    "host_cleanup_summary": "HOST-CLEANUP586.json",
+    "installed586_baseline_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
+    "phone_model_files_deleted_by_this_publication": 0,
+    "previous_installed_branch_status_file": "STATUS585-BASE.json",
+    "prior_calendar_snapshot": "history/published586-calendar-candidate/README-history.md",
+    "prior_calendar_source_candidate_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+    "prior_source_publication_commit": "b2e51536bf023bedf70c5bcb64b7d3738d60dec7"
   },
   "host_cleanup_own585": {
+    "added_to_existing_continuation_cumulative_total": false,
     "allocated_bytes": 285614080,
     "combined_with_other_cleanup_totals": false,
     "completed": true,
@@ -379,29 +396,62 @@
     "reexecuted_by_public_preparation": false,
     "schema": "hepta.public586.exact-own585-host-cleanup.v1",
     "source_files_deleted": 0,
-    "unaligned_apk_files": 3,
-    "added_to_existing_continuation_cumulative_total": false
+    "unaligned_apk_files": 3
   },
-  "historical585_controller_revision2_followup": {
-    "publication": {
-      "bytes": 1546,
-      "sha256": "1cb2e41c2e82f45b4915afe3d62698ca2d4737f515caa70eb4b51a9eb3e3f3b7"
+  "installed586_baseline": {
+    "compiled_app": {
+      "bytes": 7328757,
+      "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
     },
-    "subsequent_create": {
-      "phase": "HOST external normal-install lock",
-      "phone_creations": 0,
-      "start_inputs": 0,
-      "exact_ref_not_available_in_this_summary": true,
-      "root_observed": true
-    },
-    "historical_version_preserved": 585
+    "historical_reports_apply_to_current_candidate": false,
+    "independent_public_rebuild_passed": true,
+    "installation_fact_file": "INSTALLATION586-FACTS.json",
+    "owner_aggregate_qualification_passed": true,
+    "owner_build_passed": true,
+    "owner_installed": true,
+    "owner_signed": true,
+    "phone_acceptance": "installed_ctrip_failure_notes_goal_verified_cleanup_unresolved_zero_complete_passes",
+    "provenance_file": "history/published586-pre-calendar/SOURCE-PROVENANCE.json",
+    "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON.json",
+    "public_build_result_file": "PUBLIC-BUILD-RESULT.json",
+    "public_unsigned_signed_or_installed": false,
+    "signing_fact_file": "SIGNING586-FACTS.json",
+    "status_file": "history/published586-pre-calendar/STATUS.json"
   },
-  "historical582_completed_case_count": 4,
-  "historical582_completed_app_count": 2,
-  "historical582_case_breakdown": {
-    "notes": 3,
-    "calculator": 1
+  "java_classes": 2472,
+  "java_sources": 550,
+  "live_marker_count": 10,
+  "model_requests_by_this_publication": 0,
+  "new_dex_builds_by_this_publication": 1,
+  "new_java_builds_by_this_publication": 1,
+  "new_tests_by_this_publication": 0,
+  "phone_operations_by_this_publication": 0,
+  "prior_branch_head": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "public_corpus": {
+    "bytes": 1060,
+    "changed": false,
+    "private_corpus_published": false,
+    "private_gold_published": false,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
   },
-  "documentation_revision": 6,
-  "concurrent_base_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b"
+  "public_fault_fixture": {
+    "fields": 8,
+    "raw_ax_included": false,
+    "redacted_input_reexecuted_here": false,
+    "synthetic_ports": true,
+    "task_or_device_identity_included": false
+  },
+  "remaining_phone_acceptance": [
+    "Run new588 business cases; existing582/586 records do not transfer.",
+    "Validate the new owned warm shutdown path on the phone.",
+    "Validate the calendar reread on the phone without relaxing its original deadlines.",
+    "The32-request ABBA comparison has no validated requests in the retained public record.",
+    "Main-screen concurrent interaction, thermal and unplugged execution remain separately unverified."
+  ],
+  "schema": "hepta.public588.release-status.v1",
+  "signer_invocations_by_this_publication": 0,
+  "source_count": 755,
+  "status_checked_client_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 588
 }

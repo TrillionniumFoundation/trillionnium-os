@@ -99,16 +99,28 @@ final class GeneralAppStartPresentation {
     /** Immutable display-only facts from one original Session operation. */
     static final class TaskState {
         final boolean running,stopping,recovering,backgroundCreated,recordedHistory;
-        final String taskId,owner,label,packageName,message;
+        final String taskId,owner,label,packageName,message,warmRecovery;
         TaskState(boolean running,boolean stopping,boolean recovering,String taskId,String owner,
                 String label,String packageName,boolean backgroundCreated,String message){
             this(running,stopping,recovering,taskId,owner,label,packageName,backgroundCreated,message,false);
         }
         private TaskState(boolean running,boolean stopping,boolean recovering,String taskId,String owner,
                 String label,String packageName,boolean backgroundCreated,String message,boolean recordedHistory){
+            this(running,stopping,recovering,taskId,owner,label,packageName,backgroundCreated,message,recordedHistory,null);
+        }
+        private TaskState(boolean running,boolean stopping,boolean recovering,String taskId,String owner,
+                String label,String packageName,boolean backgroundCreated,String message,boolean recordedHistory,String warmRecovery){
             this.running=running;this.stopping=stopping;this.recovering=recovering;
             this.taskId=taskId;this.owner=owner;this.label=label;this.packageName=packageName;
             this.backgroundCreated=backgroundCreated;this.message=message==null?"":message;this.recordedHistory=recordedHistory;
+            this.warmRecovery=warmRecovery;
+        }
+        /** Only the completed task's existing model observation may supplement its display. */
+        TaskState withWarmRecovery(String recoveredTask,String presentation){
+            if(running||stopping||recovering||recordedHistory||!hasTask()||!taskId.equals(recoveredTask)
+                    ||presentation==null||presentation.isEmpty())return this;
+            return new TaskState(running,stopping,recovering,taskId,owner,label,packageName,
+                    backgroundCreated,message,recordedHistory,presentation);
         }
         static TaskState history(String original){return new TaskState(false,false,false,null,null,null,null,false,original,true);}
         boolean hasTask(){return taskId!=null&&taskId.matches("[0-9a-f]{32}")&&owner!=null&&!owner.isEmpty();}
@@ -150,9 +162,11 @@ final class GeneralAppStartPresentation {
                     title+" · "+label+"。详情见任务结果卡片。",hasTask);
         }
         if(exitPending){
-            return new TaskView("上一任务退出状态待核验",body(raw),
+            String current=state.warmRecovery;
+            String pendingDetails=current==null?details:details+"\n\n当前模型独立核验（不改写原业务结果）：\n"+current;
+            return new TaskView("上一任务退出状态待核验",current==null?body(raw):current,
                     "请按现有停止或清理提示完成退出核验；不会自动重新开始。\n"+backgroundText(state,hasTask,true),
-                    details,"上一任务退出状态待核验，请查看任务与清理提示。",hasTask);
+                    pendingDetails,"上一任务退出状态待核验，请查看任务与清理提示。",hasTask);
         }
         if(!hasTask&&state.recordedHistory){
             String original=body(raw),friendly=failureExplanation(original);

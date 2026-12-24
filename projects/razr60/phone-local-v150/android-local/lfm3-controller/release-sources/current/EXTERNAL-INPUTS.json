@@ -48,20 +48,23 @@
     "ocr-dex-derived-host-only.jar",
     "opencv-dex-derived-host-only.jar"
   ],
-  "complete_owner_build_bound": false,
+  "complete_owner_build_bound": true,
+  "current_native_added": 0,
+  "current_native_replaced": 1,
+  "current_native_retained": 72,
   "existing_external_regular_input_count": 352,
   "expected_application_dex": {
-    "bytes": 7858568,
-    "sha256": "0ee062843cfde4349d8afb37a5a543a6f5b7e1a4d8f8a4cd75af5c38ca871e31"
+    "bytes": 7868744,
+    "sha256": "014ff69b73cb9935a1ace3d262f85d0ab63ae863ffc30ae2a32db498c4e61639"
   },
   "expected_public_identity": {
-    "bytes": 114217,
-    "sha256": "aa9b2d3a77b910ead5974a77202c928231f37f68f4f538a1275f47b7c3ddf53d"
+    "bytes": 114569,
+    "sha256": "1b7ccaa4d4700deefe29b520b1a9f5113424700e630130bd4c6041e000e0ddf5"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "29512c51c591a18f6680a8f6dac410a1bed7d84c4d2ba631b36ec622fb9b867e"
+      "sha256": "80ec5754b44d613a110c89c23445a189a4747d364423e6aba9306063698cd9bb"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -71,6 +74,15 @@
       "bytes": 1008,
       "sha256": "8c9835ee21b319889e39df6146f88147815bda68b1f88d3c1b44f29db5b402f8"
     }
+  },
+  "native_replacement_member": "lib/arm64-v8a/libhepta_local_runner.so",
+  "owner_complete_jar": {
+    "bytes": 7334771,
+    "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
+  },
+  "owner_complete_unsigned_apk": {
+    "bytes": 80374088,
+    "sha256": "7f749d90de559262513cc18d1674f2d2a2ecf3cc225bc771bc9c00e0f524d13c"
   },
   "private_benchmark_corpus_included": false,
   "public_runtime_member_count": 95,
@@ -220,8 +232,8 @@
       "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47"
     },
     "lib/arm64-v8a/libhepta_local_runner.so": {
-      "bytes": 111912,
-      "sha256": "2138ac2dfc4005a39fe544f5bff2d0a3472c1d2a8230e09a7cf7c61deba17bb9"
+      "bytes": 118472,
+      "sha256": "1d70128e80f1a40c7a61cdf3f40e32a3bdcf94b837b34b48df22f3f78fe9159f"
     },
     "lib/arm64-v8a/libhepta_local_vlm_runner.so": {
       "bytes": 263520,
@@ -458,7 +470,7 @@
   },
   "schema": "hepta.public-successor.external-inputs.v1",
   "source_parent_revision": 1,
-  "source_parent_version": 582,
+  "source_parent_version": 586,
   "source_revision": 1,
   "tool_runtime_libraries": {
     "lib64/libc++.so": {
@@ -488,12 +500,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 586,
-  "version_name": "0.586.0-local-bg-litert",
-  "expected_application_dex_scope": "installed586 baseline at 406bb5ce05ea2bb91fe62f06ecf730066077841b; not a calendar-candidate DEX",
-  "pending_candidate_outputs": [
-    "application_dex",
-    "unsigned_apk"
-  ],
-  "calendar_source_candidate_summary": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json"
+  "version_code": 588,
+  "version_name": "0.588.0-local-bg-litert"
 }

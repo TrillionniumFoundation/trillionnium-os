@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.public586.source-boundary.v1",
+  "version_code": 586,
+  "complete_owner_source_inputs": 1892,
+  "public_source_files": 752,
+  "production_java_files": 550,
+  "application_classes": 2471,
+  "all_production_java_byte_equal_owner": true,
+  "native_members": 73,
+  "shared_runtime_members": 94,
+  "public_source_tree_git_sha": "ad79ac19fc88445a8010b126be65af3496c78258",
+  "source_provenance": "SOURCE-PROVENANCE.json",
+  "source_manifest": "PUBLIC-SOURCE-MANIFEST.json",
+  "member_comparison": "PUBLIC-BUILD-COMPARISON.json",
+  "public_projection_changes": [
+    "reviewed path-parameterized optional native producer",
+    "authorized synthetic benchmark corpus"
+  ],
+  "public_corpus": {
+    "bytes": 1060,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "public_complete_jar": {
+    "bytes": 7328757,
+    "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
+  },
+  "public_signed_or_installed": false,
+  "private_owner_installed": true,
+  "whole_private_apk_reproduced": false,
+  "private_corpus_distributed": false,
+  "private_gold_distributed": false,
+  "raw_phone_evidence_distributed": false,
+  "models_or_runtime_binaries_distributed": false,
+  "previous_boundary_commit": "577ce0dc5fa02963836abe71dc48cccc8ac1aee5"
+}
