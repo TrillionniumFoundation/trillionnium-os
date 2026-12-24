@@ -1,6 +1,6 @@
 # Hepta 手机本地任务使用说明
 
-推荐配置为 **Qwen3.5-4B Q4_0 / Hexagon NPU / 8192上下文 / 手机CPU侧4线程**。本目录对应579源码；原owner签名APK已从570正常升级到579，并保留该Qwen配置与完整选中模型。公开unsigned重建包未安装。安装事实见 [INSTALLATION579-FACTS.json](INSTALLATION579-FACTS.json)，本版已核验一项 Notally 保存、列表重开和逐字读回任务；其余业务继续逐项验收，当前状态见 [STATUS.json](STATUS.json) 和 [VALIDATION.md](VALIDATION.md)。
+推荐配置为 **Qwen3.5-4B Q4_0 / Hexagon NPU / 8192上下文 / 手机CPU侧4线程**。本目录对应579源码；原owner签名APK已从570正常升级到579，并保留该Qwen配置与完整选中模型。公开unsigned重建包未安装。安装事实见 [INSTALLATION579-FACTS.json](INSTALLATION579-FACTS.json)，本版已核验一项 Notally 保存、列表重开和逐字读回任务，以及计算器 123+456 的真实结果读回和退出；其余业务继续逐项验收，当前状态见 [STATUS.json](STATUS.json) 和 [VALIDATION.md](VALIDATION.md)。
 
 ## 正确入口
 
@@ -46,7 +46,7 @@
 
 核对单程、路线、完整日期、人数、舱等及真实航班卡。打开表单、接受日期点击或正在加载都不等于查票完成。
 
-Notally 的完整保存、列表重开和逐字核对流程已有当前 579 实机通过记录。其余条目仍是待验收示例；每次新任务应使用新的笔记标题。任意语言变体、页面和交易流程需各自核验。
+Notally 的完整保存、列表重开和逐字核对流程，以及计算器 123+456 的本地模型调用、真实结果读回及退出，已有当前 579 实机通过记录。商品与航班仍是待验收示例；每次新任务应使用新的笔记标题。任意语言变体、页面和交易流程需各自核验。
 
 ## 工作资料与后台显示
 

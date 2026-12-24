@@ -5,8 +5,8 @@
   "last_observed_installed_version": 579,
   "owner_build_passed": true,
   "owner_host_qualification_passed": true,
-  "owner_signing_or_deployment_status": "Original-certificate signed 579 APK installed; one same-version Notally create-save-reopen task verified; remaining business acceptance pending",
-  "phone_acceptance": "Actual579 Qwen NPU Notally workflow and cleanup verified through preserved original task and supplemental HOST consumption; other App/business cases remain separate",
+  "owner_signing_or_deployment_status": "Original-certificate signed 579 APK installed; same-version Notally and calculator tasks verified; remaining business acceptance pending",
+  "phone_acceptance": "Actual579 Qwen NPU named Notally and calculator workflows, model cleanup, App cleanup and outer release verified from complete original tasks; other App/business cases remain separate",
   "public_build_pending": false,
   "public_installed": false,
   "public_rebuild_passed": true,
@@ -101,10 +101,23 @@
   "same_version_phone_business": {
     "notally_create_save_list_reopen_verified": true,
     "fact_file": "NOTE579-QWEN-FACTS.json",
-    "scope": "One named Notally task; no all-App or all-core-business acceptance",
+    "scope": "One named Notally task and one calculator task; no all-App or all-core-business acceptance",
     "flight_query_verified": false,
     "flight_terminal_reason": "原任务预算不足以开始推理",
     "flight_task_cleanup_verified": true,
-    "main_screen_inputs_in_accepted_note": 0
+    "main_screen_inputs_in_accepted_note": 0,
+    "calculator_expression_result_verified": true,
+    "calculator_fact_file": "CALCULATOR579-QWEN-FACTS.json",
+    "main_screen_inputs_in_accepted_calculator": 0,
+    "flight_observed_auth_page": "本机号码一键登录；原识别器未识别此变体",
+    "product_query_verified": false,
+    "contacts_model_field_read_verified": false
+  },
+  "cleanup_progress_fact_file": "CLEANUP579-PROGRESS-FACTS.json",
+  "host_generated_scratch_batch": {
+    "completed": true,
+    "files_removed": 14498,
+    "logical_bytes_removed": 622111440,
+    "net_filesystem_gain_claimed": false
   }
 }

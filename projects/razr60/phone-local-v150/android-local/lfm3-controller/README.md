@@ -9,8 +9,8 @@ The complete production build, affected complete-JAR HOST regressions, original
 certificate signing and independent public rebuild passed. The owner's signed
 579 APK has now completed the normal upgrade from version 570, preserving the
 selected Qwen configuration, complete model, user data and task archives. The
-public unsigned rebuild was not installed. One current-version Qwen NPU Notally create-save-list-reopen task and its
-model/App/display cleanup are now verified. Other business acceptance remains
+public unsigned rebuild was not installed. Current-version Qwen NPU Notally create-save-list-reopen and calculator
+123+456 tasks, including model/App/display cleanup, are now verified. Other business acceptance remains
 pending; historical phone outcomes retain their original version labels. STATUS.json, VALIDATION.md and INSTALLATION579-FACTS.json in the
 current capsule record these boundaries, controller admission work and cleanup.
 The 579 acceptance controller and supervisor r3 have also been published,
