@@ -2,7 +2,7 @@
 
 ## 状态与使用范围
 
-默认保持 **Qwen3.5-4B Q4_0，NPU / 8192 context / 4 threads**。558已完成完整构建、已记录HOST资格、原证书签名和正常安装，保留该配置与模型/用户数据；**558核心业务与本版性能仍待实测**。此前557有一项完整Qwen Note成功，航班登录页停止、商城时效拒绝和其他范围分别保留。默认选择基于版本化工具覆盖与Note证据，不宣称所有任务最快。[VALIDATION.md](VALIDATION.md)
+推荐默认保持 **Qwen3.5-4B Q4_0，NPU / 8192 context / 4 threads**；新任务前仍须核对实际保存配置。558已完成完整构建、已记录HOST资格、原证书签名和正常安装。**本版Note与完整算术任务已成功；商城接受3个typed输入后用尽总计12次fresh capture，航班在日历重观察门停止，核心业务验收仍不完整。** 558 Note资源到独立最终AX27.946s、App请求17.412s、generation TTFT576.948ms、decode16.406760 token/s，均是本版单样本；native-result独立读取与硬件独立验证仍false，系统可用内存差非RSS/峰值。[558 Note事实](NOTE558-QWEN-FACTS.json) · [四项业务原结果](PHONE558-BUSINESS-FACTS.json)。此前557、556与其他模型历史保留原版本，不构成受控本版四模型比较。推荐基于工具覆盖与已记录Note证据，不宣称所有任务最快。[VALIDATION.md](VALIDATION.md)
 
 554的Qwen Note成功、Mini15未核验重开，以及Flight/Product确认到期失败继续保留。558源码纳入了555来源的Mini5 typed-Note及历史整合，相关HOST资格与原557普通Note历史分开；不能用typed HOST通过补充本版手机业务。四模型研究仍按原版本和任务记账；本次投影没有下载模型、改变默认或清理权重。
 

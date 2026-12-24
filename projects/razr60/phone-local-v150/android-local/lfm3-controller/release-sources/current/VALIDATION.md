@@ -1,6 +1,6 @@
 # Hepta 558 build and acceptance boundary
 
-## Current release: installed 558; business acceptance pending
+## Current release: installed 558; business acceptance remains partial
 
 The complete 558 build used **1,865 owner source inputs, 532 production Java files and 2,402 application classes**, with no production class overlay. Its complete JAR is 7,074,857 bytes / `98ead42c7ebadd0d37c26e9e8d959ff3c956fd391f4ca4197d7b13a3a12d97a4`. The signed APK is 80,191,392 bytes / `185f0a0b71a28a9d353723280a93201cd12f87cb1657edc8c99d68cf0a1f27c5`.
 
@@ -19,7 +19,7 @@ The issued 558 HOST qualification passed and binds 12 saved result groups to the
 | Moto bridge | Historical 33 / 1,103, 13 families / 112 identical classes | Not rerun as new 558 cases |
 | Contacts pre-lease check | 8 cases / 136 assertions; 91 production CodeSource classes; 7 compiled control-flow checks | Separate HOST review on the exact 558 JAR; no phone cleanup claim |
 
-The 558 Product v2 path avoids repeating already validated private A/C comparisons after the final read. It preserves the original live identity, once rules, 2.5-second freshness and 16-second workflow budget. This addresses the computation pattern observed in the failed 557 attempt; only a new 558 phone task can establish whether that business now completes. The 558 Contacts guard rejects the unsupported General lease domain before resource creation and points to the existing dedicated read-only path. It does not authorize account access or remove the broker's domain protection.
+The 558 Product v2 path avoids repeating already validated private A/C comparisons after the final read. It preserves the original live identity, once rules, 2.5-second freshness and 16-second action-preparation budget. This addresses the computation pattern observed in the failed 557 attempt. A subsequently captured 558 task accepted all three typed inputs within the unchanged freshness bound, then exhausted its total 12 fresh-capture limit without verifying search results or detail. The input timing progress is real; the shopping business remains incomplete. The 558 Contacts guard rejects the unsupported General lease domain before resource creation and points to the existing dedicated read-only path. It does not authorize account access or remove the broker's domain protection.
 
 ## Independent public build reused without another compilation
 
@@ -33,7 +33,36 @@ The public unsigned APK has 97 payload members; the canonical unsigned APK has 1
 
 The release owner independently verified the original normal-install job as exit 0, complete and durable. The original installation result is 42,466,726 bytes / `d940d1c1b093d8cefe73a0d07ccf028f974cf33feb75249299ee946ce40a31eb`. It records the actual signed 558 APK, preserved Qwen3.5-4B Q4_0 NPU / 8192 context / 4 threads, model files and user history/preferences/archives, and zero physical-display input.
 
-This is installation evidence. **No 558 Note, Flight or Product success is claimed at this cutoff.** The actual 558 controller and supervisor were subsequently published and validated on HOST; the 1,517-byte publication receipt is `57bb47c3d2dc2100758cf52d3c83fc2bef5dcb49eda32213eb15ae570dd0767f` and reports zero phone operations. Future phone acceptance is a separate event. Prior 557 and 556 timings, accepted actions and outcomes remain labeled with their own versions below.
+This is installation evidence. The separate actual 558 task captures below establish Note and arithmetic success while preserving Product and Flight failure. The actual 558 controller and supervisor were subsequently published and validated on HOST; the 1,517-byte publication receipt is `57bb47c3d2dc2100758cf52d3c83fc2bef5dcb49eda32213eb15ae570dd0767f` and reports zero phone operations. The subsequent phone outcomes are separate events from publication. Prior 557 and 556 timings, accepted actions and outcomes remain labeled with their own versions below.
+
+## Actual 558 phone task outcomes
+
+The following fixed scopes were collected and released separately. Their original App results and original controller business observations agree on each goal; original release success only establishes owned cleanup/release. No business consumer, model or Phone action was rerun to prepare this documentation. [Exact deidentified facts and source hashes](PHONE558-BUSINESS-FACTS.json)
+
+| Task | Original completed scope | Result and limit |
+| --- | --- | --- |
+| Qwen Note | 0 routing requests, 1 typed model decision, 5 accepted App children | Save, leave, unique-title reopen and fresh exact title/body AX verified; original independent Note consumer verified |
+| Calculator | 1 routing-model request plus 1 business-model round, 8 accepted tool children | **731 × 29 = 21,199**, read from the current AX; no model answer was used as the result and the answer was not directly typed; original independent arithmetic consumer verified |
+| Product search/detail | 1 model round, 3 accepted typed children | Original freshness checks passed. The workflow stopped at its **total 12 fresh-capture limit**; search-card/name/price/detail and overall goal remained unverified |
+| Flight | 2 model rounds, 2 action attempts | **Calendar-date reobservation stopped before query submission**; no flight result or fare was verified. This actual 558 failure is not the historical 557 authentication stop |
+
+All four scopes report known model/resource cleanup, successful owned outer release, zero physical input and no external model use. These mixed tasks are not a controlled success-rate denominator or all-app qualification. The Calculator arithmetic success is separate from the old 557 single-field read; it does not backfill that old sample into a complete workflow.
+
+### Note558 timing and evidence
+
+Resource creation to the independent terminal AX was **27.946 s**. The original App model request was **17.412 s**; its embedded native request was 14.262343 s, including model hash 3.261003 s, model create 7.431258 s and generate 2.989074 s. Generation TTFT was **576.948 ms**, 214 input and 41 output tokens, prefill 436.942464 and decode **16.406760 token/s**. TTFT excludes the preceding worker/hash/create work. This was the new worker's first request; there was no controlled cold-cache or warm follow-up measurement. [Original small facts](NOTE558-QWEN-FACTS.json)
+
+System MemAvailable changed from 9,385,807,872 B to 5,680,496,640 B, a difference of −3,705,311,232 B. These are two system samples, not process RSS/PSS, a model-only allocation or peak memory. `model_reported_complete=false` remains unchanged; completion came from independent saved/reopened AX and the original consumer. Native-result independent reading and hardware-execution independent verification remain false; the five fixed native files, worker stderr, PMU, foreground FPS, unplugged execution and natural phone-only initiation were not independently measured for this sample.
+
+### Product558: passed input timing, incomplete business
+
+The three accepted typed roles were open-search, query-field and normal-search. From the final-read start to the accepted action receipt's finish, the recorded intervals were **1,193 ms / 45 ms / 57 ms**, each below the unchanged 2,500 ms freshness limit. This is a per-sample result, not a relaxation or universal timing guarantee.
+
+The work then stopped with `PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_FRESH_CAPTURE_LIMIT`. The recorded 12 captures are the **entire workflow total**, not 12 extra captures after submission. The original final proof still has `this_task_submitted_query_verified=false`, `search_result_fact_verified=false` and `detail_page_verified=false`. Accepting a query input is not equivalent to validating the resulting page; no product match, stock, SKU, cart, order or payment outcome is claimed. The independent consumer also refused a complete product proof.
+
+### Flight558: calendar reobservation
+
+The original error is `GENERAL_CALENDAR_TOOL_ONE_DATE_REOBSERVATION_WITHIN_ORIGINAL_OVERALL`. The terminal page phase is calendar and `actual_query_accepted=false`. This task did not reach an independently verified flight list. Keep the exact failure separate from 557's login-page stop and from any later proposed auth-return candidate; no account entry, new deadline or retry is claimed by this documentation.
 
 ## Remaining user-facing checks
 
@@ -41,7 +70,7 @@ Ordinary Hepta UI can start local planning and an on-device root broker; the HOS
 
 The saved 557 Flight page has no explicit guest/skip label. It contains an unlabelled toolbar button and scoped system Back capability, but no screenshot is bound to that last login observation. Its authentication stop is a failure to read flights, not proof that an account is unavoidable. A proposed single scoped Back and fresh query recheck is not part of the installed 558 source at this cutoff.
 
-The three recorded 557 Calculator, Calendar and Clock samples verify one field each; they do not establish full calculator/calendar/alarm workflows or coverage of all 53 catalogue entries. Qwen remains the primary profile on the strength of recorded tool coverage and versioned Note successes, not a controlled fastest-model result.
+The three recorded 557 Calculator, Calendar and Clock samples verify one field each; they do not establish full calculator/calendar/alarm workflows or coverage of all 53 catalogue entries. The new 558 arithmetic task has its own complete result above and does not rewrite those historical samples. Qwen remains the primary profile on the strength of recorded tool coverage and versioned Note successes, not a controlled fastest-model result.
 
 ---
 

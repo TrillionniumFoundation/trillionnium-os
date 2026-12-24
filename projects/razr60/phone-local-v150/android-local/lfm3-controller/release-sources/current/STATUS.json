@@ -45,17 +45,17 @@
     "bytes": 42466726,
     "sha256": "d940d1c1b093d8cefe73a0d07ccf028f974cf33feb75249299ee946ce40a31eb"
   },
-  "phone_business_acceptance": "Pending for version 558. Recorded 557 Note, Flight/Product outcomes and three single-field samples remain historical.",
-  "phone_business_success_claimed": false,
+  "phone_business_acceptance": "Partial actual 558 acceptance: Qwen Note verified save/leave/reopen/exact AX; Calculator verified 731*29=21,199. Product accepted three typed children within freshness then exhausted total 12 fresh captures; Flight stopped on calendar-date reobservation before query submission. Both latter goals remained false.",
+  "phone_business_success_claimed": true,
   "all_core_business_success_claimed": false,
   "all_app_business_success_claimed": false,
-  "current_version_note_goal_verified": null,
-  "current_version_flight_goal_verified": null,
-  "current_version_product_goal_verified": null,
-  "current_version_phone_performance_measured": false,
+  "current_version_note_goal_verified": true,
+  "current_version_flight_goal_verified": false,
+  "current_version_product_goal_verified": false,
+  "current_version_phone_performance_measured": true,
   "model_ab_complete": false,
   "controller_publication_evidence_included": true,
-  "controller_publication_status": "Published and supervisor-validated using the actual installed 558 identity; no phone business acceptance is claimed.",
+  "controller_publication_status": "Published and supervisor-validated using actual installed 558 identity; its publication receipt is separate from the later recorded phone business outcomes.",
   "main_screen_FPS_tested": false,
   "per_operator_PMU_tested": false,
   "usb_unplug_tested": false,
@@ -76,8 +76,8 @@
   "host_actual_net_free_space_gain_measured": false,
   "cleanup_actions_by_this_projection": 0,
   "model_files_deleted_by_this_projection": 0,
-  "documentation_base_commit": "778dae57f638a128b430cdecdf152ea77f8388c1",
-  "documentation_cutoff": "After the completed normal 557-to-558 installation and HOST controller publication; 558 business results remain pending.",
+  "documentation_base_commit": "f425a10e85214e1e5b725af7c88000af58e3becf",
+  "documentation_cutoff": "Four separately saved and released actual 558 task scopes: Note, Calculator, Product and Flight. Other later tasks and current saved runtime changes are not evaluated by this fixed facts layer.",
   "historical_557": {
     "affected_host_qualification_passed": true,
     "all_app_business_success_claimed": false,
@@ -259,5 +259,63 @@
         "sha256": "2ab139f536933c1ea420a1b8a49c3282284d9e82861b30a83aa030a7393f3e6e"
       }
     ]
-  }
+  },
+  "phone_business_success_scope": "One actual 558 Qwen Note workflow and one separate actual 558 arithmetic workflow; no all-core/all-app success claim.",
+  "current_version_calculator_goal_verified": true,
+  "current_version_phone_performance_scope": "One original 558 Note sample only; not a controlled model comparison.",
+  "current_phone_evidence": "PHONE558-BUSINESS-FACTS.json",
+  "current_note_fact_file": "NOTE558-QWEN-FACTS.json",
+  "current_version_task_outcomes": {
+    "note": {
+      "status": "SAVE_LEAVE_REOPEN_EXACT_AX_VERIFIED",
+      "routing_model_requests": 0,
+      "business_model_rounds": 1,
+      "accepted_tool_children": 5,
+      "physical_input_count": 0,
+      "external_model_used": false,
+      "owned_outer_release_verified": true
+    },
+    "calculator": {
+      "status": "CURRENT_AX_ARITHMETIC_VERIFIED",
+      "expression": "731*29",
+      "raw_result": "21,199",
+      "routing_model_requests": 1,
+      "business_model_rounds": 1,
+      "accepted_tool_children": 8,
+      "physical_input_count": 0,
+      "external_model_used": false,
+      "owned_outer_release_verified": true
+    },
+    "product": {
+      "status": "PRODUCT_SEARCH_WORKFLOW_STOPPED_PRODUCT_SEARCH_WORKFLOW_FRESH_CAPTURE_LIMIT",
+      "routing_model_requests": 0,
+      "business_model_rounds": 1,
+      "accepted_typed_children": 3,
+      "input_freshness_passed_for_this_sample": true,
+      "final_read_start_to_accepted_receipt_finished_ms": [
+        1193,
+        45,
+        57
+      ],
+      "freshness_limit_ms": 2500,
+      "fresh_capture_count": 12,
+      "fresh_capture_limit": 12,
+      "detail_goal_verified": false,
+      "physical_input_count": 0,
+      "external_model_used": false,
+      "owned_outer_release_verified": true
+    },
+    "flight": {
+      "status": "GENERAL_CALENDAR_TOOL_ONE_DATE_REOBSERVATION_WITHIN_ORIGINAL_OVERALL",
+      "routing_model_requests": 0,
+      "business_model_rounds": 2,
+      "action_attempts": 2,
+      "actual_query_accepted": false,
+      "authentication_stop_in_this_sample": false,
+      "physical_input_count": 0,
+      "external_model_used": false,
+      "owned_outer_release_verified": true
+    }
+  },
+  "later_saved_configuration_refreshed_by_this_documentation": false
 }
