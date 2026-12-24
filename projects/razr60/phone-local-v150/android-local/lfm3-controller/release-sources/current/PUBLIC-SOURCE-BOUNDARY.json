@@ -1,40 +1,20 @@
 {
   "credentials_included": false,
-  "exact_projected_source_files": 721,
-  "initial_export_assembly_base_version_code": 546,
+  "exact_projected_source_files": 722,
   "model_weights_included": false,
-  "new_public_production_files": {
-    "src/org/trillionnium/hepta/background/GeneralAppUnlaunchedDisplayCleanup.java": {
-      "bytes": 21734,
-      "sha256": "ce4fbd474bde8b23f2de4be48958dc87425a25e6350b1247ac4db3523a9c9b3d"
-    },
-    "src/org/trillionnium/hepta/background/SelectedUnassignedRecents.java": {
-      "bytes": 26941,
-      "sha256": "e7f1879f1f4a2cb5936f4fb2725a62430622bba2a30e6e2155aaf43cf9c70626"
-    }
-  },
-  "obsolete_source_already_removed_by_public549": true,
   "obsolete_source_compiled_in_current": false,
   "obsolete_source_retained_in_git_history": true,
-  "original_complete_private_source_files": 1861,
-  "preserved_public549_historical_file_count": 34,
+  "original_complete_private_source_files": 1862,
   "private_phone_fixtures_included": false,
   "private_source_exclusions_unchanged": true,
-  "production_java_sources": 528,
+  "production_java_sources": 529,
   "production_source_files_rewritten": 0,
-  "production_source_parent_version_code": 547,
-  "public_base_version_code": 549,
-  "removed_obsolete_public546_source": {
-    "src/org/trillionnium/hepta/background/GeneralAppUnlaunchedDisplayRetirement.java": {
-      "bytes": 17950,
-      "sha256": "42fc2af6e2e0cc4c63de12dca41afe3c42c793d9bc909c0b3316b4fb62e63530"
-    }
-  },
-  "replacement_already_in_actual547": true,
-  "replacement_source": {
-    "src/org/trillionnium/hepta/background/GeneralAppUnlaunchedDisplayCleanup.java": {
-      "bytes": 21734,
-      "sha256": "ce4fbd474bde8b23f2de4be48958dc87425a25e6350b1247ac4db3523a9c9b3d"
+  "production_source_parent_version_code": 549,
+  "public_base_version_code": 551,
+  "public_source_additions": {
+    "src/org/trillionnium/hepta/local/ProductHomeControlContinuity.java": {
+      "bytes": 20232,
+      "sha256": "b983f9db3d22cb151bcdc8fed57525b75681adc479006b6b3ecc42893d54074e"
     }
   },
   "retained_public545_native_source_capsule": {
@@ -80,11 +60,11 @@
       "whole_inverse_exact": true
     }
   },
-  "schema": "hepta.public551.source-boundary.v1",
-  "source_projection_delta_from_public549": {
+  "schema": "hepta.public553.source-boundary.v1",
+  "source_projection_delta_from_public551": {
     "added": 1,
-    "modified": 19,
+    "modified": 8,
     "removed": 0
   },
-  "version_code": 551
+  "version_code": 553
 }

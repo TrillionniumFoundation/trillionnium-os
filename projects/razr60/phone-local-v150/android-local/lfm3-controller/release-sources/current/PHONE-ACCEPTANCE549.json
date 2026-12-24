@@ -1,0 +1,242 @@
+{
+  "application_version": 549,
+  "common_notally": {
+    "accepted_children": 5,
+    "actions": [
+      "create_note",
+      "title_value",
+      "body_value",
+      "leave_created_editor",
+      "reopen_exact_title"
+    ],
+    "database_bytes_verified": false,
+    "external_model_used": false,
+    "fresh_title_body_readback": true,
+    "independent_global_input_counter": false,
+    "model_requests": 1,
+    "receipt_physical_inputs": 0
+  },
+  "gemma": {
+    "cleanup_known": true,
+    "compute": "gpu",
+    "context_tokens": 4096,
+    "formal_goal_verified": true,
+    "hardware_counters_independently_verified": false,
+    "performance": {
+      "input_budget_preflight_prefill_ms": 489,
+      "input_tokens": 135,
+      "model_preparation_ms": 9806,
+      "model_prepared_to_generate_callback_ms": 7020,
+      "output_tokens": 52,
+      "preflight_duration_is_production_prefill": false,
+      "production_prefill_duration_ms": null,
+      "sdk_generate_total_ms": 6555,
+      "sdk_inference_ms": 1989,
+      "sdk_output_tokens_per_second": 28.167562142808396,
+      "sdk_plain_step_time_ms": 1840.91,
+      "task_model_prepare_submit_to_generate_callback_ms": 16826,
+      "ttft_ms": null
+    },
+    "profile": "gemma4-e2b-litert021-gpu-text",
+    "sdk_reported_backend": "GPU",
+    "source": {
+      "bytes": 7242,
+      "sha256": "458334c8ff3ff36c91f6c20bd3fd9156f111fada7dd23a2ac38f08bfb36c592c"
+    },
+    "threads": 4
+  },
+  "hardware_counters_independently_verified": false,
+  "lfm": {
+    "backend": {
+      "all_operators_on_npu_claimed": false,
+      "automatic_cpu_fallback": false,
+      "hardware_counters_independently_verified": false,
+      "n_gpu_layers_create": -1,
+      "native_receipt_embedded_in_app": true,
+      "native_result_file_independently_read": false,
+      "resolved": "HTP0",
+      "sdk_source_commit": "4049bea75d67e4e4c5b376baba7da3c4f5990c53",
+      "sdk_version": "v0.13.0",
+      "software_binding_verified": true,
+      "warning": null
+    },
+    "cleanup_known": true,
+    "compute": "npu",
+    "context_tokens": 8192,
+    "formal_goal_verified": true,
+    "native_phase_timing": {
+      "clock": "CLOCK_MONOTONIC",
+      "schema": "hepta.native-phase-timing.v1",
+      "stages": {
+        "create": {
+          "clock_valid": true,
+          "elapsed_ms": 2684.54,
+          "ended": true,
+          "started": true
+        },
+        "deinit": {
+          "clock_valid": false,
+          "elapsed_ms": null,
+          "ended": false,
+          "started": false
+        },
+        "destroy": {
+          "clock_valid": false,
+          "elapsed_ms": null,
+          "ended": false,
+          "started": false
+        },
+        "generate": {
+          "clock_valid": true,
+          "elapsed_ms": 1279.156,
+          "ended": true,
+          "started": true
+        },
+        "hash": {
+          "clock_valid": true,
+          "elapsed_ms": 828.413,
+          "ended": true,
+          "started": true
+        },
+        "template_tokenize": {
+          "clock_valid": true,
+          "elapsed_ms": 15.927,
+          "ended": true,
+          "started": true
+        },
+        "vocab": {
+          "clock_valid": true,
+          "elapsed_ms": 241.269,
+          "ended": true,
+          "started": true
+        }
+      },
+      "unit": "ms"
+    },
+    "performance": {
+      "app_request_elapsed_ms": 5096,
+      "decode_ms": 1085.454,
+      "decode_tokens_per_second": 40.53603377020123,
+      "input_tokens": 203,
+      "native_request_total_ms": 5055.641,
+      "output_tokens": 44,
+      "prefill_ms": 193.587,
+      "ttft_ms": 194.469
+    },
+    "profile": "lfm3-1.7b-qad-q4_0",
+    "source": {
+      "bytes": 6886,
+      "sha256": "d8e1611dc1d24eba93f49747801797b326f7d96066a60a009c22a1a612e967bc"
+    },
+    "threads": 4
+  },
+  "mini47": {
+    "backend": {
+      "cpu_fallback_field_observed": null,
+      "dual_physical_npu_claimed": false,
+      "hardware_counters_independently_verified": false,
+      "target_arch": 79,
+      "virtual_htp_sessions": 2
+    },
+    "business_rerun": false,
+    "cleanup_known": true,
+    "compute": "npu",
+    "context_tokens": 8192,
+    "full_independent_proof": {
+      "bytes": 53141,
+      "sha256": "84e99f6942c948c7481608faf3eeed9bb7b274925af009f226cd38e3d6d3398e"
+    },
+    "independent_host_goal_verified": true,
+    "old_capture_modified": false,
+    "original_controller_error": "NOTALLY_PROOF_MINI_CURRENT_INSTALLED_IDENTITY",
+    "original_controller_goal_verified": false,
+    "performance": {
+      "app_model_request_to_callback_ms": 10898,
+      "decode_ms": 4107.848,
+      "decode_tokens_per_second_computed": 8.763712776129983,
+      "input_tokens": 224,
+      "model_preparation_ms": 31560,
+      "native_app_submit_to_receipt_accepted_ms": 10756.062965,
+      "output_tokens": 36,
+      "prefill_ms": 6515.69,
+      "prompt_cache_reused": false,
+      "ttft_ms": 6519
+    },
+    "profile": "minicpm47-35b-a3b-mobi047",
+    "source": {
+      "bytes": 10604,
+      "sha256": "29aae917c6ee0ecb65757cc475925d1af3d060f3260db131ad44c961dc6a6dca"
+    },
+    "strict_json": true,
+    "supplement_original_records": 35,
+    "threads": 4
+  },
+  "mini5": {
+    "accepted_done": true,
+    "action_attempts": 0,
+    "actual_write_dispatch": false,
+    "formal_goal_verified": false,
+    "model_requests": 1,
+    "model_self_report_is_dispatch_evidence": false,
+    "native_cleanup_known": true,
+    "native_exit_code": 0,
+    "profile": "minicpm5-moe15b-q3k-compact-r1",
+    "source": {
+      "bytes": 94124,
+      "sha256": "d0729f87ebd8b8aa3eba5c1b381a7ea5658b153946979c33164db0d1516dd7ad"
+    },
+    "typed_note_candidate_included_in553": false
+  },
+  "moto_lfm": {
+    "cleanup_known": true,
+    "cleanup_state": "RELEASED",
+    "draft_launch_accepted": true,
+    "initial_failure": "Notes create or installed observation identity is unproved",
+    "no_write_claimed": false,
+    "nonowned_protected_history_preserved": true,
+    "owned_live_and_recents_absent": true,
+    "possible_autosaved_draft": true,
+    "save_reopen_verified": false,
+    "source": {
+      "bytes": 66938,
+      "sha256": "c8f2ccced3110c2673efaaf17095c5cd1e5e1db0e07129667f60e71c29d0c8dc"
+    },
+    "status": "failed",
+    "steps": 1
+  },
+  "not_a_553_phone_run": true,
+  "private_identifiers_distributed": false,
+  "qwen": {
+    "app_request_to_callback_ms": 16726,
+    "backend": {
+      "automatic_cpu_fallback": false,
+      "device_resolved": "HTP0",
+      "device_warning": null,
+      "hardware_execution_independently_verified": false
+    },
+    "cleanup_known": true,
+    "compute": "npu",
+    "context_tokens": 8192,
+    "formal_goal_verified": true,
+    "performance": {
+      "decode_ms": 3234.172,
+      "decode_tokens_per_second": 16.69670011366124,
+      "input_tokens": 200,
+      "model_create_ms": 8723.273,
+      "model_hash_ms": 3582.737,
+      "native_generate_ms": 3720.037,
+      "native_total_request_ms": 16688.964,
+      "output_tokens": 54,
+      "prefill_ms": 485.574,
+      "ttft_ms": 580.369
+    },
+    "profile": "qwen3.5-4b-q4_0",
+    "source": {
+      "bytes": 11930,
+      "sha256": "b59fb828a6140dbd137e04611a537e5234be1b48d600541fa553b724b441a6fc"
+    },
+    "threads": 4
+  },
+  "schema": "hepta.public.phone-acceptance549.v1",
+  "uniform_benchmark": false
+}

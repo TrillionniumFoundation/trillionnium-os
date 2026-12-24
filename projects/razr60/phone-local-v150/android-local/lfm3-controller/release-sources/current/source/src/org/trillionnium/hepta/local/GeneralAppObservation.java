@@ -869,13 +869,6 @@ final class GeneralAppObservation implements AutoCloseable {
         }
     }
 
-    /** Exact installed target plus live query state; no serialized action grant. */
-    static boolean flightResultContentPending(String pkg,int user,long version,String apk,
-            GeneralAppFlightResult.Progress flight,JSONObject current,long now,boolean cancelled)throws Exception{
-        return CtripFlightFields.PACKAGE.equals(pkg)&&user==10&&version==1779&&FlightFormNavigation.APK.equals(apk)
-                &&flight!=null&&flight.resultContentPending(current,now,cancelled);
-    }
-
     static GeneralAppObservation capture(GeneralAppSession.Run run)throws Exception{return capture(run,false);}
     static GeneralAppObservation captureForModel(GeneralAppSession.Run run)throws Exception{return capture(run,true);}
     private static GeneralAppObservation capture(GeneralAppSession.Run run,boolean modelInput)throws Exception{
@@ -898,17 +891,13 @@ final class GeneralAppObservation implements AutoCloseable {
                             &&run.actions==0&&run.consumedAttempts.isEmpty()&&GeneralAppProductSearchTool.supports(run);
                     if(!modelInput&&!productInitial)return false;
                     need(!value.closed&&value.run==run&&value.graph.run==run,"GENERAL_APP_MODEL_CONTENT_CUSTODY");
-                    org.trillionnium.hepta.background.ProfileInstallation target=run.resource.target();
-                    boolean flightLoading=modelInput&&flightResultContentPending(target.packageName,target.profile.userId,
-                            target.versionCode,target.apkHashes.get("base"),run.flight,value.evidence,
-                            SystemClock.elapsedRealtime(),run.cancelled());
                     boolean pending=productInitial
                             ?ProductSearchFields.initialHomeContentPending(value.graph.json(),value.graph.window.set.rows,
                                     value.graph.window.display,value.graph.window.id,value.graph.window.task)
-                            :flightLoading||modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id);
+                            :modelLoadingOnly(value.graph.json(),value.graph.window.display,value.graph.window.id)
+                                    ||run.flight.resultLoading(value.evidence,SystemClock.elapsedRealtime(),run.cancelled());
                     if(pending){
                         if(productInitial)audit.evidence.put("content_pending_kind","pinned_product_empty_home_shell");
-                        if(flightLoading)audit.evidence.put("content_pending_kind","pinned_flight_accepted_query_loading_shell");
                         audit.loading(value);
                     }
                     return pending;
@@ -1273,6 +1262,24 @@ final class GeneralAppObservation implements AutoCloseable {
         }
     }
 
+
+    /** Only the retained typed HOME child selects this narrower semantic domain.
+     * Both complete graphs and every actual identity remain live here. */
+    private static Node currentProductHomeTarget(Graph expected,Graph current,Node selected,
+            ProductHomeControlContinuity.Frame source,ProductHomeControlContinuity.Frame prepared,String code)throws Exception{
+        requireAxWindowContinuity(expected,current,code+"_WINDOW_CHANGED");
+        need(selected!=null&&expected.nodes.get(selected.id)==selected,"GENERAL_PRODUCT_HOME_TARGET_CUSTODY");
+        try{
+            String id=GeneralAppAxTargetContinuity.currentProductHomeTarget(expected.continuityEntries(),
+                    current.continuityEntries(),selected.id,source,prepared);
+            Node live=current.nodes.get(id);need(live!=null&&live!=selected,"GENERAL_PRODUCT_HOME_CURRENT_TARGET");
+            return live;
+        }catch(GeneralAppAxTargetContinuity.Changed changed){
+            // A changed control is not a disposable hint replacement.
+            throw new StaleFrame(code+"_"+changed.getMessage());
+        }
+    }
+
     /** A query keeps every actual form node, ordered ancestor and the
      * selected query handle, not merely matching business strings. The same
      * check runs before the intent and on the final full read before claim. */
@@ -1450,6 +1457,8 @@ final class GeneralAppObservation implements AutoCloseable {
         final boolean adDismiss=ctripAdDismiss!=null&&ctripAdDismiss.isClick(proposed.id,action.action);
         final boolean productHomeOpen=productHomeEntry!=null&&productHomeEntry.homeClick(proposed.id,action.action);
         if(productHomeOpen)GeneralAppProductSearchTool.requireHomeChild(this,action,modelRunId);
+        final ProductHomeControlContinuity.Frame productControl=productHomeOpen?
+                ProductHomeControlContinuity.optional(graph.json(),graph.window.id):null;
         GeneralAppActionPolicy.Verdict verdict=axPolicy(proposed,action.action);
         if(calendarNode!=null)verdict=calendarNode.openPolicy(this,proposed,verdict);
         need(verdict!=GeneralAppActionPolicy.Verdict.DENY,"GENERAL_APP_ACTION_POLICY_DENIED");
@@ -1496,10 +1505,13 @@ final class GeneralAppObservation implements AutoCloseable {
                 throw new StaleFrame("GENERAL_APP_FRAME_CHANGED_BEFORE_ACTION");
             }
             freshNeed(!targetBound||!fresh.notes.supported,"GENERAL_APP_ACTION_NOTES_DOMAIN_CHANGED");
+            final ProductHomeControlContinuity.Frame freshProductControl=productControl==null?null:
+                    ProductHomeControlContinuity.inspect(fresh.graph.json(),fresh.graph.window.id);
             Node continuous=null;
-            if(targetBound)try{continuous=currentAxTarget(graph,fresh.graph,proposed,"GENERAL_APP_ACTION");}
+            if(targetBound)try{continuous=productControl==null?currentAxTarget(graph,fresh.graph,proposed,"GENERAL_APP_ACTION"):
+                    currentProductHomeTarget(graph,fresh.graph,proposed,productControl,freshProductControl,"GENERAL_APP_ACTION");}
             catch(StaleFrame changed){
-                if(productHomeOpen&&(targetStateChangedStale(changed)||targetSubtreeIdentityChangedStale(changed)))
+                if(productHomeOpen&&productControl==null&&(targetStateChangedStale(changed)||targetSubtreeIdentityChangedStale(changed)))
                     throw GeneralAppProductSearchTool.homeChangedBeforeClaim(this,action,modelRunId,fresh,
                             originalActionPreparationStarted,originalActionDeadline,changed);
                 throw changed;
@@ -1527,7 +1539,8 @@ final class GeneralAppObservation implements AutoCloseable {
             }
             GeneralAppActionPolicy.Verdict freshVerdict=fresh.axPolicy(selected,action.action);
             if(adDismiss)freshNeed(ctripAdDismiss.same(fresh.ctripAdDismiss),"GENERAL_CTRIP_AD_DISMISS_LAYOUT_CHANGED");
-            if(productHomeOpen)freshNeed(productHomeEntry.sameHome(fresh.productHomeEntry),"GENERAL_PRODUCT_HOME_ENTRY_CHANGED");
+            if(productHomeOpen)freshNeed(productControl==null?productHomeEntry.sameHome(fresh.productHomeEntry):
+                    productControl.sameControl(freshProductControl),"GENERAL_PRODUCT_HOME_ENTRY_CHANGED");
             if(calendarNode!=null)freshVerdict=calendarNode.openPolicy(fresh,selected,freshVerdict);
             freshNeed(freshVerdict==verdict,"GENERAL_APP_ACTION_SEMANTICS_CHANGED");
             final GeneralAppCalendarOpenForm preparedFlightQueryForm;
@@ -1547,7 +1560,7 @@ final class GeneralAppObservation implements AutoCloseable {
             try{productInput=targetBound&&calendarNode==null?run.product.prepareInputContext(this.evidence,fresh.evidence,
                     action.action,proposed.id,selected.id,SystemClock.elapsedRealtime()):null;}
             catch(GeneralAppProductQuery.InputChanged changed){throw new StaleFrame(changed.getMessage());}
-            final ProductHomeFinalInput productHome=productHomeOpen?new ProductHomeFinalInput(this,action,modelRunId):null;
+            final ProductHomeFinalInput productHome=productHomeOpen?new ProductHomeFinalInput(this,action,modelRunId,productControl,freshProductControl):null;
             final PreparedAxTarget preparedAx=targetBound?new PreparedAxTarget(fresh,selected,originalActionDeadline,calendarNode,productHome):null;
             need(productHome==null||preparedAx!=null,"GENERAL_PRODUCT_FINAL_HOME_AX_REQUIRED");
             String attempt=UUID.randomUUID().toString();JSONObject receipt=new JSONObject().put("schema","hepta.general-app-action-attempt.v1")
@@ -1556,7 +1569,8 @@ final class GeneralAppObservation implements AutoCloseable {
                     .put("target_sha256",run.resource.target().sha256).put("observation_id",id).put("fresh_observation_id",fresh.id)
                     .put("graph_sha256",fresh.graph.sha256).put("action",action.action).put("node_id",selected.id)
                     .put("source_graph_sha256",graph.sha256).put("source_window_set_sha256",graph.window.set.sha256)
-                    .put("proposed_node_id",proposed.id).put("target_continuity",targetBound?"same_live_ax_identity_and_subtree":"unchanged_complete_graph")
+                    .put("proposed_node_id",proposed.id).put("target_continuity",productControl!=null?ProductHomeControlContinuity.CONTINUITY:
+                            targetBound?"same_live_ax_identity_and_subtree":"unchanged_complete_graph")
                     .put("node_path",selected.path).put("display_id",fresh.graph.window.display).put("window_id",fresh.graph.window.id)
                     .put("task_id_android",fresh.graph.window.task).put("window_ownership",new JSONObject(fresh.after.evidence()))
                     .put("dispatch_attempted",false).put("accepted",JSONObject.NULL).put("physical_input",false)
@@ -1614,9 +1628,11 @@ final class GeneralAppObservation implements AutoCloseable {
                 if(productHomeOpen){
                     GeneralAppProductSearchTool.requireHomeChild(this,action,modelRunId);
                     ProductSearchFields finalHome=GeneralAppProductSearchTool.currentHomeFields(run,finalRead.graph.json(),finalRead.graph.window.id);
-                    freshNeed(fresh.productHomeEntry.sameHome(finalHome)&&finalHome.open.id.equals(target.id),
+                    freshNeed((productControl==null?fresh.productHomeEntry.sameHome(finalHome):
+                            freshProductControl.sameControl(finalRead.productProof.control))&&finalHome.open.id.equals(target.id),
                             "GENERAL_PRODUCT_HOME_ENTRY_CHANGED_AT_INPUT");
-                    receipt.put("product_home_entry_context",new JSONObject().put("schema","hepta.product-home-entry-input.v1")
+                    JSONObject homeContext=new JSONObject().put("schema",productControl==null?
+                            "hepta.product-home-entry-input.v1":ProductHomeControlContinuity.CONTEXT)
                             .put("task_id",run.task).put("generation",run.resource.generation)
                             .put("owner_sha256",run.intent.ownerSha256).put("target_sha256",run.resource.target().sha256)
                             .put("parent_model_run_id",modelRunId).put("source_observation_id",id).put("prepared_observation_id",fresh.id)
@@ -1624,10 +1640,16 @@ final class GeneralAppObservation implements AutoCloseable {
                             .put("final_graph_sha256",finalRead.graph.sha256).put("window_set_sha256",finalRead.graph.window.set.sha256)
                             .put("display_id",finalRead.graph.window.display).put("window_id",finalRead.graph.window.id)
                             .put("task_id_android",finalRead.graph.window.task)
-                            .put("source",productHomeEntry.homeEvidence()).put("prepared",fresh.productHomeEntry.homeEvidence())
-                            .put("final",finalHome.homeEvidence()).put("finished_elapsed_ms",SystemClock.elapsedRealtime())
+                            .put("source",productControl==null?productHomeEntry.homeEvidence():productControl.evidence())
+                            .put("prepared",productControl==null?fresh.productHomeEntry.homeEvidence():freshProductControl.evidence())
+                            .put("final",productControl==null?finalHome.homeEvidence():finalRead.productProof.control.evidence())
+                            .put("finished_elapsed_ms",SystemClock.elapsedRealtime())
                             .put("original_preparation_deadline_elapsed_ms",originalActionDeadline)
-                            .put("grants_action_authority",false).put("input_or_model_replayed",false));
+                            .put("grants_action_authority",false).put("input_or_model_replayed",false);
+                    if(productControl!=null)homeContext.put("comparison_policy",ProductHomeControlContinuity.POLICY)
+                            .put("full_subtree_identity_equality_claimed",false)
+                            .put("old_hint_identity_reuse_forbidden",true).put("live_control_identity_required",true);
+                    receipt.put("product_home_entry_context",homeContext);
                 }
                 if(approval!=null){
                     final long confirmationConsumedAt=SystemClock.elapsedRealtime();
@@ -1658,7 +1680,7 @@ final class GeneralAppObservation implements AutoCloseable {
             run.shopping.returned(shoppingInput,receipt);
             run.shoppingPreview.returned(shoppingPreviewInput,receipt);
             if(failure!=null){
-                if(productHomeOpen&&claim==null&&dispatchFailure instanceof StaleFrame
+                if(productHomeOpen&&productControl==null&&claim==null&&dispatchFailure instanceof StaleFrame
                         &&(targetStateChangedStale((StaleFrame)dispatchFailure)
                             ||targetSubtreeIdentityChangedStale((StaleFrame)dispatchFailure))){
                     // A durable intent is not a DispatchClaim. Preserve its failed
@@ -2089,7 +2111,9 @@ final class GeneralAppObservation implements AutoCloseable {
                 .put("read_deadline_elapsed_ms",JSONObject.NULL).put("freshness_ms",2500).put("freshness_origin","actual_final_read_start")
                 .put("expected_graph_sha256",graph.sha256).put("expected_window_set_sha256",graph.window.set.sha256)
                 .put("complete_graph_equality_required",target==null)
-                .put("target_continuity",target==null?"unchanged_complete_graph":"same_live_ax_identity_and_subtree")
+                .put("target_continuity",target==null?"unchanged_complete_graph":
+                        target.productHome!=null&&target.productHome.sourceControl!=null?ProductHomeControlContinuity.CONTINUITY:
+                        "same_live_ax_identity_and_subtree")
                 .put("prepared_node_id",target==null?JSONObject.NULL:target.selected.id)
                 .put("graph_sha256",JSONObject.NULL).put("window_set_sha256",JSONObject.NULL)
                 .put("original_window_ownership",new JSONObject(after.evidence()))
@@ -2108,13 +2132,18 @@ final class GeneralAppObservation implements AutoCloseable {
                     }
                     public void validate(Graph complete)throws Exception{
                         retainedTarget.requireCurrent();
-                        Node live=currentAxTarget(graph,complete,retainedTarget.selected,code+"_AFTER_INTENT");
+                        ProductHomeControlContinuity.Frame currentControl=retainedTarget.productHome.sourceControl==null?null:
+                                ProductHomeControlContinuity.inspect(complete.json(),complete.window.id);
+                        Node live=currentControl==null?currentAxTarget(graph,complete,retainedTarget.selected,code+"_AFTER_INTENT"):
+                                currentProductHomeTarget(graph,complete,retainedTarget.selected,
+                                        retainedTarget.productHome.preparedControl,currentControl,code+"_AFTER_INTENT");
                         complete.requireNodeCurrent(live);
                         retainedTarget.productHome.requireCurrent(GeneralAppObservation.this);
                         ProductSearchFields currentHome=GeneralAppProductSearchTool.currentHomeFields(run,complete.json(),complete.window.id);
-                        freshNeed(productHomeEntry.sameHome(currentHome)&&currentHome.open.id.equals(live.id),
+                        freshNeed((currentControl==null?productHomeEntry.sameHome(currentHome):
+                                retainedTarget.productHome.preparedControl.sameControl(currentControl))&&currentHome.open.id.equals(live.id),
                                 "GENERAL_PRODUCT_HOME_ENTRY_CHANGED_AT_INPUT");
-                        checked[0]=new ProductFinalAxReadProof(retainedTarget,complete,live);
+                        checked[0]=new ProductFinalAxReadProof(retainedTarget,complete,live,currentControl);
                     }
                     public void requireCurrent()throws Exception{retainedTarget.requireCurrent();}
                     public long now(){return SystemClock.elapsedRealtime();}
@@ -2135,7 +2164,8 @@ final class GeneralAppObservation implements AutoCloseable {
             Node boundNode=null;
             if(target==null)requireFinalInputGraph(graph,current,code);
             else{
-                target.requireCurrent();boundNode=currentAxTarget(graph,current,target.selected,code+"_AFTER_INTENT");
+                target.requireCurrent();boundNode=target.productHome!=null&&target.productHome.sourceControl!=null?
+                        productProof.node:currentAxTarget(graph,current,target.selected,code+"_AFTER_INTENT");
                 audit.put("current_node_id",boundNode.id).put("current_node_path",boundNode.path);
                 if(target.productHome!=null){
                     need(productProof!=null,"GENERAL_PRODUCT_FINAL_AX_PROOF_MISSING");
@@ -2244,8 +2274,12 @@ final class GeneralAppObservation implements AutoCloseable {
         private final String modelRun;
         private final GeneralAppProductSearchTool.Child child;
         private final Thread thread;
-        private ProductHomeFinalInput(GeneralAppObservation source,ActionDecision action,String modelRun)throws Exception{
+        private final ProductHomeControlContinuity.Frame sourceControl,preparedControl;
+        private ProductHomeFinalInput(GeneralAppObservation source,ActionDecision action,String modelRun,
+                ProductHomeControlContinuity.Frame sourceControl,ProductHomeControlContinuity.Frame preparedControl)throws Exception{
             GeneralAppProductSearchTool.requireHomeChild(source,action,modelRun);
+            need((sourceControl==null)==(preparedControl==null),"GENERAL_PRODUCT_HOME_CONTROL_DOMAIN");
+            this.sourceControl=sourceControl;this.preparedControl=preparedControl;
             this.source=source;this.action=action;this.modelRun=modelRun;
             this.child=(GeneralAppProductSearchTool.Child)action.toolChildOrigin;
             this.thread=Thread.currentThread();
@@ -2257,7 +2291,9 @@ final class GeneralAppObservation implements AutoCloseable {
             source.requireProductSearchWorkflowSource();prepared.requireProductSearchWorkflowSource();
             GeneralAppProductSearchTool.requireHomeChild(source,action,modelRun);
             need(source.productHomeEntry!=null&&prepared.productHomeEntry!=null
-                    &&source.productHomeEntry.sameHome(prepared.productHomeEntry),
+                    &&(sourceControl==null?source.productHomeEntry.sameHome(prepared.productHomeEntry):
+                        sourceControl.sameControl(preparedControl)&&sourceControl.targetId.equals(source.productHomeEntry.open.id)
+                        &&preparedControl.targetId.equals(prepared.productHomeEntry.open.id)),
                     "GENERAL_PRODUCT_FINAL_HOME_PREPARATION_CHANGED");
         }
     }
@@ -2269,10 +2305,13 @@ final class GeneralAppObservation implements AutoCloseable {
         private final PreparedAxTarget target;
         private final Graph graph;
         private final Node node;
-        private ProductFinalAxReadProof(PreparedAxTarget target,Graph graph,Node node)throws Exception{
+        private final ProductHomeControlContinuity.Frame control;
+        private ProductFinalAxReadProof(PreparedAxTarget target,Graph graph,Node node,
+                ProductHomeControlContinuity.Frame control)throws Exception{
             need(target!=null&&target.productHome!=null&&graph!=null&&node!=null,
                     "GENERAL_PRODUCT_FINAL_AX_PROOF_CUSTODY");
-            this.target=target;this.graph=graph;this.node=node;requireCurrent(target,graph,node);
+            need((target.productHome.sourceControl==null)==(control==null),"GENERAL_PRODUCT_FINAL_AX_CONTROL_DOMAIN");
+            this.target=target;this.graph=graph;this.node=node;this.control=control;requireCurrent(target,graph,node);
         }
         private void requireCurrent(PreparedAxTarget actual,Graph current,Node selected)throws Exception{
             need(target==actual&&graph==current&&node==selected&&!graph.closed

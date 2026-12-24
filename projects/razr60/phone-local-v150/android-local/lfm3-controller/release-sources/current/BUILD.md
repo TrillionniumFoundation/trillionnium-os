@@ -1,50 +1,43 @@
-# Rebuilding the public 551 application
+# 重建 553 的公开源码
 
-The public builder takes explicit pinned inputs and makes no network or phone calls. Its result is an unsigned diagnostic APK.
+本说明对应 0.553.0-local-bg-litert。公开树有 722 个源码投影文件，包含全部 529 个生产 Java 源文件；完整生产源码有 1,862 个文件。源父版本与安装准备前驱均为 549，公开基线为 551。
 
-## Verify the exact source projection
+## 显式输入
 
-```sh
-python3 -I -B build/verify_public_source.py --root .
-```
+准备 EXTERNAL-INPUTS.json 逐项固定的工具链、8 个编译依赖以及 92 个运行时成员。build-config.json 使用原构建器要求的 tools 与 compiler_dependencies 两个映射，值为本机已有文件的绝对路径。运行时根中的相对成员名须与清单一致。构建器验证每项的完整长度和 SHA-256；不自动下载、代换版本或寻找未声明路径。
 
-`PUBLIC-SOURCE-MANIFEST.json` covers 721 exact source files, including every one of the 528 production Java files. They are copied from the frozen source without rewriting. The one removed public546 class is documented in `PUBLIC-SOURCE-BOUNDARY.json`; its actual547 replacement and all current source families are included.
+公开目录中的 NATIVE-SOURCE-INPUTS.json、native 复现来源、fail-closed external recipes 与 MOBILE-MODEL-RESEARCH.md 沿发布 551 原字节保留。原生二进制和模型权重另由操作者提供，本次公开构建复用固定运行时，不再次交叉编译原生库。
 
-The native source/provenance capsule and parameterized external recipe remain. The private-location original recipe remains excluded, with the original and public derivative hashes and five-location adaptation recorded separately.
-
-## Supply fixed external inputs
-
-`EXTERNAL-INPUTS.json` pins the Java/Android tools, eight compiler dependencies and all 92 runtime files. Supply local paths through the exact `tools` and `compiler_dependencies` mappings in `CONFIG.example.json`.
-
-The 71 native members comprise 67 libraries and four LiteRT asset libraries. Historical provenance is 58 unchanged members, two reviewed Mini4.7 common/worker replacements and eleven independent MiniCPM5 additions. The current actual547-to-551 native delta is 71 retained, zero replaced and zero added. This is also the exact runtime already represented by public546.
-
-Binary SDK/toolchain inputs, model weights and credentials are supplied separately under their own licenses. This public Java/APK reconstruction does not repeat native cross-compilation.
-
-## Build with explicit inputs
-
-Use a fresh output directory outside the public source directory:
+在此目录运行：
 
 ```sh
-python3 -I -B build/build_public.py \
-  --config /absolute/path/public-build-config.json \
-  --runtime-root /absolute/path/runtime \
-  --out /absolute/path/public-build551
+python3 -I -B build/verify_public_source.py
+python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/retained-runtime --out /absolute/new-output
 ```
 
-The builder compiles all production Java files, packages a deterministic JAR, runs D8, compiles and links Android resources, assembles the exact runtime set, and checks alignment, version identity and absence of the INTERNET permission.
+输出目录必须是新的独立目录。构建器以固定源码、资源和显式依赖生成完整 JAR、DEX、资源和公开未签名 APK；它没有签名或安装步骤。
 
-All 2377 class members must match `EXPECTED-APPLICATION-CLASSES.json`. The complete production JAR SHA-256 is `a2c17757059d4fa99f704d6864245a4a05a415acf6bb1f8727f32659992f0494`. The primary DEX, dependency DEX and resources are checked separately. `PUBLIC-BUILD-RESULT.json` records the actual public reconstruction.
+## 已完成的真实公开重建
 
-The public identity describes only exported source/runtime inputs. Private qualification assets are omitted. Whole public-APK equality with the production package, production signing and phone installation are not implied.
+本次原公开作业依次完成 javac、d8、aapt-compile、aapt-link、zipalign、alignment、badging、permissions，8 步退出码全部为 0。没有因文档生成重跑这些步骤。原 javac 的 328 字节警告保留在原报告摘要中。
 
-## Historical authored tests
+| 产物或核验 | 结果 |
+|---|---|
+| 完整 JAR | 6,980,528 字节；2,380 个类 |
+| 完整 JAR SHA-256 | c04182abff7297db5e3256be9359083bd8003f862aad46737f98bacf480d100c |
+| 原公开未签名 APK | 79,908,390 字节 |
+| 原公开 APK SHA-256 | 225d1f2cbb4183abb75d03cfaf940b34a79443209a95b9a51eac86f2de961802 |
+| 类成员、主 DEX、依赖 DEX | 与生产构建一致 |
+| 原生库 | 完整 71 项，含 67 项 lib 成员与 4 项 assets 成员 |
+| 当前 549→553 原生差分 | 保留 71、替换 0、新增 0 |
+| 手机执行 / 模型推理 | 0 / 0 |
 
-The existing `tests/contract-regressions/` sources, fixture files, runners and numbered reports are preserved. This includes the original `run_owner_parsers549.py` and its 549 report; they are not relabeled as current 551 executions. Reproduce a historical result with its original recorded version and JAR. Public546's three authored parser harnesses and six-owner fixture keep their published546 scope; the earlier six Java source tests retain their own recorded scopes.
+公开 APK 不含私有设备资格资产，所以 owner_apk_reproduced=false 是预期结果；不能将公开 APK 的完整散列与生产签名包混用。PUBLIC-BUILD-RESULT.json 是原始公开结果，未改写其历史原生来源字段 retained=58、replaced=2、added=11；该字段不表示本次变更。
 
-Current production qualification is summarized in `HOST-QUALIFICATION551.json`. It distinguishes actual current-JAR executions, exact class/source inheritance, and HOST-authored carriers. Private original phone fixtures are intentionally not included. A HOST parser pass is not a model decision, live input authorization, successful business task or cleanup proof.
+## 资格与签名属于不同阶段
 
-## Retained native recipe and licenses
+HOST-QUALIFICATION553.json 绑定实际生产 JAR，保留此次 Flight、Shop、selected/unassigned、returned、Mini5 origin、读者配对与必要 producer 回放的精确结果。它标出继承而未重跑的旧资格，HOST fixtures 也不作为 Android Binder 或实机业务结果。
 
-The exact modified sampling source and generated dependency header remain under `source/native/runtime-candidates/mobi0510/failclosed-source/`. The public recipe is `external-sources/mobi0510/failclosed/REBUILD_ARM_R3.py`. Its source, location example and README are unchanged from published545. Every original function body is retained; only the documented location assignments were parameterized. The old native commands and independent postcheck keep their original meanings. This export does not establish an independent native rebuild or arbitrary-location portability.
+生产签名在独立的正式一次签名入口完成：7 条原命令成功、证书不变、payload 不变、没有 INTERNET 权限。公开构建器不携带密钥，也不生成该签名。STATUS.json 分列正式签名、手机安装与业务验收；本快照安装及业务结果仍 pending。
 
-The MiniCPM5 15B-A2.5B source/license capsule remains under `source/native/runtime-candidates/minicpm5_moe15b/`. Preserve the complete upstream licenses and notices. Hash verification does not grant redistribution rights. External vendor binaries and model weights are not part of this Git source export.
+35 个历史测试/报告和所有公开 551 额外文件保持不变。运行旧 tests/ 下的脚本时，应按各自 README 的版本与依赖解释；它们没有因为出现在 553 源码树中而被重新计数。

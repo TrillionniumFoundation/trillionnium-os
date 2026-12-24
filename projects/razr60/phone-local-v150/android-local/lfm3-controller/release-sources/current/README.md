@@ -1,36 +1,44 @@
-# Hepta local Android — 0.551.0-local-bg-litert
+# Hepta 本地助手 — 553 源码快照
 
-This export contains all 528 production Java sources and the exact 721-file public projection of the frozen 551 build. The production source parent is 547. The public comparison base is the published 549 tree. The initial export assembly used 546; all later 549 historical reports, tests and native-source documentation are retained. Source ancestry, production signing, the installed phone cohort and business acceptance are recorded separately.
+553 的完整 App 构建、HOST 资格检查、公开源码重建和正式签名均已完成。本快照尚未记录 553 的手机安装或业务验收。549 的实际手机结果单列于 [PHONE-ACCEPTANCE549.md](PHONE-ACCEPTANCE549.md)，不计入 553 的成绩。
 
-The original-certificate production signature has passed for 551. Phone installation and business acceptance remain pending in this source snapshot. The independently rebuilt public diagnostic APK remains unsigned.
+## 版本与源码边界
 
-## Changes covered by this source release
+| 项目 | 本快照事实 |
+|---|---|
+| App 版本 | 0.553.0-local-bg-litert |
+| 生产源码与安装准备前驱 | 549 |
+| 公开 Git 基线 | 551；提交 b5b3aa64927babd0385ee1eafcccd48482e66371 |
+| 完整生产源码 | 1,862 个文件、529 个 Java 源文件 |
+| 公开源码投影 | 722 个文件，包含全部 529 个生产 Java 源文件 |
+| 完整生产 JAR | 2,380 个类；6,980,528 字节 |
+| JAR SHA-256 | c04182abff7297db5e3256be9359083bd8003f862aad46737f98bacf480d100c |
+| 当前原生库变化 | 71 个成员全部继承；替换 0、新增 0 |
+| 完整运行时输入 | 92 个固定成员 |
+| 本次公开构建 | 8 个原步骤退出码均为 0；完整类、主 DEX 和依赖 DEX 与生产记录一致 |
 
-- Flight query handling retains the complete owner request and exact route, date and traveller fields. A narrowly identified hidden loading placeholder does not authorize input or discard unrelated visible overlays. Query continuity is checked again against the same target, scope, live identities and original deadline.
-- Product search can discard one stale read when the complete pinned search projection and input target remain unchanged and only the reviewed non-input hint/banner identity has changed. It does not reuse a claimed input, widen action authority or extend a deadline. The separate after-Back workflow checks remain in place.
-- Explicit read-only home tasks can preserve a selected application's existing unassigned Recent records in a separate typed domain. Admission requires the actual installed activity facts, standard or singleTop launch mode, document mode zero, no alias, complete history and an independently owned new task. At most 32 selected records and 512 baseline task IDs are accepted. General automation does not gain this new Recent admission.
-- Normal, partial, retained-resource and recovery evidence remain separate. A missing original baseline or unresolved creation is still unknown. The returned-leaf cleanup readers accept the actual producer's bounded diagnostic vocabulary without turning discarded reads into business success.
-- MiniCPM5 note editing records the authenticated original new-note click before a later edit. Exact target, generation, original action and requested title/body checks remain required.
-- Existing contributions remain, including the initial runtime handoff, date-only calendar readings, installed-app-bound flight parsing, ordinary task presentation, paired note/product owner parsing and the failclosed native source capsule.
+相对公开 551，生产源码投影为 8 项修改、1 项新增、0 项删除。新增 ProductHomeControlContinuity；商品输入继续要求原 owner、目标、已接受输入及完整动作来源。航班结果页只在已接受查询且 route/date 一致的封闭空结果壳上进入原有有界只读等待，完整航班卡片和人工确认判据继续独立执行。GeneralAppProductSearchTool 与 GeneralAppFlightResult 恢复为已审的实际 549 权限实现，未将并行候选的额外变化作为既成事实。
 
-The obsolete public546 `GeneralAppUnlaunchedDisplayRetirement.java` is absent from this current projection, matching the frozen source and JAR. The actual547 `GeneralAppUnlaunchedDisplayCleanup.java` replacement is retained. The old source remains available in Git history; it is not compiled alongside the replacement.
+实际生产源码相对 549 为 20 项修改、2 项新增。上述两个差分的比较基线不同。包含的 selected/unassigned、returned 及 Mini5 origin 资格见 [HOST-QUALIFICATION553.json](HOST-QUALIFICATION553.json)。Mini5 新的独立 typed-note 研究候选没有纳入本版本；不得据此承诺 Mini5 已完成笔记业务。
 
-All 71 native payload members and all 92 runtime members are unchanged from the actual547 donor and published546 runtime. Historical native provenance remains 58 retained members, two reviewed Mini4.7 replacements and eleven independent MiniCPM5 additions. There is no new native replacement or model download in this source release. The Qwen runtime retains its reviewed MM2 HMX FP16 configuration; this export does not claim adoption of the upstream W8A8 default.
+## 构建与资格
 
-## Ordinary phone entry and startup conditions
+[BUILD.md](BUILD.md) 给出显式工具链和运行时输入的重建方式。公开重建得到的完整 JAR 与生产 JAR 逐字一致；APK 刻意不含私有设备资格资产，因此其完整文件散列与生产 APK 不同。公开流程不携带签名密钥，不执行手机操作。
 
-The phone UI provides local model selection, work-profile target selection and a Start task action. The direct background route requires the phone's root background permission, working accessibility observation, and an enabled and unlocked work-profile instance of the target app. Models must already be imported and verified. An app requiring an account or live data also needs that account and connectivity in the selected profile.
+[PUBLIC-BUILD-RESULT.json](PUBLIC-BUILD-RESULT.json) 保留真实原报告。[HOST-QUALIFICATION553.json](HOST-QUALIFICATION553.json) 是正式资格原件的脱敏摘要，区分本次实际执行、原记录继承和 authored HOST fixtures。旧测试文件及 35 个历史测试/报告按原字节保留，未改标为本次重跑。原报告的 58 / 2 / 11 原生库数字描述历史来源；本次 549→553 为 71 / 0 / 0。
 
-The initial controller binding has a visible-entry requirement. After a successful private runtime handoff, continued initialization is tied to the original scope and live identities rather than continued Hepta window visibility. Leaving before that first successful handoff is a different, still-rejected case. Actual permission or owner-choice prompts retain their visibility and authorization requirements.
+正式签名包 SHA-256：
+a01d7a600be65eefbbbdf97db7fc5c7d9e5ccd8573350d6a51abf19dd21590a1。
+签名保留全部未签名 payload，仅添加实际三个签名成员；原证书一致。签名成功不代表手机安装或业务完成。
 
-HOST-created outer virtual displays are a way to test the ordinary UI without sending input to the physical main or cover displays. They are not evidence that the product requires ADB to create that outer display for every task. Conversely, a silent HOST interval alone does not establish unplugged operation or restart recovery. Those product acceptance items must be reported separately.
+## 手机能力与证据范围
 
-## Evidence and limits
+模型推理与经授权的动作在手机端执行，HOST 工具用于构建、证据核验及受控验收。运行需要已经授予的本机 root、可访问性权限、目标工作资料及固定模型资产；这份源码发布不替代这些前提。AX 文本和专用的受限像素工具不能保证任意自绘、被遮挡或安全窗口均可操作。
 
-`HOST-QUALIFICATION551.json` and `STATUS.json` separate original production qualification, explicitly inherited results, public reconstruction, production signing and phone acceptance. A HOST case using authored OS, clock, PM or Binder carriers is not relabeled as a phone task. Older successful phone tasks do not certify this version.
+549 的 Qwen、Gemma、LFM 已有实际 Notally 保存后重开核对；Mini4.7 由原手机业务记录加终态只读补证完成独立 HOST 验证，原控制器拒绝记录仍保留。Mini5 与 Moto 笔记的未完成情况也完整列出。它们均不等于“所有 App 已验收”，也不等于 553 业务已经通过。
 
-The public build compiles the entire production Java set and checks all 2377 classes, the complete JAR, application DEX, dependency DEX and Android resources against the frozen build. It produces an unsigned diagnostic reconstruction. Its public identity and omission of private qualification assets mean whole production-APK equality is not claimed.
+保留的 [MOBILE-MODEL-RESEARCH.md](MOBILE-MODEL-RESEARCH.md) 为公开 551 的研究原件。它与既有模型能力、当前安装资产、实测成绩分别记录；本次没有下载或发布模型权重。
 
-Historical reports, the six inherited Java test sources, and public546's added authored parser sources and fixtures remain byte-for-byte retained. Public549's numbered qualification, parser result and dedicated runner are also retained with their original scopes. Their recorded results keep their original version scope. No old expectation is changed to manufacture a current pass.
+## 发布与隐私
 
-No private phone observations, screenshots, OCR data, task files, account information, model weights or signing credentials are distributed. See `BUILD.md`, `NATIVE-SOURCES.md`, `PUBLIC-SOURCE-BOUNDARY.json` and `MOBILE-MODEL-RESEARCH.md` for the exact reconstruction, licensing and model/runtime boundaries.
+此目录只包含源代码、显式输入清单及可公开的报告；不包含模型、APK/DEX/JAR/原生二进制、设备身份、任务 ID、私有手机记录或凭据。原证据通过字节数与 SHA-256 引用。Git 中包含本文件的提交标识公开发布；导出器不推送 Git，不授予安装或动作权限。最新阶段以 [STATUS.json](STATUS.json) 为准。

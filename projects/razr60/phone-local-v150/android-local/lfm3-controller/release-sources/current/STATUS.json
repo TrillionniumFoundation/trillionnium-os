@@ -1,82 +1,72 @@
 {
-  "application_dex_equal": true,
-  "complete_application_classes": 2377,
-  "current551_installation_pending": true,
-  "current551_phone_acceptance_pending": true,
+  "complete_application_classes": 2380,
   "current_native_added": 0,
   "current_native_replaced": 0,
   "current_native_retained": 71,
-  "dependency_dex_equal": true,
+  "current_phone_acceptance_pending": true,
   "explicit_input_public_rebuild_passed": true,
-  "formal_qualification_finalization_pending": false,
-  "git_publication_method": "fresh-head non-force compare-and-swap; separate actual publication receipt",
-  "git_publication_performed_by_export_preparation": false,
+  "formal_host_qualification": {
+    "bytes": 23716,
+    "sha256": "57b4f62ee60ba2f423785b00ce4de953fde371a50d36bad1dc2569201e8fc436"
+  },
+  "formal_host_qualification_passed": true,
+  "git_publication_performed_by_export": false,
   "historical_native_origin": {
     "added": 11,
     "replaced": 2,
     "retained": 58
   },
-  "historical_reports_are_current551_qualification": false,
-  "host_qualification_passed": true,
-  "host_qualification_report": {
-    "bytes": 10225,
-    "sha256": "4f36a2d44ef62ee6e443cc80f306c7dc51d2263d65d5004c065fa76fb8560e5a"
-  },
-  "inherited550_groups_executed_as551": false,
-  "initial_export_assembly_base_version_code": 546,
-  "java_sources": 528,
-  "native_bytes_equal_actual547": true,
-  "native_bytes_equal_public546": true,
+  "historical_phone_results": "PHONE-ACCEPTANCE549.md",
+  "historical_results_counted_as553": false,
+  "installation_predecessor_at_preparation": 549,
+  "java_sources": 529,
+  "last_verified_phone_results_version": 549,
+  "model_executions_by_export": 0,
   "native_members": 71,
-  "note": "Exact source and whole-JAR reconstruction, original HOST qualification and actual standard production signature are verified separately. No 551 phone installation or business acceptance is claimed. Historical reports retain original versions, failure records and pending fields.",
-  "original547_matrix_executed_as551": false,
-  "original_qualification_current_installation_claimed": false,
-  "original_qualification_is_immutable": true,
-  "owner_installation_status": "551_installation_pending_in_this_source_snapshot",
-  "owner_signature": {
-    "all_commands_succeeded": true,
-    "automatic_retry": false,
-    "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
-    "no_internet_permission": true,
-    "original_product_payload_unchanged": true,
-    "passed": true,
-    "signed": true,
-    "signed_apk": {
-      "bytes": 80158624,
-      "sha256": "e0b8d7d1d3aa4d80c4e9cbbb2fae5deaf28d6d81b14e9a3941a1c8d38d090163"
-    },
-    "signer_invocations": 1,
-    "signing_historical_predecessor_version": 547,
-    "signing_receipt": {
-      "bytes": 4952,
-      "sha256": "b02110aa3049f3d7060cb5f943212412f4c07c27c2f0e50799095ec33f26faf9"
-    },
-    "standard_commands": 7,
-    "version_code": 551
-  },
-  "owner_signature_status": "actual_standard_signature_passed",
-  "phone_acceptance_claimed_by_export": false,
-  "private_device_qualification_distributed": false,
+  "original_complete_source_files": 1862,
+  "original_product_payload_unchanged": true,
+  "phone_operations_by_export": 0,
+  "production_business_accepted": false,
+  "production_business_status": "pending",
+  "production_certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
   "production_classes_equal": true,
-  "public_base_commit": "eed52b5f1d5c8e32cd8293cf45bf2f898786a19e",
-  "public_base_version_code": 549,
-  "public_historical_files_preserved": 34,
-  "public_historical_tests_reexecuted_by_export": false,
+  "production_installation_status": "pending",
+  "production_installation_verified": false,
+  "production_installed": false,
+  "production_signature_verified": true,
+  "production_signed_apk": {
+    "bytes": 80146336,
+    "sha256": "a01d7a600be65eefbbbdf97db7fc5c7d9e5ccd8573350d6a51abf19dd21590a1"
+  },
+  "production_signing_result": {
+    "bytes": 4918,
+    "sha256": "8c730d76a8bb43499187a9a2c68d6ea38769f5788e68e416e194ad9b0ce0cc96"
+  },
+  "production_source_parent_version_code": 549,
+  "public_base_commit": "b5b3aa64927babd0385ee1eafcccd48482e66371",
+  "public_base_version_code": 551,
   "public_reconstruction_installed": false,
   "public_reconstruction_signed": false,
   "public_source_verified": true,
-  "research_document": {
-    "bytes": 12074,
-    "sha256": "877c422d60e780d4ed5b59a12e75dadb18671f5706a2de13644a3c62e466b9e9"
-  },
-  "research_phone_measurements_version": 547,
-  "resources_equal": true,
   "runtime_members": 92,
   "schema": "hepta.public-current-status.v1",
-  "source_files": 721,
-  "source_parent_version_code": 547,
-  "source_publication_identity": "The Git commit containing this file identifies the published source. The export-stage flag records only that the HOST preparation did not update Git; it is not an assertion that this containing commit is unpublished.",
-  "version_code": 551,
-  "version_name": "0.551.0-local-bg-litert",
-  "whole_application_JAR_equal": true
+  "signature_members": {
+    "META-INF/HEPTA-LO.RSA": {
+      "bytes": 1645,
+      "sha256": "5bea9eeb9149b55e29703b4b73af3095f4142d1ab1c7e44366cc070ca757ef70"
+    },
+    "META-INF/HEPTA-LO.SF": {
+      "bytes": 10627,
+      "sha256": "ffcbcdeaf3cf5c0e7d97dbe1d4e4b7a82a4a4f044abe1b8ee36bfd1321f9f047"
+    },
+    "META-INF/MANIFEST.MF": {
+      "bytes": 10500,
+      "sha256": "6c53a120a21ede54fa5901e3ad39d3c3d19231617a38d67f2daf4070a1d25da4"
+    }
+  },
+  "snapshot_scope": "Actual signature verified; 553 installation and business acceptance not recorded in this snapshot.",
+  "source_files": 722,
+  "source_publication_identity": "The Git commit containing this file identifies publication. The exporter does not update Git.",
+  "version_code": 553,
+  "version_name": "0.553.0-local-bg-litert"
 }
