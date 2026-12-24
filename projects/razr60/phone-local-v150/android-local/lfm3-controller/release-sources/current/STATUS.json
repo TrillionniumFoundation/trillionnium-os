@@ -28,7 +28,7 @@
   "owner_signature_applied_to_public_unsigned": false,
   "owner_signed": true,
   "owner_signing_fact_file": "SIGNING586-FACTS.json",
-  "phone_acceptance": "notes_business_verified_model_exit_pending",
+  "phone_acceptance": "notes_original_failure_preserved_retained_recovery_verified",
   "phone_operations_by_public_projection": 0,
   "private_public_member_differences_accounted_for": true,
   "public_build_comparison": {
@@ -70,7 +70,10 @@
     "fact_file": "PHONE586-NOTES-EXIT-FACTS.json",
     "notes_goal_verified": true,
     "notes_complete_cleanup_verified": false,
-    "all_core_business_success_claimed": false
+    "all_core_business_success_claimed": false,
+    "notes_retained_recovery_verified": true,
+    "original_overall_acceptance_passed": false
   },
-  "current_execution_blocker": "Retained NPU worker: SDK cleanup returned, but original Process exit remains unobserved."
+  "current_execution_blocker": null,
+  "remaining_release_gate": "Install the qualified lifecycle fix and verify normal completion, cancellation, core business tasks and the controlled local-model benchmark."
 }
