@@ -2,7 +2,7 @@
 
 ## 当前检查点
 
-579完整生产构建、HOST资格、独立公开重建和原证书签名均已通过。**原owner已完成从实际570到579的正常升级，安装后身份为0.579.0-local-bg-litert**。本版手机业务仍待各自实际结果。[签名事实](SIGNING579-FACTS.json) · [安装事实](INSTALLATION579-FACTS.json)
+579完整生产构建、HOST资格、独立公开重建和原证书签名均已通过。**原owner已完成从实际570到579的正常升级，安装后身份为0.579.0-local-bg-litert**。本版 Notally 的一项本地模型创建、保存、列表重开及精确读回已通过；其余手机业务继续逐项核验。[签名事实](SIGNING579-FACTS.json) · [安装事实](INSTALLATION579-FACTS.json)
 
 历史 570 控制器已发布，其原记录明确 business_tested=false、actual_global_idle_proved=false。另一次保存的 570 后台控制页会话在 Start 前释放，没有执行航班业务。发布、安装、任务成功和资源退出分别核对。[机器状态](STATUS.json)
 
@@ -57,7 +57,15 @@
 
 完整九域准入已在独立候选中接在原 canonical 锁内、原 helper 首次创建前，直接复用固定共享解析器。实际 HOST 接点资格为 7 例通过：1 项完整空闲到达原创建边界，6 项拒绝覆盖丢 marker 但 Contacts 服务仍运行、用户 10 explicit-agent 活跃、服务输出残缺、RecoveryMain 残留、helper 已存在及原期限过期。夹具拦截所有 helper 效应；没有访问手机。原 33＋20 项共享解析器资格保持原计数，未重跑或计入这 7 项。
 
-全闲置检查不用于已有自有 helper 的观察/Start。原 main/Phone/Start/release/once/lease 和其余 27 件源保持。579 控制器及监督器已完成原 factory 的绑定、校验和发布；发布作业退出码为 0，输出完整持久化，手机动作数为 0。发布结果与两份 DELIVERY 的完整摘要固定在 [STATUS.json](STATUS.json)。这证明 HOST 装配与发布完成；本检查点尚未据此声明九域新鲜手机准入通过或任何 579 业务成功。原八域安装事实保持不变。
+全闲置检查不用于已有自有 helper 的观察/Start。原 main/Phone/Start/release/once/lease 和其余 27 件源保持。579 控制器及监督器已完成原 factory 的绑定、校验和发布；发布作业退出码为 0，输出完整持久化，手机动作数为 0。发布结果与两份 DELIVERY 的完整摘要固定在 [STATUS.json](STATUS.json)。最新 r3 保留九域准入，补充正常服务字段的 timeout 分词修复及已资格核验的 Note 字面值读取；原 8 项加载检查和原 UI loader 通过。发布自身只证明 HOST 装配，手机 Note 的成功由下面的原任务证据独立证明。原八域安装事实保持不变。
+
+## 579 Notally 当前版实机结果
+
+原安装 APK SHA 为 `6062b6018548c32d69f8aedd2d2a508c782a6c48bd58a2ea6c0b51e561a89128`。同一原任务使用 Qwen3.5-4B Q4_0 / NPU / 8192 / 手机 CPU 侧 4 线程，收据解析设备为 HTP0，未启用自动 CPU 回退，也未使用外部模型。模型一次提出备忘录工具调用，5 个子动作完成创建、两字段输入、离开编辑器和重开；两次完整 AX 观察精确核对标题、正文和标点。独立业务证明通过时模型没有声称最终完成，结果并非采用模型口述。
+
+旧 HOST 读取仅接受特定引号形式，曾拒绝这条已被实际 App 支持的自然语言原指令。补充读取完整消费原指令并比较精确字面值，复用原 task 的 29 件完整输入及元数据；未重新执行模型、手机动作或重建丢失内容，旧失败结果保留。随后模型 worker exit 0、owned App live/recents 缺席及外层释放分别通过。原测试标题中的历史版本字样不参与 APK 身份判断。[原件摘要](NOTE579-QWEN-FACTS.json)
+
+该单样本资源建立至最终核对为 29.711 秒；App 模型请求 18.764 秒，模型 create 9.029075 秒、generate 2.010905 秒。生成阶段首 token 为 504.358 毫秒，SDK decode 为 16.3543407 token/s；这些指标定义不同。未采集独立逐算子 PMU、拔 USB 或主屏 frame/jank 实验，不能由物理输入为 0 推出主屏性能零影响。
 
 ## 手机结果按版本保留
 
@@ -71,7 +79,8 @@
 | 566 Note | 原任务失败；后续恢复清理单独核实 |
 | 570 控制页 | Start 前释放，无航班业务 |
 | 579 正常升级 | 原owner签名APK从570升级通过；配置、选中模型、用户数据与完整归档保持；公开unsigned包未安装 |
-| 579 手机业务 | 待同版实际原件 |
+| 579 Notally | 一次本地 Qwen 决策、5 个工具子动作；保存、离开、唯一重开、标题正文逐字核对及模型/App/外层退出通过 |
+| 579 携程 | 已进入日期页面；最终预算不足，未取得完整航班查询证明；App 和外层资源清理通过 |
 
 历史四任务见 [PHONE558-BUSINESS-FACTS.json](PHONE558-BUSINESS-FACTS.json)，单次 Note 计时见 [NOTE558-QWEN-FACTS.json](NOTE558-QWEN-FACTS.json)。这些结果不转记为 579 成功。
 

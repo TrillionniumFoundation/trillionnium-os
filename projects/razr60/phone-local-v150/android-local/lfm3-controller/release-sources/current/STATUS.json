@@ -5,8 +5,8 @@
   "last_observed_installed_version": 579,
   "owner_build_passed": true,
   "owner_host_qualification_passed": true,
-  "owner_signing_or_deployment_status": "Original-certificate signed 579 APK normal upgrade from actual570 verified; same-version phone business acceptance pending",
-  "phone_acceptance": "Owner signed 579 APK installed and preservation checks passed; 579 phone business acceptance pending; public unsigned APK not installed",
+  "owner_signing_or_deployment_status": "Original-certificate signed 579 APK installed; one same-version Notally create-save-reopen task verified; remaining business acceptance pending",
+  "phone_acceptance": "Actual579 Qwen NPU Notally workflow and cleanup verified through preserved original task and supplemental HOST consumption; other App/business cases remain separate",
   "public_build_pending": false,
   "public_installed": false,
   "public_rebuild_passed": true,
@@ -29,10 +29,16 @@
     "helper_precreate_host_cases": 7,
     "helper_precreate_host_rejections": 6,
     "helper_precreate_full_census_host_qualification_passed": true,
-    "shared_nine_domain_guard_unchanged": true,
+    "shared_nine_domain_guard_unchanged": false,
     "final_controller_binding_pending": false,
     "published": true,
-    "fresh_nine_domain_phone_check_proved": false
+    "fresh_nine_domain_phone_check_proved": false,
+    "timeout_token_fix": {
+      "normal_service_field_does_not_count_as_timeout": true,
+      "actual_host_checks": 18,
+      "shared_guard_sha256": "c9432744fe799e1733796da7665c272cc31e5298c0ec126b5e1531852b248f2c",
+      "other_domain_gates_unchanged": true
+    }
   },
   "owner_signed": true,
   "owner_signed_apk": {
@@ -60,21 +66,26 @@
   "controller_publication": {
     "passed": true,
     "published": true,
+    "revision": "r3",
     "phone_operations": 0,
     "controller_actions_executed": 0,
     "fresh_nine_domain_phone_check_proved": false,
-    "business_success_proved": false,
+    "business_success_proved_by_publication": false,
     "result": {
-      "bytes": 1599,
-      "sha256": "a2d37477c8f6311f440a2f74574132d99a3ae63288e5c6be11801e57e817d114"
+      "bytes": 1565,
+      "sha256": "439e43764d942ccff9aed31fe1859174b3c303c5f15a763bd07d7dd7989e6dc9"
+    },
+    "controller_binding": {
+      "bytes": 708042,
+      "sha256": "291289784f69eb624bd0a3c563c6b3f8b8a78fb5610fd84df611ef79f7736aac"
     },
     "controller_delivery": {
-      "bytes": 8230,
-      "sha256": "ef6173974b80380e748ad0b762f5edd3488540e861b6c703d5c5b53929b0bb91"
+      "bytes": 9892,
+      "sha256": "34523d4a71682139faf4e0f29e8e8ff9d35f186b0a3e4e9a2d9e2e7abe51630c"
     },
     "supervisor_delivery": {
       "bytes": 1326,
-      "sha256": "fb1e6e6d02c2759f6c844cbbb5dd039a3e44ce636e9cc1486112bb750ded1d81"
+      "sha256": "32cebd6b5f5c44458715b624b6d4829e9bfa4062bca87a490655f43fedc240f4"
     },
     "execution": {
       "exit_code": 0,
@@ -84,6 +95,16 @@
       "stderr_synced": true,
       "stderr_bytes": 0
     },
-    "scope": "HOST publication event only; subsequent phone admission and business outcomes are recorded separately"
+    "original_ui_loader_passed": true,
+    "scope": "HOST publication only; accepted Note original task and remaining phone outcomes recorded separately"
+  },
+  "same_version_phone_business": {
+    "notally_create_save_list_reopen_verified": true,
+    "fact_file": "NOTE579-QWEN-FACTS.json",
+    "scope": "One named Notally task; no all-App or all-core-business acceptance",
+    "flight_query_verified": false,
+    "flight_terminal_reason": "原任务预算不足以开始推理",
+    "flight_task_cleanup_verified": true,
+    "main_screen_inputs_in_accepted_note": 0
   }
 }
