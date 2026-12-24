@@ -1,40 +1,38 @@
-# 独立构建 Hepta 588 公开源码
+# 独立构建 Hepta 589 公开源码
 
-本目录以实际 586 为 owner 源码父本，并保留 Git `2e5d8c6e4ef697497117434eb6eefdf2c34a5174` 的日历修复。当前 755 件公开源码包含全部 550 件生产 Java，对应完整 588 owner 构建的 2,472 类。所有生产 Java 和完整 JAR 已逐字比较，不以少量 overlay 类代替完整包。
+本目录包含 765 件公开文本源码和全部 551 件生产 Java；生产 Java 与完整 589 owner 源逐字相同。完整 JAR 的 2,473 个类通过全域字节比较。[来源](SOURCE-PROVENANCE.json)
 
-## 固定输入与命令
+## 固定输入与原八步
 
-[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 已绑定实际 588 应用 DEX、资源、完整类清单和 native 字节，`complete_owner_build_bound=true`。原公开构建器与源码验证器保持原字节。准备与清单完全匹配的完整 JDK 17.0.21+9、R8/D8、aapt2、zipalign、八个有序编译库及 HOST zipalign 依赖；相同版本名称不能替代 bytes/SHA 一致性。
+[EXTERNAL-INPUTS.json](EXTERNAL-INPUTS.json) 绑定当前完整类清单、实际 DEX/资源、JDK 工具、八个有序编译依赖和 native 输入。复制 [CONFIG.example.json](CONFIG.example.json) 到源码树外，填入与锁定 bytes/SHA 一致的完整 JDK 17.0.21+9、R8/D8、aapt2、zipalign 及其 HOST 依赖。仅名称或版本相同不够。
 
-runtime-root 包含 95 件输入：94 件与当前 owner 相同，另 1 件为本仓 1,060 B synthetic corpus。73 个 native 成员包含 69 个 lib 与 4 个资产；相对实际 586 保留 72 件，只替换 runner。Mini47 两 helper 保留，其来源和维护准入另列，不能记成本轮新增或已执行。
+runtime-root 包含 96 件输入：95 件与 owner 相同，另 1 件为本仓的 1,060 B synthetic corpus。74 个 native 成员含 70 个 lib 和 4 个资产。输出须是尚不存在、位于源码树外的绝对目录。
 
-将 [CONFIG.example.json](CONFIG.example.json) 复制到树外并填写合法离线输入路径。输出必须是尚不存在且位于源码树外的目录。
+```sh
+python3 -I -B build/verify_public_source.py
+python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public589-build
+```
 
-    python3 -I -B build/verify_public_source.py
-    python3 -I -B build/build_public.py --config /absolute/build-config.json --runtime-root /absolute/runtime --out /absolute/new-public588-build
+原八步为 javac、D8、aapt compile、aapt link、zipalign、alignment check、badging、permissions。此次 builder 只把固定 native 数量门由 73/69 改为 74/70，源码验证器不变；其它编译、完整输入、成员和拒绝门保持。构建器不下载、不签名、不安装或运行模型。
 
-八步保持 javac、D8、aapt compile、aapt link、zipalign、alignment check、badging、permissions。前后核对完整源码及输入；构建不下载、不签名、不安装、不运行手机模型或被动维护库。源码验证子结果的 `apk_built=false` 只描述该第一阶段；顶层独立构建结果已包含实际 unsigned APK。
+## 已经执行的独立结果
 
-## 实际结果
+本次原八步唯一执行，全部退出 0。完整 JAR 为 7,337,661 B，SHA256 `033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c`，与正式 589 整文件相同。应用及依赖 DEX、Manifest/资源和所有锁定 native 成员相同。javac 的 344 B 提示保留；外层 stderr 0 不能替代各子步骤的原日志。
 
-本版原八步已独立运行一次，全部退出 0。完整 JAR 为 7,334,771 B，SHA256 `81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90`，与 owner 整文件相同。应用与依赖 DEX、Manifest 和两项资源、94 件共用 runtime 全部相同。javac 的 360 B 原提示保留，不能把各层都写成 stderr 为零。
+公开 unsigned 为 80,139,325 B，SHA256 `84cfa3c3f1b4d5b7dc971a393b0d33bb2274bb6ffb6089cc729e5a90a9abb04b`，未签名、未安装。[原结果](PUBLIC-BUILD-RESULT589.json) · [逐成员摘要](PUBLIC-BUILD-COMPARISON589.json)
 
-公开 unsigned 为 80,128,185 B，SHA256 `d56f1bc70118833c655b967c0e0d056c24253b11facc965cd1b8b5df0f2a444e`；它未签名、未安装。[原小结果](PUBLIC-BUILD-RESULT588.json) · [完整成员比较摘要](PUBLIC-BUILD-COMPARISON588.json)
+私有 owner 包有 104 项，公开包有 101 项；99 个共同成员完全相同。两项变化是 build identity 与授权 synthetic corpus，三件历史私有 LiteRT qualification assets 排除。ZIP 容器及这些明确成员差异意味着公开 APK 不是 owner APK 的整包复制。
 
-## 公开与私有产物
+## Native 配方与外部材料
 
-私有 owner 包 103 项，公开包 100 项；98 项共同成员全同。两个变化恰为 build identity 与授权 synthetic corpus，三件历史私有 LiteRT qualification assets 排除。私有 corpus、gold、设备身份、任务日志、密钥和内部 HOST 路径不进入公开树。公开 APK 整包不等于 owner unsigned 或实际签名包。
+本次 App 构建消费已锁定的 74 件 native 二进制，没有运行 NDK。当前 72 件保留、runner 一件替换、独立 force 一件新增；完整 pins 见 [NATIVE-PROVENANCE.json](NATIVE-PROVENANCE.json)。
 
-当前 runner 的第一方 C/include 与 runtime pins 对应实际 588；原 native Android 编译结果按散列保留。此 App 配方直接消费锁定的 73 件二进制，不重新执行 NDK 或重建第三方 SDK。Mini47 的可选 producer 仍是原已审路径参数化版本，其十个原函数不变；外部 NDK/恢复回执要求见 [原说明](build/MINI47-PRODUCER.md)。
+两份新 native REBUILD-RECIPE.json 是从已经完成的原编译/strip argv 与输入推导的可审阅配方。公开版本去掉本机审计路径，并用显式 RUNTIME_ROOT 参数表示三个原 vendor 库目录；不宣称后来落盘的配方脚本就是原已执行命令。SDK、NDK、vendor 二进制仍是显式外部材料，版本及字节必须匹配。历史 Mini47 可选 producer 的路径参数化及十个原函数保持，见 [原说明](build/MINI47-PRODUCER.md)；被动打包不能视为维护删除准入。
 
-runtime pins 中的相对 provenance 引用指向原 owner 构建记录。原大记录和 native 二进制不在本仓；[NATIVE-PROVENANCE.json](NATIVE-PROVENANCE.json) 提供对应 bytes/SHA 与边界，不宣称完全无外部材料的 native 自足构建。
+历史 `native/owned-leader-force.inc` 作为同伴 588 的公开来源保留，当前 589 的两个 native 产物不消费它。不要将它与新的 owned-force 配方混编。
 
-## 测试与版本界线
+## 回归和历史
 
-[HOST-QUALIFICATION588.json](HOST-QUALIFICATION588.json) 列真实完整 588 JAR 的已完成受影响资格；本次公开构建没有重跑业务套件。公开日历 fixture 只改两个反射私有名，原断言和案例不变；其 [复现入口](tests/calendar-final-child-read/README.md) 使用完整 588 JAR，但同伴原 22/239 结果仍属于历史候选，未改标签。
+[tests/worker-shutdown](tests/worker-shutdown/README.md) 公开三份原 authored HOST fixture，可在单独测试输出中针对完整 JAR 运行；[日历入口](tests/calendar-final-child-read/README.md) 恢复与当前生产类相配的原 fixture 私有名。不要把测试 carrier 打包到 App，不使用 production overlay。
 
-实际私有 588 已签名、保数据安装成功，见 [安装事实](INSTALLATION588-FACTS.json)。公开构建、owner 签装和新版本业务分别验收；当前 588 业务、手机关闭路径、日历收敛及断线体验仍待实测。
-
-## 保留的历史结果
-
-原 `PUBLIC-BUILD-RESULT.json` 与 `PUBLIC-BUILD-COMPARISON.json` 继续对应未修补 586。原日历候选的 `CALENDAR-FINAL-CHILD-HOST-SUMMARY.json`、六跨度 source patch 和 operations 也保留。其完整文字保存在 [历史快照](history/published586-calendar-candidate/README-history.md)；复现旧结果应使用对应固定 Git 提交的完整树，不能混用当前源码和旧 DEX pin。
+本次公开构建没有再跑这些业务测试。历史 `PUBLIC-BUILD-RESULT.json` / `PUBLIC-BUILD-COMPARISON.json` 继续对应原 586；带 588 后缀的报告也原样保留。当前结果只在带 589 后缀的文件中。手机最新观察为 588，已签名 589 的保数据升级、业务回归、warm 退出和 32 请求比较仍待执行。

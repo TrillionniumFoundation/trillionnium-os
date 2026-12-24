@@ -52,19 +52,19 @@
   "current_native_added": 0,
   "current_native_replaced": 1,
   "current_native_retained": 72,
-  "existing_external_regular_input_count": 352,
+  "existing_external_regular_input_count": 354,
   "expected_application_dex": {
-    "bytes": 7868744,
-    "sha256": "014ff69b73cb9935a1ace3d262f85d0ab63ae863ffc30ae2a32db498c4e61639"
+    "bytes": 7867216,
+    "sha256": "03c8d48f8ac78ba09b8e8b3050e3004f32962701bf194120e824c419e170213f"
   },
   "expected_public_identity": {
-    "bytes": 114569,
-    "sha256": "1b7ccaa4d4700deefe29b520b1a9f5113424700e630130bd4c6041e000e0ddf5"
+    "bytes": 116053,
+    "sha256": "c7a774cd68d30fa4c47c5618f50d5424df9b6f4c11c0a5a3037c12e0d5f07a45"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "80ec5754b44d613a110c89c23445a189a4747d364423e6aba9306063698cd9bb"
+      "sha256": "fdcd8e2fcb5d12794398efc344be9d546975dee977819b537db88c03c2d80330"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -85,7 +85,7 @@
     "sha256": "7f749d90de559262513cc18d1674f2d2a2ecf3cc225bc771bc9c00e0f524d13c"
   },
   "private_benchmark_corpus_included": false,
-  "public_runtime_member_count": 95,
+  "public_runtime_member_count": 96,
   "runtime_members": {
     "assets/hepta-ppocr6-tiny/det/inference.onnx": {
       "bytes": 1780590,
@@ -232,8 +232,8 @@
       "sha256": "a20514e249b324a609e8c3664d1518bf2c64c542085dcaf258f75b40fb0f5d47"
     },
     "lib/arm64-v8a/libhepta_local_runner.so": {
-      "bytes": 118472,
-      "sha256": "1d70128e80f1a40c7a61cdf3f40e32a3bdcf94b837b34b48df22f3f78fe9159f"
+      "bytes": 112240,
+      "sha256": "966912084d2983e76c3d58d411cff951c165c0a3e3102cdc6fada70c4cc1ad8f"
     },
     "lib/arm64-v8a/libhepta_local_vlm_runner.so": {
       "bytes": 263520,
@@ -266,6 +266,10 @@
     "lib/arm64-v8a/libhepta_model_import.so": {
       "bytes": 7576,
       "sha256": "56aa0a9b2d993c37e84aae9586369efaf2830d678f6e15bad3fcfe8a51d82908"
+    },
+    "lib/arm64-v8a/libhepta_owned_force.so": {
+      "bytes": 31568,
+      "sha256": "253a420c58781a064e384f574ede68c7c1aaa2a423d2a52294fe72bbd6257e9a"
     },
     "lib/arm64-v8a/libhepta_qwen4_054_runner.so": {
       "bytes": 1468840,
@@ -500,6 +504,6 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 588,
-  "version_name": "0.588.0-local-bg-litert"
+  "version_code": 589,
+  "version_name": "0.589.0-local-bg-litert"
 }

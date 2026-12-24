@@ -10,9 +10,9 @@
   "mm_fwht": 0,
   "mm_select": 2,
   "native_build_receipt": {
-    "bytes": 150940,
-    "path": "provenance/owned-leader-force/NATIVE-BUILD.json",
-    "sha256": "122699ae1746c9c5631156d06541bda4c23a1bd3c07fbb5e216d4bf965323a78"
+    "bytes": 1881,
+    "path": "provenance/warm-terminal-exit/NATIVE-BUILD.json",
+    "sha256": "7d08d0ef999954d2f7816ed5b1bf4c389ca4d683e6a12daba8287afd67e03b3c"
   },
   "native_compile_API": 31,
   "ordinary_app_runtime_qualified": false,
@@ -88,11 +88,6 @@
       "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
     },
     {
-      "bytes": 10463,
-      "path": "native/owned-leader-force.inc",
-      "sha256": "6d820e228e0e496420ea77a931f501b30e8e5f2d0068cbca97ae2806588a11fa"
-    },
-    {
       "bytes": 2096,
       "path": "native/parent-death-guard.h",
       "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
@@ -103,9 +98,9 @@
       "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
     },
     {
-      "bytes": 4807,
+      "bytes": 4656,
       "path": "native/probe-worker.c",
-      "sha256": "3669582bd14a14998b8b367d11da37afba024aff69241183da578cd7011c0a87"
+      "sha256": "e69ddb57e56cbff662c1781137fa1b39394e783a491a23a2b57430fdab11f780"
     },
     {
       "bytes": 4700,
@@ -213,9 +208,9 @@
       "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
     },
     {
-      "bytes": 10978,
+      "bytes": 11287,
       "path": "native/warm-protocol.inc",
-      "sha256": "4183bd6f20fa8ec575270e5df304868dc419667919c39711aaefefc630d372d3"
+      "sha256": "df630574b3175a381b172ffff978a78f2cb1b78adf1fe624734aa068568cd27e"
     },
     {
       "bytes": 1194,
@@ -238,7 +233,7 @@
   "vendor_SDK_libraries_changed_from_262": false,
   "worker": {
     "apk_name": "libhepta_local_runner.so",
-    "bytes": 118472,
+    "bytes": 112240,
     "needed": [
       "libgeniex.so",
       "libllama.so",
@@ -248,7 +243,7 @@
       "libc.so"
     ],
     "runpath": "$ORIGIN",
-    "sha256": "1d70128e80f1a40c7a61cdf3f40e32a3bdcf94b837b34b48df22f3f78fe9159f",
+    "sha256": "966912084d2983e76c3d58d411cff951c165c0a3e3102cdc6fada70c4cc1ad8f",
     "source_name": "libhepta_local_runner.so"
   },
   "worker_build_qualified": true

@@ -1,0 +1,27 @@
+{
+  "app_build_compiles_test_sources": false,
+  "complete_production_jar": {
+    "bytes": 7337661,
+    "sha256": "033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c"
+  },
+  "files": {
+    "tests/worker-shutdown/src/org/trillionnium/hepta/local/NativeWorkerForceProofHost.java": {
+      "bytes": 7063,
+      "sha256": "a3f3310a025cbadfeb07b8beb943e6ed6f7b7bc5563fba60223b0ac64155a743"
+    },
+    "tests/worker-shutdown/src/org/trillionnium/hepta/local/OwnedWorkerForceHost.java": {
+      "bytes": 10420,
+      "sha256": "541cd59213a7ba379c8e1d3b455d23102a18f54b92c35117fd9c18edfe7e3eca"
+    },
+    "tests/worker-shutdown/src/org/trillionnium/hepta/local/WarmFinisherSubmissionHost.java": {
+      "bytes": 17353,
+      "sha256": "d4c3d426961ac0ced3fe1b3294f83c89d2bb6d9aaebc1f3a8e6fc0ffc380b513"
+    }
+  },
+  "original_sources_unchanged": true,
+  "private_fixtures_included": false,
+  "production_source": false,
+  "publication_reexecuted_tests": false,
+  "schema": "hepta.public589.worker-shutdown-test-sources.v1",
+  "test_source_count": 3
+}

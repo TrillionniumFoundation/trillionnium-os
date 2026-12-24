@@ -1,28 +1,20 @@
-# Calendar final-child read: fixed HOST regression
+# Calendar final-child read: fixed HOST regression for 589
 
-The two authored Android carriers remain byte-identical. The Java fixture retains every case and assertion; only two reflected private names are adapted to the actual588 production class: `requireGraphChild` becomes `requireCompleteGraphChild`, and `finalGraphChildMissing` becomes `completeGraphChildUnavailable`. Reversing these two string replacements reproduces the entire original fixture.
+The three original authored fixtures are restored byte-for-byte to the accepted calendar candidate. `requireGraphChild` and `finalGraphChildMissing` are the current production private names. The 588-only two-name reflection adaptation remains in CALENDAR588-PUBLIC-FIXTURE.json and its historical Git tree; it is not the current test input.
 
-## Change and evidence scopes
+Only a private typed child miss from complete graph construction may enter the existing one-time calendar final reread. The real GENERAL_APP_ACTION guard, target/subtree identity, year proof, 2,500 ms freshness and all read/work/lease deadlines remain. Action-path disappearance still rejects. No partial graph, renewed proof, input replay or model request is introduced.
 
-Only a private typed child miss from complete graph construction may enter the existing one-time calendar final reread. The real `GENERAL_APP_ACTION` guard, target and subtree identity, year proof, 2,500 ms freshness and all read/work/lease deadlines remain. Action-path disappearance still rejects. No partial graph, renewed proof, input replay or new model request is introduced.
-
-The peer's original complete candidate JAR and **22 cases / 239 checks** remain historical in [the original summary](../../CALENDAR-FINAL-CHILD-HOST-SUMMARY.json). Its [six source operations](SOURCE-OPERATIONS.json) and [patch](SOURCE.patch) are preserved. They are not relabelled as588 results.
-
-The actual588 complete JAR is 7,334,771 bytes, SHA256 `81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90`, with 2,472 classes. The independently rebuilt public JAR is byte-identical. Existing actual588 calendar22/197, fresh-read30/370 and paired-reader39/75 results are recorded separately in [HOST-QUALIFICATION588.json](../../HOST-QUALIFICATION588.json).
-
-This publication has not rerun this peer22/239 fixture. [CALENDAR588-PUBLIC-FIXTURE.json](../../CALENDAR588-PUBLIC-FIXTURE.json) pins the adapted sources and actual588 JAR, preserves the original expected counts, and explicitly records that boundary. The command below is a reproduction recipe, not a claim of an additional test execution.
+The original complete candidate JAR and **22 cases / 239 checks** remain in [the original summary](../../CALENDAR-FINAL-CHILD-HOST-SUMMARY.json). The relevant production class family is byte-identical in current 589. The [six source operations](SOURCE-OPERATIONS.json) and [patch](SOURCE.patch) remain original; this publication did not rerun them. The actual589 JAR is 7,337,661 bytes, SHA256 `033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c`, with 2,473 classes; the independent public JAR is identical.
 
 ## Public input boundary
 
-`failure-clock.json` retains only the eight fields that the unchanged fixture reads: `error`, `dispatch_attempted`, `accepted`, and `final_input_read.{complete,graph_reads,started_elapsed_ms,finished_elapsed_ms,read_deadline_elapsed_ms}`. It describes the original refused graph read, not a successful retry. Its three clock values are the minimum numeric failure projection. Task identities, target content, raw graph/AX data, device identifiers, credentials and private Phone logs are omitted.
+failure-clock.json retains only eight consumed fields: error, dispatch_attempted, accepted and final_input_read.{complete,graph_reads,started_elapsed_ms,finished_elapsed_ms,read_deadline_elapsed_ms}. It describes the original refused read. Raw graphs, task content, device identity and private logs are excluded. The public minimal projection was not rerun during publication; the accepted original fixture consumed the same eight values in the retained original record.
 
-The Android Rect and AccessibilityNodeInfo classes are explicit HOST-only carriers. The Java test uses authored objects and an injected clock port; it is not an OEM accessibility execution. Never package these fixture classes into the App. The eight-field public projection was not separately executed during publication; the accepted original execution used the same consumed values within the retained private record.
+Rect and AccessibilityNodeInfo are explicit HOST-only carriers. They must never be included in production. These tests are not OEM accessibility executions.
 
-## Reproduce the complete JAR and fixture
+## Reproduction recipe
 
-Work from the capsule's `current` directory. Fill an external copy of `CONFIG.example.json` with the exact locked full JDK and eight ordered compiler dependencies. Choose an absolute, nonexistent output directory outside this source tree. No model weights or private Phone records are needed for this HOST-only check.
-
-The following command reuses the existing public builder's checked-input and deterministic archive functions. It compiles **all 550 production sources first**, verifies the entire candidate class map and JAR SHA, then compiles only the three fixtures into a different directory. It does not call the APK builder or D8, and it does not include fixture classes in the production JAR. Keep the original stdout/stderr files if a step fails.
+From current/, provide the exact locked JDK/dependencies through an external CONFIG.example.json copy and choose a new absolute output outside the source tree. This retained recipe compiles all **551 production sources**, checks the full class map and JAR, then compiles the three fixtures separately. It does not call D8 or sign/install an APK. This is a recipe, not an additional claimed execution.
 
 ```sh
 python3 -I -B - /absolute/calendar-build-config.json /absolute/new-calendar-host-run <<'PY'
@@ -44,7 +36,7 @@ assert lock["compiler_order"] == b.ORDER
 tool = {n: b.checked(cfg["tools"][n], lock["tools"][n]) for n in ("java", "javac")}
 deps = [b.checked(cfg["compiler_dependencies"][n], lock["compiler_dependencies"][n]) for n in b.ORDER]
 expected = b.load(root / "EXPECTED-APPLICATION-CLASSES.json")
-summary = b.load(root / "CALENDAR588-PUBLIC-FIXTURE.json")
+summary = b.load(root / "CALENDAR589-PUBLIC-FIXTURE.json")
 out.mkdir(mode=0o700)
 (out / "tmp").mkdir()
 env = dict(os.environ)
@@ -67,7 +59,7 @@ classes = out / "production-classes"
 classes.mkdir()
 sources = [root / "source" / n for n in sorted(manifest["files"])
            if n.startswith("src/") and n.endswith(".java")]
-assert len(sources) == 550
+assert len(sources) == 551
 run("compile-all-production",
     [tool["javac"], "--release", "8", "-proc:none", "-implicit:none",
      "-sourcepath", "", "-encoding", "UTF-8", "-cp", os.pathsep.join(map(str, deps)),
@@ -76,7 +68,7 @@ jar = out / "compiled-app.jar"
 with zipfile.ZipFile(jar, "x") as z:
     for p in sorted(classes.rglob("*.class")):
         b.put(z, p.relative_to(classes).as_posix(), p.read_bytes())
-assert b.zmap(jar) == expected and len(expected) == 2472
+assert b.zmap(jar) == expected and len(expected) == 2473
 assert b.pin(jar) == summary["complete_production_jar"]
 
 fixture_sources = [b.checked(root / r["path"], {"bytes": r["bytes"], "sha256": r["sha256"]})
@@ -101,4 +93,5 @@ print(json.dumps({"passed": True, "cases": 22, "checks": 239,
 PY
 ```
 
-The expected complete JAR and class-map comparison are required; a test-only production directory is not an acceptable substitute. The original compilation warnings are retained in the published result summary. Passing this HOST fixture does not establish successful Phone navigation, authentication, calendar selection or cleanup. Private588 has separately been signed and installed; successful588 calendar navigation and shutdown remain pending. The public unsigned APK has not been signed or installed.
+
+The complete JAR and CodeSource checks are required. No current 589 calendar navigation, authentication, business completion or cleanup is implied. [Current qualification](../../HOST-QUALIFICATION589.json).

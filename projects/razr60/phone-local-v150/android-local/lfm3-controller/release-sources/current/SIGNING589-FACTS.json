@@ -1,0 +1,61 @@
+{
+  "actual_signed_apk": {
+    "bytes": 80421111,
+    "sha256": "52117ff132ba84494c049f81e63ba241c3a880960cc1457dcb50a7df9bb613c0"
+  },
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "commands": [
+    {
+      "exit_code": 0,
+      "ordinal": 1
+    },
+    {
+      "exit_code": 0,
+      "ordinal": 2
+    },
+    {
+      "exit_code": 0,
+      "ordinal": 3
+    },
+    {
+      "exit_code": 0,
+      "ordinal": 4
+    },
+    {
+      "exit_code": 0,
+      "ordinal": 5
+    },
+    {
+      "exit_code": 0,
+      "ordinal": 6
+    },
+    {
+      "exit_code": 0,
+      "ordinal": 7
+    }
+  ],
+  "credentials_distributed": false,
+  "earlier_preflight_failed_before_credentials_or_signing": true,
+  "earlier_preflight_failure_preserved": true,
+  "fix_scope": "One incorrect fixed loader SHA restored; all64-hex literals checked against the original wrapper; one successful signer invocation.",
+  "installed": false,
+  "no_internet_permission": true,
+  "original_product_payload_unchanged": true,
+  "original_signature_result": {
+    "bytes": 5034,
+    "sha256": "9869908ea4f38897588e04c044f4617af2932e71dd1eed58f3715e40ce9f5c0d"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "private_signing_files_distributed": false,
+  "public_unsigned_signed": false,
+  "schema": "hepta.public589.signing-facts.v1",
+  "signed": true,
+  "signer_invocations": 1,
+  "unsigned_apk": {
+    "bytes": 80403328,
+    "sha256": "617d64f3468a50579ff632d38da7d8fad7adacd272bd0fbfe8cc9865d5ecea9a"
+  },
+  "version_code": 589,
+  "version_name": "0.589.0-local-bg-litert"
+}

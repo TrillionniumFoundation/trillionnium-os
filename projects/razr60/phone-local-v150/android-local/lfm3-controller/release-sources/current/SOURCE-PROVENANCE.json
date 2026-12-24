@@ -1,78 +1,74 @@
 {
-  "all_550_java_sources_byte_equal_complete_owner_source": true,
-  "classes": 2472,
-  "complete_owner_source_inputs": 1895,
+  "actual_preinstall_version_observed": 588,
+  "all_551_java_sources_byte_equal_complete_owner_source": true,
+  "classes": 2473,
+  "complete_owner_source_inputs": 1911,
   "current_full_apk_independent_public_rebuild_executed": true,
   "current_full_apk_owner_build_bound": true,
   "direct_owner_source_parent_version": 586,
-  "git_base_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
-  "historical_calendar_candidate_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
-  "historical_calendar_candidate_result": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
-  "historical_full_public_build_result_scope": "PUBLIC-BUILD-RESULT.json and PUBLIC-BUILD-COMPARISON.json remain unchanged586-baseline reports.",
-  "java_sources": 550,
+  "git_base_commit": "8e454ab50b0f0c03f111da7be0f54d2a46128c13",
+  "historical588_owned_leader_source_retained_but_not_current_build_input": true,
+  "java_sources": 551,
   "new_java_builds_in_publication": 1,
   "new_test_runs_in_publication": 0,
-  "owner_class_delta_from_actual586": {
-    "added": 1,
+  "owner_class_delta_from586": {
+    "added": 2,
     "modified": 74,
     "removed": 0,
     "unchanged": 2397
   },
   "owner_originals": {
-    "build": {
-      "bytes": 100890,
-      "sha256": "eac8e76d188f4f34b4231e71a772d490056294ef15c8d8545897472c193c9587"
-    },
     "build_delivery": {
-      "bytes": 7803,
-      "sha256": "3dbd22a9b4740fd28c6d369f043c56b493cc1af70b00f31b64978557ff53cb8b"
+      "bytes": 11076,
+      "sha256": "1ccc5b86358000633ddca6d79e21ad0a3277097a4f82a090935ede129bd9eba0"
     },
     "class_delta": {
-      "bytes": 27060,
-      "sha256": "c3cf36c583b8d967b15d36bc13d3be5676a3d4dfee05b11749c7606dc2848bbe"
+      "bytes": 27575,
+      "sha256": "dd3a9f6b1d3095151a906f0d24f79b84e1979d7a29ed8861ebc7a8462bfc3892"
     },
-    "jar": {
-      "bytes": 7334771,
-      "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
-    },
-    "manifest": {
-      "bytes": 351534,
-      "sha256": "c9f0e7ac010b6ac8c1ecbe7ba6c41f7f609168adf4a4440b903726594bd09cce"
+    "compiled_app": {
+      "bytes": 7337661,
+      "sha256": "033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c"
     },
     "native_closure": {
-      "bytes": 28440,
-      "sha256": "288c6bedb31a45cf0db7d685ce6f401b1cd3f391647dc8e0d4bcd80c19de90bb"
+      "bytes": 30176,
+      "sha256": "cb7d284e5f29bbc30230f3a6969e397dd8914a9829de836665046e73d171f3ae"
     },
     "qualification": {
-      "bytes": 64484,
-      "sha256": "de0b95d34451a476f5855cb3d1d91ae15f1bcec6e8c3c854e29a866fcf475da6"
+      "bytes": 286330,
+      "sha256": "e4a4e719763ecc9c1f50e8f0c4fdccf62aeaddfc24063d3064e499c1fcb9a49f"
     },
     "source_delta": {
-      "bytes": 4416,
-      "sha256": "ad31b44c48b7b36e691d6b0e0996c3a8cf5687b897628f95b11d617d4ab4627c"
+      "bytes": 8564,
+      "sha256": "21b3195f0a4ceb33060a25b15658600660bbb876be36df00e2c551b1142fadde"
     },
-    "unsigned": {
-      "bytes": 80374088,
-      "sha256": "7f749d90de559262513cc18d1674f2d2a2ecf3cc225bc771bc9c00e0f524d13c"
+    "source_manifest": {
+      "bytes": 354263,
+      "sha256": "ab121558d9b9c0568a19cf4fedfe94ef60b25f664adb70565cf892cf55f63255"
+    },
+    "unsigned_apk": {
+      "bytes": 80403328,
+      "sha256": "617d64f3468a50579ff632d38da7d8fad7adacd272bd0fbfe8cc9865d5ecea9a"
     }
   },
-  "owner_source_delta_from_actual586": {
-    "added": 3,
-    "modified": 12,
+  "owner_source_delta_from586": {
+    "added": 19,
+    "modified": 14,
     "removed": 0
   },
-  "peer_calendar_functionality_preserved": true,
-  "peer_general_app_action_guard_preserved": true,
+  "peer588_recovery_ui_preserved": true,
+  "peer_sources_and_prior_histories_preserved": true,
   "phone_operations": 0,
   "private_benchmark_corpus_published": false,
   "private_gold_published": false,
   "private_phone_logs_published": false,
-  "public_build_result_file": "PUBLIC-BUILD-RESULT588.json",
-  "public_builder_unchanged_from_published581": {
+  "public_build_result_file": "PUBLIC-BUILD-RESULT589.json",
+  "public_builder": {
     "bytes": 14011,
-    "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
+    "sha256": "c72f08902de5fa80a2f14a8f0ad5a77a07ece41d808723784e9be1180a89259f"
   },
-  "public_member_comparison_file": "PUBLIC-BUILD-COMPARISON588.json",
+  "public_builder_change_scope": "Three exact native-count assertions73/69 to74/70; all other build logic unchanged.",
+  "public_member_comparison_file": "PUBLIC-BUILD-COMPARISON589.json",
   "public_projection_adaptations": [
     {
       "all_original_function_asts_and_bodies_unchanged": true,
@@ -97,20 +93,214 @@
         "bytes": 1060,
         "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
       }
+    },
+    {
+      "kind": "explicit_external_path_recipe_projection",
+      "original": {
+        "bytes": 2180,
+        "sha256": "765c76a3e59e3633b262442f7d0b5e97fca503f1cca6421e32fe792af636258b"
+      },
+      "original_compile_receipts_preserved": true,
+      "path": "native/runtime-candidates/owned-force/REBUILD-RECIPE.json",
+      "public": {
+        "bytes": 2057,
+        "sha256": "7b42515c2ec02f9ed87eb54eaf34d67e13405ee48588d6303d7b4f7d2a199cd6"
+      },
+      "recipe_executed_here": false
+    },
+    {
+      "kind": "explicit_external_path_recipe_projection",
+      "original": {
+        "bytes": 10601,
+        "sha256": "6a4592c8cbf2d1c2949230dd6ea59a21b9138d9349ca9e5eb0a560d0c43e2388"
+      },
+      "original_compile_receipts_preserved": true,
+      "path": "native/runtime-candidates/warm-terminal-exit/REBUILD-RECIPE.json",
+      "public": {
+        "bytes": 10090,
+        "sha256": "374cb108350660c0781c0642c1d7eb516928b8dcc58438f907ad49894cabf489"
+      },
+      "recipe_executed_here": false
     }
   ],
-  "public_source_count": 755,
+  "public_source_count": 765,
   "public_source_delta_from_git": {
-    "added": 3,
-    "modified": 10,
-    "removed": 0
+    "AndroidManifest.xml": {
+      "after": {
+        "bytes": 4884,
+        "sha256": "4b408f073790fcac64fafae4534f605a28cd335a60e5f9c8a6153cf324080de9"
+      },
+      "change": "modified"
+    },
+    "native/local-text-runtime-pins.json": {
+      "after": {
+        "bytes": 8262,
+        "sha256": "6857f2b683f6c0fd3be27ac637f401736384d652d6db29b35bf1bead21054912"
+      },
+      "change": "modified"
+    },
+    "native/owned-force-runtime-pins.json": {
+      "after": {
+        "bytes": 2193,
+        "sha256": "f087b6fb4dd50f82e6a8173e0493166ed747a3422c83f6db475f86dddba618e4"
+      },
+      "change": "added"
+    },
+    "native/probe-worker.c": {
+      "after": {
+        "bytes": 4656,
+        "sha256": "e69ddb57e56cbff662c1781137fa1b39394e783a491a23a2b57430fdab11f780"
+      },
+      "change": "modified"
+    },
+    "native/runtime-candidates/owned-force/REBUILD-RECIPE.json": {
+      "after": {
+        "bytes": 2057,
+        "sha256": "7b42515c2ec02f9ed87eb54eaf34d67e13405ee48588d6303d7b4f7d2a199cd6"
+      },
+      "change": "added"
+    },
+    "native/runtime-candidates/owned-force/source/exact/identity-hash.inc": {
+      "after": {
+        "bytes": 2832,
+        "sha256": "b7625c66267dea46d68b622c796dc4ad548f6c1426b798c108ff19c14d5021b4"
+      },
+      "change": "added"
+    },
+    "native/runtime-candidates/owned-force/source/exact/owned-generation.inc": {
+      "after": {
+        "bytes": 36777,
+        "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+      },
+      "change": "added"
+    },
+    "native/runtime-candidates/owned-force/source/exact/parent-death-guard.h": {
+      "after": {
+        "bytes": 2096,
+        "sha256": "92b094ecf9294907ba3f1e3d6c3a3b98fe2c01ec217e57055136bc69b7ee3a92"
+      },
+      "change": "added"
+    },
+    "native/runtime-candidates/owned-force/source/exact/private-io.inc": {
+      "after": {
+        "bytes": 8085,
+        "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
+      },
+      "change": "added"
+    },
+    "native/runtime-candidates/owned-force/source/owned-force.c": {
+      "after": {
+        "bytes": 860,
+        "sha256": "c7e023154d4ecd3c155810e5299dceca9a4929511973cb098696f86fd1396213"
+      },
+      "change": "added"
+    },
+    "native/runtime-candidates/owned-force/source/owned-force.inc": {
+      "after": {
+        "bytes": 10145,
+        "sha256": "8f38664467784cad154af7dca714a987825a99b17341ab15a015ea8861829f3a"
+      },
+      "change": "added"
+    },
+    "native/runtime-candidates/warm-terminal-exit/REBUILD-RECIPE.json": {
+      "after": {
+        "bytes": 10090,
+        "sha256": "374cb108350660c0781c0642c1d7eb516928b8dcc58438f907ad49894cabf489"
+      },
+      "change": "added"
+    },
+    "native/warm-protocol.inc": {
+      "after": {
+        "bytes": 11287,
+        "sha256": "df630574b3175a381b172ffff978a78f2cb1b78adf1fe624734aa068568cd27e"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/GeneralAppObservation.java": {
+      "after": {
+        "bytes": 233030,
+        "sha256": "3b250241ed3259f1d5fdab54132720a16b4f2faa6a0dfbe3c9315bce93a858d8"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/LocalModelEngine.java": {
+      "after": {
+        "bytes": 134087,
+        "sha256": "856239413651ec249486c487099e4b3a605afa7f616be146d3c31a9175bd4922"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/Mini5MoeInferenceAdapter.java": {
+      "after": {
+        "bytes": 79874,
+        "sha256": "e2281defe972b4925e50832aa36b3163f399b7a6fe33ebdfea352772e41f6b21"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/Mobi047InferenceAdapter.java": {
+      "after": {
+        "bytes": 62649,
+        "sha256": "727647b7cfdade18f9387b324a0858cc3a33ac397d620c280be59d79517fc722"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/Mobi0510InferenceAdapter.java": {
+      "after": {
+        "bytes": 76215,
+        "sha256": "18115b581f32605168045c8025a0097b70fc0e5c18c4faa1c471761936af5303"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/Mobi054InferenceAdapter.java": {
+      "after": {
+        "bytes": 67854,
+        "sha256": "ff156265f54c4b133e9c14b128fd01ae587063bc4406ee8ba977fbfd104c4089"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/OwnedGenerationScope.java": {
+      "after": {
+        "bytes": 13229,
+        "sha256": "1768ac7d3199b5cf29cffac1882a98e52cf4eb63d29518920c0f6726a3581b30"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/OwnedNativeForce.java": {
+      "after": {
+        "bytes": 13899,
+        "sha256": "61e8ba663d3e87db6478e32b83f0eefb359908e460b6df45ce4caa7e7a4830ce"
+      },
+      "change": "added"
+    },
+    "src/org/trillionnium/hepta/local/OwnedWorkerCancellation.java": {
+      "after": {
+        "bytes": 10942,
+        "sha256": "da40d9b0e2b49f6016077849c30519328a24871ec93f07fcffe98bdd964a0ad1"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/VlmInferenceAdapter.java": {
+      "after": {
+        "bytes": 134190,
+        "sha256": "fd642852a0a3071d688576fcfee4423bdea3e7c851c6d579d76bd6a37bf601be"
+      },
+      "change": "modified"
+    },
+    "src/org/trillionnium/hepta/local/WorkerGenerationProof.java": {
+      "after": {
+        "bytes": 14413,
+        "sha256": "38dcc6d07d9d9dcbd49497f4974661df81f2acfc22f2e093c87fb6fed1a00e19"
+      },
+      "change": "modified"
+    }
   },
-  "reflection_fixture_only_two_private_names_adapted": true,
-  "schema": "hepta.public588.source-provenance.v1",
+  "schema": "hepta.public589.source-provenance.v1",
   "signer_invocations": 0,
-  "source_verifier_unchanged": {
+  "source_parent_and_actual_preinstall_separate": true,
+  "source_verifier": {
     "bytes": 4398,
     "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
   },
-  "version_code": 588
+  "source_verifier_unchanged": true,
+  "version_code": 589
 }

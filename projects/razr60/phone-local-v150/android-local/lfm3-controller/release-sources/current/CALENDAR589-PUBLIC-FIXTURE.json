@@ -1,0 +1,37 @@
+{
+  "cases_and_assertions_unchanged": true,
+  "complete_class_count": 2473,
+  "complete_production_jar": {
+    "bytes": 7337661,
+    "sha256": "033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c"
+  },
+  "exact_string_replacements": [],
+  "expected_cases": 22,
+  "expected_checks": 239,
+  "fixture_sources": [
+    {
+      "bytes": 567,
+      "path": "tests/calendar-final-child-read/fixtures/android/view/accessibility/AccessibilityNodeInfo.java",
+      "sha256": "0fc743047c53e48eb2fb47aa2b2ffce163dd92ff5fa5b71639478e886bcb5d19"
+    },
+    {
+      "bytes": 198,
+      "path": "tests/calendar-final-child-read/fixtures/android/graphics/Rect.java",
+      "sha256": "15459a23a7f41b6c0430440fcc8b9b6d713ef8cea7b75243709a06e5044cd7b7"
+    },
+    {
+      "bytes": 12613,
+      "path": "tests/calendar-final-child-read/fixtures/org/trillionnium/hepta/local/CalendarFinalChildReadHost.java",
+      "sha256": "d1e1d2e48091b469080d856897cd016a52bbba51bfabec1d1c9e478a0b8c3396"
+    }
+  ],
+  "fixture_suite_reexecuted_for_publication": false,
+  "historical_peer_result": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
+  "historical_peer_result_relabelled_as_588": false,
+  "inherited_by_exact_production_family": true,
+  "inverse_entire_fixture_identical": true,
+  "original_fixture_bytes_restored": true,
+  "phone_operations": 0,
+  "schema": "hepta.public589.original-calendar-fixture.v1",
+  "version_code": 589
+}

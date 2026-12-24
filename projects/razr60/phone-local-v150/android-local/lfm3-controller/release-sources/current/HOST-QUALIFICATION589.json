@@ -1,0 +1,179 @@
+{
+  "actual589_new_java_groups": {
+    "benchmark_slot": {
+      "cases": 24,
+      "checks": 57,
+      "result": {
+        "bytes": 11765,
+        "sha256": "479ad6b783e53ace1dfa46008adb80df3b625f4a01dfddca7083e56ca30c3b2f"
+      }
+    },
+    "recovery_ui": {
+      "cases": 7,
+      "checks": 13,
+      "result": {
+        "bytes": 15047,
+        "sha256": "967c7028af8ddcd54c692f6ec46044048c0b6f7baefe8918f834b27380291a1f"
+      }
+    }
+  },
+  "bounded_inheritance": {
+    "calendar": {
+      "cases": 22,
+      "checks": 239,
+      "result": {
+        "bytes": 16565,
+        "sha256": "079e7f7dc4f952a39d13218369b3d93c7d5beaa7d362b646271d775ad65816b0"
+      }
+    },
+    "close": {
+      "cases": 11,
+      "checks": 181,
+      "result": {
+        "bytes": 8461,
+        "sha256": "b1e852148298f6a615553e76485587adf23f19d0367bde1793596854e947280e"
+      }
+    },
+    "force_and_cancellation": {
+      "cancellation_cases": 9,
+      "cancellation_checks": 56,
+      "force_cases": 40,
+      "force_checks": 45,
+      "result": {
+        "bytes": 5825,
+        "sha256": "352c4a5ca799aa3191247e0dcbec3c1184aa46e8afc8091e5689b658fc9af681"
+      }
+    }
+  },
+  "complete_jar": {
+    "bytes": 7337661,
+    "sha256": "033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c"
+  },
+  "current_signature_fact_file": "SIGNING589-FACTS.json",
+  "global_unique_case_total_claimed": false,
+  "historical_result_versions_preserved": true,
+  "mini74_consumer": {
+    "accepted": 3,
+    "cases": 20,
+    "rejected": 17,
+    "result": {
+      "bytes": 7653,
+      "sha256": "bf5348d88654bb518c5f480ee4fdd2a9859a6c82671ec2742b4556679edaa447"
+    }
+  },
+  "model_requests": 0,
+  "native_original_groups": {
+    "force_helper": {
+      "cases": 27,
+      "result": {
+        "bytes": 37202,
+        "sha256": "990dc0226039e6c7e13ee733bb4eb07cd08adc28c22367c7cf246591be7254b3"
+      }
+    },
+    "terminal_exit": {
+      "cases": 12,
+      "result": {
+        "bytes": 24195,
+        "sha256": "10a25d6ab539d1f20c7a826f68d01c422e8faec0338111a9bff18506ef77e401"
+      }
+    }
+  },
+  "original_budget36": {
+    "actual_error": "PRODUCT_SEARCH_WORKFLOW_TRANSITION_DEADLINE",
+    "aggregate_passed": false,
+    "clock_ms": 1201,
+    "continuation_inputs": 0,
+    "current_failure_fixture_rerun": false,
+    "editor_reads": 0,
+    "expected_error": "WORKFLOW_DEADLINE",
+    "failed": 1,
+    "original_failure_preserved": true,
+    "passed": 35,
+    "remaining_ms": 149,
+    "required_pre_read_reserve_ms": 1000,
+    "scope": "Original precise error-code expectation mismatch; transition pre-read refused within the existing deadline. Later Product71/pacing16/consumer164 results are inherited by their exact class domains, not a relabelled budget36 rerun.",
+    "scope_evidence": {
+      "bytes": 17704,
+      "sha256": "4d8e0e8f58fbe7f6427cd55cfc82c040e2b2cebb5799f6f94062c2ff0723138f"
+    }
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "private_phone_inputs_published": false,
+  "production_overlay": false,
+  "qualification": {
+    "bytes": 286330,
+    "sha256": "e4a4e719763ecc9c1f50e8f0c4fdccf62aeaddfc24063d3064e499c1fcb9a49f"
+  },
+  "schema": "hepta.public589.qualified-host-evidence.v1",
+  "summary": {
+    "actual589_slot_cases": 24,
+    "actual589_slot_checks": 57,
+    "actual589_ui_cases": 7,
+    "actual589_ui_checks": 13,
+    "business_success_claimed": false,
+    "byte_inherited_calendar_cases": 22,
+    "byte_inherited_calendar_checks": 239,
+    "byte_inherited_cancellation_cases": 9,
+    "byte_inherited_cancellation_checks": 56,
+    "byte_inherited_close_cases": 11,
+    "byte_inherited_close_checks": 181,
+    "byte_inherited_force_cases": 40,
+    "byte_inherited_force_checks": 45,
+    "class_unchanged": 2397,
+    "classes_added": 2,
+    "classes_removed": 0,
+    "current_functional_version": 586,
+    "current_idle_inferred": false,
+    "current_published_functional_sources": 28,
+    "global_unique_case_total_claimed": false,
+    "hardware_PMU_verified": false,
+    "inherited_tests_counted_as_new": false,
+    "initial589_namespace_failure_preserved": true,
+    "installation_admitted": false,
+    "installed": false,
+    "java_classes": 2473,
+    "java_sources": 551,
+    "model_executions": 0,
+    "native_count": 74,
+    "native_host_exit_cases": 12,
+    "native_host_force_cases": 27,
+    "native_members_added": 1,
+    "native_members_replaced": 1,
+    "native_members_unchanged": 72,
+    "old_action38_raw_failure_preserved": true,
+    "old_classes_changed": 74,
+    "original_actual586_benchmark_enclosing_failure_preserved": true,
+    "original_budget36_assertion_failures": 1,
+    "original_budget36_assertion_passed": 35,
+    "original_budget36_passed": false,
+    "original_product_aggregate_count_failure_preserved": true,
+    "passed": true,
+    "phone_operations": 0,
+    "private_corpus_is_not_public_git_input": true,
+    "qualification_test_executions": 0,
+    "revision": 1,
+    "runtime_mini_changed_members": 1,
+    "runtime_mini_identical_members": 50,
+    "schema": "hepta.final589.qualification-summary.v1",
+    "signed": false,
+    "signer_invocations": 0,
+    "source_added": 19,
+    "source_changes": 33,
+    "source_count": 1911,
+    "source_modified": 14,
+    "source_parent_version": 586,
+    "split_prior586_domains": 3,
+    "target_controller_publication_claimed": false,
+    "target_runtime_adapters_qualified_here": false,
+    "version_code": 589,
+    "whole_declared_prior586_domains": 8
+  },
+  "summary_is_original_presign_snapshot": true,
+  "test_execution_by_public_projection": 0,
+  "verification": {
+    "bytes": 3097,
+    "sha256": "d8786611a62cdee02679a5a6219fc492ef3db183a65f898fc9029992ed7e045c"
+  },
+  "version_code": 589
+}

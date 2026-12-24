@@ -1,3 +1,45 @@
+# Hepta 589 构建、签名与资格边界
+
+## 当前 589
+
+完整 owner 源集 1,911 件、551 Java、2,473 类已经构建并用原证书唯一签名。独立公开 App 重建原八步全部退出 0，完整 JAR、DEX、资源和 74 native 与锁定输入相等。公开 unsigned 未签装；目前手机最后核实仍为 588。
+
+| 证据域 | 实际结果 | 对 589 的适用方式 |
+| --- | --- | --- |
+| 恢复 UI | 7 cases / 13 checks | 完整 589 JAR 上真实执行 |
+| Benchmark slot | 24 / 57 | 完整 589 JAR 上真实执行；没有模型请求 |
+| Calendar final child | 22 / 239 | 已执行完整候选 JAR，当前相关完整类域字节全同继承 |
+| Close finisher submission | 11 / 181 | 已执行完整合流 JAR，当前类域全同继承 |
+| Native force Java proof | 40 / 45 | 已执行完整合流 JAR，当前类域全同继承 |
+| Worker cancellation | 9 / 56 | 同上；原总预算和真实退出门保留 |
+| Native terminal exit | 12 HOST 对照 | 原 runner 源/实际 native 产物绑定，非 Phone 实测 |
+| 独立 force helper | 27 HOST 项 | 受控子进程与错误注入，非目标手机 worker 执行 |
+| Mini 74 consumer | 20 项（3 接受 / 17 拒绝） | 实际 586/589 APK native map 与边界核验，无模型调用 |
+| Runtime producer | Math 21 同、Xiaomi 26 同；Mini 50 同 + 1 变 | Mini 唯一 adapter 只增加原 cancellation 的 environment 绑定，不声称 51 全同 |
+| 原业务域 | 8 个完整域与 3 个拆分域 | 原完整字节/方法边界继承，不计为本次新执行 |
+
+各组不相加为跨组唯一案例总数。新完整 589 JAR 实际执行的两组为 31 cases / 70 checks；资格聚合器本身没有再执行 Java。完整 589 的单次签名事实独立于签前资格记录中的 signed=false，旧记录不回写。
+
+### 保留的预算失败
+
+原 Product budget36 是 35 通过、1 失败，aggregate=false 保留。唯一旧断言预期 `WORKFLOW_DEADLINE`，实际为 `PRODUCT_SEARCH_WORKFLOW_TRANSITION_DEADLINE`：clock=1201 时只余 149 ms，既有 1,000 ms 预读门先行拒绝，0 次 editor 读取、0 次续输。这是旧 fixture 的精确错误码不匹配，并非在当前 589 中解除期限或放行输入。后续已执行的 Product 71 案、原 pacing16 案及 paired consumer164 案按当前完整相关类域继承；不把它们写成 budget36 重跑全过。[精确原范围摘要](HOST-QUALIFICATION589.json)
+
+原 589 namespace 首失败、签名 preflight 首失败、Product 聚合计数失败及旧 action38 原件保持。签名 preflight 在 credential/sign 副作用前拒绝；后继只改错的固定 loader SHA，并对所有 64 位 hex 字面量核对，最终唯一 signer 成功。
+
+### 手机与私有输入边界
+
+589 尚无安装或业务验收结果。原 586 Note 的 1 次请求和 5 次工具输入证明保存/重开目标，但原 cleanup unknown 仍保留；后续恢复与完整 absence 不覆盖原结果，也不是 ABBA 样本。586 Ctrip 的 child/year 失败、588 的认证前置停止保留各自版本。32 请求比较仍为 0 个已验证样本，没有模型优劣排名。
+
+原 Java force 资格只确认信号回执和绑定合同；正常业务仍要求父进程的真实退出、后代进程与资源证明。Native API 返回和收据发布均不等于退出。589 修复已进入实际完整包，但 warm 析构/真 force 路径仍待同版 Phone 验证。当前没有主屏人工并行交互、jank、热或拔线 E2E 的新增结论。
+
+[HOST-QUALIFICATION589.json](HOST-QUALIFICATION589.json) · [SIGNING589-FACTS.json](SIGNING589-FACTS.json) · [PUBLIC-BUILD-RESULT589.json](PUBLIC-BUILD-RESULT589.json) · [STATUS.json](STATUS.json)
+
+---
+
+## 以下为保留的 588 及更早原文
+
+下列原文描述其发布时点；不能把其中“当前”或“本版”提升为 589 的事实。
+
 # Hepta 588 构建、安装与待验状态
 
 ## 588 当前资格

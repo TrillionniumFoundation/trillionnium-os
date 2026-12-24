@@ -229,16 +229,22 @@
     "planned_requests": 32,
     "validated_actual_requests": 0
   },
-  "concurrent_base_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "concurrent_base_commit": "8e454ab50b0f0c03f111da7be0f54d2a46128c13",
   "current588_business": {
     "benchmark_results_promoted_from_host": false,
     "complete_passes": 0,
     "historical_results_promoted_to588": false,
     "new_business_acceptance": "pending"
   },
+  "current589_business": {
+    "benchmark_results_promoted_from_host": false,
+    "complete_passes": 0,
+    "historical_results_promoted_to589": false,
+    "new_business_acceptance": "pending"
+  },
   "current_phone_identity": {
     "apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
-    "identity_scope": "Verified original installation result; later tasks require fresh identity.",
+    "identity_scope": "Latest verified588 identity;589 has been built and signed but not installed by this publication. A new task requires fresh identity.",
     "version_code": 588,
     "version_name": "0.588.0-local-bg-litert"
   },
@@ -246,40 +252,43 @@
     "fresh_global_idle_claimed": false,
     "installation_before_after_idle_observed": true,
     "installation_facts": "INSTALLATION588-FACTS.json",
-    "scope": "This installation observation is not a later task admission."
+    "scope": "No current-idle proof or installation permission is inferred from HOST target preparation.",
+    "source": "Latest retained588 identity and original installation; current peer activity requires fresh admission."
   },
   "current_source_candidate": {
-    "added_classes": 1,
+    "added_classes": 2,
     "aggregate_release_qualification": true,
     "apk_built": true,
     "calendar_phone_success_claimed": false,
     "changed_class_count": 74,
     "complete_apk_builder_bound": true,
     "complete_jar": {
-      "bytes": 7334771,
-      "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
+      "bytes": 7337661,
+      "sha256": "033047a6f73ce1505187616492b95067d1acec022e2d7e7970fd022ba910938c"
     },
     "complete_java_build_passed": true,
     "dex_produced": true,
     "direct_source_parent_version": 586,
     "independent_public_apk_rebuild_executed": true,
-    "installation_fact_file": "INSTALLATION588-FACTS.json",
-    "installed": true,
-    "java_sources_modified": 8,
-    "name": "calendar-and-owned-warm-shutdown588",
+    "installed": false,
+    "java_classes": 2473,
+    "java_sources": 551,
+    "name": "calendar-close-force-terminal-exit589",
+    "peer588_recovery_ui_preserved": true,
     "public_unsigned_signed_or_installed": false,
-    "qualification_file": "HOST-QUALIFICATION588.json",
+    "qualification_file": "HOST-QUALIFICATION589.json",
     "removed_classes": 0,
     "signed": true,
-    "signing_fact_file": "SIGNING588-FACTS.json",
-    "source_added": 3,
-    "source_count": 1895,
-    "source_modified": 12,
+    "signing_fact_file": "SIGNING589-FACTS.json",
+    "source_added": 19,
+    "source_count": 1911,
+    "source_modified": 14,
+    "source_parent_is_separate_from_actual_preinstall588": true,
     "source_removed": 0,
     "unchanged_class_count": 2397,
     "warm_shutdown_phone_success_claimed": false
   },
-  "documentation_revision": 7,
+  "documentation_revision": 8,
   "facts_supplement_base_commit": "277d02d6ce8bc772d95b3a9af7aebe6ea24ee9bf",
   "historical582_case_breakdown": {
     "calculator": 1,
@@ -349,14 +358,17 @@
   },
   "history_preserved": {
     "baseline_controller_snapshot": "history/published586-pre-calendar/STATUS.json#/controller",
+    "concurrent_changes_preserved": true,
     "historical_business_ledger": "HISTORICAL-BUSINESS-SUMMARY.json",
     "host_cleanup_summary": "HOST-CLEANUP586.json",
     "installed586_baseline_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
+    "original588_reports_retained": true,
     "phone_model_files_deleted_by_this_publication": 0,
     "previous_installed_branch_status_file": "STATUS585-BASE.json",
     "prior_calendar_snapshot": "history/published586-calendar-candidate/README-history.md",
     "prior_calendar_source_candidate_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
-    "prior_source_publication_commit": "b2e51536bf023bedf70c5bcb64b7d3738d60dec7"
+    "prior_source_publication_commit": "b2e51536bf023bedf70c5bcb64b7d3738d60dec7",
+    "public588_snapshot": "history/published588"
   },
   "host_cleanup_own585": {
     "added_to_existing_continuation_cumulative_total": false,
@@ -418,15 +430,15 @@
     "signing_fact_file": "SIGNING586-FACTS.json",
     "status_file": "history/published586-pre-calendar/STATUS.json"
   },
-  "java_classes": 2472,
-  "java_sources": 550,
+  "java_classes": 2473,
+  "java_sources": 551,
   "live_marker_count": 10,
   "model_requests_by_this_publication": 0,
   "new_dex_builds_by_this_publication": 1,
   "new_java_builds_by_this_publication": 1,
   "new_tests_by_this_publication": 0,
   "phone_operations_by_this_publication": 0,
-  "prior_branch_head": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "prior_branch_head": "8e454ab50b0f0c03f111da7be0f54d2a46128c13",
   "public_corpus": {
     "bytes": 1060,
     "changed": false,
@@ -442,16 +454,16 @@
     "task_or_device_identity_included": false
   },
   "remaining_phone_acceptance": [
-    "Run new588 business cases; existing582/586 records do not transfer.",
-    "Validate the new owned warm shutdown path on the phone.",
-    "Validate the calendar reread on the phone without relaxing its original deadlines.",
-    "The32-request ABBA comparison has no validated requests in the retained public record.",
-    "Main-screen concurrent interaction, thermal and unplugged execution remain separately unverified."
+    "Install signed589 through the existing data-preserving path from the actual preinstall cohort after fresh idle gates.",
+    "Run new same589 named/automatic Notes, Calculator, guest/auth Ctrip and Product checks; Contacts and safe AX remain separate.",
+    "Verify native terminal exit and real bounded force on the installed build; no HOST result is a Phone signal/exit proof.",
+    "The32-request ABBA comparison has zero validated requests in this release record.",
+    "Main-screen concurrent human interaction, frame pacing, thermal and unplugged execution remain unverified."
   ],
-  "schema": "hepta.public588.release-status.v1",
+  "schema": "hepta.public589.release-status.v1",
   "signer_invocations_by_this_publication": 0,
-  "source_count": 755,
+  "source_count": 765,
   "status_checked_client_date": "2026-12-22",
   "timezone": "America/New_York",
-  "version_code": 588
+  "version_code": 589
 }

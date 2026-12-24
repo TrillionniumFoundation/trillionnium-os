@@ -59,6 +59,17 @@ static int hepta_warm_line(char line[256]) {
     }
     return -1;
 }
+/* The dedicated worker has no further work after an explicit terminal.
+ * Avoid vendor atexit/dlclose re-entering FastRPC cleanup after SDK teardown.
+ * Exit observation and descendant containment remain the Java parent's job. */
+static int hepta_warm_finish_process(int status,bool terminal_complete,int control_fd) {
+    bool control_closed=control_fd>=0&&close(control_fd)==0;
+    if(!control_closed)status=74;
+    bool streams_flushed=fflush(stdout)==0&&fflush(stderr)==0;
+    if(!streams_flushed)status=74;
+    if(terminal_complete&&control_closed&&streams_flushed)_exit(status);
+    return status;
+}
 static bool hepta_warm_terminal(const Options *o,bool close_requested,int status) {
     bool unchanged=hepta_model_verified&&hepta_model_is_unchanged(o->model);
     int32_t destroy_rc=0,deinit_rc=0;bool destroyed=hepta_warm_llm!=NULL,deinitialized=hepta_warm_initialized;
@@ -89,7 +100,9 @@ static bool hepta_warm_terminal(const Options *o,bool close_requested,int status
     if(ok)ok=publish(&dest);
     ok=ok&&destroy_rc==0&&deinit_rc==0;
 terminal_close:
-    destination_close(&dest);return ok;
+    if(dest.fd>=0&&close(dest.fd)!=0)ok=false;
+    if(dest.dir>=0&&close(dest.dir)!=0)ok=false;
+    return ok;
 }
 static int hepta_warm_loop(int argc,char **argv) {
     Options initial;if(!parse(argc,argv,&initial)||strcmp(initial.mode,"llm")||strcmp(initial.runtime,"llama_cpp")
@@ -156,14 +169,8 @@ static int hepta_warm_loop(int argc,char **argv) {
         if(status!=0||cancel_signal)break;
     }
     if(cancel_signal&&status==0&&!close_requested)status=128+(int)cancel_signal;
-    bool terminal_published_and_closed=hepta_warm_terminal(&initial,close_requested,status);
-    if(!terminal_published_and_closed)status=74;
-    int control=hepta_warm_control_fd;hepta_warm_control_fd=-1;
-    if(close(control)!=0)status=74;
-    /* All owned SDK/model resources and durable result publication completed
-     * explicitly above. Do not re-enter third-party atexit/destructor code.
-     * This is only an exit request: the App must still observe its held Process
-     * and independently prove generation absence before releasing the slot. */
-    if(terminal_published_and_closed)_exit(status);
-    return status;
+    bool terminal_complete=hepta_warm_terminal(&initial,close_requested,status);
+    if(!terminal_complete)status=74;
+    int control_fd=hepta_warm_control_fd;hepta_warm_control_fd=-1;
+    return hepta_warm_finish_process(status,terminal_complete,control_fd);
 }

@@ -1,0 +1,116 @@
+{
+  "all_550_java_sources_byte_equal_complete_owner_source": true,
+  "classes": 2472,
+  "complete_owner_source_inputs": 1895,
+  "current_full_apk_independent_public_rebuild_executed": true,
+  "current_full_apk_owner_build_bound": true,
+  "direct_owner_source_parent_version": 586,
+  "git_base_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "historical_calendar_candidate_commit": "2e5d8c6e4ef697497117434eb6eefdf2c34a5174",
+  "historical_calendar_candidate_result": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
+  "historical_full_public_build_result_scope": "PUBLIC-BUILD-RESULT.json and PUBLIC-BUILD-COMPARISON.json remain unchanged586-baseline reports.",
+  "java_sources": 550,
+  "new_java_builds_in_publication": 1,
+  "new_test_runs_in_publication": 0,
+  "owner_class_delta_from_actual586": {
+    "added": 1,
+    "modified": 74,
+    "removed": 0,
+    "unchanged": 2397
+  },
+  "owner_originals": {
+    "build": {
+      "bytes": 100890,
+      "sha256": "eac8e76d188f4f34b4231e71a772d490056294ef15c8d8545897472c193c9587"
+    },
+    "build_delivery": {
+      "bytes": 7803,
+      "sha256": "3dbd22a9b4740fd28c6d369f043c56b493cc1af70b00f31b64978557ff53cb8b"
+    },
+    "class_delta": {
+      "bytes": 27060,
+      "sha256": "c3cf36c583b8d967b15d36bc13d3be5676a3d4dfee05b11749c7606dc2848bbe"
+    },
+    "jar": {
+      "bytes": 7334771,
+      "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
+    },
+    "manifest": {
+      "bytes": 351534,
+      "sha256": "c9f0e7ac010b6ac8c1ecbe7ba6c41f7f609168adf4a4440b903726594bd09cce"
+    },
+    "native_closure": {
+      "bytes": 28440,
+      "sha256": "288c6bedb31a45cf0db7d685ce6f401b1cd3f391647dc8e0d4bcd80c19de90bb"
+    },
+    "qualification": {
+      "bytes": 64484,
+      "sha256": "de0b95d34451a476f5855cb3d1d91ae15f1bcec6e8c3c854e29a866fcf475da6"
+    },
+    "source_delta": {
+      "bytes": 4416,
+      "sha256": "ad31b44c48b7b36e691d6b0e0996c3a8cf5687b897628f95b11d617d4ab4627c"
+    },
+    "unsigned": {
+      "bytes": 80374088,
+      "sha256": "7f749d90de559262513cc18d1674f2d2a2ecf3cc225bc771bc9c00e0f524d13c"
+    }
+  },
+  "owner_source_delta_from_actual586": {
+    "added": 3,
+    "modified": 12,
+    "removed": 0
+  },
+  "peer_calendar_functionality_preserved": true,
+  "peer_general_app_action_guard_preserved": true,
+  "phone_operations": 0,
+  "private_benchmark_corpus_published": false,
+  "private_gold_published": false,
+  "private_phone_logs_published": false,
+  "public_build_result_file": "PUBLIC-BUILD-RESULT588.json",
+  "public_builder_unchanged_from_published581": {
+    "bytes": 14011,
+    "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
+  },
+  "public_member_comparison_file": "PUBLIC-BUILD-COMPARISON588.json",
+  "public_projection_adaptations": [
+    {
+      "all_original_function_asts_and_bodies_unchanged": true,
+      "kind": "previously_reviewed_host_path_parameterization",
+      "original": {
+        "bytes": 15288,
+        "sha256": "0ef9bca29d02184005813c287f5dbacee54e3336e39b92f24d49b70ec4245abe"
+      },
+      "path": "native/runtime-candidates/mini47_retirement/producer/BUILD_ANDROID_r4.py",
+      "producer_executed_here": false,
+      "public": {
+        "bytes": 15268,
+        "sha256": "632b6f657fa54a3370795ecfaedb2ebe2363a0baab4027a5378de4fe79afeba9"
+      }
+    },
+    {
+      "kind": "authorized_public_synthetic_substitution",
+      "path": "assets/local-tool-benchmark/corpus.json",
+      "private_corpus_published": false,
+      "private_gold_published": false,
+      "public": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    }
+  ],
+  "public_source_count": 755,
+  "public_source_delta_from_git": {
+    "added": 3,
+    "modified": 10,
+    "removed": 0
+  },
+  "reflection_fixture_only_two_private_names_adapted": true,
+  "schema": "hepta.public588.source-provenance.v1",
+  "signer_invocations": 0,
+  "source_verifier_unchanged": {
+    "bytes": 4398,
+    "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
+  },
+  "version_code": 588
+}

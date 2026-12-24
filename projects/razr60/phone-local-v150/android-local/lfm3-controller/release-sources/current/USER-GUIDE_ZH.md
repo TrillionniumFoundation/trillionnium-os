@@ -1,3 +1,9 @@
+# 589 源码发布补充：已构建、已签名，尚未安装
+
+当前公开源与独立重建对应 589；最后核实手机仍为 588。589 尚无完整 App 业务、首页或 32 请求比较结果。53 业务包与 8 辅助包是库存，不是已完成数；没有把历史 PASS 或后续资源恢复迁移为新版本成绩。589 保留同伴恢复 UI，并加入已审日历、close 提交时钟、严格 native force 与 terminal_exit 修复。具体构建/资格边界见 [README.md](README.md)、[STATUS.json](STATUS.json) 和 [HOST-QUALIFICATION589.json](HOST-QUALIFICATION589.json)。
+
+## 以下为原 588/586 及更早说明，按原发布时点保留
+
 # Hepta 586 用户操作说明
 
 本说明对应 586 源码与原证书签名的手机版本。完整 HOST 资格、签名和从实际 585 的保留数据升级均已通过；本版真机业务验收正在进行。安装后的完整包身份、模型与配置及用户数据保留已由[实际安装原件](INSTALLATION586-FACTS.json)核实。历史的 579 Calculator、Notally 和 582 Notes 结果保留各自版本，不冒充 586 通过。
