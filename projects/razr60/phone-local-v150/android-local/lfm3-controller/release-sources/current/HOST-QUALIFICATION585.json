@@ -1,0 +1,105 @@
+{
+  "application_jar": {
+    "bytes": 7325436,
+    "sha256": "60bc6765467aa05db95dc5edf5e173e23c3cb9df515f6050afe7ccf03ad96c08"
+  },
+  "business_success_claimed": false,
+  "complete_class_family_bridges_verified": true,
+  "global_unique_case_total_claimed": false,
+  "historical_gap_preserved": true,
+  "inherited_qualifications_not_reexecuted": true,
+  "model_executions": 0,
+  "new_qualifications_use_their_recorded_original_jar": true,
+  "original_failures_preserved": [
+    {
+      "bytes": 3262,
+      "sha256": "738cba1a00d788d0da57c7a5727dd8beefd9230677204f73c2c758fbc5e3639a"
+    },
+    {
+      "bytes": 106120,
+      "sha256": "825dad808f90d08535bda7b99e0a049578821b91f39db72fdcf958c9d0208bf2"
+    }
+  ],
+  "original_qualification": {
+    "bytes": 777698,
+    "sha256": "223d86e43b0172c8d9acb869ca5596de096581ff162899d592116a434a0d19a0"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "saved_wire_checks_not_additional_cases": true,
+  "schema": "hepta.public585.host-qualification-summary.v1",
+  "scope_notes": [
+    "Final complete585 JAR: lifecycle29/152 and General/Sico16/93.",
+    "Product37/81 and9 saved-wire checks, Shield36/72, presentation21/22, Xiaomi44/55 retain earlier585 full-JAR execution pins and complete unchanged final family bridges.",
+    "Math21/Mini51 and584 benchmark/readonly-stop/explicit-domain remain historical inherited evidence.",
+    "Python27 and36 case qualifications consume the actual582 incident receipts, not585 App business.",
+    "Shield HOST scenarios use authored window carriers; actual Android convergence remains unverified."
+  ],
+  "summary": {
+    "added_classes": 4,
+    "added_native_count": 0,
+    "archive_root_count": 7,
+    "changed_classes": 6,
+    "current_groups": {
+      "shared_general_sico_cases": 16,
+      "shared_general_sico_checks": 93,
+      "shared_lifecycle_cases": 29,
+      "shared_lifecycle_checks": 152
+    },
+    "functional_actual_loader_count": 18,
+    "functional_changed_count": 4,
+    "functional_source_count": 28,
+    "functional_unchanged_count": 24,
+    "global_unique_case_total_claimed": false,
+    "historical_archive_marker_qualification_count": 8,
+    "inherited_groups": {
+      "Mini5_start_catalog_cases": 27,
+      "Mini5_zero_request_cleanup_cases": 36,
+      "benchmark_cases": 123,
+      "benchmark_checks": 184,
+      "presentation_cases": 21,
+      "presentation_checks": 22,
+      "product_cases": 37,
+      "product_checks": 81,
+      "saved_wire_checks": 9,
+      "saved_wire_not_additional_cases": true,
+      "shared_explicit_domain_cases": 42,
+      "shared_explicit_domain_checks": 159,
+      "shared_readonly_stop_cases": 11,
+      "shared_readonly_stop_checks": 33,
+      "shield_cases": 36,
+      "shield_checks": 72,
+      "xiaomi_cases": 44,
+      "xiaomi_checks": 55
+    },
+    "inherited_tests_counted_as_new": false,
+    "java_classes": 2472,
+    "java_sources": 550,
+    "live_idle_marker_count": 9,
+    "native_build_byte_parent_version": 570,
+    "native_count": 73,
+    "native_current_parent_version": 584,
+    "native_packaging_carrier_version": 535,
+    "private_benchmark_corpus_retained": true,
+    "private_corpus_is_not_public_git_input": true,
+    "producer_family_counts": {
+      "math": 21,
+      "mini": 51,
+      "xiaomi": 26
+    },
+    "producer_reexecution": {
+      "math": false,
+      "mini": false,
+      "xiaomi": false
+    },
+    "removed_classes": 0,
+    "replaced_native_count": 0,
+    "retained_native_count": 73,
+    "source_additions": 0,
+    "source_changes": 5,
+    "source_count": 1892,
+    "source_removals": 0,
+    "unchanged_classes_inherited": 2462
+  },
+  "version_code": 585
+}

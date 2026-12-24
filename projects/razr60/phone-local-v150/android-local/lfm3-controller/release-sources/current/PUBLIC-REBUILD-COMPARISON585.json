@@ -1,0 +1,83 @@
+{
+  "all_application_classes_equal": true,
+  "application_class_count": 2472,
+  "application_dex_equal": true,
+  "complete_jar_byte_identical": true,
+  "current_native_added": 0,
+  "current_native_parent_version": 584,
+  "current_native_removed": 0,
+  "current_native_replaced": 0,
+  "current_native_retained": 73,
+  "dependency_dex_equal": true,
+  "formal_application_jar": {
+    "bytes": 7325436,
+    "sha256": "60bc6765467aa05db95dc5edf5e173e23c3cb9df515f6050afe7ccf03ad96c08"
+  },
+  "formal_only_payload_members": [
+    "assets/litert021-qualification/case-01-initial.json",
+    "assets/litert021-qualification/case-02-after-clear.json",
+    "assets/litert021-qualification/case-03-rejected-completion.json"
+  ],
+  "formal_unsigned_apk": {
+    "bytes": 80340601,
+    "sha256": "71c43eefc39f0712caef17d53d742e6fd0aa6118fbbbad8f91d20abeca74d41b"
+  },
+  "historical_native_byte_parent_version": 570,
+  "historical_packaging_carrier_version": 535,
+  "java_sources": 550,
+  "model_executions": 0,
+  "native_member_count": 73,
+  "native_members_equal": true,
+  "original_build_native_counts_are_historical": true,
+  "owner_apk_reproduced": false,
+  "passed": true,
+  "phone_operations": 0,
+  "private_benchmark_corpus_included": false,
+  "public_application_jar": {
+    "bytes": 7325436,
+    "sha256": "60bc6765467aa05db95dc5edf5e173e23c3cb9df515f6050afe7ccf03ad96c08"
+  },
+  "public_corpus_kind": "public_synthetic",
+  "public_only_payload_members": [],
+  "public_original_result": {
+    "bytes": 4502,
+    "sha256": "6c176c7a4e1d8d87b6ec1eaefa02ee563e6725690e168ee8b466026c0cdfa11d"
+  },
+  "public_source_manifest": {
+    "bytes": 137938,
+    "sha256": "434be2d1533a2534684203f25d8cda33148cbaffa6252a20930b9a0e3ce75e0c"
+  },
+  "public_unsigned_apk": {
+    "bytes": 80117617,
+    "sha256": "9fab7e02fc1c01b975d2459135ea4c368f07871350ffcc93b59a87b1f430394a"
+  },
+  "resource_members_equal": true,
+  "runtime_member_count": 94,
+  "runtime_members_equal": true,
+  "schema": "hepta.public585.rebuild-comparison.v1",
+  "separation": "Identical complete Java/JAR, corresponding DEX/resources/runtime/native do not imply an identical complete APK.",
+  "shared_payload_changes": {
+    "assets/hepta-build-identity.json": {
+      "private": {
+        "bytes": 224513,
+        "sha256": "de7e8d7519c597974162c73d447a35b42036ed9c9cf05244ffd1ecef9434b5fb"
+      },
+      "public": {
+        "bytes": 114057,
+        "sha256": "bed2c33beb32a9bae2f786633b9144ce9fd176412850d3ad43e834294a1d5202"
+      }
+    },
+    "assets/local-tool-benchmark/corpus.json": {
+      "private": {
+        "bytes": 6894,
+        "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
+      },
+      "public": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    }
+  },
+  "signer_invocations": 0,
+  "source_count": 751
+}

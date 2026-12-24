@@ -1356,7 +1356,7 @@ final class GeneralAppSession {
                 final LastObservation.Snapshot terminalObservation=lastObservation.snapshot();
                 final JSONObject productFailureDetails=XiaomiHomeReadOnlyContract.productFailureDetail(
                         preparationFailure,productSearchWorkflowResult,observationReadiness,task,
-                        resource==null?null:resource.generation,resource==null?null:resource.target().sha256,actions);
+                        resource==null?null:resource.generation,resource==null?null:resource.target().sha256,actions,terminalObservation);
                 try{
                     if(terminalObservation!=null)observed=terminalObservation.copy();
                     if(permissionPreparation!=null)permissionPreparation.writeResult(failure);

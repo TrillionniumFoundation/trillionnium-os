@@ -1,0 +1,506 @@
+{
+  "schema": "hepta.public584.release-status.v1",
+  "status_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "version_code": 584,
+  "version_name": "0.584.0-local-bg-litert",
+  "documentation_revision": 2,
+  "source_parent": {
+    "version": 582,
+    "revision": 1,
+    "installed_at_build": true
+  },
+  "recorded_installed_predecessor_version": 582,
+  "source_complete": true,
+  "source_count": 1892,
+  "public_source_count": 751,
+  "java_sources": 550,
+  "java_classes": 2468,
+  "source_manifest": {
+    "bytes": 351030,
+    "sha256": "a54404639dcaf47454124dd80107d71e8d33472cca3a5165b3569b96ef6ecb7d"
+  },
+  "source_delta_from582": {
+    "changed": 6,
+    "added": 8,
+    "removed": 0,
+    "unchanged": 1878
+  },
+  "preserved_actual582_business_sources": 17,
+  "full_build_passed": true,
+  "application_jar": {
+    "bytes": 7316977,
+    "sha256": "81d06b8a6bb6df926c6c6bc0783382ebd27332917b7f5ea34825435df902e639"
+  },
+  "native": {
+    "total": 73,
+    "byte_equal_actual582": 73,
+    "added": 0,
+    "replaced": 0,
+    "removed": 0,
+    "passive_maintenance_helpers": 2,
+    "phone_retirement_execution_eligible": false
+  },
+  "host_qualification_origin": {
+    "bytes": 188498,
+    "sha256": "aafea107fa66573befccba157ce9d9f7184bddfc29b54d4347e80518a0d76bb5"
+  },
+  "host_qualification_passed": true,
+  "actual_host_groups": {
+    "benchmark": {
+      "cases": 123,
+      "checks": 184
+    },
+    "shared_business_contracts": {
+      "cases": 98,
+      "checks": 437
+    },
+    "marker": {
+      "cases": 74,
+      "accepts": 29,
+      "refusals": 45,
+      "census_reads": 141
+    }
+  },
+  "inherited_bounded_domains": 11,
+  "inherited_tests_counted_as_new": false,
+  "global_unique_case_total_claimed": false,
+  "public_rebuild_passed": true,
+  "public_build_result": {
+    "bytes": 4506,
+    "sha256": "d19f17ec2ff9e43fa2946e7fd97e51675460bdfdf5686060bd430f6b795e7197"
+  },
+  "public_unsigned_apk": {
+    "bytes": 80113319,
+    "sha256": "d42703e82ced9ee160bef5357547cda38f92577a77e377281767af3f1f3051b8"
+  },
+  "public_owner_apk_reproduced": false,
+  "signed": true,
+  "signature_result": {
+    "bytes": 4939,
+    "sha256": "b89704b492f1a5af4d5e47c87d0e43641781be26e02047d6d52984c954e61bfa"
+  },
+  "signed_apk": {
+    "bytes": 80375972,
+    "sha256": "7a91674c679a23e31a61896ac37c26276d67836da290037ae03cadb6bc428fbd"
+  },
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "installed": true,
+  "ordinary_installation_result": {
+    "bytes": 45083912,
+    "sha256": "2f3870ed91844105034e3ce1f61a80fe86058ff3c763802c42e2af8b734483b9"
+  },
+  "current_recorded_installed_version": 584,
+  "current_phone_record_source_commit": "c140496fe8ed2fe08ff8436267f38dd8b0fedadf",
+  "recorded_current582_controller": {
+    "binding": {
+      "bytes": 844785,
+      "sha256": "6432532982b0cb6c14c4db403e0b66efa6434036a074c97f5ad152e417c6e96e"
+    },
+    "loader_count": 18,
+    "original_publication_result": {
+      "bytes": 1545,
+      "sha256": "e4635cf348141d293e698aabd00bafa98cd9cfe62f6f1b1bacd5d7c644504790"
+    },
+    "published": true,
+    "source_count": 28
+  },
+  "controller": {
+    "published": true,
+    "current584_publication_receipt_available": true,
+    "binding": {
+      "bytes": 867932,
+      "sha256": "b1bee235e0bfff455e4bd5e02cd41518a29b00a65029dc3966f2615dc4dca12a"
+    },
+    "freeze": {
+      "bytes": 8311,
+      "sha256": "113f78bd14e59e30eeccec5cab514a76d6eb93241c792b453931f304e5b105db"
+    },
+    "delivery": {
+      "bytes": 9859,
+      "sha256": "7284e845f75a1dc2fab04523a307af8432910bac3b0f00a921ca5217676ae5bf"
+    },
+    "source_count": 28,
+    "loader_count": 18
+  },
+  "fresh_global_idle_claimed": false,
+  "phone_acceptance_pending": true,
+  "same_version_business_acceptance": "not_yet_recorded",
+  "actual584_phone_cases": 0,
+  "benchmark": {
+    "planned_requests": 32,
+    "actual_requests": 0,
+    "matched_comparison_passed": false,
+    "cross_model_ranking_claimed": false,
+    "order": [
+      "qwen_forward8",
+      "mini5_forward8",
+      "mini5_reverse8",
+      "qwen_reverse8"
+    ],
+    "private_data_distributed": false,
+    "public_corpus": {
+      "bytes": 1060,
+      "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+    },
+    "private_corpus_included": false,
+    "count_scope": "Only received and validated App/native original evidence enters the published request count; in-flight requests are not inferred.",
+    "preparation_failures_preserved": [
+      {
+        "phase": "first_outer_attach",
+        "error": "baseline_request_names_timeout",
+        "benchmark_start": false,
+        "model_requests": 0,
+        "own_outer_released": true,
+        "scope_reused": false
+      },
+      {
+        "phase": "first_outer_release",
+        "error": "canonical_operation_lock_busy",
+        "phone_operations": 0,
+        "subsequent_original_owned_release_verified": true
+      },
+      {
+        "phase": "second_outer_navigation_wrapper",
+        "error": "capture_required_after_scroll",
+        "benchmark_start": false,
+        "model_requests": 0,
+        "navigation_scrolls": 1,
+        "own_outer_released": true,
+        "scope_reused": false
+      }
+    ]
+  },
+  "live_marker_count": 9,
+  "historical_archive_marker_count": 8,
+  "original_budget36": {
+    "passed": false,
+    "assertion_passed": 35,
+    "assertion_failures": 1,
+    "reason": "149ms remaining triggers the unchanged 1000ms complete-read reserve before the older workflow-deadline check"
+  },
+  "current582_business": {
+    "verified_complete_cases": 3,
+    "verified_distinct_apps": 2,
+    "all_apps_passed": false,
+    "cases": [
+      {
+        "app": "com.philkes.notallyx",
+        "scenario": "named_note_save_list_reopen",
+        "business_passed": true,
+        "business_model_requests": 1,
+        "accepted_tool_children": 5,
+        "inner_cleanup_known": true,
+        "own_outer_release_verified": true,
+        "physical_inputs": 0
+      },
+      {
+        "app": "com.philkes.notallyx",
+        "scenario": "unnamed_note_save_list_reopen",
+        "business_passed": true,
+        "independent_case": true,
+        "performance_included_in_own_three_request_sample": false,
+        "inner_cleanup_known": true,
+        "own_outer_release_verified": true,
+        "complete_capture": {
+          "bytes": 1956896,
+          "sha256": "f7c3e4aeafc17a1cccd0dede37171e6be768e16c1e9b715cc38eb9b06ddcfb3b"
+        },
+        "business_terminal": {
+          "bytes": 216710,
+          "sha256": "3ac3bd8784fa905a877b1e63bdfdc9bcce5af5395d4ce03a3e6d9cffe5a2cc2c"
+        },
+        "own_release": {
+          "bytes": 5303,
+          "sha256": "f8a312493aeb0c36bb06267c206ce48ad85f007103d150f8ae3e5516f33ccfa1"
+        }
+      },
+      {
+        "app": "com.motorola.cn.calculator",
+        "scenario": "automatically_select_calculator_731_times_29",
+        "business_passed": true,
+        "displayed_result": "21,199",
+        "routing_model_requests": 1,
+        "business_model_requests": 1,
+        "accepted_tool_children": 8,
+        "inner_cleanup_known": true,
+        "own_outer_release_verified": true,
+        "physical_inputs": 0
+      }
+    ],
+    "own_two_case_evidence": {
+      "bytes": 6167,
+      "sha256": "55a986801bd9ee9d23b8d578adf2ead0ab6c8b242f150ac45d26e2350d8cef0c",
+      "case_count": 2,
+      "app_count": 2,
+      "model_request_count": 3,
+      "original_count_unchanged": true
+    },
+    "product": {
+      "business_passed": false,
+      "observed_page_message": "数据错误，请检查网络是否正常",
+      "underlying_network_cause_proven": false,
+      "own_outer_release_verified": true,
+      "final_observation": {
+        "bytes": 12796,
+        "sha256": "91a8924dc62fc9e98bc9c22401b1aaef792853030ccb706f17e27dfc9e8f00fd"
+      },
+      "business_terminal": {
+        "bytes": 251863,
+        "sha256": "7f2f846e720529214767f5ee08da7519137cccca64f896a90849970049ef5e52"
+      },
+      "own_release": {
+        "bytes": 5277,
+        "sha256": "41408b514241e36226ac79948c8a9de83879f8e0e7e5c98754217ab666c6ba48"
+      }
+    },
+    "flight": {
+      "business_started": false,
+      "create_preflight_refusals": 4,
+      "business_passed": null,
+      "actual_flight_queries_executed": 0
+    },
+    "pending": [
+      "Mini5 same-version comparison",
+      "remaining ordinary readonly home matrix",
+      "Contacts same-version model business",
+      "phone model file retirement",
+      "broader app coverage"
+    ],
+    "home_readonly": {
+      "app": "com.motorola.deviceshield",
+      "first_frame_passed": false,
+      "error": "EXPLICIT_OBSERVATION_WINDOW_CHANGED",
+      "inner_cleanup_known": true,
+      "own_outer_release_verified": true,
+      "terminal": {
+        "bytes": 3208,
+        "sha256": "9ef45fd111eb48305ddcba18e53d1ce066d64983833a005d1c54d754c294c9b8"
+      },
+      "remaining_matrix_status": "pending",
+      "counted_as_business_pass": false
+    }
+  },
+  "model_measurements582": {
+    "evidence": {
+      "bytes": 10817,
+      "sha256": "2232a2696ff8d8a7f2e904209701fc5a501e6301eec6120b4a756eada97b077b"
+    },
+    "markdown": {
+      "bytes": 2610,
+      "sha256": "c233310450cfa6095a3c3b412e3c2dd2cdd11abca0c1439855e8bb68e8071aec"
+    },
+    "model": "Qwen3.5-4B Q4_0",
+    "backend": "NPU / HTP0",
+    "context": 8192,
+    "threads": 4,
+    "task_count": 2,
+    "request_count": 3,
+    "mini5_sample_available": false,
+    "cross_model_ranking_claimed": false,
+    "model_preparation_ms": null,
+    "complete_ui_task_duration_ms": null,
+    "memory_metric": "system MemAvailable snapshots, not model peak",
+    "power_watts": null,
+    "thermal_celsius": null,
+    "physical_ui_fps": null
+  },
+  "host_cleanup582": {
+    "completed": true,
+    "phone_model_files_deleted": 0,
+    "original_result": {
+      "bytes": 1378,
+      "sha256": "df79be7593fc0873f04502a1b9adf36bc9e419e3f66acc4c6a7fe897ee5a4d5b"
+    },
+    "original_ledger": {
+      "bytes": 1931125,
+      "sha256": "5cb579a9e67696d22ec6a18df8606a9f462cb2e14623317e389b6701c111ad1f"
+    },
+    "unaligned_apk_files": 7,
+    "loose_class_trees": 2,
+    "loose_class_files": 4876,
+    "files_deleted": 4883,
+    "files_retained": 0,
+    "files_reappeared": 0,
+    "per_file_leases_all_succeeded": true,
+    "current_dependencies_preserved": true,
+    "logical_bytes": 593071193,
+    "allocated_bytes": 605048832,
+    "df_available_delta_bytes": 555970560,
+    "df_delta_is_deleted_size": false,
+    "combined_with_other_cleanup_totals": false,
+    "directories_deleted": 0
+  },
+  "historical579": {
+    "contacts": {
+      "app_recovery_original": {
+        "bytes": 5307,
+        "sha256": "2f80331f29aef1c69c86d1398f34f56b8863dd0322cc8b71f4aa45edb9ac71cf"
+      },
+      "business_passed": false,
+      "launch_and_cleanup_failure": true,
+      "old_cleanup_RPC_replayed": false,
+      "original_app_marker_retired": true,
+      "outer_release_original": {
+        "bytes": 8169,
+        "sha256": "f842eb8b4d60ca0feba3251d31d52d9bd777cc9a54f77c5d83dab17e95d2e329"
+      },
+      "own_outer_release_verified": true,
+      "resource_recovery_completed": true
+    },
+    "flight": {
+      "final_business_passed": false,
+      "observed_login_page": true,
+      "query_input_accepted": true
+    },
+    "named_natural_note": {
+      "accepted_children": 5,
+      "full_chain_passed": true,
+      "independent_original_files": 29,
+      "model_rounds": 1,
+      "physical_inputs": 0,
+      "receipt": {
+        "bytes": 36786,
+        "sha256": "d807465482cf0d0ca034db8f374e1e06c71747353f1a4d5849bdd76349582b58"
+      },
+      "same_original_task": true
+    },
+    "product": {
+      "final_business_passed": false,
+      "results_loading": true,
+      "search_inputs_accepted": 3
+    },
+    "unnamed_note": {
+      "business_actions": 0,
+      "business_passed": false,
+      "model_catalogue_selection": true,
+      "protected_history_failure": true
+    }
+  },
+  "historical581_r2": {
+    "application_jar": {
+      "bytes": 7208218,
+      "sha256": "4ea7e50950fbdca2cdcae0b33a2b5a9b2e327474a130a1e8f198b36b4aa0fc57"
+    },
+    "host_qualification_origin": {
+      "bytes": 116091,
+      "sha256": "95d37d090c497127361346f3ce048bdc0c52c657bfa28f79a63db4a1f985fb8d"
+    },
+    "not_relabelled_as582": true,
+    "original_public_status": {
+      "bytes": 2631,
+      "git_blob_sha1": "8e2fe961190add5f98cab047bfbec3770a987ee4"
+    },
+    "recorded_installed": false,
+    "signature_result": {
+      "bytes": 4938,
+      "sha256": "ae6309335804c22ec0b8007811855f87d03d4a4c85c408379b27c43ee79c42b0"
+    },
+    "signed_apk": {
+      "bytes": 80322639,
+      "sha256": "6a71c1ed156690d36c8394ef1a5131085ee5a7e9d7fe7ac11135d5141e0643eb"
+    },
+    "source_manifest": {
+      "bytes": 349609,
+      "sha256": "c4e4b6e97d0b51148bcad48e1f8b9d9e67792f649739d2a5139a7033bc53f5b3"
+    }
+  },
+  "parent_public_status": {
+    "file": "STATUS582-BASE.json",
+    "git_blob_sha1": "f4f96572aa9966ec242d0f4828eb0e73690fb91b",
+    "bytes": 10002
+  },
+  "phone_operations_by_public_preparation": 0,
+  "model_executions_by_public_preparation": 0,
+  "signer_invocations_by_public_preparation": 0,
+  "git_mutations_by_public_preparation": 0,
+  "private_phone_data_distributed": false,
+  "private_gold_distributed": false,
+  "model_weights_distributed": false,
+  "signing_credentials_distributed": false,
+  "root_fresh_CAS_required": true,
+  "phone_case_count_scope": "Completed independently verified business cases on the stated version; diagnostics and preparation attempts are separate.",
+  "ordinary_main_source_audit": {
+    "schema": "hepta.public584.ordinary-main-source-audit.v1",
+    "source_files": 38,
+    "review": {
+      "bytes": 18724,
+      "sha256": "07d7ba8c3cd78274f5afeabd5638b9ec584618775538465a3156dd089af7bb0b"
+    },
+    "original_result": {
+      "bytes": 2477,
+      "sha256": "ac88592aed9c2c54b3afd30d1965881bb336d655234d9e24e7dfa8004054cfb7"
+    },
+    "conclusions": {
+      "ordinary_main_code_path_present": true,
+      "host_outer_display_required": false,
+      "host_owner_or_lease_required": false,
+      "app_self_root_required": true,
+      "accessibility_required": true,
+      "existing_user10_target_required": true,
+      "local_weights_not_in_apk": true,
+      "absent_config_default": {
+        "profile": "qwen3.5-4b-q4_0",
+        "compute": "npu",
+        "context_tokens": 8192,
+        "threads": 4
+      },
+      "saved_configuration_preserved": true,
+      "default_model_route": "RuntimeInferenceAdapter -> EngineInferenceAdapter -> LocalModelEngine -> installed libhepta_local_runner.so / libgeniex_plugin_llama_cpp.so",
+      "model_process_uid": "App UID; root broker is separate",
+      "code_cloud_fallback_found": false,
+      "full_network_capture_performed": false,
+      "general_automatic_selects_app_not_action_approval": true,
+      "generic_ax_loop_present": true,
+      "arbitrary_task_business_completion_claimed": false,
+      "generic_model_report_separate_from_independent_goal": true,
+      "foreground_service_task_survives_ui_detach_by_code": true,
+      "force_kill_restart_continuation_tested": false,
+      "phone_observed_in_this_audit": false,
+      "desktop_phone_e2e_verified": false,
+      "current_uid_mismatch_proven": false,
+      "portability_fix_proposed_only": true,
+      "new_source_changes": 0,
+      "new_qualifications": 0,
+      "phone_commands": 0,
+      "model_requests": 0,
+      "signatures": 0,
+      "deletions": 0
+    }
+  },
+  "host_cleanup584": {
+    "schema": "hepta.public584.exact-host-cleanup-summary.v1",
+    "passed": true,
+    "original_result": {
+      "bytes": 3377,
+      "sha256": "2e996fc2e737819ab5eee6f14e9c8acba1704fc63cc1974bbe652159bfa79e8b"
+    },
+    "groups": 9,
+    "files_deleted": 7316,
+    "directories_deleted": 39,
+    "file_allocated_bytes": 330035200,
+    "directory_allocated_bytes": 651264,
+    "filesystem_available_delta_bytes": 329809920,
+    "filesystem_delta_may_include_concurrent_writes": true,
+    "physical_extent_exclusivity_measured": false,
+    "protected_current_pins": 2389,
+    "retained_original_files": 12,
+    "retained_originals_and_current_pins_unchanged": true,
+    "all_uid_scans": [
+      {
+        "processes_scanned": 875,
+        "matches": 0,
+        "unknown": 0
+      },
+      {
+        "processes_scanned": 875,
+        "matches": 0,
+        "unknown": 0
+      }
+    ],
+    "phone_operations": 0,
+    "model_deletions": 0,
+    "source_deletions": 0,
+    "overlapping_peer_cleanup_added": false
+  }
+}

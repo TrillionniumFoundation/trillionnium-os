@@ -90,13 +90,13 @@
     "opencv-dex-derived-host-only.jar"
   ],
   "expected_application_dex": {
-    "bytes": 7844412,
-    "sha256": "bc3d833ed11fc54ae843c81d7e5cf7bf32af10635cb99f5df5d515912b4cfe7c"
+    "bytes": 7853208,
+    "sha256": "c9716e7e545778de747fa3d24f52544fedf5ec8733069e8fa8fca319956ff5b3"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "b0ae63528a76489a3ae1272eca93d234f3cf63e2d55e970fd25c744d81f69673"
+      "sha256": "d120f9d814401e11a3a233b965584a5d68d5fa419f21eb423724fc5472586114"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -1305,7 +1305,7 @@
     "retained_native_members": 58,
     "source_version_code": 538
   },
-  "schema": "hepta.public584.external-inputs.v1",
+  "schema": "hepta.public585.external-inputs.v1",
   "tools": {
     "aapt2": {
       "bytes": 6076216,
@@ -1328,5 +1328,5 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 584
+  "version_code": 585
 }

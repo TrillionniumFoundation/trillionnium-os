@@ -137,6 +137,88 @@ final class ExplicitReadOnlyObservation {
                 if(values!=null)for(AccessibilityWindowInfo w:values)if(w!=null)w.recycle();}
         }
     }
+
+    private static final int MAX_PASSIVE_READS=3;
+    /** A mismatch signal has no task, input or retry authority. */
+    private static final class WindowMismatch extends Exception {
+        final int beforeId,currentId,task,display;final boolean sameTaskAndDisplay;
+        WindowMismatch(Window before,Window current){
+            super("EXPLICIT_OBSERVATION_WINDOW_CHANGED");beforeId=before.id;currentId=current.id;
+            task=before.task;display=before.display;
+            sameTaskAndDisplay=before.task==current.task&&before.display==current.display;
+        }
+    }
+    private static final class SameOwnedWindowReplacement extends Exception {
+        private SameOwnedWindowReplacement(){super("EXPLICIT_OBSERVATION_WINDOW_CHANGED");}
+    }
+    private static void unchangedWindow(Window before,Window current)throws Exception{
+        if(before.id!=current.id||before.task!=current.task||before.display!=current.display)
+            throw new WindowMismatch(before,current);
+    }
+    /** These objects only allow discarding a read. Production obtains both through
+     * the original live broker RPC; no serialized record is an action permit. */
+    static Exception checkedReplacement(WindowOwnership first,WindowOwnership next,int oldWindow,int newWindow,
+            int task,int display,long sampleStarted,long now,long deadline)throws Exception{
+        need(first!=null&&next!=null&&oldWindow>=0&&newWindow>=0&&oldWindow!=newWindow
+                &&display>1&&task>0&&first.windowId==oldWindow&&next.windowId==newWindow
+                &&first.displayId==display&&next.displayId==display&&first.taskId==task&&next.taskId==task
+                &&first.parentTaskId>0&&first.parentTaskId==next.parentTaskId
+                &&first.memberRole==null&&next.memberRole==null&&first.sameDomain(next)
+                &&first.generation.equals(next.generation)&&first.targetSha256.equals(next.targetSha256)
+                &&first.taskTokenId.equals(next.taskTokenId)&&first.userId==next.userId
+                &&first.userSerial==next.userSerial&&first.fullUid==next.fullUid,
+                "EXPLICIT_OBSERVATION_TASK_GENERATION_CHANGED");
+        need(sampleStarted>=0&&now>=sampleStarted&&now-sampleStarted<=1500&&now<deadline
+                &&next.observedElapsedMs>=sampleStarted&&next.observedElapsedMs<=now
+                &&now<next.expiresElapsedMs&&now<first.expiresElapsedMs,
+                "EXPLICIT_OBSERVATION_REPLACEMENT_PROOF_EXPIRED");
+        return new SameOwnedWindowReplacement();
+    }
+    private static Exception confirmReplacement(HeptaAccessibilityService service,ExplicitReadOnlySession session,
+            WindowOwnership first,WindowMismatch mismatch,long deadline)throws Exception{
+        need(session.contactsPlan()==null&&mismatch.sameTaskAndDisplay&&mismatch.beforeId!=mismatch.currentId,
+                "EXPLICIT_OBSERVATION_WINDOW_CHANGED");
+        session.requireReadActive();need(service==HeptaAccessibilityService.connected(),"EXPLICIT_OBSERVATION_SERVICE_CHANGED");
+        long began=SystemClock.elapsedRealtime();need(began<deadline,"EXPLICIT_OBSERVATION_DEADLINE");
+        try(Window current=selected(service,session,false)){
+            need(current.id==mismatch.currentId&&current.task==mismatch.task&&current.display==mismatch.display,
+                    "EXPLICIT_OBSERVATION_WINDOW_CHANGED");
+            WindowOwnership next=session.window(current.id,current.task,Math.min(deadline,began+1500));
+            try(Window checked=selected(service,session,false)){
+                unchangedWindow(current,checked);session.requireReadActive();
+                need(service==HeptaAccessibilityService.connected(),"EXPLICIT_OBSERVATION_SERVICE_CHANGED");
+                return checkedReplacement(first,next,mismatch.beforeId,current.id,current.task,current.display,
+                        began,SystemClock.elapsedRealtime(),deadline);
+            }
+        }
+    }
+
+    /** HOST carriers exercise this production loop without pretending to run
+     * Android windows, screenshot callbacks or a broker on the HOST. */
+    interface PassiveReadCarrier {
+        void requireLive()throws Exception;
+        long now();
+        JSONObject read(boolean initial,long started,long deadline)throws Exception;
+        void pause(long milliseconds)throws Exception;
+    }
+    static JSONObject passiveReads(PassiveReadCarrier carrier,long started,long deadline)throws Exception{
+        need(carrier!=null&&started>=0&&started<=Long.MAX_VALUE-15000&&deadline>started&&deadline<=started+15000,
+                "EXPLICIT_OBSERVATION_DEADLINE");
+        long previous=started;
+        for(int attempt=0;attempt<MAX_PASSIVE_READS;attempt++){
+            carrier.requireLive();long before=carrier.now();
+            need(before>=previous&&before<deadline,"EXPLICIT_OBSERVATION_DEADLINE");
+            try{return carrier.read(attempt==0,started,deadline);}
+            catch(SameOwnedWindowReplacement changed){
+                carrier.requireLive();long after=carrier.now();
+                need(after>=before,"EXPLICIT_OBSERVATION_CLOCK_CHANGED");
+                if(attempt+1==MAX_PASSIVE_READS||after>=deadline)throw changed;
+                previous=after;carrier.pause(Math.min(INITIAL_POLL_MS,deadline-after));
+            }
+        }
+        throw new IllegalStateException("EXPLICIT_OBSERVATION_WINDOW_CHANGED");
+    }
+
     static JSONObject capture(HeptaAccessibilityService service,ExplicitReadOnlySession session,File directory)throws Exception{
         long started=SystemClock.elapsedRealtime(),deadline=Math.min(session.expiresElapsed(),started+15000);
         requireIdle(new IdleCarrier(){
@@ -147,9 +229,24 @@ final class ExplicitReadOnlyObservation {
             public boolean mainThreadIdle(){return service.modelSettingsIdle();}
             public long now(){return SystemClock.elapsedRealtime();}
         },deadline);
-        try(Window before=initialSelected(service,session,deadline)){
-            WindowOwnership first=session.window(before.id,before.task,Math.min(deadline,SystemClock.elapsedRealtime()+7000));
+        return passiveReads(new PassiveReadCarrier(){
+            public void requireLive()throws Exception{
+                session.requireReadActive();need(service!=null&&service==HeptaAccessibilityService.connected(),"EXPLICIT_OBSERVATION_SERVICE_CHANGED");
+            }
+            public long now(){return SystemClock.elapsedRealtime();}
+            public JSONObject read(boolean initial,long originalStarted,long originalDeadline)throws Exception{
+                return captureOnce(service,session,directory,originalStarted,originalDeadline,initial);
+            }
+            public void pause(long milliseconds){SystemClock.sleep(milliseconds);}
+        },started,deadline);
+    }
+    private static JSONObject captureOnce(HeptaAccessibilityService service,ExplicitReadOnlySession session,
+            File directory,long started,long deadline,boolean initial)throws Exception{
+        WindowOwnership first=null;
+        try(Window before=initial?initialSelected(service,session,deadline):selected(service,session,false)){
+            first=session.window(before.id,before.task,Math.min(deadline,SystemClock.elapsedRealtime()+7000));
             CountDownLatch done=new CountDownLatch(1);AtomicReference<Bitmap> image=new AtomicReference<Bitmap>();AtomicReference<String> error=new AtomicReference<String>();
+            AtomicReference<Exception> screenshotFailure=new AtomicReference<Exception>();
             final Object transfer=new Object();final boolean[] accepted={false};final long[] captured={-1};
             final long screenshotDeadline=Math.min(deadline,SystemClock.elapsedRealtime()+5000);
             AccessibilityScreenshotCapture.request(service,before.display,screenshotDeadline,
@@ -157,8 +254,7 @@ final class ExplicitReadOnlyObservation {
                         session.requireReadActive();need(service==HeptaAccessibilityService.connected(),"EXPLICIT_OBSERVATION_SERVICE_CHANGED");
                         need(service.modelSettingsIdle(),"EXPLICIT_OBSERVATION_SERVICE_BUSY");
                         try(Window current=selected(service,session,false)){
-                            need(before.id==current.id&&before.task==current.task&&before.display==current.display,
-                                    "EXPLICIT_OBSERVATION_WINDOW_CHANGED");
+                            unchangedWindow(before,current);
                         }
                         return true;
                     },now->{synchronized(transfer){return !accepted[0];}},new AccessibilityService.TakeScreenshotCallback(){
@@ -175,6 +271,7 @@ final class ExplicitReadOnlyObservation {
                     finally{if(copy!=null)copy.recycle();if(hardware!=null)hardware.recycle();buffer.close();done.countDown();}
                 }
             },failure->{
+                screenshotFailure.set(failure);
                 synchronized(transfer){accepted[0]=true;Bitmap abandoned=image.getAndSet(null);if(abandoned!=null)abandoned.recycle();}
                 error.set(HeptaAccessibilityService.message(failure));done.countDown();
             });
@@ -186,7 +283,11 @@ final class ExplicitReadOnlyObservation {
             }
             Bitmap bitmap;
             synchronized(transfer){accepted[0]=true;bitmap=image.getAndSet(null);}
-            if(!returned||bitmap==null){if(bitmap!=null)bitmap.recycle();throw new IllegalStateException(error.get()==null?"EXPLICIT_SCREENSHOT_NOT_RETURNED":error.get());}
+            if(!returned||bitmap==null){
+                if(bitmap!=null)bitmap.recycle();Exception rejected=screenshotFailure.get();
+                if(returned&&rejected instanceof WindowMismatch)throw rejected;
+                throw new IllegalStateException(error.get()==null?"EXPLICIT_SCREENSHOT_NOT_RETURNED":error.get());
+            }
             try{
                 session.requireReadActive();JSONArray nodes=new JSONArray();boolean complete=true;String partial=null;
                 ArrayDeque<AccessibilityNodeInfo> queue=new ArrayDeque<AccessibilityNodeInfo>();queue.add(AccessibilityNodeInfo.obtain(before.root));
@@ -210,7 +311,7 @@ final class ExplicitReadOnlyObservation {
                     }
                 }finally{while(!queue.isEmpty())queue.remove().recycle();}
                 try(Window after=selected(service,session,false)){
-                    need(before.id==after.id&&before.task==after.task&&before.display==after.display,"EXPLICIT_OBSERVATION_WINDOW_CHANGED");
+                    unchangedWindow(before,after);
                     WindowOwnership last=session.window(after.id,after.task,Math.min(session.expiresElapsed(),SystemClock.elapsedRealtime()+4000));
                     need(first.taskTokenId.equals(last.taskTokenId)&&first.parentTaskId==last.parentTaskId&&first.sameDomain(last)&&captured[0]>=started,
                             "EXPLICIT_OBSERVATION_TASK_GENERATION_CHANGED");
@@ -233,6 +334,10 @@ final class ExplicitReadOnlyObservation {
                     MobiMindPrivateFiles.writeNew(new File(directory,"initial-view.json"),result.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));return result;
                 }
             }finally{bitmap.recycle();}
+        }catch(WindowMismatch mismatch){
+            // This runs on the owning worker, after bitmap/window closure. The
+            // main-thread screenshot guard never performs a blocking broker RPC.
+            throw confirmReplacement(service,session,first,mismatch,deadline);
         }
     }
 }

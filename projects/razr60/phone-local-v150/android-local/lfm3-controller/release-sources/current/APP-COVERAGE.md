@@ -1,10 +1,10 @@
-# App 覆盖矩阵：584 已安装，业务按原版本记录
+# App 覆盖矩阵：585 已安装，业务按原版本记录
 
-本表覆盖 53 个业务 App 和 8 个辅助包。584 已正常安装，后台控制器已绑定实际安装身份并发布。Qwen3.5-4B Q4_0 / NPU / 8192 / 4 的配置与完整权重，以及偏好、无障碍、历史和归档保全通过；安装时主屏、外屏及业务输入均为 0。**本次归档尚未收录 584 完整业务或匹配比较成绩；582 的 3 个完整业务案例继续保留原执行版本。** 目录候选、可启动页面和完整业务分别记账，最新阶段见 [STATUS.json](STATUS.json)。
+本表覆盖 53 个业务 App 和 8 个辅助包。585 已完成完整构建、标准签名及从实际 584 的正常升级，原模型与运行时保全。585 的业务结果按本版原件另行验收；下述 582 的 **4 个完整 PASS / 2 个 App** 保留原执行版本，不迁移为 585 成绩。 目录候选、无模型首页、模型字段读取与完整业务分别记账，见 [STATUS.json](STATUS.json)。
 
-## 584 新增范围
+## 585 新增范围
 
-584 已正常安装，实际后台控制器已发布；[PHONE-INSTALLATION584.json](PHONE-INSTALLATION584.json) 保存安装摘要。新增诊断比较不计作 App 业务覆盖，匹配比较成绩仍待原件验收。以下 582 的 3 个案例 / 2 个 App、商品错误页、航班前置拒绝和 DeviceShield 首帧失败全部保留原版本；不因公开源码升级而迁移成绩。
+本轮只增加有限首页被动重采与准确商品错误展示，实际 584 的 benchmark、9 marker、全部业务和原生成员完整保留。HOST 通过不计 App 业务覆盖；585 新业务尚未纳入本次文档。584 安装与 HOST 原记录另保留；582 的 4 案例 / 2 App 不迁移成绩。
 
 ## 范围与计数
 
@@ -23,8 +23,8 @@
 | 579 模型 SingleAX | 0 份已收通过回执，待实际任务 |
 | 579 Explicit 首帧 | 0 份已收通过回执，待实际任务 |
 | 579 其他范围 | 除下面明确已有 579 原件的场景，其余仍未验；不把未测判为永久不支持 |
-| 582 完整业务 | 3 个通过案例、2 个 App：NotallyX 明确命名与无 App 名笔记各一项，计算器一次；不是全部 App 通过 |
-| 582 其他实际状态 | 商品业务 goal=false / 网络错误页 / 自身释放通过；携程 4 次 create 前置拒绝、业务未开始；DeviceShield 首帧因窗口变化失败且释放已核；Mini5、SingleAX、其余 Explicit/HOME 新矩阵仍待验 |
+| 582 完整业务 | 4 个通过案例、2 个 App：NotallyX 的 Qwen 命名、Qwen 无名、Mini5 命名三项笔记与 Qwen 计算器一次；不是全部 App 通过 |
+| 582 其他实际状态 | 商品业务 goal=false / 网络错误页 / 自身释放通过；携程 4 次 create 前置拒绝、业务未开始；DeviceShield 首帧因窗口变化失败且释放已核；Mini5 同句自动路由拒绝且零推理；SingleAX 与其余 Explicit/HOME 新矩阵仍待验 |
 | 辅助 8 包 | 不计业务通过 |
 
 不同口径有重叠，不相加成通过总数。业务以原 capture、App 结果和独立回读判断；后续 release 的 cleanup-only 投影不覆盖先前业务。
@@ -33,14 +33,15 @@
 
 | App / 范围 | 本版实际结果 | 计数与边界 |
 | --- | --- | --- |
-| NotallyX · `com.philkes.notallyx` | 明确命名笔记与无 App 名笔记分别完整 PASS | 2 案例、1 App；保存→列表→重开核对。标题内旧版本数字不改变真实 582 APK 身份 |
+| NotallyX · `com.philkes.notallyx` | Qwen 明确命名、Qwen 无 App 名、Mini5 命名笔记分别完整 PASS | 3 案例、1 App；保存→列表→重开核对。标题内旧版本数字不改变真实 582 APK 身份 |
 | 计算器 · `com.motorola.cn.calculator` | Qwen 自动选 App，731 × 29，独立读到 21,199，完整 PASS | 1 案例、1 App；路由与业务 2 次请求、8 子动作；内层清理和自身释放通过 |
 | 小米商城 · `com.xiaomi.shop` | goal=false；末页显示“数据错误，请检查网络是否正常”，自身释放通过 | 不计完整详情通过；页面提示不证明底层网络原因 |
 | 携程 · `ctrip.android.view` | 4 次创建在前置检查拒绝 | 本版业务没有开始，不计已执行业务 PASS/FAIL |
 | DeviceShield · `com.motorola.deviceshield` | 本版只读首帧失败：EXPLICIT_OBSERVATION_WINDOW_CHANGED | 内层与自身外层释放已核，不计 HOME PASS；与 558 历史失败分别保留 |
-| Mini5、其余只读首页与其他列举 App | 待本版实际验收 | 历史结果、库存候选与 HOST 资格均不补作当前成绩 |
+| Mini5 同句计算器自动路由 | 在推理前拒绝，0 请求 | 不记模型计算 PASS/FAIL；HOST reader 接线修复不算新增业务 |
+| 其余只读首页与其他列举 App | 待实际验收 | 历史结果、库存候选与 HOST 资格均不补作当前成绩 |
 
-上述 3 个通过案例覆盖 2 个 App。性能样本只包含本方命名笔记与计算器两项任务的 3 次 Qwen 请求；没有把独立无名笔记加入这份性能样本。证据和测量范围见 [PHONE-RESULTS.md](PHONE-RESULTS.md) 与 [MOBILE-MODEL-RESEARCH.md](MOBILE-MODEL-RESEARCH.md)。当前手机模型文件退役仍待办；已完成的 4,883 文件 HOST 清理不计 App 或手机模型业务通过。
+上述 4 个通过案例覆盖 2 个 App。性能样本只包含本方命名笔记与计算器两项任务的 3 次 Qwen 请求；没有把独立无名笔记或 Mini5 笔记加入这份三请求样本；Mini5 单独测量且不是同 prompt 排名。证据和测量范围见 [PHONE-RESULTS.md](PHONE-RESULTS.md) 与 [MOBILE-MODEL-RESEARCH.md](MOBILE-MODEL-RESEARCH.md)。当前手机模型文件退役仍待办；已完成的 4,883 文件 HOST 清理不计 App 或手机模型业务通过。
 
 ## 47 个普通 App
 
