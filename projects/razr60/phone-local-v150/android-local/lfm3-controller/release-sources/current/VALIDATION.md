@@ -14,11 +14,28 @@ The complete JAR is 6,999,694 bytes, SHA-256 `2133a85a970c0daee5385bd15f7f2dc253
 
 The current groups total **474 Java cases / 2,300 checks and 225 Python cases**. They perform no phone action or new model generation. Mini Java/Python checks remain distinct layers.
 
+## Expanded original HOST regression on 554
+
+The saved 37-group execution review is complete as an audit, while **complete_matrix_passed=false**. Its deduplicated totals include the three original affected groups: 3,045 Java cases / 62,832 reported Java checks, plus 868 Python or paired HOST cases. A further 29 Java producer-export checks have no Java case count and are listed separately. Java and Python often verify opposite sides of one scenario, so their counts are not added into a unique-case total.
+
+| Original matrix state | Groups / boundary |
+| --- | --- |
+| Fully executed on 554 | 28 groups |
+| Covered without duplicate execution | Old Product209 is included in the current Product336 |
+| Partially completed | Calendar: 512 Java / 4,019 checks and 383 Python cases completed; remaining wrappers listed below |
+| Fixed historical input absent | action, carousel67, linear_note_read, math |
+| Old wrapper incompatible; no current execution | LFM Note11 and SingleAX88 |
+| Not launched in this batch | Mini grounding182 / loader7 / caller11 |
+
+Calendar query74 failed compilation because its old harness calls a removed queryClick API. Panel78 stopped at an old exact changed-AST list. Occlusion26 passed 25 cases before an old collector stub lacked collect_mini15_note_originals; consumer73 passed two metadata cases before another old AST-list check. Those 27 partial Python cases are excluded from the completed 868. Assertions and missing historical inputs were not replaced to manufacture a pass.
+
+All counted Java cases used the same complete 554 JAR without a production-class overlay. The review summary is 77,413 bytes, SHA-256 `0400d74be76822bf61e681ef7319471722e4ad77883b272667c7fadb9f64692c`. It preserves 51 actual leaf-result references and the remaining gaps. Successor preflights and phone tasks are outside these counts.
+
 ## Explicitly inherited evidence
 
 | Inherited qualification | Exact current-byte link and limit |
 | --- | --- |
-| Xiaomi 552 compatibility | All 26 producer class members are byte-identical to qualified 552. Its original 44 cases / 55 checks were executed on 552, not rerun on 554 |
+| Xiaomi 552 compatibility | All 26 producer class members are byte-identical to qualified 552. The original 44 cases / 55 checks were subsequently rerun on the full 554 JAR and are included in the expanded current regression |
 | Calculator 552 compatibility | All 21 production closure members are byte-identical to qualified 552. The earlier helper compile and original successful 549 payload replay are ABI/data compatibility, not 21 cases or a new phone calculation |
 | Mini producer lineage | All 51 producer class members match 552. This lineage is separate from the current Mini15 ordinary-Note tests |
 | 551 background source | 14 families / 114 classes match 551. The linked 550 execution was 200 cases / 972 checks; all 87 production classes recorded by that execution have equal bytes through 551 to 554. Fourteen is a family count, not a case count |
@@ -47,10 +64,15 @@ The public recipe produces a separate unsigned diagnostic APK with a public iden
 | 551 installation | Historical normal-installation evidence is retained as the actual predecessor |
 | 554 normal installation | Passed: exact installed package, model-readiness, saved-runtime and data preservation, and final global idle; zero main/cover inputs and zero business actions in this installation |
 | 554 saved configuration | Installation preserved Mini15 NPU / 8192 / 4. A later ordinary-UI save and the next task's original pre-create configuration readback establish Qwen NPU / 8192 / 4; neither is a business result |
-| 554 Flight / Qwen | Closed failure: the date-click confirmation expired; goal and typed workflow are false, cleanup is known, and the outer display/task/helper absence is verified. The complete owner parser does not accept the natural departure/arrival-time wording; repair is in preparation |
-| 554 Product, Note, four-model comparison | Other workflows and the controlled comparison remain under acceptance |
+| 554 Flight / Qwen | Closed failure: the date-click confirmation expired; goal and typed workflow are false, cleanup is known, and the outer display/task/helper absence is verified. The complete owner parser does not accept the natural departure/arrival-time wording; repair is in preparation. The original complete AX confirms one-way selected |
+| 554 Notally / Qwen | Verified success: one local model decision, five accepted tool children, save/leave/reopen and exact readback, known cleanup, zero physical inputs and no external model |
+| 554 Notally / Mini15 | Six native requests completed and five actions were accepted. The note fields were entered, then editor search was selected; reopening was not verified. Goal/workflow remain false and cleanup is known |
+| 554 Product / Qwen | Closed failure: three model rounds, one accepted click and one accepted wait, then confirmation expired. Goal/workflow remain false; task and outer display were cleaned up |
+| Four-model comparison | Controlled same-task comparison remains under acceptance |
 | 47 SingleAX targets, full picker, remaining targets | Pending; one-field success is not complete business operation |
 | USB-unplugged use and reboot continuation | Not separately tested |
+
+The successful 554 Qwen Note reached its independent final goal AX in 25.239 s, with an App request of 14.827 s and generation TTFT568.833 ms. The separate Mini15 failure reached its final AX in 134.379 s. These are independent cohorts with different execution paths; detailed metrics and limits are in [MODELS.zh.md](MODELS.zh.md). The Qwen business-time proof is 28,584 bytes / SHA-256 `d5c74afccd8ff44fa5616d66dc34d02a1a545afc1cba291e5df1e57711c560fb`; its later cleanup-only release state does not override that earlier completed business proof.
 
 Earlier 547 Qwen, Gemma, and LFM3 Note tasks each succeeded once with fixed configurations. Measurements remain in [MODELS.zh.md](MODELS.zh.md). Qwen is the recommended primary candidate based on broader observed tool coverage; a later saved-configuration readback also confirms it was selected after installation. No fastest-model claim is made. Historical outcomes do not complete a four-model 554 comparison.
 

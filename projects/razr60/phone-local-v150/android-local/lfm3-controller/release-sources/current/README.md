@@ -2,11 +2,17 @@
 
 This directory contains all **530 production Java sources** for version 554, the public native/source audit projection, fixed build locks, and the separately scoped acceptance helper.
 
-The canonical complete-source build and three affected HOST result groups have passed: **474 Java cases / 2,300 checks and 225 Python cases**. Version 554 combines the actual 551 background source with the flight, product, and Mini15 Note repairs qualified in 552, and retains the explicit target package/user/version/APK check. The normal 551-to-554 phone upgrade has passed the installed-package, model-readiness, saved-runtime, data-preservation, and final-idle checks. **The first recorded 554 Flight task ended with an expired action confirmation, an unverified goal, and completed cleanup. Other workflows, the model comparison, and the app cohort remain under acceptance.** The existing certificate signed the canonical owner APK; the independent public rebuild has also passed.
+The canonical complete-source build, original-certificate signing, normal phone upgrade, and independent public rebuild have passed. The installed version remains **554**. Its original affected groups passed 474 Java cases / 2,300 checks and 225 Python cases. The expanded original HOST regression now records **3,045 Java cases / 62,832 reported checks and 868 Python or paired HOST cases**, after deduplication. The original 37-group matrix remains incomplete; its wrapper/input gaps are recorded in [VALIDATION.md](VALIDATION.md).
 
-## Current phone blocker
+A recorded **554 Qwen Note workflow succeeded**: one phone-local model decision, five accepted tool children, save/leave/reopen and exact title/body readback, with zero physical-display inputs. The closed 554 Flight and Product tasks failed at expired confirmation. A separate Mini15 Note task completed six native requests and five actions but failed to verify reopening. These independent records do not form a controlled four-model comparison.
 
-The natural request to view real flights, departure/arrival times, and fares is outside the current complete flight-owner parser. That prevents the specialized query path from accepting the request and leaves the date click to ordinary confirmation. A bounded parser repair is being prepared; changing the test wording is not treated as repairing the original request. The observed page also contains two dates, but its trip-mode state must be checked from the original target AX before diagnosing a separate layout problem.
+## Current phone blockers
+
+The Flight parser does not accept the original natural wording that requests departure/arrival times. The original complete AX confirms one-way selected; the two visible dates do not establish a separate round-trip problem. The repair preserves the original request and confirmation boundary.
+
+The Product workflow needs to finish the requested detail-page step after its search component. An isolated successor draft adds one locally selected result-card click and bounded detail reads. Its complete 532-source Java preflight and 312 original Product cases / 1,727 checks passed. Paired readers, final release qualification, signing, installation and phone acceptance are still being completed.
+
+The Mini15 ordinary loop wrote the new note but then selected editor search instead of returning and reopening. Its candidate typed Note path is under qualification. Existing failures remain separate from successor HOST results.
 
 ## Included changes and their limits
 
@@ -15,9 +21,9 @@ The natural request to view real flights, departure/arrival times, and fares is 
 - Mini15 Note: ordinary-action origin and phone-local history can prove a new note's save, leave, reopen, and exact readback. The added proof does not turn a model's “done” into success, invent missing native evidence, or replace the strict typed-note path.
 - Background: the 551 selected-unassigned Recents implementation is retained in its explicit read-only, non-GeneralApp branch. Its 14 class families / 114 classes are byte-identical to 551; the historical 550 qualification was 200 cases / 972 checks. This does not widen ordinary GeneralApp launch admission or establish a new phone result.
 
-Calculator's 21-class closure, Xiaomi's 26-class closure, and the Mini producer's 51-class closure match their qualified 552 bytes. Their earlier results are inherited, not counted in the three current groups.
+Calculator's 21-class closure, Xiaomi's 26-class closure, and the Mini producer's 51-class closure match their qualified 552 bytes. Their earlier results remain historical. The expanded current regression separately reran the original Xiaomi 44 cases / 55 checks on the complete 554 JAR.
 
-Qwen is the recommended primary candidate because its existing tool-path coverage is broader, not because it is claimed to be the fastest model. The installation preserved Mini15 with requested NPU / 8192 context / 4 threads. A later ordinary-UI configuration session saved Qwen, and the next task's original saved-configuration readback verifies Qwen NPU / 8192 / 4. These are two separate observations; neither proves a new inference result or independently verified hardware offload. Historical 549 Gemma and LFM3 Note runs each passed with one model round and five action attempts; the closed Mini15 run failed with one model round and zero action attempts. These were not a controlled 554 A/B comparison.
+Qwen is the recommended primary candidate because its existing tool-path coverage is broader, not because it is claimed to be the fastest model. The installation preserved Mini15 with requested NPU / 8192 context / 4 threads. A later ordinary-UI configuration session saved Qwen, and the next task's original saved-configuration readback verifies Qwen NPU / 8192 / 4. These are separate configuration observations. The later successful Qwen Note has its own model/tool evidence; independent hardware counters were not measured. Historical 549 Gemma and LFM3 Note runs each passed with one model round and five action attempts; the closed Mini15 run failed with one model round and zero action attempts. The new 554 Qwen Note and Mini15 Note outcomes are listed separately in the validation record; a controlled 554 A/B comparison remains incomplete.
 
 ## Rebuild from explicit offline inputs
 

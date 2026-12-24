@@ -2,7 +2,9 @@
 
 ## 状态与使用范围
 
-本文件随 554 公开源码交付，模型定义、71 个 native 和 92 个 runtime 成员保持实际 551 父本字节；未借本次 Java 修复新增或替换模型运行时。四个核心模型为 Qwen 3.5 4B、Gemma 4 E2B LiteRT GPU、MiniCPM5 15B-A2.5B compact Q3_K、LFM3 1.7B。**Qwen 是推荐的主要候选，依据是已有实际工具链覆盖更广，不宣称它最快或所有任务最优。554 的完整构建、原证书签名、三组 HOST 资格及正常升级均已实际通过。安装完成时保留 Mini15 NPU / 8192 / 4；后续普通 UI 已保存 Qwen，下一次任务创建前的原配置读回为 Qwen NPU / 8192 / 4。首个 554 携程查询已闭合失败：日期点击进入确认后到期，目标与工具流程均未通过，任务及外层窗口已完成清理。该自然指令的机票目标解析缺口正在修复；其它业务及受控四模型比较仍待验收。**
+本文件随 554 公开源码交付，71 个 native 和 92 个 runtime 成员保持实际父本字节。当前主模型为 **Qwen 3.5 4B Q4_0，NPU / 8192 context / 4 threads**：依据包括较广的既有工具覆盖和本版一次成功的 Note 闭环。554 已完成完整构建、原证书签名和正常升级。安装时保留 Mini15；后续普通 UI 保存并读回了 Qwen。配置记录、模型推理记录和业务完成证明分别保存。
+
+本版已闭合的业务事实包括 Qwen Note 成功、Mini15 Note 未完成保存重开核验，以及 Flight / Product 确认到期失败。候选 555 正在补商品详情和工具来源配对，尚未据此更新手机成功项。受控四模型比较及其余 App 验收仍在进行。
 
 以下 543/547 测量保留原版本和原口径。新增已闭合 549 结果见下表，来自对已保存终态的 HOST 提取；不是本方控制条件一致的四模型 A/B，也没有重新调用模型。Gemma/LFM3/Mini15 的设备运行来源与业务结果分开，缺少计时字段不补推速度。四模型权重在最终保留方案执行前保持不动，本文件不授权下载、切换、导入或清理。
 
@@ -13,7 +15,22 @@
 | LFM3 NPU | 1 / 5 | goal/workflow/runtime/target 均通过 | cleanup_known=true；physical_input=0；external_model=false |
 | Mini15 NPU | 1 / 0 | goal/workflow=false；runtime/target=true；本地笔记写入未接受/未核验 | cleanup_known=true；physical_input=0；external_model=false |
 
-后三项来源为已封存 549 结果摘要（7,495 B，SHA-256 `e23dbfab386b741bbdbe1055b8ac2073168fd8c39bc400184b64991791e8d951`）；公开文本省略任务、会话、设备和笔记内容。Mini15 此次失败与早期 547 origin 阻断不同，不能把已闭合失败仍写成 pending。552 的普通 Note 来源/历史链修复已保留在 554，当前 HOST 配对通过，但尚无 554 实机成功证明。
+后三项来源为已封存 549 结果摘要（7,495 B，SHA-256 `e23dbfab386b741bbdbe1055b8ac2073168fd8c39bc400184b64991791e8d951`）；公开文本省略任务、会话、设备和笔记内容。Mini15 此次失败与早期 547 origin 阻断不同，不能把已闭合失败仍写成 pending。552 的普通 Note 来源/历史链修复已保留在 554，当前 HOST 配对通过；下列 554 Mini15 实机已通过来源门并执行动作，但保存重开目标仍失败。
+
+## 554 已闭合的两次本机 Note
+
+本节读取两次已关闭会话的原件，固定了164个已有捕获文件，没有为汇总重跑任务。[E8]
+
+| 模型 / 路径 | 实际业务 | 创建任务到独立最终 AX | 本地请求与生成 |
+|---|---|---:|---|
+| Qwen 3.5 4B，NPU8192/4，typed Note | 1次模型决策、5个已接受子动作；保存、离开、重开、逐字读回成功 | 25.239 s | App请求14.827 s；generation TTFT568.833 ms；SDK decode16.597870 t/s |
+| Mini15，NPU8192/4，普通逐步循环 | 6次native请求均完成、5个动作；输入标题正文后误入编辑页搜索，未核验离开和重开 | 134.379 s，失败后的 final AX | 准备12.352 s；六次App请求21.243 /18.655 /18.311 /16.778 /16.621 /22.990 s |
+
+Qwen 为新 worker 的 request1，原 native hash / vocab / create / generate 分别为3.658736 /0.569972 /7.114737 /3.438318 s；206 prompt tokens、49 generated tokens，SDK prefill424.000049 t/s。未测 warm 请求，也未证明文件缓存冷态。HTP0 与禁止自动 CPU fallback 有原回执；`hardware_execution_independently_verified=false` 保留。系统 MemAvailable 前后9,447,116,800 /5,713,121,280 B，仅为两个全系统采样点。
+
+Mini15 第4次动作点击了编辑页搜索、第5次点击搜索输入框，第6次模型输出 done/partial。其失败发生在操作规划和结果核验，六次 native 都已完成并退出0。252个原内存采样中 child PSS 最大114,933,760 B，系统可用内存最小2,500,685,824 B；这些不是整个 MoE 或 DSP 分配的峰值。
+
+两次任务及外层释放均核验完成，physical inputs=0、external model=false，未修改其它任务。它们的标题长度、prompt 和执行路径不同，不作为统一受控 A/B；25.239 s 是目标 AX 读回端点，不是外层释放总时间。
 
 ## 1. 本机硬件、内存与计算后端
 
@@ -64,9 +81,9 @@
 
 | 候选 / 普通配置 | 固定资产与后端 | 已有证据 | 本轮状态 |
 |---|---|---|---|
-| Qwen 3.5 4B；NPU / 8192 / 4 | Q4_0 GGUF 2,583,221,408 B（2.406 GiB）；GenieX .13 / EngineInferenceAdapter | 547 Notally：1模型请求、5接受动作、保存离开重开逐字读回PASS；三项业务不据此全过 | 547 Note历史基准；554业务待测 |
+| Qwen 3.5 4B；NPU / 8192 / 4 | Q4_0 GGUF 2,583,221,408 B（2.406 GiB）；GenieX .13 / EngineInferenceAdapter | 547 Notally：1模型请求、5接受动作、保存离开重开逐字读回PASS；三项业务不据此全过 | 554 Note一次成功；Flight和Product已闭合失败，继续修复 |
 | Gemma 4 E2B；GPU / 4096 / 4 | gemma4-e2b-litert021-gpu-text；2,481,831,936 B（2.311 GiB）；LiteRT-LM .21 | 547同任务Notally：1轮5接受动作、保存重开逐字读回PASS | KEEP；独立冷准备与生成分开计时，2K配置未混记 |
-| MiniCPM5 15B-A2.5B；NPU / 8192 / 4 | minicpm5-moe15b-q3k-compact-r1；29件6,825,993,673 B（6.357 GiB）；libm511 / Mobi .5.11 | 547已实际完成App私有29文件全哈希与目录发布；549闭合任务1轮/0动作、目标失败 | KEEP；549已有闭合失败记录，554新业务与工具闭环待测 |
+| MiniCPM5 15B-A2.5B；NPU / 8192 / 4 | minicpm5-moe15b-q3k-compact-r1；29件6,825,993,673 B（6.357 GiB）；libm511 / Mobi .5.11 | 547已实际完成App私有29文件全哈希与目录发布；549闭合任务1轮/0动作、目标失败 | 554普通循环6轮/5动作，未核验保存重开；候选typed链待验收 |
 | LFM3 1.7B；NPU / 8192 / 4 | lfm3-1.7b-qad-q4_0；1,049,615,680 B（0.978 GiB）；GenieX .13 | 547同任务Notally：1轮5接受动作、保存重开逐字读回PASS；typed Flight提案入口未启用 | KEEP；Note单次较快不能替代三业务同规格结论 |
 
 四者使用各自已经固定的合法 profile 配置，不为了速度临时改时限、线程、上下文或 fallback。不同 tokenizer 的 tokens/s 不宜单独跨模型排名。第一判断是同一用户目标是否真正完成、是否正确保存/重开、是否有未知效果或清理问题；再比较冷启动到任务终态的时间、首 token、模型调用次数、accepted actions，以及有原件支持的内存。
@@ -171,3 +188,5 @@ E5的实际547消费者回放包含182 grounding、7 shared-loader、11 caller�
 ## 后续结果填写
 
 后续仅将实际554的固定配置、原始 terminal/native/model receipt、目标核验、动作、冷/热状态和清理结果补入本文件。推荐或实际选用 Qwen 不等于速度冠军；缺失字段保持未知，未执行业务保持pending。最终验收与保留方案生效前，不执行候选权重清理。
+
+[E8] 554已有Note事实摘要：72,675 B，SHA-256 `0223983ebc3b329deeeed6523fadffe2712c4b969a935ddfd0da71be4b0cee9f`；原捕获索引75,903 B，SHA-256 `b11ba24832bb85f531d7dab1544f3bfc3e3cb5ebe4f3d5fcace8cb6754e9869e`。Qwen业务时点controller proof为28,584 B / `d5c74afccd8ff44fa5616d66dc34d02a1a545afc1cba291e5df1e57711c560fb`。公开摘要不分发设备、任务、笔记内容或会话标识。

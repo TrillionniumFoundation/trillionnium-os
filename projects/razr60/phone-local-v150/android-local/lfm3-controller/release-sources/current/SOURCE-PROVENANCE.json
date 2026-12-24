@@ -1,5 +1,5 @@
 {
-  "documentation_base_commit": "24aad0cea4922c9b676d43c449bca229eac1cb8e",
+  "documentation_base_commit": "f7821687124f39c4bbaa849f9e4f5d191aa966c9",
   "historical549_closed_models": {
     "bytes": 7495,
     "sha256": "e23dbfab386b741bbdbe1055b8ac2073168fd8c39bc400184b64991791e8d951"
@@ -104,5 +104,43 @@
     "tool_workflow_complete": false,
     "cleanup_known": true,
     "outer_released": true
+  },
+  "current554_full_host_matrix_summary": {
+    "bytes": 77413,
+    "sha256": "0400d74be76822bf61e681ef7319471722e4ad77883b272667c7fadb9f64692c",
+    "complete_matrix_passed": false
+  },
+  "current554_closed_notes_summary": {
+    "bytes": 72675,
+    "sha256": "0223983ebc3b329deeeed6523fadffe2712c4b969a935ddfd0da71be4b0cee9f"
+  },
+  "current554_qwen_note_business_state": {
+    "bytes": 28584,
+    "sha256": "d5c74afccd8ff44fa5616d66dc34d02a1a545afc1cba291e5df1e57711c560fb",
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "model_decisions": 1,
+    "accepted_tool_children": 5
+  },
+  "current554_product_terminal_result": {
+    "bytes": 26892,
+    "sha256": "ef268ac60a017c9733204e7e1309bd5a71a547e324929101814deafa8b270cbb",
+    "goal_verified": false,
+    "cleanup_known": true
+  },
+  "successor_isolated_java_preflight": {
+    "bytes": 84116,
+    "sha256": "43a9205e47fb54606acd07709da28341017b8248e6edaaea0cd3ee9b77139a91",
+    "java_sources": 532,
+    "java_classes": 2400,
+    "apk_created": false,
+    "release_qualification_issued": false
+  },
+  "successor_original_product_regression": {
+    "bytes": 13035,
+    "sha256": "4fd7a09b21964b80de70d82c492fab52e2550d7858bf095aa7805af2f30ddea4",
+    "java_cases": 312,
+    "java_checks": 1727,
+    "phone_operations": 0
   }
 }
