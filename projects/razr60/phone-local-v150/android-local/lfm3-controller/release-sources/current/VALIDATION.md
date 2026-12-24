@@ -44,12 +44,21 @@ The public recipe produces a separate unsigned diagnostic APK with a public iden
 | 549 Calculator / Qwen | The original 11-key calculation `1234 + 3998 = 5,232` succeeded. The 552 HOST data replay is compatibility evidence, not another phone execution |
 | 549 Flight | The accepted query reached an empty result shell. The final proposal clicked the weekday/date/lowest-price header and waited for confirmation, which expired. No confirmation was fabricated; the business remains failed |
 | 549 Product | The typed HOME attempt refused on search hint/state continuity. The repaired proof addresses that domain; a new phone outcome is still required |
-| 551 installation | Actual normal-installation evidence is available. It does not establish 554 installation or business acceptance |
-| 554 Flight, Product, Note, four-model comparison | Pending actual installed-version results |
+| 551 installation | Historical normal-installation evidence is retained as the actual predecessor |
+| 554 normal installation | Passed: exact installed package, model-readiness, saved-runtime and data preservation, and final global idle; zero main/cover inputs and zero business actions in this installation |
+| 554 saved configuration | Installation preserved Mini15 NPU / 8192 / 4. A later ordinary-UI save and the next task's original pre-create configuration readback establish Qwen NPU / 8192 / 4; neither is a business result |
+| 554 Flight / Qwen | Closed failure: the date-click confirmation expired; goal and typed workflow are false, cleanup is known, and the outer display/task/helper absence is verified. The complete owner parser does not accept the natural departure/arrival-time wording; repair is in preparation |
+| 554 Product, Note, four-model comparison | Other workflows and the controlled comparison remain under acceptance |
 | 47 SingleAX targets, full picker, remaining targets | Pending; one-field success is not complete business operation |
 | USB-unplugged use and reboot continuation | Not separately tested |
 
-Earlier 547 Qwen, Gemma, and LFM3 Note tasks each succeeded once with fixed configurations. Measurements remain in [MODELS.zh.md](MODELS.zh.md). Qwen remains the selected default based on broader observed tool coverage; no fastest-model claim is made. Historical outcomes do not complete a four-model 554 comparison.
+Earlier 547 Qwen, Gemma, and LFM3 Note tasks each succeeded once with fixed configurations. Measurements remain in [MODELS.zh.md](MODELS.zh.md). Qwen is the recommended primary candidate based on broader observed tool coverage; a later saved-configuration readback also confirms it was selected after installation. No fastest-model claim is made. Historical outcomes do not complete a four-model 554 comparison.
+
+## Actual 554 installation and subsequent saved configuration
+
+The original normal-installation receipt is 40,074,946 bytes, SHA-256 `9f0f7d41581bb1fa5dc588fa6e2727da912b1d0a5cc164dd0e03a7edd8f07127`. It reports installation passed, `model_ready_for_qualification=true`, active-model/runtime preservation, complete-archive/history/preferences/accessibility-setting preservation, physical hardware identity preservation, and final global idle. It records zero main-display inputs, zero cover-display inputs, and zero business actions. No app-data clear or model import was requested.
+
+Its saved runtime is Mini15 (`minicpm5-moe15b-q3k-compact-r1`), requested NPU / 8192 context / 4 threads. The later original pre-create runtime file is 140 bytes, SHA-256 `bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7`, and records Qwen (`qwen3.5-4b-q4_0`), requested NPU / 8192 / 4 after ordinary-UI saving. This later configuration must not be substituted into the installation's earlier preservation evidence. Configuration and model-file readiness do not prove a new model request, hardware offload, goal completion, or the app cohort.
 
 ## Repair and background boundaries
 
@@ -59,7 +68,17 @@ Typed product continuity normalizes only three identified search-switcher fields
 
 Mini15 success requires phone-local provenance and an independently checked history/readback chain. The original typed workflow still checks model/native source, five child operations, RPC, and cleanup. Missing evidence remains missing.
 
-The selected-unassigned Recents branch applies only to explicit profile read-only tasks outside a GeneralApp lease. Its narrow retained task/owner/identity checks do not replace ordinary GeneralApp current-absence checks or establish all-app startup success.
+A user-0 personal-profile task is not rejected merely for sharing the target package name. Target-task checks bind the selected user-10 profile and full UID. A live task of that user-10 target can still block launch even if that task is on a physical display.
+
+The admission branches in [BackgroundDisplayBroker](source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java) and [PublicProfileRecentHistory](source/src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java) are distinct:
+
+| Route | Current history requirement |
+| --- | --- |
+| Built-in Ctrip, Xiaomi and Moto Note profile targets | `currentTargetHistory`: current target tasks must be absent; only fully checked detached target history from a previous virtual display greater than 1 and different from the new display can be retained |
+| Other explicit GeneralApp targets | `currentAbsence`: the target dormant-history set must also be empty |
+| Explicit profile read-only tasks outside a GeneralApp lease | `currentReadOnlyHistory`: the narrow selected-unassigned Recents route may validate an empty `display=-1` task, original token, current PackageManager identity and supported launch mode |
+
+The built-in Ctrip route cannot use that last exception to accept arbitrary unassigned Recents. No route moves or deletes an old target task to obtain admission. The current control UI must be valid at Start; after the original runtime handoff, normal personal-display task/focus changes are distinguished from changes to the owned target identity. These are static source facts, not a new all-app phone result.
 
 The historical work-profile launcher census contained 61 packages / 62 components: 53 target apps and eight helpers. Inventory is not business success and is not a current 554 census. SingleAX reads one original field, not login, deep workflows, or whole-page correctness.
 

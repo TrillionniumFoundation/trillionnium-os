@@ -1,4 +1,5 @@
 {
+  "documentation_base_commit": "24aad0cea4922c9b676d43c449bca229eac1cb8e",
   "historical549_closed_models": {
     "bytes": 7495,
     "sha256": "e23dbfab386b741bbdbe1055b8ac2073168fd8c39bc400184b64991791e8d951"
@@ -9,7 +10,20 @@
       "sha256": "2942f62ca6c514aa645a145580872218eac71e859a7b39f38051fc69b99032d8"
     }
   },
-  "last_published_public_version": 548,
+  "installation_summary": {
+    "business_actions": 0,
+    "data_preserved": true,
+    "global_idle": true,
+    "installed": true,
+    "model_ready_for_qualification": true,
+    "passed": true,
+    "phone_cover_inputs": 0,
+    "phone_main_inputs": 0,
+    "predecessor_version": 551,
+    "runtime_preserved": true,
+    "version_code": 554
+  },
+  "last_published_public_version": 554,
   "model_weights_included": false,
   "owner_apk_redistributed": false,
   "owner_build_result": {
@@ -19,6 +33,10 @@
   "owner_compiled_classes": {
     "bytes": 425681,
     "sha256": "2bc7f29d8a0722c4790e9804a26a6649c0b609877a040d66f2978f3fbcd5816e"
+  },
+  "owner_install_result": {
+    "bytes": 40074946,
+    "sha256": "9f0f7d41581bb1fa5dc588fa6e2727da912b1d0a5cc164dd0e03a7edd8f07127"
   },
   "owner_private_qualification_assets_included": false,
   "owner_sign_result": {
@@ -33,6 +51,7 @@
     "bytes": 345817,
     "sha256": "8ff1e456ca3d2f1a630566605c4b9cbaf0807f1641abac1d3170eeebbb9afb77"
   },
+  "phone_business_acceptance_pending": true,
   "private_records_included": false,
   "public_identity_scope": "Exact public source and declared asset inputs; distinct from private owner identity.",
   "public_independent_build_pending": false,
@@ -41,8 +60,24 @@
     "sha256": "224b6792b73c8c4aea1b9d419728e89fc296a85038be23da353a7e99f7bd0a26"
   },
   "public_projection_parent_version": 552,
+  "saved_configuration_at_installation": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "minicpm5-moe15b-q3k-compact-r1",
+    "threads": 4
+  },
   "schema": "hepta.public-source-provenance.v1",
   "source_parent_version": 551,
+  "subsequent_saved_configuration": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "qwen3.5-4b-q4_0",
+    "threads": 4
+  },
+  "subsequent_saved_configuration_evidence": {
+    "bytes": 140,
+    "sha256": "bae7cd8d7460ddf5ef5ac6e4088ec40b77c5c28eb75741640fa162a730ca74b7"
+  },
   "unsigned_apk_comparison": {
     "changed_payload": [
       "assets/hepta-build-identity.json"
@@ -61,5 +96,13 @@
     "public_members": 97,
     "whole_apk_byte_equal": false
   },
-  "version_code": 554
+  "version_code": 554,
+  "flight_terminal_consumer_state": {
+    "bytes": 21819,
+    "sha256": "b9dd1dcb0b9c567d7cb24e3bd6416ffb87a7b3c1359e28109b9114974b058e6a",
+    "goal_verified": false,
+    "tool_workflow_complete": false,
+    "cleanup_known": true,
+    "outer_released": true
+  }
 }

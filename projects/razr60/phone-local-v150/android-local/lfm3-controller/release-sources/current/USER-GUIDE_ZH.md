@@ -1,6 +1,6 @@
 # Hepta 554 手机本地任务使用说明
 
-**554 已完成完整源码构建、原证书签名及三组实际 HOST 资格：474 个 Java 案例 / 2,300 项检查和 225 个 Python 案例。当前已核手机安装版本为 551；554 实际安装、三业务、四模型及 App 目录验收仍待原始结果。** 549 的 Qwen、Gemma、LFM3 笔记和 Qwen 计算器有闭合成功记录；549 Mini15 笔记已闭合失败，不能写成待定或成功。Qwen 继续作为默认模型，依据是已有工具链覆盖更广，不是速度排名。本说明解释手机正常入口与已核源码行为。
+**554 已完成完整源码构建、原证书签名及三组实际 HOST 资格：474 个 Java 案例 / 2,300 项检查和 225 个 Python 案例。正常 551→554 升级已实际通过，安装身份、模型文件就绪、保存配置和数据保留检查均通过；首个 554 机票任务因确认到期结束，目标与工具流程未通过且清理已闭合；其它业务、四模型及 App 目录仍在验收。** 549 的 Qwen、Gemma、LFM3 笔记和 Qwen 计算器有闭合成功记录；549 Mini15 笔记已闭合失败，不能写成待定或成功。Qwen 是推荐的主要候选，依据是已有工具链覆盖更广，不是速度排名。安装完成时保留了 Mini15 NPU / 8192 / 4；后续普通 UI 已保存 Qwen，下一次任务创建前的原配置读回为 Qwen NPU / 8192 / 4。配置保存与业务成功分别记录。本说明解释手机正常入口与已核源码行为。
 
 ## 从手机直接开始
 
@@ -16,7 +16,21 @@ Hepta 的普通应用任务页面接收指令，调用手机内已安装的模�
 
 需要账号时，应在工作资料内单独完成初始化。当前实现不会通过移动个人任务、改用主屏、自动同意权限或继承个人账号来绕过隔离。目标应用本身的登录、网络服务、版本变化和窗口行为都可能影响任务是否完成。
 
-554 保留 551 的 selected-unassigned Recents 窄分支，只适用于非 GeneralApp 的明确工作资料只读路径；它不取消普通应用任务的当前任务缺席门，也不证明所有 App 已可后台启动。后台运行仍要核对所选目标的包、用户、版本、APK 及本次窗口身份。
+### 主屏携程与后台启动的准确关系
+
+个人 user 0 主屏的同包携程任务，不会仅因“包名相同”被当成 user 10 目标任务拒绝。检查绑定目标工作资料、完整 UID 和当前任务身份。若同一个目标 user 10 仍有存活任务，即使它出现在主屏或外屏，也不能当成可借用的个人任务。
+
+后台入口使用不同历史条件：
+
+| 入口 | 实际条件与保留边界 |
+| --- | --- |
+| 内置携程、小米商城、Moto 笔记目标 | `currentTargetHistory`：要求当前目标任务缺席；仅能保留严格核对的旧独立虚拟显示历史，原显示编号须大于 1、不同于本次显示，且任务已无 live root/leaf、Activity 或进程等存活迹象 |
+| 其它明确选择的 GeneralApp 目标 | `currentAbsence`：在当前目标缺席之外，目标 dormant 历史集合也须为空 |
+| 非 GeneralApp 的明确工作资料只读路径 | `currentReadOnlyHistory`：才可使用 selected-unassigned Recents 窄分支，核对 `display=-1` 的空任务、原 task token、当前 PackageManager 身份及支持的 launch mode |
+
+因此，内置携程不会因保留任意历史任务就自动获准；`display=-1` 的目标 Recents 不满足它原有的旧虚拟显示历史条件，也不能套用第三行例外。现有实现不会移动、删除或接管旧目标任务来绕过这些门。完整分流见 [BackgroundDisplayBroker](source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java)、[PublicProfileRecentHistory](source/src/org/trillionnium/hepta/background/PublicProfileRecentHistory.java) 和 [SelectedUnassignedRecents](source/src/org/trillionnium/hepta/background/SelectedUnassignedRecents.java)。
+
+开始时仍须核对本次可见控制页；原 runtime handoff 完成后允许用户切回主屏。主屏人工操作不会仅因任务列表或焦点发生变化就被等同于目标身份改变；本次目标 display/task/window、包、用户、版本、APK 和一次 Start 仍须成立。这些是已读源码边界，不是所有 App 已成功启动的实测结论。
 
 ## 自主动作和确认
 
@@ -28,7 +42,7 @@ Hepta 的普通应用任务页面接收指令，调用手机内已安装的模�
 
 ## 模型与保存配置
 
-547最初正常升级保留了Qwen NPU / 8192上下文 / 4线程配置；后续比较使用各自明确profile。使用前应查看手机当前保存值，不能把历史配置当成当前状态。模型缺失或不符合固定 profile 时会报告问题，不会自动转用外部模型。
+554 正常升级保留的实际配置为 `minicpm5-moe15b-q3k-compact-r1`，请求 NPU / 8192 上下文 / 4 线程。安装没有自动切换模型。随后一次普通 UI 配置保存完成，下一次任务创建前读回 `qwen3.5-4b-q4_0`、NPU / 8192 / 4；这份后续原件支持已保存 Qwen，不能倒写为安装时已是 Qwen，也不能据此声称新业务成功或全部算子已在 NPU 执行。使用前仍应查看手机“当前模型 / 已保存配置”。模型缺失或不符合固定 profile 时会报告问题，不会自动转用外部模型。
 
 历史 549 的 Gemma、LFM3 笔记任务各用 1 轮模型、5 次动作尝试完成目标和工具链核验，清理已知；同版 Mini15 笔记为 1 轮模型、0 次动作尝试，目标失败。这不是严格受控的本版四模型比较，也不能用单次 Note 速度代替航班、商品或所有 App 能力。Qwen/Gemma 可达专用航班参数链；LFM3/Mini15 普通工具入口不等于同等 typed Flight 入口。552 引入的 Mini15 来源/历史读回证明已并入 554，当前完整 JAR 的 HOST 组已过，554 手机结果仍待验收。候选权重在最终保留方案执行前保持不动。[MODELS.zh.md](MODELS.zh.md)列出确切资产口径、已有计时和未测项。任务内 worker 可以复用；终态仍按原协议退出和回收，不能假定47个任务跨任务永久常驻。
 
