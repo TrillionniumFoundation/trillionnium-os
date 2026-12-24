@@ -48,7 +48,7 @@
     "ocr-dex-derived-host-only.jar",
     "opencv-dex-derived-host-only.jar"
   ],
-  "complete_owner_build_bound": true,
+  "complete_owner_build_bound": false,
   "existing_external_regular_input_count": 352,
   "expected_application_dex": {
     "bytes": 7858568,
@@ -56,7 +56,7 @@
   },
   "expected_public_identity": {
     "bytes": 114217,
-    "sha256": "f7b9e44ec5fc7546ffc74f8eee4d6369d21804d90856c6dfcc197fb23391c2ed"
+    "sha256": "aa9b2d3a77b910ead5974a77202c928231f37f68f4f538a1275f47b7c3ddf53d"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
@@ -489,5 +489,11 @@
     }
   },
   "version_code": 586,
-  "version_name": "0.586.0-local-bg-litert"
+  "version_name": "0.586.0-local-bg-litert",
+  "expected_application_dex_scope": "installed586 baseline at 406bb5ce05ea2bb91fe62f06ecf730066077841b; not a calendar-candidate DEX",
+  "pending_candidate_outputs": [
+    "application_dex",
+    "unsigned_apk"
+  ],
+  "calendar_source_candidate_summary": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json"
 }

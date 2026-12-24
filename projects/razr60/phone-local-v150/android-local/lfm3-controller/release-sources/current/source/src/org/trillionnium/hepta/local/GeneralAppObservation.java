@@ -2115,7 +2115,7 @@ final class GeneralAppObservation implements AutoCloseable {
 
     /** The durable claim is already on disk. D must return a complete new live
      * read, not a later timestamp on C. Calendar opening may discard one failed
-     * node-refresh read within the same original proof and deadlines. No proof
+     * node refresh or incomplete child read within the original proof and deadlines. No proof
      * RPC, action claim or input is replayed here. */
     private FinalInputRead finalInputRead(long originalDeadline,String code,JSONObject receipt)throws Exception{
         return finalInputRead(originalDeadline,code,receipt,null,null);
@@ -2364,8 +2364,12 @@ final class GeneralAppObservation implements AutoCloseable {
         port.requireCurrent();
         try{return port.read();}
         catch(StaleFrame discarded){
-            if(!discarded.finalNodeRefresh||discarded.initialRootRefresh
-                    ||!"GENERAL_APP_NODE_REFRESH_STALE".equals(discarded.getMessage()))throw discarded;
+            boolean nodeRefresh=discarded.finalNodeRefresh&&!discarded.initialRootRefresh
+                    &&"GENERAL_APP_NODE_REFRESH_STALE".equals(discarded.getMessage());
+            boolean missingGraphChild=discarded.finalGraphChildMissing&&!discarded.initialRootRefresh
+                    &&!discarded.finalNodeRefresh&&!discarded.targetStateChanged&&!discarded.targetSubtreeIdentityChanged
+                    &&"GENERAL_APP_ACTION".equals(code)&&"GENERAL_APP_CHILD_UNAVAILABLE".equals(discarded.getMessage());
+            if(!nodeRefresh&&!missingGraphChild)throw discarded;
             final long failedAt=port.now();
             requireFinalInputTime(began,failedAt,failedAt,deadline,code);
             port.requireCurrent();
@@ -2615,7 +2619,7 @@ final class GeneralAppObservation implements AutoCloseable {
     }
 
     static final class StaleFrame extends java.io.IOException {
-        private final boolean initialRootRefresh,finalNodeRefresh,targetStateChanged,targetSubtreeIdentityChanged;
+        private final boolean initialRootRefresh,finalNodeRefresh,targetStateChanged,targetSubtreeIdentityChanged,finalGraphChildMissing;
         StaleFrame(String message){this(message,false);}
         private StaleFrame(String message,boolean initialRootRefresh){this(message,initialRootRefresh,false);}
         private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh){
@@ -2626,8 +2630,13 @@ final class GeneralAppObservation implements AutoCloseable {
         }
         private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh,boolean targetStateChanged,
                 boolean targetSubtreeIdentityChanged){
+            this(message,initialRootRefresh,finalNodeRefresh,targetStateChanged,targetSubtreeIdentityChanged,false);
+        }
+        private StaleFrame(String message,boolean initialRootRefresh,boolean finalNodeRefresh,boolean targetStateChanged,
+                boolean targetSubtreeIdentityChanged,boolean finalGraphChildMissing){
             super(message);this.initialRootRefresh=initialRootRefresh;this.finalNodeRefresh=finalNodeRefresh;
             this.targetStateChanged=targetStateChanged;this.targetSubtreeIdentityChanged=targetSubtreeIdentityChanged;
+            this.finalGraphChildMissing=finalGraphChildMissing;
         }
     }
     /** Only the actual failed root refresh marks a disposable startup sample.
@@ -2664,6 +2673,14 @@ final class GeneralAppObservation implements AutoCloseable {
      * incomplete graph; no missing handle or previous action is reused. */
     static AccessibilityNodeInfo requireCurrentChild(AccessibilityNodeInfo parent,int index,String code)throws StaleFrame{
         AccessibilityNodeInfo child=parent.getChild(index);freshNeed(child!=null,code);return child;
+    }
+    /** Only a failed child read while constructing a complete graph sets this
+     * private flag. Action-path disappearance remains a distinct hard failure
+     * for the retained calendar input, and error text cannot create this flag. */
+    private static AccessibilityNodeInfo requireGraphChild(AccessibilityNodeInfo parent,int index)throws StaleFrame{
+        AccessibilityNodeInfo child=parent.getChild(index);
+        if(child==null)throw new StaleFrame("GENERAL_APP_CHILD_UNAVAILABLE",false,false,false,false,true);
+        return child;
     }
 
     public void close(){if(!closed){closed=true;graph.close();}}
@@ -2839,7 +2856,7 @@ final class GeneralAppObservation implements AutoCloseable {
                     try{node=new Node("n"+(g.nodes.size()+1),entry.path,entry.parent,raw,run.resource.target().packageName,g.window.id);
                         g.nodes.put(node.id,node);raw=null;
                         for(int n=0;n<node.children;n++){need(queue.size()+g.nodes.size()<MAX_NODES,"GENERAL_APP_COMPLETE_GRAPH_BOUND");
-                            AccessibilityNodeInfo child=requireCurrentChild(node.handle,n,"GENERAL_APP_CHILD_UNAVAILABLE");queue.add(new Entry(child,entry.path+"/"+n,node.id));}
+                            AccessibilityNodeInfo child=requireGraphChild(node.handle,n);queue.add(new Entry(child,entry.path+"/"+n,node.id));}
                     }finally{if(raw!=null)raw.recycle();}
                 }
                 g.sha256=GeneralAppContract.sha((g.window.meta+"\n"+g.json().toString()).getBytes(StandardCharsets.UTF_8));

@@ -1,4 +1,29 @@
-# Hepta 586：手机本地模型与后台应用操作
+# Hepta 586：已安装基线与日历源码修复
+
+**本次提交加入一个尚未装机的日历最终图读取修复。手机仍运行原已安装的 586；没有新 APK、签名或安装。** 当前源码只在 `GeneralAppObservation.java` 上增加六处已审改动，Manifest、其余 549 件 Java、native 和模型素材均不变。
+
+## 本次修复与验证范围
+
+实际 586 的日历动作曾在最终完整图遍历中遇到 `GENERAL_APP_CHILD_UNAVAILABLE`，该次输入没有派发。新实现仅把**完整图构造中的 child 缺失**标为私有类型，并接入原有的最多一次完整重读。动作路径 child 消失仍拒绝；不能靠相同错误文字获得重读。原有目标与子树一致性、年份证明、2,500 ms 新鲜度及读取、工作、租期截止均保留，不复用半张图、不续证明、不重放输入或模型请求。
+
+已经完成的 HOST 验证使用全部 550 件生产 Java 构建完整 JAR：2,471 类中恰 10 个 `GeneralAppObservation` 同族类变化，其余 2,461 类逐字相同。三份原合成 fixture 从这个完整 JAR 读取生产类，实际 **22 cases / 239 checks 通过**，没有 production overlay。此次 Git 发布没有重跑这些测试。
+
+- [六跨度补丁与三份固定 fixture、可运行命令](tests/calendar-final-child-read/README.md)
+- [完整 JAR 和原验证结果的精确摘要](CALENDAR-FINAL-CHILD-HOST-SUMMARY.json)
+- [当前状态及安装基线的明确分层](STATUS.json)
+- [当前构建边界](BUILD.md)
+
+公开故障输入只有错误码、未派发状态、图读取计数和三个数字时钟等八个叶字段。原 Phone 日志、AX、任务内容、设备标识和签名材料留在本机。原 fixture 原样保留；这份最小输入投影在此次发布中没有另行执行。
+
+## 当前实际状态
+
+原 586 已安装 APK 的 SHA256 仍为 `2d9d31f71af496cb0c340d2cf5607a478dfd23e9779137d78597e143803e8081`。新日历源码尚未产生 DEX 或 APK；旧八步公开 APK 构建结果继续按原基线保存。源码清单、候选类清单与公开 build identity 已同步；原 APK 构建器代码不改，`EXTERNAL-INPUTS.json` 明确令完整 APK 绑定为 pending，防止将旧 DEX pin 用作新源码的成功证明。当前 JAR 与 fixture 的复现入口见上面的测试说明。
+
+实际 586 的一条独立 Note 任务已有保存、重开读回及五个 accepted inputs 的目标证据，但模型进程退出和清理仍未知，因此不能算整任务通过。固定 32 请求 ABBA 比较仍是 **0 个已验请求**；这条 Note、导航和 HOST 资格均不计入比较。当前不声称全局空闲或新日历真机成功。
+
+## 原已安装 586 说明
+
+以下保留原提交 [`406bb5ce05ea2bb91fe62f06ecf730066077841b`](https://github.com/TrillionniumFoundation/trillionnium-os/tree/406bb5ce05ea2bb91fe62f06ecf730066077841b/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current) 的说明。其完整 APK 重建、签名、安装及 controller 快照属于该已安装基线；不能转记为上面这份新日历候选的 APK 或业务结果。原状态和来源原件另存于 [history/published586-pre-calendar](history/published586-pre-calendar/README.md)。
 
 本目录提供 **586 revision 1 的公开源码与验收状态**：752 件源码文本，包含全部 550 件生产 Java；对应完整 owner 构建的 2,471 个应用类。完整 owner 源集为 1,892 件输入，APK 保留 73 个 native 成员。当前源码候选以已记录安装的 582 为生产父本，不能把中间版本或历史成功当作 586 真机结果。
 

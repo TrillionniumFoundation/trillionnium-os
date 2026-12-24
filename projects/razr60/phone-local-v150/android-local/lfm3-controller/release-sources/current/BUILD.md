@@ -1,3 +1,15 @@
+# 构建范围：日历源码候选与已安装 586
+
+当前源码比已安装 586 多出 `GeneralAppObservation` 的六跨度修复。其完整 550 Java / 2,471 类 JAR 已在原 HOST 构建中产生并通过 22 cases / 239 checks；当前没有新的 DEX、APK、签名或安装。此次公开提交没有执行新构建或新测试。
+
+`PUBLIC-SOURCE-MANIFEST.json`、`EXPECTED-APPLICATION-CLASSES.json`、`EXPECTED-PUBLIC-BUILD-IDENTITY.json` 对应当前源码候选。全类清单来自已验证的完整候选 JAR；不是从旧 JAR 加入少数覆盖类。`EXTERNAL-INPUTS.json` 的工具、八库顺序、runtime 和资源不变，`complete_owner_build_bound=false` 会让原完整 APK 构建器在构建之前拒绝。保留的旧 DEX pin 只作安装基线记录，不能证明候选 DEX。
+
+要复现当前完整 Java JAR 及三份固定 HOST fixture，使用 [tests/calendar-final-child-read/README.md](tests/calendar-final-child-read/README.md) 中的命令。该命令只编译全部生产 Java、建立完整 JAR，再单独编译 fixture；不调用 D8、签名器、Phone 或安装程序。外部输入仍按原锁定 bytes/SHA 校验，生产类来源和完整类清单必须匹配。
+
+## 原完整 APK 配方的历史范围
+
+下面原八步配方和结果对应提交 [`406bb5ce05ea2bb91fe62f06ecf730066077841b`](https://github.com/TrillionniumFoundation/trillionnium-os/tree/406bb5ce05ea2bb91fe62f06ecf730066077841b/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current) 的未修补 586。需要重现这份已完成的 APK 构建时，应使用该固定提交的整个 `current` 树，不能把新源码与旧 DEX 预期混搭。原 `PUBLIC-BUILD-RESULT.json`、`PUBLIC-BUILD-COMPARISON.json` 未改写。
+
 # 独立构建 Hepta 586 公开源码
 
 本配方读取当前 752 件公开源码、显式配置和 runtime-root，编译全部 550 件生产 Java，并检查完整 2,471 类清单、JAR、应用 DEX、资源和 runtime 载荷。原八步构建器及源码验证器与已公开 581 版本逐字相同；本次必须产生独立 586 结果，不能继承 581 的构建 PASS。

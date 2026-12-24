@@ -26,3 +26,7 @@ The full original ContactsTwoRootLifecycleHost main also includes two parser cas
 The original full-JAR qualifications include these checks and are recorded only as historical HOST result pins and bounded counts. The public tree does not claim that the whole historical suite can be replayed without its missing private inputs. Do not invent replacements and label them original captures.
 
 The separate paired Python reader checks remain in their private operational controller qualification; their production controller is not recreated by these Java test sources. This source capsule introduces no new test executor, score definition, Phone command, input authority or cleanup permission.
+
+## Calendar final-child read regression
+
+The six-span source candidate adds three unchanged authored fixture sources under [calendar-final-child-read](calendar-final-child-read/README.md). Its separate HOST classpath and minimal eight-field fault-clock input reproduce the bounded calendar graph reread without private Phone fixtures. The previously executed complete-JAR result is 22 cases / 239 checks; publication did not rerun it. The current source candidate has not produced a DEX/APK and is not installed. Older tests above retain their original executed scope.

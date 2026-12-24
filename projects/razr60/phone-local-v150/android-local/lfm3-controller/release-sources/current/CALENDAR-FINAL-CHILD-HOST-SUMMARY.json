@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.calendar-final-child-read.public-host-summary.v1",
+  "status": "source_candidate_host_qualified_not_installed",
+  "baseline_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
+  "parent_source": {
+    "bytes": 231664,
+    "sha256": "41fd5b4b22dba3b0397a3387cd53f1c4d663e858f536e32e12585ff546d57ce5"
+  },
+  "candidate_source": {
+    "bytes": 233030,
+    "sha256": "3b250241ed3259f1d5fdab54132720a16b4f2faa6a0dfbe3c9315bce93a858d8"
+  },
+  "source_path": "source/src/org/trillionnium/hepta/local/GeneralAppObservation.java",
+  "source_operations": 6,
+  "complete_owner_source_members": 1892,
+  "java_sources": 550,
+  "production_sources_changed": 1,
+  "complete_production_jar": {
+    "bytes": 7329027,
+    "sha256": "688bd0c072453d937250d3f99ed5e45c906ffaacaadfd0074d70b90b1b1c041c"
+  },
+  "complete_class_count": 2471,
+  "changed_classes": 10,
+  "unchanged_classes": 2461,
+  "added_classes": 0,
+  "removed_classes": 0,
+  "complete_source_build_original": {
+    "bytes": 99517,
+    "sha256": "7e9a8f8b838d94b560f8aaa2541c2751d234a9573f4132231ea8887ae0c64029"
+  },
+  "complete_jar_qualification_original": {
+    "bytes": 16565,
+    "sha256": "079e7f7dc4f952a39d13218369b3d93c7d5beaa7d362b646271d775ad65816b0"
+  },
+  "complete_jar_qualification": {
+    "passed": true,
+    "cases": 22,
+    "checks": 239,
+    "production_overlay": false,
+    "production_code_sources": 4,
+    "all_production_code_sources_from_complete_jar": true,
+    "production_recompiled_in_harness": false
+  },
+  "historical_original586_baseline": {
+    "cases": 3,
+    "checks": 53,
+    "baseline_refusal_preserved": true,
+    "reexecuted_for_publication": false
+  },
+  "original_build_stderr_bytes": 367,
+  "original_fixture_compile_stderr_bytes": 88,
+  "original_fixture_run_stderr_bytes": 0,
+  "fixture_sources": [
+    {
+      "path": "tests/calendar-final-child-read/fixtures/android/view/accessibility/AccessibilityNodeInfo.java",
+      "bytes": 567,
+      "sha256": "0fc743047c53e48eb2fb47aa2b2ffce163dd92ff5fa5b71639478e886bcb5d19"
+    },
+    {
+      "path": "tests/calendar-final-child-read/fixtures/android/graphics/Rect.java",
+      "bytes": 198,
+      "sha256": "15459a23a7f41b6c0430440fcc8b9b6d713ef8cea7b75243709a06e5044cd7b7"
+    },
+    {
+      "path": "tests/calendar-final-child-read/fixtures/org/trillionnium/hepta/local/CalendarFinalChildReadHost.java",
+      "bytes": 12613,
+      "sha256": "d1e1d2e48091b469080d856897cd016a52bbba51bfabec1d1c9e478a0b8c3396"
+    }
+  ],
+  "published_fault_input": "tests/calendar-final-child-read/failure-clock.json",
+  "published_fault_input_scope": "Eight fields consumed by the unchanged fixture; private graph, task, account and device records omitted.",
+  "public_projection_reexecution": false,
+  "new_test_runs_in_this_publication": 0,
+  "new_java_compiles_in_this_publication": 0,
+  "new_dex_compiles_in_this_publication": 0,
+  "candidate_apk_built": false,
+  "candidate_signed": false,
+  "candidate_installed": false,
+  "phone_operations": 0,
+  "model_requests": 0,
+  "boundaries": [
+    "Only a typed child miss produced during complete graph construction can use the existing one-time final calendar graph reread.",
+    "Action-path child disappearance, root refresh, changed target and changed subtree still reject.",
+    "Original freshness, read, work, lease and year-proof deadlines are unchanged.",
+    "No partial graph, replayed input, new model request or renewed proof is introduced.",
+    "Authored HOST ports are not an observed successful Phone calendar graph."
+  ],
+  "installation_and_business_scope": {
+    "installed_version_code": 586,
+    "installed_apk_sha256": "2d9d31f71af496cb0c340d2cf5607a478dfd23e9779137d78597e143803e8081",
+    "calendar_candidate_phone_executed": false,
+    "benchmark_validated_actual_requests": 0,
+    "notally_saved_and_reopened": true,
+    "notally_accepted_inputs": 5,
+    "notally_cleanup_known": false,
+    "notally_whole_task_passed": false
+  }
+}

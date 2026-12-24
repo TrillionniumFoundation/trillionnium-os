@@ -1,80 +1,80 @@
 {
-  "all_app_success_claimed": false,
-  "all_core_business_success_claimed": false,
-  "benchmark_32_request_phone_result": null,
-  "complete_jar_equal_owner": true,
+  "schema": "hepta.public586.calendar-source-candidate-status.v1",
+  "status_checked_client_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "prior_branch_head": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
+  "version_code": 586,
+  "source_count": 752,
+  "java_sources": 550,
+  "java_classes": 2471,
+  "live_marker_count": 10,
   "current_phone_identity": {
     "version_code": 586,
     "version_name": "0.586.0-local-bg-litert",
     "apk_sha256": "2d9d31f71af496cb0c340d2cf5607a478dfd23e9779137d78597e143803e8081"
   },
-  "final_host_cleanup_completed": null,
-  "final_model_cleanup_completed": null,
-  "historical_business_ledger": "HISTORICAL-BUSINESS-SUMMARY.json",
-  "historical_document_versions_preserved": true,
-  "historical_status_file": "history/published581/STATUS.json",
-  "independent_public_build_invocations": 1,
-  "java_classes": 2471,
-  "java_sources": 550,
-  "main_screen_jank_tested": false,
-  "main_screen_manual_concurrent_acceptance": null,
-  "owner_aggregate_qualification_passed": true,
-  "owner_build_passed": true,
-  "owner_installed": true,
-  "owner_qualification": {
-    "bytes": 345171,
-    "sha256": "f19b0a3c475098f16701688eccd8d3779494b1c91593658881eda1205cdebf3e"
+  "installed586_baseline": {
+    "status_file": "history/published586-pre-calendar/STATUS.json",
+    "provenance_file": "history/published586-pre-calendar/SOURCE-PROVENANCE.json",
+    "owner_build_passed": true,
+    "owner_aggregate_qualification_passed": true,
+    "owner_signed": true,
+    "owner_installed": true,
+    "independent_public_rebuild_passed": true,
+    "public_unsigned_signed_or_installed": false,
+    "installation_fact_file": "INSTALLATION586-FACTS.json",
+    "signing_fact_file": "SIGNING586-FACTS.json",
+    "public_build_result_file": "PUBLIC-BUILD-RESULT.json",
+    "public_build_comparison_file": "PUBLIC-BUILD-COMPARISON.json",
+    "compiled_app": {
+      "bytes": 7328757,
+      "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
+    },
+    "historical_reports_apply_to_current_candidate": false,
+    "phone_acceptance": "installed_ctrip_failure_notes_goal_verified_cleanup_unresolved_zero_complete_passes"
   },
-  "owner_signature_applied_to_public_unsigned": false,
-  "owner_signed": true,
-  "owner_signing_fact_file": "SIGNING586-FACTS.json",
-  "phone_acceptance": "installed_ctrip_failure_notes_goal_verified_cleanup_unresolved_zero_complete_passes",
-  "phone_operations_by_public_projection": 0,
-  "private_public_member_differences_accounted_for": true,
-  "public_build_comparison": {
-    "bytes": 3501,
-    "sha256": "93c111e169197bf4277f6e013b933543826f69d6ee5afba86ed3b6e5f84cc583"
+  "current_source_candidate": {
+    "name": "calendar-final-child-read",
+    "source_operations": 6,
+    "changed_production_java": 1,
+    "unchanged_production_java": 549,
+    "manifest_changed": false,
+    "source_added": 0,
+    "source_removed": 0,
+    "candidate_source": {
+      "bytes": 233030,
+      "sha256": "3b250241ed3259f1d5fdab54132720a16b4f2faa6a0dfbe3c9315bce93a858d8"
+    },
+    "complete_java_build_passed": true,
+    "complete_jar": {
+      "bytes": 7329027,
+      "sha256": "688bd0c072453d937250d3f99ed5e45c906ffaacaadfd0074d70b90b1b1c041c"
+    },
+    "host_qualification": {
+      "passed": true,
+      "cases": 22,
+      "checks": 239,
+      "production_overlay": false,
+      "production_code_sources": 4,
+      "all_production_code_sources_from_complete_jar": true,
+      "production_recompiled_in_harness": false
+    },
+    "summary_file": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
+    "changed_class_count": 10,
+    "unchanged_class_count": 2461,
+    "added_classes": 0,
+    "removed_classes": 0,
+    "dex_produced": false,
+    "apk_built": false,
+    "aggregate_release_qualification": false,
+    "signed": false,
+    "installed": false,
+    "independent_public_apk_rebuild_executed": false,
+    "complete_apk_builder_bound": false,
+    "apk_builder_pending_reason": "No candidate DEX/APK was produced. EXTERNAL-INPUTS.complete_owner_build_bound=false preserves the original builder gate; its retained DEX pin describes the installed586 baseline.",
+    "installed_version_not_changed": true,
+    "calendar_phone_success_claimed": false
   },
-  "public_build_pending": false,
-  "public_build_result": {
-    "bytes": 4028,
-    "sha256": "0951293c24319903304aa42b437f1edc307120829975736a695bf4cf7d7d6adf"
-  },
-  "public_installed": false,
-  "public_rebuild_passed": true,
-  "public_signed": false,
-  "public_unsigned_apk": {
-    "bytes": 80119710,
-    "sha256": "5d77e3bb36cfc05cb980c350cba3655c42a9e89086cca579a3be0529fc171bb5"
-  },
-  "published": true,
-  "revision": 1,
-  "schema": "hepta.public586.integrated-release-status.v1",
-  "signer_invocations_by_public_projection": 0,
-  "source_count": 752,
-  "source_lock_verified_after_build": true,
-  "source_parent_revision": 1,
-  "source_parent_version": 582,
-  "thermal_tested": false,
-  "unplugged_operation_tested": false,
-  "version_code": 586,
-  "installed_from_version_code": 585,
-  "installation_fact_file": "INSTALLATION586-FACTS.json",
-  "installation_original": {
-    "bytes": 45095799,
-    "sha256": "6dd51066905ffd8c5e58f79ba6dfab267b898c5adbd2522627d521a7348053c2"
-  },
-  "status_checked_client_date": "2026-12-22",
-  "source_publication_commit": "b2e51536bf023bedf70c5bcb64b7d3738d60dec7",
-  "timezone": "America/New_York",
-  "documentation_revision": 5,
-  "adopted_public_commit": "73624dedb43ef2284bd9ab3c9967536306b5bb81",
-  "production_source_commit": "b2e51536bf023bedf70c5bcb64b7d3738d60dec7",
-  "prior_branch_head": "ee089db2400328472de6782f1eb891c6814478a5",
-  "historical_584_status_url": "https://github.com/TrillionniumFoundation/trillionnium-os/blob/577ce0dc5fa02963836abe71dc48cccc8ac1aee5/projects/razr60/phone-local-v150/android-local/lfm3-controller/release-sources/current/STATUS.json",
-  "live_marker_count": 10,
-  "historical_585_marker_count": 9,
-  "historical_archive_marker_count": 8,
   "benchmark": {
     "planned_requests": 32,
     "validated_actual_requests": 0,
@@ -89,102 +89,56 @@
     "consumer_and_scorer_unchanged": true,
     "outputs_dispatched_to_business_apps": false
   },
-  "controller": {
-    "schema": "hepta.public586.host-controller-publication.v1",
-    "published": true,
-    "version_code": 586,
-    "source_count": 28,
-    "runtime_dependencies": 22,
-    "original_loader_count": 18,
-    "mini_installed_native_binding_verified": true,
-    "live_marker_count": 10,
-    "binding": {
-      "bytes": 863325,
-      "sha256": "aa88c1e735d826137e6623805b2da8dc2b693c525454a8b1398b6643c1b1b939"
-    },
-    "freeze": {
-      "bytes": 8839,
-      "sha256": "c089d0f7b5864311daf1481ef7a57c560964328f11bf09ec3c4fce253c74841c"
-    },
-    "delivery": {
-      "bytes": 10218,
-      "sha256": "3cf1122bd8d9e76692574df7f7eda2de5ecb2ff1bc5c218934c9b8e9e8fba8db"
-    },
-    "publication": {
-      "bytes": 1626,
-      "sha256": "12c6c9ae0f2e958bb3e928d326a7ff7bcb55a76615793b81f1a21c02a88aad49"
-    },
-    "source_proof": {
-      "bytes": 32683,
-      "sha256": "d7ab7bb975d92045cbe052523efe691dc6faf9e50b3eb4ec9df7cf4c89f770ed"
-    },
-    "emitter": {
-      "bytes": 27846,
-      "sha256": "3631fe73c96a11a68b2b47d6a58c132150d0a26706acc91663a7fa4795cba18c"
-    },
-    "fixed_binding_maximum": 2097152,
-    "other_file_limits_unchanged": true,
-    "supervisor_validate_only_passed": true,
-    "original_ui_helper_load_passed": true,
-    "settings_helper_stale_pin_fixed": true,
-    "settings_helper": {
-      "bytes": 2414,
-      "sha256": "03e7c0e55070e9b291916da54e8978e23f7dd8748c679045a28bbaca8a64bc92"
-    },
-    "settings_function_body_changed": false,
-    "preserved_prepare_failure": "AST count originally treated 22 functions plus 2 exception classes as 24 functions",
-    "apk_builds": 0,
-    "signatures": 0,
-    "phone_operations": 0,
-    "model_requests": 0,
-    "business_success_claimed": false,
-    "fresh_global_idle_claimed": false
+  "actual586_notally": {
+    "saved_and_reopened": true,
+    "accepted_inputs": 5,
+    "model_requests": 1,
+    "cleanup_known": false,
+    "model_process_exit_observed": false,
+    "whole_task_passed": false,
+    "benchmark_sample": false,
+    "raw_phone_records_published": false
   },
-  "integration_reviews": {
-    "benchmark_sources_unchanged_from_actual585": 11,
-    "benchmark_classes_unchanged_from_actual585": 62,
-    "native_members_unchanged": 73,
-    "actual585_to586_java_changed": 8,
-    "benchmark_helper_live_marker_count": 10,
-    "settings_helper_stale_pin_fixed": true,
-    "new_phone_requests_in_source_review": 0
+  "current_resource_state": {
+    "fresh_global_idle_claimed": false,
+    "peer_note_model_cleanup": "unknown"
   },
-  "host_cleanup_summary": "HOST-CLEANUP586.json",
-  "phone_model_files_deleted_by_this_continuation": 0,
-  "existing_35b_fixed43_retirement": {
-    "candidate_files": 43,
-    "logical_bytes": 17769032040,
-    "executed": false
+  "all_app_success_claimed": false,
+  "all_core_business_success_claimed": false,
+  "phone_operations_by_this_publication": 0,
+  "model_requests_by_this_publication": 0,
+  "signer_invocations_by_this_publication": 0,
+  "new_java_builds_by_this_publication": 0,
+  "new_tests_by_this_publication": 0,
+  "public_fault_fixture": {
+    "fields": 8,
+    "raw_ax_included": false,
+    "task_or_device_identity_included": false,
+    "synthetic_ports": true,
+    "redacted_input_reexecuted_here": false
   },
-  "source_adoption_rebuilds": 0,
-  "source_adoption_signatures": 0,
-  "source_adoption_phone_operations": 0,
-  "owner_source_count": 1892,
-  "previous_installed_branch_status_file": "STATUS585-BASE.json",
-  "source_delta_from_previous_branch585": {
-    "changed_production_java": 8,
-    "manifest_changed": true,
-    "source_deleted": 0
+  "public_corpus": {
+    "bytes": 1060,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8",
+    "changed": false,
+    "private_corpus_published": false,
+    "private_gold_published": false
   },
-  "actual586_preparation_failures": [
-    {
-      "phase": "first_supervised_create",
-      "cause": "canonical_operation_lock_busy",
-      "model_requests": 0,
-      "phone_operations": 0,
-      "virtual_display_created": false,
-      "original_result": {
-        "bytes": 6334,
-        "sha256": "46c64b216cc45b01a9a71549c9cc3f881d86a7c39c677d380b0cb5f0380b1cba"
-      },
-      "original_failed_scope_reused": false
-    }
+  "history_preserved": {
+    "previous_installed_branch_status_file": "STATUS585-BASE.json",
+    "installed586_baseline_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
+    "prior_source_publication_commit": "b2e51536bf023bedf70c5bcb64b7d3738d60dec7",
+    "historical_business_ledger": "HISTORICAL-BUSINESS-SUMMARY.json",
+    "host_cleanup_summary": "HOST-CLEANUP586.json",
+    "phone_model_files_deleted_by_this_publication": 0,
+    "baseline_controller_snapshot": "history/published586-pre-calendar/STATUS.json#/controller"
+  },
+  "remaining_phone_acceptance": [
+    "Calendar candidate is not installed.",
+    "The 32-request ABBA comparison has no validated requests.",
+    "Note goal evidence does not close model cleanup.",
+    "Main-screen concurrent interaction, thermal and unplugged execution remain separately unverified."
   ],
-  "host_new_outer_benchmark_recovery": {
-    "status": "current586_admission_incompatibility_under_review",
-    "normal_start_same_outer_stop_and_release_affected": false,
-    "old_clone_not_authorized_to_bypass_current_admission": true
-  },
   "facts_supplement_base_commit": "277d02d6ce8bc772d95b3a9af7aebe6ea24ee9bf",
   "actual586_business": {
     "failed_cases": 1,
@@ -447,5 +401,7 @@
   "historical582_case_breakdown": {
     "notes": 3,
     "calculator": 1
-  }
+  },
+  "documentation_revision": 6,
+  "concurrent_base_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b"
 }

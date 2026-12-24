@@ -1,0 +1,12 @@
+{
+  "error": "GENERAL_APP_CHILD_UNAVAILABLE",
+  "dispatch_attempted": false,
+  "accepted": null,
+  "final_input_read": {
+    "complete": false,
+    "graph_reads": 1,
+    "started_elapsed_ms": 241612151,
+    "finished_elapsed_ms": 241612551,
+    "read_deadline_elapsed_ms": 241620623
+  }
+}

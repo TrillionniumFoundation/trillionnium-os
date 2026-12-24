@@ -1,39 +1,23 @@
 {
-  "all_550_production_java_files_byte_equal_owner": true,
-  "all_7_native_implementation_files_byte_equal_owner": true,
-  "classes": 2471,
-  "complete_public_jar_equal_owner": true,
-  "independent_public_build": {
-    "bytes": 4028,
-    "sha256": "0951293c24319903304aa42b437f1edc307120829975736a695bf4cf7d7d6adf"
-  },
+  "schema": "hepta.public586.calendar-source-candidate-provenance.v1",
+  "baseline_commit": "406bb5ce05ea2bb91fe62f06ecf730066077841b",
+  "installed586_baseline_provenance_file": "history/published586-pre-calendar/SOURCE-PROVENANCE.json",
+  "source_candidate_summary": "CALENDAR-FINAL-CHILD-HOST-SUMMARY.json",
+  "public_source_count": 752,
   "java_sources": 550,
+  "classes": 2471,
+  "source_changed": 1,
+  "source_added": 0,
+  "source_removed": 0,
+  "all_550_java_sources_byte_equal_complete_candidate_source": true,
+  "unchanged_java_sources_from_installed586": 549,
+  "complete_candidate_jar": {
+    "bytes": 7329027,
+    "sha256": "688bd0c072453d937250d3f99ed5e45c906ffaacaadfd0074d70b90b1b1c041c"
+  },
+  "expected_classes_scope": "Already compiled complete candidate JAR; ten changed family classes, 2461 unchanged.",
   "native_members": 73,
-  "no_business_HOST_reexecution_here": true,
-  "owner_build": {
-    "bytes": 11604,
-    "sha256": "3592b8c3c9d81d315f6455c5ebf851c6e0d2ace14cf00b6092410bb4921ea351"
-  },
-  "owner_compiled_app": {
-    "bytes": 7328757,
-    "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
-  },
-  "owner_source_count": 1892,
-  "owner_source_manifest": {
-    "bytes": 351030,
-    "sha256": "973aae596f3f4fda0bc9ce6a7392b8e5e1cc09319a01fc26f0fcd4b2c8ea2465"
-  },
-  "owner_source_parent_not_fresh_phone_identity": true,
-  "phone_operations": 0,
-  "public_builder_invocations": 1,
-  "public_builder_unchanged_from_published581": {
-    "bytes": 14011,
-    "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
-  },
-  "public_payload_comparison": {
-    "bytes": 3501,
-    "sha256": "93c111e169197bf4277f6e013b933543826f69d6ee5afba86ed3b6e5f84cc583"
-  },
+  "native_source_and_locked_runtime_changed": false,
   "public_projection_adaptations": [
     {
       "all_original_function_asts_and_bodies_unchanged": true,
@@ -60,21 +44,23 @@
       }
     }
   ],
-  "public_source_count": 752,
-  "public_source_delta_from_published581": {
-    "added": 8,
-    "modified": 29,
-    "removed": 0
+  "public_builder_unchanged_from_published581": {
+    "bytes": 14011,
+    "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
   },
-  "public_source_files_byte_equal_owner": 750,
-  "published": false,
-  "revision": 1,
-  "schema": "hepta.public586.source-provenance.v1",
-  "shared_runtime_members": 94,
-  "source_parent_version": 582,
   "source_verifier_unchanged": {
     "bytes": 4398,
     "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
   },
-  "version_code": 586
+  "current_full_apk_owner_build_bound": false,
+  "current_full_apk_independent_public_rebuild_executed": false,
+  "historical_full_public_build_result_scope": "PUBLIC-BUILD-RESULT.json and PUBLIC-BUILD-COMPARISON.json remain exact installed586-baseline reports at baseline_commit.",
+  "expected_application_dex_scope": "EXTERNAL-INPUTS retains the old 586 DEX as historical metadata only; complete_owner_build_bound=false rejects APK construction for this source candidate.",
+  "phone_operations": 0,
+  "signer_invocations": 0,
+  "new_java_builds_in_publication": 0,
+  "new_test_runs_in_publication": 0,
+  "private_phone_logs_published": false,
+  "private_benchmark_corpus_published": false,
+  "private_gold_published": false
 }
