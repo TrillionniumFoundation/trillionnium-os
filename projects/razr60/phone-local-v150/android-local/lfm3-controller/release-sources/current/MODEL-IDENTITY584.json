@@ -1,0 +1,311 @@
+{
+  "schema": "hepta.public584.mobi047-model-identity.v1",
+  "original_review": {
+    "bytes": 15582,
+    "sha256": "3ff663ffbd63a3cc3ccbfca396bfe3c099cd82decce4d21fb562ea03d5842191"
+  },
+  "identity": {
+    "declared_model_label": "MiniCPM-V 4.7 35B-A3B（专家流式实验）",
+    "profile_id": "minicpm47-35b-a3b-mobi047",
+    "repository": "fengerhu1/MiniCPM-V-4.7-35B-A3B-gguf-hexagon",
+    "required_architecture": "qwen35moe",
+    "resident_bytes": 1662732800,
+    "resident_name": "minicpm47-les-hexagon.gguf",
+    "resident_sha256": "a1e700ae07b0d46ccf06b3fc65da503ef3adaeaa149b741a3da04fb48d8f2f83",
+    "revision": "f125f5a71552e70ccc2d5b0061f77f311bee70c5"
+  },
+  "backend": {
+    "bank": 256,
+    "batch": 512,
+    "configured_path": "Dedicated App task-bound libhepta_mobi047_runner.so, linked CPU and Hexagon HTP registries; two logical HTP sessions.",
+    "context_tokens": 8192,
+    "cpu_backend_still_required": true,
+    "expert_layers": 40,
+    "hardware_execution_independently_verified_for_historical_sample": false,
+    "label_rule": "MiniCPM-V 4.7 is the pinned model label; MobiInfer-Android v0.4.7 is a separate backend version.",
+    "no_automatic_cpu_fallback_in_this_source_path": true,
+    "prompt_cache_ram_mib": 0,
+    "routed_experts_per_layer": 256,
+    "source_commit": "61b9a2c37a702eec985703434e7e4a440a413b41",
+    "tag": "v0.4.7",
+    "threads": 4,
+    "trained_top_k": 8,
+    "two_logical_htp_sessions_are_not_two_independently_measured_physical_npus": true,
+    "ubatch": 128,
+    "upstream": "https://github.com/IPADS-SAI/Mobiinfer-Android",
+    "worker_pin_declared_by_current_source": {
+      "bytes": 1243288,
+      "name": "libhepta_mobi047_runner.so",
+      "sha256": "54496beb11fa73ae45182421d6fec6daa68a8a2786460c7e273bc9811be612e4"
+    }
+  },
+  "bundle": {
+    "excluded_from_adapter": "Draft and vision members",
+    "expert_shards_bytes": 16106127360,
+    "format": "One resident GGUF plus forty fixed HTP-tiled binary expert layer shards and two JSON metadata files.",
+    "format_limit": "No Q4/Q3/W4 label inferred from filenames or backend version.",
+    "java_native_member_maps_exact": true,
+    "json_metadata_bytes": 171880,
+    "loaded_text_subset_count": 43,
+    "logical_bytes": 17769032040,
+    "member_count": 43,
+    "members": [
+      {
+        "bytes": 1662732800,
+        "relative": "minicpm47-les-hexagon.gguf",
+        "sha256": "a1e700ae07b0d46ccf06b3fc65da503ef3adaeaa149b741a3da04fb48d8f2f83"
+      },
+      {
+        "bytes": 88525,
+        "relative": "experts-htp-tiled/conversion.json",
+        "sha256": "496c542fba33d1970d4c7ebc63bb82038a2d279f43361eecadb4772139091b7c"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_000.bin",
+        "sha256": "39bedf69993e9a75123e5121db5e23363b5cb5f9358df1916b45592d3be0148a"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_001.bin",
+        "sha256": "ef776315f0c1c114570658600c72f37a0cfbb8855ec4dcc38f2e2ce3b4525f7b"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_002.bin",
+        "sha256": "668153f5f6e571ffb123170bbeaa45887186eec6072fc86cf49f24a941bb5a42"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_003.bin",
+        "sha256": "05ed42c976ada4c25dce8f91335669ed41038ff3fa6368bddfb229364be1d978"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_004.bin",
+        "sha256": "fad96b2bf3c4da7e5137c5d884a93fa41b884a43852d7187bd253e6efc8d5381"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_005.bin",
+        "sha256": "2fac188aacc70eeac620f40f08d3f4ba40322e00a9b36d03f6a7de4449a7a3f7"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_006.bin",
+        "sha256": "549683799a925890eda918cfc40b5706ecd297f4196aec5796a836aacfef16ad"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_007.bin",
+        "sha256": "164c4feaac4c8e893626bfa8f2eefbdd74ef26eccca5c985469ea6de7512c762"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_008.bin",
+        "sha256": "e369209e2e3b667cf1b0f2f1915e391847ba947b3acc3452d47323c4a8ad1b64"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_009.bin",
+        "sha256": "3324d81cb74dd9aef3e857d6577a6ec80772984e14796351b05c7525eb7d7e69"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_010.bin",
+        "sha256": "dcd5700364c1c325f693a5f8076043675b63eddb83d1fe8622259befaf382471"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_011.bin",
+        "sha256": "2bf59007354ebd602b1042b09c1c6a2ce0d61ec27f287c62a8eff0293ca28546"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_012.bin",
+        "sha256": "80b85bcab2c0e4364d3719c3d62174aab6d8419ed60d9cff705bae161973694b"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_013.bin",
+        "sha256": "314fe7f4b3577d9506481e649021af06580d3dc0d855bb48f2dbe53be470a3c2"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_014.bin",
+        "sha256": "73735ea9bf860b6e4dbb53b92c959f114787b15e9584228c0030736c43188def"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_015.bin",
+        "sha256": "95e28b6bbc7609596850fbd3d0d82a1b98c5d95c6ab7b5ac2c960e25ce14e93d"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_016.bin",
+        "sha256": "8ec167850ebb0344a7327f9ed095593fb8346c389125a7116cbf4b9a48452d5e"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_017.bin",
+        "sha256": "762b6339880266f28fe25e2cb5b10bafe1b61003e30b0612ecf5c906c97c0a59"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_018.bin",
+        "sha256": "72da8498a5d4df73db3a711560a751cb5aed7cad1e573cf30eed6c8ac19b8b79"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_019.bin",
+        "sha256": "0caacf1ba166fd464ffc13901f0f9dfca219e59c76bd3f1b75e223c4ca90412d"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_020.bin",
+        "sha256": "622fdf8a0f001c1e85753845bf2d58d153e5516846b8c2fab12d8cbf69688011"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_021.bin",
+        "sha256": "f52d022dfa9c70ba0cdaff594ef7ac6a766a7dc4b75cc511a648641c55089ab4"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_022.bin",
+        "sha256": "0f17be99d8899d5d8e2b5a41b846c8ca9c1a681f5fb4938c03cae165a10939d1"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_023.bin",
+        "sha256": "672038bf623fe9dcfc06d6dba42d8d85bab493847d8cf15599087e93c95f98be"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_024.bin",
+        "sha256": "faf08cbbaf9dff141f4439a0a7fac85ab69db91e17e25c622abb7969e26379de"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_025.bin",
+        "sha256": "74360adc82ceab0b2c3b84ab8a4d80d0efc79c38c001eec71d29bd2736b42685"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_026.bin",
+        "sha256": "85e38dd77c2cde0d63429d3c5f6e970d1fc4bf0798bbd8af10e5fd1eef564a37"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_027.bin",
+        "sha256": "7eea92793b1409a4a00a156343fa66b8b681651d19d23de9cefe0e67901b6459"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_028.bin",
+        "sha256": "ca124171be244b6102816da8320dae2c94da04a807b91710d5b06e04f9181a6a"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_029.bin",
+        "sha256": "8587de267bbef8135aa584f65ca0be0f19941be4a299c6bdc0ebd54e773fcca9"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_030.bin",
+        "sha256": "86fc95e02706f57840d0d3abb195f527027af132504276e284c7239f109f6848"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_031.bin",
+        "sha256": "a182e7163fd55fd21f36fcaff7557afa06f76e98b3ccfbe46cb9d2af7f5c51cb"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_032.bin",
+        "sha256": "0b4965fd84250db058071415804a76e8417c243f311ab8c4bba5711a3dff4d1f"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_033.bin",
+        "sha256": "3ea40d0564c5c721d82d64d5f281bfe1ca800026408bec624c5e5a87a0ad2992"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_034.bin",
+        "sha256": "63251dcf0f5f886ee8736f4ab69aa466d6e848260f31dfcb5edf3eb2f10534b1"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_035.bin",
+        "sha256": "c4d122211a47c9a3bb88c7f642aeeb7a46f9e06dd345f5735576d022e550e91c"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_036.bin",
+        "sha256": "e64c4ac4310263cd448350666d8cdb0e1d6ccc51d444904886727a7a8fd53ef1"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_037.bin",
+        "sha256": "42925fb3a5fe60d616d15f55ba3cf835bcbc0bb24fadd5aac925c645f6e303e0"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_038.bin",
+        "sha256": "4261755d79789260b162756b0358b198be8fe6a7205bbd6bf8e46ab937fcb6bd"
+      },
+      {
+        "bytes": 402653184,
+        "relative": "experts-htp-tiled/layer_039.bin",
+        "sha256": "42c2f86ab712ab80515022159511799471a39631ac4e91630617b9256efdb6b6"
+      },
+      {
+        "bytes": 83355,
+        "relative": "experts-htp-tiled/manifest.json",
+        "sha256": "d4feea25ede7712353b6cddb09e4ef5dc292a7e1a22238c633de4dc4bf0d2b2c"
+      }
+    ],
+    "original_manifest_count": 45,
+    "quantization_bit_width_independently_decoded": false,
+    "quantization_label": null,
+    "resident_gguf_bytes": 1662732800
+  },
+  "historical_sample": {
+    "version_code": 515,
+    "model_rounds_reported": 2,
+    "accepted_actions": 1,
+    "action_attempts": 2,
+    "goal_verified": false,
+    "error": "NOTALLY_EDIT_COMMIT_ORIGINAL_NEW_NOTE_CHILD",
+    "model_preparation_elapsed_ms": 31976,
+    "preparation_is_inference_latency": false,
+    "native_original_inference_receipt_available_in_captured_graph": false,
+    "ttft_ms": null,
+    "decode_tokens_per_second": null,
+    "model_cleanup_known": true,
+    "model_process_exit_observed": true,
+    "model_exit_code": 0
+  },
+  "source_files": [
+    "source/src/org/trillionnium/hepta/local/ModelProfile.java",
+    "source/src/org/trillionnium/hepta/local/Mobi047Pins.java",
+    "source/native/runtime-candidates/mini47_retirement/source/MINI47_PINS.h",
+    "source/native/runtime-candidates/mobi047/controller-runtime.cpp"
+  ],
+  "model_weights_opened": 0,
+  "model_executions": 0,
+  "phone_operations": 0,
+  "deletions": 0,
+  "fresh_retirement_admission": false,
+  "mini5_sole_phone_weights_retained_for_matched32": true,
+  "unpublished_source_evidence": [
+    {
+      "name": "mobi047/pins.json",
+      "bytes": 1174,
+      "sha256": "006a3d580bfa1b2bd10fa684d87767519c72c6eb4b3720ee17523af69869714d",
+      "contents_distributed": false,
+      "reason": "Original fixed provenance metadata retained locally; this file is outside the reviewed public source projection."
+    }
+  ]
+}

@@ -1,74 +1,72 @@
 {
+  "all_production_java_bytes_match_actual584": true,
   "all_production_java_included": true,
-  "build_time_recorded_installed_predecessor_version": 579,
   "complete_private_manifest": {
-    "bytes": 349611,
-    "sha256": "5f26c872d9e4d90a65c0a3dc940dfb16066b3a84e08929932def87077ced9036"
+    "bytes": 351030,
+    "sha256": "a54404639dcaf47454124dd80107d71e8d33472cca3a5165b3569b96ef6ecb7d"
   },
-  "complete_source_count": 1884,
+  "complete_source_count": 1892,
   "expected_full_application_jar": {
-    "bytes": 7237585,
-    "sha256": "d8e5486482092701e5f12f960044368fcd5c91d3e8e3ef3a1e19ffcb83fd180a"
+    "bytes": 7316977,
+    "sha256": "81d06b8a6bb6df926c6c6bc0783382ebd27332917b7f5ea34825435df902e639"
   },
-  "full_application_class_count": 2445,
+  "full_application_class_count": 2468,
   "model_executions": 0,
   "model_weights_distributed": false,
-  "native_historical_packaging_carrier_version": 535,
+  "native_all_bytes_equal582": true,
   "native_maintenance_execution_admitted": false,
   "native_members": 73,
-  "native_recompiled_for_this_release": false,
-  "native_source_byte_parent_version": 570,
-  "new_host_producer_exclusion": {
-    "bytes": 15288,
-    "path": "native/runtime-candidates/mini47_retirement/producer/BUILD_ANDROID_r4.py",
-    "reason": "absolute private build locations; retained locally, not required by public Java/DEX rebuild",
-    "sha256": "0ef9bca29d02184005813c287f5dbacee54e3336e39b92f24d49b70ec4245abe"
-  },
-  "original71_native_preserved": true,
-  "passive_maintenance_native_members": 2,
   "phone_operations": 0,
+  "preserved_actual582_business_sources": 17,
   "private_excluded_member_count": 1141,
-  "private_excluded_members_unchanged_from_direct580": true,
+  "private_excluded_members_unchanged_from582": true,
+  "private_gold_distributed": false,
   "private_phone_captures_distributed": false,
   "private_qualification_assets_distributed": false,
-  "production_sources_rewritten": false,
-  "public_git_base_commit": "95be0420e0d6b5c80a1e0dc1d6d3d7c6ca579143",
-  "public_git_base_tree": "3f7d00f2cf676ffdc7b132a7e292d4d429fe1cfc",
-  "public_git_comparison_revision": 2,
-  "public_git_comparison_version": 581,
-  "public_git_parent_late_bound_at_fresh_CAS": true,
-  "public_java_source_count": 543,
-  "public_projection_source_bytes_match_actual_build": true,
+  "production_java_rewritten": false,
+  "public_git_base_commit": "8f6d16e73c5e2064baa48d9b85a904281af4517f",
+  "public_git_base_tree": "e045bec0d498a36e57f980594678fd269cc14cae",
+  "public_java_source_count": 550,
   "public_rebuild_scope": {
     "application_dex": "exact classes.dex bytes",
-    "application_jar": "exact full JAR SHA256",
-    "application_java_classes": "exact full application class map",
-    "compiled_manifest_resources": "exact resource member bytes",
-    "device_acceptance": "separate original installation and same-version business receipts required",
-    "runtime_and_native": "exact externally provided pinned 94 runtime members including all 73 native members",
-    "signing": "not performed by public build",
-    "unsigned_apk": "public diagnostic APK; private qualification assets omitted and build identity explicitly projected",
+    "application_jar": "exact full JAR SHA256 and all2468 class map",
+    "compiled_manifest_resources": "exact resource bytes",
+    "phone_acceptance": "separate original same-version receipts required",
+    "public_corpus": "synthetic1060B replaces private6894B; not a quality-equivalent benchmark dataset",
+    "runtime_and_native": "externally provided pinned94 including all73 native members",
+    "signing": "not performed by public builder",
+    "unsigned_apk": "public diagnostic identity and synthetic corpus; private qualification assets omitted",
     "whole_private_apk_reproduction_claimed": false
   },
-  "public_source_count": 743,
-  "public_source_delta_from_direct580": {
-    "added": 0,
-    "changed": 21,
-    "removed": 0,
-    "unchanged": 722
-  },
-  "public_source_delta_from_git581": {
-    "added": 0,
-    "changed": 18,
-    "removed": 0,
-    "unchanged": 725
-  },
-  "runtime_bytes_match_actual582": true,
+  "public_source_count": 751,
+  "public_synthetic_assets": 1,
+  "recorded_installed_predecessor_version": 582,
+  "revision": 1,
+  "root_fresh_cas_required": true,
   "runtime_members": 94,
   "runtime_payloads_distributed": false,
-  "schema": "hepta.public582.source-boundary.v1",
+  "schema": "hepta.public584.source-boundary.v1",
   "signing_credentials_distributed": false,
-  "source_parent_version_code": 580,
-  "source_parent_was_installed_at_build": false,
-  "version_code": 582
+  "source_delta_from_published582": {
+    "added": 8,
+    "changed": 6,
+    "removed": 0,
+    "unchanged": 737
+  },
+  "source_parent_version_code": 582,
+  "source_parent_was_installed_at_build": true,
+  "source_projection_exceptions": {
+    "assets/local-tool-benchmark/corpus.json": {
+      "private_archived": {
+        "bytes": 6894,
+        "sha256": "4b9e5f2dbd457c89dae26c2266d6252cbaab78c452da8aaabeed0587558b4d33"
+      },
+      "private_bytes_distributed": false,
+      "public_synthetic": {
+        "bytes": 1060,
+        "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+      }
+    }
+  },
+  "version_code": 584
 }

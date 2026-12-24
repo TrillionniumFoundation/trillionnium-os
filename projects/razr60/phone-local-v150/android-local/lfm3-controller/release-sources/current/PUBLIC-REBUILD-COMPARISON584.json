@@ -1,0 +1,50 @@
+{
+  "actual_full_jar": {
+    "bytes": 7316977,
+    "sha256": "81d06b8a6bb6df926c6c6bc0783382ebd27332917b7f5ea34825435df902e639"
+  },
+  "added_members": [],
+  "all_steps_exit_zero": true,
+  "changed_common_members": [
+    "assets/hepta-build-identity.json",
+    "assets/local-tool-benchmark/corpus.json"
+  ],
+  "common_payload_members_equal_except_public_identity_and_synthetic_corpus": true,
+  "complete_class_members": 2468,
+  "excluded_private_qualification_members": [
+    "assets/litert021-qualification/case-01-initial.json",
+    "assets/litert021-qualification/case-02-after-clear.json",
+    "assets/litert021-qualification/case-03-rejected-completion.json"
+  ],
+  "native_members": 73,
+  "native_members_equal_actual584": 73,
+  "original_build_result": {
+    "bytes": 4506,
+    "sha256": "d19f17ec2ff9e43fa2946e7fd97e51675460bdfdf5686060bd430f6b795e7197"
+  },
+  "passed": true,
+  "private_corpus_included": false,
+  "private_unsigned_apk": {
+    "bytes": 80357668,
+    "sha256": "f16fd5869a243b7fdda32bc885287670fd3d5371b256bb12d9d61bd3a4f55ec5"
+  },
+  "public_corpus": {
+    "bytes": 1060,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "public_full_jar": {
+    "bytes": 7316977,
+    "sha256": "81d06b8a6bb6df926c6c6bc0783382ebd27332917b7f5ea34825435df902e639"
+  },
+  "public_phone_operations": 0,
+  "public_unsigned_apk": {
+    "bytes": 80113319,
+    "sha256": "d42703e82ced9ee160bef5357547cda38f92577a77e377281767af3f1f3051b8"
+  },
+  "runtime_members": 94,
+  "schema": "hepta.public584.rebuild-artifact-comparison.v1",
+  "signing_performed_by_public_rebuild": false,
+  "steps": 8,
+  "whole_jar_equal": true,
+  "whole_private_apk_reproduction_claimed": false
+}

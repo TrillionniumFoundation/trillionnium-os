@@ -1,6 +1,6 @@
 # 手机内执行链与能力边界
 
-本说明对应已构建签名的 581 r2 源码；实际手机证据来自 579，581 尚未安装。源码存在、HOST 合同成立和手机业务通过分别记录。
+本说明对应已完整构建、通过 HOST 资格并签名的 584 源码。584 直接保留实际 582 的 17 份业务增强及全部 73 个原生成员；本材料最新已核手机记录仍为 582，584 安装和业务待原件。源码存在、HOST 合同成立、安装和手机业务通过分别记录。
 
 ## 正常手机任务如何完成
 
@@ -39,3 +39,9 @@ GeneralAppSession、GeneralAppTarget、GeneralAppNoteFields、ProductSearchWorkf
 当前 Qwen 用文本与 AX，未准入视觉 projector；Sico-GUI、GUI-Owl 等 profile 已有代码和协议，不等于它们已通过手机业务。两份新增原生维护助手仅被动打包，不自动授予退休、删除或清理 authority。
 
 业务成功、正常停止、当前资源 absence、失败后恢复和管理员维护是不同结果。不能删 marker、新造 noWorker、重用已过期 grant 或修改旧终态来制造成功。公开仓库不含 Phone 私有原文、凭据或模型权重。
+
+## 独立模型比较与 pending 生命周期
+
+LocalToolBenchmarkSession 只在当前 App 拥有的 BackgroundControlActivity 接收可见按钮事件，绑定不可变 corpus、owner、配置、运行 generation 与逐请求原件。schema-only grammar 只限制输出结构，不预填答案，不产生目标 App 输入。普通 Main 自然指令、GeneralAppSession、typed 工具与 Contacts 的权限边界保留。
+
+停止、超时、begin 失败及进程死亡均保留原阶段。新的恢复 Client/Main/Contract 通过原 worker 身份、原生收据和独立 fresh absence 核验当前退出；恢复成功不补造历史 exit0 或语义正确。第 9 个 live pending marker 阻断未闭合实验与新业务并发，原 8 项历史安装归档的事实不变。详细计量、公开合成 corpus 与私有语料边界见 [BENCHMARK584.md](BENCHMARK584.md)。

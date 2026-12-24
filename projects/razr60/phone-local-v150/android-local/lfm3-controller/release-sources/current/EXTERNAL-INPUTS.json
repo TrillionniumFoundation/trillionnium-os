@@ -90,13 +90,13 @@
     "opencv-dex-derived-host-only.jar"
   ],
   "expected_application_dex": {
-    "bytes": 7773860,
-    "sha256": "c2353240b900f682f85220065ef64357973a156870ed329b409c5617089756a1"
+    "bytes": 7844412,
+    "sha256": "bc3d833ed11fc54ae843c81d7e5cf7bf32af10635cb99f5df5d515912b4cfe7c"
   },
   "expected_resources": {
     "AndroidManifest.xml": {
       "bytes": 9428,
-      "sha256": "1ef8038f7814aad2972ab831ea7d49ff53ed143daa3dc27afd8c06381b1160fa"
+      "sha256": "b0ae63528a76489a3ae1272eca93d234f3cf63e2d55e970fd25c744d81f69673"
     },
     "res/xml/hepta_accessibility_service.xml": {
       "bytes": 648,
@@ -652,6 +652,12 @@
     "lib/arm64-v8a/libhepta_mini47_retire.so": {
       "bytes": 64656,
       "sha256": "5d3071d10245e63121242ef8f1c94b5174a848561fcbfe3d18442d53e0233a2b"
+    }
+  },
+  "public_asset_members": {
+    "assets/local-tool-benchmark/corpus.json": {
+      "bytes": 1060,
+      "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
     }
   },
   "replaced_native_members": {
@@ -1299,7 +1305,7 @@
     "retained_native_members": 58,
     "source_version_code": 538
   },
-  "schema": "hepta.public582.external-inputs.v1",
+  "schema": "hepta.public584.external-inputs.v1",
   "tools": {
     "aapt2": {
       "bytes": 6076216,
@@ -1322,5 +1328,5 @@
       "sha256": "f3d6af57b3fed5759de2b6dd9c8cc8ecd16d4b35a2c363d7250a7bb0cd97a089"
     }
   },
-  "version_code": 582
+  "version_code": 584
 }

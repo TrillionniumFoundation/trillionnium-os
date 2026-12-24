@@ -1,0 +1,104 @@
+{
+  "actual584_phone_cases": 0,
+  "actual_matched_requests": 0,
+  "all_original_public582_source_git_blobs_verified": true,
+  "application_classes": 2468,
+  "application_jar": {
+    "bytes": 7316977,
+    "sha256": "81d06b8a6bb6df926c6c6bc0783382ebd27332917b7f5ea34825435df902e639"
+  },
+  "complete_source_count": 1892,
+  "controller584_published": false,
+  "existing_external_sources_runtime_ocr_tests_preserved": true,
+  "existing_historical_version_reports_preserved": true,
+  "expected_base_commit": "8f6d16e73c5e2064baa48d9b85a904281af4517f",
+  "expected_base_tree": "e045bec0d498a36e57f980594678fd269cc14cae",
+  "fresh_root_CAS_required": true,
+  "git_mutations": 0,
+  "host_qualification": {
+    "bytes": 188498,
+    "sha256": "aafea107fa66573befccba157ce9d9f7184bddfc29b54d4347e80518a0d76bb5"
+  },
+  "installed584": false,
+  "java_sources": 550,
+  "latest582_phone_facts_preserved": true,
+  "latest_recorded_phone_version": 582,
+  "latest_remote582_documentation_used": true,
+  "native_members_equal_actual582": 73,
+  "parent_status": {
+    "bytes": 10002,
+    "sha256": "4ea41023b851eb845cc01707aa692584df74305962faf42110e77618c0c46a01"
+  },
+  "planned_matched_requests": 32,
+  "preserved_actual582_business_sources": 17,
+  "private_corpus_distributed": false,
+  "private_gold_distributed": false,
+  "private_phone_originals_distributed": false,
+  "public_artifact_comparison": {
+    "bytes": 1711,
+    "sha256": "b086a77c11709c6721594d47afe57f9f87639feed3abfdbd69c2d672fc5d89c7"
+  },
+  "public_metadata": {
+    "EXPECTED-APPLICATION-CLASSES.json": {
+      "bytes": 441663,
+      "sha256": "df656cc0beaf0f569228d97fcc346d53d961a44cd10de314fc2ec12ec225604d"
+    },
+    "EXTERNAL-INPUTS.json": {
+      "bytes": 50457,
+      "sha256": "bddefb3ac6e2b91ccf88c7a609235f345f3209db2d2a06ed0ec6bd320a9dbbda"
+    },
+    "PUBLIC-SOURCE-BOUNDARY.json": {
+      "bytes": 2813,
+      "sha256": "709dbb5f1465bc9ea1d861966cce109579610eb499a03d99d905d666555bdd21"
+    },
+    "PUBLIC-SOURCE-MANIFEST.json": {
+      "bytes": 137938,
+      "sha256": "8c8794c7ddab60b97c6031cd16a9b79f702cddf8caa8284e55cd8c9cc11f2213"
+    },
+    "build/build_public.py": {
+      "bytes": 16045,
+      "sha256": "7b6bb6a50ffef370653e2025aa7ffd846dc941708dfc9efcd6562010065ca031"
+    },
+    "build/verify_public_source.py": {
+      "bytes": 4316,
+      "sha256": "377aa52f0ecbb6c24a233217bf800bb7eaad0efbe0e518104d7ac25c79f870fa"
+    }
+  },
+  "public_qualification_summary": {
+    "bytes": 3713,
+    "sha256": "ab63c586c1916083982e77719b6acb92b954f6e40195fa3396ca96cd36243d83"
+  },
+  "public_rebuild_result": {
+    "bytes": 4506,
+    "sha256": "d19f17ec2ff9e43fa2946e7fd97e51675460bdfdf5686060bd430f6b795e7197"
+  },
+  "published_by_this_preparation": false,
+  "schema": "hepta.public584.publication-candidate-receipt.v1",
+  "signature_result": {
+    "bytes": 4939,
+    "sha256": "b89704b492f1a5af4d5e47c87d0e43641781be26e02047d6d52984c954e61bfa"
+  },
+  "signed_apk": {
+    "bytes": 80375972,
+    "sha256": "7a91674c679a23e31a61896ac37c26276d67836da290037ae03cadb6bc428fbd"
+  },
+  "source_bundle_scope": "All 751 public text sources, exact public build tools/input manifests, current redacted documentation and release reports; no runtime binaries, model weights, signing credentials, private corpus or GOLD.",
+  "source_count": 751,
+  "source_delta_from_published582": {
+    "added": 8,
+    "changed": 6,
+    "removed": 0,
+    "unchanged": 737
+  },
+  "source_parent_version": 582,
+  "source_parent_was_installed_at_build": true,
+  "status": {
+    "bytes": 11933,
+    "sha256": "4ae721847f9f86d657f832befe7ea452e1339d19603801bb419ac472c858785c"
+  },
+  "synthetic_corpus": {
+    "bytes": 1060,
+    "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
+  },
+  "version_code": 584
+}

@@ -79,6 +79,23 @@ public final class DecisionGrammar {
         DecisionGrammar grammar=new DecisionGrammar(permit,frame);permit.bindGrammar(frame,grammar);return grammar;
     }
 
+    /** Only this fresh diagnostic owner can bind the answer-independent JSON language. */
+    private DecisionGrammar(LocalToolBenchmarkSession.Permit permit,LocalInference.CurrentObservation observation){
+        permit.requireGrammarCreation(observation);
+        lfm3Tools=null;visualImageSha256=null;visualWidth=0;visualHeight=0;
+        pageFacts=Collections.emptyMap();doneStatuses=Collections.emptySet();successAllowed=false;
+        submitNodes=Collections.emptySet();fixedIntentTargets=Collections.emptyMap();appLabels=null;
+        authorization=permit.authorizationFrame();schema=LocalToolBenchmarkContract.SCHEMA;
+        scrollDirections=Collections.emptyMap();observationId=observation.observationId;currentPackage=observation.packageName;
+        targets=ObservedTargetLabels.create(ObservedTargetLabels.SCHEMA,observationId,currentPackage,Collections.<String,String>emptyMap());
+        actions=Collections.emptyList();text=LocalToolBenchmarkContract.grammar();
+        sha256=MobiMindContract.sha(text.getBytes(StandardCharsets.UTF_8));
+    }
+    static DecisionGrammar createLocalToolBenchmark(LocalToolBenchmarkSession.Permit permit,LocalInference.CurrentObservation observation){
+        if(permit==null||observation==null)throw new IllegalArgumentException("original diagnostic permit and current own-control evidence required");
+        DecisionGrammar grammar=new DecisionGrammar(permit,observation);permit.bindGrammar(observation,grammar);return grammar;
+    }
+
     /** A separate planning-only protocol has no legacy node or terminal domain. */
     private DecisionGrammar(NativeSearchSession.Offer offer,TaskAuthorization.Frame authorization,String text){
         this.lfm3Tools=null;visualImageSha256=null;visualWidth=0;visualHeight=0;
