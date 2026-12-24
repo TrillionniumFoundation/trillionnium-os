@@ -119,5 +119,12 @@
     "files_removed": 14498,
     "logical_bytes_removed": 622111440,
     "net_filesystem_gain_claimed": false
+  },
+  "host_unselected_gemma_weight_retired": {
+    "completed": true,
+    "files_removed": 1,
+    "logical_bytes_removed": 2481831936,
+    "phone_operations": 0,
+    "net_filesystem_gain_claimed": false
   }
 }
