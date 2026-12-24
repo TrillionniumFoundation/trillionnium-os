@@ -1,5 +1,7 @@
 package org.trillionnium.hepta.local;
 
+import org.trillionnium.hepta.background.GeneralAppCalendarRoundedScope;
+
 import android.content.Context;
 import android.hardware.display.DisplayManager;
 import android.os.SystemClock;
@@ -351,6 +353,7 @@ final class GeneralAppResource {
             long deadline=preparedBackDeadline(now,expires,window.expiresElapsedMs,originalDeadline);
             JSONObject request=new JSONObject().put("version",org.trillionnium.hepta.background.GeneralAppVisualRequest.VERSION)
                     .put("op",calendarChild==null?org.trillionnium.hepta.background.GeneralAppVisualRequest.PREPARE:
+                            calendarChild.roundedPanel?org.trillionnium.hepta.background.GeneralAppVisualRequest.ROUNDED_PREPARE:
                             org.trillionnium.hepta.background.GeneralAppVisualRequest.PANEL_PREPARE).put("request_id",UUID.randomUUID().toString())
                     .put("generation",generation).put("deadline_elapsed_ms",deadline).put("package",selected.target.packageName)
                     .put("target_sha256",selected.target.sha256).put("display_scope_sha256",scope.sha256)
@@ -392,9 +395,14 @@ final class GeneralAppResource {
                         "calendar_panel_layout_sha256","calendar_panel_pixels_sha256"})
                     if(!request.getString(field).equals(input.getString(field)))
                         throw new IllegalStateException("GENERAL_CALENDAR_PANEL_RECEIPT_"+field);
+                boolean rounded=org.trillionnium.hepta.background.GeneralAppVisualRequest.roundedOperation(request.getString("op"));
+                String expectedScope=rounded?GeneralAppCalendarRoundedScope.REVISION:GeneralAppCalendarPanel.REVISION;
                 if(request.getInt("calendar_panel_top")!=input.getInt("calendar_panel_top")
-                        ||!GeneralAppCalendarPanel.REVISION.equals(input.getString("pixel_freshness_scope")))
+                        ||!expectedScope.equals(input.getString("pixel_freshness_scope")))
                     throw new IllegalStateException("GENERAL_CALENDAR_PANEL_RECEIPT_SCOPE");
+                if(rounded?!GeneralAppCalendarRoundedScope.SHAPE_SHA256.equals(input.getString("calendar_rounded_shape_sha256")):
+                        input.has("calendar_rounded_shape_sha256"))
+                    throw new IllegalStateException("GENERAL_CALENDAR_ROUNDED_RECEIPT_SCOPE");
             }
             for(String field:new String[]{"request_id","generation","attempt_id","owner_task_id","owner_sha256","model_run_id",
                     "observation_id","graph_sha256","window_set_sha256","target_sha256","display_scope_sha256","image_sha256","pixels_sha256"})
@@ -423,7 +431,8 @@ final class GeneralAppResource {
             private PreparedVisual(JSONObject request,JSONObject proof,GeneralAppVisualCapture source,WindowOwnership window,
                     GeneralAppCalendarDateTool.Child calendarChild)throws Exception {
                 this.request=new JSONObject(request.toString());this.source=source;this.window=window;this.calendarChild=calendarChild;
-                if((calendarChild!=null)!=request.has("calendar_grant_id"))
+                if((calendarChild!=null)!=request.has("calendar_grant_id")
+                        ||(calendarChild!=null&&calendarChild.roundedPanel)!=org.trillionnium.hepta.background.GeneralAppVisualRequest.roundedOperation(request.getString("op")))
                     throw new IllegalStateException("GENERAL_CALENDAR_PANEL_PRIVATE_REQUEST_SCOPE");
                 id=proof.getString("preparation_id");preparedAt=proof.getLong("prepared_elapsed_ms");
                 inputDeadline=proof.getLong("input_deadline_elapsed_ms");requestDeadline=request.getLong("deadline_elapsed_ms");
@@ -477,6 +486,7 @@ final class GeneralAppResource {
                 fresh.requireFor(source,this);entered=true;
                 JSONObject commit=new JSONObject(request.toString()).put("op",calendarChild==null?
                         org.trillionnium.hepta.background.GeneralAppVisualRequest.CLICK:
+                        calendarChild.roundedPanel?org.trillionnium.hepta.background.GeneralAppVisualRequest.ROUNDED_CLICK:
                         org.trillionnium.hepta.background.GeneralAppVisualRequest.PANEL_CLICK)
                         .put("request_id",UUID.randomUUID().toString()).put("preparation_id",id)
                         .put("fresh_observation_id",fresh.id).put("fresh_capture_started_elapsed_ms",fresh.requested)

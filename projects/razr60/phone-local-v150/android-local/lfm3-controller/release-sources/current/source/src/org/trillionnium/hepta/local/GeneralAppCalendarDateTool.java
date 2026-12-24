@@ -1,5 +1,7 @@
 package org.trillionnium.hepta.local;
 
+import org.trillionnium.hepta.background.GeneralAppCalendarRoundedScope;
+
 import android.os.SystemClock;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
@@ -469,6 +471,7 @@ final class GeneralAppCalendarDateTool {
         final GeneralAppCalendarGeometry.Reading reading;
         final GeneralAppCalendarPanel panel;
         final String panelPixelsSha256;
+        final boolean roundedPanel;
         private final String node,label,boxesSha;
         private final GeneralAppCalendarOpenForm originalOpenForm;
         private ActionDecision action;
@@ -499,13 +502,56 @@ final class GeneralAppCalendarDateTool {
                     }
                 }
                 panel=eligible;
-                panelPixelsSha256=panel==null?null:source.panelPixels(panel);
+                GeneralAppVisualCapture.PixelRead pixels=panel==null?null:source.selectPanelPixels(panel,roundedLayout());
+                panelPixelsSha256=pixels==null?null:pixels.panel;roundedPanel=pixels!=null&&pixels.rounded;
             } else {
                 need(node!=null&&label!=null&&semantics==null&&reading==null&&grant.openingForm(view).date.id.equals(node),
                         "OPEN_DATE_SOURCE_BINDING");
                 originalOpenForm=GeneralAppCalendarOpenForm.inspect(view.graph.json(),view.graph.window.id,node);
-                requireOpenTarget(view,view.graph.nodes.get(node));boxesSha=null;panel=null;panelPixelsSha256=null;
+                requireOpenTarget(view,view.graph.nodes.get(node));boxesSha=null;panel=null;panelPixelsSha256=null;roundedPanel=false;
             }
+        }
+        /** V2 eligibility is narrower than the original complete AX panel:
+         * one fixed viewport/role geometry and no OCR box in either cap. */
+        private boolean roundedLayout()throws Exception {
+            if(panel==null||!GeneralAppCalendarRoundedScope.geometry(panel.width,panel.height,panel.top)
+                    ||view.evidence.getJSONArray("nodes").length()!=30)return false;
+            JSONObject p=panel.evidence();
+            String[] roles={"excluded_top_background","close","title","filter","list","viewport_month","footer"};
+            int[][] bounds={{0,0,1224,169},{0,169,174,301},{174,169,1050,301},{856,327,1188,408},
+                    {0,508,1224,2896},{0,508,1224,613},{0,2896,1224,2992}};
+            for(int i=0;i<roles.length;i++){
+                JSONArray actual=p.getJSONObject(roles[i]).getJSONArray("bounds");
+                for(int j=0;j<4;j++)if(actual.getInt(j)!=bounds[i][j])return false;
+            }
+            JSONArray nodes=view.evidence.getJSONArray("nodes");
+            for(int i=0;i<nodes.length();i++){
+                JSONObject n=nodes.getJSONObject(i);String path=n.getString("path");
+                if(!path.equals("0")&&!path.equals("0/0")&&!path.equals("0/1")&&!path.equals("0/2")
+                        &&n.getJSONArray("bounds").getInt(1)<301)return false;
+            }
+            JSONArray all=boxes(semantics);
+            for(int i=0;i<all.length();i++){
+                JSONArray r=all.getJSONObject(i).getJSONArray("bounds_ltrb");
+                if(GeneralAppCalendarRoundedScope.intersectsExcluded(r.getInt(0),r.getInt(1),r.getInt(2),r.getInt(3)))return false;
+            }
+            return true;
+        }
+        String pixelScope(){return roundedPanel?GeneralAppCalendarRoundedScope.REVISION:GeneralAppCalendarPanel.REVISION;}
+        JSONObject roundedEvidence()throws Exception {
+            need(roundedPanel&&panel!=null,"ROUNDED_SCOPE_SELECTED_BY_ORIGINAL_CHILD");
+            return new JSONObject().put("schema",GeneralAppCalendarRoundedScope.SCHEMA)
+                    .put("revision",GeneralAppCalendarRoundedScope.REVISION).put("shape_id",GeneralAppCalendarRoundedScope.SHAPE_ID)
+                    .put("shape_sha256",GeneralAppCalendarRoundedScope.SHAPE_SHA256)
+                    .put("width",panel.width).put("height",panel.height).put("top",panel.top)
+                    .put("radius",GeneralAppCalendarRoundedScope.RADIUS).put("white_cap_rows",GeneralAppCalendarRoundedScope.WHITE_CAP_ROWS)
+                    .put("excluded_pixel_count",GeneralAppCalendarRoundedScope.EXCLUDED_PIXELS)
+                    .put("row_exclusions_per_side",new JSONArray(GeneralAppCalendarRoundedScope.cuts()))
+                    .put("complete_panel_layout_sha256",panel.sha256).put("calendar_reading_sha256",reading.sha256)
+                    .put("actual_node_count",30).put("all_ocr_boxes_outside_excluded_caps",true)
+                    .put("source_contour_verified",true).put("each_fresh_capture_revalidates_contour",true)
+                    .put("complete_native_rectangle_occlusion_retained",true).put("mask_derived_from_pair_difference",false)
+                    .put("caller_supplied_mask",false).put("grants_input_authority",false);
         }
         /** Only this live typed date Child owns the derived scope. A wire
          * rectangle or saved evidence cannot construct or renew this object. */

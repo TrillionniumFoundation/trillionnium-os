@@ -822,7 +822,7 @@ public class MainActivity extends Activity implements LocalTaskSession.Listener,
             "Qwen4 35B-A3B · Q3 Compact v2（文本实验）\n通用后台工具 · 完整43文件模型包 · 可用内存门槛约7.85 GiB",
             "Sico-GUI 2B · 语言 NPU + 图像 GPU（仅观察，待实测）\nQ4_K_M + F16 视觉投影 · 可用内存门槛 4.5 GiB",
             "Sico-GUI 2B · 图像工具（通用后台任务，实验）\nQ4_K_M + F16 视觉投影 · 可用内存门槛 4.5 GiB",
-            "GUI-Owl 1.5 2B · 图像辅助界面工具（4K上下文，实验）\nQ4_0 + Q8 视觉投影 · 冷启动可用内存门槛 4.5 GiB","Gemma 4 E2B · GPU（4K 工具调用候选）\n应用任务效果待验收；按本次资格固定内存门槛","Gemma 4 E2B · GPU（2K 工具调用候选）\n启动可用内存门槛 3.25 GiB；应用任务效果待验收","MiniCPM5 15B-A2.5B · Hexagon NPU（独立候选）\n完整29文件包 · 启动可用内存至少6.5 GiB · 尚待本机推理验收"};
+            "GUI-Owl 1.5 2B · 图像辅助界面工具（4K上下文，实验）\nQ4_0 + Q8 视觉投影 · 冷启动可用内存门槛 4.5 GiB","Gemma 4 E2B · GPU（4K 工具调用候选）\n应用任务效果待验收；按本次资格固定内存门槛","Gemma 4 E2B · GPU（2K 工具调用候选）\n启动可用内存门槛 3.25 GiB；应用任务效果待验收","MiniCPM5 15B-A2.5B · Hexagon NPU（独立候选）\n完整29文件包 · 启动可用内存至少6.5 GiB · 本机笔记保存与重新打开流程已验证"};
         final ModelProfile[] profiles={ModelProfile.LFM3,ModelProfile.LFM3,ModelProfile.LFM25_8B_A1B,ModelProfile.LFM25_8B_A1B,
                 ModelProfile.GUI_OWL_4B,ModelProfile.LFM3_VL_2B,ModelProfile.QWEN35_4B,ModelProfile.QWEN35_4B,ModelProfile.LFM3_VL_2B,ModelProfile.MOBI047_35B,ModelProfile.GEMMA4_E2B_VL,ModelProfile.QWEN35_4B_FRAQTL_V2,ModelProfile.SICO_GUI_4B,ModelProfile.SICO_GUI_4B,ModelProfile.QWEN4_Q3_V2,ModelProfile.SICO_GUI_2B,ModelProfile.SICO_GUI_2B,ModelProfile.GUI_OWL_2B_Q8,ModelProfile.GEMMA4_E2B_LITERT021,ModelProfile.GEMMA4_E2B_LITERT021_2K,ModelProfile.MINICPM5_MOE_15B_Q3_COMPACT};
         final String[] computes={"npu","gpu","npu","gpu","npu","npu","npu","gpu","npu","npu","npu","npu","npu","npu","npu","npu","npu","npu","gpu","gpu","npu"};

@@ -1,5 +1,7 @@
 package org.trillionnium.hepta.local;
 
+import org.trillionnium.hepta.background.GeneralAppCalendarRoundedScope;
+
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -354,9 +356,10 @@ final class GeneralAppVisualCapture {
     private static String pixels(byte[] png,Geometry geometry,GeneralAppSession.Run run)throws Exception {
         return pixelRead(png,geometry,run,null).full;
     }
-    private static final class PixelRead {
-        final String full,panel;
-        PixelRead(String full,String panel){this.full=full;this.panel=panel;}
+    static final class PixelRead {
+        final String full,panel;final boolean rounded;
+        PixelRead(String full,String panel){this(full,panel,false);}
+        PixelRead(String full,String panel,boolean rounded){this.full=full;this.panel=panel;this.rounded=rounded;}
     }
     String panelPixels(GeneralAppCalendarPanel panel)throws Exception{
         if(calendarRead==null||panel==null||panel.width!=geometry.width||panel.height!=geometry.height)
@@ -369,7 +372,22 @@ final class GeneralAppVisualCapture {
         if(!pixelsSha256.equals(value.full))throw new IllegalStateException("GENERAL_CALENDAR_PANEL_SOURCE_PIXELS");
         return value.panel;
     }
+    PixelRead selectPanelPixels(GeneralAppCalendarPanel panel,boolean allowRounded)throws Exception {
+        if(calendarRead==null||panel==null||panel.width!=geometry.width||panel.height!=geometry.height)
+            throw new IllegalStateException("GENERAL_CALENDAR_PANEL_SOURCE");
+        requireStoredImage();
+        MobiMindPrivateFiles.Read held=MobiMindPrivateFiles.read(frame.image,VlmPins.IMAGE_BYTES_LIMIT,true);
+        if(!frame.imageSha256.equals(GeneralAppContract.sha(held.bytes)))
+            throw new IllegalStateException("GENERAL_CALENDAR_PANEL_SOURCE_BYTES");
+        PixelRead value=pixelRead(held.bytes,geometry,view.run,panel,allowRounded,false);held.unchangedPath();
+        if(!pixelsSha256.equals(value.full))throw new IllegalStateException("GENERAL_CALENDAR_PANEL_SOURCE_PIXELS");
+        return value;
+    }
     private static PixelRead pixelRead(byte[] png,Geometry geometry,GeneralAppSession.Run run,GeneralAppCalendarPanel panel)throws Exception {
+        return pixelRead(png,geometry,run,panel,false,false);
+    }
+    private static PixelRead pixelRead(byte[] png,Geometry geometry,GeneralAppSession.Run run,GeneralAppCalendarPanel panel,
+            boolean allowRounded,boolean requireRounded)throws Exception {
         int[] size=UiVenusInputContract.png(png);Bitmap decoded=null;
         if(size[0]!=geometry.width||size[1]!=geometry.height)throw new IllegalStateException("GENERAL_VISUAL_PNG_GEOMETRY_CHANGED");
         try {
@@ -383,8 +401,13 @@ final class GeneralAppVisualCapture {
             String full=GeneralAppVisualPixels.sha(geometry.width,geometry.height,argb,run::requireCurrent);
             if(panel!=null&&(panel.width!=geometry.width||panel.height!=geometry.height))
                 throw new IllegalStateException("GENERAL_CALENDAR_PANEL_GEOMETRY");
-            return new PixelRead(full,panel==null?null:GeneralAppVisualPixels.panelSha(
-                    geometry.width,geometry.height,panel.top,argb,run::requireCurrent));
+            boolean rounded=panel!=null&&(allowRounded||requireRounded)&&GeneralAppCalendarRoundedScope.supported(
+                    geometry.width,geometry.height,panel.top,argb,run::requireCurrent);
+            if(requireRounded&&!rounded)throw new GeneralAppObservation.StaleFrame("GENERAL_CALENDAR_ROUNDED_CONTOUR_CHANGED");
+            String panelSha=panel==null?null:rounded?GeneralAppCalendarRoundedScope.sha(
+                    geometry.width,geometry.height,panel.top,argb,run::requireCurrent):GeneralAppVisualPixels.panelSha(
+                    geometry.width,geometry.height,panel.top,argb,run::requireCurrent);
+            return new PixelRead(full,panelSha,rounded);
         } finally {if(decoded!=null)decoded.recycle();}
     }
     /** A different actual takeScreenshot callback, requested after the private
@@ -424,7 +447,8 @@ final class GeneralAppVisualCapture {
             BoundedPng bytes=new BoundedPng();if(!bitmap.compress(Bitmap.CompressFormat.PNG,100,bytes))
                 throw new IllegalStateException("GENERAL_VISUAL_FRESH_PNG_ENCODING");
             byte[] png=bytes.toByteArray();String sha=GeneralAppContract.sha(png);
-            PixelRead decoded=pixelRead(png,geometry,run,prepared.calendarChild==null?null:prepared.calendarChild.panel);
+            PixelRead decoded=pixelRead(png,geometry,run,prepared.calendarChild==null?null:prepared.calendarChild.panel,
+                    false,prepared.calendarChild!=null&&prepared.calendarChild.roundedPanel);
             String pixelSha=decoded.full,panelSha=decoded.panel;
             if(!prepared.matchesPixels(pixelSha,panelSha)){
                 if(calendarRead==null)throw new GeneralAppObservation.StaleFrame("GENERAL_VISUAL_FULL_IMAGE_PIXELS_CHANGED");
@@ -485,10 +509,12 @@ final class GeneralAppVisualCapture {
                     .put("old_ticket_deadline_elapsed_ms",prepared.inputDeadline)
                     .put("old_rpc_deadline_elapsed_ms",prepared.requestDeadline)
                     .put("capture_drained",pending.drained()).put("full_image_pixels_equal",source.pixelsSha256.equals(pixelsSha));
-            if(prepared.calendarChild!=null)out.put("pixel_freshness_scope",GeneralAppCalendarPanel.REVISION)
+            if(prepared.calendarChild!=null)out.put("pixel_freshness_scope",prepared.calendarChild.pixelScope())
                     .put("calendar_panel",prepared.calendarChild.panel.evidence())
                     .put("source_calendar_panel_pixels_sha256",prepared.calendarChild.panelPixelsSha256)
                     .put("rejected_calendar_panel_pixels_sha256",panelSha);
+            if(prepared.calendarChild!=null&&prepared.calendarChild.roundedPanel)
+                out.put("calendar_rounded_scope",prepared.calendarChild.roundedEvidence()).put("rounded_contour_verified",true);
             return out;
         }
     }
@@ -523,7 +549,8 @@ final class GeneralAppVisualCapture {
         }
         JSONObject evidence()throws Exception {
             JSONObject out=new JSONObject().put("schema",prepared.calendarChild==null?
-                    "hepta.general-app-fresh-visual-input.v1":"hepta.general-app-fresh-calendar-panel-input.v1")
+                    "hepta.general-app-fresh-visual-input.v1":prepared.calendarChild.roundedPanel?
+                    "hepta.general-app-fresh-calendar-rounded-panel-input.v2":"hepta.general-app-fresh-calendar-panel-input.v1")
                     .put("source_observation_id",source.frame.observationId).put("source_image_sha256",source.frame.imageSha256)
                     .put("source_pixels_sha256",source.pixelsSha256).put("fresh_observation_id",id).put("fresh_image_path",path.getPath())
                     .put("fresh_image_sha256",sha256).put("fresh_pixels_sha256",pixelsSha256).put("preparation_id",prepared.id)
@@ -533,11 +560,13 @@ final class GeneralAppVisualCapture {
                     .put("width",source.frame.width).put("height",source.frame.height).put("rotation",source.frame.rotation)
                     .put("different_real_capture",true).put("full_image_pixels_equal",source.pixelsSha256.equals(pixelsSha256))
                     .put("atomic_compare_and_dispatch",false);
-            if(prepared.calendarChild!=null)out.put("pixel_freshness_scope",GeneralAppCalendarPanel.REVISION)
+            if(prepared.calendarChild!=null)out.put("pixel_freshness_scope",prepared.calendarChild.pixelScope())
                     .put("calendar_panel",prepared.calendarChild.panel.evidence())
                     .put("source_calendar_panel_pixels_sha256",prepared.calendarChild.panelPixelsSha256)
                     .put("fresh_calendar_panel_pixels_sha256",panelPixelsSha256)
                     .put("calendar_panel_pixels_equal",prepared.matchesPixels(pixelsSha256,panelPixelsSha256));
+            if(prepared.calendarChild!=null&&prepared.calendarChild.roundedPanel)
+                out.put("calendar_rounded_scope",prepared.calendarChild.roundedEvidence()).put("rounded_contour_verified",true);
             return out;
         }
     }

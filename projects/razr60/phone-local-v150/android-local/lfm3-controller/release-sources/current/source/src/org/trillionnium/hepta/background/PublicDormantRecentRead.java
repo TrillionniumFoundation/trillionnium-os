@@ -208,6 +208,27 @@ final class PublicDormantRecentRead implements AutoCloseable {
         }
         requireCensus();
     }
+    /** Provisional parsing of this held explicit launcher leaf. finish() still
+     * constructs the complete OwnedPair and requires the full census before
+     * claim() can return it; this method grants no action or cleanup authority. */
+    boolean provisionalExplicitOwnedRow(PublicOwnGroupPhysicalFence.RecentRecord row){
+        requireFresh();
+        if(scopeOnly||!(target instanceof ExplicitProfileTarget)||leaf==null||row==null||row.task!=leaf.id)return false;
+        if(!PublicOwnGroupPhysicalFence.explicitReadonlyTypeOmitted(row,target))return false;
+        need(!claimed&&root!=null&&permission==null&&display>1
+                &&root.id>0&&leaf.id>0&&root.id!=leaf.id
+                &&root.token!=null&&leaf.token!=null&&!Objects.equals(root.token,leaf.token)&&!root.cookies.isEmpty()
+                &&root.display==display&&root.user==0&&root.parent==-1
+                &&leaf.display==display&&leaf.parent==root.id&&leaf.user==target.profile.userId&&leaf.uid==target.fullUid
+                &&row.root==root.id&&row.display==display&&row.user==leaf.user&&row.uid==leaf.uid
+                &&live.allIds.contains(root.id)&&live.allIds.contains(leaf.id),
+                "DORMANT_EXPLICIT_OWNED_PROVISIONAL_IDENTITY");
+        ProfileTaskPolicy.Leaf current=live.leaves.get(leaf.id);
+        need(current!=null&&current.parent==root.id&&current.display==display&&current.user==leaf.user
+                &&ProfileTargetForeground.matchesName(current.name,row),
+                "DORMANT_EXPLICIT_OWNED_PROVISIONAL_LIVE_JOIN");
+        return true;
+    }
     /** A selected row may be tentatively parsed, but no census leaves this
      * object until finish() runs every original complete pair/global check. */
     void requireOmittedRow(PublicOwnGroupPhysicalFence.RecentRecord row){

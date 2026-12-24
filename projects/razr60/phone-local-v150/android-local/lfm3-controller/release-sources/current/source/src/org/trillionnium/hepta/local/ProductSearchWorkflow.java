@@ -477,6 +477,11 @@ final class ProductSearchWorkflow {
     }
     private Frame await(Phase phase,boolean exactQuery)throws Exception{
         final long started=io.now(),end=Math.min(deadline,started+TRANSITION_MS);
+        // Keep the peer's independent twelve-read stage cap and total forty-five.
+        // Spread these reads over this original window; never extend its deadline.
+        final int stageBudget=Math.min(MAX_TRANSITION_CAPTURES,MAX_CAPTURES-captures);
+        need(stageBudget>0,"FRESH_CAPTURE_LIMIT");
+        final long sampleSpan=Math.max(0,end-started-2000);
         int transitionCaptures=0;
         JSONObject transition=new JSONObject().put("phase",phase.name()).put("exact_query_required",exactQuery)
                 .put("started_elapsed_ms",started).put("original_deadline_elapsed_ms",end)
@@ -484,8 +489,14 @@ final class ProductSearchWorkflow {
                 .put("selected",false).put("grants_action_authority",false);
         transitions.put(transition);
         try{
-            while(true){
-                requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");
+            for(int sample=0;sample<stageBudget;sample++){
+                final long due=started+(stageBudget==1?sampleSpan:sampleSpan*sample/(stageBudget-1));
+                while(true){
+                    requireCurrent();long now=io.now();need(now<end,"TRANSITION_DEADLINE");
+                    if(now>=due)break;
+                    io.pause(Math.min(100,due-now));
+                }
+                requireCurrent();need(end-io.now()>1000,"TRANSITION_DEADLINE");
                 need(transitionCaptures<MAX_TRANSITION_CAPTURES,"TRANSITION_CAPTURE_LIMIT");
                 transition.put("capture_calls",++transitionCaptures);
                 Frame frame=capture(end);boolean selected=false;
@@ -497,8 +508,8 @@ final class ProductSearchWorkflow {
                         selected=true;return frame;
                     }
                 }finally{if(!selected)frame.close();}
-                requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");io.pause(Math.min(100,end-io.now()));
             }
+            throw new IllegalStateException("PRODUCT_SEARCH_WORKFLOW_TRANSITION_CAPTURE_LIMIT");
         }finally{transition.put("finished_elapsed_ms",io.now());}
     }
     private void dispatch(Frame source,String action,Choice choice,String value,String role)throws Exception{
