@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.public586.notes-exit-facts.v1",
+  "checked_client_date": "2026-12-22",
+  "version_code": 586,
+  "phone_business": {
+    "workflow": "Notally create, edit, leave, reopen and exact AX readback",
+    "goal_verified": true,
+    "tool_workflow_complete": true,
+    "model_rounds": 1,
+    "accepted_tool_inputs": 5,
+    "physical_display_inputs": 0,
+    "external_model_used": false,
+    "overall_acceptance_passed": false,
+    "model_cleanup_known": false,
+    "process_exit_observed": false
+  },
+  "original_task_result": {
+    "bytes": 216623,
+    "sha256": "fb7d01cd44a8b981b5dbd61a989e1177a1f74a85977d6c23e83d7b5ec099f872"
+  },
+  "original_native_session": {
+    "bytes": 854,
+    "sha256": "92aa2da3beec1290a6e51ed169e666ab631024e70028001141a06ec5a085a1fa",
+    "requests_received": 1,
+    "requests_completed": 1,
+    "last_request_status": 0,
+    "model_hash_count": 1,
+    "sdk_init_count": 1,
+    "model_create_count": 1,
+    "sdk_destroy_rc": 0,
+    "sdk_deinit_rc": 0,
+    "control_done_delivered": 1
+  },
+  "original_app_session": {
+    "bytes": 2776,
+    "sha256": "91a4c413402cf2a81ac01dad8f1f4fe23c91620ccfadda582d9aceae7021e294",
+    "cleanup_classification": "exit_unobserved",
+    "term_destroy_attempts": 1,
+    "force_destroy_attempts": 1,
+    "process_exit_observed": false
+  },
+  "host_join_review": {
+    "bytes": 11357,
+    "sha256": "2cf0da80dcfd7bbc0c3b046e20cd309dd467cc7e52859bb76cea9ce5f78f293a",
+    "independent_full_business_consumer_rerun": false
+  },
+  "device_runtime": {
+    "capture": {
+      "bytes": 36107,
+      "sha256": "65b78843412f39b4c26fac3dd01fae8e1b9a4ae1e17e4c801f8c7d032157ac15"
+    },
+    "apk_and_app_mapping_identity_verified": true,
+    "physical_inputs": 0,
+    "signals_sent": 0,
+    "library_files_published": false,
+    "inspection": {
+      "bytes": 2440,
+      "sha256": "28fe951faa5f77b977d9b91eb7e446dffd6a4a81cea14b756d41289a78767bfe"
+    },
+    "finding": "The captured OEM Process.destroyForcibly calls destroy; UNIXProcess has no force override; mapped libopenjdk UNIXProcess_destroyProcess calls kill with signal 15.",
+    "historical_syscall_trace": false
+  },
+  "candidate_fix": {
+    "installed": false,
+    "production_source_modified": false,
+    "change": "After explicit SDK/model cleanup and terminal publication, preserve the status and use _exit to avoid library unload handlers; parent exit observation and generation cleanup remain mandatory.",
+    "source_sha256": "904136f3bd7a5cd457d9a18fe8d5e64bc0a5b25b1d0c342705c65fb243fd21a9",
+    "host_result": {
+      "bytes": 4722,
+      "sha256": "07d1b51ca7a2cfcf3c6ddbef544181bff7d391ec358a67ad78391dedb5af3212"
+    },
+    "host_cases_passed": 12,
+    "fake_sdk": true,
+    "actual_vendor_hang_site_proven": false,
+    "android_fix_acceptance_passed": false
+  },
+  "remaining": [
+    "Recover the retained worker with original identity and actual parent exit evidence.",
+    "Install and validate the next qualified lifecycle fix.",
+    "Complete same-version calculator, product, flight and controlled local-model benchmark acceptance.",
+    "Measure physical-screen concurrency, heat, unplugged operation and final model retention."
+  ],
+  "privacy": "Private task IDs, instruction text, account content, device identifiers, raw AX/screenshots, runtime binaries and weights are excluded."
+}
