@@ -1,6 +1,6 @@
-# Hepta 本地助手 — 584 源码与签名候选
+# Hepta 本地助手 — 584 已安装
 
-584 已完成完整构建、受影响范围 HOST 资格、独立公开重建和唯一标准签名。**本次发布材料尚未包含 584 正常安装或手机业务回执；最新已核手机记录仍为 582，包含 3 个完整业务通过案例、2 个 App。** 构建、签名、安装、业务和恢复分别记在 [STATUS.json](STATUS.json)。
+584 已正常安装，后台控制器已绑定实际安装身份并发布。Qwen3.5-4B Q4_0 / NPU / 8192 / 4 的配置与完整权重，以及偏好、无障碍、历史和归档保全通过；安装时主屏、外屏及业务输入均为 0。**本次归档尚未收录 584 完整业务或匹配比较成绩；582 的 3 个完整业务案例继续保留原执行版本。** 最新分阶段状态见 [STATUS.json](STATUS.json)，安装原件摘要见 [PHONE-INSTALLATION584.json](PHONE-INSTALLATION584.json)。
 
 日常入口见 [USER-GUIDE.md](USER-GUIDE.md)，完整公开重建见 [BUILD.md](BUILD.md)，手机内执行链见 [ARCHITECTURE.md](ARCHITECTURE.md)。新比较入口的合同和待执行范围见 [BENCHMARK584.md](BENCHMARK584.md)。
 
@@ -37,7 +37,7 @@
 
 公开重建的合成 corpus 只用于接口复现，与私有历史语料不是等价的质量数据集。生产私有 APK、公开诊断 APK和实际手机结果的边界见 [PUBLIC-SOURCE-BOUNDARY.json](PUBLIC-SOURCE-BOUNDARY.json) 与 [PUBLIC-BUILD-RESULT584.json](PUBLIC-BUILD-RESULT584.json)。
 
-## 582 当前手机业务与安装
+## 582 已有手机业务与安装原记录
 
 582 正常升级原件为 44,476,250 字节 / 284c1218412c2c8c450bac83576f303c4f20f7f94fa4a2194bf75c8e7064e736。实际安装身份、当前模型与运行时、偏好、无障碍、历史和完整归档保全均通过，主屏、外屏与业务输入均为 0；这是安装结果，不是 582 业务通过。[PHONE-INSTALLATION582.json](PHONE-INSTALLATION582.json) 提供去标识摘要。
 
@@ -74,3 +74,9 @@
 普通任务由手机 App 持有任务、调用本地模型、校验提案、执行工具并收尾；HOST 用于受控测试和原件验收。主屏设备身份与可变内容分开处理，目标归属不明或观察过期仍拒绝；主屏并发体验、FPS、拔线、杀进程续跑和重启续跑尚未通过实测。
 
 公开材料仅含源码、固定输入、脱敏摘要和原件散列。Phone AX、联系人/短信、窗口与最近任务原文、截图、私有 journal、cleanup key、凭据和模型权重均不上传。
+
+## 584 普通入口与本轮清理
+
+普通 Main 的只读源码审计确认，App 自己生成本次 owner、有限 lease 和业务虚拟显示，不要求电脑预建外层 VD。General 的自动选 App 与旧自动目标设置分开；foreground service 持有普通任务，离开页面不直接取消。该代码结论不替代桌面入口的手机端到端实测；已验范围见 [MAIN-ENTRY584.json](MAIN-ENTRY584.json)。
+
+本轮九组旧 class、DEX 和未对齐 APK 已实际清理：7,316 文件、39 目录，删除 inode 原分配量 330,686,464 B；同期可用空间增加 329,809,920 B。2,389 个保留 pin 及 12 个 canonical 记录完整核验。Phone、模型和源码删除为 0，详见 [HOST-CLEANUP584.json](HOST-CLEANUP584.json)。这批不与其它 actor 的数字合并。旧35B的43文件仍为退役候选，不计已释放；Mini5唯一手机权重保留到比较完成。

@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.public584.exact-host-cleanup-summary.v1",
+  "passed": true,
+  "original_result": {
+    "bytes": 3377,
+    "sha256": "2e996fc2e737819ab5eee6f14e9c8acba1704fc63cc1974bbe652159bfa79e8b"
+  },
+  "groups": 9,
+  "files_deleted": 7316,
+  "directories_deleted": 39,
+  "file_allocated_bytes": 330035200,
+  "directory_allocated_bytes": 651264,
+  "filesystem_available_delta_bytes": 329809920,
+  "filesystem_delta_may_include_concurrent_writes": true,
+  "physical_extent_exclusivity_measured": false,
+  "protected_current_pins": 2389,
+  "retained_original_files": 12,
+  "retained_originals_and_current_pins_unchanged": true,
+  "all_uid_scans": [
+    {
+      "processes_scanned": 875,
+      "matches": 0,
+      "unknown": 0
+    },
+    {
+      "processes_scanned": 875,
+      "matches": 0,
+      "unknown": 0
+    }
+  ],
+  "phone_operations": 0,
+  "model_deletions": 0,
+  "source_deletions": 0,
+  "overlapping_peer_cleanup_added": false
+}

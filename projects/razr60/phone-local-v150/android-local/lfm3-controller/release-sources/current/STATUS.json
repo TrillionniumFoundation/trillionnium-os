@@ -4,7 +4,7 @@
   "timezone": "America/New_York",
   "version_code": 584,
   "version_name": "0.584.0-local-bg-litert",
-  "documentation_revision": 1,
+  "documentation_revision": 2,
   "source_parent": {
     "version": 582,
     "revision": 1,
@@ -85,10 +85,13 @@
     "sha256": "7a91674c679a23e31a61896ac37c26276d67836da290037ae03cadb6bc428fbd"
   },
   "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
-  "installed": false,
-  "ordinary_installation_result": null,
-  "current_recorded_installed_version": 582,
-  "current_phone_record_source_commit": "8f6d16e73c5e2064baa48d9b85a904281af4517f",
+  "installed": true,
+  "ordinary_installation_result": {
+    "bytes": 45083912,
+    "sha256": "2f3870ed91844105034e3ce1f61a80fe86058ff3c763802c42e2af8b734483b9"
+  },
+  "current_recorded_installed_version": 584,
+  "current_phone_record_source_commit": "c140496fe8ed2fe08ff8436267f38dd8b0fedadf",
   "recorded_current582_controller": {
     "binding": {
       "bytes": 844785,
@@ -103,8 +106,22 @@
     "source_count": 28
   },
   "controller": {
-    "published": false,
-    "current584_publication_receipt_available": false
+    "published": true,
+    "current584_publication_receipt_available": true,
+    "binding": {
+      "bytes": 867932,
+      "sha256": "b1bee235e0bfff455e4bd5e02cd41518a29b00a65029dc3966f2615dc4dca12a"
+    },
+    "freeze": {
+      "bytes": 8311,
+      "sha256": "113f78bd14e59e30eeccec5cab514a76d6eb93241c792b453931f304e5b105db"
+    },
+    "delivery": {
+      "bytes": 9859,
+      "sha256": "7284e845f75a1dc2fab04523a307af8432910bac3b0f00a921ca5217676ae5bf"
+    },
+    "source_count": 28,
+    "loader_count": 18
   },
   "fresh_global_idle_claimed": false,
   "phone_acceptance_pending": true,
@@ -126,7 +143,33 @@
       "bytes": 1060,
       "sha256": "d8c8744434091a3f536fc88042bb05fecc4c3a7a1c9f618dfd3119890728f6e8"
     },
-    "private_corpus_included": false
+    "private_corpus_included": false,
+    "count_scope": "Only received and validated App/native original evidence enters the published request count; in-flight requests are not inferred.",
+    "preparation_failures_preserved": [
+      {
+        "phase": "first_outer_attach",
+        "error": "baseline_request_names_timeout",
+        "benchmark_start": false,
+        "model_requests": 0,
+        "own_outer_released": true,
+        "scope_reused": false
+      },
+      {
+        "phase": "first_outer_release",
+        "error": "canonical_operation_lock_busy",
+        "phone_operations": 0,
+        "subsequent_original_owned_release_verified": true
+      },
+      {
+        "phase": "second_outer_navigation_wrapper",
+        "error": "capture_required_after_scroll",
+        "benchmark_start": false,
+        "model_requests": 0,
+        "navigation_scrolls": 1,
+        "own_outer_released": true,
+        "scope_reused": false
+      }
+    ]
   },
   "live_marker_count": 9,
   "historical_archive_marker_count": 8,
@@ -375,5 +418,89 @@
   "private_gold_distributed": false,
   "model_weights_distributed": false,
   "signing_credentials_distributed": false,
-  "root_fresh_CAS_required": true
+  "root_fresh_CAS_required": true,
+  "phone_case_count_scope": "Completed independently verified business cases on the stated version; diagnostics and preparation attempts are separate.",
+  "ordinary_main_source_audit": {
+    "schema": "hepta.public584.ordinary-main-source-audit.v1",
+    "source_files": 38,
+    "review": {
+      "bytes": 18724,
+      "sha256": "07d7ba8c3cd78274f5afeabd5638b9ec584618775538465a3156dd089af7bb0b"
+    },
+    "original_result": {
+      "bytes": 2477,
+      "sha256": "ac88592aed9c2c54b3afd30d1965881bb336d655234d9e24e7dfa8004054cfb7"
+    },
+    "conclusions": {
+      "ordinary_main_code_path_present": true,
+      "host_outer_display_required": false,
+      "host_owner_or_lease_required": false,
+      "app_self_root_required": true,
+      "accessibility_required": true,
+      "existing_user10_target_required": true,
+      "local_weights_not_in_apk": true,
+      "absent_config_default": {
+        "profile": "qwen3.5-4b-q4_0",
+        "compute": "npu",
+        "context_tokens": 8192,
+        "threads": 4
+      },
+      "saved_configuration_preserved": true,
+      "default_model_route": "RuntimeInferenceAdapter -> EngineInferenceAdapter -> LocalModelEngine -> installed libhepta_local_runner.so / libgeniex_plugin_llama_cpp.so",
+      "model_process_uid": "App UID; root broker is separate",
+      "code_cloud_fallback_found": false,
+      "full_network_capture_performed": false,
+      "general_automatic_selects_app_not_action_approval": true,
+      "generic_ax_loop_present": true,
+      "arbitrary_task_business_completion_claimed": false,
+      "generic_model_report_separate_from_independent_goal": true,
+      "foreground_service_task_survives_ui_detach_by_code": true,
+      "force_kill_restart_continuation_tested": false,
+      "phone_observed_in_this_audit": false,
+      "desktop_phone_e2e_verified": false,
+      "current_uid_mismatch_proven": false,
+      "portability_fix_proposed_only": true,
+      "new_source_changes": 0,
+      "new_qualifications": 0,
+      "phone_commands": 0,
+      "model_requests": 0,
+      "signatures": 0,
+      "deletions": 0
+    }
+  },
+  "host_cleanup584": {
+    "schema": "hepta.public584.exact-host-cleanup-summary.v1",
+    "passed": true,
+    "original_result": {
+      "bytes": 3377,
+      "sha256": "2e996fc2e737819ab5eee6f14e9c8acba1704fc63cc1974bbe652159bfa79e8b"
+    },
+    "groups": 9,
+    "files_deleted": 7316,
+    "directories_deleted": 39,
+    "file_allocated_bytes": 330035200,
+    "directory_allocated_bytes": 651264,
+    "filesystem_available_delta_bytes": 329809920,
+    "filesystem_delta_may_include_concurrent_writes": true,
+    "physical_extent_exclusivity_measured": false,
+    "protected_current_pins": 2389,
+    "retained_original_files": 12,
+    "retained_originals_and_current_pins_unchanged": true,
+    "all_uid_scans": [
+      {
+        "processes_scanned": 875,
+        "matches": 0,
+        "unknown": 0
+      },
+      {
+        "processes_scanned": 875,
+        "matches": 0,
+        "unknown": 0
+      }
+    ],
+    "phone_operations": 0,
+    "model_deletions": 0,
+    "source_deletions": 0,
+    "overlapping_peer_cleanup_added": false
+  }
 }
