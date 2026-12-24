@@ -90,6 +90,10 @@ llama.cpp的Snapdragon文档说明会话映射窗口、VTCM与动态映射；约
 
 更大MoE的流式专家、量化、预取及MTP取舍见 [MOBILE-MOE-RESEARCH.zh.md](MOBILE-MOE-RESEARCH.zh.md)。本次不会把另一个设备或研究仓库的tokens/s写成本机数据。
 
+## 新近 GUI 专项模型
+
+Sico-GUI-4B、GUI-Owl-1.5-4B-Instruct 与 MobiZen-GUI-4B 的官方材料已补充核对。它们面向截图与手机动作的训练值得评估，手机量化 NPU 适配及本机业务结果仍需独立取得。详细比较、视觉接入要求和 Qwen4 完整参数口径见 [MOBILE-GUI-MODEL-RESEARCH.zh.md](MOBILE-GUI-MODEL-RESEARCH.zh.md)。
+
 ## 最终保留规则
 
 最终候选清理只依据同一实际安装的成功库存、选定profile、文件完整SHA/stat及无活动FD/maps证据。当前方案保留一份完整Qwen模型。已核未选中候选为 74 件、28,126,473,329 字节；原占用检查有不完整 FD stat 读取，后续须取得完整证据。旧模型的存在、候选大小与真正完成删除分别记录；删除结果以前不把任何候选字节算作已回收空间。[清理事实](CLEANUP579-PROGRESS-FACTS.json)源码中的候选后端不等于用户必须保留它们的权重。
