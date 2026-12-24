@@ -1,0 +1,119 @@
+{
+  "business": {
+    "accepted_tool_children": 5,
+    "accepted_virtual_key_events": 4,
+    "complete_fresh_ax_reads": 2,
+    "database_byte_equality_claimed": false,
+    "goal_verified": true,
+    "logical_edit_commits": 2,
+    "model_decisions": 1,
+    "model_reported_complete": false,
+    "physical_input_count": 0,
+    "save_leave_reopen_exact_title_body_verified": true,
+    "tool_workflow_complete": true
+  },
+  "evidence_kind": "One original owner task; original capture and completed release reviewed on HOST.",
+  "evidence_review": {
+    "bytes": 22821,
+    "sha256": "c37ed1e3f5e69a8b8b5530dea04a0181a004c0c653e47dd64b0c2e810cf7fb81"
+  },
+  "inner_cleanup": {
+    "app_display_cleanup_known": true,
+    "broker_exit_code": 0,
+    "broker_exit_observed": true,
+    "broker_output_eof": true,
+    "foreign_history_preserved": true,
+    "independent_saved_censuses_confirm_owned_absence": true,
+    "owned_live_and_recents_absent": true
+  },
+  "installed_apk": {
+    "bytes": 80392356,
+    "sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305"
+  },
+  "limits": {
+    "ABBA_32_requests_completed": false,
+    "PMU_measured": false,
+    "all_apps_passed": false,
+    "init_or_generation_cancellation_verified": false,
+    "jank_tested": false,
+    "manual_main_screen_concurrency_tested": false,
+    "real_force_proved": false,
+    "thermal_tested": false,
+    "unplugged_tested": false
+  },
+  "model": {
+    "compute_requested": "npu",
+    "context_tokens": 8192,
+    "device_resolved": "HTP0",
+    "hardware_execution_independently_verified": false,
+    "native_request_elapsed_ms": 12565.213,
+    "profile": "qwen3.5-4b-q4_0",
+    "request_completed": true,
+    "request_elapsed_ms": 15285,
+    "request_receipt_is_exit_proof": false,
+    "single_sample_not_controlled_benchmark": true
+  },
+  "model_cleanup": {
+    "SDK_destroy_deinit_independently_verified": false,
+    "app_summary_cleanup_known": true,
+    "app_summary_equal_task_resource_journal": true,
+    "app_summary_exit_code": 0,
+    "app_summary_receipt_valid": true,
+    "app_summary_same_Process_exit_observed": true,
+    "force_invoked": null,
+    "full_session_close_original_in_saved_export": false,
+    "generation_cleanup_original_independently_read": false,
+    "native_session_close_independently_read": false,
+    "referenced_session_close_sha256": "85ee303b066b7b41347135e0a27b4bb1f6420bf1c2d2f9d6fd15a2d9efe0c2b5",
+    "scope": "The actual App reports successful model close; independent full close/generation proof remains pending."
+  },
+  "new_model_requests_by_public_preparation": 0,
+  "new_phone_operations_by_public_preparation": 0,
+  "original_evidence": {
+    "capture": {
+      "bytes": 1949389,
+      "sha256": "43775b64d69009a4875b4056cd5c7f3db5450e27c89255d6061fe4e59979ec52"
+    },
+    "final_journal": {
+      "bytes": 13464,
+      "sha256": "12613b9eb6d82d701a0c906ffd666a001fe9857b8538ac395d0aa87abcdfdc7f"
+    },
+    "release": {
+      "bytes": 5283,
+      "sha256": "565f036f346abe1d3eeb74f4965f9f46a76ba05559bba12f616f1dedf4b2162a"
+    },
+    "release_quiescence": {
+      "bytes": 738,
+      "sha256": "60c7b94cd58173bc77b7926d4ce02c9158b64d41d32650c635badce12e2362c5"
+    },
+    "request_receipt": {
+      "bytes": 14201,
+      "sha256": "bef371dfac91927535e9fa51119ef0605aa9d02747bd686832669a40e1dbc175"
+    },
+    "resource": {
+      "bytes": 6156,
+      "sha256": "a656107940217d004ab61f50de35e9fc1b4b8c1c646ae020780d798780167b69"
+    },
+    "terminal": {
+      "bytes": 215160,
+      "sha256": "d6198e5942c88a228ac467b73e44c9d52e709a438d292e14aa93e3435dd031f8"
+    },
+    "workflow": {
+      "bytes": 86965,
+      "sha256": "b1b7fd18795b817bef3015634ae5a1215ffdd86c0ce21effadd7df6769ab5059"
+    }
+  },
+  "outer_release": {
+    "consecutive_absence_samples": 2,
+    "deadline_extended": false,
+    "helper_display_task_and_recents_absent": true,
+    "owned_release_verified": true,
+    "passed": true,
+    "release_cleanup_only_does_not_reevaluate_business": true,
+    "request_repeated": false
+  },
+  "private_note_text_AX_screenshots_account_device_identifiers_published": false,
+  "schema": "hepta.public588.notes-business-facts.v1",
+  "target_package": "com.philkes.notallyx",
+  "version_code": 588
+}

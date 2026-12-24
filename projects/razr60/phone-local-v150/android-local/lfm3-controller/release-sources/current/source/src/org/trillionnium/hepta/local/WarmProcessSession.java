@@ -20,9 +20,6 @@ public final class WarmProcessSession {
     private final AtomicBoolean cancelled = new AtomicBoolean(), closing = new AtomicBoolean();
     private final AtomicBoolean inFlight = new AtomicBoolean();
     private final OwnedWorkerCancellation cancellation;
-    interface ReadyBinding { OwnedWorkerCancellation.DirectForce bind(Process original,long readyPid)throws Exception; }
-    private final ReadyBinding readyBinding;
-    private volatile boolean readyForceBound;
     private boolean closeSubmitted;
     private volatile Integer observedExit;
     private volatile long workerPid;
@@ -60,14 +57,10 @@ public final class WarmProcessSession {
         this(process,generation,taskId,new OwnedWorkerCancellation(generation,taskId));
     }
     public WarmProcessSession(Process process,String generation,String taskId,OwnedWorkerCancellation cancellation) {
-        this(process,generation,taskId,cancellation,null);
-    }
-    WarmProcessSession(Process process,String generation,String taskId,OwnedWorkerCancellation cancellation,ReadyBinding readyBinding) {
         if(process==null||!validId(generation)||!validId(taskId)||cancellation==null)
             throw new IllegalArgumentException("owned process and exact task/generation required");
         cancellation.attach(process,generation,taskId);
         this.process=process; this.generation=generation; this.taskId=taskId;this.cancellation=cancellation;
-        this.readyBinding=readyBinding;
         input=process.getOutputStream();
         Thread reader=new Thread(new Runnable(){public void run(){readFrames();}},"hepta-warm-control-reader");
         reader.setDaemon(true); reader.start();
@@ -87,16 +80,8 @@ public final class WarmProcessSession {
             ByteArrayOutputStream line=new ByteArrayOutputStream();
             for(int value;(value=output.read())!=-1;) {
                 if(value=='\n') {
-                    if(line.size()==0)throw new IOException("empty control frame");
-                    String frame=new String(line.toByteArray(),StandardCharsets.US_ASCII);
-                    // Bind the original pipe's READY even if exchange has already observed Stop.
-                    if(readyBinding!=null&&!readyForceBound){
-                        long pid=readyPid(frame);
-                        OwnedWorkerCancellation.DirectForce authority=readyBinding.bind(process,pid);
-                        cancellation.bindDirectForce(process,authority);
-                        workerPid=pid;readyForceBound=true;
-                    }
-                    if(!frames.offer(frame))throw new IOException("full control queue");
+                    if(line.size()==0||!frames.offer(new String(line.toByteArray(),StandardCharsets.US_ASCII)))
+                        throw new IOException("empty control frame or full control queue");
                     line.reset();
                 } else {
                     if(value<32||value>126||line.size()>=256)throw new IOException("invalid or oversized control frame");
@@ -108,15 +93,6 @@ public final class WarmProcessSession {
         } catch(Exception error) {
             readerFailure.compareAndSet(null,error.getClass().getSimpleName()+": "+error.getMessage());
         }
-    }
-    private long readyPid(String line)throws IOException{
-        String[] frame=line.split(" ",-1);
-        if(frame.length!=4||!"HEPTA_WARM_READY".equals(frame[0])||!generation.equals(frame[1])
-                ||!taskId.equals(frame[2])||!frame[3].matches("[1-9][0-9]{0,9}"))
-            throw new IOException("task worker ready identity differs");
-        long pid=Long.parseLong(frame[3]);
-        if(pid<=1||pid>Integer.MAX_VALUE)throw new IOException("task worker ready PID range");
-        return pid;
     }
     private void send(String frame) throws IOException {
         input.write(frame.getBytes(StandardCharsets.US_ASCII)); input.flush();
@@ -143,10 +119,11 @@ public final class WarmProcessSession {
         try {
             if(isCancelled())throw new IOException("task worker already retired");
             if(!ready) {
-                long pid=readyPid(awaitFrame(deadline));
-                if(readyBinding!=null&&(!readyForceBound||workerPid!=pid))
-                    throw new IOException("READY force binding differs");
-                workerPid=pid;ready=true;
+                String[] frame=awaitFrame(deadline).split(" ",-1);
+                if(frame.length!=4||!"HEPTA_WARM_READY".equals(frame[0])||!generation.equals(frame[1])
+                        ||!taskId.equals(frame[2])||!frame[3].matches("[1-9][0-9]{0,9}"))
+                    throw new IOException("task worker ready identity differs");
+                workerPid=Long.parseLong(frame[3]); ready=true;
             }
             if(isCancelled())throw new IOException("task worker retired before request");
             int expected=++sequence;

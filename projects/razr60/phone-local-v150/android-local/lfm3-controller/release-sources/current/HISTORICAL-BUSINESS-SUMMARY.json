@@ -1,6 +1,6 @@
 {
-  "current_target_phone_acceptance": "pending",
-  "current_target_version": 587,
+  "current_target_phone_acceptance": "One Notes business and resource release verified; complete native close originals independently pending.",
+  "current_target_version": 588,
   "foreign_virtual_scope_refusal_is_not_main_screen_same_package_refusal": true,
   "main_screen_jank_or_unplugged_acceptance_inferred": false,
   "raw_phone_evidence_published": false,
@@ -11,6 +11,7 @@
       "model": "Qwen local NPU",
       "new586_result": false,
       "new587_result": false,
+      "new588_result": false,
       "result": "saved and reopened content verified",
       "version": 579
     },
@@ -20,6 +21,7 @@
       "model": "Qwen local NPU",
       "new586_result": false,
       "new587_result": false,
+      "new588_result": false,
       "result": "expression and result verified",
       "version": 579
     },
@@ -33,6 +35,7 @@
       ],
       "new586_result": false,
       "new587_result": false,
+      "new588_result": false,
       "result": "recorded historical model workflows passed",
       "version": 582
     },
@@ -41,6 +44,7 @@
       "domain": "product",
       "new586_result": false,
       "new587_result": false,
+      "new588_result": false,
       "result": "application loaded and returned data error",
       "version": 582
     },
@@ -50,6 +54,7 @@
       "domain": "flight",
       "new586_result": false,
       "new587_result": false,
+      "new588_result": false,
       "result": "authentication page observed; old task exhausted budget",
       "version": 579
     },
@@ -58,6 +63,7 @@
       "domain": "deviceshield",
       "new586_result": false,
       "new587_result": false,
+      "new588_result": false,
       "result": "window-change observation refused; inner cleanup independently completed",
       "version": 582
     },
@@ -66,11 +72,25 @@
       "fact_file": "PHONE586-NOTES-EXIT-FACTS.json",
       "goal_verified": true,
       "new587_result": false,
+      "new588_result": false,
       "normal_cleanup_acceptance_passed": false,
       "original_failure_preserved": true,
       "retained_recovery_verified": true,
       "version": 586
+    },
+    {
+      "App_model_exit0_summary": true,
+      "accepted_tool_children": 5,
+      "domain": "notally",
+      "fact_file": "PHONE588-NOTES-FACTS.json",
+      "full_native_close_independently_verified": false,
+      "goal_verified": true,
+      "inner_and_outer_resource_release_verified": true,
+      "model_decisions": 1,
+      "new588_result": true,
+      "tool_workflow_complete": true,
+      "version": 588
     }
   ],
-  "schema": "hepta.public587.historical-business-summary.v1"
+  "schema": "hepta.public588.historical-business-summary.v1"
 }

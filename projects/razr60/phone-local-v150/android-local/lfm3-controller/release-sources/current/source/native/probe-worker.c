@@ -56,13 +56,11 @@ static int probe_bootstrap(void) {
 #undef main
 #include "warm-protocol.inc"
 #include "owned-generation.inc"
-#include "owned-direct-force.inc"
+#include "owned-leader-force.inc"
 
 int main(int argc, char **argv) {
-    if(argc>1&&!strcmp(argv[1],"--hepta-owned-direct-force-v1")){
-        int result=hepta_owned_direct_force(argc,argv);
-        _exit(result); /* Direct-force helper has no SDK lifecycle or exit destructors. */
-    }
+    if(argc>1&&!strcmp(argv[1],"--hepta-owned-leader-force-v1"))
+        _exit(hepta_owned_leader_force(argc,argv));
     if(argc>1&&!strcmp(argv[1],"--hepta-owned-generation-cleanup-v1"))
         return hepta_owned_generation_cleanup(argc,argv);
     if (argc == 2 && !strcmp(argv[1], "--help")) return upstream_worker_main(argc, argv);
@@ -87,12 +85,11 @@ int main(int argc, char **argv) {
             hepta_warm_enabled?hepta_warm_task_id:NULL,expected_parent)){
         fputs("HEPTA_OWNED_GENERATION early identity unavailable; SDK not entered\n",stderr);return 78;
     }
-    /* This is process/scope identity, not model readiness. No vendor call precedes it. */
-    if(!hepta_warm_announce_ready())return 74;
     const char *version = geniex_version();
     if (!version || (strcmp(version,"v0.13.0") && strcmp(version,"0.13.0"))) {
         fputs("HEPTA_APPUID_BOOTSTRAP pinned SDK version mismatch\n",stderr); return 78;
     }
+    if(!hepta_warm_prepare_control())return 78;
     int rc = probe_bootstrap();
     return rc == 0 ? (hepta_warm_enabled?hepta_warm_loop(argc,argv):upstream_worker_main(argc, argv)) : rc;
 }

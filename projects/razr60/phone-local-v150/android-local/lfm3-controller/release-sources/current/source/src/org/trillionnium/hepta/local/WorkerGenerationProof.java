@@ -164,6 +164,69 @@ final class WorkerGenerationProof {
         }
         equal(r,"term_attempts",terms);equal(r,"kill_attempts",kills);return kills;
     }
+    /** A signal-delivery receipt is not a Process exit or generation-absence proof. */
+    static boolean bindLeaderForce(Identity id,String nonce,String runner,long submitted,long deadline,
+            JSONObject r,byte[] intentBytes,boolean helperExited,Integer helperExit)throws IOException{
+        need(id!=null&&r!=null&&id(nonce)&&submitted>0&&deadline>submitted
+                &&deadline-submitted<=BUDGET_NANOS,"leader force invocation");
+        need("libhepta_local_runner.so".equals(runner)
+                ||"libhepta_minicpm5_moe15b_runner.so".equals(runner),"leader image outside enabled domain");
+        need(helperExited&&(Integer.valueOf(0).equals(helperExit)||Integer.valueOf(78).equals(helperExit)),
+                "leader force helper exit unknown");
+        string(r,"schema","hepta.worker-leader.force.v1");
+        bindLeaderCommon(r,id,nonce,runner,deadline);
+        Expected e=id.expected;
+        equal(r,"helper_uid",e.uid);equal(r,"helper_parent_pid",e.appPid);
+        long helper=integer(r,"helper_pid"),helperStart=integer(r,"helper_start_ticks");
+        need(helper>1&&helper<=Integer.MAX_VALUE&&helper!=id.leaderPid&&helper!=e.appPid
+                &&helperStart>=id.leaderStart&&integer(r,"helper_pgid")>1
+                &&integer(r,"helper_pgid")!=id.pgid,"leader force helper identity");
+        long began=integer(r,"started_monotonic_ns"),ended=integer(r,"ended_monotonic_ns");
+        need(began>=submitted&&began<deadline&&ended>=began&&ended<=deadline,"leader force clock");
+        truth(r,"sdk_called",false);truth(r,"worker_started",false);
+        truth(r,"process_exit_observed",false);truth(r,"generation_absence_proven",false);
+        truth(r,"namespace_equality_proven",false);
+        Object attempted=r.opt("signal_attempted"),delivered=r.opt("signal_delivered"),
+                opened=r.opt("pidfd_opened"),pidVerified=r.opt("pidfd_pid_verified"),published=r.opt("intent_published");
+        need(attempted instanceof Boolean&&delivered instanceof Boolean&&opened instanceof Boolean
+                &&pidVerified instanceof Boolean&&published instanceof Boolean,"leader signal audit types");
+        long result=integer(r,"signal_return"),error=integer(r,"signal_errno");
+        long probe=integer(r,"probe_return"),probeError=integer(r,"probe_errno");
+        need(probe==-2&&probeError==0||probe==0&&probeError==0
+                ||probe==-1&&probeError>0&&probeError<=4095,"leader capability probe");
+        if(Boolean.TRUE.equals(published)){
+            need(intentBytes!=null&&intentBytes.length>0&&intentBytes.length<=2047,"leader force intent missing");
+            string(r,"intent_sha256",sha256(intentBytes));
+            try{
+                JSONObject intent=new JSONObject(new String(intentBytes,StandardCharsets.UTF_8));
+                string(intent,"schema","hepta.worker-leader.force-intent.v1");
+                bindLeaderCommon(intent,id,nonce,runner,deadline);
+            }catch(IOException failure){throw failure;}
+            catch(Exception failure){throw new IOException("leader force intent JSON",failure);}
+        }else need(r.opt("intent_sha256")==JSONObject.NULL&&intentBytes==null,"unpublished leader force intent");
+        if(Boolean.TRUE.equals(attempted)){
+            need(Boolean.TRUE.equals(opened)&&Boolean.TRUE.equals(pidVerified)
+                    &&Boolean.TRUE.equals(published)&&probe==0&&probeError==0,"leader pidfd/intent not established");
+            need(result==0&&error==0||result==-1&&error>0&&error<=4095,"leader SIGKILL return");
+        }else need(result==-2&&error==0&&!Boolean.TRUE.equals(delivered),"signal result without attempt");
+        boolean sent=Boolean.TRUE.equals(attempted)&&result==0&&error==0;
+        need(Boolean.valueOf(sent).equals(delivered),"leader signal delivery differs");
+        Object failure=r.opt("failure");
+        need(failure instanceof String&&!((String)failure).isEmpty(),"leader force result missing");
+        need(Integer.valueOf(0).equals(helperExit)==(sent&&"none".equals(failure)),
+                "leader force helper status differs");
+        return sent;
+    }
+    private static void bindLeaderCommon(JSONObject r,Identity id,String nonce,String runner,long deadline)throws IOException{
+        need(r!=null,"leader force object missing");Expected e=id.expected;
+        string(r,"task_id",e.task);string(r,"worker_generation",e.generation);string(r,"scope_token",e.token);
+        string(r,"boot_id",e.boot);string(r,"identity_sha256",id.sha256);string(r,"force_nonce",nonce);
+        string(r,"target_runner",runner);equal(r,"app_uid",e.uid);equal(r,"app_pid",e.appPid);
+        equal(r,"app_start_ticks",e.appStart);equal(r,"leader_pid",id.leaderPid);
+        equal(r,"leader_start_ticks",id.leaderStart);equal(r,"pgid",id.pgid);
+        equal(r,"deadline_monotonic_ns",deadline);equal(r,"signal",9);
+        truth(r,"numeric_pid_signal_used",false);truth(r,"group_signal_used",false);
+    }
     static long procStart(byte[] raw,long expectedPid)throws IOException{
         need(raw!=null&&raw.length>0&&raw.length<=8192,"process stat unavailable");
         String s=new String(raw,StandardCharsets.US_ASCII);

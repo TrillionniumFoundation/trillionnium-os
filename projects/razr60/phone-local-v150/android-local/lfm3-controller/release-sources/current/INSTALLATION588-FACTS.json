@@ -1,0 +1,60 @@
+{
+  "accessibility_setting_preserved": true,
+  "active_model_preserved": true,
+  "actual_predecessor_version": 586,
+  "all_command_exit_codes_zero": false,
+  "business_actions": 0,
+  "complete_archive_directories": 3943,
+  "complete_archive_files": 33234,
+  "complete_archive_roots": 7,
+  "complete_archives_preserved": true,
+  "cover_screen_inputs": 0,
+  "data_clear_requested": false,
+  "historical_archive_marker_qualification_count": 8,
+  "historical_eight_domains_not_rewritten_as_ten": true,
+  "history_preserved": true,
+  "in_memory_model_slot_directly_observed": false,
+  "installation_does_not_prove_business_or_current_idle": true,
+  "installed": true,
+  "key_identity_and_install_commands_exit_zero": true,
+  "live_idle_marker_count": 10,
+  "main_screen_inputs": 0,
+  "model_imported": false,
+  "model_ready_for_qualification": true,
+  "native_members": 73,
+  "native_members_preserved": 72,
+  "native_members_replaced": 1,
+  "nonzero_optional_absence": {
+    "count": 135,
+    "meaning": "Original optional_private missing-domain contract; markers and user-profile optional files were absent, not failed installation commands.",
+    "returncode": 40,
+    "stdout_and_stderr_empty": true
+  },
+  "operation": "Original once-only normal upgrade; current package identity verified after installation.",
+  "original_result": {
+    "bytes": 45081049,
+    "sha256": "0befbe93213b33439ec2fc040ba11b25236f04291580d9cf79d5f07a0256de17"
+  },
+  "passed": true,
+  "phone_operations_by_public_preparation": 0,
+  "preferences_preserved": true,
+  "private_writes": 0,
+  "raw_phone_identity_or_paths_published": false,
+  "runtime_preserved": true,
+  "schema": "hepta.public588.original-installation-facts.v1",
+  "selected_runtime": {
+    "compute": "npu",
+    "context_tokens": 8192,
+    "model_profile": "qwen3.5-4b-q4_0",
+    "schema": "hepta.local-runtime.v2",
+    "threads": 4
+  },
+  "signed_apk": {
+    "bytes": 80392356,
+    "sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305"
+  },
+  "subsequent_current_idle_inferred": false,
+  "three_stage_archives_equal": true,
+  "version_code": 588,
+  "version_name": "0.588.0-local-bg-litert"
+}

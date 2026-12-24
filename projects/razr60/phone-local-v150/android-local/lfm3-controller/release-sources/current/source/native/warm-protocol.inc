@@ -38,10 +38,6 @@ static bool hepta_warm_send(const char *format,...) {
     if(!delivered){hepta_warm_control_failed=true;hepta_warm_control_errno=errno;}
     return delivered;
 }
-static bool hepta_warm_announce_ready(void) {
-    return hepta_warm_prepare_control()&&(!hepta_warm_enabled
-        ||hepta_warm_send("HEPTA_WARM_READY %s %s %ld\n",hepta_warm_generation,hepta_warm_task_id,(long)getpid()));
-}
 static int hepta_warm_line(char line[256]) {
     size_t used=0;
     while(!cancel_signal){
@@ -105,6 +101,7 @@ static int hepta_warm_loop(int argc,char **argv) {
     char session_parent[PATH_MAX];strcpy(session_parent,hepta_warm_session_dir);
     slash=strrchr(session_parent,'/');if(!slash||strcmp(slash+1,hepta_warm_generation))return 64;*slash=0;
     if(strcmp(session_parent,root))return 64;
+    if(!hepta_warm_send("HEPTA_WARM_READY %s %s %ld\n",hepta_warm_generation,hepta_warm_task_id,(long)getpid()))return 74;
     char seen[64][33];int status=0;bool close_requested=false;
     for(;;){
         char line[256];int got=hepta_warm_line(line);if(got!=1){status=cancel_signal?128+(int)cancel_signal:70;break;}
@@ -159,10 +156,14 @@ static int hepta_warm_loop(int argc,char **argv) {
         if(status!=0||cancel_signal)break;
     }
     if(cancel_signal&&status==0&&!close_requested)status=128+(int)cancel_signal;
-    if(!hepta_warm_terminal(&initial,close_requested,status))status=74;
-    close(hepta_warm_control_fd);
-    /* Preserve the result of explicit SDK/model cleanup and terminal publication.
-     * Do not enter vendor library unload handlers here.
-     * The parent still must observe exit and verify the owned generation. */
-    _exit(status);
+    bool terminal_published_and_closed=hepta_warm_terminal(&initial,close_requested,status);
+    if(!terminal_published_and_closed)status=74;
+    int control=hepta_warm_control_fd;hepta_warm_control_fd=-1;
+    if(close(control)!=0)status=74;
+    /* All owned SDK/model resources and durable result publication completed
+     * explicitly above. Do not re-enter third-party atexit/destructor code.
+     * This is only an exit request: the App must still observe its held Process
+     * and independently prove generation absence before releasing the slot. */
+    if(terminal_published_and_closed)_exit(status);
+    return status;
 }

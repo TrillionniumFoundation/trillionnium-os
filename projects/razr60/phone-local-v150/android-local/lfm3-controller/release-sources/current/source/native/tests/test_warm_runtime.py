@@ -83,7 +83,7 @@ int32_t llama_tokenize(const struct llama_vocab *vocab,const char *text,int32_t 
 }
 int main(int argc,char **argv){
     (void)hepta_take_model_profile;hepta_model_profile=&test_profile;
-    assert(hepta_take_warm_arguments(&argc,argv)==0);assert(hepta_warm_announce_ready());
+    assert(hepta_take_warm_arguments(&argc,argv)==0);assert(hepta_warm_prepare_control());
     hepta_prompt_budget=(HeptaPromptBudget){.exact=true,.model_sha256=test_profile.sha256};
     int rc=hepta_warm_enabled?hepta_warm_loop(argc,argv):upstream_worker_main(argc,argv);
     fprintf(stderr,"HOST_FAKE_SDK init=%d create=%d reset=%d generate=%d destroy=%d deinit=%d vocab=%d vocab_free=%d\n",

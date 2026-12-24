@@ -10,21 +10,15 @@
   "mm_fwht": 0,
   "mm_select": 2,
   "native_build_receipt": {
-    "bytes": 131926,
-    "path": "provenance/warm587/NATIVE-BUILD.json",
-    "sha256": "ecd297e6f39f7443626580897e650728dd682937d551b0cea056205fdd87f645"
+    "bytes": 150940,
+    "path": "provenance/owned-leader-force/NATIVE-BUILD.json",
+    "sha256": "122699ae1746c9c5631156d06541bda4c23a1bd3c07fbb5e216d4bf965323a78"
   },
   "native_compile_API": 31,
   "ordinary_app_runtime_qualified": false,
   "other_43_APK_native_members_must_remain_identical": true,
   "other_44_APK_native_members_must_remain_identical_to_262": true,
-  "packaging_revision": 587,
   "phone_contacted": false,
-  "previous_native_build_receipt": {
-    "bytes": 25641,
-    "path": "provenance/qwen35-compact263/NATIVE-BUILD.json",
-    "sha256": "27ce7eb3d57c998aa21dd53da36a5d3a1da6d40d99eac0a2e0e7fc800769366f"
-  },
   "previous_native_compile_API": 31,
   "qwen35_tools_legacy_v1_preserved": true,
   "qwen35_tools_protocol": "hepta.qwen35-general-tools.v2",
@@ -89,14 +83,14 @@
       "sha256": "99b5e73899a5fd2ec5e1c704e625a1ac89a8e2b4dbfd0961552509771a8382e4"
     },
     {
-      "bytes": 11878,
-      "path": "native/owned-direct-force.inc",
-      "sha256": "39c34110c3e10f6a01b5a95caada6752a9b23d98c213624d26fb72e6fa5feac3"
-    },
-    {
       "bytes": 36777,
       "path": "native/owned-generation.inc",
       "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "bytes": 10463,
+      "path": "native/owned-leader-force.inc",
+      "sha256": "6d820e228e0e496420ea77a931f501b30e8e5f2d0068cbca97ae2806588a11fa"
     },
     {
       "bytes": 2096,
@@ -109,9 +103,9 @@
       "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
     },
     {
-      "bytes": 4999,
+      "bytes": 4807,
       "path": "native/probe-worker.c",
-      "sha256": "fb4877f1c64fb2cb203bfdbddf85e625e4a67c476d7d6be75019249105549d9d"
+      "sha256": "3669582bd14a14998b8b367d11da37afba024aff69241183da578cd7011c0a87"
     },
     {
       "bytes": 4700,
@@ -219,9 +213,9 @@
       "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
     },
     {
-      "bytes": 10795,
+      "bytes": 10978,
       "path": "native/warm-protocol.inc",
-      "sha256": "15b5079f72fb238c2acd60d1629a6db4924e27a9c8d2cb909da4b34e0a25a87a"
+      "sha256": "4183bd6f20fa8ec575270e5df304868dc419667919c39711aaefefc630d372d3"
     },
     {
       "bytes": 1194,
@@ -244,7 +238,7 @@
   "vendor_SDK_libraries_changed_from_262": false,
   "worker": {
     "apk_name": "libhepta_local_runner.so",
-    "bytes": 119120,
+    "bytes": 118472,
     "needed": [
       "libgeniex.so",
       "libllama.so",
@@ -254,7 +248,7 @@
       "libc.so"
     ],
     "runpath": "$ORIGIN",
-    "sha256": "3a008b81d2a51904581ff4d24f7974a0aac140d7a6b0baa2134e80cdf63fbef2",
+    "sha256": "1d70128e80f1a40c7a61cdf3f40e32a3bdcf94b837b34b48df22f3f78fe9159f",
     "source_name": "libhepta_local_runner.so"
   },
   "worker_build_qualified": true

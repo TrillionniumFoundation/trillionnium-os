@@ -1,153 +1,144 @@
 {
-  "actual_Android_force_or_Stop_verified": false,
+  "actual_588_Phone_facts": "PHONE588-NOTES-FACTS.json",
   "aggregate_qualification_passed": true,
   "all_core_business_success_claimed": false,
   "all_historical_suites_publicly_replayable": false,
-  "early_public_source_projection_attempt_failed_before_output": true,
+  "all_loaded_production_CodeSources_actual588": true,
   "full_jar": {
-    "bytes": 7338728,
-    "sha256": "b0e374fdbe4adebc70499b341252675d2bd6cefe78a9194862a316353676558d"
+    "bytes": 7334771,
+    "sha256": "81339d74982e20ec456db636ae14375ab6605e483eb3e02bd29b01e937899c90"
   },
+  "global_unique_case_total_claimed": false,
   "groups": {
-    "direct_force_java": {
+    "calendar": {
       "actual_full_JAR": true,
-      "cases": 41,
-      "checks": 94,
-      "fake_clock_and_Process": true,
-      "passed": true,
-      "production_overlay": false,
+      "fresh_read_cases": 30,
+      "fresh_read_checks": 370,
+      "original_cases": 22,
+      "original_checks": 197,
       "result": {
-        "bytes": 7769,
-        "sha256": "bbe1b2d47edf1ec8a94949c2b5b74e7b594c98ed3d9d007426ac98c468aef21e"
+        "bytes": 43018,
+        "sha256": "e4a133e4d68b162bda6aea4d3a6d8008660a5358e8492cece803c5d7d2f7a53e"
       }
     },
-    "direct_force_native": {
-      "Android_executed": false,
-      "HOST_owned_fixture_children_only": true,
-      "actual_final_source": true,
-      "cases": 12,
-      "checks": 87,
-      "passed": true,
-      "production_overlay": false,
+    "calendar_reader": {
+      "cases": 39,
+      "checks": 75,
       "result": {
-        "bytes": 28764,
-        "sha256": "cc1335232dee3958a403f3e9df9e8719af98509d6ff9d99a48fe2a7b933df0fa"
+        "bytes": 10790,
+        "sha256": "4821a23eb9591305311d1f9cd118e821358fd022206ccd0889b462070b9de38b"
       }
     },
-    "flight": {
-      "actual_Android_graph_executed": false,
-      "java_cases": 37,
-      "java_checks": 329,
-      "original_586_failure_preserved": true,
-      "paired_consumer_cases": 64,
-      "passed": true,
-      "production_overlay": false,
+    "force_UI": {
+      "Phone_executed": false,
+      "actual_full_JAR": true,
+      "force_cases": 14,
+      "force_checks": 37,
       "result": {
-        "bytes": 40266,
-        "sha256": "9823aa523d0ce9f58a56be9a8a7c3b019f6872cd529a41cf35796f19d6aee938"
-      }
-    },
-    "optional_receipts": {
-      "independent_Process_exit_and_generation_cleanup_still_required": true,
-      "java_cases": 3,
-      "java_checks": 6,
-      "passed": true,
-      "production_overlay": false,
-      "python_consumer_cases": 7,
-      "result": {
-        "bytes": 14093,
-        "sha256": "7ab95d2d5200b7d44071e37272ab2e8b7585da1ced65a544b7f0e25fc4f23cda"
-      }
-    },
-    "warm_exit": {
-      "actual_Android_execution_proven": false,
-      "fake_SDK": true,
-      "fake_model": true,
-      "passed": true,
-      "production_overlay": false,
-      "result": {
-        "bytes": 4968,
-        "sha256": "863871012bfd33e269dec571a50eac4abecea74e36c1cfdff426ad20ec1ffda6"
+        "bytes": 30421,
+        "sha256": "b44782afaddeda47af54fb93a1841a78cb6d9fafe15bc534ebf30172bd587020"
       },
-      "scenarios": 12
+      "ui_cases": 7,
+      "ui_checks": 13
+    },
+    "native_original": {
+      "cases": 12,
+      "checks": 114,
+      "inherited": true,
+      "reexecuted_for588": false,
+      "result": {
+        "bytes": 2546,
+        "sha256": "e900e34fd020c9d5401c9c8646b9f0ea40a579adc2f6f8ee49a8a0f89afd89e0"
+      }
+    },
+    "non_action_rejection": {
+      "cases": 1,
+      "checks": 7,
+      "result": {
+        "bytes": 18722,
+        "sha256": "de4ff2fa57196cadd07ae09118a359fba68b64d83f40a12c942f957da40a4cea"
+      }
     }
   },
   "historical586_fact_file": "PHONE586-NOTES-EXIT-FACTS.json",
   "independent_public_build": {
-    "bytes": 4026,
-    "sha256": "e21b3fbce7a001fddb884be3c277d0a37f7ca68c6d33db1897fb4468cd3c02cb"
+    "bytes": 4027,
+    "sha256": "df2b35243b1d396b8b2013f376469bf98c5a07908b65e4620b0b29dc32fd337b"
   },
   "independent_public_build_passed": true,
+  "native_tests_counted_as_new": false,
   "new_test_execution_by_public_projection": false,
-  "phone_operations": 0,
-  "preserved_failed_predecessors": {
-    "aggregate_first_attempt": {
-      "bytes": 1514,
-      "sha256": "97401ea376e59764cdc8084ce3546823d8a2db01b1a90d0c1e620669211cbd27"
-    },
-    "aggregate_second_attempt": {
-      "bytes": 1667,
-      "sha256": "e7caad205d04998061f28ba270caa91208e31051e4effd178ea4bceb6a69fe4d"
-    },
-    "flight_first_host_attempt": {
-      "bytes": 8465,
-      "sha256": "526100acc15fe3e8d7d58b51e9278a3187d885a37ef2b534bc0b5518fedb868e"
-    }
+  "original22_cases_completed_inside_failed_container": true,
+  "original_qualification_phone_operations": 0,
+  "phone_operations_by_public_projection": 0,
+  "preserved_failed_calendar_container": {
+    "bytes": 20544,
+    "sha256": "2c95c5f3c35e3fecb2d940359ddbafe0d8837dd1aa91c873e0a87f668ef29cf2"
   },
   "production_overlay": false,
-  "production_sources_recompiled_by_tests": 0,
   "qualification": {
-    "bytes": 30162,
-    "sha256": "a05741d378715c528c8cb7621400f3666b43b302962b2698f492b079b8d99df0"
+    "bytes": 64484,
+    "sha256": "de0b95d34451a476f5855cb3d1d91ae15f1bcec6e8c3c854e29a866fcf475da6"
   },
-  "qualification_cutoff_summary": {
-    "actual_Android_force_or_Stop_verified": false,
-    "added_classes": 3,
-    "all_requested_current_HOST_groups_passed": true,
+  "qualification_summary_original": {
+    "archive_roots": 7,
     "business_success_claimed": false,
-    "changed_existing_classes": 35,
+    "calendar_fresh_read_cases": 30,
+    "calendar_fresh_read_checks": 370,
+    "calendar_original_cases": 22,
+    "calendar_original_checks": 197,
+    "calendar_reader_cases": 39,
+    "calendar_reader_checks": 75,
+    "classes_added": 1,
+    "classes_modified": 74,
+    "classes_removed": 0,
+    "classes_unchanged": 2397,
     "current_idle_inferred": false,
-    "direct_force_java_cases": 41,
-    "direct_force_java_checks": 94,
-    "direct_force_native_cases": 12,
-    "direct_force_native_checks": 87,
-    "flight_consumer_cases": 64,
-    "flight_java_cases": 37,
-    "flight_java_checks": 329,
-    "functional_source_count": 28,
+    "force_cases": 14,
+    "force_checks": 37,
     "global_unique_case_total_claimed": false,
-    "hardware_PMU_verified": false,
+    "historical_archive_marker_qualification_count": 8,
     "inherited_tests_counted_as_new": false,
     "installation_admitted": false,
-    "installed": false,
-    "java_classes": 2474,
-    "java_sources": 551,
+    "java_classes": 2472,
+    "java_sources": 550,
     "live_idle_marker_count": 10,
-    "model_executions": 0,
     "native_count": 73,
     "native_members_added": 0,
     "native_members_replaced": 1,
     "native_members_retained": 72,
-    "optional_receipt_consumer_cases": 7,
-    "optional_receipt_java_cases": 3,
-    "optional_receipt_java_checks": 6,
+    "native_original_cases": 12,
+    "native_original_checks": 114,
+    "native_suite_reexecuted": false,
+    "non_action_candidate_cases": 1,
+    "non_action_candidate_checks": 7,
+    "parent_qualification_reexecuted": false,
     "passed": true,
     "phone_operations": 0,
-    "qualification_test_executions": 0,
+    "private_corpus_preserved": true,
+    "recorded_current_version": 586,
     "revision": 1,
-    "schema": "hepta.final587.qualification-summary.v1",
-    "signed": false,
-    "signer_invocations": 0,
+    "schema": "hepta.final588.qualification-summary.v1",
+    "source_added": 3,
     "source_count": 1895,
+    "source_modified": 12,
     "source_parent_version": 586,
-    "unchanged_classes": 2436,
-    "version_code": 587,
-    "warm_native_scenarios": 12
+    "source_removed": 0,
+    "ui_cases": 7,
+    "ui_checks": 13,
+    "version_code": 588
   },
-  "schema": "hepta.public587.affected-host-evidence.v1",
-  "verification": {
-    "bytes": 2435,
-    "sha256": "2e475a95eab68839c5b7122064a164cb20676a45c8822c1a3379f3fedc1ca2b9"
+  "qualification_verifier": {
+    "bytes": 22757,
+    "sha256": "f82a125c3ab99f45a8cd1c4fd6f05c71c01d459e5f3a3e437590d3b98dc8dde2"
   },
-  "version_code": 587
+  "schema": "hepta.public588.affected-host-evidence.v1",
+  "unchanged_class_qualification": {
+    "added": 1,
+    "modified": 74,
+    "only_equal_class_bytes_inherit": true,
+    "removed": 0,
+    "same": 2397
+  },
+  "version_code": 588
 }

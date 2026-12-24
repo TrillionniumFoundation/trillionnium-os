@@ -1,20 +1,20 @@
 {
   "all73_members_byte_equal_owner": true,
   "all_40_text_native_build_sources_byte_equal_owner": true,
+  "current_force_contract": "leader_force; not the 587 direct_worker_force schema",
   "current_native_closure": {
-    "bytes": 27764,
-    "sha256": "9b40aa5b67f81671f72ac440b583202be947f4a717bea93bb7d6b8812fd50e2a"
+    "bytes": 28440,
+    "sha256": "288c6bedb31a45cf0db7d685ce6f401b1cd3f391647dc8e0d4bcd80c19de90bb"
   },
   "historical_producer_parameterization_unchanged": true,
   "maintenance_execution_admitted": false,
   "native_binaries_distributed": false,
   "native_binary_execution": false,
   "native_cross_build_executed_for_this_public_capsule": false,
-  "native_input_sources_added_to_public_projection": 21,
   "native_members": 73,
   "owner_native_build": {
-    "bytes": 131926,
-    "sha256": "ecd297e6f39f7443626580897e650728dd682937d551b0cea056205fdd87f645"
+    "bytes": 150940,
+    "sha256": "122699ae1746c9c5631156d06541bda4c23a1bd3c07fbb5e216d4bf965323a78"
   },
   "owner_native_compilation_API": 31,
   "passive_additions_retained_from_earlier_versions": {
@@ -79,14 +79,14 @@
   "public_application_build_uses_locked_native_binaries": true,
   "raw_owner_native_build_receipt_published": false,
   "rebuilt_member": {
-    "bytes": 119120,
+    "bytes": 118472,
     "path": "lib/arm64-v8a/libhepta_local_runner.so",
-    "sha256": "3a008b81d2a51904581ff4d24f7974a0aac140d7a6b0baa2134e80cdf63fbef2"
+    "sha256": "1d70128e80f1a40c7a61cdf3f40e32a3bdcf94b837b34b48df22f3f78fe9159f"
   },
-  "receipt_reference_boundary": "The source lock retains the owner receipt hash and relative provenance label. The private raw build receipt is not a public source file.",
+  "receipt_reference_boundary": "Source lock keeps the owner receipt hash and relative provenance label; raw private build receipt is not distributed.",
   "replaced_native_members_from586": 1,
   "retirement_eligible": false,
-  "schema": "hepta.public587.native-provenance.v1",
+  "schema": "hepta.public588.native-provenance.v1",
   "sdk_distributed": false,
   "text_runtime_build_sources": [
     {
@@ -140,14 +140,14 @@
       "sha256": "99b5e73899a5fd2ec5e1c704e625a1ac89a8e2b4dbfd0961552509771a8382e4"
     },
     {
-      "bytes": 11878,
-      "path": "native/owned-direct-force.inc",
-      "sha256": "39c34110c3e10f6a01b5a95caada6752a9b23d98c213624d26fb72e6fa5feac3"
-    },
-    {
       "bytes": 36777,
       "path": "native/owned-generation.inc",
       "sha256": "03a827537c6ebdb13cbeb66f8d79fcaa132dc4482626f1408151fffb5a9157ce"
+    },
+    {
+      "bytes": 10463,
+      "path": "native/owned-leader-force.inc",
+      "sha256": "6d820e228e0e496420ea77a931f501b30e8e5f2d0068cbca97ae2806588a11fa"
     },
     {
       "bytes": 2096,
@@ -160,9 +160,9 @@
       "sha256": "b338f8a2026b641a5ae2928826d1639c13e37b712df089751ef3fa4f377c111f"
     },
     {
-      "bytes": 4999,
+      "bytes": 4807,
       "path": "native/probe-worker.c",
-      "sha256": "fb4877f1c64fb2cb203bfdbddf85e625e4a67c476d7d6be75019249105549d9d"
+      "sha256": "3669582bd14a14998b8b367d11da37afba024aff69241183da578cd7011c0a87"
     },
     {
       "bytes": 4700,
@@ -270,9 +270,9 @@
       "sha256": "dee754f003de1bb6e748d5f258f312415d1e34ee445bbee44f8a96c5746f8446"
     },
     {
-      "bytes": 10795,
+      "bytes": 10978,
       "path": "native/warm-protocol.inc",
-      "sha256": "15b5079f72fb238c2acd60d1629a6db4924e27a9c8d2cb909da4b34e0a25a87a"
+      "sha256": "4183bd6f20fa8ec575270e5df304868dc419667919c39711aaefefc630d372d3"
     },
     {
       "bytes": 1194,
@@ -292,6 +292,6 @@
   ],
   "text_runtime_source_lock": "source/native/local-text-runtime-pins.json",
   "unchanged_native_members_from586": 72,
-  "version_code": 587,
+  "version_code": 588,
   "weights_distributed": false
 }

@@ -3,86 +3,88 @@
   "all_core_business_success_claimed": false,
   "benchmark_32_request_phone_result": null,
   "complete_jar_equal_owner": true,
-  "current_586_notes_fact_unchanged": {
+  "current_idle_inferred": false,
+  "current_phone_identity": {
+    "apk_sha256": "bc9a91de75aea546c947ef2a72772b3dc2773b7f2e65b4f9419d7144bec3b305",
+    "version_code": 588,
+    "version_name": "0.588.0-local-bg-litert"
+  },
+  "final_model_cleanup_completed": null,
+  "historical586_notes_fact_unchanged": {
     "bytes": 5209,
     "sha256": "0122dc77934758da46d99a9db4fe7a0bbe606e0d8821bbf36fde2e211998e381"
   },
-  "current_phone_identity": {
-    "apk_sha256": "2d9d31f71af496cb0c340d2cf5607a478dfd23e9779137d78597e143803e8081",
-    "version_code": 586,
-    "version_name": "0.586.0-local-bg-litert"
-  },
-  "final_model_cleanup_completed": null,
   "historical_business_ledger": "HISTORICAL-BUSINESS-SUMMARY.json",
+  "identity_basis": "Recorded actual installation and subsequent identity observation; no fresh Phone operation by this public preparation.",
+  "independent_cancellation_phone_acceptance": null,
   "independent_public_build_invocations": 1,
-  "installation_status": "pending_actual_receipt",
-  "java_classes": 2474,
-  "java_sources": 551,
-  "latest_recorded_586_business": {
+  "installation_status": "actual_normal_upgrade_passed",
+  "java_classes": 2472,
+  "java_sources": 550,
+  "latest_same_version_business": {
     "all_core_business_success_claimed": false,
-    "fact_file": "PHONE586-NOTES-EXIT-FACTS.json",
-    "notes_complete_cleanup_verified": false,
+    "fact_file": "PHONE588-NOTES-FACTS.json",
+    "inner_and_outer_resource_release_verified": true,
+    "model_App_exit0_summary": true,
+    "model_full_close_original_independently_verified": false,
     "notes_goal_verified": true,
-    "notes_retained_recovery_verified": true,
-    "original_overall_acceptance_passed": false
+    "notes_tool_workflow_complete": true
   },
   "main_screen_jank_tested": false,
   "main_screen_manual_concurrent_acceptance": null,
   "owner_aggregate_qualification_passed": true,
   "owner_build_passed": true,
-  "owner_installed": null,
-  "owner_qualification": {
-    "bytes": 30162,
-    "sha256": "a05741d378715c528c8cb7621400f3666b43b302962b2698f492b079b8d99df0"
+  "owner_installation_fact_file": "INSTALLATION588-FACTS.json",
+  "owner_installation_original": {
+    "bytes": 45081049,
+    "sha256": "0befbe93213b33439ec2fc040ba11b25236f04291580d9cf79d5f07a0256de17"
   },
-  "owner_qualification_verification": {
-    "bytes": 2435,
-    "sha256": "2e475a95eab68839c5b7122064a164cb20676a45c8822c1a3379f3fedc1ca2b9"
+  "owner_installed": true,
+  "owner_qualification": {
+    "bytes": 64484,
+    "sha256": "de0b95d34451a476f5855cb3d1d91ae15f1bcec6e8c3c854e29a866fcf475da6"
   },
   "owner_signature_applied_to_public_unsigned": false,
   "owner_signed": true,
-  "owner_signing_fact_file": "SIGNING587-FACTS.json",
+  "owner_signing_fact_file": "SIGNING588-FACTS.json",
   "owner_signing_original": {
-    "bytes": 4906,
-    "sha256": "ac3e40b61e720115724fc12d4ceaa1a52e01d33b2c37d79b9bb8c34141d8f827"
+    "bytes": 4921,
+    "sha256": "93f65fe5c1530f337c2068cdb54ae802b154d8761c1e4886b155e0acaaeae3a7"
   },
-  "phone_acceptance": "pending_587",
-  "phone_identity_is_last_recorded_586_not_freshly_observed_here": true,
+  "phone_acceptance": "One original Notes business and inner/outer release verified; full native close/generation originals independently pending.",
   "phone_operations_by_public_projection": 0,
-  "prepared_against_commit": "f5dc206203c25330a695437f9b925702964a9b0f",
+  "prepared_against_commit": "e936eca3c17b4757fa2a9630cac4bf9f7a7b36a6",
   "private_public_member_differences_accounted_for": true,
   "public_build_comparison": {
     "bytes": 3130,
-    "sha256": "ce459b2a3514e3d9cb66e773a0a00fbdef970f1bdf085405d8bfcfd9e0e5426a"
+    "sha256": "d95d192e7f44c5cb4f6b03baaaa3897d0ccea1047526bde5969470cb604ec833"
   },
   "public_build_pending": false,
   "public_build_result": {
-    "bytes": 4026,
-    "sha256": "e21b3fbce7a001fddb884be3c277d0a37f7ca68c6d33db1897fb4468cd3c02cb"
+    "bytes": 4027,
+    "sha256": "df2b35243b1d396b8b2013f376469bf98c5a07908b65e4620b0b29dc32fd337b"
   },
   "public_installed": false,
   "public_rebuild_passed": true,
   "public_signed": false,
   "public_unsigned_apk": {
-    "bytes": 80129390,
-    "sha256": "1462e8cdca581d308bd150182dcdae39824ee0fa6b3e85e420e3810877395372"
+    "bytes": 80128981,
+    "sha256": "9eb618b001117aa5853f9239bfb8cd2fba2074312224233000ad9990bbd5d357"
   },
   "published": false,
-  "recorded_586_installation_fact": "INSTALLATION586-FACTS.json",
   "recorded_586_notes_fact": "PHONE586-NOTES-EXIT-FACTS.json",
-  "recorded_586_signing_fact": "SIGNING586-FACTS.json",
-  "remaining_release_gate": "Bind actual 587 normal installation, then verify normal completion, same-owner cancellation, core business and the controlled local-model benchmark.",
+  "remaining_acceptance": "Independently read full model close originals, complete other same-version business and cancellation, and finish the controlled benchmark without importing historical PASS.",
   "revision": 1,
-  "schema": "hepta.public587.candidate-status.v1",
+  "schema": "hepta.public588.candidate-status.v1",
   "signer_invocations_by_public_projection": 0,
   "signing_status": "actual_once_passed",
-  "source_count": 774,
+  "source_count": 773,
   "source_lock_verified_after_build": true,
   "source_parent_revision": 1,
   "source_parent_version": 586,
   "source_publication_commit": null,
-  "status_kind": "HOST publication draft",
+  "status_kind": "HOST publication preparation",
   "thermal_tested": false,
   "unplugged_operation_tested": false,
-  "version_code": 587
+  "version_code": 588
 }
