@@ -20,6 +20,6 @@
   "private_public_scores_comparable": false,
   "production_java_changed_for_publication": false,
   "production_parser_supports_public_synthetic": true,
-  "schema": "hepta.public586.benchmark-publication.v1",
-  "version_code": 586
+  "schema": "hepta.public587.benchmark-publication.v1",
+  "version_code": 587
 }

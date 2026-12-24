@@ -1,3 +1,11 @@
+# HOST test sources: current 587 and preserved 586
+
+The new [direct-force subset](direct-force/README.md) contains four unchanged original test/runner inputs and explicit invocation instructions. Actual 587 counts and limits are in [HOST-VALIDATION.json](../HOST-VALIDATION.json). Existing eight Java files and their original SOURCE-MANIFEST.json remain the historical 586 set; those results are not relabeled as new 587 executions.
+
+The source also includes the original source/native/tests/test_warm_runtime.py. This public closeout ran no tests. Private fixtures, Phone identities, AX/screenshots and benchmark corpus/gold are not included.
+
+---
+
 # Existing HOST regression sources
 
 These eight Java sources are copied byte-for-byte from the affected complete-JAR qualifications. They are tests and authored platform carriers, not production overlays. File names retain their original version labels; actual production classes were loaded from the complete 586 JAR identified by HOST-VALIDATION.json.

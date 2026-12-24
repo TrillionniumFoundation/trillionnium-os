@@ -16,7 +16,7 @@ import org.json.JSONObject;
 /** App-UID generation cleanup, run only by the engine's serial worker.
  * A held Java Process exit is a prerequisite, never the generation-absence proof.
  */
-final class OwnedGenerationScope {
+final class OwnedGenerationScope implements WarmProcessSession.ReadyBinding {
     static final class Cleanup {
         final boolean known,forceKnown,forceUsed;
         final JSONObject evidence;
@@ -28,6 +28,8 @@ final class OwnedGenerationScope {
     private final WorkerGenerationProof.Expected expected;
     private final File files,directory,runner,nativeDirectory,identityFile;
     private volatile Process cleanupProcess;
+    private Process startedProcess;
+    private OwnedWorkerDirectForce directForce;
     private Cleanup sealed;
     private boolean attempted;
     private OwnedGenerationScope retainedWarmAttempt;
@@ -49,6 +51,21 @@ final class OwnedGenerationScope {
         expected=new WorkerGenerationProof.Expected(task,generation,token,boot.substring(0,36),
                 android.os.Process.myUid(),pid,start);
     }
+    synchronized void attachWarm(Process original,OwnedWorkerCancellation cancellation)throws IOException{
+        WorkerGenerationProof.need(original!=null&&cancellation!=null
+                &&(startedProcess==null||startedProcess==original),"original Process binding");
+        startedProcess=original;
+        cancellation.attachDirectForceRequired(original,expected.generation,expected.task);
+    }
+    @Override public synchronized OwnedWorkerCancellation.DirectForce bind(Process original,long readyPid)throws Exception{
+        WorkerGenerationProof.need(original==startedProcess&&directForce==null&&original.isAlive(),"READY original Process");
+        verifyApp();
+        byte[] raw=MobiMindPrivateFiles.read(identityFile,WorkerGenerationProof.IDENTITY_LIMIT,true).bytes;
+        WorkerGenerationProof.Identity identity=WorkerGenerationProof.identity(raw,expected);
+        WorkerGenerationProof.need(identity.leaderPid==readyPid,"READY and early identity differ");
+        directForce=new OwnedWorkerDirectForce(original,identity,files,directory,runner,nativeDirectory,identityFile);
+        return directForce;
+    }
     void initialEnvironment(Map<String,String> env){
         String[] values={"v1",expected.task,expected.generation,expected.token,
                 Long.toString(expected.appStart),expected.boot};
@@ -61,6 +78,7 @@ final class OwnedGenerationScope {
     private OwnedGenerationScope(OwnedGenerationScope original){
         expected=original.expected;files=original.files;directory=original.directory;
         runner=original.runner;nativeDirectory=original.nativeDirectory;identityFile=original.identityFile;
+        startedProcess=original.startedProcess;directForce=original.directForce;
     }
     Cleanup finishRetainedRecovery(boolean directExitObserved,long submitted,long deadline)throws IOException{
         Mobi047LateRecovery.window(submitted,deadline,System.nanoTime());
@@ -78,6 +96,7 @@ final class OwnedGenerationScope {
         return retainedWarmAttempt.finish(true,submitted,deadline);
     }
     private void requireHelperExited()throws Exception{
+        if(directForce!=null)directForce.requireHelperExited();
         Process prior=cleanupProcess;
         WorkerGenerationProof.need(prior==null||prior.waitFor(0,TimeUnit.NANOSECONDS)&&!prior.isAlive(),
                 "original or prior warm cleanup helper exit remains unknown");
@@ -91,6 +110,7 @@ final class OwnedGenerationScope {
         try{
             WorkerGenerationProof.need(!attempted,"cleanup invocation already attempted");attempted=true;
             WorkerGenerationProof.need(directExitObserved,"direct process exit is not yet observed");
+            if(directForce!=null)directForce.requireHelperExited();
             verifyApp();
             byte[] identityBytes=MobiMindPrivateFiles.read(identityFile,WorkerGenerationProof.IDENTITY_LIMIT,true).bytes;
             identity=WorkerGenerationProof.identity(identityBytes,expected);identityHash=identity.sha256;

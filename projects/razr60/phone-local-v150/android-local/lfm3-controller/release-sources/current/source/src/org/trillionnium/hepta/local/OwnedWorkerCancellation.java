@@ -33,6 +33,13 @@ public final class OwnedWorkerCancellation {
     private final Clock clock;
     private final AtomicBoolean requested=new AtomicBoolean();
     private Process process;
+    /** Only a READY-bound, same-Process native capability implements this path. */
+    interface DirectForce {
+        void signal(Process actual,long terminationStart,long graceDeadline,long forceDeadline)throws Exception;
+        String evidence();
+    }
+    private boolean directForceRequired;
+    private DirectForce directForce;
     private boolean terminationStarted,closeStarted,termAttempted,termReturned,forceAttempted,forceReturned;
     private long terminationAt,closeAt;
     private Integer observedExit;
@@ -44,7 +51,8 @@ public final class OwnedWorkerCancellation {
         private Exit(boolean observed,Integer code,boolean forceSent){this.observed=observed;this.code=code;this.forceSent=forceSent;}
     }
     public static final class Snapshot {
-        public final String generation,taskId,signalError,policy;
+        public final String generation,taskId,signalError,policy,directForceEvidence;
+        public final boolean directForceRequired,directForceBound;
         public final long cooperativeGraceMillis,finishFutureMillis;
         public final boolean requested,processBound,terminationStarted,termReturned,forceReturned,exitObserved;
         public final int termAttempts,forceAttempts;
@@ -56,6 +64,8 @@ public final class OwnedWorkerCancellation {
             termAttempts=value.termAttempted?1:0;forceAttempts=value.forceAttempted?1:0;
             termReturned=value.termReturned;forceReturned=value.forceReturned;
             exitObserved=value.observedExit!=null;exitCode=value.observedExit;
+            directForceRequired=value.directForceRequired;directForceBound=value.directForce!=null;
+            directForceEvidence=value.directForce==null?null:value.directForce.evidence();
         }
     }
     public OwnedWorkerCancellation(String generation,String taskId){this(generation,taskId,SYSTEM_CLOCK);}
@@ -86,6 +96,15 @@ public final class OwnedWorkerCancellation {
                 ||process!=null&&process!=actual)throw new IllegalArgumentException("foreign worker cancellation authority");
         process=actual;
         if(requested.get())signalOnce();
+    }
+    synchronized void attachDirectForceRequired(Process actual,String actualGeneration,String actualTask){
+        if(forceAttempted||process!=null&&process!=actual)throw new IllegalStateException("direct force owner already used");
+        directForceRequired=true;attach(actual,actualGeneration,actualTask);
+    }
+    synchronized void bindDirectForce(Process actual,DirectForce authority){
+        if(!directForceRequired||process!=actual||authority==null||directForce!=null
+                ||forceAttempted||observedExit!=null)throw new IllegalStateException("READY force binding unavailable");
+        directForce=authority;
     }
     public boolean isCancellationRequested(){return requested.get();}
     public void cancel(){
@@ -118,13 +137,26 @@ public final class OwnedWorkerCancellation {
         return false;
     }
     private void forceOnce(Process actual){
+        DirectForce authority;boolean nativeRequired;long start,graceDeadline,forceDeadline;
         synchronized(this){
             if(process!=actual)throw new IllegalStateException("foreign worker");
             if(observedExit!=null||forceAttempted||!actual.isAlive())return;
             if(!terminationStarted||elapsed()<graceNanos)throw new IllegalStateException("force before shared grace deadline");
-            forceAttempted=true;
-            try{actual.destroyForcibly();forceReturned=true;}
-            catch(RuntimeException error){signalError=error.getClass().getName()+": "+String.valueOf(error.getMessage());}
+            forceAttempted=true; // One attempt, including an unavailable capability. Never retry.
+            authority=directForce;nativeRequired=directForceRequired;start=terminationAt;
+            graceDeadline=Math.addExact(start,graceNanos);forceDeadline=Math.addExact(start,totalNanos);
+        }
+        // Native publication/wait must not hold the Stop/cancellation monitor.
+        try{
+            if(clock.nanoTime()>=forceDeadline)throw new IllegalStateException("original force deadline expired");
+            if(nativeRequired){
+                if(authority==null)throw new IllegalStateException("original READY force identity unavailable");
+                authority.signal(actual,start,graceDeadline,forceDeadline);
+            }else actual.destroyForcibly(); // Other adapters retain their existing API evidence.
+            synchronized(this){forceReturned=true;}
+        }catch(Exception error){
+            if(error instanceof InterruptedException)Thread.currentThread().interrupt();
+            synchronized(this){signalError=error.getClass().getName()+": "+String.valueOf(error.getMessage());}
         }
     }
     /** Duplicate callers reuse the first signal's deadline and never resend a signal. */

@@ -1,3 +1,29 @@
+# Hepta 587 验收状态
+
+587 完整 owner 构建、当前受影响 HOST 资格和一次独立公开八步重建已通过。原证书一次签名已实际通过；手机安装及本版业务与取消验收仍待真实回执。每组保留自己的计数，不相加为去重总数；公开收尾没有再次执行业务测试。
+
+| 范围 | 当前实际证据与边界 |
+| --- | --- |
+| 完整生产构建 | 1,895 输入 / 551 Java / 2,474 类；完整 JAR 7,338,728 B |
+| Native | 73 件中 72 件保留，文本 runner 重编；未改其它 worker/SDK |
+| direct force native | 原 12 案 / 87 检查，最终 source 上受控 HOST 子进程，不等于 Android |
+| READY/Stop/receipt Java | 原 41 案 / 94 检查，真实完整 587 JAR，无 production overlay |
+| 正常终态 `_exit` | 原 12 场景，fake SDK/model，不是 vendor 故障现场复现 |
+| Calendar child-final | Java 37 案 / 329 检查、paired consumer 64 案，原失败保留 |
+| 可选 direct-force receipt | Java 3 案 / 6 检查、Python consumer 7 案；原退出与 generation 清理仍必需 |
+| HOST 聚合 | qualification-r3 真 PASS；r1/r2 元数据/读取失败保留，不算新测试 |
+| 公开重建 | 八步 exit 0；完整 JAR/类/DEX/资源、94 共用 runtime 与 owner 相同 |
+| 公开准备历史失败 | 第一轮投影在输出前因遗漏 native 输入停止；成功投影补齐，旧记录保留 |
+| 587 原证书签名 | 一次签名、七个标准命令成功，原 payload 保持；public unsigned 未签名 |
+| 587 安装、Phone | pending，不以 HOST、签名或公开构建代替 |
+| 主屏体验 | 没有本版人工并发/jank/热/断 USB 现场结论 |
+
+详情见 [HOST-VALIDATION.json](HOST-VALIDATION.json)、[构建比较](PUBLIC-BUILD-COMPARISON.json)、[测试说明](tests/README.md)。586 Notes 业务完成、正常退出失败与后续定向恢复成功继续以 [PHONE586-NOTES-EXIT-FACTS.json](PHONE586-NOTES-EXIT-FACTS.json) 原文件为准，该文件逐字保留。
+
+以下原发布记录保持全文；其中“本版/当前”均指相应历史版本。
+
+---
+
 # Hepta 586 验收状态
 
 本版完整 owner 构建、完整 HOST 资格聚合和原证书一次签名已有真实通过原件。独立公开构建单独执行与记账；原证书签名的 586 已从实际 585 成功保留数据升级，当前模型和配置、用户设置与无障碍、历史和完整归档均保持，主屏及外屏输入为零。[本次安装事实](INSTALLATION586-FACTS.json)。本版 Phone 业务仍在验收。下面历史版本的 PASS 不迁移到 586。

@@ -1,41 +1,42 @@
-# Hepta 586：手机本地模型与后台应用操作
+# Hepta 587：手机本地模型与后台应用操作
 
-本目录是 **586 revision 1 的公开源码候选**：752 件源码文本，包含全部 550 件生产 Java；对应完整 owner 构建的 2,471 个应用类。完整 owner 源集为 1,892 件输入，APK 保留 73 个 native 成员。当前源码候选以已记录安装的 582 为生产父本，不能把中间版本或历史成功当作 586 真机结果。
+本目录是 **587 revision 1 的公开源码候选**：774 件源码文本，包含全部 551 件生产 Java，完整 owner 构建产生 2,474 个应用类。owner 完整输入为 1,895 件，本版在 586 源码上修复模型退出与携程日期观测；73 个 native 成员中，72 件保留，文本 worker 重新编译。
 
-**586 的完整 HOST 资格聚合、原证书一次签名及手机保留数据升级均已通过；本版业务验收正在进行。** 实际升级从已安装的 585 到 586，当前模型与配置、两用户设置、无障碍、历史和完整归档均保留，主屏及外屏输入为零。[本次安装事实](INSTALLATION586-FACTS.json) 七个标准签名命令成功，原载荷不变且无 INTERNET 权限；本版独立公开重建已实际完成一次原八步，完整 JAR、2,471 类、DEX、资源及 94 项共用 runtime 逐字相等；结果见 [STATUS.json](STATUS.json)、[构建结果](PUBLIC-BUILD-RESULT.json)及[成员比较](PUBLIC-BUILD-COMPARISON.json)。公开 unsigned 与私有签名包分别记账，见 [签名事实](SIGNING586-FACTS.json)。这里不发布 APK、模型权重或运行时二进制。
+**完整 owner 构建、受影响 HOST 资格与独立公开重建已有真实通过原件。587 的原证书一次签名已实际通过；手机安装与本版业务验收仍待实际回执。** 本次公开包执行原八步离线构建，完整 JAR、类、DEX、资源和 94 项共用 runtime 与 owner 相同。公开 unsigned 不签名、不安装。[当前状态](STATUS.json) · [构建结果](PUBLIC-BUILD-RESULT.json) · [完整成员比较](PUBLIC-BUILD-COMPARISON.json)
 
-本版新增真机事实：Notally 已由手机本地模型完成一次决策和五次工具输入，保存、离开编辑页、重新打开并精确读回标题与正文；主屏及外屏输入为零。原正常收尾测试因 worker 未退出而失败，该记录保留。**本轮定向恢复现已完成**：绑定原进程身份的 pidfd 操作结束了卡住的 worker；原 App 随后观察到该 Process 退出，独立确认进程组清理，并完成原通用任务注销；恢复用虚拟窗口也已释放。全程只在后台控制页点击一次停止和一次清理，未修改其它任务。恢复结果不替代新版正常完成验收。
+## 本版修复
 
-已从本机实际运行库确认 Android 的这条 `destroyForcibly()` 路径只调用 SIGTERM。包含正常终态退出和真正定向强制退出的后继版本仍需完成构建、安装与真机验收。详见 [本版 Notes、退出及恢复事实](PHONE586-NOTES-EXIT-FACTS.json)。
+- 文本 worker 在早期进程身份记录成功后、显式 vendor bootstrap 和首个 RUN 之前发出原四字段 READY。它证明管道及 worker 身份，不表示模型已经就绪。
+- 正常终态在 SDK/model 清理和终态发布完成后保留退出码，用 `_exit` 退出。App 仍须观察原 Process 退出并独立核验 generation 清理。
+- 取消时，真正 force 绑定原 held Process、原管道 READY、早期身份与原期限，通过真实 pidfd 最多发一次 SIGKILL。它不接受猜测 PID、别的任务或延长后的预算。信号成功不能代替 Process 退出和 generation cleanup。
+- 携程最终完整图读取只在具有私有 typed child-unavailable 标记时，允许原同次读取中的一次重新观察。原窗口/目标归属、动作 claim、整图、时效和总期限继续有效；未知页面与旧失败不会成为航班结果。
+
+这些变更已经在真实完整 587 JAR 或最终 native 源上完成限定 HOST 检查。真实 Android 正常退出、初始化/生成中停止、强制退出和业务结果仍需本版现场验收。合作 Stop 如果正常退出，应记录 force 未调用，不能计为实际 SIGKILL 覆盖。[HOST 资格边界](HOST-VALIDATION.json)
+
+## 保留的 586 真实结果
+
+586 Notally 已由手机本地模型完成一次决策和五次工具输入，保存、离开编辑页、重新打开并精确读回标题与正文；主屏及外屏输入为零。原正常收尾因为 worker 未退出而失败，这个结果保留。
+
+随后定向恢复已实际完成：绑定原进程身份的 pidfd 操作结束卡住的 worker；原 App 观察到同一 Process 退出，独立确认进程组清理并完成原 General 任务注销，恢复控制窗口也已释放。原 failure 未改写。恢复不构成 587 正常完成或取消的实机证明。[586 Notes、退出与恢复原事实](PHONE586-NOTES-EXIT-FACTS.json)
+
+实际 OEM 运行库中的这条 Java `destroyForcibly()` 路径调用 SIGTERM。587 的新原语处理这个具体边界；本稿不推断旧 vendor 卡住的位置，也不把 HOST 受控子进程信号测试当作手机验证。
 
 ## 用户入口与实际能力
 
-用户从手机上的 Hepta 原生入口打开 MainActivity，检查本地模型文件、Root 与无障碍权限、工作资料及所选应用，然后输入自然语言任务。已有路由包含笔记、计算器、商品和机票的 typed 工具流程，以及受既有授权和目标验证约束的通用读取、搜索和部分界面动作。通讯录模型只读和其它 App 后台首页只读有各自的专用按钮。目录中出现某 App、打开首页、读取一个字段和完成任意指令分别验收；53 项目录不是 53 项业务通过。
+用户从手机 Hepta 原生 launcher 打开 MainActivity，检查本地模型文件、Root、无障碍、工作资料和目标 App，再输入自然语言任务。现有能力包括笔记、计算器、商品和机票的 typed 流程，以及受授权与目标验证约束的通用读取、搜索和部分界面动作。通讯录模型只读与其它 App 后台首页只读使用各自专用按钮。
 
-本地模型在手机 worker 中生成工具请求。App 自己创建业务虚拟显示并启动本地 broker；HOST 自动化使用 BackgroundControlActivity 作为控制页，不代替手机模型执行工具。实现支持 UI 离开后保留已启动会话的生命周期，但拔 USB、关闭 HOST 后的持续运行仍缺本版现场验收，不能据源码直接宣称通过。
+模型在手机 worker 中产生工具调用，App 自己创建业务虚拟显示并启动本地 broker。HOST 自动验收使用 BackgroundControlActivity 控制页，不代替手机模型逐轮操作 App。53 项目录、启动首页、读取字段、搜索成功和任意业务完成分别验收；目录覆盖不等于全 App 通过。
 
-当前推荐沿已验证的 Qwen3.5-4B Q4_0 / Hexagon NPU / 8192 上下文 / 4 个 CPU 侧线程配置。模型文件必须完整存在；公开仓库不分发这些权重。Hepta APK 不含 INTERNET 权限，购物与机票 App 的网络由各自应用使用。[使用说明](USER-GUIDE_ZH.md) · [依赖](DEPENDENCIES.zh.md)
+历史已验证配置为 Qwen3.5-4B Q4_0 / Hexagon NPU / 8192 上下文 / 4 个 CPU 侧线程；本版与 Mini15 的最终选择须等真实同条件基准和业务结果。模型文件必须完整存在。Hepta APK 无 INTERNET 权限，购物或航班数据由目标 App 自己联网。[用户说明](USER-GUIDE_ZH.md) · [模型历史](MODELS.zh.md)
 
-## 本版源码变化
+## 公开范围与重建
 
-相对本分支原公开 581 revision 3，公开 source 中修改 29 件、增加 8 件、无删除。本版包括：
+全部 551 件生产 Java，以及文本 runtime lock 指定的 40 件 native 输入源码，都与 owner 逐字相同。本次补齐前次胶囊未包含的 21 件 native 输入源码。生产公开投影仍只有两项区别：历史 native producer 的路径参数化版本，以及授权的 1,060 字节 synthetic benchmark corpus。私有 corpus 和 gold 不公开。
 
-- 通讯录的真实双根拓扑、v1/v2 收据消费及独立清理证明；已经尝试释放且实际缺席时只能做两轮只读缺席确认，不重发效果或改写旧失败。
-- 后台首页观测最多两轮完整窗口采集，保留原 4 秒初始窗口和 15 秒总期限；不混合不同窗口的图像与 AX，也不扩大目标权限。
-- 商品 App 数据错误识别、明确失败展示和原有观察/查询约束。
-- 携程本机号码一键登录页识别，遇到认证边界停止；历史 579 的反复失效动作没有被重写成查票成功。
-- 手机本地工具基准及其恢复合同。公开包仅含授权的四条 synthetic 语料；没有私有 benchmark corpus、gold、原始账号、截图或 AX。
+公开 unsigned 为 80,129,390 字节；完整 JAR 为 7,338,728 字节，与 owner 整文件相等。公开与私有 APK 的不同成员恰为 build identity、synthetic corpus，以及公开包排除的三件历史私有资格资产。Git 不分发二进制、权重、原始 AX/截图、账号或设备身份材料。[源码来源](SOURCE-PROVENANCE.json) · [native 来源](NATIVE-PROVENANCE.json) · [构建步骤](BUILD.md)
 
-全部 550 件生产 Java、七件 native C/H 实现与 owner 逐字相同。历史 native producer 继续使用已审的公共路径参数化版本；新 benchmark asset 使用独立公开 synthetic 内容。两项公共投影差异均在 [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json) 明确列出。
+## 验收限制
 
-## 已有业务事实与仍未完成的事项
+579 Calculator/Notally、582 Notes Qwen/Mini 与 586 Notes/恢复分别保留原版本。商品真实加载后数据错误、携程认证页、DeviceShield 窗口变化拒绝与 foreign 虚拟 scope 挡住新测试入口均保留原结论，不能合成 587 通过，也不能笼统解释成主屏同名 App 阻挡。[逐版本记录](VALIDATION.md)
 
-579 的 Qwen Notally 保存/重开读回和 Calculator 结果核验保留原版本事实。后续已记录的 582 Notes Qwen 与 Mini 工作流也按各自原版本保留；它们不是 586 的成功结果。商品曾真实加载后返回 App 数据错误，携程到达认证页面；旧 foreign 虚拟 scope 阻止新建测试入口，也不能解释成主屏同包名阻挡了业务。[逐版本验收](VALIDATION.md)
-
-物理显示输入为零只说明未向主屏/封面屏输入。主屏人工并行操作、焦点/任务保护、卡顿、热、资源竞争和断 USB 运行需分别观察；本稿不声称零 jank、全 App 完成或生产就绪。清理和资源回收也必须使用当时版本的真实独立收据，不能凭目录大小或 HOST 构建推断。
-
-## 重建与历史
-
-按 [BUILD.md](BUILD.md) 使用原八步离线构建器，提供锁定的完整工具链和 runtime 输入。类、JAR、DEX、资源与共用载荷分别比较；公开 APK 因 synthetic 语料、公开 build identity 和三件被排除的历史私有资格资产而与私有 owner APK 分别记账。
-
-原 581 发布说明及构建事实保存在 [history/published581](history/published581/README.md)。已有 [模型说明](MODELS.zh.md)、[MoE 研究](MOBILE-MOE-RESEARCH.zh.md)、[GUI 模型研究](MOBILE-GUI-MODEL-RESEARCH.zh.md)和逐版本历史文件保留，原始私有证据不进入公开树。
+主屏/封面屏输入为零不等于没有 CPU/NPU 资源影响。目前没有本版主屏人工并行体验、jank、热、拔 USB 持续运行或重启自动恢复实测。媒体只允许已经确认不会播放的静态入口；不自动登录、拨号、录音、下单或付款。原证书签名已完成，整体仍待正常升级与实机验收。[签名事实](SIGNING587-FACTS.json)

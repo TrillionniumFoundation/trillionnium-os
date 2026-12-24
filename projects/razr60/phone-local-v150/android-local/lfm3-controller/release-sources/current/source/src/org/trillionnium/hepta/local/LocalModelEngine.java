@@ -546,6 +546,13 @@ public final class LocalModelEngine implements AutoCloseable {
         put(evidence,"signal_error",s.signalError==null?JSONObject.NULL:s.signalError);
         put(evidence,"process_exit_observed",s.exitObserved);put(evidence,"exit_code",s.exitCode==null?JSONObject.NULL:s.exitCode);
         put(evidence,"sdk_cleanup_proven_by_this_object",false);put(receipt,"owned_worker_cancellation",evidence);
+        if(s.directForceRequired){
+            JSONObject force=new JSONObject();put(force,"schema","hepta.local-model.direct-force-binding.v1");
+            put(force,"required",true);put(force,"ready_bound",s.directForceBound);
+            try{put(force,"audit",s.directForceEvidence==null?JSONObject.NULL:new JSONObject(s.directForceEvidence));}
+            catch(Exception invalid){put(force,"audit",JSONObject.NULL);put(force,"audit_error",invalid.toString());}
+            put(receipt,"direct_worker_force",force);
+        }
     }
 
     /** Retains the ordinary task's process slot across serial visual generations.
@@ -1565,8 +1572,8 @@ public final class LocalModelEngine implements AutoCloseable {
             if(task!=null){
                 if(task.session==null){
                     process=builder.start();task.owner.child.set(process);
-                    task.cancellation.attach(process,task.generation(),task.taskId);
-                    task.session=new WarmProcessSession(process,task.generation(),task.taskId,task.cancellation);
+                    task.generationScope.attachWarm(process,task.cancellation);
+                    task.session=new WarmProcessSession(process,task.generation(),task.taskId,task.cancellation,task.generationScope);
                 }else process=task.owner.child.get();
                 h.child.set(process);
                 if(h.isCancellationRequested()||task.ending.get())task.session.cancel();

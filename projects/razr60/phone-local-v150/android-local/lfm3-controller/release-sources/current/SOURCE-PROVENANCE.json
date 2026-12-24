@@ -1,38 +1,48 @@
 {
-  "all_550_production_java_files_byte_equal_owner": true,
-  "all_7_native_implementation_files_byte_equal_owner": true,
-  "classes": 2471,
+  "all_40_text_native_build_sources_byte_equal_owner": true,
+  "all_551_production_java_files_byte_equal_owner": true,
+  "classes": 2474,
   "complete_public_jar_equal_owner": true,
   "independent_public_build": {
-    "bytes": 4028,
-    "sha256": "0951293c24319903304aa42b437f1edc307120829975736a695bf4cf7d7d6adf"
+    "bytes": 4026,
+    "sha256": "e21b3fbce7a001fddb884be3c277d0a37f7ca68c6d33db1897fb4468cd3c02cb"
   },
-  "java_sources": 550,
+  "java_sources": 551,
   "native_members": 73,
+  "new_test_execution_here": false,
   "no_business_HOST_reexecution_here": true,
   "owner_build": {
-    "bytes": 11604,
-    "sha256": "3592b8c3c9d81d315f6455c5ebf851c6e0d2ace14cf00b6092410bb4921ea351"
+    "bytes": 5684,
+    "sha256": "d6d5c59c046c7762286f4334276b8ce9a7fb13973f7bcdd12b6845778f7e35e8"
   },
   "owner_compiled_app": {
-    "bytes": 7328757,
-    "sha256": "5d87b50e495050421480e5935766b0facdbe6d1e935cd5a497b8ce8e4d0471d0"
+    "bytes": 7338728,
+    "sha256": "b0e374fdbe4adebc70499b341252675d2bd6cefe78a9194862a316353676558d"
   },
-  "owner_source_count": 1892,
+  "owner_source_count": 1895,
+  "owner_source_delta": {
+    "bytes": 3692,
+    "sha256": "f09c793f5dddea192f8c579f5da2f12ca8d83f90f63c64ec0e72ded83b493207"
+  },
+  "owner_source_delta_from586": {
+    "added": 3,
+    "modified": 10,
+    "removed": 0
+  },
   "owner_source_manifest": {
-    "bytes": 351030,
-    "sha256": "973aae596f3f4fda0bc9ce6a7392b8e5e1cc09319a01fc26f0fcd4b2c8ea2465"
+    "bytes": 351500,
+    "sha256": "f1fbd3b3fe01d858cda017c42316bfe666c42caea313329f51ea0ff1506aa12a"
   },
-  "owner_source_parent_not_fresh_phone_identity": true,
   "phone_operations": 0,
+  "previously_missing_native_build_inputs_now_public": 21,
   "public_builder_invocations": 1,
-  "public_builder_unchanged_from_published581": {
+  "public_builder_unchanged_from_published586": {
     "bytes": 14011,
     "sha256": "8932f93bfd9d38c258051b4d3876c4fdee995ee482f32b0ddad93d7d6a5e6369"
   },
   "public_payload_comparison": {
-    "bytes": 3501,
-    "sha256": "93c111e169197bf4277f6e013b933543826f69d6ee5afba86ed3b6e5f84cc583"
+    "bytes": 3130,
+    "sha256": "ce459b2a3514e3d9cb66e773a0a00fbdef970f1bdf085405d8bfcfd9e0e5426a"
   },
   "public_projection_adaptations": [
     {
@@ -60,21 +70,25 @@
       }
     }
   ],
-  "public_source_count": 752,
-  "public_source_delta_from_published581": {
-    "added": 8,
-    "modified": 29,
+  "public_runtime_members": 95,
+  "public_source_count": 774,
+  "public_source_delta_from_published586": {
+    "added": 22,
+    "modified": 7,
     "removed": 0
   },
-  "public_source_files_byte_equal_owner": 750,
+  "public_source_files_byte_equal_owner": 772,
   "published": false,
+  "recorded_installed_source_parent_is_not_fresh_phone_identity": true,
   "revision": 1,
-  "schema": "hepta.public586.source-provenance.v1",
+  "schema": "hepta.public587.source-provenance.v1",
   "shared_runtime_members": 94,
-  "source_parent_version": 582,
+  "source_adaptation_count": 2,
+  "source_parent_revision": 1,
+  "source_parent_version": 586,
   "source_verifier_unchanged": {
     "bytes": 4398,
     "sha256": "6fcb2e369379b970a0b2ea6ff0b88e245bd74ea4545bc9dd0f3f36b743fcac18"
   },
-  "version_code": 586
+  "version_code": 587
 }
