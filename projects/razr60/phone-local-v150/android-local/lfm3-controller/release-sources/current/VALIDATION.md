@@ -2,9 +2,17 @@
 
 ## 当前检查点
 
-579 完整生产构建、HOST 资格及独立公开重建均已通过。最近独立手机身份读取为 **0.570.0-local-bg-litert**；579 的原证书签名已核验，安装及本版手机业务仍待确认。[签名事实](SIGNING579-FACTS.json)
+579完整生产构建、HOST资格、独立公开重建和原证书签名均已通过。**原owner已完成从实际570到579的正常升级，安装后身份为0.579.0-local-bg-litert**。本版手机业务仍待各自实际结果。[签名事实](SIGNING579-FACTS.json) · [安装事实](INSTALLATION579-FACTS.json)
 
-570 控制器已发布，其原记录明确 business_tested=false、actual_global_idle_proved=false。另一次保存的 570 后台控制页会话在 Start 前释放，没有执行航班业务。发布、安装、任务成功和资源退出分别核对。[机器状态](STATUS.json)
+历史 570 控制器已发布，其原记录明确 business_tested=false、actual_global_idle_proved=false。另一次保存的 570 后台控制页会话在 Start 前释放，没有执行航班业务。发布、安装、任务成功和资源退出分别核对。[机器状态](STATUS.json)
+
+## 579实际正常升级
+
+安装的是原owner签名APK：80,261,024 B / `6062b6018548c32d69f8aedd2d2a508c782a6c48bd58a2ea6c0b51e561a89128`。本目录独立重建的公开unsigned APK未签名、未安装；两种产物分别记录。
+
+原正常升级作业退出码为0，输出完整持久化。锁内准入、一次安装claim、包管理器成功与安装后完整APK身份均通过。Qwen NPU配置保持8192上下文和手机CPU侧4线程；选中模型完整SHA/stat、用户设置、两用户无障碍状态、历史记录和已消费claim均保持。三阶段完整归档均为31,877文件、3,839目录且内容相等，物理主屏及外屏输入均为0。安装过程未执行模型推理或手机业务测试。
+
+原安装事件每用户检查八个marker，未另采集explicit-agent marker或Contacts完整服务census。此历史事件不追写为九域，也不证明下一任务开始时仍空闲。后续控制器的新鲜准入补充独立核验；安装通过不替代同版业务、资源清理或性能验收。
 
 ## 完整构建
 
@@ -49,7 +57,7 @@
 
 完整九域准入已在独立候选中接在原 canonical 锁内、原 helper 首次创建前，直接复用固定共享解析器。实际 HOST 接点资格为 7 例通过：1 项完整空闲到达原创建边界，6 项拒绝覆盖丢 marker 但 Contacts 服务仍运行、用户 10 explicit-agent 活跃、服务输出残缺、RecoveryMain 残留、helper 已存在及原期限过期。夹具拦截所有 helper 效应；没有访问手机。原 33＋20 项共享解析器资格保持原计数，未重跑或计入这 7 项。
 
-全闲置检查不用于已有自有 helper 的观察/Start。原 main/Phone/Start/release/once/lease 和其余 27 件源保持。最终控制器身份与依赖闭包仍待原 factory 绑定及发布；此检查点未声明当前手机已使用该补充。
+全闲置检查不用于已有自有 helper 的观察/Start。原 main/Phone/Start/release/once/lease 和其余 27 件源保持。579 控制器及监督器已完成原 factory 的绑定、校验和发布；发布作业退出码为 0，输出完整持久化，手机动作数为 0。发布结果与两份 DELIVERY 的完整摘要固定在 [STATUS.json](STATUS.json)。这证明 HOST 装配与发布完成；本检查点尚未据此声明九域新鲜手机准入通过或任何 579 业务成功。原八域安装事实保持不变。
 
 ## 手机结果按版本保留
 
@@ -62,6 +70,7 @@
 | 557 携程 | 到达后台 VD339，接受查询后遇认证要求 |
 | 566 Note | 原任务失败；后续恢复清理单独核实 |
 | 570 控制页 | Start 前释放，无航班业务 |
+| 579 正常升级 | 原owner签名APK从570升级通过；配置、选中模型、用户数据与完整归档保持；公开unsigned包未安装 |
 | 579 手机业务 | 待同版实际原件 |
 
 历史四任务见 [PHONE558-BUSINESS-FACTS.json](PHONE558-BUSINESS-FACTS.json)，单次 Note 计时见 [NOTE558-QWEN-FACTS.json](NOTE558-QWEN-FACTS.json)。这些结果不转记为 579 成功。

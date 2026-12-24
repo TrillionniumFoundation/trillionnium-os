@@ -1,6 +1,6 @@
 # Hepta 手机本地任务使用说明
 
-推荐配置为 **Qwen3.5-4B Q4_0 / Hexagon NPU / 8192 / 4**。本目录对应 579 源码；最近独立手机身份读取为 570，当前安装与业务验收见 [STATUS.json](STATUS.json) 和 [VALIDATION.md](VALIDATION.md)。
+推荐配置为 **Qwen3.5-4B Q4_0 / Hexagon NPU / 8192上下文 / 手机CPU侧4线程**。本目录对应579源码；原owner签名APK已从570正常升级到579，并保留该Qwen配置与完整选中模型。公开unsigned重建包未安装。安装事实见 [INSTALLATION579-FACTS.json](INSTALLATION579-FACTS.json)，本版手机业务仍待逐项验收，当前状态见 [STATUS.json](STATUS.json) 和 [VALIDATION.md](VALIDATION.md)。
 
 ## 正确入口
 

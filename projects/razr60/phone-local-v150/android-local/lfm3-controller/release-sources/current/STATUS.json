@@ -2,11 +2,11 @@
   "all_app_success_claimed": false,
   "java_classes": 2434,
   "java_sources": 542,
-  "last_observed_installed_version": 570,
+  "last_observed_installed_version": 579,
   "owner_build_passed": true,
   "owner_host_qualification_passed": true,
-  "owner_signing_or_deployment_status": "Original-certificate 579 signing verified; current579 installation and business acceptance pending",
-  "phone_acceptance": "579 phone acceptance pending; actual570 current installation independently read; later570 control-only scope released before Start",
+  "owner_signing_or_deployment_status": "Original-certificate signed 579 APK normal upgrade from actual570 verified; same-version phone business acceptance pending",
+  "phone_acceptance": "Owner signed 579 APK installed and preservation checks passed; 579 phone business acceptance pending; public unsigned APK not installed",
   "public_build_pending": false,
   "public_installed": false,
   "public_rebuild_passed": true,
@@ -30,8 +30,9 @@
     "helper_precreate_host_rejections": 6,
     "helper_precreate_full_census_host_qualification_passed": true,
     "shared_nine_domain_guard_unchanged": true,
-    "final_controller_binding_pending": true,
-    "published": false
+    "final_controller_binding_pending": false,
+    "published": true,
+    "fresh_nine_domain_phone_check_proved": false
   },
   "owner_signed": true,
   "owner_signed_apk": {
@@ -39,5 +40,50 @@
     "sha256": "6062b6018548c32d69f8aedd2d2a508c782a6c48bd58a2ea6c0b51e561a89128"
   },
   "owner_signing_fact_file": "SIGNING579-FACTS.json",
-  "public_source_publication": "Git commit identifies the published source; deployment and phone results are recorded separately"
+  "public_source_publication": "Git commit identifies the published source; deployment and phone results are recorded separately",
+  "owner_installed": true,
+  "owner_installation_passed": true,
+  "owner_installation_fact_file": "INSTALLATION579-FACTS.json",
+  "actual_installation": {
+    "from_version_code": 570,
+    "version_code": 579,
+    "owner_signed_apk_installed": true,
+    "public_unsigned_apk_installed": false,
+    "marker_count_per_user": 8,
+    "explicit_agent_marker_collected": false,
+    "contacts_complete_service_census_collected": false,
+    "installation_checks_are_event_bounded": true,
+    "future_fresh_admission_required": true
+  },
+  "controller_published": true,
+  "supervisor_published": true,
+  "controller_publication": {
+    "passed": true,
+    "published": true,
+    "phone_operations": 0,
+    "controller_actions_executed": 0,
+    "fresh_nine_domain_phone_check_proved": false,
+    "business_success_proved": false,
+    "result": {
+      "bytes": 1599,
+      "sha256": "a2d37477c8f6311f440a2f74574132d99a3ae63288e5c6be11801e57e817d114"
+    },
+    "controller_delivery": {
+      "bytes": 8230,
+      "sha256": "ef6173974b80380e748ad0b762f5edd3488540e861b6c703d5c5b53929b0bb91"
+    },
+    "supervisor_delivery": {
+      "bytes": 1326,
+      "sha256": "fb1e6e6d02c2759f6c844cbbb5dd039a3e44ce636e9cc1486112bb750ded1d81"
+    },
+    "execution": {
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "stdout_synced": true,
+      "stderr_synced": true,
+      "stderr_bytes": 0
+    },
+    "scope": "HOST publication event only; subsequent phone admission and business outcomes are recorded separately"
+  }
 }
