@@ -1,4 +1,9 @@
 {
-  "status": "NOT_MERGED_FAIL_CLOSED",
-  "run_id": "34145271897"
+  "status": "ALREADY_MERGED",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-09-08T09:57:13Z",
+  "merge_commit_sha": "d7a4e2da36ab4423dcfd70f663be8f59f3f9823f",
+  "head": "a64bfb126560f30636b5be4da3682506ff915c9f",
+  "base": "3b22b36693ae3ab9c0172af3d6cd3808ec9d19ba"
 }
