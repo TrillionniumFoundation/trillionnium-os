@@ -1,0 +1,279 @@
+
+    // Only the pre-existing Android IO fixture supplies graphs/pixels/clock.
+    // Every admission, pair seal, rejection, retirement and drain below is production code.
+    static final class FormRetryOutput implements ObservationCallback {
+        final List<PhoneObservation> observations=new ArrayList<PhoneObservation>();
+        final List<String> failures=new ArrayList<String>();
+        final List<PostEffectObservationRetryProof> proofs=new ArrayList<PostEffectObservationRetryProof>();
+        java.util.concurrent.Callable<String> census;
+        public void onPrivateCensusDiagnostic(java.util.concurrent.Callable<String> value){census=value;}
+        public void onObservation(PhoneObservation value){formNeed(isMain(),"main observation callback");observations.add(value);}
+        public void onError(String error){formNeed(isMain(),"main error callback");failures.add(error);}
+        public void onPostEffectReadRetryAvailable(String detail,PostEffectObservationRetryProof proof){
+            formNeed(isMain(),"main private proof callback");failures.add(detail);proofs.add(proof);
+        }
+    }
+    static int formAssertions;
+    static final List<Map<String,Object>> formRecords=new ArrayList<Map<String,Object>>();
+    static void formNeed(boolean value,String reason){formAssertions++;if(!value)throw new AssertionError(reason);}
+    static void formCase(String name,Case value)throws Exception{
+        formNeed(formRecords.stream().noneMatch(r->name.equals(r.get("name"))),"unique case");
+        value.run();Map<String,Object> row=new LinkedHashMap<String,Object>();row.put("name",name);row.put("passed",true);formRecords.add(row);
+        System.out.println("PASS "+name);
+    }
+    static final class FormSealScenario {
+        final ObserverPipelineHost f;final LocalTaskController controller;
+        final NativeAppSession nativeTask=new NativeAppSession();final NativeAppSession.PostEffectReadPermit permit;
+        final FormRetryOutput output=new FormRetryOutput();final PhoneObservation prior;
+        final int first,images;final long started,taskDeadline,transition;final String fault;
+        ObservationRequest request;int freshBase;boolean early;
+        FormSealScenario(String fault)throws Exception{
+            this.fault=fault;mainThread=Thread.currentThread();
+            formNeed(!observationIoBusy.get()&&observationIo.active.get()==0,"prior serial work drained");
+            SystemClock.now=1000;SystemClock.nextElapsedHook=null;Bitmap.made.clear();Bitmap.copyHook=null;
+            Bitmap.encodeHook=null;Bitmap.streamHook=null;observationIo.reject=false;WebFlightSession.unreleased=false;
+            f=formFixture("post_region_early");f.captureFormRead();f.finish();
+            formNeed(f.delivered.size()==1,"real initial observer publication");
+            prior=f.current;first=f.reads.get();images=f.shots.size();f.delivered.clear();f.errors.clear();f.pendingScreenshot=null;
+            SystemClock.now+=400;started=SystemClock.now;taskDeadline=started+480000;transition=started+15000;
+            controller=new LocalTaskController();f.ownedController=controller;
+            permit=new NativeAppSession.PostEffectReadPermit(nativeTask,f.taskAuthorization,f.lease,
+                    f.taskBackground.selection,f.taskBackground.generation,15,transition);permit.fixtureOrigin=prior.id;
+            final NativeActionSnapshotCheckHostTest.Fixture a=regionFixture(false),b=regionFixture(true);
+            early="before_settle".equals(fault);
+            f.readHook=(g,n)->{
+                int k=n-first;
+                SystemClock.now=started+(k==1?1639:k==2?5325:k==3?8065:k==4?9400:10711);
+                if(early)SystemClock.now=started+(k==1?1000:k==2?2500:k==3?7000:k==4?8000:9000);
+                if(k==1)throw new NoActiveWindow();
+                if(k==2)throw new StaleObservation("explicit synthetic startup stale");
+                populate(f,g,k>=5?b:a,"post_fixture",k>=5?6:5);
+                g.digest=NativeActionSnapshotCheck.hash(k>=5?"complete-after-form":"complete-before-form");
+                for(NativeActionSnapshotCheck.Node row:g.nativeActionNodes){
+                    g.nativeActionText+=row.text.length()+row.desc.length();
+                    g.nativeActionBytes+=new org.json.JSONObject(row.v).toString().getBytes(StandardCharsets.UTF_8).length;
+                }
+                if(k==5){
+                    if("changed_date".equals(fault))replaceNode(g,"0/0/2/5","text","11月27日后天");
+                    if("incomplete".equals(fault)){g.truncated=true;g.nativeObservationComplete=false;}
+                    if("different_window".equals(fault))g.windowId=97;
+                    if("different_profile".equals(fault))g.profileWindow=owned(f.taskBackground.profile,96,"44444444-5555-6666-7777-888888888888");
+                    if("different_generation".equals(fault))g.backgroundGeneration="55555555-6666-7777-8888-999999999999";
+                    if("different_owner".equals(fault))g.backgroundOwnerSha=NativeActionSnapshotCheckHostTest.repeat('d',64);
+                    f.selectionHook=()->{
+                        SystemClock.now=started+(early?9100:10802);
+                        if("unknown_event".equals(fault))f.noteObservationEvent(-1);
+                        else if("boundary_event".equals(fault))f.noteObservationEvent(15,96,NativeAppGoal.CTRIP_PACKAGE,false,32);
+                        else if(!"no_late_event".equals(fault)){
+                            f.noteObservationEvent(15,96,NativeAppGoal.CTRIP_PACKAGE,true,2048);
+                            f.noteObservationEvent(15,96,NativeAppGoal.CTRIP_PACKAGE,true,4096);
+                        }
+                        SystemClock.now=started+(early?9141:10843);
+                        if("retired_permit".equals(fault))permit.valid=false;
+                        if("authorization_changed".equals(fault))f.taskAuthorization=new AuthorizationGate();
+                        if("controller_changed".equals(fault))f.ownedController=new LocalTaskController();
+                        if("lease_closed".equals(fault))f.taskBackground.closed=true;
+                        if("stop_during_comparison".equals(fault))f.cancelled.set(true);
+                        if("request_expired".equals(fault))SystemClock.now=request.deadline;
+                        if("clock_regressed".equals(fault))SystemClock.now=started-1;
+                        if("task_expired".equals(fault))request.postEffectTaskDeadline=SystemClock.now;
+                        if("transition_expired".equals(fault))request.postEffectTransitionDeadline=SystemClock.now;
+                    };
+                }
+            };
+        }
+        void start(){
+            f.observePostEffectNative(controller,nativeTask,permit,f.lease,f.taskAuthorization,f.taskBackground,f.directory,
+                    ()->f.cancelled.get(),ObservationStabilityGate.requestDeadline(started,Math.min(taskDeadline,transition)),
+                    taskDeadline,output,null);
+            f.main.drain();request=f.activeObservation;formNeed(request!=null,"actual original post-effect admission");
+        }
+        void drive(java.util.function.BooleanSupplier stop)throws Exception{
+            for(int i=0;i<60&&!stop.getAsBoolean();i++){
+                await(()->!observationIoBusy.get()&&observationIo.active.get()==0,"actual serial read/marker return");
+                f.main.drainUntil(stop);
+                if(!stop.getAsBoolean()&&!f.main.hasReady()&&!observationIoBusy.get()&&observationIo.active.get()==0)SystemClock.now+=200;
+            }
+            formNeed(stop.getAsBoolean(),"bounded actual observer drive: now="+SystemClock.now+" started="+started
+                    +" reads="+f.reads.get()+" finished="+(request!=null&&request.finished)+" failures="+output.failures);
+        }
+        void firstCapture()throws Exception{
+            if(request==null)start();drive(()->f.pendingScreenshot!=null);
+            await(()->!observationIoBusy.get()&&observationIo.active.get()==0,"failed capture worker exit");
+        }
+        void terminal()throws Exception{
+            if(request==null)start();drive(()->request.finished);
+            for(int i=0;i<8&&output.failures.isEmpty()&&output.observations.isEmpty();i++)f.finish();
+            formNeed(output.failures.size()+output.observations.size()==1,"one actual terminal callback");
+        }
+        PostEffectObservationRetryProof proof()throws Exception{
+            terminal();formNeed(output.proofs.size()==1&&output.observations.isEmpty(),"new private proof only after refused capture");
+            PostEffectObservationRetryProof p=output.proofs.get(0);Map<String,Object> v=p.evidence();
+            formNeed("complete_form_pair_unsealed_after_settle".equals(v.get("reason")),"distinct complete FORM reason");
+            formNeed(v.get("form_pair_seal_failure") instanceof Map,"complete rejected pair evidence");
+            formNeed(request.failedAt>=started+10843&&request.deadline==started+12000,"actual late-event gap and original request limit");
+            formNeed(p.taskDeadline==taskDeadline&&p.transitionDeadline==transition&&p.deadline==request.deadline,"task/transition unchanged");
+            formNeed(output.census!=null,"actual private diagnostic callback");
+            Map<String,Object> diagnostic=new org.json.JSONObject(output.census.call()).toMap();
+            formNeed(((Number)diagnostic.get("full_graph_change_count")).longValue()==1
+                    &&Boolean.TRUE.equals(diagnostic.get("complete_pair_recorded"))
+                    &&((Number)diagnostic.get("raw_pair_count")).intValue()==1
+                    &&diagnostic.get("before") instanceof Map&&diagnostic.get("after") instanceof Map
+                    &&((Number)diagnostic.get("additional_node_samples")).intValue()==0
+                    &&((Number)diagnostic.get("additional_screenshots")).intValue()==0,
+                    "existing complete A/B diagnostic retained at failed seal: "+diagnostic.get("status"));
+            formNeed(request.postEffectSamplingRejected&&request.readRecoveryRejected&&!request.postEffectIdentityRejected,
+                    "startup rejection latches retained; no actual identity rejection erased");
+            formNeed(request.finished&&request.captured==null&&!request.shotPending&&f.activeObservation==null
+                    &&request.readWorksStarted==request.readWorksFinished,"old request resources and counts closed");
+            formNeed(f.current==prior&&f.shots.size()==images+1,"only the original rejected screenshot was taken");
+            formNeed(f.directory.list((dir,name)->name.endsWith(".png")).length==1,"no rejected PNG published or persisted");
+            formNeed(p.samplingHandoff==f.pendingPostEffectSampling&&!p.consumed.get(),"original private event-fenced handoff");
+            formNeed(Boolean.FALSE.equals(v.get("action_replayed"))&&Boolean.FALSE.equals(v.get("grants_action_authority")),
+                    "no action/observation authority from retry proof");
+            return p;
+        }
+        FormRetryOutput fresh(PostEffectObservationRetryProof proof,String change)throws Exception{
+            f.pendingScreenshot=null;f.selectionHook=null;freshBase=f.reads.get();
+            final NativeActionSnapshotCheckHostTest.Fixture b=regionFixture(true);
+            f.readHook=(g,n)->{
+                populate(f,g,b,"post_fixture",7);g.digest=NativeActionSnapshotCheck.hash("independent-new-request");
+                if("window".equals(change))g.windowId=97;
+                if("profile".equals(change))g.profileWindow=owned(f.taskBackground.profile,96,"44444444-5555-6666-7777-888888888888");
+                if("generation".equals(change))g.backgroundGeneration="55555555-6666-7777-8888-999999999999";
+                if("incomplete".equals(change)){g.truncated=true;g.nativeObservationComplete=false;}
+                if("unstable".equals(change)){
+                    g.digest=NativeActionSnapshotCheck.hash("unsealed-"+n);
+                    f.noteObservationEvent(-1);
+                }
+                f.windowValue=frozenObservationWindow(g);
+            };
+            FormRetryOutput next=new FormRetryOutput();
+            f.observePostEffectNative(controller,nativeTask,permit,f.lease,f.taskAuthorization,f.taskBackground,f.directory,
+                    ()->f.cancelled.get(),ObservationStabilityGate.requestDeadline(SystemClock.now,Math.min(taskDeadline,transition)),
+                    taskDeadline,next,proof);
+            f.main.drain();
+            if(f.activeObservation!=null){
+                ObservationRequest fresh=f.activeObservation;
+                formNeed(fresh!=request&&!fresh.requestId.equals(request.requestId)&&fresh.readBefore==null&&fresh.readIdentity==null,
+                        "new request/id, no old observation seed");
+                formNeed(fresh.deadline==transition&&fresh.deadline<fresh.started+12000,"only original transition remainder");
+                drive(()->fresh.finished);
+                f.finish();
+            }
+            return next;
+        }
+        void dispose()throws Exception{
+            f.main.afterWorkerPost=null;f.selectionHook=null;f.afterReadHook=null;SystemClock.nextElapsedHook=null;
+            f.discardPostEffectSamplingForTask(f.lease);f.dispose();
+        }
+    }
+    @SuppressWarnings("unchecked")
+    static void runFormSealCases(String outputPath,boolean counterfactual)throws Exception{
+        if(counterfactual){
+            formCase("actual_late_content_gap_is_rejected_by_original085",()->{
+                FormSealScenario s=new FormSealScenario("none");
+                try{s.terminal();formNeed(s.output.proofs.isEmpty()&&s.output.observations.isEmpty(),"original085 cannot reacquire this unsealed FORM");
+                    formNeed(s.output.failures.get(0).contains("本次观察剩余时间不足以重新采样"),"original exact refusal");
+                    formNeed(s.f.current==s.prior&&s.f.reads.get()==s.first+5,"old path does not replay a click or take an extra graph");
+                }finally{s.dispose();}
+            });
+        }else{
+            formCase("actual_late_content_gap_drains_then_new_complete_capture",()->{
+                FormSealScenario s=new FormSealScenario("none");
+                try{
+                    PostEffectObservationRetryProof proof=s.proof();
+                    Map<String,Object> e=(Map<String,Object>)proof.evidence().get("form_pair_seal_failure");
+                    formNeed(Boolean.FALSE.equals(e.get("pair_sealed")),"old late pair never called sealed");
+                    Map<String,Object> comparison=(Map<String,Object>)e.get("complete_form_comparison");
+                    formNeed(Boolean.TRUE.equals(comparison.get("full_census_compared"))&&((List<?>)comparison.get("changed_paths")).size()==21,
+                            "actual pure comparator covers full 21-change FORM fixture");
+                    FormRetryOutput next=s.fresh(proof,"none");
+                    formNeed(next.observations.size()==1&&next.failures.isEmpty()&&next.proofs.isEmpty(),"fresh full request publishes once");
+                    formNeed(s.f.reads.get()==s.freshBase+3&&s.f.current!=s.prior,"two new samples and new screenshot census, no seed reuse");
+                    formNeed(proof.consumed.get()&&s.f.pendingPostEffectSampling==null&&s.permit.admissions.get()==2,"one-use original admission");
+                    int reads=s.f.reads.get();FormRetryOutput duplicate=s.fresh(proof,"none");
+                    formNeed(duplicate.failures.size()==1&&s.f.reads.get()==reads,"proof replay rejected without new read");
+                }finally{s.dispose();}
+            });
+            for(String fault:Arrays.asList("unknown_event","boundary_event","changed_date","incomplete","different_window",
+                    "different_profile","different_generation","different_owner","retired_permit","authorization_changed",
+                    "controller_changed","lease_closed","stop_during_comparison","request_expired","clock_regressed","task_expired","transition_expired")){
+                formCase("no_new_read_for_"+fault,()->{
+                    FormSealScenario s=new FormSealScenario(fault);
+                    try{s.terminal();formNeed(s.output.proofs.isEmpty()&&s.output.observations.isEmpty(),"unqualified failure grants no new read");}
+                    finally{s.dispose();}
+                });
+            }
+            formCase("same_request_retry_before_settle_has_no_new_proof",()->{
+                FormSealScenario s=new FormSealScenario("before_settle");
+                try{s.firstCapture();s.f.main.drain();formNeed(!s.request.finished&&s.output.proofs.isEmpty()
+                        &&s.f.pendingPostEffectSampling==null&&s.request.deadline==s.started+12000,"existing in-budget retry retained");}
+                finally{s.dispose();}
+            });
+            formCase("no_late_event_keeps_existing_form_publication",()->{
+                FormSealScenario s=new FormSealScenario("no_late_event");
+                try{s.terminal();formNeed(s.output.proofs.isEmpty()&&s.output.observations.size()==1,"no retry when original seal succeeds");}
+                finally{s.dispose();}
+            });
+            for(String fault:Arrays.asList("window","profile","generation","incomplete","unstable")){
+                formCase("new_request_fresh_read_rejects_"+fault,()->{
+                    FormSealScenario s=new FormSealScenario("none");
+                    try{PostEffectObservationRetryProof p=s.proof();FormRetryOutput next=s.fresh(p,fault);
+                        formNeed(next.observations.isEmpty()&&!next.failures.isEmpty()&&next.proofs.isEmpty(),"second read fails without third permit");}
+                    finally{s.dispose();}
+                });
+            }
+            for(String change:Arrays.asList("owned_event","unknown_event","stop","owner","transition","old_request","task")){
+                formCase("handoff_gap_rejects_"+change,()->{
+                    FormSealScenario s=new FormSealScenario("none");
+                    try{PostEffectObservationRetryProof p=s.proof();
+                        if(change.equals("owned_event"))s.f.noteObservationEvent(15,96,NativeAppGoal.CTRIP_PACKAGE,true,2048);
+                        if(change.equals("unknown_event"))s.f.noteObservationEvent(-1);
+                        if(change.equals("stop")){s.f.cancelled.set(true);s.f.discardPostEffectSamplingForTask(s.f.lease);}
+                        if(change.equals("owner"))s.f.taskAuthorization=new AuthorizationGate();
+                        if(change.equals("transition"))SystemClock.now=s.transition;
+                        if(change.equals("old_request"))SystemClock.now=s.request.deadline;
+                        if(change.equals("task"))SystemClock.now=s.taskDeadline;
+                        int reads=s.f.reads.get();FormRetryOutput next=s.fresh(p,"none");
+                        formNeed(next.observations.isEmpty()&&!next.failures.isEmpty()&&s.f.reads.get()==reads,"fresh admission refuses without IO");}
+                    finally{s.dispose();}
+                });
+            }
+
+            for(String mutation:Arrays.asList("none","event","stop")){
+                formCase("serial_worker_return_before_proof_"+mutation,()->{
+                    FormSealScenario s=new FormSealScenario("none");Block held=new Block();
+                    try{
+                        s.start();
+                        s.f.main.afterWorkerPost=()->{if(s.f.reads.get()==s.first+5)held.run();};
+                        s.drive(()->s.f.pendingScreenshot!=null);
+                        held.entered();s.f.main.drainUntil(()->s.request.finished);
+                        formNeed(s.request.finished&&s.f.pendingPostEffectSampling!=null&&s.output.proofs.isEmpty()
+                                &&observationIo.active.get()>=2,"worker finally and queued callback are not worker return");
+                        if(mutation.equals("event"))s.f.noteObservationEvent(15,96,NativeAppGoal.CTRIP_PACKAGE,true,2048);
+                        if(mutation.equals("stop")){s.f.cancelled.set(true);s.f.discardPostEffectSamplingForTask(s.f.lease);}
+                        s.f.main.afterWorkerPost=null;held.open();
+                        for(int i=0;i<6&&s.output.failures.isEmpty();i++)s.f.finish();
+                        formNeed(s.output.failures.size()==1&&s.output.proofs.size()==(mutation.equals("none")?1:0),
+                                "drain and pending-event/Stop boundary decide proof delivery");
+                    }finally{s.f.main.afterWorkerPost=null;held.open();s.dispose();}
+                });
+            }
+            formCase("private_handoff_contains_values_no_old_resources",()->{
+                FormSealScenario s=new FormSealScenario("none");
+                try{PostEffectObservationRetryProof p=s.proof();for(java.lang.reflect.Field field:p.samplingHandoff.getClass().getDeclaredFields()){
+                        Class<?> type=field.getType();
+                        formNeed(type!=Graph.class&&type!=Bitmap.class&&type!=ObservationRequest.class&&type!=PhoneObservation.class,
+                                "no retained graph/pixel/request/current frame: "+field.getName());
+                    }
+                }finally{s.dispose();}
+            });
+        }
+        Map<String,Object> report=new LinkedHashMap<String,Object>();report.put("schema","hepta.ctrip-post-effect-read-cases.v1");
+        report.put("all_pass",true);report.put("cases",formRecords.size());report.put("assertions",formAssertions);report.put("records",formRecords);
+        report.put("counterfactual085",counterfactual);report.put("synthetic_android_io",true);report.put("phone_operations",0);
+        report.put("model_executed",false);report.put("business_completion_verified",false);
+        Files.write(Paths.get(outputPath),(new org.json.JSONObject(report).toString(2)+"\n").getBytes(StandardCharsets.UTF_8));
+        observationIo.executor.shutdown();
+    }

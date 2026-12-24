@@ -14,11 +14,11 @@ import time
 import urllib.error
 import urllib.request
 
-URL = "https://github.com/qualcomm/GenieX/releases/download/v0.10.0/geniex-bench-android-arm64-v0.10.0.tar.gz"
-BYTES = 98545327
-SHA256 = "248b49c83bc74238babc0d9ebf46f0c8b6d2e9b6de3ffb90c2a5a2042523831f"
-PREFIX = "geniex-bench-android-arm64-v0.10.0/lib/"
-CORE_SHA256 = "99e2dbc8d95b08f8bb31b61b3c84219f4b70d6effeb38d224d54eeb621f28a56"
+URL = "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-bench-android-arm64-v0.12.0.tar.gz"
+BYTES = 101821110
+SHA256 = "64ac3d757ff65d276fc1372139aff94ad29f6b87245d291159038bdd1f50c170"
+PREFIX = "geniex-bench-android-arm64-v0.12.0/lib/"
+CORE_SHA256 = "1652df8156ed62d3a53925a95011d396f43fba73f1be1af1e037798d680e3c78"
 
 # Retry only a transient HTTP response before any archive is opened or written.
 # A stream failure, size/SHA mismatch, 4xx response or TLS failure remains fatal.
@@ -69,7 +69,7 @@ def _open_fixed_response(destination):
 def fetch(destination):
     destination = destination.expanduser().resolve()
     destination.mkdir(parents=True, exist_ok=False)
-    archive = destination / "geniex-android-v0.10.0.tar.gz"
+    archive = destination / "geniex-android-v0.12.0.tar.gz"
     size = 0; checksum = hashlib.sha256()
     with _open_fixed_response(destination) as response, archive.open("xb") as out:
         while True:
@@ -103,7 +103,7 @@ def fetch(destination):
     core = destination/"lib/libgeniex.so"
     if not core.is_file() or hashlib.sha256(core.read_bytes()).hexdigest() != CORE_SHA256:
         raise RuntimeError("extracted libgeniex does not match the frozen Android build")
-    receipt = {"schema": "hepta.runtime-dependency.v1", "version": "0.10.0", "url": URL,
+    receipt = {"schema": "hepta.runtime-dependency.v1", "version": "0.12.0", "url": URL,
                "archive_bytes": size, "archive_sha256": SHA256, "libraries": files,
                "phone_contacted": False, "models_downloaded": False}
     (destination/"dependency-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")

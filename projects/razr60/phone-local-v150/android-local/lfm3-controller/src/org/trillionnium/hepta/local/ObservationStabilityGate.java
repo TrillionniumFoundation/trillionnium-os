@@ -5,8 +5,47 @@ import java.util.Objects;
 /** Bounded stability of the complete observed graph; never authorizes an effect. */
 public final class ObservationStabilityGate {
     // Retries share the original caller deadline; this cap never grants a new observation window.
-    public static final long SAMPLE_GAP_MS=200, SETTLE_LIMIT_MS=10000;
+    // Actual managed-App censuses require about 1.0-1.7 s each.
+    // Allow a stable pair after a discarded capture, then reserve two
+    // fresh full graphs plus PNG work. Task/lease clocks never renew.
+    public static final long SAMPLE_GAP_MS=200, SETTLE_LIMIT_MS=15000,
+            CAPTURE_MARGIN_MS=5000, TOTAL_LIMIT_MS=SETTLE_LIMIT_MS+CAPTURE_MARGIN_MS;
     public enum Result { WAIT, READY, EXPIRED, CANCELLED }
+
+    /** One total observation budget, clipped to the task. Capture/retry never renews it. */
+    public static long requestDeadline(long started,long taskDeadline){
+        if(started<0||taskDeadline<0)throw new IllegalArgumentException("elapsed deadlines required");
+        long end=started>Long.MAX_VALUE-TOTAL_LIMIT_MS?Long.MAX_VALUE:started+TOTAL_LIMIT_MS;
+        return Math.min(end,taskDeadline);
+    }
+
+
+    // A separately admitted first Xiaomi read receives this budget before any sampling.
+    // These pure clock values grant no observation, input or ownership authority.
+    static final long INITIAL_XIAOMI_TOTAL_MS=20000, INITIAL_XIAOMI_SETTLE_MS=18000,
+            INITIAL_XIAOMI_CAPTURE_MS=2000, INITIAL_LEASE_CLEANUP_RESERVE_MS=60000;
+    static long initialXiaomiRequestDeadline(long firstInitialStart,long taskDeadline,long leaseExpiry){
+        if(firstInitialStart<0||taskDeadline<0||leaseExpiry<INITIAL_LEASE_CLEANUP_RESERVE_MS)
+            throw new IllegalArgumentException("original elapsed clocks required");
+        long cap=firstInitialStart>Long.MAX_VALUE-INITIAL_XIAOMI_TOTAL_MS?Long.MAX_VALUE:firstInitialStart+INITIAL_XIAOMI_TOTAL_MS;
+        long end=Math.min(cap,Math.min(taskDeadline,leaseExpiry-INITIAL_LEASE_CLEANUP_RESERVE_MS));
+        if(end<=firstInitialStart||end-firstInitialStart<=INITIAL_XIAOMI_CAPTURE_MS)
+            throw new IllegalArgumentException("initial read cannot consume its capture or lease cleanup reserve");
+        return end;
+    }
+    static ObservationStabilityGate initialXiaomi(long firstInitialStart,long requestStarted,long requestDeadline,
+                                                  long taskDeadline,long leaseExpiry){
+        long end=initialXiaomiRequestDeadline(firstInitialStart,taskDeadline,leaseExpiry);
+        long settleCap=firstInitialStart>Long.MAX_VALUE-INITIAL_XIAOMI_SETTLE_MS?Long.MAX_VALUE:firstInitialStart+INITIAL_XIAOMI_SETTLE_MS;
+        long settle=Math.min(settleCap,end-INITIAL_XIAOMI_CAPTURE_MS);
+        if(requestDeadline!=end||requestStarted<firstInitialStart||requestStarted>=settle)
+            throw new IllegalArgumentException("initial read must share its first absolute deadline");
+        return new ObservationStabilityGate(requestStarted,end,settle);
+    }
+    private ObservationStabilityGate(long started,long deadline,long samplingDeadline){
+        this.started=started;this.lastClock=started;this.requestDeadline=deadline;this.settleDeadline=samplingDeadline;
+    }
+    long settleDeadlineElapsed(){return settleDeadline;}
 
     /** Existing active-window identity/digest plus its observation truncation state. */
     public static final class FrameKey {
@@ -59,6 +98,21 @@ public final class ObservationStabilityGate {
             return now-previousAt>=SAMPLE_GAP_MS?Result.READY:Result.WAIT;
         }
         previous=frame;previousAt=now;return Result.WAIT;
+    }
+    /** Explicit classified pair over two REAL keys. The caller must have compared complete values.
+     * This timing helper grants no action or graph authority and never substitutes a digest. */
+    Result sampleClassifiedPair(long now,FrameKey expectedPrevious,long expectedAt,FrameKey actual,boolean allowed){
+        if(retired||!allowed)return Result.CANCELLED;
+        if(!requestAlive(now,true)||now>=settleDeadline)return Result.EXPIRED;
+        boolean sameWindow=expectedPrevious!=null&&actual!=null&&!expectedPrevious.truncated&&!actual.truncated
+                &&expectedPrevious.packageName.equals(actual.packageName)&&expectedPrevious.windowId==actual.windowId
+                &&expectedPrevious.rotation==actual.rotation&&expectedPrevious.left==actual.left&&expectedPrevious.top==actual.top
+                &&expectedPrevious.right==actual.right&&expectedPrevious.bottom==actual.bottom;
+        if(sameWindow&&previous!=null&&previous.equals(expectedPrevious)&&previousAt==expectedAt
+                &&now>=expectedAt&&now-expectedAt>=SAMPLE_GAP_MS){
+            previous=actual;previousAt=now;return Result.READY;
+        }
+        return Result.WAIT;
     }
     /** Drop evidence after a changed screenshot; the original deadlines do not move. */
     public void resetEvidence(){previous=null;previousAt=0;}

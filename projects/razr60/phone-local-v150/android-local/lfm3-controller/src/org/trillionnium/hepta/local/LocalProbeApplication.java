@@ -5,12 +5,16 @@ import android.app.Application;
 public final class LocalProbeApplication extends Application {
     private LocalModelEngine model;
     private LocalTaskSession tasks;
+    private LocalModelSettings modelSettings;
+    private LocalModelImport modelImport;
     private MobiMindModelEngine visualDiagnostic;
     private UiVenusModelEngine uiVenusDiagnostic;
     private volatile BackgroundPermissionSession backgroundPermission;
     private volatile boolean permissionInitialized;
     private LocalModelEngine.RecoveryBarrier recoveryBarrier;
     private LocalModelEngine.RecoveryReservation controlRecoveryAttempt;
+    private BackgroundRecoveryReservation backgroundRecoveryAttempt;
+    private boolean backgroundRecoveryCloseFailed;
     private boolean controlRecoveryCallbackFailed;
     private boolean reconcilingRecoveryClose;
     private boolean initialized;
@@ -56,6 +60,36 @@ public final class LocalProbeApplication extends Application {
         backgroundPermission.startFromOwnerButton();
     }
 
+    synchronized LocalModelSettings modelSettings(){initializeSessions();return modelSettings;}
+    synchronized LocalModelImport modelImport(){initializeSessions();return modelImport;}
+    boolean canImportLocalModel(){
+        recoveryMainThread();initializeSessions();
+        try{requireModelImportIdle(HeptaAccessibilityService.connected());
+            return !modelImport.isBusy()&&!modelSettings.isBusy()&&model.settingsAdmissionAvailable(false);
+        }catch(RuntimeException unavailable){return false;}
+    }
+    void requireModelImportIdle(HeptaAccessibilityService expected){
+        recoveryMainThread();initializeSessions();
+        if(HeptaAccessibilityService.connected()!=expected||(expected!=null&&!expected.modelSettingsIdle())
+                ||tasks.isRunning()||tasks.isBlocked()||tasks.isRecovering()||tasks.hasBackgroundLease()
+                ||!otherDiagnosticsClean()||recoveryBarrier!=null||controlRecoveryAttempt!=null||controlRecoveryCallbackFailed)
+            throw new IllegalStateException("请先结束任务并清理后台空间，再导入模型文件");
+    }
+    boolean canChangeLocalModelSettings(boolean restore){
+        recoveryMainThread();initializeSessions();
+        try{
+            requireModelSettingsIdle(HeptaAccessibilityService.connected());
+            return !modelSettings.isBusy()&&(!restore||modelSettings.restoreAvailable())&&model.settingsAdmissionAvailable(restore);
+        }catch(RuntimeException unavailable){return false;}
+    }
+    void requireModelSettingsIdle(HeptaAccessibilityService expected){
+        recoveryMainThread();initializeSessions();
+        if(expected==null||HeptaAccessibilityService.connected()!=expected||!expected.modelSettingsIdle()
+                ||tasks.isRunning()||tasks.isBlocked()||tasks.isRecovering()||tasks.hasBackgroundLease()
+                ||!otherDiagnosticsClean()||recoveryBarrier!=null||controlRecoveryAttempt!=null||controlRecoveryCallbackFailed)
+            throw new IllegalStateException("任务、后台空间、模型队列或屏幕读写尚未空闲；模型设置未开始");
+    }
+
     private static void recoveryMainThread(){
         if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper())
             throw new IllegalStateException("control recovery must run on the app main thread");
@@ -66,6 +100,7 @@ public final class LocalProbeApplication extends Application {
     }
     private boolean controlRecoveryEligible(){
         return !tasks.isRunning()&&otherDiagnosticsClean()
+                &&backgroundRecoveryAttempt==null&&!backgroundRecoveryCloseFailed
                 &&(tasks.isBlocked()||recoveryBarrier!=null);
     }
 
@@ -115,6 +150,86 @@ public final class LocalProbeApplication extends Application {
         recoveryMainThread();initializeSessions();reconcileControlRecoveryClose();
         if(controlRecoveryCallbackFailed||controlRecoveryAttempt!=null||!controlRecoveryEligible())return false;
         return recoveryBarrier==null?!model.isBusy():model.canReserveRecovery(recoveryBarrier);
+    }
+
+    /** Read-only explanation after the UI has queried the existing admission gate. */
+    synchronized String controlRecoveryUnavailableReason(){
+        recoveryMainThread();initializeSessions();
+        if(controlRecoveryCallbackFailed)return "上次恢复的收尾状态未确认，当前不能建立新会话。详情见高级诊断。";
+        if(controlRecoveryAttempt!=null)return "上次中断核验仍在收尾，完成后才能建立新会话。";
+        if(tasks.isRunning())return "当前任务仍在运行，请先停止任务并等待退出。";
+        if(permissionPreparationBlocksWork())return "后台权限核验仍在运行或退出未确认，请先处理后台权限状态。";
+        if(visualDiagnostic.isBusy()||visualDiagnostic.isBlocked())return "本地视觉诊断仍在运行或退出未确认，请先处理该诊断。";
+        if(uiVenusDiagnostic.isBusy()||uiVenusDiagnostic.isBlocked())return "UiVenus 诊断仍在运行或退出未确认，请先处理该诊断。";
+        if(backgroundRecoveryAttempt!=null)return "后台空间核验仍在收尾，完成后才能确认中断。";
+        if(backgroundRecoveryCloseFailed)return "后台空间核验的收尾状态未确认，当前不能建立新会话。详情见高级诊断。";
+        if(!tasks.isBlocked()&&recoveryBarrier==null)return "当前没有待确认的中断会话。";
+        if(recoveryBarrier==null?model.isBusy():!model.canReserveRecovery(recoveryBarrier))
+            return "本地推理或进程核验尚未空闲，当前不能建立新会话。";
+        return null;
+    }
+
+    /**
+     * A background-absence check borrows the same no-child process slot, but can
+     * only return it to the original interrupted-session barrier. It has no
+     * commit, child attachment, journal acknowledgement or task-resume API.
+     */
+    final class BackgroundRecoveryReservation implements AutoCloseable {
+        private final LocalModelEngine.RecoveryBarrier barrier;
+        private final LocalModelEngine.RecoveryReservation reservation;
+        private boolean closed;
+        private BackgroundRecoveryReservation(LocalModelEngine.RecoveryBarrier barrier,
+                LocalModelEngine.RecoveryReservation reservation){
+            this.barrier=barrier;this.reservation=reservation;
+        }
+        /** May run on the serial recovery worker; every admission remains exclusive. */
+        void check(){
+            synchronized(LocalProbeApplication.this){
+                if(closed||backgroundRecoveryAttempt!=this||recoveryBarrier!=barrier
+                        ||backgroundRecoveryCloseFailed||controlRecoveryAttempt!=null
+                        ||controlRecoveryCallbackFailed||!tasks.isBlocked()||tasks.isRunning()
+                        ||!otherDiagnosticsClean()||modelSettings.isBusy()||modelImport.isBusy())
+                    throw new IllegalStateException("background recovery no longer owns a drained blocked session");
+                model.requireBackgroundRecoveryQuiescent(reservation);
+            }
+        }
+        /** Failure and success both retain the barrier for a separate owner acknowledgement. */
+        @Override public void close(){
+            synchronized(LocalProbeApplication.this){
+                if(closed)return;
+                closed=true;
+                boolean returned=false;
+                try{
+                    boolean same=backgroundRecoveryAttempt==this&&recoveryBarrier==barrier;
+                    reservation.close();
+                    if(!same||!model.backgroundRecoveryReturnedToBarrier(reservation))
+                        throw new IllegalStateException("background recovery did not return its original barrier");
+                    returned=true;
+                }finally{
+                    if(returned)backgroundRecoveryAttempt=null;
+                    else backgroundRecoveryCloseFailed=true;
+                }
+            }
+        }
+    }
+
+    /** Called only by the ordinary cleanup owner path, on the main thread. */
+    synchronized BackgroundRecoveryReservation reserveBackgroundRecovery(){
+        recoveryMainThread();initializeSessions();
+        if(backgroundRecoveryAttempt!=null||backgroundRecoveryCloseFailed
+                ||controlRecoveryAttempt!=null||controlRecoveryCallbackFailed
+                ||!tasks.isBlocked()||tasks.isRunning()||!otherDiagnosticsClean()
+                ||modelSettings.isBusy()||modelImport.isBusy())
+            throw new IllegalStateException("background recovery or another local operation is not quiescent");
+        if(recoveryBarrier==null)recoveryBarrier=model.reserveRecoveryBarrier();
+        final LocalModelEngine.RecoveryReservation reservation=model.reserveRecovery(recoveryBarrier);
+        final BackgroundRecoveryReservation value=new BackgroundRecoveryReservation(recoveryBarrier,reservation);
+        backgroundRecoveryAttempt=value;
+        try{value.check();return value;}
+        catch(RuntimeException error){
+            try{value.close();}catch(RuntimeException close){error.addSuppressed(close);}
+            throw error;
+        }
     }
 
     /** Only an explicit control confirmation can borrow this Application's aggregate barrier. */
@@ -175,9 +290,13 @@ public final class LocalProbeApplication extends Application {
         DiagnosticStartupGate gate = new DiagnosticStartupGate(tasks.isBlocked(), visualDiagnostic.isBlocked(), uiVenusDiagnostic.isBlocked());
         gate.apply(() -> recoveryBarrier = model.reserveRecoveryBarrier());
         initialized = true;
+        modelSettings = new LocalModelSettings(this,model);
+        modelImport = new LocalModelImport(this,model);
     }
 
     @Override public void onTerminate() {
+        if(modelImport!=null)modelImport.close();
+        if(modelSettings!=null)modelSettings.close();
         if(backgroundPermission!=null)backgroundPermission.close();
         if (visualDiagnostic != null) visualDiagnostic.close();
         if (uiVenusDiagnostic != null) uiVenusDiagnostic.close();
@@ -185,3 +304,4 @@ public final class LocalProbeApplication extends Application {
         super.onTerminate();
     }
 }
+

@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.geniex.runtime-pins.v1",
+  "sdk_version": "0.12.0",
+  "sdk_commit": "cbc93b313d6524b056d67975b8cc9f1f9977727b",
+  "llama_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "archive": {
+    "url": "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-bench-android-arm64-v0.12.0.tar.gz",
+    "bytes": 101821110,
+    "sha256": "64ac3d757ff65d276fc1372139aff94ad29f6b87245d291159038bdd1f50c170",
+    "prefix": "geniex-bench-android-arm64-v0.12.0/lib/"
+  },
+  "files": [
+    {
+      "name": "libggml-opencl.so",
+      "bytes": 8582528,
+      "sha256": "aef3287aa7cd07b256a807ecc9899c4a3c39b8d7e73594c81dccf01ba5d669d5"
+    },
+    {
+      "name": "libggml-hexagon.so",
+      "bytes": 5106816,
+      "sha256": "2172ec6e65b7af12c7a7d37429febc95301bd03aa7a9909b8f6157caae2c7a72"
+    },
+    {
+      "name": "libmtmd.so",
+      "bytes": 1871104,
+      "sha256": "8c9bd8ef3ef09057c9bd314d070b507eacd0ded0fbff5a653b38b8e40ab9ef1f"
+    },
+    {
+      "name": "libggml-cpu.so",
+      "bytes": 954144,
+      "sha256": "d7314604884aaddaf7c55f1543c7c2f47fffb0d9aad02ce4e542e8bbe027bee4"
+    },
+    {
+      "name": "libgeniex_plugin_llama_cpp.so",
+      "bytes": 472368,
+      "sha256": "7d93516eea9527c6bc30951344d341b9da1159e8ea1cb39dd2c3818061bf3a29"
+    },
+    {
+      "name": "libggml.so",
+      "bytes": 41120,
+      "sha256": "fd0dd10151ee1c48aebeb72475ba62d1773ee9a87cc2159097c16750437a957a"
+    },
+    {
+      "name": "libggml-htp-v79.so",
+      "bytes": 985960,
+      "sha256": "885c9d866020d79df8d7ab2e4695bd537d468b6284bf607b18d8c5a0389fcd41"
+    },
+    {
+      "name": "libllama-common.so",
+      "bytes": 6403792,
+      "sha256": "13ff05ebb1f4fc191a179b1cf889cdef764358d41b227bc57dbe5a4483432333"
+    },
+    {
+      "name": "libllama.so",
+      "bytes": 5904288,
+      "sha256": "31812161a8943180384c5446a2eee98877727d299d23163ee4598896c185868d"
+    },
+    {
+      "name": "libomp.so",
+      "bytes": 1234864,
+      "sha256": "b0b507bb9e89360304272ba335d5fb2f6661f88842c2b3c749474cb7b8acda76"
+    },
+    {
+      "name": "libggml-base.so",
+      "bytes": 3578280,
+      "sha256": "cbbbca93f6589a31775e672717252f63295e7e30134aa777f6aad6b606d7585a"
+    },
+    {
+      "name": "libgeniex.so",
+      "bytes": 19681664,
+      "sha256": "1652df8156ed62d3a53925a95011d396f43fba73f1be1af1e037798d680e3c78"
+    }
+  ]
+}

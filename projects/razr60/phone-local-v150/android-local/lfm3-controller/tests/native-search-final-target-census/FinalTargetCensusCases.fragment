@@ -1,0 +1,233 @@
+    /** Whole production action path; only SDK, events, clock and the fixed model proposal are host ports. */
+    static final List<Map<String,Object>> finalTargetTraces=new ArrayList<Map<String,Object>>();
+    static JSONObject finalTargetRecorded;
+    static final class FinalTargetIo {
+        final HeptaAccessibilityService service;final Fixture fixture;
+        final List<AccessibilityNodeInfo> oldReferences=new ArrayList<AccessibilityNodeInfo>();
+        final List<NodeRef> oldTargets=new ArrayList<NodeRef>();
+        final int failedC;int firstFences;Graph lastFence;boolean effectIdentity,changed;
+        Runnable atE,afterE;boolean afterEFired;
+        FinalTargetIo(HeptaAccessibilityService service,Fixture fixture,int failedC){
+            this.service=service;this.fixture=fixture;this.failedC=failedC;
+            fixture.refreshGraphChildren=true;
+            fixture.graphHook=()->{
+                if(finalTargetRecorded!=null)recordedHomeSample(fixture,finalTargetRecorded.getJSONObject("latest_D"));
+                fixture.syncNodes();
+                SearchActionWork work=service.activeSearchAction;
+                if(fixture.planning!=null){
+                    String term=(String)fixture.planning.role.facts.get("term_path");
+                    if(term!=null&&fixture.nodes.containsKey(term))fixture.nodes.get(term).refresh=!(fixture.graphReads>=3&&fixture.graphReads<3+failedC);
+                }
+                if(work!=null&&work.finalTargetRead!=null){
+                    check(fixture.graphReads==7+failedC,"one E read follows the original complete pairs");
+                    check(work.currentGraph!=null&&work.latestGraph!=null&&work.currentGraph!=work.latestGraph,"real C/D exist before E");
+                    for(Graph g:Arrays.asList(work.currentGraph,work.latestGraph)){
+                        oldTargets.add(nativeSearchNode(g,work.revalidatedRole.actionPath));
+                        for(NodeRef r:g.refs.values())oldReferences.add(r.node);
+                    }
+                    if(atE!=null){changed=true;atE.run();}
+                }
+            };
+            SystemClock.beforeRead=()->{
+                SearchActionWork work=service.activeSearchAction;if(work==null)return;
+                if(work.latestSnapshot!=null&&work.roleProof!=null&&work.firstFinalEventsElapsed<0&&work.latestGraph!=lastFence
+                        &&firstFences<2&&inMethod("org.trillionnium.hepta.local.HeptaAccessibilityService$SearchActionWork","requireFirstFinalEvents")){
+                    lastFence=work.latestGraph;firstFences++;successorEvent(service,3);
+                }
+                if(afterE!=null&&!afterEFired&&work.finalTargetCensus!=null){afterEFired=true;changed=true;afterE.run();}
+            };
+            fixture.effectHook=()->{
+                SearchActionWork work=service.activeSearchAction;NativeSearchFinalTargetCensus proof=work.finalTargetCensus;
+                check(proof!=null&&proof.graph==fixture.lastCapturedGraph&&proof.dispatchClaimed.get(),"actual E producer proof is claimed before the platform call");
+                check(fixture.lastEffectReference==proof.target.node&&proof.target==nativeSearchNode(proof.graph,proof.role.actionPath),"platform receives the actual E SDK reference");
+                check(work.currentGraph==null&&work.latestGraph==null&&work.replacementTargetProof==null,"C/D action owners have been removed");
+                for(AccessibilityNodeInfo reference:oldReferences)check(reference.released&&reference!=fixture.lastEffectReference,"every old C/D SDK reference was recycled before E dispatch");
+                for(NodeRef old:oldTargets){
+                    boolean refused=false;try{proof.requireReference(proof.graph,old);}catch(StaleObservation expected){refused=true;}
+                    check(refused,"old C/D NodeRef cannot replace the final E reference");
+                }
+                effectIdentity=true;
+            };
+        }
+        SearchActionWork run()throws Exception{
+            NativeSearchSession.Attempt attempt=afterTargetIntent(fixture);
+            SearchActionWork work=fixture.startAction(attempt);if(actionIo.hasJobs())actionIo.one();
+            if(work!=null&&work.hasNoEffectReplanFence()&&work.state.isDrained()&&!actionSlot.pending()&&actionIo.hasJobs())actionIo.one();
+            if(service.main.hasJobs())service.main.one();
+            Map<String,Object> trace=new LinkedHashMap<String,Object>();trace.put("effects",fixture.effects);
+            trace.put("graph_reads",fixture.graphReads);trace.put("current_C_reads",work.currentReadAttempts.size());
+            trace.put("final_target_read",work.finalTargetRead);trace.put("complete_pair_resamples",work.finalCensusResamples);
+            trace.put("callback_detail",fixture.outcome==null?null:fixture.outcome.detail);trace.put("phone_operations",0);
+            trace.put("actual_model_calls",0);trace.put("original_device_success_claimed",false);
+            if(work.finalTargetCensus!=null)trace.put("final_target_census",work.finalTargetCensus.evidence());
+            finalTargetTraces.add(trace);return work;
+        }
+        void rejected(SearchActionWork work,String why){
+            noEffect(fixture,why);check(!work.platformCallInvoked&&!work.state.effectEntered(),"no effect can cross the refusal");
+            check(!Boolean.TRUE.equals(work.attempt.evidence().get("claimed")),"failed final target proof never claims the Attempt");
+            check(work.state.isDrained()&&sameReferenceDrained(fixture),"all actual owned SDK references and worker drain");
+            check(work.attempt.deadlineElapsed-work.attempt.startedElapsed==24000&&work.finalCensusResamples==1,
+                    "same 24-second deadline and the already spent single pair replacement");
+            check(work.currentReadAttempts.size()+(work.finalTargetRead==null?0:1)<=8,"C and explicit E reads share the existing eight slots");
+            check(!work.hasNoEffectReplanFence()&&observationIo.submissions==1,"no new planning/model fallback");
+        }
+        void accepted(SearchActionWork work){
+            check(fixture.outcome!=null&&fixture.outcome.accepted&&fixture.outcome.dispatched&&fixture.effects==1,
+                    "a fresh complete E must admit exactly one navigation effect");
+            check(effectIdentity&&firstFences==2&&sameReferenceDrained(fixture),"actual E identity and two real original rejections are retained");
+            check(work.currentReadAttempts.size()==2+failedC&&fixture.graphReads==7+failedC&&work.finalCensusResamples==1,
+                    "one explicitly counted E, no additional C/D pair replacement");
+            check(work.currentReadAttempts.size()+1<=8&&work.attempt.deadlineElapsed-work.attempt.startedElapsed==24000,
+                    "read slots and original absolute deadline are unchanged");
+            check(work.ancestorChainChecked&&work.windowsChecked&&work.profileBeforeEffect!=null&&work.finalPreclaimEventsElapsed>=0,
+                    "E still passes actual ancestor, windows, profile and last preclaim checks");
+            JSONObject execution=finalCensusEvidence(fixture),proof=execution.getJSONObject("final_target_census");
+            check(execution.getJSONObject("D_completed_watermark").getLong("content")==1
+                    &&execution.getJSONObject("first_final_event_rejection_watermark").getLong("content")==2
+                    &&proof.getJSONObject("completed_watermark").getLong("content")==2
+                    &&execution.getJSONObject("before_effect_watermark").getLong("content")==2,
+                    "original D watermark stays one; E honestly confirms after the second content event");
+            check(!proof.getBoolean("D_watermark_rewritten")&&!proof.getBoolean("D_clock_rewritten")
+                    &&!proof.getBoolean("event_exemption")&&!proof.getBoolean("additional_time_granted"),"no time or event history is manufactured");
+            check(proof.getBoolean("original_C_D_graphs_closed")&&proof.getBoolean("actual_E_target_and_ancestor_chain")
+                    &&proof.getBoolean("dispatch_reference_claimed")&&proof.getBoolean("E_graph_closed"),"honest E dispatch and reference cleanup evidence");
+            check(!execution.getBoolean("original_C_node_and_actual_ancestor_chain")&&observationIo.submissions==1
+                    &&!work.hasNoEffectReplanFence(),"E ancestry is not misreported as old C, and no new model is requested");
+        }
+    }
+    static void duplicateFinalTargetSubtree(Fixture f,String source){
+        int slash=source.lastIndexOf('/');String parent=source.substring(0,slash);
+        int slot=f.nodes.get(parent).children.size();String destination=parent+"/"+slot;
+        Map<String,Map<String,Object>> copy=new LinkedHashMap<String,Map<String,Object>>();
+        for(Map.Entry<String,Map<String,Object>> row:f.values.nodes.entrySet())if(row.getKey().equals(source)||row.getKey().startsWith(source+"/")){
+            String next=destination+row.getKey().substring(source.length());Map<String,Object> value=new TreeMap<String,Object>(row.getValue());
+            value.put("path",next);copy.put(next,value);
+        }
+        f.values.nodes.putAll(copy);f.syncNodes();
+    }
+    static void foreignFinalTargetProfile(Fixture f){
+        ProfileTarget expected=f.base.env.target;
+        org.trillionnium.hepta.background.ProfileIdentity otherProfile=new org.trillionnium.hepta.background.ProfileIdentity(11,11,0,org.trillionnium.hepta.background.ProfileIdentity.MANAGED);
+        ProfileTarget other=new ProfileTarget(otherProfile,1100000+expected.fullUid%100000,expected.packageName,expected.component,
+                expected.versionCode,expected.apkHashes,expected.signerSha256);
+        LocalSocket.responder=raw->{
+            JSONObject request=ProfileClientPort.decode(raw),response=f.base.env.reply(raw,other,true);
+            if("window".equals(request.getString("op"))){
+                WindowOwnership window=new WindowOwnership(other,f.base.env.session.generation,7,request.getInt("window_id"),request.getInt("task_id"),1200,
+                        f.base.token,UUID.randomUUID().toString(),11,11,other.fullUid,SystemClock.now,SystemClock.now+1000);
+                response.put("window_ownership_wire",window.wire());
+            }
+            return ProfileClientPort.frame(response.toString().getBytes(StandardCharsets.UTF_8));
+        };
+    }
+    static void finalTargetCases(String[] args)throws Exception{
+        NativeProfileIdentityHostTest.workspace=Paths.get(args[1]);Files.createDirectories(NativeProfileIdentityHostTest.workspace);
+        String archived=System.getProperty("hepta.test.finalTargetOriginal");
+        if(archived!=null){
+            byte[] raw=Files.readAllBytes(Paths.get(archived));
+            check(System.getProperty("hepta.test.finalTargetOriginalSha").equals(sha(raw)),"exact complete original action bytes");
+            JSONObject action=new JSONObject(new String(raw,StandardCharsets.UTF_8));
+            finalTargetRecorded=action.getJSONObject("action_execution").getJSONObject("native_search_execution");
+            one("final_E_original_fcb_device_failure_remains_failed",()->{
+                check(!action.getBoolean("accepted")&&!action.getBoolean("dispatched")
+                        &&!action.getJSONObject("attempt").getBoolean("claimed"),"archived phone outcome is still a failure");
+                check(finalTargetRecorded.getJSONArray("current_C_read_attempts").length()==2
+                        &&finalTargetRecorded.getInt("complete_census_resamples")==1
+                        &&finalTargetRecorded.getJSONObject("D_completed_watermark").getLong("content")==37
+                        &&finalTargetRecorded.getJSONObject("first_final_event_rejection_watermark").getLong("content")==38,
+                        "actual two C reads, spent pair replacement and 37 to 38 post-D event");
+                NativeSearchRole role=NativeSearchRole.compareForExecution(fullSwapSnapshot(finalTargetRecorded.getJSONObject("current_C")),fullSwapSnapshot(finalTargetRecorded.getJSONObject("latest_D")));
+                check(role.fullTreeEqual&&!finalTargetRecorded.getBoolean("platform_call_invoked"),"actual complete pair is equal but no input occurred");
+            });
+        }
+        one("final_E_complete_global_census_dispatches_only_its_new_SDK_reference",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                FinalTargetIo io=new FinalTargetIo(s,f,0);io.accepted(io.run());
+            }
+        });
+        one("final_E_uses_last_existing_shared_read_slot",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                FinalTargetIo io=new FinalTargetIo(s,f,5);SearchActionWork w=io.run();io.accepted(w);
+                check(((Number)w.finalTargetRead.get("shared_read_ordinal")).intValue()==8,"E is explicitly the eighth shared read slot");
+            }
+        });
+        one("final_E_exhausted_C8_cannot_borrow_a_ninth_read",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                FinalTargetIo io=new FinalTargetIo(s,f,6);SearchActionWork w=io.run();io.rejected(w,"existing eight C reads leave no E allowance");
+                check(w.currentReadAttempts.size()==8&&w.finalTargetRead==null&&f.graphReads==12,"no ninth C or E read is started");
+            }
+        });
+        for(int kind=0;kind<4;kind++){final int k=kind;
+            one("final_E_during_read_"+new String[]{"unknown_display","boundary","untyped","content"}[k]+"_refused",()->{
+                HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                    FinalTargetIo io=new FinalTargetIo(s,f,0);io.atE=()->successorEvent(s,k);
+                    SearchActionWork w=io.run();io.rejected(w,"no event during E can be waived");check(io.changed&&f.graphReads==7,"one actual E read only");
+                }
+            });
+            one("final_E_after_read_"+new String[]{"unknown_display","boundary","untyped","content"}[k]+"_refused",()->{
+                HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                    FinalTargetIo io=new FinalTargetIo(s,f,0);io.afterE=()->successorEvent(s,k);
+                    SearchActionWork w=io.run();io.rejected(w,"no later event can borrow another confirmation");check(io.afterEFired&&f.graphReads==7,"post-E refusal drains without rereading");
+                }
+            });
+        }
+        one("final_E_known_main_display_events_do_not_invalidate_owned_display",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                FinalTargetIo io=new FinalTargetIo(s,f,0);io.atE=()->s.noteNativeSearchEvent(0,96,NativeAppGoal.XIAOMI_PACKAGE,true,true);
+                io.afterE=()->s.noteNativeSearchEvent(0,900,"another.foreground.app",false,true);io.accepted(io.run());
+            }
+        });
+        String[] changes={"extra_search_icon","duplicate_search_entry","disappeared_search_role","SDK_identity_replaced","window_changed","profile_user_changed","leaf_task_changed","cancelled","deadline","installed_identity","incomplete_child"};
+        for(int fault=0;fault<changes.length;fault++){final int k=fault;
+            one("final_E_"+changes[k]+"_refused",()->{
+                HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                    FinalTargetIo io=new FinalTargetIo(s,f,0);io.atE=()->{
+                        SearchActionWork w=s.activeSearchAction;String target=w.revalidatedRole.actionPath;
+                        if(k==0)duplicateFinalTargetSubtree(f,w.revalidatedRole.iconPath);
+                        else if(k==1)duplicateFinalTargetSubtree(f,w.revalidatedRole.targetPath);
+                        else if(k==2)f.values.nodes.get(w.revalidatedRole.targetPath).put("view_id","no.longer.a.search.role");
+                        else if(k==3){f.nodes.remove(target);f.syncNodes();}
+                        else if(k==4)f.actualWindow=97;
+                        else if(k==5)foreignFinalTargetProfile(f);
+                        else if(k==6)f.actualTask=1235;
+                        else if(k==7)f.cancelled=true;
+                        else if(k==8)SystemClock.now=w.attempt.deadlineElapsed;
+                        else if(k==9)f.base.verifierFails=true;
+                        else f.nodes.get((String)w.revalidatedRole.facts.get("term_path")).refresh=false;
+                    };
+                    SearchActionWork w=io.run();io.rejected(w,"actual E input differs: "+changes[k]);check(io.changed&&f.graphReads==7,"mutated complete read never loops");
+                }
+            });
+        }
+        one("final_E_actual_target_reparented_after_census_refused",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                FinalTargetIo io=new FinalTargetIo(s,f,0);io.afterE=()->s.activeSearchAction.finalTargetCensus.target.node.data.parent=null;
+                SearchActionWork w=io.run();io.rejected(w,"fresh census cannot substitute for actual parent/child checks");check(io.afterEFired,"actual post-E parent changed");
+            }
+        });
+        one("final_E_profile_expiry_during_last_reference_claim_cannot_reach_platform",()->{
+            HeptaAccessibilityService s=new HeptaAccessibilityService();try(Fixture f=s.new Fixture()){
+                FinalTargetIo io=new FinalTargetIo(s,f,0);Runnable previous=SystemClock.beforeRead;final boolean[] expired={false};
+                SystemClock.beforeRead=()->{previous.run();SearchActionWork w=s.activeSearchAction;
+                    if(!expired[0]&&w!=null&&w.finalTargetCensus!=null&&w.profileBeforeEffect!=null&&w.state.effectEntered()
+                            &&inMethod("org.trillionnium.hepta.local.HeptaAccessibilityService$NativeSearchFinalTargetCensus","claimDispatch")){
+                        expired[0]=true;SystemClock.now=w.profileBeforeEffect.expiresElapsedMs;
+                    }};
+                SearchActionWork w=io.run();
+                check(expired[0]&&f.effects==0&&!w.platformCallInvoked&&f.outcome!=null&&!f.outcome.accepted&&!f.outcome.dispatched,
+                        "pure final profile clock remains after the possibly delayed E reference claim");
+                check(w.state.effectEntered()&&Boolean.TRUE.equals(w.attempt.evidence().get("claimed")),
+                        "the already reserved Attempt/effect is reported honestly and never reset for retry");
+                check(w.state.isDrained()&&sameReferenceDrained(f)&&!w.hasNoEffectReplanFence()&&f.graphReads==7,
+                        "expiry drains E without another read, model, or platform call");
+            }
+        });
+        boolean pass=true;for(Map<String,Object> row:cases)if(!Boolean.TRUE.equals(row.get("passed")))pass=false;
+        Map<String,Object> report=new LinkedHashMap<String,Object>();report.put("schema","hepta.native-search-final-target-census-tests.v1");
+        report.put("all_pass",pass);report.put("case_count",cases.size());report.put("assertions",assertions);report.put("results",cases);
+        report.put("traces",finalTargetTraces);report.put("phone_operations",0);report.put("actual_model_calls",0);
+        report.put("recorded_values_replayed",finalTargetRecorded!=null);report.put("phone_qualified",false);
+        Files.write(Paths.get(args[0]),new JSONObject(report).toString(2).getBytes(StandardCharsets.UTF_8));
+        if(!pass)throw new AssertionError("final target census cases failed");
+    }
+

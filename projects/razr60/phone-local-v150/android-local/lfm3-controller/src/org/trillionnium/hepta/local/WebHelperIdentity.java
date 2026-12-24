@@ -20,6 +20,7 @@ import java.util.TreeMap;
 
 /** Actual ordinary installed package identity. Never trusts a caller-supplied UID. */
 final class WebHelperIdentity {
+    private static final String HELPER_APK_SHA256="edd439f2432f84ba97ed641eaba5d4f3e2b852f652f90e0ef311ca04ee150313";
     private static final long MAX_APK=256L*1024*1024,MAX_SET=512L*1024*1024;
     final String packageName;
     final int uid;
@@ -68,11 +69,20 @@ final class WebHelperIdentity {
             WebEvidenceJson.need(before.size>0&&before.size<=MAX_APK&&total<=MAX_SET,"APK byte budget");
             hashes.put(entry.getKey(),fileSha(entry.getValue(),before));stamps.put(entry.getKey(),before);
         }
+        requireApprovedHelperArtifact(name,hashes);
         StringBuilder set=new StringBuilder();for(String logical:paths.keySet())set.append(logical).append('\t').append(hashes.getString(logical)).append('\n');
         JSONObject evidence=new JSONObject().put("package",name).put("uid",uid).put("version_code",info.getLongVersionCode())
                 .put("apk_hashes",hashes).put("apk_set_sha256",WebEvidenceJson.sha(set.toString())).put("signer_sha256",signer);
         WebHelperIdentity out=new WebHelperIdentity(name,uid,info.getLongVersionCode(),signer,paths,stamps,evidence);
         out.requireUnchanged(context);return out;
+    }
+    /** Enforce the paired helper7 build only after hashing the installed files.
+     * The controller's own APK remains the actual dynamic identity; no self-hash cycle. */
+    private static void requireApprovedHelperArtifact(String name,JSONObject hashes)throws Exception{
+        if(!WebEvidenceProtocol.HELPER_PACKAGE.equals(name))return;
+        WebEvidenceJson.need(hashes.length()==1&&hashes.has("base")
+                &&HELPER_APK_SHA256.equals(WebEvidenceJson.text(hashes,"base")),
+                "exact paired helper APK required");
     }
     void requireRequest(JSONObject claimed)throws Exception{
         WebEvidenceJson.keys(claimed,WebEvidenceProtocol.IDENTITY_KEYS);
@@ -111,9 +121,16 @@ final class WebHelperIdentity {
         }
     }
     private static final class Stamp {
-        final long dev,ino,size,mtime,ctime;final int mode;final long links;
-        Stamp(StructStat s){dev=s.st_dev;ino=s.st_ino;size=s.st_size;mtime=s.st_mtime;ctime=s.st_ctime;mode=s.st_mode;links=s.st_nlink;}
-        static Stamp read(String path)throws Exception{Stamp s=new Stamp(Os.lstat(path));WebEvidenceJson.need(OsConstants.S_ISREG(s.mode)&&s.links==1,"regular immutable APK required");return s;}
-        boolean same(Stamp s){return dev==s.dev&&ino==s.ino&&size==s.size&&mtime==s.mtime&&ctime==s.ctime&&mode==s.mode&&links==s.links;}
+        final long dev,ino,size,mtime,ctime;final int mode,uid,gid;final long links;
+        Stamp(StructStat s){dev=s.st_dev;ino=s.st_ino;size=s.st_size;mtime=s.st_mtime;ctime=s.st_ctime;mode=s.st_mode;uid=s.st_uid;gid=s.st_gid;links=s.st_nlink;}
+        static Stamp read(String path)throws Exception{
+            Stamp s=new Stamp(Os.lstat(path));
+            // PackageManager installations can have multiple hard links. The observed
+            // positive link count remains part of every path/FD stability comparison.
+            WebEvidenceJson.need(OsConstants.S_ISREG(s.mode)&&s.size>0&&s.links>0&&(s.mode&0022)==0,
+                    "read-only regular installed APK required");
+            return s;
+        }
+        boolean same(Stamp s){return dev==s.dev&&ino==s.ino&&size==s.size&&mtime==s.mtime&&ctime==s.ctime&&mode==s.mode&&uid==s.uid&&gid==s.gid&&links==s.links;}
     }
 }

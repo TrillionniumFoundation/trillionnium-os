@@ -11,7 +11,7 @@ class ProfileTests(unittest.TestCase):
         name="minicpm5-2b-q4_k_m"; p=profiles.profile(name)
         return {"model_profile":name,"model_sha256_verified":p["sha256"],"model_architecture":p["architecture"],
             "model_bytes_verified":p["bytes"],"model_metadata_unchanged":True,"chat_template_enable_thinking":False,
-            "automatic_cpu_fallback":False,"max_tokens":256,"profile":{"prompt_tokens":3584},
+            "automatic_cpu_fallback":False,"max_tokens":256,"profile":{"prompt_tokens":3584,"total_prompt_tokens":3584},
             "prompt_budget":{"method":"llama_tokenize_exact_same_input_ids","model_contract_sha256":p["sha256"],
                 "tokenizer_source_commit":profiles.LLAMA_COMMIT,"formatted_utf8_bytes":12000,"checked":True,"admitted":True,
                 "is_exact_token_count":True,"add_special":True,"parse_special":True,"input_ids_passed_directly":True,
@@ -24,8 +24,20 @@ class ProfileTests(unittest.TestCase):
                 ("input_ids_passed_directly",False),("input_ids_sha256","not-a-hash"),("is_exact_token_count",False)):
             broken=copy.deepcopy(value);broken["prompt_budget"][field]=bad
             self.assertFalse(acceptance.native_budget_valid(broken,4096,value["model_profile"]),field)
-        broken=copy.deepcopy(value);broken["profile"]["prompt_tokens"]=3583
+        broken=copy.deepcopy(value);broken["profile"]["total_prompt_tokens"]=3583
         self.assertFalse(acceptance.native_budget_valid(broken,4096,value["model_profile"]))
+    def test_geniex012_prefill_and_total_have_distinct_strict_meaning(self):
+        value=self.native();name=value["model_profile"]
+        for prefill in (0,1,3584):
+            current=copy.deepcopy(value);current["profile"]["prompt_tokens"]=prefill
+            self.assertTrue(acceptance.native_budget_valid(current,4096,name))
+        for field,bad in (("prompt_tokens",-1),("prompt_tokens",3585),("prompt_tokens",True),
+                          ("prompt_tokens",3584.0),("total_prompt_tokens",3583),
+                          ("total_prompt_tokens",True),("total_prompt_tokens",3584.0)):
+            current=copy.deepcopy(value);current["profile"][field]=bad
+            self.assertFalse(acceptance.native_budget_valid(current,4096,name))
+        legacy=copy.deepcopy(value);legacy["profile"].pop("total_prompt_tokens")
+        self.assertFalse(acceptance.native_budget_valid(legacy,4096,name))
     def test_profile_cannot_cross_bind(self):
         value=self.native()
         self.assertFalse(acceptance.native_budget_valid(value,4096))
@@ -41,7 +53,7 @@ class ProfileTests(unittest.TestCase):
         for context in (4096,8192):
             count=context-512; value=self.native()
             value.update(model_profile=name,model_sha256_verified=p["sha256"],model_architecture=p["architecture"],model_bytes_verified=p["bytes"])
-            value["profile"]["prompt_tokens"]=count
+            value["profile"]["total_prompt_tokens"]=count
             value["prompt_budget"].update(model_contract_sha256=p["sha256"],context_tokens=context,
                 prompt_tokens_exact=count,input_ids_count=count,total_context_tokens=context)
             self.assertTrue(acceptance.native_budget_valid(value,context,name))
@@ -51,9 +63,9 @@ class ProfileTests(unittest.TestCase):
                 broken=copy.deepcopy(value);broken["prompt_budget"][field]=bad
                 self.assertFalse(acceptance.native_budget_valid(broken,context,name),field)
             overflow=copy.deepcopy(value);overflow["prompt_budget"].update(prompt_tokens_exact=count+1,input_ids_count=count+1,total_context_tokens=context+1)
-            overflow["profile"]["prompt_tokens"]=count+1
+            overflow["profile"]["total_prompt_tokens"]=count+1
             self.assertFalse(acceptance.native_budget_valid(overflow,context,name))
-            mismatch=copy.deepcopy(value);mismatch["profile"]["prompt_tokens"]=count-1
+            mismatch=copy.deepcopy(value);mismatch["profile"]["total_prompt_tokens"]=count-1
             self.assertFalse(acceptance.native_budget_valid(mismatch,context,name))
             legacy=copy.deepcopy(value)
             legacy["prompt_budget"].update(method="lfm3_rendered_utf8_bytes_upper_bound",is_exact_token_count=False,

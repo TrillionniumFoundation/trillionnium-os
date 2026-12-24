@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.mobi-les-source-review-config.v1",
+  "state": "ISOLATED_UNBUILT_UNMEASURED",
+  "ready": false,
+  "runtime_consumes_this_json": false,
+  "effective_configuration_location": {
+    "path": "/workspace/scratch/369b15ba432b/mobi111-les-w8p4h2-author-r1/candidate/native/runtime-candidates/mobi047/controller-runtime.cpp",
+    "relative_path": "candidate/native/runtime-candidates/mobi047/controller-runtime.cpp",
+    "bytes": 16950,
+    "sha256": "c69adbb20796d6ce42cb333ea60f636d2db6c563efefd240568d9debe2926a59"
+  },
+  "candidate_name": "les-w8-p4-h2-row1-no-draft",
+  "explicit_moe_environment": {
+    "LLAMA_MOE_DECODE_WINDOW": "8",
+    "LLAMA_MOE_LOOKAHEAD_PREFETCH": "1",
+    "LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH": "4",
+    "LLAMA_MOE_PREFETCH_READ": "4",
+    "LLAMA_MOE_LOOKAHEAD_HORIZON": "2",
+    "LLAMA_MOE_PREFETCH_QUEUE": "4",
+    "LLAMA_MOE_PREFETCH_WORKERS": "2",
+    "LLAMA_MOE_WINDOW_MAX_ROWS": "1",
+    "LLAMA_MOE_PREFETCH_MAX_ROWS": "1",
+    "LLAMA_MOE_PREFETCH_UNIFIED": "1",
+    "LLAMA_MOE_MATMUL_SPLIT": "0",
+    "LLAMA_MOE_EXPERT_IO_BUDGET": "0",
+    "LLAMA_MOE_PREFETCH_H1_FRONT": "0",
+    "LLAMA_MOE_EXPERT_READY": "1",
+    "LLAMA_MOE_PREFETCH_REFRESH": "1",
+    "LLAMA_MOE_PHASE_REUSE": "1",
+    "LLAMA_MOE_IO_THREADS": "8",
+    "LLAMA_MOE_LAYER_WINDOWS": "",
+    "LLAMA_MOE_PREWARM": ""
+  },
+  "unchanged_params": {
+    "context_tokens": 8192,
+    "slot_bank": 256,
+    "trained_experts_used": 8,
+    "trained_experts_total": 256,
+    "n_batch": 512,
+    "n_ubatch": 128,
+    "n_ctx_checkpoints": 0,
+    "cache_ram_mib": 0,
+    "n_parallel": 1,
+    "cpu_threads": 4,
+    "cpu_batch_threads": 4,
+    "n_gpu_layers": 99,
+    "device_names": [
+      "HTP0",
+      "HTP1"
+    ],
+    "split_mode": "LLAMA_SPLIT_MODE_LAYER",
+    "tensor_split": [
+      1.0,
+      1.0
+    ],
+    "fit_params": false,
+    "warmup": false,
+    "ctx_shift": false,
+    "enable_reasoning": 0,
+    "speculative_types": [],
+    "draft_model_path": "",
+    "mmproj_path": ""
+  },
+  "retained_default_and_gates": {
+    "all_inherited_LLAMA_GGML_GENIEX_values_cleared": true,
+    "A4_HTP_pool_override_not_set": true,
+    "ordinary_prompt_checkpoint_zero_is_not_speculative_disable_switch": true,
+    "only_window_rows": 1,
+    "prefetch_refresh_requires": [
+      "real_ready_managers",
+      "window_mode",
+      "matmul_split_zero",
+      "effective_prefetch_enabled",
+      "read_n_positive",
+      "horizon_greater_than_one",
+      "io_budget_zero",
+      "h1_front_zero"
+    ],
+    "actual_context_depth_must_equal": 4,
+    "getter_does_not_prove_request_execution_or_performance": true
+  },
+  "memory_arithmetic": {
+    "kind": "inference_from_exact_group_formula_and_historical_layer_assignment_not_measured_candidate_memory",
+    "historical_moe_layer_counts": {
+      "HTP0": 21,
+      "HTP1": 19
+    },
+    "candidate_physical_slots_per_layer": 12,
+    "decode_group_upper_bounds": {
+      "HTP0": 252,
+      "HTP1": 228
+    },
+    "per_group_prefill_capacity": 256,
+    "phase_reuse_formula": "max(256, sum(W_i + P)) per (family, quantization, device) group",
+    "expert_tensor_base_capacity_need_not_grow_vs_pinned_256_bank": true,
+    "thread_manager_scratch_graph_overhead_unknown": true,
+    "original_memory_admission_and_live_floor_unchanged": true
+  },
+  "execution": {
+    "android_build": null,
+    "native_dependency_manifest": null,
+    "signed_apk": null,
+    "actual_device_run": null,
+    "performance_result": null
+  },
+  "frozen111_modified": false
+}

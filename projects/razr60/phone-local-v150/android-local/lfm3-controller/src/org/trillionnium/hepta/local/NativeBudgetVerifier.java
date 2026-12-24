@@ -8,7 +8,14 @@ public final class NativeBudgetVerifier {
     private static long number(Map<String,?> value,String key){
         Object item=value.get(key);return item instanceof Integer||item instanceof Long?((Number)item).longValue():-1;
     }
-    public static boolean valid(Map<String,?> budget,LocalRuntimeConfig config,int generation,long sdkPromptTokens){
+    /** SDK 0.12 distinguishes complete input from the tokens evaluated during prefill. */
+    public static boolean validProfile(Map<String,?> budget,LocalRuntimeConfig config,int generation,Map<String,?> sdkProfile){
+        if(sdkProfile==null||config==null)return false;
+        long total=number(sdkProfile,"total_prompt_tokens"),prefill=number(sdkProfile,"prompt_tokens");
+        return total>0&&total<=config.contextTokens&&prefill>=0&&prefill<=total
+                &&valid(budget,config,generation,total);
+    }
+    public static boolean valid(Map<String,?> budget,LocalRuntimeConfig config,int generation,long sdkTotalPromptTokens){
         if(budget==null||config==null||generation<1||generation>1024)return false;
         long bytes=number(budget,"formatted_utf8_bytes");
         if(!config.profile.sha256.equals(budget.get("model_contract_sha256"))||bytes<=0||bytes>262144L
@@ -30,7 +37,7 @@ public final class NativeBudgetVerifier {
                 &&ModelProfile.LLAMA_COMMIT.equals(budget.get("tokenizer_source_commit"))
                 &&Boolean.TRUE.equals(budget.get("add_special"))&&Boolean.TRUE.equals(budget.get("parse_special"))
                 &&Boolean.TRUE.equals(budget.get("input_ids_passed_directly"))
-                &&count>0&&count<=config.contextTokens&&count==number(budget,"input_ids_count")&&count==sdkPromptTokens
+                &&count>0&&count<=config.contextTokens&&count==number(budget,"input_ids_count")&&count==sdkTotalPromptTokens
                 &&hash instanceof String&&((String)hash).matches("[0-9a-f]{64}")
                 &&number(budget,"total_context_tokens")==total&&total<=config.contextTokens;
     }

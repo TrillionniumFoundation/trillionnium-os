@@ -8,10 +8,27 @@ import android.view.inputmethod.InputMethodManager;
 /** Exact production binding/Intent/beginTask methods; view rendering is synthetic. */
 public final class ScopeUiFixture extends Activity {
     LocalModelEngine engine;LocalTaskSession tasks;
+    // Synthetic successful ordinary Activity onCreate, never a background identity grant.
+    boolean controlUiReady=true;
+    // MainActivity's real default entry check is compiled below. Its unavailable
+    // background-detach/rendering branch must never fabricate a lifecycle result.
+    private void automaticInputChanged(){throw new AssertionError("background entry retirement outside ordinary UI fixture");}
+    private void detachControlUi(){throw new AssertionError("background observer detachment outside ordinary UI fixture");}
+    static final class TextView {
+        TextView(Activity activity){throw new AssertionError("background error rendering unavailable");}
+        void setText(String text){throw new AssertionError("background error rendering unavailable");}
+    }
+    void setContentView(TextView view){throw new AssertionError("background error rendering unavailable");}
+{{entry_guard}}
+    // Actual onSaveInstanceState writes this nullable UI value; it grants no import or URI access.
+    String pendingImportAsset;
     Widget taskInput=new Widget(),taskState=new Widget(),probePrompt=new Widget();Widget diagnostics=new Widget();
     Widget backgroundMode=new Widget();
     java.util.Set<String> backgroundPackages=new java.util.TreeSet<String>();
     String selectedBackgroundPackage(){return null;}
+    org.trillionnium.hepta.background.ProfileTarget selectedProfileTarget(){throw new AssertionError("foreground fixture has no profile selection authority");}
+    boolean selectedIndependentProfileDisplay(){throw new AssertionError("foreground fixture cannot confirm a background display mode");}
+    boolean selectedIndependentPersonalDisplay(){throw new AssertionError("foreground fixture cannot confirm a personal background display mode");}
     // Foreground scope tests do not simulate a persisted background choice.
     // Entering the background branch must fail, never grant synthetic UI authority.
     void requireCurrentBackgroundChoice(){throw new AssertionError("background preference path is outside this foreground scope fixture");}
@@ -26,7 +43,8 @@ public final class ScopeUiFixture extends Activity {
     void restore(Bundle b){restoreScopeUi(b);}void save(Bundle b){onSaveInstanceState(b);}
     void endUi(){tasks.stop();scopeLaunch=QualificationScope.Launch.normal();scopeLaunchError=null;}
     void runUiVenusProbe(String n,boolean c){}void runVisualProbe(String n,boolean c){}void runProbe(boolean i,int m){}
-    void recordDebugTrigger(String n,boolean a,boolean c,String e){}
+    int debugTriggers;boolean debugAccepted,debugConsumed;String debugError,debugNonceSha;
+    void recordDebugTrigger(String n,boolean a,boolean c,String e){debugTriggers++;debugNonceSha=n;debugAccepted=a;debugConsumed=c;debugError=e;}
 {{binding}}
 {{intent_start}}
 }

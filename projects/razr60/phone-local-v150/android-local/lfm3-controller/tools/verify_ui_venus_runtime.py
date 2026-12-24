@@ -3,8 +3,87 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import importlib.util
 
 from verify_mobimind_runtime import _read_regular
+
+
+def verify_ui_venus_runtime(source_root, runtime_dir):
+    """Admit the rebuilt 0.12 successor, never reinterpret an old build receipt."""
+    root, runtime = Path(source_root), Path(runtime_dir)
+    pins = load_pins(root)
+    if pins.get("sdk_source_commit") != "cbc93b313d6524b056d67975b8cc9f1f9977727b" or \
+            pins.get("llama_source_commit") != "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30":
+        raise RuntimeError("current APK requires one consistent GenieX 0.12 ABI")
+    source = root / "native/ui-venus012-worker"
+    raw = _read_regular(runtime / "BUILD-RECEIPT.json", 131072)
+    if hashlib.sha256(raw).hexdigest() != pins["build_receipt_sha256"] or \
+            raw != _read_regular(source / "BUILD-RECEIPT.json", 131072):
+        raise RuntimeError("UI-Venus 0.12 build receipt differs from its frozen source provenance")
+    receipt = json.loads(raw)
+    manifest_raw = _read_regular(source / "DRAFT-MANIFEST.json", 131072)
+    if hashlib.sha256(manifest_raw).hexdigest() != pins["native_source_manifest_sha256"]:
+        raise RuntimeError("UI-Venus 0.12 source manifest differs")
+    manifest = json.loads(manifest_raw)
+    if manifest.get("schema") != "hepta.ui-venus.geniex012-source-manifest.v1":
+        raise RuntimeError("UI-Venus source manifest has an old scope")
+    names = set()
+    for row in manifest["files"]:
+        name = row["path"]
+        relative = Path(name)
+        if relative.is_absolute() or ".." in relative.parts or name in names:
+            raise RuntimeError("invalid or duplicated UI-Venus source member")
+        names.add(name)
+        path = source / relative
+        if path.resolve(strict=True) != path:
+            raise RuntimeError("UI-Venus source alias rejected")
+        data = _read_regular(path, max(1, row["bytes"]))
+        if len(data) != row["bytes"] or hashlib.sha256(data).hexdigest() != row["sha256"]:
+            raise RuntimeError("UI-Venus source identity changed: " + name)
+    generation_raw = _read_regular(source / "SOURCE-GENERATION.json", 131072)
+    if hashlib.sha256(generation_raw).hexdigest() != pins["source_generation_sha256"]:
+        raise RuntimeError("UI-Venus generated source identity changed")
+    generation = json.loads(generation_raw)
+    boundary_raw = _read_regular(source / "SOURCE-BOUNDARY.json", 131072)
+    baseline_raw = _read_regular(source / "BASELINE-SOURCE-GENERATION.json", 131072)
+    if hashlib.sha256(boundary_raw).hexdigest() != pins["source_boundary_sha256"] or \
+            hashlib.sha256(baseline_raw).hexdigest() != pins["baseline_app_source_generation_sha256"]:
+        raise RuntimeError("UI-Venus migration/baseline proof identity differs")
+    if json.loads(boundary_raw) != receipt.get("source_boundary"):
+        raise RuntimeError("UI-Venus recorded migration boundary differs")
+    spec = importlib.util.spec_from_file_location("hepta_ui_venus012_source_migration", source / "verify_source_migration.py")
+    verifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    migration = verifier.verify()
+    if migration != receipt.get("source_boundary") or migration.get("only_declared_abi_migration") is not True:
+        raise RuntimeError("UI-Venus source exceeds the reconstructed ABI-only migration")
+    expected = {"schema": "hepta.ui-venus.app-native-android-build.v1",
+        "sdk_source_commit": pins["sdk_source_commit"], "llama_source_commit": pins["llama_source_commit"],
+        "source_generation_sha256": pins["source_generation_sha256"],
+        "worker_source_sha256": pins["core_source_sha256"], "wrapper_source_sha256": pins["wrapper_source_sha256"],
+        "entry_guard_sha256": pins["entry_guard_sha256"], "actual_ndk_revision": pins["actual_ndk_revision"],
+        "runtime_core_source_sha256": pins["runtime_core_source_sha256"],
+        "build_helper_sha256": pins["build_helper_sha256"], "original_core_byte_unchanged": False,
+        "original_shell_candidate_modified": False, "only_model_identity_literals_changed": False,
+        "abi_migration_verified": True, "android_executed": False, "model_inference_performed": False,
+        "ordinary_app_qualified": False, "dispatcher_connected": False, "phone_contacted": False,
+        "profile": pins["model_profile"], "model": generation["model"], "mmproj": generation["mmproj"]}
+    if any(type(receipt.get(key)) is not type(value) or receipt[key] != value for key, value in expected.items()):
+        raise RuntimeError("UI-Venus 0.12 build/source/runtime scope differs")
+    member = pins["worker"]
+    expected_worker = {"name": member["source_name"], "bytes": member["bytes"], "sha256": member["sha256"],
+        "elf_machine": "AArch64", "elf_type": "DYN-PIE", "dt_needed": member["needed"], "runpath": ["$ORIGIN"]}
+    if receipt.get("worker") != expected_worker:
+        raise RuntimeError("UI-Venus rebuilt worker metadata differs")
+    sdk = json.loads(_read_regular(root / "native/geniex-runtime-pins.json", 65536))
+    if [{key: row[key] for key in ("name", "bytes", "sha256")} for row in receipt["sdk_libraries"]] != sdk["files"]:
+        raise RuntimeError("UI-Venus did not use the same twelve APK SDK members")
+    path = runtime / member["source_name"]
+    data = _read_regular(path, member["bytes"])
+    if len(data) != member["bytes"] or hashlib.sha256(data).hexdigest() != member["sha256"]:
+        raise RuntimeError("UI-Venus actual rebuilt ELF differs")
+    return {member["apk_name"]: {**member, "path": path, "provenance": "independent_ui_venus_geniex012_android_build",
+        "build_receipt_sha256": pins["build_receipt_sha256"]}}
 
 
 def load_pins(source_root):
@@ -43,7 +122,7 @@ def load_pins(source_root):
     rows = [{"name": name, "bytes": int(size), "sha256": sha} for name, size, sha in re.findall(pattern, bodies[0])]
     if rows != [pins.get("model"), pins.get("mmproj")] or re.sub(pattern, "", bodies[0]).strip(" \r\n\t,"):
         raise RuntimeError("UI-Venus Java and native model pair differ")
-    sdk = json.loads((root / "provenance/ui-venus-app-r1/sdk-runtime-pins.json").read_text())
+    sdk = json.loads((root / "native/geniex-runtime-pins.json").read_text())
     if pins.get("sdk_source_commit") != sdk["sdk_commit"] or pins.get("llama_source_commit") != sdk["llama_commit"]:
         raise RuntimeError("UI-Venus SDK source identities differ")
     for pin in sdk["files"]:
@@ -118,7 +197,7 @@ def verify_q4_0_source_scope(pins, receipt, generation, boundary, baseline, orig
         raise RuntimeError("Q4_0 runtime contains a non-identity source change")
 
 
-def verify_ui_venus_runtime(source_root, runtime_dir):
+def _verify_legacy_ui_venus_runtime(source_root, runtime_dir):
     root, runtime = Path(source_root), Path(runtime_dir)
     pins = load_pins(root)
     raw = _read_regular(runtime / "BUILD-RECEIPT.json", 131072)

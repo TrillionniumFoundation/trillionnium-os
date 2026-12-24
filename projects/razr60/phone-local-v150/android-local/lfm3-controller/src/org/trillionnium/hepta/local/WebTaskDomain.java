@@ -52,9 +52,9 @@ final class WebTaskDomain {
                 &&WebEvidenceBinding.canonical(new JSONObject(auth.authorization.evidence())).equals(
                         WebEvidenceBinding.canonical(binding.getJSONObject("authorization"))),
                 "same original OWNER, actual authority and compiled site purpose required");
-        need(WebEvidenceProtocol.HELPER_VERSION_CODE==5&&"hepta.web-helper.binding.v3".equals(binding.get("schema"))
-                &&WebEvidenceJson.number(binding.getJSONObject("helper_identity"),"version_code")==5,
-                "current code5/v3 helper binding required");
+        need(WebEvidenceProtocol.HELPER_VERSION_CODE==7&&"hepta.web-helper.binding.v4".equals(binding.get("schema"))
+                &&WebEvidenceJson.number(binding.getJSONObject("helper_identity"),"version_code")==7,
+                "current code7/v4 helper binding required");
         JSONObject bg=binding.getJSONObject("background");
         need(bg.getJSONArray("selected_packages").length()==1
                 &&WebEvidenceProtocol.HELPER_PACKAGE.equals(bg.getJSONArray("selected_packages").get(0))
@@ -64,6 +64,10 @@ final class WebTaskDomain {
         String sha=WebEvidenceBinding.sha256(binding);
         need(sha.equals(receipt.bindingSha),"actual bound helper reply required");return sha;
     }
+    WebTaskDomain withObservedLinkArm(JSONObject actualArm)throws Exception{
+        need(shopping!=null,"observed link ARM is only available to the current shopping provider");
+        return new WebTaskDomain(shopping.withObservedLinkArm(actualArm));
+    }
     WebTaskDomain withNavigation(WebShoppingDomain.Navigation navigation){
         need(shopping!=null&&navigation!=null&&navigation.matches(shopping),"same task product navigation required");
         return new WebTaskDomain(shopping.withNavigation(navigation));
@@ -72,12 +76,51 @@ final class WebTaskDomain {
         need(flight!=null&&progress!=null&&progress.matches(flight),"same task flight progression required");
         return new WebTaskDomain(flight.withProgress(progress));
     }
+    WebTaskDomain withFlightResult(WebFlightResult.Page actualPage)throws Exception{
+        need(flight!=null,"flight result belongs only to the current flight provider");
+        return new WebTaskDomain(flight.withResult(actualPage));
+    }
+    WebTaskDomain withShoppingReadQuote(org.trillionnium.hepta.local.web.WebShoppingGoal goal,PhoneObservation frame,
+            WebEvidenceReceipt receipt,JSONObject proof)throws Exception{
+        need(shopping!=null,"current shopping provider required");
+        return new WebTaskDomain(shopping.withReadOnlyQuote(goal,frame,receipt,proof));
+    }
+    WebTaskDomain withRecheckedShoppingQuote(WebShoppingQuote quote,PhoneObservation frame,WebEvidenceReceipt receipt)throws Exception{
+        need(shopping!=null,"current shopping provider required");
+        return new WebTaskDomain(shopping.withRecheckedQuote(quote,frame,receipt));
+    }
     boolean queryDispatched(){return flight!=null&&flight.queryDispatched();}
-    boolean resultReady(){return shopping!=null&&shopping.resultReady();}
+    boolean resultReady(){return flight!=null?flight.resultReady():shopping!=null&&shopping.resultReady();}
     Map<String,Object> resultRecord(){
-        need(resultReady(),"actual public result and model navigation are missing");return shopping.resultRecord();
+        need(resultReady(),"actual public result and model navigation are missing");return flight!=null?flight.resultRecord():shopping.resultRecord();
     }
     Map<String,Object> evidence(){return flight!=null?flight.evidence():shopping.evidence();}
+    /** A bounded view for the local model; the complete proof remains private. */
+    Map<String,Object> promptEvidence(){
+        Map<String,Object> full=evidence(),out=new java.util.LinkedHashMap<String,Object>();
+        out.put("schema","hepta.web-domain-model-view.v1");out.put("source","current_independently_verified_web_domain");
+        out.put("kind",flight!=null?"csair_public_flight":"mi_public_product");
+        out.put("observation_id",observationId);out.put("phase",phase);out.put("current_native_url",url);
+        out.put("allowed_click_ids",new java.util.ArrayList<String>(new java.util.TreeSet<String>(clickIds)));
+        out.put("exact_edit_values",new java.util.TreeMap<String,String>(editValues));
+        java.util.List<Map<String,Object>> controls=new java.util.ArrayList<Map<String,Object>>();
+        for(String id:new java.util.TreeSet<String>(clickIds)){
+            Map<String,Object> control=new java.util.LinkedHashMap<String,Object>();control.put("node_id",id);
+            control.put("purpose",flight!=null?flight.purpose(id):"open_observed_official_product_detail");controls.add(control);
+        }
+        out.put("current_controls",controls);
+        for(String key:new String[]{"next_goal","query_control_withheld","query_attempted","query_executed",
+                "server_query_completed","displayed_query_result_verified","query_retry_permitted","same_frame_public_price_observed","model_navigation_confirmed",
+                "result_ready_for_completion_gate","same_frame_search_card_quote_observed","missing"})
+            if(full.containsKey(key))out.put(key,full.get(key));
+        out.put("current_result_ready",resultReady());out.put("whole_scene_included",false);
+        if(flight!=null&&flight.resultReady())out.put("current_flight_result",flight.resultModelView());
+        if(shopping!=null&&shopping.searchQuote!=null&&shopping.resultReady())out.put("current_search_card_quote",shopping.searchQuote.modelView());
+        out.put("private_full_evidence_retained",true);out.put("grants_tool_authority",false);
+        try{out.put("private_full_evidence_sha256",org.trillionnium.hepta.webprotocol.WebDomCanonical.sha256(new JSONObject(full)));}
+        catch(Exception malformed){throw new IllegalStateException("current web domain proof cannot be projected",malformed);}
+        return out;
+    }
     Set<String> clicks(Set<String> original){return flight!=null?flight.clicks(original):shopping.clicks(original);}
     Set<String> edits(Set<String> original){return flight!=null?flight.edits(original):shopping.edits(original);}
     Set<String> openPackages(Set<String> original){return flight!=null?flight.openPackages(original):shopping.openPackages(original);}

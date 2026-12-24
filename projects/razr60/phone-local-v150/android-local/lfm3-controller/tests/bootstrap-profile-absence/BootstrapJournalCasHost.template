@@ -1,0 +1,94 @@
+package org.trillionnium.hepta.local;
+import java.io.*;
+import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.*;
+import org.json.*;
+import org.trillionnium.hepta.background.BootstrapProfileAbsenceRecovery;
+
+/** Android/file/process operations are explicit host ports. The coordinator
+ * method inserted below is the complete current production method. */
+public final class BootstrapJournalCasHost {
+    static final String JOURNAL="background-session.active.json";
+    static byte[] actualJournal;
+    static int cases,assertions;
+    static State s;
+    interface Work {void run()throws Exception;}
+    static final class State {
+        final List<String> events=new ArrayList<String>();
+        String fail;boolean present=true,persisted,retired,changeCurrent,displayPresent,webPresent,keepPresent;int reads,removeAttempts;
+        State(String f){fail=f;}
+        void hit(String name)throws Exception{events.add(name);if(name.equals(fail))throw new IOException("host port refusal: "+name);}
+    }
+    static void ok(boolean value,String message){assertions++;if(!value)throw new AssertionError(message);}
+    static void test(String name,Work work)throws Exception{work.run();cases++;}
+    static void negative(String name,String failure,int expectedRemovals)throws Exception{
+        test(name,()->{s=new State(failure);boolean refused=false;try{reconcileBootstrapFailure(new Context(),check());}catch(Exception expected){refused=true;}
+            ok(refused,name+" refused");ok(s.removeAttempts==expectedRemovals,name+" unlink attempts");ok(!s.retired,name+" no retirement claim");
+            if(expectedRemovals==0)ok(s.present,name+" journal preserved");});
+    }
+    static final class Context{}
+    static final class QualificationScopeConfig {
+        static final class FilesRoot {final File path=new File("/host-explicit-port/no-real-files");FilesRoot(Context c){}void unchanged(Context c)throws Exception{s.hit("root-check");}}
+    }
+    static final class MobiMindPrivateFiles {
+        static final class Read {
+            final File path;final byte[] bytes;
+            Read(File p,byte[] b){path=p;bytes=b;}
+            void unchangedPath()throws Exception{s.hit("original-path-check");}
+        }
+        static Read read(File path,int bound,boolean required)throws Exception{
+            s.hit("read");s.reads++;ok(s.present,"port cannot read absent journal");ok(actualJournal.length<=bound,"complete original bound");
+            byte[] b=actualJournal.clone();if(s.changeCurrent&&s.reads==2)b[b.length-1]^=1;return new Read(path,b);
+        }
+        static void syncDirectory(File path)throws Exception{s.hit("fsync");}
+        static boolean exists(File path)throws Exception{s.hit("exists");return s.present;}
+    }
+    static final class Request {
+        final String journalSha256=HeptaAccessibilityService.sha(actualJournal);final int displayId=912;final String displayName="hepta-bg-c53435cb-9c5c-4d69-811b-2084f1800c42";
+    }
+    static final class BootstrapProfileRecoveryClient {
+        interface Check {void check()throws Exception;void checkOrigin(String task,String owner)throws Exception;}
+        static final class Receipt {
+            final Request request=new Request();
+            void persist()throws Exception{s.hit("persist");s.persisted=true;}
+            void requireOriginals(boolean present)throws Exception{s.hit(present?"originals-before":"originals-after");ok(s.present==present,"journal state bound");}
+            void requireCurrentClock()throws Exception{s.hit("clock");}
+            void recordJournalRemoval()throws Exception{s.hit("retirement");ok(s.persisted&&!s.present&&s.removeAttempts==1,"actual CAS required");s.retired=true;}
+        }
+        static Receipt collect(Context c,MobiMindPrivateFiles.Read journal,Check check)throws Exception{s.hit("collect");return new Receipt();}
+    }
+    static final class HeptaAccessibilityService {
+        static String sha(byte[] bytes){try{byte[] b=MessageDigest.getInstance("SHA-256").digest(bytes);StringBuilder s=new StringBuilder();for(byte x:b)s.append(String.format(java.util.Locale.ROOT,"%02x",x&255));return s.toString();}catch(Exception e){throw new AssertionError(e);}}
+    }
+    static final class WebFlightSession {static boolean hasUnreleased(Context c){return s.webPresent;}}
+    static final class Os {
+        static void remove(String path)throws Exception{
+            s.removeAttempts++;ok(s.removeAttempts==1,"no retry");ok(s.persisted,"durable receipt before unlink");ok(path.endsWith("/"+JOURNAL),"only original active journal");
+            s.hit("unlink");if(!s.keepPresent)s.present=false;
+        }
+    }
+    static JSONObject parseJournal(byte[] bytes)throws Exception{return BootstrapProfileAbsenceRecovery.object(bytes);}
+    static boolean displayAbsent(Context c,int id,String name){ok(id==912&&name.equals("hepta-bg-c53435cb-9c5c-4d69-811b-2084f1800c42"),"fixed recorded display");return !s.displayPresent;}
+    static BootstrapProfileRecoveryClient.Check check(){return new BootstrapProfileRecoveryClient.Check(){
+        public void check()throws Exception{s.hit("check");}
+        public void checkOrigin(String task,String owner)throws Exception{s.hit("origin-check");ok(BootstrapProfileAbsenceRecovery.TASK.equals(task)&&BootstrapProfileAbsenceRecovery.OWNER.equals(owner),"fixed owner and task");}
+    };}
+/* CURRENT_COMPLETE_COORDINATOR */
+    public static void main(String[] args)throws Exception{
+        actualJournal=Files.readAllBytes(Paths.get(args[0]));BootstrapProfileAbsenceRecovery.requireFixed(JOURNAL,actualJournal);
+        test("complete_current_coordinator_success",()->{s=new State(null);BootstrapProfileRecoveryClient.Receipt receipt=reconcileBootstrapFailure(new Context(),check());
+            ok(receipt!=null&&s.retired&&!s.present&&s.removeAttempts==1,"single CAS complete");
+            ok(s.events.indexOf("persist")<s.events.indexOf("unlink")&&s.events.indexOf("unlink")<s.events.indexOf("fsync")&&s.events.indexOf("fsync")<s.events.indexOf("retirement"),"durable complete receipt, unlink, sync, retirement order");});
+        test("null_check",()->{s=new State(null);boolean refused=false;try{reconcileBootstrapFailure(new Context(),null);}catch(Exception expected){refused=true;}ok(refused&&s.removeAttempts==0&&s.present,"no authority");});
+        for(String step:new String[]{"check","read","origin-check","original-path-check","root-check","collect","persist","originals-before","clock"})negative("refusal_"+step,step,0);
+        test("current_journal_changed_before_cas",()->{s=new State(null);s.changeCurrent=true;boolean refused=false;try{reconcileBootstrapFailure(new Context(),check());}catch(Exception expected){refused=true;}ok(refused&&s.removeAttempts==0&&s.present,"changed full bytes refuse");});
+        test("display_reappeared",()->{s=new State(null);s.displayPresent=true;boolean refused=false;try{reconcileBootstrapFailure(new Context(),check());}catch(Exception expected){refused=true;}ok(refused&&s.removeAttempts==0&&s.present,"display presence blocks");});
+        test("independent_web_lease",()->{s=new State(null);s.webPresent=true;boolean refused=false;try{reconcileBootstrapFailure(new Context(),check());}catch(Exception expected){refused=true;}ok(refused&&s.removeAttempts==0&&s.present,"web lease blocks");});
+        negative("unlink_failure_is_not_retried","unlink",1);negative("directory_sync_failure_not_success","fsync",1);negative("post_cas_original_drift","originals-after",1);negative("retirement_write_failure","retirement",1);
+        test("unlink_return_is_not_absence",()->{s=new State(null);s.keepPresent=true;boolean refused=false;try{reconcileBootstrapFailure(new Context(),check());}catch(Exception expected){refused=true;}ok(refused&&s.removeAttempts==1&&!s.retired,"independent absence required");});
+        System.out.println(new JSONObject().put("schema","hepta.bootstrap-journal-cas-host.v1").put("all_pass",true).put("cases",cases).put("assertions",assertions)
+            .put("current_complete_production_member_executed",true).put("android_file_process_ports_synthetic",true).put("phone_operations",0).put("real_file_deletions",0).put("device_cleanup_claimed",false).toString());
+    }
+}

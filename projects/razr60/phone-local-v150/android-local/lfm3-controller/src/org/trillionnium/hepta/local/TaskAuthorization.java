@@ -65,9 +65,20 @@ public final class TaskAuthorization {
     public final boolean requireFindAppBeforeOpen;
     private final List<String> rules;
     private final String immutableOwner;
+    private final BackgroundTaskTarget.SelectionBinding executionSelection;
+    private final BackgroundTaskTarget executionTarget;
 
     private TaskAuthorization(String owner,Set<String> allowed,boolean first,String query,List<String> rules){
-        immutableOwner=owner;
+        this(owner,allowed,first,query,rules,null);
+    }
+    private TaskAuthorization(String owner,Set<String> allowed,boolean first,String query,List<String> rules,
+                              BackgroundTaskTarget.SelectionBinding selection){
+        immutableOwner=owner;executionSelection=selection;
+        executionTarget=selection==null?null:selection.executionTarget();
+        if(selection!=null){
+            require(executionTarget!=null&&executionTarget.explicitSelection,"执行目标未由显式应用选择产生");
+            executionTarget.requireOwner(owner);
+        }
         instructionSha256=hash(owner.getBytes(StandardCharsets.UTF_8));
         allowedTools=Collections.unmodifiableSet(new TreeSet<String>(allowed));
         requireFindAppBeforeOpen=first;findQuery=query;
@@ -76,10 +87,12 @@ public final class TaskAuthorization {
         if(rules.contains(NATURAL_FLIGHT_RULE))parser+="+natural-flight-ceiling.v1";
         if(rules.contains(NATURAL_SHOPPING_RULE))parser+="+natural-product-ceiling.v1";
         if(rules.contains(EXPLICIT_SHOPPING_RULE))parser+="+explicit-product-ceiling.v1";
+        if(executionTarget!=null&&!executionTarget.webHelper())parser+="+explicit-app-selection.v1";
         parserVersion=parser;
         // Length-delimited fields bind exact UTF-8, including the optional query.
         StringBuilder identity=new StringBuilder();field(identity,SCHEMA);field(identity,parserVersion);field(identity,instructionSha256);
         for(String tool:allowedTools)field(identity,tool);field(identity,first?"true":"false");field(identity,query==null?"":query);
+        if(executionTarget!=null&&!executionTarget.webHelper())field(identity,executionTarget.targetSha256);
         sha256=hash(identity.toString().getBytes(StandardCharsets.UTF_8));
     }
     /** The service compiles its task phase from the same OWNER; never model or screen text. */
@@ -148,6 +161,38 @@ public final class TaskAuthorization {
         if(first)require(allowed.contains("find_app")&&allowed.contains("open"),"查找前置与工具限制冲突");
         return new TaskAuthorization(owner,allowed,first,query,rules);
     }
+    /** Preserve the exact original OWNER parser result and only narrow it.
+     * This binding cannot be moved to an equal-looking replacement Selection.
+     */
+    TaskAuthorization forExecutionSelection(BackgroundTaskTarget.SelectionBinding selection){
+        require(executionSelection==null&&selection!=null,"执行目标不能重复或缺失绑定");
+        BackgroundTaskTarget target=selection.executionTarget();
+        require(target!=null&&target.explicitSelection,"执行目标缺少显式应用选择");target.requireOwner(immutableOwner);
+        Set<String> narrowed=new TreeSet<String>(allowedTools);List<String> nextRules=new ArrayList<String>(rules);
+        // Every explicit native target excludes the browser fixed intent, even
+        // when its OWNER has no currently supported native business contract.
+        if(!target.webHelper()){
+            narrowed.remove("web.search");nextRules.add("explicit_native_no_web_search.v1");
+        }
+        if(target.nativeGoal!=null){
+            target.nativeGoal.requireBinding(immutableOwner,target.packageName);
+            narrowed.retainAll(target.nativeGoal.toolCeiling);nextRules.add("native_app_tool_ceiling.v1");
+        }
+        if(requireFindAppBeforeOpen)require(narrowed.contains("find_app")&&narrowed.contains("open"),"原生目的与查找前置冲突");
+        TaskAuthorization bound=new TaskAuthorization(immutableOwner,narrowed,requireFindAppBeforeOpen,findQuery,nextRules,selection);
+        require(bound.executionTarget==target&&selection.executionTarget()==target,"执行目标在绑定期间被替换");
+        return bound;
+    }
+    void requireExecutionSelection(BackgroundTaskTarget.SelectionBinding selection){
+        require(selection!=null&&executionSelection==selection&&executionTarget!=null
+                &&selection.executionTarget()==executionTarget,"执行目标或应用选择实例被替换");
+        executionTarget.requireOwner(immutableOwner);
+    }
+    /** The completion gate cannot discard a bound native/helper selection. */
+    void requireCompletionSelection(BackgroundTaskTarget.SelectionBinding selection){
+        if(executionSelection==null)require(selection==null,"旧授权不能借用新的应用选择");
+        else requireExecutionSelection(selection);
+    }
     private static boolean explicitAppLookup(String text){return APP_LOOKUP.matcher(text.trim()).find();}
     private static String queryFrom(String before){
         Matcher quoted=QUOTED_QUERY.matcher(before);String query=null;
@@ -214,6 +259,7 @@ public final class TaskAuthorization {
         out.put("instruction_sha256",instructionSha256);out.put("authorization_sha256",sha256);
         out.put("allowed_tools",new ArrayList<String>(allowedTools));out.put("require_find_app_before_open",requireFindAppBeforeOpen);
         out.put("find_query",findQuery);out.put("recognized_rules",new ArrayList<String>(rules));
+        if(executionTarget!=null&&!executionTarget.webHelper())out.put("execution_target",executionTarget.evidence());
         out.put("arbitrary_semantic_constraints_verified",false);return out;
     }
     public String summary(){
@@ -235,11 +281,13 @@ public final class TaskAuthorization {
 
     /** Immutable grammar/policy view. Its contract can only be narrowed by task evidence. */
     public static final class Frame {
+        private final Gate sourceGate;
         public final TaskAuthorization authorization;
         public final String taskId,discoveryRunId,openedPackage;
         public final Set<String> foundPackages;
-        private Frame(Gate gate){authorization=gate.authorization;taskId=gate.taskId;discoveryRunId=gate.discoveryRunId;
+        private Frame(Gate gate){sourceGate=gate;authorization=gate.authorization;taskId=gate.taskId;discoveryRunId=gate.discoveryRunId;
             openedPackage=gate.openedPackage;foundPackages=Collections.unmodifiableSet(new TreeSet<String>(gate.foundPackages));}
+        boolean belongsTo(Gate gate){return sourceGate==gate;}
         public boolean allows(String tool){
             if("done".equals(tool))return true; // partial/failure are always safe termination controls.
             if(!authorization.allows(tool))return false;
@@ -277,6 +325,31 @@ public final class TaskAuthorization {
         public synchronized Frame frame(){ready();return new Frame(this);}
         public synchronized void ready(){require(!retired,"任务授权已退休");require(refusal==null,refusal==null?"":refusal);}
         public synchronized void retire(){retired=true;}
+        /** A finite derived navigation intent for the already selected native
+         * read-only product goal. It does not add a global tool, relax a deny,
+         * or grant generic click authority to a planning-only observation. */
+        synchronized void requireNativeSearchIntent(BackgroundTaskTarget.SelectionBinding selection,NativeAppGoal goal){
+            ready();authorization.requireExecutionSelection(selection);
+            BackgroundTaskTarget target=selection.executionTarget();
+            require(target!=null&&target.nativeGoal==goal&&target.explicitSelection&&!target.webHelper()
+                    &&BackgroundTaskTarget.NATIVE_APP.equals(target.route)&&target.effectivePackages.size()==1
+                    &&NativeAppGoal.XIAOMI_PACKAGE.equals(target.packageName)&&target.effectivePackages.contains(target.packageName)
+                    &&goal!=null&&goal.readsXiaomiProduct()&&NativeAppGoal.PRODUCT_MODEL.equalsIgnoreCase(goal.productModel)
+                    &&goal.ownerSha256.equals(authorization.instructionSha256),"native.open_search requires the same explicit immutable read-only Xiaomi goal");
+            target.requireOwner(authorization.immutableOwner());
+            require(goal.toolCeiling.contains("click")&&new Frame(this).allows("click"),"native.open_search cannot bypass a click deny or method prerequisite");
+        }
+        synchronized void checkNativeSearchIntent(BackgroundTaskTarget.SelectionBinding selection,NativeAppGoal goal,
+                String modelRunId,String observationId,String roleId){
+            requireNativeSearchIntent(selection,goal);
+            require(modelRunId!=null&&modelRunId.matches("[0-9a-f]{32}")&&observationId!=null&&observationId.matches("[0-9a-f]{32}")
+                    &&roleId!=null&&roleId.matches("[0-9a-f]{64}"),"real new native search run/observation/role required");
+            Map<String,Object> proof=new LinkedHashMap<String,Object>();proof.put("schema","hepta.owner-native-search-check.v1");
+            proof.put("task_id",taskId);proof.put("authorization_sha256",authorization.sha256);proof.put("model_run_id",modelRunId);
+            proof.put("action","native.open_search");proof.put("source_tool_permission","click");proof.put("mapping","same_explicit_native_read_only_search_navigation.v1");
+            proof.put("observation_id",observationId);proof.put("role_id",roleId);proof.put("target_package",goal.packageName);
+            proof.put("allowed",true);proof.put("generic_action_authority",false);lastCheck=Collections.unmodifiableMap(proof);
+        }
         public synchronized void bindCatalogue(AppCatalogueRanker.Page page){
             ready();require(page!=null&&catalogueSha==null,"初始应用目录缺失或重复");catalogueSha=page.catalogueSha256;
             // Initial projection is deliberately not a successful model-issued lookup.

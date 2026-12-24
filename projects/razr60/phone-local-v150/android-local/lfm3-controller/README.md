@@ -1,4 +1,143 @@
-# Hepta v56: integrate current natural Web tasks with responsive observation
+# Hepta 0.121 source review: local models and scoped background control
+
+The Android manifest declares versionCode **121**, versionName **0.121.0**.
+All **261 application Java files** and the Android manifest match the frozen
+private 121 compiler source byte for byte. The public build tools, complete
+native/provenance tree and existing public VLM profile are retained from the
+reviewed public predecessor. They form this checkout's own build input map;
+Java equality does not make the public and private build identities equal.
+
+Read [PUBLIC-BUILD.md](PUBLIC-BUILD.md) for prerequisites, commands and exact
+evidence identities. **Independent public SDK compilation and complete stock
+APK assembly now pass** for the frozen public source manifest identified there.
+The build compiled all 261 application Java files, produced 1,264 classes and
+bound the complete 999-input production map and 32 packaged native libraries.
+This later documentation update changes no production input; its complete tree
+has not been recompiled.
+
+The resulting release APK uses a new, isolated review certificate. It is a
+different file and signer from the private 121 APK installed on the phone, and
+cannot update that installation. This public APK has not been installed,
+executed or qualified on the phone. The private 121 full 185-suite run and two
+additional regressions retain their own complete private inputs and do not
+qualify this public tree or APK.
+
+## Current changes
+
+- Scoped background operation retains the selected Android user, application,
+  owned task, window and virtual display. The retained preparation exit and
+  original resource evidence remain distinct from successful app completion.
+- Native observation publication adds bounded census/storage handling and
+  preserves original capture identity. Current ownership and input checks
+  still decide whether a later operation may use an observation.
+- Calendar model input groups the original local OCR boxes by the observed
+  image row and column, while preserving unassigned boxes and the complete
+  original OCR record. The prompt asks for visible digits without supplying the
+  owner's requested date. OCR confidence, row indices and inferred dates do
+  not become click authority. Lossless crop checks and the calendar's bounded
+  completion allowance remain.
+- The request completion allowance now covers the existing owned worker
+  cancellation/publication budget: 46 seconds for the warm NPU text path and
+  24 seconds for the GPU/visual path. Actual TERM/FORCE ownership, clocks and
+  observed process exit remain required; the calendar visual cap stays at
+  24 seconds. This fixes an outer timeout that could expire before the owned
+  cancellation path had finished.
+- Xiaomi detail recognition adds the observed 26-child trade-in layout while
+  preserving the earlier 22-child parser. The quote derives from the visible
+  title and matching price descriptions. Offscreen selected SKU, quantity,
+  address and installment text cannot establish a completed order. Scrolling
+  and the SKU entry require a fresh visible target and the existing bounded
+  model-selected navigation/currentness checks.
+- GenieX **0.12.0**, native implementation files, dependency pins and model pins
+  remain unchanged in this public update. New runtime/model candidates are
+  research options, not a silent dependency upgrade. See the dated
+  [Snapdragon 8 Elite model and NPU research](docs/NPU-MODEL-RESEARCH-2026-12-03.md)
+  for actual measurement limits and proposed comparisons.
+
+## Qualification boundaries
+
+Source membership verification, host regressions, Android compilation,
+complete APK assembly/signing, installation, accelerator execution and app
+completion are separate results. Each result must identify its own exact
+source and inputs. The public production map contains **999 inputs**; the
+private compiler source has a different 900-input map. Public-only build and
+provenance files are retained, not removed to imitate the private identity.
+Signing keys, model weights, phone screenshots and private task archives are
+not published.
+
+Five new regression source files are included unchanged. The completion-budget
+test uses explicit deterministic Process/clock fixtures. The Xiaomi26 runner
+still requires the exact old 119 source, an explicitly hashed complete SDK and
+all fourteen original frame/receipt/PNG groups from an external private task
+archive. Its later visible-SKU states are explicitly synthetic. Those phone
+originals are not included, the original assertions remain, and no current
+public execution result for either new test is claimed here.
+
+The original185 host entry retains historical private fixture dependencies and
+is not publicly reproducible from this checkout alone. A passing selected
+batch or the private 121 185+2 results do not establish a complete public-suite
+pass. Historical failures remain failures.
+
+A model-generated `done` does not prove a saved note, flight results or a shopping
+order. Domain evidence, fresh ownership and cleanup remain necessary. Main-screen
+input counts alone do not prove successful simultaneous human use. Flight result
+completion, shopping SKU/quantity/total-price/order-preview flows and sustained
+phone memory/performance require their own current device evidence. Submission
+and payment authority are not added.
+
+## Historical implementation notes
+
+The sections below retain their original version and evidence scopes. They are
+not statements of the current version's build, device or release qualification.
+
+## Hepta v58 candidate: flight stability and asynchronous background control
+
+This candidate preserves the installed flight-stability implementation while
+retaining the reviewed action, Stop, observation and session repairs from
+published candidate `23f3d1d739e6f34de189850961d9976f381b00a3`. The installed
+implementation is identified by its complete 217-input build asset
+`7ebcc34c252b1fed0f110f84480ed10aaeb49057362b0ec140dea66f722fe692`.
+Its source bytes were matched to that asset; no unverified Git commit or Git
+merge-base is asserted for that installation.
+
+The complete integrated production source contains 118 Java sources and 220
+production inputs. Android version 58 / `0.58.0-flight-action-stop-candidate`
+identifies this candidate. Read [ACTION-EXECUTION-CONTRACT.md](ACTION-EXECUTION-CONTRACT.md)
+for ownership, deadlines, cancellation and completion boundaries. The regenerated
+SOURCE-MANIFEST.json covers every component file. Local targeted test results,
+the preceding candidate build and historical phone sessions do not establish
+qualification of this candidate.
+
+The narrow official-flight-home policy recognizes only the reviewed eight-image
+horizontal carousel while requiring the rest of the DOM and complete native
+tree to remain stable. The action worker owns immutable observation snapshots
+and cloned native node references. Changed button content, changed overlap,
+covered center, missing nodes and stale task/window/display identity remain
+rejections. The policy does not provide a flight-result parser or permission
+to generalize native input to arbitrary pages.
+
+The installed typed Web terminal-completion checks are preserved. A read-only
+result must be captured under the actual task/model/observation identity before
+the ordinary typed close, consumed once, and checked after native and display
+cleanup. Shopping or flight success still needs actual domain evidence; page
+loading and a model's done response alone do not establish success.
+
+Validation requires the unchanged complete 105-check runner against this source,
+plus separately reported current Web evidence, composition, query, retirement
+and synthetic flight-stability gates. New full Android Java/resources/DEX and
+native compilation, original-key signing, in-place installation and real phone
+acceptance are separate gates. The model, native library and sampler pins are
+unchanged. The current candidate has not yet been qualified on the phone.
+
+## Historical source foundations
+
+The preceding v57 integration combined the asynchronous-control source
+`0b9e0031d2e137d6823668946d48e8154b339787` and scoped Web source
+`dd2cd48054c2c6f0b2597b7d9be05edd8ce6b34e`, with verified common ancestor
+`42d3a0f447807659c0f78c8273edee01dd1b734f`. The historical sections below retain
+their original version, model and result boundaries.
+
+## Frozen v56 foundation: natural Web tasks and responsive observation
 
 This standalone Android candidate forward-integrates the business v54 source
 42d3a0f447807659c0f78c8273edee01dd1b734f with the v55 observation, cleanup and
@@ -533,3 +672,4 @@ Revision 3 adds explicit package/normalized-label ranking and model-issued local
 Process recreation reads persisted session ownership before admitting new work. Only a known clean terminal state can allow another task; unresolved/corrupt state blocks without replay. The native worker validates its expected parent and uses a parent-death signal. `SESSION-RECOVERY.md` explains the remaining Android-specific qualification.
 
 This standalone candidate has no active Cargo/G1 adoption claim. `CONTROL-INTEGRATION.md` is its current interface, state, resource, evidence, migration and rollback contract. Historical source overlays and old test receipts are not part of this source closure.
+
