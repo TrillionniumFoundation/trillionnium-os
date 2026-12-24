@@ -231,7 +231,7 @@ public final class TaskAuthorization {
         for(int i=0;i<owner.length();i++){
             char c=owner.charAt(i);
             if(close==0){
-                if(c=='“'||c=='‘'||c=='\"'||c=='\''){close=c=='“'?'”':c=='‘'?'’':c;begin=i;out.setCharAt(i,' ');}
+                if(c=='“'||c=='‘'||c=='\"'||c=='\''||c=='「'||c=='『'){close=c=='“'?'”':c=='‘'?'’':c=='「'?'」':c=='『'?'』':c;begin=i;out.setCharAt(i,' ');}
             }else{
                 out.setCharAt(i,' ');
                 if(c==close){

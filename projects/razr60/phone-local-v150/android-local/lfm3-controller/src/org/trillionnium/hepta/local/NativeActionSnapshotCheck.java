@@ -787,6 +787,13 @@ final class NativeActionSnapshotCheck {
                 ||oldImageEdge==a.bounds.get(0)||newImageEdge==a.bounds.get(0))return out;
         out.put(a.path,"same_disjoint_image_carousel_row_horizontal_geometry_only");return out;
     }
+    /** Historical HOME planning uses the same complete non-target image-row
+     * predicate as the existing SEARCH comparison. Every card/leaf, enclosure,
+     * capability, reference and horizontal bound is still checked there.
+     * This supplies no Intent, target reference, retry or dispatch permission. */
+    static Map<String,String> historicalHomeSearchImageCarousel(Snapshot before,Snapshot after,String entryPath){
+        return Collections.unmodifiableMap(xiaomiSearchImageCarouselVariation(before,after,entryPath));
+    }
     /** Read-restart eligibility only. The known complete image family is checked
      * against itself; no missing B node is fabricated and no card is an input target. */
     static boolean historicalHomeImageLeafRead(Snapshot original,String failedPath){

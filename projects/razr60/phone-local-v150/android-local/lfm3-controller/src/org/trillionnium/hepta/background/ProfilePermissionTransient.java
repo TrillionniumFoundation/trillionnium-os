@@ -112,6 +112,7 @@ public final class ProfilePermissionTransient {
         final BackgroundOwnedSingleTask.Task exitedRoot,exitedLeaf;
         private final BackgroundOwnedSingleTask.Task observedRoot,observedLeaf;
         private final ProfileTarget readTarget;
+        private final boolean pendingRootExit;
         private ReadChanged(BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,String code){
             this(root,leaf,code,null,null);
         }
@@ -127,26 +128,51 @@ public final class ProfilePermissionTransient {
         private ReadChanged(BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,String code,
                 BackgroundOwnedSingleTask.Task exitedRoot,BackgroundOwnedSingleTask.Task exitedLeaf,
                 BackgroundOwnedSingleTask.Task observedRoot,BackgroundOwnedSingleTask.Task observedLeaf,ProfileTarget readTarget){
+            this(root,leaf,code,exitedRoot,exitedLeaf,observedRoot,observedLeaf,readTarget,false);
+        }
+        private ReadChanged(BackgroundOwnedSingleTask.Task root,BackgroundOwnedSingleTask.Task leaf,String code,
+                BackgroundOwnedSingleTask.Task exitedRoot,BackgroundOwnedSingleTask.Task exitedLeaf,
+                BackgroundOwnedSingleTask.Task observedRoot,BackgroundOwnedSingleTask.Task observedLeaf,
+                ProfileTarget readTarget,boolean pendingRootExit){
             super(code);this.root=root;this.leaf=leaf;this.code=code;
             this.exitedRoot=exitedRoot;this.exitedLeaf=exitedLeaf;
             this.observedRoot=observedRoot;this.observedLeaf=observedLeaf;this.readTarget=readTarget;
+            this.pendingRootExit=pendingRootExit;
         }
-        /** The ready-confirmation path is narrower than the original state retry:
-         * both live pairs keep every capability/cookie, and both permission tops
-         * become the same target. No cookie exit, other presentation or first claim. */
+        /** The original complete permission-to-target pair remains accepted.
+         * A leaf may finish before its root aggregate catches up only when the
+         * root is wholly unchanged. That mixed pair is discarded, never a Proof:
+         * the existing single replacement must observe the root at the exact
+         * target already observed on the unchanged leaf, with all cookies kept. */
         ReadChanged readyConfirmationExit(ProfileTarget target)throws Exception{
+            boolean rootPending=target!=null&&root!=null&&leaf!=null&&sameTaskInfo(root,observedRoot)
+                    &&root.user==0&&root.parent==-1&&root.uid==0&&root.display>1
+                    &&root.activities==2&&root.running&&root.visible
+                    &&root.topUid==leaf.topUid&&COMPONENT.equals(root.top);
             need(exitedRoot==null&&sameReadIdentity(root,observedRoot)&&sameReadIdentity(leaf,observedLeaf)
-                    &&permissionToTarget(target,root,observedRoot)&&permissionToTarget(target,leaf,observedLeaf)
+                    &&permissionToTarget(target,leaf,observedLeaf)
+                    &&(permissionToTarget(target,root,observedRoot)||rootPending)
                     &&leaf.user==target.profile.userId&&leaf.uid==target.fullUid
                     &&leaf.parent==root.id&&leaf.display==root.display,code);
-            return new ReadChanged(observedRoot,observedLeaf,code,root,leaf,null,null,target);
+            return new ReadChanged(observedRoot,observedLeaf,code,root,leaf,null,null,target,rootPending);
         }
         void requireRoot(BackgroundOwnedSingleTask.Task current)throws Exception{
+            if(pendingRootExit){
+                need(sameReadIdentity(root,current)&&permissionToTarget(readTarget,root,current)
+                        &&Objects.equals(current.top,leaf.top)&&current.topUid==leaf.topUid
+                        &&current.activities==leaf.activities&&current.running==leaf.running&&current.visible==leaf.visible,
+                        "PROFILE_PERMISSION_ROOT_CHANGED_DURING_READ");
+                return;
+            }
             need((sameReadIdentity(root,current)&&(exitedRoot==null||sameTaskInfo(root,current)))
                     ||sameReadyTaskAfterLaunchCookieExit(current,true),
                     "PROFILE_PERMISSION_ROOT_CHANGED_DURING_READ");
         }
         void requireLeaf(BackgroundOwnedSingleTask.Task current)throws Exception{
+            if(pendingRootExit){
+                need(sameTaskInfo(leaf,current),"PROFILE_PERMISSION_LEAF_CHANGED_DURING_READ");
+                return;
+            }
             need((sameReadIdentity(leaf,current)&&(exitedRoot==null||sameTaskInfo(leaf,current)))
                     ||sameReadyTaskAfterLaunchCookieExit(current,false),
                     "PROFILE_PERMISSION_LEAF_CHANGED_DURING_READ");
