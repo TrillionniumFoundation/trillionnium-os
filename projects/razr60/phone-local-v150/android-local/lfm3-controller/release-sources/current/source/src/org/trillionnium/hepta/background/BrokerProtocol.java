@@ -571,7 +571,8 @@ public final class BrokerProtocol {
             boolean visual=Long.valueOf(GeneralAppVisualRequest.VERSION).equals(result.get("version"))
                     &&result.get("op") instanceof String&&GeneralAppVisualRequest.operation((String)result.get("op"));
             boolean panel=visual&&(GeneralAppVisualRequest.PANEL_PREPARE.equals(result.get("op"))
-                    ||GeneralAppVisualRequest.PANEL_CLICK.equals(result.get("op")));
+                    ||GeneralAppVisualRequest.PANEL_CLICK.equals(result.get("op"))
+                    ||GeneralAppVisualRequest.roundedOperation((String)result.get("op")));
             if(result.size()>32&&!panel)throw new Refusal("REQUEST_FIELDS");
             boolean edit=Long.valueOf(GeneralAppEditCommitRequest.VERSION).equals(result.get("version"))
                     &&GeneralAppEditCommitRequest.OP.equals(result.get("op"));

@@ -1533,7 +1533,8 @@ public final class BackgroundDisplayBroker {
                     !((r.generalBack!=null&&GeneralAppBackRequest.OP.equals(r.operation))
                         ||(r.generalEditCommit!=null&&GeneralAppEditCommitRequest.OP.equals(r.operation))
                         ||(r.generalVisual!=null&&!r.generalVisual.commit()
-                            &&(GeneralAppVisualRequest.PREPARE.equals(r.operation)||GeneralAppVisualRequest.PANEL_PREPARE.equals(r.operation))))))
+                            &&(GeneralAppVisualRequest.PREPARE.equals(r.operation)||GeneralAppVisualRequest.PANEL_PREPARE.equals(r.operation)
+                                ||GeneralAppVisualRequest.ROUNDED_PREPARE.equals(r.operation))))))
             throw new BrokerProtocol.Refusal("GENERAL_WINDOW_REQUEST_BINDING_CHANGED");
         r.checkDeadline(SystemClock.elapsedRealtime(),expires);
         if(closing.get())throw new BrokerProtocol.Refusal("SESSION_CLOSING");
@@ -1651,7 +1652,7 @@ public final class BackgroundDisplayBroker {
         proof.put("source_pixels_full_image_equality",visual.pixelsSha256.equals(visual.freshPixelsSha256));
         if(visual.calendarPanel()){
             proof.put("calendar_panel_pixels_equal",visual.calendarPixelsSha256.equals(visual.freshCalendarPixelsSha256));
-            proof.put("pixel_freshness_scope",GeneralAppVisualRequest.PANEL_SCOPE);
+            proof.put("pixel_freshness_scope",visual.roundedCalendarPanel()?GeneralAppCalendarRoundedScope.REVISION:GeneralAppVisualRequest.PANEL_SCOPE);
         }
         generalVisualRequestId=r.requestId;generalVisualEvidence=new JSONObject(proof);
         WindowInfosCapture capture=null;MotionEvent down=null,up=null;Throwable failure=null;boolean accepted=false;

@@ -197,6 +197,7 @@ final class GeneralAppSession {
         if(!automatic)requireGeneralAppLaunchDomain(selected.target);
         if(authorization.requireFindAppBeforeOpen||!authorization.allows("open"))
             throw new IllegalStateException("当前指令的方法限制不允许直接打开已选应用；请明确在该应用中执行任务。");
+        if(!automatic)GeneralAppContactsRouting.requireOrdinaryTarget(selected.target);
         LocalModelEngine engine=app.modelEngine();
         runtime=engine.runtimeGeneration();
         if(attempt!=null){attempt.stage("RUNTIME_CONFIGURATION");attempt.requireRuntime(runtime);}
@@ -1053,6 +1054,7 @@ final class GeneralAppSession {
                     requireCurrent();selectAutomaticApp();
                 }else recheckCatalogue();
                 requireCurrent();
+                GeneralAppContactsRouting.requireOrdinaryTarget(selected.target);
                 resource=new GeneralAppResource(session.app,selected,task,this,intent,authorization.sha256);resource.modelBeginning();
                 if(!automatic||generalExplicitVisualToolsConfiguration(runtime.configuration()))
                     modelCall(()->{modelTaskBeginIssued=true;inference.beginTask(task);return null;});

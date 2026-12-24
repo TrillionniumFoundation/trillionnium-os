@@ -686,6 +686,37 @@ public final class PublicOwnGroupPhysicalFence {
         long out=(long)n(m.group(1))*100000+("a".equals(m.group(2))?10000:"ai".equals(m.group(2))?90000:"i".equals(m.group(2))?99000:0)+n(m.group(3));
         need(out<=Integer.MAX_VALUE,"PHYSICAL_RECENT_UID_INVALID");return (int)out;
     }
+    /** This is only the observed current read-only launch shape. Missing dump
+     * metadata stays missing; it is not rewritten to an activityType value.
+     * GeneralAppTarget.additional retains this same ExplicitProfileTarget type.
+     * The caller must still complete the in-memory pair and census checks;
+     * this observation grants no launch, input, removal or cleanup authority. */
+    static boolean explicitReadonlyTypeOmitted(RecentRecord row,ProfileInstallation target){
+        if(!(target instanceof ExplicitProfileTarget)||row==null||!"18800000".equals(row.flags))return false;
+        String body=row.rawBody;
+        if(body.contains("autoRemoveRecents")||body.contains("isPersistable")||body.contains("activityType"))return false;
+        need(row.label.equals("Task{"+row.token+" #"+row.task+" type=undefined A="
+                        +target.fullUid+":"+target.packageName+"}"),
+                "PHYSICAL_EXPLICIT_OWNED_OMITTED_LABEL");
+        String configuration=one("^    CurrentConfiguration=(\\{[^\\r\\n]+\\})$",body,
+                "PHYSICAL_EXPLICIT_OWNED_CONFIGURATION").group(1);
+        need("standard".equals(one("(?:^|[ \\t])mActivityType=([^ \\t\\r\\n{}]+)(?=[ \\t}]|$)",configuration,
+                        "PHYSICAL_EXPLICIT_OWNED_CONFIGURATION_TYPE").group(1))
+                &&matches("(?:^|[ \\t])mActivityType=",body).size()==1,
+                "PHYSICAL_EXPLICIT_OWNED_CONFIGURATION_TYPE");
+        requireExplicitOwnedLauncherIntent(row,target);
+        return true;
+    }
+    /** Exact original launcher intent for every currently owned 18800000 row,
+     * including complete type-1 metadata. This is not an authority constructor. */
+    private static void requireExplicitOwnedLauncherIntent(RecentRecord row,ProfileInstallation target){
+        String body=row.rawBody;
+        Matcher launch=one("^    intent=\\{act=android\\.intent\\.action\\.MAIN cat=\\[android\\.intent\\.category\\.LAUNCHER\\]"
+                        +" flg=0x18800000 pkg=([A-Za-z0-9_.$]+) cmp=([A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+)\\}$",
+                body,"PHYSICAL_EXPLICIT_OWNED_READONLY_INTENT");
+        need(target.packageName.equals(launch.group(1))&&component(launch.group(2)).equals(row.base),
+                "PHYSICAL_EXPLICIT_OWNED_READONLY_INTENT");
+    }
     /** One already validated live pair for a single synchronous recents read.
      * TaskInfo/Binder objects are retained in memory; no JSON or task-ID constructor.
      * This only interprets the omitted presentation section, never an input/cleanup grant. */
@@ -814,12 +845,22 @@ public final class PublicOwnGroupPhysicalFence {
                     &&value.startsWith(target.packageName+"/");
         }
         private void requireRow(Recent row,String body,int kind){requireRow(new RecentRecord(row),body,kind);}
+        private void requireCurrentRow(RecentRecord row){
+            int kind=explicitReadonlyTypeOmitted(row,target)?-1:n(one(
+                    "^    autoRemoveRecents=(?:true|false) isPersistable=(?:true|false) activityType=([0-9]+)$",
+                    row.rawBody,"PHYSICAL_OWNED_RECENT_TYPE").group(1));
+            requireRow(row,row.rawBody,kind);
+        }
         private void requireRow(RecentRecord row,String body,int kind){
-            need(kind==1&&row.task==leaf.id&&row.user==leaf.user&&row.uid==leaf.uid
+            boolean readonlyFlags=target instanceof ExplicitProfileTarget&&permissionActivity==null&&"18800000".equals(row.flags);
+            if(readonlyFlags)requireExplicitOwnedLauncherIntent(row,target);
+            need((kind==1||kind==-1&&readonlyFlags&&explicitReadonlyTypeOmitted(row,target))
+                    &&row.task==leaf.id&&row.user==leaf.user&&row.uid==leaf.uid
                     &&row.root==root.id&&row.display==display
                     &&ProfileTaskAffinity.owned(global.launchAffinity(target),target,component(leaf.intentComponent),row.affinity)
                     &&component(leaf.intentComponent).equals(row.base)&&component(leaf.real).equals(row.activity)
-                    &&"18000000".equals(row.flags),"PHYSICAL_OWNED_RECENT_TUPLE");
+                    &&("18000000".equals(row.flags)||readonlyFlags)&&(!readonlyFlags||!hasRejectedGlobalRead()),
+                    "PHYSICAL_OWNED_RECENT_TUPLE");
             need(one("^    affinity=([^\\r\\n]+)$",body,"PHYSICAL_OWNED_RECENT_AFFINITY").group(1).equals(row.affinity),
                     "PHYSICAL_OWNED_RECENT_AFFINITY");
             String values=one("^    Activities=(\\[[^\\r\\n]*\\])$",body,"PHYSICAL_OWNED_RECENT_ACTIVITIES").group(1);
@@ -947,6 +988,7 @@ public final class PublicOwnGroupPhysicalFence {
             // its typed refusal; the owner alone may request a fresh full read.
             if(permissionActivity!=null&&rejectedChainFacts.isEmpty())need(permissionActivity.equals(topToken)&&permissionResultSeen,
                     "PHYSICAL_OWNED_RECENT_PERMISSION_CHAIN");
+            if(readonlyFlags)need(rejectedChainFacts.isEmpty(),"PHYSICAL_EXPLICIT_OWNED_COMPLETE_CHAIN_REQUIRED");
         }
     }
     /** A rejected TaskInfo pair, never a census or ownership grant. The live
@@ -1283,6 +1325,10 @@ public final class PublicOwnGroupPhysicalFence {
             ProfileOwnedTask.DetachedRecentRead detached,ContactsReadOnlyGroup.Read contacts){
         for(String line:body.split("\\n",-1))need(line.trim().isEmpty()||line.startsWith("    "),
                 "PHYSICAL_OMITTED_VISIBLE_PARTIAL_SECTION");
+        if(owned!=null&&owned.target instanceof ExplicitProfileTarget&&row.task==owned.leaf.id){
+            owned.requireCurrentRow(new RecentRecord(row));return false;
+        }
+        if(dormant!=null&&dormant.provisionalExplicitOwnedRow(new RecentRecord(row)))return false;
         int kind=n(one("^    autoRemoveRecents=(?:true|false) isPersistable=(?:true|false) activityType=([0-9]+)$",
                 body,"PHYSICAL_OMITTED_VISIBLE_TYPE").group(1));
         if(contacts!=null&&contacts.selects(row.task)){
@@ -1635,8 +1681,7 @@ public final class PublicOwnGroupPhysicalFence {
     }
     static void requireCurrentOwnedRecent(RecentRecord row,OwnedPair owned){
         need(row!=null&&owned!=null,"PHYSICAL_CURRENT_OWNED_ROW_MISSING");
-        owned.requireRow(row,row.rawBody,n(one("^    autoRemoveRecents=(?:true|false) isPersistable=(?:true|false) activityType=([0-9]+)$",
-                row.rawBody,"PHYSICAL_OWNED_RECENT_TYPE").group(1)));
+        owned.requireCurrentRow(row);
     }
     private static RecentCensus recents(String raw,int targetUser,ProfileTaskPolicy.Recents.Observation parsed,OwnedPair owned,RetainedRecentIdentity retained){
         return recents(raw,targetUser,parsed,owned,retained,null);
@@ -1937,9 +1982,7 @@ public final class PublicOwnGroupPhysicalFence {
                     &&!owned.hasRejectedGlobalRead()&&owned.rejectedChainFacts.isEmpty(),"PHYSICAL_RETAINED_OWNED_PAIR_REQUIRED");
             RecentRecord leaf=census.records.get(owned.leaf.id);
             if(leaf!=null){
-                int kind=n(one("^    autoRemoveRecents=(?:true|false) isPersistable=(?:true|false) activityType=([0-9]+)$",
-                        leaf.rawBody,"PHYSICAL_OMITTED_VISIBLE_TYPE").group(1));
-                owned.requireRow(leaf,leaf.rawBody,kind);
+                owned.requireCurrentRow(leaf);
             }else need(!census.allIds.contains(owned.leaf.id),"PHYSICAL_RETAINED_UNRESOLVED_HIDDEN_LEAF");
             projection=census.historyExcept(Collections.singleton(owned.leaf.id));
         }

@@ -141,6 +141,12 @@ final class GeneralAppNoteFields {
 
     static Fields parse(String owner){
         if(owner==null)return new Fields(null,null,"",false);
+        NotesOwnerIntent.Result completeSave=NotesOwnerIntent.parseGeneralSaveTitleBody(owner);
+        if(completeSave!=null){
+            if(!completeSave.supported)return new Fields(null,null,owner,true);
+            return new Fields(completeSave.title,completeSave.body,
+                    completeSave.maskedOwnerForAuthority(owner),false,true);
+        }
         if(NotesOwnerIntent.requiresGeneralNotallyTarget(owner)){
             NotesOwnerIntent.Result named=NotesOwnerIntent.parseForGeneralApp(owner);
             if(!named.supported||!NotesOwnerIntent.GENERAL_NOTALLY_FORM.equals(named.recognition))

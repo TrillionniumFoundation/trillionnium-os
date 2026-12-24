@@ -17,8 +17,11 @@ public final class GeneralAppVisualRequest {
     public static final String PANEL_PREPARE="general_app_calendar_panel_prepare",PANEL_CLICK="general_app_calendar_panel_click";
     public static final String PANEL_SCHEMA="hepta.general-app-calendar-panel-input.v1";
     public static final String PANEL_SCOPE="ctrip1779_complete_modal_calendar_v1";
+    public static final String ROUNDED_PREPARE="general_app_calendar_rounded_panel_prepare",ROUNDED_CLICK="general_app_calendar_rounded_panel_click";
+    public static final String ROUNDED_SCHEMA="hepta.general-app-calendar-rounded-panel-input.v2";
+    public static boolean roundedOperation(String value){return ROUNDED_PREPARE.equals(value)||ROUNDED_CLICK.equals(value);}
     public static boolean operation(String value){
-        return PREPARE.equals(value)||CLICK.equals(value)||PANEL_PREPARE.equals(value)||PANEL_CLICK.equals(value);
+        return PREPARE.equals(value)||CLICK.equals(value)||PANEL_PREPARE.equals(value)||PANEL_CLICK.equals(value)||roundedOperation(value);
     }
     public static final String SCHEMA="hepta.general-app-visual-input.v1";
     private static final Set<String> BASE=Collections.unmodifiableSet(new LinkedHashSet<String>(Arrays.asList(
@@ -46,6 +49,7 @@ public final class GeneralAppVisualRequest {
     public final long deadline,freshStarted,freshFinished;
     public final String calendarGrant,calendarDate,calendarReadingSha256,calendarLayoutSha256,calendarPixelsSha256,freshCalendarPixelsSha256;
     public final int calendarTop;
+    public final String calendarRoundedShapeSha256;
 
     private GeneralAppVisualRequest(Map<String,Object> m)throws BrokerProtocol.Refusal {
         operation=string(m,"op");
@@ -80,9 +84,14 @@ public final class GeneralAppVisualRequest {
             try{java.time.LocalDate.parse(calendarDate);}catch(RuntimeException invalid){throw new BrokerProtocol.Refusal("GENERAL_CALENDAR_PANEL_DATE");}
             freshCalendarPixelsSha256=commit()?string(m,"fresh_calendar_panel_pixels_sha256"):null;
             if(commit())need(ProfileIdentity.hash(freshCalendarPixelsSha256),"GENERAL_CALENDAR_PANEL_FRESH_DIGEST");
+            // The distinct operation fixes the entire shape. No caller mask,
+            // extra key or larger generic request limit is accepted.
+            calendarRoundedShapeSha256=roundedCalendarPanel()?GeneralAppCalendarRoundedScope.SHAPE_SHA256:null;
+            if(roundedCalendarPanel())need(GeneralAppCalendarRoundedScope.geometry(width,height,calendarTop)&&y>=508&&y<2896,
+                    "GENERAL_CALENDAR_ROUNDED_CLOSED_SHAPE");
         }else{
             calendarGrant=null;calendarDate=null;calendarReadingSha256=null;calendarLayoutSha256=null;
-            calendarPixelsSha256=null;freshCalendarPixelsSha256=null;calendarTop=-1;
+            calendarPixelsSha256=null;freshCalendarPixelsSha256=null;calendarTop=-1;calendarRoundedShapeSha256=null;
         }
         if(commit()) {
             preparationId=string(m,"preparation_id");freshObservation=string(m,"fresh_observation_id");
@@ -98,8 +107,9 @@ public final class GeneralAppVisualRequest {
         }
     }
     static GeneralAppVisualRequest fromFields(Map<String,Object> m)throws BrokerProtocol.Refusal{return new GeneralAppVisualRequest(m);}
-    public boolean commit(){return CLICK.equals(operation)||PANEL_CLICK.equals(operation);}
-    public boolean calendarPanel(){return PANEL_PREPARE.equals(operation)||PANEL_CLICK.equals(operation);}
+    public boolean commit(){return CLICK.equals(operation)||PANEL_CLICK.equals(operation)||ROUNDED_CLICK.equals(operation);}
+    public boolean roundedCalendarPanel(){return roundedOperation(operation);}
+    public boolean calendarPanel(){return PANEL_PREPARE.equals(operation)||PANEL_CLICK.equals(operation)||roundedCalendarPanel();}
     boolean equalFreshPixels(){return calendarPanel()?calendarPixelsSha256.equals(freshCalendarPixelsSha256):pixelsSha256.equals(freshPixelsSha256);}
     void authenticate(BrokerProtocol.Config config)throws BrokerProtocol.Refusal {
         need(config!=null&&config.generalAppLease&&config.profileTarget!=null&&config.publicOwnGroupScope!=null
@@ -139,7 +149,9 @@ public final class GeneralAppVisualRequest {
                 &&attemptId.equals(p.attemptId)&&windowWire.equals(p.windowWire)&&imageSha256.equals(p.imageSha256)
                 &&pixelsSha256.equals(p.pixelsSha256)&&windowId==p.windowId&&taskId==p.taskId
                 &&width==p.width&&height==p.height&&rotation==p.rotation&&x==p.x&&y==p.y&&deadline==p.deadline
-                &&calendarPanel()==p.calendarPanel()&&(!calendarPanel()||(calendarGrant.equals(p.calendarGrant)
+                &&calendarPanel()==p.calendarPanel()&&roundedCalendarPanel()==p.roundedCalendarPanel()
+                &&(!roundedCalendarPanel()||calendarRoundedShapeSha256.equals(p.calendarRoundedShapeSha256))
+                &&(!calendarPanel()||(calendarGrant.equals(p.calendarGrant)
                     &&calendarDate.equals(p.calendarDate)&&calendarReadingSha256.equals(p.calendarReadingSha256)
                     &&calendarLayoutSha256.equals(p.calendarLayoutSha256)&&calendarTop==p.calendarTop
                     &&calendarPixelsSha256.equals(p.calendarPixelsSha256)));
@@ -156,7 +168,9 @@ public final class GeneralAppVisualRequest {
         m.put("fresh_pixels_sha256",freshPixelsSha256);m.put("fresh_capture_started_elapsed_ms",freshStarted);
         m.put("fresh_capture_finished_elapsed_ms",freshFinished);m.put("serialized_fields_grant_authority",false);
         if(calendarPanel()){
-            m.put("schema",PANEL_SCHEMA);m.put("pixel_freshness_scope",PANEL_SCOPE);
+            m.put("schema",roundedCalendarPanel()?ROUNDED_SCHEMA:PANEL_SCHEMA);
+            m.put("pixel_freshness_scope",roundedCalendarPanel()?GeneralAppCalendarRoundedScope.REVISION:PANEL_SCOPE);
+            if(roundedCalendarPanel())m.put("calendar_rounded_shape_sha256",calendarRoundedShapeSha256);
             m.put("calendar_grant_id",calendarGrant);m.put("calendar_date",calendarDate);
             m.put("calendar_reading_sha256",calendarReadingSha256);m.put("calendar_panel_layout_sha256",calendarLayoutSha256);
             m.put("calendar_panel_top",calendarTop);m.put("calendar_panel_pixels_sha256",calendarPixelsSha256);

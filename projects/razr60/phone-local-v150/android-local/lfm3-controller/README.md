@@ -2,14 +2,15 @@
 
 The current source capsule and unsigned HOST build entry are in
 [release-sources/current](release-sources/current/README.md).
-It describes Hepta 537 with all 510 production Java sources, an exact manifest,
-the full application class inventory and explicit build inputs.
+It describes Hepta 579 with all 542 production Java sources, an exact manifest,
+2,434 application classes and explicit offline build inputs.
 
-The owner build, existing complete-JAR HOST regression matrix and standard
-signature passed. Version 537 phone business acceptance has not been run.
-The retained successful 533 Qwen note trial keeps its original version.
-STATUS.json and VALIDATION.md distinguish these results from public rebuild
-and installation.
+The complete production build, affected complete-JAR HOST regressions, original
+certificate signing and independent public rebuild passed. The last independent
+phone identity reading was version 570; 579 installation and phone business
+acceptance remain separate pending results. Historical phone outcomes retain
+their original version labels. STATUS.json and VALIDATION.md record these
+boundaries, current controller admission work and cleanup status.
 
 See [PUBLIC-BUILD.md](PUBLIC-BUILD.md) for the build entry and
 [COMPATIBILITY.md](release-sources/current/COMPATIBILITY.md) for integration

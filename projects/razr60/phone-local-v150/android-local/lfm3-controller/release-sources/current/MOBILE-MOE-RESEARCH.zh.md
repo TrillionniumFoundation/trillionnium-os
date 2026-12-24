@@ -4,9 +4,23 @@
 
 afsozer 的实现值得列为本机 SM8750/v79 的后续候选：作者明确在同芯片的 Honor Magic7 Pro 上报告过运行，公开代码也包含 Android App、JNI、Hexagon HVX 和本机工具调用接口。MrOplus 的实现展示了另一条 CPU、HVX 与 Vulkan 同时工作的路线，但公开实测设备是 8 Gen 3 和 8 Elite Gen 5。两者都不能直接替换当前 Hepta 的 Qwen3.5-4B profile；本轮没有下载权重、构建引擎、运行手机或取得本机 Qwen4 业务成功证据。[A_README](https://github.com/afsozer/hexagon-qwen4/blob/50acdcf613409167d4202fc639383e9aa3467894/README.md) [H_README](https://github.com/MrOplus/hexqwen/blob/6f9a7b0b193f22aab7a6b72b3fc3a144c18b6d84/README.md)
 
-当前安装版本为558，保留Qwen3.5-4B NPU / 8192 / 4，核心业务尚待本版实测。既有4B方案在554、556及557各有独立封存的新建笔记、保存离开、重开精确读回证据；557其余核心业务未全部通过，历史数据不会转记为558。该事实与作者的 Qwen4 文本生成速度分别记账，不将较大模型、作者短跑速度或接口存在当成更好的工具任务成功率。本轮新发现的关键质量边界是：**afsozer 当前服务代码会在特定性能/热状态下改变专家路由，必须把实际参数与质量记录一起看；“lossless MTP”不能覆盖这些改变。**
+本项目的默认方案为Qwen3.5-4B Q4_0、NPU / 8192 / 4。579已完整构建并通过HOST资格及独立公开重建；签名、安装与本版业务状态以[STATUS.json](STATUS.json)为准。最近独立手机身份读取为570。历史558已有完整笔记和算术成功；其它版本及候选的结果各自保留原标签，不转记为579成绩。本轮Qwen4研究没有在这台razr下载权重或执行新引擎。下文固定Git快照与当前分支说明分别引用；作者短跑速度不等于Hepta工具任务成功率。afsozer快照中某些性能/热策略会改变专家路由，须连同质量记录评估，不能只以MTP的采样性质概括整条链。
 
 本报告保留先前三个 Git 快照的研究，并在第6节追加本轮独立读取的三个固定源码版本；每个新增来源链接都固定到可解析的完整 commit。只保存研究结论和来源链接，模型与第三方实现按各自原项目取得。
+
+## 当前上游复核与默认方案
+
+研究日期按用户时区记为2026-12-22。更大MoE在SM8750上已有可行性证据，当前默认选择仍以本项目工具覆盖、完整任务时延和实际结果为依据。NPU的会话映射窗口、整机RAM、DMA缓冲、UFS专家文件和系统page cache分别记账；激活参数量小不表示全部权重只占相同内存。[llama.cpp Snapdragon说明](https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/snapdragon/developer.md)
+
+Qwen官方Qwen4-35B-A3B模型卡记录2026-12-07更新MTP模块而主权重不变。模型格式支持和手机运行时可用性须分别验证。[官方卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+Robinheqd当前作者表在Galaxy S25 Ultra / SM8750、42输入及128输出token上，持久doorbell为2.57 token/s、TTFT18.60秒、总68.42秒；MTP K=2为1.19 token/s、总125.75秒。该样本说明额外专家读取与验证可抵消推测收益，2.86GiB DMA-BUF也不是整机内存峰值。[作者原表](https://github.com/Robinheqd/qwen4-hvx-cdsp-engine)
+
+Jimesarrice当前master README显示另一组SM8850/v81实验：专家主要在CPU流式读取，NPU仅加速部分投影；短任务NPU decode4.20、CPU3.70 token/s，但总请求分别16.87和16.12秒。下文固定提交的26.40/21.08数字有不同构建与草稿条件，不能把两者混写为当前master、SM8750或本机成绩。[当前README](https://github.com/Jimesarrice/Qwen4-Android-Stream)
+
+MiniCPM5-15B-A2.5B官方说明其15B总量、2.5B激活量和端侧工具能力；iPhone18 Pro Max速度不能移植到本机表。本项目compact模型历史完整资产为6,825,993,673字节，完整任务与资产导入分别核验。[MiniCPM5官方卡](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B)
+
+本机历史Qwen Note的17.412秒App请求、27.946秒资源至最终读回，与0.577秒生成阶段首字是不同计时边界；选择大MoE必须比较完整任务，而不仅看decode。当前实测和最终清理策略见[MODELS.zh.md](MODELS.zh.md)。以下保留固定源码快照及其明确条件。
 
 ## 1. 硬件、速度和存储口径
 
@@ -61,7 +75,7 @@ MrOplus已读入口是CLI和交互式文本。当前参数处理没有JSON schem
 
 历史556 Qwen Note另有独立单样本：1轮模型、5个接受子动作，保存离开重开和清理通过；业务资源至独立最终AX为25.008s，App请求14.833s，generation TTFT581.027ms，decode16.458674 token/s。系统MemAvailable下降约3.405GiB并非RSS或峰值；硬件独立验证与native-result文件独立读取标志仍false。完整口径见[NOTE556-QWEN-FACTS.json](NOTE556-QWEN-FACTS.json)。该样本既不替代上面的554原值，也不是557结果。
 
-同一次封存还记录了现有Mini15 Note：6个native请求均完成并接受，但模型后续点到搜索栏、没有可靠离开重开，最终goal=false。较大模型可推理与工具闭环成功是两件分别核验的事实；它不构成本轮Qwen4实现质量结论。
+历史554的Mini15普通Note封存记录为：6个native请求均完成并接受，但模型后续点到搜索栏、没有可靠离开重开，最终goal=false。该记录不能概括后续版本的Mini15表现。较大模型可推理与工具闭环成功是两件分别核验的事实；它不构成本轮Qwen4实现质量结论。
 
 本机结果的公开范围、实际配置及验证记录见 [VALIDATION.md](VALIDATION.md) 和 [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json)。原始私人设备记录继续保存在设备工作区，公开文档仅提供摘要与固定摘要值。
 

@@ -14,8 +14,12 @@ final class ProductSearchWorkflow {
     static final String CHILD_SCHEMA="hepta.product-search-child.v1";
     static final String PACKAGE="com.xiaomi.shop";
     static final long MAX_WORKFLOW_MS=120000,MAX_FRAME_AGE_MS=5000,TRANSITION_MS=10000;
-    static final int INPUTS=3,MAX_INITIAL_BACK_INPUTS=1,MAX_INPUTS_WITH_INITIAL_BACK=INPUTS+MAX_INITIAL_BACK_INPUTS,MAX_RAW_BYTES=16384,MAX_CAPTURES=12;
-    static final int MAX_HOME_PENDING_CAPTURES=MAX_CAPTURES-4;
+    static final int INPUTS=3,MAX_INITIAL_BACK_INPUTS=1,MAX_INPUTS_WITH_INITIAL_BACK=INPUTS+MAX_INITIAL_BACK_INPUTS,MAX_RAW_BYTES=16384;
+    // Reserve the original eight home reads, one preclaim reobservation, and
+    // twelve complete reads for each of the three independent transitions.
+    // The original transition/workflow deadlines and input budgets still apply.
+    static final int MAX_HOME_PENDING_CAPTURES=8,MAX_TRANSITION_CAPTURES=12;
+    static final int MAX_CAPTURES=MAX_HOME_PENDING_CAPTURES+1+3*MAX_TRANSITION_CAPTURES;
     static final long HOME_STARTUP_MS=30000,HOME_PAUSE_MS=4000,HOME_DIAGNOSTIC_MS=8000;
     static final class Plan {
         final String raw,query,sha;
@@ -309,7 +313,7 @@ final class ProductSearchWorkflow {
     final Binding binding;final Plan plan;final long began,deadline;
     private final Thread thread=Thread.currentThread();
     private final Set<String> observations=new HashSet<>();
-    private final JSONArray children=new JSONArray(),reads=new JSONArray();
+    private final JSONArray children=new JSONArray(),reads=new JSONArray(),transitions=new JSONArray();
     private boolean used,retired,initialBack;private Step active;private IO io;
     private int dispatched,accepted,captures,homeReobservations;private long lastObserved;
     private UnclaimedHomePreparationChanged homeChange;
@@ -472,19 +476,41 @@ final class ProductSearchWorkflow {
         try{requireFrame(frame);reads.put(frame.evidence());returned=true;return frame;}finally{if(!returned&&frame!=null)frame.close();}
     }
     private Frame await(Phase phase,boolean exactQuery)throws Exception{
-        final long end=Math.min(deadline,io.now()+TRANSITION_MS);
-        while(true){
-            requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");
-            Frame frame=capture(end);boolean selected=false;
-            try{
-                need(io.now()<end,"TRANSITION_DEADLINE");
-                if(frame.phase==phase){
-                    if(exactQuery)need(plan.query.equals(frame.query),"EXACT_TYPED_QUERY_READBACK_REQUIRED");
-                    selected=true;return frame;
+        final long started=io.now(),end=Math.min(deadline,started+TRANSITION_MS);
+        // Keep the peer's independent twelve-read stage cap and total forty-five.
+        // Spread these reads over this original window; never extend its deadline.
+        final int stageBudget=Math.min(MAX_TRANSITION_CAPTURES,MAX_CAPTURES-captures);
+        need(stageBudget>0,"FRESH_CAPTURE_LIMIT");
+        final long sampleSpan=Math.max(0,end-started-2000);
+        int transitionCaptures=0;
+        JSONObject transition=new JSONObject().put("phase",phase.name()).put("exact_query_required",exactQuery)
+                .put("started_elapsed_ms",started).put("original_deadline_elapsed_ms",end)
+                .put("maximum_captures",MAX_TRANSITION_CAPTURES).put("capture_calls",0)
+                .put("selected",false).put("grants_action_authority",false);
+        transitions.put(transition);
+        try{
+            for(int sample=0;sample<stageBudget;sample++){
+                final long due=started+(stageBudget==1?sampleSpan:sampleSpan*sample/(stageBudget-1));
+                while(true){
+                    requireCurrent();long now=io.now();need(now<end,"TRANSITION_DEADLINE");
+                    if(now>=due)break;
+                    io.pause(Math.min(100,due-now));
                 }
-            }finally{if(!selected)frame.close();}
-            requireCurrent();need(io.now()<end,"TRANSITION_DEADLINE");io.pause(Math.min(100,end-io.now()));
-        }
+                requireCurrent();need(end-io.now()>1000,"TRANSITION_DEADLINE");
+                need(transitionCaptures<MAX_TRANSITION_CAPTURES,"TRANSITION_CAPTURE_LIMIT");
+                transition.put("capture_calls",++transitionCaptures);
+                Frame frame=capture(end);boolean selected=false;
+                try{
+                    need(io.now()<end,"TRANSITION_DEADLINE");
+                    if(frame.phase==phase){
+                        if(exactQuery)need(plan.query.equals(frame.query),"EXACT_TYPED_QUERY_READBACK_REQUIRED");
+                        transition.put("selected",true).put("selected_observation_id",frame.id);
+                        selected=true;return frame;
+                    }
+                }finally{if(!selected)frame.close();}
+            }
+            throw new IllegalStateException("PRODUCT_SEARCH_WORKFLOW_TRANSITION_CAPTURE_LIMIT");
+        }finally{transition.put("finished_elapsed_ms",io.now());}
     }
     private void dispatch(Frame source,String action,Choice choice,String value,String role)throws Exception{
         int maximum=INPUTS+(initialBack?1:0);
@@ -600,7 +626,8 @@ final class ProductSearchWorkflow {
                 .put("accepted_child_inputs",accepted).put("maximum_inputs",INPUTS+(initialBack?1:0)).put("maximum_captures",MAX_CAPTURES)
                 .put("initial_scoped_back_selected",initialBack).put("maximum_initial_scoped_back_inputs",MAX_INITIAL_BACK_INPUTS)
                 .put("search_child_inputs",accepted-(initialBack&&accepted>0?1:0))
-                .put("children",children).put("fresh_observations",reads).put("goal_verified",verified).put("model_reported_complete",false)
+                .put("children",children).put("fresh_observations",reads).put("transitions",transitions)
+                .put("maximum_captures_per_transition",MAX_TRANSITION_CAPTURES).put("goal_verified",verified).put("model_reported_complete",false)
                 .put("cleanup_known",false).put("cleanup_claimed",false).put("physical_input_count",0).put("external_model_used",false)
                 .put("began_elapsed_ms",began).put("deadline_elapsed_ms",deadline).put("effects_may_have_occurred",dispatched>0)
                 .put("automatic_retry",false).put("failure_code",nil(failure)).put("terminal_record_grants_authority",false);

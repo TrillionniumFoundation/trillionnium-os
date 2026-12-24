@@ -1,54 +1,38 @@
-# Hepta 558 source capsule
+# Hepta 579：手机本地模型与后台应用操作
 
-This directory contains all **532 production Java files**, 725 public source/audit texts, explicit build locks, notices and a separately scoped acceptance helper. The complete 558 owner build has 1,865 source inputs and 2,402 application classes. The current source lineage is based on qualified 555 sources; the actual normal upgrade was **557 to 558**. These are distinct lineages.
+本目录保存 579 的完整公开源码、构建锁、技术研究和使用说明：**735 件源码与审计文本、542 件生产 Java、2,434 个应用类**。完整生产构建采用 1,875 件输入，保留 71 个 native 成员。
 
-**558 has passed its recorded HOST qualification, original-certificate signing and normal installation. Its bound controller has also been published. Actual 558 Note and arithmetic workflows have succeeded; Product and Flight stopped at the specific limits recorded below. Core and all-app acceptance remain partial.** Installation preserved Qwen3.5-4B Q4_0, NPU / 8192 context / 4 threads, model files and user data. Earlier 557 Note and single-field results remain historical evidence, with their original failures and limits. [Versioned status](STATUS.json) · [Validation](VALIDATION.md)
+579 以 570 源码为基础，合并后台任务识别和自然语言备忘录字段修复。完整生产构建、受影响 HOST 回归及独立公开重建已通过。最近一次独立手机身份读取为 **570**。签名、安装、当前业务和最终清理状态分别记录在 [STATUS.json](STATUS.json)；历史成功保留原版本标签。
 
-## What changed
+## 使用方案
 
-Against actual 557, the complete source changes 20 paths, adds two Java files and removes two. The current release incorporates the qualified Product v2 continuity/detail path, Mini5 typed-Note and history integration, the reviewed Flight owner/authentication behavior and other explicitly checked source changes. The Product v2 implementation reduces repeated private proof work while preserving live identity, the original 2.5-second freshness limit, 16-second action-preparation budget and once semantics. A Contacts General-lease guard stops that unsupported route before resource creation and directs users to its dedicated read-only path.
+默认模型为 **Qwen3.5-4B Q4_0，Hexagon NPU，8192 上下文，4 个 HOST 线程**。模型文件为 2,583,221,408 字节，由手机本地 worker 推理。Hepta APK 没有 INTERNET 权限；购物、机票等目标 App 仍可通过自身网络取得业务数据。
 
-The saved 558 qualification binds 12 result groups to the complete JAR or exact class inheritance. Current Product producer, paired reader and native checks use authored HOST fixtures; no count is represented as a phone shopping success. Earlier 37-group totals, historical byte inheritances and new executions are kept separate. [HOST-VALIDATION.json](HOST-VALIDATION.json)
+手机端接收用户指令，选择工作资料中的目标应用，调用本地模型，并将结果转换为带身份与时效检查的工具动作。动作和观察属于独立后台显示。实际验收分别核对业务结果、模型退出、后台资源清理及主屏边界。
 
-## Rebuild from explicit inputs
+- [手机使用说明](USER-GUIDE_ZH.md)：界面入口、指令示例、结果查看。
+- [验收记录与范围](VALIDATION.md)：当前证据、历史结果和剩余验收项。
+- [模型选择与 Hexagon](MODELS.zh.md)：配置、本机单次计时及硬件约束。
+- [更大 MoE 研究](MOBILE-MOE-RESEARCH.zh.md)：Qwen4、MiniCPM5、专家流式读取与作者实测。
+- [离线构建](BUILD.md)与[依赖说明](DEPENDENCIES.zh.md)：公开源码的独立重建方法。
+- [仓库兼容边界](COMPATIBILITY.md)：与整个 Trillionnium OS 仓库的接口。
 
-```sh
-python3 -I -B build/verify_public_source.py
-python3 -I -B build/build_public.py \
-  --config /path/to/offline/build-config.json \
-  --runtime-root /path/to/offline/runtime \
-  --out /path/to/new-output
-```
+## 本版改动
 
-An existing independent public 558 build passed all eight original steps. Its complete JAR and all 2,402 classes are byte-identical to the owner build, with exact application/dependency DEX, resource and runtime comparisons. This projection reuses that build without compiling again. The original version-neutral scripts in this branch remain unchanged; source and locks are updated to the actual 558 outputs. [Build reuse proof](PUBLIC-REBUILD-REUSE.json)
+相对 570，仅修改版本清单和三件 Java 源，产生五个变化类，其余 2,429 个类逐字保持。570 的日历分阶段读取、圆角日期识别、缺模型提示、Contacts 和 Product 45 次观察预算保留。
 
-The recipe uses one explicit offline bundle: complete JDK, five declared tool entries, eight compiler libraries, 92 runtime members including 71 native members, and the adjacent HOST `lib64/libc++.so` used by zipalign. It needs no older application tree, donor JAR/APK, model weights, signing keys or private qualification records. Those binary inputs are not redistributed in Git. See [BUILD.md](BUILD.md) and [DEPENDENCIES.zh.md](DEPENDENCIES.zh.md).
+后台识别在同一次完整观察中解析临时持有的任务身份，再执行原有完整配对与范围检查。任务类型和包名不单独提供启动、输入或清理权限。原 570 现场入口重放会在首项报 PHYSICAL_OMITTED_VISIBLE_TYPE；579 的四项现场入口和五项外部任务边界通过完整生产 JAR 验证。
 
-The public unsigned APK omits three private historical qualification assets and uses a public-source build identity. Equal code and runtime payloads do not imply equality with the signed owner APK.
+备忘录增加完整“新建并保存—返回列表—重开核对”指令解析。标题、正文保存原指令的完整文字和标点；目标选择、工具规则、会话与输入时效检查保留。
 
-## Phone use and evidence
+## 携程与主屏
 
-The ordinary Hepta UI starts the local model worker and on-device background broker. HOST acceptance scripts do not generate each model decision or child tool action. Root/su access, accessibility, complete local model files and initialized work-profile apps remain prerequisites. Hepta has no INTERNET permission; target apps may use their own network services.
+工作资料携程使用用户 10 的独立实例和后台显示。当前已核源码不会仅因个人资料用户 0 的主屏携程同包名而拒绝。已保存的 557 携程任务停在认证步骤，558 停在日期重观察限制；566 备忘录的受保护历史变化是另一件事。新版日历修复需要当前手机业务验证。
 
-The latest completed Note evidence is **version 558**: zero routing-model requests, one typed local decision and five accepted App children completed save, leave, reopen and exact title/body readback. Resource creation to the independent final AX was **27.946 s**, the App request **17.412 s**, generation TTFT **576.948 ms** and reported decode **16.406760 token/s**. Native-file and hardware independent-verification flags remain false; the MemAvailable change is not process RSS or peak memory. [558 Note facts](NOTE558-QWEN-FACTS.json)
+Android 的目标 display 参数不提供完整任务隔离。后台执行还依赖用户实例、UID、任务归属、显示 ID、输入路由和结束清理。[AOSP 启动策略](https://source.android.com/docs/core/display/multi_display/activity-launch) · [Android 工作资料](https://developer.android.com/work/managed-profiles)
 
-| Actual 558 task | Original outcome |
-| --- | --- |
-| Note | Save, leave, reopen and exact title/body AX readback verified; owned cleanup and release passed |
-| Calculator | **731 × 29 = 21,199** verified from the current AX; one business model round plus one routing request, eight accepted tool children |
-| Product search/detail | Three typed inputs accepted within the original 2.5-second freshness limit; the workflow then exhausted its total 12 fresh captures. Product/detail goal remained false |
-| Flight | Calendar-date reobservation failed before the query was submitted; this sample did not stop for authentication |
+## 验收与保留
 
-All four original scopes report cleanup/release success, zero physical input and no external model use. A successful release does not turn either incomplete business into a pass. [Four original 558 outcomes](PHONE558-BUSINESS-FACTS.json)
+公开重建、HOST 回归、安装、App 业务、主屏性能和空间回收分别报告。当前未声明全部 App 或全部业务完成。历史 558 的笔记和算术成功见 [PHONE558-BUSINESS-FACTS.json](PHONE558-BUSINESS-FACTS.json)，对应单次本地推理计时见 [NOTE558-QWEN-FACTS.json](NOTE558-QWEN-FACTS.json)。
 
-The separate **version 557** Note evidence remains unchanged: zero routing-model requests, one typed local decision and five accepted App children completed save, leave, reopen and exact title/body readback. Resource creation to final independent AX was 24.005 s; the App request was 13.949 s, generation TTFT 570.573 ms and reported decode throughput 16.646492 token/s. [557 Note facts](NOTE557-QWEN-FACTS.json)
-
-The separate **556** sample was 25.008 s / 14.833 s / 581.027 ms / 16.458674 token/s. These samples are not 558 timings or a controlled model comparison. System MemAvailable differences are not model RSS or peak memory; independent native-file and hardware-execution flags remain false. [556 Note facts](NOTE556-QWEN-FACTS.json)
-
-The 557 Flight task stopped on a native login page without reading flights. The saved page does not establish that login is unavoidable; an unlabelled toolbar button cannot be assumed to close it. A bounded return/recheck proposal remains separate from the installed 558 code. The 557 Product attempt rejected an expired input before dispatch: 1.478 s final AX plus 0.958 s subsequent work, refusal at 2.626 s against the 2.5 s limit. The recorded 558 sample passed the input freshness checks at 1,193 / 45 / 57 ms, then stopped at the fresh-capture limit; that is progress past the earlier refusal, not a completed shopping task. [Historical 557 outcomes](PHONE557-BUSINESS-FACTS.json)
-
-Calculator, Calendar and Clock each have one historical 557 SingleAX field-read sample. That is three samples, not full workflows or complete coverage of all 53 entries. Zero physical input does not establish unchanged screen FPS, unplugged-USB survival or reboot continuation. The current acceptance still has those explicit limits.
-
-Qwen remains the recommended primary profile; check the actually saved configuration before each later task. [MODELS.zh.md](MODELS.zh.md) and [MOBILE-MOE-RESEARCH.zh.md](MOBILE-MOE-RESEARCH.zh.md) retain versioned local measurements and fixed-source research without importing other devices' throughput into this phone's results. [USER-GUIDE_ZH.md](USER-GUIDE_ZH.md) explains the local entry and task boundaries.
-
-The completed removal of 14,306 checked HOST compiler scratch files remains recorded as historical maintenance; this projection performs no deletion or model cleanup.
+最终清理保留一份选定 Qwen 权重，在读取当前配置、完整文件身份及活动引用后删除已确认的旧实验资产。候选大小与实际释放空间分开记录。
